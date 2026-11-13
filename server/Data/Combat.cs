@@ -1,0 +1,103 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Web.Script.Serialization;
+using PsuServer.Generated;
+
+namespace PsuServer.Data
+{
+    /// <summary>
+    /// How a hit works, the game's own rules (823AB410), with the numbers from sheets/damage_rules.json and sheets/enemies.json.
+    /// As with loot, sheets_dir in dev.ini reads the sheets themselves, so a chart edit counts from the next instance with no rebuild.
+    /// </summary>
+    public static class Combat
+    {
+        const string EnemySheet = "enemies", RuleSheet = "damage_rules", ConsumableSheet = "consumables";
+        const int RollMax = 101, Percent = 100;
+
+        public sealed class Stats { public int Atp, Ata, Dfp, Evp, Luck; }
+        public sealed class Outcome { public bool Missed, Critical; public int Damage, Healed; }
+
+        /// <summary>What one instance plays with: taken when it's made.</summary>
+        public sealed class Copy
+        {
+            public List<Zones.Enemy> Enemies;
+            public List<Zones.Consumable> Consumables;
+            public Dictionary<string, double> Rules;
+            public double Rule(string id) { return Rules[id]; }
+        }
+
+        public static Copy TakeCopy()
+        {
+            var copy = new Copy { Enemies = Zones.Enemies.ToList(), Consumables = Zones.Consumables.ToList(), Rules = Zones.DamageRules.ToDictionary(r => r.Id, r => r.Value) };
+            if (Loot.SheetsDir.Length == 0) return copy;
+            try
+            {
+                copy.Enemies = Rows(EnemySheet).Select(r => {
+                    var e = Zones.Enemies.First(x => x.Id == (string)r["id"]);
+                    return new Zones.Enemy { Id = e.Id, Name = e.Name, Row = e.Row, Kind = e.Kind, Hp = Int(r, "hp"), Atp = Int(r, "atp"), Dfp = Int(r, "dfp"),
+                        Ata = Int(r, "ata"), Evp = Int(r, "evp"), Luck = Int(r, "luck"), Exp = Int(r, "exp"), AtpLow = Convert.ToSingle(r["atp_low"], CultureInfo.InvariantCulture),
+                        HpRate = e.HpRate, AtpRate = e.AtpRate, DfpRate = e.DfpRate, AtaRate = e.AtaRate, EvpRate = e.EvpRate, LuckRate = e.LuckRate, ExpRate = e.ExpRate };
+                }).ToList();
+                copy.Consumables = Rows(ConsumableSheet).Select(r => new Zones.Consumable { Code = uint.Parse((string)r["item"], NumberStyles.HexNumber), Name = (string)r["name"],
+                    Heal = Int(r, "heal"), Percent = (bool)r["percent"], Revive = (bool)r["revive"] }).ToList();
+                foreach (var r in Rows(RuleSheet)) copy.Rules[(string)r["id"]] = Convert.ToDouble(r["value"], CultureInfo.InvariantCulture);
+            }
+            catch (Exception e) { Log.Warn("combat sheets unreadable, using the built-in ones: " + e.Message); }
+            return copy;
+        }
+
+        /// <summary>
+        /// An enemy as a mission of this level makes it: each stat is the level's row times the enemy's own rate, in single precision and cut to a
+        /// whole number, as 823AC828 does. Level 1 gives the sheet's own numbers, so a chart edit of those still counts at C rank.
+        /// </summary>
+        public static Zones.Enemy AtLevel(Zones.Enemy e, int level)
+        {
+            var row = Zones.EnemyLevels.FirstOrDefault(r => r.Level == level);
+            if (level <= 1 || row == null) return e;
+            Func<int, float, int> at = (v, rate) => (int)(float)(v * rate);
+            return new Zones.Enemy { Id = e.Id, Name = e.Name, Row = e.Row, Kind = e.Kind, AtpLow = e.AtpLow, Hp = Math.Max(1, at(row.Hp, e.HpRate)), Atp = at(row.Atp, e.AtpRate),
+                Dfp = at(row.Dfp, e.DfpRate), Ata = at(row.Ata, e.AtaRate), Evp = at(row.Evp, e.EvpRate), Luck = at(row.Luck, e.LuckRate), Exp = at(row.Exp, e.ExpRate),
+                HpRate = e.HpRate, AtpRate = e.AtpRate, DfpRate = e.DfpRate, AtaRate = e.AtaRate, EvpRate = e.EvpRate, LuckRate = e.LuckRate, ExpRate = e.ExpRate };
+        }
+
+        static int Int(Dictionary<string, object> r, string key) { return Convert.ToInt32(r[key], CultureInfo.InvariantCulture); }
+
+        static IEnumerable<Dictionary<string, object>> Rows(string sheet)
+        {
+            var doc = new JavaScriptSerializer { MaxJsonLength = 1 << 24 }.Deserialize<Dictionary<string, object>>(File.ReadAllText(Path.Combine(Loot.SheetsDir, sheet + ".json")));
+            return ((System.Collections.ArrayList)doc["rows"]).Cast<Dictionary<string, object>>();
+        }
+
+        public static int EnemyHp(Copy c, Zones.Enemy e) { return Math.Max(1, e.Hp * (int)c.Rule("enemy_hp_percent") / Percent); }
+
+        /// <summary>An enemy's attack rolls afresh on each hit (823AD088).</summary>
+        public static Stats EnemyStats(Copy c, Zones.Enemy e, Random dice)
+        {
+            double atp = e.Atp * c.Rule("enemy_atp_percent") / Percent;
+            return new Stats { Atp = (int)(atp * (e.AtpLow + (1 - e.AtpLow) * dice.NextDouble())), Ata = e.Ata, Dfp = e.Dfp, Evp = e.Evp, Luck = e.Luck };
+        }
+
+        public static Outcome Hit(Copy c, Stats a, Stats t, Random dice)
+        {
+            double raw = a.Atp - t.Dfp;
+            if (raw <= 0) return new Outcome();
+            if (a.Ata < 1 || dice.Next(RollMax) <= (int)c.Rule("evade_factor") * t.Evp / a.Ata) return new Outcome { Missed = true };
+            raw *= c.Rule("damage_scale");
+            double chance = c.Rule("crit_percent") + Math.Max(0, a.Luck - t.Luck) * c.Rule("crit_per_luck");
+            bool critical = dice.Next(RollMax) < chance;
+            if (critical) raw *= c.Rule("crit_multiplier");
+            return new Outcome { Critical = critical, Damage = (int)raw };
+        }
+
+        /// <summary>What an item gives back to a player, the game's own numbers. A downed player only gets up from an item that revives.</summary>
+        public static int Healed(Copy c, uint code, int hp, int max)
+        {
+            var row = c.Consumables.FirstOrDefault(r => r.Code == code);
+            if (row == null || hp == 0 && !row.Revive) return 0;
+            return Math.Min(row.Percent ? max * row.Heal / Percent : row.Heal, max - hp);
+        }
+    }
+}

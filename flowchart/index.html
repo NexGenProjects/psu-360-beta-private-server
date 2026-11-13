@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PSU Flow Chart</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font: 13px/1.35 "Segoe UI", sans-serif; background: #f4f6f8; color: #17212b; overflow: hidden; }
+  #bar { position: fixed; z-index: 5; top: 0; left: 0; right: 0; height: 46px; display: flex; gap: 6px; align-items: center; padding: 0 10px; background: #fff; border-bottom: 1px solid #d5dbe1; }
+  #bar b { margin-right: 8px; font-size: 14px; }
+  button, select { font: inherit; height: 30px; padding: 0 10px; border: 1px solid #c3ccd5; border-radius: 6px; background: #fff; cursor: pointer; }
+  button:hover { background: #eef2f5; }
+  button.on { background: #17212b; color: #fff; }
+  #saved { margin-left: auto; color: #5c6b78; }
+  .key { display: inline-flex; align-items: center; gap: 4px; color: #44525e; }
+  .key i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; border: 1px solid #0003; }
+  #view { position: fixed; inset: 46px 0 0 0; overflow: hidden; cursor: grab; }
+  #view.panning { cursor: grabbing; }
+  #world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  #links { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+  #links path.line { fill: none; stroke: #5d6d7c; stroke-width: 1.6; marker-end: url(#arrow); }
+  #links path.hit { fill: none; stroke: transparent; stroke-width: 12; pointer-events: stroke; cursor: pointer; }
+  #links path.sel { stroke: #d6336c; stroke-width: 2.6; }
+  .node { position: absolute; padding: 9px 11px; border-radius: 14px; border: 1px solid #0002; box-shadow: 0 1px 3px #0002; cursor: move; text-align: center; white-space: pre-wrap; user-select: none; }
+  .node.sel { outline: 3px solid #d6336c; outline-offset: 1px; }
+  .node.from { outline: 3px dashed #1971c2; outline-offset: 1px; }
+  .node .text { outline: none; min-height: 18px; }
+  .node .text[contenteditable=true] { cursor: text; user-select: text; background: #fff8; }
+  .done { background: #2ecc7a; }
+  .built { background: #ffd166; }
+  .todo { background: #dfe4e9; }
+  .idea { background: #dcc9f7; }
+  .kind-start { border-radius: 4px; background: #f0a6ee; font-weight: 600; }
+  .kind-note { border-radius: 2px; background: #b5efc7; text-align: left; }
+  .kind-table { background: #fff; padding: 0; text-align: left; cursor: default; overflow: hidden; }
+  .kind-table .text { padding: 7px 10px; font-weight: 600; background: #17212b; color: #fff; cursor: move; }
+  table { border-collapse: collapse; width: 100%; font-size: 12px; }
+  th { text-align: left; background: #eef2f5; padding: 3px 6px; font-weight: 600; }
+  td { border-top: 1px solid #e3e8ed; padding: 3px 6px; outline: none; cursor: text; user-select: text; }
+  td:focus { background: #fff6cf; }
+  td.x { width: 20px; color: #a0303a; cursor: pointer; text-align: center; user-select: none; }
+  .add { display: block; width: 100%; height: 25px; border: 0; border-top: 1px solid #e3e8ed; border-radius: 0; color: #1971c2; }
+  .none { padding: 7px 10px; color: #6b7a87; }
+</style>
+</head>
+<body>
+<div id="bar">
+  <b>PSU Flow Chart</b>
+  <button id="addStep">+ Box</button>
+  <button id="addNote">+ Note</button>
+  <button id="connect" title="Press, click the first box, then the box it leads to">Link boxes</button>
+  <button id="remove">Delete</button>
+  <select id="status" title="State of the selected box">
+    <option value="done">Works in game</option>
+    <option value="built">Built, not proven</option>
+    <option value="todo">Not built</option>
+    <option value="idea">Idea</option>
+  </select>
+  <button id="undo">Undo</button>
+  <button id="fit">Fit</button>
+  <span class="key"><i class="done"></i>Works</span>
+  <span class="key"><i class="built"></i>Built</span>
+  <span class="key"><i class="todo"></i>Not built</span>
+  <span class="key"><i class="idea"></i>Idea</span>
+  <span id="saved"></span>
+</div>
+<div id="view"><div id="world"><svg id="links" width="1" height="1"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5d6d7c"/></marker></defs><g id="lines"></g></svg></div></div>
+<script>
+const $ = id => document.getElementById(id);
+const view = $('view'), world = $('world'), lines = $('lines');
+let chart = null, sheets = {}, stamp = '', selected = null, selectedLink = null;
+let linking = false, linkFrom = null, editing = false, busy = false;
+const pan = { x: 20, y: 20, z: 0.5 };
+const undoStack = [];
+
+function show(text) { $('saved').textContent = text; }
+function applyPan() { world.style.transform = `translate(${pan.x}px,${pan.y}px) scale(${pan.z})`; }
+function nodeById(id) { return chart.nodes.find(n => n.id === id); }
+
+async function load() {
+  const s = await (await fetch('/api/state')).json();
+  chart = s.chart; sheets = s.sheets; stamp = s.stamp;
+  render();
+}
+
+async function post(url, body) {
+  busy = true;
+  try {
+    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ base: stamp, ...body }) });
+    if (r.status === 409) { show('Updated elsewhere, showing the newest'); await load(); return; }
+    if (!r.ok) { show('Not saved: ' + (await r.json()).error); return; }
+    stamp = (await r.json()).stamp;
+    show('Saved ' + new Date().toLocaleTimeString());
+  } catch (e) { show('Not saved: the chart server is closed'); } finally { busy = false; }
+}
+
+function saveChart() { return post('/api/chart', { chart }); }
+function remember() { undoStack.push(JSON.stringify(chart)); if (undoStack.length > 50) undoStack.shift(); }
+
+function rowsFor(n) {
+  const f = n.filter || {};
+  return (sheets[n.sheet]?.rows || []).filter(r => Object.keys(f).every(k => String(r[k]) === String(f[k])));
+}
+
+function saveCell(n, row, col, value) {
+  const number = typeof row[col] === 'number';
+  const next = number ? Number(value) : value;
+  if (row[col] === next || (number && Number.isNaN(next))) return false;
+  row[col] = next;
+  post('/api/sheet', { sheet: n.sheet, rows: sheets[n.sheet].rows });
+  return true;
+}
+
+function tableBody(el, n) {
+  const rows = rowsFor(n), columns = n.columns;
+  if (rows.length) {
+    const t = document.createElement('table');
+    const head = t.insertRow();
+    columns.forEach(c => { const th = document.createElement('th'); th.textContent = c; head.appendChild(th); });
+    head.appendChild(document.createElement('th'));
+    rows.forEach(r => {
+      const tr = t.insertRow();
+      columns.forEach(c => {
+        const td = tr.insertCell();
+        td.textContent = r[c] ?? '';
+        td.contentEditable = 'plaintext-only';
+        td.onfocus = () => { editing = true; };
+        td.onblur = () => { editing = false; saveCell(n, r, c, td.textContent.trim()); };
+        td.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); td.blur(); } };
+      });
+      const x = tr.insertCell();
+      x.className = 'x'; x.textContent = '×'; x.title = 'Remove this row';
+      x.onclick = () => {
+        sheets[n.sheet].rows.splice(sheets[n.sheet].rows.indexOf(r), 1);
+        post('/api/sheet', { sheet: n.sheet, rows: sheets[n.sheet].rows }).then(render);
+      };
+    });
+    el.appendChild(t);
+  } else {
+    const d = document.createElement('div');
+    d.className = 'none'; d.textContent = 'Nothing here yet';
+    el.appendChild(d);
+  }
+  const add = document.createElement('button');
+  add.className = 'add'; add.textContent = '+ row';
+  add.onclick = () => {
+    const sheet = sheets[n.sheet], row = {};
+    sheet.columns.forEach(c => { row[c] = ''; });
+    Object.assign(row, n.defaults || {}, n.filter || {});
+    row.id = n.sheet + '-' + Date.now();
+    row.source = 'flow chart';
+    sheet.rows.push(row);
+    post('/api/sheet', { sheet: n.sheet, rows: sheet.rows }).then(render);
+  };
+  el.appendChild(add);
+}
+
+function nodeEl(n) {
+  const el = document.createElement('div');
+  el.id = 'n-' + n.id;
+  el.className = `node kind-${n.kind || 'step'} ${n.kind === 'step' || !n.kind ? (n.status || 'todo') : ''}`;
+  if (selected === n.id) el.classList.add('sel');
+  if (linkFrom === n.id) el.classList.add('from');
+  el.style.left = n.x + 'px';
+  el.style.top = n.y + 'px';
+  el.style.width = (n.w || 180) + 'px';
+  const text = document.createElement('div');
+  text.className = 'text';
+  text.textContent = n.text;
+  el.appendChild(text);
+  if (n.kind === 'table') tableBody(el, n);
+  text.ondblclick = e => {
+    e.stopPropagation();
+    text.contentEditable = 'plaintext-only';
+    text.focus();
+    editing = true;
+  };
+  text.onblur = () => {
+    if (text.contentEditable !== 'plaintext-only') return;
+    text.contentEditable = 'false';
+    editing = false;
+    if (text.textContent !== n.text) { remember(); n.text = text.textContent; saveChart(); drawLinks(); }
+  };
+  el.onmousedown = e => startDrag(e, n, el);
+  return el;
+}
+
+function box(n) {
+  const el = $('n-' + n.id);
+  return { x: n.x, y: n.y, w: el ? el.offsetWidth : 180, h: el ? el.offsetHeight : 50 };
+}
+
+function linkPath(a, b) {
+  if (b.x >= a.x + a.w) {
+    const x1 = a.x + a.w, y1 = a.y + a.h / 2, x2 = b.x, y2 = b.y + b.h / 2, m = x1 + Math.min(40, (x2 - x1) / 2);
+    return `M${x1} ${y1}H${m}V${y2}H${x2}`;
+  }
+  if (a.x >= b.x + b.w) {
+    const x1 = a.x, y1 = a.y + a.h / 2, x2 = b.x + b.w, y2 = b.y + b.h / 2, m = x1 - Math.min(40, (x1 - x2) / 2);
+    return `M${x1} ${y1}H${m}V${y2}H${x2}`;
+  }
+  const x1 = a.x + a.w / 2, x2 = b.x + b.w / 2, down = b.y >= a.y;
+  const y1 = down ? a.y + a.h : a.y, y2 = down ? b.y : b.y + b.h, m = (y1 + y2) / 2;
+  return `M${x1} ${y1}V${m}H${x2}V${y2}`;
+}
+
+function drawLinks() {
+  lines.textContent = '';
+  chart.links.forEach((k, i) => {
+    const a = nodeById(k.from), b = nodeById(k.to);
+    if (!a || !b) return;
+    const d = linkPath(box(a), box(b));
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    line.setAttribute('d', d);
+    line.setAttribute('class', 'line' + (selectedLink === i ? ' sel' : ''));
+    const hit = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    hit.setAttribute('d', d);
+    hit.setAttribute('class', 'hit');
+    hit.onmousedown = e => { e.stopPropagation(); selectedLink = i; selected = null; render(); };
+    lines.append(line, hit);
+  });
+}
+
+function render() {
+  world.querySelectorAll('.node').forEach(e => e.remove());
+  chart.nodes.forEach(n => world.appendChild(nodeEl(n)));
+  drawLinks();
+  const n = selected && nodeById(selected);
+  $('status').disabled = !n || (n.kind && n.kind !== 'step');
+  if (n && !$('status').disabled) $('status').value = n.status || 'todo';
+}
+
+function startDrag(e, n, el) {
+  const target = e.target;
+  if (target.closest('td, button') || target.isContentEditable) return;
+  e.stopPropagation();
+  if (linking) {
+    if (!linkFrom) { linkFrom = n.id; render(); return; }
+    if (linkFrom !== n.id) { remember(); chart.links.push({ from: linkFrom, to: n.id }); saveChart(); }
+    linkFrom = null; linking = false; $('connect').classList.remove('on'); render();
+    return;
+  }
+  selected = n.id; selectedLink = null;
+  document.querySelectorAll('.node.sel').forEach(x => x.classList.remove('sel'));
+  el.classList.add('sel');
+  $('status').disabled = n.kind && n.kind !== 'step';
+  if (!$('status').disabled) $('status').value = n.status || 'todo';
+  const sx = e.clientX, sy = e.clientY, ox = n.x, oy = n.y;
+  let moved = false, before = null;
+  const move = m => {
+    const dx = (m.clientX - sx) / pan.z, dy = (m.clientY - sy) / pan.z;
+    if (!moved && Math.abs(dx) + Math.abs(dy) < 4) return;
+    if (!moved) { moved = true; before = JSON.stringify(chart); editing = true; }
+    n.x = Math.round(ox + dx); n.y = Math.round(oy + dy);
+    el.style.left = n.x + 'px'; el.style.top = n.y + 'px';
+    drawLinks();
+  };
+  const up = () => {
+    window.removeEventListener('mousemove', move);
+    window.removeEventListener('mouseup', up);
+    if (moved) { undoStack.push(before); editing = false; saveChart(); }
+  };
+  window.addEventListener('mousemove', move);
+  window.addEventListener('mouseup', up);
+}
+
+view.onmousedown = e => {
+  if (e.target !== view && e.target !== world && e.target.id !== 'links') return;
+  selected = null; selectedLink = null; render();
+  const sx = e.clientX - pan.x, sy = e.clientY - pan.y;
+  view.classList.add('panning');
+  const move = m => { pan.x = m.clientX - sx; pan.y = m.clientY - sy; applyPan(); };
+  const up = () => { view.classList.remove('panning'); window.removeEventListener('mousemove', move); window.removeEventListener('mouseup', up); };
+  window.addEventListener('mousemove', move);
+  window.addEventListener('mouseup', up);
+};
+
+view.addEventListener('wheel', e => {
+  e.preventDefault();
+  const z = Math.min(2, Math.max(0.15, pan.z * (e.deltaY < 0 ? 1.1 : 0.9)));
+  const r = view.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+  pan.x = mx - (mx - pan.x) * z / pan.z;
+  pan.y = my - (my - pan.y) * z / pan.z;
+  pan.z = z;
+  applyPan();
+}, { passive: false });
+
+function addNode(kind) {
+  remember();
+  const r = view.getBoundingClientRect();
+  const n = { id: 'n' + Date.now(), kind, text: kind === 'note' ? 'New note' : 'New box', status: 'idea', w: kind === 'note' ? 240 : 170,
+              x: Math.round((r.width / 2 - pan.x) / pan.z), y: Math.round((r.height / 2 - pan.y) / pan.z) };
+  chart.nodes.push(n);
+  selected = n.id;
+  render();
+  saveChart();
+}
+
+function removeSelected() {
+  if (selectedLink !== null) { remember(); chart.links.splice(selectedLink, 1); selectedLink = null; render(); saveChart(); return; }
+  const n = selected && nodeById(selected);
+  if (!n) return;
+  remember();
+  chart.nodes = chart.nodes.filter(x => x !== n);
+  chart.links = chart.links.filter(k => k.from !== n.id && k.to !== n.id);
+  selected = null;
+  render();
+  saveChart();
+}
+
+function undo() {
+  const last = undoStack.pop();
+  if (!last) return;
+  chart = JSON.parse(last);
+  render();
+  saveChart();
+}
+
+function fit() {
+  const r = view.getBoundingClientRect();
+  const xs = chart.nodes.map(box);
+  const left = Math.min(...xs.map(b => b.x)), top = Math.min(...xs.map(b => b.y));
+  const right = Math.max(...xs.map(b => b.x + b.w)), bottom = Math.max(...xs.map(b => b.y + b.h));
+  pan.z = Math.min(1, (r.width - 40) / (right - left), (r.height - 40) / (bottom - top));
+  pan.x = 20 - left * pan.z;
+  pan.y = 20 - top * pan.z;
+  applyPan();
+}
+
+$('addStep').onclick = () => addNode('step');
+$('addNote').onclick = () => addNode('note');
+$('connect').onclick = () => { linking = !linking; linkFrom = null; $('connect').classList.toggle('on', linking); show(linking ? 'Click the first box, then the box it leads to' : ''); render(); };
+$('remove').onclick = removeSelected;
+$('undo').onclick = undo;
+$('fit').onclick = fit;
+$('status').onchange = () => {
+  const n = selected && nodeById(selected);
+  if (n) { remember(); n.status = $('status').value; render(); saveChart(); }
+};
+window.addEventListener('keydown', e => {
+  if (editing) return;
+  if (e.key === 'Delete') removeSelected();
+  if (e.key === 'z' && e.ctrlKey) undo();
+});
+
+setInterval(async () => {
+  if (editing || busy) return;
+  try {
+    const s = await (await fetch('/api/stamp')).json();
+    if (s.stamp !== stamp && !editing && !busy) { await load(); show('Updated ' + new Date().toLocaleTimeString()); }
+  } catch (e) { show('The chart server is closed'); }
+}, 1500);
+
+load().then(() => { fit(); });
+</script>
+</body>
+</html>

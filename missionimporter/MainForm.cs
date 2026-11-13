@@ -1,0 +1,959 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Drawing;
+using System.IO;
+using System.Linq;
+using System.Windows.Forms;
+
+namespace MissionImporter
+{
+    static class Program
+    {
+        [STAThread]
+        static void Main(string[] args)
+        {
+            if (args.Length >= 6 && args[0] == "--draft") { Environment.Exit(Draft(args)); return; }
+            if (args.Length >= 4 && (args[0] == "--save-over" || args[0] == "--restore")) { Environment.Exit(SaveOver(args)); return; }
+            Application.EnableVisualStyles();
+            Application.SetCompatibleTextRenderingDefault(false);
+            var f = new MainForm(args.Length > 0 && !args[0].StartsWith("--") ? args[0] : null);
+            if (args.Length >= 2 && args[0] == "--shot")       // --shot <out.png> [mission] [block] [tab]: the window drawn off screen, for checking
+            {
+                f.StartPosition = FormStartPosition.Manual; f.Location = new Point(-4000, -4000); f.ShowInTaskbar = false;
+                f.Shot = args[1]; f.ShotMission = args.Length > 2 ? args[2] : null; f.ShotBlock = args.Length > 3 ? int.Parse(args[3]) : 1; f.ShotTab = args.Length > 4 ? int.Parse(args[4]) : 0;
+            }
+            Application.Run(f);
+        }
+
+        /// <summary>
+        /// --draft &lt;dev folder&gt; &lt;mongo db&gt; &lt;mission name&gt; &lt;counter&gt; &lt;finish lobby&gt; &lt;map&gt; [map...]: a whole mission from a list of maps in one go,
+        /// every block auto-filled (spawn, doors, enemies, boxes), checked and saved into MongoDB. For importing many missions at once; open it in the window after.
+        /// </summary>
+        /// <summary>
+        /// Dev check: --save-over &lt;dev folder&gt; &lt;database&gt; &lt;server mission&gt; [change...] saves one of the server's own missions over it as Save does
+        /// (changes: move-enemy, level=N, add-box, drop-box, lobby=&lt;place&gt;); --restore &lt;dev folder&gt; &lt;database&gt; &lt;name&gt; is Restore server's original.
+        /// </summary>
+        static int SaveOver(string[] a)
+        {
+            try
+            {
+                MissionData.LoadReference(a[1]);
+                MissionData.ReadServerSettings();
+                MissionData.MongoDb = a[2];
+                if (a[0] == "--restore")
+                {
+                    var was = MissionData.LoadImported().FirstOrDefault(x => x.Name == a[3]);
+                    MissionData.Delete(a[3], true, was?.HadOwnDrops ?? false, was?.City ?? "Clyez City");
+                    Console.WriteLine("restored " + a[3]);
+                    return 0;
+                }
+                var m = MissionData.LoadImported().FirstOrDefault(x => x.Name == a[3] && x.ServerOwn) ?? MissionData.BuiltIn.First(x => x.Name == a[3]);
+                foreach (var c in a.Skip(4))
+                {
+                    if (c == "move-enemy") m.Enemies[0].X += 50;
+                    else if (c.StartsWith("level=")) m.Ranks.First(r => r.Rank == "C").RequiredLevel = int.Parse(c.Substring(6));
+                    else if (c == "add-box") { var b = m.Boxes.First(); m.Boxes.Add(new BoxSpot { Id = "test-box", Block = b.Block, X = b.X + 30, Y = b.Y, Z = b.Z, Model = b.Model, Slot = 0, ShowFlag = b.ShowFlag }); }
+                    else if (c == "drop-box") m.Boxes.RemoveAt(m.Boxes.Count - 1);
+                    else if (c.StartsWith("lobby=")) m.FinishTo = c.Substring(6);
+                    else throw new Exception("change " + c);
+                }
+                var problems = MissionData.Check(m, MissionData.LoadImported()).Where(p => !p.Contains("fine if you want that")).ToList();
+                foreach (var p in problems) Console.WriteLine("problem: " + p);
+                MissionData.Save(m, null);
+                var back = MissionData.LoadImported().First(x => x.Name == m.Name);
+                Console.WriteLine("saved over " + m.Name + ": " + back.Blocks.Count + " blocks, " + back.Enemies.Count + " groups, " + back.Boxes.Count + " boxes, " + back.Doors.Count + " doors, " + back.Rewards.Count + " rewards, server's own " + back.ServerOwn);
+                return problems.Count == 0 ? 0 : 2;
+            }
+            catch (Exception e) { Console.WriteLine("failed: " + e); return 1; }
+        }
+
+        static int Draft(string[] a)
+        {
+            try
+            {
+                var notes = MissionData.LoadReference(a[1]);
+                MissionData.ReadServerSettings();
+                MissionData.MongoDb = a[2];
+                string data = MainForm.FindData(null, AppDomain.CurrentDomain.BaseDirectory);
+                var files = new[] { "Scene", "Scene2" }.Select(f => System.IO.Path.Combine(data ?? "", f)).Where(System.IO.Directory.Exists)
+                    .SelectMany(d => System.IO.Directory.GetFiles(d, "xf_sn_*.nbl")).ToList();
+                var imported = MissionData.LoadImported();
+                var m = new Mission { Name = a[3], Counter = int.Parse(a[4]), FinishTo = a[5], CancelTo = a[5], Quest = MissionData.NextQuest(imported) };
+                m.City = MissionData.Counters.FirstOrDefault(c => c.Number == m.Counter).City ?? "Clyez City";
+                var like = MissionData.BuiltIn.FirstOrDefault(b => b.Name == "Unsafe Passage");
+                foreach (var r in MissionData.Ranks) m.Ranks.Add(like?.Ranks.FirstOrDefault(x => x.Rank == r) ?? new RankRow { Rank = r });
+                var mapsOf = new List<MapData>();
+                foreach (var map in a.Skip(6))
+                {
+                    string path = files.FirstOrDefault(f => System.IO.Path.GetFileNameWithoutExtension(f) == map) ?? throw new Exception("no map " + map + " in the game's DATA folder");
+                    var md = MapData.Load(path);
+                    var b = new Block { Map = map, Title = "Block " + (m.Blocks.Count + 1), Music = like?.Blocks.FirstOrDefault()?.Music ?? -1 };
+                    if (MissionData.MapSpawns.TryGetValue(map, out var sp)) { b.X = sp.X; b.Y = sp.Y; b.Z = sp.Z; b.Facing = sp.Facing; b.SpawnFrom = "found: " + sp.Name + " starts players here"; }
+                    else b.SpawnFrom = "not found in the map file";
+                    m.Blocks.Add(b);
+                    mapsOf.Add(md);
+                }
+                m.Location = MissionData.MapNames.TryGetValue(m.Blocks[0].Map, out var nm) ? nm : m.Name;
+                for (int i = 0; i < m.Blocks.Count; i++) Console.WriteLine(Auto.FillBlock(m, i + 1, mapsOf[i], 200, 200));
+                var problems = MissionData.Check(m, imported).Where(p => !p.Contains("fine if you want that")).ToList();
+                foreach (var p in problems) Console.WriteLine("problem: " + p);
+                if (problems.Count > 0) return 2;
+                MissionData.Save(m, null);
+                Console.WriteLine("saved " + m.Name + " quest " + m.Quest + " into " + MissionData.MongoDb + "-Missions: " + m.Blocks.Count + " blocks, " + m.Enemies.Count + " enemy groups, " + m.Boxes.Count + " boxes, " + m.Doors.Count + " doors");
+                return 0;
+            }
+            catch (Exception e) { Console.WriteLine("failed: " + e); return 1; }
+        }
+    }
+
+    /// <summary>
+    /// The Mission Importer (creator 2026-11-13): every map of the player's own game, a mission made of them block by block, seen from above, with
+    /// its player spawns, enemy groups (wake and walk distances), boxes, doors between blocks, warps, drops, rewards, ranks and levels, music,
+    /// and its counter with NPCs; saved into MongoDB's "&lt;db&gt;-Missions", which the server reads as it starts (server/Data/ImportedMissions.cs).
+    /// </summary>
+    public sealed class MainForm : Form
+    {
+        public string Shot, ShotMission; public int ShotBlock = 1, ShotTab;
+        readonly ListBox missions = new ListBox { Dock = DockStyle.Fill, IntegralHeight = false, Font = new Font("Segoe UI", 9.5f) };
+        readonly ListBox maps = new ListBox { Dock = DockStyle.Fill, IntegralHeight = false, Font = new Font("Consolas", 9f) };
+        readonly TextBox search = new TextBox { Dock = DockStyle.Top };
+        readonly Label mapInfo = new Label { Dock = DockStyle.Bottom, Height = 54, ForeColor = Color.DimGray };
+        readonly SkyView sky = new SkyView { Dock = DockStyle.Fill };
+        readonly TabControl tabs = new TabControl { Dock = DockStyle.Fill };
+        readonly PropertyGrid missionGrid = new PropertyGrid { Dock = DockStyle.Fill, HelpVisible = true, ToolbarVisible = false, PropertySort = PropertySort.Categorized };
+        readonly DataGridView ranks = Grid();
+        readonly ListBox blocks = new ListBox { Dock = DockStyle.Top, Height = 150, IntegralHeight = false };
+        readonly PropertyGrid blockGrid = new PropertyGrid { Dock = DockStyle.Fill, ToolbarVisible = false };
+        readonly ComboBox music = new ComboBox { Dock = DockStyle.Top, DropDownStyle = ComboBoxStyle.DropDownList };
+        readonly ListBox things = new ListBox { Dock = DockStyle.Top, Height = 170, IntegralHeight = false };
+        readonly PropertyGrid thingGrid = new PropertyGrid { Dock = DockStyle.Fill, ToolbarVisible = false };
+        readonly DataGridView kinds = Grid();
+        readonly DataGridView drops = Grid(), rewards = Grid();
+        readonly CheckBox useCounter = new CheckBox { Text = "This mission gets a counter of its own (a door in a lobby)", Dock = DockStyle.Top, Height = 26 };
+        readonly PropertyGrid counterGrid = new PropertyGrid { Dock = DockStyle.Top, Height = 230, ToolbarVisible = false };
+        readonly ComboBox counterPick = new ComboBox { Dock = DockStyle.Top, DropDownStyle = ComboBoxStyle.DropDownList };
+        readonly ListBox npcs = new ListBox { Dock = DockStyle.Top, Height = 80, IntegralHeight = false };
+        readonly PropertyGrid npcGrid = new PropertyGrid { Dock = DockStyle.Fill, ToolbarVisible = false };
+        readonly ComboBox lobbyPick = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 200 };
+        readonly ToolStripStatusLabel status = new ToolStripStatusLabel { Spring = true, TextAlign = ContentAlignment.MiddleLeft };
+        readonly NumericUpDown wake = new NumericUpDown { Minimum = 20, Maximum = 2000, Value = 200, Width = 60 }, walk = new NumericUpDown { Minimum = 0, Maximum = 2000, Value = 200, Width = 60 };
+        readonly Dictionary<string, RadioButton> toolButtons = new Dictionary<string, RadioButton>();
+        readonly List<(string Path, string File, string Folder)> mapFiles = new List<(string, string, string)>();
+        List<Mission> imported = new List<Mission>();
+        Mission current;
+        bool mongoOk, filling;
+
+        static DataGridView Grid() => new DataGridView { Dock = DockStyle.Fill, AllowUserToAddRows = true, AllowUserToDeleteRows = true, AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
+            RowHeadersWidth = 24, BackgroundColor = SystemColors.Window, EditMode = DataGridViewEditMode.EditOnEnter };
+
+        public MainForm(string gameArg)
+        {
+            Text = "PSU Mission Importer";
+            Width = 1600; Height = 940;
+            StartPosition = FormStartPosition.CenterScreen;
+            Font = new Font("Segoe UI", 9f);
+            KeyPreview = true;
+
+            // ---- tool bar
+            var bar = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 64, Padding = new Padding(4), WrapContents = true };
+            Button B(string t, Action a) { var b = new Button { Text = t, AutoSize = true, Height = 26 }; b.Click += (s, e) => a(); bar.Controls.Add(b); return b; }
+            B("New mission", NewMission);
+            B("Copy as new mission", CopyMission);
+            B("Check", () => ShowProblems(true));
+            B("Save to MongoDB", Save);
+            B("Delete from MongoDB", DeleteMission);
+            B("Restore server's original", RestoreOriginal);
+            bar.Controls.Add(new Label { Text = "   Place:", AutoSize = true, Padding = new Padding(0, 6, 0, 0) });
+            foreach (var (id, label) in new[] { ("select", "Select / move"), ("spawn", "Player spawn"), ("enemies", "Enemy group"), ("box", "Box"), ("next", "Next door"), ("back", "Back door"),
+                ("start", "Start (way out)"), ("end", "End (finish)"), ("door", "Door"), ("warp", "Warp pad"), ("arrive", "Warp arrival"), ("counter", "Counter"), ("npc", "NPC") })
+            {
+                var r = new RadioButton { Text = label, Appearance = Appearance.Button, AutoSize = true, Height = 26, Checked = id == "select" };
+                r.CheckedChanged += (s, e) => { if (r.Checked) { sky.Tool = id; sky.Invalidate(); } };
+                toolButtons[id] = r;
+                bar.Controls.Add(r);
+            }
+            bar.Controls.Add(new Label { Text = "  Wake:", AutoSize = true, Padding = new Padding(0, 6, 0, 0) });
+            bar.Controls.Add(wake);
+            bar.Controls.Add(new Label { Text = "Walk:", AutoSize = true, Padding = new Padding(0, 6, 0, 0) });
+            bar.Controls.Add(walk);
+            B("Auto-fill block", AutoFill);
+            B("Auto boxes", AutoBoxes);
+            B("Auto doors", AutoDoors);
+            var route = new CheckBox { Text = "Routes", Checked = true, AutoSize = true, Padding = new Padding(0, 4, 0, 0) };
+            route.CheckedChanged += (s, e) => { sky.ShowRoute = route.Checked; sky.Invalidate(); };
+            bar.Controls.Add(route);
+            B("Fit", () => sky.Fit());
+
+            // ---- left: missions and maps
+            var left = new Panel { Dock = DockStyle.Left, Width = 330 };
+            var missionsBox = new GroupBox { Text = "Missions (yours and the server's own: all can be changed and saved)", Dock = DockStyle.Top, Height = 250 };
+            missionsBox.Controls.Add(missions);
+            var mapsBox = new GroupBox { Text = "Maps in your game (double-click or Add block)", Dock = DockStyle.Fill };
+            var addBlock = new Button { Text = "Add the selected map as the next block", Dock = DockStyle.Bottom, Height = 28 };
+            mapsBox.Controls.Add(maps);
+            mapsBox.Controls.Add(search);
+            mapsBox.Controls.Add(mapInfo);
+            mapsBox.Controls.Add(addBlock);
+            left.Controls.Add(mapsBox);
+            left.Controls.Add(missionsBox);
+
+            // ---- right: tabs
+            var right = new Panel { Dock = DockStyle.Right, Width = 470 };
+            right.Controls.Add(tabs);
+            var tMission = new TabPage("Mission");
+            var split = new SplitContainer { Dock = DockStyle.Fill, Orientation = Orientation.Horizontal, SplitterDistance = 430 };
+            split.Panel1.Controls.Add(missionGrid);
+            split.Panel2.Controls.Add(ranks);
+            split.Panel2.Controls.Add(new Label { Text = "Ranks (C up to the mission's Max rank): the levels each rank is for, its enemies' level and the Meseta reward", Dock = DockStyle.Top, Height = 32 });
+            tMission.Controls.Add(split);
+
+            var tBlocks = new TabPage("Blocks");
+            var blockButtons = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 32 };
+            void BB(string t, Action a) { var b = new Button { Text = t, AutoSize = true }; b.Click += (s, e) => a(); blockButtons.Controls.Add(b); }
+            BB("Up", () => MoveBlock(-1)); BB("Down", () => MoveBlock(1)); BB("Remove", RemoveBlock);
+            tBlocks.Controls.Add(blockGrid);
+            tBlocks.Controls.Add(music);
+            tBlocks.Controls.Add(new Label { Text = "Music this block plays (the server tells the game):", Dock = DockStyle.Top, Height = 18 });
+            tBlocks.Controls.Add(blockButtons);
+            tBlocks.Controls.Add(blocks);
+
+            var tThings = new TabPage("In this block");
+            var kindsBox = new GroupBox { Text = "Enemies in the selected group (at most 10)", Dock = DockStyle.Bottom, Height = 200 };
+            kindsBox.Controls.Add(kinds);
+            var thingButtons = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 32 };
+            var del = new Button { Text = "Delete selected", AutoSize = true };
+            del.Click += (s, e) => DeleteSelected();
+            thingButtons.Controls.Add(del);
+            tThings.Controls.Add(thingGrid);
+            tThings.Controls.Add(kindsBox);
+            tThings.Controls.Add(thingButtons);
+            tThings.Controls.Add(things);
+
+            var tDrops = new TabPage("Drops and rewards");
+            var dsplit = new SplitContainer { Dock = DockStyle.Fill, Orientation = Orientation.Horizontal, SplitterDistance = 420 };
+            dsplit.Panel1.Controls.Add(drops);
+            dsplit.Panel1.Controls.Add(new Label { Text = "Drops: from = an enemy (or * for all of the mission's) or a box type (0 or 1). Empty = the server's usual drops for these enemies and boxes.", Dock = DockStyle.Top, Height = 34 });
+            dsplit.Panel2.Controls.Add(rewards);
+            dsplit.Panel2.Controls.Add(new Label { Text = "Rewards for clearing it, by rank:", Dock = DockStyle.Top, Height = 18 });
+            tDrops.Controls.Add(dsplit);
+
+            var tCounter = new TabPage("Counter and NPCs");
+            var showLobby = new Button { Text = "Show this lobby on the map (to place the counter and NPCs)", Dock = DockStyle.Top, Height = 28 };
+            var lobbyRow = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 32 };
+            lobbyRow.Controls.Add(new Label { Text = "Lobby:", AutoSize = true, Padding = new Padding(0, 6, 0, 0) });
+            lobbyRow.Controls.Add(lobbyPick);
+            var addNpc = new Button { Text = "Remove NPC", AutoSize = true };
+            addNpc.Click += (s, e) => { if (npcs.SelectedItem is Npc n) { current.Npcs.Remove(n); FillNpcs(); sky.Invalidate(); } };
+            lobbyRow.Controls.Add(addNpc);
+            tCounter.Controls.Add(npcGrid);
+            tCounter.Controls.Add(npcs);
+            tCounter.Controls.Add(new Label { Text = "NPCs (Place: NPC, then click the lobby map):", Dock = DockStyle.Top, Height = 18 });
+            tCounter.Controls.Add(counterGrid);
+            tCounter.Controls.Add(useCounter);
+            tCounter.Controls.Add(counterPick);
+            tCounter.Controls.Add(new Label { Text = "Which counter lists it (one of the server's):", Dock = DockStyle.Top, Height = 18 });
+            tCounter.Controls.Add(showLobby);
+            tCounter.Controls.Add(lobbyRow);
+            tabs.TabPages.AddRange(new[] { tMission, tBlocks, tThings, tDrops, tCounter });
+
+            var foot = new StatusStrip { Dock = DockStyle.Bottom };
+            foot.Items.Add(status);
+
+            Controls.Add(sky);
+            Controls.Add(new Splitter { Dock = DockStyle.Right });
+            Controls.Add(right);
+            Controls.Add(new Splitter { Dock = DockStyle.Left });
+            Controls.Add(left);
+            Controls.Add(bar);
+            Controls.Add(foot);
+
+            // ---- events
+            search.TextChanged += (s, e) => FillMaps();
+            maps.SelectedIndexChanged += (s, e) => PreviewMap();
+            maps.DoubleClick += (s, e) => AddBlock();
+            addBlock.Click += (s, e) => AddBlock();
+            missions.SelectedIndexChanged += (s, e) => { if (!filling) Open(missions.SelectedItem as Mission); };
+            blocks.SelectedIndexChanged += (s, e) => { if (!filling) ShowBlock(blocks.SelectedIndex + 1); };
+            blockGrid.PropertyValueChanged += (s, e) => { RefreshBlocks(); sky.Invalidate(); };
+            missionGrid.PropertyValueChanged += (s, e) => { if (e.ChangedItem.Label == "MaxRank") FillRanks(); };
+            music.SelectedIndexChanged += (s, e) =>
+            {
+                if (filling || current == null || blocks.SelectedIndex < 0) return;
+                current.Blocks[blocks.SelectedIndex].Music = music.SelectedIndex <= 0 ? -1 : MissionData.Music[music.SelectedIndex - 1].Track;
+                blockGrid.Refresh();
+            };
+            things.SelectedIndexChanged += (s, e) => { if (!filling) Select(things.SelectedItem); };
+            thingGrid.PropertyValueChanged += (s, e) => { FillThings(); sky.Invalidate(); };
+            kinds.CellValueChanged += (s, e) => ReadKinds();
+            kinds.UserDeletedRow += (s, e) => ReadKinds();
+            sky.Placed += PlaceAt;
+            sky.Picked += o => Select(o);
+            sky.Moved += () => { thingGrid.Refresh(); blockGrid.Refresh(); counterGrid.Refresh(); npcGrid.Refresh(); };
+            useCounter.CheckedChanged += (s, e) => { if (current != null && !filling) { current.NewCounter.Use = useCounter.Checked; counterGrid.Enabled = useCounter.Checked; } };
+            counterPick.SelectedIndexChanged += (s, e) => { if (current != null && !filling && counterPick.SelectedIndex >= 0) current.Counter = MissionData.Counters[counterPick.SelectedIndex].Number; missionGrid.Refresh(); };
+            npcs.SelectedIndexChanged += (s, e) => npcGrid.SelectedObject = npcs.SelectedItem;
+            npcGrid.PropertyValueChanged += (s, e) => { FillNpcs(); sky.Invalidate(); };
+            showLobby.Click += (s, e) => ShowLobby();
+            KeyDown += (s, e) => { if (e.KeyCode == Keys.Delete && sky.Focused) { DeleteSelected(); e.Handled = true; } };
+            Shown += (s, e) => Start(gameArg);
+        }
+
+        void Say(string s) { status.Text = s; }
+
+        // ---------------- start ----------------
+
+        void Start(string gameArg)
+        {
+            string here = AppDomain.CurrentDomain.BaseDirectory;
+            string data = FindData(gameArg, here);
+            if (data == null)
+            {
+                MessageBox.Show(this, "The game's map files (DATA\\Scene) weren't found. The Mission Importer belongs in the dev folder of the game folder.", Text);
+                using (var pick = new FolderBrowserDialog { Description = "Pick the game folder (Xenia PSU Private EMU)" })
+                    if (pick.ShowDialog(this) == DialogResult.OK) data = FindData(pick.SelectedPath, pick.SelectedPath);
+                if (data == null) { Close(); return; }
+            }
+            foreach (var folder in new[] { "Scene", "Scene2" })
+            {
+                string dir = Path.Combine(data, folder);
+                if (!Directory.Exists(dir)) continue;
+                foreach (var p in Directory.GetFiles(dir, "xf_sn_*.nbl").OrderBy(x => x)) mapFiles.Add((p, Path.GetFileNameWithoutExtension(p), folder));
+            }
+            string devDir = Directory.Exists(Path.Combine(here, "..", "dev")) && !File.Exists(Path.Combine(here, "Missions.json")) ? Path.Combine(here, "..", "dev") : here;
+            if (!File.Exists(Path.Combine(devDir, "Missions.json")) && Directory.Exists(Path.Combine(Path.GetDirectoryName(data.TrimEnd('\\')) ?? "", "dev"))) devDir = here;
+            var notes = MissionData.LoadReference(devDir);
+            music.Items.Add("(the map's own)");
+            foreach (var m in MissionData.Music) music.Items.Add(m.Track + "  " + m.Name);
+            foreach (var c in MissionData.Counters) counterPick.Items.Add(c.Number + "  " + c.Name + (c.Place.Length > 0 ? "  (" + c.Place + ")" : ""));
+            foreach (var l in MissionData.Lobbies) lobbyPick.Items.Add(l.Id + "  " + l.Name);
+            if (lobbyPick.Items.Count > 0) lobbyPick.SelectedIndex = 0;
+            SetupGrids();
+            FillMaps();
+            MissionData.ReadServerSettings();
+            try { imported = MissionData.LoadImported(); mongoOk = true; }
+            catch (Exception e) { notes.Add("MongoDB (" + MissionData.MongoHost + ":" + MissionData.MongoPort + ") didn't answer, so missions can't be saved yet: " + e.Message); }
+            FillMissions();
+            Say((mongoOk ? "MongoDB " + MissionData.MongoDb + "-Missions: " + imported.Count + " imported missions. " : "") + mapFiles.Count + " maps. " + string.Join(" ", notes));
+            var first = (Shot != null && ShotMission != null ? AllMissions().FirstOrDefault(m => m.Name == ShotMission) : null) ?? AllMissions().FirstOrDefault();
+            if (first != null) missions.SelectedItem = first;
+            if (Shot != null)
+            {
+                if (current != null && ShotBlock >= 1 && ShotBlock <= current.Blocks.Count) { blocks.SelectedIndex = ShotBlock - 1; }
+                tabs.SelectedIndex = Math.Min(ShotTab, tabs.TabCount - 1);
+                Application.DoEvents();
+                sky.Fit();
+                Application.DoEvents();
+                using (var bmp = new Bitmap(Width, Height)) { DrawToBitmap(bmp, new Rectangle(0, 0, Width, Height)); bmp.Save(Shot); }
+                Close();
+            }
+        }
+
+        internal static string FindData(string given, string here)
+        {
+            var roots = new List<string>();
+            if (!string.IsNullOrEmpty(given)) roots.Add(given);
+            var dir = new DirectoryInfo(here);
+            if (dir.Parent != null) roots.Add(dir.Parent.FullName);
+            roots.Add(@"E:\Emulators\Xbox 360\Xenia PSU Private EMU");
+            foreach (var r in roots)
+            {
+                if (!Directory.Exists(r)) continue;
+                if (Directory.Exists(Path.Combine(r, "Scene"))) return r;
+                try
+                {
+                    var hit = Directory.EnumerateFiles(r, "xf_sn_cg0001_00.nbl", SearchOption.AllDirectories).FirstOrDefault();
+                    if (hit != null) return Path.GetDirectoryName(Path.GetDirectoryName(hit));
+                }
+                catch (Exception) { }
+            }
+            return null;
+        }
+
+        void SetupGrids()
+        {
+            ranks.AllowUserToAddRows = ranks.AllowUserToDeleteRows = false;
+            ranks.AutoGenerateColumns = true;
+            var enemyCol = new DataGridViewComboBoxColumn { HeaderText = "Enemy", DataPropertyName = "Enemy", Name = "Enemy", FlatStyle = FlatStyle.Flat };
+            foreach (var e in MissionData.Enemies) enemyCol.Items.Add(e.Id);
+            kinds.Columns.Add(enemyCol);
+            kinds.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Count", Name = "Count", FillWeight = 30 });
+            DataGridViewComboBoxColumn ItemCol() { var c = new DataGridViewComboBoxColumn { HeaderText = "Item", Name = "Item", FillWeight = 220, FlatStyle = FlatStyle.Flat, DisplayStyleForCurrentCellOnly = true };
+                foreach (var i in MissionData.Items) c.Items.Add(i.Code + "  " + i.Name); return c; }
+            drops.Columns.Add(new DataGridViewComboBoxColumn { HeaderText = "Kind", Name = "Kind", FillWeight = 50, Items = { "enemy", "box" }, FlatStyle = FlatStyle.Flat });
+            var from = new DataGridViewComboBoxColumn { HeaderText = "From", Name = "From", FillWeight = 80, FlatStyle = FlatStyle.Flat };
+            from.Items.Add("*"); from.Items.Add("0"); from.Items.Add("1");
+            foreach (var e in MissionData.Enemies) from.Items.Add(e.Id);
+            drops.Columns.Add(from);
+            drops.Columns.Add(ItemCol());
+            drops.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "%", Name = "Percent", FillWeight = 30 });
+            drops.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Amount", Name = "Amount", FillWeight = 35 });
+            var rk = new DataGridViewComboBoxColumn { HeaderText = "Rank", Name = "Rank", FillWeight = 40, FlatStyle = FlatStyle.Flat };
+            rk.Items.Add("All"); foreach (var r in MissionData.Ranks) rk.Items.Add(r);
+            drops.Columns.Add(rk);
+            var rk2 = new DataGridViewComboBoxColumn { HeaderText = "Rank", Name = "Rank", FillWeight = 40, FlatStyle = FlatStyle.Flat };
+            foreach (var r in MissionData.Ranks) rk2.Items.Add(r);
+            rewards.Columns.Add(rk2);
+            rewards.Columns.Add(ItemCol());
+            foreach (var g in new[] { drops, rewards, kinds }) g.DataError += (s, e) => e.ThrowException = false;
+        }
+
+        // ---------------- maps ----------------
+
+        void FillMaps()
+        {
+            string q = search.Text.Trim().ToLowerInvariant();
+            maps.BeginUpdate();
+            maps.Items.Clear();
+            foreach (var m in mapFiles)
+            {
+                string code = m.File.Substring(6, 2), label = m.File.Replace("xf_sn_", "").Replace("_00", "") + "  " + (MissionData.MapNames.TryGetValue(m.File, out var n) ? n : AreaName(code));
+                if (q.Length > 0 && !label.ToLowerInvariant().Contains(q)) continue;
+                maps.Items.Add(new MapItem { Path = m.Path, File = m.File, Text = label });
+            }
+            maps.EndUpdate();
+        }
+
+        sealed class MapItem { public string Path, File, Text; public override string ToString() => Text; }
+
+        static string AreaName(string code)
+        {
+            switch (code)
+            {
+                case "cg": return "Guardians Colony"; case "cx": return "Parum city"; case "cy": return "Neudaiz city"; case "cm": return "rooms";
+                case "sn": return "corridors (Linear Line)"; case "sf": return "Raffon Meadow fields"; case "sk": return "Neudaiz forest"; case "sr": return "relics";
+                case "bs": return "boss arena"; default: return "area " + code;
+            }
+        }
+
+        MapData MapFor(string file)
+        {
+            var hit = mapFiles.FirstOrDefault(m => m.File == file);
+            return hit.Path == null ? null : MapData.Load(hit.Path);
+        }
+
+        void PreviewMap()
+        {
+            if (!(maps.SelectedItem is MapItem mi)) return;
+            var md = MapData.Load(mi.Path);
+            mapInfo.Text = mi.File + ": " + (md.Problem.Length > 0 ? md.Problem : md.Tris.Count + " floor and wall pieces, " + md.Route.Count + " route points") + "\nObjects it has: " + md.ObjectNote() +
+                "\nPlayer spawn: " + (MissionData.MapSpawns.TryGetValue(mi.File, out var sp) ? "found (" + sp.Name + " uses " + sp.X.ToString("0") + ", " + sp.Y.ToString("0") + ", " + sp.Z.ToString("0") + ")" : "not found in the map file");
+            if (current == null || current.Blocks.Count == 0 || tabs.SelectedIndex != 1)
+            {
+                sky.Map = md; sky.BlockNumber = -1; sky.Fit();
+            }
+        }
+
+        // ---------------- missions ----------------
+
+        /// <summary>The imported missions, then the server's own (each as its saved version when it has one).</summary>
+        IEnumerable<Mission> AllMissions() => imported.Concat(MissionData.BuiltIn.Where(b => !imported.Any(i => i.ServerOwn && i.Name == b.Name)));
+
+        void FillMissions()
+        {
+            filling = true;
+            var keep = current;
+            missions.Items.Clear();
+            foreach (var m in AllMissions()) missions.Items.Add(m);
+            if (keep != null && missions.Items.Contains(keep)) missions.SelectedItem = keep;
+            filling = false;
+        }
+
+        void NewMission()
+        {
+            var m = new Mission { Name = "New Mission " + (imported.Count + 1), Quest = MissionData.NextQuest(imported) };
+            var like = MissionData.BuiltIn.FirstOrDefault(b => b.Name == "Unsafe Passage");
+            foreach (var r in MissionData.Ranks)
+            {
+                var have = like?.Ranks.FirstOrDefault(x => x.Rank == r);
+                m.Ranks.Add(have != null ? new RankRow { Rank = r, RequiredLevel = have.RequiredLevel, EnemyLevel = have.EnemyLevel, Reward = have.Reward, PartyMin = have.PartyMin, PartyMax = have.PartyMax } : new RankRow { Rank = r });
+            }
+            if (MissionData.Counters.Count > 0) m.Counter = MissionData.Counters[0].Number;
+            m.FinishTo = m.CancelTo = MissionData.Counters.FirstOrDefault().Place is string p && p.Length > 0 ? p : "colony-4";
+            imported.Add(m);
+            FillMissions();
+            missions.SelectedItem = m;
+            Say("New mission: add its blocks from the map list, then place its spawn, enemies, boxes and doors.");
+        }
+
+        void CopyMission()
+        {
+            if (current == null) return;
+            var m = MissionData.Copy(current, current.Name + " (copy)");
+            m.Quest = MissionData.NextQuest(imported);
+            imported.Add(m);
+            FillMissions();
+            missions.SelectedItem = m;
+            Say("Copied. Give it a new name; it saves as a mission of its own (the original is not changed).");
+        }
+
+        void Open(Mission m)
+        {
+            current = m;
+            if (m == null) return;
+            missionGrid.SelectedObject = m;
+            missionGrid.Enabled = true;
+            FillRanks();
+            RefreshBlocks();
+            filling = true;
+            useCounter.Checked = m.NewCounter.Use;
+            counterGrid.SelectedObject = m.NewCounter;
+            counterGrid.Enabled = m.NewCounter.Use;
+            counterPick.SelectedIndex = MissionData.Counters.FindIndex(c => c.Number == m.Counter);
+            filling = false;
+            FillNpcs();
+            FillDrops();
+            if (m.Blocks.Count > 0) { blocks.SelectedIndex = 0; ShowBlock(1); }
+            else { sky.Mission = m; sky.Map = null; sky.Invalidate(); }
+            var off = FloorNotes(false);
+            if (off.Count > 0) Say(off.Count + " things in " + m.Name + " stand off the floor players walk on (first: " + off[0] + "). Save offers to put them on the floor.");
+            else if (m.ServerOwn) Say(m.Name + " is one of the server's own missions" + (m.Changed ? ", as your saved version" : "") + ". Change it and Save: the server plays your version in place of its own from its next start. Restore server's original puts its own back.");
+        }
+
+        void FillRanks()
+        {
+            if (current == null) return;
+            int top = Array.IndexOf(MissionData.Ranks, current.MaxRank);
+            foreach (var r in MissionData.Ranks.Take(top + 1)) if (!current.Ranks.Any(x => x.Rank == r)) current.Ranks.Add(new RankRow { Rank = r });
+            current.Ranks = current.Ranks.OrderBy(r => Array.IndexOf(MissionData.Ranks, r.Rank)).ToList();
+            ranks.DataSource = new BindingList<RankRow>(current.Ranks.Where(r => Array.IndexOf(MissionData.Ranks, r.Rank) <= top).ToList());
+            ranks.ReadOnly = false;
+        }
+
+        // ---------------- blocks ----------------
+
+        void RefreshBlocks()
+        {
+            filling = true;
+            int keep = blocks.SelectedIndex;
+            blocks.Items.Clear();
+            if (current != null) for (int i = 0; i < current.Blocks.Count; i++) blocks.Items.Add((i + 1) + ".  " + current.Blocks[i]);
+            if (keep >= 0 && keep < blocks.Items.Count) blocks.SelectedIndex = keep;
+            filling = false;
+        }
+
+        void AddBlock()
+        {
+            if (current == null) NewMission();
+            if (!(maps.SelectedItem is MapItem mi)) return;
+            var b = new Block { Map = mi.File, Title = "Block " + (current.Blocks.Count + 1) };
+            if (MissionData.MapSpawns.TryGetValue(mi.File, out var sp)) { b.X = sp.X; b.Y = sp.Y; b.Z = sp.Z; b.Facing = sp.Facing; b.SpawnFrom = "found: " + sp.Name + " starts players here"; }
+            else b.SpawnFrom = "not found in the map file: click Player spawn, then the map";
+            var prev = current.Blocks.LastOrDefault();
+            if (prev != null) b.Music = prev.Music;
+            if (string.IsNullOrEmpty(current.Location)) current.Location = MissionData.MapNames.TryGetValue(mi.File, out var n) ? n : AreaName(mi.File.Substring(6, 2));
+            current.Blocks.Add(b);
+            RefreshBlocks();
+            blocks.SelectedIndex = current.Blocks.Count - 1;
+            tabs.SelectedIndex = 1;
+            ShowBlock(current.Blocks.Count);
+            Say("Block " + current.Blocks.Count + " is " + mi.File + ". Player spawn: " + b.SpawnFrom + ".");
+        }
+
+        void MoveBlock(int by)
+        {
+            int i = blocks.SelectedIndex, j = i + by;
+            if (current == null || i < 0 || j < 0 || j >= current.Blocks.Count) return;
+            var b = current.Blocks[i]; current.Blocks[i] = current.Blocks[j]; current.Blocks[j] = b;
+            foreach (var p in current.Enemies.Cast<Placed>().Concat(current.Boxes).Concat(current.Doors)) p.Block = p.Block == i + 1 ? j + 1 : p.Block == j + 1 ? i + 1 : p.Block;
+            RefreshBlocks();
+            blocks.SelectedIndex = j;
+        }
+
+        void RemoveBlock()
+        {
+            int i = blocks.SelectedIndex;
+            if (current == null || i < 0) return;
+            if (MessageBox.Show(this, "Remove block " + (i + 1) + " and everything placed in it?", Text, MessageBoxButtons.YesNo) != DialogResult.Yes) return;
+            current.Blocks.RemoveAt(i);
+            current.Enemies.RemoveAll(p => p.Block == i + 1); current.Boxes.RemoveAll(p => p.Block == i + 1); current.Doors.RemoveAll(p => p.Block == i + 1);
+            foreach (var p in current.Enemies.Cast<Placed>().Concat(current.Boxes).Concat(current.Doors)) if (p.Block > i + 1) p.Block--;
+            RefreshBlocks();
+            ShowBlock(Math.Min(i + 1, current.Blocks.Count));
+        }
+
+        void ShowBlock(int n)
+        {
+            if (current == null || n < 1 || n > current.Blocks.Count) return;
+            var b = current.Blocks[n - 1];
+            blockGrid.SelectedObject = b;
+            blockGrid.Enabled = true;
+            filling = true;
+            int at = MissionData.Music.FindIndex(m => m.Track == b.Music);
+            music.SelectedIndex = at < 0 ? 0 : at + 1;
+            filling = false;
+            var md = MapFor(b.Map);
+            sky.Mission = current; sky.Map = md; sky.BlockNumber = n; sky.Selected = null;
+            sky.Fit();
+            FillThings();
+        }
+
+        int Block => Math.Max(1, blocks.SelectedIndex + 1);
+
+        // ---------------- things in a block ----------------
+
+        void FillThings()
+        {
+            if (current == null) return;
+            filling = true;
+            var keep = things.SelectedItem;
+            things.Items.Clear();
+            foreach (var t in current.Enemies.Where(x => x.Block == Block)) things.Items.Add(t);
+            foreach (var t in current.Boxes.Where(x => x.Block == Block)) things.Items.Add(t);
+            foreach (var t in current.Doors.Where(x => x.Block == Block)) things.Items.Add(t);
+            if (keep != null && things.Items.Contains(keep)) things.SelectedItem = keep;
+            filling = false;
+        }
+
+        void Select(object o)
+        {
+            sky.Selected = o;
+            sky.Invalidate();
+            if (o is Block b) { tabs.SelectedIndex = 1; blockGrid.SelectedObject = b; return; }
+            if (o is NewCounter) { tabs.SelectedIndex = 4; return; }
+            if (o is Npc n) { tabs.SelectedIndex = 4; npcs.SelectedItem = n; return; }
+            if (o == null) return;
+            tabs.SelectedIndex = 2;
+            filling = true; things.SelectedItem = o; filling = false;
+            thingGrid.SelectedObject = o;
+            thingGrid.Enabled = true;
+            FillKinds(o as EnemyGroup);
+        }
+
+        void FillKinds(EnemyGroup g)
+        {
+            filling = true;
+            kinds.Rows.Clear();
+            kinds.Enabled = g != null;
+            if (g != null) foreach (var k in g.Enemies) kinds.Rows.Add(MissionData.Enemies.Any(e => e.Id == k.Enemy) ? k.Enemy : null, k.Count);
+            filling = false;
+        }
+
+        void ReadKinds()
+        {
+            if (filling || !(thingGrid.SelectedObject is EnemyGroup g)) return;
+            g.Enemies = kinds.Rows.Cast<DataGridViewRow>().Where(r => !r.IsNewRow && r.Cells[0].Value != null)
+                .Select(r => new EnemyKind { Enemy = (string)r.Cells[0].Value, Count = int.TryParse(Convert.ToString(r.Cells[1].Value), out int c) ? Math.Max(1, c) : 1 }).ToList();
+            thingGrid.Refresh(); FillThings(); sky.Invalidate();
+        }
+
+        string NextId(string stem, IEnumerable<string> have)
+        {
+            var set = new HashSet<string>(have);
+            for (int i = 1; ; i++) if (!set.Contains(stem + i)) return stem + i;
+        }
+
+        void PlaceAt(float x, float y, float z)
+        {
+            if (current == null) return;
+            string tool = sky.Tool;
+            if (sky.BlockNumber <= 0 && tool != "counter" && tool != "npc") { Say("Pick a block of the mission first (Blocks tab)."); return; }
+            if (sky.BlockNumber > 0 && (tool == "counter" || tool == "npc")) { Say("Counters and NPCs stand in a lobby: pick one on the Counter tab and press Show this lobby."); return; }
+            Placed made = null;
+            switch (tool)
+            {
+                case "spawn":
+                    var b = current.Blocks[Block - 1];
+                    b.X = x; b.Y = y; b.Z = z; b.SpawnFrom = "set on the sky view";
+                    blockGrid.Refresh(); sky.Invalidate();
+                    Say("Block " + Block + "'s player spawn is at " + x.ToString("0") + ", " + y.ToString("0") + ", " + z.ToString("0") + ".");
+                    return;
+                case "enemies":
+                    var first = MissionData.Enemies.FirstOrDefault().Id ?? "pannon";
+                    made = new EnemyGroup { Id = NextId("b" + Block + "-fight-", current.Enemies.Select(e => e.Id)), Wake = (float)wake.Value, Walk = (float)walk.Value,
+                        Enemies = new List<EnemyKind> { new EnemyKind { Enemy = first, Count = 3 } } };
+                    current.Enemies.Add((EnemyGroup)made);
+                    break;
+                case "box":
+                    var models = MissionData.BoxModels(current.Blocks[Block - 1].Map);
+                    var inBlock = current.Boxes.Where(o => o.Block == Block).ToList();
+                    made = new BoxSpot { Id = NextId("b" + Block + "-box-", current.Boxes.Select(o => o.Id)), Model = models.FirstOrDefault(mm => mm != 0 && mm < 30), Slot = NextSlot(inBlock),
+                        DropType = inBlock.Count % 2 };
+                    current.Boxes.Add((BoxSpot)made);
+                    break;
+                case "next": case "back": case "start": case "end": case "door": case "warp":
+                    made = new DoorSpot { Id = NextId("b" + Block + "-" + tool + "-", current.Doors.Select(o => o.Id)), Kind = tool };
+                    current.Doors.Add((DoorSpot)made);
+                    break;
+                case "arrive":
+                    if (sky.Selected is DoorSpot w && w.Kind == "warp" || sky.Selected is DoorSpot w2 && (w2.Kind == "next" || w2.Kind == "back"))
+                    {
+                        var d = (DoorSpot)sky.Selected;
+                        d.ArriveX = x; d.ArriveY = y; d.ArriveZ = z;
+                        thingGrid.Refresh(); sky.Invalidate();
+                        Say(d.Id + " now sends players to " + x.ToString("0") + ", " + y.ToString("0") + ", " + z.ToString("0") + ".");
+                    }
+                    else Say("Select a warp pad first (Select / move, then click it), then Warp arrival and click where it sends players.");
+                    return;
+                case "counter":
+                    current.NewCounter.Use = true; current.NewCounter.Place = sky.LobbyPlace; current.NewCounter.X = x; current.NewCounter.Y = y; current.NewCounter.Z = z;
+                    filling = true; useCounter.Checked = true; filling = false; counterGrid.Enabled = true; counterGrid.Refresh(); sky.Invalidate();
+                    Say("The counter's door stands at " + x.ToString("0") + ", " + y.ToString("0") + ", " + z.ToString("0") + " in " + sky.LobbyPlace + ". Set the way it faces on the Counter tab.");
+                    return;
+                case "npc":
+                    var n = new Npc { Place = sky.LobbyPlace, Block = 0, X = x, Y = y, Z = z, Model = MissionData.NpcModels.FirstOrDefault().Model };
+                    current.Npcs.Add(n);
+                    FillNpcs(); npcs.SelectedItem = n; sky.Invalidate();
+                    return;
+            }
+            if (made == null) return;
+            made.Block = Block; made.X = x; made.Y = y; made.Z = z;
+            FillThings();
+            Select(made);
+            Say(made.Label + " placed in block " + Block + ".");
+        }
+
+        static int NextSlot(List<BoxSpot> inBlock)
+        {
+            var used = new HashSet<int>(inBlock.Select(b => b.Slot));
+            for (int s = 768; s <= 1023; s++) if (!used.Contains(s)) return s;
+            return 1023;
+        }
+
+        void DeleteSelected()
+        {
+            if (current == null) return;
+            switch (sky.Selected ?? things.SelectedItem)
+            {
+                case EnemyGroup g: current.Enemies.Remove(g); break;
+                case BoxSpot b: current.Boxes.Remove(b); break;
+                case DoorSpot d: current.Doors.Remove(d); break;
+                case Npc n: current.Npcs.Remove(n); FillNpcs(); break;
+                default: return;
+            }
+            sky.Selected = null; thingGrid.SelectedObject = null;
+            FillThings(); sky.Invalidate();
+        }
+
+        MapData CurrentMap() => current == null || current.Blocks.Count == 0 ? null : MapFor(current.Blocks[Block - 1].Map);
+        bool CanChange() { if (current == null || current.Blocks.Count == 0) return false; return true; }
+
+        void AutoBoxes()
+        {
+            var md = CurrentMap();
+            if (!CanChange() || md == null || md.Tris.Count == 0) return;
+            int n = Auto.Boxes(current, Block, md).Count;
+            FillThings(); sky.Invalidate();
+            Say(n + " boxes placed on open ground by the enemy groups of block " + Block + ". Move or delete any you don't want.");
+        }
+
+        void AutoDoors()
+        {
+            var md = CurrentMap();
+            if (!CanChange() || md == null) return;
+            if (md.Route.Count == 0) { Say("This map has no walking routes to put doors on: place them by hand."); return; }
+            var add = Auto.Doors(current, Block, md);
+            FillThings(); sky.Invalidate();
+            Say(add.Count == 0 ? "Block " + Block + " already has its doors." : add.Count + " doors placed at the ends of block " + Block + "'s routes (" + string.Join(", ", add.Select(a => a.Kind)) + "). Move them to the real doorways.");
+        }
+
+        void AutoFill()
+        {
+            var md = CurrentMap();
+            if (!CanChange() || md == null) return;
+            string said = Auto.FillBlock(current, Block, md, (float)wake.Value, (float)walk.Value);
+            blockGrid.Refresh(); FillThings(); sky.Invalidate();
+            Say("Auto-fill " + said + ". These are suggestions from the map's routes and floor: check them on the sky view.");
+        }
+
+        // ---------------- counter and NPCs ----------------
+
+        void FillNpcs()
+        {
+            npcs.Items.Clear();
+            if (current != null) foreach (var n in current.Npcs) npcs.Items.Add(n);
+        }
+
+        void ShowLobby()
+        {
+            if (current == null || lobbyPick.SelectedIndex < 0) return;
+            var l = MissionData.Lobbies[lobbyPick.SelectedIndex];
+            var file = MissionData.MapSpawns.FirstOrDefault(kv => kv.Value.Name == l.Name).Key;
+            var md = file != null ? MapFor(file) : null;
+            if (md == null) { Say("The map of " + l.Name + " wasn't found."); return; }
+            sky.Mission = current; sky.Map = md; sky.BlockNumber = 0; sky.LobbyPlace = l.Id; sky.Fit();
+            Say("Lobby " + l.Name + ": Place Counter or NPC, then click. Blocks tab takes you back to the mission's blocks.");
+        }
+
+        // ---------------- drops and rewards ----------------
+
+        void FillDrops()
+        {
+            drops.Rows.Clear(); rewards.Rows.Clear();
+            if (current == null) return;
+            string ItemText(string code) { var i = MissionData.Items.FirstOrDefault(x => x.Code.Equals(code, StringComparison.OrdinalIgnoreCase)); return i.Code == null ? null : i.Code + "  " + i.Name; }
+            foreach (var d in current.Drops) drops.Rows.Add(d.Kind, d.From, ItemText(d.Item), d.Percent, d.Amount, d.Rank);
+            foreach (var r in current.Rewards) rewards.Rows.Add(r.Rank, ItemText(r.Item));
+            drops.ReadOnly = rewards.ReadOnly = false;
+        }
+
+        void ReadDrops()
+        {
+            if (current == null) return;
+            (string Code, string Name) Item(object v) { var s = Convert.ToString(v) ?? ""; int sp = s.IndexOf("  "); return sp < 0 ? (s, s) : (s.Substring(0, sp), s.Substring(sp + 2)); }
+            current.Drops = drops.Rows.Cast<DataGridViewRow>().Where(r => !r.IsNewRow && r.Cells["Item"].Value != null).Select(r =>
+            {
+                var it = Item(r.Cells["Item"].Value);
+                return new DropRow { Kind = Convert.ToString(r.Cells["Kind"].Value ?? "enemy"), From = Convert.ToString(r.Cells["From"].Value ?? "*"), Item = it.Code, Name = it.Name,
+                    Percent = double.TryParse(Convert.ToString(r.Cells["Percent"].Value), out double p) ? p : 10, Amount = int.TryParse(Convert.ToString(r.Cells["Amount"].Value), out int a) ? a : 1,
+                    Rank = Convert.ToString(r.Cells["Rank"].Value ?? "All") };
+            }).ToList();
+            current.Rewards = rewards.Rows.Cast<DataGridViewRow>().Where(r => !r.IsNewRow && r.Cells[1].Value != null).Select(r =>
+            {
+                var it = Item(r.Cells[1].Value);
+                return new RewardRow { Rank = Convert.ToString(r.Cells[0].Value ?? "C"), Item = it.Code, Name = it.Name };
+            }).ToList();
+        }
+
+        // ---------------- check, save, delete ----------------
+
+        bool ShowProblems(bool always)
+        {
+            if (current == null) return false;
+            ReadDrops();
+            var p = MissionData.Check(current, imported);
+            var hard = p.Where(x => !x.Contains("fine if you want that")).ToList();
+            if (p.Count == 0) { if (always) MessageBox.Show(this, current.Name + " is ready: nothing in the way.", "Check"); return true; }
+            MessageBox.Show(this, string.Join("\n\n", p), hard.Count == 0 ? "Check: only notes" : "Check: " + hard.Count + " to fix before it can play", MessageBoxButtons.OK, hard.Count == 0 ? MessageBoxIcon.Information : MessageBoxIcon.Warning);
+            return hard.Count == 0;
+        }
+
+        /// <summary>
+        /// Save: asks before replacing a mission already saved under this name (or a renamed one), saves even with problems when asked to (the server
+        /// leaves such a mission out and its log says why, until they are fixed), then reads it back from MongoDB to show what is there.
+        /// </summary>
+        void Save()
+        {
+            if (current == null) { Say("Pick a mission or press New mission first."); return; }
+            Validate();                     // the box being typed in counts too
+            foreach (var g in new[] { ranks, kinds, drops, rewards }) g.EndEdit();
+            ReadKinds();
+            var off = FloorNotes(false);
+            if (off.Count > 0)
+            {
+                var put = MessageBox.Show(this, off.Count + " things stand well above or below the floor players walk on, so players can't reach them (a door or way out up there never opens):\n\n" +
+                    string.Join("\n", off.Take(12)) + (off.Count > 12 ? "\n..." : "") + "\n\nPut them on the floor now?", "Save", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);
+                if (put == DialogResult.Cancel) return;
+                if (put == DialogResult.Yes) { FloorNotes(true); blockGrid.Refresh(); thingGrid.Refresh(); sky.Invalidate(); }
+            }
+            if (current.ServerOwn && MessageBox.Show(this, "Save over the server's own " + current.Name + "?\n\nFrom the server's next start, players get your version in place of the server's. " +
+                    "Restore server's original puts the server's own back any time.", "Save over the server's mission", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+            if (!mongoOk)
+            {
+                try { var have = MissionData.LoadImported(); imported = have.Concat(imported.Where(m => !have.Any(h => h.Name == m.Name))).ToList(); mongoOk = true; FillMissions(); }
+                catch (Exception e) { MessageBox.Show(this, "MongoDB doesn't answer at " + MissionData.MongoHost + ":" + MissionData.MongoPort + ", so nothing was saved (" + e.Message + ").", "Save"); return; }
+            }
+            ReadDrops();
+            var problems = MissionData.Check(current, imported);
+            var hard = problems.Where(x => !x.Contains("fine if you want that")).ToList();
+            if (hard.Count > 0 && MessageBox.Show(this, string.Join("\n\n", hard) + "\n\nSave it anyway? It is kept in MongoDB, but the server leaves it out (and its log says why) until these are fixed.",
+                    "Save: " + hard.Count + " to fix", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) return;
+
+            bool exists;
+            try { exists = MissionData.Saved(current.Name); }
+            catch (Exception e) { MessageBox.Show(this, "MongoDB couldn't be read, so nothing was saved: " + e.Message, "Save"); return; }
+            var twin = imported.FirstOrDefault(m => m != current && m.Name.Equals(current.Name, StringComparison.OrdinalIgnoreCase));
+            string savedName = current.SavedAs, old = savedName;
+            if (exists && !current.ServerOwn)
+            {
+                if (MessageBox.Show(this, "\"" + current.Name + "\" is already saved in MongoDB. Replace it with what you have here now?", "Save and replace",
+                        MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+                old = null;
+            }
+            else if (!current.ServerOwn && savedName != null && savedName != current.Name)
+            {
+                var r = MessageBox.Show(this, "This mission was saved as \"" + savedName + "\". Rename it to \"" + current.Name + "\"?\n\nYes: rename (the old name is removed).\nNo: keep both (save a new mission).",
+                    "Save", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+                if (r == DialogResult.Cancel) return;
+                if (r == DialogResult.No) { old = null; current.Quest = 0; }
+            }
+            if (twin != null && twin.Quest != 0) current.Quest = twin.Quest;     // replacing it: it keeps its quest number
+            if (current.ServerOwn) old = null;                                     // the server's own mission: its name and quest numbers stay the server's
+            else if (current.Quest == 0 || imported.Any(m => m != current && m != twin && m.Quest == current.Quest)) current.Quest = MissionData.NextQuest(imported.Where(m => m != current && m != twin));
+            try
+            {
+                MissionData.Save(current, old);
+                if (twin != null) imported.Remove(twin);
+                if (!imported.Contains(current)) imported.Add(current);
+                current.SavedAs = current.Name;
+                current.Changed = current.ServerOwn;
+                current.HadOwnDrops = current.Drops.Count > 0;
+                var back = MissionData.LoadImported().FirstOrDefault(m => m.Name == current.Name);
+                FillMissions();
+                missionGrid.Refresh(); thingGrid.Refresh();
+                if (back == null) { MessageBox.Show(this, "MongoDB took the save, but reading " + current.Name + " back found nothing. Check MongoDB (" + MissionData.MongoDb + "-Missions).", "Save"); return; }
+                string what = back.Blocks.Count + " blocks, " + back.Enemies.Count + " enemy groups, " + back.Boxes.Count + " boxes, " + back.Doors.Count + " doors, " + back.Rewards.Count + " rewards" +
+                    (back.Drops.Count > 0 ? ", " + back.Drops.Count + " drops" : "");
+                bool same = back.Blocks.Count == current.Blocks.Count && back.Enemies.Count == current.Enemies.Count && back.Boxes.Count == current.Boxes.Count && back.Doors.Count == current.Doors.Count;
+                Say((same ? "Saved and read back from MongoDB: " : "Saved, but MongoDB reads back differently: ") + current.Name + " (" + what + ")" +
+                    (hard.Count > 0 ? (current.ServerOwn ? ". Until the check's problems are fixed the server plays its own." : ". The server leaves it out until the check's problems are fixed.")
+                        : current.ServerOwn ? ". The server plays your version in place of its own from its next start." : ". The server plays it from its next start."));
+                MessageBox.Show(this, (same ? "Saved in MongoDB (" + MissionData.MongoDb + "-Missions) and read back: " : "Saved, but reading it back from MongoDB gives: ") + what + "." +
+                    (hard.Count > 0 ? (current.ServerOwn ? "\n\nUntil the check's problems are fixed the server plays its own " + current.Name + "." : "\n\nThe server leaves it out until the check's problems are fixed.")
+                        : current.ServerOwn ? "\n\nThe server plays your version of " + current.Name + " in place of its own from its next start." : "\n\nThe server plays it from its next start."), "Saved");
+                FillMissions();
+                missions.SelectedItem = current;
+            }
+            catch (Exception e) { MessageBox.Show(this, "Saving failed: " + e.Message, "Save", MessageBoxButtons.OK, MessageBoxIcon.Error); }
+        }
+
+        /// <summary>A server mission's saved version taken out of MongoDB: the server plays its own again from its next start.</summary>
+        void RestoreOriginal()
+        {
+            if (current == null || !current.ServerOwn) { Say("Pick one of the server's own missions (Unsafe Passage, Mad Creatures, Plains Overlord): only they have an original to restore."); return; }
+            if (!current.Changed && current.SavedAs == null) { Say(current.Name + " is still the server's own: there is nothing to restore."); return; }
+            if (MessageBox.Show(this, "Put the server's own " + current.Name + " back?\n\nYour saved version is taken out of MongoDB, and its boxes go back to what they were before your first save over it. " +
+                    "The server plays its own from its next start.", "Restore server's original", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+            try { MissionData.Delete(current.Name, true, current.HadOwnDrops, current.City); }
+            catch (Exception e) { MessageBox.Show(this, "Restoring failed: " + e.Message, Text); return; }
+            string name = current.Name;
+            imported.Remove(current);
+            current = null;
+            FillMissions();
+            var own = MissionData.BuiltIn.FirstOrDefault(b => b.Name == name);
+            if (own != null) missions.SelectedItem = own;
+            Say("Restored: the server plays its own " + name + " from its next start." + (own != null && own.Changed ? " (This list shows the server's own once the server has started again.)" : ""));
+        }
+
+        readonly Dictionary<string, MapData> floorMaps = new Dictionary<string, MapData>();
+
+        /// <summary>
+        /// Spawns, enemy groups, boxes and doors standing more than 30 above or below the floor players walk on (MapData.Ground), so out of reach:
+        /// a door up on a corridor's roof never opens (creator 2026-11-13: Unsafe Passage's way out and end door). With put, each is set on that floor.
+        /// </summary>
+        List<string> FloorNotes(bool put)
+        {
+            var notes = new List<string>();
+            if (current == null) return notes;
+            for (int i = 0; i < current.Blocks.Count; i++)
+            {
+                var b = current.Blocks[i];
+                if (!floorMaps.TryGetValue(b.Map, out var md)) floorMaps[b.Map] = md = MapFor(b.Map);
+                if (md == null) continue;
+                var g = md.Ground(b.X, b.Z, b.Y);
+                if (g.HasValue && Math.Abs(g.Value - b.Y) > 30) { notes.Add("Block " + (i + 1) + "'s player spawn is " + Math.Abs(b.Y - g.Value).ToString("0") + (b.Y > g.Value ? " up" : " down")); if (put) b.Y = g.Value; }
+                foreach (var p in current.Enemies.Cast<Placed>().Concat(current.Boxes).Concat(current.Doors).Where(p => p.Block == i + 1))
+                {
+                    var f = md.Ground(p.X, p.Z, p.Y);
+                    if (!f.HasValue || Math.Abs(f.Value - p.Y) <= 30) continue;
+                    notes.Add("block " + (i + 1) + ": " + p.Label + " is " + Math.Abs(p.Y - f.Value).ToString("0") + (p.Y > f.Value ? " up" : " down"));
+                    if (put) p.Y = f.Value;
+                }
+            }
+            return notes;
+        }
+
+        void DeleteMission()
+        {
+            if (current != null && current.ServerOwn) { RestoreOriginal(); return; }
+            if (current == null) return;
+            if (MessageBox.Show(this, "Delete " + current.Name + " from MongoDB (its blocks, enemies, doors, boxes, drops and rewards)?", Text, MessageBoxButtons.YesNo) != DialogResult.Yes) return;
+            try { if (current.SavedAs != null) MissionData.Delete(current.SavedAs); }
+            catch (Exception e) { MessageBox.Show(this, "Deleting failed: " + e.Message, Text); return; }
+            imported.Remove(current);
+            current = null;
+            FillMissions();
+            Say("Deleted.");
+        }
+    }
+}

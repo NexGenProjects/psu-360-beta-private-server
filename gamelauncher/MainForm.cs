@@ -1,0 +1,265 @@
+using System;
+using System.Diagnostics;
+using System.Drawing;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Net.NetworkInformation;
+using System.Net.Sockets;
+using System.Text;
+using System.Threading;
+using System.Windows.Forms;
+
+namespace GameLauncher
+{
+    /// <summary>The launcher window: start the server alone, the game with a server on this PC, or the game joining a server. No countdown.</summary>
+    public sealed class MainForm : Form
+    {
+        public static readonly Color Back = Color.FromArgb(24, 28, 38), Panel = Color.FromArgb(36, 42, 56), Accent = Color.FromArgb(64, 150, 230), Text1 = Color.FromArgb(230, 234, 242), Text2 = Color.FromArgb(150, 160, 178);
+
+        readonly Store store = Store.Load();
+        readonly Button serverBtn, playBtn, joinBtn, stopBtn, gear;
+        readonly TextBox address = new TextBox();
+        readonly Label status = new Label();
+        readonly TextBox log = new TextBox();
+        readonly System.Windows.Forms.Timer tail = new System.Windows.Forms.Timer { Interval = 1000 };
+        Process server, game;
+        bool ownServer;
+        LocalUpdateCheck updateCheck;
+        long logAt = -1;
+
+        public MainForm()
+        {
+            Ports.Load();
+            Text = "PSU Game Launcher";
+            ClientSize = new Size(680, 520);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
+            StartPosition = FormStartPosition.CenterScreen;
+            BackColor = Back;
+            ForeColor = Text1;
+            Font = new Font("Segoe UI", 10f);
+            try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
+
+            var title = new Label { Text = "Phantasy Star Universe", Font = new Font("Segoe UI", 20f, FontStyle.Bold), AutoSize = true, Location = new Point(22, 14) };
+            var sub = new Label { Text = "360 online beta · private server", ForeColor = Text2, AutoSize = true, Location = new Point(26, 56) };
+            gear = Flat("⚙", new Rectangle(620, 18, 42, 42), Panel);
+            gear.Font = new Font("Segoe UI Symbol", 18f);
+            new ToolTip().SetToolTip(gear, "Settings");
+
+            serverBtn = Flat("Start server", new Rectangle(22, 96, 200, 64), Panel);
+            playBtn = Flat("Play", new Rectangle(240, 96, 200, 64), Accent);
+            var serverHint = Hint("Hosts for you and friends, no game window", 22, 164, 200);
+            var playHint = Hint("Hosts a server on this PC and starts the game", 240, 164, 200);
+
+            var joinLabel = new Label { Text = "Join a server (IP address or name):", AutoSize = true, Location = new Point(22, 206) };
+            address.SetBounds(22, 232, 418, 30);
+            address.BackColor = Panel; address.ForeColor = Text1; address.BorderStyle = BorderStyle.FixedSingle;
+            address.Font = new Font("Segoe UI", 12f);
+            address.Text = store.LastServer;
+            joinBtn = Flat("Join", new Rectangle(458, 228, 100, 36), Accent);
+            stopBtn = Flat("Stop", new Rectangle(570, 228, 92, 36), Color.FromArgb(150, 60, 60));
+            stopBtn.Enabled = false;
+
+            status.SetBounds(22, 276, 640, 44);
+            status.Font = new Font("Segoe UI", 10.5f, FontStyle.Bold);
+            status.Text = "Ready.";
+            log.SetBounds(22, 324, 640, 180);
+            log.Multiline = true; log.ReadOnly = true; log.ScrollBars = ScrollBars.Vertical;
+            log.BackColor = Color.FromArgb(16, 18, 26); log.ForeColor = Text2; log.BorderStyle = BorderStyle.None;
+            log.Font = new Font("Consolas", 8.5f);
+            Controls.AddRange(new Control[] { title, sub, gear, serverBtn, playBtn, serverHint, playHint, joinLabel, address, joinBtn, stopBtn, status, log });
+
+            serverBtn.Click += (o, e) => StartServerOnly();
+            playBtn.Click += (o, e) => Play();
+            joinBtn.Click += (o, e) => Join();
+            address.KeyDown += (o, e) => { if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; Join(); } };
+            stopBtn.Click += (o, e) => StopAll();
+            gear.Click += (o, e) => { using (var f = new SettingsForm(store)) f.ShowDialog(this); };
+            tail.Tick += (o, e) => TailServerLog();
+            FormClosing += OnClosingAsked;
+        }
+
+        static Button Flat(string text, Rectangle r, Color back)
+        {
+            var b = new Button { Text = text, Bounds = r, FlatStyle = FlatStyle.Flat, BackColor = back, ForeColor = Text1, Cursor = Cursors.Hand };
+            b.FlatAppearance.BorderSize = 0;
+            b.Font = new Font("Segoe UI", 11f, FontStyle.Bold);
+            return b;
+        }
+
+        static Label Hint(string text, int x, int y, int w) => new Label { Text = text, ForeColor = Text2, Font = new Font("Segoe UI", 8.5f), Bounds = new Rectangle(x, y, w, 34) };
+
+        void Say(string line)
+        {
+            if (log.TextLength > 60000) log.Text = log.Text.Substring(30000);
+            log.AppendText(line + Environment.NewLine);
+        }
+
+        void Busy(bool running)
+        {
+            serverBtn.Enabled = playBtn.Enabled = joinBtn.Enabled = !running;
+            address.ReadOnly = running;
+            stopBtn.Enabled = running;
+        }
+
+        /// <summary>The settings go into the files before the emulator reads them.</summary>
+        void ApplySettings()
+        {
+            foreach (var n in Apply.All(store, Runner.EmulatorRunning())) Say(n);
+        }
+
+        bool ServerAlreadyHere() => Runner.PortAnswers(Ports.Api);
+
+        void StartServerOnly()
+        {
+            if (ServerAlreadyHere()) { status.Text = "A server is already running on this PC."; return; }
+            try
+            {
+                StartOwnServer();
+                Busy(true);
+                status.Text = "Server running. Friends join with: " + LocalAddresses();
+            }
+            catch (Exception e) { status.Text = "Could not start the server: " + e.Message; }
+        }
+
+        void StartOwnServer()
+        {
+            server = Runner.StartServer();
+            ownServer = true;
+            server.EnableRaisingEvents = true;
+            server.Exited += (o, e) => BeginInvoke((Action)(() =>
+            {
+                if (!ownServer) return;
+                Say("The server stopped (exit code " + SafeExit(server) + ").");
+                ownServer = false;
+                if (game == null || game.HasExited) { Busy(false); status.Text = "Server stopped."; }
+            }));
+            logAt = -1;
+            tail.Start();
+            Say("Server started from " + Paths.ServerExe);
+        }
+
+        static string SafeExit(Process p) { try { return p.ExitCode.ToString(); } catch { return "?"; } }
+
+        void Play()
+        {
+            Busy(true);
+            status.Text = "Starting the server…";
+            bool already = ServerAlreadyHere();
+            try { if (!already) StartOwnServer(); else Say("Using the server already running on this PC."); }
+            catch (Exception e) { status.Text = "Could not start the server: " + e.Message; Busy(false); return; }
+            new Thread(() =>
+            {
+                for (int i = 0; i < 60 && !ServerAlreadyHere(); i++) Thread.Sleep(500);
+                BeginInvoke((Action)(() =>
+                {
+                    if (!ServerAlreadyHere()) { status.Text = "The server did not start. See the log below."; StopAll(); return; }
+                    LaunchGame("127.0.0.1", "Playing on this PC. Friends join with: " + LocalAddresses());
+                }));
+            }) { IsBackground = true }.Start();
+        }
+
+        void Join()
+        {
+            string typed = address.Text.Trim();
+            if (typed.Length == 0) { status.Text = "Type the server's IP address first."; address.Focus(); return; }
+            string ip;
+            try { ip = Runner.Resolve(typed); }
+            catch (Exception e) { status.Text = "Could not find " + typed + ": " + e.Message; return; }
+            store.LastServer = typed;
+            store.Save();
+            Busy(true);
+            updateCheck = new LocalUpdateCheck();
+            if (!updateCheck.Start(Ports.Patch)) { updateCheck = null; Say("The update check is already answered on this PC."); }
+            LaunchGame(ip, "Joining " + typed + " (" + ip + ")");
+        }
+
+        void LaunchGame(string server, string what)
+        {
+            try
+            {
+                ApplySettings();
+                game = Runner.StartGame(server);
+                game.EnableRaisingEvents = true;
+                game.Exited += (o, e) => BeginInvoke((Action)GameClosed);
+                status.Text = what;
+                Say("Game started (server " + server + ").");
+            }
+            catch (Exception e)
+            {
+                status.Text = "Could not start the game: " + e.Message;
+                StopAll();
+            }
+        }
+
+        void GameClosed()
+        {
+            Say("The game closed.");
+            game = null;
+            updateCheck?.Stop();
+            updateCheck = null;
+            // Play started a server just for this game: it goes with it. A server started with "Start server" stays.
+            StopAll();
+            status.Text = "Ready.";
+        }
+
+        void StopAll()
+        {
+            if (game != null && !game.HasExited) { try { game.Kill(); } catch { } }
+            game = null;
+            updateCheck?.Stop();
+            updateCheck = null;
+            if (ownServer && server != null && !server.HasExited) { ownServer = false; try { server.Kill(); } catch { } Say("Server stopped."); }
+            ownServer = false;
+            server = null;
+            tail.Stop();
+            Busy(false);
+            status.Text = "Ready.";
+        }
+
+        void OnClosingAsked(object sender, FormClosingEventArgs e)
+        {
+            bool running = (game != null && !game.HasExited) || (ownServer && server != null && !server.HasExited);
+            if (running && MessageBox.Show(this, "Closing the launcher also closes the game and server it started. Close it?", "PSU Game Launcher",
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) { e.Cancel = true; return; }
+            StopAll();
+        }
+
+        /// <summary>The server's own log, shown as it grows.</summary>
+        void TailServerLog()
+        {
+            string path = Path.Combine(Paths.DataDir, "server.log");
+            try
+            {
+                if (!File.Exists(path)) return;
+                using (var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+                {
+                    if (logAt < 0 || logAt > fs.Length) logAt = Math.Max(0, fs.Length - 4000);
+                    if (fs.Length == logAt) return;
+                    fs.Seek(logAt, SeekOrigin.Begin);
+                    var bytes = new byte[fs.Length - logAt];
+                    int n = fs.Read(bytes, 0, bytes.Length);
+                    logAt += n;
+                    foreach (var line in Encoding.UTF8.GetString(bytes, 0, n).Split('\n'))
+                        if (line.Trim().Length > 0) Say(line.TrimEnd('\r'));
+                }
+            }
+            catch { }
+        }
+
+        static string LocalAddresses()
+        {
+            try
+            {
+                var ips = NetworkInterface.GetAllNetworkInterfaces()
+                    .Where(n => n.OperationalStatus == OperationalStatus.Up && n.NetworkInterfaceType != NetworkInterfaceType.Loopback)
+                    .SelectMany(n => n.GetIPProperties().UnicastAddresses)
+                    .Where(a => a.Address.AddressFamily == AddressFamily.InterNetwork && !a.Address.ToString().StartsWith("169.254"))
+                    .Select(a => a.Address.ToString()).Distinct().ToList();
+                return ips.Count > 0 ? string.Join(" or ", ips) : "this PC's IP address";
+            }
+            catch { return "this PC's IP address"; }
+        }
+    }
+}

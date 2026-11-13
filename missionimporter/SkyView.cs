@@ -1,0 +1,217 @@
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Linq;
+using System.Windows.Forms;
+
+namespace MissionImporter
+{
+    /// <summary>
+    /// The 2D sky view: a block's map from above, its player spawn, enemy groups (with their wake and walk circles), boxes, doors, warps and NPCs.
+    /// Left click places what the tool bar picked (or picks and drags a thing in Select); right drag or the middle button moves the view; the wheel zooms.
+    /// </summary>
+    public sealed class SkyView : Control
+    {
+        public MapData Map;
+        public Mission Mission;
+        public int BlockNumber = 1;          // 0 = a lobby (the counter and NPCs)
+        public string LobbyPlace;
+        public string Tool = "select";
+        public bool ShowRoute = true;
+        public object Selected;
+        public event Action<float, float, float> Placed;      // x, y, z on the floor
+        public event Action<object> Picked;
+        public event Action Moved;
+
+        float cx, cz, zoom = 0.5f;
+        Point last;
+        bool panning, dragging;
+
+        public SkyView()
+        {
+            DoubleBuffered = true;
+            BackColor = Color.FromArgb(18, 20, 26);
+            SetStyle(ControlStyles.Selectable, true);
+        }
+
+        public void Fit()
+        {
+            if (Map == null || Map.MinX == float.MaxValue) return;
+            cx = (Map.MinX + Map.MaxX) / 2; cz = (Map.MinZ + Map.MaxZ) / 2;
+            zoom = Math.Min(Width / Math.Max(1, Map.MaxX - Map.MinX), Height / Math.Max(1, Map.MaxZ - Map.MinZ)) * 0.92f;
+            Invalidate();
+        }
+
+        public void CenterOn(float x, float z) { cx = x; cz = z; Invalidate(); }
+
+        PointF Screen(float x, float z) => new PointF(Width / 2f + (x - cx) * zoom, Height / 2f + (z - cz) * zoom);
+        (float X, float Z) World(Point p) => (cx + (p.X - Width / 2f) / zoom, cz + (p.Y - Height / 2f) / zoom);
+
+        IEnumerable<Placed> Things()
+        {
+            if (Mission == null) yield break;
+            if (BlockNumber > 0)
+            {
+                foreach (var g in Mission.Enemies.Where(x => x.Block == BlockNumber)) yield return g;
+                foreach (var b in Mission.Boxes.Where(x => x.Block == BlockNumber)) yield return b;
+                foreach (var d in Mission.Doors.Where(x => x.Block == BlockNumber)) yield return d;
+            }
+            else foreach (var n in Mission.Npcs.Where(x => x.Place == LobbyPlace)) yield return n;
+        }
+
+        protected override void OnPaint(PaintEventArgs e)
+        {
+            var g = e.Graphics;
+            g.Clear(BackColor);
+            if (Map == null) { TextOut(g, "Pick a block (or a map) to see it from above.", 12, 12); return; }
+            if (Map.Tris.Count == 0) { TextOut(g, Map.File + ": " + (Map.Problem.Length > 0 ? Map.Problem : "nothing to draw"), 12, 12); return; }
+            var bmp = Map.Sky(out float s, out float ox, out float oz);
+            var tl = Screen(ox, oz);
+            g.InterpolationMode = zoom > s * 1.5f ? InterpolationMode.NearestNeighbor : InterpolationMode.HighQualityBilinear;
+            g.DrawImage(bmp, tl.X, tl.Y, bmp.Width / s * zoom, bmp.Height / s * zoom);
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+
+            if (ShowRoute)
+                using (var rb = new SolidBrush(Color.FromArgb(110, 255, 255, 255)))
+                    foreach (var n in Map.Route) { var p = Screen(n.X, n.Z); g.FillEllipse(rb, p.X - 1.5f, p.Y - 1.5f, 3, 3); }
+
+            if (Mission != null && BlockNumber > 0 && BlockNumber <= Mission.Blocks.Count)
+            {
+                var b = Mission.Blocks[BlockNumber - 1];
+                if (!(b.X == 0 && b.Y == 0 && b.Z == 0 && b.SpawnFrom.StartsWith("not found")))
+                    Marker(g, b.X, b.Z, b.Facing, Color.FromArgb(80, 220, 255), "Player spawn", b == Selected, 9);
+            }
+            if (Mission != null && BlockNumber == 0 && Mission.NewCounter.Use && Mission.NewCounter.Place == LobbyPlace)
+                Marker(g, Mission.NewCounter.X, Mission.NewCounter.Z, Mission.NewCounter.Facing, Color.FromArgb(255, 160, 60), "Counter " + Mission.NewCounter.Number, Selected == Mission.NewCounter, 9);
+
+            foreach (var t in Things())
+            {
+                bool sel = t == Selected;
+                switch (t)
+                {
+                    case EnemyGroup eg:
+                        var c = Screen(eg.X, eg.Z);
+                        using (var wake = new Pen(Color.FromArgb(150, 255, 80, 80), 1.5f) { DashStyle = DashStyle.Dash })
+                            g.DrawEllipse(wake, c.X - eg.Wake * zoom, c.Y - eg.Wake * zoom, eg.Wake * 2 * zoom, eg.Wake * 2 * zoom);
+                        using (var walk = new Pen(Color.FromArgb(110, 255, 200, 80), 1f))
+                            g.DrawEllipse(walk, c.X - eg.Walk * zoom, c.Y - eg.Walk * zoom, eg.Walk * 2 * zoom, eg.Walk * 2 * zoom);
+                        Marker(g, eg.X, eg.Z, eg.Facing, Color.FromArgb(240, 70, 70), eg.Id + " (" + eg.Enemies.Sum(x => x.Count) + ")", sel, 8);
+                        break;
+                    case BoxSpot bx:
+                        var p = Screen(bx.X, bx.Z);
+                        using (var br = new SolidBrush(Color.FromArgb(230, 190, 80))) g.FillRectangle(br, p.X - 5, p.Y - 5, 10, 10);
+                        if (sel) g.DrawRectangle(Pens.White, p.X - 7, p.Y - 7, 14, 14);
+                        if (zoom > 0.6f) TextOut(g, bx.Id, p.X + 7, p.Y - 7, 7.5f);
+                        break;
+                    case DoorSpot d:
+                        var col = d.Kind == "next" ? Color.FromArgb(90, 230, 120) : d.Kind == "back" ? Color.FromArgb(150, 200, 150) : d.Kind == "end" ? Color.FromArgb(80, 255, 200)
+                            : d.Kind == "start" ? Color.FromArgb(200, 200, 90) : d.Kind == "warp" ? Color.FromArgb(240, 220, 60) : Color.FromArgb(200, 140, 255);
+                        Marker(g, d.X, d.Z, d.Facing, col, d.Label, sel, 8, square: true);
+                        if (d.Kind == "warp" && !(d.ArriveX == 0 && d.ArriveZ == 0))
+                        {
+                            var a = Screen(d.ArriveX, d.ArriveZ); var f = Screen(d.X, d.Z);
+                            using (var pen = new Pen(col, 1.5f) { CustomEndCap = new AdjustableArrowCap(4, 5) }) g.DrawLine(pen, f, a);
+                        }
+                        break;
+                    case Npc n:
+                        Marker(g, n.X, n.Z, n.Facing, Color.FromArgb(255, 130, 200), "NPC " + n.Model, sel, 8);
+                        break;
+                }
+            }
+            TextOut(g, Map.File + "   " + (BlockNumber > 0 ? "block " + BlockNumber : "lobby " + LobbyPlace) + "   tool: " + Tool + "   (+X right, +Z down)", 8, Height - 20, 8.5f);
+        }
+
+        void Marker(Graphics g, float x, float z, float facing, Color col, string label, bool sel, float r, bool square = false)
+        {
+            var p = Screen(x, z);
+            using (var b = new SolidBrush(col))
+            {
+                if (square) g.FillRectangle(b, p.X - r, p.Y - r, r * 2, r * 2); else g.FillEllipse(b, p.X - r, p.Y - r, r * 2, r * 2);
+            }
+            double a = facing * Math.PI / 180;
+            using (var pen = new Pen(Color.Black, 2)) g.DrawLine(pen, p.X, p.Y, p.X + (float)Math.Sin(a) * r * 1.6f, p.Y + (float)Math.Cos(a) * r * 1.6f);
+            if (sel) using (var pen = new Pen(Color.White, 2)) g.DrawEllipse(pen, p.X - r - 3, p.Y - r - 3, r * 2 + 6, r * 2 + 6);
+            TextOut(g, label, p.X + r + 3, p.Y - 7, 8f);
+        }
+
+        static void TextOut(Graphics g, string s, float x, float y, float size = 9.5f)
+        {
+            using (var f = new Font("Segoe UI", size))
+            {
+                g.DrawString(s, f, Brushes.Black, x + 1, y + 1);
+                g.DrawString(s, f, Brushes.White, x, y);
+            }
+        }
+
+        object HitTest(Point p)
+        {
+            object best = null; float bestD = 14;
+            void Try(object o, float x, float z)
+            {
+                var s = Screen(x, z);
+                float d = (float)Math.Sqrt((s.X - p.X) * (s.X - p.X) + (s.Y - p.Y) * (s.Y - p.Y));
+                if (d < bestD) { bestD = d; best = o; }
+            }
+            foreach (var t in Things()) Try(t, t.X, t.Z);
+            if (Mission != null && BlockNumber > 0 && BlockNumber <= Mission.Blocks.Count) { var b = Mission.Blocks[BlockNumber - 1]; Try(b, b.X, b.Z); }
+            if (Mission != null && BlockNumber == 0 && Mission.NewCounter.Use && Mission.NewCounter.Place == LobbyPlace) Try(Mission.NewCounter, Mission.NewCounter.X, Mission.NewCounter.Z);
+            return best;
+        }
+
+        protected override void OnMouseDown(MouseEventArgs e)
+        {
+            Focus();
+            last = e.Location;
+            if (e.Button == MouseButtons.Right || e.Button == MouseButtons.Middle) { panning = true; return; }
+            if (e.Button != MouseButtons.Left || Map == null) return;
+            if (Tool == "select")
+            {
+                Selected = HitTest(e.Location);
+                dragging = Selected != null;
+                Picked?.Invoke(Selected);
+                Invalidate();
+                return;
+            }
+            var w = World(e.Location);
+            float? near = Mission != null && BlockNumber > 0 && BlockNumber <= Mission.Blocks.Count ? Mission.Blocks[BlockNumber - 1].Y : (float?)null;
+            float y = Map.Ground(w.X, w.Z, near) ?? near ?? 0;
+
+            Placed?.Invoke(w.X, y, w.Z);
+            Invalidate();
+        }
+
+        protected override void OnMouseMove(MouseEventArgs e)
+        {
+            if (panning) { cx -= (e.X - last.X) / zoom; cz -= (e.Y - last.Y) / zoom; last = e.Location; Invalidate(); return; }
+            if (dragging && Selected != null && Map != null)
+            {
+                var w = World(e.Location);
+                switch (Selected)
+                {
+                    case Placed p: p.X = w.X; p.Z = w.Z; p.Y = Map.Ground(w.X, w.Z, p.Y) ?? p.Y; break;
+                    case Block b: b.X = w.X; b.Z = w.Z; b.Y = Map.Ground(w.X, w.Z, b.Y) ?? b.Y; b.SpawnFrom = "set on the sky view"; break;
+                    case NewCounter c: c.X = w.X; c.Z = w.Z; c.Y = Map.Ground(w.X, w.Z, c.Y) ?? c.Y; break;
+                }
+                Invalidate();
+            }
+        }
+
+        protected override void OnMouseUp(MouseEventArgs e)
+        {
+            if (dragging) Moved?.Invoke();
+            panning = dragging = false;
+        }
+
+        protected override void OnMouseWheel(MouseEventArgs e)
+        {
+            var before = World(e.Location);
+            zoom = Math.Max(0.02f, Math.Min(20f, zoom * (e.Delta > 0 ? 1.2f : 1 / 1.2f)));
+            var after = World(e.Location);
+            cx += before.X - after.X; cz += before.Z - after.Z;
+            Invalidate();
+        }
+
+        protected override void OnResize(EventArgs e) { base.OnResize(e); Invalidate(); }
+    }
+}

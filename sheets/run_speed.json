@@ -1,0 +1,96 @@
+{
+ "sheet": "run_speed",
+ "about": "The run: hold the stick in one direction and the player speeds up, by an amount set by Evasion (EVP on the status screen). One row = one number or game address, generated into the game patch by tools/run_patch.py. Speed = the game's own speed x (1 + evasion x percent_per_point / 100, at most max_percent, built up over ramp_seconds after hold_seconds). The game's own limit is 2x, so max_percent can't go past 100.",
+ "columns": [
+  "id",
+  "value",
+  "meaning",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "hold_seconds",
+   "value": 1.0,
+   "meaning": "Seconds of holding a direction before the speed starts rising",
+   "source": "The creator's design: holds the direction for a little bit. Starting number"
+  },
+  {
+   "id": "ramp_seconds",
+   "value": 2.0,
+   "meaning": "Seconds the speed takes to climb from normal to the full run",
+   "source": "The creator's design: goes up slowly. Starting number"
+  },
+  {
+   "id": "percent_per_point",
+   "value": 1.0,
+   "meaning": "Speed gained per point of Evasion, in percent. Evasion 10 gives 10% faster",
+   "source": "The creator's design: small percentage scaled by the stat, changed from Stamina to Evasion on 2026-11-06. Evasion is 10 at level 1 for a human male hunter (class_stats.json) and grows with level; 1% keeps level 1 near the old 10%"
+  },
+  {
+   "id": "max_percent",
+   "value": 50,
+   "meaning": "The most the run can add, in percent, however high Evasion goes",
+   "source": "Starting number; the game clamps speed to 2x in 82232580"
+  },
+  {
+   "id": "min_stick",
+   "value": 0.85,
+   "meaning": "How far the stick must be pushed, 0 to 1. Less than this is a walk and the run drops",
+   "source": "Stick amount from 8224F8C8; the game's run animation starts at 0.5 (82232C50)"
+  },
+  {
+   "id": "turn_reset_degrees",
+   "value": 10,
+   "meaning": "Turning more than this in one frame drops the run. Gentle curves and camera turns keep it",
+   "source": "Heading is 65536 units to the circle (82241388)"
+  },
+  {
+   "id": "stop_gap_seconds",
+   "value": 0.15,
+   "meaning": "A gap this long with no move order means the player stopped, attacked or was hit, so the run drops",
+   "source": "8223B7D8 runs every frame while moving"
+  },
+  {
+   "id": "speed_stat",
+   "value": 3,
+   "meaning": "Which of the 8 stats the run scales with: 3 is Evasion (EVP)",
+   "source": "The creator's choice 2026-11-06 (was 4, Stamina). Stat order ATP DFP ATA EVP STA ? TP MST (MODLOG 0.6.5); EVP 10 on the status screen in 0.6.2 = stat-3 10"
+  },
+  {
+   "id": "hook_call",
+   "value": "0x8223B888",
+   "meaning": "The game's call for the base speed, in its move order. Redirected to the run code",
+   "source": "8223B7D8: +0x2B4 = base speed x stick"
+  },
+  {
+   "id": "code_address",
+   "value": "0x82700240",
+   "meaning": "Where the run code goes: unused space after the game's code, 0x1C0 bytes free",
+   "source": ".text ends 82700224, next section 82700400, all zero"
+  },
+  {
+   "id": "state_address",
+   "value": "0x82974C00",
+   "meaning": "Where the run keeps its timers: unused end of the game's data, 16 bytes",
+   "source": ".data ends 82974B7C, same page, so it is mapped and writable. +0 last time, +4 last heading, +8 time held, +C current multiplier"
+  },
+  {
+   "id": "speed_function",
+   "value": "0x82239020",
+   "meaning": "The game's base speed function, called first so its own slow-downs still work",
+   "source": "Returns 1.0, a weapon's +0x38, or 0.001"
+  },
+  {
+   "id": "stat_function",
+   "value": "0x821700C8",
+   "meaning": "The game's function that reads one stat of a player",
+   "source": "(player, stat) -> 823A9D60; returns 0 if the player has no stats yet"
+  },
+  {
+   "id": "pad_vtable",
+   "value": "0x8201CA04",
+   "meaning": "Marks the player's own controlled character. Everyone else keeps the normal speed",
+   "source": "TPlayerPad constructor 82241700"
+  }
+ ]
+}

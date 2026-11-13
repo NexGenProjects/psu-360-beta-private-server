@@ -1,0 +1,223 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Net.Sockets;
+using System.Text;
+
+namespace PsuServer.Data
+{
+    /// <summary>
+    /// The little of MongoDB's wire protocol the server needs: one connection, no login, a find by _id and a replace-or-insert.
+    /// Documents are Dictionary&lt;string, object&gt; with string, int, long, double, bool, DateTime, byte[], List&lt;object&gt; and nested dictionaries.
+    /// </summary>
+    public sealed class MongoLite : IDisposable
+    {
+        const int OpMsg = 2013;
+        readonly TcpClient client;
+        readonly NetworkStream stream;
+        readonly string db, collection;
+        readonly object gate = new object();
+        int nextId = 1;
+        public string Collection { get { return collection; } }
+
+        public MongoLite(string host, int port, string db, string collection, int timeoutMs)
+        {
+            this.db = db;
+            this.collection = collection;
+            client = new TcpClient();
+            var wait = client.BeginConnect(host, port, null, null);
+            if (!wait.AsyncWaitHandle.WaitOne(timeoutMs) || !client.Connected) { client.Close(); throw new IOException("no MongoDB at " + host + ":" + port); }
+            client.EndConnect(wait);
+            client.NoDelay = true;
+            stream = client.GetStream();
+            stream.ReadTimeout = stream.WriteTimeout = 5000;
+            Command(new Dictionary<string, object> { { "ping", 1 }, { "$db", "admin" } });
+        }
+
+        public Dictionary<string, object> FindById(string id)
+        {
+            var r = Command(new Dictionary<string, object> {
+                { "find", collection }, { "filter", new Dictionary<string, object> { { "_id", id } } }, { "limit", 1 }, { "singleBatch", true }, { "$db", db } });
+            var batch = (r["cursor"] as Dictionary<string, object>)?["firstBatch"] as List<object>;
+            return batch != null && batch.Count > 0 ? batch[0] as Dictionary<string, object> : null;
+        }
+
+        public void Replace(string id, Dictionary<string, object> doc) { Replace(collection, id, doc); }
+
+        /// <summary>Writes the whole document, adding it when there is none with that id.</summary>
+        public void Replace(string other, string id, Dictionary<string, object> doc)
+        {
+            var update = new Dictionary<string, object> {
+                { "q", new Dictionary<string, object> { { "_id", id } } }, { "u", doc }, { "upsert", true } };
+            Command(new Dictionary<string, object> { { "update", other }, { "updates", new List<object> { update } }, { "$db", db } });
+        }
+
+        /// <summary>Every document of another collection of the same database.</summary>
+        public List<Dictionary<string, object>> All(string other)
+        {
+            var r = Command(new Dictionary<string, object> { { "find", other }, { "filter", new Dictionary<string, object>() }, { "batchSize", 1000 }, { "singleBatch", true }, { "$db", db } });
+            var list = new List<Dictionary<string, object>>();
+            var batch = (r["cursor"] as Dictionary<string, object>)?["firstBatch"] as List<object>;
+            if (batch != null) foreach (var o in batch) if (o is Dictionary<string, object> d) list.Add(d);
+            return list;
+        }
+
+        public void Set(string other, string id, Dictionary<string, object> fields)
+        {
+            var update = new Dictionary<string, object> {
+                { "q", new Dictionary<string, object> { { "_id", id } } }, { "u", new Dictionary<string, object> { { "$set", fields } } } };
+            Command(new Dictionary<string, object> { { "update", other }, { "updates", new List<object> { update } }, { "$db", db } });
+        }
+
+        public void Delete(string other, string id)
+        {
+            var one = new Dictionary<string, object> { { "q", new Dictionary<string, object> { { "_id", id } } }, { "limit", 1 } };
+            Command(new Dictionary<string, object> { { "delete", other }, { "deletes", new List<object> { one } }, { "$db", db } });
+        }
+
+        public void DropCollection(string other)
+        {
+            Command(new Dictionary<string, object> { { "drop", other }, { "$db", db } });
+        }
+
+        public void Insert(string other, List<object> docs)
+        {
+            Command(new Dictionary<string, object> { { "insert", other }, { "documents", docs }, { "$db", db } });
+        }
+
+        Dictionary<string, object> Command(Dictionary<string, object> cmd)
+        {
+            lock (gate)
+            {
+                var body = new MemoryStream();
+                var w = new BinaryWriter(body);
+                w.Write(0);                 // total size, filled below
+                w.Write(nextId++);
+                w.Write(0);
+                w.Write(OpMsg);
+                w.Write(0);                 // flag bits
+                w.Write((byte)0);           // section kind 0: one document
+                w.Write(Bson.Encode(cmd));
+                var msg = body.ToArray();
+                BitConverter.GetBytes(msg.Length).CopyTo(msg, 0);
+                stream.Write(msg, 0, msg.Length);
+
+                var head = ReadExact(16);
+                int size = BitConverter.ToInt32(head, 0);
+                var rest = ReadExact(size - 16);
+                var doc = Bson.Decode(rest, 5, out _);     // skip flag bits and section kind
+                if (!Convert.ToBoolean(doc.TryGetValue("ok", out var ok) ? ok : 0.0))
+                    throw new IOException("MongoDB: " + (doc.TryGetValue("errmsg", out var e) ? e : "command failed"));
+                if (doc.TryGetValue("writeErrors", out var we) && we is List<object> wl && wl.Count > 0)
+                    throw new IOException("MongoDB write failed: " + ((wl[0] as Dictionary<string, object>)?["errmsg"]));
+                return doc;
+            }
+        }
+
+        byte[] ReadExact(int n)
+        {
+            var b = new byte[n];
+            for (int got = 0; got < n;)
+            {
+                int r = stream.Read(b, got, n - got);
+                if (r <= 0) throw new IOException("MongoDB closed the connection");
+                got += r;
+            }
+            return b;
+        }
+
+        public void Dispose() { try { client.Close(); } catch { } }
+    }
+
+    /// <summary>BSON for the value types above.</summary>
+    public static class Bson
+    {
+        public static byte[] Encode(Dictionary<string, object> doc)
+        {
+            var ms = new MemoryStream();
+            var w = new BinaryWriter(ms);
+            w.Write(0);
+            foreach (var kv in doc) WriteValue(w, kv.Key, kv.Value);
+            w.Write((byte)0);
+            var b = ms.ToArray();
+            BitConverter.GetBytes(b.Length).CopyTo(b, 0);
+            return b;
+        }
+
+        static void WriteName(BinaryWriter w, string name) { w.Write(Encoding.UTF8.GetBytes(name)); w.Write((byte)0); }
+
+        static void WriteValue(BinaryWriter w, string name, object v)
+        {
+            switch (v)
+            {
+                case null: w.Write((byte)0x0A); WriteName(w, name); break;
+                case string s:
+                    var b = Encoding.UTF8.GetBytes(s);
+                    w.Write((byte)0x02); WriteName(w, name); w.Write(b.Length + 1); w.Write(b); w.Write((byte)0);
+                    break;
+                case int i: w.Write((byte)0x10); WriteName(w, name); w.Write(i); break;
+                case long l: w.Write((byte)0x12); WriteName(w, name); w.Write(l); break;
+                case float f: w.Write((byte)0x01); WriteName(w, name); w.Write((double)f); break;
+                case double d: w.Write((byte)0x01); WriteName(w, name); w.Write(d); break;
+                case bool t: w.Write((byte)0x08); WriteName(w, name); w.Write((byte)(t ? 1 : 0)); break;
+                case DateTime dt:
+                    w.Write((byte)0x09); WriteName(w, name);
+                    w.Write((long)(dt.ToUniversalTime() - new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc)).TotalMilliseconds);
+                    break;
+                case byte[] bin: w.Write((byte)0x05); WriteName(w, name); w.Write(bin.Length); w.Write((byte)0); w.Write(bin); break;
+                case Dictionary<string, object> sub: w.Write((byte)0x03); WriteName(w, name); w.Write(Encode(sub)); break;
+                case List<object> list:
+                    var arr = new Dictionary<string, object>();
+                    for (int n = 0; n < list.Count; n++) arr[n.ToString()] = list[n];
+                    w.Write((byte)0x04); WriteName(w, name); w.Write(Encode(arr));
+                    break;
+                default: throw new ArgumentException("BSON: no writer for " + v.GetType());
+            }
+        }
+
+        public static Dictionary<string, object> Decode(byte[] b, int off, out int end)
+        {
+            int size = BitConverter.ToInt32(b, off);
+            end = off + size;
+            int p = off + 4;
+            var doc = new Dictionary<string, object>();
+            while (p < end - 1)
+            {
+                byte type = b[p++];
+                int s = p;
+                while (b[p] != 0) p++;
+                string name = Encoding.UTF8.GetString(b, s, p - s);
+                p++;
+                switch (type)
+                {
+                    case 0x01: doc[name] = BitConverter.ToDouble(b, p); p += 8; break;
+                    case 0x02:
+                        int len = BitConverter.ToInt32(b, p);
+                        doc[name] = Encoding.UTF8.GetString(b, p + 4, len - 1);
+                        p += 4 + len;
+                        break;
+                    case 0x03: doc[name] = Decode(b, p, out p); break;
+                    case 0x04:
+                        var arr = Decode(b, p, out p);
+                        doc[name] = new List<object>(arr.Values);
+                        break;
+                    case 0x05:
+                        int n = BitConverter.ToInt32(b, p);
+                        var bin = new byte[n];
+                        Buffer.BlockCopy(b, p + 5, bin, 0, n);
+                        doc[name] = bin;
+                        p += 5 + n;
+                        break;
+                    case 0x07: doc[name] = BitConverter.ToString(b, p, 12); p += 12; break;
+                    case 0x08: doc[name] = b[p++] != 0; break;
+                    case 0x09: doc[name] = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddMilliseconds(BitConverter.ToInt64(b, p)); p += 8; break;
+                    case 0x0A: doc[name] = null; break;
+                    case 0x10: doc[name] = BitConverter.ToInt32(b, p); p += 4; break;
+                    case 0x11: case 0x12: doc[name] = BitConverter.ToInt64(b, p); p += 8; break;
+                    default: throw new InvalidDataException("BSON: no reader for type " + type);
+                }
+            }
+            return doc;
+        }
+    }
+}

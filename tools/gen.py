@@ -1,0 +1,576 @@
+"""Generate the server's C# tables from the design sheets (sheets/*.json).
+
+One sheet row -> one generated piece of code:
+  packets.json     -> a builder (S2C) or reader (C2S) class per row   -> server/Generated/Packets.g.cs
+  systems.json     -> a port constant per network component           -> server/Generated/Systems.g.cs
+  game_patch.json  -> one Xenia patch entry per row                   -> server/Generated/GamePatch.g.cs
+  bullets.json     -> one kind of gun per row (tools/bullets.py)        -> server/Generated/Zones.g.cs
+  photon_arts.json -> one art per row (tools/photon_arts.py)            -> server/Generated/Zones.g.cs
+  run_speed.json   -> the run's code and hook (tools/run_patch.py)      -> two more Xenia patch entries
+  xenia_launch.json-> one emulator flag per row                        -> server/Generated/XeniaLaunch.g.cs
+  xenia_api.json   -> one HTTP route per row                           -> server/Generated/XeniaApi.g.cs
+  zones.json       -> one lobby map per row                            -> server/Generated/Zones.g.cs
+  music_tracks.json -> one track of the game's music table per row (tools/music_tracks.py) -> server/Generated/Zones.g.cs
+  exits.json       -> one walk-in exit per row                         -> server/Generated/Zones.g.cs
+  doors.json       -> one door the game walks through per row          -> server/Generated/Zones.g.cs
+  enemies.json     -> one enemy per row                                -> server/Generated/Zones.g.cs
+  enemy_levels.json -> one level per row (an enemy's stats before its rates) -> server/Generated/Zones.g.cs
+  damage_rules.json-> one number per row                               -> server/Generated/Zones.g.cs
+  consumables.json -> one healing item per row                         -> server/Generated/Zones.g.cs
+  stack_limits.json -> how many of an item one bag slot holds             -> server/Generated/Zones.g.cs
+  art_caps.json    -> the highest skill art level each class uses        -> server/Generated/Zones.g.cs
+  class_picks.json -> one class a new character can pick per row          -> server/Generated/Zones.g.cs
+  levels.json      -> one level of one race and sex per row             -> server/Generated/Zones.g.cs
+  spawns.json      -> one enemy spawn point per row                    -> server/Generated/Zones.g.cs
+  boxes.json       -> one breakable box per row                        -> server/Generated/Zones.g.cs
+  map_doors.json   -> one door in a mission map per row                -> server/Generated/Zones.g.cs
+  block_doors.json -> one door between two blocks per row              -> server/Generated/Zones.g.cs
+  keys.json        -> one key in a mission map per row                 -> server/Generated/Zones.g.cs
+  teleporters.json -> one warp pad inside a block per row              -> server/Generated/Zones.g.cs
+  bosses.json      -> one boss gate (TBossGate) per row, and its fight -> server/Generated/Zones.g.cs
+  boss_moves.json, boss_motions.json -> each boss's think table           -> server/Generated/Zones.g.cs
+  starter_gear.json-> one item in a new bag per row                    -> server/Generated/Zones.g.cs
+  class_stats.json -> one race, sex and class per row                  -> server/Generated/Zones.g.cs
+  enemy_drops.json, box_drops.json -> one drop per row                 -> server/Generated/Zones.g.cs
+  mission_rewards.json, rank_times.json, mission_score.json -> one reward, one rank, one score line per row -> server/Generated/Zones.g.cs
+  class_levels.json  -> one class level of one class per row            -> server/Generated/Zones.g.cs
+  item_details.json-> one item code per row (tools/item_details.py)     -> server/Generated/Zones.g.cs
+  weapon_ranks.json-> one class per row                                 -> server/Generated/Zones.g.cs
+  counters.json    -> one mission counter per row                      -> server/Generated/Counters.g.cs
+  shops.json       -> one shop clerk and counter per row               -> server/Generated/Shops.g.cs
+  shop_items.json  -> one item on one shop counter per row             -> server/Generated/Shops.g.cs
+  npc_models.json  -> one NPC model a clerk can wear per row (tools/npc_models.py) -> server/Generated/Shops.g.cs
+  launcher_settings.json -> one Game Launcher setting per row          -> gamelauncher/Generated/LauncherSettings.g.cs
+  missions.json    -> one rank of a mission per row                    -> server/Generated/Counters.g.cs
+  player_stats.json-> one stat field per row                           -> server/Generated/PlayerStats.g.cs
+  room_data.json   -> one field of the room the game gets per row      -> server/Generated/RoomFile.g.cs
+usage: python -I tools/gen.py   (run from the project root; run tools/preflight.py first)
+"""
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import run_patch
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SHEETS = os.path.join(ROOT, 'sheets')
+OUT = os.path.join(ROOT, 'server', 'Generated')
+ROOM_DATA_END = 0x980       # 1327 ends with the 0x74 bytes at +0x90C
+ROOM_STORAGE_END = 0x1E78   # 130A with no stored items ends at the item list +0x1E78
+
+
+def load(name):
+    with open(os.path.join(SHEETS, name), encoding='utf-8') as f:
+        return json.load(f)
+
+
+def cs_str(s):
+    return '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"'
+
+
+def pascal(s):
+    return ''.join(p[:1].upper() + p[1:] for p in s.replace('_', '-').split('-'))
+
+
+HEADER = '// <auto-generated> from sheets/{0} by tools/gen.py. Edit the sheet, not this file. </auto-generated>\n'
+
+CS_TYPES = {'u8': 'byte', 'u16': 'ushort', 'u32': 'uint', 'u16be': 'ushort', 'u32be': 'uint', 'f32': 'float',
+            'bytes': 'byte[]', 'ascii': 'string', 'utf16': 'string'}
+WRITE = {'u8': 'W.U8', 'u16': 'W.U16', 'u32': 'W.U32', 'u16be': 'W.U16Be', 'u32be': 'W.U32Be', 'f32': 'W.F32'}
+READ = {'u8': 'R.U8', 'u16': 'R.U16', 'u32': 'R.U32', 'u16be': 'R.U16Be', 'u32be': 'R.U32Be', 'f32': 'R.F32'}
+
+
+def gen_packets():
+    sheet = load('packets.json')
+    out = [HEADER.format('packets.json'), 'namespace PsuServer.Generated', '{',
+           '    using PsuServer.Net;', '']
+    for row in sheet['rows']:
+        cls = row['name']
+        cat, sub = int(row['cmd'][:2], 16), int(row['cmd'][2:], 16)
+        out.append('    /// <summary>{0} ({1} {2}, {3}). Client handler {4}. {5}</summary>'.format(
+            row['id'], row['cmd'], row['dir'], row['verified'], row['client_handler'],
+            row['notes'].replace('<', '').replace('>', '')))
+        out.append('    public static class ' + cls)
+        out.append('    {')
+        out.append('        public const byte Category = 0x%02X, Sub = 0x%02X, Channel = %d;' % (cat, sub, row['channel']))
+        out.append('        public const int Size = %d;' % row['size'])
+        if 'hold_ms' in row:
+            out.append('        public const int HoldMs = %d;     // sent this long after the rest of its load' % row['hold_ms'])
+        if row['dir'] == 'S2C':
+            args = [f for f in row['fields'] if f['value'] == 'arg']
+            params = ', '.join(['%s %s' % (CS_TYPES[f['type']], f['name'][:1].lower() + f['name'][1:]) for f in args] +
+                               (['byte[] tail'] if row.get('tail') else []))
+            out.append('        public static byte[] Build(%s)' % params)
+            out.append('        {')
+            out.append('            var p = W.New(%s, Category, Sub, Channel);' % ('(Size + tail.Length + 3) & ~3' if row.get('tail') else 'Size'))
+            sizes = [f for f in row['fields'] if 'len' in f]
+            for f in row['fields']:
+                v = (f['name'][:1].lower() + f['name'][1:]) if f['value'] == 'arg' else f['value']
+                t = f['type']
+                if t in WRITE:
+                    cast = '(%s)(%s)' % (CS_TYPES[t], v)
+                    if t == 'f32':
+                        cast = '(float)(%s)' % v
+                    out.append('            %s(p, 0x%X, %s);' % (WRITE[t], f['off'], cast))
+                elif t == 'bytes':
+                    out.append('            W.Bytes(p, 0x%X, %s, %d);' % (f['off'], v, f['len']))
+                elif t == 'ascii':
+                    out.append('            W.Ascii(p, 0x%X, %s, %d);' % (f['off'], v, f['len']))
+                elif t == 'utf16':
+                    out.append('            W.Utf16(p, 0x%X, %s, %d);' % (f['off'], v, f['len']))
+            if row.get('tail'):
+                out.append('            W.Bytes(p, Size, tail, tail.Length);')
+            out.append('            return p;')
+            out.append('        }')
+            for f in sizes:
+                out.append('        public const int %sSize = %d;' % (f['name'], f['len']))
+        else:
+            for f in row['fields']:
+                if 'len' in f:
+                    out.append('        public const int %sSize = %d;' % (f['name'], f['len']))
+                out.append('        public static %s %s(byte[] p) { return %s; }' % (
+                    CS_TYPES[f['type']], f['name'],
+                    ('%s(p, 0x%X)' % (READ[f['type']], f['off'])) if f['type'] in READ else
+                    ('R.Bytes(p, 0x%X, %d)' % (f['off'], f['len'])) if f['type'] == 'bytes' else
+                    ('R.Ascii(p, 0x%X, %d)' % (f['off'], f['len'])) if f['type'] == 'ascii' else
+                    ('R.Utf16(p, 0x%X, %d)' % (f['off'], f['len']))))
+        out.append('    }')
+        out.append('')
+    out.append('}')
+    return '\n'.join(out) + '\n'
+
+
+def gen_systems():
+    sheet = load('systems.json')
+    out = [HEADER.format('systems.json'), 'namespace PsuServer.Generated', '{',
+           '    public static class Systems', '    {']
+    for r in sheet['rows']:
+        if r['port']:
+            out.append('        /// <summary>%s</summary>' % r['purpose'])
+            out.append('        public const int %sPort = %d;' % (pascal(r['id']), r['port']))
+    out += ['    }', '}']
+    return '\n'.join(out) + '\n'
+
+
+def patch_rows():
+    return load('game_patch.json')['rows'] + run_patch.rows(load('run_speed.json'))
+
+
+def bullet_row(r):
+    """The 0x1C bytes of 0A0A +0x2180, as 82212538 and 82211B28 swap them."""
+    d = bytearray.fromhex(r['data'])
+    d[4] = r['pp_cost']
+    d[0x10:0x12] = r['speed'].to_bytes(2, 'big')
+    for at in range(0xE, 0x18, 2):
+        d[at], d[at + 1] = d[at + 1], d[at]
+    return (r['attack_percent'].to_bytes(2, 'little') + r['accuracy_percent'].to_bytes(2, 'little') + bytes(d)).hex().upper()
+
+
+def art_tier(tier, category='skill'):
+    """One tier of an art as C#: the numbers, and the head and pairs as the bag carries them (822123D0: a skill's pairs swap as u16s,
+    a bullet's 0x18 bytes as a plain shot's do, 82211B28)."""
+    pairs = bytearray.fromhex(tier['pairs'])
+    if category == 'technic':
+        d = bytearray.fromhex(tier['head']) + pairs     # 82211C18: u16 at +2 +4 +6, u32 at +8 +0xC +0x10, u16 from +0x1C to +0x27
+        swaps = [(a, 2) for a in (2, 4, 6)] + [(a, 4) for a in (8, 0xC, 0x10)] + [(a, 2) for a in range(0x1C, 0x28, 2)]
+        for at, n in swaps:
+            d[at:at + n] = d[at:at + n][::-1]
+        tier = dict(tier, head=d[:0xC].hex())
+        pairs = d[0xC:]
+    elif category == 'bullet':
+        d = bytearray.fromhex(tier['head']) + pairs
+        for at in range(0xE, 0x18, 2):
+            d[at], d[at + 1] = d[at + 1], d[at]
+        tier = dict(tier, head=d[:0xC].hex())
+        pairs = d[0xC:]
+    else:
+        for at in range(0, len(pairs), 2):
+            pairs[at], pairs[at + 1] = pairs[at + 1], pairs[at]
+    wa, wc = tier.get('wiki_attack', [0, 0]), tier.get('wiki_accuracy', [0, 0])
+    return ('new ArtTier { Exp = %d, ExpStep = %d, Attack = %d, AttackGrowth = %d, Accuracy = %d, AccuracyGrowth = %d, WikiAttack = new[] { %d, %d }, WikiAccuracy = new[] { %d, %d }, Head = %s, Pairs = %s }' % (
+        tier['exp'], tier['exp_step'], tier['attack'], tier['attack_growth'], tier['accuracy'], tier['accuracy_growth'], wa[0], wa[1], wc[0], wc[1], cs_str(tier['head'].upper()), cs_str(bytes(pairs).hex().upper())))
+
+
+def gen_game_patch():
+    sheet = load('game_patch.json')
+    out = [HEADER.format('game_patch.json'), 'namespace PsuServer.Generated', '{',
+           '    public static class GamePatch', '    {',
+           '        public const string TitleId = %s;' % cs_str(sheet['title_id']),
+           '        public const string ModuleHash = %s;' % cs_str(sheet['module_hash']),
+           '        public sealed class Entry { public string Id, Type, Value, Purpose; public uint Address; public int MaxLen; }',
+           '        public static readonly Entry[] Entries =', '        {']
+    for r in patch_rows():
+        out.append('            new Entry { Id = %s, Type = %s, Address = %s, Value = %s, MaxLen = %d, Purpose = %s },' % (
+            cs_str(r['id']), cs_str(r['type']), r['address'], cs_str(r['value']), r['max_len'], cs_str(r['purpose'])))
+    out += ['        };', '    }', '}']
+    return '\n'.join(out) + '\n'
+
+
+def gen_patch_toml():
+    """The static Xenia patch file shipped in the package (Melty installs it into <xenia>/patches)."""
+    sheet = load('game_patch.json')
+    lines = ['# PSU 360 Beta Private Server: generated from sheets/game_patch.json by tools/gen.py',
+             'title_name = "Phantasy Star Universe (online beta)"',
+             'title_id = "%s"' % sheet['title_id'],
+             'hash = "%s"' % sheet['module_hash'], '',
+             '[[patch]]', '    name = "PSU Private Server"',
+             '    desc = "Sends the patch check to this PC instead of the closed SEGA servers"',
+             '    author = "PSU 360 Beta Private Server"', '    is_enabled = true']
+    for r in patch_rows():
+        lines += ['', '    # ' + r['purpose'], '    [[patch.%s]]' % r['type'].replace('bytes', 'array'), '        address = %s' % r['address']]
+        if r['type'] == 'bytes':
+            lines.append('        value = "0x%s"' % r['value'])
+        elif r['type'] == 'array':
+            b = r['value'].encode('ascii')
+            if len(b) > r['max_len']:
+                raise SystemExit('game_patch/%s: value longer than max_len' % r['id'])
+            b += bytes(r['max_len'] + 1 - len(b))
+            lines.append('        value = "0x%s"' % b.hex().upper())
+        else:
+            lines.append('        value = %s' % r['value'])
+    return '\n'.join(lines) + '\n'
+
+
+def gen_xenia_launch():
+    sheet = load('xenia_launch.json')
+    out = [HEADER.format('xenia_launch.json'), 'namespace PsuServer.Generated', '{',
+           '    public static class XeniaLaunch', '    {',
+           '        public static readonly string[][] Flags =', '        {']
+    for r in sheet['rows']:
+        out.append('            new[] { %s, %s },' % (cs_str(r['flag']), cs_str(r['value'])))
+    out += ['        };', '    }', '}']
+    return '\n'.join(out) + '\n'
+
+
+def gen_xenia_api():
+    sheet = load('xenia_api.json')
+    out = [HEADER.format('xenia_api.json'), 'namespace PsuServer.Generated', '{',
+           '    public static class XeniaApiRoutes', '    {',
+           '        public sealed class Route { public string Id, Method, Path, Body; public int Status; }',
+           '        public static readonly Route[] Routes =', '        {']
+    for r in sheet['rows']:
+        out.append('            new Route { Id = %s, Method = %s, Path = %s, Status = %d, Body = %s },' % (
+            cs_str(r['id']), cs_str(r['method']), cs_str(r['path']), r['status'], cs_str(r['body'])))
+    out += ['        };', '    }', '}']
+    return '\n'.join(out) + '\n'
+
+
+def gen_zones():
+    path = os.path.join(SHEETS, 'zones.json')
+    if not os.path.exists(path):
+        return None
+    sheet = load('zones.json')
+    out = [HEADER.format('zones.json'), 'namespace PsuServer.Generated', '{',
+           '    public static class Zones', '    {',
+           '        public sealed class Map { public string Id, File, Name, Kind, Menu, Title; public int Quest, Zone, Area, MapId, Entry, Music; public float X, Y, Z, Dir; public uint[] Init; }',
+           '        public sealed class MusicTrack { public int Track; public string File, Name; public bool OnDisc; }',
+           '        public sealed class Obj { public string Id, Place, Kind; public int Class, Type, I, Entry; public float X, Y, Z, Rx, Ry, Rz; }',
+           '        public sealed class Exit { public string Id, Place, To; public float X, Z, Radius, Low, ToX, ToY, ToZ, ToDir; }',
+           '        public sealed class Door { public string Id, Place, Only; public int Counter, Entry, Anim; public float X, Y, Z, Rx, Ry, Rz, BackX, BackY, BackZ, BackDir; public float[] Box, Move, CameraBox, CameraMove; }',
+           '        public sealed class Enemy { public string Id, Name; public int Row, Kind, Hp, Atp, Dfp, Ata, Evp, Luck, Exp; public float AtpLow, HpRate, AtpRate, DfpRate, AtaRate, EvpRate, LuckRate, ExpRate; }',
+           '        public sealed class EnemyLevel { public int Level, Hp, Atp, Dfp, Ata, Evp, Luck, Exp; }',
+           '        public sealed class DamageRule { public string Id; public double Value; }',
+           '        public sealed class Bullet { public int Family, AttackPercent, AccuracyPercent; public string Row; }',
+           '        public sealed class PhotonArt { public string Id, Name; public uint Code, Disk; public int Family, Kind, MaxLevel; public bool Starter, Bullet, Technic; public ArtTier[] Tiers; }',
+           '        public sealed class ArtTier { public int Exp, ExpStep, Attack, AttackGrowth, Accuracy, AccuracyGrowth; public int[] WikiAttack, WikiAccuracy; public string Head, Pairs; }',
+           '        public sealed class ClassPick { public string Id, Name, Text, StartsWith; public int Job, Quest; public uint[] Items, Arts; public int[] Counts; public string[] ItemNames; }',
+           '        public sealed class ArtCap { public int Job, SkillCap, BulletCap, TechnicCap; public string Class; }',
+           '        public sealed class Restore { public string Id, Xuid, Character, Give, Name; public uint Item; public int Count; }',
+           '        public sealed class Consumable { public string Name; public uint Code; public int Heal; public bool Percent, Revive; }',
+           '        public sealed class StackLimit { public string Id, Prefix; public int Max; public bool NewStack; }',
+           '        public sealed class MapDoor { public string Id, Place; public int Model, Locked, Key, ClearFlag; public float X, Y, Z, Ry; }',
+           '        public sealed class Teleporter { public string Id, Place; public float X, Y, Z, Ry, ToX, ToY, ToZ, ToDir, Radius; public bool Warp; public int ShowFlag; }',
+           '        public sealed class Boss { public string Id, Place; public float X, Y, Z, Ry; public int Kind, Slot, IntroEvent, Event, FlagStart, FlagDefeat, FlagEnd, SaveBit, Cutscene, LevelBonus, PartMode, HitFirst, HitLast; public float HpRate, AtpRate, DfpRate, AtaRate, EvpRate, LuckRate, ExpRate, ReportWait, MoveWait; }',
+           '        public sealed class BossMove { public string Id, Boss; public int Group, Order, Type, Target, Head, Body, Tail, Flag; public float F1, Seconds; public float[][] Conditions; }',
+           '        public sealed class BossMotion { public string Id, Boss; public int Part, Index; public float[][] Steps; }',
+           '        public sealed class Key { public string Id, Place, After; public int Kind, IconFlag, PieceFlag, DoorFlag, ShowFlag; public float X, Y, Z, Reach, OpenReach; }',
+           '        public sealed class BlockDoor { public string Id, Place, To, Ends; public int Number, Entry, Anim; public float X, Y, Z, Ry, ArriveX, ArriveY, ArriveZ, ArriveDir; public float[] Box, Move, CameraBox, CameraMove; }',
+           '        public sealed class Item { public string Id, Name; public uint Code; public int Type, Count, Atp; }',
+           '        public sealed class ClassRow { public int Race, Sex, Job, Variant, HpRate, RaceRate; public int[] StatRates; }',
+           '        public sealed class Drop { public string Group, Name, Tier; public int Roll, Amount; public uint Code; public float Percent; }',
+           '        public sealed class Reward { public string Mission, Rank, Name; public uint Code; }',
+           '        public sealed class ItemDetail { public uint Code; public string Detail, Tail, Equip; public int PpSeconds; }',
+           '        public sealed class RankTime { public string Rank; public int MinScore, MissionPoints; }',
+           '        public sealed class ScoreRow { public string Id, Label, Kind; public int Points, Step, Limit; }',
+           '        public sealed class ClassLevel { public int Job, Level, Points, HpRate; public int[] StatRates, RaceRates; }',
+           '        public sealed class WaveEnemy { public int Row, Count; public string Enemy; }',
+           '        public sealed class Wave { public int Formation, Delay; public WaveEnemy[] Enemies; }',
+           '        public sealed class Spawn { public string Id, Place; public int Size, Group, Slot; public float X, Y, Z, Rx, Ry, Rz, Trigger, Roam; public Wave[] Waves; }',
+           '        public sealed class Box { public string Id, Place, MongoList; public int Model, Slot, Hits, Table, Type, ShowFlag; public float X, Y, Z, Ry; }',
+           '        public static Map[] Maps =', '        {']
+    tracks = {r['id']: r['track'] for r in load('music.json')['rows']}
+    for r in sheet['rows']:
+        out.append('            new Map { Id = %s, Quest = %d, Zone = %d, Area = %d, MapId = %d, Music = %d, File = %s, Name = %s, Entry = %d, X = %sf, Y = %sf, Z = %sf, Dir = %sf, Kind = %s, Menu = %s, Title = %s, Init = new uint[] { %s } },' % (
+            cs_str(r['id']), r['quest'], r['zone'], r['area'], r['map'], tracks.get(r['music'], -1), cs_str(r['file']), cs_str(r['name']), r['entry'],
+            r['spawn'][0], r['spawn'][1], r['spawn'][2], r['dir'], cs_str(r['kind']), cs_str(r['menu']), cs_str(r['title']), ', '.join('0x%X' % v for v in r['init'])))
+    out += ['        };', '        /// <summary>sheets/music_tracks.json: every track sound.play_bgm can play (8202DAD8) and whether the beta holds its file.</summary>', '        public static readonly MusicTrack[] MusicTracks =', '        {']
+    for r in load('music_tracks.json')['rows']:
+        out.append('            new MusicTrack { Track = %d, File = %s, Name = %s, OnDisc = %s },' % (r['track'], cs_str(r['file']), cs_str(r['name']), 'true' if r['on_disc'] else 'false'))
+    out += ['        };', '        public static readonly Obj[] Objects =', '        {']
+    for r in load('objects.json')['rows']:
+        out.append('            new Obj { Id = %s, Place = %s, Kind = %s, Class = %d, Type = %d, I = %d, Entry = %d, X = %sf, Y = %sf, Z = %sf, Rx = %sf, Ry = %sf, Rz = %sf },' % (
+            cs_str(r['id']), cs_str(r['place']), cs_str(r['kind']), r['class'], r['type'], r['i'], r['entry'],
+            r['pos'][0], r['pos'][1], r['pos'][2], r['rot'][0], r['rot'][1], r['rot'][2]))
+    out += ['        };', '        public static readonly Exit[] Exits =', '        {']
+    for r in load('exits.json')['rows']:
+        out.append('            new Exit { Id = %s, Place = %s, To = %s, X = %sf, Z = %sf, Radius = %sf, Low = %sf, ToX = %sf, ToY = %sf, ToZ = %sf, ToDir = %sf },' % (
+            cs_str(r['id']), cs_str(r['place']), cs_str(r['to']), r['at'][0], r['at'][2], r['radius'], r['low'], r['arrive'][0], r['arrive'][1], r['arrive'][2], r['dir']))
+    out += ['        };', '        public static Door[] Doors =', '        {']
+    for r in load('doors.json')['rows']:
+        floats = lambda v: 'new[] { ' + ', '.join('%sf' % x for x in v) + ' }'
+        out.append('            new Door { Id = %s, Place = %s, Only = %s, Counter = %d, Entry = %d, Anim = %d, X = %sf, Y = %sf, Z = %sf, Rx = %sf, Ry = %sf, Rz = %sf, BackX = %sf, BackY = %sf, BackZ = %sf, BackDir = %sf, Box = %s, Move = %s, CameraBox = %s, CameraMove = %s },' % (
+            cs_str(r['id']), cs_str(r['place']), cs_str(r['only']), r['counter'], r['entry'], r['anim'], r['pos'][0], r['pos'][1], r['pos'][2], r['rot'][0], r['rot'][1], r['rot'][2],
+            r['back'][0], r['back'][1], r['back'][2], r['back_dir'], floats(r['box']), floats(r['move']), floats(r['camera_box']), floats(r['camera_move'])))
+    enemies = {r['id']: r for r in load('enemies.json')['rows']}
+    out += ['        };', '        public static readonly Enemy[] Enemies =', '        {']
+    for r in enemies.values():
+        out.append('            new Enemy { Id = %s, Name = %s, Row = %d, Kind = %d, Hp = %d, Atp = %d, Dfp = %d, Ata = %d, Evp = %d, Luck = %d, Exp = %d, AtpLow = %sf, '
+                   'HpRate = %rf, AtpRate = %rf, DfpRate = %rf, AtaRate = %rf, EvpRate = %rf, LuckRate = %rf, ExpRate = %rf },' % (
+                       cs_str(r['id']), cs_str(r['name']), r['row'], r['kind'], r['hp'], r['atp'], r['dfp'], r['ata'], r['evp'], r['luck'], r['exp'], r['atp_low'],
+                       r['hp_rate'], r['atp_rate'], r['dfp_rate'], r['ata_rate'], r['evp_rate'], r['luck_rate'], r['exp_rate']))
+    out += ['        };', '        public static readonly EnemyLevel[] EnemyLevels =', '        {']
+    for r in load('enemy_levels.json')['rows']:
+        out.append('            new EnemyLevel { Level = %d, Hp = %d, Atp = %d, Dfp = %d, Ata = %d, Evp = %d, Luck = %d, Exp = %d },' % (
+            r['level'], r['hp'], r['atp'], r['dfp'], r['ata'], r['evp'], r['luck'], r['exp']))
+    out += ['        };', '        public static Spawn[] Spawns =', '        {']
+    for r in load('spawns.json')['rows']:
+        waves = ', '.join('new Wave { Formation = %d, Delay = %d, Enemies = new[] { %s } }' % (
+            w['formation'], w['delay'], ', '.join('new WaveEnemy { Row = %d, Count = %d, Enemy = %s }' % (enemies[e['enemy']]['row'], e['count'], cs_str(e['enemy'])) for e in w['enemies'])) for w in r['waves'])
+        out.append('            new Spawn { Id = %s, Place = %s, Size = %d, Group = %d, Slot = %d, X = %sf, Y = %sf, Z = %sf, Rx = %sf, Ry = %sf, Rz = %sf, Trigger = %sf, Roam = %sf, Waves = new[] { %s } },' % (
+            cs_str(r['id']), cs_str(r['place']), r['size'], r['group'], r['slot'], r['pos'][0], r['pos'][1], r['pos'][2], r['rot'][0], r['rot'][1], r['rot'][2], r['trigger'], r['roam'], waves))
+    out += ['        };', '        public static Box[] Boxes =', '        {']
+    for r in load('boxes.json')['rows']:
+        out.append('            new Box { Id = %s, Place = %s, MongoList = %s, Model = %d, Slot = %d, Hits = %d, Table = %d, Type = %d, ShowFlag = %d, X = %sf, Y = %sf, Z = %sf, Ry = %sf },' % (cs_str(r['id']), cs_str(r['place']), cs_str(r['mongo_list']), r['model'], r['slot'], r['hits'], r['table'], r['type'], r['show_flag'], r['pos'][0], r['pos'][1], r['pos'][2], r['ry']))
+    out += ['        };', '        public static BlockDoor[] BlockDoors =', '        {']
+    for r in load('block_doors.json')['rows']:
+        floats = lambda v: 'new[] { ' + ', '.join('%sf' % x for x in v) + ' }'
+        out.append('            new BlockDoor { Id = %s, Place = %s, To = %s, Ends = %s, Number = %d, Entry = %d, Anim = %d, X = %sf, Y = %sf, Z = %sf, Ry = %sf, ArriveX = %sf, ArriveY = %sf, ArriveZ = %sf, ArriveDir = %sf, Box = %s, Move = %s, CameraBox = %s, CameraMove = %s },' % (
+            cs_str(r['id']), cs_str(r['place']), cs_str(r['to']), cs_str(r['ends']), r['number'], r['entry'], r['anim'], r['pos'][0], r['pos'][1], r['pos'][2], r['ry'],
+            r['arrive'][0], r['arrive'][1], r['arrive'][2], r['arrive_dir'], floats(r['box']), floats(r['move']), floats(r['camera_box']), floats(r['camera_move'])))
+    out += ['        };', '        public static readonly Key[] Keys =', '        {']
+    for r in load('keys.json')['rows']:
+        out.append('            new Key { Id = %s, Place = %s, After = %s, Kind = %d, IconFlag = %d, PieceFlag = %d, DoorFlag = %d, ShowFlag = %d, X = %sf, Y = %sf, Z = %sf, Reach = %sf, OpenReach = %sf },' % (
+            cs_str(r['id']), cs_str(r['place']), cs_str(r['after']), r['kind'], r['icon_flag'], r['piece_flag'], r['door_flag'], r['show_flag'], r['pos'][0], r['pos'][1], r['pos'][2], r['reach'], r['open_reach']))
+    out += ['        };', '        public static Teleporter[] Teleporters =', '        {']
+    for r in load('teleporters.json')['rows']:
+        out.append('            new Teleporter { Id = %s, Place = %s, X = %sf, Y = %sf, Z = %sf, Ry = %sf, ToX = %sf, ToY = %sf, ToZ = %sf, ToDir = %sf, Radius = %sf, Warp = %s, ShowFlag = %d },' % (
+            cs_str(r['id']), cs_str(r['place']), r['pos'][0], r['pos'][1], r['pos'][2], r['ry'], r['to'][0], r['to'][1], r['to'][2], r['to_dir'], r['radius'], 'true' if r['warp'] else 'false', r['show_flag']))
+    out += ['        };', '        public static readonly Boss[] Bosses =', '        {']
+    for r in load('bosses.json')['rows']:
+        out.append('            new Boss { Id = %s, Place = %s, X = %sf, Y = %sf, Z = %sf, Ry = %sf, Kind = %d, Slot = %d, IntroEvent = %d, Event = %d, FlagStart = %d, FlagDefeat = %d, FlagEnd = %d, SaveBit = %d, Cutscene = %d },' % (
+            cs_str(r['id']), cs_str(r['place']), r['pos'][0], r['pos'][1], r['pos'][2], r['ry'], r['boss'], r['slot'], r['intro_event'], r['event'], r['flag_start'], r['flag_defeat'], r['flag_end'], r['save_bit'], r['cutscene']))
+        out[-1] = out[-1][:-3] + ', LevelBonus = %d, PartMode = %d, HitFirst = %d, HitLast = %d, HpRate = %sf, AtpRate = %sf, DfpRate = %sf, AtaRate = %sf, EvpRate = %sf, LuckRate = %sf, ExpRate = %sf, ReportWait = %sf, MoveWait = %sf },' % (
+            r['level_bonus'], r['part_mode'], r['hit_ids'][0], r['hit_ids'][1], r['hp_rate'], r['atp_rate'], r['dfp_rate'], r['ata_rate'], r['evp_rate'], r['luck_rate'], r['exp_rate'], r['report_wait'], r['move_wait'])
+    pairs = lambda v: 'new float[][] { ' + ', '.join('new[] { ' + ', '.join('%sf' % x for x in c) + ' }' for c in v) + ' }'
+    out += ['        };', '        public static readonly BossMove[] BossMoves =', '        {']
+    for r in load('boss_moves.json')['rows']:
+        out.append('            new BossMove { Id = %s, Boss = %s, Group = %d, Order = %d, Type = %d, Target = %d, Head = %d, Body = %d, Tail = %d, Flag = %d, F1 = %sf, Seconds = %sf, Conditions = %s },' % (
+            cs_str(r['id']), cs_str(r['boss']), r['group'], r['order'], r['type'], r['target'], r['head'], r['body'], r['tail'], r['flag'], r['f1'], r['seconds'], pairs(r['conditions'])))
+    out += ['        };', '        public static readonly BossMotion[] BossMotions =', '        {']
+    for r in load('boss_motions.json')['rows']:
+        out.append('            new BossMotion { Id = %s, Boss = %s, Part = %d, Index = %d, Steps = %s },' % (cs_str(r['id']), cs_str(r['boss']), r['part'], r['index'], pairs(r['steps'])))
+    out += ['        };', '        public static MapDoor[] MapDoors =', '        {']
+    for r in load('map_doors.json')['rows']:
+        out.append('            new MapDoor { Id = %s, Place = %s, Model = %d, Locked = %d, Key = %d, ClearFlag = %d, X = %sf, Y = %sf, Z = %sf, Ry = %sf },' % (cs_str(r['id']), cs_str(r['place']), r['model'], r['locked'], r['key'], r['clear_flag'], r['pos'][0], r['pos'][1], r['pos'][2], r['ry']))
+    out += ['        };', '        public static readonly Item[] Starter =', '        {']
+    for r in load('starter_gear.json')['rows']:
+        out.append('            new Item { Id = %s, Name = %s, Code = 0x%s, Type = %d, Count = %d, Atp = %d },' % (cs_str(r['id']), cs_str(r['name']), r['item'], r['type'], r['count'], r['atp']))
+    out += ['        };', '        public static readonly ClassRow[] Classes =', '        {']
+    for r in load('class_stats.json')['rows']:
+        out.append('            new ClassRow { Race = %d, Sex = %d, Job = %d, Variant = %d, HpRate = %d, RaceRate = %d, StatRates = new[] { %s } },' % (r['race'], r['sex'], r['job'], r['variant'], r['hp_rate'], r['race_rate'], ', '.join(str(v) for v in r['stat_rates'])))
+    out += ['        };', '        public static readonly Drop[] EnemyDrops =', '        {']
+    for r in load('enemy_drops.json')['rows']:
+        out.append('            new Drop { Group = %s, Roll = %d, Code = 0x%s, Name = %s, Percent = %sf, Amount = %d, Tier = %s },' % (cs_str(r['enemy']), r['roll'], r['item'], cs_str(r['name']), r['percent'], r['amount'], cs_str(r['tier'])))
+    out += ['        };', '        public static readonly Drop[] BoxDrops =', '        {']
+    for r in load('box_drops.json')['rows']:
+        out.append('            new Drop { Group = %s, Roll = %d, Code = 0x%s, Name = %s, Percent = %sf, Amount = 1, Tier = %s },' % (cs_str('type-%d' % r['type']), r['table'], r['item'], cs_str(r['name']), r['percent'], cs_str(r['tier'])))
+    out += ['        };', '        public static Reward[] Rewards =', '        {']
+    for r in load('mission_rewards.json')['rows']:
+        out.append('            new Reward { Mission = %s, Rank = %s, Code = 0x%s, Name = %s },' % (cs_str(r['mission']), cs_str(r['rank']), r['item'], cs_str(r['name'])))
+    out += ['        };', '        public static readonly ItemDetail[] ItemDetails =', '        {']
+    for r in load('item_details.json')['rows']:
+        out.append('            new ItemDetail { Code = 0x%s, Detail = %s, Tail = %s, Equip = %s, PpSeconds = %d },' % (r['item'], cs_str(r['detail']), cs_str(r['tail']), cs_str(r['equip']), r['pp_seconds']))
+    out += ['        };', '        public static readonly int[][] WeaponRanks =', '        {']
+    for r in load('weapon_ranks.json')['rows']:
+        out.append('            new[] { %s },' % ', '.join(str(v) for v in r['ranks']))
+    out += ['        };', '        // race * 2 + sex, then level - 1: { exp, hp, 8 stats }', '        public static readonly int[][][] Levels =', '        {']
+    levels = load('levels.json')['rows']
+    for key in sorted({r['race'] * 2 + r['sex'] for r in levels}):
+        out.append('            new[] {')
+        for r in sorted((x for x in levels if x['race'] * 2 + x['sex'] == key), key=lambda x: x['level']):
+            out.append('                new[] { %s },' % ', '.join(str(v) for v in [r['exp'], r['hp']] + r['stats']))
+        out.append('            },')
+    out += ['        };', '        public static readonly Consumable[] Consumables =', '        {']
+    for r in load('consumables.json')['rows']:
+        out.append('            new Consumable { Name = %s, Code = 0x%s, Heal = %d, Percent = %s, Revive = %s },' % (cs_str(r['name']), r['item'], r['heal'], str(r['percent']).lower(), str(r['revive']).lower()))
+    out += ['        };', '        public static readonly StackLimit[] StackLimits =', '        {']
+    for r in load('stack_limits.json')['rows']:
+        out.append('            new StackLimit { Id = %s, Prefix = %s, Max = %d, NewStack = %s },' % (cs_str(r['id']), cs_str(r['item']), r['max'], str(r['new_stack']).lower()))
+    out += ['        };', '        public static readonly Bullet[] Bullets =', '        {']
+    for r in sorted(load('bullets.json')['rows'], key=lambda x: x['family']):
+        out.append('            new Bullet { Family = %d, AttackPercent = %d, AccuracyPercent = %d, Row = %s },' % (
+            r['family'], r['attack_percent'], r['accuracy_percent'], cs_str(bullet_row(r))))
+    out += ['        };', '        public static readonly PhotonArt[] PhotonArts =', '        {']
+    for r in load('photon_arts.json')['rows']:
+        out.append('            new PhotonArt { Id = %s, Name = %s, Code = 0x%s, Disk = 0x%s, Family = %d, Kind = %d, MaxLevel = %d, Starter = %s, Bullet = %s, Technic = %s, Tiers = new[] { %s } },' % (
+            cs_str(r['id']), cs_str(r['name']), r['code'].upper(), r['disk'].upper(), r['family'], r['kind'], r['max_level'], str(r['starter']).lower(),
+            str(r['category'] == 'bullet').lower(), str(r['category'] == 'technic').lower(), ', '.join(art_tier(x, r['category']) for x in r['tiers'])))
+    out += ['        };', '        public static readonly ArtCap[] ArtCaps =', '        {']
+    for r in load('art_caps.json')['rows']:
+        out.append('            new ArtCap { Job = %d, Class = %s, SkillCap = %d, BulletCap = %d, TechnicCap = %d },' % (r['job'], cs_str(r['class']), r['skill_cap'], r['bullet_cap'], r['technic_cap']))
+    out += ['        };', '        public static readonly ClassPick[] ClassPicks =', '        {']
+    for r in load('class_picks.json')['rows']:
+        out.append('            new ClassPick { Id = %s, Name = %s, Text = %s, StartsWith = %s, Job = %d, Quest = %d, Items = new uint[] { %s }, Counts = new[] { %s }, ItemNames = new[] { %s }, Arts = new uint[] { %s } },' % (
+            cs_str(r['id']), cs_str(r['name']), cs_str(r['text']).replace('\n', '\\n'), cs_str(r['starts_with']).replace('\n', '\\n'), r['job'], r['quest'],
+            ', '.join('0x' + i['item'].upper() for i in r['items']), ', '.join(str(i['count']) for i in r['items']), ', '.join(cs_str(i['name']) for i in r['items']),
+            ', '.join('0x' + a.upper() for a in r['arts'])))
+    out += ['        };', '        public static readonly Restore[] Restores =', '        {']
+    for r in load('restores.json')['rows']:
+        out.append('            new Restore { Id = %s, Xuid = %s, Character = %s, Give = %s, Item = 0x%s, Name = %s, Count = %d },' % (
+            cs_str(r['id']), cs_str(r['xuid']), cs_str(r['character']), cs_str(r['give']), r['item'].upper(), cs_str(r['name']), r['count']))
+    out += ['        };', '        public static readonly DamageRule[] DamageRules =', '        {']
+    for r in load('damage_rules.json')['rows']:
+        out.append('            new DamageRule { Id = %s, Value = %s },' % (cs_str(r['id']), repr(float(r['value']))))
+    out += ['        };', '        public static readonly RankTime[] RankTimes =', '        {']
+    for r in load('rank_times.json')['rows']:
+        out.append('            new RankTime { Rank = %s, MinScore = %d, MissionPoints = %d },' % (cs_str(r['rank']), r['min_score'], r['mission_points']))
+    out += ['        };', '        public static readonly ScoreRow[] ScoreRows =', '        {']
+    for r in load('mission_score.json')['rows']:
+        out.append('            new ScoreRow { Id = %s, Label = %s, Kind = %s, Points = %d, Step = %d, Limit = %d },' % (cs_str(r['id']), cs_str(r['label']), cs_str(r['kind']), r['points'], r['step'], r['limit']))
+    out += ['        };', "        // each class's levels in order, from class_levels.json", '        public static readonly ClassLevel[] ClassLevels =', '        {']
+    for r in sorted(load('class_levels.json')['rows'], key=lambda x: (x['job'], x['class_level'])):
+        out.append('            new ClassLevel { Job = %d, Level = %d, Points = %d, HpRate = %d, StatRates = new[] { %s }, RaceRates = new[] { %s } },' % (
+            r['job'], r['class_level'], r['points'], r['hp_rate'], ', '.join(str(v) for v in r['stat_rates']), ', '.join(str(v) for v in r['race_rates'])))
+    out += ['        };', '    }', '}']
+    return '\n'.join(out) + '\n'
+
+
+def gen_counters():
+    out = [HEADER.format('counters.json and missions.json'), 'namespace PsuServer.Generated', '{',
+           '    public static class Counters', '    {',
+           '        public sealed class Row { public string Id, City, Name, Text, List; public int Number, MissionsFrom, Background, CursorX, CursorY; }',
+           '        public sealed class Mission { public string Id, City, Group, Rank, Title, Location, Orders, ClearText; public int Counter, Order, Quest, RequiredLevel, EnemyLevel, Difficulty, PartyMin, PartyMax, Reward; }',
+           '        public static Row[] Rows =', '        {']
+    for r in load('counters.json')['rows']:
+        out.append('            new Row { Id = %s, City = %s, Name = %s, Text = %s, List = %s, Number = %d, MissionsFrom = %d, Background = %d, CursorX = %d, CursorY = %d },' % (
+            cs_str(r['id']), cs_str(r['city']), cs_str(r['name']).replace('\n', '\\n'), cs_str(r['text']).replace('\n', '\\n'), cs_str(r['list']), r['counter'], r['missions_from'], r['background'], r['cursor'][0], r['cursor'][1]))
+    out += ['        };', '        public static Mission[] Missions =', '        {']
+    for r in load('missions.json')['rows']:
+        out.append('            new Mission { Id = %s, City = %s, Group = %s, Rank = %s, Title = %s, Location = %s, Orders = %s, ClearText = %s, Counter = %d, Order = %d, Quest = %d, RequiredLevel = %d, EnemyLevel = %d, Difficulty = %d, PartyMin = %d, PartyMax = %d, Reward = %d },' % (
+            cs_str(r['id']), cs_str(r['city']), cs_str(r['group']), cs_str(r['rank']), cs_str(r['title']), cs_str(r['location']), cs_str(r['orders']), cs_str(r['clear_text']), r['counter'], r['order'], r['quest'],
+            r['required_level'], r['enemy_level'], r['difficulty'], r['party_min'], r['party_max'], r['reward']))
+    out += ['        };', '    }', '}']
+    return '\n'.join(out) + '\n'
+
+
+def gen_room_data():
+    sheet = load('room_data.json')
+    def fills(packet):
+        lines = []
+        for r in sheet['rows']:
+            if r['packet'] != packet:
+                continue
+            at = r['off'] - 0x34
+            if r['fill'] == 'owner-name':
+                lines.append('            W.Utf16(b, %d, ownerName, %d);' % (at, r['size']))
+            elif r['fill'] == 'mag-name':
+                lines.append('            W.Utf16(b, %d, magName, %d);' % (at, r['size']))
+            elif r['fill'] == 'mag-flag':
+                lines.append('            W.U16(b, %d, (ushort)(magName.Length > 0 ? 1 : 0));' % at)
+            elif r['fill'] == 'mag-text':
+                lines.append('            W.Bytes(b, %d, magText, %d);' % (at, r['size']))
+            elif r['fill'] == 'capacity':
+                lines.append('            W.U16(b, %d, Capacity);' % at)
+            elif r['fill'] == 'ff':
+                lines.append('            for (int i = 0; i < %d; i++) b[%d + i] = 0xFF;' % (r['size'], at))
+        return lines
+    out = [HEADER.format('room_data.json'), 'namespace PsuServer.Generated', '{',
+           '    using PsuServer.Net;', '', '    public static class RoomFile', '    {',
+           '        const int Start = 0x34, RoomEnd = 0x%X, StorageEnd = 0x%X;' % (ROOM_DATA_END, ROOM_STORAGE_END),
+           '        const ushort Capacity = 300;',
+           '        public static byte[] Room(string ownerName, string magName)', '        {',
+           '            var b = new byte[RoomEnd - Start];'] + fills('1327') + ['            return b;', '        }', '',
+           '        public static byte[] Storage(byte[] magText)', '        {',
+           '            var b = new byte[StorageEnd - Start];'] + fills('130A') + ['            return b;', '        }', '    }', '}']
+    return '\n'.join(out) + '\n'
+
+
+def gen_player_stats():
+    sheet = load('player_stats.json')
+    out = [HEADER.format('player_stats.json'), 'namespace PsuServer.Generated', '{',
+           '    using PsuServer.Net;', '', '    public static class PlayerStats', '    {',
+           '        public const int Level = %d, Hp = %d, Atp = %d, Dfp = %d;' % tuple(next(r['value'] for r in sheet['rows'] if r['id'] == i) for i in ('level', 'hp-max', 'stat-0', 'stat-1')),
+           '        public static void Write(byte[] block, int at)', '        {']
+    for r in sheet['rows']:
+        out.append('            %s(block, at + 0x%X, %s); // %s' % (WRITE[r['type']], r['off'], '(%s)%d' % (CS_TYPES[r['type']], r['value']), r['purpose']))
+    out += ['        }', '    }', '}']
+    return '\n'.join(out) + '\n'
+
+
+def gen_shops():
+    out = [HEADER.format('shops.json, shop_items.json, item_values.json and item_catalog.json'), 'namespace PsuServer.Generated', '{',
+           '    public static class Shops', '    {',
+           '        public sealed class Row { public string Id, Place, City, Name; public int Shop, Category, Clerk, Npc, Model; public float X, Y, Z, Ry, AtX, AtY, AtZ, Radius; public float[] Camera; }',
+           '        public sealed class Item { public string Id, Counter, Name; public int Order, Price; public uint Code; }',
+           '        public sealed class Value { public uint Code; public int Price, Sell; }',
+           '        public sealed class CatalogItem { public string Name, Folder; public uint Code; public int Price, Sell; }',
+           '        public sealed class NpcModel { public int Model, Size, Look; public string File, Sex, Race, Cap, Hair, Outfit; public bool ShopMoves; }',
+           '        public static Row[] Rows =', '        {']
+    f = lambda v: '%sf' % repr(float(v))
+    for r in load('shops.json')['rows']:
+        out.append('            new Row { Id = %s, Place = %s, City = %s, Name = %s, Shop = %d, Category = %d, Clerk = %d, Npc = %d, Model = %d, X = %s, Y = %s, Z = %s, Ry = %s, AtX = %s, AtY = %s, AtZ = %s, Radius = %s, Camera = new float[] { %s } },' % (
+            cs_str(r['id']), cs_str(r['place']), cs_str(r['city']), cs_str(r['name']), r['shop'], r['category'], r['clerk'], r['model'], r['model'],
+            f(r['pos'][0]), f(r['pos'][1]), f(r['pos'][2]), f(r['ry']), f(r['at'][0]), f(r['at'][1]), f(r['at'][2]), f(r['radius']), ', '.join(f(v) for v in r['camera'])))
+    out += ['        };', '        public static readonly Item[] Items =', '        {']
+    for r in load('shop_items.json')['rows']:
+        out.append('            new Item { Id = %s, Counter = %s, Name = %s, Order = %d, Price = %d, Code = 0x%s },' % (
+            cs_str(r['id']), cs_str(r['counter']), cs_str(r['name']), r['order'], r['price'], r['item'].upper()))
+    out += ['        };', '        public static readonly Value[] Values =', '        {']
+    for r in load('item_values.json')['rows']:
+        out.append('            new Value { Code = 0x%s, Price = %d, Sell = %d },' % (r['item'].upper(), r['price'], r['sell']))
+    out += ['        };', '        public static readonly CatalogItem[] Catalog =', '        {']
+    for r in load('item_catalog.json')['rows']:
+        out.append('            new CatalogItem { Code = 0x%s, Name = %s, Folder = %s, Price = %d, Sell = %d },' % (r['item'].upper(), cs_str(r['name']), cs_str(r['folder']), r['price'], r['sell']))
+    out += ['        };', '        /// <summary>sheets/npc_models.json: every NPC model in Object/xf_obj_npc.afs (ob_<model>_<kind>_0.nbl).</summary>', '        public static readonly NpcModel[] NpcModels =', '        {']
+    for r in load('npc_models.json')['rows']:
+        out.append('            new NpcModel { Model = %d, File = %s, Sex = %s, Race = %s, ShopMoves = %s, Cap = %s, Hair = %s, Outfit = %s, Look = %d, Size = %d },' % (r['model'], cs_str(r['file']), cs_str(r['sex']), cs_str(r['race']), 'true' if r['shop_moves'] else 'false', cs_str(r['cap']), cs_str(r['hair']), cs_str(r['outfit']), r['look'], r['size']))
+    out += ['        };', '    }', '}']
+    return '\n'.join(out) + '\n'
+
+
+def gen_launcher_settings():
+    """sheets/launcher_settings.json -> gamelauncher/Generated/LauncherSettings.g.cs: one Setting per row."""
+    out = ['// Generated from sheets/launcher_settings.json by tools/gen.py. Do not edit.', 'namespace GameLauncher.Generated', '{',
+           '    public sealed class Setting { public string Id, Tab, Label, Kind, Target, Key, Purpose; public string[][] Values; }',
+           '    public static class LauncherSettings', '    {', '        public static readonly Setting[] Rows =', '        {']
+    for r in load('launcher_settings.json')['rows']:
+        vals = ', '.join('new[] { %s, %s }' % (cs_str(a), cs_str(b)) for a, b in r['values'])
+        out.append('            new Setting { Id = %s, Tab = %s, Label = %s, Kind = %s, Target = %s, Key = %s, Purpose = %s, Values = new[] { %s } },' % (
+            cs_str(r['id']), cs_str(r['tab']), cs_str(r['label']), cs_str(r['kind']), cs_str(r['target']), cs_str(r['key']), cs_str(r['purpose']), vals))
+    out += ['        };', '    }', '}']
+    return '\n'.join(out) + '\n'
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    files = {'Packets.g.cs': gen_packets(), 'Systems.g.cs': gen_systems(), 'GamePatch.g.cs': gen_game_patch(),
+             'XeniaLaunch.g.cs': gen_xenia_launch(), 'XeniaApi.g.cs': gen_xenia_api(), 'Zones.g.cs': gen_zones(),
+             'PlayerStats.g.cs': gen_player_stats(), 'RoomFile.g.cs': gen_room_data(), 'Counters.g.cs': gen_counters(), 'Shops.g.cs': gen_shops()}
+    pdir = os.path.join(ROOT, 'dist', 'pkg', 'patches')
+    os.makedirs(pdir, exist_ok=True)
+    with open(os.path.join(pdir, '534507E9 - PSU Private Server.patch.toml'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write(gen_patch_toml())
+    print('wrote dist/pkg/patches/534507E9 - PSU Private Server.patch.toml')
+    ldir = os.path.join(ROOT, 'gamelauncher', 'Generated')
+    os.makedirs(ldir, exist_ok=True)
+    with open(os.path.join(ldir, 'LauncherSettings.g.cs'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write(gen_launcher_settings())
+    print('wrote gamelauncher/Generated/LauncherSettings.g.cs')
+    for name, text in files.items():
+        if text is None:
+            continue
+        with open(os.path.join(OUT, name), 'w', encoding='utf-8', newline='\n') as f:
+            f.write(text)
+        print('wrote', name)
+
+
+if __name__ == '__main__':
+    main()

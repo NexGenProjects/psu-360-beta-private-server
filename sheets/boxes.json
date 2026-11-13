@@ -1,0 +1,1351 @@
+{
+  "sheet": "boxes",
+  "about": "Breakable boxes in a mission map. One row = one TObjBreak (object type 12, 0x44 bytes of parameters, ctor 82111CE0), generated into Zones.Boxes. model: the first two bytes of the parameters; the object's row in the map's obj_param.ynr is 100 + model: 0 ob_bxx_sn0_gareki01 rubble, 10 ob_bxb_sn0_contena01 container, 20 ob_bxb_prm_capsule, 40 ob_bxb_prm_caprea. Parameters +8 is the size as a float: 0 means an object that exists but can't be seen. slot: its object id, which is what a hit names (823ADE20 registers record +0xC). hits: how many hits break it (+4). table and type: its roll in box_drops (+2, +3). show_flag: the flag the box waits on before it appears, the first of the 'appear when' list at parameters +0x10 (+0xC = 1: all of it on); +0x20 is the list it sets when broken, +0x30 'go when', all FFFF. A box starts in obj_param state 0, which is hidden (state row flag bit 0, 82225A80), and with all 8 at FFFF it is never woken (0.4.5-0.6.27 showed none, peek boxes: flags +8 0x520, model loaded). The server sets the flag as the map loads, the way a key's show_flag works; any free flag of the map under 0x100. mongo_list: the box list in MongoDB's '<mongo_db>-Boxes' database this row is seeded into (creator 2026-11-12: Unsafe Passage first), whose rows (place, x, y, z, facing, model, hits, drop table/type, show flag, id) are what the server sends as the block loads; 'none' = the sheet's row is used as is. A list is written only while it is empty in MongoDB; after that it is the creator's (boxes deleted there stay deleted, nothing is overwritten). No rubble (model 0) in Unsafe Passage: once boxes showed (0.6.115) the start corridor's rubble blocked the way, and the creator asked to get rid of the debris (2026-11-12). What a hit names: the game numbers a block's boxes itself, right after its enemies, 0x400 + the block's spawn sizes + the box's place in the list (0.6.116 run: block 1's boxes hit as 0x414-0x419, blocks 2 and 3 from 0x428); slot only fills the object's record, and a block with a boss keeps hits on slot (Lobby.NumberBoxes). Broken on screen (0.6.120): bit 0 of the box's word in the instance's object marks (1212/1213, 0x180 words) makes the game break it and take it away. The word is the u16 at +8 of the box's identity (obj +0x18C): the block's spawns count first, then its boxes in zone file order (Unsafe Passage block 1: words 2-7; seen with peek in the 0.6.119 run, where marks sent to 0x14-0x19 landed in the table and moved nothing). Lobby.ShowBrokenBoxes sends 1213 when one breaks, SendState the whole table at load; boss blocks are left as they were. Raffon Meadow (Mad Creatures, Plains Overlord blocks 1-3, 2026-11-12): hay bales, model 4 ob_bxx_sf0_contena_cyu (medium) and 5 ob_bxx_sf0_contena_syo (small), both textured eff_map_wara (straw); the field maps' rows are 104/105 hay, 120 capsule, 130-132 trees, 140 rare capsule. Two per fight, on walkable floor 110-150 from its centre. De Ragan's nest: its boxes take the game's numbers once De Ragan falls (Lobby.BossDefeated), as they only appear then.",
+  "columns": [
+    "id",
+    "place",
+    "pos",
+    "ry",
+    "model",
+    "slot",
+    "hits",
+    "table",
+    "type",
+    "show_flag",
+    "mongo_list",
+    "purpose",
+    "source"
+  ],
+  "rows": [
+    {
+      "id": "walkway-2",
+      "place": "unsafe-passage-1",
+      "pos": [
+        490.0,
+        5.0,
+        -210.0
+      ],
+      "ry": 0.0,
+      "model": 10,
+      "slot": 769,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "purpose": "Walkway past the east door, model 10",
+      "source": "creator's C rank video (ohscG3TURjg): a drum against the wall on this walkway",
+      "mongo_list": "Unsafe Passage"
+    },
+    {
+      "id": "walkway-3",
+      "place": "unsafe-passage-1",
+      "pos": [
+        490.0,
+        5.0,
+        -90.0
+      ],
+      "ry": 0.0,
+      "model": 20,
+      "slot": 770,
+      "hits": 1,
+      "table": 0,
+      "type": 1,
+      "show_flag": 32,
+      "purpose": "Walkway past the east door, model 20",
+      "source": "creator's C rank video (ohscG3TURjg): a drum against the wall on this walkway",
+      "mongo_list": "Unsafe Passage"
+    },
+    {
+      "id": "walkway-4",
+      "place": "unsafe-passage-1",
+      "pos": [
+        490.0,
+        5.0,
+        -60.0
+      ],
+      "ry": 0.0,
+      "model": 40,
+      "slot": 771,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "purpose": "Walkway past the east door, model 40",
+      "source": "creator's C rank video (ohscG3TURjg): a drum against the wall on this walkway",
+      "mongo_list": "Unsafe Passage"
+    },
+    {
+      "id": "b1-pillar-west",
+      "place": "unsafe-passage-1",
+      "pos": [
+        -130.0,
+        0.0,
+        40.0
+      ],
+      "ry": 0.0,
+      "model": 10,
+      "slot": 772,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "purpose": "Pillar room, west side, container",
+      "source": "creator: blocks 1, 2 and 3 have no boxes; placed on solid floor (collision.ynr floor at y 0) at the edge of each fight's room, models from the map's own box set",
+      "mongo_list": "Unsafe Passage"
+    },
+    {
+      "id": "b1-pillar-east",
+      "place": "unsafe-passage-1",
+      "pos": [
+        130.0,
+        0.0,
+        40.0
+      ],
+      "ry": 0.0,
+      "model": 10,
+      "slot": 773,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "purpose": "Pillar room, east side, container",
+      "source": "creator: blocks 1, 2 and 3 have no boxes; placed on solid floor (collision.ynr floor at y 0) at the edge of each fight's room, models from the map's own box set",
+      "mongo_list": "Unsafe Passage"
+    },
+    {
+      "id": "b1-pillar-south",
+      "place": "unsafe-passage-1",
+      "pos": [
+        -70.0,
+        0.0,
+        110.0
+      ],
+      "ry": 0.0,
+      "model": 20,
+      "slot": 774,
+      "hits": 1,
+      "table": 0,
+      "type": 1,
+      "show_flag": 32,
+      "purpose": "Pillar room, south-west corner, capsule",
+      "source": "creator: blocks 1, 2 and 3 have no boxes; placed on solid floor (collision.ynr floor at y 0) at the edge of each fight's room, models from the map's own box set",
+      "mongo_list": "Unsafe Passage"
+    },
+    {
+      "id": "b2-south-bend",
+      "place": "unsafe-passage-2",
+      "pos": [
+        140.0,
+        0.0,
+        190.0
+      ],
+      "ry": 0.0,
+      "model": 10,
+      "slot": 784,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "purpose": "First bend, north-east side, container",
+      "source": "creator: blocks 1, 2 and 3 have no boxes; placed on solid floor (collision.ynr floor at y 0) at the edge of each fight's room, models from the map's own box set",
+      "mongo_list": "Unsafe Passage"
+    },
+    {
+      "id": "b2-south-room-west",
+      "place": "unsafe-passage-2",
+      "pos": [
+        -330.0,
+        0.0,
+        560.0
+      ],
+      "ry": 0.0,
+      "model": 10,
+      "slot": 785,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "purpose": "South round room, west side, container",
+      "source": "creator: blocks 1, 2 and 3 have no boxes; placed on solid floor (collision.ynr floor at y 0) at the edge of each fight's room, models from the map's own box set",
+      "mongo_list": "Unsafe Passage"
+    },
+    {
+      "id": "b2-south-room-north",
+      "place": "unsafe-passage-2",
+      "pos": [
+        -270.0,
+        0.0,
+        490.0
+      ],
+      "ry": 0.0,
+      "model": 20,
+      "slot": 786,
+      "hits": 1,
+      "table": 0,
+      "type": 1,
+      "show_flag": 32,
+      "purpose": "South round room, north-west, capsule",
+      "source": "creator: blocks 1, 2 and 3 have no boxes; placed on solid floor (collision.ynr floor at y 0) at the edge of each fight's room, models from the map's own box set",
+      "mongo_list": "Unsafe Passage"
+    },
+    {
+      "id": "b2-west-room",
+      "place": "unsafe-passage-2",
+      "pos": [
+        -490.0,
+        0.0,
+        -250.0
+      ],
+      "ry": 0.0,
+      "model": 10,
+      "slot": 788,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "purpose": "West round room, east side, container",
+      "source": "creator: blocks 1, 2 and 3 have no boxes; placed on solid floor (collision.ynr floor at y 0) at the edge of each fight's room, models from the map's own box set",
+      "mongo_list": "Unsafe Passage"
+    },
+    {
+      "id": "b3-west-room-east",
+      "place": "unsafe-passage-3",
+      "pos": [
+        -790.0,
+        0.0,
+        -400.0
+      ],
+      "ry": 0.0,
+      "model": 10,
+      "slot": 800,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "purpose": "West round room, east side, container",
+      "source": "creator: blocks 1, 2 and 3 have no boxes; placed on solid floor (collision.ynr floor at y 0) at the edge of each fight's room, models from the map's own box set",
+      "mongo_list": "Unsafe Passage"
+    },
+    {
+      "id": "b3-west-room-south",
+      "place": "unsafe-passage-3",
+      "pos": [
+        -880.0,
+        0.0,
+        -310.0
+      ],
+      "ry": 0.0,
+      "model": 20,
+      "slot": 801,
+      "hits": 1,
+      "table": 0,
+      "type": 1,
+      "show_flag": 32,
+      "purpose": "West round room, south side, capsule",
+      "source": "creator: blocks 1, 2 and 3 have no boxes; placed on solid floor (collision.ynr floor at y 0) at the edge of each fight's room, models from the map's own box set",
+      "mongo_list": "Unsafe Passage"
+    },
+    {
+      "id": "b3-big-room-west",
+      "place": "unsafe-passage-3",
+      "pos": [
+        -430.0,
+        0.0,
+        -450.0
+      ],
+      "ry": 0.0,
+      "model": 10,
+      "slot": 802,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "purpose": "Big room, west side, container",
+      "source": "creator: blocks 1, 2 and 3 have no boxes; placed on solid floor (collision.ynr floor at y 0) at the edge of each fight's room, models from the map's own box set",
+      "mongo_list": "Unsafe Passage"
+    },
+    {
+      "id": "b3-big-room-east",
+      "place": "unsafe-passage-3",
+      "pos": [
+        -170.0,
+        0.0,
+        -450.0
+      ],
+      "ry": 0.0,
+      "model": 10,
+      "slot": 803,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "purpose": "Big room, east side, container",
+      "source": "creator: blocks 1, 2 and 3 have no boxes; placed on solid floor (collision.ynr floor at y 0) at the edge of each fight's room, models from the map's own box set",
+      "mongo_list": "Unsafe Passage"
+    },
+    {
+      "id": "b3-ring-room",
+      "place": "unsafe-passage-3",
+      "pos": [
+        10.0,
+        0.0,
+        -950.0
+      ],
+      "ry": 0.0,
+      "model": 10,
+      "slot": 805,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "purpose": "Ring room, east side, container",
+      "source": "creator: blocks 1, 2 and 3 have no boxes; placed on solid floor (collision.ynr floor at y 0) at the edge of each fight's room, models from the map's own box set",
+      "mongo_list": "Unsafe Passage"
+    },
+    {
+      "id": "nest-reward-1",
+      "place": "plains-overlord-4",
+      "pos": [
+        176,
+        0.0,
+        -230
+      ],
+      "ry": 330.0,
+      "model": 10,
+      "slot": 768,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 243,
+      "purpose": "Container 1 of 6 in a ring 90 from where De Ragan stands, hidden until it falls (creator 2026-11-08: boxes spawn after De Ragan is killed)",
+      "source": "model 10 = obj_param row 110 ob_bxx_sn0_contena01, in the nest's own xf_sn_bs0100_00.nbl; flag 0xF3 = the gate's flag_defeat and door-po-nest's clear_flag; ground y 0 and walkable (scratch8/at.py bs0100); loot: the game's box table (re-psupedia's nest box list isn't in the beta's box table)",
+      "mongo_list": "none"
+    },
+    {
+      "id": "nest-reward-2",
+      "place": "plains-overlord-4",
+      "pos": [
+        98,
+        0.0,
+        -185
+      ],
+      "ry": 270.0,
+      "model": 10,
+      "slot": 769,
+      "hits": 1,
+      "table": 0,
+      "type": 1,
+      "show_flag": 243,
+      "purpose": "Container 2 of 6 in a ring 90 from where De Ragan stands, hidden until it falls (creator 2026-11-08: boxes spawn after De Ragan is killed)",
+      "source": "model 10 = obj_param row 110 ob_bxx_sn0_contena01, in the nest's own xf_sn_bs0100_00.nbl; flag 0xF3 = the gate's flag_defeat and door-po-nest's clear_flag; ground y 0 and walkable (scratch8/at.py bs0100); loot: the game's box table (re-psupedia's nest box list isn't in the beta's box table)",
+      "mongo_list": "none"
+    },
+    {
+      "id": "nest-reward-3",
+      "place": "plains-overlord-4",
+      "pos": [
+        20,
+        0.0,
+        -230
+      ],
+      "ry": 210.0,
+      "model": 10,
+      "slot": 770,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 243,
+      "purpose": "Container 3 of 6 in a ring 90 from where De Ragan stands, hidden until it falls (creator 2026-11-08: boxes spawn after De Ragan is killed)",
+      "source": "model 10 = obj_param row 110 ob_bxx_sn0_contena01, in the nest's own xf_sn_bs0100_00.nbl; flag 0xF3 = the gate's flag_defeat and door-po-nest's clear_flag; ground y 0 and walkable (scratch8/at.py bs0100); loot: the game's box table (re-psupedia's nest box list isn't in the beta's box table)",
+      "mongo_list": "none"
+    },
+    {
+      "id": "nest-reward-4",
+      "place": "plains-overlord-4",
+      "pos": [
+        20,
+        0.0,
+        -320
+      ],
+      "ry": 150.0,
+      "model": 10,
+      "slot": 771,
+      "hits": 1,
+      "table": 0,
+      "type": 1,
+      "show_flag": 243,
+      "purpose": "Container 4 of 6 in a ring 90 from where De Ragan stands, hidden until it falls (creator 2026-11-08: boxes spawn after De Ragan is killed)",
+      "source": "model 10 = obj_param row 110 ob_bxx_sn0_contena01, in the nest's own xf_sn_bs0100_00.nbl; flag 0xF3 = the gate's flag_defeat and door-po-nest's clear_flag; ground y 0 and walkable (scratch8/at.py bs0100); loot: the game's box table (re-psupedia's nest box list isn't in the beta's box table)",
+      "mongo_list": "none"
+    },
+    {
+      "id": "nest-reward-5",
+      "place": "plains-overlord-4",
+      "pos": [
+        98,
+        0.0,
+        -365
+      ],
+      "ry": 90.0,
+      "model": 10,
+      "slot": 772,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 243,
+      "purpose": "Container 5 of 6 in a ring 90 from where De Ragan stands, hidden until it falls (creator 2026-11-08: boxes spawn after De Ragan is killed)",
+      "source": "model 10 = obj_param row 110 ob_bxx_sn0_contena01, in the nest's own xf_sn_bs0100_00.nbl; flag 0xF3 = the gate's flag_defeat and door-po-nest's clear_flag; ground y 0 and walkable (scratch8/at.py bs0100); loot: the game's box table (re-psupedia's nest box list isn't in the beta's box table)",
+      "mongo_list": "none"
+    },
+    {
+      "id": "nest-reward-6",
+      "place": "plains-overlord-4",
+      "pos": [
+        176,
+        0.0,
+        -320
+      ],
+      "ry": 30.0,
+      "model": 10,
+      "slot": 773,
+      "hits": 1,
+      "table": 0,
+      "type": 1,
+      "show_flag": 243,
+      "purpose": "Container 6 of 6 in a ring 90 from where De Ragan stands, hidden until it falls (creator 2026-11-08: boxes spawn after De Ragan is killed)",
+      "source": "model 10 = obj_param row 110 ob_bxx_sn0_contena01, in the nest's own xf_sn_bs0100_00.nbl; flag 0xF3 = the gate's flag_defeat and door-po-nest's clear_flag; ground y 0 and walkable (scratch8/at.py bs0100); loot: the game's box table (re-psupedia's nest box list isn't in the beta's box table)",
+      "mongo_list": "none"
+    },
+    {
+      "id": "mc-1-f1-hay-a",
+      "place": "mad-creatures-1",
+      "pos": [
+        -1210.0,
+        -1.0,
+        -730.0
+      ],
+      "ry": 90.0,
+      "model": 4,
+      "slot": 768,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "mongo_list": "Mad Creatures",
+      "purpose": "Medium hay bale beside fight mc-1-f1 (mad-creatures-1)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 4 = obj_param row 104 ob_bxx_sf0_contena_cyu (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 130 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "mc-1-f1-hay-b",
+      "place": "mad-creatures-1",
+      "pos": [
+        -1288.0,
+        -5.5,
+        -678.0
+      ],
+      "ry": 135.0,
+      "model": 5,
+      "slot": 769,
+      "hits": 1,
+      "table": 0,
+      "type": 1,
+      "show_flag": 32,
+      "mongo_list": "Mad Creatures",
+      "purpose": "Small hay bale beside fight mc-1-f1 (mad-creatures-1)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 5 = obj_param row 105 ob_bxx_sf0_contena_syo (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 110 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "mc-1-f2-hay-a",
+      "place": "mad-creatures-1",
+      "pos": [
+        -620.0,
+        30.2,
+        -590.0
+      ],
+      "ry": 0.0,
+      "model": 4,
+      "slot": 770,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "mongo_list": "Mad Creatures",
+      "purpose": "Medium hay bale beside fight mc-1-f2 (mad-creatures-1)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 4 = obj_param row 104 ob_bxx_sf0_contena_cyu (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 110 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "mc-1-f2-hay-b",
+      "place": "mad-creatures-1",
+      "pos": [
+        -836.0,
+        30.3,
+        -562.0
+      ],
+      "ry": 75.0,
+      "model": 5,
+      "slot": 771,
+      "hits": 1,
+      "table": 0,
+      "type": 1,
+      "show_flag": 32,
+      "mongo_list": "Mad Creatures",
+      "purpose": "Small hay bale beside fight mc-1-f2 (mad-creatures-1)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 5 = obj_param row 105 ob_bxx_sf0_contena_syo (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 110 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "mc-1-f3-hay-a",
+      "place": "mad-creatures-1",
+      "pos": [
+        75.0,
+        -14.7,
+        -430.0
+      ],
+      "ry": 300.0,
+      "model": 4,
+      "slot": 772,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "mongo_list": "Mad Creatures",
+      "purpose": "Medium hay bale beside fight mc-1-f3 (mad-creatures-1)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 4 = obj_param row 104 ob_bxx_sf0_contena_cyu (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 150 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "mc-1-f3-hay-b",
+      "place": "mad-creatures-1",
+      "pos": [
+        -106.0,
+        -14.6,
+        -194.0
+      ],
+      "ry": 225.0,
+      "model": 5,
+      "slot": 773,
+      "hits": 1,
+      "table": 0,
+      "type": 1,
+      "show_flag": 32,
+      "mongo_list": "Mad Creatures",
+      "purpose": "Small hay bale beside fight mc-1-f3 (mad-creatures-1)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 5 = obj_param row 105 ob_bxx_sf0_contena_syo (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 150 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "mc-1-f4-hay-a",
+      "place": "mad-creatures-1",
+      "pos": [
+        1318.0,
+        -71.8,
+        136.0
+      ],
+      "ry": 165.0,
+      "model": 4,
+      "slot": 774,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "mongo_list": "Mad Creatures",
+      "purpose": "Medium hay bale beside fight mc-1-f4 (mad-creatures-1)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 4 = obj_param row 104 ob_bxx_sf0_contena_cyu (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 110 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "mc-1-f4-hay-b",
+      "place": "mad-creatures-1",
+      "pos": [
+        1318.0,
+        -71.2,
+        -76.0
+      ],
+      "ry": 195.0,
+      "model": 5,
+      "slot": 775,
+      "hits": 1,
+      "table": 0,
+      "type": 1,
+      "show_flag": 32,
+      "mongo_list": "Mad Creatures",
+      "purpose": "Small hay bale beside fight mc-1-f4 (mad-creatures-1)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 5 = obj_param row 105 ob_bxx_sf0_contena_syo (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 110 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "mc-2-f1-hay-a",
+      "place": "mad-creatures-2",
+      "pos": [
+        352.0,
+        12.0,
+        600.0
+      ],
+      "ry": 300.0,
+      "model": 4,
+      "slot": 768,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "mongo_list": "Mad Creatures",
+      "purpose": "Medium hay bale beside fight mc-2-f1 (mad-creatures-2)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 4 = obj_param row 104 ob_bxx_sf0_contena_cyu (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 130 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "mc-2-f1-hay-b",
+      "place": "mad-creatures-2",
+      "pos": [
+        259.0,
+        11.8,
+        607.0
+      ],
+      "ry": 345.0,
+      "model": 5,
+      "slot": 769,
+      "hits": 1,
+      "table": 0,
+      "type": 1,
+      "show_flag": 32,
+      "mongo_list": "Mad Creatures",
+      "purpose": "Small hay bale beside fight mc-2-f1 (mad-creatures-2)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 5 = obj_param row 105 ob_bxx_sf0_contena_syo (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 110 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "mc-2-f2-hay-a",
+      "place": "mad-creatures-2",
+      "pos": [
+        139.0,
+        46.6,
+        200.0
+      ],
+      "ry": 195.0,
+      "model": 4,
+      "slot": 770,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "mongo_list": "Mad Creatures",
+      "purpose": "Medium hay bale beside fight mc-2-f2 (mad-creatures-2)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 4 = obj_param row 104 ob_bxx_sf0_contena_cyu (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 150 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "mc-2-f2-hay-b",
+      "place": "mad-creatures-2",
+      "pos": [
+        -50.0,
+        32.1,
+        345.0
+      ],
+      "ry": 180.0,
+      "model": 5,
+      "slot": 771,
+      "hits": 1,
+      "table": 0,
+      "type": 1,
+      "show_flag": 32,
+      "mongo_list": "Mad Creatures",
+      "purpose": "Small hay bale beside fight mc-2-f2 (mad-creatures-2)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 5 = obj_param row 105 ob_bxx_sf0_contena_syo (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 150 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "mc-2-f3-hay-a",
+      "place": "mad-creatures-2",
+      "pos": [
+        120.0,
+        40.4,
+        -30.0
+      ],
+      "ry": 90.0,
+      "model": 4,
+      "slot": 772,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "mongo_list": "Mad Creatures",
+      "purpose": "Medium hay bale beside fight mc-2-f3 (mad-creatures-2)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 4 = obj_param row 104 ob_bxx_sf0_contena_cyu (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 150 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "mc-2-f3-hay-b",
+      "place": "mad-creatures-2",
+      "pos": [
+        148.0,
+        45.3,
+        226.0
+      ],
+      "ry": 165.0,
+      "model": 5,
+      "slot": 773,
+      "hits": 1,
+      "table": 0,
+      "type": 1,
+      "show_flag": 32,
+      "mongo_list": "Mad Creatures",
+      "purpose": "Small hay bale beside fight mc-2-f3 (mad-creatures-2)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 5 = obj_param row 105 ob_bxx_sf0_contena_syo (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 110 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "mc-2-f4-hay-a",
+      "place": "mad-creatures-2",
+      "pos": [
+        1202.0,
+        9.9,
+        613.0
+      ],
+      "ry": 165.0,
+      "model": 4,
+      "slot": 774,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "mongo_list": "Mad Creatures",
+      "purpose": "Medium hay bale beside fight mc-2-f4 (mad-creatures-2)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 4 = obj_param row 104 ob_bxx_sf0_contena_cyu (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 150 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "mc-2-f4-hay-b",
+      "place": "mad-creatures-2",
+      "pos": [
+        1197.0,
+        10.3,
+        342.0
+      ],
+      "ry": 195.0,
+      "model": 5,
+      "slot": 775,
+      "hits": 1,
+      "table": 0,
+      "type": 1,
+      "show_flag": 32,
+      "mongo_list": "Mad Creatures",
+      "purpose": "Small hay bale beside fight mc-2-f4 (mad-creatures-2)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 5 = obj_param row 105 ob_bxx_sf0_contena_syo (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 131 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "mc-3-f1-hay-a",
+      "place": "mad-creatures-3",
+      "pos": [
+        425.0,
+        6.5,
+        -427.0
+      ],
+      "ry": 120.0,
+      "model": 4,
+      "slot": 768,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "mongo_list": "Mad Creatures",
+      "purpose": "Medium hay bale beside fight mc-3-f1 (mad-creatures-3)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 4 = obj_param row 104 ob_bxx_sf0_contena_cyu (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 130 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "mc-3-f1-hay-b",
+      "place": "mad-creatures-3",
+      "pos": [
+        518.0,
+        -1.0,
+        -434.0
+      ],
+      "ry": 165.0,
+      "model": 5,
+      "slot": 769,
+      "hits": 1,
+      "table": 0,
+      "type": 1,
+      "show_flag": 32,
+      "mongo_list": "Mad Creatures",
+      "purpose": "Small hay bale beside fight mc-3-f1 (mad-creatures-3)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 5 = obj_param row 105 ob_bxx_sf0_contena_syo (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 110 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "mc-3-f2-hay-a",
+      "place": "mad-creatures-3",
+      "pos": [
+        60.0,
+        12.0,
+        -225.0
+      ],
+      "ry": 210.0,
+      "model": 4,
+      "slot": 770,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "mongo_list": "Mad Creatures",
+      "purpose": "Medium hay bale beside fight mc-3-f2 (mad-creatures-3)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 4 = obj_param row 104 ob_bxx_sf0_contena_cyu (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 150 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "mc-3-f2-hay-b",
+      "place": "mad-creatures-3",
+      "pos": [
+        -31.0,
+        12.0,
+        -155.0
+      ],
+      "ry": 165.0,
+      "model": 5,
+      "slot": 771,
+      "hits": 1,
+      "table": 0,
+      "type": 1,
+      "show_flag": 32,
+      "mongo_list": "Mad Creatures",
+      "purpose": "Small hay bale beside fight mc-3-f2 (mad-creatures-3)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 5 = obj_param row 105 ob_bxx_sf0_contena_syo (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 150 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "mc-3-f3-hay-a",
+      "place": "mad-creatures-3",
+      "pos": [
+        1028.0,
+        -3.8,
+        -134.0
+      ],
+      "ry": 165.0,
+      "model": 4,
+      "slot": 772,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "mongo_list": "Mad Creatures",
+      "purpose": "Medium hay bale beside fight mc-3-f3 (mad-creatures-3)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 4 = obj_param row 104 ob_bxx_sf0_contena_cyu (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 110 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "mc-3-f3-hay-b",
+      "place": "mad-creatures-3",
+      "pos": [
+        1028.0,
+        -3.8,
+        -346.0
+      ],
+      "ry": 195.0,
+      "model": 5,
+      "slot": 773,
+      "hits": 1,
+      "table": 0,
+      "type": 1,
+      "show_flag": 32,
+      "mongo_list": "Mad Creatures",
+      "purpose": "Small hay bale beside fight mc-3-f3 (mad-creatures-3)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 5 = obj_param row 105 ob_bxx_sf0_contena_syo (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 110 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "mc-3-f4-hay-a",
+      "place": "mad-creatures-3",
+      "pos": [
+        980.0,
+        -11.1,
+        850.0
+      ],
+      "ry": 270.0,
+      "model": 4,
+      "slot": 774,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "mongo_list": "Mad Creatures",
+      "purpose": "Medium hay bale beside fight mc-3-f4 (mad-creatures-3)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 4 = obj_param row 104 ob_bxx_sf0_contena_cyu (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 110 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "mc-3-f4-hay-b",
+      "place": "mad-creatures-3",
+      "pos": [
+        902.0,
+        -11.7,
+        662.0
+      ],
+      "ry": 135.0,
+      "model": 5,
+      "slot": 775,
+      "hits": 1,
+      "table": 0,
+      "type": 1,
+      "show_flag": 32,
+      "mongo_list": "Mad Creatures",
+      "purpose": "Small hay bale beside fight mc-3-f4 (mad-creatures-3)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 5 = obj_param row 105 ob_bxx_sf0_contena_syo (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 110 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "po-1-f1-hay-a",
+      "place": "plains-overlord-1",
+      "pos": [
+        96.0,
+        -31.7,
+        920.0
+      ],
+      "ry": 105.0,
+      "model": 4,
+      "slot": 768,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "mongo_list": "Plains Overlord",
+      "purpose": "Medium hay bale beside fight po-1-f1 (plains-overlord-1)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 4 = obj_param row 104 ob_bxx_sf0_contena_cyu (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 110 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "po-1-f1-hay-b",
+      "place": "plains-overlord-1",
+      "pos": [
+        -116.0,
+        -31.0,
+        920.0
+      ],
+      "ry": 75.0,
+      "model": 5,
+      "slot": 769,
+      "hits": 1,
+      "table": 0,
+      "type": 1,
+      "show_flag": 32,
+      "mongo_list": "Plains Overlord",
+      "purpose": "Small hay bale beside fight po-1-f1 (plains-overlord-1)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 5 = obj_param row 105 ob_bxx_sf0_contena_syo (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 110 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "po-1-f2-hay-a",
+      "place": "plains-overlord-1",
+      "pos": [
+        -330.0,
+        -8.3,
+        437.0
+      ],
+      "ry": 180.0,
+      "model": 4,
+      "slot": 770,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "mongo_list": "Plains Overlord",
+      "purpose": "Medium hay bale beside fight po-1-f2 (plains-overlord-1)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 4 = obj_param row 104 ob_bxx_sf0_contena_cyu (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 110 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "po-1-f2-hay-b",
+      "place": "plains-overlord-1",
+      "pos": [
+        -110.0,
+        -8.2,
+        437.0
+      ],
+      "ry": 0.0,
+      "model": 5,
+      "slot": 771,
+      "hits": 1,
+      "table": 0,
+      "type": 1,
+      "show_flag": 32,
+      "mongo_list": "Plains Overlord",
+      "purpose": "Small hay bale beside fight po-1-f2 (plains-overlord-1)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 5 = obj_param row 105 ob_bxx_sf0_contena_syo (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 110 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "po-1-f3-hay-a",
+      "place": "plains-overlord-1",
+      "pos": [
+        0.0,
+        16.9,
+        -773.0
+      ],
+      "ry": 180.0,
+      "model": 4,
+      "slot": 772,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "mongo_list": "Plains Overlord",
+      "purpose": "Medium hay bale beside fight po-1-f3 (plains-overlord-1)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 4 = obj_param row 104 ob_bxx_sf0_contena_cyu (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 110 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "po-1-f3-hay-b",
+      "place": "plains-overlord-1",
+      "pos": [
+        144.0,
+        16.8,
+        -647.0
+      ],
+      "ry": 165.0,
+      "model": 5,
+      "slot": 773,
+      "hits": 1,
+      "table": 0,
+      "type": 1,
+      "show_flag": 32,
+      "mongo_list": "Plains Overlord",
+      "purpose": "Small hay bale beside fight po-1-f3 (plains-overlord-1)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 5 = obj_param row 105 ob_bxx_sf0_contena_syo (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 131 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "po-1-f4-hay-a",
+      "place": "plains-overlord-1",
+      "pos": [
+        530.0,
+        36.0,
+        -1108.0
+      ],
+      "ry": 0.0,
+      "model": 4,
+      "slot": 774,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "mongo_list": "Plains Overlord",
+      "purpose": "Medium hay bale beside fight po-1-f4 (plains-overlord-1)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 4 = obj_param row 104 ob_bxx_sf0_contena_cyu (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 150 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "po-1-f4-hay-b",
+      "place": "plains-overlord-1",
+      "pos": [
+        419.0,
+        36.0,
+        -1253.0
+      ],
+      "ry": 195.0,
+      "model": 5,
+      "slot": 775,
+      "hits": 1,
+      "table": 0,
+      "type": 1,
+      "show_flag": 32,
+      "mongo_list": "Plains Overlord",
+      "purpose": "Small hay bale beside fight po-1-f4 (plains-overlord-1)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 5 = obj_param row 105 ob_bxx_sf0_contena_syo (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 150 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "po-2-f1-hay-a",
+      "place": "plains-overlord-2",
+      "pos": [
+        116.0,
+        -24.0,
+        -973.0
+      ],
+      "ry": 255.0,
+      "model": 4,
+      "slot": 768,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "mongo_list": "Plains Overlord",
+      "purpose": "Medium hay bale beside fight po-2-f1 (plains-overlord-2)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 4 = obj_param row 104 ob_bxx_sf0_contena_cyu (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 110 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "po-2-f1-hay-b",
+      "place": "plains-overlord-2",
+      "pos": [
+        -18.0,
+        -24.0,
+        -1051.0
+      ],
+      "ry": 345.0,
+      "model": 5,
+      "slot": 769,
+      "hits": 1,
+      "table": 0,
+      "type": 1,
+      "show_flag": 32,
+      "mongo_list": "Plains Overlord",
+      "purpose": "Small hay bale beside fight po-2-f1 (plains-overlord-2)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 5 = obj_param row 105 ob_bxx_sf0_contena_syo (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 110 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "po-2-f2-hay-a",
+      "place": "plains-overlord-2",
+      "pos": [
+        -335.0,
+        48.2,
+        -420.0
+      ],
+      "ry": 270.0,
+      "model": 4,
+      "slot": 770,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "mongo_list": "Plains Overlord",
+      "purpose": "Medium hay bale beside fight po-2-f2 (plains-overlord-2)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 4 = obj_param row 104 ob_bxx_sf0_contena_cyu (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 150 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "po-2-f2-hay-b",
+      "place": "plains-overlord-2",
+      "pos": [
+        -243.0,
+        50.5,
+        -478.0
+      ],
+      "ry": 315.0,
+      "model": 5,
+      "slot": 771,
+      "hits": 1,
+      "table": 0,
+      "type": 1,
+      "show_flag": 32,
+      "mongo_list": "Plains Overlord",
+      "purpose": "Small hay bale beside fight po-2-f2 (plains-overlord-2)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 5 = obj_param row 105 ob_bxx_sf0_contena_syo (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 130 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "po-2-f3-hay-a",
+      "place": "plains-overlord-2",
+      "pos": [
+        310.0,
+        12.0,
+        40.0
+      ],
+      "ry": 60.0,
+      "model": 4,
+      "slot": 772,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "mongo_list": "Plains Overlord",
+      "purpose": "Medium hay bale beside fight po-2-f3 (plains-overlord-2)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 4 = obj_param row 104 ob_bxx_sf0_contena_cyu (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 110 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "po-2-f3-hay-b",
+      "place": "plains-overlord-2",
+      "pos": [
+        221.0,
+        12.0,
+        71.0
+      ],
+      "ry": 15.0,
+      "model": 5,
+      "slot": 773,
+      "hits": 1,
+      "table": 0,
+      "type": 1,
+      "show_flag": 32,
+      "mongo_list": "Plains Overlord",
+      "purpose": "Small hay bale beside fight po-2-f3 (plains-overlord-2)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 5 = obj_param row 105 ob_bxx_sf0_contena_syo (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 131 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "po-2-f4-hay-a",
+      "place": "plains-overlord-2",
+      "pos": [
+        -369.0,
+        24.3,
+        124.0
+      ],
+      "ry": 45.0,
+      "model": 4,
+      "slot": 774,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "mongo_list": "Plains Overlord",
+      "purpose": "Medium hay bale beside fight po-2-f4 (plains-overlord-2)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 4 = obj_param row 104 ob_bxx_sf0_contena_cyu (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 150 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "po-2-f4-hay-b",
+      "place": "plains-overlord-2",
+      "pos": [
+        -581.0,
+        35.7,
+        336.0
+      ],
+      "ry": 225.0,
+      "model": 5,
+      "slot": 775,
+      "hits": 1,
+      "table": 0,
+      "type": 1,
+      "show_flag": 32,
+      "mongo_list": "Plains Overlord",
+      "purpose": "Small hay bale beside fight po-2-f4 (plains-overlord-2)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 5 = obj_param row 105 ob_bxx_sf0_contena_syo (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 150 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "po-2-f5-hay-a",
+      "place": "plains-overlord-2",
+      "pos": [
+        -736.0,
+        47.6,
+        593.0
+      ],
+      "ry": 75.0,
+      "model": 4,
+      "slot": 776,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "mongo_list": "Plains Overlord",
+      "purpose": "Medium hay bale beside fight po-2-f5 (plains-overlord-2)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 4 = obj_param row 104 ob_bxx_sf0_contena_cyu (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 110 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "po-2-f5-hay-b",
+      "place": "plains-overlord-2",
+      "pos": [
+        -596.0,
+        38.5,
+        439.0
+      ],
+      "ry": 195.0,
+      "model": 5,
+      "slot": 777,
+      "hits": 1,
+      "table": 0,
+      "type": 1,
+      "show_flag": 32,
+      "mongo_list": "Plains Overlord",
+      "purpose": "Small hay bale beside fight po-2-f5 (plains-overlord-2)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 5 = obj_param row 105 ob_bxx_sf0_contena_syo (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 131 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "po-3-f1-hay-a",
+      "place": "plains-overlord-3",
+      "pos": [
+        -850.0,
+        24.0,
+        -470.0
+      ],
+      "ry": 0.0,
+      "model": 4,
+      "slot": 768,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "mongo_list": "Plains Overlord",
+      "purpose": "Medium hay bale beside fight po-3-f1 (plains-overlord-3)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 4 = obj_param row 104 ob_bxx_sf0_contena_cyu (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 150 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "po-3-f1-hay-b",
+      "place": "plains-overlord-3",
+      "pos": [
+        -894.0,
+        24.0,
+        -364.0
+      ],
+      "ry": 315.0,
+      "model": 5,
+      "slot": 769,
+      "hits": 1,
+      "table": 0,
+      "type": 1,
+      "show_flag": 32,
+      "mongo_list": "Plains Overlord",
+      "purpose": "Small hay bale beside fight po-3-f1 (plains-overlord-3)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 5 = obj_param row 105 ob_bxx_sf0_contena_syo (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 150 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "po-3-f2-hay-a",
+      "place": "plains-overlord-3",
+      "pos": [
+        -320.0,
+        28.9,
+        -265.0
+      ],
+      "ry": 0.0,
+      "model": 4,
+      "slot": 770,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "mongo_list": "Plains Overlord",
+      "purpose": "Medium hay bale beside fight po-3-f2 (plains-overlord-3)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 4 = obj_param row 104 ob_bxx_sf0_contena_cyu (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 150 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "po-3-f3-hay-a",
+      "place": "plains-overlord-3",
+      "pos": [
+        100.0,
+        42.0,
+        -665.0
+      ],
+      "ry": 150.0,
+      "model": 4,
+      "slot": 771,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "mongo_list": "Plains Overlord",
+      "purpose": "Medium hay bale beside fight po-3-f3 (plains-overlord-3)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 4 = obj_param row 104 ob_bxx_sf0_contena_cyu (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 110 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "po-3-f3-hay-b",
+      "place": "plains-overlord-3",
+      "pos": [
+        -105.0,
+        42.0,
+        -610.0
+      ],
+      "ry": 180.0,
+      "model": 5,
+      "slot": 772,
+      "hits": 1,
+      "table": 0,
+      "type": 1,
+      "show_flag": 32,
+      "mongo_list": "Plains Overlord",
+      "purpose": "Small hay bale beside fight po-3-f3 (plains-overlord-3)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 5 = obj_param row 105 ob_bxx_sf0_contena_syo (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 110 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "po-3-f4-hay-a",
+      "place": "plains-overlord-3",
+      "pos": [
+        343.0,
+        42.0,
+        -880.0
+      ],
+      "ry": 210.0,
+      "model": 4,
+      "slot": 773,
+      "hits": 1,
+      "table": 0,
+      "type": 0,
+      "show_flag": 32,
+      "mongo_list": "Plains Overlord",
+      "purpose": "Medium hay bale beside fight po-3-f4 (plains-overlord-3)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 4 = obj_param row 104 ob_bxx_sf0_contena_cyu (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 130 from the fight's centre (scratch7/open.py)"
+    },
+    {
+      "id": "po-3-f4-hay-b",
+      "place": "plains-overlord-3",
+      "pos": [
+        325.0,
+        42.0,
+        -1000.0
+      ],
+      "ry": 150.0,
+      "model": 5,
+      "slot": 774,
+      "hits": 1,
+      "table": 0,
+      "type": 1,
+      "show_flag": 32,
+      "mongo_list": "Plains Overlord",
+      "purpose": "Small hay bale beside fight po-3-f4 (plains-overlord-3)",
+      "source": "creator 2026-11-12: fix all boxes; Mad Creatures' boxes are the hay model. model 5 = obj_param row 105 ob_bxx_sf0_contena_syo (texture eff_map_wara, straw) in the Raffon Meadow field maps; spot: walkable floor of the map's collision.ynr, 25+ from rock, 110 from the fight's centre (scratch7/open.py)"
+    }
+  ]
+}

@@ -1,0 +1,706 @@
+"""Preflight: lay every sheet's rows and columns over each other and list what would fail.
+
+- every row has every column of its sheet filled (no "", null, "TODO", "?")
+- packet rows: known server ids (systems.json), field types, offsets inside the packet, size multiple of 4,
+  fixed values parse, no overlapping fields, unique (server, dir, cmd)
+- game_patch rows: hex address, max_len set, value placeholders known to the launcher
+- xenia_launch rows: placeholders known to the launcher
+- music rows: a music_tracks row (the game's table) whose file is on the disc
+- zones rows: referenced from nothing missing, spawn has 3 numbers, init has 5 numbers, kind known, music is none or a music row
+- objects rows: place is a zones row, pos and rot have 3 numbers, kind known
+Exit code 1 when anything is listed.  usage: python -I tools/preflight.py
+"""
+import json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SHEETS = os.path.join(ROOT, 'sheets')
+PLACEHOLDERS = {'{server}', '{patch_port}', '{login_port}', '{api_port}', '{title}', '{client_ip}', '{server_ip}', '{player}', '{in_lobby}'}
+TYPES = {'u8': 1, 'u16': 2, 'u32': 4, 'u16be': 2, 'u32be': 4, 'f32': 4}
+problems = []
+
+
+def load(name):
+    with open(os.path.join(SHEETS, name), encoding='utf-8') as f:
+        return json.load(f)
+
+
+def empty(v):
+    return v is None or (isinstance(v, str) and v.strip() in ('', 'TODO', '?', 'tbd'))
+
+
+def check_columns(sheet, name):
+    for i, row in enumerate(sheet['rows']):
+        rid = row.get('id', '#%d' % i)
+        for c in sheet['columns']:
+            if c not in row or empty(row[c]):
+                problems.append('%s / %s / %s: empty' % (name, rid, c))
+
+
+def placeholders_ok(text, where):
+    for ph in re.findall(r'\{[a-z_]+\}', text):
+        if ph not in PLACEHOLDERS:
+            problems.append('%s: unknown placeholder %s' % (where, ph))
+
+
+systems = load('systems.json')
+check_columns(systems, 'systems')
+server_ids = {r['id'] for r in systems['rows']}
+
+packets = load('packets.json')
+check_columns(packets, 'packets')
+seen = set()
+for row in packets['rows']:
+    rid = row['id']
+    for s in row['server'].split(','):
+        if s not in server_ids:
+            problems.append('packets / %s / server: "%s" is not a systems row' % (rid, s))
+    if row['dir'] not in ('S2C', 'C2S'):
+        problems.append('packets / %s / dir: %s' % (rid, row['dir']))
+    if not re.fullmatch(r'[0-9A-Fa-f]{4}', row['cmd']):
+        problems.append('packets / %s / cmd: %s' % (rid, row['cmd']))
+    if row['size'] % 4:
+        problems.append('packets / %s / size %d not a multiple of 4' % (rid, row['size']))
+    key = (row['server'], row['dir'], row['cmd'].upper())
+    if key in seen and row['dir'] == 'C2S':        # a reply can come in more than one shape (0105 action 0x10 is 0xB0 bytes); a request routes by its command, so one row each
+        problems.append('packets / %s: duplicate %s' % (rid, key))
+    seen.add(key)
+    used = []
+    for f in row['fields']:
+        for c in ('name', 'off', 'type', 'value'):
+            if c not in f or empty(f[c]):
+                problems.append('packets / %s / field %s / %s: empty' % (rid, f.get('name'), c))
+        t = f.get('type')
+        if t not in packets['field_types']:
+            problems.append('packets / %s / field %s: unknown type %s' % (rid, f.get('name'), t))
+            continue
+        n = TYPES.get(t) or f.get('len')
+        if not n:
+            problems.append('packets / %s / field %s: needs len' % (rid, f['name']))
+            continue
+        lo, hi = f['off'], f['off'] + n
+        if lo < 8 or hi > row['size']:
+            problems.append('packets / %s / field %s: 0x%X..0x%X outside the %d-byte packet' % (rid, f['name'], lo, hi, row['size']))
+        for (a, b, other) in used:
+            if lo < b and a < hi:
+                problems.append('packets / %s / field %s overlaps %s' % (rid, f['name'], other))
+        used.append((lo, hi, f['name']))
+        v = f['value']
+        if row['dir'] == 'S2C' and v != 'arg':
+            try:
+                int(v, 0) if t != 'f32' else float(v)
+            except ValueError:
+                problems.append('packets / %s / field %s: fixed value %r is not a number' % (rid, f['name'], v))
+        if row['dir'] == 'C2S' and v != 'read':
+            problems.append('packets / %s / field %s: client fields must be "read"' % (rid, f['name']))
+
+gp = load('game_patch.json')
+check_columns(gp, 'game_patch')
+for k in ('title_id', 'module_hash'):
+    if empty(gp.get(k)):
+        problems.append('game_patch / %s: empty' % k)
+for r in gp['rows']:
+    if not re.fullmatch(r'0x[0-9A-Fa-f]{8}', r['address']):
+        problems.append('game_patch / %s / address: %s' % (r['id'], r['address']))
+    placeholders_ok(r['value'], 'game_patch / %s / value' % r['id'])
+
+run = load('run_speed.json')
+check_columns(run, 'run_speed')
+run_vals = {r['id']: r['value'] for r in run['rows']}
+for need, low, high in (('hold_seconds', 0, 30), ('ramp_seconds', 0.05, 30), ('percent_per_point', 0, 100), ('max_percent', 0, 100),
+                        ('min_stick', 0, 1), ('turn_reset_degrees', 1, 180), ('stop_gap_seconds', 0.05, 2), ('speed_stat', 0, 7)):
+    if not isinstance(run_vals.get(need), (int, float)) or not low <= run_vals[need] <= high:
+        problems.append('run_speed / %s: a number from %s to %s' % (need, low, high))
+for need in ('hook_call', 'code_address', 'state_address', 'speed_function', 'stat_function', 'pad_vtable'):
+    if not re.fullmatch(r'0x[0-9A-Fa-f]{8}', str(run_vals.get(need))):
+        problems.append('run_speed / %s: a game address' % need)
+
+xl = load('xenia_launch.json')
+check_columns(xl, 'xenia_launch')
+for r in xl['rows']:
+    placeholders_ok(r['value'], 'xenia_launch / %s / value' % r['id'])
+
+xa = load('xenia_api.json')
+check_columns(xa, 'xenia_api')
+for r in xa['rows']:
+    placeholders_ok(r['path'] + r['body'], 'xenia_api / %s' % r['id'])
+
+if os.path.exists(os.path.join(SHEETS, 'zones.json')):
+    z = load('zones.json')
+    check_columns(z, 'zones')
+    music = load('music.json')
+    check_columns(music, 'music')
+    music_ids = {r['id'] for r in music['rows']}
+    for r in music['rows']:
+        if not (isinstance(r.get('track'), int) and 0 < r['track'] < 1000) or not str(r.get('file', '')).endswith('.adx'):
+            problems.append('music / %s: track a number of the game table, file an .adx' % r['id'])
+    tracks = load('music_tracks.json')
+    check_columns(tracks, 'music_tracks')
+    table = {r['track']: r for r in tracks['rows']}
+    for r in music['rows']:
+        t = table.get(r.get('track'))
+        if t is None or t['file'] != r.get('file') or not t['on_disc']:
+            problems.append('music / %s: track %s must be a music_tracks row with the same file, on the disc' % (r['id'], r.get('track')))
+    for r in z['rows']:
+        if not (isinstance(r.get('spawn'), list) and len(r['spawn']) == 3):
+            problems.append('zones / %s / spawn: needs [x, y, z]' % r['id'])
+        if not (isinstance(r.get('init'), list) and len(r['init']) == 5):
+            problems.append('zones / %s / init: needs the 5 values of 0200' % r['id'])
+        if len(r.get('menu', '')) > 15:
+            problems.append('zones / %s / menu: longer than the 15 characters a list shows' % r['id'])
+        if r.get('kind') not in ('lobby', 'room', 'mission'):
+            problems.append('zones / %s / kind: %s' % (r['id'], r.get('kind')))
+        if r.get('music') != 'none' and r.get('music') not in music_ids:
+            problems.append('zones / %s / music: "%s" is not a music row' % (r['id'], r.get('music')))
+    if len([r for r in z['rows'] if r.get('kind') == 'room']) != 1 or not any(r.get('kind') == 'lobby' for r in z['rows']):
+        problems.append('zones: needs one room and at least one lobby')
+    objects = load('objects.json')
+    check_columns(objects, 'objects')
+    places = {r['id'] for r in z['rows']}
+    for r in objects['rows']:
+        if r['place'] not in places:
+            problems.append('objects / %s / place: "%s" is not a zones row' % (r['id'], r['place']))
+        if r['kind'] != 'uni-cube':
+            problems.append('objects / %s / kind: %s' % (r['id'], r['kind']))
+        for c in ('pos', 'rot'):
+            if not (isinstance(r.get(c), list) and len(r[c]) == 3):
+                problems.append('objects / %s / %s: needs 3 numbers' % (r['id'], c))
+    exits = load('exits.json')
+    check_columns(exits, 'exits')
+    for r in exits['rows']:
+        for c in ('place', 'to'):
+            if r[c] not in places:
+                problems.append('exits / %s / %s: "%s" is not a zones row' % (r['id'], c, r[c]))
+        for c in ('at', 'arrive'):
+            if not (isinstance(r.get(c), list) and len(r[c]) == 3):
+                problems.append('exits / %s / %s: needs 3 numbers' % (r['id'], c))
+        if r['radius'] <= 0:
+            problems.append('exits / %s / radius: must be above 0' % r['id'])
+        for o in exits['rows']:
+            if o['place'] == r['to'] and r['arrive'][1] >= o['low'] and (r['arrive'][0] - o['at'][0]) ** 2 + (r['arrive'][2] - o['at'][2]) ** 2 < o['radius'] ** 2:
+                problems.append('exits / %s / arrive: inside exit %s, the player would bounce straight back' % (r['id'], o['id']))
+
+counters = load('counters.json')
+check_columns(counters, 'counters')
+missions = load('missions.json')
+check_columns(missions, 'missions')
+doors = load('doors.json')
+check_columns(doors, 'doors')
+numbers = {r['counter']: r for r in counters['rows']}
+for r in counters['rows']:
+    if not (isinstance(r.get('cursor'), list) and len(r['cursor']) == 2):
+        problems.append('counters / %s / cursor: needs [x, y]' % r['id'])
+    if r['list'] not in ('missions', 'classes'):
+        problems.append('counters / %s / list: missions or classes' % r['id'])
+    has = any(m['counter'] == r['missions_from'] and m['city'] == r['city'] for m in missions['rows'])
+    if r['list'] == 'classes':
+        has = has or bool(load('class_picks.json')['rows'])
+        if any(m['counter'] == r['missions_from'] and m['city'] == r['city'] for m in missions['rows']):
+            problems.append('counters / %s: a class counter lists no missions' % r['id'])
+    if r['open'] and not has:
+        problems.append('counters / %s: no missions' % r['id'])
+    if not r['open'] and has:
+        problems.append('counters / %s / open: false, but it has missions' % r['id'])
+    if not any(d['counter'] == r['counter'] for d in doors['rows']):
+        problems.append('counters / %s: no door leads to it' % r['id'])
+for d in doors['rows']:
+    if d['only'] not in ('always', 'new-character'):
+        problems.append('doors / %s / only: always or new-character' % d['id'])
+picks = load('class_picks.json')
+check_columns(picks, 'class_picks')
+class_jobs = {r['job'] for r in load('class_stats.json')['rows']}
+cap_jobs = {r['job'] for r in load('art_caps.json')['rows']}
+rank_jobs = {r['job'] for r in load('weapon_ranks.json')['rows']}
+if picks['rows'] and not any(r['list'] == 'classes' and r['open'] for r in counters['rows']):
+    problems.append('class_picks: no open counter lists them (counters list classes)')
+pick_quests = set()
+for r in picks['rows']:
+    for name, jobs in (('class_stats', class_jobs), ('art_caps', cap_jobs), ('weapon_ranks', rank_jobs)):
+        if r['job'] not in jobs:
+            problems.append('class_picks / %s / job: %s has no %s row' % (r['id'], r['job'], name))
+    if r['quest'] in pick_quests or any(m['quest'] == r['quest'] for m in missions['rows']):
+        problems.append('class_picks / %s / quest: %s used twice' % (r['id'], r['quest']))
+    pick_quests.add(r['quest'])
+    for k in ('name', 'text', 'starts_with'):
+        if not r[k]:
+            problems.append('class_picks / %s / %s: empty' % (r['id'], k))
+    for i in r['items']:
+        if not (isinstance(i.get('count'), int) and 1 <= i['count'] <= 99 and i.get('name') and len(i.get('item', '')) == 8):
+            problems.append('class_picks / %s / items: {item 8 hex, name, count 1-99}' % r['id'])
+    for a in r['arts']:
+        if not any(x['code'] == a for x in load('photon_arts.json')['rows']):
+            problems.append('class_picks / %s / arts: %s is not in photon_arts' % (r['id'], a))
+seen_quests = set()
+for r in missions['rows']:
+    if r['counter'] not in numbers or numbers[r['counter']]['city'] != r['city']:
+        problems.append('missions / %s / counter: no counter %s in %s' % (r['id'], r['counter'], r['city']))
+    if r['quest'] in seen_quests:
+        problems.append('missions / %s / quest: %s used twice' % (r['id'], r['quest']))
+    seen_quests.add(r['quest'])
+    if r['party_min'] < 1 or r['party_max'] > 6 or r['party_min'] > r['party_max']:
+        problems.append('missions / %s / party: %s-%s' % (r['id'], r['party_min'], r['party_max']))
+for c, rows in {c: sorted((m for m in missions['rows'] if m['counter'] == c), key=lambda m: m['order']) for c in numbers}.items():
+    if len({m['order'] for m in rows}) != len(rows):
+        problems.append('missions / counter %s: two rows share an order' % c)
+for r in doors['rows']:
+    if r['place'] not in places:
+        problems.append('doors / %s / place: "%s" is not a zones row' % (r['id'], r['place']))
+    if r['counter'] not in numbers:
+        problems.append('doors / %s / counter: no counter %s' % (r['id'], r['counter']))
+    for c, n in (('pos', 3), ('rot', 3), ('box', 4), ('move', 3), ('camera_box', 4), ('camera_move', 3), ('back', 3)):
+        if not (isinstance(r.get(c), list) and len(r[c]) == n):
+            problems.append('doors / %s / %s: needs %d numbers' % (r['id'], c, n))
+
+enemies = load('enemies.json')
+check_columns(enemies, 'enemies')
+enemy_ids = {r['id']: r for r in enemies['rows']}
+enemy_levels = load('enemy_levels.json')
+check_columns(enemy_levels, 'enemy_levels')
+have_levels = {r['level'] for r in enemy_levels['rows']}
+for r in load('missions.json')['rows']:
+    if r['enemy_level'] not in have_levels:
+        problems.append('missions / %s / enemy_level: no enemy_levels row for level %s' % (r['id'], r['enemy_level']))
+levels = load('levels.json')
+check_columns(levels, 'levels')
+for key in {r['race'] * 2 + r['sex'] for r in levels['rows']}:
+    rows = sorted((r for r in levels['rows'] if r['race'] * 2 + r['sex'] == key), key=lambda r: r['level'])
+    if [r['level'] for r in rows] != list(range(1, len(rows) + 1)) or any(a['exp'] >= b['exp'] for a, b in zip(rows, rows[1:])):
+        problems.append('levels: race and sex %d must run from level 1 with XP rising' % key)
+    if any(len(r['stats']) != 8 for r in rows):
+        problems.append('levels: 8 stats a row')
+consumables = load('consumables.json')
+check_columns(consumables, 'consumables')
+for r in consumables['rows']:
+    if r['heal'] < 1 or r['percent'] and r['heal'] > 100:
+        problems.append('consumables / %s / heal: from 1, at most 100 as a percent' % r['id'])
+stacks = load('stack_limits.json')
+check_columns(stacks, 'stack_limits')
+for r in stacks['rows']:
+    if not isinstance(r['new_stack'], bool):
+        problems.append('stack_limits / %s / new_stack: true or false' % r['id'])
+    if not re.fullmatch(r'([0-9a-f]{2}){1,4}', str(r['item'])) or not 1 <= r['max'] <= 99:
+        problems.append('stack_limits / %s: item is 1 to 4 bytes of hex, max 1 to 99' % r['id'])
+if len({r['item'] for r in stacks['rows']}) != len(stacks['rows']):
+    problems.append('stack_limits: an item has two rows')
+rules = load('damage_rules.json')
+check_columns(rules, 'damage_rules')
+for need in ('damage_scale', 'evade_factor', 'crit_percent', 'crit_per_luck', 'crit_multiplier', 'enemy_hp_percent', 'enemy_atp_percent', 'art_exp_per_hit'):
+    if need not in {r['id'] for r in rules['rows']}:
+        problems.append('damage_rules: no row for ' + need)
+for r in rules['rows']:
+    if not isinstance(r['value'], (int, float)) or r['value'] < 0:
+        problems.append('damage_rules / %s / value: a number, 0 or more' % r['id'])
+for r in enemies['rows']:
+    if r['hp'] < 1 or not 0 < r['atp_low'] <= 1:
+        problems.append('enemies / %s: hp from 1, atp_low above 0 and at most 1' % r['id'])
+spawns = load('spawns.json')
+check_columns(spawns, 'spawns')
+kinds, groups = {}, set()
+for r in spawns['rows']:
+    if r['place'] not in places:
+        problems.append('spawns / %s / place: "%s" is not a zones row' % (r['id'], r['place']))
+    if r['size'] not in (10, 30, 50):
+        problems.append('spawns / %s / size: %s' % (r['id'], r['size']))
+    if (r['place'], r['group']) in groups or not 1 <= r['group'] <= 127:
+        problems.append('spawns / %s / group: %s used twice or out of range' % (r['id'], r['group']))
+    groups.add((r['place'], r['group']))
+    if r['trigger'] <= 0:
+        problems.append('spawns / %s / trigger: must be above 0' % r['id'])
+    if r.get('roam', 0) < 50:
+        problems.append('spawns / %s / roam: must be 50 or more (the game never goes under 50)' % r['id'])
+    for c in ('pos', 'rot'):
+        if not (isinstance(r.get(c), list) and len(r[c]) == 3):
+            problems.append('spawns / %s / %s: needs 3 numbers' % (r['id'], c))
+    if not r['waves']:
+        problems.append('spawns / %s / waves: empty' % r['id'])
+    for w in r['waves']:
+        if not 0 <= w['formation'] <= 14:
+            problems.append('spawns / %s / formation: %s' % (r['id'], w['formation']))
+        for e in w['enemies']:
+            if e['enemy'] not in enemy_ids:
+                problems.append('spawns / %s: "%s" is not an enemies row' % (r['id'], e['enemy']))
+                continue
+            kinds.setdefault(r['place'], set()).add(e['enemy'])
+            if not 1 <= e['count'] <= r['size']:
+                problems.append('spawns / %s / %s: count %s does not fit size %s' % (r['id'], e['enemy'], e['count'], r['size']))
+used_slots = {}
+for r in spawns['rows']:
+    width = 1 + sum(e['count'] for w in r['waves'] for e in w['enemies'])
+    taken = set(range(r['slot'], r['slot'] + width))
+    if r['slot'] < 0 or r['slot'] + width > 0x400 or taken & used_slots.setdefault(r['place'], set()):
+        problems.append('spawns / %s / slot: %s and its %d enemies run into another spawn or past 0x3FF' % (r['id'], r['slot'], width - 1))
+    used_slots[r['place']] |= taken
+for place, used in kinds.items():
+    if len(used) > 4:
+        problems.append('spawns / %s: %d kinds of enemy, the game loads 4 per map' % (place, len(used)))
+block_doors = load('block_doors.json')
+check_columns(block_doors, 'block_doors')
+rows_by_id = {r['id']: r for r in z['rows']}
+seen_doors, seen_entries = set(), set()
+for r in block_doors['rows']:
+    for c in ('place', 'to'):
+        if r[c] not in places:
+            problems.append('block_doors / %s / %s: "%s" is not a zones row' % (r['id'], c, r[c]))
+    if r['place'] in places and r['to'] in places and rows_by_id[r['place']]['quest'] != rows_by_id[r['to']]['quest'] and (rows_by_id[r['to']]['kind'] != 'lobby' or r['entry'] != 0):
+        problems.append('block_doors / %s: leads out of its quest' % r['id'])
+    leaves = r['place'] in places and r['to'] in places and rows_by_id[r['place']]['quest'] != rows_by_id[r['to']]['quest']
+    if r.get('ends') not in (('finish', 'cancel') if leaves else ('none',)):
+        problems.append('block_doors / %s / ends: "%s", wants %s' % (r['id'], r.get('ends'), 'finish or cancel' if leaves else 'none'))
+    if (r['place'], r['number']) in seen_doors:
+        problems.append('block_doors / %s / number: used twice in %s' % (r['id'], r['place']))
+    seen_doors.add((r['place'], r['number']))
+    if (r['to'], r['entry']) in seen_entries and not leaves:      # out to a lobby, every door arrives at its own entrance
+        problems.append('block_doors / %s / entry: used twice in %s' % (r['id'], r['to']))
+    seen_entries.add((r['to'], r['entry']))
+    for c, n in (('pos', 3), ('arrive', 3), ('box', 4), ('move', 3), ('camera_box', 4), ('camera_move', 3)):
+        if not (isinstance(r.get(c), list) and len(r[c]) == n):
+            problems.append('block_doors / %s / %s: needs %d numbers' % (r['id'], c, n))
+    if r['to'] in places:
+        to = rows_by_id[r['to']]
+        if r['entry'] == to['entry'] and (r['arrive'] != to['spawn'] or r['arrive_dir'] != to['dir']):
+            problems.append('block_doors / %s / arrive: differs from the entrance of %s' % (r['id'], r['to']))
+        for other in block_doors['rows']:
+            if other['place'] == r['to'] and (other['pos'][0] - r['arrive'][0]) ** 2 + (other['pos'][2] - r['arrive'][2]) ** 2 < (other['box'][0] + other['box'][3] + 15) ** 2:
+                problems.append('block_doors / %s / arrive: inside door %s, the player would walk straight back' % (r['id'], other['id']))
+teleporters = load('teleporters.json')
+check_columns(teleporters, 'teleporters')
+for r in teleporters['rows']:
+    if r['place'] not in places:
+        problems.append('teleporters / %s / place: "%s" is not a zones row' % (r['id'], r['place']))
+    if not 5 <= r['radius'] <= 100:
+        problems.append('teleporters / %s / radius: %s' % (r['id'], r['radius']))
+    for other in teleporters['rows']:
+        if r['warp'] and other['warp'] and other['place'] == r['place'] and (other['pos'][0] - r['to'][0]) ** 2 + (other['pos'][2] - r['to'][2]) ** 2 < (other['radius'] + 60) ** 2:
+            problems.append('teleporters / %s / to: on or next to pad %s, the player would be sent straight back' % (r['id'], other['id']))
+bosses = load('bosses.json')
+check_columns(bosses, 'bosses')
+for r in load('teleporters.json')['rows']:
+    if not (r['show_flag'] < 0x100 or r['show_flag'] == 65535):
+        problems.append('teleporters / %s / show_flag: a map flag is under 0x100 (65535 for always there)' % r['id'])
+moves, motions = load('boss_moves.json'), load('boss_motions.json')
+check_columns(moves, 'boss_moves')
+check_columns(motions, 'boss_motions')
+boss_ids = {b['id'] for b in bosses['rows']}
+for r in moves['rows']:
+    if r['boss'] not in boss_ids:
+        problems.append('boss_moves / %s / boss: "%s" is not a bosses row' % (r['id'], r['boss']))
+    for part, col in enumerate(('head', 'body', 'tail')):
+        if r[col] != 255 and not any(m['boss'] == r['boss'] and m['part'] == part and m['index'] == r[col] for m in motions['rows']):
+            problems.append('boss_moves / %s / %s: motion list %d is not in boss_motions' % (r['id'], col, r[col]))
+for b in bosses['rows']:
+    if not any(m['boss'] == b['id'] and m['group'] == 0 for m in moves['rows']):
+        problems.append('bosses / %s: no boss_moves in group 0, so it would never attack' % b['id'])
+    if not b['hit_ids'][0] <= b['hit_ids'][1]:
+        problems.append('bosses / %s / hit_ids: [first, last]' % b['id'])
+for r in bosses['rows']:
+    if r['place'] not in places:
+        problems.append('bosses / %s / place: "%s" is not a zones row' % (r['id'], r['place']))
+    if not 0 <= r['boss'] <= 10:
+        problems.append('bosses / %s / boss: %s is not a row of the boss table (0-10)' % (r['id'], r['boss']))
+    if not -1 <= r['cutscene'] <= 5:
+        problems.append('bosses / %s / cutscene: ypdEvent.ynr has rows 0-5 (-1 for none)' % r['id'])
+    if not (0 <= r['save_bit'] < 0x100 or r['save_bit'] == 65535):
+        problems.append('bosses / %s / save_bit: under 0x100, 65535 for none' % r['id'])
+    for c in ('flag_start', 'flag_defeat', 'flag_end'):
+        if not (0 <= r[c] < 0x100 or r[c] == 65535):
+            problems.append('bosses / %s / %s: a map flag is under 0x100 (65535 for none)' % (r['id'], c))
+    if any(s['place'] == r['place'] and s['slot'] <= r['slot'] + 1 < s['slot'] + 48 for s in load('spawns.json')['rows']):
+        problems.append('bosses / %s / slot: overlaps the numbers of a spawn' % r['id'])
+keys = load('keys.json')
+check_columns(keys, 'keys')
+for r in keys['rows']:
+    if r['place'] not in places:
+        problems.append('keys / %s / place: "%s" is not a zones row' % (r['id'], r['place']))
+    if not any(s['id'] == r['after'] and s['place'] == r['place'] for s in load('spawns.json')['rows']):
+        problems.append('keys / %s / after: no spawn "%s" in its place' % (r['id'], r['after']))
+    if not any(d['place'] == r['place'] and d['key'] == r['kind'] for d in load('map_doors.json')['rows']):
+        problems.append('keys / %s / kind: no door in its place takes it' % r['id'])
+    if not 0 <= r['show_flag'] < 0x100 or r['show_flag'] in (r['icon_flag'], r['piece_flag'], r['door_flag']):
+        problems.append('keys / %s / show_flag: %s' % (r['id'], r['show_flag']))
+    if not 0 <= r['kind'] <= 12:
+        problems.append('keys / %s / kind: the game has 13' % r['id'])
+for r in load('map_doors.json')['rows']:
+    by_boss = any(b['place'] == r['place'] and 0xF3 + r['key'] in (b['flag_defeat'], b['flag_end']) for b in bosses['rows'])      # a boss gate sets its door flag
+    if r['key'] != 255 and not r['clear_flag'] and not by_boss and not any(k['kind'] == r['key'] and k['place'] == r['place'] for k in keys['rows']):
+        problems.append('map_doors / %s / key: no key of kind %s in its place' % (r['id'], r['key']))
+    if r['clear_flag'] and (r['key'] == 255 or r['clear_flag'] != 0xF3 + r['key']):
+        problems.append('map_doors / %s / clear_flag: %s is not the door flag of key kind %s' % (r['id'], r['clear_flag'], r['key']))
+    if r['clear_flag'] and any(k['kind'] == r['key'] and k['place'] == r['place'] for k in keys['rows']):
+        problems.append('map_doors / %s / clear_flag: a key of kind %s lies in its place too' % (r['id'], r['key']))
+for name in ('map_doors', 'starter_gear', 'enemy_drops', 'box_drops', 'mission_rewards', 'rank_times', 'mission_score', 'class_stats', 'class_levels'):
+    check_columns(load(name + '.json'), name)
+for r in load('map_doors.json')['rows']:
+    if r['place'] not in places:
+        problems.append('map_doors / %s / place: "%s" is not a zones row' % (r['id'], r['place']))
+    if r['model'] not in (0, 2, 13):
+        problems.append('map_doors / %s / model: %s has no row in the map' % (r['id'], r['model']))
+gear = load('starter_gear.json')['rows']
+if len(gear) > 60:
+    problems.append('starter_gear: the bag holds 60 items')
+for r in gear:
+    if len(r['item']) != 8:
+        problems.append('starter_gear / %s / item: needs 8 hex digits' % r['id'])
+for r in load('enemy_drops.json')['rows']:
+    if r['enemy'] not in enemy_ids:
+        problems.append('enemy_drops / %s: "%s" is not an enemies row' % (r['id'], r['enemy']))
+for name, keys in (('enemy_drops', ('enemy', 'roll')), ('box_drops', ('table', 'type'))):
+    totals = {}
+    for r in load(name + '.json')['rows']:
+        key = tuple(r[k] for k in keys)
+        totals[key] = totals.get(key, 0) + float(r['percent'])
+    for key, total in totals.items():
+        if abs(total - 100) > 0.01:
+            problems.append('%s / %s: adds up to %s percent, not 100' % (name, key, total))
+# the Game Launcher's settings: every cell filled, each target known, game option bytes inside the 24, keys and values matched up
+ls = load('launcher_settings.json')
+check_columns(ls, 'launcher_settings')
+seen_ls = set()
+for r in ls['rows']:
+    if r['id'] in seen_ls:
+        problems.append('launcher_settings / %s / id: used twice' % r['id'])
+    seen_ls.add(r['id'])
+    if r['target'] not in ('xenia', 'xconfig', 'game_option', 'game_code', 'remap'):
+        problems.append('launcher_settings / %s / target: "%s" is not xenia, xconfig, game_option, game_code or remap' % (r['id'], r['target']))
+    if r['target'] == 'game_code':
+        for v in r['values']:
+            for w in str(v[1]).split(';'):
+                a, _, b = w.partition('=')
+                try:
+                    ok = 0x82000000 <= int(a, 16) < 0x83000000 and len(b) == 10 and int(b, 16) >= 0
+                except ValueError:
+                    ok = False
+                if not ok:
+                    problems.append('launcher_settings / %s / values: "%s" is not address=word' % (r['id'], w))
+    if r['kind'] not in ('choice', 'slider', 'button'):
+        problems.append('launcher_settings / %s / kind: "%s"' % (r['id'], r['kind']))
+    if not r['values'] or any(len(v) != 2 or not str(v[0]).strip() or str(v[1]) == '' for v in r['values']):
+        problems.append('launcher_settings / %s / values: each needs a label and a value' % r['id'])
+    if r['target'] == 'game_option' and not (r['key'].isdigit() and 0 <= int(r['key']) < 24):
+        problems.append('launcher_settings / %s / key: a game option byte is 0-23' % r['id'])
+    if r['target'] == 'game_option' and any(not (v[1].isdigit() and int(v[1]) < 256) for v in r['values']):
+        problems.append('launcher_settings / %s / values: a game option is one byte' % r['id'])
+    if r['target'] in ('xenia', 'xconfig'):
+        nkeys = len(r['key'].split(','))
+        if nkeys > 1 and any(len(v[1].split(',')) != nkeys for v in r['values']):
+            problems.append('launcher_settings / %s / values: %d keys need %d comma separated values' % (r['id'], nkeys, nkeys))
+buttons = {r['key'] for r in ls['rows'] if r['target'] == 'remap'}
+for r in ls['rows']:
+    if r['target'] == 'remap' and any(v[1] != 'none' and v[1] not in buttons for v in r['values']):
+        problems.append('launcher_settings / %s / values: a target that is no button row' % r['id'])
+
+boxes = load('boxes.json')
+check_columns(boxes, 'boxes')
+for r in boxes['rows']:
+    if r['mongo_list'] != 'none' and not any(m['group'] == r['mongo_list'] for m in load('missions.json')['rows']):
+        problems.append('boxes / %s / mongo_list: "%s" is no mission name' % (r['id'], r['mongo_list']))
+    if r['place'] not in places:
+        problems.append('boxes / %s / place: "%s" is not a zones row' % (r['id'], r['place']))
+    zfile = next((z['file'] for z in load('zones.json')['rows'] if z['id'] == r['place']), '')
+    models = (4, 5, 20, 30, 31, 32, 40) if '_sf0' in zfile else (10,) if '_bs0' in zfile else (0, 10, 20, 40)     # obj_param rows 100 + model: Raffon fields 104/105 hay, 120 capsule, 130-132 trees, 140; nest 110; corridors 100 rubble, 110, 120, 140
+    if r['model'] not in models:
+        problems.append('boxes / %s / model: %s has no row in the map' % (r['id'], r['model']))
+    if not (isinstance(r.get('pos'), list) and len(r['pos']) == 3):
+        problems.append('boxes / %s / pos: needs 3 numbers' % r['id'])
+    if r['slot'] in used_slots.setdefault(r['place'], set()) or not 0 <= r['slot'] < 0x400:
+        problems.append('boxes / %s / slot: %s is taken or past 0x3FF' % (r['id'], r['slot']))
+    used_slots[r['place']].add(r['slot'])
+    if r['hits'] < 1:
+        problems.append('boxes / %s / hits: a box with no hits never breaks' % r['id'])
+    if not any(d['table'] == r['table'] and d['type'] == r['type'] for d in load('box_drops.json')['rows']):
+        problems.append('boxes / %s: table %s type %s has no rows in box_drops' % (r['id'], r['table'], r['type']))
+bullets = load('bullets.json')
+check_columns(bullets, 'bullets')
+if sorted(r['family'] for r in bullets['rows']) != list(range(14, 24)):
+    problems.append('bullets: one row for each gun family, 14 to 23')
+for r in bullets['rows']:
+    if len(r['data']) != 48 or not re.fullmatch('[0-9a-f]+', r['data']):
+        problems.append('bullets / %s / data: 24 bytes of hex' % r['id'])
+    for k, high in (('attack_percent', 1000), ('accuracy_percent', 1000), ('pp_cost', 255), ('speed', 2000)):
+        if not isinstance(r[k], int) or not 0 < r[k] <= high:
+            problems.append('bullets / %s / %s: from 1 to %d' % (r['id'], k, high))
+arts = load('photon_arts.json')
+check_columns(arts, 'photon_arts')
+if not any(r['starter'] for r in arts['rows']):
+    problems.append('photon_arts: no starter art, so a new character knows none')
+if len({r['code'] for r in arts['rows']}) != len(arts['rows']) or len({r['disk'] for r in arts['rows']}) != len(arts['rows']):
+    problems.append('photon_arts: a code or disk is used twice')
+for r in arts['rows']:
+    category = {'skill': '04', 'bullet': '05', 'technic': '06'}.get(r['category'])
+    if category is None:
+        problems.append('photon_arts / %s / category: skill, bullet or technic' % r['id'])
+        continue
+    if not re.fullmatch(category + '[0-9a-f]{4}00', r['code']) or int(r['code'][2:4], 16) != r['family'] or int(r['code'][4:6], 16) != r['kind']:
+        problems.append('photon_arts / %s / code: %s, family, kind, 00' % (r['id'], category))
+    if r['category'] == 'skill' and (not 1 <= r['family'] <= 13 or not 0 <= r['kind'] < 7 or r['disk'] != r['code']):
+        problems.append('photon_arts / %s: a skill is family 1 to 13, kind 0 to 6, taught by the disk of its own code' % r['id'])
+    if r['category'] == 'bullet' and (not 14 <= r['family'] <= 23 or not 1 <= r['kind'] < 16 or r['disk'] != '05%02x%02x00' % (r['family'] - 13, r['kind'] - 1)):
+        problems.append('photon_arts / %s: a bullet is gun family 14 to 23, kind 1 to 15, taught by disk 05 (family - 13) (kind - 1) 00' % r['id'])
+    if r['category'] == 'technic' and (not 1 <= r['family'] <= 6 or not 0 <= r['kind'] < 10 or r['disk'] != r['code']):
+        problems.append('photon_arts / %s: a technic is element 1 to 6, kind 0 to 9, taught by the disk of its own code' % r['id'])
+    if not r['tiers'] or r['max_level'] != len(r['tiers']) * 10:
+        problems.append('photon_arts / %s / max_level: 10 a tier' % r['id'])
+    for i, tier in enumerate(r['tiers']):
+        if len(tier.get('head', '')) != 24 or len(tier.get('pairs', '')) != (56 if r['category'] == 'technic' else 24):
+            problems.append('photon_arts / %s / tiers %d: head 12 bytes of hex, pairs 12 (28 for a technic)' % (r['id'], i))
+        for k in ('wiki_attack', 'wiki_accuracy'):
+            if k in tier and not (isinstance(tier[k], list) and len(tier[k]) == 2 and all(isinstance(v, int) for v in tier[k]) and 1 <= tier[k][0] <= tier[k][1] <= 2000):
+                problems.append('photon_arts / %s / tiers %d / %s: [lowest, highest] percent' % (r['id'], i, k))
+        if not all(isinstance(tier.get(k), int) and tier[k] >= 0 for k in ('exp', 'exp_step', 'attack', 'attack_growth', 'accuracy', 'accuracy_growth')) or tier['exp'] < 1:
+            problems.append('photon_arts / %s / tiers %d: exp from 1, the rest whole numbers from 0' % (r['id'], i))
+    first = r['tiers'][0] if r['tiers'] else {}
+    if (r['attack_percent'], r['accuracy_percent'], r['exp']) != (first.get('attack'), first.get('accuracy'), first.get('exp')) or r['pp_cost'] != (int(first.get('pairs', '0000')[-4:], 16) if r['category'] == 'technic' else int(first.get('head', '00' * 12)[8:10], 16)):     # a technic's PP is its row +0x16, the data's last u16 (823DA838)
+        problems.append('photon_arts / %s: the level-1 columns differ from the first tier' % r['id'])
+restores = load('restores.json')
+check_columns(restores, 'restores')
+if len({r['id'] for r in restores['rows']}) != len(restores['rows']):
+    problems.append('restores: an id is used twice')
+disks = {r['disk'] for r in arts['rows']}
+for r in restores['rows']:
+    if r['give'] not in ('art', 'item') or not re.fullmatch('[0-9a-f]{8}', r['item']) or not isinstance(r['count'], int) or r['count'] < 1:
+        problems.append('restores / %s: give art or item, item 8 hex digits, count from 1' % r['id'])
+    elif r['give'] == 'art' and r['item'][:6] + '00' not in disks:
+        problems.append('restores / %s / item: no photon_arts row is taught by disk %s' % (r['id'], r['item']))
+    if not re.fullmatch('[0-9a-f]{16}', r['xuid']) or not r['character']:
+        problems.append('restores / %s: xuid is 16 hex digits and character a name' % r['id'])
+caps = load('art_caps.json')
+check_columns(caps, 'art_caps')
+jobs = {r['job'] for r in load('class_stats.json')['rows']}
+for r in caps['rows']:
+    if r['job'] not in jobs:
+        problems.append('art_caps / %s / job: no class_stats row has job %s' % (r['id'], r['job']))
+    if not isinstance(r.get('bullet_cap'), int) or not 1 <= r['bullet_cap'] <= max(x['max_level'] for x in arts['rows']):
+        problems.append('art_caps / %s / bullet_cap: 1 to the highest max_level' % r['id'])
+    if not 1 <= r['skill_cap'] <= max(x['max_level'] for x in arts['rows']):
+        problems.append('art_caps / %s / skill_cap: from 1 to the highest level in the tables' % r['id'])
+for job in jobs - {r['job'] for r in caps['rows']}:
+    problems.append('art_caps: no row for job %d' % job)
+wr = load('weapon_ranks.json')
+check_columns(wr, 'weapon_ranks')
+if len(wr['rows']) > 16:
+    problems.append('weapon_ranks: the bag holds 16 classes')
+for r in wr['rows']:
+    if len(r['ranks']) != 25 or not all(0 <= v < 16 for v in r['ranks']):
+        problems.append('weapon_ranks / %s / ranks: 25 numbers from 0 to 15' % r['id'])
+details = load('item_details.json')
+check_columns(details, 'item_details')
+known = {r['item'] for r in details['rows']}
+for r in details['rows']:
+    if len(r['detail']) != 48 or len(r['tail']) != 40 or len(r['equip']) != 32:
+        problems.append('item_details / %s: detail 24, tail 20, equip 16 bytes' % r['id'])
+for name in ('starter_gear', 'enemy_drops', 'box_drops', 'mission_rewards'):
+    for r in load(name + '.json')['rows']:
+        if r['item'] not in known and not r['item'].startswith('12'):
+            problems.append('%s / %s / item: %s has no item_details row' % (name, r['id'], r['item']))
+for r in load('class_picks.json')['rows']:
+    for i in r['items']:
+        if i['item'] not in known:
+            problems.append('class_picks / %s / items: %s has no item_details row' % (r['id'], i['item']))
+ranks = {r['rank'] for r in load('rank_times.json')['rows']}
+rank_rows = load('rank_times.json')['rows']
+if [r['min_score'] for r in rank_rows] != sorted((r['min_score'] for r in rank_rows), reverse=True) or rank_rows[-1]['min_score'] != 0:
+    problems.append('rank_times / min_score: must fall row by row to 0, so every score has a rank')
+for r in load('mission_score.json')['rows']:
+    if r['kind'] not in ('share', 'penalty', 'time'):
+        problems.append('mission_score / %s / kind: "%s" is not share, penalty or time' % (r['id'], r['kind']))
+if [r['kind'] for r in load('mission_score.json')['rows']].count('time') != 1:
+    problems.append('mission_score: needs exactly one time row')
+key_rows = load('keys.json')['rows']
+for r in load('boxes.json')['rows']:
+    if not 0 <= r['show_flag'] < 0x100:
+        problems.append('boxes / %s / show_flag: must be under 0x100' % r['id'])
+    if any(k['place'] == r['place'] and r['show_flag'] in (k['show_flag'], k['icon_flag'], k['piece_flag'], k['door_flag']) for k in key_rows):
+        problems.append('boxes / %s / show_flag: %s is a key flag of its map' % (r['id'], r['show_flag']))
+class_levels = load('class_levels.json')['rows']
+for job in {r['job'] for r in load('class_stats.json')['rows']}:
+    mine = sorted((r for r in class_levels if r['job'] == job), key=lambda r: r['class_level'])
+    if [r['class_level'] for r in mine] != list(range(1, len(mine) + 1)) or not mine or mine[0]['points'] != 0:
+        problems.append('class_levels / job %d: needs levels 1, 2, ... from 0 points' % job)
+    if any(b['points'] <= a['points'] for a, b in zip(mine, mine[1:])):
+        problems.append('class_levels / job %d: points must rise level by level' % job)
+for r in class_levels:
+    if len(r['stat_rates']) != 8 or len(r['race_rates']) != 4:
+        problems.append('class_levels / %s: needs 8 stat rates and 4 race rates' % r['id'])
+groups = {r['group'].lower().replace(' ', '-') for r in load('missions.json')['rows']}
+for r in load('mission_rewards.json')['rows']:
+    if r['rank'] not in ranks:
+        problems.append('mission_rewards / %s / rank: "%s" is not a rank_times row' % (r['id'], r['rank']))
+    if r['mission'] not in groups:
+        problems.append('mission_rewards / %s / mission: "%s" is not a missions group' % (r['id'], r['mission']))
+    if len(r['item']) != 8:
+        problems.append('mission_rewards / %s / item: needs 8 hex digits' % r['id'])
+
+shops = load('shops.json')
+check_columns(shops, 'shops')
+shop_items = load('shop_items.json')
+check_columns(shop_items, 'shop_items')
+shop_ids = {r['id'] for r in shops['rows']}
+npc_models = load('npc_models.json')
+check_columns(npc_models, 'npc_models')
+npc_model_ids = {r['model'] for r in npc_models['rows']}
+for r in npc_models['rows']:
+    if not (isinstance(r.get('model'), int) and 0 <= r['model'] < 0x10000) or not str(r.get('file', '')).startswith('ob_%03d' % r.get('model', -1)):
+        problems.append('npc_models / %s: model a u16 and file ob_<model>_..' % r['id'])
+item_values = load('item_values.json')
+check_columns(item_values, 'item_values')
+worth = {r['item'] for r in item_values['rows']}
+detail_codes = {r['item'] for r in load('item_details.json')['rows']}
+zone_ids = {r['id'] for r in load('zones.json')['rows']}
+catalog = load('item_catalog.json')
+check_columns(catalog, 'item_catalog')
+detail_codes = {r['item'] for r in load('item_details.json')['rows']}
+for r in catalog['rows']:
+    if r['item'] not in detail_codes:
+        problems.append('item_catalog / %s: no item_details row, so it would not work if copied into a shop' % r['id'])
+    if ' - ' not in r['folder'] or len(r['folder']) > 60:
+        problems.append('item_catalog / %s / folder: "<kind> - <sub-kind>", at most 60 characters' % r['id'])
+for r in shops['rows']:
+    if r['place'] not in zone_ids:
+        problems.append('shops / %s / place: "%s" is not a zones row' % (r['id'], r['place']))
+    for c, n in (('pos', 3), ('at', 3), ('camera', 12)):
+        if not (isinstance(r.get(c), list) and len(r[c]) == n):
+            problems.append('shops / %s / %s: needs %d numbers' % (r['id'], c, n))
+    if not 0 <= r['clerk'] <= 9:
+        problems.append('shops / %s / clerk: the game has greetings 0-9' % r['id'])
+    if r['model'] not in npc_model_ids:
+        problems.append('shops / %s / model: %s is not an npc_models row' % (r['id'], r['model']))
+    if r['radius'] <= 0:
+        problems.append('shops / %s / radius: must be above 0' % r['id'])
+    items = [i for i in shop_items['rows'] if i['counter'] == r['id']]
+    if not items or len(items) > 255:
+        problems.append('shops / %s: %d items (1 to 255 fit the list)' % (r['id'], len(items)))
+for r in shop_items['rows']:
+    if r['counter'] not in shop_ids:
+        problems.append('shop_items / %s / counter: "%s" is not a shops row' % (r['id'], r['counter']))
+    if r['item'] not in detail_codes:
+        problems.append('shop_items / %s / item: no item_details row (run tools/item_details.py)' % r['id'])
+    if r['price'] <= 0:
+        problems.append('shop_items / %s / price: must be above 0' % r['id'])
+    if r['item'][:6] + '%02x' % (int(r['item'][6:], 16) & 0x3F) not in worth:
+        problems.append('shop_items / %s / item: no item_values row, the game would not let it be sold back' % r['id'])
+    if len(r['name']) > 23:
+        problems.append('shop_items / %s / name: longer than the 23 characters the game holds' % r['id'])
+
+rd = load('room_data.json')
+check_columns(rd, 'room_data')
+for r in rd['rows']:
+    if r['fill'] not in ('owner-name', 'ff', 'zero', 'mag-name', 'mag-flag', 'mag-text', 'capacity'):
+        problems.append('room_data / %s / fill: %s' % (r['id'], r['fill']))
+    if r['packet'] not in ('1327', '130A'):
+        problems.append('room_data / %s / packet: %s' % (r['id'], r['packet']))
+    if r['off'] < 0x34 or r['off'] + r['size'] > {'1327': 0x980, '130A': 0x1E78}.get(r['packet'], 0):
+        problems.append('room_data / %s / off: outside the tail of %s' % (r['id'], r['packet']))
+
+ps = load('player_stats.json')
+check_columns(ps, 'player_stats')
+for r in ps['rows']:
+    if r['type'] not in TYPES:
+        problems.append('player_stats / %s / type: %s' % (r['id'], r['type']))
+    if r['off'] + TYPES.get(r['type'], 0) > 0x110:
+        problems.append('player_stats / %s / off: outside the 0x110-byte stat table' % r['id'])
+
+if problems:
+    print('PREFLIGHT: %d problem(s)' % len(problems))
+    for p in problems:
+        print('  - ' + p)
+    sys.exit(1)
+print('PREFLIGHT: clean (%d packets, %d systems, %d patch rows, %d launch flags, %d api routes)' % (
+    len(packets['rows']), len(systems['rows']), len(gp['rows']), len(xl['rows']), len(xa['rows'])))

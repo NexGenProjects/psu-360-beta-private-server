@@ -1,0 +1,102 @@
+{
+  "sheet": "xenia_api",
+  "about": "HTTP endpoints of the Xenia netplay web service our server answers. One row = one route.",
+  "columns": [
+    "id",
+    "method",
+    "path",
+    "status",
+    "body",
+    "source"
+  ],
+  "rows": [
+    {
+      "id": "whoami",
+      "method": "GET",
+      "path": "whoami",
+      "status": 200,
+      "body": "{\"address\":\"{client_ip}\"}",
+      "source": "XLiveAPI::Getwhoami"
+    },
+    {
+      "id": "ports",
+      "method": "GET",
+      "path": "title/{title}/ports",
+      "status": 200,
+      "body": "{\"connect\":[],\"bind\":[]}",
+      "source": "XLiveAPI::DownloadPortMappings"
+    },
+    {
+      "id": "servers",
+      "method": "GET",
+      "path": "title/{title}/servers",
+      "status": 200,
+      "body": "[{\"address\":\"{server_ip}\",\"flags\":0,\"description\":\"PSU Private Server\"}]",
+      "source": "XLiveAPI::GetServers"
+    },
+    {
+      "id": "services",
+      "method": "GET",
+      "path": "title/{title}/services",
+      "status": 200,
+      "body": "{\"services\":[]}",
+      "source": "XLiveAPI::GetServices"
+    },
+    {
+      "id": "players",
+      "method": "POST",
+      "path": "players",
+      "status": 201,
+      "body": "{}",
+      "source": "XLiveAPI::RegisterPlayer"
+    },
+    {
+      "id": "players-find",
+      "method": "POST",
+      "path": "players/find",
+      "status": 201,
+      "body": "{player}",
+      "source": "XLiveAPI::FindPlayer"
+    },
+    {
+      "id": "deletemyprofiles",
+      "method": "GET",
+      "path": "players/deletemyprofiles",
+      "status": 200,
+      "body": "{\"deleted\":[]}",
+      "source": "XLiveAPI::DeleteMyProfiles"
+    },
+    {
+      "id": "deletesessions",
+      "method": "DELETE",
+      "path": "DeleteSessions*",
+      "status": 200,
+      "body": "{}",
+      "source": "XLiveAPI::DeleteMySessions"
+    },
+    {
+      "id": "in-lobby",
+      "method": "GET",
+      "path": "psu/in-lobby",
+      "status": 200,
+      "body": "{\"inLobby\":{in_lobby}}",
+      "source": "our own: lets a joiner's launcher confirm it reached the host's lobby"
+    },
+    {
+      "id": "post-fallback",
+      "method": "POST",
+      "path": "*",
+      "status": 201,
+      "body": "{}",
+      "source": "XLiveAPI::Post expects 201 Created (sessions, presence, properties)"
+    },
+    {
+      "id": "fallback",
+      "method": "ANY",
+      "path": "*",
+      "status": 200,
+      "body": "{}",
+      "source": "anything else the emulator asks"
+    }
+  ]
+}

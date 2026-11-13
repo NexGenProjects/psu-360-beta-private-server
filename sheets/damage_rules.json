@@ -1,0 +1,72 @@
+{
+  "sheet": "damage_rules",
+  "about": "How a hit works, for players and enemies alike, from the game's own 823AB410. One row = one number, generated into Zones.DamageRules. In order: the attacker misses when a roll of 0-100 is at or under evade_factor x target EVP / attacker ATA. Damage = (attacker ATP - target DFP) x damage_scale, cut to a whole number and raised to min_damage (the game's own rule: nothing happens at 0 or less, min_damage 0). A critical is a roll of 0-100 under crit_percent, plus crit_per_luck for each point of luck the attacker has over the target, and multiplies the damage by crit_multiplier. A player's ATP is their class ATP + the weapon's attack, ATA their class ATA + the weapon's accuracy, DFP and EVP their class numbers + the line's. An enemy's ATP is rolled between atp_low x its atp and its atp on each hit. Per-enemy numbers are in enemies.json.",
+  "columns": [
+    "id",
+    "value",
+    "meaning",
+    "source"
+  ],
+  "rows": [
+    {
+      "id": "damage_scale",
+      "value": 0.2,
+      "meaning": "Share of (ATP - DFP) that lands",
+      "source": "8200A268, used by 823AB410"
+    },
+    {
+      "id": "min_damage",
+      "value": 0,
+      "meaning": "The game's own rule: damage at 0 or less does nothing",
+      "source": "0.6.61 behavior; game routine 823AB410"
+    },
+    {
+      "id": "evade_factor",
+      "value": 10,
+      "meaning": "Weight of EVP against ATA in the miss roll",
+      "source": "823AB410"
+    },
+    {
+      "id": "crit_percent",
+      "value": 5,
+      "meaning": "Chance of a critical, in percent",
+      "source": "823AB410"
+    },
+    {
+      "id": "crit_per_luck",
+      "value": 0.025,
+      "meaning": "Extra percent per point of luck over the target",
+      "source": "82005120, used by 823AB410"
+    },
+    {
+      "id": "crit_multiplier",
+      "value": 1.5,
+      "meaning": "Damage multiplier on a critical",
+      "source": "820300A8, used by 823AB410"
+    },
+    {
+      "id": "enemy_hp_percent",
+      "value": 100,
+      "meaning": "All enemies' HP, in percent. The game has a per-mission table like this (823AC828), not filled in here",
+      "source": "our own setting, 100 = the game's level numbers"
+    },
+    {
+      "id": "enemy_atp_percent",
+      "value": 100,
+      "meaning": "All enemies' attack, in percent, the same way",
+      "source": "our own setting, 100 = the game's level numbers"
+    },
+    {
+      "id": "pp_tick_seconds",
+      "value": 5,
+      "meaning": "Weapons in hand recover PP this often. Each tick gives full PP x this / the weapon's pp_seconds",
+      "source": "823DA4F0, every 300 frames (823A7C80: 60 x 5.0)"
+    },
+    {
+      "id": "art_exp_per_hit",
+      "value": 1,
+      "meaning": "Experience a photon art gains for each enemy one use of it damages; a level needs the art's exp (photon_arts) more, so Rising Strike levels every 26 enemy hits up to level 10",
+      "source": "re-psupedia Photon arts: an art gains for each enemy hit; the amount per hit is our choice, the game's own amount wasn't found"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+# Only the source: the server, the tools, the sheets and the notes.
+# Everything else in this folder (builds, game dumps, recordings, screenshots, scratch work, the emulator's source) stays out.
+/*
+!/.gitignore
+!/README.md
+!/CLAUDE.md
+!/MODLOG.md
+!/Open Flow Chart.cmd
+!/server/
+!/tools/
+!/sheets/
+!/gamelauncher/
+!/missionimporter/
+!/mapviewer/
+!/musicviewer/
+!/viewer/
+!/flowchart/
+
+bin/
+obj/
+out/
+__pycache__/
+*.pyc
+*.dll
+*.lib
+*.exp
+*.obj
+*.exe
+/tools/0x*

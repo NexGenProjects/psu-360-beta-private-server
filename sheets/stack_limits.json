@@ -1,0 +1,46 @@
+{
+ "sheet": "stack_limits",
+ "about": "How many of an item fit in one bag slot. One row = one item code, or a code's first bytes for a whole kind (07 = every material); the longest match wins. Generated into Zones.StackLimits. The server stacks pickups and purchases up to the limit and writes the limit into the item's bytes (tail +0, which the game's own tables set to 20 for mates and 99 for materials) so the bag shows the same. new_stack: past the limit a new slot starts (materials only, the creator's choice); false means the item can't be carried past the limit, so a purchase is refused and a pickup stays on the floor. Items with no row keep the game's own limit when they are consumables, with no new stack (every medicine), and are one to a slot otherwise. At login, separate stacks of one item are joined up to its limit, earliest slot first (bags from before 0.6.43 held a slot per Gamotite), and worn items are left alone. Where new_stack is true (materials) what doesn't fit stays in the next stack; where it is false (every medicine) the item keeps one stack at its limit and the rest is taken away (the creator, 2026-11-07: a second stack of the same medicine bugs the bag).",
+ "columns": [
+  "id",
+  "item",
+  "name",
+  "max",
+  "new_stack",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "materials",
+   "item": "07",
+   "name": "Every material (Gamotite, Soural, ...)",
+   "max": 99,
+   "new_stack": true,
+   "source": "creator (2026-11-06): materials stack up to 99; ga_ItemParam tail +0 is 99 for 07040000 and 07050000"
+  },
+  {
+   "id": "monomate",
+   "item": "03010000",
+   "name": "Monomate",
+   "max": 35,
+   "new_stack": false,
+   "source": "creator (2026-11-06); the game's own table says 20; new_stack false: the creator (2026-11-06) wants medicines to stop at the limit"
+  },
+  {
+   "id": "dimate",
+   "item": "03010100",
+   "name": "Dimate",
+   "max": 30,
+   "new_stack": false,
+   "source": "creator (2026-11-06); the game's own table says 20; new_stack false: the creator (2026-11-06) wants medicines to stop at the limit"
+  },
+  {
+   "id": "trimate",
+   "item": "03010200",
+   "name": "Trimate",
+   "max": 25,
+   "new_stack": false,
+   "source": "creator (2026-11-06); the game's own table says 20; new_stack false: the creator (2026-11-06) wants medicines to stop at the limit"
+  }
+ ]
+}

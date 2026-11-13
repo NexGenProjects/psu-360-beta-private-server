@@ -1,0 +1,763 @@
+{
+  "sheet": "class_stats",
+  "about": "Level 1 numbers for each race, sex and class. One row = one combination, generated into Zones.Classes and written over the stat table of the player block. race, sex, job are bytes +0x40, +0x41, +0x42 of the character block. hp and stats are worked out the way 823DE670 does. stats[0] is used as attack and stats[1] as defence in the server's damage. variant: the last byte of the weapon and line in that race's starter pack. The class numbers past Hunter are assumed to run Hunter, Ranger, Force.",
+  "columns": [
+    "id",
+    "race",
+    "sex",
+    "job",
+    "variant",
+    "hp",
+    "stats",
+    "hp_rate",
+    "stat_rates",
+    "race_rate",
+    "source"
+  ],
+  "rows": [
+    {
+      "id": "human-male-hunter",
+      "race": 0,
+      "sex": 0,
+      "job": 0,
+      "variant": 0,
+      "hp": 112,
+      "stats": [
+        38,
+        9,
+        10,
+        10,
+        20,
+        100,
+        28,
+        7
+      ],
+      "source": "PlyLevelParamData.ynr level 1, class level 1",
+      "hp_rate": 100,
+      "stat_rates": [
+        110,
+        105,
+        50,
+        50,
+        100,
+        100,
+        80,
+        80
+      ],
+      "race_rate": 100
+    },
+    {
+      "id": "human-male-ranger",
+      "race": 0,
+      "sex": 0,
+      "job": 1,
+      "variant": 0,
+      "hp": 100,
+      "stats": [
+        35,
+        8,
+        30,
+        14,
+        24,
+        100,
+        21,
+        7
+      ],
+      "source": "PlyLevelParamData.ynr level 1, class level 1",
+      "hp_rate": 90,
+      "stat_rates": [
+        100,
+        90,
+        150,
+        70,
+        120,
+        100,
+        60,
+        80
+      ],
+      "race_rate": 100
+    },
+    {
+      "id": "human-male-force",
+      "race": 0,
+      "sex": 0,
+      "job": 2,
+      "variant": 0,
+      "hp": 78,
+      "stats": [
+        28,
+        5,
+        10,
+        12,
+        20,
+        100,
+        35,
+        10
+      ],
+      "source": "PlyLevelParamData.ynr level 1, class level 1",
+      "hp_rate": 70,
+      "stat_rates": [
+        80,
+        60,
+        50,
+        60,
+        100,
+        100,
+        100,
+        120
+      ],
+      "race_rate": 100
+    },
+    {
+      "id": "human-female-hunter",
+      "race": 0,
+      "sex": 1,
+      "job": 0,
+      "variant": 0,
+      "hp": 112,
+      "stats": [
+        38,
+        9,
+        10,
+        10,
+        20,
+        100,
+        28,
+        7
+      ],
+      "source": "PlyLevelParamData.ynr level 1, class level 1",
+      "hp_rate": 100,
+      "stat_rates": [
+        110,
+        105,
+        50,
+        50,
+        100,
+        100,
+        80,
+        80
+      ],
+      "race_rate": 100
+    },
+    {
+      "id": "human-female-ranger",
+      "race": 0,
+      "sex": 1,
+      "job": 1,
+      "variant": 0,
+      "hp": 100,
+      "stats": [
+        35,
+        8,
+        30,
+        14,
+        24,
+        100,
+        21,
+        7
+      ],
+      "source": "PlyLevelParamData.ynr level 1, class level 1",
+      "hp_rate": 90,
+      "stat_rates": [
+        100,
+        90,
+        150,
+        70,
+        120,
+        100,
+        60,
+        80
+      ],
+      "race_rate": 100
+    },
+    {
+      "id": "human-female-force",
+      "race": 0,
+      "sex": 1,
+      "job": 2,
+      "variant": 0,
+      "hp": 78,
+      "stats": [
+        28,
+        5,
+        10,
+        12,
+        20,
+        100,
+        35,
+        10
+      ],
+      "source": "PlyLevelParamData.ynr level 1, class level 1",
+      "hp_rate": 70,
+      "stat_rates": [
+        80,
+        60,
+        50,
+        60,
+        100,
+        100,
+        100,
+        120
+      ],
+      "race_rate": 100
+    },
+    {
+      "id": "newman-male-hunter",
+      "race": 1,
+      "sex": 0,
+      "job": 0,
+      "variant": 1,
+      "hp": 93,
+      "stats": [
+        33,
+        6,
+        9,
+        9,
+        19,
+        95,
+        39,
+        10
+      ],
+      "source": "PlyLevelParamData.ynr level 1, class level 1",
+      "hp_rate": 100,
+      "stat_rates": [
+        110,
+        105,
+        50,
+        50,
+        100,
+        100,
+        80,
+        80
+      ],
+      "race_rate": 95
+    },
+    {
+      "id": "newman-male-ranger",
+      "race": 1,
+      "sex": 0,
+      "job": 1,
+      "variant": 1,
+      "hp": 88,
+      "stats": [
+        32,
+        6,
+        30,
+        14,
+        24,
+        100,
+        31,
+        11
+      ],
+      "source": "PlyLevelParamData.ynr level 1, class level 1",
+      "hp_rate": 90,
+      "stat_rates": [
+        100,
+        90,
+        150,
+        70,
+        120,
+        100,
+        60,
+        80
+      ],
+      "race_rate": 100
+    },
+    {
+      "id": "newman-male-force",
+      "race": 1,
+      "sex": 0,
+      "job": 2,
+      "variant": 1,
+      "hp": 75,
+      "stats": [
+        28,
+        4,
+        11,
+        13,
+        22,
+        110,
+        57,
+        18
+      ],
+      "source": "PlyLevelParamData.ynr level 1, class level 1",
+      "hp_rate": 70,
+      "stat_rates": [
+        80,
+        60,
+        50,
+        60,
+        100,
+        100,
+        100,
+        120
+      ],
+      "race_rate": 110
+    },
+    {
+      "id": "newman-female-hunter",
+      "race": 1,
+      "sex": 1,
+      "job": 0,
+      "variant": 1,
+      "hp": 93,
+      "stats": [
+        33,
+        6,
+        9,
+        9,
+        19,
+        95,
+        39,
+        10
+      ],
+      "source": "PlyLevelParamData.ynr level 1, class level 1",
+      "hp_rate": 100,
+      "stat_rates": [
+        110,
+        105,
+        50,
+        50,
+        100,
+        100,
+        80,
+        80
+      ],
+      "race_rate": 95
+    },
+    {
+      "id": "newman-female-ranger",
+      "race": 1,
+      "sex": 1,
+      "job": 1,
+      "variant": 1,
+      "hp": 88,
+      "stats": [
+        32,
+        6,
+        30,
+        14,
+        24,
+        100,
+        31,
+        11
+      ],
+      "source": "PlyLevelParamData.ynr level 1, class level 1",
+      "hp_rate": 90,
+      "stat_rates": [
+        100,
+        90,
+        150,
+        70,
+        120,
+        100,
+        60,
+        80
+      ],
+      "race_rate": 100
+    },
+    {
+      "id": "newman-female-force",
+      "race": 1,
+      "sex": 1,
+      "job": 2,
+      "variant": 1,
+      "hp": 75,
+      "stats": [
+        28,
+        4,
+        11,
+        13,
+        22,
+        110,
+        57,
+        18
+      ],
+      "source": "PlyLevelParamData.ynr level 1, class level 1",
+      "hp_rate": 70,
+      "stat_rates": [
+        80,
+        60,
+        50,
+        60,
+        100,
+        100,
+        100,
+        120
+      ],
+      "race_rate": 110
+    },
+    {
+      "id": "cast-male-hunter",
+      "race": 2,
+      "sex": 0,
+      "job": 0,
+      "variant": 0,
+      "hp": 133,
+      "stats": [
+        41,
+        9,
+        15,
+        12,
+        20,
+        100,
+        5,
+        2
+      ],
+      "source": "PlyLevelParamData.ynr level 1, class level 1",
+      "hp_rate": 100,
+      "stat_rates": [
+        110,
+        105,
+        50,
+        50,
+        100,
+        100,
+        80,
+        80
+      ],
+      "race_rate": 100
+    },
+    {
+      "id": "cast-male-ranger",
+      "race": 2,
+      "sex": 0,
+      "job": 1,
+      "variant": 0,
+      "hp": 125,
+      "stats": [
+        39,
+        8,
+        47,
+        17,
+        25,
+        105,
+        4,
+        2
+      ],
+      "source": "PlyLevelParamData.ynr level 1, class level 1",
+      "hp_rate": 90,
+      "stat_rates": [
+        100,
+        90,
+        150,
+        70,
+        120,
+        100,
+        60,
+        80
+      ],
+      "race_rate": 105
+    },
+    {
+      "id": "cast-male-force",
+      "race": 2,
+      "sex": 0,
+      "job": 2,
+      "variant": 0,
+      "hp": 88,
+      "stats": [
+        28,
+        5,
+        14,
+        13,
+        19,
+        95,
+        6,
+        3
+      ],
+      "source": "PlyLevelParamData.ynr level 1, class level 1",
+      "hp_rate": 70,
+      "stat_rates": [
+        80,
+        60,
+        50,
+        60,
+        100,
+        100,
+        100,
+        120
+      ],
+      "race_rate": 95
+    },
+    {
+      "id": "cast-female-hunter",
+      "race": 2,
+      "sex": 1,
+      "job": 0,
+      "variant": 0,
+      "hp": 133,
+      "stats": [
+        41,
+        9,
+        15,
+        12,
+        20,
+        100,
+        5,
+        2
+      ],
+      "source": "PlyLevelParamData.ynr level 1, class level 1",
+      "hp_rate": 100,
+      "stat_rates": [
+        110,
+        105,
+        50,
+        50,
+        100,
+        100,
+        80,
+        80
+      ],
+      "race_rate": 100
+    },
+    {
+      "id": "cast-female-ranger",
+      "race": 2,
+      "sex": 1,
+      "job": 1,
+      "variant": 0,
+      "hp": 125,
+      "stats": [
+        39,
+        8,
+        47,
+        17,
+        25,
+        105,
+        4,
+        2
+      ],
+      "source": "PlyLevelParamData.ynr level 1, class level 1",
+      "hp_rate": 90,
+      "stat_rates": [
+        100,
+        90,
+        150,
+        70,
+        120,
+        100,
+        60,
+        80
+      ],
+      "race_rate": 105
+    },
+    {
+      "id": "cast-female-force",
+      "race": 2,
+      "sex": 1,
+      "job": 2,
+      "variant": 0,
+      "hp": 88,
+      "stats": [
+        28,
+        5,
+        14,
+        13,
+        19,
+        95,
+        6,
+        3
+      ],
+      "source": "PlyLevelParamData.ynr level 1, class level 1",
+      "hp_rate": 70,
+      "stat_rates": [
+        80,
+        60,
+        50,
+        60,
+        100,
+        100,
+        100,
+        120
+      ],
+      "race_rate": 95
+    },
+    {
+      "id": "beast-male-hunter",
+      "race": 3,
+      "sex": 0,
+      "job": 0,
+      "variant": 2,
+      "hp": 147,
+      "stats": [
+        51,
+        9,
+        6,
+        9,
+        21,
+        105,
+        14,
+        5
+      ],
+      "source": "PlyLevelParamData.ynr level 1, class level 1",
+      "hp_rate": 100,
+      "stat_rates": [
+        110,
+        105,
+        50,
+        50,
+        100,
+        100,
+        80,
+        80
+      ],
+      "race_rate": 105
+    },
+    {
+      "id": "beast-male-ranger",
+      "race": 3,
+      "sex": 0,
+      "job": 1,
+      "variant": 2,
+      "hp": 119,
+      "stats": [
+        42,
+        7,
+        17,
+        11,
+        22,
+        95,
+        9,
+        5
+      ],
+      "source": "PlyLevelParamData.ynr level 1, class level 1",
+      "hp_rate": 90,
+      "stat_rates": [
+        100,
+        90,
+        150,
+        70,
+        120,
+        100,
+        60,
+        80
+      ],
+      "race_rate": 95
+    },
+    {
+      "id": "beast-male-force",
+      "race": 3,
+      "sex": 0,
+      "job": 2,
+      "variant": 2,
+      "hp": 98,
+      "stats": [
+        36,
+        5,
+        6,
+        10,
+        20,
+        100,
+        17,
+        8
+      ],
+      "source": "PlyLevelParamData.ynr level 1, class level 1",
+      "hp_rate": 70,
+      "stat_rates": [
+        80,
+        60,
+        50,
+        60,
+        100,
+        100,
+        100,
+        120
+      ],
+      "race_rate": 100
+    },
+    {
+      "id": "beast-female-hunter",
+      "race": 3,
+      "sex": 1,
+      "job": 0,
+      "variant": 2,
+      "hp": 147,
+      "stats": [
+        51,
+        9,
+        6,
+        9,
+        21,
+        105,
+        14,
+        5
+      ],
+      "source": "PlyLevelParamData.ynr level 1, class level 1",
+      "hp_rate": 100,
+      "stat_rates": [
+        110,
+        105,
+        50,
+        50,
+        100,
+        100,
+        80,
+        80
+      ],
+      "race_rate": 105
+    },
+    {
+      "id": "beast-female-ranger",
+      "race": 3,
+      "sex": 1,
+      "job": 1,
+      "variant": 2,
+      "hp": 119,
+      "stats": [
+        42,
+        7,
+        17,
+        11,
+        22,
+        95,
+        9,
+        5
+      ],
+      "source": "PlyLevelParamData.ynr level 1, class level 1",
+      "hp_rate": 90,
+      "stat_rates": [
+        100,
+        90,
+        150,
+        70,
+        120,
+        100,
+        60,
+        80
+      ],
+      "race_rate": 95
+    },
+    {
+      "id": "beast-female-force",
+      "race": 3,
+      "sex": 1,
+      "job": 2,
+      "variant": 2,
+      "hp": 98,
+      "stats": [
+        36,
+        5,
+        6,
+        10,
+        20,
+        100,
+        17,
+        8
+      ],
+      "source": "PlyLevelParamData.ynr level 1, class level 1",
+      "hp_rate": 70,
+      "stat_rates": [
+        80,
+        60,
+        50,
+        60,
+        100,
+        100,
+        100,
+        120
+      ],
+      "race_rate": 100
+    }
+  ]
+}

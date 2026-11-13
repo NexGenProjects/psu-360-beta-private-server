@@ -1,0 +1,402 @@
+{
+ "sheet": "map_doors",
+ "about": "Doors in a mission map. One row = one TObjDoor (object type 20, 0x1C bytes of parameters, ctor 82116438), generated into Zones.MapDoors. model: the first two bytes; its row in obj_param.ynr is 600 + model (0 ob_dxb_sn0_door01, 13 ob_dxb_sn0_door02). Parameters +0xC: 8 switches it waits on, FFFF for none (0 waits on switch 0, which stays red forever: 821160B8, 82224120). +3 non-zero: closes again once nobody is near. +4 zero: can open. +6 and +7 FF: no key needed. pos: the narrow part of the corridor, measured from collision.ynr. ry 0 = a corridor running north-south, 90 = east-west. locked 1: +4 not zero, it stays shut (821166E8). key: the key kind it needs (+6, 821166E8), 255 for none; without the key it stays shut. clear_flag: a flag the server sets when the mission clears, 0 for none; a door with one waits on key kind (key) whose door flag it is (0xF3 + kind, table 8203C250 +0xE), so it shows red and opens at the clear with no key lying anywhere. Model 2 = row 602, ob_dxx_sf0_door01, the meadow's own door (in the sf scenes' obj_param.ynr; 600 and 613 are not there).",
+ "columns": [
+  "id",
+  "place",
+  "pos",
+  "ry",
+  "model",
+  "locked",
+  "key",
+  "clear_flag",
+  "purpose",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "door-south-1",
+   "place": "unsafe-passage-1",
+   "pos": [
+    160.0,
+    0.0,
+    1120.0
+   ],
+   "ry": 0.0,
+   "model": 0,
+   "locked": 0,
+   "key": 255,
+   "clear_flag": 0,
+   "purpose": "South corridor, first door",
+   "source": "collision.ynr narrow point; creator: doors open and close as the player gets close"
+  },
+  {
+   "id": "door-south-2",
+   "place": "unsafe-passage-1",
+   "pos": [
+    160.0,
+    0.0,
+    960.0
+   ],
+   "ry": 0.0,
+   "model": 0,
+   "locked": 0,
+   "key": 255,
+   "clear_flag": 0,
+   "purpose": "South corridor, second door",
+   "source": "collision.ynr narrow point; creator: doors open and close as the player gets close"
+  },
+  {
+   "id": "door-pillar-south",
+   "place": "unsafe-passage-1",
+   "pos": [
+    0.0,
+    0.0,
+    320.0
+   ],
+   "ry": 0.0,
+   "model": 0,
+   "locked": 0,
+   "key": 255,
+   "clear_flag": 0,
+   "purpose": "Into the pillar room from the south",
+   "source": "collision.ynr narrow point; creator: doors open and close as the player gets close"
+  },
+  {
+   "id": "door-pillar-north",
+   "place": "unsafe-passage-1",
+   "pos": [
+    0.0,
+    0.0,
+    -480.0
+   ],
+   "ry": 0.0,
+   "model": 0,
+   "locked": 0,
+   "key": 255,
+   "clear_flag": 0,
+   "purpose": "Out of the pillar room to the north",
+   "source": "collision.ynr narrow point; creator: doors open and close as the player gets close"
+  },
+  {
+   "id": "door-pillar-east",
+   "place": "unsafe-passage-1",
+   "pos": [
+    320.0,
+    0.0,
+    -160.0
+   ],
+   "ry": 90.0,
+   "model": 0,
+   "locked": 0,
+   "key": 255,
+   "clear_flag": 0,
+   "purpose": "East door to the long hall",
+   "source": "collision.ynr narrow point; creator: doors open and close as the player gets close"
+  },
+  {
+   "id": "door-west-1",
+   "place": "unsafe-passage-1",
+   "pos": [
+    -480.0,
+    0.0,
+    -800.0
+   ],
+   "ry": 90.0,
+   "model": 0,
+   "locked": 0,
+   "key": 255,
+   "clear_flag": 0,
+   "purpose": "West corridor, first door",
+   "source": "collision.ynr narrow point; creator's C rank video: green door marks on the minimap"
+  },
+  {
+   "id": "door-west-2",
+   "place": "unsafe-passage-1",
+   "pos": [
+    -640.0,
+    0.0,
+    -800.0
+   ],
+   "ry": 90.0,
+   "model": 0,
+   "locked": 0,
+   "key": 255,
+   "clear_flag": 0,
+   "purpose": "West corridor, the end door of block 1",
+   "source": "collision.ynr narrow point; creator's C rank video: green door marks on the minimap"
+  },
+  {
+   "id": "door-b2-start",
+   "place": "unsafe-passage-2",
+   "pos": [
+    640.0,
+    0.0,
+    320.0
+   ],
+   "ry": 90.0,
+   "model": 0,
+   "locked": 0,
+   "key": 255,
+   "clear_flag": 0,
+   "purpose": "Behind the start of block 2, back to block 1",
+   "source": "collision.ynr narrow point; creator's C rank video: green door marks on the minimap"
+  },
+  {
+   "id": "door-b2-south",
+   "place": "unsafe-passage-2",
+   "pos": [
+    0.0,
+    0.0,
+    480.0
+   ],
+   "ry": 90.0,
+   "model": 0,
+   "locked": 0,
+   "key": 255,
+   "clear_flag": 0,
+   "purpose": "Into the south round room",
+   "source": "collision.ynr narrow point; creator's C rank video: green door marks on the minimap"
+  },
+  {
+   "id": "door-b2-west",
+   "place": "unsafe-passage-2",
+   "pos": [
+    -320.0,
+    0.0,
+    -320.0
+   ],
+   "ry": 90.0,
+   "model": 0,
+   "locked": 0,
+   "key": 255,
+   "clear_flag": 0,
+   "purpose": "Into the west round room",
+   "source": "collision.ynr narrow point; creator's C rank video: green door marks on the minimap"
+  },
+  {
+   "id": "door-b2-end",
+   "place": "unsafe-passage-2",
+   "pos": [
+    -160.0,
+    0.0,
+    -640.0
+   ],
+   "ry": 0.0,
+   "model": 0,
+   "locked": 0,
+   "key": 0,
+   "clear_flag": 0,
+   "purpose": "North corridor, the red end door of block 2: opens with the key from the south round room, block 3 lies behind it",
+   "source": "collision.ynr narrow point; creator's C rank video: green door marks on the minimap"
+  },
+  {
+   "id": "door-b3-start",
+   "place": "unsafe-passage-3",
+   "pos": [
+    0.0,
+    0.0,
+    480.0
+   ],
+   "ry": 0.0,
+   "model": 0,
+   "locked": 0,
+   "key": 255,
+   "clear_flag": 0,
+   "purpose": "Behind the start of block 3, back to block 2",
+   "source": "collision.ynr narrow point; creator's C rank video: door marks on the minimap"
+  },
+  {
+   "id": "door-b3-stem",
+   "place": "unsafe-passage-3",
+   "pos": [
+    0.0,
+    0.0,
+    320.0
+   ],
+   "ry": 0.0,
+   "model": 0,
+   "locked": 0,
+   "key": 255,
+   "clear_flag": 0,
+   "purpose": "South corridor, the door north of the start",
+   "source": "collision.ynr narrow point; creator's C rank video: door marks on the minimap"
+  },
+  {
+   "id": "door-b3-hall-west",
+   "place": "unsafe-passage-3",
+   "pos": [
+    -160.0,
+    0.0,
+    0.0
+   ],
+   "ry": 90.0,
+   "model": 0,
+   "locked": 0,
+   "key": 255,
+   "clear_flag": 0,
+   "purpose": "South hall, west of the junction",
+   "source": "collision.ynr narrow point; creator's C rank video: door marks on the minimap"
+  },
+  {
+   "id": "door-b3-hall-east",
+   "place": "unsafe-passage-3",
+   "pos": [
+    160.0,
+    0.0,
+    0.0
+   ],
+   "ry": 90.0,
+   "model": 0,
+   "locked": 0,
+   "key": 255,
+   "clear_flag": 0,
+   "purpose": "South hall, east of the junction",
+   "source": "collision.ynr narrow point; creator's C rank video: door marks on the minimap"
+  },
+  {
+   "id": "door-b3-hall-east-2",
+   "place": "unsafe-passage-3",
+   "pos": [
+    640.0,
+    0.0,
+    0.0
+   ],
+   "ry": 90.0,
+   "model": 0,
+   "locked": 0,
+   "key": 255,
+   "clear_flag": 0,
+   "purpose": "South hall, past the east room",
+   "source": "collision.ynr narrow point; creator's C rank video: door marks on the minimap"
+  },
+  {
+   "id": "door-b3-hall-east-3",
+   "place": "unsafe-passage-3",
+   "pos": [
+    960.0,
+    0.0,
+    0.0
+   ],
+   "ry": 90.0,
+   "model": 0,
+   "locked": 0,
+   "key": 255,
+   "clear_flag": 0,
+   "purpose": "South hall, into the far east hall",
+   "source": "collision.ynr narrow point; creator's C rank video: door marks on the minimap"
+  },
+  {
+   "id": "door-b3-corner",
+   "place": "unsafe-passage-3",
+   "pos": [
+    -320.0,
+    0.0,
+    -160.0
+   ],
+   "ry": 0.0,
+   "model": 0,
+   "locked": 0,
+   "key": 255,
+   "clear_flag": 0,
+   "purpose": "North from the corner into the big room",
+   "source": "collision.ynr narrow point; creator's C rank video: door marks on the minimap"
+  },
+  {
+   "id": "door-b3-west",
+   "place": "unsafe-passage-3",
+   "pos": [
+    -640.0,
+    0.0,
+    -464.0
+   ],
+   "ry": 90.0,
+   "model": 0,
+   "locked": 0,
+   "key": 255,
+   "clear_flag": 0,
+   "purpose": "Into the west round room",
+   "source": "collision.ynr narrow point; creator's C rank video: door marks on the minimap"
+  },
+  {
+   "id": "door-b3-red",
+   "place": "unsafe-passage-3",
+   "pos": [
+    0.0,
+    0.0,
+    -480.0
+   ],
+   "ry": 90.0,
+   "model": 0,
+   "locked": 0,
+   "key": 1,
+   "clear_flag": 0,
+   "purpose": "Middle corridor, the red door: opens with the key from the west round room",
+   "source": "creator's C rank video 8:30: a red door seen from the big room; collision.ynr narrow point"
+  },
+  {
+   "id": "door-b3-end",
+   "place": "unsafe-passage-3",
+   "pos": [
+    160.0,
+    0.0,
+    -1120.0
+   ],
+   "ry": 0.0,
+   "model": 0,
+   "locked": 0,
+   "key": 2,
+   "clear_flag": 245,
+   "purpose": "North corridor, the red door to the Linear Line Transfer Terminal: opens when the mission clears",
+   "source": "creator's C rank video 9:32: 'Linear Line Transfer Terminal' at this door; collision.ynr narrow point; creator: the red door at the end of block 3 opens once the mission successful screen appears. Key kind 2 has no key row, its door flag 0xF5 is set by the clear"
+  },
+  {
+   "id": "door-mc2-north",
+   "place": "mad-creatures-2",
+   "pos": [
+    -5.0,
+    -24.0,
+    -870.0
+   ],
+   "ry": 0.0,
+   "model": 2,
+   "locked": 0,
+   "key": 0,
+   "clear_flag": 0,
+   "purpose": "Door across the corridor into block 2's north dead end (the way to block 3): opens for a holder of the ridge's key",
+   "source": "creator 2026-11-08 (after the 0.6.60 pads worked): the yellow pad goes to the end of the cave; where it was becomes the way to block 3, behind a door that opens with a key the ridge fight leaves; corridor x -30..20 at z -880..-860 (collision.ynr floor at y -24)"
+  },
+  {
+   "id": "door-mc3-east",
+   "place": "mad-creatures-3",
+   "pos": [
+    1680.0,
+    0.0,
+    -195.0
+   ],
+   "ry": 0.0,
+   "model": 2,
+   "locked": 0,
+   "key": 0,
+   "clear_flag": 0,
+   "purpose": "Door across the mouth of the stub at block 3's east end: opens for a holder of the last fight's key",
+   "source": "creator 2026-11-08 (0.6.62 run): killing block 3's last enemies leaves a key that opens a door where the creator stood, and from there you go to the Raffon Field Base; the creator stood at the tip of the stub at block 3's east end (1658..1664, 0, -125..-197); stub x 1660-1700, z -200..-120, floor y 0, off the corridor z -260..-220 (collision.ynr)"
+  },
+  {
+   "id": "door-po-nest",
+   "place": "plains-overlord-4",
+   "pos": [
+    643.0,
+    0.1,
+    -440.0
+   ],
+   "ry": 126.0,
+   "model": 2,
+   "locked": 0,
+   "key": 0,
+   "clear_flag": 243,
+   "purpose": "Door across the narrow part of the nest's east corridor: shut until De Ragan falls (the boss gate sets key kind 0's door flag 0xF3; the server sets it too at the clear)",
+   "source": "boss gate flag_defeat = 0xF3, the door flag of key kind 0 (table 8203C250), which this door waits on; corridor from scratch8/path.py"
+  }
+ ]
+}

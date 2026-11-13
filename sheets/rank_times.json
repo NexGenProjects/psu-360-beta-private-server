@@ -1,0 +1,48 @@
+{
+ "sheet": "rank_times",
+ "about": "How the individual score (mission_score) gives the result rank: the first row whose min_score it reaches. The ranks pick the table in mission_rewards. mission_points: what each player's current class earns at that rank (the game's class table needs 250 for each class level); starting numbers.",
+ "columns": [
+  "id",
+  "rank",
+  "min_score",
+  "mission_points",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "s",
+   "rank": "S",
+   "min_score": 950,
+   "mission_points": 30,
+   "source": "creator's S2 video: 1000 is S; the lines below are starting numbers"
+  },
+  {
+   "id": "a",
+   "rank": "A",
+   "min_score": 800,
+   "mission_points": 25,
+   "source": "creator's S2 video: 1000 is S; the lines below are starting numbers"
+  },
+  {
+   "id": "b",
+   "rank": "B",
+   "min_score": 600,
+   "mission_points": 20,
+   "source": "creator's S2 video: 1000 is S; the lines below are starting numbers"
+  },
+  {
+   "id": "c",
+   "rank": "C",
+   "min_score": 300,
+   "mission_points": 15,
+   "source": "creator's S2 video: 1000 is S; the lines below are starting numbers"
+  },
+  {
+   "id": "f",
+   "rank": "F",
+   "min_score": 0,
+   "mission_points": 10,
+   "source": "everything lower"
+  }
+ ]
+}

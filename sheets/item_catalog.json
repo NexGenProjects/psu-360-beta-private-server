@@ -1,0 +1,6594 @@
+{
+ "sheet": "item_catalog",
+ "about": "Every item the game has a value for, one row each, generated into Shops.Catalog by tools/item_catalog.py. folder: '<kind> - <sub-kind>', the collection it goes in, in the unused items' database (<mongo_db>-Unused), when no shop counter, enemy or box drop, mission reward or starting bag has it (the server works that out at every start from the database's own shops and drops). name: the game's own, or 'Un-named item' (the creator's words) where its text files have none. price and sell as in item_values. Since 0.6.89 every row is also written, at each start, to the game folder's dev folder (0.6.90; 0.6.89 used the server data folder, which the creator could not find) (creator 2026-11-10; 0.6.87-0.6.88 put it in the MongoDB database <mongo_db>-All-Items-In-Game, which got in the way): a folder per category (the folder's part before ' - '), a json file per type in it (the part after), and 'All Items.json' with every row; each item {name, item = the item id, category, type, order, orderInGame, price, sell, usedIn (starting bag, class starts, shops, drop lists, rewards)}. A reference only: rewritten each start.",
+ "columns": [
+  "id",
+  "item",
+  "name",
+  "folder",
+  "price",
+  "sell",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "item-01010000",
+   "item": "01010000",
+   "name": "Sword",
+   "folder": "Weapons - Swords",
+   "price": 250,
+   "sell": 174,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01010100",
+   "item": "01010100",
+   "name": "Gigush",
+   "folder": "Weapons - Swords",
+   "price": 3000,
+   "sell": 2099,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01010200",
+   "item": "01010200",
+   "name": "Breaker",
+   "folder": "Weapons - Swords",
+   "price": 3800,
+   "sell": 2659,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01010400",
+   "item": "01010400",
+   "name": "Calibur",
+   "folder": "Weapons - Swords",
+   "price": 30000,
+   "sell": 20999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01010500",
+   "item": "01010500",
+   "name": "Ascalon",
+   "folder": "Weapons - Swords",
+   "price": 44000,
+   "sell": 30799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01010600",
+   "item": "01010600",
+   "name": "Hanzo",
+   "folder": "Weapons - Swords",
+   "price": 70000,
+   "sell": 48999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01020000",
+   "item": "01020000",
+   "name": "Knuckles",
+   "folder": "Weapons - Knuckles",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01030100",
+   "item": "01030100",
+   "name": "Pike",
+   "folder": "Weapons - Spears",
+   "price": 1800,
+   "sell": 1259,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01040600",
+   "item": "01040600",
+   "name": "Double Saber",
+   "folder": "Weapons - Double Sabers",
+   "price": 21000,
+   "sell": 14699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01040700",
+   "item": "01040700",
+   "name": "Bone Dance",
+   "folder": "Weapons - Double Sabers",
+   "price": 27000,
+   "sell": 18899,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01040800",
+   "item": "01040800",
+   "name": "Nightwalker",
+   "folder": "Weapons - Double Sabers",
+   "price": 40000,
+   "sell": 27999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01060000",
+   "item": "01060000",
+   "name": "Twin Saber",
+   "folder": "Weapons - Twin Sabers",
+   "price": 300,
+   "sell": 209,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01060100",
+   "item": "01060100",
+   "name": "Twin Brand",
+   "folder": "Weapons - Twin Sabers",
+   "price": 2900,
+   "sell": 2029,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01060200",
+   "item": "01060200",
+   "name": "Twin Buster",
+   "folder": "Weapons - Twin Sabers",
+   "price": 3300,
+   "sell": 2309,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01060400",
+   "item": "01060400",
+   "name": "Dual Slasher",
+   "folder": "Weapons - Twin Sabers",
+   "price": 27000,
+   "sell": 18899,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01060500",
+   "item": "01060500",
+   "name": "Dual Durandal",
+   "folder": "Weapons - Twin Sabers",
+   "price": 41000,
+   "sell": 28699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01060600",
+   "item": "01060600",
+   "name": "Death Dancer",
+   "folder": "Weapons - Twin Sabers",
+   "price": 70000,
+   "sell": 48999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01060800",
+   "item": "01060800",
+   "name": "Heavy Twins",
+   "folder": "Weapons - Twin Sabers",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01060900",
+   "item": "01060900",
+   "name": "Two-headed Ragnus",
+   "folder": "Weapons - Twin Sabers",
+   "price": 550000,
+   "sell": 44496,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01070000",
+   "item": "01070000",
+   "name": "Twin Dagger",
+   "folder": "Weapons - Twin Daggers",
+   "price": 280,
+   "sell": 195,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01070100",
+   "item": "01070100",
+   "name": "Twin Knife",
+   "folder": "Weapons - Twin Daggers",
+   "price": 2700,
+   "sell": 1889,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01090000",
+   "item": "01090000",
+   "name": "Saber",
+   "folder": "Weapons - Sabers",
+   "price": 220,
+   "sell": 153,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01090100",
+   "item": "01090100",
+   "name": "Brand",
+   "folder": "Weapons - Sabers",
+   "price": 1600,
+   "sell": 1119,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01090400",
+   "item": "01090400",
+   "name": "Durandal",
+   "folder": "Weapons - Sabers",
+   "price": 27000,
+   "sell": 18899,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01090500",
+   "item": "01090500",
+   "name": "Falchion",
+   "folder": "Weapons - Sabers",
+   "price": 36000,
+   "sell": 25199,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01090600",
+   "item": "01090600",
+   "name": "Jitseen",
+   "folder": "Weapons - Sabers",
+   "price": 30000,
+   "sell": 20999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01090700",
+   "item": "01090700",
+   "name": "Rapier",
+   "folder": "Weapons - Sabers",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01090900",
+   "item": "01090900",
+   "name": "Crimson",
+   "folder": "Weapons - Sabers",
+   "price": 500000,
+   "sell": 79496,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01090a00",
+   "item": "01090a00",
+   "name": "Blackheart",
+   "folder": "Weapons - Sabers",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-010a0000",
+   "item": "010a0000",
+   "name": "Dagger",
+   "folder": "Weapons - Daggers",
+   "price": 200,
+   "sell": 139,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-010a0100",
+   "item": "010a0100",
+   "name": "Knife",
+   "folder": "Weapons - Daggers",
+   "price": 2000,
+   "sell": 1399,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-010e0200",
+   "item": "010e0200",
+   "name": "Blaster",
+   "folder": "Weapons - Rifles",
+   "price": 3000,
+   "sell": 2099,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-010e0300",
+   "item": "010e0300",
+   "name": "Shooter",
+   "folder": "Weapons - Rifles",
+   "price": 9000,
+   "sell": 6299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-010e0400",
+   "item": "010e0400",
+   "name": "Vullseye",
+   "folder": "Weapons - Rifles",
+   "price": 26000,
+   "sell": 18199,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-010e0500",
+   "item": "010e0500",
+   "name": "Falcon",
+   "folder": "Weapons - Rifles",
+   "price": 31000,
+   "sell": 21699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-010e0600",
+   "item": "010e0600",
+   "name": "Assasin",
+   "folder": "Weapons - Rifles",
+   "price": 65000,
+   "sell": 45499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-010e0900",
+   "item": "010e0900",
+   "name": "Blackbull",
+   "folder": "Weapons - Rifles",
+   "price": 500000,
+   "sell": 79496,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01120600",
+   "item": "01120600",
+   "name": "Laser Cannon",
+   "folder": "Weapons - Laser Cannons",
+   "price": 21000,
+   "sell": 14699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01120700",
+   "item": "01120700",
+   "name": "Maser Cannon",
+   "folder": "Weapons - Laser Cannons",
+   "price": 27000,
+   "sell": 18899,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01120800",
+   "item": "01120800",
+   "name": "Thunder Cannon",
+   "folder": "Weapons - Laser Cannons",
+   "price": 40000,
+   "sell": 27999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01130000",
+   "item": "01130000",
+   "name": "Twin Handgun",
+   "folder": "Weapons - Twin Handguns",
+   "price": 290,
+   "sell": 202,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01130100",
+   "item": "01130100",
+   "name": "Twin Powergun",
+   "folder": "Weapons - Twin Handguns",
+   "price": 2400,
+   "sell": 1679,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01130500",
+   "item": "01130500",
+   "name": "Dual Railgun",
+   "folder": "Weapons - Twin Handguns",
+   "price": 38000,
+   "sell": 26599,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01130600",
+   "item": "01130600",
+   "name": "Bulletmaster",
+   "folder": "Weapons - Twin Handguns",
+   "price": 65000,
+   "sell": 45499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01140000",
+   "item": "01140000",
+   "name": "Handgun",
+   "folder": "Weapons - Handguns",
+   "price": 180,
+   "sell": 125,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01140100",
+   "item": "01140100",
+   "name": "Powergun",
+   "folder": "Weapons - Handguns",
+   "price": 1350,
+   "sell": 944,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01140200",
+   "item": "01140200",
+   "name": "Autogun",
+   "folder": "Weapons - Handguns",
+   "price": 3900,
+   "sell": 2729,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01140500",
+   "item": "01140500",
+   "name": "Railgun",
+   "folder": "Weapons - Handguns",
+   "price": 36000,
+   "sell": 25199,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01140600",
+   "item": "01140600",
+   "name": "Beamgun",
+   "folder": "Weapons - Handguns",
+   "price": 30000,
+   "sell": 20999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01140900",
+   "item": "01140900",
+   "name": "Viper",
+   "folder": "Weapons - Handguns",
+   "price": 480000,
+   "sell": 93496,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01170200",
+   "item": "01170200",
+   "name": "Greasegun",
+   "folder": "Weapons - Machineguns",
+   "price": 2800,
+   "sell": 1959,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01170300",
+   "item": "01170300",
+   "name": "Repeater",
+   "folder": "Weapons - Machineguns",
+   "price": 9500,
+   "sell": 6649,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01170400",
+   "item": "01170400",
+   "name": "Gatling",
+   "folder": "Weapons - Machineguns",
+   "price": 27500,
+   "sell": 19249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01170500",
+   "item": "01170500",
+   "name": "Vulcan",
+   "folder": "Weapons - Machineguns",
+   "price": 31500,
+   "sell": 22049,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01170600",
+   "item": "01170600",
+   "name": "Beam Vulcan",
+   "folder": "Weapons - Machineguns",
+   "price": 70000,
+   "sell": 48999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01170900",
+   "item": "01170900",
+   "name": "Muzzlefever",
+   "folder": "Weapons - Machineguns",
+   "price": 500000,
+   "sell": 79496,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01190100",
+   "item": "01190100",
+   "name": "Staff",
+   "folder": "Weapons - Wands",
+   "price": 1500,
+   "sell": 1049,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01010201",
+   "item": "01010201",
+   "name": "Brekaud",
+   "folder": "Weapons - Swords",
+   "price": 3750,
+   "sell": 2624,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01010301",
+   "item": "01010301",
+   "name": "Claymaud",
+   "folder": "Weapons - Swords",
+   "price": 11000,
+   "sell": 7699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01030201",
+   "item": "01030201",
+   "name": "Lacanata",
+   "folder": "Weapons - Spears",
+   "price": 3500,
+   "sell": 2449,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01030301",
+   "item": "01030301",
+   "name": "Parzanata",
+   "folder": "Weapons - Spears",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01030401",
+   "item": "01030401",
+   "name": "Halbenata",
+   "folder": "Weapons - Spears",
+   "price": 26000,
+   "sell": 18199,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01060201",
+   "item": "01060201",
+   "name": "Ryo-Basta",
+   "folder": "Weapons - Twin Sabers",
+   "price": 3500,
+   "sell": 2449,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01060301",
+   "item": "01060301",
+   "name": "Ryo-Palasra",
+   "folder": "Weapons - Twin Sabers",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01070201",
+   "item": "01070201",
+   "name": "Ryo-Stizashi",
+   "folder": "Weapons - Twin Daggers",
+   "price": 3450,
+   "sell": 2414,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01070301",
+   "item": "01070301",
+   "name": "Ryo-Sagazashi",
+   "folder": "Weapons - Twin Daggers",
+   "price": 9500,
+   "sell": 6649,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01070401",
+   "item": "01070401",
+   "name": "Assino-zashi",
+   "folder": "Weapons - Twin Daggers",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01070501",
+   "item": "01070501",
+   "name": "Tsisava-zashi",
+   "folder": "Weapons - Twin Daggers",
+   "price": 39000,
+   "sell": 27299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01070601",
+   "item": "01070601",
+   "name": "Shintsuki-zashi",
+   "folder": "Weapons - Twin Daggers",
+   "price": 75000,
+   "sell": 52499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01070901",
+   "item": "01070901",
+   "name": "Gizaha-zashi",
+   "folder": "Weapons - Twin Daggers",
+   "price": 500000,
+   "sell": 79496,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01080601",
+   "item": "01080601",
+   "name": "Ryo-Misaki",
+   "folder": "Weapons - Twin Claws",
+   "price": 11500,
+   "sell": 8049,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01080701",
+   "item": "01080701",
+   "name": "Mijin-Misaki",
+   "folder": "Weapons - Twin Claws",
+   "price": 30000,
+   "sell": 20999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01080801",
+   "item": "01080801",
+   "name": "Ran-Misaki",
+   "folder": "Weapons - Twin Claws",
+   "price": 480000,
+   "sell": 93496,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01090001",
+   "item": "01090001",
+   "name": "Sabra",
+   "folder": "Weapons - Sabers",
+   "price": 220,
+   "sell": 153,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01090201",
+   "item": "01090201",
+   "name": "Bastara",
+   "folder": "Weapons - Sabers",
+   "price": 3200,
+   "sell": 2239,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01090301",
+   "item": "01090301",
+   "name": "Palasra",
+   "folder": "Weapons - Sabers",
+   "price": 9000,
+   "sell": 6299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-010a0201",
+   "item": "010a0201",
+   "name": "Stina-zashi",
+   "folder": "Weapons - Daggers",
+   "price": 3000,
+   "sell": 2099,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-010a0301",
+   "item": "010a0301",
+   "name": "Sakano-zashi",
+   "folder": "Weapons - Daggers",
+   "price": 8800,
+   "sell": 6159,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-010a0401",
+   "item": "010a0401",
+   "name": "Ripa-zashi",
+   "folder": "Weapons - Daggers",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-010a0501",
+   "item": "010a0501",
+   "name": "Sava-zashi",
+   "folder": "Weapons - Daggers",
+   "price": 36000,
+   "sell": 25199,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-010a0601",
+   "item": "010a0601",
+   "name": "Asami-zashi",
+   "folder": "Weapons - Daggers",
+   "price": 30000,
+   "sell": 20999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-010a0901",
+   "item": "010a0901",
+   "name": "Deva-zashi",
+   "folder": "Weapons - Daggers",
+   "price": 490000,
+   "sell": 86496,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-010b0601",
+   "item": "010b0601",
+   "name": "Misaki",
+   "folder": "Weapons - Claws",
+   "price": 9000,
+   "sell": 6299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-010b0701",
+   "item": "010b0701",
+   "name": "Ga-Misaki",
+   "folder": "Weapons - Claws",
+   "price": 27000,
+   "sell": 18899,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-010b0801",
+   "item": "010b0801",
+   "name": "Giza-Misaki",
+   "folder": "Weapons - Claws",
+   "price": 500000,
+   "sell": 79496,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01100201",
+   "item": "01100201",
+   "name": "Compadri",
+   "folder": "Weapons - Longbows",
+   "price": 3550,
+   "sell": 2484,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01100301",
+   "item": "01100301",
+   "name": "Rikalbari",
+   "folder": "Weapons - Longbows",
+   "price": 9000,
+   "sell": 6299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01100401",
+   "item": "01100401",
+   "name": "Baybari",
+   "folder": "Weapons - Longbows",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01100501",
+   "item": "01100501",
+   "name": "Hikauri",
+   "folder": "Weapons - Longbows",
+   "price": 39000,
+   "sell": 27299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01100601",
+   "item": "01100601",
+   "name": "Hanmateri",
+   "folder": "Weapons - Longbows",
+   "price": 38000,
+   "sell": 26599,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01100801",
+   "item": "01100801",
+   "name": "Ulteri",
+   "folder": "Weapons - Longbows",
+   "price": 530000,
+   "sell": 58496,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01130201",
+   "item": "01130201",
+   "name": "Ryo-Ortotore",
+   "folder": "Weapons - Twin Handguns",
+   "price": 5500,
+   "sell": 3849,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01130301",
+   "item": "01130301",
+   "name": "Ryo-Louktore",
+   "folder": "Weapons - Twin Handguns",
+   "price": 9800,
+   "sell": 6859,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01130401",
+   "item": "01130401",
+   "name": "Ryo-Betatore",
+   "folder": "Weapons - Twin Handguns",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01140001",
+   "item": "01140001",
+   "name": "Pistatore",
+   "folder": "Weapons - Handguns",
+   "price": 180,
+   "sell": 125,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01140201",
+   "item": "01140201",
+   "name": "Ortotore",
+   "folder": "Weapons - Handguns",
+   "price": 2900,
+   "sell": 2029,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01140301",
+   "item": "01140301",
+   "name": "Louktore",
+   "folder": "Weapons - Handguns",
+   "price": 8500,
+   "sell": 5949,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01140401",
+   "item": "01140401",
+   "name": "Betatore",
+   "folder": "Weapons - Handguns",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01180201",
+   "item": "01180201",
+   "name": "Rayharod",
+   "folder": "Weapons - Rods",
+   "price": 4000,
+   "sell": 2799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01180301",
+   "item": "01180301",
+   "name": "Slyrod",
+   "folder": "Weapons - Rods",
+   "price": 11000,
+   "sell": 7699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01180401",
+   "item": "01180401",
+   "name": "Hajirod",
+   "folder": "Weapons - Rods",
+   "price": 31000,
+   "sell": 21699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01180501",
+   "item": "01180501",
+   "name": "Tomoirod",
+   "folder": "Weapons - Rods",
+   "price": 50000,
+   "sell": 34999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01180601",
+   "item": "01180601",
+   "name": "Granarod",
+   "folder": "Weapons - Rods",
+   "price": 90000,
+   "sell": 62999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01190201",
+   "item": "01190201",
+   "name": "Batnara",
+   "folder": "Weapons - Wands",
+   "price": 3400,
+   "sell": 2379,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01190301",
+   "item": "01190301",
+   "name": "Septara",
+   "folder": "Weapons - Wands",
+   "price": 9500,
+   "sell": 6649,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01190401",
+   "item": "01190401",
+   "name": "Canara",
+   "folder": "Weapons - Wands",
+   "price": 27000,
+   "sell": 18899,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01190501",
+   "item": "01190501",
+   "name": "Crozara",
+   "folder": "Weapons - Wands",
+   "price": 47000,
+   "sell": 32899,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01190601",
+   "item": "01190601",
+   "name": "Cometara",
+   "folder": "Weapons - Wands",
+   "price": 80000,
+   "sell": 55999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01190901",
+   "item": "01190901",
+   "name": "Uransara",
+   "folder": "Weapons - Wands",
+   "price": 520000,
+   "sell": 65496,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01010002",
+   "item": "01010002",
+   "name": "Sodad",
+   "folder": "Weapons - Swords",
+   "price": 180,
+   "sell": 125,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01010202",
+   "item": "01010202",
+   "name": "Soda Brekka",
+   "folder": "Weapons - Swords",
+   "price": 3600,
+   "sell": 2519,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01010402",
+   "item": "01010402",
+   "name": "Soda Caliba",
+   "folder": "Weapons - Swords",
+   "price": 29000,
+   "sell": 20299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01020202",
+   "item": "01020202",
+   "name": "Gudda Brana",
+   "folder": "Weapons - Knuckles",
+   "price": 5500,
+   "sell": 3849,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01020302",
+   "item": "01020302",
+   "name": "Gudda Waya",
+   "folder": "Weapons - Knuckles",
+   "price": 9500,
+   "sell": 6649,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01020402",
+   "item": "01020402",
+   "name": "Gudda Ribat",
+   "folder": "Weapons - Knuckles",
+   "price": 26000,
+   "sell": 18199,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01020502",
+   "item": "01020502",
+   "name": "Gudda Greta",
+   "folder": "Weapons - Knuckles",
+   "price": 32000,
+   "sell": 22399,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01020602",
+   "item": "01020602",
+   "name": "Gudda Breba",
+   "folder": "Weapons - Knuckles",
+   "price": 30000,
+   "sell": 20999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01020902",
+   "item": "01020902",
+   "name": "Gudda Skela",
+   "folder": "Weapons - Knuckles",
+   "price": 530000,
+   "sell": 58496,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01030202",
+   "item": "01030202",
+   "name": "Mukpat",
+   "folder": "Weapons - Spears",
+   "price": 3500,
+   "sell": 2449,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01030402",
+   "item": "01030402",
+   "name": "Mukrudi",
+   "folder": "Weapons - Spears",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01030502",
+   "item": "01030502",
+   "name": "Mukarad",
+   "folder": "Weapons - Spears",
+   "price": 33000,
+   "sell": 23099,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01030602",
+   "item": "01030602",
+   "name": "Mugungri",
+   "folder": "Weapons - Spears",
+   "price": 70000,
+   "sell": 48999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01030802",
+   "item": "01030802",
+   "name": "Muktrand",
+   "folder": "Weapons - Spears",
+   "price": 540000,
+   "sell": 51496,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01060202",
+   "item": "01060202",
+   "name": "Alseva Bata",
+   "folder": "Weapons - Twin Sabers",
+   "price": 3800,
+   "sell": 2659,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01060402",
+   "item": "01060402",
+   "name": "Alseva Drada",
+   "folder": "Weapons - Twin Sabers",
+   "price": 26000,
+   "sell": 18199,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01070202",
+   "item": "01070202",
+   "name": "Aldaga Steg",
+   "folder": "Weapons - Twin Daggers",
+   "price": 3750,
+   "sell": 2624,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01070402",
+   "item": "01070402",
+   "name": "Aldaga Rippa",
+   "folder": "Weapons - Twin Daggers",
+   "price": 25500,
+   "sell": 17849,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01090002",
+   "item": "01090002",
+   "name": "Sevara",
+   "folder": "Weapons - Sabers",
+   "price": 220,
+   "sell": 153,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01090202",
+   "item": "01090202",
+   "name": "Seva Sata",
+   "folder": "Weapons - Sabers",
+   "price": 3200,
+   "sell": 2239,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01090402",
+   "item": "01090402",
+   "name": "Seva Drada",
+   "folder": "Weapons - Sabers",
+   "price": 24000,
+   "sell": 16799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-010a0202",
+   "item": "010a0202",
+   "name": "Daga Steg",
+   "folder": "Weapons - Daggers",
+   "price": 3000,
+   "sell": 2099,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-010a0402",
+   "item": "010a0402",
+   "name": "Daga Rippa",
+   "folder": "Weapons - Daggers",
+   "price": 24500,
+   "sell": 17149,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-010f0202",
+   "item": "010f0202",
+   "name": "Shigga Wadda",
+   "folder": "Weapons - Shotguns",
+   "price": 5700,
+   "sell": 3989,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-010f0302",
+   "item": "010f0302",
+   "name": "Shigga Bigul",
+   "folder": "Weapons - Shotguns",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-010f0402",
+   "item": "010f0402",
+   "name": "Shigga Amza",
+   "folder": "Weapons - Shotguns",
+   "price": 27000,
+   "sell": 18899,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-010f0502",
+   "item": "010f0502",
+   "name": "Shigga Stam",
+   "folder": "Weapons - Shotguns",
+   "price": 32000,
+   "sell": 22399,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-010f0602",
+   "item": "010f0602",
+   "name": "Shigga Boma",
+   "folder": "Weapons - Shotguns",
+   "price": 65000,
+   "sell": 45499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-010f0902",
+   "item": "010f0902",
+   "name": "Shigga Desta",
+   "folder": "Weapons - Shotguns",
+   "price": 500000,
+   "sell": 79496,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01130002",
+   "item": "01130002",
+   "name": "Arb Had",
+   "folder": "Weapons - Twin Handguns",
+   "price": 180,
+   "sell": 125,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01130202",
+   "item": "01130202",
+   "name": "Arb Oga",
+   "folder": "Weapons - Twin Handguns",
+   "price": 5400,
+   "sell": 3779,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01130402",
+   "item": "01130402",
+   "name": "Arb Biga",
+   "folder": "Weapons - Twin Handguns",
+   "price": 25500,
+   "sell": 17849,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01140002",
+   "item": "01140002",
+   "name": "B'duki Had",
+   "folder": "Weapons - Handguns",
+   "price": 180,
+   "sell": 125,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01140202",
+   "item": "01140202",
+   "name": "B'duki Oga",
+   "folder": "Weapons - Handguns",
+   "price": 3800,
+   "sell": 2659,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01140402",
+   "item": "01140402",
+   "name": "B'duki Be",
+   "folder": "Weapons - Handguns",
+   "price": 24500,
+   "sell": 17149,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01150602",
+   "item": "01150602",
+   "name": "Cubo Upinde",
+   "folder": "Weapons - Crossbows",
+   "price": 8800,
+   "sell": 6159,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01150702",
+   "item": "01150702",
+   "name": "Cubo Dunga",
+   "folder": "Weapons - Crossbows",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01150802",
+   "item": "01150802",
+   "name": "Cubo Mamba",
+   "folder": "Weapons - Crossbows",
+   "price": 500000,
+   "sell": 79496,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01170202",
+   "item": "01170202",
+   "name": "Magga Gres",
+   "folder": "Weapons - Machineguns",
+   "price": 2800,
+   "sell": 1959,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01190202",
+   "item": "01190202",
+   "name": "W'ganba",
+   "folder": "Weapons - Wands",
+   "price": 3000,
+   "sell": 2099,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01190402",
+   "item": "01190402",
+   "name": "W'gacan",
+   "folder": "Weapons - Wands",
+   "price": 25500,
+   "sell": 17849,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01010403",
+   "item": "01010403",
+   "name": "Svaltus Sword",
+   "folder": "Weapons - Swords",
+   "price": 500000,
+   "sell": 79496,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01060003",
+   "item": "01060003",
+   "name": "Twin Harisen Fans",
+   "folder": "Weapons - Twin Sabers",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01060203",
+   "item": "01060203",
+   "name": "Twin Fluor. Bulbs",
+   "folder": "Weapons - Twin Sabers",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01070003",
+   "item": "01070003",
+   "name": "Dagger of Serafi",
+   "folder": "Weapons - Twin Daggers",
+   "price": 500000,
+   "sell": 79496,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01080303",
+   "item": "01080303",
+   "name": "Vahra Claw",
+   "folder": "Weapons - Twin Claws",
+   "price": 15000,
+   "sell": 10499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01090003",
+   "item": "01090003",
+   "name": "Harisen Battle Fan",
+   "folder": "Weapons - Sabers",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01090203",
+   "item": "01090203",
+   "name": "Fluorescent Bulb",
+   "folder": "Weapons - Sabers",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01100103",
+   "item": "01100103",
+   "name": "Tengoh Bow",
+   "folder": "Weapons - Longbows",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01130003",
+   "item": "01130003",
+   "name": "Twin Real Handgun",
+   "folder": "Weapons - Twin Handguns",
+   "price": 50000,
+   "sell": 34999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01140003",
+   "item": "01140003",
+   "name": "Real Hand Gun",
+   "folder": "Weapons - Handguns",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01190c03",
+   "item": "01190c03",
+   "name": "Un-named item",
+   "folder": "Weapons - Wands",
+   "price": 20000,
+   "sell": 13999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-01190d03",
+   "item": "01190d03",
+   "name": "Un-named item",
+   "folder": "Weapons - Wands",
+   "price": 20000,
+   "sell": 13999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010000",
+   "item": "02010000",
+   "name": "Carline",
+   "folder": "Line Shields - Lines",
+   "price": 300,
+   "sell": 209,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010100",
+   "item": "02010100",
+   "name": "Perpaline",
+   "folder": "Line Shields - Lines",
+   "price": 2500,
+   "sell": 1749,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010200",
+   "item": "02010200",
+   "name": "Stellaline",
+   "folder": "Line Shields - Lines",
+   "price": 5500,
+   "sell": 3849,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010300",
+   "item": "02010300",
+   "name": "Megaline",
+   "folder": "Line Shields - Lines",
+   "price": 18000,
+   "sell": 12599,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010400",
+   "item": "02010400",
+   "name": "Gigaline",
+   "folder": "Line Shields - Lines",
+   "price": 38000,
+   "sell": 26599,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010500",
+   "item": "02010500",
+   "name": "Teroline",
+   "folder": "Line Shields - Lines",
+   "price": 45000,
+   "sell": 31499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010600",
+   "item": "02010600",
+   "name": "Hardline",
+   "folder": "Line Shields - Lines",
+   "price": 80000,
+   "sell": 55999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010700",
+   "item": "02010700",
+   "name": "Cresline",
+   "folder": "Line Shields - Lines",
+   "price": 38000,
+   "sell": 26599,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010800",
+   "item": "02010800",
+   "name": "Catiline",
+   "folder": "Line Shields - Lines",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010900",
+   "item": "02010900",
+   "name": "Orpaline",
+   "folder": "Line Shields - Lines",
+   "price": 900000,
+   "sell": 200503,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010a00",
+   "item": "02010a00",
+   "name": "Lightline",
+   "folder": "Line Shields - Lines",
+   "price": 300,
+   "sell": 209,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010b00",
+   "item": "02010b00",
+   "name": "Brandline",
+   "folder": "Line Shields - Lines",
+   "price": 2500,
+   "sell": 1749,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010c00",
+   "item": "02010c00",
+   "name": "Busterline",
+   "folder": "Line Shields - Lines",
+   "price": 5000,
+   "sell": 3499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010d00",
+   "item": "02010d00",
+   "name": "Zeetline",
+   "folder": "Line Shields - Lines",
+   "price": 19000,
+   "sell": 13299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010e00",
+   "item": "02010e00",
+   "name": "Midiline",
+   "folder": "Line Shields - Lines",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010001",
+   "item": "02010001",
+   "name": "Cara-senba",
+   "folder": "Line Shields - Lines",
+   "price": 300,
+   "sell": 209,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010101",
+   "item": "02010101",
+   "name": "Hel-senba",
+   "folder": "Line Shields - Lines",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010201",
+   "item": "02010201",
+   "name": "Sta-senba",
+   "folder": "Line Shields - Lines",
+   "price": 5000,
+   "sell": 3499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010301",
+   "item": "02010301",
+   "name": "Me-senba",
+   "folder": "Line Shields - Lines",
+   "price": 18000,
+   "sell": 12599,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010401",
+   "item": "02010401",
+   "name": "Gi-senba",
+   "folder": "Line Shields - Lines",
+   "price": 38000,
+   "sell": 26599,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010501",
+   "item": "02010501",
+   "name": "Te-senba",
+   "folder": "Line Shields - Lines",
+   "price": 45000,
+   "sell": 31499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010601",
+   "item": "02010601",
+   "name": "Har-senba",
+   "folder": "Line Shields - Lines",
+   "price": 80000,
+   "sell": 55999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010701",
+   "item": "02010701",
+   "name": "Sori-senba",
+   "folder": "Line Shields - Lines",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010801",
+   "item": "02010801",
+   "name": "Cati-senba",
+   "folder": "Line Shields - Lines",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010901",
+   "item": "02010901",
+   "name": "Orpa-senba",
+   "folder": "Line Shields - Lines",
+   "price": 900000,
+   "sell": 200503,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010a01",
+   "item": "02010a01",
+   "name": "Reiha-senba",
+   "folder": "Line Shields - Lines",
+   "price": 5500,
+   "sell": 3849,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010b01",
+   "item": "02010b01",
+   "name": "Assino-senba",
+   "folder": "Line Shields - Lines",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010c01",
+   "item": "02010c01",
+   "name": "Hoza-senba",
+   "folder": "Line Shields - Lines",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010002",
+   "item": "02010002",
+   "name": "Rabol Car",
+   "folder": "Line Shields - Lines",
+   "price": 300,
+   "sell": 209,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010102",
+   "item": "02010102",
+   "name": "Rabol Perpa",
+   "folder": "Line Shields - Lines",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010202",
+   "item": "02010202",
+   "name": "Rabol Stella",
+   "folder": "Line Shields - Lines",
+   "price": 5000,
+   "sell": 3499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010302",
+   "item": "02010302",
+   "name": "Rabol Mega",
+   "folder": "Line Shields - Lines",
+   "price": 18000,
+   "sell": 12599,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010402",
+   "item": "02010402",
+   "name": "Rabol Giga",
+   "folder": "Line Shields - Lines",
+   "price": 38000,
+   "sell": 26599,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010502",
+   "item": "02010502",
+   "name": "Rabol Tero",
+   "folder": "Line Shields - Lines",
+   "price": 45000,
+   "sell": 31499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010602",
+   "item": "02010602",
+   "name": "Rabol Hard",
+   "folder": "Line Shields - Lines",
+   "price": 80000,
+   "sell": 55999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010702",
+   "item": "02010702",
+   "name": "Rabol Solid",
+   "folder": "Line Shields - Lines",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010802",
+   "item": "02010802",
+   "name": "Rabol Cati",
+   "folder": "Line Shields - Lines",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010902",
+   "item": "02010902",
+   "name": "Rabol Orpad",
+   "folder": "Line Shields - Lines",
+   "price": 900000,
+   "sell": 200503,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010a02",
+   "item": "02010a02",
+   "name": "Rabol Midra",
+   "folder": "Line Shields - Lines",
+   "price": 5500,
+   "sell": 3849,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010b02",
+   "item": "02010b02",
+   "name": "Rabol Patte",
+   "folder": "Line Shields - Lines",
+   "price": 38000,
+   "sell": 26599,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-02010c02",
+   "item": "02010c02",
+   "name": "Rabol Danga",
+   "folder": "Line Shields - Lines",
+   "price": 45000,
+   "sell": 31499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-03010000",
+   "item": "03010000",
+   "name": "Monomate",
+   "folder": "Consumables - Medicine",
+   "price": 30,
+   "sell": 14,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-03010100",
+   "item": "03010100",
+   "name": "Dimate",
+   "folder": "Consumables - Medicine",
+   "price": 150,
+   "sell": 74,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-03010200",
+   "item": "03010200",
+   "name": "Trimate",
+   "folder": "Consumables - Medicine",
+   "price": 1000,
+   "sell": 499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-03010300",
+   "item": "03010300",
+   "name": "Star Atomizer",
+   "folder": "Consumables - Medicine",
+   "price": 1500,
+   "sell": 749,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-03010600",
+   "item": "03010600",
+   "name": "Sol Atomizer",
+   "folder": "Consumables - Medicine",
+   "price": 100,
+   "sell": 49,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-03010700",
+   "item": "03010700",
+   "name": "Moon Atomizer",
+   "folder": "Consumables - Medicine",
+   "price": 500,
+   "sell": 249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-03010800",
+   "item": "03010800",
+   "name": "Moon Atomizer X",
+   "folder": "Consumables - Medicine",
+   "price": 5000,
+   "sell": 2499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-03010900",
+   "item": "03010900",
+   "name": "Scape Doll",
+   "folder": "Consumables - Medicine",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-03010a00",
+   "item": "03010a00",
+   "name": "Agtaride",
+   "folder": "Consumables - Medicine",
+   "price": 2000,
+   "sell": 999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-03010b00",
+   "item": "03010b00",
+   "name": "Defbaride",
+   "folder": "Consumables - Medicine",
+   "price": 2000,
+   "sell": 999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-03010c00",
+   "item": "03010c00",
+   "name": "Retaride",
+   "folder": "Consumables - Medicine",
+   "price": 2000,
+   "sell": 999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-03010d00",
+   "item": "03010d00",
+   "name": "Zodiaride",
+   "folder": "Consumables - Medicine",
+   "price": 2000,
+   "sell": 999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-03010e00",
+   "item": "03010e00",
+   "name": "Megistaride",
+   "folder": "Consumables - Medicine",
+   "price": 3000,
+   "sell": 1499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-03020000",
+   "item": "03020000",
+   "name": "Photon Charge",
+   "folder": "Consumables - Photon Charges",
+   "price": 1500,
+   "sell": 749,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-03030000",
+   "item": "03030000",
+   "name": "Un-named item",
+   "folder": "Consumables - Other",
+   "price": 200,
+   "sell": 99,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-03030200",
+   "item": "03030200",
+   "name": "Un-named item",
+   "folder": "Consumables - Other",
+   "price": 200,
+   "sell": 99,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-03030b00",
+   "item": "03030b00",
+   "name": "Un-named item",
+   "folder": "Consumables - Other",
+   "price": 200,
+   "sell": 99,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-03030c00",
+   "item": "03030c00",
+   "name": "Un-named item",
+   "folder": "Consumables - Other",
+   "price": 200,
+   "sell": 99,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-03030d00",
+   "item": "03030d00",
+   "name": "Un-named item",
+   "folder": "Consumables - Other",
+   "price": 200,
+   "sell": 99,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-03030f00",
+   "item": "03030f00",
+   "name": "Un-named item",
+   "folder": "Consumables - Other",
+   "price": 200,
+   "sell": 99,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-03031000",
+   "item": "03031000",
+   "name": "Un-named item",
+   "folder": "Consumables - Other",
+   "price": 200,
+   "sell": 99,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-03031600",
+   "item": "03031600",
+   "name": "Un-named item",
+   "folder": "Consumables - Other",
+   "price": 200,
+   "sell": 99,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-03031700",
+   "item": "03031700",
+   "name": "Un-named item",
+   "folder": "Consumables - Other",
+   "price": 200,
+   "sell": 99,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-03031900",
+   "item": "03031900",
+   "name": "Un-named item",
+   "folder": "Consumables - Other",
+   "price": 3000,
+   "sell": 1499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-03031a00",
+   "item": "03031a00",
+   "name": "Un-named item",
+   "folder": "Consumables - Other",
+   "price": 1500,
+   "sell": 749,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-03031b00",
+   "item": "03031b00",
+   "name": "Un-named item",
+   "folder": "Consumables - Other",
+   "price": 1500,
+   "sell": 749,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-03031c00",
+   "item": "03031c00",
+   "name": "Un-named item",
+   "folder": "Consumables - Other",
+   "price": 1500,
+   "sell": 749,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-04010100",
+   "item": "04010100",
+   "name": "Gravity Break",
+   "folder": "Disks - Skills",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-04010200",
+   "item": "04010200",
+   "name": "Spinning Break",
+   "folder": "Disks - Skills",
+   "price": 800,
+   "sell": 79,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-04010400",
+   "item": "04010400",
+   "name": "Tornado Break",
+   "folder": "Disks - Skills",
+   "price": 500,
+   "sell": 49,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-04020000",
+   "item": "04020000",
+   "name": "Bogga Danga",
+   "folder": "Disks - Skills",
+   "price": 500,
+   "sell": 49,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-04020200",
+   "item": "04020200",
+   "name": "Bogga Zubba",
+   "folder": "Disks - Skills",
+   "price": 6000,
+   "sell": 599,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-04020400",
+   "item": "04020400",
+   "name": "Bogga Robado",
+   "folder": "Disks - Skills",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-04030000",
+   "item": "04030000",
+   "name": "Dus Daggas",
+   "folder": "Disks - Skills",
+   "price": 2500,
+   "sell": 249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-04030200",
+   "item": "04030200",
+   "name": "Dus Majarra",
+   "folder": "Disks - Skills",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-04030400",
+   "item": "04030400",
+   "name": "Dus Robado",
+   "folder": "Disks - Skills",
+   "price": 2500,
+   "sell": 249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-04040000",
+   "item": "04040000",
+   "name": "Spiral Dance",
+   "folder": "Disks - Skills",
+   "price": 10000,
+   "sell": 999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-04040200",
+   "item": "04040200",
+   "name": "Tornado Dance",
+   "folder": "Disks - Skills",
+   "price": 15000,
+   "sell": 1499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-04040400",
+   "item": "04040400",
+   "name": "Gravity Dance",
+   "folder": "Disks - Skills",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-04060000",
+   "item": "04060000",
+   "name": "Splendor Crush",
+   "folder": "Disks - Skills",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-04060100",
+   "item": "04060100",
+   "name": "Assault Crush",
+   "folder": "Disks - Skills",
+   "price": 500,
+   "sell": 49,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-04060600",
+   "item": "04060600",
+   "name": "Rising Crush",
+   "folder": "Disks - Skills",
+   "price": 500,
+   "sell": 49,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-04070000",
+   "item": "04070000",
+   "name": "Moubu Seiren-zan",
+   "folder": "Disks - Skills",
+   "price": 500,
+   "sell": 49,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-04070400",
+   "item": "04070400",
+   "name": "Renkai Buyou-zan",
+   "folder": "Disks - Skills",
+   "price": 480,
+   "sell": 47,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-04070600",
+   "item": "04070600",
+   "name": "Hishou Jinren-zan",
+   "folder": "Disks - Skills",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-04080000",
+   "item": "04080000",
+   "name": "Bukuu Rensen-ga",
+   "folder": "Disks - Skills",
+   "price": 14000,
+   "sell": 1399,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-04080100",
+   "item": "04080100",
+   "name": "Renzan Seidan-ga",
+   "folder": "Disks - Skills",
+   "price": 14000,
+   "sell": 1399,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-04080600",
+   "item": "04080600",
+   "name": "Rensan Senshou-ga",
+   "folder": "Disks - Skills",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-04090000",
+   "item": "04090000",
+   "name": "Gravity Strike",
+   "folder": "Disks - Skills",
+   "price": 800,
+   "sell": 79,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-04090100",
+   "item": "04090100",
+   "name": "Spinning Strike",
+   "folder": "Disks - Skills",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-04090600",
+   "item": "04090600",
+   "name": "Rising Strike",
+   "folder": "Disks - Skills",
+   "price": 350,
+   "sell": 34,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-040a0000",
+   "item": "040a0000",
+   "name": "Buten Shuren-zan",
+   "folder": "Disks - Skills",
+   "price": 800,
+   "sell": 79,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-040a0100",
+   "item": "040a0100",
+   "name": "Hikai Shuha-zan",
+   "folder": "Disks - Skills",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-040a0600",
+   "item": "040a0600",
+   "name": "Shunbu Shouren-zan",
+   "folder": "Disks - Skills",
+   "price": 450,
+   "sell": 44,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-040b0100",
+   "item": "040b0100",
+   "name": "Shousen Totsuzan-ga",
+   "folder": "Disks - Skills",
+   "price": 14000,
+   "sell": 1399,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-040b0200",
+   "item": "040b0200",
+   "name": "Senten Kanzan-ga",
+   "folder": "Disks - Skills",
+   "price": 1000,
+   "sell": 99,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05010000",
+   "item": "05010000",
+   "name": "Burning Shot",
+   "folder": "Disks - Bullets",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05010100",
+   "item": "05010100",
+   "name": "Frozen Shot",
+   "folder": "Disks - Bullets",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05010200",
+   "item": "05010200",
+   "name": "Plasma Shot",
+   "folder": "Disks - Bullets",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05010300",
+   "item": "05010300",
+   "name": "Grav Shot",
+   "folder": "Disks - Bullets",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05010400",
+   "item": "05010400",
+   "name": "Rising Shot",
+   "folder": "Disks - Bullets",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05010500",
+   "item": "05010500",
+   "name": "Dark Shot",
+   "folder": "Disks - Bullets",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05020000",
+   "item": "05020000",
+   "name": "Barada Banga",
+   "folder": "Disks - Bullets",
+   "price": 4000,
+   "sell": 399,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05020100",
+   "item": "05020100",
+   "name": "Barada Riga",
+   "folder": "Disks - Bullets",
+   "price": 4000,
+   "sell": 399,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05020200",
+   "item": "05020200",
+   "name": "Barada Inga",
+   "folder": "Disks - Bullets",
+   "price": 4000,
+   "sell": 399,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05020300",
+   "item": "05020300",
+   "name": "Barada Diga",
+   "folder": "Disks - Bullets",
+   "price": 4000,
+   "sell": 399,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05020400",
+   "item": "05020400",
+   "name": "Barada Yoga",
+   "folder": "Disks - Bullets",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05020500",
+   "item": "05020500",
+   "name": "Barada Megiga",
+   "folder": "Disks - Bullets",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05030000",
+   "item": "05030000",
+   "name": "Ensei-sou",
+   "folder": "Disks - Bullets",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05030100",
+   "item": "05030100",
+   "name": "Reisei-sou",
+   "folder": "Disks - Bullets",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05030200",
+   "item": "05030200",
+   "name": "Raisei-sou",
+   "folder": "Disks - Bullets",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05030300",
+   "item": "05030300",
+   "name": "Jisei-sou",
+   "folder": "Disks - Bullets",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05030400",
+   "item": "05030400",
+   "name": "Yousei-sou",
+   "folder": "Disks - Bullets",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05030500",
+   "item": "05030500",
+   "name": "Insei-sou",
+   "folder": "Disks - Bullets",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05050000",
+   "item": "05050000",
+   "name": "Burning Prism",
+   "folder": "Disks - Bullets",
+   "price": 10000,
+   "sell": 999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05050100",
+   "item": "05050100",
+   "name": "Frozen Prism",
+   "folder": "Disks - Bullets",
+   "price": 10000,
+   "sell": 999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05050200",
+   "item": "05050200",
+   "name": "Plasma Prism",
+   "folder": "Disks - Bullets",
+   "price": 10000,
+   "sell": 999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05050300",
+   "item": "05050300",
+   "name": "Grav Prism",
+   "folder": "Disks - Bullets",
+   "price": 10000,
+   "sell": 999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05050400",
+   "item": "05050400",
+   "name": "Rising Prism",
+   "folder": "Disks - Bullets",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05050500",
+   "item": "05050500",
+   "name": "Dark Prism",
+   "folder": "Disks - Bullets",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05060000",
+   "item": "05060000",
+   "name": "Twin Burn",
+   "folder": "Disks - Bullets",
+   "price": 400,
+   "sell": 39,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05060100",
+   "item": "05060100",
+   "name": "Twin Freeze",
+   "folder": "Disks - Bullets",
+   "price": 400,
+   "sell": 39,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05060200",
+   "item": "05060200",
+   "name": "Twin Plasma",
+   "folder": "Disks - Bullets",
+   "price": 400,
+   "sell": 39,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05060300",
+   "item": "05060300",
+   "name": "Twin Grav",
+   "folder": "Disks - Bullets",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05060400",
+   "item": "05060400",
+   "name": "Twin Rising",
+   "folder": "Disks - Bullets",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05060500",
+   "item": "05060500",
+   "name": "Twin Dark",
+   "folder": "Disks - Bullets",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05070000",
+   "item": "05070000",
+   "name": "Burning Hit",
+   "folder": "Disks - Bullets",
+   "price": 400,
+   "sell": 39,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05070100",
+   "item": "05070100",
+   "name": "Frozen Hit",
+   "folder": "Disks - Bullets",
+   "price": 400,
+   "sell": 39,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05070200",
+   "item": "05070200",
+   "name": "Plasma Hit",
+   "folder": "Disks - Bullets",
+   "price": 400,
+   "sell": 39,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05070300",
+   "item": "05070300",
+   "name": "Grav Hit",
+   "folder": "Disks - Bullets",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05070400",
+   "item": "05070400",
+   "name": "Rising Hit",
+   "folder": "Disks - Bullets",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05070500",
+   "item": "05070500",
+   "name": "Dark Hit",
+   "folder": "Disks - Bullets",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05080000",
+   "item": "05080000",
+   "name": "Yak Banga",
+   "folder": "Disks - Bullets",
+   "price": 7000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05080100",
+   "item": "05080100",
+   "name": "Yak Riga",
+   "folder": "Disks - Bullets",
+   "price": 7000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05080200",
+   "item": "05080200",
+   "name": "Yak Inga",
+   "folder": "Disks - Bullets",
+   "price": 7000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05080300",
+   "item": "05080300",
+   "name": "Yak Diga",
+   "folder": "Disks - Bullets",
+   "price": 7000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05080400",
+   "item": "05080400",
+   "name": "Yak Yoga",
+   "folder": "Disks - Bullets",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-05080500",
+   "item": "05080500",
+   "name": "Yak Megiga",
+   "folder": "Disks - Bullets",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-050a0000",
+   "item": "050a0000",
+   "name": "Burning Fury",
+   "folder": "Disks - Bullets",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-050a0100",
+   "item": "050a0100",
+   "name": "Frozen Fury",
+   "folder": "Disks - Bullets",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-050a0200",
+   "item": "050a0200",
+   "name": "Plasma Fury",
+   "folder": "Disks - Bullets",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-050a0300",
+   "item": "050a0300",
+   "name": "Grav Fury",
+   "folder": "Disks - Bullets",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-050a0400",
+   "item": "050a0400",
+   "name": "Rising Fury",
+   "folder": "Disks - Bullets",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-050a0500",
+   "item": "050a0500",
+   "name": "Dark Fury",
+   "folder": "Disks - Bullets",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06010000",
+   "item": "06010000",
+   "name": "Foie",
+   "folder": "Disks - Technics",
+   "price": 1000,
+   "sell": 99,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06010100",
+   "item": "06010100",
+   "name": "Rafoie",
+   "folder": "Disks - Technics",
+   "price": 3500,
+   "sell": 349,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06010200",
+   "item": "06010200",
+   "name": "Damfoie",
+   "folder": "Disks - Technics",
+   "price": 4500,
+   "sell": 449,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06010300",
+   "item": "06010300",
+   "name": "Gifoie",
+   "folder": "Disks - Technics",
+   "price": 8000,
+   "sell": 799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06010500",
+   "item": "06010500",
+   "name": "Shifta",
+   "folder": "Disks - Technics",
+   "price": 2500,
+   "sell": 249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06010600",
+   "item": "06010600",
+   "name": "Jellen",
+   "folder": "Disks - Technics",
+   "price": 1500,
+   "sell": 149,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06020000",
+   "item": "06020000",
+   "name": "Barta",
+   "folder": "Disks - Technics",
+   "price": 1000,
+   "sell": 99,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06020100",
+   "item": "06020100",
+   "name": "Rabarta",
+   "folder": "Disks - Technics",
+   "price": 3500,
+   "sell": 349,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06020200",
+   "item": "06020200",
+   "name": "Dambarta",
+   "folder": "Disks - Technics",
+   "price": 4500,
+   "sell": 449,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06020300",
+   "item": "06020300",
+   "name": "Gibarta",
+   "folder": "Disks - Technics",
+   "price": 8000,
+   "sell": 799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06020500",
+   "item": "06020500",
+   "name": "Deband",
+   "folder": "Disks - Technics",
+   "price": 2500,
+   "sell": 249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06020600",
+   "item": "06020600",
+   "name": "Zalure",
+   "folder": "Disks - Technics",
+   "price": 1500,
+   "sell": 149,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06030000",
+   "item": "06030000",
+   "name": "Zonde",
+   "folder": "Disks - Technics",
+   "price": 1000,
+   "sell": 99,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06030100",
+   "item": "06030100",
+   "name": "Razonde",
+   "folder": "Disks - Technics",
+   "price": 3500,
+   "sell": 349,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06030200",
+   "item": "06030200",
+   "name": "Gizonde",
+   "folder": "Disks - Technics",
+   "price": 8000,
+   "sell": 799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06030300",
+   "item": "06030300",
+   "name": "Noszonde",
+   "folder": "Disks - Technics",
+   "price": 4500,
+   "sell": 449,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06030500",
+   "item": "06030500",
+   "name": "Zodial",
+   "folder": "Disks - Technics",
+   "price": 4000,
+   "sell": 399,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06030600",
+   "item": "06030600",
+   "name": "Zoldeel",
+   "folder": "Disks - Technics",
+   "price": 1500,
+   "sell": 149,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06040000",
+   "item": "06040000",
+   "name": "Diga",
+   "folder": "Disks - Technics",
+   "price": 450,
+   "sell": 44,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06040100",
+   "item": "06040100",
+   "name": "Radiga",
+   "folder": "Disks - Technics",
+   "price": 3500,
+   "sell": 349,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06040200",
+   "item": "06040200",
+   "name": "Damdiga",
+   "folder": "Disks - Technics",
+   "price": 4500,
+   "sell": 449,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06040300",
+   "item": "06040300",
+   "name": "Gidiga",
+   "folder": "Disks - Technics",
+   "price": 8000,
+   "sell": 799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06040400",
+   "item": "06040400",
+   "name": "Nosdiga",
+   "folder": "Disks - Technics",
+   "price": 4500,
+   "sell": 449,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06040500",
+   "item": "06040500",
+   "name": "Dizas",
+   "folder": "Disks - Technics",
+   "price": 35000,
+   "sell": 3499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06050000",
+   "item": "06050000",
+   "name": "Resta",
+   "folder": "Disks - Technics",
+   "price": 1200,
+   "sell": 119,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06050100",
+   "item": "06050100",
+   "name": "Giresta",
+   "folder": "Disks - Technics",
+   "price": 9800,
+   "sell": 979,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06050200",
+   "item": "06050200",
+   "name": "Reverser",
+   "folder": "Disks - Technics",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06050400",
+   "item": "06050400",
+   "name": "Regrant",
+   "folder": "Disks - Technics",
+   "price": 14000,
+   "sell": 1399,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06050500",
+   "item": "06050500",
+   "name": "Rentis",
+   "folder": "Disks - Technics",
+   "price": 35000,
+   "sell": 3499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06050600",
+   "item": "06050600",
+   "name": "Retier",
+   "folder": "Disks - Technics",
+   "price": 4000,
+   "sell": 399,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06060000",
+   "item": "06060000",
+   "name": "Megid",
+   "folder": "Disks - Technics",
+   "price": 450,
+   "sell": 44,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06060100",
+   "item": "06060100",
+   "name": "Ramegid",
+   "folder": "Disks - Technics",
+   "price": 3500,
+   "sell": 349,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06060200",
+   "item": "06060200",
+   "name": "Dammegid",
+   "folder": "Disks - Technics",
+   "price": 4500,
+   "sell": 449,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06060300",
+   "item": "06060300",
+   "name": "Nosmegid",
+   "folder": "Disks - Technics",
+   "price": 8000,
+   "sell": 799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06060400",
+   "item": "06060400",
+   "name": "Megiverse",
+   "folder": "Disks - Technics",
+   "price": 35000,
+   "sell": 3499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-06060500",
+   "item": "06060500",
+   "name": "Megistar",
+   "folder": "Disks - Technics",
+   "price": 35000,
+   "sell": 3499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07010000",
+   "item": "07010000",
+   "name": "Photon",
+   "folder": "Materials - Photons",
+   "price": 300,
+   "sell": 14,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07010100",
+   "item": "07010100",
+   "name": "El-photon",
+   "folder": "Materials - Photons",
+   "price": 800,
+   "sell": 39,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07010200",
+   "item": "07010200",
+   "name": "Im-photon",
+   "folder": "Materials - Photons",
+   "price": 800,
+   "sell": 39,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07010300",
+   "item": "07010300",
+   "name": "Ban-photon",
+   "folder": "Materials - Photons",
+   "price": 500,
+   "sell": 24,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07010400",
+   "item": "07010400",
+   "name": "Ray-photon",
+   "folder": "Materials - Photons",
+   "price": 500,
+   "sell": 24,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07010500",
+   "item": "07010500",
+   "name": "Zon-photon",
+   "folder": "Materials - Photons",
+   "price": 500,
+   "sell": 24,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07010600",
+   "item": "07010600",
+   "name": "Di-photon",
+   "folder": "Materials - Photons",
+   "price": 500,
+   "sell": 24,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07010700",
+   "item": "07010700",
+   "name": "Gra-photon",
+   "folder": "Materials - Photons",
+   "price": 800,
+   "sell": 39,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07010800",
+   "item": "07010800",
+   "name": "Megi-photon",
+   "folder": "Materials - Photons",
+   "price": 800,
+   "sell": 39,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07020000",
+   "item": "07020000",
+   "name": "Carlian",
+   "folder": "Materials - Ores",
+   "price": 200,
+   "sell": 9,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07020100",
+   "item": "07020100",
+   "name": "Peparian",
+   "folder": "Materials - Ores",
+   "price": 1000,
+   "sell": 49,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07020200",
+   "item": "07020200",
+   "name": "Slaterian",
+   "folder": "Materials - Ores",
+   "price": 4500,
+   "sell": 224,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07020300",
+   "item": "07020300",
+   "name": "Cladorian",
+   "folder": "Materials - Ores",
+   "price": 16000,
+   "sell": 799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07030000",
+   "item": "07030000",
+   "name": "Meganite",
+   "folder": "Materials - Refined Ores",
+   "price": 200,
+   "sell": 9,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07030100",
+   "item": "07030100",
+   "name": "Giganite",
+   "folder": "Materials - Refined Ores",
+   "price": 1000,
+   "sell": 49,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07030200",
+   "item": "07030200",
+   "name": "Teranite",
+   "folder": "Materials - Refined Ores",
+   "price": 4500,
+   "sell": 224,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07030300",
+   "item": "07030300",
+   "name": "Petanite",
+   "folder": "Materials - Refined Ores",
+   "price": 16000,
+   "sell": 799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07040000",
+   "item": "07040000",
+   "name": "Harnium",
+   "folder": "Materials - Metals",
+   "price": 200,
+   "sell": 9,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07040100",
+   "item": "07040100",
+   "name": "Soldonium",
+   "folder": "Materials - Metals",
+   "price": 1000,
+   "sell": 49,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07040200",
+   "item": "07040200",
+   "name": "Stelnium",
+   "folder": "Materials - Metals",
+   "price": 4500,
+   "sell": 224,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07040300",
+   "item": "07040300",
+   "name": "Catilium",
+   "folder": "Materials - Metals",
+   "price": 16000,
+   "sell": 799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07050000",
+   "item": "07050000",
+   "name": "Gamotite",
+   "folder": "Materials - Gamotite Family",
+   "price": 200,
+   "sell": 9,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07050100",
+   "item": "07050100",
+   "name": "Zepotite",
+   "folder": "Materials - Gamotite Family",
+   "price": 1000,
+   "sell": 49,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07050200",
+   "item": "07050200",
+   "name": "Chicotite",
+   "folder": "Materials - Gamotite Family",
+   "price": 4500,
+   "sell": 224,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07050300",
+   "item": "07050300",
+   "name": "Hapotite",
+   "folder": "Materials - Gamotite Family",
+   "price": 16000,
+   "sell": 799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07060000",
+   "item": "07060000",
+   "name": "Soural",
+   "folder": "Materials - Soural Family",
+   "price": 200,
+   "sell": 9,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07060100",
+   "item": "07060100",
+   "name": "Speral",
+   "folder": "Materials - Soural Family",
+   "price": 1000,
+   "sell": 49,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07060200",
+   "item": "07060200",
+   "name": "Cyral",
+   "folder": "Materials - Soural Family",
+   "price": 4500,
+   "sell": 224,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07060300",
+   "item": "07060300",
+   "name": "Ydral",
+   "folder": "Materials - Soural Family",
+   "price": 16000,
+   "sell": 799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07070000",
+   "item": "07070000",
+   "name": "Neta Note",
+   "folder": "Materials - Monster Parts",
+   "price": 5000,
+   "sell": 249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07070100",
+   "item": "07070100",
+   "name": "White Glove",
+   "folder": "Materials - Monster Parts",
+   "price": 5000,
+   "sell": 249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07070200",
+   "item": "07070200",
+   "name": "Inverter Circuit",
+   "folder": "Materials - Monster Parts",
+   "price": 4000,
+   "sell": 199,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07070300",
+   "item": "07070300",
+   "name": "Vahra Nail",
+   "folder": "Materials - Monster Parts",
+   "price": 5000,
+   "sell": 249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07070400",
+   "item": "07070400",
+   "name": "Jao Delma",
+   "folder": "Materials - Monster Parts",
+   "price": 1500,
+   "sell": 74,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07070500",
+   "item": "07070500",
+   "name": "Svaltus Edge",
+   "folder": "Materials - Monster Parts",
+   "price": 150000,
+   "sell": 7499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07070600",
+   "item": "07070600",
+   "name": "Koltova Gras",
+   "folder": "Materials - Monster Parts",
+   "price": 500,
+   "sell": 24,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07070700",
+   "item": "07070700",
+   "name": "Puyopuyo Jelly",
+   "folder": "Materials - Monster Parts",
+   "price": 20000,
+   "sell": 999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07070800",
+   "item": "07070800",
+   "name": "Altim Crim",
+   "folder": "Materials - Monster Parts",
+   "price": 200,
+   "sell": 9,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07080000",
+   "item": "07080000",
+   "name": "Acenaline",
+   "folder": "Materials - Chemicals",
+   "price": 100,
+   "sell": 4,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07080100",
+   "item": "07080100",
+   "name": "Wenceline",
+   "folder": "Materials - Chemicals",
+   "price": 300,
+   "sell": 14,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07080200",
+   "item": "07080200",
+   "name": "Aporaline",
+   "folder": "Materials - Chemicals",
+   "price": 900,
+   "sell": 44,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07080300",
+   "item": "07080300",
+   "name": "Dianaline",
+   "folder": "Materials - Chemicals",
+   "price": 2500,
+   "sell": 124,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07080400",
+   "item": "07080400",
+   "name": "Marseline",
+   "folder": "Materials - Chemicals",
+   "price": 6000,
+   "sell": 299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07080500",
+   "item": "07080500",
+   "name": "Upteline",
+   "folder": "Materials - Chemicals",
+   "price": 12000,
+   "sell": 599,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07080600",
+   "item": "07080600",
+   "name": "Kerseline",
+   "folder": "Materials - Chemicals",
+   "price": 32000,
+   "sell": 1599,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07080700",
+   "item": "07080700",
+   "name": "Vestaline",
+   "folder": "Materials - Chemicals",
+   "price": 64000,
+   "sell": 3199,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07090000",
+   "item": "07090000",
+   "name": "Nanosilica",
+   "folder": "Materials - Nano Materials",
+   "price": 200,
+   "sell": 9,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07090100",
+   "item": "07090100",
+   "name": "Nanocarbon",
+   "folder": "Materials - Nano Materials",
+   "price": 1000,
+   "sell": 49,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07090200",
+   "item": "07090200",
+   "name": "Metasilica",
+   "folder": "Materials - Nano Materials",
+   "price": 200,
+   "sell": 9,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07090300",
+   "item": "07090300",
+   "name": "Metacarbon",
+   "folder": "Materials - Nano Materials",
+   "price": 1000,
+   "sell": 49,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07090400",
+   "item": "07090400",
+   "name": "Ortasilica",
+   "folder": "Materials - Nano Materials",
+   "price": 200,
+   "sell": 9,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07090500",
+   "item": "07090500",
+   "name": "Ortacarbon",
+   "folder": "Materials - Nano Materials",
+   "price": 1000,
+   "sell": 49,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07090600",
+   "item": "07090600",
+   "name": "Nanoresin",
+   "folder": "Materials - Nano Materials",
+   "price": 4500,
+   "sell": 224,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07090700",
+   "item": "07090700",
+   "name": "Metaresin",
+   "folder": "Materials - Nano Materials",
+   "price": 4500,
+   "sell": 224,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07090800",
+   "item": "07090800",
+   "name": "Ortaresin",
+   "folder": "Materials - Nano Materials",
+   "price": 4500,
+   "sell": 224,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-070a0000",
+   "item": "070a0000",
+   "name": "Hot Berry",
+   "folder": "Materials - Food",
+   "price": 50,
+   "sell": 2,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-070a0100",
+   "item": "070a0100",
+   "name": "Cold Berry",
+   "folder": "Materials - Food",
+   "price": 50,
+   "sell": 2,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-070a0200",
+   "item": "070a0200",
+   "name": "Sweet Berry",
+   "folder": "Materials - Food",
+   "price": 50,
+   "sell": 2,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-070a0300",
+   "item": "070a0300",
+   "name": "Bitter Berry",
+   "folder": "Materials - Food",
+   "price": 50,
+   "sell": 2,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-070a0400",
+   "item": "070a0400",
+   "name": "Stamina Berry",
+   "folder": "Materials - Food",
+   "price": 50,
+   "sell": 2,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-070b0000",
+   "item": "070b0000",
+   "name": "Trans Acid",
+   "folder": "Materials - Acids and Gels",
+   "price": 100,
+   "sell": 4,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-070b0100",
+   "item": "070b0100",
+   "name": "Metamor Acid",
+   "folder": "Materials - Acids and Gels",
+   "price": 400,
+   "sell": 19,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-070b0200",
+   "item": "070b0200",
+   "name": "Ether Acid",
+   "folder": "Materials - Acids and Gels",
+   "price": 800,
+   "sell": 39,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-070b0300",
+   "item": "070b0300",
+   "name": "Lambda Acid",
+   "folder": "Materials - Acids and Gels",
+   "price": 1000,
+   "sell": 49,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-070b0400",
+   "item": "070b0400",
+   "name": "Omega Acid",
+   "folder": "Materials - Acids and Gels",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-070c0000",
+   "item": "070c0000",
+   "name": "Grinder Base C",
+   "folder": "Materials - Grinder Bases",
+   "price": 100,
+   "sell": 4,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-070c0100",
+   "item": "070c0100",
+   "name": "Grinder Base B",
+   "folder": "Materials - Grinder Bases",
+   "price": 1000,
+   "sell": 49,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-070c0200",
+   "item": "070c0200",
+   "name": "Grinder Base A",
+   "folder": "Materials - Grinder Bases",
+   "price": 2500,
+   "sell": 124,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-070c0300",
+   "item": "070c0300",
+   "name": "Grinder Base S",
+   "folder": "Materials - Grinder Bases",
+   "price": 5000,
+   "sell": 249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07100000",
+   "item": "07100000",
+   "name": "Par Wood",
+   "folder": "Materials - Wood",
+   "price": 200,
+   "sell": 9,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07100100",
+   "item": "07100100",
+   "name": "Par Ash",
+   "folder": "Materials - Wood",
+   "price": 750,
+   "sell": 37,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07100200",
+   "item": "07100200",
+   "name": "Par Ebon",
+   "folder": "Materials - Wood",
+   "price": 3000,
+   "sell": 149,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07100300",
+   "item": "07100300",
+   "name": "Mot Wood",
+   "folder": "Materials - Wood",
+   "price": 200,
+   "sell": 9,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07100400",
+   "item": "07100400",
+   "name": "Mot Ash",
+   "folder": "Materials - Wood",
+   "price": 750,
+   "sell": 37,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07100500",
+   "item": "07100500",
+   "name": "Mot Ebon",
+   "folder": "Materials - Wood",
+   "price": 3000,
+   "sell": 149,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07100600",
+   "item": "07100600",
+   "name": "Neu Wood",
+   "folder": "Materials - Wood",
+   "price": 200,
+   "sell": 9,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07100700",
+   "item": "07100700",
+   "name": "Neu Ash",
+   "folder": "Materials - Wood",
+   "price": 750,
+   "sell": 37,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07100800",
+   "item": "07100800",
+   "name": "Neu Ebon",
+   "folder": "Materials - Wood",
+   "price": 3000,
+   "sell": 149,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-07100900",
+   "item": "07100900",
+   "name": "Kubara Wood",
+   "folder": "Materials - Wood",
+   "price": 10000,
+   "sell": 499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08010000",
+   "item": "08010000",
+   "name": "Cara / Force",
+   "folder": "Units - Rear",
+   "price": 1500,
+   "sell": 1049,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08010100",
+   "item": "08010100",
+   "name": "Cara / Mind",
+   "folder": "Units - Rear",
+   "price": 1500,
+   "sell": 1049,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08010200",
+   "item": "08010200",
+   "name": "Hel / Force",
+   "folder": "Units - Rear",
+   "price": 2000,
+   "sell": 1399,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08010300",
+   "item": "08010300",
+   "name": "Hel / Mind",
+   "folder": "Units - Rear",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08010400",
+   "item": "08010400",
+   "name": "Sta / Force",
+   "folder": "Units - Rear",
+   "price": 3200,
+   "sell": 2239,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08010500",
+   "item": "08010500",
+   "name": "Sta / Mind",
+   "folder": "Units - Rear",
+   "price": 2800,
+   "sell": 1959,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08010600",
+   "item": "08010600",
+   "name": "Me / Quick",
+   "folder": "Units - Rear",
+   "price": 8000,
+   "sell": 5599,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08010700",
+   "item": "08010700",
+   "name": "Me / Concentrate",
+   "folder": "Units - Rear",
+   "price": 8000,
+   "sell": 5599,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08010800",
+   "item": "08010800",
+   "name": "Gi / Smart",
+   "folder": "Units - Rear",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08010900",
+   "item": "08010900",
+   "name": "Gi / Magic",
+   "folder": "Units - Rear",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08010a00",
+   "item": "08010a00",
+   "name": "Te / Force S",
+   "folder": "Units - Rear",
+   "price": 35000,
+   "sell": 24499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08010b00",
+   "item": "08010b00",
+   "name": "Te / TECH Charge",
+   "folder": "Units - Rear",
+   "price": 35000,
+   "sell": 24499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08010c00",
+   "item": "08010c00",
+   "name": "Har / Force S",
+   "folder": "Units - Rear",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08010d00",
+   "item": "08010d00",
+   "name": "Orpa / Force",
+   "folder": "Units - Rear",
+   "price": 650000,
+   "sell": 25503,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08020000",
+   "item": "08020000",
+   "name": "Car / Power",
+   "folder": "Units - Arm",
+   "price": 200,
+   "sell": 139,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08020100",
+   "item": "08020100",
+   "name": "Car / Hit",
+   "folder": "Units - Arm",
+   "price": 200,
+   "sell": 139,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08020200",
+   "item": "08020200",
+   "name": "Perpa / Power",
+   "folder": "Units - Arm",
+   "price": 2500,
+   "sell": 1749,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08020300",
+   "item": "08020300",
+   "name": "Perpa / Hit",
+   "folder": "Units - Arm",
+   "price": 2000,
+   "sell": 1399,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08020400",
+   "item": "08020400",
+   "name": "Stella / Power S",
+   "folder": "Units - Arm",
+   "price": 2800,
+   "sell": 1959,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08020500",
+   "item": "08020500",
+   "name": "Stella / Hit S",
+   "folder": "Units - Arm",
+   "price": 2800,
+   "sell": 1959,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08020600",
+   "item": "08020600",
+   "name": "Mega / Knight",
+   "folder": "Units - Arm",
+   "price": 13000,
+   "sell": 9099,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08020700",
+   "item": "08020700",
+   "name": "Mega / Power",
+   "folder": "Units - Arm",
+   "price": 13000,
+   "sell": 9099,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08020800",
+   "item": "08020800",
+   "name": "Giga / Skill PP Save",
+   "folder": "Units - Arm",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08020900",
+   "item": "08020900",
+   "name": "Giga/Bullet PP Save",
+   "folder": "Units - Arm",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08020a00",
+   "item": "08020a00",
+   "name": "Tero / Hit",
+   "folder": "Units - Arm",
+   "price": 35000,
+   "sell": 24499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08020b00",
+   "item": "08020b00",
+   "name": "Tero / All Save",
+   "folder": "Units - Arm",
+   "price": 35000,
+   "sell": 24499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08020c00",
+   "item": "08020c00",
+   "name": "Hard / Night",
+   "folder": "Units - Arm",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08020d00",
+   "item": "08020d00",
+   "name": "Orpa / Power Charge",
+   "folder": "Units - Arm",
+   "price": 650000,
+   "sell": 25503,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08030000",
+   "item": "08030000",
+   "name": "Car / Guard",
+   "folder": "Units - Leg",
+   "price": 100,
+   "sell": 69,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08030100",
+   "item": "08030100",
+   "name": "Car / Legs",
+   "folder": "Units - Leg",
+   "price": 100,
+   "sell": 69,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08030200",
+   "item": "08030200",
+   "name": "Perpa / Guard",
+   "folder": "Units - Leg",
+   "price": 600,
+   "sell": 419,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08030300",
+   "item": "08030300",
+   "name": "Perpa / Legs",
+   "folder": "Units - Leg",
+   "price": 600,
+   "sell": 419,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08030400",
+   "item": "08030400",
+   "name": "Stella / Guard",
+   "folder": "Units - Leg",
+   "price": 2800,
+   "sell": 1959,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08030500",
+   "item": "08030500",
+   "name": "Stella / Legs",
+   "folder": "Units - Leg",
+   "price": 2800,
+   "sell": 1959,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08030600",
+   "item": "08030600",
+   "name": "Mega / Wall",
+   "folder": "Units - Leg",
+   "price": 17000,
+   "sell": 11899,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08030700",
+   "item": "08030700",
+   "name": "Mega / Rainbow",
+   "folder": "Units - Leg",
+   "price": 17000,
+   "sell": 11899,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08030800",
+   "item": "08030800",
+   "name": "Giga / Guard S",
+   "folder": "Units - Leg",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08030900",
+   "item": "08030900",
+   "name": "Giga / Legs S",
+   "folder": "Units - Leg",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08030a00",
+   "item": "08030a00",
+   "name": "Tero / Rainbow",
+   "folder": "Units - Leg",
+   "price": 35000,
+   "sell": 24499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08030b00",
+   "item": "08030b00",
+   "name": "Tero / Wall",
+   "folder": "Units - Leg",
+   "price": 35000,
+   "sell": 24499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08030c00",
+   "item": "08030c00",
+   "name": "Cati / Maintenance",
+   "folder": "Units - Leg",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08030d00",
+   "item": "08030d00",
+   "name": "Orpad / Guard",
+   "folder": "Units - Leg",
+   "price": 650000,
+   "sell": 25503,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08040000",
+   "item": "08040000",
+   "name": "Mega / Stamina",
+   "folder": "Units - Extra",
+   "price": 15000,
+   "sell": 10499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08040100",
+   "item": "08040100",
+   "name": "Safety Heart",
+   "folder": "Units - Extra",
+   "price": 38000,
+   "sell": 26599,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08040200",
+   "item": "08040200",
+   "name": "Tero / HP Restore",
+   "folder": "Units - Extra",
+   "price": 60000,
+   "sell": 41999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08040300",
+   "item": "08040300",
+   "name": "Electro Heart",
+   "folder": "Units - Extra",
+   "price": 23000,
+   "sell": 16099,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08040400",
+   "item": "08040400",
+   "name": "Te / PP Generate",
+   "folder": "Units - Extra",
+   "price": 60000,
+   "sell": 41999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08040500",
+   "item": "08040500",
+   "name": "Whitill Wing",
+   "folder": "Units - Extra",
+   "price": 150000,
+   "sell": 104999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08040600",
+   "item": "08040600",
+   "name": "Giga / Stamina",
+   "folder": "Units - Extra",
+   "price": 23000,
+   "sell": 16099,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08040700",
+   "item": "08040700",
+   "name": "Black Heart",
+   "folder": "Units - Extra",
+   "price": 45000,
+   "sell": 31499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08040800",
+   "item": "08040800",
+   "name": "Hegel Buster",
+   "folder": "Units - Extra",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08040900",
+   "item": "08040900",
+   "name": "Rafal Buster",
+   "folder": "Units - Extra",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08040a00",
+   "item": "08040a00",
+   "name": "Blitz Buster",
+   "folder": "Units - Extra",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08040b00",
+   "item": "08040b00",
+   "name": "Grom Buster",
+   "folder": "Units - Extra",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08040c00",
+   "item": "08040c00",
+   "name": "Sturm Buster",
+   "folder": "Units - Extra",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-08040d00",
+   "item": "08040d00",
+   "name": "Meteor Buster",
+   "folder": "Units - Extra",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-09010100",
+   "item": "09010100",
+   "name": "Seyagya Vest",
+   "folder": "Clothes - Tops",
+   "price": 14000,
+   "sell": 9799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-09010200",
+   "item": "09010200",
+   "name": "Gojgoj Vest",
+   "folder": "Clothes - Tops",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-09010300",
+   "item": "09010300",
+   "name": "Innocent Jacket",
+   "folder": "Clothes - Tops",
+   "price": 85000,
+   "sell": 59499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-09010500",
+   "item": "09010500",
+   "name": "Speeders Jersey",
+   "folder": "Clothes - Tops",
+   "price": 15000,
+   "sell": 10499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-09010a00",
+   "item": "09010a00",
+   "name": "Kusatarika Vest",
+   "folder": "Clothes - Tops",
+   "price": 14000,
+   "sell": 9799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-09011000",
+   "item": "09011000",
+   "name": "Braves Jacket",
+   "folder": "Clothes - Tops",
+   "price": 16000,
+   "sell": 11199,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-09011100",
+   "item": "09011100",
+   "name": "Seyagya Vest",
+   "folder": "Clothes - Tops",
+   "price": 15000,
+   "sell": 10499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-09011200",
+   "item": "09011200",
+   "name": "Gojgoj Tunic",
+   "folder": "Clothes - Tops",
+   "price": 11000,
+   "sell": 7699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-09011600",
+   "item": "09011600",
+   "name": "Karawai One-piece",
+   "folder": "Clothes - Tops",
+   "price": 18000,
+   "sell": 12599,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-09011800",
+   "item": "09011800",
+   "name": "Pritia One-piece",
+   "folder": "Clothes - Tops",
+   "price": 78000,
+   "sell": 54599,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-09020100",
+   "item": "09020100",
+   "name": "Seyagya Pants",
+   "folder": "Clothes - Bottoms",
+   "price": 8000,
+   "sell": 5599,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-09020200",
+   "item": "09020200",
+   "name": "Gojgoj Shorts",
+   "folder": "Clothes - Bottoms",
+   "price": 6500,
+   "sell": 4549,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-09020300",
+   "item": "09020300",
+   "name": "Innocent Slacks",
+   "folder": "Clothes - Bottoms",
+   "price": 58000,
+   "sell": 40599,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-09020500",
+   "item": "09020500",
+   "name": "Speeders Shorts",
+   "folder": "Clothes - Bottoms",
+   "price": 9500,
+   "sell": 6649,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-09020800",
+   "item": "09020800",
+   "name": "Kusatarika Pants",
+   "folder": "Clothes - Bottoms",
+   "price": 8500,
+   "sell": 5949,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-09020c00",
+   "item": "09020c00",
+   "name": "Braves Shorts",
+   "folder": "Clothes - Bottoms",
+   "price": 12000,
+   "sell": 8399,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-09020d00",
+   "item": "09020d00",
+   "name": "Seyagya Shorts",
+   "folder": "Clothes - Bottoms",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-09020e00",
+   "item": "09020e00",
+   "name": "Gojgoj Shorts",
+   "folder": "Clothes - Bottoms",
+   "price": 5000,
+   "sell": 3499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-09021200",
+   "item": "09021200",
+   "name": "Karawai Shorts",
+   "folder": "Clothes - Bottoms",
+   "price": 15000,
+   "sell": 10499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-09021300",
+   "item": "09021300",
+   "name": "Pritia Shorts",
+   "folder": "Clothes - Bottoms",
+   "price": 75000,
+   "sell": 52499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-09030100",
+   "item": "09030100",
+   "name": "Seyagya Shoes",
+   "folder": "Clothes - Shoes",
+   "price": 7500,
+   "sell": 5249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-09030200",
+   "item": "09030200",
+   "name": "Gojgoj Boots",
+   "folder": "Clothes - Shoes",
+   "price": 5000,
+   "sell": 3499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-09030300",
+   "item": "09030300",
+   "name": "Innocent Shoes",
+   "folder": "Clothes - Shoes",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-09030500",
+   "item": "09030500",
+   "name": "Speeders Shoes",
+   "folder": "Clothes - Shoes",
+   "price": 7000,
+   "sell": 4899,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-09030800",
+   "item": "09030800",
+   "name": "Kusatarika Shoes",
+   "folder": "Clothes - Shoes",
+   "price": 7000,
+   "sell": 4899,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-09030c00",
+   "item": "09030c00",
+   "name": "Braves Short Boots",
+   "folder": "Clothes - Shoes",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-09030d00",
+   "item": "09030d00",
+   "name": "Seyagya Short Boots",
+   "folder": "Clothes - Shoes",
+   "price": 7000,
+   "sell": 4899,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-09030e00",
+   "item": "09030e00",
+   "name": "Gojgoj Boots",
+   "folder": "Clothes - Shoes",
+   "price": 5000,
+   "sell": 3499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-09031200",
+   "item": "09031200",
+   "name": "Karawai Shoes",
+   "folder": "Clothes - Shoes",
+   "price": 8500,
+   "sell": 5949,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-09031300",
+   "item": "09031300",
+   "name": "Pritia Short Boots",
+   "folder": "Clothes - Shoes",
+   "price": 65000,
+   "sell": 45499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-09060900",
+   "item": "09060900",
+   "name": "Braves Custom",
+   "folder": "Clothes - Swimwear",
+   "price": 100,
+   "sell": 69,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0a010200",
+   "item": "0a010200",
+   "name": "Raptus Torso",
+   "folder": "CAST Parts - Torso",
+   "price": 95000,
+   "sell": 66499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0a010300",
+   "item": "0a010300",
+   "name": "Vilogis Torso",
+   "folder": "CAST Parts - Torso",
+   "price": 80000,
+   "sell": 55999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0a010400",
+   "item": "0a010400",
+   "name": "Lobas Torso",
+   "folder": "CAST Parts - Torso",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0a010700",
+   "item": "0a010700",
+   "name": "Gimnas Torso",
+   "folder": "CAST Parts - Torso",
+   "price": 13500,
+   "sell": 9449,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0a010800",
+   "item": "0a010800",
+   "name": "Elaciel Torso",
+   "folder": "CAST Parts - Torso",
+   "price": 12000,
+   "sell": 8399,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0a010900",
+   "item": "0a010900",
+   "name": "Batrelle Torso",
+   "folder": "CAST Parts - Torso",
+   "price": 24000,
+   "sell": 16799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0a010c00",
+   "item": "0a010c00",
+   "name": "Agriel Torso",
+   "folder": "CAST Parts - Torso",
+   "price": 24000,
+   "sell": 16799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0a010d00",
+   "item": "0a010d00",
+   "name": "Epicarel Torso",
+   "folder": "CAST Parts - Torso",
+   "price": 23000,
+   "sell": 16099,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0a020200",
+   "item": "0a020200",
+   "name": "Raptus Legs",
+   "folder": "CAST Parts - Legs",
+   "price": 45000,
+   "sell": 31499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0a020300",
+   "item": "0a020300",
+   "name": "Vilogis Legs",
+   "folder": "CAST Parts - Legs",
+   "price": 38000,
+   "sell": 26599,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0a020400",
+   "item": "0a020400",
+   "name": "Lobas Legs",
+   "folder": "CAST Parts - Legs",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0a020700",
+   "item": "0a020700",
+   "name": "Gimnas Legs",
+   "folder": "CAST Parts - Legs",
+   "price": 15000,
+   "sell": 10499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0a020800",
+   "item": "0a020800",
+   "name": "Elaciel Legs",
+   "folder": "CAST Parts - Legs",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0a020900",
+   "item": "0a020900",
+   "name": "Batrelle Legs",
+   "folder": "CAST Parts - Legs",
+   "price": 50000,
+   "sell": 34999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0a020c00",
+   "item": "0a020c00",
+   "name": "Agriel Legs",
+   "folder": "CAST Parts - Legs",
+   "price": 12000,
+   "sell": 8399,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0a020d00",
+   "item": "0a020d00",
+   "name": "Epicarel Legs",
+   "folder": "CAST Parts - Legs",
+   "price": 9000,
+   "sell": 6299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0a030200",
+   "item": "0a030200",
+   "name": "Raptus Arms",
+   "folder": "CAST Parts - Arms",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0a030300",
+   "item": "0a030300",
+   "name": "Vilogis Arms",
+   "folder": "CAST Parts - Arms",
+   "price": 30000,
+   "sell": 20999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0a030400",
+   "item": "0a030400",
+   "name": "Lobas Arms",
+   "folder": "CAST Parts - Arms",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0a030700",
+   "item": "0a030700",
+   "name": "Gimnas Arms",
+   "folder": "CAST Parts - Arms",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0a030800",
+   "item": "0a030800",
+   "name": "Elaciel Arms",
+   "folder": "CAST Parts - Arms",
+   "price": 15000,
+   "sell": 10499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0a030900",
+   "item": "0a030900",
+   "name": "Batrelle Arms",
+   "folder": "CAST Parts - Arms",
+   "price": 35000,
+   "sell": 24499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0a030c00",
+   "item": "0a030c00",
+   "name": "Agriel Arms",
+   "folder": "CAST Parts - Arms",
+   "price": 16000,
+   "sell": 11199,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0a030d00",
+   "item": "0a030d00",
+   "name": "Epicarel Arms",
+   "folder": "CAST Parts - Arms",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b010700",
+   "item": "0b010700",
+   "name": "Sunflower",
+   "folder": "Room Goods - Decorations",
+   "price": 1000,
+   "sell": 499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b010d00",
+   "item": "0b010d00",
+   "name": "Green Light",
+   "folder": "Room Goods - Decorations",
+   "price": 1000,
+   "sell": 499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b010e00",
+   "item": "0b010e00",
+   "name": "Pink Light",
+   "folder": "Room Goods - Decorations",
+   "price": 1000,
+   "sell": 499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b010f00",
+   "item": "0b010f00",
+   "name": "Refreshing Green",
+   "folder": "Room Goods - Decorations",
+   "price": 1000,
+   "sell": 499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b011000",
+   "item": "0b011000",
+   "name": "Gold Trophy",
+   "folder": "Room Goods - Decorations",
+   "price": 5000,
+   "sell": 2499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b011100",
+   "item": "0b011100",
+   "name": "Silver Trophy",
+   "folder": "Room Goods - Decorations",
+   "price": 3000,
+   "sell": 1499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b011200",
+   "item": "0b011200",
+   "name": "Cosmo Fountain",
+   "folder": "Room Goods - Decorations",
+   "price": 3000,
+   "sell": 1499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b011300",
+   "item": "0b011300",
+   "name": "Petrified Rappy",
+   "folder": "Room Goods - Decorations",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b011400",
+   "item": "0b011400",
+   "name": "Moatoob Sotets",
+   "folder": "Room Goods - Decorations",
+   "price": 5000,
+   "sell": 2499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b011500",
+   "item": "0b011500",
+   "name": "Strange Flower",
+   "folder": "Room Goods - Decorations",
+   "price": 5000,
+   "sell": 2499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b011600",
+   "item": "0b011600",
+   "name": "Purple Flower",
+   "folder": "Room Goods - Decorations",
+   "price": 5000,
+   "sell": 2499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b011700",
+   "item": "0b011700",
+   "name": "Lautus Flower",
+   "folder": "Room Goods - Decorations",
+   "price": 8000,
+   "sell": 3999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b011800",
+   "item": "0b011800",
+   "name": "Mushrooms",
+   "folder": "Room Goods - Decorations",
+   "price": 8000,
+   "sell": 3999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b011900",
+   "item": "0b011900",
+   "name": "Bugeater Cactus",
+   "folder": "Room Goods - Decorations",
+   "price": 12000,
+   "sell": 5999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b011a00",
+   "item": "0b011a00",
+   "name": "Moatoob Kazla",
+   "folder": "Room Goods - Decorations",
+   "price": 12000,
+   "sell": 5999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b011b00",
+   "item": "0b011b00",
+   "name": "Rahuli Rahule",
+   "folder": "Room Goods - Decorations",
+   "price": 25000,
+   "sell": 12499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b011c00",
+   "item": "0b011c00",
+   "name": "Scroll",
+   "folder": "Room Goods - Decorations",
+   "price": 25000,
+   "sell": 12499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b011d00",
+   "item": "0b011d00",
+   "name": "Refreshing Jelly",
+   "folder": "Room Goods - Decorations",
+   "price": 25000,
+   "sell": 12499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b011e00",
+   "item": "0b011e00",
+   "name": "Paper Lantern",
+   "folder": "Room Goods - Decorations",
+   "price": 25000,
+   "sell": 12499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b011f00",
+   "item": "0b011f00",
+   "name": "Touro",
+   "folder": "Room Goods - Decorations",
+   "price": 30000,
+   "sell": 14999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b012000",
+   "item": "0b012000",
+   "name": "Kolbe Trophy",
+   "folder": "Room Goods - Decorations",
+   "price": 1000,
+   "sell": 499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b012100",
+   "item": "0b012100",
+   "name": "Round Lantern",
+   "folder": "Room Goods - Decorations",
+   "price": 30000,
+   "sell": 14999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b012200",
+   "item": "0b012200",
+   "name": "Blue Light",
+   "folder": "Room Goods - Decorations",
+   "price": 1000,
+   "sell": 499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b012300",
+   "item": "0b012300",
+   "name": "Photon Star",
+   "folder": "Room Goods - Decorations",
+   "price": 45000,
+   "sell": 22499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b012400",
+   "item": "0b012400",
+   "name": "Gumball Machine",
+   "folder": "Room Goods - Decorations",
+   "price": 45000,
+   "sell": 22499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b012500",
+   "item": "0b012500",
+   "name": "Hourglass",
+   "folder": "Room Goods - Decorations",
+   "price": 45000,
+   "sell": 22499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b012600",
+   "item": "0b012600",
+   "name": "Okiku Doll",
+   "folder": "Room Goods - Decorations",
+   "price": 45000,
+   "sell": 22499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b012700",
+   "item": "0b012700",
+   "name": "G Flyer (Blue)",
+   "folder": "Room Goods - Decorations",
+   "price": 80000,
+   "sell": 39999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b012800",
+   "item": "0b012800",
+   "name": "G Flyer (Orange)",
+   "folder": "Room Goods - Decorations",
+   "price": 80000,
+   "sell": 39999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b012900",
+   "item": "0b012900",
+   "name": "PPT Shuttle",
+   "folder": "Room Goods - Decorations",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b012a00",
+   "item": "0b012a00",
+   "name": "Endrum PPT Shuttle",
+   "folder": "Room Goods - Decorations",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b012b00",
+   "item": "0b012b00",
+   "name": "Military PPT Shuttle",
+   "folder": "Room Goods - Decorations",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b012c00",
+   "item": "0b012c00",
+   "name": "Airboard",
+   "folder": "Room Goods - Decorations",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b012d00",
+   "item": "0b012d00",
+   "name": "Koltova Transport",
+   "folder": "Room Goods - Decorations",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b012e00",
+   "item": "0b012e00",
+   "name": "Floader",
+   "folder": "Room Goods - Decorations",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b012f00",
+   "item": "0b012f00",
+   "name": "Bruce's Cargo",
+   "folder": "Room Goods - Decorations",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b013000",
+   "item": "0b013000",
+   "name": "Linear Line",
+   "folder": "Room Goods - Decorations",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b013100",
+   "item": "0b013100",
+   "name": "Relaxing Jao",
+   "folder": "Room Goods - Decorations",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b013200",
+   "item": "0b013200",
+   "name": "Unknown 307",
+   "folder": "Room Goods - Decorations",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b013300",
+   "item": "0b013300",
+   "name": "Zoona",
+   "folder": "Room Goods - Decorations",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b013400",
+   "item": "0b013400",
+   "name": "Unknown 504",
+   "folder": "Room Goods - Decorations",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b013500",
+   "item": "0b013500",
+   "name": "Bul Buna",
+   "folder": "Room Goods - Decorations",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b013600",
+   "item": "0b013600",
+   "name": "Walking Pannon",
+   "folder": "Room Goods - Decorations",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b013700",
+   "item": "0b013700",
+   "name": "Hopping Bel Pannon",
+   "folder": "Room Goods - Decorations",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b013800",
+   "item": "0b013800",
+   "name": "Rappy Figure",
+   "folder": "Room Goods - Decorations",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b013900",
+   "item": "0b013900",
+   "name": "Lapucha Figure",
+   "folder": "Room Goods - Decorations",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b013a00",
+   "item": "0b013a00",
+   "name": "Jao",
+   "folder": "Room Goods - Decorations",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b013b00",
+   "item": "0b013b00",
+   "name": "Dulk Fakis",
+   "folder": "Room Goods - Decorations",
+   "price": 50000,
+   "sell": 24999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b013c00",
+   "item": "0b013c00",
+   "name": "Onmagoug",
+   "folder": "Room Goods - Decorations",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b013d00",
+   "item": "0b013d00",
+   "name": "Grinna Bete S",
+   "folder": "Room Goods - Decorations",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b013e00",
+   "item": "0b013e00",
+   "name": "Vanda",
+   "folder": "Room Goods - Decorations",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b013f00",
+   "item": "0b013f00",
+   "name": "Sonic",
+   "folder": "Room Goods - Decorations",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b014100",
+   "item": "0b014100",
+   "name": "Tails",
+   "folder": "Room Goods - Decorations",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b014500",
+   "item": "0b014500",
+   "name": "COG Limo Shuttle",
+   "folder": "Room Goods - Decorations",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b014600",
+   "item": "0b014600",
+   "name": "COG Cargo Shuttle",
+   "folder": "Room Goods - Decorations",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b014700",
+   "item": "0b014700",
+   "name": "Striker",
+   "folder": "Room Goods - Decorations",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b014800",
+   "item": "0b014800",
+   "name": "Maiden's Ship",
+   "folder": "Room Goods - Decorations",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b014900",
+   "item": "0b014900",
+   "name": "Landeel A",
+   "folder": "Room Goods - Decorations",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b014a00",
+   "item": "0b014a00",
+   "name": "Landeel B",
+   "folder": "Room Goods - Decorations",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b014e00",
+   "item": "0b014e00",
+   "name": "Glaring De Ragnus",
+   "folder": "Room Goods - Decorations",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b014f00",
+   "item": "0b014f00",
+   "name": "Baying De Ragnus",
+   "folder": "Room Goods - Decorations",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b015000",
+   "item": "0b015000",
+   "name": "HIVE",
+   "folder": "Room Goods - Decorations",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b015100",
+   "item": "0b015100",
+   "name": "BR Burning Poster",
+   "folder": "Room Goods - Decorations",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b015200",
+   "item": "0b015200",
+   "name": "De Ragan",
+   "folder": "Room Goods - Decorations",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b015300",
+   "item": "0b015300",
+   "name": "Tornado Throw",
+   "folder": "Room Goods - Decorations",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b015400",
+   "item": "0b015400",
+   "name": "Beetle",
+   "folder": "Room Goods - Decorations",
+   "price": 50000,
+   "sell": 24999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b015500",
+   "item": "0b015500",
+   "name": "Stag Beetle",
+   "folder": "Room Goods - Decorations",
+   "price": 50000,
+   "sell": 24999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0c010000",
+   "item": "0c010000",
+   "name": "Damage Trap",
+   "folder": "Consumables - Traps",
+   "price": 50,
+   "sell": 34,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0c010100",
+   "item": "0c010100",
+   "name": "Burn Trap",
+   "folder": "Consumables - Traps",
+   "price": 100,
+   "sell": 69,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0c010200",
+   "item": "0c010200",
+   "name": "Freeze Trap",
+   "folder": "Consumables - Traps",
+   "price": 120,
+   "sell": 83,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0c020000",
+   "item": "0c020000",
+   "name": "Damage Trap G",
+   "folder": "Consumables - Traps G",
+   "price": 600,
+   "sell": 419,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0c020100",
+   "item": "0c020100",
+   "name": "Burn Trap G",
+   "folder": "Consumables - Traps G",
+   "price": 750,
+   "sell": 524,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0c020200",
+   "item": "0c020200",
+   "name": "Freeze Trap G",
+   "folder": "Consumables - Traps G",
+   "price": 750,
+   "sell": 524,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d010000",
+   "item": "0d010000",
+   "name": "[B] Gigush",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 500,
+   "sell": 49,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d010100",
+   "item": "0d010100",
+   "name": "[B] Twin Brand",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 500,
+   "sell": 49,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d010200",
+   "item": "0d010200",
+   "name": "[B] Durandal",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 10000,
+   "sell": 999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d010300",
+   "item": "0d010300",
+   "name": "[B] Ascalon",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 11000,
+   "sell": 1099,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d010400",
+   "item": "0d010400",
+   "name": "[B] Double Saber",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 10000,
+   "sell": 999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d010500",
+   "item": "0d010500",
+   "name": "[B] Ryo-Stizashi",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 1000,
+   "sell": 99,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d010600",
+   "item": "0d010600",
+   "name": "[B] Assino-zashi",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 11000,
+   "sell": 1099,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d010700",
+   "item": "0d010700",
+   "name": "[B] Sava-zashi",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 14000,
+   "sell": 1399,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d010800",
+   "item": "0d010800",
+   "name": "[B] Misaki",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 3500,
+   "sell": 349,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d010900",
+   "item": "0d010900",
+   "name": "[B] Ryo-Misaki",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 3500,
+   "sell": 349,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d010a00",
+   "item": "0d010a00",
+   "name": "[B] Gudda Brana",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 1500,
+   "sell": 149,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d010b00",
+   "item": "0d010b00",
+   "name": "[B] Gudda Ribat",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 8000,
+   "sell": 799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d010c00",
+   "item": "0d010c00",
+   "name": "[B] Mukrudi",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 8000,
+   "sell": 799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d010d00",
+   "item": "0d010d00",
+   "name": "[B] Hanzo",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 45000,
+   "sell": 4499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d010e00",
+   "item": "0d010e00",
+   "name": "[B] Jitseen",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 5000,
+   "sell": 499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d010f00",
+   "item": "0d010f00",
+   "name": "[B] Death Dancer",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 45000,
+   "sell": 4499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d011000",
+   "item": "0d011000",
+   "name": "[B] Asami-zashi",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 5000,
+   "sell": 499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d011100",
+   "item": "0d011100",
+   "name": "[B] Shintsuki-zashi",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 45000,
+   "sell": 4499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d011200",
+   "item": "0d011200",
+   "name": "[B] Mugungri",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 45000,
+   "sell": 4499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d011300",
+   "item": "0d011300",
+   "name": "[B] Gudda Breba",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 11000,
+   "sell": 1099,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d011400",
+   "item": "0d011400",
+   "name": "[B] HarisenBattleFan",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d011500",
+   "item": "0d011500",
+   "name": "[B] Fluorescent Bulb",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d011600",
+   "item": "0d011600",
+   "name": "[B] Vahra Claw",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d011700",
+   "item": "0d011700",
+   "name": "[B] Svaltus Sword",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 100000,
+   "sell": 9999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d011800",
+   "item": "0d011800",
+   "name": "[B] Duo HarisenFans",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d011900",
+   "item": "0d011900",
+   "name": "[B] Twin Fluor. Bulbs",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d020000",
+   "item": "0d020000",
+   "name": "[B] Autogun",
+   "folder": "Synthesis Boards - Guns",
+   "price": 1200,
+   "sell": 119,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d020100",
+   "item": "0d020100",
+   "name": "[B] Repeater",
+   "folder": "Synthesis Boards - Guns",
+   "price": 2500,
+   "sell": 249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d020200",
+   "item": "0d020200",
+   "name": "[B] Vulcan",
+   "folder": "Synthesis Boards - Guns",
+   "price": 11000,
+   "sell": 1099,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d020300",
+   "item": "0d020300",
+   "name": "[B] Blaster",
+   "folder": "Synthesis Boards - Guns",
+   "price": 1000,
+   "sell": 99,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d020400",
+   "item": "0d020400",
+   "name": "[B] Vullseye",
+   "folder": "Synthesis Boards - Guns",
+   "price": 8000,
+   "sell": 799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d020500",
+   "item": "0d020500",
+   "name": "[B] Dual Railgun",
+   "folder": "Synthesis Boards - Guns",
+   "price": 11000,
+   "sell": 1099,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d020600",
+   "item": "0d020600",
+   "name": "[B] Laser Cannon",
+   "folder": "Synthesis Boards - Guns",
+   "price": 5000,
+   "sell": 499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d020700",
+   "item": "0d020700",
+   "name": "[B] Compadri",
+   "folder": "Synthesis Boards - Guns",
+   "price": 1000,
+   "sell": 99,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d020800",
+   "item": "0d020800",
+   "name": "[B] Baybari",
+   "folder": "Synthesis Boards - Guns",
+   "price": 8000,
+   "sell": 799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d020900",
+   "item": "0d020900",
+   "name": "[B] Cubo Dunga",
+   "folder": "Synthesis Boards - Guns",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d020a00",
+   "item": "0d020a00",
+   "name": "[B] Shigga Bigul",
+   "folder": "Synthesis Boards - Guns",
+   "price": 2500,
+   "sell": 249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d020b00",
+   "item": "0d020b00",
+   "name": "[B] Shigga Stam",
+   "folder": "Synthesis Boards - Guns",
+   "price": 11000,
+   "sell": 1099,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d020c00",
+   "item": "0d020c00",
+   "name": "[B] Assassin",
+   "folder": "Synthesis Boards - Guns",
+   "price": 45000,
+   "sell": 4499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d020d00",
+   "item": "0d020d00",
+   "name": "[B] Hanmateri",
+   "folder": "Synthesis Boards - Guns",
+   "price": 8000,
+   "sell": 799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d020e00",
+   "item": "0d020e00",
+   "name": "[B] Real Hand Gun",
+   "folder": "Synthesis Boards - Guns",
+   "price": 8000,
+   "sell": 799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d020f00",
+   "item": "0d020f00",
+   "name": "[B] Beamgun",
+   "folder": "Synthesis Boards - Guns",
+   "price": 5000,
+   "sell": 499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d021000",
+   "item": "0d021000",
+   "name": "[B] Bulletmaster",
+   "folder": "Synthesis Boards - Guns",
+   "price": 45000,
+   "sell": 4499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d021100",
+   "item": "0d021100",
+   "name": "[B] Beam Vulcan",
+   "folder": "Synthesis Boards - Guns",
+   "price": 45000,
+   "sell": 4499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d021200",
+   "item": "0d021200",
+   "name": "[B] Shigga Boma",
+   "folder": "Synthesis Boards - Guns",
+   "price": 45000,
+   "sell": 4499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d021300",
+   "item": "0d021300",
+   "name": "[B] Real Twin H.gun",
+   "folder": "Synthesis Boards - Guns",
+   "price": 10000,
+   "sell": 999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d030000",
+   "item": "0d030000",
+   "name": "[B] Batnara",
+   "folder": "Synthesis Boards - Rods and Wands",
+   "price": 1000,
+   "sell": 99,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d030100",
+   "item": "0d030100",
+   "name": "[B] Cometara",
+   "folder": "Synthesis Boards - Rods and Wands",
+   "price": 45000,
+   "sell": 4499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d030200",
+   "item": "0d030200",
+   "name": "[B] Slyrod",
+   "folder": "Synthesis Boards - Rods and Wands",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d030300",
+   "item": "0d030300",
+   "name": "[B] Granarod",
+   "folder": "Synthesis Boards - Rods and Wands",
+   "price": 45000,
+   "sell": 4499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d040000",
+   "item": "0d040000",
+   "name": "[B] Carline",
+   "folder": "Synthesis Boards - Line Shields",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d040100",
+   "item": "0d040100",
+   "name": "[B] Perpaline",
+   "folder": "Synthesis Boards - Line Shields",
+   "price": 300,
+   "sell": 29,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d040200",
+   "item": "0d040200",
+   "name": "[B] Stellaline",
+   "folder": "Synthesis Boards - Line Shields",
+   "price": 800,
+   "sell": 79,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d040300",
+   "item": "0d040300",
+   "name": "[B] Megaline",
+   "folder": "Synthesis Boards - Line Shields",
+   "price": 2500,
+   "sell": 249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d040400",
+   "item": "0d040400",
+   "name": "[B] Gigaline",
+   "folder": "Synthesis Boards - Line Shields",
+   "price": 8000,
+   "sell": 799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d040500",
+   "item": "0d040500",
+   "name": "[B] Teroline",
+   "folder": "Synthesis Boards - Line Shields",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d040600",
+   "item": "0d040600",
+   "name": "[B] Hardline",
+   "folder": "Synthesis Boards - Line Shields",
+   "price": 15500,
+   "sell": 1549,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d040e00",
+   "item": "0d040e00",
+   "name": "[B] Sta-senba",
+   "folder": "Synthesis Boards - Line Shields",
+   "price": 800,
+   "sell": 79,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d040f00",
+   "item": "0d040f00",
+   "name": "[B] Me-senba",
+   "folder": "Synthesis Boards - Line Shields",
+   "price": 2500,
+   "sell": 249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d041000",
+   "item": "0d041000",
+   "name": "[B] Gi-senba",
+   "folder": "Synthesis Boards - Line Shields",
+   "price": 8000,
+   "sell": 799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d041100",
+   "item": "0d041100",
+   "name": "[B] Te-senba",
+   "folder": "Synthesis Boards - Line Shields",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d041200",
+   "item": "0d041200",
+   "name": "[B] Har-senba",
+   "folder": "Synthesis Boards - Line Shields",
+   "price": 15500,
+   "sell": 1549,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d041a00",
+   "item": "0d041a00",
+   "name": "[B] Rabol Stella",
+   "folder": "Synthesis Boards - Line Shields",
+   "price": 800,
+   "sell": 79,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d041b00",
+   "item": "0d041b00",
+   "name": "[B] Rabol Mega",
+   "folder": "Synthesis Boards - Line Shields",
+   "price": 2500,
+   "sell": 249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d041c00",
+   "item": "0d041c00",
+   "name": "[B] Rabol Giga",
+   "folder": "Synthesis Boards - Line Shields",
+   "price": 8000,
+   "sell": 799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d041d00",
+   "item": "0d041d00",
+   "name": "[B] Rabol Tero",
+   "folder": "Synthesis Boards - Line Shields",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d041e00",
+   "item": "0d041e00",
+   "name": "[B] Rabol Hard",
+   "folder": "Synthesis Boards - Line Shields",
+   "price": 15500,
+   "sell": 1549,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d050000",
+   "item": "0d050000",
+   "name": "[B] Monomate",
+   "folder": "Synthesis Boards - Medicine",
+   "price": 5,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d050100",
+   "item": "0d050100",
+   "name": "[B] Dimate",
+   "folder": "Synthesis Boards - Medicine",
+   "price": 10,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d050200",
+   "item": "0d050200",
+   "name": "[B] Trimate",
+   "folder": "Synthesis Boards - Medicine",
+   "price": 50,
+   "sell": 4,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d050600",
+   "item": "0d050600",
+   "name": "[B] Sol Atomizer",
+   "folder": "Synthesis Boards - Medicine",
+   "price": 50,
+   "sell": 4,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d050700",
+   "item": "0d050700",
+   "name": "[B] Moon Atomizer",
+   "folder": "Synthesis Boards - Medicine",
+   "price": 300,
+   "sell": 29,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d050800",
+   "item": "0d050800",
+   "name": "Dummy08",
+   "folder": "Synthesis Boards - Medicine",
+   "price": 500,
+   "sell": 49,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d050f00",
+   "item": "0d050f00",
+   "name": "[B] Grinder C",
+   "folder": "Synthesis Boards - Medicine",
+   "price": 100,
+   "sell": 9,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d051000",
+   "item": "0d051000",
+   "name": "[B] Grinder B",
+   "folder": "Synthesis Boards - Medicine",
+   "price": 800,
+   "sell": 79,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d051100",
+   "item": "0d051100",
+   "name": "[B] Grinder A",
+   "folder": "Synthesis Boards - Medicine",
+   "price": 2500,
+   "sell": 249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d051200",
+   "item": "0d051200",
+   "name": "[B] Grinder S",
+   "folder": "Synthesis Boards - Medicine",
+   "price": 5000,
+   "sell": 499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d051300",
+   "item": "0d051300",
+   "name": "[B] Koltova Juice",
+   "folder": "Synthesis Boards - Medicine",
+   "price": 500,
+   "sell": 49,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d051400",
+   "item": "0d051400",
+   "name": "[B] Fruit Juice",
+   "folder": "Synthesis Boards - Medicine",
+   "price": 100,
+   "sell": 9,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d051500",
+   "item": "0d051500",
+   "name": "[B] Koltova Sandwich",
+   "folder": "Synthesis Boards - Medicine",
+   "price": 200,
+   "sell": 19,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d051600",
+   "item": "0d051600",
+   "name": "[B] Kree Mpuff",
+   "folder": "Synthesis Boards - Medicine",
+   "price": 300,
+   "sell": 29,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d051700",
+   "item": "0d051700",
+   "name": "[B] Ice Candy",
+   "folder": "Synthesis Boards - Medicine",
+   "price": 400,
+   "sell": 39,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d051800",
+   "item": "0d051800",
+   "name": "[B] Puyopuyo Drop",
+   "folder": "Synthesis Boards - Medicine",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d051900",
+   "item": "0d051900",
+   "name": "[B] Shield Gum",
+   "folder": "Synthesis Boards - Medicine",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d051a00",
+   "item": "0d051a00",
+   "name": "[B] Star Drop",
+   "folder": "Synthesis Boards - Medicine",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d051b00",
+   "item": "0d051b00",
+   "name": "[B] Perori Mate",
+   "folder": "Synthesis Boards - Medicine",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d051c00",
+   "item": "0d051c00",
+   "name": "[B] Bruce's Ointment",
+   "folder": "Synthesis Boards - Medicine",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d051d00",
+   "item": "0d051d00",
+   "name": "[B] Knuckles Gum",
+   "folder": "Synthesis Boards - Medicine",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d051e00",
+   "item": "0d051e00",
+   "name": "[B] Amy Gum",
+   "folder": "Synthesis Boards - Medicine",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d051f00",
+   "item": "0d051f00",
+   "name": "[B] Tails Gum",
+   "folder": "Synthesis Boards - Medicine",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d060a00",
+   "item": "0d060a00",
+   "name": "[B] Ore C. 1→2☆",
+   "folder": "Synthesis Boards - Materials",
+   "price": 50,
+   "sell": 4,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d060b00",
+   "item": "0d060b00",
+   "name": "[B] Ore C. 2→3☆",
+   "folder": "Synthesis Boards - Materials",
+   "price": 200,
+   "sell": 19,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d060c00",
+   "item": "0d060c00",
+   "name": "[B] Ore C. 3→4☆",
+   "folder": "Synthesis Boards - Materials",
+   "price": 400,
+   "sell": 39,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d060d00",
+   "item": "0d060d00",
+   "name": "[B] Ore C. 4→5☆",
+   "folder": "Synthesis Boards - Materials",
+   "price": 800,
+   "sell": 79,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d060e00",
+   "item": "0d060e00",
+   "name": "[B] Ore C. 5→6☆",
+   "folder": "Synthesis Boards - Materials",
+   "price": 1200,
+   "sell": 119,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d060f00",
+   "item": "0d060f00",
+   "name": "[B] Ore C. 6→7☆",
+   "folder": "Synthesis Boards - Materials",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d061000",
+   "item": "0d061000",
+   "name": "[B] Ore C. 7→8☆",
+   "folder": "Synthesis Boards - Materials",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d061800",
+   "item": "0d061800",
+   "name": "[B] Metal conv. C→B",
+   "folder": "Synthesis Boards - Materials",
+   "price": 200,
+   "sell": 19,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d061900",
+   "item": "0d061900",
+   "name": "[B] Metal conv. B→A",
+   "folder": "Synthesis Boards - Materials",
+   "price": 1500,
+   "sell": 149,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d061a00",
+   "item": "0d061a00",
+   "name": "[B] Metal conv. A→S",
+   "folder": "Synthesis Boards - Materials",
+   "price": 8000,
+   "sell": 799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d061c00",
+   "item": "0d061c00",
+   "name": "[B] Wood conv. C→B",
+   "folder": "Synthesis Boards - Materials",
+   "price": 200,
+   "sell": 19,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d061d00",
+   "item": "0d061d00",
+   "name": "[B] Wood conv. B→A",
+   "folder": "Synthesis Boards - Materials",
+   "price": 1500,
+   "sell": 149,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d061e00",
+   "item": "0d061e00",
+   "name": "[B] Wood conv. A→S",
+   "folder": "Synthesis Boards - Materials",
+   "price": 8000,
+   "sell": 799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0d090000",
+   "item": "0d090000",
+   "name": "[B] Relaxing Jao",
+   "folder": "Synthesis Boards - Figures",
+   "price": 5000,
+   "sell": 499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0e010000",
+   "item": "0e010000",
+   "name": "Un-named item",
+   "folder": "Other - Kind 0E01",
+   "price": 100,
+   "sell": 49,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0f010000",
+   "item": "0f010000",
+   "name": "Fruit Juice",
+   "folder": "Consumables - Drinks",
+   "price": 300,
+   "sell": 14,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0f010100",
+   "item": "0f010100",
+   "name": "Mixed Juice",
+   "folder": "Consumables - Drinks",
+   "price": 800,
+   "sell": 39,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0f010200",
+   "item": "0f010200",
+   "name": "Koltova Juice",
+   "folder": "Consumables - Drinks",
+   "price": 1500,
+   "sell": 74,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0f010300",
+   "item": "0f010300",
+   "name": "Groovy Juice",
+   "folder": "Consumables - Drinks",
+   "price": 5000,
+   "sell": 249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0f010400",
+   "item": "0f010400",
+   "name": "Chocolat",
+   "folder": "Consumables - Drinks",
+   "price": 10000,
+   "sell": 499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0f010500",
+   "item": "0f010500",
+   "name": "Gourmet Chocolat",
+   "folder": "Consumables - Drinks",
+   "price": 3000,
+   "sell": 149,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0f010600",
+   "item": "0f010600",
+   "name": "Fruitcake",
+   "folder": "Consumables - Drinks",
+   "price": 6000,
+   "sell": 299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0f010700",
+   "item": "0f010700",
+   "name": "Gourmet Cake",
+   "folder": "Consumables - Drinks",
+   "price": 10000,
+   "sell": 499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0f010800",
+   "item": "0f010800",
+   "name": "Homemade Cake",
+   "folder": "Consumables - Drinks",
+   "price": 15000,
+   "sell": 749,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0f010900",
+   "item": "0f010900",
+   "name": "Milkina Candy",
+   "folder": "Consumables - Drinks",
+   "price": 30000,
+   "sell": 1499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0f010a00",
+   "item": "0f010a00",
+   "name": "Specina Candy",
+   "folder": "Consumables - Drinks",
+   "price": 5000,
+   "sell": 249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0f010b00",
+   "item": "0f010b00",
+   "name": "Ice Candy",
+   "folder": "Consumables - Drinks",
+   "price": 10000,
+   "sell": 499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0f010c00",
+   "item": "0f010c00",
+   "name": "Kree Mpuff",
+   "folder": "Consumables - Drinks",
+   "price": 15000,
+   "sell": 749,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0f010d00",
+   "item": "0f010d00",
+   "name": "Shield Gum",
+   "folder": "Consumables - Drinks",
+   "price": 30000,
+   "sell": 1499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0f010e00",
+   "item": "0f010e00",
+   "name": "Tear of Light",
+   "folder": "Consumables - Drinks",
+   "price": 45000,
+   "sell": 2249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0f010f00",
+   "item": "0f010f00",
+   "name": "Puyopuyo Drop",
+   "folder": "Consumables - Drinks",
+   "price": 8000,
+   "sell": 399,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0f011000",
+   "item": "0f011000",
+   "name": "Koltova Sandwich",
+   "folder": "Consumables - Drinks",
+   "price": 16000,
+   "sell": 799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0f011100",
+   "item": "0f011100",
+   "name": "Koltova Noodles",
+   "folder": "Consumables - Drinks",
+   "price": 32000,
+   "sell": 1599,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0f011200",
+   "item": "0f011200",
+   "name": "Ollaka Roll",
+   "folder": "Consumables - Drinks",
+   "price": 60000,
+   "sell": 2999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0f011300",
+   "item": "0f011300",
+   "name": "Grilled Hot Dog",
+   "folder": "Consumables - Drinks",
+   "price": 80000,
+   "sell": 3999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  }
+ ]
+}

@@ -1,0 +1,5130 @@
+{
+ "sheet": "item_values",
+ "about": "What the game says every item is worth, from item00ValueData.ynr by tools/shop_items.py. One row = one item code (its last byte without the top two bits), generated into Shops.Values. sell: what a shop pays for one, worked out the way the game shows it (823E16C8: price x the row's rate / 10000), so the server pays the same.",
+ "columns": [
+  "id",
+  "item",
+  "price",
+  "sell",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "value-01010000",
+   "item": "01010000",
+   "price": 250,
+   "sell": 174,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01010100",
+   "item": "01010100",
+   "price": 3000,
+   "sell": 2099,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01010200",
+   "item": "01010200",
+   "price": 3800,
+   "sell": 2659,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01010400",
+   "item": "01010400",
+   "price": 30000,
+   "sell": 20999,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01010500",
+   "item": "01010500",
+   "price": 44000,
+   "sell": 30799,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01010600",
+   "item": "01010600",
+   "price": 70000,
+   "sell": 48999,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01020000",
+   "item": "01020000",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01030100",
+   "item": "01030100",
+   "price": 1800,
+   "sell": 1259,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01040600",
+   "item": "01040600",
+   "price": 21000,
+   "sell": 14699,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01040700",
+   "item": "01040700",
+   "price": 27000,
+   "sell": 18899,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01040800",
+   "item": "01040800",
+   "price": 40000,
+   "sell": 27999,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01060000",
+   "item": "01060000",
+   "price": 300,
+   "sell": 209,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01060100",
+   "item": "01060100",
+   "price": 2900,
+   "sell": 2029,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01060200",
+   "item": "01060200",
+   "price": 3300,
+   "sell": 2309,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01060400",
+   "item": "01060400",
+   "price": 27000,
+   "sell": 18899,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01060500",
+   "item": "01060500",
+   "price": 41000,
+   "sell": 28699,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01060600",
+   "item": "01060600",
+   "price": 70000,
+   "sell": 48999,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01060800",
+   "item": "01060800",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01060900",
+   "item": "01060900",
+   "price": 550000,
+   "sell": 44496,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01070000",
+   "item": "01070000",
+   "price": 280,
+   "sell": 195,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01070100",
+   "item": "01070100",
+   "price": 2700,
+   "sell": 1889,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01090000",
+   "item": "01090000",
+   "price": 220,
+   "sell": 153,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01090100",
+   "item": "01090100",
+   "price": 1600,
+   "sell": 1119,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01090400",
+   "item": "01090400",
+   "price": 27000,
+   "sell": 18899,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01090500",
+   "item": "01090500",
+   "price": 36000,
+   "sell": 25199,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01090600",
+   "item": "01090600",
+   "price": 30000,
+   "sell": 20999,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01090700",
+   "item": "01090700",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01090900",
+   "item": "01090900",
+   "price": 500000,
+   "sell": 79496,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01090a00",
+   "item": "01090a00",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-010a0000",
+   "item": "010a0000",
+   "price": 200,
+   "sell": 139,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-010a0100",
+   "item": "010a0100",
+   "price": 2000,
+   "sell": 1399,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-010e0200",
+   "item": "010e0200",
+   "price": 3000,
+   "sell": 2099,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-010e0300",
+   "item": "010e0300",
+   "price": 9000,
+   "sell": 6299,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-010e0400",
+   "item": "010e0400",
+   "price": 26000,
+   "sell": 18199,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-010e0500",
+   "item": "010e0500",
+   "price": 31000,
+   "sell": 21699,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-010e0600",
+   "item": "010e0600",
+   "price": 65000,
+   "sell": 45499,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-010e0900",
+   "item": "010e0900",
+   "price": 500000,
+   "sell": 79496,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01120600",
+   "item": "01120600",
+   "price": 21000,
+   "sell": 14699,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01120700",
+   "item": "01120700",
+   "price": 27000,
+   "sell": 18899,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01120800",
+   "item": "01120800",
+   "price": 40000,
+   "sell": 27999,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01130000",
+   "item": "01130000",
+   "price": 290,
+   "sell": 202,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01130100",
+   "item": "01130100",
+   "price": 2400,
+   "sell": 1679,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01130500",
+   "item": "01130500",
+   "price": 38000,
+   "sell": 26599,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01130600",
+   "item": "01130600",
+   "price": 65000,
+   "sell": 45499,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01140000",
+   "item": "01140000",
+   "price": 180,
+   "sell": 125,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01140100",
+   "item": "01140100",
+   "price": 1350,
+   "sell": 944,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01140200",
+   "item": "01140200",
+   "price": 3900,
+   "sell": 2729,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01140500",
+   "item": "01140500",
+   "price": 36000,
+   "sell": 25199,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01140600",
+   "item": "01140600",
+   "price": 30000,
+   "sell": 20999,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01140900",
+   "item": "01140900",
+   "price": 480000,
+   "sell": 93496,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01170200",
+   "item": "01170200",
+   "price": 2800,
+   "sell": 1959,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01170300",
+   "item": "01170300",
+   "price": 9500,
+   "sell": 6649,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01170400",
+   "item": "01170400",
+   "price": 27500,
+   "sell": 19249,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01170500",
+   "item": "01170500",
+   "price": 31500,
+   "sell": 22049,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01170600",
+   "item": "01170600",
+   "price": 70000,
+   "sell": 48999,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01170900",
+   "item": "01170900",
+   "price": 500000,
+   "sell": 79496,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01190100",
+   "item": "01190100",
+   "price": 1500,
+   "sell": 1049,
+   "source": "item00ValueData.ynr category 1 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01010201",
+   "item": "01010201",
+   "price": 3750,
+   "sell": 2624,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01010301",
+   "item": "01010301",
+   "price": 11000,
+   "sell": 7699,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01030201",
+   "item": "01030201",
+   "price": 3500,
+   "sell": 2449,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01030301",
+   "item": "01030301",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01030401",
+   "item": "01030401",
+   "price": 26000,
+   "sell": 18199,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01060201",
+   "item": "01060201",
+   "price": 3500,
+   "sell": 2449,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01060301",
+   "item": "01060301",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01070201",
+   "item": "01070201",
+   "price": 3450,
+   "sell": 2414,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01070301",
+   "item": "01070301",
+   "price": 9500,
+   "sell": 6649,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01070401",
+   "item": "01070401",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01070501",
+   "item": "01070501",
+   "price": 39000,
+   "sell": 27299,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01070601",
+   "item": "01070601",
+   "price": 75000,
+   "sell": 52499,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01070901",
+   "item": "01070901",
+   "price": 500000,
+   "sell": 79496,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01080601",
+   "item": "01080601",
+   "price": 11500,
+   "sell": 8049,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01080701",
+   "item": "01080701",
+   "price": 30000,
+   "sell": 20999,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01080801",
+   "item": "01080801",
+   "price": 480000,
+   "sell": 93496,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01090001",
+   "item": "01090001",
+   "price": 220,
+   "sell": 153,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01090201",
+   "item": "01090201",
+   "price": 3200,
+   "sell": 2239,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01090301",
+   "item": "01090301",
+   "price": 9000,
+   "sell": 6299,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-010a0201",
+   "item": "010a0201",
+   "price": 3000,
+   "sell": 2099,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-010a0301",
+   "item": "010a0301",
+   "price": 8800,
+   "sell": 6159,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-010a0401",
+   "item": "010a0401",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-010a0501",
+   "item": "010a0501",
+   "price": 36000,
+   "sell": 25199,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-010a0601",
+   "item": "010a0601",
+   "price": 30000,
+   "sell": 20999,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-010a0901",
+   "item": "010a0901",
+   "price": 490000,
+   "sell": 86496,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-010b0601",
+   "item": "010b0601",
+   "price": 9000,
+   "sell": 6299,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-010b0701",
+   "item": "010b0701",
+   "price": 27000,
+   "sell": 18899,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-010b0801",
+   "item": "010b0801",
+   "price": 500000,
+   "sell": 79496,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01100201",
+   "item": "01100201",
+   "price": 3550,
+   "sell": 2484,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01100301",
+   "item": "01100301",
+   "price": 9000,
+   "sell": 6299,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01100401",
+   "item": "01100401",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01100501",
+   "item": "01100501",
+   "price": 39000,
+   "sell": 27299,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01100601",
+   "item": "01100601",
+   "price": 38000,
+   "sell": 26599,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01100801",
+   "item": "01100801",
+   "price": 530000,
+   "sell": 58496,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01130201",
+   "item": "01130201",
+   "price": 5500,
+   "sell": 3849,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01130301",
+   "item": "01130301",
+   "price": 9800,
+   "sell": 6859,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01130401",
+   "item": "01130401",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01140001",
+   "item": "01140001",
+   "price": 180,
+   "sell": 125,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01140201",
+   "item": "01140201",
+   "price": 2900,
+   "sell": 2029,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01140301",
+   "item": "01140301",
+   "price": 8500,
+   "sell": 5949,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01140401",
+   "item": "01140401",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01180201",
+   "item": "01180201",
+   "price": 4000,
+   "sell": 2799,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01180301",
+   "item": "01180301",
+   "price": 11000,
+   "sell": 7699,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01180401",
+   "item": "01180401",
+   "price": 31000,
+   "sell": 21699,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01180501",
+   "item": "01180501",
+   "price": 50000,
+   "sell": 34999,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01180601",
+   "item": "01180601",
+   "price": 90000,
+   "sell": 62999,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01190201",
+   "item": "01190201",
+   "price": 3400,
+   "sell": 2379,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01190301",
+   "item": "01190301",
+   "price": 9500,
+   "sell": 6649,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01190401",
+   "item": "01190401",
+   "price": 27000,
+   "sell": 18899,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01190501",
+   "item": "01190501",
+   "price": 47000,
+   "sell": 32899,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01190601",
+   "item": "01190601",
+   "price": 80000,
+   "sell": 55999,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01190901",
+   "item": "01190901",
+   "price": 520000,
+   "sell": 65496,
+   "source": "item00ValueData.ynr category 1 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01010002",
+   "item": "01010002",
+   "price": 180,
+   "sell": 125,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01010202",
+   "item": "01010202",
+   "price": 3600,
+   "sell": 2519,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01010402",
+   "item": "01010402",
+   "price": 29000,
+   "sell": 20299,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01020202",
+   "item": "01020202",
+   "price": 5500,
+   "sell": 3849,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01020302",
+   "item": "01020302",
+   "price": 9500,
+   "sell": 6649,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01020402",
+   "item": "01020402",
+   "price": 26000,
+   "sell": 18199,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01020502",
+   "item": "01020502",
+   "price": 32000,
+   "sell": 22399,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01020602",
+   "item": "01020602",
+   "price": 30000,
+   "sell": 20999,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01020902",
+   "item": "01020902",
+   "price": 530000,
+   "sell": 58496,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01030202",
+   "item": "01030202",
+   "price": 3500,
+   "sell": 2449,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01030402",
+   "item": "01030402",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01030502",
+   "item": "01030502",
+   "price": 33000,
+   "sell": 23099,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01030602",
+   "item": "01030602",
+   "price": 70000,
+   "sell": 48999,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01030802",
+   "item": "01030802",
+   "price": 540000,
+   "sell": 51496,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01060202",
+   "item": "01060202",
+   "price": 3800,
+   "sell": 2659,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01060402",
+   "item": "01060402",
+   "price": 26000,
+   "sell": 18199,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01070202",
+   "item": "01070202",
+   "price": 3750,
+   "sell": 2624,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01070402",
+   "item": "01070402",
+   "price": 25500,
+   "sell": 17849,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01090002",
+   "item": "01090002",
+   "price": 220,
+   "sell": 153,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01090202",
+   "item": "01090202",
+   "price": 3200,
+   "sell": 2239,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01090402",
+   "item": "01090402",
+   "price": 24000,
+   "sell": 16799,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-010a0202",
+   "item": "010a0202",
+   "price": 3000,
+   "sell": 2099,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-010a0402",
+   "item": "010a0402",
+   "price": 24500,
+   "sell": 17149,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-010f0202",
+   "item": "010f0202",
+   "price": 5700,
+   "sell": 3989,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-010f0302",
+   "item": "010f0302",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-010f0402",
+   "item": "010f0402",
+   "price": 27000,
+   "sell": 18899,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-010f0502",
+   "item": "010f0502",
+   "price": 32000,
+   "sell": 22399,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-010f0602",
+   "item": "010f0602",
+   "price": 65000,
+   "sell": 45499,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-010f0902",
+   "item": "010f0902",
+   "price": 500000,
+   "sell": 79496,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01130002",
+   "item": "01130002",
+   "price": 180,
+   "sell": 125,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01130202",
+   "item": "01130202",
+   "price": 5400,
+   "sell": 3779,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01130402",
+   "item": "01130402",
+   "price": 25500,
+   "sell": 17849,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01140002",
+   "item": "01140002",
+   "price": 180,
+   "sell": 125,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01140202",
+   "item": "01140202",
+   "price": 3800,
+   "sell": 2659,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01140402",
+   "item": "01140402",
+   "price": 24500,
+   "sell": 17149,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01150602",
+   "item": "01150602",
+   "price": 8800,
+   "sell": 6159,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01150702",
+   "item": "01150702",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01150802",
+   "item": "01150802",
+   "price": 500000,
+   "sell": 79496,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01170202",
+   "item": "01170202",
+   "price": 2800,
+   "sell": 1959,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01190202",
+   "item": "01190202",
+   "price": 3000,
+   "sell": 2099,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01190402",
+   "item": "01190402",
+   "price": 25500,
+   "sell": 17849,
+   "source": "item00ValueData.ynr category 1 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01010403",
+   "item": "01010403",
+   "price": 500000,
+   "sell": 79496,
+   "source": "item00ValueData.ynr category 1 variant 3 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01060003",
+   "item": "01060003",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr category 1 variant 3 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01060203",
+   "item": "01060203",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr category 1 variant 3 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01070003",
+   "item": "01070003",
+   "price": 500000,
+   "sell": 79496,
+   "source": "item00ValueData.ynr category 1 variant 3 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01080303",
+   "item": "01080303",
+   "price": 15000,
+   "sell": 10499,
+   "source": "item00ValueData.ynr category 1 variant 3 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01090003",
+   "item": "01090003",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr category 1 variant 3 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01090203",
+   "item": "01090203",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr category 1 variant 3 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01100103",
+   "item": "01100103",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr category 1 variant 3 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01130003",
+   "item": "01130003",
+   "price": 50000,
+   "sell": 34999,
+   "source": "item00ValueData.ynr category 1 variant 3 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01140003",
+   "item": "01140003",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr category 1 variant 3 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01190c03",
+   "item": "01190c03",
+   "price": 20000,
+   "sell": 13999,
+   "source": "item00ValueData.ynr category 1 variant 3 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-01190d03",
+   "item": "01190d03",
+   "price": 20000,
+   "sell": 13999,
+   "source": "item00ValueData.ynr category 1 variant 3 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010000",
+   "item": "02010000",
+   "price": 300,
+   "sell": 209,
+   "source": "item00ValueData.ynr category 2 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010100",
+   "item": "02010100",
+   "price": 2500,
+   "sell": 1749,
+   "source": "item00ValueData.ynr category 2 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010200",
+   "item": "02010200",
+   "price": 5500,
+   "sell": 3849,
+   "source": "item00ValueData.ynr category 2 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010300",
+   "item": "02010300",
+   "price": 18000,
+   "sell": 12599,
+   "source": "item00ValueData.ynr category 2 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010400",
+   "item": "02010400",
+   "price": 38000,
+   "sell": 26599,
+   "source": "item00ValueData.ynr category 2 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010500",
+   "item": "02010500",
+   "price": 45000,
+   "sell": 31499,
+   "source": "item00ValueData.ynr category 2 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010600",
+   "item": "02010600",
+   "price": 80000,
+   "sell": 55999,
+   "source": "item00ValueData.ynr category 2 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010700",
+   "item": "02010700",
+   "price": 38000,
+   "sell": 26599,
+   "source": "item00ValueData.ynr category 2 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010800",
+   "item": "02010800",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 2 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010900",
+   "item": "02010900",
+   "price": 900000,
+   "sell": 200503,
+   "source": "item00ValueData.ynr category 2 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010a00",
+   "item": "02010a00",
+   "price": 300,
+   "sell": 209,
+   "source": "item00ValueData.ynr category 2 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010b00",
+   "item": "02010b00",
+   "price": 2500,
+   "sell": 1749,
+   "source": "item00ValueData.ynr category 2 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010c00",
+   "item": "02010c00",
+   "price": 5000,
+   "sell": 3499,
+   "source": "item00ValueData.ynr category 2 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010d00",
+   "item": "02010d00",
+   "price": 19000,
+   "sell": 13299,
+   "source": "item00ValueData.ynr category 2 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010e00",
+   "item": "02010e00",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 2 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010001",
+   "item": "02010001",
+   "price": 300,
+   "sell": 209,
+   "source": "item00ValueData.ynr category 2 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010101",
+   "item": "02010101",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 2 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010201",
+   "item": "02010201",
+   "price": 5000,
+   "sell": 3499,
+   "source": "item00ValueData.ynr category 2 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010301",
+   "item": "02010301",
+   "price": 18000,
+   "sell": 12599,
+   "source": "item00ValueData.ynr category 2 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010401",
+   "item": "02010401",
+   "price": 38000,
+   "sell": 26599,
+   "source": "item00ValueData.ynr category 2 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010501",
+   "item": "02010501",
+   "price": 45000,
+   "sell": 31499,
+   "source": "item00ValueData.ynr category 2 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010601",
+   "item": "02010601",
+   "price": 80000,
+   "sell": 55999,
+   "source": "item00ValueData.ynr category 2 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010701",
+   "item": "02010701",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 2 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010801",
+   "item": "02010801",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 2 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010901",
+   "item": "02010901",
+   "price": 900000,
+   "sell": 200503,
+   "source": "item00ValueData.ynr category 2 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010a01",
+   "item": "02010a01",
+   "price": 5500,
+   "sell": 3849,
+   "source": "item00ValueData.ynr category 2 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010b01",
+   "item": "02010b01",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 2 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010c01",
+   "item": "02010c01",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 2 variant 1 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010002",
+   "item": "02010002",
+   "price": 300,
+   "sell": 209,
+   "source": "item00ValueData.ynr category 2 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010102",
+   "item": "02010102",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 2 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010202",
+   "item": "02010202",
+   "price": 5000,
+   "sell": 3499,
+   "source": "item00ValueData.ynr category 2 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010302",
+   "item": "02010302",
+   "price": 18000,
+   "sell": 12599,
+   "source": "item00ValueData.ynr category 2 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010402",
+   "item": "02010402",
+   "price": 38000,
+   "sell": 26599,
+   "source": "item00ValueData.ynr category 2 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010502",
+   "item": "02010502",
+   "price": 45000,
+   "sell": 31499,
+   "source": "item00ValueData.ynr category 2 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010602",
+   "item": "02010602",
+   "price": 80000,
+   "sell": 55999,
+   "source": "item00ValueData.ynr category 2 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010702",
+   "item": "02010702",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 2 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010802",
+   "item": "02010802",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 2 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010902",
+   "item": "02010902",
+   "price": 900000,
+   "sell": 200503,
+   "source": "item00ValueData.ynr category 2 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010a02",
+   "item": "02010a02",
+   "price": 5500,
+   "sell": 3849,
+   "source": "item00ValueData.ynr category 2 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010b02",
+   "item": "02010b02",
+   "price": 38000,
+   "sell": 26599,
+   "source": "item00ValueData.ynr category 2 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-02010c02",
+   "item": "02010c02",
+   "price": 45000,
+   "sell": 31499,
+   "source": "item00ValueData.ynr category 2 variant 2 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-03010000",
+   "item": "03010000",
+   "price": 30,
+   "sell": 14,
+   "source": "item00ValueData.ynr category 3 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-03010100",
+   "item": "03010100",
+   "price": 150,
+   "sell": 74,
+   "source": "item00ValueData.ynr category 3 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-03010200",
+   "item": "03010200",
+   "price": 1000,
+   "sell": 499,
+   "source": "item00ValueData.ynr category 3 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-03010300",
+   "item": "03010300",
+   "price": 1500,
+   "sell": 749,
+   "source": "item00ValueData.ynr category 3 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-03010600",
+   "item": "03010600",
+   "price": 100,
+   "sell": 49,
+   "source": "item00ValueData.ynr category 3 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-03010700",
+   "item": "03010700",
+   "price": 500,
+   "sell": 249,
+   "source": "item00ValueData.ynr category 3 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-03010800",
+   "item": "03010800",
+   "price": 5000,
+   "sell": 2499,
+   "source": "item00ValueData.ynr category 3 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-03010900",
+   "item": "03010900",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr category 3 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-03010a00",
+   "item": "03010a00",
+   "price": 2000,
+   "sell": 999,
+   "source": "item00ValueData.ynr category 3 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-03010b00",
+   "item": "03010b00",
+   "price": 2000,
+   "sell": 999,
+   "source": "item00ValueData.ynr category 3 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-03010c00",
+   "item": "03010c00",
+   "price": 2000,
+   "sell": 999,
+   "source": "item00ValueData.ynr category 3 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-03010d00",
+   "item": "03010d00",
+   "price": 2000,
+   "sell": 999,
+   "source": "item00ValueData.ynr category 3 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-03010e00",
+   "item": "03010e00",
+   "price": 3000,
+   "sell": 1499,
+   "source": "item00ValueData.ynr category 3 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-03020000",
+   "item": "03020000",
+   "price": 1500,
+   "sell": 749,
+   "source": "item00ValueData.ynr category 3 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-03030000",
+   "item": "03030000",
+   "price": 200,
+   "sell": 99,
+   "source": "item00ValueData.ynr category 3 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-03030200",
+   "item": "03030200",
+   "price": 200,
+   "sell": 99,
+   "source": "item00ValueData.ynr category 3 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-03030b00",
+   "item": "03030b00",
+   "price": 200,
+   "sell": 99,
+   "source": "item00ValueData.ynr category 3 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-03030c00",
+   "item": "03030c00",
+   "price": 200,
+   "sell": 99,
+   "source": "item00ValueData.ynr category 3 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-03030d00",
+   "item": "03030d00",
+   "price": 200,
+   "sell": 99,
+   "source": "item00ValueData.ynr category 3 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-03030f00",
+   "item": "03030f00",
+   "price": 200,
+   "sell": 99,
+   "source": "item00ValueData.ynr category 3 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-03031000",
+   "item": "03031000",
+   "price": 200,
+   "sell": 99,
+   "source": "item00ValueData.ynr category 3 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-03031600",
+   "item": "03031600",
+   "price": 200,
+   "sell": 99,
+   "source": "item00ValueData.ynr category 3 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-03031700",
+   "item": "03031700",
+   "price": 200,
+   "sell": 99,
+   "source": "item00ValueData.ynr category 3 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-03031900",
+   "item": "03031900",
+   "price": 3000,
+   "sell": 1499,
+   "source": "item00ValueData.ynr category 3 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-03031a00",
+   "item": "03031a00",
+   "price": 1500,
+   "sell": 749,
+   "source": "item00ValueData.ynr category 3 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-03031b00",
+   "item": "03031b00",
+   "price": 1500,
+   "sell": 749,
+   "source": "item00ValueData.ynr category 3 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-03031c00",
+   "item": "03031c00",
+   "price": 1500,
+   "sell": 749,
+   "source": "item00ValueData.ynr category 3 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-04010100",
+   "item": "04010100",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 4 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-04010200",
+   "item": "04010200",
+   "price": 800,
+   "sell": 79,
+   "source": "item00ValueData.ynr category 4 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-04010400",
+   "item": "04010400",
+   "price": 500,
+   "sell": 49,
+   "source": "item00ValueData.ynr category 4 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-04020000",
+   "item": "04020000",
+   "price": 500,
+   "sell": 49,
+   "source": "item00ValueData.ynr category 4 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-04020200",
+   "item": "04020200",
+   "price": 6000,
+   "sell": 599,
+   "source": "item00ValueData.ynr category 4 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-04020400",
+   "item": "04020400",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 4 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-04030000",
+   "item": "04030000",
+   "price": 2500,
+   "sell": 249,
+   "source": "item00ValueData.ynr category 4 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-04030200",
+   "item": "04030200",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 4 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-04030400",
+   "item": "04030400",
+   "price": 2500,
+   "sell": 249,
+   "source": "item00ValueData.ynr category 4 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-04040000",
+   "item": "04040000",
+   "price": 10000,
+   "sell": 999,
+   "source": "item00ValueData.ynr category 4 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-04040200",
+   "item": "04040200",
+   "price": 15000,
+   "sell": 1499,
+   "source": "item00ValueData.ynr category 4 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-04040400",
+   "item": "04040400",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 4 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-04060000",
+   "item": "04060000",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 4 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-04060100",
+   "item": "04060100",
+   "price": 500,
+   "sell": 49,
+   "source": "item00ValueData.ynr category 4 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-04060600",
+   "item": "04060600",
+   "price": 500,
+   "sell": 49,
+   "source": "item00ValueData.ynr category 4 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-04070000",
+   "item": "04070000",
+   "price": 500,
+   "sell": 49,
+   "source": "item00ValueData.ynr category 4 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-04070400",
+   "item": "04070400",
+   "price": 480,
+   "sell": 47,
+   "source": "item00ValueData.ynr category 4 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-04070600",
+   "item": "04070600",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 4 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-04080000",
+   "item": "04080000",
+   "price": 14000,
+   "sell": 1399,
+   "source": "item00ValueData.ynr category 4 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-04080100",
+   "item": "04080100",
+   "price": 14000,
+   "sell": 1399,
+   "source": "item00ValueData.ynr category 4 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-04080600",
+   "item": "04080600",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 4 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-04090000",
+   "item": "04090000",
+   "price": 800,
+   "sell": 79,
+   "source": "item00ValueData.ynr category 4 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-04090100",
+   "item": "04090100",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 4 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-04090600",
+   "item": "04090600",
+   "price": 350,
+   "sell": 34,
+   "source": "item00ValueData.ynr category 4 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-040a0000",
+   "item": "040a0000",
+   "price": 800,
+   "sell": 79,
+   "source": "item00ValueData.ynr category 4 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-040a0100",
+   "item": "040a0100",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 4 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-040a0600",
+   "item": "040a0600",
+   "price": 450,
+   "sell": 44,
+   "source": "item00ValueData.ynr category 4 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-040b0100",
+   "item": "040b0100",
+   "price": 14000,
+   "sell": 1399,
+   "source": "item00ValueData.ynr category 4 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-040b0200",
+   "item": "040b0200",
+   "price": 1000,
+   "sell": 99,
+   "source": "item00ValueData.ynr category 4 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05010000",
+   "item": "05010000",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05010100",
+   "item": "05010100",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05010200",
+   "item": "05010200",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05010300",
+   "item": "05010300",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05010400",
+   "item": "05010400",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05010500",
+   "item": "05010500",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05020000",
+   "item": "05020000",
+   "price": 4000,
+   "sell": 399,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05020100",
+   "item": "05020100",
+   "price": 4000,
+   "sell": 399,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05020200",
+   "item": "05020200",
+   "price": 4000,
+   "sell": 399,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05020300",
+   "item": "05020300",
+   "price": 4000,
+   "sell": 399,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05020400",
+   "item": "05020400",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05020500",
+   "item": "05020500",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05030000",
+   "item": "05030000",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05030100",
+   "item": "05030100",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05030200",
+   "item": "05030200",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05030300",
+   "item": "05030300",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05030400",
+   "item": "05030400",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05030500",
+   "item": "05030500",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05050000",
+   "item": "05050000",
+   "price": 10000,
+   "sell": 999,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05050100",
+   "item": "05050100",
+   "price": 10000,
+   "sell": 999,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05050200",
+   "item": "05050200",
+   "price": 10000,
+   "sell": 999,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05050300",
+   "item": "05050300",
+   "price": 10000,
+   "sell": 999,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05050400",
+   "item": "05050400",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05050500",
+   "item": "05050500",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05060000",
+   "item": "05060000",
+   "price": 400,
+   "sell": 39,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05060100",
+   "item": "05060100",
+   "price": 400,
+   "sell": 39,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05060200",
+   "item": "05060200",
+   "price": 400,
+   "sell": 39,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05060300",
+   "item": "05060300",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05060400",
+   "item": "05060400",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05060500",
+   "item": "05060500",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05070000",
+   "item": "05070000",
+   "price": 400,
+   "sell": 39,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05070100",
+   "item": "05070100",
+   "price": 400,
+   "sell": 39,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05070200",
+   "item": "05070200",
+   "price": 400,
+   "sell": 39,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05070300",
+   "item": "05070300",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05070400",
+   "item": "05070400",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05070500",
+   "item": "05070500",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05080000",
+   "item": "05080000",
+   "price": 7000,
+   "sell": 699,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05080100",
+   "item": "05080100",
+   "price": 7000,
+   "sell": 699,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05080200",
+   "item": "05080200",
+   "price": 7000,
+   "sell": 699,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05080300",
+   "item": "05080300",
+   "price": 7000,
+   "sell": 699,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05080400",
+   "item": "05080400",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-05080500",
+   "item": "05080500",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-050a0000",
+   "item": "050a0000",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-050a0100",
+   "item": "050a0100",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-050a0200",
+   "item": "050a0200",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-050a0300",
+   "item": "050a0300",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-050a0400",
+   "item": "050a0400",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-050a0500",
+   "item": "050a0500",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr category 5 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06010000",
+   "item": "06010000",
+   "price": 1000,
+   "sell": 99,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06010100",
+   "item": "06010100",
+   "price": 3500,
+   "sell": 349,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06010200",
+   "item": "06010200",
+   "price": 4500,
+   "sell": 449,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06010300",
+   "item": "06010300",
+   "price": 8000,
+   "sell": 799,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06010500",
+   "item": "06010500",
+   "price": 2500,
+   "sell": 249,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06010600",
+   "item": "06010600",
+   "price": 1500,
+   "sell": 149,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06020000",
+   "item": "06020000",
+   "price": 1000,
+   "sell": 99,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06020100",
+   "item": "06020100",
+   "price": 3500,
+   "sell": 349,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06020200",
+   "item": "06020200",
+   "price": 4500,
+   "sell": 449,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06020300",
+   "item": "06020300",
+   "price": 8000,
+   "sell": 799,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06020500",
+   "item": "06020500",
+   "price": 2500,
+   "sell": 249,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06020600",
+   "item": "06020600",
+   "price": 1500,
+   "sell": 149,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06030000",
+   "item": "06030000",
+   "price": 1000,
+   "sell": 99,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06030100",
+   "item": "06030100",
+   "price": 3500,
+   "sell": 349,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06030200",
+   "item": "06030200",
+   "price": 8000,
+   "sell": 799,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06030300",
+   "item": "06030300",
+   "price": 4500,
+   "sell": 449,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06030500",
+   "item": "06030500",
+   "price": 4000,
+   "sell": 399,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06030600",
+   "item": "06030600",
+   "price": 1500,
+   "sell": 149,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06040000",
+   "item": "06040000",
+   "price": 450,
+   "sell": 44,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06040100",
+   "item": "06040100",
+   "price": 3500,
+   "sell": 349,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06040200",
+   "item": "06040200",
+   "price": 4500,
+   "sell": 449,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06040300",
+   "item": "06040300",
+   "price": 8000,
+   "sell": 799,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06040400",
+   "item": "06040400",
+   "price": 4500,
+   "sell": 449,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06040500",
+   "item": "06040500",
+   "price": 35000,
+   "sell": 3499,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06050000",
+   "item": "06050000",
+   "price": 1200,
+   "sell": 119,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06050100",
+   "item": "06050100",
+   "price": 9800,
+   "sell": 979,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06050200",
+   "item": "06050200",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06050400",
+   "item": "06050400",
+   "price": 14000,
+   "sell": 1399,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06050500",
+   "item": "06050500",
+   "price": 35000,
+   "sell": 3499,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06050600",
+   "item": "06050600",
+   "price": 4000,
+   "sell": 399,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06060000",
+   "item": "06060000",
+   "price": 450,
+   "sell": 44,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06060100",
+   "item": "06060100",
+   "price": 3500,
+   "sell": 349,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06060200",
+   "item": "06060200",
+   "price": 4500,
+   "sell": 449,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06060300",
+   "item": "06060300",
+   "price": 8000,
+   "sell": 799,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06060400",
+   "item": "06060400",
+   "price": 35000,
+   "sell": 3499,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-06060500",
+   "item": "06060500",
+   "price": 35000,
+   "sell": 3499,
+   "source": "item00ValueData.ynr category 6 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07010000",
+   "item": "07010000",
+   "price": 300,
+   "sell": 14,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07010100",
+   "item": "07010100",
+   "price": 800,
+   "sell": 39,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07010200",
+   "item": "07010200",
+   "price": 800,
+   "sell": 39,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07010300",
+   "item": "07010300",
+   "price": 500,
+   "sell": 24,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07010400",
+   "item": "07010400",
+   "price": 500,
+   "sell": 24,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07010500",
+   "item": "07010500",
+   "price": 500,
+   "sell": 24,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07010600",
+   "item": "07010600",
+   "price": 500,
+   "sell": 24,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07010700",
+   "item": "07010700",
+   "price": 800,
+   "sell": 39,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07010800",
+   "item": "07010800",
+   "price": 800,
+   "sell": 39,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07020000",
+   "item": "07020000",
+   "price": 200,
+   "sell": 9,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07020100",
+   "item": "07020100",
+   "price": 1000,
+   "sell": 49,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07020200",
+   "item": "07020200",
+   "price": 4500,
+   "sell": 224,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07020300",
+   "item": "07020300",
+   "price": 16000,
+   "sell": 799,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07030000",
+   "item": "07030000",
+   "price": 200,
+   "sell": 9,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07030100",
+   "item": "07030100",
+   "price": 1000,
+   "sell": 49,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07030200",
+   "item": "07030200",
+   "price": 4500,
+   "sell": 224,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07030300",
+   "item": "07030300",
+   "price": 16000,
+   "sell": 799,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07040000",
+   "item": "07040000",
+   "price": 200,
+   "sell": 9,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07040100",
+   "item": "07040100",
+   "price": 1000,
+   "sell": 49,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07040200",
+   "item": "07040200",
+   "price": 4500,
+   "sell": 224,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07040300",
+   "item": "07040300",
+   "price": 16000,
+   "sell": 799,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07050000",
+   "item": "07050000",
+   "price": 200,
+   "sell": 9,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07050100",
+   "item": "07050100",
+   "price": 1000,
+   "sell": 49,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07050200",
+   "item": "07050200",
+   "price": 4500,
+   "sell": 224,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07050300",
+   "item": "07050300",
+   "price": 16000,
+   "sell": 799,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07060000",
+   "item": "07060000",
+   "price": 200,
+   "sell": 9,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07060100",
+   "item": "07060100",
+   "price": 1000,
+   "sell": 49,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07060200",
+   "item": "07060200",
+   "price": 4500,
+   "sell": 224,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07060300",
+   "item": "07060300",
+   "price": 16000,
+   "sell": 799,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07070000",
+   "item": "07070000",
+   "price": 5000,
+   "sell": 249,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07070100",
+   "item": "07070100",
+   "price": 5000,
+   "sell": 249,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07070200",
+   "item": "07070200",
+   "price": 4000,
+   "sell": 199,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07070300",
+   "item": "07070300",
+   "price": 5000,
+   "sell": 249,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07070400",
+   "item": "07070400",
+   "price": 1500,
+   "sell": 74,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07070500",
+   "item": "07070500",
+   "price": 150000,
+   "sell": 7499,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07070600",
+   "item": "07070600",
+   "price": 500,
+   "sell": 24,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07070700",
+   "item": "07070700",
+   "price": 20000,
+   "sell": 999,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07070800",
+   "item": "07070800",
+   "price": 200,
+   "sell": 9,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07080000",
+   "item": "07080000",
+   "price": 100,
+   "sell": 4,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07080100",
+   "item": "07080100",
+   "price": 300,
+   "sell": 14,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07080200",
+   "item": "07080200",
+   "price": 900,
+   "sell": 44,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07080300",
+   "item": "07080300",
+   "price": 2500,
+   "sell": 124,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07080400",
+   "item": "07080400",
+   "price": 6000,
+   "sell": 299,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07080500",
+   "item": "07080500",
+   "price": 12000,
+   "sell": 599,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07080600",
+   "item": "07080600",
+   "price": 32000,
+   "sell": 1599,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07080700",
+   "item": "07080700",
+   "price": 64000,
+   "sell": 3199,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07090000",
+   "item": "07090000",
+   "price": 200,
+   "sell": 9,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07090100",
+   "item": "07090100",
+   "price": 1000,
+   "sell": 49,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07090200",
+   "item": "07090200",
+   "price": 200,
+   "sell": 9,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07090300",
+   "item": "07090300",
+   "price": 1000,
+   "sell": 49,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07090400",
+   "item": "07090400",
+   "price": 200,
+   "sell": 9,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07090500",
+   "item": "07090500",
+   "price": 1000,
+   "sell": 49,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07090600",
+   "item": "07090600",
+   "price": 4500,
+   "sell": 224,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07090700",
+   "item": "07090700",
+   "price": 4500,
+   "sell": 224,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07090800",
+   "item": "07090800",
+   "price": 4500,
+   "sell": 224,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-070a0000",
+   "item": "070a0000",
+   "price": 50,
+   "sell": 2,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-070a0100",
+   "item": "070a0100",
+   "price": 50,
+   "sell": 2,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-070a0200",
+   "item": "070a0200",
+   "price": 50,
+   "sell": 2,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-070a0300",
+   "item": "070a0300",
+   "price": 50,
+   "sell": 2,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-070a0400",
+   "item": "070a0400",
+   "price": 50,
+   "sell": 2,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-070b0000",
+   "item": "070b0000",
+   "price": 100,
+   "sell": 4,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-070b0100",
+   "item": "070b0100",
+   "price": 400,
+   "sell": 19,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-070b0200",
+   "item": "070b0200",
+   "price": 800,
+   "sell": 39,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-070b0300",
+   "item": "070b0300",
+   "price": 1000,
+   "sell": 49,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-070b0400",
+   "item": "070b0400",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-070c0000",
+   "item": "070c0000",
+   "price": 100,
+   "sell": 4,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-070c0100",
+   "item": "070c0100",
+   "price": 1000,
+   "sell": 49,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-070c0200",
+   "item": "070c0200",
+   "price": 2500,
+   "sell": 124,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-070c0300",
+   "item": "070c0300",
+   "price": 5000,
+   "sell": 249,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07100000",
+   "item": "07100000",
+   "price": 200,
+   "sell": 9,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07100100",
+   "item": "07100100",
+   "price": 750,
+   "sell": 37,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07100200",
+   "item": "07100200",
+   "price": 3000,
+   "sell": 149,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07100300",
+   "item": "07100300",
+   "price": 200,
+   "sell": 9,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07100400",
+   "item": "07100400",
+   "price": 750,
+   "sell": 37,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07100500",
+   "item": "07100500",
+   "price": 3000,
+   "sell": 149,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07100600",
+   "item": "07100600",
+   "price": 200,
+   "sell": 9,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07100700",
+   "item": "07100700",
+   "price": 750,
+   "sell": 37,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07100800",
+   "item": "07100800",
+   "price": 3000,
+   "sell": 149,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-07100900",
+   "item": "07100900",
+   "price": 10000,
+   "sell": 499,
+   "source": "item00ValueData.ynr category 7 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08010000",
+   "item": "08010000",
+   "price": 1500,
+   "sell": 1049,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08010100",
+   "item": "08010100",
+   "price": 1500,
+   "sell": 1049,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08010200",
+   "item": "08010200",
+   "price": 2000,
+   "sell": 1399,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08010300",
+   "item": "08010300",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08010400",
+   "item": "08010400",
+   "price": 3200,
+   "sell": 2239,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08010500",
+   "item": "08010500",
+   "price": 2800,
+   "sell": 1959,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08010600",
+   "item": "08010600",
+   "price": 8000,
+   "sell": 5599,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08010700",
+   "item": "08010700",
+   "price": 8000,
+   "sell": 5599,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08010800",
+   "item": "08010800",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08010900",
+   "item": "08010900",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08010a00",
+   "item": "08010a00",
+   "price": 35000,
+   "sell": 24499,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08010b00",
+   "item": "08010b00",
+   "price": 35000,
+   "sell": 24499,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08010c00",
+   "item": "08010c00",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08010d00",
+   "item": "08010d00",
+   "price": 650000,
+   "sell": 25503,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08020000",
+   "item": "08020000",
+   "price": 200,
+   "sell": 139,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08020100",
+   "item": "08020100",
+   "price": 200,
+   "sell": 139,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08020200",
+   "item": "08020200",
+   "price": 2500,
+   "sell": 1749,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08020300",
+   "item": "08020300",
+   "price": 2000,
+   "sell": 1399,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08020400",
+   "item": "08020400",
+   "price": 2800,
+   "sell": 1959,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08020500",
+   "item": "08020500",
+   "price": 2800,
+   "sell": 1959,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08020600",
+   "item": "08020600",
+   "price": 13000,
+   "sell": 9099,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08020700",
+   "item": "08020700",
+   "price": 13000,
+   "sell": 9099,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08020800",
+   "item": "08020800",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08020900",
+   "item": "08020900",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08020a00",
+   "item": "08020a00",
+   "price": 35000,
+   "sell": 24499,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08020b00",
+   "item": "08020b00",
+   "price": 35000,
+   "sell": 24499,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08020c00",
+   "item": "08020c00",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08020d00",
+   "item": "08020d00",
+   "price": 650000,
+   "sell": 25503,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08030000",
+   "item": "08030000",
+   "price": 100,
+   "sell": 69,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08030100",
+   "item": "08030100",
+   "price": 100,
+   "sell": 69,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08030200",
+   "item": "08030200",
+   "price": 600,
+   "sell": 419,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08030300",
+   "item": "08030300",
+   "price": 600,
+   "sell": 419,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08030400",
+   "item": "08030400",
+   "price": 2800,
+   "sell": 1959,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08030500",
+   "item": "08030500",
+   "price": 2800,
+   "sell": 1959,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08030600",
+   "item": "08030600",
+   "price": 17000,
+   "sell": 11899,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08030700",
+   "item": "08030700",
+   "price": 17000,
+   "sell": 11899,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08030800",
+   "item": "08030800",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08030900",
+   "item": "08030900",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08030a00",
+   "item": "08030a00",
+   "price": 35000,
+   "sell": 24499,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08030b00",
+   "item": "08030b00",
+   "price": 35000,
+   "sell": 24499,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08030c00",
+   "item": "08030c00",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08030d00",
+   "item": "08030d00",
+   "price": 650000,
+   "sell": 25503,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08040000",
+   "item": "08040000",
+   "price": 15000,
+   "sell": 10499,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08040100",
+   "item": "08040100",
+   "price": 38000,
+   "sell": 26599,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08040200",
+   "item": "08040200",
+   "price": 60000,
+   "sell": 41999,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08040300",
+   "item": "08040300",
+   "price": 23000,
+   "sell": 16099,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08040400",
+   "item": "08040400",
+   "price": 60000,
+   "sell": 41999,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08040500",
+   "item": "08040500",
+   "price": 150000,
+   "sell": 104999,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08040600",
+   "item": "08040600",
+   "price": 23000,
+   "sell": 16099,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08040700",
+   "item": "08040700",
+   "price": 45000,
+   "sell": 31499,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08040800",
+   "item": "08040800",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08040900",
+   "item": "08040900",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08040a00",
+   "item": "08040a00",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08040b00",
+   "item": "08040b00",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08040c00",
+   "item": "08040c00",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-08040d00",
+   "item": "08040d00",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr category 8 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-09010100",
+   "item": "09010100",
+   "price": 14000,
+   "sell": 9799,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-09010200",
+   "item": "09010200",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-09010300",
+   "item": "09010300",
+   "price": 85000,
+   "sell": 59499,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-09010500",
+   "item": "09010500",
+   "price": 15000,
+   "sell": 10499,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-09010a00",
+   "item": "09010a00",
+   "price": 14000,
+   "sell": 9799,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-09011000",
+   "item": "09011000",
+   "price": 16000,
+   "sell": 11199,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-09011100",
+   "item": "09011100",
+   "price": 15000,
+   "sell": 10499,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-09011200",
+   "item": "09011200",
+   "price": 11000,
+   "sell": 7699,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-09011600",
+   "item": "09011600",
+   "price": 18000,
+   "sell": 12599,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-09011800",
+   "item": "09011800",
+   "price": 78000,
+   "sell": 54599,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-09020100",
+   "item": "09020100",
+   "price": 8000,
+   "sell": 5599,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-09020200",
+   "item": "09020200",
+   "price": 6500,
+   "sell": 4549,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-09020300",
+   "item": "09020300",
+   "price": 58000,
+   "sell": 40599,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-09020500",
+   "item": "09020500",
+   "price": 9500,
+   "sell": 6649,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-09020800",
+   "item": "09020800",
+   "price": 8500,
+   "sell": 5949,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-09020c00",
+   "item": "09020c00",
+   "price": 12000,
+   "sell": 8399,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-09020d00",
+   "item": "09020d00",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-09020e00",
+   "item": "09020e00",
+   "price": 5000,
+   "sell": 3499,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-09021200",
+   "item": "09021200",
+   "price": 15000,
+   "sell": 10499,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-09021300",
+   "item": "09021300",
+   "price": 75000,
+   "sell": 52499,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-09030100",
+   "item": "09030100",
+   "price": 7500,
+   "sell": 5249,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-09030200",
+   "item": "09030200",
+   "price": 5000,
+   "sell": 3499,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-09030300",
+   "item": "09030300",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-09030500",
+   "item": "09030500",
+   "price": 7000,
+   "sell": 4899,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-09030800",
+   "item": "09030800",
+   "price": 7000,
+   "sell": 4899,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-09030c00",
+   "item": "09030c00",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-09030d00",
+   "item": "09030d00",
+   "price": 7000,
+   "sell": 4899,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-09030e00",
+   "item": "09030e00",
+   "price": 5000,
+   "sell": 3499,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-09031200",
+   "item": "09031200",
+   "price": 8500,
+   "sell": 5949,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-09031300",
+   "item": "09031300",
+   "price": 65000,
+   "sell": 45499,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-09060900",
+   "item": "09060900",
+   "price": 100,
+   "sell": 69,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0a010200",
+   "item": "0a010200",
+   "price": 95000,
+   "sell": 66499,
+   "source": "item00ValueData.ynr category 10 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0a010300",
+   "item": "0a010300",
+   "price": 80000,
+   "sell": 55999,
+   "source": "item00ValueData.ynr category 10 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0a010400",
+   "item": "0a010400",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr category 10 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0a010700",
+   "item": "0a010700",
+   "price": 13500,
+   "sell": 9449,
+   "source": "item00ValueData.ynr category 10 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0a010800",
+   "item": "0a010800",
+   "price": 12000,
+   "sell": 8399,
+   "source": "item00ValueData.ynr category 10 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0a010900",
+   "item": "0a010900",
+   "price": 24000,
+   "sell": 16799,
+   "source": "item00ValueData.ynr category 10 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0a010c00",
+   "item": "0a010c00",
+   "price": 24000,
+   "sell": 16799,
+   "source": "item00ValueData.ynr category 10 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0a010d00",
+   "item": "0a010d00",
+   "price": 23000,
+   "sell": 16099,
+   "source": "item00ValueData.ynr category 10 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0a020200",
+   "item": "0a020200",
+   "price": 45000,
+   "sell": 31499,
+   "source": "item00ValueData.ynr category 10 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0a020300",
+   "item": "0a020300",
+   "price": 38000,
+   "sell": 26599,
+   "source": "item00ValueData.ynr category 10 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0a020400",
+   "item": "0a020400",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr category 10 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0a020700",
+   "item": "0a020700",
+   "price": 15000,
+   "sell": 10499,
+   "source": "item00ValueData.ynr category 10 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0a020800",
+   "item": "0a020800",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr category 10 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0a020900",
+   "item": "0a020900",
+   "price": 50000,
+   "sell": 34999,
+   "source": "item00ValueData.ynr category 10 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0a020c00",
+   "item": "0a020c00",
+   "price": 12000,
+   "sell": 8399,
+   "source": "item00ValueData.ynr category 10 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0a020d00",
+   "item": "0a020d00",
+   "price": 9000,
+   "sell": 6299,
+   "source": "item00ValueData.ynr category 10 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0a030200",
+   "item": "0a030200",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr category 10 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0a030300",
+   "item": "0a030300",
+   "price": 30000,
+   "sell": 20999,
+   "source": "item00ValueData.ynr category 10 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0a030400",
+   "item": "0a030400",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr category 10 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0a030700",
+   "item": "0a030700",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr category 10 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0a030800",
+   "item": "0a030800",
+   "price": 15000,
+   "sell": 10499,
+   "source": "item00ValueData.ynr category 10 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0a030900",
+   "item": "0a030900",
+   "price": 35000,
+   "sell": 24499,
+   "source": "item00ValueData.ynr category 10 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0a030c00",
+   "item": "0a030c00",
+   "price": 16000,
+   "sell": 11199,
+   "source": "item00ValueData.ynr category 10 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0a030d00",
+   "item": "0a030d00",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr category 10 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b010700",
+   "item": "0b010700",
+   "price": 1000,
+   "sell": 499,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b010d00",
+   "item": "0b010d00",
+   "price": 1000,
+   "sell": 499,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b010e00",
+   "item": "0b010e00",
+   "price": 1000,
+   "sell": 499,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b010f00",
+   "item": "0b010f00",
+   "price": 1000,
+   "sell": 499,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b011000",
+   "item": "0b011000",
+   "price": 5000,
+   "sell": 2499,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b011100",
+   "item": "0b011100",
+   "price": 3000,
+   "sell": 1499,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b011200",
+   "item": "0b011200",
+   "price": 3000,
+   "sell": 1499,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b011300",
+   "item": "0b011300",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b011400",
+   "item": "0b011400",
+   "price": 5000,
+   "sell": 2499,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b011500",
+   "item": "0b011500",
+   "price": 5000,
+   "sell": 2499,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b011600",
+   "item": "0b011600",
+   "price": 5000,
+   "sell": 2499,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b011700",
+   "item": "0b011700",
+   "price": 8000,
+   "sell": 3999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b011800",
+   "item": "0b011800",
+   "price": 8000,
+   "sell": 3999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b011900",
+   "item": "0b011900",
+   "price": 12000,
+   "sell": 5999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b011a00",
+   "item": "0b011a00",
+   "price": 12000,
+   "sell": 5999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b011b00",
+   "item": "0b011b00",
+   "price": 25000,
+   "sell": 12499,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b011c00",
+   "item": "0b011c00",
+   "price": 25000,
+   "sell": 12499,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b011d00",
+   "item": "0b011d00",
+   "price": 25000,
+   "sell": 12499,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b011e00",
+   "item": "0b011e00",
+   "price": 25000,
+   "sell": 12499,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b011f00",
+   "item": "0b011f00",
+   "price": 30000,
+   "sell": 14999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b012000",
+   "item": "0b012000",
+   "price": 1000,
+   "sell": 499,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b012100",
+   "item": "0b012100",
+   "price": 30000,
+   "sell": 14999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b012200",
+   "item": "0b012200",
+   "price": 1000,
+   "sell": 499,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b012300",
+   "item": "0b012300",
+   "price": 45000,
+   "sell": 22499,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b012400",
+   "item": "0b012400",
+   "price": 45000,
+   "sell": 22499,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b012500",
+   "item": "0b012500",
+   "price": 45000,
+   "sell": 22499,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b012600",
+   "item": "0b012600",
+   "price": 45000,
+   "sell": 22499,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b012700",
+   "item": "0b012700",
+   "price": 80000,
+   "sell": 39999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b012800",
+   "item": "0b012800",
+   "price": 80000,
+   "sell": 39999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b012900",
+   "item": "0b012900",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b012a00",
+   "item": "0b012a00",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b012b00",
+   "item": "0b012b00",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b012c00",
+   "item": "0b012c00",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b012d00",
+   "item": "0b012d00",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b012e00",
+   "item": "0b012e00",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b012f00",
+   "item": "0b012f00",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b013000",
+   "item": "0b013000",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b013100",
+   "item": "0b013100",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b013200",
+   "item": "0b013200",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b013300",
+   "item": "0b013300",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b013400",
+   "item": "0b013400",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b013500",
+   "item": "0b013500",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b013600",
+   "item": "0b013600",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b013700",
+   "item": "0b013700",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b013800",
+   "item": "0b013800",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b013900",
+   "item": "0b013900",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b013a00",
+   "item": "0b013a00",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b013b00",
+   "item": "0b013b00",
+   "price": 50000,
+   "sell": 24999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b013c00",
+   "item": "0b013c00",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b013d00",
+   "item": "0b013d00",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b013e00",
+   "item": "0b013e00",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b013f00",
+   "item": "0b013f00",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b014100",
+   "item": "0b014100",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b014500",
+   "item": "0b014500",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b014600",
+   "item": "0b014600",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b014700",
+   "item": "0b014700",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b014800",
+   "item": "0b014800",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b014900",
+   "item": "0b014900",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b014a00",
+   "item": "0b014a00",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b014e00",
+   "item": "0b014e00",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b014f00",
+   "item": "0b014f00",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b015000",
+   "item": "0b015000",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b015100",
+   "item": "0b015100",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b015200",
+   "item": "0b015200",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b015300",
+   "item": "0b015300",
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b015400",
+   "item": "0b015400",
+   "price": 50000,
+   "sell": 24999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0b015500",
+   "item": "0b015500",
+   "price": 50000,
+   "sell": 24999,
+   "source": "item00ValueData.ynr category 11 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0c010000",
+   "item": "0c010000",
+   "price": 50,
+   "sell": 34,
+   "source": "item00ValueData.ynr category 12 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0c010100",
+   "item": "0c010100",
+   "price": 100,
+   "sell": 69,
+   "source": "item00ValueData.ynr category 12 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0c010200",
+   "item": "0c010200",
+   "price": 120,
+   "sell": 83,
+   "source": "item00ValueData.ynr category 12 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0c020000",
+   "item": "0c020000",
+   "price": 600,
+   "sell": 419,
+   "source": "item00ValueData.ynr category 12 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0c020100",
+   "item": "0c020100",
+   "price": 750,
+   "sell": 524,
+   "source": "item00ValueData.ynr category 12 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0c020200",
+   "item": "0c020200",
+   "price": 750,
+   "sell": 524,
+   "source": "item00ValueData.ynr category 12 variant 0 (sell rate 7000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d010000",
+   "item": "0d010000",
+   "price": 500,
+   "sell": 49,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d010100",
+   "item": "0d010100",
+   "price": 500,
+   "sell": 49,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d010200",
+   "item": "0d010200",
+   "price": 10000,
+   "sell": 999,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d010300",
+   "item": "0d010300",
+   "price": 11000,
+   "sell": 1099,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d010400",
+   "item": "0d010400",
+   "price": 10000,
+   "sell": 999,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d010500",
+   "item": "0d010500",
+   "price": 1000,
+   "sell": 99,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d010600",
+   "item": "0d010600",
+   "price": 11000,
+   "sell": 1099,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d010700",
+   "item": "0d010700",
+   "price": 14000,
+   "sell": 1399,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d010800",
+   "item": "0d010800",
+   "price": 3500,
+   "sell": 349,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d010900",
+   "item": "0d010900",
+   "price": 3500,
+   "sell": 349,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d010a00",
+   "item": "0d010a00",
+   "price": 1500,
+   "sell": 149,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d010b00",
+   "item": "0d010b00",
+   "price": 8000,
+   "sell": 799,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d010c00",
+   "item": "0d010c00",
+   "price": 8000,
+   "sell": 799,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d010d00",
+   "item": "0d010d00",
+   "price": 45000,
+   "sell": 4499,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d010e00",
+   "item": "0d010e00",
+   "price": 5000,
+   "sell": 499,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d010f00",
+   "item": "0d010f00",
+   "price": 45000,
+   "sell": 4499,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d011000",
+   "item": "0d011000",
+   "price": 5000,
+   "sell": 499,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d011100",
+   "item": "0d011100",
+   "price": 45000,
+   "sell": 4499,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d011200",
+   "item": "0d011200",
+   "price": 45000,
+   "sell": 4499,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d011300",
+   "item": "0d011300",
+   "price": 11000,
+   "sell": 1099,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d011400",
+   "item": "0d011400",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d011500",
+   "item": "0d011500",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d011600",
+   "item": "0d011600",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d011700",
+   "item": "0d011700",
+   "price": 100000,
+   "sell": 9999,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d011800",
+   "item": "0d011800",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d011900",
+   "item": "0d011900",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d020000",
+   "item": "0d020000",
+   "price": 1200,
+   "sell": 119,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d020100",
+   "item": "0d020100",
+   "price": 2500,
+   "sell": 249,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d020200",
+   "item": "0d020200",
+   "price": 11000,
+   "sell": 1099,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d020300",
+   "item": "0d020300",
+   "price": 1000,
+   "sell": 99,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d020400",
+   "item": "0d020400",
+   "price": 8000,
+   "sell": 799,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d020500",
+   "item": "0d020500",
+   "price": 11000,
+   "sell": 1099,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d020600",
+   "item": "0d020600",
+   "price": 5000,
+   "sell": 499,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d020700",
+   "item": "0d020700",
+   "price": 1000,
+   "sell": 99,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d020800",
+   "item": "0d020800",
+   "price": 8000,
+   "sell": 799,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d020900",
+   "item": "0d020900",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d020a00",
+   "item": "0d020a00",
+   "price": 2500,
+   "sell": 249,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d020b00",
+   "item": "0d020b00",
+   "price": 11000,
+   "sell": 1099,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d020c00",
+   "item": "0d020c00",
+   "price": 45000,
+   "sell": 4499,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d020d00",
+   "item": "0d020d00",
+   "price": 8000,
+   "sell": 799,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d020e00",
+   "item": "0d020e00",
+   "price": 8000,
+   "sell": 799,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d020f00",
+   "item": "0d020f00",
+   "price": 5000,
+   "sell": 499,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d021000",
+   "item": "0d021000",
+   "price": 45000,
+   "sell": 4499,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d021100",
+   "item": "0d021100",
+   "price": 45000,
+   "sell": 4499,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d021200",
+   "item": "0d021200",
+   "price": 45000,
+   "sell": 4499,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d021300",
+   "item": "0d021300",
+   "price": 10000,
+   "sell": 999,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d030000",
+   "item": "0d030000",
+   "price": 1000,
+   "sell": 99,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d030100",
+   "item": "0d030100",
+   "price": 45000,
+   "sell": 4499,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d030200",
+   "item": "0d030200",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d030300",
+   "item": "0d030300",
+   "price": 45000,
+   "sell": 4499,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d040000",
+   "item": "0d040000",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d040100",
+   "item": "0d040100",
+   "price": 300,
+   "sell": 29,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d040200",
+   "item": "0d040200",
+   "price": 800,
+   "sell": 79,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d040300",
+   "item": "0d040300",
+   "price": 2500,
+   "sell": 249,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d040400",
+   "item": "0d040400",
+   "price": 8000,
+   "sell": 799,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d040500",
+   "item": "0d040500",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d040600",
+   "item": "0d040600",
+   "price": 15500,
+   "sell": 1549,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d040e00",
+   "item": "0d040e00",
+   "price": 800,
+   "sell": 79,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d040f00",
+   "item": "0d040f00",
+   "price": 2500,
+   "sell": 249,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d041000",
+   "item": "0d041000",
+   "price": 8000,
+   "sell": 799,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d041100",
+   "item": "0d041100",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d041200",
+   "item": "0d041200",
+   "price": 15500,
+   "sell": 1549,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d041a00",
+   "item": "0d041a00",
+   "price": 800,
+   "sell": 79,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d041b00",
+   "item": "0d041b00",
+   "price": 2500,
+   "sell": 249,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d041c00",
+   "item": "0d041c00",
+   "price": 8000,
+   "sell": 799,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d041d00",
+   "item": "0d041d00",
+   "price": 12000,
+   "sell": 1199,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d041e00",
+   "item": "0d041e00",
+   "price": 15500,
+   "sell": 1549,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d050000",
+   "item": "0d050000",
+   "price": 5,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d050100",
+   "item": "0d050100",
+   "price": 10,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d050200",
+   "item": "0d050200",
+   "price": 50,
+   "sell": 4,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d050600",
+   "item": "0d050600",
+   "price": 50,
+   "sell": 4,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d050700",
+   "item": "0d050700",
+   "price": 300,
+   "sell": 29,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d050800",
+   "item": "0d050800",
+   "price": 500,
+   "sell": 49,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d050f00",
+   "item": "0d050f00",
+   "price": 100,
+   "sell": 9,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d051000",
+   "item": "0d051000",
+   "price": 800,
+   "sell": 79,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d051100",
+   "item": "0d051100",
+   "price": 2500,
+   "sell": 249,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d051200",
+   "item": "0d051200",
+   "price": 5000,
+   "sell": 499,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d051300",
+   "item": "0d051300",
+   "price": 500,
+   "sell": 49,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d051400",
+   "item": "0d051400",
+   "price": 100,
+   "sell": 9,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d051500",
+   "item": "0d051500",
+   "price": 200,
+   "sell": 19,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d051600",
+   "item": "0d051600",
+   "price": 300,
+   "sell": 29,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d051700",
+   "item": "0d051700",
+   "price": 400,
+   "sell": 39,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d051800",
+   "item": "0d051800",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d051900",
+   "item": "0d051900",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d051a00",
+   "item": "0d051a00",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d051b00",
+   "item": "0d051b00",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d051c00",
+   "item": "0d051c00",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d051d00",
+   "item": "0d051d00",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d051e00",
+   "item": "0d051e00",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d051f00",
+   "item": "0d051f00",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d060a00",
+   "item": "0d060a00",
+   "price": 50,
+   "sell": 4,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d060b00",
+   "item": "0d060b00",
+   "price": 200,
+   "sell": 19,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d060c00",
+   "item": "0d060c00",
+   "price": 400,
+   "sell": 39,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d060d00",
+   "item": "0d060d00",
+   "price": 800,
+   "sell": 79,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d060e00",
+   "item": "0d060e00",
+   "price": 1200,
+   "sell": 119,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d060f00",
+   "item": "0d060f00",
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d061000",
+   "item": "0d061000",
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d061800",
+   "item": "0d061800",
+   "price": 200,
+   "sell": 19,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d061900",
+   "item": "0d061900",
+   "price": 1500,
+   "sell": 149,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d061a00",
+   "item": "0d061a00",
+   "price": 8000,
+   "sell": 799,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d061c00",
+   "item": "0d061c00",
+   "price": 200,
+   "sell": 19,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d061d00",
+   "item": "0d061d00",
+   "price": 1500,
+   "sell": 149,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d061e00",
+   "item": "0d061e00",
+   "price": 8000,
+   "sell": 799,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0d090000",
+   "item": "0d090000",
+   "price": 5000,
+   "sell": 499,
+   "source": "item00ValueData.ynr category 13 variant 0 (sell rate 1000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0e010000",
+   "item": "0e010000",
+   "price": 100,
+   "sell": 49,
+   "source": "item00ValueData.ynr category 14 variant 0 (sell rate 5000/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0f010000",
+   "item": "0f010000",
+   "price": 300,
+   "sell": 14,
+   "source": "item00ValueData.ynr category 15 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0f010100",
+   "item": "0f010100",
+   "price": 800,
+   "sell": 39,
+   "source": "item00ValueData.ynr category 15 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0f010200",
+   "item": "0f010200",
+   "price": 1500,
+   "sell": 74,
+   "source": "item00ValueData.ynr category 15 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0f010300",
+   "item": "0f010300",
+   "price": 5000,
+   "sell": 249,
+   "source": "item00ValueData.ynr category 15 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0f010400",
+   "item": "0f010400",
+   "price": 10000,
+   "sell": 499,
+   "source": "item00ValueData.ynr category 15 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0f010500",
+   "item": "0f010500",
+   "price": 3000,
+   "sell": 149,
+   "source": "item00ValueData.ynr category 15 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0f010600",
+   "item": "0f010600",
+   "price": 6000,
+   "sell": 299,
+   "source": "item00ValueData.ynr category 15 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0f010700",
+   "item": "0f010700",
+   "price": 10000,
+   "sell": 499,
+   "source": "item00ValueData.ynr category 15 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0f010800",
+   "item": "0f010800",
+   "price": 15000,
+   "sell": 749,
+   "source": "item00ValueData.ynr category 15 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0f010900",
+   "item": "0f010900",
+   "price": 30000,
+   "sell": 1499,
+   "source": "item00ValueData.ynr category 15 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0f010a00",
+   "item": "0f010a00",
+   "price": 5000,
+   "sell": 249,
+   "source": "item00ValueData.ynr category 15 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0f010b00",
+   "item": "0f010b00",
+   "price": 10000,
+   "sell": 499,
+   "source": "item00ValueData.ynr category 15 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0f010c00",
+   "item": "0f010c00",
+   "price": 15000,
+   "sell": 749,
+   "source": "item00ValueData.ynr category 15 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0f010d00",
+   "item": "0f010d00",
+   "price": 30000,
+   "sell": 1499,
+   "source": "item00ValueData.ynr category 15 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0f010e00",
+   "item": "0f010e00",
+   "price": 45000,
+   "sell": 2249,
+   "source": "item00ValueData.ynr category 15 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0f010f00",
+   "item": "0f010f00",
+   "price": 8000,
+   "sell": 399,
+   "source": "item00ValueData.ynr category 15 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0f011000",
+   "item": "0f011000",
+   "price": 16000,
+   "sell": 799,
+   "source": "item00ValueData.ynr category 15 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0f011100",
+   "item": "0f011100",
+   "price": 32000,
+   "sell": 1599,
+   "source": "item00ValueData.ynr category 15 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0f011200",
+   "item": "0f011200",
+   "price": 60000,
+   "sell": 2999,
+   "source": "item00ValueData.ynr category 15 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-0f011300",
+   "item": "0f011300",
+   "price": 80000,
+   "sell": 3999,
+   "source": "item00ValueData.ynr category 15 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  }
+ ]
+}

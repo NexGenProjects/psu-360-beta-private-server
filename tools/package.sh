@@ -1,0 +1,45 @@
+#!/bin/bash
+# Build the release zip: preflight -> generate -> build -> stage -> zip.  usage: tools/package.sh <version>
+set -e -o pipefail
+V="${1:?version}"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+python -I tools/preflight.py
+python -I tools/gen.py
+(cd server && dotnet build -c Release 2>&1 | grep -E " error |Build succeeded")
+cp server/bin/Release/net48/PSUPrivateServer.exe server/bin/Release/net48/PSUPrivateServer.exe.config dist/pkg/
+# the NPC model viewer (creator 2026-11-11), installed into the game folder's dev folder beside NPCs.json
+(cd viewer && dotnet build -c Release 2>&1 | grep -E " error |Build succeeded")
+mkdir -p dist/pkg/dev
+cp "viewer/bin/Release/net48/NPC Model Viewer.exe" dist/pkg/dev/
+# the Map Viewer (creator 2026-11-11), beside it
+(cd mapviewer && dotnet build -c Release 2>&1 | grep -E " error |Build succeeded")
+cp "mapviewer/bin/Release/net48/Map Viewer.exe" dist/pkg/dev/
+# the Music Inspector (creator 2026-11-12), beside them: plays the game's music, jingles and sounds, with each track's number
+(cd musicviewer && dotnet build -c Release 2>&1 | grep -E " error |Build succeeded")
+cp "musicviewer/bin/Release/net48/Music Inspector.exe" dist/pkg/dev/
+# the Mission Importer (creator 2026-11-13), beside them: makes missions from the game's maps and saves them into MongoDB's <db>-Missions, which the server reads at start
+(cd missionimporter && dotnet build -c Release 2>&1 | grep -E " error |Build succeeded")
+cp "missionimporter/bin/Release/net48/Mission Importer.exe" dist/pkg/dev/
+# the Game Launcher (creator 2026-11-12), installed into the game folder itself: start server / play / join, and the gear's settings.
+# Client only: it starts the server exe as it is and writes only the player's own emulator, console and patch files.
+(cd gamelauncher && dotnet build -c Release 2>&1 | grep -E " error |Build succeeded")
+cmd //c "$(cygpath -w "$ROOT/gamelauncher/xinput/build.cmd")" 2>&1 | grep -iE "error|warning" || true
+mkdir -p dist/pkg/gamelauncher
+cp "gamelauncher/bin/Release/net48/Game Launcher.exe" "gamelauncher/bin/Release/net48/Game Launcher.exe.config" gamelauncher/xinput/out/xinput1_4.dll dist/pkg/gamelauncher/
+ZIP="dist/psu-360-beta-private-server-$V.zip"
+rm -f "$ZIP"
+python -I -c "
+import os, sys, zipfile
+src, out = 'dist/pkg', sys.argv[1]
+with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
+    for d, _, fs in os.walk(src):
+        for f in sorted(fs):
+            full = os.path.join(d, f)
+            z.write(full, os.path.relpath(full, src).replace(os.sep, '/'))
+" "$ZIP"
+unzip -l "$ZIP"
+stat -c "%s" "$ZIP"
+sha256sum "$ZIP"
+# keep the project map current (code only, no LLM); never fails the build
+G="$HOME/.local/bin/graphify.exe"; [ -x "$G" ] && ("$G" update . >/dev/null 2>&1 && echo "graph refreshed" || echo "graph refresh skipped") || true

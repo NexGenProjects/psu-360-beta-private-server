@@ -1,0 +1,838 @@
+{
+ "sheet": "music_tracks",
+ "about": "Every track the game's script command sound.play_bgm (syscall 253, 822F85B0) can play: one row = one id of its table at 8202DAD8. on_disc: the beta's package holds the file; a track whose file is missing plays nothing. Written into the game folder's dev/Music.json at every start, and checked when a mission's music in MongoDB is changed. Files on the disc that the table never names (jingles and others, which play_bgm can't start): xa_GET_IVENT_ITEM.adx, xa_JOIN_PARTY.adx, xa_LEVEL_UP.adx, xa_LEVEL_UP_JOB.adx, xa_QUEST_IN.adx, xa_SEED_FLOWER_BREAK_DARK.adx, xa_SEED_FLOWER_BREAK_ICE.adx, xa_SEED_FLOWER_BREAL_FIRE.adx, xa_SIGNAL_AFFIAR.adx, xa_SIGNAL_CLEARED.adx, xa_SIGNAL_FAILED.adx, xa_SIGNAL_IVENT.adx, xa_SIGNAL_MISTERY.adx, xa_SIGNAL_PGR.adx, xa_bossA1.adx, xa_bossA2.adx, xa_bossC1.adx, xa_bossC2.adx, xa_dummy.adx, xa_ev02b07.adx.",
+ "columns": [
+  "id",
+  "track",
+  "file",
+  "name",
+  "on_disc",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "track-5",
+   "track": 5,
+   "file": "xa_MYROOM.adx",
+   "name": "Your Room",
+   "on_disc": true,
+   "source": "psu_demo.pe 8202DAD8 row 0; on_disc from the package"
+  },
+  {
+   "id": "track-7",
+   "track": 7,
+   "file": "xa_AREA_GRASS.adx",
+   "name": "Raffon Meadow",
+   "on_disc": true,
+   "source": "psu_demo.pe 8202DAD8 row 1; on_disc from the package"
+  },
+  {
+   "id": "track-9",
+   "track": 9,
+   "file": "xa_AREA_RELICS1.adx",
+   "name": "Relics 1",
+   "on_disc": true,
+   "source": "psu_demo.pe 8202DAD8 row 2; on_disc from the package"
+  },
+  {
+   "id": "track-10",
+   "track": 10,
+   "file": "xa_GUARDIANS.adx",
+   "name": "Guardians",
+   "on_disc": true,
+   "source": "psu_demo.pe 8202DAD8 row 3; on_disc from the package"
+  },
+  {
+   "id": "track-11",
+   "track": 11,
+   "file": "xa_GOVERNOR.adx",
+   "name": "Governor",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 4; on_disc from the package"
+  },
+  {
+   "id": "track-12",
+   "track": 12,
+   "file": "xa_PALM.adx",
+   "name": "Palm",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 5; on_disc from the package"
+  },
+  {
+   "id": "track-13",
+   "track": 13,
+   "file": "xa_ENDRUM_COLLECTIVE.adx",
+   "name": "Endrum Collective",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 6; on_disc from the package"
+  },
+  {
+   "id": "track-14",
+   "track": 14,
+   "file": "xa_NEWDAYZ.adx",
+   "name": "Newdayz",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 7; on_disc from the package"
+  },
+  {
+   "id": "track-16",
+   "track": 16,
+   "file": "xa_MOTWOB.adx",
+   "name": "Motwob",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 8; on_disc from the package"
+  },
+  {
+   "id": "track-17",
+   "track": 17,
+   "file": "xa_TAILER.adx",
+   "name": "Tailer",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 9; on_disc from the package"
+  },
+  {
+   "id": "track-18",
+   "track": 18,
+   "file": "xa_SEED.adx",
+   "name": "Seed",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 10; on_disc from the package"
+  },
+  {
+   "id": "track-19",
+   "track": 19,
+   "file": "xa_INFECTION_DARK.adx",
+   "name": "Infection Dark",
+   "on_disc": true,
+   "source": "psu_demo.pe 8202DAD8 row 11; on_disc from the package"
+  },
+  {
+   "id": "track-20",
+   "track": 20,
+   "file": "xa_INFECTION_FIRE.adx",
+   "name": "Infection Fire",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 12; on_disc from the package"
+  },
+  {
+   "id": "track-21",
+   "track": 21,
+   "file": "xa_INFECTION_ICE.adx",
+   "name": "Infection Ice",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 13; on_disc from the package"
+  },
+  {
+   "id": "track-25",
+   "track": 25,
+   "file": "xa_RELICS.adx",
+   "name": "Relics",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 14; on_disc from the package"
+  },
+  {
+   "id": "track-26",
+   "track": 26,
+   "file": "xa_ANCIENT.adx",
+   "name": "Ancient",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 15; on_disc from the package"
+  },
+  {
+   "id": "track-30",
+   "track": 30,
+   "file": "xa_EVENT_MISTERY.adx",
+   "name": "Event Mistery",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 16; on_disc from the package"
+  },
+  {
+   "id": "track-31",
+   "track": 31,
+   "file": "xa_EVENT_VIOLENT.adx",
+   "name": "Event Violent",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 17; on_disc from the package"
+  },
+  {
+   "id": "track-32",
+   "track": 32,
+   "file": "xa_EVENT_TENSION.adx",
+   "name": "Event Tension",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 18; on_disc from the package"
+  },
+  {
+   "id": "track-33",
+   "track": 33,
+   "file": "xa_EVENT_UNEASINESS.adx",
+   "name": "Event Uneasiness",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 19; on_disc from the package"
+  },
+  {
+   "id": "track-34",
+   "track": 34,
+   "file": "xa_EVENT_COMEDY.adx",
+   "name": "Event Comedy",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 20; on_disc from the package"
+  },
+  {
+   "id": "track-35",
+   "track": 35,
+   "file": "xa_EVENT_SADNESS.adx",
+   "name": "Event Sadness",
+   "on_disc": true,
+   "source": "psu_demo.pe 8202DAD8 row 21; on_disc from the package"
+  },
+  {
+   "id": "track-36",
+   "track": 36,
+   "file": "xa_EVENT_RESOLUTION.adx",
+   "name": "Event Resolution",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 22; on_disc from the package"
+  },
+  {
+   "id": "track-37",
+   "track": 37,
+   "file": "xa_EVENT_BRAVEFIGHT.adx",
+   "name": "Event Bravefight",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 23; on_disc from the package"
+  },
+  {
+   "id": "track-38",
+   "track": 38,
+   "file": "xa_EVENT_EPILOGUE1.adx",
+   "name": "Event Epilogue1",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 24; on_disc from the package"
+  },
+  {
+   "id": "track-39",
+   "track": 39,
+   "file": "xa_EVENT_EPILOGUE2.adx",
+   "name": "Event Epilogue2",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 25; on_disc from the package"
+  },
+  {
+   "id": "track-40",
+   "track": 40,
+   "file": "xa_GUARDIANS_CITY.adx",
+   "name": "Guardians Colony",
+   "on_disc": true,
+   "source": "psu_demo.pe 8202DAD8 row 26; on_disc from the package"
+  },
+  {
+   "id": "track-41",
+   "track": 41,
+   "file": "xa_PALM_CITY.adx",
+   "name": "Parum city",
+   "on_disc": true,
+   "source": "psu_demo.pe 8202DAD8 row 27; on_disc from the package"
+  },
+  {
+   "id": "track-42",
+   "track": 42,
+   "file": "xa_NEWDAIZ_CITY.adx",
+   "name": "Neudaiz city",
+   "on_disc": true,
+   "source": "psu_demo.pe 8202DAD8 row 28; on_disc from the package"
+  },
+  {
+   "id": "track-43",
+   "track": 43,
+   "file": "xa_MOTWOB_CITY.adx",
+   "name": "Moatoob city",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 29; on_disc from the package"
+  },
+  {
+   "id": "track-44",
+   "track": 44,
+   "file": "xa_CITY_MARRIAGE.adx",
+   "name": "City Marriage",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 30; on_disc from the package"
+  },
+  {
+   "id": "track-45",
+   "track": 45,
+   "file": "xa_EVENT_BRAVEFIGHT.adx",
+   "name": "Event Bravefight",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 31; on_disc from the package"
+  },
+  {
+   "id": "track-46",
+   "track": 46,
+   "file": "xa_CITY_CARNIVAL.adx",
+   "name": "City Carnival",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 32; on_disc from the package"
+  },
+  {
+   "id": "track-47",
+   "track": 47,
+   "file": "xa_CITY_NEWYEAR.adx",
+   "name": "City Newyear",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 33; on_disc from the package"
+  },
+  {
+   "id": "track-48",
+   "track": 48,
+   "file": "xa_CITY_VALENTINE.adx",
+   "name": "City Valentine",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 34; on_disc from the package"
+  },
+  {
+   "id": "track-49",
+   "track": 49,
+   "file": "xa_CITY_VALENTINE.adx",
+   "name": "City Valentine",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 35; on_disc from the package"
+  },
+  {
+   "id": "track-50",
+   "track": 50,
+   "file": "xa_CITY_BLOSSOM.adx",
+   "name": "City Blossom",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 36; on_disc from the package"
+  },
+  {
+   "id": "track-51",
+   "track": 51,
+   "file": "xa_CITY_HALLOWEEN.adx",
+   "name": "City Halloween",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 37; on_disc from the package"
+  },
+  {
+   "id": "track-52",
+   "track": 52,
+   "file": "xa_CITY_CHRISTMAS.adx",
+   "name": "City Christmas",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 38; on_disc from the package"
+  },
+  {
+   "id": "track-53",
+   "track": 53,
+   "file": "xa_AREA_PLANT.adx",
+   "name": "Area Plant",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 39; on_disc from the package"
+  },
+  {
+   "id": "track-54",
+   "track": 54,
+   "file": "xa_AREA_TRAIN.adx",
+   "name": "Train",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 40; on_disc from the package"
+  },
+  {
+   "id": "track-55",
+   "track": 55,
+   "file": "xa_AREA_GRASS.adx",
+   "name": "Raffon Meadow",
+   "on_disc": true,
+   "source": "psu_demo.pe 8202DAD8 row 41; on_disc from the package"
+  },
+  {
+   "id": "track-56",
+   "track": 56,
+   "file": "xa_AREA_TEMPLE.adx",
+   "name": "Area Temple",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 42; on_disc from the package"
+  },
+  {
+   "id": "track-57",
+   "track": 57,
+   "file": "xa_AREA_ISLAND.adx",
+   "name": "Area Island",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 43; on_disc from the package"
+  },
+  {
+   "id": "track-58",
+   "track": 58,
+   "file": "xa_AREA_LEAVES.adx",
+   "name": "Area Leaves",
+   "on_disc": true,
+   "source": "psu_demo.pe 8202DAD8 row 44; on_disc from the package"
+  },
+  {
+   "id": "track-59",
+   "track": 59,
+   "file": "xa_AREA_RAVINE.adx",
+   "name": "Area Ravine",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 45; on_disc from the package"
+  },
+  {
+   "id": "track-60",
+   "track": 60,
+   "file": "xa_AREA_DESERT.adx",
+   "name": "Area Desert",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 46; on_disc from the package"
+  },
+  {
+   "id": "track-61",
+   "track": 61,
+   "file": "xa_AREA_DARKPLANET.adx",
+   "name": "Area Darkplanet",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 47; on_disc from the package"
+  },
+  {
+   "id": "track-62",
+   "track": 62,
+   "file": "xa_AREA_LINEARLINE.adx",
+   "name": "Linear Line",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 48; on_disc from the package"
+  },
+  {
+   "id": "track-63",
+   "track": 63,
+   "file": "xa_AREA_RELICS1.adx",
+   "name": "Relics 1",
+   "on_disc": true,
+   "source": "psu_demo.pe 8202DAD8 row 49; on_disc from the package"
+  },
+  {
+   "id": "track-64",
+   "track": 64,
+   "file": "xa_AREA_RELICS2.adx",
+   "name": "Relics 2",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 50; on_disc from the package"
+  },
+  {
+   "id": "track-65",
+   "track": 65,
+   "file": "xa_BOSS_ZACO1.adx",
+   "name": "Boss Zaco1",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 51; on_disc from the package"
+  },
+  {
+   "id": "track-66",
+   "track": 66,
+   "file": "xa_BOSS_ZACO2.adx",
+   "name": "Boss Zaco2",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 52; on_disc from the package"
+  },
+  {
+   "id": "track-67",
+   "track": 67,
+   "file": "xa_BOSS_DRAGON.adx",
+   "name": "De Ragan fight",
+   "on_disc": true,
+   "source": "psu_demo.pe 8202DAD8 row 53; on_disc from the package"
+  },
+  {
+   "id": "track-68",
+   "track": 68,
+   "file": "xa_BOSS_DRAGON.adx",
+   "name": "De Ragan fight",
+   "on_disc": true,
+   "source": "psu_demo.pe 8202DAD8 row 54; on_disc from the package"
+  },
+  {
+   "id": "track-69",
+   "track": 69,
+   "file": "xa_BOSS_GYAOS.adx",
+   "name": "Boss Gyaos",
+   "on_disc": true,
+   "source": "psu_demo.pe 8202DAD8 row 55; on_disc from the package"
+  },
+  {
+   "id": "track-70",
+   "track": 70,
+   "file": "xa_BOSS_GYAOS.adx",
+   "name": "Boss Gyaos",
+   "on_disc": true,
+   "source": "psu_demo.pe 8202DAD8 row 56; on_disc from the package"
+  },
+  {
+   "id": "track-71",
+   "track": 71,
+   "file": "xa_BOSS_MACHINE.adx",
+   "name": "Boss Machine",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 57; on_disc from the package"
+  },
+  {
+   "id": "track-72",
+   "track": 72,
+   "file": "xa_BOSS_MACHINE.adx",
+   "name": "Boss Machine",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 58; on_disc from the package"
+  },
+  {
+   "id": "track-73",
+   "track": 73,
+   "file": "xa_BOSS_MAGASHI1.adx",
+   "name": "Boss Magashi1",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 59; on_disc from the package"
+  },
+  {
+   "id": "track-74",
+   "track": 74,
+   "file": "xa_BOSS_MAGASHI2.adx",
+   "name": "Boss Magashi2",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 60; on_disc from the package"
+  },
+  {
+   "id": "track-75",
+   "track": 75,
+   "file": "xa_BOSS_ONLINE.adx",
+   "name": "Boss Online",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 61; on_disc from the package"
+  },
+  {
+   "id": "track-76",
+   "track": 76,
+   "file": "xa_VEHICLE_BIKE.adx",
+   "name": "Vehicle Bike",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 62; on_disc from the package"
+  },
+  {
+   "id": "track-77",
+   "track": 77,
+   "file": "xa_VEHICLE_CAR.adx",
+   "name": "Vehicle Car",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 63; on_disc from the package"
+  },
+  {
+   "id": "track-78",
+   "track": 78,
+   "file": "xa_VEHICLE_ANIMAL.adx",
+   "name": "Vehicle Animal",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 64; on_disc from the package"
+  },
+  {
+   "id": "track-80",
+   "track": 80,
+   "file": "xa_CHARAMAKE.adx",
+   "name": "Charamake",
+   "on_disc": true,
+   "source": "psu_demo.pe 8202DAD8 row 65; on_disc from the package"
+  },
+  {
+   "id": "track-81",
+   "track": 81,
+   "file": "xa_MYROOM.adx",
+   "name": "Your Room",
+   "on_disc": true,
+   "source": "psu_demo.pe 8202DAD8 row 66; on_disc from the package"
+  },
+  {
+   "id": "track-82",
+   "track": 82,
+   "file": "xa_FILESELECT.adx",
+   "name": "Fileselect",
+   "on_disc": true,
+   "source": "psu_demo.pe 8202DAD8 row 67; on_disc from the package"
+  },
+  {
+   "id": "track-84",
+   "track": 84,
+   "file": "xa_THEME_VOCAL.adx",
+   "name": "Theme Vocal",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 68; on_disc from the package"
+  },
+  {
+   "id": "track-85",
+   "track": 85,
+   "file": "xa_THEME_LONG.adx",
+   "name": "Theme Long",
+   "on_disc": true,
+   "source": "psu_demo.pe 8202DAD8 row 69; on_disc from the package"
+  },
+  {
+   "id": "track-86",
+   "track": 86,
+   "file": "xa_THEME_SHORT.adx",
+   "name": "Theme Short",
+   "on_disc": true,
+   "source": "psu_demo.pe 8202DAD8 row 70; on_disc from the package"
+  },
+  {
+   "id": "track-89",
+   "track": 89,
+   "file": "xa_ENDING1_VOCAL.adx",
+   "name": "Ending1 Vocal",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 71; on_disc from the package"
+  },
+  {
+   "id": "track-90",
+   "track": 90,
+   "file": "xa_ENDING1_ORCH.adx",
+   "name": "Ending1 Orch",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 72; on_disc from the package"
+  },
+  {
+   "id": "track-92",
+   "track": 92,
+   "file": "xa_ENDING1_PIANO.adx",
+   "name": "Ending1 Piano",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 73; on_disc from the package"
+  },
+  {
+   "id": "track-93",
+   "track": 93,
+   "file": "xa_ENDING2_VOCAL.adx",
+   "name": "Ending2 Vocal",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 74; on_disc from the package"
+  },
+  {
+   "id": "track-94",
+   "track": 94,
+   "file": "xa_ENDING2_ORCH.adx",
+   "name": "Ending2 Orch",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 75; on_disc from the package"
+  },
+  {
+   "id": "track-95",
+   "track": 95,
+   "file": "xa_ENDING2_REMIX.adx",
+   "name": "Ending2 Remix",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 76; on_disc from the package"
+  },
+  {
+   "id": "track-96",
+   "track": 96,
+   "file": "xa_MICO1.adx",
+   "name": "Mico1",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 77; on_disc from the package"
+  },
+  {
+   "id": "track-97",
+   "track": 97,
+   "file": "xa_MICO2.adx",
+   "name": "Mico2",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 78; on_disc from the package"
+  },
+  {
+   "id": "track-98",
+   "track": 98,
+   "file": "xa_EVENT_COMEDY1.adx",
+   "name": "Event Comedy1",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 79; on_disc from the package"
+  },
+  {
+   "id": "track-99",
+   "track": 99,
+   "file": "xa_EVENT_COMEDY2.adx",
+   "name": "Event Comedy2",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 80; on_disc from the package"
+  },
+  {
+   "id": "track-100",
+   "track": 100,
+   "file": "xa_EVENT_COMEDY3.adx",
+   "name": "Event Comedy3",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 81; on_disc from the package"
+  },
+  {
+   "id": "track-101",
+   "track": 101,
+   "file": "xa_EVENT_COMEDY4.adx",
+   "name": "Event Comedy4",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 82; on_disc from the package"
+  },
+  {
+   "id": "track-102",
+   "track": 102,
+   "file": "xa_G_MARCH.adx",
+   "name": "G March",
+   "on_disc": true,
+   "source": "psu_demo.pe 8202DAD8 row 83; on_disc from the package"
+  },
+  {
+   "id": "track-103",
+   "track": 103,
+   "file": "xa_RESULT_GOOD.adx",
+   "name": "Result Good",
+   "on_disc": true,
+   "source": "psu_demo.pe 8202DAD8 row 84; on_disc from the package"
+  },
+  {
+   "id": "track-104",
+   "track": 104,
+   "file": "xa_RESULT_BAD.adx",
+   "name": "Result Bad",
+   "on_disc": true,
+   "source": "psu_demo.pe 8202DAD8 row 85; on_disc from the package"
+  },
+  {
+   "id": "track-105",
+   "track": 105,
+   "file": "xa_GAMEOVER.adx",
+   "name": "Gameover",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 86; on_disc from the package"
+  },
+  {
+   "id": "track-106",
+   "track": 106,
+   "file": "xa_THEME_BALLADE.adx",
+   "name": "Theme Ballade",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 87; on_disc from the package"
+  },
+  {
+   "id": "track-107",
+   "track": 107,
+   "file": "xa_bgm000.adx",
+   "name": "Bgm000",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 88; on_disc from the package"
+  },
+  {
+   "id": "track-108",
+   "track": 108,
+   "file": "xa_bgm001.adx",
+   "name": "Bgm001",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 89; on_disc from the package"
+  },
+  {
+   "id": "track-109",
+   "track": 109,
+   "file": "xa_bgm002.adx",
+   "name": "Bgm002",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 90; on_disc from the package"
+  },
+  {
+   "id": "track-110",
+   "track": 110,
+   "file": "xa_bgm003.adx",
+   "name": "Bgm003",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 91; on_disc from the package"
+  },
+  {
+   "id": "track-111",
+   "track": 111,
+   "file": "xa_bgm004.adx",
+   "name": "Bgm004",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 92; on_disc from the package"
+  },
+  {
+   "id": "track-112",
+   "track": 112,
+   "file": "xa_bgm005.adx",
+   "name": "Bgm005",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 93; on_disc from the package"
+  },
+  {
+   "id": "track-113",
+   "track": 113,
+   "file": "xa_bgm006.adx",
+   "name": "Bgm006",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 94; on_disc from the package"
+  },
+  {
+   "id": "track-114",
+   "track": 114,
+   "file": "xa_bgm007.adx",
+   "name": "Bgm007",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 95; on_disc from the package"
+  },
+  {
+   "id": "track-115",
+   "track": 115,
+   "file": "xa_bgm008.adx",
+   "name": "Bgm008",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 96; on_disc from the package"
+  },
+  {
+   "id": "track-116",
+   "track": 116,
+   "file": "xa_bgm009.adx",
+   "name": "Bgm009",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 97; on_disc from the package"
+  },
+  {
+   "id": "track-117",
+   "track": 117,
+   "file": "xa_bgm010.adx",
+   "name": "Bgm010",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 98; on_disc from the package"
+  },
+  {
+   "id": "track-118",
+   "track": 118,
+   "file": "xa_bgm011.adx",
+   "name": "Bgm011",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 99; on_disc from the package"
+  },
+  {
+   "id": "track-119",
+   "track": 119,
+   "file": "xa_bgm012.adx",
+   "name": "Bgm012",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 100; on_disc from the package"
+  },
+  {
+   "id": "track-120",
+   "track": 120,
+   "file": "xa_bgm013.adx",
+   "name": "Bgm013",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 101; on_disc from the package"
+  },
+  {
+   "id": "track-121",
+   "track": 121,
+   "file": "xa_bgm014.adx",
+   "name": "Bgm014",
+   "on_disc": false,
+   "source": "psu_demo.pe 8202DAD8 row 102; on_disc from the package"
+  }
+ ]
+}

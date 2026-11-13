@@ -1,0 +1,1865 @@
+{
+  "sheet": "launcher_settings",
+  "about": "Game Launcher.exe's settings (creator 2026-11-12: a launcher in the game folder with a gear for display, graphics, sound, system and controller settings; client only, never the server). One row = one setting, generated into gamelauncher/Generated/LauncherSettings.g.cs. kind: choice (a list), slider, button (a controller remap box). target: xenia = a key in xenia-canary-netplay.config.toml (comma separated keys take the matching comma separated values), xconfig = xconfig.settings (the console's own settings), game_option = one of the game's 24 option bytes, set as each character loads by the launcher's own patch '534507E9 - Game Launcher.patch.toml' (822171D4's copy into +0x5200 goes through a few stores at 82700230, the spare space after .text), game_code = fixed words written into the game's code or data by that same patch (value 'addr=word;addr=word'), remap = controller.ini for the launcher's xinput1_4.dll. Every row starts at 'As it is now' (the launcher leaves that setting alone). values: [label, value].",
+  "columns": [
+    "id",
+    "tab",
+    "label",
+    "kind",
+    "target",
+    "key",
+    "values",
+    "purpose",
+    "source"
+  ],
+  "rows": [
+    {
+      "id": "output-resolution",
+      "tab": "Display",
+      "label": "Game resolution",
+      "kind": "choice",
+      "target": "xconfig",
+      "key": "av_pack_hdmi_sz,av_pack_component_sz",
+      "values": [
+        [
+          "480p (640 x 480)",
+          "0x028001E0,0x028001E0"
+        ],
+        [
+          "720p (1280 x 720)",
+          "0x050002D0,0x050002D0"
+        ],
+        [
+          "1080p (1920 x 1080)",
+          "0x07800438,0x07800438"
+        ]
+      ],
+      "purpose": "The resolution the console tells the game it outputs at",
+      "source": "xconfig.settings, the emulated console's settings (xenia src/xenia/kernel/xconfig.h: user block at 0x8E6; video_flags +0x30 Widescreen 0x10000, av_pack_hdmi_sz +0x15C, av_pack_component_sz +0x160; xboxkrnl_video.cc VdQueryVideoMode reads them)"
+    },
+    {
+      "id": "aspect-ratio",
+      "tab": "Display",
+      "label": "Aspect ratio",
+      "kind": "choice",
+      "target": "xconfig",
+      "key": "video_flags_widescreen",
+      "values": [
+        [
+          "16:9 widescreen",
+          "1"
+        ],
+        [
+          "4:3 standard",
+          "0"
+        ]
+      ],
+      "purpose": "The console widescreen setting; at 720p and 1080p the game always gets 16:9, so 4:3 needs 480p",
+      "source": "xconfig.settings, the emulated console's settings (xenia src/xenia/kernel/xconfig.h: user block at 0x8E6; video_flags +0x30 Widescreen 0x10000, av_pack_hdmi_sz +0x15C, av_pack_component_sz +0x160; xboxkrnl_video.cc VdQueryVideoMode reads them)"
+    },
+    {
+      "id": "window-fit",
+      "tab": "Display",
+      "label": "Picture in the window",
+      "kind": "choice",
+      "target": "xenia",
+      "key": "present_letterbox",
+      "values": [
+        [
+          "Keep its shape (black bars)",
+          "true"
+        ],
+        [
+          "Stretch to fill the window",
+          "false"
+        ]
+      ],
+      "purpose": "How the picture fills a window of another shape",
+      "source": "the emulator's own settings file xenia-canary-netplay.config.toml in the game folder (its comment for this key)"
+    },
+    {
+      "id": "fullscreen",
+      "tab": "Display",
+      "label": "Start in fullscreen",
+      "kind": "choice",
+      "target": "xenia",
+      "key": "fullscreen",
+      "values": [
+        [
+          "No",
+          "false"
+        ],
+        [
+          "Yes",
+          "true"
+        ]
+      ],
+      "purpose": "Fullscreen at start",
+      "source": "the emulator's own settings file xenia-canary-netplay.config.toml in the game folder (its comment for this key)"
+    },
+    {
+      "id": "vsync",
+      "tab": "Display",
+      "label": "VSync",
+      "kind": "choice",
+      "target": "xenia",
+      "key": "vsync",
+      "values": [
+        [
+          "Off",
+          "false"
+        ],
+        [
+          "On",
+          "true"
+        ]
+      ],
+      "purpose": "Wait for the screen refresh (less tearing)",
+      "source": "the emulator's own settings file xenia-canary-netplay.config.toml in the game folder (its comment for this key)"
+    },
+    {
+      "id": "render-scale",
+      "tab": "Graphics",
+      "label": "Render resolution",
+      "kind": "choice",
+      "target": "xenia",
+      "key": "draw_resolution_scale_x,draw_resolution_scale_y",
+      "values": [
+        [
+          "1x (the game's own)",
+          "1,1"
+        ],
+        [
+          "2x (sharper, smoother edges)",
+          "2,2"
+        ],
+        [
+          "3x (sharpest, needs a strong graphics card)",
+          "3,3"
+        ]
+      ],
+      "purpose": "Draws the game at a multiple of its resolution and shrinks it to the window",
+      "source": "the emulator's own settings file xenia-canary-netplay.config.toml in the game folder (its comment for this key)"
+    },
+    {
+      "id": "anti-aliasing",
+      "tab": "Graphics",
+      "label": "Anti-aliasing",
+      "kind": "choice",
+      "target": "xenia",
+      "key": "postprocess_antialiasing",
+      "values": [
+        [
+          "Off",
+          "\"\""
+        ],
+        [
+          "FXAA",
+          "\"fxaa\""
+        ],
+        [
+          "FXAA extreme",
+          "\"fxaa_extreme\""
+        ]
+      ],
+      "purpose": "Smooths jagged edges on the finished picture",
+      "source": "the emulator's own settings file xenia-canary-netplay.config.toml in the game folder (its comment for this key)"
+    },
+    {
+      "id": "texture-filtering",
+      "tab": "Graphics",
+      "label": "Texture filtering",
+      "kind": "choice",
+      "target": "xenia",
+      "key": "anisotropic_override",
+      "values": [
+        [
+          "Off",
+          "0"
+        ],
+        [
+          "1x",
+          "1"
+        ],
+        [
+          "2x",
+          "2"
+        ],
+        [
+          "4x",
+          "3"
+        ],
+        [
+          "8x",
+          "4"
+        ],
+        [
+          "16x (sharpest)",
+          "5"
+        ]
+      ],
+      "purpose": "Keeps ground and wall textures sharp at a slant",
+      "source": "the emulator's own settings file xenia-canary-netplay.config.toml in the game folder (its comment for this key)"
+    },
+    {
+      "id": "texture-memory",
+      "tab": "Graphics",
+      "label": "Texture memory",
+      "kind": "choice",
+      "target": "xenia",
+      "key": "texture_cache_memory_limit_soft,texture_cache_memory_limit_hard",
+      "values": [
+        [
+          "Normal (384 / 768 MB)",
+          "384,768"
+        ],
+        [
+          "High (768 / 1536 MB)",
+          "768,1536"
+        ],
+        [
+          "Very high (1536 / 3072 MB)",
+          "1536,3072"
+        ]
+      ],
+      "purpose": "How many textures stay loaded, so places reload less",
+      "source": "the emulator's own settings file xenia-canary-netplay.config.toml in the game folder (its comment for this key)"
+    },
+    {
+      "id": "sharpening",
+      "tab": "Graphics",
+      "label": "Upscaling and sharpening",
+      "kind": "choice",
+      "target": "xenia",
+      "key": "postprocess_scaling_and_sharpening",
+      "values": [
+        [
+          "Plain",
+          "\"\""
+        ],
+        [
+          "AMD CAS (sharpen)",
+          "\"cas\""
+        ],
+        [
+          "AMD FSR (upscale and sharpen)",
+          "\"fsr\""
+        ]
+      ],
+      "purpose": "How the picture is enlarged to the window",
+      "source": "the emulator's own settings file xenia-canary-netplay.config.toml in the game folder (its comment for this key)"
+    },
+    {
+      "id": "music-volume",
+      "tab": "Sound",
+      "label": "Music volume",
+      "kind": "slider",
+      "target": "game_option",
+      "key": "2",
+      "values": [
+        [
+          "1 (off)",
+          "9"
+        ],
+        [
+          "2",
+          "8"
+        ],
+        [
+          "3",
+          "7"
+        ],
+        [
+          "4",
+          "6"
+        ],
+        [
+          "5",
+          "5"
+        ],
+        [
+          "6",
+          "4"
+        ],
+        [
+          "7",
+          "3"
+        ],
+        [
+          "8",
+          "2"
+        ],
+        [
+          "9",
+          "1"
+        ],
+        [
+          "10 (loudest)",
+          "0"
+        ]
+      ],
+      "purpose": "The game's Options > Music volume (10 steps)",
+      "source": "game option byte 2 of the 24 the game keeps per character (FUN_8225f320()+0x5200; 8239BCA8 reads id -> byte, 8239B778 applies it): id 0x19, volume table 82029F28: 0 loudest, 9 silent"
+    },
+    {
+      "id": "effects-volume",
+      "tab": "Sound",
+      "label": "Sound effect volume",
+      "kind": "slider",
+      "target": "game_option",
+      "key": "3",
+      "values": [
+        [
+          "1 (off)",
+          "9"
+        ],
+        [
+          "2",
+          "8"
+        ],
+        [
+          "3",
+          "7"
+        ],
+        [
+          "4",
+          "6"
+        ],
+        [
+          "5",
+          "5"
+        ],
+        [
+          "6",
+          "4"
+        ],
+        [
+          "7",
+          "3"
+        ],
+        [
+          "8",
+          "2"
+        ],
+        [
+          "9",
+          "1"
+        ],
+        [
+          "10 (loudest)",
+          "0"
+        ]
+      ],
+      "purpose": "The game's Options > Sound effect volume (10 steps)",
+      "source": "game option byte 3 of the 24 the game keeps per character (FUN_8225f320()+0x5200; 8239BCA8 reads id -> byte, 8239B778 applies it): id 0x1A, same table, its other columns"
+    },
+    {
+      "id": "mute",
+      "tab": "Sound",
+      "label": "All sound",
+      "kind": "choice",
+      "target": "xenia",
+      "key": "mute",
+      "values": [
+        [
+          "On",
+          "false"
+        ],
+        [
+          "Muted",
+          "true"
+        ]
+      ],
+      "purpose": "Mutes the emulator",
+      "source": "the emulator's own settings file xenia-canary-netplay.config.toml in the game folder (its comment for this key)"
+    },
+    {
+      "id": "vibration",
+      "tab": "System",
+      "label": "Vibration",
+      "kind": "choice",
+      "target": "game_option",
+      "key": "4",
+      "values": [
+        [
+          "On",
+          "0"
+        ],
+        [
+          "Off",
+          "1"
+        ]
+      ],
+      "purpose": "The game's Options > Vibration",
+      "source": "game option byte 4 of the 24 the game keeps per character (FUN_8225f320()+0x5200; 8239BCA8 reads id -> byte, 8239B778 applies it): id 0x1B: 0 -> 8234E810(1) rumble on, 1 -> off"
+    },
+    {
+      "id": "radar-turn",
+      "tab": "System",
+      "label": "Radar map display",
+      "kind": "choice",
+      "target": "game_option",
+      "key": "5",
+      "values": [
+        [
+          "Based on direction",
+          "0"
+        ],
+        [
+          "Based on camera",
+          "1"
+        ]
+      ],
+      "purpose": "The game's Options > Radar map display (which way the radar turns)",
+      "source": "game option byte 5 of the 24 the game keeps per character (FUN_8225f320()+0x5200; 8239BCA8 reads id -> byte, 8239B778 applies it): id 0x1C: TRadarMap (828F9F88) +0x98; 822B1C28 sets +0x94 bit 2 when it is 0; labels 'Based on direction|Based on camera' in WindowText_AE"
+    },
+    {
+      "id": "map-size",
+      "tab": "System",
+      "label": "Radar map size",
+      "kind": "choice",
+      "target": "game_code",
+      "key": "radar",
+      "values": [
+        [
+          "Small (the game's normal radar)",
+          "0x822B1EBC=0x39600000;0x8227FE94=0x38600000"
+        ],
+        [
+          "Big (the large radar from the game's menus)",
+          "0x822B1EBC=0x39600001;0x8227FE94=0x38600001"
+        ]
+      ],
+      "purpose": "The radar's size in the field. The beta has two sizes: small and the big one its menus show",
+      "source": "radar size mode 828F9F8C: 0 small (TRadarMapCompass, +0x8C), 1 big (TRadarMapCompassLarge, +0x90); 822B1AC8 sets it. The TRadarMap ctor 822B1DD8 stores 0 (li r11,0 at 822B1EBC) and 8227FE48 puts it back to 0 when a menu closes (li r3,0 at 8227FE94); 822E1E18 sets 1 for menus"
+    },
+    {
+      "id": "lod",
+      "tab": "Graphics",
+      "label": "Level of detail (LOD)",
+      "kind": "choice",
+      "target": "game_code",
+      "key": "lod",
+      "values": [
+        [
+          "High (the game's own: everyone in full detail)",
+          "0x82718254=0x00000040;0x82718258=0x00000010"
+        ],
+        [
+          "Medium (6 players in full detail, 6 simplified)",
+          "0x82718254=0x00000006;0x82718258=0x00000006"
+        ],
+        [
+          "Low (3 in full detail, 3 simplified, the rest simplest)",
+          "0x82718254=0x00000003;0x82718258=0x00000003"
+        ],
+        [
+          "Lowest (1 in full detail, the rest simplest)",
+          "0x82718254=0x00000001;0x82718258=0x00000000"
+        ]
+      ],
+      "purpose": "How many players the game draws with their full model; the rest use its lower-detail models (lighter on the graphics card)",
+      "source": "TPlayerLODCtrl (ctor 821F24B0, update 821F2658 -> 821F2258): three lists of players, full / simplified / simplest; a list over its limit moves the rest down. Limits 82718254 (full, 0x40) and 82718258 (simplified, 0x10) in .data"
+    },
+    {
+      "id": "brightness",
+      "tab": "System",
+      "label": "Brightness",
+      "kind": "slider",
+      "target": "game_option",
+      "key": "18",
+      "values": [
+        [
+          "1 (dark)",
+          "4"
+        ],
+        [
+          "2",
+          "3"
+        ],
+        [
+          "3",
+          "2"
+        ],
+        [
+          "4",
+          "1"
+        ],
+        [
+          "5 (bright)",
+          "0"
+        ]
+      ],
+      "purpose": "The game's Options > Brightness (5 steps)",
+      "source": "game option byte 18 of the 24 the game keeps per character (FUN_8225f320()+0x5200; 8239BCA8 reads id -> byte, 8239B778 applies it): id 0x8E: gamma table 8203AB00 rows 0-4 {35,.985} {20,.985} {5,.99} {0,1} {-15,1}"
+    },
+    {
+      "id": "text-speed",
+      "tab": "System",
+      "label": "Text display speed",
+      "kind": "choice",
+      "target": "game_option",
+      "key": "19",
+      "values": [
+        [
+          "Instant",
+          "0"
+        ],
+        [
+          "Fast",
+          "1"
+        ],
+        [
+          "Normal",
+          "2"
+        ],
+        [
+          "Slow",
+          "3"
+        ]
+      ],
+      "purpose": "The game's Options > Text display speed",
+      "source": "game option byte 19 of the 24 the game keeps per character (FUN_8225f320()+0x5200; 8239BCA8 reads id -> byte, 8239B778 applies it): id 0xB: the message window (828F96CC +0x48 +0x8C) 82283F28; labels in the menu text order"
+    },
+    {
+      "id": "cut-ins",
+      "tab": "System",
+      "label": "Cut-in display",
+      "kind": "choice",
+      "target": "game_option",
+      "key": "6",
+      "values": [
+        [
+          "Display on",
+          "0"
+        ],
+        [
+          "Display off",
+          "1"
+        ]
+      ],
+      "purpose": "The game's Options > Cut-in display",
+      "source": "game option byte 6 of the 24 the game keeps per character (FUN_8225f320()+0x5200; 8239BCA8 reads id -> byte, 8239B778 applies it): id 0x1D"
+    },
+    {
+      "id": "camera-left-right",
+      "tab": "System",
+      "label": "Camera left / right",
+      "kind": "choice",
+      "target": "game_option",
+      "key": "9",
+      "values": [
+        [
+          "Default",
+          "0"
+        ],
+        [
+          "Reverse",
+          "1"
+        ]
+      ],
+      "purpose": "The game's Options > Camera controls > Rotate",
+      "source": "game option byte 9 of the 24 the game keeps per character (FUN_8225f320()+0x5200; 8239BCA8 reads id -> byte, 8239B778 applies it): id 9: camera (828F781C) +0xE0"
+    },
+    {
+      "id": "camera-up-down",
+      "tab": "System",
+      "label": "Camera up / down",
+      "kind": "choice",
+      "target": "game_option",
+      "key": "10",
+      "values": [
+        [
+          "Default",
+          "0"
+        ],
+        [
+          "Reverse",
+          "1"
+        ]
+      ],
+      "purpose": "The game's Options > Camera controls > Raise/lower",
+      "source": "game option byte 10 of the 24 the game keeps per character (FUN_8225f320()+0x5200; 8239BCA8 reads id -> byte, 8239B778 applies it): id 0x24: camera (828F781C) +0xE1"
+    },
+    {
+      "id": "button-a",
+      "tab": "Controller",
+      "label": "A",
+      "kind": "button",
+      "target": "remap",
+      "key": "a",
+      "values": [
+        [
+          "(blank)",
+          "none"
+        ],
+        [
+          "A",
+          "a"
+        ],
+        [
+          "B",
+          "b"
+        ],
+        [
+          "X",
+          "x"
+        ],
+        [
+          "Y",
+          "y"
+        ],
+        [
+          "Left bumper (LB)",
+          "lb"
+        ],
+        [
+          "Right bumper (RB)",
+          "rb"
+        ],
+        [
+          "Left trigger (LT)",
+          "lt"
+        ],
+        [
+          "Right trigger (RT)",
+          "rt"
+        ],
+        [
+          "Back",
+          "back"
+        ],
+        [
+          "Start",
+          "start"
+        ],
+        [
+          "Left stick click",
+          "ls"
+        ],
+        [
+          "Right stick click",
+          "rs"
+        ],
+        [
+          "D-pad up",
+          "up"
+        ],
+        [
+          "D-pad down",
+          "down"
+        ],
+        [
+          "D-pad left",
+          "left"
+        ],
+        [
+          "D-pad right",
+          "right"
+        ]
+      ],
+      "purpose": "What pressing A does in the game",
+      "source": "the launcher's xinput1_4.dll beside the emulator (gamelauncher/xinput_remap.c) rewrites each XInput read from %LOCALAPPDATA%\\PSUPrivateServer\\controller.ini; the emulator loads xinput1_4.dll from its own folder first (xenia src/xenia/hid/xinput/xinput_input_driver.cc LoadLibraryW) once hid = \"xinput\""
+    },
+    {
+      "id": "button-b",
+      "tab": "Controller",
+      "label": "B",
+      "kind": "button",
+      "target": "remap",
+      "key": "b",
+      "values": [
+        [
+          "(blank)",
+          "none"
+        ],
+        [
+          "A",
+          "a"
+        ],
+        [
+          "B",
+          "b"
+        ],
+        [
+          "X",
+          "x"
+        ],
+        [
+          "Y",
+          "y"
+        ],
+        [
+          "Left bumper (LB)",
+          "lb"
+        ],
+        [
+          "Right bumper (RB)",
+          "rb"
+        ],
+        [
+          "Left trigger (LT)",
+          "lt"
+        ],
+        [
+          "Right trigger (RT)",
+          "rt"
+        ],
+        [
+          "Back",
+          "back"
+        ],
+        [
+          "Start",
+          "start"
+        ],
+        [
+          "Left stick click",
+          "ls"
+        ],
+        [
+          "Right stick click",
+          "rs"
+        ],
+        [
+          "D-pad up",
+          "up"
+        ],
+        [
+          "D-pad down",
+          "down"
+        ],
+        [
+          "D-pad left",
+          "left"
+        ],
+        [
+          "D-pad right",
+          "right"
+        ]
+      ],
+      "purpose": "What pressing B does in the game",
+      "source": "the launcher's xinput1_4.dll beside the emulator (gamelauncher/xinput_remap.c) rewrites each XInput read from %LOCALAPPDATA%\\PSUPrivateServer\\controller.ini; the emulator loads xinput1_4.dll from its own folder first (xenia src/xenia/hid/xinput/xinput_input_driver.cc LoadLibraryW) once hid = \"xinput\""
+    },
+    {
+      "id": "button-x",
+      "tab": "Controller",
+      "label": "X",
+      "kind": "button",
+      "target": "remap",
+      "key": "x",
+      "values": [
+        [
+          "(blank)",
+          "none"
+        ],
+        [
+          "A",
+          "a"
+        ],
+        [
+          "B",
+          "b"
+        ],
+        [
+          "X",
+          "x"
+        ],
+        [
+          "Y",
+          "y"
+        ],
+        [
+          "Left bumper (LB)",
+          "lb"
+        ],
+        [
+          "Right bumper (RB)",
+          "rb"
+        ],
+        [
+          "Left trigger (LT)",
+          "lt"
+        ],
+        [
+          "Right trigger (RT)",
+          "rt"
+        ],
+        [
+          "Back",
+          "back"
+        ],
+        [
+          "Start",
+          "start"
+        ],
+        [
+          "Left stick click",
+          "ls"
+        ],
+        [
+          "Right stick click",
+          "rs"
+        ],
+        [
+          "D-pad up",
+          "up"
+        ],
+        [
+          "D-pad down",
+          "down"
+        ],
+        [
+          "D-pad left",
+          "left"
+        ],
+        [
+          "D-pad right",
+          "right"
+        ]
+      ],
+      "purpose": "What pressing X does in the game",
+      "source": "the launcher's xinput1_4.dll beside the emulator (gamelauncher/xinput_remap.c) rewrites each XInput read from %LOCALAPPDATA%\\PSUPrivateServer\\controller.ini; the emulator loads xinput1_4.dll from its own folder first (xenia src/xenia/hid/xinput/xinput_input_driver.cc LoadLibraryW) once hid = \"xinput\""
+    },
+    {
+      "id": "button-y",
+      "tab": "Controller",
+      "label": "Y",
+      "kind": "button",
+      "target": "remap",
+      "key": "y",
+      "values": [
+        [
+          "(blank)",
+          "none"
+        ],
+        [
+          "A",
+          "a"
+        ],
+        [
+          "B",
+          "b"
+        ],
+        [
+          "X",
+          "x"
+        ],
+        [
+          "Y",
+          "y"
+        ],
+        [
+          "Left bumper (LB)",
+          "lb"
+        ],
+        [
+          "Right bumper (RB)",
+          "rb"
+        ],
+        [
+          "Left trigger (LT)",
+          "lt"
+        ],
+        [
+          "Right trigger (RT)",
+          "rt"
+        ],
+        [
+          "Back",
+          "back"
+        ],
+        [
+          "Start",
+          "start"
+        ],
+        [
+          "Left stick click",
+          "ls"
+        ],
+        [
+          "Right stick click",
+          "rs"
+        ],
+        [
+          "D-pad up",
+          "up"
+        ],
+        [
+          "D-pad down",
+          "down"
+        ],
+        [
+          "D-pad left",
+          "left"
+        ],
+        [
+          "D-pad right",
+          "right"
+        ]
+      ],
+      "purpose": "What pressing Y does in the game",
+      "source": "the launcher's xinput1_4.dll beside the emulator (gamelauncher/xinput_remap.c) rewrites each XInput read from %LOCALAPPDATA%\\PSUPrivateServer\\controller.ini; the emulator loads xinput1_4.dll from its own folder first (xenia src/xenia/hid/xinput/xinput_input_driver.cc LoadLibraryW) once hid = \"xinput\""
+    },
+    {
+      "id": "button-lb",
+      "tab": "Controller",
+      "label": "Left bumper (LB)",
+      "kind": "button",
+      "target": "remap",
+      "key": "lb",
+      "values": [
+        [
+          "(blank)",
+          "none"
+        ],
+        [
+          "A",
+          "a"
+        ],
+        [
+          "B",
+          "b"
+        ],
+        [
+          "X",
+          "x"
+        ],
+        [
+          "Y",
+          "y"
+        ],
+        [
+          "Left bumper (LB)",
+          "lb"
+        ],
+        [
+          "Right bumper (RB)",
+          "rb"
+        ],
+        [
+          "Left trigger (LT)",
+          "lt"
+        ],
+        [
+          "Right trigger (RT)",
+          "rt"
+        ],
+        [
+          "Back",
+          "back"
+        ],
+        [
+          "Start",
+          "start"
+        ],
+        [
+          "Left stick click",
+          "ls"
+        ],
+        [
+          "Right stick click",
+          "rs"
+        ],
+        [
+          "D-pad up",
+          "up"
+        ],
+        [
+          "D-pad down",
+          "down"
+        ],
+        [
+          "D-pad left",
+          "left"
+        ],
+        [
+          "D-pad right",
+          "right"
+        ]
+      ],
+      "purpose": "What pressing Left bumper (LB) does in the game",
+      "source": "the launcher's xinput1_4.dll beside the emulator (gamelauncher/xinput_remap.c) rewrites each XInput read from %LOCALAPPDATA%\\PSUPrivateServer\\controller.ini; the emulator loads xinput1_4.dll from its own folder first (xenia src/xenia/hid/xinput/xinput_input_driver.cc LoadLibraryW) once hid = \"xinput\""
+    },
+    {
+      "id": "button-rb",
+      "tab": "Controller",
+      "label": "Right bumper (RB)",
+      "kind": "button",
+      "target": "remap",
+      "key": "rb",
+      "values": [
+        [
+          "(blank)",
+          "none"
+        ],
+        [
+          "A",
+          "a"
+        ],
+        [
+          "B",
+          "b"
+        ],
+        [
+          "X",
+          "x"
+        ],
+        [
+          "Y",
+          "y"
+        ],
+        [
+          "Left bumper (LB)",
+          "lb"
+        ],
+        [
+          "Right bumper (RB)",
+          "rb"
+        ],
+        [
+          "Left trigger (LT)",
+          "lt"
+        ],
+        [
+          "Right trigger (RT)",
+          "rt"
+        ],
+        [
+          "Back",
+          "back"
+        ],
+        [
+          "Start",
+          "start"
+        ],
+        [
+          "Left stick click",
+          "ls"
+        ],
+        [
+          "Right stick click",
+          "rs"
+        ],
+        [
+          "D-pad up",
+          "up"
+        ],
+        [
+          "D-pad down",
+          "down"
+        ],
+        [
+          "D-pad left",
+          "left"
+        ],
+        [
+          "D-pad right",
+          "right"
+        ]
+      ],
+      "purpose": "What pressing Right bumper (RB) does in the game",
+      "source": "the launcher's xinput1_4.dll beside the emulator (gamelauncher/xinput_remap.c) rewrites each XInput read from %LOCALAPPDATA%\\PSUPrivateServer\\controller.ini; the emulator loads xinput1_4.dll from its own folder first (xenia src/xenia/hid/xinput/xinput_input_driver.cc LoadLibraryW) once hid = \"xinput\""
+    },
+    {
+      "id": "button-lt",
+      "tab": "Controller",
+      "label": "Left trigger (LT)",
+      "kind": "button",
+      "target": "remap",
+      "key": "lt",
+      "values": [
+        [
+          "(blank)",
+          "none"
+        ],
+        [
+          "A",
+          "a"
+        ],
+        [
+          "B",
+          "b"
+        ],
+        [
+          "X",
+          "x"
+        ],
+        [
+          "Y",
+          "y"
+        ],
+        [
+          "Left bumper (LB)",
+          "lb"
+        ],
+        [
+          "Right bumper (RB)",
+          "rb"
+        ],
+        [
+          "Left trigger (LT)",
+          "lt"
+        ],
+        [
+          "Right trigger (RT)",
+          "rt"
+        ],
+        [
+          "Back",
+          "back"
+        ],
+        [
+          "Start",
+          "start"
+        ],
+        [
+          "Left stick click",
+          "ls"
+        ],
+        [
+          "Right stick click",
+          "rs"
+        ],
+        [
+          "D-pad up",
+          "up"
+        ],
+        [
+          "D-pad down",
+          "down"
+        ],
+        [
+          "D-pad left",
+          "left"
+        ],
+        [
+          "D-pad right",
+          "right"
+        ]
+      ],
+      "purpose": "What pressing Left trigger (LT) does in the game",
+      "source": "the launcher's xinput1_4.dll beside the emulator (gamelauncher/xinput_remap.c) rewrites each XInput read from %LOCALAPPDATA%\\PSUPrivateServer\\controller.ini; the emulator loads xinput1_4.dll from its own folder first (xenia src/xenia/hid/xinput/xinput_input_driver.cc LoadLibraryW) once hid = \"xinput\""
+    },
+    {
+      "id": "button-rt",
+      "tab": "Controller",
+      "label": "Right trigger (RT)",
+      "kind": "button",
+      "target": "remap",
+      "key": "rt",
+      "values": [
+        [
+          "(blank)",
+          "none"
+        ],
+        [
+          "A",
+          "a"
+        ],
+        [
+          "B",
+          "b"
+        ],
+        [
+          "X",
+          "x"
+        ],
+        [
+          "Y",
+          "y"
+        ],
+        [
+          "Left bumper (LB)",
+          "lb"
+        ],
+        [
+          "Right bumper (RB)",
+          "rb"
+        ],
+        [
+          "Left trigger (LT)",
+          "lt"
+        ],
+        [
+          "Right trigger (RT)",
+          "rt"
+        ],
+        [
+          "Back",
+          "back"
+        ],
+        [
+          "Start",
+          "start"
+        ],
+        [
+          "Left stick click",
+          "ls"
+        ],
+        [
+          "Right stick click",
+          "rs"
+        ],
+        [
+          "D-pad up",
+          "up"
+        ],
+        [
+          "D-pad down",
+          "down"
+        ],
+        [
+          "D-pad left",
+          "left"
+        ],
+        [
+          "D-pad right",
+          "right"
+        ]
+      ],
+      "purpose": "What pressing Right trigger (RT) does in the game",
+      "source": "the launcher's xinput1_4.dll beside the emulator (gamelauncher/xinput_remap.c) rewrites each XInput read from %LOCALAPPDATA%\\PSUPrivateServer\\controller.ini; the emulator loads xinput1_4.dll from its own folder first (xenia src/xenia/hid/xinput/xinput_input_driver.cc LoadLibraryW) once hid = \"xinput\""
+    },
+    {
+      "id": "button-back",
+      "tab": "Controller",
+      "label": "Back",
+      "kind": "button",
+      "target": "remap",
+      "key": "back",
+      "values": [
+        [
+          "(blank)",
+          "none"
+        ],
+        [
+          "A",
+          "a"
+        ],
+        [
+          "B",
+          "b"
+        ],
+        [
+          "X",
+          "x"
+        ],
+        [
+          "Y",
+          "y"
+        ],
+        [
+          "Left bumper (LB)",
+          "lb"
+        ],
+        [
+          "Right bumper (RB)",
+          "rb"
+        ],
+        [
+          "Left trigger (LT)",
+          "lt"
+        ],
+        [
+          "Right trigger (RT)",
+          "rt"
+        ],
+        [
+          "Back",
+          "back"
+        ],
+        [
+          "Start",
+          "start"
+        ],
+        [
+          "Left stick click",
+          "ls"
+        ],
+        [
+          "Right stick click",
+          "rs"
+        ],
+        [
+          "D-pad up",
+          "up"
+        ],
+        [
+          "D-pad down",
+          "down"
+        ],
+        [
+          "D-pad left",
+          "left"
+        ],
+        [
+          "D-pad right",
+          "right"
+        ]
+      ],
+      "purpose": "What pressing Back does in the game",
+      "source": "the launcher's xinput1_4.dll beside the emulator (gamelauncher/xinput_remap.c) rewrites each XInput read from %LOCALAPPDATA%\\PSUPrivateServer\\controller.ini; the emulator loads xinput1_4.dll from its own folder first (xenia src/xenia/hid/xinput/xinput_input_driver.cc LoadLibraryW) once hid = \"xinput\""
+    },
+    {
+      "id": "button-start",
+      "tab": "Controller",
+      "label": "Start",
+      "kind": "button",
+      "target": "remap",
+      "key": "start",
+      "values": [
+        [
+          "(blank)",
+          "none"
+        ],
+        [
+          "A",
+          "a"
+        ],
+        [
+          "B",
+          "b"
+        ],
+        [
+          "X",
+          "x"
+        ],
+        [
+          "Y",
+          "y"
+        ],
+        [
+          "Left bumper (LB)",
+          "lb"
+        ],
+        [
+          "Right bumper (RB)",
+          "rb"
+        ],
+        [
+          "Left trigger (LT)",
+          "lt"
+        ],
+        [
+          "Right trigger (RT)",
+          "rt"
+        ],
+        [
+          "Back",
+          "back"
+        ],
+        [
+          "Start",
+          "start"
+        ],
+        [
+          "Left stick click",
+          "ls"
+        ],
+        [
+          "Right stick click",
+          "rs"
+        ],
+        [
+          "D-pad up",
+          "up"
+        ],
+        [
+          "D-pad down",
+          "down"
+        ],
+        [
+          "D-pad left",
+          "left"
+        ],
+        [
+          "D-pad right",
+          "right"
+        ]
+      ],
+      "purpose": "What pressing Start does in the game",
+      "source": "the launcher's xinput1_4.dll beside the emulator (gamelauncher/xinput_remap.c) rewrites each XInput read from %LOCALAPPDATA%\\PSUPrivateServer\\controller.ini; the emulator loads xinput1_4.dll from its own folder first (xenia src/xenia/hid/xinput/xinput_input_driver.cc LoadLibraryW) once hid = \"xinput\""
+    },
+    {
+      "id": "button-ls",
+      "tab": "Controller",
+      "label": "Left stick click",
+      "kind": "button",
+      "target": "remap",
+      "key": "ls",
+      "values": [
+        [
+          "(blank)",
+          "none"
+        ],
+        [
+          "A",
+          "a"
+        ],
+        [
+          "B",
+          "b"
+        ],
+        [
+          "X",
+          "x"
+        ],
+        [
+          "Y",
+          "y"
+        ],
+        [
+          "Left bumper (LB)",
+          "lb"
+        ],
+        [
+          "Right bumper (RB)",
+          "rb"
+        ],
+        [
+          "Left trigger (LT)",
+          "lt"
+        ],
+        [
+          "Right trigger (RT)",
+          "rt"
+        ],
+        [
+          "Back",
+          "back"
+        ],
+        [
+          "Start",
+          "start"
+        ],
+        [
+          "Left stick click",
+          "ls"
+        ],
+        [
+          "Right stick click",
+          "rs"
+        ],
+        [
+          "D-pad up",
+          "up"
+        ],
+        [
+          "D-pad down",
+          "down"
+        ],
+        [
+          "D-pad left",
+          "left"
+        ],
+        [
+          "D-pad right",
+          "right"
+        ]
+      ],
+      "purpose": "What pressing Left stick click does in the game",
+      "source": "the launcher's xinput1_4.dll beside the emulator (gamelauncher/xinput_remap.c) rewrites each XInput read from %LOCALAPPDATA%\\PSUPrivateServer\\controller.ini; the emulator loads xinput1_4.dll from its own folder first (xenia src/xenia/hid/xinput/xinput_input_driver.cc LoadLibraryW) once hid = \"xinput\""
+    },
+    {
+      "id": "button-rs",
+      "tab": "Controller",
+      "label": "Right stick click",
+      "kind": "button",
+      "target": "remap",
+      "key": "rs",
+      "values": [
+        [
+          "(blank)",
+          "none"
+        ],
+        [
+          "A",
+          "a"
+        ],
+        [
+          "B",
+          "b"
+        ],
+        [
+          "X",
+          "x"
+        ],
+        [
+          "Y",
+          "y"
+        ],
+        [
+          "Left bumper (LB)",
+          "lb"
+        ],
+        [
+          "Right bumper (RB)",
+          "rb"
+        ],
+        [
+          "Left trigger (LT)",
+          "lt"
+        ],
+        [
+          "Right trigger (RT)",
+          "rt"
+        ],
+        [
+          "Back",
+          "back"
+        ],
+        [
+          "Start",
+          "start"
+        ],
+        [
+          "Left stick click",
+          "ls"
+        ],
+        [
+          "Right stick click",
+          "rs"
+        ],
+        [
+          "D-pad up",
+          "up"
+        ],
+        [
+          "D-pad down",
+          "down"
+        ],
+        [
+          "D-pad left",
+          "left"
+        ],
+        [
+          "D-pad right",
+          "right"
+        ]
+      ],
+      "purpose": "What pressing Right stick click does in the game",
+      "source": "the launcher's xinput1_4.dll beside the emulator (gamelauncher/xinput_remap.c) rewrites each XInput read from %LOCALAPPDATA%\\PSUPrivateServer\\controller.ini; the emulator loads xinput1_4.dll from its own folder first (xenia src/xenia/hid/xinput/xinput_input_driver.cc LoadLibraryW) once hid = \"xinput\""
+    },
+    {
+      "id": "button-up",
+      "tab": "Controller",
+      "label": "D-pad up",
+      "kind": "button",
+      "target": "remap",
+      "key": "up",
+      "values": [
+        [
+          "(blank)",
+          "none"
+        ],
+        [
+          "A",
+          "a"
+        ],
+        [
+          "B",
+          "b"
+        ],
+        [
+          "X",
+          "x"
+        ],
+        [
+          "Y",
+          "y"
+        ],
+        [
+          "Left bumper (LB)",
+          "lb"
+        ],
+        [
+          "Right bumper (RB)",
+          "rb"
+        ],
+        [
+          "Left trigger (LT)",
+          "lt"
+        ],
+        [
+          "Right trigger (RT)",
+          "rt"
+        ],
+        [
+          "Back",
+          "back"
+        ],
+        [
+          "Start",
+          "start"
+        ],
+        [
+          "Left stick click",
+          "ls"
+        ],
+        [
+          "Right stick click",
+          "rs"
+        ],
+        [
+          "D-pad up",
+          "up"
+        ],
+        [
+          "D-pad down",
+          "down"
+        ],
+        [
+          "D-pad left",
+          "left"
+        ],
+        [
+          "D-pad right",
+          "right"
+        ]
+      ],
+      "purpose": "What pressing D-pad up does in the game",
+      "source": "the launcher's xinput1_4.dll beside the emulator (gamelauncher/xinput_remap.c) rewrites each XInput read from %LOCALAPPDATA%\\PSUPrivateServer\\controller.ini; the emulator loads xinput1_4.dll from its own folder first (xenia src/xenia/hid/xinput/xinput_input_driver.cc LoadLibraryW) once hid = \"xinput\""
+    },
+    {
+      "id": "button-down",
+      "tab": "Controller",
+      "label": "D-pad down",
+      "kind": "button",
+      "target": "remap",
+      "key": "down",
+      "values": [
+        [
+          "(blank)",
+          "none"
+        ],
+        [
+          "A",
+          "a"
+        ],
+        [
+          "B",
+          "b"
+        ],
+        [
+          "X",
+          "x"
+        ],
+        [
+          "Y",
+          "y"
+        ],
+        [
+          "Left bumper (LB)",
+          "lb"
+        ],
+        [
+          "Right bumper (RB)",
+          "rb"
+        ],
+        [
+          "Left trigger (LT)",
+          "lt"
+        ],
+        [
+          "Right trigger (RT)",
+          "rt"
+        ],
+        [
+          "Back",
+          "back"
+        ],
+        [
+          "Start",
+          "start"
+        ],
+        [
+          "Left stick click",
+          "ls"
+        ],
+        [
+          "Right stick click",
+          "rs"
+        ],
+        [
+          "D-pad up",
+          "up"
+        ],
+        [
+          "D-pad down",
+          "down"
+        ],
+        [
+          "D-pad left",
+          "left"
+        ],
+        [
+          "D-pad right",
+          "right"
+        ]
+      ],
+      "purpose": "What pressing D-pad down does in the game",
+      "source": "the launcher's xinput1_4.dll beside the emulator (gamelauncher/xinput_remap.c) rewrites each XInput read from %LOCALAPPDATA%\\PSUPrivateServer\\controller.ini; the emulator loads xinput1_4.dll from its own folder first (xenia src/xenia/hid/xinput/xinput_input_driver.cc LoadLibraryW) once hid = \"xinput\""
+    },
+    {
+      "id": "button-left",
+      "tab": "Controller",
+      "label": "D-pad left",
+      "kind": "button",
+      "target": "remap",
+      "key": "left",
+      "values": [
+        [
+          "(blank)",
+          "none"
+        ],
+        [
+          "A",
+          "a"
+        ],
+        [
+          "B",
+          "b"
+        ],
+        [
+          "X",
+          "x"
+        ],
+        [
+          "Y",
+          "y"
+        ],
+        [
+          "Left bumper (LB)",
+          "lb"
+        ],
+        [
+          "Right bumper (RB)",
+          "rb"
+        ],
+        [
+          "Left trigger (LT)",
+          "lt"
+        ],
+        [
+          "Right trigger (RT)",
+          "rt"
+        ],
+        [
+          "Back",
+          "back"
+        ],
+        [
+          "Start",
+          "start"
+        ],
+        [
+          "Left stick click",
+          "ls"
+        ],
+        [
+          "Right stick click",
+          "rs"
+        ],
+        [
+          "D-pad up",
+          "up"
+        ],
+        [
+          "D-pad down",
+          "down"
+        ],
+        [
+          "D-pad left",
+          "left"
+        ],
+        [
+          "D-pad right",
+          "right"
+        ]
+      ],
+      "purpose": "What pressing D-pad left does in the game",
+      "source": "the launcher's xinput1_4.dll beside the emulator (gamelauncher/xinput_remap.c) rewrites each XInput read from %LOCALAPPDATA%\\PSUPrivateServer\\controller.ini; the emulator loads xinput1_4.dll from its own folder first (xenia src/xenia/hid/xinput/xinput_input_driver.cc LoadLibraryW) once hid = \"xinput\""
+    },
+    {
+      "id": "button-right",
+      "tab": "Controller",
+      "label": "D-pad right",
+      "kind": "button",
+      "target": "remap",
+      "key": "right",
+      "values": [
+        [
+          "(blank)",
+          "none"
+        ],
+        [
+          "A",
+          "a"
+        ],
+        [
+          "B",
+          "b"
+        ],
+        [
+          "X",
+          "x"
+        ],
+        [
+          "Y",
+          "y"
+        ],
+        [
+          "Left bumper (LB)",
+          "lb"
+        ],
+        [
+          "Right bumper (RB)",
+          "rb"
+        ],
+        [
+          "Left trigger (LT)",
+          "lt"
+        ],
+        [
+          "Right trigger (RT)",
+          "rt"
+        ],
+        [
+          "Back",
+          "back"
+        ],
+        [
+          "Start",
+          "start"
+        ],
+        [
+          "Left stick click",
+          "ls"
+        ],
+        [
+          "Right stick click",
+          "rs"
+        ],
+        [
+          "D-pad up",
+          "up"
+        ],
+        [
+          "D-pad down",
+          "down"
+        ],
+        [
+          "D-pad left",
+          "left"
+        ],
+        [
+          "D-pad right",
+          "right"
+        ]
+      ],
+      "purpose": "What pressing D-pad right does in the game",
+      "source": "the launcher's xinput1_4.dll beside the emulator (gamelauncher/xinput_remap.c) rewrites each XInput read from %LOCALAPPDATA%\\PSUPrivateServer\\controller.ini; the emulator loads xinput1_4.dll from its own folder first (xenia src/xenia/hid/xinput/xinput_input_driver.cc LoadLibraryW) once hid = \"xinput\""
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+ "sheet": "boss_motions",
+ "about": "Each boss's motion lists per part (0 head, 1 body, 2 tail), from its Think*.ynr: steps [start second, motion number]. A move names one list per part; the offline server (823B5630) merges them by time into the action's 10 slots {time, part, motion}.",
+ "columns": [
+  "id",
+  "boss",
+  "part",
+  "index",
+  "steps"
+ ],
+ "rows": [
+  {
+   "id": "de-ragan-head-1",
+   "boss": "de-ragan",
+   "part": 0,
+   "index": 1,
+   "steps": [
+    [
+     0.0,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "de-ragan-head-2",
+   "boss": "de-ragan",
+   "part": 0,
+   "index": 2,
+   "steps": [
+    [
+     0.0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragan-head-3",
+   "boss": "de-ragan",
+   "part": 0,
+   "index": 3,
+   "steps": [
+    [
+     0.0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragan-head-4",
+   "boss": "de-ragan",
+   "part": 0,
+   "index": 4,
+   "steps": [
+    [
+     0.0,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "de-ragan-head-5",
+   "boss": "de-ragan",
+   "part": 0,
+   "index": 5,
+   "steps": [
+    [
+     0.0,
+     6
+    ]
+   ]
+  },
+  {
+   "id": "de-ragan-head-6",
+   "boss": "de-ragan",
+   "part": 0,
+   "index": 6,
+   "steps": [
+    [
+     0.0,
+     7
+    ]
+   ]
+  },
+  {
+   "id": "de-ragan-body-1",
+   "boss": "de-ragan",
+   "part": 1,
+   "index": 1,
+   "steps": [
+    [
+     0.0,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "de-ragan-body-2",
+   "boss": "de-ragan",
+   "part": 1,
+   "index": 2,
+   "steps": [
+    [
+     0.0,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "de-ragan-body-3",
+   "boss": "de-ragan",
+   "part": 1,
+   "index": 3,
+   "steps": [
+    [
+     0.0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragan-body-4",
+   "boss": "de-ragan",
+   "part": 1,
+   "index": 4,
+   "steps": [
+    [
+     0.0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragan-body-5",
+   "boss": "de-ragan",
+   "part": 1,
+   "index": 5,
+   "steps": [
+    [
+     0.0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragan-body-6",
+   "boss": "de-ragan",
+   "part": 1,
+   "index": 6,
+   "steps": [
+    [
+     0.0,
+     6
+    ]
+   ]
+  },
+  {
+   "id": "de-ragan-tail-1",
+   "boss": "de-ragan",
+   "part": 2,
+   "index": 1,
+   "steps": [
+    [
+     2.0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragan-tail-2",
+   "boss": "de-ragan",
+   "part": 2,
+   "index": 2,
+   "steps": [
+    [
+     2.0,
+     1
+    ]
+   ]
+  }
+ ]
+}

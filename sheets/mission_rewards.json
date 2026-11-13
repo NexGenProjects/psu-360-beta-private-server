@@ -1,0 +1,374 @@
+{
+  "sheet": "mission_rewards",
+  "about": "What a mission can reward at each rank, edited on the flow chart. One row = one reward. At the end 3 rows of the rank are chosen and every player in the mission gets them. These first rows are items already in the loot tables, a starting set to change on the chart.",
+  "columns": [
+    "id",
+    "mission",
+    "rank",
+    "item",
+    "name",
+    "source"
+  ],
+  "rows": [
+    {
+      "id": "up-s-star-atomizer",
+      "mission": "unsafe-passage",
+      "rank": "S",
+      "item": "03010300",
+      "name": "Star Atomizer",
+      "source": "starting set, change it on the chart"
+    },
+    {
+      "id": "up-s-moon-atomizer-x",
+      "mission": "unsafe-passage",
+      "rank": "S",
+      "item": "03010800",
+      "name": "Moon Atomizer X",
+      "source": "starting set, change it on the chart"
+    },
+    {
+      "id": "up-s-scape-doll",
+      "mission": "unsafe-passage",
+      "rank": "S",
+      "item": "03010900",
+      "name": "Scape Doll",
+      "source": "starting set, change it on the chart"
+    },
+    {
+      "id": "up-s-dimate",
+      "mission": "unsafe-passage",
+      "rank": "S",
+      "item": "03010100",
+      "name": "Dimate",
+      "source": "starting set, change it on the chart"
+    },
+    {
+      "id": "up-a-dimate",
+      "mission": "unsafe-passage",
+      "rank": "A",
+      "item": "03010100",
+      "name": "Dimate",
+      "source": "starting set, change it on the chart"
+    },
+    {
+      "id": "up-a-star-atomizer",
+      "mission": "unsafe-passage",
+      "rank": "A",
+      "item": "03010300",
+      "name": "Star Atomizer",
+      "source": "starting set, change it on the chart"
+    },
+    {
+      "id": "up-a-photon-charge",
+      "mission": "unsafe-passage",
+      "rank": "A",
+      "item": "03020000",
+      "name": "Photon Charge",
+      "source": "starting set, change it on the chart"
+    },
+    {
+      "id": "up-a-monomate",
+      "mission": "unsafe-passage",
+      "rank": "A",
+      "item": "03010000",
+      "name": "Monomate",
+      "source": "starting set, change it on the chart"
+    },
+    {
+      "id": "up-b-dimate",
+      "mission": "unsafe-passage",
+      "rank": "B",
+      "item": "03010100",
+      "name": "Dimate",
+      "source": "starting set, change it on the chart"
+    },
+    {
+      "id": "up-b-photon-charge",
+      "mission": "unsafe-passage",
+      "rank": "B",
+      "item": "03020000",
+      "name": "Photon Charge",
+      "source": "starting set, change it on the chart"
+    },
+    {
+      "id": "up-b-monomate",
+      "mission": "unsafe-passage",
+      "rank": "B",
+      "item": "03010000",
+      "name": "Monomate",
+      "source": "starting set, change it on the chart"
+    },
+    {
+      "id": "up-c-monomate",
+      "mission": "unsafe-passage",
+      "rank": "C",
+      "item": "03010000",
+      "name": "Monomate",
+      "source": "starting set, change it on the chart"
+    },
+    {
+      "id": "up-c-photon-charge",
+      "mission": "unsafe-passage",
+      "rank": "C",
+      "item": "03020000",
+      "name": "Photon Charge",
+      "source": "starting set, change it on the chart"
+    },
+    {
+      "id": "up-c-dimate",
+      "mission": "unsafe-passage",
+      "rank": "C",
+      "item": "03010100",
+      "name": "Dimate",
+      "source": "starting set, change it on the chart"
+    },
+    {
+      "id": "up-f-monomate",
+      "mission": "unsafe-passage",
+      "rank": "F",
+      "item": "03010000",
+      "name": "Monomate",
+      "source": "starting set, change it on the chart"
+    },
+    {
+      "id": "mc-s-koltova-sandwich",
+      "mission": "mad-creatures",
+      "rank": "S",
+      "item": "0f011000",
+      "name": "Koltova Sandwich",
+      "source": "re-psupedia Mad_Creatures: what the meadow's boxes give (Koltova Sandwich, Fruit Juice, Koltova Juice, Kubara Wood, Sunflower); a starting set to change on the chart"
+    },
+    {
+      "id": "mc-s-koltova-juice",
+      "mission": "mad-creatures",
+      "rank": "S",
+      "item": "0f010200",
+      "name": "Koltova Juice",
+      "source": "re-psupedia Mad_Creatures: what the meadow's boxes give (Koltova Sandwich, Fruit Juice, Koltova Juice, Kubara Wood, Sunflower); a starting set to change on the chart"
+    },
+    {
+      "id": "mc-s-kubara-wood",
+      "mission": "mad-creatures",
+      "rank": "S",
+      "item": "07100900",
+      "name": "Kubara Wood",
+      "source": "re-psupedia Mad_Creatures: what the meadow's boxes give (Koltova Sandwich, Fruit Juice, Koltova Juice, Kubara Wood, Sunflower); a starting set to change on the chart"
+    },
+    {
+      "id": "mc-s-dimate",
+      "mission": "mad-creatures",
+      "rank": "S",
+      "item": "03010100",
+      "name": "Dimate",
+      "source": "re-psupedia Mad_Creatures: what the meadow's boxes give (Koltova Sandwich, Fruit Juice, Koltova Juice, Kubara Wood, Sunflower); a starting set to change on the chart"
+    },
+    {
+      "id": "mc-a-koltova-juice",
+      "mission": "mad-creatures",
+      "rank": "A",
+      "item": "0f010200",
+      "name": "Koltova Juice",
+      "source": "re-psupedia Mad_Creatures: what the meadow's boxes give (Koltova Sandwich, Fruit Juice, Koltova Juice, Kubara Wood, Sunflower); a starting set to change on the chart"
+    },
+    {
+      "id": "mc-a-fruit-juice",
+      "mission": "mad-creatures",
+      "rank": "A",
+      "item": "0f010000",
+      "name": "Fruit Juice",
+      "source": "re-psupedia Mad_Creatures: what the meadow's boxes give (Koltova Sandwich, Fruit Juice, Koltova Juice, Kubara Wood, Sunflower); a starting set to change on the chart"
+    },
+    {
+      "id": "mc-a-kubara-wood",
+      "mission": "mad-creatures",
+      "rank": "A",
+      "item": "07100900",
+      "name": "Kubara Wood",
+      "source": "re-psupedia Mad_Creatures: what the meadow's boxes give (Koltova Sandwich, Fruit Juice, Koltova Juice, Kubara Wood, Sunflower); a starting set to change on the chart"
+    },
+    {
+      "id": "mc-a-monomate",
+      "mission": "mad-creatures",
+      "rank": "A",
+      "item": "03010000",
+      "name": "Monomate",
+      "source": "re-psupedia Mad_Creatures: what the meadow's boxes give (Koltova Sandwich, Fruit Juice, Koltova Juice, Kubara Wood, Sunflower); a starting set to change on the chart"
+    },
+    {
+      "id": "mc-b-fruit-juice",
+      "mission": "mad-creatures",
+      "rank": "B",
+      "item": "0f010000",
+      "name": "Fruit Juice",
+      "source": "re-psupedia Mad_Creatures: what the meadow's boxes give (Koltova Sandwich, Fruit Juice, Koltova Juice, Kubara Wood, Sunflower); a starting set to change on the chart"
+    },
+    {
+      "id": "mc-b-sunflower",
+      "mission": "mad-creatures",
+      "rank": "B",
+      "item": "0b010700",
+      "name": "Sunflower",
+      "source": "re-psupedia Mad_Creatures: what the meadow's boxes give (Koltova Sandwich, Fruit Juice, Koltova Juice, Kubara Wood, Sunflower); a starting set to change on the chart"
+    },
+    {
+      "id": "mc-b-monomate",
+      "mission": "mad-creatures",
+      "rank": "B",
+      "item": "03010000",
+      "name": "Monomate",
+      "source": "re-psupedia Mad_Creatures: what the meadow's boxes give (Koltova Sandwich, Fruit Juice, Koltova Juice, Kubara Wood, Sunflower); a starting set to change on the chart"
+    },
+    {
+      "id": "mc-c-fruit-juice",
+      "mission": "mad-creatures",
+      "rank": "C",
+      "item": "0f010000",
+      "name": "Fruit Juice",
+      "source": "re-psupedia Mad_Creatures: what the meadow's boxes give (Koltova Sandwich, Fruit Juice, Koltova Juice, Kubara Wood, Sunflower); a starting set to change on the chart"
+    },
+    {
+      "id": "mc-c-monomate",
+      "mission": "mad-creatures",
+      "rank": "C",
+      "item": "03010000",
+      "name": "Monomate",
+      "source": "re-psupedia Mad_Creatures: what the meadow's boxes give (Koltova Sandwich, Fruit Juice, Koltova Juice, Kubara Wood, Sunflower); a starting set to change on the chart"
+    },
+    {
+      "id": "mc-c-photon-charge",
+      "mission": "mad-creatures",
+      "rank": "C",
+      "item": "03020000",
+      "name": "Photon Charge",
+      "source": "re-psupedia Mad_Creatures: what the meadow's boxes give (Koltova Sandwich, Fruit Juice, Koltova Juice, Kubara Wood, Sunflower); a starting set to change on the chart"
+    },
+    {
+      "id": "mc-f-monomate",
+      "mission": "mad-creatures",
+      "rank": "F",
+      "item": "03010000",
+      "name": "Monomate",
+      "source": "re-psupedia Mad_Creatures: what the meadow's boxes give (Koltova Sandwich, Fruit Juice, Koltova Juice, Kubara Wood, Sunflower); a starting set to change on the chart"
+    },
+    {
+      "id": "po-s-giganite",
+      "mission": "plains-overlord",
+      "rank": "S",
+      "item": "07030100",
+      "name": "Giganite",
+      "source": "re-psupedia.info Plains_Overlord: what the meadow's boxes give at mission LV C-A (Meganite, Giganite, Par Wood, Par Ash) and De Ragan's [B] Megaline; a starting set to change on the chart"
+    },
+    {
+      "id": "po-s-par-ash",
+      "mission": "plains-overlord",
+      "rank": "S",
+      "item": "07100100",
+      "name": "Par Ash",
+      "source": "re-psupedia.info Plains_Overlord: what the meadow's boxes give at mission LV C-A (Meganite, Giganite, Par Wood, Par Ash) and De Ragan's [B] Megaline; a starting set to change on the chart"
+    },
+    {
+      "id": "po-s-megaline",
+      "mission": "plains-overlord",
+      "rank": "S",
+      "item": "02010300",
+      "name": "Megaline",
+      "source": "re-psupedia.info Plains_Overlord: what the meadow's boxes give at mission LV C-A (Meganite, Giganite, Par Wood, Par Ash) and De Ragan's [B] Megaline; a starting set to change on the chart"
+    },
+    {
+      "id": "po-s-dimate",
+      "mission": "plains-overlord",
+      "rank": "S",
+      "item": "03010100",
+      "name": "Dimate",
+      "source": "re-psupedia.info Plains_Overlord: what the meadow's boxes give at mission LV C-A (Meganite, Giganite, Par Wood, Par Ash) and De Ragan's [B] Megaline; a starting set to change on the chart"
+    },
+    {
+      "id": "po-a-meganite",
+      "mission": "plains-overlord",
+      "rank": "A",
+      "item": "07030000",
+      "name": "Meganite",
+      "source": "re-psupedia.info Plains_Overlord: what the meadow's boxes give at mission LV C-A (Meganite, Giganite, Par Wood, Par Ash) and De Ragan's [B] Megaline; a starting set to change on the chart"
+    },
+    {
+      "id": "po-a-par-wood",
+      "mission": "plains-overlord",
+      "rank": "A",
+      "item": "07100000",
+      "name": "Par Wood",
+      "source": "re-psupedia.info Plains_Overlord: what the meadow's boxes give at mission LV C-A (Meganite, Giganite, Par Wood, Par Ash) and De Ragan's [B] Megaline; a starting set to change on the chart"
+    },
+    {
+      "id": "po-a-giganite",
+      "mission": "plains-overlord",
+      "rank": "A",
+      "item": "07030100",
+      "name": "Giganite",
+      "source": "re-psupedia.info Plains_Overlord: what the meadow's boxes give at mission LV C-A (Meganite, Giganite, Par Wood, Par Ash) and De Ragan's [B] Megaline; a starting set to change on the chart"
+    },
+    {
+      "id": "po-a-monomate",
+      "mission": "plains-overlord",
+      "rank": "A",
+      "item": "03010000",
+      "name": "Monomate",
+      "source": "re-psupedia.info Plains_Overlord: what the meadow's boxes give at mission LV C-A (Meganite, Giganite, Par Wood, Par Ash) and De Ragan's [B] Megaline; a starting set to change on the chart"
+    },
+    {
+      "id": "po-b-meganite",
+      "mission": "plains-overlord",
+      "rank": "B",
+      "item": "07030000",
+      "name": "Meganite",
+      "source": "re-psupedia.info Plains_Overlord: what the meadow's boxes give at mission LV C-A (Meganite, Giganite, Par Wood, Par Ash) and De Ragan's [B] Megaline; a starting set to change on the chart"
+    },
+    {
+      "id": "po-b-par-wood",
+      "mission": "plains-overlord",
+      "rank": "B",
+      "item": "07100000",
+      "name": "Par Wood",
+      "source": "re-psupedia.info Plains_Overlord: what the meadow's boxes give at mission LV C-A (Meganite, Giganite, Par Wood, Par Ash) and De Ragan's [B] Megaline; a starting set to change on the chart"
+    },
+    {
+      "id": "po-b-monomate",
+      "mission": "plains-overlord",
+      "rank": "B",
+      "item": "03010000",
+      "name": "Monomate",
+      "source": "re-psupedia.info Plains_Overlord: what the meadow's boxes give at mission LV C-A (Meganite, Giganite, Par Wood, Par Ash) and De Ragan's [B] Megaline; a starting set to change on the chart"
+    },
+    {
+      "id": "po-c-par-wood",
+      "mission": "plains-overlord",
+      "rank": "C",
+      "item": "07100000",
+      "name": "Par Wood",
+      "source": "re-psupedia.info Plains_Overlord: what the meadow's boxes give at mission LV C-A (Meganite, Giganite, Par Wood, Par Ash) and De Ragan's [B] Megaline; a starting set to change on the chart"
+    },
+    {
+      "id": "po-c-monomate",
+      "mission": "plains-overlord",
+      "rank": "C",
+      "item": "03010000",
+      "name": "Monomate",
+      "source": "re-psupedia.info Plains_Overlord: what the meadow's boxes give at mission LV C-A (Meganite, Giganite, Par Wood, Par Ash) and De Ragan's [B] Megaline; a starting set to change on the chart"
+    },
+    {
+      "id": "po-c-photon-charge",
+      "mission": "plains-overlord",
+      "rank": "C",
+      "item": "03020000",
+      "name": "Photon Charge",
+      "source": "re-psupedia.info Plains_Overlord: what the meadow's boxes give at mission LV C-A (Meganite, Giganite, Par Wood, Par Ash) and De Ragan's [B] Megaline; a starting set to change on the chart"
+    },
+    {
+      "id": "po-f-monomate",
+      "mission": "plains-overlord",
+      "rank": "F",
+      "item": "03010000",
+      "name": "Monomate",
+      "source": "re-psupedia.info Plains_Overlord: what the meadow's boxes give at mission LV C-A (Meganite, Giganite, Par Wood, Par Ash) and De Ragan's [B] Megaline; a starting set to change on the chart"
+    }
+  ]
+}

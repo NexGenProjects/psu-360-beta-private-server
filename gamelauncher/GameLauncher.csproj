@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>Game Launcher</AssemblyName>
+    <RootNamespace>GameLauncher</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>PSU Game Launcher</Product>
+    <Nullable>disable</Nullable>
+    <DebugType>none</DebugType>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <Compile Include="Generated\*.cs" />
+    <!-- generated data only (launch flags and ports from the sheets); the server's own code is not used -->
+    <Compile Include="..\server\Generated\XeniaLaunch.g.cs" Link="Shared\XeniaLaunch.g.cs" />
+    <Compile Include="..\server\Generated\Systems.g.cs" Link="Shared\Systems.g.cs" />
+    <Reference Include="System.Web.Extensions" />
+  </ItemGroup>
+</Project>

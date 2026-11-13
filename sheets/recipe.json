@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "mode": "installed",
+  "games": [
+    {
+      "slug": "custom-xenia-psu-private-emu",
+      "role": "primary"
+    }
+  ],
+  "components": [
+    {
+      "id": "main",
+      "fileName": "psu-360-beta-private-server-VERSION.zip",
+      "label": "PSU Private Server",
+      "kind": "main",
+      "required": true
+    }
+  ],
+  "requirements": [],
+  "mappings": [
+    {
+      "component": "main",
+      "from": "patches/",
+      "to": "{game}/patches"
+    },
+    {
+      "component": "main",
+      "from": "dev/",
+      "to": "{game}/dev"
+    },
+    {
+      "component": "main",
+      "from": "gamelauncher/",
+      "to": "{game}"
+    },
+    {
+      "component": "main",
+      "from": "",
+      "to": "{game}/psu-private-server"
+    }
+  ],
+  "launch": {
+    "kind": "exe",
+    "path": "{game}/psu-private-server/PSUPrivateServer.exe",
+    "args": [
+      "--game-dir",
+      "{game}"
+    ]
+  },
+  "runtimeData": [
+    "{localappdata}/PSUPrivateServer"
+  ],
+  "test": {
+    "checks": [
+      "game-started",
+      "server-up",
+      "client-logged-in"
+    ],
+    "programs": [
+      "xenia_canary_netplay.exe"
+    ],
+    "minutes": 5
+  }
+}

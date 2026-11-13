@@ -1,0 +1,513 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using PsuServer.Generated;
+
+namespace PsuServer.Data
+{
+    /// <summary>
+    /// Missions made with the Mission Importer (creator 2026-11-13: "mass import missions"), kept in MongoDB's "&lt;mongo_db&gt;-Missions" database and
+    /// added to the server's own tables as it starts, so they play by the same rules as the sheets' missions (Unsafe Passage, Mad Creatures,
+    /// Plains Overlord): each block is a zone of the C rank's quest, the other ranks play its blocks, enemies wake and roam as their rows say,
+    /// boxes come from the boxes' database, drops from the drops' database. The sheets' missions are never changed here.
+    ///
+    /// Collections: "Missions" (one row a mission), and per mission "&lt;name&gt; - Blocks", "&lt;name&gt; - Enemies", "&lt;name&gt; - Doors",
+    /// "&lt;name&gt; - Rewards". Its boxes are the boxes' database list "&lt;name&gt;", its drops the drops' lists "&lt;name&gt; - C" and so on.
+    /// </summary>
+    public static class ImportedMissions
+    {
+        public const string Database = "-Missions", MissionList = "Missions";
+        public static readonly string[] Ranks = { "C", "B", "A", "S", "S2" };
+        public static readonly List<string> Loaded = new List<string>();
+        /// <summary>Imported missions whose drop lists the importer wrote: the server leaves them as they are (no rows added from the sheets).</summary>
+        public static readonly HashSet<string> OwnDrops = new HashSet<string>();
+
+        /// <summary>The server's own missions the importer saved over (creator 2026-11-13: "allow me to save over the server's own"), and their place slugs.</summary>
+        public static readonly HashSet<string> Replaced = new HashSet<string>(), ReplacedSlugs = new HashSet<string>();
+
+        static readonly Dictionary<string, string> boxLists = new Dictionary<string, string>();
+
+        /// <summary>The place id a mission's block gets: "ruins-run-2".</summary>
+        public static string Slug(string name)
+        {
+            var s = new string(name.ToLowerInvariant().Select(c => char.IsLetterOrDigit(c) ? c : '-').ToArray());
+            while (s.Contains("--")) s = s.Replace("--", "-");
+            return s.Trim('-');
+        }
+
+        static string Text(Dictionary<string, object> d, string k, string otherwise = "") => d != null && d.TryGetValue(k, out var v) && v != null ? Convert.ToString(v, CultureInfo.InvariantCulture) : otherwise;
+        static double Num(Dictionary<string, object> d, string k, double otherwise = 0)
+        {
+            if (d == null || !d.TryGetValue(k, out var v) || v == null) return otherwise;
+            try { return Convert.ToDouble(v, CultureInfo.InvariantCulture); } catch { return otherwise; }
+        }
+        static float F(Dictionary<string, object> d, string k, double otherwise = 0) => (float)Num(d, k, otherwise);
+        static int I(Dictionary<string, object> d, string k, int otherwise = 0) => (int)Math.Round(Num(d, k, otherwise));
+        static List<Dictionary<string, object>> List(Dictionary<string, object> d, string k) =>
+            d != null && d.TryGetValue(k, out var v) && v is List<object> l ? l.OfType<Dictionary<string, object>>().ToList() : new List<Dictionary<string, object>>();
+
+        /// <summary>Reads every enabled mission of the database and adds its rows. A mission with a problem is left out whole, and the log says why.</summary>
+        public static void Load(MongoLite db, MongoLite boxes)
+        {
+            List<Dictionary<string, object>> missions;
+            try { missions = db.All(MissionList); }
+            catch (Exception e) { Log.Warn("imported missions: " + MissionList + " unreadable (" + e.Message + ")"); return; }
+            foreach (var m in missions.OrderBy(m => Text(m, "_id")))
+            {
+                string name = Text(m, "_id");
+                if (name.Length == 0 || Text(m, "enabled", "True").Equals("False", StringComparison.OrdinalIgnoreCase)) continue;
+                if (Text(m, "replaces").Equals("True", StringComparison.OrdinalIgnoreCase))
+                {
+                    try { Over(m, db, boxes); }
+                    catch (Exception e) { Log.Warn("imported missions: your version of " + name + " left out, the server's own plays: " + e.Message); }
+                    continue;
+                }
+                try
+                {
+                    var rows = Build(m, db, boxes);
+                    Add(rows);
+                    Loaded.Add(name);
+                    if (Text(m, "ownDrops").Equals("True", StringComparison.OrdinalIgnoreCase)) OwnDrops.Add(name);
+                    Log.Info("imported missions: " + name + " (" + rows.Maps.Count + " blocks, " + rows.Missions.Count + " ranks, " + rows.Spawns.Count + " enemy groups, " + rows.Boxes.Count + " boxes)");
+                }
+                catch (Exception e) { Log.Warn("imported missions: " + name + " left out: " + e.Message); }
+            }
+        }
+
+        public sealed class Rows
+        {
+            public List<Zones.Map> Maps = new List<Zones.Map>();
+            public List<Counters.Mission> Missions = new List<Counters.Mission>();
+            public List<Zones.Spawn> Spawns = new List<Zones.Spawn>();
+            public List<Zones.Box> Boxes = new List<Zones.Box>();
+            public List<Zones.BlockDoor> BlockDoors = new List<Zones.BlockDoor>();
+            public List<Zones.MapDoor> MapDoors = new List<Zones.MapDoor>();
+            public List<Zones.Teleporter> Teleporters = new List<Zones.Teleporter>();
+            public List<Zones.Reward> Rewards = new List<Zones.Reward>();
+            public List<Counters.Row> CounterRows = new List<Counters.Row>();
+            public List<Zones.Door> Doors = new List<Zones.Door>();
+            public List<Shops.Row> Npcs = new List<Shops.Row>();
+        }
+
+        static readonly float[] DoorBox = { 10, 48, 30, 20 }, DoorMove = { 0, 0, 40 }, CameraBox = { 0, 150, 20, 150 }, CameraMove = { 0, 30, -150 };
+
+        /// <summary>A map file's area and number: xf_sn_sn1200_00 is area "sn" (6 in the game's table at 8271AC18), map 1200.</summary>
+        public static readonly string[] Areas = { "99", "00", "cg", "cx", "cy", "cz", "sn", "sp", "ss", "sb", "mf", "sf", "sc", "mc", "sl", "sk", "si", "st", "sm", "sv", "sd", "sr", "cm", "bs" };
+
+        public static Rows Build(Dictionary<string, object> m, MongoLite db, MongoLite boxes)
+        {
+            string name = Text(m, "_id"), slug = Slug(name), city = Text(m, "city", "Clyez City");
+            int quest = I(m, "quest");
+            if (quest < 1000000) throw new Exception("quest number " + quest + " (the importer gives each mission one from 1030000 up)");
+            if (Zones.Maps.Any(x => x.Quest == quest) || Generated.Counters.Missions.Any(x => x.Quest / 10 == quest / 10))
+                throw new Exception("quest number " + quest + " is already used");
+            if (Generated.Counters.Missions.Any(x => x.Group == name)) throw new Exception("a mission named " + name + " already exists");
+            var r = new Rows();
+
+            // blocks: one zone each, in order; the last block is the mission's end
+            var blocks = db.All(name + " - Blocks").OrderBy(b => I(b, "block")).ToList();
+            if (blocks.Count == 0) throw new Exception("it has no blocks (" + name + " - Blocks)");
+            for (int i = 0; i < blocks.Count; i++)
+            {
+                var b = blocks[i];
+                string file = Text(b, "map");
+                if (file.Length < 13 || !file.StartsWith("xf_sn_")) throw new Exception("block " + (i + 1) + ": map \"" + file + "\" is not a map file name like xf_sn_sn1200_00");
+                int area = Array.IndexOf(Areas, file.Substring(6, 2));
+                if (area < 0 || !int.TryParse(file.Substring(8, 4), out int mapId)) throw new Exception("block " + (i + 1) + ": map " + file + " has no area in the game's table");
+                r.Maps.Add(new Zones.Map {
+                    Id = slug + "-" + (i + 1), Quest = quest, Zone = i, Area = area, MapId = mapId, Entry = 0, File = file, Name = Text(m, "location", name), Kind = ZoneFiles.MissionKind,
+                    Menu = Clip(Text(m, "location", name), 15), Title = Text(b, "title", "Block " + (i + 1)), Music = I(b, "music", -1),
+                    X = F(b, "x"), Y = F(b, "y"), Z = F(b, "z"), Dir = F(b, "facing"), Init = new uint[] { 0x50006, 0x1, 0x400, 0x100, 0x1400 } });
+            }
+            string Place(int block) => block >= 1 && block <= r.Maps.Count ? r.Maps[block - 1].Id : throw new Exception("block " + block + " is not one of its " + r.Maps.Count + " blocks");
+
+            // ranks: C is the quest itself, B +1, A +2, S +3, S2 +4, as the sheets' missions
+            var ranks = List(m, "ranks");
+            if (ranks.Count == 0) throw new Exception("it has no ranks");
+            foreach (var k in ranks)
+            {
+                string rank = Text(k, "rank");
+                int at = Array.IndexOf(Ranks, rank);
+                if (at < 0) throw new Exception("rank \"" + rank + "\" (C, B, A, S or S2)");
+                r.Missions.Add(new Counters.Mission {
+                    Id = slug + "-" + rank.ToLowerInvariant(), City = city, Group = name, Rank = rank, Title = name + " " + rank, Location = Text(m, "location", name),
+                    Orders = Text(m, "orders", "Clear the area."), ClearText = Text(m, "clearText", "Mission cleared!"), Counter = I(m, "counter"), Order = Ranks.Length - 1 - at,
+                    Quest = quest + at, RequiredLevel = I(k, "requiredLevel"), EnemyLevel = Math.Max(1, I(k, "enemyLevel", 1)), Difficulty = at, PartyMin = Math.Max(1, I(k, "partyMin", 1)),
+                    PartyMax = Math.Min(6, Math.Max(1, I(k, "partyMax", 6))), Reward = I(k, "reward") });
+            }
+            if (!r.Missions.Any(x => x.Rank == "C")) throw new Exception("it needs a C rank (its blocks are the C rank's)");
+
+            // enemies: groups numbered in each block from 1, their hit slots 16 + 48 a group, as spawns.json
+            foreach (var g in db.All(name + " - Enemies").GroupBy(e => I(e, "block")))
+            {
+                int group = 0;
+                foreach (var e in g.OrderBy(x => Text(x, "_id")))
+                {
+                    group++;
+                    var waves = List(e, "waves");
+                    if (waves.Count == 0) waves = new List<Dictionary<string, object>> { new Dictionary<string, object> { { "enemies", e.TryGetValue("enemies", out var en) ? en : new List<object>() } } };
+                    var built = new List<Zones.Wave>();
+                    foreach (var w in waves)
+                    {
+                        var list = new List<Zones.WaveEnemy>();
+                        foreach (var x in List(w, "enemies"))
+                        {
+                            string id = Text(x, "enemy");
+                            var row = Zones.Enemies.FirstOrDefault(z => z.Id == id) ?? throw new Exception("enemy group " + Text(e, "_id") + ": no enemy \"" + id + "\" in enemies.json");
+                            list.Add(new Zones.WaveEnemy { Enemy = id, Row = row.Row, Count = Math.Max(1, I(x, "count", 1)) });
+                        }
+                        if (list.Count > 0) built.Add(new Zones.Wave { Formation = I(w, "formation"), Delay = I(w, "delay"), Enemies = list.ToArray() });
+                    }
+                    if (built.Count == 0) throw new Exception("enemy group " + Text(e, "_id") + " has no enemies");
+                    if (built.Any(w => w.Enemies.Sum(x => x.Count) > 10)) throw new Exception("enemy group " + Text(e, "_id") + ": at most 10 enemies a wave");
+                    r.Spawns.Add(new Zones.Spawn {
+                        Id = slug + "-" + Text(e, "_id"), Place = Place(g.Key), Size = 10, Group = group, Slot = 16 + 48 * (group - 1),
+                        X = F(e, "x"), Y = F(e, "y"), Z = F(e, "z"), Ry = F(e, "facing"), Trigger = F(e, "wake", 200), Roam = F(e, "walk", 200), Waves = built.ToArray() });
+                }
+            }
+
+            // doors: next / back between blocks, start (back to the lobby, cancels), end (finishes), door (opens as players come near), warp (a pad)
+            string finishTo = Text(m, "finishTo", "colony-1"), cancelTo = Text(m, "cancelTo", finishTo);
+            var finishMap = Zones.Maps.FirstOrDefault(x => x.Id == finishTo) ?? throw new Exception("finishTo \"" + finishTo + "\" is not a lobby");
+            var cancelMap = Zones.Maps.FirstOrDefault(x => x.Id == cancelTo) ?? throw new Exception("cancelTo \"" + cancelTo + "\" is not a lobby");
+            foreach (var d in db.All(name + " - Doors"))
+            {
+                int block = I(d, "block");
+                string kind = Text(d, "kind"), id = slug + "-" + Text(d, "_id"), place = Place(block);
+                Zones.BlockDoor Gate(string to, string ends, int number, int entry, float ax, float ay, float az, float adir) => new Zones.BlockDoor {
+                    Id = id, Place = place, To = to, Ends = ends, Number = number, Entry = entry, Anim = 2, X = F(d, "x"), Y = F(d, "y"), Z = F(d, "z"), Ry = F(d, "facing"),
+                    ArriveX = ax, ArriveY = ay, ArriveZ = az, ArriveDir = adir, Box = DoorBox, Move = DoorMove, CameraBox = CameraBox, CameraMove = CameraMove };
+                switch (kind)
+                {
+                    case "next":
+                        if (block >= r.Maps.Count) throw new Exception("door " + id + ": block " + block + " is the last, it has no next block (use an end door)");
+                        var next = r.Maps[block];
+                        if (Unset(d)) r.BlockDoors.Add(Gate(next.Id, "none", 1, 0, next.X, next.Y, next.Z, next.Dir));
+                        else r.BlockDoors.Add(Gate(next.Id, "none", 1, 0, F(d, "arriveX", next.X), F(d, "arriveY", next.Y), F(d, "arriveZ", next.Z), F(d, "arriveFacing", next.Dir)));
+                        break;
+                    case "back":
+                        if (block <= 1) throw new Exception("door " + id + ": block 1 has no block before it (use a start door)");
+                        var back = r.Maps[block - 2];
+                        if (Unset(d)) r.BlockDoors.Add(Gate(back.Id, "none", 2, 1, back.X, back.Y, back.Z, back.Dir));
+                        else r.BlockDoors.Add(Gate(back.Id, "none", 2, 1, F(d, "arriveX", back.X), F(d, "arriveY", back.Y), F(d, "arriveZ", back.Z), F(d, "arriveFacing", back.Dir)));
+                        break;
+                    case "start":
+                        r.BlockDoors.Add(Gate(cancelMap.Id, "cancel", 2, 0, cancelMap.X, cancelMap.Y, cancelMap.Z, cancelMap.Dir));
+                        break;
+                    case "end":
+                        r.BlockDoors.Add(Gate(finishMap.Id, "finish", 1, 0, finishMap.X, finishMap.Y, finishMap.Z, finishMap.Dir));
+                        break;
+                    case "door":
+                        r.MapDoors.Add(new Zones.MapDoor { Id = id, Place = place, Model = I(d, "model"), Locked = 0, Key = 255, ClearFlag = 0, X = F(d, "x"), Y = F(d, "y"), Z = F(d, "z"), Ry = F(d, "facing") });
+                        break;
+                    case "warp":
+                        r.Teleporters.Add(new Zones.Teleporter { Id = id, Place = place, X = F(d, "x"), Y = F(d, "y"), Z = F(d, "z"), Ry = F(d, "facing"),
+                            ToX = F(d, "arriveX"), ToY = F(d, "arriveY"), ToZ = F(d, "arriveZ"), ToDir = F(d, "arriveFacing"), Radius = F(d, "radius", 20), Warp = true, ShowFlag = 0xFFFF });
+                        break;
+                    default: throw new Exception("door " + id + ": kind \"" + kind + "\" (next, back, start, end, door or warp)");
+                }
+            }
+            if (!r.BlockDoors.Any(x => x.Ends == "finish" && x.Place == r.Maps.Last().Id)) throw new Exception("its last block has no end door, so it could never be finished");
+            for (int i = 0; i < r.Maps.Count - 1; i++)
+                if (!r.BlockDoors.Any(x => x.Place == r.Maps[i].Id && x.To == r.Maps[i + 1].Id)) throw new Exception("block " + (i + 1) + " has no next door to block " + (i + 2));
+
+            // boxes: the boxes' database list named for the mission; one stand-in row per block so the server reads that list (Storage.BoxesAt)
+            if (boxes != null)
+            {
+                foreach (var b in boxes.All(name))
+                {
+                    string place = Text(b, "place");
+                    if (!r.Maps.Any(x => x.Id == place)) continue;
+                    r.Boxes.Add(new Zones.Box { Id = Text(b, "_id"), Place = place, MongoList = name, X = F(b, "x"), Y = F(b, "y"), Z = F(b, "z"), Ry = F(b, "facing"),
+                        Model = I(b, "model"), Hits = Math.Max(1, I(b, "hits", 1)), Table = I(b, "dropTable"), Type = I(b, "dropType"), ShowFlag = I(b, "showFlag", 32), Slot = I(b, "id") });
+                }
+            }
+
+            foreach (var w in db.All(name + " - Rewards"))
+            {
+                string item = Text(w, "item");
+                if (!uint.TryParse(item, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out uint code)) throw new Exception("reward " + Text(w, "_id") + ": item \"" + item + "\" is not an item code");
+                r.Rewards.Add(new Zones.Reward { Mission = slug, Rank = Text(w, "rank"), Code = code, Name = Text(w, "name") });
+            }
+
+            CounterAndPeople(m, r, name, slug, city);
+            return r;
+        }
+
+        /// <summary>A mission's counter of its own (a door in a lobby) and the people standing by it.</summary>
+        static void CounterAndPeople(Dictionary<string, object> m, Rows r, string name, string slug, string city)
+        {
+            // a counter of its own: a door in a lobby that opens this mission's list
+            var counter = m.TryGetValue("newCounter", out var nc) ? nc as Dictionary<string, object> : null;
+            int number = I(m, "counter");
+            if (counter != null)
+            {
+                string place = Text(counter, "place");
+                if (!Zones.Maps.Any(x => x.Id == place && x.Kind == "lobby")) throw new Exception("its counter's place \"" + place + "\" is not a lobby");
+                if (Generated.Counters.Rows.Any(x => x.Number == number)) throw new Exception("counter " + number + " is already one of the server's counters");
+                int entry = 1 + Zones.Doors.Where(x => x.Place == place).Select(x => x.Entry).Concat(Zones.Objects.Where(x => x.Place == place).Select(x => x.Entry)).DefaultIfEmpty(0).Max();
+                r.CounterRows.Add(new Counters.Row { Id = slug + "-counter", City = city, Name = Text(counter, "name", name), Text = Text(counter, "text", Text(m, "orders")), List = "missions",
+                    Number = number, MissionsFrom = number, Background = I(counter, "background"), CursorX = 640, CursorY = 425 });
+                float ry = F(counter, "facing"), rad = ry * (float)Math.PI / 180f;
+                r.Doors.Add(new Zones.Door { Id = slug + "-counter-door", Place = place, Only = "always", Counter = number, Entry = entry, Anim = 2,
+                    X = F(counter, "x"), Y = F(counter, "y"), Z = F(counter, "z"), Ry = ry, BackX = F(counter, "x") - 40 * (float)Math.Sin(rad), BackY = F(counter, "y"),
+                    BackZ = F(counter, "z") - 40 * (float)Math.Cos(rad), BackDir = (ry + 180) % 360, Box = new[] { 10f, 80f, 20f, 20f }, Move = new[] { 15f, 0f, 100f }, CameraBox = CameraBox, CameraMove = CameraMove });
+            }
+            else if (!Generated.Counters.Rows.Any(x => x.Number == number && x.List == "missions")) throw new Exception("counter " + number + " is not a mission counter");
+
+            // people standing by its counter (a model number from dev/NPCs.json), in a lobby
+            foreach (var n in List(m, "npcs"))
+            {
+                string place = Text(n, "place");
+                if (!Zones.Maps.Any(x => x.Id == place && x.Kind == "lobby")) throw new Exception("an NPC's place \"" + place + "\" is not a lobby");
+                int model = I(n, "model");
+                if (model < 0 || model > 0xFFFF) throw new Exception("an NPC's model " + model);
+                r.Npcs.Add(new Shops.Row { Id = slug + "-npc-" + r.Npcs.Count, Place = place, Model = model, X = F(n, "x"), Y = F(n, "y"), Z = F(n, "z"), Ry = F(n, "facing") });
+            }
+        }
+
+        /// <summary>A door left arriving at 0, 0, 0: players arrive at the block's player spawn (the importer's rule).</summary>
+        static bool Unset(Dictionary<string, object> d) => F(d, "arriveX") == 0 && F(d, "arriveY") == 0 && F(d, "arriveZ") == 0;
+
+        static readonly System.Reflection.MethodInfo memberwise = typeof(object).GetMethod("MemberwiseClone", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        static T Clone<T>(T o) => (T)memberwise.Invoke(o, null);
+        /// <summary>The server's value when the saved one is the same but for the guide's rounding (dev/Missions.json gives positions to 0.1).</summary>
+        static float Keep(float was, float now) => Math.Abs(was - now) < 0.06f ? was : now;
+        static string KindOf(Zones.BlockDoor d) => d.Ends == "finish" ? "end" : d.Ends == "cancel" ? "start" : d.Number == 1 ? "next" : "back";
+
+        /// <summary>
+        /// One of the server's own missions (the sheets': Unsafe Passage, Mad Creatures, Plains Overlord) as the importer saved it over the server's
+        /// (a "Missions" row with replaces = true and the server mission's name). It keeps the mission's quest numbers and place ids, so its boss, the
+        /// boss's boxes, exits and everything the importer doesn't show stay as they are. Each row the importer shows that is still the server's (same id,
+        /// same block) is the server's own row with only what was changed set, so a save with nothing changed plays exactly as before; rows it adds are
+        /// made the way imported missions' are; rows taken out are gone. Nothing is changed until the whole mission checks out.
+        /// </summary>
+        public static void Over(Dictionary<string, object> m, MongoLite db, MongoLite boxes)
+        {
+            string name = Text(m, "_id"), slug = Slug(name);
+            var own = Counters.Missions.Where(x => x.Group == name).ToList();
+            if (own.Count == 0) throw new Exception("the server has no mission named " + name);
+            var c = own.FirstOrDefault(x => x.Rank == "C") ?? own.OrderBy(x => x.Quest).First();
+            int quest = c.Quest;
+            string city = c.City;
+            var oldMaps = Zones.Maps.Where(x => x.Quest == quest).OrderBy(x => x.Zone).ToList();
+            var oldPlaces = new HashSet<string>(oldMaps.Select(x => x.Id));
+            var r = new Rows();
+
+            var blocks = db.All(name + " - Blocks").OrderBy(b => I(b, "block")).ToList();
+            if (blocks.Count == 0) throw new Exception("it has no blocks (" + name + " - Blocks)");
+            for (int i = 0; i < blocks.Count; i++)
+            {
+                var b = blocks[i];
+                string file = Text(b, "map");
+                if (file.Length < 13 || !file.StartsWith("xf_sn_")) throw new Exception("block " + (i + 1) + ": map \"" + file + "\" is not a map file name like xf_sn_sn1200_00");
+                int area = Array.IndexOf(Areas, file.Substring(6, 2));
+                if (area < 0 || !int.TryParse(file.Substring(8, 4), out int mapId)) throw new Exception("block " + (i + 1) + ": map " + file + " has no area in the game's table");
+                Zones.Map map;
+                if (i < oldMaps.Count) map = Clone(oldMaps[i]);
+                else
+                {
+                    string id = slug + "-" + (i + 1);
+                    if (Zones.Maps.Any(x => x.Id == id && !oldPlaces.Contains(x.Id))) throw new Exception("block " + (i + 1) + ": place " + id + " is already one of the server's places");
+                    map = new Zones.Map { Id = id, Quest = quest, Entry = 0, Kind = ZoneFiles.MissionKind, Name = oldMaps.Count > 0 ? oldMaps[0].Name : name,
+                        Menu = oldMaps.Count > 0 ? oldMaps[0].Menu : Clip(name, 15), Init = new uint[] { 0x50006, 0x1, 0x400, 0x100, 0x1400 }, File = "" };
+                }
+                map.Zone = i;
+                if (map.File != file) { map.File = file; map.Area = area; map.MapId = mapId; }
+                map.Title = Text(b, "title", map.Title ?? "Block " + (i + 1));
+                map.Music = I(b, "music", map.Music);
+                map.X = Keep(map.X, F(b, "x")); map.Y = Keep(map.Y, F(b, "y")); map.Z = Keep(map.Z, F(b, "z")); map.Dir = Keep(map.Dir, F(b, "facing"));
+                r.Maps.Add(map);
+            }
+            var places = new HashSet<string>(r.Maps.Select(x => x.Id));
+            string Place(int block) => block >= 1 && block <= r.Maps.Count ? r.Maps[block - 1].Id : throw new Exception("block " + block + " is not one of its " + r.Maps.Count + " blocks");
+
+            foreach (var k in List(m, "ranks"))
+            {
+                string rank = Text(k, "rank");
+                int at = Array.IndexOf(Ranks, rank);
+                if (at < 0) throw new Exception("rank \"" + rank + "\" (C, B, A, S or S2)");
+                var was = own.FirstOrDefault(x => x.Rank == rank);
+                var row = was != null ? Clone(was) : new Counters.Mission { Id = slug + "-" + rank.ToLowerInvariant(), City = city, Group = name, Rank = rank, Title = name + " " + rank,
+                    Order = Ranks.Length - 1 - at, Quest = quest + at, Difficulty = at, Location = c.Location, Orders = c.Orders, ClearText = c.ClearText, Counter = c.Counter };
+                row.Location = Text(m, "location", row.Location); row.Orders = Text(m, "orders", row.Orders); row.ClearText = Text(m, "clearText", row.ClearText);
+                row.Counter = I(m, "counter", row.Counter);
+                row.RequiredLevel = I(k, "requiredLevel", row.RequiredLevel); row.EnemyLevel = Math.Max(1, I(k, "enemyLevel", row.EnemyLevel));
+                row.PartyMin = Math.Max(1, I(k, "partyMin", row.PartyMin)); row.PartyMax = Math.Min(6, Math.Max(1, I(k, "partyMax", row.PartyMax))); row.Reward = I(k, "reward", row.Reward);
+                r.Missions.Add(row);
+            }
+            if (!r.Missions.Any(x => x.Rank == "C")) throw new Exception("it needs a C rank (its blocks are the C rank's)");
+
+            // enemies: the server's groups keep their numbers (and so their hit slots) while none is taken out; new ones come after them
+            var oldSpawns = Zones.Spawns.Where(x => oldPlaces.Contains(x.Place)).ToList();
+            foreach (var g in db.All(name + " - Enemies").GroupBy(e => I(e, "block")))
+            {
+                string place = Place(g.Key);
+                if (Zones.Bosses.Any(x => x.Place == place)) throw new Exception("block " + g.Key + " has a boss, so enemy groups can't be placed in it yet");
+                Zones.Spawn WasOf(Dictionary<string, object> e) => oldSpawns.FirstOrDefault(x => x.Id == Text(e, "_id") && x.Place == place);
+                int group = 0;
+                foreach (var e in g.OrderBy(x => WasOf(x)?.Group ?? 1000).ThenBy(x => Text(x, "_id")))
+                {
+                    group++;
+                    var built = new List<Zones.WaveEnemy>();
+                    foreach (var x in List(e, "enemies"))
+                    {
+                        string id = Text(x, "enemy");
+                        var row = Zones.Enemies.FirstOrDefault(z => z.Id == id) ?? throw new Exception("enemy group " + Text(e, "_id") + ": no enemy \"" + id + "\" in enemies.json");
+                        built.Add(new Zones.WaveEnemy { Enemy = id, Row = row.Row, Count = Math.Max(1, I(x, "count", 1)) });
+                    }
+                    if (built.Count == 0) throw new Exception("enemy group " + Text(e, "_id") + " has no enemies");
+                    if (built.Sum(x => x.Count) > 10) throw new Exception("enemy group " + Text(e, "_id") + ": at most 10 enemies a wave");
+                    var was = WasOf(e);
+                    string raw = Text(e, "_id");
+                    var s = was != null ? Clone(was) : new Zones.Spawn { Id = Zones.Spawns.Any(x => x.Id == raw && !oldPlaces.Contains(x.Place)) ? slug + "-" + raw : raw, Size = 10 };
+                    s.Place = place; s.Group = group; s.Slot = 16 + 48 * (group - 1);
+                    s.X = Keep(s.X, F(e, "x")); s.Y = Keep(s.Y, F(e, "y")); s.Z = Keep(s.Z, F(e, "z")); s.Ry = Keep(s.Ry, F(e, "facing"));
+                    s.Trigger = Keep(s.Trigger, F(e, "wake", 200)); s.Roam = Keep(s.Roam, F(e, "walk", 200));
+                    bool same = was != null && was.Waves.Length > 0 && was.Waves[0].Enemies.Length == built.Count
+                        && was.Waves[0].Enemies.Zip(built, (a, b2) => a.Enemy == b2.Enemy && a.Count == b2.Count).All(x => x);
+                    if (!same)
+                    {
+                        var first = was != null && was.Waves.Length > 0 ? was.Waves[0] : null;
+                        s.Waves = new[] { new Zones.Wave { Formation = first?.Formation ?? 0, Delay = first?.Delay ?? 0, Enemies = built.ToArray() } }
+                            .Concat(was != null ? was.Waves.Skip(1) : Enumerable.Empty<Zones.Wave>()).ToArray();
+                    }
+                    r.Spawns.Add(s);
+                }
+            }
+
+            // doors: the server's keep where they lead (lobby, arrival, door boxes) unless the block they lead to or their lobby changed
+            string finishTo = Text(m, "finishTo"), cancelTo = Text(m, "cancelTo");
+            var oldBlockDoors = Zones.BlockDoors.Where(x => oldPlaces.Contains(x.Place)).ToList();
+            var oldMapDoors = Zones.MapDoors.Where(x => oldPlaces.Contains(x.Place)).ToList();
+            var oldPads = Zones.Teleporters.Where(x => oldPlaces.Contains(x.Place)).ToList();
+            foreach (var d in db.All(name + " - Doors"))
+            {
+                int block = I(d, "block");
+                string kind = Text(d, "kind"), raw = Text(d, "_id"), place = Place(block);
+                string NewId(IEnumerable<string> taken) => taken.Contains(raw) ? slug + "-" + raw : raw;
+                float x = F(d, "x"), y = F(d, "y"), z = F(d, "z"), ry = F(d, "facing");
+                switch (kind)
+                {
+                    case "next": case "back": case "start": case "end":
+                    {
+                        Zones.Map to = null;
+                        if (kind == "next") { if (block >= r.Maps.Count) throw new Exception("door " + raw + ": block " + block + " is the last, it has no next block (use an end door)"); to = r.Maps[block]; }
+                        if (kind == "back") { if (block <= 1) throw new Exception("door " + raw + ": block 1 has no block before it (use a start door)"); to = r.Maps[block - 2]; }
+                        string lobby = kind == "end" ? finishTo : kind == "start" ? cancelTo : null;
+                        Zones.Map lobbyMap = null;
+                        if (!string.IsNullOrEmpty(lobby)) lobbyMap = Zones.Maps.FirstOrDefault(q => q.Id == lobby && q.Kind == "lobby") ?? throw new Exception("door " + raw + ": \"" + lobby + "\" is not a lobby");
+                        var was = oldBlockDoors.FirstOrDefault(q => q.Id == raw && q.Place == place && KindOf(q) == kind);
+                        Zones.BlockDoor door;
+                        if (was != null) door = Clone(was);
+                        else
+                        {
+                            if (to == null && lobbyMap == null) lobbyMap = Zones.Maps.First(q => q.Kind == "lobby");
+                            door = new Zones.BlockDoor { Id = NewId(Zones.BlockDoors.Where(q => !oldPlaces.Contains(q.Place)).Select(q => q.Id)), Number = kind == "next" || kind == "end" ? 1 : 2,
+                                Entry = kind == "back" ? 1 : 0, Ends = kind == "end" ? "finish" : kind == "start" ? "cancel" : "none", Anim = 2, Box = DoorBox, Move = DoorMove, CameraBox = CameraBox, CameraMove = CameraMove };
+                        }
+                        door.Place = place;
+                        door.X = Keep(door.X, x); door.Y = Keep(door.Y, y); door.Z = Keep(door.Z, z); door.Ry = Keep(door.Ry, ry);
+                        if (to != null)
+                        {
+                            if (was == null || door.To != to.Id) { door.ArriveX = to.X; door.ArriveY = to.Y; door.ArriveZ = to.Z; door.ArriveDir = to.Dir; }
+                            if (!Unset(d)) { door.ArriveX = Keep(door.ArriveX, F(d, "arriveX")); door.ArriveY = Keep(door.ArriveY, F(d, "arriveY")); door.ArriveZ = Keep(door.ArriveZ, F(d, "arriveZ")); door.ArriveDir = Keep(door.ArriveDir, F(d, "arriveFacing")); }
+                            door.To = to.Id;
+                        }
+                        else if (lobbyMap != null && (was == null || door.To != lobbyMap.Id))
+                        {
+                            door.To = lobbyMap.Id; door.ArriveX = lobbyMap.X; door.ArriveY = lobbyMap.Y; door.ArriveZ = lobbyMap.Z; door.ArriveDir = lobbyMap.Dir;
+                        }
+                        r.BlockDoors.Add(door);
+                        break;
+                    }
+                    case "door":
+                    {
+                        var was = oldMapDoors.FirstOrDefault(q => q.Id == raw && q.Place == place);
+                        var door = was != null ? Clone(was) : new Zones.MapDoor { Id = NewId(Zones.MapDoors.Where(q => !oldPlaces.Contains(q.Place)).Select(q => q.Id)), Locked = 0, Key = 255, ClearFlag = 0 };
+                        door.Place = place; door.Model = I(d, "model", door.Model);
+                        door.X = Keep(door.X, x); door.Y = Keep(door.Y, y); door.Z = Keep(door.Z, z); door.Ry = Keep(door.Ry, ry);
+                        r.MapDoors.Add(door);
+                        break;
+                    }
+                    case "warp":
+                    {
+                        var was = oldPads.FirstOrDefault(q => q.Id == raw && q.Place == place);
+                        var pad = was != null ? Clone(was) : new Zones.Teleporter { Id = NewId(Zones.Teleporters.Where(q => !oldPlaces.Contains(q.Place)).Select(q => q.Id)), Warp = true, ShowFlag = 0xFFFF };
+                        pad.Place = place;
+                        pad.X = Keep(pad.X, x); pad.Y = Keep(pad.Y, y); pad.Z = Keep(pad.Z, z); pad.Ry = Keep(pad.Ry, ry);
+                        pad.ToX = Keep(pad.ToX, F(d, "arriveX")); pad.ToY = Keep(pad.ToY, F(d, "arriveY")); pad.ToZ = Keep(pad.ToZ, F(d, "arriveZ")); pad.ToDir = Keep(pad.ToDir, F(d, "arriveFacing"));
+                        pad.Radius = Keep(pad.Radius, F(d, "radius", 20));
+                        r.Teleporters.Add(pad);
+                        break;
+                    }
+                    default: throw new Exception("door " + raw + ": kind \"" + kind + "\" (next, back, start, end, door or warp)");
+                }
+            }
+            if (!r.BlockDoors.Any(x => x.Ends == "finish" && x.Place == r.Maps.Last().Id))
+                throw new Exception("its last block has no end door, so it could never be finished");
+            for (int i = 0; i < r.Maps.Count - 1; i++)
+                if (!r.BlockDoors.Any(x => x.Place == r.Maps[i].Id && x.To == r.Maps[i + 1].Id)) throw new Exception("block " + (i + 1) + " has no next door to block " + (i + 2));
+
+            // boxes: the mission's list in the boxes' database (the importer writes the list the server already reads), one stand-in row per box
+            if (boxes != null)
+                foreach (var b in boxes.All(name))
+                {
+                    string place = Text(b, "place");
+                    if (!places.Contains(place)) continue;
+                    r.Boxes.Add(new Zones.Box { Id = Text(b, "_id"), Place = place, MongoList = name, X = F(b, "x"), Y = F(b, "y"), Z = F(b, "z"), Ry = F(b, "facing"),
+                        Model = I(b, "model"), Hits = Math.Max(1, I(b, "hits", 1)), Table = I(b, "dropTable"), Type = I(b, "dropType"), ShowFlag = I(b, "showFlag", 32), Slot = I(b, "id") });
+                }
+
+            foreach (var w in db.All(name + " - Rewards"))
+            {
+                string item = Text(w, "item");
+                if (!uint.TryParse(item, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out uint code)) throw new Exception("reward " + Text(w, "_id") + ": item \"" + item + "\" is not an item code");
+                r.Rewards.Add(new Zones.Reward { Mission = slug, Rank = Text(w, "rank"), Code = code, Name = Text(w, "name") });
+            }
+            CounterAndPeople(m, r, name, slug, city);
+
+            // all of it checked: the server's rows for this mission make way for these
+            Zones.Maps = Zones.Maps.Where(x => !oldPlaces.Contains(x.Id)).ToArray();
+            Counters.Missions = Counters.Missions.Where(x => x.Group != name).ToArray();
+            Zones.Spawns = Zones.Spawns.Where(x => !oldPlaces.Contains(x.Place)).ToArray();
+            Zones.Boxes = Zones.Boxes.Where(x => !oldPlaces.Contains(x.Place)).ToArray();
+            Zones.BlockDoors = Zones.BlockDoors.Where(x => !oldPlaces.Contains(x.Place)).ToArray();
+            Zones.MapDoors = Zones.MapDoors.Where(x => !oldPlaces.Contains(x.Place)).ToArray();
+            Zones.Teleporters = Zones.Teleporters.Where(x => !oldPlaces.Contains(x.Place)).ToArray();
+            Zones.Rewards = Zones.Rewards.Where(x => x.Mission != slug).ToArray();
+            Add(r);
+            Replaced.Add(name);
+            ReplacedSlugs.Add(slug);
+            if (Text(m, "ownDrops").Equals("True", StringComparison.OrdinalIgnoreCase)) OwnDrops.Add(name);
+            Log.Info("imported missions: your version of " + name + " plays in place of the server's (" + r.Maps.Count + " blocks, " + r.Missions.Count + " ranks, " + r.Spawns.Count + " enemy groups, " + r.Boxes.Count + " boxes)");
+        }
+
+        static string Clip(string s, int n) => s.Length <= n ? s : s.Substring(0, n);
+
+        static void Add(Rows r)
+        {
+            Zones.Maps = Zones.Maps.Concat(r.Maps).ToArray();
+            Counters.Missions = Counters.Missions.Concat(r.Missions).ToArray();
+            Zones.Spawns = Zones.Spawns.Concat(r.Spawns).ToArray();
+            Zones.Boxes = Zones.Boxes.Concat(r.Boxes).ToArray();
+            Zones.BlockDoors = Zones.BlockDoors.Concat(r.BlockDoors).ToArray();
+            Zones.MapDoors = Zones.MapDoors.Concat(r.MapDoors).ToArray();
+            Zones.Teleporters = Zones.Teleporters.Concat(r.Teleporters).ToArray();
+            Zones.Rewards = Zones.Rewards.Concat(r.Rewards).ToArray();
+            Counters.Rows = Counters.Rows.Concat(r.CounterRows).ToArray();
+            Zones.Doors = Zones.Doors.Concat(r.Doors).ToArray();
+            ImportedRewards.AddRange(r.Rewards);
+            npcs.AddRange(r.Npcs);
+        }
+
+        static readonly List<Shops.Row> npcs = new List<Shops.Row>();
+        /// <summary>The imported missions' people in a place (none for every place the sheets know, so their zone files are as before).</summary>
+        public static List<Shops.Row> NpcsAt(string place) => npcs.Where(n => n.Place == place).ToList();
+
+
+        /// <summary>The imported missions' rewards, which Loot.RewardRows adds to the sheet's (the sheet is read again on a dev PC).</summary>
+        public static readonly List<Zones.Reward> ImportedRewards = new List<Zones.Reward>();
+    }
+}

@@ -1,0 +1,42 @@
+{
+ "sheet": "art_caps",
+ "about": "The highest level each class can use a skill (skill_cap) or bullet (bullet_cap) photon art at, from re-psupedia's Photon arts page (PA level caps). One row = one class, by the job number of the character block (+0x42). An art past its class's cap keeps its level and experience but works, shows and gains experience as the cap, so it comes back whole on a class with a higher cap. The beta's own tables stop at level 30 (three tiers, photon_arts max_level), which no class here reaches. technic_cap: the same for technics.",
+ "columns": [
+  "id",
+  "job",
+  "class",
+  "skill_cap",
+  "bullet_cap",
+  "technic_cap",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "hunter",
+   "job": 0,
+   "class": "Hunter",
+   "skill_cap": 20,
+   "source": "http://re-psupedia.info/Photon_arts (HU skill cap 20); bullet cap 10 (Photon arts page, Bullet cap row); technic cap 10 assumed (re-psupedia was down; Force highest)",
+   "bullet_cap": 10,
+   "technic_cap": 10
+  },
+  {
+   "id": "ranger",
+   "job": 1,
+   "class": "Ranger",
+   "skill_cap": 10,
+   "source": "http://re-psupedia.info/Photon_arts (RA skill cap 10); job 1 assumed Ranger as in class_stats; bullet cap 20 (Photon arts page, Bullet cap row); technic cap 10 assumed (re-psupedia was down; Force highest)",
+   "bullet_cap": 20,
+   "technic_cap": 10
+  },
+  {
+   "id": "force",
+   "job": 2,
+   "class": "Force",
+   "skill_cap": 10,
+   "source": "http://re-psupedia.info/Photon_arts (FO skill cap 10); job 2 assumed Force as in class_stats; bullet cap 10 (Photon arts page, Bullet cap row); technic cap 30 assumed (re-psupedia was down; Force highest)",
+   "bullet_cap": 10,
+   "technic_cap": 30
+  }
+ ]
+}

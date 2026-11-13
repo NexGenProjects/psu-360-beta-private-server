@@ -1,0 +1,30 @@
+# PSU 360 Beta Private Server
+
+A private server for the Xbox 360 beta of Phantasy Star Universe, played through the Xenia emulator (Xenia PSU Private EMU), with the tools made for it. Published on Melty: https://melty.gg/m/psu-360-beta-private-server
+
+This repository holds source code only. No game files: every tool reads the game from the player's own copy.
+
+## What is here
+
+| Folder | What it is |
+| --- | --- |
+| `server/` | The server (C#, .NET Framework 4.8): login, lobbies, shops, missions, combat, boxes, drops, MongoDB storage. `server/Generated/` is written from the sheets. |
+| `sheets/` | The source of truth: one JSON sheet per game system (missions, zones, spawns, boxes, doors, enemies, items, shops, music, launcher settings...). |
+| `tools/` | Python: `preflight.py` (checks every sheet before a build), `gen.py` (sheets to code), `package.sh` (build and zip a release), the practice players (`*bot.py`) and the reverse-engineering helpers. |
+| `gamelauncher/` | Game Launcher.exe: start the server, play, or join an IP; display, graphics, sound, system and controller settings. `xinput/` is the controller remap module (C). |
+| `missionimporter/` | Mission Importer.exe: builds missions from the game's maps (sky view, doors, boxes, enemies, drops, rewards, music, counters) into MongoDB, and edits the server's own. |
+| `mapviewer/` | Map Viewer.exe. |
+| `musicviewer/` | Music Inspector.exe. |
+| `viewer/` | NPC Model Viewer.exe (also the archive reader the other tools share). |
+| `flowchart/` | The project's flow chart (`Open Flow Chart.cmd`). |
+| `MODLOG.md` | The version history: what changed in each version and what was learned. |
+
+## Building
+
+Needs the .NET SDK (for the .NET Framework 4.8 projects) and Python 3.
+
+    python tools/preflight.py      # every sheet's rows checked
+    python tools/gen.py            # writes server/Generated/*.g.cs and gamelauncher/Generated
+    bash tools/package.sh 0.6.125  # builds everything and zips the release into dist/
+
+The controller module builds with MSVC: `gamelauncher/xinput/build.cmd`.

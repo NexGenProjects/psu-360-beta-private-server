@@ -1,0 +1,85 @@
+{
+ "sheet": "class_picks",
+ "about": "The classes a new character picks from at the Type Counter (counters list 'classes'), right after creation. One row = one class: job is the character block's +0x42 (class_stats, weapon_ranks, art_caps rows of that job); text is the game's own type description from the character editor's text (PlayerText); items replace the starter pack's weapons (starter_gear rows of type 1) and go in the bag, with the race's variant byte when that item exists in it (item_details); arts are learned at level 1 (photon_arts codes). quest is the number the counter's list uses for the row (no mission has it). A character made before 0.6.82 counts as having picked (its class came from its race). Since 0.6.86 the items and arts here only fill MongoDB the first time: each class's list is a collection in the database <mongo_db>-Classes (PSU-Classes / Hunter, Ranger, Force), one document an item {name, count, order, item} or a learned art {name, order, art}, and the host changes it there (creator 2026-11-10); the name wins over a code left in the document (the code only picks among items of the same name); a document with an art code is a learned art, looked up by name in photon_arts; a name alone is looked up in item_catalog, then photon_arts. Without MongoDB the rows here are used.",
+ "columns": [
+  "id",
+  "job",
+  "name",
+  "text",
+  "starts_with",
+  "items",
+  "arts",
+  "quest",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "hunter",
+   "job": 0,
+   "name": "Hunter",
+   "text": "A balanced type with\nhigh attack power,\ngood for melee\ncombat. Skilled in\nthe use of striking\nweapons. A good fit\nfor beginning\nplayers.",
+   "starts_with": "Starts with: Saber,\nHandgun",
+   "items": [
+    {
+     "item": "01090000",
+     "name": "Saber",
+     "count": 1
+    },
+    {
+     "item": "01140000",
+     "name": "Handgun",
+     "count": 1
+    }
+   ],
+   "arts": [],
+   "quest": 1900000,
+   "source": "creator 2026-11-09: Hunter starts with Saber and Handgun; text PlayerText_AE.bin (the editor's type descriptions)"
+  },
+  {
+   "id": "ranger",
+   "job": 1,
+   "name": "Ranger",
+   "text": "A ranged fighter that\ncan defeat enemies\nand support allies\nfrom a distance. The\ntype's high accuracy\nmakes firearms an\nideal fit. Suited for\nintermediate players.",
+   "starts_with": "Starts with: Twin Handgun,\n2 Photon Charges",
+   "items": [
+    {
+     "item": "01130000",
+     "name": "Twin Handgun",
+     "count": 1
+    },
+    {
+     "item": "03020000",
+     "name": "Photon Charge",
+     "count": 2
+    }
+   ],
+   "arts": [],
+   "quest": 1900001,
+   "source": "creator 2026-11-09: Ranger starts with Twin Handgun and 2 Photon Charges; text PlayerText_AE.bin (the editor's type descriptions)"
+  },
+  {
+   "id": "force",
+   "job": 2,
+   "name": "Force",
+   "text": "A type geared toward\nTECHNICs use.\nAllows advanced\nplayers to play a\nvariety of different\nroles from powerful\nattacks to healing\nand support.",
+   "starts_with": "Starts with: Rayharod,\nSaber, Foie learned",
+   "items": [
+    {
+     "item": "01180201",
+     "name": "Rayharod",
+     "count": 1
+    },
+    {
+     "item": "01090000",
+     "name": "Saber",
+     "count": 1
+    }
+   ],
+   "arts": [
+    "06010000"
+   ],
+   "quest": 1900002,
+   "source": "creator 2026-11-09: Force starts with a Rod and a Saber and knows Foie. The beta has no plain 'Rod': Rayharod is its first rod (item_catalog Weapons - Rods); text PlayerText_AE.bin (the editor's type descriptions)"
+  }
+ ]
+}

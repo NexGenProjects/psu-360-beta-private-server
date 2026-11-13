@@ -1,0 +1,6476 @@
+{
+ "sheet": "photon_arts",
+ "about": "Every skill and bullet photon art in the game's own tables (bullets by tools/bullet_arts.py from itemBulletParam, the ones the shop sells disks for; category says which), one row per art; a player owns the ones in their character's Arts (starter ones from the first login, the rest from disks). Generated into Zones.PhotonArts. Each tier is 10 levels (823DFF68): attack and accuracy are the tier's base plus growth per level past the tier's first (823E1AA8), a level needs exp + exp_step x 10 x (level within the tier) more experience (823DFC28), head and pairs are the row's other bytes the bag carries (823E0070). attack_percent, accuracy_percent, pp_cost and exp repeat level 1's numbers to read at a glance. A level-1 art is level byte 0 in the game. Attack and accuracy: where a tier has wiki_attack or wiki_accuracy ([lowest, highest] over its 10 levels, from re-psupedia's Xbox 360 tables, the creator's chosen source, by tools/wiki_arts.py), a level's number is lowest + (highest - lowest) x (place in the tier) / 9, rounded; the game's own base and growth only where the wiki has none. Experience needed is always the game's own: re-psupedia doesn't list it. disk is the disk code that teaches it: a skill's own code; a bullet's 05, gun family - 13, kind - 1, 00. A bullet's head and pairs are the 0x14 bytes of its file row and 4 from the file's second table, swapped like a plain shot (82211B28). A bullet is set on every gun of its family and works on every shot from it; each enemy a shot damages gives it experience.",
+ "columns": [
+  "id",
+  "code",
+  "disk",
+  "category",
+  "name",
+  "family",
+  "kind",
+  "starter",
+  "max_level",
+  "attack_percent",
+  "accuracy_percent",
+  "pp_cost",
+  "exp",
+  "tiers",
+  "wiki",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "art-0101",
+   "code": "04010100",
+   "name": "Gravity Break",
+   "family": 1,
+   "kind": 1,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 121,
+   "accuracy_percent": 45,
+   "pp_cost": 8,
+   "exp": 26,
+   "tiers": [
+    {
+     "head": "060505100800000100000105",
+     "exp": 26,
+     "exp_step": 0,
+     "attack": 121,
+     "attack_growth": 1,
+     "accuracy": 45,
+     "accuracy_growth": 2,
+     "pairs": "20002aab11c72aab11c72aab",
+     "wiki_attack": [
+      342,
+      360
+     ],
+     "wiki_accuracy": [
+      70,
+      70
+     ]
+    },
+    {
+     "head": "060505100808000102000205",
+     "exp": 64,
+     "exp_step": 0,
+     "attack": 131,
+     "attack_growth": 1,
+     "accuracy": 68,
+     "accuracy_growth": 2,
+     "pairs": "20002aab20002aab11c72aab",
+     "wiki_attack": [
+      362,
+      380
+     ],
+     "wiki_accuracy": [
+      70,
+      70
+     ]
+    },
+    {
+     "head": "050505100808080102020305",
+     "exp": 194,
+     "exp_step": 0,
+     "attack": 141,
+     "attack_growth": 1,
+     "accuracy": 90,
+     "accuracy_growth": 2,
+     "pairs": "20002aab20002aab2aab2aab",
+     "wiki_attack": [
+      382,
+      400
+     ],
+     "wiki_accuracy": [
+      70,
+      70
+     ]
+    }
+   ],
+   "source": "itemSkillParam_01Sword.ynr kind 1, 3 tiers of 10 levels; ItemAbilityText group 0 line 1",
+   "wiki": "http://re-psupedia.info/Skills#Gravity_Break",
+   "category": "skill",
+   "disk": "04010100"
+  },
+  {
+   "id": "art-0102",
+   "code": "04010200",
+   "name": "Spinning Break",
+   "family": 1,
+   "kind": 2,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 131,
+   "accuracy_percent": 42,
+   "pp_cost": 7,
+   "exp": 36,
+   "tiers": [
+    {
+     "head": "050505100700000200000105",
+     "exp": 36,
+     "exp_step": 0,
+     "attack": 131,
+     "attack_growth": 1,
+     "accuracy": 42,
+     "accuracy_growth": 1,
+     "pairs": "11c72aab11c72aab11c72aab",
+     "wiki_attack": [
+      176,
+      185
+     ],
+     "wiki_accuracy": [
+      51,
+      60
+     ]
+    },
+    {
+     "head": "060505100707000202000205",
+     "exp": 108,
+     "exp_step": 0,
+     "attack": 141,
+     "attack_growth": 1,
+     "accuracy": 54,
+     "accuracy_growth": 2,
+     "pairs": "11c72aab11c72aab11c72aab",
+     "wiki_attack": [
+      186,
+      195
+     ],
+     "wiki_accuracy": [
+      61,
+      70
+     ]
+    },
+    {
+     "head": "050505100707070202030305",
+     "exp": 276,
+     "exp_step": 0,
+     "attack": 151,
+     "attack_growth": 1,
+     "accuracy": 76,
+     "accuracy_growth": 2,
+     "pairs": "11c72aab11c72aab2aab2aab",
+     "wiki_attack": [
+      196,
+      205
+     ],
+     "wiki_accuracy": [
+      71,
+      80
+     ]
+    }
+   ],
+   "source": "itemSkillParam_01Sword.ynr kind 2, 3 tiers of 10 levels; ItemAbilityText group 0 line 2",
+   "wiki": "http://re-psupedia.info/Skills#Spinning_Break",
+   "category": "skill",
+   "disk": "04010200"
+  },
+  {
+   "id": "art-0104",
+   "code": "04010400",
+   "name": "Tornado Break",
+   "family": 1,
+   "kind": 4,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 131,
+   "accuracy_percent": 55,
+   "pp_cost": 7,
+   "exp": 36,
+   "tiers": [
+    {
+     "head": "050505100700000300000105",
+     "exp": 36,
+     "exp_step": 0,
+     "attack": 131,
+     "attack_growth": 1,
+     "accuracy": 55,
+     "accuracy_growth": 1,
+     "pairs": "7f4a2aab11c72aab11c72aab",
+     "wiki_attack": [
+      165,
+      210
+     ],
+     "wiki_accuracy": [
+      102,
+      120
+     ]
+    },
+    {
+     "head": "060505100707000303000205",
+     "exp": 108,
+     "exp_step": 0,
+     "attack": 141,
+     "attack_growth": 1,
+     "accuracy": 66,
+     "accuracy_growth": 1,
+     "pairs": "7f4a2aab7f4a2aab11c72aab",
+     "wiki_attack": [
+      213,
+      240
+     ],
+     "wiki_accuracy": [
+      122,
+      140
+     ]
+    },
+    {
+     "head": "050505100707070303030305",
+     "exp": 276,
+     "exp_step": 0,
+     "attack": 151,
+     "attack_growth": 1,
+     "accuracy": 77,
+     "accuracy_growth": 1,
+     "pairs": "7f4a2aab7f4a2aab7f4a2aab",
+     "wiki_attack": [
+      241,
+      250
+     ],
+     "wiki_accuracy": [
+      141,
+      150
+     ]
+    }
+   ],
+   "source": "itemSkillParam_01Sword.ynr kind 4, 3 tiers of 10 levels; ItemAbilityText group 0 line 4",
+   "wiki": "http://re-psupedia.info/Skills#Tornado_Break",
+   "category": "skill",
+   "disk": "04010400"
+  },
+  {
+   "id": "art-0200",
+   "code": "04020000",
+   "name": "Bogga Danga",
+   "family": 2,
+   "kind": 0,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 121,
+   "accuracy_percent": 55,
+   "pp_cost": 7,
+   "exp": 36,
+   "tiers": [
+    {
+     "head": "030303100700000200000105",
+     "exp": 36,
+     "exp_step": 0,
+     "attack": 121,
+     "attack_growth": 1,
+     "accuracy": 55,
+     "accuracy_growth": 2,
+     "pairs": "1a502aab1a502aab1a502aab",
+     "wiki_attack": [
+      151,
+      160
+     ],
+     "wiki_accuracy": [
+      55,
+      73
+     ]
+    },
+    {
+     "head": "030303100707000202000205",
+     "exp": 108,
+     "exp_step": 0,
+     "attack": 131,
+     "attack_growth": 1,
+     "accuracy": 78,
+     "accuracy_growth": 1,
+     "pairs": "1a502aab2aab2aab1a502aab",
+     "wiki_attack": [
+      161,
+      170
+     ],
+     "wiki_accuracy": [
+      78,
+      87
+     ]
+    },
+    {
+     "head": "030303100707070202030305",
+     "exp": 276,
+     "exp_step": 0,
+     "attack": 141,
+     "attack_growth": 1,
+     "accuracy": 92,
+     "accuracy_growth": 1,
+     "pairs": "1a502aab2aab2aab40002aab",
+     "wiki_attack": [
+      171,
+      180
+     ],
+     "wiki_accuracy": [
+      87,
+      87
+     ]
+    }
+   ],
+   "source": "itemSkillParam_02Knuckle.ynr kind 0, 3 tiers of 10 levels; ItemAbilityText group 1 line 0",
+   "wiki": "http://re-psupedia.info/Bogga_Danga",
+   "category": "skill",
+   "disk": "04020000"
+  },
+  {
+   "id": "art-0202",
+   "code": "04020200",
+   "name": "Bogga Zubba",
+   "family": 2,
+   "kind": 2,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 153,
+   "accuracy_percent": 40,
+   "pp_cost": 8,
+   "exp": 36,
+   "tiers": [
+    {
+     "head": "030303100800000200000105",
+     "exp": 36,
+     "exp_step": 0,
+     "attack": 153,
+     "attack_growth": 3,
+     "accuracy": 40,
+     "accuracy_growth": 1,
+     "pairs": "2aab2aab1a502aab1a502aab",
+     "wiki_attack": [
+      195,
+      240
+     ],
+     "wiki_accuracy": [
+      61,
+      70
+     ]
+    },
+    {
+     "head": "030303100c00000200000105",
+     "exp": 108,
+     "exp_step": 0,
+     "attack": 183,
+     "attack_growth": 3,
+     "accuracy": 56,
+     "accuracy_growth": 2,
+     "pairs": "2aab2aab1a502aab1a502aab",
+     "wiki_attack": [
+      244,
+      280
+     ],
+     "wiki_accuracy": [
+      71,
+      80
+     ]
+    },
+    {
+     "head": "030303101000000300000105",
+     "exp": 276,
+     "exp_step": 0,
+     "attack": 213,
+     "attack_growth": 3,
+     "accuracy": 78,
+     "accuracy_growth": 2,
+     "pairs": "2aab2aab1a502aab1a502aab",
+     "wiki_attack": [
+      284,
+      320
+     ],
+     "wiki_accuracy": [
+      81,
+      90
+     ]
+    }
+   ],
+   "source": "itemSkillParam_02Knuckle.ynr kind 2, 3 tiers of 10 levels; ItemAbilityText group 1 line 2",
+   "wiki": "http://re-psupedia.info/Bogga_Zubba",
+   "category": "skill",
+   "disk": "04020200"
+  },
+  {
+   "id": "art-0204",
+   "code": "04020400",
+   "name": "Bogga Robado",
+   "family": 2,
+   "kind": 4,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 126,
+   "accuracy_percent": 57,
+   "pp_cost": 7,
+   "exp": 36,
+   "tiers": [
+    {
+     "head": "030303100700000200000105",
+     "exp": 36,
+     "exp_step": 0,
+     "attack": 126,
+     "attack_growth": 1,
+     "accuracy": 57,
+     "accuracy_growth": 1,
+     "pairs": "2aab2aab1a502aab1a502aab",
+     "wiki_attack": [
+      191,
+      200
+     ],
+     "wiki_accuracy": [
+      78,
+      78
+     ]
+    },
+    {
+     "head": "030303100707000202000205",
+     "exp": 108,
+     "exp_step": 0,
+     "attack": 136,
+     "attack_growth": 1,
+     "accuracy": 72,
+     "accuracy_growth": 1,
+     "pairs": "2aab2aab2aab2aab1a502aab",
+     "wiki_attack": [
+      201,
+      210
+     ],
+     "wiki_accuracy": [
+      78,
+      78
+     ]
+    },
+    {
+     "head": "030303100707070202020305",
+     "exp": 276,
+     "exp_step": 0,
+     "attack": 146,
+     "attack_growth": 1,
+     "accuracy": 87,
+     "accuracy_growth": 1,
+     "pairs": "2aab2aab2aab2aab7f4a2aab",
+     "wiki_attack": [
+      211,
+      220
+     ],
+     "wiki_accuracy": [
+      78,
+      78
+     ]
+    }
+   ],
+   "source": "itemSkillParam_02Knuckle.ynr kind 4, 3 tiers of 10 levels; ItemAbilityText group 1 line 4",
+   "wiki": "http://re-psupedia.info/Bogga_Robado",
+   "category": "skill",
+   "disk": "04020400"
+  },
+  {
+   "id": "art-0300",
+   "code": "04030000",
+   "name": "Dus Daggas",
+   "family": 3,
+   "kind": 0,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 121,
+   "accuracy_percent": 51,
+   "pp_cost": 6,
+   "exp": 36,
+   "tiers": [
+    {
+     "head": "040404100600000200000105",
+     "exp": 36,
+     "exp_step": 0,
+     "attack": 121,
+     "attack_growth": 1,
+     "accuracy": 51,
+     "accuracy_growth": 2,
+     "pairs": "11c72aab11c72aab11c72aab",
+     "wiki_attack": [
+      141,
+      150
+     ],
+     "wiki_accuracy": [
+      51,
+      69
+     ]
+    },
+    {
+     "head": "040404100606000202000205",
+     "exp": 108,
+     "exp_step": 0,
+     "attack": 131,
+     "attack_growth": 1,
+     "accuracy": 77,
+     "accuracy_growth": 1,
+     "pairs": "11c72aab11c72aab11c72aab",
+     "wiki_attack": [
+      151,
+      160
+     ],
+     "wiki_accuracy": [
+      77,
+      86
+     ]
+    },
+    {
+     "head": "040404100606060202030305",
+     "exp": 276,
+     "exp_step": 0,
+     "attack": 141,
+     "attack_growth": 1,
+     "accuracy": 91,
+     "accuracy_growth": 1,
+     "pairs": "11c72aab11c72aab2aab2aab",
+     "wiki_attack": [
+      161,
+      170
+     ],
+     "wiki_accuracy": [
+      87,
+      87
+     ]
+    }
+   ],
+   "source": "itemSkillParam_03Spear.ynr kind 0, 3 tiers of 10 levels; ItemAbilityText group 2 line 0",
+   "wiki": "http://re-psupedia.info/Dus_Daggas",
+   "category": "skill",
+   "disk": "04030000"
+  },
+  {
+   "id": "art-0302",
+   "code": "04030200",
+   "name": "Dus Majarra",
+   "family": 3,
+   "kind": 2,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 146,
+   "accuracy_percent": 39,
+   "pp_cost": 8,
+   "exp": 36,
+   "tiers": [
+    {
+     "head": "040404100800000200000105",
+     "exp": 36,
+     "exp_step": 0,
+     "attack": 146,
+     "attack_growth": 1,
+     "accuracy": 39,
+     "accuracy_growth": 1,
+     "pairs": "20002aab11c72aab11c72aab",
+     "wiki_attack": [
+      146,
+      155
+     ],
+     "wiki_accuracy": [
+      72,
+      72
+     ]
+    },
+    {
+     "head": "040404100808000202000205",
+     "exp": 108,
+     "exp_step": 0,
+     "attack": 156,
+     "attack_growth": 1,
+     "accuracy": 55,
+     "accuracy_growth": 2,
+     "pairs": "20002aab40002aab11c72aab",
+     "wiki_attack": [
+      156,
+      165
+     ],
+     "wiki_accuracy": [
+      72,
+      72
+     ]
+    },
+    {
+     "head": "040404100808080202030305",
+     "exp": 276,
+     "exp_step": 0,
+     "attack": 166,
+     "attack_growth": 1,
+     "accuracy": 77,
+     "accuracy_growth": 2,
+     "pairs": "20002aab40002aab7f4a2aab",
+     "wiki_attack": [
+      166,
+      175
+     ],
+     "wiki_accuracy": [
+      72,
+      72
+     ]
+    }
+   ],
+   "source": "itemSkillParam_03Spear.ynr kind 2, 3 tiers of 10 levels; ItemAbilityText group 2 line 2",
+   "wiki": "http://re-psupedia.info/Dus_Majarra",
+   "category": "skill",
+   "disk": "04030200"
+  },
+  {
+   "id": "art-0304",
+   "code": "04030400",
+   "name": "Dus Robado",
+   "family": 3,
+   "kind": 4,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 156,
+   "accuracy_percent": 56,
+   "pp_cost": 9,
+   "exp": 36,
+   "tiers": [
+    {
+     "head": "040404100900000300000105",
+     "exp": 36,
+     "exp_step": 0,
+     "attack": 156,
+     "attack_growth": 1,
+     "accuracy": 56,
+     "accuracy_growth": 1,
+     "pairs": "7f4a2aab11c72aab11c72aab",
+     "wiki_attack": [
+      182,
+      200
+     ],
+     "wiki_accuracy": [
+      53,
+      62
+     ]
+    },
+    {
+     "head": "040404100909000303000205",
+     "exp": 108,
+     "exp_step": 0,
+     "attack": 166,
+     "attack_growth": 1,
+     "accuracy": 71,
+     "accuracy_growth": 1,
+     "pairs": "7f4a2aab7f4a2aab11c72aab",
+     "wiki_attack": [
+      202,
+      220
+     ],
+     "wiki_accuracy": [
+      63,
+      72
+     ]
+    },
+    {
+     "head": "040404100909090303030305",
+     "exp": 276,
+     "exp_step": 0,
+     "attack": 176,
+     "attack_growth": 1,
+     "accuracy": 86,
+     "accuracy_growth": 1,
+     "pairs": "7f4a2aab7f4a2aab7f4a2aab",
+     "wiki_attack": [
+      222,
+      240
+     ],
+     "wiki_accuracy": [
+      73,
+      82
+     ]
+    }
+   ],
+   "source": "itemSkillParam_03Spear.ynr kind 4, 3 tiers of 10 levels; ItemAbilityText group 2 line 4",
+   "wiki": "http://re-psupedia.info/Dus_Robado",
+   "category": "skill",
+   "disk": "04030400"
+  },
+  {
+   "id": "art-0400",
+   "code": "04040000",
+   "name": "Spiral Dance",
+   "family": 4,
+   "kind": 0,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 136,
+   "accuracy_percent": 52,
+   "pp_cost": 7,
+   "exp": 52,
+   "tiers": [
+    {
+     "head": "030303100700000200000105",
+     "exp": 52,
+     "exp_step": 0,
+     "attack": 136,
+     "attack_growth": 1,
+     "accuracy": 52,
+     "accuracy_growth": 2,
+     "pairs": "55552aab2aab2aab2aab2aab",
+     "wiki_attack": [
+      106,
+      115
+     ],
+     "wiki_accuracy": [
+      55,
+      64
+     ]
+    },
+    {
+     "head": "030303100707000202000205",
+     "exp": 156,
+     "exp_step": 0,
+     "attack": 146,
+     "attack_growth": 1,
+     "accuracy": 75,
+     "accuracy_growth": 1,
+     "pairs": "55552aab40002aab2aab2aab",
+     "wiki_attack": [
+      116,
+      125
+     ],
+     "wiki_accuracy": [
+      65,
+      74
+     ]
+    },
+    {
+     "head": "030303100707070202020305",
+     "exp": 416,
+     "exp_step": 0,
+     "attack": 156,
+     "attack_growth": 1,
+     "accuracy": 89,
+     "accuracy_growth": 1,
+     "pairs": "55552aab40002aab71c72aab",
+     "wiki_attack": [
+      126,
+      135
+     ],
+     "wiki_accuracy": [
+      75,
+      84
+     ]
+    }
+   ],
+   "source": "itemSkillParam_04DSaber.ynr kind 0, 3 tiers of 10 levels; ItemAbilityText group 3 line 0",
+   "wiki": "http://re-psupedia.info/Spiral_Dance",
+   "category": "skill",
+   "disk": "04040000"
+  },
+  {
+   "id": "art-0402",
+   "code": "04040200",
+   "name": "Tornado Dance",
+   "family": 4,
+   "kind": 2,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 173,
+   "accuracy_percent": 38,
+   "pp_cost": 12,
+   "exp": 36,
+   "tiers": [
+    {
+     "head": "030303100c00000200000105",
+     "exp": 36,
+     "exp_step": 0,
+     "attack": 173,
+     "attack_growth": 3,
+     "accuracy": 38,
+     "accuracy_growth": 1,
+     "pairs": "55552aab2aab2aab2aab2aab",
+     "wiki_attack": [
+      171,
+      180
+     ],
+     "wiki_accuracy": [
+      75,
+      75
+     ]
+    },
+    {
+     "head": "030303101000000200000105",
+     "exp": 108,
+     "exp_step": 0,
+     "attack": 204,
+     "attack_growth": 4,
+     "accuracy": 54,
+     "accuracy_growth": 2,
+     "pairs": "55552aab2aab2aab2aab2aab",
+     "wiki_attack": [
+      181,
+      190
+     ],
+     "wiki_accuracy": [
+      75,
+      75
+     ]
+    },
+    {
+     "head": "030303101400000200000105",
+     "exp": 276,
+     "exp_step": 0,
+     "attack": 240,
+     "attack_growth": 5,
+     "accuracy": 76,
+     "accuracy_growth": 2,
+     "pairs": "55552aab2aab2aab2aab2aab",
+     "wiki_attack": [
+      193,
+      220
+     ],
+     "wiki_accuracy": [
+      75,
+      75
+     ]
+    }
+   ],
+   "source": "itemSkillParam_04DSaber.ynr kind 2, 3 tiers of 10 levels; ItemAbilityText group 3 line 2",
+   "wiki": "http://re-psupedia.info/Tornado_Dance",
+   "category": "skill",
+   "disk": "04040200"
+  },
+  {
+   "id": "art-0404",
+   "code": "04040400",
+   "name": "Gravity Dance",
+   "family": 4,
+   "kind": 4,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 136,
+   "accuracy_percent": 54,
+   "pp_cost": 8,
+   "exp": 52,
+   "tiers": [
+    {
+     "head": "030303100800000200000105",
+     "exp": 52,
+     "exp_step": 0,
+     "attack": 136,
+     "attack_growth": 1,
+     "accuracy": 54,
+     "accuracy_growth": 1,
+     "pairs": "7f4a2aab2aab2aab2aab2aab",
+     "wiki_attack": [
+      101,
+      110
+     ],
+     "wiki_accuracy": [
+      55,
+      64
+     ]
+    },
+    {
+     "head": "030303100808000202000205",
+     "exp": 156,
+     "exp_step": 0,
+     "attack": 146,
+     "attack_growth": 1,
+     "accuracy": 69,
+     "accuracy_growth": 1,
+     "pairs": "7f4a2aab7f4a2aab2aab2aab",
+     "wiki_attack": [
+      111,
+      120
+     ],
+     "wiki_accuracy": [
+      65,
+      74
+     ]
+    },
+    {
+     "head": "030303100808080202020305",
+     "exp": 416,
+     "exp_step": 0,
+     "attack": 156,
+     "attack_growth": 1,
+     "accuracy": 84,
+     "accuracy_growth": 1,
+     "pairs": "7f4a2aab7f4a2aab2aab2aab",
+     "wiki_attack": [
+      121,
+      130
+     ],
+     "wiki_accuracy": [
+      75,
+      84
+     ]
+    }
+   ],
+   "source": "itemSkillParam_04DSaber.ynr kind 4, 3 tiers of 10 levels; ItemAbilityText group 3 line 4",
+   "wiki": "http://re-psupedia.info/Gravity_Dance",
+   "category": "skill",
+   "disk": "04040400"
+  },
+  {
+   "id": "art-0501",
+   "code": "04050100",
+   "name": "Anga Redda",
+   "family": 5,
+   "kind": 1,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 215,
+   "accuracy_percent": 40,
+   "pp_cost": 15,
+   "exp": 26,
+   "tiers": [
+    {
+     "head": "060606100f00000100000105",
+     "exp": 26,
+     "exp_step": 1,
+     "attack": 215,
+     "attack_growth": 1,
+     "accuracy": 40,
+     "accuracy_growth": 2,
+     "pairs": "2aab2aab20002aab20002aab",
+     "wiki_attack": [
+      122,
+      140
+     ],
+     "wiki_accuracy": [
+      57,
+      66
+     ]
+    },
+    {
+     "head": "060606100f0f000101000205",
+     "exp": 64,
+     "exp_step": 3,
+     "attack": 225,
+     "attack_growth": 1,
+     "accuracy": 64,
+     "accuracy_growth": 2,
+     "pairs": "2aab2aab2aab2aab20002aab",
+     "wiki_attack": [
+      142,
+      160
+     ],
+     "wiki_accuracy": [
+      67,
+      76
+     ]
+    },
+    {
+     "head": "060606100f0f0f0101010305",
+     "exp": 194,
+     "exp_step": 6,
+     "attack": 238,
+     "attack_growth": 2,
+     "accuracy": 86,
+     "accuracy_growth": 3,
+     "pairs": "2aab2aab2aab2aab2aab2aab",
+     "wiki_attack": [
+      162,
+      180
+     ],
+     "wiki_accuracy": [
+      77,
+      86
+     ]
+    }
+   ],
+   "source": "itemSkillParam_05Axe.ynr kind 1, 3 tiers of 10 levels; ItemAbilityText group 4 line 1",
+   "wiki": "http://re-psupedia.info/Skills#Anga_Redda",
+   "category": "skill",
+   "disk": "04050100"
+  },
+  {
+   "id": "art-0502",
+   "code": "04050200",
+   "name": "Anga Dugrega",
+   "family": 5,
+   "kind": 2,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 272,
+   "accuracy_percent": 37,
+   "pp_cost": 20,
+   "exp": 52,
+   "tiers": [
+    {
+     "head": "060606101400000200000105",
+     "exp": 52,
+     "exp_step": 3,
+     "attack": 272,
+     "attack_growth": 2,
+     "accuracy": 37,
+     "accuracy_growth": 1,
+     "pairs": "2aab2aab20002aab20002aab",
+     "wiki_attack": [
+      178,
+      205
+     ],
+     "wiki_accuracy": [
+      61,
+      70
+     ]
+    },
+    {
+     "head": "060606101414000203000205",
+     "exp": 156,
+     "exp_step": 9,
+     "attack": 291,
+     "attack_growth": 1,
+     "accuracy": 53,
+     "accuracy_growth": 2,
+     "pairs": "2aab2aab555538e420002aab",
+     "wiki_attack": [
+      208,
+      235
+     ],
+     "wiki_accuracy": [
+      72,
+      90
+     ]
+    },
+    {
+     "head": "060606101414140303050305",
+     "exp": 416,
+     "exp_step": 15,
+     "attack": 301,
+     "attack_growth": 1,
+     "accuracy": 75,
+     "accuracy_growth": 2,
+     "pairs": "2aab2aab555538e42aab2aab",
+     "wiki_attack": [
+      238,
+      265
+     ],
+     "wiki_accuracy": [
+      90,
+      90
+     ]
+    }
+   ],
+   "source": "itemSkillParam_05Axe.ynr kind 2, 3 tiers of 10 levels; ItemAbilityText group 4 line 2",
+   "wiki": "http://re-psupedia.info/Skills#Anga_Dugrega",
+   "category": "skill",
+   "disk": "04050200"
+  },
+  {
+   "id": "art-0504",
+   "code": "04050400",
+   "name": "Anga Jabroga",
+   "family": 5,
+   "kind": 4,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 584,
+   "accuracy_percent": 52,
+   "pp_cost": 40,
+   "exp": 36,
+   "tiers": [
+    {
+     "head": "060606102800000500000105",
+     "exp": 36,
+     "exp_step": 2,
+     "attack": 584,
+     "attack_growth": 4,
+     "accuracy": 52,
+     "accuracy_growth": 1,
+     "pairs": "7f4a2aab20002aab20002aab",
+     "wiki_attack": [
+      155,
+      200
+     ],
+     "wiki_accuracy": [
+      62,
+      71
+     ]
+    },
+    {
+     "head": "060606103200000500000105",
+     "exp": 108,
+     "exp_step": 6,
+     "attack": 684,
+     "attack_growth": 4,
+     "accuracy": 68,
+     "accuracy_growth": 1,
+     "pairs": "7f4a2aab20002aab20002aab",
+     "wiki_attack": [
+      206,
+      260
+     ],
+     "wiki_accuracy": [
+      73,
+      82
+     ]
+    },
+    {
+     "head": "060606103c00000500000105",
+     "exp": 276,
+     "exp_step": 10,
+     "attack": 784,
+     "attack_growth": 4,
+     "accuracy": 83,
+     "accuracy_growth": 1,
+     "pairs": "7f4a2aab20002aab20002aab",
+     "wiki_attack": [
+      267,
+      330
+     ],
+     "wiki_accuracy": [
+      85,
+      85
+     ]
+    }
+   ],
+   "source": "itemSkillParam_05Axe.ynr kind 4, 3 tiers of 10 levels; ItemAbilityText group 4 line 4",
+   "wiki": "http://re-psupedia.info/Skills#Anga_Jabroga",
+   "category": "skill",
+   "disk": "04050400"
+  },
+  {
+   "id": "art-0600",
+   "code": "04060000",
+   "name": "Splendor Crush",
+   "family": 6,
+   "kind": 0,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 121,
+   "accuracy_percent": 55,
+   "pp_cost": 7,
+   "exp": 52,
+   "tiers": [
+    {
+     "head": "040404100700000200000105",
+     "exp": 52,
+     "exp_step": 0,
+     "attack": 121,
+     "attack_growth": 1,
+     "accuracy": 55,
+     "accuracy_growth": 2,
+     "pairs": "238e2aab238e2aab238e2aab",
+     "wiki_attack": [
+      136,
+      145
+     ],
+     "wiki_accuracy": [
+      76,
+      76
+     ]
+    },
+    {
+     "head": "040404100707000202000205",
+     "exp": 156,
+     "exp_step": 0,
+     "attack": 131,
+     "attack_growth": 1,
+     "accuracy": 78,
+     "accuracy_growth": 1,
+     "pairs": "238e2aab238e2aab238e2aab",
+     "wiki_attack": [
+      146,
+      155
+     ],
+     "wiki_accuracy": [
+      76,
+      76
+     ]
+    },
+    {
+     "head": "040404100707070202030305",
+     "exp": 416,
+     "exp_step": 0,
+     "attack": 141,
+     "attack_growth": 1,
+     "accuracy": 92,
+     "accuracy_growth": 1,
+     "pairs": "238e2aab238e2aab38e42e39",
+     "wiki_attack": [
+      156,
+      165
+     ],
+     "wiki_accuracy": [
+      76,
+      76
+     ]
+    }
+   ],
+   "source": "itemSkillParam_06TSaber.ynr kind 0, 3 tiers of 10 levels; ItemAbilityText group 5 line 0",
+   "wiki": "http://re-psupedia.info/Skills#Splendor_Crush",
+   "category": "skill",
+   "disk": "04060000"
+  },
+  {
+   "id": "art-0601",
+   "code": "04060100",
+   "name": "Assault Crush",
+   "family": 6,
+   "kind": 1,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 162,
+   "accuracy_percent": 45,
+   "pp_cost": 8,
+   "exp": 26,
+   "tiers": [
+    {
+     "head": "040404100800000100000105",
+     "exp": 26,
+     "exp_step": 0,
+     "attack": 162,
+     "attack_growth": 2,
+     "accuracy": 45,
+     "accuracy_growth": 2,
+     "pairs": "238e2aab238e2aab238e2aab",
+     "wiki_attack": [
+      216,
+      225
+     ],
+     "wiki_accuracy": [
+      57,
+      66
+     ]
+    },
+    {
+     "head": "040404100808000101000205",
+     "exp": 64,
+     "exp_step": 0,
+     "attack": 181,
+     "attack_growth": 1,
+     "accuracy": 68,
+     "accuracy_growth": 2,
+     "pairs": "238e2aab238e2aab238e2aab",
+     "wiki_attack": [
+      226,
+      235
+     ],
+     "wiki_accuracy": [
+      67,
+      76
+     ]
+    },
+    {
+     "head": "040404100808080101020305",
+     "exp": 194,
+     "exp_step": 0,
+     "attack": 190,
+     "attack_growth": 1,
+     "accuracy": 90,
+     "accuracy_growth": 2,
+     "pairs": "238e2aab238e2aab38e42e39",
+     "wiki_attack": [
+      236,
+      245
+     ],
+     "wiki_accuracy": [
+      77,
+      86
+     ]
+    }
+   ],
+   "source": "itemSkillParam_06TSaber.ynr kind 1, 3 tiers of 10 levels; ItemAbilityText group 5 line 1",
+   "wiki": "http://re-psupedia.info/Skills#Assault_Crush",
+   "category": "skill",
+   "disk": "04060100"
+  },
+  {
+   "id": "art-0606",
+   "code": "04060600",
+   "name": "Rising Crush",
+   "family": 6,
+   "kind": 6,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 137,
+   "accuracy_percent": 52,
+   "pp_cost": 7,
+   "exp": 36,
+   "tiers": [
+    {
+     "head": "040404100700000200000104",
+     "exp": 36,
+     "exp_step": 0,
+     "attack": 137,
+     "attack_growth": 2,
+     "accuracy": 52,
+     "accuracy_growth": 2,
+     "pairs": "238e2aab238e2aab238e2aab",
+     "wiki_attack": [
+      151,
+      160
+     ],
+     "wiki_accuracy": [
+      52,
+      70
+     ]
+    },
+    {
+     "head": "040404100707000202000204",
+     "exp": 108,
+     "exp_step": 0,
+     "attack": 156,
+     "attack_growth": 1,
+     "accuracy": 75,
+     "accuracy_growth": 1,
+     "pairs": "238e2aab238e2aab238e2aab",
+     "wiki_attack": [
+      161,
+      170
+     ],
+     "wiki_accuracy": [
+      75,
+      84
+     ]
+    },
+    {
+     "head": "040404100707070202020304",
+     "exp": 276,
+     "exp_step": 0,
+     "attack": 166,
+     "attack_growth": 0,
+     "accuracy": 87,
+     "accuracy_growth": 1,
+     "pairs": "238e2aab238e2aab238e2aab",
+     "wiki_attack": [
+      171,
+      180
+     ],
+     "wiki_accuracy": [
+      84,
+      84
+     ]
+    }
+   ],
+   "source": "itemSkillParam_06TSaber.ynr kind 6, 3 tiers of 10 levels; ItemAbilityText group 5 line 6",
+   "wiki": "http://re-psupedia.info/Skills#Rising_Crush",
+   "category": "skill",
+   "disk": "04060600"
+  },
+  {
+   "id": "art-0700",
+   "code": "04070000",
+   "name": "Moubu Seiren-zan",
+   "family": 7,
+   "kind": 0,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 122,
+   "accuracy_percent": 56,
+   "pp_cost": 8,
+   "exp": 56,
+   "tiers": [
+    {
+     "head": "030303100800000200000105",
+     "exp": 56,
+     "exp_step": 0,
+     "attack": 122,
+     "attack_growth": 2,
+     "accuracy": 56,
+     "accuracy_growth": 2,
+     "pairs": "238e2e391a502aab1a502aab",
+     "wiki_attack": [
+      151,
+      160
+     ],
+     "wiki_accuracy": [
+      50,
+      59
+     ]
+    },
+    {
+     "head": "030303100808000202000205",
+     "exp": 168,
+     "exp_step": 0,
+     "attack": 141,
+     "attack_growth": 1,
+     "accuracy": 79,
+     "accuracy_growth": 1,
+     "pairs": "238e2e392aab2aab1a502aab",
+     "wiki_attack": [
+      161,
+      170
+     ],
+     "wiki_accuracy": [
+      60,
+      69
+     ]
+    },
+    {
+     "head": "030303100808080202030305",
+     "exp": 448,
+     "exp_step": 0,
+     "attack": 150,
+     "attack_growth": 0,
+     "accuracy": 93,
+     "accuracy_growth": 1,
+     "pairs": "238e2e392aab2aab2aab2aab",
+     "wiki_attack": [
+      171,
+      180
+     ],
+     "wiki_accuracy": [
+      70,
+      88
+     ]
+    }
+   ],
+   "source": "itemSkillParam_07TDagger.ynr kind 0, 3 tiers of 10 levels; ItemAbilityText group 6 line 0",
+   "wiki": "http://re-psupedia.info/Skills#Moubu_Seiren-zan",
+   "category": "skill",
+   "disk": "04070000"
+  },
+  {
+   "id": "art-0704",
+   "code": "04070400",
+   "name": "Renkai Buyou-zan",
+   "family": 7,
+   "kind": 4,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 126,
+   "accuracy_percent": 59,
+   "pp_cost": 7,
+   "exp": 52,
+   "tiers": [
+    {
+     "head": "030303100700000200000105",
+     "exp": 52,
+     "exp_step": 0,
+     "attack": 126,
+     "attack_growth": 1,
+     "accuracy": 59,
+     "accuracy_growth": 1,
+     "pairs": "7f4a2aab1a502aab1a502aab",
+     "wiki_attack": [
+      116,
+      125
+     ],
+     "wiki_accuracy": [
+      64,
+      73
+     ]
+    },
+    {
+     "head": "030303100707000203000205",
+     "exp": 156,
+     "exp_step": 0,
+     "attack": 136,
+     "attack_growth": 1,
+     "accuracy": 74,
+     "accuracy_growth": 1,
+     "pairs": "7f4a2aab7f4a2aab1a502aab",
+     "wiki_attack": [
+      126,
+      135
+     ],
+     "wiki_accuracy": [
+      74,
+      83
+     ]
+    },
+    {
+     "head": "030303100707070203030305",
+     "exp": 416,
+     "exp_step": 0,
+     "attack": 146,
+     "attack_growth": 1,
+     "accuracy": 89,
+     "accuracy_growth": 1,
+     "pairs": "7f4a2aab7f4a2aab7f4a2aab",
+     "wiki_attack": [
+      136,
+      145
+     ],
+     "wiki_accuracy": [
+      84,
+      93
+     ]
+    }
+   ],
+   "source": "itemSkillParam_07TDagger.ynr kind 4, 3 tiers of 10 levels; ItemAbilityText group 6 line 4",
+   "wiki": "http://re-psupedia.info/Renkai_Buyou-zan",
+   "category": "skill",
+   "disk": "04070400"
+  },
+  {
+   "id": "art-0706",
+   "code": "04070600",
+   "name": "Hishou Jinren-zan",
+   "family": 7,
+   "kind": 6,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 132,
+   "accuracy_percent": 56,
+   "pp_cost": 8,
+   "exp": 36,
+   "tiers": [
+    {
+     "head": "030303100800000200000104",
+     "exp": 36,
+     "exp_step": 0,
+     "attack": 132,
+     "attack_growth": 2,
+     "accuracy": 56,
+     "accuracy_growth": 2,
+     "pairs": "1a502aab1a502aab1a502aab",
+     "wiki_attack": [
+      201,
+      210
+     ],
+     "wiki_accuracy": [
+      76,
+      76
+     ]
+    },
+    {
+     "head": "030303100808000202000204",
+     "exp": 108,
+     "exp_step": 0,
+     "attack": 151,
+     "attack_growth": 1,
+     "accuracy": 79,
+     "accuracy_growth": 1,
+     "pairs": "1a502aab1a502aab1a502aab",
+     "wiki_attack": [
+      211,
+      220
+     ],
+     "wiki_accuracy": [
+      76,
+      76
+     ]
+    },
+    {
+     "head": "030303100808080202020304",
+     "exp": 276,
+     "exp_step": 0,
+     "attack": 161,
+     "attack_growth": 1,
+     "accuracy": 91,
+     "accuracy_growth": 1,
+     "pairs": "1a502aab1a502aab238e2e39",
+     "wiki_attack": [
+      221,
+      230
+     ],
+     "wiki_accuracy": [
+      76,
+      85
+     ]
+    }
+   ],
+   "source": "itemSkillParam_07TDagger.ynr kind 6, 3 tiers of 10 levels; ItemAbilityText group 6 line 6",
+   "wiki": "http://re-psupedia.info/Hishou_Jinren-zan",
+   "category": "skill",
+   "disk": "04070600"
+  },
+  {
+   "id": "art-0800",
+   "code": "04080000",
+   "name": "Bukuu Rensen-ga",
+   "family": 8,
+   "kind": 0,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 117,
+   "accuracy_percent": 55,
+   "pp_cost": 7,
+   "exp": 52,
+   "tiers": [
+    {
+     "head": "040404100700000200000105",
+     "exp": 52,
+     "exp_step": 0,
+     "attack": 117,
+     "attack_growth": 2,
+     "accuracy": 55,
+     "accuracy_growth": 2,
+     "pairs": "2aab2e39238e2aab238e2aab",
+     "wiki_attack": [
+      126,
+      135
+     ],
+     "wiki_accuracy": [
+      55,
+      64
+     ]
+    },
+    {
+     "head": "040404100707000202000205",
+     "exp": 156,
+     "exp_step": 0,
+     "attack": 136,
+     "attack_growth": 1,
+     "accuracy": 78,
+     "accuracy_growth": 1,
+     "pairs": "2aab2e392aab2e39238e2aab",
+     "wiki_attack": [
+      136,
+      145
+     ],
+     "wiki_accuracy": [
+      65,
+      74
+     ]
+    },
+    {
+     "head": "040404100707070202030305",
+     "exp": 416,
+     "exp_step": 0,
+     "attack": 146,
+     "attack_growth": 1,
+     "accuracy": 92,
+     "accuracy_growth": 1,
+     "pairs": "2aab2e392aab2e392aab2e39",
+     "wiki_attack": [
+      146,
+      155
+     ],
+     "wiki_accuracy": [
+      75,
+      84
+     ]
+    }
+   ],
+   "source": "itemSkillParam_08TClaw.ynr kind 0, 3 tiers of 10 levels; ItemAbilityText group 7 line 0",
+   "wiki": "http://re-psupedia.info/Skills#Bukuu_Rensen-ga",
+   "category": "skill",
+   "disk": "04080000"
+  },
+  {
+   "id": "art-0801",
+   "code": "04080100",
+   "name": "Renzan Seidan-ga",
+   "family": 8,
+   "kind": 1,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 122,
+   "accuracy_percent": 42,
+   "pp_cost": 8,
+   "exp": 52,
+   "tiers": [
+    {
+     "head": "040404100800000100000105",
+     "exp": 52,
+     "exp_step": 0,
+     "attack": 122,
+     "attack_growth": 2,
+     "accuracy": 42,
+     "accuracy_growth": 2,
+     "pairs": "238e2aab238e2aab238e2aab",
+     "wiki_attack": [
+      191,
+      200
+     ],
+     "wiki_accuracy": [
+      58,
+      67
+     ]
+    },
+    {
+     "head": "040404100808000101000205",
+     "exp": 156,
+     "exp_step": 0,
+     "attack": 141,
+     "attack_growth": 1,
+     "accuracy": 65,
+     "accuracy_growth": 2,
+     "pairs": "238e2aab238e2aab238e2aab",
+     "wiki_attack": [
+      201,
+      210
+     ],
+     "wiki_accuracy": [
+      68,
+      77
+     ]
+    },
+    {
+     "head": "040404100808080101020305",
+     "exp": 416,
+     "exp_step": 0,
+     "attack": 151,
+     "attack_growth": 1,
+     "accuracy": 87,
+     "accuracy_growth": 2,
+     "pairs": "238e2aab238e2aab2aab2e39",
+     "wiki_attack": [
+      211,
+      220
+     ],
+     "wiki_accuracy": [
+      78,
+      87
+     ]
+    }
+   ],
+   "source": "itemSkillParam_08TClaw.ynr kind 1, 3 tiers of 10 levels; ItemAbilityText group 7 line 1",
+   "wiki": "http://re-psupedia.info/Skills#Renzan_Seidan-ga",
+   "category": "skill",
+   "disk": "04080100"
+  },
+  {
+   "id": "art-0806",
+   "code": "04080600",
+   "name": "Rensan Senshou-ga",
+   "family": 8,
+   "kind": 6,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 112,
+   "accuracy_percent": 50,
+   "pp_cost": 7,
+   "exp": 36,
+   "tiers": [
+    {
+     "head": "040404100700000200000104",
+     "exp": 36,
+     "exp_step": 0,
+     "attack": 112,
+     "attack_growth": 2,
+     "accuracy": 50,
+     "accuracy_growth": 2,
+     "pairs": "2aab2e39238e2aab238e2aab",
+     "wiki_attack": [
+      181,
+      190
+     ],
+     "wiki_accuracy": [
+      75,
+      84
+     ]
+    },
+    {
+     "head": "040404100707000202000204",
+     "exp": 108,
+     "exp_step": 0,
+     "attack": 131,
+     "attack_growth": 1,
+     "accuracy": 73,
+     "accuracy_growth": 1,
+     "pairs": "2aab2e392aab2e39238e2aab",
+     "wiki_attack": [
+      191,
+      200
+     ],
+     "wiki_accuracy": [
+      85,
+      94
+     ]
+    },
+    {
+     "head": "040404100707070202020304",
+     "exp": 276,
+     "exp_step": 0,
+     "attack": 141,
+     "attack_growth": 1,
+     "accuracy": 85,
+     "accuracy_growth": 1,
+     "pairs": "2aab2e392aab2e3955552e39",
+     "wiki_attack": [
+      201,
+      210
+     ],
+     "wiki_accuracy": [
+      95,
+      104
+     ]
+    }
+   ],
+   "source": "itemSkillParam_08TClaw.ynr kind 6, 3 tiers of 10 levels; ItemAbilityText group 7 line 6",
+   "wiki": "http://re-psupedia.info/Skills#Rensan_Senshou-ga",
+   "category": "skill",
+   "disk": "04080600"
+  },
+  {
+   "id": "art-0900",
+   "code": "04090000",
+   "name": "Gravity Strike",
+   "family": 9,
+   "kind": 0,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 126,
+   "accuracy_percent": 56,
+   "pp_cost": 7,
+   "exp": 36,
+   "tiers": [
+    {
+     "head": "030303100700000200000105",
+     "exp": 36,
+     "exp_step": 0,
+     "attack": 126,
+     "attack_growth": 1,
+     "accuracy": 56,
+     "accuracy_growth": 2,
+     "pairs": "1e942aab1e942aab1e942aab",
+     "wiki_attack": [
+      131,
+      140
+     ],
+     "wiki_accuracy": [
+      59,
+      68
+     ]
+    },
+    {
+     "head": "030303100707000203000205",
+     "exp": 108,
+     "exp_step": 0,
+     "attack": 136,
+     "attack_growth": 1,
+     "accuracy": 79,
+     "accuracy_growth": 1,
+     "pairs": "1e942aab1e942aab1e942aab",
+     "wiki_attack": [
+      141,
+      150
+     ],
+     "wiki_accuracy": [
+      69,
+      78
+     ]
+    },
+    {
+     "head": "030303100707000203000205",
+     "exp": 276,
+     "exp_step": 0,
+     "attack": 146,
+     "attack_growth": 1,
+     "accuracy": 93,
+     "accuracy_growth": 1,
+     "pairs": "1e942aab1e942aab1e942aab",
+     "wiki_attack": [
+      151,
+      160
+     ],
+     "wiki_accuracy": [
+      79,
+      88
+     ]
+    }
+   ],
+   "source": "itemSkillParam_09Saver.ynr kind 0, 3 tiers of 10 levels; ItemAbilityText group 8 line 0",
+   "wiki": "http://re-psupedia.info/Gravity_Strike",
+   "category": "skill",
+   "disk": "04090000"
+  },
+  {
+   "id": "art-0901",
+   "code": "04090100",
+   "name": "Spinning Strike",
+   "family": 9,
+   "kind": 1,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 151,
+   "accuracy_percent": 45,
+   "pp_cost": 8,
+   "exp": 26,
+   "tiers": [
+    {
+     "head": "030303100800000100000105",
+     "exp": 26,
+     "exp_step": 0,
+     "attack": 151,
+     "attack_growth": 1,
+     "accuracy": 45,
+     "accuracy_growth": 2,
+     "pairs": "1e942aab1e942aab1e942aab",
+     "wiki_attack": [
+      262,
+      280
+     ],
+     "wiki_accuracy": [
+      75,
+      84
+     ]
+    },
+    {
+     "head": "030303100808000101000205",
+     "exp": 64,
+     "exp_step": 0,
+     "attack": 161,
+     "attack_growth": 1,
+     "accuracy": 68,
+     "accuracy_growth": 2,
+     "pairs": "1e942aab2aab38e41e942aab",
+     "wiki_attack": [
+      282,
+      300
+     ],
+     "wiki_accuracy": [
+      85,
+      94
+     ]
+    },
+    {
+     "head": "030303100808000101000205",
+     "exp": 194,
+     "exp_step": 0,
+     "attack": 171,
+     "attack_growth": 1,
+     "accuracy": 90,
+     "accuracy_growth": 2,
+     "pairs": "1e942aab2aab38e41e942aab",
+     "wiki_attack": [
+      301,
+      310
+     ],
+     "wiki_accuracy": [
+      95,
+      104
+     ]
+    }
+   ],
+   "source": "itemSkillParam_09Saver.ynr kind 1, 3 tiers of 10 levels; ItemAbilityText group 8 line 1",
+   "wiki": "http://re-psupedia.info/Spinning_Strike",
+   "category": "skill",
+   "disk": "04090100"
+  },
+  {
+   "id": "art-0906",
+   "code": "04090600",
+   "name": "Rising Strike",
+   "family": 9,
+   "kind": 6,
+   "starter": true,
+   "max_level": 30,
+   "attack_percent": 126,
+   "accuracy_percent": 52,
+   "pp_cost": 6,
+   "exp": 26,
+   "tiers": [
+    {
+     "head": "030303100600000200000104",
+     "exp": 26,
+     "exp_step": 0,
+     "attack": 126,
+     "attack_growth": 1,
+     "accuracy": 52,
+     "accuracy_growth": 2,
+     "pairs": "2aab38e41e942aab1e942aab",
+     "wiki_attack": [
+      191,
+      200
+     ],
+     "wiki_accuracy": [
+      52,
+      70
+     ]
+    },
+    {
+     "head": "030303100606000202000204",
+     "exp": 64,
+     "exp_step": 0,
+     "attack": 136,
+     "attack_growth": 1,
+     "accuracy": 75,
+     "accuracy_growth": 1,
+     "pairs": "2aab38e42aab38e41e942aab",
+     "wiki_attack": [
+      201,
+      210
+     ],
+     "wiki_accuracy": [
+      75,
+      84
+     ]
+    },
+    {
+     "head": "030303100606000202000204",
+     "exp": 194,
+     "exp_step": 0,
+     "attack": 146,
+     "attack_growth": 1,
+     "accuracy": 87,
+     "accuracy_growth": 1,
+     "pairs": "2aab38e42aab38e41e942aab",
+     "wiki_attack": [
+      211,
+      220
+     ],
+     "wiki_accuracy": [
+      84,
+      84
+     ]
+    }
+   ],
+   "source": "itemSkillParam_09Saver.ynr kind 6, 3 tiers of 10 levels; ItemAbilityText group 8 line 6",
+   "wiki": "http://re-psupedia.info/Rising_Strike",
+   "category": "skill",
+   "disk": "04090600"
+  },
+  {
+   "id": "art-0a00",
+   "code": "040a0000",
+   "name": "Buten Shuren-zan",
+   "family": 10,
+   "kind": 0,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 122,
+   "accuracy_percent": 57,
+   "pp_cost": 7,
+   "exp": 52,
+   "tiers": [
+    {
+     "head": "020202100700000200000105",
+     "exp": 52,
+     "exp_step": 0,
+     "attack": 122,
+     "attack_growth": 2,
+     "accuracy": 57,
+     "accuracy_growth": 2,
+     "pairs": "1dde2aab1dde2aab1dde2aab",
+     "wiki_attack": [
+      131,
+      140
+     ],
+     "wiki_accuracy": [
+      61,
+      70
+     ]
+    },
+    {
+     "head": "020202100707000203000205",
+     "exp": 156,
+     "exp_step": 0,
+     "attack": 141,
+     "attack_growth": 1,
+     "accuracy": 80,
+     "accuracy_growth": 1,
+     "pairs": "1dde2aab55552aab1dde2aab",
+     "wiki_attack": [
+      141,
+      150
+     ],
+     "wiki_accuracy": [
+      71,
+      80
+     ]
+    },
+    {
+     "head": "020202100707000203000205",
+     "exp": 416,
+     "exp_step": 0,
+     "attack": 151,
+     "attack_growth": 1,
+     "accuracy": 94,
+     "accuracy_growth": 1,
+     "pairs": "1dde2aab55552aab1dde2aab",
+     "wiki_attack": [
+      151,
+      160
+     ],
+     "wiki_accuracy": [
+      81,
+      90
+     ]
+    }
+   ],
+   "source": "itemSkillParam_10Dagger.ynr kind 0, 3 tiers of 10 levels; ItemAbilityText group 9 line 0",
+   "wiki": "http://re-psupedia.info/Buten_Shuren-zan",
+   "category": "skill",
+   "disk": "040a0000"
+  },
+  {
+   "id": "art-0a01",
+   "code": "040a0100",
+   "name": "Hikai Shuha-zan",
+   "family": 10,
+   "kind": 1,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 152,
+   "accuracy_percent": 47,
+   "pp_cost": 9,
+   "exp": 36,
+   "tiers": [
+    {
+     "head": "020202100900000200000105",
+     "exp": 36,
+     "exp_step": 0,
+     "attack": 152,
+     "attack_growth": 2,
+     "accuracy": 47,
+     "accuracy_growth": 2,
+     "pairs": "271c2aab1dde2aab1dde2aab",
+     "wiki_attack": [
+      161,
+      170
+     ],
+     "wiki_accuracy": [
+      78,
+      78
+     ]
+    },
+    {
+     "head": "020202100909000202000205",
+     "exp": 108,
+     "exp_step": 0,
+     "attack": 171,
+     "attack_growth": 1,
+     "accuracy": 70,
+     "accuracy_growth": 2,
+     "pairs": "271c2aab38e42aab1dde2aab",
+     "wiki_attack": [
+      171,
+      180
+     ],
+     "wiki_accuracy": [
+      78,
+      78
+     ]
+    },
+    {
+     "head": "020202100909000202000205",
+     "exp": 276,
+     "exp_step": 0,
+     "attack": 181,
+     "attack_growth": 1,
+     "accuracy": 94,
+     "accuracy_growth": 2,
+     "pairs": "271c2aab38e42aab1dde2aab",
+     "wiki_attack": [
+      181,
+      190
+     ],
+     "wiki_accuracy": [
+      78,
+      78
+     ]
+    }
+   ],
+   "source": "itemSkillParam_10Dagger.ynr kind 1, 3 tiers of 10 levels; ItemAbilityText group 9 line 1",
+   "wiki": "http://re-psupedia.info/Hikai_Shuha-zan",
+   "category": "skill",
+   "disk": "040a0100"
+  },
+  {
+   "id": "art-0a06",
+   "code": "040a0600",
+   "name": "Shunbu Shouren-zan",
+   "family": 10,
+   "kind": 6,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 132,
+   "accuracy_percent": 54,
+   "pp_cost": 6,
+   "exp": 36,
+   "tiers": [
+    {
+     "head": "020202100600000200000104",
+     "exp": 36,
+     "exp_step": 0,
+     "attack": 132,
+     "attack_growth": 2,
+     "accuracy": 54,
+     "accuracy_growth": 2,
+     "pairs": "38e42aab1dde2aab1dde2aab",
+     "wiki_attack": [
+      211,
+      220
+     ],
+     "wiki_accuracy": [
+      54,
+      72
+     ]
+    },
+    {
+     "head": "020202100606000202000204",
+     "exp": 108,
+     "exp_step": 0,
+     "attack": 151,
+     "attack_growth": 1,
+     "accuracy": 77,
+     "accuracy_growth": 1,
+     "pairs": "38e42aab271c2aab1dde2aab",
+     "wiki_attack": [
+      221,
+      230
+     ],
+     "wiki_accuracy": [
+      77,
+      86
+     ]
+    },
+    {
+     "head": "020202100606000202000204",
+     "exp": 276,
+     "exp_step": 0,
+     "attack": 161,
+     "attack_growth": 1,
+     "accuracy": 89,
+     "accuracy_growth": 1,
+     "pairs": "38e42aab271c2aab1dde2aab",
+     "wiki_attack": [
+      231,
+      240
+     ],
+     "wiki_accuracy": [
+      88,
+      97
+     ]
+    }
+   ],
+   "source": "itemSkillParam_10Dagger.ynr kind 6, 3 tiers of 10 levels; ItemAbilityText group 9 line 6",
+   "wiki": "http://re-psupedia.info/Shunbu_Shouren-zan",
+   "category": "skill",
+   "disk": "040a0600"
+  },
+  {
+   "id": "art-0b01",
+   "code": "040b0100",
+   "name": "Shousen Totsuzan-ga",
+   "family": 11,
+   "kind": 1,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 142,
+   "accuracy_percent": 43,
+   "pp_cost": 8,
+   "exp": 26,
+   "tiers": [
+    {
+     "head": "030303100800000100000105",
+     "exp": 26,
+     "exp_step": 0,
+     "attack": 142,
+     "attack_growth": 2,
+     "accuracy": 43,
+     "accuracy_growth": 2,
+     "pairs": "1dde31c71dde31c71dde31c7",
+     "wiki_attack": [
+      81,
+      90
+     ],
+     "wiki_accuracy": [
+      55,
+      64
+     ]
+    },
+    {
+     "head": "030303100808000102000205",
+     "exp": 64,
+     "exp_step": 0,
+     "attack": 162,
+     "attack_growth": 2,
+     "accuracy": 65,
+     "accuracy_growth": 2,
+     "pairs": "1dde31c7238e2e391dde31c7",
+     "wiki_attack": [
+      91,
+      100
+     ],
+     "wiki_accuracy": [
+      65,
+      74
+     ]
+    },
+    {
+     "head": "030303100808000102000205",
+     "exp": 194,
+     "exp_step": 0,
+     "attack": 181,
+     "attack_growth": 1,
+     "accuracy": 98,
+     "accuracy_growth": 2,
+     "pairs": "1dde31c7238e2e391dde31c7",
+     "wiki_attack": [
+      101,
+      110
+     ],
+     "wiki_accuracy": [
+      75,
+      84
+     ]
+    }
+   ],
+   "source": "itemSkillParam_11Claw.ynr kind 1, 3 tiers of 10 levels; ItemAbilityText group 10 line 1",
+   "wiki": "http://re-psupedia.info/Shousen_Totsuzan-ga",
+   "category": "skill",
+   "disk": "040b0100"
+  },
+  {
+   "id": "art-0b02",
+   "code": "040b0200",
+   "name": "Senten Kanzan-ga",
+   "family": 11,
+   "kind": 2,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 131,
+   "accuracy_percent": 40,
+   "pp_cost": 7,
+   "exp": 36,
+   "tiers": [
+    {
+     "head": "030303100700000200000105",
+     "exp": 36,
+     "exp_step": 0,
+     "attack": 131,
+     "attack_growth": 1,
+     "accuracy": 40,
+     "accuracy_growth": 1,
+     "pairs": "2aab2aab1dde31c71dde31c7",
+     "wiki_attack": [
+      201,
+      210
+     ],
+     "wiki_accuracy": [
+      80,
+      80
+     ]
+    },
+    {
+     "head": "030303100707000202000205",
+     "exp": 108,
+     "exp_step": 0,
+     "attack": 141,
+     "attack_growth": 1,
+     "accuracy": 54,
+     "accuracy_growth": 2,
+     "pairs": "2aab2aab35552aab1dde31c7",
+     "wiki_attack": [
+      211,
+      220
+     ],
+     "wiki_accuracy": [
+      80,
+      80
+     ]
+    },
+    {
+     "head": "030303100707000202000205",
+     "exp": 276,
+     "exp_step": 0,
+     "attack": 151,
+     "attack_growth": 1,
+     "accuracy": 76,
+     "accuracy_growth": 2,
+     "pairs": "2aab2aab35552aab1dde31c7",
+     "wiki_attack": [
+      221,
+      230
+     ],
+     "wiki_accuracy": [
+      80,
+      80
+     ]
+    }
+   ],
+   "source": "itemSkillParam_11Claw.ynr kind 2, 3 tiers of 10 levels; ItemAbilityText group 10 line 2",
+   "wiki": "http://re-psupedia.info/Senten_Kanzan-ga",
+   "category": "skill",
+   "disk": "040b0200"
+  },
+  {
+   "id": "bullet-0e01",
+   "code": "050e0100",
+   "name": "Burning Shot",
+   "family": 14,
+   "kind": 1,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 110,
+   "accuracy_percent": 52,
+   "pp_cost": 5,
+   "exp": 28,
+   "tiers": [
+    {
+     "head": "080004000501010a01020101",
+     "pairs": "00001900003209d804440889",
+     "exp": 28,
+     "exp_step": 0,
+     "attack": 110,
+     "attack_growth": 1,
+     "accuracy": 52,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "080008000701011401020102",
+     "pairs": "00001a9000320a1e04440889",
+     "exp": 78,
+     "exp_step": 0,
+     "attack": 125,
+     "attack_growth": 1,
+     "accuracy": 72,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "08000c000901011e01030103",
+     "pairs": "00001c2000320a6404440889",
+     "exp": 134,
+     "exp_step": 0,
+     "attack": 140,
+     "attack_growth": 1,
+     "accuracy": 82,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05010000",
+   "source": "itemBulletParam_14Rifle.ynr kind 1, 3 tiers of 10 levels; name from the shop disk 05010000",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-0e02",
+   "code": "050e0200",
+   "name": "Frozen Shot",
+   "family": 14,
+   "kind": 2,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 52,
+   "pp_cost": 6,
+   "exp": 28,
+   "tiers": [
+    {
+     "head": "080004000601020a01020601",
+     "pairs": "00001900003209d804440889",
+     "exp": 28,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 52,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "080008000801021401020602",
+     "pairs": "00001a9000320a1e04440889",
+     "exp": 78,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 72,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "08000c000a01021e01030603",
+     "pairs": "00001c2000320a6404440889",
+     "exp": 134,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 82,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05010100",
+   "source": "itemBulletParam_14Rifle.ynr kind 2, 3 tiers of 10 levels; name from the shop disk 05010100",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-0e03",
+   "code": "050e0300",
+   "name": "Plasma Shot",
+   "family": 14,
+   "kind": 3,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 52,
+   "pp_cost": 6,
+   "exp": 28,
+   "tiers": [
+    {
+     "head": "080004000601030a01020401",
+     "pairs": "00001900003209d804440889",
+     "exp": 28,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 52,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "080008000801031401020402",
+     "pairs": "00001a9000320a1e04440889",
+     "exp": 78,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 72,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "08000c000a01031e01030403",
+     "pairs": "00001c2000320a6404440889",
+     "exp": 134,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 82,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05010200",
+   "source": "itemBulletParam_14Rifle.ynr kind 3, 3 tiers of 10 levels; name from the shop disk 05010200",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-0e04",
+   "code": "050e0400",
+   "name": "Grav Shot",
+   "family": 14,
+   "kind": 4,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 110,
+   "accuracy_percent": 52,
+   "pp_cost": 5,
+   "exp": 28,
+   "tiers": [
+    {
+     "head": "080004000501040a01020501",
+     "pairs": "00001900003209d804440889",
+     "exp": 28,
+     "exp_step": 0,
+     "attack": 110,
+     "attack_growth": 1,
+     "accuracy": 52,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "080008000701041401020502",
+     "pairs": "00001a9000320a1e04440889",
+     "exp": 78,
+     "exp_step": 0,
+     "attack": 125,
+     "attack_growth": 1,
+     "accuracy": 72,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "08000c000901041e01030503",
+     "pairs": "00001c2000320a6404440889",
+     "exp": 134,
+     "exp_step": 0,
+     "attack": 140,
+     "attack_growth": 1,
+     "accuracy": 82,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05010300",
+   "source": "itemBulletParam_14Rifle.ynr kind 4, 3 tiers of 10 levels; name from the shop disk 05010300",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-0e05",
+   "code": "050e0500",
+   "name": "Rising Shot",
+   "family": 14,
+   "kind": 5,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 52,
+   "pp_cost": 6,
+   "exp": 28,
+   "tiers": [
+    {
+     "head": "080004000601050a01020901",
+     "pairs": "00001900003209d804440889",
+     "exp": 28,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 52,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "080008000801051401020901",
+     "pairs": "00001a9000320a1e04440889",
+     "exp": 78,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 72,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "08000c000a01051e01030902",
+     "pairs": "00001c2000320a6404440889",
+     "exp": 134,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 82,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05010400",
+   "source": "itemBulletParam_14Rifle.ynr kind 5, 3 tiers of 10 levels; name from the shop disk 05010400",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-0e06",
+   "code": "050e0600",
+   "name": "Dark Shot",
+   "family": 14,
+   "kind": 6,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 110,
+   "accuracy_percent": 52,
+   "pp_cost": 6,
+   "exp": 28,
+   "tiers": [
+    {
+     "head": "080004000601060a01020301",
+     "pairs": "00001900003209d804440889",
+     "exp": 28,
+     "exp_step": 0,
+     "attack": 110,
+     "attack_growth": 1,
+     "accuracy": 52,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "080008000801061401020302",
+     "pairs": "00001a9000320a1e04440889",
+     "exp": 78,
+     "exp_step": 0,
+     "attack": 125,
+     "attack_growth": 1,
+     "accuracy": 72,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "08000c000a01061e01030303",
+     "pairs": "00001c2000320a6404440889",
+     "exp": 134,
+     "exp_step": 0,
+     "attack": 140,
+     "attack_growth": 1,
+     "accuracy": 82,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05010500",
+   "source": "itemBulletParam_14Rifle.ynr kind 6, 3 tiers of 10 levels; name from the shop disk 05010500",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-0f01",
+   "code": "050f0100",
+   "name": "Barada Banga",
+   "family": 15,
+   "kind": 1,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 110,
+   "accuracy_percent": 41,
+   "pp_cost": 6,
+   "exp": 84,
+   "tiers": [
+    {
+     "head": "060004000602010a01020101",
+     "pairs": "030017d40037058c149f0aab",
+     "exp": 84,
+     "exp_step": 0,
+     "attack": 110,
+     "attack_growth": 1,
+     "accuracy": 41,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "060004000902011401020101",
+     "pairs": "04001964003705be1e940aab",
+     "exp": 234,
+     "exp_step": 0,
+     "attack": 125,
+     "attack_growth": 1,
+     "accuracy": 61,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "060004000c02011e01020102",
+     "pairs": "05001af4003705f024fa0aab",
+     "exp": 402,
+     "exp_step": 0,
+     "attack": 140,
+     "attack_growth": 1,
+     "accuracy": 71,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05020000",
+   "source": "itemBulletParam_15Shotgun.ynr kind 1, 3 tiers of 10 levels; name from the shop disk 05020000",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-0f02",
+   "code": "050f0200",
+   "name": "Barada Riga",
+   "family": 15,
+   "kind": 2,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 41,
+   "pp_cost": 8,
+   "exp": 84,
+   "tiers": [
+    {
+     "head": "060004000802020a01020601",
+     "pairs": "030017d40037058c149f0aab",
+     "exp": 84,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 41,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "060004000b02021401020601",
+     "pairs": "04001964003705be1e940aab",
+     "exp": 234,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 61,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "060004000e02021e01020602",
+     "pairs": "05001af4003705f024fa0aab",
+     "exp": 402,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 71,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05020100",
+   "source": "itemBulletParam_15Shotgun.ynr kind 2, 3 tiers of 10 levels; name from the shop disk 05020100",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-0f03",
+   "code": "050f0300",
+   "name": "Barada Inga",
+   "family": 15,
+   "kind": 3,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 41,
+   "pp_cost": 8,
+   "exp": 84,
+   "tiers": [
+    {
+     "head": "060004000802030a01020401",
+     "pairs": "030017d40037058c149f0aab",
+     "exp": 84,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 41,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "060004000b02031401020401",
+     "pairs": "04001964003705be1e940aab",
+     "exp": 234,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 61,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "060004000e02031e01020402",
+     "pairs": "05001af4003705f024fa0aab",
+     "exp": 402,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 71,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05020200",
+   "source": "itemBulletParam_15Shotgun.ynr kind 3, 3 tiers of 10 levels; name from the shop disk 05020200",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-0f04",
+   "code": "050f0400",
+   "name": "Barada Diga",
+   "family": 15,
+   "kind": 4,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 110,
+   "accuracy_percent": 41,
+   "pp_cost": 6,
+   "exp": 84,
+   "tiers": [
+    {
+     "head": "060004000602040a01020501",
+     "pairs": "030017d40037058c149f0aab",
+     "exp": 84,
+     "exp_step": 0,
+     "attack": 110,
+     "attack_growth": 1,
+     "accuracy": 41,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "060004000902041401020501",
+     "pairs": "04001964003705be1e940aab",
+     "exp": 234,
+     "exp_step": 0,
+     "attack": 125,
+     "attack_growth": 1,
+     "accuracy": 61,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "060004000c02041e01020502",
+     "pairs": "05001af4003705f024fa0aab",
+     "exp": 402,
+     "exp_step": 0,
+     "attack": 140,
+     "attack_growth": 1,
+     "accuracy": 71,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05020300",
+   "source": "itemBulletParam_15Shotgun.ynr kind 4, 3 tiers of 10 levels; name from the shop disk 05020300",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-0f05",
+   "code": "050f0500",
+   "name": "Barada Yoga",
+   "family": 15,
+   "kind": 5,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 41,
+   "pp_cost": 8,
+   "exp": 84,
+   "tiers": [
+    {
+     "head": "060004000801050a01020901",
+     "pairs": "030017d40037058c149f0aab",
+     "exp": 84,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 41,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "060004000b01051401020901",
+     "pairs": "04001964003705be1e940aab",
+     "exp": 234,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 61,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "060004000e01051e01020902",
+     "pairs": "05001af4003705f024fa0aab",
+     "exp": 402,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 71,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05020400",
+   "source": "itemBulletParam_15Shotgun.ynr kind 5, 3 tiers of 10 levels; name from the shop disk 05020400",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-0f06",
+   "code": "050f0600",
+   "name": "Barada Megiga",
+   "family": 15,
+   "kind": 6,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 110,
+   "accuracy_percent": 41,
+   "pp_cost": 8,
+   "exp": 84,
+   "tiers": [
+    {
+     "head": "060004000802060a01020301",
+     "pairs": "030017d40037058c149f0aab",
+     "exp": 84,
+     "exp_step": 0,
+     "attack": 110,
+     "attack_growth": 1,
+     "accuracy": 41,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "060004000b02061401020301",
+     "pairs": "04001964003705be1e940aab",
+     "exp": 234,
+     "exp_step": 0,
+     "attack": 125,
+     "attack_growth": 1,
+     "accuracy": 61,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "060004000e02061e01020302",
+     "pairs": "05001af4003705f024fa0aab",
+     "exp": 402,
+     "exp_step": 0,
+     "attack": 140,
+     "attack_growth": 1,
+     "accuracy": 71,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05020500",
+   "source": "itemBulletParam_15Shotgun.ynr kind 6, 3 tiers of 10 levels; name from the shop disk 05020500",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1001",
+   "code": "05100100",
+   "name": "Ensei-sou",
+   "family": 16,
+   "kind": 1,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 110,
+   "accuracy_percent": 50,
+   "pp_cost": 8,
+   "exp": 42,
+   "tiers": [
+    {
+     "head": "060002000802010f01020102",
+     "pairs": "0000206c003c09c404440889",
+     "exp": 42,
+     "exp_step": 0,
+     "attack": 110,
+     "attack_growth": 1,
+     "accuracy": 50,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "080003000c02011901020103",
+     "pairs": "000021fc003c0a0004440889",
+     "exp": 117,
+     "exp_step": 0,
+     "attack": 125,
+     "attack_growth": 1,
+     "accuracy": 70,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "080004001002012301030104",
+     "pairs": "0000251c003c0a3204440889",
+     "exp": 206,
+     "exp_step": 0,
+     "attack": 140,
+     "attack_growth": 1,
+     "accuracy": 80,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05030000",
+   "source": "itemBulletParam_16Bow.ynr kind 1, 3 tiers of 10 levels; name from the shop disk 05030000",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1002",
+   "code": "05100200",
+   "name": "Reisei-sou",
+   "family": 16,
+   "kind": 2,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 50,
+   "pp_cost": 10,
+   "exp": 42,
+   "tiers": [
+    {
+     "head": "060002000a02020f01020602",
+     "pairs": "0000206c003c09c404440889",
+     "exp": 42,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 50,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "080003000e02021901020603",
+     "pairs": "000021fc003c0a0004440889",
+     "exp": 117,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 70,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "080004001202022301030604",
+     "pairs": "0000251c003c0a3204440889",
+     "exp": 206,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 80,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05030100",
+   "source": "itemBulletParam_16Bow.ynr kind 2, 3 tiers of 10 levels; name from the shop disk 05030100",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1003",
+   "code": "05100300",
+   "name": "Raisei-sou",
+   "family": 16,
+   "kind": 3,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 50,
+   "pp_cost": 10,
+   "exp": 42,
+   "tiers": [
+    {
+     "head": "060002000a02030f01020402",
+     "pairs": "0000206c003c09c404440889",
+     "exp": 42,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 50,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "080003000e02031901020403",
+     "pairs": "000021fc003c0a0004440889",
+     "exp": 117,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 70,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "080004001202032301030404",
+     "pairs": "0000251c003c0a3204440889",
+     "exp": 206,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 80,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05030200",
+   "source": "itemBulletParam_16Bow.ynr kind 3, 3 tiers of 10 levels; name from the shop disk 05030200",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1004",
+   "code": "05100400",
+   "name": "Jisei-sou",
+   "family": 16,
+   "kind": 4,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 110,
+   "accuracy_percent": 50,
+   "pp_cost": 8,
+   "exp": 42,
+   "tiers": [
+    {
+     "head": "060002000802040f01020502",
+     "pairs": "0000206c003c09c404440889",
+     "exp": 42,
+     "exp_step": 0,
+     "attack": 110,
+     "attack_growth": 1,
+     "accuracy": 50,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "080003000c02041901020503",
+     "pairs": "000021fc003c0a0004440889",
+     "exp": 117,
+     "exp_step": 0,
+     "attack": 125,
+     "attack_growth": 1,
+     "accuracy": 70,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "080004001002042301030504",
+     "pairs": "0000251c003c0a3204440889",
+     "exp": 206,
+     "exp_step": 0,
+     "attack": 140,
+     "attack_growth": 1,
+     "accuracy": 80,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05030300",
+   "source": "itemBulletParam_16Bow.ynr kind 4, 3 tiers of 10 levels; name from the shop disk 05030300",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1005",
+   "code": "05100500",
+   "name": "Yousei-sou",
+   "family": 16,
+   "kind": 5,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 50,
+   "pp_cost": 10,
+   "exp": 42,
+   "tiers": [
+    {
+     "head": "060002000a01050f01020902",
+     "pairs": "0000206c003c09c404440889",
+     "exp": 42,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 50,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "080003000e01051901020903",
+     "pairs": "000021fc003c0a0004440889",
+     "exp": 117,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 70,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "080004001201052301030904",
+     "pairs": "0000251c003c0a3204440889",
+     "exp": 206,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 80,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05030400",
+   "source": "itemBulletParam_16Bow.ynr kind 5, 3 tiers of 10 levels; name from the shop disk 05030400",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1006",
+   "code": "05100600",
+   "name": "Insei-sou",
+   "family": 16,
+   "kind": 6,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 110,
+   "accuracy_percent": 50,
+   "pp_cost": 10,
+   "exp": 42,
+   "tiers": [
+    {
+     "head": "060002000a02060f01020302",
+     "pairs": "0000206c003c09c404440889",
+     "exp": 42,
+     "exp_step": 0,
+     "attack": 110,
+     "attack_growth": 1,
+     "accuracy": 50,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "080003000e02061901020303",
+     "pairs": "000021fc003c0a0004440889",
+     "exp": 117,
+     "exp_step": 0,
+     "attack": 125,
+     "attack_growth": 1,
+     "accuracy": 70,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "080004001202062301030304",
+     "pairs": "0000251c003c0a3204440889",
+     "exp": 206,
+     "exp_step": 0,
+     "attack": 140,
+     "attack_growth": 1,
+     "accuracy": 80,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05030500",
+   "source": "itemBulletParam_16Bow.ynr kind 6, 3 tiers of 10 levels; name from the shop disk 05030500",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1201",
+   "code": "05120100",
+   "name": "Burning Prism",
+   "family": 18,
+   "kind": 1,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 110,
+   "accuracy_percent": 44,
+   "pp_cost": 12,
+   "exp": 49,
+   "tiers": [
+    {
+     "head": "070004400c02010a01020101",
+     "pairs": "00000780003c074e06660aab",
+     "exp": 49,
+     "exp_step": 0,
+     "attack": 110,
+     "attack_growth": 1,
+     "accuracy": 44,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "070008400f03011401020102",
+     "pairs": "000007f7003c078006660aab",
+     "exp": 137,
+     "exp_step": 0,
+     "attack": 125,
+     "attack_growth": 1,
+     "accuracy": 64,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "07000c401204011e01030103",
+     "pairs": "00000870003c07b206660aab",
+     "exp": 236,
+     "exp_step": 0,
+     "attack": 140,
+     "attack_growth": 1,
+     "accuracy": 74,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05050000",
+   "source": "itemBulletParam_18LCannon.ynr kind 1, 3 tiers of 10 levels; name from the shop disk 05050000",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1202",
+   "code": "05120200",
+   "name": "Frozen Prism",
+   "family": 18,
+   "kind": 2,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 44,
+   "pp_cost": 13,
+   "exp": 49,
+   "tiers": [
+    {
+     "head": "070004400d02020a01020601",
+     "pairs": "00000780003c074e06660aab",
+     "exp": 49,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 44,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "070008401103021401020602",
+     "pairs": "000007f7003c078006660aab",
+     "exp": 137,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 64,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "07000c401404021e01030603",
+     "pairs": "00000870003c07b206660aab",
+     "exp": 236,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 74,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05050100",
+   "source": "itemBulletParam_18LCannon.ynr kind 2, 3 tiers of 10 levels; name from the shop disk 05050100",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1203",
+   "code": "05120300",
+   "name": "Plasma Prism",
+   "family": 18,
+   "kind": 3,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 44,
+   "pp_cost": 13,
+   "exp": 49,
+   "tiers": [
+    {
+     "head": "070004400d02030a01020401",
+     "pairs": "00000780003c074e06660aab",
+     "exp": 49,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 44,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "070008401103031401020402",
+     "pairs": "000007f7003c078006660aab",
+     "exp": 137,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 64,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "07000c401404031e01030403",
+     "pairs": "00000870003c07b206660aab",
+     "exp": 236,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 74,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05050200",
+   "source": "itemBulletParam_18LCannon.ynr kind 3, 3 tiers of 10 levels; name from the shop disk 05050200",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1204",
+   "code": "05120400",
+   "name": "Grav Prism",
+   "family": 18,
+   "kind": 4,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 110,
+   "accuracy_percent": 44,
+   "pp_cost": 12,
+   "exp": 49,
+   "tiers": [
+    {
+     "head": "070004400c02040a01020501",
+     "pairs": "00000780003c074e06660aab",
+     "exp": 49,
+     "exp_step": 0,
+     "attack": 110,
+     "attack_growth": 1,
+     "accuracy": 44,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "070008400f03041401020502",
+     "pairs": "000007f7003c078006660aab",
+     "exp": 137,
+     "exp_step": 0,
+     "attack": 125,
+     "attack_growth": 1,
+     "accuracy": 64,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "07000c401204041e01030503",
+     "pairs": "00000870003c07b206660aab",
+     "exp": 236,
+     "exp_step": 0,
+     "attack": 140,
+     "attack_growth": 1,
+     "accuracy": 74,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05050300",
+   "source": "itemBulletParam_18LCannon.ynr kind 4, 3 tiers of 10 levels; name from the shop disk 05050300",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1205",
+   "code": "05120500",
+   "name": "Rising Prism",
+   "family": 18,
+   "kind": 5,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 44,
+   "pp_cost": 13,
+   "exp": 49,
+   "tiers": [
+    {
+     "head": "070004400d02050a01020901",
+     "pairs": "00000780003c074e06660aab",
+     "exp": 49,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 44,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "070008401103051401020902",
+     "pairs": "000007f7003c078006660aab",
+     "exp": 137,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 64,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "07000c401404051e01030903",
+     "pairs": "00000870003c07b206660aab",
+     "exp": 236,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 74,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05050400",
+   "source": "itemBulletParam_18LCannon.ynr kind 5, 3 tiers of 10 levels; name from the shop disk 05050400",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1206",
+   "code": "05120600",
+   "name": "Dark Prism",
+   "family": 18,
+   "kind": 6,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 110,
+   "accuracy_percent": 44,
+   "pp_cost": 13,
+   "exp": 49,
+   "tiers": [
+    {
+     "head": "070004400d02060a01020301",
+     "pairs": "00000780003c074e06660aab",
+     "exp": 49,
+     "exp_step": 0,
+     "attack": 110,
+     "attack_growth": 1,
+     "accuracy": 44,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "070008401103061401020302",
+     "pairs": "000007f7003c078006660aab",
+     "exp": 137,
+     "exp_step": 0,
+     "attack": 125,
+     "attack_growth": 1,
+     "accuracy": 64,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "07000c401404061e01030303",
+     "pairs": "00000870003c07b206660aab",
+     "exp": 236,
+     "exp_step": 0,
+     "attack": 140,
+     "attack_growth": 1,
+     "accuracy": 74,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05050500",
+   "source": "itemBulletParam_18LCannon.ynr kind 6, 3 tiers of 10 levels; name from the shop disk 05050500",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1301",
+   "code": "05130100",
+   "name": "Twin Burn",
+   "family": 19,
+   "kind": 1,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 110,
+   "accuracy_percent": 47,
+   "pp_cost": 5,
+   "exp": 42,
+   "tiers": [
+    {
+     "head": "040002000501010a01010101",
+     "pairs": "000016a80032063606660aab",
+     "exp": 42,
+     "exp_step": 0,
+     "attack": 110,
+     "attack_growth": 1,
+     "accuracy": 47,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "040004000701011401020101",
+     "pairs": "000017d40032065e06660aab",
+     "exp": 117,
+     "exp_step": 0,
+     "attack": 125,
+     "attack_growth": 1,
+     "accuracy": 67,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "040008000901011e01020102",
+     "pairs": "000019000032068606660aab",
+     "exp": 206,
+     "exp_step": 0,
+     "attack": 140,
+     "attack_growth": 1,
+     "accuracy": 77,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05060000",
+   "source": "itemBulletParam_19THGun.ynr kind 1, 3 tiers of 10 levels; name from the shop disk 05060000",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1302",
+   "code": "05130200",
+   "name": "Twin Freeze",
+   "family": 19,
+   "kind": 2,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 47,
+   "pp_cost": 6,
+   "exp": 42,
+   "tiers": [
+    {
+     "head": "040002000601020a01010601",
+     "pairs": "000016a80032063606660aab",
+     "exp": 42,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 47,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "040004000801021401020601",
+     "pairs": "000017d40032065e06660aab",
+     "exp": 117,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 67,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "040008000a01021e01020602",
+     "pairs": "000019000032068606660aab",
+     "exp": 206,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 77,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05060100",
+   "source": "itemBulletParam_19THGun.ynr kind 2, 3 tiers of 10 levels; name from the shop disk 05060100",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1303",
+   "code": "05130300",
+   "name": "Twin Plasma",
+   "family": 19,
+   "kind": 3,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 47,
+   "pp_cost": 6,
+   "exp": 42,
+   "tiers": [
+    {
+     "head": "040002000601030a01010401",
+     "pairs": "000016a80032063606660aab",
+     "exp": 42,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 47,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "040004000801031401020401",
+     "pairs": "000017d40032065e06660aab",
+     "exp": 117,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 67,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "040008000a01031e01020402",
+     "pairs": "000019000032068606660aab",
+     "exp": 206,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 77,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05060200",
+   "source": "itemBulletParam_19THGun.ynr kind 3, 3 tiers of 10 levels; name from the shop disk 05060200",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1304",
+   "code": "05130400",
+   "name": "Twin Grav",
+   "family": 19,
+   "kind": 4,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 110,
+   "accuracy_percent": 47,
+   "pp_cost": 5,
+   "exp": 42,
+   "tiers": [
+    {
+     "head": "040002000501040a01010501",
+     "pairs": "000016a80032063606660aab",
+     "exp": 42,
+     "exp_step": 0,
+     "attack": 110,
+     "attack_growth": 1,
+     "accuracy": 47,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "040004000701041401020501",
+     "pairs": "000017d40032065e06660aab",
+     "exp": 117,
+     "exp_step": 0,
+     "attack": 125,
+     "attack_growth": 1,
+     "accuracy": 67,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "040008000901041e01020502",
+     "pairs": "000019000032068606660aab",
+     "exp": 206,
+     "exp_step": 0,
+     "attack": 140,
+     "attack_growth": 1,
+     "accuracy": 77,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05060300",
+   "source": "itemBulletParam_19THGun.ynr kind 4, 3 tiers of 10 levels; name from the shop disk 05060300",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1305",
+   "code": "05130500",
+   "name": "Twin Rising",
+   "family": 19,
+   "kind": 5,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 47,
+   "pp_cost": 6,
+   "exp": 42,
+   "tiers": [
+    {
+     "head": "040002000601050a01010901",
+     "pairs": "000016a80032063606660aab",
+     "exp": 42,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 47,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "040004000801051401020901",
+     "pairs": "000017d40032065e06660aab",
+     "exp": 117,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 67,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "040008000a01051e01020902",
+     "pairs": "000019000032068606660aab",
+     "exp": 206,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 77,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05060400",
+   "source": "itemBulletParam_19THGun.ynr kind 5, 3 tiers of 10 levels; name from the shop disk 05060400",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1306",
+   "code": "05130600",
+   "name": "Twin Dark",
+   "family": 19,
+   "kind": 6,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 110,
+   "accuracy_percent": 47,
+   "pp_cost": 6,
+   "exp": 42,
+   "tiers": [
+    {
+     "head": "040002000601060a01010301",
+     "pairs": "000016a80032063606660aab",
+     "exp": 42,
+     "exp_step": 0,
+     "attack": 110,
+     "attack_growth": 1,
+     "accuracy": 47,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "040004000801061401020301",
+     "pairs": "000017d40032065e06660aab",
+     "exp": 117,
+     "exp_step": 0,
+     "attack": 125,
+     "attack_growth": 1,
+     "accuracy": 67,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "040008000a01061e01020302",
+     "pairs": "000019000032068606660aab",
+     "exp": 206,
+     "exp_step": 0,
+     "attack": 140,
+     "attack_growth": 1,
+     "accuracy": 77,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05060500",
+   "source": "itemBulletParam_19THGun.ynr kind 6, 3 tiers of 10 levels; name from the shop disk 05060500",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1401",
+   "code": "05140100",
+   "name": "Burning Hit",
+   "family": 20,
+   "kind": 1,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 110,
+   "accuracy_percent": 47,
+   "pp_cost": 3,
+   "exp": 28,
+   "tiers": [
+    {
+     "head": "020001000301010c01010101",
+     "pairs": "000016a80037063604fa0c17",
+     "exp": 28,
+     "exp_step": 0,
+     "attack": 110,
+     "attack_growth": 1,
+     "accuracy": 47,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "020002000501011801020101",
+     "pairs": "000017d40037065e04fa0c17",
+     "exp": 78,
+     "exp_step": 0,
+     "attack": 125,
+     "attack_growth": 1,
+     "accuracy": 67,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "020003000701012401020102",
+     "pairs": "000019000037068604fa0c17",
+     "exp": 134,
+     "exp_step": 0,
+     "attack": 140,
+     "attack_growth": 1,
+     "accuracy": 77,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05070000",
+   "source": "itemBulletParam_20HGun.ynr kind 1, 3 tiers of 10 levels; name from the shop disk 05070000",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1402",
+   "code": "05140200",
+   "name": "Frozen Hit",
+   "family": 20,
+   "kind": 2,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 47,
+   "pp_cost": 4,
+   "exp": 28,
+   "tiers": [
+    {
+     "head": "020001000401020c01010601",
+     "pairs": "000016a80037063604fa0c17",
+     "exp": 28,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 47,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "020002000601021801020601",
+     "pairs": "000017d40037065e04fa0c17",
+     "exp": 78,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 67,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "020003000801022401020602",
+     "pairs": "000019000037068604fa0c17",
+     "exp": 134,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 77,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05070100",
+   "source": "itemBulletParam_20HGun.ynr kind 2, 3 tiers of 10 levels; name from the shop disk 05070100",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1403",
+   "code": "05140300",
+   "name": "Plasma Hit",
+   "family": 20,
+   "kind": 3,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 47,
+   "pp_cost": 4,
+   "exp": 28,
+   "tiers": [
+    {
+     "head": "020001000401030c01010401",
+     "pairs": "000016a80037063604fa0c17",
+     "exp": 28,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 47,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "020002000601031801020401",
+     "pairs": "000017d40037065e04fa0c17",
+     "exp": 78,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 67,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "020003000801032401020402",
+     "pairs": "000019000037068604fa0c17",
+     "exp": 134,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 77,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05070200",
+   "source": "itemBulletParam_20HGun.ynr kind 3, 3 tiers of 10 levels; name from the shop disk 05070200",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1404",
+   "code": "05140400",
+   "name": "Grav Hit",
+   "family": 20,
+   "kind": 4,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 110,
+   "accuracy_percent": 47,
+   "pp_cost": 3,
+   "exp": 28,
+   "tiers": [
+    {
+     "head": "020001000301040c01010501",
+     "pairs": "000016a80037063604fa0c17",
+     "exp": 28,
+     "exp_step": 0,
+     "attack": 110,
+     "attack_growth": 1,
+     "accuracy": 47,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "020002000501041801020501",
+     "pairs": "000017d40037065e04fa0c17",
+     "exp": 78,
+     "exp_step": 0,
+     "attack": 125,
+     "attack_growth": 1,
+     "accuracy": 67,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "020003000701042401020502",
+     "pairs": "000019000037068604fa0c17",
+     "exp": 134,
+     "exp_step": 0,
+     "attack": 140,
+     "attack_growth": 1,
+     "accuracy": 77,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05070300",
+   "source": "itemBulletParam_20HGun.ynr kind 4, 3 tiers of 10 levels; name from the shop disk 05070300",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1405",
+   "code": "05140500",
+   "name": "Rising Hit",
+   "family": 20,
+   "kind": 5,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 47,
+   "pp_cost": 4,
+   "exp": 28,
+   "tiers": [
+    {
+     "head": "020001000401050c01010901",
+     "pairs": "000016a80037063604fa0c17",
+     "exp": 28,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 47,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "020002000601051801020901",
+     "pairs": "000017d40037065e04fa0c17",
+     "exp": 78,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 67,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "020003000801052401020902",
+     "pairs": "000019000037068604fa0c17",
+     "exp": 134,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 77,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05070400",
+   "source": "itemBulletParam_20HGun.ynr kind 5, 3 tiers of 10 levels; name from the shop disk 05070400",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1406",
+   "code": "05140600",
+   "name": "Dark Hit",
+   "family": 20,
+   "kind": 6,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 110,
+   "accuracy_percent": 47,
+   "pp_cost": 4,
+   "exp": 28,
+   "tiers": [
+    {
+     "head": "020001000401060c01010301",
+     "pairs": "000016a80037063604fa0c17",
+     "exp": 28,
+     "exp_step": 0,
+     "attack": 110,
+     "attack_growth": 1,
+     "accuracy": 47,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "020002000601061801020301",
+     "pairs": "000017d40037065e04fa0c17",
+     "exp": 78,
+     "exp_step": 0,
+     "attack": 125,
+     "attack_growth": 1,
+     "accuracy": 67,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "020003000801062401020302",
+     "pairs": "000019000037068604fa0c17",
+     "exp": 134,
+     "exp_step": 0,
+     "attack": 140,
+     "attack_growth": 1,
+     "accuracy": 77,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05070500",
+   "source": "itemBulletParam_20HGun.ynr kind 6, 3 tiers of 10 levels; name from the shop disk 05070500",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1501",
+   "code": "05150100",
+   "name": "Yak Banga",
+   "family": 21,
+   "kind": 1,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 110,
+   "accuracy_percent": 43,
+   "pp_cost": 4,
+   "exp": 56,
+   "tiers": [
+    {
+     "head": "030001000401010a01010101",
+     "pairs": "0100157c003c053c06660c17",
+     "exp": 56,
+     "exp_step": 0,
+     "attack": 110,
+     "attack_growth": 1,
+     "accuracy": 43,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "030002000601011401010101",
+     "pairs": "020016a8003c056409f50c17",
+     "exp": 156,
+     "exp_step": 0,
+     "attack": 125,
+     "attack_growth": 1,
+     "accuracy": 63,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "030003000801011e01010102",
+     "pairs": "030017d4003c058c127d0c17",
+     "exp": 268,
+     "exp_step": 0,
+     "attack": 140,
+     "attack_growth": 1,
+     "accuracy": 73,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05080000",
+   "source": "itemBulletParam_21CBow.ynr kind 1, 3 tiers of 10 levels; name from the shop disk 05080000",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1502",
+   "code": "05150200",
+   "name": "Yak Riga",
+   "family": 21,
+   "kind": 2,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 43,
+   "pp_cost": 5,
+   "exp": 56,
+   "tiers": [
+    {
+     "head": "030001000501020a01010601",
+     "pairs": "0100157c003c053c06660c17",
+     "exp": 56,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 43,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "030002000701021401010601",
+     "pairs": "020016a8003c056409f50c17",
+     "exp": 156,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 63,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "030003000901021e01010602",
+     "pairs": "030017d4003c058c127d0c17",
+     "exp": 268,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 73,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05080100",
+   "source": "itemBulletParam_21CBow.ynr kind 2, 3 tiers of 10 levels; name from the shop disk 05080100",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1503",
+   "code": "05150300",
+   "name": "Yak Inga",
+   "family": 21,
+   "kind": 3,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 43,
+   "pp_cost": 5,
+   "exp": 56,
+   "tiers": [
+    {
+     "head": "030001000501030a01010401",
+     "pairs": "0100157c003c053c06660c17",
+     "exp": 56,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 43,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "030002000701031401010401",
+     "pairs": "020016a8003c056409f50c17",
+     "exp": 156,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 63,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "030003000901031e01010402",
+     "pairs": "030017d4003c058c127d0c17",
+     "exp": 268,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 73,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05080200",
+   "source": "itemBulletParam_21CBow.ynr kind 3, 3 tiers of 10 levels; name from the shop disk 05080200",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1504",
+   "code": "05150400",
+   "name": "Yak Diga",
+   "family": 21,
+   "kind": 4,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 110,
+   "accuracy_percent": 43,
+   "pp_cost": 4,
+   "exp": 56,
+   "tiers": [
+    {
+     "head": "030001000401040a01010501",
+     "pairs": "0100157c003c053c06660c17",
+     "exp": 56,
+     "exp_step": 0,
+     "attack": 110,
+     "attack_growth": 1,
+     "accuracy": 43,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "030002000601041401010501",
+     "pairs": "020016a8003c056409f50c17",
+     "exp": 156,
+     "exp_step": 0,
+     "attack": 125,
+     "attack_growth": 1,
+     "accuracy": 63,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "030003000801041e01010502",
+     "pairs": "030017d4003c058c127d0c17",
+     "exp": 268,
+     "exp_step": 0,
+     "attack": 140,
+     "attack_growth": 1,
+     "accuracy": 73,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05080300",
+   "source": "itemBulletParam_21CBow.ynr kind 4, 3 tiers of 10 levels; name from the shop disk 05080300",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1505",
+   "code": "05150500",
+   "name": "Yak Yoga",
+   "family": 21,
+   "kind": 5,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 43,
+   "pp_cost": 5,
+   "exp": 56,
+   "tiers": [
+    {
+     "head": "030001000501050a01010901",
+     "pairs": "0100157c003c053c06660c17",
+     "exp": 56,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 43,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "030002000701051401010901",
+     "pairs": "020016a8003c056409f50c17",
+     "exp": 156,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 63,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "030003000901051e01010902",
+     "pairs": "030017d4003c058c127d0c17",
+     "exp": 268,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 73,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05080400",
+   "source": "itemBulletParam_21CBow.ynr kind 5, 3 tiers of 10 levels; name from the shop disk 05080400",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1506",
+   "code": "05150600",
+   "name": "Yak Megiga",
+   "family": 21,
+   "kind": 6,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 110,
+   "accuracy_percent": 43,
+   "pp_cost": 5,
+   "exp": 56,
+   "tiers": [
+    {
+     "head": "030001000501060a01010301",
+     "pairs": "0100157c003c053c06660c17",
+     "exp": 56,
+     "exp_step": 0,
+     "attack": 110,
+     "attack_growth": 1,
+     "accuracy": 43,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "030002000701061401010301",
+     "pairs": "020016a8003c056409f50c17",
+     "exp": 156,
+     "exp_step": 0,
+     "attack": 125,
+     "attack_growth": 1,
+     "accuracy": 63,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "030003000901061e01010302",
+     "pairs": "030017d4003c058c127d0c17",
+     "exp": 268,
+     "exp_step": 0,
+     "attack": 140,
+     "attack_growth": 1,
+     "accuracy": 73,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "05080500",
+   "source": "itemBulletParam_21CBow.ynr kind 6, 3 tiers of 10 levels; name from the shop disk 05080500",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1701",
+   "code": "05170100",
+   "name": "Burning Fury",
+   "family": 23,
+   "kind": 1,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 110,
+   "accuracy_percent": 38,
+   "pp_cost": 3,
+   "exp": 117,
+   "tiers": [
+    {
+     "head": "030003000301010a01010101",
+     "pairs": "08000000004103fb04fa0889",
+     "exp": 117,
+     "exp_step": 0,
+     "attack": 110,
+     "attack_growth": 1,
+     "accuracy": 38,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "030003000501011401010101",
+     "pairs": "080000000041042e04fa0889",
+     "exp": 312,
+     "exp_step": 0,
+     "attack": 125,
+     "attack_growth": 1,
+     "accuracy": 58,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "030003000701011e01010101",
+     "pairs": "080000000041046004fa0889",
+     "exp": 536,
+     "exp_step": 0,
+     "attack": 140,
+     "attack_growth": 1,
+     "accuracy": 68,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "050a0000",
+   "source": "itemBulletParam_23MGun.ynr kind 1, 3 tiers of 10 levels; name from the shop disk 050a0000",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1702",
+   "code": "05170200",
+   "name": "Frozen Fury",
+   "family": 23,
+   "kind": 2,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 38,
+   "pp_cost": 4,
+   "exp": 117,
+   "tiers": [
+    {
+     "head": "030003000401020a01010601",
+     "pairs": "08000000004103fb04fa0889",
+     "exp": 117,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 38,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "030003000601021401010601",
+     "pairs": "080000000041042e04fa0889",
+     "exp": 312,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 58,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "030003000801021e01010601",
+     "pairs": "080000000041046004fa0889",
+     "exp": 536,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 68,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "050a0100",
+   "source": "itemBulletParam_23MGun.ynr kind 2, 3 tiers of 10 levels; name from the shop disk 050a0100",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1703",
+   "code": "05170300",
+   "name": "Plasma Fury",
+   "family": 23,
+   "kind": 3,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 38,
+   "pp_cost": 4,
+   "exp": 117,
+   "tiers": [
+    {
+     "head": "030003000401030a01010401",
+     "pairs": "08000000004103fb04fa0889",
+     "exp": 117,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 38,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "030003000601031401010401",
+     "pairs": "080000000041042e04fa0889",
+     "exp": 312,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 58,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "030003000801031e01010401",
+     "pairs": "080000000041046004fa0889",
+     "exp": 536,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 68,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "050a0200",
+   "source": "itemBulletParam_23MGun.ynr kind 3, 3 tiers of 10 levels; name from the shop disk 050a0200",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1704",
+   "code": "05170400",
+   "name": "Grav Fury",
+   "family": 23,
+   "kind": 4,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 110,
+   "accuracy_percent": 38,
+   "pp_cost": 3,
+   "exp": 117,
+   "tiers": [
+    {
+     "head": "030003000301040a01010501",
+     "pairs": "08000000004103fb04fa0889",
+     "exp": 117,
+     "exp_step": 0,
+     "attack": 110,
+     "attack_growth": 1,
+     "accuracy": 38,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "030003000501041401010501",
+     "pairs": "080000000041042e04fa0889",
+     "exp": 312,
+     "exp_step": 0,
+     "attack": 125,
+     "attack_growth": 1,
+     "accuracy": 58,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "030003000701041e01010501",
+     "pairs": "080000000041046004fa0889",
+     "exp": 536,
+     "exp_step": 0,
+     "attack": 140,
+     "attack_growth": 1,
+     "accuracy": 68,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "050a0300",
+   "source": "itemBulletParam_23MGun.ynr kind 4, 3 tiers of 10 levels; name from the shop disk 050a0300",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1705",
+   "code": "05170500",
+   "name": "Rising Fury",
+   "family": 23,
+   "kind": 5,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 38,
+   "pp_cost": 4,
+   "exp": 117,
+   "tiers": [
+    {
+     "head": "030003000401050a01010901",
+     "pairs": "08000000004103fb04fa0889",
+     "exp": 117,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 38,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "030003000601051401010901",
+     "pairs": "080000000041042e04fa0889",
+     "exp": 312,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 58,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "030003000801051e01010901",
+     "pairs": "080000000041046004fa0889",
+     "exp": 536,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 68,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "050a0400",
+   "source": "itemBulletParam_23MGun.ynr kind 5, 3 tiers of 10 levels; name from the shop disk 050a0400",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "bullet-1706",
+   "code": "05170600",
+   "name": "Dark Fury",
+   "family": 23,
+   "kind": 6,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 110,
+   "accuracy_percent": 38,
+   "pp_cost": 4,
+   "exp": 117,
+   "tiers": [
+    {
+     "head": "030003000401060a01010301",
+     "pairs": "08000000004103fb04fa0889",
+     "exp": 117,
+     "exp_step": 0,
+     "attack": 110,
+     "attack_growth": 1,
+     "accuracy": 38,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "030003000601061401010301",
+     "pairs": "080000000041042e04fa0889",
+     "exp": 312,
+     "exp_step": 0,
+     "attack": 125,
+     "attack_growth": 1,
+     "accuracy": 58,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "030003000801061e01010301",
+     "pairs": "080000000041046004fa0889",
+     "exp": 536,
+     "exp_step": 0,
+     "attack": 140,
+     "attack_growth": 1,
+     "accuracy": 68,
+     "accuracy_growth": 0
+    }
+   ],
+   "category": "bullet",
+   "disk": "050a0500",
+   "source": "itemBulletParam_23MGun.ynr kind 6, 3 tiers of 10 levels; name from the shop disk 050a0500",
+   "wiki": "none: bullets use the game's own numbers"
+  },
+  {
+   "id": "technic-0100",
+   "code": "06010000",
+   "category": "technic",
+   "disk": "06010000",
+   "name": "Foie",
+   "family": 1,
+   "kind": 0,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 361,
+   "accuracy_percent": 2,
+   "pp_cost": 8,
+   "exp": 24,
+   "tiers": [
+    {
+     "head": "80100001000004b0000071a9",
+     "pairs": "000001a9ffffffff000115050001010105dc03e800280bb800000008",
+     "exp": 24,
+     "exp_step": 1,
+     "attack": 361,
+     "attack_growth": 1,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "80100001000004b0000071a9",
+     "pairs": "000001a9ffffffff0001150400010101079e057800370bb80000000a",
+     "exp": 60,
+     "exp_step": 2,
+     "attack": 387,
+     "attack_growth": 2,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "80100001000004b0000071a9",
+     "pairs": "000001a9ffffffff00011503000101010898070800460bb80000000c",
+     "exp": 96,
+     "exp_step": 4,
+     "attack": 423,
+     "attack_growth": 3,
+     "accuracy": 4,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_01Fire.ynr kind 0, 3 tiers of 10 levels; name from the disk 06010000",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0101",
+   "code": "06010100",
+   "category": "technic",
+   "disk": "06010100",
+   "name": "Rafoie",
+   "family": 1,
+   "kind": 1,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 411,
+   "accuracy_percent": 1,
+   "pp_cost": 14,
+   "exp": 48,
+   "tiers": [
+    {
+     "head": "0240000000000000000072a9",
+     "pairs": "000001a9ffffffff00022105000103010384000000f000000000000e",
+     "exp": 48,
+     "exp_step": 2,
+     "attack": 411,
+     "attack_growth": 1,
+     "accuracy": 1,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "0240000000000000000072a9",
+     "pairs": "000001a9ffffffff0002210400010301044c0000017c000000000011",
+     "exp": 120,
+     "exp_step": 4,
+     "attack": 442,
+     "attack_growth": 2,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "0240000000000000000072a9",
+     "pairs": "000001a9ffffffff000221030001030105dc000001f4000000000014",
+     "exp": 192,
+     "exp_step": 8,
+     "attack": 483,
+     "attack_growth": 3,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_01Fire.ynr kind 1, 3 tiers of 10 levels; name from the disk 06010100",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0102",
+   "code": "06010200",
+   "category": "technic",
+   "disk": "06010200",
+   "name": "Damfoie",
+   "family": 1,
+   "kind": 2,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 271,
+   "accuracy_percent": 3,
+   "pp_cost": 6,
+   "exp": 32,
+   "tiers": [
+    {
+     "head": "435000010000fed4000073a9",
+     "pairs": "000001a9ffffffff000216050001021e0fa0119400dc019000000006",
+     "exp": 32,
+     "exp_step": 2,
+     "attack": 271,
+     "attack_growth": 1,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "435000010000fed4000073a9",
+     "pairs": "000001a9ffffffff000216040001031e13881194015e025800000009",
+     "exp": 120,
+     "exp_step": 4,
+     "attack": 282,
+     "attack_growth": 2,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "435000010000fed4000073a9",
+     "pairs": "000001a9ffffffff000216030001041e1770119401f403200000000c",
+     "exp": 192,
+     "exp_step": 8,
+     "attack": 303,
+     "attack_growth": 3,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_01Fire.ynr kind 2, 3 tiers of 10 levels; name from the disk 06010200",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0103",
+   "code": "06010300",
+   "category": "technic",
+   "disk": "06010300",
+   "name": "Gifoie",
+   "family": 1,
+   "kind": 3,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 341,
+   "accuracy_percent": 2,
+   "pp_cost": 18,
+   "exp": 64,
+   "tiers": [
+    {
+     "head": "0400000000000000000074a9",
+     "pairs": "000001a9ffffffff0003160500010601006400000190000000000012",
+     "exp": 64,
+     "exp_step": 3,
+     "attack": 341,
+     "attack_growth": 1,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "0400000000000000000074a9",
+     "pairs": "000001a9ffffffff0003160400010601009600000226000000000016",
+     "exp": 160,
+     "exp_step": 6,
+     "attack": 367,
+     "attack_growth": 2,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "0400000000000000000074a9",
+     "pairs": "000001a9ffffffff000316030001060100c8000002bc00000000001a",
+     "exp": 256,
+     "exp_step": 9,
+     "attack": 403,
+     "attack_growth": 3,
+     "accuracy": 4,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_01Fire.ynr kind 3, 3 tiers of 10 levels; name from the disk 06010300",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0105",
+   "code": "06010500",
+   "category": "technic",
+   "disk": "06010500",
+   "name": "Shifta",
+   "family": 1,
+   "kind": 5,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 500,
+   "accuracy_percent": 1,
+   "pp_cost": 32,
+   "exp": 64,
+   "tiers": [
+    {
+     "head": "8402000000000000000076a9",
+     "pairs": "ffffffffffffffff000216050011060101900000028a01f400000020",
+     "exp": 64,
+     "exp_step": 2,
+     "attack": 500,
+     "attack_growth": 10,
+     "accuracy": 1,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "8402000000000000000076a9",
+     "pairs": "ffffffffffffffff000216040011060101900000032003e800000028",
+     "exp": 160,
+     "exp_step": 4,
+     "attack": 700,
+     "attack_growth": 10,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "8402000000000000000076a9",
+     "pairs": "ffffffffffffffff00021603001106010190000003e805dc00000030",
+     "exp": 256,
+     "exp_step": 8,
+     "attack": 900,
+     "attack_growth": 10,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_01Fire.ynr kind 5, 3 tiers of 10 levels; name from the disk 06010500",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0106",
+   "code": "06010600",
+   "category": "technic",
+   "disk": "06010600",
+   "name": "Jellen",
+   "family": 1,
+   "kind": 6,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 500,
+   "accuracy_percent": 1,
+   "pp_cost": 16,
+   "exp": 48,
+   "tiers": [
+    {
+     "head": "8403000000000000000077a9",
+     "pairs": "ffffffffffffffff000216050012060101900000028a01f400000010",
+     "exp": 48,
+     "exp_step": 1,
+     "attack": 500,
+     "attack_growth": 10,
+     "accuracy": 1,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "8403000000000000000077a9",
+     "pairs": "ffffffffffffffff000216040012060101900000032003e800000014",
+     "exp": 120,
+     "exp_step": 3,
+     "attack": 700,
+     "attack_growth": 10,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "8403000000000000000077a9",
+     "pairs": "ffffffffffffffff00021603001206010190000003e805dc00000018",
+     "exp": 192,
+     "exp_step": 6,
+     "attack": 900,
+     "attack_growth": 10,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_01Fire.ynr kind 6, 3 tiers of 10 levels; name from the disk 06010600",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0200",
+   "code": "06020000",
+   "category": "technic",
+   "disk": "06020000",
+   "name": "Barta",
+   "family": 2,
+   "kind": 0,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 201,
+   "accuracy_percent": 2,
+   "pp_cost": 8,
+   "exp": 64,
+   "tiers": [
+    {
+     "head": "b0000001000003e8000078a9",
+     "pairs": "000101a9ffffffff0001110500060101060e0384003707d000000008",
+     "exp": 64,
+     "exp_step": 3,
+     "attack": 201,
+     "attack_growth": 1,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "b0000001000003e8000078a9",
+     "pairs": "000101a9ffffffff0001110400060101070804b0004607d00000000a",
+     "exp": 160,
+     "exp_step": 6,
+     "attack": 217,
+     "attack_growth": 2,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "b0000001000003e8000078a9",
+     "pairs": "000101a9ffffffff000111030006010108fc05dc005507d00000000c",
+     "exp": 256,
+     "exp_step": 12,
+     "attack": 242,
+     "attack_growth": 2,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_02Ice.ynr kind 0, 3 tiers of 10 levels; name from the disk 06020000",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0201",
+   "code": "06020100",
+   "category": "technic",
+   "disk": "06020100",
+   "name": "Rabarta",
+   "family": 2,
+   "kind": 1,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 301,
+   "accuracy_percent": 2,
+   "pp_cost": 12,
+   "exp": 48,
+   "tiers": [
+    {
+     "head": "2240000000000000000079a9",
+     "pairs": "000101a9ffffffff00022105000603010384000000f000000000000c",
+     "exp": 48,
+     "exp_step": 2,
+     "attack": 301,
+     "attack_growth": 1,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "2240000000000000000079a9",
+     "pairs": "000101a9ffffffff0002210400060301044c0000017c00000000000f",
+     "exp": 120,
+     "exp_step": 4,
+     "attack": 327,
+     "attack_growth": 2,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "2240000000000000000079a9",
+     "pairs": "000101a9ffffffff000221030006030105dc000001f4000000000012",
+     "exp": 192,
+     "exp_step": 8,
+     "attack": 363,
+     "attack_growth": 3,
+     "accuracy": 4,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_02Ice.ynr kind 1, 3 tiers of 10 levels; name from the disk 06020100",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0202",
+   "code": "06020200",
+   "category": "technic",
+   "disk": "06020200",
+   "name": "Dambarta",
+   "family": 2,
+   "kind": 2,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 371,
+   "accuracy_percent": 3,
+   "pp_cost": 8,
+   "exp": 32,
+   "tiers": [
+    {
+     "head": "635000010000fed400007aa9",
+     "pairs": "000101a9ffffffff000216050006021e2328119400b4019000000008",
+     "exp": 32,
+     "exp_step": 2,
+     "attack": 371,
+     "attack_growth": 1,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "635000010000fed400007aa9",
+     "pairs": "000101a9ffffffff000216040006031e23281194014002580000000c",
+     "exp": 120,
+     "exp_step": 4,
+     "attack": 392,
+     "attack_growth": 2,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "635000010000fed400007aa9",
+     "pairs": "000101a9ffffffff000216030006041e2328119401e0032000000010",
+     "exp": 192,
+     "exp_step": 8,
+     "attack": 413,
+     "attack_growth": 3,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_02Ice.ynr kind 2, 3 tiers of 10 levels; name from the disk 06020200",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0203",
+   "code": "06020300",
+   "category": "technic",
+   "disk": "06020300",
+   "name": "Gibarta",
+   "family": 2,
+   "kind": 3,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 321,
+   "accuracy_percent": 2,
+   "pp_cost": 18,
+   "exp": 64,
+   "tiers": [
+    {
+     "head": "040000000000000000007ba9",
+     "pairs": "000101a9ffffffff0003160500060601006400000190000000000012",
+     "exp": 64,
+     "exp_step": 3,
+     "attack": 321,
+     "attack_growth": 1,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "040000000000000000007ba9",
+     "pairs": "000101a9ffffffff0003160400060601007d00000226000000000016",
+     "exp": 160,
+     "exp_step": 6,
+     "attack": 347,
+     "attack_growth": 2,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "040000000000000000007ba9",
+     "pairs": "000101a9ffffffff00031603000606010096000002bc00000000001a",
+     "exp": 256,
+     "exp_step": 12,
+     "attack": 383,
+     "attack_growth": 3,
+     "accuracy": 4,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_02Ice.ynr kind 3, 3 tiers of 10 levels; name from the disk 06020300",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0205",
+   "code": "06020500",
+   "category": "technic",
+   "disk": "06020500",
+   "name": "Deband",
+   "family": 2,
+   "kind": 5,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 500,
+   "accuracy_percent": 1,
+   "pp_cost": 32,
+   "exp": 64,
+   "tiers": [
+    {
+     "head": "840200000000000000007da9",
+     "pairs": "ffffffffffffffff000216050013060101900000028a01f400000020",
+     "exp": 64,
+     "exp_step": 2,
+     "attack": 500,
+     "attack_growth": 20,
+     "accuracy": 1,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "840200000000000000007da9",
+     "pairs": "ffffffffffffffff000216040013060101900000032003e800000028",
+     "exp": 160,
+     "exp_step": 4,
+     "attack": 700,
+     "attack_growth": 20,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "840200000000000000007da9",
+     "pairs": "ffffffffffffffff00021603001306010190000003e805dc00000030",
+     "exp": 256,
+     "exp_step": 8,
+     "attack": 900,
+     "attack_growth": 10,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_02Ice.ynr kind 5, 3 tiers of 10 levels; name from the disk 06020500",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0206",
+   "code": "06020600",
+   "category": "technic",
+   "disk": "06020600",
+   "name": "Zalure",
+   "family": 2,
+   "kind": 6,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 500,
+   "accuracy_percent": 1,
+   "pp_cost": 16,
+   "exp": 48,
+   "tiers": [
+    {
+     "head": "840300000000000000007ea9",
+     "pairs": "ffffffffffffffff000216050014060101900000028a01f400000010",
+     "exp": 48,
+     "exp_step": 1,
+     "attack": 500,
+     "attack_growth": 20,
+     "accuracy": 1,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "840300000000000000007ea9",
+     "pairs": "ffffffffffffffff000216040014060101900000032003e800000014",
+     "exp": 120,
+     "exp_step": 3,
+     "attack": 700,
+     "attack_growth": 20,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "840300000000000000007ea9",
+     "pairs": "ffffffffffffffff00021603001406010190000003e805dc00000018",
+     "exp": 192,
+     "exp_step": 6,
+     "attack": 900,
+     "attack_growth": 10,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_02Ice.ynr kind 6, 3 tiers of 10 levels; name from the disk 06020600",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0300",
+   "code": "06030000",
+   "category": "technic",
+   "disk": "06030000",
+   "name": "Zonde",
+   "family": 3,
+   "kind": 0,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 211,
+   "accuracy_percent": 2,
+   "pp_cost": 8,
+   "exp": 64,
+   "tiers": [
+    {
+     "head": "901000010000044c00007fa9",
+     "pairs": "000201a9ffffffff000111050004010106400578002307d000000008",
+     "exp": 64,
+     "exp_step": 3,
+     "attack": 211,
+     "attack_growth": 1,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "901000010000044c00007fa9",
+     "pairs": "000201a9ffffffff000111040004010108340640002d07d00000000a",
+     "exp": 160,
+     "exp_step": 6,
+     "attack": 227,
+     "attack_growth": 2,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "901000010000044c00007fa9",
+     "pairs": "000201a9ffffffff00011103000401010a2807d0003c07d00000000c",
+     "exp": 256,
+     "exp_step": 12,
+     "attack": 252,
+     "attack_growth": 2,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_03Thunder.ynr kind 0, 3 tiers of 10 levels; name from the disk 06030000",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0301",
+   "code": "06030100",
+   "category": "technic",
+   "disk": "06030100",
+   "name": "Razonde",
+   "family": 3,
+   "kind": 1,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 301,
+   "accuracy_percent": 2,
+   "pp_cost": 12,
+   "exp": 48,
+   "tiers": [
+    {
+     "head": "0240000000000000000000aa",
+     "pairs": "000201a9ffffffff00022105000403010384000000f000000000000c",
+     "exp": 48,
+     "exp_step": 2,
+     "attack": 301,
+     "attack_growth": 1,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "0240000000000000000000aa",
+     "pairs": "000201a9ffffffff0002210400040301044c0000017c00000000000f",
+     "exp": 120,
+     "exp_step": 4,
+     "attack": 327,
+     "attack_growth": 2,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "0240000000000000000000aa",
+     "pairs": "000201a9ffffffff000221030004030105dc000001f4000000000012",
+     "exp": 192,
+     "exp_step": 8,
+     "attack": 363,
+     "attack_growth": 3,
+     "accuracy": 4,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_03Thunder.ynr kind 1, 3 tiers of 10 levels; name from the disk 06030100",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0302",
+   "code": "06030200",
+   "category": "technic",
+   "disk": "06030200",
+   "name": "Gizonde",
+   "family": 3,
+   "kind": 2,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 326,
+   "accuracy_percent": 2,
+   "pp_cost": 18,
+   "exp": 64,
+   "tiers": [
+    {
+     "head": "0400000000000000000001aa",
+     "pairs": "000201a9ffffffff0003160500040601019000000190000000000012",
+     "exp": 64,
+     "exp_step": 2,
+     "attack": 326,
+     "attack_growth": 1,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "0400000000000000000001aa",
+     "pairs": "000201a9ffffffff0003160400040601019000000226000000000016",
+     "exp": 160,
+     "exp_step": 4,
+     "attack": 352,
+     "attack_growth": 2,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "0400000000000000000001aa",
+     "pairs": "000201a9ffffffff00031603000406010190000002bc00000000001a",
+     "exp": 256,
+     "exp_step": 8,
+     "attack": 388,
+     "attack_growth": 3,
+     "accuracy": 4,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_03Thunder.ynr kind 2, 3 tiers of 10 levels; name from the disk 06030200",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0303",
+   "code": "06030300",
+   "category": "technic",
+   "disk": "06030300",
+   "name": "Noszonde",
+   "family": 3,
+   "kind": 3,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 361,
+   "accuracy_percent": 2,
+   "pp_cost": 15,
+   "exp": 32,
+   "tiers": [
+    {
+     "head": "5550000000000000000002aa",
+     "pairs": "000102aa000201a9000116050004020100b4044c001903200032000f",
+     "exp": 32,
+     "exp_step": 1,
+     "attack": 361,
+     "attack_growth": 1,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "5550000000000000000002aa",
+     "pairs": "000102aa000201a9000116040004020101180514001e035200320014",
+     "exp": 80,
+     "exp_step": 3,
+     "attack": 382,
+     "attack_growth": 2,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "5550000000000000000002aa",
+     "pairs": "000102aa000201a9000116030004020101a406400032038400320019",
+     "exp": 128,
+     "exp_step": 6,
+     "attack": 413,
+     "attack_growth": 3,
+     "accuracy": 4,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_03Thunder.ynr kind 3, 3 tiers of 10 levels; name from the disk 06030300",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0305",
+   "code": "06030500",
+   "category": "technic",
+   "disk": "06030500",
+   "name": "Zodial",
+   "family": 3,
+   "kind": 5,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 500,
+   "accuracy_percent": 1,
+   "pp_cost": 32,
+   "exp": 64,
+   "tiers": [
+    {
+     "head": "8402000000000000000004aa",
+     "pairs": "ffffffffffffffff000216050017060101900000028a01f400000020",
+     "exp": 64,
+     "exp_step": 2,
+     "attack": 500,
+     "attack_growth": 20,
+     "accuracy": 1,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "8402000000000000000004aa",
+     "pairs": "ffffffffffffffff000216040017060101900000032003e800000028",
+     "exp": 160,
+     "exp_step": 4,
+     "attack": 700,
+     "attack_growth": 20,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "8402000000000000000004aa",
+     "pairs": "ffffffffffffffff00021603001706010190000003e805dc00000030",
+     "exp": 256,
+     "exp_step": 8,
+     "attack": 900,
+     "attack_growth": 10,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_03Thunder.ynr kind 5, 3 tiers of 10 levels; name from the disk 06030500",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0306",
+   "code": "06030600",
+   "category": "technic",
+   "disk": "06030600",
+   "name": "Zoldeel",
+   "family": 3,
+   "kind": 6,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 500,
+   "accuracy_percent": 1,
+   "pp_cost": 16,
+   "exp": 48,
+   "tiers": [
+    {
+     "head": "8403000000000000000005aa",
+     "pairs": "ffffffffffffffff000216050018060101900000028a01f400000010",
+     "exp": 48,
+     "exp_step": 1,
+     "attack": 500,
+     "attack_growth": 20,
+     "accuracy": 1,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "8403000000000000000005aa",
+     "pairs": "ffffffffffffffff000216040018060101900000032003e800000014",
+     "exp": 120,
+     "exp_step": 3,
+     "attack": 700,
+     "attack_growth": 20,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "8403000000000000000005aa",
+     "pairs": "ffffffffffffffff00021603001806010190000003e805dc00000018",
+     "exp": 192,
+     "exp_step": 6,
+     "attack": 900,
+     "attack_growth": 10,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_03Thunder.ynr kind 6, 3 tiers of 10 levels; name from the disk 06030600",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0400",
+   "code": "06040000",
+   "category": "technic",
+   "disk": "06040000",
+   "name": "Diga",
+   "family": 4,
+   "kind": 0,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 376,
+   "accuracy_percent": 2,
+   "pp_cost": 8,
+   "exp": 24,
+   "tiers": [
+    {
+     "head": "80100001000004b0000006aa",
+     "pairs": "000301a9ffffffff000115050005010104b0025800320bb800010008",
+     "exp": 24,
+     "exp_step": 1,
+     "attack": 376,
+     "attack_growth": 1,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "80100001000004b0000006aa",
+     "pairs": "000301a9ffffffff000115040005010105b402bc00460bb80001000a",
+     "exp": 60,
+     "exp_step": 2,
+     "attack": 402,
+     "attack_growth": 2,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "80100001000004b0000006aa",
+     "pairs": "000301a9ffffffff00011503000501010708032000640bb80001000c",
+     "exp": 96,
+     "exp_step": 4,
+     "attack": 433,
+     "attack_growth": 3,
+     "accuracy": 4,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_04Earth.ynr kind 0, 3 tiers of 10 levels; name from the disk 06040000",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0401",
+   "code": "06040100",
+   "category": "technic",
+   "disk": "06040100",
+   "name": "Radiga",
+   "family": 4,
+   "kind": 1,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 301,
+   "accuracy_percent": 0,
+   "pp_cost": 12,
+   "exp": 48,
+   "tiers": [
+    {
+     "head": "0240000000000000000007aa",
+     "pairs": "000301a9ffffffff00022105000003010384000000f000000000000c",
+     "exp": 48,
+     "exp_step": 2,
+     "attack": 301,
+     "attack_growth": 1,
+     "accuracy": 0,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "0240000000000000000007aa",
+     "pairs": "000301a9ffffffff0002210400000301044c0000017c00000000000f",
+     "exp": 120,
+     "exp_step": 4,
+     "attack": 327,
+     "attack_growth": 2,
+     "accuracy": 0,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "0240000000000000000007aa",
+     "pairs": "000301a9ffffffff000221030000030105dc000001f4000000000012",
+     "exp": 192,
+     "exp_step": 8,
+     "attack": 363,
+     "attack_growth": 3,
+     "accuracy": 0,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_04Earth.ynr kind 1, 3 tiers of 10 levels; name from the disk 06040100",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0402",
+   "code": "06040200",
+   "category": "technic",
+   "disk": "06040200",
+   "name": "Damdiga",
+   "family": 4,
+   "kind": 2,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 221,
+   "accuracy_percent": 3,
+   "pp_cost": 6,
+   "exp": 32,
+   "tiers": [
+    {
+     "head": "435000010000fed4000008aa",
+     "pairs": "000301a9ffffffff000216050002021e0fa0119400b4019000000006",
+     "exp": 32,
+     "exp_step": 2,
+     "attack": 221,
+     "attack_growth": 1,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "435000010000fed4000008aa",
+     "pairs": "000301a9ffffffff000216040002031e138811940140025800000009",
+     "exp": 120,
+     "exp_step": 4,
+     "attack": 242,
+     "attack_growth": 2,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "435000010000fed4000008aa",
+     "pairs": "000301a9ffffffff000216030002041e1770119401e003200000000c",
+     "exp": 192,
+     "exp_step": 8,
+     "attack": 272,
+     "attack_growth": 2,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_04Earth.ynr kind 2, 3 tiers of 10 levels; name from the disk 06040200",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0403",
+   "code": "06040300",
+   "category": "technic",
+   "disk": "06040300",
+   "name": "Gidiga",
+   "family": 4,
+   "kind": 3,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 411,
+   "accuracy_percent": 0,
+   "pp_cost": 20,
+   "exp": 64,
+   "tiers": [
+    {
+     "head": "0400000000000000000009aa",
+     "pairs": "000301a9ffffffff0003160500000601012c00000190000000000014",
+     "exp": 64,
+     "exp_step": 3,
+     "attack": 411,
+     "attack_growth": 1,
+     "accuracy": 0,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "0400000000000000000009aa",
+     "pairs": "000301a9ffffffff0003160400000601012c00000226000000000019",
+     "exp": 160,
+     "exp_step": 6,
+     "attack": 442,
+     "attack_growth": 2,
+     "accuracy": 0,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "0400000000000000000009aa",
+     "pairs": "000301a9ffffffff0003160300000601012c000002bc00000000001e",
+     "exp": 256,
+     "exp_step": 12,
+     "attack": 483,
+     "attack_growth": 3,
+     "accuracy": 0,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_04Earth.ynr kind 3, 3 tiers of 10 levels; name from the disk 06040300",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0404",
+   "code": "06040400",
+   "category": "technic",
+   "disk": "06040400",
+   "name": "Nosdiga",
+   "family": 4,
+   "kind": 4,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 311,
+   "accuracy_percent": 2,
+   "pp_cost": 10,
+   "exp": 32,
+   "tiers": [
+    {
+     "head": "e50000000000000000000aaa",
+     "pairs": "000301a9ffffffff000116050008010100b4044c006403200032000a",
+     "exp": 32,
+     "exp_step": 1,
+     "attack": 311,
+     "attack_growth": 1,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "e50000000000000000000aaa",
+     "pairs": "000301a9ffffffff000116040008010201180514006403520032000f",
+     "exp": 80,
+     "exp_step": 3,
+     "attack": 326,
+     "attack_growth": 1,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "e50000000000000000000aaa",
+     "pairs": "000301a9ffffffff000116030008010301a406400064038400320014",
+     "exp": 192,
+     "exp_step": 6,
+     "attack": 342,
+     "attack_growth": 2,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_04Earth.ynr kind 4, 3 tiers of 10 levels; name from the disk 06040400",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0405",
+   "code": "06040500",
+   "category": "technic",
+   "disk": "06040500",
+   "name": "Dizas",
+   "family": 4,
+   "kind": 5,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 500,
+   "accuracy_percent": 2,
+   "pp_cost": 32,
+   "exp": 64,
+   "tiers": [
+    {
+     "head": "841200000000000000000caa",
+     "pairs": "ffffffffffffffff00021605001b060100c8000000c8000000000020",
+     "exp": 64,
+     "exp_step": 3,
+     "attack": 500,
+     "attack_growth": 10,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "841200000000000000000caa",
+     "pairs": "ffffffffffffffff00021604001b060100c8000000c8000000000028",
+     "exp": 160,
+     "exp_step": 6,
+     "attack": 700,
+     "attack_growth": 10,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "841200000000000000000caa",
+     "pairs": "ffffffffffffffff00021603001b060100c8000000c8000000000030",
+     "exp": 256,
+     "exp_step": 12,
+     "attack": 900,
+     "attack_growth": 10,
+     "accuracy": 4,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_04Earth.ynr kind 5, 3 tiers of 10 levels; name from the disk 06040500",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0500",
+   "code": "06050000",
+   "category": "technic",
+   "disk": "06050000",
+   "name": "Resta",
+   "family": 5,
+   "kind": 0,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 101,
+   "accuracy_percent": 0,
+   "pp_cost": 20,
+   "exp": 48,
+   "tiers": [
+    {
+     "head": "040100000000012c00000daa",
+     "pairs": "ffffffffffffffff000116050000060101900000025801f400000014",
+     "exp": 48,
+     "exp_step": 2,
+     "attack": 101,
+     "attack_growth": 1,
+     "accuracy": 0,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "040100000000012c00000daa",
+     "pairs": "ffffffffffffffff000116040000060101900000038403e80000001a",
+     "exp": 120,
+     "exp_step": 4,
+     "attack": 126,
+     "attack_growth": 1,
+     "accuracy": 0,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "040100000000012c00000daa",
+     "pairs": "ffffffffffffffff000116030000060101900000051405dc00000020",
+     "exp": 196,
+     "exp_step": 8,
+     "attack": 151,
+     "attack_growth": 1,
+     "accuracy": 0,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_05Light.ynr kind 0, 3 tiers of 10 levels; name from the disk 06050000",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0501",
+   "code": "06050100",
+   "category": "technic",
+   "disk": "06050100",
+   "name": "Giresta",
+   "family": 5,
+   "kind": 1,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 151,
+   "accuracy_percent": 1,
+   "pp_cost": 40,
+   "exp": 96,
+   "tiers": [
+    {
+     "head": "040100000000000000000eaa",
+     "pairs": "ffffffffffffffff000216054010060101900000028a01f400000028",
+     "exp": 96,
+     "exp_step": 4,
+     "attack": 151,
+     "attack_growth": 1,
+     "accuracy": 1,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "040100000000000000000eaa",
+     "pairs": "ffffffffffffffff000216044010060101900000032003e800000034",
+     "exp": 240,
+     "exp_step": 6,
+     "attack": 176,
+     "attack_growth": 1,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "040100000000000000000eaa",
+     "pairs": "ffffffffffffffff00021603401006010190000003e805dc00000040",
+     "exp": 382,
+     "exp_step": 12,
+     "attack": 201,
+     "attack_growth": 1,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_05Light.ynr kind 1, 3 tiers of 10 levels; name from the disk 06050100",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0502",
+   "code": "06050200",
+   "category": "technic",
+   "disk": "06050200",
+   "name": "Reverser",
+   "family": 5,
+   "kind": 2,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 0,
+   "accuracy_percent": 0,
+   "pp_cost": 8,
+   "exp": 16,
+   "tiers": [
+    {
+     "head": "040100000000000000000faa",
+     "pairs": "ffffffffffffffff000116052000060101900000025801f400000008",
+     "exp": 16,
+     "exp_step": 1,
+     "attack": 0,
+     "attack_growth": 0,
+     "accuracy": 0,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "040100000000000000000faa",
+     "pairs": "ffffffffffffffff000116042000060101900000038403e80000000a",
+     "exp": 40,
+     "exp_step": 2,
+     "attack": 0,
+     "attack_growth": 0,
+     "accuracy": 0,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "040100000000000000000faa",
+     "pairs": "ffffffffffffffff000116032000060101900000051405dc0000000c",
+     "exp": 64,
+     "exp_step": 4,
+     "attack": 0,
+     "attack_growth": 0,
+     "accuracy": 0,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_05Light.ynr kind 2, 3 tiers of 10 levels; name from the disk 06050200",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0504",
+   "code": "06050400",
+   "category": "technic",
+   "disk": "06050400",
+   "name": "Regrant",
+   "family": 5,
+   "kind": 4,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 101,
+   "accuracy_percent": 1,
+   "pp_cost": 9,
+   "exp": 64,
+   "tiers": [
+    {
+     "head": "4410000003e80000000011aa",
+     "pairs": "ffffffffffffffff000021000019061400960000028a03e800000009",
+     "exp": 64,
+     "exp_step": 3,
+     "attack": 101,
+     "attack_growth": 1,
+     "accuracy": 1,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "4410000003e80000000011aa",
+     "pairs": "ffffffffffffffff000021000019061400960000032007d00000000c",
+     "exp": 160,
+     "exp_step": 6,
+     "attack": 126,
+     "attack_growth": 1,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "4410000003e80000000011aa",
+     "pairs": "ffffffffffffffff00002100001906140096000003e80bb80000000f",
+     "exp": 256,
+     "exp_step": 12,
+     "attack": 151,
+     "attack_growth": 1,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_05Light.ynr kind 4, 3 tiers of 10 levels; name from the disk 06050400",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0505",
+   "code": "06050500",
+   "category": "technic",
+   "disk": "06050500",
+   "name": "Rentis",
+   "family": 5,
+   "kind": 5,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 500,
+   "accuracy_percent": 2,
+   "pp_cost": 32,
+   "exp": 64,
+   "tiers": [
+    {
+     "head": "0412000000000000000013aa",
+     "pairs": "ffffffffffffffff00021605001c060100c8000000c801f400000020",
+     "exp": 64,
+     "exp_step": 2,
+     "attack": 500,
+     "attack_growth": 10,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "0412000000000000000013aa",
+     "pairs": "ffffffffffffffff00021604001c060100c8000000c803e800000028",
+     "exp": 160,
+     "exp_step": 4,
+     "attack": 700,
+     "attack_growth": 10,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "0412000000000000000013aa",
+     "pairs": "ffffffffffffffff00021603001c060100c8000000c805dc00000030",
+     "exp": 256,
+     "exp_step": 8,
+     "attack": 900,
+     "attack_growth": 10,
+     "accuracy": 4,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_05Light.ynr kind 5, 3 tiers of 10 levels; name from the disk 06050500",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0506",
+   "code": "06050600",
+   "category": "technic",
+   "disk": "06050600",
+   "name": "Retier",
+   "family": 5,
+   "kind": 6,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 500,
+   "accuracy_percent": 1,
+   "pp_cost": 32,
+   "exp": 64,
+   "tiers": [
+    {
+     "head": "8402000000000000000012aa",
+     "pairs": "ffffffffffffffff000216050015060101900000028a01f400000020",
+     "exp": 64,
+     "exp_step": 2,
+     "attack": 500,
+     "attack_growth": 10,
+     "accuracy": 1,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "8402000000000000000012aa",
+     "pairs": "ffffffffffffffff000216040015060101900000032003e800000028",
+     "exp": 160,
+     "exp_step": 4,
+     "attack": 700,
+     "attack_growth": 10,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "8402000000000000000012aa",
+     "pairs": "ffffffffffffffff00021603001506010190000003e805dc00000030",
+     "exp": 256,
+     "exp_step": 8,
+     "attack": 900,
+     "attack_growth": 10,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_05Light.ynr kind 6, 3 tiers of 10 levels; name from the disk 06050600",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0600",
+   "code": "06060000",
+   "category": "technic",
+   "disk": "06060000",
+   "name": "Megid",
+   "family": 6,
+   "kind": 0,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 281,
+   "accuracy_percent": 2,
+   "pp_cost": 16,
+   "exp": 64,
+   "tiers": [
+    {
+     "head": "901000010000044c000014aa",
+     "pairs": "000501a9ffffffff00011505000b01010640032000280bb800000010",
+     "exp": 64,
+     "exp_step": 3,
+     "attack": 281,
+     "attack_growth": 1,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "901000010000044c000014aa",
+     "pairs": "000501a9ffffffff00011504000b010107d0044c00370bb800000014",
+     "exp": 160,
+     "exp_step": 6,
+     "attack": 302,
+     "attack_growth": 2,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "901000010000044c000014aa",
+     "pairs": "000501a9ffffffff00011503000b01010960057800460bb800000018",
+     "exp": 256,
+     "exp_step": 12,
+     "attack": 332,
+     "attack_growth": 2,
+     "accuracy": 4,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_06Dark.ynr kind 0, 3 tiers of 10 levels; name from the disk 06060000",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0601",
+   "code": "06060100",
+   "category": "technic",
+   "disk": "06060100",
+   "name": "Ramegid",
+   "family": 6,
+   "kind": 1,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 301,
+   "accuracy_percent": 2,
+   "pp_cost": 16,
+   "exp": 48,
+   "tiers": [
+    {
+     "head": "0240000000000000000015aa",
+     "pairs": "000501a9ffffffff00022105000903010384000000b4000000000010",
+     "exp": 48,
+     "exp_step": 2,
+     "attack": 301,
+     "attack_growth": 1,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "0240000000000000000015aa",
+     "pairs": "000501a9ffffffff0002210400090301044c00000118000000000014",
+     "exp": 120,
+     "exp_step": 4,
+     "attack": 327,
+     "attack_growth": 2,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "0240000000000000000015aa",
+     "pairs": "000501a9ffffffff000221030009030105dc00000190000000000018",
+     "exp": 192,
+     "exp_step": 8,
+     "attack": 363,
+     "attack_growth": 3,
+     "accuracy": 4,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_06Dark.ynr kind 1, 3 tiers of 10 levels; name from the disk 06060100",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0602",
+   "code": "06060200",
+   "category": "technic",
+   "disk": "06060200",
+   "name": "Dammegid",
+   "family": 6,
+   "kind": 2,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 221,
+   "accuracy_percent": 2,
+   "pp_cost": 6,
+   "exp": 32,
+   "tiers": [
+    {
+     "head": "4350000000000000000016aa",
+     "pairs": "000501a9ffffffff000216050003021e0fa0119400b4019000000006",
+     "exp": 32,
+     "exp_step": 2,
+     "attack": 221,
+     "attack_growth": 1,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "4350000000000000000016aa",
+     "pairs": "000501a9ffffffff000216040003031e138811940140025800000009",
+     "exp": 120,
+     "exp_step": 4,
+     "attack": 237,
+     "attack_growth": 2,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "4350000000000000000016aa",
+     "pairs": "000501a9ffffffff000216030003041e1770119401e003200000000c",
+     "exp": 192,
+     "exp_step": 8,
+     "attack": 262,
+     "attack_growth": 2,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_06Dark.ynr kind 2, 3 tiers of 10 levels; name from the disk 06060200",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0603",
+   "code": "06060300",
+   "category": "technic",
+   "disk": "06060300",
+   "name": "Nosmegid",
+   "family": 6,
+   "kind": 3,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 351,
+   "accuracy_percent": 2,
+   "pp_cost": 15,
+   "exp": 32,
+   "tiers": [
+    {
+     "head": "d560000005dc0000000017aa",
+     "pairs": "000117aa000501a900011605000e020100960384005003200032000f",
+     "exp": 32,
+     "exp_step": 1,
+     "attack": 351,
+     "attack_growth": 1,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "d560000005dc0000000017aa",
+     "pairs": "000117aa000501a900011604000e020100dc044c0064035200320014",
+     "exp": 80,
+     "exp_step": 3,
+     "attack": 372,
+     "attack_growth": 2,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "d560000005dc0000000017aa",
+     "pairs": "000117aa000501a900011603000e0201012c05780078038400320019",
+     "exp": 128,
+     "exp_step": 6,
+     "attack": 403,
+     "attack_growth": 3,
+     "accuracy": 4,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_06Dark.ynr kind 3, 3 tiers of 10 levels; name from the disk 06060300",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0604",
+   "code": "06060400",
+   "category": "technic",
+   "disk": "06060400",
+   "name": "Megiverse",
+   "family": 6,
+   "kind": 4,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 101,
+   "accuracy_percent": 1,
+   "pp_cost": 24,
+   "exp": 96,
+   "tiers": [
+    {
+     "head": "c400000000000000000018aa",
+     "pairs": "ffffffffffffffff00021605000c062800c80000028a032000000018",
+     "exp": 96,
+     "exp_step": 4,
+     "attack": 101,
+     "attack_growth": 1,
+     "accuracy": 1,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "c400000000000000000018aa",
+     "pairs": "ffffffffffffffff00021604000c062800c80000032003200000001e",
+     "exp": 240,
+     "exp_step": 6,
+     "attack": 122,
+     "attack_growth": 2,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "c400000000000000000018aa",
+     "pairs": "ffffffffffffffff00021603000c062800c8000003e8032000000024",
+     "exp": 382,
+     "exp_step": 12,
+     "attack": 152,
+     "attack_growth": 2,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_06Dark.ynr kind 4, 3 tiers of 10 levels; name from the disk 06060400",
+   "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "technic-0605",
+   "code": "06060500",
+   "category": "technic",
+   "disk": "06060500",
+   "name": "Megistar",
+   "family": 6,
+   "kind": 5,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 500,
+   "accuracy_percent": 1,
+   "pp_cost": 32,
+   "exp": 16,
+   "tiers": [
+    {
+     "head": "0402000000000000000019aa",
+     "pairs": "ffffffffffffffff00062105001a010100c8000000c801f400000020",
+     "exp": 16,
+     "exp_step": 2,
+     "attack": 500,
+     "attack_growth": 10,
+     "accuracy": 1,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "0402000000000000000019aa",
+     "pairs": "ffffffffffffffff00062104001a010100c8000000c803e800000028",
+     "exp": 40,
+     "exp_step": 4,
+     "attack": 700,
+     "attack_growth": 10,
+     "accuracy": 2,
+     "accuracy_growth": 0
+    },
+    {
+     "head": "0402000000000000000019aa",
+     "pairs": "ffffffffffffffff00062103001a010100c8000000c805dc00000030",
+     "exp": 64,
+     "exp_step": 8,
+     "attack": 900,
+     "attack_growth": 10,
+     "accuracy": 3,
+     "accuracy_growth": 0
+    }
+   ],
+   "source": "itemTechParam_06Dark.ynr kind 5, 3 tiers of 10 levels; name from the disk 06060500",
+   "wiki": "none: technics use the game's own numbers"
+  }
+ ]
+}

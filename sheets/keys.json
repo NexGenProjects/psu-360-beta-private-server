@@ -1,0 +1,97 @@
+{
+  "sheet": "keys",
+  "about": "Keys in a mission map. One row = one TObjKey (object type 31, 0x18 bytes of parameters, ctor 82119740, model row 0x2C6), generated into Zones.Keys. kind: its row in the game's key table at 8203C250, which gives icon_flag (set: the key's icon shows by the minimap, grey until piece_flag is set, then green; 8221CF08, 8221CD88), piece_flag (the flag of this one piece) and door_flag (what a door with this key kind reads; set: the door opens and the icon goes). after: the spawn whose last enemy brings it out. show_flag: the flag it waits on, any free flag of the map under 0x100; the server sets it when after is finished. Flags go out as 1205 with slot = flag and value 0 (the map's index in its zone is 0, as each block is a zone of its own), and are sent again when a player comes back. reach: how close a player has to come for the server to count it as taken, whichever way the game reports it. open_reach: how close a holder of the key has to come to its door for the server to set door_flag.",
+  "columns": [
+    "id",
+    "place",
+    "pos",
+    "kind",
+    "icon_flag",
+    "piece_flag",
+    "door_flag",
+    "after",
+    "show_flag",
+    "reach",
+    "open_reach",
+    "purpose",
+    "source"
+  ],
+  "rows": [
+    {
+      "id": "key-b2-red",
+      "place": "unsafe-passage-2",
+      "pos": [
+        -200.0,
+        0.0,
+        560.0
+      ],
+      "kind": 0,
+      "piece_flag": 214,
+      "door_flag": 243,
+      "after": "b2-south-room",
+      "show_flag": 64,
+      "reach": 15.0,
+      "purpose": "The key to block 2's end door",
+      "source": "creator: a key spawns to open the red door at the end; creator's C rank video 5:30-5:39: a small red item in this room as its fight ends, then the key icon by the minimap goes green; creator confirmed in game that kind 0 is the red one",
+      "icon_flag": 201,
+      "open_reach": 70.0
+    },
+    {
+      "id": "key-b3",
+      "place": "unsafe-passage-3",
+      "pos": [
+        -880.0,
+        0.0,
+        -400.0
+      ],
+      "kind": 1,
+      "icon_flag": 202,
+      "piece_flag": 215,
+      "door_flag": 244,
+      "after": "b3-west-room",
+      "show_flag": 64,
+      "reach": 15.0,
+      "open_reach": 70.0,
+      "purpose": "The key to block 3's red door",
+      "source": "creator's C rank video 8:05-8:20: the key icon goes green after the west round room; kind 1 is my pick so it can't be mistaken for block 2's key, its colour isn't known"
+    },
+    {
+      "id": "key-mc2-ridge",
+      "place": "mad-creatures-2",
+      "pos": [
+        120.0,
+        47.7,
+        120.0
+      ],
+      "kind": 0,
+      "icon_flag": 201,
+      "piece_flag": 214,
+      "door_flag": 243,
+      "after": "mc-2-f3",
+      "show_flag": 64,
+      "reach": 15.0,
+      "open_reach": 70.0,
+      "purpose": "Key the ridge fight by the pad's landing spot leaves; it opens door-mc2-north",
+      "source": "creator 2026-11-08 (after the 0.6.60 pads worked): the yellow pad goes to the end of the cave; where it was becomes the way to block 3, behind a door that opens with a key the ridge fight leaves; kind 0 flags as key-b2-red (table 8203C250)"
+    },
+    {
+      "id": "key-mc3-last",
+      "place": "mad-creatures-3",
+      "pos": [
+        980.0,
+        -11.2,
+        740.0
+      ],
+      "kind": 0,
+      "icon_flag": 201,
+      "piece_flag": 214,
+      "door_flag": 243,
+      "after": "mc-3-f4",
+      "show_flag": 64,
+      "reach": 15.0,
+      "open_reach": 70.0,
+      "purpose": "Key block 3's last fight leaves; it opens door-mc3-east",
+      "source": "creator 2026-11-08 (0.6.62 run): killing block 3's last enemies leaves a key that opens a door where the creator stood, and from there you go to the Raffon Field Base; the creator stood at the tip of the stub at block 3's east end (1658..1664, 0, -125..-197); stub x 1660-1700, z -200..-120, floor y 0, off the corridor z -260..-220 (collision.ynr)"
+    }
+  ]
+}

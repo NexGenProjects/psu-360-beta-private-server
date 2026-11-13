@@ -1,0 +1,216 @@
+{
+ "sheet": "doors",
+ "about": "Doors the game itself walks a player through (object class 6 type 27, TObjColliGoalWithEvent, 0x6C bytes of parameters), generated into Zones.Doors. At a counter door the game runs the player in, fades, and sends 0811 by itself, so unlike sheets/exits.json the server has nothing to watch. box = reach radius then the three half sizes; move = how far the player runs on through the door, in the door's own axes; camera_box and camera_move the same for the camera. anim: 0 stop, 1 walk, 2 run. back and back_dir: where a player leaving the counter stands. entry: the door's own number, sent back in 0811. only: 'always', or 'new-character' only in a room whose character hasn't picked a class (class_picks).",
+ "columns": [
+  "id",
+  "place",
+  "pos",
+  "rot",
+  "counter",
+  "entry",
+  "anim",
+  "box",
+  "move",
+  "camera_box",
+  "camera_move",
+  "back",
+  "back_dir",
+  "only",
+  "purpose",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "door-linear-line",
+   "place": "colony-4",
+   "pos": [
+    415.0,
+    280.0,
+    -1930.0
+   ],
+   "rot": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counter": 0,
+   "entry": 6,
+   "anim": 2,
+   "box": [
+    10.0,
+    80.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    15.0,
+    0.0,
+    100.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "back": [
+    380.0,
+    280.0,
+    -1930.0
+   ],
+   "back_dir": 270.0,
+   "purpose": "Far east door of 4F: the Linear Line mission counter",
+   "source": "cg0004 LndRoute node (332,280,-1964) radius 92 reaches this wall; public protocol notes for the door object",
+   "only": "always"
+  },
+  {
+   "id": "door-parum-flyer",
+   "place": "parum-3",
+   "pos": [
+    450.0,
+    38.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counter": 2,
+   "entry": 7,
+   "anim": 2,
+   "box": [
+    10.0,
+    80.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    15.0,
+    0.0,
+    100.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "back": [
+    410.0,
+    28.2,
+    0.0
+   ],
+   "back_dir": 270.0,
+   "purpose": "Top of the flyer base's east stairs: Parum's mission counter",
+   "source": "creator (2026-11-07): the flyer base's mission counter for Parum, up the stairs. In the 0.6.53 test run the creator walked up cx0003's east stairs to (451, 40, -5). cx0003 collision.ynr: the stairs climb east 2.5 a step every 10 from y 20.5 at x 360 to y 38.1 at x 450, z -60 to 60, and the collision ends at x 450, so the counter is through the top; walls 64 from the middle at x 420. Door shape as the Linear Line door, which also faces east (+x)",
+   "only": "always"
+  },
+  {
+   "id": "door-raffon-base",
+   "place": "raffon-base",
+   "pos": [
+    -240.0,
+    30.0,
+    -250.0
+   ],
+   "rot": [
+    0.0,
+    180.0,
+    0.0
+   ],
+   "counter": 30,
+   "entry": 1,
+   "anim": 2,
+   "box": [
+    10.0,
+    80.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    15.0,
+    0.0,
+    100.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "back": [
+    -240.0,
+    30.0,
+    -170.0
+   ],
+   "back_dir": 0.0,
+   "purpose": "The Field Base building's north entrance: the counter for the De Ragan mission",
+   "source": "creator 2026-11-08: block 3's end leads to the Raffon Field Base, a small grassy base (not a mission) with an open building in the middle and two entrances, the other one a counter for the De Ragan mission; the creator's map hash list names xf_sn_cx9000_00 'Raffon: Field Base'",
+   "only": "always"
+  },
+  {
+   "id": "door-type-counter",
+   "place": "my-room",
+   "pos": [
+    64.0,
+    0.0,
+    32.0
+   ],
+   "rot": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counter": 115,
+   "entry": 0,
+   "anim": 2,
+   "box": [
+    10.0,
+    40.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    15.0,
+    0.0,
+    30.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "back": [
+    30.0,
+    0.0,
+    24.0
+   ],
+   "back_dir": 270.0,
+   "only": "new-character",
+   "purpose": "East end of Your Room: the Type Counter, there only until the character has picked a class",
+   "source": "creator 2026-11-09 (class pick right after creation). cm0100 LndRoute nodes (72,0,32) r32 and (40,0,32) r45 reach here; the room spawn is (0,0,0), its exit cube (-140,5,20)"
+  }
+ ]
+}

@@ -1,0 +1,2238 @@
+{
+ "sheet": "shop_items",
+ "about": "What each counter of sheets/shops.json sells, in the game's own order, from the game's own shop lists by tools/shop_items.py. One row = one item on one counter, generated into Shops.Items and copied into MongoDB (<city>.ShopItems) the first time a host runs the server; after that the database is theirs to change. price: Meseta, from item00ValueData.ynr. Every item also needs its row in sheets/item_details.json.",
+ "columns": [
+  "id",
+  "counter",
+  "order",
+  "item",
+  "name",
+  "price",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "grm-discs-04010400",
+   "counter": "grm-discs",
+   "order": 0,
+   "item": "04010400",
+   "name": "Tornado Break",
+   "price": 500,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-04020200",
+   "counter": "grm-discs",
+   "order": 1,
+   "item": "04020200",
+   "name": "Bogga Zubba",
+   "price": 6000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-04030000",
+   "counter": "grm-discs",
+   "order": 2,
+   "item": "04030000",
+   "name": "Dus Daggas",
+   "price": 2500,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-04040200",
+   "counter": "grm-discs",
+   "order": 3,
+   "item": "04040200",
+   "name": "Tornado Dance",
+   "price": 15000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-04060600",
+   "counter": "grm-discs",
+   "order": 4,
+   "item": "04060600",
+   "name": "Rising Crush",
+   "price": 500,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-04070400",
+   "counter": "grm-discs",
+   "order": 5,
+   "item": "04070400",
+   "name": "Renkai Buyou-zan",
+   "price": 480,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-04080000",
+   "counter": "grm-discs",
+   "order": 6,
+   "item": "04080000",
+   "name": "Bukuu Rensen-ga",
+   "price": 14000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-04090600",
+   "counter": "grm-discs",
+   "order": 7,
+   "item": "04090600",
+   "name": "Rising Strike",
+   "price": 350,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-040a0600",
+   "counter": "grm-discs",
+   "order": 8,
+   "item": "040a0600",
+   "name": "Shunbu Shouren-zan",
+   "price": 450,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-040b0100",
+   "counter": "grm-discs",
+   "order": 9,
+   "item": "040b0100",
+   "name": "Shousen Totsuzan-ga",
+   "price": 14000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05010000",
+   "counter": "grm-discs",
+   "order": 10,
+   "item": "05010000",
+   "name": "Burning Shot",
+   "price": 3000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05010100",
+   "counter": "grm-discs",
+   "order": 11,
+   "item": "05010100",
+   "name": "Frozen Shot",
+   "price": 3000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05010200",
+   "counter": "grm-discs",
+   "order": 12,
+   "item": "05010200",
+   "name": "Plasma Shot",
+   "price": 3000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05010300",
+   "counter": "grm-discs",
+   "order": 13,
+   "item": "05010300",
+   "name": "Grav Shot",
+   "price": 3000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05010400",
+   "counter": "grm-discs",
+   "order": 14,
+   "item": "05010400",
+   "name": "Rising Shot",
+   "price": 12000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05010500",
+   "counter": "grm-discs",
+   "order": 15,
+   "item": "05010500",
+   "name": "Dark Shot",
+   "price": 12000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05020000",
+   "counter": "grm-discs",
+   "order": 16,
+   "item": "05020000",
+   "name": "Barada Banga",
+   "price": 4000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05020100",
+   "counter": "grm-discs",
+   "order": 17,
+   "item": "05020100",
+   "name": "Barada Riga",
+   "price": 4000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05020200",
+   "counter": "grm-discs",
+   "order": 18,
+   "item": "05020200",
+   "name": "Barada Inga",
+   "price": 4000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05020300",
+   "counter": "grm-discs",
+   "order": 19,
+   "item": "05020300",
+   "name": "Barada Diga",
+   "price": 4000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05020400",
+   "counter": "grm-discs",
+   "order": 20,
+   "item": "05020400",
+   "name": "Barada Yoga",
+   "price": 12000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05020500",
+   "counter": "grm-discs",
+   "order": 21,
+   "item": "05020500",
+   "name": "Barada Megiga",
+   "price": 12000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05030000",
+   "counter": "grm-discs",
+   "order": 22,
+   "item": "05030000",
+   "name": "Ensei-sou",
+   "price": 3000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05030100",
+   "counter": "grm-discs",
+   "order": 23,
+   "item": "05030100",
+   "name": "Reisei-sou",
+   "price": 3000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05030200",
+   "counter": "grm-discs",
+   "order": 24,
+   "item": "05030200",
+   "name": "Raisei-sou",
+   "price": 3000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05030300",
+   "counter": "grm-discs",
+   "order": 25,
+   "item": "05030300",
+   "name": "Jisei-sou",
+   "price": 3000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05030400",
+   "counter": "grm-discs",
+   "order": 26,
+   "item": "05030400",
+   "name": "Yousei-sou",
+   "price": 12000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05030500",
+   "counter": "grm-discs",
+   "order": 27,
+   "item": "05030500",
+   "name": "Insei-sou",
+   "price": 12000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05050000",
+   "counter": "grm-discs",
+   "order": 28,
+   "item": "05050000",
+   "name": "Burning Prism",
+   "price": 10000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05050100",
+   "counter": "grm-discs",
+   "order": 29,
+   "item": "05050100",
+   "name": "Frozen Prism",
+   "price": 10000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05050200",
+   "counter": "grm-discs",
+   "order": 30,
+   "item": "05050200",
+   "name": "Plasma Prism",
+   "price": 10000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05050300",
+   "counter": "grm-discs",
+   "order": 31,
+   "item": "05050300",
+   "name": "Grav Prism",
+   "price": 10000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05050400",
+   "counter": "grm-discs",
+   "order": 32,
+   "item": "05050400",
+   "name": "Rising Prism",
+   "price": 12000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05050500",
+   "counter": "grm-discs",
+   "order": 33,
+   "item": "05050500",
+   "name": "Dark Prism",
+   "price": 12000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05060000",
+   "counter": "grm-discs",
+   "order": 34,
+   "item": "05060000",
+   "name": "Twin Burn",
+   "price": 400,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05060100",
+   "counter": "grm-discs",
+   "order": 35,
+   "item": "05060100",
+   "name": "Twin Freeze",
+   "price": 400,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05060200",
+   "counter": "grm-discs",
+   "order": 36,
+   "item": "05060200",
+   "name": "Twin Plasma",
+   "price": 400,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05060300",
+   "counter": "grm-discs",
+   "order": 37,
+   "item": "05060300",
+   "name": "Twin Grav",
+   "price": 3000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05060400",
+   "counter": "grm-discs",
+   "order": 38,
+   "item": "05060400",
+   "name": "Twin Rising",
+   "price": 12000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05060500",
+   "counter": "grm-discs",
+   "order": 39,
+   "item": "05060500",
+   "name": "Twin Dark",
+   "price": 12000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05070000",
+   "counter": "grm-discs",
+   "order": 40,
+   "item": "05070000",
+   "name": "Burning Hit",
+   "price": 400,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05070100",
+   "counter": "grm-discs",
+   "order": 41,
+   "item": "05070100",
+   "name": "Frozen Hit",
+   "price": 400,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05070200",
+   "counter": "grm-discs",
+   "order": 42,
+   "item": "05070200",
+   "name": "Plasma Hit",
+   "price": 400,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05070300",
+   "counter": "grm-discs",
+   "order": 43,
+   "item": "05070300",
+   "name": "Grav Hit",
+   "price": 3000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05070400",
+   "counter": "grm-discs",
+   "order": 44,
+   "item": "05070400",
+   "name": "Rising Hit",
+   "price": 12000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05070500",
+   "counter": "grm-discs",
+   "order": 45,
+   "item": "05070500",
+   "name": "Dark Hit",
+   "price": 12000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05080000",
+   "counter": "grm-discs",
+   "order": 46,
+   "item": "05080000",
+   "name": "Yak Banga",
+   "price": 7000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05080100",
+   "counter": "grm-discs",
+   "order": 47,
+   "item": "05080100",
+   "name": "Yak Riga",
+   "price": 7000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05080200",
+   "counter": "grm-discs",
+   "order": 48,
+   "item": "05080200",
+   "name": "Yak Inga",
+   "price": 7000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05080300",
+   "counter": "grm-discs",
+   "order": 49,
+   "item": "05080300",
+   "name": "Yak Diga",
+   "price": 7000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05080400",
+   "counter": "grm-discs",
+   "order": 50,
+   "item": "05080400",
+   "name": "Yak Yoga",
+   "price": 12000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-05080500",
+   "counter": "grm-discs",
+   "order": 51,
+   "item": "05080500",
+   "name": "Yak Megiga",
+   "price": 12000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-050a0000",
+   "counter": "grm-discs",
+   "order": 52,
+   "item": "050a0000",
+   "name": "Burning Fury",
+   "price": 3000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-050a0100",
+   "counter": "grm-discs",
+   "order": 53,
+   "item": "050a0100",
+   "name": "Frozen Fury",
+   "price": 3000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-050a0200",
+   "counter": "grm-discs",
+   "order": 54,
+   "item": "050a0200",
+   "name": "Plasma Fury",
+   "price": 3000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-050a0300",
+   "counter": "grm-discs",
+   "order": 55,
+   "item": "050a0300",
+   "name": "Grav Fury",
+   "price": 3000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-050a0400",
+   "counter": "grm-discs",
+   "order": 56,
+   "item": "050a0400",
+   "name": "Rising Fury",
+   "price": 12000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-050a0500",
+   "counter": "grm-discs",
+   "order": 57,
+   "item": "050a0500",
+   "name": "Dark Fury",
+   "price": 12000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06010000",
+   "counter": "grm-discs",
+   "order": 58,
+   "item": "06010000",
+   "name": "Foie",
+   "price": 1000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06010100",
+   "counter": "grm-discs",
+   "order": 59,
+   "item": "06010100",
+   "name": "Rafoie",
+   "price": 3500,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06010200",
+   "counter": "grm-discs",
+   "order": 60,
+   "item": "06010200",
+   "name": "Damfoie",
+   "price": 4500,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06010300",
+   "counter": "grm-discs",
+   "order": 61,
+   "item": "06010300",
+   "name": "Gifoie",
+   "price": 8000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06010500",
+   "counter": "grm-discs",
+   "order": 62,
+   "item": "06010500",
+   "name": "Shifta",
+   "price": 2500,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06010600",
+   "counter": "grm-discs",
+   "order": 63,
+   "item": "06010600",
+   "name": "Jellen",
+   "price": 1500,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06020000",
+   "counter": "grm-discs",
+   "order": 64,
+   "item": "06020000",
+   "name": "Barta",
+   "price": 1000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06020100",
+   "counter": "grm-discs",
+   "order": 65,
+   "item": "06020100",
+   "name": "Rabarta",
+   "price": 3500,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06020200",
+   "counter": "grm-discs",
+   "order": 66,
+   "item": "06020200",
+   "name": "Dambarta",
+   "price": 4500,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06020300",
+   "counter": "grm-discs",
+   "order": 67,
+   "item": "06020300",
+   "name": "Gibarta",
+   "price": 8000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06020500",
+   "counter": "grm-discs",
+   "order": 68,
+   "item": "06020500",
+   "name": "Deband",
+   "price": 2500,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06020600",
+   "counter": "grm-discs",
+   "order": 69,
+   "item": "06020600",
+   "name": "Zalure",
+   "price": 1500,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06030000",
+   "counter": "grm-discs",
+   "order": 70,
+   "item": "06030000",
+   "name": "Zonde",
+   "price": 1000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06030100",
+   "counter": "grm-discs",
+   "order": 71,
+   "item": "06030100",
+   "name": "Razonde",
+   "price": 3500,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06030200",
+   "counter": "grm-discs",
+   "order": 72,
+   "item": "06030200",
+   "name": "Gizonde",
+   "price": 8000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06030300",
+   "counter": "grm-discs",
+   "order": 73,
+   "item": "06030300",
+   "name": "Noszonde",
+   "price": 4500,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06030500",
+   "counter": "grm-discs",
+   "order": 74,
+   "item": "06030500",
+   "name": "Zodial",
+   "price": 4000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06030600",
+   "counter": "grm-discs",
+   "order": 75,
+   "item": "06030600",
+   "name": "Zoldeel",
+   "price": 1500,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06040000",
+   "counter": "grm-discs",
+   "order": 76,
+   "item": "06040000",
+   "name": "Diga",
+   "price": 450,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06040100",
+   "counter": "grm-discs",
+   "order": 77,
+   "item": "06040100",
+   "name": "Radiga",
+   "price": 3500,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06040200",
+   "counter": "grm-discs",
+   "order": 78,
+   "item": "06040200",
+   "name": "Damdiga",
+   "price": 4500,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06040300",
+   "counter": "grm-discs",
+   "order": 79,
+   "item": "06040300",
+   "name": "Gidiga",
+   "price": 8000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06040400",
+   "counter": "grm-discs",
+   "order": 80,
+   "item": "06040400",
+   "name": "Nosdiga",
+   "price": 4500,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06040500",
+   "counter": "grm-discs",
+   "order": 81,
+   "item": "06040500",
+   "name": "Dizas",
+   "price": 35000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06050000",
+   "counter": "grm-discs",
+   "order": 82,
+   "item": "06050000",
+   "name": "Resta",
+   "price": 1200,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06050100",
+   "counter": "grm-discs",
+   "order": 83,
+   "item": "06050100",
+   "name": "Giresta",
+   "price": 9800,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06050200",
+   "counter": "grm-discs",
+   "order": 84,
+   "item": "06050200",
+   "name": "Reverser",
+   "price": 3000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06050400",
+   "counter": "grm-discs",
+   "order": 85,
+   "item": "06050400",
+   "name": "Regrant",
+   "price": 14000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06050500",
+   "counter": "grm-discs",
+   "order": 86,
+   "item": "06050500",
+   "name": "Rentis",
+   "price": 35000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06050600",
+   "counter": "grm-discs",
+   "order": 87,
+   "item": "06050600",
+   "name": "Retier",
+   "price": 4000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06060000",
+   "counter": "grm-discs",
+   "order": 88,
+   "item": "06060000",
+   "name": "Megid",
+   "price": 450,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06060100",
+   "counter": "grm-discs",
+   "order": 89,
+   "item": "06060100",
+   "name": "Ramegid",
+   "price": 3500,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06060200",
+   "counter": "grm-discs",
+   "order": 90,
+   "item": "06060200",
+   "name": "Dammegid",
+   "price": 4500,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06060300",
+   "counter": "grm-discs",
+   "order": 91,
+   "item": "06060300",
+   "name": "Nosmegid",
+   "price": 8000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06060400",
+   "counter": "grm-discs",
+   "order": 92,
+   "item": "06060400",
+   "name": "Megiverse",
+   "price": 35000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-discs-06060500",
+   "counter": "grm-discs",
+   "order": 93,
+   "item": "06060500",
+   "name": "Megistar",
+   "price": 35000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-armor-02010000",
+   "counter": "grm-armor",
+   "order": 0,
+   "item": "02010000",
+   "name": "Carline",
+   "price": 300,
+   "source": "itemShopData12_01Shield.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-armor-02010100",
+   "counter": "grm-armor",
+   "order": 1,
+   "item": "02010100",
+   "name": "Perpaline",
+   "price": 2500,
+   "source": "itemShopData12_01Shield.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-armor-02010200",
+   "counter": "grm-armor",
+   "order": 2,
+   "item": "02010200",
+   "name": "Stellaline",
+   "price": 5500,
+   "source": "itemShopData12_01Shield.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-armor-02010300",
+   "counter": "grm-armor",
+   "order": 3,
+   "item": "02010300",
+   "name": "Megaline",
+   "price": 18000,
+   "source": "itemShopData12_01Shield.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-armor-02010400",
+   "counter": "grm-armor",
+   "order": 4,
+   "item": "02010400",
+   "name": "Gigaline",
+   "price": 38000,
+   "source": "itemShopData12_01Shield.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-armor-02010500",
+   "counter": "grm-armor",
+   "order": 5,
+   "item": "02010500",
+   "name": "Teroline",
+   "price": 45000,
+   "source": "itemShopData12_01Shield.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-armor-02010600",
+   "counter": "grm-armor",
+   "order": 6,
+   "item": "02010600",
+   "name": "Hardline",
+   "price": 80000,
+   "source": "itemShopData12_01Shield.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-armor-02010700",
+   "counter": "grm-armor",
+   "order": 7,
+   "item": "02010700",
+   "name": "Cresline",
+   "price": 38000,
+   "source": "itemShopData12_01Shield.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-armor-02010900",
+   "counter": "grm-armor",
+   "order": 8,
+   "item": "02010900",
+   "name": "Orpaline",
+   "price": 900000,
+   "source": "itemShopData12_01Shield.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-armor-02010a00",
+   "counter": "grm-armor",
+   "order": 9,
+   "item": "02010a00",
+   "name": "Lightline",
+   "price": 300,
+   "source": "itemShopData12_01Shield.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-armor-02010b00",
+   "counter": "grm-armor",
+   "order": 10,
+   "item": "02010b00",
+   "name": "Brandline",
+   "price": 2500,
+   "source": "itemShopData12_01Shield.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-armor-02010c00",
+   "counter": "grm-armor",
+   "order": 11,
+   "item": "02010c00",
+   "name": "Busterline",
+   "price": 5000,
+   "source": "itemShopData12_01Shield.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-armor-02010d00",
+   "counter": "grm-armor",
+   "order": 12,
+   "item": "02010d00",
+   "name": "Zeetline",
+   "price": 19000,
+   "source": "itemShopData12_01Shield.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01010000",
+   "counter": "grm-weapons",
+   "order": 0,
+   "item": "01010000",
+   "name": "Sword",
+   "price": 250,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01010100",
+   "counter": "grm-weapons",
+   "order": 1,
+   "item": "01010100",
+   "name": "Gigush",
+   "price": 3000,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01010200",
+   "counter": "grm-weapons",
+   "order": 2,
+   "item": "01010200",
+   "name": "Breaker",
+   "price": 3800,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01010400",
+   "counter": "grm-weapons",
+   "order": 3,
+   "item": "01010400",
+   "name": "Calibur",
+   "price": 30000,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01010500",
+   "counter": "grm-weapons",
+   "order": 4,
+   "item": "01010500",
+   "name": "Ascalon",
+   "price": 44000,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01030100",
+   "counter": "grm-weapons",
+   "order": 5,
+   "item": "01030100",
+   "name": "Pike",
+   "price": 1800,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01040600",
+   "counter": "grm-weapons",
+   "order": 6,
+   "item": "01040600",
+   "name": "Double Saber",
+   "price": 21000,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01040700",
+   "counter": "grm-weapons",
+   "order": 7,
+   "item": "01040700",
+   "name": "Bone Dance",
+   "price": 27000,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01040800",
+   "counter": "grm-weapons",
+   "order": 8,
+   "item": "01040800",
+   "name": "Nightwalker",
+   "price": 40000,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01060000",
+   "counter": "grm-weapons",
+   "order": 9,
+   "item": "01060000",
+   "name": "Twin Saber",
+   "price": 300,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01060100",
+   "counter": "grm-weapons",
+   "order": 10,
+   "item": "01060100",
+   "name": "Twin Brand",
+   "price": 2900,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01060200",
+   "counter": "grm-weapons",
+   "order": 11,
+   "item": "01060200",
+   "name": "Twin Buster",
+   "price": 3300,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01060400",
+   "counter": "grm-weapons",
+   "order": 12,
+   "item": "01060400",
+   "name": "Dual Slasher",
+   "price": 27000,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01060500",
+   "counter": "grm-weapons",
+   "order": 13,
+   "item": "01060500",
+   "name": "Dual Durandal",
+   "price": 41000,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01060900",
+   "counter": "grm-weapons",
+   "order": 14,
+   "item": "01060900",
+   "name": "Two-headed Ragnus",
+   "price": 550000,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01070000",
+   "counter": "grm-weapons",
+   "order": 15,
+   "item": "01070000",
+   "name": "Twin Dagger",
+   "price": 280,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01070100",
+   "counter": "grm-weapons",
+   "order": 16,
+   "item": "01070100",
+   "name": "Twin Knife",
+   "price": 2700,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01090000",
+   "counter": "grm-weapons",
+   "order": 17,
+   "item": "01090000",
+   "name": "Saber",
+   "price": 220,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01090100",
+   "counter": "grm-weapons",
+   "order": 18,
+   "item": "01090100",
+   "name": "Brand",
+   "price": 1600,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01090400",
+   "counter": "grm-weapons",
+   "order": 19,
+   "item": "01090400",
+   "name": "Durandal",
+   "price": 27000,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01090500",
+   "counter": "grm-weapons",
+   "order": 20,
+   "item": "01090500",
+   "name": "Falchion",
+   "price": 36000,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01090900",
+   "counter": "grm-weapons",
+   "order": 21,
+   "item": "01090900",
+   "name": "Crimson",
+   "price": 500000,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-010a0000",
+   "counter": "grm-weapons",
+   "order": 22,
+   "item": "010a0000",
+   "name": "Dagger",
+   "price": 200,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-010a0100",
+   "counter": "grm-weapons",
+   "order": 23,
+   "item": "010a0100",
+   "name": "Knife",
+   "price": 2000,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-010e0200",
+   "counter": "grm-weapons",
+   "order": 24,
+   "item": "010e0200",
+   "name": "Blaster",
+   "price": 3000,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-010e0300",
+   "counter": "grm-weapons",
+   "order": 25,
+   "item": "010e0300",
+   "name": "Shooter",
+   "price": 9000,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-010e0400",
+   "counter": "grm-weapons",
+   "order": 26,
+   "item": "010e0400",
+   "name": "Vullseye",
+   "price": 26000,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-010e0500",
+   "counter": "grm-weapons",
+   "order": 27,
+   "item": "010e0500",
+   "name": "Falcon",
+   "price": 31000,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-010e0900",
+   "counter": "grm-weapons",
+   "order": 28,
+   "item": "010e0900",
+   "name": "Blackbull",
+   "price": 500000,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01120600",
+   "counter": "grm-weapons",
+   "order": 29,
+   "item": "01120600",
+   "name": "Laser Cannon",
+   "price": 21000,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01120700",
+   "counter": "grm-weapons",
+   "order": 30,
+   "item": "01120700",
+   "name": "Maser Cannon",
+   "price": 27000,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01120800",
+   "counter": "grm-weapons",
+   "order": 31,
+   "item": "01120800",
+   "name": "Thunder Cannon",
+   "price": 40000,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01130000",
+   "counter": "grm-weapons",
+   "order": 32,
+   "item": "01130000",
+   "name": "Twin Handgun",
+   "price": 290,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01130100",
+   "counter": "grm-weapons",
+   "order": 33,
+   "item": "01130100",
+   "name": "Twin Powergun",
+   "price": 2400,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01130500",
+   "counter": "grm-weapons",
+   "order": 34,
+   "item": "01130500",
+   "name": "Dual Railgun",
+   "price": 38000,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01140000",
+   "counter": "grm-weapons",
+   "order": 35,
+   "item": "01140000",
+   "name": "Handgun",
+   "price": 180,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01140100",
+   "counter": "grm-weapons",
+   "order": 36,
+   "item": "01140100",
+   "name": "Powergun",
+   "price": 1350,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01140200",
+   "counter": "grm-weapons",
+   "order": 37,
+   "item": "01140200",
+   "name": "Autogun",
+   "price": 3900,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01140500",
+   "counter": "grm-weapons",
+   "order": 38,
+   "item": "01140500",
+   "name": "Railgun",
+   "price": 36000,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01140900",
+   "counter": "grm-weapons",
+   "order": 39,
+   "item": "01140900",
+   "name": "Viper",
+   "price": 480000,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01170200",
+   "counter": "grm-weapons",
+   "order": 40,
+   "item": "01170200",
+   "name": "Greasegun",
+   "price": 2800,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01170300",
+   "counter": "grm-weapons",
+   "order": 41,
+   "item": "01170300",
+   "name": "Repeater",
+   "price": 9500,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01170400",
+   "counter": "grm-weapons",
+   "order": 42,
+   "item": "01170400",
+   "name": "Gatling",
+   "price": 27500,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01170500",
+   "counter": "grm-weapons",
+   "order": 43,
+   "item": "01170500",
+   "name": "Vulcan",
+   "price": 31500,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01170900",
+   "counter": "grm-weapons",
+   "order": 44,
+   "item": "01170900",
+   "name": "Muzzlefever",
+   "price": 500000,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-weapons-01190100",
+   "counter": "grm-weapons",
+   "order": 45,
+   "item": "01190100",
+   "name": "Staff",
+   "price": 1500,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-units-08020000",
+   "counter": "grm-units",
+   "order": 0,
+   "item": "08020000",
+   "name": "Car / Power",
+   "price": 200,
+   "source": "itemShopData12_11Unit.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-units-08020100",
+   "counter": "grm-units",
+   "order": 1,
+   "item": "08020100",
+   "name": "Car / Hit",
+   "price": 200,
+   "source": "itemShopData12_11Unit.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-units-08020200",
+   "counter": "grm-units",
+   "order": 2,
+   "item": "08020200",
+   "name": "Perpa / Power",
+   "price": 2500,
+   "source": "itemShopData12_11Unit.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-units-08020300",
+   "counter": "grm-units",
+   "order": 3,
+   "item": "08020300",
+   "name": "Perpa / Hit",
+   "price": 2000,
+   "source": "itemShopData12_11Unit.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-units-08020700",
+   "counter": "grm-units",
+   "order": 4,
+   "item": "08020700",
+   "name": "Mega / Power",
+   "price": 13000,
+   "source": "itemShopData12_11Unit.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-units-08020800",
+   "counter": "grm-units",
+   "order": 5,
+   "item": "08020800",
+   "name": "Giga / Skill PP Save",
+   "price": 25000,
+   "source": "itemShopData12_11Unit.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-units-08020900",
+   "counter": "grm-units",
+   "order": 6,
+   "item": "08020900",
+   "name": "Giga/Bullet PP Save",
+   "price": 25000,
+   "source": "itemShopData12_11Unit.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-units-08020a00",
+   "counter": "grm-units",
+   "order": 7,
+   "item": "08020a00",
+   "name": "Tero / Hit",
+   "price": 35000,
+   "source": "itemShopData12_11Unit.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-units-08020b00",
+   "counter": "grm-units",
+   "order": 8,
+   "item": "08020b00",
+   "name": "Tero / All Save",
+   "price": 35000,
+   "source": "itemShopData12_11Unit.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-units-08020d00",
+   "counter": "grm-units",
+   "order": 9,
+   "item": "08020d00",
+   "name": "Orpa / Power Charge",
+   "price": 650000,
+   "source": "itemShopData12_11Unit.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-units-08040000",
+   "counter": "grm-units",
+   "order": 10,
+   "item": "08040000",
+   "name": "Mega / Stamina",
+   "price": 15000,
+   "source": "itemShopData12_11Unit.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-units-08040100",
+   "counter": "grm-units",
+   "order": 11,
+   "item": "08040100",
+   "name": "Safety Heart",
+   "price": 38000,
+   "source": "itemShopData12_11Unit.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-units-08040200",
+   "counter": "grm-units",
+   "order": 12,
+   "item": "08040200",
+   "name": "Tero / HP Restore",
+   "price": 60000,
+   "source": "itemShopData12_11Unit.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-items-03010000",
+   "counter": "grm-items",
+   "order": 0,
+   "item": "03010000",
+   "name": "Monomate",
+   "price": 30,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-items-03010100",
+   "counter": "grm-items",
+   "order": 1,
+   "item": "03010100",
+   "name": "Dimate",
+   "price": 150,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-items-03010200",
+   "counter": "grm-items",
+   "order": 2,
+   "item": "03010200",
+   "name": "Trimate",
+   "price": 1000,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-items-03010600",
+   "counter": "grm-items",
+   "order": 3,
+   "item": "03010600",
+   "name": "Sol Atomizer",
+   "price": 100,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-items-03010700",
+   "counter": "grm-items",
+   "order": 4,
+   "item": "03010700",
+   "name": "Moon Atomizer",
+   "price": 500,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-items-03020000",
+   "counter": "grm-items",
+   "order": 5,
+   "item": "03020000",
+   "name": "Photon Charge",
+   "price": 1500,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-items-0c010000",
+   "counter": "grm-items",
+   "order": 6,
+   "item": "0c010000",
+   "name": "Damage Trap",
+   "price": 50,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-items-0c010100",
+   "counter": "grm-items",
+   "order": 7,
+   "item": "0c010100",
+   "name": "Burn Trap",
+   "price": 100,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-items-0c010200",
+   "counter": "grm-items",
+   "order": 8,
+   "item": "0c010200",
+   "name": "Freeze Trap",
+   "price": 120,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-items-0c020000",
+   "counter": "grm-items",
+   "order": 9,
+   "item": "0c020000",
+   "name": "Damage Trap G",
+   "price": 600,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-items-0c020100",
+   "counter": "grm-items",
+   "order": 10,
+   "item": "0c020100",
+   "name": "Burn Trap G",
+   "price": 750,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-items-0c020200",
+   "counter": "grm-items",
+   "order": 11,
+   "item": "0c020200",
+   "name": "Freeze Trap G",
+   "price": 750,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-items-0f010000",
+   "counter": "grm-items",
+   "order": 12,
+   "item": "0f010000",
+   "name": "Fruit Juice",
+   "price": 300,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-items-0f010100",
+   "counter": "grm-items",
+   "order": 13,
+   "item": "0f010100",
+   "name": "Mixed Juice",
+   "price": 800,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-items-0f010200",
+   "counter": "grm-items",
+   "order": 14,
+   "item": "0f010200",
+   "name": "Koltova Juice",
+   "price": 1500,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-items-0f010500",
+   "counter": "grm-items",
+   "order": 15,
+   "item": "0f010500",
+   "name": "Gourmet Chocolat",
+   "price": 3000,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-items-0f010600",
+   "counter": "grm-items",
+   "order": 16,
+   "item": "0f010600",
+   "name": "Fruitcake",
+   "price": 6000,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-items-0f010700",
+   "counter": "grm-items",
+   "order": 17,
+   "item": "0f010700",
+   "name": "Gourmet Cake",
+   "price": 10000,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-items-0f010a00",
+   "counter": "grm-items",
+   "order": 18,
+   "item": "0f010a00",
+   "name": "Specina Candy",
+   "price": 5000,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-items-0f010b00",
+   "counter": "grm-items",
+   "order": 19,
+   "item": "0f010b00",
+   "name": "Ice Candy",
+   "price": 10000,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-items-0f010c00",
+   "counter": "grm-items",
+   "order": 20,
+   "item": "0f010c00",
+   "name": "Kree Mpuff",
+   "price": 15000,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-items-0f010f00",
+   "counter": "grm-items",
+   "order": 21,
+   "item": "0f010f00",
+   "name": "Puyopuyo Drop",
+   "price": 8000,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-items-0f011000",
+   "counter": "grm-items",
+   "order": 22,
+   "item": "0f011000",
+   "name": "Koltova Sandwich",
+   "price": 16000,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "grm-items-0f011100",
+   "counter": "grm-items",
+   "order": 23,
+   "item": "0f011100",
+   "name": "Koltova Noodles",
+   "price": 32000,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-01010400",
+   "counter": "colony-weapons-weapons",
+   "order": 0,
+   "item": "01010400",
+   "name": "Calibur",
+   "price": 30000,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-01030100",
+   "counter": "colony-weapons-weapons",
+   "order": 1,
+   "item": "01030100",
+   "name": "Pike",
+   "price": 1800,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-01040700",
+   "counter": "colony-weapons-weapons",
+   "order": 2,
+   "item": "01040700",
+   "name": "Bone Dance",
+   "price": 27000,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-01060400",
+   "counter": "colony-weapons-weapons",
+   "order": 3,
+   "item": "01060400",
+   "name": "Dual Slasher",
+   "price": 27000,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-01070100",
+   "counter": "colony-weapons-weapons",
+   "order": 4,
+   "item": "01070100",
+   "name": "Twin Knife",
+   "price": 2700,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-01090400",
+   "counter": "colony-weapons-weapons",
+   "order": 5,
+   "item": "01090400",
+   "name": "Durandal",
+   "price": 27000,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-010a0100",
+   "counter": "colony-weapons-weapons",
+   "order": 6,
+   "item": "010a0100",
+   "name": "Knife",
+   "price": 2000,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-010e0500",
+   "counter": "colony-weapons-weapons",
+   "order": 7,
+   "item": "010e0500",
+   "name": "Falcon",
+   "price": 31000,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-01120700",
+   "counter": "colony-weapons-weapons",
+   "order": 8,
+   "item": "01120700",
+   "name": "Maser Cannon",
+   "price": 27000,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-01130100",
+   "counter": "colony-weapons-weapons",
+   "order": 9,
+   "item": "01130100",
+   "name": "Twin Powergun",
+   "price": 2400,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-01140200",
+   "counter": "colony-weapons-weapons",
+   "order": 10,
+   "item": "01140200",
+   "name": "Autogun",
+   "price": 3900,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-01170500",
+   "counter": "colony-weapons-weapons",
+   "order": 11,
+   "item": "01170500",
+   "name": "Vulcan",
+   "price": 31500,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-01190100",
+   "counter": "colony-weapons-weapons",
+   "order": 12,
+   "item": "01190100",
+   "name": "Staff",
+   "price": 1500,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-01010301",
+   "counter": "colony-weapons-weapons",
+   "order": 13,
+   "item": "01010301",
+   "name": "Claymaud",
+   "price": 11000,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-01030401",
+   "counter": "colony-weapons-weapons",
+   "order": 14,
+   "item": "01030401",
+   "name": "Halbenata",
+   "price": 26000,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-01060301",
+   "counter": "colony-weapons-weapons",
+   "order": 15,
+   "item": "01060301",
+   "name": "Ryo-Palasra",
+   "price": 10000,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-01070401",
+   "counter": "colony-weapons-weapons",
+   "order": 16,
+   "item": "01070401",
+   "name": "Assino-zashi",
+   "price": 25000,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-01080701",
+   "counter": "colony-weapons-weapons",
+   "order": 17,
+   "item": "01080701",
+   "name": "Mijin-Misaki",
+   "price": 30000,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-01090301",
+   "counter": "colony-weapons-weapons",
+   "order": 18,
+   "item": "01090301",
+   "name": "Palasra",
+   "price": 9000,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-010a0401",
+   "counter": "colony-weapons-weapons",
+   "order": 19,
+   "item": "010a0401",
+   "name": "Ripa-zashi",
+   "price": 25000,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-010b0701",
+   "counter": "colony-weapons-weapons",
+   "order": 20,
+   "item": "010b0701",
+   "name": "Ga-Misaki",
+   "price": 27000,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-01100501",
+   "counter": "colony-weapons-weapons",
+   "order": 21,
+   "item": "01100501",
+   "name": "Hikauri",
+   "price": 39000,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-01130401",
+   "counter": "colony-weapons-weapons",
+   "order": 22,
+   "item": "01130401",
+   "name": "Ryo-Betatore",
+   "price": 25000,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-01140401",
+   "counter": "colony-weapons-weapons",
+   "order": 23,
+   "item": "01140401",
+   "name": "Betatore",
+   "price": 25000,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-01180401",
+   "counter": "colony-weapons-weapons",
+   "order": 24,
+   "item": "01180401",
+   "name": "Hajirod",
+   "price": 31000,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-01190401",
+   "counter": "colony-weapons-weapons",
+   "order": 25,
+   "item": "01190401",
+   "name": "Canara",
+   "price": 27000,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-01010402",
+   "counter": "colony-weapons-weapons",
+   "order": 26,
+   "item": "01010402",
+   "name": "Soda Caliba",
+   "price": 29000,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-01020502",
+   "counter": "colony-weapons-weapons",
+   "order": 27,
+   "item": "01020502",
+   "name": "Gudda Greta",
+   "price": 32000,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-01030502",
+   "counter": "colony-weapons-weapons",
+   "order": 28,
+   "item": "01030502",
+   "name": "Mukarad",
+   "price": 33000,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-01060402",
+   "counter": "colony-weapons-weapons",
+   "order": 29,
+   "item": "01060402",
+   "name": "Alseva Drada",
+   "price": 26000,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-01070402",
+   "counter": "colony-weapons-weapons",
+   "order": 30,
+   "item": "01070402",
+   "name": "Aldaga Rippa",
+   "price": 25500,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-01090402",
+   "counter": "colony-weapons-weapons",
+   "order": 31,
+   "item": "01090402",
+   "name": "Seva Drada",
+   "price": 24000,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-010a0402",
+   "counter": "colony-weapons-weapons",
+   "order": 32,
+   "item": "010a0402",
+   "name": "Daga Rippa",
+   "price": 24500,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-010f0502",
+   "counter": "colony-weapons-weapons",
+   "order": 33,
+   "item": "010f0502",
+   "name": "Shigga Stam",
+   "price": 32000,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-01130402",
+   "counter": "colony-weapons-weapons",
+   "order": 34,
+   "item": "01130402",
+   "name": "Arb Biga",
+   "price": 25500,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-01140402",
+   "counter": "colony-weapons-weapons",
+   "order": 35,
+   "item": "01140402",
+   "name": "B'duki Be",
+   "price": 24500,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-01150702",
+   "counter": "colony-weapons-weapons",
+   "order": 36,
+   "item": "01150702",
+   "name": "Cubo Dunga",
+   "price": 25000,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-weapons-01190402",
+   "counter": "colony-weapons-weapons",
+   "order": 37,
+   "item": "01190402",
+   "name": "W'gacan",
+   "price": 25500,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-units-08010400",
+   "counter": "colony-weapons-units",
+   "order": 0,
+   "item": "08010400",
+   "name": "Sta / Force",
+   "price": 3200,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-units-08010500",
+   "counter": "colony-weapons-units",
+   "order": 1,
+   "item": "08010500",
+   "name": "Sta / Mind",
+   "price": 2800,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-units-08010600",
+   "counter": "colony-weapons-units",
+   "order": 2,
+   "item": "08010600",
+   "name": "Me / Quick",
+   "price": 8000,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-units-08010800",
+   "counter": "colony-weapons-units",
+   "order": 3,
+   "item": "08010800",
+   "name": "Gi / Smart",
+   "price": 25000,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-units-08010900",
+   "counter": "colony-weapons-units",
+   "order": 4,
+   "item": "08010900",
+   "name": "Gi / Magic",
+   "price": 25000,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-units-08020000",
+   "counter": "colony-weapons-units",
+   "order": 5,
+   "item": "08020000",
+   "name": "Car / Power",
+   "price": 200,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-units-08020100",
+   "counter": "colony-weapons-units",
+   "order": 6,
+   "item": "08020100",
+   "name": "Car / Hit",
+   "price": 200,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-units-08020200",
+   "counter": "colony-weapons-units",
+   "order": 7,
+   "item": "08020200",
+   "name": "Perpa / Power",
+   "price": 2500,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-units-08020300",
+   "counter": "colony-weapons-units",
+   "order": 8,
+   "item": "08020300",
+   "name": "Perpa / Hit",
+   "price": 2000,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-units-08020700",
+   "counter": "colony-weapons-units",
+   "order": 9,
+   "item": "08020700",
+   "name": "Mega / Power",
+   "price": 13000,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-units-08020800",
+   "counter": "colony-weapons-units",
+   "order": 10,
+   "item": "08020800",
+   "name": "Giga / Skill PP Save",
+   "price": 25000,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-units-08020900",
+   "counter": "colony-weapons-units",
+   "order": 11,
+   "item": "08020900",
+   "name": "Giga/Bullet PP Save",
+   "price": 25000,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-units-08030400",
+   "counter": "colony-weapons-units",
+   "order": 12,
+   "item": "08030400",
+   "name": "Stella / Guard",
+   "price": 2800,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-units-08030500",
+   "counter": "colony-weapons-units",
+   "order": 13,
+   "item": "08030500",
+   "name": "Stella / Legs",
+   "price": 2800,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-units-08030600",
+   "counter": "colony-weapons-units",
+   "order": 14,
+   "item": "08030600",
+   "name": "Mega / Wall",
+   "price": 17000,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-units-08030700",
+   "counter": "colony-weapons-units",
+   "order": 15,
+   "item": "08030700",
+   "name": "Mega / Rainbow",
+   "price": 17000,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-units-08040000",
+   "counter": "colony-weapons-units",
+   "order": 16,
+   "item": "08040000",
+   "name": "Mega / Stamina",
+   "price": 15000,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-units-08040100",
+   "counter": "colony-weapons-units",
+   "order": 17,
+   "item": "08040100",
+   "name": "Safety Heart",
+   "price": 38000,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-weapons-units-08040300",
+   "counter": "colony-weapons-units",
+   "order": 18,
+   "item": "08040300",
+   "name": "Electro Heart",
+   "price": 23000,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  }
+ ]
+}

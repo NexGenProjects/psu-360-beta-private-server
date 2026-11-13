@@ -1,0 +1,138 @@
+{
+ "sheet": "bullets",
+ "about": "What a gun's plain shot is, one row per kind of gun, from the game's own bullet tables. Generated into Zones.Bullets and sent in the bag at 0A0A +0x2180: online the game takes a plain shot from there (821CCF50), and a blank row makes a bullet with no speed. attack_percent and accuracy_percent scale the player's numbers on a hit (823A83A8). pp_cost and speed are written over data, which holds the row's other bytes (the first 0x14, then 4 from the file's second table).",
+ "columns": [
+  "id",
+  "family",
+  "name",
+  "shape",
+  "attack_percent",
+  "accuracy_percent",
+  "pp_cost",
+  "speed",
+  "data",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "rifle",
+   "family": 14,
+   "name": "Rifle",
+   "shape": "normal",
+   "attack_percent": 100,
+   "accuracy_percent": 52,
+   "pp_cost": 5,
+   "speed": 50,
+   "data": "050004000501000000020000000017700032099204440889",
+   "source": "itemBulletParam_14Rifle.ynr kind 0, level 0; itemBulletCommon.ynr"
+  },
+  {
+   "id": "shotgun",
+   "family": 15,
+   "name": "Shotgun",
+   "shape": "normal",
+   "attack_percent": 100,
+   "accuracy_percent": 41,
+   "pp_cost": 6,
+   "speed": 55,
+   "data": "050003000602000000020000030016440037055a149f0aab",
+   "source": "itemBulletParam_15Shotgun.ynr kind 0, level 0; itemBulletCommon.ynr"
+  },
+  {
+   "id": "bow",
+   "family": 16,
+   "name": "Bow",
+   "shape": "arrow",
+   "attack_percent": 100,
+   "accuracy_percent": 50,
+   "pp_cost": 8,
+   "speed": 60,
+   "data": "05000200080200000002000000001f40003c098804440889",
+   "source": "itemBulletParam_16Bow.ynr kind 0, level 0; itemBulletCommon.ynr"
+  },
+  {
+   "id": "grenade",
+   "family": 17,
+   "name": "Grenade",
+   "shape": "grenade",
+   "attack_percent": 100,
+   "accuracy_percent": 40,
+   "pp_cost": 12,
+   "speed": 350,
+   "data": "07000a000c030000000200000000007d015e05146aab238e",
+   "source": "itemBulletParam_17Grenade.ynr kind 0, level 0; itemBulletCommon.ynr"
+  },
+  {
+   "id": "lcannon",
+   "family": 18,
+   "name": "LCannon",
+   "shape": "normal",
+   "attack_percent": 100,
+   "accuracy_percent": 44,
+   "pp_cost": 12,
+   "speed": 60,
+   "data": "050004400c0200000002000000000708003c071c06660aab",
+   "source": "itemBulletParam_18LCannon.ynr kind 0, level 0; itemBulletCommon.ynr"
+  },
+  {
+   "id": "thgun",
+   "family": 19,
+   "name": "THGun",
+   "shape": "normal",
+   "attack_percent": 100,
+   "accuracy_percent": 47,
+   "pp_cost": 5,
+   "speed": 50,
+   "data": "0200020005010000000100000000157c0032060e06660aab",
+   "source": "itemBulletParam_19THGun.ynr kind 0, level 0; itemBulletCommon.ynr"
+  },
+  {
+   "id": "hgun",
+   "family": 20,
+   "name": "HGun",
+   "shape": "normal",
+   "attack_percent": 100,
+   "accuracy_percent": 47,
+   "pp_cost": 3,
+   "speed": 55,
+   "data": "020001000301000000010000000017700037060e04fa0c17",
+   "source": "itemBulletParam_20HGun.ynr kind 0, level 0; itemBulletCommon.ynr"
+  },
+  {
+   "id": "cbow",
+   "family": 21,
+   "name": "CBow",
+   "shape": "arrow",
+   "attack_percent": 100,
+   "accuracy_percent": 43,
+   "pp_cost": 4,
+   "speed": 60,
+   "data": "02000100040100000001000001001450003c051406660c17",
+   "source": "itemBulletParam_21CBow.ynr kind 0, level 0; itemBulletCommon.ynr"
+  },
+  {
+   "id": "card",
+   "family": 22,
+   "name": "Card",
+   "shape": "card",
+   "attack_percent": 100,
+   "accuracy_percent": 45,
+   "pp_cost": 4,
+   "speed": 70,
+   "data": "020003000401000000020000021901f4004606720d832000",
+   "source": "itemBulletParam_22Card.ynr kind 0, level 0; itemBulletCommon.ynr"
+  },
+  {
+   "id": "mgun",
+   "family": 23,
+   "name": "MGun",
+   "shape": "machine gun",
+   "attack_percent": 100,
+   "accuracy_percent": 38,
+   "pp_cost": 3,
+   "speed": 65,
+   "data": "03000300030100000001000008000000004103c904fa0889",
+   "source": "itemBulletParam_23MGun.ynr kind 0, level 0; itemBulletCommon.ynr"
+  }
+ ]
+}

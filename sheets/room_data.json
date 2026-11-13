@@ -1,0 +1,87 @@
+{
+  "sheet": "room_data",
+  "about": "What the game gets about Your Room. One row = one field of 1327 (room) or 130A (mag and storage), offsets from the start of the packet (both tails start at +0x34); generated into RoomFile. Layouts come from the swaps 822160D8 and 82216390, the constructors 8216D760 and 8216D7D0, and FUN_82361CC8 (the mag's name goes to TMyRoom+2E5C, its flag to +2E5A).",
+  "columns": [
+    "id",
+    "packet",
+    "off",
+    "size",
+    "fill",
+    "purpose",
+    "source"
+  ],
+  "rows": [
+    {
+      "id": "owner-name",
+      "off": 52,
+      "size": 64,
+      "fill": "owner-name",
+      "purpose": "Owner's name, UTF-16",
+      "source": "swap 822160D8, 0x20 u16",
+      "packet": "1327"
+    },
+    {
+      "id": "slots",
+      "off": 132,
+      "size": 32,
+      "fill": "ff",
+      "purpose": "One byte per decoration slot, FF = empty",
+      "source": "ctor 8216D7D0",
+      "packet": "1327"
+    },
+    {
+      "id": "style",
+      "off": 2352,
+      "size": 2,
+      "fill": "zero",
+      "purpose": "Room style, 0 to 0x29, read at TMyRoom+2E58",
+      "source": "8236332C",
+      "packet": "1327"
+    },
+    {
+      "id": "mag-flag",
+      "packet": "1327",
+      "off": 2354,
+      "size": 2,
+      "fill": "mag-flag",
+      "purpose": "1 when the mag has a name",
+      "source": "82361CC8"
+    },
+    {
+      "id": "mag-name",
+      "packet": "1327",
+      "off": 2356,
+      "size": 64,
+      "fill": "mag-name",
+      "purpose": "The mag's name, UTF-16",
+      "source": "82361CC8"
+    },
+    {
+      "id": "mag-text",
+      "packet": "130A",
+      "off": 124,
+      "size": 248,
+      "fill": "mag-text",
+      "purpose": "The mag's 0xF8 bytes the game sent in 1319",
+      "source": "82362A68, 823D0D10"
+    },
+    {
+      "id": "storage-size",
+      "packet": "130A",
+      "off": 3138,
+      "size": 2,
+      "fill": "capacity",
+      "purpose": "Storage slots, the game raises anything lower to 300",
+      "source": "82365EC8"
+    },
+    {
+      "id": "storage-count",
+      "packet": "130A",
+      "off": 7796,
+      "size": 4,
+      "fill": "zero",
+      "purpose": "Items in storage: none yet, then 0x68 bytes each from +0x1E78",
+      "source": "82365EC8, 82363B50"
+    }
+  ]
+}

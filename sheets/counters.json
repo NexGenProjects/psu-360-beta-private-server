@@ -1,0 +1,88 @@
+{
+ "sheet": "counters",
+ "about": "Mission counters. One row = one counter the game can open, generated into Counters.Rows. The game walks through a door (sheets/doors.json), sends 0811 with this counter number and gets a place with no map (quest 0x7FFFFFFF); it then asks for the background (1710), the pack of missions (0C05) and which of them can be picked (0C0F). background: 0-3 = the planet art of xf_DC_map_*.nbl (0 Colony), 4-7 = a logo; 255 keeps the game's own choice. city: the database folder the missions come from, sheets/missions.json rows with the same city. name and text are the counter's own title and description; cursor is where the map centres in 1280x720. missions_from: the counter number whose missions (sheets/missions.json counter, in the city's database list) this counter lists, so two counters can offer the same missions and share their drop rates. open: false for a counter whose missions aren't in yet; it opens with an empty list. list: 'missions' (the city's database missions) or 'classes' (sheets/class_picks, the Type Counter). Each missions.json group is one mission name: the game lists the names first and a name's ranks after it is picked (8238E400, with game_patch counter-names-always for a counter holding one mission).",
+ "columns": [
+  "id",
+  "counter",
+  "city",
+  "missions_from",
+  "open",
+  "list",
+  "name",
+  "text",
+  "background",
+  "cursor",
+  "purpose",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "linear-line",
+   "counter": 0,
+   "city": "Clyez City",
+   "missions_from": 0,
+   "open": true,
+   "name": "Clyez City\nLinear Line Platform",
+   "text": "Take the Linear Line\nfrom this platform for\nmissions inside the\nGUARDIANS colony.",
+   "background": 0,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "The Linear Line door on 4F: Unsafe Passage",
+   "source": "creator's Unsafe Passage C video: the Colony art behind the counter; public protocol notes, counter 0",
+   "list": "missions"
+  },
+  {
+   "id": "parum-flyer",
+   "counter": 2,
+   "city": "Parum",
+   "missions_from": 2,
+   "open": true,
+   "name": "Parum\nFlyer Base",
+   "text": "Board a flyer from\nthis base for\nmissions on Parum.",
+   "background": 2,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "The flyer base's counter up the stairs: Parum's own missions (Mad Creatures)",
+   "source": "creator: the counter up the flyer base stairs, its mission Mad Creatures; counter and backdrop 2 = Parum Flyerbase in the original server's counter list (EGS priv/counters/README)",
+   "list": "missions"
+  },
+  {
+   "id": "raffon-field-base",
+   "counter": 30,
+   "city": "Parum",
+   "missions_from": 30,
+   "open": true,
+   "name": "Raffon\nField Base",
+   "text": "Missions from the\nRaffon Field Base.",
+   "background": 2,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "The mission counter at the Field Base's north entrance: Plains Overlord (De Ragan)",
+   "source": "creator 2026-11-08: block 3's end leads to the Raffon Field Base, a small grassy base (not a mission) with an open building in the middle and two entrances, the other one a counter for the De Ragan mission; the creator's map hash list names xf_sn_cx9000_00 'Raffon: Field Base'; EGS priv/counters/README: 30 Raffon Fieldbase (entry 0), 31 (entry 1); background 2 as the Flyer Base, a guess",
+   "list": "missions"
+  },
+  {
+   "id": "type-counter",
+   "counter": 115,
+   "city": "Clyez City",
+   "missions_from": 115,
+   "open": true,
+   "list": "classes",
+   "name": "GUARDIANS\nType Counter",
+   "text": "Choose your type.\nYour starter gear\ncomes with it.",
+   "background": 0,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "A new character's first stop: the door in Your Room leads here; the list is class_picks, not missions",
+   "source": "creator 2026-11-09: pick a class right after creation; counter 115 is GUARDIANS HQ in the reference counter list (ref/egs/priv/counters/README)"
+  }
+ ]
+}

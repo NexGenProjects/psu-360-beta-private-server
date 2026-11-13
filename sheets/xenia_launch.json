@@ -1,0 +1,10 @@
+{
+  "sheet": "xenia_launch",
+  "about": "Command-line settings the launcher passes to xenia_canary_netplay.exe (does not edit the creator's config file). One row = one --flag.",
+  "columns": ["id", "flag", "value", "purpose", "source"],
+  "rows": [
+    {"id": "api", "flag": "api_address", "value": "http://{server}:{api_port}/", "purpose": "Xenia netplay web service = our server", "source": "XLiveAPI::BuildEndpoint"},
+    {"id": "mode", "flag": "network_mode", "value": "2", "purpose": "Xbox Live mode, so the profile counts as signed in to Live", "source": "UserProfile::signin_state"},
+    {"id": "patches", "flag": "apply_patches", "value": "true", "purpose": "Load our game patch", "source": "PatchDB::LoadPatches"}
+  ]
+}

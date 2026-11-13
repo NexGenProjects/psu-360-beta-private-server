@@ -1,0 +1,1112 @@
+{
+ "nodes": [
+  {
+   "id": "start",
+   "kind": "start",
+   "x": 40,
+   "y": 280,
+   "w": 190,
+   "text": "Starting Point: client connects to server instance and character screen",
+   "status": "done"
+  },
+  {
+   "id": "custom",
+   "kind": "step",
+   "x": 280,
+   "y": 180,
+   "w": 170,
+   "text": "Player Customization (if no current character)",
+   "status": "done"
+  },
+  {
+   "id": "gear",
+   "kind": "step",
+   "x": 500,
+   "y": 120,
+   "w": 260,
+   "text": "After character, class is selected and name is created, server provides starting gear for that class and puts stats on character that is needed to wield the starter gear, for example lvl 1 with the normal stats.",
+   "status": "built"
+  },
+  {
+   "id": "profile",
+   "kind": "step",
+   "x": 520,
+   "y": 340,
+   "w": 230,
+   "text": "Player Inventory And Character Along With Level. Will only be loaded to server if specified client id connects to server.",
+   "status": "built"
+  },
+  {
+   "id": "check",
+   "kind": "step",
+   "x": 820,
+   "y": 290,
+   "w": 190,
+   "text": "Inventory Checker To Make Sure things were not obtained illegally",
+   "status": "built"
+  },
+  {
+   "id": "run",
+   "kind": "step",
+   "x": 820,
+   "y": 40,
+   "w": 290,
+   "text": "Implementing the run mechanic into the game. Upon holding the direction for long enough that you wish to run it speeds up your character based on your evasion stat on a very small move speed increase multiplier. No change in animation is done just move speed. Running also works while holding the direction pad as well when your holding sideways.",
+   "status": "todo"
+  },
+  {
+   "id": "roomsdoor",
+   "kind": "step",
+   "x": 840,
+   "y": 450,
+   "w": 130,
+   "text": "Rooms Door",
+   "status": "done"
+  },
+  {
+   "id": "rooms",
+   "kind": "step",
+   "x": 1130,
+   "y": 170,
+   "w": 230,
+   "text": "Rooms (instanced in it's own database and not shared with the other instances and players unless there invited)",
+   "status": "done"
+  },
+  {
+   "id": "mag",
+   "kind": "step",
+   "x": 1440,
+   "y": 60,
+   "w": 110,
+   "text": "Mag",
+   "status": "built"
+  },
+  {
+   "id": "storage",
+   "kind": "step",
+   "x": 1440,
+   "y": 250,
+   "w": 110,
+   "text": "Storage",
+   "status": "built"
+  },
+  {
+   "id": "talks",
+   "kind": "step",
+   "x": 1640,
+   "y": 0,
+   "w": 130,
+   "text": "Talks",
+   "status": "todo"
+  },
+  {
+   "id": "mstorage",
+   "kind": "step",
+   "x": 1640,
+   "y": 60,
+   "w": 130,
+   "text": "Storage",
+   "status": "todo"
+  },
+  {
+   "id": "feed",
+   "kind": "step",
+   "x": 1640,
+   "y": 120,
+   "w": 130,
+   "text": "Feeding The Mag",
+   "status": "todo"
+  },
+  {
+   "id": "synth",
+   "kind": "step",
+   "x": 1640,
+   "y": 180,
+   "w": 130,
+   "text": "Synthesis",
+   "status": "todo"
+  },
+  {
+   "id": "disc",
+   "kind": "step",
+   "x": 1840,
+   "y": 180,
+   "w": 130,
+   "text": "Insert Disc",
+   "status": "todo"
+  },
+  {
+   "id": "money",
+   "kind": "step",
+   "x": 1640,
+   "y": 240,
+   "w": 130,
+   "text": "Holds Money",
+   "status": "todo"
+  },
+  {
+   "id": "colony",
+   "kind": "step",
+   "x": 840,
+   "y": 560,
+   "w": 150,
+   "text": "Guardians Colony",
+   "status": "done"
+  },
+  {
+   "id": "back",
+   "kind": "step",
+   "x": 1100,
+   "y": 470,
+   "w": 210,
+   "text": "Guardians Colony (Clayz) doors to back to get Back To Rooms",
+   "status": "done"
+  },
+  {
+   "id": "floor1",
+   "kind": "step",
+   "x": 1130,
+   "y": 570,
+   "w": 130,
+   "text": "Floor 1",
+   "status": "done"
+  },
+  {
+   "id": "floor2",
+   "kind": "step",
+   "x": 1130,
+   "y": 630,
+   "w": 130,
+   "text": "Floor 2",
+   "status": "done"
+  },
+  {
+   "id": "floor3",
+   "kind": "step",
+   "x": 1130,
+   "y": 690,
+   "w": 130,
+   "text": "Floor 3",
+   "status": "done"
+  },
+  {
+   "id": "floor4",
+   "kind": "step",
+   "x": 1130,
+   "y": 750,
+   "w": 130,
+   "text": "Floor 4",
+   "status": "done"
+  },
+  {
+   "id": "shop",
+   "kind": "step",
+   "x": 1440,
+   "y": 590,
+   "w": 200,
+   "text": "Shop counters (later): edit the items and stats on sale here",
+   "status": "idea"
+  },
+  {
+   "id": "counter",
+   "kind": "step",
+   "x": 1400,
+   "y": 740,
+   "w": 170,
+   "text": "Mission Counter Liner Line",
+   "status": "done"
+  },
+  {
+   "id": "select",
+   "kind": "step",
+   "x": 1640,
+   "y": 750,
+   "w": 130,
+   "text": "Select Mission",
+   "status": "done"
+  },
+  {
+   "id": "other",
+   "kind": "step",
+   "x": 1840,
+   "y": 650,
+   "w": 130,
+   "text": "Other missions",
+   "status": "idea"
+  },
+  {
+   "id": "unsafe",
+   "kind": "step",
+   "x": 1840,
+   "y": 750,
+   "w": 130,
+   "text": "Unsafe Passage",
+   "status": "built"
+  },
+  {
+   "id": "level",
+   "kind": "step",
+   "x": 2050,
+   "y": 690,
+   "w": 160,
+   "text": "Level Select - C, B, A, S, S2",
+   "status": "built"
+  },
+  {
+   "id": "leader",
+   "kind": "step",
+   "x": 2290,
+   "y": 690,
+   "w": 150,
+   "text": "Confirms Party Leader",
+   "status": "built"
+  },
+  {
+   "id": "search",
+   "kind": "step",
+   "x": 2050,
+   "y": 840,
+   "w": 150,
+   "text": "Search For Party",
+   "status": "todo"
+  },
+  {
+   "id": "loadlvl",
+   "kind": "step",
+   "x": 2270,
+   "y": 830,
+   "w": 180,
+   "text": "Loads Level Data From Server In Players Instance",
+   "status": "built"
+  },
+  {
+   "id": "copy",
+   "kind": "step",
+   "x": 2540,
+   "y": 780,
+   "w": 160,
+   "text": "Server Copies Level Data",
+   "status": "built"
+  },
+  {
+   "id": "play",
+   "kind": "step",
+   "x": 2780,
+   "y": 800,
+   "w": 300,
+   "text": "Once data is copied, party leader player loads into level and plays mission first then remainder party players join in. A prompt appears on screen asking the other players of the party wish to be transported to the mission appears if outside of mission counter.",
+   "status": "built"
+  },
+  {
+   "id": "optimize",
+   "kind": "note",
+   "x": 2780,
+   "y": 520,
+   "w": 300,
+   "text": "This includes optimzation as well. : Also during this time all players unload the data from the lobby's such as Guardians colony, rooms, the only thing that should come with them is player inventory and unload all player data from the outside players. This is a slight cleanup for textures and memory to ensure optimization."
+  },
+  {
+   "id": "fight",
+   "kind": "step",
+   "x": 3160,
+   "y": 810,
+   "w": 240,
+   "text": "Players Attack enemy's use the copied loot table and verse the enemys inside the instance, along with box position data and loot",
+   "status": "built"
+  },
+  {
+   "id": "cleanup",
+   "kind": "step",
+   "x": 3480,
+   "y": 810,
+   "w": 270,
+   "text": "Once mission is completed and players leave mission. Instance cleanup occurs. The instance they came from get's cleaned up completely and get's deleted. This saves on resources.",
+   "status": "built"
+  },
+  {
+   "id": "db",
+   "kind": "step",
+   "x": 1130,
+   "y": 960,
+   "w": 240,
+   "text": "Mission Database For Copy And Paste. Players do not see this only server side. Players do not load this.",
+   "status": "built"
+  },
+  {
+   "id": "dbnote",
+   "kind": "note",
+   "x": 760,
+   "y": 930,
+   "w": 310,
+   "text": "Has a copy of all of the loot tables for all missions, monsters for each mission and there spawn instructions, holds reward data after completeing the mission, holds mission specific key mechanics such as the keys, purification of seed and so on. This is not loaded by client but just handled by the server. This is a resource hub for the server to copy when it's needed to make certain instances. Also holds box data and vehicles for missions along with positions for enemys and spawn areas and numbers."
+  },
+  {
+   "id": "copyonce",
+   "kind": "step",
+   "x": 1840,
+   "y": 980,
+   "w": 170,
+   "text": "Copys once instance is created",
+   "status": "built"
+  },
+  {
+   "id": "loot",
+   "kind": "step",
+   "x": 1130,
+   "y": 1230,
+   "w": 160,
+   "text": "Mission Loot Tables",
+   "status": "built"
+  },
+  {
+   "id": "lootup",
+   "kind": "step",
+   "x": 1380,
+   "y": 1230,
+   "w": 140,
+   "text": "Unsafe Passage",
+   "status": "built"
+  },
+  {
+   "id": "enemyloot",
+   "kind": "step",
+   "x": 1640,
+   "y": 1230,
+   "w": 160,
+   "text": "Enemy Loot Tables",
+   "status": "built"
+  },
+  {
+   "id": "boxloot",
+   "kind": "step",
+   "x": 1640,
+   "y": 1640,
+   "w": 160,
+   "text": "Box Loot Tables",
+   "status": "built"
+  },
+  {
+   "id": "rewards",
+   "kind": "step",
+   "x": 1640,
+   "y": 2210,
+   "w": 160,
+   "text": "Mission Rewards",
+   "status": "built"
+  },
+  {
+   "id": "choose",
+   "kind": "note",
+   "x": 1400,
+   "y": 2330,
+   "w": 220,
+   "text": "Choose 3 rewards to distrubute to players from the rank tables. Claude: when the last enemy falls, 3 rows of the rank go straight into each player's bag. The rank comes from the clear time in the table on the right."
+  },
+  {
+   "id": "e0",
+   "kind": "table",
+   "x": 1900,
+   "y": 1110,
+   "w": 470,
+   "text": "Enemy: Common",
+   "sheet": "enemy_drops",
+   "columns": [
+    "enemy",
+    "roll",
+    "item",
+    "name",
+    "percent",
+    "amount"
+   ],
+   "filter": {
+    "tier": "Common"
+   },
+   "defaults": {
+    "roll": 1,
+    "percent": 0,
+    "amount": 1
+   }
+  },
+  {
+   "id": "b0",
+   "kind": "table",
+   "x": 1900,
+   "y": 1520,
+   "w": 470,
+   "text": "Box: Common",
+   "sheet": "box_drops",
+   "columns": [
+    "table",
+    "type",
+    "item",
+    "name",
+    "percent"
+   ],
+   "filter": {
+    "tier": "Common"
+   },
+   "defaults": {
+    "table": 0,
+    "type": 0,
+    "weight": 0,
+    "percent": 0
+   }
+  },
+  {
+   "id": "e1",
+   "kind": "table",
+   "x": 2400,
+   "y": 1110,
+   "w": 470,
+   "text": "Enemy: Rare",
+   "sheet": "enemy_drops",
+   "columns": [
+    "enemy",
+    "roll",
+    "item",
+    "name",
+    "percent",
+    "amount"
+   ],
+   "filter": {
+    "tier": "Rare"
+   },
+   "defaults": {
+    "roll": 1,
+    "percent": 0,
+    "amount": 1
+   }
+  },
+  {
+   "id": "b1",
+   "kind": "table",
+   "x": 2400,
+   "y": 1520,
+   "w": 470,
+   "text": "Box: Rare",
+   "sheet": "box_drops",
+   "columns": [
+    "table",
+    "type",
+    "item",
+    "name",
+    "percent"
+   ],
+   "filter": {
+    "tier": "Rare"
+   },
+   "defaults": {
+    "table": 0,
+    "type": 0,
+    "weight": 0,
+    "percent": 0
+   }
+  },
+  {
+   "id": "e2",
+   "kind": "table",
+   "x": 1900,
+   "y": 1330,
+   "w": 470,
+   "text": "Enemy: Super Rare",
+   "sheet": "enemy_drops",
+   "columns": [
+    "enemy",
+    "roll",
+    "item",
+    "name",
+    "percent",
+    "amount"
+   ],
+   "filter": {
+    "tier": "Super Rare"
+   },
+   "defaults": {
+    "roll": 1,
+    "percent": 0,
+    "amount": 1
+   }
+  },
+  {
+   "id": "b2",
+   "kind": "table",
+   "x": 1900,
+   "y": 1850,
+   "w": 470,
+   "text": "Box: Super Rare",
+   "sheet": "box_drops",
+   "columns": [
+    "table",
+    "type",
+    "item",
+    "name",
+    "percent"
+   ],
+   "filter": {
+    "tier": "Super Rare"
+   },
+   "defaults": {
+    "table": 0,
+    "type": 0,
+    "weight": 0,
+    "percent": 0
+   }
+  },
+  {
+   "id": "e3",
+   "kind": "table",
+   "x": 2400,
+   "y": 1330,
+   "w": 470,
+   "text": "Enemy: .1% Rare",
+   "sheet": "enemy_drops",
+   "columns": [
+    "enemy",
+    "roll",
+    "item",
+    "name",
+    "percent",
+    "amount"
+   ],
+   "filter": {
+    "tier": ".1% Rare"
+   },
+   "defaults": {
+    "roll": 1,
+    "percent": 0,
+    "amount": 1
+   }
+  },
+  {
+   "id": "b3",
+   "kind": "table",
+   "x": 2400,
+   "y": 1850,
+   "w": 470,
+   "text": "Box: .1% Rare",
+   "sheet": "box_drops",
+   "columns": [
+    "table",
+    "type",
+    "item",
+    "name",
+    "percent"
+   ],
+   "filter": {
+    "tier": ".1% Rare"
+   },
+   "defaults": {
+    "table": 0,
+    "type": 0,
+    "weight": 0,
+    "percent": 0
+   }
+  },
+  {
+   "id": "rS",
+   "kind": "table",
+   "x": 1900,
+   "y": 2140,
+   "w": 470,
+   "text": "S Rank rewards",
+   "sheet": "mission_rewards",
+   "columns": [
+    "item",
+    "name"
+   ],
+   "filter": {
+    "mission": "unsafe-passage",
+    "rank": "S"
+   },
+   "defaults": {}
+  },
+  {
+   "id": "rA",
+   "kind": "table",
+   "x": 2400,
+   "y": 2140,
+   "w": 470,
+   "text": "A Rank rewards",
+   "sheet": "mission_rewards",
+   "columns": [
+    "item",
+    "name"
+   ],
+   "filter": {
+    "mission": "unsafe-passage",
+    "rank": "A"
+   },
+   "defaults": {}
+  },
+  {
+   "id": "rB",
+   "kind": "table",
+   "x": 2900,
+   "y": 2140,
+   "w": 470,
+   "text": "B Rank rewards",
+   "sheet": "mission_rewards",
+   "columns": [
+    "item",
+    "name"
+   ],
+   "filter": {
+    "mission": "unsafe-passage",
+    "rank": "B"
+   },
+   "defaults": {}
+  },
+  {
+   "id": "rC",
+   "kind": "table",
+   "x": 1900,
+   "y": 2310,
+   "w": 470,
+   "text": "C Rank rewards",
+   "sheet": "mission_rewards",
+   "columns": [
+    "item",
+    "name"
+   ],
+   "filter": {
+    "mission": "unsafe-passage",
+    "rank": "C"
+   },
+   "defaults": {}
+  },
+  {
+   "id": "rF",
+   "kind": "table",
+   "x": 2400,
+   "y": 2310,
+   "w": 470,
+   "text": "F Rank rewards",
+   "sheet": "mission_rewards",
+   "columns": [
+    "item",
+    "name"
+   ],
+   "filter": {
+    "mission": "unsafe-passage",
+    "rank": "F"
+   },
+   "defaults": {}
+  },
+  {
+   "id": "runnote",
+   "kind": "note",
+   "x": 1130,
+   "y": -90,
+   "w": 270,
+   "text": "Claude: the run speed lives in the game itself, so the server can't change it. It needs a game patch, which I haven't started."
+  },
+  {
+   "id": "lootnote",
+   "kind": "note",
+   "x": 1400,
+   "y": 1330,
+   "w": 210,
+   "text": "Claude: kills and broken boxes now drop these items on the ground for real, and you can pick them up. Each mission uses a copy of these tables taken when it starts, so a change here counts from the next mission."
+  },
+  {
+   "id": "rT",
+   "kind": "table",
+   "x": 2900,
+   "y": 2310,
+   "w": 320,
+   "text": "Rank by clear time (minutes)",
+   "sheet": "rank_times",
+   "columns": [
+    "rank",
+    "minutes"
+   ],
+   "filter": {},
+   "defaults": {
+    "minutes": 0
+   }
+  },
+  {
+   "id": "leftnote",
+   "kind": "note",
+   "x": 1400,
+   "y": 940,
+   "w": 240,
+   "text": "Claude: still to build from this chart: Search For Party and the prompt that brings the rest of the party in, the mag's Talks, Storage, Feeding, Synthesis and Holds Money, and the run mechanic. Mission keys and vehicles come with the missions that need them."
+  },
+  {
+   "id": "enemy-stats",
+   "kind": "table",
+   "x": 2900,
+   "y": 1110,
+   "w": 560,
+   "text": "Enemy HP and stats",
+   "sheet": "enemies",
+   "columns": [
+    "name",
+    "hp",
+    "atp",
+    "dfp",
+    "ata",
+    "evp",
+    "luck",
+    "exp",
+    "atp_low"
+   ],
+   "filter": {},
+   "defaults": {}
+  },
+  {
+   "id": "damage-rules",
+   "kind": "table",
+   "x": 2900,
+   "y": 1520,
+   "w": 560,
+   "text": "Damage rules",
+   "sheet": "damage_rules",
+   "columns": [
+    "id",
+    "value",
+    "meaning"
+   ],
+   "filter": {},
+   "defaults": {}
+  },
+  {
+   "id": "healing-items",
+   "kind": "table",
+   "x": 2900,
+   "y": 1850,
+   "w": 560,
+   "text": "Healing items",
+   "sheet": "consumables",
+   "columns": [
+    "name",
+    "item",
+    "heal",
+    "percent",
+    "revive"
+   ],
+   "filter": {},
+   "defaults": {}
+  },
+  {
+   "id": "run-speed",
+   "kind": "table",
+   "x": 2900,
+   "y": 2180,
+   "w": 560,
+   "text": "Run speed",
+   "sheet": "run_speed",
+   "columns": [
+    "id",
+    "value",
+    "meaning"
+   ],
+   "filter": {},
+   "defaults": {}
+  },
+  {
+   "id": "bullets",
+   "kind": "table",
+   "x": 2900,
+   "y": 2510,
+   "w": 560,
+   "text": "Gun shots",
+   "sheet": "bullets",
+   "columns": [
+    "name",
+    "shape",
+    "attack_percent",
+    "accuracy_percent",
+    "pp_cost",
+    "speed"
+   ],
+   "filter": {},
+   "defaults": {}
+  },
+  {
+   "id": "photon-arts",
+   "kind": "table",
+   "x": 2900,
+   "y": 2840,
+   "w": 560,
+   "text": "Photon arts",
+   "sheet": "photon_arts",
+   "columns": [
+    "name",
+    "family",
+    "kind",
+    "attack_percent",
+    "accuracy_percent",
+    "pp_cost"
+   ],
+   "filter": {},
+   "defaults": {}
+  },
+  {
+   "id": "block-doors",
+   "kind": "table",
+   "x": 2900,
+   "y": 3170,
+   "w": 560,
+   "text": "Block doors",
+   "sheet": "block_doors",
+   "columns": [
+    "id",
+    "place",
+    "to",
+    "entry",
+    "arrive",
+    "purpose"
+   ],
+   "filter": {},
+   "defaults": {}
+  }
+ ],
+ "links": [
+  {
+   "from": "enemyloot",
+   "to": "e0"
+  },
+  {
+   "from": "boxloot",
+   "to": "b0"
+  },
+  {
+   "from": "enemyloot",
+   "to": "e1"
+  },
+  {
+   "from": "boxloot",
+   "to": "b1"
+  },
+  {
+   "from": "enemyloot",
+   "to": "e2"
+  },
+  {
+   "from": "boxloot",
+   "to": "b2"
+  },
+  {
+   "from": "enemyloot",
+   "to": "e3"
+  },
+  {
+   "from": "boxloot",
+   "to": "b3"
+  },
+  {
+   "from": "rewards",
+   "to": "rS"
+  },
+  {
+   "from": "rewards",
+   "to": "rA"
+  },
+  {
+   "from": "rewards",
+   "to": "rB"
+  },
+  {
+   "from": "rewards",
+   "to": "rC"
+  },
+  {
+   "from": "rewards",
+   "to": "rF"
+  },
+  {
+   "from": "start",
+   "to": "custom"
+  },
+  {
+   "from": "custom",
+   "to": "gear"
+  },
+  {
+   "from": "gear",
+   "to": "profile"
+  },
+  {
+   "from": "profile",
+   "to": "check"
+  },
+  {
+   "from": "check",
+   "to": "run"
+  },
+  {
+   "from": "start",
+   "to": "profile"
+  },
+  {
+   "from": "check",
+   "to": "roomsdoor"
+  },
+  {
+   "from": "roomsdoor",
+   "to": "colony"
+  },
+  {
+   "from": "check",
+   "to": "rooms"
+  },
+  {
+   "from": "rooms",
+   "to": "mag"
+  },
+  {
+   "from": "mag",
+   "to": "talks"
+  },
+  {
+   "from": "rooms",
+   "to": "storage"
+  },
+  {
+   "from": "mag",
+   "to": "mstorage"
+  },
+  {
+   "from": "mag",
+   "to": "feed"
+  },
+  {
+   "from": "mag",
+   "to": "synth"
+  },
+  {
+   "from": "synth",
+   "to": "disc"
+  },
+  {
+   "from": "mag",
+   "to": "money"
+  },
+  {
+   "from": "colony",
+   "to": "back"
+  },
+  {
+   "from": "colony",
+   "to": "floor1"
+  },
+  {
+   "from": "colony",
+   "to": "floor2"
+  },
+  {
+   "from": "colony",
+   "to": "floor3"
+  },
+  {
+   "from": "colony",
+   "to": "floor4"
+  },
+  {
+   "from": "floor4",
+   "to": "counter"
+  },
+  {
+   "from": "counter",
+   "to": "select"
+  },
+  {
+   "from": "select",
+   "to": "unsafe"
+  },
+  {
+   "from": "unsafe",
+   "to": "level"
+  },
+  {
+   "from": "level",
+   "to": "leader"
+  },
+  {
+   "from": "leader",
+   "to": "copy"
+  },
+  {
+   "from": "copy",
+   "to": "play"
+  },
+  {
+   "from": "play",
+   "to": "fight"
+  },
+  {
+   "from": "fight",
+   "to": "cleanup"
+  },
+  {
+   "from": "select",
+   "to": "other"
+  },
+  {
+   "from": "unsafe",
+   "to": "search"
+  },
+  {
+   "from": "search",
+   "to": "loadlvl"
+  },
+  {
+   "from": "loadlvl",
+   "to": "leader"
+  },
+  {
+   "from": "play",
+   "to": "optimize"
+  },
+  {
+   "from": "dbnote",
+   "to": "db"
+  },
+  {
+   "from": "db",
+   "to": "copyonce"
+  },
+  {
+   "from": "copyonce",
+   "to": "copy"
+  },
+  {
+   "from": "db",
+   "to": "loot"
+  },
+  {
+   "from": "loot",
+   "to": "lootup"
+  },
+  {
+   "from": "lootup",
+   "to": "enemyloot"
+  },
+  {
+   "from": "lootup",
+   "to": "boxloot"
+  },
+  {
+   "from": "lootup",
+   "to": "rewards"
+  },
+  {
+   "from": "rewards",
+   "to": "choose"
+  },
+  {
+   "from": "run",
+   "to": "runnote"
+  },
+  {
+   "from": "enemyloot",
+   "to": "lootnote"
+  },
+  {
+   "from": "rewards",
+   "to": "rT"
+  }
+ ]
+}

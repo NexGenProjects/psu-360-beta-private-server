@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>Music Inspector</AssemblyName>
+    <RootNamespace>NpcViewer</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>PSU Music Inspector</Product>
+    <Nullable>disable</Nullable>
+    <DebugType>none</DebugType>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- the game archives readers are the NPC Model Viewer ones -->
+    <Compile Include="..\viewer\Archive.cs" Link="Shared\Archive.cs" />
+    <Compile Include="..\viewer\BlowfishTables.cs" Link="Shared\BlowfishTables.cs" />
+    <Compile Include="..\viewer\Model.cs" Link="Shared\Model.cs" />
+    <Compile Include="..\viewer\Render.cs" Link="Shared\Render.cs" />
+    <Reference Include="System.Web.Extensions" />
+  </ItemGroup>
+</Project>

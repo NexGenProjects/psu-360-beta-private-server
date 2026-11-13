@@ -1,0 +1,51 @@
+{
+  "sheet": "starter_gear",
+  "about": "What a character's bag starts with. One row = one item, generated into Zones.Starter and written into 0A0A. The rows are the game's own playerItemPack.ynr (de_ItemPack.nbl) for race 0 sex 0: pack index = race * 2 + sex. id: the item's four bytes. type: its class, the byte that picks the details layout in 0A0A (1 weapon, 2 line, 3 consumable, 17 disc).",
+  "columns": [
+    "id",
+    "item",
+    "name",
+    "type",
+    "count",
+    "atp",
+    "source"
+  ],
+  "rows": [
+    {
+      "id": "saber",
+      "item": "01090000",
+      "name": "Saber",
+      "type": 1,
+      "count": 1,
+      "atp": 25,
+      "source": "playerItemPack.ynr pack 0"
+    },
+    {
+      "id": "handgun",
+      "item": "01140000",
+      "name": "Handgun",
+      "type": 1,
+      "count": 1,
+      "atp": 0,
+      "source": "playerItemPack.ynr pack 0"
+    },
+    {
+      "id": "line-shield",
+      "item": "02010000",
+      "name": "Line Shield",
+      "type": 2,
+      "count": 1,
+      "atp": 0,
+      "source": "playerItemPack.ynr pack 0"
+    },
+    {
+      "id": "monomate",
+      "item": "03010000",
+      "name": "Monomate",
+      "type": 3,
+      "count": 5,
+      "atp": 0,
+      "source": "playerItemPack.ynr pack 0"
+    }
+  ]
+}

@@ -1,0 +1,1354 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using PsuServer.Data;
+using PsuServer.Generated;
+using PsuServer.Net;
+
+namespace PsuServer.Servers
+{
+    /// <summary>One shared instance of a zone: who is in it, and passing what one player does on to the others.</summary>
+    public sealed class Lobby
+    {
+        public const int BlockSize = 0x2CC, ExtraSize = 0x4C;
+        const int SaveEverySeconds = 30, UsePosOff = 0x12;
+        const int StateBytes = 0x4000, StateRow = 0x10;
+        const int FirstEnemyId = 0x400, HitSize = 0x50, HitsAt = 0x38, MaxHits = 78, ResultSize = 0x68;
+        const uint Hurt = 1, Missed = 0x10, Dead = 0x20000, Healed = 0x80000, Critical = 0x400000;
+        const uint ShowDamage = 0x1200, ShowHeal = 0x1400;      // the attack's flags: without these the game draws no number (82334FC0), white for damage, green for healing
+        const int HitFlagsAt = 0x54;
+        const int HitPlaceAt = 0x30, HitWeaponAt = 0x14, ChargeShift = 16;
+        const uint NoWeapon = 0xFFFFFFFF;
+        const double ItemHitSeconds = 3;        // the item's hit came 0.03 s after its use in every 0.6.87 log
+        const double CastHitSeconds = 6;        // a technic's hit on a player counts as the one cast this long before
+        const uint PhotonCharge = 0x0302, GunDrawnBit = 2;
+        const byte ActEquip = 1, ActUnequip = 2, ActDrop = 5, ActDropped = 0x10, ActPick = 6, ActUse = 7, ActUseItem = 8, ActSetTechnic = 3, ActPp = 0xA, PpIsTotal = 8, ActToBag = 0xB, MesetaCategory = BagFile.MesetaCategory;
+        const byte PickOne = 1, PickSome = 2, PickRefused = 3, BagFull = 1;
+        const uint NoId = 0xFFFFFFFF;
+        const float Scatter = 8f;
+        const byte PhaseCleared = 1, HasReward = 1;
+        const int QuestOff = 0x18, ZoneOff = 0x1C, MapOff = 0x20, EntryOff = 0x24, StateOff = 0x28, DirOff = 0x2A, PosOff = 0x2C, CharOff = 0x50, StatsOff = 0x164, StatTableOff = 0x180;
+        readonly List<Session> players = new List<Session>();
+        readonly object gate = new object();
+        readonly Zones.Map map;
+        readonly byte[] questNbl, zoneNbl;
+        readonly byte[] state = new byte[StateBytes];   // the instance's object states as the game sends them: spawns, enemies
+        readonly Storage storage;
+        readonly Dictionary<uint, Fighter> fighters = new Dictionary<uint, Fighter>();  // a mission's HP, by the game's object id
+        readonly Random dice = new Random();
+        readonly Dictionary<uint, Ground> ground = new Dictionary<uint, Ground>();      // what lies on the floor, by the id the game knows it by
+        Loot.Copy loot = Loot.TakeCopy();               // this instance's own loot tables: a mission's come from its rows in the database
+        public Loot.Copy Drops { get { return loot; } set { loot = value; } }
+        readonly Combat.Copy combat = Combat.TakeCopy();    // and its own enemy numbers and damage rules
+        readonly Dictionary<string, List<uint>> spawnGroups = new Dictionary<string, List<uint>>();  // each spawn's enemies
+        readonly List<Fighter> boxFighters = new List<Fighter>();     // the block's boxes, numbered by NumberBoxes
+        uint boxBase;
+        readonly byte[] marks = new byte[ZoneFiles.Marks * 4];         // the object marks (1212): bit 0 of a box's word = broken
+        readonly HashSet<Fighter> marked = new HashSet<Fighter>();
+        readonly Dictionary<Fighter, uint> boxNumbers = new Dictionary<Fighter, uint>();     // each placed box's word in the object marks
+        int spawnCount;
+        bool boxesBySlot;
+        readonly HashSet<string> gone = new HashSet<string>();       // spawns, boxes and keys finished on an earlier visit
+        readonly List<int> flags = new List<int>();                  // flags set in this copy, sent again to whoever comes in
+        readonly HashSet<string> shown = new HashSet<string>();      // keys out in the open
+        readonly HashSet<string> opened = new HashSet<string>();     // keys used on their doors
+        bool visited;
+        const uint FlagOn = 0;                          // 823A5B40: 0 sets the bit, and a plain flag reads true with it set
+        bool cleared;
+        int knockouts;                                  // players who fell in this block, for the result window
+        // A dropped item keeps its id in the bag of whoever picks it up, so it is small too (BagFile.NewId): 0x2000-0x7FFF, from a different
+        // place each run so a bag rarely meets the same one twice (a repeat is renumbered at the next login, BagFile.Check).
+        const int FirstGroundId = 0x2000, GroundIds = 0x6000;
+        static int groundCount = new Random().Next(GroundIds);
+        static uint NextGroundId() { return (uint)(FirstGroundId + (int)((uint)System.Threading.Interlocked.Increment(ref groundCount) % GroundIds)); }
+
+        readonly int music;             // the track this copy plays: a mission's own choice in MongoDB (0 = none), or -1 for the zones sheet's
+
+        public Lobby(Zones.Map map, Storage storage, int music = -1)
+        {
+            this.map = map;
+            this.storage = storage;
+            this.music = music;
+            questNbl = ZoneFiles.QuestNbl(map.Quest);
+            zoneNbl = ZoneFiles.ZoneNbl(map.Quest, map.Zone, music: music);
+            int slot = 0, level = ZoneFiles.EnemyLevelOf(map.Quest);
+            foreach (var spawn in Zones.Spawns.Where(x => x.Place == map.Id))
+            {
+                int n = 0;
+                var ids = new List<uint>();
+                foreach (var wave in spawn.Waves)
+                    foreach (var line in wave.Enemies)
+                    {
+                        var e = Combat.AtLevel(combat.Enemies.First(x => x.Id == line.Enemy), level);
+                        for (int i = 0; i < line.Count; i++)
+                        {
+                            ids.Add((uint)(FirstEnemyId + slot + ++n));
+                            fighters[ids.Last()] = new Fighter { Hp = Combat.EnemyHp(combat, e), MaxHp = Combat.EnemyHp(combat, e), Enemy = e.Id, Row = e };
+                        }
+                    }
+                spawnGroups[spawn.Id] = ids;
+                slot += spawn.Size;
+            }
+            var boxes = ZoneFiles.BoxesAt(map.Id);
+            boxBase = (uint)(FirstEnemyId + slot);
+            spawnCount = Zones.Spawns.Count(x => x.Place == map.Id);
+            boxesBySlot = Zones.Bosses.Any(b => b.Place == map.Id);
+            boxFighters.AddRange(boxes.Select(box => new Fighter { Hp = box.Hits, Box = box }));
+            NumberBoxes();
+            flags.AddRange(Zones.Keys.Where(x => x.Place == map.Id).Select(x => x.IconFlag));
+            var later = new HashSet<int>(Zones.Bosses.Where(b => b.Place == map.Id).Select(b => b.FlagDefeat).Concat(Zones.MapDoors.Where(x => x.Place == map.Id && x.ClearFlag != 0).Select(x => x.ClearFlag)));
+            flags.AddRange(boxes.Where(x => x.ShowFlag != 0xFFFF).Select(x => x.ShowFlag).Distinct().Where(f => !later.Contains(f)));     // boxes appear as the map loads, except those waiting for a boss to fall
+            Log.Info("lobby ready: " + map.Name + " (quest file " + questNbl.Length + " bytes, zone file " + zoneNbl.Length + " bytes)");
+        }
+
+        public int Count { get { lock (gate) return players.Count; } }
+        public Zones.Map Map { get { return map; } }
+        public Func<Session, string, bool> Command;     // a chat line the server acts on instead of passing on
+        public Action Emptied;                          // a mission's last player left: its instance goes
+        public Func<List<Session>> Mission;             // everyone in this mission, whichever block they're in
+        public DateTime Started = DateTime.UtcNow;      // when the mission began, not this block
+        public List<Session> Players { get { lock (gate) return players.ToList(); } }
+        public bool Debug;                              // debug_overlay
+        public Func<List<Lobby>> Blocks;                // this mission's blocks, for the score at the clear
+        public int Defeated { get { lock (gate) return fighters.Values.Distinct().Count(f => f.Enemy.Length > 0 && f.Hp == 0); } }     // a boss answers to several numbers (AddBoss)
+        public int Knockouts { get { lock (gate) return knockouts; } }
+
+        public bool HasPlayerFrom(string ip)
+        {
+            lock (gate) return players.Any(p => p.Conn.Remote.Address.ToString() == ip);
+        }
+
+        /// <summary>Sends everything the game needs to load this zone, in the order the original servers did.</summary>
+        public void Enter(Session s, int entry = -1, bool sameQuest = false)
+        {
+            List<Session> others;
+            s.Entry = entry < 0 ? map.Entry : entry;
+            s.Leaving = sameQuest;
+            lock (gate)
+            {
+                if (map.Kind == ZoneFiles.MissionKind)
+                {
+                    if (visited && players.Count == 0) Reopen();
+                    visited = true;
+                }
+                s.Lid = FreeLid();
+                var c = s.Character;
+                if (c.Map != map.Id)
+                {
+                    Spot spot;
+                    if (map.Kind != ZoneFiles.MissionKind && c.Spots.TryGetValue(map.Id, out spot)) { c.X = spot.X; c.Y = spot.Y; c.Z = spot.Z; c.Dir = spot.Dir; }
+                    else { c.X = 0; c.Z = 0; }
+                    c.Map = map.Id;
+                }
+                s.HasPosition = c.X != 0 || c.Z != 0;
+                if (!s.HasPosition)
+                {
+                    var door = Zones.BlockDoors.FirstOrDefault(d => d.To == map.Id && d.Entry == s.Entry);
+                    s.Character.X = door?.ArriveX ?? map.X;
+                    s.Character.Y = door?.ArriveY ?? map.Y;
+                    s.Character.Z = door?.ArriveZ ?? map.Z;
+                    s.Character.Dir = door?.ArriveDir ?? map.Dir;
+                }
+                others = players.ToList();
+                players.Add(s);
+            }
+            uint gid = s.Gid;
+            ushort lid = s.Lid;
+            if (!sameQuest) s.Conn.Send(QuestFile.Build(lid, gid, (uint)questNbl.Length, questNbl));
+            if (map.Kind == "room") s.Conn.Send(RoomData.Build(lid, gid, gid, RoomFile.Room(s.Character.Name, s.Character.MagName)));
+            lock (gate) fighters.Remove(lid);
+            s.Conn.Send(ZoneInit.Build(lid, gid, lid, (ushort)map.Zone, (ushort)(others.Count + 1), map.Init[0], map.Init[1], map.Init[2], map.Init[3], map.Init[4]));
+            if (map.Kind == ZoneFiles.MissionKind) s.Conn.Send(ZoneLeader.Build(lid, gid, others.Count > 0 ? others[0].Lid : lid));
+            var zone = s.Character.ClassPending && map.Kind == "room" ? ZoneFiles.ZoneNbl(map.Quest, map.Zone, s.HasPosition ? s.Character : null, null, true, music)     // the Type Counter's door, until a class is picked
+                : s.HasPosition ? ZoneFiles.ZoneNbl(map.Quest, map.Zone, s.Character, null, false, music) : gone.Count > 0 ? ZoneFiles.ZoneNbl(map.Quest, map.Zone, null, gone, false, music)
+                : ZoneFiles.HasShops(map.Id) ? ZoneFiles.ZoneNbl(map.Quest, map.Zone, null, null, false, music) : zoneNbl;     // shop clerks MongoDB moved show at the next visit
+            s.Conn.Send(ZoneFile.Build((uint)zone.Length, zone));
+            s.AreaNb++;
+            s.Conn.Send(LoadMap.Build(lid, gid, (uint)map.Zone, (uint)map.MapId, (uint)s.Entry, s.AreaNb, lid));
+            // from the first lobby on: a game with no party turns every invite down (82208D80). Out of a mission the place has no quest:
+            // a member whose place quest is the one the game is in counts as busy (822080B8), and the game answers every invite 'busy' at once
+            SendParty(s, map.Kind == ZoneFiles.MissionKind ? map.Quest : NoQuest, map.Zone, map.MapId, s.Entry, map.Name, NoCounter);
+            s.Conn.Send(PlayerDetails.Build(lid, gid, gid, PlayerBlock(s)));
+            if (others.Count > 0)
+            {
+                var tail = new byte[others.Count * (BlockSize + ExtraSize)];
+                for (int i = 0; i < others.Count; i++) W.Bytes(tail, i * BlockSize, PlayerBlock(others[i]), BlockSize);
+                s.Conn.Send(OthersList.Build(lid, gid, gid, (uint)others.Count, tail));
+            }
+            s.AreaNb++;
+            s.LoadAnswered = false;
+            s.Conn.Send(LoadEnd.Build(lid, gid, s.AreaNb));
+            StartZone(s, lid, gid);
+            s.HasPosition = true;
+            foreach (var o in others)
+            {
+                o.Conn.Send(PlayerDetails.Build(o.Lid, gid, o.Gid, PlayerBlock(s)));
+                o.Conn.Send(PlayerSpawn.Build(o.Lid, o.Gid, gid, lid));
+            }
+            storage.Save(s.Account);
+            SendCards();
+            Log.Info(s.Conn.Name + " entered " + map.Name + (map.Kind == "room" ? " number " + s.Character.RoomId : "") + " as player " + lid + " of " + (others.Count + 1));
+        }
+
+        /// <summary>The loading screen ends at 0236 (82165E50: objects on, the player can move). It goes packets.json hold_ms after the rest of the load, unless the player has gone somewhere else by then.</summary>
+        public static void StartZone(Session s, ushort lid, uint gid)
+        {
+            uint area = s.AreaNb;
+            System.Threading.Tasks.Task.Delay(ZoneStart.HoldMs).ContinueWith(_ => { lock (s) if (s.AreaNb == area) s.Conn.Send(ZoneStart.Build(lid, gid)); });
+        }
+
+        /// <summary>
+        /// Someone walks back into a block left empty. The game builds it from scratch, so it starts from a blank table of states:
+        /// what was finished stays finished, and a fight left half done starts over, as its enemies all come back.
+        /// </summary>
+        void Reopen()
+        {
+            Array.Clear(state, 0, state.Length);
+            foreach (var group in spawnGroups)
+            {
+                if (group.Value.All(id => fighters[id].Hp == 0)) { gone.Add(group.Key); continue; }
+                foreach (uint id in group.Value)
+                {
+                    fighters[id].Hp = fighters[id].MaxHp;
+                    fighters[id].Rolled = false;
+                }
+            }
+            foreach (var box in boxFighters.Where(f => f.Hp == 0)) gone.Add(box.Box.Id);
+            NumberBoxes();
+        }
+
+        /// <summary>
+        /// The numbers a hit names the block's boxes by. The game numbers each box itself as it makes the block, straight after the enemies:
+        /// 0x400 + every spawn's size + the box's place among the boxes the zone file holds (0.6.116 run: block 1's six boxes hit as 414-419, blocks 2
+        /// and 3 from 428), not by its record's slot, so every real hit on a box was 'nothing here' until 0.6.117. Boxes finished on an earlier visit
+        /// aren't in the zone file (gone), so the ones after them move up. A block with a boss keeps the slots: its numbers are the boss's (hit_ids).
+        /// </summary>
+        void NumberBoxes(bool overFallen = false)
+        {
+            foreach (uint id in fighters.Where(kv => kv.Value.Box != null).Select(kv => kv.Key).ToList()) fighters.Remove(id);
+            var placed = boxFighters.Where(f => !gone.Contains(f.Box.Id)).ToList();
+            boxNumbers.Clear();
+            for (int i = 0; i < placed.Count; i++)
+            {
+                uint id = boxesBySlot ? (uint)placed[i].Box.Slot : boxBase + (uint)i;
+                Fighter there;
+                if (overFallen && fighters.TryGetValue(id, out there) && there.Box == null && there.Player == null && there.Hp == 0) fighters.Remove(id);     // a fallen boss answered to these numbers too (AddBoss)
+                if (fighters.ContainsKey(id)) { Log.Warn("boxes: " + placed[i].Box.Id + " would take number " + id.ToString("X") + ", which is taken; it can't be broken here"); continue; }
+                fighters[id] = placed[i];
+                boxNumbers[placed[i]] = (uint)(spawnCount + i);
+            }
+            Array.Clear(marks, 0, marks.Length);        // numbers moved: what was broken before isn't in the zone file any more
+        }
+
+        ushort FreeLid()
+        {
+            for (ushort lid = 0; ; lid++)
+                if (!players.Any(p => p.Lid == lid)) return lid;
+        }
+
+        /// <summary>Takes a player out. Walking on through a mission's door keeps the instance, however empty this block is.</summary>
+        public void Leave(Session s, bool moving = false)
+        {
+            List<Session> others;
+            lock (gate)
+            {
+                if (!players.Remove(s)) return;
+                others = players.ToList();
+            }
+            if (map.Kind != ZoneFiles.MissionKind) s.Character.Spots[map.Id] = new Spot { X = s.Character.X, Y = s.Character.Y, Z = s.Character.Z, Dir = s.Character.Dir };
+            foreach (var o in others) o.Conn.Send(PlayerLeave.Build(o.Lid, s.Gid, o.Gid, s.Gid, s.Lid));
+            SendCards();
+            if (map.Kind == ZoneFiles.MissionKind && others.Count > 0)
+                foreach (var o in others) o.Conn.Send(ZoneLeader.Build(o.Lid, o.Gid, others[0].Lid));
+            if (others.Count == 0 && !moving) Emptied?.Invoke();
+        }
+
+        sealed class Fighter { public int Hp, MaxHp; public string Enemy = ""; public bool Rolled; public Zones.Box Box; public Zones.Enemy Row; public Session Player; }
+        sealed class Ground { public uint Id, Code; public int Count; public string Name; public byte[] Item; public float X, Y, Z; }
+
+        Fighter FighterFor(uint id)
+        {
+            lock (gate)
+            {
+                Fighter f;
+                if (fighters.TryGetValue(id, out f)) return f;
+                var player = players.FirstOrDefault(x => x.Lid == id);
+                if (player == null) return null;
+                int hp = BagFile.NumbersOf(player.Character).Hp;
+                return fighters[id] = new Fighter { Hp = hp, MaxHp = hp, Player = player };
+            }
+        }
+
+        /// <summary>A boss's health: one fighter under every number the game may name it by in a hit (bosses hit_ids), so Attack counts hits on it as on any creature.</summary>
+        public void AddBoss(uint first, uint last, Zones.Enemy row)
+        {
+            lock (gate)
+            {
+                if (fighters.ContainsKey(first)) return;
+                int hp = Combat.EnemyHp(combat, row);
+                var f = new Fighter { Hp = hp, MaxHp = hp, Enemy = row.Id, Row = row };
+                for (uint id = first; id <= last; id++) if (!fighters.ContainsKey(id)) fighters[id] = f;
+            }
+        }
+
+        /// <summary>A boss's health left, or -1 if it has none here.</summary>
+        public int BossHp(uint first) { lock (gate) return fighters.TryGetValue(first, out var f) ? f.Hp : -1; }
+
+        Combat.Stats StatsOf(Fighter f, uint weapon)
+        {
+            return f.Player != null ? BagFile.StatsOf(f.Player.Character, weapon) : Combat.EnemyStats(combat, f.Row, dice);
+        }
+
+        /// <summary>The game reports a hit, whoever made it, and waits to hear the result, worked out as Combat says. Elements and status effects aren't in yet.</summary>
+        public void Attack(Session s, byte[] p)
+        {
+            int count = Math.Min((int)AttackHit.Count(p), MaxHits);
+            if (count <= 0) return;
+            var results = new byte[count * ResultSize];
+            var landed = new List<Action>();        // drops land after everyone has heard the hit
+            for (int i = 0; i < count; i++)
+            {
+                int at = HitsAt + i * HitSize, to = i * ResultSize;
+                uint from = R.U32(p, at + 0xC), target = R.U32(p, at + 0x10);
+                var a = FighterFor(from);
+                var t = FighterFor(target);
+                if (a == null || t == null)
+                {
+                    Log.Info("hit: " + from.ToString("X") + " on " + target.ToString("X") + ", nothing here by that id");
+                    continue;
+                }
+                uint weapon = R.U32(p, at + HitWeaponAt);
+                var used = a.Player?.Used;
+                bool healing = used != null && ((uint)used.Id == weapon      // using an item reports a hit naming it, or (seen 0.6.87) one from the player on a player with no weapon
+                    || weapon == NoWeapon && t.Player != null && (DateTime.UtcNow - a.Player.UsedAt).TotalSeconds < ItemHitSeconds);
+                // creator 2026-11-12: Resta and Giresta hurt the player they landed on. A player's hit on a player (a technic cast on them) never hurts:
+                // a healing technic cast in the last few seconds heals, up to their full HP; anything else does nothing.
+                bool friendly = !healing && a.Player != null && t.Player != null;
+                var cast = friendly && a.Player.Cast != null && (DateTime.UtcNow - a.Player.CastAt).TotalSeconds < CastHitSeconds ? a.Player.Cast : null;
+                var hit = healing ? new Combat.Outcome { Healed = t.Player == null ? 0 : Combat.Healed(combat, (uint)used.Code, t.Hp, t.MaxHp) }
+                    : friendly ? new Combat.Outcome { Healed = Math.Max(0, Math.Min(BagFile.TechnicHeal(a.Player.Character, cast), t.MaxHp - t.Hp)) }
+                    : t.Box != null ? new Combat.Outcome { Damage = 1 } : Combat.Hit(combat, StatsOf(a, weapon), StatsOf(t, 0), dice);
+                bool wasUp = t.Hp > 0;
+                t.Hp = Math.Max(0, t.Hp - hit.Damage) + hit.Healed;
+                if (t.Player != null && wasUp && t.Hp == 0) lock (gate) knockouts++;
+                results[to] = 1;
+                W.U32(results, to + 4, (uint)(hit.Damage + hit.Healed));
+                W.U32(results, to + 0x14, from);
+                W.U32(results, to + 0x18, target);
+                W.U32(results, to + 0x2C, (uint)a.Hp);
+                W.U32(results, to + 0x34, (hit.Damage > 0 ? Hurt : 0) | (hit.Missed ? Missed : 0) | (hit.Critical ? Critical : 0) | (hit.Healed > 0 ? Healed : 0) | (t.Hp == 0 ? Dead : 0));
+                W.U32(results, to + 0x3C, (uint)t.Hp);
+                Buffer.BlockCopy(p, at + 0x2C, results, to + 0x44, 0x10);
+                Buffer.BlockCopy(p, at + 0x3C, results, to + HitFlagsAt, 0x14);
+                if (hit.Healed > 0) W.U32(results, to + HitFlagsAt, ShowHeal);
+                else if (hit.Damage > 0) W.U32(results, to + HitFlagsAt, R.U32(results, to + HitFlagsAt) | ShowDamage);
+                Log.Info("hit: " + from.ToString("X") + " on " + target.ToString("X") + (healing ? " healed " + hit.Healed : friendly ? " (a player on a player" + (cast != null ? ", " + cast.Name : "") + ") healed " + hit.Healed : hit.Missed ? " missed" : " for " + hit.Damage + (hit.Critical ? " critical" : "")) + ", " + t.Hp + " left");
+                if (t.Hp == 0 && !t.Rolled && (t.Enemy.Length > 0 || t.Box != null))
+                {
+                    t.Rolled = true;
+                    float x = t.Box?.X ?? R.F32(p, at + HitPlaceAt), y = t.Box?.Y ?? R.F32(p, at + HitPlaceAt + 4), z = t.Box?.Z ?? R.F32(p, at + HitPlaceAt + 8);
+                    var drops = t.Box != null ? Loot.RollBox(loot.Box, t.Box.Table, t.Box.Type, dice) : Loot.Roll(loot.Enemy, t.Enemy, dice);
+                    foreach (var drop in drops)
+                    {
+                        Log.Info("loot: " + (t.Box?.Id ?? t.Enemy) + " dropped " + drop.Name + " x" + drop.Amount);
+                        if (Debug) Say(s, "[debug] " + (t.Box?.Id ?? t.Enemy) + " dropped " + drop.Name);
+                        landed.Add(() => DropItem(drop.Code, drop.Name, drop.Amount, x, y, z));
+                    }
+                    if (t.Row != null) landed.Add(() => GiveExp(target, t.Row.Exp));
+                }
+                var hitter = a.Player;
+                if (hitter != null && t.Enemy.Length > 0 && hit.Damage > 0) landed.Add(() => ArtExp(hitter, weapon));
+
+            }
+            List<Session> all;
+            lock (gate) all = players.ToList();
+            foreach (var o in all)
+            {
+                var c = W.New(0x30 + results.Length, AttackResult.Category, AttackResult.Sub, AttackResult.Channel);
+                W.U16(c, 8, o.Lid);
+                W.U32Be(c, 0x1C, 0x00011300);
+                W.U32(c, 0x20, o.Gid);
+                W.U32(c, 0x2C, (uint)count);
+                Buffer.BlockCopy(results, 0, c, 0x30, results.Length);
+                o.Conn.Send(c);
+            }
+            foreach (var land in landed) land();
+            ShowKeys();
+            if (map.Kind == ZoneFiles.MissionKind && !cleared && LastBlock && AllEnemiesDown()) ClearMission();
+        }
+
+        /// <summary>An art that damages an enemy gains experience (damage_rules art_exp_per_hit) for the art set on that weapon. The game hears every art again (0A0B); on a level up the whole bag goes again, as the weapon carries the art's level.</summary>
+        void ArtExp(Session s, uint weapon)
+        {
+            bool canLevel = !s.BagHeld || s.Lobby != null && s.Lobby.Map.Kind != ZoneFiles.MissionKind && Reload != null;     // a new bag can go now (SendBag)
+            var cast = s.Cast != null && (DateTime.UtcNow - s.CastAt).TotalSeconds < CastHitSeconds ? s.Cast : null;
+            var known = BagFile.GainArtExp(s.Character, weapon, (int)combat.Rule("art_exp_per_hit"), canLevel, cast, out bool leveled, out bool ready);
+            if (known == null) return;
+            SendArts(s);
+            if (leveled)
+            {
+                Say(s, known.Name + " reached level " + known.Level + "!");
+                Log.Info(s.Character.Name + "'s " + known.Name + " reached level " + known.Level);
+                Melty.Pass("art-leveled");
+                SendBag(s);
+            }
+            else if (ready)
+            {
+                Say(s, known.Name + " is ready for level " + (known.Level + 1) + ". It goes up when you are back in the city.");
+                Log.Info(s.Character.Name + "'s " + known.Name + " is ready for level " + (known.Level + 1) + ", after the mission");
+            }
+            storage.Save(s.Account);
+        }
+
+
+        /// <summary>The art levels the bag just sent took (BagFile.CatchUpLevels), in the chat.</summary>
+        public static void TellLevels(Session s)
+        {
+            var news = s.Character?.LevelNews;
+            if (news == null || news.Count == 0) return;
+            foreach (var n in news)
+            {
+                Say(s, n + "!");
+                Log.Info(s.Character.Name + "'s " + n);
+                Melty.Pass("art-leveled");
+            }
+            news.Clear();
+        }
+
+        /// <summary>0A0B: every art the player knows, with its experience and level, over the bag's list.</summary>
+        public static void SendArts(Session s)
+        {
+            var arts = BagFile.Known(s.Character);
+            var tail = new byte[arts.Count * BagFile.ArtEntryBytes];
+            for (int i = 0; i < arts.Count; i++) W.Bytes(tail, i * BagFile.ArtEntryBytes, BagFile.ArtEntry(s.Character, arts[i]), BagFile.ArtEntryBytes);
+            s.Conn.Send(ArtsUpdate.Build(s.Lid, s.Gid, s.Gid, (uint)arts.Count, tail));
+        }
+
+        /// <summary>A key comes out when the last enemy of its fight falls.</summary>
+        void ShowKeys()
+        {
+            foreach (var k in Zones.Keys.Where(x => x.Place == map.Id))
+            {
+                lock (gate)
+                {
+                    if (shown.Contains(k.Id) || spawnGroups[k.After].Any(id => fighters[id].Hp > 0)) continue;
+                    shown.Add(k.Id);
+                }
+                Log.Info(k.Id + " comes out");
+                SetFlag(k.ShowFlag);
+            }
+        }
+
+        /// <summary>A player has the key: the icon by the minimap goes green. The door stays shut until they come to it.</summary>
+        public void TakeKey(Session s, Zones.Key k)
+        {
+            lock (gate)
+            {
+                if (!shown.Contains(k.Id) || gone.Contains(k.Id)) return;
+                gone.Add(k.Id);
+            }
+            Log.Info(s.Character.Name + " took " + k.Id);
+            SetFlag(k.PieceFlag);
+        }
+
+        /// <summary>
+        /// Party event 10 at the last door: 'Mission "%s" end', as the creator's video shows on arriving (8220A548: manager vtable 8202F17C +0x40 = 82307910, flag 0x20).
+        /// 11 is 'The party leader has cancelled the mission' (+0x44, flag 0x10), which 0.6.27 and 0.6.28 sent by mistake; EGS's notes give the same two.
+        /// </summary>
+        public const byte MissionEnd = 10;
+
+        /// <summary>Called as a player moves: the game's own report of a key isn't relied on, being beside one out in the open is enough.</summary>
+        public void NearKeys(Session s)
+        {
+            var c = s.Character;
+            foreach (var k in Zones.Keys.Where(x => x.Place == map.Id))
+            {
+                if ((c.X - k.X) * (c.X - k.X) + (c.Z - k.Z) * (c.Z - k.Z) < k.Reach * k.Reach) TakeKey(s, k);
+                var d = Zones.MapDoors.First(x => x.Place == map.Id && x.Key == k.Kind);
+                if ((c.X - d.X) * (c.X - d.X) + (c.Z - d.Z) * (c.Z - d.Z) >= k.OpenReach * k.OpenReach) continue;
+                lock (gate)
+                {
+                    if (!gone.Contains(k.Id) || !opened.Add(k.Id)) continue;
+                }
+                Log.Info(s.Character.Name + " opened the door of " + k.Id);
+                SetFlag(k.DoorFlag);
+            }
+        }
+
+        void SetFlag(int flag)
+        {
+            List<Session> all;
+            lock (gate)
+            {
+                if (!flags.Contains(flag)) flags.Add(flag);
+                all = players.ToList();
+            }
+            foreach (var o in all) o.Conn.Send(ObjectStateBReply.Build(o.Lid, o.Gid, (uint)flag, FlagOn));
+        }
+
+        /// <summary>The block whose last creature clears the mission; none in a mission with a boss, which clears when the boss falls (BossDefeated).</summary>
+        bool LastBlock { get { var maps = ZoneFiles.MapsOf(map.Quest); return !maps.Any(m => Zones.Bosses.Any(b => b.Place == m.Id)) && maps.Last(m => Zones.Spawns.Any(x => x.Place == m.Id)).Id == map.Id; } }
+
+        /// <summary>A mission's boss has fallen: the mission is cleared, its results shown to everyone in it (creator 2026-11-08: De Ragan's kill is the mission complete).</summary>
+        /// <summary>
+        /// The boss fell: the mission is cleared, and the block's boxes, which appear only now, take the numbers the game gave them (0x400 + spawn
+        /// sizes + their place, made before the boss) in place of the fallen boss's, so hits on them count and the broken ones go (2026-11-12).
+        /// </summary>
+        public void BossDefeated()
+        {
+            lock (gate) if (boxesBySlot) { boxesBySlot = false; NumberBoxes(true); }
+            if (map.Kind == ZoneFiles.MissionKind && !cleared) ClearMission();
+        }
+
+        bool AllEnemiesDown()
+        {
+            lock (gate)
+            {
+                var enemies = fighters.Values.Where(f => f.Enemy.Length > 0).ToList();
+                return enemies.Count > 0 && enemies.All(f => f.Hp == 0);
+            }
+        }
+
+        /// <summary>The last enemy fell: the score (creatures defeated, knockouts, trial time) gives the rank, and each player gets three rewards of that rank from this instance's copy of the table.</summary>
+        void ClearMission()
+        {
+            cleared = true;
+            var all = Mission?.Invoke() ?? Players;
+            double minutes = (DateTime.UtcNow - Started).TotalMinutes;
+            var blocks = Blocks?.Invoke() ?? new List<Lobby> { this };
+            var counts = new Dictionary<string, int> { { "defeated", blocks.Sum(b => b.Defeated) }, { "incapacitations", blocks.Sum(b => b.Knockouts) } };
+            var totals = new Dictionary<string, int> { { "defeated", CreaturesIn(map.Quest) } };
+            var score = Loot.ScoreFor(counts, totals, minutes);
+            string rank = score.Rank.Rank;
+            int points = score.Rank.MissionPoints;
+            foreach (var o in all)
+            {
+                var before = BagFile.ProgressOf(o.Character);
+                bool classUp = BagFile.GiveClassPoints(o.Character, points);
+                var after = BagFile.ProgressOf(o.Character);
+                o.Conn.Send(MissionResult.Build(o.Lid, o.Gid, PhaseCleared, HasReward, (uint)(minutes * 60), RewardBlock(score, points, before, after)));
+                var rewards = Loot.ChooseRewards(loot.Rewards, o.Mission?.Group ?? "", rank, dice);
+                foreach (var reward in rewards) GiveItem(o, reward.Code, reward.Name, 1);
+                if (classUp) ClassLevelUp(o, all);
+                storage.Save(o.Account);
+                Say(o, "Mission clear! Rank " + rank + ": " + (rewards.Count > 0 ? string.Join(", ", rewards.Select(r => r.Name)) : "no rewards"));
+                Say(o, points + " mission points: class level " + after.Level + (after.Next > 0 ? ", " + after.Points + "/" + after.Next : ", the top") + (classUp ? ". Class level up!" : ""));
+                Log.Info(o.Character.Name + " got " + points + " mission points, class " + after.Job + " level " + before.Level + " -> " + after.Level + " (" + after.Points + " points)");
+                Melty.Pass("mission-cleared");
+            }
+            Log.Info(map.Name + " cleared in " + minutes.ToString("0.0") + " minutes: " + string.Join(", ", score.Lines.Select(l => l.Row.Id + " " + l.Count + "/" + l.Total + " " + l.Points + "pt"))
+                + ", party " + score.Party + ", time " + score.TimePercent + "%, individual " + score.Individual + ", rank " + rank);
+            foreach (var d in Zones.MapDoors.Where(x => x.Place == map.Id && x.ClearFlag != 0))
+            {
+                Log.Info(d.Id + " opens with the clear");
+                SetFlag(d.ClearFlag);
+            }
+        }
+
+        /// <summary>
+        /// The reward block of 0C09 (82305608, swapped by 8221A1C8): bit 0 lets the game read it at all, bit 4 is the class part,
+        /// which shows "N mission points received" and the class level with its stats before and after.
+        /// </summary>
+        static readonly string[] GameRanks = { "C", "B", "A", "S" };     // the result window's letters, WindowText sub 3 from 0x2D: rank byte 2 showed A
+
+        /// <summary>Every creature a mission's blocks hold, from the spawns sheet.</summary>
+        static int CreaturesIn(int quest)
+        {
+            var blocks = new HashSet<string>(ZoneFiles.MapsOf(quest).Where(m => m.Kind == ZoneFiles.MissionKind).Select(m => m.Id));
+            return Zones.Spawns.Where(x => blocks.Contains(x.Place)).Sum(x => x.Waves.Sum(w => w.Enemies.Sum(e => e.Count)));
+        }
+
+        /// <summary>
+        /// The score part (82305608; the window counts each up in turn, 822D2D78): +0 rank, +1 trial time percent, +2 lines, +4 party score, +8 individual score,
+        /// then up to 6 lines from +0xC of 16 bytes {u8 mode, u8 kind, 2 pad, u32 total, u32 count, u32 points}; mode 0 shows the count, labelled by text_result.bin.
+        /// </summary>
+        static byte[] RewardBlock(Loot.Score score, int points, BagFile.ClassProgress before, BagFile.ClassProgress after)
+        {
+            const int RankAt = 0, TimeAt = 1, LinesAt = 2, PartyAt = 4, IndividualAt = 8, FirstLine = 0xC, LineSize = 0x10, MaxLines = 6;
+            const int ClassAt = 0x5F4, PointsAt = 0x5F6, BeforeAt = 0x5F8, AfterAt = 0x60E, FlagsAt = 0x624;
+            const uint ReadIt = 1, ClassPart = 0x10;
+            var b = new byte[MissionResult.RewardSize];
+            b[RankAt] = (byte)Math.Max(0, Array.IndexOf(GameRanks, score.Rank.Rank));     // anything lower than C shows as C
+            b[TimeAt] = (byte)score.TimePercent;
+            var lines = score.Lines.Take(MaxLines).ToList();
+            b[LinesAt] = (byte)lines.Count;
+            W.U32(b, PartyAt, (uint)score.Party);
+            W.U32(b, IndividualAt, (uint)score.Individual);
+            for (int i = 0; i < lines.Count; i++)
+            {
+                int at = FirstLine + i * LineSize;
+                W.U32(b, at + 4, (uint)lines[i].Total);
+                W.U32(b, at + 8, (uint)lines[i].Count);
+                W.U32(b, at + 0xC, (uint)lines[i].Points);
+            }
+            b[ClassAt] = (byte)after.Job;
+            W.U16(b, PointsAt, (ushort)points);
+            ClassRow(b, BeforeAt, before);
+            ClassRow(b, AfterAt, after);
+            W.U32(b, FlagsAt, ReadIt | ClassPart);
+            return b;
+        }
+
+        /// <summary>One side of the class part: {u8 class level, u16 points, u16 next, then HP, ATP, ATA, TP, DFP, EVP, MST, STA} (8221A028; the window reads them in that order, 82305608).</summary>
+        static void ClassRow(byte[] b, int at, BagFile.ClassProgress p)
+        {
+            const int Atp = 0, Dfp = 1, Ata = 2, Evp = 3, Sta = 4, Tp = 6, Mst = 7;
+            b[at] = (byte)p.Level;
+            W.U16(b, at + 2, (ushort)p.Points);
+            W.U16(b, at + 4, (ushort)p.Next);
+            var s = p.Numbers.Stats;
+            int[] shown = { p.Numbers.Hp, s[Atp], s[Ata], s[Tp], s[Dfp], s[Evp], s[Mst], s[Sta] };
+            for (int i = 0; i < shown.Length; i++) W.U16(b, at + 6 + i * 2, (ushort)shown[i]);
+        }
+
+        /// <summary>A class level up: the player's new sheet goes to everyone here, and their HP fills, as a level up does.</summary>
+        void ClassLevelUp(Session o, List<Session> all)
+        {
+            int hp = BagFile.NumbersOf(o.Character).Hp;
+            Fighter f;
+            lock (gate) if (fighters.TryGetValue(o.Lid, out f)) f.Hp = f.MaxHp = hp;
+            foreach (var to in all)
+                to.Conn.Send(PlayerUpdate.Build(to.Lid, to.Gid, o.Gid, o.Lid, o.Lid, R.Bytes(PlayerBlock(o), CharOff, PlayerUpdate.BlockSize)));
+            Log.Info(o.Character.Name + " reached class level " + BagFile.ProgressOf(o.Character).Level);
+        }
+
+        /// <summary>An item lands on the floor and everyone here sees it. A little scatter keeps several apart.
+        /// A player's own drop lands where they put it, and isn't sent to them: their game puts it down itself on the drop's answer.</summary>
+        Ground DropItem(uint code, string name, int count, float x, float y, float z, Session dropper = null)
+        {
+            var g = new Ground { Id = NextGroundId(), Code = code, Count = count, Name = name };
+            g.Item = BagFile.ItemBlock(g.Id, code, count);
+            if (dropper == null)
+            {
+                x += (float)(dice.NextDouble() - 0.5) * Scatter;
+                z += (float)(dice.NextDouble() - 0.5) * Scatter;
+            }
+            g.X = x; g.Y = y; g.Z = z;
+            List<Session> all;
+            lock (gate)
+            {
+                ground[g.Id] = g;
+                all = players.ToList();
+            }
+            foreach (var o in all) if (o != dropper) SendGround(o, g);
+            return g;
+        }
+
+        void SendGround(Session o, Ground g)
+        {
+            o.Conn.Send(GroundItem.Build(o.Lid, o.Gid, (ushort)Map.MapId, g.Name, BagFile.DetailData(g.Code), g.Item, g.X, g.Y, g.Z));
+        }
+
+        /// <summary>A player pressed A on an item: the first to ask gets it, and it goes from everyone's floor.</summary>
+        public void PickUp(Session s, byte[] p)
+        {
+            if (ItemPick.Action(p) != ActPick) return;
+            var block = ItemPick.Item(p);
+            uint id = R.U32(block, 0);
+            Ground g;
+            List<Session> all;
+            lock (gate)
+            {
+                if (!ground.TryGetValue(id, out g)) return;
+                all = players.ToList();
+            }
+            bool money = g.Code >> 24 == MesetaCategory;
+            BagItem into = null;
+            if (!money && !BagFile.Add(s.Character, g.Id, g.Code, g.Name, g.Count, out into))
+            {
+                s.Conn.Send(ItemPickReply.Build(s.Lid, s.Gid, s.Gid, s.Lid, 0, ActPick, PickRefused, BagFull, g.Item, BagFile.FullDetail(g.Code, g.Name)));
+                return;
+            }
+            lock (gate) ground.Remove(id);
+            if (money) s.Character.Meseta = Math.Min(s.Character.Meseta + g.Count, BagFile.MaxMeseta);
+            foreach (var o in all)
+                o.Conn.Send(ItemPickReply.Build(o.Lid, o.Gid, s.Gid, s.Lid, 0, ActPick, g.Count > 1 ? PickSome : PickOne, 0, g.Item, BagFile.FullDetail(g.Code, g.Name)));
+            if (money) SendMoney(s);
+            storage.Save(s.Account);
+            Log.Info(s.Character.Name + " picked up " + g.Name + " x" + g.Count);
+            Melty.Pass("item-picked-up");
+        }
+
+        const byte ShopOpen = 1, ShopBuy = 2, ShopSellSome = 3, ShopSell = 4, ShopLeave = 5, ShopRefused = 1;      // the game sells with 3 (821D1518 -> state 4, answered by 8223A158) or 4 (821D15B8 -> state 5, answered by 8223A3F8)
+        const int ShopRowSize = 0x4C, ShopRowCodeAt = 0x30, ShopRowDetailAt = 0x34;
+
+        /// <summary>A player pressed a shop counter (1A01): its menu opens once it hears back (1A02).</summary>
+        public void ShopTalk(Session s, byte[] p)
+        {
+            uint shop = Generated.ShopTalk.Shop(p);
+            s.Shop = Shops.Rows.FirstOrDefault(r => r.Place == map.Id && r.Shop == shop);
+            s.Conn.Send(ShopTalkReply.Build(s.Lid, s.Gid, shop));
+            Log.Info(s.Character.Name + " talks to " + (s.Shop?.Name ?? "shop " + shop));
+        }
+
+        /// <summary>The shop menu (010A): the list, buying, selling and leaving. Money goes out in 0115 after each sale.</summary>
+        public void Shop(Session s, byte[] p)
+        {
+            byte kind = Generated.Shop.Kind(p);
+            uint param = Generated.Shop.Param(p);
+            int count = Math.Max(1, (int)Generated.Shop.Count(p));
+            if (kind == ShopOpen) ShopList(s, param);
+            else if (kind == ShopBuy) ShopBuyOne(s, (int)param, count);
+            else if (kind == ShopSell) ShopSellOne(s, param, count);
+            else if (kind == ShopSellSome) ShopSellSomeOf(s, param, count);
+            else if (kind == ShopLeave) { s.Shop = null; s.ShopList = null; }
+        }
+
+        void ShopRefuse(Session s, byte kind, uint param)
+        {
+            s.Conn.Send(ShopReply.Build(s.Lid, s.Gid, s.Gid, s.Lid, kind, ShopRefused, 0, 0, param, new byte[0]));
+        }
+
+        void ShopList(Session s, uint shop)
+        {
+            var row = s.Shop ?? Shops.Rows.FirstOrDefault(r => r.Place == map.Id && r.Shop == shop);
+            if (row == null) { ShopRefuse(s, ShopOpen, shop); return; }
+            var items = storage.ShopItems(row).Take(byte.MaxValue).ToList();
+            var tail = new byte[items.Count * ShopRowSize];
+            for (int i = 0; i < items.Count; i++)
+            {
+                int at = i * ShopRowSize;
+                var full = BagFile.FullDetail(items[i].Code, items[i].Name);       // name, rarity, type, detail: the same 0x30 bytes up to the code
+                W.Bytes(tail, at, full, ShopRowCodeAt);
+                W.U32Be(tail, at + ShopRowCodeAt, items[i].Code);
+                W.Bytes(tail, at + ShopRowDetailAt, BagFile.DetailData(items[i].Code), BagFile.DetailBytes);
+                W.U32(tail, at + ShopRowDetailAt, (uint)items[i].Price);          // a detail's first word is the price in a shop
+            }
+            s.Shop = row;
+            s.ShopList = items;
+            s.Conn.Send(ShopReply.Build(s.Lid, s.Gid, s.Gid, s.Lid, ShopOpen, 0, (byte)items.Count, (byte)row.Category, shop, tail));
+            Log.Info(s.Character.Name + " opens " + row.Name + " (" + items.Count + " items)");
+            Melty.Pass("shop-opened");
+        }
+
+        void ShopBuyOne(Session s, int index, int count)
+        {
+            var list = s.ShopList;
+            if (list == null || index < 0 || index >= list.Count) { ShopRefuse(s, ShopBuy, (uint)index); return; }
+            var item = list[index];
+            uint type = item.Code >> 24;
+            if (type == BagFile.WeaponType || type == BagFile.LineType || type == BagFile.UnitType) count = 1;
+            long cost = (long)item.Price * count;
+            uint id = (uint)BagFile.NewId(s.Character);
+            if (s.Character.Meseta < cost || !BagFile.Add(s.Character, id, item.Code, item.Name, count, out var into))
+            {
+                ShopRefuse(s, ShopBuy, (uint)index);
+                Log.Info(s.Character.Name + " can't buy " + item.Name + (s.Character.Meseta < cost ? ": not enough Meseta" : ": bag full"));
+                return;
+            }
+            s.Character.Meseta -= cost;
+            var tail = new byte[BagFile.ItemBytes + BagFile.FullDetailBytes];
+            W.Bytes(tail, 0, BagFile.ItemBlock((uint)into.Id, item.Code, count), BagFile.ItemBytes);
+            W.Bytes(tail, BagFile.ItemBytes, BagFile.FullDetail(item.Code, item.Name), BagFile.FullDetailBytes);
+            s.Conn.Send(ShopReply.Build(s.Lid, s.Gid, s.Gid, s.Lid, ShopBuy, 0, (byte)count, 0, (uint)index, tail));
+            SendMoney(s);
+            storage.Save(s.Account);
+            Log.Info(s.Character.Name + " bought " + item.Name + " x" + count + " for " + cost + " Meseta");
+            Melty.Pass("shop-bought");
+        }
+
+        void ShopSellOne(Session s, uint id, int count)
+        {
+            var item = s.Character.Items.FirstOrDefault(i => (uint)i.Id == id);
+            int sell = item == null ? 0 : BagFile.SellPrice((uint)item.Code);
+            if (item == null || item.Equipped != 0 || sell <= 0) { ShopRefuse(s, ShopSell, id); return; }
+            count = Math.Min(count, item.Count);
+            int left = item.Count - count;
+            s.Character.Items.Remove(item);
+            s.Character.Meseta = Math.Min(s.Character.Meseta + (long)sell * count, BagFile.MaxMeseta);
+            // the answer without bit 1 takes the whole stack off the game's bag; what's left of a stack comes back as a new one
+            s.Conn.Send(ShopReply.Build(s.Lid, s.Gid, s.Gid, s.Lid, ShopSell, 0, (byte)count, 0, id, new byte[0]));
+            if (left > 0) GiveItem(s, (uint)item.Code, item.Name, left);
+            SendMoney(s);
+            storage.Save(s.Account);
+            Log.Info(s.Character.Name + " sold " + item.Name + " x" + count + " for " + sell * count + " Meseta");
+        }
+
+        /// <summary>Selling some of a stack (kind 3): the answer names the bag id and how many, and the game takes that many off the stack, or the whole item when none are left (8223A158).</summary>
+        void ShopSellSomeOf(Session s, uint id, int count)
+        {
+            var item = s.Character.Items.FirstOrDefault(i => (uint)i.Id == id);
+            int sell = item == null ? 0 : BagFile.SellPrice((uint)item.Code);
+            if (item == null || item.Equipped != 0 || sell <= 0 || count > item.Count)
+            {
+                ShopRefuse(s, ShopSellSome, id);
+                Log.Info(s.Character.Name + " can't sell " + (item?.Name ?? "item " + id.ToString("X8")) + " x" + count);
+                return;
+            }
+            item.Count -= count;
+            if (item.Count == 0) s.Character.Items.Remove(item);
+            s.Character.Meseta = Math.Min(s.Character.Meseta + (long)sell * count, BagFile.MaxMeseta);
+            s.Conn.Send(ShopReply.Build(s.Lid, s.Gid, s.Gid, s.Lid, ShopSellSome, 0, (byte)count, 0, id, new byte[0]));
+            SendMoney(s);
+            storage.Save(s.Account);
+            Log.Info(s.Character.Name + " sold " + item.Name + " x" + count + " for " + sell * count + " Meseta");
+        }
+
+        /// <summary>A kill gives its XP to everyone here, drawn over the enemy. A new level sends the player's whole sheet, which plays the game's level up, and fills their HP.</summary>
+        void GiveExp(uint enemy, int exp)
+        {
+            List<Session> all;
+            lock (gate) all = players.ToList();
+            foreach (var o in all)
+            {
+                if (!BagFile.GiveExp(o.Character, exp)) { SendMoney(o, enemy); continue; }
+                int hp = BagFile.NumbersOf(o.Character).Hp;
+                Fighter f;
+                lock (gate) if (fighters.TryGetValue(o.Lid, out f)) f.Hp = f.MaxHp = hp;
+                foreach (var to in all)
+                    to.Conn.Send(PlayerUpdate.Build(to.Lid, to.Gid, o.Gid, o.Lid, enemy, R.Bytes(PlayerBlock(o), CharOff, PlayerUpdate.BlockSize)));
+                Log.Info(o.Character.Name + " reached level " + o.Character.Level);
+            }
+            foreach (var o in all) storage.Save(o.Account);
+        }
+
+        /// <summary>Puts an item straight in a player's bag, as a reward.</summary>
+        void GiveItem(Session s, uint code, string name, int count)
+        {
+            uint id = (uint)BagFile.NewId(s.Character);
+            if (!BagFile.Add(s.Character, id, code, name, count, out var into))
+            {
+                Log.Info(s.Character.Name + "'s bag is full, no " + name);
+                return;
+            }
+            s.Conn.Send(ItemPickReply.Build(s.Lid, s.Gid, s.Gid, s.Lid, 0, ActToBag, PickOne, 0, BagFile.ItemBlock((uint)into.Id, code, count), BagFile.FullDetail(code, name)));
+        }
+
+        /// <summary>The game's money and experience numbers, sent again after they change.</summary>
+        void SendMoney(Session s, uint reason = NoId)
+        {
+            s.Conn.Send(PlayerMoney.Build(s.Lid, s.Gid, s.Gid, s.Lid, reason, R.Bytes(BagFile.CharBlock(s.Character), BagFile.ProgressAt, PlayerMoney.StatsSize)));
+        }
+
+        /// <summary>
+        /// The game asks before it does anything with an item, and acts when it hears the same thing back (offline 823DAFD0).
+        /// Equipping tells everyone here, so they see the weapon change too.
+        /// </summary>
+        public void ItemUse(Session s, byte[] p)
+        {
+            byte slot = ItemAction.Slot(p), action = ItemAction.Action(p), arg = ItemAction.Arg(p);
+            uint id = ItemAction.ItemId(p);
+            var items = s.Character.Items;
+            var item = Held(s, p);
+            KnownArt learned = null;
+            bool keptDisk = false;
+            switch (action)
+            {
+                case ActEquip:
+                    if (item == null) return;
+                    WarnIfCopies(s, slot);
+                    Wear(s.Character, item);
+                    arg = (byte)(item.Code >> 24);
+                    id = (uint)item.Id;
+                    break;
+                case ActUnequip:
+                    if (item == null) return;
+                    item.Equipped = 0;
+                    id = (uint)item.Id;
+                    // In a room or lobby this follows a palette change (the weapon left the palette) and the game puts nothing on in its place.
+                    if (item.Type == BagFile.WeaponType && map.Kind != ZoneFiles.MissionKind && !items.Any(i => i.Equipped != 0 && i.Type == BagFile.WeaponType))
+                        BagFile.HoldPaletteRow(s.Character);
+                    break;
+                case ActDrop:
+                    DropFromBag(s, p, item);
+                    return;
+                case ActSetTechnic:
+                    {
+                        var art = BagFile.SetTechnic(s.Character, item, ItemAction.Arg2(p), arg);
+                        if (art != null && art.Technic) Log.Info(s.Character.Name + " set " + art.Name + " on " + item.Name + ", button " + (ItemAction.Arg2(p) + 1));
+                        else if (art != null) Log.Info(s.Character.Name + " linked " + art.Name + " to " + item.Name);
+                        else Log.Info(s.Character.Name + " set art " + arg + " (" + (BagFile.ArtAt(s.Character, arg)?.Name ?? "none") + ") on " + (item?.Name ?? "slot " + slot) + ", button " + (ItemAction.Arg2(p) + 1) + ": it doesn't fit, nothing linked");
+                        storage.Save(s.Account);
+                        break;
+                    }
+                case ActUse:
+                case ActUseItem:
+                    if (item == null) return;
+                    if ((uint)item.Code >> ChargeShift == PhotonCharge) Recharge(s, ItemAction.Arg2(p));
+                    bool disk = BagFile.IsDisk((uint)item.Code);
+                    if (disk) learned = BagFile.Learn(s.Character, (uint)item.Code);
+                    if (disk && learned == null) { keptDisk = true; break; }      // teaches nothing (a technic, or known at that level): it stays, and the bag goes again
+                    if (item.Type == BagFile.WeaponType || item.Type == BagFile.LineType || item.Type == BagFile.UnitType)
+                    {
+                        Log.Info(s.Character.Name + " tried to use " + item.Name + ", which isn't something used up; kept");
+                        if (!SendBag(s)) Say(s, item.Name + " is still yours. " + ShowsAfterTrip);
+                        return;
+                    }
+                    if (--item.Count <= 0) items.Remove(item);
+                    s.Used = item;
+                    s.UsedAt = DateTime.UtcNow;
+                    break;
+            }
+            List<Session> all;
+            lock (gate) all = players.ToList();
+            var data = action == ActEquip ? BagFile.EquipData((uint)item.Code) : new byte[BagFile.EquipBytes];
+            foreach (var o in all) o.Conn.Send(ItemActionReply.Build(o.Lid, o.Gid, s.Gid, s.Lid, slot, action, arg, ItemAction.Arg2(p), id, data));
+            if (learned != null)
+            {
+                if (!SendBag(s)) Say(s, learned.Name + " is learned. " + ShowsAfterTrip);     // a new art changes the bag's art count, which 0A0B leaves alone
+                Log.Info(s.Character.Name + " learned " + learned.Name + " at level " + learned.Level);
+                Melty.Pass("art-learned");
+            }
+            else if (keptDisk)
+            {
+                if (!SendBag(s)) Say(s, "The " + item.Name + " disk is still yours. " + ShowsAfterTrip);      // the game took the disk out when it heard back; this puts it back
+                Log.Info(s.Character.Name + " used the " + item.Name + " disk, which teaches nothing yet (a bullet or technic, or an art known at that level), so it was kept");
+                Say(s, "Nothing to learn from " + item.Name + " yet; the disk was kept.");
+            }
+            storage.Save(s.Account);
+            Log.Info(s.Character.Name + " item action " + action + " on " + (item?.Name ?? "slot " + slot));
+            if (action == ActEquip) Melty.Pass("item-equipped");
+        }
+
+        /// <summary>A Photon Charge fills the weapon the player chose, or what's in their hands when they didn't choose one.</summary>
+        void Recharge(Session s, byte slot)
+        {
+            var items = s.Character.Items;
+            var weapons = slot < items.Count ? new List<BagItem> { items[slot] } : items.Where(i => i.Equipped != 0 && i.Type == BagFile.WeaponItem).ToList();
+            foreach (var weapon in weapons)
+            {
+                weapon.PpUsed = 0;
+                SendPp(s, weapon);
+            }
+        }
+
+        /// <summary>The game tells the server each attack as it starts. An art or a shot takes PP from the weapon, and the game shows what the server says is left (8224C478).</summary>
+        public void PlayerAction(Session s, byte[] p)
+        {
+            var weapon = BagFile.PpSpender(s.Character, global::PsuServer.Generated.PlayerAction.Kind(p), (int)global::PsuServer.Generated.PlayerAction.Step(p), s.GunDrawn, out int cost);
+            var cast = BagFile.Casting(s.Character, global::PsuServer.Generated.PlayerAction.Kind(p), s.GunDrawn);
+            if (cast != null) { s.Cast = cast; s.CastAt = DateTime.UtcNow; }
+            if (weapon != null && cost > 0)
+            {
+                weapon.PpUsed = Math.Min(BagFile.PpFull((uint)weapon.Code), weapon.PpUsed + cost);
+                SendPp(s, weapon);
+                storage.Save(s.Account);
+                Log.Info(s.Character.Name + " spent " + cost + " PP from " + weapon.Name + ", " + BagFile.PpLeft(weapon) + " left");
+            }
+            Relay(s, p);
+        }
+
+        public void PlayerStance(Session s, byte[] p)
+        {
+            s.GunDrawn = (global::PsuServer.Generated.PlayerStance.Flags(p) & GunDrawnBit) != 0;
+            Relay(s, p);
+        }
+
+        /// <summary>Weapons in hand recover by themselves, the way 823DA4F0 does it. A downed player's don't.</summary>
+        public void RecoverPp(Session s, int tickSeconds)
+        {
+            var me = FighterFor(s.Lid);
+            if (me != null && me.Hp <= 0) return;
+            bool changed = false;
+            foreach (var weapon in s.Character.Items.Where(i => i.Equipped != 0 && i.Type == BagFile.WeaponItem && i.PpUsed > 0).ToList())
+            {
+                int amount = BagFile.PpRecovered((uint)weapon.Code, tickSeconds);
+                if (amount <= 0) continue;
+                weapon.PpUsed = Math.Max(0, weapon.PpUsed - amount);
+                SendPp(s, weapon);
+                changed = true;
+            }
+            if (changed) storage.Save(s.Account);
+        }
+
+        void SendPp(Session s, BagItem weapon)
+        {
+            var data = new byte[BagFile.EquipBytes];
+            W.U32(data, 0, (uint)BagFile.PpLeft(weapon));
+            List<Session> all;
+            lock (gate) all = players.ToList();
+            foreach (var o in all) o.Conn.Send(ItemActionReply.Build(o.Lid, o.Gid, s.Gid, s.Lid, 0, ActPp, 0, PpIsTotal, (uint)weapon.Id, data));
+        }
+
+        /// <summary>
+        /// The item an action names: by its id. Only an action without one (an id of 0 or -1) falls back to the bag slot, and never one that
+        /// uses something up or drops it: after a disk the game sometimes sends a second use with no id (0.6.49 took Akari's Twin Brand that way).
+        /// </summary>
+        static BagItem Held(Session s, byte[] p)
+        {
+            var items = s.Character.Items;
+            byte slot = ItemAction.Slot(p), action = ItemAction.Action(p);
+            uint id = ItemAction.ItemId(p);
+            var named = items.FirstOrDefault(i => (uint)i.Id == id);
+            if (named != null || action == ActUse || action == ActUseItem || action == ActDrop) return named;
+            return id == 0 || id == uint.MaxValue ? (slot < items.Count ? items[slot] : null) : null;
+        }
+
+        static void Wear(Character c, BagItem item)
+        {
+            foreach (var other in c.Items.Where(i => i.Equipped != 0 && BagFile.Replaces(item, i))) other.Equipped = 0;
+            item.Equipped = 1;
+        }
+
+        /// <summary>At a counter there's no Lobby, but a load there still re-equips what's worn, and the game waits to hear it back.</summary>
+        public static void EquipAway(Session s, byte[] p)
+        {
+            byte action = ItemAction.Action(p);
+            var item = Held(s, p);
+            if (item == null || action != ActEquip && action != ActUnequip) return;
+            if (action == ActEquip) WarnIfCopies(s, ItemAction.Slot(p));
+            if (action == ActEquip) Wear(s.Character, item); else item.Equipped = 0;
+            byte arg = action == ActEquip ? (byte)(item.Code >> 24) : ItemAction.Arg(p);
+            var data = action == ActEquip ? BagFile.EquipData((uint)item.Code) : new byte[BagFile.EquipBytes];
+            s.Conn.Send(ItemActionReply.Build(s.Lid, s.Gid, s.Gid, s.Lid, ItemAction.Slot(p), action, arg, ItemAction.Arg2(p), (uint)item.Id, data));
+        }
+
+        /// <summary>The bag and then its ids: the game blanks the ids it gets in the bag and takes the items as empty until the ids follow.</summary>
+        /// <summary>
+        /// The bag and its ids, but only to a player whose game holds none yet: a second 0A0A+0A06 on the same player adds every item again
+        /// (2026-11-10: Shira-Yukki's game held 7 copies after Unsafe Passage, one per block and per art level-up). Otherwise the change waits
+        /// for the next new player (a lobby trip or a counter) and this returns false.
+        /// </summary>
+        public static bool SendBag(Session s)
+        {
+            if (s.BagHeld)
+            {
+                s.BagStale = true;
+                if (s.Lobby == null || s.Lobby.Map.Kind == ZoneFiles.MissionKind || Reload == null) return false;
+                Reload(s);              // in the city: the same spot again, a new player, and the bag goes once it has loaded
+                return true;
+            }
+            s.Conn.Send(Bag.Build(BagLid, s.Gid, BagFile.Data(s.Character)));
+            s.Conn.Send(BagIds.Build(s.Lid, s.Gid, s.Gid, BagFile.Ids(s.Character)));
+            s.BagHeld = true;
+            s.BagStale = false;
+            TellLevels(s);
+            return true;
+        }
+
+        /// <summary>Takes a player in a city back into the same place where they stand (GameProtocolServer.Travel), for a new player that can take the bag.</summary>
+        public static Action<Session> Reload;
+
+        const string ShowsAfterTrip = "Your bag shows it once you are back in the city.";
+
+        /// <summary>The game's item slot in an equip (+0x34) counts its whole container: past the bag's end means it holds copies.</summary>
+        static void WarnIfCopies(Session s, byte slot)
+        {
+            if (slot >= s.Character.Items.Count) Log.Warn(s.Character.Name + "'s game holds copies of the bag: equip slot " + slot + " of " + s.Character.Items.Count + " items");
+        }
+
+        /// <summary>
+        /// A player puts something on the floor: +0x3C how many, +0x40 where, +0x37 0x12 for meseta. The game waits for the answer the offline
+        /// server gives (823D8F80 -> 823D9B80): action 0x10 with the item as it lies, which takes it off their bag and puts it on their floor
+        /// (82237598). Everyone else here gets it as a floor item. A drop that can't be done sends the bag again, so the game shows what's really there.
+        /// </summary>
+        void DropFromBag(Session s, byte[] p, BagItem item)
+        {
+            const int CountAt = 0x3C, WhereAt = 0x40;
+            int count = (int)R.U32(p, CountAt);
+            float x = R.F32(p, WhereAt), y = R.F32(p, WhereAt + 4), z = R.F32(p, WhereAt + 8);
+            bool meseta = ItemAction.Arg2(p) == MesetaCategory;
+            Ground g;
+            if (count < 1 || (meseta ? count > s.Character.Meseta : item == null || item.Equipped != 0 || count > item.Count))
+            {
+                Log.Info(s.Character.Name + " can't drop " + (meseta ? "Meseta" : item?.Name ?? "slot " + ItemAction.Slot(p)) + " x" + count);
+                if (!SendBag(s)) Say(s, "Nothing was dropped. " + ShowsAfterTrip);
+                SendMoney(s);
+                return;
+            }
+            if (meseta)
+            {
+                s.Character.Meseta -= count;
+                g = DropItem((uint)MesetaCategory << 24, "Meseta", count, x, y, z, s);
+            }
+            else
+            {
+                item.Count -= count;
+                if (item.Count == 0) s.Character.Items.Remove(item);
+                g = DropItem((uint)item.Code, item.Name, count, x, y, z, s);
+            }
+            s.Conn.Send(ItemDropReply.Build(s.Lid, s.Gid, s.Gid, s.Lid, ItemAction.Slot(p), ActDropped, ItemAction.Arg(p), ItemAction.Arg2(p), ItemAction.ItemId(p),
+                (ushort)Map.MapId, g.Name, BagFile.DetailData(g.Code), g.Item, g.X, g.Y, g.Z));
+            if (meseta) SendMoney(s);
+            storage.Save(s.Account);
+            Log.Info(s.Character.Name + " dropped " + g.Name + " x" + count);
+            Melty.Pass("item-dropped");
+        }
+
+        /// <summary>Doors, switches and map events: the game waits to hear each change back before it moves anything.</summary>
+        public void SwitchA(byte[] p)
+        {
+            List<Session> all;
+            lock (gate) all = players.ToList();
+            foreach (var o in all) o.Conn.Send(ObjectStateAReply.Build(o.Lid, o.Gid, ObjectStateA.Slot(p), ObjectStateA.Value(p)));
+        }
+
+        public void SwitchB(Session s, byte[] p)
+        {
+            List<Session> all;
+            lock (gate) all = players.ToList();
+            foreach (var o in all) o.Conn.Send(ObjectStateBReply.Build(o.Lid, o.Gid, ObjectStateB.Slot(p), ObjectStateB.Value(p)));
+            foreach (var k in Zones.Keys.Where(x => x.Place == map.Id && x.PieceFlag == (ObjectStateB.Slot(p) & 0xFF))) TakeKey(s, k);
+        }
+
+        /// <summary>The map has loaded: the whole table of object states, without which no spawn in it starts.</summary>
+        public void SendState(Session s)
+        {
+            List<Ground> lying;
+            lock (gate)
+            {
+                s.Conn.Send(WorldState.Build(s.Lid, s.Gid, 0, StateBytes, state));
+                s.Conn.Send(ObjectMarks.Build(s.Lid, s.Gid, marks));       // boxes broken before this player came show as gone
+                lying = ground.Values.ToList();
+            }
+            foreach (var g in lying) SendGround(s, g);
+            List<int> set;
+            lock (gate) set = flags.ToList();
+            foreach (int flag in set) s.Conn.Send(ObjectStateBReply.Build(s.Lid, s.Gid, (uint)flag, FlagOn));
+        }
+
+        /// <summary>
+        /// After a hit: each box it broke is marked broken in the object marks under its own word, the u16 at +8 of its identity (obj +0x18C):
+        /// the game counts the block's spawns, then its boxes in zone file order (0.6.119 run, peek: block 1's two spawns, then boxes at words 2-7,
+        /// while 1213s to words 0x14-0x19 landed in the table and moved nothing), for everyone here, so the game plays its break and takes it away
+        /// (state 1 -> 2 -> 3). The game would send this itself if it ran the box's hits (823ADF08 -> 823D3190 builds 1213); online the server does
+        /// (creator 2026-11-12: the box broke and dropped loot but stayed there).
+        /// </summary>
+        public void ShowBrokenBoxes()
+        {
+            var news = new List<int>();
+            List<Session> all;
+            lock (gate)
+            {
+                foreach (var f in boxFighters.Where(f => f.Hp == 0 && !marked.Contains(f)))
+                {
+                    marked.Add(f);
+                    uint number;
+                    if (boxesBySlot || !boxNumbers.TryGetValue(f, out number)) continue;
+                    int word = (int)number;
+                    if (word < 0 || word >= ZoneFiles.Marks) continue;
+                    marks[word * 4] |= 1;
+                    news.Add(word);
+                    Log.Info("boxes: " + f.Box.Id + " broken, mark " + word.ToString("X"));
+                }
+                all = players.ToList();
+            }
+            foreach (int word in news)
+                foreach (var o in all) o.Conn.Send(ObjectMark.Build(o.Lid, o.Gid, (ushort)word, BitConverter.ToUInt32(marks, word * 4)));
+        }
+
+        /// <summary>One slot changed: kept for whoever joins, and sent to everyone here, the sender too, since it waits to hear it back.</summary>
+        public void SetState(byte[] p)
+        {
+            uint slot = WorldStateSet.Slot(p);
+            if (slot >= StateBytes / StateRow) return;
+            var row = WorldStateSet.State(p);
+            List<Session> all;
+            lock (gate)
+            {
+                Buffer.BlockCopy(row, 0, state, (int)slot * StateRow, StateRow);
+                all = players.ToList();
+            }
+            foreach (var o in all) o.Conn.Send(WorldStateOne.Build(o.Lid, o.Gid, slot, row, WorldStateSet.Tail(p)));
+        }
+
+        /// <summary>Passes a packet on to everyone else, stamped with the sender and each receiver as the original servers did.</summary>
+        public void Relay(Session from, byte[] p)
+        {
+            List<Session> others;
+            lock (gate) others = players.Where(x => x != from).ToList();
+            foreach (var o in others)
+            {
+                var c = (byte[])p.Clone();
+                W.U16(c, 8, from.Lid);
+                W.U32Be(c, 0x0C, 0x00011300);
+                W.U32(c, 0x10, from.Gid);
+                W.U32Be(c, 0x1C, 0x00011300);
+                W.U32(c, 0x20, o.Gid);
+                W.U32(c, 0x2C, from.Gid);       // the handlers find the character by these two
+                W.U32(c, 0x30, from.Lid);
+                o.Conn.Send(c);
+            }
+        }
+
+        /// <summary>A line of debug_overlay text in one player's chat box. The game shows it under their own name, as chat needs a character to come from.</summary>
+        public static void Say(Session s, string text)
+        {
+            const int ChatType = 0x2C, ChatGid = 0x30, ChatLength = 0x3F, ChatText = 0x44, MaxChars = 80;
+            if (text.Length > MaxChars) text = text.Substring(0, MaxChars);
+            var p = W.New((ChatText + (text.Length + 1) * 2 + 3) & ~3, 3, 4, 3);
+            W.U16(p, 8, s.Lid);
+            W.U32Be(p, 0x0C, 0x00011300);
+            W.U32(p, 0x10, s.Gid);
+            W.U32Be(p, 0x1C, 0x00011300);
+            W.U32(p, 0x20, s.Gid);
+            W.U32Be(p, ChatType, 0x00001200);
+            W.U32(p, ChatGid, s.Gid);
+            p[ChatLength] = (byte)(text.Length + 1);
+            W.Utf16(p, ChatText, text, (text.Length + 1) * 2);
+            s.Conn.Send(p);
+        }
+
+        /// <summary>Chat goes to everyone in the zone including the sender, with the sender's real ID and name.</summary>
+        public void Chat(Session from, byte[] p)
+        {
+            const int ChatType = 0x2C, ChatGid = 0x30, ChatLength = 0x3F, ChatText = 0x44;
+            string text = R.Utf16(p, ChatText, p[ChatLength] * 2);
+            if (Command != null && Command(from, text.Trim())) return;
+            List<Session> all;
+            lock (gate) all = players.ToList();
+            W.U32Be(p, ChatType, 0x00001200);
+            W.U32(p, ChatGid, from.Gid);
+            p[6] = 3;
+            foreach (var o in all)
+            {
+                var c = (byte[])p.Clone();
+                W.U16(c, 8, o.Lid);
+                W.U32Be(c, 0x0C, 0x00011300);
+                W.U32(c, 0x10, from.Gid);
+                W.U32Be(c, 0x1C, 0x00011300);
+                W.U32(c, 0x20, o.Gid);
+                o.Conn.Send(c);
+            }
+            Log.Info("chat from " + from.Character.Name + ": " + text);
+        }
+
+        /// <summary>Remembers where a player stands: the character's map and spot, saved to the database every so often and at logout.</summary>
+        public void Moved(Session s, byte[] p, int posAt)
+        {
+            var c = s.Character;
+            c.X = R.F32(p, posAt);
+            c.Y = R.F32(p, posAt + 4);
+            c.Z = R.F32(p, posAt + 8);
+            c.Dir = R.U16(p, 0x36) / 182.0416f;
+            if ((DateTime.UtcNow - s.LastSaved).TotalSeconds < SaveEverySeconds) return;
+            s.LastSaved = DateTime.UtcNow;
+            storage.Save(s.Account);
+        }
+
+        byte[] PlayerBlock(Session s) { return Block(s, map.Quest, map.Zone, map.MapId, s.Entry); }
+
+        const ushort BagLid = 0xFFFF;
+        const int PartySlot = 0xC0, PartySlots = 6, PartyStateAt = 0x4A8, NoCounter = -1, NoQuest = -1;
+
+        /// <summary>The tail of 1005: each member in their slot, the first as leader. The fixed bytes are the shape of an empty slot and of no quest.</summary>
+        public static byte[] PartyTail(List<Session> members)
+        {
+            var t = new byte[0x6D4 - PartyInfo.Size];
+            for (int i = 0; i < PartySlots; i++)
+            {
+                int at = i * PartySlot;
+                t[at + 0x50] = 1;
+                t[at + 0x52] = t[at + 0x53] = 0xFF;
+                t[at + 0x56] = 0xFF;
+                t[at + 0x58] = t[at + 0x59] = 0xFF;
+                W.U32(t, at + 0xAC, 0xFFFFFFFF);
+            }
+            for (int i = 0; i < members.Count && i < PartySlots; i++)
+            {
+                var m = members[i];
+                int at = i * PartySlot;
+                W.U32Be(t, at, 0x00011200);
+                W.U32(t, at + 4, m.Gid);
+                W.Utf16(t, at + 0x10, m.Character?.Name ?? "", 0x40);
+                t[at + 0x50] = (byte)(m.Character?.Level ?? 1);
+                t[at + 0x52] = 0;
+                t[at + 0x53] = 1;
+                t[at + 0x54] = 1;       // a player (0 empty, 2-3 NPC)
+                t[at + 0x55] = 1;
+                t[at + 0x56] = (byte)i;
+                t[at + 0x58] = t[at + 0x59] = 0;
+                W.U32(t, at + 0x9C, 0xFFFFFFFF);
+            }
+            W.U32(t, PartyStateAt, 0xFFFFFFFF);
+            t[PartyStateAt + 8] = 0xFF;
+            t[PartyStateAt + 9] = 2;
+            for (int i = 0; i < PartySlots; i++) t[PartyStateAt + 0xC + i * 4] = t[PartyStateAt + 0xD + i * 4] = 0xFF;
+            return t;
+        }
+
+        /// <summary>Tells the game who is in this player's party (themselves alone, or their party) and where they are, the counter included.</summary>
+        public static void SendParty(Session s, int quest, int zone, int mapId, int entry, string place, int counter)
+        {
+            bool resent = !s.PartySent;
+            var members = Party.Of(s);
+            if (resent)
+            {
+                int slot = Math.Max(0, members.IndexOf(s));
+                s.Conn.Send(PartyEvent.Build(s.Gid, 5, 0));
+                s.Conn.Send(PartyInfo.Build(s.Gid, (byte)slot, 0, PartyTail(members)));
+                s.Conn.Send(PartyEvent.Build(s.Gid, 12, (byte)slot));
+                s.PartySent = true;
+            }
+            s.Place = new Session.Where { Quest = quest, Zone = zone, MapId = mapId, Entry = entry, Name = place, Counter = counter };
+            if (s.Party != null) Party.Changed(s.Party);
+            foreach (var m in members) SendPlace(m, s);
+            if (resent) foreach (var who in members) if (who != s) SendPlace(s, who);       // 1005 cleared the others' places in this player's game
+        }
+
+        /// <summary>100E: where one member is, into their slot of another member's party (the counter reads the leader's).</summary>
+        public static void SendPlace(Session to, Session who)
+        {
+            var w = who.Place;
+            if (w == null) return;
+            int slot = Math.Max(0, Party.Of(to).IndexOf(who));
+            to.Conn.Send(PartyPlace.Build(to.Gid, (byte)slot, (ushort)w.Zone, (ushort)w.MapId, (ushort)w.Entry, (uint)w.Quest, w.Name, (uint)w.Counter, (byte)(w.Counter == NoCounter ? 0 : 1)));
+        }
+
+        const int CardBytes = 0x1D4, CardRow = 0x1D8, MaxCards = 200, CardLooksAt = 0x40, CardGidAt = 0x48, CardTailAt = 0x1C8;
+
+        /// <summary>Everyone on the server with a character, wherever they are (set by GameProtocolServer).</summary>
+        public static Func<List<Session>> Online = () => new List<Session>();
+
+        /// <summary>
+        /// The party menu's invite list is the game's Partner Card list (1501). Everyone online gets a card for each of the others, all online (1507),
+        /// so anyone can invite anyone on the server, not only those in the same place (creator 2026-11-08: Yukki and Hexen couldn't invite each other
+        /// from different places). Sent again whenever someone comes or goes anywhere.
+        /// </summary>
+        public void SendCards()
+        {
+            var all = Online();
+            foreach (var to in all) SendCardsTo(to, all);
+        }
+
+        public void SendCardsTo(Session to) { SendCardsTo(to, Online()); }
+
+        static void SendCardsTo(Session to, List<Session> all)
+        {
+            var others = all.Where(x => x != to).Take(MaxCards).ToList();
+            var tail = new byte[others.Count * CardRow];
+            for (int i = 0; i < others.Count; i++)
+            {
+                var c = others[i].Character;
+                var block = c.Block.Length > 0 ? Convert.FromBase64String(c.Block) : new byte[CardLooksAt + 5];
+                int at = i * CardRow;
+                W.Utf16(tail, at, c.Name, 0x40);
+                W.Bytes(tail, at + CardLooksAt, R.Bytes(block, CardLooksAt, 5), 5);       // race, sex, class, voice, pitch
+                W.U32(tail, at + CardGidAt, others[i].Gid);
+                tail[at + CardTailAt] = 1;
+                tail[at + CardTailAt + 1] = 4;
+                tail[at + CardTailAt + 2] = 1;
+                tail[at + CardTailAt + 3] = (byte)Math.Max(0, c.Slot);
+                W.U32(tail, at + CardBytes, (uint)i);
+            }
+            to.Conn.Send(PartnerCards.Build(to.Gid, (uint)others.Count, tail));
+            var online = new byte[MaxCards];
+            for (int i = 0; i < others.Count; i++) online[i] = 1;
+            to.Conn.Send(PartnerOnline.Build(to.Gid, online));
+        }
+
+        /// <summary>The player block of 0201 and 0233.</summary>
+        public static byte[] Block(Session s, int quest, int zone, int mapId, int entry)
+        {
+            var c = s.Character;
+            var b = new byte[BlockSize];
+            W.U32Be(b, 0, 0x00001200);
+            W.U32(b, 4, s.Gid);
+            W.U16(b, 0x10, s.Lid);
+            b[UsePosOff] = (byte)(s.HasPosition ? 1 : 0);
+            W.U32(b, QuestOff, (uint)quest);
+            W.U32(b, ZoneOff, (uint)zone);
+            W.U32(b, MapOff, (uint)mapId);
+            W.U16(b, EntryOff, (ushort)entry);
+            b[StateOff] = 1;
+            W.U16(b, DirOff, (ushort)(c.Dir * 182.0416f));
+            W.F32(b, PosOff, c.X);
+            W.F32(b, PosOff + 4, c.Y);
+            W.F32(b, PosOff + 8, c.Z);
+            W.Bytes(b, CharOff, BagFile.CharBlock(c), CharacterCreate.CharacterSize);
+            PlayerStats.Write(b, StatTableOff);
+            BagFile.WriteStats(b, StatTableOff, s.Character);
+            return b;
+        }
+    }
+}

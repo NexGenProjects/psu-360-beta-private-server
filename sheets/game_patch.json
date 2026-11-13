@@ -1,0 +1,215 @@
+{
+ "sheet": "game_patch",
+ "about": "Xenia game patch rows, generated into the package as patches/534507E9 - PSU Private Server.patch.toml (Melty installs it into <xenia>/patches). One row = one [[patch.<type>]] entry. The patch check always goes to this PC (each player's launcher answers it); the login server comes from the title-server list the launcher's chosen server hands Xenia.",
+ "title_id": "534507E9",
+ "module_hash": "723BE9A611E5EC09",
+ "columns": [
+  "id",
+  "type",
+  "address",
+  "value",
+  "max_len",
+  "purpose",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "patch-host",
+   "type": "array",
+   "address": "0x8200CE60",
+   "value": "127.0.0.1",
+   "max_len": 27,
+   "purpose": "Patch server host: this PC (was patch.psueu.segaonline.jp); NUL padded so no tail of the old name remains",
+   "source": "rdata string, 28 bytes free before ga_PlyMakeCommon.nbl at 8200CE7C"
+  },
+  {
+   "id": "cube-trigger-settings",
+   "type": "be32",
+   "address": "0x8211B034",
+   "value": "0x38C005E6",
+   "max_len": 4,
+   "purpose": "A cube with i below 0 takes settings row 0x5E6 (li r6,-1 becomes li r6,0x5E6). The room scene has no 0x619, but 0x5E6 has the same states 1/0x226/2 and the same transitions as the cube, so A fires trigger 0xC and event 2, the cube's use. Colony cubes (i 0) never reach this line",
+   "source": "TObjServerTransporter ctor 8211B000; cm0100 0x5E6 and cg0001 0x619 transition tables. 0x2D7 (0.3.7) has no trigger 0xC, so A did nothing there"
+  },
+  {
+   "id": "cube-trigger-no-model",
+   "type": "be32",
+   "address": "0x8211B03C",
+   "value": "0x556817BC",
+   "max_len": 4,
+   "purpose": "The sixth constructor argument becomes 2 for a cube with i below 0 and stays 0 otherwise (li r8,0 becomes rlwinm r8,r11,2,30,30). Bit 2 sets +0x1C4 flag 0x400000, which FUN_822268E8 reads to skip the model, so the trigger has nothing showing",
+   "source": "FUN_82226EE8 param_6 & 2, tested only at 8222692C"
+  },
+  {
+   "id": "invite-always-arrives",
+   "type": "be32",
+   "address": "0x82208DAC",
+   "value": "0x38600001",
+   "max_len": 4,
+   "purpose": "An invite always reaches the player: the S2C 100A handler 82208D80 asks 822081E0 whether its own slot can take one and, when not, answers 100C at once without showing it. In the lobby it said no every time (creator's 0.6.38 and 0.6.39 runs: both players' invites declined within 15-70 ms). bl 822081E0 becomes li r3,1, so the party icon always lights and the player chooses; the server still refuses invites to anyone already in a party",
+   "source": "82208D80 (bl at 82208DAC), 822081E0 -> 822080B8 (online: own slot +0xD0 == current quest +8)"
+  },
+  {
+   "id": "class-row-page1-0",
+   "type": "bytes",
+   "address": "0x82026318",
+   "value": "0000000000000001000000190000001C0000001D",
+   "max_len": 20,
+   "purpose": "Creation menu page 1 (Human/Newman look set): Race, Sex, class (the unused Blast badge row 25), Next, Return; was Race, Sex, Next, Return",
+   "source": "creator 2026-11-09: pick a class in the creation menu. Page table 82026318: [variant*4+page]*11 s32 item ids (MODLOG Character creation menu)"
+  },
+  {
+   "id": "class-row-page1-1",
+   "type": "bytes",
+   "address": "0x820263C8",
+   "value": "0000000000000001000000190000001C0000001D",
+   "max_len": 20,
+   "purpose": "Creation menu page 1 (CAST look set): Race, Sex, class (the unused Blast badge row 25), Next, Return; was Race, Sex, Next, Return",
+   "source": "creator 2026-11-09: pick a class in the creation menu. Page table 82026318: [variant*4+page]*11 s32 item ids (MODLOG Character creation menu)"
+  },
+  {
+   "id": "class-row-page1-2",
+   "type": "bytes",
+   "address": "0x82026478",
+   "value": "0000000000000001000000190000001C0000001D",
+   "max_len": 20,
+   "purpose": "Creation menu page 1 (CAST (variant 2) look set): Race, Sex, class (the unused Blast badge row 25), Next, Return; was Race, Sex, Next, Return",
+   "source": "creator 2026-11-09: pick a class in the creation menu. Page table 82026318: [variant*4+page]*11 s32 item ids (MODLOG Character creation menu)"
+  },
+  {
+   "id": "class-row-three-choices",
+   "type": "be32",
+   "address": "0x822BF6E0",
+   "value": "0x38A00003",
+   "max_len": 4,
+   "purpose": "The class row (item 25) steps through 3 values, Hunter 0 / Ranger 1 / Force 2: lbz r5,0xE8(r1) (the per-race badge count) becomes li r5,3",
+   "source": "822BF2E0 case 0x19 calls 822BF060(ctx, look+0x88, count, min, step, wrap)"
+  },
+  {
+   "id": "class-row-from-zero",
+   "type": "be32",
+   "address": "0x822BF6D8",
+   "value": "0x38C00000",
+   "max_len": 4,
+   "purpose": "The class row starts at 0: lbz r6,0x188(r1) (the per-race badge minimum) becomes li r6,0",
+   "source": "822BF2E0 case 0x19"
+  },
+  {
+   "id": "class-to-job-8216964C",
+   "type": "be32",
+   "address": "0x8216964C",
+   "value": "0x987E0043",
+   "max_len": 4,
+   "purpose": "Finish keeps the class picked in the menu: 821695E0 copies the look into the character record and now also writes look +0x88 to record +0x6E (block +0x42, the job), which was the race table 8200D5D4. stb r3,0x43(r30) (was mr r11,r3)",
+   "source": "821695E0 / 82168098 (0D02 block = record +0x2C)"
+  },
+  {
+   "id": "class-to-job-82169650",
+   "type": "be32",
+   "address": "0x82169650",
+   "value": "0x897F0088",
+   "max_len": 4,
+   "purpose": "Finish keeps the class picked in the menu: 821695E0 copies the look into the character record and now also writes look +0x88 to record +0x6E (block +0x42, the job), which was the race table 8200D5D4. lbz r11,0x88(r31): the class row value (was lis r10,-0x7E00)",
+   "source": "821695E0 / 82168098 (0D02 block = record +0x2C)"
+  },
+  {
+   "id": "class-to-job-82169654",
+   "type": "be32",
+   "address": "0x82169654",
+   "value": "0x997E0042",
+   "max_len": 4,
+   "purpose": "Finish keeps the class picked in the menu: 821695E0 copies the look into the character record and now also writes look +0x88 to record +0x6E (block +0x42, the job), which was the race table 8200D5D4. stb r11,0x42(r30): into the character block job byte (was mr r3,r30)",
+   "source": "821695E0 / 82168098 (0D02 block = record +0x2C)"
+  },
+  {
+   "id": "class-to-job-82169658",
+   "type": "be32",
+   "address": "0x82169658",
+   "value": "0x3D408200",
+   "max_len": 4,
+   "purpose": "Finish keeps the class picked in the menu: 821695E0 copies the look into the character record and now also writes look +0x88 to record +0x6E (block +0x42, the job), which was the race table 8200D5D4. lis r10,-0x7E00 (was stb r11,0x43(r30))",
+   "source": "821695E0 / 82168098 (0D02 block = record +0x2C)"
+  },
+  {
+   "id": "class-to-job-82169680",
+   "type": "be32",
+   "address": "0x82169680",
+   "value": "0x7FC3F378",
+   "max_len": 4,
+   "purpose": "Finish keeps the class picked in the menu: 821695E0 copies the look into the character record and now also writes look +0x88 to record +0x6E (block +0x42, the job), which was the race table 8200D5D4. mr r3,r30 (was a repeated lis r11,-0x7E00; r11 still holds it)",
+   "source": "821695E0 / 82168098 (0D02 block = record +0x2C)"
+  },
+  {
+   "id": "class-row-names-822C12CC",
+   "type": "be32",
+   "address": "0x822C12CC",
+   "value": "0x89610158",
+   "max_len": 4,
+   "purpose": "The class row shows Hunter / Ranger / Force instead of 1/20: in 822C0C80 the row value switch (byte table 82026548 by item) sends item 25 to 822C12CC, now a text lookup like Race (0x21 + race). lbz r11,0x158(r1): the class row value, look +0x88 (was lbz r10)",
+   "source": "creator 2026-11-09 during the 0.6.83 test: \"Instead of numbers ... make 1=hunter 2=range 3=force\"; PlayerText_AE 33 Human (0x21), so 37-39 are the type names"
+  },
+  {
+   "id": "class-row-names-822C12D0",
+   "type": "be32",
+   "address": "0x822C12D0",
+   "value": "0x38AB0025",
+   "max_len": 4,
+   "purpose": "The class row shows Hunter / Ranger / Force instead of 1/20: in 822C0C80 the row value switch (byte table 82026548 by item) sends item 25 to 822C12CC, now a text lookup like Race (0x21 + race). addi r5,r11,0x25: PlayerText 37 Hunter, 38 Ranger, 39 Force (was lbz r9,0x1F8(r1), the count)",
+   "source": "creator 2026-11-09 during the 0.6.83 test: \"Instead of numbers ... make 1=hunter 2=range 3=force\"; PlayerText_AE 33 Human (0x21), so 37-39 are the type names"
+  },
+  {
+   "id": "class-row-names-822C12D4",
+   "type": "be32",
+   "address": "0x822C12D4",
+   "value": "0x4BFFFEA4",
+   "max_len": 4,
+   "purpose": "The class row shows Hunter / Ranger / Force instead of 1/20: in 822C0C80 the row value switch (byte table 82026548 by item) sends item 25 to 822C12CC, now a text lookup like Race (0x21 + race). b 822C1178: the Race row's text lookup, PlayerText(0xB, 0, r5) (was b 822C119C, the n/count number)",
+   "source": "creator 2026-11-09 during the 0.6.83 test: \"Instead of numbers ... make 1=hunter 2=range 3=force\"; PlayerText_AE 33 Human (0x21), so 37-39 are the type names"
+  },
+  {
+   "id": "class-kept-on-next-82168F54",
+   "type": "be32",
+   "address": "0x82168F54",
+   "value": "0x38A00048",
+   "max_len": 4,
+   "purpose": "Next keeps the class picked on page 1: 82168F00 (run when page 1 is left) reloads the look saved for that race and sex and kept only the first 0x40 bytes, race and sex of the menu's look, so the class row value (look +0x88) went back to the saved one, Hunter. li r5,0x48: the copy now takes race and sex too (was li r5,0x40), which frees two instructions",
+   "source": "0.6.84 test 2026-11-09: the row showed Force, then Next..Finish sent job 0. 82168F00: tmp = record +0xD0 (0x98), memcpy(tmp, look, 0x40), tmp+0x40/+0x44 = race/sex, 822BDE10(menu, tmp)"
+  },
+  {
+   "id": "class-kept-on-next-82168F60",
+   "type": "be32",
+   "address": "0x82168F60",
+   "value": "0x897F0088",
+   "max_len": 4,
+   "purpose": "Next keeps the class picked on page 1: 82168F00 (run when page 1 is left) reloads the look saved for that race and sex and kept only the first 0x40 bytes, race and sex of the menu's look, so the class row value (look +0x88) went back to the saved one, Hunter. lbz r11,0x88(r31): the class row value of the menu's look (was lwz r11,0x40(r31), the race, now in the copy)",
+   "source": "0.6.84 test 2026-11-09: the row showed Force, then Next..Finish sent job 0. 82168F00: tmp = record +0xD0 (0x98), memcpy(tmp, look, 0x40), tmp+0x40/+0x44 = race/sex, 822BDE10(menu, tmp)"
+  },
+  {
+   "id": "class-kept-on-next-82168F6C",
+   "type": "be32",
+   "address": "0x82168F6C",
+   "value": "0x996100D8",
+   "max_len": 4,
+   "purpose": "Next keeps the class picked on page 1: 82168F00 (run when page 1 is left) reloads the look saved for that race and sex and kept only the first 0x40 bytes, race and sex of the menu's look, so the class row value (look +0x88) went back to the saved one, Hunter. stb r11,0xD8(r1): into the reloaded look +0x88 (tmp is r1+0x50) (was stw r11,0x90(r1), the race)",
+   "source": "0.6.84 test 2026-11-09: the row showed Force, then Next..Finish sent job 0. 82168F00: tmp = record +0xD0 (0x98), memcpy(tmp, look, 0x40), tmp+0x40/+0x44 = race/sex, 822BDE10(menu, tmp)"
+  },
+  {
+   "id": "bag-ids-take-every-time",
+   "type": "be32",
+   "address": "0x821CCC7C",
+   "value": "0x60000000",
+   "max_len": 4,
+   "purpose": "The bag's ids (S2C 0A06) take hold every time, not only the first time on a player: every bag (0A0A) blanks the ids, and the 0A06 handler 821CCC28 skipped its work when the player already pointed at the bag (player +0x5CC == bag +0x144), so any bag sent after the first left every item switched off (menus say 'No items found', the palette can't switch) until the game built a new player. nop (was beq cr6,821CCCDC)",
+   "source": "0.6.85 test 2026-11-10 footage 01:32-01:34: Weapons (0): 4/60 and Armor (0): 4/60 'No items found' after 'bag sent again'; creator: block 2 palette/inventory glitch, 'not giving the player the weapons'. 82213148 -> 821CCC28; 823DD460 sets player +0x5CC; 8222CC38 clears (82237DC0) and rebuilds the player's items, so it can run again"
+  },
+  {
+   "id": "counter-names-always",
+   "type": "be32",
+   "address": "0x8238E48C",
+   "value": "0x2F1C0001",
+   "max_len": 4,
+   "purpose": "The mission counter shows its mission names first even when it holds one mission (creator 2026-11-12: the counter shows 'Unsafe Passage', picking it shows its difficulties, so a counter can hold more missions later). 8238E400 builds the name menu (822968A8, one line per group, 8230A8B0) when 2+ groups can be seen (82309EF8 counts option bit 2) and otherwise opens group 0's list at once; each missions.json group is one name. cmpwi cr6,r28,1 (was cmpwi cr6,r28,2): one group is enough for the names.",
+   "source": "creator 2026-11-12: 'think of this as the screen before the original setup', 'it should have this function already in the game files'; 0.6.113 test: a server reload of the counter brought no new 0C05, so the list can't change once it is open; ct3.c FUN_8238e400 / FUN_8238e668 (+0x85 set: a name was picked, FUN_8238E040 opens its list)"
+  }
+ ]
+}

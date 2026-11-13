@@ -1,0 +1,1153 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Web.Script.Serialization;
+using PsuServer.Generated;
+using PsuServer.Net;
+
+namespace PsuServer.Data
+{
+    /// <summary>Where a character last stood in one place.</summary>
+    public sealed class Spot
+    {
+        public float X, Y, Z, Dir;
+    }
+
+    /// <summary>One thing a character carries.</summary>
+    public sealed class BagItem
+    {
+        public long Id, Code;          // Id: what the game calls this one item
+        public int Count, Type, Equipped, PpUsed;      // PpUsed: how far a weapon is below its full PP
+        public string Name = "";
+        public List<int> Technics = new List<int>();    // 0105 action 3: a rod's or wand's technic on each button, by the game's number (its place in the art list, BagFile.ArtAt), 0 = none; any other weapon: [its linked art's code]
+    }
+
+    /// <summary>A photon art a character has learned (photon_arts row by Code, the level byte left 0): Level from 1, Exp the total ever gained.</summary>
+    public sealed class KnownArt
+    {
+        public long Code;
+        public string Name = "";
+        public int Level = 1;
+        public long Exp;
+    }
+
+    public sealed class Character
+    {
+        public int Slot;
+        public string Name = "";
+        public string Block = "";        // the game's own 0x114-byte character block, base64, exactly as the client sent it
+        public string Options = "";      // the game's own option bytes (0D07), base64
+        public string Map = "colony-1";  // the place the character is in, a row of sheets/zones.json
+        public long RoomId;              // the number of this character's own room
+        public string MagName = "";      // the name given to the mag in the room
+        public string MagText = "";      // the game's own 0xF8 bytes about the mag (1319), base64
+        public float X, Y, Z, Dir;
+        public Dictionary<string, Spot> Spots = new Dictionary<string, Spot>();  // last spot in each place
+        public List<BagItem> Items = new List<BagItem>();                        // their bag, filled from the starter gear the first time
+        public List<KnownArt> Arts = new List<KnownArt>();                       // photon arts learned, starter ones the first time, the rest from disks
+        public string Palette = "";      // the game's own palette (0109): right, left, item lists, base64
+        public long Meseta;
+        public int Level = 1;            // worked out from Exp as it grows
+        public long Exp;                 // total XP
+        public long NextItem = 0x1000;   // the next Id for an item this character gets from the server (BagFile.NewId)
+        [System.Web.Script.Serialization.ScriptIgnore] public List<string> LevelNews = new List<string>();     // art levels a bag just took (BagFile.CatchUpLevels), for the chat
+        public List<int> ClassPoints = new List<int>();   // mission points of each class, by class number; the class level comes from class_levels
+        public DateTime Created = DateTime.UtcNow;
+        public List<string> Restored = new List<string>();   // restores rows already given to this character
+        public bool ClassPending;        // made since 0.6.82 and not yet at the Type Counter (class_picks); older characters' class came from their race
+    }
+
+    public sealed class Account
+    {
+        public string Xuid = "";
+        public string Gamertag = "";
+        public List<Character> Characters = new List<Character>();
+        public DateTime LastLogin = DateTime.UtcNow;
+
+        public Character InSlot(int slot) { return Characters.Find(c => c.Slot == slot); }
+    }
+
+    /// <summary>
+    /// Player data. One JSON file per Xbox ID under data\accounts always works; when the host runs MongoDB (mongo_uri in server.ini,
+    /// localhost by default) the same accounts live in its PSU.PSU collection and show up in Compass.
+    /// </summary>
+    public sealed class Storage
+    {
+        readonly string dir;
+        readonly JavaScriptSerializer json = new JavaScriptSerializer();
+        readonly object gate = new object();
+        MongoLite mongo;
+        MongoLite shops;            // the shops' own database, "<mongo_db>-Shops": one collection per counter, "<city> - <counter>"
+        MongoLite drops;            // the drop rates' own database, "<mongo_db>-Drops": one collection per mission and rank, "<mission> - <rank>"
+        MongoLite unused;           // the unused items' database, "<mongo_db>-Unused": one collection per kind of item, "<kind> - <sub-kind>"
+        MongoLite classes;          // the classes' starting items, "<mongo_db>-Classes": one collection per class, "Hunter"
+        MongoLite missions;         // the Mission Importer's missions, "<mongo_db>-Missions" (ImportedMissions)
+        MongoLite boxes;            // the missions' boxes, "<mongo_db>-Boxes": one collection per mission, "Unsafe Passage" (boxes.json mongo_list)
+
+        public bool UsingMongo { get { return mongo != null; } }
+
+        public Storage(Settings s)
+        {
+            dir = Path.Combine(s.DataDir, "accounts");
+            Directory.CreateDirectory(dir);
+            try
+            {
+                if (string.IsNullOrEmpty(s.MongoUri)) return;
+                var uri = new Uri(s.MongoUri);
+                mongo = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb, s.MongoCollection, 1500);
+                shops = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb + ShopsDatabase, s.MongoCollection, 1500);
+                drops = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb + DropsDatabase, s.MongoCollection, 1500);
+                unused = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb + UnusedDatabase, s.MongoCollection, 1500);
+                classes = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb + ClassesDatabase, s.MongoCollection, 1500);
+                boxes = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb + BoxesDatabase, s.MongoCollection, 1500);
+                Log.Info("player data: MongoDB " + uri.Host + " database " + s.MongoDb + " collection " + s.MongoCollection);
+                missions = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb + ImportedMissions.Database, s.MongoCollection, 1500);
+                ImportedMissions.Load(missions, boxes);     // the Mission Importer's missions join the tables before anything reads them
+                SeedMissions();
+                SeedDrops();
+                SeedBoxes();
+                ZoneFiles.BoxesAt = BoxesAt;           // each block's boxes as it loads: the database's places for the missions boxes.json moves there
+                string dump = Environment.GetEnvironmentVariable("PSU_DUMP_MISSION_TABLES");      // dev check only: every mission's rows as the server plays them
+                if (!string.IsNullOrEmpty(dump)) DumpMissionTables(dump);
+                SeedShopItems();
+                SeedShopCounters();
+                ZoneFiles.ShopsAt = ShopCountersAt;     // each visit's clerks: the database's models and places
+                EndLeftoverParties();
+                foreach (var counter in Shops.Rows) ShopItems(counter);         // so the bag check knows the database's items before anyone opens a shop
+                SeedUnused();
+                SeedClassItems();
+                foreach (var pick in Zones.ClassPicks) ClassStart(pick);        // so the bag check knows the database's starting items
+            }
+            catch (Exception e)
+            {
+                mongo = shops = drops = unused = classes = boxes = missions = null;
+
+                ZoneFiles.BoxesAt = place => Zones.Boxes.Where(b => b.Place == place).ToList();
+                Log.Info("player data: json files (" + e.Message + ")");
+            }
+            finally
+            {
+                string devDir = Path.Combine(Directory.Exists(s.GameDir ?? "") ? s.GameDir : s.DataDir, DevFolder);
+                try { WriteAllItems(devDir); }      // the game folder, where the host looks (creator 2026-11-10)
+                catch (Exception e) { Log.Warn("all items: the dev folder's item list was not written (" + e.Message + ")"); }       // a reference only, never worth stopping the server over
+                try { WriteMusic(devDir); }
+                catch (Exception e) { Log.Warn("music: the dev folder's music list was not written (" + e.Message + ")"); }
+                try { WriteNpcs(devDir); }
+                catch (Exception e) { Log.Warn("npcs: the dev folder's NPC list was not written (" + e.Message + ")"); }
+                try { WriteMissionsGuide(devDir); }
+                catch (Exception e) { Log.Warn("missions: the dev folder's mission list was not written (" + e.Message + ")"); }
+                try { WriteMaps(devDir); }
+                catch (Exception e) { Log.Warn("maps: the dev folder's map list was not written (" + e.Message + ")"); }
+            }
+        }
+
+        static string MissionsOf(string city) { return city + ".Missions"; }
+        static string InstancesOf(string city) { return MissionsOf(city) + ".Instances"; }
+        static string DropsOf(string city) { return MissionsOf(city) + ".Drops"; }      // where 0.6.48/0.6.49 kept every mission's rates together
+        const string DropsDatabase = "-Drops";
+
+        /// <summary>One mission rank's list in the drops' database: "Unsafe Passage - S2", "- S1" (the counter's S), "- A", "- B", "- C" (the creator's names).</summary>
+        static string DropListOf(Counters.Mission m) { return m.Group + " - " + (m.Rank == "S" ? "S1" : m.Rank); }
+
+        /// <summary>
+        /// Every mission's drop rates, one row per item an enemy (or a box type) can drop in it, in its own list of the drops' database. Rows are added when
+        /// missing and never overwritten, so a host's edits stay; a row taken out comes back from the sheet at the next start. Rows from the old
+        /// all-in-one "<city>.Missions.Drops" move over with their edits, and it is removed once every mission has its list.
+        /// </summary>
+        void SeedDrops()
+        {
+            foreach (var city in Counters.Missions.GroupBy(m => m.City))
+            {
+                var old = mongo.All(DropsOf(city.Key));
+                foreach (var m in city)
+                {
+                    if (ImportedMissions.OwnDrops.Contains(m.Group)) continue;     // the Mission Importer wrote this mission's drops: they stay exactly as written
+                    string list = DropListOf(m);
+
+                    var have = new HashSet<string>(drops.All(list).Select(d => Text(d, "_id")));
+                    var add = new List<object>();
+                    int moved = 0;
+                    foreach (var doc in old.Where(d => Text(d, "mission") == m.Id).Select(DropFieldsFirst))
+                        if (have.Add(Text(doc, "_id"))) { add.Add(doc); moved++; }
+                    foreach (var doc in DropDocuments(m))
+                        if (have.Add((string)doc["_id"])) add.Add(doc);
+                    if (add.Count == 0) continue;
+                    drops.Insert(list, add);
+                    Log.Info("drops: wrote " + add.Count + " rows to " + list + (moved > 0 ? " (" + moved + " from " + DropsOf(city.Key) + ")" : ""));
+                }
+                if (old.Count > 0 && city.All(m => drops.All(DropListOf(m)).Count > 0))
+                {
+                    mongo.DropCollection(DropsOf(city.Key));
+                    Log.Info("drops: " + DropsOf(city.Key) + " removed, each mission rank has its own list in the drops' database");
+                }
+            }
+        }
+
+        const string BoxesDatabase = "-Boxes";
+
+        /// <summary>
+        /// The boxes of the missions boxes.json gives a mongo_list (creator 2026-11-12: Unsafe Passage), one row per box in that mission's list of
+        /// the boxes' database, named for the block it stands in. Rows are added when missing and never overwritten, so a host's moves stay.
+        /// </summary>
+        void SeedBoxes()
+        {
+            foreach (var list in Zones.Boxes.Where(b => b.MongoList != "none").GroupBy(b => b.MongoList))
+            {
+                if (boxes.All(list.Key).Count > 0) continue;       // the list is the creator's once it exists: boxes deleted there stay deleted (creator 2026-11-12, the rubble)
+                var add = list.Select(b => (object)new Dictionary<string, object> {
+                    { "_id", b.Id }, { "block", BlockOf(b.Place) }, { "place", b.Place }, { "x", (double)b.X }, { "y", (double)b.Y }, { "z", (double)b.Z }, { "facing", (double)b.Ry },
+                    { "model", b.Model }, { "modelName", BoxModelName(b.Model) }, { "hits", b.Hits }, { "dropTable", b.Table }, { "dropType", b.Type },
+                    { "showFlag", b.ShowFlag }, { "id", b.Slot } }).ToList();
+                if (add.Count == 0) continue;
+                boxes.Insert(list.Key, add);
+                Log.Info("boxes: wrote " + add.Count + " rows to " + list.Key);
+            }
+        }
+
+        /// <summary>Dev check (PSU_DUMP_MISSION_TABLES=file): every row of every mission the server plays, all fields, so two starts can be compared.</summary>
+        void DumpMissionTables(string path)
+        {
+            var places = new HashSet<string>(Zones.Maps.Where(m => m.Kind == ZoneFiles.MissionKind).Select(m => m.Id));
+            object Row(object o) => o.GetType().GetFields().ToDictionary(f => f.Name, f => f.GetValue(o) is System.Collections.IEnumerable e && !(f.GetValue(o) is string)
+                ? (object)e.Cast<object>().Select(x => x != null && x.GetType().IsClass && !(x is string) ? Row(x) : x).ToList() : f.GetValue(o));
+            var doc = new Dictionary<string, object> {
+                { "maps", Zones.Maps.Where(m => places.Contains(m.Id)).Select(Row).ToList() },
+                { "missions", Counters.Missions.Select(Row).ToList() },
+                { "spawns", Zones.Spawns.Where(s => places.Contains(s.Place)).Select(Row).ToList() },
+                { "boxes", places.SelectMany(p => ZoneFiles.BoxesAt(p)).Select(Row).ToList() },
+                { "blockDoors", Zones.BlockDoors.Where(d => places.Contains(d.Place)).Select(Row).ToList() },
+                { "mapDoors", Zones.MapDoors.Where(d => places.Contains(d.Place)).Select(Row).ToList() },
+                { "teleporters", Zones.Teleporters.Where(d => places.Contains(d.Place)).Select(Row).ToList() },
+                { "rewards", Loot.RewardRows().Select(Row).ToList() },
+                { "counterRows", Missions("Clyez City").Concat(Missions("Parum")).Select(Row).ToList() } };
+            File.WriteAllText(path, new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.Serialize(doc));
+        }
+
+        static int BlockOf(string place) { int n; return int.TryParse(place.Substring(place.LastIndexOf('-') + 1), out n) ? n : 0; }
+        static string BoxModelName(int model) { return model == 0 ? "rubble" : model == 4 ? "hay (medium)" : model == 5 ? "hay (small)" : model == 10 ? "container" : model == 20 ? "capsule" : model == 40 ? "capsule (rare)" : "model " + model; }
+
+        readonly Dictionary<string, KeyValuePair<DateTime, List<Zones.Box>>> boxCache = new Dictionary<string, KeyValuePair<DateTime, List<Zones.Box>>>();
+        const int BoxCacheSeconds = 3;
+        const int FirstBoxId = 0x300, LastBoxId = 0x3FF;     // a box's id is its slot in the block's hit list, above the enemies' (boxes.json slot)      // a block and the players walking in a moment later see the same boxes
+
+        /// <summary>A place's boxes: from its mission's list in the database when boxes.json moves them there, else the sheet's.</summary>
+        List<Zones.Box> BoxesAt(string place)
+        {
+            var sheet = Zones.Boxes.Where(b => b.Place == place).ToList();
+            string list = sheet.Select(b => b.MongoList).FirstOrDefault(l => l != "none");
+            if (list == null || boxes == null) return sheet;
+            lock (boxCache)
+            {
+                KeyValuePair<DateTime, List<Zones.Box>> hit;
+                if (boxCache.TryGetValue(place, out hit) && (DateTime.UtcNow - hit.Key).TotalSeconds < BoxCacheSeconds) return hit.Value;
+                try
+                {
+                    var rows = boxes.All(list).Where(d => Text(d, "place") == place).Select(d => new Zones.Box {
+                        Id = Text(d, "_id"), Place = place, MongoList = list, X = (float)Num(d, "x"), Y = (float)Num(d, "y"), Z = (float)Num(d, "z"), Ry = (float)Num(d, "facing"),
+                        Model = (int)Num(d, "model"), Hits = Math.Max(1, (int)Num(d, "hits")), Table = (int)Num(d, "dropTable"), Type = (int)Num(d, "dropType"),
+                        ShowFlag = d.ContainsKey("showFlag") ? (int)Num(d, "showFlag") : 0xFFFF, Slot = (int)Num(d, "id") }).ToList();
+                    var seen = new HashSet<int>();
+                    foreach (var bad in rows.Where(b => b.Slot < FirstBoxId || b.Slot > LastBoxId || !seen.Add(b.Slot)).ToList())
+                    {
+                        Log.Warn("boxes: " + list + " row " + bad.Id + " left out: its id " + bad.Slot + " must be unused and from " + FirstBoxId + " to " + LastBoxId);
+                        rows.Remove(bad);
+                    }
+                    boxCache[place] = new KeyValuePair<DateTime, List<Zones.Box>>(DateTime.UtcNow, rows);
+                    return rows;
+                }
+                catch (Exception e)
+                {
+                    Log.Warn("boxes: " + list + " could not be read, " + place + " uses the sheet's (" + e.Message + ")");
+                    return sheet;
+                }
+            }
+        }
+
+        const string UnusedDatabase = "-Unused";
+
+        /// <summary>
+        /// Every item of sheets/item_catalog.json that no shop counter, mission drop list, mission reward or starting bag has, in the unused items'
+        /// database, one collection per folder ("Weapons - Swords", "Synthesis Boards - Line Shields" ...). Its rows have a shop row's fields
+        /// (name, price, order, item), so one can be copied into a counter's list as it is. Worked out at every start from the database's own
+        /// shops and drops: a missing row is added, a row the host changed is kept, and an item that is now used leaves the list.
+        /// </summary>
+        void SeedUnused()
+        {
+            var used = new HashSet<uint>(Zones.Starter.Select(i => i.Code));
+            foreach (var counter in Shops.Rows) used.UnionWith(ShopItems(counter).Select(i => i.Code));
+            foreach (var m in Counters.Missions)
+                used.UnionWith(drops.All(DropListOf(m)).Select(d => Text(d, "item")).Where(t => t.Length == 8).Select(t => Convert.ToUInt32(t, 16)));
+            used.UnionWith(Loot.RewardRows().Select(r => r.Code));
+            int added = 0, removed = 0;
+            foreach (var folder in Shops.Catalog.GroupBy(i => i.Folder))
+            {
+                var have = unused.All(folder.Key);
+                var haveIds = new HashSet<string>(have.Select(d => Text(d, "_id")));
+                foreach (var d in have.Where(d => uint.TryParse(Text(d, "item"), System.Globalization.NumberStyles.HexNumber, null, out var c) && used.Contains(c)))
+                {
+                    unused.Delete(folder.Key, Text(d, "_id"));
+                    removed++;
+                }
+                var add = folder.Select((item, order) => new { item, order }).Where(x => !used.Contains(x.item.Code) && !haveIds.Contains(UnusedId(x.item.Code)))
+                    .Select(x => (object)new Dictionary<string, object> {
+                        { "_id", UnusedId(x.item.Code) }, { "name", x.item.Name }, { "price", x.item.Price }, { "order", x.order }, { "item", x.item.Code.ToString("x8") },
+                        { "sell", x.item.Sell }, { "howToUse", "Copy this row into a counter's list in the shops' database to sell it there (change order to place it). price: what the counter asks; sell: what a shop pays for one." } })
+                    .ToList();
+                if (add.Count == 0) continue;
+                unused.Insert(folder.Key, add);
+                added += add.Count;
+            }
+            if (added > 0 || removed > 0) Log.Info("unused items: " + added + " added, " + removed + " now in use and removed, in the unused items' database");
+        }
+
+        static string UnusedId(uint code) { return "unused-" + code.ToString("x8"); }
+
+        const string DevFolder = "dev", AllItemsFile = "All Items.json", MusicFile = "Music.json", NpcsFile = "NPCs.json", MapsFile = "Maps.json";
+
+        /// <summary>
+        /// Every item the game's files have (item_catalog, the 731 rows of item00ValueData), for the host to look up names and ids (creator 2026-11-10),
+        /// as files in the game folder's "dev" folder (0.6.89 used the data folder, which the creator could not find): a folder per category ("Weapons"), a json file per type in it ("Swords.json"), and "All Items.json"
+        /// with all of them. 0.6.87 kept this in MongoDB, which the creator found got in the way. A reference only: written again at each start, so it
+        /// follows the sheets and the databases.
+        /// </summary>
+        void WriteAllItems(string devDir)
+        {
+            var usedIn = new Dictionary<uint, List<string>>();
+            void Use(uint code, string where)
+            {
+                if (!usedIn.TryGetValue(code, out var l)) usedIn[code] = l = new List<string>();
+                if (!l.Contains(where)) l.Add(where);
+            }
+            foreach (var i in Zones.Starter) Use(i.Code, "Starting bag");
+            foreach (var pick in Zones.ClassPicks) foreach (var code in ClassStart(pick).Items) Use(code, pick.Name + " start");
+            foreach (var counter in Shops.Rows) foreach (var i in ShopItems(counter)) Use(i.Code, "Shop: " + counter.Name);
+            if (drops != null)
+            {
+                foreach (var list in Counters.Missions.Select(DropListOf).Distinct())
+                    foreach (var t in drops.All(list).Select(d => Text(d, "item")).Where(t => t.Length == 8))
+                        if (uint.TryParse(t, System.Globalization.NumberStyles.HexNumber, null, out uint c)) Use(c, "Drops: " + list);
+            }
+            else
+            {
+                foreach (var d in Loot.Rows(Loot.EnemySheet)) Use(d.Code, "Drops: enemies");
+                foreach (var d in Loot.Rows(Loot.BoxSheet)) Use(d.Code, "Drops: boxes");
+            }
+            foreach (var r in Loot.RewardRows()) Use(r.Code, "Mission reward");
+            var every = new List<string>();
+            int order = 0, files = 0;
+            foreach (var folder in Shops.Catalog.GroupBy(i => i.Folder))
+            {
+                int dash = folder.Key.IndexOf(" - ");
+                string category = dash < 0 ? folder.Key : folder.Key.Substring(0, dash), type = dash < 0 ? folder.Key : folder.Key.Substring(dash + 3);
+                var rows = folder.Select((item, n) => ItemJson(item, category, type, n + 1, ++order, usedIn)).ToList();
+                every.AddRange(rows);
+                Directory.CreateDirectory(Path.Combine(devDir, FileName(category)));
+                File.WriteAllText(Path.Combine(devDir, FileName(category), FileName(type) + ".json"), JsonList(rows));
+                files++;
+            }
+            File.WriteAllText(Path.Combine(devDir, AllItemsFile), JsonList(every));
+            Log.Info("all items: " + every.Count + " items in " + (files + 1) + " files of " + devDir);
+        }
+
+        /// <summary>dev/Music.json: every track the game can play, whether the beta has it, and where it plays now (the sheets' places, the missions' rows in MongoDB).</summary>
+        void WriteMusic(string devDir)
+        {
+            var usedIn = new Dictionary<int, List<string>>();
+            void Use(int track, string where)
+            {
+                if (track <= 0) return;
+                if (!Zones.MusicTracks.Any(x => x.Track == track && x.OnDisc)) where += " (set in MongoDB, but the beta's disc lacks it: the usual track plays)";
+                if (!usedIn.TryGetValue(track, out var l)) usedIn[track] = l = new List<string>();
+                if (!l.Contains(where)) l.Add(where);
+            }
+            foreach (var z in Zones.Maps.Where(z => z.Kind != ZoneFiles.MissionKind)) Use(z.Music, z.Name);
+            foreach (var city in Counters.Missions.Select(m => m.City).Distinct())
+                foreach (var m in Missions(city).Where(x => ZoneFiles.MapsOf(x.Quest).Count > 0))
+                {
+                    Dictionary<string, object> doc = null;
+                    if (mongo != null) lock (gate) doc = mongo.All(MissionsOf(city)).FirstOrDefault(d => Text(d, "_id") == m.Id);
+                    var rows = doc != null && doc.TryGetValue("music", out var v) && v is List<object> given ? given.OfType<Dictionary<string, object>>().ToList()
+                        : MusicDocuments(m).Cast<Dictionary<string, object>>().ToList();
+                    foreach (var r in rows) Use(Number(r, "track", 0), m.Title + " block " + Number(r, "block", 0));
+                }
+            Directory.CreateDirectory(devDir);
+            var list = Zones.MusicTracks.Select(t => "  {\n" + string.Join(",\n", new List<KeyValuePair<string, object>> {
+                new KeyValuePair<string, object>("track", t.Track), new KeyValuePair<string, object>("name", t.Name), new KeyValuePair<string, object>("file", t.File),
+                new KeyValuePair<string, object>("onDisc", t.OnDisc), new KeyValuePair<string, object>("playsIn", usedIn.TryGetValue(t.Track, out var u) ? u : new List<string>()) }
+                .Select(f => "    " + json.Serialize(f.Key) + ": " + json.Serialize(f.Value))) + "\n  }").ToList();
+            File.WriteAllText(Path.Combine(devDir, MusicFile), JsonList(list));
+            Log.Info("music: " + list.Count + " tracks (" + Zones.MusicTracks.Count(t => t.OnDisc) + " on the disc) in " + Path.Combine(devDir, MusicFile));
+        }
+
+        static string FileName(string name) { return string.Concat(name.Select(ch => Path.GetInvalidFileNameChars().Contains(ch) ? '_' : ch)); }
+
+        /// <summary>One item as an indented json object: what a host looks for first (name, id), then where it sits and where it is used.</summary>
+        string ItemJson(Shops.CatalogItem item, string category, string type, int inType, int order, Dictionary<uint, List<string>> usedIn)
+        {
+            var fields = new List<KeyValuePair<string, object>> {
+                new KeyValuePair<string, object>("name", item.Name), new KeyValuePair<string, object>("item", item.Code.ToString("x8")),
+                new KeyValuePair<string, object>("category", category), new KeyValuePair<string, object>("type", type),
+                new KeyValuePair<string, object>("order", inType), new KeyValuePair<string, object>("orderInGame", order),
+                new KeyValuePair<string, object>("price", item.Price), new KeyValuePair<string, object>("sell", item.Sell),
+                new KeyValuePair<string, object>("usedIn", usedIn.TryGetValue(item.Code, out var l) ? l : new List<string>()) };
+            return "  {\n" + string.Join(",\n", fields.Select(f => "    " + json.Serialize(f.Key) + ": " + json.Serialize(f.Value))) + "\n  }";
+        }
+
+        static string JsonList(List<string> rows) { return "[\n" + string.Join(",\n", rows) + "\n]\n"; }
+
+        static readonly string[] DropOrder = { "_id", "name", "percent", "amount", "kind", "enemy", "roll", "boxType", "table", "item", "tier", "mission", "missionTitle", "howItWorks" };
+
+        /// <summary>A drop row with what a host reads and changes first: name, percent, amount, then who drops it.</summary>
+        static Dictionary<string, object> DropFieldsFirst(Dictionary<string, object> d)
+        {
+            var doc = new Dictionary<string, object>();
+            foreach (var k in DropOrder) if (d.ContainsKey(k)) doc[k] = d[k];
+            foreach (var kv in d) if (!doc.ContainsKey(kv.Key)) doc[kv.Key] = kv.Value;
+            return doc;
+        }
+
+        /// <summary>A mission's drop rows from the sheets: its own enemies' (those in its blocks' spawns, or every enemy's while it has no blocks yet), and the boxes'.</summary>
+        static IEnumerable<Dictionary<string, object>> DropDocuments(Counters.Mission m)
+        {
+            var places = new HashSet<string>(ZoneFiles.MapsOf(m.Quest).Select(x => x.Id));
+            var enemies = new HashSet<string>(Zones.Spawns.Where(x => places.Contains(x.Place)).SelectMany(x => x.Waves).SelectMany(w => w.Enemies).Select(e => e.Enemy));
+            var enemyRows = Loot.Rows(Loot.EnemySheet);
+            if (enemies.Count > 0) enemyRows = enemyRows.Where(d => enemies.Contains(d.Group)).ToList();
+            foreach (var d in enemyRows)
+                yield return DropDocument(m, "enemy", d, new Dictionary<string, object> { { "enemy", d.Group }, { "roll", d.Roll } });
+            foreach (var d in Loot.Rows(Loot.BoxSheet))
+                yield return DropDocument(m, "box", d, new Dictionary<string, object> { { "boxType", int.Parse(d.Group.Substring(d.Group.IndexOf('-') + 1)) }, { "table", d.Roll } });
+        }
+
+        static Dictionary<string, object> DropDocument(Counters.Mission m, string kind, Zones.Drop d, Dictionary<string, object> who)
+        {
+            var doc = new Dictionary<string, object> { { "_id", m.Id + ":" + d.Group + ":" + d.Roll + ":" + d.Code.ToString("x8") }, { "mission", m.Id }, { "missionTitle", m.Title }, { "kind", kind } };
+            foreach (var w in who) doc[w.Key] = w.Value;
+            doc["item"] = d.Code.ToString("x8");
+            doc["name"] = d.Name;
+            doc["percent"] = (double)d.Percent;
+            doc["amount"] = d.Amount;
+            doc["tier"] = d.Tier;
+            doc["howItWorks"] = kind == "enemy"
+                ? "Each roll of a defeated enemy gives at most one item: percent is this item's chance in its roll, and what's left of 100 drops nothing. amount: how many land (for Meseta, how much)."
+                : "A broken box rolls its type's table once: percent is this item's chance, and what's left of 100 drops nothing.";
+            return DropFieldsFirst(doc);
+        }
+
+        /// <summary>The drop rates one run of a mission plays with: the database's rows for that mission, or the sheets' without them. Read when the run starts.</summary>
+        public Loot.Copy MissionLoot(string city, string mission)
+        {
+            var copy = Loot.TakeCopy();
+            var m = Counters.Missions.FirstOrDefault(x => x.Id == mission) ?? Missions(city).FirstOrDefault(x => x.Id == mission);
+            lock (gate)
+            {
+                if (drops == null || m == null) return copy;
+                try
+                {
+                    var rows = drops.All(DropListOf(m));
+                    if (rows.Count == 0) return copy;
+                    copy.Enemy = rows.Where(d => Equals(Text(d, "kind"), "enemy")).Select(d => FromDropDocument(d, Text(d, "enemy"), Number(d, "roll", 1))).ToList();
+                    copy.Box = rows.Where(d => Equals(Text(d, "kind"), "box")).Select(d => FromDropDocument(d, "type-" + Number(d, "boxType", 0), Number(d, "table", 0))).ToList();
+                }
+                catch (Exception e) { Log.Warn("MongoDB drops unreadable for " + mission + ", using the sheets': " + e.Message); }
+            }
+            return copy;
+        }
+
+        static Zones.Drop FromDropDocument(Dictionary<string, object> d, string group, int roll)
+        {
+            return new Zones.Drop {
+                Group = group, Roll = roll, Code = uint.Parse(Text(d, "item"), System.Globalization.NumberStyles.HexNumber), Name = Text(d, "name"),
+                Percent = (float)Convert.ToDouble(d["percent"], System.Globalization.CultureInfo.InvariantCulture), Amount = Number(d, "amount", 1), Tier = Text(d, "tier") };
+        }
+
+        static string Text(Dictionary<string, object> d, string key) { return d.TryGetValue(key, out var v) && v != null ? Convert.ToString(v, System.Globalization.CultureInfo.InvariantCulture) : ""; }
+        static int Number(Dictionary<string, object> d, string key, int otherwise) { return d.TryGetValue(key, out var v) && v != null ? Convert.ToInt32(v, System.Globalization.CultureInfo.InvariantCulture) : otherwise; }
+
+        /// <summary>A city's missions the database doesn't have yet are copied from the sheet; rows it has stay the host's to change.</summary>
+        void SeedMissions()
+        {
+            foreach (var city in Counters.Missions.GroupBy(m => m.City))
+            {
+                var have = new HashSet<string>(mongo.All(MissionsOf(city.Key)).Select(d => Text(d, "_id")));
+                foreach (var d in mongo.All(MissionsOf(city.Key)).Where(d => !d.ContainsKey("music")))          // rows from before 0.6.98 get their music, their edits kept
+                {
+                    var m = city.FirstOrDefault(x => x.Id == Text(d, "_id"));
+                    if (m != null) mongo.Set(MissionsOf(city.Key), m.Id, new Dictionary<string, object> { { "music", MusicDocuments(m) }, { "musicHowTo", MusicHowTo } });
+                }
+                // the Mission Importer's missions are written as the importer saved them, every start (its window is where they change)
+                foreach (var m in city.Where(x => ImportedMissions.Loaded.Contains(x.Group) || ImportedMissions.Replaced.Contains(x.Group)))
+                {
+                    mongo.Replace(MissionsOf(city.Key), m.Id, ToDocument(m));
+                    have.Add(m.Id);
+                }
+                var add = city.Where(m => !have.Contains(m.Id)).Select(m => (object)ToDocument(m)).ToList();
+                if (add.Count == 0) continue;
+                mongo.Insert(MissionsOf(city.Key), add);
+                Log.Info("missions: wrote " + add.Count + " rows to " + MissionsOf(city.Key));
+            }
+        }
+
+        /// <summary>The missions of one city, top of the counter's list first: the database's, or the sheet's without one.</summary>
+        public List<Counters.Mission> Missions(string city)
+        {
+            var rows = Counters.Missions.Where(m => m.City == city).ToList();
+            lock (gate)
+            {
+                if (mongo != null)
+                {
+                    try
+                    {
+                        var docs = mongo.All(MissionsOf(city));
+                        // only missions the server plays: rows of a mission the importer deleted (or one left out) stay off the counter
+                        if (docs.Count > 0) rows = docs.Select(FromMissionDocument).Where(m => Counters.Missions.Any(x => x.Id == m.Id)).ToList();
+
+                    }
+                    catch (Exception e) { Log.Warn("MongoDB read failed, using the built-in missions: " + e.Message); }
+                }
+            }
+            return rows.OrderBy(m => m.Order).ToList();
+        }
+
+        /// <summary>A started mission: one row under the city's missions in the database. Returns its id; without MongoDB the id is all there is.</summary>
+        public string StartMissionInstance(string city, Counters.Mission m, string xuid, string character)
+        {
+            var loot = MissionLoot(city, m.Id);
+            string id = m.Id + "-" + DateTime.UtcNow.ToString("yyyyMMddHHmmssfff");
+            var doc = new Dictionary<string, object> {
+                { "_id", id }, { "city", city }, { "mission", m.Id }, { "questId", m.Quest }, { "rank", m.Rank }, { "xuid", xuid }, { "character", character },
+                { "state", "started" }, { "started", DateTime.UtcNow },
+                { "spawns", Zones.Spawns.Select(s => (object)new Dictionary<string, object> { { "id", s.Id }, { "place", s.Place }, { "x", s.X }, { "y", s.Y }, { "z", s.Z }, { "waves", s.Waves.Length } }).ToList() },
+                { "boxes", Zones.Boxes.Select(b => (object)new Dictionary<string, object> { { "id", b.Id }, { "place", b.Place }, { "x", b.X }, { "y", b.Y }, { "z", b.Z } }).ToList() },
+                { "enemyLoot", loot.Enemy.Select(CopyOfDrop).ToList() },
+                { "boxLoot", loot.Box.Select(CopyOfDrop).ToList() },
+                { "rewards", Loot.RewardRows().Where(r => r.Mission == m.Group.ToLowerInvariant().Replace(' ', '-')).Select(r => (object)new Dictionary<string, object> { { "rank", r.Rank }, { "code", (long)r.Code }, { "name", r.Name } }).ToList() } };
+            lock (gate)
+            {
+                if (mongo == null) return id;
+                try { mongo.Insert(InstancesOf(city), new List<object> { doc }); }
+                catch (Exception e) { Log.Warn("MongoDB write failed, the mission runs without a record: " + e.Message); }
+            }
+            return id;
+        }
+
+        static object CopyOfDrop(Zones.Drop d)
+        {
+            return new Dictionary<string, object> { { "group", d.Group }, { "roll", d.Roll }, { "code", (long)d.Code }, { "name", d.Name }, { "percent", (double)d.Percent }, { "tier", d.Tier } };
+        }
+
+        /// <summary>The instance is over: its row goes, as nothing needs it again.</summary>
+        public void DeleteMissionInstance(string city, string id)
+        {
+            lock (gate)
+            {
+                if (mongo == null) return;
+                try { mongo.Delete(InstancesOf(city), id); }
+                catch (Exception e) { Log.Warn("MongoDB delete failed: " + e.Message); }
+            }
+        }
+
+        public void FinishMissionInstance(string city, string id, string state)
+        {
+            lock (gate)
+            {
+                if (mongo == null) return;
+                try { mongo.Set(InstancesOf(city), id, new Dictionary<string, object> { { "state", state }, { "ended", DateTime.UtcNow } }); }
+                catch (Exception e) { Log.Warn("MongoDB write failed: " + e.Message); }
+            }
+        }
+
+        const string Parties = "Parties";
+
+        /// <summary>A party's record in Parties: written whole on every join, leave and move. A party down to one player is kept, marked disbanded with the time it ended.</summary>
+        public void SaveParty(string id, Dictionary<string, object> doc)
+        {
+            if (Equals(doc["state"], "disbanded")) doc["ended"] = DateTime.UtcNow;
+            lock (gate)
+            {
+                if (mongo == null) return;
+                try { mongo.Replace(Parties, id, doc); }
+                catch (Exception e) { Log.Warn("MongoDB party write failed: " + e.Message); }
+            }
+        }
+
+        /// <summary>Nobody is online when the server starts, so parties still marked active ended when it last stopped.</summary>
+        void EndLeftoverParties()
+        {
+            int n = 0;
+            foreach (var d in mongo.All(Parties).Where(d => Equals(d.ContainsKey("state") ? d["state"] : null, "active")))
+            {
+                mongo.Set(Parties, d["_id"].ToString(), new Dictionary<string, object> { { "state", "disbanded" }, { "ended", DateTime.UtcNow }, { "why", "the server stopped" } });
+                n++;
+            }
+            if (n > 0) Log.Info("parties: " + n + " left active when the server stopped, marked disbanded");
+        }
+
+        const string ClassesDatabase = "-Classes";
+
+        /// <summary>
+        /// Each class's starting items are a collection of their own in the classes' database ("PSU-Classes" / "Hunter"), the creator's wish
+        /// (2026-11-10): one document an item (name, count, order, item code) or a learned art (name, order, art code). The first time, a class's
+        /// list comes from the sheet (class_picks); after that the database is the host's to change (add, remove or swap rows).
+        /// </summary>
+        void SeedClassItems()
+        {
+            foreach (var pick in Zones.ClassPicks)
+            {
+                if (classes.All(pick.Name).Count > 0) continue;
+                var rows = new List<object>();
+                for (int i = 0; i < pick.Items.Length; i++)
+                    rows.Add(new Dictionary<string, object> { { "_id", pick.Id + "-" + (rows.Count + 1) }, { "name", pick.ItemNames[i] }, { "count", pick.Counts[i] }, { "order", rows.Count + 1 },
+                        { "item", pick.Items[i].ToString("x8") } });
+                foreach (var art in pick.Arts)
+                    rows.Add(new Dictionary<string, object> { { "_id", pick.Id + "-" + (rows.Count + 1) }, { "name", BagFile.ArtOf(art)?.Name ?? "" }, { "order", rows.Count + 1 }, { "art", art.ToString("x8") } });
+                if (rows.Count == 0) continue;
+                classes.Insert(pick.Name, rows);
+                Log.Info("classes: wrote " + rows.Count + " starting items to " + pick.Name);
+            }
+        }
+
+        /// <summary>
+        /// A class with what it starts with: the database's list in its order, or the sheet's without one. A document with a name alone is
+        /// looked up in the item catalog, then in the arts; one that names nothing the game has is left out and logged.
+        /// </summary>
+        public Zones.ClassPick ClassStart(Zones.ClassPick pick)
+        {
+            List<Dictionary<string, object>> docs = null;
+            lock (gate)
+            {
+                if (classes != null)
+                {
+                    try { docs = classes.All(pick.Name); }
+                    catch (Exception e) { Log.Warn("MongoDB read failed, using the built-in starting items: " + e.Message); }
+                }
+            }
+            if (docs == null || docs.Count == 0) return pick;
+            var items = new List<uint>();
+            var names = new List<string>();
+            var counts = new List<int>();
+            var arts = new List<uint>();
+            foreach (var d in docs.OrderBy(d => Number(d, "order")))
+            {
+                string name = Str(d, "name").Trim();
+                uint code = Code(Str(d, "item")), artCode = Code(Str(d, "art"));
+                // the name is what a host edits, so it wins over a code left from before; the code picks among same-named items, or stands alone
+                var named = name == "" ? null : Shops.Catalog.Where(c => string.Equals(c.Name, name, StringComparison.OrdinalIgnoreCase)).ToList();
+                var namedArt = name == "" ? null : Zones.PhotonArts.FirstOrDefault(a => string.Equals(a.Name, name, StringComparison.OrdinalIgnoreCase));
+                // a document with an art code is a learned art (a technic shares its name with its disk); a name alone is an item first
+                var item = artCode != 0 ? null : named != null && named.Count > 0 ? named.FirstOrDefault(c => c.Code == code) ?? named[0]
+                    : namedArt != null ? null : Shops.Catalog.FirstOrDefault(c => code != 0 && c.Code == code);
+                var art = item != null ? null : namedArt ?? (artCode != 0 ? BagFile.ArtOf(artCode) : null);
+                if (item != null)
+                {
+                    items.Add(item.Code);
+                    names.Add(item.Name);
+                    counts.Add(Math.Max(1, (int)Number(d, "count")));
+                }
+                else if (art != null) arts.Add(art.Code);
+                else Log.Warn("classes: " + pick.Name + " has a starting item the game doesn't have, left out: " + (name != "" ? name : Str(d, "item") + Str(d, "art")));
+            }
+            BagFile.Starts(items);
+            if (items.SequenceEqual(pick.Items) && counts.SequenceEqual(pick.Counts) && arts.SequenceEqual(pick.Arts)) return pick;
+            var given = names.Select((n, i) => n + (counts[i] > 1 ? " x" + counts[i] : "")).Concat(arts.Select(a => BagFile.ArtOf(a).Name)).ToList();
+            return new Zones.ClassPick { Id = pick.Id, Name = pick.Name, Text = pick.Text, Job = pick.Job, Quest = pick.Quest, StartsWith = StartsWith(given),
+                Items = items.ToArray(), ItemNames = names.ToArray(), Counts = counts.ToArray(), Arts = arts.ToArray() };
+        }
+
+        /// <summary>A document's number, 0 when it is missing or not a number (a host may type anything there).</summary>
+        static double Number(Dictionary<string, object> d, string k)
+        {
+            return double.TryParse(Str(d, k), out double n) ? n : 0;
+        }
+
+        /// <summary>An item or art code as the database holds it: eight hex digits, 0 when it is empty or not one.</summary>
+        static uint Code(string hex)
+        {
+            return uint.TryParse(hex.Trim(), System.Globalization.NumberStyles.HexNumber, null, out uint code) ? code : 0;
+        }
+
+        /// <summary>The Type Counter's 'Starts with' text, cut into lines as the sheet's are.</summary>
+        static string StartsWith(List<string> given)
+        {
+            const int Width = 20;
+            var lines = new List<string> { "Starts with:" };
+            for (int i = 0; i < given.Count; i++)
+            {
+                string word = given[i] + (i < given.Count - 1 ? "," : "");
+                if (lines[lines.Count - 1].Length + 1 + word.Length > Width) lines.Add(word);
+                else lines[lines.Count - 1] += " " + word;
+            }
+            return string.Join("\n", lines);
+        }
+
+        const string ShopsDatabase = "-Shops";
+        static string ShopItemsOf(string city) { return city + ".ShopItems"; }         // before 0.6.49: every counter of a city in one list
+        static string ShopListOf(Shops.Row counter) { return counter.City + " - " + counter.Name; }
+
+        /// <summary>
+        /// Each counter's items are a collection of their own in the shops' database ("PSU-Shops" / "Parum - GRM Weapons"), the creator's wish
+        /// (2026-11-07) so each counter reads like a folder. The first time, a counter's list comes from the old one-list-per-city collection
+        /// (keeping any prices changed there) or the sheet; after that the database is the host's to change (add, remove or re-price rows).
+        /// The old list goes once every counter has its own.
+        /// </summary>
+        void SeedShopItems()
+        {
+            var old = new Dictionary<string, List<Dictionary<string, object>>>();
+            foreach (var city in Shops.Rows.Select(r => r.City).Distinct()) old[city] = mongo.All(ShopItemsOf(city));
+            foreach (var counter in Shops.Rows)
+            {
+                string list = ShopListOf(counter);
+                if (shops.All(list).Count > 0) continue;
+                var before = old[counter.City].Where(d => Str(d, "counter") == counter.Id).Select(d => FromShopDocument(d, counter.Id)).ToList();
+                var rows = before.Count > 0 ? before : Shops.Items.Where(i => i.Counter == counter.Id).ToList();
+                if (rows.Count == 0) continue;
+                shops.Insert(list, rows.OrderBy(i => i.Order).Select(i => (object)ToDocument(i)).ToList());
+                Log.Info("shops: wrote " + rows.Count + " items to " + list + (before.Count > 0 ? " (from " + ShopItemsOf(counter.City) + ")" : ""));
+            }
+            foreach (var city in old.Where(c => c.Value.Count > 0).Select(c => c.Key))
+            {
+                if (Shops.Rows.Where(r => r.City == city).Any(r => shops.All(ShopListOf(r)).Count == 0)) continue;
+                mongo.DropCollection(ShopItemsOf(city));
+                Log.Info("shops: " + ShopItemsOf(city) + " removed, each counter has its own list in " + "the shops' database");
+            }
+        }
+
+        const string ShopCountersList = "Shop Counters";     // in the shops' database, one row a clerk (creator 2026-11-11)
+        const string ShopCountersHowTo = "One row a shop clerk. model: a number from dev/NPCs.json; it is the clerk's look (cap, hair and outfit say how it looks; shopMoves true ones have the clerk animations; the GRM clerks with blue hats are 80 and 81). Clerks may share a model: a shared one's counter keeps its own camera. x, y, z: where the clerk stands; facing: the way they face, in degrees (0 faces the shop's door, 90 a quarter turn). The counter in front moves and turns with the clerk. greeting: which of the game's 10 greetings (0-9). It shows the next time someone enters the place. place and modelFile are only a reminder (the server fills modelFile in from model).";
+
+        /// <summary>Each shop clerk's row in "Shop Counters", from the sheet, the first time; after that the host's to change. Rows only add, never overwrite.</summary>
+        void SeedShopCounters()
+        {
+            var docs = shops.All(ShopCountersList);
+            var have = new HashSet<string>(docs.Select(d => Str(d, "_id")));
+            foreach (var d in docs)     // only the reminders: the host's cells stay
+            {
+                string file = d.TryGetValue("model", out var v) && v != null && double.TryParse(Convert.ToString(v, System.Globalization.CultureInfo.InvariantCulture), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double n) ? NpcModelFile((int)n) : "";
+                if (Str(d, "howTo") != ShopCountersHowTo || Str(d, "modelFile") != file)
+                    shops.Set(ShopCountersList, Str(d, "_id"), new Dictionary<string, object> { { "howTo", ShopCountersHowTo }, { "modelFile", file } });
+            }
+            var add = Shops.Rows.Where(r => !have.Contains(r.Id)).Select(r => (object)ShopCounterDocument(r)).ToList();
+            if (add.Count == 0) return;
+            shops.Insert(ShopCountersList, add);
+            Log.Info("shop counters: wrote " + add.Count + " clerks to " + ShopCountersList);
+        }
+
+        static Dictionary<string, object> ShopCounterDocument(Shops.Row r)
+        {
+            var place = Zones.Maps.FirstOrDefault(z => z.Id == r.Place);
+            return new Dictionary<string, object> {
+                { "_id", r.Id }, { "name", r.Name }, { "place", r.City + " - " + (place?.Name ?? r.Place) }, { "model", r.Model }, { "modelFile", NpcModelFile(r.Model) },
+                { "x", (double)r.X }, { "y", (double)r.Y }, { "z", (double)r.Z }, { "facing", (double)r.Ry }, { "greeting", r.Clerk }, { "howTo", ShopCountersHowTo } };
+        }
+
+        static string NpcModelFile(int model) { return Shops.NpcModels.FirstOrDefault(n => n.Model == model)?.File ?? ""; }
+
+        /// <summary>
+        /// One place's clerks as the database has them: its model, where it stands and faces, its greeting. The counter in front keeps its spot
+        /// relative to the clerk (turned with it), so the shop camera, which is in the clerk's own space, still frames them. A cell that isn't
+        /// a model the game has, a real number or a greeting 0-9 keeps the sheet's, with a note in the log.
+        /// </summary>
+        List<Shops.Row> ShopCountersAt(string place)
+        {
+            var rows = Shops.Rows.Where(r => r.Place == place).ToList();
+            if (rows.Count == 0 || shops == null) return rows;
+            List<Dictionary<string, object>> docs;
+            try { lock (gate) docs = shops.All(ShopCountersList); }
+            catch (Exception e) { Log.Warn("MongoDB read failed, shop clerks from the sheet: " + e.Message); return rows; }
+            return rows.Select(r =>
+            {
+                var d = docs.FirstOrDefault(x => Str(x, "_id") == r.Id);
+                if (d == null) return r;
+                double Cell(string key, double sheet, double limit)
+                {
+                    try
+                    {
+                        if (!d.TryGetValue(key, out var v) || v == null) return sheet;
+                        double n = Convert.ToDouble(v, System.Globalization.CultureInfo.InvariantCulture);
+                        if (!double.IsNaN(n) && Math.Abs(n) <= limit) return n;
+                    }
+                    catch (Exception) { }
+                    Log.Warn("shop counters: " + r.Name + " " + key + " is not a number up to " + limit + "; using " + sheet);
+                    return sheet;
+                }
+                int model = (int)Cell("model", r.Model, 0xFFFF);
+                if (!Shops.NpcModels.Any(n => n.Model == model)) { Log.Warn("shop counters: " + r.Name + " model " + model + " is not in dev/NPCs.json; using " + r.Model); model = r.Model; }
+                int greeting = (int)Cell("greeting", r.Clerk, 9);
+                if (greeting < 0) greeting = r.Clerk;
+                float x = (float)Cell("x", r.X, 100000), y = (float)Cell("y", r.Y, 100000), z = (float)Cell("z", r.Z, 100000), facing = (float)Cell("facing", r.Ry, 100000);
+                double turn = (facing - r.Ry) * Math.PI / 180, dx = r.AtX - r.X, dz = r.AtZ - r.Z;
+                return new Shops.Row {
+                    Id = r.Id, Place = r.Place, City = r.City, Name = r.Name, Shop = r.Shop, Category = r.Category, Clerk = greeting, Npc = model, Model = model,
+                    X = x, Y = y, Z = z, Ry = facing, Radius = r.Radius, Camera = r.Camera,
+                    AtX = x + (float)(dx * Math.Cos(turn) + dz * Math.Sin(turn)), AtY = y + (r.AtY - r.Y), AtZ = z + (float)(-dx * Math.Sin(turn) + dz * Math.Cos(turn)) };
+            }).ToList();
+        }
+
+        /// <summary>dev/NPCs.json: every NPC model the game has, what it looks like by its file name, and which shop clerks wear it now.</summary>
+        void WriteNpcs(string devDir)
+        {
+            var usedBy = new Dictionary<int, List<string>>();
+            foreach (var place in Shops.Rows.Select(r => r.Place).Distinct())
+                foreach (var r in ZoneFiles.ShopsAt(place))
+                {
+                    if (!usedBy.TryGetValue(r.Model, out var l)) usedBy[r.Model] = l = new List<string>();
+                    l.Add("Shop clerk: " + r.City + " - " + r.Name + (shops != null ? " (MongoDB " + ShopCountersList + ")" : ""));
+                }
+            Directory.CreateDirectory(devDir);
+            var all = new List<string>();
+            int files = 0;
+            // A folder per sex, a json per race in it (creator 2026-11-11: sorted like the items), and dev/NPCs.json with every model.
+            foreach (var sex in Shops.NpcModels.GroupBy(n => NpcFolder(n.Sex)))
+            {
+                Directory.CreateDirectory(Path.Combine(devDir, NpcsFolder, sex.Key));
+                foreach (var race in sex.GroupBy(n => NpcType(n.Race)))
+                {
+                    var rows = race.Select(n => NpcJson(n, sex.Key, race.Key, usedBy)).ToList();
+                    all.AddRange(rows);
+                    File.WriteAllText(Path.Combine(devDir, NpcsFolder, sex.Key, FileName(race.Key) + ".json"), JsonList(rows));
+                    files++;
+                }
+            }
+            File.WriteAllText(Path.Combine(devDir, NpcsFile), JsonList(all));
+            Log.Info("npcs: " + all.Count + " NPC models in " + Path.Combine(devDir, NpcsFile) + " and " + files + " files of " + Path.Combine(devDir, NpcsFolder));
+        }
+
+        /// <summary>
+        /// dev/Maps.json, for the Map Viewer beside it (creator 2026-11-11): each map file the server uses, the places that load it (name, kind,
+        /// where players appear and face) and the missions whose blocks it is. Maps no place uses yet are left to the viewer, which lists every file.
+        /// </summary>
+        void WriteMaps(string devDir)
+        {
+            Directory.CreateDirectory(devDir);
+            var list = new List<string>();
+            foreach (var file in Zones.Maps.Where(z => !string.IsNullOrEmpty(z.File)).GroupBy(z => z.File))
+            {
+                var places = file.Select(z => (object)new Dictionary<string, object> { { "place", z.Id }, { "name", z.Name }, { "kind", z.Kind },
+                    { "spawn", new[] { z.X, z.Y, z.Z } }, { "facing", z.Dir } }).ToList();
+                var missions = new List<string>();
+                foreach (var z in file.Where(z => z.Kind == ZoneFiles.MissionKind))
+                    foreach (var g in Counters.Missions.Where(m => ZoneFiles.MapsOf(m.Quest).Any(x => x.Id == z.Id)).GroupBy(m => m.Group))
+                        missions.Add(g.Key + " block " + (z.Zone + 1) + " (" + string.Join(", ", g.Select(m => m.Rank).Distinct()) + ")");
+                var fields = new List<KeyValuePair<string, object>> {
+                    new KeyValuePair<string, object>("file", file.Key), new KeyValuePair<string, object>("places", places),
+                    new KeyValuePair<string, object>("missions", missions) };
+                list.Add("  {\n" + string.Join(",\n", fields.Select(f => "    " + json.Serialize(f.Key) + ": " + json.Serialize(f.Value))) + "\n  }");
+            }
+            File.WriteAllText(Path.Combine(devDir, MapsFile), JsonList(list));
+            Log.Info("maps: " + list.Count + " map files in " + Path.Combine(devDir, MapsFile));
+        }
+
+        /// <summary>
+        /// dev/Missions.json, for the Mission Importer: the enemies a mission can use, the lobbies a mission can start from and end in, the mission
+        /// counters, and every mission the server plays (the sheets' and the imported ones) with its blocks, enemy groups, boxes and doors.
+        /// </summary>
+        void WriteMissionsGuide(string devDir)
+        {
+            Directory.CreateDirectory(devDir);
+            object P(float x, float y, float z) => new[] { Math.Round(x, 1), Math.Round(y, 1), Math.Round(z, 1) };
+            var doc = new Dictionary<string, object>
+            {
+                { "about", "Written by the server at each start for the Mission Importer. Missions you import are in MongoDB's " + "<mongo_db>" + ImportedMissions.Database + " database." },
+                { "enemies", Zones.Enemies.Select(e => new Dictionary<string, object> { { "id", e.Id }, { "name", e.Name } }).ToList() },
+                { "lobbies", Zones.Maps.Where(m => m.Kind == "lobby").Select(m => new Dictionary<string, object> { { "id", m.Id }, { "name", m.Title }, { "file", m.File }, { "spawn", P(m.X, m.Y, m.Z) }, { "facing", m.Dir } }).ToList() },
+                { "counters", Counters.Rows.Where(c => c.List == "missions").Select(c => new Dictionary<string, object> { { "number", c.Number }, { "city", c.City }, { "name", c.Name.Replace("\n", " ") },
+                    { "place", Zones.Doors.Where(d => d.Counter == c.Number).Select(d => d.Place).FirstOrDefault() ?? "" } }).ToList() },
+                { "imported", ImportedMissions.Loaded.ToList() },
+                { "missions", Counters.Missions.GroupBy(m => m.Group).Select(g =>
+                    {
+                        var c = g.OrderBy(m => m.Quest).First();
+                        var maps = ZoneFiles.MapsOf(c.Quest);
+                        List<Counters.Mission> live;                // the levels and rewards the counter really gives (the database's rows), so a save over the mission keeps them
+                        try { live = Missions(c.City); } catch { live = new List<Counters.Mission>(); }
+                        Counters.Mission Live(Counters.Mission m) => live.FirstOrDefault(x => x.Id == m.Id) ?? m;
+                        List<Dictionary<string, object>> rows;      // the tracks the counter's C rank really plays (its row's music in the database)
+                        try { lock (gate) rows = mongo != null ? mongo.All(MissionsOf(c.City)) : new List<Dictionary<string, object>>(); } catch { rows = new List<Dictionary<string, object>>(); }
+                        var cDoc = rows.FirstOrDefault(d => Text(d, "_id") == c.Id);
+                        int Track(Zones.Map z)
+                        {
+                            var row = cDoc != null && cDoc.TryGetValue("music", out var mv) && mv is List<object> l ? l.OfType<Dictionary<string, object>>().FirstOrDefault(b => Text(b, "place") == z.Id) : null;
+                            return row != null && row.ContainsKey("track") ? Number(row, "track", z.Music) : z.Music;
+                        }
+                        var places = new HashSet<string>(maps.Select(m => m.Id));
+                        return new Dictionary<string, object>
+                        {
+                            { "name", g.Key }, { "city", c.City }, { "counter", c.Counter }, { "quest", c.Quest }, { "location", c.Location }, { "orders", c.Orders }, { "clearText", c.ClearText },
+                            { "imported", ImportedMissions.Loaded.Contains(g.Key) }, { "changed", ImportedMissions.Replaced.Contains(g.Key) },
+                            { "ranks", g.OrderBy(m => m.Quest).Select(Live).Select(m => new Dictionary<string, object> { { "rank", m.Rank }, { "quest", m.Quest }, { "title", m.Title }, { "requiredLevel", m.RequiredLevel }, { "enemyLevel", m.EnemyLevel },
+                                { "reward", m.Reward }, { "partyMin", m.PartyMin }, { "partyMax", m.PartyMax } }).ToList() },
+                            { "blocks", maps.Select(m => new Dictionary<string, object> { { "place", m.Id }, { "map", m.File }, { "title", m.Title }, { "spawn", P(m.X, m.Y, m.Z) }, { "facing", m.Dir }, { "music", Track(m) },
+                                { "quest", m.Quest }, { "zone", m.Zone }, { "area", m.Area }, { "mapId", m.MapId }, { "boss", Zones.Bosses.Any(b => b.Place == m.Id) } }).ToList() },
+                            { "enemies", Zones.Spawns.Where(s => places.Contains(s.Place)).Select(s => new Dictionary<string, object> { { "id", s.Id }, { "place", s.Place }, { "group", s.Group }, { "at", P(s.X, s.Y, s.Z) },
+                                { "facing", s.Ry }, { "wake", s.Trigger }, { "walk", s.Roam },
+                                { "waves", s.Waves.Select(w => new Dictionary<string, object> { { "formation", w.Formation }, { "delay", w.Delay },
+                                    { "enemies", w.Enemies.Select(e => new Dictionary<string, object> { { "enemy", e.Enemy }, { "count", e.Count } }).ToList() } }).ToList() } }).ToList() },
+                            { "boxes", maps.SelectMany(m => ZoneFiles.BoxesAt(m.Id)).Select(b => new Dictionary<string, object> { { "id", b.Id }, { "place", b.Place }, { "at", P(b.X, b.Y, b.Z) }, { "facing", b.Ry },
+                                { "model", b.Model }, { "hits", b.Hits }, { "dropTable", b.Table }, { "dropType", b.Type }, { "slot", b.Slot }, { "showFlag", b.ShowFlag } }).ToList() },
+                            { "doors", Zones.BlockDoors.Where(d => places.Contains(d.Place)).Select(d => new Dictionary<string, object> { { "id", d.Id }, { "place", d.Place },
+                                    { "kind", d.Ends == "finish" ? "end" : d.Ends == "cancel" ? "start" : d.Number == 1 ? "next" : "back" }, { "at", P(d.X, d.Y, d.Z) }, { "facing", d.Ry }, { "to", d.To },
+                                    { "arrive", P(d.ArriveX, d.ArriveY, d.ArriveZ) }, { "arriveFacing", d.ArriveDir }, { "entry", d.Entry }, { "ends", d.Ends } })
+
+                                .Concat(Zones.MapDoors.Where(d => places.Contains(d.Place)).Select(d => new Dictionary<string, object> { { "id", d.Id }, { "place", d.Place }, { "kind", "door" },
+                                    { "at", P(d.X, d.Y, d.Z) }, { "facing", d.Ry }, { "model", d.Model } }))
+                                .Concat(Zones.Teleporters.Where(d => places.Contains(d.Place)).Select(d => new Dictionary<string, object> { { "id", d.Id }, { "place", d.Place }, { "kind", "warp" },
+                                    { "at", P(d.X, d.Y, d.Z) }, { "facing", d.Ry }, { "arrive", P(d.ToX, d.ToY, d.ToZ) }, { "arriveFacing", d.ToDir }, { "radius", d.Radius } })).ToList() },
+                            { "rewards", Loot.RewardRows().Where(r => r.Mission == ImportedMissions.Slug(g.Key)).Select(r => new Dictionary<string, object> { { "rank", r.Rank }, { "item", r.Code.ToString("x8") }, { "name", r.Name } }).ToList() },
+                        };
+                    }).ToList() },
+            };
+            File.WriteAllText(Path.Combine(devDir, "Missions.json"), new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.Serialize(doc));
+            Log.Info("missions: " + Counters.Missions.Select(m => m.Group).Distinct().Count() + " missions (" + ImportedMissions.Loaded.Count + " imported) in " + Path.Combine(devDir, "Missions.json"));
+        }
+
+        const string NpcsFolder = "NPCs";
+
+        static string NpcFolder(string sex) { return sex == "female" ? "Female" : sex == "male" ? "Male" : "Special"; }
+        static string NpcType(string race) { return race == "human" ? "Human" : race == "newman" ? "Newman" : race == "beast" ? "Beast" : race == "CAST" ? "CAST" : race.Replace("special (", "Special ").TrimEnd(')'); }
+
+        /// <summary>One NPC model as an indented json object: its number first (what a clerk's model takes), then how it looks and where it is used.</summary>
+        string NpcJson(Shops.NpcModel n, string folder, string type, Dictionary<int, List<string>> usedBy)
+        {
+            var alike = Shops.NpcModels.Where(o => o.Look == n.Look && o.Model != n.Model).Select(o => o.Model).ToList();
+            var fields = new List<KeyValuePair<string, object>> {
+                new KeyValuePair<string, object>("model", n.Model), new KeyValuePair<string, object>("file", n.File),
+                new KeyValuePair<string, object>("folder", folder), new KeyValuePair<string, object>("type", type),
+                new KeyValuePair<string, object>("cap", n.Cap), new KeyValuePair<string, object>("hair", n.Hair), new KeyValuePair<string, object>("outfit", n.Outfit),
+                new KeyValuePair<string, object>("shopMoves", n.ShopMoves), new KeyValuePair<string, object>("lookAlikes", alike),
+                new KeyValuePair<string, object>("usedBy", usedBy.TryGetValue(n.Model, out var u) ? u : new List<string>()) };
+            return "  {\n" + string.Join(",\n", fields.Select(f => "    " + json.Serialize(f.Key) + ": " + json.Serialize(f.Value))) + "\n  }";
+        }
+
+        /// <summary>What one counter sells, in its order: the database's, or the sheet's without one.</summary>
+        public List<Shops.Item> ShopItems(Shops.Row counter)
+        {
+            var rows = Shops.Items.Where(i => i.Counter == counter.Id).ToList();
+            lock (gate)
+            {
+                if (shops != null)
+                {
+                    try
+                    {
+                        var docs = shops.All(ShopListOf(counter));
+                        if (docs.Count > 0) rows = docs.Select(d => FromShopDocument(d, counter.Id)).ToList();
+                    }
+                    catch (Exception e) { Log.Warn("MongoDB read failed, using the built-in shop items: " + e.Message); }
+                }
+            }
+            BagFile.Sells(rows);
+            return rows.OrderBy(i => i.Order).ToList();
+        }
+
+        /// <summary>One item of a counter: its name and price first, as the host reads and changes them; order is its place in the list, item its code.</summary>
+        static Dictionary<string, object> ToDocument(Shops.Item i)
+        {
+            return new Dictionary<string, object> {
+                { "_id", i.Id }, { "name", i.Name }, { "price", i.Price }, { "order", i.Order }, { "item", i.Code.ToString("x8") } };
+        }
+
+        static Shops.Item FromShopDocument(Dictionary<string, object> d, string counter)
+        {
+            return new Shops.Item {
+                Id = Str(d, "_id"), Counter = counter, Order = (int)Num(d, "order"), Code = Convert.ToUInt32(Str(d, "item"), 16), Name = Str(d, "name"), Price = (int)Num(d, "price") };
+        }
+
+        static Dictionary<string, object> ToDocument(Counters.Mission m)
+        {
+            return new Dictionary<string, object> {
+                { "_id", m.Id }, { "city", m.City }, { "counter", m.Counter }, { "mission", m.Group }, { "rank", m.Rank }, { "order", m.Order }, { "questId", m.Quest }, { "title", m.Title },
+                { "location", m.Location }, { "orders", m.Orders }, { "requiredLevel", m.RequiredLevel }, { "enemyLevel", m.EnemyLevel }, { "difficulty", m.Difficulty },
+                { "partyMin", m.PartyMin }, { "partyMax", m.PartyMax }, { "reward", m.Reward }, { "music", MusicDocuments(m) }, { "musicHowTo", MusicHowTo } };
+        }
+
+        const string MusicHowTo = "Each block plays its track. Change track to a number from dev/Music.json (onDisc true; 0 = no music); it plays from the next time the mission starts. name and file are only a reminder.";
+
+        /// <summary>A mission's music, one row a block: the zones sheet's track until someone changes it here.</summary>
+        static List<object> MusicDocuments(Counters.Mission m)
+        {
+            return ZoneFiles.MapsOf(m.Quest).Where(z => z.Kind == ZoneFiles.MissionKind).OrderBy(z => z.Zone).Select(z =>
+            {
+                var t = Zones.MusicTracks.FirstOrDefault(x => x.Track == z.Music);
+                return (object)new Dictionary<string, object> { { "block", z.Zone + 1 }, { "place", z.Id }, { "placeName", z.Name }, { "track", Math.Max(0, z.Music) },
+                    { "name", t?.Name ?? "no music" }, { "file", t?.File ?? "" } };
+            }).ToList();
+        }
+
+        /// <summary>
+        /// The track a mission's block plays, as its row in MongoDB says (creator 2026-11-11: change the music sent for a mission there): 0 for none,
+        /// -1 to use the zones sheet's (no database, no row, or a track the game's table doesn't have on the disc).
+        /// </summary>
+        public int MissionMusic(Counters.Mission m, Zones.Map map)
+        {
+            if (mongo == null) return -1;
+            try
+            {
+                Dictionary<string, object> doc;
+                lock (gate) doc = mongo.All(MissionsOf(m.City)).FirstOrDefault(d => Text(d, "_id") == m.Id);
+                if (doc == null || !doc.TryGetValue("music", out var v) || !(v is List<object> blocks)) return -1;
+                var row = blocks.OfType<Dictionary<string, object>>().FirstOrDefault(b => Text(b, "place") == map.Id);
+                if (row == null || !row.ContainsKey("track")) return -1;
+                int track = Number(row, "track", -1);
+                if (track == 0) { Log.Info(m.Title + " block " + (map.Zone + 1) + ": no music (MongoDB)"); return 0; }
+                var known = Zones.MusicTracks.FirstOrDefault(x => x.Track == track);
+                if (known == null || !known.OnDisc)
+                {
+                    Log.Warn(m.Title + " block " + (map.Zone + 1) + ": track " + track + (known == null ? " is not in the game's music table" : " (" + known.File + ") is not on the beta's disc") + "; playing the usual one");
+                    return -1;
+                }
+                Log.Info(m.Title + " block " + (map.Zone + 1) + " music: track " + track + " (" + known.Name + ", " + known.File + ") from MongoDB");
+                return track;
+            }
+            catch (Exception e) { Log.Warn("MongoDB read failed, mission music from the sheet: " + e.Message); return -1; }
+        }
+
+        static Counters.Mission FromMissionDocument(Dictionary<string, object> d)
+        {
+            return new Counters.Mission {
+                Id = Str(d, "_id"), City = Str(d, "city"), Counter = (int)Num(d, "counter"), Group = Str(d, "mission"), Rank = Str(d, "rank"), Order = (int)Num(d, "order"), Quest = (int)Num(d, "questId"),
+                Title = Str(d, "title"), Location = Str(d, "location"), Orders = Str(d, "orders"), RequiredLevel = (int)Num(d, "requiredLevel"), EnemyLevel = (int)Num(d, "enemyLevel"), Difficulty = (int)Num(d, "difficulty"),
+                PartyMin = (int)Num(d, "partyMin"), PartyMax = (int)Num(d, "partyMax"), Reward = (int)Num(d, "reward") };
+        }
+
+        string PathFor(string xuid)
+        {
+            foreach (var ch in Path.GetInvalidFileNameChars()) xuid = xuid.Replace(ch, '_');
+            return Path.Combine(dir, xuid + ".json");
+        }
+
+        /// <summary>Every account there is: MongoDB's, when on, and the json files'.</summary>
+        public List<string> AccountIds()
+        {
+            var ids = new List<string>();
+            if (mongo != null) ids.AddRange(mongo.All(mongo.Collection).Select(d => Str(d, "_id")).Where(x => x.Length > 0));
+            if (Directory.Exists(dir)) ids.AddRange(Directory.GetFiles(dir, "*.json").Select(f => Path.GetFileNameWithoutExtension(f)));
+            return ids.Distinct().ToList();
+        }
+
+        public Account LoadAccount(string xuid)
+        {
+            lock (gate)
+            {
+                Account a = null;
+                if (mongo != null)
+                {
+                    try
+                    {
+                        var d = mongo.FindById(xuid);
+                        if (d != null) a = FromDocument(d);
+                    }
+                    catch (Exception e) { Log.Warn("MongoDB read failed, using the json file: " + e.Message); }
+                }
+                if (a == null)
+                {
+                    var p = PathFor(xuid);
+                    if (File.Exists(p))
+                    {
+                        try { a = json.Deserialize<Account>(File.ReadAllText(p)); }
+                        catch (Exception e) { Log.Warn("account " + xuid + " unreadable, starting fresh: " + e.Message); }
+                    }
+                }
+                if (a == null) a = new Account { Xuid = xuid };
+                a.Xuid = xuid;
+                Save(a);
+                return a;
+            }
+        }
+
+        public void Save(Account a)
+        {
+            lock (gate)
+            {
+                a.LastLogin = DateTime.UtcNow;
+                var p = PathFor(a.Xuid);
+                WriteFile(p, json.Serialize(a));
+                if (mongo == null) return;
+                try { mongo.Replace(a.Xuid, ToDocument(a)); }
+                catch (Exception e) { Log.Warn("MongoDB write failed, the json file has it: " + e.Message); }
+            }
+        }
+
+        /// <summary>
+        /// The account's json file, swapped in whole. Something else reading it at that moment (a virus scan, a backup, the test players) used to
+        /// throw out of Save and end that player's connection (sixbot 2026-11-10); now it tries again for a moment, and at worst the save waits
+        /// for the next one (MongoDB, when on, still has it). Replace instead of delete-then-move, so the file is never missing.
+        /// </summary>
+        static void WriteFile(string p, string body)
+        {
+            const int Tries = 10;
+            for (int i = 1; i <= Tries; i++)
+            {
+                try
+                {
+                    File.WriteAllText(p + ".tmp", body);
+                    if (File.Exists(p)) File.Replace(p + ".tmp", p, null); else File.Move(p + ".tmp", p);
+                    return;
+                }
+                catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+                {
+                    if (i == Tries) { Log.Warn("could not write " + Path.GetFileName(p) + " after " + Tries + " tries (" + e.Message + "); the next save writes it"); return; }
+                    System.Threading.Thread.Sleep(20);
+                }
+            }
+        }
+
+        static Dictionary<string, object> ToDocument(Account a)
+        {
+            var chars = new List<object>();
+            foreach (var c in a.Characters)
+            {
+                var spots = new Dictionary<string, object>();
+                foreach (var s in c.Spots)
+                    spots[s.Key] = new Dictionary<string, object> { { "x", s.Value.X }, { "y", s.Value.Y }, { "z", s.Value.Z }, { "dir", s.Value.Dir } };
+                chars.Add(new Dictionary<string, object> {
+                    { "slot", c.Slot }, { "name", c.Name }, { "block", c.Block }, { "options", c.Options }, { "map", c.Map }, { "roomId", c.RoomId }, { "magName", c.MagName }, { "magText", c.MagText }, { "palette", c.Palette },
+                    { "x", c.X }, { "y", c.Y }, { "z", c.Z }, { "dir", c.Dir }, { "spots", spots }, { "meseta", c.Meseta }, { "level", c.Level }, { "exp", c.Exp }, { "nextItem", c.NextItem }, { "created", c.Created },
+                    { "classPoints", c.ClassPoints.Select(v => (object)v).ToList() }, { "restored", c.Restored.Select(v => (object)v).ToList() }, { "classPending", c.ClassPending },
+                    { "items", c.Items.Select(i => (object)new Dictionary<string, object> { { "id", i.Id }, { "code", i.Code }, { "count", i.Count }, { "type", i.Type }, { "equipped", i.Equipped }, { "ppUsed", i.PpUsed }, { "name", i.Name }, { "technics", i.Technics.Select(v => (object)v).ToList() }, { "details", BagFile.Describe(i, c) } }).ToList() },
+                    { "arts", c.Arts.Select(x => (object)new Dictionary<string, object> { { "code", x.Code }, { "name", x.Name }, { "level", x.Level }, { "exp", x.Exp }, { "percent", BagFile.ArtPercent(c, x) } }).ToList() } });
+            }
+            return new Dictionary<string, object> {
+                { "_id", a.Xuid }, { "gamertag", a.Gamertag }, { "lastLogin", a.LastLogin }, { "characters", chars } };
+        }
+
+        static Account FromDocument(Dictionary<string, object> d)
+        {
+            var a = new Account { Xuid = Str(d, "_id"), Gamertag = Str(d, "gamertag") };
+            if (d.TryGetValue("lastLogin", out var l) && l is DateTime dt) a.LastLogin = dt;
+            if (d.TryGetValue("characters", out var cs) && cs is List<object> list)
+            {
+                foreach (var o in list)
+                {
+                    if (!(o is Dictionary<string, object> c)) continue;
+                    var character = new Character {
+                        Slot = (int)Num(c, "slot"), Name = Str(c, "name"), Block = Str(c, "block"), Options = Str(c, "options"), Map = Str(c, "map"), RoomId = (long)Num(c, "roomId"), MagName = Str(c, "magName"), MagText = Str(c, "magText"), Palette = Str(c, "palette"),
+                        X = (float)Num(c, "x"), Y = (float)Num(c, "y"), Z = (float)Num(c, "z"), Dir = (float)Num(c, "dir"), Meseta = (long)Num(c, "meseta"), Level = Math.Max((int)Num(c, "level"), 1), Exp = (long)Num(c, "exp"), NextItem = Math.Max((long)Num(c, "nextItem"), 0x1000),
+                        Created = c.TryGetValue("created", out var t) && t is DateTime ct ? ct : DateTime.UtcNow,
+                        ClassPending = c.TryGetValue("classPending", out var cp0) && cp0 is bool pending && pending };
+                    if (c.TryGetValue("spots", out var sp) && sp is Dictionary<string, object> spots)
+                        foreach (var e in spots)
+                            if (e.Value is Dictionary<string, object> v)
+                                character.Spots[e.Key] = new Spot { X = (float)Num(v, "x"), Y = (float)Num(v, "y"), Z = (float)Num(v, "z"), Dir = (float)Num(v, "dir") };
+                    if (c.TryGetValue("restored", out var rs) && rs is List<object> given)
+                        character.Restored.AddRange(given.Select(v => Convert.ToString(v)));
+                    if (c.TryGetValue("classPoints", out var cp) && cp is List<object> points)
+                        character.ClassPoints.AddRange(points.Select(v => Convert.ToInt32(v)));
+                    if (c.TryGetValue("items", out var it) && it is List<object> items)
+                        foreach (var i in items)
+                            if (i is Dictionary<string, object> v)
+                                character.Items.Add(new BagItem { Id = (long)Num(v, "id"), Code = (long)Num(v, "code"), Count = (int)Num(v, "count"), Type = (int)Num(v, "type"), Equipped = (int)Num(v, "equipped"), PpUsed = (int)Num(v, "ppUsed"), Name = Str(v, "name"),
+                                    Technics = v.TryGetValue("technics", out var tv) && tv is List<object> tl ? tl.Select(x => Convert.ToInt32(x)).ToList() : new List<int>() });
+                    if (c.TryGetValue("arts", out var ar) && ar is List<object> arts)
+                        foreach (var x in arts)
+                            if (x is Dictionary<string, object> v)
+                                character.Arts.Add(new KnownArt { Code = (long)Num(v, "code"), Name = Str(v, "name"), Level = Math.Max(1, (int)Num(v, "level")), Exp = (long)Num(v, "exp") });
+                    a.Characters.Add(character);
+                }
+            }
+            return a;
+        }
+
+        static string Str(Dictionary<string, object> d, string k) { return d.TryGetValue(k, out var v) && v != null ? v.ToString() : ""; }
+        static double Num(Dictionary<string, object> d, string k) { return d.TryGetValue(k, out var v) && v != null ? Convert.ToDouble(v) : 0; }
+    }
+}

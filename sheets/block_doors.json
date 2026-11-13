@@ -1,0 +1,880 @@
+{
+ "sheet": "block_doors",
+ "about": "The doors between the blocks of a mission. One row = one TObjColliGoalWithEvent (class 6 type 27, 0x6C bytes of parameters, kind 0 at +2), generated into Zones.BlockDoors. When a player reaches it the game runs them in, fades, finds the warp row for this zone, map and number in quest.ynr (0x18 bytes: where from, where to, 82302D30), shows the target's title and sends 0807, so the server has nothing to watch. pos: just in front of the door in map_doors, or just behind it when that door needs a key. ry: the way the player runs, 90 = +x, 180 = -z, 270 = -x. number: the door's own number, unique in its place. to and entry: where it leads; an entry other than the target's own row in zones.json gets an entrance of its own at arrive, facing arrive_dir. arrive must stay clear of the far door's box, or the player walks straight back. box, move, camera_box, camera_move, anim: as in doors.json. A door may lead out of its quest only to a lobby entrance 0: going through it ends the mission. ends: what a door that leaves its quest for a lobby does to the mission: finish (the mission is over, Mission end) or cancel (cancelled for everyone in it, each back at the counter door they came in by); none for doors inside the mission.",
+ "columns": [
+  "id",
+  "place",
+  "number",
+  "pos",
+  "ry",
+  "to",
+  "ends",
+  "entry",
+  "arrive",
+  "arrive_dir",
+  "anim",
+  "box",
+  "move",
+  "camera_box",
+  "camera_move",
+  "purpose",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "block-1-end",
+   "place": "unsafe-passage-1",
+   "number": 1,
+   "pos": [
+    -620.0,
+    0.0,
+    -800.0
+   ],
+   "ry": 270.0,
+   "to": "unsafe-passage-2",
+   "ends": "none",
+   "entry": 0,
+   "arrive": [
+    575.0,
+    0.0,
+    320.0
+   ],
+   "arrive_dir": 270.0,
+   "anim": 2,
+   "box": [
+    10.0,
+    48.0,
+    30.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "purpose": "West end of block 1: on to block 2",
+   "source": "creator's C rank video 4:17: the player reaches this door, 'Block 2' fades in and Now Loading plays; the minimap shows the second of the two doors in the west corridor; corridor measured from collision.ynr"
+  },
+  {
+   "id": "block-1-start",
+   "place": "unsafe-passage-1",
+   "number": 2,
+   "pos": [
+    160.0,
+    0.0,
+    1205.0
+   ],
+   "ry": 0.0,
+   "to": "colony-4",
+   "ends": "cancel",
+   "entry": 0,
+   "arrive": [
+    0.0,
+    280.0,
+    -1450.0
+   ],
+   "arrive_dir": 180.0,
+   "anim": 2,
+   "box": [
+    10.0,
+    48.0,
+    30.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "purpose": "South end of block 1, the door the mission starts at (45 behind the start, as block 2's and 3's back doors are): walking back through it cancels the mission for everyone in it and takes them to Clyez City 4F at the mission counter's door (the door each came in by). The game warps to 4F's entrance 0; the server places the player at the counter door's back spot",
+   "source": "creator (2026-11-06): going back to the starting door in block 1 should bring them to 4F at the door they entered and cancel the mission for the entire party. Floor of sn1200 ends at z 1205 (x 110-210), scratch/map/spot.py"
+  },
+  {
+   "id": "block-2-back",
+   "place": "unsafe-passage-2",
+   "number": 2,
+   "pos": [
+    620.0,
+    0.0,
+    320.0
+   ],
+   "ry": 90.0,
+   "to": "unsafe-passage-1",
+   "ends": "none",
+   "entry": 1,
+   "arrive": [
+    -575.0,
+    0.0,
+    -800.0
+   ],
+   "arrive_dir": 90.0,
+   "anim": 2,
+   "box": [
+    10.0,
+    48.0,
+    30.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "purpose": "East end of block 2: back to block 1",
+   "source": "creator's C rank video 6:29: a door walked back through returns to the block before it; corridor measured from collision.ynr"
+  },
+  {
+   "id": "block-2-end",
+   "place": "unsafe-passage-2",
+   "number": 1,
+   "pos": [
+    -160.0,
+    0.0,
+    -665.0
+   ],
+   "ry": 180.0,
+   "to": "unsafe-passage-3",
+   "ends": "none",
+   "entry": 0,
+   "arrive": [
+    0.0,
+    0.0,
+    410.0
+   ],
+   "arrive_dir": 180.0,
+   "anim": 2,
+   "box": [
+    10.0,
+    48.0,
+    30.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "purpose": "North end of block 2, behind the red door: on to block 3",
+   "source": "creator's C rank video 6:23: 'Block 3' fades in at this door, and block 3 opens in the stem of the T on the minimap"
+  },
+  {
+   "id": "block-3-back",
+   "place": "unsafe-passage-3",
+   "number": 2,
+   "pos": [
+    0.0,
+    0.0,
+    460.0
+   ],
+   "ry": 0.0,
+   "to": "unsafe-passage-2",
+   "ends": "none",
+   "entry": 1,
+   "arrive": [
+    -160.0,
+    0.0,
+    -580.0
+   ],
+   "arrive_dir": 0.0,
+   "anim": 2,
+   "box": [
+    10.0,
+    48.0,
+    30.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "purpose": "South end of block 3: back to block 2",
+   "source": "creator's C rank video 6:29: walking back south from the arrival loads block 2 at about z 450; corridor measured from collision.ynr"
+  },
+  {
+   "id": "block-3-end",
+   "place": "unsafe-passage-3",
+   "number": 1,
+   "pos": [
+    160.0,
+    0.0,
+    -1145.0
+   ],
+   "ry": 180.0,
+   "to": "transfer-terminal",
+   "ends": "finish",
+   "entry": 0,
+   "arrive": [
+    0.0,
+    0.0,
+    -250.0
+   ],
+   "arrive_dir": 0.0,
+   "anim": 2,
+   "box": [
+    10.0,
+    48.0,
+    30.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "purpose": "North end of block 3, behind the red door: the mission ends and the player goes on to the Linear Line Transfer Terminal (a city lobby)",
+   "source": "creator (2026-11-05): Unsafe Passage goes to 'Linear Line: Transfer Terminal', map 9001 (xf_sn_cg9001_00); creator's videos show the loading title and the terminal after this door; 2026-11-10 creator: crash after finishing Unsafe Passage in a party. Logs 17:43 and 18:46: every game that reached the terminal as a 4th mission block (quest 1000000 zone 3) froze or died within 20 s; the game loads cg9001 as a lobby (0815), so it is now a city lobby like raffon-base and block-3-end finishes the mission"
+  },
+  {
+   "id": "mc-1-start",
+   "place": "mad-creatures-1",
+   "number": 2,
+   "pos": [
+    -1230.0,
+    -1.0,
+    -720.0
+   ],
+   "ry": 270.0,
+   "to": "parum-3",
+   "ends": "cancel",
+   "entry": 0,
+   "arrive": [
+    -400.0,
+    5.5,
+    0.0
+   ],
+   "arrive_dir": 90.0,
+   "anim": 2,
+   "box": [
+    10.0,
+    48.0,
+    30.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "purpose": "West edge of the first room of block 1, behind the start: back to the flyer base",
+   "source": "walkable ground of collision.ynr, rock ridges (triangle flag 0x20FFEC) left out (scratch7/open.py); the creator was stuck in rock at the old block 1 start"
+  },
+  {
+   "id": "mc-1-end",
+   "place": "mad-creatures-1",
+   "number": 1,
+   "pos": [
+    1920.0,
+    -84.0,
+    -170.0
+   ],
+   "ry": 180.0,
+   "to": "mad-creatures-2",
+   "ends": "none",
+   "entry": 0,
+   "arrive": [
+    -180.0,
+    0.0,
+    990.0
+   ],
+   "arrive_dir": 180.0,
+   "anim": 2,
+   "box": [
+    10.0,
+    60.0,
+    30.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "purpose": "Block 1 ends where the long east corridor turns north into a dead end at the map edge: on to block 2",
+   "source": "creator 2026-11-08: block 1's doorway didn't take them on; the 0.6.57 trigger sat in open grass ~70 off the path (box half widths only 48 across). Moved to the corridor's dead end (x 1900-1940, z -200), where the creator ran; corridor ~60 wide, walkable per scratch7/open.py"
+  },
+  {
+   "id": "mc-2-back",
+   "place": "mad-creatures-2",
+   "number": 2,
+   "pos": [
+    -50.0,
+    30.0,
+    1300.0
+   ],
+   "ry": 0.0,
+   "to": "mad-creatures-1",
+   "ends": "none",
+   "entry": 1,
+   "arrive": [
+    1920.0,
+    -84.0,
+    -60.0
+   ],
+   "arrive_dir": 0.0,
+   "anim": 2,
+   "box": [
+    10.0,
+    48.0,
+    30.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "purpose": "South end of block 2: back to block 1",
+   "source": "walkable ground of collision.ynr, rock ridges (triangle flag 0x20FFEC) left out (scratch7/open.py); the creator was stuck in rock at the old block 1 start"
+  },
+  {
+   "id": "mc-2-end",
+   "place": "mad-creatures-2",
+   "number": 1,
+   "pos": [
+    -150.0,
+    -24.2,
+    -965.0
+   ],
+   "ry": 270.0,
+   "to": "mad-creatures-3",
+   "ends": "none",
+   "entry": 0,
+   "arrive": [
+    -390.0,
+    18.3,
+    -720.0
+   ],
+   "arrive_dir": 90.0,
+   "anim": 2,
+   "box": [
+    10.0,
+    40.0,
+    30.0,
+    30.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "purpose": "Block 2's way on to block 3: the yellow pad in the north dead end, behind door-mc2-north",
+   "source": "creator 2026-11-08 (after the 0.6.60 pads worked): the yellow pad goes to the end of the cave; where it was becomes the way to block 3, behind a door that opens with a key the ridge fight leaves; the old trigger (1430,18.8,240) was on the cave's ceiling, above the cave end at y -43"
+  },
+  {
+   "id": "mc-3-back",
+   "place": "mad-creatures-3",
+   "number": 2,
+   "pos": [
+    -700.0,
+    24.0,
+    -740.0
+   ],
+   "ry": 270.0,
+   "to": "mad-creatures-2",
+   "ends": "none",
+   "entry": 1,
+   "arrive": [
+    -60.0,
+    -24.0,
+    -955.0
+   ],
+   "arrive_dir": 90.0,
+   "anim": 2,
+   "box": [
+    10.0,
+    48.0,
+    30.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "purpose": "West corridor of block 3: back to block 2",
+   "source": "walkable ground of collision.ynr, rock ridges (triangle flag 0x20FFEC) left out (scratch7/open.py); the creator was stuck in rock at the old block 1 start"
+  },
+  {
+   "id": "mc-3-end",
+   "place": "mad-creatures-3",
+   "number": 1,
+   "pos": [
+    1680.0,
+    0.0,
+    -135.0
+   ],
+   "ry": 0.0,
+   "to": "raffon-base",
+   "ends": "finish",
+   "entry": 0,
+   "arrive": [
+    -240.0,
+    30.0,
+    170.0
+   ],
+   "arrive_dir": 180.0,
+   "anim": 2,
+   "box": [
+    10.0,
+    40.0,
+    30.0,
+    25.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "purpose": "Block 3's end: the tip of the stub at the east end, behind door-mc3-east: mission end, to the Raffon Field Base",
+   "source": "creator 2026-11-08 (0.6.62 run): killing block 3's last enemies leaves a key that opens a door where the creator stood, and from there you go to the Raffon Field Base; the creator stood at the tip of the stub at block 3's east end (1658..1664, 0, -125..-197); stub x 1660-1700, z -200..-120, floor y 0, off the corridor z -260..-220 (collision.ynr)"
+  },
+  {
+   "id": "po-1-start",
+   "place": "plains-overlord-1",
+   "number": 2,
+   "pos": [
+    200.0,
+    -31.7,
+    1447.0
+   ],
+   "ry": 90.0,
+   "to": "raffon-base",
+   "ends": "cancel",
+   "entry": 0,
+   "arrive": [
+    -240.0,
+    30.0,
+    170.0
+   ],
+   "arrive_dir": 180.0,
+   "anim": 2,
+   "box": [
+    10.0,
+    50.0,
+    40.0,
+    30.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "purpose": "South tip of block 1, behind the start: back to the Field Base",
+   "source": "corridor tips found by scratch8/ends.py; placed on ground reachable from the block start in collision.ynr (scratch8/spots.py: steps under 12, rock ridges left out)"
+  },
+  {
+   "id": "po-1-end",
+   "place": "plains-overlord-1",
+   "number": 1,
+   "pos": [
+    275.0,
+    36.3,
+    -1948.0
+   ],
+   "ry": 180.0,
+   "to": "plains-overlord-2",
+   "ends": "none",
+   "entry": 0,
+   "arrive": [
+    235.0,
+    -29.1,
+    -975.0
+   ],
+   "arrive_dir": 270.0,
+   "anim": 2,
+   "box": [
+    10.0,
+    50.0,
+    40.0,
+    30.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "purpose": "North tip of block 1: on to block 2",
+   "source": "corridor tips found by scratch8/ends.py; placed on ground reachable from the block start in collision.ynr (scratch8/spots.py: steps under 12, rock ridges left out)"
+  },
+  {
+   "id": "po-2-back",
+   "place": "plains-overlord-2",
+   "number": 2,
+   "pos": [
+    500.0,
+    -34.3,
+    -1170.0
+   ],
+   "ry": 90.0,
+   "to": "plains-overlord-1",
+   "ends": "none",
+   "entry": 1,
+   "arrive": [
+    465.0,
+    35.7,
+    -1843.0
+   ],
+   "arrive_dir": 0.0,
+   "anim": 2,
+   "box": [
+    10.0,
+    50.0,
+    40.0,
+    30.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "purpose": "East tip of block 2, behind the start: back to block 1",
+   "source": "corridor tips found by scratch8/ends.py; placed on ground reachable from the block start in collision.ynr (scratch8/spots.py: steps under 12, rock ridges left out)"
+  },
+  {
+   "id": "po-2-end",
+   "place": "plains-overlord-2",
+   "number": 1,
+   "pos": [
+    -520.0,
+    60.0,
+    985.0
+   ],
+   "ry": 90.0,
+   "to": "plains-overlord-3",
+   "ends": "none",
+   "entry": 0,
+   "arrive": [
+    -1310.0,
+    17.5,
+    -395.0
+   ],
+   "arrive_dir": 90.0,
+   "anim": 2,
+   "box": [
+    10.0,
+    50.0,
+    40.0,
+    30.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "purpose": "South west tip of block 2: on to block 3",
+   "source": "corridor tips found by scratch8/ends.py; placed on ground reachable from the block start in collision.ynr (scratch8/spots.py: steps under 12, rock ridges left out)"
+  },
+  {
+   "id": "po-3-back",
+   "place": "plains-overlord-3",
+   "number": 2,
+   "pos": [
+    -1595.0,
+    7.4,
+    -600.0
+   ],
+   "ry": 0.0,
+   "to": "plains-overlord-2",
+   "ends": "none",
+   "entry": 1,
+   "arrive": [
+    -700.0,
+    55.1,
+    725.0
+   ],
+   "arrive_dir": 180.0,
+   "anim": 2,
+   "box": [
+    10.0,
+    50.0,
+    40.0,
+    30.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "purpose": "West tip of block 3, behind the start: back to block 2",
+   "source": "corridor tips found by scratch8/ends.py; placed on ground reachable from the block start in collision.ynr (scratch8/spots.py: steps under 12, rock ridges left out)"
+  },
+  {
+   "id": "po-3-end",
+   "place": "plains-overlord-3",
+   "number": 1,
+   "pos": [
+    25.0,
+    40.3,
+    -1460.0
+   ],
+   "ry": 90.0,
+   "to": "plains-overlord-4",
+   "ends": "none",
+   "entry": 0,
+   "arrive": [
+    18.0,
+    0.0,
+    620.0
+   ],
+   "arrive_dir": 180.0,
+   "anim": 2,
+   "box": [
+    10.0,
+    50.0,
+    40.0,
+    30.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "purpose": "North tip of block 3, on the yellow pad: into De Ragan's nest",
+   "source": "corridor tips found by scratch8/ends.py; placed on ground reachable from the block start in collision.ynr (scratch8/spots.py: steps under 12, rock ridges left out)"
+  },
+  {
+   "id": "po-4-end",
+   "place": "plains-overlord-4",
+   "number": 1,
+   "pos": [
+    1048.0,
+    0.0,
+    -240.0
+   ],
+   "ry": 135.0,
+   "to": "raffon-base",
+   "ends": "finish",
+   "entry": 0,
+   "arrive": [
+    -240.0,
+    30.0,
+    170.0
+   ],
+   "arrive_dir": 180.0,
+   "anim": 2,
+   "box": [
+    10.0,
+    50.0,
+    40.0,
+    30.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "purpose": "Tip of the nest's east corridor, behind the door that opens when De Ragan falls: mission end, back to the Field Base",
+   "source": "corridor tips found by scratch8/ends.py; placed on ground reachable from the block start in collision.ynr (scratch8/spots.py: steps under 12, rock ridges left out)"
+  }
+ ]
+}

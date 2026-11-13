@@ -1,0 +1,398 @@
+{
+ "sheet": "exits",
+ "about": "Spots that send a player to another place when they walk into them. One row = one exit, generated into Zones.Exits. The server watches each player's position and starts the same trip a cube's list does, so nothing is added to the map. A player is in an exit when they are within radius of at (x and z only) and at height low or above. They arrive at arrive, facing dir degrees (0 = towards +z). Heights and landings come from each floor's LndRoute.rel: the 1F stairs climb from y 4-7 at z -450 to y 51 at z -576; 2F is y 80, its stair landings at (+-200,80,-696). The 2F stairs run up the middle of the floor from y 80 at z -815 to y 131.5 at z -920, where 2F's map ends; 3F's map carries the same stairs on from y 150 at z -960 to its landing at y 180 near z -1056. The 3F stairs run up the middle from y 180 at z -1195 to y 231.6 at z -1301, where 3F's map ends; 4F's map carries them on to its landing at y 280 near z -1400.",
+ "columns": [
+  "id",
+  "place",
+  "at",
+  "radius",
+  "low",
+  "to",
+  "arrive",
+  "dir",
+  "purpose",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "stairs-up-east",
+   "place": "colony-1",
+   "at": [
+    200.0,
+    40.0,
+    -530.0
+   ],
+   "radius": 60.0,
+   "low": 30.0,
+   "to": "colony-2",
+   "arrive": [
+    200.0,
+    80.0,
+    -730.0
+   ],
+   "dir": 180.0,
+   "purpose": "Upper half of the east stairs on 1F: up to the east landing of 2F",
+   "source": "cg0001 LndRoute nodes (192,34.7,-520) (200,47.3,-552), cg0002 nodes (200,80,-696) (192,80,-760)"
+  },
+  {
+   "id": "stairs-up-west",
+   "place": "colony-1",
+   "at": [
+    -200.0,
+    40.0,
+    -530.0
+   ],
+   "radius": 60.0,
+   "low": 30.0,
+   "to": "colony-2",
+   "arrive": [
+    -200.0,
+    80.0,
+    -730.0
+   ],
+   "dir": 180.0,
+   "purpose": "Upper half of the west stairs on 1F: up to the west landing of 2F",
+   "source": "cg0001 LndRoute nodes (-192,31.5,-512) (-192,47.8,-552), cg0002 nodes (-200,80,-696) (-200,80,-760)"
+  },
+  {
+   "id": "stairs-down-east",
+   "place": "colony-2",
+   "at": [
+    200.0,
+    80.0,
+    -690.0
+   ],
+   "radius": 22.0,
+   "low": 70.0,
+   "to": "colony-1",
+   "arrive": [
+    136.0,
+    0.0,
+    -400.0
+   ],
+   "dir": 0.0,
+   "purpose": "East landing of 2F: down to the foot of the east stairs on 1F",
+   "source": "cg0002 node (200,80,-696), cg0001 node (136,0,-400) radius 64"
+  },
+  {
+   "id": "stairs-down-west",
+   "place": "colony-2",
+   "at": [
+    -200.0,
+    80.0,
+    -690.0
+   ],
+   "radius": 22.0,
+   "low": 70.0,
+   "to": "colony-1",
+   "arrive": [
+    -104.0,
+    0.0,
+    -424.0
+   ],
+   "dir": 0.0,
+   "purpose": "West landing of 2F: down to the foot of the west stairs on 1F",
+   "source": "cg0002 node (-200,80,-696), cg0001 node (-104,0,-424) radius 122"
+  },
+  {
+   "id": "stairs-up-3f",
+   "place": "colony-2",
+   "at": [
+    0.0,
+    110.0,
+    -890.0
+   ],
+   "radius": 60.0,
+   "low": 105.0,
+   "to": "colony-3",
+   "arrive": [
+    8.0,
+    180.0,
+    -1075.0
+   ],
+   "dir": 180.0,
+   "purpose": "Upper half of the middle stairs on 2F: up to the landing of 3F",
+   "source": "creator's climb in 0.3.9 from (3.8,89.7,-838.6) to (4.5,131.5,-920.8); cg0003 nodes (8,180,-1056) radius 50.6, (24,180,-1104) radius 91.2"
+  },
+  {
+   "id": "stairs-down-3f",
+   "place": "colony-3",
+   "at": [
+    0.0,
+    160.0,
+    -950.0
+   ],
+   "radius": 60.0,
+   "low": 140.0,
+   "to": "colony-2",
+   "arrive": [
+    0.0,
+    80.0,
+    -790.0
+   ],
+   "dir": 0.0,
+   "purpose": "Lower half of the stairs on 3F: down to the foot of the middle stairs on 2F",
+   "source": "cg0003 nodes (0,150,-960) (0,174,-1008), cg0002 nodes (0,80,-808) (16,80,-776)"
+  },
+  {
+   "id": "stairs-up-4f",
+   "place": "colony-3",
+   "at": [
+    0.0,
+    210.0,
+    -1270.0
+   ],
+   "radius": 60.0,
+   "low": 205.0,
+   "to": "colony-4",
+   "arrive": [
+    0.0,
+    280.0,
+    -1450.0
+   ],
+   "dir": 180.0,
+   "purpose": "Upper half of the middle stairs on 3F: up to the landing of 4F",
+   "source": "creator's climb in 0.3.10 from (-3.8,185.3,-1210.3) to (-3.2,231.8,-1300.4); cg0004 nodes (0,280,-1424) radius 75.5, (0,280,-1560) radius 201.6"
+  },
+  {
+   "id": "stairs-down-4f",
+   "place": "colony-4",
+   "at": [
+    0.0,
+    240.0,
+    -1310.0
+   ],
+   "radius": 60.0,
+   "low": 215.0,
+   "to": "colony-3",
+   "arrive": [
+    0.0,
+    180.0,
+    -1175.0
+   ],
+   "dir": 0.0,
+   "purpose": "Lower half of the stairs on 4F: down to the foot of the middle stairs on 3F",
+   "source": "cg0004 nodes (0,228.6,-1296) (0,280,-1424), cg0003 nodes (0,180,-1192) (16,180,-1160)"
+  },
+  {
+   "id": "parum-door",
+   "place": "colony-4",
+   "at": [
+    -480.0,
+    280.0,
+    -1050.0
+   ],
+   "radius": 30.0,
+   "low": 270.0,
+   "to": "parum-1",
+   "arrive": [
+    0.0,
+    0.0,
+    220.0
+   ],
+   "dir": 180.0,
+   "purpose": "West doorway at the south end of 4F, under the blue sign: on to Parum Central",
+   "source": "creator (2026-11-05): the doorway with the blue sign over it on 4F leads to Parum Central; the creator walked into the west doorway at the south end of 4F (server log 22:37, x -480 z -1070). cg0004 collision.ynr: that corridor is floor y 280 from x -400 to about -500, z -1090 to -1010. Parum's city is area 3 'cx' (cy holds Neudaiz's Yohmei and Kyodan pieces); cx0001 is a round plaza, floor y 0, with a ramp up to a south entrance (z 260 to 420)"
+  },
+  {
+   "id": "parum-back",
+   "place": "parum-1",
+   "at": [
+    0.0,
+    22.0,
+    410.0
+   ],
+   "radius": 40.0,
+   "low": 15.0,
+   "to": "colony-4",
+   "arrive": [
+    -320.0,
+    280.0,
+    -1050.0
+   ],
+   "dir": 90.0,
+   "purpose": "Top of Parum Central's south ramp: back to the blue-sign doorway on Colony 4F",
+   "source": "creator (2026-11-05): the doorway with the blue sign over it on 4F leads to Parum Central; the creator walked into the west doorway at the south end of 4F (server log 22:37, x -480 z -1070). cg0004 collision.ynr: that corridor is floor y 280 from x -400 to about -500, z -1090 to -1010. Parum's city is area 3 'cx' (cy holds Neudaiz's Yohmei and Kyodan pieces); cx0001 is a round plaza, floor y 0, with a ramp up to a south entrance (z 260 to 420). 0.6.31 landed at x -380 inside the solid block in the middle of the doorway (cg0004 walls from x -400 to -360 round z -1057; the creator stuck there), so the arrival is x -320"
+  },
+  {
+   "id": "parum-shops",
+   "place": "parum-1",
+   "at": [
+    -485.0,
+    5.5,
+    0.0
+   ],
+   "radius": 25.0,
+   "low": 0.0,
+   "to": "parum-2",
+   "arrive": [
+    480.0,
+    5.0,
+    0.0
+   ],
+   "dir": 270.0,
+   "purpose": "End of Parum Central's west walkway, under the orange sign: on to the shopping district",
+   "source": "creator (2026-11-05): in Parum Central the walkway with the orange sign leads to Parum's shopping district; in 0.6.32 the creator walked to the end of the west walkway (x -493, z 3). cx0002 is the shopping district (its scene has sn_xxx_shoparea; cx0100 holds the shop interiors). cx0001 west walkway floor y 5.5, z -40 to 40, ends at x -495; cx0002 east corridor floor y 5, z -40 to 40, x 460 to 600. Landing spots at least 41 from any wall in collision.ynr"
+  },
+  {
+   "id": "parum-shops-back",
+   "place": "parum-2",
+   "at": [
+    585.0,
+    5.0,
+    0.0
+   ],
+   "radius": 25.0,
+   "low": 0.0,
+   "to": "parum-1",
+   "arrive": [
+    -400.0,
+    5.5,
+    0.0
+   ],
+   "dir": 90.0,
+   "purpose": "East end of the shopping district's corridor: back to Parum Central's west walkway",
+   "source": "creator (2026-11-05): in Parum Central the walkway with the orange sign leads to Parum's shopping district; in 0.6.32 the creator walked to the end of the west walkway (x -493, z 3). cx0002 is the shopping district (its scene has sn_xxx_shoparea; cx0100 holds the shop interiors). cx0001 west walkway floor y 5.5, z -40 to 40, ends at x -495; cx0002 east corridor floor y 5, z -40 to 40, x 460 to 600. Landing spots at least 41 from any wall in collision.ynr"
+  },
+  {
+   "id": "parum-grm-door",
+   "place": "parum-2",
+   "at": [
+    -570.0,
+    0.0,
+    -243.0
+   ],
+   "radius": 25.0,
+   "low": -10.0,
+   "to": "parum-grm",
+   "arrive": [
+    0.0,
+    0.0,
+    160.0
+   ],
+   "dir": 180.0,
+   "purpose": "North-west end of Parum's shopping district: into the GRM shop",
+   "source": "creator (2026-11-05): the walkway at the far end of Parum's shopping district, where the creator stopped in 0.6.33 (x -574 z -247, the north-west diagonal), is the entrance to the GRM shop. cx0200 is a single showroom (display stands, one entrance corridor south at x -25..25, z 200..280, floor y 0); cx0100 holds three shops in a row (mix, parts, wear). cx0002's north-west walkway floor y 0 ends about x -580 z -245. Landing spots 30 or more from any wall"
+  },
+  {
+   "id": "parum-grm-back",
+   "place": "parum-grm",
+   "at": [
+    0.0,
+    0.0,
+    270.0
+   ],
+   "radius": 20.0,
+   "low": -10.0,
+   "to": "parum-2",
+   "arrive": [
+    -520.0,
+    0.0,
+    -200.0
+   ],
+   "dir": 45.0,
+   "purpose": "South end of the GRM shop's entrance corridor: back out to the shopping district",
+   "source": "creator (2026-11-05): the walkway at the far end of Parum's shopping district, where the creator stopped in 0.6.33 (x -574 z -247, the north-west diagonal), is the entrance to the GRM shop. cx0200 is a single showroom (display stands, one entrance corridor south at x -25..25, z 200..280, floor y 0); cx0100 holds three shops in a row (mix, parts, wear). cx0002's north-west walkway floor y 0 ends about x -580 z -245. Landing spots 30 or more from any wall"
+  },
+  {
+   "id": "parum-flyer",
+   "place": "parum-1",
+   "at": [
+    485.0,
+    5.5,
+    0.0
+   ],
+   "radius": 25.0,
+   "low": 0.0,
+   "to": "parum-3",
+   "arrive": [
+    -400.0,
+    5.5,
+    0.0
+   ],
+   "dir": 90.0,
+   "purpose": "End of Parum Central's east walkway (the right doorway): on to the flyer base",
+   "source": "creator (2026-11-07): Parum Central's right doorway leads to Parum's flyer map, with a staircase up to a mission counter and a long walkway to a Guardians building. cx0003 (scene sn_xxx_guardarea) is that map: a west entrance corridor floor y 5.5 from x -471 to -300, z -40 to 40, a plaza at y 0.5, an east side climbing as steps from y 3 at x 250 to y 38 at x 440, and a walkway north from z -150 to -618. cx0001's east walkway is the same y 5.5 and ends at x 495. Landing spots 41 (Central) and 45 (flyer base) from any wall in collision.ynr"
+  },
+  {
+   "id": "parum-flyer-back",
+   "place": "parum-3",
+   "at": [
+    -465.0,
+    5.5,
+    0.0
+   ],
+   "radius": 25.0,
+   "low": 0.0,
+   "to": "parum-1",
+   "arrive": [
+    400.0,
+    5.5,
+    0.0
+   ],
+   "dir": 270.0,
+   "purpose": "West end of the flyer base's entrance corridor: back to Parum Central's east walkway",
+   "source": "creator (2026-11-07): Parum Central's right doorway leads to Parum's flyer map, with a staircase up to a mission counter and a long walkway to a Guardians building. cx0003 (scene sn_xxx_guardarea) is that map: a west entrance corridor floor y 5.5 from x -471 to -300, z -40 to 40, a plaza at y 0.5, an east side climbing as steps from y 3 at x 250 to y 38 at x 440, and a walkway north from z -150 to -618. cx0001's east walkway is the same y 5.5 and ends at x 495. Landing spots 41 (Central) and 45 (flyer base) from any wall in collision.ynr"
+  },
+  {
+   "id": "terminal-exit",
+   "place": "transfer-terminal",
+   "at": [
+    0.0,
+    0.0,
+    -560.0
+   ],
+   "radius": 50.0,
+   "low": -20.0,
+   "to": "colony-1",
+   "arrive": [
+    0.0,
+    0.0,
+    -325.0
+   ],
+   "dir": 0.0,
+   "purpose": "North corridor of the Transfer Terminal: on to the Guardians Colony (was the block door terminal-exit while the terminal was a mission block)",
+   "source": "2026-11-10 creator: crash after finishing Unsafe Passage in a party. Logs 17:43 and 18:46: every game that reached the terminal as a 4th mission block (quest 1000000 zone 3) froze or died within 20 s; the game loads cg9001 as a lobby (0815), so it is now a city lobby like raffon-base and block-3-end finishes the mission"
+  },
+  {
+   "id": "colony-weapons-door",
+   "place": "colony-2",
+   "at": [
+    -328.0,
+    80.0,
+    -1217.0
+   ],
+   "radius": 12.0,
+   "low": 70.0,
+   "to": "colony-weapons",
+   "arrive": [
+    -7.8,
+    0.0,
+    104.5
+   ],
+   "dir": 180.0,
+   "purpose": "West doorway of 2F (the short passage at z -1205..-1230, its end at x -335): into the Guardians weapon shop",
+   "source": "creator (2026-11-11): the 2F doorway they stopped at (-316, 80, -1214) leads to the weapons room; Map Viewer: xf_sn_cg0101_00 at x -7.8, z 104.5, facing 183 is its entrance. cg0002 collision: the passage floor x -335..-250."
+  },
+  {
+   "id": "colony-weapons-back",
+   "place": "colony-weapons",
+   "at": [
+    0.0,
+    0.0,
+    178.0
+   ],
+   "radius": 15.0,
+   "low": -10.0,
+   "to": "colony-2",
+   "arrive": [
+    -290.0,
+    80.0,
+    -1217.0
+   ],
+   "dir": 90.0,
+   "purpose": "South end of the weapon shop's entrance corridor: back out to the 2F passage, facing east",
+   "source": "creator (2026-11-11): the 2F doorway they stopped at (-316, 80, -1214) leads to the weapons room; Map Viewer: xf_sn_cg0101_00 at x -7.8, z 104.5, facing 183 is its entrance. cg0101 collision: corridor x -20..20, z 90..190."
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "sheet": "consumables",
+ "about": "Items that heal. One row = one item, generated into Zones.Consumables. heal: HP restored, or a percent of the player's HP when percent is true. revive: it works on a downed player (not yet seen in play). Using one, the game reports a hit from the player on the player (or party members) with no weapon (0xFFFFFFFF, seen in every 0.6.87 log; 0.6.87 and before rolled it as an attack, so items hurt), within 3 s of the item's use (0105 action 8), and the server answers with this heal.",
+ "columns": [
+  "id",
+  "item",
+  "name",
+  "heal",
+  "percent",
+  "revive",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "monomate",
+   "item": "03010000",
+   "name": "Monomate",
+   "heal": 300,
+   "percent": false,
+   "revive": false,
+   "source": "itemConsumeParam.ynr row 0"
+  },
+  {
+   "id": "dimate",
+   "item": "03010100",
+   "name": "Dimate",
+   "heal": 700,
+   "percent": false,
+   "revive": false,
+   "source": "itemConsumeParam.ynr row 1"
+  },
+  {
+   "id": "trimate",
+   "item": "03010200",
+   "name": "Trimate",
+   "heal": 100,
+   "percent": true,
+   "revive": false,
+   "source": "itemConsumeParam.ynr row 2"
+  },
+  {
+   "id": "star-atomizer",
+   "item": "03010300",
+   "name": "Star Atomizer",
+   "heal": 100,
+   "percent": true,
+   "revive": false,
+   "source": "itemConsumeParam.ynr row 3"
+  },
+  {
+   "id": "moon-atomizer-x",
+   "item": "03010800",
+   "name": "Moon Atomizer X",
+   "heal": 100,
+   "percent": true,
+   "revive": true,
+   "source": "itemConsumeParam.ynr row 8"
+  }
+ ]
+}

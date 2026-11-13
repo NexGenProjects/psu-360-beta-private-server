@@ -1,0 +1,807 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using PsuServer.Generated;
+using PsuServer.Net;
+
+namespace PsuServer.Data
+{
+    /// <summary>
+    /// The quest and zone archives the server hands the game (020E, 020F). The map art itself is the player's own: the game reads
+    /// DATA\Scene\xf_sn_cg*.nbl from their copy, these only say which map a zone is and where people appear in it.
+    /// </summary>
+    public static class ZoneFiles
+    {
+        const int MainSize = 0x104, ZoneSize = 0x40;
+        const uint ThisQuest = 0xFFFFFFFF;
+        const float EntranceWalkIn = 10f;       // how far in front of an entrance a player appears
+        const int EntranceClass = 2, EntranceType = 26, EntranceParams = 144, CubeParams = 36;
+        const int DoorClass = 6, DoorType = 27, DoorParams = 0x6C, DoorBlank = 24, DoorTail = 16;
+        const int MapDoorSwitches = 0x10;
+        const int KeyType = 31, KeyParams = 0x18, KeyWaits = 7;
+        const int PadType = 14, PadParams = 0x5C, PadListsAt = 0x1C, NoFlag = 0xFFFF;      // TObjUnitTransporter (8211CE78): model 1500 + its first byte
+        const int TextHeader = 12;
+        const uint TextSections = 8;
+        const int BoxType = 12, BoxParams = 0x44, BoxAppearAt = 0x10, BoxLinks = 0x10, BoxSizeAt = 8;
+        const int MapDoorType = 20, MapDoorParams = 0x1C, MarkerSizeAt = 4;
+        const int BossType = 0x23, BossParams = 0x1C;     // TBossGate (821769F0, ctor 82176848): makes its boss as it is built (sheets/bosses.json)
+        const int SpawnParams = 0x64, SpawnTriggerAt = 0x0C, SpawnRoamAt = 0x54, SpawnSwitchesAt = 0x5C;
+        const int SpawnHeadSize = 12, SpawnEntrySize = 0x24, WaveSize = 0x10, GroupSize = 0x18, EntryCountAt = 0x10;
+        const int WaitForPlayer = 1, FirstBit = 1;
+        const int ClerkClass = 2, ClerkType = 18, ClerkParams = 0x24, ClerkBlank = 0x10;      // TObjNpc (82125EB8, 821258F8)
+        const int ShopClass = 1, ShopType = 45, ShopParams = 0x40, ShopKindBuySell = 0, MaxLinkedClerk = 127;       // TObjColliShopCounter (82121FA0, params read by 82122008)
+        const int MarkerType = 4, MarkerParams = 0x2C;      // TObjUnbreak: model row 3000 + its first two bytes
+        const uint ZoneHasEnemies = 1;      // the game loads su_EnemyLVTableZN.nbl and the enemy file only when a zone's +0x14 isn't 0
+        static readonly Dictionary<int, int> SpawnTypes = new Dictionary<int, int> { { 10, 23 }, { 30, 24 }, { 50, 25 } };
+        const uint LobbyZoneFlags = 0x104, CounterZoneFlags = 0x100, QuestOptions = 0x00020400;
+        const int CounterEnterZone = 24;
+        public const string MissionKind = "mission";
+        /// <summary>A place's boxes: the sheet's, or MongoDB's box list for the rows boxes.json gives one (Storage.BoxesAt).</summary>
+        public static Func<string, List<Zones.Box>> BoxesAt = place => Zones.Boxes.Where(b => b.Place == place).ToList();
+
+        /// <summary>Words in the instance's table of object marks (1212/1213, manager 8290EA50, vtable 8203A648): 0x180 of them, ignored from 0x180 up (823D3378).</summary>
+        public const int Marks = 0x180;
+        /// <summary>The place with no map a counter stands in.</summary>
+        public const int CounterQuest = 0x7FFFFFFF;
+        public const int CounterZoneFileSize = 2000;
+
+        static readonly Dictionary<int, List<Zones.Map>> rankMaps = new Dictionary<int, List<Zones.Map>>();
+
+        /// <summary>
+        /// The places a quest plays in. A mission's other ranks have no rows of their own: they play in the blocks of the rank of their group that has them
+        /// (C), copied with their own quest number so every file and warp the game gets names the rank it started.
+        /// </summary>
+        public static List<Zones.Map> MapsOf(int quest)
+        {
+            lock (rankMaps)
+            {
+                List<Zones.Map> maps;
+                if (rankMaps.TryGetValue(quest, out maps)) return maps;
+                maps = Zones.Maps.Where(m => m.Quest == quest).ToList();
+                var mission = Counters.Missions.FirstOrDefault(m => m.Quest == quest);
+                if (maps.Count == 0 && mission != null)
+                {
+                    var played = Counters.Missions.FirstOrDefault(m => m.Group == mission.Group && m.City == mission.City && Zones.Maps.Any(x => x.Quest == m.Quest));
+                    if (played != null)
+                        maps = Zones.Maps.Where(m => m.Quest == played.Quest).Select(m => new Zones.Map { Id = m.Id, File = m.File, Name = m.Name, Kind = m.Kind, Menu = m.Menu,
+                            Title = m.Title, Quest = quest, Zone = m.Zone, Area = m.Area, MapId = m.MapId, Entry = m.Entry, Music = m.Music, X = m.X, Y = m.Y, Z = m.Z, Dir = m.Dir,
+                            Init = m.Init }).ToList();
+                }
+                return rankMaps[quest] = maps;
+            }
+        }
+
+        /// <summary>The level a quest's enemies are made at: its mission's enemy_level (C rank 1).</summary>
+        public static int EnemyLevelOf(int quest)
+        {
+            var mission = Counters.Missions.FirstOrDefault(m => m.Quest == quest);
+            return mission == null ? 1 : Math.Max(1, mission.EnemyLevel);
+        }
+
+        /// <summary>debug_overlay: a solid block stands at every spawn.</summary>
+        public static bool ShowSpawners;
+
+        public static byte[] QuestNbl(int questId)
+        {
+            var files = new List<NblFile> { MissionYnr(questId, new QuestLook { PartyMin = 1, PartyMax = 6 }) };
+            files.AddRange(TitleFiles(questId));
+            var result = ResultText(questId);
+            if (result != null) files.Add(result);
+            return Nbl.Pack(files);
+        }
+
+        /// <summary>The result window's words (823081A0): line 0 the mission's name, 1 its clear line, then a label for each score line of mission_score.</summary>
+        static NblFile ResultText(int questId)
+        {
+            var mission = Counters.Missions.FirstOrDefault(m => m.Quest == questId);
+            if (mission == null) return null;
+            var lines = new List<string> { mission.Group, mission.ClearText };
+            lines.AddRange(Loot.ScoreLines().Select(r => r.Label));
+            return new NblFile { Name = "text_result.bin", Data = TextBin(lines) };
+        }
+
+        /// <summary>What the loading screen prints: unit_title_table.rel names a line of unit_title_&lt;zone&gt;.bin for each map (82303298).</summary>
+        static List<NblFile> TitleFiles(int questId)
+        {
+            var maps = MapsOf(questId).Where(m => m.Kind == MissionKind).ToList();
+            var files = new List<NblFile>();
+            if (maps.Count == 0) return files;
+            var w = new RelWriter();
+            int rows = w.Position;
+            foreach (var z in maps.GroupBy(m => m.Zone))
+            {
+                int line = 0;
+                foreach (var m in z)
+                {
+                    w.U16(m.Zone);
+                    w.U16(m.MapId);
+                    w.U16(line++);
+                    w.U16(0);
+                }
+                files.Add(new NblFile { Name = "unit_title_" + z.Key.ToString("00") + ".bin", Data = TextBin(z.Select(m => m.Title).ToList()) });
+            }
+            int root = w.Position;
+            w.Ptr(rows);
+            w.U32((uint)maps.Count);
+            files.Add(new NblFile { Name = "unit_title_table.rel", Data = w.Finish(root), Pointers = w.Pointers });
+            return files;
+        }
+
+        /// <summary>A text file as on the disc: little-endian, turned round by the game as it loads (823E7950). {size, 8, 12, where each line starts}, then the lines.</summary>
+        static byte[] TextBin(List<string> lines)
+        {
+            int first = TextHeader + lines.Count * 4;
+            var strings = lines.Select(l => System.Text.Encoding.Unicode.GetBytes(l + "\0")).ToList();
+            var data = new byte[first + strings.Sum(x => x.Length)];
+            W.U32(data, 0, (uint)data.Length);
+            W.U32(data, 4, TextSections);
+            W.U32(data, 8, TextHeader);
+            int at = first;
+            for (int i = 0; i < strings.Count; i++)
+            {
+                W.U32(data, TextHeader + i * 4, (uint)at);
+                strings[i].CopyTo(data, at);
+                at += strings[i].Length;
+            }
+            return data;
+        }
+
+        /// <summary>quest.ynr of a place from the zones sheet. A mission's exit and failure warps lead back to the lobby its door is in.</summary>
+        static NblFile PlacesYnr(int questId, QuestLook look)
+        {
+            var maps = MapsOf(questId);
+            var zones = maps.GroupBy(m => m.Zone).ToList();
+            var first = maps[0];
+            var w = new RelWriter();
+
+            int setsAt = w.Position;
+            var setsPtr = new Dictionary<int, int>();
+            foreach (var z in zones)
+            {
+                int listAt = w.Position;
+                w.U32(100);                         // the only set a lobby has
+                setsPtr[z.Key] = w.Position;
+                w.Ptr(listAt);
+                w.U32(1);
+            }
+
+            int itemsPtr = w.Position;
+            w.Ptr(0);
+            w.U32(0);
+
+            int zonesAt = w.Position;
+            foreach (var z in zones)
+            {
+                int start = w.Position;
+                w.U16(z.Key);
+                w.U16(z.First().Area);
+                w.U32((uint)z.First().Area);
+                w.U16(0);
+                w.U8((byte)Math.Min(255, EnemyLevelOf(questId)));        // enemy level: the game names and makes its enemies at it
+                w.U8(0xFF);
+                w.U32(LobbyZoneFlags);
+                w.Ptr(setsPtr[z.Key]);
+                w.U32(first.Kind == MissionKind && Zones.Spawns.Any(s => z.Any(m => m.Id == s.Place)) ? ZoneHasEnemies : 0);
+                w.Zero(start + ZoneSize - w.Position);
+            }
+
+            int warpsAt = w.Position;
+            var blockDoors = Zones.BlockDoors.Where(d => maps.Any(m => m.Id == d.Place)).ToList();
+            foreach (var d in blockDoors)
+            {
+                var from = maps.First(m => m.Id == d.Place);
+                var to = maps.FirstOrDefault(m => m.Id == d.To) ?? Zones.Maps.First(m => m.Id == d.To);
+                RawWarp(w, ThisQuest, from.Zone, from.MapId, d.Number);
+                RawWarp(w, to.Quest == questId ? ThisQuest : (uint)to.Quest, to.Zone, to.MapId, d.Entry);
+            }
+            int root = w.Position;
+            Action<RelWriter> leave = x => Warp(x, first);
+            if (first.Kind == MissionKind)
+            {
+                var mission = Counters.Missions.FirstOrDefault(m => m.Quest == questId);
+                var door = Zones.Doors.FirstOrDefault(d => mission != null && d.Counter == mission.Counter) ?? Zones.Doors[0];     // the counter it is taken at
+                var home = Zones.Maps.First(m => m.Id == door.Place);
+                leave = x => RawWarp(x, (uint)home.Quest, home.Zone, home.MapId, home.Entry);
+            }
+            QuestRoot(w, root, questId, zonesAt, zones.Count, warpsAt, x => Warp(x, first), leave, itemsPtr, look, blockDoors.Count);
+            return new NblFile { Name = "quest.ynr", Data = w.Finish(root), Pointers = w.Pointers };
+        }
+
+        /// <summary>A door's parameters: number, kind 1 = counter or 0 = a warp row in the quest file (8211FB60), how the player goes through, then the two boxes.</summary>
+        static void DoorBody(RelWriter w, int number, byte kind, int anim, int entry, float[] box, float[] move, float[] cameraBox, float[] cameraMove)
+        {
+            w.U16(number);
+            w.U8(kind);
+            w.U8(0);
+            w.U16(0);
+            w.U8((byte)anim);
+            w.U8(kind);
+            w.U8((byte)entry);
+            w.U16(0);
+            w.U8(1);
+            foreach (var v in box) w.F32(v);
+            foreach (var v in move) w.F32(v);
+            w.Zero(DoorBlank);
+            foreach (var v in cameraBox) w.F32(v);
+            foreach (var v in cameraMove) w.F32(v);
+            w.Fill(DoorTail, 0xFF);
+        }
+
+        /// <summary>A spawn's parameters: its trigger sphere, how far its enemies may wander (82333F40, never under 50), no switches to wait for, and its number in the enemy file.</summary>
+        static void SpawnBody(RelWriter w, Zones.Spawn s, float trigger)
+        {
+            int start = w.Position;
+            w.Zero(SpawnTriggerAt);
+            w.F32(0); w.F32(0); w.F32(0);
+            w.F32(trigger);
+            w.Zero(start + SpawnRoamAt - w.Position);
+            w.F32(s.Roam);
+            w.Zero(start + SpawnSwitchesAt - w.Position);
+            w.U16(0xFFFF); w.U16(0xFFFF); w.U16(0xFFFF);
+            w.U8(0);
+            w.U8((byte)s.Group);
+        }
+
+        /// <summary>A warp pad's parameters: the yellow pad, switched on, its radius, no event lists, and where it sends you as an offset from itself (823C7690 adds it to the pad).</summary>
+        /// <summary>A boss gate's parameters (read by 82176848 and its tick 821762E8): events, the map flags it sets as the fight goes, the step, the boss's row.</summary>
+        static void BossBody(RelWriter w, Zones.Boss b)
+        {
+            w.U16(b.IntroEvent);                // +0 event before the fight
+            w.U16(b.Event);                     // +2 event once the fight may start
+            w.U16(b.FlagStart);                 // +4
+            w.U16(b.FlagDefeat);                // +6 set when the boss falls
+            w.U16(b.FlagEnd);                   // +8 set when the fight is over, or at once with no boss
+            w.U16(0);                           // +0xA
+            w.U8((byte)(b.Kind + 1));           // +0xC the boss table's row + 1 (82175B50 takes it less one); 8239EF28 gets it at the defeat
+            w.Zero(3);                          // +0xD..+0xF, each less one goes into the boss's description (only passed along in messages)
+            w.Zero(8);                          // +0x10
+            w.U16(b.SaveBit);                   // +0x18 the save's boss-defeated bit (82207F18), 65535 none
+            w.U8(0);                            // +0x1A 1 sets the boss's flag 8
+            w.U8(0);
+        }
+
+        static void PadBody(RelWriter w, Zones.Teleporter t)
+        {
+            int start = w.Position;
+            bool hidden = t.ShowFlag != NoFlag;
+            w.U8(0);
+            w.U8(1);
+            w.U16(0);
+            w.F32(t.Radius);
+            w.U8((byte)(hidden ? 1 : 0));          // +8: how many links of kind 0 (getter 8211CA40, list at +0x1C): one = hidden until its flag, as a box's show flag
+            w.Zero(3);
+            w.F32(t.ToX - t.X); w.F32(t.ToY - t.Y); w.F32(t.ToZ - t.Z);
+            w.Zero(start + PadListsAt - w.Position);
+            if (hidden) { w.U16(t.ShowFlag); w.Fill(6, 0xFF); }
+            w.Fill(start + PadParams - w.Position, 0xFF);
+        }
+
+        /// <summary>
+        /// A box's parameters: its model, its roll of box_drops, the hits it takes, and its flag lists. The box's getters (vtable 82000A94) hand the
+        /// base object (82224258) lists of 8 flags: kind 0 'appear when' at +0x10 (82111970, mode +0xC), kind 1 'go when' at +0x30 (821119B8, mode
+        /// +0xD), kind 2 at +0x40 (82111A00) and kind 4 'set when broken' at +0x20 (82111938; 823ADF08 sets them at the last hit). 82224120 reads
+        /// FFFF as no flag: a kind 0 list of FFFF only is met at once, a kind 1 list of FFFF only never. Up to 0.6.114 +0x10 and +0x30 were zeros,
+        /// so every box waited on flag 0 and stayed hidden in state 0, and the show flag sat in the broken list.
+        /// </summary>
+        static void BoxBody(RelWriter w, Zones.Box b)
+        {
+            int start = w.Position;
+            bool waits = b.ShowFlag != 0xFFFF;
+            w.U16(b.Model);
+            w.U8((byte)b.Table);
+            w.U8((byte)b.Type);
+            w.U8((byte)b.Hits);
+            w.Zero(start + BoxSizeAt - w.Position);
+            w.F32(1f);
+            w.U8((byte)(waits ? 1 : 0));            // +0xC the appear list's mode: every flag in it on
+            w.U8(0);                                // +0xD the go list's mode
+            w.U8(0xFF);                             // +0xE which of the row's models: FF = the row's own choice, as every other object asks (82226EE8's last argument)
+            w.U8(0);
+            if (waits) w.U16(b.ShowFlag);           // +0x10 appear when its flag is on: the server sets it as the block loads, or at a boss's fall
+            w.Fill(start + BoxAppearAt + BoxLinks - w.Position, 0xFF);
+            w.Fill(BoxLinks, 0xFF);                 // +0x20 flags set when it breaks: none
+            w.Fill(BoxLinks, 0xFF);                 // +0x30 go when: never
+            w.U16(0xFFFF);                          // +0x40
+            w.Zero(start + BoxParams - w.Position);
+        }
+
+        /// <summary>A door's parameters: its model, closes again when nobody is near, can open unless locked, needs no key, waits on no switch.</summary>
+        static void MapDoorBody(RelWriter w, Zones.MapDoor d)
+        {
+            int start = w.Position;
+            w.U16(d.Model);
+            w.U8(0);
+            w.U8(1);
+            w.U8((byte)d.Locked);
+            w.U8(0);
+            w.U8((byte)d.Key);
+            w.U8(0xFF);
+            w.U8(0);
+            w.U8(0);
+            w.U8(0xFF);
+            w.U8(0);
+            w.Fill(MapDoorSwitches, 0xFF);
+            w.Zero(start + MapDoorParams - w.Position);
+        }
+
+        /// <summary>enemy00_1200_r0.ynr: what the game reads on entering a map, one group per spawn. See sheets/spawns.json.</summary>
+        static NblFile EnemyYnr(Zones.Map map, List<Zones.Spawn> spawns)
+        {
+            var w = new RelWriter();
+            var heads = new List<int>();
+            var lists = new List<int>();
+            var waves = new List<int>();
+            foreach (var s in spawns)
+            {
+                heads.Add(w.Position);
+                w.U16(s.Group);
+                w.U16(WaitForPlayer);
+                w.Zero(SpawnHeadSize - 4);
+
+                var entries = new List<int>();
+                foreach (var wave in s.Waves)
+                {
+                    entries.Add(w.Position);
+                    foreach (var e in wave.Enemies)
+                    {
+                        int at = w.Position;
+                        w.U16(e.Row);
+                        w.U16(FirstBit);
+                        w.Zero(at + EntryCountAt - w.Position);
+                        w.U16(e.Count);
+                        w.Zero(at + SpawnEntrySize - w.Position);
+                    }
+                }
+                lists.Add(w.Position);
+                for (int i = 0; i < s.Waves.Length; i++)
+                {
+                    w.Ptr(entries[i]);
+                    w.U16(s.Waves[i].Enemies.Length);
+                    w.U16(0);
+                }
+                waves.Add(w.Position);
+                for (int i = 0; i < s.Waves.Length; i++)
+                {
+                    int at = w.Position;
+                    w.U16(i + 1);
+                    w.U16(s.Waves[i].Delay);
+                    w.U16(s.Waves[i].Formation);
+                    w.U16(s.Waves[i].Enemies.Sum(e => e.Count));    // the most out at once; 0 holds them all back
+                    w.Zero(at + WaveSize - w.Position);
+                }
+            }
+            int groups = w.Position;
+            for (int g = 0; g < spawns.Count; g++)
+            {
+                int at = w.Position;
+                w.Ptr(heads[g]);
+                w.U32(0);
+                w.Ptr(waves[g]);
+                w.U16(spawns[g].Waves.Length);
+                w.U16(0);
+                w.Ptr(lists[g]);
+                w.U16(spawns[g].Waves.Length);
+                w.Zero(at + GroupSize - w.Position);
+            }
+            int root = w.Position;
+            w.Ptr(groups);
+            w.U32((uint)spawns.Count);
+            w.Zero(8);
+            return new NblFile { Name = "enemy" + map.Zone.ToString("00") + "_" + map.MapId.ToString("0000") + "_r0.ynr", Data = w.Finish(root), Pointers = w.Pointers };
+        }
+
+        /// <summary>The counter's quest: one zone with no map, entered at the game's own counter warp.</summary>
+        public static byte[] CounterQuestNbl()
+        {
+            var w = new RelWriter();
+            int setsPtr = w.Position;
+            w.Ptr(0);
+            w.U32(0);
+            int itemsPtr = w.Position;
+            w.Ptr(0);
+            w.U32(0);
+            int zonesAt = w.Position;
+            w.U16(0);
+            w.U16(0);
+            w.U32(0);
+            w.U16(0xFFFF);
+            w.U8(1);
+            w.U8(0xFF);
+            w.U32(CounterZoneFlags);
+            w.Ptr(setsPtr);
+            w.Zero(zonesAt + ZoneSize - w.Position);
+            int warpsAt = w.Position;
+            int root = w.Position;
+            QuestRoot(w, root, CounterQuest, zonesAt, 1, warpsAt, x => RawWarp(x, ThisQuest, CounterEnterZone, 0, 1), x => RawWarp(x, ThisQuest, 0xFFFF, 0xFFFF, 0xFFFF), itemsPtr, new QuestLook { PartyMin = 1, PartyMax = 6 });
+            return Nbl.Pack(new[] { new NblFile { Name = "quest.ynr", Data = w.Finish(root), Pointers = w.Pointers } });
+        }
+
+        /// <summary>A mission's quest file as a counter carries it; the zones are the ones the mission plays in.</summary>
+        public static NblFile MissionYnr(int questId, QuestLook look)
+        {
+            if (MapsOf(questId).Count > 0) return PlacesYnr(questId, look);
+            var w = new RelWriter();
+            int setsPtr = w.Position;
+            w.Ptr(0);
+            w.U32(0);
+            int itemsPtr = w.Position;
+            w.Ptr(0);
+            w.U32(0);
+            int zonesAt = w.Position;
+            w.U16(0);
+            w.U16(0);
+            w.U32(0);
+            w.U16(0);
+            w.U8(1);
+            w.U8(0xFF);
+            w.U32(CounterZoneFlags);
+            w.Ptr(setsPtr);
+            w.Zero(zonesAt + ZoneSize - w.Position);
+            int warpsAt = w.Position;
+            int root = w.Position;
+            QuestRoot(w, root, questId, zonesAt, 1, warpsAt, x => RawWarp(x, ThisQuest, 0, 0, 0), x => RawWarp(x, ThisQuest, 0xFFFF, 0xFFFF, 0xFFFF), itemsPtr, look);
+            return new NblFile { Name = "quest.ynr", Data = w.Finish(root), Pointers = w.Pointers };
+        }
+
+        /// <summary>What the counter's list reads from a mission's quest file.</summary>
+        public sealed class QuestLook { public uint Options = QuestOptions; public int Reward, Difficulty, PartyMin, PartyMax, CursorX, CursorY; }
+
+        static void RawWarp(RelWriter w, uint quest, int zone, int map, int entry)
+        {
+            w.U32(quest);
+            w.U16(zone);
+            w.U16(map);
+            w.U16(entry);
+            w.U16(0);
+        }
+
+        /// <summary>The fixed 0x104 bytes every quest.ynr ends with.</summary>
+        static void QuestRoot(RelWriter w, int root, int questId, int zonesAt, int zoneCount, int warpsAt, Action<RelWriter> enter, Action<RelWriter> leave, int itemsPtr, QuestLook look, int warpCount = 0)
+        {
+            w.U32(0x00060016);
+            w.U32((uint)DateTimeOffset.UtcNow.ToUnixTimeSeconds());
+            w.U32((uint)questId);
+            w.Ptr(zonesAt);
+            w.U32((uint)zoneCount);
+            w.Ptr(warpsAt);
+            w.U32((uint)warpCount);
+            enter(w);
+            leave(w);
+            w.U32(look.Options);
+            w.Zero(0x20);
+            w.U32((uint)look.Reward);
+            w.U16(0xFFFF);                          // icon
+            w.U8((byte)look.Difficulty);
+            w.U8(0);
+            w.U8((byte)look.PartyMin); w.U8((byte)look.PartyMax);
+            w.U16(look.CursorX); w.U16(look.CursorY); w.U16(0);
+            w.Ptr(itemsPtr);
+            leave(w);                               // fail
+            w.Zero(0x14);
+            w.U32(0); w.U32(0); w.U32(0);           // flag lists
+            w.U32(0);                               // flag and NPC counts
+            w.Ptr(root + MainSize - 8);             // NPC list, empty
+            w.U32(0x00010000);
+            w.U32(0x00010000);
+            w.U32(0);
+            w.Zero(root + MainSize - w.Position);
+            w.Zero(8);
+        }
+
+        /// <summary>One object's fixed 52 bytes. Returns where its parameter pointer goes.</summary>
+        static int Standard(RelWriter w, int cls, int type, float x, float y, float z, float rx, float ry, float rz, int paramSize, int slot = 0xFFFF)
+        {
+            w.Fill(4, 0xFF);
+            w.U32((uint)cls);
+            w.U16(slot);                        // its object id, and below its row in the instance's table of object states
+            w.U16(0xFFFF);
+            w.U16(slot);
+            w.U16(type);
+            w.U32(0);
+            w.F32(x); w.F32(y); w.F32(z);
+            w.F32(rx); w.F32(ry); w.F32(rz);
+            w.U32((uint)paramSize);
+            int at = w.Position;
+            w.U32(0);
+            return at;
+        }
+
+        /// <summary>An entrance's parameters. The game reads the number as the first byte (82122190), so it can't go out as a big-endian u16.</summary>
+        /// <summary>
+        /// The shop clerks and counters of one place. Storage puts MongoDB's "Shop Counters" in front of the sheet (creator 2026-11-11: the host
+        /// picks each clerk's model and where they stand); without a database, the sheet's.
+        /// </summary>
+        public static Func<string, List<Shops.Row>> ShopsAt = place => Shops.Rows.Where(r => r.Place == place).ToList();
+
+        /// <summary>Whether a place has shop counters in the sheet, so its zone file is made again each visit (the database may have moved them).</summary>
+        public static bool HasShops(string place) { return Shops.Rows.Any(r => r.Place == place); }
+
+        /// <summary>
+        /// A shop clerk: its npc number, which is the model it wears (TObjNpc 82125CC8 has 822218F8 load xf_obj_npc.afs entry &lt;number&gt;; its
+        /// object is 1800 + it, 821258F8), the same again in the u16 the game keeps aside, and no talking or walking of its own: the counter in front does the talking.
+        /// </summary>
+        static void ClerkBody(RelWriter w, Shops.Row r)
+        {
+            w.U16(r.Model);
+            w.U16(r.Model);
+            w.F32(0f);                          // talk radius
+            w.F32(0f);                          // walk radius
+            w.Zero(8);                          // can walk, +0xD, can talk
+            w.Fill(ClerkBlank, 0xFF);
+        }
+
+        /// <summary>
+        /// A shop counter (82122008): its reach, the camera's points in the clerk's own space, the clerk, its greeting, the shop and the kind of menu.
+        /// The counter names its clerk by npc number (= model) in a signed byte (82121DF0). A model above 127, or one another clerk of the place
+        /// also wears (the game takes whichever object 1800 + it it finds: 0.6.101 linked the first wearer, and its camera sometimes turned to the
+        /// other one), goes out with no clerk (0xFF): 82121DF0 then hands the counter's own object (+0x1DC), so the camera is in the counter's
+        /// space, and its points move back by where the counter stands from its clerk, to frame the same.
+        /// </summary>
+        static void ShopBody(RelWriter w, Shops.Row r, bool linked)
+        {
+            w.F32(r.Radius);
+            double t = r.Ry * Math.PI / 180, wx = r.AtX - r.X, wz = r.AtZ - r.Z;
+            float lx = linked ? 0 : (float)(wx * Math.Cos(t) - wz * Math.Sin(t)), ly = linked ? 0 : r.AtY - r.Y, lz = linked ? 0 : (float)(wx * Math.Sin(t) + wz * Math.Cos(t));
+            for (int i = 0; i < r.Camera.Length; i++) w.F32(r.Camera[i] - (i % 3 == 0 ? lx : i % 3 == 1 ? ly : lz));
+            w.U8(linked ? (byte)r.Model : (byte)0xFF);
+            w.U8((byte)r.Clerk);
+            w.U16(r.Shop);
+            w.U8(ShopKindBuySell);
+            w.Zero(3);
+            w.Fill(4, 0xFF);                    // no switches
+        }
+
+        /// <summary>A key's parameters: its kind and piece, then the flag it stays hidden behind (82119980, 821195F8).</summary>
+        static void KeyBody(RelWriter w, Zones.Key k)
+        {
+            w.U8((byte)k.Kind);
+            w.U8(0);
+            w.U8(0);
+            w.U8(0);
+            w.U16(k.ShowFlag);
+            w.U16(0);
+            w.U16(k.ShowFlag);
+            for (int i = 0; i < KeyWaits; i++) w.U16(0xFFFF);
+        }
+
+        static void EntranceBody(RelWriter w, int entry, float walkIn)
+        {
+            w.U8((byte)entry);
+            w.U8(0);
+            w.U16(0);
+            w.F32(walkIn);
+            w.Zero(EntranceParams - 8);
+        }
+
+        static void Warp(RelWriter w, Zones.Map m)
+        {
+            w.U32(ThisQuest);
+            w.U16(m.Zone);
+            w.U16(m.MapId);
+            w.U16(m.Entry);
+            w.U16(0);
+        }
+
+        /// <summary>
+        /// set_r0.rel for one zone: one object group per map, holding the spot players appear at.
+        /// With a saved spot the entrance is that spot, so a player comes back where they left.
+        /// A row in gone is finished: its box isn't placed, its spawn is, as the ones after it are numbered by it, but nothing wakes it.
+        /// </summary>
+        public static byte[] ZoneNbl(int questId, int zone, Character saved = null, ISet<string> gone = null, bool newCharacter = false, int music = -1)
+        {
+            var maps = MapsOf(questId).Where(m => m.Zone == zone).ToList();
+            var w = new RelWriter();
+            int root = w.Position;
+            w.U16(maps[0].Area);
+            w.U16(maps.Count);
+            w.Ptr(root + 8);
+
+            int mapsAt = w.Position;
+            for (int i = 0; i < maps.Count; i++)
+            {
+                w.U16(maps[i].MapId);
+                w.U16(1);
+                w.U32(0);                           // group pointer, patched below
+                w.U32(0);
+            }
+            for (int i = 0; i < maps.Count; i++)
+            {
+                var m = maps[i];
+                w.PatchPtr(mapsAt + i * 12 + 4, w.Position);
+                w.Fill(4, 0xFF);
+                w.Zero(18);
+                w.U16(0xFFFF);
+                w.U32(0);
+                w.U32(0);
+                var objects = Zones.Objects.Where(o => o.Place == m.Id).ToList();
+                w.U16(0);
+                var doors = Zones.Doors.Where(d => d.Place == m.Id && (d.Only == "always" || d.Only == "new-character" && newCharacter)).ToList();      // doors.json only
+                var spawns = Zones.Spawns.Where(s => s.Place == m.Id).ToList();
+                var boxes = BoxesAt(m.Id).Where(b => !(gone?.Contains(b.Id) ?? false)).ToList();
+                var markers = ShowSpawners ? spawns : new List<Zones.Spawn>();
+                var mapDoors = Zones.MapDoors.Where(d => d.Place == m.Id).ToList();
+                var goals = Zones.BlockDoors.Where(d => d.Place == m.Id).ToList();
+                var arrivals = Zones.BlockDoors.Where(d => d.To == m.Id && d.Entry != m.Entry).ToList();
+                var keys = Zones.Keys.Where(k => k.Place == m.Id && !(gone?.Contains(k.Id) ?? false)).ToList();
+                var shops = ShopsAt(m.Id);
+                var npcs = ImportedMissions.NpcsAt(m.Id);     // the Mission Importer's people at its counters: a clerk with no shop
+                var pads = Zones.Teleporters.Where(t => t.Place == m.Id).ToList();
+                var bosses = Zones.Bosses.Where(b => b.Place == m.Id).ToList();
+                w.U16(npcs.Count + bosses.Count + pads.Count + shops.Count * 2 + objects.Count + doors.Count + goals.Count + keys.Count + arrivals.Count + spawns.Count + boxes.Count + markers.Count + mapDoors.Count + 1);
+                w.Ptr(w.Position + 4);
+
+                int entranceParams = Standard(w, EntranceClass, EntranceType, saved?.X ?? m.X, saved?.Y ?? m.Y, saved?.Z ?? m.Z, 0, saved?.Dir ?? m.Dir, 0, EntranceParams);
+                var arrivalParams = arrivals.Select(d => Standard(w, EntranceClass, EntranceType, d.ArriveX, d.ArriveY, d.ArriveZ, 0, d.ArriveDir, 0, EntranceParams)).ToList();
+                var cubeParams = objects.Select(o => Standard(w, o.Class, o.Type, o.X, o.Y, o.Z, o.Rx, o.Ry, o.Rz, CubeParams)).ToList();
+                var doorParams = doors.Select(d => Standard(w, DoorClass, DoorType, d.X, d.Y, d.Z, d.Rx, d.Ry, d.Rz, DoorParams)).ToList();
+                var spawnParams = spawns.Select(s => Standard(w, 0, SpawnTypes[s.Size], s.X, s.Y, s.Z, s.Rx, s.Ry, s.Rz, SpawnParams, s.Slot)).ToList();
+                var boxParams = boxes.Select(b => Standard(w, 0, BoxType, b.X, b.Y, b.Z, 0, b.Ry, 0, BoxParams, b.Slot)).ToList();
+                var markerParams = markers.Select(s => Standard(w, 0, MarkerType, s.X, s.Y, s.Z, 0, 0, 0, MarkerParams)).ToList();
+                var mapDoorParams = mapDoors.Select(d => Standard(w, 0, MapDoorType, d.X, d.Y, d.Z, 0, d.Ry, 0, MapDoorParams)).ToList();
+                // Objects are made in this order (82267xxx) and a block door takes a number from the run enemies are numbered in, so it stays behind the spawns.
+                var goalParams = goals.Select(d => Standard(w, DoorClass, DoorType, d.X, d.Y, d.Z, 0, d.Ry, 0, DoorParams)).ToList();
+                var keyParams = keys.Select(k => Standard(w, 0, KeyType, k.X, k.Y, k.Z, 0, 0, 0, KeyParams)).ToList();
+                var clerkParams = shops.Select(r => Standard(w, ClerkClass, ClerkType, r.X, r.Y, r.Z, 0, r.Ry, 0, ClerkParams)).ToList();
+                var shopParams = shops.Select(r => Standard(w, ShopClass, ShopType, r.AtX, r.AtY, r.AtZ, 0, r.Ry, 0, ShopParams)).ToList();
+                var npcParams = npcs.Select(r => Standard(w, ClerkClass, ClerkType, r.X, r.Y, r.Z, 0, r.Ry, 0, ClerkParams)).ToList();
+                var padParams = pads.Select(t => Standard(w, 0, PadType, t.X, t.Y, t.Z, 0, t.Ry, 0, PadParams)).ToList();     // last, so no number in the enemies' run moves
+                var bossParams = bosses.Select(b => Standard(w, 0, BossType, b.X, b.Y, b.Z, 0, b.Ry, 0, BossParams, b.Slot)).ToList();
+
+                w.PatchPtr(entranceParams, w.Position);
+                EntranceBody(w, m.Entry, saved != null ? 0f : EntranceWalkIn);
+                for (int a = 0; a < arrivals.Count; a++)
+                {
+                    w.PatchPtr(arrivalParams[a], w.Position);
+                    EntranceBody(w, arrivals[a].Entry, EntranceWalkIn);
+                }
+                for (int o = 0; o < objects.Count; o++)
+                {
+                    w.PatchPtr(cubeParams[o], w.Position);
+                    w.U8((byte)objects[o].I);
+                    w.U8((byte)objects[o].Entry);
+                    w.U16(0);
+                    w.Fill(CubeParams - 4, 0xFF);
+                }
+                for (int d = 0; d < doors.Count; d++)
+                {
+                    w.PatchPtr(doorParams[d], w.Position);
+                    DoorBody(w, doors[d].Counter, 1, doors[d].Anim, doors[d].Entry, doors[d].Box, doors[d].Move, doors[d].CameraBox, doors[d].CameraMove);
+                }
+                for (int s = 0; s < spawns.Count; s++)
+                {
+                    w.PatchPtr(spawnParams[s], w.Position);
+                    SpawnBody(w, spawns[s], (gone?.Contains(spawns[s].Id) ?? false) ? 0f : spawns[s].Trigger);
+                }
+                for (int b = 0; b < boxes.Count; b++)
+                {
+                    w.PatchPtr(boxParams[b], w.Position);
+                    BoxBody(w, boxes[b]);
+                }
+                foreach (int at in markerParams)
+                {
+                    w.PatchPtr(at, w.Position);
+                    w.Zero(MarkerSizeAt);
+                    w.F32(1f);
+                    w.Zero(MarkerParams - MarkerSizeAt - 4);
+                }
+                for (int d = 0; d < mapDoors.Count; d++)
+                {
+                    w.PatchPtr(mapDoorParams[d], w.Position);
+                    MapDoorBody(w, mapDoors[d]);
+                }
+                for (int d = 0; d < goals.Count; d++)
+                {
+                    w.PatchPtr(goalParams[d], w.Position);
+                    DoorBody(w, goals[d].Number, 0, goals[d].Anim, 0, goals[d].Box, goals[d].Move, goals[d].CameraBox, goals[d].CameraMove);
+                }
+                for (int k = 0; k < keys.Count; k++)
+                {
+                    w.PatchPtr(keyParams[k], w.Position);
+                    KeyBody(w, keys[k]);
+                }
+                for (int c = 0; c < shops.Count; c++)
+                {
+                    w.PatchPtr(clerkParams[c], w.Position);
+                    ClerkBody(w, shops[c]);
+                    w.PatchPtr(shopParams[c], w.Position);
+                    ShopBody(w, shops[c], shops[c].Model <= MaxLinkedClerk && shops.Count(o => o.Model == shops[c].Model) == 1);
+                }
+                for (int c = 0; c < npcs.Count; c++)
+                {
+                    w.PatchPtr(npcParams[c], w.Position);
+                    ClerkBody(w, npcs[c]);
+                }
+                for (int t = 0; t < pads.Count; t++)
+                {
+                    w.PatchPtr(padParams[t], w.Position);
+
+                    PadBody(w, pads[t]);
+                }
+                for (int b = 0; b < bosses.Count; b++)
+                {
+                    w.PatchPtr(bossParams[b], w.Position);
+                    BossBody(w, bosses[b]);
+                }
+            }
+
+            var files = new List<NblFile> { new NblFile { Name = "set_r0.rel", Data = w.Finish(root), Pointers = w.Pointers } };
+            foreach (var m in maps)
+            {
+                var spawns = Zones.Spawns.Where(s => s.Place == m.Id).ToList();
+                if (spawns.Count > 0) files.Add(EnemyYnr(m, spawns));
+            }
+            int track = music >= 0 ? music : maps[0].Music;       // music: the mission's own choice in MongoDB (0 = none), or -1 for the zones sheet's
+            if (track > 0 || maps.Any(m => Zones.Bosses.Any(b => b.Place == m.Id && b.Cutscene >= 0)))
+            {
+                files.Add(new NblFile { Name = "script.bin", Data = MusicScript(track, maps) });     // and any boss's cutscene
+                files.Add(new NblFile { Name = "text.bin", Data = CounterFiles.Text(new[] { maps[0].Name }) });     // the script runs only when the zone has a text.bin too (82308A7C)
+            }
+            return Nbl.Pack(files);
+        }
+
+        const int PlayEvent = 301;      // syscall 301 (822F0E00): plays row n of ypdEvent.ynr through the event player (821B6598 +0x24)
+        const int PlayBgm = 253;        // sound.play_bgm: syscall table 82741710 numbered from 100 (822EBCE0), entry 153 = 822F85B0, track = second pop x 1000 + first pop
+
+        /// <summary>
+        /// A zone's script.bin that starts its music (sheets/music.json): EVENT.entr_zone, EVENT.entr_unit and EVENT.entr_unit&lt;map&gt; (82306CD8, 82306D50)
+        /// each push 0, push the track and call sound.play_bgm; the same track again doesn't restart it.
+        /// TSB2 as the original server's compiler wrote it (EGS egs_script_compiler), in the 360's byte order: 825A4128 reads the words natively and the routine kind as a byte.
+        /// A lobby zone's flags have bit 8 set, so 82308A7C unpacks it first: {u32 size, u32 packed size, 5 words} then PRS (825FB768).
+        /// </summary>
+        static byte[] MusicScript(int track, List<Zones.Map> maps)
+        {
+            var events = new List<string> { "EVENT.entr_zone", "EVENT.entr_unit" };
+            events.AddRange(maps.Select(m => "EVENT.entr_unit" + m.MapId.ToString("0000")));
+            var routines = new List<byte>();
+            for (int e = 0; e < events.Count; e++)
+            {
+                var code = track > 0 ? new List<uint> { 0x02, 0, 0x02, (uint)track, 0x61, PlayBgm } : new List<uint>();     // push 0, push track, syscall
+                if (e >= 2)                                                                     // arriving in this map: its boss's cutscene
+                    foreach (var b in Zones.Bosses.Where(b => b.Place == maps[e - 2].Id && b.Cutscene >= 0))
+                        code.AddRange(new uint[] { 0x02, (uint)b.Cutscene, 0x61, PlayEvent });
+                code.Add(0x00);                                                                 // return
+                int size = 4 + 32 + 12 + code.Count * 4;
+                Be(routines, e == events.Count - 1 ? 0u : (uint)(routines.Count + size));
+                var name = new byte[32];
+                System.Text.Encoding.ASCII.GetBytes(events[e]).CopyTo(name, 0);
+                routines.AddRange(name);
+                Be(routines, (uint)code.Count * 4);
+                routines.AddRange(new byte[] { (byte)'L', 0, 0, 0 });
+                Be(routines, 0);                                    // no variables
+                foreach (var c in code) Be(routines, c);
+            }
+            var tsb = new List<byte>(System.Text.Encoding.ASCII.GetBytes("TSB2"));
+            Be(tsb, (uint)routines.Count);                          // the names of called functions follow the routines: none
+            Be(tsb, 0);
+            tsb.AddRange(routines);
+
+            var packed = Prs(tsb.ToArray());
+            var file = new List<byte>();
+            Be(file, (uint)tsb.Count);
+            Be(file, (uint)packed.Length);
+            file.AddRange(new byte[20]);
+            file.AddRange(packed);
+            while (file.Count % 4 != 0) file.Add(0);
+            return file.ToArray();
+        }
+
+        static void Be(List<byte> b, uint v) { b.Add((byte)(v >> 24)); b.Add((byte)(v >> 16)); b.Add((byte)(v >> 8)); b.Add((byte)v); }
+
+        /// <summary>PRS with literals only: a control bit 1 before each byte (bits low first, a control byte where the next bit is needed), then 0, 1 and a zero offset to end.</summary>
+        static byte[] Prs(byte[] data)
+        {
+            var o = new List<byte>();
+            int ctrlAt = -1, bit = 8;
+            Action<int> put = v =>
+            {
+                if (bit == 8) { ctrlAt = o.Count; o.Add(0); bit = 0; }
+                if (v != 0) o[ctrlAt] |= (byte)(1 << bit);
+                bit++;
+            };
+            foreach (var b in data) { put(1); o.Add(b); }
+            put(0); put(1);
+            o.Add(0); o.Add(0);
+            return o.ToArray();
+        }
+    }
+}

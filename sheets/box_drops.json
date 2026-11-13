@@ -1,0 +1,116 @@
+{
+ "sheet": "box_drops",
+ "about": "What a broken box can give, read from the game's itemObjectDrop.ynr: 5 tables of 6 types of 10 level bands (5, 10, 15, 20, 25, 30, 40, 60, 80, 100). These rows are table 0, first band. The game rolls 0-50000 against rising thresholds (821CEEE8), so percent is each item's share of that roll. weight is the type's own number in the file. Which table and type a Linear Line box uses isn't confirmed yet. tier: which loot table on the flow chart it sits in (Common, Rare, Super Rare, .1% Rare). The game's own files have no tiers, so every row starts as Common. Each mission's copy of these rows is in MongoDB '<city>.Missions.Drops' too (kind box), read when a run starts.",
+ "columns": [
+  "id",
+  "table",
+  "type",
+  "weight",
+  "item",
+  "name",
+  "percent",
+  "tier",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "table0-type0-0",
+   "table": 0,
+   "type": 0,
+   "weight": 22500,
+   "item": "03010000",
+   "name": "Monomate",
+   "percent": 90.0,
+   "source": "itemObjectDrop.ynr, first level band (up to level 5)",
+   "tier": "Common"
+  },
+  {
+   "id": "table0-type0-1",
+   "table": 0,
+   "type": 0,
+   "weight": 22500,
+   "item": "03010100",
+   "name": "Dimate",
+   "percent": 10.0,
+   "source": "itemObjectDrop.ynr, first level band (up to level 5)",
+   "tier": "Common"
+  },
+  {
+   "id": "table0-type1-0",
+   "table": 0,
+   "type": 1,
+   "weight": 20000,
+   "item": "03020000",
+   "name": "Photon Charge",
+   "percent": 100.0,
+   "source": "itemObjectDrop.ynr, first level band (up to level 5)",
+   "tier": "Common"
+  },
+  {
+   "id": "table0-type2-0",
+   "table": 0,
+   "type": 2,
+   "weight": 10000,
+   "item": "0d050100",
+   "name": "Item 0d050100",
+   "percent": 100.0,
+   "source": "itemObjectDrop.ynr, first level band (up to level 5)",
+   "tier": "Common"
+  },
+  {
+   "id": "table0-type3-0",
+   "table": 0,
+   "type": 3,
+   "weight": 50000,
+   "item": "01090003",
+   "name": "Item 01090003",
+   "percent": 100.0,
+   "source": "itemObjectDrop.ynr, first level band (up to level 5)",
+   "tier": "Common"
+  },
+  {
+   "id": "table0-type4-0",
+   "table": 0,
+   "type": 4,
+   "weight": 50000,
+   "item": "01090203",
+   "name": "Item 01090203",
+   "percent": 100.0,
+   "source": "itemObjectDrop.ynr, first level band (up to level 5)",
+   "tier": "Common"
+  },
+  {
+   "id": "table0-type5-0",
+   "table": 0,
+   "type": 5,
+   "weight": 35000,
+   "item": "03010300",
+   "name": "Star Atomizer",
+   "percent": 60.0,
+   "source": "itemObjectDrop.ynr, first level band (up to level 5)",
+   "tier": "Common"
+  },
+  {
+   "id": "table0-type5-1",
+   "table": 0,
+   "type": 5,
+   "weight": 35000,
+   "item": "03010800",
+   "name": "Moon Atomizer X",
+   "percent": 25.0,
+   "source": "itemObjectDrop.ynr, first level band (up to level 5)",
+   "tier": "Common"
+  },
+  {
+   "id": "table0-type5-2",
+   "table": 0,
+   "type": 5,
+   "weight": 35000,
+   "item": "03010900",
+   "name": "Scape Doll",
+   "percent": 15.0,
+   "source": "itemObjectDrop.ynr, first level band (up to level 5)",
+   "tier": "Common"
+  }
+ ]
+}

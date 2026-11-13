@@ -1,0 +1,42 @@
+{
+ "sheet": "mission_score",
+ "about": "The result window's score, one row per scored line. The window (82305608) shows rows from the 0C09 reward block +0xC (count +2), 16 bytes each {u8 mode, u8 kind, 2 pad, u32 total, u32 count, u32 points}, labelled by text_result.bin lines 2.. of the quest NBL (823081A0); lines 0 and 1 are the mission name and the clear line. kind share: points x count / total. kind penalty: points less step per count, not under limit. kind time: the trial time percent, 100 up to step minutes, then less limit percent a minute, not under 50; party score x percent / 100 = individual score, which rank_times reads.",
+ "columns": [
+  "id",
+  "label",
+  "kind",
+  "points",
+  "step",
+  "limit",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "defeated",
+   "label": "Number of defeated creatures",
+   "kind": "share",
+   "points": 700,
+   "step": 0,
+   "limit": 0,
+   "source": "creator's S2 video (yt2, 11:16): Unsafe Passage, 'Cleared the corridor!', Number of defeated creatures 109 700pt, Party incapacitations 0 300pt, Party score 1000pt, Trial time 100%, Individual score 1000pt, Rank S; share of all creatures is a guess"
+  },
+  {
+   "id": "incapacitations",
+   "label": "Party incapacitations",
+   "kind": "penalty",
+   "points": 300,
+   "step": 100,
+   "limit": 0,
+   "source": "creator's S2 video (yt2, 11:16): Unsafe Passage, 'Cleared the corridor!', Number of defeated creatures 109 700pt, Party incapacitations 0 300pt, Party score 1000pt, Trial time 100%, Individual score 1000pt, Rank S; 100 a knockout is a starting number"
+  },
+  {
+   "id": "trial-time",
+   "label": "Trial time",
+   "kind": "time",
+   "points": 0,
+   "step": 10,
+   "limit": 5,
+   "source": "creator's S2 video (yt2, 11:16): Unsafe Passage, 'Cleared the corridor!', Number of defeated creatures 109 700pt, Party incapacitations 0 300pt, Party score 1000pt, Trial time 100%, Individual score 1000pt, Rank S; 10 minutes and 5% a minute are starting numbers"
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "sheet": "bosses",
+ "about": "Bosses in a mission map. One row = one TBossGate (object type 0x23, factory 821769F0, ctor 82176848, 0x1C bytes of parameters, two object numbers from slot), generated into Zones.Bosses. The gate makes its boss as it is built (821765B8 -> 82175B50, which takes the boss table 8200E650's row from params +0xC less one; BossText_AE: 0 De Ragnus, 1 De Ragan, 2 Onmagoug), unless the save's boss-defeated bit params +0x18 is set (82207F18; 65535 none). boss: the table's row (written +1 at +0xC, which 8239EF28 also gets at the defeat). Parameters: +0 intro_event and +2 event: event-state numbers (high nibble category 0-2, low 12 bits 0-255, set by script syscalls 143-148, checked by 149; 65535 none): with intro_event the boss waits until that event state is set, with none it appears at once. +4 flag_start, +6 flag_defeat (set when the boss falls), +8 flag_end (set when the fight is over, or at once when no boss could be made): map flags under 0x100 set by 8225F480, 65535 none; a map door waiting on key kind K opens on flag 0xF3 + K. cutscene: the row of ga_ypdEvent.nbl's ypdEvent.ynr the place's zone script plays on arriving (syscall 301; 2 on_DiLagan_death, 3 on_DiLagan_start, 4 on_Onmagoug_death, 5 on_Onmagoug_start; files in DATA/xf_ypdEvent.afs), -1 none. The fight starts once the server answers the game's 1112 with 1113 (gate tick 821762E8 waits on gate+0x170, set by 1113's handler 82175A28).",
+ "columns": [
+  "id",
+  "place",
+  "pos",
+  "ry",
+  "boss",
+  "slot",
+  "intro_event",
+  "event",
+  "flag_start",
+  "flag_defeat",
+  "flag_end",
+  "save_bit",
+  "cutscene",
+  "purpose",
+  "source",
+  "level_bonus",
+  "hp_rate",
+  "atp_rate",
+  "dfp_rate",
+  "ata_rate",
+  "evp_rate",
+  "luck_rate",
+  "exp_rate",
+  "hit_ids",
+  "part_mode",
+  "report_wait",
+  "move_wait",
+  "stats_source"
+ ],
+ "rows": [
+  {
+   "id": "de-ragan",
+   "place": "plains-overlord-4",
+   "pos": [
+    98.0,
+    0.0,
+    -275.0
+   ],
+   "ry": 180.0,
+   "boss": 1,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": 3,
+   "purpose": "De Ragan in the middle of its nest; only when it falls does the gate set flag 0xF3 and door-po-nest open (creator 2026-11-08: mission complete only on the kill)",
+   "source": "re-psupedia.info Plains_Overlord (De Ragan's nest); BossText_AE row 1 = De Ragan, boss table 8200E650 row 1 (TBossParmDragon); gate params from 82176848/821762E8 (MODLOG 'Bosses'); the row comes from params +0xC less one (82175B50 reads byte 2 of its first argument), not +0x18 (0.6.70 put the row at +0x18 and no boss came); cutscene 3 = on_DiLagan_start",
+   "level_bonus": 5,
+   "hp_rate": 20.0,
+   "atp_rate": 1.2,
+   "dfp_rate": 1.0,
+   "ata_rate": 1.0,
+   "evp_rate": 0.5,
+   "luck_rate": 1.0,
+   "exp_rate": 30.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 1,
+   "report_wait": 4.0,
+   "move_wait": 4.0,
+   "stats_source": "level = the mission's creature level + level_bonus (re-psupedia: De Ragan LV 20/30/40/60/105 at C/B/A/S/S2 = creatures 15/25/35/55/100 + 5); each stat = enemy_levels row x rate. Rates are estimates (re-psupedia was down; the beta's ParamParmDragon.ynr isn't decoded): hp 20x a creature's, exp 30x. hit_ids [first, last]: the creature numbers the game may name De Ragan by in a hit (0x400.., its 1105 names 0x402); the nest has no other creatures."
+  }
+ ]
+}

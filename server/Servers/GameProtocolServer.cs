@@ -1,0 +1,1078 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading;
+using PsuServer.Data;
+using PsuServer.Generated;
+using PsuServer.Net;
+
+namespace PsuServer.Servers
+{
+    /// <summary>Per-connection state on the login and game ports.</summary>
+    public sealed class Session
+    {
+        public Conn Conn;
+        public uint Gid;
+        public uint AuthKey;
+        public string Xuid = "";
+        public Account Account;
+        public int Slot = -1;
+        public Character Character;
+        public bool GunDrawn;       // the left hand's gun is out: 0104
+        public BagItem Used;        // the last item used: the game then reports a hit naming it
+        public DateTime UsedAt;     // when: the game's report of an item's hit names no weapon (0xFFFFFFFF), so only a hit soon after counts as the item's
+        public Zones.PhotonArt Cast;    // the technic this player last cast (0E01 with a rod or wand), so its hit on a player can heal (Resta) rather than hurt
+        public DateTime CastAt;
+        public ushort Lid = 0xFFFF;
+        public uint AreaNb;
+        public Lobby Lobby;
+        public Zones.Map Going;     // the place chosen from a cube, entered at the next 021C
+        public Counters.Row Counter;    // the counter this player is at
+        public Shops.Row Shop;              // the shop counter this player is at
+        public List<Shops.Item> ShopList;   // what it showed them, in the order of its rows
+        public Zones.Map CameFrom;      // the place they left to go there
+        public Zones.Door Door;
+        public bool PartySent;          // the game has been told who is in this player's party
+        public Party Party;                 // null: a party of one
+        public Session InvitedBy;           // the leader whose invite is waiting for an answer
+        public Where Place;                 // where the party is told this player is (100E)
+        public sealed class Where { public int Quest, Zone, MapId, Entry, Counter; public string Name = ""; }
+        public Counters.Mission Mission;    // the mission this player started
+        public int Entry;                   // the entrance they came in by
+        public bool Leaving;                // gone through a block's door, new block not loaded yet
+        public bool BagHeld;                // the game's player holds the bag's items: the last 0A06 built them on it (8222CC38). Another 0A0A+0A06 adds a whole second copy
+                                            // (8224B360 appends to the 60-slot container), and only a trip (UniChange, Travel) empties it: not a counter, a block, or a mission's end
+        public bool BagStale;               // the server's bag changed while the game held one; it goes at the next new player
+        public bool LoadAnswered = true;    // the game said its map loaded (0814/0815); a party member's game never does (822079B8), only 0808
+        public string Instance = "";       // its row in the database
+        public string Notice = "";         // a line for the chat once the room has loaded (what was given back at login)
+        public bool HasPosition;
+        public bool ClassPicked;           // picked a class at the Type Counter: the character goes again on the way out
+        public readonly HashSet<string> NearSpawns = new HashSet<string>();     // debug_overlay: the spawns they are inside
+        public DateTime LastSaved = DateTime.UtcNow;
+    }
+
+    /// <summary>
+    /// Login (12020) and game (12061) servers: the PSU game protocol (0x2C-byte header, little-endian fields).
+    /// Handlers are registered per command; anything unknown is logged with a hex dump so it can be added to sheets/packets.json.
+    /// </summary>
+    public sealed class GameProtocolServer : TcpServer
+    {
+        const int SlotSize = 0x15C, BlockOffset = 8, NameBytes = 0x40;
+        const string RoomKind = "room";
+        const uint RoomUni = 0xFFFFFFFF, ColonyUni = 0x1A;
+        const int UniEntrySize = 0x34, UniNameOff = 8, UniNameBytes = 0x20;
+        const ushort UniStyleList = 0x283;
+        const int MagNameOff = 0x30, MagNameBytes = 0x40, MagTextBytes = 0xF8;
+        static readonly uint[] CounterInit = { 0x50006, 1, 0x400, 0x100, 0x1400 };     // 0200 for a mission-type place
+        const int KeyObject = 31, PadObject = 14;
+        const byte MissionNotMet = 4;       // the game's 'Prerequisites for mission not met'
+        /// <summary>What one player does that everyone else in the zone sees: moving, turning, standing, sitting, animations.</summary>
+        static readonly string[] RelayedCommands = { "0101", "0102", "0104", "0107", "010F", "050F" };
+        /// <summary>Loading progress and notices the server has nothing to answer for.</summary>
+        static readonly string[] QuietCommands = { "0806", "080D", "010B", "130D", "1506", "0B05", "170B" };
+        public readonly bool IsLogin;
+        readonly Settings settings;
+        readonly Storage storage;
+        readonly Dictionary<string, Action<Session, byte[]>> handlers = new Dictionary<string, Action<Session, byte[]>>();
+        readonly Dictionary<Conn, Session> sessions = new Dictionary<Conn, Session>();
+        static readonly Dictionary<uint, string> authed = new Dictionary<uint, string>();
+        static int nextGid = 10000001;
+        Timer keepAlive;
+        Timer ppRecovery;
+        readonly Dictionary<string, Lobby> lobbies = new Dictionary<string, Lobby>();   // shared places by id, private rooms by id and RoomId
+
+        public GameProtocolServer(bool login, Settings settings, Storage storage)
+            : base(login ? "login" : "game", login ? settings.LoginPort : settings.GamePort)
+        {
+            IsLogin = login;
+            this.settings = settings;
+            this.storage = storage;
+            if (!login) Party.Changed = party => { if (party.Count > 1) storage.SaveParty(party.Id, party.Document("active")); };
+            ZoneFiles.ShowSpawners = settings.DebugMarkers;
+            Loot.SheetsDir = settings.SheetsDir;
+            handlers["022E"] = (s, p) => { };                       // keep-alive answer
+            handlers["080E"] = (s, p) => { };                       // client version
+            if (login)
+            {
+                handlers["0227"] = (s, p) => { };                   // message of the day accepted
+                handlers["023F"] = (s, p) => SendMotd(s);
+                handlers["0226"] = (s, p) => SendMotd(s);
+                handlers["0217"] = (s, p) => Forward(s);
+                handlers["0219"] = (s, p) => Login(s, p);
+                handlers["020D"] = (s, p) => Login(s, p);
+            }
+            else
+            {
+                handlers["020D"] = (s, p) => GameAuth(s, p);
+                handlers["0D06"] = (s, p) => SendCharacterList(s);
+                handlers["0D02"] = (s, p) => CreateCharacter(s, p);
+                handlers["0D07"] = (s, p) => SaveOptions(s, p);
+                handlers["020B"] = (s, p) => SelectCharacter(s, p);
+                handlers["021C"] = (s, p) => EnterLobby(s);
+                handlers["021D"] = (s, p) => SendPlaces(s);
+                handlers["021F"] = (s, p) => ChangePlace(s, UniSelect.Uni(p));
+                handlers["1328"] = (s, p) => SendRoomStorage(s);
+                handlers["0811"] = (s, p) => EnterCounter(s, p);
+                handlers["0812"] = (s, p) => LeaveCounter(s);
+                handlers["1710"] = (s, p) => s.Conn.Send(CounterBg.Build(s.Lid, s.Gid, (byte)(s.Counter?.Background ?? 0xFF)));
+                handlers["0C05"] = (s, p) => SendCounterPack(s);
+                handlers["0C0F"] = (s, p) => SendCounterOptions(s);
+                handlers["0C01"] = (s, p) => StartMission(s, p);
+                handlers["0807"] = (s, p) => AreaChanged(s, p);
+                handlers["0C0E"] = (s, p) => AbandonMission(s);
+                handlers["0814"] = (s, p) => MapLoaded(s, true);
+                handlers["0815"] = (s, p) => MapLoaded(s, false);
+                handlers["0808"] = (s, p) => { if (!s.LoadAnswered) MapLoaded(s, s.Lobby != null && HasObjects(s.Lobby.Map)); };
+                handlers["0402"] = (s, p) => { if (!s.Leaving) s.Lobby?.SetState(p); };     // what a block's spawns write as it unloads would land on the next block's slots
+                handlers["0E00"] = (s, p) => { s.Lobby?.Attack(s, p); s.Lobby?.ShowBrokenBoxes(); if (s.Lobby != null && fights.TryGetValue(s.Lobby, out var f)) f.AfterHits(); };     // Attack itself is as in 0.6.61
+                handlers["0105"] = (s, p) => { if (s.Lobby != null) s.Lobby.ItemUse(s, p); else if (s.Character != null) Lobby.EquipAway(s, p); };
+                handlers["0109"] = (s, p) => SavePalette(s, p);
+                Lobby.Reload = ReloadHere;
+                handlers["0106"] = (s, p) => s.Lobby?.PickUp(s, p);
+                handlers["1A01"] = (s, p) => s.Lobby?.ShopTalk(s, p);
+                handlers["010A"] = (s, p) => s.Lobby?.Shop(s, p);
+                handlers["0403"] = (s, p) => s.Lobby?.SwitchA(p);
+                handlers["0404"] = (s, p) => s.Lobby?.SwitchB(s, p);
+                handlers["0F0A"] = (s, p) => ObjectHappened(s, p);
+                handlers["1112"] = (s, p) => BossMayStart(s, p);
+                handlers["1105"] = (s, p) => BossMade(s, p);
+                handlers["1102"] = (s, p) => { var f = FightFor(s, p, "1102"); if (f != null && p.Length >= 0x40) f.Ready(R.U16(p, 0x3C)); };
+                handlers["1103"] = (s, p) => { var f = FightFor(s, p, "1103"); if (f != null && p.Length >= 0x40) f.Finished(s.Lid, R.U16(p, 0x3C), R.U16(p, 0x3E)); };
+                handlers["1101"] = (s, p) => { var f = FightFor(s, p, null); if (f != null && p.Length >= 0x48) { f.X = R.F32(p, 0x3C); f.Y = R.F32(p, 0x40); f.Z = R.F32(p, 0x44); } };
+                foreach (var boss in new[] { "1106", "1107" })
+                    handlers[boss] = (s, p) => Log.Info(s.Conn.Name + " boss " + boss + " " + BitConverter.ToString(p, 0x2C, Math.Min(p.Length - 0x2C, 96)).Replace("-", ""));
+                handlers["131A"] = (s, p) => SaveMag(s, c => c.MagName = R.Utf16(p, MagNameOff, MagNameBytes));
+                handlers["1319"] = (s, p) => SaveMag(s, c => c.MagText = Convert.ToBase64String(R.Bytes(p, MagNameOff, MagTextBytes)));
+                handlers["0304"] = (s, p) => s.Lobby?.Chat(s, p);
+                handlers["0503"] = (s, p) => Moved(s, p, 0x44);
+                handlers["0514"] = (s, p) => Moved(s, p, 0x38);
+                foreach (var cmd in RelayedCommands) handlers[cmd] = (s, p) => s.Lobby?.Relay(s, p);
+                handlers["100A"] = (s, p) => Invite(s, p, PartyInvite.Target(p));
+                handlers["101B"] = (s, p) => Invite(s, p, PartyInviteCard.Target(p));
+                handlers["100C"] = (s, p) => AnswerInvite(s, p);
+                handlers["1002"] = (s, p) => LeaveParty(s);
+                handlers["1506"] = (s, p) => s.Lobby?.SendCardsTo(s);
+                handlers["1701"] = (s, p) => s.Conn.Send(PartyList.Build(s.Gid));     // the counter's join-a-party list: none listed yet (parties form by invite)
+                Lobby.Online = () => { lock (sessions) return sessions.Values.Where(x => x.Character != null).ToList(); };
+                handlers["0102"] = (s, p) => s.Lobby?.PlayerAction(s, p);
+                handlers["0104"] = (s, p) => s.Lobby?.PlayerStance(s, p);
+                foreach (var cmd in QuietCommands) handlers[cmd] = (s, p) => { };
+            }
+        }
+
+        public new void Start()
+        {
+            base.Start();
+            keepAlive = new Timer(_ => { lock (sessions) foreach (var s in sessions.Values) s.Conn.Send(KeepAlivePing.Build()); }, null, 20000, 20000);
+            int tick = (int)Zones.DamageRules.First(r => r.Id == "pp_tick_seconds").Value;
+            ppRecovery = new Timer(_ => { lock (sessions) foreach (var s in sessions.Values) s.Lobby?.RecoverPp(s, tick); }, null, tick * 1000, tick * 1000);
+        }
+
+        protected override void OnConnect(Conn c)
+        {
+            var s = new Session { Conn = c, Gid = (uint)Interlocked.Increment(ref nextGid) };
+            lock (sessions) sessions[c] = s;
+            c.Send(Hello.Build(s.Gid));
+        }
+
+        protected override void OnDisconnect(Conn c)
+        {
+            Session s;
+            lock (sessions)
+            {
+                sessions.TryGetValue(c, out s);
+                sessions.Remove(c);
+            }
+            if (s != null) LeaveParty(s, false);
+            s?.Lobby?.Leave(s);
+            if (s?.Character != null) storage.Save(s.Account);
+        }
+
+        /// <summary>A leader invites the player their cursor is on (100A) or picks from the invite list (101B): the invite goes to that player's game, which shows the party icon.</summary>
+        void Invite(Session s, byte[] p, uint target)
+        {
+            if (s.Character == null) return;
+            Session to;
+            lock (sessions) to = sessions.Values.FirstOrDefault(x => x.Gid == target && x.Character != null);
+            string why = to == null ? "nobody with that id is here" : to == s ? "that is themselves"
+                : s.Party != null && s.Party.Leader != s ? "only the leader can invite" : s.Party != null && s.Party.Count >= Party.MaxMembers ? "the party is full"
+                : to.Party != null && to.Party.Count > 1 ? to.Character.Name + " is already in a party" : null;
+            if (why != null)
+            {
+                s.Conn.Send(PartyAnswered.Build(s.Gid, to?.Gid ?? 0, Party.AnswerBusy, to?.Character?.Name ?? ""));
+                Log.Info(s.Character.Name + " can't invite " + target.ToString("X") + ": " + why);
+                return;
+            }
+            to.InvitedBy = s;
+            to.Conn.Send(PartyInvited.Build(to.Gid, s.Lid, s.Gid, s.Character.Name));
+            Log.Info(s.Character.Name + " invites " + to.Character.Name + " to their party");
+        }
+
+        /// <summary>The answer to an invite: yes carries the inviter's id back, no and busy don't.</summary>
+        void AnswerInvite(Session s, byte[] p)
+        {
+            var from = s.InvitedBy;
+            s.InvitedBy = null;
+            if (from == null || s.Character == null) return;
+            bool stillHere;
+            lock (sessions) stillHere = sessions.ContainsValue(from) && from.Character != null;
+            if (!stillHere) return;
+            if (PartyAnswer.FromGid(p) != from.Gid || PartyAnswer.Code(p) != Party.AnswerYes)       // the game's own automatic answers leave stack leftovers there
+            {
+                from.Conn.Send(PartyAnswered.Build(from.Gid, s.Gid, Party.AnswerDeclined, s.Character.Name));
+                Log.Info(s.Character.Name + " said no to " + from.Character.Name + "'s party (answer " + PartyAnswer.Code(p) + ")");
+                return;
+            }
+            lock (partyGate) Join(s, from);
+        }
+
+        /// <summary>
+        /// Every change to a party takes its turn (sixbot 2026-11-10: SIX1 and SIX3 left SIX2's party in the same millisecond, and SIX2 was last told
+        /// a party of SIX2 and SIX3, each leave having counted the other still in).
+        /// </summary>
+        static readonly object partyGate = new object();
+
+        void Join(Session s, Session from)
+        {
+            var party = from.Party ?? new Party();
+            if (from.Party == null) { party.Add(from); from.Party = party; }
+            if (party.Leader != from || party.Count >= Party.MaxMembers)
+            {
+                from.Conn.Send(PartyAnswered.Build(from.Gid, s.Gid, Party.AnswerBusy, s.Character.Name));
+                Log.Info(s.Character.Name + " can't join " + from.Character.Name + "'s party: full or no longer theirs");
+                return;
+            }
+            LeaveParty(s, false);
+            party.Add(s);
+            s.Party = party;
+            Party.SendAll(party.All());
+            storage.SaveParty(party.Id, party.Document("active"));
+            Log.Info(s.Character.Name + " joined " + from.Character.Name + "'s party (" + string.Join(", ", party.All().Select(m => m.Character?.Name)) + ")");
+            Melty.Pass("party-joined");
+        }
+
+        /// <summary>Out of their party (the menu, or logging off): the rest are told who is left, and a party of one is no party. The player is told they lead their own again.</summary>
+        void LeaveParty(Session s, bool tell = true)
+        {
+            Party party;
+            lock (partyGate)
+            {
+                party = s.Party;
+                s.Party = null;
+                if (party != null)
+                {
+                    party.Remove(s);
+                    var rest = party.All();
+                    if (rest.Count == 1) rest[0].Party = null;
+                    Party.SendAll(rest);
+                    storage.SaveParty(party.Id, party.Document(rest.Count > 1 ? "active" : "disbanded"));
+                    if (s.Character != null) Log.Info(s.Character.Name + " left the party" + (rest.Count > 0 ? " of " + string.Join(", ", rest.Select(m => m.Character?.Name)) : ""));
+                }
+                if (tell && s.Character != null) Party.SendAll(new List<Session> { s });
+            }
+            if (tell && party != null && s.Mission != null) BackToCounter(s);
+        }
+
+        /// <summary>
+        /// Out of the party during its mission (creator 2026-11-10: "it should kick them back to mission counter so that way they can always go back"):
+        /// at the counter the mission just stops being theirs; inside it they go to the counter's door in the city, as the starting door takes them,
+        /// and the rest carry on. The mission's row is closed only when nobody is left in it.
+        /// </summary>
+        void BackToCounter(Session s)
+        {
+            var c = s.Character;
+            if (c == null || s.Mission == null) return;
+            string title = s.Mission.Title;
+            if (s.Counter != null || s.Lobby == null || s.Lobby.Map.Kind != ZoneFiles.MissionKind)
+            {
+                Log.Info(c.Name + " left the party before going in: " + title + " is no longer theirs");
+                s.Mission = null;
+                s.Instance = "";
+                return;
+            }
+            if (LastIn(s)) storage.FinishMissionInstance(s.Mission.City, s.Instance, "abandoned");
+            s.Mission = null;
+            s.Instance = "";
+            s.Conn.Send(PartyEvent.Build(s.Gid, 11, 0));
+            var door = s.Door ?? Zones.Doors[0];
+            c.Spots[door.Place] = new Spot { X = door.BackX, Y = door.BackY, Z = door.BackZ, Dir = door.BackDir };
+            var to = Zones.Maps.First(m => m.Id == door.Place);
+            Log.Info(c.Name + " left the party inside " + title + ": back to the counter door in " + to.Name);
+            Travel(s, to);
+            Melty.Pass("left-party-in-mission");
+        }
+
+        /// <summary>Nobody else is in this player's copy of the mission.</summary>
+        bool LastIn(Session s)
+        {
+            lock (sessions) return !sessions.Values.Any(x => x != s && x.Mission != null && x.Instance == s.Instance);
+        }
+
+        protected override void OnPacket(Conn c, byte[] p)
+        {
+            Session s;
+            lock (sessions) if (!sessions.TryGetValue(c, out s)) return;
+            string cmd = R.Cmd(p);
+            if (handlers.TryGetValue(cmd, out var h)) h(s, p);
+            else Log.Info(c.Name + " unhandled " + cmd + " (" + p.Length + " bytes)");
+        }
+
+        void Login(Session s, byte[] p)
+        {
+            // The beta logs in with "X" + its Xbox ID (format string at 8200CFC0); find it in the packet.
+            string id = FindAscii(p, 'X', 17);
+            s.Xuid = id.Length == 17 ? id.Substring(1) : "unknown-" + s.Gid;
+            s.Account = storage.LoadAccount(s.Xuid);
+            s.AuthKey = (uint)new Random().Next();
+            lock (authed) authed[s.AuthKey] = s.Xuid;
+            Log.Info(s.Conn.Name + " login as " + s.Xuid);
+            s.Conn.Send(AuthResult.Build(s.Gid, s.Gid, s.AuthKey, 0));
+            Melty.Pass("client-logged-in");
+        }
+
+        void SendMotd(Session s)
+        {
+            string text = settings.Motd.Replace("\r", "");
+            s.Conn.Send(Motd.Build((ushort)(text.Length + 1), text));
+        }
+
+        void Forward(Session s)
+        {
+            Log.Info(s.Conn.Name + " forwarded to the game server port " + settings.GamePort);
+            s.Conn.Send(ForwardToGame.Build(s.Gid, s.Conn.Local.Address.GetAddressBytes(), (ushort)settings.GamePort));
+        }
+
+        /// <summary>First message on the game port: the key handed out at login names the account.</summary>
+        void GameAuth(Session s, byte[] p)
+        {
+            string xuid;
+            uint key = KeyAuthRequest.AuthKey(p);
+            lock (authed) authed.TryGetValue(key, out xuid);
+            if (xuid == null)
+            {
+                Log.Warn(s.Conn.Name + " unknown login key " + key.ToString("X8"));
+                s.Conn.Send(AuthResult.Build(s.Gid, 0, 0, 1));
+                return;
+            }
+            if (PlayersOnline() >= settings.MaxPlayers)
+            {
+                Log.Info(s.Conn.Name + " turned away: the lobby is full (" + settings.MaxPlayers + " players)");
+                s.Conn.Send(AuthResult.Build(s.Gid, 0, 0, 1));
+                return;
+            }
+            s.Xuid = xuid;
+            s.Account = storage.LoadAccount(xuid);
+            s.Gid = KeyAuthRequest.AuthGid(p);
+            s.Account.Gamertag = s.Account.Gamertag.Length > 0 ? s.Account.Gamertag : xuid;
+            Log.Info(s.Conn.Name + " on the game server as " + xuid);
+            Melty.Pass("reached-game-server");
+            s.Conn.Send(AccountFlags.Build(s.Gid, s.Gid));
+        }
+
+        void SendCharacterList(Session s)
+        {
+            var slots = new byte[SlotSize * 4];
+            if (s.Account != null)
+            {
+                foreach (var c in s.Account.Characters)
+                {
+                    if (c.Slot < 0 || c.Slot > 3 || c.Block.Length == 0) continue;
+                    int at = c.Slot * SlotSize;
+                    slots[at + 1] = 1;
+                    W.Bytes(slots, at + BlockOffset, BagFile.CharBlock(c), CharacterCreate.CharacterSize);
+                }
+            }
+            Log.Info(s.Conn.Name + " character list: " + (s.Account?.Characters.Count ?? 0) + " character(s)");
+            s.Conn.Send(CharacterList.Build(s.Gid, s.Gid, slots));
+            Melty.Pass("character-screen");
+        }
+
+        void CreateCharacter(Session s, byte[] p)
+        {
+            if (s.Account == null) return;
+            int slot = (int)CharacterCreate.Slot(p);
+            if (slot < 0 || slot > 3) return;
+            var block = CharacterCreate.Character(p);
+            string name = R.Utf16(block, 0, NameBytes);
+            s.Account.Characters.RemoveAll(c => c.Slot == slot);
+            var c = new Character { Slot = slot, Name = name, Block = Convert.ToBase64String(block) };
+            var chosen = Zones.ClassPicks.FirstOrDefault(p0 => p0.Job == block[BagFile.JobAt]);      // the creation menu's class row (game_patch class-*) sets the job byte
+            var given = chosen != null ? BagFile.PickClass(c, storage.ClassStart(chosen)) : null;
+            if (chosen == null && Zones.ClassPicks.Length > 0)
+            {
+                c.ClassPending = true;          // no class from the menu: the Type Counter's door in Your Room is the way to pick one
+                var typeDoor = Zones.Doors.FirstOrDefault(d => d.Only == "new-character");
+                if (typeDoor != null) c.Map = typeDoor.Place;
+            }
+            s.Account.Characters.Add(c);
+            storage.Save(s.Account);
+            Log.Info(s.Conn.Name + " created character \"" + name + "\" in slot " + slot + ", job " + block[BagFile.JobAt] + (chosen != null ? " (" + chosen.Name + ": " + string.Join(", ", given) + ")" : "") + (storage.UsingMongo ? " (saved to MongoDB)" : ""));
+            if (chosen != null) Melty.Pass("class-picked");
+            Melty.Pass("character-created");
+        }
+
+        void SaveOptions(Session s, byte[] p)
+        {
+            var c = s.Account?.InSlot(s.Slot);
+            if (c == null) return;
+            c.Options = Convert.ToBase64String(R.Bytes(p, 0x2C, p.Length - 0x2C));
+            storage.Save(s.Account);
+        }
+
+        void SelectCharacter(Session s, byte[] p)
+        {
+            int slot = (int)CharacterSelect.Slot(p);
+            var c = s.Account?.InSlot(slot);
+            if (c == null)
+            {
+                Log.Warn(s.Conn.Name + " selected empty slot " + slot);
+                return;
+            }
+            s.Slot = slot;
+            s.Character = c;
+            s.BagHeld = false;
+            s.BagStale = false;
+            foreach (var bad in BagFile.Check(c)) Log.Warn(s.Conn.Name + " inventory check took away " + bad + " from " + c.Name);
+            var back = BagFile.Restore(c, s.Xuid, () => (uint)BagFile.NewId(c));
+            if (back.Count > 0)
+            {
+                Log.Info(c.Name + " was given back " + string.Join(", ", back));
+                s.Notice = "Given back after a server fault: " + string.Join(", ", back) + ".";
+                storage.Save(s.Account);
+            }
+            if (!c.Items.Any(i => i.Equipped != 0 && i.Type == BagFile.WeaponType) && BagFile.HoldPaletteRow(c) >= 0)
+            {
+                Log.Info(c.Name + " had no weapon in hand; given the palette's: " + string.Join(" + ", c.Items.Where(i => i.Equipped != 0 && i.Type == BagFile.WeaponType).Select(i => i.Name)));
+                storage.Save(s.Account);
+            }
+            s.Going = RoomMap;                  // every session starts in the character's own room, at its entrance
+            c.Spots.Remove(RoomMap.Id);
+            c.Map = "";
+            Log.Info(s.Conn.Name + " selected \"" + c.Name + "\" (slot " + slot + ")");
+            SendCharacter(s);
+        }
+
+        public bool HasPlayerFrom(string ip)
+        {
+            lock (lobbies) return lobbies.Values.Any(l => l.HasPlayerFrom(ip));
+        }
+
+        /// <summary>The copy of a place a character goes to: the one shared copy, or their own room.</summary>
+        Lobby CopyOf(Zones.Map map, Character c, string instance = "", Counters.Mission mission = null)
+        {
+            string key = map.Kind == RoomKind ? map.Id + ":" + c.RoomId : map.Kind == ZoneFiles.MissionKind ? map.Id + ":" + instance : map.Id;
+            lock (lobbies)
+            {
+                Lobby l;
+                if (!lobbies.TryGetValue(key, out l))
+                {
+                    int music = map.Kind == ZoneFiles.MissionKind && mission != null ? storage.MissionMusic(mission, map) : -1;      // the mission's music in MongoDB, if it says one
+                    lobbies[key] = l = new Lobby(map, storage, music) { Command = ChatCommand, Debug = settings.DebugOverlay };
+                    if (map.Kind == ZoneFiles.MissionKind)
+                    {
+                        var block = BlocksOf(instance).FirstOrDefault(x => x != l);
+                        if (block != null) l.Started = block.Started;
+                        l.Drops = block != null ? block.Drops : mission != null ? storage.MissionLoot(mission.City, mission.Id) : l.Drops;     // one run, one set of rates
+                        l.Emptied = () => CloseInstance(instance);
+                        l.Mission = () => { lock (lobbies) return BlocksOf(instance).SelectMany(x => x.Players).ToList(); };
+                        l.Blocks = () => { lock (lobbies) return BlocksOf(instance); };
+                    }
+                }
+                return l;
+            }
+        }
+
+        /// <summary>The copies of a mission's blocks one started instance has reached.</summary>
+        List<Lobby> BlocksOf(string instance)
+        {
+            return lobbies.Where(x => x.Value.Map.Kind == ZoneFiles.MissionKind && x.Key.EndsWith(":" + instance)).Select(x => x.Value).ToList();
+        }
+
+        /// <summary>Everyone has left a mission: its copy of the level and its database row are removed, which saves on resources.</summary>
+        void CloseInstance(string instance)
+        {
+            lock (lobbies)
+            {
+                if (BlocksOf(instance).Any(x => x.Count > 0)) return;
+                foreach (var key in lobbies.Where(x => x.Value.Map.Kind == ZoneFiles.MissionKind && x.Key.EndsWith(":" + instance)).Select(x => x.Key).ToList()) lobbies.Remove(key);
+            }
+            foreach (var city in Counters.Rows.Select(r => r.City).Distinct()) storage.DeleteMissionInstance(city, instance);     // its row is under its counter's city
+            Log.Info("instance " + instance + " cleaned up");
+        }
+
+        Lobby Colony() { return CopyOf(ColonyMap, null); }
+        int PlayersOnline() { lock (lobbies) return lobbies.Values.Sum(l => l.Count); }
+        static Zones.Map ColonyMap { get { return Zones.Maps.First(m => m.Kind != RoomKind); } }
+        static Zones.Map RoomMap { get { return Zones.Maps.First(m => m.Kind == RoomKind); } }
+
+        /// <summary>The game finished reading the character: put them where they were, or where they chose to go.</summary>
+        void EnterLobby(Session s)
+        {
+            if (s.Character == null) return;
+            if (s.Character.RoomId == 0) s.Character.RoomId = RoomNumber(s.Xuid, s.Slot);
+            var map = s.Going ?? Zones.Maps.FirstOrDefault(m => m.Id == s.Character.Map && m.Kind != ZoneFiles.MissionKind) ?? ColonyMap;
+            s.Going = null;
+            s.Lobby = CopyOf(map, s.Character);
+            s.Lobby.Enter(s);
+            Melty.Pass(map.Kind == RoomKind ? "entered-room" : "entered-lobby");
+        }
+
+        /// <summary>A number that stays this character's: their room's id in the database.</summary>
+        static long RoomNumber(string xuid, int slot)
+        {
+            const uint offset = 2166136261, prime = 16777619;
+            uint h = offset;
+            foreach (char ch in xuid + ":" + slot) h = (h ^ ch) * prime;
+            return h;
+        }
+
+        /// <summary>The list a cube shows: from the Colony, Your Room; from a room, back to the Colony.</summary>
+        void SendPlaces(Session s)
+        {
+            if (s.Lobby == null) return;
+            var entry = new byte[UniEntrySize];
+            if (s.Lobby.Map.Kind == RoomKind)
+            {
+                int people = Colony().Count;
+                W.U32(entry, 0, ColonyUni);
+                W.U16(entry, 4, (ushort)people);
+                W.U16(entry, 6, UniStyleList);
+                W.Utf16(entry, UniNameOff, ColonyMap.Menu, UniNameBytes);
+                W.Utf16(entry, UniNameOff + UniNameBytes, people.ToString().PadLeft(5), UniEntrySize - UniNameOff - UniNameBytes);
+            }
+            else
+            {
+                W.U32(entry, 0, RoomUni);
+                W.Utf16(entry, UniNameOff, RoomMap.Menu, UniNameBytes);
+            }
+            s.Conn.Send(UniList.Build(1, entry));
+        }
+
+        /// <summary>A choice from the list: the game clears its party, gets the character again, and answers 021C when ready to go there.</summary>
+        void ChangePlace(Session s, uint uni)
+        {
+            if (uni == 0 || s.Lobby == null || s.Character == null) return;
+            Travel(s, uni == RoomUni ? RoomMap : ColonyMap);
+        }
+
+        /// <summary>
+        /// The boss gate asks to start its fight (1112); its tick waits until 1113 comes back (handler 82175A28 sets gate+0x170).
+        /// 1112 and 1113 share a layout (swap 8220E6A8), so the answer is the question with its command changed, to everyone in the place, as EGS did (the offline server waits for every player's 1112 first; this answers each).
+        /// </summary>
+        void BossMayStart(Session s, byte[] p)
+        {
+            Log.Info(s.Conn.Name + " boss 1112 " + BitConverter.ToString(p, 0x2C, Math.Min(p.Length - 0x2C, 96)).Replace("-", ""));
+            var c = (byte[])p.Clone();
+            c[5] = 0x13;
+            W.U16(c, 8, s.Lid);
+            W.U32Be(c, 0x0C, 0x00011300);
+            W.U32(c, 0x10, s.Gid);
+            W.U32Be(c, 0x1C, 0x00011300);
+            W.U32(c, 0x20, s.Gid);
+            if (s.Lobby == null) { s.Conn.Send(c); return; }
+            foreach (var o in s.Lobby.Players)     // not Relay: it writes the sender over +0x2C, where the boss's name is
+            {
+                var d = (byte[])c.Clone();
+                W.U16(d, 8, o.Lid);
+                W.U32(d, 0x10, o.Gid);
+                W.U32(d, 0x20, o.Gid);
+                o.Conn.Send(d);
+            }
+        }
+
+        /// <summary>The boss fight in each place (BossFight), from the boss's 1105 until the place empties.</summary>
+        readonly System.Runtime.CompilerServices.ConditionalWeakTable<Lobby, BossFight> fights = new System.Runtime.CompilerServices.ConditionalWeakTable<Lobby, BossFight>();
+
+        /// <summary>1105: a boss gate has made its boss in this player's game. Every game in the place reports it; the first makes the fight.</summary>
+        void BossMade(Session s, byte[] p)
+        {
+            Log.Info(s.Conn.Name + " boss 1105 " + BitConverter.ToString(p, 0x2C, Math.Min(p.Length - 0x2C, 96)).Replace("-", ""));
+            if (s.Lobby == null || p.Length < 0x38) return;
+            lock (fights)
+            {
+                if (fights.TryGetValue(s.Lobby, out var old) && !old.Dead) return;
+                if (old != null) fights.Remove(s.Lobby);
+                var f = BossFight.Made(s.Lobby, p);
+                if (f != null) fights.Add(s.Lobby, f);
+            }
+        }
+
+        BossFight FightFor(Session s, byte[] p, string log)
+        {
+            if (log != null) Log.Info(s.Conn.Name + " boss " + log + " " + BitConverter.ToString(p, 0x2C, Math.Min(p.Length - 0x2C, 96)).Replace("-", ""));
+            if (s.Lobby == null || !fights.TryGetValue(s.Lobby, out var f) || !f.Names(p)) return null;
+            return f;
+        }
+
+        /// <summary>Remembers the spot, passes it on to everyone else, and sends the player into any exit they walked into.</summary>
+        /// <summary>The game reports something done to an object. Only keys matter so far; each one is logged until the rest are worked out.</summary>
+        void ObjectHappened(Session s, byte[] p)
+        {
+            int type = ObjectEvent.Type(p);
+            Log.Info(s.Conn.Name + " object event: type " + type + " action " + ObjectEvent.Action(p));
+            if (type == PadObject && ObjectEvent.Action(p) == 0) { TakePad(s); return; }
+            if (type != KeyObject || s.Lobby == null) return;
+            foreach (var k in Zones.Keys.Where(x => x.Place == s.Lobby.Map.Id)) s.Lobby.TakeKey(s, k);
+        }
+
+        void Moved(Session s, byte[] p, int posAt)
+        {
+            if (s.Lobby == null) return;
+            s.Lobby.Moved(s, p, posAt);
+            s.Lobby.NearKeys(s);
+            s.Lobby.Relay(s, p);
+            if (settings.DebugOverlay) WatchSpawns(s);
+            var c = s.Character;
+            var exit = Zones.Exits.FirstOrDefault(e => e.Place == s.Lobby.Map.Id && c.Y >= e.Low && Square(c.X - e.X) + Square(c.Z - e.Z) < Square(e.Radius));
+            if (exit != null) Travel(s, Zones.Maps.First(m => m.Id == exit.To), exit);
+        }
+
+        static float Square(float v) { return v * v; }
+
+        /// <summary>debug_overlay: says so when a player crosses a spawn's trigger sphere.</summary>
+        void WatchSpawns(Session s)
+        {
+            var c = s.Character;
+            foreach (var spawn in Zones.Spawns.Where(x => x.Place == s.Lobby.Map.Id))
+            {
+                bool inside = Square(c.X - spawn.X) + Square(c.Y - spawn.Y) + Square(c.Z - spawn.Z) < Square(spawn.Trigger);
+                if (inside == s.NearSpawns.Contains(spawn.Id)) continue;
+                if (inside) s.NearSpawns.Add(spawn.Id); else s.NearSpawns.Remove(spawn.Id);
+                Lobby.Say(s, "[debug] " + (inside ? "in" : "out of") + " spawner " + spawn.Id + " at " + (int)c.X + " " + (int)c.Y + " " + (int)c.Z);
+            }
+        }
+
+        /// <summary>debug_overlay: every spawn in this place, as a list in the chat box.</summary>
+        void ListSpawns(Session s)
+        {
+            foreach (var spawn in Zones.Spawns.Where(x => x.Place == s.Lobby.Map.Id))
+                Lobby.Say(s, "[debug] spawner " + spawn.Id + " " + (int)spawn.X + " " + (int)spawn.Y + " " + (int)spawn.Z + " radius " + (int)spawn.Trigger + " slot " + spawn.Slot + ", " + spawn.Waves.Length + " wave(s)");
+            foreach (var box in ZoneFiles.BoxesAt(s.Lobby.Map.Id))
+                Lobby.Say(s, "[debug] box " + box.Id + " " + (int)box.X + " " + (int)box.Y + " " + (int)box.Z + " model " + box.Model + " id " + box.Slot);
+        }
+
+        /// <summary>Takes a player to a place. Through an exit they arrive at its far end, and the top of the stairs is not kept as a spot to come back to.</summary>
+        void Travel(Session s, Zones.Map to, Zones.Exit through = null)
+        {
+            s.Going = to;
+            s.Lobby.Leave(s);
+            if (through != null)
+            {
+                s.Character.Spots.Remove(through.Place);
+                s.Character.Spots[to.Id] = new Spot { X = through.ToX, Y = through.ToY, Z = through.ToZ, Dir = through.ToDir };
+            }
+            s.Lobby = null;
+            storage.Save(s.Account);
+            Log.Info(s.Conn.Name + " going to " + s.Going.Name);
+            s.Conn.Send(UniChange.Build(s.Gid, s.Gid));
+            s.BagHeld = false;              // the trip makes a new player with an empty bag
+            SendCharacter(s);
+        }
+
+        /// <summary>The bag changed under a city player whose game already holds it (a disk learned, a refused drop): the same place again, at the same spot. The trip makes a new player, which takes the bag without keeping the old copy.</summary>
+        void ReloadHere(Session s)
+        {
+            var c = s.Character;
+            var here = s.Lobby.Map;
+            Log.Info(s.Conn.Name + " reloads " + here.Name + " for a fresh bag");
+            c.Spots[here.Id] = new Spot { X = c.X, Y = c.Y, Z = c.Z, Dir = c.Dir };
+            Travel(s, here);
+        }
+
+        /// <summary>/colony and /room: the same trip as a cube, for a player who can't reach one.</summary>
+        bool ChatCommand(Session s, string text)
+        {
+            if (settings.DebugOverlay && text == "/spawners")
+            {
+                ListSpawns(s);
+                return true;
+            }
+            uint uni = text == "/colony" ? ColonyUni : text == "/room" ? RoomUni : 0;
+            if (uni == 0) return false;
+            if (s.Lobby.Map == (uni == RoomUni ? RoomMap : ColonyMap)) return true;
+            ChangePlace(s, uni);
+            return true;
+        }
+
+        /// <summary>A counter door: the game has faded out and waits for the counter's empty place. Everything on it comes after, as it asks.</summary>
+        void EnterCounter(Session s, byte[] p)
+        {
+            if (s.Character == null) return;
+            int number = (int)CounterEnter.Counter(p);
+            s.Counter = Counters.Rows.FirstOrDefault(c => c.Number == number);
+            if (s.Counter == null) { Log.Warn(s.Conn.Name + " no counter " + number); return; }
+            s.Door = Zones.Doors.FirstOrDefault(d => d.Counter == number);
+            s.CameFrom = s.Lobby?.Map ?? Zones.Maps.FirstOrDefault(m => m.Id == s.Character.Map) ?? ColonyMap;
+            s.Lobby?.Leave(s);
+            s.Lobby = null;
+            if (s.Door != null)
+            {
+                var c = s.Character;
+                c.X = s.Door.BackX; c.Y = s.Door.BackY; c.Z = s.Door.BackZ; c.Dir = s.Door.BackDir;
+                c.Spots[s.CameFrom.Id] = new Spot { X = c.X, Y = c.Y, Z = c.Z, Dir = c.Dir };
+            }
+            s.Lid = 0;
+            // no new bag here: the counter keeps the game's player and its bag (2026-11-10/11 logs: the counter's re-equip came from slot 02 and
+            // slot 06, the city's copy and the counter's; 0.6.93 sent it again here and every mission began with a second copy)
+            storage.Save(s.Account);
+            SendCounterPlace(s);
+            Log.Info(s.Conn.Name + " at the counter " + s.Counter.Id);
+            Melty.Pass("entered-counter");
+        }
+
+        /// <summary>The counter's place (no map, quest 0x7FFFFFFF): the game builds the counter from scratch and asks for its list (0C05) once.</summary>
+        void SendCounterPlace(Session s)
+        {
+            uint gid = s.Gid;
+            var quest = ZoneFiles.CounterQuestNbl();
+            s.Conn.Send(QuestFile.Build(s.Lid, gid, (uint)quest.Length, quest));
+            s.Conn.Send(ZoneInit.Build(s.Lid, gid, s.Lid, 0, 1, CounterInit[0], CounterInit[1], CounterInit[2], CounterInit[3], CounterInit[4]));
+            s.Conn.Send(ZoneFile.Build(ZoneFiles.CounterZoneFileSize, new byte[ZoneFiles.CounterZoneFileSize]));
+            s.AreaNb++;
+            s.Conn.Send(LoadMap.Build(s.Lid, gid, 0, 0, 0, s.AreaNb, s.Lid));
+            s.PartySent = false;        // the whole party again, as on the first visit: after a mission the game's own copy is left as the mission had it
+            Lobby.SendParty(s, ZoneFiles.CounterQuest, 0, 0, 0, s.Counter.City, s.Counter.Number);
+            s.Conn.Send(PlayerDetails.Build(s.Lid, gid, gid, Lobby.Block(s, ZoneFiles.CounterQuest, 0, 0, 0)));
+            s.AreaNb++;
+            s.LoadAnswered = false;
+            s.Conn.Send(LoadEnd.Build(s.Lid, gid, s.AreaNb));
+            Lobby.StartZone(s, s.Lid, gid);
+        }
+
+        /// <summary>The counter's list comes from the database every time, so a change there shows the next time someone opens it.</summary>
+        List<Counters.Mission> MissionsAt(Session s)
+        {
+            if (s.Counter.List == "classes") return ClassMissions(s.Counter);
+            return storage.Missions(s.Counter.City).Where(m => m.Counter == s.Counter.MissionsFrom).ToList();      // a counter can list another's missions (the flyer base lists the Linear Line's)
+        }
+
+        /// <summary>The Type Counter's list: one entry a class (class_picks), its own type text and what it starts with, no level needed.</summary>
+        List<Counters.Mission> ClassMissions(Counters.Row counter)
+        {
+            return Zones.ClassPicks.Select(storage.ClassStart).Select((p, i) => new Counters.Mission { Id = "class-" + p.Id, City = counter.City, Group = p.Name, Rank = "C", Title = p.Name, Location = "Your Room",
+                Orders = p.Text, ClearText = p.StartsWith, Counter = counter.Number, Order = i, Quest = p.Quest, EnemyLevel = -1, Difficulty = 1, PartyMin = 1, PartyMax = 1 }).ToList();
+        }
+
+        /// <summary>
+        /// Start on the Type Counter: the character becomes that class with its starter items (BagFile.PickClass). The counter's own answers are
+        /// fixed text, so it hears 'not met' and stays open; the chat says what happened, and leaving the counter reloads the character.
+        /// </summary>
+        void PickClass(Session s, uint quest)
+        {
+            var pick = Zones.ClassPicks.FirstOrDefault(p => (uint)p.Quest == quest);
+            s.Conn.Send(MissionStartReply.Build(s.Lid, s.Gid, MissionNotMet));
+            if (pick == null) return;
+            if (!s.Character.ClassPending)
+            {
+                Lobby.Say(s, "This character has already picked a type.");
+                return;
+            }
+            var given = BagFile.PickClass(s.Character, storage.ClassStart(pick));
+            s.ClassPicked = true;
+            storage.Save(s.Account);
+            Log.Info(s.Conn.Name + " " + s.Character.Name + " picked " + pick.Name + ": " + string.Join(", ", given));
+            Lobby.Say(s, "You are now a " + pick.Name + "!");
+            Lobby.Say(s, "In your bag: " + string.Join(", ", given) + ".");
+            Lobby.Say(s, "Leave the counter to go back to your room.");
+            Melty.Pass("class-picked");
+        }
+
+        void SendCounterPack(Session s)
+        {
+            if (s.Counter == null) return;
+            var missions = MissionsAt(s);
+            var options = CounterFiles.Options(missions, s.Character.Level);
+            var pack = CounterFiles.Pack(s.Counter, missions);
+            var tail = new byte[((options.Length + 3) & ~3) + pack.Length];
+            Buffer.BlockCopy(options, 0, tail, 0, options.Length);
+            Buffer.BlockCopy(pack, 0, tail, (options.Length + 3) & ~3, pack.Length);
+            s.Conn.Send(CounterPack.Build(s.Lid, s.Gid, (ushort)options.Length, (uint)pack.Length, tail));
+            var leader = s.Lobby == null ? LeaderInMission(s) : null;
+            if (leader != null) JoinPartyMission(s, leader);
+            Log.Info(s.Conn.Name + " counter " + s.Counter.Id + ": " + missions.Count + " missions from " + (storage.UsingMongo ? "MongoDB" : "the built-in list") + ", pack " + pack.Length + " bytes");
+            Melty.Pass("counter-missions");
+        }
+
+        void SendCounterOptions(Session s)
+        {
+            if (s.Counter == null) return;
+            var options = CounterFiles.Options(MissionsAt(s), s.Character.Level);
+            s.Conn.Send(CounterOptions.Build(s.Lid, s.Gid, (ushort)options.Length, options));
+        }
+
+        void LeaveCounter(Session s)
+        {
+            if (s.Character == null || s.Counter == null) return;
+            var c = s.Character;
+            if (s.Door != null) { c.X = s.Door.BackX; c.Y = s.Door.BackY; c.Z = s.Door.BackZ; c.Dir = s.Door.BackDir; }
+            c.Map = s.CameFrom.Id;
+            s.Counter = null;
+            if (s.Mission != null) { s.Mission = null; s.Instance = ""; }      // left before going in: a member is given the mission again at the next counter
+            s.Lobby = CopyOf(s.CameFrom, c);
+            if (s.ClassPicked)
+            {
+                s.ClassPicked = false;          // the game's own copy of the block and bag still has the old class: they go again before the room loads
+                s.BagHeld = false;              // the new class's bag must reach the game (its 0A0A blanks the ids until an 0A06); the old copy stays until the next trip
+                s.Conn.Send(CharacterDetails.Build(0xFFFF, s.Gid, BagFile.CharBlock(c), new byte[CharacterDetails.FlagsSize], c.Options.Length > 0 ? Convert.FromBase64String(c.Options) : new byte[CharacterDetails.OptionsSize]));
+                s.Conn.Send(Bag.Build(0xFFFF, s.Gid, BagFile.Data(c)));
+            }
+            s.Lobby.Enter(s);
+        }
+
+        void StartMission(Session s, byte[] p)
+        {
+            uint quest = MissionStartRequest.Quest(p);
+            if (s.Counter?.List == "classes") { PickClass(s, quest); return; }
+            var leader = LeaderInMission(s);
+            if (leader != null && s.Counter != null)
+            {
+                JoinPartyMission(s, leader);
+                s.Conn.Send(MissionStartReply.Build(s.Lid, s.Gid, 0));
+                return;
+            }
+            var m = s.Counter == null ? null : MissionsAt(s).FirstOrDefault(x => (uint)x.Quest == quest);
+            if (m == null || s.Character.Level < m.RequiredLevel || ZoneFiles.MapsOf(m.Quest).Count == 0)
+            {
+                Log.Info(s.Conn.Name + " can't start mission " + quest);
+                s.Conn.Send(MissionStartReply.Build(s.Lid, s.Gid, MissionNotMet));
+                return;
+            }
+            s.Mission = m;
+            s.Instance = storage.StartMissionInstance(s.Counter.City, m, s.Xuid, s.Character.Name);
+            var file = CounterFiles.MissionFile(m, s.Counter);
+            s.Conn.Send(MissionSetup.Build(s.Gid));
+            s.Conn.Send(MissionQuest.Build(s.Gid, quest, (uint)file.Length, file));
+            s.Conn.Send(MissionStartReply.Build(s.Lid, s.Gid, 0));
+            Log.Info(s.Conn.Name + " started " + m.Title + ", instance " + s.Instance);
+            Melty.Pass("mission-started");
+            foreach (var member in Party.Of(s).Where(x => x != s && x.Counter != null)) JoinPartyMission(member, s);
+        }
+
+        /// <summary>
+        /// A party member at a counter goes with their leader. The counter sends a member out unless the leader stands at the same counter or the
+        /// member's own game holds a mission (8238B438: 82207F90 on the leader's slot, quest manager +0x128), so the member gets the leader's mission
+        /// as the leader did (1020, 1015 with Start). The member's counter then only waits (8238BDA8 puts it in state 4), so the server takes
+        /// them in: with the leader when the leader walks in, or a moment after reaching the counter when the leader is already inside.
+        /// </summary>
+        void JoinPartyMission(Session s, Session leader)
+        {
+            var m = leader.Mission;
+            if (m == null || s.Counter == null || s.Character == null || s.Lobby != null) return;
+            s.Mission = m;
+            s.Instance = leader.Instance;
+            var file = CounterFiles.MissionFile(m, leader.Counter ?? s.Counter);
+            s.Conn.Send(MissionSetup.Build(s.Gid));
+            s.Conn.Send(MissionQuest.Build(s.Gid, (uint)m.Quest, (uint)file.Length, file));
+            Log.Info(s.Conn.Name + " goes with " + leader.Character.Name + "'s party into " + m.Title + ", instance " + s.Instance);
+            Melty.Pass("party-mission-joined");
+            if (leader.Counter == null && leader.Lobby?.Map.Kind == ZoneFiles.MissionKind)
+            {
+                string instance = s.Instance;
+                System.Threading.Tasks.Task.Delay(MemberWalkInMs).ContinueWith(_ => { lock (s) if (s.Counter != null && s.Instance == instance) TakeIntoMission(s); });
+            }
+        }
+
+        const int MemberWalkInMs = 1500;     // a member reaching the counter after the leader went in: long enough for the counter to settle
+
+        /// <summary>A member at the counter holding the party's mission goes into its first block, as their own 0807 with FFFF would take them.</summary>
+        void TakeIntoMission(Session s)
+        {
+            if (s.Mission == null || s.Counter == null || s.Character == null) return;
+            var map = ZoneFiles.MapsOf(s.Mission.Quest).First();
+            s.Counter = null;
+            s.Character.Map = "";
+            s.Lobby = CopyOf(map, s.Character, s.Instance, s.Mission);
+            s.Lobby.Enter(s, -1, false);
+            Log.Info(s.Conn.Name + " was taken into " + s.Mission.Title + " with the party");
+            Melty.Pass("entered-mission");
+        }
+
+        /// <summary>The party's leader, when it isn't this player and is in a mission this player can follow.</summary>
+        static Session LeaderInMission(Session s)
+        {
+            var leader = s.Party?.Leader;
+            return leader != null && leader != s && leader.Mission != null && leader.Instance.Length > 0 ? leader : null;
+        }
+
+        /// <summary>The game walks somewhere: into the mission from the counter, or on through it.</summary>
+        void AreaChanged(Session s, byte[] p)
+        {
+            uint quest = AreaChange.Quest(p);
+            ushort zone = AreaChange.Zone(p), mapId = AreaChange.Map(p);
+            Log.Info(s.Conn.Name + " area change quest " + quest + " zone " + zone + " map " + mapId + " entry " + AreaChange.Entry(p));
+            if (s.Mission == null) return;
+            var home = Zones.Maps.FirstOrDefault(m => m.Quest == quest && m.Zone == zone && m.MapId == mapId && m.Kind == "lobby");
+            if (quest != s.Mission.Quest && home != null)
+            {
+                var door = Zones.BlockDoors.FirstOrDefault(d => d.Place == s.Lobby?.Map.Id && d.To == home.Id);
+                if (door?.Ends == "cancel") CancelMission(s);
+                else FinishMission(s, home);
+                return;
+            }
+            var maps = ZoneFiles.MapsOf(s.Mission.Quest);
+            var map = maps.FirstOrDefault(m => m.Zone == zone && m.MapId == mapId) ?? maps.First();
+            bool sameMission = s.Lobby?.Map.Quest == map.Quest;
+            int entry = AreaChange.Entry(p) == 0xFFFF ? -1 : AreaChange.Entry(p);
+            if (entry < 0 && s.Counter == null && s.Lobby != null && s.Lobby.Map == map) return;     // a member the server already took in, whose game asks too
+            bool fromCounter = s.Counter != null;
+            s.Counter = null;
+            s.Lobby?.Leave(s, sameMission);
+            s.Character.Map = "";
+            s.Lobby = CopyOf(map, s.Character, s.Instance, s.Mission);
+            s.Lobby.Enter(s, entry, sameMission);
+            if (settings.DebugOverlay) ListSpawns(s);
+            Melty.Pass("entered-mission");
+            if (fromCounter && s.Party != null && s.Party.Leader == s)
+                foreach (var member in Party.Of(s).Where(x => x != s && x.Counter != null && x.Instance == s.Instance)) TakeIntoMission(member);
+        }
+
+        /// <summary>The mission's last door leads home: the mission is over and the player arrives at that lobby's entrance.</summary>
+        void FinishMission(Session s, Zones.Map home)
+        {
+            storage.FinishMissionInstance(s.Mission.City, s.Instance, "finished");
+            Log.Info(s.Conn.Name + " finished " + s.Mission.Title + " through its last door, back to " + home.Name);
+            s.Mission = null;
+            s.Instance = "";
+            s.Conn.Send(PartyEvent.Build(s.Gid, Lobby.MissionEnd, 0));
+            s.Lobby?.Leave(s);
+            var c = s.Character;
+            c.X = home.X; c.Y = home.Y; c.Z = home.Z; c.Dir = home.Dir;
+            c.Map = home.Id;
+            s.Counter = null;
+            s.Lobby = CopyOf(home, c);
+            s.Lobby.Enter(s);
+            Melty.Pass("left-mission");
+        }
+
+        /// <summary>A door that cancels (block 1's starting door): the mission ends for everyone in it, each back at the counter door they came in by.</summary>
+        void CancelMission(Session s)
+        {
+            if (s.Party != null && s.Party.Leader != s)
+            {
+                Log.Info(s.Conn.Name + " went back through the starting door alone: the rest of the party carry on in " + s.Mission.Title);
+                AbandonMission(s);
+                return;
+            }
+            string instance = s.Instance;
+            List<Session> all;
+            lock (sessions) all = sessions.Values.Where(x => x != s && x.Mission != null && x.Instance == instance).ToList();
+            Log.Info(s.Conn.Name + " went back through the starting door: " + s.Mission.Title + " cancelled for " + (all.Count + 1) + " player(s)");
+            AbandonMission(s);
+            foreach (var other in all) AbandonMission(other);
+            Melty.Pass("mission-cancelled");
+        }
+
+        void AbandonMission(Session s)
+        {
+            if (s.Mission == null || s.Character == null) return;
+            if (LastIn(s)) storage.FinishMissionInstance(s.Mission.City, s.Instance, "abandoned");
+            Log.Info(s.Conn.Name + " abandoned " + s.Mission.Title);
+            s.Mission = null;
+            s.Instance = "";
+            s.Conn.Send(PartyEvent.Build(s.Gid, 11, 0));
+            s.Lobby?.Leave(s);
+            var c = s.Character;
+            var door = s.Door ?? Zones.Doors[0];
+            c.X = door.BackX; c.Y = door.BackY; c.Z = door.BackZ; c.Dir = door.BackDir;
+            c.Map = door.Place;
+            s.Counter = null;
+            s.Lobby = CopyOf(Zones.Maps.First(m => m.Id == door.Place), c);
+            s.Lobby.Enter(s);
+        }
+
+        /// <summary>A player stepped on a warp pad (0F0A type 14): the nearest pad of their place sends them on, by telling their game where they now are (0503), as EGS did.</summary>
+        void TakePad(Session s)
+        {
+            var c = s.Character;
+            if (s.Lobby == null || c == null) return;
+            var pad = Zones.Teleporters.Where(t => t.Place == s.Lobby.Map.Id).OrderBy(t => Square(t.X - c.X) + Square(t.Z - c.Z)).FirstOrDefault();
+            if (pad == null || !pad.Warp) return;      // a pad to look at, on a block door
+            var m = s.Lobby.Map;
+            Log.Info(s.Conn.Name + " took warp pad " + pad.Id + " to " + (int)pad.ToX + " " + (int)pad.ToY + " " + (int)pad.ToZ);
+            s.Conn.Send(WarpTo.Build(s.Gid, s.Gid, s.Gid, s.Lid, (ushort)(pad.ToDir * 182.0416f),      // the game finds the player by gid and seat (822366B0)
+                c.X, c.Y, c.Z, pad.ToX, pad.ToY, pad.ToZ, (uint)m.Quest, (uint)m.Zone, (uint)m.MapId, 0));
+            s.Conn.Send(ObjectDone.Build(s.Gid, 0xFFFFFFFF, 0, PadObject, 0));
+            c.X = pad.ToX; c.Y = pad.ToY; c.Z = pad.ToZ; c.Dir = pad.ToDir;
+        }
+
+        /// <summary>The room has finished loading: its mag and storage.</summary>
+        void SendRoomStorage(Session s)
+        {
+            if (s.Lobby == null || s.Lobby.Map.Kind != RoomKind) return;
+            var text = s.Character.MagText.Length > 0 ? Convert.FromBase64String(s.Character.MagText) : new byte[MagTextBytes];
+            s.Conn.Send(RoomStorage.Build(s.Lid, s.Gid, s.Gid, RoomFile.Storage(text)));
+            Log.Info(s.Conn.Name + " room ready, mag \"" + s.Character.MagName + "\", storage sent");
+            if (s.Notice.Length > 0) { Lobby.Say(s, s.Notice); s.Notice = ""; }
+        }
+
+        void SaveMag(Session s, Action<Character> change)
+        {
+            if (s.Character == null) return;
+            change(s.Character);
+            storage.Save(s.Account);
+            Log.Info(s.Conn.Name + " saved the mag: \"" + s.Character.MagName + "\"");
+        }
+
+        /// <summary>The zone has loaded and the player exists: their bag and its ids, which turn the bag into items they hold. The bag goes again as the palette may have changed since it last did.</summary>
+        /// <summary>
+        /// A map has loaded: the bag's ids, and in a mission the table of object states that every spawn waits for. Only a game alone or leading its
+        /// party says so (0814 in a mission, 0815 elsewhere: 8231C108 asks 822079B8 first); a member's game ends its load with 0808 alone, so that stands in.
+        /// </summary>
+        void MapLoaded(Session s, bool mission)
+        {
+            s.LoadAnswered = true;
+            SendBagIds(s);
+            if (!mission) return;
+            s.Leaving = false;
+            s.Lobby?.SendState(s);
+        }
+
+        /// <summary>Whether the game treats a place as a mission block (0814) rather than a lobby (0815): a mission place with creatures or boxes.
+        /// The Transfer Terminal at Unsafe Passage's end is a mission place the game loads as a lobby; a party member there must not get 1202.</summary>
+        static bool HasObjects(Zones.Map m)
+        {
+            return m.Kind == ZoneFiles.MissionKind && (Zones.Spawns.Any(x => x.Place == m.Id) || Zones.Boxes.Any(x => x.Place == m.Id));
+        }
+
+        void SendBagIds(Session s)
+        {
+            if (s.Character == null || s.BagHeld) return;      // a game that holds the bag keeps it through a block change (0.6.93)
+            Lobby.SendBag(s);
+        }
+
+        void SavePalette(Session s, byte[] p)
+        {
+            if (s.Character == null) return;
+            BagFile.SetPalette(s.Character, PaletteSet.Right(p), PaletteSet.Left(p), PaletteSet.Items(p));
+            int row = BagFile.HoldPaletteRow(s.Character);
+            storage.Save(s.Account);
+            var hands = string.Join(" + ", s.Character.Items.Where(i => i.Equipped != 0 && i.Type == BagFile.WeaponType).Select(i => i.Name));
+            Log.Info(s.Character.Name + " saved the palette" + (s.Lobby != null ? " in " + s.Lobby.Map.Name : "") + (row < 0 ? ", no weapon on it" : ", row " + (row + 1) + " in hand: " + hands));
+        }
+
+        void SendCharacter(Session s)
+        {
+            var c = s.Character;
+            var options = c.Options.Length > 0 ? Convert.FromBase64String(c.Options) : new byte[CharacterDetails.OptionsSize];
+            s.Conn.Send(LevelLimit.Build(0xFFFF, s.Gid, (ushort)BagFile.LevelLimitNow));
+            s.Conn.Send(CharacterDetails.Build(0xFFFF, s.Gid, BagFile.CharBlock(c), new byte[CharacterDetails.FlagsSize], options));
+            s.Conn.Send(Bag.Build(0xFFFF, s.Gid, BagFile.Data(c)));
+            s.Conn.Send(CharacterLoadEnd.Build(s.Gid));
+            Lobby.TellLevels(s);
+        }
+
+        static string FindAscii(byte[] p, char first, int len)
+        {
+            for (int i = 8; i + len <= p.Length; i++)
+            {
+                if (p[i] != first) continue;
+                int j = 1;
+                while (j < len && Uri.IsHexDigit((char)p[i + j])) j++;
+                if (j == len) return Encoding.ASCII.GetString(p, i, len);
+            }
+            return "";
+        }
+    }
+}

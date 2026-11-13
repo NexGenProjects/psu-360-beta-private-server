@@ -1,0 +1,3856 @@
+{
+"sheet": "class_levels",
+"about": "The game's class levels: one row per class and class level. points: the class's total mission points that reach this level. hp_rate, stat_rates (ATP, DFP, ATA, EVP, STA, luck, TP, MST) and race_rates (human, newman, cast, beast) replace class level 1's in class_stats as the class levels up. Generated into Zones.ClassLevels.",
+"columns": [
+"id",
+"job",
+"class_level",
+"points",
+"hp_rate",
+"stat_rates",
+"race_rates",
+"source"
+],
+"rows": [
+{
+"id": "job0-cl1",
+"job": 0,
+"class_level": 1,
+"points": 0,
+"hp_rate": 100,
+"stat_rates": [
+110,
+105,
+50,
+50,
+100,
+100,
+80,
+80
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"source": "PlyLevelParamData.ynr class table 0 row 0"
+},
+{
+"id": "job0-cl2",
+"job": 0,
+"class_level": 2,
+"points": 250,
+"hp_rate": 100,
+"stat_rates": [
+112,
+106,
+50,
+50,
+100,
+100,
+80,
+80
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"source": "PlyLevelParamData.ynr class table 0 row 1"
+},
+{
+"id": "job0-cl3",
+"job": 0,
+"class_level": 3,
+"points": 500,
+"hp_rate": 100,
+"stat_rates": [
+115,
+107,
+50,
+50,
+100,
+100,
+80,
+80
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"source": "PlyLevelParamData.ynr class table 0 row 2"
+},
+{
+"id": "job0-cl4",
+"job": 0,
+"class_level": 4,
+"points": 750,
+"hp_rate": 100,
+"stat_rates": [
+117,
+108,
+50,
+50,
+100,
+100,
+80,
+80
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"source": "PlyLevelParamData.ynr class table 0 row 3"
+},
+{
+"id": "job0-cl5",
+"job": 0,
+"class_level": 5,
+"points": 1000,
+"hp_rate": 100,
+"stat_rates": [
+120,
+109,
+50,
+50,
+100,
+100,
+80,
+80
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"source": "PlyLevelParamData.ynr class table 0 row 4"
+},
+{
+"id": "job0-cl6",
+"job": 0,
+"class_level": 6,
+"points": 1250,
+"hp_rate": 100,
+"stat_rates": [
+122,
+112,
+50,
+50,
+100,
+100,
+80,
+80
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"source": "PlyLevelParamData.ynr class table 0 row 5"
+},
+{
+"id": "job0-cl7",
+"job": 0,
+"class_level": 7,
+"points": 1500,
+"hp_rate": 100,
+"stat_rates": [
+125,
+115,
+50,
+50,
+100,
+100,
+80,
+80
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"source": "PlyLevelParamData.ynr class table 0 row 6"
+},
+{
+"id": "job0-cl8",
+"job": 0,
+"class_level": 8,
+"points": 1750,
+"hp_rate": 100,
+"stat_rates": [
+127,
+118,
+50,
+50,
+100,
+100,
+80,
+80
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"source": "PlyLevelParamData.ynr class table 0 row 7"
+},
+{
+"id": "job0-cl9",
+"job": 0,
+"class_level": 9,
+"points": 2000,
+"hp_rate": 100,
+"stat_rates": [
+130,
+121,
+50,
+50,
+100,
+100,
+80,
+80
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"source": "PlyLevelParamData.ynr class table 0 row 8"
+},
+{
+"id": "job0-cl10",
+"job": 0,
+"class_level": 10,
+"points": 2250,
+"hp_rate": 100,
+"stat_rates": [
+132,
+124,
+50,
+50,
+100,
+100,
+80,
+80
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"source": "PlyLevelParamData.ynr class table 0 row 9"
+},
+{
+"id": "job1-cl1",
+"job": 1,
+"class_level": 1,
+"points": 0,
+"hp_rate": 90,
+"stat_rates": [
+100,
+90,
+150,
+70,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+100,
+100,
+105,
+95
+],
+"source": "PlyLevelParamData.ynr class table 1 row 0"
+},
+{
+"id": "job1-cl2",
+"job": 1,
+"class_level": 2,
+"points": 250,
+"hp_rate": 90,
+"stat_rates": [
+102,
+90,
+160,
+70,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+100,
+100,
+105,
+95
+],
+"source": "PlyLevelParamData.ynr class table 1 row 1"
+},
+{
+"id": "job1-cl3",
+"job": 1,
+"class_level": 3,
+"points": 500,
+"hp_rate": 90,
+"stat_rates": [
+105,
+90,
+170,
+70,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+100,
+100,
+105,
+95
+],
+"source": "PlyLevelParamData.ynr class table 1 row 2"
+},
+{
+"id": "job1-cl4",
+"job": 1,
+"class_level": 4,
+"points": 750,
+"hp_rate": 90,
+"stat_rates": [
+107,
+90,
+180,
+70,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+100,
+100,
+105,
+95
+],
+"source": "PlyLevelParamData.ynr class table 1 row 3"
+},
+{
+"id": "job1-cl5",
+"job": 1,
+"class_level": 5,
+"points": 1000,
+"hp_rate": 90,
+"stat_rates": [
+110,
+90,
+190,
+70,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+100,
+100,
+105,
+95
+],
+"source": "PlyLevelParamData.ynr class table 1 row 4"
+},
+{
+"id": "job1-cl6",
+"job": 1,
+"class_level": 6,
+"points": 1250,
+"hp_rate": 90,
+"stat_rates": [
+112,
+90,
+200,
+70,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+100,
+100,
+105,
+95
+],
+"source": "PlyLevelParamData.ynr class table 1 row 5"
+},
+{
+"id": "job1-cl7",
+"job": 1,
+"class_level": 7,
+"points": 1500,
+"hp_rate": 90,
+"stat_rates": [
+115,
+90,
+210,
+70,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+100,
+100,
+105,
+95
+],
+"source": "PlyLevelParamData.ynr class table 1 row 6"
+},
+{
+"id": "job1-cl8",
+"job": 1,
+"class_level": 8,
+"points": 1750,
+"hp_rate": 90,
+"stat_rates": [
+117,
+90,
+220,
+70,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+100,
+100,
+105,
+95
+],
+"source": "PlyLevelParamData.ynr class table 1 row 7"
+},
+{
+"id": "job1-cl9",
+"job": 1,
+"class_level": 9,
+"points": 2000,
+"hp_rate": 90,
+"stat_rates": [
+120,
+90,
+230,
+70,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+100,
+100,
+105,
+95
+],
+"source": "PlyLevelParamData.ynr class table 1 row 8"
+},
+{
+"id": "job1-cl10",
+"job": 1,
+"class_level": 10,
+"points": 2250,
+"hp_rate": 90,
+"stat_rates": [
+122,
+90,
+240,
+70,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+100,
+100,
+105,
+95
+],
+"source": "PlyLevelParamData.ynr class table 1 row 9"
+},
+{
+"id": "job2-cl1",
+"job": 2,
+"class_level": 1,
+"points": 0,
+"hp_rate": 70,
+"stat_rates": [
+80,
+60,
+50,
+60,
+100,
+100,
+100,
+120
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"source": "PlyLevelParamData.ynr class table 2 row 0"
+},
+{
+"id": "job2-cl2",
+"job": 2,
+"class_level": 2,
+"points": 250,
+"hp_rate": 70,
+"stat_rates": [
+80,
+60,
+50,
+60,
+100,
+100,
+103,
+123
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"source": "PlyLevelParamData.ynr class table 2 row 1"
+},
+{
+"id": "job2-cl3",
+"job": 2,
+"class_level": 3,
+"points": 500,
+"hp_rate": 70,
+"stat_rates": [
+80,
+60,
+50,
+60,
+100,
+100,
+106,
+127
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"source": "PlyLevelParamData.ynr class table 2 row 2"
+},
+{
+"id": "job2-cl4",
+"job": 2,
+"class_level": 4,
+"points": 750,
+"hp_rate": 70,
+"stat_rates": [
+80,
+60,
+50,
+60,
+100,
+100,
+109,
+130
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"source": "PlyLevelParamData.ynr class table 2 row 3"
+},
+{
+"id": "job2-cl5",
+"job": 2,
+"class_level": 5,
+"points": 1000,
+"hp_rate": 70,
+"stat_rates": [
+80,
+60,
+50,
+60,
+100,
+100,
+112,
+133
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"source": "PlyLevelParamData.ynr class table 2 row 4"
+},
+{
+"id": "job2-cl6",
+"job": 2,
+"class_level": 6,
+"points": 1250,
+"hp_rate": 70,
+"stat_rates": [
+80,
+60,
+50,
+60,
+100,
+100,
+115,
+137
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"source": "PlyLevelParamData.ynr class table 2 row 5"
+},
+{
+"id": "job2-cl7",
+"job": 2,
+"class_level": 7,
+"points": 1500,
+"hp_rate": 70,
+"stat_rates": [
+80,
+60,
+50,
+60,
+100,
+100,
+118,
+140
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"source": "PlyLevelParamData.ynr class table 2 row 6"
+},
+{
+"id": "job2-cl8",
+"job": 2,
+"class_level": 8,
+"points": 1750,
+"hp_rate": 70,
+"stat_rates": [
+80,
+60,
+50,
+60,
+100,
+100,
+121,
+143
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"source": "PlyLevelParamData.ynr class table 2 row 7"
+},
+{
+"id": "job2-cl9",
+"job": 2,
+"class_level": 9,
+"points": 2000,
+"hp_rate": 70,
+"stat_rates": [
+80,
+60,
+50,
+60,
+100,
+100,
+124,
+147
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"source": "PlyLevelParamData.ynr class table 2 row 8"
+},
+{
+"id": "job2-cl10",
+"job": 2,
+"class_level": 10,
+"points": 2250,
+"hp_rate": 70,
+"stat_rates": [
+80,
+60,
+50,
+60,
+100,
+100,
+127,
+150
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"source": "PlyLevelParamData.ynr class table 2 row 9"
+},
+{
+"id": "job3-cl1",
+"job": 3,
+"class_level": 1,
+"points": 0,
+"hp_rate": 105,
+"stat_rates": [
+110,
+105,
+100,
+105,
+110,
+100,
+90,
+95
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"source": "PlyLevelParamData.ynr class table 3 row 0"
+},
+{
+"id": "job3-cl2",
+"job": 3,
+"class_level": 2,
+"points": 250,
+"hp_rate": 110,
+"stat_rates": [
+115,
+110,
+100,
+110,
+120,
+100,
+80,
+90
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"source": "PlyLevelParamData.ynr class table 3 row 1"
+},
+{
+"id": "job3-cl3",
+"job": 3,
+"class_level": 3,
+"points": 500,
+"hp_rate": 115,
+"stat_rates": [
+120,
+115,
+100,
+115,
+130,
+100,
+70,
+85
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"source": "PlyLevelParamData.ynr class table 3 row 2"
+},
+{
+"id": "job3-cl4",
+"job": 3,
+"class_level": 4,
+"points": 750,
+"hp_rate": 110,
+"stat_rates": [
+125,
+110,
+100,
+110,
+120,
+100,
+80,
+90
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"source": "PlyLevelParamData.ynr class table 3 row 3"
+},
+{
+"id": "job3-cl5",
+"job": 3,
+"class_level": 5,
+"points": 1000,
+"hp_rate": 110,
+"stat_rates": [
+130,
+110,
+100,
+110,
+120,
+100,
+80,
+90
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"source": "PlyLevelParamData.ynr class table 3 row 4"
+},
+{
+"id": "job3-cl6",
+"job": 3,
+"class_level": 6,
+"points": 1250,
+"hp_rate": 110,
+"stat_rates": [
+135,
+110,
+100,
+110,
+120,
+100,
+80,
+90
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"source": "PlyLevelParamData.ynr class table 3 row 5"
+},
+{
+"id": "job3-cl7",
+"job": 3,
+"class_level": 7,
+"points": 1500,
+"hp_rate": 110,
+"stat_rates": [
+140,
+110,
+100,
+110,
+120,
+100,
+80,
+90
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"source": "PlyLevelParamData.ynr class table 3 row 6"
+},
+{
+"id": "job3-cl8",
+"job": 3,
+"class_level": 8,
+"points": 1750,
+"hp_rate": 110,
+"stat_rates": [
+145,
+110,
+100,
+110,
+120,
+100,
+80,
+90
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"source": "PlyLevelParamData.ynr class table 3 row 7"
+},
+{
+"id": "job3-cl9",
+"job": 3,
+"class_level": 9,
+"points": 2000,
+"hp_rate": 110,
+"stat_rates": [
+150,
+110,
+100,
+110,
+120,
+100,
+80,
+90
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"source": "PlyLevelParamData.ynr class table 3 row 8"
+},
+{
+"id": "job3-cl10",
+"job": 3,
+"class_level": 10,
+"points": 2250,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"source": "PlyLevelParamData.ynr class table 3 row 9"
+},
+{
+"id": "job4-cl1",
+"job": 4,
+"class_level": 1,
+"points": 0,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"source": "PlyLevelParamData.ynr class table 4 row 0"
+},
+{
+"id": "job4-cl2",
+"job": 4,
+"class_level": 2,
+"points": 250,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"source": "PlyLevelParamData.ynr class table 4 row 1"
+},
+{
+"id": "job4-cl3",
+"job": 4,
+"class_level": 3,
+"points": 500,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"source": "PlyLevelParamData.ynr class table 4 row 2"
+},
+{
+"id": "job4-cl4",
+"job": 4,
+"class_level": 4,
+"points": 750,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"source": "PlyLevelParamData.ynr class table 4 row 3"
+},
+{
+"id": "job4-cl5",
+"job": 4,
+"class_level": 5,
+"points": 1000,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"source": "PlyLevelParamData.ynr class table 4 row 4"
+},
+{
+"id": "job4-cl6",
+"job": 4,
+"class_level": 6,
+"points": 1250,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"source": "PlyLevelParamData.ynr class table 4 row 5"
+},
+{
+"id": "job4-cl7",
+"job": 4,
+"class_level": 7,
+"points": 1500,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"source": "PlyLevelParamData.ynr class table 4 row 6"
+},
+{
+"id": "job4-cl8",
+"job": 4,
+"class_level": 8,
+"points": 1750,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"source": "PlyLevelParamData.ynr class table 4 row 7"
+},
+{
+"id": "job4-cl9",
+"job": 4,
+"class_level": 9,
+"points": 2000,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"source": "PlyLevelParamData.ynr class table 4 row 8"
+},
+{
+"id": "job4-cl10",
+"job": 4,
+"class_level": 10,
+"points": 2250,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"source": "PlyLevelParamData.ynr class table 4 row 9"
+},
+{
+"id": "job5-cl1",
+"job": 5,
+"class_level": 1,
+"points": 0,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"source": "PlyLevelParamData.ynr class table 5 row 0"
+},
+{
+"id": "job5-cl2",
+"job": 5,
+"class_level": 2,
+"points": 250,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"source": "PlyLevelParamData.ynr class table 5 row 1"
+},
+{
+"id": "job5-cl3",
+"job": 5,
+"class_level": 3,
+"points": 500,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"source": "PlyLevelParamData.ynr class table 5 row 2"
+},
+{
+"id": "job5-cl4",
+"job": 5,
+"class_level": 4,
+"points": 750,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"source": "PlyLevelParamData.ynr class table 5 row 3"
+},
+{
+"id": "job5-cl5",
+"job": 5,
+"class_level": 5,
+"points": 1000,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"source": "PlyLevelParamData.ynr class table 5 row 4"
+},
+{
+"id": "job5-cl6",
+"job": 5,
+"class_level": 6,
+"points": 1250,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"source": "PlyLevelParamData.ynr class table 5 row 5"
+},
+{
+"id": "job5-cl7",
+"job": 5,
+"class_level": 7,
+"points": 1500,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"source": "PlyLevelParamData.ynr class table 5 row 6"
+},
+{
+"id": "job5-cl8",
+"job": 5,
+"class_level": 8,
+"points": 1750,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"source": "PlyLevelParamData.ynr class table 5 row 7"
+},
+{
+"id": "job5-cl9",
+"job": 5,
+"class_level": 9,
+"points": 2000,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"source": "PlyLevelParamData.ynr class table 5 row 8"
+},
+{
+"id": "job5-cl10",
+"job": 5,
+"class_level": 10,
+"points": 2250,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"source": "PlyLevelParamData.ynr class table 5 row 9"
+},
+{
+"id": "job6-cl1",
+"job": 6,
+"class_level": 1,
+"points": 0,
+"hp_rate": 105,
+"stat_rates": [
+110,
+105,
+100,
+105,
+110,
+100,
+90,
+95
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"source": "PlyLevelParamData.ynr class table 6 row 0"
+},
+{
+"id": "job6-cl2",
+"job": 6,
+"class_level": 2,
+"points": 250,
+"hp_rate": 110,
+"stat_rates": [
+115,
+110,
+100,
+110,
+120,
+100,
+80,
+90
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"source": "PlyLevelParamData.ynr class table 6 row 1"
+},
+{
+"id": "job6-cl3",
+"job": 6,
+"class_level": 3,
+"points": 500,
+"hp_rate": 115,
+"stat_rates": [
+120,
+115,
+100,
+115,
+130,
+100,
+70,
+85
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"source": "PlyLevelParamData.ynr class table 6 row 2"
+},
+{
+"id": "job6-cl4",
+"job": 6,
+"class_level": 4,
+"points": 750,
+"hp_rate": 110,
+"stat_rates": [
+125,
+110,
+100,
+110,
+120,
+100,
+80,
+90
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"source": "PlyLevelParamData.ynr class table 6 row 3"
+},
+{
+"id": "job6-cl5",
+"job": 6,
+"class_level": 5,
+"points": 1000,
+"hp_rate": 110,
+"stat_rates": [
+130,
+110,
+100,
+110,
+120,
+100,
+80,
+90
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"source": "PlyLevelParamData.ynr class table 6 row 4"
+},
+{
+"id": "job6-cl6",
+"job": 6,
+"class_level": 6,
+"points": 1250,
+"hp_rate": 110,
+"stat_rates": [
+135,
+110,
+100,
+110,
+120,
+100,
+80,
+90
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"source": "PlyLevelParamData.ynr class table 6 row 5"
+},
+{
+"id": "job6-cl7",
+"job": 6,
+"class_level": 7,
+"points": 1500,
+"hp_rate": 110,
+"stat_rates": [
+140,
+110,
+100,
+110,
+120,
+100,
+80,
+90
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"source": "PlyLevelParamData.ynr class table 6 row 6"
+},
+{
+"id": "job6-cl8",
+"job": 6,
+"class_level": 8,
+"points": 1750,
+"hp_rate": 110,
+"stat_rates": [
+145,
+110,
+100,
+110,
+120,
+100,
+80,
+90
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"source": "PlyLevelParamData.ynr class table 6 row 7"
+},
+{
+"id": "job6-cl9",
+"job": 6,
+"class_level": 9,
+"points": 2000,
+"hp_rate": 110,
+"stat_rates": [
+150,
+110,
+100,
+110,
+120,
+100,
+80,
+90
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"source": "PlyLevelParamData.ynr class table 6 row 8"
+},
+{
+"id": "job6-cl10",
+"job": 6,
+"class_level": 10,
+"points": 2250,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"source": "PlyLevelParamData.ynr class table 6 row 9"
+},
+{
+"id": "job7-cl1",
+"job": 7,
+"class_level": 1,
+"points": 0,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"source": "PlyLevelParamData.ynr class table 7 row 0"
+},
+{
+"id": "job7-cl2",
+"job": 7,
+"class_level": 2,
+"points": 250,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"source": "PlyLevelParamData.ynr class table 7 row 1"
+},
+{
+"id": "job7-cl3",
+"job": 7,
+"class_level": 3,
+"points": 500,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"source": "PlyLevelParamData.ynr class table 7 row 2"
+},
+{
+"id": "job7-cl4",
+"job": 7,
+"class_level": 4,
+"points": 750,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"source": "PlyLevelParamData.ynr class table 7 row 3"
+},
+{
+"id": "job7-cl5",
+"job": 7,
+"class_level": 5,
+"points": 1000,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"source": "PlyLevelParamData.ynr class table 7 row 4"
+},
+{
+"id": "job7-cl6",
+"job": 7,
+"class_level": 6,
+"points": 1250,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"source": "PlyLevelParamData.ynr class table 7 row 5"
+},
+{
+"id": "job7-cl7",
+"job": 7,
+"class_level": 7,
+"points": 1500,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"source": "PlyLevelParamData.ynr class table 7 row 6"
+},
+{
+"id": "job7-cl8",
+"job": 7,
+"class_level": 8,
+"points": 1750,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"source": "PlyLevelParamData.ynr class table 7 row 7"
+},
+{
+"id": "job7-cl9",
+"job": 7,
+"class_level": 9,
+"points": 2000,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"source": "PlyLevelParamData.ynr class table 7 row 8"
+},
+{
+"id": "job7-cl10",
+"job": 7,
+"class_level": 10,
+"points": 2250,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"source": "PlyLevelParamData.ynr class table 7 row 9"
+},
+{
+"id": "job8-cl1",
+"job": 8,
+"class_level": 1,
+"points": 0,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"source": "PlyLevelParamData.ynr class table 8 row 0"
+},
+{
+"id": "job8-cl2",
+"job": 8,
+"class_level": 2,
+"points": 250,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"source": "PlyLevelParamData.ynr class table 8 row 1"
+},
+{
+"id": "job8-cl3",
+"job": 8,
+"class_level": 3,
+"points": 500,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"source": "PlyLevelParamData.ynr class table 8 row 2"
+},
+{
+"id": "job8-cl4",
+"job": 8,
+"class_level": 4,
+"points": 750,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"source": "PlyLevelParamData.ynr class table 8 row 3"
+},
+{
+"id": "job8-cl5",
+"job": 8,
+"class_level": 5,
+"points": 1000,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"source": "PlyLevelParamData.ynr class table 8 row 4"
+},
+{
+"id": "job8-cl6",
+"job": 8,
+"class_level": 6,
+"points": 1250,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"source": "PlyLevelParamData.ynr class table 8 row 5"
+},
+{
+"id": "job8-cl7",
+"job": 8,
+"class_level": 7,
+"points": 1500,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"source": "PlyLevelParamData.ynr class table 8 row 6"
+},
+{
+"id": "job8-cl8",
+"job": 8,
+"class_level": 8,
+"points": 1750,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"source": "PlyLevelParamData.ynr class table 8 row 7"
+},
+{
+"id": "job8-cl9",
+"job": 8,
+"class_level": 9,
+"points": 2000,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"source": "PlyLevelParamData.ynr class table 8 row 8"
+},
+{
+"id": "job8-cl10",
+"job": 8,
+"class_level": 10,
+"points": 2250,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"source": "PlyLevelParamData.ynr class table 8 row 9"
+},
+{
+"id": "job9-cl1",
+"job": 9,
+"class_level": 1,
+"points": 0,
+"hp_rate": 60,
+"stat_rates": [
+80,
+80,
+100,
+100,
+100,
+44,
+80,
+80
+],
+"race_rates": [
+105,
+110,
+100,
+105
+],
+"source": "PlyLevelParamData.ynr class table 9 row 0"
+},
+{
+"id": "job9-cl2",
+"job": 9,
+"class_level": 2,
+"points": 250,
+"hp_rate": 60,
+"stat_rates": [
+80,
+80,
+100,
+100,
+100,
+44,
+80,
+80
+],
+"race_rates": [
+105,
+110,
+100,
+105
+],
+"source": "PlyLevelParamData.ynr class table 9 row 1"
+},
+{
+"id": "job9-cl3",
+"job": 9,
+"class_level": 3,
+"points": 500,
+"hp_rate": 60,
+"stat_rates": [
+80,
+80,
+100,
+100,
+100,
+44,
+80,
+80
+],
+"race_rates": [
+105,
+110,
+100,
+105
+],
+"source": "PlyLevelParamData.ynr class table 9 row 2"
+},
+{
+"id": "job9-cl4",
+"job": 9,
+"class_level": 4,
+"points": 750,
+"hp_rate": 60,
+"stat_rates": [
+80,
+80,
+100,
+100,
+100,
+44,
+80,
+80
+],
+"race_rates": [
+105,
+110,
+100,
+105
+],
+"source": "PlyLevelParamData.ynr class table 9 row 3"
+},
+{
+"id": "job9-cl5",
+"job": 9,
+"class_level": 5,
+"points": 1000,
+"hp_rate": 60,
+"stat_rates": [
+80,
+80,
+100,
+100,
+100,
+44,
+80,
+80
+],
+"race_rates": [
+105,
+110,
+100,
+105
+],
+"source": "PlyLevelParamData.ynr class table 9 row 4"
+},
+{
+"id": "job9-cl6",
+"job": 9,
+"class_level": 6,
+"points": 1250,
+"hp_rate": 60,
+"stat_rates": [
+80,
+80,
+100,
+100,
+100,
+44,
+80,
+80
+],
+"race_rates": [
+105,
+110,
+100,
+105
+],
+"source": "PlyLevelParamData.ynr class table 9 row 5"
+},
+{
+"id": "job9-cl7",
+"job": 9,
+"class_level": 7,
+"points": 1500,
+"hp_rate": 60,
+"stat_rates": [
+80,
+80,
+100,
+100,
+100,
+44,
+80,
+80
+],
+"race_rates": [
+105,
+110,
+100,
+105
+],
+"source": "PlyLevelParamData.ynr class table 9 row 6"
+},
+{
+"id": "job9-cl8",
+"job": 9,
+"class_level": 8,
+"points": 1750,
+"hp_rate": 60,
+"stat_rates": [
+80,
+80,
+100,
+100,
+100,
+44,
+80,
+80
+],
+"race_rates": [
+105,
+110,
+100,
+105
+],
+"source": "PlyLevelParamData.ynr class table 9 row 7"
+},
+{
+"id": "job9-cl9",
+"job": 9,
+"class_level": 9,
+"points": 2000,
+"hp_rate": 60,
+"stat_rates": [
+80,
+80,
+100,
+100,
+100,
+44,
+80,
+80
+],
+"race_rates": [
+105,
+110,
+100,
+105
+],
+"source": "PlyLevelParamData.ynr class table 9 row 8"
+},
+{
+"id": "job9-cl10",
+"job": 9,
+"class_level": 10,
+"points": 2250,
+"hp_rate": 60,
+"stat_rates": [
+80,
+80,
+100,
+100,
+100,
+44,
+80,
+80
+],
+"race_rates": [
+105,
+110,
+100,
+105
+],
+"source": "PlyLevelParamData.ynr class table 9 row 9"
+},
+{
+"id": "job10-cl1",
+"job": 10,
+"class_level": 1,
+"points": 0,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 10 row 0"
+},
+{
+"id": "job10-cl2",
+"job": 10,
+"class_level": 2,
+"points": 100,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 10 row 1"
+},
+{
+"id": "job10-cl3",
+"job": 10,
+"class_level": 3,
+"points": 200,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 10 row 2"
+},
+{
+"id": "job10-cl4",
+"job": 10,
+"class_level": 4,
+"points": 300,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 10 row 3"
+},
+{
+"id": "job10-cl5",
+"job": 10,
+"class_level": 5,
+"points": 400,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 10 row 4"
+},
+{
+"id": "job10-cl6",
+"job": 10,
+"class_level": 6,
+"points": 500,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 10 row 5"
+},
+{
+"id": "job10-cl7",
+"job": 10,
+"class_level": 7,
+"points": 600,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 10 row 6"
+},
+{
+"id": "job10-cl8",
+"job": 10,
+"class_level": 8,
+"points": 700,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 10 row 7"
+},
+{
+"id": "job10-cl9",
+"job": 10,
+"class_level": 9,
+"points": 800,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 10 row 8"
+},
+{
+"id": "job10-cl10",
+"job": 10,
+"class_level": 10,
+"points": 900,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 10 row 9"
+},
+{
+"id": "job11-cl1",
+"job": 11,
+"class_level": 1,
+"points": 0,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 11 row 0"
+},
+{
+"id": "job11-cl2",
+"job": 11,
+"class_level": 2,
+"points": 100,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 11 row 1"
+},
+{
+"id": "job11-cl3",
+"job": 11,
+"class_level": 3,
+"points": 200,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 11 row 2"
+},
+{
+"id": "job11-cl4",
+"job": 11,
+"class_level": 4,
+"points": 300,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 11 row 3"
+},
+{
+"id": "job11-cl5",
+"job": 11,
+"class_level": 5,
+"points": 400,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 11 row 4"
+},
+{
+"id": "job11-cl6",
+"job": 11,
+"class_level": 6,
+"points": 500,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 11 row 5"
+},
+{
+"id": "job11-cl7",
+"job": 11,
+"class_level": 7,
+"points": 600,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 11 row 6"
+},
+{
+"id": "job11-cl8",
+"job": 11,
+"class_level": 8,
+"points": 700,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 11 row 7"
+},
+{
+"id": "job11-cl9",
+"job": 11,
+"class_level": 9,
+"points": 800,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 11 row 8"
+},
+{
+"id": "job11-cl10",
+"job": 11,
+"class_level": 10,
+"points": 900,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 11 row 9"
+},
+{
+"id": "job12-cl1",
+"job": 12,
+"class_level": 1,
+"points": 0,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 12 row 0"
+},
+{
+"id": "job12-cl2",
+"job": 12,
+"class_level": 2,
+"points": 100,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 12 row 1"
+},
+{
+"id": "job12-cl3",
+"job": 12,
+"class_level": 3,
+"points": 200,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 12 row 2"
+},
+{
+"id": "job12-cl4",
+"job": 12,
+"class_level": 4,
+"points": 300,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 12 row 3"
+},
+{
+"id": "job12-cl5",
+"job": 12,
+"class_level": 5,
+"points": 400,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 12 row 4"
+},
+{
+"id": "job12-cl6",
+"job": 12,
+"class_level": 6,
+"points": 500,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 12 row 5"
+},
+{
+"id": "job12-cl7",
+"job": 12,
+"class_level": 7,
+"points": 600,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 12 row 6"
+},
+{
+"id": "job12-cl8",
+"job": 12,
+"class_level": 8,
+"points": 700,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 12 row 7"
+},
+{
+"id": "job12-cl9",
+"job": 12,
+"class_level": 9,
+"points": 800,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 12 row 8"
+},
+{
+"id": "job12-cl10",
+"job": 12,
+"class_level": 10,
+"points": 900,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 12 row 9"
+},
+{
+"id": "job13-cl1",
+"job": 13,
+"class_level": 1,
+"points": 0,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 13 row 0"
+},
+{
+"id": "job13-cl2",
+"job": 13,
+"class_level": 2,
+"points": 100,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 13 row 1"
+},
+{
+"id": "job13-cl3",
+"job": 13,
+"class_level": 3,
+"points": 200,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 13 row 2"
+},
+{
+"id": "job13-cl4",
+"job": 13,
+"class_level": 4,
+"points": 300,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 13 row 3"
+},
+{
+"id": "job13-cl5",
+"job": 13,
+"class_level": 5,
+"points": 400,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 13 row 4"
+},
+{
+"id": "job13-cl6",
+"job": 13,
+"class_level": 6,
+"points": 500,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 13 row 5"
+},
+{
+"id": "job13-cl7",
+"job": 13,
+"class_level": 7,
+"points": 600,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 13 row 6"
+},
+{
+"id": "job13-cl8",
+"job": 13,
+"class_level": 8,
+"points": 700,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 13 row 7"
+},
+{
+"id": "job13-cl9",
+"job": 13,
+"class_level": 9,
+"points": 800,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 13 row 8"
+},
+{
+"id": "job13-cl10",
+"job": 13,
+"class_level": 10,
+"points": 900,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 13 row 9"
+},
+{
+"id": "job14-cl1",
+"job": 14,
+"class_level": 1,
+"points": 0,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 14 row 0"
+},
+{
+"id": "job14-cl2",
+"job": 14,
+"class_level": 2,
+"points": 100,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 14 row 1"
+},
+{
+"id": "job14-cl3",
+"job": 14,
+"class_level": 3,
+"points": 200,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 14 row 2"
+},
+{
+"id": "job14-cl4",
+"job": 14,
+"class_level": 4,
+"points": 300,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 14 row 3"
+},
+{
+"id": "job14-cl5",
+"job": 14,
+"class_level": 5,
+"points": 400,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 14 row 4"
+},
+{
+"id": "job14-cl6",
+"job": 14,
+"class_level": 6,
+"points": 500,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 14 row 5"
+},
+{
+"id": "job14-cl7",
+"job": 14,
+"class_level": 7,
+"points": 600,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 14 row 6"
+},
+{
+"id": "job14-cl8",
+"job": 14,
+"class_level": 8,
+"points": 700,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 14 row 7"
+},
+{
+"id": "job14-cl9",
+"job": 14,
+"class_level": 9,
+"points": 800,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 14 row 8"
+},
+{
+"id": "job14-cl10",
+"job": 14,
+"class_level": 10,
+"points": 900,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 14 row 9"
+},
+{
+"id": "job15-cl1",
+"job": 15,
+"class_level": 1,
+"points": 0,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 15 row 0"
+},
+{
+"id": "job15-cl2",
+"job": 15,
+"class_level": 2,
+"points": 100,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 15 row 1"
+},
+{
+"id": "job15-cl3",
+"job": 15,
+"class_level": 3,
+"points": 200,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 15 row 2"
+},
+{
+"id": "job15-cl4",
+"job": 15,
+"class_level": 4,
+"points": 300,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 15 row 3"
+},
+{
+"id": "job15-cl5",
+"job": 15,
+"class_level": 5,
+"points": 400,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 15 row 4"
+},
+{
+"id": "job15-cl6",
+"job": 15,
+"class_level": 6,
+"points": 500,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 15 row 5"
+},
+{
+"id": "job15-cl7",
+"job": 15,
+"class_level": 7,
+"points": 600,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 15 row 6"
+},
+{
+"id": "job15-cl8",
+"job": 15,
+"class_level": 8,
+"points": 700,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 15 row 7"
+},
+{
+"id": "job15-cl9",
+"job": 15,
+"class_level": 9,
+"points": 800,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 15 row 8"
+},
+{
+"id": "job15-cl10",
+"job": 15,
+"class_level": 10,
+"points": 900,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"source": "PlyLevelParamData.ynr class table 15 row 9"
+}
+]
+}

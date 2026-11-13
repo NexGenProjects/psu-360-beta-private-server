@@ -1,0 +1,48 @@
+{
+ "sheet": "music",
+ "about": "The game's own music tracks a place can start. track = the number the game's script command sound.play_bgm (syscall 253, 822F85B0) looks up in its table at 8202DAD8 ({id, file} pairs, 0x68 rows); file = the track in the player's own DATA folder (the beta's disc holds only some of the table's files, so only tracks on it are listed). A zone whose zones row names a music row gets a script.bin in its zone archive (020F) whose EVENT.entr_zone / EVENT.entr_unit events push 0, push track, syscall 253, as the original server's zone scripts did (EGS priv/quests/1100000/zone-0/script.es: 40 = Clyez City).",
+ "columns": [
+  "id",
+  "name",
+  "track",
+  "file"
+ ],
+ "rows": [
+  {
+   "id": "guardians-city",
+   "name": "Guardians Colony",
+   "track": 40,
+   "file": "xa_GUARDIANS_CITY.adx"
+  },
+  {
+   "id": "parum-city",
+   "name": "Parum city",
+   "track": 41,
+   "file": "xa_PALM_CITY.adx"
+  },
+  {
+   "id": "boss-dragon",
+   "name": "De Ragan's fight",
+   "track": 67,
+   "file": "xa_BOSS_DRAGON.adx"
+  },
+  {
+   "id": "raffon-meadow",
+   "name": "Raffon Meadow",
+   "track": 55,
+   "file": "xa_AREA_GRASS.adx"
+  },
+  {
+   "id": "relics",
+   "name": "Relics (Unsafe Passage: the beta has no Linear Line track, xa_AREA_LINEARLINE.adx = 62)",
+   "track": 63,
+   "file": "xa_AREA_RELICS1.adx"
+  },
+  {
+   "id": "infection-dark",
+   "name": "Infection Dark (Unsafe Passage, creator 2026-11-12)",
+   "track": 19,
+   "file": "xa_INFECTION_DARK.adx"
+  }
+ ]
+}

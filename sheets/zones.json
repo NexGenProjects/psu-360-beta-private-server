@@ -1,0 +1,627 @@
+{
+ "sheet": "zones",
+ "about": "Places the server can put a player. One row = one map entrance, generated into Zones.Maps and written into the quest.ynr and set_r0.rel the server sends. area indexes the game's table at 8271AC18 (2 = 'cg', 22 = 'cm'), so area/map name the player's own DATA\\Scene\\xf_sn_<area><map>_00.nbl. spawn and dir are the entrance's place in the map (game units). kind: lobby = everyone shares one copy, room = each character has a private copy, mission = one copy per started mission (its instance in the database). init = the five values of 0200 at +38 +3C +48 +4C +50 for this kind of place. menu = the place's name in a cube's list (at most 15 characters). Each floor of Clyez is a lobby of its own, in its own zone of the same quest, so players see only who is on their floor. title: what the game prints on the loading screen for this place, written into unit_title_<zone>.bin in a mission's quest archive (lobbies don't use it). Each block of a mission is its own zone and copy of the place, and the last row of a quest is its last block: clearing that one clears the mission. music: the track a place plays on entering (a music row), sent as the zone's script.bin; none = the place's own (Your Room's jukebox) or untouched (missions).",
+ "columns": [
+  "id",
+  "quest",
+  "zone",
+  "area",
+  "map",
+  "entry",
+  "file",
+  "name",
+  "spawn",
+  "dir",
+  "kind",
+  "init",
+  "menu",
+  "title",
+  "music"
+ ],
+ "rows": [
+  {
+   "id": "colony-1",
+   "quest": 1100000,
+   "zone": 0,
+   "area": 2,
+   "map": 1,
+   "entry": 0,
+   "file": "xf_sn_cg0001_00",
+   "name": "Guardians Colony",
+   "spawn": [
+    0.0,
+    0.0,
+    -325.0
+   ],
+   "dir": 0.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Clyez City",
+   "title": "Guardians Colony",
+   "music": "guardians-city"
+  },
+  {
+   "id": "colony-2",
+   "quest": 1100000,
+   "zone": 1,
+   "area": 2,
+   "map": 2,
+   "entry": 0,
+   "file": "xf_sn_cg0002_00",
+   "name": "Clyez City 2F",
+   "spawn": [
+    200.0,
+    80.0,
+    -730.0
+   ],
+   "dir": 180.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Clyez City 2F",
+   "title": "Clyez City 2F",
+   "music": "guardians-city"
+  },
+  {
+   "id": "colony-3",
+   "quest": 1100000,
+   "zone": 2,
+   "area": 2,
+   "map": 3,
+   "entry": 0,
+   "file": "xf_sn_cg0003_00",
+   "name": "Clyez City 3F",
+   "spawn": [
+    8.0,
+    180.0,
+    -1075.0
+   ],
+   "dir": 180.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Clyez City 3F",
+   "title": "Clyez City 3F",
+   "music": "guardians-city"
+  },
+  {
+   "id": "colony-4",
+   "quest": 1100000,
+   "zone": 3,
+   "area": 2,
+   "map": 4,
+   "entry": 0,
+   "file": "xf_sn_cg0004_00",
+   "name": "Clyez City 4F",
+   "spawn": [
+    0.0,
+    280.0,
+    -1450.0
+   ],
+   "dir": 180.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Clyez City 4F",
+   "title": "Clyez City 4F",
+   "music": "guardians-city"
+  },
+  {
+   "id": "parum-1",
+   "quest": 1100000,
+   "zone": 4,
+   "area": 3,
+   "map": 1,
+   "entry": 0,
+   "file": "xf_sn_cx0001_00",
+   "name": "Parum Central",
+   "spawn": [
+    0.0,
+    0.0,
+    220.0
+   ],
+   "dir": 180.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Parum Central",
+   "title": "Parum Central",
+   "music": "parum-city"
+  },
+  {
+   "id": "parum-2",
+   "quest": 1100000,
+   "zone": 5,
+   "area": 3,
+   "map": 2,
+   "entry": 0,
+   "file": "xf_sn_cx0002_00",
+   "name": "Parum Shopping District",
+   "spawn": [
+    480.0,
+    5.0,
+    0.0
+   ],
+   "dir": 270.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Parum Shops",
+   "title": "Parum Shopping District",
+   "music": "parum-city"
+  },
+  {
+   "id": "parum-grm",
+   "quest": 1100000,
+   "zone": 6,
+   "area": 3,
+   "map": 200,
+   "entry": 0,
+   "file": "xf_sn_cx0200_00",
+   "name": "GRM Shop",
+   "spawn": [
+    0.0,
+    0.0,
+    160.0
+   ],
+   "dir": 180.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "GRM Shop",
+   "title": "GRM Shop",
+   "music": "parum-city"
+  },
+  {
+   "id": "parum-3",
+   "quest": 1100000,
+   "zone": 7,
+   "area": 3,
+   "map": 3,
+   "entry": 0,
+   "file": "xf_sn_cx0003_00",
+   "name": "Parum Flyer Base",
+   "spawn": [
+    -400.0,
+    5.5,
+    0.0
+   ],
+   "dir": 90.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Flyer Base",
+   "title": "Parum Flyer Base",
+   "music": "parum-city"
+  },
+  {
+   "id": "my-room",
+   "quest": 1120000,
+   "zone": 0,
+   "area": 22,
+   "map": 100,
+   "entry": 0,
+   "file": "xf_sn_cm0100_00",
+   "name": "Your Room",
+   "spawn": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dir": 0.0,
+   "kind": "room",
+   "init": [
+    6,
+    2,
+    64,
+    256,
+    256
+   ],
+   "menu": "Your Room",
+   "title": "Your Room",
+   "music": "none"
+  },
+  {
+   "id": "unsafe-passage-1",
+   "quest": 1000000,
+   "zone": 0,
+   "area": 6,
+   "map": 1200,
+   "entry": 0,
+   "file": "xf_sn_sn1200_00",
+   "name": "Unsafe Passage",
+   "spawn": [
+    160.0,
+    0.0,
+    1160.0
+   ],
+   "dir": 180.0,
+   "kind": "mission",
+   "init": [
+    327686,
+    1,
+    1024,
+    256,
+    5120
+   ],
+   "menu": "Unsafe Passage",
+   "title": "Block 1",
+   "music": "infection-dark"
+  },
+  {
+   "id": "unsafe-passage-2",
+   "quest": 1000000,
+   "zone": 1,
+   "area": 6,
+   "map": 1201,
+   "entry": 0,
+   "file": "xf_sn_sn1201_00",
+   "name": "Unsafe Passage",
+   "spawn": [
+    575.0,
+    0.0,
+    320.0
+   ],
+   "dir": 270.0,
+   "kind": "mission",
+   "init": [
+    327686,
+    1,
+    1024,
+    256,
+    5120
+   ],
+   "menu": "Unsafe Passage",
+   "title": "Block 2",
+   "music": "infection-dark"
+  },
+  {
+   "id": "unsafe-passage-3",
+   "quest": 1000000,
+   "zone": 2,
+   "area": 6,
+   "map": 1131,
+   "entry": 0,
+   "file": "xf_sn_sn1131_00",
+   "name": "Unsafe Passage",
+   "spawn": [
+    0.0,
+    0.0,
+    410.0
+   ],
+   "dir": 180.0,
+   "kind": "mission",
+   "init": [
+    327686,
+    1,
+    1024,
+    256,
+    5120
+   ],
+   "menu": "Unsafe Passage",
+   "title": "Block 3",
+   "music": "infection-dark"
+  },
+  {
+   "id": "mad-creatures-1",
+   "quest": 1010000,
+   "zone": 0,
+   "area": 11,
+   "map": 110,
+   "entry": 0,
+   "file": "xf_sn_sf0110_00",
+   "name": "Raffon Meadow",
+   "spawn": [
+    -1170.0,
+    2.0,
+    -720.0
+   ],
+   "dir": 90.0,
+   "kind": "mission",
+   "init": [
+    327686,
+    1,
+    1024,
+    256,
+    5120
+   ],
+   "menu": "Raffon Meadow",
+   "title": "Block 1",
+   "music": "raffon-meadow",
+   "source": "creator's Mad Creatures C video (9jniQHpdMf8, PC version): black loads at 404 s and 589 s; block 1 map panel at 3:53 = this map (rooms west, dark tunnel loop east); start on walkable ground of collision.ynr, rock ridges (triangle flag 0x20FFEC) left out (scratch7/open.py); the creator was stuck in rock at the old block 1 start"
+  },
+  {
+   "id": "mad-creatures-2",
+   "quest": 1010000,
+   "zone": 1,
+   "area": 11,
+   "map": 120,
+   "entry": 0,
+   "file": "xf_sn_sf0120_00",
+   "name": "Raffon Meadow",
+   "spawn": [
+    -180.0,
+    0.0,
+    990.0
+   ],
+   "dir": 180.0,
+   "kind": "mission",
+   "init": [
+    327686,
+    1,
+    1024,
+    256,
+    5120
+   ],
+   "menu": "Raffon Meadow",
+   "title": "Block 2",
+   "music": "raffon-meadow",
+   "source": "creator's Mad Creatures C video (9jniQHpdMf8, PC version): block 2 map panel at 7:53 (corridor branches like the east side of this map), by eye; start on walkable ground of collision.ynr, rock ridges (triangle flag 0x20FFEC) left out (scratch7/open.py); the creator was stuck in rock at the old block 1 start"
+  },
+  {
+   "id": "mad-creatures-3",
+   "quest": 1010000,
+   "zone": 2,
+   "area": 11,
+   "map": 130,
+   "entry": 0,
+   "file": "xf_sn_sf0130_00",
+   "name": "Raffon Meadow",
+   "spawn": [
+    -390.0,
+    18.3,
+    -720.0
+   ],
+   "dir": 90.0,
+   "kind": "mission",
+   "init": [
+    327686,
+    1,
+    1024,
+    256,
+    5120
+   ],
+   "menu": "Raffon Meadow",
+   "title": "Block 3",
+   "music": "raffon-meadow",
+   "source": "creator's Mad Creatures C video (9jniQHpdMf8, PC version): block 3, by eye; start on walkable ground of collision.ynr, rock ridges (triangle flag 0x20FFEC) left out (scratch7/open.py); the creator was stuck in rock at the old block 1 start"
+  },
+  {
+   "id": "raffon-base",
+   "quest": 1100000,
+   "zone": 8,
+   "area": 3,
+   "map": 9000,
+   "entry": 0,
+   "file": "xf_sn_cx9000_00",
+   "name": "Raffon: Field Base",
+   "spawn": [
+    -240.0,
+    30.0,
+    170.0
+   ],
+   "dir": 180.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Field Base",
+   "title": "Raffon: Field Base",
+   "music": "parum-city",
+   "purpose": "Where Mad Creatures ends: the middle building's south entrance, facing north into it",
+   "source": "creator 2026-11-08: block 3's end leads to the Raffon Field Base, a small grassy base (not a mission) with an open building in the middle and two entrances, the other one a counter for the De Ragan mission; the creator's map hash list names xf_sn_cx9000_00 'Raffon: Field Base'; building floor y 30, x -460..-20, z -200..200, bridges x -260..-220 at z -300..-220 (north) and 220..300 (south), from collision.ynr (shots/cx9000-sky-marked.png); area 3 as the other cx maps"
+  },
+  {
+   "id": "transfer-terminal",
+   "quest": 1100000,
+   "zone": 9,
+   "area": 2,
+   "map": 9001,
+   "entry": 0,
+   "file": "xf_sn_cg9001_00",
+   "name": "Transfer Terminal",
+   "spawn": [
+    0.0,
+    0.0,
+    -250.0
+   ],
+   "dir": 0.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Transfer Term.",
+   "title": "Linear Line: Transfer Terminal",
+   "music": "none",
+   "source": "2026-11-10 creator: crash after finishing Unsafe Passage in a party. Logs 17:43 and 18:46: every game that reached the terminal as a 4th mission block (quest 1000000 zone 3) froze or died within 20 s; the game loads cg9001 as a lobby (0815), so it is now a city lobby like raffon-base and block-3-end finishes the mission"
+  },
+  {
+   "id": "colony-weapons",
+   "quest": 1100000,
+   "zone": 10,
+   "area": 2,
+   "map": 101,
+   "entry": 0,
+   "file": "xf_sn_cg0101_00",
+   "name": "Weapon Shop",
+   "spawn": [
+    -7.8,
+    0.0,
+    104.5
+   ],
+   "dir": 180.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Weapon Shop",
+   "title": "Weapon Shop",
+   "music": "guardians-city"
+  },
+  {
+   "id": "plains-overlord-1",
+   "quest": 1020000,
+   "zone": 0,
+   "area": 11,
+   "map": 101,
+   "entry": 0,
+   "file": "xf_sn_sf0101_00",
+   "name": "Raffon Meadow",
+   "spawn": [
+    10.0,
+    -39.0,
+    1182.0
+   ],
+   "dir": 180.0,
+   "kind": "mission",
+   "init": [
+    327686,
+    1,
+    1024,
+    256,
+    5120
+   ],
+   "menu": "Raffon Meadow",
+   "title": "Block 1",
+   "music": "raffon-meadow",
+   "source": "creator's Plains Overlord C videos (CH0FnYhRAyo, iX8qRKbmRZw): block 1 (p1 0:51-5:48), map by its route: the meadow map numbered 01 of the series after Mad Creatures' 10/20/30; placed on ground reachable from the block start in collision.ynr (scratch8/spots.py: steps under 12, rock ridges left out)"
+  },
+  {
+   "id": "plains-overlord-2",
+   "quest": 1020000,
+   "zone": 1,
+   "area": 11,
+   "map": 102,
+   "entry": 0,
+   "file": "xf_sn_sf0102_00",
+   "name": "Raffon Meadow",
+   "spawn": [
+    235.0,
+    -29.1,
+    -975.0
+   ],
+   "dir": 270.0,
+   "kind": "mission",
+   "init": [
+    327686,
+    1,
+    1024,
+    256,
+    5120
+   ],
+   "menu": "Raffon Meadow",
+   "title": "Block 2",
+   "music": "raffon-meadow",
+   "source": "creator's Plains Overlord C videos (CH0FnYhRAyo, iX8qRKbmRZw): block 2 (p1 5:48-p2 1:46); placed on ground reachable from the block start in collision.ynr (scratch8/spots.py: steps under 12, rock ridges left out)"
+  },
+  {
+   "id": "plains-overlord-3",
+   "quest": 1020000,
+   "zone": 2,
+   "area": 11,
+   "map": 103,
+   "entry": 0,
+   "file": "xf_sn_sf0103_00",
+   "name": "Raffon Meadow",
+   "spawn": [
+    -1310.0,
+    17.5,
+    -395.0
+   ],
+   "dir": 90.0,
+   "kind": "mission",
+   "init": [
+    327686,
+    1,
+    1024,
+    256,
+    5120
+   ],
+   "menu": "Raffon Meadow",
+   "title": "Block 3",
+   "music": "raffon-meadow",
+   "source": "creator's Plains Overlord C videos (CH0FnYhRAyo, iX8qRKbmRZw): block 3 (p2 1:46-6:30); placed on ground reachable from the block start in collision.ynr (scratch8/spots.py: steps under 12, rock ridges left out)"
+  },
+  {
+   "id": "plains-overlord-4",
+   "quest": 1020000,
+   "zone": 3,
+   "area": 23,
+   "map": 100,
+   "entry": 0,
+   "file": "xf_sn_bs0100_00",
+   "name": "Raffon Meadow",
+   "spawn": [
+    18.0,
+    0.0,
+    620.0
+   ],
+   "dir": 180.0,
+   "kind": "mission",
+   "init": [
+    327686,
+    1,
+    1024,
+    256,
+    5120
+   ],
+   "menu": "Raffon Meadow",
+   "title": "De Ragan's Nest",
+   "music": "boss-dragon",
+   "source": "creator's Plains Overlord C videos (CH0FnYhRAyo, iX8qRKbmRZw): the nest (p2 6:36 on): area 23 'bs', bs0100 has the meadow's art and a round clearing reached by one path from the south; placed on ground reachable from the block start in collision.ynr (scratch8/spots.py: steps under 12, rock ridges left out)"
+  }
+ ]
+}

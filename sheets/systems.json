@@ -1,0 +1,96 @@
+{
+ "sheet": "systems",
+ "about": "Every program part the mod runs. One row = one component class in server/.",
+ "columns": [
+  "id",
+  "kind",
+  "port",
+  "protocol",
+  "class",
+  "purpose",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "launcher",
+   "kind": "ui",
+   "port": 0,
+   "protocol": "none",
+   "class": "LauncherForm",
+   "purpose": "Asks at boot which server to join (empty = host), starts the server (host) or the local patch responder (joiner), starts Xenia pointed at the server, closes them when Xenia exits",
+   "source": "design"
+  },
+  {
+   "id": "xenia-api",
+   "kind": "http",
+   "port": 36000,
+   "protocol": "xenia-web-services subset",
+   "class": "XeniaApiServer",
+   "purpose": "Lets Xenia netplay sign the profile into Live and lists our login server as PSU's title server",
+   "source": "Xenia XLiveAPI.cpp 308d350ea"
+  },
+  {
+   "id": "patch",
+   "kind": "tcp",
+   "port": 11200,
+   "protocol": "psu-patch",
+   "class": "PatchServer",
+   "purpose": "Answers the beta's patch check with 'up to date'. Runs on every player's PC (127.0.0.1), host or joiner",
+   "source": "client table 8200CF30 (patch.psueu.segaonline.jp:11200), handlers 8239AFA8"
+  },
+  {
+   "id": "login",
+   "kind": "tcp",
+   "port": 12020,
+   "protocol": "psu-game",
+   "class": "LoginServer",
+   "purpose": "Accepts the Xbox-ID login, sends message of the day, forwards to the game server",
+   "source": "client table 827135CC (port 12020, host from title server)"
+  },
+  {
+   "id": "game",
+   "kind": "tcp",
+   "port": 12061,
+   "protocol": "psu-game",
+   "class": "GameServer",
+   "purpose": "Character list and creation, then the Guardians Colony lobby: zone files, spawns, movement, chat, emotes; 12 players at most (max_players)",
+   "source": "port is ours, sent in 0216"
+  },
+  {
+   "id": "storage",
+   "kind": "data",
+   "port": 0,
+   "protocol": "json files, plus MongoDB (PSU.PSU) when one answers on mongo_uri",
+   "class": "Storage",
+   "purpose": "Accounts, characters, each character's place (Map), RoomId and saved spot in every place, per Xbox ID; Parties (every party, active and disbanded)",
+   "source": "design"
+  },
+  {
+   "id": "lobby",
+   "kind": "logic",
+   "port": 0,
+   "protocol": "psu-game",
+   "class": "Lobby",
+   "purpose": "One copy of a place: who is in it, relaying what each player does, saved spots. Colony: one shared copy. Your Room: one private copy per character, named by its RoomId",
+   "source": "design, relay rules as the PC fan server's public protocol notes"
+  },
+  {
+   "id": "melty",
+   "kind": "contract",
+   "port": 0,
+   "protocol": "files",
+   "class": "MeltyContract",
+   "purpose": "melty.properties join=, melty.log join address lines, test-mode checks",
+   "source": "setup_multiplayer contract"
+  },
+  {
+   "id": "party",
+   "kind": "logic",
+   "port": 0,
+   "protocol": "psu-game",
+   "class": "Party",
+   "purpose": "Parties of up to 6: a leader invites a player from the party menu's invite list, which the server fills with a Partner Card for everyone in the same place (1501, all online by 1507, sent again as players come and go); the invited player answers (100C), everyone in the party gets the member list (1005) again on every change, and a player who leaves or logs off is taken out",
+   "source": "Client party code 82206688-8220A548, menu 82278C48-8227A6C0 (MODLOG 2026-11-06)"
+  }
+ ]
+}
