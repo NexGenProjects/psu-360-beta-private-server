@@ -142,6 +142,23 @@ p, _ = until(g, '0106')         # 0106, not 0105: the game's 0105 handler has no
 if p[0x35] != 0xD or len(p) < 0x5C:
     raise SystemExit('grind answer is action %d, %d bytes' % (p[0x35], len(p)))
 block = p[0x3C:0x5C]
+if os.environ.get('PSU_TEST_GRIND_FAIL') == '1':
+    # the server set to fail every grind: the beta's rule, the weapon breaks and is deleted (the game deletes it too, 82359978)
+    if p[0x36] != 0 or struct.unpack('<I', p[0x38:0x3C])[0] != grinder['Id']:
+        raise SystemExit('a failed grind answered success %d, grinder %x' % (p[0x36], struct.unpack('<I', p[0x38:0x3C])[0]))
+    items = bag()
+    if any(i['Id'] in (handgun['Id'], grinder['Id']) for i in items):
+        raise SystemExit('after a failed grind the bag still has the %s' % ' and '.join(n for n, x in (('Handgun', handgun), ('grinder', grinder)) if any(i['Id'] == x['Id'] for i in items)))
+    print('failed: the Handgun broke and is gone, the grinder used up: ok')
+    g.close()
+    g = login(create=False)
+    p = zones[-1].get('0A0A')
+    if any(struct.unpack('<I', p[ITEMS_AT + k * ITEM_SIZE + 4:ITEMS_AT + k * ITEM_SIZE + 8])[0] == handgun['Id'] for k in range(p[0x2C])):
+        raise SystemExit('the broken Handgun came back at a new login')
+    print('new login: no Handgun: ok')
+    g.close()
+    print('grinding ok')
+    sys.exit(0)
 got_id, got_code = struct.unpack('>II', block[:8])
 pp_now, pp_full, atp = struct.unpack('>HHH', block[0xC:0x12])
 base_pp = struct.unpack('<H', bytes.fromhex(DETAIL['%08x' % HANDGUN]['tail'])[2:4])[0]

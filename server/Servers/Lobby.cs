@@ -36,6 +36,7 @@ namespace PsuServer.Servers
         readonly Storage storage;
         readonly Dictionary<uint, Fighter> fighters = new Dictionary<uint, Fighter>();  // a mission's HP, by the game's object id
         readonly Random dice = new Random();
+        static readonly bool GrindAlwaysFails = Environment.GetEnvironmentVariable("PSU_TEST_GRIND_FAIL") == "1";     // practice servers only (tools/grindbot.py's failure run)
         readonly Dictionary<uint, Ground> ground = new Dictionary<uint, Ground>();      // what lies on the floor, by the id the game knows it by
         Loot.Copy loot = Loot.TakeCopy();               // this instance's own loot tables: a mission's come from its rows in the database
         public Loot.Copy Drops { get { return loot; } set { loot = value; } }
@@ -829,7 +830,7 @@ namespace PsuServer.Servers
 
         /// <summary>
         /// A grind (0105 action 8 from the grind menu's confirm: +0x34 the grinder's slot, +0x37 the weapon's slot, +0x38 the grinder's id). One
-        /// grinder is used up; a success takes the weapon up one grind (its full PP and attack with it), a failure leaves it as it was (game_patch grind-keep-on-fail). The answer
+        /// grinder is used up; a success takes the weapon up one grind (its full PP and attack with it), a failure breaks the weapon and it is deleted, as the game deletes it (82359978). The answer
         /// (0105 action 0xD) carries the weapon's bytes, which the game copies over its own on a success.
         /// </summary>
         public void Grind(Session s, byte[] p)
@@ -846,12 +847,13 @@ namespace PsuServer.Servers
             else
             {
                 int chance = BagFile.GrindChance(weapon, material);
-                success = dice.Next(ChanceOutOf) < chance;
+                success = !GrindAlwaysFails && dice.Next(ChanceOutOf) < chance;
                 if (--material.Count <= 0) c.Items.Remove(material);         // one grinder of the stack (the game takes 1 off, 82359978)
                 if (success) weapon.Grind++;
+                else c.Items.Remove(weapon);            // the beta's rule (creator 2026-11-14): a failed grind breaks the weapon; the game deletes it too
                 storage.Save(s.Account);
                 Log.Info(c.Name + " ground " + weapon.Name + " with " + material.Name + " (" + chance / 100.0 + "% chance): "
-                    + (success ? "it worked, now +" + weapon.Grind + " (attack +" + BagFile.GrindAtp(weapon) + ", full PP " + BagFile.PpFull(weapon) + ")" : "it failed, still +" + weapon.Grind) + "; one " + material.Name + " used, " + Math.Max(0, material.Count) + " left");
+                    + (success ? "it worked, now +" + weapon.Grind + " (attack +" + BagFile.GrindAtp(weapon) + ", full PP " + BagFile.PpFull(weapon) + ")" : "it failed: the " + weapon.Name + " +" + weapon.Grind + " broke and is gone") + "; one " + material.Name + " used, " + Math.Max(0, material.Count) + " left");
             }
             var block = weapon != null ? BagFile.NativeBlock(c, weapon) : new byte[GrindResult.WeaponSize];
             s.Conn.Send(GrindResult.Build(s.Lid, s.Gid, s.Gid, s.Lid, ItemAction.Slot(p), (byte)(success ? 1 : 0), ItemAction.ItemId(p), block));

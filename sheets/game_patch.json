@@ -219,15 +219,6 @@
    "max_len": 4,
    "purpose": "A grind counter whose maker byte (counter params +0x39, 82122008 -> TShopControl +0x60) isn't 1, 5 or 8 grinds every maker's weapons (cmpwi cr6,r10,3 becomes b 82359EDC). The beta has one maker per counter: 1 GRM (code byte 3 = 0), 8 Yohmei (1), 5 Tenora (2), any other Kubara (3); the creator's Colony Grinder Room counters (0) take them all",
    "source": "82359E00 (the weapon picked at a grind counter): grind below its limit, then the maker test on code byte 3 & 0x3F; failing it shows message 0xA8"
-  },
-  {
-   "id": "grind-keep-on-fail",
-   "type": "be32",
-   "address": "0x823599E0",
-   "value": "0x48000018",
-   "max_len": 4,
-   "purpose": "A failed grind no longer deletes the weapon being ground (beq becomes b 823599F8, past 82233E50(weapon, 99)); the material weapon is still used up. The server keeps the weapon too (grind_rates.json)",
-   "source": "82359978, run at the grind result (state 9 success / 10 failure): removes the material (+0x2E0, 1), and on a failure the weapon (+0x2DC, 99)"
   }
  ]
 }
