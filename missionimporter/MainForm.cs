@@ -56,6 +56,23 @@ namespace MissionImporter
                     else if (c == "add-box") { var b = m.Boxes.First(); m.Boxes.Add(new BoxSpot { Id = "test-box", Block = b.Block, X = b.X + 30, Y = b.Y, Z = b.Z, Model = b.Model, Slot = 0, ShowFlag = b.ShowFlag }); }
                     else if (c == "drop-box") m.Boxes.RemoveAt(m.Boxes.Count - 1);
                     else if (c.StartsWith("lobby=")) m.FinishTo = c.Substring(6);
+                    else if (c.StartsWith("map=")) m.Blocks[int.Parse(c.Substring(4, 1)) - 1].Map = c.Substring(6);
+                    else if (c.StartsWith("drop-door=")) m.Doors.RemoveAll(d => d.Id == c.Substring(10));
+                    else if (c == "no-keys") m.Keys.Clear();
+                    else if (c.StartsWith("c-boost=")) { var r = m.Ranks.First(x => x.Rank == "C"); r.EnemyHpPercent = r.EnemyDamagePercent = r.EnemyExpPercent = int.Parse(c.Substring(8)); }
+                    else if (c == "add-key")
+                    {
+                        var d = m.Doors.First(o => o.Block == 1 && o.Kind == "door"); d.OpensWithKey = 0;
+                        var g = m.Enemies.First(o => o.Block == 1);
+                        m.Keys.Add(new KeySpot { Id = "test-key", Block = 1, X = g.X, Y = g.Y, Z = g.Z, Number = 0, Appears = KeyAppears.WhenItsFightIsDefeated, Fight = g.Id });
+                    }
+                    else if (c == "box-key")
+                    {
+                        var d = m.Doors.Where(o => o.Block == 1 && o.Kind == "door").Skip(1).First(); d.OpensWithKey = 1;
+                        var b = m.Boxes.First(o => o.Block == 1);
+                        m.Keys.Add(new KeySpot { Id = "box-key", Block = 1, X = b.X + 10, Y = b.Y, Z = b.Z, Number = 1, Appears = KeyAppears.WhenItsBoxBreaks, Box = b.Id });
+                    }
+                    else if (c == "box-enemies") { var b = m.Boxes.First(o => o.Block == 1); m.Enemies.First(o => o.Block == 1).FromBox = b.Id; }
                     else throw new Exception("change " + c);
                 }
                 var problems = MissionData.Check(m, MissionData.LoadImported()).Where(p => !p.Contains("fine if you want that")).ToList();
@@ -63,7 +80,7 @@ namespace MissionImporter
                 MissionData.Save(m, null);
                 var back = MissionData.LoadImported().First(x => x.Name == m.Name);
                 Console.WriteLine("saved over " + m.Name + ": " + back.Blocks.Count + " blocks, " + back.Enemies.Count + " groups, " + back.Boxes.Count + " boxes, " + back.Doors.Count + " doors, " + back.Rewards.Count + " rewards, server's own " + back.ServerOwn);
-                return problems.Count == 0 ? 0 : 2;
+                return problems.Count(p => !p.Contains("fine if")) == 0 ? 0 : 2;
             }
             catch (Exception e) { Console.WriteLine("failed: " + e); return 1; }
         }
@@ -82,7 +99,7 @@ namespace MissionImporter
                 var m = new Mission { Name = a[3], Counter = int.Parse(a[4]), FinishTo = a[5], CancelTo = a[5], Quest = MissionData.NextQuest(imported) };
                 m.City = MissionData.Counters.FirstOrDefault(c => c.Number == m.Counter).City ?? "Clyez City";
                 var like = MissionData.BuiltIn.FirstOrDefault(b => b.Name == "Unsafe Passage");
-                foreach (var r in MissionData.Ranks) m.Ranks.Add(like?.Ranks.FirstOrDefault(x => x.Rank == r) ?? new RankRow { Rank = r });
+                foreach (var r in MissionData.Ranks) m.Ranks.Add(like?.Ranks.FirstOrDefault(x => x.Rank == r) ?? RankRow.For(r));
                 var mapsOf = new List<MapData>();
                 foreach (var map in a.Skip(6))
                 {
@@ -165,7 +182,7 @@ namespace MissionImporter
             B("Delete from MongoDB", DeleteMission);
             B("Restore server's original", RestoreOriginal);
             bar.Controls.Add(new Label { Text = "   Place:", AutoSize = true, Padding = new Padding(0, 6, 0, 0) });
-            foreach (var (id, label) in new[] { ("select", "Select / move"), ("spawn", "Player spawn"), ("enemies", "Enemy group"), ("box", "Box"), ("next", "Next door"), ("back", "Back door"),
+            foreach (var (id, label) in new[] { ("select", "Select / move"), ("spawn", "Player spawn"), ("enemies", "Enemy group"), ("box", "Box"), ("debris", "Debris"), ("key", "Key"), ("next", "Next door"), ("back", "Back door"),
                 ("start", "Start (way out)"), ("end", "End (finish)"), ("door", "Door"), ("warp", "Warp pad"), ("arrive", "Warp arrival"), ("counter", "Counter"), ("npc", "NPC") })
             {
                 var r = new RadioButton { Text = label, Appearance = Appearance.Button, AutoSize = true, Height = 26, Checked = id == "select" };
@@ -466,7 +483,7 @@ namespace MissionImporter
             foreach (var r in MissionData.Ranks)
             {
                 var have = like?.Ranks.FirstOrDefault(x => x.Rank == r);
-                m.Ranks.Add(have != null ? new RankRow { Rank = r, RequiredLevel = have.RequiredLevel, EnemyLevel = have.EnemyLevel, Reward = have.Reward, PartyMin = have.PartyMin, PartyMax = have.PartyMax } : new RankRow { Rank = r });
+                m.Ranks.Add(have != null ? new RankRow { Rank = r, RequiredLevel = have.RequiredLevel, EnemyLevel = have.EnemyLevel, Reward = have.Reward, PartyMin = have.PartyMin, PartyMax = have.PartyMax, EnemyHpPercent = have.EnemyHpPercent, EnemyDamagePercent = have.EnemyDamagePercent, EnemyExpPercent = have.EnemyExpPercent } : RankRow.For(r));
             }
             if (MissionData.Counters.Count > 0) m.Counter = MissionData.Counters[0].Number;
             m.FinishTo = m.CancelTo = MissionData.Counters.FirstOrDefault().Place is string p && p.Length > 0 ? p : "colony-4";
@@ -514,7 +531,7 @@ namespace MissionImporter
         {
             if (current == null) return;
             int top = Array.IndexOf(MissionData.Ranks, current.MaxRank);
-            foreach (var r in MissionData.Ranks.Take(top + 1)) if (!current.Ranks.Any(x => x.Rank == r)) current.Ranks.Add(new RankRow { Rank = r });
+            foreach (var r in MissionData.Ranks.Take(top + 1)) if (!current.Ranks.Any(x => x.Rank == r)) current.Ranks.Add(RankRow.For(r));
             current.Ranks = current.Ranks.OrderBy(r => Array.IndexOf(MissionData.Ranks, r.Rank)).ToList();
             ranks.DataSource = new BindingList<RankRow>(current.Ranks.Where(r => Array.IndexOf(MissionData.Ranks, r.Rank) <= top).ToList());
             ranks.ReadOnly = false;
@@ -601,6 +618,7 @@ namespace MissionImporter
             foreach (var t in current.Enemies.Where(x => x.Block == Block)) things.Items.Add(t);
             foreach (var t in current.Boxes.Where(x => x.Block == Block)) things.Items.Add(t);
             foreach (var t in current.Doors.Where(x => x.Block == Block)) things.Items.Add(t);
+            foreach (var t in current.Keys.Where(x => x.Block == Block)) things.Items.Add(t);
             if (keep != null && things.Items.Contains(keep)) things.SelectedItem = keep;
             filling = false;
         }
@@ -671,6 +689,25 @@ namespace MissionImporter
                         DropType = inBlock.Count % 2 };
                     current.Boxes.Add((BoxSpot)made);
                     break;
+                case "debris":
+                    if (!MissionData.BoxModels(current.Blocks[Block - 1].Map).Contains(0)) { Say("This map has no debris (rubble) model: its boxes are " + string.Join(", ", MissionData.BoxModels(current.Blocks[Block - 1].Map).Select(MissionData.BoxModelName)) + "."); return; }
+                    var here = current.Boxes.Where(o => o.Block == Block).ToList();
+                    made = new BoxSpot { Id = NextId("b" + Block + "-debris-", current.Boxes.Select(o => o.Id)), Model = 0, Hits = 1, Slot = NextSlot(here) };
+                    current.Boxes.Add((BoxSpot)made);
+                    break;
+                case "key":
+                    {
+                        int number = Enumerable.Range(0, 3).FirstOrDefault(n => !current.Keys.Any(o => o.Block == Block && o.Number == n));
+                        var fight = current.Enemies.Where(o => o.Block == Block).OrderBy(o => (o.X - x) * (o.X - x) + (o.Z - z) * (o.Z - z)).FirstOrDefault();
+                        var box = current.Boxes.Where(o => o.Block == Block).OrderBy(o => (o.X - x) * (o.X - x) + (o.Z - z) * (o.Z - z)).FirstOrDefault();
+                        bool byBox = box != null && (box.X - x) * (box.X - x) + (box.Z - z) * (box.Z - z) < 40 * 40;
+                        var k = new KeySpot { Id = NextId("b" + Block + "-key-", current.Keys.Select(o => o.Id)), Number = number,
+                            Appears = byBox ? KeyAppears.WhenItsBoxBreaks : fight != null ? KeyAppears.WhenItsFightIsDefeated : KeyAppears.FromTheStart, Fight = fight?.Id ?? "", Box = byBox ? box.Id : "" };
+                        current.Keys.Add(k);
+                        made = k;
+                        Say(k.Label + " placed. Set when it shows on the right (after a fight, from the start, or from a box), and give a door of this block Opens with key " + number + ".");
+                    }
+                    break;
                 case "next": case "back": case "start": case "end": case "door": case "warp":
                     made = new DoorSpot { Id = NextId("b" + Block + "-" + tool + "-", current.Doors.Select(o => o.Id)), Kind = tool };
                     current.Doors.Add((DoorSpot)made);
@@ -700,7 +737,7 @@ namespace MissionImporter
             made.Block = Block; made.X = x; made.Y = y; made.Z = z;
             FillThings();
             Select(made);
-            Say(made.Label + " placed in block " + Block + ".");
+            if (!(made is KeySpot)) Say(made.Label + " placed in block " + Block + ".");
         }
 
         static int NextSlot(List<BoxSpot> inBlock)
@@ -718,6 +755,7 @@ namespace MissionImporter
                 case EnemyGroup g: current.Enemies.Remove(g); break;
                 case BoxSpot b: current.Boxes.Remove(b); break;
                 case DoorSpot d: current.Doors.Remove(d); break;
+                case KeySpot k: current.Keys.Remove(k); break;
                 case Npc n: current.Npcs.Remove(n); FillNpcs(); break;
                 default: return;
             }
@@ -932,7 +970,7 @@ namespace MissionImporter
                 if (md == null) continue;
                 var g = md.Ground(b.X, b.Z, b.Y);
                 if (g.HasValue && Math.Abs(g.Value - b.Y) > 30) { notes.Add("Block " + (i + 1) + "'s player spawn is " + Math.Abs(b.Y - g.Value).ToString("0") + (b.Y > g.Value ? " up" : " down")); if (put) b.Y = g.Value; }
-                foreach (var p in current.Enemies.Cast<Placed>().Concat(current.Boxes).Concat(current.Doors).Where(p => p.Block == i + 1))
+                foreach (var p in current.Enemies.Cast<Placed>().Concat(current.Boxes).Concat(current.Doors).Concat(current.Keys).Where(p => p.Block == i + 1))
                 {
                     var f = md.Ground(p.X, p.Z, p.Y);
                     if (!f.HasValue || Math.Abs(f.Value - p.Y) <= 30) continue;

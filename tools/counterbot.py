@@ -275,6 +275,9 @@ for i, b in enumerate(blocks):
         if struct.pack('>f', sp['roam']) + bytes(4) + bytes([255]) * 6 + bytes(1) + bytes([sp['group']]) not in zone_file:
             raise SystemExit('block %d: spawn %s has no roam %s in its parameters' % (i + 1, sp['id'], sp['roam']))
     print('block %d: zone %d map %d (%s)%s' % (i + 1, b['zone'], b['map'], b['file'], ', its enemy file there' if name in zone_file else ''))
+    step = packet(5, 3, 100)                              # a step in the block: the server checks its keys and exits on every step (2026-11-13: a key without its door dropped players)
+    step[0x44:0x50] = struct.pack('<3f', *b.get('spawn', [0.0, 0.0, 0.0]))
+    g.sendall(step)
     for t in (t for t in json.load(open(SHEETS + 'teleporters.json', encoding='utf-8'))['rows'] if t['place'] == b['id'] and t['warp']):
         if bytes([255, 255, 0, 14]) not in zone_file:           # its record: id FFFF, type 14
             raise SystemExit('block %d has no warp pad object' % (i + 1))

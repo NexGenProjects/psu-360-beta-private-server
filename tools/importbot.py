@@ -11,8 +11,9 @@ guide = json.load(open(os.path.join(dev, 'Missions.json'), encoding='utf-8'))
 m = next((x for x in guide['missions'] if x['name'] == name), None)
 if m is None:
     raise SystemExit('the server did not load %r (imported: %s)' % (name, guide.get('imported')))
-if not m.get('imported'):
-    raise SystemExit('%r is not an imported mission' % name)
+if not m.get('imported') and not m.get('changed'):
+    raise SystemExit('%r is neither an imported mission nor a server mission saved over with the importer' % name)
+places = set(b['place'] for b in m['blocks'])
 tmp = tempfile.mkdtemp(prefix='importbot-')
 for f in os.listdir(os.path.join(ROOT, 'sheets')):
     if f.endswith('.json'):
@@ -22,6 +23,8 @@ for f in os.listdir(os.path.join(ROOT, 'sheets')):
 def add(sheet, rows):
     p = os.path.join(tmp, sheet + '.json')
     s = json.load(open(p, encoding='utf-8'))
+    # a server mission saved over: its own rows make way for the saved version's
+    s['rows'] = [r for r in s['rows'] if r.get('place', r.get('id')) not in places and r.get('group') != name]
     s['rows'] += rows
     json.dump(s, open(p, 'w', encoding='utf-8'))
 

@@ -393,6 +393,46 @@
    "dir": 90.0,
    "purpose": "South end of the weapon shop's entrance corridor: back out to the 2F passage, facing east",
    "source": "creator (2026-11-11): the 2F doorway they stopped at (-316, 80, -1214) leads to the weapons room; Map Viewer: xf_sn_cg0101_00 at x -7.8, z 104.5, facing 183 is its entrance. cg0101 collision: corridor x -20..20, z 90..190."
+  },
+  {
+   "id": "colony-grinder-door",
+   "place": "colony-2",
+   "at": [
+    225.0,
+    80.0,
+    -1511.0
+   ],
+   "radius": 12.0,
+   "low": 70.0,
+   "to": "colony-grinder",
+   "arrive": [
+    -2006.7,
+    0.0,
+    102.6
+   ],
+   "dir": 191.0,
+   "purpose": "East end of 2F's cross corridor (z -1500..-1520, floor to x 214): into the Grinder Room",
+   "source": "creator (2026-11-13): the 2F doorway they were last at (215.6, 80, -1511, 15:19 session) leads to the Grinder Room; Map Viewer: xf_sn_cg0100_00 at x -2006.7, y 23.8, z 102.6, facing 191. cg0100 collision: floor y 0 there; entrance corridor x -2016..-1982 up to z 180; 2F cross corridor floor ends at x 214."
+  },
+  {
+   "id": "colony-grinder-back",
+   "place": "colony-grinder",
+   "at": [
+    -2000.0,
+    0.0,
+    176.0
+   ],
+   "radius": 15.0,
+   "low": -10.0,
+   "to": "colony-2",
+   "arrive": [
+    190.0,
+    80.0,
+    -1511.0
+   ],
+   "dir": 270.0,
+   "purpose": "South end of the Grinder Room's entrance corridor: back out to 2F's cross corridor, facing west",
+   "source": "creator (2026-11-13): the 2F doorway they were last at (215.6, 80, -1511, 15:19 session) leads to the Grinder Room; Map Viewer: xf_sn_cg0100_00 at x -2006.7, y 23.8, z 102.6, facing 191. cg0100 collision: floor y 0 there; entrance corridor x -2016..-1982 up to z 180; 2F cross corridor floor ends at x 214."
   }
  ]
 }

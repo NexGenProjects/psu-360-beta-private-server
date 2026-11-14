@@ -622,6 +622,34 @@
    "title": "De Ragan's Nest",
    "music": "boss-dragon",
    "source": "creator's Plains Overlord C videos (CH0FnYhRAyo, iX8qRKbmRZw): the nest (p2 6:36 on): area 23 'bs', bs0100 has the meadow's art and a round clearing reached by one path from the south; placed on ground reachable from the block start in collision.ynr (scratch8/spots.py: steps under 12, rock ridges left out)"
+  },
+  {
+   "id": "colony-grinder",
+   "quest": 1100000,
+   "zone": 11,
+   "area": 2,
+   "map": 100,
+   "entry": 0,
+   "file": "xf_sn_cg0100_00",
+   "name": "Grinder Room",
+   "spawn": [
+    -2006.7,
+    0.0,
+    102.6
+   ],
+   "dir": 191.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Grinder Room",
+   "title": "Grinder Room",
+   "music": "guardians-city",
+   "source": "creator (2026-11-13): the 2F doorway they were last at (215.6, 80, -1511, 15:19 session) leads to the Grinder Room; Map Viewer: xf_sn_cg0100_00 at x -2006.7, y 23.8, z 102.6, facing 191. cg0100 collision: floor y 0 there; entrance corridor x -2016..-1982 up to z 180; 2F cross corridor floor ends at x 214."
   }
  ]
 }

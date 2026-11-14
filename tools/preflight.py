@@ -272,6 +272,15 @@ check_columns(consumables, 'consumables')
 for r in consumables['rows']:
     if r['heal'] < 1 or r['percent'] and r['heal'] > 100:
         problems.append('consumables / %s / heal: from 1, at most 100 as a percent' % r['id'])
+grinds = load('grind_rates.json')
+check_columns(grinds, 'grind_rates')
+if sorted(r['from'] for r in grinds['rows']) != list(range(10)):
+    problems.append('grind_rates: one row for each grind from 0 to 9 (a weapon grinds up to +10)')
+for r in grinds['rows']:
+    if r['to'] != r['from'] + 1:
+        problems.append('grind_rates / %s / to: one more than from' % r['id'])
+    if not 0 <= r['success_percent'] <= 100:
+        problems.append('grind_rates / %s / success_percent: 0 to 100' % r['id'])
 stacks = load('stack_limits.json')
 check_columns(stacks, 'stack_limits')
 for r in stacks['rows']:
@@ -664,9 +673,13 @@ for r in shops['rows']:
         problems.append('shops / %s / model: %s is not an npc_models row' % (r['id'], r['model']))
     if r['radius'] <= 0:
         problems.append('shops / %s / radius: must be above 0' % r['id'])
+    if r.get('menu') not in (0, 5, 6, 7, 8, 9, 14):
+        problems.append('shops / %s / menu: 0 buy and sell, 5 grinding, 6-9 clothes and parts, 14 Lumilass' % r['id'])
     items = [i for i in shop_items['rows'] if i['counter'] == r['id']]
-    if not items or len(items) > 255:
+    if r.get('menu') == 0 and (not items or len(items) > 255):
         problems.append('shops / %s: %d items (1 to 255 fit the list)' % (r['id'], len(items)))
+    if r.get('menu') != 0 and items:
+        problems.append('shops / %s: menu %s has no item list, but %d shop_items rows name it' % (r['id'], r.get('menu'), len(items)))
 for r in shop_items['rows']:
     if r['counter'] not in shop_ids:
         problems.append('shop_items / %s / counter: "%s" is not a shops row' % (r['id'], r['counter']))

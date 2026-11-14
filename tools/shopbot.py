@@ -126,6 +126,24 @@ def bag_ids(g):
     return [i['Id'] for i in c['Items']]
 
 
+def settle(g, check=False):
+    """0.6.129: after a disk in a city the reload waits for the player's first step 2.5 s after the last disk (so a row of disks reloads
+    once). check: nothing may come before that step."""
+    if check:
+        g.settimeout(1.5)
+        seen = []
+        try:
+            while True:
+                seen.append(cmd(recv_packet(g)))
+        except socket.timeout:
+            pass
+        g.settimeout(5)
+        if '021B' in seen or '0A0A' in seen:
+            raise SystemExit('a disk reloaded at once: %s' % seen)
+    time.sleep(2.7)
+    walk(g, 0.0, 0.0, 0.0)
+
+
 def reloaded(g):
     """0.6.93: a bag change in a city reloads the same place (021B, then the bag, as any trip): answer it as the game does and load."""
     enter(g)
@@ -385,6 +403,7 @@ q[0x34], q[0x35] = 0xFF, 8
 q[0x38:0x3C] = struct.pack('<I', disk)
 g.sendall(q)
 p, _ = until(g, '0105')
+settle(g, check=True)
 bag, _ = until(g, '0A0A')
 reloaded(g)
 arts = [(struct.unpack('<I', bag[0x2C + 0x24 + i * 8:0x2C + 0x28 + i * 8])[0], bag[0x2C + 0x28 + i * 8:0x2C + 0x2C + i * 8].hex()) for i in range(bag[0x2D])]
@@ -410,6 +429,7 @@ q[0x34], q[0x35], q[0x36] = 5, 7, 0x24
 q[0x38:0x3C] = struct.pack('<I', disk)
 g.sendall(q)
 until(g, '0105')
+settle(g)
 bag, _ = until(g, '0A0A')
 reloaded(g)
 codes = [bag[0x2C + 0x28 + i * 8:0x2C + 0x2C + i * 8].hex() for i in range(bag[0x2D])]
@@ -446,6 +466,8 @@ if k is not None:
     q[0x34], q[0x35], q[0x36] = 5, 7, 0x24
     q[0x38:0x3C] = struct.pack('<I', tech)
     g.sendall(q)
+    until(g, '0105')
+    settle(g)
     until(g, '0A0A')
     reloaded(g)
     # since 0.6.82 technics are learned (Force's Foie): the disk goes and the art is known

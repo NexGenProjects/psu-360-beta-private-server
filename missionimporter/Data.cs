@@ -32,6 +32,7 @@ namespace MissionImporter
         [Category("Enemy group"), Description("A short name for this fight.")] public string Id { get; set; } = "";
         [Category("Enemy group"), Description("How close a player comes before these enemies wake up (game units; the corridors use 170-220).")] public float Wake { get; set; } = 200;
         [Category("Enemy group"), Description("How far these enemies may walk from their spot (game units).")] public float Walk { get; set; } = 200;
+        [Category("Enemy group"), Description("The id of a box in this block: these enemies come out when it is broken. Empty: they are there from the start.")] public string FromBox { get; set; } = "";
         [Browsable(false)] public List<EnemyKind> Enemies { get; set; } = new List<EnemyKind>();
         [Category("Enemy group"), Description("Who is in this group (edit them in the list below the map)."), ReadOnly(true)]
         public string Who => Enemies.Count == 0 ? "(none yet)" : string.Join(", ", Enemies.Select(e => e.Count + " " + e.Enemy));
@@ -62,7 +63,23 @@ namespace MissionImporter
         [Category("Arrive")] public float ArriveZ { get; set; }
         [Category("Arrive")] public float ArriveFacing { get; set; }
         [Category("Door"), Description("warp only: how close a player steps to use it.")] public float Radius { get; set; } = 20;
+        [Category("Door"), Description("door only: -1 opens for anyone; 0, 1 or 2: stays shut (red) until a player has the key of that number in this block (place it with Key).")] public int OpensWithKey { get; set; } = -1;
         public override string Label => (Kind == "warp" ? "Warp " : Kind == "door" ? "Door " : "Exit (" + Kind + ") ") + Id;
+    }
+
+    public enum KeyAppears { WhenItsFightIsDefeated, FromTheStart, WhenItsBoxBreaks }
+
+    /// <summary>A key: picked up, it opens the doors of its number in its block (creator 2026-11-13: keys that open doors, from an enemy wave or a box).</summary>
+    public sealed class KeySpot : Placed
+    {
+        [Category("Key"), Description("A short name for this key.")] public string Id { get; set; } = "";
+        [Category("Key"), Description("Its number, 0, 1 or 2 (one of each a block): it opens this block's doors whose Opens with key is this number.")] public int Number { get; set; }
+        [Category("Key"), Description("When it shows: after an enemy group is defeated (Fight), lying there from the start, or when a box is broken (Box).")] public KeyAppears Appears { get; set; } = KeyAppears.WhenItsFightIsDefeated;
+        [Category("Key"), Description("When its fight is defeated: the id of that enemy group in this block.")] public string Fight { get; set; } = "";
+        [Category("Key"), Description("When its box breaks: the id of that box in this block. It comes out where you place the key, so put it by the box.")] public string Box { get; set; } = "";
+        [Category("Key"), Description("How close a player comes to pick it up.")] public float Reach { get; set; } = 15;
+        [Category("Key"), Description("How close a player with the key comes to its door for it to open.")] public float OpenReach { get; set; } = 70;
+        public override string Label => "Key " + Number + " " + Id + (Appears == KeyAppears.FromTheStart ? " (from the start)" : Appears == KeyAppears.WhenItsBoxBreaks ? " (in box " + Box + ")" : " (after " + Fight + ")");
     }
 
     public sealed class Npc : Placed
@@ -95,6 +112,12 @@ namespace MissionImporter
         public int Reward { get; set; } = 200;
         public int PartyMin { get; set; } = 1;
         public int PartyMax { get; set; } = 6;
+        [Description("Enemy health in this rank, percent of their level's (C 100, B 125, A 150, S 200, S2 250 to start).")] public int EnemyHpPercent { get; set; } = 100;
+        [Description("Enemy damage in this rank, percent of their level's.")] public int EnemyDamagePercent { get; set; } = 100;
+        [Description("Experience from each enemy (and the boss) in this rank, percent of their level's.")] public int EnemyExpPercent { get; set; } = 100;
+        /// <summary>The starting percent of a rank (creator 2026-11-13).</summary>
+        public static int DefaultBoost(string rank) => rank == "B" ? 125 : rank == "A" ? 150 : rank == "S" ? 200 : rank == "S2" ? 250 : 100;
+        public static RankRow For(string rank) => new RankRow { Rank = rank, EnemyHpPercent = DefaultBoost(rank), EnemyDamagePercent = DefaultBoost(rank) };
     }
 
     public sealed class DropRow
@@ -148,6 +171,7 @@ namespace MissionImporter
         [Browsable(false)] public List<EnemyGroup> Enemies { get; set; } = new List<EnemyGroup>();
         [Browsable(false)] public List<BoxSpot> Boxes { get; set; } = new List<BoxSpot>();
         [Browsable(false)] public List<DoorSpot> Doors { get; set; } = new List<DoorSpot>();
+        [Browsable(false)] public List<KeySpot> Keys { get; set; } = new List<KeySpot>();
         [Browsable(false)] public List<DropRow> Drops { get; set; } = new List<DropRow>();
         [Browsable(false)] public List<RewardRow> Rewards { get; set; } = new List<RewardRow>();
         [Browsable(false)] public List<Npc> Npcs { get; set; } = new List<Npc>();
@@ -254,7 +278,7 @@ namespace MissionImporter
             var x = new Mission { Name = S(m, "name"), City = S(m, "city"), Counter = In(m, "counter"), Quest = In(m, "quest"), Location = S(m, "location"), Orders = S(m, "orders"),
                 ClearText = S(m, "clearText"), ServerOwn = true, Changed = m.TryGetValue("changed", out var ch) && Equals(ch, true) };
             x.Ranks = Arr(m["ranks"]).Select(Obj).Select(r => new RankRow { Rank = S(r, "rank"), RequiredLevel = In(r, "requiredLevel"), EnemyLevel = In(r, "enemyLevel"), Reward = In(r, "reward"),
-                PartyMin = In(r, "partyMin", 1), PartyMax = In(r, "partyMax", 6) }).OrderBy(r => Array.IndexOf(Ranks, r.Rank)).ToList();
+                PartyMin = In(r, "partyMin", 1), PartyMax = In(r, "partyMax", 6), EnemyHpPercent = In(r, "hpPercent", RankRow.DefaultBoost(S(r, "rank"))), EnemyDamagePercent = In(r, "damagePercent", RankRow.DefaultBoost(S(r, "rank"))), EnemyExpPercent = In(r, "expPercent", 100) }).OrderBy(r => Array.IndexOf(Ranks, r.Rank)).ToList();
             x.MaxRank = x.Ranks.Count > 0 ? x.Ranks.Last().Rank : "C";
             var places = new List<string>();
             foreach (var b in Arr(m["blocks"]).Select(Obj))
@@ -283,12 +307,19 @@ namespace MissionImporter
             NumberBoxes(x);
             foreach (var d in Arr(m["doors"]).Select(Obj))
             {
-                var s = new DoorSpot { Id = S(d, "id"), Kind = S(d, "kind"), Model = In(d, "model") };
+                var s = new DoorSpot { Id = S(d, "id"), Kind = S(d, "kind"), Model = In(d, "model"), OpensWithKey = In(d, "key", 255) <= 2 ? In(d, "key", 255) : -1 };
                 At(s, d);
                 if (d.TryGetValue("arrive", out var ar)) { var a = Arr(ar); s.ArriveX = Fl(a[0]); s.ArriveY = Fl(a[1]); s.ArriveZ = Fl(a[2]); s.ArriveFacing = Fl(d, "arriveFacing"); }
                 x.Doors.Add(s);
             }
             x.Rewards = Arr(m["rewards"]).Select(Obj).Select(r => new RewardRow { Rank = S(r, "rank"), Item = S(r, "item"), Name = S(r, "name") }).ToList();
+            foreach (var k in Arr(m.TryGetValue("keys", out var ks) ? ks : null).Select(Obj))
+            {
+                var s = new KeySpot { Id = S(k, "id"), Number = In(k, "kind"), Fight = S(k, "after"), Box = S(k, "box"), Reach = Fl(k, "reach", 15), OpenReach = Fl(k, "openReach", 70) };
+                s.Appears = s.Box.Length > 0 ? KeyAppears.WhenItsBoxBreaks : s.Fight.Length > 0 ? KeyAppears.WhenItsFightIsDefeated : KeyAppears.FromTheStart;
+                At(s, k);
+                x.Keys.Add(s);
+            }
             // the lobbies its way out and its end door lead to
             foreach (var d in Arr(m["doors"]).Select(Obj))
             {
@@ -355,7 +386,8 @@ namespace MissionImporter
                     x.HadOwnDrops = S(m, "ownDrops").Equals("True", StringComparison.OrdinalIgnoreCase);
 
                     foreach (var r in Lst(m, "ranks"))
-                        x.Ranks.Add(new RankRow { Rank = S(r, "rank"), RequiredLevel = In(r, "requiredLevel"), EnemyLevel = In(r, "enemyLevel", 1), Reward = In(r, "reward"), PartyMin = In(r, "partyMin", 1), PartyMax = In(r, "partyMax", 6) });
+                        x.Ranks.Add(new RankRow { Rank = S(r, "rank"), RequiredLevel = In(r, "requiredLevel"), EnemyLevel = In(r, "enemyLevel", 1), Reward = In(r, "reward"), PartyMin = In(r, "partyMin", 1), PartyMax = In(r, "partyMax", 6),
+                            EnemyHpPercent = In(r, "hpPercent", RankRow.DefaultBoost(S(r, "rank"))), EnemyDamagePercent = In(r, "damagePercent", RankRow.DefaultBoost(S(r, "rank"))), EnemyExpPercent = In(r, "expPercent", 100) });
                     if (m.TryGetValue("newCounter", out var ncv) && ncv is Dictionary<string, object> nc)
                         x.NewCounter = new NewCounter { Use = true, Number = x.Counter, Place = S(nc, "place"), X = Fl(nc, "x"), Y = Fl(nc, "y"), Z = Fl(nc, "z"), Facing = Fl(nc, "facing"), Name = S(nc, "name"), Text = S(nc, "text"), Background = In(nc, "background") };
                     foreach (var n in Lst(m, "npcs"))
@@ -364,13 +396,18 @@ namespace MissionImporter
                         x.Blocks.Add(new Block { Map = S(b, "map"), Title = S(b, "title"), Music = In(b, "music", -1), X = Fl(b, "x"), Y = Fl(b, "y"), Z = Fl(b, "z"), Facing = Fl(b, "facing"), SpawnFrom = S(b, "spawnFrom") });
                     foreach (var e in db.All(x.Name + " - Enemies"))
                     {
-                        var g = new EnemyGroup { Id = S(e, "_id"), Block = In(e, "block", 1), X = Fl(e, "x"), Y = Fl(e, "y"), Z = Fl(e, "z"), Facing = Fl(e, "facing"), Wake = Fl(e, "wake", 200), Walk = Fl(e, "walk", 200) };
+                        var g = new EnemyGroup { Id = S(e, "_id"), Block = In(e, "block", 1), X = Fl(e, "x"), Y = Fl(e, "y"), Z = Fl(e, "z"), Facing = Fl(e, "facing"), Wake = Fl(e, "wake", 200), Walk = Fl(e, "walk", 200), FromBox = S(e, "fromBox") };
                         g.Enemies = Lst(e, "enemies").Select(k => new EnemyKind { Enemy = S(k, "enemy"), Count = In(k, "count", 1) }).ToList();
                         x.Enemies.Add(g);
                     }
                     foreach (var d in db.All(x.Name + " - Doors"))
                         x.Doors.Add(new DoorSpot { Id = S(d, "_id"), Block = In(d, "block", 1), Kind = S(d, "kind"), X = Fl(d, "x"), Y = Fl(d, "y"), Z = Fl(d, "z"), Facing = Fl(d, "facing"), Model = In(d, "model"),
-                            ArriveX = Fl(d, "arriveX"), ArriveY = Fl(d, "arriveY"), ArriveZ = Fl(d, "arriveZ"), ArriveFacing = Fl(d, "arriveFacing"), Radius = Fl(d, "radius", 20) });
+                            ArriveX = Fl(d, "arriveX"), ArriveY = Fl(d, "arriveY"), ArriveZ = Fl(d, "arriveZ"), ArriveFacing = Fl(d, "arriveFacing"), Radius = Fl(d, "radius", 20),
+                            OpensWithKey = In(d, "key", 255) <= 2 ? In(d, "key", 255) : -1 });
+                    foreach (var k in Lst(m, "keys"))
+                        x.Keys.Add(new KeySpot { Id = S(k, "id"), Block = In(k, "block", 1), X = Fl(k, "x"), Y = Fl(k, "y"), Z = Fl(k, "z"), Facing = Fl(k, "facing"), Number = In(k, "kind"),
+                            Appears = S(k, "appears") == "start" ? KeyAppears.FromTheStart : S(k, "appears") == "box" ? KeyAppears.WhenItsBoxBreaks : KeyAppears.WhenItsFightIsDefeated,
+                            Fight = S(k, "fight"), Box = S(k, "box"), Reach = Fl(k, "reach", 15), OpenReach = Fl(k, "openReach", 70) });
                     foreach (var w in db.All(x.Name + " - Rewards"))
                         x.Rewards.Add(new RewardRow { Rank = S(w, "rank"), Item = S(w, "item"), Name = S(w, "name") });
                     string slug = Slug(x.Name);
@@ -432,6 +469,18 @@ namespace MissionImporter
                 if (g.Enemies.Sum(e => e.Count) > 10) p.Add("Enemy group " + g.Id + ": at most 10 enemies a group.");
                 foreach (var e in g.Enemies) if (!Enemies.Any(x => x.Id == e.Enemy)) p.Add("Enemy group " + g.Id + ": \"" + e.Enemy + "\" is not one of the server's enemies.");
             }
+            foreach (var g in m.Enemies.Where(g => g.FromBox.Length > 0 && !m.Boxes.Any(b => b.Block == g.Block && b.Id == g.FromBox)))
+                p.Add("Enemy group " + g.Id + " comes out of box \"" + g.FromBox + "\", which block " + g.Block + " doesn't have.");
+            foreach (var k in m.Keys)
+            {
+                if (k.Number < 0 || k.Number > 2) p.Add("Key " + k.Id + ": its number must be 0, 1 or 2.");
+                if (m.Keys.Count(o => o.Block == k.Block && o.Number == k.Number) > 1) p.Add("Block " + k.Block + " has two keys numbered " + k.Number + ": each block has at most one of each number.");
+                if (!m.Doors.Any(d => d.Block == k.Block && d.Kind == "door" && d.OpensWithKey == k.Number)) p.Add("Key " + k.Id + " opens no door: give a door of block " + k.Block + " Opens with key " + k.Number + ".");
+                if (k.Appears == KeyAppears.WhenItsFightIsDefeated && !m.Enemies.Any(g => g.Block == k.Block && g.Id == k.Fight)) p.Add("Key " + k.Id + " comes out after fight \"" + k.Fight + "\", which block " + k.Block + " doesn't have.");
+                if (k.Appears == KeyAppears.WhenItsBoxBreaks && !m.Boxes.Any(b => b.Block == k.Block && b.Id == k.Box)) p.Add("Key " + k.Id + " comes out of box \"" + k.Box + "\", which block " + k.Block + " doesn't have.");
+            }
+            foreach (var d in m.Doors.Where(d => d.Kind == "door" && d.OpensWithKey >= 0 && !m.Keys.Any(k => k.Block == d.Block && k.Number == d.OpensWithKey)))
+                p.Add("Door " + d.Id + " waits on key " + d.OpensWithKey + ", but block " + d.Block + " has no key " + d.OpensWithKey + " (fine if you want that: the server's end doors that open when the mission clears are so).");
             foreach (var blk in m.Boxes.GroupBy(b => b.Block))
                 if (blk.Count() > 256) p.Add("Block " + blk.Key + ": at most 256 boxes a block.");
             foreach (var r in m.Rewards) if (!uint.TryParse(r.Item, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out _)) p.Add("Reward \"" + r.Name + "\": item " + r.Item + " is not an item code.");
@@ -495,11 +544,13 @@ namespace MissionImporter
             {
                 if (!string.IsNullOrEmpty(oldName) && oldName != m.Name) Delete(oldName);
                 int top = Array.IndexOf(Ranks, m.MaxRank);
-                var ranks = Ranks.Take(top + 1).Select(r => m.Ranks.FirstOrDefault(x => x.Rank == r) ?? new RankRow { Rank = r }).ToList();
+                var ranks = Ranks.Take(top + 1).Select(r => m.Ranks.FirstOrDefault(x => x.Rank == r) ?? RankRow.For(r)).ToList();
                 var doc = D("_id", m.Name, "enabled", m.Enabled, "city", m.City, "counter", m.NewCounter.Use ? m.NewCounter.Number : m.Counter, "location", m.Location, "orders", m.Orders,
                     "clearText", m.ClearText, "quest", m.Quest, "maxRank", m.MaxRank, "finishTo", m.FinishTo, "cancelTo", m.CancelTo, "ownDrops", m.Drops.Count > 0, "replaces", m.ServerOwn,
-                    "ranks", ranks.Select(r => (object)D("rank", r.Rank, "requiredLevel", r.RequiredLevel, "enemyLevel", r.EnemyLevel, "reward", r.Reward, "partyMin", r.PartyMin, "partyMax", r.PartyMax)).ToList(),
+                    "ranks", ranks.Select(r => (object)D("rank", r.Rank, "requiredLevel", r.RequiredLevel, "enemyLevel", r.EnemyLevel, "reward", r.Reward, "partyMin", r.PartyMin, "partyMax", r.PartyMax, "hpPercent", r.EnemyHpPercent, "damagePercent", r.EnemyDamagePercent, "expPercent", r.EnemyExpPercent)).ToList(),
                     "npcs", m.Npcs.Select(n => (object)D("place", n.Place, "model", n.Model, "x", n.X, "y", n.Y, "z", n.Z, "facing", n.Facing)).ToList(),
+                    "keys", m.Keys.Select(k => (object)D("id", k.Id, "block", k.Block, "x", k.X, "y", k.Y, "z", k.Z, "facing", k.Facing, "kind", k.Number,
+                        "appears", k.Appears == KeyAppears.FromTheStart ? "start" : k.Appears == KeyAppears.WhenItsBoxBreaks ? "box" : "fight", "fight", k.Fight, "box", k.Box, "reach", k.Reach, "openReach", k.OpenReach)).ToList(),
                     "drops", m.Drops.Select(d => (object)D("kind", d.Kind, "from", d.From, "item", d.Item.ToLowerInvariant(), "name", d.Name, "percent", d.Percent, "amount", d.Amount, "rank", d.Rank)).ToList(),
                     "howTo", "Made with the Mission Importer (dev\\Mission Importer.exe). Change it there, or here: the server reads this database when it starts. ranks: one row a rank, C up to maxRank. " +
                              "Its blocks, enemies, doors and rewards are the collections named after it; its boxes the boxes' database list of the same name; its drops the drops' lists '<name> - C' and so on.");
@@ -517,10 +568,10 @@ namespace MissionImporter
                 }
                 Fill(m.Name + " - Blocks", m.Blocks.Select((b, i) => (object)D("_id", "block-" + (i + 1), "block", i + 1, "map", b.Map, "title", b.Title, "music", b.Music,
                     "x", b.X, "y", b.Y, "z", b.Z, "facing", b.Facing, "spawnFrom", b.SpawnFrom)).ToList());
-                Fill(m.Name + " - Enemies", m.Enemies.Select(g => (object)D("_id", g.Id, "block", g.Block, "x", g.X, "y", g.Y, "z", g.Z, "facing", g.Facing, "wake", g.Wake, "walk", g.Walk,
+                Fill(m.Name + " - Enemies", m.Enemies.Select(g => (object)D("_id", g.Id, "block", g.Block, "x", g.X, "y", g.Y, "z", g.Z, "facing", g.Facing, "wake", g.Wake, "walk", g.Walk, "fromBox", g.FromBox ?? "",
                     "enemies", g.Enemies.Select(e => (object)D("enemy", e.Enemy, "count", e.Count)).ToList())).ToList());
                 Fill(m.Name + " - Doors", m.Doors.Select(d => (object)D("_id", d.Id, "block", d.Block, "kind", d.Kind, "x", d.X, "y", d.Y, "z", d.Z, "facing", d.Facing, "model", d.Model,
-                    "arriveX", d.ArriveX, "arriveY", d.ArriveY, "arriveZ", d.ArriveZ, "arriveFacing", d.ArriveFacing, "radius", d.Radius)).ToList());
+                    "arriveX", d.ArriveX, "arriveY", d.ArriveY, "arriveZ", d.ArriveZ, "arriveFacing", d.ArriveFacing, "radius", d.Radius, "key", d.OpensWithKey < 0 ? 255 : d.OpensWithKey)).ToList());
                 Fill(m.Name + " - Rewards", m.Rewards.Select((r, i) => (object)D("_id", r.Rank + "-" + i, "rank", r.Rank, "item", r.Item.ToLowerInvariant(), "name", r.Name)).ToList());
 
                 // the server's own boxes list, kept once as it was before the first save over it, for Restore server's original

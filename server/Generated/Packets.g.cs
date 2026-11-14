@@ -1544,4 +1544,58 @@ namespace PsuServer.Generated
         }
     }
 
+    /// <summary>grind-ask (0A09 C2S, static). Client handler 82359430. Kind 1: the grind menu asks the chance before its confirm (823595E0 - 82359430): Material = the material weapon's bag slot, Target = the weapon being ground's bag slot (item +0x22). Kind 0 comes from 822F4544 (not the grind menu). The offline server (823D9A18) answers with the same 0x30 bytes, channel 3, and +0x2E = the chance out of 10000 (823D82B8), 0xFFFF when it can't</summary>
+    public static class GrindAsk
+    {
+        public const byte Category = 0x0A, Sub = 0x09, Channel = 2;
+        public const int Size = 48;
+        public static uint Gid(byte[] p) { return R.U32(p, 0x10); }
+        public static byte Kind(byte[] p) { return R.U8(p, 0x2C); }
+        public static byte Material(byte[] p) { return R.U8(p, 0x2D); }
+        public static ushort Target(byte[] p) { return R.U16(p, 0x2E); }
+    }
+
+    /// <summary>grind-chance (0A09 S2C, static). Client handler 82213268. The answer to GrindAsk. 82213268 takes it only when +0x10 is the player's own gid (+0x338 of the net object); kind 1: Chance (0-10000, else read as 0) goes to 82359BE8, which shows the chance's message and the confirm (state 0xE)</summary>
+    public static class GrindChance
+    {
+        public const byte Category = 0x0A, Sub = 0x09, Channel = 3;
+        public const int Size = 48;
+        public static byte[] Build(ushort lid, uint srcGid, uint destGid, byte kind, byte material, ushort chance)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(lid));
+            W.U32Be(p, 0xC, (uint)(0x11300));
+            W.U32(p, 0x10, (uint)(srcGid));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.U8(p, 0x2C, (byte)(kind));
+            W.U8(p, 0x2D, (byte)(material));
+            W.U16(p, 0x2E, (ushort)(chance));
+            return p;
+        }
+    }
+
+    /// <summary>grind-result (0105 S2C, static). Client handler 82237A28. The answer to a grind (C2S 0105 action 8 sent by 82246628 from the grind menu's confirm 82359540: +0x34 the material's slot, +0x37 the weapon's slot, +0x38 the material's id). Action 0xD goes to 82237A28 for the player's own character: MaterialId and the weapon (Weapon's first word) must be in the bag; Success != 0 copies Weapon's 0x20 bytes over the weapon's item data (id, code, count, then its 0x14 bytes), as they are: 82218568 swaps only +0x38 for this action, so Weapon is big-endian. Then 823594A0 shows success (state 9) or failure (10); 82359978 removes the material from the game's bag</summary>
+    public static class GrindResult
+    {
+        public const byte Category = 0x01, Sub = 0x05, Channel = 3;
+        public const int Size = 92;
+        public static byte[] Build(ushort lid, uint destGid, uint gid, uint playerLid, byte slot, byte success, uint materialId, byte[] weapon)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(lid));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.U32(p, 0x2C, (uint)(gid));
+            W.U32(p, 0x30, (uint)(playerLid));
+            W.U8(p, 0x34, (byte)(slot));
+            W.U8(p, 0x35, (byte)(0xD));
+            W.U8(p, 0x36, (byte)(success));
+            W.U32(p, 0x38, (uint)(materialId));
+            W.Bytes(p, 0x3C, weapon, 32);
+            return p;
+        }
+        public const int WeaponSize = 32;
+    }
+
 }

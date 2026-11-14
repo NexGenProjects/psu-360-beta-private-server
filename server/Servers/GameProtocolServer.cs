@@ -43,6 +43,7 @@ namespace PsuServer.Servers
         public bool Leaving;                // gone through a block's door, new block not loaded yet
         public bool BagHeld;                // the game's player holds the bag's items: the last 0A06 built them on it (8222CC38). Another 0A0A+0A06 adds a whole second copy
                                             // (8224B360 appends to the 60-slot container), and only a trip (UniChange, Travel) empties it: not a counter, a block, or a mission's end
+        public DateTime? BagDueAt;          // a disk was learned in a city: the reload for its fresh bag waits until this, so several disks in a row reload once (Lobby.BagSoon)
         public bool BagStale;               // the server's bag changed while the game held one; it goes at the next new player
         public bool LoadAnswered = true;    // the game said its map loaded (0814/0815); a party member's game never does (822079B8), only 0808
         public string Instance = "";       // its row in the database
@@ -127,7 +128,8 @@ namespace PsuServer.Servers
                 handlers["0808"] = (s, p) => { if (!s.LoadAnswered) MapLoaded(s, s.Lobby != null && HasObjects(s.Lobby.Map)); };
                 handlers["0402"] = (s, p) => { if (!s.Leaving) s.Lobby?.SetState(p); };     // what a block's spawns write as it unloads would land on the next block's slots
                 handlers["0E00"] = (s, p) => { s.Lobby?.Attack(s, p); s.Lobby?.ShowBrokenBoxes(); if (s.Lobby != null && fights.TryGetValue(s.Lobby, out var f)) f.AfterHits(); };     // Attack itself is as in 0.6.61
-                handlers["0105"] = (s, p) => { if (s.Lobby != null) s.Lobby.ItemUse(s, p); else if (s.Character != null) Lobby.EquipAway(s, p); };
+                handlers["0105"] = (s, p) => { if (s.Lobby != null && s.Lobby.IsGrind(s, p)) s.Lobby.Grind(s, p); else if (s.Lobby != null) s.Lobby.ItemUse(s, p); else if (s.Character != null) Lobby.EquipAway(s, p); };     // a grind at a grind counter never reaches ItemUse
+                handlers["0A09"] = (s, p) => s.Lobby?.GrindQuestion(s, p);
                 handlers["0109"] = (s, p) => SavePalette(s, p);
                 Lobby.Reload = ReloadHere;
                 handlers["0106"] = (s, p) => s.Lobby?.PickUp(s, p);
@@ -620,6 +622,11 @@ namespace PsuServer.Servers
         void Moved(Session s, byte[] p, int posAt)
         {
             if (s.Lobby == null) return;
+            if (s.BagDueAt is DateTime due && DateTime.UtcNow >= due)
+            {
+                s.BagDueAt = null;
+                if (s.BagStale && Lobby.SendBag(s)) return;        // the disks are done: one reload, and this step belonged to the old place
+            }
             s.Lobby.Moved(s, p, posAt);
             s.Lobby.NearKeys(s);
             s.Lobby.Relay(s, p);

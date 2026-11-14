@@ -20,6 +20,7 @@ namespace PsuServer.Data
     {
         public long Id, Code;          // Id: what the game calls this one item
         public int Count, Type, Equipped, PpUsed;      // PpUsed: how far a weapon is below its full PP
+        public int Grind;      // a weapon's grind, +0 to +10 (the high half of its tail +6, BagFile.Tail; grind counters, Lobby.Grind)
         public string Name = "";
         public List<int> Technics = new List<int>();    // 0105 action 3: a rod's or wand's technic on each button, by the game's number (its place in the art list, BagFile.ArtAt), 0 = none; any other weapon: [its linked art's code]
     }
@@ -221,6 +222,10 @@ namespace PsuServer.Data
                 { "mapDoors", Zones.MapDoors.Where(d => places.Contains(d.Place)).Select(Row).ToList() },
                 { "teleporters", Zones.Teleporters.Where(d => places.Contains(d.Place)).Select(Row).ToList() },
                 { "rewards", Loot.RewardRows().Select(Row).ToList() },
+                { "keys", Zones.Keys.Where(k => places.Contains(k.Place)).Select(Row).ToList() },
+                { "releases", ImportedMissions.BoxFlags.Select(kv => (object)new Dictionary<string, object> { { "Id", kv.Key }, { "Flag", kv.Value } })
+                    .Concat(ImportedMissions.SpawnFlags.Select(kv => (object)new Dictionary<string, object> { { "Id", "spawn " + kv.Key }, { "Flag", kv.Value } }))
+                    .Concat(ImportedMissions.KeyBoxes.Select(kv => (object)new Dictionary<string, object> { { "Id", "key " + kv.Key }, { "Box", kv.Value } })).ToList() },
                 { "counterRows", Missions("Clyez City").Concat(Missions("Parum")).Select(Row).ToList() } };
             File.WriteAllText(path, new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.Serialize(doc));
         }
@@ -779,7 +784,7 @@ namespace PsuServer.Data
                 float x = (float)Cell("x", r.X, 100000), y = (float)Cell("y", r.Y, 100000), z = (float)Cell("z", r.Z, 100000), facing = (float)Cell("facing", r.Ry, 100000);
                 double turn = (facing - r.Ry) * Math.PI / 180, dx = r.AtX - r.X, dz = r.AtZ - r.Z;
                 return new Shops.Row {
-                    Id = r.Id, Place = r.Place, City = r.City, Name = r.Name, Shop = r.Shop, Category = r.Category, Clerk = greeting, Npc = model, Model = model,
+                    Id = r.Id, Place = r.Place, City = r.City, Name = r.Name, Shop = r.Shop, Category = r.Category, Menu = r.Menu, Clerk = greeting, Npc = model, Model = model,
                     X = x, Y = y, Z = z, Ry = facing, Radius = r.Radius, Camera = r.Camera,
                     AtX = x + (float)(dx * Math.Cos(turn) + dz * Math.Sin(turn)), AtY = y + (r.AtY - r.Y), AtZ = z + (float)(-dx * Math.Sin(turn) + dz * Math.Cos(turn)) };
             }).ToList();
@@ -861,7 +866,13 @@ namespace PsuServer.Data
                         var maps = ZoneFiles.MapsOf(c.Quest);
                         List<Counters.Mission> live;                // the levels and rewards the counter really gives (the database's rows), so a save over the mission keeps them
                         try { live = Missions(c.City); } catch { live = new List<Counters.Mission>(); }
-                        Counters.Mission Live(Counters.Mission m) => live.FirstOrDefault(x => x.Id == m.Id) ?? m;
+                        Counters.Mission Live(Counters.Mission m)
+                        {
+                            var l = live.FirstOrDefault(x => x.Id == m.Id);
+                            if (l == null) return m;
+                            l.HpPercent = m.HpPercent; l.DamagePercent = m.DamagePercent; l.ExpPercent = m.ExpPercent;        // what the server plays (the sheet's, or the importer's)
+                            return l;
+                        }
                         List<Dictionary<string, object>> rows;      // the tracks the counter's C rank really plays (its row's music in the database)
                         try { lock (gate) rows = mongo != null ? mongo.All(MissionsOf(c.City)) : new List<Dictionary<string, object>>(); } catch { rows = new List<Dictionary<string, object>>(); }
                         var cDoc = rows.FirstOrDefault(d => Text(d, "_id") == c.Id);
@@ -876,7 +887,7 @@ namespace PsuServer.Data
                             { "name", g.Key }, { "city", c.City }, { "counter", c.Counter }, { "quest", c.Quest }, { "location", c.Location }, { "orders", c.Orders }, { "clearText", c.ClearText },
                             { "imported", ImportedMissions.Loaded.Contains(g.Key) }, { "changed", ImportedMissions.Replaced.Contains(g.Key) },
                             { "ranks", g.OrderBy(m => m.Quest).Select(Live).Select(m => new Dictionary<string, object> { { "rank", m.Rank }, { "quest", m.Quest }, { "title", m.Title }, { "requiredLevel", m.RequiredLevel }, { "enemyLevel", m.EnemyLevel },
-                                { "reward", m.Reward }, { "partyMin", m.PartyMin }, { "partyMax", m.PartyMax } }).ToList() },
+                                { "reward", m.Reward }, { "partyMin", m.PartyMin }, { "partyMax", m.PartyMax }, { "hpPercent", m.HpPercent }, { "damagePercent", m.DamagePercent }, { "expPercent", m.ExpPercent } }).ToList() },
                             { "blocks", maps.Select(m => new Dictionary<string, object> { { "place", m.Id }, { "map", m.File }, { "title", m.Title }, { "spawn", P(m.X, m.Y, m.Z) }, { "facing", m.Dir }, { "music", Track(m) },
                                 { "quest", m.Quest }, { "zone", m.Zone }, { "area", m.Area }, { "mapId", m.MapId }, { "boss", Zones.Bosses.Any(b => b.Place == m.Id) } }).ToList() },
                             { "enemies", Zones.Spawns.Where(s => places.Contains(s.Place)).Select(s => new Dictionary<string, object> { { "id", s.Id }, { "place", s.Place }, { "group", s.Group }, { "at", P(s.X, s.Y, s.Z) },
@@ -890,9 +901,11 @@ namespace PsuServer.Data
                                     { "arrive", P(d.ArriveX, d.ArriveY, d.ArriveZ) }, { "arriveFacing", d.ArriveDir }, { "entry", d.Entry }, { "ends", d.Ends } })
 
                                 .Concat(Zones.MapDoors.Where(d => places.Contains(d.Place)).Select(d => new Dictionary<string, object> { { "id", d.Id }, { "place", d.Place }, { "kind", "door" },
-                                    { "at", P(d.X, d.Y, d.Z) }, { "facing", d.Ry }, { "model", d.Model } }))
+                                    { "at", P(d.X, d.Y, d.Z) }, { "facing", d.Ry }, { "model", d.Model }, { "key", d.Key } }))
                                 .Concat(Zones.Teleporters.Where(d => places.Contains(d.Place)).Select(d => new Dictionary<string, object> { { "id", d.Id }, { "place", d.Place }, { "kind", "warp" },
                                     { "at", P(d.X, d.Y, d.Z) }, { "facing", d.Ry }, { "arrive", P(d.ToX, d.ToY, d.ToZ) }, { "arriveFacing", d.ToDir }, { "radius", d.Radius } })).ToList() },
+                            { "keys", Zones.Keys.Where(k => places.Contains(k.Place)).Select(k => new Dictionary<string, object> { { "id", k.Id }, { "place", k.Place }, { "kind", k.Kind },
+                                { "at", P(k.X, k.Y, k.Z) }, { "after", k.After ?? "" }, { "box", ImportedMissions.KeyBoxes.TryGetValue(k.Id, out var kb) ? kb : "" }, { "reach", k.Reach }, { "openReach", k.OpenReach } }).ToList() },
                             { "rewards", Loot.RewardRows().Where(r => r.Mission == ImportedMissions.Slug(g.Key)).Select(r => new Dictionary<string, object> { { "rank", r.Rank }, { "item", r.Code.ToString("x8") }, { "name", r.Name } }).ToList() },
                         };
                     }).ToList() },
@@ -957,7 +970,8 @@ namespace PsuServer.Data
             return new Dictionary<string, object> {
                 { "_id", m.Id }, { "city", m.City }, { "counter", m.Counter }, { "mission", m.Group }, { "rank", m.Rank }, { "order", m.Order }, { "questId", m.Quest }, { "title", m.Title },
                 { "location", m.Location }, { "orders", m.Orders }, { "requiredLevel", m.RequiredLevel }, { "enemyLevel", m.EnemyLevel }, { "difficulty", m.Difficulty },
-                { "partyMin", m.PartyMin }, { "partyMax", m.PartyMax }, { "reward", m.Reward }, { "music", MusicDocuments(m) }, { "musicHowTo", MusicHowTo } };
+                { "partyMin", m.PartyMin }, { "partyMax", m.PartyMax }, { "reward", m.Reward }, { "enemyHpPercent", m.HpPercent }, { "enemyDamagePercent", m.DamagePercent }, { "enemyExpPercent", m.ExpPercent },
+                { "music", MusicDocuments(m) }, { "musicHowTo", MusicHowTo } };
         }
 
         const string MusicHowTo = "Each block plays its track. Change track to a number from dev/Music.json (onDisc true; 0 = no music); it plays from the next time the mission starts. name and file are only a reminder.";
@@ -1006,7 +1020,8 @@ namespace PsuServer.Data
             return new Counters.Mission {
                 Id = Str(d, "_id"), City = Str(d, "city"), Counter = (int)Num(d, "counter"), Group = Str(d, "mission"), Rank = Str(d, "rank"), Order = (int)Num(d, "order"), Quest = (int)Num(d, "questId"),
                 Title = Str(d, "title"), Location = Str(d, "location"), Orders = Str(d, "orders"), RequiredLevel = (int)Num(d, "requiredLevel"), EnemyLevel = (int)Num(d, "enemyLevel"), Difficulty = (int)Num(d, "difficulty"),
-                PartyMin = (int)Num(d, "partyMin"), PartyMax = (int)Num(d, "partyMax"), Reward = (int)Num(d, "reward") };
+                PartyMin = (int)Num(d, "partyMin"), PartyMax = (int)Num(d, "partyMax"), Reward = (int)Num(d, "reward"),
+                HpPercent = (int)Num(d, "enemyHpPercent"), DamagePercent = (int)Num(d, "enemyDamagePercent"), ExpPercent = (int)Num(d, "enemyExpPercent") };
         }
 
         string PathFor(string xuid)
@@ -1103,7 +1118,7 @@ namespace PsuServer.Data
                     { "slot", c.Slot }, { "name", c.Name }, { "block", c.Block }, { "options", c.Options }, { "map", c.Map }, { "roomId", c.RoomId }, { "magName", c.MagName }, { "magText", c.MagText }, { "palette", c.Palette },
                     { "x", c.X }, { "y", c.Y }, { "z", c.Z }, { "dir", c.Dir }, { "spots", spots }, { "meseta", c.Meseta }, { "level", c.Level }, { "exp", c.Exp }, { "nextItem", c.NextItem }, { "created", c.Created },
                     { "classPoints", c.ClassPoints.Select(v => (object)v).ToList() }, { "restored", c.Restored.Select(v => (object)v).ToList() }, { "classPending", c.ClassPending },
-                    { "items", c.Items.Select(i => (object)new Dictionary<string, object> { { "id", i.Id }, { "code", i.Code }, { "count", i.Count }, { "type", i.Type }, { "equipped", i.Equipped }, { "ppUsed", i.PpUsed }, { "name", i.Name }, { "technics", i.Technics.Select(v => (object)v).ToList() }, { "details", BagFile.Describe(i, c) } }).ToList() },
+                    { "items", c.Items.Select(i => (object)new Dictionary<string, object> { { "id", i.Id }, { "code", i.Code }, { "count", i.Count }, { "type", i.Type }, { "equipped", i.Equipped }, { "ppUsed", i.PpUsed }, { "grind", i.Grind }, { "name", i.Name }, { "technics", i.Technics.Select(v => (object)v).ToList() }, { "details", BagFile.Describe(i, c) } }).ToList() },
                     { "arts", c.Arts.Select(x => (object)new Dictionary<string, object> { { "code", x.Code }, { "name", x.Name }, { "level", x.Level }, { "exp", x.Exp }, { "percent", BagFile.ArtPercent(c, x) } }).ToList() } });
             }
             return new Dictionary<string, object> {
@@ -1135,7 +1150,7 @@ namespace PsuServer.Data
                     if (c.TryGetValue("items", out var it) && it is List<object> items)
                         foreach (var i in items)
                             if (i is Dictionary<string, object> v)
-                                character.Items.Add(new BagItem { Id = (long)Num(v, "id"), Code = (long)Num(v, "code"), Count = (int)Num(v, "count"), Type = (int)Num(v, "type"), Equipped = (int)Num(v, "equipped"), PpUsed = (int)Num(v, "ppUsed"), Name = Str(v, "name"),
+                                character.Items.Add(new BagItem { Id = (long)Num(v, "id"), Code = (long)Num(v, "code"), Count = (int)Num(v, "count"), Type = (int)Num(v, "type"), Equipped = (int)Num(v, "equipped"), PpUsed = (int)Num(v, "ppUsed"), Grind = (int)Num(v, "grind"), Name = Str(v, "name"),
                                     Technics = v.TryGetValue("technics", out var tv) && tv is List<object> tl ? tl.Select(x => Convert.ToInt32(x)).ToList() : new List<int>() });
                     if (c.TryGetValue("arts", out var ar) && ar is List<object> arts)
                         foreach (var x in arts)

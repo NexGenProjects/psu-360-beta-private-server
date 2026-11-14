@@ -47,6 +47,15 @@ def pp_seconds(code):
     return u16(d[table - pos + index * 0x40:][:0x40], 0x1A)
 
 
+def grinds(row):
+    """How many times a weapon can be ground (823E2DD8): its row's two 10-byte grind lists at +0x2C and +0x36 are counted up to the
+    first level where both are 0, at most 10. The grind menu (82359E00) lets a weapon be ground while its grind is below this."""
+    n = 0
+    while n < 10 and (row[0x2C + n] or row[0x36 + n]):
+        n += 1
+    return n
+
+
 def weapon(code):
     d, root = game('itemWeaponParam_%02d*.ynr' % code[1])
     pos = base(d, root)
@@ -66,6 +75,7 @@ def weapon(code):
     detail[0xC:0xE] = le16(u16(row, 0x10))
     detail[0xE], detail[0xF], detail[0x10] = row[0x12], row[0x13], row[0x14]
     detail[0x11], detail[0x12], detail[0x13] = x51, x52, row[0x16] & 0xF
+    detail[0x15] = grinds(row)
     detail[0x16] = row[0]
     tail = bytearray(0x14)
     tail[0:2] = le16(pp)

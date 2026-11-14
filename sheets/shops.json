@@ -1,6 +1,6 @@
 {
  "sheet": "shops",
- "about": "Shop counters. One row = one clerk and the counter in front of them, generated into Shops.Rows and placed in set_r0.rel of its place. Clerk: TObjNpc, class 2 type 18 (factory 82125EB8, params 0x24: s16 npc number = the model it wears (its object is 1800 + it; TObjNpc 82125CC8 asks 822218F8 to load xf_obj_npc.afs entry <number>, ob_<number>_*.nbl, 0-999), u16 kept the same, talk and walk radius, flags). Counter: TObjColliShopCounter, class 1 type 45 (factory 82121FA0, params 0x40 read by 82122008): f32 radius, then four points the shop camera uses in the clerk's own space (camera, look-at, camera, look-at: +4, +0x10, +0x1C, +0x28), +0x34 the clerk's npc number as a signed byte (82121DF0: below 0 = no clerk, so a model above 127 can't be linked and the counter sends 0xFF), +0x35 clerk (which of the ten greetings in WindowText group 4 lines 61-90), +0x36 s16 shop, +0x38 kind (0 = buy and sell, TShop 82356630; 5 grinding, 6-9 clothes and parts, 14 Lumilass), +0x3C switch list (FFFF none). Pressing it sends 1A01 with the shop; 1A02 lets the menu open; Buy sends 010A kind 1 with the shop, and the server answers with the list (shop_items). shop: the row of itemShopList.ynr (group, category); stage, group and category name the game's own list itemShopData<stage>_<category>.ynr that tools/shop_items.py reads. city: the MongoDB collection <city>.ShopItems the items are copied to. model: the npc number and so the model the clerk wears (sheets/npc_models.json); creator 2026-11-11 found MongoDB's model did nothing in 0.6.99, which sent npc 0-4 (models 0-4) and the model only in the unused u16. GRM clerks (creator 2026-11-11: they wear blue hats): each model's archive has a one-colour 'protec' texture (the cap); it is blue only in 80, 81 and 122 (82/83 pink, 84/85 purple, 86/87 orange, 88-91 red), all three with the shop motions. Creator 2026-11-11: clerk 1 (GRM Disks, 122) is not a GRM look and cameras sometimes framed the wrong clerk: only 80 and 81 are the GRM blue-hat clerks (no look-alikes under other numbers), so the five share them, and every shared model goes out unlinked with its camera in the counter's space (ZoneFiles.ShopBody).",
+ "about": "Shop counters. One row = one clerk and the counter in front of them, generated into Shops.Rows and placed in set_r0.rel of its place. Clerk: TObjNpc, class 2 type 18 (factory 82125EB8, params 0x24: s16 npc number = the model it wears (its object is 1800 + it; TObjNpc 82125CC8 asks 822218F8 to load xf_obj_npc.afs entry <number>, ob_<number>_*.nbl, 0-999), u16 kept the same, talk and walk radius, flags). Counter: TObjColliShopCounter, class 1 type 45 (factory 82121FA0, params 0x40 read by 82122008): f32 radius, then four points the shop camera uses in the clerk's own space (camera, look-at, camera, look-at: +4, +0x10, +0x1C, +0x28), +0x34 the clerk's npc number as a signed byte (82121DF0: below 0 = no clerk, so a model above 127 can't be linked and the counter sends 0xFF), +0x35 clerk (which of the ten greetings in WindowText group 4 lines 61-90), +0x36 s16 shop, +0x38 kind (0 = buy and sell, TShop 82356630; 5 grinding, 6-9 clothes and parts, 14 Lumilass), +0x3C switch list (FFFF none). Pressing it sends 1A01 with the shop; 1A02 lets the menu open; Buy sends 010A kind 1 with the shop, and the server answers with the list (shop_items). shop: the row of itemShopList.ynr (group, category); stage, group and category name the game's own list itemShopData<stage>_<category>.ynr that tools/shop_items.py reads. city: the MongoDB collection <city>.ShopItems the items are copied to. model: the npc number and so the model the clerk wears (sheets/npc_models.json); creator 2026-11-11 found MongoDB's model did nothing in 0.6.99, which sent npc 0-4 (models 0-4) and the model only in the unused u16. GRM clerks (creator 2026-11-11: they wear blue hats): each model's archive has a one-colour 'protec' texture (the cap); it is blue only in 80, 81 and 122 (82/83 pink, 84/85 purple, 86/87 orange, 88-91 red), all three with the shop motions. Creator 2026-11-11: clerk 1 (GRM Disks, 122) is not a GRM look and cameras sometimes framed the wrong clerk: only 80 and 81 are the GRM blue-hat clerks (no look-alikes under other numbers), so the five share them, and every shared model goes out unlinked with its camera in the counter's space (ZoneFiles.ShopBody). menu: the counter's menu (its +0x38, read by 82358810): 0 buy and sell, 5 weapon grinding, 6-9 clothes and parts, 14 Lumilass; only menu 0 has items.",
  "columns": [
   "id",
   "place",
@@ -10,6 +10,7 @@
   "stage",
   "group",
   "category",
+  "menu",
   "clerk",
   "model",
   "pos",
@@ -30,6 +31,7 @@
    "stage": 12,
    "group": 0,
    "category": 3,
+   "menu": 0,
    "clerk": 5,
    "model": 81,
    "pos": [
@@ -59,7 +61,7 @@
     0.0
    ],
    "purpose": "Photon art and technic disks: the disk list of every Parum shop (disks have no maker in this game)",
-   "source": "creator (2026-11-06): the GRM shop gets its clerks and counters, selling GRM's own weapons, armor, technics and photon arts. psu-clementine.com/wiki/GRM: the GRM Shop sells GRM-brand weapons and line shields, arm units, field consumables, photon art disks, and has a grind counter. itemShopList.ynr: shop 2 = group 0 (Parum: its weapon list is only GRM-made weapons, code byte 3 = 0) category 3. cx0200 collision: a counter shaped like a \u041f at the north wall (prongs x +-60 z -170..-130, top z -130 at height 11.6), clerks inside it at z -150, customers in front at z -112."
+   "source": "creator (2026-11-06): the GRM shop gets its clerks and counters, selling GRM's own weapons, armor, technics and photon arts. psu-clementine.com/wiki/GRM: the GRM Shop sells GRM-brand weapons and line shields, arm units, field consumables, photon art disks, and has a grind counter. itemShopList.ynr: shop 2 = group 0 (Parum: its weapon list is only GRM-made weapons, code byte 3 = 0) category 3. cx0200 collision: a counter shaped like a П at the north wall (prongs x +-60 z -170..-130, top z -130 at height 11.6), clerks inside it at z -150, customers in front at z -112."
   },
   {
    "id": "grm-armor",
@@ -70,6 +72,7 @@
    "stage": 12,
    "group": 0,
    "category": 1,
+   "menu": 0,
    "clerk": 1,
    "model": 81,
    "pos": [
@@ -99,7 +102,7 @@
     0.0
    ],
    "purpose": "Armor: GRM line shields",
-   "source": "creator (2026-11-06): the GRM shop gets its clerks and counters, selling GRM's own weapons, armor, technics and photon arts. psu-clementine.com/wiki/GRM: the GRM Shop sells GRM-brand weapons and line shields, arm units, field consumables, photon art disks, and has a grind counter. itemShopList.ynr: shop 1 = group 0 (Parum: its weapon list is only GRM-made weapons, code byte 3 = 0) category 1. cx0200 collision: a counter shaped like a \u041f at the north wall (prongs x +-60 z -170..-130, top z -130 at height 11.6), clerks inside it at z -150, customers in front at z -112."
+   "source": "creator (2026-11-06): the GRM shop gets its clerks and counters, selling GRM's own weapons, armor, technics and photon arts. psu-clementine.com/wiki/GRM: the GRM Shop sells GRM-brand weapons and line shields, arm units, field consumables, photon art disks, and has a grind counter. itemShopList.ynr: shop 1 = group 0 (Parum: its weapon list is only GRM-made weapons, code byte 3 = 0) category 1. cx0200 collision: a counter shaped like a П at the north wall (prongs x +-60 z -170..-130, top z -130 at height 11.6), clerks inside it at z -150, customers in front at z -112."
   },
   {
    "id": "grm-weapons",
@@ -110,6 +113,7 @@
    "stage": 12,
    "group": 0,
    "category": 0,
+   "menu": 0,
    "clerk": 0,
    "model": 80,
    "pos": [
@@ -139,7 +143,7 @@
     0.0
    ],
    "purpose": "GRM-made weapons only",
-   "source": "creator (2026-11-06): the GRM shop gets its clerks and counters, selling GRM's own weapons, armor, technics and photon arts. psu-clementine.com/wiki/GRM: the GRM Shop sells GRM-brand weapons and line shields, arm units, field consumables, photon art disks, and has a grind counter. itemShopList.ynr: shop 0 = group 0 (Parum: its weapon list is only GRM-made weapons, code byte 3 = 0) category 0. cx0200 collision: a counter shaped like a \u041f at the north wall (prongs x +-60 z -170..-130, top z -130 at height 11.6), clerks inside it at z -150, customers in front at z -112."
+   "source": "creator (2026-11-06): the GRM shop gets its clerks and counters, selling GRM's own weapons, armor, technics and photon arts. psu-clementine.com/wiki/GRM: the GRM Shop sells GRM-brand weapons and line shields, arm units, field consumables, photon art disks, and has a grind counter. itemShopList.ynr: shop 0 = group 0 (Parum: its weapon list is only GRM-made weapons, code byte 3 = 0) category 0. cx0200 collision: a counter shaped like a П at the north wall (prongs x +-60 z -170..-130, top z -130 at height 11.6), clerks inside it at z -150, customers in front at z -112."
   },
   {
    "id": "grm-units",
@@ -150,6 +154,7 @@
    "stage": 12,
    "group": 0,
    "category": 11,
+   "menu": 0,
    "clerk": 4,
    "model": 80,
    "pos": [
@@ -179,7 +184,7 @@
     0.0
    ],
    "purpose": "Arm and extra units",
-   "source": "creator (2026-11-06): the GRM shop gets its clerks and counters, selling GRM's own weapons, armor, technics and photon arts. psu-clementine.com/wiki/GRM: the GRM Shop sells GRM-brand weapons and line shields, arm units, field consumables, photon art disks, and has a grind counter. itemShopList.ynr: shop 42 = group 0 (Parum: its weapon list is only GRM-made weapons, code byte 3 = 0) category 11. cx0200 collision: a counter shaped like a \u041f at the north wall (prongs x +-60 z -170..-130, top z -130 at height 11.6), clerks inside it at z -150, customers in front at z -112."
+   "source": "creator (2026-11-06): the GRM shop gets its clerks and counters, selling GRM's own weapons, armor, technics and photon arts. psu-clementine.com/wiki/GRM: the GRM Shop sells GRM-brand weapons and line shields, arm units, field consumables, photon art disks, and has a grind counter. itemShopList.ynr: shop 42 = group 0 (Parum: its weapon list is only GRM-made weapons, code byte 3 = 0) category 11. cx0200 collision: a counter shaped like a П at the north wall (prongs x +-60 z -170..-130, top z -130 at height 11.6), clerks inside it at z -150, customers in front at z -112."
   },
   {
    "id": "grm-items",
@@ -190,6 +195,7 @@
    "stage": 12,
    "group": 0,
    "category": 2,
+   "menu": 0,
    "clerk": 6,
    "model": 81,
    "pos": [
@@ -219,7 +225,7 @@
     0.0
    ],
    "purpose": "Field consumables: mates, photon charges, traps, drinks",
-   "source": "creator (2026-11-06): the GRM shop gets its clerks and counters, selling GRM's own weapons, armor, technics and photon arts. psu-clementine.com/wiki/GRM: the GRM Shop sells GRM-brand weapons and line shields, arm units, field consumables, photon art disks, and has a grind counter. itemShopList.ynr: shop 3 = group 0 (Parum: its weapon list is only GRM-made weapons, code byte 3 = 0) category 2. cx0200 collision: a counter shaped like a \u041f at the north wall (prongs x +-60 z -170..-130, top z -130 at height 11.6), clerks inside it at z -150, customers in front at z -112."
+   "source": "creator (2026-11-06): the GRM shop gets its clerks and counters, selling GRM's own weapons, armor, technics and photon arts. psu-clementine.com/wiki/GRM: the GRM Shop sells GRM-brand weapons and line shields, arm units, field consumables, photon art disks, and has a grind counter. itemShopList.ynr: shop 3 = group 0 (Parum: its weapon list is only GRM-made weapons, code byte 3 = 0) category 2. cx0200 collision: a counter shaped like a П at the north wall (prongs x +-60 z -170..-130, top z -130 at height 11.6), clerks inside it at z -150, customers in front at z -112."
   },
   {
    "id": "colony-weapons-weapons",
@@ -230,6 +236,7 @@
    "stage": 12,
    "group": 3,
    "category": 0,
+   "menu": 0,
    "clerk": 0,
    "model": 88,
    "pos": [
@@ -270,6 +277,7 @@
    "stage": 12,
    "group": 3,
    "category": 11,
+   "menu": 0,
    "clerk": 4,
    "model": 89,
    "pos": [
@@ -300,6 +308,88 @@
    ],
    "purpose": "Arm, body and leg units (itemShopData12_11Unit group 3)",
    "source": "creator (2026-11-11): the 2F doorway they stopped at (-316, 80, -1214) leads to the weapons room; Map Viewer: xf_sn_cg0101_00 at x -7.8, z 104.5, facing 183 is its entrance. cg0101 'arms' room (x 0): back counter in two sections at z -70..-80 (x -75..-25 and 25..75, top 20-23), floor behind at z -85..-90, customers in front at z -60. itemShopList.ynr group 3 = the Colony (its weapon list mixes all makers). Shop 40 = group 3 category 11."
+  },
+  {
+   "id": "colony-grinder-1",
+   "place": "colony-grinder",
+   "city": "Clyez City",
+   "shop": 50,
+   "name": "Weapon Grinding 1",
+   "stage": 12,
+   "group": 3,
+   "category": 0,
+   "menu": 5,
+   "clerk": 0,
+   "model": 80,
+   "pos": [
+    -2010.0,
+    0.0,
+    -92.0
+   ],
+   "ry": 0.0,
+   "at": [
+    -2010.0,
+    0.0,
+    -62.0
+   ],
+   "radius": 9.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Weapon grinding (Wpn. Upgrade): the game's grind menu; the server answers a grind request it doesn't know yet with a refusal",
+   "source": "creator (2026-11-14): 'in my last position in front of me at the desk there should be 2 assistants just like the video (youtube H4sc4RUanBg), make the counters in the little space behind the desk facing at me'. Last spot (06:55 session) (-1998, 0, -73.5) at cg0100's junk room desk: collision.ynr: desk top y 23 at x -2042..-1957 z -104..-72, front counter y 9 with two raised terminals y 14 at x -2015..-2005 and -1995..-1985 (z -86..-72), floor pocket behind them y 0 at x -2025..-1975 z -98..-86. The beta has no male clerk with shop motions; 80/81 are the blue-capped clerks (as GRM). menu 5 = the grind menu (TShopControl mode 4, 82358810)."
+  },
+  {
+   "id": "colony-grinder-2",
+   "place": "colony-grinder",
+   "city": "Clyez City",
+   "shop": 51,
+   "name": "Weapon Grinding 2",
+   "stage": 12,
+   "group": 3,
+   "category": 0,
+   "menu": 5,
+   "clerk": 0,
+   "model": 81,
+   "pos": [
+    -1990.0,
+    0.0,
+    -92.0
+   ],
+   "ry": 0.0,
+   "at": [
+    -1990.0,
+    0.0,
+    -62.0
+   ],
+   "radius": 9.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Weapon grinding (Wpn. Upgrade): the game's grind menu; the server answers a grind request it doesn't know yet with a refusal",
+   "source": "creator (2026-11-14): 'in my last position in front of me at the desk there should be 2 assistants just like the video (youtube H4sc4RUanBg), make the counters in the little space behind the desk facing at me'. Last spot (06:55 session) (-1998, 0, -73.5) at cg0100's junk room desk: collision.ynr: desk top y 23 at x -2042..-1957 z -104..-72, front counter y 9 with two raised terminals y 14 at x -2015..-2005 and -1995..-1985 (z -86..-72), floor pocket behind them y 0 at x -2025..-1975 z -98..-86. The beta has no male clerk with shop motions; 80/81 are the blue-capped clerks (as GRM). menu 5 = the grind menu (TShopControl mode 4, 82358810)."
   }
  ]
 }

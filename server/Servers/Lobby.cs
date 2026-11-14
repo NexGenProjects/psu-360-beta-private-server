@@ -22,7 +22,7 @@ namespace PsuServer.Servers
         const double ItemHitSeconds = 3;        // the item's hit came 0.03 s after its use in every 0.6.87 log
         const double CastHitSeconds = 6;        // a technic's hit on a player counts as the one cast this long before
         const uint PhotonCharge = 0x0302, GunDrawnBit = 2;
-        const byte ActEquip = 1, ActUnequip = 2, ActDrop = 5, ActDropped = 0x10, ActPick = 6, ActUse = 7, ActUseItem = 8, ActSetTechnic = 3, ActPp = 0xA, PpIsTotal = 8, ActToBag = 0xB, MesetaCategory = BagFile.MesetaCategory;
+        const byte ActEquip = 1, ActUnequip = 2, ActDrop = 5, ActDropped = 0x10, ActPick = 6, ActUse = 7, ActUseItem = 8, ActSetTechnic = 3, ActPaletteRows = 4, ActPp = 0xA, PpIsTotal = 8, ActToBag = 0xB, MesetaCategory = BagFile.MesetaCategory;
         const byte PickOne = 1, PickSome = 2, PickRefused = 3, BagFull = 1;
         const uint NoId = 0xFFFFFFFF;
         const float Scatter = 8f;
@@ -72,6 +72,7 @@ namespace PsuServer.Servers
             questNbl = ZoneFiles.QuestNbl(map.Quest);
             zoneNbl = ZoneFiles.ZoneNbl(map.Quest, map.Zone, music: music);
             int slot = 0, level = ZoneFiles.EnemyLevelOf(map.Quest);
+            boost = ZoneFiles.EnemyBoostOf(map.Quest);
             foreach (var spawn in Zones.Spawns.Where(x => x.Place == map.Id))
             {
                 int n = 0;
@@ -83,7 +84,8 @@ namespace PsuServer.Servers
                         for (int i = 0; i < line.Count; i++)
                         {
                             ids.Add((uint)(FirstEnemyId + slot + ++n));
-                            fighters[ids.Last()] = new Fighter { Hp = Combat.EnemyHp(combat, e), MaxHp = Combat.EnemyHp(combat, e), Enemy = e.Id, Row = e };
+                            int hp = Boosted(Combat.EnemyHp(combat, e));
+                            fighters[ids.Last()] = new Fighter { Hp = hp, MaxHp = hp, Enemy = e.Id, Row = e, DamagePercent = boost.Damage };
                         }
                     }
                 spawnGroups[spawn.Id] = ids;
@@ -96,6 +98,11 @@ namespace PsuServer.Servers
             boxFighters.AddRange(boxes.Select(box => new Fighter { Hp = box.Hits, Box = box }));
             NumberBoxes();
             flags.AddRange(Zones.Keys.Where(x => x.Place == map.Id).Select(x => x.IconFlag));
+            foreach (var k in Zones.Keys.Where(x => x.Place == map.Id && string.IsNullOrEmpty(x.After) && !ImportedMissions.KeyBoxes.ContainsKey(x.Id)))
+            {
+                shown.Add(k.Id);                    // a key lying there from the start (Mission Importer): out as the block loads
+                flags.Add(k.ShowFlag);
+            }
             var later = new HashSet<int>(Zones.Bosses.Where(b => b.Place == map.Id).Select(b => b.FlagDefeat).Concat(Zones.MapDoors.Where(x => x.Place == map.Id && x.ClearFlag != 0).Select(x => x.ClearFlag)));
             flags.AddRange(boxes.Where(x => x.ShowFlag != 0xFFFF).Select(x => x.ShowFlag).Distinct().Where(f => !later.Contains(f)));     // boxes appear as the map loads, except those waiting for a boss to fall
             Log.Info("lobby ready: " + map.Name + " (quest file " + questNbl.Length + " bytes, zone file " + zoneNbl.Length + " bytes)");
@@ -263,7 +270,7 @@ namespace PsuServer.Servers
             if (others.Count == 0 && !moving) Emptied?.Invoke();
         }
 
-        sealed class Fighter { public int Hp, MaxHp; public string Enemy = ""; public bool Rolled; public Zones.Box Box; public Zones.Enemy Row; public Session Player; }
+        sealed class Fighter { public int Hp, MaxHp, DamagePercent = 100; public string Enemy = ""; public bool Rolled; public Zones.Box Box; public Zones.Enemy Row; public Session Player; }
         sealed class Ground { public uint Id, Code; public int Count; public string Name; public byte[] Item; public float X, Y, Z; }
 
         Fighter FighterFor(uint id)
@@ -285,8 +292,8 @@ namespace PsuServer.Servers
             lock (gate)
             {
                 if (fighters.ContainsKey(first)) return;
-                int hp = Combat.EnemyHp(combat, row);
-                var f = new Fighter { Hp = hp, MaxHp = hp, Enemy = row.Id, Row = row };
+                int hp = Boosted(Combat.EnemyHp(combat, row));
+                var f = new Fighter { Hp = hp, MaxHp = hp, Enemy = row.Id, Row = row, DamagePercent = boost.Damage };
                 for (uint id = first; id <= last; id++) if (!fighters.ContainsKey(id)) fighters[id] = f;
             }
         }
@@ -296,8 +303,15 @@ namespace PsuServer.Servers
 
         Combat.Stats StatsOf(Fighter f, uint weapon)
         {
-            return f.Player != null ? BagFile.StatsOf(f.Player.Character, weapon) : Combat.EnemyStats(combat, f.Row, dice);
+            if (f.Player != null) return BagFile.StatsOf(f.Player.Character, weapon);
+            var stats = Combat.EnemyStats(combat, f.Row, dice);
+            stats.DamagePercent = f.DamagePercent;
+            return stats;
         }
+
+        /// <summary>This block's mission rank: its enemies' and boss's health and damage percent (missions.json hp_percent / damage_percent).</summary>
+        (int Hp, int Damage, int Exp) boost = (100, 100, 100);
+        int Boosted(int hp) => boost.Hp == 100 ? hp : Math.Max(1, (int)((long)hp * boost.Hp / 100));
 
         /// <summary>The game reports a hit, whoever made it, and waits to hear the result, worked out as Combat says. Elements and status effects aren't in yet.</summary>
         public void Attack(Session s, byte[] p)
@@ -424,20 +438,38 @@ namespace PsuServer.Servers
             s.Conn.Send(ArtsUpdate.Build(s.Lid, s.Gid, s.Gid, (uint)arts.Count, tail));
         }
 
-        /// <summary>A key comes out when the last enemy of its fight falls.</summary>
+        /// <summary>
+        /// A key comes out when the last enemy of its fight falls, or (Mission Importer) when its box breaks; then each broken box that lets
+        /// something out (a key, an enemy group) sets its flag for everyone. A key whose fight isn't in the block never comes out (no error).
+        /// </summary>
         void ShowKeys()
         {
             foreach (var k in Zones.Keys.Where(x => x.Place == map.Id))
             {
                 lock (gate)
                 {
-                    if (shown.Contains(k.Id) || spawnGroups[k.After].Any(id => fighters[id].Hp > 0)) continue;
+                    if (shown.Contains(k.Id)) continue;
+                    bool ready;
+                    if (ImportedMissions.KeyBoxes.TryGetValue(k.Id, out var box)) ready = BoxBroken(box);
+                    else if (string.IsNullOrEmpty(k.After)) ready = true;
+                    else ready = spawnGroups.TryGetValue(k.After, out var ids) && !ids.Any(id => fighters.TryGetValue(id, out var f) && f.Hp > 0);
+                    if (!ready) continue;
                     shown.Add(k.Id);
                 }
                 Log.Info(k.Id + " comes out");
                 SetFlag(k.ShowFlag);
             }
+            foreach (var kv in ImportedMissions.BoxFlags.Where(x => x.Key.StartsWith(map.Id + "|")))
+            {
+                string box = kv.Key.Substring(map.Id.Length + 1);
+                lock (gate) if (!BoxBroken(box) || !released.Add(box)) continue;
+                Log.Info("box " + box + " broke: flag " + kv.Value + " lets out what waits on it");
+                SetFlag(kv.Value);
+            }
         }
+
+        readonly HashSet<string> released = new HashSet<string>();      // boxes whose break flag was set
+        bool BoxBroken(string box) => gone.Contains(box) || boxFighters.Any(f => f.Box.Id == box && f.Hp == 0);
 
         /// <summary>A player has the key: the icon by the minimap goes green. The door stays shut until they come to it.</summary>
         public void TakeKey(Session s, Zones.Key k)
@@ -464,7 +496,8 @@ namespace PsuServer.Servers
             foreach (var k in Zones.Keys.Where(x => x.Place == map.Id))
             {
                 if ((c.X - k.X) * (c.X - k.X) + (c.Z - k.Z) * (c.Z - k.Z) < k.Reach * k.Reach) TakeKey(s, k);
-                var d = Zones.MapDoors.First(x => x.Place == map.Id && x.Key == k.Kind);
+                var d = Zones.MapDoors.FirstOrDefault(x => x.Place == map.Id && x.Key == k.Kind);
+                if (d == null) continue;            // no door of this key in the block (a changed map): nothing to open
                 if ((c.X - d.X) * (c.X - d.X) + (c.Z - d.Z) * (c.Z - d.Z) >= k.OpenReach * k.OpenReach) continue;
                 lock (gate)
                 {
@@ -692,6 +725,86 @@ namespace PsuServer.Servers
             else if (kind == ShopSell) ShopSellOne(s, param, count);
             else if (kind == ShopSellSome) ShopSellSomeOf(s, param, count);
             else if (kind == ShopLeave) { s.Shop = null; s.ShopList = null; }
+            else
+            {
+                // a menu the server has no answer for yet (the grind counters' requests, shops.json menu 5): note it, and say no so the menu doesn't wait
+                Log.Info(s.Character.Name + " shop request kind " + kind + " at " + (s.Shop?.Name ?? "no counter") + " not handled yet, refused: "
+                    + BitConverter.ToString(p, 0x2C, Math.Min(p.Length - 0x2C, 64)).Replace("-", ""));
+                ShopRefuse(s, kind, param);
+            }
+        }
+
+        const int GrindMenu = 5, GrindAskChance = 1, NoChance = 0xFFFF, ChanceOutOf = 10000;
+        const byte ActGrind = 8;
+
+        /// <summary>Whether a 0105 is a grind: action 8 (which is also "use") on a weapon, while the player is at a grind counter (shops.json menu 5).</summary>
+        public bool IsGrind(Session s, byte[] p)
+        {
+            if (ItemAction.Action(p) != ActGrind || s.Shop == null || s.Shop.Menu != GrindMenu) return false;
+            var material = s.Character.Items.FirstOrDefault(i => (uint)i.Id == ItemAction.ItemId(p));
+            return material != null && material.Type == BagFile.WeaponType;
+        }
+
+        /// <summary>The weapon being ground and the material weapon, by their bag slots, when they may be ground together (the checks the grind menu makes, 82359E00 and 823595E0).</summary>
+        (BagItem Weapon, BagItem Material, string Why) GrindPair(Session s, int weaponSlot, BagItem material)
+        {
+            var items = s.Character.Items;
+            var weapon = weaponSlot >= 0 && weaponSlot < items.Count ? items[weaponSlot] : null;
+            string why = weapon == null || material == null ? "no such item"
+                : weapon == material ? "the same weapon twice"
+                : weapon.Type != BagFile.WeaponType || material.Type != BagFile.WeaponType ? "not two weapons"
+                : weapon.Equipped != 0 || material.Equipped != 0 ? "one of them is equipped"
+                : weapon.Grind >= BagFile.MaxGrind((uint)weapon.Code) ? weapon.Name + " is at its limit, +" + weapon.Grind
+                : BagFile.Rank((uint)material.Code) < BagFile.Rank((uint)weapon.Code) ? material.Name + " is a lower rank than " + weapon.Name
+                : null;
+            return (weapon, material, why);
+        }
+
+        /// <summary>The grind menu asks the chance before its confirm (0A09 kind 1: the material's slot, the weapon's slot). The answer is out of 10000.</summary>
+        public void GrindQuestion(Session s, byte[] p)
+        {
+            byte kind = GrindAsk.Kind(p), materialSlot = GrindAsk.Material(p);
+            if (kind != GrindAskChance)
+            {
+                Log.Info(s.Character.Name + " sent 0A09 kind " + kind + ", not a grind question; not answered: " + BitConverter.ToString(p, 0x2C, Math.Min(p.Length - 0x2C, 8)).Replace("-", ""));
+                return;
+            }
+            var items = s.Character.Items;
+            var (weapon, material, why) = GrindPair(s, GrindAsk.Target(p), materialSlot < items.Count ? items[materialSlot] : null);
+            int chance = why == null ? BagFile.GrindChance(weapon, material) : NoChance;
+            s.Conn.Send(GrindChance.Build(s.Lid, s.Gid, s.Gid, kind, materialSlot, (ushort)chance));
+            Log.Info(s.Character.Name + " asks to grind " + (weapon?.Name ?? "slot " + GrindAsk.Target(p)) + " with " + (material?.Name ?? "slot " + materialSlot)
+                + (why == null ? ": +" + weapon.Grind + " to +" + (weapon.Grind + 1) + ", " + chance / 100.0 + "% chance" : ": can't, " + why));
+        }
+
+        /// <summary>
+        /// A grind (0105 action 8 from the grind menu's confirm: +0x34 the material's slot, +0x37 the weapon's slot, +0x38 the material's id). The
+        /// material is used up; a success takes the weapon up one grind, a failure leaves it as it was (game_patch grind-keep-on-fail). The answer
+        /// (0105 action 0xD) carries the weapon's bytes, which the game copies over its own on a success.
+        /// </summary>
+        public void Grind(Session s, byte[] p)
+        {
+            var c = s.Character;
+            var material = c.Items.FirstOrDefault(i => (uint)i.Id == ItemAction.ItemId(p));
+            var (weapon, _, why) = GrindPair(s, ItemAction.Arg2(p), material);
+            bool success = false;
+            if (why != null)
+            {
+                Log.Info(c.Name + " can't grind " + (weapon?.Name ?? "slot " + ItemAction.Arg2(p)) + " with " + (material?.Name ?? "item " + ItemAction.ItemId(p).ToString("x")) + ": " + why + "; the bag goes again");
+                if (!BagSoon(s)) SendBag(s);          // the game takes the material off its own bag at any answer
+            }
+            else
+            {
+                int chance = BagFile.GrindChance(weapon, material);
+                success = dice.Next(ChanceOutOf) < chance;
+                c.Items.Remove(material);
+                if (success) weapon.Grind++;
+                storage.Save(s.Account);
+                Log.Info(c.Name + " ground " + weapon.Name + " with " + material.Name + " (" + chance / 100.0 + "% chance): "
+                    + (success ? "it worked, now +" + weapon.Grind : "it failed, still +" + weapon.Grind) + "; " + material.Name + " used up");
+            }
+            var block = weapon != null ? BagFile.NativeBlock(c, weapon) : new byte[GrindResult.WeaponSize];
+            s.Conn.Send(GrindResult.Build(s.Lid, s.Gid, s.Gid, s.Lid, ItemAction.Slot(p), (byte)(success ? 1 : 0), ItemAction.ItemId(p), block));
         }
 
         void ShopRefuse(Session s, byte kind, uint param)
@@ -787,6 +900,7 @@ namespace PsuServer.Servers
         /// <summary>A kill gives its XP to everyone here, drawn over the enemy. A new level sends the player's whole sheet, which plays the game's level up, and fills their HP.</summary>
         void GiveExp(uint enemy, int exp)
         {
+            if (boost.Exp != 100) exp = Math.Max(1, (int)((long)exp * boost.Exp / 100));      // the rank's enemy experience percent (missions.json exp_percent)
             List<Session> all;
             lock (gate) all = players.ToList();
             foreach (var o in all)
@@ -852,6 +966,15 @@ namespace PsuServer.Servers
                 case ActDrop:
                     DropFromBag(s, p, item);
                     return;
+                case ActPaletteRows:
+                    {
+                        if (item == null) break;
+                        string rows = BagFile.SetPaletteRows(s.Character, item, ItemAction.Arg2(p));
+                        if (rows == null) break;
+                        Log.Info(s.Character.Name + " moved " + item.Name + " on the palette: " + rows);
+                        storage.Save(s.Account);
+                        break;
+                    }
                 case ActSetTechnic:
                     {
                         var art = BagFile.SetTechnic(s.Character, item, ItemAction.Arg2(p), arg);
@@ -885,13 +1008,13 @@ namespace PsuServer.Servers
             foreach (var o in all) o.Conn.Send(ItemActionReply.Build(o.Lid, o.Gid, s.Gid, s.Lid, slot, action, arg, ItemAction.Arg2(p), id, data));
             if (learned != null)
             {
-                if (!SendBag(s)) Say(s, learned.Name + " is learned. " + ShowsAfterTrip);     // a new art changes the bag's art count, which 0A0B leaves alone
+                if (!BagSoon(s) && !SendBag(s)) Say(s, learned.Name + " is learned. " + ShowsAfterTrip);     // a new art changes the bag's art count, which 0A0B leaves alone
                 Log.Info(s.Character.Name + " learned " + learned.Name + " at level " + learned.Level);
                 Melty.Pass("art-learned");
             }
             else if (keptDisk)
             {
-                if (!SendBag(s)) Say(s, "The " + item.Name + " disk is still yours. " + ShowsAfterTrip);      // the game took the disk out when it heard back; this puts it back
+                if (!BagSoon(s) && !SendBag(s)) Say(s, "The " + item.Name + " disk is still yours. " + ShowsAfterTrip);      // the game took the disk out when it heard back; this puts it back
                 Log.Info(s.Character.Name + " used the " + item.Name + " disk, which teaches nothing yet (a bullet or technic, or an art known at that level), so it was kept");
                 Say(s, "Nothing to learn from " + item.Name + " yet; the disk was kept.");
             }
@@ -899,6 +1022,20 @@ namespace PsuServer.Servers
             Log.Info(s.Character.Name + " item action " + action + " on " + (item?.Name ?? "slot " + slot));
             if (action == ActEquip) Melty.Pass("item-equipped");
         }
+
+        /// <summary>
+        /// A disk in a city: its new bag (a reload of the same spot, SendBag) waits until the player moves 2.5 s after the last disk, so a row
+        /// of disks reloads once (creator 2026-11-13: six Fury disks at the GRM shop, six loading screens). False where the bag can't go now.
+        /// </summary>
+        bool BagSoon(Session s)
+        {
+            if (!s.BagHeld || map.Kind == ZoneFiles.MissionKind || Reload == null) return false;
+            s.BagStale = true;
+            s.BagDueAt = DateTime.UtcNow.AddSeconds(LearnSettleSeconds);
+            return true;
+        }
+
+        const double LearnSettleSeconds = 2.5;
 
         /// <summary>A Photon Charge fills the weapon the player chose, or what's in their hands when they didn't choose one.</summary>
         void Recharge(Session s, byte slot)

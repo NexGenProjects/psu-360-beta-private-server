@@ -329,6 +329,38 @@ namespace PsuServer.Data
             return (byte)mark;
         }
 
+        /// <summary>
+        /// 0105 action 4 (822373A8: the item's vtable +0x128 with +0x37): the game moved a weapon on the palette, and +0x37 is the rows it now
+        /// sits on, one bit a row (as the bag's palette mark). Taken off every row (0) it leaves the saved palette, which the next bag sends
+        /// back; until 0.6.128 the server ignored it, so the next area put it back (creator 2026-11-13: the Repeater, after taking it off).
+        /// A weapon goes in its hand's list (left-hand guns the left). Returns the rows it is on now, or null for anything but a weapon.
+        /// </summary>
+        public static string SetPaletteRows(Character c, BagItem item, int mark)
+        {
+            if (item.Type != WeaponType) return null;
+            byte[] palette;
+            if (c.Palette.Length > 0) palette = System.Convert.FromBase64String(c.Palette);
+            else
+            {
+                palette = new byte[PaletteListBytes * 3];
+                for (int i = 0; i < PaletteListBytes * 2; i++) palette[i] = 0xFF;
+            }
+            uint id = (uint)item.Id;
+            int list = Hand((uint)item.Code) == LeftHand ? 1 : 0;
+            var rows = new List<int>();
+            for (int row = 0; row < PaletteRows; row++)
+            {
+                bool on = (mark >> row & 1) != 0;
+                for (int l = 0; l < 2; l++)
+                    if (R.U32(palette, l * PaletteListBytes + row * 4) == id && (!on || l != list)) W.U32(palette, l * PaletteListBytes + row * 4, 0xFFFFFFFF);
+                if (!on) continue;
+                W.U32(palette, list * PaletteListBytes + row * 4, id);
+                rows.Add(row + 1);
+            }
+            c.Palette = System.Convert.ToBase64String(palette);
+            return rows.Count == 0 ? "on no row" : "on row " + string.Join(", ", rows) + (list == 1 ? " (left hand)" : "");
+        }
+
         public static void SetPalette(Character c, byte[] right, byte[] left, byte[] items)
         {
             c.Palette = System.Convert.ToBase64String(right.Concat(left).Concat(items).ToArray());
@@ -392,6 +424,7 @@ namespace PsuServer.Data
             var tail = Hex(DetailOf(code)?.Tail, TailBytes);
             if (code >> 24 != WeaponType && code >> 24 != LineType && StackMax(code) > 1) W.U16(tail, StackAt, (ushort)StackMax(code));
             if (ppUsed > 0) W.U16(tail, PpNowAt, (ushort)Math.Max(0, R.U16(tail, PpFullAt) - ppUsed));
+            if (item != null && item.Grind > 0 && code >> 24 == WeaponType) tail[GrindAt] = (byte)(tail[GrindAt] & 0x0F | Math.Min(item.Grind, MaxGrinds) << 4);
             var known = c != null && code >> 24 == WeaponType ? SetOn(c, code, item) : null;
             var art = known == null ? null : ArtOf(known.Code);
             if (art != null)
@@ -413,6 +446,37 @@ namespace PsuServer.Data
         }
 
         static bool IsGun(uint code) { uint family = code >> FamilyShift & 0xFF; return code >> 24 == WeaponType && family >= FirstGunFamily && family < FirstGunFamily + GunFamilies; }
+
+        // A weapon's grind: the high half of item data +0x12 = tail +6 (823DF580; the low half is its rank, 823DF250). How far it can go is detail +0x15 (823E2DD8).
+        const int GrindAt = 6, DMaxGrind = 0x15, MaterialAt = 8, MaxGrinds = 10;
+
+        public static int Rank(uint code) { return Hex(DetailOf(code)?.Tail, TailBytes)[GrindAt] & 0x0F; }
+        public static int MaxGrind(uint code) { return Math.Min((int)DetailData(code)[DMaxGrind], MaxGrinds); }
+
+        /// <summary>
+        /// The chance a grind works, out of 10000, by the game's own formula (823D82B8): 10000 - (100 - the step's success %) x (100 - 5 x the
+        /// material's tail +8 byte, which the game keeps below 21). The step's % is grind_rates.json's row for the weapon's grind now.
+        /// </summary>
+        public static int GrindChance(BagItem weapon, BagItem material)
+        {
+            var rate = Zones.GrindRates.FirstOrDefault(r => r.From == weapon.Grind);
+            if (rate == null) return 0;
+            int m = Math.Min((int)Hex(DetailOf((uint)material.Code)?.Tail, TailBytes)[MaterialAt], 20);
+            return Math.Max(0, Math.Min(10000, 10000 - (100 - rate.SuccessPercent) * (100 - 5 * m)));
+        }
+
+        /// <summary>An item's 0x20 bytes as the game holds them in memory, for a reply it copies without swapping (0105 action 0xD, 82218568): the id, count and the tail's first three u16s big-endian (the ones 822057E0 swaps).</summary>
+        public static byte[] NativeBlock(Character c, BagItem item)
+        {
+            var b = new byte[ItemBytes];
+            W.U32Be(b, 0, (uint)item.Id);
+            W.U32Be(b, 4, (uint)item.Code);
+            W.U32Be(b, 8, (uint)item.Count);
+            var tail = Tail((uint)item.Code, item.PpUsed, c, item);
+            for (int i = 0; i < 6; i += 2) { byte lo = tail[i]; tail[i] = tail[i + 1]; tail[i + 1] = lo; }
+            W.Bytes(b, TailAt, tail, TailBytes);
+            return b;
+        }
 
         public static int PpFull(uint code) { return R.U16(Hex(DetailOf(code)?.Tail, TailBytes), PpFullAt); }
         public static int PpRecovered(uint code, int tickSeconds)
@@ -866,6 +930,8 @@ namespace PsuServer.Data
             else if (item.Type == LineType || item.Type == UnitType)
             {
                 o["classBits"] = U16(d, DClasses).ToString("x4");
+                o["grind"] = item.Grind;
+                o["grindMax"] = MaxGrind(code);
             }
             if (cat != null && cat.Sell > 0) words.Add("Sells for " + cat.Sell + " Meseta.");
             o["description"] = string.Join(" ", words);

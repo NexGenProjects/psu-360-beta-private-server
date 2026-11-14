@@ -29,7 +29,7 @@ namespace PsuServer.Data
         const int SpawnHeadSize = 12, SpawnEntrySize = 0x24, WaveSize = 0x10, GroupSize = 0x18, EntryCountAt = 0x10;
         const int WaitForPlayer = 1, FirstBit = 1;
         const int ClerkClass = 2, ClerkType = 18, ClerkParams = 0x24, ClerkBlank = 0x10;      // TObjNpc (82125EB8, 821258F8)
-        const int ShopClass = 1, ShopType = 45, ShopParams = 0x40, ShopKindBuySell = 0, MaxLinkedClerk = 127;       // TObjColliShopCounter (82121FA0, params read by 82122008)
+        const int ShopClass = 1, ShopType = 45, ShopParams = 0x40, MaxLinkedClerk = 127;       // TObjColliShopCounter (82121FA0, params read by 82122008)
         const int MarkerType = 4, MarkerParams = 0x2C;      // TObjUnbreak: model row 3000 + its first two bytes
         const uint ZoneHasEnemies = 1;      // the game loads su_EnemyLVTableZN.nbl and the enemy file only when a zone's +0x14 isn't 0
         static readonly Dictionary<int, int> SpawnTypes = new Dictionary<int, int> { { 10, 23 }, { 30, 24 }, { 50, 25 } };
@@ -76,6 +76,14 @@ namespace PsuServer.Data
         {
             var mission = Counters.Missions.FirstOrDefault(m => m.Quest == quest);
             return mission == null ? 1 : Math.Max(1, mission.EnemyLevel);
+        }
+
+        /// <summary>A quest's enemy health and damage percent: its mission rank's hp_percent and damage_percent (creator 2026-11-13: C 100, B 125, A 150, S 200, S2 250).</summary>
+        public static (int Hp, int Damage, int Exp) EnemyBoostOf(int quest)
+        {
+            var mission = Counters.Missions.FirstOrDefault(m => m.Quest == quest);
+            int Or100(int v) => v > 0 ? v : 100;
+            return mission == null ? (100, 100, 100) : (Or100(mission.HpPercent), Or100(mission.DamagePercent), Or100(mission.ExpPercent));
         }
 
         /// <summary>debug_overlay: a solid block stands at every spawn.</summary>
@@ -237,7 +245,7 @@ namespace PsuServer.Data
             w.Zero(start + SpawnRoamAt - w.Position);
             w.F32(s.Roam);
             w.Zero(start + SpawnSwitchesAt - w.Position);
-            w.U16(0xFFFF); w.U16(0xFFFF); w.U16(0xFFFF);
+            w.U16(ImportedMissions.SpawnFlags.TryGetValue(s.Id, out int waits) ? waits : 0xFFFF); w.U16(0xFFFF); w.U16(0xFFFF);     // a group let out by a box waits on its flag (Mission Importer)
             w.U8(0);
             w.U8((byte)s.Group);
         }
@@ -299,7 +307,8 @@ namespace PsuServer.Data
             w.U8(0);
             if (waits) w.U16(b.ShowFlag);           // +0x10 appear when its flag is on: the server sets it as the block loads, or at a boss's fall
             w.Fill(start + BoxAppearAt + BoxLinks - w.Position, 0xFF);
-            w.Fill(BoxLinks, 0xFF);                 // +0x20 flags set when it breaks: none
+            if (ImportedMissions.BoxFlags.TryGetValue(b.Place + "|" + b.Id, out int breaks)) { w.U16(breaks); w.Fill(BoxLinks - 2, 0xFF); }      // +0x20 set when it breaks: what waits on it (Mission Importer)
+            else w.Fill(BoxLinks, 0xFF);            // +0x20 flags set when it breaks: none
             w.Fill(BoxLinks, 0xFF);                 // +0x30 go when: never
             w.U16(0xFFFF);                          // +0x40
             w.Zero(start + BoxParams - w.Position);
@@ -546,7 +555,7 @@ namespace PsuServer.Data
             w.U8(linked ? (byte)r.Model : (byte)0xFF);
             w.U8((byte)r.Clerk);
             w.U16(r.Shop);
-            w.U8(ShopKindBuySell);
+            w.U8((byte)r.Menu);                 // 0 buy and sell, 5 weapon grinding (82358810)
             w.Zero(3);
             w.Fill(4, 0xFF);                    // no switches
         }

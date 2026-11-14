@@ -1,0 +1,83 @@
+{
+ "sheet": "grind_rates",
+ "about": "Weapon grinding at a grind counter (shops.json menu 5). One row = one grind step: from = the weapon's grind now (item data +0x12 high nibble, 823DF580), to = after a success. A weapon can be ground while its grind is below its limit (item_details detail +0x15, counted by 823E2DD8 from the weapon row's two 10-byte grind lists: 10 for every weapon). In this beta the material is a second weapon of the same rank or higher (82359A90 lists weapons, 823595E0 checks the ranks); it is used up either way. The chance is the game's own formula (823D82B8): out of 10000, 10000 - (100 - success_percent) x (100 - 5 x the material's tail +8 byte), so a better material makes failing less likely. On a success the weapon's grind goes up one; on a failure it stays as it was (the beta deletes the weapon, game_patch grind-keep-on-fail stops that).",
+ "columns": [
+  "id",
+  "from",
+  "to",
+  "success_percent",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "grind-1",
+   "from": 0,
+   "to": 1,
+   "success_percent": 100,
+   "source": "server's choice (2026-11-14): the beta's own table (823D82B8 reads it from a param struct, +0x12 + rank x 10 + grind) isn't in the unpacked files; easing from 100% at +1 to 20% at +10"
+  },
+  {
+   "id": "grind-2",
+   "from": 1,
+   "to": 2,
+   "success_percent": 95,
+   "source": "server's choice (2026-11-14): the beta's own table (823D82B8 reads it from a param struct, +0x12 + rank x 10 + grind) isn't in the unpacked files; easing from 100% at +1 to 20% at +10"
+  },
+  {
+   "id": "grind-3",
+   "from": 2,
+   "to": 3,
+   "success_percent": 90,
+   "source": "server's choice (2026-11-14): the beta's own table (823D82B8 reads it from a param struct, +0x12 + rank x 10 + grind) isn't in the unpacked files; easing from 100% at +1 to 20% at +10"
+  },
+  {
+   "id": "grind-4",
+   "from": 3,
+   "to": 4,
+   "success_percent": 80,
+   "source": "server's choice (2026-11-14): the beta's own table (823D82B8 reads it from a param struct, +0x12 + rank x 10 + grind) isn't in the unpacked files; easing from 100% at +1 to 20% at +10"
+  },
+  {
+   "id": "grind-5",
+   "from": 4,
+   "to": 5,
+   "success_percent": 70,
+   "source": "server's choice (2026-11-14): the beta's own table (823D82B8 reads it from a param struct, +0x12 + rank x 10 + grind) isn't in the unpacked files; easing from 100% at +1 to 20% at +10"
+  },
+  {
+   "id": "grind-6",
+   "from": 5,
+   "to": 6,
+   "success_percent": 60,
+   "source": "server's choice (2026-11-14): the beta's own table (823D82B8 reads it from a param struct, +0x12 + rank x 10 + grind) isn't in the unpacked files; easing from 100% at +1 to 20% at +10"
+  },
+  {
+   "id": "grind-7",
+   "from": 6,
+   "to": 7,
+   "success_percent": 50,
+   "source": "server's choice (2026-11-14): the beta's own table (823D82B8 reads it from a param struct, +0x12 + rank x 10 + grind) isn't in the unpacked files; easing from 100% at +1 to 20% at +10"
+  },
+  {
+   "id": "grind-8",
+   "from": 7,
+   "to": 8,
+   "success_percent": 40,
+   "source": "server's choice (2026-11-14): the beta's own table (823D82B8 reads it from a param struct, +0x12 + rank x 10 + grind) isn't in the unpacked files; easing from 100% at +1 to 20% at +10"
+  },
+  {
+   "id": "grind-9",
+   "from": 8,
+   "to": 9,
+   "success_percent": 30,
+   "source": "server's choice (2026-11-14): the beta's own table (823D82B8 reads it from a param struct, +0x12 + rank x 10 + grind) isn't in the unpacked files; easing from 100% at +1 to 20% at +10"
+  },
+  {
+   "id": "grind-10",
+   "from": 9,
+   "to": 10,
+   "success_percent": 20,
+   "source": "server's choice (2026-11-14): the beta's own table (823D82B8 reads it from a param struct, +0x12 + rank x 10 + grind) isn't in the unpacked files; easing from 100% at +1 to 20% at +10"
+  }
+ ]
+}

@@ -210,6 +210,24 @@
    "max_len": 4,
    "purpose": "The mission counter shows its mission names first even when it holds one mission (creator 2026-11-12: the counter shows 'Unsafe Passage', picking it shows its difficulties, so a counter can hold more missions later). 8238E400 builds the name menu (822968A8, one line per group, 8230A8B0) when 2+ groups can be seen (82309EF8 counts option bit 2) and otherwise opens group 0's list at once; each missions.json group is one name. cmpwi cr6,r28,1 (was cmpwi cr6,r28,2): one group is enough for the names.",
    "source": "creator 2026-11-12: 'think of this as the screen before the original setup', 'it should have this function already in the game files'; 0.6.113 test: a server reload of the counter brought no new 0C05, so the list can't change once it is open; ct3.c FUN_8238e400 / FUN_8238e668 (+0x85 set: a name was picked, FUN_8238E040 opens its list)"
+  },
+  {
+   "id": "grind-any-maker",
+   "type": "be32",
+   "address": "0x82359ECC",
+   "value": "0x48000010",
+   "max_len": 4,
+   "purpose": "A grind counter whose maker byte (counter params +0x39, 82122008 -> TShopControl +0x60) isn't 1, 5 or 8 grinds every maker's weapons (cmpwi cr6,r10,3 becomes b 82359EDC). The beta has one maker per counter: 1 GRM (code byte 3 = 0), 8 Yohmei (1), 5 Tenora (2), any other Kubara (3); the creator's Colony Grinder Room counters (0) take them all",
+   "source": "82359E00 (the weapon picked at a grind counter): grind below its limit, then the maker test on code byte 3 & 0x3F; failing it shows message 0xA8"
+  },
+  {
+   "id": "grind-keep-on-fail",
+   "type": "be32",
+   "address": "0x823599E0",
+   "value": "0x48000018",
+   "max_len": 4,
+   "purpose": "A failed grind no longer deletes the weapon being ground (beq becomes b 823599F8, past 82233E50(weapon, 99)); the material weapon is still used up. The server keeps the weapon too (grind_rates.json)",
+   "source": "82359978, run at the grind result (state 9 success / 10 failure): removes the material (+0x2E0, 1), and on a failure the weapon (+0x2DC, 99)"
   }
  ]
 }

@@ -56,6 +56,7 @@ namespace MissionImporter
                 foreach (var g in Mission.Enemies.Where(x => x.Block == BlockNumber)) yield return g;
                 foreach (var b in Mission.Boxes.Where(x => x.Block == BlockNumber)) yield return b;
                 foreach (var d in Mission.Doors.Where(x => x.Block == BlockNumber)) yield return d;
+                foreach (var k in Mission.Keys.Where(x => x.Block == BlockNumber)) yield return k;
             }
             else foreach (var n in Mission.Npcs.Where(x => x.Place == LobbyPlace)) yield return n;
         }
@@ -96,7 +97,9 @@ namespace MissionImporter
                             g.DrawEllipse(wake, c.X - eg.Wake * zoom, c.Y - eg.Wake * zoom, eg.Wake * 2 * zoom, eg.Wake * 2 * zoom);
                         using (var walk = new Pen(Color.FromArgb(110, 255, 200, 80), 1f))
                             g.DrawEllipse(walk, c.X - eg.Walk * zoom, c.Y - eg.Walk * zoom, eg.Walk * 2 * zoom, eg.Walk * 2 * zoom);
-                        Marker(g, eg.X, eg.Z, eg.Facing, Color.FromArgb(240, 70, 70), eg.Id + " (" + eg.Enemies.Sum(x => x.Count) + ")", sel, 8);
+                        Marker(g, eg.X, eg.Z, eg.Facing, Color.FromArgb(240, 70, 70), eg.Id + " (" + eg.Enemies.Sum(x => x.Count) + ")" + (eg.FromBox.Length > 0 ? " from box " + eg.FromBox : ""), sel, 8);
+                        var from = Mission.Boxes.FirstOrDefault(b => b.Block == eg.Block && b.Id == eg.FromBox);
+                        if (from != null) using (var pen = new Pen(Color.FromArgb(200, 240, 70, 70), 1.5f) { DashStyle = DashStyle.Dot }) g.DrawLine(pen, Screen(from.X, from.Z), c);
                         break;
                     case BoxSpot bx:
                         var p = Screen(bx.X, bx.Z);
@@ -113,6 +116,18 @@ namespace MissionImporter
                             var a = Screen(d.ArriveX, d.ArriveZ); var f = Screen(d.X, d.Z);
                             using (var pen = new Pen(col, 1.5f) { CustomEndCap = new AdjustableArrowCap(4, 5) }) g.DrawLine(pen, f, a);
                         }
+                        break;
+                    case KeySpot k:
+                        var kc = k.Number == 0 ? Color.FromArgb(255, 70, 70) : k.Number == 1 ? Color.FromArgb(80, 160, 255) : Color.FromArgb(255, 220, 60);
+                        var kp = Screen(k.X, k.Z);
+                        using (var br = new SolidBrush(kc)) g.FillPolygon(br, new[] { new PointF(kp.X, kp.Y - 9), new PointF(kp.X + 7, kp.Y), new PointF(kp.X, kp.Y + 9), new PointF(kp.X - 7, kp.Y) });
+                        if (sel) using (var pen = new Pen(Color.White, 2)) g.DrawEllipse(pen, kp.X - 12, kp.Y - 12, 24, 24);
+                        TextOut(g, k.Label, kp.X + 10, kp.Y - 7, 8f);
+                        Placed link = k.Appears == KeyAppears.WhenItsFightIsDefeated ? (Placed)Mission.Enemies.FirstOrDefault(o => o.Block == k.Block && o.Id == k.Fight)
+                            : k.Appears == KeyAppears.WhenItsBoxBreaks ? Mission.Boxes.FirstOrDefault(o => o.Block == k.Block && o.Id == k.Box) : null;
+                        if (link != null) using (var pen = new Pen(kc, 1.5f) { DashStyle = DashStyle.Dot }) g.DrawLine(pen, Screen(link.X, link.Z), kp);
+                        foreach (var d in Mission.Doors.Where(o => o.Block == k.Block && o.Kind == "door" && o.OpensWithKey == k.Number))
+                            using (var pen = new Pen(kc, 1f) { DashStyle = DashStyle.Dash }) g.DrawLine(pen, kp, Screen(d.X, d.Z));
                         break;
                     case Npc n:
                         Marker(g, n.X, n.Z, n.Facing, Color.FromArgb(255, 130, 200), "NPC " + n.Model, sel, 8);

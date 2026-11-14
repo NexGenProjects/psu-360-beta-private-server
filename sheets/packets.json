@@ -4294,6 +4294,184 @@
       "swap": "82210BE8",
       "verified": "decomp",
       "notes": "the counter's 'join a party' list (asked by C2S 1701): +0x2F count (0 -> 8238BAF0, no list), from +0x30 128 entries of 0x128 (swap 82210A18: +2 u16, +4 u32, +0x10 name 0x40 utf16, +0x50/+0x52 u16, +0x54 members 1-6, +0x55 byte, +0x58 u32, +0x5C 0xBC comment, +0x118/+0x11A u16, +0x120/+0x124 u32). Joining from it is C2S 1702 (+0x2E u16, +0x30 u32, +0x3C u32), answered by S2C 1702 (+0x2C result: 0 ok, 2, 3; then an entry at +0x30). Sent empty for now: the game's request had no answer and its menu waited."
+    },
+    {
+      "id": "grind-ask",
+      "server": "game",
+      "dir": "C2S",
+      "cmd": "0A09",
+      "name": "GrindAsk",
+      "size": 48,
+      "channel": 2,
+      "fields": [
+        {
+          "name": "Gid",
+          "off": 16,
+          "type": "u32",
+          "value": "read"
+        },
+        {
+          "name": "Kind",
+          "off": 44,
+          "type": "u8",
+          "value": "read"
+        },
+        {
+          "name": "Material",
+          "off": 45,
+          "type": "u8",
+          "value": "read"
+        },
+        {
+          "name": "Target",
+          "off": 46,
+          "type": "u16",
+          "value": "read"
+        }
+      ],
+      "client_handler": "82359430",
+      "swap": "822130D0",
+      "verified": "static",
+      "notes": "Kind 1: the grind menu asks the chance before its confirm (823595E0 -> 82359430): Material = the material weapon's bag slot, Target = the weapon being ground's bag slot (item +0x22). Kind 0 comes from 822F4544 (not the grind menu). The offline server (823D9A18) answers with the same 0x30 bytes, channel 3, and +0x2E = the chance out of 10000 (823D82B8), 0xFFFF when it can't"
+    },
+    {
+      "id": "grind-chance",
+      "server": "game",
+      "dir": "S2C",
+      "cmd": "0A09",
+      "name": "GrindChance",
+      "size": 48,
+      "channel": 3,
+      "fields": [
+        {
+          "name": "Lid",
+          "off": 8,
+          "type": "u16",
+          "value": "arg"
+        },
+        {
+          "name": "SrcType",
+          "off": 12,
+          "type": "u32be",
+          "value": "0x11300"
+        },
+        {
+          "name": "SrcGid",
+          "off": 16,
+          "type": "u32",
+          "value": "arg"
+        },
+        {
+          "name": "DestType",
+          "off": 28,
+          "type": "u32be",
+          "value": "0x11300"
+        },
+        {
+          "name": "DestGid",
+          "off": 32,
+          "type": "u32",
+          "value": "arg"
+        },
+        {
+          "name": "Kind",
+          "off": 44,
+          "type": "u8",
+          "value": "arg"
+        },
+        {
+          "name": "Material",
+          "off": 45,
+          "type": "u8",
+          "value": "arg"
+        },
+        {
+          "name": "Chance",
+          "off": 46,
+          "type": "u16",
+          "value": "arg"
+        }
+      ],
+      "client_handler": "82213268",
+      "swap": "822130D0",
+      "verified": "static",
+      "notes": "The answer to GrindAsk. 82213268 takes it only when +0x10 is the player's own gid (+0x338 of the net object); kind 1: Chance (0-10000, else read as 0) goes to 82359BE8, which shows the chance's message and the confirm (state 0xE)"
+    },
+    {
+      "id": "grind-result",
+      "server": "game",
+      "dir": "S2C",
+      "cmd": "0105",
+      "name": "GrindResult",
+      "size": 92,
+      "channel": 3,
+      "fields": [
+        {
+          "name": "Lid",
+          "off": 8,
+          "type": "u16",
+          "value": "arg"
+        },
+        {
+          "name": "DestType",
+          "off": 28,
+          "type": "u32be",
+          "value": "0x11300"
+        },
+        {
+          "name": "DestGid",
+          "off": 32,
+          "type": "u32",
+          "value": "arg"
+        },
+        {
+          "name": "Gid",
+          "off": 44,
+          "type": "u32",
+          "value": "arg"
+        },
+        {
+          "name": "PlayerLid",
+          "off": 48,
+          "type": "u32",
+          "value": "arg"
+        },
+        {
+          "name": "Slot",
+          "off": 52,
+          "type": "u8",
+          "value": "arg"
+        },
+        {
+          "name": "Action",
+          "off": 53,
+          "type": "u8",
+          "value": "0xD"
+        },
+        {
+          "name": "Success",
+          "off": 54,
+          "type": "u8",
+          "value": "arg"
+        },
+        {
+          "name": "MaterialId",
+          "off": 56,
+          "type": "u32",
+          "value": "arg"
+        },
+        {
+          "name": "Weapon",
+          "off": 60,
+          "type": "bytes",
+          "value": "arg",
+          "len": 32
+        }
+      ],
+      "client_handler": "82237A28",
+      "swap": "82218568",
+      "verified": "static",
+      "notes": "The answer to a grind (C2S 0105 action 8 sent by 82246628 from the grind menu's confirm 82359540: +0x34 the material's slot, +0x37 the weapon's slot, +0x38 the material's id). Action 0xD goes to 82237A28 for the player's own character: MaterialId and the weapon (Weapon's first word) must be in the bag; Success != 0 copies Weapon's 0x20 bytes over the weapon's item data (id, code, count, then its 0x14 bytes), as they are: 82218568 swaps only +0x38 for this action, so Weapon is big-endian. Then 823594A0 shows success (state 9) or failure (10); 82359978 removes the material from the game's bag"
     }
   ]
 }

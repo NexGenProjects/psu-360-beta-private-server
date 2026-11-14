@@ -88,7 +88,17 @@ namespace PsuServer.Data
             public List<Counters.Row> CounterRows = new List<Counters.Row>();
             public List<Zones.Door> Doors = new List<Zones.Door>();
             public List<Shops.Row> Npcs = new List<Shops.Row>();
+            public List<Zones.Key> Keys = new List<Zones.Key>();
+            /// <summary>Each enemy group as saved: its block, its id in the importer, its id in the server, the box that lets it out.</summary>
+            public List<(int Block, string Raw, string Id, string FromBox)> Groups = new List<(int, string, string, string)>();
+            public Dictionary<string, int> BoxFlags = new Dictionary<string, int>(), SpawnFlags = new Dictionary<string, int>();
+            public Dictionary<string, string> KeyBoxes = new Dictionary<string, string>();
         }
+
+        /// <summary>A box's flag when it breaks ("place|box id"), the flag an enemy group waits on (spawn id), the box a key comes out of (key id).</summary>
+        public static readonly Dictionary<string, int> BoxFlags = new Dictionary<string, int>(), SpawnFlags = new Dictionary<string, int>();
+        public static readonly Dictionary<string, string> KeyBoxes = new Dictionary<string, string>();
+        const int FirstBreakFlag = 96, LastBreakFlag = 127, FirstKeyShowFlag = 64;
 
         static readonly float[] DoorBox = { 10, 48, 30, 20 }, DoorMove = { 0, 0, 40 }, CameraBox = { 0, 150, 20, 150 }, CameraMove = { 0, 30, -150 };
 
@@ -134,7 +144,7 @@ namespace PsuServer.Data
                     Id = slug + "-" + rank.ToLowerInvariant(), City = city, Group = name, Rank = rank, Title = name + " " + rank, Location = Text(m, "location", name),
                     Orders = Text(m, "orders", "Clear the area."), ClearText = Text(m, "clearText", "Mission cleared!"), Counter = I(m, "counter"), Order = Ranks.Length - 1 - at,
                     Quest = quest + at, RequiredLevel = I(k, "requiredLevel"), EnemyLevel = Math.Max(1, I(k, "enemyLevel", 1)), Difficulty = at, PartyMin = Math.Max(1, I(k, "partyMin", 1)),
-                    PartyMax = Math.Min(6, Math.Max(1, I(k, "partyMax", 6))), Reward = I(k, "reward") });
+                    PartyMax = Math.Min(6, Math.Max(1, I(k, "partyMax", 6))), Reward = I(k, "reward"), HpPercent = Boost(k, "hpPercent", at), DamagePercent = Boost(k, "damagePercent", at), ExpPercent = Math.Max(1, I(k, "expPercent", 100)) });
             }
             if (!r.Missions.Any(x => x.Rank == "C")) throw new Exception("it needs a C rank (its blocks are the C rank's)");
 
@@ -164,6 +174,7 @@ namespace PsuServer.Data
                     r.Spawns.Add(new Zones.Spawn {
                         Id = slug + "-" + Text(e, "_id"), Place = Place(g.Key), Size = 10, Group = group, Slot = 16 + 48 * (group - 1),
                         X = F(e, "x"), Y = F(e, "y"), Z = F(e, "z"), Ry = F(e, "facing"), Trigger = F(e, "wake", 200), Roam = F(e, "walk", 200), Waves = built.ToArray() });
+                    r.Groups.Add((g.Key, Text(e, "_id"), r.Spawns.Last().Id, Text(e, "fromBox")));
                 }
             }
 
@@ -199,7 +210,7 @@ namespace PsuServer.Data
                         r.BlockDoors.Add(Gate(finishMap.Id, "finish", 1, 0, finishMap.X, finishMap.Y, finishMap.Z, finishMap.Dir));
                         break;
                     case "door":
-                        r.MapDoors.Add(new Zones.MapDoor { Id = id, Place = place, Model = I(d, "model"), Locked = 0, Key = 255, ClearFlag = 0, X = F(d, "x"), Y = F(d, "y"), Z = F(d, "z"), Ry = F(d, "facing") });
+                        r.MapDoors.Add(new Zones.MapDoor { Id = id, Place = place, Model = I(d, "model"), Locked = 0, Key = DoorKey(d, 255), ClearFlag = 0, X = F(d, "x"), Y = F(d, "y"), Z = F(d, "z"), Ry = F(d, "facing") });
                         break;
                     case "warp":
                         r.Teleporters.Add(new Zones.Teleporter { Id = id, Place = place, X = F(d, "x"), Y = F(d, "y"), Z = F(d, "z"), Ry = F(d, "facing"),
@@ -230,9 +241,87 @@ namespace PsuServer.Data
                 if (!uint.TryParse(item, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out uint code)) throw new Exception("reward " + Text(w, "_id") + ": item \"" + item + "\" is not an item code");
                 r.Rewards.Add(new Zones.Reward { Mission = slug, Rank = Text(w, "rank"), Code = code, Name = Text(w, "name") });
             }
-
+            KeysAndReleases(m, r, slug, null, new HashSet<string>());
             CounterAndPeople(m, r, name, slug, city);
             return r;
+        }
+
+        /// <summary>Each rank's enemy health and damage percent when a mission doesn't give them (creator 2026-11-13): C 100, B 125, A 150, S 200, S2 250.</summary>
+        public static readonly int[] DefaultBoost = { 100, 125, 150, 200, 250 };
+        static int Boost(Dictionary<string, object> k, string key, int rank) => Math.Max(1, I(k, key, DefaultBoost[rank]));
+
+        /// <summary>A door's key: 255 none, 0-2 the key of that number in its block opens it (the importer's "Opens with key").</summary>
+        static int DoorKey(Dictionary<string, object> d, int otherwise)
+        {
+            int k = I(d, "key", otherwise);
+            return k >= 0 && k <= 2 ? k : 255;
+        }
+
+        /// <summary>
+        /// A mission's keys (the Missions row's "keys": id, block, x, y, z, kind 0-2, appears fight / start / box, fight, box, reach, openReach) and
+        /// what its boxes let out (an enemy group's fromBox, a key from a box): each such box gets a flag of its block (96-127) it sets as it
+        /// breaks, which the key shows on and the group waits on. A key needs a door of its number in its block. A server mission saved before
+        /// keys were in the importer (no "keys") keeps the server's keys whose door and fight are still there; the others are left out (logged).
+        /// </summary>
+        static void KeysAndReleases(Dictionary<string, object> m, Rows r, string slug, List<Zones.Key> oldKeys, HashSet<string> oldPlaces)
+        {
+            string PlaceOf(int block) => block >= 1 && block <= r.Maps.Count ? r.Maps[block - 1].Id : throw new Exception("block " + block + " is not one of its " + r.Maps.Count + " blocks");
+            int FlagFor(int block, string box)
+            {
+                string place = PlaceOf(block), at = place + "|" + box;
+                if (r.BoxFlags.TryGetValue(at, out int f)) return f;
+                if (!r.Boxes.Any(b => b.Place == place && b.Id == box)) throw new Exception("block " + block + " has no box \"" + box + "\" to break");
+                f = FirstBreakFlag + r.BoxFlags.Keys.Count(k => k.StartsWith(place + "|"));
+                if (f > LastBreakFlag) throw new Exception("block " + block + ": at most " + (LastBreakFlag - FirstBreakFlag + 1) + " boxes that let something out");
+                return r.BoxFlags[at] = f;
+            }
+            foreach (var g in r.Groups.Where(x => !string.IsNullOrEmpty(x.FromBox))) r.SpawnFlags[g.Id] = FlagFor(g.Block, g.FromBox);
+
+            if (m.ContainsKey("keys"))
+            {
+                foreach (var k in List(m, "keys"))
+                {
+                    int block = I(k, "block", 1), kind = I(k, "kind");
+                    string place = PlaceOf(block), raw = Text(k, "id"), appears = Text(k, "appears", "fight");
+                    if (kind < 0 || kind > 2) throw new Exception("key " + raw + ": its number must be 0, 1 or 2");
+                    if (r.Keys.Any(x => x.Place == place && x.Kind == kind)) throw new Exception("block " + block + " has two keys numbered " + kind);
+                    var was = oldKeys?.FirstOrDefault(x => x.Id == raw && x.Place == place && x.Kind == kind);
+                    var key = was != null ? Clone(was) : new Zones.Key { Id = Zones.Keys.Any(x => x.Id == raw && !oldPlaces.Contains(x.Place)) ? slug + "-" + raw : raw, Kind = kind,
+                        IconFlag = 0xC9 + kind, PieceFlag = 0xD6 + kind, DoorFlag = 0xF3 + kind, ShowFlag = FirstKeyShowFlag + kind, Reach = 15, OpenReach = 70 };
+                    key.Place = place;
+                    key.X = Keep(key.X, F(k, "x")); key.Y = Keep(key.Y, F(k, "y")); key.Z = Keep(key.Z, F(k, "z"));
+                    key.Reach = Keep(key.Reach, F(k, "reach", key.Reach)); key.OpenReach = Keep(key.OpenReach, F(k, "openReach", key.OpenReach));
+                    switch (appears)
+                    {
+                        case "fight":
+                            string fight = Text(k, "fight");
+                            var g = r.Groups.FirstOrDefault(x => x.Block == block && x.Raw == fight);
+                            if (g.Id == null) throw new Exception("key " + raw + " comes out after fight \"" + fight + "\", which block " + block + " doesn't have");
+                            key.After = g.Id;
+                            if (was == null || key.ShowFlag >= FirstBreakFlag) key.ShowFlag = FirstKeyShowFlag + kind;
+                            break;
+                        case "start":
+                            key.After = "";
+                            if (key.ShowFlag >= FirstBreakFlag) key.ShowFlag = FirstKeyShowFlag + kind;
+                            break;
+                        case "box":
+                            key.After = "";
+                            key.ShowFlag = FlagFor(block, Text(k, "box"));
+                            r.KeyBoxes[key.Id] = Text(k, "box");
+                            break;
+                        default: throw new Exception("key " + raw + ": appears \"" + appears + "\" (fight, start or box)");
+                    }
+                    if (!r.MapDoors.Any(d => d.Place == place && d.Key == kind)) throw new Exception("key " + raw + " (key " + kind + ") opens no door in block " + block + ": give one of its doors Opens with key " + kind);
+                    r.Keys.Add(key);
+                }
+            }
+            else if (oldKeys != null)
+                foreach (var k in oldKeys)
+                {
+                    bool door = r.MapDoors.Any(d => d.Place == k.Place && d.Key == k.Kind), fight = string.IsNullOrEmpty(k.After) || r.Spawns.Any(s => s.Id == k.After && s.Place == k.Place);
+                    if (r.Maps.Any(x => x.Id == k.Place) && door && fight) r.Keys.Add(Clone(k));
+                    else Log.Warn("imported missions: " + k.Id + " left out: " + (!door ? "its door is no longer in its block" : !fight ? "its fight " + k.After + " is no longer in its block" : "its block is gone"));
+                }
         }
 
         /// <summary>A mission's counter of its own (a door in a lobby) and the people standing by it.</summary>
@@ -335,6 +424,8 @@ namespace PsuServer.Data
                 row.Counter = I(m, "counter", row.Counter);
                 row.RequiredLevel = I(k, "requiredLevel", row.RequiredLevel); row.EnemyLevel = Math.Max(1, I(k, "enemyLevel", row.EnemyLevel));
                 row.PartyMin = Math.Max(1, I(k, "partyMin", row.PartyMin)); row.PartyMax = Math.Min(6, Math.Max(1, I(k, "partyMax", row.PartyMax))); row.Reward = I(k, "reward", row.Reward);
+                row.HpPercent = I(k, "hpPercent", row.HpPercent > 0 ? row.HpPercent : DefaultBoost[at]); row.DamagePercent = I(k, "damagePercent", row.DamagePercent > 0 ? row.DamagePercent : DefaultBoost[at]);
+                row.ExpPercent = Math.Max(1, I(k, "expPercent", row.ExpPercent > 0 ? row.ExpPercent : 100));
                 r.Missions.Add(row);
             }
             if (!r.Missions.Any(x => x.Rank == "C")) throw new Exception("it needs a C rank (its blocks are the C rank's)");
@@ -374,6 +465,7 @@ namespace PsuServer.Data
                             .Concat(was != null ? was.Waves.Skip(1) : Enumerable.Empty<Zones.Wave>()).ToArray();
                     }
                     r.Spawns.Add(s);
+                    r.Groups.Add((g.Key, raw, s.Id, Text(e, "fromBox")));
                 }
             }
 
@@ -426,7 +518,7 @@ namespace PsuServer.Data
                     {
                         var was = oldMapDoors.FirstOrDefault(q => q.Id == raw && q.Place == place);
                         var door = was != null ? Clone(was) : new Zones.MapDoor { Id = NewId(Zones.MapDoors.Where(q => !oldPlaces.Contains(q.Place)).Select(q => q.Id)), Locked = 0, Key = 255, ClearFlag = 0 };
-                        door.Place = place; door.Model = I(d, "model", door.Model);
+                        door.Place = place; door.Model = I(d, "model", door.Model); door.Key = DoorKey(d, was != null ? door.Key : 255);
                         door.X = Keep(door.X, x); door.Y = Keep(door.Y, y); door.Z = Keep(door.Z, z); door.Ry = Keep(door.Ry, ry);
                         r.MapDoors.Add(door);
                         break;
@@ -466,6 +558,7 @@ namespace PsuServer.Data
                 if (!uint.TryParse(item, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out uint code)) throw new Exception("reward " + Text(w, "_id") + ": item \"" + item + "\" is not an item code");
                 r.Rewards.Add(new Zones.Reward { Mission = slug, Rank = Text(w, "rank"), Code = code, Name = Text(w, "name") });
             }
+            KeysAndReleases(m, r, slug, Zones.Keys.Where(x => oldPlaces.Contains(x.Place)).ToList(), oldPlaces);
             CounterAndPeople(m, r, name, slug, city);
 
             // all of it checked: the server's rows for this mission make way for these
@@ -477,6 +570,7 @@ namespace PsuServer.Data
             Zones.MapDoors = Zones.MapDoors.Where(x => !oldPlaces.Contains(x.Place)).ToArray();
             Zones.Teleporters = Zones.Teleporters.Where(x => !oldPlaces.Contains(x.Place)).ToArray();
             Zones.Rewards = Zones.Rewards.Where(x => x.Mission != slug).ToArray();
+            Zones.Keys = Zones.Keys.Where(x => !oldPlaces.Contains(x.Place)).ToArray();
             Add(r);
             Replaced.Add(name);
             ReplacedSlugs.Add(slug);
@@ -498,6 +592,10 @@ namespace PsuServer.Data
             Zones.Rewards = Zones.Rewards.Concat(r.Rewards).ToArray();
             Counters.Rows = Counters.Rows.Concat(r.CounterRows).ToArray();
             Zones.Doors = Zones.Doors.Concat(r.Doors).ToArray();
+            Zones.Keys = Zones.Keys.Concat(r.Keys).ToArray();
+            foreach (var kv in r.BoxFlags) BoxFlags[kv.Key] = kv.Value;
+            foreach (var kv in r.SpawnFlags) SpawnFlags[kv.Key] = kv.Value;
+            foreach (var kv in r.KeyBoxes) KeyBoxes[kv.Key] = kv.Value;
             ImportedRewards.AddRange(r.Rewards);
             npcs.AddRange(r.Npcs);
         }
