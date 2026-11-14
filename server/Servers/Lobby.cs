@@ -745,11 +745,33 @@ namespace PsuServer.Servers
             return grinder != null && grinder.Type == BagFile.GrinderType;
         }
 
+        /// <summary>A bag's numbers as the game gives them when it arrives: its order.</summary>
+        public static Dictionary<long, int> SlotsOf(Character c)
+        {
+            var slots = new Dictionary<long, int>();
+            for (int i = 0; i < c.Items.Count; i++) slots[c.Items[i].Id] = i;
+            return slots;
+        }
+
+        /// <summary>
+        /// The item in one of the game's bag slots (item +0x22), one that passes want when two share the number. The game numbers its bag
+        /// when it arrives, keeps those numbers when an item goes, and gives a new item its item count (8224B360 -> 8224C0A0): the server
+        /// follows that in Session.BagSlots (gone items out first, then new ones in bag order). With no numbers yet, the bag's order now.
+        /// </summary>
+        static BagItem SlotItem(Session s, int slot, Func<BagItem, bool> want)
+        {
+            var items = s.Character.Items;
+            if (s.BagSlots == null) return slot >= 0 && slot < items.Count ? items[slot] : null;
+            foreach (var gone in s.BagSlots.Keys.Where(id => !items.Any(i => i.Id == id)).ToList()) s.BagSlots.Remove(gone);
+            foreach (var added in items.Where(i => !s.BagSlots.ContainsKey(i.Id)).ToList()) s.BagSlots[added.Id] = s.BagSlots.Count;
+            var named = items.Where(i => s.BagSlots[i.Id] == slot).ToList();
+            return named.FirstOrDefault(want) ?? named.FirstOrDefault();
+        }
+
         /// <summary>The weapon being ground (by its bag slot) and the grinder, when the grinder may grind it (the checks of the grind menu, 82359E00 and 823595E0, and of the offline server, 823D9FA8): a weapon not equipped, below its limit, and a grinder of its rank or higher.</summary>
         (BagItem Weapon, BagItem Material, string Why) GrindPair(Session s, int weaponSlot, BagItem material)
         {
-            var items = s.Character.Items;
-            var weapon = weaponSlot >= 0 && weaponSlot < items.Count ? items[weaponSlot] : null;
+            var weapon = SlotItem(s, weaponSlot, i => i.Type == BagFile.WeaponType);
             string why = weapon == null || material == null ? "no such item"
                 : weapon.Type != BagFile.WeaponType ? weapon.Name + " isn't a weapon"
                 : material.Type != BagFile.GrinderType || material.Count <= 0 ? material.Name + " isn't a grinder"
@@ -769,10 +791,13 @@ namespace PsuServer.Servers
                 Log.Info(s.Character.Name + " sent 0A09 kind " + kind + ", not a grind question; not answered: " + BitConverter.ToString(p, 0x2C, Math.Min(p.Length - 0x2C, 8)).Replace("-", ""));
                 return;
             }
-            var items = s.Character.Items;
-            var (weapon, material, why) = GrindPair(s, GrindAsk.Target(p), materialSlot < items.Count ? items[materialSlot] : null);
+            var (weapon, material, why) = GrindPair(s, GrindAsk.Target(p), SlotItem(s, materialSlot, i => i.Type == BagFile.GrinderType));
             int chance = why == null ? BagFile.GrindChance(weapon, material) : NoChance;
-            s.Conn.Send(GrindChance.Build(s.Lid, s.Gid, s.Gid, kind, materialSlot, (ushort)chance));
+            var answer = GrindChance.Build(s.Lid, s.Gid, s.Gid, kind, materialSlot, (ushort)chance);
+            System.Threading.Tasks.Task.Delay(TimeSpan.FromSeconds(Zones.GrindChanceWaitSeconds)).ContinueWith(_ =>      // the menu's progress bar runs until the answer comes
+            {
+                try { s.Conn.Send(answer); } catch (Exception e) { Log.Info(s.Character.Name + "'s grind chance not sent: " + e.Message); }
+            });
             Log.Info(s.Character.Name + " asks to grind " + (weapon?.Name ?? "slot " + GrindAsk.Target(p)) + " with " + (material?.Name ?? "slot " + materialSlot)
                 + (why == null ? ": +" + weapon.Grind + " to +" + (weapon.Grind + 1) + ", " + chance / 100.0 + "% chance" : ": can't, " + why));
         }
@@ -1146,6 +1171,7 @@ namespace PsuServer.Servers
                 return true;
             }
             s.Conn.Send(Bag.Build(BagLid, s.Gid, BagFile.Data(s.Character)));
+            s.BagSlots = SlotsOf(s.Character);
             s.Conn.Send(BagIds.Build(s.Lid, s.Gid, s.Gid, BagFile.Ids(s.Character)));
             s.BagHeld = true;
             s.BagStale = false;

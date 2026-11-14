@@ -406,7 +406,8 @@ def gen_zones():
     out += ['        };', '        public static readonly StackLimit[] StackLimits =', '        {']
     for r in load('stack_limits.json')['rows']:
         out.append('            new StackLimit { Id = %s, Prefix = %s, Max = %d, NewStack = %s },' % (cs_str(r['id']), cs_str(r['item']), r['max'], str(r['new_stack']).lower()))
-    out += ['        };', '        public static readonly GrindRate[] GrindRates =', '        {']
+    out += ['        };', '        public const double GrindChanceWaitSeconds = %s;' % repr(float(load('grind_rates.json')['chance_wait_seconds']))]
+    out += ['        public static readonly GrindRate[] GrindRates =', '        {']
     for r in sorted(load('grind_rates.json')['rows'], key=lambda x: x['from']):
         out.append('            new GrindRate { Id = %s, From = %d, To = %d, SuccessPercent = %d },' % (cs_str(r['id']), r['from'], r['to'], r['success_percent']))
     out += ['        };', '        public static readonly Bullet[] Bullets =', '        {']

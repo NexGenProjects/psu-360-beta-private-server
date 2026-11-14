@@ -1,6 +1,8 @@
 {
  "sheet": "grind_rates",
  "about": "Weapon grinding at a grind counter (shops.json menu 5). One row = one grind step: from = the weapon's grind now (item data +0x12 high nibble, 823DF580), to = after a success. A weapon can be ground while its grind is below its limit (item_details detail +0x15, counted by 823E2DD8 from the weapon row's two 10-byte grind lists: 10 for every weapon). It takes a grinder (type 0x0F, itemRefineParam: rank C/B/A/S in the low 3 bits, strength 1/3/6/15/20 above, 823E10A0) of the weapon's rank or higher (823595E0); one is used up either way. The chance is the game's own formula (823D82B8): out of 10000, 10000 - (100 - success_percent) x (100 - 5 x the grinder's strength), so a +3 grinder (6) fails 30% less often. A success adds the weapon row's grind steps (item_details grind_pp, grind_atp) to its full PP and attack, as the offline server does (823D9FA8); a failure leaves it as it was (the beta deletes it, game_patch grind-keep-on-fail stops that).",
+ "chance_wait_seconds": 3.0,
+ "chance_wait_about": "How long the server waits before it answers the grind menu's chance question (0A09 kind 1). The menu shows its progress bar while it waits (823595E0 puts it up, state 0xC; the answer, 82359BE8, takes it down for the chance and the confirm), so an instant answer hid it (creator 2026-11-14: 'it's supposed to show a progress bar after you select weapon and grinder, and then it does the calculating').",
  "columns": [
   "id",
   "from",

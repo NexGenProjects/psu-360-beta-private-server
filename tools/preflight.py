@@ -274,6 +274,8 @@ for r in consumables['rows']:
         problems.append('consumables / %s / heal: from 1, at most 100 as a percent' % r['id'])
 grinds = load('grind_rates.json')
 check_columns(grinds, 'grind_rates')
+if not isinstance(grinds.get('chance_wait_seconds'), (int, float)) or not 0 <= grinds['chance_wait_seconds'] <= 20:
+    problems.append('grind_rates / chance_wait_seconds: 0 to 20 seconds')
 if sorted(r['from'] for r in grinds['rows']) != list(range(10)):
     problems.append('grind_rates: one row for each grind from 0 to 9 (a weapon grinds up to +10)')
 for r in grinds['rows']:
