@@ -429,6 +429,8 @@ for r in keys['rows']:
         problems.append('keys / %s / show_flag: %s' % (r['id'], r['show_flag']))
     if not 0 <= r['kind'] <= 12:
         problems.append('keys / %s / kind: the game has 13' % r['id'])
+    elif not 0 <= r['piece'] < (1 if r['kind'] < 5 else 2 if r['kind'] < 9 else 4):
+        problems.append('keys / %s / piece: kind %d has no piece %s' % (r['id'], r['kind'], r['piece']))
 for r in load('map_doors.json')['rows']:
     by_boss = any(b['place'] == r['place'] and 0xF3 + r['key'] in (b['flag_defeat'], b['flag_end']) for b in bosses['rows'])      # a boss gate sets its door flag
     if r['key'] != 255 and not r['clear_flag'] and not by_boss and not any(k['kind'] == r['key'] and k['place'] == r['place'] for k in keys['rows']):

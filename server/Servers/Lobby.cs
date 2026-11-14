@@ -97,7 +97,10 @@ namespace PsuServer.Servers
             boxesBySlot = Zones.Bosses.Any(b => b.Place == map.Id);
             boxFighters.AddRange(boxes.Select(box => new Fighter { Hp = box.Hits, Box = box }));
             NumberBoxes();
-            flags.AddRange(Zones.Keys.Where(x => x.Place == map.Id).Select(x => x.IconFlag));
+            flags.AddRange(Zones.Keys.Where(x => x.Place == map.Id).Select(x => x.IconFlag).Distinct());
+            foreach (var kind in Zones.Keys.Where(x => x.Place == map.Id).Select(x => x.Kind).Distinct())       // 3 keys to a 4-piece kind: the piece no key is, green from the start
+                for (int piece = 0; piece < ImportedMissions.PiecesOf(kind); piece++)
+                    if (!Zones.Keys.Any(x => x.Place == map.Id && x.Kind == kind && x.Piece == piece)) flags.Add(ImportedMissions.PieceFlag(kind, piece));
             foreach (var k in Zones.Keys.Where(x => x.Place == map.Id && string.IsNullOrEmpty(x.After) && !ImportedMissions.KeyBoxes.ContainsKey(x.Id)))
             {
                 shown.Add(k.Id);                    // a key lying there from the start (Mission Importer): out as the block loads
@@ -489,6 +492,16 @@ namespace PsuServer.Servers
         /// </summary>
         public const byte MissionEnd = 10;
 
+        /// <summary>The game says a player picked up a key: the one out in the open nearest them (one piece, when a door takes several).</summary>
+        public void TakeNearestKey(Session s)
+        {
+            var c = s.Character;
+            Zones.Key near;
+            lock (gate) near = Zones.Keys.Where(x => x.Place == map.Id && shown.Contains(x.Id) && !gone.Contains(x.Id))
+                .OrderBy(x => (c.X - x.X) * (c.X - x.X) + (c.Z - x.Z) * (c.Z - x.Z)).FirstOrDefault();
+            if (near != null) TakeKey(s, near);
+        }
+
         /// <summary>Called as a player moves: the game's own report of a key isn't relied on, being beside one out in the open is enough.</summary>
         public void NearKeys(Session s)
         {
@@ -501,9 +514,10 @@ namespace PsuServer.Servers
                 if ((c.X - d.X) * (c.X - d.X) + (c.Z - d.Z) * (c.Z - d.Z) >= k.OpenReach * k.OpenReach) continue;
                 lock (gate)
                 {
-                    if (!gone.Contains(k.Id) || !opened.Add(k.Id)) continue;
+                    // a key in pieces (several keys to one door): every piece of its kind in the block taken first
+                    if (Zones.Keys.Any(x => x.Place == map.Id && x.Kind == k.Kind && !gone.Contains(x.Id)) || !opened.Add("kind " + k.Kind)) continue;
                 }
-                Log.Info(s.Character.Name + " opened the door of " + k.Id);
+                Log.Info(s.Character.Name + " opened the door of " + (ImportedMissions.PiecesOf(k.Kind) > 1 ? "key kind " + k.Kind + " (every piece taken)" : k.Id));
                 SetFlag(k.DoorFlag);
             }
         }

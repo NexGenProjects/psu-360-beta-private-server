@@ -272,7 +272,8 @@ for i, b in enumerate(blocks):
     if name not in zone_file and any(s['place'] == b['id'] for s in spawns):
         raise SystemExit('block %d has no %s' % (i + 1, name.decode()))
     for sp in (sp for sp in spawns if sp['place'] == b['id']):
-        if struct.pack('>f', sp['roam']) + bytes(4) + bytes([255]) * 6 + bytes(1) + bytes([sp['group']]) not in zone_file:
+        tail = bytes([255]) * 4 + bytes(1) + bytes([sp['group']])     # the first switch is the flag of the box a group waits on (fromBox), FFFF for none
+        if not any(struct.pack('>f', sp['roam']) + bytes(4) + struct.pack('>H', f) + tail in zone_file for f in [0xFFFF] + list(range(96, 128))):
             raise SystemExit('block %d: spawn %s has no roam %s in its parameters' % (i + 1, sp['id'], sp['roam']))
     print('block %d: zone %d map %d (%s)%s' % (i + 1, b['zone'], b['map'], b['file'], ', its enemy file there' if name in zone_file else ''))
     step = packet(5, 3, 100)                              # a step in the block: the server checks its keys and exits on every step (2026-11-13: a key without its door dropped players)

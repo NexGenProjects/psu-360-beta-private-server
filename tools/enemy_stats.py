@@ -11,7 +11,8 @@ MAX_LEVEL = 200
 ROW_SIZE, FIRST_ROW = 0x18, 0x10
 PARAM = {'pannon': ('ParamPannon.ynr', 0x5660), 'sendillan': ('ParamSendillan.ynr', 0x4880), 'delsaban': ('ParamDelsaban.ynr', 0x43E0),
          'distova': ('ParamDistova.ynr', 0x5780), 'koltova': ('ParamKoltova.ynr', 0x5580), 'polty': ('ParamPolty.ynr', 0x62A0),
-         'shagreece': ('ParamShagreece.ynr', 0x43E0), 'vahra': ('ParamVahra.ynr', 0x5200), 'rappy': ('ParamRappy.ynr', 0x5760)}    # pointers in a file count from its place in the archive (the archive's body is 0x10 aligned)
+         'shagreece': ('ParamShagreece.ynr', 0x43E0), 'vahra': ('ParamVahra.ynr', 0x5200), 'rappy': ('ParamRappy.ynr', 0x5760),
+         'seed-vance': ('ParamSEEDVance.ynr', 0x39A0)}    # pointers in a file count from its place in the archive (the archive's body is 0x10 aligned)
 HP, ATP, DFP, ATA, EVP, LUCK, EXP = 0, 1, 2, 3, 4, 6, 10     # rate order
 ATP_AT, DFP_AT, ATA_AT, EVP_AT, LUCK_AT, EXP_AT = 4, 6, 8, 0xA, 0xE, 0x16      # level row
 LOW_AT = 0x44       # the rate of the lowest roll of an enemy's attack

@@ -99,6 +99,20 @@ namespace PsuServer.Data
         public static readonly Dictionary<string, int> BoxFlags = new Dictionary<string, int>(), SpawnFlags = new Dictionary<string, int>();
         public static readonly Dictionary<string, string> KeyBoxes = new Dictionary<string, string>();
         const int FirstBreakFlag = 96, LastBreakFlag = 127, FirstKeyShowFlag = 64;
+        /// <summary>Show flags of pieced keys: 67 + number x 4 + piece (67-78), under the boxes' break flags.</summary>
+        const int FirstPieceShowFlag = 67, MaxKeyPieces = 4;
+
+        /// <summary>The game's key kind for keys numbered 0-2 that come in this many pieces: 1 piece kinds 0-2, 2 pieces 5-7, 3 or 4 pieces 9-11.</summary>
+        public static int KindFor(int number, int pieces) => pieces <= 1 ? number : pieces == 2 ? 5 + number : 9 + number;
+
+        /// <summary>The importer's key number (0-2) of a game key kind.</summary>
+        public static int NumberOf(int kind) => kind < 5 ? kind : kind < 9 ? kind - 5 : kind - 9;
+
+        /// <summary>How many pieces a key kind has (the table at 8203C250 +0).</summary>
+        public static int PiecesOf(int kind) => kind < 5 ? 1 : kind < 9 ? 2 : 4;
+
+        /// <summary>A piece's flag, from the table at 8203C250 (+6 on): kinds 0-4 0xD6 + kind, 5-8 0xDB on two each, 9-12 0xE3 on four each.</summary>
+        public static int PieceFlag(int kind, int piece) => kind < 5 ? 0xD6 + kind : kind < 9 ? 0xDB + (kind - 5) * 2 + piece : 0xE3 + (kind - 9) * 4 + piece;
 
         static readonly float[] DoorBox = { 10, 48, 30, 20 }, DoorMove = { 0, 0, 40 }, CameraBox = { 0, 150, 20, 150 }, CameraMove = { 0, 30, -150 };
 
@@ -279,15 +293,31 @@ namespace PsuServer.Data
 
             if (m.ContainsKey("keys"))
             {
-                foreach (var k in List(m, "keys"))
+                var rows = List(m, "keys").ToList();
+                // several keys of one number in a block (Fight For Food's block 1: four keys, one door) are the pieces of one key, the game's own
+                // way (its key table at 8203C250: kinds 5-8 have 2 pieces, 9-12 have 4): the door opens once every piece is taken
+                var pieceCount = rows.GroupBy(k => (I(k, "block", 1), I(k, "kind"))).ToDictionary(g => g.Key, g => g.Count());
+                var piecesSoFar = new Dictionary<(int, int), int>();
+                foreach (var k in rows)
                 {
-                    int block = I(k, "block", 1), kind = I(k, "kind");
+                    int block = I(k, "block", 1), number = I(k, "kind");
                     string place = PlaceOf(block), raw = Text(k, "id"), appears = Text(k, "appears", "fight");
-                    if (kind < 0 || kind > 2) throw new Exception("key " + raw + ": its number must be 0, 1 or 2");
-                    if (r.Keys.Any(x => x.Place == place && x.Kind == kind)) throw new Exception("block " + block + " has two keys numbered " + kind);
-                    var was = oldKeys?.FirstOrDefault(x => x.Id == raw && x.Place == place && x.Kind == kind);
-                    var key = was != null ? Clone(was) : new Zones.Key { Id = Zones.Keys.Any(x => x.Id == raw && !oldPlaces.Contains(x.Place)) ? slug + "-" + raw : raw, Kind = kind,
-                        IconFlag = 0xC9 + kind, PieceFlag = 0xD6 + kind, DoorFlag = 0xF3 + kind, ShowFlag = FirstKeyShowFlag + kind, Reach = 15, OpenReach = 70 };
+                    if (number < 0 || number > 2) throw new Exception("key " + raw + ": its number must be 0, 1 or 2");
+                    int pieces = pieceCount[(block, number)];
+                    if (pieces > MaxKeyPieces) throw new Exception("block " + block + " has " + pieces + " keys numbered " + number + ": at most " + MaxKeyPieces + " to one door");
+                    int kind = KindFor(number, pieces), piece = piecesSoFar.TryGetValue((block, number), out int n) ? n : 0;
+                    var doors = r.MapDoors.Where(d => d.Place == place && (d.Key == number || d.Key == kind)).ToList();
+                    if (doors.Count == 0)
+                    {
+                        // a key with no door of its number (Fight For Food's block 3): left out alone, the rest of the mission plays
+                        Log.Warn("imported missions: " + slug + " key " + raw + " left out: no door in block " + block + " opens with key " + number + " (give one Opens with key " + number + " in the Mission Importer)");
+                        continue;
+                    }
+                    piecesSoFar[(block, number)] = piece + 1;
+                    int show = pieces == 1 ? FirstKeyShowFlag + number : FirstPieceShowFlag + number * MaxKeyPieces + piece;
+                    var was = oldKeys?.FirstOrDefault(x => x.Id == raw && x.Place == place && x.Kind == kind && x.Piece == piece);
+                    var key = was != null ? Clone(was) : new Zones.Key { Id = Zones.Keys.Any(x => x.Id == raw && !oldPlaces.Contains(x.Place)) ? slug + "-" + raw : raw, Kind = kind, Piece = piece,
+                        IconFlag = 0xC9 + kind, PieceFlag = PieceFlag(kind, piece), DoorFlag = 0xF3 + kind, ShowFlag = show, Reach = 15, OpenReach = 70 };
                     key.Place = place;
                     key.X = Keep(key.X, F(k, "x")); key.Y = Keep(key.Y, F(k, "y")); key.Z = Keep(key.Z, F(k, "z"));
                     key.Reach = Keep(key.Reach, F(k, "reach", key.Reach)); key.OpenReach = Keep(key.OpenReach, F(k, "openReach", key.OpenReach));
@@ -298,11 +328,11 @@ namespace PsuServer.Data
                             var g = r.Groups.FirstOrDefault(x => x.Block == block && x.Raw == fight);
                             if (g.Id == null) throw new Exception("key " + raw + " comes out after fight \"" + fight + "\", which block " + block + " doesn't have");
                             key.After = g.Id;
-                            if (was == null || key.ShowFlag >= FirstBreakFlag) key.ShowFlag = FirstKeyShowFlag + kind;
+                            if (was == null || key.ShowFlag >= FirstBreakFlag) key.ShowFlag = show;
                             break;
                         case "start":
                             key.After = "";
-                            if (key.ShowFlag >= FirstBreakFlag) key.ShowFlag = FirstKeyShowFlag + kind;
+                            if (key.ShowFlag >= FirstBreakFlag) key.ShowFlag = show;
                             break;
                         case "box":
                             key.After = "";
@@ -311,7 +341,7 @@ namespace PsuServer.Data
                             break;
                         default: throw new Exception("key " + raw + ": appears \"" + appears + "\" (fight, start or box)");
                     }
-                    if (!r.MapDoors.Any(d => d.Place == place && d.Key == kind)) throw new Exception("key " + raw + " (key " + kind + ") opens no door in block " + block + ": give one of its doors Opens with key " + kind);
+                    foreach (var d in doors) d.Key = kind;      // the door reads the pieced key's own door flag
                     r.Keys.Add(key);
                 }
             }

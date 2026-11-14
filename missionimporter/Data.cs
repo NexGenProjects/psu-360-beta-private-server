@@ -73,7 +73,7 @@ namespace MissionImporter
     public sealed class KeySpot : Placed
     {
         [Category("Key"), Description("A short name for this key.")] public string Id { get; set; } = "";
-        [Category("Key"), Description("Its number, 0, 1 or 2 (one of each a block): it opens this block's doors whose Opens with key is this number.")] public int Number { get; set; }
+        [Category("Key"), Description("Its number, 0, 1 or 2: it opens this block's doors whose Opens with key is this number. Up to 4 keys of a block may share a number: they are pieces of one key, and the door opens once every piece is taken.")] public int Number { get; set; }
         [Category("Key"), Description("When it shows: after an enemy group is defeated (Fight), lying there from the start, or when a box is broken (Box).")] public KeyAppears Appears { get; set; } = KeyAppears.WhenItsFightIsDefeated;
         [Category("Key"), Description("When its fight is defeated: the id of that enemy group in this block.")] public string Fight { get; set; } = "";
         [Category("Key"), Description("When its box breaks: the id of that box in this block. It comes out where you place the key, so put it by the box.")] public string Box { get; set; } = "";
@@ -474,8 +474,8 @@ namespace MissionImporter
             foreach (var k in m.Keys)
             {
                 if (k.Number < 0 || k.Number > 2) p.Add("Key " + k.Id + ": its number must be 0, 1 or 2.");
-                if (m.Keys.Count(o => o.Block == k.Block && o.Number == k.Number) > 1) p.Add("Block " + k.Block + " has two keys numbered " + k.Number + ": each block has at most one of each number.");
-                if (!m.Doors.Any(d => d.Block == k.Block && d.Kind == "door" && d.OpensWithKey == k.Number)) p.Add("Key " + k.Id + " opens no door: give a door of block " + k.Block + " Opens with key " + k.Number + ".");
+                if (m.Keys.Count(o => o.Block == k.Block && o.Number == k.Number) > 4) p.Add("Block " + k.Block + " has more than 4 keys numbered " + k.Number + ": at most 4 to one door (each is a piece; the door opens once all are taken).");
+                if (!m.Doors.Any(d => d.Block == k.Block && d.Kind == "door" && d.OpensWithKey == k.Number)) p.Add("Key " + k.Id + " opens no door: give a door of block " + k.Block + " Opens with key " + k.Number + ". Until one does, the server leaves this key out and the rest of the mission plays (fine if you want that).");
                 if (k.Appears == KeyAppears.WhenItsFightIsDefeated && !m.Enemies.Any(g => g.Block == k.Block && g.Id == k.Fight)) p.Add("Key " + k.Id + " comes out after fight \"" + k.Fight + "\", which block " + k.Block + " doesn't have.");
                 if (k.Appears == KeyAppears.WhenItsBoxBreaks && !m.Boxes.Any(b => b.Block == k.Block && b.Id == k.Box)) p.Add("Key " + k.Id + " comes out of box \"" + k.Box + "\", which block " + k.Block + " doesn't have.");
             }

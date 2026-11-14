@@ -320,6 +320,39 @@
       "amount": 20,
       "tier": "Common",
       "source": "estimate, a starting number to tune on the chart"
+    },
+    {
+      "id": "seed-vance-dimate",
+      "enemy": "seed-vance",
+      "roll": 1,
+      "item": "03010100",
+      "name": "Dimate",
+      "percent": 60.0,
+      "amount": 1,
+      "tier": "Common",
+      "source": "estimate (creator 2026-11-14: one SEED-Vance in place of Fight For Food block 4's Rappies): one tougher enemy, so a Dimate is likelier; tune on the chart"
+    },
+    {
+      "id": "seed-vance-monomate",
+      "enemy": "seed-vance",
+      "roll": 1,
+      "item": "03010000",
+      "name": "Monomate",
+      "percent": 40.0,
+      "amount": 1,
+      "tier": "Common",
+      "source": "estimate (creator 2026-11-14: one SEED-Vance in place of Fight For Food block 4's Rappies): one tougher enemy, so a Dimate is likelier; tune on the chart"
+    },
+    {
+      "id": "seed-vance-meseta",
+      "enemy": "seed-vance",
+      "roll": 2,
+      "item": "12000000",
+      "name": "Meseta",
+      "percent": 100.0,
+      "amount": 300,
+      "tier": "Common",
+      "source": "estimate (creator 2026-11-14: one SEED-Vance in place of Fight For Food block 4's Rappies): one tougher enemy, so a Dimate is likelier; tune on the chart"
     }
   ]
 }

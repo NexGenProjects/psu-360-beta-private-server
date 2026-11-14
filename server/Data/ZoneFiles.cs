@@ -564,7 +564,7 @@ namespace PsuServer.Data
         static void KeyBody(RelWriter w, Zones.Key k)
         {
             w.U8((byte)k.Kind);
-            w.U8(0);
+            w.U8((byte)k.Piece);        // its piece of the kind (the table at 8203C250 gives each piece its flag): several keys to one door
             w.U8(0);
             w.U8(0);
             w.U16(k.ShowFlag);

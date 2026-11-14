@@ -26,7 +26,7 @@ namespace PsuServer.Generated
         public sealed class Boss { public string Id, Place; public float X, Y, Z, Ry; public int Kind, Slot, IntroEvent, Event, FlagStart, FlagDefeat, FlagEnd, SaveBit, Cutscene, LevelBonus, PartMode, HitFirst, HitLast; public float HpRate, AtpRate, DfpRate, AtaRate, EvpRate, LuckRate, ExpRate, ReportWait, MoveWait; }
         public sealed class BossMove { public string Id, Boss; public int Group, Order, Type, Target, Head, Body, Tail, Flag; public float F1, Seconds; public float[][] Conditions; }
         public sealed class BossMotion { public string Id, Boss; public int Part, Index; public float[][] Steps; }
-        public sealed class Key { public string Id, Place, After; public int Kind, IconFlag, PieceFlag, DoorFlag, ShowFlag; public float X, Y, Z, Reach, OpenReach; }
+        public sealed class Key { public string Id, Place, After; public int Kind, Piece, IconFlag, PieceFlag, DoorFlag, ShowFlag; public float X, Y, Z, Reach, OpenReach; }
         public sealed class BlockDoor { public string Id, Place, To, Ends; public int Number, Entry, Anim; public float X, Y, Z, Ry, ArriveX, ArriveY, ArriveZ, ArriveDir; public float[] Box, Move, CameraBox, CameraMove; }
         public sealed class Item { public string Id, Name; public uint Code; public int Type, Count, Atp; }
         public sealed class ClassRow { public int Race, Sex, Job, Variant, HpRate, RaceRate; public int[] StatRates; }
@@ -224,6 +224,7 @@ namespace PsuServer.Generated
             new Enemy { Id = "shagreece", Name = "Shagreece", Row = 27, Kind = 25, Hp = 49, Atp = 58, Dfp = 14, Ata = 18, Evp = 16, Luck = 100, Exp = 12, AtpLow = 0.9f, HpRate = 0.7f, AtpRate = 1.3f, DfpRate = 1.0f, AtaRate = 0.9f, EvpRate = 0.8f, LuckRate = 1.0f, ExpRate = 1.5f },
             new Enemy { Id = "vahra", Name = "Vahra", Row = 15, Kind = 9, Hp = 70, Atp = 45, Dfp = 14, Ata = 30, Evp = 20, Luck = 100, Exp = 8, AtpLow = 0.9f, HpRate = 1.0f, AtpRate = 1.0f, DfpRate = 1.0f, AtaRate = 1.5f, EvpRate = 1.0f, LuckRate = 1.0f, ExpRate = 1.0f },
             new Enemy { Id = "rappy", Name = "Rappy", Row = 0, Kind = 0, Hp = 42, Atp = 31, Dfp = 9, Ata = 18, Evp = 42, Luck = 100, Exp = 40, AtpLow = 0.5f, HpRate = 0.6f, AtpRate = 0.7f, DfpRate = 0.7f, AtaRate = 0.9f, EvpRate = 2.1f, LuckRate = 1.0f, ExpRate = 5.0f },
+            new Enemy { Id = "seed-vance", Name = "SEED-Vance", Row = 58, Kind = 48, Hp = 350, Atp = 67, Dfp = 16, Ata = 16, Evp = 18, Luck = 100, Exp = 34, AtpLow = 0.9f, HpRate = 5.0f, AtpRate = 1.5f, DfpRate = 1.2f, AtaRate = 0.8f, EvpRate = 0.9f, LuckRate = 1.0f, ExpRate = 4.3f },
         };
         public static readonly EnemyLevel[] EnemyLevels =
         {
@@ -563,10 +564,10 @@ namespace PsuServer.Generated
         };
         public static Key[] Keys =
         {
-            new Key { Id = "key-b2-red", Place = "unsafe-passage-2", After = "b2-south-room", Kind = 0, IconFlag = 201, PieceFlag = 214, DoorFlag = 243, ShowFlag = 64, X = -200.0f, Y = 0.0f, Z = 560.0f, Reach = 15.0f, OpenReach = 70.0f },
-            new Key { Id = "key-b3", Place = "unsafe-passage-3", After = "b3-west-room", Kind = 1, IconFlag = 202, PieceFlag = 215, DoorFlag = 244, ShowFlag = 64, X = -880.0f, Y = 0.0f, Z = -400.0f, Reach = 15.0f, OpenReach = 70.0f },
-            new Key { Id = "key-mc2-ridge", Place = "mad-creatures-2", After = "mc-2-f3", Kind = 0, IconFlag = 201, PieceFlag = 214, DoorFlag = 243, ShowFlag = 64, X = 120.0f, Y = 47.7f, Z = 120.0f, Reach = 15.0f, OpenReach = 70.0f },
-            new Key { Id = "key-mc3-last", Place = "mad-creatures-3", After = "mc-3-f4", Kind = 0, IconFlag = 201, PieceFlag = 214, DoorFlag = 243, ShowFlag = 64, X = 980.0f, Y = -11.2f, Z = 740.0f, Reach = 15.0f, OpenReach = 70.0f },
+            new Key { Id = "key-b2-red", Place = "unsafe-passage-2", After = "b2-south-room", Kind = 0, Piece = 0, IconFlag = 201, PieceFlag = 214, DoorFlag = 243, ShowFlag = 64, X = -200.0f, Y = 0.0f, Z = 560.0f, Reach = 15.0f, OpenReach = 70.0f },
+            new Key { Id = "key-b3", Place = "unsafe-passage-3", After = "b3-west-room", Kind = 1, Piece = 0, IconFlag = 202, PieceFlag = 215, DoorFlag = 244, ShowFlag = 64, X = -880.0f, Y = 0.0f, Z = -400.0f, Reach = 15.0f, OpenReach = 70.0f },
+            new Key { Id = "key-mc2-ridge", Place = "mad-creatures-2", After = "mc-2-f3", Kind = 0, Piece = 0, IconFlag = 201, PieceFlag = 214, DoorFlag = 243, ShowFlag = 64, X = 120.0f, Y = 47.7f, Z = 120.0f, Reach = 15.0f, OpenReach = 70.0f },
+            new Key { Id = "key-mc3-last", Place = "mad-creatures-3", After = "mc-3-f4", Kind = 0, Piece = 0, IconFlag = 201, PieceFlag = 214, DoorFlag = 243, ShowFlag = 64, X = 980.0f, Y = -11.2f, Z = 740.0f, Reach = 15.0f, OpenReach = 70.0f },
         };
         public static Teleporter[] Teleporters =
         {
@@ -755,6 +756,9 @@ namespace PsuServer.Generated
             new Drop { Group = "vahra", Roll = 1, Code = 0x01060100, Name = "Twin Brand", Percent = 5.0f, Amount = 1, Tier = "Common" },
             new Drop { Group = "vahra", Roll = 1, Code = 0x03010000, Name = "Monomate", Percent = 65.0f, Amount = 1, Tier = "Common" },
             new Drop { Group = "vahra", Roll = 2, Code = 0x12000000, Name = "Meseta", Percent = 100.0f, Amount = 20, Tier = "Common" },
+            new Drop { Group = "seed-vance", Roll = 1, Code = 0x03010100, Name = "Dimate", Percent = 60.0f, Amount = 1, Tier = "Common" },
+            new Drop { Group = "seed-vance", Roll = 1, Code = 0x03010000, Name = "Monomate", Percent = 40.0f, Amount = 1, Tier = "Common" },
+            new Drop { Group = "seed-vance", Roll = 2, Code = 0x12000000, Name = "Meseta", Percent = 100.0f, Amount = 300, Tier = "Common" },
         };
         public static readonly Drop[] BoxDrops =
         {

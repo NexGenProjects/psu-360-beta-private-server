@@ -221,6 +221,28 @@
       "evp_rate": 2.1,
       "luck_rate": 1.0,
       "exp_rate": 5.0
+    },
+    {
+      "id": "seed-vance",
+      "name": "SEED-Vance",
+      "row": 58,
+      "kind": 48,
+      "hp": 350,
+      "atp": 67,
+      "dfp": 16,
+      "ata": 16,
+      "evp": 18,
+      "luck": 100,
+      "exp": 34,
+      "atp_low": 0.9,
+      "hp_rate": 5.0,
+      "atp_rate": 1.5,
+      "dfp_rate": 1.2,
+      "ata_rate": 0.8,
+      "evp_rate": 0.9,
+      "luck_rate": 1.0,
+      "exp_rate": 4.3,
+      "source": "EnemyLevelBaseParam.ynr level 1 x ParamSEEDVance.ynr rates (su_en_l_battery_a_unk1.nbl pos 0x39A0); EnemyText_AE kind 48, EnemyLVTable row 58 (SEED-Vance to level 49, SEED-Vitace from 50); creator 2026-11-14: Fight For Food block 4's Rappies become one seed-vance"
     }
   ]
 }

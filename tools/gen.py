@@ -283,7 +283,7 @@ def gen_zones():
            '        public sealed class Boss { public string Id, Place; public float X, Y, Z, Ry; public int Kind, Slot, IntroEvent, Event, FlagStart, FlagDefeat, FlagEnd, SaveBit, Cutscene, LevelBonus, PartMode, HitFirst, HitLast; public float HpRate, AtpRate, DfpRate, AtaRate, EvpRate, LuckRate, ExpRate, ReportWait, MoveWait; }',
            '        public sealed class BossMove { public string Id, Boss; public int Group, Order, Type, Target, Head, Body, Tail, Flag; public float F1, Seconds; public float[][] Conditions; }',
            '        public sealed class BossMotion { public string Id, Boss; public int Part, Index; public float[][] Steps; }',
-           '        public sealed class Key { public string Id, Place, After; public int Kind, IconFlag, PieceFlag, DoorFlag, ShowFlag; public float X, Y, Z, Reach, OpenReach; }',
+           '        public sealed class Key { public string Id, Place, After; public int Kind, Piece, IconFlag, PieceFlag, DoorFlag, ShowFlag; public float X, Y, Z, Reach, OpenReach; }',
            '        public sealed class BlockDoor { public string Id, Place, To, Ends; public int Number, Entry, Anim; public float X, Y, Z, Ry, ArriveX, ArriveY, ArriveZ, ArriveDir; public float[] Box, Move, CameraBox, CameraMove; }',
            '        public sealed class Item { public string Id, Name; public uint Code; public int Type, Count, Atp; }',
            '        public sealed class ClassRow { public int Race, Sex, Job, Variant, HpRate, RaceRate; public int[] StatRates; }',
@@ -349,8 +349,8 @@ def gen_zones():
             r['arrive'][0], r['arrive'][1], r['arrive'][2], r['arrive_dir'], floats(r['box']), floats(r['move']), floats(r['camera_box']), floats(r['camera_move'])))
     out += ['        };', '        public static Key[] Keys =', '        {']
     for r in load('keys.json')['rows']:
-        out.append('            new Key { Id = %s, Place = %s, After = %s, Kind = %d, IconFlag = %d, PieceFlag = %d, DoorFlag = %d, ShowFlag = %d, X = %sf, Y = %sf, Z = %sf, Reach = %sf, OpenReach = %sf },' % (
-            cs_str(r['id']), cs_str(r['place']), cs_str(r['after']), r['kind'], r['icon_flag'], r['piece_flag'], r['door_flag'], r['show_flag'], r['pos'][0], r['pos'][1], r['pos'][2], r['reach'], r['open_reach']))
+        out.append('            new Key { Id = %s, Place = %s, After = %s, Kind = %d, Piece = %d, IconFlag = %d, PieceFlag = %d, DoorFlag = %d, ShowFlag = %d, X = %sf, Y = %sf, Z = %sf, Reach = %sf, OpenReach = %sf },' % (
+            cs_str(r['id']), cs_str(r['place']), cs_str(r['after']), r['kind'], r['piece'], r['icon_flag'], r['piece_flag'], r['door_flag'], r['show_flag'], r['pos'][0], r['pos'][1], r['pos'][2], r['reach'], r['open_reach']))
     out += ['        };', '        public static Teleporter[] Teleporters =', '        {']
     for r in load('teleporters.json')['rows']:
         out.append('            new Teleporter { Id = %s, Place = %s, X = %sf, Y = %sf, Z = %sf, Ry = %sf, ToX = %sf, ToY = %sf, ToZ = %sf, ToDir = %sf, Radius = %sf, Warp = %s, ShowFlag = %d },' % (

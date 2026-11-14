@@ -901,10 +901,10 @@ namespace PsuServer.Data
                                     { "arrive", P(d.ArriveX, d.ArriveY, d.ArriveZ) }, { "arriveFacing", d.ArriveDir }, { "entry", d.Entry }, { "ends", d.Ends } })
 
                                 .Concat(Zones.MapDoors.Where(d => places.Contains(d.Place)).Select(d => new Dictionary<string, object> { { "id", d.Id }, { "place", d.Place }, { "kind", "door" },
-                                    { "at", P(d.X, d.Y, d.Z) }, { "facing", d.Ry }, { "model", d.Model }, { "key", d.Key } }))
+                                    { "at", P(d.X, d.Y, d.Z) }, { "facing", d.Ry }, { "model", d.Model }, { "key", d.Key < 13 ? ImportedMissions.NumberOf(d.Key) : d.Key } }))
                                 .Concat(Zones.Teleporters.Where(d => places.Contains(d.Place)).Select(d => new Dictionary<string, object> { { "id", d.Id }, { "place", d.Place }, { "kind", "warp" },
                                     { "at", P(d.X, d.Y, d.Z) }, { "facing", d.Ry }, { "arrive", P(d.ToX, d.ToY, d.ToZ) }, { "arriveFacing", d.ToDir }, { "radius", d.Radius } })).ToList() },
-                            { "keys", Zones.Keys.Where(k => places.Contains(k.Place)).Select(k => new Dictionary<string, object> { { "id", k.Id }, { "place", k.Place }, { "kind", k.Kind },
+                            { "keys", Zones.Keys.Where(k => places.Contains(k.Place)).Select(k => new Dictionary<string, object> { { "id", k.Id }, { "place", k.Place }, { "kind", ImportedMissions.NumberOf(k.Kind) },
                                 { "at", P(k.X, k.Y, k.Z) }, { "after", k.After ?? "" }, { "box", ImportedMissions.KeyBoxes.TryGetValue(k.Id, out var kb) ? kb : "" }, { "reach", k.Reach }, { "openReach", k.OpenReach } }).ToList() },
                             { "rewards", Loot.RewardRows().Where(r => r.Mission == ImportedMissions.Slug(g.Key)).Select(r => new Dictionary<string, object> { { "rank", r.Rank }, { "item", r.Code.ToString("x8") }, { "name", r.Name } }).ToList() },
                         };

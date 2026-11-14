@@ -619,7 +619,7 @@ namespace PsuServer.Servers
             Log.Info(s.Conn.Name + " object event: type " + type + " action " + ObjectEvent.Action(p));
             if (type == PadObject && ObjectEvent.Action(p) == 0) { TakePad(s); return; }
             if (type != KeyObject || s.Lobby == null) return;
-            foreach (var k in Zones.Keys.Where(x => x.Place == s.Lobby.Map.Id)) s.Lobby.TakeKey(s, k);
+            s.Lobby.TakeNearestKey(s);
         }
 
         void Moved(Session s, byte[] p, int posAt)
