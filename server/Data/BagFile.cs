@@ -471,10 +471,12 @@ namespace PsuServer.Data
         /// </summary>
         public static int GrindChance(BagItem weapon, BagItem material)
         {
-            var rate = Zones.GrindRates.FirstOrDefault(r => r.From == weapon.Grind);
-            if (rate == null) return 0;
-            int m = Math.Min((int)Hex(DetailOf((uint)material.Code)?.Tail, TailBytes)[MaterialAt], 20);
-            return Math.Max(0, Math.Min(10000, 10000 - (100 - rate.SuccessPercent) * (100 - 5 * m)));
+            // by the grinder's strength (grind_rates.json, creator 2026-11-14): high below its number, low for two grinds, then none
+            int m = Hex(DetailOf((uint)material.Code)?.Tail, TailBytes)[MaterialAt];
+            var rate = Zones.GrindRates.FirstOrDefault(r => r.Strength == m);
+            if (rate == null || weapon.Grind >= rate.NoneFrom) return 0;
+            int percent = weapon.Grind == 0 ? rate.FirstPercent : weapon.Grind < rate.HighBelow ? rate.HighPercent : rate.LowPercent;
+            return Math.Max(0, Math.Min(10000, percent * 100));
         }
 
         /// <summary>An item's 0x20 bytes as the game holds them in memory, for a reply it copies without swapping (0105 action 0xD, 82218568): the id, count and the tail's first three u16s big-endian (the ones 822057E0 swaps).</summary>

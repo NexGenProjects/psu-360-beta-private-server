@@ -276,13 +276,15 @@ grinds = load('grind_rates.json')
 check_columns(grinds, 'grind_rates')
 if not isinstance(grinds.get('chance_wait_seconds'), (int, float)) or not 0 <= grinds['chance_wait_seconds'] <= 20:
     problems.append('grind_rates / chance_wait_seconds: 0 to 20 seconds')
-if sorted(r['from'] for r in grinds['rows']) != list(range(10)):
-    problems.append('grind_rates: one row for each grind from 0 to 9 (a weapon grinds up to +10)')
+grinder_strengths = sorted({int(r['tail'][16:18], 16) for r in load('item_details.json')['rows'] if str(r.get('code', r.get('item'))).lower().startswith('0f')})
+if sorted(r['strength'] for r in grinds['rows']) != grinder_strengths:
+    problems.append('grind_rates: one row for each grinder strength the game has %s (item_details tail byte 8)' % grinder_strengths)
 for r in grinds['rows']:
-    if r['to'] != r['from'] + 1:
-        problems.append('grind_rates / %s / to: one more than from' % r['id'])
-    if not 0 <= r['success_percent'] <= 100:
-        problems.append('grind_rates / %s / success_percent: 0 to 100' % r['id'])
+    for col in ('first_percent', 'high_percent', 'low_percent'):
+        if not 0 <= r[col] <= 100:
+            problems.append('grind_rates / %s / %s: 0 to 100' % (r['id'], col))
+    if not 0 <= r['high_below'] <= r['none_from'] <= 10:
+        problems.append('grind_rates / %s / high_below, none_from: 0 <= high_below <= none_from <= 10' % r['id'])
 stacks = load('stack_limits.json')
 check_columns(stacks, 'stack_limits')
 for r in stacks['rows']:

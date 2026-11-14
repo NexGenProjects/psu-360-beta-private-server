@@ -20,7 +20,7 @@ namespace PsuServer.Generated
         public sealed class Restore { public string Id, Xuid, Character, Give, Name; public uint Item; public int Count; }
         public sealed class Consumable { public string Name; public uint Code; public int Heal; public bool Percent, Revive; }
         public sealed class StackLimit { public string Id, Prefix; public int Max; public bool NewStack; }
-        public sealed class GrindRate { public string Id; public int From, To, SuccessPercent; }
+        public sealed class GrindRate { public string Id; public int Plus, Strength, FirstPercent, HighPercent, HighBelow, LowPercent, NoneFrom; }
         public sealed class MapDoor { public string Id, Place; public int Model, Locked, Key, ClearFlag; public float X, Y, Z, Ry; }
         public sealed class Teleporter { public string Id, Place; public float X, Y, Z, Ry, ToX, ToY, ToZ, ToDir, Radius; public bool Warp; public int ShowFlag; }
         public sealed class Boss { public string Id, Place; public float X, Y, Z, Ry; public int Kind, Slot, IntroEvent, Event, FlagStart, FlagDefeat, FlagEnd, SaveBit, Cutscene, LevelBonus, PartMode, HitFirst, HitLast; public float HpRate, AtpRate, DfpRate, AtaRate, EvpRate, LuckRate, ExpRate, ReportWait, MoveWait; }
@@ -2405,16 +2405,11 @@ namespace PsuServer.Generated
         public const double GrindChanceWaitSeconds = 0.0;
         public static readonly GrindRate[] GrindRates =
         {
-            new GrindRate { Id = "grind-1", From = 0, To = 1, SuccessPercent = 100 },
-            new GrindRate { Id = "grind-2", From = 1, To = 2, SuccessPercent = 95 },
-            new GrindRate { Id = "grind-3", From = 2, To = 3, SuccessPercent = 90 },
-            new GrindRate { Id = "grind-4", From = 3, To = 4, SuccessPercent = 80 },
-            new GrindRate { Id = "grind-5", From = 4, To = 5, SuccessPercent = 70 },
-            new GrindRate { Id = "grind-6", From = 5, To = 6, SuccessPercent = 60 },
-            new GrindRate { Id = "grind-7", From = 6, To = 7, SuccessPercent = 50 },
-            new GrindRate { Id = "grind-8", From = 7, To = 8, SuccessPercent = 40 },
-            new GrindRate { Id = "grind-9", From = 8, To = 9, SuccessPercent = 30 },
-            new GrindRate { Id = "grind-10", From = 9, To = 10, SuccessPercent = 20 },
+            new GrindRate { Id = "grinder-plus-1", Plus = 1, Strength = 1, FirstPercent = 100, HighPercent = 90, HighBelow = 1, LowPercent = 15, NoneFrom = 3 },
+            new GrindRate { Id = "grinder-plus-2", Plus = 2, Strength = 3, FirstPercent = 100, HighPercent = 90, HighBelow = 2, LowPercent = 15, NoneFrom = 4 },
+            new GrindRate { Id = "grinder-plus-3", Plus = 3, Strength = 6, FirstPercent = 100, HighPercent = 90, HighBelow = 3, LowPercent = 15, NoneFrom = 5 },
+            new GrindRate { Id = "grinder-plus-4", Plus = 4, Strength = 15, FirstPercent = 100, HighPercent = 90, HighBelow = 4, LowPercent = 15, NoneFrom = 6 },
+            new GrindRate { Id = "grinder-plus-5", Plus = 5, Strength = 20, FirstPercent = 100, HighPercent = 90, HighBelow = 5, LowPercent = 15, NoneFrom = 7 },
         };
         public static readonly Bullet[] Bullets =
         {

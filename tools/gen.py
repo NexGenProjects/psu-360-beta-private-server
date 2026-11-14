@@ -18,7 +18,7 @@ One sheet row -> one generated piece of code:
   damage_rules.json-> one number per row                               -> server/Generated/Zones.g.cs
   consumables.json -> one healing item per row                         -> server/Generated/Zones.g.cs
   stack_limits.json -> how many of an item one bag slot holds             -> server/Generated/Zones.g.cs
-  grind_rates.json -> one grind step (+n to +n+1) per row                 -> server/Generated/Zones.g.cs
+  grind_rates.json -> one grinder strength (+1 to +5) per row: its chance by grind -> server/Generated/Zones.g.cs
   art_caps.json    -> the highest skill art level each class uses        -> server/Generated/Zones.g.cs
   class_picks.json -> one class a new character can pick per row          -> server/Generated/Zones.g.cs
   levels.json      -> one level of one race and sex per row             -> server/Generated/Zones.g.cs
@@ -277,7 +277,7 @@ def gen_zones():
            '        public sealed class Restore { public string Id, Xuid, Character, Give, Name; public uint Item; public int Count; }',
            '        public sealed class Consumable { public string Name; public uint Code; public int Heal; public bool Percent, Revive; }',
            '        public sealed class StackLimit { public string Id, Prefix; public int Max; public bool NewStack; }',
-           '        public sealed class GrindRate { public string Id; public int From, To, SuccessPercent; }',
+           '        public sealed class GrindRate { public string Id; public int Plus, Strength, FirstPercent, HighPercent, HighBelow, LowPercent, NoneFrom; }',
            '        public sealed class MapDoor { public string Id, Place; public int Model, Locked, Key, ClearFlag; public float X, Y, Z, Ry; }',
            '        public sealed class Teleporter { public string Id, Place; public float X, Y, Z, Ry, ToX, ToY, ToZ, ToDir, Radius; public bool Warp; public int ShowFlag; }',
            '        public sealed class Boss { public string Id, Place; public float X, Y, Z, Ry; public int Kind, Slot, IntroEvent, Event, FlagStart, FlagDefeat, FlagEnd, SaveBit, Cutscene, LevelBonus, PartMode, HitFirst, HitLast; public float HpRate, AtpRate, DfpRate, AtaRate, EvpRate, LuckRate, ExpRate, ReportWait, MoveWait; }',
@@ -408,8 +408,9 @@ def gen_zones():
         out.append('            new StackLimit { Id = %s, Prefix = %s, Max = %d, NewStack = %s },' % (cs_str(r['id']), cs_str(r['item']), r['max'], str(r['new_stack']).lower()))
     out += ['        };', '        public const double GrindChanceWaitSeconds = %s;' % repr(float(load('grind_rates.json')['chance_wait_seconds']))]
     out += ['        public static readonly GrindRate[] GrindRates =', '        {']
-    for r in sorted(load('grind_rates.json')['rows'], key=lambda x: x['from']):
-        out.append('            new GrindRate { Id = %s, From = %d, To = %d, SuccessPercent = %d },' % (cs_str(r['id']), r['from'], r['to'], r['success_percent']))
+    for r in sorted(load('grind_rates.json')['rows'], key=lambda x: x['plus']):
+        out.append('            new GrindRate { Id = %s, Plus = %d, Strength = %d, FirstPercent = %d, HighPercent = %d, HighBelow = %d, LowPercent = %d, NoneFrom = %d },' % (
+            cs_str(r['id']), r['plus'], r['strength'], r['first_percent'], r['high_percent'], r['high_below'], r['low_percent'], r['none_from']))
     out += ['        };', '        public static readonly Bullet[] Bullets =', '        {']
     for r in sorted(load('bullets.json')['rows'], key=lambda x: x['family']):
         out.append('            new Bullet { Family = %d, AttackPercent = %d, AccuracyPercent = %d, Row = %s },' % (
