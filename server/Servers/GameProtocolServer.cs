@@ -916,7 +916,10 @@ namespace PsuServer.Servers
             var home = Zones.Maps.FirstOrDefault(m => m.Quest == quest && m.Zone == zone && m.MapId == mapId && m.Kind == "lobby");
             if (quest != s.Mission.Quest && home != null)
             {
-                var door = Zones.BlockDoors.FirstOrDefault(d => d.Place == s.Lobby?.Map.Id && d.To == home.Id);
+                // the door the player is at, when two lead to the same lobby (Fight For Food's block 4: a start door and an end door both to 4F)
+                var c = s.Character;
+                var door = Zones.BlockDoors.Where(d => d.Place == s.Lobby?.Map.Id && d.To == home.Id)
+                    .OrderBy(d => c == null ? 0 : Square(d.X - c.X) + Square(d.Y - c.Y) + Square(d.Z - c.Z)).FirstOrDefault();
                 if (door?.Ends == "cancel") CancelMission(s);
                 else FinishMission(s, home);
                 return;

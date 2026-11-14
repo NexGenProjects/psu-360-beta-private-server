@@ -462,6 +462,17 @@ namespace PsuServer.Servers
                 Log.Info(k.Id + " comes out");
                 SetFlag(k.ShowFlag);
             }
+            foreach (var pad in Zones.Teleporters.Where(x => x.Place == map.Id && ImportedMissions.PadsAfter.ContainsKey(x.Id)))
+            {
+                lock (gate)
+                {
+                    if (shown.Contains(pad.Id)) continue;
+                    if (!(spawnGroups.TryGetValue(ImportedMissions.PadsAfter[pad.Id], out var ids) && !ids.Any(id => fighters.TryGetValue(id, out var f) && f.Hp > 0))) continue;
+                    shown.Add(pad.Id);
+                }
+                Log.Info("the finish pad " + pad.Id + " comes out: " + ImportedMissions.PadsAfter[pad.Id] + " is down");
+                SetFlag(pad.ShowFlag);
+            }
             foreach (var kv in ImportedMissions.BoxFlags.Where(x => x.Key.StartsWith(map.Id + "|")))
             {
                 string box = kv.Key.Substring(map.Id.Length + 1);

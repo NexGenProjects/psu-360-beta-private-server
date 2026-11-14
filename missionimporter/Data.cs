@@ -63,8 +63,10 @@ namespace MissionImporter
         [Category("Arrive")] public float ArriveZ { get; set; }
         [Category("Arrive")] public float ArriveFacing { get; set; }
         [Category("Door"), Description("warp only: how close a player steps to use it.")] public float Radius { get; set; } = 20;
+        [Category("Door"), Description("end only: the id of an enemy group in this block. Left empty, the end door is there from the start. With a group, the way out appears only once that group is defeated: a yellow pad comes out where the group stands, and stepping on it finishes the mission.")]
+        public string AfterFight { get; set; } = "";
         [Category("Door"), Description("door only: -1 opens for anyone; 0, 1 or 2: stays shut (red) until a player has the key of that number in this block (place it with Key).")] public int OpensWithKey { get; set; } = -1;
-        public override string Label => (Kind == "warp" ? "Warp " : Kind == "door" ? "Door " : "Exit (" + Kind + ") ") + Id;
+        public override string Label => (Kind == "warp" ? "Warp " : Kind == "door" ? "Door " : "Exit (" + Kind + ") ") + Id + (Kind == "end" && !string.IsNullOrEmpty(AfterFight) ? " (after " + AfterFight + ")" : "");
     }
 
     public enum KeyAppears { WhenItsFightIsDefeated, FromTheStart, WhenItsBoxBreaks }
@@ -403,7 +405,7 @@ namespace MissionImporter
                     foreach (var d in db.All(x.Name + " - Doors"))
                         x.Doors.Add(new DoorSpot { Id = S(d, "_id"), Block = In(d, "block", 1), Kind = S(d, "kind"), X = Fl(d, "x"), Y = Fl(d, "y"), Z = Fl(d, "z"), Facing = Fl(d, "facing"), Model = In(d, "model"),
                             ArriveX = Fl(d, "arriveX"), ArriveY = Fl(d, "arriveY"), ArriveZ = Fl(d, "arriveZ"), ArriveFacing = Fl(d, "arriveFacing"), Radius = Fl(d, "radius", 20),
-                            OpensWithKey = In(d, "key", 255) <= 2 ? In(d, "key", 255) : -1 });
+                            OpensWithKey = In(d, "key", 255) <= 2 ? In(d, "key", 255) : -1, AfterFight = S(d, "afterFight") });
                     foreach (var k in Lst(m, "keys"))
                         x.Keys.Add(new KeySpot { Id = S(k, "id"), Block = In(k, "block", 1), X = Fl(k, "x"), Y = Fl(k, "y"), Z = Fl(k, "z"), Facing = Fl(k, "facing"), Number = In(k, "kind"),
                             Appears = S(k, "appears") == "start" ? KeyAppears.FromTheStart : S(k, "appears") == "box" ? KeyAppears.WhenItsBoxBreaks : KeyAppears.WhenItsFightIsDefeated,
@@ -479,6 +481,8 @@ namespace MissionImporter
                 if (k.Appears == KeyAppears.WhenItsFightIsDefeated && !m.Enemies.Any(g => g.Block == k.Block && g.Id == k.Fight)) p.Add("Key " + k.Id + " comes out after fight \"" + k.Fight + "\", which block " + k.Block + " doesn't have.");
                 if (k.Appears == KeyAppears.WhenItsBoxBreaks && !m.Boxes.Any(b => b.Block == k.Block && b.Id == k.Box)) p.Add("Key " + k.Id + " comes out of box \"" + k.Box + "\", which block " + k.Block + " doesn't have.");
             }
+            foreach (var d in m.Doors.Where(d => d.Kind == "end" && !string.IsNullOrEmpty(d.AfterFight) && !m.Enemies.Any(g => g.Block == d.Block && g.Id == d.AfterFight)))
+                p.Add("End door " + d.Id + " comes out after fight \"" + d.AfterFight + "\", which block " + d.Block + " doesn't have.");
             foreach (var d in m.Doors.Where(d => d.Kind == "door" && d.OpensWithKey >= 0 && !m.Keys.Any(k => k.Block == d.Block && k.Number == d.OpensWithKey)))
                 p.Add("Door " + d.Id + " waits on key " + d.OpensWithKey + ", but block " + d.Block + " has no key " + d.OpensWithKey + " (fine if you want that: the server's end doors that open when the mission clears are so).");
             foreach (var blk in m.Boxes.GroupBy(b => b.Block))
@@ -571,7 +575,7 @@ namespace MissionImporter
                 Fill(m.Name + " - Enemies", m.Enemies.Select(g => (object)D("_id", g.Id, "block", g.Block, "x", g.X, "y", g.Y, "z", g.Z, "facing", g.Facing, "wake", g.Wake, "walk", g.Walk, "fromBox", g.FromBox ?? "",
                     "enemies", g.Enemies.Select(e => (object)D("enemy", e.Enemy, "count", e.Count)).ToList())).ToList());
                 Fill(m.Name + " - Doors", m.Doors.Select(d => (object)D("_id", d.Id, "block", d.Block, "kind", d.Kind, "x", d.X, "y", d.Y, "z", d.Z, "facing", d.Facing, "model", d.Model,
-                    "arriveX", d.ArriveX, "arriveY", d.ArriveY, "arriveZ", d.ArriveZ, "arriveFacing", d.ArriveFacing, "radius", d.Radius, "key", d.OpensWithKey < 0 ? 255 : d.OpensWithKey)).ToList());
+                    "arriveX", d.ArriveX, "arriveY", d.ArriveY, "arriveZ", d.ArriveZ, "arriveFacing", d.ArriveFacing, "radius", d.Radius, "key", d.OpensWithKey < 0 ? 255 : d.OpensWithKey, "afterFight", d.Kind == "end" ? d.AfterFight ?? "" : "")).ToList());
                 Fill(m.Name + " - Rewards", m.Rewards.Select((r, i) => (object)D("_id", r.Rank + "-" + i, "rank", r.Rank, "item", r.Item.ToLowerInvariant(), "name", r.Name)).ToList());
 
                 // the server's own boxes list, kept once as it was before the first save over it, for Restore server's original

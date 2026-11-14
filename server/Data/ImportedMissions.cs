@@ -93,11 +93,17 @@ namespace PsuServer.Data
             public List<(int Block, string Raw, string Id, string FromBox)> Groups = new List<(int, string, string, string)>();
             public Dictionary<string, int> BoxFlags = new Dictionary<string, int>(), SpawnFlags = new Dictionary<string, int>();
             public Dictionary<string, string> KeyBoxes = new Dictionary<string, string>();
+            public Dictionary<string, string> PadsAfter = new Dictionary<string, string>();
         }
 
         /// <summary>A box's flag when it breaks ("place|box id"), the flag an enemy group waits on (spawn id), the box a key comes out of (key id).</summary>
         public static readonly Dictionary<string, int> BoxFlags = new Dictionary<string, int>(), SpawnFlags = new Dictionary<string, int>();
         public static readonly Dictionary<string, string> KeyBoxes = new Dictionary<string, string>();
+        /// <summary>A finish pad (an end door's "after fight") and the enemy group whose fall brings it out (pad id -> spawn id).</summary>
+        public static readonly Dictionary<string, string> PadsAfter = new Dictionary<string, string>();
+        /// <summary>The flag a finish pad waits on (under the boxes' break flags, past the keys' 64-78); how far above its place the end door's own goal goes, out of reach on foot.</summary>
+        public const int FinishPadFlag = 80;
+        const float HiddenGoalLift = 100;
         const int FirstBreakFlag = 96, LastBreakFlag = 127, FirstKeyShowFlag = 64;
         /// <summary>Show flags of pieced keys: 67 + number x 4 + piece (67-78), under the boxes' break flags.</summary>
         const int FirstPieceShowFlag = 67, MaxKeyPieces = 4;
@@ -255,6 +261,7 @@ namespace PsuServer.Data
                 if (!uint.TryParse(item, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out uint code)) throw new Exception("reward " + Text(w, "_id") + ": item \"" + item + "\" is not an item code");
                 r.Rewards.Add(new Zones.Reward { Mission = slug, Rank = Text(w, "rank"), Code = code, Name = Text(w, "name") });
             }
+            FinishAfterFights(db.All(name + " - Doors"), r);
             KeysAndReleases(m, r, slug, null, new HashSet<string>());
             CounterAndPeople(m, r, name, slug, city);
             return r;
@@ -269,6 +276,35 @@ namespace PsuServer.Data
         {
             int k = I(d, "key", otherwise);
             return k >= 0 && k <= 2 ? k : 255;
+        }
+
+        /// <summary>
+        /// End doors that come out after a fight (creator 2026-11-14: "after he's killed it can spawn the finish zone for the mission on top of you"):
+        /// the door's "afterFight" names an enemy group of its block. A goal can't wait on a flag, so the end door's goal goes up out of reach and a
+        /// yellow pad, hidden until the group's last enemy falls (FinishPadFlag), appears where the group stood and sends the player into the goal,
+        /// which finishes the mission as Plains Overlord's pad onto po-4-end does (creator's run 2026-11-13: the area change came 1.2 s after the pad).
+        /// </summary>
+        static void FinishAfterFights(IEnumerable<Dictionary<string, object>> doors, Rows r)
+        {
+            foreach (var d in doors.Where(x => Text(x, "kind") == "end" && Text(x, "afterFight").Length > 0))
+            {
+                int block = I(d, "block");
+                string fight = Text(d, "afterFight"), place = block >= 1 && block <= r.Maps.Count ? r.Maps[block - 1].Id : null;
+                var g = r.Groups.FirstOrDefault(x => x.Block == block && x.Raw == fight);
+                var spawn = g.Id == null ? null : r.Spawns.FirstOrDefault(s => s.Id == g.Id);
+                if (spawn == null)
+                {
+                    Log.Warn("imported missions: end door " + Text(d, "_id") + " comes out after fight \"" + fight + "\", which block " + block + " doesn't have: it is there from the start");
+                    continue;
+                }
+                float x = F(d, "x"), z = F(d, "z");
+                var goal = r.BlockDoors.Where(b => b.Place == place && b.Ends == "finish").OrderBy(b => (b.X - x) * (b.X - x) + (b.Z - z) * (b.Z - z)).First();
+                goal.Y += HiddenGoalLift;
+                var pad = new Zones.Teleporter { Id = goal.Id + "-pad", Place = place, X = spawn.X, Y = spawn.Y, Z = spawn.Z, Ry = 0, ToX = goal.X, ToY = goal.Y, ToZ = goal.Z, ToDir = goal.Ry,
+                    Radius = 20, Warp = true, ShowFlag = FinishPadFlag };
+                r.Teleporters.Add(pad);
+                r.PadsAfter[pad.Id] = spawn.Id;
+            }
         }
 
         /// <summary>
@@ -588,6 +624,7 @@ namespace PsuServer.Data
                 if (!uint.TryParse(item, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out uint code)) throw new Exception("reward " + Text(w, "_id") + ": item \"" + item + "\" is not an item code");
                 r.Rewards.Add(new Zones.Reward { Mission = slug, Rank = Text(w, "rank"), Code = code, Name = Text(w, "name") });
             }
+            FinishAfterFights(db.All(name + " - Doors"), r);
             KeysAndReleases(m, r, slug, Zones.Keys.Where(x => oldPlaces.Contains(x.Place)).ToList(), oldPlaces);
             CounterAndPeople(m, r, name, slug, city);
 
@@ -626,6 +663,7 @@ namespace PsuServer.Data
             foreach (var kv in r.BoxFlags) BoxFlags[kv.Key] = kv.Value;
             foreach (var kv in r.SpawnFlags) SpawnFlags[kv.Key] = kv.Value;
             foreach (var kv in r.KeyBoxes) KeyBoxes[kv.Key] = kv.Value;
+            foreach (var kv in r.PadsAfter) PadsAfter[kv.Key] = kv.Value;
             ImportedRewards.AddRange(r.Rewards);
             npcs.AddRange(r.Npcs);
         }

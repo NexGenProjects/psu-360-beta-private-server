@@ -229,7 +229,12 @@ for bi, b in enumerate(mission['blocks']):
 last = [b for b in mission['blocks'] if any(e['place'] == b['place'] for e in mission['enemies'])][-1]
 enter(last['zone'], last['mapId'], 0)
 groups = [e for e in mission['enemies'] if e['place'] == last['place']]
+FINISH_PAD_FLAG = 80
+pads = [d for d in mission['doors'] if d['place'] == last['place'] and d['kind'] == 'warp' and d['id'].endswith('-pad')]
+before_fight = len(seen)
 for gi, grp in enumerate(groups):
+    if pads and flag_set(FINISH_PAD_FLAG, before_fight):
+        raise SystemExit('the finish pad came out before its fight was down')
     for w in grp['waves']:
         for x in w['enemies']:
             for n in range(x['count']):
@@ -243,4 +248,28 @@ quiet(1.0)
 if not any(cmd(p) == '0C09' for p in seen):
     raise SystemExit('the last block fights are down but the mission did not clear')
 print('mission cleared')
+if pads:
+    # an end door that comes out after a fight (2026-11-14): its pad shows once the fight is down and sends the player into the finish
+    pad = pads[0]
+    if not flag_set(FINISH_PAD_FLAG, before_fight):
+        raise SystemExit('the finish pad did not come out when its fight was down')
+    walk(*pad['at'][0::2])
+    e = packet(0xF, 0xA, 112)
+    e[0x68:0x6A] = struct.pack('<H', 14)
+    g.sendall(e)
+    got = until(g, '0503')
+    to = struct.unpack('<3f', got[0x44:0x50])
+    if any(abs(a - b) > 0.5 for a, b in zip(to, pad['arrive'])):
+        raise SystemExit('the finish pad sent the player to %s, not %s' % (to, pad['arrive']))
+    end = next(d for d in mission['doors'] if d['place'] == last['place'] and d['kind'] == 'end')
+    if abs(end['at'][1] - pad['arrive'][1]) > 0.5 or abs(end['at'][0] - pad['arrive'][0]) > 0.5:
+        raise SystemExit('the finish pad does not lead into the end door %s' % end['id'])
+    print('finish pad %s came out at %s and sent the player into the end door at %s' % (pad['id'], pad['at'], pad['arrive']))
+    home = next(z for z in mission['blocks'] if z['place'] == last['place'])
+    q = packet(8, 7, 60)                    # what the game sends inside the end door: the finish lobby (counterbot.py does the same)
+    q[0x2C:0x30] = struct.pack('<I', 1100000)
+    q[0x30:0x36] = struct.pack('<HHH', 3, 4, 0)
+    g.sendall(q)
+    until(g, '0236')
+    print('through the end door: mission finished')
 print('PASS')
