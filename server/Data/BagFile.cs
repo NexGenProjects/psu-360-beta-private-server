@@ -423,8 +423,14 @@ namespace PsuServer.Data
         {
             var tail = Hex(DetailOf(code)?.Tail, TailBytes);
             if (code >> 24 != WeaponType && code >> 24 != LineType && StackMax(code) > 1) W.U16(tail, StackAt, (ushort)StackMax(code));
+            if (item != null && item.Grind > 0 && code >> 24 == WeaponType)
+            {
+                tail[GrindAt] = (byte)(tail[GrindAt] & 0x0F | Math.Min(item.Grind, MaxGrinds) << 4);
+                W.U16(tail, PpFullAt, (ushort)Math.Min(MaxStat, R.U16(tail, PpFullAt) + GrindPp(item)));       // what each grind added (823D9FA8): full PP (item +0xE)
+                W.U16(tail, PpNowAt, R.U16(tail, PpFullAt));
+                W.U16(tail, GrindAtpAt, (ushort)Math.Min(MaxStat, GrindAtp(item)));                               // and attack (item +0x10, added to the weapon's attack by 823E1928)
+            }
             if (ppUsed > 0) W.U16(tail, PpNowAt, (ushort)Math.Max(0, R.U16(tail, PpFullAt) - ppUsed));
-            if (item != null && item.Grind > 0 && code >> 24 == WeaponType) tail[GrindAt] = (byte)(tail[GrindAt] & 0x0F | Math.Min(item.Grind, MaxGrinds) << 4);
             var known = c != null && code >> 24 == WeaponType ? SetOn(c, code, item) : null;
             var art = known == null ? null : ArtOf(known.Code);
             if (art != null)
@@ -448,7 +454,13 @@ namespace PsuServer.Data
         static bool IsGun(uint code) { uint family = code >> FamilyShift & 0xFF; return code >> 24 == WeaponType && family >= FirstGunFamily && family < FirstGunFamily + GunFamilies; }
 
         // A weapon's grind: the high half of item data +0x12 = tail +6 (823DF580; the low half is its rank, 823DF250). How far it can go is detail +0x15 (823E2DD8).
-        const int GrindAt = 6, DMaxGrind = 0x15, MaterialAt = 8, MaxGrinds = 10;
+        const int GrindAt = 6, GrindAtpAt = 4, DMaxGrind = 0x15, MaterialAt = 8, MaxGrinds = 10, MaxStat = 9999;
+        public const int GrinderType = 0x0F;        // grinders (823E10A0: itemRefineParam row code[2]: rank in the low 3 bits, strength above)
+
+        /// <summary>What a weapon's grinds added: the first Grind bytes of its row's +0x2C list (full PP) or +0x36 list (attack), item_details grind_pp / grind_atp.</summary>
+        static int GrindSum(string steps, int grind) { var b = Hex(steps, MaxGrinds); int sum = 0; for (int i = 0; i < Math.Min(grind, MaxGrinds); i++) sum += b[i]; return sum; }
+        public static int GrindPp(BagItem item) { return item.Grind <= 0 ? 0 : GrindSum(DetailOf((uint)item.Code)?.GrindPp, item.Grind); }
+        public static int GrindAtp(BagItem item) { return item.Grind <= 0 ? 0 : GrindSum(DetailOf((uint)item.Code)?.GrindAtp, item.Grind); }
 
         public static int Rank(uint code) { return Hex(DetailOf(code)?.Tail, TailBytes)[GrindAt] & 0x0F; }
         public static int MaxGrind(uint code) { return Math.Min((int)DetailData(code)[DMaxGrind], MaxGrinds); }
@@ -485,7 +497,9 @@ namespace PsuServer.Data
             return seconds <= 0 ? 0 : PpFull(code) * tickSeconds / seconds;
         }
 
-        public static int PpLeft(BagItem item) { return Math.Max(0, PpFull((uint)item.Code) - item.PpUsed); }
+        public static int PpLeft(BagItem item) { return Math.Max(0, PpFull(item) - item.PpUsed); }
+        /// <summary>A weapon's full PP with what its grinds added.</summary>
+        public static int PpFull(BagItem item) { return Math.Min(MaxStat, PpFull((uint)item.Code) + GrindPp(item)); }
 
         /// <summary>The weapon an attack takes PP from and how much, the way 823D9638 picks it: an art comes from the weapon in hand, a shot from the gun. A plain swing costs nothing.</summary>
         public static BagItem PpSpender(Character c, int kind, int step, bool gunDrawn, out int cost)
@@ -893,7 +907,7 @@ namespace PsuServer.Data
             {
                 int family = (int)(code >> 16 & 0xFF), need = d[DNeedStat];
                 string power = need == 3 ? "tp" : "atp", needs = need < NeedStats.Length ? NeedStats[need] : "stat " + need;
-                int ppFull = PpFull(code);
+                int ppFull = PpFull(item);
                 o["ppNow"] = Math.Max(0, ppFull - item.PpUsed);
                 o["ppMax"] = ppFull;
                 o["ppSecondsToFill"] = DetailOf(code)?.PpSeconds ?? 0;
@@ -931,6 +945,7 @@ namespace PsuServer.Data
             {
                 o["classBits"] = U16(d, DClasses).ToString("x4");
                 o["grind"] = item.Grind;
+                o["grindAtp"] = GrindAtp(item);
                 o["grindMax"] = MaxGrind(code);
             }
             if (cat != null && cat.Sell > 0) words.Add("Sells for " + cat.Sell + " Meseta.");
@@ -1003,7 +1018,7 @@ namespace PsuServer.Data
             var known = artWeapon != null || set != null && ArtOf(set.Code).Bullet ? set : null;      // a skill on an art hit; a bullet on every shot of its gun
             var artRow = known == null ? null : ArtRow(ArtOf(known.Code), UsableLevel(c, known));
             int? artAttack = artRow == null ? (int?)null : R.U16(artRow, 0), artAccuracy = artRow == null ? (int?)null : R.U16(artRow, 2);
-            return new Combat.Stats { Atp = (row.Stats[StatAtp] + R.U16(w, AttackAt)) * (artAttack ?? shot?.AttackPercent ?? Percent) / Percent,
+            return new Combat.Stats { Atp = (row.Stats[StatAtp] + R.U16(w, AttackAt) + (weapon == null ? 0 : GrindAtp(weapon))) * (artAttack ?? shot?.AttackPercent ?? Percent) / Percent,
                 Ata = (row.Stats[StatAta] + R.U16(w, AccuracyAt)) * (artAccuracy ?? shot?.AccuracyPercent ?? Percent) / Percent,
                 Dfp = row.Stats[StatDfp] + R.U16(l, DefenceAt), Evp = row.Stats[StatEvp] + R.U16(l, EvasionAt), Luck = row.Stats[StatLuck] };
         }

@@ -91,7 +91,7 @@ def weapon(code):
             equip[4 + i * 2:6 + i * 2] = le16(u16(d, rows + i * 2))
     equip[0xC] = row[4] | (0x80 if row[0x15] else 0)
     equip[0xD], equip[0xE], equip[0xF] = row[0], row[1], row[2]
-    return bytes(detail), bytes(tail), bytes(equip)
+    return bytes(detail), bytes(tail), bytes(equip), row[0x2C:0x36], row[0x36:0x40]
 
 
 def line(code):
@@ -141,7 +141,23 @@ def stackable():
     return bytes(0x18), bytes(tail), bytes(0x10)
 
 
-READERS = {1: weapon, 2: line, 3: consumable}
+def grinder(code):
+    """A grinder (type 0x0F; 823E10A0 reads itemRefineParam row code[2], 2 bytes): stack limit, then rank (low 3 bits: 1 C, 2 B, 3 A, 4 S;
+    item +0x12 low half, 823DF220) and strength (the rest, below 21: item +0x14, each point 5% less failure in 823D82B8). The grind menu
+    takes a grinder of the weapon's rank or higher (823595E0)."""
+    d, root = game('itemRefineParam*.ynr')
+    count, table = u32(d, root), u32(d, root + 4)
+    if code[2] >= count:
+        return None
+    stack, packed = d[table - (table - FIRST_TABLE) + code[2] * 2:][:2]
+    tail = bytearray(0x14)
+    tail[0:2] = le16(stack)
+    tail[6] = packed & 7
+    tail[8] = packed >> 3 if packed >> 3 < 0x15 else 0
+    return bytes(0x18), bytes(tail), bytes(0x10)
+
+
+READERS = {1: weapon, 2: line, 3: consumable, 0x0F: grinder}
 codes = {r['item'] for name in ('starter_gear', 'enemy_drops', 'box_drops', 'mission_rewards', 'shop_items', 'item_catalog') for r in load(name)['rows']}      # item_catalog: every item, so one copied from the unused items' database into a counter works
 variants = sorted({r['variant'] for r in load('class_stats')['rows']})
 for r in load('starter_gear')['rows']:
@@ -153,14 +169,15 @@ for text in sorted(codes):
     if code[0] == 0x12:
         continue
     got = READERS[code[0]](code) if code[0] in READERS else stackable()
+    grind_pp, grind_atp = (got[3], got[4]) if got is not None and len(got) > 3 else (bytes(10), bytes(10))
     if got is None:
         print('no row for', text)
         continue
-    rows.append({'id': 'item-' + text, 'item': text, 'detail': got[0].hex(), 'tail': got[1].hex(), 'equip': got[2].hex(), 'pp_seconds': pp_seconds(bytes.fromhex(text)), 'source': 'ga_ItemParam.nbl, by tools/item_details.py'})
+    rows.append({'id': 'item-' + text, 'item': text, 'detail': got[0].hex(), 'tail': got[1].hex(), 'equip': got[2].hex(), 'pp_seconds': pp_seconds(bytes.fromhex(text)), 'grind_pp': grind_pp.hex(), 'grind_atp': grind_atp.hex(), 'source': 'ga_ItemParam.nbl, by tools/item_details.py'})
 with open(os.path.join(SHEETS, 'item_details.json'), 'w', encoding='utf-8', newline='\n') as f:
     json.dump({'sheet': 'item_details',
-               'about': "What the game needs to know about each item, worked out from the player's own item tables by tools/item_details.py. One row = one item code, generated into Zones.ItemDetails. detail: the 0x18 bytes after an item's name in 0A0A, 0A02 and 0106; its classes (+0xC), race and sex (+0xE) and rank (+0x13) decide what may equip it (823E24E0), and it holds the numbers the menu shows. tail: the item's own bytes from +0xC: PP or stack limit first; a stack limit of 0 makes the game reject the item (823DF680). equip: the 0x10 bytes of the 0105 equip reply. pp_seconds: how long a weapon takes to recover from empty.",
-               'columns': ['id', 'item', 'detail', 'tail', 'equip', 'pp_seconds', 'source'], 'rows': rows}, f, indent=1)
+               'about': "What the game needs to know about each item, worked out from the player's own item tables by tools/item_details.py. One row = one item code, generated into Zones.ItemDetails. detail: the 0x18 bytes after an item's name in 0A0A, 0A02 and 0106; its classes (+0xC), race and sex (+0xE) and rank (+0x13) decide what may equip it (823E24E0), and it holds the numbers the menu shows. tail: the item's own bytes from +0xC: PP or stack limit first; a stack limit of 0 makes the game reject the item (823DF680). equip: the 0x10 bytes of the 0105 equip reply. pp_seconds: how long a weapon takes to recover from empty. grind_pp, grind_atp: a weapon's 10 grind steps (its row +0x2C and +0x36): a successful grind from +n adds byte n of each to its full PP (item +0xE, tail +2) and its attack (item +0x10, tail +4), as the offline server does (823D9FA8); 00s for anything else.",
+               'columns': ['id', 'item', 'detail', 'tail', 'equip', 'pp_seconds', 'grind_pp', 'grind_atp', 'source'], 'rows': rows}, f, indent=1)
     f.write('\n')
 print(len(rows), 'rows')
 for r in rows:

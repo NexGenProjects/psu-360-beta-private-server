@@ -289,7 +289,7 @@ def gen_zones():
            '        public sealed class ClassRow { public int Race, Sex, Job, Variant, HpRate, RaceRate; public int[] StatRates; }',
            '        public sealed class Drop { public string Group, Name, Tier; public int Roll, Amount; public uint Code; public float Percent; }',
            '        public sealed class Reward { public string Mission, Rank, Name; public uint Code; }',
-           '        public sealed class ItemDetail { public uint Code; public string Detail, Tail, Equip; public int PpSeconds; }',
+           '        public sealed class ItemDetail { public uint Code; public string Detail, Tail, Equip, GrindPp, GrindAtp; public int PpSeconds; }',
            '        public sealed class RankTime { public string Rank; public int MinScore, MissionPoints; }',
            '        public sealed class ScoreRow { public string Id, Label, Kind; public int Points, Step, Limit; }',
            '        public sealed class ClassLevel { public int Job, Level, Points, HpRate; public int[] StatRates, RaceRates; }',
@@ -389,7 +389,7 @@ def gen_zones():
         out.append('            new Reward { Mission = %s, Rank = %s, Code = 0x%s, Name = %s },' % (cs_str(r['mission']), cs_str(r['rank']), r['item'], cs_str(r['name'])))
     out += ['        };', '        public static readonly ItemDetail[] ItemDetails =', '        {']
     for r in load('item_details.json')['rows']:
-        out.append('            new ItemDetail { Code = 0x%s, Detail = %s, Tail = %s, Equip = %s, PpSeconds = %d },' % (r['item'], cs_str(r['detail']), cs_str(r['tail']), cs_str(r['equip']), r['pp_seconds']))
+        out.append('            new ItemDetail { Code = 0x%s, Detail = %s, Tail = %s, Equip = %s, PpSeconds = %d, GrindPp = %s, GrindAtp = %s },' % (r['item'], cs_str(r['detail']), cs_str(r['tail']), cs_str(r['equip']), r['pp_seconds'], cs_str(r['grind_pp']), cs_str(r['grind_atp'])))
     out += ['        };', '        public static readonly int[][] WeaponRanks =', '        {']
     for r in load('weapon_ranks.json')['rows']:
         out.append('            new[] { %s },' % ', '.join(str(v) for v in r['ranks']))

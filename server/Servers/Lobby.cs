@@ -737,30 +737,30 @@ namespace PsuServer.Servers
         const int GrindMenu = 5, GrindAskChance = 1, NoChance = 0xFFFF, ChanceOutOf = 10000;
         const byte ActGrind = 8;
 
-        /// <summary>Whether a 0105 is a grind: action 8 (which is also "use") on a weapon, while the player is at a grind counter (shops.json menu 5).</summary>
+        /// <summary>Whether a 0105 is a grind: action 8, "use", of a grinder (the offline server's 823D9FA8 grinds when the used item is type 0x0F), on the weapon at +0x37.</summary>
         public bool IsGrind(Session s, byte[] p)
         {
-            if (ItemAction.Action(p) != ActGrind || s.Shop == null || s.Shop.Menu != GrindMenu) return false;
-            var material = s.Character.Items.FirstOrDefault(i => (uint)i.Id == ItemAction.ItemId(p));
-            return material != null && material.Type == BagFile.WeaponType;
+            if (ItemAction.Action(p) != ActGrind) return false;
+            var grinder = s.Character.Items.FirstOrDefault(i => (uint)i.Id == ItemAction.ItemId(p));
+            return grinder != null && grinder.Type == BagFile.GrinderType;
         }
 
-        /// <summary>The weapon being ground and the material weapon, by their bag slots, when they may be ground together (the checks the grind menu makes, 82359E00 and 823595E0).</summary>
+        /// <summary>The weapon being ground (by its bag slot) and the grinder, when the grinder may grind it (the checks of the grind menu, 82359E00 and 823595E0, and of the offline server, 823D9FA8): a weapon not equipped, below its limit, and a grinder of its rank or higher.</summary>
         (BagItem Weapon, BagItem Material, string Why) GrindPair(Session s, int weaponSlot, BagItem material)
         {
             var items = s.Character.Items;
             var weapon = weaponSlot >= 0 && weaponSlot < items.Count ? items[weaponSlot] : null;
             string why = weapon == null || material == null ? "no such item"
-                : weapon == material ? "the same weapon twice"
-                : weapon.Type != BagFile.WeaponType || material.Type != BagFile.WeaponType ? "not two weapons"
-                : weapon.Equipped != 0 || material.Equipped != 0 ? "one of them is equipped"
+                : weapon.Type != BagFile.WeaponType ? weapon.Name + " isn't a weapon"
+                : material.Type != BagFile.GrinderType || material.Count <= 0 ? material.Name + " isn't a grinder"
+                : weapon.Equipped != 0 ? weapon.Name + " is equipped"
                 : weapon.Grind >= BagFile.MaxGrind((uint)weapon.Code) ? weapon.Name + " is at its limit, +" + weapon.Grind
                 : BagFile.Rank((uint)material.Code) < BagFile.Rank((uint)weapon.Code) ? material.Name + " is a lower rank than " + weapon.Name
                 : null;
             return (weapon, material, why);
         }
 
-        /// <summary>The grind menu asks the chance before its confirm (0A09 kind 1: the material's slot, the weapon's slot). The answer is out of 10000.</summary>
+        /// <summary>The grind menu asks the chance before its confirm (0A09 kind 1: the grinder's slot, the weapon's slot). The answer is out of 10000.</summary>
         public void GrindQuestion(Session s, byte[] p)
         {
             byte kind = GrindAsk.Kind(p), materialSlot = GrindAsk.Material(p);
@@ -778,8 +778,8 @@ namespace PsuServer.Servers
         }
 
         /// <summary>
-        /// A grind (0105 action 8 from the grind menu's confirm: +0x34 the material's slot, +0x37 the weapon's slot, +0x38 the material's id). The
-        /// material is used up; a success takes the weapon up one grind, a failure leaves it as it was (game_patch grind-keep-on-fail). The answer
+        /// A grind (0105 action 8 from the grind menu's confirm: +0x34 the grinder's slot, +0x37 the weapon's slot, +0x38 the grinder's id). One
+        /// grinder is used up; a success takes the weapon up one grind (its full PP and attack with it), a failure leaves it as it was (game_patch grind-keep-on-fail). The answer
         /// (0105 action 0xD) carries the weapon's bytes, which the game copies over its own on a success.
         /// </summary>
         public void Grind(Session s, byte[] p)
@@ -797,11 +797,11 @@ namespace PsuServer.Servers
             {
                 int chance = BagFile.GrindChance(weapon, material);
                 success = dice.Next(ChanceOutOf) < chance;
-                c.Items.Remove(material);
+                if (--material.Count <= 0) c.Items.Remove(material);         // one grinder of the stack (the game takes 1 off, 82359978)
                 if (success) weapon.Grind++;
                 storage.Save(s.Account);
                 Log.Info(c.Name + " ground " + weapon.Name + " with " + material.Name + " (" + chance / 100.0 + "% chance): "
-                    + (success ? "it worked, now +" + weapon.Grind : "it failed, still +" + weapon.Grind) + "; " + material.Name + " used up");
+                    + (success ? "it worked, now +" + weapon.Grind + " (attack +" + BagFile.GrindAtp(weapon) + ", full PP " + BagFile.PpFull(weapon) + ")" : "it failed, still +" + weapon.Grind) + "; one " + material.Name + " used, " + Math.Max(0, material.Count) + " left");
             }
             var block = weapon != null ? BagFile.NativeBlock(c, weapon) : new byte[GrindResult.WeaponSize];
             s.Conn.Send(GrindResult.Build(s.Lid, s.Gid, s.Gid, s.Lid, ItemAction.Slot(p), (byte)(success ? 1 : 0), ItemAction.ItemId(p), block));
@@ -1057,7 +1057,7 @@ namespace PsuServer.Servers
             if (cast != null) { s.Cast = cast; s.CastAt = DateTime.UtcNow; }
             if (weapon != null && cost > 0)
             {
-                weapon.PpUsed = Math.Min(BagFile.PpFull((uint)weapon.Code), weapon.PpUsed + cost);
+                weapon.PpUsed = Math.Min(BagFile.PpFull(weapon), weapon.PpUsed + cost);
                 SendPp(s, weapon);
                 storage.Save(s.Account);
                 Log.Info(s.Character.Name + " spent " + cost + " PP from " + weapon.Name + ", " + BagFile.PpLeft(weapon) + " left");
