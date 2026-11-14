@@ -12,9 +12,6 @@ namespace PsuServer.Servers
     /// <summary>Per-connection state on the login and game ports.</summary>
     public sealed class Session
     {
-        /// <summary>The bag as the game numbers it (item +0x22), by item id: its place when the bag last went out. The game keeps those numbers when an item goes (creator's 2026-11-14 grind: slot 19 was their Sabra, not the grinder after it), and numbers a new one with its item count (8224B360). Lobby.SlotItem keeps it up to date.</summary>
-        public Dictionary<long, int> BagSlots;
-
         public Conn Conn;
         public uint Gid;
         public uint AuthKey;
@@ -826,7 +823,7 @@ namespace PsuServer.Servers
                 s.ClassPicked = false;          // the game's own copy of the block and bag still has the old class: they go again before the room loads
                 s.BagHeld = false;              // the new class's bag must reach the game (its 0A0A blanks the ids until an 0A06); the old copy stays until the next trip
                 s.Conn.Send(CharacterDetails.Build(0xFFFF, s.Gid, BagFile.CharBlock(c), new byte[CharacterDetails.FlagsSize], c.Options.Length > 0 ? Convert.FromBase64String(c.Options) : new byte[CharacterDetails.OptionsSize]));
-                s.Conn.Send(Bag.Build(0xFFFF, s.Gid, BagFile.Data(c))); s.BagSlots = Lobby.SlotsOf(c);
+                s.Conn.Send(Bag.Build(0xFFFF, s.Gid, BagFile.Data(c)));
             }
             s.Lobby.Enter(s);
         }
@@ -1071,7 +1068,7 @@ namespace PsuServer.Servers
             var options = c.Options.Length > 0 ? Convert.FromBase64String(c.Options) : new byte[CharacterDetails.OptionsSize];
             s.Conn.Send(LevelLimit.Build(0xFFFF, s.Gid, (ushort)BagFile.LevelLimitNow));
             s.Conn.Send(CharacterDetails.Build(0xFFFF, s.Gid, BagFile.CharBlock(c), new byte[CharacterDetails.FlagsSize], options));
-            s.Conn.Send(Bag.Build(0xFFFF, s.Gid, BagFile.Data(c))); s.BagSlots = Lobby.SlotsOf(c);
+            s.Conn.Send(Bag.Build(0xFFFF, s.Gid, BagFile.Data(c)));
             s.Conn.Send(CharacterLoadEnd.Build(s.Gid));
             Lobby.TellLevels(s);
         }

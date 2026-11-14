@@ -771,33 +771,22 @@ namespace PsuServer.Servers
             return grinder != null && grinder.Type == BagFile.GrinderType;
         }
 
-        /// <summary>A bag's numbers as the game gives them when it arrives: its order.</summary>
-        public static Dictionary<long, int> SlotsOf(Character c)
-        {
-            var slots = new Dictionary<long, int>();
-            for (int i = 0; i < c.Items.Count; i++) slots[c.Items[i].Id] = i;
-            return slots;
-        }
-
         /// <summary>
-        /// The item in one of the game's bag slots (item +0x22), one that passes want when two share the number. The game numbers its bag
-        /// when it arrives, keeps those numbers when an item goes, and gives a new item its item count (8224B360 -> 8224C0A0): the server
-        /// follows that in Session.BagSlots (gone items out first, then new ones in bag order). With no numbers yet, the bag's order now.
+        /// The item in one of the game's bag slots (item +0x22, what the grind menu sends): its place in the bag. The game numbers its bag in
+        /// order and closes the gap when an item goes, as the server's list does (creator's 2026-11-14 17:53 grinds: each grinder used moved the
+        /// Sword after it down one, 0x2C, 0x2B, 0x2A...). 0.6.134-0.6.140 kept the numbers past a removal, read from runs where the game had
+        /// dropped the grind result and never removed its grinder; after a grind that worked they were one off and named the grinder.
         /// </summary>
-        static BagItem SlotItem(Session s, int slot, Func<BagItem, bool> want)
+        static BagItem SlotItem(Session s, int slot)
         {
             var items = s.Character.Items;
-            if (s.BagSlots == null) return slot >= 0 && slot < items.Count ? items[slot] : null;
-            foreach (var gone in s.BagSlots.Keys.Where(id => !items.Any(i => i.Id == id)).ToList()) s.BagSlots.Remove(gone);
-            foreach (var added in items.Where(i => !s.BagSlots.ContainsKey(i.Id)).ToList()) s.BagSlots[added.Id] = s.BagSlots.Count;
-            var named = items.Where(i => s.BagSlots[i.Id] == slot).ToList();
-            return named.FirstOrDefault(want) ?? named.FirstOrDefault();
+            return slot >= 0 && slot < items.Count ? items[slot] : null;
         }
 
         /// <summary>The weapon being ground (by its bag slot) and the grinder, when the grinder may grind it (the checks of the grind menu, 82359E00 and 823595E0, and of the offline server, 823D9FA8): a weapon not equipped, below its limit, and a grinder of its rank or higher.</summary>
         (BagItem Weapon, BagItem Material, string Why) GrindPair(Session s, int weaponSlot, BagItem material)
         {
-            var weapon = SlotItem(s, weaponSlot, i => i.Type == BagFile.WeaponType);
+            var weapon = SlotItem(s, weaponSlot);
             string why = weapon == null || material == null ? "no such item"
                 : weapon.Type != BagFile.WeaponType ? weapon.Name + " isn't a weapon"
                 : material.Type != BagFile.GrinderType || material.Count <= 0 ? material.Name + " isn't a grinder"
@@ -817,7 +806,7 @@ namespace PsuServer.Servers
                 Log.Info(s.Character.Name + " sent 0A09 kind " + kind + ", not a grind question; not answered: " + BitConverter.ToString(p, 0x2C, Math.Min(p.Length - 0x2C, 8)).Replace("-", ""));
                 return;
             }
-            var (weapon, material, why) = GrindPair(s, GrindAsk.Target(p), SlotItem(s, materialSlot, i => i.Type == BagFile.GrinderType));
+            var (weapon, material, why) = GrindPair(s, GrindAsk.Target(p), SlotItem(s, materialSlot));
             int chance = why == null ? BagFile.GrindChance(weapon, material) : NoChance;
             var answer = GrindChance.Build(s.Lid, s.Gid, s.Gid, kind, materialSlot, (ushort)chance);
             System.Threading.Tasks.Task.Delay(TimeSpan.FromSeconds(Zones.GrindChanceWaitSeconds)).ContinueWith(_ =>      // the menu's progress bar runs until the answer comes
@@ -1198,7 +1187,6 @@ namespace PsuServer.Servers
                 return true;
             }
             s.Conn.Send(Bag.Build(BagLid, s.Gid, BagFile.Data(s.Character)));
-            s.BagSlots = SlotsOf(s.Character);
             s.Conn.Send(BagIds.Build(s.Lid, s.Gid, s.Gid, BagFile.Ids(s.Character)));
             s.BagHeld = true;
             s.BagStale = false;

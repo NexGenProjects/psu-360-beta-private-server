@@ -111,11 +111,11 @@ print('to 2F   ', trip(g, 192, 34.7, -520))
 print('doorway ', trip(g, *DOOR['at']))
 talk(COUNTER)
 
-# the trip here sent a fresh bag, so the game numbers it in order: Handgun 0, Monomates 1, the grinder 2. Dropping the Monomates here
-# leaves the grinder at 2 in the game (it keeps its numbers), while it is the server's second item now (the creator's 2026-11-14 case)
+# the trip here sent a fresh bag, so the game numbers it in order: Handgun 0, Monomates 1, the grinder 2. Dropping the Monomates
+# closes the gap in the game as in the server's list (creator's 2026-11-14 17:53 grinds: each item used moved the ones after it down one)
 ids = [i['Id'] for i in bag()]
 mono = next(i for i in bag() if i['Code'] == MONOMATE)
-s_slot, g_slot = ids.index(handgun['Id']), ids.index(grinder['Id'])
+before = ids.index(grinder['Id'])
 q = packet(1, 5, 76)
 q[0x34], q[0x35], q[0x37] = ids.index(mono['Id']), 5, 3
 q[0x38:0x3C] = struct.pack('<I', mono['Id'])
@@ -123,9 +123,10 @@ q[0x3C:0x4C] = struct.pack('<Ifff', mono['Count'], -2000.0, 0.0, 0.0)
 g.sendall(q)
 until(g, '0105')
 ids = [i['Id'] for i in bag()]
-print('dropped the Monomates: the server lists the grinder %d, the game still names it %d' % (ids.index(grinder['Id']), g_slot))
-if ids.index(grinder['Id']) == g_slot:
-    raise SystemExit("this test needs the game's numbers to differ from the server's order")
+s_slot, g_slot = ids.index(handgun['Id']), ids.index(grinder['Id'])
+if g_slot != before - 1:
+    raise SystemExit('after dropping the Monomates the grinder should move from %d to %d, it is %d' % (before, before - 1, g_slot))
+print('dropped the Monomates: the grinder moved from %d to %d, as in the game' % (before, g_slot))
 kind, chance = ask(s_slot, s_slot)
 if (kind, chance) != (1, 0xFFFF):
     raise SystemExit('the Handgun as its own grinder should get 0xFFFF, got kind %d chance %d' % (kind, chance))
