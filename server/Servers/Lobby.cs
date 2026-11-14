@@ -855,7 +855,7 @@ namespace PsuServer.Servers
                 Log.Info(c.Name + " ground " + weapon.Name + " with " + material.Name + " (" + chance / 100.0 + "% chance): "
                     + (success ? "it worked, now +" + weapon.Grind + " (attack +" + BagFile.GrindAtp(weapon) + ", full PP " + BagFile.PpFull(weapon) + ")" : "it failed: the " + weapon.Name + " +" + weapon.Grind + " broke and is gone") + "; one " + material.Name + " used, " + Math.Max(0, material.Count) + " left");
             }
-            var block = weapon != null ? BagFile.NativeBlock(c, weapon) : new byte[GrindResult.WeaponSize];
+            var block = weapon != null ? BagFile.WireBlock(c, weapon) : new byte[GrindResult.WeaponSize];
             s.Conn.Send(GrindResult.Build(s.Lid, s.Gid, s.Gid, s.Lid, ItemAction.Slot(p), (byte)(success ? 1 : 0), ItemAction.ItemId(p), block));
         }
 

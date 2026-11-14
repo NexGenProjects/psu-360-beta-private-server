@@ -5,7 +5,7 @@ Colony Grinder Room, talks to a grind counter, asks the chance (0A09 kind 1, aft
 its own grinder gets 0xFFFF, the Grinder C +1 on the Handgun 10000 at +0) and grinds (0105 action 8, the grinder used on the Handgun).
 Slots are the game's numbers (the creator's 2026-11-14 run): a trip sends a fresh bag, numbered in order; an item that goes keeps the
 others' numbers, so after dropping the Monomates in the room the grinder is the game's 2 but the server's second item.
-The answer (0105 action 0xD) must carry the Handgun's own bytes, big-endian, at +1 with its first grind step added to its full PP and
+The answer (0106 action 0xD) must carry the Handgun's own bytes as a bag entry does (id, count, PP little-endian), at +1 with its first grind step added to its full PP and
 attack; the grinder is used up and the Handgun's +1 is saved, and after a new login the bag shows it, the attack, and its limit of 10.
 usage: python -I tools/grindbot.py <account json holding a character> [host]"""
 import json, os, struct, sys, time
@@ -159,15 +159,17 @@ if os.environ.get('PSU_TEST_GRIND_FAIL') == '1':
     g.close()
     print('grinding ok')
     sys.exit(0)
-got_id, got_code = struct.unpack('>II', block[:8])
-pp_now, pp_full, atp = struct.unpack('>HHH', block[0xC:0x12])
+# the game unpacks 0106 with 82217EA8: 822057E0 on +0x3C swaps the id, the count and the tail's first three u16s, as for a bag entry
+got_id, = struct.unpack('<I', block[:4])
+got_code, = struct.unpack('>I', block[4:8])
+pp_now, pp_full, atp = struct.unpack('<HHH', block[0xC:0x12])
 base_pp = struct.unpack('<H', bytes.fromhex(DETAIL['%08x' % HANDGUN]['tail'])[2:4])[0]
 want_pp, want_atp = base_pp + steps(HANDGUN, 'grind_pp')[0], steps(HANDGUN, 'grind_atp')[0]
 if p[0x36] != 1 or struct.unpack('<I', p[0x38:0x3C])[0] != grinder['Id'] or got_id != handgun['Id'] or got_code != HANDGUN or block[0x12] >> 4 != 1 \
         or pp_full != want_pp or pp_now != want_pp or atp != want_atp:
     raise SystemExit('grind answer: success %d, grinder %x, weapon %x code %08x grind %d, PP %d/%d (want %d), attack +%d (want %d)' % (
         p[0x36], struct.unpack('<I', p[0x38:0x3C])[0], got_id, got_code, block[0x12] >> 4, pp_now, pp_full, want_pp, atp, want_atp))
-print('ground: success, the answer carries Handgun %x +%d (rank %d, PP %d/%d, attack +%d, big-endian): ok' % (got_id, block[0x12] >> 4, block[0x12] & 0xF, pp_now, pp_full, atp))
+print('ground: success, the answer carries Handgun %x +%d (rank %d, PP %d/%d, attack +%d, as a bag entry): ok' % (got_id, block[0x12] >> 4, block[0x12] & 0xF, pp_now, pp_full, atp))
 items = bag()
 s = next((i for i in items if i['Id'] == handgun['Id']), None)
 if any(i['Id'] == grinder['Id'] for i in items) or s is None or s.get('Grind') != 1:

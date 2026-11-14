@@ -479,16 +479,20 @@ namespace PsuServer.Data
             return Math.Max(0, Math.Min(10000, percent * 100));
         }
 
-        /// <summary>An item's 0x20 bytes as the game holds them in memory, for a reply it copies without swapping (0105 action 0xD, 82218568): the id, count and the tail's first three u16s big-endian (the ones 822057E0 swaps).</summary>
-        public static byte[] NativeBlock(Character c, BagItem item)
+        /// <summary>
+        /// An item's 0x20 bytes as a bag entry carries them (the network's byte order), for the grind result (S2C 0106 action 0xD): its unpacker
+        /// 82217EA8 runs 822057E0 on +0x3C, which swaps the id, the count and the tail's first three u16s and leaves the code's bytes, as for 0A0A.
+        /// 0.6.137-0.6.139 sent them in the game's own order (as if 0105's unpacker, which swaps only +0x38): the id came out 0x76100000, the game
+        /// found no such weapon and played the failure (823594A0(0)), deleting its own copy (creator 2026-11-14: "it shows the animation of the game
+        /// failing for grinding even when the weapon succeeds").
+        /// </summary>
+        public static byte[] WireBlock(Character c, BagItem item)
         {
             var b = new byte[ItemBytes];
-            W.U32Be(b, 0, (uint)item.Id);
+            W.U32(b, 0, (uint)item.Id);
             W.U32Be(b, 4, (uint)item.Code);
-            W.U32Be(b, 8, (uint)item.Count);
-            var tail = Tail((uint)item.Code, item.PpUsed, c, item);
-            for (int i = 0; i < 6; i += 2) { byte lo = tail[i]; tail[i] = tail[i + 1]; tail[i + 1] = lo; }
-            W.Bytes(b, TailAt, tail, TailBytes);
+            W.U32(b, 8, (uint)item.Count);
+            W.Bytes(b, TailAt, Tail((uint)item.Code, item.PpUsed, c, item), TailBytes);
             return b;
         }
 
