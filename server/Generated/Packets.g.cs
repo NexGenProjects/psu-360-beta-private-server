@@ -1575,10 +1575,10 @@ namespace PsuServer.Generated
         }
     }
 
-    /// <summary>grind-result (0105 S2C, static). Client handler 82237A28. The answer to a grind (C2S 0105 action 8 sent by 82246628 from the grind menu's confirm 82359540: +0x34 the material's slot, +0x37 the weapon's slot, +0x38 the material's id). Action 0xD goes to 82237A28 for the player's own character: MaterialId and the weapon (Weapon's first word) must be in the bag; Success != 0 copies Weapon's 0x20 bytes over the weapon's item data (id, code, count, then its 0x14 bytes), as they are: 82218568 swaps only +0x38 for this action, so Weapon is big-endian. Then 823594A0 shows success (state 9) or failure (10); 82359978 removes the material from the game's bag</summary>
+    /// <summary>grind-result (0106 S2C, static). Client handler 82236D90. The answer to a grind (C2S 0105 action 8 sent by 82246628 from the grind menu's confirm 82359540: +0x34 the material's slot, +0x37 the weapon's slot, +0x38 the material's id). It goes as 0106 (creator 2026-11-14, 'its hanging and not showing the progress bar'): 0105's handler 82236888 has no case 0xD and drops it, which left the menu in state 8 (grindwatch: 8 and never 9); 0106's handler 82236D90 sends action 0xD to 82237A28 for a character whose +0x1C & 0x4000400 is set (the player's is 0x02010D00). MaterialId and the weapon (Weapon's first word) must be in the bag; Success != 0 copies Weapon's 0x20 bytes over the weapon's item data (id, code, count, then its 0x14 bytes), as they are: 82218568 swaps only +0x38 for this action, so Weapon is big-endian. Then 823594A0 runs the bar (822C2878, state 9 success / 10 failure, the grinding sound every 10 ticks) and shows the result; 82359978 removes the material from the game's bag</summary>
     public static class GrindResult
     {
-        public const byte Category = 0x01, Sub = 0x05, Channel = 3;
+        public const byte Category = 0x01, Sub = 0x06, Channel = 3;
         public const int Size = 92;
         public static byte[] Build(ushort lid, uint destGid, uint gid, uint playerLid, byte slot, byte success, uint materialId, byte[] weapon)
         {

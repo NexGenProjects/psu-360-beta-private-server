@@ -2402,7 +2402,7 @@ namespace PsuServer.Generated
             new StackLimit { Id = "dimate", Prefix = "03010100", Max = 30, NewStack = false },
             new StackLimit { Id = "trimate", Prefix = "03010200", Max = 25, NewStack = false },
         };
-        public const double GrindChanceWaitSeconds = 3.0;
+        public const double GrindChanceWaitSeconds = 0.0;
         public static readonly GrindRate[] GrindRates =
         {
             new GrindRate { Id = "grind-1", From = 0, To = 1, SuccessPercent = 100 },

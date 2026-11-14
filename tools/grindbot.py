@@ -133,12 +133,12 @@ print('the Handgun as a grinder: no chance (0xFFFF): ok')
 t0 = time.time()
 kind, chance = ask(g_slot, s_slot)
 waited = time.time() - t0
-if (kind, chance) != (1, 10000) or not 2.5 <= waited <= 4.5:
-    raise SystemExit('Handgun +0 with a Grinder C +1 should be 10000 after about 3 s, got kind %d chance %d after %.1f s' % (kind, chance, waited))
-print('Handgun +0 with the Grinder C +1: chance %d of 10000, after %.1f s (the progress bar): ok' % (chance, waited))
+if (kind, chance) != (1, 10000) or waited > 1.0:
+    raise SystemExit('Handgun +0 with a Grinder C +1 should be 10000 at once, got kind %d chance %d after %.1f s' % (kind, chance, waited))
+print('Handgun +0 with the Grinder C +1: chance %d of 10000, after %.1f s: ok' % (chance, waited))
 
 g.sendall(item_packet(g_slot, 8, grinder['Id'], s_slot))
-p, _ = until(g, '0105')
+p, _ = until(g, '0106')         # 0106, not 0105: the game's 0105 handler has no grind case and dropped it (the menu hung, no bar)
 if p[0x35] != 0xD or len(p) < 0x5C:
     raise SystemExit('grind answer is action %d, %d bytes' % (p[0x35], len(p)))
 block = p[0x3C:0x5C]

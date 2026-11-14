@@ -5,7 +5,8 @@ usage: python -I tools/peek.py dump <guest address> [bytes]      hex dump
        python -I tools/peek.py run [seconds]                       the run's timers while the game plays
        python -I tools/peek.py spawners                          each TEnemyGateway: where it is and what state it's in
        python -I tools/peek.py enemies                           each enemy object: its kind and every position-like field
-       python -I tools/peek.py reward [seconds]                  the mission result's reward window and class window, as they change"""
+       python -I tools/peek.py reward [seconds]                  the mission result's reward window and class window, as they change
+       python -I tools/peek.py grind [seconds]                   the grind menu (TWeaponCustomShop 829047FC) as it changes: state, the bar, its result"""
 import ctypes, struct, sys
 from ctypes import wintypes as w
 
@@ -172,3 +173,16 @@ elif cmd == 'reward':       # mission manager 828FA458: +0x2A4 window parts (1 m
             print('  record', now[1], flush=True)
             seen = now
         time.sleep(0.1)
+elif cmd == 'grind':        # TWeaponCustomShop at 829047FC: +0x2E8 state (8 waits for the result, 9/10 the bar then success/failure, 0xC/0xE the chance), +0x2A0 the bar (822C2878, 828F96CC its maker), +0x2EC its clock, +0x2F0 sounds, +0x2E4 success
+    import time
+    seen = None
+    for _ in range(int(float(sys.argv[2]) * 20) if len(sys.argv) > 2 else 1):
+        m = u32(0x829047FC) or 0
+        now = (hex(m), u32(m + 0x2E8) if m else '-', (read(m + 0x2A0, 8) or b'').hex() if m else '-', u32(m + 0x2E4) if m else '-',
+               u32(m + 0x2F0) if m else '-', hex(u32(0x828F96CC) or 0), hex(u32(m + 0x2DC) or 0) if m else '-', hex(u32(m + 0x2E0) or 0) if m else '-')
+        if now != seen:
+            clock = f32s(m + 0x2EC, 1) if m else '-'
+            print(time.strftime('%H:%M:%S'), 'menu', now[0], 'state', now[1], 'bar', now[2], 'success', now[3], 'sounds', now[4], 'clock', clock,
+                  'bar maker', now[5], 'weapon', now[6], 'grinder', now[7], flush=True)
+            seen = now
+        time.sleep(0.05)
