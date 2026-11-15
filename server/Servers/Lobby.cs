@@ -36,7 +36,8 @@ namespace PsuServer.Servers
         readonly Storage storage;
         readonly Dictionary<uint, Fighter> fighters = new Dictionary<uint, Fighter>();  // a mission's HP, by the game's object id
         readonly Random dice = new Random();
-        static readonly bool GrindAlwaysFails = Environment.GetEnvironmentVariable("PSU_TEST_GRIND_FAIL") == "1";     // practice servers only (tools/grindbot.py's failure run)
+        static readonly bool GrindAlwaysFails = Environment.GetEnvironmentVariable("PSU_TEST_GRIND_FAIL") == "1",
+            GrindAlwaysCritical = Environment.GetEnvironmentVariable("PSU_TEST_GRIND_CRITICAL") == "1";     // practice servers only (tools/grindbot.py's failure run)
         readonly Dictionary<uint, Ground> ground = new Dictionary<uint, Ground>();      // what lies on the floor, by the id the game knows it by
         Loot.Copy loot = Loot.TakeCopy();               // this instance's own loot tables: a mission's come from its rows in the database
         public Loot.Copy Drops { get { return loot; } set { loot = value; } }
@@ -791,7 +792,7 @@ namespace PsuServer.Servers
                 : weapon.Type != BagFile.WeaponType ? weapon.Name + " isn't a weapon"
                 : material.Type != BagFile.GrinderType || material.Count <= 0 ? material.Name + " isn't a grinder"
                 : weapon.Equipped != 0 ? weapon.Name + " is equipped"
-                : weapon.Grind >= BagFile.MaxGrind((uint)weapon.Code) ? weapon.Name + " is at its limit, +" + weapon.Grind
+                : weapon.Grind >= BagFile.MaxGrind(weapon) ? weapon.Name + " is at its limit, +" + weapon.Grind
                 : BagFile.Rank((uint)material.Code) < BagFile.Rank((uint)weapon.Code) ? material.Name + " is a lower rank than " + weapon.Name
                 : null;
             return (weapon, material, why);
@@ -827,7 +828,7 @@ namespace PsuServer.Servers
             var c = s.Character;
             var material = c.Items.FirstOrDefault(i => (uint)i.Id == ItemAction.ItemId(p));
             var (weapon, _, why) = GrindPair(s, ItemAction.Arg2(p), material);
-            bool success = false;
+            bool success = false, critical = false;
             if (why != null)
             {
                 Log.Info(c.Name + " can't grind " + (weapon?.Name ?? "slot " + ItemAction.Arg2(p)) + " with " + (material?.Name ?? "item " + ItemAction.ItemId(p).ToString("x")) + ": " + why + "; the bag goes again");
@@ -836,16 +837,29 @@ namespace PsuServer.Servers
             else
             {
                 int chance = BagFile.GrindChance(weapon, material);
-                success = !GrindAlwaysFails && dice.Next(ChanceOutOf) < chance;
+                // a critical success first (grind_rates critical_*): it always succeeds, adds more attack and lifts the limit for good
+                critical = !GrindAlwaysFails && (GrindAlwaysCritical || dice.NextDouble() * 100 < Zones.GrindCriticalPercent);
+                success = critical || !GrindAlwaysFails && dice.Next(ChanceOutOf) < chance;
+                if (critical)
+                {
+                    weapon.CritAtp += BagFile.GrindAtpStep(weapon, weapon.Grind) * (Zones.GrindCriticalAtpTimes - 1);
+                    weapon.GrindLimit = Math.Max(weapon.GrindLimit, Zones.GrindCriticalLimit);
+                    if (BagFile.MeleeWithElement(weapon)) weapon.CritElement += Zones.GrindCriticalElementPercent;     // melee only (creator 2026-11-14)
+                }
                 if (--material.Count <= 0) c.Items.Remove(material);         // one grinder of the stack (the game takes 1 off, 82359978)
                 if (success) weapon.Grind++;
                 else c.Items.Remove(weapon);            // the beta's rule (creator 2026-11-14): a failed grind breaks the weapon; the game deletes it too
                 storage.Save(s.Account);
                 Log.Info(c.Name + " ground " + weapon.Name + " with " + material.Name + " (" + chance / 100.0 + "% chance): "
-                    + (success ? "it worked, now +" + weapon.Grind + " (attack +" + BagFile.GrindAtp(weapon) + ", full PP " + BagFile.PpFull(weapon) + ")" : "it failed: the " + weapon.Name + " +" + weapon.Grind + " broke and is gone") + "; one " + material.Name + " used, " + Math.Max(0, material.Count) + " left");
+                    + (critical ? "CRITICAL SUCCESS, now +" + weapon.Grind + " of " + BagFile.MaxGrind(weapon) + " (attack +" + BagFile.GrindAtp(weapon) + ", full PP " + BagFile.PpFull(weapon) + ", element " + BagFile.ElementPercent(weapon) + "%)" : success ? "it worked, now +" + weapon.Grind + " (attack +" + BagFile.GrindAtp(weapon) + ", full PP " + BagFile.PpFull(weapon) + ")" : "it failed: the " + weapon.Name + " +" + weapon.Grind + " broke and is gone") + "; one " + material.Name + " used, " + Math.Max(0, material.Count) + " left");
             }
             var block = weapon != null ? BagFile.WireBlock(c, weapon) : new byte[GrindResult.WeaponSize];
             s.Conn.Send(GrindResult.Build(s.Lid, s.Gid, s.Gid, s.Lid, ItemAction.Slot(p), (byte)(success ? 1 : 0), ItemAction.ItemId(p), block));
+            if (critical)
+            {
+                Say(s, "Critical success! " + weapon.Name + " +" + weapon.Grind + ": its limit is now +" + BagFile.MaxGrind(weapon) + (BagFile.MeleeWithElement(weapon) ? ", element " + BagFile.ElementPercent(weapon) + "%" : "") + ".");
+                if (!BagSoon(s)) SendBag(s);        // the new limit is in the item's details, which only the bag carries
+            }
         }
 
         void ShopRefuse(Session s, byte kind, uint param)

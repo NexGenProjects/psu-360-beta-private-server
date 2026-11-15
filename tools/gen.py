@@ -407,6 +407,9 @@ def gen_zones():
     for r in load('stack_limits.json')['rows']:
         out.append('            new StackLimit { Id = %s, Prefix = %s, Max = %d, NewStack = %s },' % (cs_str(r['id']), cs_str(r['item']), r['max'], str(r['new_stack']).lower()))
     out += ['        };', '        public const double GrindChanceWaitSeconds = %s;' % repr(float(load('grind_rates.json')['chance_wait_seconds']))]
+    gr = load('grind_rates.json')
+    out += ['        public const double GrindCriticalPercent = %s;' % repr(float(gr['critical_percent'])),
+            '        public const int GrindCriticalLimit = %d, GrindCriticalAtpTimes = %d, GrindCriticalElementPercent = %d;' % (gr['critical_limit'], gr['critical_atp_times'], gr['critical_element_percent'])]
     out += ['        public static readonly GrindRate[] GrindRates =', '        {']
     for r in sorted(load('grind_rates.json')['rows'], key=lambda x: x['plus']):
         out.append('            new GrindRate { Id = %s, Plus = %d, Strength = %d, FirstPercent = %d, HighPercent = %d, HighBelow = %d, LowPercent = %d, NoneFrom = %d },' % (

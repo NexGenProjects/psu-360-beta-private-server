@@ -7,6 +7,8 @@ Slots are the game's numbers (the creator's 2026-11-14 run): a trip sends a fres
 others' numbers, so after dropping the Monomates in the room the grinder is the game's 2 but the server's second item.
 The answer (0106 action 0xD) must carry the Handgun's own bytes as a bag entry does (id, count, PP little-endian), at +1 with its first grind step added to its full PP and
 attack; the grinder is used up and the Handgun's +1 is saved, and after a new login the bag shows it, the attack, and its limit of 10.
+PSU_TEST_GRIND_FAIL=1 on the server: the Handgun breaks and is gone. PSU_TEST_GRIND_CRITICAL=1: a critical success, on a Dagger (melee, element
+20%) bought at GRM Weapons with the Handgun and four Monomates sold: double the attack step, limit 15, element 22%, still so at a new login.
 usage: python -I tools/grindbot.py <account json holding a character> [host]"""
 import json, os, struct, sys, time
 
@@ -19,7 +21,12 @@ COUNTER = next(s for s in sheet('shops') if s['place'] == 'colony-grinder')
 GRM_ITEMS = next(s for s in sheet('shops') if s['id'] == 'grm-items')
 DOOR = next(e for e in sheet('exits') if e['id'] == 'colony-grinder-door')
 DETAIL = {r['item']: r for r in sheet('item_details')}
-SABER, HANDGUN, SHIELD, MONOMATE, GRINDER = 0x01090000, 0x01140000, 0x02010000, 0x03010000, 0x0F010000
+SABER, HANDGUN, SHIELD, MONOMATE, GRINDER, DAGGER = 0x01090000, 0x01140000, 0x02010000, 0x03010000, 0x0F010000, 0x010A0000
+GRM_WEAPONS = next(s for s in sheet('shops') if s['id'] == 'grm-weapons')
+CRITICAL = os.environ.get('PSU_TEST_GRIND_CRITICAL') == '1'       # the server set to make every grind a critical success
+RATES = json.load(open(os.path.join(SHEETS, 'grind_rates.json'), encoding='utf-8'))
+WEAPON = DAGGER if CRITICAL else HANDGUN
+WNAME = 'Dagger' if CRITICAL else 'Handgun'
 ITEMS_AT, ITEM_SIZE, DETAILS_AT, DETAIL_SIZE = 0x2C + 0x144, 0x24, 0x2C + 0x9B4, 0x48
 _enter = enter
 zones = []
@@ -73,7 +80,6 @@ def steps(code, column):
 
 g = login()
 items = bag()
-handgun = next(i for i in items if i['Code'] == HANDGUN)
 for it in items:
     if it['Equipped']:
         g.sendall(item_packet(0xFF, 2, it['Id']))
@@ -83,8 +89,8 @@ talk(GRM_ITEMS)
 rows = [r for r in sheet('shop_items') if r['counter'] == 'grm-items']
 shop(1, GRM_ITEMS['shop'])
 for it in bag():
-    if it['Code'] in (SABER, SHIELD):
-        p = shop(4, it['Id'], it['Count'])
+    if it['Code'] in (SABER, SHIELD) or CRITICAL and it['Code'] in (HANDGUN, MONOMATE):
+        p = shop(4, it['Id'], it['Count'] - 1 if it['Code'] == MONOMATE else it['Count'])
         if p[0x35] & 1:
             raise SystemExit('selling %s refused' % it['Name'])
         until(g, '0115')
@@ -101,6 +107,20 @@ q = packet(1, 0x0A, 0x3C)                 # leave the counter (kind 5, no answer
 q[0x34] = 5
 q[0x38:0x3C] = struct.pack('<I', GRM_ITEMS['shop'])
 g.sendall(q)
+if CRITICAL:
+    talk(GRM_WEAPONS)
+    wrows = sorted([r for r in sheet('shop_items') if r['counter'] == 'grm-weapons'], key=lambda r: r['order'])
+    shop(1, GRM_WEAPONS['shop'])
+    p = shop(2, next(k for k, r in enumerate(wrows) if r['item'] == '%08x' % DAGGER), 1)
+    if p[0x35] & 1:
+        raise SystemExit('buying a Dagger refused')
+    until(g, '0115')
+    q = packet(1, 0x0A, 0x3C)
+    q[0x34] = 5
+    q[0x38:0x3C] = struct.pack('<I', GRM_WEAPONS['shop'])
+    g.sendall(q)
+    print('sold the Handgun and four Monomates, bought a Dagger')
+handgun = next(i for i in bag() if i['Code'] == WEAPON)     # the weapon ground (the Dagger in a critical run)
 q = packet(3, 4, 0x60)
 q[0x3F] = len('/colony')
 q[0x44:0x44 + 14] = '/colony'.encode('utf-16-le')
@@ -164,18 +184,28 @@ if os.environ.get('PSU_TEST_GRIND_FAIL') == '1':
 got_id, = struct.unpack('<I', block[:4])
 got_code, = struct.unpack('>I', block[4:8])
 pp_now, pp_full, atp = struct.unpack('<HHH', block[0xC:0x12])
-base_pp = struct.unpack('<H', bytes.fromhex(DETAIL['%08x' % HANDGUN]['tail'])[2:4])[0]
-want_pp, want_atp = base_pp + steps(HANDGUN, 'grind_pp')[0], steps(HANDGUN, 'grind_atp')[0]
-if p[0x36] != 1 or struct.unpack('<I', p[0x38:0x3C])[0] != grinder['Id'] or got_id != handgun['Id'] or got_code != HANDGUN or block[0x12] >> 4 != 1 \
-        or pp_full != want_pp or pp_now != want_pp or atp != want_atp:
-    raise SystemExit('grind answer: success %d, grinder %x, weapon %x code %08x grind %d, PP %d/%d (want %d), attack +%d (want %d)' % (
-        p[0x36], struct.unpack('<I', p[0x38:0x3C])[0], got_id, got_code, block[0x12] >> 4, pp_now, pp_full, want_pp, atp, want_atp))
-print('ground: success, the answer carries Handgun %x +%d (rank %d, PP %d/%d, attack +%d, as a bag entry): ok' % (got_id, block[0x12] >> 4, block[0x12] & 0xF, pp_now, pp_full, atp))
+own = bytes.fromhex(DETAIL['%08x' % WEAPON]['tail'])
+base_pp = struct.unpack('<H', own[2:4])[0]
+want_pp, want_atp = base_pp + steps(WEAPON, 'grind_pp')[0], steps(WEAPON, 'grind_atp')[0] * (RATES['critical_atp_times'] if CRITICAL else 1)
+want_limit = RATES['critical_limit'] if CRITICAL else 10
+want_element = (own[9] + (RATES['critical_element_percent'] if CRITICAL and own[0xA] == 0 else 0)) if own[8] else 0
+if p[0x36] != 1 or struct.unpack('<I', p[0x38:0x3C])[0] != grinder['Id'] or got_id != handgun['Id'] or got_code != WEAPON or block[0x12] >> 4 != 1 \
+        or pp_full != want_pp or pp_now != want_pp or atp != want_atp or (own[8] and block[0xC + 9] != want_element):
+    raise SystemExit('grind answer: success %d, grinder %x, weapon %x code %08x grind %d, PP %d/%d (want %d), attack +%d (want %d), element %d%% (want %d)' % (
+        p[0x36], struct.unpack('<I', p[0x38:0x3C])[0], got_id, got_code, block[0x12] >> 4, pp_now, pp_full, want_pp, atp, want_atp, block[0xC + 9], want_element))
+print('ground: success, the answer carries %s %x +%d (rank %d, PP %d/%d, attack +%d, element %d%%, as a bag entry): ok' % (
+    WNAME, got_id, block[0x12] >> 4, block[0x12] & 0xF, pp_now, pp_full, atp, block[0xC + 9] if own[8] else 0))
 items = bag()
 s = next((i for i in items if i['Id'] == handgun['Id']), None)
 if any(i['Id'] == grinder['Id'] for i in items) or s is None or s.get('Grind') != 1:
     raise SystemExit('saved bag: grinder %s, Handgun %s' % ('still there' if any(i['Id'] == grinder['Id'] for i in items) else 'gone', s))
 print('saved: the grinder used up, Handgun +1: ok')
+if CRITICAL:
+    if s.get('GrindLimit') != want_limit and s.get('grindLimit') != want_limit:
+        raise SystemExit('a critical success should lift the saved limit to %d: %s' % (want_limit, s))
+    if s.get('CritElement') != want_element - own[9]:
+        raise SystemExit('a critical success on a melee weapon should save +%d element: %s' % (want_element - own[9], s))
+    print('critical success: attack +%d (twice the step), limit %d, element %d%% saved: ok' % (want_atp, want_limit, want_element))
 g.close()
 
 g = login(create=False)
@@ -188,9 +218,10 @@ for k in range(p[0x2C]):
         tail = p[at + 4 + 0xC:at + 4 + 0x20]
         limit = p[DETAILS_AT + k * DETAIL_SIZE + 0x30 + 0x15]
         full, bonus = struct.unpack('<HH', tail[2:6])
-        if tail[6] >> 4 != 1 or limit != 10 or full != want_pp or bonus != want_atp:
-            raise SystemExit('after a new login the Handgun shows +%d, limit %d, full PP %d, attack +%d' % (tail[6] >> 4, limit, full, bonus))
-        print('new login: the bag shows the Handgun +%d, full PP %d, attack +%d, limit %d: ok' % (tail[6] >> 4, full, bonus, limit))
+        shown = p[DETAILS_AT + k * DETAIL_SIZE + 0x30 + 0x10]
+        if tail[6] >> 4 != 1 or limit != want_limit or full != want_pp or bonus != want_atp or own[8] and (tail[9] != want_element or shown != want_element):
+            raise SystemExit('after a new login the %s shows +%d, limit %d, full PP %d, attack +%d, element %d%% (menu %d%%)' % (WNAME, tail[6] >> 4, limit, full, bonus, tail[9], shown))
+        print('new login: the bag shows the %s +%d, full PP %d, attack +%d, limit %d, element %d%%: ok' % (WNAME, tail[6] >> 4, full, bonus, limit, tail[9] if own[8] else 0))
         break
 else:
     raise SystemExit('no Handgun in the bag after a new login')

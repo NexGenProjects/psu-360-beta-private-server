@@ -315,6 +315,8 @@ namespace PsuServer.Data
                 W.Utf16(b, detail, item.Name, DetailNameBytes);
                 b[detail + DetailTypeAt] = (byte)item.Type;
                 W.Bytes(b, detail + DetailDataAt, DetailData((uint)item.Code), DetailBytes);
+                if (item.GrindLimit > 0 && item.Code >> 24 == WeaponType) b[detail + DetailDataAt + DMaxGrind] = (byte)MaxGrind(item);     // a critical success's limit (823E2DD8 reads it here)
+                if (item.CritElement > 0 && b[detail + DetailDataAt + DElementAt] != 0) b[detail + DetailDataAt + DElementPercentAt] = (byte)Math.Min(MaxElementPercent, b[detail + DetailDataAt + DElementPercentAt] + item.CritElement);
                 W.Bytes(b, at + SlotItemAt + TailAt, Tail((uint)item.Code, item.PpUsed, c, item), TailBytes);
             }
             return b;
@@ -425,10 +427,11 @@ namespace PsuServer.Data
             if (code >> 24 != WeaponType && code >> 24 != LineType && StackMax(code) > 1) W.U16(tail, StackAt, (ushort)StackMax(code));
             if (item != null && item.Grind > 0 && code >> 24 == WeaponType)
             {
-                tail[GrindAt] = (byte)(tail[GrindAt] & 0x0F | Math.Min(item.Grind, MaxGrinds) << 4);
+                tail[GrindAt] = (byte)(tail[GrindAt] & 0x0F | Math.Min(item.Grind, GrindNibble) << 4);
                 W.U16(tail, PpFullAt, (ushort)Math.Min(MaxStat, R.U16(tail, PpFullAt) + GrindPp(item)));       // what each grind added (823D9FA8): full PP (item +0xE)
                 W.U16(tail, PpNowAt, R.U16(tail, PpFullAt));
                 W.U16(tail, GrindAtpAt, (ushort)Math.Min(MaxStat, GrindAtp(item)));                               // and attack (item +0x10, added to the weapon's attack by 823E1928)
+                if (item.CritElement > 0 && tail[ElementAt] != 0) tail[ElementPercentAt] = (byte)Math.Min(MaxElementPercent, tail[ElementPercentAt] + item.CritElement);     // a critical's element % (item +0x15)
             }
             if (ppUsed > 0) W.U16(tail, PpNowAt, (ushort)Math.Max(0, R.U16(tail, PpFullAt) - ppUsed));
             var known = c != null && code >> 24 == WeaponType ? SetOn(c, code, item) : null;
@@ -454,16 +457,27 @@ namespace PsuServer.Data
         static bool IsGun(uint code) { uint family = code >> FamilyShift & 0xFF; return code >> 24 == WeaponType && family >= FirstGunFamily && family < FirstGunFamily + GunFamilies; }
 
         // A weapon's grind: the high half of item data +0x12 = tail +6 (823DF580; the low half is its rank, 823DF250). How far it can go is detail +0x15 (823E2DD8).
-        const int GrindAt = 6, GrindAtpAt = 4, DMaxGrind = 0x15, MaterialAt = 8, MaxGrinds = 10, MaxStat = 9999;
+        const int ElementAt = 8, ElementPercentAt = 9, DElementAt = 0xF, DElementPercentAt = 0x10, MaxElementPercent = 100;     // a weapon's element and its % (tail, and the detail the menu shows)
+        const int GrindAt = 6, GrindAtpAt = 4, DMaxGrind = 0x15, MaterialAt = 8, MaxGrinds = 10, GrindNibble = 15, MaxStat = 9999;
         public const int GrinderType = 0x0F;        // grinders (823E10A0: itemRefineParam row code[2]: rank in the low 3 bits, strength above)
 
         /// <summary>What a weapon's grinds added: the first Grind bytes of its row's +0x2C list (full PP) or +0x36 list (attack), item_details grind_pp / grind_atp.</summary>
-        static int GrindSum(string steps, int grind) { var b = Hex(steps, MaxGrinds); int sum = 0; for (int i = 0; i < Math.Min(grind, MaxGrinds); i++) sum += b[i]; return sum; }
+        /// <summary>A grind step's value (0-based): the weapon row's list has 10; past +10 (a critical's limit) the last one again.</summary>
+        static int GrindStepOf(string steps, int i) { var b = Hex(steps, MaxGrinds); return b[Math.Min(i, MaxGrinds - 1)]; }
+        static int GrindSum(string steps, int grind) { int sum = 0; for (int i = 0; i < Math.Min(grind, GrindNibble); i++) sum += GrindStepOf(steps, i); return sum; }
         public static int GrindPp(BagItem item) { return item.Grind <= 0 ? 0 : GrindSum(DetailOf((uint)item.Code)?.GrindPp, item.Grind); }
-        public static int GrindAtp(BagItem item) { return item.Grind <= 0 ? 0 : GrindSum(DetailOf((uint)item.Code)?.GrindAtp, item.Grind); }
+        /// <summary>The attack a weapon's grinds add: its row's steps, and what its critical successes added on top (BagItem.CritAtp).</summary>
+        public static int GrindAtp(BagItem item) { return item.Grind <= 0 ? 0 : GrindSum(DetailOf((uint)item.Code)?.GrindAtp, item.Grind) + item.CritAtp; }
+        /// <summary>The attack step of the grind from +grind to +grind+1.</summary>
+        public static int GrindAtpStep(BagItem item, int grind) { return GrindStepOf(DetailOf((uint)item.Code)?.GrindAtp, grind); }
+        /// <summary>A melee weapon with an element (tail +0xA shot kind 0, +8 element): the ones a critical success raises the element % of.</summary>
+        public static bool MeleeWithElement(BagItem item) { var t = Hex(DetailOf((uint)item.Code)?.Tail, TailBytes); return item.Code >> 24 == WeaponType && t[ShotKindAt] == MeleeKind && t[ElementAt] != 0; }
+        public static int ElementPercent(BagItem item) { var t = Tail((uint)item.Code, 0, null, item); return t[ElementAt] == 0 ? 0 : t[ElementPercentAt]; }
 
         public static int Rank(uint code) { return Hex(DetailOf(code)?.Tail, TailBytes)[GrindAt] & 0x0F; }
         public static int MaxGrind(uint code) { return Math.Min((int)DetailData(code)[DMaxGrind], MaxGrinds); }
+        /// <summary>A weapon's own limit: its row's, or what a critical success lifted it to.</summary>
+        public static int MaxGrind(BagItem item) { return Math.Min(GrindNibble, Math.Max(MaxGrind((uint)item.Code), item.GrindLimit)); }
 
         /// <summary>
         /// The chance a grind works, out of 10000, by the game's own formula (823D82B8): 10000 - (100 - the step's success %) x (100 - 5 x the
@@ -952,7 +966,7 @@ namespace PsuServer.Data
                 o["classBits"] = U16(d, DClasses).ToString("x4");
                 o["grind"] = item.Grind;
                 o["grindAtp"] = GrindAtp(item);
-                o["grindMax"] = MaxGrind(code);
+                o["grindMax"] = MaxGrind(item);
             }
             if (cat != null && cat.Sell > 0) words.Add("Sells for " + cat.Sell + " Meseta.");
             o["description"] = string.Join(" ", words);

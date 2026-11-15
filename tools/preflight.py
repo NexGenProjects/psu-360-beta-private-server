@@ -276,6 +276,14 @@ grinds = load('grind_rates.json')
 check_columns(grinds, 'grind_rates')
 if not isinstance(grinds.get('chance_wait_seconds'), (int, float)) or not 0 <= grinds['chance_wait_seconds'] <= 20:
     problems.append('grind_rates / chance_wait_seconds: 0 to 20 seconds')
+if not isinstance(grinds.get('critical_percent'), (int, float)) or not 0 <= grinds['critical_percent'] <= 100:
+    problems.append('grind_rates / critical_percent: 0 to 100')
+if not isinstance(grinds.get('critical_limit'), int) or not 10 <= grinds['critical_limit'] <= 15:
+    problems.append('grind_rates / critical_limit: 10 to 15 (the grind level is 4 bits)')
+if not isinstance(grinds.get('critical_element_percent'), int) or not 0 <= grinds['critical_element_percent'] <= 100:
+    problems.append('grind_rates / critical_element_percent: 0 to 100')
+if not isinstance(grinds.get('critical_atp_times'), int) or not 1 <= grinds['critical_atp_times'] <= 10:
+    problems.append('grind_rates / critical_atp_times: 1 to 10')
 grinder_strengths = sorted({int(r['tail'][16:18], 16) for r in load('item_details.json')['rows'] if str(r.get('code', r.get('item'))).lower().startswith('0f')})
 if sorted(r['strength'] for r in grinds['rows']) != grinder_strengths:
     problems.append('grind_rates: one row for each grinder strength the game has %s (item_details tail byte 8)' % grinder_strengths)
