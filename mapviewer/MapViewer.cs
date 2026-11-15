@@ -23,6 +23,7 @@ namespace NpcViewer
                 f = new MapForm(args.Length > 3 ? args[3] : null) { StartPosition = FormStartPosition.Manual, Location = new Point(-4000, -4000), ShowInTaskbar = false };
                 f.Shot = args[1];
                 f.ShotMap = args.Length > 2 ? args[2] : null;
+                f.ShotTop = args.Length > 4 && args[4] == "top";        // [top]: from above
             }
             Application.Run(f);
         }
@@ -38,11 +39,13 @@ namespace NpcViewer
         public bool Decor => Folder == "Object";          // a festival or holiday decoration set (Object/xf_ob_*.nbl), not a map
         public bool Pc;                                   // a PC version map file found in the dev folder (the PC's names are scrambled: Label says what it holds)
         public string Label = "";
-        public string Code => Pc ? "pc" : Decor ? "ob" : File.Length > 8 ? File.Substring(6, 2) : "";
+        public bool Psp;                                  // a Phantasy Star Portable map the DLC Importer put in DATA/DLC-PSP (creator 2026-11-15)
+        public string Code => Psp ? "psp" : Pc ? "pc" : Decor ? "ob" : File.Length > 8 ? File.Substring(6, 2) : "";
         public override string ToString()
         {
             string used = Places.Count > 0 ? string.Join(", ", Places.Select(p => p.Name).Distinct()) : Missions.Count > 0 ? Missions[0] : "";
             if (Decor) return "decor    " + File.Replace("xf_ob_", "") + " (event decorations)";
+            if (Psp) return "psp      " + Label + "  (" + File.Replace(".nbl", "") + ")";
             if (Pc) return "pc       " + Label + "  (" + Folder + ", " + File.Substring(0, Math.Min(8, File.Length)) + ")";
             return File.Replace("xf_sn_", "").Replace("_00", "").PadRight(8) + " " + (used.Length > 0 ? used : "(" + MapForm.AreaName(Code) + ")");
         }
@@ -82,6 +85,7 @@ namespace NpcViewer
         Point drag;
         bool dragging, dirty = true, sharpen, loadingNotes;
         public string Shot, ShotMap;
+        public bool ShotTop;
 
         public MapForm(string gameArg)
         {
@@ -170,6 +174,7 @@ namespace NpcViewer
                 case "sr": return "ruins";
                 case "ob": return "event decorations";
                 case "pc": return "PC version map";
+                case "psp": return "Phantasy Star Portable map";
                 default: return "other";
             }
         }
@@ -218,6 +223,7 @@ namespace NpcViewer
                 }
             }
             AddPcMaps(here, rows);
+            AddPspMaps(data, rows);
             if (used.Count == 0) info.Text = "Maps.json wasn't found beside the viewer, so places and missions aren't named. Start the server once to write it.";
             Fill();
             var first = rows.FirstOrDefault(r => r.File == ShotMap) ?? rows.FirstOrDefault(r => r.Places.Count > 0) ?? rows.FirstOrDefault();
@@ -225,6 +231,7 @@ namespace NpcViewer
             tick.Start();
             if (Shot != null)
             {
+                if (ShotTop) top.Checked = true;
                 Step();
                 Application.DoEvents();
                 using (var bmp = new Bitmap(Width, Height))
@@ -266,6 +273,62 @@ namespace NpcViewer
                     catch (Exception) { }
                 }
             }
+        }
+
+        /// <summary>
+        /// The PSP's maps the DLC Importer brought into DATA/DLC-PSP (models and textures in the 360's form): the files its catalog.json lists with a
+        /// scene list (nbl_scene_filelist.rel) and shapes. Labelled by the area its backdrop's name gives (sf_..._dvn_: Raffon plains...).
+        /// </summary>
+        static void AddPspMaps(string data, List<MapRow> rows)
+        {
+            string dir = Path.Combine(data, "DLC-PSP"), cat = Path.Combine(dir, "catalog.json");
+            if (!File.Exists(cat)) return;
+            try
+            {
+                var js = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
+                var root = (Dictionary<string, object>)js.DeserializeObject(File.ReadAllText(cat));
+                var found = new List<MapRow>();
+                foreach (Dictionary<string, object> f in (object[])root["files"])
+                {
+                    var inside = ((object[])f["inside"]).Select(x => x.ToString()).ToList();
+                    if (!inside.Contains("nbl_scene_filelist.rel")) continue;
+                    var shapes = inside.Where(Model.IsShape).Select(x => x.Substring(0, x.Length - 4)).ToList();
+                    if (shapes.Count == 0) continue;
+                    string rel = f["path"].ToString(), path = Path.Combine(dir, rel.Replace('/', Path.DirectorySeparatorChar));
+                    if (!File.Exists(path)) continue;
+                    found.Add(new MapRow { Path = path, File = rel.Replace("_unlisted/", ""), Folder = "DLC-PSP", Psp = true, Label = PspLabel(shapes) });
+                }
+                rows.AddRange(found.OrderBy(r => r.Label).ThenBy(r => r.File));
+            }
+            catch (Exception) { }
+        }
+
+        static string PspLabel(List<string> shapes)
+        {
+            var back = shapes.FirstOrDefault(n => (n.Contains("_dvn_") || n.Contains("_dvz_")) && !n.StartsWith("sa_")) ?? shapes.FirstOrDefault(n => n.Contains("_dvn_") || n.Contains("_dvz_")) ?? shapes.FirstOrDefault(n => n.StartsWith("sn_") || n.StartsWith("sm_")) ?? "";
+            string area = back.Length >= 2 ? back.Substring(0, 2) : "";
+            string name;
+            switch (area)
+            {
+                // named from how each looks in this viewer (creator's notes can say more): the 360's own codes sf, sk, sr, sn mean the same there
+                case "sf": name = "green plains"; break;
+                case "sk": name = "red-leaf forest"; break;
+                case "sr": name = "spiked caverns"; break;
+                case "sn": name = "ship"; break;
+                case "sd": name = "desert"; break;
+                case "sa": name = "desert crater"; break;
+                case "si": name = "dense forest"; break;
+                case "sl": name = "factory"; break;
+                case "sp": name = "space station"; break;
+                case "sc": name = "train"; break;
+                case "st": name = "red block halls"; break;
+                case "sm": name = "dark highlands"; break;
+                case "mc": name = "mushroom forest"; break;
+                default: name = "area " + (back.Length > 0 ? back : shapes[0]); break;
+            }
+            int tiles = shapes.Count(n => System.Text.RegularExpressions.Regex.IsMatch(n, @"^\d{4}$"));
+            bool boss = shapes.Any(n => n.Contains("boss"));
+            return name + (boss ? ", boss arena" : tiles > 0 ? ", " + tiles + " blocks" : "") + (back.Length > 0 && !name.Contains(back) ? "  [" + back + "]" : "");
         }
 
         /// <summary>What a PC map holds, from its shapes' names (the PC version's own words for its rooms).</summary>
@@ -314,7 +377,7 @@ namespace NpcViewer
             maps.Items.Clear();
             foreach (var r in rows)
             {
-                string hay = (r.File + " " + r.Folder + " " + AreaName(r.Code) + " " + string.Join(" ", r.Places.Select(p => p.Name + " " + p.Kind)) + " " + string.Join(" ", r.Missions)
+                string hay = (r.File + " " + r.Folder + " " + r.Label + " " + (r.Psp ? "psp portable " : "") + AreaName(r.Code) + " " + string.Join(" ", r.Places.Select(p => p.Name + " " + p.Kind)) + " " + string.Join(" ", r.Missions)
                     + " " + (notesByMap.TryGetValue(r.File, out var n) ? n : "")).ToLowerInvariant();
                 if (q.Length > 0 && !q.Split(' ').All(w => hay.Contains(w))) continue;
                 maps.Items.Add(r);
@@ -345,6 +408,7 @@ namespace NpcViewer
                     string n = f.Name;
                     // shadows, effects and separate props (placed by the zone's object list, not where the file puts them) start hidden
                     bool on = r.Decor ? !n.Contains("kage") : !(n.Contains("kage") || n.StartsWith("eff_") || n.StartsWith("ob_") || n.StartsWith("np_") || n.StartsWith("xx_rad"));     // xx_rad_radar: the minimap's own flat shape
+                    if (r.Psp && (Sky(n) || n.EndsWith("_cl.ynj"))) on = false;      // ..._cl: helper shapes set apart from the map        // the PSP's backdrops (sky domes and far rings, ..._dvn_...) are huge and close the view in: hidden at first
                     parts.Items.Add(n.Substring(0, n.Length - 4), on);
                 }
             parts.EndUpdate();
@@ -357,8 +421,9 @@ namespace NpcViewer
             loadingNotes = true;
             notes.Text = notesByMap.TryGetValue(r.File, out var nt) ? nt : "";
             loadingNotes = false;
-            info.Text = r.File + ".nbl   (" + r.Folder + ", " + AreaName(r.Code) + ")\r\n"
-                + (r.Pc ? "A PC version map from the dev folder's " + r.Folder + " folder (the 360 beta's disc doesn't have it). Its file name is the PC's scrambled one\r\n"
+            info.Text = (r.Psp ? r.File : r.File + ".nbl") + "   (" + r.Folder + ", " + AreaName(r.Code) + ")\r\n"
+                + (r.Psp ? "A Phantasy Star Portable map, brought in by the DLC Importer (models, textures and animations in the 360's form). The game doesn't load it yet\r\n"
+                    : r.Pc ? "A PC version map from the dev folder's " + r.Folder + " folder (the 360 beta's disc doesn't have it). Its file name is the PC's scrambled one\r\n"
                     : r.Decor ? "Decorations the game can put up in a city for an event. The pieces stand in a row here (in a city, the event places them)\r\n"
                     : r.Places.Count > 0 ? "Places: " + string.Join("; ", r.Places.Select(p => p.Name + " (" + p.Kind + ")")) + "\r\n" : "Not used by any place yet\r\n")
                 + (r.Missions.Count > 0 ? "Missions: " + string.Join("; ", r.Missions) + "\r\n" : "")
@@ -403,6 +468,12 @@ namespace NpcViewer
                 float x0 = box.Min(t => Math.Min(t.A.X, Math.Min(t.B.X, t.C.X))), x1 = box.Max(t => Math.Max(t.A.X, Math.Max(t.B.X, t.C.X)));
                 float y0 = box.Min(t => Math.Min(t.A.Y, Math.Min(t.B.Y, t.C.Y))), y1 = box.Max(t => Math.Max(t.A.Y, Math.Max(t.B.Y, t.C.Y)));
                 float z0 = box.Min(t => Math.Min(t.A.Z, Math.Min(t.B.Z, t.C.Z))), z1 = box.Max(t => Math.Max(t.A.Z, Math.Max(t.B.Z, t.C.Z)));
+                if (shown != null && shown.Psp && box.Count > 50)
+                {
+                    // where most of the map is (a stray far point in a PSP block would put the view miles away): the 2nd to 98th in a hundred
+                    float Q(Func<Tri, float> f, double at) { var v = box.Select(f).OrderBy(x => x).ToList(); return v[(int)(at * (v.Count - 1))]; }
+                    x0 = Q(t => t.A.X, 0.02); x1 = Q(t => t.A.X, 0.98); y0 = Q(t => t.A.Y, 0.02); y1 = Q(t => t.A.Y, 0.98); z0 = Q(t => t.A.Z, 0.02); z1 = Q(t => t.A.Z, 0.98);
+                }
                 all.Cx = (x0 + x1) / 2; all.Cy = (y0 + y1) / 2; all.Cz = (z0 + z1) / 2;
                 all.Radius = (float)Math.Sqrt((x1 - x0) * (x1 - x0) + (z1 - z0) * (z1 - z0)) / 2;
             }
@@ -430,10 +501,11 @@ namespace NpcViewer
             if (model == null || model.Tris.Count == 0) return;
             cx = model.Cx; cy = model.Cy + 16; cz = model.Cz + model.Radius * 0.6f;
             yaw = 0; pitch = -10;
-            if (shown != null && shown.Pc)              // the PC maps are big (Moatoob is thousands of units across): look down at it from above its edge, and move faster
+            if (shown != null && (shown.Pc || shown.Psp))              // the PC maps are big (Moatoob is thousands of units across): look down at it from above its edge, and move faster
             {
                 cy = model.Cy + model.Radius * 0.35f; cz = model.Cz + model.Radius * 0.9f; pitch = -22;
                 speed = Math.Max(speed, Math.Min(200f, model.Radius / 120f));
+                if (shown.Psp) { cy = model.Cy + model.Radius * 0.8f; cz = model.Cz + model.Radius * 0.55f; pitch = -50; }      // the PSP's fields: from high up and steeper, so long thin ones are in view too
             }
             dirty = true;
         }

@@ -144,7 +144,7 @@
    "platform": "psp",
    "kind": "table",
    "action": "keep",
-   "result": "data tables (little-endian); the 360's are big-endian and each table has its own layout",
+   "result": "data tables (little-endian); the 360's are big-endian and each table has its own layout. 199 PSP map files hold a scene list (nbl_scene_filelist.rel, LndBlock, LndCommon, LndEffect, LndEnemyLight, LndRoute): their shapes and textures are converted, so 182 of them (13 areas) show in the Map Viewer's PSP group (0.6.152); the tables themselves (block layout, routes, lights) stay the PSP's until the game loads PSP maps",
    "status": "later"
   },
   {
