@@ -178,11 +178,47 @@ namespace NpcViewer
         static string NameOf(Entry e) { int z = Array.IndexOf(e.Name, (byte)0); return Encoding.ASCII.GetString(e.Name, 0, z < 0 ? e.Name.Length : z); }
 
         /// <summary>A PSP package at d[at] -> the 360 package, the names inside; checked by reading it back.</summary>
+        [ThreadStatic] static int texturesOk, texturesBad;
+        static readonly System.Collections.Concurrent.ConcurrentDictionary<string, int> texWhy = new System.Collections.Concurrent.ConcurrentDictionary<string, int>();
+        static void Why(string r) => texWhy.AddOrUpdate(r, 1, (_, n) => n + 1);
+
+        /// <summary>The TMLL part's GIM textures become the 360's PVRT ones (Textures.cs), in place: names .gim -> .xvr, new subs, a new body.
+        /// One picture a texture entry, null where it could not be read (that entry is kept as it was).</summary>
+        static List<Textures.Picture> ConvertTextures(Part t)
+        {
+            var pics = new List<Textures.Picture>();
+            var body = new MemoryStream();
+            foreach (var e in t.Entries)
+            {
+                int pos = (int)e.Nums[0], size = (int)e.Nums[1];
+                Textures.Picture p = null;
+                byte[] bytes = null, sub = null;
+                if (pos >= 0 && size > 0 && pos + size <= t.Body.Length && Textures.IsGim(t.Body, pos))
+                    try { p = Textures.ReadGim(t.Body, pos, size); bytes = Textures.WritePvrt(p, e.Sub, out sub); } catch (Exception x) { p = null; Why("not read: " + x.Message); }
+                else Why("not a GIM: " + (pos + 4 <= t.Body.Length && pos >= 0 ? Encoding.ASCII.GetString(t.Body, pos, 4).Replace(" ", ".") : "outside"));
+                if (p == null) { bytes = Sub(t.Body, Math.Max(0, pos), Math.Max(0, size)); sub = e.Sub; }
+                else
+                {
+                    string n = NameOf(e);
+                    if (n.EndsWith(".gim", StringComparison.OrdinalIgnoreCase)) n = n.Substring(0, n.Length - 4) + ".xvr";
+                    e.Name = new byte[0x20];
+                    Encoding.ASCII.GetBytes(n.Length > 0x1F ? n.Substring(0, 0x1F) : n).CopyTo(e.Name, 0);
+                }
+                e.Nums = new uint[] { (uint)body.Length, (uint)bytes.Length, 0, 0 };
+                e.Sub = sub;
+                body.Write(bytes, 0, bytes.Length);
+                pics.Add(p);
+            }
+            t.Body = body.ToArray();
+            return pics;
+        }
+
         static byte[] Convert(byte[] d, int at, List<string> names, out bool same)
         {
             var m = ReadPart(d, at, 0);
             Part t = null;
             if (Encoding.ASCII.GetString(d, m.End, 4) == "TMLL") t = ReadPart(d, m.End, m.Key);
+            var pictures = t != null ? ConvertTextures(t) : null;
             byte[] ot = t != null ? WritePart(t, m.Key, null) : new byte[0];
             var nums = t != null ? new[] { (uint)A(0x20 + 0x60 * t.Entries.Count), (uint)t.Body.Length, 0u, (uint)t.Entries.Count } : new uint[4];
             var om = WritePart(m, m.Key, nums);
@@ -197,6 +233,17 @@ namespace NpcViewer
             {
                 var bt = Nbl.Read(all, om.Length, m.Key, false);
                 same = bt.Files.Select(f => f.Name).SequenceEqual(t.Entries.Select(NameOf)) && bt.Body.SequenceEqual(t.Body);
+            }
+            // the textures as the viewers read them: every converted one, within its colours' rounding
+            texturesOk = 0; texturesBad = 0;
+            if (same && pictures != null && pictures.Count > 0)
+            {
+                var read = Model.LoadTextures(all, m.Key);
+                for (int i = 0; i < pictures.Count; i++)
+                {
+                    if (pictures[i] == null) { texturesBad++; continue; }
+                    if (i < read.Count && Textures.Same(pictures[i], read[i])) texturesOk++; else { texturesBad++; Why(i < read.Count ? "read back differently" : "the viewer found fewer"); }
+                }
             }
             return all;
         }
@@ -340,7 +387,7 @@ namespace NpcViewer
                 && (only == null || f.Name.Length == 0 || f.Name.IndexOf(only, StringComparison.OrdinalIgnoreCase) >= 0)).ToList();
             // 1. convert, on every core (creator 2026-11-14: 8 cores, 16 threads, 32 GB)
             var res = new (string kind, byte[] bytes, List<string> inner, string status)[work.Count];
-            int done = 0;
+            int done = 0, texOk = 0, texBad = 0;
             System.Threading.Tasks.Parallel.For(0, work.Count, new System.Threading.Tasks.ParallelOptions { MaxDegreeOfParallelism = Environment.ProcessorCount }, i =>
             {
                 var f = work[i];
@@ -352,7 +399,12 @@ namespace NpcViewer
                     if (k == "package")
                     {
                         outBytes = Convert(d, f.At, inner, out bool same);
-                        status = "repacked for the 360 (the files inside kept as they are)";
+                        status = "repacked for the 360";
+                        if (texturesOk + texturesBad > 0)
+                        {
+                            status += ", " + texturesOk + " of " + (texturesOk + texturesBad) + " textures in the 360's form";
+                            System.Threading.Interlocked.Add(ref texOk, texturesOk); System.Threading.Interlocked.Add(ref texBad, texturesBad);
+                        }
                         if (!same) { outBytes = Sub(d, f.At, f.Size); k = "unread"; status = "repacked, but it did not read back the same: kept the PSP original"; }
                     }
                     else { outBytes = Sub(d, f.At, f.Size); status = k == "adx" ? "copied (ADX plays on the 360 as it is)" : k == "riff" ? "copied (sound in its own codec)" : k == "afs" ? "copied (a bundle inside a bundle)" : "copied"; }
@@ -425,7 +477,8 @@ namespace NpcViewer
                     if (!dry) { Directory.CreateDirectory(Path.Combine(outDir, "Movie")); File.WriteAllBytes(Path.Combine(outDir, "Movie", Path.GetFileName(m)), b); }
                 }
             var summary = new Dictionary<string, object> { { "source", src["id"] }, { "name", src["name"] }, { "disc", disc }, { "files", catalog.Count }, { "kinds", counts },
-                { "groups", groupCount }, { "named", catalog.Count(x => x["name"] != null) }, { "skipped_empty", bad } };
+                { "groups", groupCount }, { "named", catalog.Count(x => x["name"] != null) }, { "skipped_empty", bad },
+                { "textures_converted", texOk }, { "textures_kept_as_psp", texBad }, { "textures_why", texWhy.OrderByDescending(x => x.Value).Take(12).ToDictionary(x => x.Key, x => x.Value) } };
             if (!dry)
             {
                 var js = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };

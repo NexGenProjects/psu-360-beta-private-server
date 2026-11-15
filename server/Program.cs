@@ -17,7 +17,7 @@ namespace PsuServer
         {
             var settings = Settings.Load(args);
             Log.Open(Path.Combine(settings.DataDir, "server.log"));
-            Log.Info("PSU Private Server 0.6.145, data in " + settings.DataDir + ", game folder " + settings.GameDir);
+            Log.Info("PSU Private Server 0.6.146, data in " + settings.DataDir + ", game folder " + settings.GameDir);
             Melty.Init(settings.DataDir);
 
             if (Array.IndexOf(args, "--reset-profiles") >= 0)

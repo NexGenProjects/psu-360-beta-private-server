@@ -56,7 +56,7 @@
    "platform": "psp",
    "kind": "package",
    "action": "repack",
-   "result": "the 360's package form: NMLB (big-endian header, entries and pointer table, Sega Blowfish with the package's own key, uncompressed body) and its TMLB texture part; the files inside are kept as they are",
+   "result": "the 360's package form: NMLB (big-endian header, entries and pointer table, Sega Blowfish with the package's own key, uncompressed body) and its TMLB texture part (its GIM textures converted, see .gim); the other files inside are kept as they are",
    "status": "done"
   },
   {
@@ -95,9 +95,9 @@
    "ext": ".gim",
    "platform": "psp",
    "kind": "texture",
-   "action": "keep",
-   "result": "the PSP's own texture format (GIM, 24,282 inside the packages); the 360's textures are GBIX + PVRT in a package's TMLB part: a GIM to PVRT converter is the next step",
-   "status": "later"
+   "action": "convert",
+   "result": "converted to the 360's texture (dlcimporter/Textures.cs): TMLB entry renamed .xvr, sub GBIX (the PSP's) + PVRT {format, type 0x70, width, height}, body 0x20-byte header + pixels in Z order; format from the PSP's colours: RGBA5650 -> 5 (RGB565), 5551 palette -> 2 (ARGB1555), 4444 palette -> 4 (ARGB4444), 8888 -> 6 (ARGB8888); sizes not a power of two padded with clear pixels. 25,666 of the PSP's textures (2026-11-15 import), each read back by viewer/Model.cs within its colours' rounding; the 892 left are .svr textures of the other platform's models, not GIM",
+   "status": "done"
   },
   {
    "ext": ".una .unv .unr .und",

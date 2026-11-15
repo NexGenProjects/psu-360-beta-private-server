@@ -16,6 +16,8 @@
     <!-- the game's archives (NBL, Blowfish, PRS) are the NPC Model Viewer's -->
     <Compile Include="..\viewer\Archive.cs" Link="Shared\Archive.cs" />
     <Compile Include="..\viewer\BlowfishTables.cs" Link="Shared\BlowfishTables.cs" />
+    <!-- the textures are read back the way the viewers read them -->
+    <Compile Include="..\viewer\Model.cs" Link="Shared\Model.cs" />
     <!-- what it imports and how: the sheet itself (sheets/dlc_import.json) -->
     <EmbeddedResource Include="..\sheets\dlc_import.json" LogicalName="dlc_import.json" />
     <Reference Include="System.Web.Extensions" />
