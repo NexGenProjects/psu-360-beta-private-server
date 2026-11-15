@@ -1,0 +1,69 @@
+{
+ "sheet": "elements",
+ "about": "The elements and how they meet (creator 2026-11-14: 'We need to add element to the damage formula'). number: an item's element as its tail +8 and detail +0xF hold it (1-6); byte: the game's own form of it in a hit (823AB410's attacker +0x10 / target +0xF): the pair in the low 3 bits (1 Fire/Ice, 2 Lightning/Ground, 4 Light/Dark) and bit 3 the side. 823A97C0: no shared pair bit = no effect; a shared pair and a different side = opposites (2); the same side = the same element (1). 823AB410 multiplies the attack (before defence) by 1 + (attacker % + target %) / 100 for opposites and 1 - that for the same element, each % capped at 100 (823ABA50, 823AAE20). The numbers 1-6 follow PSU's usual order (Fire, Ice, Lightning, Ground, Light, Dark): the beta's weapon table holds the number, not checked against the game's icons.",
+ "columns": [
+  "id",
+  "name",
+  "number",
+  "pair",
+  "side",
+  "byte",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "fire",
+   "name": "Fire",
+   "number": 1,
+   "pair": 1,
+   "side": 0,
+   "byte": 1,
+   "source": "823A97C0 (pair & 7, side & 8); number order: PSU (Fire, Ice, Lightning, Ground, Light, Dark)"
+  },
+  {
+   "id": "ice",
+   "name": "Ice",
+   "number": 2,
+   "pair": 1,
+   "side": 8,
+   "byte": 9,
+   "source": "823A97C0 (pair & 7, side & 8); number order: PSU (Fire, Ice, Lightning, Ground, Light, Dark)"
+  },
+  {
+   "id": "lightning",
+   "name": "Lightning",
+   "number": 3,
+   "pair": 2,
+   "side": 0,
+   "byte": 2,
+   "source": "823A97C0 (pair & 7, side & 8); number order: PSU (Fire, Ice, Lightning, Ground, Light, Dark)"
+  },
+  {
+   "id": "ground",
+   "name": "Ground",
+   "number": 4,
+   "pair": 2,
+   "side": 8,
+   "byte": 10,
+   "source": "823A97C0 (pair & 7, side & 8); number order: PSU (Fire, Ice, Lightning, Ground, Light, Dark)"
+  },
+  {
+   "id": "light",
+   "name": "Light",
+   "number": 5,
+   "pair": 4,
+   "side": 0,
+   "byte": 4,
+   "source": "823A97C0 (pair & 7, side & 8); number order: PSU (Fire, Ice, Lightning, Ground, Light, Dark)"
+  },
+  {
+   "id": "dark",
+   "name": "Dark",
+   "number": 6,
+   "pair": 4,
+   "side": 8,
+   "byte": 12,
+   "source": "823A97C0 (pair & 7, side & 8); number order: PSU (Fire, Ice, Lightning, Ground, Light, Dark)"
+  }
+ ]
+}

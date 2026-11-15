@@ -21,6 +21,8 @@
     "evp_rate",
     "luck_rate",
     "exp_rate",
+    "element",
+    "element_percent",
     "source"
   ],
   "rows": [
@@ -29,7 +31,7 @@
       "name": "Pannon",
       "row": 11,
       "kind": 4,
-      "source": "EnemyLevelBaseParam.ynr level 1 x ParamPannon.ynr rates",
+      "source": "EnemyLevelBaseParam.ynr level 1 x ParamPannon.ynr rates; element: psu-clementine.com/wiki/<enemy> (element icon), fetched 2026-11-14; element_percent: not in the beta's files nor the wiki, 0 (the weapon's % alone counts)",
       "hp": 49,
       "atp": 33,
       "dfp": 11,
@@ -44,14 +46,16 @@
       "ata_rate": 0.9,
       "evp_rate": 0.8,
       "luck_rate": 1.0,
-      "exp_rate": 0.6
+      "exp_rate": 0.6,
+      "element": "dark",
+      "element_percent": 0
     },
     {
       "id": "delsaban",
       "name": "Delsaban",
       "row": 19,
       "kind": 16,
-      "source": "EnemyLevelBaseParam.ynr level 1 x ParamDelsaban.ynr rates",
+      "source": "EnemyLevelBaseParam.ynr level 1 x ParamDelsaban.ynr rates; element: psu-clementine.com/wiki/<enemy> (element icon), fetched 2026-11-14; element_percent: not in the beta's files nor the wiki, 0 (the weapon's % alone counts)",
       "hp": 70,
       "atp": 45,
       "dfp": 14,
@@ -66,14 +70,16 @@
       "ata_rate": 1.5,
       "evp_rate": 1.0,
       "luck_rate": 1.0,
-      "exp_rate": 1.0
+      "exp_rate": 1.0,
+      "element": "dark",
+      "element_percent": 0
     },
     {
       "id": "sendillan",
       "name": "Sendillan",
       "row": 26,
       "kind": 24,
-      "source": "EnemyLevelBaseParam.ynr level 1 x ParamSendillan.ynr rates",
+      "source": "EnemyLevelBaseParam.ynr level 1 x ParamSendillan.ynr rates; element: psu-clementine.com/wiki/<enemy> (element icon), fetched 2026-11-14; element_percent: not in the beta's files nor the wiki, 0 (the weapon's % alone counts)",
       "hp": 70,
       "atp": 45,
       "dfp": 14,
@@ -88,7 +94,9 @@
       "ata_rate": 1.5,
       "evp_rate": 1.0,
       "luck_rate": 1.0,
-      "exp_rate": 1.0
+      "exp_rate": 1.0,
+      "element": "dark",
+      "element_percent": 0
     },
     {
       "id": "distova",
@@ -103,14 +111,16 @@
       "luck": 100,
       "exp": 8,
       "atp_low": 0.9,
-      "source": "EnemyLevelBaseParam.ynr level 1 x ParamDistova.ynr rates",
+      "source": "EnemyLevelBaseParam.ynr level 1 x ParamDistova.ynr rates; element: psu-clementine.com/wiki/<enemy> (element icon), fetched 2026-11-14 (it shows two variants, Fire and Lightning: the first one listed); element_percent: not in the beta's files nor the wiki, 0 (the weapon's % alone counts)",
       "hp_rate": 1.0,
       "atp_rate": 1.0,
       "dfp_rate": 1.0,
       "ata_rate": 1.5,
       "evp_rate": 1.0,
       "luck_rate": 1.0,
-      "exp_rate": 1.0
+      "exp_rate": 1.0,
+      "element": "fire",
+      "element_percent": 0
     },
     {
       "id": "koltova",
@@ -125,14 +135,16 @@
       "luck": 100,
       "exp": 8,
       "atp_low": 0.9,
-      "source": "EnemyLevelBaseParam.ynr level 1 x ParamKoltova.ynr rates",
+      "source": "EnemyLevelBaseParam.ynr level 1 x ParamKoltova.ynr rates; element: psu-clementine.com/wiki/<enemy> (element icon), fetched 2026-11-14; element_percent: not in the beta's files nor the wiki, 0 (the weapon's % alone counts)",
       "hp_rate": 1.0,
       "atp_rate": 1.0,
       "dfp_rate": 1.0,
       "ata_rate": 1.5,
       "evp_rate": 1.0,
       "luck_rate": 1.0,
-      "exp_rate": 1.0
+      "exp_rate": 1.0,
+      "element": "fire",
+      "element_percent": 0
     },
     {
       "id": "polty",
@@ -147,14 +159,16 @@
       "luck": 100,
       "exp": 4,
       "atp_low": 0.9,
-      "source": "EnemyLevelBaseParam.ynr level 1 x ParamPolty.ynr rates",
+      "source": "EnemyLevelBaseParam.ynr level 1 x ParamPolty.ynr rates; element: psu-clementine.com/wiki/<enemy> (element icon), fetched 2026-11-14 (it shows two variants, Fire and Lightning: the first one listed); element_percent: not in the beta's files nor the wiki, 0 (the weapon's % alone counts)",
       "hp_rate": 0.7,
       "atp_rate": 0.75,
       "dfp_rate": 0.8,
       "ata_rate": 0.9,
       "evp_rate": 0.8,
       "luck_rate": 1.0,
-      "exp_rate": 0.6
+      "exp_rate": 0.6,
+      "element": "lightning",
+      "element_percent": 0
     },
     {
       "id": "shagreece",
@@ -169,14 +183,16 @@
       "luck": 100,
       "exp": 12,
       "atp_low": 0.9,
-      "source": "EnemyLevelBaseParam.ynr level 1 x ParamShagreece.ynr rates",
+      "source": "EnemyLevelBaseParam.ynr level 1 x ParamShagreece.ynr rates; element: psu-clementine.com/wiki/<enemy> (element icon), fetched 2026-11-14 (it shows two variants, Fire and Lightning: the first one listed); element_percent: not in the beta's files nor the wiki, 0 (the weapon's % alone counts)",
       "hp_rate": 0.7,
       "atp_rate": 1.3,
       "dfp_rate": 1.0,
       "ata_rate": 0.9,
       "evp_rate": 0.8,
       "luck_rate": 1.0,
-      "exp_rate": 1.5
+      "exp_rate": 1.5,
+      "element": "lightning",
+      "element_percent": 0
     },
     {
       "id": "vahra",
@@ -191,14 +207,16 @@
       "luck": 100,
       "exp": 8,
       "atp_low": 0.9,
-      "source": "EnemyLevelBaseParam.ynr level 1 x ParamVahra.ynr rates",
+      "source": "EnemyLevelBaseParam.ynr level 1 x ParamVahra.ynr rates; element: psu-clementine.com/wiki/<enemy> (element icon), fetched 2026-11-14 (it shows two variants, Fire and Lightning: the first one listed); element_percent: not in the beta's files nor the wiki, 0 (the weapon's % alone counts)",
       "hp_rate": 1.0,
       "atp_rate": 1.0,
       "dfp_rate": 1.0,
       "ata_rate": 1.5,
       "evp_rate": 1.0,
       "luck_rate": 1.0,
-      "exp_rate": 1.0
+      "exp_rate": 1.0,
+      "element": "lightning",
+      "element_percent": 0
     },
     {
       "id": "rappy",
@@ -213,14 +231,16 @@
       "luck": 100,
       "exp": 40,
       "atp_low": 0.5,
-      "source": "EnemyLevelBaseParam.ynr level 1 x ParamRappy.ynr rates",
+      "source": "EnemyLevelBaseParam.ynr level 1 x ParamRappy.ynr rates; element: psu-clementine.com/wiki/<enemy> (element icon), fetched 2026-11-14; element_percent: not in the beta's files nor the wiki, 0 (the weapon's % alone counts)",
       "hp_rate": 0.6,
       "atp_rate": 0.7,
       "dfp_rate": 0.7,
       "ata_rate": 0.9,
       "evp_rate": 2.1,
       "luck_rate": 1.0,
-      "exp_rate": 5.0
+      "exp_rate": 5.0,
+      "element": "light",
+      "element_percent": 0
     },
     {
       "id": "seed-vance",
@@ -242,7 +262,9 @@
       "evp_rate": 0.9,
       "luck_rate": 1.0,
       "exp_rate": 4.3,
-      "source": "EnemyLevelBaseParam.ynr level 1 x ParamSEEDVance.ynr rates (su_en_l_battery_a_unk1.nbl pos 0x39A0); EnemyText_AE kind 48, EnemyLVTable row 58 (SEED-Vance to level 49, SEED-Vitace from 50); creator 2026-11-14: Fight For Food block 4's Rappies become one seed-vance"
+      "element": "dark",
+      "element_percent": 0,
+      "source": "EnemyLevelBaseParam.ynr level 1 x ParamSEEDVance.ynr rates (su_en_l_battery_a_unk1.nbl pos 0x39A0); EnemyText_AE kind 48, EnemyLVTable row 58 (SEED-Vance to level 49, SEED-Vitace from 50); creator 2026-11-14: Fight For Food block 4's Rappies become one seed-vance; element: psu-clementine.com/wiki/<enemy> (element icon), fetched 2026-11-14; element_percent: not in the beta's files nor the wiki, 0 (the weapon's % alone counts)"
     }
   ]
 }

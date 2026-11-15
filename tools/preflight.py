@@ -251,6 +251,18 @@ for r in doors['rows']:
             problems.append('doors / %s / %s: needs %d numbers' % (r['id'], c, n))
 
 enemies = load('enemies.json')
+elements = load('elements.json')
+check_columns(elements, 'elements')
+if sorted(r['number'] for r in elements['rows']) != list(range(1, 7)):
+    problems.append('elements: one row for each item element number 1 to 6')
+for r in elements['rows']:
+    if r['pair'] not in (1, 2, 4) or r['side'] not in (0, 8) or r['byte'] != r['pair'] | r['side']:
+        problems.append('elements / %s: pair 1, 2 or 4, side 0 or 8, byte = pair | side' % r['id'])
+for r in enemies['rows']:
+    if r.get('element', '') not in [e['id'] for e in elements['rows']] + ['']:
+        problems.append('enemies / %s / element: "%s" is not an elements row (or "" for none)' % (r['id'], r.get('element')))
+    if not 0 <= r.get('element_percent', -1) <= 100:
+        problems.append('enemies / %s / element_percent: 0 to 100' % r['id'])
 check_columns(enemies, 'enemies')
 enemy_ids = {r['id']: r for r in enemies['rows']}
 enemy_levels = load('enemy_levels.json')

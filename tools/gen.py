@@ -266,7 +266,7 @@ def gen_zones():
            '        public sealed class Obj { public string Id, Place, Kind; public int Class, Type, I, Entry; public float X, Y, Z, Rx, Ry, Rz; }',
            '        public sealed class Exit { public string Id, Place, To; public float X, Z, Radius, Low, ToX, ToY, ToZ, ToDir; }',
            '        public sealed class Door { public string Id, Place, Only; public int Counter, Entry, Anim; public float X, Y, Z, Rx, Ry, Rz, BackX, BackY, BackZ, BackDir; public float[] Box, Move, CameraBox, CameraMove; }',
-           '        public sealed class Enemy { public string Id, Name; public int Row, Kind, Hp, Atp, Dfp, Ata, Evp, Luck, Exp; public float AtpLow, HpRate, AtpRate, DfpRate, AtaRate, EvpRate, LuckRate, ExpRate; }',
+           '        public sealed class Enemy { public string Id, Name; public int Row, Kind, Hp, Atp, Dfp, Ata, Evp, Luck, Exp, Element, ElementPercent; public float AtpLow, HpRate, AtpRate, DfpRate, AtaRate, EvpRate, LuckRate, ExpRate; }',
            '        public sealed class EnemyLevel { public int Level, Hp, Atp, Dfp, Ata, Evp, Luck, Exp; }',
            '        public sealed class DamageRule { public string Id; public double Value; }',
            '        public sealed class Bullet { public int Family, AttackPercent, AccuracyPercent; public string Row; }',
@@ -324,11 +324,14 @@ def gen_zones():
     enemies = {r['id']: r for r in load('enemies.json')['rows']}
     out += ['        };', '        public static readonly Enemy[] Enemies =', '        {']
     for r in enemies.values():
-        out.append('            new Enemy { Id = %s, Name = %s, Row = %d, Kind = %d, Hp = %d, Atp = %d, Dfp = %d, Ata = %d, Evp = %d, Luck = %d, Exp = %d, AtpLow = %sf, '
+        element_byte = next((e['byte'] for e in load('elements.json')['rows'] if e['id'] == r['element']), 0)
+        out.append('            new Enemy { Id = %s, Name = %s, Row = %d, Kind = %d, Hp = %d, Atp = %d, Dfp = %d, Ata = %d, Evp = %d, Luck = %d, Exp = %d, Element = %d, ElementPercent = %d, AtpLow = %sf, '
                    'HpRate = %rf, AtpRate = %rf, DfpRate = %rf, AtaRate = %rf, EvpRate = %rf, LuckRate = %rf, ExpRate = %rf },' % (
-                       cs_str(r['id']), cs_str(r['name']), r['row'], r['kind'], r['hp'], r['atp'], r['dfp'], r['ata'], r['evp'], r['luck'], r['exp'], r['atp_low'],
+                       cs_str(r['id']), cs_str(r['name']), r['row'], r['kind'], r['hp'], r['atp'], r['dfp'], r['ata'], r['evp'], r['luck'], r['exp'], element_byte, r['element_percent'], r['atp_low'],
                        r['hp_rate'], r['atp_rate'], r['dfp_rate'], r['ata_rate'], r['evp_rate'], r['luck_rate'], r['exp_rate']))
-    out += ['        };', '        public static readonly EnemyLevel[] EnemyLevels =', '        {']
+    out += ['        };', '        /// <summary>sheets/elements.json: an item element number (1-6) -> its byte in a hit (pair | side).</summary>',
+            '        public static readonly System.Collections.Generic.Dictionary<int, int> ElementBytes = new System.Collections.Generic.Dictionary<int, int> { %s };' % ', '.join('{ %d, %d }' % (e['number'], e['byte']) for e in load('elements.json')['rows'])]
+    out += ['        public static readonly EnemyLevel[] EnemyLevels =', '        {']
     for r in load('enemy_levels.json')['rows']:
         out.append('            new EnemyLevel { Level = %d, Hp = %d, Atp = %d, Dfp = %d, Ata = %d, Evp = %d, Luck = %d, Exp = %d },' % (
             r['level'], r['hp'], r['atp'], r['dfp'], r['ata'], r['evp'], r['luck'], r['exp']))

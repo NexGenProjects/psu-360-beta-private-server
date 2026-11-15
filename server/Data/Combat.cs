@@ -17,7 +17,7 @@ namespace PsuServer.Data
         const string EnemySheet = "enemies", RuleSheet = "damage_rules", ConsumableSheet = "consumables";
         const int RollMax = 101, Percent = 100;
 
-        public sealed class Stats { public int Atp, Ata, Dfp, Evp, Luck, DamagePercent = Percent; }      // DamagePercent: an enemy's mission rank (creator 2026-11-13); a player's is 100
+        public sealed class Stats { public int Atp, Ata, Dfp, Evp, Luck, DamagePercent = Percent, Element, ElementPercent; }      // DamagePercent: an enemy's mission rank (creator 2026-11-13); a player's is 100. Element: the byte of sheets/elements.json, 0 none
         public sealed class Outcome { public bool Missed, Critical; public int Damage, Healed; }
 
         /// <summary>What one instance plays with: taken when it's made.</summary>
@@ -37,7 +37,7 @@ namespace PsuServer.Data
             {
                 copy.Enemies = Rows(EnemySheet).Select(r => {
                     var e = Zones.Enemies.First(x => x.Id == (string)r["id"]);
-                    return new Zones.Enemy { Id = e.Id, Name = e.Name, Row = e.Row, Kind = e.Kind, Hp = Int(r, "hp"), Atp = Int(r, "atp"), Dfp = Int(r, "dfp"),
+                    return new Zones.Enemy { Id = e.Id, Name = e.Name, Row = e.Row, Kind = e.Kind, Element = e.Element, ElementPercent = r.ContainsKey("element_percent") ? Int(r, "element_percent") : e.ElementPercent, Hp = Int(r, "hp"), Atp = Int(r, "atp"), Dfp = Int(r, "dfp"),
                         Ata = Int(r, "ata"), Evp = Int(r, "evp"), Luck = Int(r, "luck"), Exp = Int(r, "exp"), AtpLow = Convert.ToSingle(r["atp_low"], CultureInfo.InvariantCulture),
                         HpRate = e.HpRate, AtpRate = e.AtpRate, DfpRate = e.DfpRate, AtaRate = e.AtaRate, EvpRate = e.EvpRate, LuckRate = e.LuckRate, ExpRate = e.ExpRate };
                 }).ToList();
@@ -58,7 +58,7 @@ namespace PsuServer.Data
             var row = Zones.EnemyLevels.FirstOrDefault(r => r.Level == level);
             if (level <= 1 || row == null) return e;
             Func<int, float, int> at = (v, rate) => (int)(float)(v * rate);
-            return new Zones.Enemy { Id = e.Id, Name = e.Name, Row = e.Row, Kind = e.Kind, AtpLow = e.AtpLow, Hp = Math.Max(1, at(row.Hp, e.HpRate)), Atp = at(row.Atp, e.AtpRate),
+            return new Zones.Enemy { Id = e.Id, Name = e.Name, Row = e.Row, Kind = e.Kind, Element = e.Element, ElementPercent = e.ElementPercent, AtpLow = e.AtpLow, Hp = Math.Max(1, at(row.Hp, e.HpRate)), Atp = at(row.Atp, e.AtpRate),
                 Dfp = at(row.Dfp, e.DfpRate), Ata = at(row.Ata, e.AtaRate), Evp = at(row.Evp, e.EvpRate), Luck = at(row.Luck, e.LuckRate), Exp = at(row.Exp, e.ExpRate),
                 HpRate = e.HpRate, AtpRate = e.AtpRate, DfpRate = e.DfpRate, AtaRate = e.AtaRate, EvpRate = e.EvpRate, LuckRate = e.LuckRate, ExpRate = e.ExpRate };
         }
@@ -77,12 +77,24 @@ namespace PsuServer.Data
         public static Stats EnemyStats(Copy c, Zones.Enemy e, Random dice)
         {
             double atp = e.Atp * c.Rule("enemy_atp_percent") / Percent;
-            return new Stats { Atp = (int)(atp * (e.AtpLow + (1 - e.AtpLow) * dice.NextDouble())), Ata = e.Ata, Dfp = e.Dfp, Evp = e.Evp, Luck = e.Luck };
+            return new Stats { Atp = (int)(atp * (e.AtpLow + (1 - e.AtpLow) * dice.NextDouble())), Ata = e.Ata, Dfp = e.Dfp, Evp = e.Evp, Luck = e.Luck, Element = e.Element, ElementPercent = e.ElementPercent };
+        }
+
+        /// <summary>
+        /// The element's share of a hit, as 823AB410 does it (creator 2026-11-14: 'We need to add element to the damage formula'): 823A97C0 meets the
+        /// two elements (no shared pair bit: none; the same pair, other side: opposites; the same side: the same element), and the attack before
+        /// defence is multiplied by 1 + (attacker % + target %) / 100 for opposites, 1 - that for the same element, each % at most 100 (823ABA50, 823AAE20).
+        /// </summary>
+        public static double ElementFactor(Stats a, Stats t)
+        {
+            if ((a.Element & t.Element & 7) == 0) return 1;
+            double share = (Math.Min(Percent, a.ElementPercent) + Math.Min(Percent, t.ElementPercent)) / (double)Percent;
+            return ((a.Element ^ t.Element) & 8) != 0 ? 1 + share : 1 - share;
         }
 
         public static Outcome Hit(Copy c, Stats a, Stats t, Random dice)
         {
-            double raw = a.Atp - t.Dfp;
+            double raw = a.Atp * ElementFactor(a, t) - t.Dfp;
             if (raw <= 0) return new Outcome();
             if (a.Ata < 1 || dice.Next(RollMax) <= (int)c.Rule("evade_factor") * t.Evp / a.Ata) return new Outcome { Missed = true };
             raw *= c.Rule("damage_scale");

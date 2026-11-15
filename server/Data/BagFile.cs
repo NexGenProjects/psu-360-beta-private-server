@@ -1040,7 +1040,17 @@ namespace PsuServer.Data
             int? artAttack = artRow == null ? (int?)null : R.U16(artRow, 0), artAccuracy = artRow == null ? (int?)null : R.U16(artRow, 2);
             return new Combat.Stats { Atp = (row.Stats[StatAtp] + R.U16(w, AttackAt) + (weapon == null ? 0 : GrindAtp(weapon))) * (artAttack ?? shot?.AttackPercent ?? Percent) / Percent,
                 Ata = (row.Stats[StatAta] + R.U16(w, AccuracyAt)) * (artAccuracy ?? shot?.AccuracyPercent ?? Percent) / Percent,
-                Dfp = row.Stats[StatDfp] + R.U16(l, DefenceAt), Evp = row.Stats[StatEvp] + R.U16(l, EvasionAt), Luck = row.Stats[StatLuck] };
+                Dfp = row.Stats[StatDfp] + R.U16(l, DefenceAt), Evp = row.Stats[StatEvp] + R.U16(l, EvasionAt), Luck = row.Stats[StatLuck],
+                // the weapon's element in a hit it makes (sheets/elements.json; its % with what critical grinds added): only when the hit names a weapon,
+                // so a player being hit has none and enemy hits on players stay as they were
+                Element = weaponId == 0 || weapon == null ? 0 : ElementByte(weapon), ElementPercent = weaponId == 0 || weapon == null ? 0 : ElementPercent(weapon) };
+        }
+
+        /// <summary>A weapon's element as the game meets it in a hit: its tail +8 number (1-6) through sheets/elements.json; 0 for none.</summary>
+        public static int ElementByte(BagItem item)
+        {
+            int number = Hex(DetailOf((uint)item.Code)?.Tail, TailBytes)[ElementAt];
+            return Zones.ElementBytes.TryGetValue(number, out int b) ? b : 0;
         }
     }
 }

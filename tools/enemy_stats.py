@@ -51,7 +51,7 @@ for r in sheet['rows']:
     r['source'] = 'EnemyLevelBaseParam.ynr level %d x %s rates' % (LEVEL, name)
     print(r['id'], {k: r[k] for k in ('hp', 'atp', 'dfp', 'ata', 'evp', 'luck', 'exp', 'atp_low')})
 sheet['columns'] = ['id', 'name', 'row', 'kind', 'hp', 'atp', 'dfp', 'ata', 'evp', 'luck', 'exp', 'atp_low', 'hp_rate', 'atp_rate', 'dfp_rate', 'ata_rate', 'evp_rate',
-                    'luck_rate', 'exp_rate', 'source']
+                    'luck_rate', 'exp_rate', 'element', 'element_percent', 'source']
 with open(SHEET, 'w', encoding='utf-8', newline='\n') as f:
     json.dump(sheet, f, indent=2, ensure_ascii=False)
     f.write('\n')
