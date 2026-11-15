@@ -535,6 +535,18 @@ namespace PsuServer.Servers
                 Log.Info(s.Character.Name + " opened the door of " + (ImportedMissions.PiecesOf(k.Kind) > 1 ? "key kind " + k.Kind + " (every piece taken)" : k.Id));
                 SetFlag(k.DoorFlag);
             }
+            // laser fences (sheets/laser_fences.json): a player at the fence's terminal once every piece of its key is taken turns its switch on
+            foreach (var f in Zones.Fences.Where(x => x.Place == map.Id))
+            {
+                if ((c.X - f.TX) * (c.X - f.TX) + (c.Z - f.TZ) * (c.Z - f.TZ) >= f.Reach * f.Reach) continue;
+                lock (gate)
+                {
+                    var pieces = Zones.Keys.Where(x => x.Place == map.Id && x.Kind == f.Key).ToList();
+                    if (pieces.Count == 0 || pieces.Any(x => !gone.Contains(x.Id)) || !opened.Add("fence " + f.Id)) continue;
+                }
+                Log.Info(s.Character.Name + " used the terminal of laser fence " + f.Id + ": switch " + f.Flag + " opens it");
+                SetFlag(f.Flag);
+            }
         }
 
         void SetFlag(int flag)

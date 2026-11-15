@@ -9,7 +9,8 @@ namespace MissionImporter
 {
     /// <summary>
     /// The 2D sky view: a block's map from above, its player spawn, enemy groups (with their wake and walk circles), boxes, doors, warps and NPCs.
-    /// Left click places what the tool bar picked (or picks and drags a thing in Select); right drag or the middle button moves the view; the wheel zooms.
+    /// Left click places what the tool bar picked (or picks and drags a thing in Select; Laser fence: press at one end, drag, let go at the other);
+    /// right drag or the middle button moves the view; the wheel zooms.
     /// </summary>
     public sealed class SkyView : Control
     {
@@ -23,6 +24,10 @@ namespace MissionImporter
         public event Action<float, float, float> Placed;      // x, y, z on the floor
         public event Action<object> Picked;
         public event Action Moved;
+        /// <summary>A laser fence drawn with the Laser fence tool: post A (pressed) and post B (let go), each on the floor.</summary>
+        public event Action<float, float, float, float, float, float> FenceDrawn;
+        PointF? fenceFrom;       // world x, z where a Laser fence drag started
+        Point fenceTo;
 
         float cx, cz, zoom = 0.5f;
         Point last;
@@ -57,6 +62,7 @@ namespace MissionImporter
                 foreach (var b in Mission.Boxes.Where(x => x.Block == BlockNumber)) yield return b;
                 foreach (var d in Mission.Doors.Where(x => x.Block == BlockNumber)) yield return d;
                 foreach (var k in Mission.Keys.Where(x => x.Block == BlockNumber)) yield return k;
+                foreach (var f in Mission.Fences.Where(x => x.Block == BlockNumber)) { yield return f; yield return f.Terminal; }
             }
             else foreach (var n in Mission.Npcs.Where(x => x.Place == LobbyPlace)) yield return n;
         }
@@ -128,11 +134,34 @@ namespace MissionImporter
                         if (link != null) using (var pen = new Pen(kc, 1.5f) { DashStyle = DashStyle.Dot }) g.DrawLine(pen, Screen(link.X, link.Z), kp);
                         foreach (var d in Mission.Doors.Where(o => o.Block == k.Block && o.Kind == "door" && o.OpensWithKey == k.Number))
                             using (var pen = new Pen(kc, 1f) { DashStyle = DashStyle.Dash }) g.DrawLine(pen, kp, Screen(d.X, d.Z));
+                        foreach (var f in Mission.Fences.Where(o => o.Block == k.Block && o.OpensWithKey == k.Number))
+                            using (var pen = new Pen(kc, 1f) { DashStyle = DashStyle.Dash }) g.DrawLine(pen, kp, Screen(f.Terminal.X, f.Terminal.Z));
                         break;
                     case Npc n:
                         Marker(g, n.X, n.Z, n.Facing, Color.FromArgb(255, 130, 200), "NPC " + n.Model, sel, 8);
                         break;
+                    case FenceSpot fs:
+                        {
+                            var a = Screen(fs.X, fs.Z); var b = Screen(fs.EndX, fs.EndZ);
+                            using (var glow = new Pen(Color.FromArgb(90, 255, 40, 40), 7f)) g.DrawLine(glow, a, b);
+                            using (var beam = new Pen(Color.FromArgb(255, 90, 90), 2f)) g.DrawLine(beam, a, b);
+                            foreach (var post in new[] { a, b }) { g.FillRectangle(Brushes.Gainsboro, post.X - 4, post.Y - 4, 8, 8); g.DrawRectangle(Pens.Black, post.X - 4, post.Y - 4, 8, 8); }
+                            if (sel || Selected == fs.End || Selected == fs.Terminal) using (var pen = new Pen(Color.White, 2)) { g.DrawEllipse(pen, a.X - 9, a.Y - 9, 18, 18); g.DrawEllipse(pen, b.X - 9, b.Y - 9, 18, 18); }
+                            TextOut(g, fs.Label, (a.X + b.X) / 2 + 6, (a.Y + b.Y) / 2 + 4, 8f);
+                            var fc = fs.OpensWithKey == 0 ? Color.FromArgb(255, 70, 70) : fs.OpensWithKey == 1 ? Color.FromArgb(80, 160, 255) : Color.FromArgb(255, 220, 60);
+                            using (var pen = new Pen(fc, 1.5f) { DashStyle = DashStyle.Dot }) g.DrawLine(pen, Screen(fs.Terminal.X, fs.Terminal.Z), new PointF((a.X + b.X) / 2, (a.Y + b.Y) / 2));
+                        }
+                        break;
+                    case TerminalSpot ts:
+                        Marker(g, ts.X, ts.Z, ts.Facing, Color.FromArgb(120, 220, 255), ts.Label, sel, 7, square: true);
+                        break;
                 }
+            }
+            if (fenceFrom is PointF ff)
+            {
+                var a = Screen(ff.X, ff.Y);
+                using (var pen = new Pen(Color.FromArgb(255, 90, 90), 2f) { DashStyle = DashStyle.Dash }) g.DrawLine(pen, a, fenceTo);
+                TextOut(g, "let go where the fence ends", fenceTo.X + 8, fenceTo.Y - 7, 8f);
             }
             TextOut(g, Map.File + "   " + (BlockNumber > 0 ? "block " + BlockNumber : "lobby " + LobbyPlace) + "   tool: " + Tool + "   (+X right, +Z down)", 8, Height - 20, 8.5f);
         }
@@ -169,6 +198,7 @@ namespace MissionImporter
                 if (d < bestD) { bestD = d; best = o; }
             }
             foreach (var t in Things()) Try(t, t.X, t.Z);
+            if (Mission != null && BlockNumber > 0) foreach (var f in Mission.Fences.Where(x => x.Block == BlockNumber)) Try(f.End, f.EndX, f.EndZ);
             if (Mission != null && BlockNumber > 0 && BlockNumber <= Mission.Blocks.Count) { var b = Mission.Blocks[BlockNumber - 1]; Try(b, b.X, b.Z); }
             if (Mission != null && BlockNumber == 0 && Mission.NewCounter.Use && Mission.NewCounter.Place == LobbyPlace) Try(Mission.NewCounter, Mission.NewCounter.X, Mission.NewCounter.Z);
             return best;
@@ -189,6 +219,7 @@ namespace MissionImporter
                 return;
             }
             var w = World(e.Location);
+            if (Tool == "fence") { fenceFrom = new PointF(w.X, w.Z); fenceTo = e.Location; Invalidate(); return; }      // drag to post B
             float? near = Mission != null && BlockNumber > 0 && BlockNumber <= Mission.Blocks.Count ? Mission.Blocks[BlockNumber - 1].Y : (float?)null;
             float y = Map.Ground(w.X, w.Z, near) ?? near ?? 0;
 
@@ -199,6 +230,7 @@ namespace MissionImporter
         protected override void OnMouseMove(MouseEventArgs e)
         {
             if (panning) { cx -= (e.X - last.X) / zoom; cz -= (e.Y - last.Y) / zoom; last = e.Location; Invalidate(); return; }
+            if (fenceFrom != null) { fenceTo = e.Location; Invalidate(); return; }
             if (dragging && Selected != null && Map != null)
             {
                 var w = World(e.Location);
@@ -207,6 +239,7 @@ namespace MissionImporter
                     case Placed p: p.X = w.X; p.Z = w.Z; p.Y = Map.Ground(w.X, w.Z, p.Y) ?? p.Y; break;
                     case Block b: b.X = w.X; b.Z = w.Z; b.Y = Map.Ground(w.X, w.Z, b.Y) ?? b.Y; b.SpawnFrom = "set on the sky view"; break;
                     case NewCounter c: c.X = w.X; c.Z = w.Z; c.Y = Map.Ground(w.X, w.Z, c.Y) ?? c.Y; break;
+                    case FenceEnd fe: fe.Fence.EndX = w.X; fe.Fence.EndZ = w.Z; fe.Fence.EndY = Map.Ground(w.X, w.Z, fe.Fence.EndY) ?? fe.Fence.EndY; break;
                 }
                 Invalidate();
             }
@@ -215,6 +248,15 @@ namespace MissionImporter
         protected override void OnMouseUp(MouseEventArgs e)
         {
             if (dragging) Moved?.Invoke();
+            if (fenceFrom is PointF ff && Map != null)
+            {
+                fenceFrom = null;
+                var w = World(e.Location);
+                float? near = Mission != null && BlockNumber > 0 && BlockNumber <= Mission.Blocks.Count ? Mission.Blocks[BlockNumber - 1].Y : (float?)null;
+                float ya = Map.Ground(ff.X, ff.Y, near) ?? near ?? 0, yb = Map.Ground(w.X, w.Z, ya) ?? ya;
+                FenceDrawn?.Invoke(ff.X, ya, ff.Y, w.X, yb, w.Z);
+                Invalidate();
+            }
             panning = dragging = false;
         }
 

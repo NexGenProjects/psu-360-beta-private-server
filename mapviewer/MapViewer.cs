@@ -281,54 +281,8 @@ namespace NpcViewer
         /// </summary>
         static void AddPspMaps(string data, List<MapRow> rows)
         {
-            string dir = Path.Combine(data, "DLC-PSP"), cat = Path.Combine(dir, "catalog.json");
-            if (!File.Exists(cat)) return;
-            try
-            {
-                var js = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
-                var root = (Dictionary<string, object>)js.DeserializeObject(File.ReadAllText(cat));
-                var found = new List<MapRow>();
-                foreach (Dictionary<string, object> f in (object[])root["files"])
-                {
-                    var inside = ((object[])f["inside"]).Select(x => x.ToString()).ToList();
-                    if (!inside.Contains("nbl_scene_filelist.rel")) continue;
-                    var shapes = inside.Where(Model.IsShape).Select(x => x.Substring(0, x.Length - 4)).ToList();
-                    if (shapes.Count == 0) continue;
-                    string rel = f["path"].ToString(), path = Path.Combine(dir, rel.Replace('/', Path.DirectorySeparatorChar));
-                    if (!File.Exists(path)) continue;
-                    found.Add(new MapRow { Path = path, File = rel.Replace("_unlisted/", ""), Folder = "DLC-PSP", Psp = true, Label = PspLabel(shapes) });
-                }
-                rows.AddRange(found.OrderBy(r => r.Label).ThenBy(r => r.File));
-            }
-            catch (Exception) { }
-        }
-
-        static string PspLabel(List<string> shapes)
-        {
-            var back = shapes.FirstOrDefault(n => (n.Contains("_dvn_") || n.Contains("_dvz_")) && !n.StartsWith("sa_")) ?? shapes.FirstOrDefault(n => n.Contains("_dvn_") || n.Contains("_dvz_")) ?? shapes.FirstOrDefault(n => n.StartsWith("sn_") || n.StartsWith("sm_")) ?? "";
-            string area = back.Length >= 2 ? back.Substring(0, 2) : "";
-            string name;
-            switch (area)
-            {
-                // named from how each looks in this viewer (creator's notes can say more): the 360's own codes sf, sk, sr, sn mean the same there
-                case "sf": name = "green plains"; break;
-                case "sk": name = "red-leaf forest"; break;
-                case "sr": name = "spiked caverns"; break;
-                case "sn": name = "ship"; break;
-                case "sd": name = "desert"; break;
-                case "sa": name = "desert crater"; break;
-                case "si": name = "dense forest"; break;
-                case "sl": name = "factory"; break;
-                case "sp": name = "space station"; break;
-                case "sc": name = "train"; break;
-                case "st": name = "red block halls"; break;
-                case "sm": name = "dark highlands"; break;
-                case "mc": name = "mushroom forest"; break;
-                default: name = "area " + (back.Length > 0 ? back : shapes[0]); break;
-            }
-            int tiles = shapes.Count(n => System.Text.RegularExpressions.Regex.IsMatch(n, @"^\d{4}$"));
-            bool boss = shapes.Any(n => n.Contains("boss"));
-            return name + (boss ? ", boss arena" : tiles > 0 ? ", " + tiles + " blocks" : "") + (back.Length > 0 && !name.Contains(back) ? "  [" + back + "]" : "");
+            foreach (var e in PspMaps.List(data))
+                rows.Add(new MapRow { Path = e.Path, File = e.File, Folder = "DLC-PSP", Psp = true, Label = e.Label });
         }
 
         /// <summary>What a PC map holds, from its shapes' names (the PC version's own words for its rooms).</summary>

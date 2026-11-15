@@ -69,6 +69,40 @@ namespace MissionImporter
         public override string Label => (Kind == "warp" ? "Warp " : Kind == "door" ? "Door " : "Exit (" + Kind + ") ") + Id + (Kind == "end" && !string.IsNullOrEmpty(AfterFight) ? " (after " + AfterFight + ")" : "");
     }
 
+    /// <summary>
+    /// A laser fence with its terminal (creator 2026-11-15: drag and drop a laser fence with a terminal, opened with a key at the terminal): the laser wall
+    /// runs between post A (where you pressed) and post B (where you let go). A player who took key OpensWithKey of this block walks up to the terminal and
+    /// the fence opens. The game's own objects (sheets/laser_fences.json): the corridor maps (Linear Line, sn) have them.
+    /// </summary>
+    public sealed class FenceSpot : Placed
+    {
+        public FenceSpot() { Terminal = new TerminalSpot { Fence = this }; End = new FenceEnd { Fence = this }; }
+        [Category("Laser fence"), Description("A short name for this fence.")] public string Id { get; set; } = "";
+        [Category("Laser fence"), Description("The key (0, 1 or 2) of this block that opens it at its terminal. Place that key with Key.")] public int OpensWithKey { get; set; }
+        [Category("Laser fence"), Description("Which of the map's fence posts (0, 1 or 2 on the corridor maps).")] public int Model { get; set; }
+        [Category("Laser fence"), Description("Which of the map's laser walls (0, 1 or 2 on the corridor maps).")] public int Wall { get; set; }
+        [Category("Laser fence"), Description("How close a player with the key comes to the terminal for the fence to open.")] public float Reach { get; set; } = 30;
+        [Category("Post B"), Description("The other end of the laser wall. Drag it on the map (Select / move).")] public float EndX { get; set; }
+        [Category("Post B")] public float EndY { get; set; }
+        [Category("Post B")] public float EndZ { get; set; }
+        [Browsable(false)] public TerminalSpot Terminal { get; set; }
+        [Browsable(false)] public FenceEnd End { get; set; }
+        [Category("Laser fence"), Description("How long the laser wall is."), ReadOnly(true)] public string Length => Math.Sqrt((EndX - X) * (EndX - X) + (EndZ - Z) * (EndZ - Z)).ToString("0");
+        public override string Label => "Laser fence " + Id + " (key " + OpensWithKey + ")";
+    }
+
+    /// <summary>A laser fence's terminal: where a player with the key uses it. Drag it anywhere in the block.</summary>
+    public sealed class TerminalSpot : Placed
+    {
+        [Browsable(false)] public FenceSpot Fence { get; set; }
+        [Category("Terminal"), Description("Which of the map's terminals (0 on the corridor maps).")] public int Model { get; set; }
+        [Category("Terminal"), Description("The laser fence it opens."), ReadOnly(true)] public string Opens => Fence?.Id ?? "";
+        public override string Label => "Terminal of " + (Fence?.Id ?? "?");
+    }
+
+    /// <summary>Post B of a laser fence on the sky view (drag it to change where the wall ends).</summary>
+    public sealed class FenceEnd { public FenceSpot Fence; public override string ToString() => "Post B of " + Fence.Id; }
+
     public enum KeyAppears { WhenItsFightIsDefeated, FromTheStart, WhenItsBoxBreaks }
 
     /// <summary>A key: picked up, it opens the doors of its number in its block (creator 2026-11-13: keys that open doors, from an enemy wave or a box).</summary>
@@ -174,6 +208,7 @@ namespace MissionImporter
         [Browsable(false)] public List<BoxSpot> Boxes { get; set; } = new List<BoxSpot>();
         [Browsable(false)] public List<DoorSpot> Doors { get; set; } = new List<DoorSpot>();
         [Browsable(false)] public List<KeySpot> Keys { get; set; } = new List<KeySpot>();
+        [Browsable(false)] public List<FenceSpot> Fences { get; set; } = new List<FenceSpot>();
         [Browsable(false)] public List<DropRow> Drops { get; set; } = new List<DropRow>();
         [Browsable(false)] public List<RewardRow> Rewards { get; set; } = new List<RewardRow>();
         [Browsable(false)] public List<Npc> Npcs { get; set; } = new List<Npc>();
@@ -410,6 +445,15 @@ namespace MissionImporter
                         x.Keys.Add(new KeySpot { Id = S(k, "id"), Block = In(k, "block", 1), X = Fl(k, "x"), Y = Fl(k, "y"), Z = Fl(k, "z"), Facing = Fl(k, "facing"), Number = In(k, "kind"),
                             Appears = S(k, "appears") == "start" ? KeyAppears.FromTheStart : S(k, "appears") == "box" ? KeyAppears.WhenItsBoxBreaks : KeyAppears.WhenItsFightIsDefeated,
                             Fight = S(k, "fight"), Box = S(k, "box"), Reach = Fl(k, "reach", 15), OpenReach = Fl(k, "openReach", 70) });
+                    foreach (var f in Lst(m, "fences"))
+                    {
+                        var t = f.TryGetValue("terminal", out var to) ? to as Dictionary<string, object> : null;
+                        var fs = new FenceSpot { Id = S(f, "id"), Block = In(f, "block", 1), X = Fl(f, "x"), Y = Fl(f, "y"), Z = Fl(f, "z"), EndX = Fl(f, "x2"), EndY = Fl(f, "y2"), EndZ = Fl(f, "z2"),
+                            Model = In(f, "model"), Wall = In(f, "wall"), OpensWithKey = In(f, "key"), Reach = Fl(f, "reach", 30) };
+                        if (t != null) { fs.Terminal.X = Fl(t, "x"); fs.Terminal.Y = Fl(t, "y"); fs.Terminal.Z = Fl(t, "z"); fs.Terminal.Facing = Fl(t, "facing"); fs.Terminal.Model = In(t, "model"); }
+                        fs.Terminal.Block = fs.Block;
+                        x.Fences.Add(fs);
+                    }
                     foreach (var w in db.All(x.Name + " - Rewards"))
                         x.Rewards.Add(new RewardRow { Rank = S(w, "rank"), Item = S(w, "item"), Name = S(w, "name") });
                     string slug = Slug(x.Name);
@@ -477,7 +521,7 @@ namespace MissionImporter
             {
                 if (k.Number < 0 || k.Number > 2) p.Add("Key " + k.Id + ": its number must be 0, 1 or 2.");
                 if (m.Keys.Count(o => o.Block == k.Block && o.Number == k.Number) > 4) p.Add("Block " + k.Block + " has more than 4 keys numbered " + k.Number + ": at most 4 to one door (each is a piece; the door opens once all are taken).");
-                if (!m.Doors.Any(d => d.Block == k.Block && d.Kind == "door" && d.OpensWithKey == k.Number)) p.Add("Key " + k.Id + " opens no door: give a door of block " + k.Block + " Opens with key " + k.Number + ". Until one does, the server leaves this key out and the rest of the mission plays (fine if you want that).");
+                if (!m.Doors.Any(d => d.Block == k.Block && d.Kind == "door" && d.OpensWithKey == k.Number) && !m.Fences.Any(f => f.Block == k.Block && f.OpensWithKey == k.Number)) p.Add("Key " + k.Id + " opens no door or laser fence: give a door of block " + k.Block + " Opens with key " + k.Number + ", or a laser fence that key. Until one does, the server leaves this key out and the rest of the mission plays (fine if you want that).");
                 if (k.Appears == KeyAppears.WhenItsFightIsDefeated && !m.Enemies.Any(g => g.Block == k.Block && g.Id == k.Fight)) p.Add("Key " + k.Id + " comes out after fight \"" + k.Fight + "\", which block " + k.Block + " doesn't have.");
                 if (k.Appears == KeyAppears.WhenItsBoxBreaks && !m.Boxes.Any(b => b.Block == k.Block && b.Id == k.Box)) p.Add("Key " + k.Id + " comes out of box \"" + k.Box + "\", which block " + k.Block + " doesn't have.");
             }
@@ -485,6 +529,15 @@ namespace MissionImporter
                 p.Add("End door " + d.Id + " comes out after fight \"" + d.AfterFight + "\", which block " + d.Block + " doesn't have.");
             foreach (var d in m.Doors.Where(d => d.Kind == "door" && d.OpensWithKey >= 0 && !m.Keys.Any(k => k.Block == d.Block && k.Number == d.OpensWithKey)))
                 p.Add("Door " + d.Id + " waits on key " + d.OpensWithKey + ", but block " + d.Block + " has no key " + d.OpensWithKey + " (fine if you want that: the server's end doors that open when the mission clears are so).");
+            foreach (var f in m.Fences)
+            {
+                if (f.OpensWithKey < 0 || f.OpensWithKey > 2) p.Add("Laser fence " + f.Id + ": its key must be 0, 1 or 2.");
+                if (!m.Keys.Any(k => k.Block == f.Block && k.Number == f.OpensWithKey)) p.Add("Laser fence " + f.Id + " opens with key " + f.OpensWithKey + ", but block " + f.Block + " has no key " + f.OpensWithKey + ": place one with Key, or the fence never opens.");
+                if (f.Model < 0 || f.Model > 49 || f.Wall < 0 || f.Wall > 49 || f.Terminal.Model < 0 || f.Terminal.Model > 9) p.Add("Laser fence " + f.Id + ": post and wall 0-49, terminal 0-9 (the corridor maps have posts and walls 0-2 and terminal 0).");
+                if ((f.EndX - f.X) * (f.EndX - f.X) + (f.EndZ - f.Z) * (f.EndZ - f.Z) < 10 * 10) p.Add("Laser fence " + f.Id + " is too short: drag its post B away from post A.");
+            }
+            foreach (var blk in m.Fences.GroupBy(f => f.Block))
+                if (blk.Count() > 16) p.Add("Block " + blk.Key + ": at most 16 laser fences a block.");
             foreach (var blk in m.Boxes.GroupBy(b => b.Block))
                 if (blk.Count() > 256) p.Add("Block " + blk.Key + ": at most 256 boxes a block.");
             foreach (var r in m.Rewards) if (!uint.TryParse(r.Item, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out _)) p.Add("Reward \"" + r.Name + "\": item " + r.Item + " is not an item code.");
@@ -539,7 +592,7 @@ namespace MissionImporter
         {
             string slug = Slug(m.Name);
             NumberBoxes(m);
-            foreach (var g in new IEnumerable<string>[] { m.Enemies.Select(x => x.Id), m.Boxes.Select(x => x.Id), m.Doors.Select(x => x.Id) })
+            foreach (var g in new IEnumerable<string>[] { m.Enemies.Select(x => x.Id), m.Boxes.Select(x => x.Id), m.Doors.Select(x => x.Id), m.Fences.Select(x => x.Id) })
                 if (g.Distinct().Count() != g.Count()) throw new Exception("two things share a name (" + string.Join(", ", g.GroupBy(x => x).Where(x => x.Count() > 1).Select(x => x.Key)) + "): rename one");
 
             using (var db = Db("-Missions"))
@@ -555,6 +608,8 @@ namespace MissionImporter
                     "npcs", m.Npcs.Select(n => (object)D("place", n.Place, "model", n.Model, "x", n.X, "y", n.Y, "z", n.Z, "facing", n.Facing)).ToList(),
                     "keys", m.Keys.Select(k => (object)D("id", k.Id, "block", k.Block, "x", k.X, "y", k.Y, "z", k.Z, "facing", k.Facing, "kind", k.Number,
                         "appears", k.Appears == KeyAppears.FromTheStart ? "start" : k.Appears == KeyAppears.WhenItsBoxBreaks ? "box" : "fight", "fight", k.Fight, "box", k.Box, "reach", k.Reach, "openReach", k.OpenReach)).ToList(),
+                    "fences", m.Fences.Select(f => (object)D("id", f.Id, "block", f.Block, "x", f.X, "y", f.Y, "z", f.Z, "x2", f.EndX, "y2", f.EndY, "z2", f.EndZ, "model", f.Model, "wall", f.Wall,
+                        "key", f.OpensWithKey, "reach", f.Reach, "terminal", D("x", f.Terminal.X, "y", f.Terminal.Y, "z", f.Terminal.Z, "facing", f.Terminal.Facing, "model", f.Terminal.Model))).ToList(),
                     "drops", m.Drops.Select(d => (object)D("kind", d.Kind, "from", d.From, "item", d.Item.ToLowerInvariant(), "name", d.Name, "percent", d.Percent, "amount", d.Amount, "rank", d.Rank)).ToList(),
                     "howTo", "Made with the Mission Importer (dev\\Mission Importer.exe). Change it there, or here: the server reads this database when it starts. ranks: one row a rank, C up to maxRank. " +
                              "Its blocks, enemies, doors and rewards are the collections named after it; its boxes the boxes' database list of the same name; its drops the drops' lists '<name> - C' and so on.");

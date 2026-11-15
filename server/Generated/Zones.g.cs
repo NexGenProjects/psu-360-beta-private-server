@@ -27,6 +27,7 @@ namespace PsuServer.Generated
         public sealed class BossMove { public string Id, Boss; public int Group, Order, Type, Target, Head, Body, Tail, Flag; public float F1, Seconds; public float[][] Conditions; }
         public sealed class BossMotion { public string Id, Boss; public int Part, Index; public float[][] Steps; }
         public sealed class Key { public string Id, Place, After; public int Kind, Piece, IconFlag, PieceFlag, DoorFlag, ShowFlag; public float X, Y, Z, Reach, OpenReach; }
+        public sealed class Fence { public string Id, Place; public int Model, Wall, Key, Flag, TerminalModel; public float AX, AY, AZ, BX, BY, BZ, TX, TY, TZ, TRy, Reach; }
         public sealed class BlockDoor { public string Id, Place, To, Ends; public int Number, Entry, Anim; public float X, Y, Z, Ry, ArriveX, ArriveY, ArriveZ, ArriveDir; public float[] Box, Move, CameraBox, CameraMove; }
         public sealed class Item { public string Id, Name; public uint Code; public int Type, Count, Atp; }
         public sealed class ClassRow { public int Race, Sex, Job, Variant, HpRate, RaceRate; public int[] StatRates; }
@@ -571,6 +572,9 @@ namespace PsuServer.Generated
             new Key { Id = "key-b3", Place = "unsafe-passage-3", After = "b3-west-room", Kind = 1, Piece = 0, IconFlag = 202, PieceFlag = 215, DoorFlag = 244, ShowFlag = 64, X = -880.0f, Y = 0.0f, Z = -400.0f, Reach = 15.0f, OpenReach = 70.0f },
             new Key { Id = "key-mc2-ridge", Place = "mad-creatures-2", After = "mc-2-f3", Kind = 0, Piece = 0, IconFlag = 201, PieceFlag = 214, DoorFlag = 243, ShowFlag = 64, X = 120.0f, Y = 47.7f, Z = 120.0f, Reach = 15.0f, OpenReach = 70.0f },
             new Key { Id = "key-mc3-last", Place = "mad-creatures-3", After = "mc-3-f4", Kind = 0, Piece = 0, IconFlag = 201, PieceFlag = 214, DoorFlag = 243, ShowFlag = 64, X = 980.0f, Y = -11.2f, Z = 740.0f, Reach = 15.0f, OpenReach = 70.0f },
+        };
+        public static Fence[] Fences =
+        {
         };
         public static Teleporter[] Teleporters =
         {

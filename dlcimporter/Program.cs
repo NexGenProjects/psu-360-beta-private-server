@@ -213,7 +213,7 @@ namespace NpcViewer
             return pics;
         }
 
-        [ThreadStatic] static int modelsOk, modelsBad, modelsKept, motionsOk, motionsKept, namesOk;
+        [ThreadStatic] static int modelsOk, modelsBad, modelsKept, motionsOk, motionsKept, namesOk, tablesOk, tablesKept;
         /// <summary>The PSP's model-library files and the 360's names for them: models, texture lists, motions (bones; materials and uvs), bone names.</summary>
         static readonly Dictionary<string, string> Psp360 = new Dictionary<string, string> { [".unj"] = ".ynj", [".unt"] = ".ynt", [".unm"] = ".ynm", [".unv"] = ".ynv", [".una"] = ".yna" };
         static string Ext(string name) => name.Length > 4 ? name.Substring(name.Length - 4) : "";
@@ -224,9 +224,9 @@ namespace NpcViewer
         static List<string> ConvertModels(Part m)
         {
             modelVerts = new Dictionary<string, int>();
-            modelsKept = 0; motionsOk = 0; motionsKept = 0; namesOk = 0;
+            modelsKept = 0; motionsOk = 0; motionsKept = 0; namesOk = 0; tablesOk = 0; tablesKept = 0;
             var done = new List<string>();
-            if (!m.Entries.Any(e => Psp360.ContainsKey(Ext(NameOf(e))))) return done;
+            if (!m.Entries.Any(e => Psp360.ContainsKey(Ext(NameOf(e))) || Tables.Known.ContainsKey(NameOf(e)))) return done;
             var files = new List<Models.Inner>();
             foreach (var e in m.Entries)
             {
@@ -243,17 +243,21 @@ namespace NpcViewer
             foreach (var f in files)
             {
                 string ext = Ext(f.Name);
-                if (!Psp360.TryGetValue(ext, out string ext360)) continue;
+                bool isTable = Tables.Known.TryGetValue(f.Name, out string table360);
+                string ext360 = null;
+                if (!isTable && !Psp360.TryGetValue(ext, out ext360)) continue;
+                if (isTable) ext360 = Ext(table360);
                 try
                 {
                     List<KeyValuePair<int, int>> ptrs;
-                    var bytes = ext == ".unj" ? Models.Ynj(f, out ptrs) : ext == ".unt" ? Models.Ynt(f, out ptrs) : Anim.Convert(f, out ptrs);
-                    if (ext == ".unm" || ext == ".unv" || ext == ".una") Anim.Check(bytes, ptrs);
-                    string name = f.Name.Substring(0, f.Name.Length - 4) + ext360;
+                    var bytes = isTable ? Tables.Convert(f, out ptrs) : ext == ".unj" ? Models.Ynj(f, out ptrs) : ext == ".unt" ? Models.Ynt(f, out ptrs) : Anim.Convert(f, out ptrs);
+                    if (isTable) Tables.Check(table360, bytes, ptrs);
+                    else if (ext == ".unm" || ext == ".unv" || ext == ".una") Anim.Check(bytes, ptrs);
+                    string name = isTable ? table360 : f.Name.Substring(0, f.Name.Length - 4) + ext360;
                     f.Name = name; f.Bytes = bytes; f.Ptrs = ptrs; f.BigEndian = true;
                     f.Lead = (byte[])f.Lead.Clone();
                     Encoding.ASCII.GetBytes(ext360.Substring(1).ToUpperInvariant()).CopyTo(f.Lead, 0);
-                    if (ext == ".unm" || ext == ".unv") motionsOk++; else if (ext == ".una") namesOk++;
+                    if (isTable) tablesOk++; else if (ext == ".unm" || ext == ".unv") motionsOk++; else if (ext == ".una") namesOk++;
                     f.Sub = Models.InfoSub(f.Sub, "NYIF", bytes.Length, ptrs.Count);
                     if (ext == ".unj")
                     {
@@ -265,9 +269,9 @@ namespace NpcViewer
                 }
                 catch (Exception x)
                 {
-                    if (ext == ".unj") modelsKept++; else if (ext == ".unm" || ext == ".unv") motionsKept++;
+                    if (isTable) tablesKept++; else if (ext == ".unj") modelsKept++; else if (ext == ".unm" || ext == ".unv") motionsKept++;
                     if (Environment.GetEnvironmentVariable("DLC_DEBUG") != null) Console.Error.WriteLine("kept: " + f.Name + ": " + x.Message);
-                    Why((ext == ".unj" ? "model" : ext == ".unt" ? "texture list" : ext == ".una" ? "bone name list" : "motion") + " kept as the PSP's: " + x.Message);
+                    Why((isTable ? "map table" : ext == ".unj" ? "model" : ext == ".unt" ? "texture list" : ext == ".una" ? "bone name list" : "motion") + " kept as the PSP's: " + x.Message);
                 }
             }
             // lay the body out again
@@ -493,7 +497,7 @@ namespace NpcViewer
             var res = new (string kind, byte[] bytes, List<string> inner, string status)[work.Count];
             Sounds.FfmpegPath = dry && only == null ? Sounds.FindFfmpeg(false) : Sounds.FindFfmpeg(true);
             var snrs = new List<double>(); int soundsKept = 0, loopsKept = 0;
-            int done = 0, texOk = 0, texBad = 0, mdlOk = 0, mdlBad = 0, motOk = 0, motBad = 0, nameOk = 0;
+            int done = 0, texOk = 0, texBad = 0, mdlOk = 0, mdlBad = 0, motOk = 0, motBad = 0, nameOk = 0, tabOk = 0, tabBad = 0;
             System.Threading.Tasks.Parallel.For(0, work.Count, new System.Threading.Tasks.ParallelOptions { MaxDegreeOfParallelism = Environment.ProcessorCount }, i =>
             {
                 var f = work[i];
@@ -515,6 +519,11 @@ namespace NpcViewer
                         {
                             status += ", " + motionsOk + " of " + (motionsOk + motionsKept) + " animations in the 360's form";
                             System.Threading.Interlocked.Add(ref motOk, motionsOk); System.Threading.Interlocked.Add(ref motBad, motionsKept);
+                        }
+                        if (tablesOk + tablesKept > 0)
+                        {
+                            status += ", " + tablesOk + " of " + (tablesOk + tablesKept) + " map tables in the 360's form";
+                            System.Threading.Interlocked.Add(ref tabOk, tablesOk); System.Threading.Interlocked.Add(ref tabBad, tablesKept);
                         }
                         System.Threading.Interlocked.Add(ref nameOk, namesOk);
                         if (texturesOk + texturesBad > 0)
@@ -615,7 +624,7 @@ namespace NpcViewer
             var summary = new Dictionary<string, object> { { "source", src["id"] }, { "name", src["name"] }, { "disc", disc }, { "files", catalog.Count }, { "kinds", counts },
                 { "groups", groupCount }, { "named", catalog.Count(x => x["name"] != null) }, { "skipped_empty", bad },
                 { "textures_converted", texOk }, { "textures_kept_as_psp", texBad }, { "models_converted", mdlOk }, { "models_kept_as_psp", mdlBad }, { "sounds_converted", snrs.Count }, { "sounds_kept_as_psp", soundsKept }, { "sounds_looping", loopsKept },
-                { "sound_readback_db_lowest", snrs.Count > 0 ? Math.Round(snrs.Min(), 1) : 0 }, { "sound_readback_db_average", snrs.Count > 0 ? Math.Round(snrs.Average(), 1) : 0 }, { "animations_converted", motOk }, { "animations_kept_as_psp", motBad }, { "bone_name_lists_converted", nameOk }, { "why", texWhy.OrderByDescending(x => x.Value).Take(60).ToDictionary(x => x.Key, x => x.Value) } };
+                { "sound_readback_db_lowest", snrs.Count > 0 ? Math.Round(snrs.Min(), 1) : 0 }, { "sound_readback_db_average", snrs.Count > 0 ? Math.Round(snrs.Average(), 1) : 0 }, { "animations_converted", motOk }, { "animations_kept_as_psp", motBad }, { "bone_name_lists_converted", nameOk }, { "map_tables_converted", tabOk }, { "map_tables_kept_as_psp", tabBad }, { "why", texWhy.OrderByDescending(x => x.Value).Take(60).ToDictionary(x => x.Key, x => x.Value) } };
             if (!dry)
             {
                 var js = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };

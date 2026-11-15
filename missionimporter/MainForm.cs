@@ -5,6 +5,7 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
+using NpcViewer;
 
 namespace MissionImporter
 {
@@ -32,7 +33,7 @@ namespace MissionImporter
         /// </summary>
         /// <summary>
         /// Dev check: --save-over &lt;dev folder&gt; &lt;database&gt; &lt;server mission&gt; [change...] saves one of the server's own missions over it as Save does
-        /// (changes: move-enemy, level=N, add-box, drop-box, lobby=&lt;place&gt;); --restore &lt;dev folder&gt; &lt;database&gt; &lt;name&gt; is Restore server's original.
+        /// (changes: move-enemy, level=N, add-box, drop-box, lobby=&lt;place&gt;, add-key, box-key, box-enemies, add-fence); --restore &lt;dev folder&gt; &lt;database&gt; &lt;name&gt; is Restore server's original.
         /// </summary>
         static int SaveOver(string[] a)
         {
@@ -73,6 +74,15 @@ namespace MissionImporter
                         m.Keys.Add(new KeySpot { Id = "box-key", Block = 1, X = b.X + 10, Y = b.Y, Z = b.Z, Number = 1, Appears = KeyAppears.WhenItsBoxBreaks, Box = b.Id });
                     }
                     else if (c == "box-enemies") { var b = m.Boxes.First(o => o.Block == 1); m.Enemies.First(o => o.Block == 1).FromBox = b.Id; }
+                    else if (c == "add-fence")
+                    {
+                        // a laser fence across block 1's first door, its key 2 lying at (0, 0) from the start and its terminal beside it (where importbot steps)
+                        var b = m.Blocks[0]; var d = m.Doors.FirstOrDefault(o => o.Block == 1) ?? new DoorSpot { X = b.X, Y = b.Y, Z = b.Z + 100 };
+                        var f = new FenceSpot { Id = "test-fence", Block = 1, X = d.X - 40, Y = d.Y, Z = d.Z + 20, EndX = d.X + 40, EndY = d.Y, EndZ = d.Z + 20, OpensWithKey = 2 };
+                        f.Terminal.Block = 1; f.Terminal.X = 10; f.Terminal.Y = b.Y; f.Terminal.Z = 0;      // by (0, 0): where importbot steps
+                        m.Fences.Add(f);
+                        m.Keys.Add(new KeySpot { Id = "fence-key", Block = 1, X = 0, Y = b.Y, Z = 0, Number = 2, Appears = KeyAppears.FromTheStart });
+                    }
                     else throw new Exception("change " + c);
                 }
                 var problems = MissionData.Check(m, MissionData.LoadImported()).Where(p => !p.Contains("fine if you want that")).ToList();
@@ -133,7 +143,7 @@ namespace MissionImporter
     {
         public string Shot, ShotMission; public int ShotBlock = 1, ShotTab;
         readonly ListBox missions = new ListBox { Dock = DockStyle.Fill, IntegralHeight = false, Font = new Font("Segoe UI", 9.5f) };
-        readonly ListBox maps = new ListBox { Dock = DockStyle.Fill, IntegralHeight = false, Font = new Font("Consolas", 9f) };
+        readonly TreeView maps = new TreeView { Dock = DockStyle.Fill, Font = new Font("Consolas", 9f), HideSelection = false, ShowLines = true };
         readonly TextBox search = new TextBox { Dock = DockStyle.Top };
         readonly Label mapInfo = new Label { Dock = DockStyle.Bottom, Height = 54, ForeColor = Color.DimGray };
         readonly SkyView sky = new SkyView { Dock = DockStyle.Fill };
@@ -182,7 +192,7 @@ namespace MissionImporter
             B("Delete from MongoDB", DeleteMission);
             B("Restore server's original", RestoreOriginal);
             bar.Controls.Add(new Label { Text = "   Place:", AutoSize = true, Padding = new Padding(0, 6, 0, 0) });
-            foreach (var (id, label) in new[] { ("select", "Select / move"), ("spawn", "Player spawn"), ("enemies", "Enemy group"), ("box", "Box"), ("debris", "Debris"), ("key", "Key"), ("next", "Next door"), ("back", "Back door"),
+            foreach (var (id, label) in new[] { ("select", "Select / move"), ("spawn", "Player spawn"), ("enemies", "Enemy group"), ("box", "Box"), ("debris", "Debris"), ("key", "Key"), ("fence", "Laser fence (drag)"), ("next", "Next door"), ("back", "Back door"),
                 ("start", "Start (way out)"), ("end", "End (finish)"), ("door", "Door"), ("warp", "Warp pad"), ("arrive", "Warp arrival"), ("counter", "Counter"), ("npc", "NPC") })
             {
                 var r = new RadioButton { Text = label, Appearance = Appearance.Button, AutoSize = true, Height = 26, Checked = id == "select" };
@@ -287,8 +297,8 @@ namespace MissionImporter
 
             // ---- events
             search.TextChanged += (s, e) => FillMaps();
-            maps.SelectedIndexChanged += (s, e) => PreviewMap();
-            maps.DoubleClick += (s, e) => AddBlock();
+            maps.AfterSelect += (s, e) => PreviewMap();
+            maps.NodeMouseDoubleClick += (s, e) => { if (e.Node.Tag is MapItem) AddBlock(); };
             addBlock.Click += (s, e) => AddBlock();
             missions.SelectedIndexChanged += (s, e) => { if (!filling) Open(missions.SelectedItem as Mission); };
             blocks.SelectedIndexChanged += (s, e) => { if (!filling) ShowBlock(blocks.SelectedIndex + 1); };
@@ -305,6 +315,7 @@ namespace MissionImporter
             kinds.CellValueChanged += (s, e) => ReadKinds();
             kinds.UserDeletedRow += (s, e) => ReadKinds();
             sky.Placed += PlaceAt;
+            sky.FenceDrawn += AddFence;
             sky.Picked += o => Select(o);
             sky.Moved += () => { thingGrid.Refresh(); blockGrid.Refresh(); counterGrid.Refresh(); npcGrid.Refresh(); };
             useCounter.CheckedChanged += (s, e) => { if (current != null && !filling) { current.NewCounter.Use = useCounter.Checked; counterGrid.Enabled = useCounter.Checked; } };
@@ -337,6 +348,7 @@ namespace MissionImporter
                 if (!Directory.Exists(dir)) continue;
                 foreach (var p in Directory.GetFiles(dir, "xf_sn_*.nbl").OrderBy(x => x)) mapFiles.Add((p, Path.GetFileNameWithoutExtension(p), folder));
             }
+            pspMaps = PspMaps.List(data);
             string devDir = Directory.Exists(Path.Combine(here, "..", "dev")) && !File.Exists(Path.Combine(here, "Missions.json")) ? Path.Combine(here, "..", "dev") : here;
             if (!File.Exists(Path.Combine(devDir, "Missions.json")) && Directory.Exists(Path.Combine(Path.GetDirectoryName(data.TrimEnd('\\')) ?? "", "dev"))) devDir = here;
             var notes = MissionData.LoadReference(devDir);
@@ -358,6 +370,26 @@ namespace MissionImporter
             {
                 if (current != null && ShotBlock >= 1 && ShotBlock <= current.Blocks.Count) { blocks.SelectedIndex = ShotBlock - 1; }
                 tabs.SelectedIndex = Math.Min(ShotTab, tabs.TabCount - 1);
+                // dev pictures only, nothing saved: MI_SHOT_FENCE draws a sample laser fence across the way to the block's first door;
+                // MI_SHOT_MAP=<text> searches the map list and opens the first PSP DLC map it finds
+                if (Environment.GetEnvironmentVariable("MI_SHOT_FENCE") != null && current != null && current.Blocks.Count > 0)
+                {
+                    var bl = current.Blocks[Block - 1];
+                    var dr = current.Doors.Where(o => o.Block == Block && o.Kind != "start" && o.Kind != "back").OrderBy(o => (o.X - bl.X) * (o.X - bl.X) + (o.Z - bl.Z) * (o.Z - bl.Z)).FirstOrDefault();
+                    if (dr != null)
+                    {
+                        float dx = dr.X - bl.X, dz = dr.Z - bl.Z, l = (float)Math.Sqrt(dx * dx + dz * dz); dx /= l; dz /= l;
+                        float cxm = dr.X - dx * 60, czm = dr.Z - dz * 60;
+                        AddFence(cxm - dz * 45, bl.Y, czm + dx * 45, cxm + dz * 45, bl.Y, czm - dx * 45);
+                    }
+                }
+                string mapShot = Environment.GetEnvironmentVariable("MI_SHOT_MAP");
+                if (mapShot != null)
+                {
+                    search.Text = mapShot;
+                    var hit = maps.Nodes.Count > 1 ? maps.Nodes[1].Nodes.Cast<TreeNode>().FirstOrDefault() : null;
+                    if (hit != null) maps.SelectedNode = hit;
+                }
                 Application.DoEvents();
                 sky.Fit();
                 Application.DoEvents();
@@ -417,21 +449,47 @@ namespace MissionImporter
 
         // ---------------- maps ----------------
 
+        /// <summary>
+        /// The map list in two folders (creator 2026-11-15): "PSU Demo Base Game", the beta's own maps (DATA\Scene, Scene2), and "PSP DLC Maps",
+        /// the Phantasy Star Portable maps the DLC Importer brought into DATA\DLC-PSP. A search opens both folders on what it finds.
+        /// </summary>
         void FillMaps()
         {
             string q = search.Text.Trim().ToLowerInvariant();
+            string keep = (maps.SelectedNode?.Tag as MapItem)?.Path;
+            var open = maps.Nodes.Cast<TreeNode>().Where(n => n.IsExpanded).Select(n => n.Text).ToList();
             maps.BeginUpdate();
-            maps.Items.Clear();
+            maps.Nodes.Clear();
+            var game = new TreeNode(BaseFolder);
             foreach (var m in mapFiles)
             {
                 string code = m.File.Substring(6, 2), label = m.File.Replace("xf_sn_", "").Replace("_00", "") + "  " + (MissionData.MapNames.TryGetValue(m.File, out var n) ? n : AreaName(code));
                 if (q.Length > 0 && !label.ToLowerInvariant().Contains(q)) continue;
-                maps.Items.Add(new MapItem { Path = m.Path, File = m.File, Text = label });
+                game.Nodes.Add(new TreeNode(label) { Tag = new MapItem { Path = m.Path, File = m.File, Text = label } });
+            }
+            var psp = new TreeNode(PspFolder);
+            foreach (var m in pspMaps)
+            {
+                string label = m.Label + "  (" + Path.GetFileNameWithoutExtension(m.File) + ")";
+                if (q.Length > 0 && !label.ToLowerInvariant().Contains(q)) continue;
+                psp.Nodes.Add(new TreeNode(label) { Tag = new MapItem { Path = m.Path, File = Path.GetFileNameWithoutExtension(m.File), Text = label, Psp = true } });
+            }
+            game.Text = BaseFolder + " (" + game.Nodes.Count + ")";
+            psp.Text = PspFolder + " (" + psp.Nodes.Count + ")";
+            maps.Nodes.Add(game);
+            maps.Nodes.Add(psp);
+            foreach (TreeNode f in maps.Nodes)
+            {
+                if (q.Length > 0 || open.Any(o => o.StartsWith(f.Text.Substring(0, f.Text.IndexOf(" (")))) || open.Count == 0 && f == game) f.Expand();
+                foreach (TreeNode c in f.Nodes) if (keep != null && ((MapItem)c.Tag).Path == keep) maps.SelectedNode = c;
             }
             maps.EndUpdate();
         }
 
-        sealed class MapItem { public string Path, File, Text; public override string ToString() => Text; }
+        const string BaseFolder = "PSU Demo Base Game", PspFolder = "PSP DLC Maps";
+        List<PspMaps.Entry> pspMaps = new List<PspMaps.Entry>();
+
+        sealed class MapItem { public string Path, File, Text; public bool Psp; public override string ToString() => Text; }
 
         static string AreaName(string code)
         {
@@ -446,12 +504,17 @@ namespace MissionImporter
         MapData MapFor(string file)
         {
             var hit = mapFiles.FirstOrDefault(m => m.File == file);
-            return hit.Path == null ? null : MapData.Load(hit.Path);
+            if (hit.Path == null)
+            {
+                var psp = pspMaps.FirstOrDefault(m => Path.GetFileNameWithoutExtension(m.File) == file);
+                return psp == null ? null : MapData.Load(psp.Path);
+            }
+            return MapData.Load(hit.Path);
         }
 
         void PreviewMap()
         {
-            if (!(maps.SelectedItem is MapItem mi)) return;
+            if (!(maps.SelectedNode?.Tag is MapItem mi)) { mapInfo.Text = ""; return; }
             var md = MapData.Load(mi.Path);
             mapInfo.Text = mi.File + ": " + (md.Problem.Length > 0 ? md.Problem : md.Tris.Count + " floor and wall pieces, " + md.Route.Count + " route points") + "\nObjects it has: " + md.ObjectNote() +
                 "\nPlayer spawn: " + (MissionData.MapSpawns.TryGetValue(mi.File, out var sp) ? "found (" + sp.Name + " uses " + sp.X.ToString("0") + ", " + sp.Y.ToString("0") + ", " + sp.Z.ToString("0") + ")" : "not found in the map file");
@@ -552,7 +615,8 @@ namespace MissionImporter
         void AddBlock()
         {
             if (current == null) NewMission();
-            if (!(maps.SelectedItem is MapItem mi)) return;
+            if (!(maps.SelectedNode?.Tag is MapItem mi)) return;
+            if (mi.Psp) { Say("PSP DLC maps can be looked at here, but the game can't load them in a mission yet: their map files still have to be put into the game's map folder."); return; }
             var b = new Block { Map = mi.File, Title = "Block " + (current.Blocks.Count + 1) };
             if (MissionData.MapSpawns.TryGetValue(mi.File, out var sp)) { b.X = sp.X; b.Y = sp.Y; b.Z = sp.Z; b.Facing = sp.Facing; b.SpawnFrom = "found: " + sp.Name + " starts players here"; }
             else b.SpawnFrom = "not found in the map file: click Player spawn, then the map";
@@ -619,6 +683,7 @@ namespace MissionImporter
             foreach (var t in current.Boxes.Where(x => x.Block == Block)) things.Items.Add(t);
             foreach (var t in current.Doors.Where(x => x.Block == Block)) things.Items.Add(t);
             foreach (var t in current.Keys.Where(x => x.Block == Block)) things.Items.Add(t);
+            foreach (var t in current.Fences.Where(x => x.Block == Block)) { things.Items.Add(t); things.Items.Add(t.Terminal); }
             if (keep != null && things.Items.Contains(keep)) things.SelectedItem = keep;
             filling = false;
         }
@@ -632,8 +697,9 @@ namespace MissionImporter
             if (o is Npc n) { tabs.SelectedIndex = 4; npcs.SelectedItem = n; return; }
             if (o == null) return;
             tabs.SelectedIndex = 2;
-            filling = true; things.SelectedItem = o; filling = false;
-            thingGrid.SelectedObject = o;
+            var shown = o is FenceEnd fe ? fe.Fence : o;          // post B: its fence's settings
+            filling = true; things.SelectedItem = shown; filling = false;
+            thingGrid.SelectedObject = shown;
             thingGrid.Enabled = true;
             FillKinds(o as EnemyGroup);
         }
@@ -659,6 +725,38 @@ namespace MissionImporter
         {
             var set = new HashSet<string>(have);
             for (int i = 1; ; i++) if (!set.Contains(stem + i)) return stem + i;
+        }
+
+        /// <summary>
+        /// The Laser fence tool (creator 2026-11-15): a fence from where the drag started to where it ended, and its terminal beside the middle of it on
+        /// the side the block's player spawn is (where players come from), facing the fence. It opens with the first key of this block no other fence
+        /// or door uses, or key 0.
+        /// </summary>
+        void AddFence(float ax, float ay, float az, float bx, float by, float bz)
+        {
+            if (current == null || current.Blocks.Count == 0 || sky.BlockNumber <= 0) { Say("Pick a block of the mission first (Blocks tab)."); return; }
+            float len = (float)Math.Sqrt((bx - ax) * (bx - ax) + (bz - az) * (bz - az));
+            if (len < 10) { Say("Press where the laser fence starts, drag to where it ends and let go."); return; }
+            var md = CurrentMap();
+            if (md != null && md.ObjRows.Count > 0 && !(md.ObjRows.Contains(800) && md.ObjRows.Contains(850) && md.ObjRows.Contains(700)))
+            {
+                Say("This map has no laser fence and terminal of its own (" + md.File + "). The Linear Line corridor maps (sn...) have them: use one of those for a block with a laser fence.");
+                return;
+            }
+            if (current.Fences.Count(f => f.Block == Block) >= 16) { Say("At most 16 laser fences a block."); return; }
+            var b = current.Blocks[Block - 1];
+            float mx = (ax + bx) / 2, mz = (az + bz) / 2, nx = -(bz - az) / len, nz = (bx - ax) / len;
+            if ((b.X - mx) * nx + (b.Z - mz) * nz < 0) { nx = -nx; nz = -nz; }        // the spawn's side
+            float tx = mx + nx * 40, tz = mz + nz * 40;
+            int key = Enumerable.Range(0, 3).FirstOrDefault(n => !current.Fences.Any(f => f.Block == Block && f.OpensWithKey == n) && !current.Doors.Any(d => d.Block == Block && d.OpensWithKey == n));
+            var fs = new FenceSpot { Id = NextId("b" + Block + "-fence-", current.Fences.Select(o => o.Id)), Block = Block, X = ax, Y = ay, Z = az, EndX = bx, EndY = by, EndZ = bz, OpensWithKey = key };
+            fs.Terminal.Block = Block; fs.Terminal.X = tx; fs.Terminal.Z = tz; fs.Terminal.Y = md?.Ground(tx, tz, ay) ?? ay;
+            fs.Terminal.Facing = (float)(Math.Atan2(mx - tx, mz - tz) * 180 / Math.PI);
+            current.Fences.Add(fs);
+            FillThings(); Select(fs);
+            bool hasKey = current.Keys.Any(k => k.Block == Block && k.Number == key);
+            Say(fs.Label + " placed (" + len.ToString("0") + " long), its terminal beside it. Drag the terminal or post B with Select / move. " +
+                (hasKey ? "Key " + key + " of this block opens it." : "Now place key " + key + " with Key: a player who takes it opens the fence at the terminal."));
         }
 
         void PlaceAt(float x, float y, float z)
@@ -756,6 +854,9 @@ namespace MissionImporter
                 case BoxSpot b: current.Boxes.Remove(b); break;
                 case DoorSpot d: current.Doors.Remove(d); break;
                 case KeySpot k: current.Keys.Remove(k); break;
+                case FenceSpot f: current.Fences.Remove(f); break;
+                case TerminalSpot t: current.Fences.Remove(t.Fence); break;        // a fence and its terminal go together
+                case FenceEnd fe: current.Fences.Remove(fe.Fence); break;
                 case Npc n: current.Npcs.Remove(n); FillNpcs(); break;
                 default: return;
             }

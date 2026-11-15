@@ -120,7 +120,7 @@
    "platform": "psp",
    "kind": "scene data",
    "action": "keep",
-   "result": "the PSP's Ninja scene data beside its .unj models (the 360's .ynr)",
+   "result": "collision.unr, obj_param.unr and obj_particle_info.unr are map tables (see .rel, 0.6.153); the other .unr (0000.unr beside block models, character .unr) and .und stay the PSP's: the 360 beta's maps have none of them",
    "status": "later"
   },
   {
@@ -143,9 +143,9 @@
    "ext": ".rel",
    "platform": "psp",
    "kind": "table",
-   "action": "keep",
-   "result": "data tables (little-endian); the 360's are big-endian and each table has its own layout. 199 PSP map files hold a scene list (nbl_scene_filelist.rel, LndBlock, LndCommon, LndEffect, LndEnemyLight, LndRoute): their shapes and textures are converted, so 182 of them (13 areas) show in the Map Viewer's PSP group (0.6.152); the tables themselves (block layout, routes, lights) stay the PSP's until the game loads PSP maps",
-   "status": "later"
+   "action": "convert",
+   "result": "map tables (the map_tables rows, dlcimporter/Tables.cs, 0.6.153): NUR chunks to the 360's NYR, the same layout, each number byte-reversed except the chunk size, text, and the 16-bit and single-byte fields its row names; file names of converted files get the 360's extension. 1,737 of 1,742 in 199 map files (2026-11-15 import), each read back by Tables.Check; LndCommon (199 of 199) and every LndEffect, LndEnemyLight and obj_particle_info the 360 also has come out byte for byte the 360's. Other tables (set_r, quest, enemy, filelists of characters) stay the PSP's: each has its own layout",
+   "status": "done"
   },
   {
    "ext": ".bin",
@@ -186,6 +186,98 @@
    "action": "copy",
    "result": "the PSP's movies (PSMF: H.264 with ATRAC3plus sound), copied into Movie; the beta's DATA has no movies of its own (508 .nbl, 24 .adx, 22 .afs, 1 .csb), so they stay as they are",
    "status": "later"
+  }
+ ],
+ "map_tables": [
+  {
+   "psp": "LndBlock.rel",
+   "xbox360": "LndBlock.rel",
+   "holds": "block layout: two lists {count, pointer} of 0x30-byte blocks",
+   "numbers_16bit": "+0x0C..+0x1F (angle pair, block number and its links, 0xFFFF none)",
+   "single_bytes": "none",
+   "check": "Tables.Check: pointers inside the file; block positions numbers, block numbers in range",
+   "status": "done"
+  },
+  {
+   "psp": "LndCommon.rel",
+   "xbox360": "LndCommon.rel",
+   "holds": "the map's scene names and one float (in the padding, pointed at the file's end)",
+   "numbers_16bit": "none",
+   "single_bytes": "none",
+   "check": "Tables.Check: pointers inside the file",
+   "status": "done"
+  },
+  {
+   "psp": "LndEffect.rel",
+   "xbox360": "LndEffect.rel",
+   "holds": "lights, gradient, fog, sun, blur (floats)",
+   "numbers_16bit": "none",
+   "single_bytes": "none",
+   "check": "Tables.Check: pointers inside the file",
+   "status": "done"
+  },
+  {
+   "psp": "LndEnemyLight.rel",
+   "xbox360": "LndEnemyLight.rel",
+   "holds": "three enemy lights (floats)",
+   "numbers_16bit": "none",
+   "single_bytes": "none",
+   "check": "Tables.Check: pointers inside the file",
+   "status": "done"
+  },
+  {
+   "psp": "LndRoute.rel",
+   "xbox360": "LndRoute.rel",
+   "holds": "walking route: 0x94-byte nodes from the root (id, 16 links, radii, position)",
+   "numbers_16bit": "+0x90 (two per node)",
+   "single_bytes": "none",
+   "check": "Tables.Check: pointers inside the file; links inside its nodes, positions places",
+   "status": "done"
+  },
+  {
+   "psp": "nbl_scene_filelist.rel",
+   "xbox360": "nbl_scene_filelist.rel",
+   "holds": "the map's file names in groups {count, pointer}",
+   "numbers_16bit": "none",
+   "single_bytes": "none",
+   "check": "Tables.Check: pointers inside the file",
+   "status": "done"
+  },
+  {
+   "psp": "nbl_obj_unit_filelist.rel",
+   "xbox360": "nbl_obj_unit_filelist.rel",
+   "holds": "object file names in groups {count, pointer}",
+   "numbers_16bit": "none",
+   "single_bytes": "none",
+   "check": "Tables.Check: pointers inside the file",
+   "status": "done"
+  },
+  {
+   "psp": "collision.unr",
+   "xbox360": "collision.ynr",
+   "holds": "the floor: vertices (floats), 16-byte triangles, a grid ('qua': 0x1C-byte nodes, cells, triangle list)",
+   "numbers_16bit": "triangle corners +0..+7; grid node children +4..+0xB; cells (count, start); the triangle list",
+   "single_bytes": "grid node flags +0..+3 (child is a node)",
+   "check": "Tables.Check: pointers inside the file; corners inside its vertices, vertices places, grid children, cells and triangle list inside",
+   "status": "done"
+  },
+  {
+   "psp": "obj_param.unr",
+   "xbox360": "obj_param.ynr",
+   "holds": "object settings: per object five groups (hit shape, animations, particles and sounds, models)",
+   "numbers_16bit": "group 4 +0x0A",
+   "single_bytes": "group 1 (8 bytes an entry); group 4 +0x08 and +0x09 (counts)",
+   "check": "Tables.Check: pointers inside the file",
+   "status": "done"
+  },
+  {
+   "psp": "obj_particle_info.unr",
+   "xbox360": "obj_particle_info.ynr",
+   "holds": "object particles {index, name, file, float, int}",
+   "numbers_16bit": "none",
+   "single_bytes": "none",
+   "check": "Tables.Check: pointers inside the file",
+   "status": "done"
   }
  ]
 }

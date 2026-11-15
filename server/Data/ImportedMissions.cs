@@ -89,6 +89,7 @@ namespace PsuServer.Data
             public List<Zones.Door> Doors = new List<Zones.Door>();
             public List<Shops.Row> Npcs = new List<Shops.Row>();
             public List<Zones.Key> Keys = new List<Zones.Key>();
+            public List<Zones.Fence> Fences = new List<Zones.Fence>();
             /// <summary>Each enemy group as saved: its block, its id in the importer, its id in the server, the box that lets it out.</summary>
             public List<(int Block, string Raw, string Id, string FromBox)> Groups = new List<(int, string, string, string)>();
             public Dictionary<string, int> BoxFlags = new Dictionary<string, int>(), SpawnFlags = new Dictionary<string, int>();
@@ -326,6 +327,7 @@ namespace PsuServer.Data
                 return r.BoxFlags[at] = f;
             }
             foreach (var g in r.Groups.Where(x => !string.IsNullOrEmpty(x.FromBox))) r.SpawnFlags[g.Id] = FlagFor(g.Block, g.FromBox);
+            LaserFences(m, r, slug, PlaceOf);
 
             if (m.ContainsKey("keys"))
             {
@@ -343,7 +345,8 @@ namespace PsuServer.Data
                     if (pieces > MaxKeyPieces) throw new Exception("block " + block + " has " + pieces + " keys numbered " + number + ": at most " + MaxKeyPieces + " to one door");
                     int kind = KindFor(number, pieces), piece = piecesSoFar.TryGetValue((block, number), out int n) ? n : 0;
                     var doors = r.MapDoors.Where(d => d.Place == place && (d.Key == number || d.Key == kind)).ToList();
-                    if (doors.Count == 0)
+                    var fences = r.Fences.Where(f => f.Place == place && (f.Key == number || f.Key == kind)).ToList();
+                    if (doors.Count == 0 && fences.Count == 0)
                     {
                         // a key with no door of its number (Fight For Food's block 3): left out alone, the rest of the mission plays
                         Log.Warn("imported missions: " + slug + " key " + raw + " left out: no door in block " + block + " opens with key " + number + " (give one Opens with key " + number + " in the Mission Importer)");
@@ -378,17 +381,46 @@ namespace PsuServer.Data
                         default: throw new Exception("key " + raw + ": appears \"" + appears + "\" (fight, start or box)");
                     }
                     foreach (var d in doors) d.Key = kind;      // the door reads the pieced key's own door flag
+                    foreach (var f in fences) f.Key = kind;     // the terminal asks for the pieced key's own pieces
                     r.Keys.Add(key);
                 }
             }
             else if (oldKeys != null)
                 foreach (var k in oldKeys)
                 {
-                    bool door = r.MapDoors.Any(d => d.Place == k.Place && d.Key == k.Kind), fight = string.IsNullOrEmpty(k.After) || r.Spawns.Any(s => s.Id == k.After && s.Place == k.Place);
+                    bool door = r.MapDoors.Any(d => d.Place == k.Place && d.Key == k.Kind) || r.Fences.Any(f => f.Place == k.Place && f.Key == k.Kind), fight = string.IsNullOrEmpty(k.After) || r.Spawns.Any(s => s.Id == k.After && s.Place == k.Place);
                     if (r.Maps.Any(x => x.Id == k.Place) && door && fight) r.Keys.Add(Clone(k));
                     else Log.Warn("imported missions: " + k.Id + " left out: " + (!door ? "its door is no longer in its block" : !fight ? "its fight " + k.After + " is no longer in its block" : "its block is gone"));
                 }
         }
+
+        /// <summary>
+        /// The mission's laser fences (Mission Importer's Laser fence tool, MongoDB 'fences': [{id, block, x,y,z (post A), x2,y2,z2 (post B), model, wall, key,
+        /// terminal: {x, y, z, facing, model}, reach}]; sheets/laser_fences.json says what each is). Each gets switch 48 + its number in its block; a key of its
+        /// number opens it at its terminal. Read before the keys, so a key with a fence and no door stays in.
+        /// </summary>
+        static void LaserFences(Dictionary<string, object> m, Rows r, string slug, Func<int, string> placeOf)
+        {
+            if (!m.ContainsKey("fences")) return;
+            var count = new Dictionary<string, int>();
+            foreach (var f in List(m, "fences"))
+            {
+                int block = I(f, "block", 1), key = I(f, "key");
+                string place = placeOf(block), raw = Text(f, "id");
+                if (key < 0 || key > 2) throw new Exception("laser fence " + raw + ": its key must be 0, 1 or 2");
+                int n = count.TryGetValue(place, out int c) ? c : 0;
+                if (n >= FenceFlags) throw new Exception("block " + block + ": at most " + FenceFlags + " laser fences");
+                count[place] = n + 1;
+                var t = f.TryGetValue("terminal", out var to) ? to as Dictionary<string, object> : null;
+                if (t == null) throw new Exception("laser fence " + raw + " has no terminal");
+                r.Fences.Add(new Zones.Fence { Id = slug + "-" + raw, Place = place, Model = I(f, "model"), Wall = I(f, "wall"), Key = key, Flag = FirstFenceFlag + n, TerminalModel = I(t, "model"),
+                    AX = F(f, "x"), AY = F(f, "y"), AZ = F(f, "z"), BX = F(f, "x2"), BY = F(f, "y2"), BZ = F(f, "z2"),
+                    TX = F(t, "x"), TY = F(t, "y"), TZ = F(t, "z"), TRy = F(t, "facing"), Reach = F(f, "reach", 30) });
+            }
+        }
+
+        /// <summary>Laser fences' switches (sheets/laser_fences.json): 48 up, under the keys' show flags.</summary>
+        const int FirstFenceFlag = 48, FenceFlags = 16;
 
         /// <summary>A mission's counter of its own (a door in a lobby) and the people standing by it.</summary>
         static void CounterAndPeople(Dictionary<string, object> m, Rows r, string name, string slug, string city)
@@ -638,6 +670,7 @@ namespace PsuServer.Data
             Zones.Teleporters = Zones.Teleporters.Where(x => !oldPlaces.Contains(x.Place)).ToArray();
             Zones.Rewards = Zones.Rewards.Where(x => x.Mission != slug).ToArray();
             Zones.Keys = Zones.Keys.Where(x => !oldPlaces.Contains(x.Place)).ToArray();
+            Zones.Fences = Zones.Fences.Where(x => !oldPlaces.Contains(x.Place)).ToArray();
             Add(r);
             Replaced.Add(name);
             ReplacedSlugs.Add(slug);
@@ -660,6 +693,7 @@ namespace PsuServer.Data
             Counters.Rows = Counters.Rows.Concat(r.CounterRows).ToArray();
             Zones.Doors = Zones.Doors.Concat(r.Doors).ToArray();
             Zones.Keys = Zones.Keys.Concat(r.Keys).ToArray();
+            Zones.Fences = Zones.Fences.Concat(r.Fences).ToArray();
             foreach (var kv in r.BoxFlags) BoxFlags[kv.Key] = kv.Value;
             foreach (var kv in r.SpawnFlags) SpawnFlags[kv.Key] = kv.Value;
             foreach (var kv in r.KeyBoxes) KeyBoxes[kv.Key] = kv.Value;

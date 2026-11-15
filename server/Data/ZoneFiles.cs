@@ -24,6 +24,7 @@ namespace PsuServer.Data
         const uint TextSections = 8;
         const int BoxType = 12, BoxParams = 0x44, BoxAppearAt = 0x10, BoxLinks = 0x10, BoxSizeAt = 8;
         const int MapDoorType = 20, MapDoorParams = 0x1C, MarkerSizeAt = 4;
+        const int FenceType = 17, FenceParams = 0x3C, TerminalType = 22, TerminalParams = 0x2C;     // TObjFence (82124088), the key terminal (8211C5A0): sheets/laser_fences.json
         const int BossType = 0x23, BossParams = 0x1C;     // TBossGate (821769F0, ctor 82176848): makes its boss as it is built (sheets/bosses.json)
         const int SpawnParams = 0x64, SpawnTriggerAt = 0x0C, SpawnRoamAt = 0x54, SpawnSwitchesAt = 0x5C;
         const int SpawnHeadSize = 12, SpawnEntrySize = 0x24, WaveSize = 0x10, GroupSize = 0x18, EntryCountAt = 0x10;
@@ -561,6 +562,45 @@ namespace PsuServer.Data
         }
 
         /// <summary>A key's parameters: its kind and piece, then the flag it stays hidden behind (82119980, 821195F8).</summary>
+        /// <summary>The way from one point to another, in degrees as the sheets' facings (0 = +Z).</summary>
+        static float Facing(float dx, float dz) => dx == 0 && dz == 0 ? 0f : (float)(Math.Atan2(dx, dz) * 180 / Math.PI);
+
+        /// <summary>
+        /// A laser fence post (TObjFence, sheets/laser_fences.json): its model and wall model (single bytes, read as bytes, 82123A08), its pair (both
+        /// posts of a fence share it, so the wall runs between them, 821238C8), no second pair, and the one switch that opens it.
+        /// </summary>
+        static void FenceBody(RelWriter w, Zones.Fence f, int pair)
+        {
+            int start = w.Position;
+            w.U8((byte)f.Model);
+            w.U8((byte)f.Wall);
+            w.U16(0);
+            w.U16(pair);
+            w.U16(0xFFFF);
+            w.U32(0);
+            w.U16(f.Flag);
+            w.Fill(start + FenceParams - w.Position, 0xFF);
+        }
+
+        /// <summary>
+        /// A key terminal (object type 22): its model, the key kind it asks for (the game fills +0x0C with that kind's pieces from 8203C250), how
+        /// close to stand (15, as every PSP terminal), and the switch it turns on: its fence's.
+        /// </summary>
+        static void TerminalBody(RelWriter w, Zones.Fence f)
+        {
+            int start = w.Position;
+            w.U8((byte)f.TerminalModel);
+            w.U8(0);
+            w.U8((byte)f.Key);
+            w.U8(1);
+            w.U16(0);
+            w.U16(1);
+            w.F32(15f);
+            w.Fill(0x10, 0xFF);                     // +0x0C the key's pieces: the game's own
+            w.U16(f.Flag);                          // +0x1C what it turns on
+            w.Fill(start + TerminalParams - w.Position, 0xFF);
+        }
+
         static void KeyBody(RelWriter w, Zones.Key k)
         {
             w.U8((byte)k.Kind);
@@ -636,7 +676,8 @@ namespace PsuServer.Data
                 var npcs = ImportedMissions.NpcsAt(m.Id);     // the Mission Importer's people at its counters: a clerk with no shop
                 var pads = Zones.Teleporters.Where(t => t.Place == m.Id).ToList();
                 var bosses = Zones.Bosses.Where(b => b.Place == m.Id).ToList();
-                w.U16(npcs.Count + bosses.Count + pads.Count + shops.Count * 2 + objects.Count + doors.Count + goals.Count + keys.Count + arrivals.Count + spawns.Count + boxes.Count + markers.Count + mapDoors.Count + 1);
+                var fences = Zones.Fences.Where(f => f.Place == m.Id).ToList();
+                w.U16(fences.Count * 3 + npcs.Count + bosses.Count + pads.Count + shops.Count * 2 + objects.Count + doors.Count + goals.Count + keys.Count + arrivals.Count + spawns.Count + boxes.Count + markers.Count + mapDoors.Count + 1);
                 w.Ptr(w.Position + 4);
 
                 int entranceParams = Standard(w, EntranceClass, EntranceType, saved?.X ?? m.X, saved?.Y ?? m.Y, saved?.Z ?? m.Z, 0, saved?.Dir ?? m.Dir, 0, EntranceParams);
@@ -655,6 +696,11 @@ namespace PsuServer.Data
                 var npcParams = npcs.Select(r => Standard(w, ClerkClass, ClerkType, r.X, r.Y, r.Z, 0, r.Ry, 0, ClerkParams)).ToList();
                 var padParams = pads.Select(t => Standard(w, 0, PadType, t.X, t.Y, t.Z, 0, t.Ry, 0, PadParams)).ToList();     // last, so no number in the enemies' run moves
                 var bossParams = bosses.Select(b => Standard(w, 0, BossType, b.X, b.Y, b.Z, 0, b.Ry, 0, BossParams, b.Slot)).ToList();
+                // laser fences last of all: two posts a fence (each facing the other), then the terminals
+                var postParams = fences.SelectMany(f => new[] {
+                    Standard(w, 0, FenceType, f.AX, f.AY, f.AZ, 0, Facing(f.BX - f.AX, f.BZ - f.AZ), 0, FenceParams),
+                    Standard(w, 0, FenceType, f.BX, f.BY, f.BZ, 0, Facing(f.AX - f.BX, f.AZ - f.BZ), 0, FenceParams) }).ToList();
+                var terminalParams = fences.Select(f => Standard(w, 0, TerminalType, f.TX, f.TY, f.TZ, 0, f.TRy, 0, TerminalParams)).ToList();
 
                 w.PatchPtr(entranceParams, w.Position);
                 EntranceBody(w, m.Entry, saved != null ? 0f : EntranceWalkIn);
@@ -730,6 +776,17 @@ namespace PsuServer.Data
                 {
                     w.PatchPtr(bossParams[b], w.Position);
                     BossBody(w, bosses[b]);
+                }
+                for (int f = 0; f < fences.Count; f++)
+                    for (int post = 0; post < 2; post++)
+                    {
+                        w.PatchPtr(postParams[2 * f + post], w.Position);
+                        FenceBody(w, fences[f], f);
+                    }
+                for (int f = 0; f < fences.Count; f++)
+                {
+                    w.PatchPtr(terminalParams[f], w.Position);
+                    TerminalBody(w, fences[f]);
                 }
             }
 

@@ -21,6 +21,8 @@ namespace MissionImporter
         public readonly List<(Vector3 A, Vector3 B, Vector3 C, bool Floor)> Tris = new List<(Vector3, Vector3, Vector3, bool)>();
         public readonly List<(float X, float Y, float Z, float R)> Route = new List<(float, float, float, float)>();
         public readonly List<string> Objects = new List<string>();
+        /// <summary>The object rows its obj_param.ynr has (700 terminal, 800-849 fence posts, 850-899 laser walls...): what objects the game can show on it.</summary>
+        public readonly HashSet<int> ObjRows = new HashSet<int>();
         public float MinX = float.MaxValue, MaxX = float.MinValue, MinZ = float.MaxValue, MaxZ = float.MinValue, MinY = float.MaxValue, MaxY = float.MinValue;
         public string Problem = "";
 
@@ -48,6 +50,12 @@ namespace MissionImporter
                 var col = nbl.Files.FirstOrDefault(f => f.Name == "collision.ynr");
                 if (col != null) m.ReadCollision(nbl.Body, col.Pos);
                 else m.Problem = "this map file has no floor (collision.ynr)";
+                var op = nbl.Files.FirstOrDefault(f => f.Name == "obj_param.ynr");
+                if (op != null)
+                {
+                    int root = (int)Bin.Be32(nbl.Body, op.Pos + 8) + op.Pos, n = (int)Bin.Be32(nbl.Body, root), toc = (int)Bin.Be32(nbl.Body, root + 4);   // toc: a body offset
+                    for (int i = 0; i < n && toc + 8 * i + 4 <= nbl.Body.Length; i++) m.ObjRows.Add((int)Bin.Be32(nbl.Body, toc + 8 * i));
+                }
                 var route = nbl.Files.FirstOrDefault(f => f.Name == "LndRoute.rel");
                 if (route != null) m.ReadRoute(nbl.Body, route.Pos, route.Size);
             }

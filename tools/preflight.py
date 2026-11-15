@@ -736,6 +736,25 @@ for r in ps['rows']:
     if r['off'] + TYPES.get(r['type'], 0) > 0x110:
         problems.append('player_stats / %s / off: outside the 0x110-byte stat table' % r['id'])
 
+# laser fences: every cell filled, models the corridors have, a key the game's table knows, a free switch, one id a place
+lf = load('laser_fences.json')
+seen = set()
+for r in lf['rows']:
+    for c in lf['columns']:
+        if r.get(c) in (None, ''):
+            problems.append('laser_fences / %s / %s: empty' % (r.get('id'), c))
+    if not (0 <= r.get('model', -1) <= 49 and 0 <= r.get('wall', -1) <= 49 and 0 <= r.get('terminal_model', -1) <= 9):
+        problems.append('laser_fences / %s: model 0-49, wall 0-49, terminal_model 0-9' % r.get('id'))
+    if not 0 <= r.get('key', -1) <= 12:
+        problems.append('laser_fences / %s / key: a kind of the key table (0-12)' % r.get('id'))
+    if not 48 <= r.get('flag', 0) <= 63:
+        problems.append('laser_fences / %s / flag: 48-63' % r.get('id'))
+    if (r.get('place'), r.get('flag')) in seen:
+        problems.append('laser_fences / %s / flag: two fences of %s share it' % (r.get('id'), r.get('place')))
+    seen.add((r.get('place'), r.get('flag')))
+    if r.get('place') not in {z['id'] for z in load('zones.json')['rows']}:
+        problems.append('laser_fences / %s / place: %s is no zone' % (r.get('id'), r.get('place')))
+
 # the DLC importer (dlcimporter/, built in): every cell filled, a status it knows, one out folder a source, each inside DATA
 dlc = load('dlc_import.json')
 for part, key, cols in (('sources', 'id', ('id', 'name', 'platform', 'disc_id', 'input', 'archive', 'movies', 'out', 'status', 'source')),
@@ -750,6 +769,19 @@ outs = [r['out'] for r in dlc['sources']]
 for o in set(outs):
     if outs.count(o) > 1 or '/' in o or chr(92) in o or '..' in o:
         problems.append('dlc_import / sources / out: %s (one folder of its own a source, inside DATA)' % o)
+# map tables: every cell filled, and the converter (dlcimporter/Tables.cs) converts exactly these rows
+import re as _re
+_tables = open(os.path.join(ROOT, 'dlcimporter', 'Tables.cs'), encoding='utf-8').read() if 'ROOT' in globals() else ''
+for r in dlc.get('map_tables', []):
+    for c in ('psp', 'xbox360', 'holds', 'numbers_16bit', 'single_bytes', 'check', 'status'):
+        if r.get(c) in (None, ''):
+            problems.append('dlc_import / map_tables / %s / %s: empty' % (r.get('psp'), c))
+    if _tables and '["%s"] = "%s"' % (r['psp'], r['xbox360']) not in _tables:
+        problems.append('dlc_import / map_tables / %s: not in dlcimporter/Tables.cs Known' % r['psp'])
+if _tables:
+    for a, b in _re.findall(r'\["([^"]+)"\] = "([^"]+)"', _tables.split('Known')[1].split('};')[0]):
+        if not any(r['psp'] == a for r in dlc.get('map_tables', [])):
+            problems.append('dlc_import / map_tables: %s is converted but has no row' % a)
 for r in dlc['sources']:
     if r['platform'] not in ('psp', 'xbox360', 'pc') or (r['status'] == 'imports' and r['platform'] != 'psp'):
         problems.append('dlc_import / sources / %s / platform: %s (the importer reads psp so far)' % (r['id'], r['platform']))

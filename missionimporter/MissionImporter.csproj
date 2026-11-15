@@ -16,6 +16,7 @@
     <!-- the game's archives (NPC Model Viewer) and the server's MongoDB client, shared as they are -->
     <Compile Include="..\viewer\Archive.cs" Link="Shared\Archive.cs" />
     <Compile Include="..\viewer\BlowfishTables.cs" Link="Shared\BlowfishTables.cs" />
+    <Compile Include="..\viewer\PspMaps.cs" Link="Shared\PspMaps.cs" />
     <Compile Include="..\server\Data\MongoLite.cs" Link="Shared\MongoLite.cs" />
     <Reference Include="System.Web.Extensions" />
   </ItemGroup>
