@@ -1,5 +1,5 @@
 {
- "about": "The DLC importer (tools/dlc_import.py, creator 2026-11-14: import the Phantasy Star Portable content into DATA/DLC-PSP, converted to the 360's file format, never overwriting the game's own data; the tool is to take the next PSP-type import too, and later the 360 full game and Ambition of the Illuminus). sources: one row a game the importer can read. formats: one row a kind of file inside them, and what the importer does with it. Every source writes only inside its own out folder under the game's DATA.",
+ "about": "The DLC importer (dlcimporter/ (DLC Importer.exe), creator 2026-11-14: import the Phantasy Star Portable content into DATA/DLC-PSP, converted to the 360's file format, never overwriting the game's own data; the tool is to take the next PSP-type import too, and later the 360 full game and Ambition of the Illuminus). sources: one row a game the importer can read. formats: one row a kind of file inside them, and what the importer does with it. Every source writes only inside its own out folder under the game's DATA.",
  "sources": [
   {
    "id": "psp",

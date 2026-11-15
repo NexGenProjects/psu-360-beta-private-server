@@ -1,0 +1,437 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Web.Script.Serialization;
+
+namespace NpcViewer
+{
+    /// <summary>
+    /// The DLC Importer (creator 2026-11-14): reads another Phantasy Star game's files and writes them, in the 360 beta's package form, into a folder
+    /// of their own under the game's DATA (DATA/DLC-PSP for Phantasy Star Portable). It writes nowhere else, so the game's own data is never
+    /// overwritten. What it reads and does is sheets/dlc_import.json (built in): sources, one row a game; formats, one row a kind of file.
+    ///
+    /// Phantasy Star Portable's file.fpb is a row of groups on 0x800-byte sectors:
+    ///   AFS group : "AFS\0", count, count x (offset, size), (name table offset, size); the files; the name table (0x30 a file: name[32], 6 x u16 date, u32 size)
+    ///   AF50 group: AF 50, u16 count, u32 check, count x u16 start sector from the group (wrapping at 0x10000); the files; the name table after the last file
+    ///   Between groups: files no table names (the PSP keeps that list encrypted at the start of file.fpb), named from what is inside, under _unlisted.
+    /// Packages: the PSP's NMLL/TMLL (little-endian, Blowfish on little-endian words, PRS) become the 360's NMLB/TMLB (big-endian numbers, Blowfish on
+    /// big-endian words with the package's own key, body uncompressed: 113 of the beta's own 508 are). Each is read back with the viewers' reader and
+    /// must give the same names and contents. The files inside are kept as they are (the formats rows say which the 360 can use as they are).
+    ///
+    /// usage: "DLC Importer.exe" [source id, psp by default] [game content folder: the one holding DATA and "DLC Importer"] [--only text] [--dry]
+    /// With no folder it looks for the content folder beside the game (the exe sits in the game folder's dev).
+    /// </summary>
+    static class Program
+    {
+        const int Sec = 0x800;
+        static int A(int x) => (x + Sec - 1) & ~(Sec - 1);
+        static long A(long x) => (x + Sec - 1) & ~(long)(Sec - 1);
+
+        static int Main(string[] args)
+        {
+            try { return Run(args); }
+            catch (Exception e) { Console.WriteLine("stopped: " + e.Message); Pause(args); return 1; }
+        }
+
+        static void Pause(string[] args) { if (args.Length == 0 && !Console.IsInputRedirected) { Console.WriteLine("Press Enter to close."); Console.ReadLine(); } }
+
+        static Dictionary<string, object> Sheet()
+        {
+            using (var s = typeof(Program).Assembly.GetManifestResourceStream("dlc_import.json"))
+            using (var r = new StreamReader(s, Encoding.UTF8))
+                return (Dictionary<string, object>)new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.DeserializeObject(r.ReadToEnd());
+        }
+
+        static int Run(string[] args)
+        {
+            var sheet = Sheet();
+            var sources = ((object[])sheet["sources"]).Cast<Dictionary<string, object>>().ToList();
+            var pos = args.Where(a => !a.StartsWith("--")).ToList();
+            string only = null;
+            int oi = Array.IndexOf(args, "--only");
+            if (oi >= 0 && oi + 1 < args.Length) { only = args[oi + 1]; pos.Remove(only); }
+            bool dry = args.Contains("--dry");
+            if (pos.Count > 0 && pos[0] == "list")
+            {
+                foreach (var s in sources) Console.WriteLine("{0,-14} {1,-52} {2,-8} -> DATA/{3}", s["id"], s["name"], s["status"], s["out"]);
+                return 0;
+            }
+            string id = pos.Count > 0 ? pos[0] : "psp";
+            var src = sources.FirstOrDefault(s => (string)s["id"] == id) ?? throw new Exception("no source " + id + " in the importer's sheet");
+            if ((string)src["status"] != "imports") throw new Exception(src["name"] + " is not imported yet (its row says \"" + src["status"] + "\")");
+            string game = pos.Count > 1 ? pos[1] : FindContent();
+            Console.WriteLine("Importing " + src["name"] + " from " + Path.Combine(game, (string)src["input"]));
+            var summary = ImportPsp(src, game, only, dry, (object[])sheet["formats"]);
+            Console.WriteLine(new JavaScriptSerializer().Serialize(summary));
+            Pause(args);
+            return 0;
+        }
+
+        /// <summary>The content folder (holding DATA and "DLC Importer") under the game folder this exe's dev folder sits in.</summary>
+        static string FindContent()
+        {
+            var dev = AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\', '/');
+            var gameDir = Path.GetDirectoryName(dev);
+            var content = Path.Combine(gameDir, "content");
+            if (Directory.Exists(content))
+                foreach (var d in Directory.EnumerateDirectories(content, "*", SearchOption.AllDirectories))
+                    if (Directory.Exists(Path.Combine(d, "DLC Importer")) && Directory.Exists(Path.Combine(d, "DATA"))) return d;
+            throw new Exception("no folder with DATA and \"DLC Importer\" under " + content + "; give it as the second argument");
+        }
+
+        // ------------------------------------------------------------ packages
+
+        sealed class Entry { public byte[] Lead, Name, Sub; public uint[] Nums; }
+        sealed class Part
+        {
+            public bool Tex; public byte B4; public ushort B6; public uint[] Rest; public uint Key;
+            public List<Entry> Entries = new List<Entry>(); public byte[] Body; public uint[] Ptrs = new uint[0]; public int End;
+        }
+
+        static uint U32(byte[] d, int o) => BitConverter.ToUInt32(d, o);
+
+        /// <summary>One NMLL/TMLL part at d[at] (the PSP's, little-endian), with its plain body and where it ends.</summary>
+        static Part ReadPart(byte[] d, int at, uint entryKey)
+        {
+            var p = new Part { Tex = d[at] == (byte)'T', B4 = d[at + 4], B6 = BitConverter.ToUInt16(d, at + 6) };
+            int head = p.Tex ? 0x20 : 0x30;
+            uint hdr = U32(d, at + 8), n = U32(d, at + 12), unc = U32(d, at + 16), comp = U32(d, at + 20);
+            p.Rest = new uint[(head - 0x18) / 4];
+            for (int i = 0; i < p.Rest.Length; i++) p.Rest[i] = U32(d, at + 0x18 + 4 * i);
+            uint ptrlen = p.Tex ? 0 : p.Rest[0];
+            p.Key = p.Tex ? 0 : p.Rest[1];
+            uint use = p.Tex ? entryKey : p.Key;
+            var bf = use != 0 ? new Blowfish(use, true) : null;
+            for (int i = 0; i < n; i++)
+            {
+                int e = at + head + 0x60 * i;
+                var mid = new byte[0x30];
+                Array.Copy(d, e + 16, mid, 0, 0x30);
+                bf?.Decrypt(mid, 0x30);
+                var en = new Entry { Lead = Sub(d, e, 16), Name = Sub(mid, 0, 0x20), Sub = Sub(d, e + 0x40, 0x20), Nums = new uint[4] };
+                for (int k = 0; k < 4; k++) en.Nums[k] = U32(mid, 0x20 + 4 * k);
+                p.Entries.Add(en);
+            }
+            int dataAt = at + A((int)hdr);
+            int size = (int)(comp != 0 ? comp : unc);
+            var raw = Sub(d, dataAt, size);
+            if (bf != null && !p.Tex) bf.Decrypt(raw, raw.Length & ~7);
+            p.Body = comp != 0 ? Prs.Unpack(raw, (int)unc) : raw;
+            p.End = A(dataAt + size);
+            if (ptrlen != 0)
+            {
+                p.Ptrs = new uint[ptrlen / 4];
+                for (int i = 0; i < p.Ptrs.Length; i++) p.Ptrs[i] = U32(d, p.End + 4 * i);
+                p.End = A(p.End + (int)ptrlen);
+            }
+            return p;
+        }
+
+        static byte[] Sub(byte[] d, int at, int n) { var b = new byte[Math.Max(0, Math.Min(n, d.Length - at))]; Array.Copy(d, at, b, 0, b.Length); return b; }
+        static void Be(byte[] b, int o, uint v) { b[o] = (byte)(v >> 24); b[o + 1] = (byte)(v >> 16); b[o + 2] = (byte)(v >> 8); b[o + 3] = (byte)v; }
+
+        /// <summary>A part in the 360's form (NMLB/TMLB).</summary>
+        static byte[] WritePart(Part p, uint key, uint[] texNumbers)
+        {
+            int head = p.Tex ? 0x20 : 0x30, n = p.Entries.Count, hdr = head + 0x60 * n;
+            var bf = key != 0 ? new Blowfish(key, false) : null;
+            var o = new byte[A(hdr)];
+            Encoding.ASCII.GetBytes(p.Tex ? "TMLB" : "NMLB").CopyTo(o, 0);
+            o[4] = p.B4; o[5] = 1;                       // the 360's own packages have 1 here (the PSP's and the PC's 0)
+            o[6] = (byte)(p.B6 >> 8); o[7] = (byte)p.B6;
+            Be(o, 8, (uint)hdr); Be(o, 12, (uint)n); Be(o, 16, (uint)p.Body.Length); Be(o, 20, 0);
+            if (p.Tex) { Be(o, 0x18, p.Rest[0]); Be(o, 0x1C, p.Rest[1]); }
+            else
+            {
+                Be(o, 0x18, (uint)(p.Ptrs.Length * 4)); Be(o, 0x1C, key);
+                for (int i = 0; i < 4; i++) Be(o, 0x20 + 4 * i, texNumbers[i]);
+            }
+            for (int i = 0; i < n; i++)
+            {
+                var e = p.Entries[i];
+                int at = head + 0x60 * i;
+                var mid = new byte[0x30];
+                e.Name.CopyTo(mid, 0);
+                for (int k = 0; k < 4; k++) Be(mid, 0x20 + 4 * k, e.Nums[k]);
+                bf?.Encrypt(mid, 0x30);
+                e.Lead.CopyTo(o, at); mid.CopyTo(o, at + 16); e.Sub.CopyTo(o, at + 0x40);
+            }
+            var body = (byte[])p.Body.Clone();
+            if (bf != null && !p.Tex) bf.Encrypt(body, body.Length & ~7);
+            var ms = new MemoryStream();
+            ms.Write(o, 0, o.Length);
+            ms.Write(body, 0, body.Length);
+            ms.Write(new byte[A(body.Length) - body.Length], 0, A(body.Length) - body.Length);
+            if (p.Ptrs.Length > 0)
+            {
+                var t = new byte[A(p.Ptrs.Length * 4)];
+                for (int i = 0; i < p.Ptrs.Length; i++) Be(t, 4 * i, p.Ptrs[i]);
+                ms.Write(t, 0, t.Length);
+            }
+            return ms.ToArray();
+        }
+
+        static string NameOf(Entry e) { int z = Array.IndexOf(e.Name, (byte)0); return Encoding.ASCII.GetString(e.Name, 0, z < 0 ? e.Name.Length : z); }
+
+        /// <summary>A PSP package at d[at] -> the 360 package, the names inside; checked by reading it back.</summary>
+        static byte[] Convert(byte[] d, int at, List<string> names, out bool same)
+        {
+            var m = ReadPart(d, at, 0);
+            Part t = null;
+            if (Encoding.ASCII.GetString(d, m.End, 4) == "TMLL") t = ReadPart(d, m.End, m.Key);
+            byte[] ot = t != null ? WritePart(t, m.Key, null) : new byte[0];
+            var nums = t != null ? new[] { (uint)A(0x20 + 0x60 * t.Entries.Count), (uint)t.Body.Length, 0u, (uint)t.Entries.Count } : new uint[4];
+            var om = WritePart(m, m.Key, nums);
+            var all = new byte[om.Length + ot.Length];
+            om.CopyTo(all, 0); ot.CopyTo(all, om.Length);
+            names.AddRange(m.Entries.Select(NameOf));
+            if (t != null) names.AddRange(t.Entries.Select(NameOf));
+            // read back with the viewers' reader: the same names and the same contents
+            var back = Nbl.Read(all);
+            same = back.Files.Select(f => f.Name).SequenceEqual(m.Entries.Select(NameOf)) && back.Body.SequenceEqual(m.Body);
+            if (same && t != null)
+            {
+                var bt = Nbl.Read(all, om.Length, m.Key, false);
+                same = bt.Files.Select(f => f.Name).SequenceEqual(t.Entries.Select(NameOf)) && bt.Body.SequenceEqual(t.Body);
+            }
+            return all;
+        }
+
+        // ------------------------------------------------------------ file.fpb
+
+        static readonly int[] Years = Enumerable.Range(2004, 7).ToArray();
+
+        static List<string> NamesAt(byte[] d, long s, int cnt)
+        {
+            var o = new List<string>();
+            for (int k = 0; k < cnt; k++)
+            {
+                long e = s + 0x30L * k;
+                if (e + 0x30 > d.Length || !Years.Contains(BitConverter.ToUInt16(d, (int)e + 0x20))) return null;
+                int z = 0; while (z < 32 && d[e + z] != 0) z++;
+                o.Add(Encoding.ASCII.GetString(d, (int)e, z));
+            }
+            return o;
+        }
+
+        static int PackageEnd(byte[] d, int a)
+        {
+            if (a + 0x30 > d.Length) return A(a + 1);
+            uint hdr = U32(d, a + 8), unc = U32(d, a + 16), comp = U32(d, a + 20), ptr = U32(d, a + 24);
+            long e = A(a + A((long)hdr) + (comp != 0 ? comp : unc));
+            if (ptr != 0) e = A(e + ptr);
+            if (e + 0x20 <= d.Length && Encoding.ASCII.GetString(d, (int)e, 4) == "TMLL")
+            {
+                hdr = U32(d, (int)e + 8); unc = U32(d, (int)e + 16); comp = U32(d, (int)e + 20);
+                e = A(e + A((long)hdr) + (comp != 0 ? comp : unc));
+            }
+            return (int)Math.Min(e, d.Length);
+        }
+
+        sealed class Item { public string Name; public int At, Size, Group; }
+
+        static List<Item> MapFpb(byte[] d, out int groupCount)
+        {
+            var files = new List<Item>();
+            int groups = 0, N = d.Length, s = 0;
+            while (s < N)
+            {
+                string m = s + 4 <= N ? Encoding.ASCII.GetString(d, s, 4) : "";
+                if (m == "AFS\0")
+                {
+                    int n = (int)U32(d, s + 4);
+                    uint nto = U32(d, s + 8 + 8 * n), nts = U32(d, s + 12 + 8 * n);
+                    var nm = nto != 0 ? NamesAt(d, s + nto, n) : null;
+                    long end = s;
+                    for (int k = 0; k < n; k++)
+                    {
+                        uint o = U32(d, s + 8 + 8 * k), z = U32(d, s + 12 + 8 * k);
+                        files.Add(new Item { Name = nm != null ? nm[k] : "", At = s + (int)o, Size = (int)z, Group = groups });
+                        end = Math.Max(end, s + (long)o + z);
+                    }
+                    if (nto != 0) end = Math.Max(end, s + (long)nto + nts);
+                    groups++; s = (int)A(end); continue;
+                }
+                if (s + 8 <= N && d[s] == 0xAF && d[s + 1] == 0x50)
+                {
+                    int cnt = BitConverter.ToUInt16(d, s + 2);
+                    if (cnt > 0 && s + 8 + 2 * cnt <= N)
+                    {
+                        var starts = new List<long>(); long hi = 0; int prev = -1;
+                        for (int k = 0; k < cnt; k++)
+                        {
+                            int v = BitConverter.ToUInt16(d, s + 8 + 2 * k);
+                            if (v < prev) hi += 0x10000;
+                            prev = v; starts.Add(s + (hi + v) * Sec);
+                        }
+                        if (starts[0] > s && starts.All(a => a < N))
+                        {
+                            int last = (int)starts[cnt - 1];
+                            int le = Encoding.ASCII.GetString(d, last, 4) == "NMLL" ? PackageEnd(d, last) : A(last + 1);
+                            long t = -1;
+                            for (int k = 0; k < Sec * 64 && t < 0; k += Sec) if (NamesAt(d, le + (long)k, cnt) != null) t = le + k;
+                            for (int k = Sec; k < Sec * 4096 && t < 0 && last + (long)k < N; k += Sec) if (NamesAt(d, last + (long)k, cnt) != null) t = last + k;
+                            var nm = t >= 0 ? NamesAt(d, t, cnt) : null;
+                            for (int k = 0; k < cnt; k++)
+                            {
+                                long e = k + 1 < cnt ? starts[k + 1] : (t >= 0 ? t : le);
+                                files.Add(new Item { Name = nm != null ? nm[k] : "", At = (int)starts[k], Size = (int)(e - starts[k]), Group = groups });
+                            }
+                            groups++; s = (int)A(t >= 0 ? t + 0x30L * cnt : le); continue;
+                        }
+                    }
+                }
+                if (m == "NMLL") { int e = PackageEnd(d, s); files.Add(new Item { Name = "", At = s, Size = e - s, Group = -1 }); s = e; continue; }
+                if (m == "RIFF") { int z = (int)U32(d, s + 4) + 8; files.Add(new Item { Name = "", At = s, Size = Math.Min(z, N - s), Group = -1 }); s = A(s + z); continue; }
+                s += Sec;
+            }
+            groupCount = groups;
+            return files;
+        }
+
+        static string Kind(byte[] d, Item f)
+        {
+            string m = f.At + 4 <= d.Length ? Encoding.ASCII.GetString(d, f.At, 4) : "";
+            if (m == "NMLL") return "package";
+            if (m == "RIFF") return "riff";
+            if (m == "AFS\0") return "afs";
+            if (d[f.At] == 0x80 && d[f.At + 1] == 0) return "adx";
+            return "data";
+        }
+
+        static string Safe(string n) { var s = Regex.Replace(n ?? "", @"[^A-Za-z0-9_.\-]", "_"); if (s.Length > 80) s = s.Substring(0, 80); return s.Length == 0 ? "unnamed" : s; }
+
+        static string Sha1(byte[] b) { using (var h = SHA1.Create()) return BitConverter.ToString(h.ComputeHash(b)).Replace("-", "").ToLowerInvariant(); }
+
+        // ------------------------------------------------------------ the import
+
+        static Dictionary<string, object> ImportPsp(Dictionary<string, object> src, string game, string only, bool dry, object[] formats)
+        {
+            string bas = Path.Combine(game, (string)src["input"]);
+            string umd = Path.Combine(bas, "UMD_DATA.BIN");
+            string disc = File.Exists(umd) ? Encoding.ASCII.GetString(File.ReadAllBytes(umd), 0, 10) : "";
+            if ((string)src["disc_id"] != "any" && disc != (string)src["disc_id"]) throw new Exception("this folder holds disc \"" + disc + "\", the sheet expects " + src["disc_id"]);
+            string data = Path.Combine(game, "DATA"), outDir = Path.GetFullPath(Path.Combine(data, (string)src["out"]));
+            if (!Directory.Exists(data) || string.Equals(outDir.TrimEnd('\\'), Path.GetFullPath(data).TrimEnd('\\'), StringComparison.OrdinalIgnoreCase)
+                || !outDir.StartsWith(Path.GetFullPath(data), StringComparison.OrdinalIgnoreCase))
+                throw new Exception("the out folder must be a folder of its own inside DATA");
+            Console.WriteLine("Reading " + src["archive"] + " ...");
+            var d = File.ReadAllBytes(Path.Combine(bas, (string)src["archive"]));
+            var files = MapFpb(d, out int groupCount);
+            Console.WriteLine(files.Count + " files in " + groupCount + " groups");
+            var folder = new Dictionary<int, string>();
+            for (int g = 0; g < groupCount; g++)
+            {
+                var first = files.FirstOrDefault(f => f.Group == g && f.Name.Length > 0)?.Name ?? "group";
+                string stem = Safe(first.Contains('.') ? first.Substring(0, first.LastIndexOf('.')) : first);
+                // the PSP's event bundles cut their names short ("s", "ev_g_", "Event2DVoi"): say what they are instead
+                if (stem.Length < 4) stem = files.Any(f => f.Group == g && f.Name.StartsWith("Event2DVoi")) ? "event" : "set";
+                folder[g] = g.ToString("000") + "_" + stem;
+            }
+            var catalog = new List<Dictionary<string, object>>();
+            var counts = new SortedDictionary<string, int>();
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            int bad = files.Count(f => f.Size <= 0 || f.At + (long)f.Size > d.Length);
+            var work = files.Where(f => f.Size > 0 && f.At + (long)f.Size <= d.Length
+                && (only == null || f.Name.Length == 0 || f.Name.IndexOf(only, StringComparison.OrdinalIgnoreCase) >= 0)).ToList();
+            // 1. convert, on every core (creator 2026-11-14: 8 cores, 16 threads, 32 GB)
+            var res = new (string kind, byte[] bytes, List<string> inner, string status)[work.Count];
+            int done = 0;
+            System.Threading.Tasks.Parallel.For(0, work.Count, new System.Threading.Tasks.ParallelOptions { MaxDegreeOfParallelism = Environment.ProcessorCount }, i =>
+            {
+                var f = work[i];
+                string k = Kind(d, f);
+                var inner = new List<string>();
+                byte[] outBytes; string status;
+                try
+                {
+                    if (k == "package")
+                    {
+                        outBytes = Convert(d, f.At, inner, out bool same);
+                        status = "repacked for the 360 (the files inside kept as they are)";
+                        if (!same) { outBytes = Sub(d, f.At, f.Size); k = "unread"; status = "repacked, but it did not read back the same: kept the PSP original"; }
+                    }
+                    else { outBytes = Sub(d, f.At, f.Size); status = k == "adx" ? "copied (ADX plays on the 360 as it is)" : k == "riff" ? "copied (sound in its own codec)" : k == "afs" ? "copied (a bundle inside a bundle)" : "copied"; }
+                }
+                catch (Exception e) { outBytes = Sub(d, f.At, f.Size); k = "unread"; status = "copied as it is (not read: " + e.Message + ")"; }
+                res[i] = (k, outBytes, inner, status);
+                int n = System.Threading.Interlocked.Increment(ref done);
+                if (n % 2000 == 0) Console.WriteLine("  converted " + n + " / " + work.Count);
+            });
+            // 2. names and folders, in file order (so a second run gives the same paths)
+            var writes = new List<(string path, byte[] bytes)>();
+            for (int i = 0; i < work.Count; i++)
+            {
+                var f = work[i];
+                var (k, outBytes, inner, status) = res[i];
+                string name = f.Name;
+                if (name.Length == 0)
+                {
+                    var first = inner.FirstOrDefault();
+                    string stem = first != null ? Safe(first.Contains('.') ? first.Substring(0, first.LastIndexOf('.')) : first) : "";
+                    name = f.At.ToString("x8") + (stem.Length > 0 ? "_" + stem : "") + (k == "package" || k == "unread" ? ".nbl" : k == "riff" ? ".wav" : k == "adx" ? ".adx" : k == "afs" ? ".afs" : ".bin");
+                }
+                else if (k == "riff" && !name.EndsWith(".wav", StringComparison.OrdinalIgnoreCase)) name += ".wav";
+                if (only != null && f.Name.Length == 0 && name.IndexOf(only, StringComparison.OrdinalIgnoreCase) < 0) continue;
+                string rel = (f.Group >= 0 ? folder[f.Group] : "_unlisted") + "/" + Safe(name);
+                while (seen.Contains(rel))
+                {
+                    int dot = rel.LastIndexOf('.'), slash = rel.LastIndexOf('/');
+                    rel = dot > slash ? rel.Substring(0, dot) + "_" + f.At.ToString("x8") + rel.Substring(dot) : rel + "_" + f.At.ToString("x8");
+                }
+                seen.Add(rel);
+                counts[k] = counts.TryGetValue(k, out int c) ? c + 1 : 1;
+                catalog.Add(new Dictionary<string, object> { { "path", rel }, { "name", f.Name.Length > 0 ? f.Name : null }, { "source", "file.fpb" }, { "at", f.At },
+                    { "size", outBytes.Length }, { "kind", k }, { "inside", inner.Take(400).ToArray() }, { "status", status }, { "sha1", null } });
+                writes.Add((Path.Combine(outDir, rel.Replace('/', Path.DirectorySeparatorChar)), outBytes));
+            }
+            // a run before this one: remove the files its catalog lists (and only those), so renamed folders do not linger
+            string old = Path.Combine(outDir, "catalog.json");
+            if (!dry && File.Exists(old))
+            {
+                var prev = (Dictionary<string, object>)new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.DeserializeObject(File.ReadAllText(old));
+                foreach (Dictionary<string, object> x in (object[])prev["files"])
+                {
+                    var p = Path.GetFullPath(Path.Combine(outDir, ((string)x["path"]).Replace('/', Path.DirectorySeparatorChar)));
+                    if (p.StartsWith(outDir, StringComparison.OrdinalIgnoreCase) && File.Exists(p)) File.Delete(p);
+                }
+                foreach (var dir in Directory.GetDirectories(outDir).OrderByDescending(x => x.Length))
+                    if (!Directory.EnumerateFileSystemEntries(dir).Any()) Directory.Delete(dir);
+            }
+            // 3. checksums and writing, on every core again
+            System.Threading.Tasks.Parallel.For(0, writes.Count, new System.Threading.Tasks.ParallelOptions { MaxDegreeOfParallelism = Environment.ProcessorCount }, i =>
+            {
+                catalog[i]["sha1"] = Sha1(writes[i].bytes);
+                if (!dry)
+                {
+                    Directory.CreateDirectory(Path.GetDirectoryName(writes[i].path));
+                    File.WriteAllBytes(writes[i].path, writes[i].bytes);
+                }
+            });
+            string mv = Path.Combine(bas, (string)src["movies"]);
+            if ((string)src["movies"] != "none" && Directory.Exists(mv))
+                foreach (var m in Directory.GetFiles(mv).OrderBy(x => x))
+                {
+                    string rel = "Movie/" + Path.GetFileName(m);
+                    if (only != null && rel.IndexOf(only, StringComparison.OrdinalIgnoreCase) < 0) continue;
+                    var b = File.ReadAllBytes(m);
+                    counts["movie"] = counts.TryGetValue("movie", out int c) ? c + 1 : 1;
+                    catalog.Add(new Dictionary<string, object> { { "path", rel }, { "name", Path.GetFileName(m) }, { "source", "Movie" }, { "at", 0 }, { "size", b.Length },
+                        { "kind", "movie" }, { "inside", new string[0] }, { "status", "copied (PSP movie)" }, { "sha1", Sha1(b) } });
+                    if (!dry) { Directory.CreateDirectory(Path.Combine(outDir, "Movie")); File.WriteAllBytes(Path.Combine(outDir, "Movie", Path.GetFileName(m)), b); }
+                }
+            var summary = new Dictionary<string, object> { { "source", src["id"] }, { "name", src["name"] }, { "disc", disc }, { "files", catalog.Count }, { "kinds", counts },
+                { "groups", groupCount }, { "named", catalog.Count(x => x["name"] != null) }, { "skipped_empty", bad } };
+            if (!dry)
+            {
+                var js = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
+                File.WriteAllText(Path.Combine(outDir, "catalog.json"), js.Serialize(new Dictionary<string, object> { { "summary", summary }, { "formats", formats }, { "files", catalog } }), new UTF8Encoding(false));
+            }
+            return summary;
+        }
+    }
+}
