@@ -56,24 +56,24 @@
    "platform": "psp",
    "kind": "package",
    "action": "repack",
-   "result": "the 360's package form: NMLB (big-endian header, entries and pointer table, Sega Blowfish with the package's own key, uncompressed body) and its TMLB texture part (its GIM textures converted, see .gim); the other files inside are kept as they are",
+   "result": "the 360's package form: NMLB (big-endian header, entries and pointer table, Sega Blowfish with the package's own key, uncompressed body, files on 0x20 bytes) and its TMLB texture part; models, texture lists and textures converted (see their rows), the other files inside kept as they are, each file's pointers moved with it",
    "status": "done"
   },
   {
    "ext": ".unj",
    "platform": "psp",
    "kind": "model",
-   "action": "keep",
-   "result": "the PSP's Ninja model (NUOB); the 360 reads .ynj (NYOB, big-endian, its own vertex and strip lists): a model converter is the next step",
-   "status": "later"
+   "action": "convert",
+   "result": "converted to the 360's .ynj (NYOB, dlcimporter/Models.cs): nodes, subobjects and meshsets as they are (big-endian, meshsets + their place); vertices from the PSP chip's packed types to floats (position, 3 weights + up to 4 bones, normal, ARGB colour, uv); each list's strip as a 360 primitive list (0x4810, u16 indices); materials from the chip's commands to the 360's colour, render state (OpenGL numbers) and texture blocks. 13,672 of 13,683 (2026-11-15 import), each read back by viewer/Model.cs with its triangles (444 have none in the PSP's either: effect points and dummies); 10 kept: vertex type with no positions. Checked against the 360's own Ageeta: the same centre and radius to 0.00003",
+   "status": "done"
   },
   {
    "ext": ".unt",
    "platform": "psp",
    "kind": "texture list",
-   "action": "keep",
-   "result": "the PSP's texture name list for a .unj; the 360's is .ynt",
-   "status": "later"
+   "action": "convert",
+   "result": "converted to the 360's .ynt (NYTL): the same list big-endian, names .gim -> .xvr",
+   "status": "done"
   },
   {
    "ext": ".unm",

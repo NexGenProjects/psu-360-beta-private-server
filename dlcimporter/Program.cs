@@ -195,7 +195,7 @@ namespace NpcViewer
                 byte[] bytes = null, sub = null;
                 if (pos >= 0 && size > 0 && pos + size <= t.Body.Length && Textures.IsGim(t.Body, pos))
                     try { p = Textures.ReadGim(t.Body, pos, size); bytes = Textures.WritePvrt(p, e.Sub, out sub); } catch (Exception x) { p = null; Why("not read: " + x.Message); }
-                else Why("not a GIM: " + (pos + 4 <= t.Body.Length && pos >= 0 ? Encoding.ASCII.GetString(t.Body, pos, 4).Replace(" ", ".") : "outside"));
+                else Why("not a GIM: " + (pos + 4 <= t.Body.Length && pos >= 0 ? Encoding.ASCII.GetString(t.Body, pos, 4).Replace("\0", ".") : "outside"));
                 if (p == null) { bytes = Sub(t.Body, Math.Max(0, pos), Math.Max(0, size)); sub = e.Sub; }
                 else
                 {
@@ -213,12 +213,88 @@ namespace NpcViewer
             return pics;
         }
 
+        [ThreadStatic] static int modelsOk, modelsBad, modelsKept;
+        [ThreadStatic] static Dictionary<string, int> modelVerts;
+
+        /// <summary>The NMLL part's .unj and .unt become the 360's .ynj and .ynt (Models.cs); the body is laid out again (files on 0x20 bytes, as the
+        /// PSP's and the 360's are) with its pointer table, each file's pointers moved with it. Returns the converted models' names.</summary>
+        static List<string> ConvertModels(Part m)
+        {
+            modelVerts = new Dictionary<string, int>();
+            modelsKept = 0;
+            var done = new List<string>();
+            if (!m.Entries.Any(e => NameOf(e).EndsWith(".unj") || NameOf(e).EndsWith(".unt"))) return done;
+            var files = new List<Models.Inner>();
+            foreach (var e in m.Entries)
+            {
+                int pos = (int)e.Nums[0], size = (int)e.Nums[1], pi = (int)e.Nums[2] / 4, pn = (int)e.Nums[3] / 4;
+                var f = new Models.Inner { Name = NameOf(e), Lead = e.Lead, Sub = e.Sub, Bytes = Sub(m.Body, pos, size) };
+                for (int k = pi; k < pi + pn && k < m.Ptrs.Length; k++)
+                {
+                    int field = (int)m.Ptrs[k] - pos;
+                    if (field < 0 || field + 4 > f.Bytes.Length) continue;
+                    f.Ptrs.Add(new KeyValuePair<int, int>(field, (int)U32(m.Body, (int)m.Ptrs[k]) - pos));
+                }
+                files.Add(f);
+            }
+            foreach (var f in files)
+            {
+                string ext = f.Name.Length > 4 ? f.Name.Substring(f.Name.Length - 4) : "";
+                if (ext != ".unj" && ext != ".unt") continue;
+                try
+                {
+                    var bytes = ext == ".unj" ? Models.Ynj(f, out var ptrs) : Models.Ynt(f, out ptrs);
+                    string name = f.Name.Substring(0, f.Name.Length - 4) + (ext == ".unj" ? ".ynj" : ".ynt");
+                    f.Name = name; f.Bytes = bytes; f.Ptrs = ptrs; f.BigEndian = true;
+                    f.Lead = (byte[])f.Lead.Clone();
+                    Encoding.ASCII.GetBytes(ext == ".unj" ? "YNJ" : "YNT").CopyTo(f.Lead, 0);
+                    f.Sub = Models.InfoSub(f.Sub, "NYIF", bytes.Length, ptrs.Count);
+                    if (ext == ".unj")
+                    {
+                        done.Add(name);
+                        int root = (int)Bin.Be32(bytes, 8), nv = (int)Bin.Be32(bytes, root + 24), pv = (int)Bin.Be32(bytes, root + 28), total = 0;
+                        for (int k = 0; k < nv; k++) total += (int)Bin.Be32(bytes, (int)Bin.Be32(bytes, pv + 8 * k + 4) + 12);
+                        modelVerts[name] = total;
+                    }
+                }
+                catch (Exception x) { if (ext == ".unj") modelsKept++; Why((ext == ".unj" ? "model" : "texture list") + " kept as the PSP's: " + x.Message); }
+            }
+            // lay the body out again
+            var body = new MemoryStream();
+            var table = new List<uint>();
+            for (int i = 0; i < files.Count; i++)
+            {
+                var f = files[i];
+                while (body.Length % 0x20 != 0) body.WriteByte(0);
+                int pos = (int)body.Length;
+                var b = (byte[])f.Bytes.Clone();
+                var fields = f.Ptrs.OrderBy(x => x.Key).ToList();
+                foreach (var p in fields)
+                {
+                    uint v = (uint)(pos + p.Value);
+                    if (f.BigEndian) Be(b, p.Key, v); else BitConverter.GetBytes(v).CopyTo(b, p.Key);
+                }
+                body.Write(b, 0, b.Length);
+                var e = m.Entries[i];
+                e.Name = new byte[0x20];
+                Encoding.ASCII.GetBytes(f.Name.Length > 0x1F ? f.Name.Substring(0, 0x1F) : f.Name).CopyTo(e.Name, 0);
+                e.Lead = f.Lead; e.Sub = f.Sub;
+                e.Nums = new[] { (uint)pos, (uint)b.Length, (uint)(table.Count * 4), (uint)(fields.Count * 4) };
+                foreach (var p in fields) table.Add((uint)(pos + p.Key));
+            }
+            while (body.Length % 0x20 != 0) body.WriteByte(0);
+            m.Body = body.ToArray();
+            m.Ptrs = table.ToArray();
+            return done;
+        }
+
         static byte[] Convert(byte[] d, int at, List<string> names, out bool same)
         {
             var m = ReadPart(d, at, 0);
             Part t = null;
             if (Encoding.ASCII.GetString(d, m.End, 4) == "TMLL") t = ReadPart(d, m.End, m.Key);
             var pictures = t != null ? ConvertTextures(t) : null;
+            var converted = ConvertModels(m);
             byte[] ot = t != null ? WritePart(t, m.Key, null) : new byte[0];
             var nums = t != null ? new[] { (uint)A(0x20 + 0x60 * t.Entries.Count), (uint)t.Body.Length, 0u, (uint)t.Entries.Count } : new uint[4];
             var om = WritePart(m, m.Key, nums);
@@ -233,6 +309,23 @@ namespace NpcViewer
             {
                 var bt = Nbl.Read(all, om.Length, m.Key, false);
                 same = bt.Files.Select(f => f.Name).SequenceEqual(t.Entries.Select(NameOf)) && bt.Body.SequenceEqual(t.Body);
+            }
+            // the models as the viewers read them: every converted one has its triangles
+            modelsOk = 0; modelsBad = modelsKept;
+            if (same && converted.Count > 0)
+            {
+                var nb = Nbl.Read(all);
+                var tex = t != null ? Model.LoadTextures(all, m.Key) : new List<Texture>();
+                foreach (var name in converted)
+                {
+                    var fj = nb.Files.First(x => x.Name == name);
+                    try
+                    {
+                        var mm = Model.LoadShape(nb, fj, Model.TexList(nb, name), tex);
+                        if (mm.Tris.Count > 0 || modelVerts.TryGetValue(name, out int nv) && nv < 3) modelsOk++; else { modelsBad++; Why("model with no triangles"); if (Environment.GetEnvironmentVariable("DLC_DEBUG") != null) Console.Error.WriteLine("no triangles: " + name); }
+                    }
+                    catch (Exception x) { modelsBad++; Why("model not read back: " + x.Message); }
+                }
             }
             // the textures as the viewers read them: every converted one, within its colours' rounding
             texturesOk = 0; texturesBad = 0;
@@ -387,7 +480,7 @@ namespace NpcViewer
                 && (only == null || f.Name.Length == 0 || f.Name.IndexOf(only, StringComparison.OrdinalIgnoreCase) >= 0)).ToList();
             // 1. convert, on every core (creator 2026-11-14: 8 cores, 16 threads, 32 GB)
             var res = new (string kind, byte[] bytes, List<string> inner, string status)[work.Count];
-            int done = 0, texOk = 0, texBad = 0;
+            int done = 0, texOk = 0, texBad = 0, mdlOk = 0, mdlBad = 0;
             System.Threading.Tasks.Parallel.For(0, work.Count, new System.Threading.Tasks.ParallelOptions { MaxDegreeOfParallelism = Environment.ProcessorCount }, i =>
             {
                 var f = work[i];
@@ -400,6 +493,11 @@ namespace NpcViewer
                     {
                         outBytes = Convert(d, f.At, inner, out bool same);
                         status = "repacked for the 360";
+                        if (modelsOk + modelsBad > 0)
+                        {
+                            status += ", " + modelsOk + " of " + (modelsOk + modelsBad) + " models in the 360's form";
+                            System.Threading.Interlocked.Add(ref mdlOk, modelsOk); System.Threading.Interlocked.Add(ref mdlBad, modelsBad);
+                        }
                         if (texturesOk + texturesBad > 0)
                         {
                             status += ", " + texturesOk + " of " + (texturesOk + texturesBad) + " textures in the 360's form";
@@ -478,7 +576,7 @@ namespace NpcViewer
                 }
             var summary = new Dictionary<string, object> { { "source", src["id"] }, { "name", src["name"] }, { "disc", disc }, { "files", catalog.Count }, { "kinds", counts },
                 { "groups", groupCount }, { "named", catalog.Count(x => x["name"] != null) }, { "skipped_empty", bad },
-                { "textures_converted", texOk }, { "textures_kept_as_psp", texBad }, { "textures_why", texWhy.OrderByDescending(x => x.Value).Take(12).ToDictionary(x => x.Key, x => x.Value) } };
+                { "textures_converted", texOk }, { "textures_kept_as_psp", texBad }, { "models_converted", mdlOk }, { "models_kept_as_psp", mdlBad }, { "why", texWhy.OrderByDescending(x => x.Value).Take(60).ToDictionary(x => x.Key, x => x.Value) } };
             if (!dry)
             {
                 var js = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
