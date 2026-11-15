@@ -31,6 +31,49 @@ namespace NpcViewer
                 Application.Run(af);
                 return;
             }
+            if (args.Length >= 1 && args[0] == "--texsurvey")      // --texsurvey: textures the models name but their archives lack, and whether other archives have them (dev checks)
+            {
+                string dataDir = Environment.GetEnvironmentVariable("PSU_GAME_DIR");
+                var idx = AnimIndex.Build(new[] { dataDir }, Console.WriteLine);
+                var has = new Dictionary<string, int>();
+                foreach (var a in idx.Archives) if (a.Textures != null) foreach (var t in a.Textures) has[t] = has.TryGetValue(t, out int c) ? c + 1 : 1;
+                var lists = new HashSet<string>(idx.Archives.Where(a => a.TexLists != null).SelectMany(a => a.TexLists));
+                int needList = 0, listElsewhere = 0;
+                int models = 0, withMissing = 0, namesMissing = 0, namesFound = 0, listOk = 0, listBad = 0, fixedAll = 0;
+                var notFound = new Dictionary<string, int>();
+                object gate = new object();
+                System.Threading.Tasks.Parallel.ForEach(idx.Archives.Where(a => a.Shapes.Count > 0), a =>
+                {
+                    try
+                    {
+                        var bytes = File.ReadAllBytes(a.Path);
+                        var nbl = Nbl.Read(bytes);
+                        var tm = Model.LoadTextures(bytes, nbl.Key);
+                        bool same = tm.Select(t => t.Name).SequenceEqual(a.Textures ?? new List<string>());
+                        foreach (var fj in nbl.Files.Where(f => Model.IsShape(f.Name)))
+                        {
+                            Model m;
+                            try { m = Model.LoadShape(nbl, fj, Model.TexList(nbl, fj.Name), tm); } catch (Exception) { continue; }
+                            int miss = m.Missing.Count, found = m.Missing.Count(i => has.ContainsKey(m.Wanted[i] + ".xvr"));
+                            lock (gate)
+                            {
+                                models++;
+                                if (m.NeedsList) { needList++; if (lists.Contains(fj.Name.Substring(0, fj.Name.Length - 4) + ".ynt")) listElsewhere++; }
+                                if (miss > 0) { withMissing++; if (found == miss) fixedAll++; }
+                                namesMissing += miss; namesFound += found;
+                                foreach (int i in m.Missing) if (!has.ContainsKey(m.Wanted[i] + ".xvr")) notFound[m.Wanted[i]] = notFound.TryGetValue(m.Wanted[i], out int c) ? c + 1 : 1;
+                            }
+                        }
+                        lock (gate) { if (same) listOk++; else listBad++; }
+                    }
+                    catch (Exception) { }
+                });
+                Console.WriteLine("index texture lists read the same as the viewer's: " + listOk + ", differ: " + listBad);
+                Console.WriteLine(models + " models; " + withMissing + " name textures their archive lacks; all of them found elsewhere for " + fixedAll + "; names " + namesFound + " of " + namesMissing + " found");
+                Console.WriteLine(needList + " models have no texture list in their archive; another archive has it for " + listElsewhere);
+                Console.WriteLine("not found anywhere (most used): " + string.Join(", ", notFound.OrderByDescending(x => x.Value).Take(15).Select(x => x.Key + " x" + x.Value)));
+                return;
+            }
             if (args.Length >= 3 && args[0] == "--pose")      // --pose <model .nbl> <out.png> [motion .nbl] [motion name] [frame, or "strip"] [yaw]: a posed model (dev checks)
             {
                 string mfile = args[1], shape = null;
@@ -41,6 +84,8 @@ namespace NpcViewer
                 var bind = Model.LoadShape(nbl, fj, Model.TexList(nbl, fj.Name), Model.LoadTextures(File.ReadAllBytes(mfile), nbl.Key));
                 var sk = Skeleton.Read(bind);
                 Console.WriteLine(fj.Name + ": " + sk.N + " nodes, order " + sk.Order + ", residual " + sk.Residual.ToString("0.0000"));
+                if (Environment.GetEnvironmentVariable("POSE_DEBUG") != null)
+                    Console.WriteLine("  textures " + bind.Textures.Count + " [" + string.Join(",", bind.Textures.Select(t => t.Name)) + "], triangles " + bind.Tris.Count + ", textured " + bind.Tris.Count(t => t.Tex >= 0) + ", by texture " + string.Join(" ", bind.Tris.GroupBy(t => t.Tex).Select(g => g.Key + ":" + g.Count())));
                 if (Environment.GetEnvironmentVariable("POSE_DEBUG") != null)
                     for (int l = 0; l < bind.Lists.Count; l++)
                         Console.WriteLine("  list " + l + ": " + bind.Lists[l].V.Length + " corners, weights " + (bind.Lists[l].W != null) + ", bones " + string.Join(",", bind.Lists[l].Mtx)

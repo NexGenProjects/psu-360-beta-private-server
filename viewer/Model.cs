@@ -20,6 +20,7 @@ namespace NpcViewer
     {
         public Vtx A, B, C;
         public int Tex = -1;          // into Model.Textures
+        public int Want = -1;         // into Model.Wanted: the texture its material names
         public int L = -1, Ia, Ib, Ic, Node = -1, Mtx = -1;     // where the corners came from (vertex list, index in it), the meshset's node and matrix, for posing (Motion.cs)
     }
 
@@ -45,6 +46,37 @@ namespace NpcViewer
         public List<(Vtx[] V, float[] W, int[] Mtx)> Lists = new List<(Vtx[] V, float[] W, int[] Mtx)>();
         public byte[] Shape;
         public int ShapeBase;
+        /// <summary>The textures the shape's .ynt names, and which of them its own archive lacks (FillTextures finds those in other archives).</summary>
+        public List<string> Wanted = new List<string>();
+        public HashSet<int> Missing = new HashSet<int>();
+
+        /// <summary>Textures the shape names but its archive doesn't have, from wherever find gets them (an enemy's textures are often in its own
+        /// texture archive). Returns how many were found.</summary>
+        public bool NeedsList => Wanted.Count == 0 && Tris.Any(t => t.Want >= 0);
+
+        /// <summary>A texture list from another archive, for a shape whose own archive has none.</summary>
+        public void UseList(List<string> names)
+        {
+            Wanted = names;
+            Missing = new HashSet<int>(Enumerable.Range(0, names.Count));
+        }
+
+        public int FillTextures(Func<string, Texture> find)
+        {
+            int found = 0;
+            foreach (int i in Missing.ToList())
+            {
+                if (i < 0 || i >= Wanted.Count) continue;
+                var t = find(Wanted[i]);
+                if (t == null) continue;
+                Textures = new List<Texture>(Textures) { t };
+                int at = Textures.Count - 1;
+                foreach (var tri in Tris) if (tri.Want == i) tri.Tex = at;
+                Missing.Remove(i);
+                found++;
+            }
+            return found;
+        }
         public bool ShapeLe;
 
         /// <summary>An NPC model: the archive's one .ynj. With names, every .ynj whose name holds one of them, drawn together (a scene's rooms, for checks).</summary>
@@ -90,8 +122,12 @@ namespace NpcViewer
             var texNames = new List<string>();
             if (ft != null)
             {
-                string s = Encoding.ASCII.GetString(nbl.Body, ft.Pos, ft.Size);
-                foreach (Match x in Regex.Matches(s, @"([a-z0-9_]+)\.xvr")) texNames.Add(x.Groups[1].Value);
+                texNames = TexNames(nbl.Body, ft.Pos, ft.Size);
+                if (texNames.Count == 0)
+                {
+                    string s = Encoding.ASCII.GetString(nbl.Body, ft.Pos, ft.Size);
+                    foreach (Match x in Regex.Matches(s, @"([a-z0-9_]+)\.xvr")) texNames.Add(x.Groups[1].Value);
+                }
             }
             var b = new byte[fj.Size];
             Array.Copy(nbl.Body, fj.Pos, b, 0, fj.Size);
@@ -158,6 +194,17 @@ namespace NpcViewer
             }
             // a material names a texture by its place in the .ynt list; the TMLB part has the same textures, possibly in another order
             var byYnt = texNames.Select(n => Best(tmlb, n)).ToList();
+            m.Wanted = texNames;
+            for (int i = 0; i < texNames.Count; i++) if (tmlb.FindIndex(t => t.Name == texNames[i] + ".xvr") < 0) m.Missing.Add(i);
+            if (Environment.GetEnvironmentVariable("POSE_DEBUG") != null)
+            {
+                Console.WriteLine("  ynt names [" + string.Join(",", texNames) + "] -> [" + string.Join(",", byYnt) + "], material textures [" + string.Join(",", matTex) + "]");
+                for (int si = 0; si < nSub; si++)
+                {
+                    int nMs = (int)U(pSub + si * 20 + 4), pMs = Ptr(U(pSub + si * 20 + 8));
+                    Console.WriteLine("  sub " + si + " type " + U(pSub + si * 20).ToString("x") + ": " + string.Join(" ", Enumerable.Range(0, nMs).Select(k => "m" + U(pMs + k * 0x28 + 24) + "/v" + U(pMs + k * 0x28 + 28) + "/p" + U(pMs + k * 0x28 + 32))));
+                }
+            }
             m.Textures = tmlb;
             for (int si = 0; si < nSub; si++)
             {
@@ -171,6 +218,7 @@ namespace NpcViewer
                     var (lens, idx) = prims[pl];
                     int ti = mat < matTex.Count ? matTex[mat] : -1;
                     int tex = ti >= 0 && ti < byYnt.Count ? byYnt[ti] : -1;
+                    int want = ti;
                     int at = 0;
                     foreach (var len in lens)
                     {
@@ -178,13 +226,45 @@ namespace NpcViewer
                         {
                             int a = idx[at + j], c = idx[at + j + 1], d = idx[at + j + 2];
                             if (a == c || c == d || a == d || a >= verts.Length || c >= verts.Length || d >= verts.Length) continue;
-                            m.Tris.Add(new Tri { A = verts[a], B = verts[c], C = verts[d], Tex = tex, L = vl, Ia = a, Ib = c, Ic = d, Node = node, Mtx = msMtx });
+                            m.Tris.Add(new Tri { A = verts[a], B = verts[c], C = verts[d], Tex = tex, Want = want, L = vl, Ia = a, Ib = c, Ic = d, Node = node, Mtx = msMtx });
                         }
                         at += len;
                     }
                 }
             }
             return m;
+        }
+
+        /// <summary>A texture list (.ynt "NYTL", big-endian; .xnt little-endian): root {count, entries}, each entry with the name's place at +4 (the
+        /// entry's size found from the names: 0x14 to 0x20). Pointers count from the archive's body; names lose their ".xvr".</summary>
+        public static List<string> TexNames(byte[] body, int pos, int size)
+        {
+            var names = new List<string>();
+            if (size < 16) return names;
+            bool le = body[pos + 1] == (byte)'X';
+            uint U(int o) => le ? BitConverter.ToUInt32(body, o) : Bin.Be32(body, o);
+            int root = pos + (int)U(pos + 8) - (le ? 0 : 0);
+            if (root < pos || root + 8 > pos + size) root = (int)U(pos + 8);
+            if (root < 0 || root + 8 > body.Length) return names;
+            int n = (int)U(root), list = (int)U(root + 4);
+            if (n <= 0 || n > 1024 || list <= 0 || list >= body.Length) return names;
+            foreach (int step in new[] { 0x14, 0x18, 0x1C, 0x20, 0x10, 0x0C })
+            {
+                var got = new List<string>();
+                for (int k = 0; k < n; k++)
+                {
+                    int e = list + step * k;
+                    if (e + 8 > body.Length) break;
+                    int at = (int)U(e + 4);
+                    if (at <= 0 || at >= body.Length) break;
+                    int z = at; while (z < body.Length && body[z] != 0 && z - at < 64) z++;
+                    string nm = Encoding.ASCII.GetString(body, at, z - at);
+                    if (!nm.EndsWith(".xvr") && !nm.EndsWith(".gim") && !nm.EndsWith(".dds")) break;
+                    got.Add(nm.Substring(0, nm.Length - 4));
+                }
+                if (got.Count == n) return got;
+            }
+            return names;
         }
 
         /// <summary>The TMLB texture of that name (or, failing that, the one whose name ends most like it).</summary>

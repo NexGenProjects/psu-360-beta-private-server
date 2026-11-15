@@ -64,7 +64,7 @@
    "platform": "psp",
    "kind": "model",
    "action": "convert",
-   "result": "converted to the 360's .ynj (NYOB, dlcimporter/Models.cs): nodes, subobjects and meshsets as they are (big-endian, meshsets + their place); vertices from the PSP chip's packed types to floats (position, 3 weights + up to 4 bones, normal, ARGB colour, uv); each list's strip as a 360 primitive list (0x4810, u16 indices); materials from the chip's commands to the 360's colour, render state (OpenGL numbers) and texture blocks. 13,672 of 13,683 (2026-11-15 import), each read back by viewer/Model.cs with its triangles (444 have none in the PSP's either: effect points and dummies); 10 kept: vertex type with no positions. Checked against the 360's own Ageeta: the same centre and radius to 0.00003",
+   "result": "converted to the 360's .ynj (NYOB, dlcimporter/Models.cs): nodes, subobjects and meshsets as they are (big-endian, meshsets + their place); vertices from the PSP chip's packed types to floats (position, 3 weights + up to 4 bones, normal, ARGB colour, uv); each list's strip as a 360 primitive list (0x4810, u16 indices); materials from the chip's commands to the 360's colour, render state (OpenGL numbers) and texture blocks (0.6.150: a material has (head >> 16) / 2 texture layers, each a command list ending in RET; the texture numbers follow the last RET, the base one first: about 9,400 two-layer PSP materials had lost their texture). 13,672 of 13,683 (2026-11-15 import), each read back by viewer/Model.cs with its triangles (444 have none in the PSP's either: effect points and dummies); 10 kept: vertex type with no positions. Checked against the 360's own Ageeta: the same centre and radius to 0.00003",
    "status": "done"
   },
   {

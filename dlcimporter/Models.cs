@@ -117,7 +117,7 @@ namespace NpcViewer
                 for (int o = info + 0xC; o + 4 <= d.Length && o < info + 0x400; o += 4)
                 {
                     uint c = r.U(o), cmd = c >> 24, v = c & 0xFFFFFF;
-                    if (cmd == 0x0B) { tex = r.I(o + 4); break; }
+                    if (cmd == 0x0B) { tex = LayerTexture(r, d, info, o, head); break; }
                     switch (cmd)
                     {
                         case 0x54: emi = v; break;
@@ -382,6 +382,22 @@ namespace NpcViewer
             ptrs = new List<KeyValuePair<int, int>>(w.Ptrs);          // the root's list pointer
             ptrs.AddRange(w2.Ptrs);                                  // the names
             return outBytes;
+        }
+
+        /// <summary>
+        /// The material's base texture number. The header {head, 0, one flag word a layer} says how many texture layers it has: (head >> 16) / 2
+        /// (0x2xxxx one, 0x4xxxx two: a colour texture and an effect layer such as a reflection). Each layer is a GE list ending in RET (0x0B); the
+        /// layers' texture numbers follow the last RET, the base one first (then a float each). The settings are read from the first layer.
+        /// </summary>
+        static int LayerTexture(R r, byte[] d, int info, int firstRet, uint head)
+        {
+            int layers = Math.Max(1, (int)(head >> 16) / 2), o = firstRet;
+            for (int k = 1; k < layers; k++)
+            {
+                o += 4;
+                while (o + 4 <= d.Length && o < info + 0x800 && r.U(o) >> 24 != 0x0B) o += 4;
+            }
+            return o + 8 <= d.Length ? r.I(o + 4) : -1;
         }
 
         /// <summary>The 0x20-byte "sub" of a converted file: the NN info chunk the 360 keeps there (NYIF, its size little-endian, the rest big-endian).</summary>

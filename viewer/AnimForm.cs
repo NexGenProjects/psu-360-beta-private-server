@@ -24,10 +24,12 @@ namespace NpcViewer
             public int Motions; public string FirstMotion;
             public List<Shape> Shapes = new List<Shape>();
             public List<string> Bones = new List<string>();      // the archive's bone-name lists
+            public List<string> Textures = new List<string>();   // the textures in its TMLB part
+            public List<string> TexLists = new List<string>();   // its texture lists (.ynt)
         }
         public List<Archive> Archives = new List<Archive>();
 
-        static string CacheFile => System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PSUPrivateServer", "animation-index-2.json");
+        static string CacheFile => System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PSUPrivateServer", "animation-index-4.json");
 
         public static AnimIndex Build(IEnumerable<string> roots, Action<string> progress)
         {
@@ -81,6 +83,8 @@ namespace NpcViewer
                 f.Read(head, 0, head.Length);
             }
             var names = Nbl.Read(head, 0, null, true, true).Files.Select(x => x.Name).ToList();
+            a.Textures = TextureNames(fi, head);
+            a.TexLists = names.Where(x => x.EndsWith(".ynt")).ToList();
             a.Motions = names.Count(x => x.EndsWith(".ynm"));
             a.FirstMotion = names.FirstOrDefault(x => x.EndsWith(".ynm"));
             if (!names.Any(x => x.EndsWith(".ynj"))) return a;
@@ -102,6 +106,81 @@ namespace NpcViewer
                 a.Shapes.Add(new Shape { Name = e.Name, Size = e.Size, Bones = key });
             }
             return a;
+        }
+
+        /// <summary>The names in the archive's TMLB part, which starts on the 0x800 bytes after the model part's pointer table
+        /// (header +8 header size, +16/+20 body size, +24 pointer table size, +28 key: the texture entries use the model part's key).</summary>
+        static List<string> TextureNames(FileInfo fi, byte[] head)
+        {
+            var list = new List<string>();
+            try
+            {
+                bool be = head[0] == (byte)'N' && head[3] == (byte)'B';
+                uint U(int o) => be ? Bin.Be32(head, o) : BitConverter.ToUInt32(head, o);
+                long hdr = U(8), unc = U(16), comp = U(20), ptrlen = U(24); uint key = U(28);
+                long dataAt = (hdr + 0x7FF) & ~0x7FFL, size = comp != 0 ? comp : unc;
+                long ptrAt = (dataAt + size + 0x7FF) & ~0x7FFL;
+                long t = (ptrAt + ptrlen + 0x7FF) & ~0x7FFL;
+                if (t + 0x20 > fi.Length) return list;
+                using (var f = fi.OpenRead())
+                {
+                    var h = new byte[0x20];
+                    f.Position = t; f.Read(h, 0, h.Length);
+                    string magic = Encoding.ASCII.GetString(h, 0, 4);
+                    if (magic != "TMLB" && magic != "TMLL") return list;
+                    long n = magic == "TMLB" ? Bin.Be32(h, 12) : BitConverter.ToUInt32(h, 12);
+                    if (n <= 0 || n > 4096) return list;
+                    var part = new byte[0x20 + 0x60 * n + 0x800];
+                    f.Position = t; f.Read(part, 0, part.Length);
+                    list.AddRange(Nbl.Read(part, 0, key, false, true).Files.Select(x => x.Name));
+                }
+            }
+            catch (Exception) { }
+            return list;
+        }
+
+        /// <summary>Where a texture is: an archive with that name in its TMLB part, the one nearest the model first (its own folder, then the same game).</summary>
+        public Texture FindTexture(string name, string modelPath, Dictionary<string, List<Texture>> loaded)
+        {
+            string want = name + ".xvr";
+            string dir = System.IO.Path.GetDirectoryName(modelPath);
+            bool psp = IsPsp(modelPath);
+            var where = Archives.Where(x => x.Textures != null && x.Textures.Contains(want) && x.Path != modelPath)
+                .OrderByDescending(x => System.IO.Path.GetDirectoryName(x.Path) == dir ? 2 : IsPsp(x.Path) == psp ? 1 : 0).Take(3);
+            foreach (var x in where)
+            {
+                try
+                {
+                    if (!loaded.TryGetValue(x.Path, out var texs))
+                    {
+                        var bytes = File.ReadAllBytes(x.Path);
+                        texs = Model.LoadTextures(bytes, Nbl.Read(bytes, 0, null, true, true).Key);
+                        loaded[x.Path] = texs;
+                    }
+                    var t = texs.FirstOrDefault(y => y.Name == want);
+                    if (t != null) return t;
+                }
+                catch (Exception) { }
+            }
+            return null;
+        }
+
+        /// <summary>A shape's texture list kept in another archive (stem.ynt), the nearest first.</summary>
+        public List<string> FindList(string shape, string modelPath)
+        {
+            string want = shape.Substring(0, shape.Length - 4) + ".ynt", dir = System.IO.Path.GetDirectoryName(modelPath);
+            bool psp = IsPsp(modelPath);
+            foreach (var x in Archives.Where(x => x.TexLists != null && x.TexLists.Contains(want) && x.Path != modelPath)
+                .OrderByDescending(x => System.IO.Path.GetDirectoryName(x.Path) == dir ? 2 : IsPsp(x.Path) == psp ? 1 : 0).Take(3))
+                try
+                {
+                    var nbl = Nbl.Read(File.ReadAllBytes(x.Path));
+                    var e = nbl.Files.First(f => f.Name == want);
+                    var names = Model.TexNames(nbl.Body, e.Pos, e.Size);
+                    if (names.Count > 0) return names;
+                }
+                catch (Exception) { }
+            return null;
         }
 
         /// <summary>A .yna ("NYNN": root {type, count, list}; list {index, name}) as one string of its names in order.</summary>
@@ -161,6 +240,7 @@ namespace NpcViewer
         readonly Timer timer = new Timer { Interval = 33 };
         readonly string dataDir;
         AnimIndex index;
+        readonly Dictionary<string, List<Texture>> textureFiles = new Dictionary<string, List<Texture>>();
         AnimIndex.Archive shownArchive;
         List<(AnimIndex.Archive A, AnimIndex.Shape S)> fits = new List<(AnimIndex.Archive, AnimIndex.Shape)>();
         List<Motion> motions = new List<Motion>();
@@ -316,6 +396,9 @@ namespace NpcViewer
                 var fj = nbl.Files.First(f => f.Name == s.Name);
                 bind = Model.LoadShape(nbl, fj, Model.TexList(nbl, fj.Name), Model.LoadTextures(bytes, nbl.Key));
                 skel = Skeleton.Read(bind);
+                if (bind.NeedsList) { var list = index.FindList(s.Name, a.Path); if (list != null) bind.UseList(list); }
+                int missing = bind.Missing.Count, got = missing > 0 ? bind.FillTextures(n => index.FindTexture(n, a.Path, textureFiles)) : 0;
+                status.Text = missing == 0 ? "" : got == missing ? "Textures: " + got + " found in other files." : "Textures: " + got + " of " + missing + " found in other files; the rest are not in these game files.";
                 yaw = 0.6f; pitch = 0.15f; zoom = 1;
             }
             catch (Exception ex) { bind = null; skel = null; status.Text = "Can't draw that model: " + ex.Message; }
