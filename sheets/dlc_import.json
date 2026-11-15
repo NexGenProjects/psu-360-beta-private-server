@@ -1,0 +1,175 @@
+{
+ "about": "The DLC importer (tools/dlc_import.py, creator 2026-11-14: import the Phantasy Star Portable content into DATA/DLC-PSP, converted to the 360's file format, never overwriting the game's own data; the tool is to take the next PSP-type import too, and later the 360 full game and Ambition of the Illuminus). sources: one row a game the importer can read. formats: one row a kind of file inside them, and what the importer does with it. Every source writes only inside its own out folder under the game's DATA.",
+ "sources": [
+  {
+   "id": "psp",
+   "name": "Phantasy Star Portable",
+   "platform": "psp",
+   "disc_id": "ULUS-10410",
+   "input": "DLC Importer/Demo Files To Import/PSP Files To Import/Phantasy Star Portable DLC",
+   "archive": "PSP_GAME/USRDIR/file.fpb",
+   "movies": "PSP_GAME/USRDIR/Movie",
+   "out": "DLC-PSP",
+   "status": "imports",
+   "source": "creator 2026-11-14; UMD_DATA.BIN 'ULUS-10410', PARAM.SFO TITLE 'Phantasy Star Portable'; file.fpb read 2026-11-14 (~/psu-work/psp/index.py): AFS groups and AF50 groups"
+  },
+  {
+   "id": "psp2",
+   "name": "Phantasy Star Portable 2",
+   "platform": "psp",
+   "disc_id": "any",
+   "input": "DLC Importer/Full Game Files To Import/PSP Files To Import",
+   "archive": "PSP_GAME/USRDIR/file.fpb",
+   "movies": "PSP_GAME/USRDIR/Movie",
+   "out": "DLC-PSP2",
+   "status": "later",
+   "source": "creator 2026-11-14: 'make it a tool for the next psp type of dlc import as well'; same reader as psp, its disc id checked when it is added"
+  },
+  {
+   "id": "xbox360-full",
+   "name": "Phantasy Star Universe (Xbox 360 full game)",
+   "platform": "xbox360",
+   "disc_id": "any",
+   "input": "DLC Importer/Full Game Files To Import/MISCs",
+   "archive": "DATA",
+   "movies": "none",
+   "out": "DLC-Base-360",
+   "status": "later",
+   "source": "creator 2026-11-14: 'it will support adding files to the engine as well from the xbox 360 full game' ('We will do the others another day')"
+  },
+  {
+   "id": "aoti",
+   "name": "Phantasy Star Universe: Ambition of the Illuminus",
+   "platform": "pc",
+   "disc_id": "any",
+   "input": "DLC Importer/Full Game Files To Import/PSU AOTI Files To Import",
+   "archive": "Phantasy Star Universe - Ambition of the Illuminus (World) (Addon).zip",
+   "movies": "none",
+   "out": "DLC-AOTI-PC",
+   "status": "later",
+   "source": "creator 2026-11-14: 'along with ambition of illuminus update'; the folder DATA/DLC-AOTI-PC is already there"
+  }
+ ],
+ "formats": [
+  {
+   "ext": ".nbl",
+   "platform": "psp",
+   "kind": "package",
+   "action": "repack",
+   "result": "the 360's package form: NMLB (big-endian header, entries and pointer table, Sega Blowfish with the package's own key, uncompressed body) and its TMLB texture part; the files inside are kept as they are",
+   "status": "done"
+  },
+  {
+   "ext": ".unj",
+   "platform": "psp",
+   "kind": "model",
+   "action": "keep",
+   "result": "the PSP's Ninja model (NUOB); the 360 reads .ynj (NYOB, big-endian, its own vertex and strip lists): a model converter is the next step",
+   "status": "later"
+  },
+  {
+   "ext": ".unt",
+   "platform": "psp",
+   "kind": "texture list",
+   "action": "keep",
+   "result": "the PSP's texture name list for a .unj; the 360's is .ynt",
+   "status": "later"
+  },
+  {
+   "ext": ".unm",
+   "platform": "psp",
+   "kind": "motion",
+   "action": "keep",
+   "result": "the PSP's Ninja motion; the 360's is .ynm",
+   "status": "later"
+  },
+  {
+   "ext": ".uncp",
+   "platform": "psp",
+   "kind": "texture set",
+   "action": "keep",
+   "result": "a PSP texture description beside its .unt",
+   "status": "later"
+  },
+  {
+   "ext": ".gim",
+   "platform": "psp",
+   "kind": "texture",
+   "action": "keep",
+   "result": "the PSP's own texture format (GIM, 24,282 inside the packages); the 360's textures are GBIX + PVRT in a package's TMLB part: a GIM to PVRT converter is the next step",
+   "status": "later"
+  },
+  {
+   "ext": ".una .unv .unr .und",
+   "platform": "psp",
+   "kind": "animation and scene data",
+   "action": "keep",
+   "result": "the PSP's Ninja material, vertex and scene data beside its .unj models (the 360's .yna, .ynv, .ynr): converted with the models",
+   "status": "later"
+  },
+  {
+   "ext": ".snj .snt .sna .snm .snr .svr",
+   "platform": "psp",
+   "kind": "other platform models",
+   "action": "keep",
+   "result": "models in another Ninja platform's form found inside the PSP's packages (263 .snj); kept as they are",
+   "status": "later"
+  },
+  {
+   "ext": ".xnr .dat .nom",
+   "platform": "psp",
+   "kind": "data",
+   "action": "keep",
+   "result": "scene, event and motion data, each with its own layout",
+   "status": "later"
+  },
+  {
+   "ext": ".rel",
+   "platform": "psp",
+   "kind": "table",
+   "action": "keep",
+   "result": "data tables (little-endian); the 360's are big-endian and each table has its own layout",
+   "status": "later"
+  },
+  {
+   "ext": ".bin",
+   "platform": "psp",
+   "kind": "data",
+   "action": "keep",
+   "result": "text, scripts and other data, each with its own layout",
+   "status": "later"
+  },
+  {
+   "ext": ".adx",
+   "platform": "psp",
+   "kind": "audio",
+   "action": "copy",
+   "result": "CRI ADX audio plays on the 360 as it is; the PSP has none of its own (its .adx names hold ATRAC3plus RIFF files)",
+   "status": "done"
+  },
+  {
+   "ext": "RIFF",
+   "platform": "psp",
+   "kind": "audio",
+   "action": "copy",
+   "result": "RIFF WAVE in ATRAC3plus (format 0xFFFE, all 2,701 of them, the ones named .adx too); the 360 plays ADX: a converter (ATRAC3plus to ADX) is a later step",
+   "status": "later"
+  },
+  {
+   "ext": ".afs",
+   "platform": "psp",
+   "kind": "bundle",
+   "action": "unpack",
+   "result": "the bundles inside file.fpb are unpacked into a folder each, named after the bundle's first file",
+   "status": "done"
+  },
+  {
+   "ext": ".pmf",
+   "platform": "psp",
+   "kind": "movie",
+   "action": "copy",
+   "result": "the PSP's movies (PSMF: H.264 with ATRAC3plus sound), copied into Movie; the beta's DATA has no movies of its own (508 .nbl, 24 .adx, 22 .afs, 1 .csb), so they stay as they are",
+   "status": "later"
+  }
+ ]
+}

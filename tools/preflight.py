@@ -736,6 +736,24 @@ for r in ps['rows']:
     if r['off'] + TYPES.get(r['type'], 0) > 0x110:
         problems.append('player_stats / %s / off: outside the 0x110-byte stat table' % r['id'])
 
+# the DLC importer (dlcimporter/, built in): every cell filled, a status it knows, one out folder a source, each inside DATA
+dlc = load('dlc_import.json')
+for part, key, cols in (('sources', 'id', ('id', 'name', 'platform', 'disc_id', 'input', 'archive', 'movies', 'out', 'status', 'source')),
+                        ('formats', 'ext', ('ext', 'platform', 'kind', 'action', 'result', 'status'))):
+    for r in dlc[part]:
+        for c in cols:
+            if r.get(c) in (None, ''):
+                problems.append('dlc_import / %s / %s / %s: empty' % (part, r.get(key), c))
+        if r.get('status') not in (('imports', 'later') if part == 'sources' else ('done', 'later')):
+            problems.append('dlc_import / %s / %s / status: %s' % (part, r.get(key), r.get('status')))
+outs = [r['out'] for r in dlc['sources']]
+for o in set(outs):
+    if outs.count(o) > 1 or '/' in o or chr(92) in o or '..' in o:
+        problems.append('dlc_import / sources / out: %s (one folder of its own a source, inside DATA)' % o)
+for r in dlc['sources']:
+    if r['platform'] not in ('psp', 'xbox360', 'pc') or (r['status'] == 'imports' and r['platform'] != 'psp'):
+        problems.append('dlc_import / sources / %s / platform: %s (the importer reads psp so far)' % (r['id'], r['platform']))
+
 if problems:
     print('PREFLIGHT: %d problem(s)' % len(problems))
     for p in problems:

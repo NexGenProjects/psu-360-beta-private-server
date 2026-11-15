@@ -120,6 +120,25 @@ namespace NpcViewer
             uint t = l; l = r; r = t;
         }
 
+        /// <summary>The other way (the DLC Importer writes the 360's packages with it), same block order as Decrypt.</summary>
+        public void Encrypt(byte[] b, int size)
+        {
+            for (int i = 0; i + 8 <= size; i += 8)
+            {
+                if (le)
+                {
+                    uint a = BitConverter.ToUInt32(b, i), c = BitConverter.ToUInt32(b, i + 4);
+                    Enc(ref a, ref c);
+                    BitConverter.GetBytes(a).CopyTo(b, i); BitConverter.GetBytes(c).CopyTo(b, i + 4);
+                    continue;
+                }
+                uint l = Bin.Be32(b, i), r = Bin.Be32(b, i + 4);
+                Enc(ref l, ref r);
+                b[i] = (byte)(l >> 24); b[i + 1] = (byte)(l >> 16); b[i + 2] = (byte)(l >> 8); b[i + 3] = (byte)l;
+                b[i + 4] = (byte)(r >> 24); b[i + 5] = (byte)(r >> 16); b[i + 6] = (byte)(r >> 8); b[i + 7] = (byte)r;
+            }
+        }
+
         public void Decrypt(byte[] b, int size)
         {
             for (int i = 0; i + 8 <= size; i += 8)
