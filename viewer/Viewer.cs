@@ -22,6 +22,75 @@ namespace NpcViewer
                 Render.Eye(m, 800, 450, F(4), F(5), F(6), F(7), F(8)).Save(args[2], ImageFormat.Png);
                 return;
             }
+            if (args.Length >= 1 && args[0] == "--anim")      // --anim [archive name] [animation] [out.png]: the animation window (with out.png: a picture of it, for checking)
+            {
+                string afsFile = ViewerForm.FindNpcArchive(Environment.GetEnvironmentVariable("PSU_GAME_DIR"), AppDomain.CurrentDomain.BaseDirectory);       // PSU_GAME_DIR: dev checks from the build folder
+                if (afsFile == null) { MessageBox.Show("The game's DATA folder wasn't found. The viewer belongs in the dev folder of the game folder."); return; }
+                var af = new AnimForm(Path.GetDirectoryName(Path.GetDirectoryName(afsFile)), args.Length > 1 ? args[1] : null, args.Length > 2 ? args[2] : null);
+                if (args.Length > 3) { af.Shot = args[3]; af.StartPosition = FormStartPosition.Manual; af.Location = new Point(-4000, -4000); af.ShowInTaskbar = false; }
+                Application.Run(af);
+                return;
+            }
+            if (args.Length >= 3 && args[0] == "--pose")      // --pose <model .nbl> <out.png> [motion .nbl] [motion name] [frame, or "strip"] [yaw]: a posed model (dev checks)
+            {
+                string mfile = args[1], shape = null;
+                int colon = mfile.IndexOf('|');
+                if (colon > 0) { shape = mfile.Substring(colon + 1); mfile = mfile.Substring(0, colon); }
+                var nbl = Nbl.Read(File.ReadAllBytes(mfile));
+                var fj = nbl.Files.First(f => Model.IsShape(f.Name) && (shape == null || f.Name == shape));
+                var bind = Model.LoadShape(nbl, fj, Model.TexList(nbl, fj.Name), Model.LoadTextures(File.ReadAllBytes(mfile), nbl.Key));
+                var sk = Skeleton.Read(bind);
+                Console.WriteLine(fj.Name + ": " + sk.N + " nodes, order " + sk.Order + ", residual " + sk.Residual.ToString("0.0000"));
+                if (Environment.GetEnvironmentVariable("POSE_DEBUG") != null)
+                    for (int l = 0; l < bind.Lists.Count; l++)
+                        Console.WriteLine("  list " + l + ": " + bind.Lists[l].V.Length + " corners, weights " + (bind.Lists[l].W != null) + ", bones " + string.Join(",", bind.Lists[l].Mtx)
+                            + ", meshset nodes " + string.Join(",", bind.Tris.Where(t => t.L == l).Select(t => t.Node + "/" + t.Mtx).Distinct())
+                            + (bind.Lists[l].W != null ? ", weights seen " + string.Join(" ", Enumerable.Range(0, Math.Min(4, bind.Lists[l].V.Length)).Select(k => bind.Lists[l].W[k * 3].ToString("0.00") + "/" + bind.Lists[l].W[k * 3 + 1].ToString("0.00") + "/" + bind.Lists[l].W[k * 3 + 2].ToString("0.00"))) : ""));
+                if (Environment.GetEnvironmentVariable("POSE_DEBUG") != null)
+                    for (int i = 0; i < sk.N; i++) Console.WriteLine("  node " + i + " type " + sk.Type[i].ToString("x") + " mtx " + sk.Mtx[i] + " parent " + sk.Parent[i] + " t " + string.Join(",", sk.T[i].Select(x => x.ToString("0.00"))) + " r " + string.Join(",", sk.R[i].Select(x => (x * 180 / Math.PI).ToString("0"))) + " s " + string.Join(",", sk.S[i].Select(x => x.ToString("0.00"))));
+                var mnbl = args.Length > 3 ? Nbl.Read(File.ReadAllBytes(args[3])) : nbl;
+                var mos = Motion.ReadAll(mnbl);
+                Console.WriteLine(mos.Count + " motions; track types " + string.Join(" ", mos.SelectMany(x => x.Types).Distinct().OrderBy(x => x).Select(x => x.ToString("x"))));
+                var mo = args.Length > 4 ? mos.FirstOrDefault(x => x.Name == args[4] + ".ynm") ?? mos.FirstOrDefault(x => x.Name.Contains(args[4])) : null;
+                float yawArg = args.Length > 6 ? float.Parse(args[6], System.Globalization.CultureInfo.InvariantCulture) : 0.6f;
+                if (mo != null) Console.WriteLine(mo.Name + ": frames " + mo.Start + "-" + mo.End + " at " + mo.Rate + "/s, nodes up to " + mo.MaxNode);
+                if (mo != null && Environment.GetEnvironmentVariable("POSE_DEBUG") != null)
+                    for (int i = 0; i < sk.N; i++)
+                    {
+                        var t = (float[])sk.T[i].Clone(); var r = (float[])sk.R[i].Clone(); var sc = (float[])sk.S[i].Clone();
+                        mo.Apply(i, 0, t, r, sc);
+                        Console.WriteLine("  at 0: node " + i + " t " + string.Join(",", t.Select(x => x.ToString("0.00"))) + " r " + string.Join(",", r.Select(x => (x * 180 / Math.PI).ToString("0"))) + " s " + string.Join(",", sc.Select(x => x.ToString("0.00"))) + " " + mo.Describe(i));
+                    }
+                if (args.Length > 5 && args[5] == "strip" && mo != null)
+                {
+                    using (var strip = new Bitmap(6 * 300, 300))
+                    {
+                        using (var g = Graphics.FromImage(strip))
+                            for (int i = 0; i < 6; i++)
+                                using (var pic = Render.Picture(sk.Pose(bind, mo, mo.Start + (mo.End - mo.Start) * i / 6f), 300, 300, yawArg, 0.15f, 1.1f)) g.DrawImage(pic, i * 300, 0);
+                        strip.Save(args[2], ImageFormat.Png);
+                    }
+                    return;
+                }
+                if (args.Length > 7 && args[5] == "frames" && mo != null)       // ... frames <yaw> <folder>: every frame as a picture (for clips)
+                {
+                    Directory.CreateDirectory(args[7]);
+                    int k = 0;
+                    for (float f = mo.Start; f <= mo.End; f += 1, k++)
+                        using (var pic = Render.Picture(sk.Pose(bind, mo, f, true), 480, 480, yawArg, 0.15f, 1.05f)) pic.Save(Path.Combine(args[7], k.ToString("0000") + ".png"), ImageFormat.Png);
+                    return;
+                }
+                if (args.Length > 5 && args[5] == "time" && mo != null)
+                {
+                    var sw = System.Diagnostics.Stopwatch.StartNew();
+                    for (int i = 0; i < 30; i++) using (Render.Picture(sk.Pose(bind, mo, mo.Start + i, true), 800, 650, yawArg, 0.15f, 1f)) { }
+                    Console.WriteLine("30 frames at 800x650: " + sw.ElapsedMilliseconds + " ms");
+                    return;
+                }
+                float fr = args.Length > 5 ? float.Parse(args[5], System.Globalization.CultureInfo.InvariantCulture) : 0;
+                Render.Picture(mo != null ? sk.Pose(bind, mo, fr) : sk.Pose(bind, null, 0), 500, 500, yawArg, 0.15f, 1.1f).Save(args[2], ImageFormat.Png);
+                return;
+            }
             if (args.Length >= 3 && args[0] == "--file")      // --file <any .nbl> <out.png> [yaw] [pitch] [zoom] [names,...] [ceiling]: a picture of the archive's first 3D shape (dev checks)
             {
                 var m = Model.Load(File.ReadAllBytes(args[1]), args.Length > 6 ? args[6].Split(',') : new string[0]);
@@ -86,6 +155,8 @@ namespace NpcViewer
         readonly PictureBox view = new PictureBox { Dock = DockStyle.Fill, BackColor = Color.FromArgb(60, 60, 70) };
         readonly TextBox info = new TextBox { Dock = DockStyle.Bottom, Height = 150, Multiline = true, ReadOnly = true, Font = new Font("Segoe UI", 9.5f), ScrollBars = ScrollBars.Vertical };
         readonly Button copy = new Button { Text = "Copy model number", Dock = DockStyle.Bottom, Height = 32 };
+        readonly Button anims = new Button { Text = "Animations: watch Xbox 360 and imported PSP enemies move...", Dock = DockStyle.Bottom, Height = 32 };
+        string npcArchive;
         readonly List<NpcRow> rows = new List<NpcRow>();
         byte[] afs;
         List<(int Off, int Size, string Name)> entries;
@@ -110,6 +181,7 @@ namespace NpcViewer
             var right = new Panel { Dock = DockStyle.Fill };
             right.Controls.Add(view);
             right.Controls.Add(copy);
+            right.Controls.Add(anims);
             right.Controls.Add(info);
             Controls.Add(right);
             Controls.Add(new Splitter { Dock = DockStyle.Left });
@@ -120,6 +192,11 @@ namespace NpcViewer
             list.SelectedIndexChanged += (s, e) => ShowNpc(list.SelectedItem as NpcRow);
             copy.Click += (s, e) => { if (shown != null) { Clipboard.SetText(shown.Model.ToString()); copy.Text = "Copied " + shown.Model + " - paste it as the counter's model"; } };
             view.Resize += (s, e) => Draw();
+            anims.Click += (s, e) =>
+            {
+                if (npcArchive == null) return;
+                new AnimForm(Path.GetDirectoryName(Path.GetDirectoryName(npcArchive))).Show(this);
+            };
             view.MouseDown += (s, e) => { dragging = true; drag = e.Location; };
             view.MouseUp += (s, e) => dragging = false;
             view.MouseMove += (s, e) =>
@@ -146,6 +223,7 @@ namespace NpcViewer
                     if (pick.ShowDialog(this) == DialogResult.OK) file = FindNpcArchive(pick.SelectedPath, pick.SelectedPath);
                 if (file == null) { Close(); return; }
             }
+            npcArchive = file;
             afs = File.ReadAllBytes(file);
             entries = Afs.Read(afs);
             var known = ReadNpcsJson(Path.Combine(here, "NPCs.json"));

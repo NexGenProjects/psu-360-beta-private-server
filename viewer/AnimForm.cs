@@ -1,0 +1,354 @@
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Web.Script.Serialization;
+using System.Windows.Forms;
+
+namespace NpcViewer
+{
+    /// <summary>
+    /// Which archives hold animations, and which models have the same bones (creator 2026-11-15: animation playback for the 360's and the imported
+    /// PSP's enemies). An enemy's moves sit in a "share" archive with the family's bone names (.yna); its body sits in its own archive with the same
+    /// names beside its .ynj, so models and animations are matched by their bone-name lists. Built once a folder and kept in
+    /// %LOCALAPPDATA%\PSUPrivateServer\animation-index.json (a file is read again only when its size or date changes).
+    /// </summary>
+    sealed class AnimIndex
+    {
+        public sealed class Shape { public string Name; public int Size; public string Bones; }
+        public sealed class Archive
+        {
+            public string Path; public long Length; public long Time;
+            public int Motions; public string FirstMotion;
+            public List<Shape> Shapes = new List<Shape>();
+            public List<string> Bones = new List<string>();      // the archive's bone-name lists
+        }
+        public List<Archive> Archives = new List<Archive>();
+
+        static string CacheFile => System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PSUPrivateServer", "animation-index-2.json");
+
+        public static AnimIndex Build(IEnumerable<string> roots, Action<string> progress)
+        {
+            var old = new Dictionary<string, Archive>(StringComparer.OrdinalIgnoreCase);
+            try
+            {
+                if (File.Exists(CacheFile))
+                    foreach (var a in new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.Deserialize<AnimIndex>(File.ReadAllText(CacheFile)).Archives) old[a.Path] = a;
+            }
+            catch (Exception) { }
+            var files = new List<string>();
+            foreach (var r in roots)
+                if (Directory.Exists(r))
+                    files.AddRange(Directory.EnumerateFiles(r, "*.nbl", SearchOption.AllDirectories));
+            var result = new Archive[files.Count];
+            int done = 0;
+            System.Threading.Tasks.Parallel.For(0, files.Count, new System.Threading.Tasks.ParallelOptions { MaxDegreeOfParallelism = Environment.ProcessorCount }, i =>
+            {
+                var fi = new FileInfo(files[i]);
+                if (old.TryGetValue(fi.FullName, out var was) && was.Length == fi.Length && was.Time == fi.LastWriteTimeUtc.Ticks) result[i] = was;
+                else
+                    try { result[i] = Read(fi); } catch (Exception) { result[i] = new Archive { Path = fi.FullName, Length = fi.Length, Time = fi.LastWriteTimeUtc.Ticks }; }
+                int n = System.Threading.Interlocked.Increment(ref done);
+                if (n % 500 == 0) progress?.Invoke("Looking for animations: " + n + " of " + files.Count + " files");
+            });
+            var idx = new AnimIndex { Archives = result.ToList() };
+            try
+            {
+                Directory.CreateDirectory(System.IO.Path.GetDirectoryName(CacheFile));
+                var all = new Dictionary<string, Archive>(old, StringComparer.OrdinalIgnoreCase);
+                foreach (var a in result) all[a.Path] = a;
+                File.WriteAllText(CacheFile, new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.Serialize(new AnimIndex { Archives = all.Values.ToList() }));
+            }
+            catch (Exception) { }
+            return idx;
+        }
+
+        static Archive Read(FileInfo fi)
+        {
+            var a = new Archive { Path = fi.FullName, Length = fi.Length, Time = fi.LastWriteTimeUtc.Ticks };
+            byte[] head;
+            using (var f = fi.OpenRead())
+            {
+                var h = new byte[0x40];
+                if (f.Read(h, 0, h.Length) < h.Length) return a;
+                string magic = Encoding.ASCII.GetString(h, 0, 4);
+                if (magic != "NMLB" && magic != "NMLL") return a;
+                long hdr = magic == "NMLB" ? Bin.Be32(h, 8) : BitConverter.ToUInt32(h, 8);
+                head = new byte[Math.Min(fi.Length, hdr + 0x800)];
+                f.Position = 0;
+                f.Read(head, 0, head.Length);
+            }
+            var names = Nbl.Read(head, 0, null, true, true).Files.Select(x => x.Name).ToList();
+            a.Motions = names.Count(x => x.EndsWith(".ynm"));
+            a.FirstMotion = names.FirstOrDefault(x => x.EndsWith(".ynm"));
+            if (!names.Any(x => x.EndsWith(".ynj"))) return a;
+            if (a.Motions == 0 && !names.Any(x => x.EndsWith(".yna"))) { foreach (var n in names.Where(Model.IsShape)) a.Shapes.Add(new Shape { Name = n }); return a; }
+            var nbl = Nbl.Read(File.ReadAllBytes(fi.FullName));
+            var lists = new Dictionary<string, string>();
+            foreach (var e in nbl.Files.Where(x => x.Name.EndsWith(".yna")))
+            {
+                string key = BoneNames(nbl, e);
+                if (key == null) continue;
+                lists[e.Name.Substring(0, e.Name.Length - 4)] = key;
+                if (!a.Bones.Contains(key)) a.Bones.Add(key);
+            }
+            foreach (var e in nbl.Files.Where(x => Model.IsShape(x.Name)))
+            {
+                string stem = e.Name.Substring(0, e.Name.Length - 4);
+                lists.TryGetValue(stem, out string key);
+                if (key == null && lists.Count == 1) key = lists.Values.First();
+                a.Shapes.Add(new Shape { Name = e.Name, Size = e.Size, Bones = key });
+            }
+            return a;
+        }
+
+        /// <summary>A .yna ("NYNN": root {type, count, list}; list {index, name}) as one string of its names in order.</summary>
+        static string BoneNames(Nbl nbl, NblEntry e)
+        {
+            var b = nbl.Body; int B = e.Pos;
+            if (e.Size < 16 || Encoding.ASCII.GetString(b, B, 4) != "NYNN") return null;
+            int root = B + (int)Bin.Be32(b, B + 8);
+            int n = (int)Bin.Be32(b, root + 4), list = (int)Bin.Be32(b, root + 8);
+            if (n <= 0 || n > 1024) return null;
+            var names = new List<string>();
+            for (int k = 0; k < n; k++)
+            {
+                int at = (int)Bin.Be32(b, list + 8 * k + 4);
+                if (at <= 0 || at >= b.Length) return null;
+                int z = at; while (z < b.Length && b[z] != 0) z++;
+                names.Add(Encoding.ASCII.GetString(b, at, z - at));
+            }
+            // the first name is the model's own ("1ndin" in Ageeta's, "md_a" in its family's animations), and so is "<it>_mdl": the rest are the bones
+            string own = names[0];
+            var bones = names.Where(x => x != own && !x.StartsWith(own + "_")).ToList();
+            return bones.Count > 0 ? string.Join("|", bones) : own;
+        }
+
+        public static bool IsPsp(string path) => path.IndexOf(@"DLC-PSP\", StringComparison.OrdinalIgnoreCase) >= 0;
+
+        /// <summary>The models that can play an archive's animations: those with the same bone names (the biggest first: an enemy's body before the
+        /// small stand-ins kept with the animations), then the archive's own.</summary>
+        public List<(Archive A, Shape S)> ModelsFor(Archive a)
+        {
+            var hits = new List<(Archive, Shape)>();
+            if (a.Bones.Count > 0)
+                foreach (var x in Archives)
+                    foreach (var s in x.Shapes)
+                        if (s.Bones != null && a.Bones.Contains(s.Bones)) hits.Add((x, s));
+            foreach (var s in a.Shapes) if (!hits.Any(h => h.Item1 == a && h.Item2 == s)) hits.Add((a, s));
+            bool psp = IsPsp(a.Path);
+            return hits.OrderByDescending(h => IsPsp(h.Item1.Path) == psp ? 1 : 0).ThenByDescending(h => h.Item2.Size).ToList();
+        }
+    }
+
+    /// <summary>The animation window: an archive with animations, a model with the same bones, and its moves played.</summary>
+    sealed class AnimForm : Form
+    {
+        readonly ComboBox source = new ComboBox { Dock = DockStyle.Top, DropDownStyle = ComboBoxStyle.DropDownList };
+        readonly TextBox search = new TextBox { Dock = DockStyle.Top };
+        readonly ListBox archives = new ListBox { Dock = DockStyle.Fill, Font = new Font("Consolas", 9f), IntegralHeight = false };
+        readonly Label status = new Label { Dock = DockStyle.Bottom, Height = 36 };
+        readonly ComboBox models = new ComboBox { Dock = DockStyle.Top, DropDownStyle = ComboBoxStyle.DropDownList };
+        readonly ListBox moves = new ListBox { Dock = DockStyle.Fill, Font = new Font("Consolas", 9f), IntegralHeight = false };
+        readonly PictureBox view = new PictureBox { Dock = DockStyle.Fill, BackColor = Color.FromArgb(60, 60, 70) };
+        readonly Button play = new Button { Text = "Pause", Width = 80, Dock = DockStyle.Left };
+        readonly TrackBar scrub = new TrackBar { Dock = DockStyle.Fill, Minimum = 0, Maximum = 1000, TickStyle = TickStyle.None };
+        readonly ComboBox speed = new ComboBox { Width = 70, Dock = DockStyle.Right, DropDownStyle = ComboBoxStyle.DropDownList };
+        readonly CheckBox inPlace = new CheckBox { Text = "In place", Width = 80, Dock = DockStyle.Right, Checked = true };
+        readonly Label frameText = new Label { Width = 110, Dock = DockStyle.Right, TextAlign = ContentAlignment.MiddleCenter };
+        readonly Timer timer = new Timer { Interval = 33 };
+        readonly string dataDir;
+        AnimIndex index;
+        AnimIndex.Archive shownArchive;
+        List<(AnimIndex.Archive A, AnimIndex.Shape S)> fits = new List<(AnimIndex.Archive, AnimIndex.Shape)>();
+        List<Motion> motions = new List<Motion>();
+        Model bind; Skeleton skel; Motion motion;
+        float frame, yaw = 0.6f, pitch = 0.15f, zoom = 1f;
+        DateTime last = DateTime.Now;
+        Point drag; bool dragging, scrubbing;
+        public string Shot;               // --anim ... <out.png>: a picture of the window, for checking
+
+        public AnimForm(string dataDir, string pick = null, string move = null)
+        {
+            this.dataDir = dataDir;
+            Text = "Animations: Xbox 360 beta and imported PSP enemies";
+            Width = 1200; Height = 760;
+            StartPosition = FormStartPosition.CenterScreen;
+            source.Items.AddRange(new object[] { "Xbox 360 beta (DATA)", "Phantasy Star Portable (DLC-PSP)" });
+            foreach (var s in new[] { "0.25x", "0.5x", "1x", "2x" }) speed.Items.Add(s);
+            speed.SelectedIndex = 2;
+            var left = new Panel { Dock = DockStyle.Left, Width = 340 };
+            left.Controls.Add(archives);
+            left.Controls.Add(search);
+            left.Controls.Add(new Label { Text = "Search (ageeta, dragon, boss...):", Dock = DockStyle.Top, Height = 20 });
+            left.Controls.Add(source);
+            left.Controls.Add(new Label { Text = "Game files:", Dock = DockStyle.Top, Height = 20 });
+            left.Controls.Add(status);
+            var right = new Panel { Dock = DockStyle.Right, Width = 300 };
+            right.Controls.Add(moves);
+            right.Controls.Add(new Label { Text = "Animations:", Dock = DockStyle.Top, Height = 20 });
+            var bar = new Panel { Dock = DockStyle.Bottom, Height = 34 };
+            bar.Controls.Add(scrub); bar.Controls.Add(play); bar.Controls.Add(frameText); bar.Controls.Add(inPlace); bar.Controls.Add(speed);
+            var mid = new Panel { Dock = DockStyle.Fill };
+            mid.Controls.Add(view);
+            mid.Controls.Add(bar);
+            mid.Controls.Add(models);
+            mid.Controls.Add(new Label { Text = "Model (the ones with the same bones):", Dock = DockStyle.Top, Height = 20 });
+            Controls.Add(mid);
+            Controls.Add(right);
+            Controls.Add(left);
+
+            source.SelectedIndexChanged += (s, e) => Fill();
+            search.TextChanged += (s, e) => Fill();
+            archives.SelectedIndexChanged += (s, e) => ShowArchive((archives.SelectedItem as Row)?.A);
+            models.SelectedIndexChanged += (s, e) => ShowModel();
+            moves.SelectedIndexChanged += (s, e) => { motion = moves.SelectedIndex >= 0 && moves.SelectedIndex < motions.Count ? motions[moves.SelectedIndex] : null; frame = motion?.Start ?? 0; Draw(); };
+            play.Click += (s, e) => { timer.Enabled = !timer.Enabled; play.Text = timer.Enabled ? "Pause" : "Play"; last = DateTime.Now; };
+            scrub.MouseDown += (s, e) => scrubbing = true;
+            scrub.MouseUp += (s, e) => scrubbing = false;
+            scrub.Scroll += (s, e) => { if (motion != null) { frame = motion.Start + (motion.End - motion.Start) * scrub.Value / 1000f; Draw(); } };
+            inPlace.CheckedChanged += (s, e) => Draw();
+            timer.Tick += (s, e) => Tick();
+            view.Resize += (s, e) => Draw();
+            view.MouseDown += (s, e) => { dragging = true; drag = e.Location; };
+            view.MouseUp += (s, e) => dragging = false;
+            view.MouseMove += (s, e) =>
+            {
+                if (!dragging) return;
+                yaw += (e.X - drag.X) * 0.01f;
+                pitch = Math.Max(-1.4f, Math.Min(1.4f, pitch + (e.Y - drag.Y) * 0.01f));
+                drag = e.Location;
+                if (!timer.Enabled) Draw();
+            };
+            view.MouseWheel += (s, e) => { zoom = Math.Max(0.3f, Math.Min(6f, zoom * (e.Delta > 0 ? 1.15f : 1 / 1.15f))); if (!timer.Enabled) Draw(); };
+            view.DoubleClick += (s, e) => { yaw = 0.6f; pitch = 0.15f; zoom = 1; Draw(); };
+            Shown += (s, e) => Start(pick, move);
+        }
+
+        sealed class Row
+        {
+            public AnimIndex.Archive A; public string Text;
+            public override string ToString() => Text;
+        }
+
+        async void Start(string pick, string move)
+        {
+            status.Text = "Looking for animations (the first time takes a minute or two)...";
+            var roots = new[] { dataDir };
+            index = await System.Threading.Tasks.Task.Run(() => AnimIndex.Build(roots, t => BeginInvoke((Action)(() => status.Text = t))));
+            int all = index.Archives.Count(a => a.Motions > 0);
+            status.Text = all + " files with animations. Drag to turn the model, wheel to zoom, double-click to reset.";
+            source.SelectedIndex = pick != null && pick.IndexOf("DLC-PSP", StringComparison.OrdinalIgnoreCase) >= 0 ? 1 : 0;
+            if (pick != null)
+            {
+                var row = archives.Items.Cast<Row>().FirstOrDefault(r => r.A.Path.EndsWith(pick.Replace('/', '\\'), StringComparison.OrdinalIgnoreCase) || Path.GetFileName(r.A.Path) == pick);
+                if (row != null) archives.SelectedItem = row;
+            }
+            else if (archives.Items.Count > 0) archives.SelectedIndex = 0;
+            if (move != null)
+            {
+                int k = motions.FindIndex(m => m.Name == move + ".ynm" || m.Name.Contains(move));
+                if (k >= 0) moves.SelectedIndex = k;
+            }
+            timer.Enabled = true;
+            if (Shot != null)
+            {
+                if (motion != null) frame = motion.Start + (motion.End - motion.Start) * 0.4f;
+                timer.Enabled = false; Draw(); Application.DoEvents();
+                using (var bmp = new Bitmap(Width, Height)) { DrawToBitmap(bmp, new Rectangle(0, 0, Width, Height)); bmp.Save(Shot, System.Drawing.Imaging.ImageFormat.Png); }
+                Close();
+            }
+        }
+
+        void Fill()
+        {
+            if (index == null) return;
+            bool psp = source.SelectedIndex == 1;
+            string q = search.Text.Trim().ToLowerInvariant();
+            archives.BeginUpdate();
+            archives.Items.Clear();
+            foreach (var a in index.Archives.Where(x => x.Motions > 0).OrderBy(x => x.Path, StringComparer.OrdinalIgnoreCase))
+            {
+                bool isPsp = a.Path.IndexOf("\\DLC-PSP\\", StringComparison.OrdinalIgnoreCase) >= 0;
+                if (isPsp != psp || a.Path.IndexOf("\\DLC-", StringComparison.OrdinalIgnoreCase) >= 0 && !isPsp) continue;
+                string name = Path.GetFileNameWithoutExtension(a.Path);
+                string family = a.FirstMotion != null ? a.FirstMotion.Replace(".ynm", "") : "";
+                string text = name + "  (" + a.Motions + ")";
+                string hay = (a.Path + " " + family + " " + string.Join(" ", a.Shapes.Select(x => x.Name))).ToLowerInvariant();
+                if (q.Length > 0 && !q.Split(' ').All(w => hay.Contains(w))) continue;
+                archives.Items.Add(new Row { A = a, Text = text });
+            }
+            archives.EndUpdate();
+        }
+
+        void ShowArchive(AnimIndex.Archive a)
+        {
+            if (a == null) return;
+            shownArchive = a;
+            motions = new List<Motion>();
+            try { motions = Motion.ReadAll(Nbl.Read(File.ReadAllBytes(a.Path))); } catch (Exception ex) { status.Text = "Can't read it: " + ex.Message; }
+            moves.BeginUpdate();
+            moves.Items.Clear();
+            foreach (var m in motions) moves.Items.Add(m.Name.Replace(".ynm", "") + "  " + Math.Round((m.End - m.Start) / m.Rate, 1) + "s");
+            moves.EndUpdate();
+            fits = index.ModelsFor(a);
+            models.BeginUpdate();
+            models.Items.Clear();
+            foreach (var f in fits) models.Items.Add(f.S.Name + "   in " + Path.GetFileName(f.A.Path));
+            models.EndUpdate();
+            if (models.Items.Count > 0) models.SelectedIndex = 0; else { bind = null; skel = null; Draw(); }
+            int first = motions.FindIndex(m => m.Name.Contains("walk") && !m.Name.Contains("bk"));
+            if (first < 0) first = motions.FindIndex(m => m.Name.Contains("stay") || m.Name.Contains("standby") || m.Name.Contains("wait") || m.Name.Contains("taiki"));
+            if (moves.Items.Count > 0) moves.SelectedIndex = Math.Max(0, first);
+        }
+
+        void ShowModel()
+        {
+            int i = models.SelectedIndex;
+            if (i < 0 || i >= fits.Count) return;
+            var (a, s) = fits[i];
+            try
+            {
+                var bytes = File.ReadAllBytes(a.Path);
+                var nbl = Nbl.Read(bytes);
+                var fj = nbl.Files.First(f => f.Name == s.Name);
+                bind = Model.LoadShape(nbl, fj, Model.TexList(nbl, fj.Name), Model.LoadTextures(bytes, nbl.Key));
+                skel = Skeleton.Read(bind);
+                yaw = 0.6f; pitch = 0.15f; zoom = 1;
+            }
+            catch (Exception ex) { bind = null; skel = null; status.Text = "Can't draw that model: " + ex.Message; }
+            Draw();
+        }
+
+        void Tick()
+        {
+            var now = DateTime.Now;
+            float dt = (float)(now - last).TotalSeconds;
+            last = now;
+            if (motion != null && !scrubbing)
+            {
+                float sp = new[] { 0.25f, 0.5f, 1f, 2f }[Math.Max(0, speed.SelectedIndex)];
+                frame += Math.Min(dt, 0.2f) * motion.Rate * sp;
+                float len = Math.Max(1, motion.End - motion.Start);
+                if (frame > motion.End) frame = motion.Start + (frame - motion.End) % len;
+                scrub.Value = Math.Max(0, Math.Min(1000, (int)((frame - motion.Start) / len * 1000)));
+            }
+            Draw();
+        }
+
+        void Draw()
+        {
+            int W = Math.Max(1, view.ClientSize.Width), H = Math.Max(1, view.ClientSize.Height);
+            Model posed = null;
+            if (bind != null && skel != null)
+                try { posed = skel.Pose(bind, motion, frame, inPlace.Checked); } catch (Exception) { posed = bind; }
+            var bmp = Render.Picture(posed, W, H, yaw, pitch, zoom);
+            var old = view.Image;
+            view.Image = bmp;
+            old?.Dispose();
+            frameText.Text = motion != null ? "frame " + (int)frame + " / " + (int)motion.End : "";
+        }
+    }
+}

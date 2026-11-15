@@ -80,7 +80,7 @@
    "platform": "psp",
    "kind": "motion",
    "action": "convert",
-   "result": "converted to the 360's .ynm (NYMO, dlcimporter/Anim.cs): the same layout with every 32-bit number reversed (the chunk size stays little-endian); keys of tracks with type bit 0x02 (16-bit frame) or 0x10 (16-bit values) reversed 16 bits at a time; bit 0x08 tracks hold whole-number angles. Each read back the 360's way (keys inside the file, frames in order, float values finite). 13,140 with .unv (2026-11-15 import); 434 named .unm hold another platform's NSMO and stay as they are",
+   "result": "converted to the 360's .ynm (NYMO, dlcimporter/Anim.cs): the same layout with every 32-bit number reversed (the chunk size stays little-endian); keys of tracks with type bit 0x02 (16-bit frame) or 0x10 (16-bit values) reversed 16 bits at a time; bit 0x08 tracks hold whole-number angles. Each read back the 360's way (keys inside the file, frames in order, float values finite). 13,140 with .unv (2026-11-15 import); 434 named .unm hold another platform's NSMO and stay as they are. Played back in the NPC Model Viewer's Animations window (viewer/Motion.cs, viewer/AnimForm.cs, 0.6.149): converted PSP motions pose the converted PSP models as the 360's own pose the 360's (Ageeta's walk, Grinna Bete's slash)",
    "status": "done"
   },
   {

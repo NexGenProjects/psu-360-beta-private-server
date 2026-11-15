@@ -23,7 +23,7 @@ namespace NpcViewer
         public byte[] Body;
         public uint Key;
 
-        public static Nbl Read(byte[] d, int at = 0, uint? entryKey = null, bool decryptBody = true)
+        public static Nbl Read(byte[] d, int at = 0, uint? entryKey = null, bool decryptBody = true, bool namesOnly = false)
         {
             string magic = Encoding.ASCII.GetString(d, at, 4);
             if (magic != "NMLB" && magic != "NMLL" && magic != "TMLB" && magic != "TMLL") throw new Exception("not an NBL archive (" + magic + ")");
@@ -50,6 +50,7 @@ namespace NpcViewer
                 Array.Copy(d, e + 0x40, sub, 0, 0x20);
                 nbl.Files.Add(new NblEntry { Name = name.ToString(), Pos = (int)M(0x20), Size = (int)M(0x24), Sub = sub });
             }
+            if (namesOnly) { nbl.Body = new byte[0]; return nbl; }
             var raw = new byte[Math.Max(0, Math.Min(size, d.Length - at - dataAt))];
             Array.Copy(d, at + dataAt, raw, 0, raw.Length);
             if (bf != null && decryptBody) bf.Decrypt(raw, raw.Length & ~7);

@@ -20,6 +20,7 @@ namespace NpcViewer
     {
         public Vtx A, B, C;
         public int Tex = -1;          // into Model.Textures
+        public int L = -1, Ia, Ib, Ic, Node = -1, Mtx = -1;     // where the corners came from (vertex list, index in it), the meshset's node and matrix, for posing (Motion.cs)
     }
 
     /// <summary>
@@ -39,6 +40,12 @@ namespace NpcViewer
         public List<Tri> Tris = new List<Tri>();
         public List<Texture> Textures = new List<Texture>();
         public float Cx, Cy, Cz, Radius;
+        /// <summary>For posing (Motion.cs): each vertex list's corners, its three weights a corner (or null) and its bone list (matrix numbers);
+        /// the shape's own bytes (its nodes are read from them).</summary>
+        public List<(Vtx[] V, float[] W, int[] Mtx)> Lists = new List<(Vtx[] V, float[] W, int[] Mtx)>();
+        public byte[] Shape;
+        public int ShapeBase;
+        public bool ShapeLe;
 
         /// <summary>An NPC model: the archive's one .ynj. With names, every .ynj whose name holds one of them, drawn together (a scene's rooms, for checks).</summary>
         public static Model Load(byte[] archive, params string[] names)
@@ -96,6 +103,7 @@ namespace NpcViewer
             float F(int o) => le ? BitConverter.ToSingle(b, o) : Bin.BeF(b, o);
             ushort H(int o) => le ? BitConverter.ToUInt16(b, o) : Bin.Be16(b, o);
             int Ptr(uint p) => (int)p - B;
+            m.Shape = b; m.ShapeBase = B; m.ShapeLe = le;
             int obj = (int)U(8);
             m.Cx = F(obj); m.Cy = F(obj + 4); m.Cz = F(obj + 8); m.Radius = F(obj + 12);
             int nMat = (int)U(obj + 16), pMat = Ptr(U(obj + 20)), nVtx = (int)U(obj + 24), pVtx = Ptr(U(obj + 28)), nPrim = (int)U(obj + 32), pPrim = Ptr(U(obj + 36));
@@ -119,6 +127,16 @@ namespace NpcViewer
                         Color = hasCol ? (int)U(q + colAt) : -1 };
                 }
                 vlists.Add(vs);
+                float[] wts = null;
+                int[] mtx = new int[0];
+                if ((layout & 0x8) != 0)
+                {
+                    wts = new float[count * 3];
+                    for (int k = 0; k < count; k++) for (int j = 0; j < 3; j++) wts[k * 3 + j] = F(data + k * stride + 12 + 4 * j);
+                    int nb = (int)U(info + 20); uint pb = U(info + 24);
+                    if (nb > 0 && nb <= 64 && pb != 0) { mtx = new int[nb]; for (int k = 0; k < nb; k++) mtx[k] = (int)U(Ptr(pb) + 4 * k); }
+                }
+                m.Lists.Add((vs, wts, mtx));
             }
             var prims = new List<(ushort[] Lens, ushort[] Idx)>();
             for (int i = 0; i < nPrim; i++)
@@ -147,7 +165,7 @@ namespace NpcViewer
                 for (int k = 0; k < nMs; k++)
                 {
                     int ms = pMs + k * 0x28;
-                    int mat = (int)U(ms + 24), vl = (int)U(ms + 28), pl = (int)U(ms + 32);
+                    int mat = (int)U(ms + 24), vl = (int)U(ms + 28), pl = (int)U(ms + 32), node = (int)U(ms + 16), msMtx = (int)U(ms + 20);
                     if (vl >= vlists.Count || pl >= prims.Count) continue;
                     var verts = vlists[vl];
                     var (lens, idx) = prims[pl];
@@ -160,7 +178,7 @@ namespace NpcViewer
                         {
                             int a = idx[at + j], c = idx[at + j + 1], d = idx[at + j + 2];
                             if (a == c || c == d || a == d || a >= verts.Length || c >= verts.Length || d >= verts.Length) continue;
-                            m.Tris.Add(new Tri { A = verts[a], B = verts[c], C = verts[d], Tex = tex });
+                            m.Tris.Add(new Tri { A = verts[a], B = verts[c], C = verts[d], Tex = tex, L = vl, Ia = a, Ib = c, Ic = d, Node = node, Mtx = msMtx });
                         }
                         at += len;
                     }
