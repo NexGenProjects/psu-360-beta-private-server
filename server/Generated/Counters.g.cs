@@ -12,6 +12,7 @@ namespace PsuServer.Generated
             new Row { Id = "parum-flyer", City = "Parum", Name = "Parum\nFlyer Base", Text = "Board a flyer from\nthis base for\nmissions on Parum.", List = "missions", Number = 2, MissionsFrom = 2, Background = 2, CursorX = 640, CursorY = 425 },
             new Row { Id = "raffon-field-base", City = "Parum", Name = "Raffon\nField Base", Text = "Missions from the\nRaffon Field Base.", List = "missions", Number = 30, MissionsFrom = 30, Background = 2, CursorX = 640, CursorY = 425 },
             new Row { Id = "type-counter", City = "Clyez City", Name = "GUARDIANS\nType Counter", Text = "Choose your type.\nYour starter gear\ncomes with it.", List = "classes", Number = 115, MissionsFrom = 115, Background = 0, CursorX = 640, CursorY = 425 },
+            new Row { Id = "transfer-terminal", City = "Clyez City", Name = "Transfer Terminal\nMission Counter", Text = "Missions from the\nTransfer Terminal.", List = "missions", Number = 3, MissionsFrom = 3, Background = 0, CursorX = 640, CursorY = 425 },
         };
         public static Mission[] Missions =
         {

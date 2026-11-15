@@ -52,7 +52,9 @@ namespace PsuServer.Servers
         bool boxesBySlot;
         readonly HashSet<string> gone = new HashSet<string>();       // spawns, boxes and keys finished on an earlier visit
         readonly List<int> flags = new List<int>();                  // flags set in this copy, sent again to whoever comes in
-        readonly HashSet<string> shown = new HashSet<string>();      // keys out in the open
+        readonly HashSet<string> shown = new HashSet<string>();      // keys out in the open (and finish pads, ImportedMissions.PadsAfter)
+        /// <summary>A pad may be used: always, but a finish pad (an end door's afterFight) only once its fight is down.</summary>
+        public bool PadOut(string id) { lock (gate) return !ImportedMissions.PadsAfter.ContainsKey(id) || shown.Contains(id); }
         readonly HashSet<string> opened = new HashSet<string>();     // keys used on their doors
         bool visited;
         const uint FlagOn = 0;                          // 823A5B40: 0 sets the bit, and a plain flag reads true with it set

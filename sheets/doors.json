@@ -211,6 +211,54 @@
    "only": "new-character",
    "purpose": "East end of Your Room: the Type Counter, there only until the character has picked a class",
    "source": "creator 2026-11-09 (class pick right after creation). cm0100 LndRoute nodes (72,0,32) r32 and (40,0,32) r45 reach here; the room spawn is (0,0,0), its exit cube (-140,5,20)"
+  },
+  {
+   "id": "door-transfer-terminal-counter",
+   "place": "transfer-terminal",
+   "pos": [
+    -572.5,
+    0.0,
+    12.2
+   ],
+   "rot": [
+    0.0,
+    270.0,
+    0.0
+   ],
+   "counter": 3,
+   "entry": 1,
+   "anim": 2,
+   "box": [
+    10.0,
+    80.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    15.0,
+    0.0,
+    100.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "back": [
+    -532.5,
+    0.0,
+    12.2
+   ],
+   "back_dir": 90.0,
+   "only": "always",
+   "purpose": "Where the creator stood in the Transfer Terminal, entered walking west: their mission counter 3",
+   "source": "creator 2026-11-14: 'The last position I was in turn that into a mission counter for me to add missions too please': last spot in the Transfer Terminal (-572.5, 0, 12.2) facing 270 (server.log 19:17:30, MongoDB dir 269.5)"
   }
  ]
 }

@@ -83,6 +83,23 @@
    ],
    "purpose": "A new character's first stop: the door in Your Room leads here; the list is class_picks, not missions",
    "source": "creator 2026-11-09: pick a class right after creation; counter 115 is GUARDIANS HQ in the reference counter list (ref/egs/priv/counters/README)"
+  },
+  {
+   "id": "transfer-terminal",
+   "counter": 3,
+   "city": "Clyez City",
+   "missions_from": 3,
+   "open": false,
+   "list": "missions",
+   "name": "Transfer Terminal\nMission Counter",
+   "text": "Missions from the\nTransfer Terminal.",
+   "background": 0,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "The creator's own counter in the Transfer Terminal, for missions made with the Mission Importer (their Counter 3, city Clyez City); open false: no sheet missions; its list is the importer's missions with counter 3 (ImportedMissions adds them at start; creator 2026-11-14: 'You can add the mission Fight For Food To it', already counter 3 in PSU-Missions, left out before as 'counter 3 is not a mission counter')",
+   "source": "creator 2026-11-14: 'The last position I was in turn that into a mission counter for me to add missions too please': last spot in the Transfer Terminal (-572.5, 0, 12.2) facing 270 (server.log 19:17:30, MongoDB dir 269.5)"
   }
  ]
 }

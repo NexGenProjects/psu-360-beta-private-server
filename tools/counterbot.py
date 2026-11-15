@@ -204,8 +204,11 @@ ALL = [r for r in json.load(open(SHEETS + 'missions.json', encoding='utf-8'))['r
 NAMES = list(dict.fromkeys(r['group'] for r in ALL))
 listed, groups = read_list()
 if COUNTER_ROW['list'] == 'missions':
-    if groups != NAMES:         # the game lists the groups by name first (8238E400, game_patch counter-names-always), then a group's ranks
+    # the game lists the groups by name first (8238E400, game_patch counter-names-always), then a group's ranks; missions made with the
+    # Mission Importer (MongoDB) may add groups of their own (2026-11-14: Fight For Food on the Transfer Terminal's counter 3)
+    if [x for x in groups if x in NAMES] != NAMES or not groups:
         raise SystemExit('groups %s, wanted the mission names %s' % (groups, NAMES))
+    if groups != NAMES: print('from the Mission Importer:', [x for x in groups if x not in NAMES])
     for name in NAMES:
         want = [r['title'] for r in ALL if r['group'] == name]
         got = [t for t, gname in listed if gname == name]
@@ -279,7 +282,8 @@ for i, b in enumerate(blocks):
     step = packet(5, 3, 100)                              # a step in the block: the server checks its keys and exits on every step (2026-11-13: a key without its door dropped players)
     step[0x44:0x50] = struct.pack('<3f', *b.get('spawn', [0.0, 0.0, 0.0]))
     g.sendall(step)
-    for t in (t for t in json.load(open(SHEETS + 'teleporters.json', encoding='utf-8'))['rows'] if t['place'] == b['id'] and t['warp']):
+    # a finish pad (an end door's afterFight, '<door>-pad') stays shut until its fight is down: keybot.py tests it
+    for t in (t for t in json.load(open(SHEETS + 'teleporters.json', encoding='utf-8'))['rows'] if t['place'] == b['id'] and t['warp'] and not t['id'].endswith('-pad')):
         if bytes([255, 255, 0, 14]) not in zone_file:           # its record: id FFFF, type 14
             raise SystemExit('block %d has no warp pad object' % (i + 1))
         m = packet(5, 3, 100)                             # stand on the pad, then step on it: the game sends 0F0A type 14 action 0

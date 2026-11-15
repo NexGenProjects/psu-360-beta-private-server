@@ -999,6 +999,7 @@ namespace PsuServer.Servers
             if (s.Lobby == null || c == null) return;
             var pad = Zones.Teleporters.Where(t => t.Place == s.Lobby.Map.Id).OrderBy(t => Square(t.X - c.X) + Square(t.Z - c.Z)).FirstOrDefault();
             if (pad == null || !pad.Warp) return;      // a pad to look at, on a block door
+            if (!s.Lobby.PadOut(pad.Id)) { Log.Info(s.Conn.Name + " stepped on finish pad " + pad.Id + " before its fight was down: not used"); return; }
             var m = s.Lobby.Map;
             Log.Info(s.Conn.Name + " took warp pad " + pad.Id + " to " + (int)pad.ToX + " " + (int)pad.ToY + " " + (int)pad.ToZ);
             s.Conn.Send(WarpTo.Build(s.Gid, s.Gid, s.Gid, s.Lid, (ushort)(pad.ToDir * 182.0416f),      // the game finds the player by gid and seat (822366B0)
