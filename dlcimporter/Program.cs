@@ -491,6 +491,8 @@ namespace NpcViewer
                 && (only == null || f.Name.Length == 0 || f.Name.IndexOf(only, StringComparison.OrdinalIgnoreCase) >= 0)).ToList();
             // 1. convert, on every core (creator 2026-11-14: 8 cores, 16 threads, 32 GB)
             var res = new (string kind, byte[] bytes, List<string> inner, string status)[work.Count];
+            Sounds.FfmpegPath = dry && only == null ? Sounds.FindFfmpeg(false) : Sounds.FindFfmpeg(true);
+            var snrs = new List<double>(); int soundsKept = 0, loopsKept = 0;
             int done = 0, texOk = 0, texBad = 0, mdlOk = 0, mdlBad = 0, motOk = 0, motBad = 0, nameOk = 0;
             System.Threading.Tasks.Parallel.For(0, work.Count, new System.Threading.Tasks.ParallelOptions { MaxDegreeOfParallelism = Environment.ProcessorCount }, i =>
             {
@@ -522,6 +524,19 @@ namespace NpcViewer
                         }
                         if (!same) { outBytes = Sub(d, f.At, f.Size); k = "unread"; status = "repacked, but it did not read back the same: kept the PSP original"; }
                     }
+                    else if (k == "riff" && Sounds.FfmpegPath != null)
+                    {
+                        // ATRAC3plus to ADX (Sounds.cs); kept as the PSP's when it doesn't read back right
+                        try
+                        {
+                            var r = Sounds.Convert(Sub(d, f.At, f.Size));
+                            if (r.Snr < 12) throw new Exception("read back too far from the PSP's sound (" + r.Snr.ToString("0.0") + " dB)");
+                            outBytes = r.Adx; k = "adx";
+                            status = "converted ATRAC3plus to ADX (" + r.Channels + (r.Channels == 1 ? " channel, " : " channels, ") + r.Seconds.ToString("0.0") + " s" + (r.Loops ? ", loops" : "") + ", read back at " + r.Snr.ToString("0.0") + " dB)";
+                            lock (snrs) { snrs.Add(r.Snr); if (r.Loops) loopsKept++; }
+                        }
+                        catch (Exception x) { outBytes = Sub(d, f.At, f.Size); status = "copied (sound in its own codec): not converted, " + x.Message; System.Threading.Interlocked.Increment(ref soundsKept); }
+                    }
                     else { outBytes = Sub(d, f.At, f.Size); status = k == "adx" ? "copied (ADX plays on the 360 as it is)" : k == "riff" ? "copied (sound in its own codec)" : k == "afs" ? "copied (a bundle inside a bundle)" : "copied"; }
                 }
                 catch (Exception e) { outBytes = Sub(d, f.At, f.Size); k = "unread"; status = "copied as it is (not read: " + e.Message + ")"; }
@@ -543,6 +558,12 @@ namespace NpcViewer
                     name = f.At.ToString("x8") + (stem.Length > 0 ? "_" + stem : "") + (k == "package" || k == "unread" ? ".nbl" : k == "riff" ? ".wav" : k == "adx" ? ".adx" : k == "afs" ? ".afs" : ".bin");
                 }
                 else if (k == "riff" && !name.EndsWith(".wav", StringComparison.OrdinalIgnoreCase)) name += ".wav";
+                else if (k == "adx" && res[i].status.StartsWith("converted"))
+                {
+                    // Event2DVoi -> Event2DVoi.adx; xa_LAST2_ATK8.adx (an ATRAC3plus file under an .adx name) stays xa_LAST2_ATK8.adx
+                    if (name.EndsWith(".wav", StringComparison.OrdinalIgnoreCase)) name = name.Substring(0, name.Length - 4);
+                    if (!name.EndsWith(".adx", StringComparison.OrdinalIgnoreCase)) name += ".adx";
+                }
                 if (only != null && f.Name.Length == 0 && name.IndexOf(only, StringComparison.OrdinalIgnoreCase) < 0) continue;
                 string rel = (f.Group >= 0 ? folder[f.Group] : "_unlisted") + "/" + Safe(name);
                 while (seen.Contains(rel))
@@ -593,7 +614,8 @@ namespace NpcViewer
                 }
             var summary = new Dictionary<string, object> { { "source", src["id"] }, { "name", src["name"] }, { "disc", disc }, { "files", catalog.Count }, { "kinds", counts },
                 { "groups", groupCount }, { "named", catalog.Count(x => x["name"] != null) }, { "skipped_empty", bad },
-                { "textures_converted", texOk }, { "textures_kept_as_psp", texBad }, { "models_converted", mdlOk }, { "models_kept_as_psp", mdlBad }, { "animations_converted", motOk }, { "animations_kept_as_psp", motBad }, { "bone_name_lists_converted", nameOk }, { "why", texWhy.OrderByDescending(x => x.Value).Take(60).ToDictionary(x => x.Key, x => x.Value) } };
+                { "textures_converted", texOk }, { "textures_kept_as_psp", texBad }, { "models_converted", mdlOk }, { "models_kept_as_psp", mdlBad }, { "sounds_converted", snrs.Count }, { "sounds_kept_as_psp", soundsKept }, { "sounds_looping", loopsKept },
+                { "sound_readback_db_lowest", snrs.Count > 0 ? Math.Round(snrs.Min(), 1) : 0 }, { "sound_readback_db_average", snrs.Count > 0 ? Math.Round(snrs.Average(), 1) : 0 }, { "animations_converted", motOk }, { "animations_kept_as_psp", motBad }, { "bone_name_lists_converted", nameOk }, { "why", texWhy.OrderByDescending(x => x.Value).Take(60).ToDictionary(x => x.Key, x => x.Value) } };
             if (!dry)
             {
                 var js = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };

@@ -167,9 +167,9 @@
    "ext": "RIFF",
    "platform": "psp",
    "kind": "audio",
-   "action": "copy",
-   "result": "RIFF WAVE in ATRAC3plus (format 0xFFFE, all 2,701 of them, the ones named .adx too); the 360 plays ADX: a converter (ATRAC3plus to ADX) is a later step",
-   "status": "later"
+   "action": "convert",
+   "result": "RIFF WAVE in ATRAC3plus (format 0xFFFE, all 2,701 of them, the ones named .adx too) converted to CRI ADX (dlcimporter/Sounds.cs, 0.6.151): FFmpeg (LGPL build, %LOCALAPPDATA%/PSUPrivateServer/ffmpeg, downloaded once if missing) decodes; fact {samples, delay} trims the delay; ADX v4 like the beta's xa_*.adx: 500 Hz predictor, 18-byte frames, loop from smpl minus the delay (silence in front so it starts on a frame, count at 0x20; loop start byte on 0x800), end marker 0x8001. 2,701 of 2,701 (2026-11-15 import), 38 looping; each read back by musicviewer/Audio.cs: 23.4 dB lowest, 38.1 dB average. Listed in the Music Inspector under Phantasy Star Portable",
+   "status": "done"
   },
   {
    "ext": ".afs",

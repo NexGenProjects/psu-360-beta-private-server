@@ -70,7 +70,8 @@ namespace NpcViewer
     static class SoundLibrary
     {
         public const string Music = "Music you can set for a place or mission", OtherMusic = "Other music on the disc (no track number)",
-            Jingles = "Jingles (short tunes the game plays by itself)", Sounds = "Sound effects and voices";
+            Jingles = "Jingles (short tunes the game plays by itself)", Sounds = "Sound effects and voices",
+            Psp = "Phantasy Star Portable (imported into DLC-PSP)";
 
         /// <summary>The game's DATA folder: under the given folder, or the game folder around this dev folder (content/.../DATA).</summary>
         public static string FindData(string given, string here)
@@ -136,6 +137,22 @@ namespace NpcViewer
                 catch (Exception) { }
                 list.Add(s);
             }
+            // the PSP's sounds the DLC Importer turned into ADX (creator 2026-11-15), by the folder it put them in
+            string psp = Path.Combine(data, "DLC-PSP");
+            if (Directory.Exists(psp))
+                foreach (var path in Directory.EnumerateFiles(psp, "*.adx", SearchOption.AllDirectories).OrderBy(p => p))
+                {
+                    string file = Path.GetFileName(path), folder = Path.GetFileName(Path.GetDirectoryName(path));
+                    var s = new Sound { File = file, Name = Pretty(file), Group = Psp, Set = folder, Folder = folder, Load = () => { var b = System.IO.File.ReadAllBytes(path); return Adx.Decode(b, 0, b.Length); } };
+                    try
+                    {
+                        using (var fs = System.IO.File.OpenRead(path)) fs.Read(head, 0, head.Length);
+                        var i = Adx.Info(head, 0);
+                        s.Frames = i.Frames; s.Rate = i.Rate; s.Channels = i.Channels; s.Loops = i.Loops;
+                    }
+                    catch (Exception) { }
+                    list.Add(s);
+                }
             string jingles = Path.Combine(data, "xa_SoundAdx.afs");
             if (System.IO.File.Exists(jingles))
             {
@@ -330,13 +347,13 @@ namespace NpcViewer
             var keep = shown;
             tree.BeginUpdate();
             tree.Nodes.Clear();
-            foreach (var g in new[] { SoundLibrary.Music, SoundLibrary.OtherMusic, SoundLibrary.Jingles, SoundLibrary.Sounds })
+            foreach (var g in new[] { SoundLibrary.Music, SoundLibrary.OtherMusic, SoundLibrary.Jingles, SoundLibrary.Sounds, SoundLibrary.Psp })
             {
                 var mine = sounds.Where(s => s.Group == g && Hit(s)).ToList();
                 if (mine.Count == 0) continue;
                 var gn = tree.Nodes.Add(g + "  [" + mine.Count + "]");
                 gn.NodeFont = new Font(tree.Font, FontStyle.Bold);
-                if (g == SoundLibrary.Sounds)
+                if (g == SoundLibrary.Sounds || g == SoundLibrary.Psp)
                 {
                     foreach (var set in mine.GroupBy(s => s.Set).OrderBy(x => x.Key))
                     {
@@ -346,7 +363,7 @@ namespace NpcViewer
                     }
                 }
                 else foreach (var s in (g == SoundLibrary.Music ? mine.OrderBy(x => x.Track) : mine.OrderBy(x => x.Name))) gn.Nodes.Add(new TreeNode(Line(s)) { Tag = s });
-                if (g != SoundLibrary.Sounds || words.Length > 0) gn.Expand();
+                if (g != SoundLibrary.Sounds && g != SoundLibrary.Psp || words.Length > 0) gn.Expand();
             }
             tree.EndUpdate();
             if (keep != null) Select(keep);
@@ -380,6 +397,7 @@ namespace NpcViewer
                 t.Add(s.PlaysIn.Count > 0 ? "Plays in now: " + string.Join("; ", s.PlaysIn) : "Plays nowhere yet.");
             }
             else if (s.Group == SoundLibrary.OtherMusic) t.Add("Music on the disc that the game's track list doesn't name, so it has no track number and a place or mission can't be set to it.");
+            else if (s.Group == SoundLibrary.Psp) t.Add("From Phantasy Star Portable, turned from ATRAC3plus into ADX by the DLC Importer. It is in DATA\\DLC-PSP\\" + s.Folder + "; the game doesn't play it anywhere yet.");
             else if (s.Group == SoundLibrary.Jingles) t.Add("A jingle: the game plays it by itself (joining a party, levelling up, a mission's signal...). It has no track number, so a place or mission can't be set to it.");
             else
             {
@@ -387,7 +405,7 @@ namespace NpcViewer
                 t.Add(s.Cues.Count > 0 ? "The game plays it by the name: " + string.Join(", ", s.Cues) : "No cue in its set plays it by name.");
             }
             t.Add("");
-            t.Add("File: " + s.File + (s.Set.Length > 0 && s.Group != SoundLibrary.Sounds ? " in " + s.Set : s.Group == SoundLibrary.Sounds ? " in xa_SoundData.afs" : ""));
+            if (s.Group != SoundLibrary.Psp) t.Add("File: " + s.File + (s.Set.Length > 0 && s.Group != SoundLibrary.Sounds ? " in " + s.Set : s.Group == SoundLibrary.Sounds ? " in xa_SoundData.afs" : ""));
             t.Add("Length: " + Time(s.Frames, s.Rate) + "   " + (s.Channels == 2 ? "stereo" : s.Channels == 1 ? "mono" : s.Channels + " channels") + ", " + s.Rate + " Hz");
             var p = pcm;
             if (p != null && p.LoopStart >= 0) t.Add("Loops: from " + Time(p.LoopStart, p.Rate) + " back to its end at " + Time(p.LoopEnd, p.Rate) + (loop.Checked ? " (Loop is on: it keeps playing until Stop)" : ""));

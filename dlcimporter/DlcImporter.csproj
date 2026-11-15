@@ -20,6 +20,10 @@
     <Compile Include="..\viewer\Model.cs" Link="Shared\Model.cs" />
     <!-- what it imports and how: the sheet itself (sheets/dlc_import.json) -->
     <EmbeddedResource Include="..\sheets\dlc_import.json" LogicalName="dlc_import.json" />
+    <!-- ADX read back the way the Music Inspector reads it -->
+    <Compile Include="..\musicviewer\Audio.cs" Link="Shared\Audio.cs" />
     <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
   </ItemGroup>
 </Project>
