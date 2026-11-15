@@ -79,9 +79,9 @@
    "ext": ".unm",
    "platform": "psp",
    "kind": "motion",
-   "action": "keep",
-   "result": "the PSP's Ninja motion; the 360's is .ynm",
-   "status": "later"
+   "action": "convert",
+   "result": "converted to the 360's .ynm (NYMO, dlcimporter/Anim.cs): the same layout with every 32-bit number reversed (the chunk size stays little-endian); keys of tracks with type bit 0x02 (16-bit frame) or 0x10 (16-bit values) reversed 16 bits at a time; bit 0x08 tracks hold whole-number angles. Each read back the 360's way (keys inside the file, frames in order, float values finite). 13,140 with .unv (2026-11-15 import); 434 named .unm hold another platform's NSMO and stay as they are",
+   "status": "done"
   },
   {
    "ext": ".uncp",
@@ -100,11 +100,27 @@
    "status": "done"
   },
   {
-   "ext": ".una .unv .unr .und",
+   "ext": ".unv",
    "platform": "psp",
-   "kind": "animation and scene data",
+   "kind": "material motion",
+   "action": "convert",
+   "result": "converted to the 360's .ynv (NYMA): the same rule as .unm (material colours and uv scrolling)",
+   "status": "done"
+  },
+  {
+   "ext": ".una",
+   "platform": "psp",
+   "kind": "bone names",
+   "action": "convert",
+   "result": "converted to the 360's .yna (NYNN): the list reversed 32 bits at a time, the names kept as text. 7,993 (2026-11-15 import), every name inside the file",
+   "status": "done"
+  },
+  {
+   "ext": ".unr .und",
+   "platform": "psp",
+   "kind": "scene data",
    "action": "keep",
-   "result": "the PSP's Ninja material, vertex and scene data beside its .unj models (the 360's .yna, .ynv, .ynr): converted with the models",
+   "result": "the PSP's Ninja scene data beside its .unj models (the 360's .ynr)",
    "status": "later"
   },
   {

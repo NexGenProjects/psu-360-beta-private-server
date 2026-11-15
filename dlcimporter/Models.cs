@@ -391,7 +391,7 @@ namespace NpcViewer
             Encoding.ASCII.GetBytes(id).CopyTo(s, 0);
             s[4] = 0x18;
             void Be(int o, uint v) { s[o] = (byte)(v >> 24); s[o + 1] = (byte)(v >> 16); s[o + 2] = (byte)(v >> 8); s[o + 3] = (byte)v; }
-            Be(8, 1); Be(12, 0x20); Be(16, (uint)size); Be(20, (uint)(0x20 + size)); Be(24, (uint)((nPtrs * 4 + 8 + 15) & ~15)); Be(28, 0);
+            Be(8, 1); Be(12, 0x20); Be(16, (uint)size); Be(20, (uint)(0x20 + size)); Be(24, (uint)((nPtrs * 4 + 0x10 + 15) & ~15)); Be(28, 1);   // the pointer chunk (header, count, pointers) on 16 bytes; version 1 (every 360 file)
             return s;
         }
     }
