@@ -443,6 +443,22 @@ namespace PsuServer.Data
         }
 
         /// <summary>The drop rates one run of a mission plays with: the database's rows for that mission, or the sheets' without them. Read when the run starts.</summary>
+        readonly Dictionary<string, (DateTime At, List<Dictionary<string, object>> Rows)> remembered = new Dictionary<string, (DateTime, List<Dictionary<string, object>>)>();
+        const double RememberSeconds = 15;
+
+        /// <summary>
+        /// A collection read on every mission block (its drop list, the city's missions), kept for RememberSeconds: hundreds of simulated players
+        /// read the same few lists over and over under the gate (creator 2026-11-16: a bottleneck). Call it holding gate; the rows are only read.
+        /// </summary>
+        List<Dictionary<string, object>> Remembered(MongoLite db, string which, string collection)
+        {
+            string key = which + "/" + collection;
+            if (remembered.TryGetValue(key, out var r) && (DateTime.UtcNow - r.At).TotalSeconds < RememberSeconds) return r.Rows;
+            var rows = db.All(collection);
+            remembered[key] = (DateTime.UtcNow, rows);
+            return rows;
+        }
+
         public Loot.Copy MissionLoot(string city, string mission)
         {
             var copy = Loot.TakeCopy();
@@ -452,7 +468,7 @@ namespace PsuServer.Data
                 if (drops == null || m == null) return copy;
                 try
                 {
-                    var rows = drops.All(DropListOf(m));
+                    var rows = Remembered(drops, "drops", DropListOf(m));
                     if (rows.Count == 0) return copy;
                     copy.Enemy = rows.Where(d => Equals(Text(d, "kind"), "enemy")).Select(d => FromDropDocument(d, Text(d, "enemy"), Number(d, "roll", 1))).ToList();
                     copy.Box = rows.Where(d => Equals(Text(d, "kind"), "box")).Select(d => FromDropDocument(d, "type-" + Number(d, "boxType", 0), Number(d, "table", 0))).ToList();
@@ -506,7 +522,7 @@ namespace PsuServer.Data
                 {
                     try
                     {
-                        var docs = mongo.All(MissionsOf(city));
+                        var docs = Remembered(mongo, "missions", MissionsOf(city));
                         // only missions the server plays: rows of a mission the importer deleted (or one left out) stay off the counter
                         if (docs.Count > 0) rows = docs.Select(FromMissionDocument).Where(m => Counters.Missions.Any(x => x.Id == m.Id)).ToList();
 
@@ -520,6 +536,7 @@ namespace PsuServer.Data
         /// <summary>A started mission: one row under the city's missions in the database. Returns its id; without MongoDB the id is all there is.</summary>
         public string StartMissionInstance(string city, Counters.Mission m, string xuid, string character)
         {
+            if (IsSim(xuid)) return m.Id + SimInstance + System.Threading.Interlocked.Increment(ref simInstances);
             var loot = MissionLoot(city, m.Id);
             string id = m.Id + "-" + DateTime.UtcNow.ToString("yyyyMMddHHmmssfff");
             var doc = new Dictionary<string, object> {
@@ -544,9 +561,14 @@ namespace PsuServer.Data
             return new Dictionary<string, object> { { "group", d.Group }, { "roll", d.Roll }, { "code", (long)d.Code }, { "name", d.Name }, { "percent", (double)d.Percent }, { "tier", d.Tier } };
         }
 
+        /// <summary>A simulated player's mission: its instance id has this in it and no row in the database.</summary>
+        const string SimInstance = "-sim-";
+        static int simInstances;
+
         /// <summary>The instance is over: its row goes, as nothing needs it again.</summary>
         public void DeleteMissionInstance(string city, string id)
         {
+            if (id.Contains(SimInstance)) return;
             lock (gate)
             {
                 if (mongo == null) return;
@@ -557,6 +579,7 @@ namespace PsuServer.Data
 
         public void FinishMissionInstance(string city, string id, string state)
         {
+            if (id.Contains(SimInstance)) return;
             lock (gate)
             {
                 if (mongo == null) return;
@@ -998,7 +1021,7 @@ namespace PsuServer.Data
             try
             {
                 Dictionary<string, object> doc;
-                lock (gate) doc = mongo.All(MissionsOf(m.City)).FirstOrDefault(d => Text(d, "_id") == m.Id);
+                lock (gate) doc = Remembered(mongo, "missions", MissionsOf(m.City)).FirstOrDefault(d => Text(d, "_id") == m.Id);
                 if (doc == null || !doc.TryGetValue("music", out var v) || !(v is List<object> blocks)) return -1;
                 var row = blocks.OfType<Dictionary<string, object>>().FirstOrDefault(b => Text(b, "place") == map.Id);
                 if (row == null || !row.ContainsKey("track")) return -1;
@@ -1042,6 +1065,7 @@ namespace PsuServer.Data
 
         public Account LoadAccount(string xuid)
         {
+            if (IsSim(xuid)) lock (simPending) if (simPending.TryGetValue(xuid, out var waiting)) return waiting;
             lock (gate)
             {
                 Account a = null;
@@ -1070,8 +1094,54 @@ namespace PsuServer.Data
             }
         }
 
+        /// <summary>The launcher's simulated players (sheets/sim_players.json xuid): their saves are written in the background, their missions keep no record.</summary>
+        public static bool IsSim(string xuid) => xuid != null && xuid.StartsWith(Systems.SimXuidPrefix, StringComparison.OrdinalIgnoreCase);
+
+        readonly Dictionary<string, Account> simPending = new Dictionary<string, Account>();
+        System.Threading.Thread simWriter;
+        const int SimWriteMs = 2000;
+
+        /// <summary>
+        /// A simulated player's save: the newest copy waits here and the writer puts it in the file and MongoDB within SimWriteMs, one account at a
+        /// time, so a crowd of them never holds real players' saves up (creator 2026-11-16: a bottleneck with hundreds of them; every Save held the gate
+        /// across a file write and a MongoDB round trip). Real players' saves are written at once, as before.
+        /// </summary>
+        void SaveLater(Account a)
+        {
+            lock (simPending)
+            {
+                simPending[a.Xuid] = a;
+                if (simWriter != null) return;
+                simWriter = new System.Threading.Thread(() =>
+                {
+                    while (true)
+                    {
+                        System.Threading.Thread.Sleep(SimWriteMs);
+                        List<Account> due;
+                        lock (simPending) { due = simPending.Values.ToList(); simPending.Clear(); }
+                        foreach (var x in due)
+                        {
+                            try { lock (gate) WriteNow(x); }
+                            catch (Exception e) { lock (simPending) if (!simPending.ContainsKey(x.Xuid)) simPending[x.Xuid] = x; Log.Debug("simulated player save waits: " + e.Message); }
+                        }
+                    }
+                }) { IsBackground = true, Name = "sim saves" };
+                simWriter.Start();
+            }
+        }
+
+        void WriteNow(Account a)
+        {
+            a.LastLogin = DateTime.UtcNow;
+            WriteFile(PathFor(a.Xuid), json.Serialize(a));
+            if (mongo == null) return;
+            try { mongo.Replace(a.Xuid, ToDocument(a)); }
+            catch (Exception e) { Log.Warn("MongoDB write failed, the json file has it: " + e.Message); }
+        }
+
         public void Save(Account a)
         {
+            if (IsSim(a.Xuid)) { SaveLater(a); return; }
             lock (gate)
             {
                 a.LastLogin = DateTime.UtcNow;

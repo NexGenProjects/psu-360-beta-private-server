@@ -90,6 +90,7 @@ namespace GameLauncher
     /// <summary>One simulated player: its connection, what the server last said about its bag and Meseta, and the loop of what it does.</summary>
     sealed class SimPlayer
     {
+        const int StepMs = 400;     // a walking step every 0.4 s (thousands a second with 1,000 of them)
         const int ItemsAt = 0x2C + 0x144, ItemSize = 0x24, Buy = 2, OpenList = 1, LeaveCounter = 5, GrindAction = 8;
         readonly int n, loginPort, gamePort;
         readonly string host, name, xuid;
@@ -101,7 +102,7 @@ namespace GameLauncher
         bool held;
         byte[] bag;
         long meseta = -1;
-        int round;
+        int round, fails;
         ushort lid;
         float x, y, z;
         readonly List<byte[]> drops = new List<byte[]>();
@@ -129,6 +130,7 @@ namespace GameLauncher
                 try
                 {
                     Login();
+                    fails = 0;
                     while (!stopping())
                     {
                         var m = SimPlan.Missions[(n - 1 + round) % SimPlan.Missions.Length];
@@ -150,9 +152,11 @@ namespace GameLauncher
                 {
                     if (stopping()) break;
                     Doing = "reconnecting";
-                    Say("lost the server (" + e.Message + "), trying again in 30 s");
+                    // a busy server: each failure in a row waits longer (30 s, 1, 2, then 4 minutes), spread out so they don't all come back at once
+                    int wait = 30000 << Math.Min(3, fails++);
+                    Say("lost the server (" + e.Message + "), trying again in " + wait / 1000 + " s");
                     Close();
-                    Pause(30000, 45000);
+                    Pause(wait, wait * 2);
                 }
             }
             Close();
@@ -354,11 +358,11 @@ namespace GameLauncher
                 float tx = cx + (float)(Math.Cos(a) * d), tz = cz + (float)(Math.Sin(a) * d);
                 while (!stopping() && DateTime.UtcNow < end)
                 {
-                    float dx = tx - x, dz = tz - z, left = (float)Math.Sqrt(dx * dx + dz * dz), step = SimPlan.WalkSpeed / 4;
+                    float dx = tx - x, dz = tz - z, left = (float)Math.Sqrt(dx * dx + dz * dz), step = SimPlan.WalkSpeed * StepMs / 1000f;
                     if (left < 1) break;
                     float nx = left <= step ? tx : x + dx / left * step, nz = left <= step ? tz : z + dz / left * step;
                     Move(nx, cy, nz, Math.Atan2(dx, dz));
-                    Drain(250);
+                    Drain(StepMs);
                 }
                 Drain(rnd.Next(500, 4000));                    // stands a moment, then walks somewhere else
             }

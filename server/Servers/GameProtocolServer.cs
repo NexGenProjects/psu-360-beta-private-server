@@ -327,6 +327,7 @@ namespace PsuServer.Servers
             // The beta logs in with "X" + its Xbox ID (format string at 8200CFC0); find it in the packet.
             string id = FindAscii(p, 'X', 17);
             s.Xuid = id.Length == 17 ? id.Substring(1) : "unknown-" + s.Gid;
+            if (Storage.IsSim(s.Xuid)) { s.Conn.Quiet = true; Log.QuietHere = true; }
             s.Account = storage.LoadAccount(s.Xuid);
             s.AuthKey = (uint)new Random().Next();
             lock (authed) authed[s.AuthKey] = s.Xuid;
@@ -526,7 +527,7 @@ namespace PsuServer.Servers
         int PlayersOnline() { lock (lobbies) return lobbies.Values.Sum(l => l.Players.Count(p => !IsSim(p.Xuid))); }
         int SimsOnline() { lock (lobbies) return lobbies.Values.Sum(l => l.Players.Count(p => IsSim(p.Xuid))); }
         /// <summary>The launcher's simulated players log in with this prefix (sheets/sim_players.json xuid).</summary>
-        static bool IsSim(string xuid) => xuid != null && xuid.StartsWith(PsuServer.Generated.Systems.SimXuidPrefix, StringComparison.OrdinalIgnoreCase);
+        static bool IsSim(string xuid) => Storage.IsSim(xuid);
         static Zones.Map ColonyMap { get { return Zones.Maps.First(m => m.Kind != RoomKind); } }
         static Zones.Map RoomMap { get { return Zones.Maps.First(m => m.Kind == RoomKind); } }
 
