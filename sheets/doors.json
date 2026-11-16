@@ -259,6 +259,54 @@
    "only": "always",
    "purpose": "Where the creator stood in the Transfer Terminal, entered walking west: their mission counter 3",
    "source": "creator 2026-11-14: 'The last position I was in turn that into a mission counter for me to add missions too please': last spot in the Transfer Terminal (-572.5, 0, 12.2) facing 270 (server.log 19:17:30, MongoDB dir 269.5)"
+  },
+  {
+   "id": "door-neudaiz-counter",
+   "place": "neudaiz-1",
+   "pos": [
+    -214.5,
+    4.2,
+    -14.2
+   ],
+   "rot": [
+    0.0,
+    279.6,
+    0.0
+   ],
+   "counter": 4,
+   "entry": 1,
+   "anim": 2,
+   "box": [
+    10.0,
+    80.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    15.0,
+    0.0,
+    100.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "back": [
+    -175.1,
+    4.2,
+    -20.9
+   ],
+   "back_dir": 99.6,
+   "only": "always",
+   "purpose": "Where the creator stood in Neudaiz, entered walking west: Neudaiz's mission counter 4",
+   "source": "creator 2026-11-15: 'Last position I was in make it a mission counter for neudaiz missions' (MATTHEW in Neudaiz at (-214.5, 4.2, -14.2), facing 279.6, walking west); laid out like door-transfer-terminal-counter (back 40 behind the door, facing away)"
   }
  ]
 }

@@ -227,7 +227,7 @@ namespace PsuServer.Data
                 { "releases", ImportedMissions.BoxFlags.Select(kv => (object)new Dictionary<string, object> { { "Id", kv.Key }, { "Flag", kv.Value } })
                     .Concat(ImportedMissions.SpawnFlags.Select(kv => (object)new Dictionary<string, object> { { "Id", "spawn " + kv.Key }, { "Flag", kv.Value } }))
                     .Concat(ImportedMissions.KeyBoxes.Select(kv => (object)new Dictionary<string, object> { { "Id", "key " + kv.Key }, { "Box", kv.Value } })).ToList() },
-                { "counterRows", Missions("Clyez City").Concat(Missions("Parum")).Select(Row).ToList() } };
+                { "counterRows", Generated.Counters.Rows.Select(c => c.City).Distinct().SelectMany(Missions).Select(Row).ToList() } };
             File.WriteAllText(path, new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.Serialize(doc));
         }
 

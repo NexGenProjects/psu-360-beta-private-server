@@ -192,7 +192,7 @@ namespace MissionImporter
     public sealed class Mission
     {
         [Category("Mission"), Description("Its name in the counter's list. Each mission's name is its own.")] public string Name { get; set; } = "New Mission";
-        [Category("Mission"), Description("Clyez City or Parum.")] public string City { get; set; } = "Clyez City";
+        [Category("Mission"), Description("Clyez City, Parum or Neudaiz. Saving sets it to the chosen counter's city.")] public string City { get; set; } = "Clyez City";
         [Category("Mission"), Description("Which mission counter lists it (dev/Missions.json counters), or the number of a new counter (Counter tab).")] public int Counter { get; set; }
         [Category("Mission"), Description("The area name the game shows.")] public string Location { get; set; } = "";
         [Category("Mission"), Description("The mission's orders.")] public string Orders { get; set; } = "Clear the area.";
@@ -600,6 +600,7 @@ namespace MissionImporter
             using (var drops = Db("-Drops"))
             {
                 if (!string.IsNullOrEmpty(oldName) && oldName != m.Name) Delete(oldName);
+                if (!m.NewCounter.Use && Counters.Any(c => c.Number == m.Counter)) m.City = Counters.First(c => c.Number == m.Counter).City;     // a counter lists its own city's missions (counter 4: Neudaiz)
                 int top = Array.IndexOf(Ranks, m.MaxRank);
                 var ranks = Ranks.Take(top + 1).Select(r => m.Ranks.FirstOrDefault(x => x.Rank == r) ?? RankRow.For(r)).ToList();
                 var doc = D("_id", m.Name, "enabled", m.Enabled, "city", m.City, "counter", m.NewCounter.Use ? m.NewCounter.Number : m.Counter, "location", m.Location, "orders", m.Orders,
