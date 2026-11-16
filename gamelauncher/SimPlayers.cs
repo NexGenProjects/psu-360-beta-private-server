@@ -314,10 +314,12 @@ namespace GameLauncher
             Send(q);
         }
 
+        /// <summary>/colony: a trip to the Colony's arrival spot. Already in the Colony, the server sends nothing (ChatCommand), so no trip means it is there.</summary>
         void Colony()
         {
             Chat("/colony");
-            Until("021B");
+            try { Until("021B", 4000); }
+            catch (TimeoutException) { return; }
             Arrive();
         }
 
