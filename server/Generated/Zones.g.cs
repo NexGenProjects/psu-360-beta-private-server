@@ -234,6 +234,11 @@ namespace PsuServer.Generated
             new Enemy { Id = "vahra", Name = "Vahra", Row = 15, Kind = 9, Hp = 70, Atp = 45, Dfp = 14, Ata = 30, Evp = 20, Luck = 100, Exp = 8, Element = 2, ElementPercent = 0, AtpLow = 0.9f, HpRate = 1.0f, AtpRate = 1.0f, DfpRate = 1.0f, AtaRate = 1.5f, EvpRate = 1.0f, LuckRate = 1.0f, ExpRate = 1.0f },
             new Enemy { Id = "rappy", Name = "Rappy", Row = 0, Kind = 0, Hp = 42, Atp = 31, Dfp = 9, Ata = 18, Evp = 42, Luck = 100, Exp = 40, Element = 4, ElementPercent = 0, AtpLow = 0.5f, HpRate = 0.6f, AtpRate = 0.7f, DfpRate = 0.7f, AtaRate = 0.9f, EvpRate = 2.1f, LuckRate = 1.0f, ExpRate = 5.0f },
             new Enemy { Id = "seed-vance", Name = "SEED-Vance", Row = 58, Kind = 48, Hp = 350, Atp = 67, Dfp = 16, Ata = 16, Evp = 18, Luck = 100, Exp = 34, Element = 12, ElementPercent = 0, AtpLow = 0.9f, HpRate = 5.0f, AtpRate = 1.5f, DfpRate = 1.2f, AtaRate = 0.8f, EvpRate = 0.9f, LuckRate = 1.0f, ExpRate = 4.3f },
+            new Enemy { Id = "ageeta", Name = "Ageeta", Row = 13, Kind = 7, Hp = 42, Atp = 31, Dfp = 9, Ata = 17, Evp = 16, Luck = 100, Exp = 4, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 0.6f, AtpRate = 0.7f, DfpRate = 0.7f, AtaRate = 0.85f, EvpRate = 0.8f, LuckRate = 1.0f, ExpRate = 0.6f },
+            new Enemy { Id = "gohmon", Name = "Gohmon", Row = 17, Kind = 12, Hp = 63, Atp = 42, Dfp = 14, Ata = 20, Evp = 19, Luck = 100, Exp = 9, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 0.9f, AtpRate = 0.95f, DfpRate = 1.0f, AtaRate = 1.0f, EvpRate = 0.95f, LuckRate = 1.0f, ExpRate = 1.2f },
+            new Enemy { Id = "olgohmon", Name = "Olgohmon", Row = 17, Kind = 13, Hp = 63, Atp = 42, Dfp = 14, Ata = 20, Evp = 19, Luck = 100, Exp = 9, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 0.9f, AtpRate = 0.95f, DfpRate = 1.0f, AtaRate = 1.0f, EvpRate = 0.95f, LuckRate = 1.0f, ExpRate = 1.2f },
+            new Enemy { Id = "ollaka", Name = "Ollaka", Row = 24, Kind = 22, Hp = 70, Atp = 45, Dfp = 14, Ata = 30, Evp = 20, Luck = 100, Exp = 8, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 1.0f, AtpRate = 1.0f, DfpRate = 1.0f, AtaRate = 1.5f, EvpRate = 1.0f, LuckRate = 1.0f, ExpRate = 1.0f },
+            new Enemy { Id = "goshin", Name = "Goshin", Row = 40, Kind = 32, Hp = 70, Atp = 49, Dfp = 14, Ata = 30, Evp = 20, Luck = 100, Exp = 8, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 1.0f, AtpRate = 1.1f, DfpRate = 1.0f, AtaRate = 1.5f, EvpRate = 1.0f, LuckRate = 1.0f, ExpRate = 1.0f },
         };
         /// <summary>sheets/elements.json: an item element number (1-6) -> its byte in a hit (pair | side).</summary>
         public static readonly System.Collections.Generic.Dictionary<int, int> ElementBytes = new System.Collections.Generic.Dictionary<int, int> { { 1, 1 }, { 2, 9 }, { 3, 2 }, { 4, 10 }, { 5, 4 }, { 6, 12 } };
@@ -773,6 +778,16 @@ namespace PsuServer.Generated
             new Drop { Group = "seed-vance", Roll = 1, Code = 0x03010100, Name = "Dimate", Percent = 60.0f, Amount = 1, Tier = "Common" },
             new Drop { Group = "seed-vance", Roll = 1, Code = 0x03010000, Name = "Monomate", Percent = 40.0f, Amount = 1, Tier = "Common" },
             new Drop { Group = "seed-vance", Roll = 2, Code = 0x12000000, Name = "Meseta", Percent = 100.0f, Amount = 300, Tier = "Common" },
+            new Drop { Group = "ageeta", Roll = 1, Code = 0x03010000, Name = "Monomate", Percent = 100.0f, Amount = 1, Tier = "Common" },
+            new Drop { Group = "ageeta", Roll = 2, Code = 0x12000000, Name = "Meseta", Percent = 100.0f, Amount = 15, Tier = "Common" },
+            new Drop { Group = "gohmon", Roll = 1, Code = 0x03010000, Name = "Monomate", Percent = 100.0f, Amount = 1, Tier = "Common" },
+            new Drop { Group = "gohmon", Roll = 2, Code = 0x12000000, Name = "Meseta", Percent = 100.0f, Amount = 20, Tier = "Common" },
+            new Drop { Group = "olgohmon", Roll = 1, Code = 0x03010000, Name = "Monomate", Percent = 100.0f, Amount = 1, Tier = "Common" },
+            new Drop { Group = "olgohmon", Roll = 2, Code = 0x12000000, Name = "Meseta", Percent = 100.0f, Amount = 25, Tier = "Common" },
+            new Drop { Group = "ollaka", Roll = 1, Code = 0x03010000, Name = "Monomate", Percent = 100.0f, Amount = 1, Tier = "Common" },
+            new Drop { Group = "ollaka", Roll = 2, Code = 0x12000000, Name = "Meseta", Percent = 100.0f, Amount = 20, Tier = "Common" },
+            new Drop { Group = "goshin", Roll = 1, Code = 0x03010000, Name = "Monomate", Percent = 100.0f, Amount = 1, Tier = "Common" },
+            new Drop { Group = "goshin", Roll = 2, Code = 0x12000000, Name = "Meseta", Percent = 100.0f, Amount = 25, Tier = "Common" },
         };
         public static readonly Drop[] BoxDrops =
         {

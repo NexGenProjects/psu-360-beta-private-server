@@ -856,7 +856,7 @@ namespace PsuServer.Data
             var doc = new Dictionary<string, object>
             {
                 { "about", "Written by the server at each start for the Mission Importer. Missions you import are in MongoDB's " + "<mongo_db>" + ImportedMissions.Database + " database." },
-                { "enemies", Zones.Enemies.Select(e => new Dictionary<string, object> { { "id", e.Id }, { "name", e.Name } }).ToList() },
+                { "enemies", Zones.Enemies.Select(e => new Dictionary<string, object> { { "id", e.Id }, { "name", e.Name }, { "row", e.Row } }).ToList() },
                 { "lobbies", Zones.Maps.Where(m => m.Kind == "lobby").Select(m => new Dictionary<string, object> { { "id", m.Id }, { "name", m.Title }, { "file", m.File }, { "spawn", P(m.X, m.Y, m.Z) }, { "facing", m.Dir } }).ToList() },
                 { "counters", Counters.Rows.Where(c => c.List == "missions").Select(c => new Dictionary<string, object> { { "number", c.Number }, { "city", c.City }, { "name", c.Name.Replace("\n", " ") },
                     { "place", Zones.Doors.Where(d => d.Counter == c.Number).Select(d => d.Place).FirstOrDefault() ?? "" } }).ToList() },

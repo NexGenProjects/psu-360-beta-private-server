@@ -42,6 +42,7 @@ One sheet row -> one generated piece of code:
   shop_items.json  -> one item on one shop counter per row             -> server/Generated/Shops.g.cs
   npc_models.json  -> one NPC model a clerk can wear per row (tools/npc_models.py) -> server/Generated/Shops.g.cs
   launcher_settings.json -> one Game Launcher setting per row          -> gamelauncher/Generated/LauncherSettings.g.cs
+  sim_players.json -> one part of the launcher's simulated players per row -> gamelauncher/Generated/SimPlan.g.cs
   missions.json    -> one rank of a mission per row                    -> server/Generated/Counters.g.cs
   player_stats.json-> one stat field per row                           -> server/Generated/PlayerStats.g.cs
   room_data.json   -> one field of the room the game gets per row      -> server/Generated/RoomFile.g.cs
@@ -571,6 +572,79 @@ def gen_launcher_settings():
     return '\n'.join(out) + '\n'
 
 
+def sim_resolve():
+    """sheets/sim_players.json with what its rows name looked up in the other sheets; preflight.py checks the same lookups."""
+    rows = {r['id']: r for r in load('sim_players.json')['rows']}
+    by = lambda kind: [r for r in rows.values() if r['kind'] == kind]
+    missions, zones = load('missions.json')['rows'], load('zones.json')['rows']
+    doors, block_doors, exits = load('doors.json')['rows'], load('block_doors.json')['rows'], load('exits.json')['rows']
+    shops, items, picks = load('shops.json')['rows'], load('shop_items.json')['rows'], load('class_picks.json')['rows']
+    zone = {z['id']: z for z in zones}
+    out = {'settings': {r['id']: r['value'] for r in by('setting')}, 'missions': [], 'routes': {}, 'buys': {}, 'grind': None}
+    out['jobs'] = []
+    for c in out['settings']['classes'].split(','):
+        p = next(p for p in picks if p['id'] == c.strip())
+        out['jobs'].append((int(p['job']), p['name']))
+    for r in by('mission'):
+        m = next(x for x in missions if x['id'] == r['target'])
+        group = [x for x in missions if x['counter'] == m['counter'] and x['group'] == m['group']]
+        played = next(x['quest'] for x in group if any(z['quest'] == x['quest'] for z in zones))
+        blocks = [z for z in zones if z['quest'] == played]
+        door = next(d for d in doors if d['counter'] == m['counter'])
+        end = next(d for d in block_doors if d['place'] == blocks[-1]['id'] and d['ends'] == 'finish')
+        home = zone[end['to']]
+        out['missions'].append(dict(id=r['id'], title=m['group'], counter=m['counter'], quest=m['quest'],
+                                    door=(zone[door['place']]['zone'], zone[door['place']]['map'], door['entry']),
+                                    blocks=[(b['zone'], b['map']) for b in blocks], end=(home['quest'], home['zone'], home['map'], end['entry'])))
+    for r in by('route'):
+        pts = []
+        for p in json.loads(r['value']):
+            pts.append(tuple(p) if isinstance(p, list) else tuple(next(e for e in exits if e['id'] == p)['at']))
+        out['routes'][r['id']] = pts
+    for r in by('shop'):
+        shop = next(s for s in shops if s['id'] == r['target'])
+        lst = sorted([i for i in items if i['counter'] == shop['id']], key=lambda i: i['order'])
+        want = []
+        for code in r['value'].split(','):
+            k = next(k for k, i in enumerate(lst) if i['item'].lower() == code.strip().lower())
+            want.append((k, int(code, 16), lst[k]['price'], lst[k]['name']))
+        out['buys'][r['id']] = (shop['shop'], want)
+    g = by('grind')[0]
+    out['grind'] = (next(s for s in shops if s['id'] == g['target'])['shop'], int(g['value'], 16))
+    return out
+
+
+def gen_sim_plan():
+    """sheets/sim_players.json -> gamelauncher/Generated/SimPlan.g.cs: what the launcher's simulated players do."""
+    s = sim_resolve()
+    st = s['settings']
+    f = lambda v: '%sf' % repr(float(v))
+    out = ['// Generated from sheets/sim_players.json (with missions, zones, doors, block_doors, exits, shops, shop_items, class_picks) by tools/gen.py. Do not edit.',
+           'namespace GameLauncher.Generated', '{',
+           '    public sealed class SimMission { public string Id, Title; public int Counter; public uint Quest; public int[] Door; public int[][] Blocks; public uint EndQuest; public int[] End; }',
+           '    public sealed class SimBuy { public int Shop; public int[] Index, Price; public uint[] Code; public string[] Name; }',
+           '    public static class SimPlan', '    {',
+           '        public const int StartDelaySeconds = %d, MostPlayers = %d, BetweenSeconds = %d;' % (int(st['start-delay']), int(st['most-players']), int(st['between-players'])),
+           '        public const string Template = %s, XuidPrefix = %s;' % (cs_str(st['template']), cs_str(st['xuid'])),
+           '        public static readonly string[] Names = { %s };' % ', '.join(cs_str(n.strip()) for n in st['names'].split(',')),
+           '        public static readonly int[] Jobs = { %s };' % ', '.join(str(j) for j, _ in s['jobs']),
+           '        public static readonly string[] JobNames = { %s };' % ', '.join(cs_str(n) for _, n in s['jobs']),
+           '        public static readonly SimMission[] Missions =', '        {']
+    for m in s['missions']:
+        out.append('            new SimMission { Id = %s, Title = %s, Counter = %d, Quest = %du, Door = new[] { %d, %d, %d }, Blocks = new[] { %s }, EndQuest = %du, End = new[] { %d, %d, %d } },' % (
+            cs_str(m['id']), cs_str(m['title']), m['counter'], m['quest'], m['door'][0], m['door'][1], m['door'][2],
+            ', '.join('new[] { %d, %d }' % b for b in m['blocks']), m['end'][0], m['end'][1], m['end'][2], m['end'][3]))
+    out.append('        };')
+    for rid, pts in s['routes'].items():
+        out.append('        public static readonly float[][] %s = { %s };' % (pascal(rid), ', '.join('new[] { %s }' % ', '.join(f(v) for v in p) for p in pts)))
+    for rid, (shop, want) in s['buys'].items():
+        out.append('        public static readonly SimBuy %s = new SimBuy { Shop = %d, Index = new[] { %s }, Code = new[] { %s }, Price = new[] { %s }, Name = new[] { %s } };' % (
+            pascal(rid), shop, ', '.join(str(w[0]) for w in want), ', '.join('0x%08Xu' % w[1] for w in want), ', '.join(str(w[2]) for w in want), ', '.join(cs_str(w[3]) for w in want)))
+    out.append('        public const int GrindShop = %d; public const uint GrinderCode = 0x%08Xu;' % s['grind'])
+    out += ['    }', '}']
+    return '\n'.join(out) + '\n'
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     files = {'Packets.g.cs': gen_packets(), 'Systems.g.cs': gen_systems(), 'GamePatch.g.cs': gen_game_patch(),
@@ -586,6 +660,9 @@ def main():
     with open(os.path.join(ldir, 'LauncherSettings.g.cs'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(gen_launcher_settings())
     print('wrote gamelauncher/Generated/LauncherSettings.g.cs')
+    with open(os.path.join(ldir, 'SimPlan.g.cs'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write(gen_sim_plan())
+    print('wrote gamelauncher/Generated/SimPlan.g.cs')
     for name, text in files.items():
         if text is None:
             continue

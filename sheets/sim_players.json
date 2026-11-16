@@ -1,0 +1,134 @@
+{
+  "sheet": "sim_players",
+  "about": "The Game Launcher's Simulate players option (creator 2026-11-16). One row = one part of what the simulated players do, generated into gamelauncher/Generated/SimPlan.g.cs. kind: setting (a number or list the launcher uses), mission (a missions.json row, played from its counter through every block and out of the last door), route (trips from the Colony, each point a [x,y,z] the player walks to or an exits.json id), shop (a shops.json counter and the items to buy), grind (a grind counter and the grinder). They speak to the server as the Xbox game does, the way tools/sixbot.py and tools/grindbot.py do.",
+  "columns": [
+    "id",
+    "kind",
+    "target",
+    "value",
+    "purpose",
+    "source"
+  ],
+  "rows": [
+    {
+      "id": "start-delay",
+      "kind": "setting",
+      "target": "seconds",
+      "value": "180",
+      "purpose": "How long after the server starts the simulated players connect (3 minutes)",
+      "source": "creator 2026-11-16: 'a new option in the launcher called simulate players ... fake players based on the xbox ... disabled by default by a check box ... connect to the server after 3 minutes ... make different characters ... do the missions Unsafe passage, mad creatures and de-ragan mission ... buy things from the shops for weapons and grind weapons'"
+    },
+    {
+      "id": "most-players",
+      "kind": "setting",
+      "target": "players",
+      "value": "11",
+      "purpose": "The most simulated players the box takes: the server holds 12 players (systems.json max_players), so one place stays for the host",
+      "source": "systems.json lobby: 12 players at most"
+    },
+    {
+      "id": "between-players",
+      "kind": "setting",
+      "target": "seconds",
+      "value": "6",
+      "purpose": "The gap between one simulated player connecting and the next, so they do not all log in at once",
+      "source": "a starting number"
+    },
+    {
+      "id": "names",
+      "kind": "setting",
+      "target": "names",
+      "value": "Aria,Bastian,Ciel,Dorin,Elsa,Faro,Gale,Hana,Ivo,Juno,Kaito",
+      "purpose": "Each simulated player's character name, one each in order (the game's names are up to 16 letters)",
+      "source": "creator 2026-11-16: 'a new option in the launcher called simulate players ... fake players based on the xbox ... disabled by default by a check box ... connect to the server after 3 minutes ... make different characters ... do the missions Unsafe passage, mad creatures and de-ragan mission ... buy things from the shops for weapons and grind weapons'"
+    },
+    {
+      "id": "classes",
+      "kind": "setting",
+      "target": "class_picks",
+      "value": "hunter,ranger,force",
+      "purpose": "The classes the characters take in turn, so they are different characters (class_picks ids)",
+      "source": "creator 2026-11-16: 'a new option in the launcher called simulate players ... fake players based on the xbox ... disabled by default by a check box ... connect to the server after 3 minutes ... make different characters ... do the missions Unsafe passage, mad creatures and de-ragan mission ... buy things from the shops for weapons and grind weapons'"
+    },
+    {
+      "id": "template",
+      "kind": "setting",
+      "target": "block",
+      "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAF/AAAAAAYAAAAGAAEABgACAAAAAwEBAAQAKAAFAAAAAAAAAAAAAAAA/38AADy2AgD/fwAA/38AAAAAAADvjQAA//8CAHnUAACaPwEA2h0BAP//AAD//wAADwcAABNqAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAA",
+      "purpose": "The character block a simulated player creates with (0D02), its name and job filled per player: a human's look from the beta's creation menu",
+      "source": "a character made in the beta's own creation menu (the creator's, name and job cleared)"
+    },
+    {
+      "id": "xuid",
+      "kind": "setting",
+      "target": "prefix",
+      "value": "51a0b07000000",
+      "purpose": "The fake Xbox ID of simulated player n is this and n in 3 hex digits, the same every time, so each keeps its character from run to run",
+      "source": "13 hex digits + 3: the game sends X and 16 hex digits (0219)"
+    },
+    {
+      "id": "unsafe-passage",
+      "kind": "mission",
+      "target": "unsafe-passage-c",
+      "value": "C",
+      "purpose": "Unsafe Passage at C rank: counter, every block, out of the last door",
+      "source": "creator 2026-11-16: 'a new option in the launcher called simulate players ... fake players based on the xbox ... disabled by default by a check box ... connect to the server after 3 minutes ... make different characters ... do the missions Unsafe passage, mad creatures and de-ragan mission ... buy things from the shops for weapons and grind weapons'"
+    },
+    {
+      "id": "mad-creatures",
+      "kind": "mission",
+      "target": "mad-creatures-c",
+      "value": "C",
+      "purpose": "Mad Creatures at C rank",
+      "source": "creator 2026-11-16: 'a new option in the launcher called simulate players ... fake players based on the xbox ... disabled by default by a check box ... connect to the server after 3 minutes ... make different characters ... do the missions Unsafe passage, mad creatures and de-ragan mission ... buy things from the shops for weapons and grind weapons'"
+    },
+    {
+      "id": "de-ragan",
+      "kind": "mission",
+      "target": "plains-overlord-c",
+      "value": "C",
+      "purpose": "Plains Overlord (the De Ragan mission) at C rank",
+      "source": "creator 2026-11-16: 'a new option in the launcher called simulate players ... fake players based on the xbox ... disabled by default by a check box ... connect to the server after 3 minutes ... make different characters ... do the missions Unsafe passage, mad creatures and de-ragan mission ... buy things from the shops for weapons and grind weapons'"
+    },
+    {
+      "id": "to-shops",
+      "kind": "route",
+      "target": "parum-grm",
+      "value": "[[192,34.7,-520],[4.4,116.9,-891.5],[-2.8,226.4,-1289.9],[-482,280,-1052],[-487,5.5,2],[-572,0,-245]]",
+      "purpose": "From the Colony: up to 2F, 3F, 4F, Parum, the shopping district and the GRM shop (each point a door's spot)",
+      "source": "tools/shopbot.py to_grm, walked by the practice players"
+    },
+    {
+      "id": "to-grinder",
+      "kind": "route",
+      "target": "colony-grinder",
+      "value": "[[192,34.7,-520],\"colony-grinder-door\"]",
+      "purpose": "From the Colony: up to 2F, then the Grinder Room doorway (exits.json)",
+      "source": "tools/grindbot.py"
+    },
+    {
+      "id": "buy-weapon",
+      "kind": "shop",
+      "target": "grm-weapons",
+      "value": "01010000,01140000,01090000,01060000,01130000,01070000,010a0000",
+      "purpose": "A weapon from GRM Weapons: player n tries these in turn from the nth, the first it can pay for (all C grade, so a Grinder C grinds them)",
+      "source": "creator 2026-11-16: 'a new option in the launcher called simulate players ... fake players based on the xbox ... disabled by default by a check box ... connect to the server after 3 minutes ... make different characters ... do the missions Unsafe passage, mad creatures and de-ragan mission ... buy things from the shops for weapons and grind weapons'"
+    },
+    {
+      "id": "buy-grinder",
+      "kind": "shop",
+      "target": "grm-items",
+      "value": "0f010000",
+      "purpose": "A Grinder C +1 from GRM Items, for the grind",
+      "source": "creator 2026-11-16: 'a new option in the launcher called simulate players ... fake players based on the xbox ... disabled by default by a check box ... connect to the server after 3 minutes ... make different characters ... do the missions Unsafe passage, mad creatures and de-ragan mission ... buy things from the shops for weapons and grind weapons'"
+    },
+    {
+      "id": "grind",
+      "kind": "grind",
+      "target": "colony-grinder-1",
+      "value": "0f010000",
+      "purpose": "At the Grinder Room's counter: the grinder on the newest weapon in the bag (0105 action 8, answer 0106)",
+      "source": "tools/grindbot.py"
+    }
+  ]
+}

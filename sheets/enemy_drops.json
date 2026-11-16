@@ -353,6 +353,116 @@
       "amount": 300,
       "tier": "Common",
       "source": "estimate (creator 2026-11-14: one SEED-Vance in place of Fight For Food block 4's Rappies): one tougher enemy, so a Dimate is likelier; tune on the chart"
+    },
+    {
+      "id": "ageeta-monomate",
+      "enemy": "ageeta",
+      "roll": 1,
+      "item": "03010000",
+      "name": "Monomate",
+      "percent": 100.0,
+      "amount": 1,
+      "tier": "Common",
+      "source": "starting drop (creator 2026-11-16, Mizuraki Devastation enemies from the beta's files; the beta's itemEnemyDrop.ynr is not yet matched to enemies): one Monomate a kill and some meseta, like the other enemies; tune on the chart or in the mission's own drops"
+    },
+    {
+      "id": "ageeta-meseta",
+      "enemy": "ageeta",
+      "roll": 2,
+      "item": "12000000",
+      "name": "Meseta",
+      "percent": 100.0,
+      "amount": 15,
+      "tier": "Common",
+      "source": "starting drop (creator 2026-11-16, Mizuraki Devastation enemies from the beta's files; the beta's itemEnemyDrop.ynr is not yet matched to enemies): one Monomate a kill and some meseta, like the other enemies; tune on the chart or in the mission's own drops"
+    },
+    {
+      "id": "gohmon-monomate",
+      "enemy": "gohmon",
+      "roll": 1,
+      "item": "03010000",
+      "name": "Monomate",
+      "percent": 100.0,
+      "amount": 1,
+      "tier": "Common",
+      "source": "starting drop (creator 2026-11-16, Mizuraki Devastation enemies from the beta's files; the beta's itemEnemyDrop.ynr is not yet matched to enemies): one Monomate a kill and some meseta, like the other enemies; tune on the chart or in the mission's own drops"
+    },
+    {
+      "id": "gohmon-meseta",
+      "enemy": "gohmon",
+      "roll": 2,
+      "item": "12000000",
+      "name": "Meseta",
+      "percent": 100.0,
+      "amount": 20,
+      "tier": "Common",
+      "source": "starting drop (creator 2026-11-16, Mizuraki Devastation enemies from the beta's files; the beta's itemEnemyDrop.ynr is not yet matched to enemies): one Monomate a kill and some meseta, like the other enemies; tune on the chart or in the mission's own drops"
+    },
+    {
+      "id": "olgohmon-monomate",
+      "enemy": "olgohmon",
+      "roll": 1,
+      "item": "03010000",
+      "name": "Monomate",
+      "percent": 100.0,
+      "amount": 1,
+      "tier": "Common",
+      "source": "starting drop (creator 2026-11-16, Mizuraki Devastation enemies from the beta's files; the beta's itemEnemyDrop.ynr is not yet matched to enemies): one Monomate a kill and some meseta, like the other enemies; tune on the chart or in the mission's own drops"
+    },
+    {
+      "id": "olgohmon-meseta",
+      "enemy": "olgohmon",
+      "roll": 2,
+      "item": "12000000",
+      "name": "Meseta",
+      "percent": 100.0,
+      "amount": 25,
+      "tier": "Common",
+      "source": "starting drop (creator 2026-11-16, Mizuraki Devastation enemies from the beta's files; the beta's itemEnemyDrop.ynr is not yet matched to enemies): one Monomate a kill and some meseta, like the other enemies; tune on the chart or in the mission's own drops"
+    },
+    {
+      "id": "ollaka-monomate",
+      "enemy": "ollaka",
+      "roll": 1,
+      "item": "03010000",
+      "name": "Monomate",
+      "percent": 100.0,
+      "amount": 1,
+      "tier": "Common",
+      "source": "starting drop (creator 2026-11-16, Mizuraki Devastation enemies from the beta's files; the beta's itemEnemyDrop.ynr is not yet matched to enemies): one Monomate a kill and some meseta, like the other enemies; tune on the chart or in the mission's own drops"
+    },
+    {
+      "id": "ollaka-meseta",
+      "enemy": "ollaka",
+      "roll": 2,
+      "item": "12000000",
+      "name": "Meseta",
+      "percent": 100.0,
+      "amount": 20,
+      "tier": "Common",
+      "source": "starting drop (creator 2026-11-16, Mizuraki Devastation enemies from the beta's files; the beta's itemEnemyDrop.ynr is not yet matched to enemies): one Monomate a kill and some meseta, like the other enemies; tune on the chart or in the mission's own drops"
+    },
+    {
+      "id": "goshin-monomate",
+      "enemy": "goshin",
+      "roll": 1,
+      "item": "03010000",
+      "name": "Monomate",
+      "percent": 100.0,
+      "amount": 1,
+      "tier": "Common",
+      "source": "starting drop (creator 2026-11-16, Mizuraki Devastation enemies from the beta's files; the beta's itemEnemyDrop.ynr is not yet matched to enemies): one Monomate a kill and some meseta, like the other enemies; tune on the chart or in the mission's own drops"
+    },
+    {
+      "id": "goshin-meseta",
+      "enemy": "goshin",
+      "roll": 2,
+      "item": "12000000",
+      "name": "Meseta",
+      "percent": 100.0,
+      "amount": 25,
+      "tier": "Common",
+      "source": "starting drop (creator 2026-11-16, Mizuraki Devastation enemies from the beta's files; the beta's itemEnemyDrop.ynr is not yet matched to enemies): one Monomate a kill and some meseta, like the other enemies; tune on the chart or in the mission's own drops"
     }
   ]
 }

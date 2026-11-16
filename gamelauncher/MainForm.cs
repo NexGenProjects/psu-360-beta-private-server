@@ -23,6 +23,9 @@ namespace GameLauncher
         readonly TextBox address = new TextBox();
         readonly Label status = new Label();
         readonly TextBox log = new TextBox();
+        readonly CheckBox simBox = new CheckBox();
+        readonly NumericUpDown simCount = new NumericUpDown();
+        readonly SimPlayers sims;
         readonly System.Windows.Forms.Timer tail = new System.Windows.Forms.Timer { Interval = 1000 };
         Process server, game;
         bool ownServer;
@@ -53,6 +56,19 @@ namespace GameLauncher
             var serverHint = Hint("Hosts for you and friends, no game window", 22, 164, 200);
             var playHint = Hint("Hosts a server on this PC and starts the game", 240, 164, 200);
 
+            // Simulate players (creator 2026-11-16): a box left empty by default, the number beside it; they join this PC's server 3 minutes after it starts
+            simBox.Text = "Simulate players"; simBox.AutoSize = true; simBox.Location = new Point(458, 100); simBox.ForeColor = Text1;
+            simBox.Checked = store.SimulatePlayers;
+            simCount.SetBounds(462, 130, 64, 26);
+            simCount.Minimum = 1; simCount.Maximum = Generated.SimPlan.MostPlayers;
+            simCount.Value = Math.Max(1, Math.Min(Generated.SimPlan.MostPlayers, store.SimulateCount));
+            simCount.BackColor = Panel; simCount.ForeColor = Text1;
+            var simLabel = new Label { Text = "fake players", ForeColor = Text2, AutoSize = true, Location = new Point(532, 133) };
+            var simHint = Hint("Xbox-style fake players join " + Generated.SimPlan.StartDelaySeconds / 60 + " min after the server starts", 458, 164, 204);
+            simBox.CheckedChanged += (o, e) => { store.SimulatePlayers = simBox.Checked; store.Save(); };
+            simCount.ValueChanged += (o, e) => { store.SimulateCount = (int)simCount.Value; store.Save(); };
+            sims = new SimPlayers(line => { try { BeginInvoke((Action)(() => Say(line))); } catch { } });
+
             var joinLabel = new Label { Text = "Join a server (IP address or name):", AutoSize = true, Location = new Point(22, 206) };
             address.SetBounds(22, 232, 418, 30);
             address.BackColor = Panel; address.ForeColor = Text1; address.BorderStyle = BorderStyle.FixedSingle;
@@ -69,7 +85,7 @@ namespace GameLauncher
             log.Multiline = true; log.ReadOnly = true; log.ScrollBars = ScrollBars.Vertical;
             log.BackColor = Color.FromArgb(16, 18, 26); log.ForeColor = Text2; log.BorderStyle = BorderStyle.None;
             log.Font = new Font("Consolas", 8.5f);
-            Controls.AddRange(new Control[] { title, sub, gear, serverBtn, playBtn, serverHint, playHint, joinLabel, address, joinBtn, stopBtn, status, log });
+            Controls.AddRange(new Control[] { title, sub, gear, serverBtn, playBtn, serverHint, playHint, simBox, simCount, simLabel, simHint, joinLabel, address, joinBtn, stopBtn, status, log });
 
             serverBtn.Click += (o, e) => StartServerOnly();
             playBtn.Click += (o, e) => Play();
@@ -100,6 +116,7 @@ namespace GameLauncher
         void Busy(bool running)
         {
             serverBtn.Enabled = playBtn.Enabled = joinBtn.Enabled = !running;
+            simBox.Enabled = simCount.Enabled = !running;
             address.ReadOnly = running;
             stopBtn.Enabled = running;
         }
@@ -134,11 +151,20 @@ namespace GameLauncher
                 if (!ownServer) return;
                 Say("The server stopped (exit code " + SafeExit(server) + ").");
                 ownServer = false;
+                sims.Stop();
                 if (game == null || game.HasExited) { Busy(false); status.Text = "Server stopped."; }
             }));
             logAt = -1;
             tail.Start();
             Say("Server started from " + Paths.ServerExe);
+            StartSims();
+        }
+
+        /// <summary>With the box ticked, the fake players connect to this PC's server once its start delay is up.</summary>
+        void StartSims()
+        {
+            if (!simBox.Checked || sims.Running) return;
+            sims.Start((int)simCount.Value, "127.0.0.1", PsuServer.Generated.Systems.LoginPort, PsuServer.Generated.Systems.GamePort);
         }
 
         static string SafeExit(Process p) { try { return p.ExitCode.ToString(); } catch { return "?"; } }
@@ -148,7 +174,7 @@ namespace GameLauncher
             Busy(true);
             status.Text = "Starting the server…";
             bool already = ServerAlreadyHere();
-            try { if (!already) StartOwnServer(); else Say("Using the server already running on this PC."); }
+            try { if (!already) StartOwnServer(); else { Say("Using the server already running on this PC."); StartSims(); } }
             catch (Exception e) { status.Text = "Could not start the server: " + e.Message; Busy(false); return; }
             new Thread(() =>
             {
@@ -233,6 +259,7 @@ namespace GameLauncher
 
         void StopAll()
         {
+            sims.Stop();
             if (game != null && !game.HasExited) { try { game.Kill(); } catch { } }
             game = null;
             updateCheck?.Stop();

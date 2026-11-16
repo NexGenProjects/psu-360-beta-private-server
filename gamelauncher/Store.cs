@@ -71,6 +71,9 @@ namespace GameLauncher
     public sealed class Store
     {
         public string LastServer = "";
+        /// <summary>The Simulate players box (creator 2026-11-16: off unless ticked) and how many.</summary>
+        public bool SimulatePlayers = false;
+        public int SimulateCount = 3;
         public Dictionary<string, string> Choices = new Dictionary<string, string>();
         /// <summary>The emulator's input setting before the launcher switched it to "xinput" for the controller remap, to put back when the remap is cleared.</summary>
         public string HidBefore = "";

@@ -229,6 +229,8 @@ namespace MissionImporter
     {
         public static readonly string[] Ranks = { "C", "B", "A", "S", "S2" };
         public static List<(string Id, string Name)> Enemies = new List<(string, string)>();
+        /// <summary>Each enemy's row in the game's EnemyLVTable (from Missions.json): enemies of one row are one kind to the game (Gohmon and Olgohmon share row 17).</summary>
+        public static Dictionary<string, int> EnemyRows = new Dictionary<string, int>();
         public static List<(string Id, string Name, float X, float Y, float Z, float Facing)> Lobbies = new List<(string, string, float, float, float, float)>();
         public static List<(int Number, string City, string Name, string Place)> Counters = new List<(int, string, string, string)>();
         public static List<(int Track, string Name)> Music = new List<(int, string)>();
@@ -269,6 +271,7 @@ namespace MissionImporter
             {
                 var d = Obj(o);
                 Enemies = Arr(d.TryGetValue("enemies", out var e) ? e : null).Select(Obj).Select(x => (S(x, "id"), S(x, "name"))).ToList();
+                EnemyRows = Arr(d.TryGetValue("enemies", out var er) ? er : null).Select(Obj).Where(x => x.ContainsKey("row")).GroupBy(x => S(x, "id")).ToDictionary(g => g.Key, g => In(g.First(), "row", -1));
                 Lobbies = Arr(d.TryGetValue("lobbies", out var l) ? l : null).Select(Obj).Select(x =>
                 {
                     var sp = Arr(x["spawn"]);
@@ -514,6 +517,12 @@ namespace MissionImporter
                 if (g.Enemies.Count == 0) p.Add("Enemy group " + g.Id + " has no enemies.");
                 if (g.Enemies.Sum(e => e.Count) > 10) p.Add("Enemy group " + g.Id + ": at most 10 enemies a group.");
                 foreach (var e in g.Enemies) if (!Enemies.Any(x => x.Id == e.Enemy)) p.Add("Enemy group " + g.Id + ": \"" + e.Enemy + "\" is not one of the server's enemies.");
+            }
+            // a map loads at most 4 enemy kinds (sheets/enemies.json about); enemies of one EnemyLVTable row are one kind
+            foreach (var b in m.Enemies.GroupBy(g => g.Block))
+            {
+                var kinds = b.SelectMany(g => g.Enemies).Select(e => EnemyRows.TryGetValue(e.Enemy, out int row) ? "row " + row : e.Enemy).Distinct().Count();
+                if (kinds > 4) p.Add("Block " + b.Key + " has " + kinds + " kinds of enemies: a map loads at most 4, so move some to another block.");
             }
             foreach (var g in m.Enemies.Where(g => g.FromBox.Length > 0 && !m.Boxes.Any(b => b.Block == g.Block && b.Id == g.FromBox)))
                 p.Add("Enemy group " + g.Id + " comes out of box \"" + g.FromBox + "\", which block " + g.Block + " doesn't have.");

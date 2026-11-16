@@ -259,8 +259,8 @@ for r in elements['rows']:
     if r['pair'] not in (1, 2, 4) or r['side'] not in (0, 8) or r['byte'] != r['pair'] | r['side']:
         problems.append('elements / %s: pair 1, 2 or 4, side 0 or 8, byte = pair | side' % r['id'])
 for r in enemies['rows']:
-    if r.get('element', '') not in [e['id'] for e in elements['rows']] + ['']:
-        problems.append('enemies / %s / element: "%s" is not an elements row (or "" for none)' % (r['id'], r.get('element')))
+    if r.get('element', '') not in [e['id'] for e in elements['rows']] + ['', 'none']:
+        problems.append('enemies / %s / element: "%s" is not an elements row (or "none")' % (r['id'], r.get('element')))
     if not 0 <= r.get('element_percent', -1) <= 100:
         problems.append('enemies / %s / element_percent: 0 to 100' % r['id'])
 check_columns(enemies, 'enemies')
@@ -802,6 +802,49 @@ if _tables:
 for r in dlc['sources']:
     if r['platform'] not in ('psp', 'xbox360', 'pc') or (r['status'] == 'imports' and r['platform'] != 'psp'):
         problems.append('dlc_import / sources / %s / platform: %s (the importer reads psp so far)' % (r['id'], r['platform']))
+
+# the Game Launcher's simulated players (creator 2026-11-16): every cell filled, each row's lookups resolve the way gen.py's sim_resolve makes them
+sim = load('sim_players.json')
+check_columns(sim, 'sim_players')
+sim_set = {r['id']: r['value'] for r in sim['rows'] if r['kind'] == 'setting'}
+for need in ('start-delay', 'most-players', 'between-players', 'names', 'classes', 'template', 'xuid'):
+    if need not in sim_set:
+        problems.append('sim_players / %s: missing (a setting row)' % need)
+for r in sim['rows']:
+    if r['kind'] not in ('setting', 'mission', 'route', 'shop', 'grind'):
+        problems.append('sim_players / %s / kind: "%s" is not setting, mission, route, shop or grind' % (r['id'], r['kind']))
+if all(k in sim_set for k in ('most-players', 'names', 'template', 'xuid', 'classes')):
+    import base64 as _b64
+    if len([n for n in sim_set['names'].split(',') if n.strip()]) < int(sim_set['most-players']):
+        problems.append('sim_players / names: fewer names than most-players')
+    if any(len(n.strip()) > 16 for n in sim_set['names'].split(',')):
+        problems.append('sim_players / names: a name longer than 16 letters')
+    if len(_b64.b64decode(sim_set['template'])) != 0x114:
+        problems.append('sim_players / template: not a 0x114-byte character block')
+    if len(sim_set['xuid']) != 13 or any(c not in '0123456789abcdef' for c in sim_set['xuid']):
+        problems.append('sim_players / xuid: 13 lowercase hex digits')
+    picks_ids = [p['id'] for p in load('class_picks.json')['rows']]
+    for c in sim_set['classes'].split(','):
+        if c.strip() not in picks_ids:
+            problems.append('sim_players / classes: "%s" is not a class_picks row' % c)
+    if int(sim_set['most-players']) > 11:
+        problems.append('sim_players / most-players: the server holds 12, one stays for the host')
+if not [r for r in sim['rows'] if r['kind'] == 'grind'] or not [r for r in sim['rows'] if r['kind'] == 'mission']:
+    problems.append('sim_players: needs mission rows and a grind row')
+try:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import gen as _gen
+    _s = _gen.sim_resolve()
+    for _rid in ('to-shops', 'to-grinder'):
+        if _rid not in _s['routes']:
+            problems.append('sim_players / %s: missing (a route row)' % _rid)
+    for _rid in ('buy-weapon', 'buy-grinder'):
+        if _rid not in _s['buys']:
+            problems.append('sim_players / %s: missing (a shop row)' % _rid)
+except StopIteration:
+    problems.append('sim_players: a mission, door, exit, shop or item a row names is not in its sheet')
+except Exception as _e:
+    problems.append('sim_players: %s' % _e)
 
 if problems:
     print('PREFLIGHT: %d problem(s)' % len(problems))
