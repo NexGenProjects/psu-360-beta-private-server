@@ -473,6 +473,46 @@
    "dir": 270.0,
    "purpose": "South end of the Synthesis Room's entrance corridor: back out to the east 2F doorway, facing west",
    "source": "creator (2026-11-15): the 2F doorway they were last at (MATTHEW, 321.0, 80, -1220.8, facing 83) warps to the Synthesis Room; Map Viewer: xf_sn_cg0100_00 at x -10.2, y 24.0 (eye height), z 121.8, facing 186. cg0100 collision: floor y 0 there; middle room's entrance corridor x -17..18, z 89..190."
+  },
+  {
+   "id": "neudaiz-door",
+   "place": "colony-4",
+   "at": [
+    -450.4,
+    280.0,
+    -1923.2
+   ],
+   "radius": 15.0,
+   "low": 270.0,
+   "to": "neudaiz-1",
+   "arrive": [
+    784.7,
+    1.9,
+    487.8
+   ],
+   "dir": 98.0,
+   "purpose": "Clyez City 4F, where the creator stood: warps to Neudaiz",
+   "source": "creator (2026-11-15): the 4F spot they were last at (MATTHEW, -450.4, 280, -1923.2, facing 227.9) warps to Neudaiz; Map Viewer: xf_sn_cy0001_00 at x 784.7, y 25.9 (eye height), z 487.8, facing 98. cy0001 collision: floor y 0 within 80 of there."
+  },
+  {
+   "id": "neudaiz-back",
+   "place": "neudaiz-1",
+   "at": [
+    724.7,
+    0.0,
+    479.4
+   ],
+   "radius": 15.0,
+   "low": -10.0,
+   "to": "colony-4",
+   "arrive": [
+    -428.1,
+    280.0,
+    -1903.1
+   ],
+   "dir": 47.9,
+   "purpose": "60 behind where Neudaiz's warp lands you: back to Clyez City 4F, 30 out from the warp, facing away from it",
+   "source": "creator (2026-11-15): the 4F spot they were last at (MATTHEW, -450.4, 280, -1923.2, facing 227.9) warps to Neudaiz; Map Viewer: xf_sn_cy0001_00 at x 784.7, y 25.9 (eye height), z 487.8, facing 98. cy0001 collision: floor y 0 within 80 of there."
   }
  ]
 }

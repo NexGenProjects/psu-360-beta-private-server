@@ -21,6 +21,12 @@
    "file": "xa_PALM_CITY.adx"
   },
   {
+   "id": "neudaiz-city",
+   "name": "Neudaiz city",
+   "track": 42,
+   "file": "xa_NEWDAIZ_CITY.adx"
+  },
+  {
    "id": "boss-dragon",
    "name": "De Ragan's fight",
    "track": 67,

@@ -678,6 +678,34 @@
    "title": "Synthesis Room",
    "music": "guardians-city",
    "source": "creator (2026-11-15): the 2F doorway they were last at (MATTHEW, 321.0, 80, -1220.8, facing 83) warps to the Synthesis Room; Map Viewer: xf_sn_cg0100_00 at x -10.2, y 24.0 (eye height), z 121.8, facing 186. cg0100 collision: floor y 0 there; middle room's entrance corridor x -17..18, z 89..190."
+  },
+  {
+   "id": "neudaiz-1",
+   "quest": 1100000,
+   "zone": 13,
+   "area": 4,
+   "map": 1,
+   "entry": 0,
+   "file": "xf_sn_cy0001_00",
+   "name": "Neudaiz",
+   "spawn": [
+    784.7,
+    1.9,
+    487.8
+   ],
+   "dir": 98.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Neudaiz",
+   "title": "Neudaiz",
+   "music": "neudaiz-city",
+   "source": "creator (2026-11-15): the 4F spot they were last at (MATTHEW, -450.4, 280, -1923.2, facing 227.9) warps to Neudaiz; Map Viewer: xf_sn_cy0001_00 at x 784.7, y 25.9 (eye height), z 487.8, facing 98. cy0001 collision: floor y 0 within 80 of there."
   }
  ]
 }
