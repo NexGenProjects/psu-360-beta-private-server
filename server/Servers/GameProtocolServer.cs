@@ -377,7 +377,8 @@ namespace PsuServer.Servers
             storage.PlayingFrom(xuid, s.Conn.Remote.Address.ToString());
             s.Account = storage.LoadAccount(xuid);
             s.Gid = KeyAuthRequest.AuthGid(p);
-            s.Account.Gamertag = s.Account.Gamertag.Length > 0 ? s.Account.Gamertag : xuid;
+            string signedIn = sim ? null : GamertagFrom?.Invoke(s.Conn.Remote.Address.ToString());      // the Xbox Live name this address signed in with (the Player Account Manager lists it)
+            s.Account.Gamertag = !string.IsNullOrEmpty(signedIn) ? signedIn : s.Account.Gamertag.Length > 0 ? s.Account.Gamertag : xuid;
             Log.Info(s.Conn.Name + " on the game server as " + xuid);
             Melty.Pass("reached-game-server");
             s.Conn.Send(AccountFlags.Build(s.Gid, s.Gid));
@@ -464,6 +465,15 @@ namespace PsuServer.Servers
             c.Map = "";
             Log.Info(s.Conn.Name + " selected \"" + c.Name + "\" (slot " + slot + ")");
             SendCharacter(s);
+        }
+
+        /// <summary>The Xbox Live name an address signed in with (XeniaApiServer), set by ServerHost.</summary>
+        public Func<string, string> GamertagFrom;
+
+        /// <summary>Is this account in the game now (the Player Account Manager doesn't delete from it then).</summary>
+        public bool Playing(string xuid)
+        {
+            lock (sessions) return sessions.Values.Any(x => string.Equals(x.Xuid, xuid, StringComparison.OrdinalIgnoreCase) && x.Account != null);
         }
 
         public bool HasPlayerFrom(string ip)

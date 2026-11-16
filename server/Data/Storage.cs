@@ -79,6 +79,7 @@ namespace PsuServer.Data
     public sealed partial class Storage
     {
         readonly string dir;
+        readonly string dataDir;
         readonly JavaScriptSerializer json = new JavaScriptSerializer();
         readonly object gate = new object();
         MongoLite mongo;
@@ -93,6 +94,7 @@ namespace PsuServer.Data
 
         public Storage(Settings s)
         {
+            dataDir = s.DataDir;
             dir = Path.Combine(s.DataDir, "accounts");
             Directory.CreateDirectory(dir);
             LoadKey(s.DataDir);
@@ -1126,9 +1128,11 @@ namespace PsuServer.Data
                     a = fromFile;
                 }
             }
-            a = NewerCopy(xuid, a);
+            long deleted = AccountRemoval.DeletedAt(dataDir, xuid);     // the Player Account Manager's last deletion: copies made before it don't count
+            a = NewerCopy(xuid, a, deleted);
             if (a == null) a = new Account { Xuid = xuid };
             a.Xuid = xuid;
+            if (a.SaveNumber < deleted) a.SaveNumber = deleted;
             Save(a);
             return a;
         }

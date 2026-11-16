@@ -21,6 +21,9 @@ cp "musicviewer/bin/Release/net48/Music Inspector.exe" dist/pkg/dev/
 # the Mission Importer (creator 2026-11-13), beside them: makes missions from the game's maps and saves them into MongoDB's <db>-Missions, which the server reads at start
 (cd missionimporter && dotnet build -c Release 2>&1 | grep -E " error |Build succeeded")
 cp "missionimporter/bin/Release/net48/Mission Importer.exe" dist/pkg/dev/
+# the Player Account Manager (creator 2026-11-16), for the server's own PC: deletes a character or a whole account (server/Data/AccountRemoval.cs)
+(cd accountmanager && dotnet build -c Release 2>&1 | grep -E " error |Build succeeded")
+cp "accountmanager/bin/Release/net48/Player Account Manager.exe" dist/pkg/dev/
 # the DLC Importer (creator 2026-11-14), beside them: imports another Phantasy Star game's files into their own folder under DATA (DLC-PSP for
 # Phantasy Star Portable), in the 360's package form, never writing over the game's own files (sheets/dlc_import.json, built in)
 (cd dlcimporter && dotnet build -c Release 2>&1 | grep -E " error |Build succeeded")

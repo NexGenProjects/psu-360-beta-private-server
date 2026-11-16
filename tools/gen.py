@@ -156,7 +156,8 @@ def gen_systems():
     out += ['        /// <summary>sheets/save_rules.json: background saves, the periodic check, and the signed copies on players\' PCs.</summary>',
             '        public const int SaveWriteSeconds = %d, SaveCheckMinutes = %d, CopyEverySeconds = %d, StopWaitSeconds = %d;' % (
                 int(rules['write-every']), int(rules['check-every']), int(rules['copy-every']), int(rules['stop-wait'])),
-            '        public const string SaveKeyFile = %s, CopyFolder = %s;' % (cs_str(rules['key-file']), cs_str(rules['copy-folder']))]
+            '        public const string SaveKeyFile = %s, CopyFolder = %s, DeletedFolder = %s;' % (cs_str(rules['key-file']), cs_str(rules['copy-folder']), cs_str(rules['deleted-folder'])),
+            '        public const int DeletedMarginSeconds = %d;' % int(rules['deleted-margin'])]
     out += ['    }', '}']
     return '\n'.join(out) + '\n'
 

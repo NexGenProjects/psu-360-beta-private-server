@@ -100,11 +100,16 @@ namespace PsuServer.Data
         }
 
         /// <summary>At login: the player's PC copy, when it holds a later save than MongoDB and the json file (a save they missed).</summary>
-        Account NewerCopy(string xuid, Account a)
+        Account NewerCopy(string xuid, Account a, long deleted)
         {
             Snapshot c;
             lock (saves) { offered.TryGetValue(xuid, out c); offered.Remove(xuid); }
             if (c == null) return a;
+            if (c.Number <= deleted)
+            {
+                Log.Info("save check for " + xuid + ": the copy on their PC was made before the Player Account Manager deleted from this account; ignored");
+                return a;
+            }
             if (a != null && c.Number <= a.SaveNumber)
             {
                 Log.Info("save check for " + xuid + ": MongoDB matches the copy on their PC" + (c.Number < a.SaveNumber ? " (or is newer)" : ""));
@@ -302,6 +307,30 @@ namespace PsuServer.Data
             }
             Log.Info("save check: " + players.Count + " player(s) and " + parties.Count + " party(ies) against MongoDB" + (fixedPlayers + fixedParties == 0 ? ", all there" : ", " + (fixedPlayers + fixedParties) + " written again"));
             if (fixedPlayers + fixedParties > 0) wake.Set();
+        }
+
+        /// <summary>
+        /// psu/account-delete (the Player Account Manager while the server runs): the account's waiting save is written first, then the server forgets it
+        /// (memory, copies handed in) and the deletion is made in MongoDB and the json file (AccountRemoval). The caller makes sure the player isn't in the game.
+        /// </summary>
+        public string Remove(string xuid, int? slot)
+        {
+            lock (writing)
+            {
+                Snapshot waiting;
+                lock (saves) if (!dueReal.TryGetValue(xuid, out waiting)) dueSim.TryGetValue(xuid, out waiting);
+                if (waiting != null) WriteNow(xuid, waiting.Body);
+                long newest;
+                lock (saves)
+                {
+                    dueReal.Remove(xuid); dueSim.Remove(xuid); latest.Remove(xuid); written.Remove(xuid); offered.Remove(xuid);
+                    newest = lastNumber;
+                }
+                string done;
+                lock (gate) done = AccountRemoval.Remove(mongo, dataDir, xuid, slot, newest);
+                Log.Info("Player Account Manager: " + done);
+                return done;
+            }
         }
 
         /// <summary>Writes everything still waiting now (the server stopping, the profile reset): real players first.</summary>

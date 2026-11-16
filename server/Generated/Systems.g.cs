@@ -17,6 +17,7 @@ namespace PsuServer.Generated
         public const int MostSims = 1000, SimsPerCopy = 10;
         /// <summary>sheets/save_rules.json: background saves, the periodic check, and the signed copies on players' PCs.</summary>
         public const int SaveWriteSeconds = 3, SaveCheckMinutes = 3, CopyEverySeconds = 10, StopWaitSeconds = 6;
-        public const string SaveKeyFile = "save-key.bin", CopyFolder = "save-copies";
+        public const string SaveKeyFile = "save-key.bin", CopyFolder = "save-copies", DeletedFolder = "deleted-accounts";
+        public const int DeletedMarginSeconds = 60;
     }
 }

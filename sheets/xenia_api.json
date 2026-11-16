@@ -115,6 +115,14 @@
       "source": "our own (save_rules.json): the Game Launcher on the server's own PC asks it to write everything and stop, instead of closing it mid-write"
     },
     {
+      "id": "account-delete",
+      "method": "POST",
+      "path": "psu/account-delete",
+      "status": 200,
+      "body": "{\"result\":{account_deleted}}",
+      "source": "our own (save_rules.json deleted-folder): the Player Account Manager on the server's own PC asks the running server to delete an account or one character, so its memory, MongoDB, the json file and the copies all agree; refused while that player is in the game"
+    },
+    {
       "id": "post-fallback",
       "method": "POST",
       "path": "*",

@@ -27,7 +27,12 @@ namespace PsuServer.Servers
         public Func<string, bool> InLobby;      // is a player from this address in the lobby
         public Func<string, string> SaveCopies; // psu/save-copy GET: the signed copies of the players playing from this address (save_rules.json)
         public Func<string, string, int> TakeCopies;   // psu/save-copy POST: body, address -> how many copies carry this server's signature
-        public Func<bool> StopAsked;            // psu/stop: write every save, then stop (this PC's own launcher only)
+        public Func<bool> StopAsked;
+        public Func<string, int?, string> DeleteAccount;   // psu/account-delete: xuid, slot (null = the whole account) -> what was done (this PC only)
+        readonly Dictionary<string, string> namesByAddress = new Dictionary<string, string>();
+
+        /// <summary>The Xbox Live name the newest sign-in from this address used.</summary>
+        public string GamertagFrom(string ip) { lock (namesByAddress) return namesByAddress.TryGetValue(ip, out var n) ? n : null; }            // psu/stop: write every save, then stop (this PC's own launcher only)
         const int MostBody = 16 * 1024 * 1024;
 
         public XeniaApiServer(int port) { this.port = port; }
@@ -126,6 +131,7 @@ namespace PsuServer.Servers
                     string host = d != null && d.TryGetValue("hostAddress", out var h) ? h as string : remote;
                     lock (players) players[host ?? remote] = body;
                     string tag = d != null && d.TryGetValue("gamertag", out var g) ? g as string : "?";
+                    if (!string.IsNullOrEmpty(tag) && tag != "?") lock (namesByAddress) namesByAddress[remote] = tag;
                     Log.Info("profile signed in to the server: " + tag + " (" + remote + ")");
                     SignedIn?.Invoke(tag);
                 }
@@ -148,6 +154,7 @@ namespace PsuServer.Servers
             // after the shared words above, so nothing in a player's save is ever taken for one of them
             if (route.Id == "save-copy-get") text = text.Replace("{save_copies}", SaveCopies != null ? SaveCopies(remote) : "{\"copies\":[]}");
             else if (route.Id == "save-copy-put") text = text.Replace("{copies_taken}", (TakeCopies != null ? TakeCopies(body, remote) : 0).ToString());
+            else if (route.Id == "account-delete") text = text.Replace("{account_deleted}", json.Serialize(AccountDelete(body, remote)));
             else if (route.Id == "stop") text = text.Replace("{stopping}", IPAddress.TryParse(remote, out var from) && IPAddress.IsLoopback(from) && StopAsked != null && StopAsked() ? "true" : "false");
             var bytes = Encoding.UTF8.GetBytes(text);
             string reason = status == 200 ? "OK" : status == 201 ? "Created" : "Status";
@@ -156,6 +163,21 @@ namespace PsuServer.Servers
             s.Write(hb, 0, hb.Length);
             s.Write(bytes, 0, bytes.Length);
             s.Flush();
+        }
+
+        string AccountDelete(string body, string remote)
+        {
+            if (!IPAddress.TryParse(remote, out var from) || !IPAddress.IsLoopback(from)) return "refused: only the server's own PC can delete accounts";
+            if (DeleteAccount == null) return "refused: not ready";
+            try
+            {
+                var d = json.Deserialize<Dictionary<string, object>>(body);
+                string xuid = d != null && d.TryGetValue("xuid", out var x) ? x as string : null;
+                if (string.IsNullOrEmpty(xuid)) return "refused: no account named";
+                int? slot = d.TryGetValue("slot", out var sl) && sl != null && Convert.ToInt32(sl) >= 0 ? Convert.ToInt32(sl) : (int?)null;
+                return DeleteAccount(xuid, slot);
+            }
+            catch (Exception e) { return "failed: " + e.Message; }
         }
 
         static bool Matches(XeniaApiRoutes.Route r, string method, string path)

@@ -27,6 +27,9 @@ namespace PsuServer
             game = new GameProtocolServer(false, Settings, Storage);
             api.InLobby = ip => game.HasPlayerFrom(ip);
             api.SaveCopies = Storage.CopiesFor;
+            game.GamertagFrom = api.GamertagFrom;
+            login.GamertagFrom = api.GamertagFrom;
+            api.DeleteAccount = (xuid, slot) => game.Playing(xuid) || login.Playing(xuid) ? "playing" : Storage.Remove(xuid, slot);
             api.TakeCopies = Storage.TakeCopies;
             api.StopAsked = () =>
             {
