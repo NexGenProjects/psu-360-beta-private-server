@@ -249,6 +249,28 @@ namespace NpcViewer
         DateTime last = DateTime.Now;
         Point drag; bool dragging, scrubbing;
         public string Shot;               // --anim ... <out.png>: a picture of the window, for checking
+        public bool Ready;                // the index is in and the lists are filled
+        public string StatusText => status.Text;
+
+        /// <summary>--anim-button: both lists, a few files of each played a little, as a player clicking would.</summary>
+        public List<string> TryLists()
+        {
+            var log = new List<string>();
+            for (int src = 1; src >= 0; src--)
+            {
+                source.SelectedIndex = src;
+                log.Add("list " + source.SelectedItem + ": " + archives.Items.Count + " files");
+                for (int i = 0; i < Math.Min(8, archives.Items.Count); i++)
+                {
+                    archives.SelectedIndex = i;
+                    for (int t = 0; t < 10; t++) { Application.DoEvents(); System.Threading.Thread.Sleep(30); }
+                    log.Add("  " + archives.SelectedItem + ": " + models.Items.Count + " models, " + moves.Items.Count + " animations; " + status.Text);
+                }
+            }
+            return log;
+        }
+
+        public string WalkLog;            // --anim-walk <out.txt>: every file of both lists, its models and animations, each failure written down (dev check)
 
         public AnimForm(string dataDir, string pick = null, string move = null)
         {
@@ -317,7 +339,9 @@ namespace NpcViewer
         {
             status.Text = "Looking for animations (the first time takes a minute or two)...";
             var roots = new[] { dataDir };
-            index = await System.Threading.Tasks.Task.Run(() => AnimIndex.Build(roots, t => BeginInvoke((Action)(() => status.Text = t))));
+            try { index = await System.Threading.Tasks.Task.Run(() => AnimIndex.Build(roots, t => { try { if (IsHandleCreated && !IsDisposed) BeginInvoke((Action)(() => status.Text = t)); } catch (Exception) { } })); }
+            catch (Exception ex) { if (!IsDisposed) status.Text = "Couldn't look through the game files: " + ex.Message; return; }
+            if (IsDisposed) return;     // closed while it was looking
             int all = index.Archives.Count(a => a.Motions > 0);
             status.Text = all + " files with animations. Drag to turn the model, wheel to zoom, double-click to reset.";
             source.SelectedIndex = pick != null && pick.IndexOf("DLC-PSP", StringComparison.OrdinalIgnoreCase) >= 0 ? 1 : 0;
@@ -332,7 +356,9 @@ namespace NpcViewer
                 int k = motions.FindIndex(m => m.Name == move + ".ynm" || m.Name.Contains(move));
                 if (k >= 0) moves.SelectedIndex = k;
             }
+            if (WalkLog != null) { Walk(); Close(); return; }
             timer.Enabled = true;
+            Ready = true;
             if (Shot != null)
             {
                 if (motion != null) frame = motion.Start + (motion.End - motion.Start) * 0.4f;
@@ -340,6 +366,38 @@ namespace NpcViewer
                 using (var bmp = new Bitmap(Width, Height)) { DrawToBitmap(bmp, new Rectangle(0, 0, Width, Height)); bmp.Save(Shot, System.Drawing.Imaging.ImageFormat.Png); }
                 Close();
             }
+        }
+
+        void Walk()
+        {
+            var log = new List<string>();
+            int files = 0, fails = 0;
+            for (int src = 0; src < 2; src++)
+            {
+                try { source.SelectedIndex = src; } catch (Exception ex) { log.Add("list " + src + ": " + ex); fails++; continue; }
+                foreach (Row row in archives.Items.Cast<Row>().ToList())
+                {
+                    files++;
+                    string where = row.A.Path;
+                    try
+                    {
+                        where = row.A.Path + " (open)"; ShowArchive(row.A);
+                        for (int i = 0; i < Math.Min(3, models.Items.Count); i++)
+                        {
+                            where = row.A.Path + " model " + i; models.SelectedIndex = i;
+                            for (int k = 0; k < Math.Min(4, moves.Items.Count); k++)
+                            {
+                                where = row.A.Path + " model " + i + " animation " + k; moves.SelectedIndex = k;
+                                if (motion != null) frame = motion.Start + (motion.End - motion.Start) * 0.5f;
+                                Draw(); Tick();
+                            }
+                        }
+                    }
+                    catch (Exception ex) { fails++; log.Add(where + ": " + ex.GetType().Name + ": " + ex.Message + " | " + (ex.StackTrace ?? "").Replace(Environment.NewLine, " / ")); }
+                }
+            }
+            log.Insert(0, files + " files, " + fails + " failures");
+            File.WriteAllLines(WalkLog, log);
         }
 
         void Fill()
@@ -407,6 +465,12 @@ namespace NpcViewer
 
         void Tick()
         {
+            try { TickNow(); }
+            catch (Exception ex) { timer.Enabled = false; play.Text = "Play"; status.Text = "That animation can't play: " + ex.Message; }
+        }
+
+        void TickNow()
+        {
             var now = DateTime.Now;
             float dt = (float)(now - last).TotalSeconds;
             last = now;
@@ -422,6 +486,12 @@ namespace NpcViewer
         }
 
         void Draw()
+        {
+            try { DrawNow(); }
+            catch (Exception ex) { status.Text = "Can't draw that: " + ex.Message; }
+        }
+
+        void DrawNow()
         {
             int W = Math.Max(1, view.ClientSize.Width), H = Math.Max(1, view.ClientSize.Height);
             Model posed = null;

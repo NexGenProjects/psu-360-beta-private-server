@@ -12,14 +12,37 @@ namespace NpcViewer
 {
     static class Program
     {
+        public static bool Quiet;      // dev checks: errors only go to the log
+
         [STAThread]
         static void Main(string[] args)
         {
+            // a problem in one window (a file the viewer can't read) shows a message instead of closing the whole program (creator 2026-11-15: the animations window crashed it)
+            Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+            Application.ThreadException += (o, e) =>
+            {
+                try { File.AppendAllText(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PSUPrivateServer", "viewer-errors.log"), DateTime.Now + " " + e.Exception + Environment.NewLine); } catch (Exception) { }
+                if (!Quiet) MessageBox.Show("Something in the viewer went wrong, so that step was skipped: " + e.Exception.Message, "NPC Model Viewer");
+            };
             if (args.Length >= 9 && args[0] == "--room")      // --room <.nbl> <out.png> <names,...> <x> <y> <z> <yaw deg> <pitch deg>: standing in a scene, looking (dev checks)
             {
                 var m = Model.Load(File.ReadAllBytes(args[1]), args[3].Split(','));
                 float F(int i) => float.Parse(args[i], System.Globalization.CultureInfo.InvariantCulture);
                 Render.Eye(m, 800, 450, F(4), F(5), F(6), F(7), F(8)).Save(args[2], ImageFormat.Png);
+                return;
+            }
+            if (args.Length >= 2 && args[0] == "--anim-button")      // --anim-button <out.txt>: the model viewer, its Animations button, then the PSP list (dev check of the creator's path)
+            {
+                Quiet = true;
+                var vf = new ViewerForm(Environment.GetEnvironmentVariable("PSU_GAME_DIR")) { ButtonCheck = args[1], StartPosition = FormStartPosition.Manual, Location = new Point(-4000, -4000), ShowInTaskbar = false };
+                Application.Run(vf);
+                return;
+            }
+            if (args.Length >= 2 && args[0] == "--anim-walk")      // --anim-walk <out.txt>: the animation window walked through every file (dev check)
+            {
+                string afsFile = ViewerForm.FindNpcArchive(Environment.GetEnvironmentVariable("PSU_GAME_DIR"), AppDomain.CurrentDomain.BaseDirectory);
+                var af = new AnimForm(Path.GetDirectoryName(Path.GetDirectoryName(afsFile))) { WalkLog = args[1], StartPosition = FormStartPosition.Manual, Location = new Point(-4000, -4000), ShowInTaskbar = false };
+                Application.Run(af);
                 return;
             }
             if (args.Length >= 1 && args[0] == "--anim")      // --anim [archive name] [animation] [out.png]: the animation window (with out.png: a picture of it, for checking)
@@ -211,6 +234,7 @@ namespace NpcViewer
         Point drag;
         bool dragging;
         public string Shot;
+        public string ButtonCheck;      // --anim-button: press Animations, switch to the PSP list, play a little, write what happened
         public int ShotModel = -1;
 
         public ViewerForm(string dataArg)
@@ -261,6 +285,7 @@ namespace NpcViewer
         {
             string here = AppDomain.CurrentDomain.BaseDirectory;
             string file = FindNpcArchive(dataArg, here);
+            if (file == null && Program.Quiet) { if (ButtonCheck != null) File.WriteAllText(ButtonCheck, "no game files found"); Close(); return; }
             if (file == null)
             {
                 MessageBox.Show(this, "The game's NPC models (Object\\xf_obj_npc.afs) weren't found. This viewer belongs in the dev folder of the game folder.", Text);
@@ -287,6 +312,24 @@ namespace NpcViewer
             var first = rows.FirstOrDefault(r => r.Model == ShotModel);
             if (first != null) list.SelectedItem = first;
             else if (list.Items.Count > 0) list.SelectedIndex = 0;
+            if (ButtonCheck != null)
+            {
+                var log = new List<string>();
+                try
+                {
+                    anims.PerformClick();
+                    var af = OwnedForms.OfType<AnimForm>().FirstOrDefault();
+                    log.Add("animation window: " + (af != null ? "open" : "missing"));
+                    var t0 = DateTime.Now;
+                    while (af != null && !af.IsDisposed && !af.Ready && (DateTime.Now - t0).TotalMinutes < 10) { Application.DoEvents(); System.Threading.Thread.Sleep(20); }
+                    log.Add("loaded: " + (af?.Ready ?? false) + " after " + (int)(DateTime.Now - t0).TotalSeconds + " s; " + af?.StatusText);
+                    if (af != null && af.Ready) log.AddRange(af.TryLists());
+                }
+                catch (Exception ex) { log.Add("FAILED: " + ex); }
+                File.WriteAllLines(ButtonCheck, log);
+                Close();
+                return;
+            }
             if (Shot != null)
             {
                 Application.DoEvents();
