@@ -158,6 +158,10 @@ def gen_systems():
                 int(rules['write-every']), int(rules['check-every']), int(rules['copy-every']), int(rules['stop-wait'])),
             '        public const string SaveKeyFile = %s, CopyFolder = %s, DeletedFolder = %s;' % (cs_str(rules['key-file']), cs_str(rules['copy-folder']), cs_str(rules['deleted-folder'])),
             '        public const int DeletedMarginSeconds = %d;' % int(rules['deleted-margin'])]
+    net = {r['id']: r['value'] for r in load('net_rules.json')['rows']}
+    out += ['        /// <summary>sheets/net_rules.json: outgoing queues, write timeout, ready threads, MongoDB read memory.</summary>',
+            '        public const int SendQueueBytes = %d * 1024 * 1024, SendTimeoutMs = %d * 1000, PoolThreads = %d, DbRememberSeconds = %d;' % (
+                int(net['send-queue-limit']), int(net['send-timeout']), int(net['pool-threads']), int(net['db-remember']))]
     out += ['    }', '}']
     return '\n'.join(out) + '\n'
 

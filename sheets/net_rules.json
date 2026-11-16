@@ -1,0 +1,41 @@
+{
+  "sheet": "net_rules",
+  "about": "How the server passes messages on (0.6.166): each connection has its own outgoing queue, written in the background, so a sender never waits for a slow reader. One row = one rule, generated into server/Generated/Systems.g.cs.",
+  "columns": [
+    "id",
+    "value",
+    "unit",
+    "purpose",
+    "source"
+  ],
+  "rows": [
+    {
+      "id": "send-queue-limit",
+      "value": 8,
+      "unit": "MB",
+      "purpose": "Most bytes waiting for one connection; a connection past it isn't reading at all and is closed (its game reconnects)",
+      "source": "creator 2026-11-16: 'Is there any other bottlenecks you noticed when we did 1k players?' / 'For the text message data, Can we have it ignore the server and just have messages be P2P peer 2 peer for the clients ... so that way the server does not need to handle these requests?' (chat stays on the server: the beta only sends it there; the server's passing-on made cheap instead)"
+    },
+    {
+      "id": "send-timeout",
+      "value": 15,
+      "unit": "seconds",
+      "purpose": "How long one write may wait on a connection whose game stopped reading before the connection is closed",
+      "source": "creator 2026-11-16: 'Is there any other bottlenecks you noticed when we did 1k players?' / 'For the text message data, Can we have it ignore the server and just have messages be P2P peer 2 peer for the clients ... so that way the server does not need to handle these requests?' (chat stays on the server: the beta only sends it there; the server's passing-on made cheap instead)"
+    },
+    {
+      "id": "pool-threads",
+      "value": 64,
+      "unit": "threads",
+      "purpose": "Background threads kept ready for writing the queues and the timers, so a few slow readers never hold the rest up",
+      "source": "creator 2026-11-16: 'Is there any other bottlenecks you noticed when we did 1k players?' / 'For the text message data, Can we have it ignore the server and just have messages be P2P peer 2 peer for the clients ... so that way the server does not need to handle these requests?' (chat stays on the server: the beta only sends it there; the server's passing-on made cheap instead)"
+    },
+    {
+      "id": "db-remember",
+      "value": 15,
+      "unit": "seconds",
+      "purpose": "How long a list read from MongoDB on every visit (drop lists, a city's missions, the shop clerks, a counter's items) is kept before it is read again; a change in Compass or the Mission Importer shows up within this",
+      "source": "creator 2026-11-16: 'Is there any other bottlenecks you noticed when we did 1k players?' / 'For the text message data, Can we have it ignore the server and just have messages be P2P peer 2 peer for the clients ... so that way the server does not need to handle these requests?' (chat stays on the server: the beta only sends it there; the server's passing-on made cheap instead)"
+    }
+  ]
+}

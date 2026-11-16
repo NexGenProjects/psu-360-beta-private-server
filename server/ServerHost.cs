@@ -21,6 +21,8 @@ namespace PsuServer
 
         public void Start()
         {
+            System.Threading.ThreadPool.GetMinThreads(out int workers, out int io);     // the outgoing queues and timers (sheets/net_rules.json pool-threads)
+            System.Threading.ThreadPool.SetMinThreads(Math.Max(workers, Generated.Systems.PoolThreads), io);
             api = new XeniaApiServer(Settings.ApiPort);
             patch = new PatchServer(Settings.PatchPort);
             login = new GameProtocolServer(true, Settings, Storage);

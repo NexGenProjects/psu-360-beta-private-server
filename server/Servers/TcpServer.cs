@@ -14,7 +14,9 @@ namespace PsuServer.Servers
         public readonly NetworkStream Stream;
         public readonly string Name;
         public readonly IPEndPoint Remote, Local;
-        readonly object sendGate = new object();
+        readonly Queue<byte[]> outbox = new Queue<byte[]>();     // waiting to be written (sheets/net_rules.json): Send never waits for the reader
+        int queued;
+        bool draining, closeWhenSent;
         const int FragmentBytes = 0x4000, FragmentHead = 0x10;
         public volatile bool Closed;
         /// <summary>One of the launcher's simulated players (GameProtocolServer.GameAuth): its messages aren't written to the log.</summary>
@@ -24,25 +26,72 @@ namespace PsuServer.Servers
         {
             Client = c;
             Client.NoDelay = true;
+            Client.SendTimeout = PsuServer.Generated.Systems.SendTimeoutMs;     // a game that stopped reading ends its connection instead of holding a writer
             Stream = c.GetStream();
             Remote = (IPEndPoint)c.Client.RemoteEndPoint;
             Local = (IPEndPoint)c.Client.LocalEndPoint;
             Name = name + " " + Remote;
         }
 
+        /// <summary>
+        /// Queues a message for this connection; a pool thread writes the queue in order (creator 2026-11-16: bottlenecks with a crowd of simulated players;
+        /// a sender used to wait while its message was written, so one game busy on a loading screen held up everyone passing it a step).
+        /// </summary>
         public void Send(byte[] p)
         {
             if (Closed) return;
-            if (!Quiet) Log.Debug(Name + " <- " + R.Cmd(p) + " (" + p.Length + " bytes)\n" + Hex.Dump(p, 192));
-            try
+            if (!Quiet && Log.Wants) Log.Debug(Name + " <- " + R.Cmd(p) + " (" + p.Length + " bytes)\n" + Hex.Dump(p, 192));
+            bool full = false;
+            lock (outbox)
             {
-                lock (sendGate)
+                if (queued + p.Length > PsuServer.Generated.Systems.SendQueueBytes) full = true;
+                else
+                {
+                    outbox.Enqueue(p);
+                    queued += p.Length;
+                    if (draining) return;
+                    draining = true;
+                }
+            }
+            if (full)
+            {
+                Log.Info(Name + " isn't reading its messages (" + PsuServer.Generated.Systems.SendQueueBytes / (1024 * 1024) + " MB waiting); closing it");
+                Close();
+                return;
+            }
+            ThreadPool.QueueUserWorkItem(_ => Drain());
+        }
+
+        void Drain()
+        {
+            while (true)
+            {
+                byte[] p;
+                lock (outbox)
+                {
+                    if (outbox.Count == 0)
+                    {
+                        draining = false;
+                        if (closeWhenSent) CloseNow();
+                        return;
+                    }
+                    p = outbox.Dequeue();
+                    queued -= p.Length;
+                }
+                try
                 {
                     if (p.Length <= FragmentBytes) Stream.Write(p, 0, p.Length);
                     else WriteFragments(p);
                 }
+                catch (Exception e)
+                {
+                    Log.Debug(Name + " send failed: " + e.Message);
+                    Closed = true;
+                    lock (outbox) { outbox.Clear(); queued = 0; draining = false; }
+                    CloseNow();
+                    return;
+                }
             }
-            catch (Exception e) { Log.Debug(Name + " send failed: " + e.Message); Close(); }
         }
 
         /// <summary>0B03 frames: size, 0B 03, the whole packet's size, how far this piece starts, then the piece. The game rebuilds the packet (825B2550).</summary>
@@ -59,12 +108,16 @@ namespace PsuServer.Servers
             }
         }
 
+        /// <summary>Ends the connection once what's already queued for it is written.</summary>
         public void Close()
         {
             if (Closed) return;
             Closed = true;
-            try { Client.Close(); } catch { }
+            lock (outbox) if (draining || outbox.Count > 0) { closeWhenSent = true; return; }
+            CloseNow();
         }
+
+        void CloseNow() { try { Client.Close(); } catch { } }
     }
 
     /// <summary>Accepts connections on a port and runs a packet loop for each on its own thread.</summary>
@@ -126,7 +179,7 @@ namespace PsuServer.Servers
                     foreach (var p in framer.Push(buf, n))
                     {
                         Log.QuietHere = conn.Quiet;
-                        Log.Debug(conn.Name + " -> " + R.Cmd(p) + " (" + p.Length + " bytes)\n" + Hex.Dump(p, 256));
+                        if (Log.Wants) Log.Debug(conn.Name + " -> " + R.Cmd(p) + " (" + p.Length + " bytes)\n" + Hex.Dump(p, 256));     // built only when it is written
                         OnPacket(conn, p);
                     }
                 }

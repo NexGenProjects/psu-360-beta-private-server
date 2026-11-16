@@ -50,6 +50,8 @@ namespace PsuServer
         public static void Info(string msg) { if (!QuietHere) Write("INFO", msg); }
         public static void Warn(string msg) { Write("WARN", msg); }
         public static void Debug(string msg) { if (Verbose && !QuietHere) Write("DBG ", msg, false); }
+        /// <summary>Would a Debug line be written on this thread now (so a costly line, like a message's hex dump, is only built then).</summary>
+        public static bool Wants => Verbose && !QuietHere;
 
         static void Write(string level, string msg, bool show = true)
         {

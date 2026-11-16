@@ -867,6 +867,14 @@ for need in ('save-copy-get', 'save-copy-put', 'stop', 'account-delete'):
     if need not in [r['id'] for r in xa['rows']]:
         problems.append('xenia_api / %s: missing (save_rules.json needs it)' % need)
 
+# how the server passes messages on (0.6.166): every rule filled with a whole number above 0
+nr = load('net_rules.json')
+check_columns(nr, 'net_rules')
+nrv = {r['id']: r['value'] for r in nr['rows']}
+for need in ('send-queue-limit', 'send-timeout', 'pool-threads', 'db-remember'):
+    if not (isinstance(nrv.get(need), int) and nrv[need] > 0):
+        problems.append('net_rules / %s: a whole number above 0' % need)
+
 if problems:
     print('PREFLIGHT: %d problem(s)' % len(problems))
     for p in problems:

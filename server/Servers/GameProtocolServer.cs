@@ -168,9 +168,9 @@ namespace PsuServer.Servers
         public new void Start()
         {
             base.Start();
-            keepAlive = new Timer(_ => { lock (sessions) foreach (var s in sessions.Values) s.Conn.Send(KeepAlivePing.Build()); }, null, 20000, 20000);
+            keepAlive = new Timer(_ => { foreach (var s in Everyone()) s.Conn.Send(KeepAlivePing.Build()); }, null, 20000, 20000);     // the list copied first: logins and every message's lookup never wait on it
             int tick = (int)Zones.DamageRules.First(r => r.Id == "pp_tick_seconds").Value;
-            ppRecovery = new Timer(_ => { lock (sessions) foreach (var s in sessions.Values) s.Lobby?.RecoverPp(s, tick); }, null, tick * 1000, tick * 1000);
+            ppRecovery = new Timer(_ => { foreach (var s in Everyone()) s.Lobby?.RecoverPp(s, tick); }, null, tick * 1000, tick * 1000);
         }
 
         protected override void OnConnect(Conn c)
@@ -467,6 +467,8 @@ namespace PsuServer.Servers
             SendCharacter(s);
         }
 
+        List<Session> Everyone() { lock (sessions) return sessions.Values.ToList(); }
+
         /// <summary>The Xbox Live name an address signed in with (XeniaApiServer), set by ServerHost.</summary>
         public Func<string, string> GamertagFrom;
 
@@ -489,28 +491,34 @@ namespace PsuServer.Servers
         Lobby CopyOf(Zones.Map map, Character c, string instance = "", Counters.Mission mission = null, Session who = null)
         {
             string key = map.Kind == RoomKind ? map.Id + ":" + c.RoomId : map.Kind == ZoneFiles.MissionKind ? map.Id + ":" + instance : map.Id;
+            Lobby l;
             lock (lobbies)
             {
-                Lobby l;
                 if (who != null && IsSim(who.Xuid) && map.Kind != RoomKind && map.Kind != ZoneFiles.MissionKind)
                     for (int copy = 1; ; copy++)
                     {
                         string k = copy == 1 ? map.Id : map.Id + "#" + copy;
                         if (!lobbies.TryGetValue(k, out l) || l.Players.Count(p => IsSim(p.Xuid) && p != who) < PsuServer.Generated.Systems.SimsPerCopy) { key = k; break; }
                     }
-                if (!lobbies.TryGetValue(key, out l))
+                if (lobbies.TryGetValue(key, out l)) return l;
+            }
+            // A new copy is built (its files, its music and drops from MongoDB) without holding lobbies, so everyone else's trips don't wait on it
+            // (creator 2026-11-16: bottlenecks with a crowd; each simulated player's missions are copies of their own). Two built at once: the first one kept.
+            int music = map.Kind == ZoneFiles.MissionKind && mission != null ? storage.MissionMusic(mission, map) : -1;      // the mission's music in MongoDB, if it says one
+            var fresh = new Lobby(map, storage, music) { Command = ChatCommand, Debug = settings.DebugOverlay };
+            var loot = map.Kind == ZoneFiles.MissionKind && mission != null ? storage.MissionLoot(mission.City, mission.Id) : null;
+            lock (lobbies)
+            {
+                if (lobbies.TryGetValue(key, out l)) return l;
+                lobbies[key] = l = fresh;
+                if (map.Kind == ZoneFiles.MissionKind)
                 {
-                    int music = map.Kind == ZoneFiles.MissionKind && mission != null ? storage.MissionMusic(mission, map) : -1;      // the mission's music in MongoDB, if it says one
-                    lobbies[key] = l = new Lobby(map, storage, music) { Command = ChatCommand, Debug = settings.DebugOverlay };
-                    if (map.Kind == ZoneFiles.MissionKind)
-                    {
-                        var block = BlocksOf(instance).FirstOrDefault(x => x != l);
-                        if (block != null) l.Started = block.Started;
-                        l.Drops = block != null ? block.Drops : mission != null ? storage.MissionLoot(mission.City, mission.Id) : l.Drops;     // one run, one set of rates
-                        l.Emptied = () => CloseInstance(instance);
-                        l.Mission = () => { lock (lobbies) return BlocksOf(instance).SelectMany(x => x.Players).ToList(); };
-                        l.Blocks = () => { lock (lobbies) return BlocksOf(instance); };
-                    }
+                    var block = BlocksOf(instance).FirstOrDefault(x => x != l);
+                    if (block != null) l.Started = block.Started;
+                    l.Drops = block != null ? block.Drops : loot ?? l.Drops;     // one run, one set of rates
+                    l.Emptied = () => CloseInstance(instance);
+                    l.Mission = () => { lock (lobbies) return BlocksOf(instance).SelectMany(x => x.Players).ToList(); };
+                    l.Blocks = () => { lock (lobbies) return BlocksOf(instance); };
                 }
                 return l;
             }

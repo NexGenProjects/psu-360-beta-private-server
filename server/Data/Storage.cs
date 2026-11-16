@@ -448,7 +448,7 @@ namespace PsuServer.Data
 
         /// <summary>The drop rates one run of a mission plays with: the database's rows for that mission, or the sheets' without them. Read when the run starts.</summary>
         readonly Dictionary<string, (DateTime At, List<Dictionary<string, object>> Rows)> remembered = new Dictionary<string, (DateTime, List<Dictionary<string, object>>)>();
-        const double RememberSeconds = 15;
+        const double RememberSeconds = Systems.DbRememberSeconds;     // sheets/net_rules.json db-remember
 
         /// <summary>
         /// A collection read on every mission block (its drop list, the city's missions), kept for RememberSeconds: hundreds of simulated players
@@ -816,7 +816,7 @@ namespace PsuServer.Data
             var rows = Shops.Rows.Where(r => r.Place == place).ToList();
             if (rows.Count == 0 || shops == null) return rows;
             List<Dictionary<string, object>> docs;
-            try { lock (gate) docs = shops.All(ShopCountersList); }
+            try { lock (gate) docs = Remembered(shops, "shops", ShopCountersList); }     // every visit to a place with clerks: kept db-remember seconds
             catch (Exception e) { Log.Warn("MongoDB read failed, shop clerks from the sheet: " + e.Message); return rows; }
             return rows.Select(r =>
             {
@@ -999,7 +999,7 @@ namespace PsuServer.Data
                 {
                     try
                     {
-                        var docs = shops.All(ShopListOf(counter));
+                        var docs = Remembered(shops, "shops", ShopListOf(counter));     // every time a counter opens: kept db-remember seconds
                         if (docs.Count > 0) rows = docs.Select(d => FromShopDocument(d, counter.Id)).ToList();
                     }
                     catch (Exception e) { Log.Warn("MongoDB read failed, using the built-in shop items: " + e.Message); }

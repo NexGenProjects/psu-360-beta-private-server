@@ -19,5 +19,7 @@ namespace PsuServer.Generated
         public const int SaveWriteSeconds = 3, SaveCheckMinutes = 3, CopyEverySeconds = 10, StopWaitSeconds = 6;
         public const string SaveKeyFile = "save-key.bin", CopyFolder = "save-copies", DeletedFolder = "deleted-accounts";
         public const int DeletedMarginSeconds = 60;
+        /// <summary>sheets/net_rules.json: outgoing queues, write timeout, ready threads, MongoDB read memory.</summary>
+        public const int SendQueueBytes = 8 * 1024 * 1024, SendTimeoutMs = 15 * 1000, PoolThreads = 64, DbRememberSeconds = 15;
     }
 }
