@@ -5,7 +5,8 @@ namespace GameLauncher.Generated
     public sealed class SimBuy { public int Shop; public int[] Index, Price; public uint[] Code; public string[] Name; }
     public static class SimPlan
     {
-        public const int StartDelaySeconds = 180, MostPlayers = 11, BetweenSeconds = 6;
+        public const int StartDelaySeconds = 180, MostPlayers = 1000, BetweenMs = 500, LingerLo = 40, LingerHi = 100;
+        public static readonly float[] WalkArea = { 0.0f, 0.0f, -325.0f, 60.0f }; public const float WalkSpeed = 45.0f;
         public const string Template = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAF/AAAAAAYAAAAGAAEABgACAAAAAwEBAAQAKAAFAAAAAAAAAAAAAAAA/38AADy2AgD/fwAA/38AAAAAAADvjQAA//8CAHnUAACaPwEA2h0BAP//AAD//wAADwcAABNqAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAA", XuidPrefix = "51a0b07000000";
         public static readonly string[] Names = { "Aria", "Bastian", "Ciel", "Dorin", "Elsa", "Faro", "Gale", "Hana", "Ivo", "Juno", "Kaito" };
         public static readonly int[] Jobs = { 0, 1, 2 };

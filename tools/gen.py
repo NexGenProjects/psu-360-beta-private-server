@@ -148,6 +148,10 @@ def gen_systems():
         if r['port']:
             out.append('        /// <summary>%s</summary>' % r['purpose'])
             out.append('        public const int %sPort = %d;' % (pascal(r['id']), r['port']))
+    sim = {r['id']: r['value'] for r in load('sim_players.json')['rows'] if r['kind'] == 'setting'}
+    out += ['        /// <summary>sheets/sim_players.json: the launcher\'s simulated players log in as this and 3 hex digits; the server counts them apart from real players.</summary>',
+            '        public const string SimXuidPrefix = %s;' % cs_str(sim['xuid']),
+            '        public const int MostSims = %d, SimsPerCopy = %d;' % (int(sim['most-players']), int(sim['per-copy']))]
     out += ['    }', '}']
     return '\n'.join(out) + '\n'
 
@@ -624,7 +628,9 @@ def gen_sim_plan():
            '    public sealed class SimMission { public string Id, Title; public int Counter; public uint Quest; public int[] Door; public int[][] Blocks; public uint EndQuest; public int[] End; }',
            '    public sealed class SimBuy { public int Shop; public int[] Index, Price; public uint[] Code; public string[] Name; }',
            '    public static class SimPlan', '    {',
-           '        public const int StartDelaySeconds = %d, MostPlayers = %d, BetweenSeconds = %d;' % (int(st['start-delay']), int(st['most-players']), int(st['between-players'])),
+           '        public const int StartDelaySeconds = %d, MostPlayers = %d, BetweenMs = %d, LingerLo = %d, LingerHi = %d;' % (
+               int(st['start-delay']), int(st['most-players']), int(float(st['between-players']) * 1000), int(st['linger'].split(',')[0]), int(st['linger'].split(',')[1])),
+           '        public static readonly float[] WalkArea = { %s }; public const float WalkSpeed = %s;' % (', '.join(f(v) for v in st['walk-area'].split(',')), f(st['walk-speed'])),
            '        public const string Template = %s, XuidPrefix = %s;' % (cs_str(st['template']), cs_str(st['xuid'])),
            '        public static readonly string[] Names = { %s };' % ', '.join(cs_str(n.strip()) for n in st['names'].split(',')),
            '        public static readonly int[] Jobs = { %s };' % ', '.join(str(j) for j, _ in s['jobs']),

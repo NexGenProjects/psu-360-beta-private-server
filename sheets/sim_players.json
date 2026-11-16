@@ -22,24 +22,24 @@
       "id": "most-players",
       "kind": "setting",
       "target": "players",
-      "value": "11",
-      "purpose": "The most simulated players the box takes: the server holds 12 players (systems.json max_players), so one place stays for the host",
-      "source": "systems.json lobby: 12 players at most"
+      "value": "1000",
+      "purpose": "The most simulated players the box takes. They have a limit of their own on the server (the 12 of max_players is for real players only)",
+      "source": "creator 2026-11-16: 'we need to be able to see these players in the game' / 'Allow us to simulate up to 1k players and allow us to see them'"
     },
     {
       "id": "between-players",
       "kind": "setting",
       "target": "seconds",
-      "value": "6",
-      "purpose": "The gap between one simulated player connecting and the next, so they do not all log in at once",
-      "source": "a starting number"
+      "value": "0.5",
+      "purpose": "Seconds between one simulated player connecting and the next (1,000 take about 8 minutes to all arrive)",
+      "source": "creator 2026-11-16: 'we need to be able to see these players in the game' / 'Allow us to simulate up to 1k players and allow us to see them'"
     },
     {
       "id": "names",
       "kind": "setting",
       "target": "names",
       "value": "Aria,Bastian,Ciel,Dorin,Elsa,Faro,Gale,Hana,Ivo,Juno,Kaito",
-      "purpose": "Each simulated player's character name, one each in order (the game's names are up to 16 letters)",
+      "purpose": "Character names, one each in order; after the list they go round again with a number (Aria2, Bastian2 ...), so up to 12 letters each",
       "source": "creator 2026-11-16: 'a new option in the launcher called simulate players ... fake players based on the xbox ... disabled by default by a check box ... connect to the server after 3 minutes ... make different characters ... do the missions Unsafe passage, mad creatures and de-ragan mission ... buy things from the shops for weapons and grind weapons'"
     },
     {
@@ -65,6 +65,38 @@
       "value": "51a0b07000000",
       "purpose": "The fake Xbox ID of simulated player n is this and n in 3 hex digits, the same every time, so each keeps its character from run to run",
       "source": "13 hex digits + 3: the game sends X and 16 hex digits (0219)"
+    },
+    {
+      "id": "walk-speed",
+      "kind": "setting",
+      "target": "units a second",
+      "value": "45",
+      "purpose": "How fast they walk there",
+      "source": "a starting number"
+    },
+    {
+      "id": "walk-area",
+      "kind": "setting",
+      "target": "x,y,z,radius",
+      "value": "0,0,-325,60",
+      "purpose": "Where in the Colony they walk: around the Colony's arrival spot (zones.json colony-1 spawn), within the radius tools/bot.py walked",
+      "source": "zones.json colony-1 spawn [0, 0, -325]; tools/bot.py circled it at 60"
+    },
+    {
+      "id": "linger",
+      "kind": "setting",
+      "target": "seconds",
+      "value": "40,100",
+      "purpose": "Between missions, shopping and grinding a simulated player walks around the Colony for this long (the least and most, picked at random), where real players see it",
+      "source": "creator 2026-11-16: 'we need to be able to see these players in the game' / 'Allow us to simulate up to 1k players and allow us to see them'"
+    },
+    {
+      "id": "per-copy",
+      "kind": "setting",
+      "target": "players",
+      "value": "10",
+      "purpose": "How many simulated players one copy of a city place holds; more go to another copy of it (the server's own city copies, like blocks). Real players always go to the first copy, so up to this many simulated players are around them. The beta has never been seen with more than 12 players in one place",
+      "source": "creator 2026-11-16: 'we need to be able to see these players in the game' / 'Allow us to simulate up to 1k players and allow us to see them'"
     },
     {
       "id": "unsafe-passage",

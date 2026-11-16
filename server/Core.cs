@@ -17,6 +17,8 @@ namespace PsuServer
         static StreamWriter file;
         public static event Action<string> Line;
         public static bool Verbose = true;
+        /// <summary>Set while the server handles a message from one of the launcher's simulated players: its INFO and DBG lines are left out (WARN stays).</summary>
+        [ThreadStatic] public static bool QuietHere;
 
         public static void Open(string path)
         {
@@ -45,9 +47,9 @@ namespace PsuServer
             catch (UnauthorizedAccessException) { }
         }
 
-        public static void Info(string msg) { Write("INFO", msg); }
+        public static void Info(string msg) { if (!QuietHere) Write("INFO", msg); }
         public static void Warn(string msg) { Write("WARN", msg); }
-        public static void Debug(string msg) { if (Verbose) Write("DBG ", msg, false); }
+        public static void Debug(string msg) { if (Verbose && !QuietHere) Write("DBG ", msg, false); }
 
         static void Write(string level, string msg, bool show = true)
         {

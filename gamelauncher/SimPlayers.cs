@@ -21,6 +21,10 @@ namespace GameLauncher
         readonly Action<string> say;
         volatile bool stopping;
         Thread starter;
+        System.Threading.Timer summary;
+        /// <summary>Up to this many, every line shows in the launcher; above it the launcher shows a summary every 30 s (sim-players.log has every line).</summary>
+        const int ShowEveryLineUpTo = 12, SummaryMs = 30000, StackBytes = 256 * 1024;
+        int count;
 
         public SimPlayers(Action<string> say) { this.say = say; }
 
@@ -31,7 +35,8 @@ namespace GameLauncher
             Stop();
             stopping = false;
             count = Math.Max(1, Math.Min(SimPlan.MostPlayers, count));
-            say("Simulated players: " + count + " will connect in " + SimPlan.StartDelaySeconds / 60.0 + " minutes.");
+            this.count = count;
+            say("Simulated players: " + count + " will connect in " + SimPlan.StartDelaySeconds / 60.0 + " minutes" + (count > ShowEveryLineUpTo ? " (a summary here every 30 s; every line in sim-players.log)." : "."));
             starter = new Thread(() =>
             {
                 if (!Wait(SimPlan.StartDelaySeconds * 1000)) return;
@@ -39,8 +44,9 @@ namespace GameLauncher
                 {
                     var p = new SimPlayer(n, host, loginPort, gamePort, line => Log(line), () => stopping);
                     lock (players) players.Add(p);
-                    new Thread(p.Run) { IsBackground = true, Name = "sim " + n }.Start();
-                    if (!Wait(SimPlan.BetweenSeconds * 1000)) return;
+                    new Thread(p.Run, StackBytes) { IsBackground = true, Name = "sim " + n }.Start();
+                    if (n == 1 && count > ShowEveryLineUpTo) summary = new System.Threading.Timer(_ => Summary(), null, SummaryMs, SummaryMs);
+                    if (!Wait(SimPlan.BetweenMs)) return;
                 }
             }) { IsBackground = true, Name = "sim starter" };
             starter.Start();
@@ -50,6 +56,8 @@ namespace GameLauncher
         {
             if (starter == null) return;
             stopping = true;
+            summary?.Dispose();
+            summary = null;
             lock (players) { foreach (var p in players) p.Close(); players.Clear(); }
             starter = null;
             say("Simulated players stopped.");
@@ -62,12 +70,22 @@ namespace GameLauncher
         }
 
         readonly object logLock = new object();
+        void Summary()
+        {
+            List<SimPlayer> all;
+            lock (players) all = players.ToList();
+            var doing = all.GroupBy(p => p.Doing).OrderByDescending(g => g.Count()).Select(g => g.Count() + " " + g.Key);
+            say("Simulated players: " + all.Count + " of " + count + " started: " + string.Join(", ", doing) + ".");
+        }
+
         void Log(string line)
         {
-            say(line);
+            if (count <= ShowEveryLineUpTo) say(line);
             try { lock (logLock) File.AppendAllText(Path.Combine(Paths.DataDir, "sim-players.log"), DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss ") + line + Environment.NewLine); } catch { }
         }
     }
+
+    sealed class ServerFull : Exception { }
 
     /// <summary>One simulated player: its connection, what the server last said about its bag and Meseta, and the loop of what it does.</summary>
     sealed class SimPlayer
@@ -84,11 +102,17 @@ namespace GameLauncher
         byte[] bag;
         long meseta = -1;
         int round;
+        ushort lid;
+        float x, y, z;
+        readonly List<byte[]> drops = new List<byte[]>();
+        /// <summary>What it is doing now, for the launcher's summary.</summary>
+        public volatile string Doing = "connecting";
 
         public SimPlayer(int n, string host, int loginPort, int gamePort, Action<string> log, Func<bool> stopping)
         {
             this.n = n; this.host = host; this.loginPort = loginPort; this.gamePort = gamePort; this.log = log; this.stopping = stopping;
-            name = SimPlan.Names[(n - 1) % SimPlan.Names.Length];
+            int lap = (n - 1) / SimPlan.Names.Length;
+            name = SimPlan.Names[(n - 1) % SimPlan.Names.Length] + (lap > 0 ? (lap + 1).ToString() : "");
             job = SimPlan.Jobs[(n - 1) % SimPlan.Jobs.Length];
             xuid = SimPlan.XuidPrefix + (n & 0xFFF).ToString("x3");
             rnd = new Random(n * 7919 + Environment.TickCount);
@@ -108,19 +132,27 @@ namespace GameLauncher
                     while (!stopping())
                     {
                         var m = SimPlan.Missions[(n - 1 + round) % SimPlan.Missions.Length];
-                        Step("mission " + m.Title, () => Mission(m));
+                        Step("walking around", Linger);
+                        Step("in " + m.Title, () => Mission(m));
+                        Step("walking around", Linger);
                         Step("shopping", Shopping);
                         Step("grinding", Grinding);
                         round++;
-                        Pause(5000, 15000);
                     }
+                }
+                catch (ServerFull)
+                {
+                    Doing = "waiting (server full)";
+                    Close();
+                    Pause(60000, 90000);
                 }
                 catch (Exception e) when (!(e is ThreadAbortException))
                 {
                     if (stopping()) break;
+                    Doing = "reconnecting";
                     Say("lost the server (" + e.Message + "), trying again in 30 s");
                     Close();
-                    Pause(30000, 30000);
+                    Pause(30000, 45000);
                 }
             }
             Close();
@@ -130,6 +162,7 @@ namespace GameLauncher
         void Step(string what, Action act)
         {
             if (stopping()) return;
+            Doing = what;
             try { act(); }
             catch (SocketException) { throw; }
             catch (IOException) { throw; }
@@ -221,6 +254,8 @@ namespace GameLauncher
             else if (c == "0230") held = false;             // a trip: the game makes a new player, with an empty bag
             else if (c == "0A06") held = true;
             else if (c == "0A0A") bag = p;
+            else if (c == "0200" && p.Length >= 0x2E) lid = BitConverter.ToUInt16(p, 0x2C);
+            else if (c == "0A02" && p.Length >= 0x94) lock (drops) drops.Add(p);
             return p;
         }
 
@@ -243,6 +278,7 @@ namespace GameLauncher
         /// <summary>The rest of a trip after 021B: 021C, the place, then 0815 (0814 in a mission) as the game says it loaded.</summary>
         void Arrive(bool mission = false)
         {
+            reloads.Clear();                                // this answers any trip the server asked for
             Send(Packet(2, 0x1C, 44));
             Until("0236");
             Loaded(mission);
@@ -303,6 +339,56 @@ namespace GameLauncher
             Send(q);
         }
 
+        /// <summary>Walks about the Colony's arrival spot for a while, as a player standing around in town does: the game's 0503 with its number, facing and place, so others see it walk.</summary>
+        void Linger()
+        {
+            Colony();
+            float cx = SimPlan.WalkArea[0], cy = SimPlan.WalkArea[1], cz = SimPlan.WalkArea[2], r = SimPlan.WalkArea[3];
+            x = cx; y = cy; z = cz;
+            var end = DateTime.UtcNow.AddSeconds(rnd.Next(SimPlan.LingerLo, SimPlan.LingerHi + 1));
+            while (DateTime.UtcNow < end && !stopping())
+            {
+                double a = rnd.NextDouble() * 2 * Math.PI, d = Math.Sqrt(rnd.NextDouble()) * r;
+                float tx = cx + (float)(Math.Cos(a) * d), tz = cz + (float)(Math.Sin(a) * d);
+                while (!stopping() && DateTime.UtcNow < end)
+                {
+                    float dx = tx - x, dz = tz - z, left = (float)Math.Sqrt(dx * dx + dz * dz), step = SimPlan.WalkSpeed / 4;
+                    if (left < 1) break;
+                    float nx = left <= step ? tx : x + dx / left * step, nz = left <= step ? tz : z + dz / left * step;
+                    Move(nx, cy, nz, Math.Atan2(dx, dz));
+                    Drain(250);
+                }
+                Drain(rnd.Next(500, 4000));                    // stands a moment, then walks somewhere else
+            }
+        }
+
+        void Move(float nx, float ny, float nz, double heading)
+        {
+            var q = Packet(5, 3, 100, 1);
+            BitConverter.GetBytes(lid).CopyTo(q, 8);
+            q[0x34] = 8;
+            U16(q, 0x36, (int)((heading % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) / (2 * Math.PI) * 65536) & 0xFFFF);
+            F32(q, 0x38, x); F32(q, 0x3C, y); F32(q, 0x40, z);
+            F32(q, 0x44, nx); F32(q, 0x48, ny); F32(q, 0x4C, nz);
+            U32(q, 0x50, 1100000); U32(q, 0x58, 1);
+            Send(q);
+            x = nx; y = ny; z = nz;
+        }
+
+        /// <summary>Reads what comes for a while (keep-alives, others moving), taking a reload if the server sends one.</summary>
+        void Drain(int ms)
+        {
+            var end = DateTime.UtcNow.AddMilliseconds(ms);
+            while (true)
+            {
+                int left = (int)(end - DateTime.UtcNow).TotalMilliseconds;
+                if (left <= 0) break;
+                var p = Read(left);
+                if (p == null) break;
+                if (Cmd(p) == "021B") { reloads.Clear(); Arrive(); }
+            }
+        }
+
         // ---------- logging in ----------
 
         void Login()
@@ -327,7 +413,8 @@ namespace GameLauncher
             var auth = Packet(2, 0x0D, 60);
             U32(auth, 0x2C, gid); U32(auth, 0x30, key);
             Send(auth);
-            Message(g);
+            if (Cmd(Message(g)) == "0223") throw new ServerFull();       // AuthResult instead of AccountFlags: the server has its most players
+            Doing = "logging in";
             Send(Packet(0x0D, 6, 48));                      // the character screen asks for the list
             var list = Until("0D03");
             bool made = list.Length > 0x31 && list[0x30 + 1] == 1;
@@ -345,6 +432,7 @@ namespace GameLauncher
             Send(Packet(2, 0x0B, 52));
             Until("0A0A");
             Arrive();
+            x = SimPlan.WalkArea[0]; y = SimPlan.WalkArea[1]; z = SimPlan.WalkArea[2];
             Say("logged in");
             Settle(1500);
             Colony();
@@ -383,10 +471,12 @@ namespace GameLauncher
             int downed = Fight();
             for (int b = 1; b < m.Blocks.Length && !stopping(); b++)
             {
+                PickUpMeseta();
                 Warp(m.Quest, m.Blocks[b][0], m.Blocks[b][1], 0);
                 Loaded(true);
                 downed += Fight();
             }
+            PickUpMeseta();
             Warp(m.EndQuest, m.End[0], m.End[1], m.End[2]);
             Loaded();
             Say("finished " + m.Title + " (" + downed + " enemies down)");
@@ -394,9 +484,27 @@ namespace GameLauncher
             Colony();
         }
 
+        /// <summary>Picks up the Meseta the block's enemies dropped (a drop's 0A02 +0x78 is 0x12 for Meseta), as tools/lootbot.py does.</summary>
+        void PickUpMeseta()
+        {
+            List<byte[]> got;
+            lock (drops) { got = drops.ToList(); drops.Clear(); }
+            int picked = 0;
+            foreach (var d in got.Where(d => d[0x78] == 0x12))
+            {
+                var pick = Packet(1, 6, 92);
+                pick[0x35] = 6;
+                Array.Copy(d, 0x74, pick, 0x3C, 0x20);
+                Send(pick);
+                try { Until("0106", 3000); Until("0115", 3000); picked++; } catch (TimeoutException) { }
+            }
+            if (picked > 0) Say("picked up Meseta " + picked + " times" + (meseta >= 0 ? ", now " + meseta : ""));
+        }
+
         /// <summary>Swings at the block's enemies (0E00, as the game reports a hit) until they are down or none answer; how much each hit does is the server's.</summary>
         int Fight()
         {
+            lock (drops) drops.Clear();
             Pause(2000, 4000);
             int downed = 0, silent = 0;
             var down = new HashSet<uint>();
@@ -419,8 +527,8 @@ namespace GameLauncher
                 }
                 if (p == null || p.Length < 0x30 + 0x38) { silent++; continue; }
                 silent = 0;
-                if ((R32(p, 0x30 + 0x34) & 0x20000) != 0) { down.Add(target); downed++; }
-                Thread.Sleep(rnd.Next(250, 700));
+                if ((R32(p, 0x30 + 0x34) & 0x20000) != 0) { down.Add(target); downed++; Drain(400); }
+                Thread.Sleep(rnd.Next(400, 900));
             }
             return downed;
         }

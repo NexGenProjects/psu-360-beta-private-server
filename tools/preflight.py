@@ -807,7 +807,7 @@ for r in dlc['sources']:
 sim = load('sim_players.json')
 check_columns(sim, 'sim_players')
 sim_set = {r['id']: r['value'] for r in sim['rows'] if r['kind'] == 'setting'}
-for need in ('start-delay', 'most-players', 'between-players', 'names', 'classes', 'template', 'xuid'):
+for need in ('start-delay', 'most-players', 'between-players', 'names', 'classes', 'template', 'xuid', 'per-copy', 'linger', 'walk-area', 'walk-speed'):
     if need not in sim_set:
         problems.append('sim_players / %s: missing (a setting row)' % need)
 for r in sim['rows']:
@@ -815,10 +815,8 @@ for r in sim['rows']:
         problems.append('sim_players / %s / kind: "%s" is not setting, mission, route, shop or grind' % (r['id'], r['kind']))
 if all(k in sim_set for k in ('most-players', 'names', 'template', 'xuid', 'classes')):
     import base64 as _b64
-    if len([n for n in sim_set['names'].split(',') if n.strip()]) < int(sim_set['most-players']):
-        problems.append('sim_players / names: fewer names than most-players')
-    if any(len(n.strip()) > 16 for n in sim_set['names'].split(',')):
-        problems.append('sim_players / names: a name longer than 16 letters')
+    if any(len(n.strip()) > 12 or not n.strip() for n in sim_set['names'].split(',')):
+        problems.append('sim_players / names: each 1 to 12 letters (a number goes after them the second time round)')
     if len(_b64.b64decode(sim_set['template'])) != 0x114:
         problems.append('sim_players / template: not a 0x114-byte character block')
     if len(sim_set['xuid']) != 13 or any(c not in '0123456789abcdef' for c in sim_set['xuid']):
@@ -827,8 +825,18 @@ if all(k in sim_set for k in ('most-players', 'names', 'template', 'xuid', 'clas
     for c in sim_set['classes'].split(','):
         if c.strip() not in picks_ids:
             problems.append('sim_players / classes: "%s" is not a class_picks row' % c)
-    if int(sim_set['most-players']) > 11:
-        problems.append('sim_players / most-players: the server holds 12, one stays for the host')
+    if not 1 <= int(sim_set['most-players']) <= 4095:
+        problems.append('sim_players / most-players: 1 to 4095 (the xuid has 3 hex digits for the number)')
+    if not 1 <= int(sim_set.get('per-copy', '0')) <= 11:
+        problems.append('sim_players / per-copy: 1 to 11, so a copy with real players stays near the 12 the beta has been seen with')
+    try:
+        lo, hi = [int(v) for v in sim_set['linger'].split(',')]
+        if not 0 <= lo <= hi:
+            raise ValueError
+        if len([float(v) for v in sim_set['walk-area'].split(',')]) != 4 or float(sim_set['walk-speed']) <= 0 or float(sim_set['between-players']) < 0:
+            raise ValueError
+    except (ValueError, KeyError):
+        problems.append('sim_players / linger, walk-area, walk-speed or between-players: not numbers of the right shape')
 if not [r for r in sim['rows'] if r['kind'] == 'grind'] or not [r for r in sim['rows'] if r['kind'] == 'mission']:
     problems.append('sim_players: needs mission rows and a grind row')
 try:

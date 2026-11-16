@@ -17,6 +17,8 @@ namespace PsuServer.Servers
         readonly object sendGate = new object();
         const int FragmentBytes = 0x4000, FragmentHead = 0x10;
         public volatile bool Closed;
+        /// <summary>One of the launcher's simulated players (GameProtocolServer.GameAuth): its messages aren't written to the log.</summary>
+        public volatile bool Quiet;
 
         public Conn(TcpClient c, string name)
         {
@@ -31,7 +33,7 @@ namespace PsuServer.Servers
         public void Send(byte[] p)
         {
             if (Closed) return;
-            Log.Debug(Name + " <- " + R.Cmd(p) + " (" + p.Length + " bytes)\n" + Hex.Dump(p, 192));
+            if (!Quiet) Log.Debug(Name + " <- " + R.Cmd(p) + " (" + p.Length + " bytes)\n" + Hex.Dump(p, 192));
             try
             {
                 lock (sendGate)
@@ -123,6 +125,7 @@ namespace PsuServer.Servers
                     if (n <= 0) break;
                     foreach (var p in framer.Push(buf, n))
                     {
+                        Log.QuietHere = conn.Quiet;
                         Log.Debug(conn.Name + " -> " + R.Cmd(p) + " (" + p.Length + " bytes)\n" + Hex.Dump(p, 256));
                         OnPacket(conn, p);
                     }

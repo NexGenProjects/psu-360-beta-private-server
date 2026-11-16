@@ -359,13 +359,20 @@ namespace PsuServer.Servers
                 s.Conn.Send(AuthResult.Build(s.Gid, 0, 0, 1));
                 return;
             }
-            if (PlayersOnline() >= settings.MaxPlayers)
+            bool sim = IsSim(xuid);
+            if (sim ? SimsOnline() >= PsuServer.Generated.Systems.MostSims : PlayersOnline() >= settings.MaxPlayers)
             {
-                Log.Info(s.Conn.Name + " turned away: the lobby is full (" + settings.MaxPlayers + " players)");
+                Log.Info(s.Conn.Name + " turned away: the lobby is full (" + (sim ? PsuServer.Generated.Systems.MostSims + " simulated players" : settings.MaxPlayers + " players") + ")");
                 s.Conn.Send(AuthResult.Build(s.Gid, 0, 0, 1));
                 return;
             }
             s.Xuid = xuid;
+            if (sim && !s.Conn.Quiet)
+            {
+                Log.Info(s.Conn.Name + " is a simulated player (" + xuid + "): its messages stay out of this log, the launcher's sim-players.log has what it does");
+                s.Conn.Quiet = true;
+                Log.QuietHere = true;
+            }
             s.Account = storage.LoadAccount(xuid);
             s.Gid = KeyAuthRequest.AuthGid(p);
             s.Account.Gamertag = s.Account.Gamertag.Length > 0 ? s.Account.Gamertag : xuid;
@@ -462,13 +469,23 @@ namespace PsuServer.Servers
             lock (lobbies) return lobbies.Values.Any(l => l.HasPlayerFrom(ip));
         }
 
-        /// <summary>The copy of a place a character goes to: the one shared copy, or their own room.</summary>
-        Lobby CopyOf(Zones.Map map, Character c, string instance = "", Counters.Mission mission = null)
+        /// <summary>
+        /// The copy of a place a character goes to: the one shared copy, or their own room. A simulated player (who) goes to the first copy of a city place
+        /// with fewer than Systems.SimsPerCopy simulated players in it, "<place>#2" and on after the first (creator 2026-11-16: up to 1,000 of them, and see them):
+        /// real players always share the first copy, so the place they're in never holds more than that many simulated players.
+        /// </summary>
+        Lobby CopyOf(Zones.Map map, Character c, string instance = "", Counters.Mission mission = null, Session who = null)
         {
             string key = map.Kind == RoomKind ? map.Id + ":" + c.RoomId : map.Kind == ZoneFiles.MissionKind ? map.Id + ":" + instance : map.Id;
             lock (lobbies)
             {
                 Lobby l;
+                if (who != null && IsSim(who.Xuid) && map.Kind != RoomKind && map.Kind != ZoneFiles.MissionKind)
+                    for (int copy = 1; ; copy++)
+                    {
+                        string k = copy == 1 ? map.Id : map.Id + "#" + copy;
+                        if (!lobbies.TryGetValue(k, out l) || l.Players.Count(p => IsSim(p.Xuid) && p != who) < PsuServer.Generated.Systems.SimsPerCopy) { key = k; break; }
+                    }
                 if (!lobbies.TryGetValue(key, out l))
                 {
                     int music = map.Kind == ZoneFiles.MissionKind && mission != null ? storage.MissionMusic(mission, map) : -1;      // the mission's music in MongoDB, if it says one
@@ -506,7 +523,10 @@ namespace PsuServer.Servers
         }
 
         Lobby Colony() { return CopyOf(ColonyMap, null); }
-        int PlayersOnline() { lock (lobbies) return lobbies.Values.Sum(l => l.Count); }
+        int PlayersOnline() { lock (lobbies) return lobbies.Values.Sum(l => l.Players.Count(p => !IsSim(p.Xuid))); }
+        int SimsOnline() { lock (lobbies) return lobbies.Values.Sum(l => l.Players.Count(p => IsSim(p.Xuid))); }
+        /// <summary>The launcher's simulated players log in with this prefix (sheets/sim_players.json xuid).</summary>
+        static bool IsSim(string xuid) => xuid != null && xuid.StartsWith(PsuServer.Generated.Systems.SimXuidPrefix, StringComparison.OrdinalIgnoreCase);
         static Zones.Map ColonyMap { get { return Zones.Maps.First(m => m.Kind != RoomKind); } }
         static Zones.Map RoomMap { get { return Zones.Maps.First(m => m.Kind == RoomKind); } }
 
@@ -517,7 +537,7 @@ namespace PsuServer.Servers
             if (s.Character.RoomId == 0) s.Character.RoomId = RoomNumber(s.Xuid, s.Slot);
             var map = s.Going ?? Zones.Maps.FirstOrDefault(m => m.Id == s.Character.Map && m.Kind != ZoneFiles.MissionKind) ?? ColonyMap;
             s.Going = null;
-            s.Lobby = CopyOf(map, s.Character);
+            s.Lobby = CopyOf(map, s.Character, who: s);
             s.Lobby.Enter(s);
             Melty.Pass(map.Kind == RoomKind ? "entered-room" : "entered-lobby");
         }
@@ -838,7 +858,7 @@ namespace PsuServer.Servers
             c.Map = s.CameFrom.Id;
             s.Counter = null;
             if (s.Mission != null) { s.Mission = null; s.Instance = ""; }      // left before going in: a member is given the mission again at the next counter
-            s.Lobby = CopyOf(s.CameFrom, c);
+            s.Lobby = CopyOf(s.CameFrom, c, who: s);
             if (s.ClassPicked)
             {
                 s.ClassPicked = false;          // the game's own copy of the block and bag still has the old class: they go again before the room loads
@@ -972,7 +992,7 @@ namespace PsuServer.Servers
             c.X = home.X; c.Y = home.Y; c.Z = home.Z; c.Dir = home.Dir;
             c.Map = home.Id;
             s.Counter = null;
-            s.Lobby = CopyOf(home, c);
+            s.Lobby = CopyOf(home, c, who: s);
             s.Lobby.Enter(s);
             Melty.Pass("left-mission");
         }
@@ -1009,7 +1029,7 @@ namespace PsuServer.Servers
             c.X = door.BackX; c.Y = door.BackY; c.Z = door.BackZ; c.Dir = door.BackDir;
             c.Map = door.Place;
             s.Counter = null;
-            s.Lobby = CopyOf(Zones.Maps.First(m => m.Id == door.Place), c);
+            s.Lobby = CopyOf(Zones.Maps.First(m => m.Id == door.Place), c, who: s);
             s.Lobby.Enter(s);
         }
 

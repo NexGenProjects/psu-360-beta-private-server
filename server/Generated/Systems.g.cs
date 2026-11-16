@@ -12,5 +12,8 @@ namespace PsuServer.Generated
         public const int LoginPort = 12020;
         /// <summary>Character list and creation, then the Guardians Colony lobby: zone files, spawns, movement, chat, emotes; 12 players at most (max_players)</summary>
         public const int GamePort = 12061;
+        /// <summary>sheets/sim_players.json: the launcher's simulated players log in as this and 3 hex digits; the server counts them apart from real players.</summary>
+        public const string SimXuidPrefix = "51a0b07000000";
+        public const int MostSims = 1000, SimsPerCopy = 10;
     }
 }

@@ -60,7 +60,7 @@ namespace GameLauncher
             simBox.Text = "Simulate players"; simBox.AutoSize = true; simBox.Location = new Point(458, 100); simBox.ForeColor = Text1;
             simBox.Checked = store.SimulatePlayers;
             simCount.SetBounds(462, 130, 64, 26);
-            simCount.Minimum = 1; simCount.Maximum = Generated.SimPlan.MostPlayers;
+            simCount.Minimum = 1; simCount.Maximum = Generated.SimPlan.MostPlayers; simCount.Increment = 1;
             simCount.Value = Math.Max(1, Math.Min(Generated.SimPlan.MostPlayers, store.SimulateCount));
             simCount.BackColor = Panel; simCount.ForeColor = Text1;
             var simLabel = new Label { Text = "fake players", ForeColor = Text2, AutoSize = true, Location = new Point(532, 133) };
