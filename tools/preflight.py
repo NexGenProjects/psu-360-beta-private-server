@@ -14,7 +14,7 @@ import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHEETS = os.path.join(ROOT, 'sheets')
-PLACEHOLDERS = {'{server}', '{patch_port}', '{login_port}', '{api_port}', '{title}', '{client_ip}', '{server_ip}', '{player}', '{in_lobby}', '{game_patch}'}
+PLACEHOLDERS = {'{server}', '{patch_port}', '{login_port}', '{api_port}', '{title}', '{client_ip}', '{server_ip}', '{player}', '{in_lobby}', '{game_patch}', '{save_copies}', '{copies_taken}', '{stopping}'}
 TYPES = {'u8': 1, 'u16': 2, 'u32': 4, 'u16be': 2, 'u32be': 4, 'f32': 4}
 problems = []
 
@@ -853,6 +853,19 @@ except StopIteration:
     problems.append('sim_players: a mission, door, exit, shop or item a row names is not in its sheet')
 except Exception as _e:
     problems.append('sim_players: %s' % _e)
+
+# how players are saved (creator 2026-11-16, option 1): every rule filled, numbers where numbers go, the launcher's routes there
+sr = load('save_rules.json')
+check_columns(sr, 'save_rules')
+srv = {r['id']: r['value'] for r in sr['rows']}
+for need, num in (('write-every', True), ('check-every', True), ('copy-every', True), ('stop-wait', True), ('key-file', False), ('copy-folder', False)):
+    if need not in srv:
+        problems.append('save_rules / %s: missing' % need)
+    elif num and not (isinstance(srv[need], int) and srv[need] > 0):
+        problems.append('save_rules / %s: a whole number above 0' % need)
+for need in ('save-copy-get', 'save-copy-put', 'stop'):
+    if need not in [r['id'] for r in xa['rows']]:
+        problems.append('xenia_api / %s: missing (save_rules.json needs it)' % need)
 
 if problems:
     print('PREFLIGHT: %d problem(s)' % len(problems))

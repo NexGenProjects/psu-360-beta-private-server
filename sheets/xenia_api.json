@@ -91,6 +91,30 @@
       "source": "our own (creator 2026-11-15: other players got the wrong manufacturer error at the grinder): a joiner's Game Launcher takes the host's game patch file before it starts the game, so every player has the same patches"
     },
     {
+      "id": "save-copy-get",
+      "method": "GET",
+      "path": "psu/save-copy",
+      "status": 200,
+      "body": "{save_copies}",
+      "source": "our own (save_rules.json): the signed copies of the real players playing from the asking PC's address, for its Game Launcher to keep"
+    },
+    {
+      "id": "save-copy-put",
+      "method": "POST",
+      "path": "psu/save-copy",
+      "status": 200,
+      "body": "{\"taken\":{copies_taken}}",
+      "source": "our own (save_rules.json): a Game Launcher hands back its kept copies before its game connects; the server checks each signature and keeps the good ones for the login"
+    },
+    {
+      "id": "stop",
+      "method": "POST",
+      "path": "psu/stop",
+      "status": 200,
+      "body": "{\"stopping\":{stopping}}",
+      "source": "our own (save_rules.json): the Game Launcher on the server's own PC asks it to write everything and stop, instead of closing it mid-write"
+    },
+    {
       "id": "post-fallback",
       "method": "POST",
       "path": "*",

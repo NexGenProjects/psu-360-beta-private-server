@@ -26,6 +26,21 @@ namespace PsuServer
             login = new GameProtocolServer(true, Settings, Storage);
             game = new GameProtocolServer(false, Settings, Storage);
             api.InLobby = ip => game.HasPlayerFrom(ip);
+            api.SaveCopies = Storage.CopiesFor;
+            api.TakeCopies = Storage.TakeCopies;
+            api.StopAsked = () =>
+            {
+                new System.Threading.Thread(() =>
+                {
+                    System.Threading.Thread.Sleep(300);       // the answer reaches the launcher first
+                    Log.Info("the Game Launcher asked the server to stop: writing every save first");
+                    Stop();
+                    Storage.Flush();
+                    Environment.Exit(0);
+                }) { IsBackground = true, Name = "stop" }.Start();
+                return true;
+            };
+            AppDomain.CurrentDomain.ProcessExit += (o, e) => { try { Storage.Flush(); } catch { } };
             api.Start();
             patch.Start();
             login.Start();

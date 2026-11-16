@@ -30,6 +30,8 @@ namespace GameLauncher
         Process server, game;
         bool ownServer;
         LocalUpdateCheck updateCheck;
+        System.Threading.Timer copyTimer;       // the signed copies of this PC's characters, every CopyEverySeconds while the game runs (save_rules.json)
+        string copyServer;
         long logAt = -1;
 
         public MainForm()
@@ -233,7 +235,11 @@ namespace GameLauncher
             try
             {
                 ApplySettings();
+                Say(SaveCopies.Give(server));
                 game = Runner.StartGame(server);
+                copyServer = server;
+                int every = PsuServer.Generated.Systems.CopyEverySeconds * 1000;
+                copyTimer = new System.Threading.Timer(_ => SaveCopies.Take(server), null, every, every);
                 game.EnableRaisingEvents = true;
                 game.Exited += (o, e) => BeginInvoke((Action)GameClosed);
                 status.Text = what;
@@ -250,6 +256,7 @@ namespace GameLauncher
         {
             Say("The game closed.");
             game = null;
+            StopCopies(true);
             updateCheck?.Stop();
             updateCheck = null;
             // Play started a server just for this game: it goes with it. A server started with "Start server" stays.
@@ -257,14 +264,35 @@ namespace GameLauncher
             status.Text = "Ready.";
         }
 
+        /// <summary>Stops fetching copies; when the game just closed, keeps the server's newest ones once more.</summary>
+        void StopCopies(bool lastOnce)
+        {
+            copyTimer?.Dispose();
+            copyTimer = null;
+            if (lastOnce && copyServer != null)
+            {
+                int kept = SaveCopies.Take(copyServer);
+                if (kept > 0) Say("Save copies: kept the newest of " + kept + " character list(s) on this PC.");
+            }
+            copyServer = null;
+        }
+
         void StopAll()
         {
+            StopCopies(false);
             sims.Stop();
             if (game != null && !game.HasExited) { try { game.Kill(); } catch { } }
             game = null;
             updateCheck?.Stop();
             updateCheck = null;
-            if (ownServer && server != null && !server.HasExited) { ownServer = false; try { server.Kill(); } catch { } Say("Server stopped."); }
+            if (ownServer && server != null && !server.HasExited)
+            {
+                ownServer = false;
+                // asked first, so it writes every save before it goes (save_rules.json stop-wait); closed only if it doesn't in time
+                bool clean = SaveCopies.AskStop() && server.WaitForExit(PsuServer.Generated.Systems.StopWaitSeconds * 1000);
+                if (!clean) { try { server.Kill(); } catch { } }
+                Say(clean ? "Server stopped (every save written)." : "Server stopped.");
+            }
             ownServer = false;
             server = null;
             tail.Stop();

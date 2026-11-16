@@ -67,6 +67,7 @@ namespace PsuServer.Data
         public string Gamertag = "";
         public List<Character> Characters = new List<Character>();
         public DateTime LastLogin = DateTime.UtcNow;
+        public long SaveNumber;          // grows with every save (save_rules.json): at login the newest of MongoDB, the json file and the player's PC copy wins
 
         public Character InSlot(int slot) { return Characters.Find(c => c.Slot == slot); }
     }
@@ -75,7 +76,7 @@ namespace PsuServer.Data
     /// Player data. One JSON file per Xbox ID under data\accounts always works; when the host runs MongoDB (mongo_uri in server.ini,
     /// localhost by default) the same accounts live in its PSU.PSU collection and show up in Compass.
     /// </summary>
-    public sealed class Storage
+    public sealed partial class Storage
     {
         readonly string dir;
         readonly JavaScriptSerializer json = new JavaScriptSerializer();
@@ -94,6 +95,7 @@ namespace PsuServer.Data
         {
             dir = Path.Combine(s.DataDir, "accounts");
             Directory.CreateDirectory(dir);
+            LoadKey(s.DataDir);
             try
             {
                 if (string.IsNullOrEmpty(s.MongoUri)) return;
@@ -594,12 +596,41 @@ namespace PsuServer.Data
         public void SaveParty(string id, Dictionary<string, object> doc)
         {
             if (Equals(doc["state"], "disbanded")) doc["ended"] = DateTime.UtcNow;
-            lock (gate)
+            if (mongo == null) return;
+            PartyLater(id, doc);
+        }
+
+        /// <summary>Writes one party's record (the background writer, Saves.cs). False when MongoDB turned it down.</summary>
+        bool WritePartyNow(string id, Dictionary<string, object> doc)
+        {
+            try { lock (gate) mongo.Replace(Parties, id, doc); return true; }
+            catch (Exception e) { NoteWriteFailed("MongoDB party write failed: " + e.Message); return false; }
+        }
+
+        /// <summary>A party's state as MongoDB has it, for the periodic check: null when the record is missing, "?" when it can't be read.</summary>
+        string PartyStateInDb(string id)
+        {
+            try
             {
-                if (mongo == null) return;
-                try { mongo.Replace(Parties, id, doc); }
-                catch (Exception e) { Log.Warn("MongoDB party write failed: " + e.Message); }
+                Dictionary<string, object> d;
+                lock (gate) d = mongo.All(Parties).FirstOrDefault(x => Str(x, "_id") == id);
+                return d == null ? null : Str(d, "state");
             }
+            catch { return "?"; }
+        }
+
+        /// <summary>The save number MongoDB has for an account, for the periodic check: -1 when it has none, null when it can't be read.</summary>
+        long? SaveNumberInDb(string xuid)
+        {
+            if (mongo == null) return null;
+            try
+            {
+                Dictionary<string, object> d;
+                lock (gate) d = mongo.FindById(xuid);
+                if (d == null) return -1;
+                return d.TryGetValue("saveNumber", out var v) && v != null ? Convert.ToInt64(v) : 0;
+            }
+            catch { return null; }
         }
 
         /// <summary>Nobody is online when the server starts, so parties still marked active ended when it last stopped.</summary>
@@ -1065,92 +1096,53 @@ namespace PsuServer.Data
 
         public Account LoadAccount(string xuid)
         {
-            if (IsSim(xuid)) lock (simPending) if (simPending.TryGetValue(xuid, out var waiting)) return waiting;
-            lock (gate)
+            Account a = Waiting(xuid);
+            if (a == null)
             {
-                Account a = null;
-                if (mongo != null)
+                Account fromDb = null, fromFile = null;
+                lock (gate)
                 {
-                    try
+                    if (mongo != null)
                     {
-                        var d = mongo.FindById(xuid);
-                        if (d != null) a = FromDocument(d);
-                    }
-                    catch (Exception e) { Log.Warn("MongoDB read failed, using the json file: " + e.Message); }
-                }
-                if (a == null)
-                {
-                    var p = PathFor(xuid);
-                    if (File.Exists(p))
-                    {
-                        try { a = json.Deserialize<Account>(File.ReadAllText(p)); }
-                        catch (Exception e) { Log.Warn("account " + xuid + " unreadable, starting fresh: " + e.Message); }
+                        try
+                        {
+                            var d = mongo.FindById(xuid);
+                            if (d != null) fromDb = FromDocument(d);
+                        }
+                        catch (Exception e) { Log.Warn("MongoDB read failed, using the json file: " + e.Message); }
                     }
                 }
-                if (a == null) a = new Account { Xuid = xuid };
-                a.Xuid = xuid;
-                Save(a);
-                return a;
+                var p = PathFor(xuid);
+                if (File.Exists(p))
+                {
+                    try { fromFile = Serializer().Deserialize<Account>(File.ReadAllText(p)); }
+                    catch (Exception e) { Log.Warn("account " + xuid + " unreadable" + (fromDb == null ? ", starting fresh: " : ": ") + e.Message); }
+                }
+                // MongoDB first, as before (the creator edits it); the json file only when it holds a later save MongoDB missed
+                a = fromDb;
+                if (fromFile != null && (a == null || fromFile.SaveNumber > a.SaveNumber))
+                {
+                    if (a != null) Log.Warn("MongoDB was missing a save of " + xuid + "; the server's json file had it");
+                    a = fromFile;
+                }
             }
+            a = NewerCopy(xuid, a);
+            if (a == null) a = new Account { Xuid = xuid };
+            a.Xuid = xuid;
+            Save(a);
+            return a;
         }
 
-        /// <summary>The launcher's simulated players (sheets/sim_players.json xuid): their saves are written in the background, their missions keep no record.</summary>
+        /// <summary>The launcher's simulated players (sheets/sim_players.json xuid): their missions keep no record, and their saves wait behind real players'.</summary>
         public static bool IsSim(string xuid) => xuid != null && xuid.StartsWith(Systems.SimXuidPrefix, StringComparison.OrdinalIgnoreCase);
 
-        readonly Dictionary<string, Account> simPending = new Dictionary<string, Account>();
-        System.Threading.Thread simWriter;
-        const int SimWriteMs = 2000;
-
-        /// <summary>
-        /// A simulated player's save: the newest copy waits here and the writer puts it in the file and MongoDB within SimWriteMs, one account at a
-        /// time, so a crowd of them never holds real players' saves up (creator 2026-11-16: a bottleneck with hundreds of them; every Save held the gate
-        /// across a file write and a MongoDB round trip). Real players' saves are written at once, as before.
-        /// </summary>
-        void SaveLater(Account a)
+        /// <summary>Writes one save to the json file and MongoDB (the background writer, Saves.cs). False when MongoDB turned it down.</summary>
+        bool WriteNow(string xuid, string body)
         {
-            lock (simPending)
-            {
-                simPending[a.Xuid] = a;
-                if (simWriter != null) return;
-                simWriter = new System.Threading.Thread(() =>
-                {
-                    while (true)
-                    {
-                        System.Threading.Thread.Sleep(SimWriteMs);
-                        List<Account> due;
-                        lock (simPending) { due = simPending.Values.ToList(); simPending.Clear(); }
-                        foreach (var x in due)
-                        {
-                            try { lock (gate) WriteNow(x); }
-                            catch (Exception e) { lock (simPending) if (!simPending.ContainsKey(x.Xuid)) simPending[x.Xuid] = x; Log.Debug("simulated player save waits: " + e.Message); }
-                        }
-                    }
-                }) { IsBackground = true, Name = "sim saves" };
-                simWriter.Start();
-            }
-        }
-
-        void WriteNow(Account a)
-        {
-            a.LastLogin = DateTime.UtcNow;
-            WriteFile(PathFor(a.Xuid), json.Serialize(a));
-            if (mongo == null) return;
-            try { mongo.Replace(a.Xuid, ToDocument(a)); }
-            catch (Exception e) { Log.Warn("MongoDB write failed, the json file has it: " + e.Message); }
-        }
-
-        public void Save(Account a)
-        {
-            if (IsSim(a.Xuid)) { SaveLater(a); return; }
-            lock (gate)
-            {
-                a.LastLogin = DateTime.UtcNow;
-                var p = PathFor(a.Xuid);
-                WriteFile(p, json.Serialize(a));
-                if (mongo == null) return;
-                try { mongo.Replace(a.Xuid, ToDocument(a)); }
-                catch (Exception e) { Log.Warn("MongoDB write failed, the json file has it: " + e.Message); }
-            }
+            WriteFile(PathFor(xuid), body);
+            if (mongo == null) return true;
+            try { var doc = ToDocument(Serializer().Deserialize<Account>(body)); lock (gate) mongo.Replace(xuid, doc); return true; }
+            catch (Exception e) { NoteWriteFailed("MongoDB write failed, the json file has it: " + e.Message); return false; }
         }
 
         /// <summary>
@@ -1193,13 +1185,14 @@ namespace PsuServer.Data
                     { "arts", c.Arts.Select(x => (object)new Dictionary<string, object> { { "code", x.Code }, { "name", x.Name }, { "level", x.Level }, { "exp", x.Exp }, { "percent", BagFile.ArtPercent(c, x) } }).ToList() } });
             }
             return new Dictionary<string, object> {
-                { "_id", a.Xuid }, { "gamertag", a.Gamertag }, { "lastLogin", a.LastLogin }, { "characters", chars } };
+                { "_id", a.Xuid }, { "gamertag", a.Gamertag }, { "lastLogin", a.LastLogin }, { "saveNumber", a.SaveNumber }, { "characters", chars } };
         }
 
         static Account FromDocument(Dictionary<string, object> d)
         {
             var a = new Account { Xuid = Str(d, "_id"), Gamertag = Str(d, "gamertag") };
             if (d.TryGetValue("lastLogin", out var l) && l is DateTime dt) a.LastLogin = dt;
+            if (d.TryGetValue("saveNumber", out var sn) && sn != null) a.SaveNumber = Convert.ToInt64(sn);
             if (d.TryGetValue("characters", out var cs) && cs is List<object> list)
             {
                 foreach (var o in list)

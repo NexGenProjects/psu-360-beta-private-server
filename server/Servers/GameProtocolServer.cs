@@ -374,6 +374,7 @@ namespace PsuServer.Servers
                 s.Conn.Quiet = true;
                 Log.QuietHere = true;
             }
+            storage.PlayingFrom(xuid, s.Conn.Remote.Address.ToString());
             s.Account = storage.LoadAccount(xuid);
             s.Gid = KeyAuthRequest.AuthGid(p);
             s.Account.Gamertag = s.Account.Gamertag.Length > 0 ? s.Account.Gamertag : xuid;

@@ -152,6 +152,11 @@ def gen_systems():
     out += ['        /// <summary>sheets/sim_players.json: the launcher\'s simulated players log in as this and 3 hex digits; the server counts them apart from real players.</summary>',
             '        public const string SimXuidPrefix = %s;' % cs_str(sim['xuid']),
             '        public const int MostSims = %d, SimsPerCopy = %d;' % (int(sim['most-players']), int(sim['per-copy']))]
+    rules = {r['id']: r['value'] for r in load('save_rules.json')['rows']}
+    out += ['        /// <summary>sheets/save_rules.json: background saves, the periodic check, and the signed copies on players\' PCs.</summary>',
+            '        public const int SaveWriteSeconds = %d, SaveCheckMinutes = %d, CopyEverySeconds = %d, StopWaitSeconds = %d;' % (
+                int(rules['write-every']), int(rules['check-every']), int(rules['copy-every']), int(rules['stop-wait'])),
+            '        public const string SaveKeyFile = %s, CopyFolder = %s;' % (cs_str(rules['key-file']), cs_str(rules['copy-folder']))]
     out += ['    }', '}']
     return '\n'.join(out) + '\n'
 

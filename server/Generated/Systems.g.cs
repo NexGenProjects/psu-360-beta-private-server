@@ -15,5 +15,8 @@ namespace PsuServer.Generated
         /// <summary>sheets/sim_players.json: the launcher's simulated players log in as this and 3 hex digits; the server counts them apart from real players.</summary>
         public const string SimXuidPrefix = "51a0b07000000";
         public const int MostSims = 1000, SimsPerCopy = 10;
+        /// <summary>sheets/save_rules.json: background saves, the periodic check, and the signed copies on players' PCs.</summary>
+        public const int SaveWriteSeconds = 3, SaveCheckMinutes = 3, CopyEverySeconds = 10, StopWaitSeconds = 6;
+        public const string SaveKeyFile = "save-key.bin", CopyFolder = "save-copies";
     }
 }

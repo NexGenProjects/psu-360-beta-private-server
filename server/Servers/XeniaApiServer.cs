@@ -25,6 +25,10 @@ namespace PsuServer.Servers
         readonly JavaScriptSerializer json = new JavaScriptSerializer();
         public event Action<string> SignedIn;   // gamertag
         public Func<string, bool> InLobby;      // is a player from this address in the lobby
+        public Func<string, string> SaveCopies; // psu/save-copy GET: the signed copies of the players playing from this address (save_rules.json)
+        public Func<string, string, int> TakeCopies;   // psu/save-copy POST: body, address -> how many copies carry this server's signature
+        public Func<bool> StopAsked;            // psu/stop: write every save, then stop (this PC's own launcher only)
+        const int MostBody = 16 * 1024 * 1024;
 
         public XeniaApiServer(int port) { this.port = port; }
 
@@ -76,13 +80,14 @@ namespace PsuServer.Servers
                             var k = l.Substring(0, i).Trim().ToLowerInvariant();
                             var v = l.Substring(i + 1).Trim();
                             if (k == "content-length") int.TryParse(v, out len);
+                            if (len < 0 || len > MostBody) return;
                             if (k == "connection" && v.ToLowerInvariant() == "close") close = true;
                         }
                         var body = new byte[len];
                         int got = 0;
                         while (got < len) { int n = s.Read(body, got, len - got); if (n <= 0) return; got += n; }
                         Respond(s, method, path, Encoding.UTF8.GetString(body), remote, local, out int status, out string text);
-                        Log.Debug("api " + remote + " " + method + " " + path + " -> " + status + " " + (text.Length > 200 ? text.Substring(0, 200) : text));
+                        Log.Debug("api " + remote + " " + method + " " + path + " -> " + status + " " + (path.Contains("save-copy") ? text.Length + " bytes" : text.Length > 200 ? text.Substring(0, 200) : text));
                         if (close) return;
                     }
                 }
@@ -140,6 +145,10 @@ namespace PsuServer.Servers
             text = text.Replace("{client_ip}", remote).Replace("{server_ip}", local)
                        .Replace("{in_lobby}", InLobby != null && InLobby(remote) ? "true" : "false")
                        .Replace("{game_patch}", Generated.GamePatch.TomlBase64);
+            // after the shared words above, so nothing in a player's save is ever taken for one of them
+            if (route.Id == "save-copy-get") text = text.Replace("{save_copies}", SaveCopies != null ? SaveCopies(remote) : "{\"copies\":[]}");
+            else if (route.Id == "save-copy-put") text = text.Replace("{copies_taken}", (TakeCopies != null ? TakeCopies(body, remote) : 0).ToString());
+            else if (route.Id == "stop") text = text.Replace("{stopping}", IPAddress.TryParse(remote, out var from) && IPAddress.IsLoopback(from) && StopAsked != null && StopAsked() ? "true" : "false");
             var bytes = Encoding.UTF8.GetBytes(text);
             string reason = status == 200 ? "OK" : status == 201 ? "Created" : "Status";
             var head = "HTTP/1.1 " + status + " " + reason + "\r\nContent-Type: application/json\r\nContent-Length: " + bytes.Length + "\r\nConnection: keep-alive\r\n\r\n";

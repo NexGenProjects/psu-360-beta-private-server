@@ -1,0 +1,55 @@
+{
+  "sheet": "save_rules",
+  "about": "How the server saves players (creator 2026-11-16, option 1): changes live in the server's memory during play and go to MongoDB in the background; each player's PC keeps a signed copy that fills in a save the database missed. One row = one rule, generated into server/Generated/Systems.g.cs (shared with the Game Launcher).",
+  "columns": [
+    "id",
+    "value",
+    "unit",
+    "purpose",
+    "source"
+  ],
+  "rows": [
+    {
+      "id": "write-every",
+      "value": 3,
+      "unit": "seconds",
+      "purpose": "How often the server writes the accounts and parties that changed to MongoDB and their json files, in the background (the newest copy of each)",
+      "source": "creator 2026-11-16: option 1, 'During play, every inventory, purchase, grind, level, Meseta and party change happens in the server's memory, with no waiting on the database. The server writes everyone to MongoDB in the background every few seconds. Each player's PC also keeps a signed copy of their characters in the launcher's folder, updated with every save. When you connect, the server checks MongoDB against your PC's copy, then checks again every few minutes. If the database ever missed a save, your copy fills it in. If someone edits their copy, the server sees it and ignores it. Parties work the same way.'"
+    },
+    {
+      "id": "check-every",
+      "value": 3,
+      "unit": "minutes",
+      "purpose": "How often the server reads each online real player's account back from MongoDB and writes it again if the database is missing a save",
+      "source": "creator 2026-11-16: option 1, 'During play, every inventory, purchase, grind, level, Meseta and party change happens in the server's memory, with no waiting on the database. The server writes everyone to MongoDB in the background every few seconds. Each player's PC also keeps a signed copy of their characters in the launcher's folder, updated with every save. When you connect, the server checks MongoDB against your PC's copy, then checks again every few minutes. If the database ever missed a save, your copy fills it in. If someone edits their copy, the server sees it and ignores it. Parties work the same way.'"
+    },
+    {
+      "id": "copy-every",
+      "value": 10,
+      "unit": "seconds",
+      "purpose": "How often a player's Game Launcher fetches the signed copy of their characters while they play (and once more when the game closes)",
+      "source": "creator 2026-11-16: option 1, 'During play, every inventory, purchase, grind, level, Meseta and party change happens in the server's memory, with no waiting on the database. The server writes everyone to MongoDB in the background every few seconds. Each player's PC also keeps a signed copy of their characters in the launcher's folder, updated with every save. When you connect, the server checks MongoDB against your PC's copy, then checks again every few minutes. If the database ever missed a save, your copy fills it in. If someone edits their copy, the server sees it and ignores it. Parties work the same way.'"
+    },
+    {
+      "id": "stop-wait",
+      "value": 6,
+      "unit": "seconds",
+      "purpose": "How long the launcher waits for its server to write everything and stop before it closes it",
+      "source": "a starting number"
+    },
+    {
+      "id": "key-file",
+      "value": "save-key.bin",
+      "unit": "file",
+      "purpose": "The server's own secret (32 random bytes, made once in its data folder) the copies are signed with (HMAC-SHA256); a copy changed on a PC doesn't match it and is ignored",
+      "source": "creator 2026-11-16: option 1, 'During play, every inventory, purchase, grind, level, Meseta and party change happens in the server's memory, with no waiting on the database. The server writes everyone to MongoDB in the background every few seconds. Each player's PC also keeps a signed copy of their characters in the launcher's folder, updated with every save. When you connect, the server checks MongoDB against your PC's copy, then checks again every few minutes. If the database ever missed a save, your copy fills it in. If someone edits their copy, the server sees it and ignores it. Parties work the same way.'"
+    },
+    {
+      "id": "copy-folder",
+      "value": "save-copies",
+      "unit": "folder",
+      "purpose": "Where a player's launcher keeps the copies, in %LOCALAPPDATA%\\PSUPrivateServer, one folder per server address, one file per Xbox profile",
+      "source": "creator 2026-11-16: option 1, 'During play, every inventory, purchase, grind, level, Meseta and party change happens in the server's memory, with no waiting on the database. The server writes everyone to MongoDB in the background every few seconds. Each player's PC also keeps a signed copy of their characters in the launcher's folder, updated with every save. When you connect, the server checks MongoDB against your PC's copy, then checks again every few minutes. If the database ever missed a save, your copy fills it in. If someone edits their copy, the server sees it and ignores it. Parties work the same way.'"
+    }
+  ]
+}
