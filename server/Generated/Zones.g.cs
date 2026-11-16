@@ -66,6 +66,7 @@ namespace PsuServer.Generated
             new Map { Id = "plains-overlord-3", Quest = 1020000, Zone = 2, Area = 11, MapId = 103, Music = 55, File = "xf_sn_sf0103_00", Name = "Raffon Meadow", Entry = 0, X = -1310.0f, Y = 17.5f, Z = -395.0f, Dir = 90.0f, Kind = "mission", Menu = "Raffon Meadow", Title = "Block 3", Init = new uint[] { 0x50006, 0x1, 0x400, 0x100, 0x1400 } },
             new Map { Id = "plains-overlord-4", Quest = 1020000, Zone = 3, Area = 23, MapId = 100, Music = 67, File = "xf_sn_bs0100_00", Name = "Raffon Meadow", Entry = 0, X = 18.0f, Y = 0.0f, Z = 620.0f, Dir = 180.0f, Kind = "mission", Menu = "Raffon Meadow", Title = "De Ragan's Nest", Init = new uint[] { 0x50006, 0x1, 0x400, 0x100, 0x1400 } },
             new Map { Id = "colony-grinder", Quest = 1100000, Zone = 11, Area = 2, MapId = 100, Music = 40, File = "xf_sn_cg0100_00", Name = "Grinder Room", Entry = 0, X = -2006.7f, Y = 0.0f, Z = 102.6f, Dir = 191.0f, Kind = "lobby", Menu = "Grinder Room", Title = "Grinder Room", Init = new uint[] { 0x400, 0x0, 0x0, 0x0, 0x1400 } },
+            new Map { Id = "colony-synthesis", Quest = 1100000, Zone = 12, Area = 2, MapId = 100, Music = 40, File = "xf_sn_cg0100_00", Name = "Synthesis Room", Entry = 0, X = -10.2f, Y = 0.0f, Z = 121.8f, Dir = 186.0f, Kind = "lobby", Menu = "Synthesis Room", Title = "Synthesis Room", Init = new uint[] { 0x400, 0x0, 0x0, 0x0, 0x1400 } },
         };
         /// <summary>sheets/music_tracks.json: every track sound.play_bgm can play (8202DAD8) and whether the beta holds its file.</summary>
         public static readonly MusicTrack[] MusicTracks =
@@ -206,6 +207,8 @@ namespace PsuServer.Generated
             new Exit { Id = "colony-weapons-back", Place = "colony-weapons", To = "colony-2", X = 0.0f, Z = 178.0f, Radius = 15.0f, Low = -10.0f, ToX = -290.0f, ToY = 80.0f, ToZ = -1217.0f, ToDir = 90.0f },
             new Exit { Id = "colony-grinder-door", Place = "colony-2", To = "colony-grinder", X = 225.0f, Z = -1511.0f, Radius = 12.0f, Low = 70.0f, ToX = -2006.7f, ToY = 0.0f, ToZ = 102.6f, ToDir = 191.0f },
             new Exit { Id = "colony-grinder-back", Place = "colony-grinder", To = "colony-2", X = -2000.0f, Z = 176.0f, Radius = 15.0f, Low = -10.0f, ToX = 190.0f, ToY = 80.0f, ToZ = -1511.0f, ToDir = 270.0f },
+            new Exit { Id = "colony-synthesis-door", Place = "colony-2", To = "colony-synthesis", X = 321.0f, Z = -1220.8f, Radius = 12.0f, Low = 70.0f, ToX = -10.2f, ToY = 0.0f, ToZ = 121.8f, ToDir = 186.0f },
+            new Exit { Id = "colony-synthesis-back", Place = "colony-synthesis", To = "colony-2", X = 0.0f, Z = 178.0f, Radius = 15.0f, Low = -10.0f, ToX = 290.0f, ToY = 80.0f, ToZ = -1220.8f, ToDir = 270.0f },
         };
         public static Door[] Doors =
         {

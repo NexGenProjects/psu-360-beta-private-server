@@ -433,6 +433,46 @@
    "dir": 270.0,
    "purpose": "South end of the Grinder Room's entrance corridor: back out to 2F's cross corridor, facing west",
    "source": "creator (2026-11-13): the 2F doorway they were last at (215.6, 80, -1511, 15:19 session) leads to the Grinder Room; Map Viewer: xf_sn_cg0100_00 at x -2006.7, y 23.8, z 102.6, facing 191. cg0100 collision: floor y 0 there; entrance corridor x -2016..-1982 up to z 180; 2F cross corridor floor ends at x 214."
+  },
+  {
+   "id": "colony-synthesis-door",
+   "place": "colony-2",
+   "at": [
+    321.0,
+    80.0,
+    -1220.8
+   ],
+   "radius": 12.0,
+   "low": 70.0,
+   "to": "colony-synthesis",
+   "arrive": [
+    -10.2,
+    0.0,
+    121.8
+   ],
+   "dir": 186.0,
+   "purpose": "East 2F doorway (mirror of the weapon shop's): warps into the Synthesis Room",
+   "source": "creator (2026-11-15): the 2F doorway they were last at (MATTHEW, 321.0, 80, -1220.8, facing 83) warps to the Synthesis Room; Map Viewer: xf_sn_cg0100_00 at x -10.2, y 24.0 (eye height), z 121.8, facing 186. cg0100 collision: floor y 0 there; middle room's entrance corridor x -17..18, z 89..190."
+  },
+  {
+   "id": "colony-synthesis-back",
+   "place": "colony-synthesis",
+   "at": [
+    0.0,
+    0.0,
+    178.0
+   ],
+   "radius": 15.0,
+   "low": -10.0,
+   "to": "colony-2",
+   "arrive": [
+    290.0,
+    80.0,
+    -1220.8
+   ],
+   "dir": 270.0,
+   "purpose": "South end of the Synthesis Room's entrance corridor: back out to the east 2F doorway, facing west",
+   "source": "creator (2026-11-15): the 2F doorway they were last at (MATTHEW, 321.0, 80, -1220.8, facing 83) warps to the Synthesis Room; Map Viewer: xf_sn_cg0100_00 at x -10.2, y 24.0 (eye height), z 121.8, facing 186. cg0100 collision: floor y 0 there; middle room's entrance corridor x -17..18, z 89..190."
   }
  ]
 }

@@ -650,6 +650,34 @@
    "title": "Grinder Room",
    "music": "guardians-city",
    "source": "creator (2026-11-13): the 2F doorway they were last at (215.6, 80, -1511, 15:19 session) leads to the Grinder Room; Map Viewer: xf_sn_cg0100_00 at x -2006.7, y 23.8, z 102.6, facing 191. cg0100 collision: floor y 0 there; entrance corridor x -2016..-1982 up to z 180; 2F cross corridor floor ends at x 214."
+  },
+  {
+   "id": "colony-synthesis",
+   "quest": 1100000,
+   "zone": 12,
+   "area": 2,
+   "map": 100,
+   "entry": 0,
+   "file": "xf_sn_cg0100_00",
+   "name": "Synthesis Room",
+   "spawn": [
+    -10.2,
+    0.0,
+    121.8
+   ],
+   "dir": 186.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Synthesis Room",
+   "title": "Synthesis Room",
+   "music": "guardians-city",
+   "source": "creator (2026-11-15): the 2F doorway they were last at (MATTHEW, 321.0, 80, -1220.8, facing 83) warps to the Synthesis Room; Map Viewer: xf_sn_cg0100_00 at x -10.2, y 24.0 (eye height), z 121.8, facing 186. cg0100 collision: floor y 0 there; middle room's entrance corridor x -17..18, z 89..190."
   }
  ]
 }
