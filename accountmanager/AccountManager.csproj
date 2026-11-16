@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>Player Account Manager</AssemblyName>
+    <RootNamespace>AccountManager</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>PSU Player Account Manager</Product>
+    <Nullable>disable</Nullable>
+    <DebugType>none</DebugType>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <!-- the server's MongoDB client, its deletions and its sheet constants, shared as they are -->
+    <Compile Include="..\server\Data\MongoLite.cs" Link="Shared\MongoLite.cs" />
+    <Compile Include="..\server\Data\AccountRemoval.cs" Link="Shared\AccountRemoval.cs" />
+    <Compile Include="..\server\Generated\Systems.g.cs" Link="Shared\Systems.g.cs" />
+    <Reference Include="System.Web.Extensions" />
+  </ItemGroup>
+</Project>
