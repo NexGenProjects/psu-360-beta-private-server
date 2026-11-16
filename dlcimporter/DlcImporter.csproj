@@ -18,6 +18,7 @@
     <Compile Include="..\viewer\BlowfishTables.cs" Link="Shared\BlowfishTables.cs" />
     <!-- the textures are read back the way the viewers read them -->
     <Compile Include="..\viewer\Model.cs" Link="Shared\Model.cs" />
+    <Compile Include="..\viewer\PspMaps.cs" Link="Shared\PspMaps.cs" />
     <!-- what it imports and how: the sheet itself (sheets/dlc_import.json) -->
     <EmbeddedResource Include="..\sheets\dlc_import.json" LogicalName="dlc_import.json" />
     <!-- ADX read back the way the Music Inspector reads it -->

@@ -349,6 +349,9 @@ namespace MissionImporter
                 foreach (var p in Directory.GetFiles(dir, "xf_sn_*.nbl").OrderBy(x => x)) mapFiles.Add((p, Path.GetFileNameWithoutExtension(p), folder));
             }
             pspMaps = PspMaps.List(data);
+            pspInstalled = PspMaps.InstalledMaps(data);
+            var copies = new HashSet<string>(pspInstalled.Values.Select(v => v.Path), StringComparer.OrdinalIgnoreCase);
+            mapFiles.RemoveAll(f => copies.Contains(f.Path));      // the PSP maps the DLC Importer put in Scene/Scene2: listed under PSP DLC Maps
             string devDir = Directory.Exists(Path.Combine(here, "..", "dev")) && !File.Exists(Path.Combine(here, "Missions.json")) ? Path.Combine(here, "..", "dev") : here;
             if (!File.Exists(Path.Combine(devDir, "Missions.json")) && Directory.Exists(Path.Combine(Path.GetDirectoryName(data.TrimEnd('\\')) ?? "", "dev"))) devDir = here;
             var notes = MissionData.LoadReference(devDir);
@@ -470,9 +473,11 @@ namespace MissionImporter
             var psp = new TreeNode(PspFolder);
             foreach (var m in pspMaps)
             {
-                string label = m.Label + "  (" + Path.GetFileNameWithoutExtension(m.File) + ")";
+                bool inGame = pspInstalled.TryGetValue(m.Rel, out var inst);
+                string label = inGame ? inst.Name.Replace("xf_sn_", "").Replace("_00", "") + "  " + m.Label : m.Label + "  (" + Path.GetFileNameWithoutExtension(m.File) + ", not in the game's map folder)";
                 if (q.Length > 0 && !label.ToLowerInvariant().Contains(q)) continue;
-                psp.Nodes.Add(new TreeNode(label) { Tag = new MapItem { Path = m.Path, File = Path.GetFileNameWithoutExtension(m.File), Text = label, Psp = true } });
+                psp.Nodes.Add(new TreeNode(label) { Tag = inGame ? new MapItem { Path = inst.Path, File = inst.Name, Text = label, Psp = true, InGame = true, Area = m.Area }
+                    : new MapItem { Path = m.Path, File = Path.GetFileNameWithoutExtension(m.File), Text = label, Psp = true, Area = m.Area } });
             }
             game.Text = BaseFolder + " (" + game.Nodes.Count + ")";
             psp.Text = PspFolder + " (" + psp.Nodes.Count + ")";
@@ -488,8 +493,12 @@ namespace MissionImporter
 
         const string BaseFolder = "PSU Demo Base Game", PspFolder = "PSP DLC Maps";
         List<PspMaps.Entry> pspMaps = new List<PspMaps.Entry>();
+        Dictionary<string, PspMaps.Installed> pspInstalled = new Dictionary<string, PspMaps.Installed>();
 
-        sealed class MapItem { public string Path, File, Text; public bool Psp; public override string ToString() => Text; }
+        /// <summary>A map in the list. Psp: a PSP DLC map; InGame: the DLC Importer put it in the game's map folder (xf_sn_&lt;area&gt;&lt;number&gt;_00), so it can be a block.</summary>
+        sealed class MapItem { public string Path, File, Text, Area; public bool Psp, InGame; public override string ToString() => Text; }
+
+        static string Capital(string s) => s.Length == 0 ? s : char.ToUpperInvariant(s[0]) + s.Substring(1);
 
         static string AreaName(string code)
         {
@@ -506,6 +515,8 @@ namespace MissionImporter
             var hit = mapFiles.FirstOrDefault(m => m.File == file);
             if (hit.Path == null)
             {
+                var inGame = pspInstalled.Values.FirstOrDefault(v => v.Name == file);
+                if (inGame != null) return MapData.Load(inGame.Path);
                 var psp = pspMaps.FirstOrDefault(m => Path.GetFileNameWithoutExtension(m.File) == file);
                 return psp == null ? null : MapData.Load(psp.Path);
             }
@@ -616,13 +627,13 @@ namespace MissionImporter
         {
             if (current == null) NewMission();
             if (!(maps.SelectedNode?.Tag is MapItem mi)) return;
-            if (mi.Psp) { Say("PSP DLC maps can be looked at here, but the game can't load them in a mission yet: their map files still have to be put into the game's map folder."); return; }
+            if (mi.Psp && !mi.InGame) { Say("This PSP map isn't in the game's map folder yet: run the DLC Importer (dev folder) once, and it puts every PSP map there."); return; }
             var b = new Block { Map = mi.File, Title = "Block " + (current.Blocks.Count + 1) };
             if (MissionData.MapSpawns.TryGetValue(mi.File, out var sp)) { b.X = sp.X; b.Y = sp.Y; b.Z = sp.Z; b.Facing = sp.Facing; b.SpawnFrom = "found: " + sp.Name + " starts players here"; }
             else b.SpawnFrom = "not found in the map file: click Player spawn, then the map";
             var prev = current.Blocks.LastOrDefault();
             if (prev != null) b.Music = prev.Music;
-            if (string.IsNullOrEmpty(current.Location)) current.Location = MissionData.MapNames.TryGetValue(mi.File, out var n) ? n : AreaName(mi.File.Substring(6, 2));
+            if (string.IsNullOrEmpty(current.Location)) current.Location = MissionData.MapNames.TryGetValue(mi.File, out var n) ? n : mi.Psp ? Capital(PspMaps.AreaName(mi.Area ?? "") ?? "PSP area") : AreaName(mi.File.Substring(6, 2));
             current.Blocks.Add(b);
             RefreshBlocks();
             blocks.SelectedIndex = current.Blocks.Count - 1;

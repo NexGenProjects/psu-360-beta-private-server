@@ -22,7 +22,7 @@ namespace NpcViewer
     /// big-endian words with the package's own key, body uncompressed: 113 of the beta's own 508 are). Each is read back with the viewers' reader and
     /// must give the same names and contents. The files inside are kept as they are (the formats rows say which the 360 can use as they are).
     ///
-    /// usage: "DLC Importer.exe" [source id, psp by default] [game content folder: the one holding DATA and "DLC Importer"] [--only text] [--dry]
+    /// usage: "DLC Importer.exe" [source id, psp by default] [game content folder: the one holding DATA and "DLC Importer"] [--only text] [--dry] [--maps: only put the imported maps in the game's map folders]
     /// With no folder it looks for the content folder beside the game (the exe sits in the game folder's dev).
     /// </summary>
     static class Program
@@ -64,8 +64,17 @@ namespace NpcViewer
             var src = sources.FirstOrDefault(s => (string)s["id"] == id) ?? throw new Exception("no source " + id + " in the importer's sheet");
             if ((string)src["status"] != "imports") throw new Exception(src["name"] + " is not imported yet (its row says \"" + src["status"] + "\")");
             string game = pos.Count > 1 ? pos[1] : FindContent();
+            string data = Path.Combine(game, "DATA");
+            if (args.Contains("--maps"))            // only put the imported PSP maps in the game's map folders again
+            {
+                Console.WriteLine(new JavaScriptSerializer().Serialize(MapInstall.Run(data, (object[])sheet["map_install"], dry)));
+                Pause(args);
+                return 0;
+            }
             Console.WriteLine("Importing " + src["name"] + " from " + Path.Combine(game, (string)src["input"]));
             var summary = ImportPsp(src, game, only, dry, (object[])sheet["formats"]);
+            if (only == null && (string)src["id"] == "psp")
+                foreach (var kv in MapInstall.Run(data, (object[])sheet["map_install"], dry)) summary[kv.Key] = kv.Value;
             Console.WriteLine(new JavaScriptSerializer().Serialize(summary));
             Pause(args);
             return 0;

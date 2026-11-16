@@ -202,12 +202,14 @@ namespace NpcViewer
                     foreach (var o in js.Deserialize<List<Dictionary<string, object>>>(File.ReadAllText(mapsJson))) used[o["file"].ToString()] = o;
             }
             catch (Exception) { }
+            var copies = new HashSet<string>(PspMaps.InstalledMaps(data).Values.Select(v => v.Path), StringComparer.OrdinalIgnoreCase);    // PSP maps the DLC Importer put in Scene/Scene2: shown in the PSP group
             foreach (var folder in new[] { "Scene", "Scene2", "Object" })
             {
                 string dir = Path.Combine(data, folder);
                 if (!Directory.Exists(dir)) continue;
                 foreach (var path in Directory.GetFiles(dir, folder == "Object" ? "xf_ob_*.nbl" : "xf_sn_*.nbl").OrderBy(p => p))
                 {
+                    if (copies.Contains(path)) continue;
                     var row = new MapRow { Path = path, File = Path.GetFileNameWithoutExtension(path), Folder = folder };
                     if (used.TryGetValue(row.File, out var u))
                     {
@@ -281,8 +283,9 @@ namespace NpcViewer
         /// </summary>
         static void AddPspMaps(string data, List<MapRow> rows)
         {
+            var inGame = PspMaps.InstalledMaps(data);
             foreach (var e in PspMaps.List(data))
-                rows.Add(new MapRow { Path = e.Path, File = e.File, Folder = "DLC-PSP", Psp = true, Label = e.Label });
+                rows.Add(new MapRow { Path = e.Path, File = inGame.TryGetValue(e.Rel, out var v) ? v.Name : e.File, Folder = "DLC-PSP", Psp = true, Label = e.Label });
         }
 
         /// <summary>What a PC map holds, from its shapes' names (the PC version's own words for its rooms).</summary>

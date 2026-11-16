@@ -20,8 +20,54 @@ namespace MissionImporter
         static float Dist(float ax, float az, float bx, float bz) => (float)Math.Sqrt((ax - bx) * (ax - bx) + (az - bz) * (az - bz));
 
         /// <summary>Route points that have floor under them, with that floor's height.</summary>
-        static List<(float X, float Y, float Z)> Points(MapData md) =>
-            md.Route.Select(r => (r.X, md.FloorNear(r.X, r.Z, r.Y) ?? float.NaN, r.Z)).Where(p => !float.IsNaN(p.Item2)).ToList();
+        static List<(float X, float Y, float Z)> Points(MapData md)
+        {
+            var pts = md.Route.Select(r => (r.X, md.FloorNear(r.X, r.Z, r.Y) ?? float.NaN, r.Z)).Where(p => !float.IsNaN(p.Item2)).ToList();
+            return pts.Count >= 5 ? pts : FloorPoints(md);
+        }
+
+        static readonly Dictionary<MapData, List<(float X, float Y, float Z)>> floorPoints = new Dictionary<MapData, List<(float, float, float)>>();
+
+        /// <summary>
+        /// A map with no walking routes (most PSP maps): open floor on a grid (at most 48 x 48), the biggest stretch players can walk across (neighbours
+        /// within a step, 15, of each other), so the helpers place things on the ground players reach from each other.
+        /// </summary>
+        static List<(float X, float Y, float Z)> FloorPoints(MapData md)
+        {
+            if (floorPoints.TryGetValue(md, out var have)) return have;
+            var best = new List<(float, float, float)>();
+            if (md.Tris.Count > 0 && md.MaxX > md.MinX && md.MaxZ > md.MinZ)
+            {
+                float step = Math.Max(30f, Math.Max(md.MaxX - md.MinX, md.MaxZ - md.MinZ) / 48f);
+                int nx = (int)((md.MaxX - md.MinX) / step) + 1, nz = (int)((md.MaxZ - md.MinZ) / step) + 1;
+                var y = new float?[nx, nz];
+                for (int i = 0; i < nx; i++)
+                    for (int j = 0; j < nz; j++)
+                        if (md.Open(md.MinX + i * step, md.MinZ + j * step, 12, out float fy)) y[i, j] = fy;
+                var seen = new bool[nx, nz];
+                for (int i = 0; i < nx; i++)
+                    for (int j = 0; j < nz; j++)
+                    {
+                        if (y[i, j] == null || seen[i, j]) continue;
+                        var part = new List<(float, float, float)>();
+                        var todo = new Stack<(int, int)>();
+                        todo.Push((i, j)); seen[i, j] = true;
+                        while (todo.Count > 0)
+                        {
+                            var (a, b) = todo.Pop();
+                            part.Add((md.MinX + a * step, y[a, b].Value, md.MinZ + b * step));
+                            foreach (var (da, db) in new[] { (1, 0), (-1, 0), (0, 1), (0, -1) })
+                            {
+                                int c = a + da, d = b + db;
+                                if (c < 0 || d < 0 || c >= nx || d >= nz || seen[c, d] || y[c, d] == null || Math.Abs(y[c, d].Value - y[a, b].Value) > 15) continue;
+                                seen[c, d] = true; todo.Push((c, d));
+                            }
+                        }
+                        if (part.Count > best.Count) best = part;
+                    }
+            }
+            return floorPoints[md] = best;
+        }
 
         /// <summary>A spawn for a block whose map has none: the route point farthest from the middle of the routes (an end of the map).</summary>
         public static bool Spawn(Block b, MapData md)
@@ -33,7 +79,7 @@ namespace MissionImporter
             var toward = pts.OrderBy(p => Dist(p.X, p.Z, mx, mz)).First();
             b.X = end.X; b.Y = end.Y; b.Z = end.Z;
             b.Facing = (float)(Math.Atan2(toward.X - end.X, toward.Z - end.Z) * 180 / Math.PI + 360) % 360;
-            b.SpawnFrom = "suggested: an end of the map's walking routes (the map file has no spawn)";
+            b.SpawnFrom = md.Route.Count >= 5 ? "suggested: an end of the map's walking routes (the map file has no spawn)" : "suggested: an edge of the map's biggest walkable floor (it has no walking routes)";
             return true;
         }
 

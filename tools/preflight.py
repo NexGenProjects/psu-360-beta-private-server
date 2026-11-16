@@ -769,6 +769,20 @@ outs = [r['out'] for r in dlc['sources']]
 for o in set(outs):
     if outs.count(o) > 1 or '/' in o or chr(92) in o or '..' in o:
         problems.append('dlc_import / sources / out: %s (one folder of its own a source, inside DATA)' % o)
+# PSP map install: the game's area table (8271AC18) says which folder each code reads from; every PSP area a row, numbers 4 digits
+_scene = {'99', '00', 'cg', 'cx', 'cy', 'cz', 'sn', 'sp', 'ss', 'sb', 'mf'}
+_scene2 = {'sf', 'sc', 'mc', 'sl', 'sk', 'si', 'st', 'sm', 'sv', 'sd', 'sr', 'cm', 'bs'}
+for r in dlc.get('map_install', []):
+    for c in ('psp_area', 'label', 'game_area', 'folder', 'first_number', 'status'):
+        if r.get(c) in (None, ''):
+            problems.append('dlc_import / map_install / %s / %s: empty' % (r.get('psp_area'), c))
+    want = 'Scene' if r.get('game_area') in _scene else 'Scene2' if r.get('game_area') in _scene2 else None
+    if want is None or r.get('folder') != want:
+        problems.append('dlc_import / map_install / %s: area %s reads from %s, not %s' % (r.get('psp_area'), r.get('game_area'), want, r.get('folder')))
+    if not 1 <= r.get('first_number', 0) <= 9000:
+        problems.append('dlc_import / map_install / %s / first_number: 1-9000' % r.get('psp_area'))
+if dlc.get('map_install') and not any(r['psp_area'] == 'other' for r in dlc['map_install']):
+    problems.append('dlc_import / map_install: no "other" row for maps with no area')
 # map tables: every cell filled, and the converter (dlcimporter/Tables.cs) converts exactly these rows
 import re as _re
 _tables = open(os.path.join(ROOT, 'dlcimporter', 'Tables.cs'), encoding='utf-8').read() if 'ROOT' in globals() else ''

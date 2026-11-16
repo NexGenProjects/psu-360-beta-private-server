@@ -1,5 +1,5 @@
 {
- "about": "The DLC importer (dlcimporter/ (DLC Importer.exe), creator 2026-11-14: import the Phantasy Star Portable content into DATA/DLC-PSP, converted to the 360's file format, never overwriting the game's own data; the tool is to take the next PSP-type import too, and later the 360 full game and Ambition of the Illuminus). sources: one row a game the importer can read. formats: one row a kind of file inside them, and what the importer does with it. Every source writes only inside its own out folder under the game's DATA.",
+ "about": "The DLC importer (dlcimporter/ (DLC Importer.exe), creator 2026-11-14: import the Phantasy Star Portable content into DATA/DLC-PSP, converted to the 360's file format, never overwriting the game's own data; the tool is to take the next PSP-type import too, and later the 360 full game and Ambition of the Illuminus). sources: one row a game the importer can read. formats: one row a kind of file inside them, and what the importer does with it. Every source writes only inside its own out folder under the game's DATA. map_install: one row a PSP area (its backdrop's first two letters): the game's area code it goes in as (the area table at 8271AC18, rows of 0x14, +7 = 1: DATA/Scene2) and the folder that code reads from; each converted PSP map is copied there as xf_sn_<area><number>_00.nbl, numbers from first_number up that no file of the game has, kept from import to import in DLC-PSP/maps.json; a file the importer didn't write is never replaced. sa (the desert crater) has no code of its own in the beta's table, so it goes in as sd.",
  "sources": [
   {
    "id": "psp",
@@ -277,6 +277,120 @@
    "numbers_16bit": "none",
    "single_bytes": "none",
    "check": "Tables.Check: pointers inside the file",
+   "status": "done"
+  }
+ ],
+ "map_install": [
+  {
+   "psp_area": "sf",
+   "label": "green plains",
+   "game_area": "sf",
+   "folder": "Scene2",
+   "first_number": 7001,
+   "status": "done"
+  },
+  {
+   "psp_area": "sk",
+   "label": "red-leaf forest",
+   "game_area": "sk",
+   "folder": "Scene2",
+   "first_number": 7001,
+   "status": "done"
+  },
+  {
+   "psp_area": "sr",
+   "label": "spiked caverns",
+   "game_area": "sr",
+   "folder": "Scene2",
+   "first_number": 7001,
+   "status": "done"
+  },
+  {
+   "psp_area": "sn",
+   "label": "ship",
+   "game_area": "sn",
+   "folder": "Scene",
+   "first_number": 7001,
+   "status": "done"
+  },
+  {
+   "psp_area": "sd",
+   "label": "desert",
+   "game_area": "sd",
+   "folder": "Scene2",
+   "first_number": 7001,
+   "status": "done"
+  },
+  {
+   "psp_area": "sa",
+   "label": "desert crater",
+   "game_area": "sd",
+   "folder": "Scene2",
+   "first_number": 7001,
+   "status": "done"
+  },
+  {
+   "psp_area": "si",
+   "label": "dense forest",
+   "game_area": "si",
+   "folder": "Scene2",
+   "first_number": 7001,
+   "status": "done"
+  },
+  {
+   "psp_area": "sl",
+   "label": "factory",
+   "game_area": "sl",
+   "folder": "Scene2",
+   "first_number": 7001,
+   "status": "done"
+  },
+  {
+   "psp_area": "sp",
+   "label": "space station",
+   "game_area": "sp",
+   "folder": "Scene",
+   "first_number": 7001,
+   "status": "done"
+  },
+  {
+   "psp_area": "sc",
+   "label": "train",
+   "game_area": "sc",
+   "folder": "Scene2",
+   "first_number": 7001,
+   "status": "done"
+  },
+  {
+   "psp_area": "st",
+   "label": "red block halls",
+   "game_area": "st",
+   "folder": "Scene2",
+   "first_number": 7001,
+   "status": "done"
+  },
+  {
+   "psp_area": "sm",
+   "label": "dark highlands",
+   "game_area": "sm",
+   "folder": "Scene2",
+   "first_number": 7001,
+   "status": "done"
+  },
+  {
+   "psp_area": "mc",
+   "label": "mushroom forest",
+   "game_area": "mc",
+   "folder": "Scene2",
+   "first_number": 7001,
+   "status": "done"
+  },
+  {
+   "psp_area": "other",
+   "label": "a map whose backdrop names no area",
+   "game_area": "sn",
+   "folder": "Scene",
+   "first_number": 7001,
    "status": "done"
   }
  ]
