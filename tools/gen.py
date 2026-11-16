@@ -201,7 +201,9 @@ def gen_game_patch():
     for r in patch_rows():
         out.append('            new Entry { Id = %s, Type = %s, Address = %s, Value = %s, MaxLen = %d, Purpose = %s },' % (
             cs_str(r['id']), cs_str(r['type']), r['address'], cs_str(r['value']), r['max_len'], cs_str(r['purpose'])))
-    out += ['        };', '    }', '}']
+    import base64
+    out += ['        };', '        /// <summary>The whole patch file (dist/pkg/patches), base64: the Game Launcher of a joiner takes it from the host (psu/game-patch).</summary>',
+            '        public const string TomlBase64 = "%s";' % base64.b64encode(gen_patch_toml().encode('utf-8')).decode('ascii'), '    }', '}']
     return '\n'.join(out) + '\n'
 
 
@@ -417,6 +419,7 @@ def gen_zones():
         out.append('            new StackLimit { Id = %s, Prefix = %s, Max = %d, NewStack = %s },' % (cs_str(r['id']), cs_str(r['item']), r['max'], str(r['new_stack']).lower()))
     out += ['        };', '        public const double GrindChanceWaitSeconds = %s;' % repr(float(load('grind_rates.json')['chance_wait_seconds']))]
     gr = load('grind_rates.json')
+    out += ['        public const double GrindBagRefreshSeconds = %s;' % repr(float(gr['bag_refresh_seconds'])), '        public const double ShopBagRefreshSeconds = %s;' % repr(float(gr['shop_refresh_seconds']))]
     out += ['        public const double GrindCriticalPercent = %s;' % repr(float(gr['critical_percent'])),
             '        public const int GrindCriticalLimit = %d, GrindCriticalAtpTimes = %d, GrindCriticalElementPercent = %d;' % (gr['critical_limit'], gr['critical_atp_times'], gr['critical_element_percent'])]
     out += ['        public static readonly GrindRate[] GrindRates =', '        {']

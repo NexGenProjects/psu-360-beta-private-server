@@ -138,7 +138,8 @@ namespace PsuServer.Servers
                 lock (players) text = players.TryGetValue(host, out var p) ? p : players.Values.LastOrDefault() ?? "{}";
             }
             text = text.Replace("{client_ip}", remote).Replace("{server_ip}", local)
-                       .Replace("{in_lobby}", InLobby != null && InLobby(remote) ? "true" : "false");
+                       .Replace("{in_lobby}", InLobby != null && InLobby(remote) ? "true" : "false")
+                       .Replace("{game_patch}", Generated.GamePatch.TomlBase64);
             var bytes = Encoding.UTF8.GetBytes(text);
             string reason = status == 200 ? "OK" : status == 201 ? "Created" : "Status";
             var head = "HTTP/1.1 " + status + " " + reason + "\r\nContent-Type: application/json\r\nContent-Length: " + bytes.Length + "\r\nConnection: keep-alive\r\n\r\n";

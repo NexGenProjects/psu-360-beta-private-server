@@ -16,6 +16,7 @@ namespace PsuServer.Generated
             new Route { Id = "deletemyprofiles", Method = "GET", Path = "players/deletemyprofiles", Status = 200, Body = "{\"deleted\":[]}" },
             new Route { Id = "deletesessions", Method = "DELETE", Path = "DeleteSessions*", Status = 200, Body = "{}" },
             new Route { Id = "in-lobby", Method = "GET", Path = "psu/in-lobby", Status = 200, Body = "{\"inLobby\":{in_lobby}}" },
+            new Route { Id = "game-patch", Method = "GET", Path = "psu/game-patch", Status = 200, Body = "{\"toml64\":\"{game_patch}\"}" },
             new Route { Id = "post-fallback", Method = "POST", Path = "*", Status = 201, Body = "{}" },
             new Route { Id = "fallback", Method = "ANY", Path = "*", Status = 200, Body = "{}" },
         };

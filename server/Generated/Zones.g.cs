@@ -2416,6 +2416,8 @@ namespace PsuServer.Generated
             new StackLimit { Id = "trimate", Prefix = "03010200", Max = 25, NewStack = false },
         };
         public const double GrindChanceWaitSeconds = 0.0;
+        public const double GrindBagRefreshSeconds = 2.0;
+        public const double ShopBagRefreshSeconds = 1.5;
         public const double GrindCriticalPercent = 1.0;
         public const int GrindCriticalLimit = 15, GrindCriticalAtpTimes = 2, GrindCriticalElementPercent = 2;
         public static readonly GrindRate[] GrindRates =

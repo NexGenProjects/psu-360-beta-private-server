@@ -14,7 +14,7 @@ import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHEETS = os.path.join(ROOT, 'sheets')
-PLACEHOLDERS = {'{server}', '{patch_port}', '{login_port}', '{api_port}', '{title}', '{client_ip}', '{server_ip}', '{player}', '{in_lobby}'}
+PLACEHOLDERS = {'{server}', '{patch_port}', '{login_port}', '{api_port}', '{title}', '{client_ip}', '{server_ip}', '{player}', '{in_lobby}', '{game_patch}'}
 TYPES = {'u8': 1, 'u16': 2, 'u32': 4, 'u16be': 2, 'u32be': 4, 'f32': 4}
 problems = []
 
@@ -285,6 +285,9 @@ for r in consumables['rows']:
     if r['heal'] < 1 or r['percent'] and r['heal'] > 100:
         problems.append('consumables / %s / heal: from 1, at most 100 as a percent' % r['id'])
 grinds = load('grind_rates.json')
+for _k in ('bag_refresh_seconds', 'shop_refresh_seconds'):
+    if not isinstance(grinds.get(_k), (int, float)) or not 0.5 <= grinds[_k] <= 10:
+        problems.append('grind_rates / %s: 0.5 to 10 seconds' % _k)
 check_columns(grinds, 'grind_rates')
 if not isinstance(grinds.get('chance_wait_seconds'), (int, float)) or not 0 <= grinds['chance_wait_seconds'] <= 20:
     problems.append('grind_rates / chance_wait_seconds: 0 to 20 seconds')

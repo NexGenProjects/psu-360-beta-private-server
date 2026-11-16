@@ -132,6 +132,7 @@ namespace PsuServer.Servers
                 handlers["0A09"] = (s, p) => s.Lobby?.GrindQuestion(s, p);
                 handlers["0109"] = (s, p) => SavePalette(s, p);
                 Lobby.Reload = ReloadHere;
+                Lobby.ReloadLater = ReloadLater;
                 handlers["0106"] = (s, p) => s.Lobby?.PickUp(s, p);
                 handlers["1A01"] = (s, p) => s.Lobby?.ShopTalk(s, p);
                 handlers["010A"] = (s, p) => s.Lobby?.Shop(s, p);
@@ -317,7 +318,7 @@ namespace PsuServer.Servers
             Session s;
             lock (sessions) if (!sessions.TryGetValue(c, out s)) return;
             string cmd = R.Cmd(p);
-            if (handlers.TryGetValue(cmd, out var h)) h(s, p);
+            if (handlers.TryGetValue(cmd, out var h)) lock (s) h(s, p);      // one packet of a player at a time, and not during a timed bag reload (ReloadLater)
             else Log.Info(c.Name + " unhandled " + cmd + " (" + p.Length + " bytes)");
         }
 
@@ -676,6 +677,26 @@ namespace PsuServer.Servers
             s.Conn.Send(UniChange.Build(s.Gid, s.Gid));
             s.BagHeld = false;              // the trip makes a new player with an empty bag
             SendCharacter(s);
+        }
+
+        /// <summary>
+        /// The same spot again after <paramref name="seconds"/>, for a fresh bag (grind_rates bag_refresh_seconds: during a grind's result animation),
+        /// when the player is still in the same place and the bag is still stale; anything that sent the bag meanwhile makes it a no-op.
+        /// </summary>
+        void ReloadLater(Session s, double seconds)
+        {
+            var where = s.Lobby;
+            System.Threading.Tasks.Task.Delay(TimeSpan.FromSeconds(seconds)).ContinueWith(_ =>
+            {
+                try
+                {
+                    bool here;
+                    lock (sessions) here = sessions.ContainsValue(s) && s.Character != null;
+                    lock (s)
+                        if (here && s.Lobby != null && s.Lobby == where && s.BagHeld && s.BagStale) ReloadHere(s);
+                }
+                catch (Exception e) { Log.Info(s.Conn.Name + "'s bag reload didn't happen: " + e.Message); }
+            });
         }
 
         /// <summary>The bag changed under a city player whose game already holds it (a disk learned, a refused drop): the same place again, at the same spot. The trip makes a new player, which takes the bag without keeping the old copy.</summary>

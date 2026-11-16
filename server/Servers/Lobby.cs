@@ -846,7 +846,6 @@ namespace PsuServer.Servers
             if (why != null)
             {
                 Log.Info(c.Name + " can't grind " + (weapon?.Name ?? "slot " + ItemAction.Arg2(p)) + " with " + (material?.Name ?? "item " + ItemAction.ItemId(p).ToString("x")) + ": " + why + "; the bag goes again");
-                if (!BagSoon(s)) SendBag(s);          // the game takes the material off its own bag at any answer
             }
             else
             {
@@ -869,10 +868,10 @@ namespace PsuServer.Servers
             }
             var block = weapon != null ? BagFile.WireBlock(c, weapon) : new byte[GrindResult.WeaponSize];
             s.Conn.Send(GrindResult.Build(s.Lid, s.Gid, s.Gid, s.Lid, ItemAction.Slot(p), (byte)(success ? 1 : 0), ItemAction.ItemId(p), block));
+            BagAfterGrind(s);          // the game takes the material (and a broken weapon) off its own bag at any answer: the saved bag goes during the animation
             if (critical)
             {
                 Say(s, "Critical success! " + weapon.Name + " +" + weapon.Grind + ": its limit is now +" + BagFile.MaxGrind(weapon) + (BagFile.MeleeWithElement(weapon) ? ", element " + BagFile.ElementPercent(weapon) + "%" : "") + ".");
-                if (!BagSoon(s)) SendBag(s);        // the new limit is in the item's details, which only the bag carries
             }
         }
 
@@ -925,6 +924,7 @@ namespace PsuServer.Servers
             s.Conn.Send(ShopReply.Build(s.Lid, s.Gid, s.Gid, s.Lid, ShopBuy, 0, (byte)count, 0, (uint)index, tail));
             SendMoney(s);
             storage.Save(s.Account);
+            BagSoon(s, Zones.ShopBagRefreshSeconds);      // creator 2026-11-15: bought items didn't show in the bag; the fresh bag goes once the player steps away (grind_rates shop_refresh_seconds)
             Log.Info(s.Character.Name + " bought " + item.Name + " x" + count + " for " + cost + " Meseta");
             Melty.Pass("shop-bought");
         }
@@ -943,6 +943,7 @@ namespace PsuServer.Servers
             if (left > 0) GiveItem(s, (uint)item.Code, item.Name, left);
             SendMoney(s);
             storage.Save(s.Account);
+            BagSoon(s, Zones.ShopBagRefreshSeconds);      // what's left of a stack moves to the end of the server's bag: the fresh bag goes once the player steps away
             Log.Info(s.Character.Name + " sold " + item.Name + " x" + count + " for " + sell * count + " Meseta");
         }
 
@@ -1096,12 +1097,27 @@ namespace PsuServer.Servers
         /// A disk in a city: its new bag (a reload of the same spot, SendBag) waits until the player moves 2.5 s after the last disk, so a row
         /// of disks reloads once (creator 2026-11-13: six Fury disks at the GRM shop, six loading screens). False where the bag can't go now.
         /// </summary>
-        bool BagSoon(Session s)
+        bool BagSoon(Session s, double seconds = LearnSettleSeconds)
         {
             if (!s.BagHeld || map.Kind == ZoneFiles.MissionKind || Reload == null) return false;
             s.BagStale = true;
-            s.BagDueAt = DateTime.UtcNow.AddSeconds(LearnSettleSeconds);
+            s.BagDueAt = DateTime.UtcNow.AddSeconds(seconds);
             return true;
+        }
+
+        /// <summary>Set by the game server: the same spot again after some seconds, if the bag is still stale (GameProtocolServer.ReloadLater).</summary>
+        public static Action<Session, double> ReloadLater;
+
+        /// <summary>
+        /// A grind answered (creator 2026-11-15: 'save the changes then refresh it while its doing the animation'): the game takes the grinder and a broken
+        /// weapon off its own bag by slot (82359978), so its slots drift from the server's; the same spot reloads during the result animation with the saved bag.
+        /// </summary>
+        void BagAfterGrind(Session s)
+        {
+            if (!s.BagHeld || map.Kind == ZoneFiles.MissionKind || ReloadLater == null) { if (!BagSoon(s)) SendBag(s); return; }
+            s.BagStale = true;
+            s.BagDueAt = null;
+            ReloadLater(s, Zones.GrindBagRefreshSeconds);
         }
 
         const double LearnSettleSeconds = 2.5;

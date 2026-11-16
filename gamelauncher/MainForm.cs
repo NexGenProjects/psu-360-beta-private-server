@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
@@ -172,7 +173,33 @@ namespace GameLauncher
             Busy(true);
             updateCheck = new LocalUpdateCheck();
             if (!updateCheck.Start(Ports.Patch)) { updateCheck = null; Say("The update check is already answered on this PC."); }
+            Say(TakeHostPatch(ip));
             LaunchGame(ip, "Joining " + typed + " (" + ip + ")");
+        }
+
+        /// <summary>
+        /// Before joining, the host's game patch file (its server's psu/game-patch) replaces this PC's, so every player's game has the same
+        /// patches as the host's (creator 2026-11-15: other players got the grinder's wrong manufacturer error, a patch their copy didn't have yet).
+        /// </summary>
+        static string TakeHostPatch(string server)
+        {
+            try
+            {
+                var req = (System.Net.HttpWebRequest)System.Net.WebRequest.Create("http://" + server + ":" + Ports.Api + "/psu/game-patch");
+                req.Timeout = 4000; req.ReadWriteTimeout = 4000;
+                string body;
+                using (var r = req.GetResponse()) using (var sr = new StreamReader(r.GetResponseStream())) body = sr.ReadToEnd();
+                var d = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<Dictionary<string, object>>(body);
+                if (d == null || !d.TryGetValue("toml64", out var v) || !(v is string b64) || b64.Length == 0) return "The host's server is older and has no game patch to share; using this PC's.";
+                var toml = Convert.FromBase64String(b64);
+                if (!System.Text.Encoding.UTF8.GetString(toml).Contains("[[patch")) return "The host's game patch looked wrong; using this PC's.";
+                string file = Path.Combine(Paths.GameDir, "patches", "534507E9 - PSU Private Server.patch.toml");
+                if (File.Exists(file) && File.ReadAllBytes(file).SequenceEqual(toml)) return "Game patch: the same as the host's.";
+                Directory.CreateDirectory(Path.GetDirectoryName(file));
+                File.WriteAllBytes(file, toml);
+                return "Game patch: took the host's.";
+            }
+            catch (Exception e) { return "Could not get the host's game patch (" + e.Message + "); using this PC's."; }
         }
 
         void LaunchGame(string server, string what)

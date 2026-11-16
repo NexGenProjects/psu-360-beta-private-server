@@ -83,6 +83,14 @@
       "source": "our own: lets a joiner's launcher confirm it reached the host's lobby"
     },
     {
+      "id": "game-patch",
+      "method": "GET",
+      "path": "psu/game-patch",
+      "status": 200,
+      "body": "{\"toml64\":\"{game_patch}\"}",
+      "source": "our own (creator 2026-11-15: other players got the wrong manufacturer error at the grinder): a joiner's Game Launcher takes the host's game patch file before it starts the game, so every player has the same patches"
+    },
+    {
       "id": "post-fallback",
       "method": "POST",
       "path": "*",
