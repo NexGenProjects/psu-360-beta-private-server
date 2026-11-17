@@ -192,7 +192,7 @@ namespace PsuServer.Servers
             s.AreaNb++;
             s.LoadAnswered = false;
             s.Conn.Send(LoadEnd.Build(lid, gid, s.AreaNb));
-            StartZone(s, lid, gid);
+            StartZone(s, lid, gid, map.Kind == ZoneFiles.MissionKind && map.Zone > 0);
             s.HasPosition = true;
             foreach (var o in others)
             {
@@ -205,10 +205,11 @@ namespace PsuServer.Servers
         }
 
         /// <summary>The loading screen ends at 0236 (82165E50: objects on, the player can move). It goes packets.json hold_ms after the rest of the load, unless the player has gone somewhere else by then.</summary>
-        public static void StartZone(Session s, ushort lid, uint gid)
+        public static void StartZone(Session s, ushort lid, uint gid, bool laterBlock = false)
         {
             uint area = s.AreaNb;
-            System.Threading.Tasks.Task.Delay(ZoneStart.HoldMs).ContinueWith(_ => { lock (s) if (s.AreaNb == area) s.Conn.Send(ZoneStart.Build(lid, gid)); });
+            int hold = laterBlock ? ZoneStart.BlockHoldMs : ZoneStart.HoldMs;     // block to block a second longer (creator 2026-11-16: so no handshakes are missed)
+            System.Threading.Tasks.Task.Delay(hold).ContinueWith(_ => { lock (s) if (s.AreaNb == area) s.Conn.Send(ZoneStart.Build(lid, gid)); });
         }
 
         /// <summary>

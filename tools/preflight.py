@@ -867,6 +867,14 @@ for need in ('save-copy-get', 'save-copy-put', 'stop', 'account-delete'):
     if need not in [r['id'] for r in xa['rows']]:
         problems.append('xenia_api / %s: missing (save_rules.json needs it)' % need)
 
+# block-to-block loading (0.6.167): longer than the usual hold, with its reason
+for r in packets['rows']:
+    if 'block_hold_ms' in r:
+        if not (isinstance(r['block_hold_ms'], int) and isinstance(r.get('hold_ms'), int) and r['block_hold_ms'] >= r['hold_ms']):
+            problems.append('packets / %s / block_hold_ms: a whole number of ms, at least hold_ms' % r['id'])
+        if not r.get('block_hold_source'):
+            problems.append('packets / %s / block_hold_source: empty' % r['id'])
+
 # how the server passes messages on (0.6.166): every rule filled with a whole number above 0
 nr = load('net_rules.json')
 check_columns(nr, 'net_rules')

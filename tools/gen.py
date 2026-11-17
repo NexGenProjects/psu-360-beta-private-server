@@ -96,6 +96,8 @@ def gen_packets():
         out.append('        public const int Size = %d;' % row['size'])
         if 'hold_ms' in row:
             out.append('        public const int HoldMs = %d;     // sent this long after the rest of its load' % row['hold_ms'])
+        if 'block_hold_ms' in row:
+            out.append('        public const int BlockHoldMs = %d;     // a mission block after the first (block to block)' % row['block_hold_ms'])
         if row['dir'] == 'S2C':
             args = [f for f in row['fields'] if f['value'] == 'arg']
             params = ', '.join(['%s %s' % (CS_TYPES[f['type']], f['name'][:1].lower() + f['name'][1:]) for f in args] +

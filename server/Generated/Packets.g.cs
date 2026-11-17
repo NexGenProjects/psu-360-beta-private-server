@@ -361,6 +361,7 @@ namespace PsuServer.Generated
         public const byte Category = 0x02, Sub = 0x36, Channel = 3;
         public const int Size = 44;
         public const int HoldMs = 1500;     // sent this long after the rest of its load
+        public const int BlockHoldMs = 2500;     // a mission block after the first (block to block)
         public static byte[] Build(ushort lid, uint destGid)
         {
             var p = W.New(Size, Category, Sub, Channel);

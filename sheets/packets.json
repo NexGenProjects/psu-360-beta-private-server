@@ -921,6 +921,8 @@
       "cmd": "0236",
       "name": "ZoneStart",
       "hold_ms": 1500,
+      "block_hold_ms": 2500,
+      "block_hold_source": "creator 2026-11-16: 'increase load time for mission block to block by 1 second so that way no handshakes are missed' (hold_ms + 1000, mission blocks after the first)",
       "size": 44,
       "channel": 3,
       "fields": [
