@@ -1,0 +1,97 @@
+{
+  "sheet": "palette_watch",
+  "about": "The palette recorder (0.6.168): each player's Game Launcher reads its own game's palette from memory, read only, and sends each change to the host's server, which keeps it in logs/palette-<name>.log. One row = one setting, generated into server/Generated/Systems.g.cs (shared with the Game Launcher).",
+  "columns": [
+    "id",
+    "value",
+    "unit",
+    "purpose",
+    "source"
+  ],
+  "rows": [
+    {
+      "id": "read-every",
+      "value": 250,
+      "unit": "ms",
+      "purpose": "How often the Game Launcher reads its game's palette from memory while the game runs",
+      "source": "our choice, as tools/palwatch.py (a swap takes about a second); creator 2026-11-16: 'For the other player the palette weapons disappeared ... On the other players end there not running mongo ... the palette swap to be dependent on there local client file' (each player's own Game Launcher reads its game's palette from memory and sends it to the host's log, so a remote player's palette can be seen)"
+    },
+    {
+      "id": "send-every",
+      "value": 10,
+      "unit": "seconds",
+      "purpose": "How often the Game Launcher sends the palette lines it noted to the server",
+      "source": "our choice, with copy-every; creator 2026-11-16: 'For the other player the palette weapons disappeared ... On the other players end there not running mongo ... the palette swap to be dependent on there local client file' (each player's own Game Launcher reads its game's palette from memory and sends it to the host's log, so a remote player's palette can be seen)"
+    },
+    {
+      "id": "most-kb",
+      "value": 4096,
+      "unit": "KB",
+      "purpose": "Largest palette log the server keeps per player per run; past it, lines are dropped",
+      "source": "our choice; creator 2026-11-16: 'For the other player the palette weapons disappeared ... On the other players end there not running mongo ... the palette swap to be dependent on there local client file' (each player's own Game Launcher reads its game's palette from memory and sends it to the host's log, so a remote player's palette can be seen)"
+    },
+    {
+      "id": "local-player",
+      "value": "0x828F93C0",
+      "unit": "address",
+      "purpose": "The game's own player object",
+      "source": "i1.c: 0A06 compares [828F93C0]+0x338 with its gid; creator 2026-11-16: 'For the other player the palette weapons disappeared ... On the other players end there not running mongo ... the palette swap to be dependent on there local client file' (each player's own Game Launcher reads its game's palette from memory and sends it to the host's log, so a remote player's palette can be seen)"
+    },
+    {
+      "id": "container",
+      "value": "0x25C",
+      "unit": "offset",
+      "purpose": "Player +0x25C: the item container (its +8 holds the list)",
+      "source": "82237828 -> 8224C478(*(+0x25C)+8, ..); creator 2026-11-16: 'For the other player the palette weapons disappeared ... On the other players end there not running mongo ... the palette swap to be dependent on there local client file' (each player's own Game Launcher reads its game's palette from memory and sends it to the host's log, so a remote player's palette can be seen)"
+    },
+    {
+      "id": "list-count",
+      "value": "0x1E4",
+      "unit": "offset",
+      "purpose": "The list's item count; entries {id, item} of 8 bytes from +4",
+      "source": "8224C478; creator 2026-11-16: 'For the other player the palette weapons disappeared ... On the other players end there not running mongo ... the palette swap to be dependent on there local client file' (each player's own Game Launcher reads its game's palette from memory and sends it to the host's log, so a remote player's palette can be seen)"
+    },
+    {
+      "id": "item-state",
+      "value": "0x20",
+      "unit": "offset",
+      "purpose": "Item +0x20: 3 in hand, 2 in the bag",
+      "source": "palwatch.log 2026-11-16 22:35:53 (Brand, Hardline, Repeater 3 after the swap); creator 2026-11-16: 'For the other player the palette weapons disappeared ... On the other players end there not running mongo ... the palette swap to be dependent on there local client file' (each player's own Game Launcher reads its game's palette from memory and sends it to the host's log, so a remote player's palette can be seen)"
+    },
+    {
+      "id": "item-slot",
+      "value": "0x22",
+      "unit": "offset",
+      "purpose": "Item +0x22: its bag number (0105 +0x34)",
+      "source": "8224B360 (MODLOG 0.6.134); creator 2026-11-16: 'For the other player the palette weapons disappeared ... On the other players end there not running mongo ... the palette swap to be dependent on there local client file' (each player's own Game Launcher reads its game's palette from memory and sends it to the host's log, so a remote player's palette can be seen)"
+    },
+    {
+      "id": "item-rows",
+      "value": "0x23",
+      "unit": "offset",
+      "purpose": "Item +0x23: one bit per palette row it sits on",
+      "source": "8222CC38 (MODLOG 0.6.4), 82237888; creator 2026-11-16: 'For the other player the palette weapons disappeared ... On the other players end there not running mongo ... the palette swap to be dependent on there local client file' (each player's own Game Launcher reads its game's palette from memory and sends it to the host's log, so a remote player's palette can be seen)"
+    },
+    {
+      "id": "bag-holder",
+      "value": "0x828F8744",
+      "unit": "address",
+      "purpose": "Holds the bag image the server sent ([+0x90])",
+      "source": "i1.c 82213148; creator 2026-11-16: 'For the other player the palette weapons disappeared ... On the other players end there not running mongo ... the palette swap to be dependent on there local client file' (each player's own Game Launcher reads its game's palette from memory and sends it to the host's log, so a remote player's palette can be seen)"
+    },
+    {
+      "id": "bag-image",
+      "value": "0x90",
+      "unit": "offset",
+      "purpose": "Holder +0x90: the bag image (0A0A)",
+      "source": "i1.c; creator 2026-11-16: 'For the other player the palette weapons disappeared ... On the other players end there not running mongo ... the palette swap to be dependent on there local client file' (each player's own Game Launcher reads its game's palette from memory and sends it to the host's log, so a remote player's palette can be seen)"
+    },
+    {
+      "id": "bag-palette-items",
+      "value": "0xC",
+      "unit": "offset",
+      "purpose": "Bag image +0xC: the six palette item codes (healers)",
+      "source": "BagFile.ItemPaletteAt, 823DD158; creator 2026-11-16: 'For the other player the palette weapons disappeared ... On the other players end there not running mongo ... the palette swap to be dependent on there local client file' (each player's own Game Launcher reads its game's palette from memory and sends it to the host's log, so a remote player's palette can be seen)"
+    }
+  ]
+}

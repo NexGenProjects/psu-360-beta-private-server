@@ -1,0 +1,153 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Net;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Threading;
+using PsuServer.Generated;
+
+namespace GameLauncher
+{
+    /// <summary>
+    /// The palette recorder (sheets/palette_watch.json, 0.6.168; creator 2026-11-16: the other player's palette weapons disappear). While this PC's
+    /// game runs, reads its palette from the game's memory every PwReadMs, read only: the player, each item's state (3 in hand), bag number and
+    /// palette rows, and the bag image's palette healers. Each change is a line with this PC's clock; every PwSendSeconds the lines go to the
+    /// server's psu/palette-watch, which keeps them in logs\palette-&lt;name&gt;.log. Nothing in the game is changed.
+    /// </summary>
+    public sealed class PaletteWatch
+    {
+        const long Membase = 0x100000000;       // Xenia's guest memory starts here in the emulator's process
+        const int VmRead = 0x0010, QueryInfo = 0x0400;
+
+        [DllImport("kernel32.dll", SetLastError = true)] static extern IntPtr OpenProcess(int access, bool inherit, int pid);
+        [DllImport("kernel32.dll", SetLastError = true)] static extern bool ReadProcessMemory(IntPtr h, IntPtr at, byte[] into, IntPtr size, out IntPtr got);
+        [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr h);
+
+        readonly Process game;
+        readonly string server;
+        readonly List<string> lines = new List<string>();
+        Thread reader;
+        Timer sender;
+        volatile bool stop;
+        IntPtr handle;
+        string last;
+
+        PaletteWatch(Process game, string server) { this.game = game; this.server = server; }
+
+        /// <summary>Starts recording the game's palette; null when this launcher can't read it (a 32-bit launcher can't reach Xenia's memory).</summary>
+        public static PaletteWatch Start(Process game, string server)
+        {
+            if (!Environment.Is64BitProcess || game == null) return null;
+            var w = new PaletteWatch(game, server);
+            w.reader = new Thread(w.Run) { IsBackground = true, Name = "palette watch" };
+            w.reader.Start();
+            int every = Systems.PwSendSeconds * 1000;
+            w.sender = new Timer(_ => w.Send(), null, every, every);
+            return w;
+        }
+
+        /// <summary>Stops and sends what's left.</summary>
+        public void Stop()
+        {
+            stop = true;
+            sender?.Dispose();
+            reader?.Join(1000);
+            Send();
+        }
+
+        void Note(string text)
+        {
+            lock (lines) lines.Add(DateTime.Now.ToString("HH:mm:ss.fff") + " " + text);
+        }
+
+        void Run()
+        {
+            Note("recorder started on this PC");
+            while (!stop)
+            {
+                try
+                {
+                    if (handle == IntPtr.Zero)
+                    {
+                        var emu = Process.GetProcessesByName("xenia_canary_netplay").FirstOrDefault();
+                        if (emu != null) handle = OpenProcess(VmRead | QueryInfo, false, emu.Id);
+                    }
+                    if (handle != IntPtr.Zero)
+                    {
+                        string now = Read();
+                        if (now != last) { Note(now); last = now; }
+                    }
+                }
+                catch (Exception e) { Note("read failed: " + e.Message); }
+                Thread.Sleep(Systems.PwReadMs);
+            }
+            if (handle != IntPtr.Zero) CloseHandle(handle);
+        }
+
+        byte[] Bytes(uint at, int n)
+        {
+            if (at == 0 || (ulong)at + (ulong)n > 0x100000000UL) return null;
+            var b = new byte[n];
+            return ReadProcessMemory(handle, new IntPtr(Membase + at), b, new IntPtr(n), out var got) && got.ToInt64() == n ? b : null;
+        }
+
+        uint U32(uint at)
+        {
+            var b = Bytes(at, 4);
+            return b == null ? 0 : (uint)(b[0] << 24 | b[1] << 16 | b[2] << 8 | b[3]);
+        }
+
+        static uint Be(byte[] b, int at) => (uint)(b[at] << 24 | b[at + 1] << 16 | b[at + 2] << 8 | b[at + 3]);
+
+        /// <summary>One line: player, then each item as id:state/bag number/palette rows (state 3 = in hand), then the palette healers.</summary>
+        string Read()
+        {
+            uint player = U32(Systems.PwLocalPlayer);
+            if (player == 0) return "no player (loading)";
+            uint box = U32(player + Systems.PwContainer), list = box != 0 ? U32(box + 8) : 0;
+            uint count = list != 0 ? U32(list + (uint)Systems.PwListCount) : 0;
+            var sb = new StringBuilder();
+            sb.AppendFormat("player {0:x8} items {1} [", player, count);
+            if (count <= 60)
+            {
+                var pairs = Bytes(list + 4, (int)count * 8) ?? new byte[0];
+                for (int i = 0; i + 8 <= pairs.Length; i += 8)
+                {
+                    uint id = Be(pairs, i), item = Be(pairs, i + 4);
+                    var body = item >= 0x30000000 && item < 0xA0000000 ? Bytes(item, 0x24) : null;
+                    if (i > 0) sb.Append(' ');
+                    if (body == null) sb.AppendFormat("{0:x}:?", id);
+                    else sb.AppendFormat("{0:x}:{1}/{2:x2}/{3:x2}", id, body[Systems.PwItemState], body[Systems.PwItemSlot], body[Systems.PwItemRows]);
+                }
+            }
+            sb.Append("] healers [");
+            uint holder = U32(Systems.PwBagHolder), bag = holder != 0 ? U32(holder + (uint)Systems.PwBagImage) : 0;
+            var codes = bag != 0 ? Bytes(bag + (uint)Systems.PwBagPaletteItems, 24) : null;
+            if (codes != null) sb.Append(string.Join(" ", Enumerable.Range(0, 6).Select(r => Be(codes, r * 4).ToString("x8"))));
+            return sb.Append(']').ToString();
+        }
+
+        void Send()
+        {
+            string body;
+            lock (lines)
+            {
+                if (lines.Count == 0) return;
+                body = string.Join("\n", lines) + "\n";
+                lines.Clear();
+            }
+            try
+            {
+                var bytes = Encoding.UTF8.GetBytes(body);
+                var req = (HttpWebRequest)WebRequest.Create("http://" + server + ":" + Ports.Api + "/psu/palette-watch");
+                req.Method = "POST"; req.ContentType = "text/plain"; req.ContentLength = bytes.Length;
+                req.Timeout = 4000; req.ReadWriteTimeout = 4000;
+                using (var s = req.GetRequestStream()) s.Write(bytes, 0, bytes.Length);
+                using (req.GetResponse()) { }
+            }
+            catch { }      // the server may be gone already; the notes are only for finding the palette bug
+        }
+    }
+}

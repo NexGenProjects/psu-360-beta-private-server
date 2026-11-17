@@ -107,6 +107,14 @@
       "source": "our own (save_rules.json): a Game Launcher hands back its kept copies before its game connects; the server checks each signature and keeps the good ones for the login"
     },
     {
+      "id": "palette-watch",
+      "method": "POST",
+      "path": "psu/palette-watch",
+      "status": 200,
+      "body": "{\"kept\":{palette_kept}}",
+      "source": "our own (palette_watch.json): a Game Launcher sends the palette lines it read from its game's memory; the server keeps them in logs/palette-<name>.log"
+    },
+    {
       "id": "stop",
       "method": "POST",
       "path": "psu/stop",

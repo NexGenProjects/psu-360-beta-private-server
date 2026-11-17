@@ -32,6 +32,7 @@ namespace GameLauncher
         LocalUpdateCheck updateCheck;
         System.Threading.Timer copyTimer;       // the signed copies of this PC's characters, every CopyEverySeconds while the game runs (save_rules.json)
         string copyServer;
+        PaletteWatch paletteWatch;              // the palette recorder: this game's palette, read from its memory, to the server's log (palette_watch.json)
         long logAt = -1;
 
         public MainForm()
@@ -240,6 +241,7 @@ namespace GameLauncher
                 copyServer = server;
                 int every = PsuServer.Generated.Systems.CopyEverySeconds * 1000;
                 copyTimer = new System.Threading.Timer(_ => SaveCopies.Take(server), null, every, every);
+                paletteWatch = PaletteWatch.Start(game, server);
                 game.EnableRaisingEvents = true;
                 game.Exited += (o, e) => BeginInvoke((Action)GameClosed);
                 status.Text = what;
@@ -269,6 +271,8 @@ namespace GameLauncher
         {
             copyTimer?.Dispose();
             copyTimer = null;
+            paletteWatch?.Stop();
+            paletteWatch = null;
             if (lastOnce && copyServer != null)
             {
                 int kept = SaveCopies.Take(copyServer);

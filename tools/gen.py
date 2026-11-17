@@ -164,6 +164,13 @@ def gen_systems():
     out += ['        /// <summary>sheets/net_rules.json: outgoing queues, write timeout, ready threads, MongoDB read memory.</summary>',
             '        public const int SendQueueBytes = %d * 1024 * 1024, SendTimeoutMs = %d * 1000, PoolThreads = %d, DbRememberSeconds = %d;' % (
                 int(net['send-queue-limit']), int(net['send-timeout']), int(net['pool-threads']), int(net['db-remember']))]
+    pw = {r['id']: r['value'] for r in load('palette_watch.json')['rows']}
+    num = lambda v: int(v, 16) if isinstance(v, str) else int(v)
+    out += ['        /// <summary>sheets/palette_watch.json: the Game Launcher\'s palette recorder (read only) and the server\'s palette logs.</summary>',
+            '        public const int PwReadMs = %d, PwSendSeconds = %d, PwMostKb = %d;' % (num(pw['read-every']), num(pw['send-every']), num(pw['most-kb'])),
+            '        public const uint PwLocalPlayer = 0x%X, PwBagHolder = 0x%X;' % (num(pw['local-player']), num(pw['bag-holder'])),
+            '        public const int PwContainer = 0x%X, PwListCount = 0x%X, PwItemState = 0x%X, PwItemSlot = 0x%X, PwItemRows = 0x%X, PwBagImage = 0x%X, PwBagPaletteItems = 0x%X;' % tuple(
+                num(pw[k]) for k in ('container', 'list-count', 'item-state', 'item-slot', 'item-rows', 'bag-image', 'bag-palette-items'))]
     out += ['    }', '}']
     return '\n'.join(out) + '\n'
 
