@@ -393,6 +393,54 @@ namespace PsuServer.Data
             return held;
         }
 
+        /// <summary>
+        /// A palette with no weapon of this bag on it (every new character: created with none, 2026-11-19 TIC, Yukki, EMMY) gets the weapons in hand on
+        /// row 1 (a left-hand weapon in the left list) and, if its healer list is empty, the bag's healers (sheets/palette_watch.json starter-healers,
+        /// in bag order). Without it a swap moves to an empty row and the game takes the weapon off. Returns what was put on, or null when nothing was.
+        /// </summary>
+        public static string StarterPalette(Character c)
+        {
+            var palette = c.Palette.Length > 0 ? System.Convert.FromBase64String(c.Palette) : null;
+            if (palette == null || palette.Length < PaletteListBytes * 3)
+            {
+                palette = new byte[PaletteListBytes * 3];
+                for (int i = 0; i < PaletteListBytes * 2; i++) palette[i] = 0xFF;
+            }
+            var weapons = c.Items.Where(i => i.Type == WeaponType).ToList();
+            for (int list = 0; list < 2; list++)
+                for (int row = 0; row < PaletteRows; row++)
+                    if (weapons.Any(w => (uint)w.Id == R.U32(palette, list * PaletteListBytes + row * 4))) return null;
+            var worn = weapons.Where(w => w.Equipped != 0).ToList();
+            if (worn.Count == 0) return null;
+            var put = new List<string>();
+            foreach (var w in worn)
+            {
+                int list = Hand((uint)w.Code) == LeftHand ? 1 : 0;
+                if (R.U32(palette, list * PaletteListBytes) != 0xFFFFFFFF && weapons.Any(x => (uint)x.Id == R.U32(palette, list * PaletteListBytes))) continue;
+                W.U32(palette, list * PaletteListBytes, (uint)w.Id);
+                put.Add(w.Name);
+            }
+            bool noHealers = Enumerable.Range(0, PaletteRows).All(r => R.U32(palette, PaletteListBytes * 2 + r * 4) == 0 || R.U32(palette, PaletteListBytes * 2 + r * 4) == 0xFFFFFFFF);
+            if (noHealers)
+            {
+                int at = 0;
+                foreach (var item in c.Items)
+                {
+                    if (at >= PaletteRows) break;
+                    string hex = ((uint)item.Code).ToString("x8");
+                    if (!Generated.Systems.PwStarterHealers.Any(p => hex.StartsWith(p))) continue;
+                    if (Enumerable.Range(0, at).Any(r => R.U32Be(palette, PaletteListBytes * 2 + r * 4) == (uint)item.Code)) continue;
+                    W.U32Be(palette, PaletteListBytes * 2 + at * 4, (uint)item.Code);
+                    at++;
+                    put.Add(item.Name);
+                }
+                for (int r = at; r < PaletteRows; r++) W.U32(palette, PaletteListBytes * 2 + r * 4, 0);
+            }
+            if (put.Count == 0) return null;
+            c.Palette = System.Convert.ToBase64String(palette);
+            return string.Join(", ", put);
+        }
+
         /// <summary>Does putting on item take off worn? Weapons go by hand, so a Saber and a Handgun stay out together; anything else one of a kind.</summary>
         public static bool Replaces(BagItem item, BagItem worn)
         {

@@ -460,6 +460,12 @@ namespace PsuServer.Servers
                 Log.Info(c.Name + " had no weapon in hand; given the palette's: " + string.Join(" + ", c.Items.Where(i => i.Equipped != 0 && i.Type == BagFile.WeaponType).Select(i => i.Name)));
                 storage.Save(s.Account);
             }
+            var starter = BagFile.StarterPalette(c);
+            if (starter != null)
+            {
+                Log.Info(c.Name + " had no weapon on the palette; put on it: " + starter);
+                storage.Save(s.Account);
+            }
             s.Going = RoomMap;                  // every session starts in the character's own room, at its entrance
             c.Spots.Remove(RoomMap.Id);
             c.Map = "";

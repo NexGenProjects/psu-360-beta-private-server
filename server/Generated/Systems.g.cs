@@ -24,6 +24,7 @@ namespace PsuServer.Generated
         /// <summary>sheets/palette_watch.json: the Game Launcher's palette recorder (read only) and the server's palette logs.</summary>
         public const int PwReadMs = 250, PwSendSeconds = 10, PwMostKb = 4096;
         public const uint PwLocalPlayer = 0x828F93C0, PwBagHolder = 0x828F8744;
-        public const int PwContainer = 0x25C, PwListCount = 0x1E4, PwItemState = 0x20, PwItemSlot = 0x22, PwItemRows = 0x23, PwBagImage = 0x90, PwBagPaletteItems = 0xC;
+        public const int PwContainer = 0x25C, PwListCount = 0x1E4, PwItemState = 0x21, PwItemSlot = 0x22, PwItemRows = 0x23, PwBagImage = 0x90, PwBagPaletteItems = 0xC;
+        public static readonly string[] PwStarterHealers = { "030100", "030101", "030102", "030200" };
     }
 }
