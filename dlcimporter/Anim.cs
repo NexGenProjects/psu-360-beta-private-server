@@ -50,6 +50,9 @@ namespace NpcViewer
                 {
                     int s = subs + 0x28 * k;
                     uint type = (uint)I(d, s);
+                    // a material motion's track names its material as two 16-bit numbers {material, layer}: the beta's own sn1200 0000.ynv has 00 15 00 00
+                    // (material 21 of 39), where reversing the PSP's word as one number gave 00 00 00 0d (material 0; 2026-11-20, sn7005 0504.ynv)
+                    if (id == "NUMA") Mark(how, s + 8, 2);
                     int nKey = I(d, s + 28), size = I(d, s + 32), keys = I(d, s + 36);
                     bool frame16 = (type & 2) != 0, value16 = (type & 0x10) != 0;
                     if (!frame16 && !value16) continue;

@@ -239,6 +239,24 @@ namespace NpcViewer
             tick.Start();
             if (Shot != null)
             {
+                if (Shot.EndsWith(".txt", StringComparison.OrdinalIgnoreCase) && nbl != null)       // --shot <out.txt> <map>: each part's triangles and where they lie, for checking
+                {
+                    string ext = nbl.Files.Any(f => f.Name.EndsWith(".xnj")) ? ".xnj" : ".ynj";
+                    var lines = new List<string>();
+                    for (int i = 0; i < parts.Items.Count; i++)
+                    {
+                        Model m;
+                        try { var fj = nbl.Files.First(f => f.Name == parts.Items[i] + ext); m = Model.LoadShape(nbl, fj, Model.TexList(nbl, fj.Name), textures); }
+                        catch (Exception e) { lines.Add(parts.Items[i] + " unreadable: " + e.Message); continue; }
+                        if (m.Tris.Count == 0) { lines.Add(parts.Items[i] + " 0 triangles"); continue; }
+                        var v = m.Tris.SelectMany(t => new[] { t.A, t.B, t.C }).ToList();
+                        lines.Add(string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0} {1} triangles x {2:0} {3:0} y {4:0} {5:0} z {6:0} {7:0} sphere {8:0} {9:0} {10:0} r {11:0}", parts.Items[i], m.Tris.Count,
+                            v.Min(p => p.X), v.Max(p => p.X), v.Min(p => p.Y), v.Max(p => p.Y), v.Min(p => p.Z), v.Max(p => p.Z), m.Cx, m.Cy, m.Cz, m.Radius));
+                    }
+                    File.WriteAllLines(Shot, lines);
+                    Close();
+                    return;
+                }
                 if (ShotTop) top.Checked = true;
                 if (ShotAt.HasValue) GoTo(("shot", "", ShotAt.Value.X, ShotAt.Value.Y, ShotAt.Value.Z, ShotAt.Value.Facing));
                 Step();

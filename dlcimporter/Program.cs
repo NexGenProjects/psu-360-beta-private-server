@@ -89,6 +89,7 @@ namespace NpcViewer
             }
             Console.WriteLine("Importing " + src["name"] + " from " + Path.Combine(game, (string)src["input"]));
             beta_mechanics = sheet.TryGetValue("beta_mechanics", out var bmo) ? (Dictionary<string, object>)bmo : null;
+            if (sheet.TryGetValue("join_rooms", out var jro) && jro is Dictionary<string, object> jr && jr.TryGetValue("on", out var jon)) JoinRooms = jon is bool jb && jb;
             var summary = ImportPsp(src, game, only, dry, (object[])sheet["formats"]);
             if (only == null && (string)src["id"] == "psp")
                 foreach (var kv in MapInstall.Run(data, (object[])sheet["map_install"], dry)) summary[kv.Key] = kv.Value;
@@ -254,6 +255,9 @@ namespace NpcViewer
         }
 
         [ThreadStatic] static int modelsOk, modelsBad, modelsKept, motionsOk, motionsKept, namesOk, tablesOk, tablesKept;
+        static int roomsJoined;
+        [ThreadStatic] static int roomsInPart;      // the rooms joined in the part being converted (0: none)
+        static bool JoinRooms = true;      // sheets/dlc_import.json join_rooms.on
         /// <summary>The PSP's model-library files and the 360's names for them: models, texture lists, motions (bones; materials and uvs), bone names.</summary>
         static readonly Dictionary<string, string> Psp360 = new Dictionary<string, string> { [".unj"] = ".ynj", [".unt"] = ".ynt", [".unm"] = ".ynm", [".unv"] = ".ynv", [".una"] = ".yna" };
         static string Ext(string name) => name.Length > 4 ? name.Substring(name.Length - 4) : "";
@@ -265,6 +269,7 @@ namespace NpcViewer
         static List<string> ConvertModels(Part m)
         {
             modelVerts = new Dictionary<string, int>();
+            roomsInPart = 0;
             modelsKept = 0; motionsOk = 0; motionsKept = 0; namesOk = 0; tablesOk = 0; tablesKept = 0;
             var done = new List<string>();
             if (!m.Entries.Any(e => Psp360.ContainsKey(Ext(NameOf(e))) || Tables.Known.ContainsKey(NameOf(e)))) return done;
@@ -336,6 +341,25 @@ namespace NpcViewer
                     if (isTable) tablesKept++; else if (ext == ".unj") modelsKept++; else if (ext == ".unm" || ext == ".unv") motionsKept++;
                     if (Environment.GetEnvironmentVariable("DLC_DEBUG") != null) Console.Error.WriteLine("kept: " + f.Name + ": " + x.Message);
                     Why((isTable ? "map table" : ext == ".unj" ? "model" : ext == ".unt" ? "texture list" : ext == ".una" ? "bone name list" : "motion") + " kept as the PSP's: " + x.Message);
+                }
+            }
+            // a PSP map's rooms as one shape, as the beta's maps are (Rooms.cs, sheet join_rooms)
+            if (JoinRooms)
+            {
+                var drop = Rooms.Join(files, out string note);
+                if (note != null) Why(drop != null ? "PSP map rooms joined into one" : "PSP map rooms left apart: " + note);
+                if (drop != null)
+                {
+                    System.Threading.Interlocked.Increment(ref roomsJoined);
+                    roomsInPart = drop.Count(i => files[i].Name.EndsWith(".ynj")) + 1;
+                    foreach (var f in files.Where(x => x.Name.StartsWith(Rooms.Joined + ".")))
+                        f.Sub = Models.InfoSub(f.Sub, "NYIF", f.Bytes.Length, f.Ptrs.Count);
+                    foreach (int i in drop.OrderByDescending(x => x)) { done.Remove(files[i].Name); modelVerts.Remove(files[i].Name); files.RemoveAt(i); m.Entries.RemoveAt(i); }
+                    var joined = files.First(x => x.Name == Rooms.Joined + ".ynj");
+                    int root = (int)Bin.Be32(joined.Bytes, 8), nv = (int)Bin.Be32(joined.Bytes, root + 24), pv = (int)Bin.Be32(joined.Bytes, root + 28), total = 0;
+                    for (int k = 0; k < nv; k++) total += (int)Bin.Be32(joined.Bytes, (int)Bin.Be32(joined.Bytes, pv + 8 * k + 4) + 12);
+                    done.RemoveAll(n => n.Length == 8 && char.IsDigit(n[0]) && n.EndsWith(".ynj"));
+                    done.Add(joined.Name); modelVerts[joined.Name] = total;
                 }
             }
             // lay the body out again
@@ -599,6 +623,7 @@ namespace NpcViewer
                             System.Threading.Interlocked.Add(ref tabOk, tablesOk); System.Threading.Interlocked.Add(ref tabBad, tablesKept);
                         }
                         if (Twins.GroupsTaken + Twins.GroupsKept > 0) status += ", " + Twins.GroupsTaken + " of " + (Twins.GroupsTaken + Twins.GroupsKept) + " objects and effects the beta's own";
+                        if (roomsInPart > 0) status += ", its " + roomsInPart + " rooms joined into one shape";
                         System.Threading.Interlocked.Add(ref nameOk, namesOk);
                         if (texturesOk + texturesBad > 0)
                         {

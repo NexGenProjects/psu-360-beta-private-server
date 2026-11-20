@@ -56,7 +56,7 @@ namespace NpcViewer
                     if (shapes.Count == 0) continue;
                     string rel = f["path"].ToString(), path = Path.Combine(dir, rel.Replace('/', Path.DirectorySeparatorChar));
                     if (!File.Exists(path)) continue;
-                    found.Add(new Entry { Path = path, File = rel.Replace("_unlisted/", ""), Label = Label(shapes), Area = AreaOf(shapes), Rel = rel });
+                    found.Add(new Entry { Path = path, File = rel.Replace("_unlisted/", ""), Label = Label(shapes, f.ContainsKey("status") ? f["status"]?.ToString() : null), Area = AreaOf(shapes), Rel = rel });
                 }
             }
             catch (Exception) { }
@@ -72,12 +72,14 @@ namespace NpcViewer
 
         static string Backdrop(List<string> shapes) => shapes.FirstOrDefault(n => (n.Contains("_dvn_") || n.Contains("_dvz_")) && !n.StartsWith("sa_")) ?? shapes.FirstOrDefault(n => n.Contains("_dvn_") || n.Contains("_dvz_")) ?? shapes.FirstOrDefault(n => n.StartsWith("sn_") || n.StartsWith("sm_")) ?? "";
 
-        public static string Label(List<string> shapes)
+        public static string Label(List<string> shapes, string status = null)
         {
             var back = shapes.FirstOrDefault(n => (n.Contains("_dvn_") || n.Contains("_dvz_")) && !n.StartsWith("sa_")) ?? shapes.FirstOrDefault(n => n.Contains("_dvn_") || n.Contains("_dvz_")) ?? shapes.FirstOrDefault(n => n.StartsWith("sn_") || n.StartsWith("sm_")) ?? "";
             string area = back.Length >= 2 ? back.Substring(0, 2) : "";
             string name = AreaName(area) ?? "area " + (back.Length > 0 ? back : shapes[0]);
             int tiles = shapes.Count(n => Regex.IsMatch(n, @"^\d{4}$"));
+            var joined = status == null ? null : Regex.Match(status, @"its (\d+) rooms joined");       // the DLC Importer joins a map's rooms into 0000 (dlcimporter/Rooms.cs)
+            if (joined != null && joined.Success) tiles = int.Parse(joined.Groups[1].Value);
             bool boss = shapes.Any(n => n.Contains("boss"));
             return name + (boss ? ", boss arena" : tiles > 0 ? ", " + tiles + " blocks" : "") + (back.Length > 0 && !name.Contains(back) ? "  [" + back + "]" : "");
         }

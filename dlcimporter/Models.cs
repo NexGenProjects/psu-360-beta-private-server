@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 
 namespace NpcViewer
@@ -263,6 +264,196 @@ namespace NpcViewer
             w.Align();
             var outBytes = w.Bytes();
             Encoding.ASCII.GetBytes("NYOB").CopyTo(outBytes, 0);
+            uint size = (uint)(outBytes.Length - 8);
+            outBytes[4] = (byte)(size >> 24); outBytes[5] = (byte)(size >> 16); outBytes[6] = (byte)(size >> 8); outBytes[7] = (byte)size;
+            outBytes[8] = (byte)(rootAt >> 24); outBytes[9] = (byte)(rootAt >> 16); outBytes[10] = (byte)(rootAt >> 8); outBytes[11] = (byte)rootAt;
+            ptrs = w.Ptrs;
+            return outBytes;
+        }
+
+        /// <summary>
+        /// Several converted shapes (Ynj's layout) as one (Rooms.cs: a PSP map's rooms as the beta's single 0000.ynj): every shape's materials,
+        /// vertex lists and primitive lists one after another, the meshsets of each kind of subobject (0x101, 0x102, 0x104 ...) together, their
+        /// material, vertex and primitive numbers moved on, and every texture number through its shape's remap (into the joined texture list).
+        /// The first shape's node (a map room has one; its place isn't used to draw, the vertices are where they are in the map) stands for all;
+        /// the centre and radius take in every shape's. matStart: each shape's first material in the joined list.
+        /// </summary>
+        public static byte[] JoinShapes(List<byte[]> shapes, List<int[]> texRemap, out List<KeyValuePair<int, int>> ptrs, out int[] matStart, out int verts)
+        {
+            uint U(byte[] d, int o) => Bin.Be32(d, o);
+            var w = new W();
+            for (int i = 0; i < 4; i++) w.U(0);
+            matStart = new int[shapes.Count];
+            verts = 0;
+            var d0 = shapes[0];
+            int r0 = (int)U(d0, 8);
+            int nNode = (int)U(d0, r0 + 40), depth = (int)U(d0, r0 + 44), pNode0 = (int)U(d0, r0 + 48);
+            if (nNode < 1) throw new Exception("a room with no node");
+            w.Align();
+            int nodesAt = w.Pos;
+            for (int o = 0; o < 0x90 * nNode; o += 4) w.U(U(d0, pNode0 + o));
+
+            var matInfo = new List<int>(); var matType = new List<uint>();
+            var vInfo = new List<int>(); var pInfo = new List<int>();
+            var vStart = new int[shapes.Count]; var pStart = new int[shapes.Count];
+            int nPal = 0;
+            float lox = float.MaxValue, loy = float.MaxValue, loz = float.MaxValue, hix = float.MinValue, hiy = float.MinValue, hiz = float.MinValue;
+            var spheres = new List<float[]>();
+            for (int s = 0; s < shapes.Count; s++)
+            {
+                var d = shapes[s];
+                int root = (int)U(d, 8);
+                if ((int)U(d, root + 40) != nNode) throw new Exception("rooms with different node counts");
+                int nMat = (int)U(d, root + 16), pMat = (int)U(d, root + 20), nV = (int)U(d, root + 24), pV = (int)U(d, root + 28), nP = (int)U(d, root + 32), pP = (int)U(d, root + 36);
+                nPal = Math.Max(nPal, (int)U(d, root + 52));
+                var c = new[] { Bin.BeF(d, root), Bin.BeF(d, root + 4), Bin.BeF(d, root + 8), Bin.BeF(d, root + 12) };
+                spheres.Add(c);
+                lox = Math.Min(lox, c[0] - c[3]); loy = Math.Min(loy, c[1] - c[3]); loz = Math.Min(loz, c[2] - c[3]);
+                hix = Math.Max(hix, c[0] + c[3]); hiy = Math.Max(hiy, c[1] + c[3]); hiz = Math.Max(hiz, c[2] + c[3]);
+                matStart[s] = matInfo.Count; vStart[s] = vInfo.Count; pStart[s] = pInfo.Count;
+                // materials {type, info}; info {flags, 0, colours (0x50), render states (0x40), texture (0x20: +4 its number), 0, 0, 0}
+                for (int i = 0; i < nMat; i++)
+                {
+                    uint type = U(d, pMat + 8 * i);
+                    int info = (int)U(d, pMat + 8 * i + 4), col = (int)U(d, info + 8), rs = (int)U(d, info + 12), td = (int)U(d, info + 16);
+                    w.Align();
+                    int colAt = w.Pos; for (int o = 0; o < 0x50; o += 4) w.U(U(d, col + o));
+                    int rsAt = w.Pos; for (int o = 0; o < 0x40; o += 4) w.U(U(d, rs + o));
+                    int tdAt = -1;
+                    if (td > 0)
+                    {
+                        tdAt = w.Pos;
+                        for (int o = 0; o < 0x20; o += 4)
+                        {
+                            uint v = U(d, td + o);
+                            if (o == 4) { int t = (int)v; v = (uint)(t >= 0 && t < texRemap[s].Length ? texRemap[s][t] : t); }
+                            w.U(v);
+                        }
+                    }
+                    matInfo.Add(w.Pos); matType.Add(type);
+                    w.U(U(d, info)); w.U(U(d, info + 4)); w.P(colAt); w.P(rsAt); w.P(tdAt); w.U(U(d, info + 20)); w.U(U(d, info + 24)); w.U(U(d, info + 28));
+                }
+                // vertex lists {format, layout, stride, count, data, bone count, bones, 5 x 0}
+                for (int i = 0; i < nV; i++)
+                {
+                    int info = (int)U(d, pV + 8 * i + 4);
+                    int stride = (int)U(d, info + 8), count = (int)U(d, info + 12), data = (int)U(d, info + 16), nb = (int)U(d, info + 20), pb = (int)U(d, info + 24);
+                    verts += count;
+                    w.Align();
+                    int dataAt = w.Pos; w.Raw(d.Skip(data).Take(stride * count).ToArray());
+                    int bonesAt = -1;
+                    if (nb > 0 && pb > 0) { bonesAt = w.Pos; for (int k = 0; k < nb; k++) w.U(U(d, pb + 4 * k)); }
+                    w.Align();
+                    vInfo.Add(w.Pos);
+                    w.U(U(d, info)); w.U(U(d, info + 4)); w.I(stride); w.I(count); w.P(dataAt); w.I(nb); w.P(bonesAt);
+                    for (int k = 0; k < 5; k++) w.U(U(d, info + 28 + 4 * k));
+                }
+                // primitive lists {0x4810, index count, strip count, strip lengths (u16), indices (u16), 0}
+                for (int i = 0; i < nP; i++)
+                {
+                    int info = (int)U(d, pP + 8 * i + 4);
+                    int nIdx = (int)U(d, info + 4), nStrip = (int)U(d, info + 8), pLen = (int)U(d, info + 12), pIdx = (int)U(d, info + 16);
+                    w.Align(4);
+                    int lens = w.Pos; w.Raw(d.Skip(pLen).Take(2 * nStrip).ToArray()); w.Align(4);
+                    int idx = w.Pos; w.Raw(d.Skip(pIdx).Take(2 * nIdx).ToArray()); w.Align(4);
+                    pInfo.Add(w.Pos);
+                    w.U(U(d, info)); w.I(nIdx); w.I(nStrip); w.P(lens); w.P(idx); w.U(U(d, info + 20));
+                }
+            }
+            w.Align();
+            int matArray = w.Pos;
+            for (int i = 0; i < matInfo.Count; i++) { w.U(matType[i]); w.P(matInfo[i]); }
+            w.Align();
+            int vArray = w.Pos;
+            for (int i = 0; i < vInfo.Count; i++) { w.U(1); w.P(vInfo[i]); }
+            w.Align();
+            int pArray = w.Pos;
+            for (int i = 0; i < pInfo.Count; i++) { w.U(1); w.P(pInfo[i]); }
+
+            // subobjects {type, nMeshset, meshsets, nTexture, textures}, one of each kind, in the order the kinds first come; meshsets (0x28)
+            // {centre, radius, flags, node, matrix, material, vertex list, primitive list, place in the subobject}
+            var kinds = new List<uint>();
+            var sets = new Dictionary<uint, List<uint[]>>();
+            var texs = new Dictionary<uint, List<uint>>();
+            for (int s = 0; s < shapes.Count; s++)
+            {
+                var d = shapes[s];
+                int root = (int)U(d, 8), nSub = (int)U(d, root + 56), pSub = (int)U(d, root + 60);
+                for (int k = 0; k < nSub; k++)
+                {
+                    int so = pSub + 20 * k;
+                    uint kind = U(d, so);
+                    int nMs = (int)U(d, so + 4), pMs = (int)U(d, so + 8), nT = (int)U(d, so + 12), pT = (int)U(d, so + 16);
+                    if (!sets.ContainsKey(kind)) { kinds.Add(kind); sets[kind] = new List<uint[]>(); texs[kind] = new List<uint>(); }
+                    for (int m = 0; m < nMs; m++)
+                    {
+                        int ms = pMs + 0x28 * m;
+                        var row = new uint[10];
+                        for (int o = 0; o < 10; o++) row[o] = U(d, ms + 4 * o);
+                        row[6] = (uint)((int)row[6] + matStart[s]);
+                        row[7] = (uint)((int)row[7] + vStart[s]);
+                        row[8] = (uint)((int)row[8] + pStart[s]);
+                        sets[kind].Add(row);
+                    }
+                    for (int t = 0; t < nT && pT > 0; t++)
+                    {
+                        int n = (int)U(d, pT + 4 * t);
+                        uint v = (uint)(n >= 0 && n < texRemap[s].Length ? texRemap[s][n] : n);
+                        if (!texs[kind].Contains(v)) texs[kind].Add(v);
+                    }
+                }
+            }
+            var msAt = new Dictionary<uint, int>(); var texAt = new Dictionary<uint, int>();
+            foreach (var kind in kinds)
+            {
+                w.Align();
+                msAt[kind] = w.Pos;
+                var rows = sets[kind];
+                for (int m = 0; m < rows.Count; m++) { for (int o = 0; o < 9; o++) w.U(rows[m][o]); w.I(m); }
+                texAt[kind] = -1;
+                if (texs[kind].Count > 0) { texAt[kind] = w.Pos; foreach (var v in texs[kind]) w.U(v); }
+            }
+            w.Align();
+            int subArray = w.Pos;
+            foreach (var kind in kinds) { w.U(kind); w.I(sets[kind].Count); w.P(msAt[kind]); w.I(texs[kind].Count); w.P(texAt[kind]); }
+
+            // the root: a sphere round every room's
+            float cx = (lox + hix) / 2, cy = (loy + hiy) / 2, cz = (loz + hiz) / 2, rad = 0;
+            foreach (var c in spheres) rad = Math.Max(rad, (float)Math.Sqrt((c[0] - cx) * (c[0] - cx) + (c[1] - cy) * (c[1] - cy) + (c[2] - cz) * (c[2] - cz)) + c[3]);
+            w.Align();
+            int rootAt = w.Pos;
+            w.F(cx); w.F(cy); w.F(cz); w.F(rad);
+            w.I(matInfo.Count); w.P(matArray); w.I(vInfo.Count); w.P(vArray); w.I(pInfo.Count); w.P(pArray);
+            w.I(nNode); w.I(depth); w.P(nodesAt); w.I(nPal); w.I(kinds.Count); w.P(subArray); w.U(U(d0, r0 + 0x40));
+            w.Align();
+            var outBytes = w.Bytes();
+            Encoding.ASCII.GetBytes("NYOB").CopyTo(outBytes, 0);
+            uint size = (uint)(outBytes.Length - 8);
+            outBytes[4] = (byte)(size >> 24); outBytes[5] = (byte)(size >> 16); outBytes[6] = (byte)(size >> 8); outBytes[7] = (byte)size;
+            outBytes[8] = (byte)(rootAt >> 24); outBytes[9] = (byte)(rootAt >> 16); outBytes[10] = (byte)(rootAt >> 8); outBytes[11] = (byte)rootAt;
+            ptrs = w.Ptrs;
+            return outBytes;
+        }
+
+        /// <summary>A texture list (NYTL, Ynt's layout) of these names, each entry's other words {+0, +8, +12, +16} given.</summary>
+        public static byte[] TextureList(List<string> names, List<uint[]> words, out List<KeyValuePair<int, int>> ptrs)
+        {
+            var w = new W();
+            for (int i = 0; i < 4; i++) w.U(0);
+            int entries = w.Pos;
+            for (int k = 0; k < names.Count; k++) { w.U(0); w.U(0); w.U(0); w.U(0); w.U(0); }
+            int rootAt = w.Pos;
+            w.I(names.Count); w.P(entries);
+            var at = new int[names.Count];
+            for (int k = 0; k < names.Count; k++) { at[k] = w.Pos; w.Raw(Encoding.ASCII.GetBytes(names[k] + "\0")); }
+            w.Align();
+            for (int k = 0; k < names.Count; k++)
+            {
+                int e = entries + 20 * k;
+                w.Set(e, words[k][0]); w.SetP(e + 4, at[k]); w.Set(e + 8, words[k][1]); w.Set(e + 12, words[k][2]); w.Set(e + 16, words[k][3]);
+            }
+            var outBytes = w.Bytes();
+            Encoding.ASCII.GetBytes("NYTL").CopyTo(outBytes, 0);
             uint size = (uint)(outBytes.Length - 8);
             outBytes[4] = (byte)(size >> 24); outBytes[5] = (byte)(size >> 16); outBytes[6] = (byte)(size >> 8); outBytes[7] = (byte)size;
             outBytes[8] = (byte)(rootAt >> 24); outBytes[9] = (byte)(rootAt >> 16); outBytes[10] = (byte)(rootAt >> 8); outBytes[11] = (byte)rootAt;
