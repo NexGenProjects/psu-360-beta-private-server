@@ -237,6 +237,7 @@ namespace NpcViewer
             var done = new List<string>();
             if (!m.Entries.Any(e => Psp360.ContainsKey(Ext(NameOf(e))) || Tables.Known.ContainsKey(NameOf(e)))) return done;
             var files = new List<Models.Inner>();
+            var twins = new HashSet<int>();
             foreach (var e in m.Entries)
             {
                 int pos = (int)e.Nums[0], size = (int)e.Nums[1], pi = (int)e.Nums[2] / 4, pn = (int)e.Nums[3] / 4;
@@ -249,8 +250,18 @@ namespace NpcViewer
                 }
                 files.Add(f);
             }
+            for (int i = 0; i < files.Count; i++)        // the beta's own box files and unconvertible data files, where it has them (Twins.cs)
+            {
+                string as360 = Psp360.TryGetValue(Ext(files[i].Name), out string e360) ? files[i].Name.Substring(0, files[i].Name.Length - 4) + e360 : files[i].Name;
+                if (!Twins.Wanted(as360)) continue;
+                var twin = Twins.Find(as360);
+                if (twin == null) continue;
+                files[i] = twin;
+                twins.Add(i);
+            }
             foreach (var f in files)
             {
+                if (f.BigEndian) continue;      // already the 360's (a twin)
                 string ext = Ext(f.Name);
                 bool isTable = Tables.Known.TryGetValue(f.Name, out string table360);
                 string ext360 = null;
@@ -505,6 +516,8 @@ namespace NpcViewer
             // 1. convert, on every core (creator 2026-11-14: 8 cores, 16 threads, 32 GB)
             var res = new (string kind, byte[] bytes, List<string> inner, string status)[work.Count];
             Sounds.FfmpegPath = dry && only == null ? Sounds.FindFfmpeg(false) : Sounds.FindFfmpeg(true);
+            Twins.Load(data);
+            Console.WriteLine("the beta's own box and data files to use where a PSP map carries them: " + Twins.Count);
             var snrs = new List<double>(); int soundsKept = 0, loopsKept = 0;
             int done = 0, texOk = 0, texBad = 0, mdlOk = 0, mdlBad = 0, motOk = 0, motBad = 0, nameOk = 0, tabOk = 0, tabBad = 0;
             System.Threading.Tasks.Parallel.For(0, work.Count, new System.Threading.Tasks.ParallelOptions { MaxDegreeOfParallelism = Environment.ProcessorCount }, i =>

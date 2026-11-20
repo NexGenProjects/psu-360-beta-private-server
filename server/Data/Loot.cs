@@ -60,6 +60,7 @@ namespace PsuServer.Data
                     Name = (string)r["name"],
                     Percent = Convert.ToSingle(r["percent"], CultureInfo.InvariantCulture),
                     Amount = r.TryGetValue("amount", out var n) ? Convert.ToInt32(n, CultureInfo.InvariantCulture) : 1,
+                    AmountMax = r.TryGetValue("amount_max", out var mx) ? Convert.ToInt32(mx, CultureInfo.InvariantCulture) : 0,
                     Tier = (string)r["tier"] });
             }
             return rows;
@@ -97,13 +98,21 @@ namespace PsuServer.Data
             return RollOne(rows.Where(r => r.Group == "type-" + type && r.Roll == table), dice);
         }
 
+        /// <summary>How many of a drop land: its amount, or with amountMax above it a random amount from amount up to amountMax (a pile of Meseta,
+        /// creator 2026-11-20: 'make it where meseta can be a specified drop and how much meseta can drop as well in a batch').</summary>
+        public static int AmountOf(Zones.Drop d, Random dice)
+        {
+            int low = Math.Max(1, d.Amount);
+            return d.AmountMax > low ? dice.Next(low, d.AmountMax + 1) : low;
+        }
+
         static List<Zones.Drop> RollOne(IEnumerable<Zones.Drop> rows, Random dice)
         {
             double at = dice.NextDouble() * 100;
             foreach (var row in rows)
             {
                 at -= row.Percent;
-                if (at < 0) return new List<Zones.Drop> { row };
+                if (at < 0) return new List<Zones.Drop> { row.AmountMax > row.Amount ? new Zones.Drop { Group = row.Group, Roll = row.Roll, Code = row.Code, Name = row.Name, Percent = row.Percent, Tier = row.Tier, Amount = AmountOf(row, dice) } : row };      // a pile: its amount rolled here, so the hit code (frozen) drops it as it is
             }
             return new List<Zones.Drop>();
         }

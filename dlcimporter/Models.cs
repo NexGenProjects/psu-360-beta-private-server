@@ -156,7 +156,10 @@ namespace NpcViewer
                     w.U(0x400C0101); w.I(tex); w.U(0x80000000); w.U(0); w.F(1); w.U(0); w.U(0x00040001); w.U(0);
                 }
                 matInfo[i] = w.Pos;
-                w.U(0x20u | (head & 0xF) << 1); w.U(0); w.P(col); w.P(rs); w.P(td); w.U(0); w.U(0); w.U(0);
+                // flags: 0x20 | the PSP head's low bits << 1, and 0x10 on a material with a texture: the beta's own maps set it on almost every textured
+                // material (cg0001/cx0001: 0x34/0x3C/0x3E = ours 0x24/0x2C/0x2E + 0x10); without it the game drew PSP maps in their material colour,
+                // grey (creator 2026-11-20: 'The textures for the map are ... grey. In the actual map its supposed to be red and grey')
+                w.U(0x20u | (head & 0xF) << 1 | (tex >= 0 ? TexturedFlag : 0u)); w.U(0); w.P(col); w.P(rs); w.P(td); w.U(0); w.U(0); w.U(0);
             }
             w.Align();
             int matArray = w.Pos;
@@ -326,6 +329,8 @@ namespace NpcViewer
             if (strips.Count == 0 || left != 0) strips = new List<int> { count };
             return list;
         }
+
+        const uint TexturedFlag = 0x10;
 
         static uint Colour(byte[] d, int at, int cf)
         {

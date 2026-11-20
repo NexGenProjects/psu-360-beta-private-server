@@ -439,9 +439,10 @@ namespace PsuServer.Data
             doc["name"] = d.Name;
             doc["percent"] = (double)d.Percent;
             doc["amount"] = d.Amount;
+            if (d.AmountMax > d.Amount) doc["amountMax"] = d.AmountMax;
             doc["tier"] = d.Tier;
             doc["howItWorks"] = kind == "enemy"
-                ? "Each roll of a defeated enemy gives at most one item: percent is this item's chance in its roll, and what's left of 100 drops nothing. amount: how many land (for Meseta, how much)."
+                ? "Each roll of a defeated enemy gives at most one item: percent is this item's chance in its roll, and what's left of 100 drops nothing. amount: how many land (for Meseta, how much); amountMax: if set, a random amount from amount up to amountMax."
                 : "A broken box rolls its type's table once: percent is this item's chance, and what's left of 100 drops nothing.";
             return DropFieldsFirst(doc);
         }
@@ -486,7 +487,7 @@ namespace PsuServer.Data
         {
             return new Zones.Drop {
                 Group = group, Roll = roll, Code = uint.Parse(Text(d, "item"), System.Globalization.NumberStyles.HexNumber), Name = Text(d, "name"),
-                Percent = (float)Convert.ToDouble(d["percent"], System.Globalization.CultureInfo.InvariantCulture), Amount = Number(d, "amount", 1), Tier = Text(d, "tier") };
+                Percent = (float)Convert.ToDouble(d["percent"], System.Globalization.CultureInfo.InvariantCulture), Amount = Number(d, "amount", 1), AmountMax = Number(d, "amountMax", 0), Tier = Text(d, "tier") };
         }
 
         static string Text(Dictionary<string, object> d, string key) { return d.TryGetValue(key, out var v) && v != null ? Convert.ToString(v, System.Globalization.CultureInfo.InvariantCulture) : ""; }

@@ -316,7 +316,7 @@ def gen_zones():
            '        public sealed class BlockDoor { public string Id, Place, To, Ends; public int Number, Entry, Anim; public float X, Y, Z, Ry, ArriveX, ArriveY, ArriveZ, ArriveDir; public float[] Box, Move, CameraBox, CameraMove; }',
            '        public sealed class Item { public string Id, Name; public uint Code; public int Type, Count, Atp; }',
            '        public sealed class ClassRow { public int Race, Sex, Job, Variant, HpRate, RaceRate; public int[] StatRates; }',
-           '        public sealed class Drop { public string Group, Name, Tier; public int Roll, Amount; public uint Code; public float Percent; }',
+           '        public sealed class Drop { public string Group, Name, Tier; public int Roll, Amount, AmountMax; public uint Code; public float Percent; }',
            '        public sealed class Reward { public string Mission, Rank, Name; public uint Code; }',
            '        public sealed class ItemDetail { public uint Code; public string Detail, Tail, Equip, GrindPp, GrindAtp; public int PpSeconds; }',
            '        public sealed class RankTime { public string Rank; public int MinScore, MissionPoints; }',

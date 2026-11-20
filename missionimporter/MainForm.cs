@@ -260,7 +260,7 @@ namespace MissionImporter
             var tDrops = new TabPage("Drops and rewards");
             var dsplit = new SplitContainer { Dock = DockStyle.Fill, Orientation = Orientation.Horizontal, SplitterDistance = 420 };
             dsplit.Panel1.Controls.Add(drops);
-            dsplit.Panel1.Controls.Add(new Label { Text = "Drops: from = an enemy (or * for all of the mission's) or a box type (0 or 1). Empty = the server's usual drops for these enemies and boxes.", Dock = DockStyle.Top, Height = 34 });
+            dsplit.Panel1.Controls.Add(new Label { Text = "Drops: from = an enemy (or * for all of the mission's) or a box type (0 or 1). Meseta is in the item list: Amount is how much, and Up to makes it a random pile from Amount up to that. Empty = the server's usual drops.", Dock = DockStyle.Top, Height = 34 });
             dsplit.Panel2.Controls.Add(rewards);
             dsplit.Panel2.Controls.Add(new Label { Text = "Rewards for clearing it, by rank:", Dock = DockStyle.Top, Height = 18 });
             tDrops.Controls.Add(dsplit);
@@ -439,7 +439,8 @@ namespace MissionImporter
             drops.Columns.Add(from);
             drops.Columns.Add(ItemCol());
             drops.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "%", Name = "Percent", FillWeight = 30 });
-            drops.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Amount", Name = "Amount", FillWeight = 35 });
+            drops.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Amount", Name = "Amount", FillWeight = 35, ToolTipText = "How many land (for Meseta, how much)" });
+            drops.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Up to", Name = "AmountMax", FillWeight = 35, ToolTipText = "A number above Amount: each drop is a random amount from Amount up to this (a pile of Meseta). Empty or 0 = always Amount." });
             var rk = new DataGridViewComboBoxColumn { HeaderText = "Rank", Name = "Rank", FillWeight = 40, FlatStyle = FlatStyle.Flat };
             rk.Items.Add("All"); foreach (var r in MissionData.Ranks) rk.Items.Add(r);
             drops.Columns.Add(rk);
@@ -932,7 +933,7 @@ namespace MissionImporter
             drops.Rows.Clear(); rewards.Rows.Clear();
             if (current == null) return;
             string ItemText(string code) { var i = MissionData.Items.FirstOrDefault(x => x.Code.Equals(code, StringComparison.OrdinalIgnoreCase)); return i.Code == null ? null : i.Code + "  " + i.Name; }
-            foreach (var d in current.Drops) drops.Rows.Add(d.Kind, d.From, ItemText(d.Item), d.Percent, d.Amount, d.Rank);
+            foreach (var d in current.Drops) drops.Rows.Add(d.Kind, d.From, ItemText(d.Item), d.Percent, d.Amount, d.AmountMax > 0 ? (object)d.AmountMax : null, d.Rank);
             foreach (var r in current.Rewards) rewards.Rows.Add(r.Rank, ItemText(r.Item));
             drops.ReadOnly = rewards.ReadOnly = false;
         }
@@ -946,6 +947,7 @@ namespace MissionImporter
                 var it = Item(r.Cells["Item"].Value);
                 return new DropRow { Kind = Convert.ToString(r.Cells["Kind"].Value ?? "enemy"), From = Convert.ToString(r.Cells["From"].Value ?? "*"), Item = it.Code, Name = it.Name,
                     Percent = double.TryParse(Convert.ToString(r.Cells["Percent"].Value), out double p) ? p : 10, Amount = int.TryParse(Convert.ToString(r.Cells["Amount"].Value), out int a) ? a : 1,
+                    AmountMax = int.TryParse(Convert.ToString(r.Cells["AmountMax"].Value), out int am) ? am : 0,
                     Rank = Convert.ToString(r.Cells["Rank"].Value ?? "All") };
             }).ToList();
             current.Rewards = rewards.Rows.Cast<DataGridViewRow>().Where(r => !r.IsNewRow && r.Cells[1].Value != null).Select(r =>

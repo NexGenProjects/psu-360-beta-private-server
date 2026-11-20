@@ -163,7 +163,8 @@ namespace MissionImporter
         public string Item { get; set; } = "";
         public string Name { get; set; } = "";
         public double Percent { get; set; } = 10;
-        public int Amount { get; set; } = 1;
+        [Description("How many land (for Meseta, how much).")] public int Amount { get; set; } = 1;
+        [Description("Up to: with a number above Amount, each drop is a random amount from Amount up to this (a pile of Meseta). 0 = always Amount.")] public int AmountMax { get; set; }
         [Description("All, or one rank (C, B, A, S, S2)")] public string Rank { get; set; } = "All";
     }
 
@@ -235,6 +236,7 @@ namespace MissionImporter
         public static List<(int Number, string City, string Name, string Place)> Counters = new List<(int, string, string, string)>();
         public static List<(int Track, string Name)> Music = new List<(int, string)>();
         public static List<(string Code, string Name, string Category)> Items = new List<(string, string, string)>();
+        public const string MesetaCode = "12000000";      // the server's Meseta (category 0x12): picked up, it adds to the player's Meseta
         public static List<(int Model, string Look)> NpcModels = new List<(int, string)>();
         public static Dictionary<string, (float X, float Y, float Z, float Facing, string Name)> MapSpawns = new Dictionary<string, (float, float, float, float, string)>();
         public static Dictionary<string, string> MapNames = new Dictionary<string, string>();
@@ -288,6 +290,7 @@ namespace MissionImporter
             }, 0);
             Read("Music.json", o => Music = Arr(o).Select(Obj).Where(x => !x.ContainsKey("onDisc") || Equals(x["onDisc"], true)).Select(x => (In(x, "track"), S(x, "name"))).ToList(), Music);
             Read("All Items.json", o => Items = Arr(o).Select(Obj).Select(x => (S(x, "item"), S(x, "name"), S(x, "category"))).ToList(), Items);
+            if (!Items.Any(i => i.Code.Equals(MesetaCode, StringComparison.OrdinalIgnoreCase))) Items.Insert(0, (MesetaCode, "Meseta", "Meseta"));     // a drop of money: its Amount is how much
             Read("NPCs.json", o => NpcModels = Arr(o).Select(Obj).Select(x => (In(x, "model"), S(x, "type") + " " + S(x, "folder").ToLowerInvariant() + ", " + S(x, "hair") + " hair, " + S(x, "outfit") + " outfit")).ToList(), NpcModels);
             Read("Maps.json", o =>
             {
@@ -468,7 +471,7 @@ namespace MissionImporter
                             DropTable = In(b, "dropTable"), DropType = In(b, "dropType"), Slot = In(b, "id", 768), ShowFlag = In(b, "showFlag", 32) });
                     }
                     foreach (var d in Lst(m, "drops"))
-                        x.Drops.Add(new DropRow { Kind = S(d, "kind"), From = S(d, "from"), Item = S(d, "item"), Name = S(d, "name"), Percent = Fl(d, "percent"), Amount = In(d, "amount", 1), Rank = S(d, "rank") });
+                        x.Drops.Add(new DropRow { Kind = S(d, "kind"), From = S(d, "from"), Item = S(d, "item"), Name = S(d, "name"), Percent = Fl(d, "percent"), Amount = In(d, "amount", 1), AmountMax = In(d, "amountMax", 0), Rank = S(d, "rank") });
                     list.Add(x);
                 }
             }
@@ -620,7 +623,7 @@ namespace MissionImporter
                         "appears", k.Appears == KeyAppears.FromTheStart ? "start" : k.Appears == KeyAppears.WhenItsBoxBreaks ? "box" : "fight", "fight", k.Fight, "box", k.Box, "reach", k.Reach, "openReach", k.OpenReach)).ToList(),
                     "fences", m.Fences.Select(f => (object)D("id", f.Id, "block", f.Block, "x", f.X, "y", f.Y, "z", f.Z, "x2", f.EndX, "y2", f.EndY, "z2", f.EndZ, "model", f.Model, "wall", f.Wall,
                         "key", f.OpensWithKey, "reach", f.Reach, "terminal", D("x", f.Terminal.X, "y", f.Terminal.Y, "z", f.Terminal.Z, "facing", f.Terminal.Facing, "model", f.Terminal.Model))).ToList(),
-                    "drops", m.Drops.Select(d => (object)D("kind", d.Kind, "from", d.From, "item", d.Item.ToLowerInvariant(), "name", d.Name, "percent", d.Percent, "amount", d.Amount, "rank", d.Rank)).ToList(),
+                    "drops", m.Drops.Select(d => (object)D("kind", d.Kind, "from", d.From, "item", d.Item.ToLowerInvariant(), "name", d.Name, "percent", d.Percent, "amount", d.Amount, "amountMax", d.AmountMax, "rank", d.Rank)).ToList(),
                     "howTo", "Made with the Mission Importer (dev\\Mission Importer.exe). Change it there, or here: the server reads this database when it starts. ranks: one row a rank, C up to maxRank. " +
                              "Its blocks, enemies, doors and rewards are the collections named after it; its boxes the boxes' database list of the same name; its drops the drops' lists '<name> - C' and so on.");
                 if (m.ServerOwn) doc["howTo"] = "Your version of one of the server's own missions, saved with the Mission Importer: the server plays it in place of its own while this row is here. " +
@@ -675,13 +678,13 @@ namespace MissionImporter
                         roll++;
                         if (d.Kind == "box")
                             rows.Add(D("_id", id + ":box:" + roll, "mission", id, "missionTitle", m.Name + " " + r.Rank, "kind", "box", "boxType", int.TryParse(d.From, out int t) ? t : 0, "table", 0,
-                                "item", d.Item.ToLowerInvariant(), "name", d.Name, "percent", d.Percent, "amount", d.Amount, "tier", "Common",
+                                "item", d.Item.ToLowerInvariant(), "name", d.Name, "percent", d.Percent, "amount", d.Amount, "amountMax", d.AmountMax, "tier", "Common",
                                 "howItWorks", "A broken box rolls its type's table once: percent is this item's chance, and what's left of 100 drops nothing."));
                         else
                             foreach (var e in d.From == "*" || d.From == "" ? enemies : new List<string> { d.From })
                                 rows.Add(D("_id", id + ":" + e + ":" + roll, "mission", id, "missionTitle", m.Name + " " + r.Rank, "kind", "enemy", "enemy", e, "roll", roll,
 
-                                    "item", d.Item.ToLowerInvariant(), "name", d.Name, "percent", d.Percent, "amount", d.Amount, "tier", "Common",
+                                    "item", d.Item.ToLowerInvariant(), "name", d.Name, "percent", d.Percent, "amount", d.Amount, "amountMax", d.AmountMax, "tier", "Common",
                                     "howItWorks", "Each roll of a defeated enemy gives at most one item: percent is this item's chance in its roll, and what's left of 100 drops nothing."));
                     }
                     if (rows.Count > 0) drops.Insert(list, rows);
