@@ -393,5 +393,15 @@
    "first_number": 7001,
    "status": "done"
   }
- ]
+ ],
+ "texture_pack": {
+  "folder": "DLC Importer/PSP Texture Fix Patch",
+  "index": "textures.ini",
+  "hash": "xxh64",
+  "max_side": 1024,
+  "applies_to": "PSP sources only (sources platform psp): each converted GIM whose PPSSPP hash has a row takes that row's PNG; the beta's own DATA files are never read or written; pictures with no PSP texture in the import (content the imported PSP files don't have) are left as they are, listed under not_used in the report",
+  "source": "creator 2026-11-20: 'use for the psp maps and any psp style maps, weapons and so on the psp texture fix patch ... This will only replace PSP files and not our beta files'; folder read 2026-11-20: 2,059 PNGs, textures.ini 2,194 hash rows (PPSSPP format, ignoreAddress), Notes.txt credits; creator 2026-11-20: 'this patch also has some content that the psp files that we have imported so far don't have. Just leave those off to the side', 'put it with the psp files as well in this folder too: ...DATA\\DLC-PSP ... so that way its organized' (the importer copies the folder into kept_in and reads it from there)",
+  "kept_in": "DATA/DLC-PSP/PSP Texture Fix Patch",
+  "report": "DATA/DLC-PSP/texture_patch.json"
+ }
 }

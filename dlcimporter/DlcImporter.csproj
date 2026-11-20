@@ -24,6 +24,7 @@
     <!-- ADX read back the way the Music Inspector reads it -->
     <Compile Include="..\musicviewer\Audio.cs" Link="Shared\Audio.cs" />
     <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Drawing" />
     <Reference Include="System.IO.Compression" />
     <Reference Include="System.IO.Compression.FileSystem" />
   </ItemGroup>

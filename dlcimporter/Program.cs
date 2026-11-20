@@ -71,10 +71,39 @@ namespace NpcViewer
                 Pause(args);
                 return 0;
             }
+            if (sheet.TryGetValue("texture_pack", out var tpo) && (string)src["platform"] == "psp")
+            {
+                var tp = (Dictionary<string, object>)tpo;
+                string from = Path.Combine(game, (string)tp["folder"]), kept = Path.Combine(game, ((string)tp["kept_in"]).Replace('/', Path.DirectorySeparatorChar));
+                if (Directory.Exists(from) && !dry) Console.WriteLine("PSP Texture Fix Patch: " + TexturePack.CopyInto(from, kept) + " files copied into " + tp["kept_in"]);
+                TexturePack.Load(File.Exists(Path.Combine(kept, (string)tp["index"])) ? kept : from, System.Convert.ToInt32(tp["max_side"]));
+                Console.WriteLine(TexturePack.Rows > 0 ? "PSP Texture Fix Patch: " + TexturePack.Rows + " pictures listed" : "PSP Texture Fix Patch: not found, the PSP's own pictures are used");
+            }
+            if (args.Contains("--xxtest"))
+            {
+                var tb = System.Text.Encoding.ASCII.GetBytes("The quick brown fox jumps over the lazy dog, twice over: the quick brown fox.");
+                foreach (int n in new[] { 0, 3, 7, 16, 31, 32, 40, tb.Length })
+                    Console.WriteLine(n + " " + TexturePack.Xxh64(tb, 0, n, 0xBACD7814).ToString("x16") + " " + TexturePack.Xxh32(tb, 0, n, 0xC0108888).ToString("x8"));
+                return 0;
+            }
             Console.WriteLine("Importing " + src["name"] + " from " + Path.Combine(game, (string)src["input"]));
             var summary = ImportPsp(src, game, only, dry, (object[])sheet["formats"]);
             if (only == null && (string)src["id"] == "psp")
                 foreach (var kv in MapInstall.Run(data, (object[])sheet["map_install"], dry)) summary[kv.Key] = kv.Value;
+            if (TexturePack.Rows > 0)
+            {
+                summary["texture_pack_found"] = TexturePack.Found; summary["texture_pack_not_listed"] = TexturePack.Missed;
+                summary["texture_pack_two_rows"] = TexturePack.Ambiguous; summary["texture_pack_unreadable"] = TexturePack.Failed;
+                summary["texture_pack_pictures_used"] = TexturePack.Used.Count;
+                summary["texture_pack_difference"] = TexturePack.DiffBuckets;
+                summary["texture_pack_far"] = TexturePack.FarOnes.Keys.OrderBy(k => k).Take(40).ToArray();
+                summary["texture_pack_used_by_folder"] = TexturePack.Used.Keys.GroupBy(k => k.Contains('/') ? k.Substring(0, k.IndexOf('/', k.IndexOf('/') + 1) > 0 ? k.IndexOf('/', k.IndexOf('/') + 1) : k.IndexOf('/')) : k).OrderBy(g => g.Key).Select(g => g.Key + " " + g.Count()).ToArray();
+                summary["texture_pack_unreadable_files"] = TexturePack.Bad.Select(kv => kv.Key + ": " + kv.Value).ToArray();
+                summary["texture_pack_clut_xor"] = TexturePack.ClutXor.OrderByDescending(kv => kv.Value).Take(6).Select(kv => kv.Key.ToString("x8") + " x" + kv.Value).ToArray();
+            }
+            if (TexturePack.Rows > 0 && !dry && only == null && sheet.TryGetValue("texture_pack", out var tpr))
+                File.WriteAllText(Path.Combine(game, ((string)((Dictionary<string, object>)tpr)["report"]).Replace('/', Path.DirectorySeparatorChar)),
+                    new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.Serialize(TexturePack.Report()), new UTF8Encoding(false));
             Console.WriteLine(new JavaScriptSerializer().Serialize(summary));
             Pause(args);
             return 0;
@@ -187,7 +216,7 @@ namespace NpcViewer
         static string NameOf(Entry e) { int z = Array.IndexOf(e.Name, (byte)0); return Encoding.ASCII.GetString(e.Name, 0, z < 0 ? e.Name.Length : z); }
 
         /// <summary>A PSP package at d[at] -> the 360 package, the names inside; checked by reading it back.</summary>
-        [ThreadStatic] static int texturesOk, texturesBad;
+        [ThreadStatic] static int texturesOk, texturesBad, texturesFromPatch;
         static readonly System.Collections.Concurrent.ConcurrentDictionary<string, int> texWhy = new System.Collections.Concurrent.ConcurrentDictionary<string, int>();
         static void Why(string r) => texWhy.AddOrUpdate(r, 1, (_, n) => n + 1);
 
@@ -203,7 +232,7 @@ namespace NpcViewer
                 Textures.Picture p = null;
                 byte[] bytes = null, sub = null;
                 if (pos >= 0 && size > 0 && pos + size <= t.Body.Length && Textures.IsGim(t.Body, pos))
-                    try { p = Textures.ReadGim(t.Body, pos, size); bytes = Textures.WritePvrt(p, e.Sub, out sub); } catch (Exception x) { p = null; Why("not read: " + x.Message); }
+                    try { p = Textures.ReadGim(t.Body, pos, size); var rp = TexturePack.Find(t.Body, pos, size); if (rp != null) { TexturePack.Compare(p, rp, TexturePack.LastFile); p = rp; texturesFromPatch++; } bytes = Textures.WritePvrt(p, e.Sub, out sub); } catch (Exception x) { p = null; Why("not read: " + x.Message); }
                 else Why("not a GIM: " + (pos + 4 <= t.Body.Length && pos >= 0 ? Encoding.ASCII.GetString(t.Body, pos, 4).Replace("\0", ".") : "outside"));
                 if (p == null) { bytes = Sub(t.Body, Math.Max(0, pos), Math.Max(0, size)); sub = e.Sub; }
                 else
@@ -325,6 +354,7 @@ namespace NpcViewer
 
         static byte[] Convert(byte[] d, int at, List<string> names, out bool same)
         {
+            texturesFromPatch = 0;
             var m = ReadPart(d, at, 0);
             Part t = null;
             if (Encoding.ASCII.GetString(d, m.End, 4) == "TMLL") t = ReadPart(d, m.End, m.Key);
@@ -551,6 +581,7 @@ namespace NpcViewer
                         if (texturesOk + texturesBad > 0)
                         {
                             status += ", " + texturesOk + " of " + (texturesOk + texturesBad) + " textures in the 360's form";
+                            if (texturesFromPatch > 0) status += " (" + texturesFromPatch + " from the PSP Texture Fix Patch)";
                             System.Threading.Interlocked.Add(ref texOk, texturesOk); System.Threading.Interlocked.Add(ref texBad, texturesBad);
                         }
                         if (!same) { outBytes = Sub(d, f.At, f.Size); k = "unread"; status = "repacked, but it did not read back the same: kept the PSP original"; }
