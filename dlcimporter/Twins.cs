@@ -97,10 +97,10 @@ namespace NpcViewer
             if (at + 0x30 > d.Length || Encoding.ASCII.GetString(d, (int)at, 4) != "TMLB") return names;
             uint n = Be(d, (int)at + 12);
             var bf = key != 0 ? new Blowfish(key, false) : null;
-            for (int i = 0; i < n && at + 0x30 + 0x60 * (i + 1) <= d.Length; i++)
+            for (int i = 0; i < n && at + 0x20 + 0x60 * (i + 1) <= d.Length; i++)          // a TMLB's header is 0x20 bytes (viewer/Archive.cs)
             {
                 var mid = new byte[0x30];
-                Array.Copy(d, at + 0x30 + 0x60 * i + 16, mid, 0, 0x30);
+                Array.Copy(d, at + 0x20 + 0x60 * i + 16, mid, 0, 0x30);
                 bf?.Decrypt(mid, 0x30);
                 int z = Array.IndexOf(mid, (byte)0);
                 names.Add(Encoding.ASCII.GetString(mid, 0, z < 0 || z > 0x20 ? 0x20 : z));

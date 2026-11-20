@@ -24,6 +24,11 @@ namespace NpcViewer
                 f.Shot = args[1];
                 f.ShotMap = args.Length > 2 ? args[2] : null;
                 f.ShotTop = args.Length > 4 && args[4] == "top";        // [top]: from above
+                if (args.Length > 4 && args[4].StartsWith("at="))       // [at=x,y,z,facing]: a player's eye standing there (facing as a mission's spots)
+                {
+                    var v = args[4].Substring(3).Split(',').Select(t => float.Parse(t, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+                    f.ShotAt = (v[0], v[1], v[2], v.Length > 3 ? v[3] : 0);
+                }
             }
             Application.Run(f);
         }
@@ -85,6 +90,7 @@ namespace NpcViewer
         Point drag;
         bool dragging, dirty = true, sharpen, loadingNotes;
         public string Shot, ShotMap;
+        public (float X, float Y, float Z, float Facing)? ShotAt;
         public bool ShotTop;
 
         public MapForm(string gameArg)
@@ -234,6 +240,7 @@ namespace NpcViewer
             if (Shot != null)
             {
                 if (ShotTop) top.Checked = true;
+                if (ShotAt.HasValue) GoTo(("shot", "", ShotAt.Value.X, ShotAt.Value.Y, ShotAt.Value.Z, ShotAt.Value.Facing));
                 Step();
                 Application.DoEvents();
                 using (var bmp = new Bitmap(Width, Height))
