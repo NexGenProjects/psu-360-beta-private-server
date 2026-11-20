@@ -105,6 +105,7 @@ namespace NpcViewer
             // materials
             var matInfo = new int[nMat];
             var matTex = new int[nMat];
+            var matUv = new float[nMat][];      // the GE's texture scale and offset (48 U scale, 49 V scale, 4A U offset, 4B V offset): uv * scale + offset
             for (int i = 0; i < nMat; i++)
             {
                 int info = r.I(pMat + 8 * i + 4);
@@ -114,6 +115,7 @@ namespace NpcViewer
                 bool blend = false, atest = false, ztest = true, zwrite = true;
                 uint blendMode = 0x32, fixA = 0, fixB = 0xFFFFFF, atestV = 0xFF0006, ztestV = 6;
                 int tex = -1;
+                float us = 1, vs = 1, uo = 0, vo = 0;
                 for (int o = info + 0xC; o + 4 <= d.Length && o < info + 0x400; o += 4)
                 {
                     uint c = r.U(o), cmd = c >> 24, v = c & 0xFFFFFF;
@@ -135,9 +137,14 @@ namespace NpcViewer
                         case 0xE0: fixA = v; break;
                         case 0xE1: fixB = v; break;
                         case 0xE7: zwrite = (v & 1) == 0; break;
+                        case 0x48: us = F24(v); break;
+                        case 0x49: vs = F24(v); break;
+                        case 0x4A: uo = F24(v); break;
+                        case 0x4B: vo = F24(v); break;
                     }
                 }
                 matTex[i] = tex;
+                matUv[i] = new[] { us, vs, uo, vo };
                 w.Align();
                 int col = w.Pos;
                 void Rgba(uint bgr, float a) { w.F((bgr & 0xFF) / 255f); w.F((bgr >> 8 & 0xFF) / 255f); w.F((bgr >> 16 & 0xFF) / 255f); w.F(a); }
@@ -165,6 +172,19 @@ namespace NpcViewer
             int matArray = w.Pos;
             for (int i = 0; i < nMat; i++) { w.U(matTex[i] >= 0 ? 0x11u : 0u); w.P(matInfo[i]); }
 
+            // The PSP keeps uvs in 0..1 and tiles a texture with the material's GE scale and offset; the 360 has no such setting, so the scale goes into
+            // the uvs (2026-11-20, creator: Plant Recovery's walls in smooth colour: one texture stretched over a whole wall). A vertex list takes the
+            // transform of the first meshset's material that draws it (beta sn1200's own sn_xxx_dvn_0id00_d1 has uvs up to 6.0).
+            var listUv = new float[nV][];
+            for (int s = 0; s < nSub; s++)
+            {
+                int so = pSub + 20 * s, nMs = r.I(so + 4), pMs = r.I(so + 8);
+                for (int k = 0; k < nMs; k++)
+                {
+                    int m = pMs + 0x24 * k, mat = r.I(m + 24), vl = r.I(m + 28);
+                    if (vl >= 0 && vl < nV && listUv[vl] == null && mat >= 0 && mat < nMat) listUv[vl] = matUv[mat];
+                }
+            }
             // vertex lists, and a primitive list each (one strip)
             var vInfo = new int[nV];
             var pInfo = new int[nV];
@@ -185,7 +205,7 @@ namespace NpcViewer
                     if (skin) { w.F(v.W[0]); w.F(v.W.Length > 1 ? v.W[1] : 0); w.F(v.W.Length > 2 ? v.W[2] : 0); }
                     if (hasN) { w.F(v.Nx); w.F(v.Ny); w.F(v.Nz); }
                     if (hasC) w.U(v.Argb);
-                    if (hasUv) { w.F(v.U); w.F(v.V); }
+                    if (hasUv) { var t = listUv[i]; if (t == null) { w.F(v.U); w.F(v.V); } else { w.F(v.U * t[0] + t[2]); w.F(v.V * t[1] + t[3]); } }
                 }
                 int bones = -1;
                 if (skin) { bones = w.Pos; for (int k = 0; k < nb; k++) w.U(r.U(pb + 4 * k)); }

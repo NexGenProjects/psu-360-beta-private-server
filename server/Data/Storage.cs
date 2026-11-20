@@ -515,6 +515,16 @@ namespace PsuServer.Data
                 mongo.Insert(MissionsOf(city.Key), add);
                 Log.Info("missions: wrote " + add.Count + " rows to " + MissionsOf(city.Key));
             }
+            // a Mission Importer mission moved to another city leaves its rows in the old city's list (creator 2026-11-20: 'Mizuraki Devastation is
+            // showing up in liner line and in the neudaiz counter. We only want that mission to show up in the neudaiz counter only'): they go
+            foreach (var c in Counters.Rows.Select(x => x.City).Concat(Counters.Missions.Select(x => x.City)).Distinct().ToList())
+                foreach (var d in mongo.All(MissionsOf(c)))
+                {
+                    var m = Counters.Missions.FirstOrDefault(x => x.Id == Text(d, "_id"));
+                    if (m == null || m.City == c || !(ImportedMissions.Loaded.Contains(m.Group) || ImportedMissions.Replaced.Contains(m.Group))) continue;
+                    mongo.Delete(MissionsOf(c), m.Id);
+                    Log.Info("missions: took " + m.Id + " off " + MissionsOf(c) + " (the mission is " + m.City + "'s now)");
+                }
         }
 
         /// <summary>The missions of one city, top of the counter's list first: the database's, or the sheet's without one.</summary>
@@ -529,7 +539,7 @@ namespace PsuServer.Data
                     {
                         var docs = Remembered(mongo, "missions", MissionsOf(city));
                         // only missions the server plays: rows of a mission the importer deleted (or one left out) stay off the counter
-                        if (docs.Count > 0) rows = docs.Select(FromMissionDocument).Where(m => Counters.Missions.Any(x => x.Id == m.Id)).ToList();
+                        if (docs.Count > 0) rows = docs.Select(FromMissionDocument).Where(m => Counters.Missions.Any(x => x.Id == m.Id && x.City == city)).ToList();      // and only in its own city (a mission moved to another city leaves rows behind)
 
                     }
                     catch (Exception e) { Log.Warn("MongoDB read failed, using the built-in missions: " + e.Message); }

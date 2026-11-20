@@ -46,6 +46,7 @@ namespace NpcViewer
                 return (Dictionary<string, object>)new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.DeserializeObject(r.ReadToEnd());
         }
 
+        static Dictionary<string, object> beta_mechanics;
         static int Run(string[] args)
         {
             var sheet = Sheet();
@@ -87,6 +88,7 @@ namespace NpcViewer
                 return 0;
             }
             Console.WriteLine("Importing " + src["name"] + " from " + Path.Combine(game, (string)src["input"]));
+            beta_mechanics = sheet.TryGetValue("beta_mechanics", out var bmo) ? (Dictionary<string, object>)bmo : null;
             var summary = ImportPsp(src, game, only, dry, (object[])sheet["formats"]);
             if (only == null && (string)src["id"] == "psp")
                 foreach (var kv in MapInstall.Run(data, (object[])sheet["map_install"], dry)) summary[kv.Key] = kv.Value;
@@ -256,6 +258,7 @@ namespace NpcViewer
         static readonly Dictionary<string, string> Psp360 = new Dictionary<string, string> { [".unj"] = ".ynj", [".unt"] = ".ynt", [".unm"] = ".ynm", [".unv"] = ".ynv", [".una"] = ".yna" };
         static string Ext(string name) => name.Length > 4 ? name.Substring(name.Length - 4) : "";
         [ThreadStatic] static Dictionary<string, int> modelVerts;
+        [ThreadStatic] static HashSet<string> mapTextures;      // the texture names of the part being converted (a twin's must all be there)
 
         /// <summary>The NMLL part's .unj and .unt become the 360's .ynj and .ynt (Models.cs); the body is laid out again (files on 0x20 bytes, as the
         /// PSP's and the 360's are) with its pointer table, each file's pointers moved with it. Returns the converted models' names.</summary>
@@ -279,14 +282,26 @@ namespace NpcViewer
                 }
                 files.Add(f);
             }
-            for (int i = 0; i < files.Count; i++)        // the beta's own box files and unconvertible data files, where it has them (Twins.cs)
+            // the beta's own objects, effects and data files, a whole group (one name, all its kinds) at a time, where the beta has every file of the
+            // group and the PSP map has the textures it names (Twins.cs, sheet beta_mechanics)
+            Twins.GroupsTaken = 0; Twins.GroupsKept = 0;
+            string As360(string n) => Psp360.TryGetValue(Ext(n), out string e360) ? n.Substring(0, n.Length - 4) + e360 : n;
+            string Stem(string n) { int dot = n.LastIndexOf('.'); return dot > 0 ? n.Substring(0, dot) : n; }
+            foreach (var g in Enumerable.Range(0, files.Count).Where(i => Twins.Wanted(As360(files[i].Name))).GroupBy(i => Stem(files[i].Name), StringComparer.OrdinalIgnoreCase).ToList())
             {
-                string as360 = Psp360.TryGetValue(Ext(files[i].Name), out string e360) ? files[i].Name.Substring(0, files[i].Name.Length - 4) + e360 : files[i].Name;
-                if (!Twins.Wanted(as360)) continue;
-                var twin = Twins.Find(as360);
-                if (twin == null) continue;
-                files[i] = twin;
-                twins.Add(i);
+                var names = g.Select(i => As360(files[i].Name)).ToList();
+                bool ok = names.All(Twins.Has) && names.Where(n => n.EndsWith(".ynt", StringComparison.OrdinalIgnoreCase))
+                    .All(n => Twins.TextureNames(n).All(x => Twins.TextureThere(n, x, mapTextures)));
+                if (!ok)
+                {
+                    Twins.GroupsKept++;
+                    if (Environment.GetEnvironmentVariable("DLC_DEBUG") != null)
+                        Console.Error.WriteLine("twin kept " + g.Key + ": " + string.Join(" ", names.Where(n => !Twins.Has(n)).Select(n => "beta has no " + n)
+                            .Concat(names.Where(n => n.EndsWith(".ynt", StringComparison.OrdinalIgnoreCase)).SelectMany(n => Twins.TextureNames(n).Where(x => !Twins.TextureThere(n, x, mapTextures))).Select(x => "no texture " + x))));
+                    continue;
+                }
+                foreach (int i in g) { files[i] = Twins.Find(As360(files[i].Name)); twins.Add(i); }
+                Twins.GroupsTaken++;
             }
             foreach (var f in files)
             {
@@ -359,6 +374,7 @@ namespace NpcViewer
             Part t = null;
             if (Encoding.ASCII.GetString(d, m.End, 4) == "TMLL") t = ReadPart(d, m.End, m.Key);
             var pictures = t != null ? ConvertTextures(t) : null;
+            mapTextures = new HashSet<string>(t != null ? t.Entries.Select(NameOf) : Enumerable.Empty<string>(), StringComparer.OrdinalIgnoreCase);
             var converted = ConvertModels(m);
             byte[] ot = t != null ? WritePart(t, m.Key, null) : new byte[0];
             var nums = t != null ? new[] { (uint)A(0x20 + 0x60 * t.Entries.Count), (uint)t.Body.Length, 0u, (uint)t.Entries.Count } : new uint[4];
@@ -546,6 +562,11 @@ namespace NpcViewer
             // 1. convert, on every core (creator 2026-11-14: 8 cores, 16 threads, 32 GB)
             var res = new (string kind, byte[] bytes, List<string> inner, string status)[work.Count];
             Sounds.FfmpegPath = dry && only == null ? Sounds.FindFfmpeg(false) : Sounds.FindFfmpeg(true);
+            if (beta_mechanics != null)
+            {
+                Twins.Take = ((object[])beta_mechanics["take"]).Cast<string>().ToArray(); Twins.TakeKinds = ((object[])beta_mechanics["take_kinds"]).Cast<string>().ToArray();
+                Twins.Keep = ((object[])beta_mechanics["keep"]).Cast<string>().ToArray();
+            }
             Twins.Load(data);
             Console.WriteLine("the beta's own box and data files to use where a PSP map carries them: " + Twins.Count);
             var snrs = new List<double>(); int soundsKept = 0, loopsKept = 0;
@@ -577,6 +598,7 @@ namespace NpcViewer
                             status += ", " + tablesOk + " of " + (tablesOk + tablesKept) + " map tables in the 360's form";
                             System.Threading.Interlocked.Add(ref tabOk, tablesOk); System.Threading.Interlocked.Add(ref tabBad, tablesKept);
                         }
+                        if (Twins.GroupsTaken + Twins.GroupsKept > 0) status += ", " + Twins.GroupsTaken + " of " + (Twins.GroupsTaken + Twins.GroupsKept) + " objects and effects the beta's own";
                         System.Threading.Interlocked.Add(ref nameOk, namesOk);
                         if (texturesOk + texturesBad > 0)
                         {

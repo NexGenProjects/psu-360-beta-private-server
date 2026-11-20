@@ -16,19 +16,42 @@ namespace NpcViewer
     /// </summary>
     static class Twins
     {
-        static readonly string[] BoxPrefixes = { "bxb_", "bxx_", "ob_bxb_", "ob_bxx_" };
-        static readonly string[] KeptKinds = { ".dat", ".xnr", ".nom" };
+        // sheets/dlc_import.json beta_mechanics (creator 2026-11-20: 'uses the key logic taken from the demo beta files ... For psp maps we just
+        // want the map itself to work'): set by Program from the sheet
+        public static string[] Take = { "bxb_", "bxx_", "ob_bxb_", "ob_bxx_" }, TakeKinds = { ".dat", ".xnr", ".nom" }, Keep = new string[0];
         static Dictionary<string, Models.Inner> found;
+        static Dictionary<string, HashSet<string>> sourceTextures;      // the textures of the beta map each found file came from
         public static int Used;
+        [ThreadStatic] public static int GroupsTaken, GroupsKept;
 
         /// <summary>Whether a file of this (360) name is one to take from the beta when it has it.</summary>
-        public static bool Wanted(string name) => BoxPrefixes.Any(p => name.StartsWith(p, StringComparison.OrdinalIgnoreCase))
-            || KeptKinds.Any(k => name.EndsWith(k, StringComparison.OrdinalIgnoreCase));
+        public static bool Wanted(string name) => !Keep.Any(p => name.StartsWith(p, StringComparison.OrdinalIgnoreCase))
+            && (Take.Any(p => name.StartsWith(p, StringComparison.OrdinalIgnoreCase)) || TakeKinds.Any(k => name.EndsWith(k, StringComparison.OrdinalIgnoreCase)));
+
+        /// <summary>Whether the beta has a file of this name (without counting it as used).</summary>
+        public static bool Has(string name) => found != null && found.ContainsKey(name);
+
+        /// <summary>The texture names a beta .ynt lists: root {count, entries}, entries of 20 bytes {type, name, filters, 0, 0} (pointers from its list).</summary>
+        public static IEnumerable<string> TextureNames(string yntName)
+        {
+            if (found == null || !found.TryGetValue(yntName, out var f) || f.Bytes.Length < 16) yield break;
+            var b = f.Bytes; var to = f.Ptrs.GroupBy(p => p.Key).ToDictionary(g => g.Key, g => g.First().Value);
+            int root = (int)Be(b, 8);
+            if (root < 0 || root + 8 > b.Length || !to.TryGetValue(root + 4, out int list)) yield break;
+            int n = (int)Be(b, root);
+            for (int k = 0; k < n && k < 4096; k++)
+            {
+                if (!to.TryGetValue(list + 20 * k + 4, out int at) || at < 0 || at >= b.Length) continue;
+                int z = at; while (z < b.Length && b[z] != 0) z++;
+                yield return Encoding.ASCII.GetString(b, at, z - at);
+            }
+        }
 
         /// <summary>Reads the beta's own scene files once (DATA/Scene, Scene2; not the xf_sn_&lt;area&gt;7xxx copies of PSP maps).</summary>
         public static void Load(string data)
         {
             found = new Dictionary<string, Models.Inner>(StringComparer.OrdinalIgnoreCase);
+            sourceTextures = new Dictionary<string, HashSet<string>>(StringComparer.OrdinalIgnoreCase);
             foreach (var folder in new[] { "Scene", "Scene2" })
             {
                 string dir = Path.Combine(data, folder);
@@ -37,7 +60,12 @@ namespace NpcViewer
                 {
                     string stem = Path.GetFileNameWithoutExtension(file);
                     if (stem.Length >= 13 && stem[8] == '7' && char.IsDigit(stem[9])) continue;        // xf_sn_sd7001_00: a PSP map the importer put there
-                    try { foreach (var f in Read(File.ReadAllBytes(file))) if (Wanted(f.Name) && !found.ContainsKey(f.Name)) found[f.Name] = f; }
+                    try
+                    {
+                        var all = File.ReadAllBytes(file);
+                        var tex = new HashSet<string>(TextureEntries(all), StringComparer.OrdinalIgnoreCase);
+                        foreach (var f in Read(all)) if (Wanted(f.Name) && !found.ContainsKey(f.Name)) { found[f.Name] = f; sourceTextures[f.Name] = tex; }
+                    }
                     catch { }
                 }
             }
@@ -51,6 +79,33 @@ namespace NpcViewer
             if (found == null || !found.TryGetValue(name, out var f)) return null;
             Used++;
             return new Models.Inner { Name = f.Name, Lead = (byte[])f.Lead.Clone(), Sub = (byte[])f.Sub.Clone(), Bytes = (byte[])f.Bytes.Clone(), Ptrs = f.Ptrs.ToList(), BigEndian = true };
+        }
+
+        /// <summary>Whether a texture a beta file names is there for it in a PSP map with these textures: the map has it, or the beta's own map
+        /// didn't carry it either (the game has it from elsewhere, e.g. eff_cross.xvr, the effects' shared pictures).</summary>
+        public static bool TextureThere(string file, string tex, HashSet<string> mapTextures) =>
+            mapTextures.Contains(tex) || sourceTextures == null || !sourceTextures.TryGetValue(file, out var src) || !src.Contains(tex);
+
+        /// <summary>The names in the TMLB part after a 360 NMLB part (the NMLB's Blowfish key).</summary>
+        static IEnumerable<string> TextureEntries(byte[] d)
+        {
+            var names = new List<string>();
+            if (d.Length < 0x30 || Encoding.ASCII.GetString(d, 0, 4) != "NMLB") return names;
+            uint hdr = Be(d, 8), unc = Be(d, 16), comp = Be(d, 20), ptrlen = Be(d, 0x18), key = Be(d, 0x1C);
+            long at = ((hdr + 0x7FF) & ~0x7FFL) + (((comp != 0 ? comp : unc) + 0x7FF) & ~0x7FFL);
+            if (ptrlen != 0) at += (ptrlen + 0x7FF) & ~0x7FFL;
+            if (at + 0x30 > d.Length || Encoding.ASCII.GetString(d, (int)at, 4) != "TMLB") return names;
+            uint n = Be(d, (int)at + 12);
+            var bf = key != 0 ? new Blowfish(key, false) : null;
+            for (int i = 0; i < n && at + 0x30 + 0x60 * (i + 1) <= d.Length; i++)
+            {
+                var mid = new byte[0x30];
+                Array.Copy(d, at + 0x30 + 0x60 * i + 16, mid, 0, 0x30);
+                bf?.Decrypt(mid, 0x30);
+                int z = Array.IndexOf(mid, (byte)0);
+                names.Add(Encoding.ASCII.GetString(mid, 0, z < 0 || z > 0x20 ? 0x20 : z));
+            }
+            return names;
         }
 
         static uint Be(byte[] d, int o) => (uint)(d[o] << 24 | d[o + 1] << 16 | d[o + 2] << 8 | d[o + 3]);
