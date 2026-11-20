@@ -137,6 +137,7 @@ namespace PsuServer.Servers
         {
             List<Session> others;
             s.Entry = entry < 0 ? map.Entry : entry;
+            lock (s.BagLacks) { s.BagLacks.Clear(); s.PutBackHere.Clear(); }      // a new place: what the game holds is checked again from here
             s.Leaving = sameQuest;
             lock (gate)
             {
@@ -988,6 +989,46 @@ namespace PsuServer.Servers
         }
 
         /// <summary>Puts an item straight in a player's bag, as a reward.</summary>
+        /// <summary>
+        /// In a mission (and the lobby at its end), the game sometimes rebuilds its player at a block load from an older copy of the bag and drops what was picked up since
+        /// (2026-11-19 23:29:46: EMMY's Dimate, Monomate, Gamotite, Soural, picked up in Fight For Food block 1). Its Game Launcher reports the item
+        /// ids the game holds (psu/bag-check); an item the server has that the game lacks in two reports PwBagConfirmSeconds apart goes back to the
+        /// bag (0106 to-bag, as a reward, on its palette rows), once per place. Nothing new is made: the item keeps its id, count, PP and grind.
+        /// Returns how many went back.
+        /// </summary>
+        public int PutBack(Session s, List<long> held)
+        {
+            if (map.Kind == "room" || !s.BagHeld || s.Lobby != this || s.Leaving) return 0;      // a party member's game never answers its loads (LoadAnswered), so not that
+            var due = DueBack(s, held, DateTime.UtcNow);
+            foreach (var item in due)
+            {
+                byte rows = BagFile.PaletteRowsOf(s.Character, (uint)item.Id);
+                s.Conn.Send(ItemPickReply.Build(s.Lid, s.Gid, s.Gid, s.Lid, 0, ActToBag, PickOne, rows, BagFile.HeldBlock(s.Character, item), BagFile.FullDetail((uint)item.Code, item.Name)));
+            }
+            if (due.Count > 0) Log.Info(s.Character.Name + "'s game had dropped " + string.Join(", ", due.Select(i => i.Name + (i.Count > 1 ? " x" + i.Count : ""))) + " in " + map.Name + "; put back in the bag");
+            return due.Count;
+        }
+
+        /// <summary>The items to put back now: in the server's bag, missing from the game's list in two reports PwBagConfirmSeconds apart, not put back here before.</summary>
+        public static List<BagItem> DueBack(Session s, List<long> held, DateTime now)
+        {
+            var due = new List<BagItem>();
+            var items = s.Character.Items.ToList();
+            var have = new HashSet<long>(held);
+            if (items.Count == 0 || held.Count == 0 || items.Count(i => have.Contains(i.Id)) * 2 < Math.Min(items.Count, held.Count)) return due;      // not this character's bag (or read mid-load)
+            var lacking = items.Where(i => !have.Contains(i.Id)).ToList();
+            lock (s.BagLacks)
+            {
+                foreach (var gone in s.BagLacks.Keys.Where(id => !lacking.Any(i => i.Id == id)).ToList()) s.BagLacks.Remove(gone);
+                foreach (var item in lacking)
+                {
+                    if (!s.BagLacks.TryGetValue(item.Id, out var since)) { s.BagLacks[item.Id] = now; continue; }
+                    if ((now - since).TotalSeconds >= Generated.Systems.PwBagConfirmSeconds && s.PutBackHere.Add(item.Id)) { due.Add(item); s.BagLacks.Remove(item.Id); }
+                }
+            }
+            return due;
+        }
+
         void GiveItem(Session s, uint code, string name, int count)
         {
             uint id = (uint)BagFile.NewId(s.Character);

@@ -280,6 +280,7 @@ namespace PsuServer.Data
         public static byte[] Data(Character c)
         {
             FillIfNew(c);
+            FillPalette(c);                                  // every bag carries a palette with the bag's weapons on it (creator 2026-11-19)
             c.LevelNews.AddRange(CatchUpLevels(c));         // the bag carries arts and the weapons' art levels together (GainArtExp)
             var b = new byte[Bag.DataSize];
             b[0] = (byte)c.Items.Count;
@@ -394,11 +395,14 @@ namespace PsuServer.Data
         }
 
         /// <summary>
-        /// A palette with no weapon of this bag on it (every new character: created with none, 2026-11-19 TIC, Yukki, EMMY) gets the weapons in hand on
-        /// row 1 (a left-hand weapon in the left list), the bag's other weapons on rows 2-6, and, if its healer list is empty, the bag's healers (sheets/palette_watch.json starter-healers,
-        /// in bag order). Without it a swap moves to an empty row and the game takes the weapon off. Returns what was put on, or null when nothing was.
+        /// Every player's palette, every time a bag goes to the game (creator 2026-11-19: 'This fix needs to always be appied ... for other players too
+        /// ... there palettes are supposed to work and weapon swapping works as well'). Rows the player filled stay as they are. A palette with no weapon
+        /// of this bag on it (every new character, 2026-11-19 TIC) gets the weapons in hand on row 1; then each empty row (no weapon of this bag in
+        /// either hand) gets a weapon not yet on the palette, one a row in bag order, one of each kind (a left-hand one in that row's left list), so a
+        /// swap goes from weapon to weapon instead of onto an empty row, where the game takes the weapon off. An empty healer list gets the bag's
+        /// healers (sheets/palette_watch.json starter-healers, in bag order). Weapons that left the bag leave the palette. Returns what was put on, or null.
         /// </summary>
-        public static string StarterPalette(Character c)
+        public static string FillPalette(Character c)
         {
             var palette = c.Palette.Length > 0 ? System.Convert.FromBase64String(c.Palette) : null;
             if (palette == null || palette.Length < PaletteListBytes * 3)
@@ -406,33 +410,33 @@ namespace PsuServer.Data
                 palette = new byte[PaletteListBytes * 3];
                 for (int i = 0; i < PaletteListBytes * 2; i++) palette[i] = 0xFF;
             }
+            string before = System.Convert.ToBase64String(palette);
             var weapons = c.Items.Where(i => i.Type == WeaponType).ToList();
+            bool Mine(uint id) => weapons.Any(w => (uint)w.Id == id);
+            uint At(int list, int row) => R.U32(palette, list * PaletteListBytes + row * 4);
             for (int list = 0; list < 2; list++)
                 for (int row = 0; row < PaletteRows; row++)
-                    if (weapons.Any(w => (uint)w.Id == R.U32(palette, list * PaletteListBytes + row * 4))) return null;
-            var worn = weapons.Where(w => w.Equipped != 0).ToList();
-            if (worn.Count == 0) return null;
+                    if (At(list, row) != 0xFFFFFFFF && !Mine(At(list, row))) W.U32(palette, list * PaletteListBytes + row * 4, 0xFFFFFFFF);     // sold, dropped, used as grinder material
             var put = new List<string>();
-            foreach (var w in worn)
+            bool any = Enumerable.Range(0, PaletteRows).Any(r => Mine(At(0, r)) || Mine(At(1, r)));
+            if (!any)
+                foreach (var w in weapons.Where(w => w.Equipped != 0))
+                {
+                    int list = Hand((uint)w.Code) == LeftHand ? 1 : 0;
+                    if (Mine(At(list, 0))) continue;
+                    W.U32(palette, list * PaletteListBytes, (uint)w.Id);
+                    put.Add(w.Name);
+                }
+            var onPalette = new HashSet<long>(weapons.Where(w => Enumerable.Range(0, PaletteRows).Any(r => At(0, r) == (uint)w.Id || At(1, r) == (uint)w.Id)).Select(w => w.Code));
+            var waiting = weapons.Where(w => !onPalette.Contains(w.Code)).GroupBy(w => w.Code).Select(g => g.OrderByDescending(w => w.Equipped).First())
+                                 .OrderBy(w => weapons.IndexOf(w)).ToList();
+            for (int row = 0; row < PaletteRows && waiting.Count > 0; row++)
             {
-                int list = Hand((uint)w.Code) == LeftHand ? 1 : 0;
-                if (R.U32(palette, list * PaletteListBytes) != 0xFFFFFFFF && weapons.Any(x => (uint)x.Id == R.U32(palette, list * PaletteListBytes))) continue;
-                W.U32(palette, list * PaletteListBytes, (uint)w.Id);
+                if (Mine(At(0, row)) || Mine(At(1, row))) continue;
+                var w = waiting[0];
+                waiting.RemoveAt(0);
+                W.U32(palette, (Hand((uint)w.Code) == LeftHand ? 1 : 0) * PaletteListBytes + row * 4, (uint)w.Id);
                 put.Add(w.Name);
-            }
-            // the bag's other weapons on rows 2-6, one a row in bag order (a left-hand one in that row's left list), one of each kind, so a swap
-            // goes from weapon to weapon instead of onto an empty row (creator 2026-11-19: 'when they go to switch weapons in palette it shows
-            // the other weapons in the palette as well')
-            int next = 1;
-            var placed = new HashSet<long>(worn.Select(w => w.Code));
-            foreach (var w in weapons)
-            {
-                if (next >= PaletteRows) break;
-                if (w.Equipped != 0 || !placed.Add(w.Code)) continue;
-                int list = Hand((uint)w.Code) == LeftHand ? 1 : 0;
-                W.U32(palette, list * PaletteListBytes + next * 4, (uint)w.Id);
-                put.Add(w.Name);
-                next++;
             }
             bool noHealers = Enumerable.Range(0, PaletteRows).All(r => R.U32(palette, PaletteListBytes * 2 + r * 4) == 0 || R.U32(palette, PaletteListBytes * 2 + r * 4) == 0xFFFFFFFF);
             if (noHealers)
@@ -450,9 +454,10 @@ namespace PsuServer.Data
                 }
                 for (int r = at; r < PaletteRows; r++) W.U32(palette, PaletteListBytes * 2 + r * 4, 0);
             }
-            if (put.Count == 0) return null;
-            c.Palette = System.Convert.ToBase64String(palette);
-            return string.Join(", ", put);
+            string after = System.Convert.ToBase64String(palette);
+            if (after == before) return null;
+            c.Palette = after;
+            return put.Count > 0 ? string.Join(", ", put) : "nothing new (weapons no longer in the bag taken off)";
         }
 
         /// <summary>Does putting on item take off worn? Weapons go by hand, so a Saber and a Handgun stay out together; anything else one of a kind.</summary>
@@ -1055,6 +1060,17 @@ namespace PsuServer.Data
         }
 
         /// <summary>The 0x20 bytes the game knows one item by.</summary>
+        /// <summary>A whole item as the game holds it (its tail with PP, grind and art), for putting back one the game dropped (Lobby.PutBack).</summary>
+        public static byte[] HeldBlock(Character c, BagItem item)
+        {
+            var b = ItemBlock((uint)item.Id, (uint)item.Code, item.Count, c);
+            W.Bytes(b, TailAt, Tail((uint)item.Code, item.PpUsed, c, item), TailBytes);
+            return b;
+        }
+
+        /// <summary>The palette rows an item sits on, one bit a row (the bag's palette mark).</summary>
+        public static byte PaletteRowsOf(Character c, uint id) => c.Palette.Length > 0 ? PaletteMark(System.Convert.FromBase64String(c.Palette), id) : (byte)0;
+
         public static byte[] ItemBlock(uint id, uint code, int count, Character c = null)
         {
             var b = new byte[ItemBytes];

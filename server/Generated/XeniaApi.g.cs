@@ -20,6 +20,7 @@ namespace PsuServer.Generated
             new Route { Id = "save-copy-get", Method = "GET", Path = "psu/save-copy", Status = 200, Body = "{save_copies}" },
             new Route { Id = "save-copy-put", Method = "POST", Path = "psu/save-copy", Status = 200, Body = "{\"taken\":{copies_taken}}" },
             new Route { Id = "palette-watch", Method = "POST", Path = "psu/palette-watch", Status = 200, Body = "{\"kept\":{palette_kept}}" },
+            new Route { Id = "bag-check", Method = "POST", Path = "psu/bag-check", Status = 200, Body = "{\"putBack\":{bag_put_back}}" },
             new Route { Id = "stop", Method = "POST", Path = "psu/stop", Status = 200, Body = "{\"stopping\":{stopping}}" },
             new Route { Id = "account-delete", Method = "POST", Path = "psu/account-delete", Status = 200, Body = "{\"result\":{account_deleted}}" },
             new Route { Id = "post-fallback", Method = "POST", Path = "*", Status = 201, Body = "{}" },

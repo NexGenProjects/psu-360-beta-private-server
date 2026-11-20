@@ -115,6 +115,14 @@
       "source": "our own (palette_watch.json): a Game Launcher sends the palette lines it read from its game's memory; the server keeps them in logs/palette-<name>.log"
     },
     {
+      "id": "bag-check",
+      "method": "POST",
+      "path": "psu/bag-check",
+      "status": 200,
+      "body": "{\"putBack\":{bag_put_back}}",
+      "source": "our own (palette_watch.json bag-check-every): a Game Launcher says which item ids its game holds; in a mission the server puts back (0106 to-bag) what the game dropped and the server still has"
+    },
+    {
       "id": "stop",
       "method": "POST",
       "path": "psu/stop",

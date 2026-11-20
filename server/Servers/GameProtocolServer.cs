@@ -52,6 +52,9 @@ namespace PsuServer.Servers
         public bool ClassPicked;           // picked a class at the Type Counter: the character goes again on the way out
         public readonly HashSet<string> NearSpawns = new HashSet<string>();     // debug_overlay: the spawns they are inside
         public DateTime LastSaved = DateTime.UtcNow;
+        public readonly Dictionary<long, DateTime> BagLacks = new Dictionary<long, DateTime>();    // items this player's game was seen without, since when (Lobby.PutBack)
+        public readonly HashSet<long> PutBackHere = new HashSet<long>();      // put back in this place already: never twice
+
     }
 
     /// <summary>
@@ -455,15 +458,15 @@ namespace PsuServer.Servers
                 s.Notice = "Given back after a server fault: " + string.Join(", ", back) + ".";
                 storage.Save(s.Account);
             }
+            var starter = BagFile.FillPalette(c);
+            if (starter != null)
+            {
+                Log.Info(c.Name + "'s palette filled in: " + starter);
+                storage.Save(s.Account);
+            }
             if (!c.Items.Any(i => i.Equipped != 0 && i.Type == BagFile.WeaponType) && BagFile.HoldPaletteRow(c) >= 0)
             {
                 Log.Info(c.Name + " had no weapon in hand; given the palette's: " + string.Join(" + ", c.Items.Where(i => i.Equipped != 0 && i.Type == BagFile.WeaponType).Select(i => i.Name)));
-                storage.Save(s.Account);
-            }
-            var starter = BagFile.StarterPalette(c);
-            if (starter != null)
-            {
-                Log.Info(c.Name + " had no weapon on the palette; put on it: " + starter);
                 storage.Save(s.Account);
             }
             s.Going = RoomMap;                  // every session starts in the character's own room, at its entrance
@@ -482,6 +485,18 @@ namespace PsuServer.Servers
         public bool Playing(string xuid)
         {
             lock (sessions) return sessions.Values.Any(x => string.Equals(x.Xuid, xuid, StringComparison.OrdinalIgnoreCase) && x.Account != null);
+        }
+
+        /// <summary>psu/bag-check: a Game Launcher's list of the item ids its game holds; the real player playing from that address gets back what their game dropped.</summary>
+        public int BagCheck(string body, string remote)
+        {
+            var ids = new List<long>();
+            foreach (var word in (body ?? "").Split(new[] { ' ', (char)10, (char)13 }, StringSplitOptions.RemoveEmptyEntries))
+                if (long.TryParse(word, System.Globalization.NumberStyles.HexNumber, null, out long id)) ids.Add(id);
+            if (ids.Count == 0) return 0;
+            Session s;
+            lock (sessions) s = sessions.Values.FirstOrDefault(x => x.Character != null && x.Lobby != null && !Storage.IsSim(x.Xuid) && x.Conn.Remote.Address.ToString() == remote);
+            return s == null ? 0 : s.Lobby.PutBack(s, ids);
         }
 
         public bool HasPlayerFrom(string ip)

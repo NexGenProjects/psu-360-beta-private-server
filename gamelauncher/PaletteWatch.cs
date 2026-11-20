@@ -11,7 +11,7 @@ using PsuServer.Generated;
 namespace GameLauncher
 {
     /// <summary>
-    /// The palette recorder (sheets/palette_watch.json, 0.6.168; creator 2026-11-16: the other player's palette weapons disappear). While this PC's
+    /// The palette recorder and bag check (sheets/palette_watch.json, 0.6.168, 0.6.171; creator 2026-11-16: the other player's palette weapons disappear). While this PC's
     /// game runs, reads its palette from the game's memory every PwReadMs, read only: the player, each item's state (3 in hand), bag number and
     /// palette rows, and the bag image's palette healers. Each change is a line with this PC's clock; every PwSendSeconds the lines go to the
     /// server's psu/palette-watch, which keeps them in logs\palette-&lt;name&gt;.log. Nothing in the game is changed.
@@ -33,6 +33,10 @@ namespace GameLauncher
         volatile bool stop;
         IntPtr handle;
         string last;
+        List<uint> heldIds = new List<uint>();      // the item ids the game's player holds, from the last read
+        string lastReported = "";
+        DateTime reportedAt = DateTime.MinValue;
+        int reporting;
 
         PaletteWatch(Process game, string server) { this.game = game; this.server = server; }
 
@@ -78,6 +82,7 @@ namespace GameLauncher
                     {
                         string now = Read();
                         if (now != last) { Note(now); last = now; }
+                        Report();
                     }
                 }
                 catch (Exception e) { Note("read failed: " + e.Message); }
@@ -105,10 +110,11 @@ namespace GameLauncher
         string Read()
         {
             uint player = U32(Systems.PwLocalPlayer);
-            if (player == 0) return "no player (loading)";
+            if (player == 0) { heldIds = new List<uint>(); return "no player (loading)"; }
             uint box = U32(player + Systems.PwContainer), list = box != 0 ? U32(box + 8) : 0;
             uint count = list != 0 ? U32(list + (uint)Systems.PwListCount) : 0;
             var sb = new StringBuilder();
+            var ids = new List<uint>();
             sb.AppendFormat("player {0:x8} items {1} [", player, count);
             if (count <= 60)
             {
@@ -116,17 +122,48 @@ namespace GameLauncher
                 for (int i = 0; i + 8 <= pairs.Length; i += 8)
                 {
                     uint id = Be(pairs, i), item = Be(pairs, i + 4);
+                    ids.Add(id);
                     var body = item >= 0x30000000 && item < 0xA0000000 ? Bytes(item, 0x24) : null;
                     if (i > 0) sb.Append(' ');
                     if (body == null) sb.AppendFormat("{0:x}:?", id);
                     else sb.AppendFormat("{0:x}:{1}/{2:x2}/{3:x2}", id, body[Systems.PwItemState], body[Systems.PwItemSlot], body[Systems.PwItemRows]);
                 }
             }
+            heldIds = ids;
             sb.Append("] healers [");
             uint holder = U32(Systems.PwBagHolder), bag = holder != 0 ? U32(holder + (uint)Systems.PwBagImage) : 0;
             var codes = bag != 0 ? Bytes(bag + (uint)Systems.PwBagPaletteItems, 24) : null;
             if (codes != null) sb.Append(string.Join(" ", Enumerable.Range(0, 6).Select(r => Be(codes, r * 4).ToString("x8"))));
             return sb.Append(']').ToString();
+        }
+
+        /// <summary>
+        /// psu/bag-check (palette_watch.json bag-check-every): the item ids the game holds, at once when they change and every PwBagCheckSeconds,
+        /// so the server can put back in a mission what the game dropped at a block load. Nothing while loading. One request at a time.
+        /// </summary>
+        void Report()
+        {
+            var ids = heldIds;
+            if (ids.Count == 0) return;
+            string body = string.Join(" ", ids.Select(i => i.ToString("x")));
+            if (body == lastReported && (DateTime.UtcNow - reportedAt).TotalSeconds < Systems.PwBagCheckSeconds) return;
+            if (Interlocked.CompareExchange(ref reporting, 1, 0) != 0) return;
+            lastReported = body;
+            reportedAt = DateTime.UtcNow;
+            ThreadPool.QueueUserWorkItem(_ =>
+            {
+                try
+                {
+                    var bytes = Encoding.UTF8.GetBytes(body);
+                    var req = (HttpWebRequest)WebRequest.Create("http://" + server + ":" + Ports.Api + "/psu/bag-check");
+                    req.Method = "POST"; req.ContentType = "text/plain"; req.ContentLength = bytes.Length;
+                    req.Timeout = 4000; req.ReadWriteTimeout = 4000;
+                    using (var s = req.GetRequestStream()) s.Write(bytes, 0, bytes.Length);
+                    using (req.GetResponse()) { }
+                }
+                catch { }
+                finally { Interlocked.Exchange(ref reporting, 0); }
+            });
         }
 
         void Send()

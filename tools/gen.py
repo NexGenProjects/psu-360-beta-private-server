@@ -171,6 +171,7 @@ def gen_systems():
             '        public const uint PwLocalPlayer = 0x%X, PwBagHolder = 0x%X;' % (num(pw['local-player']), num(pw['bag-holder'])),
             '        public const int PwContainer = 0x%X, PwListCount = 0x%X, PwItemState = 0x%X, PwItemSlot = 0x%X, PwItemRows = 0x%X, PwBagImage = 0x%X, PwBagPaletteItems = 0x%X;' % tuple(
                 num(pw[k]) for k in ('container', 'list-count', 'item-state', 'item-slot', 'item-rows', 'bag-image', 'bag-palette-items')),
+            '        public const int PwBagCheckSeconds = %d, PwBagConfirmSeconds = %d;' % (num(pw['bag-check-every']), num(pw['bag-confirm'])),
             '        public static readonly string[] PwStarterHealers = { %s };' % ', '.join(cs_str(x.strip()) for x in pw['starter-healers'].split(','))]
     out += ['    }', '}']
     return '\n'.join(out) + '\n'

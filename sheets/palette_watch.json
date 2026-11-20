@@ -1,6 +1,6 @@
 {
   "sheet": "palette_watch",
-  "about": "The palette recorder (0.6.168): each player's Game Launcher reads its own game's palette from memory, read only, and sends each change to the host's server, which keeps it in logs/palette-<name>.log. One row = one setting, generated into server/Generated/Systems.g.cs (shared with the Game Launcher).",
+  "about": "The palette recorder (0.6.168): each player's Game Launcher reads its own game's palette from memory, read only, and sends each change to the host's server, which keeps it in logs/palette-<name>.log. One row = one setting, generated into server/Generated/Systems.g.cs (shared with the Game Launcher); the launcher also reports the items its game holds, and the server puts back in a mission whatever the game dropped (0.6.171).",
   "columns": [
     "id",
     "value",
@@ -99,6 +99,20 @@
       "unit": "item code starts",
       "purpose": "Healers a palette with no weapon on it gets in its healer list (Monomate, Dimate, Trimate, Photon Charge), in bag order, when that list is empty",
       "source": "creator 2026-11-19: 'We had players on, we noticed palette issues, what can be a fix for this issue?' TIC, Yukki and EMMY were new characters whose palette had nothing on it (palette-Heritic.log: every row 00 all session); consumables.json codes"
+    },
+    {
+      "id": "bag-check-every",
+      "value": 3,
+      "unit": "seconds",
+      "purpose": "How often the Game Launcher tells the server which items its game holds, while in a mission (and at once when the game's player is rebuilt by a load)",
+      "source": "creator 2026-11-19: 'This is supposed to be a normal occurance to where players inventory shows up in each block there in for missiona and there palettes are supposed to work and weapon swapping works as well' (2026-11-19 23:29:46 EMMY's game dropped 4 items picked up in block 1 at the block 2 load; the server kept them)"
+    },
+    {
+      "id": "bag-confirm",
+      "value": 4,
+      "unit": "seconds",
+      "purpose": "An item the game lacks must still be missing this long later (a second report) before the server puts it back, so a pickup still on its way is never sent twice",
+      "source": "creator 2026-11-19: 'This is supposed to be a normal occurance to where players inventory shows up in each block there in for missiona and there palettes are supposed to work and weapon swapping works as well' (2026-11-19 23:29:46 EMMY's game dropped 4 items picked up in block 1 at the block 2 load; the server kept them)"
     }
   ]
 }
