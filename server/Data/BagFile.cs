@@ -395,7 +395,7 @@ namespace PsuServer.Data
 
         /// <summary>
         /// A palette with no weapon of this bag on it (every new character: created with none, 2026-11-19 TIC, Yukki, EMMY) gets the weapons in hand on
-        /// row 1 (a left-hand weapon in the left list) and, if its healer list is empty, the bag's healers (sheets/palette_watch.json starter-healers,
+        /// row 1 (a left-hand weapon in the left list), the bag's other weapons on rows 2-6, and, if its healer list is empty, the bag's healers (sheets/palette_watch.json starter-healers,
         /// in bag order). Without it a swap moves to an empty row and the game takes the weapon off. Returns what was put on, or null when nothing was.
         /// </summary>
         public static string StarterPalette(Character c)
@@ -419,6 +419,20 @@ namespace PsuServer.Data
                 if (R.U32(palette, list * PaletteListBytes) != 0xFFFFFFFF && weapons.Any(x => (uint)x.Id == R.U32(palette, list * PaletteListBytes))) continue;
                 W.U32(palette, list * PaletteListBytes, (uint)w.Id);
                 put.Add(w.Name);
+            }
+            // the bag's other weapons on rows 2-6, one a row in bag order (a left-hand one in that row's left list), one of each kind, so a swap
+            // goes from weapon to weapon instead of onto an empty row (creator 2026-11-19: 'when they go to switch weapons in palette it shows
+            // the other weapons in the palette as well')
+            int next = 1;
+            var placed = new HashSet<long>(worn.Select(w => w.Code));
+            foreach (var w in weapons)
+            {
+                if (next >= PaletteRows) break;
+                if (w.Equipped != 0 || !placed.Add(w.Code)) continue;
+                int list = Hand((uint)w.Code) == LeftHand ? 1 : 0;
+                W.U32(palette, list * PaletteListBytes + next * 4, (uint)w.Id);
+                put.Add(w.Name);
+                next++;
             }
             bool noHealers = Enumerable.Range(0, PaletteRows).All(r => R.U32(palette, PaletteListBytes * 2 + r * 4) == 0 || R.U32(palette, PaletteListBytes * 2 + r * 4) == 0xFFFFFFFF);
             if (noHealers)
