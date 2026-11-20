@@ -70,6 +70,7 @@ namespace MissionImporter
             if (nv <= 0 || nt <= 0 || pv < 0 || pt < 0 || pv + nv * 12 > body.Length || pt + nt * 16 > body.Length) { Problem = "its floor could not be read"; return; }
             var v = new Vector3[nv];
             for (int i = 0; i < nv; i++) v[i] = new Vector3(Bin.BeF(body, pv + i * 12), Bin.BeF(body, pv + i * 12 + 4), Bin.BeF(body, pv + i * 12 + 8));
+            int down = 0;
             for (int i = 0; i < nt; i++)
             {
                 int o = pt + i * 16, a = Bin.Be16(body, o), b = Bin.Be16(body, o + 2), c = Bin.Be16(body, o + 4);
@@ -78,7 +79,10 @@ namespace MissionImporter
                 float ux = B.X - A.X, uy = B.Y - A.Y, uz = B.Z - A.Z, wx = C.X - A.X, wy = C.Y - A.Y, wz = C.Z - A.Z;
                 float nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx;
                 float len = (float)Math.Sqrt(nx * nx + ny * ny + nz * nz);
-                bool floor = len > 0 && Math.Abs(ny) / len > 0.5f;
+                // a floor faces up: a corridor's roof faces down (PSP maps, which have no LndRoute.rel to tell them apart, 2026-11-20: Plant Recovery's
+                // doors, warps and boxes were put on the roof, sn7005 floors face up at 0, roofs down at about 93; beta sn1200 the same)
+                bool floor = len > 0 && ny / len > 0.5f;
+                if (len > 0 && -ny / len > 0.5f) down++;
                 Tris.Add((A, B, C, floor));
                 foreach (var p in new[] { A, B, C })
                 {
@@ -86,6 +90,18 @@ namespace MissionImporter
                     MinX = Math.Min(MinX, p.X); MaxX = Math.Max(MaxX, p.X); MinZ = Math.Min(MinZ, p.Z); MaxZ = Math.Max(MaxZ, p.Z);
                     if (floor) { MinY = Math.Min(MinY, p.Y); MaxY = Math.Max(MaxY, p.Y); }
                 }
+            }
+            if (!Tris.Any(t => t.Floor) && down > 0)          // a map wound the other way round: its floors are the ones facing 'down'
+            {
+                for (int k = 0; k < Tris.Count; k++)
+                {
+                    var t = Tris[k];
+                    float ux = t.B.X - t.A.X, uy = t.B.Y - t.A.Y, uz = t.B.Z - t.A.Z, wx = t.C.X - t.A.X, wy = t.C.Y - t.A.Y, wz = t.C.Z - t.A.Z;
+                    float nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx, len = (float)Math.Sqrt(nx * nx + ny * ny + nz * nz);
+                    Tris[k] = (t.A, t.B, t.C, len > 0 && -ny / len > 0.5f);
+                }
+                MinY = Tris.Where(t => t.Floor).Select(t => Math.Min(t.A.Y, Math.Min(t.B.Y, t.C.Y))).DefaultIfEmpty(0).Min();
+                MaxY = Tris.Where(t => t.Floor).Select(t => Math.Max(t.A.Y, Math.Max(t.B.Y, t.C.Y))).DefaultIfEmpty(0).Max();
             }
         }
 

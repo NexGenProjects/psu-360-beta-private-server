@@ -408,7 +408,6 @@
   "about": "What a converted PSP map takes from the beta's own maps (DATA/Scene, Scene2) and what stays the PSP's (dlcimporter/Twins.cs). A file group (one name, all its kinds: .ynj .ynt .yna .ynm .ynv .dat ...) whose name starts with a take prefix is replaced by the beta's copy when a beta map has every file of the group and the texture names its .ynt lists are in the PSP map's textures; else it stays the PSP's (converted). Files of the map itself (keep) are always the PSP's.",
   "take": [
    "ob_",
-   "obj_",
    "bxb_",
    "bxx_",
    "bwarp_",
@@ -417,7 +416,6 @@
    "healdv_",
    "eff_",
    "ef_",
-   "xx_rad_",
    "ConLndParticle",
    "FootParticle",
    "common_"
@@ -431,8 +429,11 @@
    "sn_",
    "Lnd",
    "nbl_",
-   "collision"
+   "collision",
+   "obj_param",
+   "obj_particle_info",
+   "xx_rad_"
   ],
-  "source": "creator 2026-11-20: 'When it comes to the psp map, make it to where it uses the key logic taken from the demo beta files that we have instead, same for enemy behavior and any sorta of other game mechanic behavior from our demo files. For psp maps we just want the map itself to work.' PSP sn7033 (Plant Recovery) read 2026-11-20: 204 files, the numbered pieces (0203 ... 0406) its own, every other name also in beta sn1200 (99 ob_, 29 eff_, 8 bxb_ ...). Enemies, keys, fences, boxes and their rules are the server's (missions, spawns, enemies sheets), as in the beta's missions."
+  "source": "creator 2026-11-20: 'When it comes to the psp map, make it to where it uses the key logic taken from the demo beta files that we have instead, same for enemy behavior and any sorta of other game mechanic behavior from our demo files. For psp maps we just want the map itself to work.' PSP sn7033 (Plant Recovery) read 2026-11-20: 204 files, the numbered pieces (0203 ... 0406) its own, every other name also in beta sn1200 (99 ob_, 29 eff_, 8 bxb_ ...). Enemies, keys, fences, boxes and their rules are the server's (missions, spawns, enemies sheets), as in the beta's missions. 2026-11-20 later (creator: 'boxes at the ceiling, minimap is wrong and the warm zones are ending up in the sky same with the doors'): obj_param (which objects the map shows), obj_particle_info and xx_rad_radar (the map's minimap) are each map's own: kept the PSP's (0.6.174 took the first beta map's)."
  }
 }
