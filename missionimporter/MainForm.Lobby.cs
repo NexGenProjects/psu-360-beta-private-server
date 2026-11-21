@@ -1,0 +1,242 @@
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+using System.Windows.Forms;
+
+namespace MissionImporter
+{
+    /// <summary>
+    /// The Lobby editor (Change mode, creator 2026-11-21): pick a lobby, see it from above with its counters, shop clerks and people; place
+    /// NPCs and new mission counters (Place: NPC / Counter, then click), move and turn anything that isn't a mission's own, and Save to MongoDB.
+    /// The server takes them from its next start (server/Data/LobbyEdits.cs).
+    /// </summary>
+    public sealed partial class MainForm
+    {
+        bool lobbyMode, lobbiesLoaded;
+        readonly List<ToolStripItem> missionOnlyItems = new List<ToolStripItem>();
+        readonly List<Control> missionOnlyTools = new List<Control>();
+        ToolStripMenuItem missionModeItem, lobbyModeItem;
+        readonly ListBox lobbyList = new ListBox { Dock = DockStyle.Fill, IntegralHeight = false, Font = new Font("Segoe UI", 9.5f) };
+        readonly ListBox lobbyThings = new ListBox { Dock = DockStyle.Top, Height = 220, IntegralHeight = false };
+        readonly PropertyGrid lobbyGrid = new PropertyGrid { Dock = DockStyle.Fill, ToolbarVisible = false, HelpVisible = true, PropertySort = PropertySort.Categorized };
+        readonly List<Control> missionLeft = new List<Control>(), missionRight = new List<Control>();
+        Panel lobbyLeft, lobbyRight;
+        int lastNpcModel = 1;
+
+        void BuildLobbyPanels(Panel left, Panel right)
+        {
+            missionLeft.AddRange(left.Controls.Cast<Control>());
+            missionRight.AddRange(right.Controls.Cast<Control>());
+
+            lobbyLeft = new Panel { Dock = DockStyle.Fill, Visible = false };
+            var box = new GroupBox { Text = "Lobbies (pick one to see it from above)", Dock = DockStyle.Fill };
+            box.Controls.Add(lobbyList);
+            lobbyLeft.Controls.Add(box);
+            lobbyLeft.Controls.Add(new Label { Dock = DockStyle.Bottom, Height = 150, ForeColor = Color.DimGray, Padding = new Padding(4),
+                Text = "Lobby editor\n\nPlace: NPC or Counter, then click the map to put one there. Select / move drags anything (a mission's own, in grey, " +
+                       "moves in the Mission editor).\n\nServer > Save to MongoDB keeps every lobby's changes. The server uses them from its next start: close and open the Game Launcher." });
+            left.Controls.Add(lobbyLeft);
+
+            lobbyRight = new Panel { Dock = DockStyle.Fill, Visible = false };
+            var buttons = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 34, Padding = new Padding(2) };
+            Button LB(string t, Action a) { var b = new Button { Text = t, AutoSize = true }; b.Click += (s, e) => a(); buttons.Controls.Add(b); return b; }
+            LB("Delete selected", DeleteLobbyThing);
+            LB("Put back as the server has it", RestoreLobbyThing);
+            lobbyRight.Controls.Add(lobbyGrid);
+            lobbyRight.Controls.Add(buttons);
+            lobbyRight.Controls.Add(lobbyThings);
+            lobbyRight.Controls.Add(new Label { Text = "In this lobby (orange: counters, blue: shop clerks, pink: NPCs, grey: a mission's own):", Dock = DockStyle.Top, Height = 32 });
+            right.Controls.Add(lobbyRight);
+
+            lobbyList.SelectedIndexChanged += (s, e) => ShowLobbyMap();
+            lobbyThings.SelectedIndexChanged += (s, e) => { if (!filling) SelectLobbyThing(lobbyThings.SelectedItem); };
+            lobbyGrid.PropertyValueChanged += (s, e) =>
+            {
+                if (lobbyGrid.SelectedObject is LobbyCounter lc && e.ChangedItem.Label == "Number" && e.OldValue is int was && lc.ListsMissionsOf == was) lc.ListsMissionsOf = lc.Number;
+                if (lobbyGrid.SelectedObject is LobbyNpc n) lastNpcModel = n.Model;
+                LobbyData.Changed = true;
+                lobbyGrid.Refresh(); FillLobbyThings(); sky.Invalidate();
+            };
+            FormClosing += (s, e) =>
+            {
+                if (!LobbyData.Changed || Shot != null) return;
+                var a = MessageBox.Show(this, "Your lobby changes aren't saved. Save them to MongoDB before closing?", Text, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+                if (a == DialogResult.Cancel) e.Cancel = true;
+                else if (a == DialogResult.Yes && !SaveLobbies()) e.Cancel = true;
+            };
+        }
+
+        void SetMode(bool lobby)
+        {
+            if (lobby && !lobbiesLoaded)
+            {
+                LobbyData.LoadGuide(MissionData.DevDir);
+                if (LobbyData.Lobbies.Count == 0) { MessageBox.Show(this, "The lobby list (dev\\Missions.json) isn't there yet. Open the Game Launcher once so the server writes it, then try again.", Text); return; }
+                try { LobbyData.Load(AllMissions()); lobbiesLoaded = true; }
+                catch (Exception e) { MessageBox.Show(this, "MongoDB (" + MissionData.MongoHost + ":" + MissionData.MongoPort + ") didn't answer, so lobbies can't be edited yet: " + e.Message, Text); return; }
+                lobbyList.Items.Clear();
+                foreach (var l in LobbyData.Lobbies) lobbyList.Items.Add(l);
+            }
+            lobbyMode = lobby;
+            missionModeItem.Checked = !lobby; lobbyModeItem.Checked = lobby;
+            foreach (var c in missionOnlyTools) c.Visible = !lobby;
+            foreach (var i in missionOnlyItems) i.Enabled = !lobby;
+            foreach (var c in missionLeft) c.Visible = !lobby;
+            foreach (var c in missionRight) c.Visible = !lobby;
+            lobbyLeft.Visible = lobbyRight.Visible = lobby;
+            toolButtons["select"].Checked = true;
+            sky.Selected = null;
+            Text = lobby ? "PSU Level Editor - Lobby editor" : "PSU Level Editor";
+            if (lobby)
+            {
+                if (lobbyList.SelectedIndex < 0 && lobbyList.Items.Count > 0) lobbyList.SelectedIndex = 0; else ShowLobbyMap();
+                Say("Lobby editor: " + LobbyData.Things.OfType<LobbyNpc>().Count() + " NPCs and " + LobbyData.Things.OfType<LobbyCounter>().Count() + " new counters saved so far." +
+                    (LobbyData.GuideHasLobbies ? "" : " The server's own counters and clerks show once the server (0.6.183 or later) has started once."));
+            }
+            else
+            {
+                sky.LobbyEdit = null;
+                if (current != null && current.Blocks.Count > 0) ShowBlock(Block); else { sky.Map = null; sky.Invalidate(); }
+                Say("Mission editor.");
+            }
+        }
+
+        LobbyInfo Lobby => lobbyList.SelectedItem as LobbyInfo;
+
+        void ShowLobbyMap()
+        {
+            var l = Lobby;
+            if (!lobbyMode || l == null) return;
+            var md = MapFor(l.File);
+            sky.LobbyEdit = l.Id; sky.Mission = null; sky.BlockNumber = 0; sky.LobbyPlace = l.Id; sky.Selected = null;
+            sky.Map = md;
+            if (md == null) Say("The map of " + l.Name + " (" + l.File + ") wasn't found in the game folder.");
+            sky.Fit();
+            lobbyGrid.SelectedObject = null;
+            FillLobbyThings();
+        }
+
+        void FillLobbyThings()
+        {
+            var l = Lobby;
+            filling = true;
+            var keep = lobbyThings.SelectedItem;
+            lobbyThings.Items.Clear();
+            if (l != null)
+                foreach (var t in LobbyData.In(l.Id).OrderBy(t => t is ServerCounter || t is LobbyCounter ? 0 : t is ShopClerk ? 1 : t is LobbyNpc ? 2 : 3)) lobbyThings.Items.Add(t);
+            if (keep != null && lobbyThings.Items.Contains(keep)) lobbyThings.SelectedItem = keep;
+            filling = false;
+        }
+
+        void SelectLobbyThing(object o)
+        {
+            sky.Selected = o;
+            sky.Invalidate();
+            lobbyGrid.SelectedObject = o;
+            filling = true; lobbyThings.SelectedItem = o; filling = false;
+        }
+
+        static string CityOf(string place) =>
+            place.StartsWith("parum") || place.StartsWith("raffon") ? "Parum" : place.StartsWith("neudaiz") ? "Neudaiz" : "Clyez City";
+
+        void PlaceInLobby(float x, float y, float z)
+        {
+            var l = Lobby;
+            if (l == null) { Say("Pick a lobby first."); return; }
+            LobbyThing made;
+            switch (sky.Tool)
+            {
+                case "npc":
+                    made = new LobbyNpc { Id = LobbyData.NewId("npc-"), Place = l.Id, Model = lastNpcModel, X = x, Y = y, Z = z };
+                    break;
+                case "counter":
+                    int n = LobbyData.FreeNumber(AllMissions());
+                    made = new LobbyCounter { Id = LobbyData.NewId("counter-"), Place = l.Id, Number = n, ListsMissionsOf = n, City = CityOf(l.Id), Name = l.Name + "\nMission Counter",
+                        Text = "Missions from\n" + l.Name + ".", Background = CityOf(l.Id) == "Parum" ? 2 : CityOf(l.Id) == "Neudaiz" ? 3 : 0, X = x, Y = y, Z = z };
+                    break;
+                default:
+                    Say("In the Lobby editor you can place an NPC or a Counter (Place on the bar), or Select / move.");
+                    return;
+            }
+            LobbyData.Things.Add(made);
+            LobbyData.Changed = true;
+            FillLobbyThings();
+            SelectLobbyThing(made);
+            toolButtons["select"].Checked = true;
+            Say(made.Label + " placed in " + l.Name + ". Turn it with Facing; Server > Save to MongoDB keeps it." +
+                (made is LobbyCounter c ? " Missions list here when their Counter is " + c.Number + " (Mission tab)." : ""));
+        }
+
+        void DeleteLobbyThing()
+        {
+            var t = (sky.Selected ?? lobbyThings.SelectedItem) as LobbyThing;
+            if (t == null) return;
+            if (!t.CanDelete)
+            {
+                Say(t is MissionMark ? "That one belongs to its mission: change it in the Mission editor." : "The server's own counters and clerks stay. Put back as the server has it undoes your changes to one.");
+                return;
+            }
+            if (t is LobbyCounter lc)
+            {
+                var using_ = LobbyData.MissionsAt(lc.Number, AllMissions());
+                if (using_.Count > 0 && MessageBox.Show(this, "Missions list at counter " + lc.Number + ": " + string.Join(", ", using_) + ".\n\nWithout it they have no counter until you pick another one for them. Delete it?",
+                        Text, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) return;
+            }
+            LobbyData.Things.Remove(t);
+            LobbyData.Changed = true;
+            sky.Selected = null; lobbyGrid.SelectedObject = null;
+            FillLobbyThings(); sky.Invalidate();
+            Say(t.Label + " taken out. Server > Save to MongoDB to keep that.");
+        }
+
+        void RestoreLobbyThing()
+        {
+            var t = (sky.Selected ?? lobbyThings.SelectedItem) as LobbyThing;
+            if (t == null) { Say("Pick one of the server's counters or shop clerks first."); return; }
+            if (!LobbyData.Restore(t)) { Say("Only the server's own counters and shop clerks have a place to go back to. An NPC or a new counter you made can be deleted."); return; }
+            LobbyData.Changed = true;
+            lobbyGrid.Refresh(); FillLobbyThings(); sky.Invalidate();
+            Say(t.Label + " is back as the server has it. Server > Save to MongoDB to keep that.");
+        }
+
+        bool CheckLobbies(bool show)
+        {
+            Validate();
+            var p = LobbyData.Check(AllMissions());
+            if (p.Count == 0) { if (show) Say("No problems: the lobbies are ready to save."); return true; }
+            MessageBox.Show(this, string.Join("\n", p.Take(20)) + (p.Count > 20 ? "\n..." : ""), "Lobbies: fix these first", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return false;
+        }
+
+        bool SaveLobbies()
+        {
+            if (!CheckLobbies(false)) return false;
+            try
+            {
+                string what = LobbyData.Save();
+                FillLobbyThings();
+                Say("Saved to MongoDB (" + what + "). The server uses them from its next start: close and open the Game Launcher.");
+                return true;
+            }
+            catch (Exception e) { MessageBox.Show(this, "Saving failed: " + e.Message, Text); return false; }
+        }
+
+        /// <summary>Server > Delete from MongoDB in the Lobby editor: everything changed in this lobby goes (its NPCs and new counters; the server's counters and clerks back as they were).</summary>
+        void DeleteLobbyChanges()
+        {
+            var l = Lobby;
+            if (l == null) return;
+            var mine = LobbyData.In(l.Id).Where(t => t is LobbyNpc || t is LobbyCounter).ToList();
+            var moved = LobbyData.In(l.Id).Where(t => t is ServerCounter c && !c.SameAs(c.Original) || t is ShopClerk k && !k.SameAs(k.Original)).ToList();
+            if (mine.Count + moved.Count == 0) { Say(l.Name + " is as the server has it: there is nothing to delete."); return; }
+            if (MessageBox.Show(this, "Take all of " + l.Name + "'s changes out of MongoDB?\n\n" + mine.Count + " NPCs and counters you made are deleted, and " + moved.Count +
+                    " of the server's counters and clerks go back to where the server has them.", "Delete from MongoDB", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) return;
+            foreach (var t in mine) LobbyData.Things.Remove(t);
+            foreach (var t in moved) LobbyData.Restore(t);
+            sky.Selected = null; lobbyGrid.SelectedObject = null;
+            if (SaveLobbies()) Say(l.Name + "'s changes are out of MongoDB. The server's own lobby comes back at its next start.");
+            FillLobbyThings(); sky.Invalidate();
+        }
+    }
+}

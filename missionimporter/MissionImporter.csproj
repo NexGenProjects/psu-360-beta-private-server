@@ -7,7 +7,7 @@
     <AssemblyName>Level Editor</AssemblyName>
     <RootNamespace>MissionImporter</RootNamespace>
     <Version>1.0.0</Version>
-    <Product>PSU Mission Importer</Product>
+    <Product>PSU Level Editor</Product>
     <Nullable>disable</Nullable>
     <DebugType>none</DebugType>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
@@ -19,5 +19,6 @@
     <Compile Include="..\viewer\PspMaps.cs" Link="Shared\PspMaps.cs" />
     <Compile Include="..\server\Data\MongoLite.cs" Link="Shared\MongoLite.cs" />
     <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Design" />
   </ItemGroup>
 </Project>

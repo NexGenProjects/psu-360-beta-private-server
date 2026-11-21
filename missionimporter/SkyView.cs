@@ -18,6 +18,8 @@ namespace MissionImporter
         public Mission Mission;
         public int BlockNumber = 1;          // 0 = a lobby (the counter and NPCs)
         public string LobbyPlace;
+        /// <summary>The Lobby editor's lobby (a place id), or null in the Mission editor.</summary>
+        public string LobbyEdit;
         public string Tool = "select";
         public bool ShowRoute = true;
         public object Selected;
@@ -55,6 +57,7 @@ namespace MissionImporter
 
         IEnumerable<Placed> Things()
         {
+            if (LobbyEdit != null) { foreach (var t in LobbyData.In(LobbyEdit)) yield return t; yield break; }
             if (Mission == null) yield break;
             if (BlockNumber > 0)
             {
@@ -140,6 +143,21 @@ namespace MissionImporter
                     case Npc n:
                         Marker(g, n.X, n.Z, n.Facing, Color.FromArgb(255, 130, 200), "NPC " + n.Model, sel, 8);
                         break;
+                    case LobbyNpc ln:
+                        Marker(g, ln.X, ln.Z, ln.Facing, Color.FromArgb(255, 130, 200), ln.Label, sel, 8);
+                        break;
+                    case LobbyCounter lc:
+                        Marker(g, lc.X, lc.Z, lc.Facing, Color.FromArgb(255, 160, 60), lc.Label, sel, 9, square: true);
+                        break;
+                    case ServerCounter sc:
+                        Marker(g, sc.X, sc.Z, sc.Facing, Color.FromArgb(230, 120, 40), sc.Label, sel, 9, square: true);
+                        break;
+                    case ShopClerk ck:
+                        Marker(g, ck.X, ck.Z, ck.Facing, Color.FromArgb(90, 200, 255), ck.Label, sel, 8);
+                        break;
+                    case MissionMark mm:
+                        Marker(g, mm.X, mm.Z, mm.Facing, Color.FromArgb(150, 150, 150), mm.Label, sel, 7, square: mm.What.StartsWith("Counter"));
+                        break;
                     case FenceSpot fs:
                         {
                             var a = Screen(fs.X, fs.Z); var b = Screen(fs.EndX, fs.EndZ);
@@ -163,7 +181,7 @@ namespace MissionImporter
                 using (var pen = new Pen(Color.FromArgb(255, 90, 90), 2f) { DashStyle = DashStyle.Dash }) g.DrawLine(pen, a, fenceTo);
                 TextOut(g, "let go where the fence ends", fenceTo.X + 8, fenceTo.Y - 7, 8f);
             }
-            TextOut(g, Map.File + "   " + (BlockNumber > 0 ? "block " + BlockNumber : "lobby " + LobbyPlace) + "   tool: " + Tool + "   (+X right, +Z down)", 8, Height - 20, 8.5f);
+            TextOut(g, Map.File + "   " + (LobbyEdit != null ? "lobby " + LobbyEdit : BlockNumber > 0 ? "block " + BlockNumber : "lobby " + LobbyPlace) + "   tool: " + Tool + "   (+X right, +Z down)", 8, Height - 20, 8.5f);
         }
 
         void Marker(Graphics g, float x, float z, float facing, Color col, string label, bool sel, float r, bool square = false)
@@ -213,7 +231,7 @@ namespace MissionImporter
             if (Tool == "select")
             {
                 Selected = HitTest(e.Location);
-                dragging = Selected != null;
+                dragging = Selected != null && !(Selected is LobbyThing lt && lt.Fixed);       // a mission's own counter or NPC moves in the Mission editor
                 Picked?.Invoke(Selected);
                 Invalidate();
                 return;

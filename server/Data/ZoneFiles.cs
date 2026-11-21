@@ -676,7 +676,7 @@ namespace PsuServer.Data
                 var arrivals = Zones.BlockDoors.Where(d => d.To == m.Id && d.Entry != m.Entry).ToList();
                 var keys = Zones.Keys.Where(k => k.Place == m.Id && !(gone?.Contains(k.Id) ?? false)).ToList();
                 var shops = ShopsAt(m.Id);
-                var npcs = ImportedMissions.NpcsAt(m.Id);     // the Mission Importer's people at its counters: a clerk with no shop
+                var npcs = ImportedMissions.NpcsAt(m.Id).Concat(LobbyEdits.NpcsAt(m.Id)).ToList();     // the Level Editor's people (a mission's, the Lobby editor's): a clerk with no shop
                 var pads = Zones.Teleporters.Where(t => t.Place == m.Id).ToList();
                 var bosses = Zones.Bosses.Where(b => b.Place == m.Id).ToList();
                 var fences = Zones.Fences.Where(f => f.Place == m.Id).ToList();

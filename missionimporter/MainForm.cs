@@ -17,6 +17,7 @@ namespace MissionImporter
             if (args.Length >= 6 && args[0] == "--draft") { Environment.Exit(Draft(args)); return; }
             if (args.Length >= 4 && (args[0] == "--save-over" || args[0] == "--restore")) { Environment.Exit(SaveOver(args)); return; }
             if (args.Length >= 4 && (args[0] == "--export" || args[0] == "--import-check")) { Environment.Exit(FileCheck(args)); return; }
+            if (args.Length >= 2 && args[0] == "--lobby-check") { Environment.Exit(LobbyCheck(args)); return; }
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             var f = new MainForm(args.Length > 0 && !args[0].StartsWith("--") ? args[0] : null);
@@ -38,6 +39,51 @@ namespace MissionImporter
         /// </summary>
         /// <summary>Dev check of mission files: --export &lt;game folder&gt; &lt;mission&gt; &lt;out.psumission&gt; (the mission as MongoDB has it, or the server's own);
         /// --import-check &lt;game folder&gt; &lt;file&gt; &lt;out.json&gt;: what Import mission would put in the list (nothing is saved).</summary>
+        /// <summary>
+        /// Dev check of the Lobby editor: --lobby-check &lt;dev folder&gt; [add] loads every lobby (dev/Missions.json and MongoDB, as the window does) and
+        /// lists them; with add it places a test NPC and counter in the first lobby with a counter, moves that counter and a clerk, saves, reads it
+        /// all back and lists again. Use it on a test database (MELTY_NET_DIR's server.ini), never the real one.
+        /// </summary>
+        static int LobbyCheck(string[] a)
+        {
+            try
+            {
+                MissionData.LoadReference(a[1]);
+                MissionData.ReadServerSettings();
+                Console.WriteLine("database " + MissionData.MongoDb);
+                var missions = MissionData.LoadImported().Concat(MissionData.BuiltIn).ToList();
+                LobbyData.LoadGuide(a[1]);
+                LobbyData.Load(missions);
+                void List()
+                {
+                    foreach (var l in LobbyData.Lobbies)
+                    {
+                        var here = LobbyData.In(l.Id).ToList();
+                        if (here.Count > 0) Console.WriteLine(l.Id + ": " + string.Join("; ", here.Select(t => t.Label + " at " + t.X.ToString("0") + "," + t.Y.ToString("0") + "," + t.Z.ToString("0") + " facing " + t.Facing.ToString("0"))));
+                    }
+                }
+                List();
+                if (a.Length > 2 && a[2] == "add")
+                {
+                    var sc = LobbyData.Things.OfType<ServerCounter>().First();
+                    LobbyData.Things.Add(new LobbyNpc { Id = LobbyData.NewId("npc-"), Name = "test", Place = sc.Place, Model = 5, X = sc.X - 30, Y = sc.Y, Z = sc.Z + 20, Facing = 90 });
+                    int n = LobbyData.FreeNumber(missions);
+                    LobbyData.Things.Add(new LobbyCounter { Id = LobbyData.NewId("counter-"), Place = sc.Place, Number = n, ListsMissionsOf = n, City = sc.City, Name = "Test Counter", Text = "A test.", X = sc.X - 60, Y = sc.Y, Z = sc.Z, Facing = 45 });
+                    sc.Z += 10; sc.Name = sc.Name + " (moved)";
+                    var ck = LobbyData.Things.OfType<ShopClerk>().FirstOrDefault();
+                    if (ck != null) { ck.Facing += 15; ck.Model = ck.Model == 80 ? 81 : 80; }
+                    var problems = LobbyData.Check(missions);
+                    Console.WriteLine("check: " + (problems.Count == 0 ? "clean" : string.Join(" | ", problems)));
+                    Console.WriteLine("saved: " + LobbyData.Save());
+                    LobbyData.Load(missions);
+                    Console.WriteLine("-- read back");
+                    List();
+                }
+                return 0;
+            }
+            catch (Exception e) { Console.WriteLine("failed: " + e); return 1; }
+        }
+
         static int FileCheck(string[] a)
         {
             try
@@ -169,7 +215,7 @@ namespace MissionImporter
     /// its player spawns, enemy groups (wake and walk distances), boxes, doors between blocks, warps, drops, rewards, ranks and levels, music,
     /// and its counter with NPCs; saved into MongoDB's "&lt;db&gt;-Missions", which the server reads as it starts (server/Data/ImportedMissions.cs).
     /// </summary>
-    public sealed class MainForm : Form
+    public sealed partial class MainForm : Form
     {
         public string Shot, ShotMission; public int ShotBlock = 1, ShotTab;
         readonly ListBox missions = new ListBox { Dock = DockStyle.Fill, IntegralHeight = false, Font = new Font("Segoe UI", 9.5f) };
@@ -224,10 +270,16 @@ namespace MissionImporter
                 menu.Items.Add(m);
                 return m;
             }
-            Menu("File", ("New mission", NewMission), ("Copy as new mission", CopyMission), ("Export mission", ExportMission), ("Import mission", ImportMission), ("Restore server's original", RestoreOriginal));
-            Menu("Server", ("Save to MongoDB", Save), ("Delete from MongoDB", DeleteMission));
+            var file = Menu("File", ("New mission", NewMission), ("Copy as new mission", CopyMission), ("Export mission", ExportMission), ("Import mission", ImportMission),
+                ("Restore server's original", () => { if (lobbyMode) RestoreLobbyThing(); else RestoreOriginal(); }));
+            missionOnlyItems.AddRange(file.DropDownItems.Cast<ToolStripItem>().Take(4));      // New, Copy, Export, Import: missions only
+            Menu("Server", ("Save to MongoDB", () => { if (lobbyMode) SaveLobbies(); else Save(); }), ("Delete from MongoDB", () => { if (lobbyMode) DeleteLobbyChanges(); else DeleteMission(); }));
+            // creator 2026-11-21: Change mode, Mission editor (as before) or Lobby editor (NPCs, counters and shop clerks of the server's lobbies)
+            var mode = Menu("Change mode", ("Mission editor", () => SetMode(false)), ("Lobby editor", () => SetMode(true)));
+            missionModeItem = (ToolStripMenuItem)mode.DropDownItems[0]; lobbyModeItem = (ToolStripMenuItem)mode.DropDownItems[1];
+            missionModeItem.Checked = true;
             MainMenuStrip = menu;
-            B("Check", () => ShowProblems(true));
+            B("Check", () => { if (lobbyMode) CheckLobbies(true); else ShowProblems(true); });
             bar.Controls.Add(new Label { Text = "   Place:", AutoSize = true, Padding = new Padding(0, 6, 0, 0) });
             foreach (var (id, label) in new[] { ("select", "Select / move"), ("spawn", "Player spawn"), ("enemies", "Enemy group"), ("box", "Box"), ("debris", "Debris"), ("key", "Key"), ("fence", "Laser fence (drag)"), ("next", "Next door"), ("back", "Back door"),
                 ("start", "Start (way out)"), ("end", "End (finish)"), ("door", "Door"), ("warp", "Warp pad"), ("arrive", "Warp arrival"), ("counter", "Counter"), ("npc", "NPC") })
@@ -248,6 +300,9 @@ namespace MissionImporter
             route.CheckedChanged += (s, e) => { sky.ShowRoute = route.Checked; sky.Invalidate(); };
             bar.Controls.Add(route);
             B("Fit", () => sky.Fit());
+            var lobbyKeeps = new HashSet<Control>(bar.Controls.Cast<Control>().Where(c => c.Text == "Check" || c.Text == "   Place:" || c.Text == "Routes" || c.Text == "Fit"));
+            foreach (var id in new[] { "select", "npc", "counter" }) lobbyKeeps.Add(toolButtons[id]);
+            missionOnlyTools.AddRange(bar.Controls.Cast<Control>().Where(c => !lobbyKeeps.Contains(c)));
 
             // ---- left: missions and maps
             var left = new Panel { Dock = DockStyle.Left, Width = 330 };
@@ -320,6 +375,7 @@ namespace MissionImporter
             tCounter.Controls.Add(showLobby);
             tCounter.Controls.Add(lobbyRow);
             tabs.TabPages.AddRange(new[] { tMission, tBlocks, tThings, tDrops, tCounter });
+            BuildLobbyPanels(left, right);
 
             var foot = new StatusStrip { Dock = DockStyle.Bottom };
             foot.Items.Add(status);
@@ -354,8 +410,8 @@ namespace MissionImporter
             kinds.UserDeletedRow += (s, e) => ReadKinds();
             sky.Placed += PlaceAt;
             sky.FenceDrawn += AddFence;
-            sky.Picked += o => Select(o);
-            sky.Moved += () => { thingGrid.Refresh(); blockGrid.Refresh(); counterGrid.Refresh(); npcGrid.Refresh(); };
+            sky.Picked += o => { if (lobbyMode) SelectLobbyThing(o); else Select(o); };
+            sky.Moved += () => { thingGrid.Refresh(); blockGrid.Refresh(); counterGrid.Refresh(); npcGrid.Refresh(); if (lobbyMode) { LobbyData.Changed = true; lobbyGrid.Refresh(); FillLobbyThings(); } };
             useCounter.CheckedChanged += (s, e) => { if (current != null && !filling) { current.NewCounter.Use = useCounter.Checked; counterGrid.Enabled = useCounter.Checked; } };
             counterPick.SelectedIndexChanged += (s, e) => { if (current != null && !filling && counterPick.SelectedIndex >= 0) current.Counter = MissionData.Counters[counterPick.SelectedIndex].Number; missionGrid.Refresh(); };
             npcs.SelectedIndexChanged += (s, e) => npcGrid.SelectedObject = npcs.SelectedItem;
@@ -425,6 +481,8 @@ namespace MissionImporter
                         AddFence(cxm - dz * 45, bl.Y, czm + dx * 45, cxm + dz * 45, bl.Y, czm - dx * 45);
                     }
                 }
+                string lobbyShot = Environment.GetEnvironmentVariable("MI_SHOT_LOBBY");      // the Lobby editor on that lobby (a place id)
+                if (lobbyShot != null) { SetMode(true); var li = LobbyData.Lobbies.FindIndex(l => l.Id == lobbyShot); if (li >= 0) lobbyList.SelectedIndex = li; }
                 string mapShot = Environment.GetEnvironmentVariable("MI_SHOT_MAP");
                 if (mapShot != null)
                 {
@@ -864,6 +922,7 @@ namespace MissionImporter
 
         void PlaceAt(float x, float y, float z)
         {
+            if (lobbyMode) { PlaceInLobby(x, y, z); return; }
             if (current == null) return;
             string tool = sky.Tool;
             if (sky.BlockNumber <= 0 && tool != "counter" && tool != "npc") { Say("Pick a block of the mission first (Blocks tab)."); return; }
@@ -950,6 +1009,7 @@ namespace MissionImporter
 
         void DeleteSelected()
         {
+            if (lobbyMode) { DeleteLobbyThing(); return; }
             if (current == null) return;
             switch (sky.Selected ?? things.SelectedItem)
             {

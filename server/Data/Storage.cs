@@ -110,6 +110,9 @@ namespace PsuServer.Data
                 boxes = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb + BoxesDatabase, s.MongoCollection, 1500);
                 Log.Info("player data: MongoDB " + uri.Host + " database " + s.MongoDb + " collection " + s.MongoCollection);
                 missions = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb + ImportedMissions.Database, s.MongoCollection, 1500);
+                LobbyEdits.TakeSheet();
+                try { using (var lobbies = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb + LobbyEdits.Database, s.MongoCollection, 1500)) LobbyEdits.Load(lobbies); }     // the Lobby editor's NPCs and counters, before the missions that may list at them
+                catch (Exception e) { Log.Warn("lobbies: the Level Editor's lobby changes were not read (" + e.Message + ")"); }
                 ImportedMissions.Load(missions, boxes);     // the Mission Importer's missions join the tables before anything reads them
                 SeedMissions();
                 SeedDrops();
@@ -925,6 +928,12 @@ namespace PsuServer.Data
                 { "about", "Written by the server at each start for the Level Editor. Missions you import are in MongoDB's " + "<mongo_db>" + ImportedMissions.Database + " database." },
                 { "enemies", Zones.Enemies.Select(e => new Dictionary<string, object> { { "id", e.Id }, { "name", e.Name }, { "row", e.Row } }).ToList() },
                 { "lobbies", Zones.Maps.Where(m => m.Kind == "lobby").Select(m => new Dictionary<string, object> { { "id", m.Id }, { "name", m.Title }, { "file", m.File }, { "spawn", P(m.X, m.Y, m.Z) }, { "facing", m.Dir } }).ToList() },
+                // the Lobby editor's starting point: the sheets' own counters and shop clerks as they were (what Restore puts back), the lobbies' places
+                { "lobbyCounters", LobbyEdits.SheetCounters.Select(c => new Dictionary<string, object> { { "id", c.Door.Id }, { "place", c.Door.Place }, { "number", c.Door.Counter },
+                    { "at", P(c.Door.X, c.Door.Y, c.Door.Z) }, { "facing", c.Door.Ry }, { "name", c.Row.Name }, { "text", c.Row.Text }, { "city", c.Row.City }, { "background", c.Row.Background },
+                    { "missionsFrom", c.Row.MissionsFrom } }).ToList() },
+                { "lobbyClerks", LobbyEdits.SheetClerks.Select(r => new Dictionary<string, object> { { "id", r.Id }, { "place", r.Place }, { "name", r.Name }, { "model", r.Model },
+                    { "at", P(r.X, r.Y, r.Z) }, { "facing", r.Ry }, { "greeting", r.Clerk } }).ToList() },
                 { "counters", Counters.Rows.Where(c => c.List == "missions").Select(c => new Dictionary<string, object> { { "number", c.Number }, { "city", c.City }, { "name", c.Name.Replace("\n", " ") },
                     { "place", Zones.Doors.Where(d => d.Counter == c.Number).Select(d => d.Place).FirstOrDefault() ?? "" } }).ToList() },
                 { "imported", ImportedMissions.Loaded.ToList() },
