@@ -246,7 +246,10 @@ namespace PsuServer.Data
             w.Zero(start + SpawnRoamAt - w.Position);
             w.F32(s.Roam);
             w.Zero(start + SpawnSwitchesAt - w.Position);
-            w.U16(ImportedMissions.SpawnFlags.TryGetValue(s.Id, out int waits) ? waits : 0xFFFF); w.U16(0xFFFF); w.U16(0xFFFF);     // a group let out by a box waits on its flag (Mission Importer)
+            // +0x5C is never read; +0x5E is the flag the group waits on (82347608: under 0x8000 -> state 7, the tick 823476C0 asks the flag
+            // manager until it is set, then on to the trigger sphere); +0x60 a flag that ends the group (823478D0). A group let out by a box
+            // (Mission Importer) waits on the box's flag. Until 0.6.181 the flag went in +0x5C, so those groups came out without the box (creator 2026-11-21).
+            w.U16(0xFFFF); w.U16(ImportedMissions.SpawnFlags.TryGetValue(s.Id, out int waits) ? waits : 0xFFFF); w.U16(0xFFFF);
             w.U8(0);
             w.U8((byte)s.Group);
         }
