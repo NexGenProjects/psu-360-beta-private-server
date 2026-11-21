@@ -10,7 +10,7 @@ python -I tools/gen.py
 cp server/bin/Release/net48/PSUPrivateServer.exe server/bin/Release/net48/PSUPrivateServer.exe.config dist/pkg/
 # the NPC model viewer (creator 2026-11-11), installed into the game folder's dev folder beside NPCs.json
 (cd viewer && dotnet build -c Release 2>&1 | grep -E " error |Build succeeded")
-mkdir -p dist/pkg/dev
+mkdir -p dist/pkg/dev && rm -f dist/pkg/dev/*.exe      # only this build's tools (a renamed one leaves no old copy)
 cp "viewer/bin/Release/net48/NPC Model Viewer.exe" dist/pkg/dev/
 # the Map Viewer (creator 2026-11-11), beside it
 (cd mapviewer && dotnet build -c Release 2>&1 | grep -E " error |Build succeeded")
@@ -20,7 +20,7 @@ cp "mapviewer/bin/Release/net48/Map Viewer.exe" dist/pkg/dev/
 cp "musicviewer/bin/Release/net48/Music Inspector.exe" dist/pkg/dev/
 # the Mission Importer (creator 2026-11-13), beside them: makes missions from the game's maps and saves them into MongoDB's <db>-Missions, which the server reads at start
 (cd missionimporter && dotnet build -c Release 2>&1 | grep -E " error |Build succeeded")
-cp "missionimporter/bin/Release/net48/Mission Importer.exe" dist/pkg/dev/
+cp "missionimporter/bin/Release/net48/Level Editor.exe" dist/pkg/dev/      # the Mission Importer, renamed (creator 2026-11-21)
 # the Player Account Manager (creator 2026-11-16), for the server's own PC: deletes a character or a whole account (server/Data/AccountRemoval.cs)
 (cd accountmanager && dotnet build -c Release 2>&1 | grep -E " error |Build succeeded")
 cp "accountmanager/bin/Release/net48/Player Account Manager.exe" dist/pkg/dev/

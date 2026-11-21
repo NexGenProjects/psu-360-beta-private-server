@@ -12,7 +12,7 @@ This repository holds source code only. No game files: every tool reads the game
 | `sheets/` | The source of truth: one JSON sheet per game system (missions, zones, spawns, boxes, doors, enemies, items, shops, music, launcher settings...). |
 | `tools/` | Python: `preflight.py` (checks every sheet before a build), `gen.py` (sheets to code), `package.sh` (build and zip a release), the practice players (`*bot.py`) and the reverse-engineering helpers. |
 | `gamelauncher/` | Game Launcher.exe: start the server, play, or join an IP; display, graphics, sound, system and controller settings. `xinput/` is the controller remap module (C). |
-| `missionimporter/` | Mission Importer.exe: builds missions from the game's maps (sky view, doors, boxes, enemies, drops, rewards, music, counters) into MongoDB, and edits the server's own. |
+| `missionimporter/` | Level Editor.exe (was Mission Importer.exe; File and Server menus): builds missions from the game's maps (sky view, doors, boxes, enemies, drops, rewards, music, counters) into MongoDB, and edits the server's own. |
 | `mapviewer/` | Map Viewer.exe. |
 | `musicviewer/` | Music Inspector.exe. |
 | `viewer/` | NPC Model Viewer.exe (also the archive reader the other tools share). |

@@ -54,7 +54,7 @@ namespace NpcViewer
                 if (!dry && File.Exists(v.Path)) { File.Delete(v.Path); removed++; }
             if (!dry)
                 File.WriteAllText(Path.Combine(data, "DLC-PSP", "maps.json"), new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.Serialize(new Dictionary<string, object> {
-                    { "about", "The PSP maps the DLC Importer put in the game's map folders (Scene, Scene2) as xf_sn_<area><number>_00.nbl: psp = its file in DLC-PSP. The Mission Importer lists them under PSP DLC Maps." },
+                    { "about", "The PSP maps the DLC Importer put in the game's map folders (Scene, Scene2) as xf_sn_<area><number>_00.nbl: psp = its file in DLC-PSP. The Level Editor lists them under PSP DLC Maps." },
                     { "maps", list } }), new UTF8Encoding(false));
             Console.WriteLine("PSP maps in the game's map folders: " + list.Count + " (" + copied + " copied, " + same + " already there" + (kept > 0 ? ", " + kept + " left out: no free number or a file of the game's own" : "") + (removed > 0 ? ", " + removed + " taken out" : "") + ")");
             return new Dictionary<string, object> { { "maps_installed", list.Count }, { "maps_copied", copied }, { "maps_left_out", kept } };

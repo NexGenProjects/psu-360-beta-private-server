@@ -357,7 +357,7 @@ namespace PsuServer.Data
                     if (doors.Count == 0 && fences.Count == 0)
                     {
                         // a key with no door of its number (Fight For Food's block 3): left out alone, the rest of the mission plays
-                        Log.Warn("imported missions: " + slug + " key " + raw + " left out: no door in block " + block + " opens with key " + number + " (give one Opens with key " + number + " in the Mission Importer)");
+                        Log.Warn("imported missions: " + slug + " key " + raw + " left out: no door in block " + block + " opens with key " + number + " (give one Opens with key " + number + " in the Level Editor)");
                         continue;
                     }
                     piecesSoFar[(block, number)] = piece + 1;

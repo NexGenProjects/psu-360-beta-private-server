@@ -922,7 +922,7 @@ namespace PsuServer.Data
             object P(float x, float y, float z) => new[] { Math.Round(x, 1), Math.Round(y, 1), Math.Round(z, 1) };
             var doc = new Dictionary<string, object>
             {
-                { "about", "Written by the server at each start for the Mission Importer. Missions you import are in MongoDB's " + "<mongo_db>" + ImportedMissions.Database + " database." },
+                { "about", "Written by the server at each start for the Level Editor. Missions you import are in MongoDB's " + "<mongo_db>" + ImportedMissions.Database + " database." },
                 { "enemies", Zones.Enemies.Select(e => new Dictionary<string, object> { { "id", e.Id }, { "name", e.Name }, { "row", e.Row } }).ToList() },
                 { "lobbies", Zones.Maps.Where(m => m.Kind == "lobby").Select(m => new Dictionary<string, object> { { "id", m.Id }, { "name", m.Title }, { "file", m.File }, { "spawn", P(m.X, m.Y, m.Z) }, { "facing", m.Dir } }).ToList() },
                 { "counters", Counters.Rows.Where(c => c.List == "missions").Select(c => new Dictionary<string, object> { { "number", c.Number }, { "city", c.City }, { "name", c.Name.Replace("\n", " ") },

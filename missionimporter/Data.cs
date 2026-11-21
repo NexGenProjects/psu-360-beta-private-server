@@ -624,9 +624,9 @@ namespace MissionImporter
                     "fences", m.Fences.Select(f => (object)D("id", f.Id, "block", f.Block, "x", f.X, "y", f.Y, "z", f.Z, "x2", f.EndX, "y2", f.EndY, "z2", f.EndZ, "model", f.Model, "wall", f.Wall,
                         "key", f.OpensWithKey, "reach", f.Reach, "terminal", D("x", f.Terminal.X, "y", f.Terminal.Y, "z", f.Terminal.Z, "facing", f.Terminal.Facing, "model", f.Terminal.Model))).ToList(),
                     "drops", m.Drops.Select(d => (object)D("kind", d.Kind, "from", d.From, "item", d.Item.ToLowerInvariant(), "name", d.Name, "percent", d.Percent, "amount", d.Amount, "amountMax", d.AmountMax, "rank", d.Rank)).ToList(),
-                    "howTo", "Made with the Mission Importer (dev\\Mission Importer.exe). Change it there, or here: the server reads this database when it starts. ranks: one row a rank, C up to maxRank. " +
+                    "howTo", "Made with the Level Editor (dev\\Level Editor.exe). Change it there, or here: the server reads this database when it starts. ranks: one row a rank, C up to maxRank. " +
                              "Its blocks, enemies, doors and rewards are the collections named after it; its boxes the boxes' database list of the same name; its drops the drops' lists '<name> - C' and so on.");
-                if (m.ServerOwn) doc["howTo"] = "Your version of one of the server's own missions, saved with the Mission Importer: the server plays it in place of its own while this row is here. " +
+                if (m.ServerOwn) doc["howTo"] = "Your version of one of the server's own missions, saved with the Level Editor: the server plays it in place of its own while this row is here. " +
                         "The importer's Restore server's original button takes it out again (and puts the server's boxes back).";
                 if (m.NewCounter.Use)
                     doc["newCounter"] = D("place", m.NewCounter.Place, "x", m.NewCounter.X, "y", m.NewCounter.Y, "z", m.NewCounter.Z, "facing", m.NewCounter.Facing,

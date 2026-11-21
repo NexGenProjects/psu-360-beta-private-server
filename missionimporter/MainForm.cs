@@ -206,7 +206,7 @@ namespace MissionImporter
 
         public MainForm(string gameArg)
         {
-            Text = "PSU Mission Importer";
+            Text = "PSU Level Editor";
             Width = 1600; Height = 940;
             StartPosition = FormStartPosition.CenterScreen;
             Font = new Font("Segoe UI", 9f);
@@ -215,14 +215,19 @@ namespace MissionImporter
             // ---- tool bar
             var bar = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 64, Padding = new Padding(4), WrapContents = true };
             Button B(string t, Action a) { var b = new Button { Text = t, AutoSize = true, Height = 26 }; b.Click += (s, e) => a(); bar.Controls.Add(b); return b; }
-            B("New mission", NewMission);
-            B("Copy as new mission", CopyMission);
+            // creator 2026-11-21: the mission buttons go under two menus at the top left, File and Server; the rest stay on the bar as they were
+            var menu = new MenuStrip { Dock = DockStyle.Top };
+            ToolStripMenuItem Menu(string t, params (string, Action)[] items)
+            {
+                var m = new ToolStripMenuItem(t);
+                foreach (var (label, act) in items) m.DropDownItems.Add(label, null, (s, e) => act());
+                menu.Items.Add(m);
+                return m;
+            }
+            Menu("File", ("New mission", NewMission), ("Copy as new mission", CopyMission), ("Export mission", ExportMission), ("Import mission", ImportMission), ("Restore server's original", RestoreOriginal));
+            Menu("Server", ("Save to MongoDB", Save), ("Delete from MongoDB", DeleteMission));
+            MainMenuStrip = menu;
             B("Check", () => ShowProblems(true));
-            B("Save to MongoDB", Save);
-            B("Export mission", ExportMission);
-            B("Import mission", ImportMission);
-            B("Delete from MongoDB", DeleteMission);
-            B("Restore server's original", RestoreOriginal);
             bar.Controls.Add(new Label { Text = "   Place:", AutoSize = true, Padding = new Padding(0, 6, 0, 0) });
             foreach (var (id, label) in new[] { ("select", "Select / move"), ("spawn", "Player spawn"), ("enemies", "Enemy group"), ("box", "Box"), ("debris", "Debris"), ("key", "Key"), ("fence", "Laser fence (drag)"), ("next", "Next door"), ("back", "Back door"),
                 ("start", "Start (way out)"), ("end", "End (finish)"), ("door", "Door"), ("warp", "Warp pad"), ("arrive", "Warp arrival"), ("counter", "Counter"), ("npc", "NPC") })
@@ -325,6 +330,7 @@ namespace MissionImporter
             Controls.Add(new Splitter { Dock = DockStyle.Left });
             Controls.Add(left);
             Controls.Add(bar);
+            Controls.Add(menu);
             Controls.Add(foot);
 
             // ---- events
@@ -369,7 +375,7 @@ namespace MissionImporter
             string data = FindData(gameArg, here);
             if (data == null)
             {
-                MessageBox.Show(this, "The game's map files (DATA\\Scene) weren't found. The Mission Importer belongs in the dev folder of the game folder.", Text);
+                MessageBox.Show(this, "The game's map files (DATA\\Scene) weren't found. The Level Editor belongs in the dev folder of the game folder.", Text);
                 using (var pick = new FolderBrowserDialog { Description = "Pick the game folder (Xenia PSU Private EMU)" })
                     if (pick.ShowDialog(this) == DialogResult.OK) data = FindData(pick.SelectedPath, pick.SelectedPath);
                 if (data == null) { Close(); return; }

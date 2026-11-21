@@ -74,8 +74,8 @@ namespace MissionImporter
         {
             notes = new List<string>();
             var c = js.Deserialize<Content>(File.ReadAllText(path));
-            if (c == null || c.format != Format || c.mission == null) throw new Exception("this isn't a mission file made by the Mission Importer");
-            if (c.version > Version) notes.Add("It was made by a newer Mission Importer; anything this one doesn't know is left out.");
+            if (c == null || c.format != Format || c.mission == null) throw new Exception("this isn't a mission file made by the Level Editor (Mission Importer)");
+            if (c.version > Version) notes.Add("It was made by a newer Level Editor; anything this one doesn't know is left out.");
             var m = c.mission;
             m.SavedAs = null;
             var rename = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
