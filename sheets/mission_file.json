@@ -1,0 +1,14 @@
+{
+ "about": "The Mission Importer's mission file (missionimporter/MissionFile.cs): Export mission writes the chosen mission to a .psumission file without MongoDB; Import mission reads one into the list (unsaved) and offers Save to MongoDB. One row a part of the file.",
+ "source": "creator 2026-11-20: 'an export mission and import mission option. It will generate an export file that is compatible with mission importer tool. Generating this file does not use mongo', then 'we are not changing looks of anything. Just trying to make it easier for players to share custom creations ... people that dont have mongo working can export the map file and the ones hosting can just simply import the map file into the mission importer tool.'",
+ "extension": ".psumission",
+ "rows": [
+  {"part": "format", "what": "\"psu-mission\"; a file without it is refused"},
+  {"part": "version", "what": "1; a newer file imports with a note"},
+  {"part": "mission", "what": "the Mission as the importer keeps it: name, city, counter, orders, ranks, blocks (map, title, music, spawn), enemy groups, boxes, doors, keys, laser fences, drops, rewards, NPCs, new counter"},
+  {"part": "maps", "what": "one row a map a block plays in: file, folder, size, sha1, psp (its DLC-PSP catalog path when the DLC Importer made it), label. Never the map file itself: each player has the game's maps from their own copy"},
+  {"part": "import: PSP map", "what": "found by its psp path in DATA/DLC-PSP/maps.json; a different number on this PC renames the blocks' map; none: a note to run the DLC Importer"},
+  {"part": "import: other map", "what": "found by file name in Scene/Scene2; a different sha1 gives a note"},
+  {"part": "import: name and quest", "what": "a name already in the list: Yes adds ' (imported)', No keeps it (Save then asks to replace); a quest number in use gets the next free one"}
+ ]
+}

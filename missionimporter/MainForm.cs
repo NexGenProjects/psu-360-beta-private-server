@@ -16,6 +16,7 @@ namespace MissionImporter
         {
             if (args.Length >= 6 && args[0] == "--draft") { Environment.Exit(Draft(args)); return; }
             if (args.Length >= 4 && (args[0] == "--save-over" || args[0] == "--restore")) { Environment.Exit(SaveOver(args)); return; }
+            if (args.Length >= 4 && (args[0] == "--export" || args[0] == "--import-check")) { Environment.Exit(FileCheck(args)); return; }
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             var f = new MainForm(args.Length > 0 && !args[0].StartsWith("--") ? args[0] : null);
@@ -35,6 +36,35 @@ namespace MissionImporter
         /// Dev check: --save-over &lt;dev folder&gt; &lt;database&gt; &lt;server mission&gt; [change...] saves one of the server's own missions over it as Save does
         /// (changes: move-enemy, level=N, add-box, drop-box, lobby=&lt;place&gt;, add-key, box-key, box-enemies, add-fence); --restore &lt;dev folder&gt; &lt;database&gt; &lt;name&gt; is Restore server's original.
         /// </summary>
+        /// <summary>Dev check of mission files: --export &lt;game folder&gt; &lt;mission&gt; &lt;out.psumission&gt; (the mission as MongoDB has it, or the server's own);
+        /// --import-check &lt;game folder&gt; &lt;file&gt; &lt;out.json&gt;: what Import mission would put in the list (nothing is saved).</summary>
+        static int FileCheck(string[] a)
+        {
+            try
+            {
+                string data = MainForm.FindData(a[1], a[1]) ?? throw new Exception("no DATA folder in " + a[1]);
+                string dev = Path.Combine(a[1], "dev");
+                MissionData.LoadReference(dev);
+                MissionData.ReadServerSettings();
+                var psp = PspMaps.InstalledMaps(data);
+                if (a[0] == "--export")
+                {
+                    var m = MissionData.LoadImported().FirstOrDefault(x => x.Name == a[2]) ?? MissionData.BuiltIn.First(x => x.Name == a[2]);
+                    MissionFile.Export(m, a[3], data, psp, "check");
+                    Console.WriteLine("exported " + m.Name + ": " + m.Blocks.Count + " blocks, " + m.Enemies.Count + " groups, " + m.Boxes.Count + " boxes, " + m.Doors.Count + " doors, " + m.Keys.Count + " keys, " + m.Drops.Count + " drops");
+                }
+                else
+                {
+                    var m = MissionFile.Import(a[2], data, psp, out var notes);
+                    File.WriteAllText(a[3], new System.Web.Script.Serialization.JavaScriptSerializer { MaxJsonLength = int.MaxValue }.Serialize(m));
+                    Console.WriteLine("read " + m.Name + ": " + m.Blocks.Count + " blocks (" + string.Join(", ", m.Blocks.Select(b => b.Map)) + "), " + m.Enemies.Count + " groups, " + m.Boxes.Count + " boxes, " + m.Doors.Count + " doors, " + m.Keys.Count + " keys, " + m.Drops.Count + " drops");
+                    foreach (var n in notes) Console.WriteLine("  " + n);
+                }
+                return 0;
+            }
+            catch (Exception e) { Console.WriteLine("failed: " + e.Message); return 1; }
+        }
+
         static int SaveOver(string[] a)
         {
             try
@@ -189,6 +219,8 @@ namespace MissionImporter
             B("Copy as new mission", CopyMission);
             B("Check", () => ShowProblems(true));
             B("Save to MongoDB", Save);
+            B("Export mission", ExportMission);
+            B("Import mission", ImportMission);
             B("Delete from MongoDB", DeleteMission);
             B("Restore server's original", RestoreOriginal);
             bar.Controls.Add(new Label { Text = "   Place:", AutoSize = true, Padding = new Padding(0, 6, 0, 0) });
@@ -350,6 +382,7 @@ namespace MissionImporter
             }
             pspMaps = PspMaps.List(data);
             pspInstalled = PspMaps.InstalledMaps(data);
+            dataDir = data;
             var copies = new HashSet<string>(pspInstalled.Values.Select(v => v.Path), StringComparer.OrdinalIgnoreCase);
             mapFiles.RemoveAll(f => copies.Contains(f.Path));      // the PSP maps the DLC Importer put in Scene/Scene2: listed under PSP DLC Maps
             string devDir = Directory.Exists(Path.Combine(here, "..", "dev")) && !File.Exists(Path.Combine(here, "Missions.json")) ? Path.Combine(here, "..", "dev") : here;
@@ -495,6 +528,58 @@ namespace MissionImporter
         const string BaseFolder = "PSU Demo Base Game", PspFolder = "PSP DLC Maps";
         List<PspMaps.Entry> pspMaps = new List<PspMaps.Entry>();
         Dictionary<string, PspMaps.Installed> pspInstalled = new Dictionary<string, PspMaps.Installed>();
+        string dataDir;
+
+        /// <summary>The chosen mission as a .psumission file (MissionFile.cs): no MongoDB needed, for sharing with a server's host.</summary>
+        void ExportMission()
+        {
+            if (current == null) { Say("Pick a mission or press New mission first."); return; }
+            Validate();
+            foreach (var g in new[] { ranks, kinds, drops, rewards }) g.EndEdit();
+            ReadKinds(); ReadDrops();
+            string safe = new string(current.Name.Select(ch => Path.GetInvalidFileNameChars().Contains(ch) ? '_' : ch).ToArray());
+            using (var d = new SaveFileDialog { Title = "Export mission", FileName = safe + MissionFile.Extension, Filter = "Mission files (*" + MissionFile.Extension + ")|*" + MissionFile.Extension,
+                InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments) })
+            {
+                if (d.ShowDialog(this) != DialogResult.OK) return;
+                try
+                {
+                    MissionFile.Export(current, d.FileName, dataDir, pspInstalled, Application.ProductVersion);
+                    Say("Exported " + current.Name + " to " + d.FileName + ". Send it to the server's host: they press Import mission, then Save to MongoDB.");
+                }
+                catch (Exception e) { MessageBox.Show(this, "The mission couldn't be written: " + e.Message, "Export mission"); }
+            }
+        }
+
+        /// <summary>A .psumission file into the list (unsaved): Save to MongoDB puts it on this server.</summary>
+        void ImportMission()
+        {
+            using (var d = new OpenFileDialog { Title = "Import mission", Filter = "Mission files (*" + MissionFile.Extension + ")|*" + MissionFile.Extension + "|All files (*.*)|*.*" })
+            {
+                if (d.ShowDialog(this) != DialogResult.OK) return;
+                Mission m; List<string> notes;
+                try { m = MissionFile.Import(d.FileName, dataDir, pspInstalled, out notes); }
+                catch (Exception e) { MessageBox.Show(this, "That file couldn't be read as a mission: " + e.Message, "Import mission"); return; }
+                bool own = MissionData.BuiltIn.Any(b => b.Name == m.Name);
+                if (!own && AllMissions().Any(x => x.Name.Equals(m.Name, StringComparison.OrdinalIgnoreCase)))
+                {
+                    var r = MessageBox.Show(this, "There is already a mission called \"" + m.Name + "\" here.\n\nYes: import it as \"" + m.Name + " (imported)\".\nNo: import it under the same name (saving then asks to replace the one here).",
+                        "Import mission", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+                    if (r == DialogResult.Cancel) return;
+                    if (r == DialogResult.Yes) m.Name = m.Name + " (imported)";
+                }
+                m.ServerOwn = own; m.Changed = false;
+                if (!own && (m.Quest == 0 || imported.Any(x => x.Quest == m.Quest) || MissionData.UsedQuests.Contains(m.Quest))) m.Quest = MissionData.NextQuest(imported);
+                MissionData.NumberBoxes(m);
+                imported.Add(m);
+                FillMissions();
+                missions.SelectedItem = m;
+                string text = "Imported " + m.Name + " (" + m.Blocks.Count + " blocks, " + m.Enemies.Count + " enemy groups, " + m.Boxes.Count + " boxes).";
+                if (notes.Count > 0) text += "\n\n" + string.Join("\n\n", notes);
+                if (MessageBox.Show(this, text + "\n\nSave it to MongoDB now, so the server plays it?", "Import mission", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes) Save();
+                else Say("Imported " + m.Name + ". It isn't saved yet: press Save to MongoDB when it's ready.");
+            }
+        }
 
         /// <summary>A map in the list. Psp: a PSP DLC map; InGame: the DLC Importer put it in the game's map folder (xf_sn_&lt;area&gt;&lt;number&gt;_00), so it can be a block.</summary>
         sealed class MapItem { public string Path, File, Text, Area; public bool Psp, InGame; public override string ToString() => Text; }
