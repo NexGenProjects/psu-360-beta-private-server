@@ -18,6 +18,10 @@
     <Compile Include="..\viewer\BlowfishTables.cs" Link="Shared\BlowfishTables.cs" />
     <Compile Include="..\viewer\PspMaps.cs" Link="Shared\PspMaps.cs" />
     <Compile Include="..\server\Data\MongoLite.cs" Link="Shared\MongoLite.cs" />
+    <!-- the server's tables from the sheets (lobbies, their counters, clerks, warps): the Lobby editor's "as the server has it", no server start needed -->
+    <Compile Include="..\server\Generated\Zones.g.cs" Link="Shared\Zones.g.cs" />
+    <Compile Include="..\server\Generated\Shops.g.cs" Link="Shared\Shops.g.cs" />
+    <Compile Include="..\server\Generated\Counters.g.cs" Link="Shared\Counters.g.cs" />
     <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Design" />
   </ItemGroup>

@@ -35,11 +35,29 @@ namespace MissionImporter
         Point last;
         bool panning, dragging;
 
+        readonly Button zoomIn = new Button { Text = "+", Size = new Size(34, 34), Font = new Font("Segoe UI", 13f, FontStyle.Bold), TabStop = false, Cursor = Cursors.Hand };
+        readonly Button zoomOut = new Button { Text = "-", Size = new Size(34, 34), Font = new Font("Segoe UI", 13f, FontStyle.Bold), TabStop = false, Cursor = Cursors.Hand };
+
         public SkyView()
         {
             DoubleBuffered = true;
             BackColor = Color.FromArgb(18, 20, 26);
             SetStyle(ControlStyles.Selectable, true);
+            // creator 2026-11-21: + and - at the bottom right corner zoom in and out (round the middle of the view)
+            foreach (var b in new[] { zoomIn, zoomOut }) { b.BackColor = Color.FromArgb(235, 235, 240); b.UseVisualStyleBackColor = false; Controls.Add(b); }
+            new ToolTip().SetToolTip(zoomIn, "Zoom in");
+            new ToolTip().SetToolTip(zoomOut, "Zoom out");
+            zoomIn.Click += (s, e) => ZoomBy(1.25f);
+            zoomOut.Click += (s, e) => ZoomBy(1 / 1.25f);
+            PlaceZoomButtons();
+        }
+
+        public void ZoomBy(float f) { zoom = Math.Max(0.02f, Math.Min(20f, zoom * f)); Invalidate(); }
+
+        void PlaceZoomButtons()
+        {
+            zoomOut.Location = new Point(Width - zoomOut.Width - 10, Height - zoomOut.Height - 28);
+            zoomIn.Location = new Point(zoomOut.Left, zoomOut.Top - zoomIn.Height - 4);
         }
 
         public void Fit()
@@ -154,6 +172,21 @@ namespace MissionImporter
                         break;
                     case ShopClerk ck:
                         Marker(g, ck.X, ck.Z, ck.Facing, Color.FromArgb(90, 200, 255), ck.Label, sel, 8);
+                        break;
+                    case WarpExit we:
+                        {
+                            var wc = Screen(we.X, we.Z);
+                            using (var pen = new Pen(Color.FromArgb(200, 255, 220, 60), 2f) { DashStyle = DashStyle.Dash })
+                                g.DrawEllipse(pen, wc.X - we.Radius * zoom, wc.Y - we.Radius * zoom, we.Radius * 2 * zoom, we.Radius * 2 * zoom);
+                            Marker(g, we.X, we.Z, 0, Color.FromArgb(255, 220, 60), we.Label, sel, 7, square: true);
+                            if (we.Arrival.Place == we.Place) using (var pen = new Pen(Color.FromArgb(160, 120, 255, 120), 1.5f) { DashStyle = DashStyle.Dot }) g.DrawLine(pen, wc, Screen(we.Arrival.X, we.Arrival.Z));
+                        }
+                        break;
+                    case WarpArrival wa:
+                        Marker(g, wa.X, wa.Z, wa.Facing, Color.FromArgb(120, 255, 120), wa.Label, sel, 7);
+                        break;
+                    case TransporterCube tc:
+                        Marker(g, tc.X, tc.Z, tc.Facing, Color.FromArgb(60, 220, 200), tc.Label, sel, 8, square: true);
                         break;
                     case MissionMark mm:
                         Marker(g, mm.X, mm.Z, mm.Facing, Color.FromArgb(150, 150, 150), mm.Label, sel, 7, square: mm.What.StartsWith("Counter"));
@@ -287,6 +320,6 @@ namespace MissionImporter
             Invalidate();
         }
 
-        protected override void OnResize(EventArgs e) { base.OnResize(e); Invalidate(); }
+        protected override void OnResize(EventArgs e) { base.OnResize(e); PlaceZoomButtons(); Invalidate(); }
     }
 }

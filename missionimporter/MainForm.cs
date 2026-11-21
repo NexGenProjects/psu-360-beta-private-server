@@ -52,7 +52,7 @@ namespace MissionImporter
                 MissionData.ReadServerSettings();
                 Console.WriteLine("database " + MissionData.MongoDb);
                 var missions = MissionData.LoadImported().Concat(MissionData.BuiltIn).ToList();
-                LobbyData.LoadGuide(a[1]);
+                LobbyData.LoadSheets();
                 LobbyData.Load(missions);
                 void List()
                 {
@@ -72,6 +72,8 @@ namespace MissionImporter
                     sc.Z += 10; sc.Name = sc.Name + " (moved)";
                     var ck = LobbyData.Things.OfType<ShopClerk>().FirstOrDefault();
                     if (ck != null) { ck.Facing += 15; ck.Model = ck.Model == 80 ? 81 : 80; }
+                    var we = LobbyData.Things.OfType<WarpExit>().First(); we.X += 5; we.Radius += 5; we.ArriveFacing += 30;
+                    var cu = LobbyData.Things.OfType<TransporterCube>().FirstOrDefault(); if (cu != null) { cu.Facing += 45; cu.Z += 3; }
                     var problems = LobbyData.Check(missions);
                     Console.WriteLine("check: " + (problems.Count == 0 ? "clean" : string.Join(" | ", problems)));
                     Console.WriteLine("saved: " + LobbyData.Save());
@@ -411,7 +413,7 @@ namespace MissionImporter
             sky.Placed += PlaceAt;
             sky.FenceDrawn += AddFence;
             sky.Picked += o => { if (lobbyMode) SelectLobbyThing(o); else Select(o); };
-            sky.Moved += () => { thingGrid.Refresh(); blockGrid.Refresh(); counterGrid.Refresh(); npcGrid.Refresh(); if (lobbyMode) { LobbyData.Changed = true; lobbyGrid.Refresh(); FillLobbyThings(); } };
+            sky.Moved += () => { thingGrid.Refresh(); blockGrid.Refresh(); counterGrid.Refresh(); npcGrid.Refresh(); if (lobbyMode) { if (sky.Selected is WarpExit we) we.LowestHeight = we.Y - 10; LobbyData.Changed = true; lobbyGrid.Refresh(); FillLobbyThings(); } };
             useCounter.CheckedChanged += (s, e) => { if (current != null && !filling) { current.NewCounter.Use = useCounter.Checked; counterGrid.Enabled = useCounter.Checked; } };
             counterPick.SelectedIndexChanged += (s, e) => { if (current != null && !filling && counterPick.SelectedIndex >= 0) current.Counter = MissionData.Counters[counterPick.SelectedIndex].Number; missionGrid.Refresh(); };
             npcs.SelectedIndexChanged += (s, e) => npcGrid.SelectedObject = npcs.SelectedItem;

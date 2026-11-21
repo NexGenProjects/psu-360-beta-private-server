@@ -46,7 +46,7 @@ namespace MissionImporter
             lobbyRight.Controls.Add(lobbyGrid);
             lobbyRight.Controls.Add(buttons);
             lobbyRight.Controls.Add(lobbyThings);
-            lobbyRight.Controls.Add(new Label { Text = "In this lobby (orange: counters, blue: shop clerks, pink: NPCs, grey: a mission's own):", Dock = DockStyle.Top, Height = 32 });
+            lobbyRight.Controls.Add(new Label { Text = "In this lobby (orange: counters, blue: shop clerks, pink: NPCs, yellow: warp zones, green: arrivals, teal: transporter cubes, grey: a mission's own):", Dock = DockStyle.Top, Height = 46 });
             right.Controls.Add(lobbyRight);
 
             lobbyList.SelectedIndexChanged += (s, e) => ShowLobbyMap();
@@ -71,8 +71,7 @@ namespace MissionImporter
         {
             if (lobby && !lobbiesLoaded)
             {
-                LobbyData.LoadGuide(MissionData.DevDir);
-                if (LobbyData.Lobbies.Count == 0) { MessageBox.Show(this, "The lobby list (dev\\Missions.json) isn't there yet. Open the Game Launcher once so the server writes it, then try again.", Text); return; }
+                LobbyData.LoadSheets();
                 try { LobbyData.Load(AllMissions()); lobbiesLoaded = true; }
                 catch (Exception e) { MessageBox.Show(this, "MongoDB (" + MissionData.MongoHost + ":" + MissionData.MongoPort + ") didn't answer, so lobbies can't be edited yet: " + e.Message, Text); return; }
                 lobbyList.Items.Clear();
@@ -91,8 +90,8 @@ namespace MissionImporter
             if (lobby)
             {
                 if (lobbyList.SelectedIndex < 0 && lobbyList.Items.Count > 0) lobbyList.SelectedIndex = 0; else ShowLobbyMap();
-                Say("Lobby editor: " + LobbyData.Things.OfType<LobbyNpc>().Count() + " NPCs and " + LobbyData.Things.OfType<LobbyCounter>().Count() + " new counters saved so far." +
-                    (LobbyData.GuideHasLobbies ? "" : " The server's own counters and clerks show once the server (0.6.183 or later) has started once."));
+                Say("Lobby editor: " + LobbyData.Things.OfType<LobbyNpc>().Count() + " NPCs and " + LobbyData.Things.OfType<LobbyCounter>().Count() + " new counters of yours, "
+                    + LobbyData.Things.OfType<ShopClerk>().Count() + " shop clerks, " + LobbyData.Things.OfType<WarpExit>().Count() + " warp zones and " + LobbyData.Things.OfType<TransporterCube>().Count() + " transporter cubes in the lobbies."); 
             }
             else
             {
@@ -124,7 +123,7 @@ namespace MissionImporter
             var keep = lobbyThings.SelectedItem;
             lobbyThings.Items.Clear();
             if (l != null)
-                foreach (var t in LobbyData.In(l.Id).OrderBy(t => t is ServerCounter || t is LobbyCounter ? 0 : t is ShopClerk ? 1 : t is LobbyNpc ? 2 : 3)) lobbyThings.Items.Add(t);
+                foreach (var t in LobbyData.In(l.Id).OrderBy(t => t is ServerCounter || t is LobbyCounter ? 0 : t is ShopClerk ? 1 : t is LobbyNpc ? 2 : t is WarpExit ? 3 : t is WarpArrival ? 4 : t is TransporterCube ? 5 : 6)) lobbyThings.Items.Add(t);
             if (keep != null && lobbyThings.Items.Contains(keep)) lobbyThings.SelectedItem = keep;
             filling = false;
         }

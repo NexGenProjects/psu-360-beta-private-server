@@ -20,7 +20,7 @@ namespace PsuServer.Data
     /// </summary>
     public static class LobbyEdits
     {
-        public const string Database = "-Lobbies", NpcList = "NPCs", CounterList = "Counters";
+        public const string Database = "-Lobbies", NpcList = "NPCs", CounterList = "Counters", WarpList = "Warps";
         public const int LowestNumber = 1, HighestNumber = 255;     // counter numbers a new counter may take (115 is the type counter's)
 
         /// <summary>The sheets' counters and clerks as they were before anything moved them, for dev/Missions.json (the editor's "server's original").</summary>
@@ -29,6 +29,7 @@ namespace PsuServer.Data
         static readonly List<Shops.Row> npcs = new List<Shops.Row>();
         public static int NpcCount => npcs.Count;
         public static int CounterCount { get; private set; }
+        public static int WarpCount { get; private set; }
 
         /// <summary>The lobby editor's people in a place.</summary>
         public static List<Shops.Row> NpcsAt(string place) => npcs.Where(n => n.Place == place).ToList();
@@ -106,7 +107,38 @@ namespace PsuServer.Data
             }
             Zones.Doors = doors.ToArray();
             Counters.Rows = rows.ToArray();
-            if (npcs.Count + CounterCount > 0) Log.Info("lobbies: " + npcs.Count + " NPCs and " + CounterCount + " counters from the Level Editor");
+
+            // "Warps": the server's warp zones (exits.json, kind exit) and transporter cubes (objects.json, kind cube), moved; _id is the server's
+            WarpCount = 0;
+            var exits = Zones.Exits;         // the generated arrays are fixed in size: their rows are swapped in place
+            var objects = Zones.Objects;
+            foreach (var w in db.All(WarpList))
+            {
+                string id = Text(w, "_id"), kind = Text(w, "kind");
+                if (kind == "exit")
+                {
+                    int at = Array.FindIndex(exits, e => e.Id == id);
+                    if (at < 0 || !IsLobby(exits[at].Place)) { Log.Warn("lobbies: warp " + id + " left out: the server has no lobby warp zone by that name"); continue; }
+                    var was = exits[at];
+                    string to = Text(w, "to", was.To);
+                    if (!Zones.Maps.Any(m => m.Id == to && m.Kind != "mission")) { Log.Warn("lobbies: warp " + id + " left out: \"" + to + "\" is not a lobby or room"); continue; }
+                    float radius = F(w, "radius", was.Radius);
+                    if (radius < 1 || radius > 1000) radius = was.Radius;
+                    exits[at] = new Zones.Exit { Id = was.Id, Place = was.Place, To = to, X = F(w, "x", was.X), Z = F(w, "z", was.Z), Radius = radius, Low = F(w, "low", was.Low),
+                        ToX = F(w, "arriveX", was.ToX), ToY = F(w, "arriveY", was.ToY), ToZ = F(w, "arriveZ", was.ToZ), ToDir = F(w, "arriveFacing", was.ToDir) };
+                    WarpCount++;
+                }
+                else if (kind == "cube")
+                {
+                    int at = Array.FindIndex(objects, o => o.Id == id);
+                    if (at < 0 || !IsLobby(objects[at].Place)) { Log.Warn("lobbies: cube " + id + " left out: the server has no lobby cube by that name"); continue; }
+                    var o = objects[at];
+                    objects[at] = new Zones.Obj { Id = o.Id, Place = o.Place, Kind = o.Kind, Class = o.Class, Type = o.Type, I = o.I, Entry = o.Entry,
+                        X = F(w, "x", o.X), Y = F(w, "y", o.Y), Z = F(w, "z", o.Z), Rx = o.Rx, Ry = F(w, "facing", o.Ry), Rz = o.Rz };
+                    WarpCount++;
+                }
+            }
+            if (npcs.Count + CounterCount + WarpCount > 0) Log.Info("lobbies: " + npcs.Count + " NPCs, " + CounterCount + " counters and " + WarpCount + " warps from the Level Editor");
         }
 
         static int Clamp(int v, int lo, int hi, int otherwise) => v < lo || v > hi ? otherwise : v;
