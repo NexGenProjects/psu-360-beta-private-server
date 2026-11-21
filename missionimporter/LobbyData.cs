@@ -108,9 +108,10 @@ namespace MissionImporter
         [Category("Arrival"), Description("The way they face as they arrive, in degrees (0 = toward +Z).")] public float ArriveFacing { get => Arrival.Facing; set => Arrival.Facing = value; }
         [Browsable(false)] public WarpArrival Arrival { get; set; }
         [Browsable(false)] public WarpExit Original { get; set; }
-        [Browsable(false)] public override bool CanDelete => false;
-        public override string Label => "Warp to " + GoesTo + " (" + Id + ")";
-        public bool SameAs(WarpExit o) => ServerCounter.Near(X, o.X) && ServerCounter.Near(Z, o.Z) && ServerCounter.Near(Radius, o.Radius) && ServerCounter.Near(LowestHeight, o.LowestHeight) && GoesTo == o.GoesTo
+        [Browsable(false)] public bool IsNew => Original == null;
+        [Browsable(false)] public override bool CanDelete => IsNew;
+        public override string Label => (IsNew ? "New warp" : "Warp") + " to " + GoesTo + " (" + Id + ")";
+        public bool SameAs(WarpExit o) => o != null && ServerCounter.Near(X, o.X) && ServerCounter.Near(Z, o.Z) && ServerCounter.Near(Radius, o.Radius) && ServerCounter.Near(LowestHeight, o.LowestHeight) && GoesTo == o.GoesTo
             && ServerCounter.Near(ArriveX, o.ArriveX) && ServerCounter.Near(ArriveY, o.ArriveY) && ServerCounter.Near(ArriveZ, o.ArriveZ) && ServerCounter.Near(ArriveFacing, o.ArriveFacing);
     }
 
@@ -128,9 +129,21 @@ namespace MissionImporter
     {
         [Category("Cube"), ReadOnly(true)] public string Id { get; set; } = "";
         [Browsable(false)] public TransporterCube Original { get; set; }
-        [Browsable(false)] public override bool CanDelete => false;
-        public override string Label => "Transporter cube (" + Id + ")";
-        public bool SameAs(TransporterCube o) => ServerCounter.Near(X, o.X) && ServerCounter.Near(Y, o.Y) && ServerCounter.Near(Z, o.Z) && ServerCounter.Near(Facing, o.Facing);
+        [Browsable(false)] public bool IsNew => Original == null;
+        [Browsable(false)] public override bool CanDelete => IsNew;
+        public override string Label => (IsNew ? "New transporter cube" : "Transporter cube") + " (" + Id + ")";
+        public bool SameAs(TransporterCube o) => o != null && ServerCounter.Near(X, o.X) && ServerCounter.Near(Y, o.Y) && ServerCounter.Near(Z, o.Z) && ServerCounter.Near(Facing, o.Facing);
+    }
+
+    /// <summary>A weapon grinding station the Lobby editor made: a clerk and the grind counter in front, as the Grinder Room's.</summary>
+    public sealed class GrinderStation : LobbyThing
+    {
+        [Category("Grinder"), Description("Its name here (and in the server's log when someone uses it).")] public string Name { get; set; } = "Weapon Grinding";
+        [Category("Grinder"), Description("The clerk's look: a model number from dev/NPCs.json. 80 and 81 are the blue-capped clerks of the Grinder Room, with the shop moves.")] public int Model { get; set; } = 80;
+        [Category("Grinder"), Description("How that model looks (dev/NPCs.json).")] public string Looks => LobbyData.LookOf(Model);
+        [Category("Grinder"), Description("Which of the game's 10 greetings the clerk says (0-9).")] public int Greeting { get; set; }
+        [Browsable(false)] public string Id { get; set; } = "";
+        public override string Label => "Grinder " + Name + " (" + Id + ")";
     }
 
     /// <summary>A saved mission's own counter or NPC: shown so nothing is placed on top of it; changed in the Mission editor.</summary>
@@ -144,7 +157,7 @@ namespace MissionImporter
     }
 
     /// <summary>Where the server looks for them: the same names as server/Data/LobbyEdits.cs.</summary>
-    static class LobbyEdits { public const string Database = "-Lobbies", NpcList = "NPCs", CounterList = "Counters", WarpList = "Warps"; }
+    static class LobbyEdits { public const string Database = "-Lobbies", NpcList = "NPCs", CounterList = "Counters", WarpList = "Warps", GrinderList = "Grinders"; }
 
     public sealed class LobbyInfo
     {
@@ -161,7 +174,7 @@ namespace MissionImporter
         static readonly List<ShopClerk> sheetClerks = new List<ShopClerk>();
         static readonly List<WarpExit> sheetExits = new List<WarpExit>();
         static readonly List<TransporterCube> sheetCubes = new List<TransporterCube>();
-        static HashSet<string> savedWarps = new HashSet<string>();
+        static HashSet<string> savedWarps = new HashSet<string>(), savedGrinders = new HashSet<string>();
         static HashSet<string> savedNpcs = new HashSet<string>(), savedCounters = new HashSet<string>();
         static HashSet<int> loadedNumbers = new HashSet<int>();         // the lobby counters' numbers as MongoDB had them (dev/Missions.json lists them as counters too)
         public static bool Changed;
@@ -224,8 +237,9 @@ namespace MissionImporter
             Things.Clear(); savedNpcs.Clear(); savedCounters.Clear(); loadedNumbers.Clear();
             List<Dictionary<string, object>> npcRows, counterRows, clerkRows;
             List<Dictionary<string, object>> warpRows;
-            using (var db = MissionData.Db(LobbyEdits.Database)) { npcRows = db.All(LobbyEdits.NpcList); counterRows = db.All(LobbyEdits.CounterList); warpRows = db.All(LobbyEdits.WarpList); }
-            savedWarps.Clear();
+            List<Dictionary<string, object>> grinderRows;
+            using (var db = MissionData.Db(LobbyEdits.Database)) { npcRows = db.All(LobbyEdits.NpcList); counterRows = db.All(LobbyEdits.CounterList); warpRows = db.All(LobbyEdits.WarpList); grinderRows = db.All(LobbyEdits.GrinderList); }
+            savedWarps.Clear(); savedGrinders.Clear();
             using (var shops = MissionData.Db(ShopsDatabase)) clerkRows = shops.All(ShopCounters);
 
             foreach (var o in sheetCounters)
@@ -284,6 +298,24 @@ namespace MissionImporter
                 if (row != null) { c.X = Fl(row, "x"); c.Y = Fl(row, "y"); c.Z = Fl(row, "z"); c.Facing = Fl(row, "facing"); savedWarps.Add(o.Id); }
                 Things.Add(c);
             }
+            foreach (var r in warpRows.Where(r => S(r, "new") == "True"))
+            {
+                if (S(r, "kind") == "exit")
+                {
+                    var w = new WarpExit { Id = S(r, "_id"), Place = S(r, "place"), X = Fl(r, "x"), Z = Fl(r, "z"), Radius = Fl(r, "radius"), LowestHeight = Fl(r, "low") };
+                    w.Y = w.LowestHeight + 10;
+                    w.Arrival = new WarpArrival { Exit = w, Place = S(r, "to"), X = Fl(r, "arriveX"), Y = Fl(r, "arriveY"), Z = Fl(r, "arriveZ"), Facing = Fl(r, "arriveFacing") };
+                    Things.Add(w); Things.Add(w.Arrival);
+                }
+                else if (S(r, "kind") == "cube")
+                    Things.Add(new TransporterCube { Id = S(r, "_id"), Place = S(r, "place"), X = Fl(r, "x"), Y = Fl(r, "y"), Z = Fl(r, "z"), Facing = Fl(r, "facing") });
+                savedWarps.Add(S(r, "_id"));
+            }
+            foreach (var r in grinderRows)
+            {
+                Things.Add(new GrinderStation { Id = S(r, "_id"), Place = S(r, "place"), Name = S(r, "name", "Weapon Grinding"), Model = In(r, "model", 80), Greeting = In(r, "greeting"), X = Fl(r, "x"), Y = Fl(r, "y"), Z = Fl(r, "z"), Facing = Fl(r, "facing") });
+                savedGrinders.Add(S(r, "_id"));
+            }
             foreach (var m in missions)
             {
                 if (m.NewCounter.Use)
@@ -295,7 +327,12 @@ namespace MissionImporter
 
         public static IEnumerable<LobbyThing> In(string place) => Things.Where(t => t.Place == place);
 
-        public static string NewId(string stem) { for (int i = 1; ; i++) if (!Things.OfType<LobbyNpc>().Any(n => n.Id == stem + i) && !Things.OfType<LobbyCounter>().Any(c => c.Id == stem + i)) return stem + i; }
+        static string IdOf(LobbyThing t) => t is LobbyNpc n ? n.Id : t is LobbyCounter c ? c.Id : t is WarpExit w ? w.Id : t is TransporterCube q ? q.Id : t is GrinderStation g ? g.Id : null;
+        public static string NewId(string stem)
+        {
+            var taken = new HashSet<string>(Things.Select(IdOf).Where(x => x != null).Concat(savedNpcs).Concat(savedCounters).Concat(savedWarps).Concat(savedGrinders));
+            for (int i = 1; ; i++) if (!taken.Contains(stem + i)) return stem + i;
+        }
 
         /// <summary>The numbers taken by others: the server's counters, the missions' own, and what dev/Missions.json lists (less the Lobby editor's own, which it lists too).</summary>
         static HashSet<int> TakenNumbers(IEnumerable<Mission> missions)
@@ -337,6 +374,11 @@ namespace MissionImporter
                 if (w.Radius < 5 || w.Radius > 500) p.Add(w.Label + ": its radius should be 5-500.");
                 if (!PsuServer.Generated.Zones.Maps.Any(m => m.Id == w.GoesTo && m.Kind != "mission")) p.Add(w.Label + ": \"" + w.GoesTo + "\" isn't a lobby or room.");
             }
+            foreach (var g in Things.OfType<GrinderStation>())
+            {
+                if (MissionData.NpcModels.Count > 0 && !MissionData.NpcModels.Any(m => m.Model == g.Model)) p.Add(g.Label + ": model " + g.Model + " is not in dev/NPCs.json.");
+                if (g.Greeting < 0 || g.Greeting > 9) p.Add(g.Label + ": greeting is 0-9.");
+            }
             foreach (var n in Things.OfType<LobbyNpc>())
                 if (MissionData.NpcModels.Count > 0 && !MissionData.NpcModels.Any(m => m.Model == n.Model)) p.Add(n.Label + ": model " + n.Model + " is not in dev/NPCs.json.");
             foreach (var c in Things.OfType<ShopClerk>())
@@ -357,7 +399,7 @@ namespace MissionImporter
         /// <summary>Writes every lobby's NPCs and counters into MongoDB (rows taken out are deleted), and the clerks that changed into the shops' database.</summary>
         public static string Save()
         {
-            int npcs = 0, counters = 0, clerks = 0, warps = 0;
+            int npcs = 0, counters = 0, clerks = 0, warps = 0, grinders = 0;
             using (var db = MissionData.Db(LobbyEdits.Database))
             {
                 var keepNpcs = new HashSet<string>();
@@ -386,19 +428,29 @@ namespace MissionImporter
 
                 const string WarpHowTo = "One row a warp zone (kind exit, sheets/exits.json) or transporter cube (kind cube, objects.json) of the server's, moved with the Level Editor's Lobby editor; _id is the server's. Delete the row to put it back. The server reads this as it starts.";
                 var keepWarps = new HashSet<string>();
-                foreach (var w in Things.OfType<WarpExit>().Where(w => !w.SameAs(w.Original)))
+                foreach (var w in Things.OfType<WarpExit>().Where(w => w.IsNew || !w.SameAs(w.Original)))
                 {
-                    db.Replace(LobbyEdits.WarpList, w.Id, D("_id", w.Id, "kind", "exit", "place", w.Place, "x", w.X, "z", w.Z, "radius", w.Radius, "low", w.LowestHeight, "to", w.GoesTo,
+                    db.Replace(LobbyEdits.WarpList, w.Id, D("_id", w.Id, "kind", "exit", "new", w.IsNew, "place", w.Place, "x", w.X, "z", w.Z, "radius", w.Radius, "low", w.LowestHeight, "to", w.GoesTo,
                         "arriveX", w.ArriveX, "arriveY", w.ArriveY, "arriveZ", w.ArriveZ, "arriveFacing", w.ArriveFacing, "howTo", WarpHowTo));
                     keepWarps.Add(w.Id); warps++;
                 }
-                foreach (var c in Things.OfType<TransporterCube>().Where(c => !c.SameAs(c.Original)))
+                foreach (var c in Things.OfType<TransporterCube>().Where(c => c.IsNew || !c.SameAs(c.Original)))
                 {
-                    db.Replace(LobbyEdits.WarpList, c.Id, D("_id", c.Id, "kind", "cube", "place", c.Place, "x", c.X, "y", c.Y, "z", c.Z, "facing", c.Facing, "howTo", WarpHowTo));
+                    db.Replace(LobbyEdits.WarpList, c.Id, D("_id", c.Id, "kind", "cube", "new", c.IsNew, "place", c.Place, "x", c.X, "y", c.Y, "z", c.Z, "facing", c.Facing, "howTo", WarpHowTo));
                     keepWarps.Add(c.Id); warps++;
                 }
                 foreach (var gone in savedWarps.Where(id => !keepWarps.Contains(id)).ToList()) db.Delete(LobbyEdits.WarpList, gone);
                 savedWarps = keepWarps;
+
+                const string GrinderHowTo = "One row a weapon grinding station (Level Editor, Lobby editor): a clerk (model from dev/NPCs.json, greeting 0-9) at x y z facing, with the grind counter in front of them as in the Grinder Room. The server reads this as it starts.";
+                var keepGrinders = new HashSet<string>();
+                foreach (var g in Things.OfType<GrinderStation>())
+                {
+                    db.Replace(LobbyEdits.GrinderList, g.Id, D("_id", g.Id, "place", g.Place, "name", g.Name, "model", g.Model, "greeting", g.Greeting, "x", g.X, "y", g.Y, "z", g.Z, "facing", g.Facing, "howTo", GrinderHowTo));
+                    keepGrinders.Add(g.Id); grinders++;
+                }
+                foreach (var gone in savedGrinders.Where(id => !keepGrinders.Contains(id)).ToList()) db.Delete(LobbyEdits.GrinderList, gone);
+                savedGrinders = keepGrinders;
                 savedCounters = keepCounters;
                 loadedNumbers = new HashSet<int>(Things.OfType<LobbyCounter>().Select(c => c.Number));
             }
@@ -409,7 +461,7 @@ namespace MissionImporter
                     c.Loaded = Clone(c); clerks++;
                 }
             Changed = false;
-            return npcs + " NPCs, " + counters + " counters" + (warps > 0 ? ", " + warps + " warps changed" : "") + (clerks > 0 ? ", " + clerks + " clerks changed" : "");
+            return npcs + " NPCs, " + counters + " counters" + (warps > 0 ? ", " + warps + " warps and cubes" : "") + (grinders > 0 ? ", " + grinders + " grinders" : "") + (clerks > 0 ? ", " + clerks + " clerks changed" : "");
         }
 
         /// <summary>Puts one of the server's counters or clerks back as the server has it.</summary>
@@ -417,8 +469,8 @@ namespace MissionImporter
         {
             if (t is ServerCounter c) { var o = c.Original; c.X = o.X; c.Y = o.Y; c.Z = o.Z; c.Facing = o.Facing; c.Name = o.Name; c.Text = o.Text; c.Background = o.Background; return true; }
             if (t is WarpArrival a) t = a.Exit;
-            if (t is WarpExit w) { var o = w.Original; w.X = o.X; w.Y = o.Y; w.Z = o.Z; w.Radius = o.Radius; w.LowestHeight = o.LowestHeight; w.GoesTo = o.GoesTo; w.ArriveX = o.ArriveX; w.ArriveY = o.ArriveY; w.ArriveZ = o.ArriveZ; w.ArriveFacing = o.ArriveFacing; return true; }
-            if (t is TransporterCube q) { var o = q.Original; q.X = o.X; q.Y = o.Y; q.Z = o.Z; q.Facing = o.Facing; return true; }
+            if (t is WarpExit w && w.Original != null) { var o = w.Original; w.X = o.X; w.Y = o.Y; w.Z = o.Z; w.Radius = o.Radius; w.LowestHeight = o.LowestHeight; w.GoesTo = o.GoesTo; w.ArriveX = o.ArriveX; w.ArriveY = o.ArriveY; w.ArriveZ = o.ArriveZ; w.ArriveFacing = o.ArriveFacing; return true; }
+            if (t is TransporterCube q && q.Original != null) { var o = q.Original; q.X = o.X; q.Y = o.Y; q.Z = o.Z; q.Facing = o.Facing; return true; }
             if (t is ShopClerk k) { var o = k.Original; k.X = o.X; k.Y = o.Y; k.Z = o.Z; k.Facing = o.Facing; k.Model = o.Model; k.Greeting = o.Greeting; return true; }
             return false;
         }

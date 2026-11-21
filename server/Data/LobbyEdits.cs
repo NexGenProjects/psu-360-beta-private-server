@@ -20,7 +20,7 @@ namespace PsuServer.Data
     /// </summary>
     public static class LobbyEdits
     {
-        public const string Database = "-Lobbies", NpcList = "NPCs", CounterList = "Counters", WarpList = "Warps";
+        public const string Database = "-Lobbies", NpcList = "NPCs", CounterList = "Counters", WarpList = "Warps", GrinderList = "Grinders";
         public const int LowestNumber = 1, HighestNumber = 255;     // counter numbers a new counter may take (115 is the type counter's)
 
         /// <summary>The sheets' counters and clerks as they were before anything moved them, for dev/Missions.json (the editor's "server's original").</summary>
@@ -30,6 +30,9 @@ namespace PsuServer.Data
         public static int NpcCount => npcs.Count;
         public static int CounterCount { get; private set; }
         public static int WarpCount { get; private set; }
+        public static int GrinderCount { get; private set; }
+        /// <summary>The Lobby editor's grinder stations are shops.json rows of their own: no row of theirs goes into the shops' database (Storage.SeedShopCounters), so the editor's place is the one that counts.</summary>
+        public static bool Made(string id) => id.StartsWith("lobby-");
 
         /// <summary>The lobby editor's people in a place.</summary>
         public static List<Shops.Row> NpcsAt(string place) => npcs.Where(n => n.Place == place).ToList();
@@ -110,11 +113,33 @@ namespace PsuServer.Data
 
             // "Warps": the server's warp zones (exits.json, kind exit) and transporter cubes (objects.json, kind cube), moved; _id is the server's
             WarpCount = 0;
-            var exits = Zones.Exits;         // the generated arrays are fixed in size: their rows are swapped in place
+            var exits = Zones.Exits;         // the server's rows are swapped in place; new ones are added after
             var objects = Zones.Objects;
+            var newExits = new List<Zones.Exit>();
+            var newObjects = new List<Zones.Obj>();
             foreach (var w in db.All(WarpList))
             {
-                string id = Text(w, "_id"), kind = Text(w, "kind");
+                string id = Text(w, "_id"), kind = Text(w, "kind"), place = Text(w, "place");
+                if (Text(w, "new") == "True")
+                {
+                    if (!IsLobby(place)) { Log.Warn("lobbies: new " + kind + " " + id + " left out: \"" + place + "\" is not a lobby"); continue; }
+                    if (kind == "exit")
+                    {
+                        string to = Text(w, "to");
+                        if (!Zones.Maps.Any(m => m.Id == to && m.Kind != "mission")) { Log.Warn("lobbies: new warp " + id + " left out: \"" + to + "\" is not a lobby or room"); continue; }
+                        float radius = F(w, "radius", 25);
+                        newExits.Add(new Zones.Exit { Id = "lobby-warp-" + id, Place = place, To = to, X = F(w, "x"), Z = F(w, "z"), Radius = radius < 1 || radius > 1000 ? 25 : radius, Low = F(w, "low"),
+                            ToX = F(w, "arriveX"), ToY = F(w, "arriveY"), ToZ = F(w, "arriveZ"), ToDir = F(w, "arriveFacing") });
+                        WarpCount++;
+                    }
+                    else if (kind == "cube")
+                    {
+                        // a transporter cube as the Colony's: class 0 type 60 (TObjServerTransporter), i 0, entry 0 as Raffon Field Base's; its list is the server's (021E)
+                        newObjects.Add(new Zones.Obj { Id = "lobby-cube-" + id, Place = place, Kind = "uni-cube", Class = 0, Type = 60, I = 0, Entry = 0, X = F(w, "x"), Y = F(w, "y"), Z = F(w, "z"), Ry = F(w, "facing") });
+                        WarpCount++;
+                    }
+                    continue;
+                }
                 if (kind == "exit")
                 {
                     int at = Array.FindIndex(exits, e => e.Id == id);
@@ -138,7 +163,33 @@ namespace PsuServer.Data
                     WarpCount++;
                 }
             }
-            if (npcs.Count + CounterCount + WarpCount > 0) Log.Info("lobbies: " + npcs.Count + " NPCs, " + CounterCount + " counters and " + WarpCount + " warps from the Level Editor");
+            if (newExits.Count > 0) Zones.Exits = exits.Concat(newExits).ToArray();
+            if (newObjects.Count > 0) Zones.Objects = objects.Concat(newObjects).ToArray();
+
+            // "Grinders": weapon grinding stations, a clerk and a grind counter (shops.json menu 5) as the Grinder Room's
+            GrinderCount = 0;
+            var template = Shops.Rows.FirstOrDefault(r => r.Menu == 5);
+            var shopRows = Shops.Rows.ToList();
+            if (template != null)
+                foreach (var g in db.All(GrinderList))
+                {
+                    string id = Text(g, "_id"), place = Text(g, "place");
+                    if (!IsLobby(place)) { Log.Warn("lobbies: grinder " + id + " left out: \"" + place + "\" is not a lobby"); continue; }
+                    int model = I(g, "model", template.Model), greeting = I(g, "greeting", 0);
+                    if (Shops.NpcModels.Length > 0 && !Shops.NpcModels.Any(x => x.Model == model)) model = template.Model;
+                    if (greeting < 0 || greeting > 9) greeting = 0;
+                    int shop = 50;
+                    while (shopRows.Any(r => r.Place == place && r.Shop == shop)) shop++;       // the number the game sends back (1A01): its own in the place
+                    float x = F(g, "x"), y = F(g, "y"), z = F(g, "z"), ry = F(g, "facing");
+                    double rad = ry * Math.PI / 180, ahead = template.AtZ - template.Z;      // the counter stands in front of the clerk, as in the Grinder Room
+                    var city = place.StartsWith("parum") || place.StartsWith("raffon") ? "Parum" : place.StartsWith("neudaiz") ? "Neudaiz" : "Clyez City";
+                    shopRows.Add(new Shops.Row { Id = "lobby-grinder-" + id, Place = place, City = city, Name = Text(g, "name", "Weapon Grinding"), Shop = shop, Category = template.Category, Menu = template.Menu,
+                        Clerk = greeting, Npc = model, Model = model, X = x, Y = y, Z = z, Ry = ry, AtX = x + (float)(ahead * Math.Sin(rad)), AtY = y + (template.AtY - template.Y), AtZ = z + (float)(ahead * Math.Cos(rad)),
+                        Radius = template.Radius, Camera = template.Camera });
+                    GrinderCount++;
+                }
+            Shops.Rows = shopRows.ToArray();
+            if (npcs.Count + CounterCount + WarpCount + GrinderCount > 0) Log.Info("lobbies: " + npcs.Count + " NPCs, " + CounterCount + " counters, " + WarpCount + " warps and " + GrinderCount + " grinders from the Level Editor");
         }
 
         static int Clamp(int v, int lo, int hi, int otherwise) => v < lo || v > hi ? otherwise : v;

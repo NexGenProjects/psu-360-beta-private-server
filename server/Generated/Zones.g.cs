@@ -176,7 +176,7 @@ namespace PsuServer.Generated
             new MusicTrack { Track = 120, File = "xa_bgm013.adx", Name = "Bgm013", OnDisc = false },
             new MusicTrack { Track = 121, File = "xa_bgm014.adx", Name = "Bgm014", OnDisc = false },
         };
-        public static readonly Obj[] Objects =
+        public static Obj[] Objects =
         {
             new Obj { Id = "cube-back-east", Place = "colony-1", Kind = "uni-cube", Class = 0, Type = 60, I = 0, Entry = 12, X = 392.0f, Y = 0.0f, Z = -31.0f, Rx = 0.0f, Ry = 0.0f, Rz = 0.0f },
             new Obj { Id = "cube-back-west", Place = "colony-1", Kind = "uni-cube", Class = 0, Type = 60, I = 0, Entry = 14, X = -392.0f, Y = 0.0f, Z = -31.0f, Rx = 0.0f, Ry = 0.0f, Rz = 0.0f },
@@ -185,7 +185,7 @@ namespace PsuServer.Generated
             new Obj { Id = "cube-room-exit", Place = "my-room", Kind = "uni-cube", Class = 0, Type = 60, I = 255, Entry = 0, X = -140.0f, Y = 5.0f, Z = 20.0f, Rx = 0.0f, Ry = 0.0f, Rz = 0.0f },
             new Obj { Id = "cube-raffon-base", Place = "raffon-base", Kind = "uni-cube", Class = 0, Type = 60, I = 0, Entry = 0, X = -400.0f, Y = 30.0f, Z = 0.0f, Rx = 0.0f, Ry = 0.0f, Rz = 0.0f },
         };
-        public static readonly Exit[] Exits =
+        public static Exit[] Exits =
         {
             new Exit { Id = "stairs-up-east", Place = "colony-1", To = "colony-2", X = 200.0f, Z = -530.0f, Radius = 60.0f, Low = 30.0f, ToX = 200.0f, ToY = 80.0f, ToZ = -730.0f, ToDir = 180.0f },
             new Exit { Id = "stairs-up-west", Place = "colony-1", To = "colony-2", X = -200.0f, Z = -530.0f, Radius = 60.0f, Low = 30.0f, ToX = -200.0f, ToY = 80.0f, ToZ = -730.0f, ToDir = 180.0f },

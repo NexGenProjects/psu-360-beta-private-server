@@ -74,6 +74,11 @@ namespace MissionImporter
                     if (ck != null) { ck.Facing += 15; ck.Model = ck.Model == 80 ? 81 : 80; }
                     var we = LobbyData.Things.OfType<WarpExit>().First(); we.X += 5; we.Radius += 5; we.ArriveFacing += 30;
                     var cu = LobbyData.Things.OfType<TransporterCube>().FirstOrDefault(); if (cu != null) { cu.Facing += 45; cu.Z += 3; }
+                    var nw = new WarpExit { Id = LobbyData.NewId("warp-"), Place = sc.Place, X = sc.X - 90, Y = sc.Y, Z = sc.Z, Radius = 25, LowestHeight = sc.Y - 10 };
+                    nw.Arrival = new WarpArrival { Exit = nw, Place = "colony-1", X = 0, Y = 0, Z = -325, Facing = 0 };
+                    LobbyData.Things.Add(nw); LobbyData.Things.Add(nw.Arrival);
+                    LobbyData.Things.Add(new TransporterCube { Id = LobbyData.NewId("cube-"), Place = sc.Place, X = sc.X - 120, Y = sc.Y, Z = sc.Z, Facing = 90 });
+                    LobbyData.Things.Add(new GrinderStation { Id = LobbyData.NewId("grinder-"), Place = sc.Place, X = sc.X - 150, Y = sc.Y, Z = sc.Z, Facing = 180, Model = 81, Greeting = 2 });
                     var problems = LobbyData.Check(missions);
                     Console.WriteLine("check: " + (problems.Count == 0 ? "clean" : string.Join(" | ", problems)));
                     Console.WriteLine("saved: " + LobbyData.Save());
@@ -291,6 +296,14 @@ namespace MissionImporter
                 toolButtons[id] = r;
                 bar.Controls.Add(r);
             }
+            foreach (var (id, label) in new[] { ("lwarp", "Warp zone"), ("lcube", "Transporter cube"), ("lgrinder", "Grinder") })      // the Lobby editor's (creator 2026-11-21)
+            {
+                var r = new RadioButton { Text = label, Appearance = Appearance.Button, AutoSize = true, Height = 26, Visible = false };
+                r.CheckedChanged += (s, e) => { if (r.Checked) { sky.Tool = id; sky.Invalidate(); } };
+                toolButtons[id] = r;
+                bar.Controls.Add(r);
+                lobbyOnlyTools.Add(r);
+            }
             bar.Controls.Add(new Label { Text = "  Wake:", AutoSize = true, Padding = new Padding(0, 6, 0, 0) });
             bar.Controls.Add(wake);
             bar.Controls.Add(new Label { Text = "Walk:", AutoSize = true, Padding = new Padding(0, 6, 0, 0) });
@@ -304,6 +317,7 @@ namespace MissionImporter
             B("Fit", () => sky.Fit());
             var lobbyKeeps = new HashSet<Control>(bar.Controls.Cast<Control>().Where(c => c.Text == "Check" || c.Text == "   Place:" || c.Text == "Routes" || c.Text == "Fit"));
             foreach (var id in new[] { "select", "npc", "counter" }) lobbyKeeps.Add(toolButtons[id]);
+            lobbyKeeps.UnionWith(lobbyOnlyTools);
             missionOnlyTools.AddRange(bar.Controls.Cast<Control>().Where(c => !lobbyKeeps.Contains(c)));
 
             // ---- left: missions and maps

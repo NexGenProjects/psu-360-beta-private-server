@@ -188,6 +188,14 @@ namespace MissionImporter
                     case TransporterCube tc:
                         Marker(g, tc.X, tc.Z, tc.Facing, Color.FromArgb(60, 220, 200), tc.Label, sel, 8, square: true);
                         break;
+                    case GrinderStation gs:
+                        {
+                            Marker(g, gs.X, gs.Z, gs.Facing, Color.FromArgb(190, 120, 255), gs.Label, sel, 8);
+                            double ga = gs.Facing * Math.PI / 180;       // its counter, 30 in front
+                            var gp = Screen(gs.X + 30 * (float)Math.Sin(ga), gs.Z + 30 * (float)Math.Cos(ga));
+                            using (var br = new SolidBrush(Color.FromArgb(150, 190, 120, 255))) g.FillRectangle(br, gp.X - 6, gp.Y - 3, 12, 6);
+                        }
+                        break;
                     case MissionMark mm:
                         Marker(g, mm.X, mm.Z, mm.Facing, Color.FromArgb(150, 150, 150), mm.Label, sel, 7, square: mm.What.StartsWith("Counter"));
                         break;

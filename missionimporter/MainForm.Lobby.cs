@@ -15,7 +15,7 @@ namespace MissionImporter
     {
         bool lobbyMode, lobbiesLoaded;
         readonly List<ToolStripItem> missionOnlyItems = new List<ToolStripItem>();
-        readonly List<Control> missionOnlyTools = new List<Control>();
+        readonly List<Control> missionOnlyTools = new List<Control>(), lobbyOnlyTools = new List<Control>();
         ToolStripMenuItem missionModeItem, lobbyModeItem;
         readonly ListBox lobbyList = new ListBox { Dock = DockStyle.Fill, IntegralHeight = false, Font = new Font("Segoe UI", 9.5f) };
         readonly ListBox lobbyThings = new ListBox { Dock = DockStyle.Top, Height = 220, IntegralHeight = false };
@@ -34,7 +34,7 @@ namespace MissionImporter
             box.Controls.Add(lobbyList);
             lobbyLeft.Controls.Add(box);
             lobbyLeft.Controls.Add(new Label { Dock = DockStyle.Bottom, Height = 150, ForeColor = Color.DimGray, Padding = new Padding(4),
-                Text = "Lobby editor\n\nPlace: NPC or Counter, then click the map to put one there. Select / move drags anything (a mission's own, in grey, " +
+                Text = "Lobby editor\n\nPlace: NPC, Counter, Warp zone, Transporter cube or Grinder, then click the map to put one there. Select / move drags anything (a mission's own, in grey, " +
                        "moves in the Mission editor).\n\nServer > Save to MongoDB keeps every lobby's changes. The server uses them from its next start: close and open the Game Launcher." });
             left.Controls.Add(lobbyLeft);
 
@@ -46,7 +46,7 @@ namespace MissionImporter
             lobbyRight.Controls.Add(lobbyGrid);
             lobbyRight.Controls.Add(buttons);
             lobbyRight.Controls.Add(lobbyThings);
-            lobbyRight.Controls.Add(new Label { Text = "In this lobby (orange: counters, blue: shop clerks, pink: NPCs, yellow: warp zones, green: arrivals, teal: transporter cubes, grey: a mission's own):", Dock = DockStyle.Top, Height = 46 });
+            lobbyRight.Controls.Add(new Label { Text = "In this lobby (orange: counters, blue: shop clerks, pink: NPCs, yellow: warp zones, green: arrivals, teal: transporter cubes, purple: grinders, grey: a mission's own):", Dock = DockStyle.Top, Height = 46 });
             right.Controls.Add(lobbyRight);
 
             lobbyList.SelectedIndexChanged += (s, e) => ShowLobbyMap();
@@ -55,6 +55,11 @@ namespace MissionImporter
             {
                 if (lobbyGrid.SelectedObject is LobbyCounter lc && e.ChangedItem.Label == "Number" && e.OldValue is int was && lc.ListsMissionsOf == was) lc.ListsMissionsOf = lc.Number;
                 if (lobbyGrid.SelectedObject is LobbyNpc n) lastNpcModel = n.Model;
+                if (lobbyGrid.SelectedObject is WarpExit w && w.IsNew && e.ChangedItem.Label == "GoesTo")      // a new warp lands at its new place's entrance until its arrow is moved
+                {
+                    var to = PsuServer.Generated.Zones.Maps.FirstOrDefault(m => m.Id == w.GoesTo);
+                    if (to != null) { w.ArriveX = to.X; w.ArriveY = to.Y; w.ArriveZ = to.Z; w.ArriveFacing = to.Dir; }
+                }
                 LobbyData.Changed = true;
                 lobbyGrid.Refresh(); FillLobbyThings(); sky.Invalidate();
             };
@@ -80,6 +85,7 @@ namespace MissionImporter
             lobbyMode = lobby;
             missionModeItem.Checked = !lobby; lobbyModeItem.Checked = lobby;
             foreach (var c in missionOnlyTools) c.Visible = !lobby;
+            foreach (var c in lobbyOnlyTools) c.Visible = lobby;
             foreach (var i in missionOnlyItems) i.Enabled = !lobby;
             foreach (var c in missionLeft) c.Visible = !lobby;
             foreach (var c in missionRight) c.Visible = !lobby;
@@ -123,7 +129,7 @@ namespace MissionImporter
             var keep = lobbyThings.SelectedItem;
             lobbyThings.Items.Clear();
             if (l != null)
-                foreach (var t in LobbyData.In(l.Id).OrderBy(t => t is ServerCounter || t is LobbyCounter ? 0 : t is ShopClerk ? 1 : t is LobbyNpc ? 2 : t is WarpExit ? 3 : t is WarpArrival ? 4 : t is TransporterCube ? 5 : 6)) lobbyThings.Items.Add(t);
+                foreach (var t in LobbyData.In(l.Id).OrderBy(t => t is ServerCounter || t is LobbyCounter ? 0 : t is ShopClerk ? 1 : t is LobbyNpc ? 2 : t is GrinderStation ? 1 : t is WarpExit ? 3 : t is WarpArrival ? 4 : t is TransporterCube ? 5 : 6)) lobbyThings.Items.Add(t);
             if (keep != null && lobbyThings.Items.Contains(keep)) lobbyThings.SelectedItem = keep;
             filling = false;
         }
@@ -154,8 +160,23 @@ namespace MissionImporter
                     made = new LobbyCounter { Id = LobbyData.NewId("counter-"), Place = l.Id, Number = n, ListsMissionsOf = n, City = CityOf(l.Id), Name = l.Name + "\nMission Counter",
                         Text = "Missions from\n" + l.Name + ".", Background = CityOf(l.Id) == "Parum" ? 2 : CityOf(l.Id) == "Neudaiz" ? 3 : 0, X = x, Y = y, Z = z };
                     break;
+                case "lwarp":
+                {
+                    var to = LobbyData.Lobbies.FirstOrDefault(o => o.Id != l.Id) ?? l;
+                    var w = new WarpExit { Id = LobbyData.NewId("warp-"), Place = l.Id, X = x, Y = y, Z = z, Radius = 25, LowestHeight = y - 10 };
+                    w.Arrival = new WarpArrival { Exit = w, Place = to.Id, X = to.X, Y = to.Y, Z = to.Z, Facing = to.Facing };
+                    LobbyData.Things.Add(w.Arrival);
+                    made = w;
+                    break;
+                }
+                case "lcube":
+                    made = new TransporterCube { Id = LobbyData.NewId("cube-"), Place = l.Id, X = x, Y = y, Z = z };
+                    break;
+                case "lgrinder":
+                    made = new GrinderStation { Id = LobbyData.NewId("grinder-"), Place = l.Id, X = x, Y = y, Z = z };
+                    break;
                 default:
-                    Say("In the Lobby editor you can place an NPC or a Counter (Place on the bar), or Select / move.");
+                    Say("In the Lobby editor you can place an NPC, a Counter, a Warp zone, a Transporter cube or a Grinder (Place on the bar), or Select / move.");
                     return;
             }
             LobbyData.Things.Add(made);
@@ -164,7 +185,9 @@ namespace MissionImporter
             SelectLobbyThing(made);
             toolButtons["select"].Checked = true;
             Say(made.Label + " placed in " + l.Name + ". Turn it with Facing; Server > Save to MongoDB keeps it." +
-                (made is LobbyCounter c ? " Missions list here when their Counter is " + c.Number + " (Mission tab)." : ""));
+                (made is LobbyCounter c ? " Missions list here when their Counter is " + c.Number + " (Mission tab)." :
+                 made is WarpExit nw ? " It sends players to " + nw.GoesTo + "'s entrance: pick another place in Goes to, and drag its green arrow there to where they arrive." :
+                 made is GrinderStation ? " The grind counter stands in front of the clerk, the way they face." : ""));
         }
 
         void DeleteLobbyThing()
@@ -176,6 +199,7 @@ namespace MissionImporter
                 Say(t is MissionMark ? "That one belongs to its mission: change it in the Mission editor." : "The server's own counters and clerks stay. Put back as the server has it undoes your changes to one.");
                 return;
             }
+            if (t is WarpExit we) LobbyData.Things.Remove(we.Arrival);
             if (t is LobbyCounter lc)
             {
                 var using_ = LobbyData.MissionsAt(lc.Number, AllMissions());

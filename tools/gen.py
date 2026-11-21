@@ -335,12 +335,12 @@ def gen_zones():
     out += ['        };', '        /// <summary>sheets/music_tracks.json: every track sound.play_bgm can play (8202DAD8) and whether the beta holds its file.</summary>', '        public static readonly MusicTrack[] MusicTracks =', '        {']
     for r in load('music_tracks.json')['rows']:
         out.append('            new MusicTrack { Track = %d, File = %s, Name = %s, OnDisc = %s },' % (r['track'], cs_str(r['file']), cs_str(r['name']), 'true' if r['on_disc'] else 'false'))
-    out += ['        };', '        public static readonly Obj[] Objects =', '        {']
+    out += ['        };', '        public static Obj[] Objects =', '        {']
     for r in load('objects.json')['rows']:
         out.append('            new Obj { Id = %s, Place = %s, Kind = %s, Class = %d, Type = %d, I = %d, Entry = %d, X = %sf, Y = %sf, Z = %sf, Rx = %sf, Ry = %sf, Rz = %sf },' % (
             cs_str(r['id']), cs_str(r['place']), cs_str(r['kind']), r['class'], r['type'], r['i'], r['entry'],
             r['pos'][0], r['pos'][1], r['pos'][2], r['rot'][0], r['rot'][1], r['rot'][2]))
-    out += ['        };', '        public static readonly Exit[] Exits =', '        {']
+    out += ['        };', '        public static Exit[] Exits =', '        {']
     for r in load('exits.json')['rows']:
         out.append('            new Exit { Id = %s, Place = %s, To = %s, X = %sf, Z = %sf, Radius = %sf, Low = %sf, ToX = %sf, ToY = %sf, ToZ = %sf, ToDir = %sf },' % (
             cs_str(r['id']), cs_str(r['place']), cs_str(r['to']), r['at'][0], r['at'][2], r['radius'], r['low'], r['arrive'][0], r['arrive'][1], r['arrive'][2], r['dir']))

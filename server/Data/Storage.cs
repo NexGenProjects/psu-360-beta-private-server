@@ -804,7 +804,7 @@ namespace PsuServer.Data
                 if (Str(d, "howTo") != ShopCountersHowTo || Str(d, "modelFile") != file)
                     shops.Set(ShopCountersList, Str(d, "_id"), new Dictionary<string, object> { { "howTo", ShopCountersHowTo }, { "modelFile", file } });
             }
-            var add = Shops.Rows.Where(r => !have.Contains(r.Id)).Select(r => (object)ShopCounterDocument(r)).ToList();
+            var add = Shops.Rows.Where(r => !have.Contains(r.Id) && !LobbyEdits.Made(r.Id)).Select(r => (object)ShopCounterDocument(r)).ToList();
             if (add.Count == 0) return;
             shops.Insert(ShopCountersList, add);
             Log.Info("shop counters: wrote " + add.Count + " clerks to " + ShopCountersList);
