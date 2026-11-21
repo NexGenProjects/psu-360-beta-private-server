@@ -358,6 +358,8 @@ for r in spawns['rows']:
             kinds.setdefault(r['place'], set()).add(e['enemy'])
             if not 1 <= e['count'] <= r['size']:
                 problems.append('spawns / %s / %s: count %s does not fit size %s' % (r['id'], e['enemy'], e['count'], r['size']))
+        if sum(e['count'] for e in w['enemies']) > r['size'] - 1:      # the gateway's own number is the first of its size: 9 fit in 10 (2026-11-21)
+            problems.append('spawns / %s: a wave of %d enemies does not fit size %s (it holds %d; the last could not die)' % (r['id'], sum(e['count'] for e in w['enemies']), r['size'], r['size'] - 1))
 used_slots = {}
 for r in spawns['rows']:
     width = 1 + sum(e['count'] for w in r['waves'] for e in w['enemies'])

@@ -18,6 +18,14 @@ namespace PsuServer.Data
     public static class ImportedMissions
     {
         public const string Database = "-Missions", MissionList = "Missions";
+
+        /// <summary>
+        /// The gateway a group needs (spawns.json size): 10 (type 23) holds only 9, as the game numbers a gateway's enemies from the one after its own
+        /// number and the next gateway (or the block's first box) starts 10 on, so a 10th enemy shares that number and a hit's Dead never reaches it
+        /// (creator 2026-11-21: one enemy in Unsafe Passage can't die; b1-fight-2's 10th, 0x414, hit at 0 in five runs). Types 23/24/25 are one
+        /// class (factory 82346190, params 0x64 in the table at 8203F5E0), only their numbers differ, so a wave of 10 takes size 30 (type 24).
+        /// </summary>
+        public static int SpawnSize(IEnumerable<Zones.Wave> waves) => waves.Any(w => w.Enemies.Sum(x => x.Count) > 9) ? 30 : 10;
         public static readonly string[] Ranks = { "C", "B", "A", "S", "S2" };
         public static readonly List<string> Loaded = new List<string>();
         /// <summary>Imported missions whose drop lists the importer wrote: the server leaves them as they are (no rows added from the sheets).</summary>
@@ -193,7 +201,7 @@ namespace PsuServer.Data
                     if (built.Count == 0) throw new Exception("enemy group " + Text(e, "_id") + " has no enemies");
                     if (built.Any(w => w.Enemies.Sum(x => x.Count) > 10)) throw new Exception("enemy group " + Text(e, "_id") + ": at most 10 enemies a wave");
                     r.Spawns.Add(new Zones.Spawn {
-                        Id = slug + "-" + Text(e, "_id"), Place = Place(g.Key), Size = 10, Group = group, Slot = 16 + 48 * (group - 1),
+                        Id = slug + "-" + Text(e, "_id"), Place = Place(g.Key), Size = SpawnSize(built), Group = group, Slot = 16 + 48 * (group - 1),
                         X = F(e, "x"), Y = F(e, "y"), Z = F(e, "z"), Ry = F(e, "facing"), Trigger = F(e, "wake", 200), Roam = F(e, "walk", 200), Waves = built.ToArray() });
                     r.Groups.Add((g.Key, Text(e, "_id"), r.Spawns.Last().Id, Text(e, "fromBox")));
                 }
@@ -562,6 +570,7 @@ namespace PsuServer.Data
                         s.Waves = new[] { new Zones.Wave { Formation = first?.Formation ?? 0, Delay = first?.Delay ?? 0, Enemies = built.ToArray() } }
                             .Concat(was != null ? was.Waves.Skip(1) : Enumerable.Empty<Zones.Wave>()).ToArray();
                     }
+                    s.Size = Math.Max(s.Size, SpawnSize(s.Waves));
                     r.Spawns.Add(s);
                     r.Groups.Add((g.Key, raw, s.Id, Text(e, "fromBox")));
                 }
