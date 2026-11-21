@@ -68,6 +68,7 @@ namespace NpcViewer
             public int F(float f) => U(BitConverter.ToUInt32(BitConverter.GetBytes(f), 0));
             public void H(int v) { b.Add((byte)(v >> 8)); b.Add((byte)v); }
             public int P(int target) { int at = U(target < 0 ? 0 : (uint)target); if (target >= 0) Ptrs.Add(new KeyValuePair<int, int>(at, target)); return at; }
+            public void SetF(int at, float f) => Set(at, BitConverter.ToUInt32(BitConverter.GetBytes(f), 0));
             public void Set(int at, uint v) { b[at] = (byte)(v >> 24); b[at + 1] = (byte)(v >> 16); b[at + 2] = (byte)(v >> 8); b[at + 3] = (byte)v; }
             public void SetP(int at, int target) { Set(at, (uint)target); Ptrs.Add(new KeyValuePair<int, int>(at, target)); }
             public void Raw(byte[] d) { b.AddRange(d); }
@@ -299,6 +300,7 @@ namespace NpcViewer
             int nPal = 0;
             float lox = float.MaxValue, loy = float.MaxValue, loz = float.MaxValue, hix = float.MinValue, hiy = float.MinValue, hiz = float.MinValue;
             var spheres = new List<float[]>();
+            float vx0 = float.MaxValue, vy0 = float.MaxValue, vz0 = float.MaxValue, vx1 = float.MinValue, vy1 = float.MinValue, vz1 = float.MinValue;
             for (int s = 0; s < shapes.Count; s++)
             {
                 var d = shapes[s];
@@ -339,6 +341,11 @@ namespace NpcViewer
                     int info = (int)U(d, pV + 8 * i + 4);
                     int stride = (int)U(d, info + 8), count = (int)U(d, info + 12), data = (int)U(d, info + 16), nb = (int)U(d, info + 20), pb = (int)U(d, info + 24);
                     verts += count;
+                    for (int k = 0; k < count; k++)
+                    {
+                        float x = Bin.BeF(d, data + stride * k), y = Bin.BeF(d, data + stride * k + 4), z = Bin.BeF(d, data + stride * k + 8);
+                        vx0 = Math.Min(vx0, x); vy0 = Math.Min(vy0, y); vz0 = Math.Min(vz0, z); vx1 = Math.Max(vx1, x); vy1 = Math.Max(vy1, y); vz1 = Math.Max(vz1, z);
+                    }
                     w.Align();
                     int dataAt = w.Pos; w.Raw(d.Skip(data).Take(stride * count).ToArray());
                     int bonesAt = -1;
@@ -420,6 +427,18 @@ namespace NpcViewer
             // the root: a sphere round every room's
             float cx = (lox + hix) / 2, cy = (loy + hiy) / 2, cz = (loz + hiz) / 2, rad = 0;
             foreach (var c in spheres) rad = Math.Max(rad, (float)Math.Sqrt((c[0] - cx) * (c[0] - cx) + (c[1] - cy) * (c[1] - cy) + (c[2] - cz) * (c[2] - cz)) + c[3]);
+            // the node's own box (+0x70 centre from the node's place, +0x7C radius, +0x84 half sizes): the game draws the shape only while this is in
+            // view (beta sn1200: node at 179.6,0,-19.6 + -474,79,381.4 = its root's centre -294.4,79,361.8, radius 1427.1). The first room's
+            // covered only that room (sn7005: 0504's, r 154): the whole joined map went when the player looked away from it (creator 2026-11-20,
+            // 0.6.177: 'When players go to look at back the starting door the map disappears', 'Same issue happens when looking at the end doors')
+            if (vx1 >= vx0)
+            {
+                float bx = (vx0 + vx1) / 2, by = (vy0 + vy1) / 2, bz = (vz0 + vz1) / 2, hx = (vx1 - vx0) / 2, hy = (vy1 - vy0) / 2, hz = (vz1 - vz0) / 2;
+                cx = bx; cy = by; cz = bz; rad = (float)Math.Sqrt(hx * hx + hy * hy + hz * hz);
+                float nx = Bin.BeF(d0, pNode0 + 12), ny = Bin.BeF(d0, pNode0 + 16), nz = Bin.BeF(d0, pNode0 + 20);
+                w.SetF(nodesAt + 0x70, cx - nx); w.SetF(nodesAt + 0x74, cy - ny); w.SetF(nodesAt + 0x78, cz - nz); w.SetF(nodesAt + 0x7C, rad);
+                w.SetF(nodesAt + 0x84, hx); w.SetF(nodesAt + 0x88, hy); w.SetF(nodesAt + 0x8C, hz);
+            }
             w.Align();
             int rootAt = w.Pos;
             w.F(cx); w.F(cy); w.F(cz); w.F(rad);

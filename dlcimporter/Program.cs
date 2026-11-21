@@ -299,6 +299,11 @@ namespace NpcViewer
                     .All(n => Twins.TextureNames(n).All(x => Twins.TextureThere(n, x, mapTextures)));
                 if (!ok)
                 {
+                    // the group stays the PSP's, but its data files (.dat, .xnr, .nom: little-endian, which the importer can't convert and the game
+                    // can't read) are still the beta's where it has them, as in 0.6.172-0.6.173: 0.6.174-0.6.177 kept them too, and breaking a box
+                    // in Plant Recovery froze the game again (2026-11-20 11:35:26 b1-box-2, 21:43:22 b1-box-8; 0.6.173 broke 7 boxes fine)
+                    foreach (int i in g.Where(i => Twins.TakeKinds.Any(k => files[i].Name.EndsWith(k, StringComparison.OrdinalIgnoreCase)) && Twins.Has(As360(files[i].Name))).ToList())
+                    { files[i] = Twins.Find(As360(files[i].Name)); twins.Add(i); }
                     Twins.GroupsKept++;
                     if (Environment.GetEnvironmentVariable("DLC_DEBUG") != null)
                         Console.Error.WriteLine("twin kept " + g.Key + ": " + string.Join(" ", names.Where(n => !Twins.Has(n)).Select(n => "beta has no " + n)
@@ -308,6 +313,8 @@ namespace NpcViewer
                 foreach (int i in g) { files[i] = Twins.Find(As360(files[i].Name)); twins.Add(i); }
                 Twins.GroupsTaken++;
             }
+            foreach (var f in files.Where(x => !x.BigEndian && Twins.TakeKinds.Any(k => x.Name.EndsWith(k, StringComparison.OrdinalIgnoreCase))))
+                Why("PSP data file the beta has no copy of (left little-endian): " + f.Name);
             foreach (var f in files)
             {
                 if (f.BigEndian) continue;      // already the 360's (a twin)
