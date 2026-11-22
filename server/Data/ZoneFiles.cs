@@ -553,9 +553,20 @@ namespace PsuServer.Data
         static void ShopBody(RelWriter w, Shops.Row r, bool linked)
         {
             w.F32(r.Radius);
-            double t = r.Ry * Math.PI / 180, wx = r.AtX - r.X, wz = r.AtZ - r.Z;
-            float lx = linked ? 0 : (float)(wx * Math.Cos(t) - wz * Math.Sin(t)), ly = linked ? 0 : r.AtY - r.Y, lz = linked ? 0 : (float)(wx * Math.Sin(t) + wz * Math.Cos(t));
-            for (int i = 0; i < r.Camera.Length; i++) w.F32(r.Camera[i] - (i % 3 == 0 ? lx : i % 3 == 1 ? ly : lz));
+            // creator 2026-11-21 ("fix the camera ... to always go to the npcs based on their position"): with the GRM clerks turned to face
+            // +-90 (Lobby editor) the shop camera missed them, so the game places these points by position only, in the world's axes, not turned
+            // with the object. The sheet's points are in the clerk's own space (the clerk facing +Z): turned here by the clerk's facing into the
+            // world's axes, then (no clerk linked: the counter is what they hang from) less where the counter stands from the clerk. A clerk
+            // facing 0 gets exactly the points it had.
+            double t = r.Ry * Math.PI / 180, cos = Math.Cos(t), sin = Math.Sin(t);
+            float ox = linked ? 0 : r.AtX - r.X, oy = linked ? 0 : r.AtY - r.Y, oz = linked ? 0 : r.AtZ - r.Z;
+            for (int i = 0; i + 2 < r.Camera.Length; i += 3)
+            {
+                double cx = r.Camera[i], cz = r.Camera[i + 2];
+                w.F32((float)(cx * cos + cz * sin) - ox);
+                w.F32(r.Camera[i + 1] - oy);
+                w.F32((float)(-cx * sin + cz * cos) - oz);
+            }
             w.U8(linked ? (byte)r.Model : (byte)0xFF);
             w.U8((byte)r.Clerk);
             w.U16(r.Shop);
