@@ -34,6 +34,8 @@ namespace MissionImporter
         [Category("Enemy group"), Description("How far these enemies may walk from their spot (game units).")] public float Walk { get; set; } = 200;
         [Category("Enemy group"), Description("The id of a box in this block: these enemies come out when it is broken. Empty: they are there from the start.")] public string FromBox { get; set; } = "";
         [Browsable(false)] public List<EnemyKind> Enemies { get; set; } = new List<EnemyKind>();
+        /// <summary>Sequencing (the checkbox above the group's enemies): one enemy out at a time, the next once the last falls.</summary>
+        [Browsable(false)] public bool Sequencing { get; set; }
         [Category("Enemy group"), Description("Who is in this group (edit them in the list below the map)."), ReadOnly(true)]
         public string Who => Enemies.Count == 0 ? "(none yet)" : string.Join(", ", Enemies.Select(e => e.Count + " " + e.Enemy));
         public override string Label => "Enemies " + Id + " (" + Who + ")";
@@ -335,7 +337,7 @@ namespace MissionImporter
             void At(Placed p, Dictionary<string, object> d) { var a = Arr(d["at"]); p.Block = BlockOf(d); p.X = Fl(a[0]); p.Y = Fl(a[1]); p.Z = Fl(a[2]); p.Facing = Fl(d, "facing"); }
             foreach (var e in Arr(m["enemies"]).Select(Obj))
             {
-                var g = new EnemyGroup { Id = S(e, "id"), Wake = Fl(e, "wake"), Walk = Fl(e, "walk") };
+                var g = new EnemyGroup { Id = S(e, "id"), Wake = Fl(e, "wake"), Walk = Fl(e, "walk"), Sequencing = S(e, "sequencing").Equals("True", StringComparison.OrdinalIgnoreCase) };
                 At(g, e);
                 foreach (var w in Arr(e["waves"]).Select(Obj).Take(1))
                     g.Enemies = Arr(w["enemies"]).Select(Obj).Select(k => new EnemyKind { Enemy = S(k, "enemy"), Count = In(k, "count", 1) }).ToList();
@@ -439,7 +441,7 @@ namespace MissionImporter
                         x.Blocks.Add(new Block { Map = S(b, "map"), Title = S(b, "title"), Music = In(b, "music", -1), X = Fl(b, "x"), Y = Fl(b, "y"), Z = Fl(b, "z"), Facing = Fl(b, "facing"), SpawnFrom = S(b, "spawnFrom") });
                     foreach (var e in db.All(x.Name + " - Enemies"))
                     {
-                        var g = new EnemyGroup { Id = S(e, "_id"), Block = In(e, "block", 1), X = Fl(e, "x"), Y = Fl(e, "y"), Z = Fl(e, "z"), Facing = Fl(e, "facing"), Wake = Fl(e, "wake", 200), Walk = Fl(e, "walk", 200), FromBox = S(e, "fromBox") };
+                        var g = new EnemyGroup { Id = S(e, "_id"), Block = In(e, "block", 1), X = Fl(e, "x"), Y = Fl(e, "y"), Z = Fl(e, "z"), Facing = Fl(e, "facing"), Wake = Fl(e, "wake", 200), Walk = Fl(e, "walk", 200), FromBox = S(e, "fromBox"), Sequencing = S(e, "sequencing").Equals("True", StringComparison.OrdinalIgnoreCase) };
                         g.Enemies = Lst(e, "enemies").Select(k => new EnemyKind { Enemy = S(k, "enemy"), Count = In(k, "count", 1) }).ToList();
                         x.Enemies.Add(g);
                     }
@@ -640,7 +642,7 @@ namespace MissionImporter
                 }
                 Fill(m.Name + " - Blocks", m.Blocks.Select((b, i) => (object)D("_id", "block-" + (i + 1), "block", i + 1, "map", b.Map, "title", b.Title, "music", b.Music,
                     "x", b.X, "y", b.Y, "z", b.Z, "facing", b.Facing, "spawnFrom", b.SpawnFrom)).ToList());
-                Fill(m.Name + " - Enemies", m.Enemies.Select(g => (object)D("_id", g.Id, "block", g.Block, "x", g.X, "y", g.Y, "z", g.Z, "facing", g.Facing, "wake", g.Wake, "walk", g.Walk, "fromBox", g.FromBox ?? "",
+                Fill(m.Name + " - Enemies", m.Enemies.Select(g => (object)D("_id", g.Id, "block", g.Block, "x", g.X, "y", g.Y, "z", g.Z, "facing", g.Facing, "wake", g.Wake, "walk", g.Walk, "fromBox", g.FromBox ?? "", "sequencing", g.Sequencing,
                     "enemies", g.Enemies.Select(e => (object)D("enemy", e.Enemy, "count", e.Count)).ToList())).ToList());
                 Fill(m.Name + " - Doors", m.Doors.Select(d => (object)D("_id", d.Id, "block", d.Block, "kind", d.Kind, "x", d.X, "y", d.Y, "z", d.Z, "facing", d.Facing, "model", d.Model,
                     "arriveX", d.ArriveX, "arriveY", d.ArriveY, "arriveZ", d.ArriveZ, "arriveFacing", d.ArriveFacing, "radius", d.Radius, "key", d.OpensWithKey < 0 ? 255 : d.OpensWithKey, "afterFight", d.Kind == "end" ? d.AfterFight ?? "" : "")).ToList());

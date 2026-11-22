@@ -157,6 +157,7 @@ namespace MissionImporter
                         m.Keys.Add(new KeySpot { Id = "box-key", Block = 1, X = b.X + 10, Y = b.Y, Z = b.Z, Number = 1, Appears = KeyAppears.WhenItsBoxBreaks, Box = b.Id });
                     }
                     else if (c == "box-enemies") { var b = m.Boxes.First(o => o.Block == 1); m.Enemies.First(o => o.Block == 1).FromBox = b.Id; }
+                    else if (c == "sequence") m.Enemies.First(o => o.Block == 1).Sequencing = true;
                     else if (c == "add-fence")
                     {
                         // a laser fence across block 1's first door, its key 2 lying at (0, 0) from the start and its terminal beside it (where importbot steps)
@@ -239,6 +240,7 @@ namespace MissionImporter
         readonly ListBox things = new ListBox { Dock = DockStyle.Top, Height = 170, IntegralHeight = false };
         readonly PropertyGrid thingGrid = new PropertyGrid { Dock = DockStyle.Fill, ToolbarVisible = false };
         readonly DataGridView kinds = Grid();
+        readonly CheckBox sequencing = new CheckBox { Text = "Sequencing", AutoSize = true, Enabled = false, Padding = new Padding(2, 2, 0, 0) };
         readonly DataGridView drops = Grid(), rewards = Grid();
         readonly CheckBox useCounter = new CheckBox { Text = "This mission gets a counter of its own (a door in a lobby)", Dock = DockStyle.Top, Height = 26 };
         readonly PropertyGrid counterGrid = new PropertyGrid { Dock = DockStyle.Top, Height = 230, ToolbarVisible = false };
@@ -354,8 +356,18 @@ namespace MissionImporter
             tBlocks.Controls.Add(blocks);
 
             var tThings = new TabPage("In this block");
-            var kindsBox = new GroupBox { Text = "Enemies in the selected group (at most 10)", Dock = DockStyle.Bottom, Height = 200 };
+            var kindsBox = new GroupBox { Text = "Enemies in the selected group (at most 10)", Dock = DockStyle.Bottom, Height = 228 };
             kindsBox.Controls.Add(kinds);
+            // creator 2026-11-21: Sequencing, with its explanation in a tooltip on the (?) to its right
+            var seqRow = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 26, WrapContents = false };
+            var seqHelp = new Label { Text = "(?)", AutoSize = true, ForeColor = Color.RoyalBlue, Cursor = Cursors.Help, Padding = new Padding(0, 5, 0, 0), Font = new Font("Segoe UI", 9f, FontStyle.Bold) };
+            const string seqTip = "Sequencing: this group's enemies come out one at a time.\nThe first one appears; when it is killed the second appears, then the third, and so on,\nuntil the whole group (in the order of the list below) has been beaten.\nOff: they all come out together when a player walks into the group's wake circle.";
+            var tip = new ToolTip { AutoPopDelay = 20000, InitialDelay = 100, ReshowDelay = 100, ShowAlways = true };
+            tip.SetToolTip(seqHelp, seqTip);
+            tip.SetToolTip(sequencing, seqTip);
+            seqRow.Controls.Add(sequencing);
+            seqRow.Controls.Add(seqHelp);
+            kindsBox.Controls.Add(seqRow);
             var thingButtons = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 32 };
             var del = new Button { Text = "Delete selected", AutoSize = true };
             del.Click += (s, e) => DeleteSelected();
@@ -423,6 +435,7 @@ namespace MissionImporter
             things.SelectedIndexChanged += (s, e) => { if (!filling) Select(things.SelectedItem); };
             thingGrid.PropertyValueChanged += (s, e) => { FillThings(); sky.Invalidate(); };
             kinds.CellValueChanged += (s, e) => ReadKinds();
+            sequencing.CheckedChanged += (s, e) => { if (!filling && thingGrid.SelectedObject is EnemyGroup sg) { sg.Sequencing = sequencing.Checked; FillThings(); sky.Invalidate(); } };
             kinds.UserDeletedRow += (s, e) => ReadKinds();
             sky.Placed += PlaceAt;
             sky.FenceDrawn += AddFence;
@@ -484,6 +497,7 @@ namespace MissionImporter
             {
                 if (current != null && ShotBlock >= 1 && ShotBlock <= current.Blocks.Count) { blocks.SelectedIndex = ShotBlock - 1; }
                 tabs.SelectedIndex = Math.Min(ShotTab, tabs.TabCount - 1);
+                if (ShotTab == 2 && current != null && current.Enemies.Any(g => g.Block == Block)) Select(current.Enemies.First(g => g.Block == Block));     // a group's settings and enemies showing
                 // dev pictures only, nothing saved: MI_SHOT_FENCE draws a sample laser fence across the way to the block's first door;
                 // MI_SHOT_MAP=<text> searches the map list and opens the first PSP DLC map it finds
                 if (Environment.GetEnvironmentVariable("MI_SHOT_FENCE") != null && current != null && current.Blocks.Count > 0)
@@ -886,6 +900,8 @@ namespace MissionImporter
             filling = true;
             kinds.Rows.Clear();
             kinds.Enabled = g != null;
+            sequencing.Enabled = g != null;
+            sequencing.Checked = g?.Sequencing ?? false;
             if (g != null) foreach (var k in g.Enemies) kinds.Rows.Add(MissionData.Enemies.Any(e => e.Id == k.Enemy) ? k.Enemy : null, k.Count);
             filling = false;
         }

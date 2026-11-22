@@ -379,7 +379,7 @@ namespace PsuServer.Data
                     w.U16(i + 1);
                     w.U16(s.Waves[i].Delay);
                     w.U16(s.Waves[i].Formation);
-                    w.U16(s.Waves[i].Enemies.Sum(e => e.Count));    // the most out at once; 0 holds them all back
+                    w.U16(ImportedMissions.Sequenced.Contains(s.Id) ? 1 : s.Waves[i].Enemies.Sum(e => e.Count));    // the most out at once (0 holds them all back); 1 = Sequencing, one after another
                     w.Zero(at + WaveSize - w.Position);
                 }
             }

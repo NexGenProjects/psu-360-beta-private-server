@@ -124,7 +124,7 @@ namespace MissionImporter
                             g.DrawEllipse(wake, c.X - eg.Wake * zoom, c.Y - eg.Wake * zoom, eg.Wake * 2 * zoom, eg.Wake * 2 * zoom);
                         using (var walk = new Pen(Color.FromArgb(110, 255, 200, 80), 1f))
                             g.DrawEllipse(walk, c.X - eg.Walk * zoom, c.Y - eg.Walk * zoom, eg.Walk * 2 * zoom, eg.Walk * 2 * zoom);
-                        Marker(g, eg.X, eg.Z, eg.Facing, Color.FromArgb(240, 70, 70), eg.Id + " (" + eg.Enemies.Sum(x => x.Count) + ")" + (eg.FromBox.Length > 0 ? " from box " + eg.FromBox : ""), sel, 8);
+                        Marker(g, eg.X, eg.Z, eg.Facing, Color.FromArgb(240, 70, 70), eg.Id + " (" + eg.Enemies.Sum(x => x.Count) + (eg.Sequencing ? ", one at a time" : "") + ")" + (eg.FromBox.Length > 0 ? " from box " + eg.FromBox : ""), sel, 8);
                         var from = Mission.Boxes.FirstOrDefault(b => b.Block == eg.Block && b.Id == eg.FromBox);
                         if (from != null) using (var pen = new Pen(Color.FromArgb(200, 240, 70, 70), 1.5f) { DashStyle = DashStyle.Dot }) g.DrawLine(pen, Screen(from.X, from.Z), c);
                         break;

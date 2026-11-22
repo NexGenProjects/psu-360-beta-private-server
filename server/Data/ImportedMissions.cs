@@ -101,12 +101,20 @@ namespace PsuServer.Data
             /// <summary>Each enemy group as saved: its block, its id in the importer, its id in the server, the box that lets it out.</summary>
             public List<(int Block, string Raw, string Id, string FromBox)> Groups = new List<(int, string, string, string)>();
             public Dictionary<string, int> BoxFlags = new Dictionary<string, int>(), SpawnFlags = new Dictionary<string, int>();
+            public HashSet<string> Sequenced = new HashSet<string>();
             public Dictionary<string, string> KeyBoxes = new Dictionary<string, string>();
             public Dictionary<string, string> PadsAfter = new Dictionary<string, string>();
         }
 
         /// <summary>A box's flag when it breaks ("place|box id"), the flag an enemy group waits on (spawn id), the box a key comes out of (key id).</summary>
         public static readonly Dictionary<string, int> BoxFlags = new Dictionary<string, int>(), SpawnFlags = new Dictionary<string, int>();
+        /// <summary>
+        /// Enemy groups with Sequencing on (Level Editor, creator 2026-11-21: "the player has to kill the first enemy to then see the 2nd enemy
+        /// spawn and 3rd ... and so on"): their waves go out with "most out at once" 1 (wave +6, ZoneFiles.EnemyYnr), so the gateway lets the
+        /// next one out only when the last has fallen. One wave, so the enemies keep the numbers they have (slot + 1 on).
+        /// </summary>
+        public static readonly HashSet<string> Sequenced = new HashSet<string>();
+        static bool On(Dictionary<string, object> d, string k) => Text(d, k).Equals("True", StringComparison.OrdinalIgnoreCase);
         public static readonly Dictionary<string, string> KeyBoxes = new Dictionary<string, string>();
         /// <summary>A finish pad (an end door's "after fight") and the enemy group whose fall brings it out (pad id -> spawn id).</summary>
         public static readonly Dictionary<string, string> PadsAfter = new Dictionary<string, string>();
@@ -204,6 +212,7 @@ namespace PsuServer.Data
                         Id = slug + "-" + Text(e, "_id"), Place = Place(g.Key), Size = SpawnSize(built), Group = group, Slot = 16 + 48 * (group - 1),
                         X = F(e, "x"), Y = F(e, "y"), Z = F(e, "z"), Ry = F(e, "facing"), Trigger = F(e, "wake", 200), Roam = F(e, "walk", 200), Waves = built.ToArray() });
                     r.Groups.Add((g.Key, Text(e, "_id"), r.Spawns.Last().Id, Text(e, "fromBox")));
+                    if (On(e, "sequencing")) r.Sequenced.Add(r.Spawns.Last().Id);
                 }
             }
 
@@ -573,6 +582,7 @@ namespace PsuServer.Data
                     s.Size = Math.Max(s.Size, SpawnSize(s.Waves));
                     r.Spawns.Add(s);
                     r.Groups.Add((g.Key, raw, s.Id, Text(e, "fromBox")));
+                    if (On(e, "sequencing")) r.Sequenced.Add(s.Id);
                 }
             }
 
@@ -705,6 +715,7 @@ namespace PsuServer.Data
             Zones.Fences = Zones.Fences.Concat(r.Fences).ToArray();
             foreach (var kv in r.BoxFlags) BoxFlags[kv.Key] = kv.Value;
             foreach (var kv in r.SpawnFlags) SpawnFlags[kv.Key] = kv.Value;
+            Sequenced.UnionWith(r.Sequenced);
             foreach (var kv in r.KeyBoxes) KeyBoxes[kv.Key] = kv.Value;
             foreach (var kv in r.PadsAfter) PadsAfter[kv.Key] = kv.Value;
             ImportedRewards.AddRange(r.Rewards);

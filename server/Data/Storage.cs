@@ -968,7 +968,7 @@ namespace PsuServer.Data
                             { "blocks", maps.Select(m => new Dictionary<string, object> { { "place", m.Id }, { "map", m.File }, { "title", m.Title }, { "spawn", P(m.X, m.Y, m.Z) }, { "facing", m.Dir }, { "music", Track(m) },
                                 { "quest", m.Quest }, { "zone", m.Zone }, { "area", m.Area }, { "mapId", m.MapId }, { "boss", Zones.Bosses.Any(b => b.Place == m.Id) } }).ToList() },
                             { "enemies", Zones.Spawns.Where(s => places.Contains(s.Place)).Select(s => new Dictionary<string, object> { { "id", s.Id }, { "place", s.Place }, { "group", s.Group }, { "at", P(s.X, s.Y, s.Z) },
-                                { "facing", s.Ry }, { "wake", s.Trigger }, { "walk", s.Roam },
+                                { "facing", s.Ry }, { "wake", s.Trigger }, { "walk", s.Roam }, { "sequencing", ImportedMissions.Sequenced.Contains(s.Id) },
                                 { "waves", s.Waves.Select(w => new Dictionary<string, object> { { "formation", w.Formation }, { "delay", w.Delay },
                                     { "enemies", w.Enemies.Select(e => new Dictionary<string, object> { { "enemy", e.Enemy }, { "count", e.Count } }).ToList() } }).ToList() } }).ToList() },
                             { "boxes", maps.SelectMany(m => ZoneFiles.BoxesAt(m.Id)).Select(b => new Dictionary<string, object> { { "id", b.Id }, { "place", b.Place }, { "at", P(b.X, b.Y, b.Z) }, { "facing", b.Ry },
