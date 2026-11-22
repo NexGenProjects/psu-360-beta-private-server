@@ -543,6 +543,37 @@ namespace PsuServer.Data
             w.Fill(ClerkBlank, 0xFF);
         }
 
+        /// <summary>A person you talk to (talk_npcs.json) and where they stand: the Lobby editor's NPC of that name when the database has one, else the sheet's spot.</summary>
+        public sealed class Talker { public Counters.TalkNpc Npc; public Shops.Row Spot; }
+
+        public static List<Talker> TalkersAt(string place)
+        {
+            var list = new List<Talker>();
+            foreach (var t in Counters.TalkNpcs.Where(t => t.Place == place))
+            {
+                var spot = LobbyEdits.NpcsAt(place).FirstOrDefault(n => n.Id == LobbyEdits.NpcId(t.LobbyNpc))
+                    ?? new Shops.Row { Id = "talk-" + t.Id, Place = place, Model = t.Model, Npc = t.Model, X = t.X, Y = t.Y, Z = t.Z, Ry = t.Ry };
+                list.Add(new Talker { Npc = t, Spot = spot });
+            }
+            return list;
+        }
+
+        /// <summary>
+        /// A person you talk to: TObjNpc params as a clerk's, but the second u16 is the talk number (the object keeps it at +0x248 and names
+        /// its talk event by it, 82124F50), with a talk radius and can talk (+0x10) set.
+        /// </summary>
+        static void TalkerBody(RelWriter w, Talker t)
+        {
+            w.U16(t.Spot.Model);
+            w.U16(t.Npc.Talk);
+            w.F32(t.Npc.Radius);                // talk radius
+            w.F32(0f);                          // walk radius
+            w.Zero(4);                          // can walk, +0xD
+            w.U8(1);                            // can talk
+            w.Zero(3);
+            w.Fill(ClerkBlank, 0xFF);
+        }
+
         /// <summary>
         /// A shop counter (82122008): its reach, the camera's points in the clerk's own space, the clerk, its greeting, the shop and the kind of menu.
         /// The counter names its clerk by npc number (= model) in a signed byte (82121DF0). A model above 127, or one another clerk of the place
@@ -688,10 +719,12 @@ namespace PsuServer.Data
                 var keys = Zones.Keys.Where(k => k.Place == m.Id && !(gone?.Contains(k.Id) ?? false)).ToList();
                 var shops = ShopsAt(m.Id);
                 var npcs = ImportedMissions.NpcsAt(m.Id).Concat(LobbyEdits.NpcsAt(m.Id)).ToList();     // the Level Editor's people (a mission's, the Lobby editor's): a clerk with no shop
+                var talkers = TalkersAt(m.Id);                                                          // talk_npcs.json: people you talk to (one of the Lobby editor's NPCs stands in for its own)
+                npcs.RemoveAll(n => talkers.Any(t => n.Id == LobbyEdits.NpcId(t.Npc.LobbyNpc)));
                 var pads = Zones.Teleporters.Where(t => t.Place == m.Id).ToList();
                 var bosses = Zones.Bosses.Where(b => b.Place == m.Id).ToList();
                 var fences = Zones.Fences.Where(f => f.Place == m.Id).ToList();
-                w.U16(fences.Count * 3 + npcs.Count + bosses.Count + pads.Count + shops.Count * 2 + objects.Count + doors.Count + goals.Count + keys.Count + arrivals.Count + spawns.Count + boxes.Count + markers.Count + mapDoors.Count + 1);
+                w.U16(fences.Count * 3 + npcs.Count + talkers.Count + bosses.Count + pads.Count + shops.Count * 2 + objects.Count + doors.Count + goals.Count + keys.Count + arrivals.Count + spawns.Count + boxes.Count + markers.Count + mapDoors.Count + 1);
                 w.Ptr(w.Position + 4);
 
                 int entranceParams = Standard(w, EntranceClass, EntranceType, saved?.X ?? m.X, saved?.Y ?? m.Y, saved?.Z ?? m.Z, 0, saved?.Dir ?? m.Dir, 0, EntranceParams);
@@ -708,6 +741,7 @@ namespace PsuServer.Data
                 var clerkParams = shops.Select(r => Standard(w, ClerkClass, ClerkType, r.X, r.Y, r.Z, 0, r.Ry, 0, ClerkParams)).ToList();
                 var shopParams = shops.Select(r => Standard(w, ShopClass, ShopType, r.AtX, r.AtY, r.AtZ, 0, r.Ry, 0, ShopParams)).ToList();
                 var npcParams = npcs.Select(r => Standard(w, ClerkClass, ClerkType, r.X, r.Y, r.Z, 0, r.Ry, 0, ClerkParams)).ToList();
+                var talkerParams = talkers.Select(t => Standard(w, ClerkClass, ClerkType, t.Spot.X, t.Spot.Y, t.Spot.Z, 0, t.Spot.Ry, 0, ClerkParams)).ToList();
                 var padParams = pads.Select(t => Standard(w, 0, PadType, t.X, t.Y, t.Z, 0, t.Ry, 0, PadParams)).ToList();     // last, so no number in the enemies' run moves
                 var bossParams = bosses.Select(b => Standard(w, 0, BossType, b.X, b.Y, b.Z, 0, b.Ry, 0, BossParams, b.Slot)).ToList();
                 // laser fences last of all: two posts a fence (each facing the other), then the terminals
@@ -780,6 +814,11 @@ namespace PsuServer.Data
                     w.PatchPtr(npcParams[c], w.Position);
                     ClerkBody(w, npcs[c]);
                 }
+                for (int t = 0; t < talkers.Count; t++)
+                {
+                    w.PatchPtr(talkerParams[t], w.Position);
+                    TalkerBody(w, talkers[t]);
+                }
                 for (int t = 0; t < pads.Count; t++)
                 {
                     w.PatchPtr(padParams[t], w.Position);
@@ -811,10 +850,11 @@ namespace PsuServer.Data
                 if (spawns.Count > 0) files.Add(EnemyYnr(m, spawns));
             }
             int track = music >= 0 ? music : maps[0].Music;       // music: the mission's own choice in MongoDB (0 = none), or -1 for the zones sheet's
-            if (track > 0 || maps.Any(m => Zones.Bosses.Any(b => b.Place == m.Id && b.Cutscene >= 0)))
+            if (track > 0 || maps.Any(m => Zones.Bosses.Any(b => b.Place == m.Id && b.Cutscene >= 0) || TalkersAt(m.Id).Count > 0))
             {
-                files.Add(new NblFile { Name = "script.bin", Data = MusicScript(track, maps) });     // and any boss's cutscene
-                files.Add(new NblFile { Name = "text.bin", Data = CounterFiles.Text(new[] { maps[0].Name }) });     // the script runs only when the zone has a text.bin too (82308A7C)
+                var texts = new List<string> { maps[0].Name };
+                files.Add(new NblFile { Name = "script.bin", Data = ZoneScript(track, maps, texts) });     // music, any boss's cutscene, the people you talk to
+                files.Add(new NblFile { Name = "text.bin", Data = CounterFiles.Text(texts) });     // the script runs only when the zone has a text.bin too (82308A7C); its talk lines too
             }
             return Nbl.Pack(files);
         }
@@ -824,22 +864,39 @@ namespace PsuServer.Data
 
         /// <summary>
         /// A zone's script.bin that starts its music (sheets/music.json): EVENT.entr_zone, EVENT.entr_unit and EVENT.entr_unit&lt;map&gt; (82306CD8, 82306D50)
-        /// each push 0, push the track and call sound.play_bgm; the same track again doesn't restart it.
+        /// each push 0, push the track and call sound.play_bgm; the same track again doesn't restart it. A map's people you talk to (talk_npcs.json)
+        /// are turned on in its entr_unit and each gets its EVENT.coli_unit&lt;map&gt;_npc&lt;talk&gt; (TalkScript), its lines added to texts (text.bin).
         /// TSB2 as the original server's compiler wrote it (EGS egs_script_compiler), in the 360's byte order: 825A4128 reads the words natively and the routine kind as a byte.
         /// A lobby zone's flags have bit 8 set, so 82308A7C unpacks it first: {u32 size, u32 packed size, 5 words} then PRS (825FB768).
         /// </summary>
-        static byte[] MusicScript(int track, List<Zones.Map> maps)
+        static byte[] ZoneScript(int track, List<Zones.Map> maps, List<string> texts)
         {
             var events = new List<string> { "EVENT.entr_zone", "EVENT.entr_unit" };
             events.AddRange(maps.Select(m => "EVENT.entr_unit" + m.MapId.ToString("0000")));
-            var routines = new List<byte>();
+            var codes = new List<List<uint>>();
             for (int e = 0; e < events.Count; e++)
             {
                 var code = track > 0 ? new List<uint> { 0x02, 0, 0x02, (uint)track, 0x61, PlayBgm } : new List<uint>();     // push 0, push track, syscall
-                if (e >= 2)                                                                     // arriving in this map: its boss's cutscene
+                if (e >= 2)                                                                     // arriving in this map: its boss's cutscene, and its people may be talked to
+                {
                     foreach (var b in Zones.Bosses.Where(b => b.Place == maps[e - 2].Id && b.Cutscene >= 0))
                         code.AddRange(new uint[] { 0x02, (uint)b.Cutscene, 0x61, PlayEvent });
+                    foreach (var t in TalkersAt(maps[e - 2].Id))
+                        code.AddRange(new uint[] { 0x02, (uint)t.Npc.Talk, 0x61, TalkScript.TalkOn });
+                }
                 code.Add(0x00);                                                                 // return
+                codes.Add(code);
+            }
+            foreach (var m in maps)
+                foreach (var t in TalkersAt(m.Id))
+                {
+                    events.Add("EVENT.coli_unit" + m.MapId.ToString("0000") + "_npc" + t.Npc.Talk.ToString("000"));
+                    codes.Add(TalkScript.Talk(t.Npc, m, texts));
+                }
+            var routines = new List<byte>();
+            for (int e = 0; e < events.Count; e++)
+            {
+                var code = codes[e];
                 int size = 4 + 32 + 12 + code.Count * 4;
                 Be(routines, e == events.Count - 1 ? 0u : (uint)(routines.Count + size));
                 var name = new byte[32];

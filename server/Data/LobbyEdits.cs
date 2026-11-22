@@ -34,6 +34,9 @@ namespace PsuServer.Data
         /// <summary>The Lobby editor's grinder stations are shops.json rows of their own: no row of theirs goes into the shops' database (Storage.SeedShopCounters), so the editor's place is the one that counts.</summary>
         public static bool Made(string id) => id.StartsWith("lobby-");
 
+        /// <summary>The server's name for the Lobby editor's NPC with this _id.</summary>
+        public static string NpcId(string id) => "lobby-npc-" + id;
+
         /// <summary>The lobby editor's people in a place.</summary>
         public static List<Shops.Row> NpcsAt(string place) => npcs.Where(n => n.Place == place).ToList();
 
@@ -61,7 +64,7 @@ namespace PsuServer.Data
                 int model = I(n, "model", -1);
                 if (!IsLobby(place)) { Log.Warn("lobbies: NPC " + id + " left out: \"" + place + "\" is not a lobby"); continue; }
                 if (model < 0 || model > 0xFFFF || Shops.NpcModels.Length > 0 && !Shops.NpcModels.Any(x => x.Model == model)) { Log.Warn("lobbies: NPC " + id + " left out: model " + model + " is not in dev/NPCs.json"); continue; }
-                npcs.Add(new Shops.Row { Id = "lobby-npc-" + id, Place = place, Model = model, Npc = model, X = F(n, "x"), Y = F(n, "y"), Z = F(n, "z"), Ry = F(n, "facing") });
+                npcs.Add(new Shops.Row { Id = NpcId(id), Place = place, Model = model, Npc = model, X = F(n, "x"), Y = F(n, "y"), Z = F(n, "z"), Ry = F(n, "facing") });
             }
 
             CounterCount = 0;

@@ -38,6 +38,7 @@ One sheet row -> one generated piece of code:
   item_details.json-> one item code per row (tools/item_details.py)     -> server/Generated/Zones.g.cs
   weapon_ranks.json-> one class per row                                 -> server/Generated/Zones.g.cs
   counters.json    -> one mission counter per row                      -> server/Generated/Counters.g.cs
+  talk_npcs.json, talk_menus.json -> one NPC you talk to, one choice window per row -> server/Generated/Counters.g.cs
   shops.json       -> one shop clerk and counter per row               -> server/Generated/Shops.g.cs
   shop_items.json  -> one item on one shop counter per row             -> server/Generated/Shops.g.cs
   npc_models.json  -> one NPC model a clerk can wear per row (tools/npc_models.py) -> server/Generated/Shops.g.cs
@@ -497,11 +498,28 @@ def gen_counters():
            '        public sealed class Row { public string Id, City, Name, Text, List; public int Number, MissionsFrom, Background, CursorX, CursorY; }',
            '        public sealed class Mission { public string Id, City, Group, Rank, Title, Location, Orders, ClearText; public int Counter, Order, Quest, RequiredLevel, EnemyLevel, Difficulty, PartyMin, PartyMax, Reward, HpPercent, DamagePercent, ExpPercent; }',
            '        /// <summary>sheets/guardians_counter.json: the GUARDIANS counter\'s choices (kind section) and its lessons (kind lesson).</summary>',
-           '        public sealed class Guardian { public string Id, Kind, Title, Text, More, Chat; public int Order, Quest; }',
+           '        public sealed class Guardian { public string Id, Kind, Title, Text, More, Chat; public string[] Talk; public int Order, Quest; }',
            '        public static readonly Guardian[] Guardians =', '        {']
+    esc = lambda t: cs_str(t).replace('\n', '\\n')
+    strs = lambda xs: 'new[] { ' + ', '.join(esc(x) for x in xs) + ' }'
     for r in sorted(load('guardians_counter.json')['rows'], key=lambda r: (r['kind'] != 'section', r['order'])):
-        out.append('            new Guardian { Id = %s, Kind = %s, Title = %s, Text = %s, More = %s, Chat = %s, Order = %d, Quest = %d },' % (
-            cs_str(r['id']), cs_str(r['kind']), cs_str(r['title']), cs_str(r['text']).replace('\n', '\\n'), cs_str(r['more']).replace('\n', '\\n'), cs_str(r['chat']), r['order'], r['quest']))
+        out.append('            new Guardian { Id = %s, Kind = %s, Title = %s, Text = %s, More = %s, Chat = %s, Talk = %s, Order = %d, Quest = %d },' % (
+            cs_str(r['id']), cs_str(r['kind']), cs_str(r['title']), esc(r['text']), esc(r['more']), cs_str(r['chat']), strs(r['talk']), r['order'], r['quest']))
+    out += ['        };',
+            '        /// <summary>sheets/talk_npcs.json: people you talk to (the zone script runs EVENT.coli_unit&lt;map&gt;_npc&lt;talk&gt;).</summary>',
+            '        public sealed class TalkNpc { public string Id, Place, LobbyNpc, Greeting, Menu; public int Talk, Model; public float X, Y, Z, Ry, Radius; }',
+            '        public static readonly TalkNpc[] TalkNpcs =', '        {']
+    for r in load('talk_npcs.json')['rows']:
+        out.append('            new TalkNpc { Id = %s, Place = %s, LobbyNpc = %s, Greeting = %s, Menu = %s, Talk = %d, Model = %d, X = %rf, Y = %rf, Z = %rf, Ry = %rf, Radius = %rf },' % (
+            cs_str(r['id']), cs_str(r['place']), cs_str(r['lobby_npc']), esc(r['greeting']), cs_str(r['menu']), r['talk'], r['model'],
+            float(r['pos'][0]), float(r['pos'][1]), float(r['pos'][2]), float(r['ry']), float(r['radius'])))
+    out += ['        };',
+            '        /// <summary>sheets/talk_menus.json: the choice windows a talking NPC shows. Labels[i] does Does[i] (menu:, list:, lesson:, leave).</summary>',
+            '        public sealed class TalkMenu { public string Id, Npc, Question, Back; public string[] Labels, Does; }',
+            '        public static readonly TalkMenu[] TalkMenus =', '        {']
+    for r in load('talk_menus.json')['rows']:
+        out.append('            new TalkMenu { Id = %s, Npc = %s, Question = %s, Back = %s, Labels = %s, Does = %s },' % (
+            cs_str(r['id']), cs_str(r['npc']), esc(r['question']), cs_str(r['back']), strs([c[0] for c in r['choices']]), strs([c[1] for c in r['choices']])))
     out += ['        };',
            '        public static Row[] Rows =', '        {']
     for r in load('counters.json')['rows']:

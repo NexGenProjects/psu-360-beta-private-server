@@ -1,0 +1,38 @@
+{
+ "sheet": "talk_npcs",
+ "about": "People you talk to (the game's Talk). One row = one NPC: a TObjNpc (class 2 type 18, params: u16 model, u16 talk number at +2 (the object keeps it at +0x248), f32 talk radius, f32 walk radius, u8 can walk +0xC, u8 can talk +0x10). Talking runs the zone script's EVENT.coli_unit<map>_npc<talk> (format 8202F430, built by 82306FC8, queued by the script manager's method +0x14 from TObjNpc 82124F50); entr_unit<map> turns talking on with npc.talk_on (syscall 324, 822F4E00 -> 82124F30 sets +0x224 bit 2). The event: player.pad_off (158), a bubble over the NPC (mes.fukidasi_npc 102: push 0, 0, 0, text, 0.6, 0.3, talk; then 0x56, which in the game's interpreter 825A5C58 (TQuestScript vtable 8202CE44 +0xC) suspends the script until the window closes, 825A3A50 with wait 1), then the menu's choices (talk_menus.json), then player.pad_on (159) and npc.coli_end (343). Texts go in the zone's text.bin. lobby_npc: the Lobby editor's NPC (PSU-Lobbies NPCs _id) whose spot, facing and model are used when the database has it; otherwise pos, ry and model here. talk: the number the events are named by (0-999, unique in the place). radius: how near a player must be to talk. greeting: the first bubble. menu: the first window (talk_menus.json).",
+ "columns": [
+  "id",
+  "place",
+  "talk",
+  "lobby_npc",
+  "model",
+  "pos",
+  "ry",
+  "radius",
+  "greeting",
+  "menu",
+  "purpose",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "guardians-clerk",
+   "place": "colony-5",
+   "talk": 0,
+   "lobby_npc": "npc-guardians",
+   "model": 128,
+   "pos": [
+    0.0,
+    11.1,
+    72.0
+   ],
+   "ry": 0.0,
+   "radius": 40.0,
+   "greeting": "Welcome to the GUARDIANS counter.\nHow can I help you?",
+   "menu": "guardians-main",
+   "purpose": "The GUARDIANS counter clerk behind Guardians Colony 5's round desk: talk to her for missions and lessons on types",
+   "source": "creator 2026-11-22: 'its not considered a warp/mission counter per say. It's supposed to be a npc counter with the options' (on 0.6.189's walk-in GUARDIANS counter); her spot from 0.6.189 (0, 11.1, 72) facing 0, the desk front at z 94-100 where players stand (EMMY at z 104.6), so a 40 radius reaches across it"
+  }
+ ]
+}

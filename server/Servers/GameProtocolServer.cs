@@ -33,6 +33,7 @@ namespace PsuServer.Servers
         public List<Shops.Item> ShopList;   // what it showed them, in the order of its rows
         public Zones.Map CameFrom;      // the place they left to go there
         public Zones.Door Door;
+        public string CounterSection;   // a talk menu's list (talk_menus.json list:<counter>:<section>): the counter shows only that section
         public bool PartySent;          // the game has been told who is in this player's party
         public Party Party;                 // null: a party of one
         public Session InvitedBy;           // the leader whose invite is waiting for an answer
@@ -790,24 +791,32 @@ namespace PsuServer.Servers
         {
             if (s.Character == null) return;
             int number = (int)CounterEnter.Counter(p);
-            s.Counter = Counters.Rows.FirstOrDefault(c => c.Number == number);
-            if (s.Counter == null) { Log.Warn(s.Conn.Name + " no counter " + number); return; }
-            s.Door = Zones.Doors.FirstOrDefault(d => d.Counter == number);
+            var counter = Counters.Rows.FirstOrDefault(c => c.Number == number);
+            if (counter == null) { Log.Warn(s.Conn.Name + " no counter " + number); return; }
+            GoToCounter(s, counter, Zones.Doors.FirstOrDefault(d => d.Counter == number), null);
+        }
+
+        /// <summary>
+        /// Takes a player to a counter's place: through its door (0811), or from a talk menu (0807, talk_menus.json list:), with no door: they come
+        /// back where they stood, and the counter shows only the section picked.
+        /// </summary>
+        void GoToCounter(Session s, Counters.Row counter, Zones.Door door, string section)
+        {
+            s.Counter = counter;
+            s.CounterSection = section;
+            s.Door = door;
             s.CameFrom = s.Lobby?.Map ?? Zones.Maps.FirstOrDefault(m => m.Id == s.Character.Map) ?? ColonyMap;
             s.Lobby?.Leave(s);
             s.Lobby = null;
-            if (s.Door != null)
-            {
-                var c = s.Character;
-                c.X = s.Door.BackX; c.Y = s.Door.BackY; c.Z = s.Door.BackZ; c.Dir = s.Door.BackDir;
-                c.Spots[s.CameFrom.Id] = new Spot { X = c.X, Y = c.Y, Z = c.Z, Dir = c.Dir };
-            }
+            var c = s.Character;
+            if (s.Door != null) { c.X = s.Door.BackX; c.Y = s.Door.BackY; c.Z = s.Door.BackZ; c.Dir = s.Door.BackDir; }
+            if (s.Door != null || section != null) c.Spots[s.CameFrom.Id] = new Spot { X = c.X, Y = c.Y, Z = c.Z, Dir = c.Dir };
             s.Lid = 0;
             // no new bag here: the counter keeps the game's player and its bag (2026-11-10/11 logs: the counter's re-equip came from slot 02 and
             // slot 06, the city's copy and the counter's; 0.6.93 sent it again here and every mission began with a second copy)
             storage.Save(s.Account);
             SendCounterPlace(s);
-            Log.Info(s.Conn.Name + " at the counter " + s.Counter.Id);
+            Log.Info(s.Conn.Name + " at the counter " + s.Counter.Id + (section != null ? " (" + section + ", from a talk menu)" : ""));
             Melty.Pass("entered-counter");
         }
 
@@ -834,7 +843,7 @@ namespace PsuServer.Servers
         List<Counters.Mission> MissionsAt(Session s)
         {
             if (s.Counter.List == "classes") return ClassMissions(s.Counter);
-            if (s.Counter.List == "guardians") return GuardianMissions(s.Counter);
+            if (s.Counter.List == "guardians") return GuardianMissions(s.Counter, s.CounterSection);
             return storage.Missions(s.Counter.City).Where(m => m.Counter == s.Counter.MissionsFrom).ToList();      // a counter can list another's missions (the flyer base lists the Linear Line's)
         }
 
@@ -845,11 +854,11 @@ namespace PsuServer.Servers
         /// its entries under it. Story, Event and Trade-in list every rank of the missions whose Level Editor category is theirs, from every city
         /// (with none, one greyed entry says so); Learn the basics lists the lessons, which show their text and can't be started.
         /// </summary>
-        List<Counters.Mission> GuardianMissions(Counters.Row counter)
+        List<Counters.Mission> GuardianMissions(Counters.Row counter, string only = null)
         {
             var list = new List<Counters.Mission>();
             var all = Cities.SelectMany(c => storage.Missions(c)).ToList();
-            foreach (var section in Counters.Guardians.Where(g => g.Kind == "section").OrderBy(g => g.Order))
+            foreach (var section in Counters.Guardians.Where(g => g.Kind == "section" && (only == null || g.Id == only)).OrderBy(g => g.Order))
             {
                 Counters.Mission Entry(Counters.Guardian g, int required) => new Counters.Mission { Id = "guardians-" + g.Id, City = counter.City, Group = section.Title, Rank = "C", Title = g.Title,
                     Location = section.Id == "basics" ? "Lesson" : "GUARDIANS", Orders = g.Text, ClearText = g.More, Counter = counter.Number, Order = list.Count, Quest = g.Quest, RequiredLevel = required,
@@ -1038,6 +1047,13 @@ namespace PsuServer.Servers
             uint quest = AreaChange.Quest(p);
             ushort zone = AreaChange.Zone(p), mapId = AreaChange.Map(p);
             Log.Info(s.Conn.Name + " area change quest " + quest + " zone " + zone + " map " + mapId + " entry " + AreaChange.Entry(p));
+            var talkList = s.Counter == null && s.Lobby != null && s.Lobby.Map.Kind == "lobby" && quest == s.Lobby.Map.Quest ? TalkScript.ListOf(AreaChange.Entry(p)) : null;
+            if (talkList != null)
+            {
+                // a talking NPC's menu picked a mission list (talk_menus.json list:<counter>:<section>; its script's player.change_unit sends this)
+                var counter = Counters.Rows.FirstOrDefault(r => r.Id == talkList.Value.Counter);
+                if (counter != null) { GoToCounter(s, counter, null, talkList.Value.Section); return; }
+            }
             if (s.Mission == null) return;
             var home = Zones.Maps.FirstOrDefault(m => m.Quest == quest && m.Zone == zone && m.MapId == mapId && m.Kind == "lobby");
             if (quest != s.Mission.Quest && home != null)

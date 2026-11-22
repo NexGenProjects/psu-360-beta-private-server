@@ -202,8 +202,9 @@ for r in counters['rows']:
         problems.append('counters / %s: no missions' % r['id'])
     if not r['open'] and has:
         problems.append('counters / %s / open: false, but it has missions' % r['id'])
-    if not any(d['counter'] == r['counter'] for d in doors['rows']):
-        problems.append('counters / %s: no door leads to it' % r['id'])
+    talked_to = any(c[1].startswith('list:%s:' % r['id']) for m in load('talk_menus.json')['rows'] for c in m['choices'])
+    if not any(d['counter'] == r['counter'] for d in doors['rows']) and not talked_to:
+        problems.append('counters / %s: no door leads to it, and no talk menu opens it' % r['id'])
 for d in doors['rows']:
     if d['only'] not in ('always', 'new-character'):
         problems.append('doors / %s / only: always or new-character' % d['id'])
@@ -223,6 +224,63 @@ for g in guardians['rows']:
         problems.append('guardians_counter / %s / chat: a lesson says something when picked' % g['id'])
 if not any(g['id'] == 'basics' and g['kind'] == 'section' for g in guardians['rows']):
     problems.append('guardians_counter: no basics section for the lessons')
+
+
+def bubble_ok(text, where):
+    # a speech bubble (mes.fukidasi_npc, pushed 0.6 x 0.3 of the screen): at most 3 lines of 34 characters
+    if text.count('\n') > 2 or any(len(line) > 34 for line in text.split('\n')):
+        problems.append('%s: at most 3 lines of 34 characters for a speech bubble' % where)
+
+
+for g in guardians['rows']:
+    if not isinstance(g.get('talk'), list) or not g['talk']:
+        problems.append('guardians_counter / %s / talk: a list of speech bubbles' % g['id'])
+        continue
+    for i, page in enumerate(g['talk']):
+        bubble_ok(page, 'guardians_counter / %s / talk %d' % (g['id'], i + 1))
+talk_npcs = load('talk_npcs.json')
+check_columns(talk_npcs, 'talk_npcs')
+talk_menus = load('talk_menus.json')
+check_columns(talk_menus, 'talk_menus')
+lobby_places = {r['id'] for r in load('zones.json')['rows'] if r['kind'] == 'lobby'}
+menu_ids = {m['id'] for m in talk_menus['rows']}
+npc_ids = {n['id'] for n in talk_npcs['rows']}
+sections = {g['id']: g for g in guardians['rows'] if g['kind'] == 'section'}
+lessons = {g['id'] for g in guardians['rows'] if g['kind'] == 'lesson'}
+talks = set()
+for n in talk_npcs['rows']:
+    if n['place'] not in lobby_places:
+        problems.append('talk_npcs / %s / place: %s is not a lobby (zones.json)' % (n['id'], n['place']))
+    if not 0 <= n['talk'] <= 999 or (n['place'], n['talk']) in talks:
+        problems.append('talk_npcs / %s / talk: 0-999 and one NPC per number in a place' % n['id'])
+    talks.add((n['place'], n['talk']))
+    if n['menu'] not in menu_ids:
+        problems.append('talk_npcs / %s / menu: no talk_menus row %s' % (n['id'], n['menu']))
+    if not (isinstance(n['pos'], list) and len(n['pos']) == 3):
+        problems.append('talk_npcs / %s / pos: needs [x, y, z]' % n['id'])
+    bubble_ok(n['greeting'], 'talk_npcs / %s / greeting' % n['id'])
+for m in talk_menus['rows']:
+    if m['npc'] not in npc_ids:
+        problems.append('talk_menus / %s / npc: no talk_npcs row %s' % (m['id'], m['npc']))
+    if not 1 <= len(m['choices']) <= 8:
+        problems.append('talk_menus / %s / choices: 1 to 8' % m['id'])
+    for label, does in m['choices'] + [['(B)', m['back']]]:
+        where = 'talk_menus / %s / %s' % (m['id'], label)
+        kind, _, rest = does.partition(':')
+        if len(label) > 30:
+            problems.append(where + ': a choice of at most 30 characters')
+        if does == 'leave':
+            continue
+        if kind == 'menu' and rest in menu_ids:
+            continue
+        if kind == 'lesson' and rest in lessons:
+            continue
+        if kind == 'list':
+            counter, _, section = rest.partition(':')
+            row = next((c for c in counters['rows'] if c['id'] == counter), None)
+            if row and row['list'] == 'guardians' and section in sections and section != 'basics':
+                continue
+        problems.append(where + ': "%s" is not menu:<talk_menus id>, list:<guardians counter>:<section>, lesson:<lesson id> or leave' % does)
 picks = load('class_picks.json')
 check_columns(picks, 'class_picks')
 class_jobs = {r['job'] for r in load('class_stats.json')['rows']}

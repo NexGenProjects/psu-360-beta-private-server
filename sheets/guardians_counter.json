@@ -1,6 +1,6 @@
 {
  "sheet": "guardians_counter",
- "about": "The GUARDIANS counter (counters.json list 'guardians'). One row = one entry of its list: kind section = a first-level choice (the counter window's group: Story, Event and Trade-in missions, Learn the basics), kind lesson = an entry under Learn the basics. A section's text, more and chat describe it here (more is also what its greyed entry says when it has no missions). A section lists the missions whose Level Editor category matches its id (story, event, trade-in), every rank of them, from every city; with none it shows one greyed entry reading more. A lesson is an entry that can't be started: its title, text (the Orders box, 22 characters a line, 8 lines) and more (2 lines) show in the counter window, and picking it says chat in the chat. quest: the number the counter names the entry by (1950000 up, no mission has it). Generated into Counters.Guardians.",
+ "about": "The GUARDIANS counter (counters.json list 'guardians'). One row = one entry of its list: kind section = a first-level choice (the counter window's group: Story, Event and Trade-in missions, Learn the basics), kind lesson = an entry under Learn the basics. A section's text, more and chat describe it here (more is also what its greyed entry says when it has no missions). A section lists the missions whose Level Editor category matches its id (story, event, trade-in), every rank of them, from every city; with none it shows one greyed entry reading more. A lesson is an entry that can't be started: its title, text (the Orders box, 22 characters a line, 8 lines) and more (2 lines) show in the counter window, and picking it says chat in the chat. quest: the number the counter names the entry by (1950000 up, no mission has it). Generated into Counters.Guardians. talk: what the GUARDIANS clerk says in her speech bubbles (talk_npcs.json guardians-clerk): a lesson's pages, one bubble each (at most 3 lines of 32 characters), or a section's line before its list opens.",
  "columns": [
   "id",
   "kind",
@@ -9,6 +9,7 @@
   "text",
   "more",
   "chat",
+  "talk",
   "quest",
   "source"
  ],
@@ -21,6 +22,9 @@
    "text": "Missions that tell\nthe GUARDIANS story.",
    "more": "No story missions\nyet.",
    "chat": "Story missions: the missions set to Story in the Level Editor.",
+   "talk": [
+    "Here are the story missions."
+   ],
    "source": "creator 2026-11-21: the Missions option's first sub menu. Lists missions whose Level Editor category is Story; creator 2026-11-21 (GUARDIANS counter)",
    "quest": 1950000
   },
@@ -32,6 +36,9 @@
    "text": "Missions for events\nand special times.",
    "more": "No event missions\nyet.",
    "chat": "Event missions: the missions set to Event in the Level Editor.",
+   "talk": [
+    "Here are the event missions."
+   ],
    "source": "creator 2026-11-21: the Missions option's second sub menu. Lists missions whose Level Editor category is Event; creator 2026-11-21 (GUARDIANS counter)",
    "quest": 1950001
   },
@@ -43,6 +50,9 @@
    "text": "Missions whose\nrewards you trade\nin for items.",
    "more": "No trade-in missions\nyet.",
    "chat": "Trade-in missions: the missions set to Trade-in in the Level Editor.",
+   "talk": [
+    "Here are the trade-in missions."
+   ],
    "source": "creator 2026-11-21: the Missions option's third sub menu. Lists missions whose Level Editor category is Trade-in; creator 2026-11-21 (GUARDIANS counter)",
    "quest": 1950002
   },
@@ -54,6 +64,9 @@
    "text": "Lessons on how\ntypes work.",
    "more": "Pick a lesson to\nread it in the chat.",
    "chat": "Learn the basics: lessons on how types work.",
+   "talk": [
+    "Which lesson would you like?"
+   ],
    "source": "creator 2026-11-21: the second option, learn basics: how types (classes) work. Its entries are the lesson rows; creator 2026-11-21 (GUARDIANS counter)",
    "quest": 1950003
   },
@@ -65,6 +78,11 @@
    "text": "Your type is your\njob as a GUARDIAN.\nIt sets your stats,\nthe weapons that\nsuit you and how\nfar your photon\narts can grow.",
    "more": "Three types: Hunter,\nRanger and Force.",
    "chat": "Types: your type is your job as a GUARDIAN. It sets your stats, the weapons that suit you and how far your photon arts can grow. There are three: Hunter, Ranger and Force.",
+   "talk": [
+    "Your type is your job\nas a GUARDIAN.",
+    "It sets your stats, the weapons\nthat suit you, and how far your\nphoton arts can grow.",
+    "There are three types:\nHunter, Ranger and Force."
+   ],
    "source": "WindowText_AE (\"Types list\", \"Type select counter\"); class_picks.json has the three the server offers; creator 2026-11-21 (GUARDIANS counter)",
    "quest": 1950004
   },
@@ -76,6 +94,11 @@
    "text": "A balanced type with\nhigh attack power,\ngood for melee\ncombat. Skilled in\nthe use of striking\nweapons. A good fit\nfor beginning\nplayers.",
    "more": "Starts with: Saber,\nHandgun",
    "chat": "Hunter: A balanced type with high attack power, good for melee combat. Skilled in the use of striking weapons. A good fit for beginning players. Starts with: Saber, Handgun.",
+   "talk": [
+    "Hunters are balanced, with high\nattack power. They are best\nin melee combat.",
+    "They are skilled with striking\nweapons, and a good fit\nfor beginners.",
+    "A Hunter starts with\na Saber and a Handgun."
+   ],
    "source": "PlayerText_AE.bin (the character editor's type description), as class_picks.json hunter; creator 2026-11-21 (GUARDIANS counter)",
    "quest": 1950005
   },
@@ -87,6 +110,11 @@
    "text": "A ranged fighter that\ncan defeat enemies\nand support allies\nfrom a distance. The\ntype's high accuracy\nmakes firearms an\nideal fit. Suited for\nintermediate players.",
    "more": "Starts with: Twin Handgun,\n2 Photon Charges",
    "chat": "Ranger: A ranged fighter that can defeat enemies and support allies from a distance. The type's high accuracy makes firearms an ideal fit. Suited for intermediate players. Starts with: Twin Handgun, 2 Photon Charges.",
+   "talk": [
+    "Rangers fight from a distance,\ndefeating enemies and\nsupporting allies.",
+    "Their high accuracy makes\nfirearms an ideal fit. They suit\nintermediate players.",
+    "A Ranger starts with a Twin\nHandgun and 2 Photon Charges."
+   ],
    "source": "PlayerText_AE.bin (the character editor's type description), as class_picks.json ranger; creator 2026-11-21 (GUARDIANS counter)",
    "quest": 1950006
   },
@@ -98,6 +126,11 @@
    "text": "A type geared toward\nTECHNICs use.\nAllows advanced\nplayers to play a\nvariety of different\nroles from powerful\nattacks to healing\nand support.",
    "more": "Starts with: Rayharod,\nSaber, Foie learned",
    "chat": "Force: A type geared toward TECHNICs use. Allows advanced players to play a variety of different roles from powerful attacks to healing and support. Starts with: Rayharod, Saber, Foie learned.",
+   "talk": [
+    "Forces are geared toward\nTECHNICs.",
+    "Advanced players can take many\nroles, from powerful attacks\nto healing and support.",
+    "A Force starts with a Rayharod\nand a Saber, and knows Foie."
+   ],
    "source": "PlayerText_AE.bin (the character editor's type description), as class_picks.json force; creator 2026-11-21 (GUARDIANS counter)",
    "quest": 1950007
   },
@@ -109,6 +142,11 @@
    "text": "Clearing missions\ngives mission\npoints. They raise\nyour type's level,\nand each level\nraises its stats.",
    "more": "Level 2: 250 points\nLevel 3: 500 points",
    "chat": "Type levels: clearing missions gives mission points (the result window shows them). They raise your type's own level, and each level raises its stats. Level 2 needs 250 points, level 3 500.",
+   "talk": [
+    "Clearing missions gives\nmission points. The result\nwindow shows them.",
+    "They raise your type's own\nlevel, and each level\nraises its stats.",
+    "Level 2 needs 250 points,\nlevel 3 needs 500."
+   ],
    "source": "QuestText_AE \"%d mission points\"; MissionResult 0C09 class part; class_levels.json points (the same for all three); creator 2026-11-21 (GUARDIANS counter)",
    "quest": 1950008
   },
@@ -120,6 +158,12 @@
    "text": "Each type raises\nphoton arts only so\nfar. Hunter: skills\n20, bullets 10.\nRanger: bullets 20,\nskills 10. Force:\nTECHNICs 30.",
    "more": "An art keeps its\nlevel on any type.",
    "chat": "Photon art limits: Hunters raise skills to 20 and bullets to 10; Rangers bullets to 20 and skills to 10; Forces TECHNICs to 30. Past its type's limit an art works as the limit, and keeps its own level for a type that goes higher.",
+   "talk": [
+    "Each type raises photon arts\nonly so far.",
+    "Hunters: skills to 20, bullets\nto 10. Rangers: bullets to 20,\nskills to 10.",
+    "Forces: TECHNICs to 30.",
+    "Past its type's limit an art\nworks at the limit, and keeps\nits own level for later."
+   ],
    "source": "art_caps.json (re-psupedia PA level caps); creator 2026-11-21 (GUARDIANS counter)",
    "quest": 1950009
   },
@@ -131,6 +175,11 @@
    "text": "A new character\npicks its type at\nthe Type Counter in\nYour Room. The type\nis kept from then\non, with the gear\nit starts with.",
    "more": "Hunters are a good\nfit for beginners.",
    "chat": "Picking your type: a new character picks its type at the Type Counter in Your Room, and keeps it from then on, with the gear it starts with. Hunters are a good fit for beginners.",
+   "talk": [
+    "A new character picks its type\nat the Type Counter in\nYour Room.",
+    "It keeps that type from then on,\nwith the gear it starts with.",
+    "Hunters are a good fit\nfor beginners."
+   ],
    "source": "GameProtocolServer.PickClass (once, ClassPending); PlayerText_AE Hunter: \"A good fit for beginning players\"; creator 2026-11-21 (GUARDIANS counter)",
    "quest": 1950010
   }

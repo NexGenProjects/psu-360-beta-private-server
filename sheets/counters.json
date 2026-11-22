@@ -132,8 +132,8 @@
     640,
     425
    ],
-   "purpose": "Guardians Colony 5's desk: Story, Event and Trade-in missions, and Learn the basics (guardians_counter.json)",
-   "source": "creator 2026-11-21: 'create a counter npc in front of me ... 1st option is missions with sub menu with these options story missions, event missions, trade-in missions. 2nd option would be to learn basics ... It should teach you on how types work for the game aka classes'; EMMY's last spot colony-5 (-0.3, 10, 104.6) facing 178, at the front of cg0005's desk (top y 19.4 at x -15..15, z 94-100; the clerk's pocket behind it y 11.1, x -20..20, z 34..84)"
+   "purpose": "The GUARDIANS clerk's mission lists (talk_menus.json list:guardians-counter:<section>): opened by talking to her, one section at a time; no door",
+   "source": "creator 2026-11-21: 'create a counter npc in front of me ... 1st option is missions with sub menu with these options story missions, event missions, trade-in missions. 2nd option would be to learn basics ... It should teach you on how types work for the game aka classes'; EMMY's last spot colony-5 (-0.3, 10, 104.6) facing 178, at the front of cg0005's desk (top y 19.4 at x -15..15, z 94-100; the clerk's pocket behind it y 11.1, x -20..20, z 34..84); creator 2026-11-22: 'its not considered a warp/mission counter per say. It's supposed to be a npc counter with the options' (on 0.6.189's walk-in GUARDIANS counter): the walk-in door removed, the clerk opens it"
   }
  ]
 }
