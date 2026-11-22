@@ -498,13 +498,13 @@ def gen_counters():
            '        public sealed class Row { public string Id, City, Name, Text, List; public int Number, MissionsFrom, Background, CursorX, CursorY; }',
            '        public sealed class Mission { public string Id, City, Group, Rank, Title, Location, Orders, ClearText; public int Counter, Order, Quest, RequiredLevel, EnemyLevel, Difficulty, PartyMin, PartyMax, Reward, HpPercent, DamagePercent, ExpPercent; }',
            '        /// <summary>sheets/guardians_counter.json: the GUARDIANS counter\'s choices (kind section) and its lessons (kind lesson).</summary>',
-           '        public sealed class Guardian { public string Id, Kind, Title, Text, More, Chat; public string[] Talk; public int Order, Quest; }',
+           '        public sealed class Guardian { public string Id, Kind, Title, Text, More, Chat, Door; public string[] Talk; public int Order, Quest; }',
            '        public static readonly Guardian[] Guardians =', '        {']
     esc = lambda t: cs_str(t).replace('\n', '\\n')
     strs = lambda xs: 'new[] { ' + ', '.join(esc(x) for x in xs) + ' }'
     for r in sorted(load('guardians_counter.json')['rows'], key=lambda r: (r['kind'] != 'section', r['order'])):
-        out.append('            new Guardian { Id = %s, Kind = %s, Title = %s, Text = %s, More = %s, Chat = %s, Talk = %s, Order = %d, Quest = %d },' % (
-            cs_str(r['id']), cs_str(r['kind']), cs_str(r['title']), esc(r['text']), esc(r['more']), cs_str(r['chat']), strs(r['talk']), r['order'], r['quest']))
+        out.append('            new Guardian { Id = %s, Kind = %s, Title = %s, Text = %s, More = %s, Chat = %s, Door = %s, Talk = %s, Order = %d, Quest = %d },' % (
+            cs_str(r['id']), cs_str(r['kind']), cs_str(r['title']), esc(r['text']), esc(r['more']), cs_str(r['chat']), cs_str(r['door']), strs(r['talk']), r['order'], r['quest']))
     out += ['        };',
             '        /// <summary>sheets/talk_npcs.json: people you talk to (the zone script runs EVENT.coli_unit&lt;map&gt;_npc&lt;talk&gt;).</summary>',
             '        public sealed class TalkNpc { public string Id, Place, LobbyNpc, Greeting, Menu; public int Talk, Model; public float X, Y, Z, Ry, Radius; }',

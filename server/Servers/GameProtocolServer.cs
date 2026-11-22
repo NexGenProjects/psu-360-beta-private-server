@@ -793,12 +793,15 @@ namespace PsuServer.Servers
             int number = (int)CounterEnter.Counter(p);
             var counter = Counters.Rows.FirstOrDefault(c => c.Number == number);
             if (counter == null) { Log.Warn(s.Conn.Name + " no counter " + number); return; }
-            GoToCounter(s, counter, Zones.Doors.FirstOrDefault(d => d.Counter == number), null);
+            // the door by its entry too: the GUARDIANS clerk's hidden doors share counter 20, one a section (guardians_counter.json door)
+            int entry = CounterEnter.FromEntry(p);
+            var place = s.Lobby?.Map.Id;
+            var door = Zones.Doors.FirstOrDefault(d => d.Counter == number && d.Place == place && d.Entry == entry) ?? Zones.Doors.FirstOrDefault(d => d.Counter == number);
+            GoToCounter(s, counter, door, TalkScript.SectionOf(door));
         }
 
         /// <summary>
-        /// Takes a player to a counter's place: through its door (0811), or from a talk menu (0807, talk_menus.json list:), with no door: they come
-        /// back where they stood, and the counter shows only the section picked.
+        /// Takes a player to a counter's place through its door (0811). A GUARDIANS clerk's hidden door (talk_menus.json list:) shows only its section.
         /// </summary>
         void GoToCounter(Session s, Counters.Row counter, Zones.Door door, string section)
         {
@@ -810,13 +813,13 @@ namespace PsuServer.Servers
             s.Lobby = null;
             var c = s.Character;
             if (s.Door != null) { c.X = s.Door.BackX; c.Y = s.Door.BackY; c.Z = s.Door.BackZ; c.Dir = s.Door.BackDir; }
-            if (s.Door != null || section != null) c.Spots[s.CameFrom.Id] = new Spot { X = c.X, Y = c.Y, Z = c.Z, Dir = c.Dir };
+            if (s.Door != null) c.Spots[s.CameFrom.Id] = new Spot { X = c.X, Y = c.Y, Z = c.Z, Dir = c.Dir };
             s.Lid = 0;
             // no new bag here: the counter keeps the game's player and its bag (2026-11-10/11 logs: the counter's re-equip came from slot 02 and
             // slot 06, the city's copy and the counter's; 0.6.93 sent it again here and every mission began with a second copy)
             storage.Save(s.Account);
             SendCounterPlace(s);
-            Log.Info(s.Conn.Name + " at the counter " + s.Counter.Id + (section != null ? " (" + section + ", from a talk menu)" : ""));
+            Log.Info(s.Conn.Name + " at the counter " + s.Counter.Id + (section != null ? " (" + section + ", from the clerk's menu)" : ""));
             Melty.Pass("entered-counter");
         }
 
@@ -1047,13 +1050,6 @@ namespace PsuServer.Servers
             uint quest = AreaChange.Quest(p);
             ushort zone = AreaChange.Zone(p), mapId = AreaChange.Map(p);
             Log.Info(s.Conn.Name + " area change quest " + quest + " zone " + zone + " map " + mapId + " entry " + AreaChange.Entry(p));
-            var talkList = s.Counter == null && s.Lobby != null && s.Lobby.Map.Kind == "lobby" && quest == s.Lobby.Map.Quest ? TalkScript.ListOf(AreaChange.Entry(p)) : null;
-            if (talkList != null)
-            {
-                // a talking NPC's menu picked a mission list (talk_menus.json list:<counter>:<section>; its script's player.change_unit sends this)
-                var counter = Counters.Rows.FirstOrDefault(r => r.Id == talkList.Value.Counter);
-                if (counter != null) { GoToCounter(s, counter, null, talkList.Value.Section); return; }
-            }
             if (s.Mission == null) return;
             var home = Zones.Maps.FirstOrDefault(m => m.Quest == quest && m.Zone == zone && m.MapId == mapId && m.Kind == "lobby");
             if (quest != s.Mission.Quest && home != null)

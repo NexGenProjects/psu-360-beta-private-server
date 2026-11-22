@@ -11,30 +11,16 @@ namespace PsuServer.Data
     /// 12 ==, 1B drop, 1D over, 2C jump, 2D jump if zero (both: operand words from after the operand), 61 syscall, 56 wait, 00 return).
     /// 56 suspends the script (825A3A50 with wait 1) until no window is open; the script manager (822EC9A8) first pushes the pick of a closed
     /// choice window. Syscalls (table 82741710, numbered from 100, as EGS's lexer): 102 mes.fukidasi_npc, 121 mes.select_win_b,
-    /// 152 player.change_unit (the beta pops entry, map, zone and one more), 158/159 player.pad_off/on, 324 npc.talk_on, 343 npc.coli_end.
+    /// 150 player.get_my_id, 151 player.set_pos (822F67C8: pops angle in degrees, z, y, x, then the player), 158/159 player.pad_off/on, 324 npc.talk_on, 343 npc.coli_end.
     /// </summary>
     public static class TalkScript
     {
-        public const int Bubble = 102, Choose = 121, ChangeUnit = 152, PadOff = 158, PadOn = 159, TalkOn = 324, TalkEnd = 343;
+        public const int Bubble = 102, Choose = 121, MyId = 150, SetPos = 151, PadOff = 158, PadOn = 159, TalkOn = 324, TalkEnd = 343;
         const uint Push = 0x02, PushFloat = 0x03, Equal = 0x12, Drop = 0x1B, Over = 0x1D, Jump = 0x2C, JumpIfZero = 0x2D, Wait = 0x56, Syscall = 0x61, Return = 0x00;
         const float BubbleWidth = 0.6f, BubbleHeight = 0.3f;        // the most of the screen a bubble may take (EGS pushes 0.5, 0.25)
 
-        /// <summary>The entry the game sends in 0807 for a counter section picked in a talk menu: this + the section's order (guardians_counter.json).</summary>
-        public const int ListEntry = 900;
-
-        /// <summary>A talk menu's list:&lt;counter&gt;:&lt;section&gt; choice for an 0807 entry, or null.</summary>
-        public static (string Counter, string Section)? ListOf(int entry)
-        {
-            var section = Counters.Guardians.FirstOrDefault(g => g.Kind == "section" && ListEntry + g.Order == entry);
-            if (section == null) return null;
-            foreach (var m in Counters.TalkMenus)
-                foreach (var d in m.Does)
-                {
-                    var p = d.Split(':');
-                    if (p.Length == 3 && p[0] == "list" && p[2] == section.Id) return (p[1], p[2]);
-                }
-            return null;
-        }
+        /// <summary>The GUARDIANS section a counter door opens (guardians_counter.json door), or null for an ordinary counter door.</summary>
+        public static string SectionOf(Zones.Door door) => door == null ? null : Counters.Guardians.FirstOrDefault(g => g.Kind == "section" && g.Door == door.Id)?.Id;
 
         sealed class Code
         {
@@ -57,7 +43,7 @@ namespace PsuServer.Data
             int Text(string s) { int i = texts.IndexOf(s); if (i < 0) { texts.Add(s); i = texts.Count - 1; } return i; }
             var c = new Code();
             void Say(string line) => c.Add(Push, 0, Push, 0, Push, 0, Push, (uint)Text(line), PushFloat, Bits(BubbleWidth), PushFloat, Bits(BubbleHeight), Push, (uint)npc.Talk, Syscall, Bubble, Wait);
-            void End() => c.Add(Syscall, PadOn, Push, (uint)npc.Talk, Syscall, TalkEnd, Return);
+            void End(bool andReturn = true) { c.Add(Syscall, PadOn, Push, (uint)npc.Talk, Syscall, TalkEnd); if (andReturn) c.Add(Return); }
             void Do(string does, string menu)
             {
                 var p = does.Split(':');
@@ -70,10 +56,13 @@ namespace PsuServer.Data
                 }
                 else if (p[0] == "list")
                 {
+                    // the game opens a counter's window only through a counter door (8211FB60 -> 82306A28, then 0811), and no script call asks for
+                    // one: the section's hidden door stands where players can't walk, and the player is put in it, which runs them through it
                     var section = Counters.Guardians.First(g => g.Kind == "section" && g.Id == p[2]);
+                    var door = Zones.Doors.First(d => d.Id == section.Door);
                     foreach (var page in section.Talk) Say(page);
-                    c.Add(Push, 0, Push, (uint)map.Zone, Push, (uint)map.MapId, Push, (uint)(ListEntry + section.Order), Syscall, ChangeUnit);
-                    End();
+                    End(false);
+                    c.Add(Syscall, MyId, PushFloat, Bits(door.X), PushFloat, Bits(door.Y), PushFloat, Bits(door.Z), PushFloat, Bits(door.Ry), Syscall, SetPos, Return);
                 }
                 else throw new InvalidOperationException("talk_menus: " + does);
             }

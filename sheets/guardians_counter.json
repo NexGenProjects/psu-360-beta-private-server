@@ -1,6 +1,6 @@
 {
  "sheet": "guardians_counter",
- "about": "The GUARDIANS counter (counters.json list 'guardians'). One row = one entry of its list: kind section = a first-level choice (the counter window's group: Story, Event and Trade-in missions, Learn the basics), kind lesson = an entry under Learn the basics. A section's text, more and chat describe it here (more is also what its greyed entry says when it has no missions). A section lists the missions whose Level Editor category matches its id (story, event, trade-in), every rank of them, from every city; with none it shows one greyed entry reading more. A lesson is an entry that can't be started: its title, text (the Orders box, 22 characters a line, 8 lines) and more (2 lines) show in the counter window, and picking it says chat in the chat. quest: the number the counter names the entry by (1950000 up, no mission has it). Generated into Counters.Guardians. talk: what the GUARDIANS clerk says in her speech bubbles (talk_npcs.json guardians-clerk): a lesson's pages, one bubble each (at most 3 lines of 32 characters), or a section's line before its list opens.",
+ "about": "The GUARDIANS counter (counters.json list 'guardians'). One row = one entry of its list: kind section = a first-level choice (the counter window's group: Story, Event and Trade-in missions, Learn the basics), kind lesson = an entry under Learn the basics. A section's text, more and chat describe it here (more is also what its greyed entry says when it has no missions). A section lists the missions whose Level Editor category matches its id (story, event, trade-in), every rank of them, from every city; with none it shows one greyed entry reading more. A lesson is an entry that can't be started: its title, text (the Orders box, 22 characters a line, 8 lines) and more (2 lines) show in the counter window, and picking it says chat in the chat. quest: the number the counter names the entry by (1950000 up, no mission has it). Generated into Counters.Guardians. talk: what the GUARDIANS clerk says in her speech bubbles (talk_npcs.json guardians-clerk): a lesson's pages, one bubble each (at most 3 lines of 32 characters), or a section's line before its list opens. door: a section's hidden counter door (doors.json; its entry tells the server which section to list), 'none' for one without a list.",
  "columns": [
   "id",
   "kind",
@@ -10,6 +10,7 @@
   "more",
   "chat",
   "talk",
+  "door",
   "quest",
   "source"
  ],
@@ -25,6 +26,7 @@
    "talk": [
     "Here are the story missions."
    ],
+   "door": "door-guardians-story",
    "source": "creator 2026-11-21: the Missions option's first sub menu. Lists missions whose Level Editor category is Story; creator 2026-11-21 (GUARDIANS counter)",
    "quest": 1950000
   },
@@ -39,6 +41,7 @@
    "talk": [
     "Here are the event missions."
    ],
+   "door": "door-guardians-event",
    "source": "creator 2026-11-21: the Missions option's second sub menu. Lists missions whose Level Editor category is Event; creator 2026-11-21 (GUARDIANS counter)",
    "quest": 1950001
   },
@@ -53,6 +56,7 @@
    "talk": [
     "Here are the trade-in missions."
    ],
+   "door": "door-guardians-trade-in",
    "source": "creator 2026-11-21: the Missions option's third sub menu. Lists missions whose Level Editor category is Trade-in; creator 2026-11-21 (GUARDIANS counter)",
    "quest": 1950002
   },
@@ -67,6 +71,7 @@
    "talk": [
     "Which lesson would you like?"
    ],
+   "door": "none",
    "source": "creator 2026-11-21: the second option, learn basics: how types (classes) work. Its entries are the lesson rows; creator 2026-11-21 (GUARDIANS counter)",
    "quest": 1950003
   },
@@ -83,6 +88,7 @@
     "It sets your stats, the weapons\nthat suit you, and how far your\nphoton arts can grow.",
     "There are three types:\nHunter, Ranger and Force."
    ],
+   "door": "none",
    "source": "WindowText_AE (\"Types list\", \"Type select counter\"); class_picks.json has the three the server offers; creator 2026-11-21 (GUARDIANS counter)",
    "quest": 1950004
   },
@@ -99,6 +105,7 @@
     "They are skilled with striking\nweapons, and a good fit\nfor beginners.",
     "A Hunter starts with\na Saber and a Handgun."
    ],
+   "door": "none",
    "source": "PlayerText_AE.bin (the character editor's type description), as class_picks.json hunter; creator 2026-11-21 (GUARDIANS counter)",
    "quest": 1950005
   },
@@ -115,6 +122,7 @@
     "Their high accuracy makes\nfirearms an ideal fit. They suit\nintermediate players.",
     "A Ranger starts with a Twin\nHandgun and 2 Photon Charges."
    ],
+   "door": "none",
    "source": "PlayerText_AE.bin (the character editor's type description), as class_picks.json ranger; creator 2026-11-21 (GUARDIANS counter)",
    "quest": 1950006
   },
@@ -131,6 +139,7 @@
     "Advanced players can take many\nroles, from powerful attacks\nto healing and support.",
     "A Force starts with a Rayharod\nand a Saber, and knows Foie."
    ],
+   "door": "none",
    "source": "PlayerText_AE.bin (the character editor's type description), as class_picks.json force; creator 2026-11-21 (GUARDIANS counter)",
    "quest": 1950007
   },
@@ -147,6 +156,7 @@
     "They raise your type's own\nlevel, and each level\nraises its stats.",
     "Level 2 needs 250 points,\nlevel 3 needs 500."
    ],
+   "door": "none",
    "source": "QuestText_AE \"%d mission points\"; MissionResult 0C09 class part; class_levels.json points (the same for all three); creator 2026-11-21 (GUARDIANS counter)",
    "quest": 1950008
   },
@@ -164,6 +174,7 @@
     "Forces: TECHNICs to 30.",
     "Past its type's limit an art\nworks at the limit, and keeps\nits own level for later."
    ],
+   "door": "none",
    "source": "art_caps.json (re-psupedia PA level caps); creator 2026-11-21 (GUARDIANS counter)",
    "quest": 1950009
   },
@@ -180,6 +191,7 @@
     "It keeps that type from then on,\nwith the gear it starts with.",
     "Hunters are a good fit\nfor beginners."
    ],
+   "door": "none",
    "source": "GameProtocolServer.PickClass (once, ClassPending); PlayerText_AE Hunter: \"A good fit for beginning players\"; creator 2026-11-21 (GUARDIANS counter)",
    "quest": 1950010
   }

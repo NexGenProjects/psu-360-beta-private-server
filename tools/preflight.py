@@ -279,6 +279,12 @@ for m in talk_menus['rows']:
             counter, _, section = rest.partition(':')
             row = next((c for c in counters['rows'] if c['id'] == counter), None)
             if row and row['list'] == 'guardians' and section in sections and section != 'basics':
+                door = next((d for d in doors['rows'] if d['id'] == sections[section]['door']), None)
+                npc = next((n for n in talk_npcs['rows'] if n['id'] == m['npc']), None)
+                if not door or door['counter'] != row['counter'] or (npc and door['place'] != npc['place']):
+                    problems.append(where + ': section %s needs its hidden counter door (guardians_counter door) for counter %s in %s' % (section, counter, npc and npc['place']))
+                elif sum(1 for d in doors['rows'] if d['place'] == door['place'] and d['counter'] == door['counter'] and d['entry'] == door['entry']) > 1:
+                    problems.append(where + ': door %s shares its entry with another door to the same counter' % door['id'])
                 continue
         problems.append(where + ': "%s" is not menu:<talk_menus id>, list:<guardians counter>:<section>, lesson:<lesson id> or leave' % does)
 picks = load('class_picks.json')
