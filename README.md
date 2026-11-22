@@ -23,6 +23,12 @@ This repository holds source code only. No game files: every tool reads the game
 
 Needs the .NET SDK (for the .NET Framework 4.8 projects) and Python 3.
 
+Needs Xbox 360 Demo Of Phantasy Star Universe To Work along with xenia_canary version Experimental@308d350ea on Oct 27 2026
+
+
+
+
+
     python tools/preflight.py      # every sheet's rows checked
     python tools/gen.py            # writes server/Generated/*.g.cs and gamelauncher/Generated
     bash tools/package.sh 0.6.125  # builds everything and zips the release into dist/
