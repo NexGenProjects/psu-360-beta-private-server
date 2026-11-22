@@ -26,7 +26,7 @@ Needs the .NET SDK (for the .NET Framework 4.8 projects) and Python 3.
 Needs Xbox 360 Demo Of Phantasy Star Universe To Work along with xenia_canary version Experimental@308d350ea on Oct 27 2026
 
 
-
+Needs MongoDB to self host server. Failure to connect to mongodb and failure to use mongodb means databases will not work and missions will/may break along with inventorys. 
 
 
     python tools/preflight.py      # every sheet's rows checked
