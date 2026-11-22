@@ -311,7 +311,7 @@ check_columns(picks, 'class_picks')
 class_jobs = {r['job'] for r in load('class_stats.json')['rows']}
 cap_jobs = {r['job'] for r in load('art_caps.json')['rows']}
 rank_jobs = {r['job'] for r in load('weapon_ranks.json')['rows']}
-if picks['rows'] and not any(r['list'] == 'classes' and r['open'] for r in counters['rows']):
+if any(r['first_pick'] for r in picks['rows']) and not any(r['list'] == 'classes' and r['open'] for r in counters['rows']):
     problems.append('class_picks: no open counter lists them (counters list classes)')
 pick_quests = set()
 for r in picks['rows']:
@@ -326,6 +326,14 @@ for r in picks['rows']:
     for k in ('name', 'text', 'starts_with'):
         if not r[k]:
             problems.append('class_picks / %s / %s: empty' % (r['id'], k))
+    if not isinstance(r.get('first_pick'), bool):
+        problems.append('class_picks / %s / first_pick: true or false' % r['id'])
+    elif r['first_pick'] and not r['items']:
+        problems.append('class_picks / %s / items: a first pick starts with something' % r['id'])
+    elif not r['first_pick'] and (r['items'] or r['arts']):
+        problems.append('class_picks / %s: only first picks get items or arts (changing type keeps your gear)' % r['id'])
+    if r['text'].count('\n') > 7 or any(len(line) > 22 for line in r['text'].split('\n')):
+        problems.append('class_picks / %s / text: at most 8 lines of 22 characters (the counter window)' % r['id'])
     for i in r['items']:
         if not (isinstance(i.get('count'), int) and 1 <= i['count'] <= 99 and i.get('name') and len(i.get('item', '')) == 8):
             problems.append('class_picks / %s / items: {item 8 hex, name, count 1-99}' % r['id'])

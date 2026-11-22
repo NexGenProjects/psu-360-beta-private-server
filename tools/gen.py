@@ -301,7 +301,7 @@ def gen_zones():
            '        public sealed class Bullet { public int Family, AttackPercent, AccuracyPercent; public string Row; }',
            '        public sealed class PhotonArt { public string Id, Name; public uint Code, Disk; public int Family, Kind, MaxLevel; public bool Starter, Bullet, Technic; public ArtTier[] Tiers; }',
            '        public sealed class ArtTier { public int Exp, ExpStep, Attack, AttackGrowth, Accuracy, AccuracyGrowth; public int[] WikiAttack, WikiAccuracy; public string Head, Pairs; }',
-           '        public sealed class ClassPick { public string Id, Name, Text, StartsWith; public int Job, Quest, ChangePrice; public uint[] Items, Arts; public int[] Counts; public string[] ItemNames; }',
+           '        public sealed class ClassPick { public string Id, Name, Text, StartsWith; public int Job, Quest, ChangePrice; public bool FirstPick; public uint[] Items, Arts; public int[] Counts; public string[] ItemNames; }',
            '        public sealed class ArtCap { public int Job, SkillCap, BulletCap, TechnicCap; public string Class; }',
            '        public sealed class Restore { public string Id, Xuid, Character, Give, Name; public uint Item; public int Count; }',
            '        public sealed class Consumable { public string Name; public uint Code; public int Heal; public bool Percent, Revive; }',
@@ -467,8 +467,8 @@ def gen_zones():
         out.append('            new ArtCap { Job = %d, Class = %s, SkillCap = %d, BulletCap = %d, TechnicCap = %d },' % (r['job'], cs_str(r['class']), r['skill_cap'], r['bullet_cap'], r['technic_cap']))
     out += ['        };', '        public static readonly ClassPick[] ClassPicks =', '        {']
     for r in load('class_picks.json')['rows']:
-        out.append('            new ClassPick { Id = %s, Name = %s, Text = %s, StartsWith = %s, Job = %d, Quest = %d, ChangePrice = %d, Items = new uint[] { %s }, Counts = new[] { %s }, ItemNames = new[] { %s }, Arts = new uint[] { %s } },' % (
-            cs_str(r['id']), cs_str(r['name']), cs_str(r['text']).replace('\n', '\\n'), cs_str(r['starts_with']).replace('\n', '\\n'), r['job'], r['quest'], r['change_price'],
+        out.append('            new ClassPick { Id = %s, Name = %s, Text = %s, StartsWith = %s, Job = %d, Quest = %d, ChangePrice = %d, FirstPick = %s, Items = new uint[] { %s }, Counts = new int[] { %s }, ItemNames = new string[] { %s }, Arts = new uint[] { %s } },' % (
+            cs_str(r['id']), cs_str(r['name']), cs_str(r['text']).replace('\n', '\\n'), cs_str(r['starts_with']).replace('\n', '\\n'), r['job'], r['quest'], r['change_price'], 'true' if r['first_pick'] else 'false',
             ', '.join('0x' + i['item'].upper() for i in r['items']), ', '.join(str(i['count']) for i in r['items']), ', '.join(cs_str(i['name']) for i in r['items']),
             ', '.join('0x' + a.upper() for a in r['arts'])))
     out += ['        };', '        public static readonly Restore[] Restores =', '        {']

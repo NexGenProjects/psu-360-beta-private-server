@@ -415,7 +415,7 @@ namespace PsuServer.Servers
             string name = R.Utf16(block, 0, NameBytes);
             s.Account.Characters.RemoveAll(c => c.Slot == slot);
             var c = new Character { Slot = slot, Name = name, Block = Convert.ToBase64String(block) };
-            var chosen = Zones.ClassPicks.FirstOrDefault(p0 => p0.Job == block[BagFile.JobAt]);      // the creation menu's class row (game_patch class-*) sets the job byte
+            var chosen = Zones.ClassPicks.FirstOrDefault(p0 => p0.FirstPick && p0.Job == block[BagFile.JobAt]);      // the creation menu's class row (game_patch class-*) sets the job byte
             var given = chosen != null ? BagFile.PickClass(c, storage.ClassStart(chosen)) : null;
             if (chosen == null && Zones.ClassPicks.Length > 0)
             {
@@ -899,7 +899,7 @@ namespace PsuServer.Servers
         /// <summary>The Type Counter's list: one entry a class (class_picks), its own type text and what it starts with, no level needed.</summary>
         List<Counters.Mission> ClassMissions(Counters.Row counter)
         {
-            return Zones.ClassPicks.Select(storage.ClassStart).Select((p, i) => new Counters.Mission { Id = "class-" + p.Id, City = counter.City, Group = p.Name, Rank = "C", Title = p.Name, Location = "Your Room",
+            return Zones.ClassPicks.Where(p => p.FirstPick).Select(storage.ClassStart).Select((p, i) => new Counters.Mission { Id = "class-" + p.Id, City = counter.City, Group = p.Name, Rank = "C", Title = p.Name, Location = "Your Room",
                 Orders = p.Text, ClearText = p.StartsWith, Counter = counter.Number, Order = i, Quest = p.Quest, EnemyLevel = -1, Difficulty = 1, PartyMin = 1, PartyMax = 1 }).ToList();
         }
 
@@ -909,7 +909,7 @@ namespace PsuServer.Servers
         /// </summary>
         void PickClass(Session s, uint quest)
         {
-            var pick = Zones.ClassPicks.FirstOrDefault(p => (uint)p.Quest == quest);
+            var pick = Zones.ClassPicks.FirstOrDefault(p => p.FirstPick && (uint)p.Quest == quest);      // the advanced types only at the type clerk
             s.Conn.Send(MissionStartReply.Build(s.Lid, s.Gid, MissionNotMet));
             if (pick == null) return;
             if (!s.Character.ClassPending)

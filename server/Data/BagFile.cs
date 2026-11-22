@@ -219,8 +219,7 @@ namespace PsuServer.Data
             var block = System.Convert.FromBase64String(c.Block);
             block[JobAt] = (byte)job;
             c.Block = System.Convert.ToBase64String(block);
-            FillIfNew(c);
-            c.ClassPending = false;
+            c.ClassPending = false;             // creator 2026-11-22: 'it just changes your class it does not give items' (no starter fill here either)
             var off = new List<string>();
             foreach (var w in c.Items.Where(i => i.Type == WeaponType && i.Equipped != 0 && !CanWield((uint)i.Code, job)))
             {

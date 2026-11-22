@@ -15,7 +15,7 @@ namespace PsuServer.Generated
         public sealed class Bullet { public int Family, AttackPercent, AccuracyPercent; public string Row; }
         public sealed class PhotonArt { public string Id, Name; public uint Code, Disk; public int Family, Kind, MaxLevel; public bool Starter, Bullet, Technic; public ArtTier[] Tiers; }
         public sealed class ArtTier { public int Exp, ExpStep, Attack, AttackGrowth, Accuracy, AccuracyGrowth; public int[] WikiAttack, WikiAccuracy; public string Head, Pairs; }
-        public sealed class ClassPick { public string Id, Name, Text, StartsWith; public int Job, Quest, ChangePrice; public uint[] Items, Arts; public int[] Counts; public string[] ItemNames; }
+        public sealed class ClassPick { public string Id, Name, Text, StartsWith; public int Job, Quest, ChangePrice; public bool FirstPick; public uint[] Items, Arts; public int[] Counts; public string[] ItemNames; }
         public sealed class ArtCap { public int Job, SkillCap, BulletCap, TechnicCap; public string Class; }
         public sealed class Restore { public string Id, Xuid, Character, Give, Name; public uint Item; public int Count; }
         public sealed class Consumable { public string Name; public uint Code; public int Heal; public bool Percent, Revive; }
@@ -751,6 +751,62 @@ namespace PsuServer.Generated
             new ClassRow { Race = 3, Sex = 1, Job = 0, Variant = 2, HpRate = 100, RaceRate = 105, StatRates = new[] { 110, 105, 50, 50, 100, 100, 80, 80 } },
             new ClassRow { Race = 3, Sex = 1, Job = 1, Variant = 2, HpRate = 90, RaceRate = 95, StatRates = new[] { 100, 90, 150, 70, 120, 100, 60, 80 } },
             new ClassRow { Race = 3, Sex = 1, Job = 2, Variant = 2, HpRate = 70, RaceRate = 100, StatRates = new[] { 80, 60, 50, 60, 100, 100, 100, 120 } },
+            new ClassRow { Race = 0, Sex = 0, Job = 3, Variant = 0, HpRate = 105, RaceRate = 105, StatRates = new[] { 110, 105, 100, 105, 110, 100, 90, 95 } },
+            new ClassRow { Race = 0, Sex = 1, Job = 3, Variant = 0, HpRate = 105, RaceRate = 105, StatRates = new[] { 110, 105, 100, 105, 110, 100, 90, 95 } },
+            new ClassRow { Race = 1, Sex = 0, Job = 3, Variant = 1, HpRate = 105, RaceRate = 105, StatRates = new[] { 110, 105, 100, 105, 110, 100, 90, 95 } },
+            new ClassRow { Race = 1, Sex = 1, Job = 3, Variant = 1, HpRate = 105, RaceRate = 105, StatRates = new[] { 110, 105, 100, 105, 110, 100, 90, 95 } },
+            new ClassRow { Race = 2, Sex = 0, Job = 3, Variant = 0, HpRate = 105, RaceRate = 110, StatRates = new[] { 110, 105, 100, 105, 110, 100, 90, 95 } },
+            new ClassRow { Race = 2, Sex = 1, Job = 3, Variant = 0, HpRate = 105, RaceRate = 110, StatRates = new[] { 110, 105, 100, 105, 110, 100, 90, 95 } },
+            new ClassRow { Race = 3, Sex = 0, Job = 3, Variant = 2, HpRate = 105, RaceRate = 105, StatRates = new[] { 110, 105, 100, 105, 110, 100, 90, 95 } },
+            new ClassRow { Race = 3, Sex = 1, Job = 3, Variant = 2, HpRate = 105, RaceRate = 105, StatRates = new[] { 110, 105, 100, 105, 110, 100, 90, 95 } },
+            new ClassRow { Race = 0, Sex = 0, Job = 4, Variant = 0, HpRate = 100, RaceRate = 105, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 } },
+            new ClassRow { Race = 0, Sex = 1, Job = 4, Variant = 0, HpRate = 100, RaceRate = 105, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 } },
+            new ClassRow { Race = 1, Sex = 0, Job = 4, Variant = 1, HpRate = 100, RaceRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 } },
+            new ClassRow { Race = 1, Sex = 1, Job = 4, Variant = 1, HpRate = 100, RaceRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 } },
+            new ClassRow { Race = 2, Sex = 0, Job = 4, Variant = 0, HpRate = 100, RaceRate = 110, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 } },
+            new ClassRow { Race = 2, Sex = 1, Job = 4, Variant = 0, HpRate = 100, RaceRate = 110, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 } },
+            new ClassRow { Race = 3, Sex = 0, Job = 4, Variant = 2, HpRate = 100, RaceRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 } },
+            new ClassRow { Race = 3, Sex = 1, Job = 4, Variant = 2, HpRate = 100, RaceRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 } },
+            new ClassRow { Race = 0, Sex = 0, Job = 5, Variant = 0, HpRate = 60, RaceRate = 105, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 } },
+            new ClassRow { Race = 0, Sex = 1, Job = 5, Variant = 0, HpRate = 60, RaceRate = 105, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 } },
+            new ClassRow { Race = 1, Sex = 0, Job = 5, Variant = 1, HpRate = 60, RaceRate = 110, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 } },
+            new ClassRow { Race = 1, Sex = 1, Job = 5, Variant = 1, HpRate = 60, RaceRate = 110, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 } },
+            new ClassRow { Race = 2, Sex = 0, Job = 5, Variant = 0, HpRate = 60, RaceRate = 95, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 } },
+            new ClassRow { Race = 2, Sex = 1, Job = 5, Variant = 0, HpRate = 60, RaceRate = 95, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 } },
+            new ClassRow { Race = 3, Sex = 0, Job = 5, Variant = 2, HpRate = 60, RaceRate = 100, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 } },
+            new ClassRow { Race = 3, Sex = 1, Job = 5, Variant = 2, HpRate = 60, RaceRate = 100, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 } },
+            new ClassRow { Race = 0, Sex = 0, Job = 6, Variant = 0, HpRate = 105, RaceRate = 105, StatRates = new[] { 110, 105, 100, 105, 110, 100, 90, 95 } },
+            new ClassRow { Race = 0, Sex = 1, Job = 6, Variant = 0, HpRate = 105, RaceRate = 105, StatRates = new[] { 110, 105, 100, 105, 110, 100, 90, 95 } },
+            new ClassRow { Race = 1, Sex = 0, Job = 6, Variant = 1, HpRate = 105, RaceRate = 105, StatRates = new[] { 110, 105, 100, 105, 110, 100, 90, 95 } },
+            new ClassRow { Race = 1, Sex = 1, Job = 6, Variant = 1, HpRate = 105, RaceRate = 105, StatRates = new[] { 110, 105, 100, 105, 110, 100, 90, 95 } },
+            new ClassRow { Race = 2, Sex = 0, Job = 6, Variant = 0, HpRate = 105, RaceRate = 110, StatRates = new[] { 110, 105, 100, 105, 110, 100, 90, 95 } },
+            new ClassRow { Race = 2, Sex = 1, Job = 6, Variant = 0, HpRate = 105, RaceRate = 110, StatRates = new[] { 110, 105, 100, 105, 110, 100, 90, 95 } },
+            new ClassRow { Race = 3, Sex = 0, Job = 6, Variant = 2, HpRate = 105, RaceRate = 105, StatRates = new[] { 110, 105, 100, 105, 110, 100, 90, 95 } },
+            new ClassRow { Race = 3, Sex = 1, Job = 6, Variant = 2, HpRate = 105, RaceRate = 105, StatRates = new[] { 110, 105, 100, 105, 110, 100, 90, 95 } },
+            new ClassRow { Race = 0, Sex = 0, Job = 7, Variant = 0, HpRate = 100, RaceRate = 105, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 } },
+            new ClassRow { Race = 0, Sex = 1, Job = 7, Variant = 0, HpRate = 100, RaceRate = 105, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 } },
+            new ClassRow { Race = 1, Sex = 0, Job = 7, Variant = 1, HpRate = 100, RaceRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 } },
+            new ClassRow { Race = 1, Sex = 1, Job = 7, Variant = 1, HpRate = 100, RaceRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 } },
+            new ClassRow { Race = 2, Sex = 0, Job = 7, Variant = 0, HpRate = 100, RaceRate = 110, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 } },
+            new ClassRow { Race = 2, Sex = 1, Job = 7, Variant = 0, HpRate = 100, RaceRate = 110, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 } },
+            new ClassRow { Race = 3, Sex = 0, Job = 7, Variant = 2, HpRate = 100, RaceRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 } },
+            new ClassRow { Race = 3, Sex = 1, Job = 7, Variant = 2, HpRate = 100, RaceRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 } },
+            new ClassRow { Race = 0, Sex = 0, Job = 8, Variant = 0, HpRate = 60, RaceRate = 105, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 } },
+            new ClassRow { Race = 0, Sex = 1, Job = 8, Variant = 0, HpRate = 60, RaceRate = 105, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 } },
+            new ClassRow { Race = 1, Sex = 0, Job = 8, Variant = 1, HpRate = 60, RaceRate = 110, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 } },
+            new ClassRow { Race = 1, Sex = 1, Job = 8, Variant = 1, HpRate = 60, RaceRate = 110, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 } },
+            new ClassRow { Race = 2, Sex = 0, Job = 8, Variant = 0, HpRate = 60, RaceRate = 95, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 } },
+            new ClassRow { Race = 2, Sex = 1, Job = 8, Variant = 0, HpRate = 60, RaceRate = 95, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 } },
+            new ClassRow { Race = 3, Sex = 0, Job = 8, Variant = 2, HpRate = 60, RaceRate = 100, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 } },
+            new ClassRow { Race = 3, Sex = 1, Job = 8, Variant = 2, HpRate = 60, RaceRate = 100, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 } },
+            new ClassRow { Race = 0, Sex = 0, Job = 9, Variant = 0, HpRate = 60, RaceRate = 105, StatRates = new[] { 80, 80, 100, 100, 100, 44, 80, 80 } },
+            new ClassRow { Race = 0, Sex = 1, Job = 9, Variant = 0, HpRate = 60, RaceRate = 105, StatRates = new[] { 80, 80, 100, 100, 100, 44, 80, 80 } },
+            new ClassRow { Race = 1, Sex = 0, Job = 9, Variant = 1, HpRate = 60, RaceRate = 110, StatRates = new[] { 80, 80, 100, 100, 100, 44, 80, 80 } },
+            new ClassRow { Race = 1, Sex = 1, Job = 9, Variant = 1, HpRate = 60, RaceRate = 110, StatRates = new[] { 80, 80, 100, 100, 100, 44, 80, 80 } },
+            new ClassRow { Race = 2, Sex = 0, Job = 9, Variant = 0, HpRate = 60, RaceRate = 100, StatRates = new[] { 80, 80, 100, 100, 100, 44, 80, 80 } },
+            new ClassRow { Race = 2, Sex = 1, Job = 9, Variant = 0, HpRate = 60, RaceRate = 100, StatRates = new[] { 80, 80, 100, 100, 100, 44, 80, 80 } },
+            new ClassRow { Race = 3, Sex = 0, Job = 9, Variant = 2, HpRate = 60, RaceRate = 105, StatRates = new[] { 80, 80, 100, 100, 100, 44, 80, 80 } },
+            new ClassRow { Race = 3, Sex = 1, Job = 9, Variant = 2, HpRate = 60, RaceRate = 105, StatRates = new[] { 80, 80, 100, 100, 100, 44, 80, 80 } },
         };
         public static readonly Drop[] EnemyDrops =
         {
@@ -2588,12 +2644,26 @@ namespace PsuServer.Generated
             new ArtCap { Job = 0, Class = "Hunter", SkillCap = 20, BulletCap = 10, TechnicCap = 10 },
             new ArtCap { Job = 1, Class = "Ranger", SkillCap = 10, BulletCap = 20, TechnicCap = 10 },
             new ArtCap { Job = 2, Class = "Force", SkillCap = 10, BulletCap = 10, TechnicCap = 30 },
+            new ArtCap { Job = 3, Class = "Fighgunner", SkillCap = 30, BulletCap = 30, TechnicCap = 1 },
+            new ArtCap { Job = 4, Class = "Guntecher", SkillCap = 10, BulletCap = 30, TechnicCap = 30 },
+            new ArtCap { Job = 5, Class = "Wartecher", SkillCap = 30, BulletCap = 20, TechnicCap = 30 },
+            new ArtCap { Job = 6, Class = "Fortefighter", SkillCap = 30, BulletCap = 20, TechnicCap = 1 },
+            new ArtCap { Job = 7, Class = "Fortegunner", SkillCap = 20, BulletCap = 30, TechnicCap = 1 },
+            new ArtCap { Job = 8, Class = "Fortetecher", SkillCap = 10, BulletCap = 30, TechnicCap = 30 },
+            new ArtCap { Job = 9, Class = "Protranser", SkillCap = 30, BulletCap = 30, TechnicCap = 1 },
         };
         public static readonly ClassPick[] ClassPicks =
         {
-            new ClassPick { Id = "hunter", Name = "Hunter", Text = "A balanced type with\nhigh attack power,\ngood for melee\ncombat. Skilled in\nthe use of striking\nweapons. A good fit\nfor beginning\nplayers.", StartsWith = "Starts with: Saber,\nHandgun", Job = 0, Quest = 1900000, ChangePrice = 1000, Items = new uint[] { 0x01090000, 0x01140000 }, Counts = new[] { 1, 1 }, ItemNames = new[] { "Saber", "Handgun" }, Arts = new uint[] {  } },
-            new ClassPick { Id = "ranger", Name = "Ranger", Text = "A ranged fighter that\ncan defeat enemies\nand support allies\nfrom a distance. The\ntype's high accuracy\nmakes firearms an\nideal fit. Suited for\nintermediate players.", StartsWith = "Starts with: Twin Handgun,\n2 Photon Charges", Job = 1, Quest = 1900001, ChangePrice = 1000, Items = new uint[] { 0x01130000, 0x03020000 }, Counts = new[] { 1, 2 }, ItemNames = new[] { "Twin Handgun", "Photon Charge" }, Arts = new uint[] {  } },
-            new ClassPick { Id = "force", Name = "Force", Text = "A type geared toward\nTECHNICs use.\nAllows advanced\nplayers to play a\nvariety of different\nroles from powerful\nattacks to healing\nand support.", StartsWith = "Starts with: Rayharod,\nSaber, Foie learned", Job = 2, Quest = 1900002, ChangePrice = 1000, Items = new uint[] { 0x01180201, 0x01090000 }, Counts = new[] { 1, 1 }, ItemNames = new[] { "Rayharod", "Saber" }, Arts = new uint[] { 0x06010000 } },
+            new ClassPick { Id = "hunter", Name = "Hunter", Text = "A balanced type with\nhigh attack power,\ngood for melee\ncombat. Skilled in\nthe use of striking\nweapons. A good fit\nfor beginning\nplayers.", StartsWith = "Starts with: Saber,\nHandgun", Job = 0, Quest = 1900000, ChangePrice = 1000, FirstPick = true, Items = new uint[] { 0x01090000, 0x01140000 }, Counts = new int[] { 1, 1 }, ItemNames = new string[] { "Saber", "Handgun" }, Arts = new uint[] {  } },
+            new ClassPick { Id = "ranger", Name = "Ranger", Text = "A ranged fighter that\ncan defeat enemies\nand support allies\nfrom a distance. The\ntype's high accuracy\nmakes firearms an\nideal fit. Suited for\nintermediate players.", StartsWith = "Starts with: Twin Handgun,\n2 Photon Charges", Job = 1, Quest = 1900001, ChangePrice = 1000, FirstPick = true, Items = new uint[] { 0x01130000, 0x03020000 }, Counts = new int[] { 1, 2 }, ItemNames = new string[] { "Twin Handgun", "Photon Charge" }, Arts = new uint[] {  } },
+            new ClassPick { Id = "force", Name = "Force", Text = "A type geared toward\nTECHNICs use.\nAllows advanced\nplayers to play a\nvariety of different\nroles from powerful\nattacks to healing\nand support.", StartsWith = "Starts with: Rayharod,\nSaber, Foie learned", Job = 2, Quest = 1900002, ChangePrice = 1000, FirstPick = true, Items = new uint[] { 0x01180201, 0x01090000 }, Counts = new int[] { 1, 1 }, ItemNames = new string[] { "Rayharod", "Saber" }, Arts = new uint[] { 0x06010000 } },
+            new ClassPick { Id = "fighgunner", Name = "Fighgunner", Text = "An advanced type\ncombining the\nabilities of Hunters\nand Rangers. Primary\nstrength is in\nstriking weapons,\nbut can also use\nfirearms.", StartsWith = "Changing type keeps\nyour own gear.", Job = 3, Quest = 1900003, ChangePrice = 1000, FirstPick = false, Items = new uint[] {  }, Counts = new int[] {  }, ItemNames = new string[] {  }, Arts = new uint[] {  } },
+            new ClassPick { Id = "guntecher", Name = "Guntecher", Text = "An advanced type\ncombining the\nabilities of Rangers\nand Forces. Can use\nboth firearms and\nTECHNICs for the\nultimate in long-\nrange support.", StartsWith = "Changing type keeps\nyour own gear.", Job = 4, Quest = 1900004, ChangePrice = 1000, FirstPick = false, Items = new uint[] {  }, Counts = new int[] {  }, ItemNames = new string[] {  }, Arts = new uint[] {  } },
+            new ClassPick { Id = "wartecher", Name = "Wartecher", Text = "An advanced type\ncombining the\nabilities of Forces\nand Hunters. Uses\nTECHNICs and\nstriking attakcks,\nand has a strong\ndefense.", StartsWith = "Changing type keeps\nyour own gear.", Job = 5, Quest = 1900005, ChangePrice = 1000, FirstPick = false, Items = new uint[] {  }, Counts = new int[] {  }, ItemNames = new string[] {  }, Arts = new uint[] {  } },
+            new ClassPick { Id = "fortefighter", Name = "Fortefighter", Text = "An expert melee\nfighter focused on\nstriking attacks.\nWeapon choice is\nlimited, but attack\nand defensive power\nare unparalleled.", StartsWith = "Changing type keeps\nyour own gear.", Job = 6, Quest = 1900006, ChangePrice = 1000, FirstPick = false, Items = new uint[] {  }, Counts = new int[] {  }, ItemNames = new string[] {  }, Arts = new uint[] {  } },
+            new ClassPick { Id = "fortegunner", Name = "Fortegunner", Text = "An expert ranged\nfighter focused on\nfirearms. Weapon\nchoice is limited,\nbut attack power\nand accuracy are\nunparalleled.", StartsWith = "Changing type keeps\nyour own gear.", Job = 7, Quest = 1900007, ChangePrice = 1000, FirstPick = false, Items = new uint[] {  }, Counts = new int[] {  }, ItemNames = new string[] {  }, Arts = new uint[] {  } },
+            new ClassPick { Id = "fortetecher", Name = "Fortetecher", Text = "An expert TECHNIC\nuser that can use\nall TECHNICs with\nunmatched power.\nLacks a strong\ndefense in combat.", StartsWith = "Changing type keeps\nyour own gear.", Job = 8, Quest = 1900008, ChangePrice = 1000, FirstPick = false, Items = new uint[] {  }, Counts = new int[] {  }, ItemNames = new string[] {  }, Arts = new uint[] {  } },
+            new ClassPick { Id = "protranser", Name = "Protranser", Text = "An experimental\ntype that is well-\nversed in the use\nof traps. All traps\nbecome several\ntimes more powerful\nin the hands of this\ntype.", StartsWith = "Changing type keeps\nyour own gear.", Job = 9, Quest = 1900009, ChangePrice = 1000, FirstPick = false, Items = new uint[] {  }, Counts = new int[] {  }, ItemNames = new string[] {  }, Arts = new uint[] {  } },
         };
         public static readonly Restore[] Restores =
         {

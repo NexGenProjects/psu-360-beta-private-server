@@ -37,6 +37,69 @@
    "source": "http://re-psupedia.info/Photon_arts (FO skill cap 10); job 2 assumed Force as in class_stats; bullet cap 10 (Photon arts page, Bullet cap row); technic cap 30 assumed (re-psupedia was down; Force highest)",
    "bullet_cap": 10,
    "technic_cap": 30
+  },
+  {
+   "id": "fighgunner",
+   "job": 3,
+   "class": "Fighgunner",
+   "skill_cap": 30,
+   "bullet_cap": 30,
+   "technic_cap": 1,
+   "source": "re-psupedia Photon arts page, PA level caps (saved copy psu-work/wiki/pa_Photon_arts.html): skill 40, bullet 30, TECHNICs '--' (none): 1, its weapons decide whether it can cast; the beta's own tables stop at level 30; creator 2026-11-22: 'Check to see if you can setup the other classes ... If they hold the code for the class tables in the game set them up if there is no code setup to add them do not add them'; skill_cap 40 held to 30 (the beta's highest art level)"
+  },
+  {
+   "id": "guntecher",
+   "job": 4,
+   "class": "Guntecher",
+   "skill_cap": 10,
+   "bullet_cap": 30,
+   "technic_cap": 30,
+   "source": "re-psupedia Photon arts page, PA level caps (saved copy psu-work/wiki/pa_Photon_arts.html): skill 10, bullet 40, attack/support TECHNICs 30; the beta's own tables stop at level 30; creator 2026-11-22: 'Check to see if you can setup the other classes ... If they hold the code for the class tables in the game set them up if there is no code setup to add them do not add them'; bullet_cap 40 held to 30 (the beta's highest art level)"
+  },
+  {
+   "id": "wartecher",
+   "job": 5,
+   "class": "Wartecher",
+   "skill_cap": 30,
+   "bullet_cap": 20,
+   "technic_cap": 30,
+   "source": "re-psupedia Photon arts page, PA level caps (saved copy psu-work/wiki/pa_Photon_arts.html): skill 30, bullet 20, attack/support TECHNICs 30; the beta's own tables stop at level 30; creator 2026-11-22: 'Check to see if you can setup the other classes ... If they hold the code for the class tables in the game set them up if there is no code setup to add them do not add them'"
+  },
+  {
+   "id": "fortefighter",
+   "job": 6,
+   "class": "Fortefighter",
+   "skill_cap": 30,
+   "bullet_cap": 20,
+   "technic_cap": 1,
+   "source": "re-psupedia Photon arts page, PA level caps (saved copy psu-work/wiki/pa_Photon_arts.html): skill 40, bullet 20, TECHNICs '--' (none): 1, its weapons decide whether it can cast; the beta's own tables stop at level 30; creator 2026-11-22: 'Check to see if you can setup the other classes ... If they hold the code for the class tables in the game set them up if there is no code setup to add them do not add them'; skill_cap 40 held to 30 (the beta's highest art level)"
+  },
+  {
+   "id": "fortegunner",
+   "job": 7,
+   "class": "Fortegunner",
+   "skill_cap": 20,
+   "bullet_cap": 30,
+   "technic_cap": 1,
+   "source": "re-psupedia Photon arts page, PA level caps (saved copy psu-work/wiki/pa_Photon_arts.html): skill 20, bullet 40, TECHNICs '--' (none): 1, its weapons decide whether it can cast; the beta's own tables stop at level 30; creator 2026-11-22: 'Check to see if you can setup the other classes ... If they hold the code for the class tables in the game set them up if there is no code setup to add them do not add them'; bullet_cap 40 held to 30 (the beta's highest art level)"
+  },
+  {
+   "id": "fortetecher",
+   "job": 8,
+   "class": "Fortetecher",
+   "skill_cap": 10,
+   "bullet_cap": 30,
+   "technic_cap": 30,
+   "source": "re-psupedia Photon arts page, PA level caps (saved copy psu-work/wiki/pa_Photon_arts.html): skill 10, bullet 30, attack/support TECHNICs 40; the beta's own tables stop at level 30; creator 2026-11-22: 'Check to see if you can setup the other classes ... If they hold the code for the class tables in the game set them up if there is no code setup to add them do not add them'; technic_cap 40 held to 30 (the beta's highest art level)"
+  },
+  {
+   "id": "protranser",
+   "job": 9,
+   "class": "Protranser",
+   "skill_cap": 30,
+   "bullet_cap": 30,
+   "technic_cap": 1,
+   "source": "re-psupedia Photon arts page, PA level caps (saved copy psu-work/wiki/pa_Photon_arts.html): skill 30, bullet 40, TECHNICs '--' (none): 1, its weapons decide whether it can cast; the beta's own tables stop at level 30; creator 2026-11-22: 'Check to see if you can setup the other classes ... If they hold the code for the class tables in the game set them up if there is no code setup to add them do not add them'; bullet_cap 40 held to 30 (the beta's highest art level)"
   }
  ]
 }

@@ -127,7 +127,7 @@ namespace PsuServer.Data
                 foreach (var counter in Shops.Rows) ShopItems(counter);         // so the bag check knows the database's items before anyone opens a shop
                 SeedUnused();
                 SeedClassItems();
-                foreach (var pick in Zones.ClassPicks) ClassStart(pick);        // so the bag check knows the database's starting items
+                foreach (var pick in Zones.ClassPicks.Where(p => p.FirstPick)) ClassStart(pick);        // so the bag check knows the database's starting items
             }
             catch (Exception e)
             {
@@ -334,7 +334,7 @@ namespace PsuServer.Data
                 if (!l.Contains(where)) l.Add(where);
             }
             foreach (var i in Zones.Starter) Use(i.Code, "Starting bag");
-            foreach (var pick in Zones.ClassPicks) foreach (var code in ClassStart(pick).Items) Use(code, pick.Name + " start");
+            foreach (var pick in Zones.ClassPicks.Where(p => p.FirstPick)) foreach (var code in ClassStart(pick).Items) Use(code, pick.Name + " start");
             foreach (var counter in Shops.Rows) foreach (var i in ShopItems(counter)) Use(i.Code, "Shop: " + counter.Name);
             if (drops != null)
             {
@@ -670,7 +670,7 @@ namespace PsuServer.Data
         /// </summary>
         void SeedClassItems()
         {
-            foreach (var pick in Zones.ClassPicks)
+            foreach (var pick in Zones.ClassPicks.Where(p => p.FirstPick))
             {
                 if (classes.All(pick.Name).Count > 0) continue;
                 var rows = new List<object>();
