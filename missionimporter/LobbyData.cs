@@ -45,7 +45,7 @@ namespace MissionImporter
         [Category("Counter"), Description("Which city's missions it lists. Saving a mission at this counter sets the mission's city to this one.")] [TypeConverter(typeof(CityConverter))] public string City { get; set; } = "Clyez City";
         [Category("Counter"), Description("Its title in the counter's window. Two lines fit (press Enter between them).")] [Editor(typeof(System.ComponentModel.Design.MultilineStringEditor), typeof(System.Drawing.Design.UITypeEditor))] public string Name { get; set; } = "Mission Counter";
         [Category("Counter"), Description("Its words under the title (four short lines fit).")] [Editor(typeof(System.ComponentModel.Design.MultilineStringEditor), typeof(System.Drawing.Design.UITypeEditor))] public string Text { get; set; } = "";
-        [Category("Counter"), Description("The picture behind its list: 0 the Colony, 2 Parum, 3 Neudaiz (1 another planet); 4-7 a logo.")] public int Background { get; set; }
+        [Category("Counter"), Description("The picture behind its list: 0 the Colony, 1 Parum, 2 Moatoob, 3 Neudaiz; 4-7 a logo.")] public int Background { get; set; }
         [Category("Counter"), Description("The counter whose missions it lists. Its own number (the usual), or another counter's to be a second way into that list.")] public int ListsMissionsOf { get; set; }
         [Browsable(false)] public string Id { get; set; } = "";
         public override string Label => "Counter " + Number + " " + Name.Replace("\n", " ").Replace("\r", "");
@@ -58,7 +58,7 @@ namespace MissionImporter
         [Category("Counter"), ReadOnly(true)] public string City { get; set; } = "";
         [Category("Counter"), Description("Its title in the counter's window. Two lines fit (press Enter between them).")] [Editor(typeof(System.ComponentModel.Design.MultilineStringEditor), typeof(System.Drawing.Design.UITypeEditor))] public string Name { get; set; } = "";
         [Category("Counter"), Description("Its words under the title.")] [Editor(typeof(System.ComponentModel.Design.MultilineStringEditor), typeof(System.Drawing.Design.UITypeEditor))] public string Text { get; set; } = "";
-        [Category("Counter"), Description("The picture behind its list: 0 the Colony, 2 Parum, 3 Neudaiz (1 another planet); 4-7 a logo.")] public int Background { get; set; }
+        [Category("Counter"), Description("The picture behind its list: 0 the Colony, 1 Parum, 2 Moatoob, 3 Neudaiz; 4-7 a logo.")] public int Background { get; set; }
         [Browsable(false)] public string Id { get; set; } = "";
         [Browsable(false)] public ServerCounter Original { get; set; }
         [Browsable(false)] public override bool CanDelete => false;

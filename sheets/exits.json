@@ -513,6 +513,46 @@
    "dir": 47.9,
    "purpose": "60 behind where Neudaiz's warp lands you: back to Clyez City 4F, 30 out from the warp, facing away from it",
    "source": "creator (2026-11-15): the 4F spot they were last at (MATTHEW, -450.4, 280, -1923.2, facing 227.9) warps to Neudaiz; Map Viewer: xf_sn_cy0001_00 at x 784.7, y 25.9 (eye height), z 487.8, facing 98. cy0001 collision: floor y 0 within 80 of there."
+  },
+  {
+   "id": "colony-5-door",
+   "place": "colony-4",
+   "at": [
+    0.2,
+    329.7,
+    -1678.4
+   ],
+   "radius": 20.0,
+   "low": 310.0,
+   "to": "colony-5",
+   "arrive": [
+    -2.6,
+    0.0,
+    578.2
+   ],
+   "dir": 180.0,
+   "purpose": "Partway up 4F's north ramp: warps to Guardians Colony 5 (xf_sn_cg0005_00)",
+   "source": "creator (2026-11-21): the 4F spot they were last at (EMMY, 0.2, 329.7, -1678.4, partway up the north ramp, which climbs 5 a step of 10 in z from y 280 at z -1578) warps to xf_sn_cg0005_00 at x -2.6, y 24.0 (eye height), z 578.2, facing 180 (Map Viewer). cg0005 collision: floor y 0 from x -72..67 and z -300..658 there."
+  },
+  {
+   "id": "colony-5-back",
+   "place": "colony-5",
+   "at": [
+    -2.6,
+    0.0,
+    645.0
+   ],
+   "radius": 15.0,
+   "low": -10.0,
+   "to": "colony-4",
+   "arrive": [
+    0.0,
+    280.0,
+    -1560.0
+   ],
+   "dir": 0.0,
+   "purpose": "Behind the arrival spot of Guardians Colony 5 (the floor ends at z 658): back to 4F at the foot of the north ramp, facing away from it",
+   "source": "creator (2026-11-21): the 4F spot they were last at (EMMY, 0.2, 329.7, -1678.4, partway up the north ramp, which climbs 5 a step of 10 in z from y 280 at z -1578) warps to xf_sn_cg0005_00 at x -2.6, y 24.0 (eye height), z 578.2, facing 180 (Map Viewer). cg0005 collision: floor y 0 from x -72..67 and z -300..658 there."
   }
  ]
 }

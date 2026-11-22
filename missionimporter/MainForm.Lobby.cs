@@ -158,7 +158,7 @@ namespace MissionImporter
                 case "counter":
                     int n = LobbyData.FreeNumber(AllMissions());
                     made = new LobbyCounter { Id = LobbyData.NewId("counter-"), Place = l.Id, Number = n, ListsMissionsOf = n, City = CityOf(l.Id), Name = l.Name + "\nMission Counter",
-                        Text = "Missions from\n" + l.Name + ".", Background = CityOf(l.Id) == "Parum" ? 2 : CityOf(l.Id) == "Neudaiz" ? 3 : 0, X = x, Y = y, Z = z };
+                        Text = "Missions from\n" + l.Name + ".", Background = CityOf(l.Id) == "Parum" ? 1 : CityOf(l.Id) == "Neudaiz" ? 3 : 0, X = x, Y = y, Z = z };
                     break;
                 case "lwarp":
                 {

@@ -706,6 +706,34 @@
    "title": "Neudaiz",
    "music": "neudaiz-city",
    "source": "creator (2026-11-15): the 4F spot they were last at (MATTHEW, -450.4, 280, -1923.2, facing 227.9) warps to Neudaiz; Map Viewer: xf_sn_cy0001_00 at x 784.7, y 25.9 (eye height), z 487.8, facing 98. cy0001 collision: floor y 0 within 80 of there."
+  },
+  {
+   "id": "colony-5",
+   "quest": 1100000,
+   "zone": 14,
+   "area": 2,
+   "map": 5,
+   "entry": 0,
+   "file": "xf_sn_cg0005_00",
+   "name": "Guardians Colony 5",
+   "spawn": [
+    -2.6,
+    0.0,
+    578.2
+   ],
+   "dir": 180.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Colony 5",
+   "title": "Guardians Colony 5",
+   "music": "guardians-city",
+   "source": "creator (2026-11-21): the 4F spot they were last at (EMMY, 0.2, 329.7, -1678.4, partway up the north ramp, which climbs 5 a step of 10 in z from y 280 at z -1578) warps to xf_sn_cg0005_00 at x -2.6, y 24.0 (eye height), z 578.2, facing 180 (Map Viewer). cg0005 collision: floor y 0 from x -72..67 and z -300..658 there."
   }
  ]
 }
