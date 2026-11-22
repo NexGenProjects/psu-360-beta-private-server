@@ -223,9 +223,11 @@ namespace MissionImporter
             var l = Lobby;
             var talkers = l == null ? new List<PsuServer.Generated.Counters.TalkNpc>() : PsuServer.Generated.Counters.TalkNpcs.Where(n => n.Place == l.Id).ToList();
             if (talkers.Count == 0) { Say("No one in " + (l?.Name ?? "this lobby") + " talks with choices. The GUARDIANS clerk is in Guardians Colony 5."); return; }
-            var npc = talkers[0];
             var sel = (sky.Selected ?? lobbyThings.SelectedItem) as LobbyNpc;
-            if (sel != null) npc = talkers.FirstOrDefault(n => n.LobbyNpc == sel.Id) ?? npc;
+            var npc = sel == null ? null : talkers.FirstOrDefault(n => n.LobbyNpc == sel.Id);
+            if (npc == null && talkers.Count == 1) npc = talkers[0];
+            if (npc == null) npc = PickTalker(talkers);         // two people talk in Guardians Colony 5: the GUARDIANS clerk and the type clerk
+            if (npc == null) return;
             var copy = LobbyData.Talk[npc.Id].Copy();
             using (var f = new TalkEditor(copy, npc.Id.Replace("-", " ")))
             {
@@ -234,6 +236,23 @@ namespace MissionImporter
             }
             LobbyData.Changed = true;
             Say("What " + npc.Id + " says is changed. Server > Save to MongoDB keeps it; the server uses it from its next start.");
+        }
+
+        PsuServer.Generated.Counters.TalkNpc PickTalker(List<PsuServer.Generated.Counters.TalkNpc> talkers)
+        {
+            using (var f = new Form { Text = "Edit talk", Size = new System.Drawing.Size(360, 220), StartPosition = FormStartPosition.CenterParent, MinimizeBox = false, MaximizeBox = false, FormBorderStyle = FormBorderStyle.FixedDialog })
+            {
+                var list = new ListBox { Dock = DockStyle.Fill, IntegralHeight = false };
+                foreach (var n in talkers) list.Items.Add(n.Id.Replace("-", " "));
+                list.SelectedIndex = 0;
+                var ok = new Button { Text = "Edit", Dock = DockStyle.Bottom, Height = 32, DialogResult = DialogResult.OK };
+                list.DoubleClick += (s, e) => { f.DialogResult = DialogResult.OK; };
+                f.Controls.Add(list);
+                f.Controls.Add(ok);
+                f.Controls.Add(new Label { Dock = DockStyle.Top, Height = 22, Text = "Whose words? (or select her in the lobby first)" });
+                f.AcceptButton = ok;
+                return f.ShowDialog(this) == DialogResult.OK && list.SelectedIndex >= 0 ? talkers[list.SelectedIndex] : null;
+            }
         }
 
         void RestoreLobbyThing()

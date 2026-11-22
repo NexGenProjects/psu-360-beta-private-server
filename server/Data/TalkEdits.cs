@@ -19,6 +19,7 @@ namespace PsuServer.Data
     {
         public const string List = "Talk";
         public const int MaxChoices = 8;
+        // the sheets' words (key: lesson id, or the section / door id a list or counter choice opens), then each NPC's own from its row (key: npc id + "/" + that id)
         static readonly Dictionary<string, (string Title, string[] Pages)> lessons = new Dictionary<string, (string, string[])>();
         static readonly Dictionary<string, string[]> listLines = new Dictionary<string, string[]>();
         public static int Count { get; private set; }
@@ -30,13 +31,23 @@ namespace PsuServer.Data
             foreach (var g in Counters.Guardians)
                 if (g.Kind == "lesson") lessons[g.Id] = (g.Title, g.Talk);
                 else listLines[g.Id] = g.Talk;
+            foreach (var n in Counters.TalkNpcs)
+                for (int i = 0; i < n.CounterDoors.Length; i++) listLines[n.CounterDoors[i]] = n.CounterTalk[i];
         }
 
-        /// <summary>A lesson's speech bubbles, or null for one nobody wrote.</summary>
-        public static string[] LessonPages(string id) { if (lessons.Count == 0) Defaults(); return lessons.TryGetValue(id, out var l) ? l.Pages : null; }
+        /// <summary>A lesson's speech bubbles as this NPC says it, or null for one nobody wrote.</summary>
+        public static string[] LessonPages(string npc, string id)
+        {
+            if (lessons.Count == 0) Defaults();
+            return lessons.TryGetValue(npc + "/" + id, out var own) ? own.Pages : lessons.TryGetValue(id, out var l) ? l.Pages : null;
+        }
 
-        /// <summary>What the clerk says before a GUARDIANS section's mission list opens.</summary>
-        public static string[] ListLines(string section) { if (listLines.Count == 0) Defaults(); return listLines.TryGetValue(section, out var p) ? p : new string[0]; }
+        /// <summary>What this NPC says before a GUARDIANS section's mission list (section id) or a counter (door id) opens.</summary>
+        public static string[] ListLines(string npc, string key)
+        {
+            if (listLines.Count == 0) Defaults();
+            return listLines.TryGetValue(npc + "/" + key, out var own) ? own : listLines.TryGetValue(key, out var p) ? p : new string[0];
+        }
 
         public static void Load(MongoLite db)
         {
@@ -51,10 +62,10 @@ namespace PsuServer.Data
                 foreach (var l in Docs(doc, "lessons"))
                 {
                     var pages = Pages(l);
-                    if (Text(l, "id").Length > 0 && pages.Length > 0) lessons[Text(l, "id")] = (Text(l, "title", Text(l, "id")), pages);
+                    if (Text(l, "id").Length > 0 && pages.Length > 0) lessons[id + "/" + Text(l, "id")] = (Text(l, "title", Text(l, "id")), pages);
                 }
                 foreach (var l in Docs(doc, "lists"))
-                    if (Text(l, "section").Length > 0) listLines[Text(l, "section")] = Pages(l);
+                    if (Text(l, "section").Length > 0) listLines[id + "/" + Text(l, "section")] = Pages(l);
 
                 var menus = Docs(doc, "menus").Select(m => new Counters.TalkMenu { Id = Text(m, "id"), Npc = id, Question = Text(m, "question"), Back = Text(m, "back", "leave"),
                     Labels = Docs(m, "choices").Select(c => Text(c, "label")).ToArray(), Does = Docs(m, "choices").Select(c => Text(c, "does")).ToArray() })
@@ -85,20 +96,25 @@ namespace PsuServer.Data
             if (Count > 0) Log.Info("talk: " + Count + " talking NPC" + (Count == 1 ? "" : "s") + " as the Level Editor has them");
         }
 
-        /// <summary>Null if a choice leads somewhere: leave, menu:&lt;a window of this NPC's&gt;, lesson:&lt;a lesson&gt;, list:&lt;counter&gt;:&lt;section with its door in this NPC's place&gt;.</summary>
+        /// <summary>Null if a choice leads somewhere: leave, menu:&lt;a window of this NPC's&gt;, lesson:&lt;a lesson&gt;, list:&lt;counter&gt;:&lt;section with its door in this NPC's place&gt;, counter:&lt;a counter door in this NPC's place&gt;.</summary>
         static string Leads(string does, ISet<string> menus, Counters.TalkNpc npc)
         {
             var p = (does ?? "").Split(':');
             if (does == "leave") return null;
             if (p.Length == 2 && p[0] == "menu") return menus.Contains(p[1]) ? null : "no window " + p[1];
-            if (p.Length == 2 && p[0] == "lesson") return LessonPages(p[1]) != null ? null : "no lesson " + p[1];
+            if (p.Length == 2 && p[0] == "lesson") return LessonPages(npc.Id, p[1]) != null ? null : "no lesson " + p[1];
+            if (p.Length == 2 && p[0] == "counter")
+            {
+                var door = Zones.Doors.FirstOrDefault(d => d.Id == p[1] && d.Place == npc.Place);
+                return door != null && Counters.Rows.Any(r => r.Number == door.Counter) ? null : "no counter door " + p[1] + " here";
+            }
             if (p.Length == 3 && p[0] == "list")
             {
                 var section = Counters.Guardians.FirstOrDefault(g => g.Kind == "section" && g.Id == p[2]);
                 var door = section == null ? null : Zones.Doors.FirstOrDefault(d => d.Id == section.Door && d.Place == npc.Place);
                 return door != null && Counters.Rows.Any(r => r.Id == p[1] && r.Number == door.Counter) ? null : "no mission list " + p[1] + ":" + p[2] + " here";
             }
-            return "\"" + does + "\" isn't leave, menu:, lesson: or list:";
+            return "\"" + does + "\" isn't leave, menu:, lesson:, list: or counter:";
         }
 
         static List<Dictionary<string, object>> Docs(Dictionary<string, object> d, string k) =>

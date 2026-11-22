@@ -189,10 +189,10 @@ numbers = {r['counter']: r for r in counters['rows']}
 for r in counters['rows']:
     if not (isinstance(r.get('cursor'), list) and len(r['cursor']) == 2):
         problems.append('counters / %s / cursor: needs [x, y]' % r['id'])
-    if r['list'] not in ('missions', 'classes', 'guardians'):
-        problems.append('counters / %s / list: missions, classes or guardians' % r['id'])
+    if r['list'] not in ('missions', 'classes', 'guardians', 'type-change'):
+        problems.append('counters / %s / list: missions, classes, guardians or type-change' % r['id'])
     has = any(m['counter'] == r['missions_from'] and m['city'] == r['city'] for m in missions['rows'])
-    if r['list'] == 'classes':
+    if r['list'] in ('classes', 'type-change'):
         has = has or bool(load('class_picks.json')['rows'])
         if any(m['counter'] == r['missions_from'] and m['city'] == r['city'] for m in missions['rows']):
             problems.append('counters / %s: a class counter lists no missions' % r['id'])
@@ -259,6 +259,16 @@ for n in talk_npcs['rows']:
     if not (isinstance(n['pos'], list) and len(n['pos']) == 3):
         problems.append('talk_npcs / %s / pos: needs [x, y, z]' % n['id'])
     bubble_ok(n['greeting'], 'talk_npcs / %s / greeting' % n['id'])
+    if not isinstance(n.get('counter_lines'), list):
+        problems.append('talk_npcs / %s / counter_lines: a list of [door, [bubbles]]' % n['id'])
+        n['counter_lines'] = []
+    for pair in n['counter_lines']:
+        door = next((d for d in doors['rows'] if isinstance(pair, list) and len(pair) == 2 and d['id'] == pair[0]), None)
+        if not door or door['place'] != n['place'] or not any(c['counter'] == door['counter'] for c in counters['rows']):
+            problems.append('talk_npcs / %s / counter_lines: %s is not a counter door in %s' % (n['id'], pair[0] if isinstance(pair, list) and pair else pair, n['place']))
+            continue
+        for i, page in enumerate(pair[1]):
+            bubble_ok(page, 'talk_npcs / %s / counter_lines %s %d' % (n['id'], pair[0], i + 1))
 for m in talk_menus['rows']:
     if m['npc'] not in npc_ids:
         problems.append('talk_menus / %s / npc: no talk_npcs row %s' % (m['id'], m['npc']))
@@ -286,7 +296,16 @@ for m in talk_menus['rows']:
                 elif sum(1 for d in doors['rows'] if d['place'] == door['place'] and d['counter'] == door['counter'] and d['entry'] == door['entry']) > 1:
                     problems.append(where + ': door %s shares its entry with another door to the same counter' % door['id'])
                 continue
-        problems.append(where + ': "%s" is not menu:<talk_menus id>, list:<guardians counter>:<section>, lesson:<lesson id> or leave' % does)
+        if kind == 'counter':
+            npc = next((n for n in talk_npcs['rows'] if n['id'] == m['npc']), None)
+            door = next((d for d in doors['rows'] if d['id'] == rest), None)
+            if door and npc and door['place'] == npc['place'] and any(c['counter'] == door['counter'] for c in counters['rows']):
+                if sum(1 for d in doors['rows'] if d['place'] == door['place'] and d['counter'] == door['counter'] and d['entry'] == door['entry']) > 1:
+                    problems.append(where + ': door %s shares its entry with another door to the same counter' % door['id'])
+                continue
+            problems.append(where + ': counter:%s needs a counter door in %s (doors.json)' % (rest, npc and npc['place']))
+            continue
+        problems.append(where + ': "%s" is not menu:<talk_menus id>, list:<guardians counter>:<section>, counter:<door>, lesson:<lesson id> or leave' % does)
 picks = load('class_picks.json')
 check_columns(picks, 'class_picks')
 class_jobs = {r['job'] for r in load('class_stats.json')['rows']}
@@ -296,6 +315,8 @@ if picks['rows'] and not any(r['list'] == 'classes' and r['open'] for r in count
     problems.append('class_picks: no open counter lists them (counters list classes)')
 pick_quests = set()
 for r in picks['rows']:
+    if not isinstance(r.get('change_price'), int) or not 0 <= r['change_price'] <= 99999999:
+        problems.append('class_picks / %s / change_price: meseta, 0-99999999' % r['id'])
     for name, jobs in (('class_stats', class_jobs), ('art_caps', cap_jobs), ('weapon_ranks', rank_jobs)):
         if r['job'] not in jobs:
             problems.append('class_picks / %s / job: %s has no %s row' % (r['id'], r['job'], name))

@@ -208,6 +208,37 @@ namespace PsuServer.Data
             return given;
         }
 
+        /// <summary>
+        /// The type clerk (creator 2026-11-22): an existing character becomes another type (block +0x42). Items, arts, level, and each type's
+        /// type level (ClassPoints, by job) stay; the new type's numbers come from class_stats when the block is next written (CharBlock).
+        /// Weapons in hand the new type can't wield (the item's class bits and weapon_ranks, as Describe's usableBy) are taken out of its
+        /// hands and stay in the bag. Returns their names.
+        /// </summary>
+        public static List<string> ChangeType(Character c, int job)
+        {
+            var block = System.Convert.FromBase64String(c.Block);
+            block[JobAt] = (byte)job;
+            c.Block = System.Convert.ToBase64String(block);
+            FillIfNew(c);
+            c.ClassPending = false;
+            var off = new List<string>();
+            foreach (var w in c.Items.Where(i => i.Type == WeaponType && i.Equipped != 0 && !CanWield((uint)i.Code, job)))
+            {
+                w.Equipped = 0;
+                off.Add(w.Name);
+            }
+            return off;
+        }
+
+        /// <summary>Whether a type may wield a weapon: its class bits (item detail +0xC) and the type's rank for the weapon's family (weapon_ranks).</summary>
+        public static bool CanWield(uint code, int job)
+        {
+            if (DetailOf(code) == null) return true;            // nothing known about it: left as the game decides
+            var d = DetailData(code);
+            int family = (int)(code >> 16 & 0xFF), rank = d[DRank];
+            return family >= 1 && family <= WeaponFamilies && job < Zones.WeaponRanks.Length && (U16(d, DClasses) >> job & 1) != 0 && Zones.WeaponRanks[job][family - 1] >= Math.Max(rank, 1);
+        }
+
         static readonly HashSet<uint> sold = new HashSet<uint>(Shops.Items.Select(i => i.Code & VariantMask));
 
         /// <summary>Items a shop sells may be held too, including ones a host added to the database.</summary>

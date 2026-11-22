@@ -301,7 +301,7 @@ def gen_zones():
            '        public sealed class Bullet { public int Family, AttackPercent, AccuracyPercent; public string Row; }',
            '        public sealed class PhotonArt { public string Id, Name; public uint Code, Disk; public int Family, Kind, MaxLevel; public bool Starter, Bullet, Technic; public ArtTier[] Tiers; }',
            '        public sealed class ArtTier { public int Exp, ExpStep, Attack, AttackGrowth, Accuracy, AccuracyGrowth; public int[] WikiAttack, WikiAccuracy; public string Head, Pairs; }',
-           '        public sealed class ClassPick { public string Id, Name, Text, StartsWith; public int Job, Quest; public uint[] Items, Arts; public int[] Counts; public string[] ItemNames; }',
+           '        public sealed class ClassPick { public string Id, Name, Text, StartsWith; public int Job, Quest, ChangePrice; public uint[] Items, Arts; public int[] Counts; public string[] ItemNames; }',
            '        public sealed class ArtCap { public int Job, SkillCap, BulletCap, TechnicCap; public string Class; }',
            '        public sealed class Restore { public string Id, Xuid, Character, Give, Name; public uint Item; public int Count; }',
            '        public sealed class Consumable { public string Name; public uint Code; public int Heal; public bool Percent, Revive; }',
@@ -467,8 +467,8 @@ def gen_zones():
         out.append('            new ArtCap { Job = %d, Class = %s, SkillCap = %d, BulletCap = %d, TechnicCap = %d },' % (r['job'], cs_str(r['class']), r['skill_cap'], r['bullet_cap'], r['technic_cap']))
     out += ['        };', '        public static readonly ClassPick[] ClassPicks =', '        {']
     for r in load('class_picks.json')['rows']:
-        out.append('            new ClassPick { Id = %s, Name = %s, Text = %s, StartsWith = %s, Job = %d, Quest = %d, Items = new uint[] { %s }, Counts = new[] { %s }, ItemNames = new[] { %s }, Arts = new uint[] { %s } },' % (
-            cs_str(r['id']), cs_str(r['name']), cs_str(r['text']).replace('\n', '\\n'), cs_str(r['starts_with']).replace('\n', '\\n'), r['job'], r['quest'],
+        out.append('            new ClassPick { Id = %s, Name = %s, Text = %s, StartsWith = %s, Job = %d, Quest = %d, ChangePrice = %d, Items = new uint[] { %s }, Counts = new[] { %s }, ItemNames = new[] { %s }, Arts = new uint[] { %s } },' % (
+            cs_str(r['id']), cs_str(r['name']), cs_str(r['text']).replace('\n', '\\n'), cs_str(r['starts_with']).replace('\n', '\\n'), r['job'], r['quest'], r['change_price'],
             ', '.join('0x' + i['item'].upper() for i in r['items']), ', '.join(str(i['count']) for i in r['items']), ', '.join(cs_str(i['name']) for i in r['items']),
             ', '.join('0x' + a.upper() for a in r['arts'])))
     out += ['        };', '        public static readonly Restore[] Restores =', '        {']
@@ -501,18 +501,19 @@ def gen_counters():
            '        public sealed class Guardian { public string Id, Kind, Title, Text, More, Chat, Door; public string[] Talk; public int Order, Quest; }',
            '        public static readonly Guardian[] Guardians =', '        {']
     esc = lambda t: cs_str(t).replace('\n', '\\n')
-    strs = lambda xs: 'new[] { ' + ', '.join(esc(x) for x in xs) + ' }'
+    strs = lambda xs: 'new string[] { ' + ', '.join(esc(x) for x in xs) + ' }'
     for r in sorted(load('guardians_counter.json')['rows'], key=lambda r: (r['kind'] != 'section', r['order'])):
         out.append('            new Guardian { Id = %s, Kind = %s, Title = %s, Text = %s, More = %s, Chat = %s, Door = %s, Talk = %s, Order = %d, Quest = %d },' % (
             cs_str(r['id']), cs_str(r['kind']), cs_str(r['title']), esc(r['text']), esc(r['more']), cs_str(r['chat']), cs_str(r['door']), strs(r['talk']), r['order'], r['quest']))
     out += ['        };',
             '        /// <summary>sheets/talk_npcs.json: people you talk to (the zone script runs EVENT.coli_unit&lt;map&gt;_npc&lt;talk&gt;).</summary>',
-            '        public sealed class TalkNpc { public string Id, Place, LobbyNpc, Greeting, Menu; public int Talk, Model; public float X, Y, Z, Ry, Radius; }',
+            '        public sealed class TalkNpc { public string Id, Place, LobbyNpc, Greeting, Menu; public int Talk, Model; public float X, Y, Z, Ry, Radius; public string[] CounterDoors; public string[][] CounterTalk; }',
             '        public static readonly TalkNpc[] TalkNpcs =', '        {']
     for r in load('talk_npcs.json')['rows']:
-        out.append('            new TalkNpc { Id = %s, Place = %s, LobbyNpc = %s, Greeting = %s, Menu = %s, Talk = %d, Model = %d, X = %rf, Y = %rf, Z = %rf, Ry = %rf, Radius = %rf },' % (
+        out.append('            new TalkNpc { Id = %s, Place = %s, LobbyNpc = %s, Greeting = %s, Menu = %s, Talk = %d, Model = %d, X = %rf, Y = %rf, Z = %rf, Ry = %rf, Radius = %rf, CounterDoors = %s, CounterTalk = new string[][] { %s } },' % (
             cs_str(r['id']), cs_str(r['place']), cs_str(r['lobby_npc']), esc(r['greeting']), cs_str(r['menu']), r['talk'], r['model'],
-            float(r['pos'][0]), float(r['pos'][1]), float(r['pos'][2]), float(r['ry']), float(r['radius'])))
+            float(r['pos'][0]), float(r['pos'][1]), float(r['pos'][2]), float(r['ry']), float(r['radius']),
+            strs([c[0] for c in r['counter_lines']]), ', '.join(strs(c[1]) for c in r['counter_lines'])))
     out += ['        };',
             '        /// <summary>sheets/talk_menus.json: the choice windows a talking NPC shows. Labels[i] does Does[i] (menu:, list:, lesson:, leave).</summary>',
             '        public sealed class TalkMenu { public string Id, Npc, Question, Back; public string[] Labels, Does; }',

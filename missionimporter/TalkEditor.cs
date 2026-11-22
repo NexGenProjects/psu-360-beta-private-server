@@ -34,11 +34,15 @@ namespace MissionImporter
         public static TalkSetup FromSheets(Counters.TalkNpc n)
         {
             var t = new TalkSetup { NpcId = n.Id, Place = n.Place, Greeting = n.Greeting, First = n.Menu };
-            foreach (var m in Counters.TalkMenus.Where(m => m.Npc == n.Id))
+            var mine = Counters.TalkMenus.Where(m => m.Npc == n.Id).ToList();
+            foreach (var m in mine)
                 t.Windows.Add(new TalkWindow { Id = m.Id, Question = m.Question, Back = m.Back, Choices = m.Labels.Select((l, i) => new TalkChoice { Label = l, Does = m.Does[i] }).ToList() });
-            foreach (var g in Counters.Guardians.Where(g => g.Kind == "lesson").OrderBy(g => g.Order))
+            var does = new HashSet<string>(mine.SelectMany(m => m.Does.Concat(new[] { m.Back })));
+            // this NPC's own: the lessons, mission lists and counters its sheet windows open (two NPCs stand in Guardians Colony 5)
+            foreach (var g in Counters.Guardians.Where(g => g.Kind == "lesson" && does.Contains("lesson:" + g.Id)).OrderBy(g => g.Order))
                 t.Lessons.Add(new TalkLesson { Id = g.Id, Title = g.Title, Pages = g.Talk.ToList() });
-            foreach (var g in Counters.Guardians.Where(g => g.Kind == "section" && g.Door != "none")) t.Lists[g.Id] = g.Talk.ToList();
+            foreach (var g in Counters.Guardians.Where(g => g.Kind == "section" && g.Door != "none" && does.Any(d => d.StartsWith("list:") && d.EndsWith(":" + g.Id)))) t.Lists[g.Id] = g.Talk.ToList();
+            for (int i = 0; i < n.CounterDoors.Length; i++) t.Lists[n.CounterDoors[i]] = n.CounterTalk[i].ToList();
             return t;
         }
 
@@ -91,8 +95,24 @@ namespace MissionImporter
                 var counter = door == null ? null : Counters.Rows.FirstOrDefault(c => c.Number == door.Counter);
                 if (door != null && counter != null && door.Place == Place) a.Add(("list:" + counter.Id + ":" + g.Id, "Mission list: " + g.Title));
             }
+            var sectionDoors = new HashSet<string>(Counters.Guardians.Select(g => g.Door));
+            foreach (var door in Zones.Doors.Where(d => d.Place == Place && !sectionDoors.Contains(d.Id)))
+            {
+                var counter = Counters.Rows.FirstOrDefault(c => c.Number == door.Counter);
+                if (counter != null) a.Add(("counter:" + door.Id, "Counter: " + counter.Name.Replace("\n", " ")));
+            }
             foreach (var l in Lessons) a.Add(("lesson:" + l.Id, "Lesson: " + l.Title + " (" + l.Id + ")"));
             return a;
+        }
+
+        /// <summary>What a Lists key is, for the editor: a GUARDIANS section's list, or the counter a door opens.</summary>
+        public static string ListName(string key)
+        {
+            var g = Counters.Guardians.FirstOrDefault(x => x.Kind == "section" && x.Id == key);
+            if (g != null) return "the " + g.Title + " list";
+            var door = Zones.Doors.FirstOrDefault(d => d.Id == key);
+            var counter = door == null ? null : Counters.Rows.FirstOrDefault(c => c.Number == door.Counter);
+            return counter != null ? "the " + counter.Name.Replace("\n", " ") + " counter" : key;
         }
 
         /// <summary>What would go wrong in the game, one line each. Blocking ones stop OK; the rest are warnings.</summary>
@@ -127,7 +147,7 @@ namespace MissionImporter
                 if (l.Pages.Count == 0) p.Add("Lesson " + l.Title + " has nothing to say.");
                 for (int i = 0; i < l.Pages.Count; i++) Bubble(l.Pages[i], "Lesson " + l.Title + ", bubble " + (i + 1));
             }
-            foreach (var kv in Lists) for (int i = 0; i < kv.Value.Count; i++) Bubble(kv.Value[i], "Before the " + kv.Key + " list, bubble " + (i + 1));
+            foreach (var kv in Lists) for (int i = 0; i < kv.Value.Count; i++) Bubble(kv.Value[i], "Before " + TalkSetup.ListName(kv.Key) + ", bubble " + (i + 1));
             return p;
         }
 
@@ -234,7 +254,7 @@ namespace MissionImporter
             cb.Controls.Add(Btn("Move up", () => MoveChoice(-1)));
             cb.Controls.Add(Btn("Move down", () => MoveChoice(1)));
             right.Controls.Add(choices);
-            right.Controls.Add(new Label { Dock = DockStyle.Top, Height = 34, Text = "Choices, top to bottom as the game lists them (at most 8). \"Does\" is what picking it does: open another window, a lesson, a mission list, or leave." });
+            right.Controls.Add(new Label { Dock = DockStyle.Top, Height = 34, Text = "Choices, top to bottom as the game lists them (at most 8). \"Does\" is what picking it does: open another window, a lesson, a mission list, a counter, or leave." });
             var backRow = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 30 };
             backRow.Controls.Add(new Label { Text = "B button does:", AutoSize = true, Padding = new Padding(0, 6, 0, 0) });
             backRow.Controls.Add(back);
@@ -308,17 +328,19 @@ namespace MissionImporter
 
         TabPage ListsTab()
         {
-            var page = new TabPage("Before a mission list");
+            var page = new TabPage("Before a list or counter");
             var flow = new Panel { Dock = DockStyle.Fill, Padding = new Padding(6), AutoScroll = true };
-            foreach (var g in Counters.Guardians.Where(g => g.Kind == "section" && g.Door != "none").OrderByDescending(g => g.Order))
+            foreach (var key in t.Lists.Keys.Reverse().ToList())         // docked to the top: added last to first, shown first to last
             {
                 var box = Box(5);
-                box.Text = TalkSetup.Join(t.Lists.TryGetValue(g.Id, out var p) ? p : new List<string>());
+                box.Text = TalkSetup.Join(t.Lists[key]);
                 box.Leave += (s, e) => { Take(); ShowProblems(); };
-                listBoxes[g.Id] = box;
+                listBoxes[key] = box;
                 flow.Controls.Add(box);
-                flow.Controls.Add(new Label { Dock = DockStyle.Top, Height = 22, Text = g.Title + ": what she says before the list opens (empty: nothing)" });
+                string name = TalkSetup.ListName(key);
+                flow.Controls.Add(new Label { Dock = DockStyle.Top, Height = 22, Text = char.ToUpper(name[0]) + name.Substring(1) + ": what she says before it opens (empty: nothing)" });
             }
+            if (t.Lists.Count == 0) flow.Controls.Add(new Label { Dock = DockStyle.Top, Height = 40, Text = "She opens no mission list or counter." });
             page.Controls.Add(flow);
             return page;
         }
