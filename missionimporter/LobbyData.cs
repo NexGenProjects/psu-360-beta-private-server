@@ -157,7 +157,7 @@ namespace MissionImporter
     }
 
     /// <summary>Where the server looks for them: the same names as server/Data/LobbyEdits.cs.</summary>
-    static class LobbyEdits { public const string Database = "-Lobbies", NpcList = "NPCs", CounterList = "Counters", WarpList = "Warps", GrinderList = "Grinders"; }
+    static class LobbyEdits { public const string Database = "-Lobbies", NpcList = "NPCs", CounterList = "Counters", WarpList = "Warps", GrinderList = "Grinders", TalkList = "Talk"; }
 
     public sealed class LobbyInfo
     {
@@ -178,6 +178,9 @@ namespace MissionImporter
         static HashSet<string> savedNpcs = new HashSet<string>(), savedCounters = new HashSet<string>();
         static HashSet<int> loadedNumbers = new HashSet<int>();         // the lobby counters' numbers as MongoDB had them (dev/Missions.json lists them as counters too)
         public static bool Changed;
+        /// <summary>What each talking NPC says (talk_npcs.json id): as MongoDB's "Talk" has it, else the sheets'. TalkEditor.cs.</summary>
+        public static Dictionary<string, TalkSetup> Talk = new Dictionary<string, TalkSetup>();
+        static HashSet<string> savedTalk = new HashSet<string>();
 
         const string ShopsDatabase = "-Shops", ShopCounters = "Shop Counters";
         const string NpcHowTo = "One row a person standing in a lobby (made with the Level Editor's Lobby editor): place = the lobby's id, model = a number from dev/NPCs.json, x y z facing = where they stand and the way they face (degrees). The server reads this as it starts.";
@@ -238,7 +241,15 @@ namespace MissionImporter
             List<Dictionary<string, object>> npcRows, counterRows, clerkRows;
             List<Dictionary<string, object>> warpRows;
             List<Dictionary<string, object>> grinderRows;
-            using (var db = MissionData.Db(LobbyEdits.Database)) { npcRows = db.All(LobbyEdits.NpcList); counterRows = db.All(LobbyEdits.CounterList); warpRows = db.All(LobbyEdits.WarpList); grinderRows = db.All(LobbyEdits.GrinderList); }
+            List<Dictionary<string, object>> talkRows;
+            using (var db = MissionData.Db(LobbyEdits.Database)) { npcRows = db.All(LobbyEdits.NpcList); counterRows = db.All(LobbyEdits.CounterList); warpRows = db.All(LobbyEdits.WarpList); grinderRows = db.All(LobbyEdits.GrinderList); talkRows = db.All(LobbyEdits.TalkList); }
+            Talk.Clear(); savedTalk.Clear();
+            foreach (var n in PsuServer.Generated.Counters.TalkNpcs)
+            {
+                var row = talkRows.FirstOrDefault(r => S(r, "_id") == n.Id);
+                Talk[n.Id] = row != null ? TalkSetup.FromRow(n, row) : TalkSetup.FromSheets(n);
+                if (row != null) savedTalk.Add(n.Id);
+            }
             savedWarps.Clear(); savedGrinders.Clear();
             using (var shops = MissionData.Db(ShopsDatabase)) clerkRows = shops.All(ShopCounters);
 
@@ -399,7 +410,7 @@ namespace MissionImporter
         /// <summary>Writes every lobby's NPCs and counters into MongoDB (rows taken out are deleted), and the clerks that changed into the shops' database.</summary>
         public static string Save()
         {
-            int npcs = 0, counters = 0, clerks = 0, warps = 0, grinders = 0;
+            int npcs = 0, counters = 0, clerks = 0, warps = 0, grinders = 0, talks = 0;
             using (var db = MissionData.Db(LobbyEdits.Database))
             {
                 var keepNpcs = new HashSet<string>();
@@ -451,6 +462,17 @@ namespace MissionImporter
                 }
                 foreach (var gone in savedGrinders.Where(id => !keepGrinders.Contains(id)).ToList()) db.Delete(LobbyEdits.GrinderList, gone);
                 savedGrinders = keepGrinders;
+
+                var keepTalk = new HashSet<string>();
+                foreach (var kv in Talk)
+                {
+                    var sheet = TalkSetup.FromSheets(PsuServer.Generated.Counters.TalkNpcs.First(n => n.Id == kv.Key));
+                    if (kv.Value.Key() == sheet.Key()) continue;            // as the server has it: no row
+                    db.Replace(LobbyEdits.TalkList, kv.Key, kv.Value.ToRow());
+                    keepTalk.Add(kv.Key); talks++;
+                }
+                foreach (var gone in savedTalk.Where(id => !keepTalk.Contains(id)).ToList()) db.Delete(LobbyEdits.TalkList, gone);
+                savedTalk = keepTalk;
                 savedCounters = keepCounters;
                 loadedNumbers = new HashSet<int>(Things.OfType<LobbyCounter>().Select(c => c.Number));
             }
@@ -461,7 +483,7 @@ namespace MissionImporter
                     c.Loaded = Clone(c); clerks++;
                 }
             Changed = false;
-            return npcs + " NPCs, " + counters + " counters" + (warps > 0 ? ", " + warps + " warps and cubes" : "") + (grinders > 0 ? ", " + grinders + " grinders" : "") + (clerks > 0 ? ", " + clerks + " clerks changed" : "");
+            return npcs + " NPCs, " + counters + " counters" + (warps > 0 ? ", " + warps + " warps and cubes" : "") + (grinders > 0 ? ", " + grinders + " grinders" : "") + (talks > 0 ? ", what " + talks + " talking NPC" + (talks == 1 ? "" : "s") + " say" : "") + (clerks > 0 ? ", " + clerks + " clerks changed" : "");
         }
 
         /// <summary>Puts one of the server's counters or clerks back as the server has it.</summary>

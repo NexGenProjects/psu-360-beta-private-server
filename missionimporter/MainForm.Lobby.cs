@@ -43,6 +43,7 @@ namespace MissionImporter
             Button LB(string t, Action a) { var b = new Button { Text = t, AutoSize = true }; b.Click += (s, e) => a(); buttons.Controls.Add(b); return b; }
             LB("Delete selected", DeleteLobbyThing);
             LB("Put back as the server has it", RestoreLobbyThing);
+            LB("Edit talk...", EditTalk);
             lobbyRight.Controls.Add(lobbyGrid);
             lobbyRight.Controls.Add(buttons);
             lobbyRight.Controls.Add(lobbyThings);
@@ -211,6 +212,28 @@ namespace MissionImporter
             sky.Selected = null; lobbyGrid.SelectedObject = null;
             FillLobbyThings(); sky.Invalidate();
             Say(t.Label + " taken out. Server > Save to MongoDB to keep that.");
+        }
+
+        /// <summary>
+        /// Edit talk (creator 2026-11-22): what a talking NPC of this lobby says (talk_npcs.json: the GUARDIANS clerk in Guardians Colony 5): greeting,
+        /// choice windows and their choices, lessons, and the lines before a mission list. Server > Save to MongoDB keeps it ("Talk").
+        /// </summary>
+        void EditTalk()
+        {
+            var l = Lobby;
+            var talkers = l == null ? new List<PsuServer.Generated.Counters.TalkNpc>() : PsuServer.Generated.Counters.TalkNpcs.Where(n => n.Place == l.Id).ToList();
+            if (talkers.Count == 0) { Say("No one in " + (l?.Name ?? "this lobby") + " talks with choices. The GUARDIANS clerk is in Guardians Colony 5."); return; }
+            var npc = talkers[0];
+            var sel = (sky.Selected ?? lobbyThings.SelectedItem) as LobbyNpc;
+            if (sel != null) npc = talkers.FirstOrDefault(n => n.LobbyNpc == sel.Id) ?? npc;
+            var copy = LobbyData.Talk[npc.Id].Copy();
+            using (var f = new TalkEditor(copy, npc.Id.Replace("-", " ")))
+            {
+                if (f.ShowDialog(this) != DialogResult.OK) return;
+                LobbyData.Talk[npc.Id] = f.PutBack ? TalkSetup.FromSheets(npc) : copy;
+            }
+            LobbyData.Changed = true;
+            Say("What " + npc.Id + " says is changed. Server > Save to MongoDB keeps it; the server uses it from its next start.");
         }
 
         void RestoreLobbyThing()

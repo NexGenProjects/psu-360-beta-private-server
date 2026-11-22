@@ -111,7 +111,7 @@ namespace PsuServer.Data
                 Log.Info("player data: MongoDB " + uri.Host + " database " + s.MongoDb + " collection " + s.MongoCollection);
                 missions = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb + ImportedMissions.Database, s.MongoCollection, 1500);
                 LobbyEdits.TakeSheet();
-                try { using (var lobbies = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb + LobbyEdits.Database, s.MongoCollection, 1500)) LobbyEdits.Load(lobbies); }     // the Lobby editor's NPCs and counters, before the missions that may list at them
+                try { using (var lobbies = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb + LobbyEdits.Database, s.MongoCollection, 1500)) { LobbyEdits.Load(lobbies); TalkEdits.Load(lobbies); } }     // the Lobby editor's NPCs and counters, before the missions that may list at them
                 catch (Exception e) { Log.Warn("lobbies: the Level Editor's lobby changes were not read (" + e.Message + ")"); }
                 ImportedMissions.Load(missions, boxes);     // the Mission Importer's missions join the tables before anything reads them
                 SeedMissions();

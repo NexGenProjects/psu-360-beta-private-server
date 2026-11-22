@@ -516,7 +516,7 @@ def gen_counters():
     out += ['        };',
             '        /// <summary>sheets/talk_menus.json: the choice windows a talking NPC shows. Labels[i] does Does[i] (menu:, list:, lesson:, leave).</summary>',
             '        public sealed class TalkMenu { public string Id, Npc, Question, Back; public string[] Labels, Does; }',
-            '        public static readonly TalkMenu[] TalkMenus =', '        {']
+            '        public static TalkMenu[] TalkMenus =', '        {']
     for r in load('talk_menus.json')['rows']:
         out.append('            new TalkMenu { Id = %s, Npc = %s, Question = %s, Back = %s, Labels = %s, Does = %s },' % (
             cs_str(r['id']), cs_str(r['npc']), esc(r['question']), cs_str(r['back']), strs([c[0] for c in r['choices']]), strs([c[1] for c in r['choices']])))

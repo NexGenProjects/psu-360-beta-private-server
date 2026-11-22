@@ -30,7 +30,7 @@ namespace PsuServer.Generated
         };
         /// <summary>sheets/talk_menus.json: the choice windows a talking NPC shows. Labels[i] does Does[i] (menu:, list:, lesson:, leave).</summary>
         public sealed class TalkMenu { public string Id, Npc, Question, Back; public string[] Labels, Does; }
-        public static readonly TalkMenu[] TalkMenus =
+        public static TalkMenu[] TalkMenus =
         {
             new TalkMenu { Id = "guardians-main", Npc = "guardians-clerk", Question = "How can I help you?", Back = "leave", Labels = new[] { "Missions", "Learn the basics", "Leave" }, Does = new[] { "menu:guardians-missions", "menu:guardians-basics", "leave" } },
             new TalkMenu { Id = "guardians-missions", Npc = "guardians-clerk", Question = "Which missions?", Back = "menu:guardians-main", Labels = new[] { "Story missions", "Event missions", "Trade-in missions", "Back" }, Does = new[] { "list:guardians-counter:story", "list:guardians-counter:event", "list:guardians-counter:trade-in", "menu:guardians-main" } },

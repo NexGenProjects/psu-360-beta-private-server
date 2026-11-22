@@ -51,7 +51,7 @@ namespace PsuServer.Data
                 else if (p[0] == "menu") c.JumpTo(Jump, "menu:" + p[1]);
                 else if (p[0] == "lesson")
                 {
-                    foreach (var page in Counters.Guardians.First(g => g.Id == p[1]).Talk) Say(page);
+                    foreach (var page in TalkEdits.LessonPages(p[1]) ?? new string[0]) Say(page);
                     c.JumpTo(Jump, "menu:" + menu);
                 }
                 else if (p[0] == "list")
@@ -60,7 +60,7 @@ namespace PsuServer.Data
                     // one: the section's hidden door stands where players can't walk, and the player is put in it, which runs them through it
                     var section = Counters.Guardians.First(g => g.Kind == "section" && g.Id == p[2]);
                     var door = Zones.Doors.First(d => d.Id == section.Door);
-                    foreach (var page in section.Talk) Say(page);
+                    foreach (var page in TalkEdits.ListLines(section.Id)) Say(page);
                     End(false);
                     c.Add(Syscall, MyId, PushFloat, Bits(door.X), PushFloat, Bits(door.Y), PushFloat, Bits(door.Z), PushFloat, Bits(door.Ry), Syscall, SetPos, Return);
                 }
