@@ -496,6 +496,13 @@ def gen_counters():
            '    public static class Counters', '    {',
            '        public sealed class Row { public string Id, City, Name, Text, List; public int Number, MissionsFrom, Background, CursorX, CursorY; }',
            '        public sealed class Mission { public string Id, City, Group, Rank, Title, Location, Orders, ClearText; public int Counter, Order, Quest, RequiredLevel, EnemyLevel, Difficulty, PartyMin, PartyMax, Reward, HpPercent, DamagePercent, ExpPercent; }',
+           '        /// <summary>sheets/guardians_counter.json: the GUARDIANS counter\'s choices (kind section) and its lessons (kind lesson).</summary>',
+           '        public sealed class Guardian { public string Id, Kind, Title, Text, More, Chat; public int Order, Quest; }',
+           '        public static readonly Guardian[] Guardians =', '        {']
+    for r in sorted(load('guardians_counter.json')['rows'], key=lambda r: (r['kind'] != 'section', r['order'])):
+        out.append('            new Guardian { Id = %s, Kind = %s, Title = %s, Text = %s, More = %s, Chat = %s, Order = %d, Quest = %d },' % (
+            cs_str(r['id']), cs_str(r['kind']), cs_str(r['title']), cs_str(r['text']).replace('\n', '\\n'), cs_str(r['more']).replace('\n', '\\n'), cs_str(r['chat']), r['order'], r['quest']))
+    out += ['        };',
            '        public static Row[] Rows =', '        {']
     for r in load('counters.json')['rows']:
         out.append('            new Row { Id = %s, City = %s, Name = %s, Text = %s, List = %s, Number = %d, MissionsFrom = %d, Background = %d, CursorX = %d, CursorY = %d },' % (

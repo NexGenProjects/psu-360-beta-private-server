@@ -117,6 +117,23 @@
    ],
    "purpose": "Neudaiz's mission counter, where the creator stood in Neudaiz; Mission Importer missions put on counter 4 show here",
    "source": "creator 2026-11-15: 'Last position I was in make it a mission counter for neudaiz missions' (MATTHEW in Neudaiz at (-214.5, 4.2, -14.2), facing 279.6, walking west); counter 4 = Neudaiz Flyerbase in the original server's list (ref/egs priv/counters/README); background 3 = xf_DC_map_newdyz in the game's planet art table at 82740EB8 (colony, palm, motwob, newdyz)"
+  },
+  {
+   "id": "guardians-counter",
+   "counter": 20,
+   "city": "Clyez City",
+   "missions_from": 20,
+   "open": true,
+   "list": "guardians",
+   "name": "GUARDIANS\nCounter",
+   "text": "Missions and lessons\nfor GUARDIANS.",
+   "background": 0,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "Guardians Colony 5's desk: Story, Event and Trade-in missions, and Learn the basics (guardians_counter.json)",
+   "source": "creator 2026-11-21: 'create a counter npc in front of me ... 1st option is missions with sub menu with these options story missions, event missions, trade-in missions. 2nd option would be to learn basics ... It should teach you on how types work for the game aka classes'; EMMY's last spot colony-5 (-0.3, 10, 104.6) facing 178, at the front of cg0005's desk (top y 19.4 at x -15..15, z 94-100; the clerk's pocket behind it y 11.1, x -20..20, z 34..84)"
   }
  ]
 }

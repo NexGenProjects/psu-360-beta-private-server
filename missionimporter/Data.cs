@@ -191,6 +191,8 @@ namespace MissionImporter
         public int Background { get; set; }
     }
 
+    public enum MissionCategory { None, Story, Event, TradeIn }
+
     /// <summary>One mission as the importer edits it; saved into MongoDB as the server's ImportedMissions reads it.</summary>
     public sealed class Mission
     {
@@ -205,6 +207,8 @@ namespace MissionImporter
         [Category("Mission"), Description("The lobby players go to when they clear it (a place id, dev/Missions.json lobbies).")] public string FinishTo { get; set; } = "colony-4";
         [Category("Mission"), Description("The lobby block 1's way out takes them back to.")] public string CancelTo { get; set; } = "colony-4";
         [Category("Mission"), Description("Off: the server leaves it out (it stays in MongoDB).")] public bool Enabled { get; set; } = true;
+        [Category("Mission"), Description("Where the GUARDIANS counter (Guardians Colony 5) lists it: Story, Event or Trade-in missions. None: only at its own counter.")]
+        public MissionCategory GuardiansList { get; set; } = MissionCategory.None;
         [Browsable(false)] public List<RankRow> Ranks { get; set; } = new List<RankRow>();
         [Browsable(false)] public List<Block> Blocks { get; set; } = new List<Block>();
         [Browsable(false)] public List<EnemyGroup> Enemies { get; set; } = new List<EnemyGroup>();
@@ -426,6 +430,8 @@ namespace MissionImporter
                 {
                     var x = new Mission { Name = S(m, "_id"), City = S(m, "city"), Counter = In(m, "counter"), Location = S(m, "location"), Orders = S(m, "orders"), ClearText = S(m, "clearText"),
                         Quest = In(m, "quest"), MaxRank = S(m, "maxRank"), FinishTo = S(m, "finishTo"), CancelTo = S(m, "cancelTo"), Enabled = !S(m, "enabled").Equals("False", StringComparison.OrdinalIgnoreCase) };
+                    string cat = S(m, "category").ToLowerInvariant();
+                    x.GuardiansList = cat == "story" ? MissionCategory.Story : cat == "event" ? MissionCategory.Event : cat == "trade-in" ? MissionCategory.TradeIn : MissionCategory.None;
                     x.SavedAs = x.Name;
                     x.ServerOwn = x.Changed = S(m, "replaces").Equals("True", StringComparison.OrdinalIgnoreCase);
                     x.HadOwnDrops = S(m, "ownDrops").Equals("True", StringComparison.OrdinalIgnoreCase);
@@ -633,6 +639,7 @@ namespace MissionImporter
                 if (m.NewCounter.Use)
                     doc["newCounter"] = D("place", m.NewCounter.Place, "x", m.NewCounter.X, "y", m.NewCounter.Y, "z", m.NewCounter.Z, "facing", m.NewCounter.Facing,
                         "name", m.NewCounter.Name.Length > 0 ? m.NewCounter.Name : m.Name, "text", m.NewCounter.Text.Length > 0 ? m.NewCounter.Text : m.Orders, "background", m.NewCounter.Background);
+                doc["category"] = m.GuardiansList == MissionCategory.Story ? "story" : m.GuardiansList == MissionCategory.Event ? "event" : m.GuardiansList == MissionCategory.TradeIn ? "trade-in" : "";
                 db.Replace(Missions, m.Name, doc);
 
                 void Fill(string list, List<object> rows)

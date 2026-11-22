@@ -1,0 +1,138 @@
+{
+ "sheet": "guardians_counter",
+ "about": "The GUARDIANS counter (counters.json list 'guardians'). One row = one entry of its list: kind section = a first-level choice (the counter window's group: Story, Event and Trade-in missions, Learn the basics), kind lesson = an entry under Learn the basics. A section's text, more and chat describe it here (more is also what its greyed entry says when it has no missions). A section lists the missions whose Level Editor category matches its id (story, event, trade-in), every rank of them, from every city; with none it shows one greyed entry reading more. A lesson is an entry that can't be started: its title, text (the Orders box, 22 characters a line, 8 lines) and more (2 lines) show in the counter window, and picking it says chat in the chat. quest: the number the counter names the entry by (1950000 up, no mission has it). Generated into Counters.Guardians.",
+ "columns": [
+  "id",
+  "kind",
+  "order",
+  "title",
+  "text",
+  "more",
+  "chat",
+  "quest",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "story",
+   "kind": "section",
+   "order": 0,
+   "title": "Story missions",
+   "text": "Missions that tell\nthe GUARDIANS story.",
+   "more": "No story missions\nyet.",
+   "chat": "Story missions: the missions set to Story in the Level Editor.",
+   "source": "creator 2026-11-21: the Missions option's first sub menu. Lists missions whose Level Editor category is Story; creator 2026-11-21 (GUARDIANS counter)",
+   "quest": 1950000
+  },
+  {
+   "id": "event",
+   "kind": "section",
+   "order": 1,
+   "title": "Event missions",
+   "text": "Missions for events\nand special times.",
+   "more": "No event missions\nyet.",
+   "chat": "Event missions: the missions set to Event in the Level Editor.",
+   "source": "creator 2026-11-21: the Missions option's second sub menu. Lists missions whose Level Editor category is Event; creator 2026-11-21 (GUARDIANS counter)",
+   "quest": 1950001
+  },
+  {
+   "id": "trade-in",
+   "kind": "section",
+   "order": 2,
+   "title": "Trade-in missions",
+   "text": "Missions whose\nrewards you trade\nin for items.",
+   "more": "No trade-in missions\nyet.",
+   "chat": "Trade-in missions: the missions set to Trade-in in the Level Editor.",
+   "source": "creator 2026-11-21: the Missions option's third sub menu. Lists missions whose Level Editor category is Trade-in; creator 2026-11-21 (GUARDIANS counter)",
+   "quest": 1950002
+  },
+  {
+   "id": "basics",
+   "kind": "section",
+   "order": 3,
+   "title": "Learn the basics",
+   "text": "Lessons on how\ntypes work.",
+   "more": "Pick a lesson to\nread it in the chat.",
+   "chat": "Learn the basics: lessons on how types work.",
+   "source": "creator 2026-11-21: the second option, learn basics: how types (classes) work. Its entries are the lesson rows; creator 2026-11-21 (GUARDIANS counter)",
+   "quest": 1950003
+  },
+  {
+   "id": "what-are-types",
+   "kind": "lesson",
+   "order": 0,
+   "title": "What are types?",
+   "text": "Your type is your\njob as a GUARDIAN.\nIt sets your stats,\nthe weapons that\nsuit you and how\nfar your photon\narts can grow.",
+   "more": "Three types: Hunter,\nRanger and Force.",
+   "chat": "Types: your type is your job as a GUARDIAN. It sets your stats, the weapons that suit you and how far your photon arts can grow. There are three: Hunter, Ranger and Force.",
+   "source": "WindowText_AE (\"Types list\", \"Type select counter\"); class_picks.json has the three the server offers; creator 2026-11-21 (GUARDIANS counter)",
+   "quest": 1950004
+  },
+  {
+   "id": "hunter",
+   "kind": "lesson",
+   "order": 1,
+   "title": "Hunter",
+   "text": "A balanced type with\nhigh attack power,\ngood for melee\ncombat. Skilled in\nthe use of striking\nweapons. A good fit\nfor beginning\nplayers.",
+   "more": "Starts with: Saber,\nHandgun",
+   "chat": "Hunter: A balanced type with high attack power, good for melee combat. Skilled in the use of striking weapons. A good fit for beginning players. Starts with: Saber, Handgun.",
+   "source": "PlayerText_AE.bin (the character editor's type description), as class_picks.json hunter; creator 2026-11-21 (GUARDIANS counter)",
+   "quest": 1950005
+  },
+  {
+   "id": "ranger",
+   "kind": "lesson",
+   "order": 2,
+   "title": "Ranger",
+   "text": "A ranged fighter that\ncan defeat enemies\nand support allies\nfrom a distance. The\ntype's high accuracy\nmakes firearms an\nideal fit. Suited for\nintermediate players.",
+   "more": "Starts with: Twin Handgun,\n2 Photon Charges",
+   "chat": "Ranger: A ranged fighter that can defeat enemies and support allies from a distance. The type's high accuracy makes firearms an ideal fit. Suited for intermediate players. Starts with: Twin Handgun, 2 Photon Charges.",
+   "source": "PlayerText_AE.bin (the character editor's type description), as class_picks.json ranger; creator 2026-11-21 (GUARDIANS counter)",
+   "quest": 1950006
+  },
+  {
+   "id": "force",
+   "kind": "lesson",
+   "order": 3,
+   "title": "Force",
+   "text": "A type geared toward\nTECHNICs use.\nAllows advanced\nplayers to play a\nvariety of different\nroles from powerful\nattacks to healing\nand support.",
+   "more": "Starts with: Rayharod,\nSaber, Foie learned",
+   "chat": "Force: A type geared toward TECHNICs use. Allows advanced players to play a variety of different roles from powerful attacks to healing and support. Starts with: Rayharod, Saber, Foie learned.",
+   "source": "PlayerText_AE.bin (the character editor's type description), as class_picks.json force; creator 2026-11-21 (GUARDIANS counter)",
+   "quest": 1950007
+  },
+  {
+   "id": "type-levels",
+   "kind": "lesson",
+   "order": 4,
+   "title": "Type levels",
+   "text": "Clearing missions\ngives mission\npoints. They raise\nyour type's level,\nand each level\nraises its stats.",
+   "more": "Level 2: 250 points\nLevel 3: 500 points",
+   "chat": "Type levels: clearing missions gives mission points (the result window shows them). They raise your type's own level, and each level raises its stats. Level 2 needs 250 points, level 3 500.",
+   "source": "QuestText_AE \"%d mission points\"; MissionResult 0C09 class part; class_levels.json points (the same for all three); creator 2026-11-21 (GUARDIANS counter)",
+   "quest": 1950008
+  },
+  {
+   "id": "art-limits",
+   "kind": "lesson",
+   "order": 5,
+   "title": "Photon art limits",
+   "text": "Each type raises\nphoton arts only so\nfar. Hunter: skills\n20, bullets 10.\nRanger: bullets 20,\nskills 10. Force:\nTECHNICs 30.",
+   "more": "An art keeps its\nlevel on any type.",
+   "chat": "Photon art limits: Hunters raise skills to 20 and bullets to 10; Rangers bullets to 20 and skills to 10; Forces TECHNICs to 30. Past its type's limit an art works as the limit, and keeps its own level for a type that goes higher.",
+   "source": "art_caps.json (re-psupedia PA level caps); creator 2026-11-21 (GUARDIANS counter)",
+   "quest": 1950009
+  },
+  {
+   "id": "picking-a-type",
+   "kind": "lesson",
+   "order": 6,
+   "title": "Picking your type",
+   "text": "A new character\npicks its type at\nthe Type Counter in\nYour Room. The type\nis kept from then\non, with the gear\nit starts with.",
+   "more": "Hunters are a good\nfit for beginners.",
+   "chat": "Picking your type: a new character picks its type at the Type Counter in Your Room, and keeps it from then on, with the gear it starts with. Hunters are a good fit for beginners.",
+   "source": "GameProtocolServer.PickClass (once, ClassPending); PlayerText_AE Hunter: \"A good fit for beginning players\"; creator 2026-11-21 (GUARDIANS counter)",
+   "quest": 1950010
+  }
+ ]
+}

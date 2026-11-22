@@ -834,7 +834,53 @@ namespace PsuServer.Servers
         List<Counters.Mission> MissionsAt(Session s)
         {
             if (s.Counter.List == "classes") return ClassMissions(s.Counter);
+            if (s.Counter.List == "guardians") return GuardianMissions(s.Counter);
             return storage.Missions(s.Counter.City).Where(m => m.Counter == s.Counter.MissionsFrom).ToList();      // a counter can list another's missions (the flyer base lists the Linear Line's)
+        }
+
+        static readonly string[] Cities = { "Clyez City", "Parum", "Neudaiz" };
+
+        /// <summary>
+        /// The GUARDIANS counter's list (sheets/guardians_counter.json; creator 2026-11-21): its choices are the counter window's groups, each with
+        /// its entries under it. Story, Event and Trade-in list every rank of the missions whose Level Editor category is theirs, from every city
+        /// (with none, one greyed entry says so); Learn the basics lists the lessons, which show their text and can't be started.
+        /// </summary>
+        List<Counters.Mission> GuardianMissions(Counters.Row counter)
+        {
+            var list = new List<Counters.Mission>();
+            var all = Cities.SelectMany(c => storage.Missions(c)).ToList();
+            foreach (var section in Counters.Guardians.Where(g => g.Kind == "section").OrderBy(g => g.Order))
+            {
+                Counters.Mission Entry(Counters.Guardian g, int required) => new Counters.Mission { Id = "guardians-" + g.Id, City = counter.City, Group = section.Title, Rank = "C", Title = g.Title,
+                    Location = section.Id == "basics" ? "Lesson" : "GUARDIANS", Orders = g.Text, ClearText = g.More, Counter = counter.Number, Order = list.Count, Quest = g.Quest, RequiredLevel = required,
+                    EnemyLevel = -1, Difficulty = 1, PartyMin = 1, PartyMax = 6 };
+                if (section.Id == "basics")
+                {
+                    foreach (var lesson in Counters.Guardians.Where(g => g.Kind == "lesson").OrderBy(g => g.Order)) list.Add(Entry(lesson, 0));
+                    continue;
+                }
+                var mine = all.Where(m => ImportedMissions.CategoryOf(m.Group) == section.Id).ToList();
+                foreach (var m in mine)
+                {
+                    var copy = (Counters.Mission)Memberwise.Invoke(m, null);
+                    copy.Group = section.Title;         // the choice it is listed under; its title keeps the mission's name and rank
+                    list.Add(copy);
+                }
+                if (mine.Count == 0) list.Add(Entry(new Counters.Guardian { Id = section.Id + "-none", Title = section.Title, Text = "", More = section.More, Quest = section.Quest }, 9999));     // greyed
+            }
+            return list;
+        }
+
+        static readonly System.Reflection.MethodInfo Memberwise = typeof(object).GetMethod("MemberwiseClone", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+
+        /// <summary>A lesson picked at the GUARDIANS counter: the counter hears 'not met' and stays open, and the chat says the lesson.</summary>
+        void SayLesson(Session s, uint quest)
+        {
+            s.Conn.Send(MissionStartReply.Build(s.Lid, s.Gid, MissionNotMet));
+            var g = Counters.Guardians.FirstOrDefault(x => (uint)x.Quest == quest && x.Kind == "lesson");
+            if (g == null) { Lobby.Say(s, "There are no missions here yet."); return; }
+            Lobby.Say(s, g.Chat);
+            Log.Info(s.Character.Name + " reads the lesson " + g.Title);
         }
 
         /// <summary>The Type Counter's list: one entry a class (class_picks), its own type text and what it starts with, no level needed.</summary>
@@ -914,6 +960,7 @@ namespace PsuServer.Servers
         {
             uint quest = MissionStartRequest.Quest(p);
             if (s.Counter?.List == "classes") { PickClass(s, quest); return; }
+            if (s.Counter?.List == "guardians" && Counters.Guardians.Any(g => (uint)g.Quest == quest)) { SayLesson(s, quest); return; }
             var leader = LeaderInMission(s);
             if (leader != null && s.Counter != null)
             {
@@ -929,7 +976,7 @@ namespace PsuServer.Servers
                 return;
             }
             s.Mission = m;
-            s.Instance = storage.StartMissionInstance(s.Counter.City, m, s.Xuid, s.Character.Name);
+            s.Instance = storage.StartMissionInstance(s.Counter.List == "guardians" ? m.City : s.Counter.City, m, s.Xuid, s.Character.Name);      // the GUARDIANS counter lists every city's
             var file = CounterFiles.MissionFile(m, s.Counter);
             s.Conn.Send(MissionSetup.Build(s.Gid));
             s.Conn.Send(MissionQuest.Build(s.Gid, quest, (uint)file.Length, file));

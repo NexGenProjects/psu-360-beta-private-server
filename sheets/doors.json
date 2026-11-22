@@ -307,6 +307,54 @@
    "only": "always",
    "purpose": "Where the creator stood in Neudaiz, entered walking west: Neudaiz's mission counter 4",
    "source": "creator 2026-11-15: 'Last position I was in make it a mission counter for neudaiz missions' (MATTHEW in Neudaiz at (-214.5, 4.2, -14.2), facing 279.6, walking west); laid out like door-transfer-terminal-counter (back 40 behind the door, facing away)"
+  },
+  {
+   "id": "door-guardians-counter",
+   "place": "colony-5",
+   "pos": [
+    -0.3,
+    10.0,
+    106.0
+   ],
+   "rot": [
+    0.0,
+    178.0,
+    0.0
+   ],
+   "counter": 20,
+   "entry": 1,
+   "anim": 2,
+   "box": [
+    10.0,
+    80.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    15.0,
+    0.0,
+    100.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "back": [
+    -1.7,
+    10.0,
+    146.0
+   ],
+   "back_dir": 358.0,
+   "only": "always",
+   "purpose": "The front of Guardians Colony 5's desk, where the creator stood facing it: into the GUARDIANS counter",
+   "source": "creator 2026-11-21: 'create a counter npc in front of me ... 1st option is missions with sub menu with these options story missions, event missions, trade-in missions. 2nd option would be to learn basics ... It should teach you on how types work for the game aka classes'; EMMY's last spot colony-5 (-0.3, 10, 104.6) facing 178, at the front of cg0005's desk (top y 19.4 at x -15..15, z 94-100; the clerk's pocket behind it y 11.1, x -20..20, z 34..84)"
   }
  ]
 }

@@ -158,6 +158,7 @@ namespace MissionImporter
                     }
                     else if (c == "box-enemies") { var b = m.Boxes.First(o => o.Block == 1); m.Enemies.First(o => o.Block == 1).FromBox = b.Id; }
                     else if (c == "sequence") m.Enemies.First(o => o.Block == 1).Sequencing = true;
+                    else if (c == "story") m.GuardiansList = MissionCategory.Story;
                     else if (c == "add-fence")
                     {
                         // a laser fence across block 1's first door, its key 2 lying at (0, 0) from the start and its terminal beside it (where importbot steps)

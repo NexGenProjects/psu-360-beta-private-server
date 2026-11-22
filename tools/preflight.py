@@ -189,13 +189,15 @@ numbers = {r['counter']: r for r in counters['rows']}
 for r in counters['rows']:
     if not (isinstance(r.get('cursor'), list) and len(r['cursor']) == 2):
         problems.append('counters / %s / cursor: needs [x, y]' % r['id'])
-    if r['list'] not in ('missions', 'classes'):
-        problems.append('counters / %s / list: missions or classes' % r['id'])
+    if r['list'] not in ('missions', 'classes', 'guardians'):
+        problems.append('counters / %s / list: missions, classes or guardians' % r['id'])
     has = any(m['counter'] == r['missions_from'] and m['city'] == r['city'] for m in missions['rows'])
     if r['list'] == 'classes':
         has = has or bool(load('class_picks.json')['rows'])
         if any(m['counter'] == r['missions_from'] and m['city'] == r['city'] for m in missions['rows']):
             problems.append('counters / %s: a class counter lists no missions' % r['id'])
+    if r['list'] == 'guardians':
+        has = any(g['kind'] == 'section' for g in load('guardians_counter.json')['rows'])
     if r['open'] and not has:
         problems.append('counters / %s: no missions' % r['id'])
     if not r['open'] and has:
@@ -205,6 +207,22 @@ for r in counters['rows']:
 for d in doors['rows']:
     if d['only'] not in ('always', 'new-character'):
         problems.append('doors / %s / only: always or new-character' % d['id'])
+guardians = load('guardians_counter.json')
+check_columns(guardians, 'guardians_counter')
+mission_quests = {m['quest'] for m in missions['rows']}
+seen_quests = set()
+for g in guardians['rows']:
+    if g['kind'] not in ('section', 'lesson'):
+        problems.append('guardians_counter / %s / kind: section or lesson' % g['id'])
+    if g['quest'] in seen_quests or g['quest'] in mission_quests:
+        problems.append('guardians_counter / %s / quest: %s is taken' % (g['id'], g['quest']))
+    seen_quests.add(g['quest'])
+    if any(len(line) > 22 for line in g['text'].split('\n')) or g['text'].count('\n') > 7:
+        problems.append('guardians_counter / %s / text: at most 8 lines of 22 characters' % g['id'])
+    if g['kind'] == 'lesson' and not g['chat']:
+        problems.append('guardians_counter / %s / chat: a lesson says something when picked' % g['id'])
+if not any(g['id'] == 'basics' and g['kind'] == 'section' for g in guardians['rows']):
+    problems.append('guardians_counter: no basics section for the lessons')
 picks = load('class_picks.json')
 check_columns(picks, 'class_picks')
 class_jobs = {r['job'] for r in load('class_stats.json')['rows']}

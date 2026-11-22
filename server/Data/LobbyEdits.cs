@@ -45,7 +45,7 @@ namespace PsuServer.Data
             if (SheetCounters.Count > 0 || SheetClerks.Count > 0) return;
             foreach (var d in Zones.Doors.Where(d => IsLobby(d.Place)))
             {
-                var row = Counters.Rows.FirstOrDefault(c => c.Number == d.Counter && c.List == "missions");
+                var row = Counters.Rows.FirstOrDefault(c => c.Number == d.Counter && (c.List == "missions" || c.List == "guardians"));
                 if (row != null) SheetCounters.Add((Copy(d), Copy(row)));
             }
             SheetClerks.AddRange(Shops.Rows.Where(r => IsLobby(r.Place)));
@@ -82,7 +82,7 @@ namespace PsuServer.Data
                     door.BackX = x + (float)(dx * Math.Cos(turn) + dz * Math.Sin(turn)); door.BackY = y + (was.BackY - was.Y); door.BackZ = z + (float)(-dx * Math.Sin(turn) + dz * Math.Cos(turn));
                     door.BackDir = ((was.BackDir + ry - was.Ry) % 360 + 360) % 360;
                     doors[at] = door;
-                    int r = rows.FindIndex(q => q.Number == was.Counter && q.List == "missions");
+                    int r = rows.FindIndex(q => q.Number == was.Counter && (q.List == "missions" || q.List == "guardians"));
                     if (r >= 0)
                     {
                         var row = Copy(rows[r]);

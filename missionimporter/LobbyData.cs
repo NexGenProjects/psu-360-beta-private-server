@@ -205,7 +205,7 @@ namespace MissionImporter
                 Lobbies.Add(new LobbyInfo { Id = m.Id, Name = string.IsNullOrEmpty(m.Title) ? m.Name : m.Title, File = m.File, X = m.X, Y = m.Y, Z = m.Z, Facing = m.Dir });
             foreach (var d in PsuServer.Generated.Zones.Doors.Where(d => IsLobby(d.Place)))
             {
-                var r = PsuServer.Generated.Counters.Rows.FirstOrDefault(c => c.Number == d.Counter && c.List == "missions");
+                var r = PsuServer.Generated.Counters.Rows.FirstOrDefault(c => c.Number == d.Counter && (c.List == "missions" || c.List == "guardians"));
                 if (r != null) sheetCounters.Add(new ServerCounter { Id = d.Id, Place = d.Place, Number = d.Counter, City = r.City, Name = r.Name, Text = r.Text, Background = r.Background, X = d.X, Y = d.Y, Z = d.Z, Facing = d.Ry });
             }
             foreach (var r in PsuServer.Generated.Shops.Rows.Where(r => IsLobby(r.Place)))

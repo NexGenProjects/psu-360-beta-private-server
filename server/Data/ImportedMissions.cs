@@ -65,6 +65,8 @@ namespace PsuServer.Data
             {
                 string name = Text(m, "_id");
                 if (name.Length == 0 || Text(m, "enabled", "True").Equals("False", StringComparison.OrdinalIgnoreCase)) continue;
+                string category = Text(m, "category").ToLowerInvariant();
+                if (category == "story" || category == "event" || category == "trade-in") categories[name] = category;
                 if (Text(m, "replaces").Equals("True", StringComparison.OrdinalIgnoreCase))
                 {
                     try { Over(m, db, boxes); }
@@ -114,6 +116,9 @@ namespace PsuServer.Data
         /// next one out only when the last has fallen. One wave, so the enemies keep the numbers they have (slot + 1 on).
         /// </summary>
         public static readonly HashSet<string> Sequenced = new HashSet<string>();
+        /// <summary>The Level Editor's category of each mission (its Missions row's category: story, event, trade-in, or none), for the GUARDIANS counter.</summary>
+        static readonly Dictionary<string, string> categories = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        public static string CategoryOf(string mission) => mission != null && categories.TryGetValue(mission, out var c) ? c : "";
         static bool On(Dictionary<string, object> d, string k) => Text(d, k).Equals("True", StringComparison.OrdinalIgnoreCase);
         public static readonly Dictionary<string, string> KeyBoxes = new Dictionary<string, string>();
         /// <summary>A finish pad (an end door's "after fight") and the enemy group whose fall brings it out (pad id -> spawn id).</summary>
