@@ -101,6 +101,7 @@ namespace MissionImporter
                 var counter = Counters.Rows.FirstOrDefault(c => c.Number == door.Counter);
                 if (counter != null) a.Add(("counter:" + door.Id, "Counter: " + counter.Name.Replace("\n", " ")));
             }
+            if (Zones.ClassPicks.Length > 0) a.Add(("type-window", "Open the type change window (" + Zones.ClassPicks.Max(x => x.ChangePrice) + " Meseta)"));
             foreach (var l in Lessons) a.Add(("lesson:" + l.Id, "Lesson: " + l.Title + " (" + l.Id + ")"));
             return a;
         }
@@ -108,6 +109,7 @@ namespace MissionImporter
         /// <summary>What a Lists key is, for the editor: a GUARDIANS section's list, or the counter a door opens.</summary>
         public static string ListName(string key)
         {
+            if (key == "type-window") return "the type change window";
             var g = Counters.Guardians.FirstOrDefault(x => x.Kind == "section" && x.Id == key);
             if (g != null) return "the " + g.Title + " list";
             var door = Zones.Doors.FirstOrDefault(d => d.Id == key);
@@ -254,7 +256,7 @@ namespace MissionImporter
             cb.Controls.Add(Btn("Move up", () => MoveChoice(-1)));
             cb.Controls.Add(Btn("Move down", () => MoveChoice(1)));
             right.Controls.Add(choices);
-            right.Controls.Add(new Label { Dock = DockStyle.Top, Height = 34, Text = "Choices, top to bottom as the game lists them (at most 8). \"Does\" is what picking it does: open another window, a lesson, a mission list, a counter, or leave." });
+            right.Controls.Add(new Label { Dock = DockStyle.Top, Height = 34, Text = "Choices, top to bottom as the game lists them (at most 8). \"Does\" is what picking it does: open another window, a lesson, a mission list, a counter, the type change window, or leave." });
             var backRow = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 30 };
             backRow.Controls.Add(new Label { Text = "B button does:", AutoSize = true, Padding = new Padding(0, 6, 0, 0) });
             backRow.Controls.Add(back);

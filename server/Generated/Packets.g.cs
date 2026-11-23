@@ -1599,4 +1599,49 @@ namespace PsuServer.Generated
         public const int WeaponSize = 32;
     }
 
+    /// <summary>type-window-ask (0110 C2S, static). Client handler 82245E98. The game's own type change window (TJobChangeCounter 823874E0) asks through the player's sender (vtable 8201CD1C +0xF4 82243200 / +0xF8 82243218 - +0x248 82245E98, packet 82245AE0): Kind 2 when it opens (82386F80, Arg 0): send the type table (0113) and the price (1A07); Kind 3 after Yes on its confirm (823873E8 - 82279AB8, Arg = the type picked, its +0x5B4), sent only when the game's own meseta (player +0x568) covers the price; the game then shows its 'changed' message (WindowText 0xD/4/0x1A) and closes. +0x2C the sender's gid (+0x338), +0x30 its lid</summary>
+    public static class TypeWindowAsk
+    {
+        public const byte Category = 0x01, Sub = 0x10, Channel = 2;
+        public const int Size = 60;
+        public static byte Kind(byte[] p) { return R.U8(p, 0x34); }
+        public static uint Arg(byte[] p) { return R.U32(p, 0x38); }
+    }
+
+    /// <summary>type-window-table (0113 S2C, static). Client handler 822365A8. The type change window's table: 16 rows of 0x30 copied to TJobChangeCounter +0x2B0 (82387088), +0x5B0 = 1. Row (82217798 swaps): +0 u32 nonzero = may be picked (82387680; 0 shows window 0x1B), +0x14 the type's numbers (82217690: u32, u16 HP, u16, then 8 u16 in the stat table's order ATP DFP ATA EVP STA - TP MST); the window's comparison (82386C08, TJobChangeCompParam) shows HP ATP ATA TP DFP EVP MST STA of the player's type row against the highlighted one; +0x2C u16, +0x2E u16 (TypeWindow writes the type level and its points)</summary>
+    public static class TypeWindowTable
+    {
+        public const byte Category = 0x01, Sub = 0x13, Channel = 3;
+        public const int Size = 820;
+        public static byte[] Build(ushort lid, uint destGid, byte[] table)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(lid));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.Bytes(p, 0x34, table, 768);
+            return p;
+        }
+        public const int TableSize = 768;
+    }
+
+    /// <summary>type-window-info (1A07 S2C, static). Client handler 82357BD8. The type change window's terms (82357BD8 - TJobChangeCounter): Price - +0x5B8 (the confirm's 'N Meseta', WindowText 0xD/4/0x1B, and the meseta check 823873E8: too little shows window 0x2B), Refused 0 - +0x5BC 1 = changes allowed (state 2), else every pick shows 0x19 (state 3); Listed: one byte per type (job 0-15) - +0x5F8, the list (82387AD0) shows only types whose byte isn't 0, each with its name (text 0xB/0/0x25 + job) and the player's own type level (player +0x584 + 4 x job). The list opens only after both 0113 and this</summary>
+    public static class TypeWindowInfo
+    {
+        public const byte Category = 0x1A, Sub = 0x07, Channel = 3;
+        public const int Size = 72;
+        public static byte[] Build(ushort lid, uint destGid, uint price, uint refused, byte[] listed)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(lid));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.U32(p, 0x30, (uint)(price));
+            W.U32(p, 0x34, (uint)(refused));
+            W.Bytes(p, 0x38, listed, 16);
+            return p;
+        }
+        public const int ListedSize = 16;
+    }
+
 }

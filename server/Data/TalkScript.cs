@@ -68,6 +68,14 @@ namespace PsuServer.Data
                     foreach (var page in TalkEdits.ListLines(npc.Id, section.Id)) Say(page);
                     IntoDoor(door);
                 }
+                else if (does == "type-window")
+                {
+                    // creator 2026-11-22: 'it does not move us anywhere its just selections similar to shoping ... it will ask us are we sure': the
+                    // game's own type change window (type_window.json). The talk ends without pad_on: the controls stay held while the window is up,
+                    // and the game patch gives them back when it closes (or at once if it can't open)
+                    foreach (var page in TalkEdits.ListLines(npc.Id, "type-window")) Say(page);
+                    c.Add(Syscall, (uint)Counters.TypeWindowSyscall, Push, (uint)npc.Talk, Syscall, TalkEnd, Return);
+                }
                 else if (p[0] == "counter")
                 {
                     // creator 2026-11-22 (the type clerk): any hidden counter door of the place (doors.json), as list: does for a GUARDIANS section

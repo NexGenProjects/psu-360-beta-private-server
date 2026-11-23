@@ -139,6 +139,7 @@ namespace PsuServer.Servers
                 Lobby.ReloadLater = ReloadLater;
                 handlers["0106"] = (s, p) => s.Lobby?.PickUp(s, p);
                 handlers["1A01"] = (s, p) => s.Lobby?.ShopTalk(s, p);
+                handlers["0110"] = (s, p) => TypeWindowAsked(s, p);         // the game's type change window (the type clerk)
                 handlers["010A"] = (s, p) => s.Lobby?.Shop(s, p);
                 handlers["0403"] = (s, p) => s.Lobby?.SwitchA(p);
                 handlers["0404"] = (s, p) => s.Lobby?.SwitchB(s, p);
@@ -846,7 +847,6 @@ namespace PsuServer.Servers
         List<Counters.Mission> MissionsAt(Session s)
         {
             if (s.Counter.List == "classes") return ClassMissions(s.Counter);
-            if (s.Counter.List == "type-change") return TypeChangeMissions(s.Counter, s.Character);
             if (s.Counter.List == "guardians") return GuardianMissions(s.Counter, s.CounterSection);
             return storage.Missions(s.Counter.City).Where(m => m.Counter == s.Counter.MissionsFrom).ToList();      // a counter can list another's missions (the flyer base lists the Linear Line's)
         }
@@ -928,44 +928,67 @@ namespace PsuServer.Servers
         }
 
         /// <summary>
-        /// The type clerk's list (creator 2026-11-22: 'change there class from any class there currently on for meseta'): one entry a type
-        /// (class_picks), its own type text and price; the character's own type is greyed (RequiredLevel 9999, so the game shows it can't start).
+        /// The game's own type change window (TJobChangeCounter), opened by the type clerk's talk (talk_menus type-window, type_window.json; creator
+        /// 2026-11-22: 'it does not move us anywhere its just selections similar to shoping except it should allow us to change type and it will ask
+        /// us are we sure'). Kind 2 when it opens: every type of class_picks goes in its table (0113: that type's numbers for this character, so the
+        /// window compares them with the player's own) and its terms (1A07: the price, and which types it lists). Kind 3 after the player's Yes
+        /// (the game has checked the meseta itself): the type changes for change_price (BagFile.ChangeType: items, level, arts and each type's type
+        /// level stay, a weapon the new type can't wield comes out of the hands), and everyone here gets the new sheet in place (Lobby.TypeChanged).
+        /// Nothing moves the player. Only near a talker with a type-window choice in this place; elsewhere the window lists nothing.
         /// </summary>
-        List<Counters.Mission> TypeChangeMissions(Counters.Row counter, Character c)
+        void TypeWindowAsked(Session s, byte[] p)
         {
-            int job = BagFile.JobOf(c);
-            return Zones.ClassPicks.Select((p, i) => new Counters.Mission { Id = "type-" + p.Id, City = counter.City, Group = "Types", Rank = "C",
-                Title = p.Name, Location = "Guardians Colony", Orders = p.Text,
-                ClearText = p.Job == job && !c.ClassPending ? "Your type now." : "Costs " + p.ChangePrice + " Meseta.\nYou have " + c.Meseta + ".",
-                Counter = counter.Number, Order = i, Quest = p.Quest, RequiredLevel = p.Job == job && !c.ClassPending ? 9999 : 0,
-                EnemyLevel = -1, Difficulty = 1, PartyMin = 1, PartyMax = 1 }).ToList();
-        }
-
-        /// <summary>
-        /// Start on the type clerk's list: the character becomes that type for its change_price (class_picks), keeping its items, level, arts and
-        /// each type's type level (BagFile.ChangeType). Like the Type Counter, the counter hears 'not met' and stays open, the chat says what
-        /// happened, and leaving the counter sends the changed character and bag (ClassPicked). A character that never picked a type (ClassPending)
-        /// pays too and gets no starter gear here; its Type Counter in Your Room still gives that for free.
-        /// </summary>
-        void ChangeType(Session s, uint quest)
-        {
-            var pick = Zones.ClassPicks.FirstOrDefault(p => (uint)p.Quest == quest);
-            s.Conn.Send(MissionStartReply.Build(s.Lid, s.Gid, MissionNotMet));
-            if (pick == null) return;
+            const byte Opened = 2, Picked = 3;
+            byte kind = TypeWindowAsk.Kind(p);
+            uint arg = TypeWindowAsk.Arg(p);
             var c = s.Character;
-            if (BagFile.JobOf(c) == pick.Job && !c.ClassPending) { Lobby.Say(s, "You are already a " + pick.Name + "."); return; }
-            if (c.Meseta < pick.ChangePrice) { Lobby.Say(s, "Changing to " + pick.Name + " costs " + pick.ChangePrice + " Meseta. You have " + c.Meseta + "."); return; }
-            int before = BagFile.JobOf(c); string was = c.ClassPending ? "no type yet" : before < BagFile.JobNames.Length ? BagFile.JobNames[before] : "job " + before;
-            c.Meseta -= pick.ChangePrice;
-            var offHand = BagFile.ChangeType(c, pick.Job);
-            s.ClassPicked = true;           // leaving the counter sends the new block and bag (LeaveCounter)
+            if (c == null || s.Lobby == null || kind != Opened && kind != Picked)
+            {
+                Log.Info(s.Conn.Name + " 0110 kind " + kind + " arg " + arg + (s.Lobby == null ? " (not in a place)" : "") + ": not the type window, left alone");
+                return;
+            }
+            var place = s.Lobby.Map;
+            bool here = Counters.TalkNpcs.Any(n => n.Place == place.Id && Counters.TalkMenus.Any(m => m.Npc == n.Id && m.Does.Contains("type-window")));
+            int price = Zones.ClassPicks.Length > 0 ? Zones.ClassPicks.Max(x => x.ChangePrice) : 0;
+            int job = BagFile.JobOf(c);
+            if (kind == Opened)
+            {
+                var table = new byte[Counters.TypeWindowRows * 0x30];
+                var listed = new byte[Counters.TypeWindowRows];
+                foreach (var pick in Zones.ClassPicks.Where(x => x.Job >= 0 && x.Job < Counters.TypeWindowRows))
+                {
+                    var row = BagFile.TypeWindowRow(c, pick.Job, here);
+                    Buffer.BlockCopy(row, 0, table, pick.Job * row.Length, row.Length);
+                    listed[pick.Job] = here ? (byte)1 : (byte)0;
+                }
+                if (BagFile.NumbersAs(c, job) != null && job < Counters.TypeWindowRows && R.U32(table, job * 0x30) == 0)      // its own row, for the comparison
+                    Buffer.BlockCopy(BagFile.TypeWindowRow(c, job, false), 0, table, job * 0x30, 0x30);
+                s.Conn.Send(TypeWindowTable.Build(s.Lid, s.Gid, table));
+                s.Conn.Send(TypeWindowInfo.Build(s.Lid, s.Gid, (uint)price, here ? 0u : 1u, listed));
+                Log.Info(s.Conn.Name + " " + c.Name + " opened the type change window in " + place.Name + (here ? ": " + listed.Count(x => x != 0) + " types at " + price + " meseta" : ": no type clerk here, nothing listed"));
+                return;
+            }
+            var to = Zones.ClassPicks.FirstOrDefault(x => x.Job == (int)arg);
+            string refuse = !here ? "There's no type clerk here."
+                : to == null ? "That type can't be picked here."
+                : to.Job == job && !c.ClassPending ? "You are already a " + to.Name + "."
+                : c.Meseta < to.ChangePrice ? "Changing to " + to.Name + " costs " + to.ChangePrice + " Meseta. You have " + c.Meseta + "."
+                : null;
+            if (refuse != null)
+            {
+                Log.Info(s.Conn.Name + " " + c.Name + " picked type " + arg + " in the type change window: refused, " + refuse);
+                Lobby.Say(s, refuse);
+                s.Lobby.TypeChanged(s, new List<BagItem>());       // the game took its own word for it: its sheet goes back as it was
+                return;
+            }
+            string was = c.ClassPending ? "no type yet" : job < BagFile.JobNames.Length ? BagFile.JobNames[job] : "job " + job;
+            c.Meseta -= to.ChangePrice;
+            var offHand = BagFile.ChangeType(c, to.Job);
             storage.Save(s.Account);
-            Log.Info(s.Conn.Name + " " + c.Name + " changed type " + was + " -> " + pick.Name + " for " + pick.ChangePrice + " meseta (" + c.Meseta + " left)" + (offHand.Count > 0 ? "; out of hand: " + string.Join(", ", offHand) : ""));
-            Lobby.Say(s, "You are now a " + pick.Name + "! " + pick.ChangePrice + " Meseta paid, " + c.Meseta + " left.");
-            var progress = BagFile.ProgressOf(c);
-            Lobby.Say(s, pick.Name + " type level " + progress.Level + ".");
-            if (offHand.Count > 0) Lobby.Say(s, "A " + pick.Name + " can't wield " + string.Join(", ", offHand) + ": taken out of your hands, still in your bag.");
-            Lobby.Say(s, "Leave the counter to carry on.");
+            s.Lobby.TypeChanged(s, offHand);
+            Log.Info(s.Conn.Name + " " + c.Name + " changed type " + was + " -> " + to.Name + " for " + to.ChangePrice + " meseta (" + c.Meseta + " left) in the type change window" + (offHand.Count > 0 ? "; out of hand: " + string.Join(", ", offHand.Select(i => i.Name)) : ""));
+            Lobby.Say(s, "You are now a " + to.Name + "! " + to.ChangePrice + " Meseta paid, " + c.Meseta + " left. " + to.Name + " type level " + BagFile.ProgressOf(c).Level + ".");
+            if (offHand.Count > 0) Lobby.Say(s, "A " + to.Name + " can't wield " + string.Join(", ", offHand.Select(i => i.Name)) + ": taken out of your hands, still in your bag.");
             Melty.Pass("type-changed");
         }
 
@@ -1015,7 +1038,6 @@ namespace PsuServer.Servers
         {
             uint quest = MissionStartRequest.Quest(p);
             if (s.Counter?.List == "classes") { PickClass(s, quest); return; }
-            if (s.Counter?.List == "type-change") { ChangeType(s, quest); return; }
             if (s.Counter?.List == "guardians" && Counters.Guardians.Any(g => (uint)g.Quest == quest)) { SayLesson(s, quest); return; }
             var leader = LeaderInMission(s);
             if (leader != null && s.Counter != null)

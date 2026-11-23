@@ -134,23 +134,6 @@
    ],
    "purpose": "The GUARDIANS clerk's mission lists (talk_menus.json list:guardians-counter:<section>): opened by talking to her, one section at a time; no door",
    "source": "creator 2026-11-21: 'create a counter npc in front of me ... 1st option is missions with sub menu with these options story missions, event missions, trade-in missions. 2nd option would be to learn basics ... It should teach you on how types work for the game aka classes'; EMMY's last spot colony-5 (-0.3, 10, 104.6) facing 178, at the front of cg0005's desk (top y 19.4 at x -15..15, z 94-100; the clerk's pocket behind it y 11.1, x -20..20, z 34..84); creator 2026-11-22: 'its not considered a warp/mission counter per say. It's supposed to be a npc counter with the options' (on 0.6.189's walk-in GUARDIANS counter): the walk-in door removed, the clerk opens it"
-  },
-  {
-   "id": "type-change",
-   "counter": 116,
-   "city": "Clyez City",
-   "missions_from": 116,
-   "open": true,
-   "list": "type-change",
-   "name": "GUARDIANS\nType Change",
-   "text": "Change your type.\nItems and levels\nstay with you.",
-   "background": 0,
-   "cursor": [
-    640,
-    425
-   ],
-   "purpose": "The type clerk's list in Guardians Colony 5: every type of class_picks with its change_price; picking one changes an existing character's type for that meseta (GameProtocolServer.ChangeType). Opened by talking to her (talk_menus type-main, counter:door-type-change)",
-   "source": "creator 2026-11-22: 'add a lady behind her npc counter, it faces the opposite direction from her at the desk. It is a change type(class) npc. It allows the player to change there class from any class there currently on for meseta. You should notice in the code something for this as well.'; counter 116 (Parum GUARDIANS in ref/egs/priv/counters, unused here). The beta has TObjColliJobCounter (object type 47, 0x38 bytes of settings, 821206A8), but its methods are the plain counter's (only the settings reader 8212B868 is its own), so no window of its own was found; the server's class list (0.6.82's Type Counter) does it"
   }
  ]
 }

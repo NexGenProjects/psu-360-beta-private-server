@@ -1,0 +1,66 @@
+{
+ "sheet": "type_window",
+ "about": "The game's own type change window (TJobChangeCounter, 823874E0) opened from an NPC's talk (talk_menus does 'type-window'; creator 2026-11-22: 'it does not move us anywhere its just selections similar to shoping except it should allow us to change type and it will ask us are we sure. It will also show a visual of the class for its weapons types as well. You should notice it in the code somewhere.'). The beta opens it only from a window callback (WindowConvert callback 125 = 82279F98 -> 823878F0, mode 1), and no script call reaches it, so the game patch (tools/type_patch.py) points an unused script call at a few instructions that open it, and has the window's close give the player's controls back (the talk keeps them off while it is open). One row = one number or game address.",
+ "columns": [
+  "id",
+  "value",
+  "meaning",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "syscall",
+   "value": 141,
+   "meaning": "The script call the talk uses to open the window. Its slot in the call table is repointed at the open code",
+   "source": "adv.mainmenu_disable (EGS egs_script_lexer.xrl), 82741710 + (141-100) x 12 = 827418FC holds 821F29F8, a bare blr: nothing in the beta uses it"
+  },
+  {
+   "id": "syscall_table",
+   "value": "0x82741710",
+   "meaning": "The game's script call table: {function, 0, 0} for calls 100 up",
+   "source": "MODLOG 0.6.190 (822EBFB4 builds it, 825A4350)"
+  },
+  {
+   "id": "opener",
+   "value": "0x823878F0",
+   "meaning": "Makes the type change window in mode 1 (the menu's way) and returns its window, or -1",
+   "source": "823878F0: TJobChangeCounter 0x808 bytes, 823874E0(.., 1), kept in 8290E8C4; 82279F98 (callback 125) calls it, then 8227FAD0(2)"
+  },
+  {
+   "id": "pad_on",
+   "value": "0x8223F430",
+   "meaning": "Gives one hold on the player's controls back (r3 -1); the talk's pad_off took one",
+   "source": "syscall 159 player.pad_on = 82115888: li r3,-1; b 8223F430; the hold count is the byte 828F93C8, never below 0"
+  },
+  {
+   "id": "close_hook",
+   "value": "0x82387240",
+   "meaning": "The window's destructor, right after its mode branches: redirected to the close code, which runs the instruction it replaced and comes back",
+   "source": "823871A0 (TJobChangeCounter dtor): 82387240 lis r10,-0x7D6F (0x3D408291), then clears 8290E8C4 and frees"
+  },
+  {
+   "id": "close_hook_word",
+   "value": "0x3D408291",
+   "meaning": "The instruction at close_hook, run by the close code",
+   "source": "lis r10,-0x7D6F at 82387240"
+  },
+  {
+   "id": "code_address",
+   "value": "0x82706100",
+   "meaning": "Where the open and close code goes: unused space after the PSFD00 code section",
+   "source": "PSFD00 82700400 + 0x5CC4 ends 827060C4, all zero to the page end 82707000 (run_speed uses the gap after .text)"
+  },
+  {
+   "id": "flag_address",
+   "value": "0x82974C10",
+   "meaning": "One byte: 1 while a window the talk opened is up, so only that window gives the controls back",
+   "source": "unused end of .data (ends 82974B7C), after run_speed's 16 bytes at 82974C00"
+  },
+  {
+   "id": "rows",
+   "value": 16,
+   "meaning": "Rows in the window's table (0113) and its Listed bytes (1A07)",
+   "source": "822184E0 swaps 16 rows of 0x30; 82387268 lists 0x10 rows online (3 offline)"
+  }
+ ]
+}

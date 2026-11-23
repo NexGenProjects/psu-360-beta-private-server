@@ -27,7 +27,7 @@ namespace PsuServer.Generated
         public static readonly TalkNpc[] TalkNpcs =
         {
             new TalkNpc { Id = "guardians-clerk", Place = "colony-5", LobbyNpc = "npc-guardians", Greeting = "Welcome to the GUARDIANS counter.\nHow can I help you?", Menu = "guardians-main", Talk = 0, Model = 128, X = 0.0f, Y = 11.1f, Z = 72.0f, Ry = 0.0f, Radius = 40.0f, CounterDoors = new string[] {  }, CounterTalk = new string[][] {  } },
-            new TalkNpc { Id = "type-clerk", Place = "colony-5", LobbyNpc = "npc-type-change", Greeting = "Welcome to the Type Counter.\nI can change your type\nfor a fee.", Menu = "type-main", Talk = 1, Model = 117, X = 0.0f, Y = 11.1f, Z = 33.0f, Ry = 180.0f, Radius = 30.0f, CounterDoors = new string[] { "door-type-change" }, CounterTalk = new string[][] { new string[] { "Here are the types.\nYour items and levels stay\nwith you." } } },
+            new TalkNpc { Id = "type-clerk", Place = "colony-5", LobbyNpc = "npc-type-change", Greeting = "Welcome to the Type Counter.\nI can change your type\nfor a fee.", Menu = "type-main", Talk = 1, Model = 117, X = 0.0f, Y = 11.1f, Z = 33.0f, Ry = 180.0f, Radius = 30.0f, CounterDoors = new string[] { "type-window" }, CounterTalk = new string[][] { new string[] { "Here are the types.\nYour items and levels stay\nwith you." } } },
         };
         /// <summary>sheets/talk_menus.json: the choice windows a talking NPC shows. Labels[i] does Does[i] (menu:, list:, lesson:, leave).</summary>
         public sealed class TalkMenu { public string Id, Npc, Question, Back; public string[] Labels, Does; }
@@ -36,8 +36,10 @@ namespace PsuServer.Generated
             new TalkMenu { Id = "guardians-main", Npc = "guardians-clerk", Question = "How can I help you?", Back = "leave", Labels = new string[] { "Missions", "Learn the basics", "Leave" }, Does = new string[] { "menu:guardians-missions", "menu:guardians-basics", "leave" } },
             new TalkMenu { Id = "guardians-missions", Npc = "guardians-clerk", Question = "Which missions?", Back = "menu:guardians-main", Labels = new string[] { "Story missions", "Event missions", "Trade-in missions", "Back" }, Does = new string[] { "list:guardians-counter:story", "list:guardians-counter:event", "list:guardians-counter:trade-in", "menu:guardians-main" } },
             new TalkMenu { Id = "guardians-basics", Npc = "guardians-clerk", Question = "Which lesson?", Back = "menu:guardians-main", Labels = new string[] { "What are types?", "Hunter", "Ranger", "Force", "Type levels", "Photon art limits", "Picking your type", "Back" }, Does = new string[] { "lesson:what-are-types", "lesson:hunter", "lesson:ranger", "lesson:force", "lesson:type-levels", "lesson:art-limits", "lesson:picking-a-type", "menu:guardians-main" } },
-            new TalkMenu { Id = "type-main", Npc = "type-clerk", Question = "What would you like?", Back = "leave", Labels = new string[] { "Change type", "Leave" }, Does = new string[] { "counter:door-type-change", "leave" } },
+            new TalkMenu { Id = "type-main", Npc = "type-clerk", Question = "What would you like?", Back = "leave", Labels = new string[] { "Change type", "Leave" }, Does = new string[] { "type-window", "leave" } },
         };
+        /// <summary>sheets/type_window.json: the script call that opens the type change window of the game, and the rows of its table.</summary>
+        public const int TypeWindowSyscall = 141, TypeWindowRows = 16;
         public static Row[] Rows =
         {
             new Row { Id = "linear-line", City = "Clyez City", Name = "Clyez City\nLinear Line Platform", Text = "Take the Linear Line\nfrom this platform for\nmissions inside the\nGUARDIANS colony.", List = "missions", Number = 0, MissionsFrom = 0, Background = 0, CursorX = 640, CursorY = 425 },
@@ -47,7 +49,6 @@ namespace PsuServer.Generated
             new Row { Id = "transfer-terminal", City = "Clyez City", Name = "Transfer Terminal\nMission Counter", Text = "Missions from the\nTransfer Terminal.", List = "missions", Number = 3, MissionsFrom = 3, Background = 0, CursorX = 640, CursorY = 425 },
             new Row { Id = "neudaiz-counter", City = "Neudaiz", Name = "Neudaiz\nMission Counter", Text = "Missions on\nNeudaiz.", List = "missions", Number = 4, MissionsFrom = 4, Background = 3, CursorX = 640, CursorY = 425 },
             new Row { Id = "guardians-counter", City = "Clyez City", Name = "GUARDIANS\nCounter", Text = "Missions and lessons\nfor GUARDIANS.", List = "guardians", Number = 20, MissionsFrom = 20, Background = 0, CursorX = 640, CursorY = 425 },
-            new Row { Id = "type-change", City = "Clyez City", Name = "GUARDIANS\nType Change", Text = "Change your type.\nItems and levels\nstay with you.", List = "type-change", Number = 116, MissionsFrom = 116, Background = 0, CursorX = 640, CursorY = 425 },
         };
         public static Mission[] Missions =
         {

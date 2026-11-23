@@ -1,6 +1,6 @@
 {
  "sheet": "talk_npcs",
- "about": "People you talk to (the game's Talk). One row = one NPC: a TObjNpc (class 2 type 18, params: u16 model, u16 talk number at +2 (the object keeps it at +0x248), f32 talk radius, f32 walk radius, u8 can walk +0xC, u8 can talk +0x10). Talking runs the zone script's EVENT.coli_unit<map>_npc<talk> (format 8202F430, built by 82306FC8, queued by the script manager's method +0x14 from TObjNpc 82124F50); entr_unit<map> turns talking on with npc.talk_on (syscall 324, 822F4E00 -> 82124F30 sets +0x224 bit 2). The event: player.pad_off (158), a bubble over the NPC (mes.fukidasi_npc 102: push 0, 0, 0, text, 0.6, 0.3, talk; then 0x56, which in the game's interpreter 825A5C58 (TQuestScript vtable 8202CE44 +0xC) suspends the script until the window closes, 825A3A50 with wait 1), then the menu's choices (talk_menus.json), then player.pad_on (159) and npc.coli_end (343). Texts go in the zone's text.bin. lobby_npc: the Lobby editor's NPC (PSU-Lobbies NPCs _id) whose spot, facing and model are used when the database has it; otherwise pos, ry and model here. talk: the number the events are named by (0-999, unique in the place). radius: how near a player must be to talk. greeting: the first bubble. menu: the first window (talk_menus.json). counter_lines: [door, [bubbles]] pairs: what the NPC says before a menu choice counter:<door> moves the player into that hidden counter door (doors.json, in the NPC's place).",
+ "about": "People you talk to (the game's Talk). One row = one NPC: a TObjNpc (class 2 type 18, params: u16 model, u16 talk number at +2 (the object keeps it at +0x248), f32 talk radius, f32 walk radius, u8 can walk +0xC, u8 can talk +0x10). Talking runs the zone script's EVENT.coli_unit<map>_npc<talk> (format 8202F430, built by 82306FC8, queued by the script manager's method +0x14 from TObjNpc 82124F50); entr_unit<map> turns talking on with npc.talk_on (syscall 324, 822F4E00 -> 82124F30 sets +0x224 bit 2). The event: player.pad_off (158), a bubble over the NPC (mes.fukidasi_npc 102: push 0, 0, 0, text, 0.6, 0.3, talk; then 0x56, which in the game's interpreter 825A5C58 (TQuestScript vtable 8202CE44 +0xC) suspends the script until the window closes, 825A3A50 with wait 1), then the menu's choices (talk_menus.json), then player.pad_on (159) and npc.coli_end (343). Texts go in the zone's text.bin. lobby_npc: the Lobby editor's NPC (PSU-Lobbies NPCs _id) whose spot, facing and model are used when the database has it; otherwise pos, ry and model here. talk: the number the events are named by (0-999, unique in the place). radius: how near a player must be to talk. greeting: the first bubble. menu: the first window (talk_menus.json). counter_lines: [door, [bubbles]] pairs: what the NPC says before a menu choice counter:<door> moves the player into that hidden counter door (doors.json, in the NPC's place). A counter_lines pair named 'type-window' instead of a door: what the NPC says before a type-window choice opens the game's type change window (type_window.json).",
  "columns": [
   "id",
   "place",
@@ -53,14 +53,14 @@
    "menu": "type-main",
    "counter_lines": [
     [
-     "door-type-change",
+     "type-window",
      [
       "Here are the types.\nYour items and levels stay\nwith you."
      ]
     ]
    ],
    "purpose": "The type clerk behind the GUARDIANS clerk, at the back of Guardians Colony 5's round desk, facing the other way (180): players talk to her from the floor behind the desk (z <= 12) and change their type for meseta",
-   "source": "creator 2026-11-22: 'add a lady behind her npc counter, it faces the opposite direction from her at the desk. It is a change type(class) npc. It allows the player to change there class from any class there currently on for meseta. You should notice in the code something for this as well.'; model 117 (human woman, black hair, blue outfit, clerk moves; worn by no one else); the pocket's back at x 0 starts at z ~28 (desk top 19.4 at z 20-25), so z 33 with a 30 radius reaches players behind the desk (z ~5-12) and not those at the front (z 105)"
+   "source": "creator 2026-11-22: 'add a lady behind her npc counter, it faces the opposite direction from her at the desk. It is a change type(class) npc. It allows the player to change there class from any class there currently on for meseta. You should notice in the code something for this as well.'; model 117 (human woman, black hair, blue outfit, clerk moves; worn by no one else); the pocket's back at x 0 starts at z ~28 (desk top 19.4 at z 20-25), so z 33 with a 30 radius reaches players behind the desk (z ~5-12) and not those at the front (z 105); creator 2026-11-22: 'it does not move us anywhere its just selections similar to shoping ... it will ask us are we sure': her Change type opens the game's own type change window where the player stands"
   }
  ]
 }

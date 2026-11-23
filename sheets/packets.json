@@ -4474,6 +4474,125 @@
       "swap": "82218568",
       "verified": "static",
       "notes": "The answer to a grind (C2S 0105 action 8 sent by 82246628 from the grind menu's confirm 82359540: +0x34 the material's slot, +0x37 the weapon's slot, +0x38 the material's id). It goes as 0106 (creator 2026-11-14, 'its hanging and not showing the progress bar'): 0105's handler 82236888 has no case 0xD and drops it, which left the menu in state 8 (grindwatch: 8 and never 9); 0106's handler 82236D90 sends action 0xD to 82237A28 for a character whose +0x1C & 0x4000400 is set (the player's is 0x02010D00). MaterialId and the weapon (Weapon's first word) must be in the bag; Success != 0 copies Weapon's 0x20 bytes over the weapon's item data (id, code, count, then its 0x14 bytes). 0106's unpacker is 82217EA8 (xex/swaps.tsv), not 0105's 82218568: it swaps +0x38 and runs 822057E0 on +0x3C, so Weapon goes as a bag entry does (id and count little-endian, code bytes as they are, the tail's first three u16s little-endian; BagFile.WireBlock). 0.6.137-0.6.139 sent it big-endian: the id came out 0x76100000, no such item, and 82237A28 played the failure (823594A0(0)), deleting the game's copy. Then 823594A0 runs the bar (822C2878, state 9 success / 10 failure, the grinding sound every 10 ticks) and shows the result; 82359978 removes the material from the game's bag"
+    },
+    {
+      "id": "type-window-ask",
+      "server": "game",
+      "dir": "C2S",
+      "cmd": "0110",
+      "name": "TypeWindowAsk",
+      "size": 60,
+      "channel": 2,
+      "fields": [
+        {
+          "name": "Kind",
+          "off": 52,
+          "type": "u8",
+          "value": "read"
+        },
+        {
+          "name": "Arg",
+          "off": 56,
+          "type": "u32",
+          "value": "read"
+        }
+      ],
+      "client_handler": "82245E98",
+      "swap": "822181B0",
+      "verified": "static",
+      "notes": "The game's own type change window (TJobChangeCounter 823874E0) asks through the player's sender (vtable 8201CD1C +0xF4 82243200 / +0xF8 82243218 -> +0x248 82245E98, packet 82245AE0): Kind 2 when it opens (82386F80, Arg 0): send the type table (0113) and the price (1A07); Kind 3 after Yes on its confirm (823873E8 -> 82279AB8, Arg = the type picked, its +0x5B4), sent only when the game's own meseta (player +0x568) covers the price; the game then shows its 'changed' message (WindowText 0xD/4/0x1A) and closes. +0x2C the sender's gid (+0x338), +0x30 its lid"
+    },
+    {
+      "id": "type-window-table",
+      "server": "game",
+      "dir": "S2C",
+      "cmd": "0113",
+      "name": "TypeWindowTable",
+      "size": 820,
+      "channel": 3,
+      "fields": [
+        {
+          "name": "Lid",
+          "off": 8,
+          "type": "u16",
+          "value": "arg"
+        },
+        {
+          "name": "DestType",
+          "off": 28,
+          "type": "u32be",
+          "value": "0x11300"
+        },
+        {
+          "name": "DestGid",
+          "off": 32,
+          "type": "u32",
+          "value": "arg"
+        },
+        {
+          "name": "Table",
+          "off": 52,
+          "type": "bytes",
+          "value": "arg",
+          "len": 768
+        }
+      ],
+      "client_handler": "822365A8",
+      "swap": "822184E0",
+      "verified": "static",
+      "notes": "The type change window's table: 16 rows of 0x30 copied to TJobChangeCounter +0x2B0 (82387088), +0x5B0 = 1. Row (82217798 swaps): +0 u32 nonzero = may be picked (82387680; 0 shows window 0x1B), +0x14 the type's numbers (82217690: u32, u16 HP, u16, then 8 u16 in the stat table's order ATP DFP ATA EVP STA - TP MST); the window's comparison (82386C08, TJobChangeCompParam) shows HP ATP ATA TP DFP EVP MST STA of the player's type row against the highlighted one; +0x2C u16, +0x2E u16 (TypeWindow writes the type level and its points)"
+    },
+    {
+      "id": "type-window-info",
+      "server": "game",
+      "dir": "S2C",
+      "cmd": "1A07",
+      "name": "TypeWindowInfo",
+      "size": 72,
+      "channel": 3,
+      "fields": [
+        {
+          "name": "Lid",
+          "off": 8,
+          "type": "u16",
+          "value": "arg"
+        },
+        {
+          "name": "DestType",
+          "off": 28,
+          "type": "u32be",
+          "value": "0x11300"
+        },
+        {
+          "name": "DestGid",
+          "off": 32,
+          "type": "u32",
+          "value": "arg"
+        },
+        {
+          "name": "Price",
+          "off": 48,
+          "type": "u32",
+          "value": "arg"
+        },
+        {
+          "name": "Refused",
+          "off": 52,
+          "type": "u32",
+          "value": "arg"
+        },
+        {
+          "name": "Listed",
+          "off": 56,
+          "type": "bytes",
+          "value": "arg",
+          "len": 16
+        }
+      ],
+      "client_handler": "82357BD8",
+      "swap": "8221A970",
+      "verified": "static",
+      "notes": "The type change window's terms (82357BD8 -> TJobChangeCounter): Price -> +0x5B8 (the confirm's 'N Meseta', WindowText 0xD/4/0x1B, and the meseta check 823873E8: too little shows window 0x2B), Refused 0 -> +0x5BC 1 = changes allowed (state 2), else every pick shows 0x19 (state 3); Listed: one byte per type (job 0-15) -> +0x5F8, the list (82387AD0) shows only types whose byte isn't 0, each with its name (text 0xB/0/0x25 + job) and the player's own type level (player +0x584 + 4 x job). The list opens only after both 0113 and this"
     }
   ]
 }

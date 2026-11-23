@@ -264,6 +264,10 @@ for n in talk_npcs['rows']:
         n['counter_lines'] = []
     for pair in n['counter_lines']:
         door = next((d for d in doors['rows'] if isinstance(pair, list) and len(pair) == 2 and d['id'] == pair[0]), None)
+        if isinstance(pair, list) and len(pair) == 2 and pair[0] == 'type-window':      # what it says before the game's type change window opens
+            for i, page in enumerate(pair[1]):
+                bubble_ok(page, 'talk_npcs / %s / counter_lines type-window %d' % (n['id'], i + 1))
+            continue
         if not door or door['place'] != n['place'] or not any(c['counter'] == door['counter'] for c in counters['rows']):
             problems.append('talk_npcs / %s / counter_lines: %s is not a counter door in %s' % (n['id'], pair[0] if isinstance(pair, list) and pair else pair, n['place']))
             continue
@@ -296,6 +300,8 @@ for m in talk_menus['rows']:
                 elif sum(1 for d in doors['rows'] if d['place'] == door['place'] and d['counter'] == door['counter'] and d['entry'] == door['entry']) > 1:
                     problems.append(where + ': door %s shares its entry with another door to the same counter' % door['id'])
                 continue
+        if does == 'type-window':
+            continue
         if kind == 'counter':
             npc = next((n for n in talk_npcs['rows'] if n['id'] == m['npc']), None)
             door = next((d for d in doors['rows'] if d['id'] == rest), None)
@@ -305,9 +311,44 @@ for m in talk_menus['rows']:
                 continue
             problems.append(where + ': counter:%s needs a counter door in %s (doors.json)' % (rest, npc and npc['place']))
             continue
-        problems.append(where + ': "%s" is not menu:<talk_menus id>, list:<guardians counter>:<section>, counter:<door>, lesson:<lesson id> or leave' % does)
+        problems.append(where + ': "%s" is not menu:<talk_menus id>, list:<guardians counter>:<section>, counter:<door>, type-window, lesson:<lesson id> or leave' % does)
 picks = load('class_picks.json')
 check_columns(picks, 'class_picks')
+# the game's type change window (type_window.json): one price for every type, its patch fits and lands where the beta's code is as expected
+if len({r.get('change_price') for r in picks['rows']}) > 1:
+    problems.append('class_picks / change_price: the type change window shows one price for every type; make them all the same')
+tw = load('type_window.json')
+check_columns(tw, 'type_window')
+twv = {r['id']: r['value'] for r in tw['rows']}
+for key in ('syscall', 'syscall_table', 'opener', 'pad_on', 'close_hook', 'close_hook_word', 'code_address', 'flag_address', 'rows'):
+    if key not in twv or twv[key] in ('', None):
+        problems.append('type_window / %s: missing' % key)
+if not any(r['job'] < twv.get('rows', 0) for r in picks['rows']) or any(r['job'] >= twv.get('rows', 0) for r in picks['rows']):
+    problems.append('type_window / rows: every class_picks job must fit the %s rows of the window' % twv.get('rows'))
+try:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import type_patch
+    type_patch.rows(tw)
+except SystemExit as e:
+    problems.append(str(e))
+except Exception as e:
+    problems.append('type_window: the patch does not build (%s)' % e)
+pe = os.path.join(os.path.expanduser('~'), 'psu-work', 'xex', 'psu_demo.pe')
+if os.path.exists(pe):
+    import struct
+    img = open(pe, 'rb').read()
+    word = lambda a: struct.unpack('>I', img[a - 0x82000000:a - 0x82000000 + 4])[0]
+    try:
+        slot = int(twv['syscall_table'], 16) + (twv['syscall'] - 100) * 12
+        if word(slot) != 0x821F29F8:
+            problems.append('type_window / syscall: call %d is not the unused one (its slot holds %08X, not the bare blr 821F29F8)' % (twv['syscall'], word(slot)))
+        if word(int(twv['close_hook'], 16)) != int(twv['close_hook_word'], 16):
+            problems.append('type_window / close_hook_word: the game has %08X there' % word(int(twv['close_hook'], 16)))
+        code = int(twv['code_address'], 16)
+        if any(word(a) for a in range(code, code + 0x100, 4)) or word(int(twv['flag_address'], 16)):
+            problems.append('type_window / code_address, flag_address: not free in the game')
+    except (KeyError, ValueError, TypeError) as e:
+        problems.append('type_window: bad value (%s)' % e)
 class_jobs = {r['job'] for r in load('class_stats.json')['rows']}
 cap_jobs = {r['job'] for r in load('art_caps.json')['rows']}
 rank_jobs = {r['job'] for r in load('weapon_ranks.json')['rows']}

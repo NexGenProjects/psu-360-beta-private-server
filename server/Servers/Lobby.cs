@@ -677,15 +677,34 @@ namespace PsuServer.Servers
             for (int i = 0; i < shown.Length; i++) W.U16(b, at + 6 + i * 2, (ushort)shown[i]);
         }
 
+        /// <summary>
+        /// A type change in the type change window (GameProtocolServer.TypeWindowAsked): the player's new sheet goes to everyone here in place, as a
+        /// class level up's does (010D; the job byte is character +0x42, the player's +0x4F2), their HP fills to the new type's, each weapon the new
+        /// type can't wield comes out of their hands as an unequip would (0105 action 2), and their meseta goes again (0115). Nobody moves.
+        /// </summary>
+        public void TypeChanged(Session s, List<BagItem> offHand)
+        {
+            List<Session> all;
+            lock (gate) all = players.ToList();
+            foreach (var item in offHand)
+            {
+                int slot = s.Character.Items.IndexOf(item);
+                if (slot < 0) continue;
+                foreach (var o in all) o.Conn.Send(ItemActionReply.Build(o.Lid, o.Gid, s.Gid, s.Lid, (byte)slot, ActUnequip, 0, 0, (uint)item.Id, new byte[BagFile.EquipBytes]));
+            }
+            ClassLevelUp(s, all, false);
+            SendMoney(s);
+        }
+
         /// <summary>A class level up: the player's new sheet goes to everyone here, and their HP fills, as a level up does.</summary>
-        void ClassLevelUp(Session o, List<Session> all)
+        void ClassLevelUp(Session o, List<Session> all, bool levelUp = true)
         {
             int hp = BagFile.NumbersOf(o.Character).Hp;
             Fighter f;
             lock (gate) if (fighters.TryGetValue(o.Lid, out f)) f.Hp = f.MaxHp = hp;
             foreach (var to in all)
                 to.Conn.Send(PlayerUpdate.Build(to.Lid, to.Gid, o.Gid, o.Lid, o.Lid, R.Bytes(PlayerBlock(o), CharOff, PlayerUpdate.BlockSize)));
-            Log.Info(o.Character.Name + " reached class level " + BagFile.ProgressOf(o.Character).Level);
+            if (levelUp) Log.Info(o.Character.Name + " reached class level " + BagFile.ProgressOf(o.Character).Level);
         }
 
         /// <summary>An item lands on the floor and everyone here sees it. A little scatter keeps several apart.

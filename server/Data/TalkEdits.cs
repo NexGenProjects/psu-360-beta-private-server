@@ -103,6 +103,7 @@ namespace PsuServer.Data
             if (does == "leave") return null;
             if (p.Length == 2 && p[0] == "menu") return menus.Contains(p[1]) ? null : "no window " + p[1];
             if (p.Length == 2 && p[0] == "lesson") return LessonPages(npc.Id, p[1]) != null ? null : "no lesson " + p[1];
+            if (does == "type-window") return null;
             if (p.Length == 2 && p[0] == "counter")
             {
                 var door = Zones.Doors.FirstOrDefault(d => d.Id == p[1] && d.Place == npc.Place);
@@ -114,7 +115,7 @@ namespace PsuServer.Data
                 var door = section == null ? null : Zones.Doors.FirstOrDefault(d => d.Id == section.Door && d.Place == npc.Place);
                 return door != null && Counters.Rows.Any(r => r.Id == p[1] && r.Number == door.Counter) ? null : "no mission list " + p[1] + ":" + p[2] + " here";
             }
-            return "\"" + does + "\" isn't leave, menu:, lesson:, list: or counter:";
+            return "\"" + does + "\" isn't leave, menu:, lesson:, list:, counter: or type-window";
         }
 
         static List<Dictionary<string, object>> Docs(Dictionary<string, object> d, string k) =>

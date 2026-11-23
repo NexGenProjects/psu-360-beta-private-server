@@ -102,10 +102,19 @@ namespace PsuServer.Data
         public sealed class Numbers { public int Hp, LevelExp, NextExp; public int[] Stats; }
 
         /// <summary>HP and stats at a character's level: level row x class rate x race rate / 10000 (823DE670).</summary>
-        public static Numbers NumbersOf(Character c)
+        public static Numbers NumbersOf(Character c) { return NumbersOf(c, ClassOf(c)); }
+
+        /// <summary>The numbers this character would have as another type (the type change window's comparison), or null when that type has no class_stats row for its race and sex.</summary>
+        public static Numbers NumbersAs(Character c, int job)
+        {
+            var block = System.Convert.FromBase64String(c.Block);
+            var row = Zones.Classes.FirstOrDefault(r => r.Race == block[RaceAt] && r.Sex == block[SexAt] && r.Job == job);
+            return row == null ? null : NumbersOf(c, row);
+        }
+
+        static Numbers NumbersOf(Character c, Zones.ClassRow row)
         {
             const int HpAt = 1, FirstStatAt = 2, RateScale = 10000;
-            var row = ClassOf(c);
             var levels = Zones.Levels[row.Race * 2 + row.Sex];
             var level = levels[c.Level - 1];
             var classLevel = ClassLevelOf(c, row.Job);         // the class level's rates take the place of class level 1's
@@ -214,19 +223,33 @@ namespace PsuServer.Data
         /// Weapons in hand the new type can't wield (the item's class bits and weapon_ranks, as Describe's usableBy) are taken out of its
         /// hands and stay in the bag. Returns their names.
         /// </summary>
-        public static List<string> ChangeType(Character c, int job)
+        public static List<BagItem> ChangeType(Character c, int job)
         {
             var block = System.Convert.FromBase64String(c.Block);
             block[JobAt] = (byte)job;
             c.Block = System.Convert.ToBase64String(block);
             c.ClassPending = false;             // creator 2026-11-22: 'it just changes your class it does not give items' (no starter fill here either)
-            var off = new List<string>();
-            foreach (var w in c.Items.Where(i => i.Type == WeaponType && i.Equipped != 0 && !CanWield((uint)i.Code, job)))
-            {
-                w.Equipped = 0;
-                off.Add(w.Name);
-            }
+            var off = c.Items.Where(i => i.Type == WeaponType && i.Equipped != 0 && !CanWield((uint)i.Code, job)).ToList();
+            foreach (var w in off) w.Equipped = 0;
             return off;
+        }
+
+        /// <summary>
+        /// One row of the type change window's table (0113, 0x30 bytes, little-endian as the game swaps it in 82217798): +0 1 = may be picked,
+        /// +0x14 the type's numbers {u32 0, u16 HP, u16 0, 8 x u16 in the stat table's order}, +0x2C the type level, +0x2E its points.
+        /// </summary>
+        public static byte[] TypeWindowRow(Character c, int job, bool pickable)
+        {
+            const int Size = 0x30, PickableAt = 0, NumbersAt = 0x14, HpAt = NumbersAt + 4, StatsAt = NumbersAt + 8, LevelAt = 0x2C, PointsAt = 0x2E;
+            var b = new byte[Size];
+            var n = NumbersAs(c, job);
+            if (n == null) return b;
+            W.U32(b, PickableAt, pickable ? 1u : 0u);
+            W.U16(b, HpAt, (ushort)Math.Min(n.Hp, ushort.MaxValue));
+            for (int i = 0; i < n.Stats.Length && i < 8; i++) W.U16(b, StatsAt + i * 2, (ushort)Math.Min(n.Stats[i], ushort.MaxValue));
+            W.U16(b, LevelAt, (ushort)(ClassLevelOf(c, job)?.Level ?? 1));
+            W.U16(b, PointsAt, (ushort)ClassPointsOf(c, job));
+            return b;
         }
 
         /// <summary>Whether a type may wield a weapon: its class bits (item detail +0xC) and the type's rank for the weapon's family (weapon_ranks).</summary>

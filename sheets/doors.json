@@ -451,54 +451,6 @@
    "only": "always",
    "purpose": "Hidden GUARDIANS counter door for the trade-in list, in the clerk's closed-off space behind Guardians Colony 5's desk (x -20..20, z 34..84), out of players' reach: the clerk's talk menu moves the player into it (player.set_pos), and the game runs the counter as from any counter door. Leaving the counter puts them back at the desk front, facing her",
    "source": "creator 2026-11-22 on 0.6.190: 'story missions warp us to an empty room is that intented?', then 'the go to counter is supposed to open the counter window. You might have to put the counter somewhere away from the player in the map for this clerk'. 0.6.190's 0807 (player.change_unit) loaded the counter place but the game never opened its window: it builds the counter only for a move aimed at quest 0x7FFFFFFF (82306110 sends 0811 then), which only a counter door (TObjColliGoalWithEvent kind 1, 8211FB60 -> script manager +0x2C -> +0x100 82306A28) asks for; no script call does; creator 2026-11-22 on 0.6.191: 'its working, now make it where the camera does not zoom into the counter like its a mission warp': camera_move [0, 0, 0] (was the counter doors' [0, 30, -150]), so the camera stays put"
-  },
-  {
-   "id": "door-type-change",
-   "place": "colony-5",
-   "pos": [
-    0.0,
-    11.1,
-    58.0
-   ],
-   "rot": [
-    0.0,
-    180.0,
-    0.0
-   ],
-   "counter": 116,
-   "entry": 13,
-   "anim": 1,
-   "box": [
-    10.0,
-    6.0,
-    30.0,
-    6.0
-   ],
-   "move": [
-    0.0,
-    0.0,
-    10.0
-   ],
-   "camera_box": [
-    0.0,
-    150.0,
-    20.0,
-    150.0
-   ],
-   "camera_move": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "back": [
-    0.0,
-    10.0,
-    6.0
-   ],
-   "back_dir": 0.0,
-   "only": "always",
-   "purpose": "Hidden Type Change counter door in the clerks' closed-off space inside Guardians Colony 5's round desk (y 11.1, x -20..20, z 28..92), between the GUARDIANS clerk (z 72) and the section doors (z 45), out of players' reach: the type clerk's talk menu moves the player into it (player.set_pos). Leaving the counter puts them back behind the desk (z 6), facing her",
-   "source": "creator 2026-11-22: 'add a lady behind her npc counter, it faces the opposite direction from her at the desk. It is a change type(class) npc. It allows the player to change there class from any class there currently on for meseta. You should notice in the code something for this as well.'; cg0005 collision.ynr (nbl chunk pos 0x7F340): at x 0 desk top y 19.4 at z 20-25 and 95-100, pocket y 11.1 z 28-92, floor y 10 at z <= 12 and >= 105"
   }
  ]
 }

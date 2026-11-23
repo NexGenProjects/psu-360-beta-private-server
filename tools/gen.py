@@ -7,6 +7,7 @@ One sheet row -> one generated piece of code:
   bullets.json     -> one kind of gun per row (tools/bullets.py)        -> server/Generated/Zones.g.cs
   photon_arts.json -> one art per row (tools/photon_arts.py)            -> server/Generated/Zones.g.cs
   run_speed.json   -> the run's code and hook (tools/run_patch.py)      -> two more Xenia patch entries
+  type_window.json -> the type change window from a talk (tools/type_patch.py) -> three more Xenia patch entries, Counters.TypeWindow*
   xenia_launch.json-> one emulator flag per row                        -> server/Generated/XeniaLaunch.g.cs
   xenia_api.json   -> one HTTP route per row                           -> server/Generated/XeniaApi.g.cs
   zones.json       -> one lobby map per row                            -> server/Generated/Zones.g.cs
@@ -52,6 +53,7 @@ usage: python -I tools/gen.py   (run from the project root; run tools/preflight.
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import run_patch
+import type_patch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHEETS = os.path.join(ROOT, 'sheets')
@@ -179,7 +181,7 @@ def gen_systems():
 
 
 def patch_rows():
-    return load('game_patch.json')['rows'] + run_patch.rows(load('run_speed.json'))
+    return load('game_patch.json')['rows'] + run_patch.rows(load('run_speed.json')) + type_patch.rows(load('type_window.json'))
 
 
 def bullet_row(r):
@@ -521,7 +523,10 @@ def gen_counters():
     for r in load('talk_menus.json')['rows']:
         out.append('            new TalkMenu { Id = %s, Npc = %s, Question = %s, Back = %s, Labels = %s, Does = %s },' % (
             cs_str(r['id']), cs_str(r['npc']), esc(r['question']), cs_str(r['back']), strs([c[0] for c in r['choices']]), strs([c[1] for c in r['choices']])))
+    tw = {r['id']: r['value'] for r in load('type_window.json')['rows']}
     out += ['        };',
+            '        /// <summary>sheets/type_window.json: the script call that opens the type change window of the game, and the rows of its table.</summary>',
+            '        public const int TypeWindowSyscall = %d, TypeWindowRows = %d;' % (tw['syscall'], tw['rows']),
            '        public static Row[] Rows =', '        {']
     for r in load('counters.json')['rows']:
         out.append('            new Row { Id = %s, City = %s, Name = %s, Text = %s, List = %s, Number = %d, MissionsFrom = %d, Background = %d, CursorX = %d, CursorY = %d },' % (

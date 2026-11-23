@@ -1,6 +1,6 @@
 {
  "sheet": "talk_menus",
- "about": "The choice windows talking NPCs show (mes.select_win_b, syscall 121: push the choices last to first, the question, the count, the one picked at first; 0x56 waits; the script manager pushes the pick when the window closes, 822EC9A8). One row = one window: question, its choices as [label, does], and back (what B does: menu:<id> opens that window; list:<counter>:<section> says the section's talk (guardians_counter.json), then moves the player into the section's hidden counter door (player.get_my_id 150, then player.set_pos 151: pops angle in degrees (x 182.04 = game units), z, y, x as floats, then the player: push id, x, y, z, angle) and ends the talk, so the game walks them through the door and opens the counter window (0811 with the door's entry, which names the section); lesson:<id> says that lesson's talk pages and comes back to this window; leave ends the talk. counter:<door> says the NPC's counter_lines for that door, then moves the player into that hidden counter door (doors.json, in the NPC's place) like list:.",
+ "about": "The choice windows talking NPCs show (mes.select_win_b, syscall 121: push the choices last to first, the question, the count, the one picked at first; 0x56 waits; the script manager pushes the pick when the window closes, 822EC9A8). One row = one window: question, its choices as [label, does], and back (what B does: menu:<id> opens that window; list:<counter>:<section> says the section's talk (guardians_counter.json), then moves the player into the section's hidden counter door (player.get_my_id 150, then player.set_pos 151: pops angle in degrees (x 182.04 = game units), z, y, x as floats, then the player: push id, x, y, z, angle) and ends the talk, so the game walks them through the door and opens the counter window (0811 with the door's entry, which names the section); lesson:<id> says that lesson's talk pages and comes back to this window; leave ends the talk. counter:<door> says the NPC's counter_lines for that door, then moves the player into that hidden counter door (doors.json, in the NPC's place) like list:. type:<class_picks id> says the NPC's counter_lines for 'type-change', then player.change_unit (152) to its own place with entry 950 + the type's job, so the game sends 0807 and the server changes the character's type for its change_price and puts it back where it stood (GameProtocolServer.TypeChangeByTalk).",
  "columns": [
   "id",
   "npc",
@@ -108,7 +108,7 @@
    "choices": [
     [
      "Change type",
-     "counter:door-type-change"
+     "type-window"
     ],
     [
      "Leave",
@@ -116,8 +116,8 @@
     ]
    ],
    "back": "leave",
-   "purpose": "The type clerk's first choices: change type (her counter list, with each type's price) or leave",
-   "source": "creator 2026-11-22: 'add a lady behind her npc counter, it faces the opposite direction from her at the desk. It is a change type(class) npc. It allows the player to change there class from any class there currently on for meseta. You should notice in the code something for this as well.'"
+   "purpose": "The type clerk's first window: Change type opens the game's own type change window (type list, each type's numbers against yours, its 'are you sure', the meseta check) where the player stands",
+   "source": "creator 2026-11-22: 'its not supposed to open a mission counter for the change type, it will happen through talking with them with making selections'; then 'it does not move us anywhere its just selections similar to shoping except it should allow us to change type and it will ask us are we sure. It will also show a visual of the class for its weapons types as well. You should notice it in the code somewhere.' (the game's TJobChangeCounter, type_window.json)"
   }
  ]
 }
