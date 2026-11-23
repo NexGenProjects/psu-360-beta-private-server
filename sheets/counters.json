@@ -119,6 +119,23 @@
    "source": "creator 2026-11-15: 'Last position I was in make it a mission counter for neudaiz missions' (MATTHEW in Neudaiz at (-214.5, 4.2, -14.2), facing 279.6, walking west); counter 4 = Neudaiz Flyerbase in the original server's list (ref/egs priv/counters/README); background 3 = xf_DC_map_newdyz in the game's planet art table at 82740EB8 (colony, palm, motwob, newdyz)"
   },
   {
+   "id": "space-docks",
+   "counter": 1,
+   "city": "Clyez City",
+   "missions_from": 1,
+   "open": false,
+   "list": "missions",
+   "name": "Clyez City\nSpace Docks",
+   "text": "Missions from the\nSpace Docks.",
+   "background": 0,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "The creator's mission counter at 4F's east doorway; Level Editor missions put on counter 1 show here (open false: no sheet missions yet)",
+   "source": "creator 2026-11-23: 'Last position I was in make it a mission counter for that doorway': EMMY on Clyez City 4F at (430.5, 280, -1047.9) facing 86.6 (server.log 13:14:30, 0503 +0x36 0x3D9A), the east doorway across from the Parum door (-480, 280, -1050); counter 1 = Space Docks in the original server's list (ref/egs priv/counters/README): 4F's doorways are the Colony's space docks"
+  },
+  {
    "id": "guardians-counter",
    "counter": 20,
    "city": "Clyez City",

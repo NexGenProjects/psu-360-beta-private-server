@@ -69,6 +69,54 @@
    "only": "always"
   },
   {
+   "id": "door-space-docks",
+   "place": "colony-4",
+   "pos": [
+    478.0,
+    280.0,
+    -1050.0
+   ],
+   "rot": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counter": 1,
+   "entry": 7,
+   "anim": 2,
+   "box": [
+    10.0,
+    80.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    15.0,
+    0.0,
+    100.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "back": [
+    438.0,
+    280.0,
+    -1050.0
+   ],
+   "back_dir": 270.0,
+   "only": "always",
+   "purpose": "4F's east doorway, entered walking east: the Space Docks mission counter 1",
+   "source": "creator 2026-11-23: 'Last position I was in make it a mission counter for that doorway': EMMY on Clyez City 4F at (430.5, 280, -1047.9) facing 86.6 (server.log 13:14:30, 0503 +0x36 0x3D9A), the east doorway across from the Parum door (-480, 280, -1050); the doorway itself is the east end of the floor (cg0004 collision: floor y 280 ends at x 480-490 over z -1025..-1075, the mirror of the Parum door's exit at x -480): the door at x 478 facing east (rot 90 as door-linear-line), back 40 behind it facing west; entry 7 (the Linear Line door has 6)"
+  },
+  {
    "id": "door-parum-flyer",
    "place": "parum-3",
    "pos": [
