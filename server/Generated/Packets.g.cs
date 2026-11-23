@@ -1529,20 +1529,22 @@ namespace PsuServer.Generated
         public const int BossSize = 12;
     }
 
-    /// <summary>party-list (1701 S2C, decomp). Client handler 82210F28. the counter's 'join a party' list (asked by C2S 1701): +0x2F count (0 - 8238BAF0, no list), from +0x30 128 entries of 0x128 (swap 82210A18: +2 u16, +4 u32, +0x10 name 0x40 utf16, +0x50/+0x52 u16, +0x54 members 1-6, +0x55 byte, +0x58 u32, +0x5C 0xBC comment, +0x118/+0x11A u16, +0x120/+0x124 u32). Joining from it is C2S 1702 (+0x2E u16, +0x30 u32, +0x3C u32), answered by S2C 1702 (+0x2C result: 0 ok, 2, 3; then an entry at +0x30). Sent empty for now: the game's request had no answer and its menu waited.</summary>
+    /// <summary>party-list (1701 S2C, decomp). Client handler 82210F28. The counter's 'join a party' list (asked by C2S 1701 from 8238F610): +0x2F count (0 - 8238BAF0, 'no parties'), from +0x30 up to 128 entries of 0x128 (swap 82210A18). Entry (window 8238F8E8, hover 8238F378, join answer 8238FF88): +2 u16 and +4 u32 = who it is (the leader's lid and gid; the game sends +0..+0xF back in 170D and 1702), +0x10 the party's name (0x40, utf16, the row's text), +0x50/+0x52 u16, +0x54 members (1-6, rows outside 1-6 aren't shown; the members mark 0x164-0x168 and colour by count, 0x447 above 5), +0x55 the leader's status (170A first byte: 2 = locked, mark 0x447), +0x56 the second switch (1 = mark 0x47B), +0x58 u32, +0x5C comment (0xBC, utf16, shown beside the list), +0x118/+0x11A u16, +0x120 the mission row the hover shows (-1 none), +0x124 u32. Server: every other player online outside a mission who leads a party with room, or plays alone (GameProtocolServer.PartyListFor).</summary>
     public static class PartyList
     {
         public const byte Category = 0x17, Sub = 0x01, Channel = 3;
         public const int Size = 37936;
-        public static byte[] Build(uint destGid)
+        public static byte[] Build(uint destGid, byte count, byte[] entries)
         {
             var p = W.New(Size, Category, Sub, Channel);
             W.U16(p, 0x8, (ushort)(0xFFFF));
             W.U32Be(p, 0x1C, (uint)(0x11300));
             W.U32(p, 0x20, (uint)(destGid));
-            W.U8(p, 0x2F, (byte)(0));
+            W.U8(p, 0x2F, (byte)(count));
+            W.Bytes(p, 0x30, entries, 37888);
             return p;
         }
+        public const int EntriesSize = 37888;
     }
 
     /// <summary>grind-ask (0A09 C2S, static). Client handler 82359430. Kind 1: the grind menu asks the chance before its confirm (823595E0 - 82359430): Material = the material weapon's bag slot, Target = the weapon being ground's bag slot (item +0x22). Kind 0 comes from 822F4544 (not the grind menu). The offline server (823D9A18) answers with the same 0x30 bytes, channel 3, and +0x2E = the chance out of 10000 (823D82B8), 0xFFFF when it can't</summary>
@@ -1642,6 +1644,140 @@ namespace PsuServer.Generated
             return p;
         }
         public const int ListedSize = 16;
+    }
+
+    /// <summary>party-list-ask (1701 C2S, decomp). Client handler 8238F610. The counter's Join a party (8238F610 - 8238ECE8, 0x34 bytes, nothing in it): answered by S2C 1701.</summary>
+    public static class PartyListAsk
+    {
+        public const byte Category = 0x17, Sub = 0x01, Channel = 2;
+        public const int Size = 52;
+    }
+
+    /// <summary>party-members-ask (170D C2S, decomp). Client handler 8238EF70. Picking a party in the list (8238EF70 - 8238ED98): +0x2C..+0x3B = the entry's first 16 bytes (its +2 lid at +0x2E, +4 gid at +0x30). Answered by S2C 170E.</summary>
+    public static class PartyMembersAsk
+    {
+        public const byte Category = 0x17, Sub = 0x0D, Channel = 2;
+        public const int Size = 60;
+        public static ushort Lid(byte[] p) { return R.U16(p, 0x2E); }
+        public static uint Gid(byte[] p) { return R.U32(p, 0x30); }
+    }
+
+    /// <summary>party-members (170E S2C, decomp). Client handler 82210F40. The picked party's members (82210F40): Found 0 = message 0xD/0xB/0x38 (gone); else Count rows of 0x48 from +0x2C (swap 82210B90): name 0x40 utf16, +0x40 u16 level, +0x42 0, +0x43 0 (another value shows the name alone), +0x44 race (texts 0xD/0xB/0x6B-0x6E), +0x45 type (0xB/0/0x25 + job), +0x46 u16 type level; then the game asks 0xD/6/0 Yes 0xD/6/1 No (join?) and Yes sends C2S 1702.</summary>
+    public static class PartyMembers
+    {
+        public const byte Category = 0x17, Sub = 0x0E, Channel = 3;
+        public const int Size = 480;
+        public static byte[] Build(uint destGid, byte[] members, byte count, byte found)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(0xFFFF));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.Bytes(p, 0x2C, members, 432);
+            W.U8(p, 0x1DC, (byte)(count));
+            W.U8(p, 0x1DD, (byte)(found));
+            return p;
+        }
+        public const int MembersSize = 432;
+    }
+
+    /// <summary>party-join (1702 C2S, decomp). Client handler 8238EFE0. Joining the picked party (8238EFE0; 8238F050 again with the number typed, +0x3C, and +0x40 = 1): the entry's lid/gid. Answered by S2C 1702.</summary>
+    public static class PartyJoin
+    {
+        public const byte Category = 0x17, Sub = 0x02, Channel = 2;
+        public const int Size = 68;
+        public static ushort Lid(byte[] p) { return R.U16(p, 0x2E); }
+        public static uint Gid(byte[] p) { return R.U32(p, 0x30); }
+        public static uint Password(byte[] p) { return R.U32(p, 0x3C); }
+        public static byte HasPassword(byte[] p) { return R.U8(p, 0x40); }
+    }
+
+    /// <summary>party-join-reply (1702 S2C, decomp). Client handler 82210F58. The join's answer (82210F58 - 8238FF88): Result 0 = joined (the list closes, 82206CA8; the party itself comes as 1005), 1 = the list stays, 2 = asks a number 0-9999 (0xD/0xB/100), 3 = asks again (0xD/0xB/0x67), 4 = can't (0xD/0xB/0x18); 2 and 3 also take the entry at +0x30 into the list.</summary>
+    public static class PartyJoinReply
+    {
+        public const byte Category = 0x17, Sub = 0x02, Channel = 3;
+        public const int Size = 344;
+        public static byte[] Build(uint destGid, byte result, byte[] entry)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(0xFFFF));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.U8(p, 0x2C, (byte)(result));
+            W.Bytes(p, 0x30, entry, 296);
+            return p;
+        }
+        public const int EntrySize = 296;
+    }
+
+    /// <summary>party-settings-ask (1705 C2S, decomp). Client handler 82391380. The party settings window opening (82391380 - 82390F40): answered by S2C 1706.</summary>
+    public static class PartySettingsAsk
+    {
+        public const byte Category = 0x17, Sub = 0x05, Channel = 2;
+        public const int Size = 44;
+    }
+
+    /// <summary>party-settings-set (1706 C2S, decomp). Client handler 823911D0. The party settings window's OK (823911D0 - 82390F90): the party's name (0x40 utf16) at +0x3C and comment (0xBC) at +0x88.</summary>
+    public static class PartySettingsSet
+    {
+        public const byte Category = 0x17, Sub = 0x06, Channel = 2;
+        public const int Size = 340;
+        public const int NameSize = 64;
+        public static byte[] Name(byte[] p) { return R.Bytes(p, 0x3C, 64); }
+        public const int CommentSize = 188;
+        public static byte[] Comment(byte[] p) { return R.Bytes(p, 0x88, 188); }
+    }
+
+    /// <summary>party-settings (1706 S2C, decomp). Client handler 82210E38. The party's name and comment for the settings window (82210E38 - 82391260).</summary>
+    public static class PartySettings
+    {
+        public const byte Category = 0x17, Sub = 0x06, Channel = 3;
+        public const int Size = 340;
+        public static byte[] Build(uint destGid, byte[] name, byte[] comment)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(0xFFFF));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.Bytes(p, 0x3C, name, 64);
+            W.Bytes(p, 0x88, comment, 188);
+            return p;
+        }
+        public const int NameSize = 64;
+        public const int CommentSize = 188;
+    }
+
+    /// <summary>party-status-ask (1709 C2S, decomp). Client handler 82390DD8. The join setting's window opening (82390DD8 - 82390B58): answered by S2C 170A.</summary>
+    public static class PartyStatusAsk
+    {
+        public const byte Category = 0x17, Sub = 0x09, Channel = 2;
+        public const int Size = 44;
+    }
+
+    /// <summary>party-status-set (170A C2S, decomp). Client handler 82390C90. The join setting picked (82390C90 - 82390BA8, the menu's three choices 8238B828): Status 0, 1 or 2 (2 = locked: the list's +0x55, mark 0x447), Second the other switch (the list's +0x56).</summary>
+    public static class PartyStatusSet
+    {
+        public const byte Category = 0x17, Sub = 0x0A, Channel = 2;
+        public const int Size = 48;
+        public static byte Status(byte[] p) { return R.U8(p, 0x2C); }
+        public static byte Second(byte[] p) { return R.U8(p, 0x2D); }
+    }
+
+    /// <summary>party-status (170A S2C, decomp). Client handler 82210ED8. The join setting as the server keeps it (82210ED8 - 82390D50).</summary>
+    public static class PartyStatus
+    {
+        public const byte Category = 0x17, Sub = 0x0A, Channel = 3;
+        public const int Size = 48;
+        public static byte[] Build(uint destGid, byte status, byte second)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(0xFFFF));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.U8(p, 0x2C, (byte)(status));
+            W.U8(p, 0x2D, (byte)(second));
+            return p;
+        }
     }
 
 }

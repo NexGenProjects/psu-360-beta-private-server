@@ -4289,13 +4289,20 @@
           "name": "Count",
           "off": 47,
           "type": "u8",
-          "value": "0"
+          "value": "arg"
+        },
+        {
+          "name": "Entries",
+          "off": 48,
+          "type": "bytes",
+          "value": "arg",
+          "len": 37888
         }
       ],
       "client_handler": "82210F28",
       "swap": "82210BE8",
       "verified": "decomp",
-      "notes": "the counter's 'join a party' list (asked by C2S 1701): +0x2F count (0 -> 8238BAF0, no list), from +0x30 128 entries of 0x128 (swap 82210A18: +2 u16, +4 u32, +0x10 name 0x40 utf16, +0x50/+0x52 u16, +0x54 members 1-6, +0x55 byte, +0x58 u32, +0x5C 0xBC comment, +0x118/+0x11A u16, +0x120/+0x124 u32). Joining from it is C2S 1702 (+0x2E u16, +0x30 u32, +0x3C u32), answered by S2C 1702 (+0x2C result: 0 ok, 2, 3; then an entry at +0x30). Sent empty for now: the game's request had no answer and its menu waited."
+      "notes": "The counter's 'join a party' list (asked by C2S 1701 from 8238F610): +0x2F count (0 -> 8238BAF0, 'no parties'), from +0x30 up to 128 entries of 0x128 (swap 82210A18). Entry (window 8238F8E8, hover 8238F378, join answer 8238FF88): +2 u16 and +4 u32 = who it is (the leader's lid and gid; the game sends +0..+0xF back in 170D and 1702), +0x10 the party's name (0x40, utf16, the row's text), +0x50/+0x52 u16, +0x54 members (1-6, rows outside 1-6 aren't shown; the members mark 0x164-0x168 and colour by count, 0x447 above 5), +0x55 the leader's status (170A first byte: 2 = locked, mark 0x447), +0x56 the second switch (1 = mark 0x47B), +0x58 u32, +0x5C comment (0xBC, utf16, shown beside the list), +0x118/+0x11A u16, +0x120 the mission row the hover shows (-1 none), +0x124 u32. Server: every other player online outside a mission who leads a party with room, or plays alone (GameProtocolServer.PartyListFor)."
     },
     {
       "id": "grind-ask",
@@ -4593,6 +4600,360 @@
       "swap": "8221A970",
       "verified": "static",
       "notes": "The type change window's terms (82357BD8 -> TJobChangeCounter): Price -> +0x5B8 (the confirm's 'N Meseta', WindowText 0xD/4/0x1B, and the meseta check 823873E8: too little shows window 0x2B), Refused 0 -> +0x5BC 1 = changes allowed (state 2), else every pick shows 0x19 (state 3); Listed: one byte per type (job 0-15) -> +0x5F8, the list (82387AD0) shows only types whose byte isn't 0, each with its name (text 0xB/0/0x25 + job) and the player's own type level (player +0x584 + 4 x job). The list opens only after both 0113 and this"
+    },
+    {
+      "id": "party-list-ask",
+      "server": "game",
+      "dir": "C2S",
+      "cmd": "1701",
+      "name": "PartyListAsk",
+      "size": 52,
+      "channel": 2,
+      "fields": [],
+      "client_handler": "8238F610",
+      "swap": "none",
+      "verified": "decomp",
+      "notes": "The counter's Join a party (8238F610 -> 8238ECE8, 0x34 bytes, nothing in it): answered by S2C 1701."
+    },
+    {
+      "id": "party-members-ask",
+      "server": "game",
+      "dir": "C2S",
+      "cmd": "170D",
+      "name": "PartyMembersAsk",
+      "size": 60,
+      "channel": 2,
+      "fields": [
+        {
+          "name": "Lid",
+          "off": 46,
+          "type": "u16",
+          "value": "read"
+        },
+        {
+          "name": "Gid",
+          "off": 48,
+          "type": "u32",
+          "value": "read"
+        }
+      ],
+      "client_handler": "8238EF70",
+      "swap": "none",
+      "verified": "decomp",
+      "notes": "Picking a party in the list (8238EF70 -> 8238ED98): +0x2C..+0x3B = the entry's first 16 bytes (its +2 lid at +0x2E, +4 gid at +0x30). Answered by S2C 170E."
+    },
+    {
+      "id": "party-members",
+      "server": "game",
+      "dir": "S2C",
+      "cmd": "170E",
+      "name": "PartyMembers",
+      "size": 480,
+      "channel": 3,
+      "fields": [
+        {
+          "name": "Lid",
+          "off": 8,
+          "type": "u16",
+          "value": "0xFFFF"
+        },
+        {
+          "name": "DestType",
+          "off": 28,
+          "type": "u32be",
+          "value": "0x11300"
+        },
+        {
+          "name": "DestGid",
+          "off": 32,
+          "type": "u32",
+          "value": "arg"
+        },
+        {
+          "name": "Members",
+          "off": 44,
+          "type": "bytes",
+          "value": "arg",
+          "len": 432
+        },
+        {
+          "name": "Count",
+          "off": 476,
+          "type": "u8",
+          "value": "arg"
+        },
+        {
+          "name": "Found",
+          "off": 477,
+          "type": "u8",
+          "value": "arg"
+        }
+      ],
+      "client_handler": "82210F40",
+      "swap": "82210DA0",
+      "verified": "decomp",
+      "notes": "The picked party's members (82210F40): Found 0 = message 0xD/0xB/0x38 (gone); else Count rows of 0x48 from +0x2C (swap 82210B90): name 0x40 utf16, +0x40 u16 level, +0x42 0, +0x43 0 (another value shows the name alone), +0x44 race (texts 0xD/0xB/0x6B-0x6E), +0x45 type (0xB/0/0x25 + job), +0x46 u16 type level; then the game asks 0xD/6/0 Yes 0xD/6/1 No (join?) and Yes sends C2S 1702."
+    },
+    {
+      "id": "party-join",
+      "server": "game",
+      "dir": "C2S",
+      "cmd": "1702",
+      "name": "PartyJoin",
+      "size": 68,
+      "channel": 2,
+      "fields": [
+        {
+          "name": "Lid",
+          "off": 46,
+          "type": "u16",
+          "value": "read"
+        },
+        {
+          "name": "Gid",
+          "off": 48,
+          "type": "u32",
+          "value": "read"
+        },
+        {
+          "name": "Password",
+          "off": 60,
+          "type": "u32",
+          "value": "read"
+        },
+        {
+          "name": "HasPassword",
+          "off": 64,
+          "type": "u8",
+          "value": "read"
+        }
+      ],
+      "client_handler": "8238EFE0",
+      "swap": "82210C38",
+      "verified": "decomp",
+      "notes": "Joining the picked party (8238EFE0; 8238F050 again with the number typed, +0x3C, and +0x40 = 1): the entry's lid/gid. Answered by S2C 1702."
+    },
+    {
+      "id": "party-join-reply",
+      "server": "game",
+      "dir": "S2C",
+      "cmd": "1702",
+      "name": "PartyJoinReply",
+      "size": 344,
+      "channel": 3,
+      "fields": [
+        {
+          "name": "Lid",
+          "off": 8,
+          "type": "u16",
+          "value": "0xFFFF"
+        },
+        {
+          "name": "DestType",
+          "off": 28,
+          "type": "u32be",
+          "value": "0x11300"
+        },
+        {
+          "name": "DestGid",
+          "off": 32,
+          "type": "u32",
+          "value": "arg"
+        },
+        {
+          "name": "Result",
+          "off": 44,
+          "type": "u8",
+          "value": "arg"
+        },
+        {
+          "name": "Entry",
+          "off": 48,
+          "type": "bytes",
+          "value": "arg",
+          "len": 296
+        }
+      ],
+      "client_handler": "82210F58",
+      "swap": "82210CC8",
+      "verified": "decomp",
+      "notes": "The join's answer (82210F58 -> 8238FF88): Result 0 = joined (the list closes, 82206CA8; the party itself comes as 1005), 1 = the list stays, 2 = asks a number 0-9999 (0xD/0xB/100), 3 = asks again (0xD/0xB/0x67), 4 = can't (0xD/0xB/0x18); 2 and 3 also take the entry at +0x30 into the list."
+    },
+    {
+      "id": "party-settings-ask",
+      "server": "game",
+      "dir": "C2S",
+      "cmd": "1705",
+      "name": "PartySettingsAsk",
+      "size": 44,
+      "channel": 2,
+      "fields": [],
+      "client_handler": "82391380",
+      "swap": "none",
+      "verified": "decomp",
+      "notes": "The party settings window opening (82391380 -> 82390F40): answered by S2C 1706."
+    },
+    {
+      "id": "party-settings-set",
+      "server": "game",
+      "dir": "C2S",
+      "cmd": "1706",
+      "name": "PartySettingsSet",
+      "size": 340,
+      "channel": 2,
+      "fields": [
+        {
+          "name": "Name",
+          "off": 60,
+          "type": "bytes",
+          "value": "read",
+          "len": 64
+        },
+        {
+          "name": "Comment",
+          "off": 136,
+          "type": "bytes",
+          "value": "read",
+          "len": 188
+        }
+      ],
+      "client_handler": "823911D0",
+      "swap": "none",
+      "verified": "decomp",
+      "notes": "The party settings window's OK (823911D0 -> 82390F90): the party's name (0x40 utf16) at +0x3C and comment (0xBC) at +0x88."
+    },
+    {
+      "id": "party-settings",
+      "server": "game",
+      "dir": "S2C",
+      "cmd": "1706",
+      "name": "PartySettings",
+      "size": 340,
+      "channel": 3,
+      "fields": [
+        {
+          "name": "Lid",
+          "off": 8,
+          "type": "u16",
+          "value": "0xFFFF"
+        },
+        {
+          "name": "DestType",
+          "off": 28,
+          "type": "u32be",
+          "value": "0x11300"
+        },
+        {
+          "name": "DestGid",
+          "off": 32,
+          "type": "u32",
+          "value": "arg"
+        },
+        {
+          "name": "Name",
+          "off": 60,
+          "type": "bytes",
+          "value": "arg",
+          "len": 64
+        },
+        {
+          "name": "Comment",
+          "off": 136,
+          "type": "bytes",
+          "value": "arg",
+          "len": 188
+        }
+      ],
+      "client_handler": "82210E38",
+      "swap": "82210D00",
+      "verified": "decomp",
+      "notes": "The party's name and comment for the settings window (82210E38 -> 82391260)."
+    },
+    {
+      "id": "party-status-ask",
+      "server": "game",
+      "dir": "C2S",
+      "cmd": "1709",
+      "name": "PartyStatusAsk",
+      "size": 44,
+      "channel": 2,
+      "fields": [],
+      "client_handler": "82390DD8",
+      "swap": "none",
+      "verified": "decomp",
+      "notes": "The join setting's window opening (82390DD8 -> 82390B58): answered by S2C 170A."
+    },
+    {
+      "id": "party-status-set",
+      "server": "game",
+      "dir": "C2S",
+      "cmd": "170A",
+      "name": "PartyStatusSet",
+      "size": 48,
+      "channel": 2,
+      "fields": [
+        {
+          "name": "Status",
+          "off": 44,
+          "type": "u8",
+          "value": "read"
+        },
+        {
+          "name": "Second",
+          "off": 45,
+          "type": "u8",
+          "value": "read"
+        }
+      ],
+      "client_handler": "82390C90",
+      "swap": "none",
+      "verified": "decomp",
+      "notes": "The join setting picked (82390C90 -> 82390BA8, the menu's three choices 8238B828): Status 0, 1 or 2 (2 = locked: the list's +0x55, mark 0x447), Second the other switch (the list's +0x56)."
+    },
+    {
+      "id": "party-status",
+      "server": "game",
+      "dir": "S2C",
+      "cmd": "170A",
+      "name": "PartyStatus",
+      "size": 48,
+      "channel": 3,
+      "fields": [
+        {
+          "name": "Lid",
+          "off": 8,
+          "type": "u16",
+          "value": "0xFFFF"
+        },
+        {
+          "name": "DestType",
+          "off": 28,
+          "type": "u32be",
+          "value": "0x11300"
+        },
+        {
+          "name": "DestGid",
+          "off": 32,
+          "type": "u32",
+          "value": "arg"
+        },
+        {
+          "name": "Status",
+          "off": 44,
+          "type": "u8",
+          "value": "arg"
+        },
+        {
+          "name": "Second",
+          "off": 45,
+          "type": "u8",
+          "value": "arg"
+        }
+      ],
+      "client_handler": "82210ED8",
+      "swap": "82219490",
+      "verified": "decomp",
+      "notes": "The join setting as the server keeps it (82210ED8 -> 82390D50)."
     }
   ]
 }

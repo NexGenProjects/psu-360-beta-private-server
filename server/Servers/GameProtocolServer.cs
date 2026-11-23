@@ -42,6 +42,8 @@ namespace PsuServer.Servers
         public Counters.Mission Mission;    // the mission this player started
         public int Entry;                   // the entrance they came in by
         public bool Leaving;                // gone through a block's door, new block not loaded yet
+        public byte[] PartyName, PartyComment;     // the party settings window's name and comment (1706), as the game sent them (utf16); null: the leader's name, no comment
+        public byte PartyStatus, PartySecond;      // the join setting (170A): status 2 = locked, the counter's list shows a lock and nobody joins from it
         public bool BagHeld;                // the game's player holds the bag's items: the last 0A06 built them on it (8222CC38). Another 0A0A+0A06 adds a whole second copy
                                             // (8224B360 appends to the 60-slot container), and only a trip (UniChange, Travel) empties it: not a counter, a block, or a mission's end
         public DateTime? BagDueAt;          // a disk was learned in a city: the reload for its fresh bag waits until this, so several disks in a row reload once (Lobby.BagSoon)
@@ -76,7 +78,7 @@ namespace PsuServer.Servers
         /// <summary>What one player does that everyone else in the zone sees: moving, turning, standing, sitting, animations.</summary>
         static readonly string[] RelayedCommands = { "0101", "0102", "0104", "0107", "010F", "050F" };
         /// <summary>Loading progress and notices the server has nothing to answer for.</summary>
-        static readonly string[] QuietCommands = { "0806", "080D", "010B", "130D", "1506", "0B05", "170B" };
+        static readonly string[] QuietCommands = { "0806", "080D", "010B", "130D", "1506", "0B05", "170B", "1707" };
         public readonly bool IsLogin;
         readonly Settings settings;
         readonly Storage storage;
@@ -162,7 +164,13 @@ namespace PsuServer.Servers
                 handlers["100C"] = (s, p) => AnswerInvite(s, p);
                 handlers["1002"] = (s, p) => LeaveParty(s);
                 handlers["1506"] = (s, p) => s.Lobby?.SendCardsTo(s);
-                handlers["1701"] = (s, p) => s.Conn.Send(PartyList.Build(s.Gid));     // the counter's join-a-party list: none listed yet (parties form by invite)
+                handlers["1701"] = (s, p) => SendPartyList(s);         // the counter's join-a-party list
+                handlers["170D"] = (s, p) => SendPartyMembers(s, PartyMembersAsk.Gid(p));
+                handlers["1702"] = (s, p) => JoinFromList(s, PartyJoin.Gid(p));
+                handlers["1705"] = (s, p) => s.Conn.Send(PartySettings.Build(s.Gid, s.PartyName ?? NameField(s), s.PartyComment ?? new byte[CommentBytes]));
+                handlers["1706"] = (s, p) => PartySettingsChanged(s, p);
+                handlers["1709"] = (s, p) => s.Conn.Send(PartyStatus.Build(s.Gid, s.PartyStatus, s.PartySecond));
+                handlers["170A"] = (s, p) => PartyStatusChanged(s, p);
                 Lobby.Online = () => { lock (sessions) return sessions.Values.Where(x => x.Character != null).ToList(); };
                 handlers["0102"] = (s, p) => s.Lobby?.PlayerAction(s, p);
                 handlers["0104"] = (s, p) => s.Lobby?.PlayerStance(s, p);
@@ -259,6 +267,111 @@ namespace PsuServer.Servers
             storage.SaveParty(party.Id, party.Document("active"));
             Log.Info(s.Character.Name + " joined " + from.Character.Name + "'s party (" + string.Join(", ", party.All().Select(m => m.Character?.Name)) + ")");
             Melty.Pass("party-joined");
+        }
+
+        const int PartyEntryBytes = 0x128, PartyListMax = 128, CommentBytes = 0xBC, MemberBytes = 0x48;
+        const byte PartyLocked = 2, JoinedOk = 0, JoinRefused = 4;
+
+        static string Text(byte[] utf16) => utf16 == null ? "" : System.Text.Encoding.Unicode.GetString(utf16).Split('\0')[0];
+        static byte[] NameField(Session s) { var b = new byte[NameBytes]; W.Utf16(b, 0, s.Character?.Name ?? "", NameBytes); return b; }
+
+        void PartySettingsChanged(Session s, byte[] p)
+        {
+            s.PartyName = PartySettingsSet.Name(p);
+            s.PartyComment = PartySettingsSet.Comment(p);
+            Log.Info((s.Character?.Name ?? s.Conn.Name) + " named their party \"" + Text(s.PartyName) + "\"" + (Text(s.PartyComment).Length > 0 ? ", comment \"" + Text(s.PartyComment) + "\"" : ""));
+        }
+
+        void PartyStatusChanged(Session s, byte[] p)
+        {
+            s.PartyStatus = PartyStatusSet.Status(p);
+            s.PartySecond = PartyStatusSet.Second(p);
+            s.Conn.Send(PartyStatus.Build(s.Gid, s.PartyStatus, s.PartySecond));
+            Log.Info((s.Character?.Name ?? s.Conn.Name) + " set their party's join setting to " + s.PartyStatus + (s.PartyStatus == PartyLocked ? " (locked)" : "") + ", second switch " + s.PartySecond);
+        }
+
+        /// <summary>Whose party a player could join from the counter's list: the leaders (or players alone) online, in a place and not in a mission, with room, other than their own.</summary>
+        List<Session> JoinableFor(Session s)
+        {
+            return Lobby.Online().Where(o => o != s && o.Lobby != null && o.Mission == null && (o.Party == null || o.Party.Leader == o) && (o.Party?.Count ?? 1) < Party.MaxMembers
+                && !(s.Party != null && s.Party == o.Party)).OrderBy(o => o.Character.Name).Take(PartyListMax).ToList();
+        }
+
+        /// <summary>One row of the join list (S2C 1701 / 1702, packets.json party-list): the leader's lid and gid, the party's name, members, join setting, comment, no mission (-1).</summary>
+        byte[] PartyEntry(Session leader)
+        {
+            const int LidAt = 2, GidAt = 4, NameAt = 0x10, MembersAt = 0x54, StatusAt = 0x55, SecondAt = 0x56, CommentAt = 0x5C, MissionAt = 0x120;
+            var e = new byte[PartyEntryBytes];
+            W.U16(e, LidAt, leader.Lid);
+            W.U32(e, GidAt, leader.Gid);
+            Buffer.BlockCopy(leader.PartyName ?? NameField(leader), 0, e, NameAt, NameBytes);
+            e[MembersAt] = (byte)(leader.Party?.Count ?? 1);
+            e[StatusAt] = leader.PartyStatus;
+            e[SecondAt] = leader.PartySecond;
+            if (leader.PartyComment != null) Buffer.BlockCopy(leader.PartyComment, 0, e, CommentAt, CommentBytes);
+            W.U32(e, MissionAt, uint.MaxValue);
+            return e;
+        }
+
+        /// <summary>
+        /// The counter's Join a party (creator 2026-11-23: 'when players hit on join party it does not list other partys'): the server used to answer
+        /// with an empty list. Now every party a player could join (JoinableFor), from the players online; a locked one shows its lock.
+        /// </summary>
+        void SendPartyList(Session s)
+        {
+            var list = JoinableFor(s);
+            var entries = new byte[PartyListMax * PartyEntryBytes];
+            for (int i = 0; i < list.Count; i++) Buffer.BlockCopy(PartyEntry(list[i]), 0, entries, i * PartyEntryBytes, PartyEntryBytes);
+            s.Conn.Send(PartyList.Build(s.Gid, (byte)list.Count, entries));
+            Log.Info((s.Character?.Name ?? s.Conn.Name) + " asked the counter's party list: " + (list.Count == 0 ? "nobody else can be joined now (" + Lobby.Online().Count(o => o != s) + " other player(s) online)"
+                : string.Join(", ", list.Select(o => Text(o.PartyName ?? NameField(o)) + " (" + (o.Party?.Count ?? 1) + (o.PartyStatus == PartyLocked ? ", locked" : "") + ")"))));
+        }
+
+        Session LeaderByGid(uint gid) => Lobby.Online().FirstOrDefault(o => o.Gid == gid);
+
+        /// <summary>A party picked in the list: its members (S2C 170E), then the game asks whether to join.</summary>
+        void SendPartyMembers(Session s, uint gid)
+        {
+            const int LevelAt = 0x40, RaceAt = 0x44, JobAt = 0x45, TypeLevelAt = 0x46, Races = 4, BlockRaceAt = 0x40;
+            var leader = LeaderByGid(gid);
+            var members = leader == null ? new List<Session>() : Party.Of(leader);
+            var b = new byte[Party.MaxMembers * MemberBytes];
+            for (int i = 0; i < members.Count && i < Party.MaxMembers; i++)
+            {
+                var c = members[i].Character;
+                if (c == null) continue;
+                int at = i * MemberBytes;
+                W.Utf16(b, at, c.Name, NameBytes);
+                W.U16(b, at + LevelAt, (ushort)c.Level);
+                var block = Convert.FromBase64String(c.Block);
+                b[at + RaceAt] = (byte)Math.Min((int)block[BlockRaceAt], Races - 1);
+                b[at + JobAt] = (byte)BagFile.JobOf(c);
+                W.U16(b, at + TypeLevelAt, (ushort)BagFile.ProgressOf(c).Level);
+            }
+            s.Conn.Send(PartyMembers.Build(s.Gid, b, (byte)members.Count, leader == null ? (byte)0 : (byte)1));
+            Log.Info((s.Character?.Name ?? s.Conn.Name) + " looked at " + (leader == null ? "a party that's gone" : leader.Character.Name + "'s party (" + string.Join(", ", members.Select(m => m.Character?.Name)) + ")"));
+        }
+
+        /// <summary>Yes on 'join this party?': joins as an invite's Yes does (Join), unless the party is gone, in a mission, full or locked (S2C 1702 result 4).</summary>
+        void JoinFromList(Session s, uint gid)
+        {
+            var leader = LeaderByGid(gid);
+            string why = s.Character == null ? "no character"
+                : leader == null || leader.Character == null ? "that party is gone"
+                : leader.Party != null && leader.Party.Leader != leader ? "they no longer lead it"
+                : leader.Mission != null ? "they are in a mission"
+                : (leader.Party?.Count ?? 1) >= Party.MaxMembers ? "it is full"
+                : leader.PartyStatus == PartyLocked ? "it is locked"
+                : s.Party != null && s.Party == leader.Party ? "already in it" : null;
+            if (why != null)
+            {
+                s.Conn.Send(PartyJoinReply.Build(s.Gid, JoinRefused, leader == null ? new byte[PartyEntryBytes] : PartyEntry(leader)));
+                Log.Info((s.Character?.Name ?? s.Conn.Name) + " can't join " + (leader?.Character?.Name ?? "a party") + " from the counter's list: " + why);
+                return;
+            }
+            lock (partyGate) Join(s, leader);
+            bool joined = s.Party != null && s.Party == leader.Party;
+            s.Conn.Send(PartyJoinReply.Build(s.Gid, joined ? JoinedOk : JoinRefused, PartyEntry(leader)));
         }
 
         /// <summary>Out of their party (the menu, or logging off): the rest are told who is left, and a party of one is no party. The player is told they lead their own again.</summary>
