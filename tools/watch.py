@@ -13,6 +13,9 @@ while i < len(lines):
     if m:
         t, way, cmd, n = m.groups()
         raw = b''
+        b = re.search(r' brief ([0-9A-F]*)$', ln)     # 0.6.199: frequent messages are one line, bytes +0x2C..+0x50
+        if b:
+            raw = bytes(0x2C) + bytes.fromhex(b.group(1))
         j = i + 1
         while j < len(lines) and re.match(r'    [0-9A-F]{4}  ', lines[j]):
             raw += bytes.fromhex(lines[j][10:57].replace(' ', ''))

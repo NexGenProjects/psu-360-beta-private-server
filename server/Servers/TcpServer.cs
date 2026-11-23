@@ -40,7 +40,7 @@ namespace PsuServer.Servers
         public void Send(byte[] p)
         {
             if (Closed) return;
-            if (!Quiet && Log.Wants) Log.Debug(Name + " <- " + R.Cmd(p) + " (" + p.Length + " bytes)\n" + Hex.Dump(p, 192));
+            if (!Quiet && Log.Wants) Log.Debug(Log.Message(Name, "<-", p, 192));
             bool full = false;
             lock (outbox)
             {
@@ -179,7 +179,7 @@ namespace PsuServer.Servers
                     foreach (var p in framer.Push(buf, n))
                     {
                         Log.QuietHere = conn.Quiet;
-                        if (Log.Wants) Log.Debug(conn.Name + " -> " + R.Cmd(p) + " (" + p.Length + " bytes)\n" + Hex.Dump(p, 256));     // built only when it is written
+                        if (Log.Wants) Log.Debug(Log.Message(conn.Name, "->", p, 256));     // built only when it is written
                         OnPacket(conn, p);
                     }
                 }

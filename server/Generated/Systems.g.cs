@@ -19,8 +19,10 @@ namespace PsuServer.Generated
         public const int SaveWriteSeconds = 3, SaveCheckMinutes = 3, CopyEverySeconds = 10, StopWaitSeconds = 6;
         public const string SaveKeyFile = "save-key.bin", CopyFolder = "save-copies", DeletedFolder = "deleted-accounts";
         public const int DeletedMarginSeconds = 60;
-        /// <summary>sheets/net_rules.json: outgoing queues, write timeout, ready threads, MongoDB read memory.</summary>
+        /// <summary>sheets/net_rules.json: outgoing queues, write timeout, ready threads, MongoDB read memory, the log's writing.</summary>
         public const int SendQueueBytes = 8 * 1024 * 1024, SendTimeoutMs = 15 * 1000, PoolThreads = 64, DbRememberSeconds = 15;
+        public const int LogFlushMs = 250;
+        public static readonly string[] LogBrief = { "0503", "0514", "050F", "0402", "1201", "0102" };
         /// <summary>sheets/palette_watch.json: the Game Launcher's palette recorder (read only) and the server's palette logs.</summary>
         public const int PwReadMs = 250, PwSendSeconds = 10, PwMostKb = 4096;
         public const uint PwLocalPlayer = 0x828F93C0, PwBagHolder = 0x828F8744;

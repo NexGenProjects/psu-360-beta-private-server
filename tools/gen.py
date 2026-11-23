@@ -164,9 +164,11 @@ def gen_systems():
             '        public const string SaveKeyFile = %s, CopyFolder = %s, DeletedFolder = %s;' % (cs_str(rules['key-file']), cs_str(rules['copy-folder']), cs_str(rules['deleted-folder'])),
             '        public const int DeletedMarginSeconds = %d;' % int(rules['deleted-margin'])]
     net = {r['id']: r['value'] for r in load('net_rules.json')['rows']}
-    out += ['        /// <summary>sheets/net_rules.json: outgoing queues, write timeout, ready threads, MongoDB read memory.</summary>',
+    out += ['        /// <summary>sheets/net_rules.json: outgoing queues, write timeout, ready threads, MongoDB read memory, the log\'s writing.</summary>',
             '        public const int SendQueueBytes = %d * 1024 * 1024, SendTimeoutMs = %d * 1000, PoolThreads = %d, DbRememberSeconds = %d;' % (
-                int(net['send-queue-limit']), int(net['send-timeout']), int(net['pool-threads']), int(net['db-remember']))]
+                int(net['send-queue-limit']), int(net['send-timeout']), int(net['pool-threads']), int(net['db-remember'])),
+            '        public const int LogFlushMs = %d;' % int(net['log-flush']),
+            '        public static readonly string[] LogBrief = { %s };' % ', '.join(cs_str(x.strip().upper()) for x in net['log-brief'].split(','))]
     pw = {r['id']: r['value'] for r in load('palette_watch.json')['rows']}
     num = lambda v: int(v, 16) if isinstance(v, str) else int(v)
     out += ['        /// <summary>sheets/palette_watch.json: the Game Launcher\'s palette recorder (read only) and the server\'s palette logs.</summary>',

@@ -6,6 +6,7 @@ using System.Net;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using System.Text;
+using System.Threading;
 using System.Web.Script.Serialization;
 
 namespace PsuServer
@@ -22,12 +23,15 @@ namespace PsuServer
 
         public static void Open(string path)
         {
+            Flush();
             lock (gate)
             {
+                file?.Dispose();
                 Directory.CreateDirectory(Path.GetDirectoryName(path));
                 KeepOld(path, KeepServerLogs);
-                file = new StreamWriter(new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.ReadWrite), new UTF8Encoding(false)) { AutoFlush = true };
+                file = new StreamWriter(new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.ReadWrite), new UTF8Encoding(false), 1 << 16);
             }
+            StartWriter();
         }
 
         public const int KeepServerLogs = 20, KeepXeniaLogs = 5;
@@ -53,11 +57,64 @@ namespace PsuServer
         /// <summary>Would a Debug line be written on this thread now (so a costly line, like a message's hex dump, is only built then).</summary>
         public static bool Wants => Verbose && !QuietHere;
 
+        /// <summary>
+        /// Lines wait here and a background thread writes them every LogFlushMs (net_rules.json log-flush; creator 2026-11-23: a line used to be
+        /// written and flushed to disk under one lock as it happened, so every connection waited its turn). A WARN line, and the server stopping, write at once.
+        /// </summary>
+        static readonly Queue<string> waiting = new Queue<string>();
+        static readonly object queueGate = new object();
+        static Thread writer;
+
         static void Write(string level, string msg, bool show = true)
         {
             string line = DateTime.Now.ToString("HH:mm:ss.fff") + " " + level + " " + msg;
-            lock (gate) { file?.WriteLine(line); }
+            lock (queueGate) waiting.Enqueue(line);
+            if (level == "WARN") Flush();
             if (show) Line?.Invoke(line);
+        }
+
+        /// <summary>Writes every waiting line now.</summary>
+        public static void Flush()
+        {
+            string[] lines;
+            if (file == null) return;           // before Open: the lines wait for the file
+            lock (queueGate)
+            {
+                if (waiting.Count == 0) return;
+                lines = waiting.ToArray();
+                waiting.Clear();
+            }
+            lock (gate)
+            {
+                if (file == null) return;
+                try
+                {
+                    foreach (var l in lines) file.WriteLine(l);
+                    file.Flush();
+                }
+                catch (IOException) { }
+            }
+        }
+
+        static void StartWriter()
+        {
+            if (writer != null) return;
+            writer = new Thread(() => { while (true) { Thread.Sleep(Generated.Systems.LogFlushMs); Flush(); } }) { IsBackground = true, Name = "log writer" };
+            writer.Start();
+            AppDomain.CurrentDomain.ProcessExit += (o, e) => Flush();
+            AppDomain.CurrentDomain.UnhandledException += (o, e) => Flush();
+        }
+
+        static readonly HashSet<string> brief = new HashSet<string>(Generated.Systems.LogBrief);
+
+        /// <summary>A message for the log: a full dump, or for the frequent ones (net_rules.json log-brief) one line with +0x2C..+0x50 in hex.</summary>
+        public static string Message(string who, string way, byte[] p, int dump)
+        {
+            string cmd = Net.R.Cmd(p);
+            if (!brief.Contains(cmd)) return who + " " + way + " " + cmd + " (" + p.Length + " bytes)\n" + Net.Hex.Dump(p, dump);
+            const int From = 0x2C, To = 0x50;
+            int end = Math.Min(p.Length, To);
+            return who + " " + way + " " + cmd + " (" + p.Length + " bytes) brief " + (end > From ? BitConverter.ToString(p, From, end - From).Replace("-", "") : "");
         }
     }
 

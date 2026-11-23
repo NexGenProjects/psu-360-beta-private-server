@@ -1,41 +1,55 @@
 {
-  "sheet": "net_rules",
-  "about": "How the server passes messages on (0.6.166): each connection has its own outgoing queue, written in the background, so a sender never waits for a slow reader. One row = one rule, generated into server/Generated/Systems.g.cs.",
-  "columns": [
-    "id",
-    "value",
-    "unit",
-    "purpose",
-    "source"
-  ],
-  "rows": [
-    {
-      "id": "send-queue-limit",
-      "value": 8,
-      "unit": "MB",
-      "purpose": "Most bytes waiting for one connection; a connection past it isn't reading at all and is closed (its game reconnects)",
-      "source": "creator 2026-11-16: 'Is there any other bottlenecks you noticed when we did 1k players?' / 'For the text message data, Can we have it ignore the server and just have messages be P2P peer 2 peer for the clients ... so that way the server does not need to handle these requests?' (chat stays on the server: the beta only sends it there; the server's passing-on made cheap instead)"
-    },
-    {
-      "id": "send-timeout",
-      "value": 15,
-      "unit": "seconds",
-      "purpose": "How long one write may wait on a connection whose game stopped reading before the connection is closed",
-      "source": "creator 2026-11-16: 'Is there any other bottlenecks you noticed when we did 1k players?' / 'For the text message data, Can we have it ignore the server and just have messages be P2P peer 2 peer for the clients ... so that way the server does not need to handle these requests?' (chat stays on the server: the beta only sends it there; the server's passing-on made cheap instead)"
-    },
-    {
-      "id": "pool-threads",
-      "value": 64,
-      "unit": "threads",
-      "purpose": "Background threads kept ready for writing the queues and the timers, so a few slow readers never hold the rest up",
-      "source": "creator 2026-11-16: 'Is there any other bottlenecks you noticed when we did 1k players?' / 'For the text message data, Can we have it ignore the server and just have messages be P2P peer 2 peer for the clients ... so that way the server does not need to handle these requests?' (chat stays on the server: the beta only sends it there; the server's passing-on made cheap instead)"
-    },
-    {
-      "id": "db-remember",
-      "value": 15,
-      "unit": "seconds",
-      "purpose": "How long a list read from MongoDB on every visit (drop lists, a city's missions, the shop clerks, a counter's items) is kept before it is read again; a change in Compass or the Mission Importer shows up within this",
-      "source": "creator 2026-11-16: 'Is there any other bottlenecks you noticed when we did 1k players?' / 'For the text message data, Can we have it ignore the server and just have messages be P2P peer 2 peer for the clients ... so that way the server does not need to handle these requests?' (chat stays on the server: the beta only sends it there; the server's passing-on made cheap instead)"
-    }
-  ]
+ "sheet": "net_rules",
+ "about": "How the server passes messages on (0.6.166): each connection has its own outgoing queue, written in the background, so a sender never waits for a slow reader. Also how the server's log is written (0.6.199). One row = one rule, generated into server/Generated/Systems.g.cs.",
+ "columns": [
+  "id",
+  "value",
+  "unit",
+  "purpose",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "send-queue-limit",
+   "value": 8,
+   "unit": "MB",
+   "purpose": "Most bytes waiting for one connection; a connection past it isn't reading at all and is closed (its game reconnects)",
+   "source": "creator 2026-11-16: 'Is there any other bottlenecks you noticed when we did 1k players?' / 'For the text message data, Can we have it ignore the server and just have messages be P2P peer 2 peer for the clients ... so that way the server does not need to handle these requests?' (chat stays on the server: the beta only sends it there; the server's passing-on made cheap instead)"
+  },
+  {
+   "id": "send-timeout",
+   "value": 15,
+   "unit": "seconds",
+   "purpose": "How long one write may wait on a connection whose game stopped reading before the connection is closed",
+   "source": "creator 2026-11-16: 'Is there any other bottlenecks you noticed when we did 1k players?' / 'For the text message data, Can we have it ignore the server and just have messages be P2P peer 2 peer for the clients ... so that way the server does not need to handle these requests?' (chat stays on the server: the beta only sends it there; the server's passing-on made cheap instead)"
+  },
+  {
+   "id": "pool-threads",
+   "value": 64,
+   "unit": "threads",
+   "purpose": "Background threads kept ready for writing the queues and the timers, so a few slow readers never hold the rest up",
+   "source": "creator 2026-11-16: 'Is there any other bottlenecks you noticed when we did 1k players?' / 'For the text message data, Can we have it ignore the server and just have messages be P2P peer 2 peer for the clients ... so that way the server does not need to handle these requests?' (chat stays on the server: the beta only sends it there; the server's passing-on made cheap instead)"
+  },
+  {
+   "id": "db-remember",
+   "value": 15,
+   "unit": "seconds",
+   "purpose": "How long a list read from MongoDB on every visit (drop lists, a city's missions, the shop clerks, a counter's items) is kept before it is read again; a change in Compass or the Mission Importer shows up within this",
+   "source": "creator 2026-11-16: 'Is there any other bottlenecks you noticed when we did 1k players?' / 'For the text message data, Can we have it ignore the server and just have messages be P2P peer 2 peer for the clients ... so that way the server does not need to handle these requests?' (chat stays on the server: the beta only sends it there; the server's passing-on made cheap instead)"
+  },
+  {
+   "id": "log-flush",
+   "value": 250,
+   "unit": "milliseconds",
+   "purpose": "How often the server's log (server.log) is written to disk. Lines wait in memory until then, so nobody waits for the disk; a WARN line, and the server stopping, write at once",
+   "source": "creator 2026-11-23: 'is there anymore optimizations we can do for the server backend here that we have not done yet?', then 'Do this The server log (worth doing; I recommend it)': every line was written and flushed to disk under one lock as it happened, with a hex dump of every message; movement and object updates were about three quarters of the lines (the biggest recent log 5.5 MB for one player: 2480 x 0503, 2033 x 0402, 2011 x 1201)"
+  },
+  {
+   "id": "log-brief",
+   "value": "0503,0514,050F,0402,1201,0102",
+   "unit": "messages",
+   "purpose": "Messages logged as one short line instead of a full dump: 'brief' then the bytes from +0x2C to +0x50 in hex (0503 keeps its facing at +0x36 and position at +0x44, which tools/watch.py reads). Movement (0503, 0514, 050F), object states (0402, 1201) and actions (0102)",
+   "source": "creator 2026-11-23: 'is there anymore optimizations we can do for the server backend here that we have not done yet?', then 'Do this The server log (worth doing; I recommend it)': every line was written and flushed to disk under one lock as it happened, with a hex dump of every message; movement and object updates were about three quarters of the lines (the biggest recent log 5.5 MB for one player: 2480 x 0503, 2033 x 0402, 2011 x 1201)"
+  }
+ ]
 }
