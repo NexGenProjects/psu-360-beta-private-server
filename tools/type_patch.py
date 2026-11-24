@@ -1,8 +1,9 @@
 """Builds the type change window's game patch from sheets/type_window.json. Used by gen.py and preflight.py.
 
-The talk (TalkScript 'type-window') takes the player's controls (pad_off), then calls the script call in `syscall`, now pointing at
-`open` below, and ends without giving the controls back. `open` makes the game's own type change window (823878F0, mode 1, as the
-menu callback 82279F98 does) and marks the flag byte; if the window can't be made it gives the controls back at once. The window's
+The talk (TalkScript 'type-window') calls the script call in `syscall`, now pointing at `open` below, then gives its hold on the
+controls back as any talk does. `open` makes the game's own type change window (823878F0, mode 1, as the menu callback 82279F98
+does), takes a hold of its own (pad_off) and marks the flag byte; if the window can't be made it changes nothing. A game without this
+patch runs a bare blr for the call, so nothing opens and nothing stays held (creator 2026-11-24: a friend's game without it hung). The window's
 destructor is redirected through `close`, which gives the controls back only when the flag says the talk opened it."""
 import struct
 
@@ -33,10 +34,10 @@ def build(vals, labels):
     bl(int(vals['opener'], 16))                                 # the window, or -1
     d(11, 0, 3, -1)                                             # cmpwi r3,-1
     bc(4, 2, 'opened')                                          # bne opened
-    d(14, 3, 0, -1)                                             # li r3,-1
-    bl(int(vals['pad_on'], 16))                                 # no window: the controls go back now
-    bc(20, 0, 'out')                                            # b out
+    bc(20, 0, 'out')                                            # no window: nothing held, nothing to do
     labels['opened'] = at()
+    d(14, 3, 0, -1)                                             # li r3,-1
+    bl(int(vals['pad_off'], 16))                                # the window holds the controls while it is up (the talk gives its own hold back)
     flag_hi()
     d(14, 10, 0, 1)                                             # li r10,1
     d(38, 10, 11, flag)                                         # stb r10,flag@l(r11)

@@ -1,6 +1,6 @@
 {
  "sheet": "type_window",
- "about": "The game's own type change window (TJobChangeCounter, 823874E0) opened from an NPC's talk (talk_menus does 'type-window'; creator 2026-11-22: 'it does not move us anywhere its just selections similar to shoping except it should allow us to change type and it will ask us are we sure. It will also show a visual of the class for its weapons types as well. You should notice it in the code somewhere.'). The beta opens it only from a window callback (WindowConvert callback 125 = 82279F98 -> 823878F0, mode 1), and no script call reaches it, so the game patch (tools/type_patch.py) points an unused script call at a few instructions that open it, and has the window's close give the player's controls back (the talk keeps them off while it is open). One row = one number or game address.",
+ "about": "The game's own type change window (TJobChangeCounter, 823874E0) opened from an NPC's talk (talk_menus does 'type-window'; creator 2026-11-22: 'it does not move us anywhere its just selections similar to shoping except it should allow us to change type and it will ask us are we sure. It will also show a visual of the class for its weapons types as well. You should notice it in the code somewhere.'). The beta opens it only from a window callback (WindowConvert callback 125 = 82279F98 -> 823878F0, mode 1), and no script call reaches it, so the game patch (tools/type_patch.py) points an unused script call at a few instructions that open it, and holds the player's controls while it is up: the open code takes a hold of its own (pad_off) and the window's close gives it back; the talk gives its own back at once, so a game without the patch is never left stuck (creator 2026-11-24). One row = one number or game address.",
  "columns": [
   "id",
   "value",
@@ -25,6 +25,12 @@
    "value": "0x823878F0",
    "meaning": "Makes the type change window in mode 1 (the menu's way) and returns its window, or -1",
    "source": "823878F0: TJobChangeCounter 0x808 bytes, 823874E0(.., 1), kept in 8290E8C4; 82279F98 (callback 125) calls it, then 8227FAD0(2)"
+  },
+  {
+   "id": "pad_off",
+   "value": "0x8223F3B8",
+   "meaning": "Takes one hold on the player's controls (r3 -1): the open code takes its own while the window is up, so the talk can give its hold back at once and a game without this patch is never left stuck",
+   "source": "syscall 158 player.pad_off = 8236C4C0: li r3,-1; b 8223F3B8 (the count at 828F93C8 goes up); creator 2026-11-24: 'when another player goes to the change type counter it hangs': the friend's game (26.70.58.239, 09:33) ran without the 0.6.196 patch (its launcher took the host's at 09:35:38), so call 141 did nothing and the talk, which had kept the controls held for the window, left them held"
   },
   {
    "id": "pad_on",
