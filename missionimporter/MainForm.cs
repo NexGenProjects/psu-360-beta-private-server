@@ -293,7 +293,7 @@ namespace MissionImporter
             MainMenuStrip = menu;
             B("Check", () => { if (lobbyMode) CheckLobbies(true); else ShowProblems(true); });
             bar.Controls.Add(new Label { Text = "   Place:", AutoSize = true, Padding = new Padding(0, 6, 0, 0) });
-            foreach (var (id, label) in new[] { ("select", "Select / move"), ("spawn", "Player spawn"), ("enemies", "Enemy group"), ("box", "Box"), ("debris", "Debris"), ("key", "Key"), ("fence", "Laser fence (drag)"), ("next", "Next door"), ("back", "Back door"),
+            foreach (var (id, label) in new[] { ("select", "Select / move"), ("spawn", "Player spawn"), ("enemies", "Enemy group"), ("box", "Box"), ("debris", "Debris"), ("key", "Key"), ("fence", "Laser fence (drag)"), ("thing", "Map object"), ("next", "Next door"), ("back", "Back door"),
                 ("start", "Start (way out)"), ("end", "End (finish)"), ("door", "Door"), ("warp", "Warp pad"), ("arrive", "Warp arrival"), ("counter", "Counter"), ("npc", "NPC") })
             {
                 var r = new RadioButton { Text = label, Appearance = Appearance.Button, AutoSize = true, Height = 26, Checked = id == "select" };
@@ -436,7 +436,16 @@ namespace MissionImporter
                 blockGrid.Refresh();
             };
             things.SelectedIndexChanged += (s, e) => { if (!filling) Select(things.SelectedItem); };
-            thingGrid.PropertyValueChanged += (s, e) => { FillThings(); sky.Invalidate(); };
+            thingGrid.PropertyValueChanged += (s, e) =>
+            {
+                if (e.ChangedItem?.PropertyDescriptor?.Name == "Kind" && thingGrid.SelectedObject is ThingSpot ts)       // a new kind: that kind's first model on this map
+                {
+                    var have = MapData.Shown?.ModelsOf(ts.Kind) ?? new List<int>();
+                    if (have.Count > 0 && !have.Contains(ts.Model)) ts.Model = have[0];
+                    thingGrid.Refresh();
+                }
+                FillThings(); sky.Invalidate();
+            };
             kinds.CellValueChanged += (s, e) => ReadKinds();
             sequencing.CheckedChanged += (s, e) => { if (!filling && thingGrid.SelectedObject is EnemyGroup sg) { sg.Sequencing = sequencing.Checked; FillThings(); sky.Invalidate(); } };
             kinds.UserDeletedRow += (s, e) => ReadKinds();
@@ -878,6 +887,7 @@ namespace MissionImporter
             foreach (var t in current.Doors.Where(x => x.Block == Block)) things.Items.Add(t);
             foreach (var t in current.Keys.Where(x => x.Block == Block)) things.Items.Add(t);
             foreach (var t in current.Fences.Where(x => x.Block == Block)) { things.Items.Add(t); things.Items.Add(t.Terminal); }
+            foreach (var t in current.Things.Where(x => x.Block == Block)) things.Items.Add(t);
             if (keep != null && things.Items.Contains(keep)) things.SelectedItem = keep;
             filling = false;
         }
@@ -1001,6 +1011,22 @@ namespace MissionImporter
                     made = new BoxSpot { Id = NextId("b" + Block + "-debris-", current.Boxes.Select(o => o.Id)), Model = 0, Hits = 1, Slot = NextSlot(here) };
                     current.Boxes.Add((BoxSpot)made);
                     break;
+                case "thing":
+                    {
+                        // creator 2026-11-23: the block map's own checkpoints, healing pads, PP refills and scenery (sheets/map_objects.json tool 'object')
+                        var md = CurrentMap();
+                        MapData.Shown = md;
+                        var kinds = PsuServer.Generated.Zones.MapObjectKinds.Where(k => k.Tool == "object" && md != null && md.ModelsOf(k.Id).Count > 0).ToList();
+                        if (kinds.Count == 0) { Say("This map has no checkpoint, healing pad, PP refill or scenery of its own" + (md != null && !md.Beta ? " (PSP maps aren't read)" : "") + "."); return; }
+                        var last = current.Things.LastOrDefault(o => o.Block == Block);
+                        var kind = last != null && kinds.Any(k => k.Id == last.Kind) ? last.Kind : kinds[0].Id;
+                        int model = last != null && last.Kind == kind && md.ModelsOf(kind).Contains(last.Model) ? last.Model : md.ModelsOf(kind)[0];
+                        var t = new ThingSpot { Id = NextId("b" + Block + "-" + kind + "-", current.Things.Select(o => o.Id)), Kind = kind, Model = model };
+                        current.Things.Add(t);
+                        made = t;
+                        Say(t.Label + " placed. Pick what it is on the right: Kind (" + string.Join(", ", kinds.Select(k => k.Label.ToLowerInvariant())) + ") and Model, this map's own.");
+                    }
+                    break;
                 case "key":
                     {
                         int number = Enumerable.Range(0, 3).FirstOrDefault(n => !current.Keys.Any(o => o.Block == Block && o.Number == n));
@@ -1067,6 +1093,7 @@ namespace MissionImporter
                 case FenceSpot f: current.Fences.Remove(f); break;
                 case TerminalSpot t: current.Fences.Remove(t.Fence); break;        // a fence and its terminal go together
                 case FenceEnd fe: current.Fences.Remove(fe.Fence); break;
+                case ThingSpot th: current.Things.Remove(th); break;
                 case Npc n: current.Npcs.Remove(n); FillNpcs(); break;
                 default: return;
             }
@@ -1173,6 +1200,7 @@ namespace MissionImporter
             }
             foreach (var b in current.Boxes) Need("Box " + b.Id, b.Block, "box", b.Model);
             foreach (var d in current.Doors.Where(d => d.Kind == "door")) Need("Door " + d.Id, d.Block, "door", d.Model);
+            foreach (var t in current.Things) Need("Map object " + t.Id, t.Block, t.Kind, t.Model);
             foreach (var f in current.Fences) { Need("Laser fence " + f.Id, f.Block, "fence", f.Model); Need("Laser fence " + f.Id + "'s wall", f.Block, "wall", f.Wall); Need("Laser fence " + f.Id + "'s terminal", f.Block, "terminal", f.Terminal.Model); }
             return notes;
         }
@@ -1193,13 +1221,14 @@ namespace MissionImporter
             foreach (var t in md.Things.OrderBy(t => t.Row))
             {
                 var k = MapData.KindOf(t.Row);
-                var item = new ListViewItem(new[] { k?.Label ?? "Other", k != null && k.ModelBase >= 0 ? (t.Row - k.ModelBase).ToString() : "(the server places it)", t.Name == "" ? "(no model of its own)" : t.Name, t.Row.ToString() });
+                string use = k == null || k.ModelBase < 0 ? "(the server places it)" : (t.Row - k.ModelBase) + (k.Tool == "object" ? "   (Map object tool)" : k.Tool == "fence" ? "   (Laser fence tool)" : k.Tool == "door" ? "   (Door tool)" : k.Tool == "box" ? "   (Box tool)" : "");
+                var item = new ListViewItem(new[] { k?.Label ?? "Other", use, t.Name == "" ? "(no model of its own)" : t.Name, t.Row.ToString() });
                 if (k == null || k.ModelBase < 0) item.ForeColor = SystemColors.GrayText;
                 list.Items.Add(item);
             }
             var note = new Label { Dock = DockStyle.Top, Height = 54, Padding = new Padding(6),
-                Text = "What this map carries ready to place. \"Number to use\" is what a Box's, Door's, Laser fence's (post and wall) or Terminal's Model takes: " +
-                       "their lists on the right offer only these. Grey rows are placed by the server itself or not by a tool yet." };
+                Text = "What this map carries ready to place. \"Number to use\" is what that object's Model takes, and the tool that places it: Box, Door, Laser fence (posts, walls, terminal) or " +
+                       "Map object (checkpoints, healing pads, PP refills, scenery). Grey rows are placed by the server itself (warps, save point) or not placeable yet (switches, cannons and traps)." };
             f.Controls.Add(list); f.Controls.Add(note);
             f.ShowDialog(this);
         }

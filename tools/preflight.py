@@ -320,11 +320,16 @@ spans = sorted((r['first_row'], r['last_row'], r['id']) for r in mo['rows'])
 for r in mo['rows']:
     if r['first_row'] > r['last_row']:
         problems.append('map_objects / %s: first_row above last_row' % r['id'])
-    if r['model_base'] != -1 and not r['first_row'] - 100 < r['model_base'] <= r['first_row']:
-        problems.append('map_objects / %s / model_base: the row of model 0, at or just below first_row, or -1' % r['id'])
+    if r['model_base'] != -1 and not r['first_row'] - 100 < r['model_base'] <= r['last_row']:
+        problems.append('map_objects / %s / model_base: the row of model 0 (the game adds the first setting to it: 0x5FB checkpoint, 0x605 healing pad), near first_row, or -1' % r['id'])
 for (a1, b1, i1), (a2, b2, i2) in zip(spans, spans[1:]):
     if a2 <= b1:
         problems.append('map_objects: %s and %s overlap' % (i1, i2))
+for r in mo['rows']:
+    if r['tool'] not in ('none', 'box', 'door', 'fence', 'object'):
+        problems.append('map_objects / %s / tool: box, door, fence, object or none' % r['id'])
+    if r['tool'] == 'object' and (r['model_base'] < 0 or r['obj_type'] not in (4, 49, 50, 62) or r['param_size'] <= 0):
+        problems.append('map_objects / %s: the Map object tool places only kinds with a model_base, a settings size and a body the server writes (types 4, 49, 50, 62)' % r['id'])
 for need in ('box', 'door', 'terminal', 'fence', 'wall'):
     if not any(r['id'] == need and r['model_base'] != -1 for r in mo['rows']):
         problems.append('map_objects: the Level Editor needs a placeable %s row' % need)

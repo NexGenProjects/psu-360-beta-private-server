@@ -100,6 +100,7 @@ namespace PsuServer.Data
             public List<Shops.Row> Npcs = new List<Shops.Row>();
             public List<Zones.Key> Keys = new List<Zones.Key>();
             public List<Zones.Fence> Fences = new List<Zones.Fence>();
+            public List<Zones.Thing> Things = new List<Zones.Thing>();
             /// <summary>Each enemy group as saved: its block, its id in the importer, its id in the server, the box that lets it out.</summary>
             public List<(int Block, string Raw, string Id, string FromBox)> Groups = new List<(int, string, string, string)>();
             public Dictionary<string, int> BoxFlags = new Dictionary<string, int>(), SpawnFlags = new Dictionary<string, int>();
@@ -350,6 +351,7 @@ namespace PsuServer.Data
             }
             foreach (var g in r.Groups.Where(x => !string.IsNullOrEmpty(x.FromBox))) r.SpawnFlags[g.Id] = FlagFor(g.Block, g.FromBox);
             LaserFences(m, r, slug, PlaceOf);
+            MapThings(m, r, slug, PlaceOf);
 
             if (m.ContainsKey("keys"))
             {
@@ -438,6 +440,25 @@ namespace PsuServer.Data
                 r.Fences.Add(new Zones.Fence { Id = slug + "-" + raw, Place = place, Model = I(f, "model"), Wall = I(f, "wall"), Key = key, Flag = FirstFenceFlag + n, TerminalModel = I(t, "model"),
                     AX = F(f, "x"), AY = F(f, "y"), AZ = F(f, "z"), BX = F(f, "x2"), BY = F(f, "y2"), BZ = F(f, "z2"),
                     TX = F(t, "x"), TY = F(t, "y"), TZ = F(t, "z"), TRy = F(t, "facing"), Reach = F(f, "reach", 30) });
+            }
+        }
+
+        /// <summary>
+        /// The Level Editor's Map objects (creator 2026-11-23: checkpoints, healing pads, PP refills, scenery of the block's own map): kinds with tool
+        /// 'object' in sheets/map_objects.json; ZoneFiles writes them into the block's set_r0.
+        /// </summary>
+        static void MapThings(Dictionary<string, object> m, Rows r, string slug, Func<int, string> placeOf)
+        {
+            if (!m.ContainsKey("objects")) return;
+            foreach (var o in List(m, "objects"))
+            {
+                string kind = Text(o, "kind"), raw = Text(o, "id");
+                var k = Zones.MapObjectKinds.FirstOrDefault(x => x.Id == kind && x.Tool == "object");
+                if (k == null) throw new Exception("map object " + raw + ": '" + kind + "' isn't a kind the Map object tool places");
+                int model = I(o, "model");
+                if (model < 0 || k.ModelBase + model > k.Last) throw new Exception("map object " + raw + ": model " + model + " is past the " + k.Label + " rows");
+                r.Things.Add(new Zones.Thing { Id = slug + "-" + raw, Place = placeOf(I(o, "block", 1)), Kind = kind, Model = model,
+                    X = F(o, "x"), Y = F(o, "y"), Z = F(o, "z"), Ry = F(o, "facing"), Scale = F(o, "scale", 1) });
             }
         }
 
@@ -695,6 +716,7 @@ namespace PsuServer.Data
             Zones.Rewards = Zones.Rewards.Where(x => x.Mission != slug).ToArray();
             Zones.Keys = Zones.Keys.Where(x => !oldPlaces.Contains(x.Place)).ToArray();
             Zones.Fences = Zones.Fences.Where(x => !oldPlaces.Contains(x.Place)).ToArray();
+            Zones.Things = Zones.Things.Where(x => !oldPlaces.Contains(x.Place)).ToArray();
             Add(r);
             Replaced.Add(name);
             ReplacedSlugs.Add(slug);
@@ -718,6 +740,7 @@ namespace PsuServer.Data
             Zones.Doors = Zones.Doors.Concat(r.Doors).ToArray();
             Zones.Keys = Zones.Keys.Concat(r.Keys).ToArray();
             Zones.Fences = Zones.Fences.Concat(r.Fences).ToArray();
+            Zones.Things = Zones.Things.Concat(r.Things).ToArray();
             foreach (var kv in r.BoxFlags) BoxFlags[kv.Key] = kv.Value;
             foreach (var kv in r.SpawnFlags) SpawnFlags[kv.Key] = kv.Value;
             Sequenced.UnionWith(r.Sequenced);

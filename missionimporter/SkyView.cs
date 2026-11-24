@@ -84,6 +84,7 @@ namespace MissionImporter
                 foreach (var d in Mission.Doors.Where(x => x.Block == BlockNumber)) yield return d;
                 foreach (var k in Mission.Keys.Where(x => x.Block == BlockNumber)) yield return k;
                 foreach (var f in Mission.Fences.Where(x => x.Block == BlockNumber)) { yield return f; yield return f.Terminal; }
+                foreach (var t in Mission.Things.Where(x => x.Block == BlockNumber)) yield return t;
             }
             else foreach (var n in Mission.Npcs.Where(x => x.Place == LobbyPlace)) yield return n;
         }
@@ -213,6 +214,10 @@ namespace MissionImporter
                         break;
                     case TerminalSpot ts:
                         Marker(g, ts.X, ts.Z, ts.Facing, Color.FromArgb(120, 220, 255), ts.Label, sel, 7, square: true);
+                        break;
+                    case ThingSpot th:
+                        var thc = th.Kind == "checkpoint" ? Color.FromArgb(255, 160, 40) : th.Kind == "heal" ? Color.FromArgb(90, 230, 120) : th.Kind == "pp" ? Color.FromArgb(90, 200, 255) : Color.FromArgb(150, 200, 120);
+                        Marker(g, th.X, th.Z, th.Facing, thc, th.Label, sel, th.Kind == "scenery" ? 5 : 7, square: th.Kind != "scenery");
                         break;
                 }
             }

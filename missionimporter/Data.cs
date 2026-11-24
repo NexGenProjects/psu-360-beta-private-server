@@ -93,6 +93,55 @@ namespace MissionImporter
         public override string Label => "Laser fence " + Id + " (key " + OpensWithKey + ")";
     }
 
+    /// <summary>
+    /// A Map object (creator 2026-11-23: 'Add the missing objects as placeable for each map'): one of the block map's own checkpoints, healing pads, PP
+    /// refills or scenery pieces (sheets/map_objects.json kinds with tool 'object'). The server builds it into the block as the game's own object.
+    /// </summary>
+    public sealed class ThingSpot : Placed
+    {
+        [Category("Map object"), Description("A short name for it.")] public string Id { get; set; } = "";
+        [Category("Map object"), Description("What it is: checkpoint, heal (healing pad), pp (PP refill) or scenery (grass, bushes, walls, lights, birds)."), TypeConverter(typeof(ThingKindChoice))] public string Kind { get; set; } = "scenery";
+        [Category("Map object"), Description("Which of the map's models of its kind: the list is this map's own (Map > This map's objects)."), TypeConverter(typeof(ThingModelChoice))] public int Model { get; set; }
+        [Category("Map object"), Description("Scenery only: its size, 1 = as the map's own.")] public float Scale { get; set; } = 1;
+        public override string Label
+        {
+            get
+            {
+                var k = PsuServer.Generated.Zones.MapObjectKinds.FirstOrDefault(x => x.Id == Kind);
+                var name = MapData.Shown?.NameOf(Kind, Model);
+                return (k?.Label ?? Kind) + " " + Id + " (" + (name ?? "model " + Model) + ")";
+            }
+        }
+    }
+
+    /// <summary>The Map object kinds (tool 'object') the shown map has.</summary>
+    public sealed class ThingKindChoice : StringConverter
+    {
+        public override bool GetStandardValuesSupported(ITypeDescriptorContext c) => true;
+        public override bool GetStandardValuesExclusive(ITypeDescriptorContext c) => true;
+        public override StandardValuesCollection GetStandardValues(ITypeDescriptorContext c) =>
+            new StandardValuesCollection(PsuServer.Generated.Zones.MapObjectKinds.Where(k => k.Tool == "object" && (MapData.Shown == null || MapData.Shown.ModelsOf(k.Id).Count > 0)).Select(k => k.Id).ToList());
+    }
+
+    /// <summary>A Map object's model as a pick-list of its kind on the shown map.</summary>
+    public sealed class ThingModelChoice : Int32Converter
+    {
+        static string KindOf(ITypeDescriptorContext c) => (c?.Instance as ThingSpot)?.Kind ?? "scenery";
+        public override bool GetStandardValuesSupported(ITypeDescriptorContext c) => (MapData.Shown?.ModelsOf(KindOf(c)).Count ?? 0) > 0;
+        public override bool GetStandardValuesExclusive(ITypeDescriptorContext c) => false;
+        public override StandardValuesCollection GetStandardValues(ITypeDescriptorContext c) => new StandardValuesCollection(MapData.Shown?.ModelsOf(KindOf(c)) ?? new List<int>());
+        public override object ConvertTo(ITypeDescriptorContext c, CultureInfo culture, object value, Type to)
+        {
+            if (to == typeof(string) && value is int n) { var name = MapData.Shown?.NameOf(KindOf(c), n); return n.ToString(CultureInfo.InvariantCulture) + (name != null ? "  " + name : ""); }
+            return base.ConvertTo(c, culture, value, to);
+        }
+        public override object ConvertFrom(ITypeDescriptorContext c, CultureInfo culture, object value)
+        {
+            if (value is string s && int.TryParse(s.Trim().Split(' ')[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out var n)) return n;
+            return base.ConvertFrom(c, culture, value);
+        }
+    }
+
     /// <summary>A laser fence's terminal: where a player with the key uses it. Drag it anywhere in the block.</summary>
     public sealed class TerminalSpot : Placed
     {
@@ -252,6 +301,7 @@ namespace MissionImporter
         [Browsable(false)] public List<BoxSpot> Boxes { get; set; } = new List<BoxSpot>();
         [Browsable(false)] public List<DoorSpot> Doors { get; set; } = new List<DoorSpot>();
         [Browsable(false)] public List<KeySpot> Keys { get; set; } = new List<KeySpot>();
+        [Browsable(false)] public List<ThingSpot> Things { get; set; } = new List<ThingSpot>();
         [Browsable(false)] public List<FenceSpot> Fences { get; set; } = new List<FenceSpot>();
         [Browsable(false)] public List<DropRow> Drops { get; set; } = new List<DropRow>();
         [Browsable(false)] public List<RewardRow> Rewards { get; set; } = new List<RewardRow>();
@@ -500,6 +550,8 @@ namespace MissionImporter
                         x.Keys.Add(new KeySpot { Id = S(k, "id"), Block = In(k, "block", 1), X = Fl(k, "x"), Y = Fl(k, "y"), Z = Fl(k, "z"), Facing = Fl(k, "facing"), Number = In(k, "kind"),
                             Appears = S(k, "appears") == "start" ? KeyAppears.FromTheStart : S(k, "appears") == "box" ? KeyAppears.WhenItsBoxBreaks : KeyAppears.WhenItsFightIsDefeated,
                             Fight = S(k, "fight"), Box = S(k, "box"), Reach = Fl(k, "reach", 15), OpenReach = Fl(k, "openReach", 70) });
+                    foreach (var o in Lst(m, "objects"))
+                        x.Things.Add(new ThingSpot { Id = S(o, "id"), Block = In(o, "block", 1), Kind = S(o, "kind"), Model = In(o, "model"), X = Fl(o, "x"), Y = Fl(o, "y"), Z = Fl(o, "z"), Facing = Fl(o, "facing"), Scale = Fl(o, "scale", 1) });
                     foreach (var f in Lst(m, "fences"))
                     {
                         var t = f.TryGetValue("terminal", out var to) ? to as Dictionary<string, object> : null;
@@ -653,7 +705,7 @@ namespace MissionImporter
         {
             string slug = Slug(m.Name);
             NumberBoxes(m);
-            foreach (var g in new IEnumerable<string>[] { m.Enemies.Select(x => x.Id), m.Boxes.Select(x => x.Id), m.Doors.Select(x => x.Id), m.Fences.Select(x => x.Id) })
+            foreach (var g in new IEnumerable<string>[] { m.Enemies.Select(x => x.Id), m.Boxes.Select(x => x.Id), m.Doors.Select(x => x.Id), m.Fences.Select(x => x.Id), m.Things.Select(x => x.Id) })
                 if (g.Distinct().Count() != g.Count()) throw new Exception("two things share a name (" + string.Join(", ", g.GroupBy(x => x).Where(x => x.Count() > 1).Select(x => x.Key)) + "): rename one");
 
             using (var db = Db("-Missions"))
@@ -670,6 +722,7 @@ namespace MissionImporter
                     "npcs", m.Npcs.Select(n => (object)D("place", n.Place, "model", n.Model, "x", n.X, "y", n.Y, "z", n.Z, "facing", n.Facing)).ToList(),
                     "keys", m.Keys.Select(k => (object)D("id", k.Id, "block", k.Block, "x", k.X, "y", k.Y, "z", k.Z, "facing", k.Facing, "kind", k.Number,
                         "appears", k.Appears == KeyAppears.FromTheStart ? "start" : k.Appears == KeyAppears.WhenItsBoxBreaks ? "box" : "fight", "fight", k.Fight, "box", k.Box, "reach", k.Reach, "openReach", k.OpenReach)).ToList(),
+                    "objects", m.Things.Select(o => (object)D("id", o.Id, "block", o.Block, "kind", o.Kind, "model", o.Model, "x", o.X, "y", o.Y, "z", o.Z, "facing", o.Facing, "scale", o.Scale)).ToList(),
                     "fences", m.Fences.Select(f => (object)D("id", f.Id, "block", f.Block, "x", f.X, "y", f.Y, "z", f.Z, "x2", f.EndX, "y2", f.EndY, "z2", f.EndZ, "model", f.Model, "wall", f.Wall,
                         "key", f.OpensWithKey, "reach", f.Reach, "terminal", D("x", f.Terminal.X, "y", f.Terminal.Y, "z", f.Terminal.Z, "facing", f.Terminal.Facing, "model", f.Terminal.Model))).ToList(),
                     "drops", m.Drops.Select(d => (object)D("kind", d.Kind, "from", d.From, "item", d.Item.ToLowerInvariant(), "name", d.Name, "percent", d.Percent, "amount", d.Amount, "amountMax", d.AmountMax, "rank", d.Rank)).ToList(),

@@ -494,10 +494,13 @@ def gen_zones():
         out.append('            new ClassLevel { Job = %d, Level = %d, Points = %d, HpRate = %d, StatRates = new[] { %s }, RaceRates = new[] { %s } },' % (
             r['job'], r['class_level'], r['points'], r['hp_rate'], ', '.join(str(v) for v in r['stat_rates']), ', '.join(str(v) for v in r['race_rates'])))
     out += ['        };', '        /// <summary>sheets/map_objects.json: the kinds of object a beta map carries, by obj_param row range (the Level Editor\'s Map objects).</summary>',
-            '        public sealed class MapObjectKind { public string Id, Label; public int First, Last, ModelBase; }',
+            '        public sealed class MapObjectKind { public string Id, Label, Tool; public int First, Last, ModelBase, ObjType, ParamSize; }',
+            '        /// <summary>A Map object a mission places (the Level Editor\'s Map object tool): its kind (MapObjectKinds), model, spot and size.</summary>',
+            '        public sealed class Thing { public string Id, Place, Kind; public int Model; public float X, Y, Z, Ry, Scale; }',
+            '        public static Thing[] Things = new Thing[0];',
             '        public static readonly MapObjectKind[] MapObjectKinds =', '        {']
     for r in load('map_objects.json')['rows']:
-        out.append('            new MapObjectKind { Id = %s, Label = %s, First = %d, Last = %d, ModelBase = %d },' % (cs_str(r['id']), cs_str(r['label']), r['first_row'], r['last_row'], r['model_base']))
+        out.append('            new MapObjectKind { Id = %s, Label = %s, Tool = %s, First = %d, Last = %d, ModelBase = %d, ObjType = %d, ParamSize = %d },' % (cs_str(r['id']), cs_str(r['label']), cs_str(r['tool']), r['first_row'], r['last_row'], r['model_base'], r['obj_type'], r['param_size']))
     out += ['        };', '    }', '}']
     return '\n'.join(out) + '\n'
 

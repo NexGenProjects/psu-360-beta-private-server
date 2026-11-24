@@ -2869,19 +2869,25 @@ namespace PsuServer.Generated
             new ClassLevel { Job = 15, Level = 10, Points = 900, HpRate = 100, StatRates = new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
         };
         /// <summary>sheets/map_objects.json: the kinds of object a beta map carries, by obj_param row range (the Level Editor's Map objects).</summary>
-        public sealed class MapObjectKind { public string Id, Label; public int First, Last, ModelBase; }
+        public sealed class MapObjectKind { public string Id, Label, Tool; public int First, Last, ModelBase, ObjType, ParamSize; }
+        /// <summary>A Map object a mission places (the Level Editor's Map object tool): its kind (MapObjectKinds), model, spot and size.</summary>
+        public sealed class Thing { public string Id, Place, Kind; public int Model; public float X, Y, Z, Ry, Scale; }
+        public static Thing[] Things = new Thing[0];
         public static readonly MapObjectKind[] MapObjectKinds =
         {
-            new MapObjectKind { Id = "box", Label = "Box", First = 100, Last = 199, ModelBase = 100 },
-            new MapObjectKind { Id = "door", Label = "Door", First = 600, Last = 699, ModelBase = 600 },
-            new MapObjectKind { Id = "terminal", Label = "Laser fence terminal", First = 700, Last = 709, ModelBase = 700 },
-            new MapObjectKind { Id = "switch", Label = "Switches and key", First = 710, Last = 799, ModelBase = -1 },
-            new MapObjectKind { Id = "fence", Label = "Laser fence post", First = 800, Last = 849, ModelBase = 800 },
-            new MapObjectKind { Id = "wall", Label = "Laser wall", First = 850, Last = 899, ModelBase = 850 },
-            new MapObjectKind { Id = "trap", Label = "Cannons and traps", First = 900, Last = 999, ModelBase = -1 },
-            new MapObjectKind { Id = "warp", Label = "Warp pads and save point", First = 1500, Last = 1529, ModelBase = -1 },
-            new MapObjectKind { Id = "service", Label = "Checkpoint, healing and pickups", First = 1530, Last = 1599, ModelBase = -1 },
-            new MapObjectKind { Id = "scenery", Label = "Scenery", First = 3000, Last = 3999, ModelBase = -1 },
+            new MapObjectKind { Id = "box", Label = "Box", Tool = "box", First = 100, Last = 199, ModelBase = 100, ObjType = 12, ParamSize = 0 },
+            new MapObjectKind { Id = "door", Label = "Door", Tool = "door", First = 600, Last = 699, ModelBase = 600, ObjType = 20, ParamSize = 0 },
+            new MapObjectKind { Id = "terminal", Label = "Laser fence terminal", Tool = "fence", First = 700, Last = 709, ModelBase = 700, ObjType = 22, ParamSize = 0 },
+            new MapObjectKind { Id = "switch", Label = "Switches and key", Tool = "none", First = 710, Last = 799, ModelBase = -1, ObjType = 0, ParamSize = 0 },
+            new MapObjectKind { Id = "fence", Label = "Laser fence post", Tool = "fence", First = 800, Last = 849, ModelBase = 800, ObjType = 17, ParamSize = 0 },
+            new MapObjectKind { Id = "wall", Label = "Laser wall", Tool = "fence", First = 850, Last = 899, ModelBase = 850, ObjType = 17, ParamSize = 0 },
+            new MapObjectKind { Id = "trap", Label = "Cannons and traps", Tool = "none", First = 900, Last = 999, ModelBase = -1, ObjType = 0, ParamSize = 0 },
+            new MapObjectKind { Id = "warp", Label = "Warp pads and save point", Tool = "none", First = 1500, Last = 1529, ModelBase = -1, ObjType = 0, ParamSize = 0 },
+            new MapObjectKind { Id = "checkpoint", Label = "Checkpoint", Tool = "object", First = 1530, Last = 1539, ModelBase = 1531, ObjType = 49, ParamSize = 60 },
+            new MapObjectKind { Id = "heal", Label = "Healing pad", Tool = "object", First = 1540, Last = 1549, ModelBase = 1541, ObjType = 50, ParamSize = 36 },
+            new MapObjectKind { Id = "pickup", Label = "Pickups", Tool = "none", First = 1550, Last = 1579, ModelBase = -1, ObjType = 57, ParamSize = 24 },
+            new MapObjectKind { Id = "pp", Label = "PP refill", Tool = "object", First = 1580, Last = 1599, ModelBase = 1580, ObjType = 62, ParamSize = 12 },
+            new MapObjectKind { Id = "scenery", Label = "Scenery", Tool = "object", First = 3000, Last = 3999, ModelBase = 3000, ObjType = 4, ParamSize = 44 },
         };
     }
 }

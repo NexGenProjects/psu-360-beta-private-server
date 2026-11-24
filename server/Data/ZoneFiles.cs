@@ -646,6 +646,29 @@ namespace PsuServer.Data
             w.Fill(start + TerminalParams - w.Position, 0xFF);
         }
 
+        /// <summary>
+        /// A Map object's settings (sheets/map_objects.json, as the PSP's own most common ones): its model first, then the kind's defaults.
+        /// Scenery (type 4): s16 model, 0, f32 size, 0, FF, 0. Checkpoint (49): model, where a player comes back (20, 0, -40 from it, facing 180), 40.
+        /// Healing pad (50) and PP refill (62): model, 0, 0. The rest FF.
+        /// </summary>
+        static void ThingBody(RelWriter w, Zones.Thing t, Zones.MapObjectKind k)
+        {
+            int start = w.Position;
+            switch (k.ObjType)
+            {
+                case 4:
+                    w.U16((ushort)t.Model); w.U16(0); w.F32(t.Scale > 0 ? t.Scale : 1f); w.U16(0); w.U8(0xFF); w.U8(0);
+                    break;
+                case 49:
+                    w.U8((byte)t.Model); w.Zero(7); w.Fill(4, 0xFF); w.F32(20f); w.F32(0f); w.F32(-40f); w.F32(180f); w.U8(40); w.U8(0);
+                    break;
+                default:                // 50 healing pad, 62 PP refill
+                    w.U8((byte)t.Model); w.U8(0); w.U8(0);
+                    break;
+            }
+            w.Fill(start + k.ParamSize - w.Position, 0xFF);
+        }
+
         static void KeyBody(RelWriter w, Zones.Key k)
         {
             w.U8((byte)k.Kind);
@@ -724,7 +747,8 @@ namespace PsuServer.Data
                 var pads = Zones.Teleporters.Where(t => t.Place == m.Id).ToList();
                 var bosses = Zones.Bosses.Where(b => b.Place == m.Id).ToList();
                 var fences = Zones.Fences.Where(f => f.Place == m.Id).ToList();
-                w.U16(fences.Count * 3 + npcs.Count + talkers.Count + bosses.Count + pads.Count + shops.Count * 2 + objects.Count + doors.Count + goals.Count + keys.Count + arrivals.Count + spawns.Count + boxes.Count + markers.Count + mapDoors.Count + 1);
+                var things = Zones.Things.Where(t => t.Place == m.Id && Zones.MapObjectKinds.Any(k => k.Id == t.Kind && k.Tool == "object")).ToList();
+                w.U16(things.Count + fences.Count * 3 + npcs.Count + talkers.Count + bosses.Count + pads.Count + shops.Count * 2 + objects.Count + doors.Count + goals.Count + keys.Count + arrivals.Count + spawns.Count + boxes.Count + markers.Count + mapDoors.Count + 1);
                 w.Ptr(w.Position + 4);
 
                 int entranceParams = Standard(w, EntranceClass, EntranceType, saved?.X ?? m.X, saved?.Y ?? m.Y, saved?.Z ?? m.Z, 0, saved?.Dir ?? m.Dir, 0, EntranceParams);
@@ -749,6 +773,8 @@ namespace PsuServer.Data
                     Standard(w, 0, FenceType, f.AX, f.AY, f.AZ, 0, Facing(f.BX - f.AX, f.BZ - f.AZ), 0, FenceParams),
                     Standard(w, 0, FenceType, f.BX, f.BY, f.BZ, 0, Facing(f.AX - f.BX, f.AZ - f.BZ), 0, FenceParams) }).ToList();
                 var terminalParams = fences.Select(f => Standard(w, 0, TerminalType, f.TX, f.TY, f.TZ, 0, f.TRy, 0, TerminalParams)).ToList();
+                var thingKinds = things.Select(t => Zones.MapObjectKinds.First(k => k.Id == t.Kind)).ToList();
+                var thingParams = things.Select((t, i) => Standard(w, 0, thingKinds[i].ObjType, t.X, t.Y, t.Z, 0, t.Ry, 0, thingKinds[i].ParamSize)).ToList();     // the Map objects: after everything else
 
                 w.PatchPtr(entranceParams, w.Position);
                 EntranceBody(w, m.Entry, saved != null ? 0f : EntranceWalkIn);
@@ -840,6 +866,11 @@ namespace PsuServer.Data
                 {
                     w.PatchPtr(terminalParams[f], w.Position);
                     TerminalBody(w, fences[f]);
+                }
+                for (int t = 0; t < things.Count; t++)
+                {
+                    w.PatchPtr(thingParams[t], w.Position);
+                    ThingBody(w, things[t], thingKinds[t]);
                 }
             }
 
