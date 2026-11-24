@@ -94,7 +94,7 @@ namespace MissionImporter
     }
 
     /// <summary>
-    /// A Map object (creator 2026-11-23: 'Add the missing objects as placeable for each map'): one of the block map's own checkpoints, healing pads, PP
+    /// A Map object (creator 2026-11-23: 'Add the missing objects as placeable for each map'; 2026-11-24 'setup these to be placeable Checkpoint, Healing pad, PP refill', each its own tool): one of the block map's own checkpoints, healing pads, PP
     /// refills or scenery pieces (sheets/map_objects.json kinds with tool 'object'). The server builds it into the block as the game's own object.
     /// </summary>
     public sealed class ThingSpot : Placed

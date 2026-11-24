@@ -293,7 +293,7 @@ namespace MissionImporter
             MainMenuStrip = menu;
             B("Check", () => { if (lobbyMode) CheckLobbies(true); else ShowProblems(true); });
             bar.Controls.Add(new Label { Text = "   Place:", AutoSize = true, Padding = new Padding(0, 6, 0, 0) });
-            foreach (var (id, label) in new[] { ("select", "Select / move"), ("spawn", "Player spawn"), ("enemies", "Enemy group"), ("box", "Box"), ("debris", "Debris"), ("key", "Key"), ("fence", "Laser fence (drag)"), ("thing", "Map object"), ("next", "Next door"), ("back", "Back door"),
+            foreach (var (id, label) in new[] { ("select", "Select / move"), ("spawn", "Player spawn"), ("enemies", "Enemy group"), ("box", "Box"), ("debris", "Debris"), ("key", "Key"), ("fence", "Laser fence (drag)"), ("checkpoint", "Checkpoint"), ("heal", "Healing pad"), ("pp", "PP refill"), ("thing", "Scenery"), ("next", "Next door"), ("back", "Back door"),
                 ("start", "Start (way out)"), ("end", "End (finish)"), ("door", "Door"), ("warp", "Warp pad"), ("arrive", "Warp arrival"), ("counter", "Counter"), ("npc", "NPC") })
             {
                 var r = new RadioButton { Text = label, Appearance = Appearance.Button, AutoSize = true, Height = 26, Checked = id == "select" };
@@ -1011,20 +1011,21 @@ namespace MissionImporter
                     made = new BoxSpot { Id = NextId("b" + Block + "-debris-", current.Boxes.Select(o => o.Id)), Model = 0, Hits = 1, Slot = NextSlot(here) };
                     current.Boxes.Add((BoxSpot)made);
                     break;
-                case "thing":
+                case "thing": case "checkpoint": case "heal": case "pp":
                     {
-                        // creator 2026-11-23: the block map's own checkpoints, healing pads, PP refills and scenery (sheets/map_objects.json tool 'object')
+                        // creator 2026-11-23/24: the block map's own checkpoints, healing pads, PP refills (each its own button) and scenery (sheets/map_objects.json tool 'object')
                         var md = CurrentMap();
                         MapData.Shown = md;
-                        var kinds = PsuServer.Generated.Zones.MapObjectKinds.Where(k => k.Tool == "object" && md != null && md.ModelsOf(k.Id).Count > 0).ToList();
-                        if (kinds.Count == 0) { Say("This map has no checkpoint, healing pad, PP refill or scenery of its own" + (md != null && !md.Beta ? " (PSP maps aren't read)" : "") + "."); return; }
-                        var last = current.Things.LastOrDefault(o => o.Block == Block);
-                        var kind = last != null && kinds.Any(k => k.Id == last.Kind) ? last.Kind : kinds[0].Id;
-                        int model = last != null && last.Kind == kind && md.ModelsOf(kind).Contains(last.Model) ? last.Model : md.ModelsOf(kind)[0];
+                        string kind = tool == "thing" ? "scenery" : tool;
+                        var k = PsuServer.Generated.Zones.MapObjectKinds.First(x => x.Id == kind);
+                        var have = md?.ModelsOf(kind) ?? new List<int>();
+                        if (have.Count == 0) { Say("This map has no " + k.Label.ToLowerInvariant() + " of its own" + (md != null && !md.Beta ? " (PSP maps aren't read)" : "") + ": Map > This map's objects shows what it has."); return; }
+                        var last = current.Things.LastOrDefault(o => o.Block == Block && o.Kind == kind);
+                        int model = last != null && have.Contains(last.Model) ? last.Model : have[0];
                         var t = new ThingSpot { Id = NextId("b" + Block + "-" + kind + "-", current.Things.Select(o => o.Id)), Kind = kind, Model = model };
                         current.Things.Add(t);
                         made = t;
-                        Say(t.Label + " placed. Pick what it is on the right: Kind (" + string.Join(", ", kinds.Select(k => k.Label.ToLowerInvariant())) + ") and Model, this map's own.");
+                        Say(t.Label + " placed: this map's own " + k.Label.ToLowerInvariant() + (have.Count > 1 ? " (its other looks are in Model on the right)" : "") + ".");
                     }
                     break;
                 case "key":
@@ -1221,14 +1222,14 @@ namespace MissionImporter
             foreach (var t in md.Things.OrderBy(t => t.Row))
             {
                 var k = MapData.KindOf(t.Row);
-                string use = k == null || k.ModelBase < 0 ? "(the server places it)" : (t.Row - k.ModelBase) + (k.Tool == "object" ? "   (Map object tool)" : k.Tool == "fence" ? "   (Laser fence tool)" : k.Tool == "door" ? "   (Door tool)" : k.Tool == "box" ? "   (Box tool)" : "");
+                string use = k == null || k.ModelBase < 0 ? "(the server places it)" : (t.Row - k.ModelBase) + (k.Tool == "object" ? "   (" + (k.Id == "scenery" ? "Scenery" : k.Label) + " tool)" : k.Tool == "fence" ? "   (Laser fence tool)" : k.Tool == "door" ? "   (Door tool)" : k.Tool == "box" ? "   (Box tool)" : "");
                 var item = new ListViewItem(new[] { k?.Label ?? "Other", use, t.Name == "" ? "(no model of its own)" : t.Name, t.Row.ToString() });
                 if (k == null || k.ModelBase < 0) item.ForeColor = SystemColors.GrayText;
                 list.Items.Add(item);
             }
             var note = new Label { Dock = DockStyle.Top, Height = 54, Padding = new Padding(6),
                 Text = "What this map carries ready to place. \"Number to use\" is what that object's Model takes, and the tool that places it: Box, Door, Laser fence (posts, walls, terminal) or " +
-                       "Map object (checkpoints, healing pads, PP refills, scenery). Grey rows are placed by the server itself (warps, save point) or not placeable yet (switches, cannons and traps)." };
+                       "Checkpoint, Healing pad, PP refill or Scenery. Grey rows are placed by the server itself (warps, save point) or not placeable yet (switches, cannons and traps)." };
             f.Controls.Add(list); f.Controls.Add(note);
             f.ShowDialog(this);
         }
