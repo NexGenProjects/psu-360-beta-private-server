@@ -1,0 +1,105 @@
+{
+ "sheet": "map_objects",
+ "about": "The kinds of object a beta map file carries ready to place (its obj_param.ynr: one row a model the map's objects can show, with its states, the on/off models such as ob_dxx_sk0_door01_on/_off). One row = one range of obj_param row numbers, generated into Zones.MapObjectKinds. The Level Editor reads every beta map's rows (MapData.Things: row, the model's name: entry +0 -> +8, or for a model-less row +0x10 -> +0xC), lists them in Map > This map's objects, and offers only that map's models for its boxes, doors, laser fences, walls and terminals. model_base: the row of model 0 for the kinds the editor places (model = row - model_base), -1 for kinds it only lists. Each map has its own set: the Linear Line corridors (sn) fences 800-802, Neudaiz's Mizuraki maps (sk0101/0103/0111) their own door 604, terminal 701, fences 803-805 and walls 850/851/853.",
+ "columns": [
+  "id",
+  "first_row",
+  "last_row",
+  "model_base",
+  "label",
+  "purpose",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "box",
+   "first_row": 100,
+   "last_row": 199,
+   "model_base": 100,
+   "label": "Box",
+   "purpose": "Breakable boxes: model = row - 100 (sn1130 rows 100/110/120/140; sk0101 117 sk0_contena, 121 ndz_capsule, 134 sk0_tree_b, 141 ndz_caprea)",
+   "source": "creator 2026-11-23: 'for the neudaiz mission Mizuraki Devastation for the map itself. It has a unique laser fence in the maps memory and has a unique set of different doors. Please has the PSU level editor read the unique objects that can be placed for each different map file for just the beta files. You should notice they are small pices of either hex data or model data that sits in memory for each map ready to be either turned on or off'"
+  },
+  {
+   "id": "door",
+   "first_row": 600,
+   "last_row": 699,
+   "model_base": 600,
+   "label": "Door",
+   "purpose": "TObjDoor: model = row - 600 (map_doors.json; sn 600/613, sf 602, sk0101 604 ob_dxx_sk0_door01)",
+   "source": "creator 2026-11-23: 'for the neudaiz mission Mizuraki Devastation for the map itself. It has a unique laser fence in the maps memory and has a unique set of different doors. Please has the PSU level editor read the unique objects that can be placed for each different map file for just the beta files. You should notice they are small pices of either hex data or model data that sits in memory for each map ready to be either turned on or off'"
+  },
+  {
+   "id": "terminal",
+   "first_row": 700,
+   "last_row": 709,
+   "model_base": 700,
+   "label": "Laser fence terminal",
+   "purpose": "Key terminal (object 22): model = row - 700 (laser_fences.json; sn 700, sk0101 701 ob_wtx_ndz_terminal01)",
+   "source": "creator 2026-11-23: 'for the neudaiz mission Mizuraki Devastation for the map itself. It has a unique laser fence in the maps memory and has a unique set of different doors. Please has the PSU level editor read the unique objects that can be placed for each different map file for just the beta files. You should notice they are small pices of either hex data or model data that sits in memory for each map ready to be either turned on or off'"
+  },
+  {
+   "id": "switch",
+   "first_row": 710,
+   "last_row": 799,
+   "model_base": -1,
+   "label": "Switches and key",
+   "purpose": "Switch panels, floor switches and the key the map carries (sk0101 710, 721, 724, 727 ob_wkx_all_key): listed, not placed by a tool",
+   "source": "creator 2026-11-23: 'for the neudaiz mission Mizuraki Devastation for the map itself. It has a unique laser fence in the maps memory and has a unique set of different doors. Please has the PSU level editor read the unique objects that can be placed for each different map file for just the beta files. You should notice they are small pices of either hex data or model data that sits in memory for each map ready to be either turned on or off'"
+  },
+  {
+   "id": "fence",
+   "first_row": 800,
+   "last_row": 849,
+   "model_base": 800,
+   "label": "Laser fence post",
+   "purpose": "TObjFence post: model = row - 800 (laser_fences.json; sn 800-802, sk0101 803 laserbar blue, 804 red, 805 metal)",
+   "source": "creator 2026-11-23: 'for the neudaiz mission Mizuraki Devastation for the map itself. It has a unique laser fence in the maps memory and has a unique set of different doors. Please has the PSU level editor read the unique objects that can be placed for each different map file for just the beta files. You should notice they are small pices of either hex data or model data that sits in memory for each map ready to be either turned on or off'"
+  },
+  {
+   "id": "wall",
+   "first_row": 850,
+   "last_row": 899,
+   "model_base": 850,
+   "label": "Laser wall",
+   "purpose": "The laser between two posts: wall = row - 850 (sn 850-852, sk0101 850 blue, 851 red, 853 metal)",
+   "source": "creator 2026-11-23: 'for the neudaiz mission Mizuraki Devastation for the map itself. It has a unique laser fence in the maps memory and has a unique set of different doors. Please has the PSU level editor read the unique objects that can be placed for each different map file for just the beta files. You should notice they are small pices of either hex data or model data that sits in memory for each map ready to be either turned on or off'"
+  },
+  {
+   "id": "trap",
+   "first_row": 900,
+   "last_row": 999,
+   "model_base": -1,
+   "label": "Cannons and traps",
+   "purpose": "Fixed cannons, bombs, rockets, fangs, hammers, balls (sk0101 932-958): listed, not placed by a tool",
+   "source": "creator 2026-11-23: 'for the neudaiz mission Mizuraki Devastation for the map itself. It has a unique laser fence in the maps memory and has a unique set of different doors. Please has the PSU level editor read the unique objects that can be placed for each different map file for just the beta files. You should notice they are small pices of either hex data or model data that sits in memory for each map ready to be either turned on or off'"
+  },
+  {
+   "id": "warp",
+   "first_row": 1500,
+   "last_row": 1529,
+   "model_base": -1,
+   "label": "Warp pads and save point",
+   "purpose": "Yellow warp, blue warp, save point (sk0101 1501, 1510, 1522): the server places these itself",
+   "source": "creator 2026-11-23: 'for the neudaiz mission Mizuraki Devastation for the map itself. It has a unique laser fence in the maps memory and has a unique set of different doors. Please has the PSU level editor read the unique objects that can be placed for each different map file for just the beta files. You should notice they are small pices of either hex data or model data that sits in memory for each map ready to be either turned on or off'"
+  },
+  {
+   "id": "service",
+   "first_row": 1530,
+   "last_row": 1599,
+   "model_base": -1,
+   "label": "Checkpoint, healing and pickups",
+   "purpose": "Checkpoint, heal device, PP cure, pickups (sk0101 1532, 1542, 1551-1553, 1580)",
+   "source": "creator 2026-11-23: 'for the neudaiz mission Mizuraki Devastation for the map itself. It has a unique laser fence in the maps memory and has a unique set of different doors. Please has the PSU level editor read the unique objects that can be placed for each different map file for just the beta files. You should notice they are small pices of either hex data or model data that sits in memory for each map ready to be either turned on or off'"
+  },
+  {
+   "id": "scenery",
+   "first_row": 3000,
+   "last_row": 3999,
+   "model_base": -1,
+   "label": "Scenery",
+   "purpose": "Grass, bushes, birds, butterflies, walls and lights of the map (sk0101 3004-3161)",
+   "source": "creator 2026-11-23: 'for the neudaiz mission Mizuraki Devastation for the map itself. It has a unique laser fence in the maps memory and has a unique set of different doors. Please has the PSU level editor read the unique objects that can be placed for each different map file for just the beta files. You should notice they are small pices of either hex data or model data that sits in memory for each map ready to be either turned on or off'"
+  }
+ ]
+}

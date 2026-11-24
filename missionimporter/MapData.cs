@@ -21,6 +21,37 @@ namespace MissionImporter
         public readonly List<(Vector3 A, Vector3 B, Vector3 C, bool Floor)> Tris = new List<(Vector3, Vector3, Vector3, bool)>();
         public readonly List<(float X, float Y, float Z, float R)> Route = new List<(float, float, float, float)>();
         public readonly List<string> Objects = new List<string>();
+        /// <summary>
+        /// The objects this beta map carries ready to place (creator 2026-11-23: 'read the unique objects that can be placed for each different map file for just the
+        /// beta files'): its obj_param.ynr rows with the model each shows (entry +0 -> +8 the model's name; a row with no model of its own, a laser wall, +0x10 -> +0xC),
+        /// grouped by sheets/map_objects.json. Empty for a PSP map.
+        /// </summary>
+        public readonly List<(int Row, string Name)> Things = new List<(int, string)>();
+        public bool Beta => Path != null && Path.IndexOf("DLC-PSP", StringComparison.OrdinalIgnoreCase) < 0 && !Path.EndsWith(".psp", StringComparison.OrdinalIgnoreCase);
+
+        /// <summary>The map the property list's model choices come from (the block shown on the sky view).</summary>
+        public static MapData Shown;
+
+        public static PsuServer.Generated.Zones.MapObjectKind KindOf(int row) => PsuServer.Generated.Zones.MapObjectKinds.FirstOrDefault(k => row >= k.First && row <= k.Last);
+
+        /// <summary>The model numbers this map has for a kind the editor places (map_objects.json model_base): its boxes, doors, terminals, fence posts or laser walls.</summary>
+        public List<int> ModelsOf(string kind)
+        {
+            var k = PsuServer.Generated.Zones.MapObjectKinds.FirstOrDefault(x => x.Id == kind);
+            if (k == null || k.ModelBase < 0) return new List<int>();
+            return Things.Where(t => t.Row >= k.First && t.Row <= k.Last).Select(t => t.Row - k.ModelBase).Distinct().OrderBy(n => n).ToList();
+        }
+
+        /// <summary>The name of the model a kind's number shows on this map ("sk0_door01"), or null when the map has none.</summary>
+        public string NameOf(string kind, int model)
+        {
+            var k = PsuServer.Generated.Zones.MapObjectKinds.FirstOrDefault(x => x.Id == kind);
+            if (k == null || k.ModelBase < 0) return null;
+            var t = Things.FirstOrDefault(x => x.Row == k.ModelBase + model && x.Row >= k.First && x.Row <= k.Last);
+            return t.Name == null ? null : Short(t.Name);
+        }
+
+        public static string Short(string name) => name.StartsWith("ob_") && name.Length > 7 ? name.Substring(7) : name;
         /// <summary>The object rows its obj_param.ynr has (700 terminal, 800-849 fence posts, 850-899 laser walls...): what objects the game can show on it.</summary>
         public readonly HashSet<int> ObjRows = new HashSet<int>();
         public float MinX = float.MaxValue, MaxX = float.MinValue, MinZ = float.MaxValue, MaxZ = float.MinValue, MinY = float.MaxValue, MaxY = float.MinValue;
@@ -55,12 +86,35 @@ namespace MissionImporter
                 {
                     int root = (int)Bin.Be32(nbl.Body, op.Pos + 8) + op.Pos, n = (int)Bin.Be32(nbl.Body, root), toc = (int)Bin.Be32(nbl.Body, root + 4);   // toc: a body offset
                     for (int i = 0; i < n && toc + 8 * i + 4 <= nbl.Body.Length; i++) m.ObjRows.Add((int)Bin.Be32(nbl.Body, toc + 8 * i));
+                    if (m.Beta)
+                        for (int i = 0; i < n && toc + 8 * i + 8 <= nbl.Body.Length; i++)
+                            m.Things.Add(((int)Bin.Be32(nbl.Body, toc + 8 * i), ModelName(nbl.Body, (int)Bin.Be32(nbl.Body, toc + 8 * i + 4))));
                 }
                 var route = nbl.Files.FirstOrDefault(f => f.Name == "LndRoute.rel");
                 if (route != null) m.ReadRoute(nbl.Body, route.Pos, route.Size);
             }
             catch (Exception e) { m.Problem = e.Message; }
             return Cache[file] = m;
+        }
+
+        /// <summary>An obj_param row's model: the entry's first word leads to {.., .., name}; a row without (a laser wall) names its look in its state list.</summary>
+        static string ModelName(byte[] body, int entry)
+        {
+            string At(long ptr)
+            {
+                if (ptr <= 0 || ptr >= body.Length) return null;
+                int end = (int)ptr;
+                while (end < body.Length && body[end] != 0 && end - ptr < 64) end++;
+                if (end == ptr || end >= body.Length || body[end] != 0) return null;
+                for (long i = ptr; i < end; i++) if (body[i] < 32 || body[i] > 126) return null;
+                return System.Text.Encoding.ASCII.GetString(body, (int)ptr, end - (int)ptr);
+            }
+            long Word(long at) => at >= 0 && at + 4 <= body.Length ? Bin.Be32(body, (int)at) : 0;
+            if (entry <= 0 || entry + 0x14 > body.Length) return "";
+            long first = Word(entry);
+            if (first != 0) return At(Word(first + 8)) ?? "";
+            long states = Word(entry + 0x10);           // a laser wall: its look (ob_fxx_all_laser_blue) at +0x10 -> +4 -> +4 -> +0, its plain model at +0x10 -> +0xC
+            return At(Word(Word(Word(states + 4) + 4))) ?? At(Word(states + 0xC)) ?? "";
         }
 
         void ReadCollision(byte[] body, int pos)

@@ -285,6 +285,8 @@ namespace MissionImporter
             missionOnlyItems.AddRange(file.DropDownItems.Cast<ToolStripItem>().Take(4));      // New, Copy, Export, Import: missions only
             Menu("Server", ("Save to MongoDB", () => { if (lobbyMode) SaveLobbies(); else Save(); }), ("Delete from MongoDB", () => { if (lobbyMode) DeleteLobbyChanges(); else DeleteMission(); }));
             // creator 2026-11-21: Change mode, Mission editor (as before) or Lobby editor (NPCs, counters and shop clerks of the server's lobbies)
+            var mapMenu = Menu("Map", ("This map's objects...", ShowMapObjects));
+            missionOnlyItems.Add(mapMenu.DropDownItems[0]);
             var mode = Menu("Change mode", ("Mission editor", () => SetMode(false)), ("Lobby editor", () => SetMode(true)));
             missionModeItem = (ToolStripMenuItem)mode.DropDownItems[0]; lobbyModeItem = (ToolStripMenuItem)mode.DropDownItems[1];
             missionModeItem.Checked = true;
@@ -891,6 +893,7 @@ namespace MissionImporter
             tabs.SelectedIndex = 2;
             var shown = o is FenceEnd fe ? fe.Fence : o;          // post B: its fence's settings
             filling = true; things.SelectedItem = shown; filling = false;
+            MapData.Shown = MapFor(current.Blocks[Math.Max(0, Math.Min(current.Blocks.Count, (shown as Placed)?.Block ?? Block) - 1)].Map);       // its pick-lists are that map's own models
             thingGrid.SelectedObject = shown;
             thingGrid.Enabled = true;
             FillKinds(o as EnemyGroup);
@@ -932,7 +935,15 @@ namespace MissionImporter
             float len = (float)Math.Sqrt((bx - ax) * (bx - ax) + (bz - az) * (bz - az));
             if (len < 10) { Say("Press where the laser fence starts, drag to where it ends and let go."); return; }
             var md = CurrentMap();
-            if (md != null && md.ObjRows.Count > 0 && !(md.ObjRows.Contains(800) && md.ObjRows.Contains(850) && md.ObjRows.Contains(700)))
+            // creator 2026-11-23: each map's own fence (Neudaiz's Mizuraki maps: posts 3-5, walls 0, 1, 3, terminal 1), read from its objects (MapData.Things)
+            var posts = md?.ModelsOf("fence") ?? new List<int>(); var walls = md?.ModelsOf("wall") ?? new List<int>(); var terminals = md?.ModelsOf("terminal") ?? new List<int>();
+            bool known = md != null && md.Things.Count > 0;
+            if (known && (posts.Count == 0 || walls.Count == 0 || terminals.Count == 0))
+            {
+                Say("This map has no laser fence and terminal of its own (" + md.File + "): Map > This map's objects shows what it has.");
+                return;
+            }
+            if (!known && md != null && md.ObjRows.Count > 0 && !(md.ObjRows.Contains(800) && md.ObjRows.Contains(850) && md.ObjRows.Contains(700)))
             {
                 Say("This map has no laser fence and terminal of its own (" + md.File + "). The Linear Line corridor maps (sn...) have them: use one of those for a block with a laser fence.");
                 return;
@@ -943,7 +954,9 @@ namespace MissionImporter
             if ((b.X - mx) * nx + (b.Z - mz) * nz < 0) { nx = -nx; nz = -nz; }        // the spawn's side
             float tx = mx + nx * 40, tz = mz + nz * 40;
             int key = Enumerable.Range(0, 3).FirstOrDefault(n => !current.Fences.Any(f => f.Block == Block && f.OpensWithKey == n) && !current.Doors.Any(d => d.Block == Block && d.OpensWithKey == n));
-            var fs = new FenceSpot { Id = NextId("b" + Block + "-fence-", current.Fences.Select(o => o.Id)), Block = Block, X = ax, Y = ay, Z = az, EndX = bx, EndY = by, EndZ = bz, OpensWithKey = key };
+            var fs = new FenceSpot { Id = NextId("b" + Block + "-fence-", current.Fences.Select(o => o.Id)), Block = Block, X = ax, Y = ay, Z = az, EndX = bx, EndY = by, EndZ = bz, OpensWithKey = key,
+                Model = known ? posts[0] : 0, Wall = known ? walls[0] : 0 };
+            fs.Terminal.Model = known ? terminals[0] : 0;
             fs.Terminal.Block = Block; fs.Terminal.X = tx; fs.Terminal.Z = tz; fs.Terminal.Y = md?.Ground(tx, tz, ay) ?? ay;
             fs.Terminal.Facing = (float)(Math.Atan2(mx - tx, mz - tz) * 180 / Math.PI);
             current.Fences.Add(fs);
@@ -1002,7 +1015,8 @@ namespace MissionImporter
                     }
                     break;
                 case "next": case "back": case "start": case "end": case "door": case "warp":
-                    made = new DoorSpot { Id = NextId("b" + Block + "-" + tool + "-", current.Doors.Select(o => o.Id)), Kind = tool };
+                    made = new DoorSpot { Id = NextId("b" + Block + "-" + tool + "-", current.Doors.Select(o => o.Id)), Kind = tool,
+                        Model = tool == "door" ? (CurrentMap()?.ModelsOf("door").DefaultIfEmpty(0).First() ?? 0) : 0 };      // the map's own door (Mizuraki: 4, sk0_door01)
                     current.Doors.Add((DoorSpot)made);
                     break;
                 case "arrive":
@@ -1143,11 +1157,59 @@ namespace MissionImporter
 
         // ---------------- check, save, delete ----------------
 
+        /// <summary>Boxes, doors, fences and terminals asking for a model their block's beta map doesn't carry (it would show nothing there).</summary>
+        List<string> ModelNotes()
+        {
+            var notes = new List<string>();
+            if (current == null) return notes;
+            MapData MapOf(int block) => block >= 1 && block <= current.Blocks.Count ? MapFor(current.Blocks[block - 1].Map) : null;
+            void Need(string what, int block, string kind, int model)
+            {
+                var md = MapOf(block);
+                if (md == null || md.Things.Count == 0) return;
+                var have = md.ModelsOf(kind);
+                if (!have.Contains(model))
+                    notes.Add(what + " in block " + block + " uses " + kind + " model " + model + ", which " + md.File + " doesn't have: it would show nothing. This map has " + (have.Count == 0 ? "none" : string.Join(", ", have.Select(n => n + " (" + md.NameOf(kind, n) + ")"))) + ".");
+            }
+            foreach (var b in current.Boxes) Need("Box " + b.Id, b.Block, "box", b.Model);
+            foreach (var d in current.Doors.Where(d => d.Kind == "door")) Need("Door " + d.Id, d.Block, "door", d.Model);
+            foreach (var f in current.Fences) { Need("Laser fence " + f.Id, f.Block, "fence", f.Model); Need("Laser fence " + f.Id + "'s wall", f.Block, "wall", f.Wall); Need("Laser fence " + f.Id + "'s terminal", f.Block, "terminal", f.Terminal.Model); }
+            return notes;
+        }
+
+        /// <summary>
+        /// Map > This map's objects (creator 2026-11-23): what the shown block's beta map carries ready to place, from its own object list (MapData.Things,
+        /// grouped by sheets/map_objects.json): the number to give a box, door, fence, wall or terminal, its model, its row in the map's list.
+        /// </summary>
+        void ShowMapObjects()
+        {
+            var md = lobbyMode ? null : CurrentMap();
+            if (md == null) { Say("Pick a mission and a block first (Blocks tab): this lists the objects of that block's map."); return; }
+            if (!md.Beta) { Say(md.File + " is a PSP map: this list reads the beta's own map files only."); return; }
+            if (md.Things.Count == 0) { Say(md.File + " carries no objects of its own."); return; }
+            var f = new Form { Text = "Objects in " + md.File + " (block " + Block + ")", Width = 820, Height = 640, StartPosition = FormStartPosition.CenterParent, Font = Font };
+            var list = new ListView { Dock = DockStyle.Fill, View = View.Details, FullRowSelect = true, GridLines = true };
+            list.Columns.Add("Kind", 210); list.Columns.Add("Number to use", 110); list.Columns.Add("Model", 330); list.Columns.Add("Row", 70);
+            foreach (var t in md.Things.OrderBy(t => t.Row))
+            {
+                var k = MapData.KindOf(t.Row);
+                var item = new ListViewItem(new[] { k?.Label ?? "Other", k != null && k.ModelBase >= 0 ? (t.Row - k.ModelBase).ToString() : "(the server places it)", t.Name == "" ? "(no model of its own)" : t.Name, t.Row.ToString() });
+                if (k == null || k.ModelBase < 0) item.ForeColor = SystemColors.GrayText;
+                list.Items.Add(item);
+            }
+            var note = new Label { Dock = DockStyle.Top, Height = 54, Padding = new Padding(6),
+                Text = "What this map carries ready to place. \"Number to use\" is what a Box's, Door's, Laser fence's (post and wall) or Terminal's Model takes: " +
+                       "their lists on the right offer only these. Grey rows are placed by the server itself or not by a tool yet." };
+            f.Controls.Add(list); f.Controls.Add(note);
+            f.ShowDialog(this);
+        }
+
         bool ShowProblems(bool always)
         {
             if (current == null) return false;
             ReadDrops();
             var p = MissionData.Check(current, imported);
+            p.AddRange(ModelNotes());
             var hard = p.Where(x => !x.Contains("fine if you want that")).ToList();
             if (p.Count == 0) { if (always) MessageBox.Show(this, current.Name + " is ready: nothing in the way.", "Check"); return true; }
             MessageBox.Show(this, string.Join("\n\n", p), hard.Count == 0 ? "Check: only notes" : "Check: " + hard.Count + " to fix before it can play", MessageBoxButtons.OK, hard.Count == 0 ? MessageBoxIcon.Information : MessageBoxIcon.Warning);

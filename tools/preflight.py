@@ -314,6 +314,20 @@ for m in talk_menus['rows']:
         problems.append(where + ': "%s" is not menu:<talk_menus id>, list:<guardians counter>:<section>, counter:<door>, type-window, lesson:<lesson id> or leave' % does)
 picks = load('class_picks.json')
 check_columns(picks, 'class_picks')
+mo = load('map_objects.json')
+check_columns(mo, 'map_objects')
+spans = sorted((r['first_row'], r['last_row'], r['id']) for r in mo['rows'])
+for r in mo['rows']:
+    if r['first_row'] > r['last_row']:
+        problems.append('map_objects / %s: first_row above last_row' % r['id'])
+    if r['model_base'] != -1 and not r['first_row'] - 100 < r['model_base'] <= r['first_row']:
+        problems.append('map_objects / %s / model_base: the row of model 0, at or just below first_row, or -1' % r['id'])
+for (a1, b1, i1), (a2, b2, i2) in zip(spans, spans[1:]):
+    if a2 <= b1:
+        problems.append('map_objects: %s and %s overlap' % (i1, i2))
+for need in ('box', 'door', 'terminal', 'fence', 'wall'):
+    if not any(r['id'] == need and r['model_base'] != -1 for r in mo['rows']):
+        problems.append('map_objects: the Level Editor needs a placeable %s row' % need)
 # the game's type change window (type_window.json): one price for every type, its patch fits and lands where the beta's code is as expected
 if len({r.get('change_price') for r in picks['rows']}) > 1:
     problems.append('class_picks / change_price: the type change window shows one price for every type; make them all the same')

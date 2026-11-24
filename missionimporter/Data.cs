@@ -44,7 +44,7 @@ namespace MissionImporter
     public sealed class BoxSpot : Placed
     {
         [Category("Box"), Description("A short name for this box.")] public string Id { get; set; } = "";
-        [Category("Box"), Description("Which of the map's box models (its list says which this map has).")] public int Model { get; set; } = 10;
+        [Category("Box"), Description("Which of the map's box models: the list is this map's own (Map > This map's objects)."), TypeConverter(typeof(BoxModelChoice))] public int Model { get; set; } = 10;
         [Category("Box"), Description("Hits to break it.")] public int Hits { get; set; } = 1;
         [Category("Box"), Description("The box drop table it rolls.")] public int DropTable { get; set; }
         [Category("Box"), Description("Its box type, 0 or 1: which list of the drop table it rolls (see Drops).")] public int DropType { get; set; }
@@ -59,7 +59,7 @@ namespace MissionImporter
         [Category("Door"), Description("A short name for this door.")] public string Id { get; set; } = "";
         [Category("Door"), Description("next: on to the next block. back: back to the block before. start: block 1's way out (cancels). end: the last block's way out (finishes the mission). door: a door that opens as players come near. warp: a pad that moves players within the block.")]
         public string Kind { get; set; } = "next";
-        [Category("Door"), Description("door only: which of the map's door models.")] public int Model { get; set; }
+        [Category("Door"), Description("door only: which of the map's door models; the list is this map's own (Map > This map's objects)."), TypeConverter(typeof(DoorModelChoice))] public int Model { get; set; }
         [Category("Arrive"), Description("next / back / warp: where players arrive. Left at 0, 0, 0 for next and back, they arrive at that block's player spawn.")] public float ArriveX { get; set; }
         [Category("Arrive")] public float ArriveY { get; set; }
         [Category("Arrive")] public float ArriveZ { get; set; }
@@ -81,8 +81,8 @@ namespace MissionImporter
         public FenceSpot() { Terminal = new TerminalSpot { Fence = this }; End = new FenceEnd { Fence = this }; }
         [Category("Laser fence"), Description("A short name for this fence.")] public string Id { get; set; } = "";
         [Category("Laser fence"), Description("The key (0, 1 or 2) of this block that opens it at its terminal. Place that key with Key.")] public int OpensWithKey { get; set; }
-        [Category("Laser fence"), Description("Which of the map's fence posts (0, 1 or 2 on the corridor maps).")] public int Model { get; set; }
-        [Category("Laser fence"), Description("Which of the map's laser walls (0, 1 or 2 on the corridor maps).")] public int Wall { get; set; }
+        [Category("Laser fence"), Description("Which of the map's fence posts: the list is this map's own (0-2 on the corridor maps, 3-5 on Neudaiz's Mizuraki maps)."), TypeConverter(typeof(FenceModelChoice))] public int Model { get; set; }
+        [Category("Laser fence"), Description("Which of the map's laser walls: the list is this map's own (0-2 on the corridor maps; 0, 1 and 3 on Neudaiz's Mizuraki maps)."), TypeConverter(typeof(WallModelChoice))] public int Wall { get; set; }
         [Category("Laser fence"), Description("How close a player with the key comes to the terminal for the fence to open.")] public float Reach { get; set; } = 30;
         [Category("Post B"), Description("The other end of the laser wall. Drag it on the map (Select / move).")] public float EndX { get; set; }
         [Category("Post B")] public float EndY { get; set; }
@@ -97,10 +97,47 @@ namespace MissionImporter
     public sealed class TerminalSpot : Placed
     {
         [Browsable(false)] public FenceSpot Fence { get; set; }
-        [Category("Terminal"), Description("Which of the map's terminals (0 on the corridor maps).")] public int Model { get; set; }
+        [Category("Terminal"), Description("Which of the map's terminals: the list is this map's own (0 on the corridor maps, 1 on Neudaiz's Mizuraki maps)."), TypeConverter(typeof(TerminalModelChoice))] public int Model { get; set; }
         [Category("Terminal"), Description("The laser fence it opens."), ReadOnly(true)] public string Opens => Fence?.Id ?? "";
         public override string Label => "Terminal of " + (Fence?.Id ?? "?");
     }
+
+    /// <summary>
+    /// A model number in the property list as a pick-list of the shown map's own models of one kind (map_objects.json, MapData.Things): "4  sk0_door01".
+    /// A number the map doesn't have can still be typed (the Check button warns about it).
+    /// </summary>
+    public class MapModelChoice : Int32Converter
+    {
+        readonly string kind;
+        protected MapModelChoice(string kind) { this.kind = kind; }
+        List<int> Models() => MapData.Shown?.ModelsOf(kind) ?? new List<int>();
+        public override bool GetStandardValuesSupported(ITypeDescriptorContext c) => Models().Count > 0;
+        public override bool GetStandardValuesExclusive(ITypeDescriptorContext c) => false;
+        public override StandardValuesCollection GetStandardValues(ITypeDescriptorContext c) => new StandardValuesCollection(Models());
+        public override object ConvertTo(ITypeDescriptorContext c, CultureInfo culture, object value, Type to)
+        {
+            if (to == typeof(string) && value is int n)
+            {
+                var name = MapData.Shown?.NameOf(kind, n);
+                return n.ToString(CultureInfo.InvariantCulture) + (name != null ? "  " + name : MapData.Shown != null && MapData.Shown.Things.Count > 0 ? "  (not on this map)" : "");
+            }
+            return base.ConvertTo(c, culture, value, to);
+        }
+        public override object ConvertFrom(ITypeDescriptorContext c, CultureInfo culture, object value)
+        {
+            if (value is string s)
+            {
+                var first = s.Trim().Split(' ')[0];
+                if (int.TryParse(first, NumberStyles.Integer, CultureInfo.InvariantCulture, out var n)) return n;
+            }
+            return base.ConvertFrom(c, culture, value);
+        }
+    }
+    public sealed class BoxModelChoice : MapModelChoice { public BoxModelChoice() : base("box") { } }
+    public sealed class DoorModelChoice : MapModelChoice { public DoorModelChoice() : base("door") { } }
+    public sealed class FenceModelChoice : MapModelChoice { public FenceModelChoice() : base("fence") { } }
+    public sealed class WallModelChoice : MapModelChoice { public WallModelChoice() : base("wall") { } }
+    public sealed class TerminalModelChoice : MapModelChoice { public TerminalModelChoice() : base("terminal") { } }
 
     /// <summary>Post B of a laser fence on the sky view (drag it to change where the wall ends).</summary>
     public sealed class FenceEnd { public FenceSpot Fence; public override string ToString() => "Post B of " + Fence.Id; }
@@ -262,7 +299,11 @@ namespace MissionImporter
             : model == 30 || model == 31 || model == 32 ? "tree " + (model - 29) : model == 40 ? "capsule (rare)" : "model " + model;
 
         /// <summary>The box models a map has (the server's rule for its maps: field maps hay, capsules and trees; the nest a container; corridors rubble, container, capsules).</summary>
-        public static int[] BoxModels(string file) => file.Contains("_sf0") ? new[] { 4, 5, 20, 30, 31, 32, 40 } : file.Contains("_bs0") ? new[] { 10 } : new[] { 0, 10, 20, 40 };
+        public static int[] BoxModels(string file)
+        {
+            if (file != null && MapData.Cache.TryGetValue(file, out var md) && md.Beta && md.ModelsOf("box").Count > 0) return md.ModelsOf("box").ToArray();     // the map's own (map_objects.json)
+            return file.Contains("_sf0") ? new[] { 4, 5, 20, 30, 31, 32, 40 } : file.Contains("_bs0") ? new[] { 10 } : new[] { 0, 10, 20, 40 };
+        }
 
         public static List<string> LoadReference(string devDir)
         {

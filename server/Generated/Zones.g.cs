@@ -2868,5 +2868,20 @@ namespace PsuServer.Generated
             new ClassLevel { Job = 15, Level = 9, Points = 800, HpRate = 100, StatRates = new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
             new ClassLevel { Job = 15, Level = 10, Points = 900, HpRate = 100, StatRates = new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
         };
+        /// <summary>sheets/map_objects.json: the kinds of object a beta map carries, by obj_param row range (the Level Editor's Map objects).</summary>
+        public sealed class MapObjectKind { public string Id, Label; public int First, Last, ModelBase; }
+        public static readonly MapObjectKind[] MapObjectKinds =
+        {
+            new MapObjectKind { Id = "box", Label = "Box", First = 100, Last = 199, ModelBase = 100 },
+            new MapObjectKind { Id = "door", Label = "Door", First = 600, Last = 699, ModelBase = 600 },
+            new MapObjectKind { Id = "terminal", Label = "Laser fence terminal", First = 700, Last = 709, ModelBase = 700 },
+            new MapObjectKind { Id = "switch", Label = "Switches and key", First = 710, Last = 799, ModelBase = -1 },
+            new MapObjectKind { Id = "fence", Label = "Laser fence post", First = 800, Last = 849, ModelBase = 800 },
+            new MapObjectKind { Id = "wall", Label = "Laser wall", First = 850, Last = 899, ModelBase = 850 },
+            new MapObjectKind { Id = "trap", Label = "Cannons and traps", First = 900, Last = 999, ModelBase = -1 },
+            new MapObjectKind { Id = "warp", Label = "Warp pads and save point", First = 1500, Last = 1529, ModelBase = -1 },
+            new MapObjectKind { Id = "service", Label = "Checkpoint, healing and pickups", First = 1530, Last = 1599, ModelBase = -1 },
+            new MapObjectKind { Id = "scenery", Label = "Scenery", First = 3000, Last = 3999, ModelBase = -1 },
+        };
     }
 }

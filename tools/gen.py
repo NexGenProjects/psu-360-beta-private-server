@@ -38,6 +38,7 @@ One sheet row -> one generated piece of code:
   class_levels.json  -> one class level of one class per row            -> server/Generated/Zones.g.cs
   item_details.json-> one item code per row (tools/item_details.py)     -> server/Generated/Zones.g.cs
   weapon_ranks.json-> one class per row                                 -> server/Generated/Zones.g.cs
+  map_objects.json -> one kind of map object (obj_param row range) per row -> server/Generated/Zones.g.cs
   counters.json    -> one mission counter per row                      -> server/Generated/Counters.g.cs
   talk_npcs.json, talk_menus.json -> one NPC you talk to, one choice window per row -> server/Generated/Counters.g.cs
   shops.json       -> one shop clerk and counter per row               -> server/Generated/Shops.g.cs
@@ -492,6 +493,11 @@ def gen_zones():
     for r in sorted(load('class_levels.json')['rows'], key=lambda x: (x['job'], x['class_level'])):
         out.append('            new ClassLevel { Job = %d, Level = %d, Points = %d, HpRate = %d, StatRates = new[] { %s }, RaceRates = new[] { %s } },' % (
             r['job'], r['class_level'], r['points'], r['hp_rate'], ', '.join(str(v) for v in r['stat_rates']), ', '.join(str(v) for v in r['race_rates'])))
+    out += ['        };', '        /// <summary>sheets/map_objects.json: the kinds of object a beta map carries, by obj_param row range (the Level Editor\'s Map objects).</summary>',
+            '        public sealed class MapObjectKind { public string Id, Label; public int First, Last, ModelBase; }',
+            '        public static readonly MapObjectKind[] MapObjectKinds =', '        {']
+    for r in load('map_objects.json')['rows']:
+        out.append('            new MapObjectKind { Id = %s, Label = %s, First = %d, Last = %d, ModelBase = %d },' % (cs_str(r['id']), cs_str(r['label']), r['first_row'], r['last_row'], r['model_base']))
     out += ['        };', '    }', '}']
     return '\n'.join(out) + '\n'
 
