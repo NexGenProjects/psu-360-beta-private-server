@@ -78,8 +78,11 @@ namespace NpcViewer
         readonly CheckBox zEarly = new CheckBox { Text = "ZEarly", AutoSize = true, Checked = true };
         readonly CheckBox zWrite = new CheckBox { Text = "ZWrite", AutoSize = true, Checked = true };
         readonly CheckBox wire = new CheckBox { Text = "Wireframe", AutoSize = true };
-        readonly CheckBox showTex = new CheckBox { Text = "Textures", AutoSize = true, Checked = true };
-        readonly Button copyPos = new Button { Text = "Copy position", AutoSize = true };
+		readonly CheckBox showTex = new CheckBox { Text = "Textures", AutoSize = true, Checked = true };
+		readonly ComboBox resScale = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 120 };
+		// 0=1x (default), 1=Auto, 2=2x, 3=3x, 4=4x, 5=8x
+		int resMode = 0;
+		readonly Button copyPos = new Button { Text = "Copy position", AutoSize = true };
         readonly Label where = new Label { AutoSize = true, ForeColor = Color.White, BackColor = Color.FromArgb(32, 32, 40), Font = new Font("Consolas", 9.5f) };
         readonly Timer tick = new Timer { Interval = 33 };
         readonly HashSet<Keys> held = new HashSet<Keys>();
@@ -125,9 +128,13 @@ namespace NpcViewer
             bar.Controls.Add(blendBrightLbl);
             bar.Controls.Add(zEarly);
             bar.Controls.Add(zWrite);
-            bar.Controls.Add(wire);
-            bar.Controls.Add(showTex);
-            bar.Controls.Add(copyPos);
+			bar.Controls.Add(wire);
+			bar.Controls.Add(showTex);
+			resScale.Items.AddRange(new object[] { "1x (fastest)", "Auto", "2x", "3x", "4x", "8x (full)" });
+			resScale.SelectedIndex = 0;   // 1x default
+			bar.Controls.Add(new Label { Text = "Res:", AutoSize = true, Padding = new Padding(4, 6, 0, 0) });
+			bar.Controls.Add(resScale);
+			bar.Controls.Add(copyPos);
             bar.Controls.Add(new Label { Text = "  Go to:", AutoSize = true, Padding = new Padding(0, 6, 0, 0) });
             places.Dock = DockStyle.None; places.Width = 260;
             bar.Controls.Add(places);
@@ -180,8 +187,14 @@ namespace NpcViewer
             zEarly.CheckedChanged += (s, e) => { Render.ZEarly = zEarly.Checked; dirty = true; ActiveControl = null; };
             zWrite.CheckedChanged += (s, e) => { Render.ZWrite = zWrite.Checked; dirty = true; ActiveControl = null; };
             wire.CheckedChanged += (s, e) => { Render.Wireframe = wire.Checked; dirty = true; ActiveControl = null; };
-            showTex.CheckedChanged += (s, e) => { Render.ShowTextures = showTex.Checked; dirty = true; ActiveControl = null; };
-            places.SelectedIndexChanged += (s, e) => { if (shown != null && places.SelectedIndex > 0) { GoTo(shown.Places[places.SelectedIndex - 1]); ActiveControl = null; } };
+			showTex.CheckedChanged += (s, e) => { Render.ShowTextures = showTex.Checked; dirty = true; ActiveControl = null; };
+			resScale.SelectedIndexChanged += (s, e) =>
+			{
+				resMode = resScale.SelectedIndex;
+				dirty = true;
+				ActiveControl = null;
+			};
+			places.SelectedIndexChanged += (s, e) => { if (shown != null && places.SelectedIndex > 0) { GoTo(shown.Places[places.SelectedIndex - 1]); ActiveControl = null; } };
             copyPos.Click += (s, e) => Clipboard.SetText(string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0} at x {1:0.0}, y {2:0.0}, z {3:0.0}, facing {4:0}", shown?.File, cx, cy, cz, Facing()));
             notes.TextChanged += (s, e) => { if (!loadingNotes && shown != null) { notesByMap[shown.File] = notes.Text; SaveNotes(); } };
             view.MouseDown += (s, e) => { dragging = true; drag = e.Location; ActiveControl = null; };
@@ -208,8 +221,9 @@ namespace NpcViewer
             };
             KeyUp += (s, e) => held.Remove(e.KeyCode);
             Deactivate += (s, e) => held.Clear();
-            tick.Tick += (s, e) => Step();
-            Shown += (s, e) => Start(gameArg);
+			tick.Tick += (s, e) => Step();
+			Shown += (s, e) => Start(gameArg);
+			ApplyDarkTheme(this);
         }
         public static string AreaName(string code)
         {
@@ -542,28 +556,49 @@ namespace NpcViewer
                 if (held.Contains(Keys.Q)) cy -= v;
                 dirty = true;
             }
-            bool moving = held.Count > 0 || dragging;
-            if (!dirty && !(sharpen && !moving)) return;
-            if (!dirty) sharpen = false;            // still now: draw it again at full size
-            else sharpen = moving;
-            dirty = false;
-            int full = moving ? 2 : 1;              // half size while moving, so it keeps up
-            int W = Math.Max(1, view.ClientSize.Width / full), H = Math.Max(1, view.ClientSize.Height / full);
-            Bitmap bmp;
-            if (top.Checked && model != null && model.Tris.Count > 0)
-            {
-                // from above, without what is over the camera's floor (roofs and ceilings), centred on the camera
-                if (flat == null || flatAt != cy) { flat = new Model { Textures = model.Textures, Radius = model.Radius, Cy = cy }; flat.Tris.AddRange(model.Tris.Where(t => Math.Min(t.A.Y, Math.Min(t.B.Y, t.C.Y)) < cy + 25)); flatAt = cy; }
-                flat.Cx = cx; flat.Cz = cz;
-                bmp = Render.Picture(flat, W, H, 0, (float)(Math.PI / 2), zoom);
-            }
-            else bmp = Render.Eye(model, W, H, cx, cy, cz, yaw, pitch);
-            if (full > 1)
-            {
-                var big = new Bitmap(W * full, H * full);
-                using (var g = Graphics.FromImage(big)) { g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor; g.DrawImage(bmp, 0, 0, W * full, H * full); }
-                bmp.Dispose();
-                bmp = big;
+			bool moving = held.Count > 0 || dragging;
+			if (!dirty && !(sharpen && !moving)) return;
+			if (!dirty) sharpen = false;
+			else sharpen = resMode == 1 && moving;   // Auto only: re-sharpen when movement stops
+			dirty = false;
+			int viewW = Math.Max(1, view.ClientSize.Width);
+			int viewH = Math.Max(1, view.ClientSize.Height);
+			int W, H;
+			// Internal res as N/8 of the window (1x=1/8 ... 8x=full). Auto keeps the original half-while-moving path.
+			switch (resMode)
+			{
+				case 1: // Auto: original behaviour
+					{
+						int div = moving ? 2 : 1;
+						W = Math.Max(1, viewW / div);
+						H = Math.Max(1, viewH / div);
+						break;
+					}
+				case 2: W = Math.Max(1, viewW * 2 / 8); H = Math.Max(1, viewH * 2 / 8); break; // 2x
+				case 3: W = Math.Max(1, viewW * 3 / 8); H = Math.Max(1, viewH * 3 / 8); break; // 3x
+				case 4: W = Math.Max(1, viewW * 4 / 8); H = Math.Max(1, viewH * 4 / 8); break; // 4x
+				case 5: W = viewW; H = viewH; break;                                           // 8x full
+				default: W = Math.Max(1, viewW / 8); H = Math.Max(1, viewH / 8); break;        // 1x default
+			}
+			Bitmap bmp;
+			if (top.Checked && model != null && model.Tris.Count > 0)
+			{
+				// from above, without what is over the camera's floor (roofs and ceilings), centred on the camera
+				if (flat == null || flatAt != cy) { flat = new Model { Textures = model.Textures, Radius = model.Radius, Cy = cy }; flat.Tris.AddRange(model.Tris.Where(t => Math.Min(t.A.Y, Math.Min(t.B.Y, t.C.Y)) < cy + 25)); flatAt = cy; }
+				flat.Cx = cx; flat.Cz = cz;
+				bmp = Render.Picture(flat, W, H, 0, (float)(Math.PI / 2), zoom);
+			}
+			else bmp = Render.Eye(model, W, H, cx, cy, cz, yaw, pitch);
+			if (W < viewW || H < viewH)
+			{
+				var big = new Bitmap(viewW, viewH);
+				using (var g = Graphics.FromImage(big))
+				{
+					g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.NearestNeighbor;
+					g.DrawImage(bmp, 0, 0, viewW, viewH);
+				}
+				bmp.Dispose();
+				bmp = big;
             }
             var old = view.Image;
             view.Image = bmp;
@@ -571,6 +606,71 @@ namespace NpcViewer
             where.Text = string.Format(System.Globalization.CultureInfo.InvariantCulture, " x {0:0.0}   y {1:0.0}   z {2:0.0}   facing {3:0}   speed {4:0.#} ", cx, cy, cz, Facing(), speed)
                 + (top.Checked ? "  (top view: drag to move, wheel to zoom)" : "");
         }
+		/// <summary>Dark UI: panels, lists, text boxes, combos, buttons, checkboxes, labels.</summary>
+		static void ApplyDarkTheme(Control root)
+		{
+			Color bg = Color.FromArgb(32, 32, 40);
+			Color surface = Color.FromArgb(40, 40, 48);
+			Color input = Color.FromArgb(28, 28, 34);
+			Color text = Color.FromArgb(220, 220, 230);
+			Color muted = Color.FromArgb(160, 160, 175);
+			Color accent = Color.FromArgb(55, 55, 68);
+
+			void Paint(Control c)
+			{
+				if (c is Form || c is Panel || c is FlowLayoutPanel || c is TableLayoutPanel || c is Splitter)
+				{
+					c.BackColor = bg;
+					c.ForeColor = text;
+				}
+				else if (c is ListBox || c is CheckedListBox)
+				{
+					c.BackColor = input;
+					c.ForeColor = text;
+				}
+				else if (c is TextBox tb)
+				{
+					tb.BackColor = input;
+					tb.ForeColor = text;
+					tb.BorderStyle = BorderStyle.FixedSingle;
+				}
+				else if (c is ComboBox cb)
+				{
+					cb.BackColor = input;
+					cb.ForeColor = text;
+					cb.FlatStyle = FlatStyle.Flat;
+				}
+				else if (c is Button btn)
+				{
+					btn.BackColor = accent;
+					btn.ForeColor = text;
+					btn.FlatStyle = FlatStyle.Flat;
+					btn.FlatAppearance.BorderColor = Color.FromArgb(70, 70, 85);
+					btn.FlatAppearance.MouseOverBackColor = Color.FromArgb(70, 70, 90);
+				}
+				else if (c is CheckBox chk)
+				{
+					chk.BackColor = bg;
+					chk.ForeColor = text;
+					chk.FlatStyle = FlatStyle.Flat;
+				}
+				else if (c is Label lbl)
+				{
+					lbl.BackColor = Color.Transparent;
+					lbl.ForeColor = muted;
+				}
+				else if (c is TrackBar tr)
+				{
+					tr.BackColor = bg;
+				}
+				else if (c is PictureBox pb)
+				{
+					pb.BackColor = Color.FromArgb(24, 24, 30);
+				}
+				foreach (Control child in c.Controls) Paint(child);
+			}
+			Paint(root);
+		}
         void SaveNotes()
         {
             try
