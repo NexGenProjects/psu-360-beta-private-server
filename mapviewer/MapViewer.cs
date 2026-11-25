@@ -33,14 +33,12 @@ namespace NpcViewer
             Application.Run(f);
         }
     }
-
     /// <summary>One map file of the game (DATA/Scene or Scene2), and what dev/Maps.json says uses it.</summary>
     sealed class MapRow
     {
         public string Path, File, Folder;
         public List<(string Name, string Kind, float X, float Y, float Z, float Facing)> Places = new List<(string, string, float, float, float, float)>();
         public List<string> Missions = new List<string>();
-
         public bool Decor => Folder == "Object";          // a festival or holiday decoration set (Object/xf_ob_*.nbl), not a map
         public bool Pc;                                   // a PC version map file found in the dev folder (the PC's names are scrambled: Label says what it holds)
         public string Label = "";
@@ -55,12 +53,12 @@ namespace NpcViewer
             return File.Replace("xf_sn_", "").Replace("_00", "").PadRight(8) + " " + (used.Length > 0 ? used : "(" + MapForm.AreaName(Code) + ")");
         }
     }
-
     /// <summary>
     /// The Map Viewer (creator 2026-11-11): every map and mission map in the player's own game, the names of the parts inside each file (rooms,
     /// floors, props: the .ynj shapes), which of the server's places and mission blocks use it, a view to walk or fly through, the camera's
     /// position to copy, and a notes box per map saved in dev/MapNotes.json, for the creator to say what each area is.
     /// Keys: W A S D or arrows move, Q / E down and up, Shift faster; drag to look; the wheel changes speed. Top view shows the whole map from above.
+    /// 1 / 2 / 3 switch Default / BLEND ALPHA / BLEND ADDITIVE.
     /// </summary>
     sealed class MapForm : Form
     {
@@ -72,6 +70,15 @@ namespace NpcViewer
         readonly TextBox notes = new TextBox { Dock = DockStyle.Fill, Multiline = true, Font = new Font("Segoe UI", 9.5f), ScrollBars = ScrollBars.Vertical, AcceptsReturn = true };
         readonly ComboBox places = new ComboBox { Dock = DockStyle.Top, DropDownStyle = ComboBoxStyle.DropDownList };
         readonly CheckBox top = new CheckBox { Text = "Top view", AutoSize = true };
+        readonly ComboBox blend = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 150 };
+        readonly TrackBar blendBright = new TrackBar { Minimum = 0, Maximum = 200, Value = 100, TickFrequency = 25, AutoSize = false, Width = 120, Height = 24 };
+        readonly Label blendBrightLbl = new Label { Text = "100%", AutoSize = true, Padding = new Padding(0, 6, 0, 0) };
+        readonly CheckBox blendAll = new CheckBox { Text = "Blend all", AutoSize = true };
+        readonly ComboBox filter = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 150 };
+        readonly CheckBox zEarly = new CheckBox { Text = "ZEarly", AutoSize = true, Checked = true };
+        readonly CheckBox zWrite = new CheckBox { Text = "ZWrite", AutoSize = true, Checked = true };
+        readonly CheckBox wire = new CheckBox { Text = "Wireframe", AutoSize = true };
+        readonly CheckBox showTex = new CheckBox { Text = "Textures", AutoSize = true, Checked = true };
         readonly Button copyPos = new Button { Text = "Copy position", AutoSize = true };
         readonly Label where = new Label { AutoSize = true, ForeColor = Color.White, BackColor = Color.FromArgb(32, 32, 40), Font = new Font("Consolas", 9.5f) };
         readonly Timer tick = new Timer { Interval = 33 };
@@ -92,29 +99,39 @@ namespace NpcViewer
         public string Shot, ShotMap;
         public (float X, float Y, float Z, float Facing)? ShotAt;
         public bool ShotTop;
-
         public MapForm(string gameArg)
         {
             Text = "Map Viewer";
             Width = 1280; Height = 800;
             StartPosition = FormStartPosition.CenterScreen;
             KeyPreview = true;
-
             var left = new Panel { Dock = DockStyle.Left, Width = 380 };
             left.Controls.Add(maps);
             left.Controls.Add(new Label { Text = "Parts in this map (the names in its file; untick to hide):", Dock = DockStyle.Bottom, Height = 18 });
             left.Controls.Add(parts);
             left.Controls.Add(search);
             left.Controls.Add(new Label { Text = "Search (cg0002, Colony, Raffon, block, notes...):", Dock = DockStyle.Top, Height = 18 });
-
-            var bar = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 32, Padding = new Padding(2) };
+            var bar = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 36, Padding = new Padding(2) };
             bar.Controls.Add(top);
+            blend.Items.AddRange(new object[] { "Default", "BLEND ALPHA", "BLEND ADDITIVE", "BLEND LIGHTEN", "BLEND DARKEN" });
+            blend.SelectedIndex = 0;
+            bar.Controls.Add(blend);
+            bar.Controls.Add(blendAll);
+            filter.Items.AddRange(new object[] { "Default", "PS2 Bilinear", "Xbox 360 MSAA" });
+            filter.SelectedIndex = 0;
+            bar.Controls.Add(filter);
+            bar.Controls.Add(new Label { Text = "Bright", AutoSize = true, Padding = new Padding(8, 6, 0, 0) });
+            bar.Controls.Add(blendBright);
+            bar.Controls.Add(blendBrightLbl);
+            bar.Controls.Add(zEarly);
+            bar.Controls.Add(zWrite);
+            bar.Controls.Add(wire);
+            bar.Controls.Add(showTex);
             bar.Controls.Add(copyPos);
             bar.Controls.Add(new Label { Text = "  Go to:", AutoSize = true, Padding = new Padding(0, 6, 0, 0) });
-            places.Dock = DockStyle.None; places.Width = 300;
+            places.Dock = DockStyle.None; places.Width = 260;
             bar.Controls.Add(places);
-            bar.Controls.Add(new Label { Text = "  WASD/arrows move, Q/E down/up, Shift fast, drag to look, wheel = speed", AutoSize = true, Padding = new Padding(0, 6, 0, 0) });
-
+            bar.Controls.Add(new Label { Text = "  WASD move, Q/E up/down, Shift fast, drag look, wheel = speed", AutoSize = true, Padding = new Padding(0, 6, 0, 0) });
             var bottom = new TableLayoutPanel { Dock = DockStyle.Bottom, Height = 170, ColumnCount = 2 };
             bottom.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
             bottom.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
@@ -123,7 +140,6 @@ namespace NpcViewer
             notesBox.Controls.Add(new Label { Text = "Your notes on this map (what each area is). Saved by itself:", Dock = DockStyle.Top, Height = 18 });
             bottom.Controls.Add(info, 0, 0);
             bottom.Controls.Add(notesBox, 1, 0);
-
             var right = new Panel { Dock = DockStyle.Fill };
             right.Controls.Add(view);
             right.Controls.Add(bottom);
@@ -133,11 +149,38 @@ namespace NpcViewer
             Controls.Add(right);
             Controls.Add(new Splitter { Dock = DockStyle.Left });
             Controls.Add(left);
-
             search.TextChanged += (s, e) => Fill();
             maps.SelectedIndexChanged += (s, e) => Open(maps.SelectedItem as MapRow);
             parts.ItemCheck += (s, e) => BeginInvoke((Action)(() => { Rebuild(); dirty = true; }));
             top.CheckedChanged += (s, e) => { dirty = true; ActiveControl = null; };
+            blend.SelectedIndexChanged += (s, e) =>
+            {
+                switch (blend.SelectedIndex)
+                {
+                    case 1: Render.BlendMode = TexBlend.Alpha; break;
+                    case 2: Render.BlendMode = TexBlend.Additive; break;
+                    case 3: Render.BlendMode = TexBlend.Lighten; break;
+                    case 4: Render.BlendMode = TexBlend.Darken; break;
+                    default: Render.BlendMode = TexBlend.Default; break;
+                }
+                dirty = true; ActiveControl = null;
+            };
+            blendBright.ValueChanged += (s, e) =>
+            {
+                Render.BlendBright = blendBright.Value / 100f;
+                blendBrightLbl.Text = blendBright.Value + "%";
+                dirty = true;
+            };
+            blendAll.CheckedChanged += (s, e) => { Render.BlendAll = blendAll.Checked; dirty = true; ActiveControl = null; };
+            filter.SelectedIndexChanged += (s, e) =>
+            {
+                Render.Filter = filter.SelectedIndex == 1 ? TexFilter.Ps2Bilinear : filter.SelectedIndex == 2 ? TexFilter.Xbox360Msaa : TexFilter.Default;
+                dirty = true; ActiveControl = null;
+            };
+            zEarly.CheckedChanged += (s, e) => { Render.ZEarly = zEarly.Checked; dirty = true; ActiveControl = null; };
+            zWrite.CheckedChanged += (s, e) => { Render.ZWrite = zWrite.Checked; dirty = true; ActiveControl = null; };
+            wire.CheckedChanged += (s, e) => { Render.Wireframe = wire.Checked; dirty = true; ActiveControl = null; };
+            showTex.CheckedChanged += (s, e) => { Render.ShowTextures = showTex.Checked; dirty = true; ActiveControl = null; };
             places.SelectedIndexChanged += (s, e) => { if (shown != null && places.SelectedIndex > 0) { GoTo(shown.Places[places.SelectedIndex - 1]); ActiveControl = null; } };
             copyPos.Click += (s, e) => Clipboard.SetText(string.Format(System.Globalization.CultureInfo.InvariantCulture, "{0} at x {1:0.0}, y {2:0.0}, z {3:0.0}, facing {4:0}", shown?.File, cx, cy, cz, Facing()));
             notes.TextChanged += (s, e) => { if (!loadingNotes && shown != null) { notesByMap[shown.File] = notes.Text; SaveNotes(); } };
@@ -158,13 +201,16 @@ namespace NpcViewer
                 dirty = true;
             };
             view.Resize += (s, e) => dirty = true;
-            KeyDown += (s, e) => { if (ActiveControl == null) { held.Add(e.KeyCode); e.Handled = true; } };      // keys move the camera once the view was clicked
+            KeyDown += (s, e) =>
+            {
+                if (ActiveControl != null) return;
+                held.Add(e.KeyCode); e.Handled = true;
+            };
             KeyUp += (s, e) => held.Remove(e.KeyCode);
             Deactivate += (s, e) => held.Clear();
             tick.Tick += (s, e) => Step();
             Shown += (s, e) => Start(gameArg);
         }
-
         public static string AreaName(string code)
         {
             switch (code)
@@ -184,7 +230,6 @@ namespace NpcViewer
                 default: return "other";
             }
         }
-
         void Start(string gameArg)
         {
             string here = AppDomain.CurrentDomain.BaseDirectory;
@@ -269,7 +314,6 @@ namespace NpcViewer
                 Close();
             }
         }
-
         /// <summary>
         /// PC version map files the creator put in the dev folder (e.g. dev/Moatoob Patch: the PC's Moatoob city, which the 360 beta's disc
         /// doesn't have). The PC names its files by a hash, so any file in a folder under dev that is an NBL archive holding a scene
@@ -301,7 +345,6 @@ namespace NpcViewer
                 }
             }
         }
-
         /// <summary>
         /// The PSP's maps the DLC Importer brought into DATA/DLC-PSP (models and textures in the 360's form): the files its catalog.json lists with a
         /// scene list (nbl_scene_filelist.rel) and shapes. Labelled by the area its backdrop's name gives (sf_..._dvn_: Raffon plains...).
@@ -312,7 +355,6 @@ namespace NpcViewer
             foreach (var e in PspMaps.List(data))
                 rows.Add(new MapRow { Path = e.Path, File = inGame.TryGetValue(e.Rel, out var v) ? v.Name : e.File, Folder = "DLC-PSP", Psp = true, Label = e.Label });
         }
-
         /// <summary>What a PC map holds, from its shapes' names (the PC version's own words for its rooms).</summary>
         static string PcLabel(List<string> shapes)
         {
@@ -329,7 +371,6 @@ namespace NpcViewer
             var main = shapes.FirstOrDefault(n => n.StartsWith("sn_") || n.StartsWith("sv_") || n.StartsWith("sl_") || n.StartsWith("sr_")) ?? shapes[0];
             return main;
         }
-
         /// <summary>The game's DATA folder: under the given folder, or the game folder around this dev folder (content/.../DATA).</summary>
         static string FindData(string given, string here)
         {
@@ -350,7 +391,6 @@ namespace NpcViewer
             }
             return null;
         }
-
         void Fill()
         {
             string q = search.Text.Trim().ToLowerInvariant();
@@ -367,7 +407,6 @@ namespace NpcViewer
             maps.EndUpdate();
             if (keep != null && maps.Items.Contains(keep)) maps.SelectedItem = keep;
         }
-
         void Open(MapRow r)
         {
             if (r == null || r == shown) return;
@@ -413,7 +452,6 @@ namespace NpcViewer
                 + "Parts: " + parts.Items.Count + " (the names this map's file gives them; untick one to see what it is)" + problem;
             dirty = true;
         }
-
         void Rebuild()
         {
             if (nbl == null) { model = null; return; }
@@ -462,7 +500,6 @@ namespace NpcViewer
             model = all;
             flat = null;
         }
-
         void GoTo((string Name, string Kind, float X, float Y, float Z, float Facing) p)
         {
             cx = p.X; cy = p.Y + 16; cz = p.Z;          // eye height of a player standing there
@@ -470,14 +507,12 @@ namespace NpcViewer
             pitch = -5;
             dirty = true;
         }
-
         /// <summary>The sky dome and far scenery around a map (the PC's Sphere01, sky and sv_ far-view shapes): left out of where the map's middle is.</summary>
         static bool Sky(string name)
         {
             string n = name.ToLowerInvariant();
             return n.Contains("sphere") || n.Contains("sky") || n.Contains("_dvn_") || n.StartsWith("xx_rad");      // _dvn_: the sky domes and backdrops (sa_, sl_, sv_, sr_ ..._dvn_...), on the 360 too
         }
-
         void Centre()
         {
             if (model == null || model.Tris.Count == 0) return;
@@ -491,9 +526,7 @@ namespace NpcViewer
             }
             dirty = true;
         }
-
         float Facing() { float f = (180 - yaw) % 360; return f < 0 ? f + 360 : f; }
-
         void Step()
         {
             if (!top.Checked && held.Count > 0)
@@ -538,7 +571,6 @@ namespace NpcViewer
             where.Text = string.Format(System.Globalization.CultureInfo.InvariantCulture, " x {0:0.0}   y {1:0.0}   z {2:0.0}   facing {3:0}   speed {4:0.#} ", cx, cy, cz, Facing(), speed)
                 + (top.Checked ? "  (top view: drag to move, wheel to zoom)" : "");
         }
-
         void SaveNotes()
         {
             try
