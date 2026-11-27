@@ -1,0 +1,53 @@
+{
+  "about": "What the mag says when you pick Talk in Your Room (creator 2026-11-27: 'lets fix the talk menu for mag. There should be tutorials text'). The game's mag menu (TMyRoomMenuProbo, ctor 82372600, choices 82372428 case 0) closes and queues the room's zone script event 'EVENT.p_robo' (823075F8 -> event 8202F4D4, name '%s.p_robo%s' from 82307570); the server's Your Room script had none, so nothing happened. ZoneFiles.ZoneScript now gives Your Room that event (TalkScript.MagTalk): the greeting, then a choice window (mes.select_win_b, 121) of the topics and leave_label; a topic shows each of its pages in a system window (mes.system_win, 111: pops the text, then three 0 counts, 822F1BB0 -> 822ED348) and comes back to the choices. Each row is one topic: label (the choice, at most 24 characters), pages (one window each, at most 3 lines of 34 characters, lines split by \\n). At most 7 topics (the choice window takes 8 with leave_label). The words are the server's own, about how this server's mag works, not the game's text.",
+  "event": "EVENT.p_robo",
+  "greeting": "Hello! I'm your partner\nmachine. I can tell you\nhow I work.",
+  "question": "What would you like to know?",
+  "leave_label": "That's all",
+  "columns": [
+    "id",
+    "label",
+    "pages",
+    "source"
+  ],
+  "rows": [
+    {
+      "id": "storage",
+      "label": "Storing items",
+      "pages": [
+        "Pick Use storage, then Store,\nand choose an item from your\nbag. I'll keep it for you.",
+        "Pick Take out to move an\nitem back into your bag.\nI can hold up to 300 items.",
+        "Equipped items can't be\nstored. Take them off first."
+      ],
+      "source": "Lobby.MagStore / MagTake, mag_storage.json capacity"
+    },
+    {
+      "id": "meseta",
+      "label": "Keeping Meseta",
+      "pages": [
+        "In Store or Take out, pick\nthe Meseta row to leave\nMeseta with me or take it.",
+        "Your Meseta stays with me\nsafely, even after you\nleave the room."
+      ],
+      "source": "mag_storage.json meseta-in / meseta-out"
+    },
+    {
+      "id": "feeding",
+      "label": "Giving items",
+      "pages": [
+        "Pick Give item and choose\nsomething from your bag.\nI eat one at a time.",
+        "Each kind of item raises\ndifferent parameters:\nweapons, shields, disks...",
+        "Some things I can't eat,\nlike synthesis boards\nand drinks."
+      ],
+      "source": "Lobby.MagFeed, mag_feeds.json"
+    },
+    {
+      "id": "levels",
+      "label": "My level",
+      "pages": [
+        "Every 100 points in my\nfirst four parameters is\none level, up to level 99.",
+        "Pick View status to see\nmy level and parameters."
+      ],
+      "source": "Storage.MagLevel (822CF020), mag_storage.json level_max"
+    }
+  ]
+}

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using PsuServer.Generated;
+using MagTalk_ = PsuServer.Generated.MagTalk;
 
 namespace PsuServer.Data
 {
@@ -107,6 +108,39 @@ namespace PsuServer.Data
             }
             c.Label("end");
             End();
+            return c.Finish();
+        }
+
+        public const int SystemWindow = 111;        // mes.system_win (822F1BB0): pops the text and its three counts (822ED348), a window in the middle, no speaker
+
+        /// <summary>
+        /// The words of Your Room's EVENT.p_robo, what the game runs when Talk is picked in the mag's menu (82372428 case 0 -> 823075F8, name from 82307570;
+        /// creator 2026-11-27: 'There should be tutorials text'): the greeting, then the topics of sheets/mag_talk.json in a choice window; a topic's pages
+        /// show one system window each, then the choices come back; leave_label or B ends it. The mag is no TObjNpc, so no bubble and no coli_end.
+        /// </summary>
+        public static List<uint> MagTalk(List<string> texts)
+        {
+            int Text(string s) { int i = texts.IndexOf(s); if (i < 0) { texts.Add(s); i = texts.Count - 1; } return i; }
+            var c = new Code();
+            void Say(string page) => c.Add(Push, 0, Push, 0, Push, 0, Push, (uint)Text(page), Syscall, SystemWindow, Wait);
+            var topics = MagTalk_.Topics;
+            c.Add(Syscall, PadOff);
+            Say(MagTalk_.Greeting);
+            c.Label("menu");
+            c.Add(Push, (uint)Text(MagTalk_.LeaveLabel));
+            for (int i = topics.Length - 1; i >= 0; i--) c.Add(Push, (uint)Text(topics[i].Label));
+            c.Add(Push, (uint)Text(MagTalk_.Question), Push, (uint)topics.Length + 1, Push, 0, Syscall, Choose, Wait);
+            for (int i = 0; i < topics.Length; i++)
+            {
+                c.Add(Push, (uint)i, Over, Equal);
+                c.JumpTo(JumpIfZero, "not" + i);
+                c.Add(Drop);
+                foreach (var page in topics[i].Pages) Say(page);
+                c.JumpTo(Jump, "menu");
+                c.Label("not" + i);
+            }
+            c.Add(Drop);                        // That's all, B, or no choice
+            c.Add(Syscall, PadOn, Return);
             return c.Finish();
         }
 

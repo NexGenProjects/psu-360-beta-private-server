@@ -881,10 +881,10 @@ namespace PsuServer.Data
                 if (spawns.Count > 0) files.Add(EnemyYnr(m, spawns));
             }
             int track = music >= 0 ? music : maps[0].Music;       // music: the mission's own choice in MongoDB (0 = none), or -1 for the zones sheet's
-            if (track > 0 || maps.Any(m => Zones.Bosses.Any(b => b.Place == m.Id && b.Cutscene >= 0) || TalkersAt(m.Id).Count > 0))
+            if (track > 0 || maps.Any(m => m.Kind == "room" || Zones.Bosses.Any(b => b.Place == m.Id && b.Cutscene >= 0) || TalkersAt(m.Id).Count > 0))
             {
                 var texts = new List<string> { maps[0].Name };
-                files.Add(new NblFile { Name = "script.bin", Data = ZoneScript(track, maps, texts) });     // music, any boss's cutscene, the people you talk to
+                files.Add(new NblFile { Name = "script.bin", Data = ZoneScript(track, maps, texts) });     // music, any boss's cutscene, the people you talk to, the mag's Talk
                 files.Add(new NblFile { Name = "text.bin", Data = CounterFiles.Text(texts) });     // the script runs only when the zone has a text.bin too (82308A7C); its talk lines too
             }
             return Nbl.Pack(files);
@@ -897,6 +897,7 @@ namespace PsuServer.Data
         /// A zone's script.bin that starts its music (sheets/music.json): EVENT.entr_zone, EVENT.entr_unit and EVENT.entr_unit&lt;map&gt; (82306CD8, 82306D50)
         /// each push 0, push the track and call sound.play_bgm; the same track again doesn't restart it. A map's people you talk to (talk_npcs.json)
         /// are turned on in its entr_unit and each gets its EVENT.coli_unit&lt;map&gt;_npc&lt;talk&gt; (TalkScript), its lines added to texts (text.bin).
+        /// Your Room gets EVENT.p_robo, the mag's Talk (TalkScript.MagTalk, sheets/mag_talk.json); with no music its entr events only return.
         /// TSB2 as the original server's compiler wrote it (EGS egs_script_compiler), in the 360's byte order: 825A4128 reads the words natively and the routine kind as a byte.
         /// A lobby zone's flags have bit 8 set, so 82308A7C unpacks it first: {u32 size, u32 packed size, 5 words} then PRS (825FB768).
         /// </summary>
@@ -924,6 +925,11 @@ namespace PsuServer.Data
                     events.Add("EVENT.coli_unit" + m.MapId.ToString("0000") + "_npc" + t.Npc.Talk.ToString("000"));
                     codes.Add(TalkScript.Talk(t.Npc, m, texts));
                 }
+            if (maps.Any(m => m.Kind == "room"))           // Your Room: the mag's Talk (sheets/mag_talk.json), which the game runs as EVENT.p_robo (823075F8)
+            {
+                events.Add(Generated.MagTalk.Event);
+                codes.Add(TalkScript.MagTalk(texts));
+            }
             var routines = new List<byte>();
             for (int e = 0; e < events.Count; e++)
             {

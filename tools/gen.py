@@ -51,6 +51,7 @@ One sheet row -> one generated piece of code:
   room_data.json   -> one field of the room the game gets per row      -> server/Generated/RoomFile.g.cs
   mag_storage.json -> one Your Room action (130D kind) per row        -> server/Generated/RoomFile.g.cs (MagActs)
   mag_feeds.json   -> what feeding the mag one item gives, per row     -> server/Generated/RoomFile.g.cs (MagActs.Feeds)
+  mag_talk.json    -> one topic the mag explains when you pick Talk     -> server/Generated/RoomFile.g.cs (MagTalk)
 usage: python -I tools/gen.py   (run from the project root; run tools/preflight.py first)
 """
 import json, os, sys
@@ -71,7 +72,7 @@ def load(name):
 
 
 def cs_str(s):
-    return '"' + s.replace('\\', '\\\\').replace('"', '\\"') + '"'
+    return '"' + s.replace('\\', '\\\\').replace('"', '\\"').replace('\n', '\\n').replace('\r', '\\r') + '"'
 
 
 def pascal(s):
@@ -613,6 +614,15 @@ def gen_room_data():
             '        public static readonly Act[] Rows =', '        {']
     for r in ms['rows']:
         out.append('            new Act { Id = %s, Kind = %d, Does = %s },      // %s' % (cs_str(r['id']), r['kind'], cs_str(r['does']), r['purpose']))
+    out += ['        };', '    }']
+    mt = load('mag_talk.json')
+    out += ['', '    /// <summary>From sheets/mag_talk.json: what the mag says when you pick Talk (Your Room\'s EVENT.p_robo, TalkScript.MagTalk).</summary>',
+            '    public static class MagTalk', '    {',
+            '        public const string Event = %s, Greeting = %s, Question = %s, LeaveLabel = %s;' % (cs_str(mt['event']), cs_str(mt['greeting']), cs_str(mt['question']), cs_str(mt['leave_label'])),
+            '        public sealed class Topic { public string Id, Label; public string[] Pages; }',
+            '        public static readonly Topic[] Topics =', '        {']
+    for r in mt['rows']:
+        out.append('            new Topic { Id = %s, Label = %s, Pages = new[] { %s } },' % (cs_str(r['id']), cs_str(r['label']), ', '.join(cs_str(p) for p in r['pages'])))
     out += ['        };', '    }', '}']
     return '\n'.join(out) + '\n'
 

@@ -911,6 +911,37 @@ for r in rd['rows']:
 if [r['fill'] for r in rd['rows']].count('stored-items') != 1 or [r['fill'] for r in rd['rows']].count('stored-count') != 1:
     problems.append('room_data: one stored-count row and one stored-items row')
 
+# The mag's Talk (0.6.213): Your Room's EVENT.p_robo, its topics and the windows they fit in
+mtk = load('mag_talk.json')
+check_columns(mtk, 'mag_talk')
+
+
+def window_text_ok(text, where, lines=3, width=34):
+    if not isinstance(text, str) or not text.strip():
+        problems.append('%s: empty' % where)
+        return
+    parts = text.split('\n')
+    if len(parts) > lines or any(len(p) > width for p in parts):
+        problems.append('%s: at most %d lines of %d characters' % (where, lines, width))
+
+
+if mtk.get('event') != 'EVENT.p_robo':
+    problems.append('mag_talk: event must be EVENT.p_robo (the name 82307570 asks for)')
+window_text_ok(mtk.get('greeting'), 'mag_talk: greeting')
+window_text_ok(mtk.get('question'), 'mag_talk: question', 2)
+window_text_ok(mtk.get('leave_label'), 'mag_talk: leave_label', 1, 24)
+if not 1 <= len(mtk['rows']) <= 7:
+    problems.append('mag_talk: 1 to 7 topics (the choice window takes 8 with leave_label)')
+if len({r['id'] for r in mtk['rows']}) != len(mtk['rows']):
+    problems.append('mag_talk: a topic id listed twice')
+for r in mtk['rows']:
+    window_text_ok(r.get('label'), 'mag_talk / %s / label' % r['id'], 1, 24)
+    if not isinstance(r.get('pages'), list) or not r['pages']:
+        problems.append('mag_talk / %s / pages: a list of at least one window' % r['id'])
+    else:
+        for i, p in enumerate(r['pages']):
+            window_text_ok(p, 'mag_talk / %s / pages %d' % (r['id'], i + 1))
+
 # Your Room's mag storage (0.6.205): every 130D kind the server answers, the database and its size
 msx = load('mag_storage.json')
 check_columns(msx, 'mag_storage')

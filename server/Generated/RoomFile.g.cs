@@ -71,4 +71,18 @@ namespace PsuServer.Generated
             new Act { Id = "feed-ask", Kind = 21, Does = "feed-ready" },      // The Give item window opens (FUN_82369628) and lists nothing until S2C 130E kind 0x11 with +0x34 not 0 (DAT_82904D98 = 1) and +0x38 = the mag's level (DAT_82904D9C; 99 shows the game's 'can't' message 7, 8236D108)
         };
     }
+
+    /// <summary>From sheets/mag_talk.json: what the mag says when you pick Talk (Your Room's EVENT.p_robo, TalkScript.MagTalk).</summary>
+    public static class MagTalk
+    {
+        public const string Event = "EVENT.p_robo", Greeting = "Hello! I'm your partner\nmachine. I can tell you\nhow I work.", Question = "What would you like to know?", LeaveLabel = "That's all";
+        public sealed class Topic { public string Id, Label; public string[] Pages; }
+        public static readonly Topic[] Topics =
+        {
+            new Topic { Id = "storage", Label = "Storing items", Pages = new[] { "Pick Use storage, then Store,\nand choose an item from your\nbag. I'll keep it for you.", "Pick Take out to move an\nitem back into your bag.\nI can hold up to 300 items.", "Equipped items can't be\nstored. Take them off first." } },
+            new Topic { Id = "meseta", Label = "Keeping Meseta", Pages = new[] { "In Store or Take out, pick\nthe Meseta row to leave\nMeseta with me or take it.", "Your Meseta stays with me\nsafely, even after you\nleave the room." } },
+            new Topic { Id = "feeding", Label = "Giving items", Pages = new[] { "Pick Give item and choose\nsomething from your bag.\nI eat one at a time.", "Each kind of item raises\ndifferent parameters:\nweapons, shields, disks...", "Some things I can't eat,\nlike synthesis boards\nand drinks." } },
+            new Topic { Id = "levels", Label = "My level", Pages = new[] { "Every 100 points in my\nfirst four parameters is\none level, up to level 99.", "Pick View status to see\nmy level and parameters." } },
+        };
+    }
 }
