@@ -1069,7 +1069,10 @@ namespace PsuServer.Servers
             }
             if (act.Does == "ready")
             {
-                s.Conn.Send(RoomActReply.Build(s.Lid, s.Gid, Generated.MagActs.ReadyKind, 0, 0));
+                // the window takes no button until it hears this, so waiting here is the pause after opening and after each item (mag_storage.json ready_delay_ms)
+                var ready = RoomActReply.Build(s.Lid, s.Gid, Generated.MagActs.ReadyKind, 0, 0);
+                if (Generated.MagActs.ReadyDelayMs <= 0) s.Conn.Send(ready);
+                else System.Threading.Tasks.Task.Delay(Generated.MagActs.ReadyDelayMs).ContinueWith(_ => s.Conn.Send(ready));
                 if (kind == 0x16) Log.Info(s.Character.Name + " opened the mag's storage: ready (" + storage.MagItems(s.Character).Count + " item(s) in it)");
                 return;
             }
@@ -1108,8 +1111,10 @@ namespace PsuServer.Servers
         const uint ShopStorage = 1;      // 130D/130F +0x40/+0x3C: 0 or 2 the mag's storage, 1 the room shop's (not kept)
 
         /// <summary>
-        /// Store (C2S 130F, TMyRoomMenuItemStockLeave): the bag item and how many go into the mag. The game moves it in its own lists; the server takes it off
-        /// its bag, keeps it in the mag (stacking where the game does), saves both, and refreshes the bag once the player steps away, as after a shop.
+        /// Store (C2S 130F, TMyRoomMenuItemStockLeave): the bag item and how many go into the mag. The game puts it in its own storage list but leaves it in its
+        /// bag (0.6.208 log 23:28:44: the same Saber stored again and again); the server takes it off its bag, keeps it in the mag (stacking where the game does),
+        /// saves both, and takes it off the game's bag at once with the shop's 'sold some' answer (TakeOffBag). Nothing reloads the room: 0.6.208's reload of
+        /// Your Room for a fresh bag never finished loading (23:29:02, no 1328) and the game hung.
         /// </summary>
         public void MagStore(Session s, byte[] p)
         {
@@ -1129,8 +1134,7 @@ namespace PsuServer.Servers
             if (why != null)
             {
                 Log.Info(c.Name + " can't store " + (item?.Name ?? "item " + id.ToString("X8")) + " in the mag: " + why);
-                BagSoon(s, Zones.ShopBagRefreshSeconds);
-                return;
+                return;      // the window asks again next (130D 0x0C/3): the storage goes back as the server has it
             }
             uint sentCode = R.U32Be(StoreItem.Item(p), 4);
             if (sentCode != (uint)item.Code) Log.Warn(c.Name + "'s game stored item " + id.ToString("X8") + " as " + sentCode.ToString("x8") + ", the server has " + ((uint)item.Code).ToString("x8") + " (" + item.Name + "): the server's kept");
@@ -1141,7 +1145,7 @@ namespace PsuServer.Servers
                 CritAtp = item.CritAtp, CritElement = item.CritElement, PpUsed = item.PpUsed, Technics = new List<int>(item.Technics) });
             storage.SaveMagItems(c, stored);
             storage.Save(s.Account);
-            BagSoon(s, Zones.ShopBagRefreshSeconds);
+            TakeOffBag(s, id, count);
             Log.Info(c.Name + " stored " + item.Name + " x" + count + " in the mag (" + stored.Count + " item(s) in it)");
             Melty.Pass("mag-stored");
         }
@@ -1154,27 +1158,39 @@ namespace PsuServer.Servers
             var st = slot < stored.Count ? stored[(int)slot] : null;
             string why = where == ShopStorage ? "that's the room shop's storage, not kept yet" : st == null ? "nothing is stored in slot " + slot : null;
             if (st != null) count = Math.Max(1, Math.Min(count, st.Count));
+            byte[] block = null;
             if (why == null)
             {
                 if (count >= st.Count && BagFile.StackMax((uint)st.Code) <= 1)
                 {
                     if (c.Items.Count >= BagFile.MaxItems) why = "the bag is full";
-                    else { st.Id = BagFile.NewId(c); c.Items.Add(st); stored.Remove(st); }
+                    else { st.Id = BagFile.NewId(c); c.Items.Add(st); stored.Remove(st); block = BagFile.HeldBlock(c, st); }
                 }
-                else if (!BagFile.Add(c, (uint)BagFile.NewId(c), (uint)st.Code, st.Name, count, out _)) why = "the bag has no room for it";
-                else { st.Count -= count; if (st.Count <= 0) stored.Remove(st); }
+                else if (!BagFile.Add(c, (uint)BagFile.NewId(c), (uint)st.Code, st.Name, count, out var into)) why = "the bag has no room for it";
+                else { st.Count -= count; if (st.Count <= 0) stored.Remove(st); block = BagFile.ItemBlock((uint)into.Id, (uint)st.Code, count); }
             }
             if (why != null)
             {
                 Log.Info(c.Name + " can't take " + (st?.Name ?? "an item") + " out of the mag: " + why);
-                BagSoon(s, Zones.ShopBagRefreshSeconds);
                 return;
             }
             storage.SaveMagItems(c, stored);
             storage.Save(s.Account);
-            BagSoon(s, Zones.ShopBagRefreshSeconds);
+            // into the game's bag as a picked-up item arrives (ItemPickReply action 0xB, as GiveItem and PutBack do), no room reload
+            s.Conn.Send(ItemPickReply.Build(s.Lid, s.Gid, s.Gid, s.Lid, 0, ActToBag, PickOne, 0, block, BagFile.FullDetail((uint)st.Code, st.Name)));
             Log.Info(c.Name + " took " + st.Name + " x" + count + " out of the mag (" + stored.Count + " item(s) left in it)");
             Melty.Pass("mag-taken");
+        }
+
+        /// <summary>
+        /// Takes some of a bag item off the game's own bag: the shop's 'sold some' answer (010A kind 3, 8223A158) finds the player by gid, takes the count off
+        /// that item (or the item when none are left) and redraws the bag. Its shop-window steps do nothing with no shop open (828F8760 0: 821D2D48, 821D1B80,
+        /// 821D16E0), and online (82716BA0 = 1) it pays nothing. Counts above 255 go in more than one answer.
+        /// </summary>
+        void TakeOffBag(Session s, uint id, int count)
+        {
+            for (int left = count; left > 0; left -= byte.MaxValue)
+                s.Conn.Send(ShopReply.Build(s.Lid, s.Gid, s.Gid, s.Lid, ShopSellSome, 0, (byte)Math.Min(left, byte.MaxValue), 0, id, new byte[0]));
         }
 
         void GiveItem(Session s, uint code, string name, int count)

@@ -923,6 +923,8 @@ if not str(msx.get('database', '')).startswith('-') or not isinstance(msx.get('c
     problems.append('mag_storage: database (a "-Name" suffix), capacity and ready_kind')
 if not str(msx.get('collection', '')).strip() or '$' in msx.get('collection', ''):
     problems.append('mag_storage: collection (the name of each player\'s storage collection)')
+if not isinstance(msx.get('ready_delay_ms'), int) or not 0 <= msx['ready_delay_ms'] <= 5000:
+    problems.append('mag_storage: ready_delay_ms, a whole number of ms from 0 to 5000')
 if [r['does'] for r in msx['rows']].count('take') != 1:
     problems.append('mag_storage: exactly one take row')
 for need in ('130D', '130E', '130F'):

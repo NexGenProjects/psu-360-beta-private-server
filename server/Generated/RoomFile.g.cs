@@ -34,7 +34,7 @@ namespace PsuServer.Generated
     public static class MagActs
     {
         public const string Database = "-Mag-", Collection = "Storage";      // each player's own database: <mongo_db> + Database + their name
-        public const int Capacity = 300, ReadyKind = 18;
+        public const int Capacity = 300, ReadyKind = 18, ReadyDelayMs = 1000;
         public sealed class Act { public string Id, Does; public uint Kind; }
         public static readonly Act[] Rows =
         {
