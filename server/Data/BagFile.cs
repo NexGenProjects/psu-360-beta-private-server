@@ -483,6 +483,7 @@ namespace PsuServer.Data
             int held = -1;
             for (int row = 0; row < PaletteRows && held < 0; row++)
                 if (Worn(Id(0, row)) || Worn(Id(1, row))) held = row;
+            if (!Generated.Systems.PwServerHolds) return held;      // what is in hand is the player's choice (palette_watch.json server-holds, creator 2026-11-27)
             for (int row = 0; row < PaletteRows && held < 0; row++)
                 if (Mine(Id(0, row)) || Mine(Id(1, row))) held = row;
             if (held < 0) return -1;
@@ -515,6 +516,13 @@ namespace PsuServer.Data
                 for (int row = 0; row < PaletteRows; row++)
                     if (At(list, row) != 0xFFFFFFFF && !Mine(At(list, row))) W.U32(palette, list * PaletteListBytes + row * 4, 0xFFFFFFFF);     // sold, dropped, used as grinder material
             var put = new List<string>();
+            if (!Generated.Systems.PwServerFills)      // only players put things on the palette (palette_watch.json server-fills, creator 2026-11-27)
+            {
+                string kept = System.Convert.ToBase64String(palette);
+                if (kept == before) return null;
+                c.Palette = kept;
+                return "nothing new (weapons no longer in the bag taken off)";
+            }
             bool any = Enumerable.Range(0, PaletteRows).Any(r => Mine(At(0, r)) || Mine(At(1, r)));
             if (!any)
                 foreach (var w in weapons.Where(w => w.Equipped != 0 && w.OffPalette == 0))

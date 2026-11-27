@@ -362,6 +362,7 @@ namespace PsuServer.Generated
         public const int Size = 44;
         public const int HoldMs = 1500;     // sent this long after the rest of its load
         public const int BlockHoldMs = 2500;     // a mission block after the first (block to block)
+        public const bool BlocksAtStart = true;     // every block of a mission is built when its leader starts it at the counter
         public static byte[] Build(ushort lid, uint destGid)
         {
             var p = W.New(Size, Category, Sub, Channel);

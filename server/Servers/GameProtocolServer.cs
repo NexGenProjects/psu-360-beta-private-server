@@ -206,6 +206,7 @@ namespace PsuServer.Servers
             if (s != null) LeaveParty(s, false);
             s?.Lobby?.Leave(s);
             if (s?.Character != null) storage.Save(s.Account);
+            if (s != null) DropUnvisited(s.Instance, s);
         }
 
         /// <summary>A leader invites the player their cursor is on (100A) or picks from the invite list (101B): the invite goes to that player's game, which shows the party icon.</summary>
@@ -421,6 +422,7 @@ namespace PsuServer.Servers
             if (s.Counter != null || s.Lobby == null || s.Lobby.Map.Kind != ZoneFiles.MissionKind)
             {
                 Log.Info(c.Name + " left the party before going in: " + title + " is no longer theirs");
+                DropUnvisited(s.Instance, s);
                 s.Mission = null;
                 s.Instance = "";
                 return;
@@ -669,6 +671,30 @@ namespace PsuServer.Servers
                     l.Blocks = () => { lock (lobbies) return BlocksOf(instance); };
                 }
                 return l;
+            }
+        }
+
+        /// <summary>
+        /// Every block of a mission is built when its leader starts it at the counter (packets.json zone-start blocks_at_start, creator 2026-11-27:
+        /// 'when the leader does not enter block 2 or 3 as the first player it causes a palette weapon issue'), instead of when the first player walks in.
+        /// </summary>
+        void BuildBlocks(Session s, Counters.Mission m)
+        {
+            var maps = ZoneFiles.MapsOf(m.Quest);
+            foreach (var map in maps) CopyOf(map, s.Character, s.Instance, m);
+            Log.Info(s.Character.Name + " started " + m.Title + ": all " + maps.Count + " block(s) built");
+        }
+
+        /// <summary>A mission nobody went into (the leader left the counter, started another, or left the game): its built blocks go, so they don't stay in memory.</summary>
+        void DropUnvisited(string instance, Session leaving)
+        {
+            if (string.IsNullOrEmpty(instance)) return;
+            lock (sessions) if (sessions.Values.Any(x => x != leaving && x.Instance == instance)) return;
+            lock (lobbies)
+            {
+                var blocks = lobbies.Where(x => x.Value.Map.Kind == ZoneFiles.MissionKind && x.Key.EndsWith(":" + instance)).ToList();
+                if (blocks.Count == 0 || blocks.Any(x => x.Value.Count > 0)) return;
+                foreach (var b in blocks) lobbies.Remove(b.Key);
             }
         }
 
@@ -1148,7 +1174,7 @@ namespace PsuServer.Servers
             if (s.Door != null) { c.X = s.Door.BackX; c.Y = s.Door.BackY; c.Z = s.Door.BackZ; c.Dir = s.Door.BackDir; }
             c.Map = s.CameFrom.Id;
             s.Counter = null;
-            if (s.Mission != null) { s.Mission = null; s.Instance = ""; }      // left before going in: a member is given the mission again at the next counter
+            if (s.Mission != null) { DropUnvisited(s.Instance, s); s.Mission = null; s.Instance = ""; }      // left before going in: a member is given the mission again at the next counter
             s.Lobby = CopyOf(s.CameFrom, c, who: s);
             if (s.ClassPicked)
             {
@@ -1179,6 +1205,7 @@ namespace PsuServer.Servers
                 s.Conn.Send(MissionStartReply.Build(s.Lid, s.Gid, MissionNotMet));
                 return;
             }
+            DropUnvisited(s.Instance, s);      // a mission started before and never gone into
             s.Mission = m;
             s.Instance = storage.StartMissionInstance(s.Counter.List == "guardians" ? m.City : s.Counter.City, m, s.Xuid, s.Character.Name);      // the GUARDIANS counter lists every city's
             var file = CounterFiles.MissionFile(m, s.Counter);
@@ -1186,6 +1213,7 @@ namespace PsuServer.Servers
             s.Conn.Send(MissionQuest.Build(s.Gid, quest, (uint)file.Length, file));
             s.Conn.Send(MissionStartReply.Build(s.Lid, s.Gid, 0));
             Log.Info(s.Conn.Name + " started " + m.Title + ", instance " + s.Instance);
+            if (ZoneStart.BlocksAtStart) BuildBlocks(s, m);
             Melty.Pass("mission-started");
             foreach (var member in Party.Of(s).Where(x => x != s && x.Counter != null)) JoinPartyMission(member, s);
         }

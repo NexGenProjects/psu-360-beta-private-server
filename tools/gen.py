@@ -107,6 +107,8 @@ def gen_packets():
             out.append('        public const int HoldMs = %d;     // sent this long after the rest of its load' % row['hold_ms'])
         if 'block_hold_ms' in row:
             out.append('        public const int BlockHoldMs = %d;     // a mission block after the first (block to block)' % row['block_hold_ms'])
+        if 'blocks_at_start' in row:
+            out.append('        public const bool BlocksAtStart = %s;     // every block of a mission is built when its leader starts it at the counter' % ('true' if int(row['blocks_at_start']) else 'false'))
         if row['dir'] == 'S2C':
             args = [f for f in row['fields'] if f['value'] == 'arg']
             params = ', '.join(['%s %s' % (CS_TYPES[f['type']], f['name'][:1].lower() + f['name'][1:]) for f in args] +
@@ -183,7 +185,8 @@ def gen_systems():
             '        public const int PwContainer = 0x%X, PwListCount = 0x%X, PwItemState = 0x%X, PwItemSlot = 0x%X, PwItemRows = 0x%X, PwBagImage = 0x%X, PwBagPaletteItems = 0x%X;' % tuple(
                 num(pw[k]) for k in ('container', 'list-count', 'item-state', 'item-slot', 'item-rows', 'bag-image', 'bag-palette-items')),
             '        public const int PwBagCheckSeconds = %d, PwBagConfirmSeconds = %d;' % (num(pw['bag-check-every']), num(pw['bag-confirm'])),
-            '        public static readonly string[] PwStarterHealers = { %s };' % ', '.join(cs_str(x.strip()) for x in pw['starter-healers'].split(','))]
+            '        public static readonly string[] PwStarterHealers = { %s };' % ', '.join(cs_str(x.strip()) for x in pw['starter-healers'].split(',')),
+            '        public const bool PwServerFills = %s, PwServerHolds = %s;      // the server puts things on the palette / in hand (creator 2026-11-27: only players do)' % ('true' if pw['server-fills'] else 'false', 'true' if pw['server-holds'] else 'false')]
     out += ['    }', '}']
     return '\n'.join(out) + '\n'
 

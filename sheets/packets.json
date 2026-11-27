@@ -922,6 +922,8 @@
       "name": "ZoneStart",
       "hold_ms": 1500,
       "block_hold_ms": 2500,
+      "blocks_at_start": 1,
+      "blocks_at_start_source": "creator 2026-11-27: 'for missions when the party leader starts the mission make it where it loads all of the blocks at the start of the mission by the leader. Because when the leader does not enter block 2 or 3 as the first player it causes a palette weapon issue' (0.6.216: Unsafe Passage C block 3 was built at 12:34:06 when EMMY walked in ahead of the leader TIC)",
       "block_hold_source": "creator 2026-11-16: 'increase load time for mission block to block by 1 second so that way no handshakes are missed' (hold_ms + 1000, mission blocks after the first)",
       "size": 44,
       "channel": 3,

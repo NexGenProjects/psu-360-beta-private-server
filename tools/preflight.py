@@ -341,6 +341,9 @@ if len({r.get('change_price') for r in picks['rows']}) > 1:
 tw = load('type_window.json')
 check_columns(tw, 'type_window')
 twv = {r['id']: r['value'] for r in tw['rows']}
+for k in ('server-fills', 'server-holds'):
+    if {r['id']: r['value'] for r in load('palette_watch.json')['rows']}.get(k) not in (0, 1):
+        problems.append('palette_watch / ' + k + ': 0 (only players put things on) or 1')
 if twv.get('any_place') not in (0, 1):
     problems.append('type_window / any_place: 1 (every place the game opens the window) or 0 (only with a type-window talk)')
 for key in ('syscall', 'syscall_table', 'opener', 'pad_on', 'close_hook', 'close_hook_word', 'code_address', 'flag_address', 'rows'):
@@ -1168,6 +1171,8 @@ for need in ('save-copy-get', 'save-copy-put', 'stop', 'account-delete'):
 
 # block-to-block loading (0.6.167): longer than the usual hold, with its reason
 for r in packets['rows']:
+    if 'blocks_at_start' in r and (str(r['blocks_at_start']) not in ('0', '1') or not r.get('blocks_at_start_source')):
+        problems.append('packets / %s / blocks_at_start: 0 or 1, with blocks_at_start_source' % r['id'])
     if 'block_hold_ms' in r:
         if not (isinstance(r['block_hold_ms'], int) and isinstance(r.get('hold_ms'), int) and r['block_hold_ms'] >= r['hold_ms']):
             problems.append('packets / %s / block_hold_ms: a whole number of ms, at least hold_ms' % r['id'])

@@ -113,6 +113,20 @@
       "unit": "seconds",
       "purpose": "An item the game lacks must still be missing this long later (a second report) before the server puts it back, so a pickup still on its way is never sent twice",
       "source": "creator 2026-11-19: 'This is supposed to be a normal occurance to where players inventory shows up in each block there in for missiona and there palettes are supposed to work and weapon swapping works as well' (2026-11-19 23:29:46 EMMY's game dropped 4 items picked up in block 1 at the block 2 load; the server kept them)"
+    },
+    {
+      "id": "server-fills",
+      "value": 0,
+      "unit": "on/off",
+      "purpose": "1: every bag fills the palette's empty rows with the bag's other weapons, puts the worn weapons on row 1 of an empty palette and fills an empty healer list (BagFile.FillPalette, 2026-11-19). 0: the server never puts anything on the palette; it only takes off weapons that left the bag",
+      "source": "creator 2026-11-27: 'Players are the only ones that can equip weapons, armors and medicine only. Do not have the server equip these things. Because when a player leavs GRM shop it re-equips them' (0.6.216 palette-Heritic.log 13:38:04 and 13:38:31: TIC took five weapons off the palette, the next places' bags put them back on rows 1-5)"
+    },
+    {
+      "id": "server-holds",
+      "value": 0,
+      "unit": "on/off",
+      "purpose": "1: after a palette change, an unequip in a city or at character select with nothing in hand, the server puts the palette's row in hand (BagFile.HoldPaletteRow, 2026-11-10). 0: what is in hand is only what the player's game says (0105 actions 1 and 2)",
+      "source": "creator 2026-11-27: 'Players are the only ones that can equip weapons, armors and medicine only. Do not have the server equip these things. Because when a player leavs GRM shop it re-equips them' (0.6.216 palette-Heritic.log 13:38:04 and 13:38:31: TIC took five weapons off the palette, the next places' bags put them back on rows 1-5)"
     }
   ]
 }
