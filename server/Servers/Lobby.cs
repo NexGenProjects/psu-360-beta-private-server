@@ -170,7 +170,7 @@ namespace PsuServer.Servers
             uint gid = s.Gid;
             ushort lid = s.Lid;
             if (!sameQuest) s.Conn.Send(QuestFile.Build(lid, gid, (uint)questNbl.Length, questNbl));
-            if (map.Kind == "room") s.Conn.Send(RoomData.Build(lid, gid, gid, RoomFile.Room(s.Character.Name, s.Character.MagName)));
+            if (map.Kind == "room") s.Conn.Send(RoomData.Build(lid, gid, gid, RoomFile.Room(s.Character.Name, s.Character.MagName, storage.MagMesetaOf(s.Character))));
             lock (gate) fighters.Remove(lid);
             s.Conn.Send(ZoneInit.Build(lid, gid, lid, (ushort)map.Zone, (ushort)(others.Count + 1), map.Init[0], map.Init[1], map.Init[2], map.Init[3], map.Init[4]));
             if (map.Kind == ZoneFiles.MissionKind) s.Conn.Send(ZoneLeader.Build(lid, gid, others.Count > 0 ? others[0].Lid : lid));
@@ -1063,7 +1063,7 @@ namespace PsuServer.Servers
             {
                 // 82368D00 -> 82362040: the window wiped the room (0) or the mag and storage (1-3) and waits for them again with the ready answer (0.6.207)
                 uint what = Plain(RoomAct.Stored(p), 4);
-                if (what == 0) s.Conn.Send(RoomData.Build(s.Lid, s.Gid, s.Gid, RoomFile.Room(s.Character.Name, s.Character.MagName)));
+                if (what == 0) s.Conn.Send(RoomData.Build(s.Lid, s.Gid, s.Gid, RoomFile.Room(s.Character.Name, s.Character.MagName, storage.MagMesetaOf(s.Character))));
                 else if (what < 4) SendStorage(s, false);
                 return;
             }
@@ -1076,7 +1076,37 @@ namespace PsuServer.Servers
                 if (kind == 0x16) Log.Info(s.Character.Name + " opened the mag's storage: ready (" + storage.MagItems(s.Character).Count + " item(s) in it)");
                 return;
             }
+            if (act.Does == "meseta-in" || act.Does == "meseta-out") { MagMeseta(s, act.Does == "meseta-in", (long)Plain(RoomAct.Stored(p), (uint)Generated.MagActs.MesetaMax), RoomAct.Where(p)); return; }
             MagTake(s, (int)Plain(RoomAct.Count(p), 99999), Plain(RoomAct.Stored(p), Generated.MagActs.Capacity) & 0x7FFFFFF, RoomAct.Where(p));
+        }
+
+        /// <summary>
+        /// Meseta into or out of the mag (130D kind 10 / 11: +0x38 how much, +0x40 which storage; creator 2026-11-27: 'I tried to store meseta and it did not save
+        /// the amount'). Off what the player carries and into the mag, or back, kept in the player's mag database (collection Meseta); the player's Meseta goes
+        /// again (0115), and the window asks for the room next (130D 0x0C/0), which now carries the mag's Meseta (1327 +0x80).
+        /// </summary>
+        void MagMeseta(Session s, bool into, long amount, uint where)
+        {
+            var c = s.Character;
+            long kept = storage.MagMesetaOf(c);
+            string why = where == ShopStorage ? "that's the room shop's storage, not kept yet"
+                : amount <= 0 ? "no amount"
+                : into && amount > c.Meseta ? "they carry only " + c.Meseta
+                : into && kept + amount > Generated.MagActs.MesetaMax ? "the mag holds at most " + Generated.MagActs.MesetaMax
+                : !into && amount > kept ? "the mag holds only " + kept
+                : !into && c.Meseta + amount > BagFile.MaxMeseta ? "they can carry at most " + BagFile.MaxMeseta : null;
+            if (why != null)
+            {
+                Log.Info(c.Name + " can't put " + amount + " Meseta " + (into ? "into" : "out of") + " the mag: " + why);
+                SendMoney(s);
+                return;
+            }
+            c.Meseta += into ? -amount : amount;
+            storage.SaveMagMeseta(c, kept + (into ? amount : -amount));
+            storage.Save(s.Account);
+            SendMoney(s);
+            Log.Info(c.Name + (into ? " put " : " took ") + amount + " Meseta " + (into ? "into" : "out of") + " the mag (" + c.MagMeseta + " in it, " + c.Meseta + " carried)");
+            Melty.Pass(into ? "mag-meseta-in" : "mag-meseta-out");
         }
 
         const int MagTextBytes = 0xF8;

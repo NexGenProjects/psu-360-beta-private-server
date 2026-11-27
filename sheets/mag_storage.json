@@ -1,5 +1,5 @@
 {
-  "about": "Your Room's mag storage: how the server answers the room's actions (C2S 130D, kind at +0x30) and where the stored items live: each player's own MongoDB database '<mongo_db>-Mag-<character name>' (PSU-Mag-EMMY), its collection 'Storage' one document a stored item (creator 2026-11-27). One row = one 130D kind the game sends (every caller of 823611B8). does: ready = answer S2C 130E kind 0x12 (the storage windows wait for it), take = take a stored item out, resend = send again what the game wiped (+0x38 says which), none = nothing to answer. Generated into RoomFile.MagActs. ready_delay_ms: how long the server waits before each 'ready' answer, so a storage window takes no button for that long after it opens and after each item (creator 2026-11-27: 'it should take an extra second to get to the next button press. Basically ... delay the store item').",
+  "about": "Your Room's mag storage: how the server answers the room's actions (C2S 130D, kind at +0x30) and where the stored items live: each player's own MongoDB database '<mongo_db>-Mag-<character name>' (PSU-Mag-EMMY), its collection 'Storage' one document a stored item (creator 2026-11-27). One row = one 130D kind the game sends (every caller of 823611B8). does: ready = answer S2C 130E kind 0x12 (the storage windows wait for it), take = take a stored item out, meseta-in / meseta-out = Meseta into or out of the mag (kept in the player's mag database, collection meseta_collection, at most meseta_max), resend = send again what the game wiped (+0x38 says which), none = nothing to answer. Generated into RoomFile.MagActs. ready_delay_ms: how long the server waits before each 'ready' answer, so a storage window takes no button for that long after it opens and after each item (creator 2026-11-27: 'it should take an extra second to get to the next button press. Basically ... delay the store item').",
   "database": "-Mag-",
   "capacity": 300,
   "ready_kind": 18,
@@ -42,16 +42,16 @@
     {
       "id": "meseta-in",
       "kind": 10,
-      "does": "none",
-      "purpose": "Meseta into storage (not kept yet)",
-      "source": "82368C20"
+      "does": "meseta-in",
+      "purpose": "Meseta into the mag: +0x38 how much, +0x40 which storage (0 or 2 the mag's, 1 the room shop's). Off what the player carries, into the mag (its own database, collection Meseta)",
+      "source": "82368C20 (from 82370BB8, the Store window's Meseta row)"
     },
     {
       "id": "meseta-out",
       "kind": 11,
-      "does": "none",
-      "purpose": "Meseta out of storage (not kept yet)",
-      "source": "82368C20"
+      "does": "meseta-out",
+      "purpose": "Meseta out of the mag: +0x38 how much, +0x40 which storage",
+      "source": "82368C90"
     },
     {
       "id": "state",
@@ -62,5 +62,7 @@
     }
   ],
   "collection": "Storage",
-  "ready_delay_ms": 1000
+  "ready_delay_ms": 1000,
+  "meseta_collection": "Meseta",
+  "meseta_max": 99999999
 }

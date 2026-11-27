@@ -45,6 +45,7 @@ namespace PsuServer.Data
         public long RoomId;              // the number of this character's own room
         public string MagName = "";      // the name given to the mag in the room
         public string MagText = "";      // the game's own 0xF8 bytes about the mag (1319), base64
+        public long MagMeseta;           // Meseta kept in the mag (130D kinds 10/11); with MongoDB the player's mag database, collection Meseta, wins (Storage.MagMesetaOf)
         public List<BagItem> MagStored = new List<BagItem>();     // what the mag keeps (Your Room's storage, 130F); with MongoDB the "<mongo_db>-Mag-Storage" collection named after the character wins (Storage.MagItems)
         public float X, Y, Z, Dir;
         public Dictionary<string, Spot> Spots = new Dictionary<string, Spot>();  // last spot in each place
@@ -713,6 +714,34 @@ namespace PsuServer.Data
             }
             c.MagStored = list;
             return list;
+        }
+
+        /// <summary>The Meseta in a character's mag: the "Meseta" collection of their mag database (one document, _id "meseta", amount), which a host may change; the save's copy without MongoDB.</summary>
+        public long MagMesetaOf(Character c)
+        {
+            lock (gate)
+            {
+                if (mags == null || c.Name.Length == 0) return c.MagMeseta;
+                try
+                {
+                    var d = mags.All(Generated.MagActs.MesetaCollection, MagDatabase(c)).FirstOrDefault(x => Str(x, "_id") == "meseta");
+                    if (d != null) c.MagMeseta = Math.Max(0, Math.Min(Generated.MagActs.MesetaMax, (long)Number(d, "amount")));
+                }
+                catch (Exception e) { Log.Warn("MongoDB read failed, using " + c.Name + "'s saved mag Meseta: " + e.Message); }
+                return c.MagMeseta;
+            }
+        }
+
+        /// <summary>The mag's Meseta changed: the character's copy and their mag database's Meseta document.</summary>
+        public void SaveMagMeseta(Character c, long amount)
+        {
+            c.MagMeseta = amount;
+            lock (gate)
+            {
+                if (mags == null || c.Name.Length == 0) return;
+                try { mags.Replace(Generated.MagActs.MesetaCollection, "meseta", new Dictionary<string, object> { { "_id", "meseta" }, { "amount", amount } }, MagDatabase(c)); }
+                catch (Exception e) { Log.Warn("MongoDB write failed, " + c.Name + "'s mag Meseta is kept in their save only: " + e.Message); }
+            }
         }
 
         /// <summary>The mag's storage changed: the character's copy, and the "Storage" collection of their mag database rewritten in order (a row a stored item).</summary>

@@ -8,13 +8,14 @@ namespace PsuServer.Generated
     {
         const int Start = 0x34, RoomEnd = 0x980, StorageEnd = 0x1E78;
         const ushort Capacity = 300;
-        public static byte[] Room(string ownerName, string magName)
+        public static byte[] Room(string ownerName, string magName, long magMeseta)
         {
             var b = new byte[RoomEnd - Start];
             W.Utf16(b, 0, ownerName, 64);
             for (int i = 0; i < 32; i++) b[80 + i] = 0xFF;
             W.U16(b, 2302, (ushort)(magName.Length > 0 ? 1 : 0));
             W.Utf16(b, 2304, magName, 64);
+            W.U32(b, 76, (uint)magMeseta);
             return b;
         }
 
@@ -33,7 +34,8 @@ namespace PsuServer.Generated
     /// <summary>From sheets/mag_storage.json: the mag storage's database and Your Room's actions (C2S 130D kinds).</summary>
     public static class MagActs
     {
-        public const string Database = "-Mag-", Collection = "Storage";      // each player's own database: <mongo_db> + Database + their name
+        public const string Database = "-Mag-", Collection = "Storage", MesetaCollection = "Meseta";      // each player's own database: <mongo_db> + Database + their name
+        public const long MesetaMax = 99999999;
         public const int Capacity = 300, ReadyKind = 18, ReadyDelayMs = 1000;
         public sealed class Act { public string Id, Does; public uint Kind; }
         public static readonly Act[] Rows =
@@ -42,8 +44,8 @@ namespace PsuServer.Generated
             new Act { Id = "storage-ask", Kind = 22, Does = "ready" },      // A storage window opens or lists again (Store and Take out), waits for 130E 0x12
             new Act { Id = "room-ask-25", Kind = 25, Does = "ready" },      // Another room window that clears room+0xC300 and waits the same way
             new Act { Id = "room-ask-30", Kind = 30, Does = "ready" },      // Another room window that clears room+0xC300 and waits the same way
-            new Act { Id = "meseta-in", Kind = 10, Does = "none" },      // Meseta into storage (not kept yet)
-            new Act { Id = "meseta-out", Kind = 11, Does = "none" },      // Meseta out of storage (not kept yet)
+            new Act { Id = "meseta-in", Kind = 10, Does = "meseta-in" },      // Meseta into the mag: +0x38 how much, +0x40 which storage (0 or 2 the mag's, 1 the room shop's). Off what the player carries, into the mag (its own database, collection Meseta)
+            new Act { Id = "meseta-out", Kind = 11, Does = "meseta-out" },      // Meseta out of the mag: +0x38 how much, +0x40 which storage
             new Act { Id = "state", Kind = 12, Does = "resend" },      // A storage window opens or lists again: the game wipes part of what it has and waits for it again. +0x38 0 = the room (BEE8): the server sends 1327 again; 1-3 = the mag and storage (BEE9-BEEB): 130A again; 4 = the room shop's (BEEC, 1318): not sent yet
         };
     }

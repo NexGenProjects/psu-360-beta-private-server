@@ -564,6 +564,8 @@ def gen_room_data():
                 lines.append('            W.Utf16(b, %d, ownerName, %d);' % (at, r['size']))
             elif r['fill'] == 'mag-name':
                 lines.append('            W.Utf16(b, %d, magName, %d);' % (at, r['size']))
+            elif r['fill'] == 'mag-meseta':
+                lines.append('            W.U32(b, %d, (uint)magMeseta);' % at)
             elif r['fill'] == 'mag-flag':
                 lines.append('            W.U16(b, %d, (ushort)(magName.Length > 0 ? 1 : 0));' % at)
             elif r['fill'] == 'mag-text':
@@ -581,7 +583,7 @@ def gen_room_data():
            '    using PsuServer.Net;', '', '    public static class RoomFile', '    {',
            '        const int Start = 0x34, RoomEnd = 0x%X, StorageEnd = 0x%X;' % (ROOM_DATA_END, ROOM_STORAGE_END),
            '        const ushort Capacity = 300;',
-           '        public static byte[] Room(string ownerName, string magName)', '        {',
+           '        public static byte[] Room(string ownerName, string magName, long magMeseta)', '        {',
            '            var b = new byte[RoomEnd - Start];'] + fills('1327') + ['            return b;', '        }', '',
            '        public const int StoredBytes = %d;' % next(r['size'] for r in sheet['rows'] if r['fill'] == 'stored-items'),
            '        public static byte[] Storage(byte[] magText, int storedCount, byte[] stored)', '        {',
@@ -589,7 +591,8 @@ def gen_room_data():
     ms = load('mag_storage.json')
     out += ['    /// <summary>From sheets/mag_storage.json: the mag storage\'s database and Your Room\'s actions (C2S 130D kinds).</summary>',
             '    public static class MagActs', '    {',
-            '        public const string Database = %s, Collection = %s;      // each player\'s own database: <mongo_db> + Database + their name' % (cs_str(ms['database']), cs_str(ms['collection'])),
+            '        public const string Database = %s, Collection = %s, MesetaCollection = %s;      // each player\'s own database: <mongo_db> + Database + their name' % (cs_str(ms['database']), cs_str(ms['collection']), cs_str(ms['meseta_collection'])),
+            '        public const long MesetaMax = %d;' % ms['meseta_max'],
             '        public const int Capacity = %d, ReadyKind = %d, ReadyDelayMs = %d;' % (ms['capacity'], ms['ready_kind'], ms['ready_delay_ms']),
             '        public sealed class Act { public string Id, Does; public uint Kind; }',
             '        public static readonly Act[] Rows =', '        {']

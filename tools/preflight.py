@@ -897,7 +897,7 @@ for r in shop_items['rows']:
 rd = load('room_data.json')
 check_columns(rd, 'room_data')
 for r in rd['rows']:
-    if r['fill'] not in ('owner-name', 'ff', 'zero', 'mag-name', 'mag-flag', 'mag-text', 'capacity', 'stored-count', 'stored-items'):
+    if r['fill'] not in ('owner-name', 'ff', 'zero', 'mag-name', 'mag-flag', 'mag-text', 'capacity', 'stored-count', 'stored-items', 'mag-meseta'):
         problems.append('room_data / %s / fill: %s' % (r['id'], r['fill']))
     if r['packet'] not in ('1327', '130A'):
         problems.append('room_data / %s / packet: %s' % (r['id'], r['packet']))
@@ -913,7 +913,7 @@ if [r['fill'] for r in rd['rows']].count('stored-items') != 1 or [r['fill'] for 
 msx = load('mag_storage.json')
 check_columns(msx, 'mag_storage')
 for r in msx['rows']:
-    if r['does'] not in ('ready', 'take', 'resend', 'none'):
+    if r['does'] not in ('ready', 'take', 'resend', 'meseta-in', 'meseta-out', 'none'):
         problems.append('mag_storage / %s / does: %s' % (r['id'], r['does']))
     if not isinstance(r['kind'], int) or not 0 <= r['kind'] < 0x100:
         problems.append('mag_storage / %s / kind: a whole number 0-255' % r['id'])
@@ -925,6 +925,13 @@ if not str(msx.get('collection', '')).strip() or '$' in msx.get('collection', ''
     problems.append('mag_storage: collection (the name of each player\'s storage collection)')
 if not isinstance(msx.get('ready_delay_ms'), int) or not 0 <= msx['ready_delay_ms'] <= 5000:
     problems.append('mag_storage: ready_delay_ms, a whole number of ms from 0 to 5000')
+if not str(msx.get('meseta_collection', '')).strip() or not isinstance(msx.get('meseta_max'), int) or msx['meseta_max'] < 1:
+    problems.append('mag_storage: meseta_collection and meseta_max')
+for need in ('meseta-in', 'meseta-out'):
+    if [r['does'] for r in msx['rows']].count(need) != 1:
+        problems.append('mag_storage: exactly one %s row' % need)
+if [r['fill'] for r in rd['rows']].count('mag-meseta') != 1:
+    problems.append('room_data: one mag-meseta row (1327 +0x80)')
 if [r['does'] for r in msx['rows']].count('take') != 1:
     problems.append('mag_storage: exactly one take row')
 for need in ('130D', '130E', '130F'):

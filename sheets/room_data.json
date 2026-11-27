@@ -91,6 +91,15 @@
       "fill": "stored-items",
       "purpose": "One stored item, repeated storage-count times: its 0x20 bytes (first word its storage slot) then its 0x48-byte details (name, class, details), as the shop sends them",
       "source": "82363B50 (0x20 to room+0x3AE4 + slot*0x20, 0x48 to the details table)"
+    },
+    {
+      "id": "mag-meseta",
+      "packet": "1327",
+      "off": 128,
+      "size": 4,
+      "fill": "mag-meseta",
+      "purpose": "Meseta kept in the mag's storage (TMyRoom+0x28, read by 822E59B8; the Store window lets in up to 99999999 minus this)",
+      "source": "823664B0 (room+0x28 = 1327 +0x80), 82370BB8"
     }
   ]
 }
