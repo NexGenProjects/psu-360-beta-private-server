@@ -751,6 +751,35 @@ namespace PsuServer.Data
         /// <summary>The mag's level: its first four stats' levels added up (points / 100 each), as the game works it out (822CF020).</summary>
         public static int MagLevel(Character c) => Enumerable.Range(0, 4).Sum(i => (i < c.MagStats.Count ? c.MagStats[i] : 0) / 100);
 
+        /// <summary>
+        /// The form the mag evolves to now (sheets/mag_evolution.json, creator 2026-11-27), or its form when no row fits: the first row, in order, whose
+        /// 'from' has the mag's form, whose level the mag has reached, whose lead (Striking/Ranged/TECHNIC highest; weapon = Striking or Ranged) and armor
+        /// (Armor highest of the four) hold and whose Combat level (stat5) is reached. One step per feed.
+        /// </summary>
+        public static int MagNextForm(Character c)
+        {
+            int Stat(int i) => i < c.MagStats.Count ? c.MagStats[i] : 0;
+            int level = MagLevel(c), top = Math.Max(Stat(0), Math.Max(Stat(1), Stat(2)));
+            bool Lead(string lead)
+            {
+                switch (lead)
+                {
+                    case "striking": return Stat(0) == top && Stat(0) > Math.Max(Stat(1), Stat(2)) - 0 && Stat(0) > 0;
+                    case "ranged": return Stat(1) == top && Stat(1) > Stat(0) && Stat(1) > 0;
+                    case "technic": return Stat(2) == top && Stat(2) > Stat(0) && Stat(2) > Stat(1);
+                    case "weapon": return top > 0 && Math.Max(Stat(0), Stat(1)) == top;
+                    default: return true;
+                }
+            }
+            foreach (var e in Generated.MagActs.Evolutions)
+            {
+                if (!e.From.Contains(c.MagForm) || level < e.Level || Stat(4) < e.CombatAtLeast || !Lead(e.Lead)) continue;
+                if (e.Armor == "lead" && Stat(3) < Math.Max(top, 1)) continue;
+                return e.Form;
+            }
+            return c.MagForm;
+        }
+
         /// <summary>The mag's form and stats: form and stat1-stat5 in the mag document, which a host may change.</summary>
         public void MagStatusOf(Character c)
         {
@@ -802,7 +831,10 @@ namespace PsuServer.Data
                     try
                     {
                         var docs = mags.All(Generated.MagActs.FeedsCollection, magsDatabase);
-                        if (docs.Count == 0)
+                        bool untouched = docs.Count == Generated.MagActs.OldFeeds.Length && Generated.MagActs.OldFeeds.All(o => docs.Any(d => Str(d, "_id") == o.Id && Str(d, "prefix") == o.Prefix
+                            && Str(d, "name") == o.Name && Enumerable.Range(0, 5).All(i => (int)Number(d, "stat" + (i + 1)) == o.Gains[i])));
+                        if (untouched) Log.Info("mag feeds: " + magsDatabase + " / " + Generated.MagActs.FeedsCollection + " still holds the 0.6.211 rows; rewritten by the game's stat names (mag_feeds.json)");
+                        if (docs.Count == 0 || untouched)
                         {
                             foreach (var f in Generated.MagActs.Feeds)
                             {

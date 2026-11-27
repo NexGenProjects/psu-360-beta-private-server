@@ -46,6 +46,32 @@ namespace PsuServer.Generated
         /// <summary>From sheets/mag_feeds.json: what one fed item gives, by item code prefix (stat1-stat5, 100 points = a level).</summary>
         public static readonly Feed[] Feeds =
         {
+            new Feed { Id = "weapons", Prefix = "01", Name = "Striking weapons", Gains = new[] { 20, 0, 0, 2, 3 } },
+            new Feed { Id = "ranged-0e", Prefix = "010e", Name = "Ranged weapons", Gains = new[] { 0, 20, 0, 2, 3 } },
+            new Feed { Id = "ranged-0f", Prefix = "010f", Name = "Ranged weapons", Gains = new[] { 0, 20, 0, 2, 3 } },
+            new Feed { Id = "ranged-10", Prefix = "0110", Name = "Ranged weapons", Gains = new[] { 0, 20, 0, 2, 3 } },
+            new Feed { Id = "ranged-11", Prefix = "0111", Name = "Ranged weapons", Gains = new[] { 0, 20, 0, 2, 3 } },
+            new Feed { Id = "ranged-12", Prefix = "0112", Name = "Ranged weapons", Gains = new[] { 0, 20, 0, 2, 3 } },
+            new Feed { Id = "ranged-13", Prefix = "0113", Name = "Ranged weapons", Gains = new[] { 0, 20, 0, 2, 3 } },
+            new Feed { Id = "ranged-14", Prefix = "0114", Name = "Ranged weapons", Gains = new[] { 0, 20, 0, 2, 3 } },
+            new Feed { Id = "ranged-15", Prefix = "0115", Name = "Ranged weapons", Gains = new[] { 0, 20, 0, 2, 3 } },
+            new Feed { Id = "ranged-16", Prefix = "0116", Name = "Ranged weapons", Gains = new[] { 0, 20, 0, 2, 3 } },
+            new Feed { Id = "ranged-17", Prefix = "0117", Name = "Ranged weapons", Gains = new[] { 0, 20, 0, 2, 3 } },
+            new Feed { Id = "technic-18", Prefix = "0118", Name = "TECHNIC weapons", Gains = new[] { 0, 0, 20, 2, 3 } },
+            new Feed { Id = "technic-19", Prefix = "0119", Name = "TECHNIC weapons", Gains = new[] { 0, 0, 20, 2, 3 } },
+            new Feed { Id = "line-shields", Prefix = "02", Name = "Line Shields", Gains = new[] { 0, 0, 0, 20, 1 } },
+            new Feed { Id = "medicine", Prefix = "0301", Name = "Medicine", Gains = new[] { 0, 0, 5, 5, 1 } },
+            new Feed { Id = "consumables", Prefix = "03", Name = "Other consumables", Gains = new[] { 0, 0, 3, 3, 1 } },
+            new Feed { Id = "disks", Prefix = "04", Name = "Skill disks", Gains = new[] { 10, 0, 0, 0, 2 } },
+            new Feed { Id = "bullet-disks", Prefix = "05", Name = "Bullet disks", Gains = new[] { 0, 10, 0, 0, 2 } },
+            new Feed { Id = "technic-disks", Prefix = "06", Name = "Technic disks", Gains = new[] { 0, 0, 10, 0, 2 } },
+            new Feed { Id = "materials", Prefix = "07", Name = "Materials", Gains = new[] { 5, 5, 5, 5, 0 } },
+            new Feed { Id = "units", Prefix = "08", Name = "Units", Gains = new[] { 0, 0, 0, 10, 2 } },
+            new Feed { Id = "everything-else", Prefix = "", Name = "Everything else", Gains = new[] { 3, 3, 3, 3, 1 } },
+        };
+        /// <summary>sheets/mag_feeds.json old_seed: the 0.6.211 rows; a MongoDB feed table still exactly these is rewritten from Feeds once.</summary>
+        public static readonly Feed[] OldFeeds =
+        {
             new Feed { Id = "weapons", Prefix = "01", Name = "Weapons", Gains = new[] { 0, 20, 5, 0, 2 } },
             new Feed { Id = "line-shields", Prefix = "02", Name = "Line Shields", Gains = new[] { 20, 0, 5, 0, 2 } },
             new Feed { Id = "medicine", Prefix = "0301", Name = "Medicine", Gains = new[] { 5, 0, 0, 10, 3 } },
@@ -56,6 +82,51 @@ namespace PsuServer.Generated
             new Feed { Id = "materials", Prefix = "07", Name = "Materials", Gains = new[] { 5, 5, 5, 5, 1 } },
             new Feed { Id = "units", Prefix = "08", Name = "Units", Gains = new[] { 10, 0, 10, 0, 2 } },
             new Feed { Id = "everything-else", Prefix = "", Name = "Everything else", Gains = new[] { 3, 3, 3, 3, 1 } },
+        };
+        public sealed class Evolution { public string Id, Lead, Armor; public int Form, Level, CombatAtLeast; public int[] From; public bool Partner; }
+        /// <summary>From sheets/mag_evolution.json: one row = one evolution, tried in order after each feed (MagEvolution.Next).</summary>
+        public static readonly Evolution[] Evolutions =
+        {
+            new Evolution { Id = "form-1-from-0", Form = 1, From = new[] { 0 }, Level = 5, Lead = "any", CombatAtLeast = 0, Armor = "any", Partner = false },
+            new Evolution { Id = "form-2-from-1", Form = 2, From = new[] { 1 }, Level = 10, Lead = "weapon", CombatAtLeast = 0, Armor = "any", Partner = false },
+            new Evolution { Id = "form-3-from-1", Form = 3, From = new[] { 1 }, Level = 10, Lead = "any", CombatAtLeast = 0, Armor = "any", Partner = false },
+            new Evolution { Id = "form-4-from-2", Form = 4, From = new[] { 2 }, Level = 20, Lead = "striking", CombatAtLeast = 0, Armor = "any", Partner = false },
+            new Evolution { Id = "form-5-from-2", Form = 5, From = new[] { 2 }, Level = 20, Lead = "any", CombatAtLeast = 0, Armor = "any", Partner = false },
+            new Evolution { Id = "form-7-from-3", Form = 7, From = new[] { 3 }, Level = 20, Lead = "technic", CombatAtLeast = 0, Armor = "any", Partner = false },
+            new Evolution { Id = "form-6-from-3", Form = 6, From = new[] { 3 }, Level = 20, Lead = "any", CombatAtLeast = 0, Armor = "any", Partner = false },
+            new Evolution { Id = "form-8-from-4", Form = 8, From = new[] { 4 }, Level = 35, Lead = "striking", CombatAtLeast = 40, Armor = "any", Partner = true },
+            new Evolution { Id = "form-9-from-5-6-7", Form = 9, From = new[] { 5, 6, 7 }, Level = 35, Lead = "striking", CombatAtLeast = 40, Armor = "any", Partner = true },
+            new Evolution { Id = "form-10-from-4-5", Form = 10, From = new[] { 4, 5 }, Level = 35, Lead = "ranged", CombatAtLeast = 40, Armor = "any", Partner = true },
+            new Evolution { Id = "form-11-from-6-7", Form = 11, From = new[] { 6, 7 }, Level = 35, Lead = "ranged", CombatAtLeast = 40, Armor = "any", Partner = true },
+            new Evolution { Id = "form-12-from-4-5-6-7", Form = 12, From = new[] { 4, 5, 6, 7 }, Level = 35, Lead = "technic", CombatAtLeast = 40, Armor = "any", Partner = true },
+            new Evolution { Id = "form-13-from-4-5-6-7", Form = 13, From = new[] { 4, 5, 6, 7 }, Level = 35, Lead = "striking", CombatAtLeast = 0, Armor = "any", Partner = false },
+            new Evolution { Id = "form-14-from-4-5-6-7", Form = 14, From = new[] { 4, 5, 6, 7 }, Level = 35, Lead = "ranged", CombatAtLeast = 0, Armor = "any", Partner = false },
+            new Evolution { Id = "form-15-from-4-5-6-7", Form = 15, From = new[] { 4, 5, 6, 7 }, Level = 35, Lead = "technic", CombatAtLeast = 0, Armor = "any", Partner = false },
+            new Evolution { Id = "form-16-from-8", Form = 16, From = new[] { 8 }, Level = 50, Lead = "any", CombatAtLeast = 60, Armor = "any", Partner = true },
+            new Evolution { Id = "form-17-from-9", Form = 17, From = new[] { 9 }, Level = 50, Lead = "any", CombatAtLeast = 60, Armor = "any", Partner = true },
+            new Evolution { Id = "form-18-from-13", Form = 18, From = new[] { 13 }, Level = 50, Lead = "any", CombatAtLeast = 60, Armor = "any", Partner = true },
+            new Evolution { Id = "form-26-from-10", Form = 26, From = new[] { 10 }, Level = 50, Lead = "any", CombatAtLeast = 60, Armor = "any", Partner = true },
+            new Evolution { Id = "form-25-from-11", Form = 25, From = new[] { 11 }, Level = 50, Lead = "any", CombatAtLeast = 60, Armor = "any", Partner = true },
+            new Evolution { Id = "form-24-from-14", Form = 24, From = new[] { 14 }, Level = 50, Lead = "any", CombatAtLeast = 60, Armor = "any", Partner = true },
+            new Evolution { Id = "form-35-from-12", Form = 35, From = new[] { 12 }, Level = 50, Lead = "any", CombatAtLeast = 60, Armor = "any", Partner = true },
+            new Evolution { Id = "form-32-from-15", Form = 32, From = new[] { 15 }, Level = 50, Lead = "any", CombatAtLeast = 60, Armor = "any", Partner = true },
+            new Evolution { Id = "form-20-from-16", Form = 20, From = new[] { 16 }, Level = 70, Lead = "any", CombatAtLeast = 80, Armor = "lead", Partner = true },
+            new Evolution { Id = "form-38-from-16", Form = 38, From = new[] { 16 }, Level = 70, Lead = "any", CombatAtLeast = 80, Armor = "any", Partner = true },
+            new Evolution { Id = "form-23-from-17", Form = 23, From = new[] { 17 }, Level = 70, Lead = "any", CombatAtLeast = 80, Armor = "lead", Partner = true },
+            new Evolution { Id = "form-36-from-17", Form = 36, From = new[] { 17 }, Level = 70, Lead = "any", CombatAtLeast = 80, Armor = "any", Partner = true },
+            new Evolution { Id = "form-22-from-18", Form = 22, From = new[] { 18 }, Level = 70, Lead = "any", CombatAtLeast = 80, Armor = "lead", Partner = true },
+            new Evolution { Id = "form-19-from-18", Form = 19, From = new[] { 18 }, Level = 70, Lead = "any", CombatAtLeast = 80, Armor = "any", Partner = true },
+            new Evolution { Id = "form-27-from-26", Form = 27, From = new[] { 26 }, Level = 70, Lead = "any", CombatAtLeast = 80, Armor = "lead", Partner = true },
+            new Evolution { Id = "form-28-from-26", Form = 28, From = new[] { 26 }, Level = 70, Lead = "any", CombatAtLeast = 80, Armor = "any", Partner = true },
+            new Evolution { Id = "form-29-from-25", Form = 29, From = new[] { 25 }, Level = 70, Lead = "any", CombatAtLeast = 80, Armor = "lead", Partner = true },
+            new Evolution { Id = "form-34-from-25", Form = 34, From = new[] { 25 }, Level = 70, Lead = "any", CombatAtLeast = 80, Armor = "any", Partner = true },
+            new Evolution { Id = "form-31-from-24", Form = 31, From = new[] { 24 }, Level = 70, Lead = "any", CombatAtLeast = 80, Armor = "lead", Partner = true },
+            new Evolution { Id = "form-30-from-24", Form = 30, From = new[] { 24 }, Level = 70, Lead = "any", CombatAtLeast = 80, Armor = "any", Partner = true },
+            new Evolution { Id = "form-33-from-35", Form = 33, From = new[] { 35 }, Level = 70, Lead = "any", CombatAtLeast = 80, Armor = "lead", Partner = true },
+            new Evolution { Id = "form-39-from-35", Form = 39, From = new[] { 35 }, Level = 70, Lead = "any", CombatAtLeast = 80, Armor = "any", Partner = true },
+            new Evolution { Id = "form-21-from-19", Form = 21, From = new[] { 19 }, Level = 85, Lead = "any", CombatAtLeast = 100, Armor = "any", Partner = true },
+            new Evolution { Id = "form-37-from-36", Form = 37, From = new[] { 36 }, Level = 85, Lead = "any", CombatAtLeast = 100, Armor = "any", Partner = true },
+            new Evolution { Id = "form-40-from-34", Form = 40, From = new[] { 34 }, Level = 85, Lead = "any", CombatAtLeast = 100, Armor = "any", Partner = true },
         };
         public const int Capacity = 300, ReadyKind = 18, ReadyDelayMs = 1000;
         public const byte NoPaletteSlot = 1;      // sheets/bag_palette.json: the 0106 Slot a mag take-out carries so the game patch keeps it off the palette

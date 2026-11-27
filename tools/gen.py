@@ -52,6 +52,7 @@ One sheet row -> one generated piece of code:
   room_data.json   -> one field of the room the game gets per row      -> server/Generated/RoomFile.g.cs
   mag_storage.json -> one Your Room action (130D kind) per row        -> server/Generated/RoomFile.g.cs (MagActs)
   mag_feeds.json   -> what feeding the mag one item gives, per row     -> server/Generated/RoomFile.g.cs (MagActs.Feeds)
+  mag_evolution.json -> one mag evolution (form, from, level, lead) per row -> server/Generated/RoomFile.g.cs (MagActs.Evolutions)
   mag_talk.json    -> one topic the mag explains when you pick Talk     -> server/Generated/RoomFile.g.cs (MagTalk)
 usage: python -I tools/gen.py   (run from the project root; run tools/preflight.py first)
 """
@@ -619,6 +620,15 @@ def gen_room_data():
             '        public static readonly Feed[] Feeds =', '        {'] + [
             '            new Feed { Id = %s, Prefix = %s, Name = %s, Gains = new[] { %d, %d, %d, %d, %d } },' % (cs_str(f['id']), cs_str(f['prefix']), cs_str(f['name']), f['stat1'], f['stat2'], f['stat3'], f['stat4'], f['stat5'])
             for f in load('mag_feeds.json')['rows']] + ['        };',
+            '        /// <summary>sheets/mag_feeds.json old_seed: the 0.6.211 rows; a MongoDB feed table still exactly these is rewritten from Feeds once.</summary>',
+            '        public static readonly Feed[] OldFeeds =', '        {'] + [
+            '            new Feed { Id = %s, Prefix = %s, Name = %s, Gains = new[] { %d, %d, %d, %d, %d } },' % (cs_str(f['id']), cs_str(f['prefix']), cs_str(f['name']), f['stat1'], f['stat2'], f['stat3'], f['stat4'], f['stat5'])
+            for f in load('mag_feeds.json')['old_seed']] + ['        };',
+            '        public sealed class Evolution { public string Id, Lead, Armor; public int Form, Level, CombatAtLeast; public int[] From; public bool Partner; }',
+            '        /// <summary>From sheets/mag_evolution.json: one row = one evolution, tried in order after each feed (MagEvolution.Next).</summary>',
+            '        public static readonly Evolution[] Evolutions =', '        {'] + [
+            '            new Evolution { Id = %s, Form = %d, From = new[] { %s }, Level = %d, Lead = %s, CombatAtLeast = %d, Armor = %s, Partner = %s },' % (cs_str(e['id']), e['form'], ', '.join(str(x) for x in e['from']), e['level'], cs_str(e['lead']), e['combat_at_least'], cs_str(e['armor']), 'true' if e['partner'] else 'false')
+            for e in load('mag_evolution.json')['rows']] + ['        };',
             '        public const int Capacity = %d, ReadyKind = %d, ReadyDelayMs = %d;' % (ms['capacity'], ms['ready_kind'], ms['ready_delay_ms']),
             '        public const byte NoPaletteSlot = %d;      // sheets/bag_palette.json: the 0106 Slot a mag take-out carries so the game patch keeps it off the palette' % {r['id']: r['value'] for r in load('bag_palette.json')['rows']}['no_palette_slot'],
             '        public sealed class Act { public string Id, Does; public uint Kind; }',

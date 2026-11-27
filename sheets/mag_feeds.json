@@ -1,5 +1,5 @@
 {
-  "about": "What feeding the mag one item gives, by item code prefix (the longest prefix that matches wins; '' is everything else). stat1-stat4 make the mag's level (100 points = 1 level each), stat5 is the mag's fifth value. Seeded into MongoDB the mags' database, collection _Feeds (PSU-Mags / _Feeds; 0.6.211 had it in '<mongo_db>-Mag-Feeds' / Feeds, moved in at start) the first time; after that the database is the host's to change (creator 2026-11-27: Give item). The game itself won't feed synthesis boards (0D) or drinks (0F) (8236E8C8). Starting numbers chosen for 0.6.211, not from the game.",
+  "about": "What feeding the mag one item gives, by item code prefix (the longest prefix that matches wins; '' is everything else). stat1-stat4 make the mag's level (100 points = 1 level each), stat5 is the mag's fifth value. Seeded into MongoDB the mags' database, collection _Feeds (PSU-Mags / _Feeds; 0.6.211 had it in '<mongo_db>-Mag-Feeds' / Feeds, moved in at start) the first time; after that the database is the host's to change (creator 2026-11-27: Give item). The game itself won't feed synthesis boards (0D) or drinks (0F) (8236E8C8). The five values are the game's: stat1 Striking, stat2 Ranged, stat3 TECHNIC, stat4 Armor (the four the feed preview shows; they make the level), stat5 the Combat level (partner card conditions 'Combat level %d or above'); what each item gives is the server's choice (0.6.222), so the mag leans to what it is fed and evolves that way (mag_evolution.json). The MongoDB table is rewritten from these rows once when it still holds exactly the 0.6.211 rows (old_seed), so a table the host changed is never touched.",
   "columns": [
     "id",
     "prefix",
@@ -15,35 +15,167 @@
     {
       "id": "weapons",
       "prefix": "01",
-      "name": "Weapons",
+      "name": "Striking weapons",
+      "stat1": 20,
+      "stat2": 0,
+      "stat3": 0,
+      "stat4": 2,
+      "stat5": 3,
+      "source": "0.6.222 choice (creator 2026-11-27: mag evolutions): stat1-4 are the game's Striking, Ranged, TECHNIC, Armor (feed preview text 15 4-11, Your Room text), stat5 its Combat level (partner card conditions 3 19)"
+    },
+    {
+      "id": "ranged-0e",
+      "prefix": "010e",
+      "name": "Ranged weapons",
       "stat1": 0,
       "stat2": 20,
-      "stat3": 5,
-      "stat4": 0,
-      "stat5": 2,
-      "source": "0.6.211 choice"
+      "stat3": 0,
+      "stat4": 2,
+      "stat5": 3,
+      "source": "0.6.222 choice (creator 2026-11-27: mag evolutions): stat1-4 are the game's Striking, Ranged, TECHNIC, Armor (feed preview text 15 4-11, Your Room text), stat5 its Combat level (partner card conditions 3 19)"
+    },
+    {
+      "id": "ranged-0f",
+      "prefix": "010f",
+      "name": "Ranged weapons",
+      "stat1": 0,
+      "stat2": 20,
+      "stat3": 0,
+      "stat4": 2,
+      "stat5": 3,
+      "source": "0.6.222 choice (creator 2026-11-27: mag evolutions): stat1-4 are the game's Striking, Ranged, TECHNIC, Armor (feed preview text 15 4-11, Your Room text), stat5 its Combat level (partner card conditions 3 19)"
+    },
+    {
+      "id": "ranged-10",
+      "prefix": "0110",
+      "name": "Ranged weapons",
+      "stat1": 0,
+      "stat2": 20,
+      "stat3": 0,
+      "stat4": 2,
+      "stat5": 3,
+      "source": "0.6.222 choice (creator 2026-11-27: mag evolutions): stat1-4 are the game's Striking, Ranged, TECHNIC, Armor (feed preview text 15 4-11, Your Room text), stat5 its Combat level (partner card conditions 3 19)"
+    },
+    {
+      "id": "ranged-11",
+      "prefix": "0111",
+      "name": "Ranged weapons",
+      "stat1": 0,
+      "stat2": 20,
+      "stat3": 0,
+      "stat4": 2,
+      "stat5": 3,
+      "source": "0.6.222 choice (creator 2026-11-27: mag evolutions): stat1-4 are the game's Striking, Ranged, TECHNIC, Armor (feed preview text 15 4-11, Your Room text), stat5 its Combat level (partner card conditions 3 19)"
+    },
+    {
+      "id": "ranged-12",
+      "prefix": "0112",
+      "name": "Ranged weapons",
+      "stat1": 0,
+      "stat2": 20,
+      "stat3": 0,
+      "stat4": 2,
+      "stat5": 3,
+      "source": "0.6.222 choice (creator 2026-11-27: mag evolutions): stat1-4 are the game's Striking, Ranged, TECHNIC, Armor (feed preview text 15 4-11, Your Room text), stat5 its Combat level (partner card conditions 3 19)"
+    },
+    {
+      "id": "ranged-13",
+      "prefix": "0113",
+      "name": "Ranged weapons",
+      "stat1": 0,
+      "stat2": 20,
+      "stat3": 0,
+      "stat4": 2,
+      "stat5": 3,
+      "source": "0.6.222 choice (creator 2026-11-27: mag evolutions): stat1-4 are the game's Striking, Ranged, TECHNIC, Armor (feed preview text 15 4-11, Your Room text), stat5 its Combat level (partner card conditions 3 19)"
+    },
+    {
+      "id": "ranged-14",
+      "prefix": "0114",
+      "name": "Ranged weapons",
+      "stat1": 0,
+      "stat2": 20,
+      "stat3": 0,
+      "stat4": 2,
+      "stat5": 3,
+      "source": "0.6.222 choice (creator 2026-11-27: mag evolutions): stat1-4 are the game's Striking, Ranged, TECHNIC, Armor (feed preview text 15 4-11, Your Room text), stat5 its Combat level (partner card conditions 3 19)"
+    },
+    {
+      "id": "ranged-15",
+      "prefix": "0115",
+      "name": "Ranged weapons",
+      "stat1": 0,
+      "stat2": 20,
+      "stat3": 0,
+      "stat4": 2,
+      "stat5": 3,
+      "source": "0.6.222 choice (creator 2026-11-27: mag evolutions): stat1-4 are the game's Striking, Ranged, TECHNIC, Armor (feed preview text 15 4-11, Your Room text), stat5 its Combat level (partner card conditions 3 19)"
+    },
+    {
+      "id": "ranged-16",
+      "prefix": "0116",
+      "name": "Ranged weapons",
+      "stat1": 0,
+      "stat2": 20,
+      "stat3": 0,
+      "stat4": 2,
+      "stat5": 3,
+      "source": "0.6.222 choice (creator 2026-11-27: mag evolutions): stat1-4 are the game's Striking, Ranged, TECHNIC, Armor (feed preview text 15 4-11, Your Room text), stat5 its Combat level (partner card conditions 3 19)"
+    },
+    {
+      "id": "ranged-17",
+      "prefix": "0117",
+      "name": "Ranged weapons",
+      "stat1": 0,
+      "stat2": 20,
+      "stat3": 0,
+      "stat4": 2,
+      "stat5": 3,
+      "source": "0.6.222 choice (creator 2026-11-27: mag evolutions): stat1-4 are the game's Striking, Ranged, TECHNIC, Armor (feed preview text 15 4-11, Your Room text), stat5 its Combat level (partner card conditions 3 19)"
+    },
+    {
+      "id": "technic-18",
+      "prefix": "0118",
+      "name": "TECHNIC weapons",
+      "stat1": 0,
+      "stat2": 0,
+      "stat3": 20,
+      "stat4": 2,
+      "stat5": 3,
+      "source": "0.6.222 choice (creator 2026-11-27: mag evolutions): stat1-4 are the game's Striking, Ranged, TECHNIC, Armor (feed preview text 15 4-11, Your Room text), stat5 its Combat level (partner card conditions 3 19)"
+    },
+    {
+      "id": "technic-19",
+      "prefix": "0119",
+      "name": "TECHNIC weapons",
+      "stat1": 0,
+      "stat2": 0,
+      "stat3": 20,
+      "stat4": 2,
+      "stat5": 3,
+      "source": "0.6.222 choice (creator 2026-11-27: mag evolutions): stat1-4 are the game's Striking, Ranged, TECHNIC, Armor (feed preview text 15 4-11, Your Room text), stat5 its Combat level (partner card conditions 3 19)"
     },
     {
       "id": "line-shields",
       "prefix": "02",
       "name": "Line Shields",
-      "stat1": 20,
+      "stat1": 0,
       "stat2": 0,
-      "stat3": 5,
-      "stat4": 0,
-      "stat5": 2,
-      "source": "0.6.211 choice"
+      "stat3": 0,
+      "stat4": 20,
+      "stat5": 1,
+      "source": "0.6.222 choice (creator 2026-11-27: mag evolutions): stat1-4 are the game's Striking, Ranged, TECHNIC, Armor (feed preview text 15 4-11, Your Room text), stat5 its Combat level (partner card conditions 3 19)"
     },
     {
       "id": "medicine",
       "prefix": "0301",
       "name": "Medicine",
-      "stat1": 5,
+      "stat1": 0,
       "stat2": 0,
-      "stat3": 0,
-      "stat4": 10,
-      "stat5": 3,
-      "source": "0.6.211 choice"
+      "stat3": 5,
+      "stat4": 5,
+      "stat5": 1,
+      "source": "0.6.222 choice (creator 2026-11-27: mag evolutions): stat1-4 are the game's Striking, Ranged, TECHNIC, Armor (feed preview text 15 4-11, Your Room text), stat5 its Combat level (partner card conditions 3 19)"
     },
     {
       "id": "consumables",
@@ -51,32 +183,32 @@
       "name": "Other consumables",
       "stat1": 0,
       "stat2": 0,
-      "stat3": 5,
-      "stat4": 10,
-      "stat5": 2,
-      "source": "0.6.211 choice"
+      "stat3": 3,
+      "stat4": 3,
+      "stat5": 1,
+      "source": "0.6.222 choice (creator 2026-11-27: mag evolutions): stat1-4 are the game's Striking, Ranged, TECHNIC, Armor (feed preview text 15 4-11, Your Room text), stat5 its Combat level (partner card conditions 3 19)"
     },
     {
       "id": "disks",
       "prefix": "04",
       "name": "Skill disks",
-      "stat1": 0,
-      "stat2": 10,
+      "stat1": 10,
+      "stat2": 0,
       "stat3": 0,
-      "stat4": 10,
+      "stat4": 0,
       "stat5": 2,
-      "source": "0.6.211 choice"
+      "source": "0.6.222 choice (creator 2026-11-27: mag evolutions): stat1-4 are the game's Striking, Ranged, TECHNIC, Armor (feed preview text 15 4-11, Your Room text), stat5 its Combat level (partner card conditions 3 19)"
     },
     {
       "id": "bullet-disks",
       "prefix": "05",
       "name": "Bullet disks",
       "stat1": 0,
-      "stat2": 5,
-      "stat3": 15,
+      "stat2": 10,
+      "stat3": 0,
       "stat4": 0,
       "stat5": 2,
-      "source": "0.6.211 choice"
+      "source": "0.6.222 choice (creator 2026-11-27: mag evolutions): stat1-4 are the game's Striking, Ranged, TECHNIC, Armor (feed preview text 15 4-11, Your Room text), stat5 its Combat level (partner card conditions 3 19)"
     },
     {
       "id": "technic-disks",
@@ -84,10 +216,10 @@
       "name": "Technic disks",
       "stat1": 0,
       "stat2": 0,
-      "stat3": 5,
-      "stat4": 15,
+      "stat3": 10,
+      "stat4": 0,
       "stat5": 2,
-      "source": "0.6.211 choice"
+      "source": "0.6.222 choice (creator 2026-11-27: mag evolutions): stat1-4 are the game's Striking, Ranged, TECHNIC, Armor (feed preview text 15 4-11, Your Room text), stat5 its Combat level (partner card conditions 3 19)"
     },
     {
       "id": "materials",
@@ -97,19 +229,19 @@
       "stat2": 5,
       "stat3": 5,
       "stat4": 5,
-      "stat5": 1,
-      "source": "0.6.211 choice"
+      "stat5": 0,
+      "source": "0.6.222 choice (creator 2026-11-27: mag evolutions): stat1-4 are the game's Striking, Ranged, TECHNIC, Armor (feed preview text 15 4-11, Your Room text), stat5 its Combat level (partner card conditions 3 19)"
     },
     {
       "id": "units",
       "prefix": "08",
       "name": "Units",
-      "stat1": 10,
+      "stat1": 0,
       "stat2": 0,
-      "stat3": 10,
-      "stat4": 0,
+      "stat3": 0,
+      "stat4": 10,
       "stat5": 2,
-      "source": "0.6.211 choice"
+      "source": "0.6.222 choice (creator 2026-11-27: mag evolutions): stat1-4 are the game's Striking, Ranged, TECHNIC, Armor (feed preview text 15 4-11, Your Room text), stat5 its Combat level (partner card conditions 3 19)"
     },
     {
       "id": "everything-else",
@@ -120,7 +252,109 @@
       "stat3": 3,
       "stat4": 3,
       "stat5": 1,
-      "source": "0.6.211 choice"
+      "source": "0.6.222 choice (creator 2026-11-27: mag evolutions): stat1-4 are the game's Striking, Ranged, TECHNIC, Armor (feed preview text 15 4-11, Your Room text), stat5 its Combat level (partner card conditions 3 19)"
+    }
+  ],
+  "old_seed": [
+    {
+      "id": "weapons",
+      "prefix": "01",
+      "name": "Weapons",
+      "stat1": 0,
+      "stat2": 20,
+      "stat3": 5,
+      "stat4": 0,
+      "stat5": 2
+    },
+    {
+      "id": "line-shields",
+      "prefix": "02",
+      "name": "Line Shields",
+      "stat1": 20,
+      "stat2": 0,
+      "stat3": 5,
+      "stat4": 0,
+      "stat5": 2
+    },
+    {
+      "id": "medicine",
+      "prefix": "0301",
+      "name": "Medicine",
+      "stat1": 5,
+      "stat2": 0,
+      "stat3": 0,
+      "stat4": 10,
+      "stat5": 3
+    },
+    {
+      "id": "consumables",
+      "prefix": "03",
+      "name": "Other consumables",
+      "stat1": 0,
+      "stat2": 0,
+      "stat3": 5,
+      "stat4": 10,
+      "stat5": 2
+    },
+    {
+      "id": "disks",
+      "prefix": "04",
+      "name": "Skill disks",
+      "stat1": 0,
+      "stat2": 10,
+      "stat3": 0,
+      "stat4": 10,
+      "stat5": 2
+    },
+    {
+      "id": "bullet-disks",
+      "prefix": "05",
+      "name": "Bullet disks",
+      "stat1": 0,
+      "stat2": 5,
+      "stat3": 15,
+      "stat4": 0,
+      "stat5": 2
+    },
+    {
+      "id": "technic-disks",
+      "prefix": "06",
+      "name": "Technic disks",
+      "stat1": 0,
+      "stat2": 0,
+      "stat3": 5,
+      "stat4": 15,
+      "stat5": 2
+    },
+    {
+      "id": "materials",
+      "prefix": "07",
+      "name": "Materials",
+      "stat1": 5,
+      "stat2": 5,
+      "stat3": 5,
+      "stat4": 5,
+      "stat5": 1
+    },
+    {
+      "id": "units",
+      "prefix": "08",
+      "name": "Units",
+      "stat1": 10,
+      "stat2": 0,
+      "stat3": 10,
+      "stat4": 0,
+      "stat5": 2
+    },
+    {
+      "id": "everything-else",
+      "prefix": "",
+      "name": "Everything else",
+      "stat1": 3,
+      "stat2": 3,
+      "stat3": 3,
+      "stat4": 3,
+      "stat5": 1
     }
   ]
 }

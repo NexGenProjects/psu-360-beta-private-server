@@ -1,0 +1,601 @@
+{
+ "sheet": "mag_evolution",
+ "about": "The mag's evolutions (creator 2026-11-27: 'is the mag evolutions setup for mags at this time? If not set that up instead'). The game has 41 forms (0-40; S2C 1312 +0x32 below 0x29, Your Room +0x2E58; 1327 +0x930) and their descriptions (MyRoomText group 24): 0 prototype, 1 production model, 2-3 second stage, 4-7 third stage (non-combat, a tendency), 8-12 and 16-40 combat models (82365BC8: these get the partner card flag 0x2A), 13-15 non-combat lovers. The game shows a new form when 1312 +0x30 is 1; which form comes when is the server's (the beta's own rule isn't in the client), so these rows are the server's reading of the descriptions. One row = one evolution: a mag whose form is in 'from' reaches 'form' at 'level' (stat1-4 / 100) when 'lead' holds (striking, ranged, technic: that value is the highest of the three; weapon: Striking or Ranged is; any), stat5 (Combat level) is at least combat_at_least, and armor holds (lead: Armor is the highest of the four; any). Rows are tried in order after each feed; the first that fits is taken, one step per feed. partner: a combat model (the game's own split, informational). text: the game's description of the form.",
+ "stats": [
+  "Striking",
+  "Ranged",
+  "TECHNIC",
+  "Armor",
+  "Combat level"
+ ],
+ "columns": [
+  "id",
+  "form",
+  "from",
+  "level",
+  "lead",
+  "combat_at_least",
+  "armor",
+  "partner",
+  "text",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "form-1-from-0",
+   "form": 1,
+   "from": [
+    0
+   ],
+   "level": 5,
+   "lead": "any",
+   "combat_at_least": 0,
+   "armor": "any",
+   "partner": false,
+   "text": "Production model \\npartner machine. \\nUseful for work and\\ndaily life. Give items\\nto evolve it.",
+   "source": "server rule 0.6.222 from the game text 24 1 (MyRoomText)"
+  },
+  {
+   "id": "form-2-from-1",
+   "form": 2,
+   "from": [
+    1
+   ],
+   "level": 10,
+   "lead": "weapon",
+   "combat_at_least": 0,
+   "armor": "any",
+   "partner": false,
+   "text": "Partner machine in\\nthe 2nd stage of\\nevolution.\\nShows a tendency\\ntowards weaponry.",
+   "source": "server rule 0.6.222 from the game text 24 2 (MyRoomText)"
+  },
+  {
+   "id": "form-3-from-1",
+   "form": 3,
+   "from": [
+    1
+   ],
+   "level": 10,
+   "lead": "any",
+   "combat_at_least": 0,
+   "armor": "any",
+   "partner": false,
+   "text": "Partner machine in\\nthe 2nd stage of\\nevolution. It is\\nunclear what type\\nit is evolving toward.",
+   "source": "server rule 0.6.222 from the game text 24 3 (MyRoomText)"
+  },
+  {
+   "id": "form-4-from-2",
+   "form": 4,
+   "from": [
+    2
+   ],
+   "level": 20,
+   "lead": "striking",
+   "combat_at_least": 0,
+   "armor": "any",
+   "partner": false,
+   "text": "Leans toward\\nstriking weapons, \\nnot yet matured. \\nSyn. Trend:Strike\\nNon-combat model",
+   "source": "server rule 0.6.222 from the game text 24 4 (MyRoomText)"
+  },
+  {
+   "id": "form-5-from-2",
+   "form": 5,
+   "from": [
+    2
+   ],
+   "level": 20,
+   "lead": "any",
+   "combat_at_least": 0,
+   "armor": "any",
+   "partner": false,
+   "text": "Tendency still\\nunclear. Determined\\nby items given.\\nSyn. Trend: None\\nNon-combat model",
+   "source": "server rule 0.6.222 from the game text 24 5 (MyRoomText)"
+  },
+  {
+   "id": "form-7-from-3",
+   "form": 7,
+   "from": [
+    3
+   ],
+   "level": 20,
+   "lead": "technic",
+   "combat_at_least": 0,
+   "armor": "any",
+   "partner": false,
+   "text": "Tendency toward\\nTECHNIC weapons.\\nNot yet matured.\\nSyn. Trend: TECHNIC\\nNon-combat model",
+   "source": "server rule 0.6.222 from the game text 24 7 (MyRoomText)"
+  },
+  {
+   "id": "form-6-from-3",
+   "form": 6,
+   "from": [
+    3
+   ],
+   "level": 20,
+   "lead": "any",
+   "combat_at_least": 0,
+   "armor": "any",
+   "partner": false,
+   "text": "Tendency still\\nunclear. Determined\\nby items given.\\nSyn. Tendency: None\\nNon-combat model",
+   "source": "server rule 0.6.222 from the game text 24 6 (MyRoomText)"
+  },
+  {
+   "id": "form-8-from-4",
+   "form": 8,
+   "from": [
+    4
+   ],
+   "level": 35,
+   "lead": "striking",
+   "combat_at_least": 40,
+   "armor": "any",
+   "partner": true,
+   "text": "Always stays near \\nowner, good with\\n2-handed swords.\\nCombat: Near owner\\nSyn. Trend: Striking",
+   "source": "server rule 0.6.222 from the game text 24 8 (MyRoomText)"
+  },
+  {
+   "id": "form-9-from-5-6-7",
+   "form": 9,
+   "from": [
+    5,
+    6,
+    7
+   ],
+   "level": 35,
+   "lead": "striking",
+   "combat_at_least": 40,
+   "armor": "any",
+   "partner": true,
+   "text": "Wanders around the\\nbattle and attacks\\nenemies with claws.\\nCombat: Independent\\nSyn. Trend: Strike",
+   "source": "server rule 0.6.222 from the game text 24 9 (MyRoomText)"
+  },
+  {
+   "id": "form-10-from-4-5",
+   "form": 10,
+   "from": [
+    4,
+    5
+   ],
+   "level": 35,
+   "lead": "ranged",
+   "combat_at_least": 40,
+   "armor": "any",
+   "partner": true,
+   "text": "Team player who\\nenjoys working\\nwith her owner.\\nCombat: With group\\nSyn. Trend: Firearms",
+   "source": "server rule 0.6.222 from the game text 24 10 (MyRoomText)"
+  },
+  {
+   "id": "form-11-from-6-7",
+   "form": 11,
+   "from": [
+    6,
+    7
+   ],
+   "level": 35,
+   "lead": "ranged",
+   "combat_at_least": 40,
+   "armor": "any",
+   "partner": true,
+   "text": "Uses a shotgun to\\nattack enemies\\nwith wild abandon.\\nCombat: Calculating\\nSyn. Trend: Firearms",
+   "source": "server rule 0.6.222 from the game text 24 11 (MyRoomText)"
+  },
+  {
+   "id": "form-12-from-4-5-6-7",
+   "form": 12,
+   "from": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "level": 35,
+   "lead": "technic",
+   "combat_at_least": 40,
+   "armor": "any",
+   "partner": true,
+   "text": "Heals owner and\\nattacks enemies.\\nCombat:Support\\nSyn. Trend:TECHNIC\\nTECHNICs:Atk/Heal",
+   "source": "server rule 0.6.222 from the game text 24 12 (MyRoomText)"
+  },
+  {
+   "id": "form-13-from-4-5-6-7",
+   "form": 13,
+   "from": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "level": 35,
+   "lead": "striking",
+   "combat_at_least": 0,
+   "armor": "any",
+   "partner": false,
+   "text": "Loves striking\\nweapons.Skilled with\\nphoton blade usage.\\nSyn. Trend: Strike\\nNon-combat model",
+   "source": "server rule 0.6.222 from the game text 24 13 (MyRoomText)"
+  },
+  {
+   "id": "form-14-from-4-5-6-7",
+   "form": 14,
+   "from": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "level": 35,
+   "lead": "ranged",
+   "combat_at_least": 0,
+   "armor": "any",
+   "partner": false,
+   "text": "Loves firearms.\\nEnjoys learning\\nabout barrel design.\\nSyn. Trend: Firearms\\nNon-combat model",
+   "source": "server rule 0.6.222 from the game text 24 14 (MyRoomText)"
+  },
+  {
+   "id": "form-15-from-4-5-6-7",
+   "form": 15,
+   "from": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "level": 35,
+   "lead": "technic",
+   "combat_at_least": 0,
+   "armor": "any",
+   "partner": false,
+   "text": "Loves TECHNIC\\nweapons. Hopes \\nto battle with them.\\nSyn. Trend: TECHNIC\\nNon-combat model",
+   "source": "server rule 0.6.222 from the game text 24 15 (MyRoomText)"
+  },
+  {
+   "id": "form-16-from-8",
+   "form": 16,
+   "from": [
+    8
+   ],
+   "level": 50,
+   "lead": "any",
+   "combat_at_least": 60,
+   "armor": "any",
+   "partner": true,
+   "text": "Fiercely loyal, she\\nnever leaves her\\nowner's side.\\nCombat: With owner\\nSyn. Trend: Striking",
+   "source": "server rule 0.6.222 from the game text 24 16 (MyRoomText)"
+  },
+  {
+   "id": "form-17-from-9",
+   "form": 17,
+   "from": [
+    9
+   ],
+   "level": 50,
+   "lead": "any",
+   "combat_at_least": 60,
+   "armor": "any",
+   "partner": true,
+   "text": "Fights and expores\\nthe battlefield to \\nher heart's content.\\nCombat: Independent\\nSyn. Trend: Striking",
+   "source": "server rule 0.6.222 from the game text 24 17 (MyRoomText)"
+  },
+  {
+   "id": "form-18-from-13",
+   "form": 18,
+   "from": [
+    13
+   ],
+   "level": 50,
+   "lead": "any",
+   "combat_at_least": 60,
+   "armor": "any",
+   "partner": true,
+   "text": "Brave...as long \\nas she's with\\neveryone else.\\nCombat: With group\\nSyn. Trend: Striking",
+   "source": "server rule 0.6.222 from the game text 24 18 (MyRoomText)"
+  },
+  {
+   "id": "form-26-from-10",
+   "form": 26,
+   "from": [
+    10
+   ],
+   "level": 50,
+   "lead": "any",
+   "combat_at_least": 60,
+   "armor": "any",
+   "partner": true,
+   "text": "Helps the team by\\nmowing foes down\\nwith her machinegun.\\nCombat: With group\\nSyn. Trend: Firearms",
+   "source": "server rule 0.6.222 from the game text 24 26 (MyRoomText)"
+  },
+  {
+   "id": "form-25-from-11",
+   "form": 25,
+   "from": [
+    11
+   ],
+   "level": 50,
+   "lead": "any",
+   "combat_at_least": 60,
+   "armor": "any",
+   "partner": true,
+   "text": "Lays down cover\\nstop enemies from \\nhurting her owner.\\nCombat: Cover fire\\nSyn. Trend: Firearms",
+   "source": "server rule 0.6.222 from the game text 24 25 (MyRoomText)"
+  },
+  {
+   "id": "form-24-from-14",
+   "form": 24,
+   "from": [
+    14
+   ],
+   "level": 50,
+   "lead": "any",
+   "combat_at_least": 60,
+   "armor": "any",
+   "partner": true,
+   "text": "Follows her owner,\\nclose. Stops only to\\nshoot enemies.\\nCombat: With owner\\nSyn. Trend: Firearms",
+   "source": "server rule 0.6.222 from the game text 24 24 (MyRoomText)"
+  },
+  {
+   "id": "form-35-from-12",
+   "form": 35,
+   "from": [
+    12
+   ],
+   "level": 50,
+   "lead": "any",
+   "combat_at_least": 60,
+   "armor": "any",
+   "partner": true,
+   "text": "Helps her owner with\\nhealing and fighting.\\nCombat: With owner\\nSyn. Trend: TECHNIC\\nTECHNICs: Support",
+   "source": "server rule 0.6.222 from the game text 24 35 (MyRoomText)"
+  },
+  {
+   "id": "form-32-from-15",
+   "form": 32,
+   "from": [
+    15
+   ],
+   "level": 50,
+   "lead": "any",
+   "combat_at_least": 60,
+   "armor": "any",
+   "partner": true,
+   "text": "The self-proclaimed\\nIce Queen.\\nCombat: Independent\\nSyn. Trend: TECHNIC\\nTECHNICs: Ice Type",
+   "source": "server rule 0.6.222 from the game text 24 32 (MyRoomText)"
+  },
+  {
+   "id": "form-20-from-16",
+   "form": 20,
+   "from": [
+    16
+   ],
+   "level": 70,
+   "lead": "any",
+   "combat_at_least": 80,
+   "armor": "lead",
+   "partner": true,
+   "text": "Attacks with\\nclaws, and heals\\nfriends with items.\\nCombat: Support\\nSyn. Trend: Striking",
+   "source": "server rule 0.6.222 from the game text 24 20 (MyRoomText)"
+  },
+  {
+   "id": "form-38-from-16",
+   "form": 38,
+   "from": [
+    16
+   ],
+   "level": 70,
+   "lead": "any",
+   "combat_at_least": 80,
+   "armor": "any",
+   "partner": true,
+   "text": "Can't stand to be\\nfar from her owner\\nfor too long.\\nCombat: With owner\\nSyn. Trend: Striking",
+   "source": "server rule 0.6.222 from the game text 24 38 (MyRoomText)"
+  },
+  {
+   "id": "form-23-from-17",
+   "form": 23,
+   "from": [
+    17
+   ],
+   "level": 70,
+   "lead": "any",
+   "combat_at_least": 80,
+   "armor": "lead",
+   "partner": true,
+   "text": "She'll be someplace\\nin battle, fighting \\nusing her axe.\\nCombat: Independent\\nSyn. Trend: Striking",
+   "source": "server rule 0.6.222 from the game text 24 23 (MyRoomText)"
+  },
+  {
+   "id": "form-36-from-17",
+   "form": 36,
+   "from": [
+    17
+   ],
+   "level": 70,
+   "lead": "any",
+   "combat_at_least": 80,
+   "armor": "any",
+   "partner": true,
+   "text": "Flighty and willful,\\nbut deadly with\\nblades in each hand.\\nCombat: Independent\\nSyn. Trend: Striking",
+   "source": "server rule 0.6.222 from the game text 24 36 (MyRoomText)"
+  },
+  {
+   "id": "form-22-from-18",
+   "form": 22,
+   "from": [
+    18
+   ],
+   "level": 70,
+   "lead": "any",
+   "combat_at_least": 80,
+   "armor": "lead",
+   "partner": true,
+   "text": "Team player who \\nspeaks softly and \\ncarries a big spear.\\nCombat: With group\\nSyn. Trend: Striking",
+   "source": "server rule 0.6.222 from the game text 24 22 (MyRoomText)"
+  },
+  {
+   "id": "form-19-from-18",
+   "form": 19,
+   "from": [
+    18
+   ],
+   "level": 70,
+   "lead": "any",
+   "combat_at_least": 80,
+   "armor": "any",
+   "partner": true,
+   "text": "She runs at enemies,\\nand if that doesn't \\nwork, tries again.\\nCombat: Front lines\\nSyn. Trend: Striking",
+   "source": "server rule 0.6.222 from the game text 24 19 (MyRoomText)"
+  },
+  {
+   "id": "form-27-from-26",
+   "form": 27,
+   "from": [
+    26
+   ],
+   "level": 70,
+   "lead": "any",
+   "combat_at_least": 80,
+   "armor": "lead",
+   "partner": true,
+   "text": "A born sniper,\\naccurate with her \\ngun and healing.\\nCombat: Support\\nSyn. Trend: Firearms",
+   "source": "server rule 0.6.222 from the game text 24 27 (MyRoomText)"
+  },
+  {
+   "id": "form-28-from-26",
+   "form": 28,
+   "from": [
+    26
+   ],
+   "level": 70,
+   "lead": "any",
+   "combat_at_least": 80,
+   "armor": "any",
+   "partner": true,
+   "text": "A loose cannon,\\nbut still helpful.\\nCombat: Independent\\nSyn. Trend: Firearms",
+   "source": "server rule 0.6.222 from the game text 24 28 (MyRoomText)"
+  },
+  {
+   "id": "form-29-from-25",
+   "form": 29,
+   "from": [
+    25
+   ],
+   "level": 70,
+   "lead": "any",
+   "combat_at_least": 80,
+   "armor": "lead",
+   "partner": true,
+   "text": "Backs up her owner\\nby riddling enemies\\nwith bullets.\\nCombat: Cover fire\\nSyn. Trend: Firearms",
+   "source": "server rule 0.6.222 from the game text 24 29 (MyRoomText)"
+  },
+  {
+   "id": "form-34-from-25",
+   "form": 34,
+   "from": [
+    25
+   ],
+   "level": 70,
+   "lead": "any",
+   "combat_at_least": 80,
+   "armor": "any",
+   "partner": true,
+   "text": "Backs up her owner\\nwith throwing\\nblades. Combat:\\nCover fire Syn.\\nemphasis:Firearms",
+   "source": "server rule 0.6.222 from the game text 24 34 (MyRoomText)"
+  },
+  {
+   "id": "form-31-from-24",
+   "form": 31,
+   "from": [
+    24
+   ],
+   "level": 70,
+   "lead": "any",
+   "combat_at_least": 80,
+   "armor": "lead",
+   "partner": true,
+   "text": "Holds a big weapon,\\nbut better at support\\nthan combat.\\nCombat: Support\\nSyn. Trend: Firearms",
+   "source": "server rule 0.6.222 from the game text 24 31 (MyRoomText)"
+  },
+  {
+   "id": "form-30-from-24",
+   "form": 30,
+   "from": [
+    24
+   ],
+   "level": 70,
+   "lead": "any",
+   "combat_at_least": 80,
+   "armor": "any",
+   "partner": true,
+   "text": "Hides her ID with\\nsunglasses and \\nher huge weapon.\\nCombat: With owner\\nSyn. Trend: Firearms",
+   "source": "server rule 0.6.222 from the game text 24 30 (MyRoomText)"
+  },
+  {
+   "id": "form-33-from-35",
+   "form": 33,
+   "from": [
+    35
+   ],
+   "level": 70,
+   "lead": "any",
+   "combat_at_least": 80,
+   "armor": "lead",
+   "partner": true,
+   "text": "A pacifist, but\\nget her angry...\\nCombat: Support\\nSyn.Trend:TECHNIC\\nTECH: LTNG/support",
+   "source": "server rule 0.6.222 from the game text 24 33 (MyRoomText)"
+  },
+  {
+   "id": "form-39-from-35",
+   "form": 39,
+   "from": [
+    35
+   ],
+   "level": 70,
+   "lead": "any",
+   "combat_at_least": 80,
+   "armor": "any",
+   "partner": true,
+   "text": "A young girl, uses\\nboth light and dark.\\nCombat: Front lines\\nSyn. Trend: TECHNIC\\nTECHNICs:ATK/Buff",
+   "source": "server rule 0.6.222 from the game text 24 39 (MyRoomText)"
+  },
+  {
+   "id": "form-21-from-19",
+   "form": 21,
+   "from": [
+    19
+   ],
+   "level": 85,
+   "lead": "any",
+   "combat_at_least": 100,
+   "armor": "any",
+   "partner": true,
+   "text": "A plucky fighter who\\nbeats down foes\\nwith an iron fist.\\nCombat: Front lines\\nSyn. Trend: Striking",
+   "source": "server rule 0.6.222 from the game text 24 21 (MyRoomText)"
+  },
+  {
+   "id": "form-37-from-36",
+   "form": 37,
+   "from": [
+    36
+   ],
+   "level": 85,
+   "lead": "any",
+   "combat_at_least": 100,
+   "armor": "any",
+   "partner": true,
+   "text": "Runs around like\\na kid at the beach...\\nwith twin daggers.\\nCombat: Front lines\\nSyn. Trend: Striking",
+   "source": "server rule 0.6.222 from the game text 24 37 (MyRoomText)"
+  },
+  {
+   "id": "form-40-from-34",
+   "form": 40,
+   "from": [
+    34
+   ],
+   "level": 85,
+   "lead": "any",
+   "combat_at_least": 100,
+   "armor": "any",
+   "partner": true,
+   "text": "Protects her owner \\nwith her \\ntwin handguns.\\nCombat: Cover fire\\nSyn. Trend: Firearms",
+   "source": "server rule 0.6.222 from the game text 24 40 (MyRoomText)"
+  }
+ ]
+}

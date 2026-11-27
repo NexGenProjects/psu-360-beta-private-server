@@ -1029,6 +1029,33 @@ if len({r['prefix'] for r in mf['rows']}) != len(mf['rows']):
     problems.append('mag_feeds: a prefix listed twice')
 if '' not in {r['prefix'] for r in mf['rows']}:
     problems.append("mag_feeds: a row with prefix '' (everything else)")
+for r in mf.get('old_seed', []):
+    if not all(k in r for k in ('id', 'prefix', 'name', 'stat1', 'stat2', 'stat3', 'stat4', 'stat5')):
+        problems.append('mag_feeds / old_seed / %s: needs id, prefix, name, stat1-5' % r.get('id'))
+mev = load('mag_evolution.json')
+check_columns(mev, 'mag_evolution')
+reach = {0}
+for r in mev['rows']:
+    if not isinstance(r['form'], int) or not 0 < r['form'] < 0x29:
+        problems.append('mag_evolution / %s / form: 1 to 40 (the game draws forms below 0x29)' % r['id'])
+    if not r['from'] or any(f not in reach for f in r['from']):
+        problems.append('mag_evolution / %s / from: forms reached by an earlier row (or 0, the first form)' % r['id'])
+    if r['lead'] not in ('any', 'weapon', 'striking', 'ranged', 'technic'):
+        problems.append('mag_evolution / %s / lead: any, weapon, striking, ranged or technic' % r['id'])
+    if r['armor'] not in ('any', 'lead'):
+        problems.append('mag_evolution / %s / armor: any or lead' % r['id'])
+    if not isinstance(r['level'], int) or not 1 <= r['level'] <= msx['level_max']:
+        problems.append('mag_evolution / %s / level: 1 to level_max' % r['id'])
+    if not isinstance(r['combat_at_least'], int) or not 0 <= r['combat_at_least'] <= msx['stat_max']:
+        problems.append('mag_evolution / %s / combat_at_least: 0 to stat_max' % r['id'])
+    if r['partner'] != (8 <= r['form'] <= 12 or 16 <= r['form'] <= 40):
+        problems.append('mag_evolution / %s / partner: the game makes forms 8-12 and 16-40 combat models (82365BC8)' % r['id'])
+    if not r.get('text'):
+        problems.append('mag_evolution / %s / text: the game description (MyRoomText 24)' % r['id'])
+    reach.add(r['form'])
+missing = set(range(1, 0x29)) - reach
+if missing:
+    problems.append('mag_evolution: forms no row reaches: %s' % sorted(missing))
 if [r['does'] for r in msx['rows']].count('take') != 1:
     problems.append('mag_storage: exactly one take row')
 for need in ('130D', '130E', '130F'):

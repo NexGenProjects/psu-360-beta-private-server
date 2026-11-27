@@ -1247,6 +1247,7 @@ namespace PsuServer.Servers
             string why = item == null ? "it isn't in the server's bag" : item.Equipped != 0 ? "it is equipped" : before >= Generated.MagActs.LevelMax ? "the mag is at level " + before : null;
             var gains = new int[5];
             string feedName = "";
+            int formBefore = c.MagForm;
             if (why == null)
             {
                 gains = storage.MagFeedFor((uint)item.Code, out feedName);
@@ -1254,6 +1255,8 @@ namespace PsuServer.Servers
                 for (int guard = 0; guard < 8 && Storage.MagLevel(c) > Generated.MagActs.LevelMax; guard++)        // past the top: take the last level back off the stats that went over
                     for (int i = 3; i >= 0 && Storage.MagLevel(c) > Generated.MagActs.LevelMax; i--) if (gains[i] > 0 && c.MagStats[i] >= 100) c.MagStats[i] = c.MagStats[i] / 100 * 100 - 1;
                 if (item.Count > 1) item.Count--; else c.Items.Remove(item);
+                formBefore = c.MagForm;
+                c.MagForm = Storage.MagNextForm(c);      // an evolution (sheets/mag_evolution.json), one step a feed
                 storage.SaveMagStatus(c);
                 storage.Save(s.Account);
                 TakeOffBag(s, id, 1);
@@ -1264,11 +1267,14 @@ namespace PsuServer.Servers
                 W.U16(stats, i * 4, (ushort)c.MagStats[i]);
                 W.U16(stats, i * 4 + 2, (ushort)gains[i]);
             }
-            s.Conn.Send(MagFed.Build(s.Lid, s.Gid, 0, (ushort)c.MagForm, stats));
+            bool evolved = c.MagForm != formBefore;
+            s.Conn.Send(MagFed.Build(s.Lid, s.Gid, (ushort)(evolved ? 1 : 0), (ushort)c.MagForm, stats));      // +0x30 1: the game shows the new form (82365BC8)
             if (why != null) { Log.Info(c.Name + " can't feed " + (item?.Name ?? "item " + id.ToString("X8")) + " to the mag: " + why); return; }
             int after = Storage.MagLevel(c);
-            Log.Info(c.Name + " fed " + item.Name + " to the mag (" + feedName + ": +" + string.Join("/", gains) + "): stats " + string.Join("/", c.MagStats) + ", level " + before + (after != before ? " -> " + after : ""));
+            Log.Info(c.Name + " fed " + item.Name + " to the mag (" + feedName + ": +" + string.Join("/", gains) + "): stats " + string.Join("/", c.MagStats) + ", level " + before + (after != before ? " -> " + after : "")
+                + (evolved ? "; it evolved: form " + formBefore + " -> " + c.MagForm : ""));
             Melty.Pass("mag-fed");
+            if (evolved) Melty.Pass("mag-evolved");
         }
 
         /// <summary>
