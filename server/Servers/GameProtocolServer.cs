@@ -290,10 +290,15 @@ namespace PsuServer.Servers
             Log.Info((s.Character?.Name ?? s.Conn.Name) + " set their party's join setting to " + s.PartyStatus + (s.PartyStatus == PartyLocked ? " (locked)" : "") + ", second switch " + s.PartySecond);
         }
 
-        /// <summary>Whose party a player could join from the counter's list: the leaders (or players alone) online, in a place and not in a mission, with room, other than their own.</summary>
+        /// <summary>
+        /// Whose party a player could join from the counter's list: the leaders (or players alone) online, in a place or at a counter, with room, other than their own.
+        /// Creator 2026-11-26 ('joining party at the same counter when you're not in the party... it should allow you to join the mission and party'): a player at a
+        /// counter has no place (GoToCounter clears Lobby), so 0.6.203 and before left them out (log 10:52: 'nobody else can be joined', 1 other online, both at
+        /// linear-line); a party holding a mission is listed too, and JoinFromList gives the joiner its mission.
+        /// </summary>
         List<Session> JoinableFor(Session s)
         {
-            return Lobby.Online().Where(o => o != s && o.Lobby != null && o.Mission == null && (o.Party == null || o.Party.Leader == o) && (o.Party?.Count ?? 1) < Party.MaxMembers
+            return Lobby.Online().Where(o => o != s && o.Character != null && (o.Lobby != null || o.Counter != null) && (o.Party == null || o.Party.Leader == o) && (o.Party?.Count ?? 1) < Party.MaxMembers
                 && !(s.Party != null && s.Party == o.Party)).OrderBy(o => o.Character.Name).Take(PartyListMax).ToList();
         }
 
@@ -352,14 +357,17 @@ namespace PsuServer.Servers
             Log.Info((s.Character?.Name ?? s.Conn.Name) + " looked at " + (leader == null ? "a party that's gone" : leader.Character.Name + "'s party (" + string.Join(", ", members.Select(m => m.Character?.Name)) + ")"));
         }
 
-        /// <summary>Yes on 'join this party?': joins as an invite's Yes does (Join), unless the party is gone, in a mission, full or locked (S2C 1702 result 4).</summary>
+        /// <summary>
+        /// Yes on 'join this party?': joins as an invite's Yes does (Join), unless the party is gone, full or locked (S2C 1702 result 4). When the party holds a
+        /// mission (its leader at the counter with it, or already inside), the joiner at the counter is given it as a member reaching the counter is
+        /// (JoinPartyMission): they go in with the leader, or a moment later when the leader is inside.
+        /// </summary>
         void JoinFromList(Session s, uint gid)
         {
             var leader = LeaderByGid(gid);
             string why = s.Character == null ? "no character"
                 : leader == null || leader.Character == null ? "that party is gone"
                 : leader.Party != null && leader.Party.Leader != leader ? "they no longer lead it"
-                : leader.Mission != null ? "they are in a mission"
                 : (leader.Party?.Count ?? 1) >= Party.MaxMembers ? "it is full"
                 : leader.PartyStatus == PartyLocked ? "it is locked"
                 : s.Party != null && s.Party == leader.Party ? "already in it" : null;
@@ -372,6 +380,8 @@ namespace PsuServer.Servers
             lock (partyGate) Join(s, leader);
             bool joined = s.Party != null && s.Party == leader.Party;
             s.Conn.Send(PartyJoinReply.Build(s.Gid, joined ? JoinedOk : JoinRefused, PartyEntry(leader)));
+            var withMission = joined && s.Counter != null ? LeaderInMission(s) : null;
+            if (withMission != null) JoinPartyMission(s, withMission);
         }
 
         /// <summary>Out of their party (the menu, or logging off): the rest are told who is left, and a party of one is no party. The player is told they lead their own again.</summary>

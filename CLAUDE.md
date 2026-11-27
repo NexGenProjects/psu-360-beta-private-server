@@ -18,6 +18,9 @@ Weapon hits on enemies and enemy hits on players are frozen at 0.6.61's behavior
 ## Do not touch: healing items (creator's order, 2026-11-11)
 Monomate, Dimate, Trimate, Star Atomizer, Moon Atomizer X work (0.6.95): frozen. Do not change `sheets/consumables.json`, `Combat.Healed`, Attack's healing line, or the use branch of `Lobby.ItemAction` (s.Used / s.UsedAt), unless the creator asks. Compare them with `~/psu-work/dec0695` before any build.
 
+## Do not touch: other contributors' code (creator's order, 2026-11-26)
+The GitHub repo has other contributors. KurayamiAkari (commits as 暗闇 灯) owns the Map Viewer render work: `viewer/Model.cs` (XVR texture loading, Texture.HasAlpha/PunchBlack/IsEffect/Blend), `viewer/Render.cs` (blend modes, filters, wireframe, ZEarly/ZWrite, two-pass alpha, Stamp) and `mapviewer/MapViewer.cs` (render toolbar, resolution scale, dark theme). Do not edit their code; build it as it is. Before any other work each session: `git fetch`, then `git log --format='%h %an %s' HEAD..origin/main` and `gh issue list`; pull (`--ff-only`) before building or committing, read the commit bodies of anyone else's commits, note them in MODLOG and `graphify save-result`, and add any new contributor's files to this list. Never force-push. Issues the creator marks "Do not touch it" are theirs (they work on them with Claude).
+
 ## Workflow
 - `sheets/*.json`: the source of truth. Change the sheet first, then `tools/preflight.py` and `tools/gen.py` (writes `server/Generated/*.g.cs`).
 - `tools/package.sh <version>`: preflight, generate, build (stops on errors), zip into `dist/`, refresh the graph. Bump the version in `server/Program.cs` first.
