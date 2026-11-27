@@ -37,10 +37,11 @@ namespace PsuServer.Generated
     /// <summary>From sheets/mag_storage.json: the mag storage's database and Your Room's actions (C2S 130D kinds).</summary>
     public static class MagActs
     {
-        public const string Database = "-Mag-", Collection = "Storage", MesetaCollection = "Meseta";      // each player's own database: <mongo_db> + Database + their name
+        public const string Database = "-Mags", MagDoc = "mag", StorageField = "storage", MesetaField = "meseta";      // one database for every mag (<mongo_db> + Database), a collection per player holding one mag document
+        public const string OldDatabase = "-Mag-", OldFeedsDatabase = "-Mag-Feeds", OldSharedDatabase = "-Mag-Storage";      // 0.6.205-0.6.211, moved in once at start
         public const long MesetaMax = 99999999;
         public const int FeedKind = 4, FeedReadyKind = 17, LevelMax = 99, StatMax = 9999;
-        public const string StatusCollection = "Status", FeedsDatabase = "-Mag-Feeds", FeedsCollection = "Feeds";
+        public const string FeedsCollection = "_Feeds";
         public sealed class Feed { public string Id, Prefix, Name; public int[] Gains; }
         /// <summary>From sheets/mag_feeds.json: what one fed item gives, by item code prefix (stat1-stat5, 100 points = a level).</summary>
         public static readonly Feed[] Feeds =

@@ -923,12 +923,17 @@ if len({r['kind'] for r in msx['rows']}) != len(msx['rows']):
     problems.append('mag_storage: a kind listed twice')
 if not str(msx.get('database', '')).startswith('-') or not isinstance(msx.get('capacity'), int) or msx['capacity'] < 1 or not isinstance(msx.get('ready_kind'), int):
     problems.append('mag_storage: database (a "-Name" suffix), capacity and ready_kind')
-if not str(msx.get('collection', '')).strip() or '$' in msx.get('collection', ''):
-    problems.append('mag_storage: collection (the name of each player\'s storage collection)')
+for k in ('mag_doc', 'storage_field', 'meseta_field', 'old_database', 'old_feeds_database', 'old_shared_database'):
+    if not str(msx.get(k, '')).strip() or '$' in str(msx.get(k, '')) or (k.endswith('_field') and '.' in str(msx.get(k, ''))):
+        problems.append('mag_storage: %s' % k)
+if msx.get('storage_field') == msx.get('meseta_field') or {msx.get('storage_field'), msx.get('meseta_field')} & {'_id', 'level', 'form'}:
+    problems.append('mag_storage: storage_field and meseta_field, two different fields of the mag file (not _id, level, form)')
+if not str(msx.get('feeds_collection', '')).startswith('_'):
+    problems.append('mag_storage: feeds_collection starts with _ so no character name is the same')
 if not isinstance(msx.get('ready_delay_ms'), int) or not 0 <= msx['ready_delay_ms'] <= 5000:
     problems.append('mag_storage: ready_delay_ms, a whole number of ms from 0 to 5000')
-if not str(msx.get('meseta_collection', '')).strip() or not isinstance(msx.get('meseta_max'), int) or msx['meseta_max'] < 1:
-    problems.append('mag_storage: meseta_collection and meseta_max')
+if not isinstance(msx.get('meseta_max'), int) or msx['meseta_max'] < 1:
+    problems.append('mag_storage: meseta_max')
 for need in ('meseta-in', 'meseta-out'):
     if [r['does'] for r in msx['rows']].count(need) != 1:
         problems.append('mag_storage: exactly one %s row' % need)
@@ -937,7 +942,7 @@ if [r['fill'] for r in rd['rows']].count('mag-meseta') != 1:
 for k in ('feed_kind', 'feed_ready_kind', 'level_max', 'stat_max'):
     if not isinstance(msx.get(k), int) or msx[k] < 0:
         problems.append('mag_storage: %s, a whole number' % k)
-for k in ('status_collection', 'feeds_database', 'feeds_collection'):
+for k in ('feeds_collection',):
     if not str(msx.get(k, '')).strip():
         problems.append('mag_storage: %s' % k)
 if [r['does'] for r in msx['rows']].count('feed-ready') != 1:

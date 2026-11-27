@@ -75,6 +75,39 @@ namespace PsuServer.Data
             Command(new Dictionary<string, object> { { "delete", other }, { "deletes", new List<object> { one } }, { "$db", inDb ?? db } });
         }
 
+        /// <summary>Sets these fields of one document of a collection in inDb, adding the document when there is none with that id (the mag's own document, 0.6.212).</summary>
+        public void Upsert(string other, string id, Dictionary<string, object> fields, string inDb)
+        {
+            var update = new Dictionary<string, object> {
+                { "q", new Dictionary<string, object> { { "_id", id } } }, { "u", new Dictionary<string, object> { { "$set", fields } } }, { "upsert", true } };
+            Command(new Dictionary<string, object> { { "update", other }, { "updates", new List<object> { update } }, { "$db", inDb } });
+        }
+
+        /// <summary>The names of every database on the server.</summary>
+        public List<string> DatabaseNames()
+        {
+            var r = Command(new Dictionary<string, object> { { "listDatabases", 1 }, { "nameOnly", true }, { "$db", "admin" } });
+            var list = new List<string>();
+            if (r.TryGetValue("databases", out var dbs) && dbs is List<object> l)
+                foreach (var o in l) if (o is Dictionary<string, object> d && d.TryGetValue("name", out var n)) list.Add(n as string);
+            return list;
+        }
+
+        /// <summary>The names of the collections in a database.</summary>
+        public List<string> CollectionNames(string inDb)
+        {
+            var r = Command(new Dictionary<string, object> { { "listCollections", 1 }, { "nameOnly", true }, { "$db", inDb } });
+            var list = new List<string>();
+            var batch = (r["cursor"] as Dictionary<string, object>)?["firstBatch"] as List<object>;
+            if (batch != null) foreach (var o in batch) if (o is Dictionary<string, object> d && d.TryGetValue("name", out var n)) list.Add(n as string);
+            return list;
+        }
+
+        public void DropDatabase(string inDb)
+        {
+            Command(new Dictionary<string, object> { { "dropDatabase", 1 }, { "$db", inDb } });
+        }
+
         public void DropCollection(string other)
         {
             Command(new Dictionary<string, object> { { "drop", other }, { "$db", db } });

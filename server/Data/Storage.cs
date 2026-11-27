@@ -46,9 +46,9 @@ namespace PsuServer.Data
         public string MagName = "";      // the name given to the mag in the room
         public string MagText = "";      // the game's own 0xF8 bytes about the mag (1319), base64
         public int MagForm;              // the mag's form, 0 to 0x28 (1327 +0x930, S2C 1312)
-        public List<int> MagStats = new List<int>();     // the mag's stats in points, five (100 = a level; the first four make its level); with MongoDB the player's mag database, collection Status, wins
-        public long MagMeseta;           // Meseta kept in the mag (130D kinds 10/11); with MongoDB the player's mag database, collection Meseta, wins (Storage.MagMesetaOf)
-        public List<BagItem> MagStored = new List<BagItem>();     // what the mag keeps (Your Room's storage, 130F); with MongoDB the "<mongo_db>-Mag-Storage" collection named after the character wins (Storage.MagItems)
+        public List<int> MagStats = new List<int>();     // the mag's stats in points, five (100 = a level; the first four make its level); with MongoDB the player's mag file (PSU-Mags / <name> / mag) wins
+        public long MagMeseta;           // Meseta kept in the mag (130D kinds 10/11); with MongoDB the player's mag file's meseta wins (Storage.MagMesetaOf)
+        public List<BagItem> MagStored = new List<BagItem>();     // what the mag keeps (Your Room's storage, 130F); with MongoDB the player's mag file's storage list wins (Storage.MagItems)
         public float X, Y, Z, Dir;
         public Dictionary<string, Spot> Spots = new Dictionary<string, Spot>();  // last spot in each place
         public List<BagItem> Items = new List<BagItem>();                        // their bag, filled from the starter gear the first time
@@ -92,9 +92,8 @@ namespace PsuServer.Data
         MongoLite unused;           // the unused items' database, "<mongo_db>-Unused": one collection per kind of item, "<kind> - <sub-kind>"
         MongoLite classes;          // the classes' starting items, "<mongo_db>-Classes": one collection per class, "Hunter"
         MongoLite missions;         // the Mission Importer's missions, "<mongo_db>-Missions" (ImportedMissions)
-        MongoLite mags;             // the connection for the mags: each player's own database "<mongo_db>-Mag-<name>", its collection "Storage" one document a stored item (creator 2026-11-27)
-        string magPrefix = "";      // "<mongo_db>-Mag-"
-        string feedsDatabase = "";  // "<mongo_db>-Mag-Feeds": what each item gives the mag
+        MongoLite mags;             // the connection for the mags: one database "<mongo_db>-Mags" (PSU-Mags), a collection per player (creator 2026-11-27, 0.6.212)
+        string magsDatabase = "";   // "<mongo_db>-Mags": each player's collection (the mag's document and its stored items) and _Feeds
         MongoLite boxes;            // the missions' boxes, "<mongo_db>-Boxes": one collection per mission, "Unsafe Passage" (boxes.json mongo_list)
 
         public bool UsingMongo { get { return mongo != null; } }
@@ -116,8 +115,8 @@ namespace PsuServer.Data
                 classes = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb + ClassesDatabase, s.MongoCollection, 1500);
                 boxes = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb + BoxesDatabase, s.MongoCollection, 1500);
                 mags = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb, s.MongoCollection, 1500);
-                magPrefix = s.MongoDb + Generated.MagActs.Database;
-                feedsDatabase = s.MongoDb + Generated.MagActs.FeedsDatabase;
+                magsDatabase = s.MongoDb + Generated.MagActs.Database;
+                MoveOldMags(s.MongoDb);
                 Log.Info("player data: MongoDB " + uri.Host + " database " + s.MongoDb + " collection " + s.MongoCollection);
                 missions = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb + ImportedMissions.Database, s.MongoCollection, 1500);
                 LobbyEdits.TakeSheet();
@@ -674,23 +673,31 @@ namespace PsuServer.Data
         const string ClassesDatabase = "-Classes";
 
         /// <summary>
-        /// The database of one player's mag (creator 2026-11-27: 'The mag needs its own database for each player please', 'inside mongo'): "<mongo_db>-Mag-<name>"
-        /// (PSU-Mag-EMMY), the character's name with what MongoDB doesn't allow in a database name (/ \ . " $ * < > : | ? and spaces) as '_', at most 63 bytes.
+        /// The collection of one player's mag in the mags' database (creator 2026-11-27: 'Mags (database) -> Name Of Player (folder) -> Database file (meseta and
+        /// storage)'): PSU-Mags / EMMY, holding the one mag document. The character's name with / \ . " $ * < > : | ? and spaces as '_' (as the 0.6.208-0.6.211
+        /// database names had it, so their move lands in the same place), at most 100 bytes.
         /// </summary>
-        public string MagDatabase(Character c)
+        public static string MagCollection(string characterName)
         {
             const string NotAllowed = "/\\. \"$*<>:|?";
-            var name = new System.Text.StringBuilder();
-            foreach (char ch in c.Name) name.Append(NotAllowed.IndexOf(ch) >= 0 || char.IsControl(ch) ? '_' : ch);
-            string db = magPrefix + name;
-            while (System.Text.Encoding.UTF8.GetByteCount(db) > 63) db = db.Substring(0, db.Length - 1);
-            return db;
+            var name = new StringBuilder();
+            foreach (char ch in characterName) name.Append(NotAllowed.IndexOf(ch) >= 0 || char.IsControl(ch) ? '_' : ch);
+            string coll = name.ToString();
+            while (Encoding.UTF8.GetByteCount(coll) > 100) coll = coll.Substring(0, coll.Length - 1);
+            return coll;
         }
 
+        /// <summary>The player's mag document (_id "mag": meseta, storage, level, form, stat1-stat5), or null.</summary>
+        Dictionary<string, object> MagDoc(string characterName) =>
+            mags.All(MagCollection(characterName), magsDatabase).FirstOrDefault(x => Str(x, "_id") == Generated.MagActs.MagDoc);
+
+        void SetMag(string characterName, Dictionary<string, object> fields) =>
+            mags.Upsert(MagCollection(characterName), Generated.MagActs.MagDoc, fields, magsDatabase);
+
         /// <summary>
-        /// What a character's mag keeps: with MongoDB the "Storage" collection of the player's own mag database (MagDatabase: PSU-Mag-EMMY / Storage), one
-        /// document a stored item in its order (name, item code, count, grind ...), which a host may change; a document whose name and code the game doesn't
-        /// have is left out. The character's own copy (MagStored) is kept in step and is what counts without MongoDB or when it can't be read.
+        /// What a character's mag keeps: with MongoDB the "storage" list of the player's mag document (PSU-Mags / EMMY / mag), one entry a stored item in order
+        /// (name, item code, count, grind ...), which a host may change; an entry whose name and code the game doesn't have is left out. The character's own
+        /// copy (MagStored) is kept in step and is what counts without MongoDB or when it can't be read.
         /// </summary>
         public List<BagItem> MagItems(Character c)
         {
@@ -699,13 +706,17 @@ namespace PsuServer.Data
             {
                 if (mags != null && c.Name.Length > 0)
                 {
-                    try { docs = mags.All(Generated.MagActs.Collection, MagDatabase(c)); }
+                    try
+                    {
+                        var d = MagDoc(c.Name);
+                        docs = d != null && d.TryGetValue(Generated.MagActs.StorageField, out var v) && v is List<object> l ? l.OfType<Dictionary<string, object>>().ToList() : new List<Dictionary<string, object>>();
+                    }
                     catch (Exception e) { Log.Warn("MongoDB read failed, using " + c.Name + "'s saved mag storage: " + e.Message); }
                 }
             }
             if (docs == null) return c.MagStored;
             var list = new List<BagItem>();
-            foreach (var d in docs.OrderBy(d => Number(d, "order")))
+            foreach (var d in docs)
             {
                 string name = Str(d, "name").Trim();
                 uint code = Code(Str(d, "item"));
@@ -720,7 +731,7 @@ namespace PsuServer.Data
             return list;
         }
 
-        /// <summary>The Meseta in a character's mag: the "Meseta" collection of their mag database (one document, _id "meseta", amount), which a host may change; the save's copy without MongoDB.</summary>
+        /// <summary>The Meseta in a character's mag: "meseta" in the mag document, which a host may change; the save's copy without MongoDB.</summary>
         public long MagMesetaOf(Character c)
         {
             lock (gate)
@@ -728,8 +739,8 @@ namespace PsuServer.Data
                 if (mags == null || c.Name.Length == 0) return c.MagMeseta;
                 try
                 {
-                    var d = mags.All(Generated.MagActs.MesetaCollection, MagDatabase(c)).FirstOrDefault(x => Str(x, "_id") == "meseta");
-                    if (d != null) c.MagMeseta = Math.Max(0, Math.Min(Generated.MagActs.MesetaMax, (long)Number(d, "amount")));
+                    var d = MagDoc(c.Name);
+                    if (d != null && d.ContainsKey(Generated.MagActs.MesetaField)) c.MagMeseta = Math.Max(0, Math.Min(Generated.MagActs.MesetaMax, (long)Number(d, Generated.MagActs.MesetaField)));
                 }
                 catch (Exception e) { Log.Warn("MongoDB read failed, using " + c.Name + "'s saved mag Meseta: " + e.Message); }
                 return c.MagMeseta;
@@ -739,7 +750,7 @@ namespace PsuServer.Data
         /// <summary>The mag's level: its first four stats' levels added up (points / 100 each), as the game works it out (822CF020).</summary>
         public static int MagLevel(Character c) => Enumerable.Range(0, 4).Sum(i => (i < c.MagStats.Count ? c.MagStats[i] : 0) / 100);
 
-        /// <summary>The mag's form and stats: the "Status" collection of the player's mag database (one document, _id "mag": form, stat1-stat5, level), which a host may change.</summary>
+        /// <summary>The mag's form and stats: form and stat1-stat5 in the mag document, which a host may change.</summary>
         public void MagStatusOf(Character c)
         {
             while (c.MagStats.Count < 5) c.MagStats.Add(0);
@@ -748,8 +759,8 @@ namespace PsuServer.Data
                 if (mags == null || c.Name.Length == 0) return;
                 try
                 {
-                    var d = mags.All(Generated.MagActs.StatusCollection, MagDatabase(c)).FirstOrDefault(x => Str(x, "_id") == "mag");
-                    if (d == null) return;
+                    var d = MagDoc(c.Name);
+                    if (d == null || !d.ContainsKey("stat1")) return;
                     c.MagForm = Math.Max(0, Math.Min(0x28, (int)Number(d, "form")));
                     for (int i = 0; i < 5; i++) c.MagStats[i] = Math.Max(0, Math.Min(Generated.MagActs.StatMax, (int)Number(d, "stat" + (i + 1))));
                 }
@@ -757,22 +768,27 @@ namespace PsuServer.Data
             }
         }
 
-        /// <summary>The mag ate: its status document rewritten (form, stat1-stat5 and the level they make, for reading).</summary>
+        static Dictionary<string, object> MagStatusFields(int level, int form, IList<int> stats)
+        {
+            var f = new Dictionary<string, object> { { "level", level }, { "form", form } };
+            for (int i = 0; i < 5; i++) f["stat" + (i + 1)] = i < stats.Count ? stats[i] : 0;
+            return f;
+        }
+
+        /// <summary>The mag ate: form, stat1-stat5 and the level they make (for reading) set in the mag document; its Meseta and storage are left as they are.</summary>
         public void SaveMagStatus(Character c)
         {
             lock (gate)
             {
                 if (mags == null || c.Name.Length == 0) return;
-                var doc = new Dictionary<string, object> { { "_id", "mag" }, { "level", MagLevel(c) }, { "form", c.MagForm } };
-                for (int i = 0; i < 5; i++) doc["stat" + (i + 1)] = c.MagStats[i];
-                try { mags.Replace(Generated.MagActs.StatusCollection, "mag", doc, MagDatabase(c)); }
+                try { SetMag(c.Name, MagStatusFields(MagLevel(c), c.MagForm, c.MagStats)); }
                 catch (Exception e) { Log.Warn("MongoDB write failed, " + c.Name + "'s mag is kept in their save only: " + e.Message); }
             }
         }
 
         /// <summary>
-        /// What feeding one item gives: the feed table in "<mongo_db>-Mag-Feeds" / Feeds (seeded from sheets/mag_feeds.json the first time, the host's to change
-        /// after), the longest item-code prefix that matches; the sheet's table without MongoDB.
+        /// What feeding one item gives: the feed table, PSU-Mags / _Feeds (seeded from sheets/mag_feeds.json the first time, the host's to change after),
+        /// the longest item-code prefix that matches; the sheet's table without MongoDB.
         /// </summary>
         public int[] MagFeedFor(uint code, out string feedName)
         {
@@ -784,16 +800,16 @@ namespace PsuServer.Data
                 {
                     try
                     {
-                        var docs = mags.All(Generated.MagActs.FeedsCollection, feedsDatabase);
+                        var docs = mags.All(Generated.MagActs.FeedsCollection, magsDatabase);
                         if (docs.Count == 0)
                         {
                             foreach (var f in Generated.MagActs.Feeds)
                             {
                                 var doc = new Dictionary<string, object> { { "_id", f.Id }, { "prefix", f.Prefix }, { "name", f.Name } };
                                 for (int i = 0; i < 5; i++) doc["stat" + (i + 1)] = f.Gains[i];
-                                mags.Replace(Generated.MagActs.FeedsCollection, f.Id, doc, feedsDatabase);
+                                mags.Replace(Generated.MagActs.FeedsCollection, f.Id, doc, magsDatabase);
                             }
-                            Log.Info("mag feeds: wrote " + Generated.MagActs.Feeds.Length + " rows to " + feedsDatabase);
+                            Log.Info("mag feeds: wrote " + Generated.MagActs.Feeds.Length + " rows to " + magsDatabase + " / " + Generated.MagActs.FeedsCollection);
                         }
                         else table = docs.Select(d => new Generated.MagActs.Feed { Id = Str(d, "_id"), Prefix = Str(d, "prefix").Trim().ToLowerInvariant(), Name = Str(d, "name"),
                             Gains = Enumerable.Range(1, 5).Select(i => Math.Max(0, (int)Number(d, "stat" + i))).ToArray() }).ToList();
@@ -806,44 +822,106 @@ namespace PsuServer.Data
             return row?.Gains ?? new int[5];
         }
 
-        /// <summary>The mag's Meseta changed: the character's copy and their mag database's Meseta document.</summary>
+        /// <summary>The mag's Meseta changed: the character's copy and "meseta" in the mag document.</summary>
         public void SaveMagMeseta(Character c, long amount)
         {
             c.MagMeseta = amount;
             lock (gate)
             {
                 if (mags == null || c.Name.Length == 0) return;
-                try { mags.Replace(Generated.MagActs.MesetaCollection, "meseta", new Dictionary<string, object> { { "_id", "meseta" }, { "amount", amount } }, MagDatabase(c)); }
+                try { SetMag(c.Name, new Dictionary<string, object> { { Generated.MagActs.MesetaField, amount } }); }
                 catch (Exception e) { Log.Warn("MongoDB write failed, " + c.Name + "'s mag Meseta is kept in their save only: " + e.Message); }
             }
         }
 
-        /// <summary>The mag's storage changed: the character's copy, and the "Storage" collection of their mag database rewritten in order (a row a stored item).</summary>
+        /// <summary>One stored item as its entry in the mag document's storage list.</summary>
+        static Dictionary<string, object> StoredEntry(BagItem it)
+        {
+            var f = new Dictionary<string, object> { { "name", it.Name }, { "item", ((uint)it.Code).ToString("x8") }, { "count", it.Count } };
+            if (it.Grind != 0) f["grind"] = it.Grind;
+            if (it.GrindLimit != 0) f["grindLimit"] = it.GrindLimit;
+            if (it.CritAtp != 0) f["critAtp"] = it.CritAtp;
+            if (it.CritElement != 0) f["critElement"] = it.CritElement;
+            if (it.PpUsed != 0) f["ppUsed"] = it.PpUsed;
+            return f;
+        }
+
+        /// <summary>The mag's storage changed: the character's copy, and the mag document's storage list written whole, in order (its Meseta and stats stay).</summary>
         public void SaveMagItems(Character c, List<BagItem> stored)
         {
             c.MagStored = stored;
             lock (gate)
             {
                 if (mags == null || c.Name.Length == 0) return;
-                try
-                {
-                    string db = MagDatabase(c), coll = Generated.MagActs.Collection;
-                    var had = mags.All(coll, db).Select(d => Str(d, "_id")).ToList();
-                    for (int i = 0; i < stored.Count; i++)
-                    {
-                        var it = stored[i];
-                        var doc = new Dictionary<string, object> { { "_id", "slot-" + (i + 1) }, { "order", i + 1 }, { "name", it.Name }, { "item", ((uint)it.Code).ToString("x8") }, { "count", it.Count } };
-                        if (it.Grind != 0) doc["grind"] = it.Grind;
-                        if (it.GrindLimit != 0) doc["grindLimit"] = it.GrindLimit;
-                        if (it.CritAtp != 0) doc["critAtp"] = it.CritAtp;
-                        if (it.CritElement != 0) doc["critElement"] = it.CritElement;
-                        if (it.PpUsed != 0) doc["ppUsed"] = it.PpUsed;
-                        mags.Replace(coll, "slot-" + (i + 1), doc, db);
-                    }
-                    foreach (var id in had.Where(id => !Enumerable.Range(1, stored.Count).Any(n => id == "slot-" + n))) mags.Delete(coll, id, db);
-                }
+                try { SetMag(c.Name, new Dictionary<string, object> { { Generated.MagActs.StorageField, stored.Select(it => (object)StoredEntry(it)).ToList() } }); }
                 catch (Exception e) { Log.Warn("MongoDB write failed, " + c.Name + "'s mag storage is kept in their save only: " + e.Message); }
             }
+        }
+
+        /// <summary>
+        /// Moves the mag databases of 0.6.205-0.6.211 into the one mags' database, once, at start: each "<mongo_db>-Mag-<name>" (Storage, Meseta, Status)
+        /// becomes the mag document of the collection <name>, "<mongo_db>-Mag-Feeds" / Feeds becomes _Feeds, and "<mongo_db>-Mag-Storage" (0.6.205, a
+        /// collection per character) gives its items. Nothing already in the new place is written over. Each old database is saved as JSON in the data
+        /// folder's mag-backups first and dropped only after its backup is written and its contents are in.
+        /// </summary>
+        void MoveOldMags(string mongoDb)
+        {
+            string oldPrefix = mongoDb + Generated.MagActs.OldDatabase, oldFeeds = mongoDb + Generated.MagActs.OldFeedsDatabase, oldShared = mongoDb + Generated.MagActs.OldSharedDatabase;
+            List<string> old;
+            try { old = mags.DatabaseNames().Where(n => n.StartsWith(oldPrefix, StringComparison.Ordinal) && n != magsDatabase).ToList(); }
+            catch (Exception e) { Log.Warn("mags: couldn't list MongoDB's databases, old mag databases not moved: " + e.Message); return; }
+            foreach (var db in old)
+            {
+                try
+                {
+                    var all = mags.CollectionNames(db).ToDictionary(x => x, x => mags.All(x, db));
+                    string backups = Path.Combine(dataDir, "mag-backups");
+                    Directory.CreateDirectory(backups);
+                    File.WriteAllText(Path.Combine(backups, db + "-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".json"),
+                        new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.Serialize(all));
+                    int items = 0;
+                    if (db == oldFeeds)
+                    {
+                        if (mags.All(Generated.MagActs.FeedsCollection, magsDatabase).Count == 0)
+                            foreach (var d in all.Values.SelectMany(x => x)) { mags.Replace(Generated.MagActs.FeedsCollection, Str(d, "_id"), d, magsDatabase); items++; }
+                        Log.Info("mags: moved the feed table (" + items + " rows) from " + db + " to " + magsDatabase + " / " + Generated.MagActs.FeedsCollection);
+                    }
+                    else if (db == oldShared)
+                    {
+                        foreach (var kv in all) items += MoveStoredItems(kv.Value, kv.Key);
+                        Log.Info("mags: moved " + items + " stored item(s) of " + all.Count + " player(s) from " + db + " to " + magsDatabase);
+                    }
+                    else
+                    {
+                        string name = db.Substring(oldPrefix.Length);
+                        if (all.TryGetValue("Storage", out var stored)) items = MoveStoredItems(stored, name);
+                        var mine = MagDoc(name);
+                        var status = all.TryGetValue("Status", out var st) ? st.FirstOrDefault(x => Str(x, "_id") == "mag") : null;
+                        var meseta = all.TryGetValue("Meseta", out var ms) ? ms.FirstOrDefault(x => Str(x, "_id") == "meseta") : null;
+                        var set = new Dictionary<string, object>();
+                        if (status != null && (mine == null || !mine.ContainsKey("stat1")))
+                            foreach (var kv in MagStatusFields((int)Number(status, "level"), (int)Number(status, "form"), Enumerable.Range(1, 5).Select(i => (int)Number(status, "stat" + i)).ToList())) set[kv.Key] = kv.Value;
+                        if (meseta != null && (mine == null || !mine.ContainsKey(Generated.MagActs.MesetaField))) set[Generated.MagActs.MesetaField] = (long)Number(meseta, "amount");
+                        if (set.Count > 0) SetMag(name, set);
+                        Log.Info("mags: moved " + db + " to " + magsDatabase + " / " + MagCollection(name) + " (" + items + " stored item(s)"
+                            + (set.ContainsKey(Generated.MagActs.MesetaField) ? ", " + set[Generated.MagActs.MesetaField] + " Meseta" : "") + (set.ContainsKey("stat1") ? ", its level and stats" : "") + ")");
+                    }
+                    mags.DropDatabase(db);
+                }
+                catch (Exception e) { Log.Warn("mags: " + db + " was not moved (it stays as it is): " + e.Message); }
+            }
+        }
+
+        /// <summary>Old stored-item documents (one an item, with "order") into a player's mag document's storage list, when it has none yet. How many went in.</summary>
+        int MoveStoredItems(List<Dictionary<string, object>> docs, string characterName)
+        {
+            if (docs.Count == 0) return 0;
+            var mine = MagDoc(characterName);
+            if (mine != null && mine.TryGetValue(Generated.MagActs.StorageField, out var v) && v is List<object> l && l.Count > 0) return 0;
+            var list = docs.OrderBy(d => Number(d, "order"))
+                .Select(d => (object)d.Where(kv => kv.Key != "_id" && kv.Key != "order").ToDictionary(kv => kv.Key, kv => kv.Value)).ToList();
+            SetMag(characterName, new Dictionary<string, object> { { Generated.MagActs.StorageField, list } });
+            return list.Count;
         }
 
         /// <summary>

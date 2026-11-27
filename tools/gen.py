@@ -598,10 +598,11 @@ def gen_room_data():
     ms = load('mag_storage.json')
     out += ['    /// <summary>From sheets/mag_storage.json: the mag storage\'s database and Your Room\'s actions (C2S 130D kinds).</summary>',
             '    public static class MagActs', '    {',
-            '        public const string Database = %s, Collection = %s, MesetaCollection = %s;      // each player\'s own database: <mongo_db> + Database + their name' % (cs_str(ms['database']), cs_str(ms['collection']), cs_str(ms['meseta_collection'])),
+            '        public const string Database = %s, MagDoc = %s, StorageField = %s, MesetaField = %s;      // one database for every mag (<mongo_db> + Database), a collection per player holding one mag document' % (cs_str(ms['database']), cs_str(ms['mag_doc']), cs_str(ms['storage_field']), cs_str(ms['meseta_field'])),
+            '        public const string OldDatabase = %s, OldFeedsDatabase = %s, OldSharedDatabase = %s;      // 0.6.205-0.6.211, moved in once at start' % (cs_str(ms['old_database']), cs_str(ms['old_feeds_database']), cs_str(ms['old_shared_database'])),
             '        public const long MesetaMax = %d;' % ms['meseta_max'],
             '        public const int FeedKind = %d, FeedReadyKind = %d, LevelMax = %d, StatMax = %d;' % (ms['feed_kind'], ms['feed_ready_kind'], ms['level_max'], ms['stat_max']),
-            '        public const string StatusCollection = %s, FeedsDatabase = %s, FeedsCollection = %s;' % (cs_str(ms['status_collection']), cs_str(ms['feeds_database']), cs_str(ms['feeds_collection'])),
+            '        public const string FeedsCollection = %s;' % cs_str(ms['feeds_collection']),
             '        public sealed class Feed { public string Id, Prefix, Name; public int[] Gains; }',
             '        /// <summary>From sheets/mag_feeds.json: what one fed item gives, by item code prefix (stat1-stat5, 100 points = a level).</summary>',
             '        public static readonly Feed[] Feeds =', '        {'] + [

@@ -1,6 +1,6 @@
 {
-  "about": "Your Room's mag storage: how the server answers the room's actions (C2S 130D, kind at +0x30) and where the stored items live: each player's own MongoDB database '<mongo_db>-Mag-<character name>' (PSU-Mag-EMMY), its collection 'Storage' one document a stored item (creator 2026-11-27). One row = one 130D kind the game sends (every caller of 823611B8). does: ready = answer S2C 130E kind 0x12 (the storage windows wait for it), take = take a stored item out, meseta-in / meseta-out = Meseta into or out of the mag (kept in the player's mag database, collection meseta_collection, at most meseta_max), resend = send again what the game wiped (+0x38 says which), none = nothing to answer. Generated into RoomFile.MagActs. ready_delay_ms: how long the server waits before each 'ready' answer, so a storage window takes no button for that long after it opens and after each item (creator 2026-11-27: 'it should take an extra second to get to the next button press. Basically ... delay the store item').",
-  "database": "-Mag-",
+  "about": "Your Room's mag storage: how the server answers the room's actions (C2S 130D, kind at +0x30) and where the stored items live: one MongoDB database for every mag, '<mongo_db>' + database (PSU-Mags), with one collection per player named after their character (their folder: PSU-Mags / EMMY), holding one document, the mag's file (_id mag_doc): meseta_field (its Meseta), storage_field (the stored items in order, one entry each: name, item, count, grind ...), level, form, stat1-stat5; the feed table is that database's feeds_collection (creator 2026-11-27: 'The mags need to be under 1 database then have sub folders for each mag with a database file under each player folder', 'Mags (database) ->Name Of Player(folder)->Database file (meseta and storage)'). The 0.6.205-0.6.211 databases (old_database + a name, old_feeds_database, old_shared_database) are moved in once at start, backed up to the data folder's mag-backups, then dropped. One row = one 130D kind the game sends (every caller of 823611B8). does: ready = answer S2C 130E kind 0x12 (the storage windows wait for it), take = take a stored item out, meseta-in / meseta-out = Meseta into or out of the mag (kept in the mag file's meseta_field, at most meseta_max), resend = send again what the game wiped (+0x38 says which), none = nothing to answer. Generated into RoomFile.MagActs. ready_delay_ms: how long the server waits before each 'ready' answer, so a storage window takes no button for that long after it opens and after each item (creator 2026-11-27: 'it should take an extra second to get to the next button press. Basically ... delay the store item').",
+  "database": "-Mags",
   "capacity": 300,
   "ready_kind": 18,
   "columns": [
@@ -68,15 +68,17 @@
       "source": "8236DAF8 -> 82369628 (li 0x15), 82365848 case 0x11, 8236D9D8"
     }
   ],
-  "collection": "Storage",
   "ready_delay_ms": 1000,
-  "meseta_collection": "Meseta",
   "meseta_max": 99999999,
   "feed_kind": 4,
   "feed_ready_kind": 17,
   "level_max": 99,
   "stat_max": 9999,
-  "status_collection": "Status",
-  "feeds_database": "-Mag-Feeds",
-  "feeds_collection": "Feeds"
+  "feeds_collection": "_Feeds",
+  "storage_field": "storage",
+  "meseta_field": "meseta",
+  "mag_doc": "mag",
+  "old_database": "-Mag-",
+  "old_feeds_database": "-Mag-Feeds",
+  "old_shared_database": "-Mag-Storage"
 }

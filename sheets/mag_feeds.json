@@ -1,5 +1,5 @@
 {
-  "about": "What feeding the mag one item gives, by item code prefix (the longest prefix that matches wins; '' is everything else). stat1-stat4 make the mag's level (100 points = 1 level each), stat5 is the mag's fifth value. Seeded into MongoDB '<mongo_db>-Mag-Feeds' / Feeds the first time; after that the database is the host's to change (creator 2026-11-27: Give item). The game itself won't feed synthesis boards (0D) or drinks (0F) (8236E8C8). Starting numbers chosen for 0.6.211, not from the game.",
+  "about": "What feeding the mag one item gives, by item code prefix (the longest prefix that matches wins; '' is everything else). stat1-stat4 make the mag's level (100 points = 1 level each), stat5 is the mag's fifth value. Seeded into MongoDB the mags' database, collection _Feeds (PSU-Mags / _Feeds; 0.6.211 had it in '<mongo_db>-Mag-Feeds' / Feeds, moved in at start) the first time; after that the database is the host's to change (creator 2026-11-27: Give item). The game itself won't feed synthesis boards (0D) or drinks (0F) (8236E8C8). Starting numbers chosen for 0.6.211, not from the game.",
   "columns": [
     "id",
     "prefix",
