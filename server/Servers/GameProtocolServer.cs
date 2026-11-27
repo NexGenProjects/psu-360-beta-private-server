@@ -78,7 +78,7 @@ namespace PsuServer.Servers
         /// <summary>What one player does that everyone else in the zone sees: moving, turning, standing, sitting, animations.</summary>
         static readonly string[] RelayedCommands = { "0101", "0102", "0104", "0107", "010F", "050F" };
         /// <summary>Loading progress and notices the server has nothing to answer for.</summary>
-        static readonly string[] QuietCommands = { "0806", "080D", "010B", "130D", "1506", "0B05", "170B", "1707" };
+        static readonly string[] QuietCommands = { "0806", "080D", "010B", "1506", "0B05", "170B", "1707" };      // 130D left out in 0.6.206: it is answered (the mag storage), and this list replaces any handler
         public readonly bool IsLogin;
         readonly Settings settings;
         readonly Storage storage;
@@ -176,7 +176,7 @@ namespace PsuServer.Servers
                 Lobby.Online = () => { lock (sessions) return sessions.Values.Where(x => x.Character != null).ToList(); };
                 handlers["0102"] = (s, p) => s.Lobby?.PlayerAction(s, p);
                 handlers["0104"] = (s, p) => s.Lobby?.PlayerStance(s, p);
-                foreach (var cmd in QuietCommands) handlers[cmd] = (s, p) => { };
+                foreach (var cmd in QuietCommands) handlers[cmd] = (s, p) => { };      // replaces any handler above (0.6.205 lost 130D's this way; 1506's is replaced too, as before)
             }
         }
 
