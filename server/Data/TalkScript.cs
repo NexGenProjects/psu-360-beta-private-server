@@ -112,11 +112,13 @@ namespace PsuServer.Data
         }
 
         public const int SystemWindow = 111;        // mes.system_win (822F1BB0): pops the text and its three counts (822ED348), a window in the middle, no speaker
+        public const int MagTalkEnd = 355;          // no pops: 822F5670 -> 822206F8 sets bit 1 of talk object kind 5 id 0, which TMyRoom2D waits for (8234EFE0 in 82365240) before it clears its +0x88 'talking' and lets the mag be used again (0.6.214)
 
         /// <summary>
         /// The words of Your Room's EVENT.p_robo, what the game runs when Talk is picked in the mag's menu (82372428 case 0 -> 823075F8, name from 82307570;
         /// creator 2026-11-27: 'There should be tutorials text'): the greeting, then the topics of sheets/mag_talk.json in a choice window; a topic's pages
-        /// show one system window each, then the choices come back; leave_label or B ends it. The mag is no TObjNpc, so no bubble and no coli_end.
+        /// show one system window each, then the choices come back; leave_label or B ends it with MagTalkEnd (without it the room stays 'talking' and the
+        /// interaction hangs, creator on 0.6.213: 'when I hit on thats all it crashes /hangs the interaction'). The mag is no TObjNpc, so no bubble and no npc.coli_end.
         /// </summary>
         public static List<uint> MagTalk(List<string> texts)
         {
@@ -140,7 +142,7 @@ namespace PsuServer.Data
                 c.Label("not" + i);
             }
             c.Add(Drop);                        // That's all, B, or no choice
-            c.Add(Syscall, PadOn, Return);
+            c.Add(Syscall, PadOn, Syscall, MagTalkEnd, Return);
             return c.Finish();
         }
 
