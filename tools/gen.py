@@ -589,7 +589,7 @@ def gen_room_data():
     ms = load('mag_storage.json')
     out += ['    /// <summary>From sheets/mag_storage.json: the mag storage\'s database and Your Room\'s actions (C2S 130D kinds).</summary>',
             '    public static class MagActs', '    {',
-            '        public const string Database = %s;' % cs_str(ms['database']),
+            '        public const string Database = %s, Collection = %s;      // each player\'s own database: <mongo_db> + Database + their name' % (cs_str(ms['database']), cs_str(ms['collection'])),
             '        public const int Capacity = %d, ReadyKind = %d;' % (ms['capacity'], ms['ready_kind']),
             '        public sealed class Act { public string Id, Does; public uint Kind; }',
             '        public static readonly Act[] Rows =', '        {']

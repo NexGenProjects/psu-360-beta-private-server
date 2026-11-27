@@ -89,7 +89,8 @@ namespace PsuServer.Data
         MongoLite unused;           // the unused items' database, "<mongo_db>-Unused": one collection per kind of item, "<kind> - <sub-kind>"
         MongoLite classes;          // the classes' starting items, "<mongo_db>-Classes": one collection per class, "Hunter"
         MongoLite missions;         // the Mission Importer's missions, "<mongo_db>-Missions" (ImportedMissions)
-        MongoLite mags;             // what each mag keeps, "<mongo_db>-Mag-Storage": one collection per character name, one document a stored item (creator 2026-11-27)
+        MongoLite mags;             // the connection for the mags: each player's own database "<mongo_db>-Mag-<name>", its collection "Storage" one document a stored item (creator 2026-11-27)
+        string magPrefix = "";      // "<mongo_db>-Mag-"
         MongoLite boxes;            // the missions' boxes, "<mongo_db>-Boxes": one collection per mission, "Unsafe Passage" (boxes.json mongo_list)
 
         public bool UsingMongo { get { return mongo != null; } }
@@ -110,7 +111,8 @@ namespace PsuServer.Data
                 unused = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb + UnusedDatabase, s.MongoCollection, 1500);
                 classes = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb + ClassesDatabase, s.MongoCollection, 1500);
                 boxes = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb + BoxesDatabase, s.MongoCollection, 1500);
-                mags = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb + Generated.MagActs.Database, s.MongoCollection, 1500);
+                mags = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb, s.MongoCollection, 1500);
+                magPrefix = s.MongoDb + Generated.MagActs.Database;
                 Log.Info("player data: MongoDB " + uri.Host + " database " + s.MongoDb + " collection " + s.MongoCollection);
                 missions = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb + ImportedMissions.Database, s.MongoCollection, 1500);
                 LobbyEdits.TakeSheet();
@@ -667,10 +669,23 @@ namespace PsuServer.Data
         const string ClassesDatabase = "-Classes";
 
         /// <summary>
-        /// What a character's mag keeps (creator 2026-11-27: 'mag inventory is going to be in mongo database under each player profile by name and have it be a
-        /// sub database'): with MongoDB the collection named after the character in "<mongo_db>-Mag-Storage" (PSU-Mag-Storage / "MATTHEW"), one document a
-        /// stored item in its order (name, item code, count, grind ...), which a host may change; a document whose name and code the game doesn't have is left
-        /// out. The character's own copy (MagStored) is kept in step and is what counts without MongoDB or when it can't be read.
+        /// The database of one player's mag (creator 2026-11-27: 'The mag needs its own database for each player please', 'inside mongo'): "<mongo_db>-Mag-<name>"
+        /// (PSU-Mag-EMMY), the character's name with what MongoDB doesn't allow in a database name (/ \ . " $ * < > : | ? and spaces) as '_', at most 63 bytes.
+        /// </summary>
+        public string MagDatabase(Character c)
+        {
+            const string NotAllowed = "/\\. \"$*<>:|?";
+            var name = new System.Text.StringBuilder();
+            foreach (char ch in c.Name) name.Append(NotAllowed.IndexOf(ch) >= 0 || char.IsControl(ch) ? '_' : ch);
+            string db = magPrefix + name;
+            while (System.Text.Encoding.UTF8.GetByteCount(db) > 63) db = db.Substring(0, db.Length - 1);
+            return db;
+        }
+
+        /// <summary>
+        /// What a character's mag keeps: with MongoDB the "Storage" collection of the player's own mag database (MagDatabase: PSU-Mag-EMMY / Storage), one
+        /// document a stored item in its order (name, item code, count, grind ...), which a host may change; a document whose name and code the game doesn't
+        /// have is left out. The character's own copy (MagStored) is kept in step and is what counts without MongoDB or when it can't be read.
         /// </summary>
         public List<BagItem> MagItems(Character c)
         {
@@ -679,7 +694,7 @@ namespace PsuServer.Data
             {
                 if (mags != null && c.Name.Length > 0)
                 {
-                    try { docs = mags.All(c.Name); }
+                    try { docs = mags.All(Generated.MagActs.Collection, MagDatabase(c)); }
                     catch (Exception e) { Log.Warn("MongoDB read failed, using " + c.Name + "'s saved mag storage: " + e.Message); }
                 }
             }
@@ -700,7 +715,7 @@ namespace PsuServer.Data
             return list;
         }
 
-        /// <summary>The mag's storage changed: the character's copy, and their collection in "<mongo_db>-Mag-Storage" rewritten in order (a row a stored item).</summary>
+        /// <summary>The mag's storage changed: the character's copy, and the "Storage" collection of their mag database rewritten in order (a row a stored item).</summary>
         public void SaveMagItems(Character c, List<BagItem> stored)
         {
             c.MagStored = stored;
@@ -709,7 +724,8 @@ namespace PsuServer.Data
                 if (mags == null || c.Name.Length == 0) return;
                 try
                 {
-                    var had = mags.All(c.Name).Select(d => Str(d, "_id")).ToList();
+                    string db = MagDatabase(c), coll = Generated.MagActs.Collection;
+                    var had = mags.All(coll, db).Select(d => Str(d, "_id")).ToList();
                     for (int i = 0; i < stored.Count; i++)
                     {
                         var it = stored[i];
@@ -719,9 +735,9 @@ namespace PsuServer.Data
                         if (it.CritAtp != 0) doc["critAtp"] = it.CritAtp;
                         if (it.CritElement != 0) doc["critElement"] = it.CritElement;
                         if (it.PpUsed != 0) doc["ppUsed"] = it.PpUsed;
-                        mags.Replace(c.Name, "slot-" + (i + 1), doc);
+                        mags.Replace(coll, "slot-" + (i + 1), doc, db);
                     }
-                    foreach (var id in had.Where(id => !Enumerable.Range(1, stored.Count).Any(n => id == "slot-" + n))) mags.Delete(c.Name, id);
+                    foreach (var id in had.Where(id => !Enumerable.Range(1, stored.Count).Any(n => id == "slot-" + n))) mags.Delete(coll, id, db);
                 }
                 catch (Exception e) { Log.Warn("MongoDB write failed, " + c.Name + "'s mag storage is kept in their save only: " + e.Message); }
             }

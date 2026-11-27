@@ -45,17 +45,17 @@ namespace PsuServer.Data
         public void Replace(string id, Dictionary<string, object> doc) { Replace(collection, id, doc); }
 
         /// <summary>Writes the whole document, adding it when there is none with that id.</summary>
-        public void Replace(string other, string id, Dictionary<string, object> doc)
+        public void Replace(string other, string id, Dictionary<string, object> doc, string inDb = null)
         {
             var update = new Dictionary<string, object> {
                 { "q", new Dictionary<string, object> { { "_id", id } } }, { "u", doc }, { "upsert", true } };
-            Command(new Dictionary<string, object> { { "update", other }, { "updates", new List<object> { update } }, { "$db", db } });
+            Command(new Dictionary<string, object> { { "update", other }, { "updates", new List<object> { update } }, { "$db", inDb ?? db } });
         }
 
-        /// <summary>Every document of another collection of the same database.</summary>
-        public List<Dictionary<string, object>> All(string other)
+        /// <summary>Every document of another collection of the same database (or of inDb, another database on the same connection: each player's mag, 0.6.208).</summary>
+        public List<Dictionary<string, object>> All(string other, string inDb = null)
         {
-            var r = Command(new Dictionary<string, object> { { "find", other }, { "filter", new Dictionary<string, object>() }, { "batchSize", 1000 }, { "singleBatch", true }, { "$db", db } });
+            var r = Command(new Dictionary<string, object> { { "find", other }, { "filter", new Dictionary<string, object>() }, { "batchSize", 1000 }, { "singleBatch", true }, { "$db", inDb ?? db } });
             var list = new List<Dictionary<string, object>>();
             var batch = (r["cursor"] as Dictionary<string, object>)?["firstBatch"] as List<object>;
             if (batch != null) foreach (var o in batch) if (o is Dictionary<string, object> d) list.Add(d);
@@ -69,10 +69,10 @@ namespace PsuServer.Data
             Command(new Dictionary<string, object> { { "update", other }, { "updates", new List<object> { update } }, { "$db", db } });
         }
 
-        public void Delete(string other, string id)
+        public void Delete(string other, string id, string inDb = null)
         {
             var one = new Dictionary<string, object> { { "q", new Dictionary<string, object> { { "_id", id } } }, { "limit", 1 } };
-            Command(new Dictionary<string, object> { { "delete", other }, { "deletes", new List<object> { one } }, { "$db", db } });
+            Command(new Dictionary<string, object> { { "delete", other }, { "deletes", new List<object> { one } }, { "$db", inDb ?? db } });
         }
 
         public void DropCollection(string other)

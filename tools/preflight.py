@@ -921,6 +921,8 @@ if len({r['kind'] for r in msx['rows']}) != len(msx['rows']):
     problems.append('mag_storage: a kind listed twice')
 if not str(msx.get('database', '')).startswith('-') or not isinstance(msx.get('capacity'), int) or msx['capacity'] < 1 or not isinstance(msx.get('ready_kind'), int):
     problems.append('mag_storage: database (a "-Name" suffix), capacity and ready_kind')
+if not str(msx.get('collection', '')).strip() or '$' in msx.get('collection', ''):
+    problems.append('mag_storage: collection (the name of each player\'s storage collection)')
 if [r['does'] for r in msx['rows']].count('take') != 1:
     problems.append('mag_storage: exactly one take row')
 for need in ('130D', '130E', '130F'):

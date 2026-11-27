@@ -1,6 +1,6 @@
 {
-  "about": "Your Room's mag storage: how the server answers the room's actions (C2S 130D, kind at +0x30) and where the stored items live. One row = one 130D kind the game sends (every caller of 823611B8). does: ready = answer S2C 130E kind 0x12 (the storage windows wait for it), take = take a stored item out, resend = send again what the game wiped (+0x38 says which), none = nothing to answer. Generated into RoomFile.MagActs.",
-  "database": "-Mag-Storage",
+  "about": "Your Room's mag storage: how the server answers the room's actions (C2S 130D, kind at +0x30) and where the stored items live: each player's own MongoDB database '<mongo_db>-Mag-<character name>' (PSU-Mag-EMMY), its collection 'Storage' one document a stored item (creator 2026-11-27). One row = one 130D kind the game sends (every caller of 823611B8). does: ready = answer S2C 130E kind 0x12 (the storage windows wait for it), take = take a stored item out, resend = send again what the game wiped (+0x38 says which), none = nothing to answer. Generated into RoomFile.MagActs.",
+  "database": "-Mag-",
   "capacity": 300,
   "ready_kind": 18,
   "columns": [
@@ -60,5 +60,6 @@
       "purpose": "A storage window opens or lists again: the game wipes part of what it has and waits for it again. +0x38 0 = the room (BEE8): the server sends 1327 again; 1-3 = the mag and storage (BEE9-BEEB): 130A again; 4 = the room shop's (BEEC, 1318): not sent yet",
       "source": "82368D00 -> 82362040 (clears the flags); seen 0.6.206 with tools/peek.py stock: C300 1, BEE8-BEEC all 0 with Store open"
     }
-  ]
+  ],
+  "collection": "Storage"
 }

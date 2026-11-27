@@ -33,7 +33,7 @@ namespace PsuServer.Generated
     /// <summary>From sheets/mag_storage.json: the mag storage's database and Your Room's actions (C2S 130D kinds).</summary>
     public static class MagActs
     {
-        public const string Database = "-Mag-Storage";
+        public const string Database = "-Mag-", Collection = "Storage";      // each player's own database: <mongo_db> + Database + their name
         public const int Capacity = 300, ReadyKind = 18;
         public sealed class Act { public string Id, Does; public uint Kind; }
         public static readonly Act[] Rows =
