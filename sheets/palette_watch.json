@@ -127,6 +127,13 @@
       "unit": "on/off",
       "purpose": "1: after a palette change, an unequip in a city or at character select with nothing in hand, the server puts the palette's row in hand (BagFile.HoldPaletteRow, 2026-11-10). 0: what is in hand is only what the player's game says (0105 actions 1 and 2)",
       "source": "creator 2026-11-27: 'Players are the only ones that can equip weapons, armors and medicine only. Do not have the server equip these things. Because when a player leavs GRM shop it re-equips them' (0.6.216 palette-Heritic.log 13:38:04 and 13:38:31: TIC took five weapons off the palette, the next places' bags put them back on rows 1-5)"
+    },
+    {
+      "id": "starter-palette",
+      "value": 1,
+      "unit": "on/off",
+      "purpose": "1: a character whose palette was never set (no 0109 saved yet: every new character) gets one, once: the weapons in hand on row 1 (if none, the bag's first right-hand weapon and first left-hand one), and the starter-healers in the healer list. A palette the player set is never touched",
+      "source": "creator 2026-11-27 on 0.6.218: 'I had another player try and he lost his palette too for when he tried swapping weapons' / 'Is there anything in the private server code in the game files for why this keeps happening and a fix for it?'. DEREK (new Hunter, 14:19) had no palette at all (Mongo palette empty: 0.6.217 server-fills 0 also dropped 0.6.169's new-character palette); at 14:21:25 his swap went to an empty row and the game took off Saber and Handgun (0105 action 2 only). The game's own pack (playerItemPack.ynr, item +0x23 rows 0) puts nothing on the palette, and the game's swap onto an empty row takes the weapons off (0.6.169)"
     }
   ]
 }

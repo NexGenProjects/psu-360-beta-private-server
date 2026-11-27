@@ -341,7 +341,7 @@ if len({r.get('change_price') for r in picks['rows']}) > 1:
 tw = load('type_window.json')
 check_columns(tw, 'type_window')
 twv = {r['id']: r['value'] for r in tw['rows']}
-for k in ('server-fills', 'server-holds'):
+for k in ('server-fills', 'server-holds', 'starter-palette'):
     if {r['id']: r['value'] for r in load('palette_watch.json')['rows']}.get(k) not in (0, 1):
         problems.append('palette_watch / ' + k + ': 0 (only players put things on) or 1')
 if twv.get('any_place') not in (0, 1):

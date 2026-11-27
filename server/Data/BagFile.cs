@@ -502,6 +502,7 @@ namespace PsuServer.Data
         /// </summary>
         public static string FillPalette(Character c)
         {
+            bool neverSet = c.Palette.Length == 0;      // no palette saved yet: a new character (palette_watch.json starter-palette)
             var palette = c.Palette.Length > 0 ? System.Convert.FromBase64String(c.Palette) : null;
             if (palette == null || palette.Length < PaletteListBytes * 3)
             {
@@ -518,6 +519,34 @@ namespace PsuServer.Data
             var put = new List<string>();
             if (!Generated.Systems.PwServerFills)      // only players put things on the palette (palette_watch.json server-fills, creator 2026-11-27)
             {
+                if (neverSet && Generated.Systems.PwStarterPalette)
+                {
+                    // once, for a character with no palette yet: row 1 = the weapons in hand, else the bag's first right-hand and left-hand ones
+                    var worn = weapons.Where(w => w.Equipped != 0).ToList();
+                    var pick = worn.Count > 0 ? worn : new[] { weapons.FirstOrDefault(w => Hand((uint)w.Code) != LeftHand), weapons.FirstOrDefault(w => Hand((uint)w.Code) == LeftHand) }.Where(w => w != null).ToList();
+                    if (pick.Any(w => Hand((uint)w.Code) == BothHands)) pick = pick.Where(w => Hand((uint)w.Code) == BothHands).Take(1).ToList();
+                    foreach (var w in pick)
+                    {
+                        int list = Hand((uint)w.Code) == LeftHand ? 1 : 0;
+                        if (At(list, 0) != 0xFFFFFFFF) continue;
+                        W.U32(palette, list * PaletteListBytes, (uint)w.Id);
+                        put.Add(w.Name);
+                    }
+                    int at = 0;
+                    foreach (var item in c.Items)
+                    {
+                        if (at >= PaletteRows) break;
+                        string hex = ((uint)item.Code).ToString("x8");
+                        if (!Generated.Systems.PwStarterHealers.Any(p => hex.StartsWith(p))) continue;
+                        if (Enumerable.Range(0, at).Any(r => R.U32Be(palette, PaletteListBytes * 2 + r * 4) == (uint)item.Code)) continue;
+                        W.U32Be(palette, PaletteListBytes * 2 + at * 4, (uint)item.Code);
+                        at++;
+                        put.Add(item.Name);
+                    }
+                    for (int r = at; r < PaletteRows; r++) W.U32(palette, PaletteListBytes * 2 + r * 4, 0);
+                    c.Palette = System.Convert.ToBase64String(palette);
+                    return put.Count > 0 ? "a first palette: " + string.Join(", ", put) : null;
+                }
                 string kept = System.Convert.ToBase64String(palette);
                 if (kept == before) return null;
                 c.Palette = kept;

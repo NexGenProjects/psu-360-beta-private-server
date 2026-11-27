@@ -30,5 +30,6 @@ namespace PsuServer.Generated
         public const int PwBagCheckSeconds = 3, PwBagConfirmSeconds = 4;
         public static readonly string[] PwStarterHealers = { "030100", "030101", "030102", "030200" };
         public const bool PwServerFills = false, PwServerHolds = false;      // the server puts things on the palette / in hand (creator 2026-11-27: only players do)
+        public const bool PwStarterPalette = true;      // a character whose palette was never set gets one, once (palette_watch.json starter-palette)
     }
 }

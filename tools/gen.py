@@ -188,7 +188,8 @@ def gen_systems():
                 num(pw[k]) for k in ('container', 'list-count', 'item-state', 'item-slot', 'item-rows', 'bag-image', 'bag-palette-items')),
             '        public const int PwBagCheckSeconds = %d, PwBagConfirmSeconds = %d;' % (num(pw['bag-check-every']), num(pw['bag-confirm'])),
             '        public static readonly string[] PwStarterHealers = { %s };' % ', '.join(cs_str(x.strip()) for x in pw['starter-healers'].split(',')),
-            '        public const bool PwServerFills = %s, PwServerHolds = %s;      // the server puts things on the palette / in hand (creator 2026-11-27: only players do)' % ('true' if pw['server-fills'] else 'false', 'true' if pw['server-holds'] else 'false')]
+            '        public const bool PwServerFills = %s, PwServerHolds = %s;      // the server puts things on the palette / in hand (creator 2026-11-27: only players do)' % ('true' if pw['server-fills'] else 'false', 'true' if pw['server-holds'] else 'false'),
+            '        public const bool PwStarterPalette = %s;      // a character whose palette was never set gets one, once (palette_watch.json starter-palette)' % ('true' if pw['starter-palette'] else 'false')]
     out += ['    }', '}']
     return '\n'.join(out) + '\n'
 
