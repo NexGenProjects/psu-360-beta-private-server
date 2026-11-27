@@ -219,6 +219,15 @@
    "max_len": 4,
    "purpose": "A grind counter whose maker byte (counter params +0x39, 82122008 -> TShopControl +0x60) isn't 1, 5 or 8 grinds every maker's weapons (cmpwi cr6,r10,3 becomes b 82359EDC). The beta has one maker per counter: 1 GRM (code byte 3 = 0), 8 Yohmei (1), 5 Tenora (2), any other Kubara (3); the creator's Colony Grinder Room counters (0) take them all",
    "source": "82359E00 (the weapon picked at a grind counter): grind below its limit, then the maker test on code byte 3 & 0x3F; failing it shows message 0xA8"
+  },
+  {
+   "id": "type-window-asks",
+   "type": "be32",
+   "address": "0x8238769C",
+   "value": "0x48000010",
+   "max_len": 4,
+   "purpose": "Picking a type in the type change window asks 'change type for N Meseta?' (creator 2026-11-27: 'its not giving the promth to spend money to change type'). The talk opens the window in mode 1 (type_window.json opener 823878F0), and the pick routine 82387680 closed a mode-1 window at once (lwz r11,0x268(r31); cmpwi cr6,r11,1; bne cr6,823876AC; else 8226A148 close). bne becomes b 823876AC, so every pick goes on to the counter's own checks: state 2 (1A07 +0x34 = 0), not the type already worn (82387030, message 0x1A), the row pickable (0113 row +0), then the confirm 0xD/4/0x1B with the price (82299B20), whose Yes (823873E8) checks Meseta and sends 0110 kind 3 (player vtable +0xF8, the row at +0x5B4).",
+   "source": "0.6.215 log 12:21:46: 0113 10 rows pickable, 1A07 price 1000 allowed, then no 0110 kind 3 before quitting; 8238769C 409A0010 bne cr6,823876AC; nothing else in the beta opens mode 1 except WindowConvert callback 125"
   }
  ]
 }

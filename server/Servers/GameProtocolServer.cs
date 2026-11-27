@@ -1073,7 +1073,8 @@ namespace PsuServer.Servers
                 return;
             }
             var place = s.Lobby.Map;
-            bool here = Counters.TalkNpcs.Any(n => n.Place == place.Id && Counters.TalkMenus.Any(m => m.Npc == n.Id && m.Does.Contains("type-window")));
+            bool here = Counters.TypeWindowAnyPlace      // the game's own Type Counters open it too (type_window.json any_place, creator 2026-11-27)
+                     || Counters.TalkNpcs.Any(n => n.Place == place.Id && Counters.TalkMenus.Any(m => m.Npc == n.Id && m.Does.Contains("type-window")));
             int price = Zones.ClassPicks.Length > 0 ? Zones.ClassPicks.Max(x => x.ChangePrice) : 0;
             int job = BagFile.JobOf(c);
             if (kind == Opened)

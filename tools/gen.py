@@ -543,6 +543,7 @@ def gen_counters():
     out += ['        };',
             '        /// <summary>sheets/type_window.json: the script call that opens the type change window of the game, and the rows of its table.</summary>',
             '        public const int TypeWindowSyscall = %d, TypeWindowRows = %d;' % (tw['syscall'], tw['rows']),
+            "        public const bool TypeWindowAnyPlace = %s;      // type_window.json any_place: the beta's own Type Counters list types too" % ('true' if tw['any_place'] else 'false'),
            '        public static Row[] Rows =', '        {']
     for r in load('counters.json')['rows']:
         out.append('            new Row { Id = %s, City = %s, Name = %s, Text = %s, List = %s, Number = %d, MissionsFrom = %d, Background = %d, CursorX = %d, CursorY = %d },' % (

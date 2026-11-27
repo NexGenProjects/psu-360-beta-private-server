@@ -67,6 +67,12 @@
    "value": 16,
    "meaning": "Rows in the window's table (0113) and its Listed bytes (1A07)",
    "source": "822184E0 swaps 16 rows of 0x30; 82387268 lists 0x10 rows online (3 offline)"
+  },
+  {
+   "id": "any_place",
+   "value": 1,
+   "meaning": "1: the server lists the types and changes type wherever the game opens the window: the game's own Type Counters (Guardians Colony, Your Room's Type Counter door: 82120850 -> 82387868, counter mode) as well as a talk with 'type-window'. 0: only in a place with such a talk",
+   "source": "creator 2026-11-27 ('for the change type counter its not giving the promth to spend money'): 0.6.215 log 12:07:17 Guardians Colony and 12:08:18 Your Room opened the window (0110 kind 2) with no type-window talk there, so nothing was listed"
   }
  ]
 }

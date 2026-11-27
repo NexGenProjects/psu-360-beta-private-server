@@ -341,6 +341,8 @@ if len({r.get('change_price') for r in picks['rows']}) > 1:
 tw = load('type_window.json')
 check_columns(tw, 'type_window')
 twv = {r['id']: r['value'] for r in tw['rows']}
+if twv.get('any_place') not in (0, 1):
+    problems.append('type_window / any_place: 1 (every place the game opens the window) or 0 (only with a type-window talk)')
 for key in ('syscall', 'syscall_table', 'opener', 'pad_on', 'close_hook', 'close_hook_word', 'code_address', 'flag_address', 'rows'):
     if key not in twv or twv[key] in ('', None):
         problems.append('type_window / %s: missing' % key)

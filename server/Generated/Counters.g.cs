@@ -40,6 +40,7 @@ namespace PsuServer.Generated
         };
         /// <summary>sheets/type_window.json: the script call that opens the type change window of the game, and the rows of its table.</summary>
         public const int TypeWindowSyscall = 141, TypeWindowRows = 16;
+        public const bool TypeWindowAnyPlace = true;      // type_window.json any_place: the beta's own Type Counters list types too
         public static Row[] Rows =
         {
             new Row { Id = "linear-line", City = "Clyez City", Name = "Clyez City\nLinear Line Platform", Text = "Take the Linear Line\nfrom this platform for\nmissions inside the\nGUARDIANS colony.", List = "missions", Number = 0, MissionsFrom = 0, Background = 0, CursorX = 640, CursorY = 425 },
