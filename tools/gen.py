@@ -462,7 +462,8 @@ def gen_zones():
         out.append('            new StackLimit { Id = %s, Prefix = %s, Max = %d, NewStack = %s },' % (cs_str(r['id']), cs_str(r['item']), r['max'], str(r['new_stack']).lower()))
     out += ['        };', '        public const double GrindChanceWaitSeconds = %s;' % repr(float(load('grind_rates.json')['chance_wait_seconds']))]
     gr = load('grind_rates.json')
-    out += ['        public const double GrindBagRefreshSeconds = %s;' % repr(float(gr['bag_refresh_seconds'])), '        public const double ShopBagRefreshSeconds = %s;' % repr(float(gr['shop_refresh_seconds']))]
+    out += ['        public const bool GrindReloadAfterEvery = %s;      // grind_rates bag_refresh_after_grind (creator 2026-11-27: no reload during a grind)' % ('true' if gr['bag_refresh_after_grind'] else 'false'),
+            '        public const double GrindBagRefreshSeconds = %s;' % repr(float(gr['bag_refresh_seconds'])), '        public const double ShopBagRefreshSeconds = %s;' % repr(float(gr['shop_refresh_seconds']))]
     out += ['        public const double GrindCriticalPercent = %s;' % repr(float(gr['critical_percent'])),
             '        public const int GrindCriticalLimit = %d, GrindCriticalAtpTimes = %d, GrindCriticalElementPercent = %d;' % (gr['critical_limit'], gr['critical_atp_times'], gr['critical_element_percent'])]
     out += ['        public static readonly GrindRate[] GrindRates =', '        {']

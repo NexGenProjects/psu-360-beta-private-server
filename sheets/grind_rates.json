@@ -1,83 +1,85 @@
 {
- "sheet": "grind_rates",
- "about": "Weapon grinding at a grind counter (shops.json menu 5). One row = one grinder strength (+1, +2, +3 and the game's unsold two above): its chance by the weapon's grind now (item data +0x12 high nibble, 823DF580): first_percent from +0, high_percent below high_below, low_percent from high_below up to none_from, 0 (the game's 'There is no chance of success') from none_from on. A weapon can be ground while its grind is below its limit (item_details detail +0x15, counted by 823E2DD8 from the weapon row's two 10-byte grind lists: 10 for every weapon). It takes a grinder (type 0x0F, itemRefineParam: rank C/B/A/S in the low 3 bits, strength 1/3/6/15/20 above, 823E10A0) of the weapon's rank or higher (823595E0); one is used up either way. The chance goes to the menu out of 10000 (0A09); the game words it from the table at 8273FBC8: 100 'no chance of failure', 80+ 'very high', 60+ 'high', 40+ 'fifty-fifty', 20+ 'low', 1+ 'very low', 0 'There is no chance of success' (0.6.132-0.6.138 used a per-grind table and the game's formula 823D82B8 with the grinder's strength). A success adds the weapon row's grind steps (item_details grind_pp, grind_atp) to its full PP and attack, as the offline server does (823D9FA8); a failure breaks the weapon: it is deleted, by the game (82359978 removes +0x2DC, 99) and by the server, the beta's own rule (creator 2026-11-14: 'when a weapon fails it breaks and gets deleted'; 0.6.132-0.6.137 kept it with game_patch grind-keep-on-fail, now gone).",
- "chance_wait_seconds": 0.0,
- "chance_wait_about": "How long the server waits before it answers the grind menu's chance question (0A09 kind 1). 0: at once, as the creator's grinding video shows the chance straight after the grinder is picked. 0.6.134 waited 3 s thinking the bar came here; online the menu draws no bar at state 0xC. The bar is the one after the confirm (states 9/10), started by the grind result (packets grind-result, 0106).",
- "bag_refresh_seconds": 2.0,
- "bag_refresh_about": "Creator 2026-11-15: 'Every time whenever it succeeds you need to save the changes then refresh it while its doing the animation of the inventory'. After every grind answer (success or failure) the server saves, then this many seconds later, while the result animation plays, reloads the same spot (Lobby.Reload) so the game takes the server's bag fresh. Why: the game takes the grinder and, on a failure, the weapon off its own bag by slot (82359978 -> 82233E50, material first, then the weapon's old slot), so its slots drift from the server's (2026-11-15 log: after Sword +4 broke, 'slot 33: no such item' and the wrong Sword picked). 0.5 to 10.",
- "shop_refresh_seconds": 1.5,
- "shop_refresh_about": "Creator 2026-11-15: 'When players buy items from the store it does not relect the items in the inventory'. After a purchase the server marks the bag stale; once this many seconds have passed since the last purchase and the player takes a step (away from the counter), the same spot reloads once with the fresh bag (Lobby.BagSoon), so a row of purchases reloads once. 0.5 to 10.",
- "critical_percent": 1.0,
- "critical_limit": 15,
- "critical_atp_times": 2,
- "critical_element_percent": 2,
- "critical_about": "A critical success (creator 2026-11-14: 'have a critical success. It will break the limit from 10 to 15 and it will increase the damage even more than normal and the percentage chance of this occuring is 1%'): every grind first rolls critical_percent; a critical always succeeds (even where the grinder's chance is low or none), takes the weapon up one grind with critical_atp_times its usual attack step for that grind, and lifts that weapon's limit to critical_limit for good (BagItem.GrindLimit, sent as its item detail +0x15; the grind level is a 4-bit field, so 15 is the most). Grinds past +10 add the weapon row's last grind step again (its lists have 10). The game has no critical animation: it plays its success, the chat says 'Critical success!', and the bag goes again at the next step so the game sees the new limit. A critical also adds critical_element_percent to a melee weapon's element % (creator 2026-11-14: 'will also increase the elemental percentage by +2% as well for melee weapons'): item tail +8 element, +9 its %, and the detail's +0xF/+0x10 the menu shows; melee = tail +0xA shot kind 0; a weapon with no element has none to raise. The server's hit formula doesn't use element (Combat.cs, frozen).",
- "columns": [
-  "id",
-  "plus",
-  "strength",
-  "first_percent",
-  "high_percent",
-  "high_below",
-  "low_percent",
-  "none_from",
-  "source"
- ],
- "rows": [
-  {
-   "id": "grinder-plus-1",
-   "plus": 1,
-   "strength": 1,
-   "first_percent": 100,
-   "high_percent": 90,
-   "high_below": 1,
-   "low_percent": 15,
-   "none_from": 3,
-   "source": "creator 2026-11-14: 'For +3 grinders there supposed to have a high chance of success until you get to the 3rd grind then its supposed to be rare or low chance of success then once they get to 5 grinds then it turns to no chance of success'; +1, +2 and the unsold strength-15/20 grinders follow the same pattern from their own number (server's reading)"
-  },
-  {
-   "id": "grinder-plus-2",
-   "plus": 2,
-   "strength": 3,
-   "first_percent": 100,
-   "high_percent": 90,
-   "high_below": 2,
-   "low_percent": 15,
-   "none_from": 4,
-   "source": "creator 2026-11-14: 'For +3 grinders there supposed to have a high chance of success until you get to the 3rd grind then its supposed to be rare or low chance of success then once they get to 5 grinds then it turns to no chance of success'; +1, +2 and the unsold strength-15/20 grinders follow the same pattern from their own number (server's reading)"
-  },
-  {
-   "id": "grinder-plus-3",
-   "plus": 3,
-   "strength": 6,
-   "first_percent": 100,
-   "high_percent": 90,
-   "high_below": 3,
-   "low_percent": 15,
-   "none_from": 5,
-   "source": "creator 2026-11-14: 'For +3 grinders there supposed to have a high chance of success until you get to the 3rd grind then its supposed to be rare or low chance of success then once they get to 5 grinds then it turns to no chance of success'; +1, +2 and the unsold strength-15/20 grinders follow the same pattern from their own number (server's reading)"
-  },
-  {
-   "id": "grinder-plus-4",
-   "plus": 4,
-   "strength": 15,
-   "first_percent": 100,
-   "high_percent": 90,
-   "high_below": 4,
-   "low_percent": 15,
-   "none_from": 6,
-   "source": "creator 2026-11-14: 'For +3 grinders there supposed to have a high chance of success until you get to the 3rd grind then its supposed to be rare or low chance of success then once they get to 5 grinds then it turns to no chance of success'; +1, +2 and the unsold strength-15/20 grinders follow the same pattern from their own number (server's reading)"
-  },
-  {
-   "id": "grinder-plus-5",
-   "plus": 5,
-   "strength": 20,
-   "first_percent": 100,
-   "high_percent": 90,
-   "high_below": 5,
-   "low_percent": 15,
-   "none_from": 7,
-   "source": "creator 2026-11-14: 'For +3 grinders there supposed to have a high chance of success until you get to the 3rd grind then its supposed to be rare or low chance of success then once they get to 5 grinds then it turns to no chance of success'; +1, +2 and the unsold strength-15/20 grinders follow the same pattern from their own number (server's reading)"
-  }
- ]
+  "sheet": "grind_rates",
+  "about": "Weapon grinding at a grind counter (shops.json menu 5). One row = one grinder strength (+1, +2, +3 and the game's unsold two above): its chance by the weapon's grind now (item data +0x12 high nibble, 823DF580): first_percent from +0, high_percent below high_below, low_percent from high_below up to none_from, 0 (the game's 'There is no chance of success') from none_from on. A weapon can be ground while its grind is below its limit (item_details detail +0x15, counted by 823E2DD8 from the weapon row's two 10-byte grind lists: 10 for every weapon). It takes a grinder (type 0x0F, itemRefineParam: rank C/B/A/S in the low 3 bits, strength 1/3/6/15/20 above, 823E10A0) of the weapon's rank or higher (823595E0); one is used up either way. The chance goes to the menu out of 10000 (0A09); the game words it from the table at 8273FBC8: 100 'no chance of failure', 80+ 'very high', 60+ 'high', 40+ 'fifty-fifty', 20+ 'low', 1+ 'very low', 0 'There is no chance of success' (0.6.132-0.6.138 used a per-grind table and the game's formula 823D82B8 with the grinder's strength). A success adds the weapon row's grind steps (item_details grind_pp, grind_atp) to its full PP and attack, as the offline server does (823D9FA8); a failure breaks the weapon: it is deleted, by the game (82359978 removes +0x2DC, 99) and by the server, the beta's own rule (creator 2026-11-14: 'when a weapon fails it breaks and gets deleted'; 0.6.132-0.6.137 kept it with game_patch grind-keep-on-fail, now gone).",
+  "chance_wait_seconds": 0.0,
+  "chance_wait_about": "How long the server waits before it answers the grind menu's chance question (0A09 kind 1). 0: at once, as the creator's grinding video shows the chance straight after the grinder is picked. 0.6.134 waited 3 s thinking the bar came here; online the menu draws no bar at state 0xC. The bar is the one after the confirm (states 9/10), started by the grind result (packets grind-result, 0106).",
+  "bag_refresh_seconds": 2.0,
+  "bag_refresh_about": "Creator 2026-11-15: 'Every time whenever it succeeds you need to save the changes then refresh it while its doing the animation of the inventory'. After every grind answer (success or failure) the server saves, then this many seconds later, while the result animation plays, reloads the same spot (Lobby.Reload) so the game takes the server's bag fresh. Why: the game takes the grinder and, on a failure, the weapon off its own bag by slot (82359978 -> 82233E50, material first, then the weapon's old slot), so its slots drift from the server's (2026-11-15 log: after Sword +4 broke, 'slot 33: no such item' and the wrong Sword picked). 0.5 to 10.",
+  "bag_refresh_after_grind": 0,
+  "bag_refresh_after_grind_about": "Creator 2026-11-27: 'when we last tried to get them to work I told you to load it in-between the grind. Get rid of that.' 0: no reload during a grind's animation; the game keeps its bag itself. 82359978 takes the grinder (1 of the stack) and, on a failure, the weapon (all) off its bag by the item's id (+0x2E0, +0x2DC via 821C7B58 -> 82233E50), not by slot, and a success copies the 0106 weapon block over its own (82237A28); the server's bag (c.Items) loses the same items, so the numbers the menu sends stay the same on both sides (0.6.141). bag_refresh_seconds is then used only when the server refuses a grind the game allowed (its answer is a failure, which makes the game delete its copies of items the server still has). 1: the 0.6.157 reload after every grind",
+  "shop_refresh_seconds": 1.5,
+  "shop_refresh_about": "Creator 2026-11-15: 'When players buy items from the store it does not relect the items in the inventory'. After a purchase the server marks the bag stale; once this many seconds have passed since the last purchase and the player takes a step (away from the counter), the same spot reloads once with the fresh bag (Lobby.BagSoon), so a row of purchases reloads once. 0.5 to 10.",
+  "critical_percent": 1.0,
+  "critical_limit": 15,
+  "critical_atp_times": 2,
+  "critical_element_percent": 2,
+  "critical_about": "A critical success (creator 2026-11-14: 'have a critical success. It will break the limit from 10 to 15 and it will increase the damage even more than normal and the percentage chance of this occuring is 1%'): every grind first rolls critical_percent; a critical always succeeds (even where the grinder's chance is low or none), takes the weapon up one grind with critical_atp_times its usual attack step for that grind, and lifts that weapon's limit to critical_limit for good (BagItem.GrindLimit, sent as its item detail +0x15; the grind level is a 4-bit field, so 15 is the most). Grinds past +10 add the weapon row's last grind step again (its lists have 10). The game has no critical animation: it plays its success, the chat says 'Critical success!', and the bag goes again at the next step so the game sees the new limit. A critical also adds critical_element_percent to a melee weapon's element % (creator 2026-11-14: 'will also increase the elemental percentage by +2% as well for melee weapons'): item tail +8 element, +9 its %, and the detail's +0xF/+0x10 the menu shows; melee = tail +0xA shot kind 0; a weapon with no element has none to raise. The server's hit formula doesn't use element (Combat.cs, frozen).",
+  "columns": [
+    "id",
+    "plus",
+    "strength",
+    "first_percent",
+    "high_percent",
+    "high_below",
+    "low_percent",
+    "none_from",
+    "source"
+  ],
+  "rows": [
+    {
+      "id": "grinder-plus-1",
+      "plus": 1,
+      "strength": 1,
+      "first_percent": 100,
+      "high_percent": 90,
+      "high_below": 1,
+      "low_percent": 15,
+      "none_from": 3,
+      "source": "creator 2026-11-14: 'For +3 grinders there supposed to have a high chance of success until you get to the 3rd grind then its supposed to be rare or low chance of success then once they get to 5 grinds then it turns to no chance of success'; +1, +2 and the unsold strength-15/20 grinders follow the same pattern from their own number (server's reading)"
+    },
+    {
+      "id": "grinder-plus-2",
+      "plus": 2,
+      "strength": 3,
+      "first_percent": 100,
+      "high_percent": 90,
+      "high_below": 2,
+      "low_percent": 15,
+      "none_from": 4,
+      "source": "creator 2026-11-14: 'For +3 grinders there supposed to have a high chance of success until you get to the 3rd grind then its supposed to be rare or low chance of success then once they get to 5 grinds then it turns to no chance of success'; +1, +2 and the unsold strength-15/20 grinders follow the same pattern from their own number (server's reading)"
+    },
+    {
+      "id": "grinder-plus-3",
+      "plus": 3,
+      "strength": 6,
+      "first_percent": 100,
+      "high_percent": 90,
+      "high_below": 3,
+      "low_percent": 15,
+      "none_from": 5,
+      "source": "creator 2026-11-14: 'For +3 grinders there supposed to have a high chance of success until you get to the 3rd grind then its supposed to be rare or low chance of success then once they get to 5 grinds then it turns to no chance of success'; +1, +2 and the unsold strength-15/20 grinders follow the same pattern from their own number (server's reading)"
+    },
+    {
+      "id": "grinder-plus-4",
+      "plus": 4,
+      "strength": 15,
+      "first_percent": 100,
+      "high_percent": 90,
+      "high_below": 4,
+      "low_percent": 15,
+      "none_from": 6,
+      "source": "creator 2026-11-14: 'For +3 grinders there supposed to have a high chance of success until you get to the 3rd grind then its supposed to be rare or low chance of success then once they get to 5 grinds then it turns to no chance of success'; +1, +2 and the unsold strength-15/20 grinders follow the same pattern from their own number (server's reading)"
+    },
+    {
+      "id": "grinder-plus-5",
+      "plus": 5,
+      "strength": 20,
+      "first_percent": 100,
+      "high_percent": 90,
+      "high_below": 5,
+      "low_percent": 15,
+      "none_from": 7,
+      "source": "creator 2026-11-14: 'For +3 grinders there supposed to have a high chance of success until you get to the 3rd grind then its supposed to be rare or low chance of success then once they get to 5 grinds then it turns to no chance of success'; +1, +2 and the unsold strength-15/20 grinders follow the same pattern from their own number (server's reading)"
+    }
+  ]
 }

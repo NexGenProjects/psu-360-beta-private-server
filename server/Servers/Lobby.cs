@@ -891,7 +891,9 @@ namespace PsuServer.Servers
             }
             var block = weapon != null ? BagFile.WireBlock(c, weapon) : new byte[GrindResult.WeaponSize];
             s.Conn.Send(GrindResult.Build(s.Lid, s.Gid, s.Gid, s.Lid, ItemAction.Slot(p), (byte)(success ? 1 : 0), ItemAction.ItemId(p), block));
-            BagAfterGrind(s);          // the game takes the material (and a broken weapon) off its own bag at any answer: the saved bag goes during the animation
+            // no reload during the animation (grind_rates bag_refresh_after_grind, creator 2026-11-27): the game takes the grinder and a broken weapon off by id
+            // (82359978) as the server did; only a grind the server refused (answered as a failure, so the game drops items the server kept) gets the saved bag again
+            if (why != null || Zones.GrindReloadAfterEvery) BagAfterGrind(s);
             if (critical)
             {
                 Say(s, "Critical success! " + weapon.Name + " +" + weapon.Grind + ": its limit is now +" + BagFile.MaxGrind(weapon) + (BagFile.MeleeWithElement(weapon) ? ", element " + BagFile.ElementPercent(weapon) + "%" : "") + ".");
