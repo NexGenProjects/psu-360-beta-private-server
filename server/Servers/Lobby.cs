@@ -1059,6 +1059,14 @@ namespace PsuServer.Servers
             uint kind = RoomAct.Kind(p);
             var act = Generated.MagActs.Rows.FirstOrDefault(a => a.Kind == kind);
             if (act == null || act.Does == "none") return;
+            if (act.Does == "resend")
+            {
+                // 82368D00 -> 82362040: the window wiped the room (0) or the mag and storage (1-3) and waits for them again with the ready answer (0.6.207)
+                uint what = Plain(RoomAct.Stored(p), 4);
+                if (what == 0) s.Conn.Send(RoomData.Build(s.Lid, s.Gid, s.Gid, RoomFile.Room(s.Character.Name, s.Character.MagName)));
+                else if (what < 4) SendStorage(s, false);
+                return;
+            }
             if (act.Does == "ready")
             {
                 s.Conn.Send(RoomActReply.Build(s.Lid, s.Gid, Generated.MagActs.ReadyKind, 0, 0));
@@ -1066,6 +1074,27 @@ namespace PsuServer.Servers
                 return;
             }
             MagTake(s, (int)Plain(RoomAct.Count(p), 99999), Plain(RoomAct.Stored(p), Generated.MagActs.Capacity) & 0x7FFFFFF, RoomAct.Where(p));
+        }
+
+        const int MagTextBytes = 0xF8;
+
+        /// <summary>The mag and its storage (S2C 130A): the room has loaded (1328), or a storage window wiped them and waits for them again (130D kind 0x0C).</summary>
+        public void SendStorage(Session s, bool loaded = true)
+        {
+            var c = s.Character;
+            if (c == null || map.Kind != "room") return;
+            var text = c.MagText.Length > 0 ? Convert.FromBase64String(c.MagText) : new byte[MagTextBytes];
+            var stored = storage.MagItems(c);
+            var entries = new byte[stored.Count * RoomFile.StoredBytes];
+            for (int i = 0; i < stored.Count; i++)
+            {
+                var block = BagFile.HeldBlock(c, stored[i]);
+                W.U32(block, 0, (uint)i);        // a stored item goes by its storage slot (82364A88, 82368A80)
+                W.Bytes(entries, i * RoomFile.StoredBytes, block, BagFile.ItemBytes);
+                W.Bytes(entries, i * RoomFile.StoredBytes + BagFile.ItemBytes, BagFile.FullDetail((uint)stored[i].Code, stored[i].Name), BagFile.FullDetailBytes);
+            }
+            s.Conn.Send(RoomStorage.Build(s.Lid, s.Gid, s.Gid, RoomFile.Storage(text, stored.Count, entries)));
+            if (loaded) Log.Info(s.Conn.Name + " room ready, mag \"" + c.MagName + "\", storage sent (" + stored.Count + " item(s) in the mag)");
         }
 
         /// <summary>A number the game sends, put the right way round when it came byte-swapped (one of the storage window's 130D copies does, 0.6.204 log 22:33:47).</summary>

@@ -1340,22 +1340,11 @@ namespace PsuServer.Servers
             c.X = pad.ToX; c.Y = pad.ToY; c.Z = pad.ToZ; c.Dir = pad.ToDir;
         }
 
-        /// <summary>The room has finished loading: its mag and storage.</summary>
+        /// <summary>The room has finished loading: its mag and storage (Lobby.SendStorage).</summary>
         void SendRoomStorage(Session s)
         {
             if (s.Lobby == null || s.Lobby.Map.Kind != RoomKind) return;
-            var text = s.Character.MagText.Length > 0 ? Convert.FromBase64String(s.Character.MagText) : new byte[MagTextBytes];
-            var stored = storage.MagItems(s.Character);
-            var entries = new byte[stored.Count * RoomFile.StoredBytes];
-            for (int i = 0; i < stored.Count; i++)
-            {
-                var block = BagFile.HeldBlock(s.Character, stored[i]);
-                W.U32(block, 0, (uint)i);        // a stored item goes by its storage slot (82364A88, 82368A80)
-                W.Bytes(entries, i * RoomFile.StoredBytes, block, BagFile.ItemBytes);
-                W.Bytes(entries, i * RoomFile.StoredBytes + BagFile.ItemBytes, BagFile.FullDetail((uint)stored[i].Code, stored[i].Name), BagFile.FullDetailBytes);
-            }
-            s.Conn.Send(RoomStorage.Build(s.Lid, s.Gid, s.Gid, RoomFile.Storage(text, stored.Count, entries)));
-            Log.Info(s.Conn.Name + " room ready, mag \"" + s.Character.MagName + "\", storage sent (" + stored.Count + " item(s) in the mag)");
+            s.Lobby.SendStorage(s);
             if (s.Notice.Length > 0) { Lobby.Say(s, s.Notice); s.Notice = ""; }
         }
 

@@ -913,7 +913,7 @@ if [r['fill'] for r in rd['rows']].count('stored-items') != 1 or [r['fill'] for 
 msx = load('mag_storage.json')
 check_columns(msx, 'mag_storage')
 for r in msx['rows']:
-    if r['does'] not in ('ready', 'take', 'none'):
+    if r['does'] not in ('ready', 'take', 'resend', 'none'):
         problems.append('mag_storage / %s / does: %s' % (r['id'], r['does']))
     if not isinstance(r['kind'], int) or not 0 <= r['kind'] < 0x100:
         problems.append('mag_storage / %s / kind: a whole number 0-255' % r['id'])

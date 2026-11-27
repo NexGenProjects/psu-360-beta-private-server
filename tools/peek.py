@@ -186,3 +186,20 @@ elif cmd == 'grind':        # TWeaponCustomShop at 829047FC: +0x2E8 state (8 wai
                   'bar maker', now[5], 'weapon', now[6], 'grinder', now[7], flush=True)
             seen = now
         time.sleep(0.05)
+elif cmd == 'stock':        # Your Room's storage (0.6.206): the room 82904D70 (+0xC300 the server said ready, +0xBEE8 1327, +0xBEE9-BEEC 130A/1318, +0xC304 size), the Store window 82906A70 (TMyRoomMenuItemStockLeave: +0x480 state, +0x490 which storage, +0x494 picked) and Use storage 82906A6C; 82716BA0 0 = offline; 828F93C0 the player (+0x568 meseta, +0x5C4)
+    import time
+    seen = None
+    for _ in range(int(float(sys.argv[2]) * 10) if len(sys.argv) > 2 else 1):
+        room = u32(0x82904D70) or 0
+        leave = u32(0x82906A70) or 0
+        take = u32(0x82906A6C) or 0
+        pl = u32(0x828F93C0) or 0
+        now = (hex(room), (read(room + 0xC300, 8) or b'').hex(' ') if room else '-', (read(room + 0xBEE8, 5) or b'').hex(' ') if room else '-',
+               hex(leave), (read(leave + 0x480, 0x18) or b'').hex(' ', 4) if leave else '-', hex(take), hex(u32(0x82716BA0) or 0),
+               hex(pl), (u32(pl + 0x568) if pl else '-'), ((read(pl + 0x5C4, 4) or b'').hex() if pl else '-'), (read(room + 0x3AE4, 0x40) or b'').hex(' ', 4) if room else '-')
+        if now != seen:
+            print(time.strftime('%H:%M:%S'), 'room', now[0], 'C300', now[1], 'BEE8..BEEC', now[2], 'store window', now[3], 'state..', now[4],
+                  'use-storage window', now[5], '82716BA0', now[6], 'player', now[7], 'meseta', now[8], '+5C4', now[9], flush=True)
+            print('   storage slots', now[10], flush=True)
+            seen = now
+        time.sleep(0.1)
