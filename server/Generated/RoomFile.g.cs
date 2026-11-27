@@ -44,7 +44,7 @@ namespace PsuServer.Generated
             new Act { Id = "room-ask-30", Kind = 30, Does = "ready" },      // Another room window that clears room+0xC300 and waits the same way
             new Act { Id = "meseta-in", Kind = 10, Does = "none" },      // Meseta into storage (not kept yet)
             new Act { Id = "meseta-out", Kind = 11, Does = "none" },      // Meseta out of storage (not kept yet)
-            new Act { Id = "state", Kind = 12, Does = "none" },      // The player's state while a storage window is open (3, then 0)
+            new Act { Id = "state", Kind = 12, Does = "resend" },      // A storage window opens or lists again: the game wipes part of what it has and waits for it again. +0x38 0 = the room (BEE8): the server sends 1327 again; 1-3 = the mag and storage (BEE9-BEEB): 130A again; 4 = the room shop's (BEEC, 1318): not sent yet
         };
     }
 }
