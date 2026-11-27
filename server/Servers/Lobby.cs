@@ -1048,6 +1048,106 @@ namespace PsuServer.Servers
             return due;
         }
 
+        /// <summary>
+        /// Your Room's actions (C2S 130D, sheets/mag_storage.json). The storage windows (Store, Take out) ask as they open and after each item, and list
+        /// nothing until the server says the storage is ready (S2C 130E kind 0x12): creator 2026-11-27 'Player hits Use Storage then it shows store and take
+        /// out. It should be bringing up the inventory'. Before 0.6.205 nothing answered, so the window waited for ever. A take out moves the item back.
+        /// </summary>
+        public void RoomAction(Session s, byte[] p)
+        {
+            if (s.Character == null) return;
+            uint kind = RoomAct.Kind(p);
+            var act = Generated.MagActs.Rows.FirstOrDefault(a => a.Kind == kind);
+            if (act == null || act.Does == "none") return;
+            if (act.Does == "ready")
+            {
+                s.Conn.Send(RoomActReply.Build(s.Lid, s.Gid, Generated.MagActs.ReadyKind, 0, 0));
+                if (kind == 0x16) Log.Info(s.Character.Name + " opened the mag's storage: ready (" + storage.MagItems(s.Character).Count + " item(s) in it)");
+                return;
+            }
+            MagTake(s, (int)Plain(RoomAct.Count(p), 99999), Plain(RoomAct.Stored(p), Generated.MagActs.Capacity) & 0x7FFFFFF, RoomAct.Where(p));
+        }
+
+        /// <summary>A number the game sends, put the right way round when it came byte-swapped (one of the storage window's 130D copies does, 0.6.204 log 22:33:47).</summary>
+        static uint Plain(uint v, uint most)
+        {
+            if (v <= most) return v;
+            uint w = v >> 24 | (v >> 8 & 0xFF00) | (v << 8 & 0xFF0000) | v << 24;
+            return w <= most ? w : v;
+        }
+
+        const uint ShopStorage = 1;      // 130D/130F +0x40/+0x3C: 0 or 2 the mag's storage, 1 the room shop's (not kept)
+
+        /// <summary>
+        /// Store (C2S 130F, TMyRoomMenuItemStockLeave): the bag item and how many go into the mag. The game moves it in its own lists; the server takes it off
+        /// its bag, keeps it in the mag (stacking where the game does), saves both, and refreshes the bag once the player steps away, as after a shop.
+        /// </summary>
+        public void MagStore(Session s, byte[] p)
+        {
+            var c = s.Character;
+            if (c == null) return;
+            uint id = StoreItem.ItemId(p), where = StoreItem.Where(p);
+            int count = StoreItem.Count(p);
+            var item = c.Items.FirstOrDefault(i => (uint)i.Id == id);
+            string why = where == ShopStorage ? "that's the room shop's storage, not kept yet"
+                : item == null ? "it isn't in the server's bag"
+                : item.Equipped != 0 ? "it is equipped" : null;
+            var stored = storage.MagItems(c);
+            int limit = item == null ? 1 : BagFile.StackMax((uint)item.Code);
+            if (item != null) count = Math.Max(1, Math.Min(count, item.Count));
+            var onto = item == null || limit <= 1 ? null : stored.FirstOrDefault(x => x.Code == item.Code && x.Count + count <= limit);
+            if (why == null && onto == null && stored.Count >= Generated.MagActs.Capacity) why = "the mag is full";
+            if (why != null)
+            {
+                Log.Info(c.Name + " can't store " + (item?.Name ?? "item " + id.ToString("X8")) + " in the mag: " + why);
+                BagSoon(s, Zones.ShopBagRefreshSeconds);
+                return;
+            }
+            uint sentCode = R.U32Be(StoreItem.Item(p), 4);
+            if (sentCode != (uint)item.Code) Log.Warn(c.Name + "'s game stored item " + id.ToString("X8") + " as " + sentCode.ToString("x8") + ", the server has " + ((uint)item.Code).ToString("x8") + " (" + item.Name + "): the server's kept");
+            if (count >= item.Count) c.Items.Remove(item);
+            else item.Count -= count;
+            if (onto != null) onto.Count += count;
+            else stored.Add(new BagItem { Code = item.Code, Name = item.Name, Type = item.Type, Count = count, Grind = item.Grind, GrindLimit = item.GrindLimit,
+                CritAtp = item.CritAtp, CritElement = item.CritElement, PpUsed = item.PpUsed, Technics = new List<int>(item.Technics) });
+            storage.SaveMagItems(c, stored);
+            storage.Save(s.Account);
+            BagSoon(s, Zones.ShopBagRefreshSeconds);
+            Log.Info(c.Name + " stored " + item.Name + " x" + count + " in the mag (" + stored.Count + " item(s) in it)");
+            Melty.Pass("mag-stored");
+        }
+
+        /// <summary>Take out (C2S 130D kind 0, TMyRoomMenuItemStockTake): the stored item in that slot, or some of its stack, goes back to the bag.</summary>
+        void MagTake(Session s, int count, uint slot, uint where)
+        {
+            var c = s.Character;
+            var stored = storage.MagItems(c);
+            var st = slot < stored.Count ? stored[(int)slot] : null;
+            string why = where == ShopStorage ? "that's the room shop's storage, not kept yet" : st == null ? "nothing is stored in slot " + slot : null;
+            if (st != null) count = Math.Max(1, Math.Min(count, st.Count));
+            if (why == null)
+            {
+                if (count >= st.Count && BagFile.StackMax((uint)st.Code) <= 1)
+                {
+                    if (c.Items.Count >= BagFile.MaxItems) why = "the bag is full";
+                    else { st.Id = BagFile.NewId(c); c.Items.Add(st); stored.Remove(st); }
+                }
+                else if (!BagFile.Add(c, (uint)BagFile.NewId(c), (uint)st.Code, st.Name, count, out _)) why = "the bag has no room for it";
+                else { st.Count -= count; if (st.Count <= 0) stored.Remove(st); }
+            }
+            if (why != null)
+            {
+                Log.Info(c.Name + " can't take " + (st?.Name ?? "an item") + " out of the mag: " + why);
+                BagSoon(s, Zones.ShopBagRefreshSeconds);
+                return;
+            }
+            storage.SaveMagItems(c, stored);
+            storage.Save(s.Account);
+            BagSoon(s, Zones.ShopBagRefreshSeconds);
+            Log.Info(c.Name + " took " + st.Name + " x" + count + " out of the mag (" + stored.Count + " item(s) left in it)");
+            Melty.Pass("mag-taken");
+        }
+
         void GiveItem(Session s, uint code, string name, int count)
         {
             uint id = (uint)BagFile.NewId(s.Character);

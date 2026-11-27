@@ -518,6 +518,47 @@ namespace PsuServer.Generated
         }
     }
 
+    /// <summary>room-act (130D C2S, decomp). Client handler 823611EC. Your Room's actions (built by 823611B8, kind at +0x30; every sender listed in sheets/mag_storage.json). Kind 0x16 (82368B90, the storage windows TMyRoomMenuItemStockLeave/Take as they open, 823704A0) clears room+0xC300 and the window waits (82370800) until S2C 130E kind 0x12 sets it again; 0x19 (82362F18) and 0x1E (82362F80) do the same. Kind 0 (82368A80) takes a stored item out: +0x34 count, +0x38 the stored item's first word (its storage slot), +0x40 which storage (0 or 2 the mag's, 1 the shop's); the game moves it itself (82364100). Kind 0x0C (82368D00) only says the player's state.</summary>
+    public static class RoomAct
+    {
+        public const byte Category = 0x13, Sub = 0x0D, Channel = 2;
+        public const int Size = 68;
+        public static uint Kind(byte[] p) { return R.U32(p, 0x30); }
+        public static uint Count(byte[] p) { return R.U32(p, 0x34); }
+        public static uint Stored(byte[] p) { return R.U32(p, 0x38); }
+        public static uint Where(byte[] p) { return R.U32(p, 0x40); }
+    }
+
+    /// <summary>room-act-reply (130E S2C, decomp). Client handler 82365848. Your Room's answers, a switch on +0x30 (82365848): kind 0x12 sets room+0xC300 = 1, which the storage windows wait for before they list the bag or the storage (82370800, with room flags BEE8 and BEEB/BEEC from 1327/130A); 0x17 sets +0xC301 from +0x38; 0x15 sets the u16 +0xC302; 0x10 room+0x24 from +0x38. The server answers 130D kinds 0x16, 0x19 and 0x1E with kind 0x12 (sheets/mag_storage.json).</summary>
+    public static class RoomActReply
+    {
+        public const byte Category = 0x13, Sub = 0x0E, Channel = 3;
+        public const int Size = 68;
+        public static byte[] Build(ushort lid, uint destGid, uint kind, uint a, uint b)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(lid));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.U32(p, 0x30, (uint)(kind));
+            W.U32(p, 0x34, (uint)(a));
+            W.U32(p, 0x38, (uint)(b));
+            return p;
+        }
+    }
+
+    /// <summary>store-item (130F C2S, decomp). Client handler 823685B4. Store in the mag (TMyRoomMenuItemStockLeave, 823709E0 - 82368968): +0x30 u16 0, +0x32 u16 how many, +0x3C which storage (0 or 2 the mag's, 1 the shop's), +0x44 the bag item's id, +0x48 its 0x20 bytes. The game puts it in its own storage list (82364A88) and asks again (130D 0x16); no answer is read. The server takes it off its bag and keeps it in the character's mag storage (Lobby.MagStore, MongoDB mongo_db-Mag-Storage).</summary>
+    public static class StoreItem
+    {
+        public const byte Category = 0x13, Sub = 0x0F, Channel = 2;
+        public const int Size = 104;
+        public static ushort Count(byte[] p) { return R.U16(p, 0x32); }
+        public static uint Where(byte[] p) { return R.U32(p, 0x3C); }
+        public static uint ItemId(byte[] p) { return R.U32(p, 0x44); }
+        public const int ItemSize = 32;
+        public static byte[] Item(byte[] p) { return R.Bytes(p, 0x48, 32); }
+    }
+
     /// <summary>room-ready (1328 C2S, static). Client handler 82361278. Sent by TMyRoom when the room has finished loading and the player has control</summary>
     public static class RoomReady
     {

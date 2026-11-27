@@ -45,6 +45,7 @@ namespace PsuServer.Data
         public long RoomId;              // the number of this character's own room
         public string MagName = "";      // the name given to the mag in the room
         public string MagText = "";      // the game's own 0xF8 bytes about the mag (1319), base64
+        public List<BagItem> MagStored = new List<BagItem>();     // what the mag keeps (Your Room's storage, 130F); with MongoDB the "<mongo_db>-Mag-Storage" collection named after the character wins (Storage.MagItems)
         public float X, Y, Z, Dir;
         public Dictionary<string, Spot> Spots = new Dictionary<string, Spot>();  // last spot in each place
         public List<BagItem> Items = new List<BagItem>();                        // their bag, filled from the starter gear the first time
@@ -88,6 +89,7 @@ namespace PsuServer.Data
         MongoLite unused;           // the unused items' database, "<mongo_db>-Unused": one collection per kind of item, "<kind> - <sub-kind>"
         MongoLite classes;          // the classes' starting items, "<mongo_db>-Classes": one collection per class, "Hunter"
         MongoLite missions;         // the Mission Importer's missions, "<mongo_db>-Missions" (ImportedMissions)
+        MongoLite mags;             // what each mag keeps, "<mongo_db>-Mag-Storage": one collection per character name, one document a stored item (creator 2026-11-27)
         MongoLite boxes;            // the missions' boxes, "<mongo_db>-Boxes": one collection per mission, "Unsafe Passage" (boxes.json mongo_list)
 
         public bool UsingMongo { get { return mongo != null; } }
@@ -108,6 +110,7 @@ namespace PsuServer.Data
                 unused = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb + UnusedDatabase, s.MongoCollection, 1500);
                 classes = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb + ClassesDatabase, s.MongoCollection, 1500);
                 boxes = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb + BoxesDatabase, s.MongoCollection, 1500);
+                mags = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb + Generated.MagActs.Database, s.MongoCollection, 1500);
                 Log.Info("player data: MongoDB " + uri.Host + " database " + s.MongoDb + " collection " + s.MongoCollection);
                 missions = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb + ImportedMissions.Database, s.MongoCollection, 1500);
                 LobbyEdits.TakeSheet();
@@ -131,7 +134,7 @@ namespace PsuServer.Data
             }
             catch (Exception e)
             {
-                mongo = shops = drops = unused = classes = boxes = missions = null;
+                mongo = shops = drops = unused = classes = boxes = missions = mags = null;
 
                 ZoneFiles.BoxesAt = place => Zones.Boxes.Where(b => b.Place == place).ToList();
                 Log.Info("player data: json files (" + e.Message + ")");
@@ -662,6 +665,67 @@ namespace PsuServer.Data
         }
 
         const string ClassesDatabase = "-Classes";
+
+        /// <summary>
+        /// What a character's mag keeps (creator 2026-11-27: 'mag inventory is going to be in mongo database under each player profile by name and have it be a
+        /// sub database'): with MongoDB the collection named after the character in "<mongo_db>-Mag-Storage" (PSU-Mag-Storage / "MATTHEW"), one document a
+        /// stored item in its order (name, item code, count, grind ...), which a host may change; a document whose name and code the game doesn't have is left
+        /// out. The character's own copy (MagStored) is kept in step and is what counts without MongoDB or when it can't be read.
+        /// </summary>
+        public List<BagItem> MagItems(Character c)
+        {
+            List<Dictionary<string, object>> docs = null;
+            lock (gate)
+            {
+                if (mags != null && c.Name.Length > 0)
+                {
+                    try { docs = mags.All(c.Name); }
+                    catch (Exception e) { Log.Warn("MongoDB read failed, using " + c.Name + "'s saved mag storage: " + e.Message); }
+                }
+            }
+            if (docs == null) return c.MagStored;
+            var list = new List<BagItem>();
+            foreach (var d in docs.OrderBy(d => Number(d, "order")))
+            {
+                string name = Str(d, "name").Trim();
+                uint code = Code(Str(d, "item"));
+                var named = name == "" ? null : Shops.Catalog.Where(x => string.Equals(x.Name, name, StringComparison.OrdinalIgnoreCase)).ToList();
+                var item = named != null && named.Count > 0 ? named.FirstOrDefault(x => x.Code == code) ?? named[0] : Shops.Catalog.FirstOrDefault(x => code != 0 && x.Code == code);
+                if (item == null) { Log.Warn("mag storage: " + c.Name + " has an item the game doesn't have, left out: " + (name != "" ? name : Str(d, "item"))); continue; }
+                list.Add(new BagItem { Code = item.Code, Name = item.Name, Type = (int)(item.Code >> 24), Count = Math.Max(1, (int)Number(d, "count")),
+                    Grind = (int)Number(d, "grind"), GrindLimit = (int)Number(d, "grindLimit"), CritAtp = (int)Number(d, "critAtp"), CritElement = (int)Number(d, "critElement"), PpUsed = (int)Number(d, "ppUsed") });
+                if (list.Count >= Generated.MagActs.Capacity) break;
+            }
+            c.MagStored = list;
+            return list;
+        }
+
+        /// <summary>The mag's storage changed: the character's copy, and their collection in "<mongo_db>-Mag-Storage" rewritten in order (a row a stored item).</summary>
+        public void SaveMagItems(Character c, List<BagItem> stored)
+        {
+            c.MagStored = stored;
+            lock (gate)
+            {
+                if (mags == null || c.Name.Length == 0) return;
+                try
+                {
+                    var had = mags.All(c.Name).Select(d => Str(d, "_id")).ToList();
+                    for (int i = 0; i < stored.Count; i++)
+                    {
+                        var it = stored[i];
+                        var doc = new Dictionary<string, object> { { "_id", "slot-" + (i + 1) }, { "order", i + 1 }, { "name", it.Name }, { "item", ((uint)it.Code).ToString("x8") }, { "count", it.Count } };
+                        if (it.Grind != 0) doc["grind"] = it.Grind;
+                        if (it.GrindLimit != 0) doc["grindLimit"] = it.GrindLimit;
+                        if (it.CritAtp != 0) doc["critAtp"] = it.CritAtp;
+                        if (it.CritElement != 0) doc["critElement"] = it.CritElement;
+                        if (it.PpUsed != 0) doc["ppUsed"] = it.PpUsed;
+                        mags.Replace(c.Name, "slot-" + (i + 1), doc);
+                    }
+                    foreach (var id in had.Where(id => !Enumerable.Range(1, stored.Count).Any(n => id == "slot-" + n))) mags.Delete(c.Name, id);
+                }
+                catch (Exception e) { Log.Warn("MongoDB write failed, " + c.Name + "'s mag storage is kept in their save only: " + e.Message); }
+            }
+        }
 
         /// <summary>
         /// Each class's starting items are a collection of their own in the classes' database ("PSU-Classes" / "Hunter"), the creator's wish

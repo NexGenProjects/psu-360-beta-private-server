@@ -18,12 +18,33 @@ namespace PsuServer.Generated
             return b;
         }
 
-        public static byte[] Storage(byte[] magText)
+        public const int StoredBytes = 104;
+        public static byte[] Storage(byte[] magText, int storedCount, byte[] stored)
         {
-            var b = new byte[StorageEnd - Start];
+            var b = new byte[StorageEnd - Start + stored.Length];
             W.Bytes(b, 72, magText, 248);
             W.U16(b, 3086, Capacity);
+            W.U32(b, 7744, (uint)storedCount);
+            W.Bytes(b, 7748, stored, stored.Length);      // 104 bytes each
             return b;
         }
+    }
+
+    /// <summary>From sheets/mag_storage.json: the mag storage's database and Your Room's actions (C2S 130D kinds).</summary>
+    public static class MagActs
+    {
+        public const string Database = "-Mag-Storage";
+        public const int Capacity = 300, ReadyKind = 18;
+        public sealed class Act { public string Id, Does; public uint Kind; }
+        public static readonly Act[] Rows =
+        {
+            new Act { Id = "take-out", Kind = 0, Does = "take" },      // Take out: +0x34 count, +0x38 the stored item's slot, +0x40 which storage
+            new Act { Id = "storage-ask", Kind = 22, Does = "ready" },      // A storage window opens or lists again (Store and Take out), waits for 130E 0x12
+            new Act { Id = "room-ask-25", Kind = 25, Does = "ready" },      // Another room window that clears room+0xC300 and waits the same way
+            new Act { Id = "room-ask-30", Kind = 30, Does = "ready" },      // Another room window that clears room+0xC300 and waits the same way
+            new Act { Id = "meseta-in", Kind = 10, Does = "none" },      // Meseta into storage (not kept yet)
+            new Act { Id = "meseta-out", Kind = 11, Does = "none" },      // Meseta out of storage (not kept yet)
+            new Act { Id = "state", Kind = 12, Does = "none" },      // The player's state while a storage window is open (3, then 0)
+        };
     }
 }

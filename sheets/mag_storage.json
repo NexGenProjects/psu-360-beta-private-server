@@ -1,0 +1,64 @@
+{
+  "about": "Your Room's mag storage: how the server answers the room's actions (C2S 130D, kind at +0x30) and where the stored items live. One row = one 130D kind the game sends (every caller of 823611B8). does: ready = answer S2C 130E kind 0x12 (the storage windows wait for it), take = take a stored item out, none = nothing to answer. Generated into RoomFile.MagActs.",
+  "database": "-Mag-Storage",
+  "capacity": 300,
+  "ready_kind": 18,
+  "columns": [
+    "id",
+    "kind",
+    "does",
+    "purpose",
+    "source"
+  ],
+  "rows": [
+    {
+      "id": "take-out",
+      "kind": 0,
+      "does": "take",
+      "purpose": "Take out: +0x34 count, +0x38 the stored item's slot, +0x40 which storage",
+      "source": "82368A80"
+    },
+    {
+      "id": "storage-ask",
+      "kind": 22,
+      "does": "ready",
+      "purpose": "A storage window opens or lists again (Store and Take out), waits for 130E 0x12",
+      "source": "82368B90, called from 823704A0"
+    },
+    {
+      "id": "room-ask-25",
+      "kind": 25,
+      "does": "ready",
+      "purpose": "Another room window that clears room+0xC300 and waits the same way",
+      "source": "82362F18"
+    },
+    {
+      "id": "room-ask-30",
+      "kind": 30,
+      "does": "ready",
+      "purpose": "Another room window that clears room+0xC300 and waits the same way",
+      "source": "82362F80"
+    },
+    {
+      "id": "meseta-in",
+      "kind": 10,
+      "does": "none",
+      "purpose": "Meseta into storage (not kept yet)",
+      "source": "82368C20"
+    },
+    {
+      "id": "meseta-out",
+      "kind": 11,
+      "does": "none",
+      "purpose": "Meseta out of storage (not kept yet)",
+      "source": "82368C20"
+    },
+    {
+      "id": "state",
+      "kind": 12,
+      "does": "none",
+      "purpose": "The player's state while a storage window is open (3, then 0)",
+      "source": "82368D00"
+    }
+  ]
+}

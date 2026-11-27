@@ -897,12 +897,35 @@ for r in shop_items['rows']:
 rd = load('room_data.json')
 check_columns(rd, 'room_data')
 for r in rd['rows']:
-    if r['fill'] not in ('owner-name', 'ff', 'zero', 'mag-name', 'mag-flag', 'mag-text', 'capacity'):
+    if r['fill'] not in ('owner-name', 'ff', 'zero', 'mag-name', 'mag-flag', 'mag-text', 'capacity', 'stored-count', 'stored-items'):
         problems.append('room_data / %s / fill: %s' % (r['id'], r['fill']))
     if r['packet'] not in ('1327', '130A'):
         problems.append('room_data / %s / packet: %s' % (r['id'], r['packet']))
-    if r['off'] < 0x34 or r['off'] + r['size'] > {'1327': 0x980, '130A': 0x1E78}.get(r['packet'], 0):
+    if r['fill'] == 'stored-items':
+        if r['packet'] != '130A' or r['off'] != 0x1E78 or r['size'] != 0x20 + 0x48:
+            problems.append('room_data / %s: the stored items start at 130A +0x1E78, 0x20 + 0x48 bytes each' % r['id'])
+    elif r['off'] < 0x34 or r['off'] + r['size'] > {'1327': 0x980, '130A': 0x1E78}.get(r['packet'], 0):
         problems.append('room_data / %s / off: outside the tail of %s' % (r['id'], r['packet']))
+if [r['fill'] for r in rd['rows']].count('stored-items') != 1 or [r['fill'] for r in rd['rows']].count('stored-count') != 1:
+    problems.append('room_data: one stored-count row and one stored-items row')
+
+# Your Room's mag storage (0.6.205): every 130D kind the server answers, the database and its size
+msx = load('mag_storage.json')
+check_columns(msx, 'mag_storage')
+for r in msx['rows']:
+    if r['does'] not in ('ready', 'take', 'none'):
+        problems.append('mag_storage / %s / does: %s' % (r['id'], r['does']))
+    if not isinstance(r['kind'], int) or not 0 <= r['kind'] < 0x100:
+        problems.append('mag_storage / %s / kind: a whole number 0-255' % r['id'])
+if len({r['kind'] for r in msx['rows']}) != len(msx['rows']):
+    problems.append('mag_storage: a kind listed twice')
+if not str(msx.get('database', '')).startswith('-') or not isinstance(msx.get('capacity'), int) or msx['capacity'] < 1 or not isinstance(msx.get('ready_kind'), int):
+    problems.append('mag_storage: database (a "-Name" suffix), capacity and ready_kind')
+if [r['does'] for r in msx['rows']].count('take') != 1:
+    problems.append('mag_storage: exactly one take row')
+for need in ('130D', '130E', '130F'):
+    if need not in {r['cmd'] for r in packets['rows']}:
+        problems.append('mag_storage: packets.json has no %s row' % need)
 
 ps = load('player_stats.json')
 check_columns(ps, 'player_stats')

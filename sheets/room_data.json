@@ -79,9 +79,18 @@
       "packet": "130A",
       "off": 7796,
       "size": 4,
-      "fill": "zero",
-      "purpose": "Items in storage: none yet, then 0x68 bytes each from +0x1E78",
+      "fill": "stored-count",
+      "purpose": "Items in the mag storage (MongoDB <mongo_db>-Mag-Storage, one collection per character name), then 0x68 bytes each from +0x1E78",
       "source": "82365EC8, 82363B50"
+    },
+    {
+      "id": "stored-items",
+      "packet": "130A",
+      "off": 7800,
+      "size": 104,
+      "fill": "stored-items",
+      "purpose": "One stored item, repeated storage-count times: its 0x20 bytes (first word its storage slot) then its 0x48-byte details (name, class, details), as the shop sends them",
+      "source": "82363B50 (0x20 to room+0x3AE4 + slot*0x20, 0x48 to the details table)"
     }
   ]
 }

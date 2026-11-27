@@ -49,6 +49,7 @@ One sheet row -> one generated piece of code:
   missions.json    -> one rank of a mission per row                    -> server/Generated/Counters.g.cs
   player_stats.json-> one stat field per row                           -> server/Generated/PlayerStats.g.cs
   room_data.json   -> one field of the room the game gets per row      -> server/Generated/RoomFile.g.cs
+  mag_storage.json -> one Your Room action (130D kind) per row        -> server/Generated/RoomFile.g.cs (MagActs)
 usage: python -I tools/gen.py   (run from the project root; run tools/preflight.py first)
 """
 import json, os, sys
@@ -571,6 +572,10 @@ def gen_room_data():
                 lines.append('            W.U16(b, %d, Capacity);' % at)
             elif r['fill'] == 'ff':
                 lines.append('            for (int i = 0; i < %d; i++) b[%d + i] = 0xFF;' % (r['size'], at))
+            elif r['fill'] == 'stored-count':
+                lines.append('            W.U32(b, %d, (uint)storedCount);' % at)
+            elif r['fill'] == 'stored-items':
+                lines.append('            W.Bytes(b, %d, stored, stored.Length);      // %d bytes each' % (at, r['size']))
         return lines
     out = [HEADER.format('room_data.json'), 'namespace PsuServer.Generated', '{',
            '    using PsuServer.Net;', '', '    public static class RoomFile', '    {',
@@ -578,8 +583,19 @@ def gen_room_data():
            '        const ushort Capacity = 300;',
            '        public static byte[] Room(string ownerName, string magName)', '        {',
            '            var b = new byte[RoomEnd - Start];'] + fills('1327') + ['            return b;', '        }', '',
-           '        public static byte[] Storage(byte[] magText)', '        {',
-           '            var b = new byte[StorageEnd - Start];'] + fills('130A') + ['            return b;', '        }', '    }', '}']
+           '        public const int StoredBytes = %d;' % next(r['size'] for r in sheet['rows'] if r['fill'] == 'stored-items'),
+           '        public static byte[] Storage(byte[] magText, int storedCount, byte[] stored)', '        {',
+           '            var b = new byte[StorageEnd - Start + stored.Length];'] + fills('130A') + ['            return b;', '        }', '    }', '']
+    ms = load('mag_storage.json')
+    out += ['    /// <summary>From sheets/mag_storage.json: the mag storage\'s database and Your Room\'s actions (C2S 130D kinds).</summary>',
+            '    public static class MagActs', '    {',
+            '        public const string Database = %s;' % cs_str(ms['database']),
+            '        public const int Capacity = %d, ReadyKind = %d;' % (ms['capacity'], ms['ready_kind']),
+            '        public sealed class Act { public string Id, Does; public uint Kind; }',
+            '        public static readonly Act[] Rows =', '        {']
+    for r in ms['rows']:
+        out.append('            new Act { Id = %s, Kind = %d, Does = %s },      // %s' % (cs_str(r['id']), r['kind'], cs_str(r['does']), r['purpose']))
+    out += ['        };', '    }', '}']
     return '\n'.join(out) + '\n'
 
 

@@ -1330,6 +1330,136 @@
       "notes": "The mag block and the storage: sets the room flags BEEA, BEEB and BEE9 once the room object exists, so it goes after 1328. Tail described by sheets/room_data.json"
     },
     {
+      "id": "room-act",
+      "server": "game",
+      "dir": "C2S",
+      "cmd": "130D",
+      "name": "RoomAct",
+      "size": 68,
+      "channel": 2,
+      "fields": [
+        {
+          "name": "Kind",
+          "off": 48,
+          "type": "u32",
+          "value": "read"
+        },
+        {
+          "name": "Count",
+          "off": 52,
+          "type": "u32",
+          "value": "read"
+        },
+        {
+          "name": "Stored",
+          "off": 56,
+          "type": "u32",
+          "value": "read"
+        },
+        {
+          "name": "Where",
+          "off": 64,
+          "type": "u32",
+          "value": "read"
+        }
+      ],
+      "client_handler": "823611EC",
+      "swap": "822154A8",
+      "verified": "decomp",
+      "notes": "Your Room's actions (built by 823611B8, kind at +0x30; every sender listed in sheets/mag_storage.json). Kind 0x16 (82368B90, the storage windows TMyRoomMenuItemStockLeave/Take as they open, 823704A0) clears room+0xC300 and the window waits (82370800) until S2C 130E kind 0x12 sets it again; 0x19 (82362F18) and 0x1E (82362F80) do the same. Kind 0 (82368A80) takes a stored item out: +0x34 count, +0x38 the stored item's first word (its storage slot), +0x40 which storage (0 or 2 the mag's, 1 the shop's); the game moves it itself (82364100). Kind 0x0C (82368D00) only says the player's state."
+    },
+    {
+      "id": "room-act-reply",
+      "server": "game",
+      "dir": "S2C",
+      "cmd": "130E",
+      "name": "RoomActReply",
+      "size": 68,
+      "channel": 3,
+      "fields": [
+        {
+          "name": "Lid",
+          "off": 8,
+          "type": "u16",
+          "value": "arg"
+        },
+        {
+          "name": "DestType",
+          "off": 28,
+          "type": "u32be",
+          "value": "0x11300"
+        },
+        {
+          "name": "DestGid",
+          "off": 32,
+          "type": "u32",
+          "value": "arg"
+        },
+        {
+          "name": "Kind",
+          "off": 48,
+          "type": "u32",
+          "value": "arg"
+        },
+        {
+          "name": "A",
+          "off": 52,
+          "type": "u32",
+          "value": "arg"
+        },
+        {
+          "name": "B",
+          "off": 56,
+          "type": "u32",
+          "value": "arg"
+        }
+      ],
+      "client_handler": "82365848",
+      "swap": "822154A8",
+      "verified": "decomp",
+      "notes": "Your Room's answers, a switch on +0x30 (82365848): kind 0x12 sets room+0xC300 = 1, which the storage windows wait for before they list the bag or the storage (82370800, with room flags BEE8 and BEEB/BEEC from 1327/130A); 0x17 sets +0xC301 from +0x38; 0x15 sets the u16 +0xC302; 0x10 room+0x24 from +0x38. The server answers 130D kinds 0x16, 0x19 and 0x1E with kind 0x12 (sheets/mag_storage.json)."
+    },
+    {
+      "id": "store-item",
+      "server": "game",
+      "dir": "C2S",
+      "cmd": "130F",
+      "name": "StoreItem",
+      "size": 104,
+      "channel": 2,
+      "fields": [
+        {
+          "name": "Count",
+          "off": 50,
+          "type": "u16",
+          "value": "read"
+        },
+        {
+          "name": "Where",
+          "off": 60,
+          "type": "u32",
+          "value": "read"
+        },
+        {
+          "name": "ItemId",
+          "off": 68,
+          "type": "u32",
+          "value": "read"
+        },
+        {
+          "name": "Item",
+          "off": 72,
+          "type": "bytes",
+          "value": "read",
+          "len": 32
+        }
+      ],
+      "client_handler": "823685B4",
+      "swap": "82215598",
+      "verified": "decomp",
+      "notes": "Store in the mag (TMyRoomMenuItemStockLeave, 823709E0 -> 82368968): +0x30 u16 0, +0x32 u16 how many, +0x3C which storage (0 or 2 the mag's, 1 the shop's), +0x44 the bag item's id, +0x48 its 0x20 bytes. The game puts it in its own storage list (82364A88) and asks again (130D 0x16); no answer is read. The server takes it off its bag and keeps it in the character's mag storage (Lobby.MagStore, MongoDB <mongo_db>-Mag-Storage)."
+    },
+    {
       "server": "game",
       "verified": "static",
       "id": "room-ready",

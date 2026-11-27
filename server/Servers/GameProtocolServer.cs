@@ -155,6 +155,8 @@ namespace PsuServer.Servers
                     handlers[boss] = (s, p) => Log.Info(s.Conn.Name + " boss " + boss + " " + BitConverter.ToString(p, 0x2C, Math.Min(p.Length - 0x2C, 96)).Replace("-", ""));
                 handlers["131A"] = (s, p) => SaveMag(s, c => c.MagName = R.Utf16(p, MagNameOff, MagNameBytes));
                 handlers["1319"] = (s, p) => SaveMag(s, c => c.MagText = Convert.ToBase64String(R.Bytes(p, MagNameOff, MagTextBytes)));
+                handlers["130D"] = (s, p) => { if (s.Lobby != null && s.Lobby.Map.Kind == RoomKind) s.Lobby.RoomAction(s, p); };      // Your Room's actions: the storage windows wait for an answer (sheets/mag_storage.json)
+                handlers["130F"] = (s, p) => { if (s.Lobby != null && s.Lobby.Map.Kind == RoomKind) s.Lobby.MagStore(s, p); };       // Store in the mag
                 handlers["0304"] = (s, p) => s.Lobby?.Chat(s, p);
                 handlers["0503"] = (s, p) => Moved(s, p, 0x44);
                 handlers["0514"] = (s, p) => Moved(s, p, 0x38);
@@ -1343,8 +1345,17 @@ namespace PsuServer.Servers
         {
             if (s.Lobby == null || s.Lobby.Map.Kind != RoomKind) return;
             var text = s.Character.MagText.Length > 0 ? Convert.FromBase64String(s.Character.MagText) : new byte[MagTextBytes];
-            s.Conn.Send(RoomStorage.Build(s.Lid, s.Gid, s.Gid, RoomFile.Storage(text)));
-            Log.Info(s.Conn.Name + " room ready, mag \"" + s.Character.MagName + "\", storage sent");
+            var stored = storage.MagItems(s.Character);
+            var entries = new byte[stored.Count * RoomFile.StoredBytes];
+            for (int i = 0; i < stored.Count; i++)
+            {
+                var block = BagFile.HeldBlock(s.Character, stored[i]);
+                W.U32(block, 0, (uint)i);        // a stored item goes by its storage slot (82364A88, 82368A80)
+                W.Bytes(entries, i * RoomFile.StoredBytes, block, BagFile.ItemBytes);
+                W.Bytes(entries, i * RoomFile.StoredBytes + BagFile.ItemBytes, BagFile.FullDetail((uint)stored[i].Code, stored[i].Name), BagFile.FullDetailBytes);
+            }
+            s.Conn.Send(RoomStorage.Build(s.Lid, s.Gid, s.Gid, RoomFile.Storage(text, stored.Count, entries)));
+            Log.Info(s.Conn.Name + " room ready, mag \"" + s.Character.MagName + "\", storage sent (" + stored.Count + " item(s) in the mag)");
             if (s.Notice.Length > 0) { Lobby.Say(s, s.Notice); s.Notice = ""; }
         }
 
