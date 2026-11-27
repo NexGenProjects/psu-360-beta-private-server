@@ -8,14 +8,17 @@ namespace PsuServer.Generated
     {
         const int Start = 0x34, RoomEnd = 0x980, StorageEnd = 0x1E78;
         const ushort Capacity = 300;
-        public static byte[] Room(string ownerName, string magName, long magMeseta)
+        public static byte[] Room(string ownerName, string magName, long magMeseta, int magForm, int magLevel, int[] magStats)
         {
             var b = new byte[RoomEnd - Start];
             W.Utf16(b, 0, ownerName, 64);
             for (int i = 0; i < 32; i++) b[80 + i] = 0xFF;
+            W.U16(b, 2300, (ushort)magForm);
             W.U16(b, 2302, (ushort)(magName.Length > 0 ? 1 : 0));
             W.Utf16(b, 2304, magName, 64);
             W.U32(b, 76, (uint)magMeseta);
+            W.U16(b, 2264, (ushort)magLevel);
+            for (int i = 0; i < 6 && i < magStats.Length; i++) W.U16(b, 2368 + i * 2, (ushort)magStats[i]);
             return b;
         }
 
@@ -36,6 +39,23 @@ namespace PsuServer.Generated
     {
         public const string Database = "-Mag-", Collection = "Storage", MesetaCollection = "Meseta";      // each player's own database: <mongo_db> + Database + their name
         public const long MesetaMax = 99999999;
+        public const int FeedKind = 4, FeedReadyKind = 17, LevelMax = 99, StatMax = 9999;
+        public const string StatusCollection = "Status", FeedsDatabase = "-Mag-Feeds", FeedsCollection = "Feeds";
+        public sealed class Feed { public string Id, Prefix, Name; public int[] Gains; }
+        /// <summary>From sheets/mag_feeds.json: what one fed item gives, by item code prefix (stat1-stat5, 100 points = a level).</summary>
+        public static readonly Feed[] Feeds =
+        {
+            new Feed { Id = "weapons", Prefix = "01", Name = "Weapons", Gains = new[] { 0, 20, 5, 0, 2 } },
+            new Feed { Id = "line-shields", Prefix = "02", Name = "Line Shields", Gains = new[] { 20, 0, 5, 0, 2 } },
+            new Feed { Id = "medicine", Prefix = "0301", Name = "Medicine", Gains = new[] { 5, 0, 0, 10, 3 } },
+            new Feed { Id = "consumables", Prefix = "03", Name = "Other consumables", Gains = new[] { 0, 0, 5, 10, 2 } },
+            new Feed { Id = "disks", Prefix = "04", Name = "Skill disks", Gains = new[] { 0, 10, 0, 10, 2 } },
+            new Feed { Id = "bullet-disks", Prefix = "05", Name = "Bullet disks", Gains = new[] { 0, 5, 15, 0, 2 } },
+            new Feed { Id = "technic-disks", Prefix = "06", Name = "Technic disks", Gains = new[] { 0, 0, 5, 15, 2 } },
+            new Feed { Id = "materials", Prefix = "07", Name = "Materials", Gains = new[] { 5, 5, 5, 5, 1 } },
+            new Feed { Id = "units", Prefix = "08", Name = "Units", Gains = new[] { 10, 0, 10, 0, 2 } },
+            new Feed { Id = "everything-else", Prefix = "", Name = "Everything else", Gains = new[] { 3, 3, 3, 3, 1 } },
+        };
         public const int Capacity = 300, ReadyKind = 18, ReadyDelayMs = 1000;
         public sealed class Act { public string Id, Does; public uint Kind; }
         public static readonly Act[] Rows =
@@ -47,6 +67,7 @@ namespace PsuServer.Generated
             new Act { Id = "meseta-in", Kind = 10, Does = "meseta-in" },      // Meseta into the mag: +0x38 how much, +0x40 which storage (0 or 2 the mag's, 1 the room shop's). Off what the player carries, into the mag (its own database, collection Meseta)
             new Act { Id = "meseta-out", Kind = 11, Does = "meseta-out" },      // Meseta out of the mag: +0x38 how much, +0x40 which storage
             new Act { Id = "state", Kind = 12, Does = "resend" },      // A storage window opens or lists again: the game wipes part of what it has and waits for it again. +0x38 0 = the room (BEE8): the server sends 1327 again; 1-3 = the mag and storage (BEE9-BEEB): 130A again; 4 = the room shop's (BEEC, 1318): not sent yet
+            new Act { Id = "feed-ask", Kind = 21, Does = "feed-ready" },      // The Give item window opens (FUN_82369628) and lists nothing until S2C 130E kind 0x11 with +0x34 not 0 (DAT_82904D98 = 1) and +0x38 = the mag's level (DAT_82904D9C; 99 shows the game's 'can't' message 7, 8236D108)
         };
     }
 }

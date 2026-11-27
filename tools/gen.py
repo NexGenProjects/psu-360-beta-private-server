@@ -50,6 +50,7 @@ One sheet row -> one generated piece of code:
   player_stats.json-> one stat field per row                           -> server/Generated/PlayerStats.g.cs
   room_data.json   -> one field of the room the game gets per row      -> server/Generated/RoomFile.g.cs
   mag_storage.json -> one Your Room action (130D kind) per row        -> server/Generated/RoomFile.g.cs (MagActs)
+  mag_feeds.json   -> what feeding the mag one item gives, per row     -> server/Generated/RoomFile.g.cs (MagActs.Feeds)
 usage: python -I tools/gen.py   (run from the project root; run tools/preflight.py first)
 """
 import json, os, sys
@@ -564,6 +565,12 @@ def gen_room_data():
                 lines.append('            W.Utf16(b, %d, ownerName, %d);' % (at, r['size']))
             elif r['fill'] == 'mag-name':
                 lines.append('            W.Utf16(b, %d, magName, %d);' % (at, r['size']))
+            elif r['fill'] == 'mag-form':
+                lines.append('            W.U16(b, %d, (ushort)magForm);' % at)
+            elif r['fill'] == 'mag-level':
+                lines.append('            W.U16(b, %d, (ushort)magLevel);' % at)
+            elif r['fill'] == 'mag-stats':
+                lines.append('            for (int i = 0; i < %d && i < magStats.Length; i++) W.U16(b, %d + i * 2, (ushort)magStats[i]);' % (r['size'] // 2, at))
             elif r['fill'] == 'mag-meseta':
                 lines.append('            W.U32(b, %d, (uint)magMeseta);' % at)
             elif r['fill'] == 'mag-flag':
@@ -583,7 +590,7 @@ def gen_room_data():
            '    using PsuServer.Net;', '', '    public static class RoomFile', '    {',
            '        const int Start = 0x34, RoomEnd = 0x%X, StorageEnd = 0x%X;' % (ROOM_DATA_END, ROOM_STORAGE_END),
            '        const ushort Capacity = 300;',
-           '        public static byte[] Room(string ownerName, string magName, long magMeseta)', '        {',
+           '        public static byte[] Room(string ownerName, string magName, long magMeseta, int magForm, int magLevel, int[] magStats)', '        {',
            '            var b = new byte[RoomEnd - Start];'] + fills('1327') + ['            return b;', '        }', '',
            '        public const int StoredBytes = %d;' % next(r['size'] for r in sheet['rows'] if r['fill'] == 'stored-items'),
            '        public static byte[] Storage(byte[] magText, int storedCount, byte[] stored)', '        {',
@@ -593,6 +600,13 @@ def gen_room_data():
             '    public static class MagActs', '    {',
             '        public const string Database = %s, Collection = %s, MesetaCollection = %s;      // each player\'s own database: <mongo_db> + Database + their name' % (cs_str(ms['database']), cs_str(ms['collection']), cs_str(ms['meseta_collection'])),
             '        public const long MesetaMax = %d;' % ms['meseta_max'],
+            '        public const int FeedKind = %d, FeedReadyKind = %d, LevelMax = %d, StatMax = %d;' % (ms['feed_kind'], ms['feed_ready_kind'], ms['level_max'], ms['stat_max']),
+            '        public const string StatusCollection = %s, FeedsDatabase = %s, FeedsCollection = %s;' % (cs_str(ms['status_collection']), cs_str(ms['feeds_database']), cs_str(ms['feeds_collection'])),
+            '        public sealed class Feed { public string Id, Prefix, Name; public int[] Gains; }',
+            '        /// <summary>From sheets/mag_feeds.json: what one fed item gives, by item code prefix (stat1-stat5, 100 points = a level).</summary>',
+            '        public static readonly Feed[] Feeds =', '        {'] + [
+            '            new Feed { Id = %s, Prefix = %s, Name = %s, Gains = new[] { %d, %d, %d, %d, %d } },' % (cs_str(f['id']), cs_str(f['prefix']), cs_str(f['name']), f['stat1'], f['stat2'], f['stat3'], f['stat4'], f['stat5'])
+            for f in load('mag_feeds.json')['rows']] + ['        };',
             '        public const int Capacity = %d, ReadyKind = %d, ReadyDelayMs = %d;' % (ms['capacity'], ms['ready_kind'], ms['ready_delay_ms']),
             '        public sealed class Act { public string Id, Does; public uint Kind; }',
             '        public static readonly Act[] Rows =', '        {']

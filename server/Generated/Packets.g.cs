@@ -547,16 +547,36 @@ namespace PsuServer.Generated
         }
     }
 
-    /// <summary>store-item (130F C2S, decomp). Client handler 823685B4. Store in the mag (TMyRoomMenuItemStockLeave, 823709E0 - 82368968): +0x30 u16 0, +0x32 u16 how many, +0x3C which storage (0 or 2 the mag's, 1 the shop's), +0x44 the bag item's id, +0x48 its 0x20 bytes. The game puts it in its own storage list (82364A88) and asks again (130D 0x16); no answer is read. The server takes it off its bag and keeps it in the character's mag storage (Lobby.MagStore, MongoDB mongo_db-Mag-Storage).</summary>
+    /// <summary>store-item (130F C2S, decomp). Client handler 823685B4. Store in the mag (TMyRoomMenuItemStockLeave, 823709E0 - 82368968): +0x30 u16 0, +0x32 u16 how many, +0x3C which storage (0 or 2 the mag's, 1 the shop's), +0x44 the bag item's id, +0x48 its 0x20 bytes. The game puts it in its own storage list (82364A88) and asks again (130D 0x16); no answer is read. The server takes it off its bag and keeps it in the character's mag storage (Lobby.MagStore, MongoDB mongo_db-Mag-Storage). +0x30 is the kind: 0 store (82368968), 4 give to the mag (82369590, TMyRoomMenuGiveItem's Yes: +0x44 the bag id, +0x48 the item, no count: one of it), answered by S2C 1312.</summary>
     public static class StoreItem
     {
         public const byte Category = 0x13, Sub = 0x0F, Channel = 2;
         public const int Size = 104;
+        public static ushort Kind(byte[] p) { return R.U16(p, 0x30); }
         public static ushort Count(byte[] p) { return R.U16(p, 0x32); }
         public static uint Where(byte[] p) { return R.U32(p, 0x3C); }
         public static uint ItemId(byte[] p) { return R.U32(p, 0x44); }
         public const int ItemSize = 32;
         public static byte[] Item(byte[] p) { return R.Bytes(p, 0x48, 32); }
+    }
+
+    /// <summary>mag-fed (1312 S2C, decomp). Client handler 82365BC8. The mag ate (answer to C2S 130F kind 4; TMyRoomMenuGiveItem waits in state 3 until it comes, 8236DA28): +0x30 1 when its form changed (then room+0x2E58 = +0x32 and sound 0x2A), +0x32 the form (below 0x29), from +0x34 five pairs of u16 {stat, second}: the stats go to the window and to room+0x2E34/2E9C (822CF020 - 82361BD8: level = the first four / 100 added up), the seconds (first four, x DAT_8200A90C) to the window's bars.</summary>
+    public static class MagFed
+    {
+        public const byte Category = 0x13, Sub = 0x12, Channel = 3;
+        public const int Size = 72;
+        public static byte[] Build(ushort lid, uint destGid, ushort changed, ushort form, byte[] stats)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(lid));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.U16(p, 0x30, (ushort)(changed));
+            W.U16(p, 0x32, (ushort)(form));
+            W.Bytes(p, 0x34, stats, 20);
+            return p;
+        }
+        public const int StatsSize = 20;
     }
 
     /// <summary>room-ready (1328 C2S, static). Client handler 82361278. Sent by TMyRoom when the room has finished loading and the player has control</summary>

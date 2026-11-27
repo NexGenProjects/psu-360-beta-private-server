@@ -45,6 +45,8 @@ namespace PsuServer.Data
         public long RoomId;              // the number of this character's own room
         public string MagName = "";      // the name given to the mag in the room
         public string MagText = "";      // the game's own 0xF8 bytes about the mag (1319), base64
+        public int MagForm;              // the mag's form, 0 to 0x28 (1327 +0x930, S2C 1312)
+        public List<int> MagStats = new List<int>();     // the mag's stats in points, five (100 = a level; the first four make its level); with MongoDB the player's mag database, collection Status, wins
         public long MagMeseta;           // Meseta kept in the mag (130D kinds 10/11); with MongoDB the player's mag database, collection Meseta, wins (Storage.MagMesetaOf)
         public List<BagItem> MagStored = new List<BagItem>();     // what the mag keeps (Your Room's storage, 130F); with MongoDB the "<mongo_db>-Mag-Storage" collection named after the character wins (Storage.MagItems)
         public float X, Y, Z, Dir;
@@ -92,6 +94,7 @@ namespace PsuServer.Data
         MongoLite missions;         // the Mission Importer's missions, "<mongo_db>-Missions" (ImportedMissions)
         MongoLite mags;             // the connection for the mags: each player's own database "<mongo_db>-Mag-<name>", its collection "Storage" one document a stored item (creator 2026-11-27)
         string magPrefix = "";      // "<mongo_db>-Mag-"
+        string feedsDatabase = "";  // "<mongo_db>-Mag-Feeds": what each item gives the mag
         MongoLite boxes;            // the missions' boxes, "<mongo_db>-Boxes": one collection per mission, "Unsafe Passage" (boxes.json mongo_list)
 
         public bool UsingMongo { get { return mongo != null; } }
@@ -114,6 +117,7 @@ namespace PsuServer.Data
                 boxes = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb + BoxesDatabase, s.MongoCollection, 1500);
                 mags = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb, s.MongoCollection, 1500);
                 magPrefix = s.MongoDb + Generated.MagActs.Database;
+                feedsDatabase = s.MongoDb + Generated.MagActs.FeedsDatabase;
                 Log.Info("player data: MongoDB " + uri.Host + " database " + s.MongoDb + " collection " + s.MongoCollection);
                 missions = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb + ImportedMissions.Database, s.MongoCollection, 1500);
                 LobbyEdits.TakeSheet();
@@ -730,6 +734,76 @@ namespace PsuServer.Data
                 catch (Exception e) { Log.Warn("MongoDB read failed, using " + c.Name + "'s saved mag Meseta: " + e.Message); }
                 return c.MagMeseta;
             }
+        }
+
+        /// <summary>The mag's level: its first four stats' levels added up (points / 100 each), as the game works it out (822CF020).</summary>
+        public static int MagLevel(Character c) => Enumerable.Range(0, 4).Sum(i => (i < c.MagStats.Count ? c.MagStats[i] : 0) / 100);
+
+        /// <summary>The mag's form and stats: the "Status" collection of the player's mag database (one document, _id "mag": form, stat1-stat5, level), which a host may change.</summary>
+        public void MagStatusOf(Character c)
+        {
+            while (c.MagStats.Count < 5) c.MagStats.Add(0);
+            lock (gate)
+            {
+                if (mags == null || c.Name.Length == 0) return;
+                try
+                {
+                    var d = mags.All(Generated.MagActs.StatusCollection, MagDatabase(c)).FirstOrDefault(x => Str(x, "_id") == "mag");
+                    if (d == null) return;
+                    c.MagForm = Math.Max(0, Math.Min(0x28, (int)Number(d, "form")));
+                    for (int i = 0; i < 5; i++) c.MagStats[i] = Math.Max(0, Math.Min(Generated.MagActs.StatMax, (int)Number(d, "stat" + (i + 1))));
+                }
+                catch (Exception e) { Log.Warn("MongoDB read failed, using " + c.Name + "'s saved mag: " + e.Message); }
+            }
+        }
+
+        /// <summary>The mag ate: its status document rewritten (form, stat1-stat5 and the level they make, for reading).</summary>
+        public void SaveMagStatus(Character c)
+        {
+            lock (gate)
+            {
+                if (mags == null || c.Name.Length == 0) return;
+                var doc = new Dictionary<string, object> { { "_id", "mag" }, { "level", MagLevel(c) }, { "form", c.MagForm } };
+                for (int i = 0; i < 5; i++) doc["stat" + (i + 1)] = c.MagStats[i];
+                try { mags.Replace(Generated.MagActs.StatusCollection, "mag", doc, MagDatabase(c)); }
+                catch (Exception e) { Log.Warn("MongoDB write failed, " + c.Name + "'s mag is kept in their save only: " + e.Message); }
+            }
+        }
+
+        /// <summary>
+        /// What feeding one item gives: the feed table in "<mongo_db>-Mag-Feeds" / Feeds (seeded from sheets/mag_feeds.json the first time, the host's to change
+        /// after), the longest item-code prefix that matches; the sheet's table without MongoDB.
+        /// </summary>
+        public int[] MagFeedFor(uint code, out string feedName)
+        {
+            string hex = code.ToString("x8");
+            List<Generated.MagActs.Feed> table = null;
+            lock (gate)
+            {
+                if (mags != null)
+                {
+                    try
+                    {
+                        var docs = mags.All(Generated.MagActs.FeedsCollection, feedsDatabase);
+                        if (docs.Count == 0)
+                        {
+                            foreach (var f in Generated.MagActs.Feeds)
+                            {
+                                var doc = new Dictionary<string, object> { { "_id", f.Id }, { "prefix", f.Prefix }, { "name", f.Name } };
+                                for (int i = 0; i < 5; i++) doc["stat" + (i + 1)] = f.Gains[i];
+                                mags.Replace(Generated.MagActs.FeedsCollection, f.Id, doc, feedsDatabase);
+                            }
+                            Log.Info("mag feeds: wrote " + Generated.MagActs.Feeds.Length + " rows to " + feedsDatabase);
+                        }
+                        else table = docs.Select(d => new Generated.MagActs.Feed { Id = Str(d, "_id"), Prefix = Str(d, "prefix").Trim().ToLowerInvariant(), Name = Str(d, "name"),
+                            Gains = Enumerable.Range(1, 5).Select(i => Math.Max(0, (int)Number(d, "stat" + i))).ToArray() }).ToList();
+                    }
+                    catch (Exception e) { Log.Warn("MongoDB read failed, using the sheet's mag feeds: " + e.Message); }
+                }
+            }
+            var row = (table ?? Generated.MagActs.Feeds.ToList()).Where(f => hex.StartsWith(f.Prefix)).OrderByDescending(f => f.Prefix.Length).FirstOrDefault();
+            feedName = row?.Name ?? "";
+            return row?.Gains ?? new int[5];
         }
 
         /// <summary>The mag's Meseta changed: the character's copy and their mag database's Meseta document.</summary>

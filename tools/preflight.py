@@ -32,6 +32,8 @@ def check_columns(sheet, name):
     for i, row in enumerate(sheet['rows']):
         rid = row.get('id', '#%d' % i)
         for c in sheet['columns']:
+            if name == 'mag_feeds' and c == 'prefix' and row.get(c) == '':
+                continue        # '' is the row for everything else
             if c not in row or empty(row[c]):
                 problems.append('%s / %s / %s: empty' % (name, rid, c))
 
@@ -897,7 +899,7 @@ for r in shop_items['rows']:
 rd = load('room_data.json')
 check_columns(rd, 'room_data')
 for r in rd['rows']:
-    if r['fill'] not in ('owner-name', 'ff', 'zero', 'mag-name', 'mag-flag', 'mag-text', 'capacity', 'stored-count', 'stored-items', 'mag-meseta'):
+    if r['fill'] not in ('owner-name', 'ff', 'zero', 'mag-name', 'mag-flag', 'mag-text', 'capacity', 'stored-count', 'stored-items', 'mag-meseta', 'mag-form', 'mag-level', 'mag-stats'):
         problems.append('room_data / %s / fill: %s' % (r['id'], r['fill']))
     if r['packet'] not in ('1327', '130A'):
         problems.append('room_data / %s / packet: %s' % (r['id'], r['packet']))
@@ -913,7 +915,7 @@ if [r['fill'] for r in rd['rows']].count('stored-items') != 1 or [r['fill'] for 
 msx = load('mag_storage.json')
 check_columns(msx, 'mag_storage')
 for r in msx['rows']:
-    if r['does'] not in ('ready', 'take', 'resend', 'meseta-in', 'meseta-out', 'none'):
+    if r['does'] not in ('ready', 'take', 'resend', 'meseta-in', 'meseta-out', 'feed-ready', 'none'):
         problems.append('mag_storage / %s / does: %s' % (r['id'], r['does']))
     if not isinstance(r['kind'], int) or not 0 <= r['kind'] < 0x100:
         problems.append('mag_storage / %s / kind: a whole number 0-255' % r['id'])
@@ -932,6 +934,31 @@ for need in ('meseta-in', 'meseta-out'):
         problems.append('mag_storage: exactly one %s row' % need)
 if [r['fill'] for r in rd['rows']].count('mag-meseta') != 1:
     problems.append('room_data: one mag-meseta row (1327 +0x80)')
+for k in ('feed_kind', 'feed_ready_kind', 'level_max', 'stat_max'):
+    if not isinstance(msx.get(k), int) or msx[k] < 0:
+        problems.append('mag_storage: %s, a whole number' % k)
+for k in ('status_collection', 'feeds_database', 'feeds_collection'):
+    if not str(msx.get(k, '')).strip():
+        problems.append('mag_storage: %s' % k)
+if [r['does'] for r in msx['rows']].count('feed-ready') != 1:
+    problems.append('mag_storage: exactly one feed-ready row')
+for need in ('mag-form', 'mag-level', 'mag-stats'):
+    if [r['fill'] for r in rd['rows']].count(need) != 1:
+        problems.append('room_data: one %s row' % need)
+if '1312' not in {r['cmd'] for r in packets['rows']}:
+    problems.append('mag_storage: packets.json has no 1312 row (the feed result)')
+mf = load('mag_feeds.json')
+check_columns(mf, 'mag_feeds')
+for r in mf['rows']:
+    if not all(c in '0123456789abcdef' for c in r['prefix']) or len(r['prefix']) > 8:
+        problems.append('mag_feeds / %s / prefix: hex digits of an item code' % r['id'])
+    for st in ('stat1', 'stat2', 'stat3', 'stat4', 'stat5'):
+        if not isinstance(r[st], int) or not 0 <= r[st] <= 1000:
+            problems.append('mag_feeds / %s / %s: a whole number 0-1000' % (r['id'], st))
+if len({r['prefix'] for r in mf['rows']}) != len(mf['rows']):
+    problems.append('mag_feeds: a prefix listed twice')
+if '' not in {r['prefix'] for r in mf['rows']}:
+    problems.append("mag_feeds: a row with prefix '' (everything else)")
 if [r['does'] for r in msx['rows']].count('take') != 1:
     problems.append('mag_storage: exactly one take row')
 for need in ('130D', '130E', '130F'):

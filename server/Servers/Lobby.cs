@@ -170,7 +170,7 @@ namespace PsuServer.Servers
             uint gid = s.Gid;
             ushort lid = s.Lid;
             if (!sameQuest) s.Conn.Send(QuestFile.Build(lid, gid, (uint)questNbl.Length, questNbl));
-            if (map.Kind == "room") s.Conn.Send(RoomData.Build(lid, gid, gid, RoomFile.Room(s.Character.Name, s.Character.MagName, storage.MagMesetaOf(s.Character))));
+            if (map.Kind == "room") s.Conn.Send(RoomData.Build(lid, gid, gid, RoomBlock(s.Character)));
             lock (gate) fighters.Remove(lid);
             s.Conn.Send(ZoneInit.Build(lid, gid, lid, (ushort)map.Zone, (ushort)(others.Count + 1), map.Init[0], map.Init[1], map.Init[2], map.Init[3], map.Init[4]));
             if (map.Kind == ZoneFiles.MissionKind) s.Conn.Send(ZoneLeader.Build(lid, gid, others.Count > 0 ? others[0].Lid : lid));
@@ -1063,7 +1063,7 @@ namespace PsuServer.Servers
             {
                 // 82368D00 -> 82362040: the window wiped the room (0) or the mag and storage (1-3) and waits for them again with the ready answer (0.6.207)
                 uint what = Plain(RoomAct.Stored(p), 4);
-                if (what == 0) s.Conn.Send(RoomData.Build(s.Lid, s.Gid, s.Gid, RoomFile.Room(s.Character.Name, s.Character.MagName, storage.MagMesetaOf(s.Character))));
+                if (what == 0) s.Conn.Send(RoomData.Build(s.Lid, s.Gid, s.Gid, RoomBlock(s.Character)));
                 else if (what < 4) SendStorage(s, false);
                 return;
             }
@@ -1074,6 +1074,15 @@ namespace PsuServer.Servers
                 if (Generated.MagActs.ReadyDelayMs <= 0) s.Conn.Send(ready);
                 else System.Threading.Tasks.Task.Delay(Generated.MagActs.ReadyDelayMs).ContinueWith(_ => s.Conn.Send(ready));
                 if (kind == 0x16) Log.Info(s.Character.Name + " opened the mag's storage: ready (" + storage.MagItems(s.Character).Count + " item(s) in it)");
+                return;
+            }
+            if (act.Does == "feed-ready")
+            {
+                // the Give item window lists nothing until it hears this (82365848 case 0x11): +0x34 not 0, +0x38 the mag's level (99: the game's 'can't' message)
+                storage.MagStatusOf(s.Character);
+                int level = Storage.MagLevel(s.Character);
+                s.Conn.Send(RoomActReply.Build(s.Lid, s.Gid, (uint)Generated.MagActs.FeedReadyKind, 1, (uint)level));
+                Log.Info(s.Character.Name + " opened the mag's Give item (mag level " + level + ")");
                 return;
             }
             if (act.Does == "meseta-in" || act.Does == "meseta-out") { MagMeseta(s, act.Does == "meseta-in", (long)Plain(RoomAct.Stored(p), (uint)Generated.MagActs.MesetaMax), RoomAct.Where(p)); return; }
@@ -1150,6 +1159,7 @@ namespace PsuServer.Servers
         {
             var c = s.Character;
             if (c == null) return;
+            if (StoreItem.Kind(p) == Generated.MagActs.FeedKind) { MagFeed(s, StoreItem.ItemId(p)); return; }
             uint id = StoreItem.ItemId(p), where = StoreItem.Where(p);
             int count = StoreItem.Count(p);
             var item = c.Items.FirstOrDefault(i => (uint)i.Id == id);
@@ -1210,6 +1220,52 @@ namespace PsuServer.Servers
             s.Conn.Send(ItemPickReply.Build(s.Lid, s.Gid, s.Gid, s.Lid, 0, ActToBag, PickOne, 0, block, BagFile.FullDetail((uint)st.Code, st.Name)));
             Log.Info(c.Name + " took " + st.Name + " x" + count + " out of the mag (" + stored.Count + " item(s) left in it)");
             Melty.Pass("mag-taken");
+        }
+
+        /// <summary>The room the game gets (1327): the owner, the mag's name, Meseta, form, level and stats.</summary>
+        byte[] RoomBlock(Character c)
+        {
+            storage.MagStatusOf(c);
+            return RoomFile.Room(c.Name, c.MagName, storage.MagMesetaOf(c), c.MagForm, Storage.MagLevel(c), c.MagStats.ToArray());
+        }
+
+        /// <summary>
+        /// Give item (C2S 130F kind 4, TMyRoomMenuGiveItem's Yes; creator 2026-11-27: 'select an item from our inventory to then feed the mag ... Mag also has
+        /// levels'): one of the bag item goes (off the server's bag and the game's, TakeOffBag) and adds the feed table's points to the mag's stats (100 = a stat
+        /// level, the first four's levels make the mag's level, at most level_max); the game waits for S2C 1312 with the new stats before it plays the feeding.
+        /// A feed that can't be done still gets 1312 with the stats unchanged, so the window never hangs.
+        /// </summary>
+        void MagFeed(Session s, uint id)
+        {
+            var c = s.Character;
+            storage.MagStatusOf(c);
+            var item = c.Items.FirstOrDefault(i => (uint)i.Id == id);
+            int before = Storage.MagLevel(c);
+            string why = item == null ? "it isn't in the server's bag" : item.Equipped != 0 ? "it is equipped" : before >= Generated.MagActs.LevelMax ? "the mag is at level " + before : null;
+            var gains = new int[5];
+            string feedName = "";
+            if (why == null)
+            {
+                gains = storage.MagFeedFor((uint)item.Code, out feedName);
+                for (int i = 0; i < 5; i++) c.MagStats[i] = Math.Min(Generated.MagActs.StatMax, c.MagStats[i] + gains[i]);
+                for (int guard = 0; guard < 8 && Storage.MagLevel(c) > Generated.MagActs.LevelMax; guard++)        // past the top: take the last level back off the stats that went over
+                    for (int i = 3; i >= 0 && Storage.MagLevel(c) > Generated.MagActs.LevelMax; i--) if (gains[i] > 0 && c.MagStats[i] >= 100) c.MagStats[i] = c.MagStats[i] / 100 * 100 - 1;
+                if (item.Count > 1) item.Count--; else c.Items.Remove(item);
+                storage.SaveMagStatus(c);
+                storage.Save(s.Account);
+                TakeOffBag(s, id, 1);
+            }
+            var stats = new byte[20];
+            for (int i = 0; i < 5; i++)
+            {
+                W.U16(stats, i * 4, (ushort)c.MagStats[i]);
+                W.U16(stats, i * 4 + 2, (ushort)gains[i]);
+            }
+            s.Conn.Send(MagFed.Build(s.Lid, s.Gid, 0, (ushort)c.MagForm, stats));
+            if (why != null) { Log.Info(c.Name + " can't feed " + (item?.Name ?? "item " + id.ToString("X8")) + " to the mag: " + why); return; }
+            int after = Storage.MagLevel(c);
+            Log.Info(c.Name + " fed " + item.Name + " to the mag (" + feedName + ": +" + string.Join("/", gains) + "): stats " + string.Join("/", c.MagStats) + ", level " + before + (after != before ? " -> " + after : ""));
+            Melty.Pass("mag-fed");
         }
 
         /// <summary>

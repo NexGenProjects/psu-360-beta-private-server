@@ -33,9 +33,9 @@
       "id": "style",
       "off": 2352,
       "size": 2,
-      "fill": "zero",
-      "purpose": "Room style, 0 to 0x29, read at TMyRoom+2E58",
-      "source": "8236332C",
+      "fill": "mag-form",
+      "purpose": "The mag's form, 0 to 0x28 (TMyRoom+2E58, 82362CB0; 8-12 and 16-40 play their own sound; S2C 1312 changes it). Was taken for the room's style before 0.6.211",
+      "source": "8236332C, 82362CB0, 82365BC8",
       "packet": "1327"
     },
     {
@@ -100,6 +100,24 @@
       "fill": "mag-meseta",
       "purpose": "Meseta kept in the mag's storage (TMyRoom+0x28, read by 822E59B8; the Store window lets in up to 99999999 minus this)",
       "source": "823664B0 (room+0x28 = 1327 +0x80), 82370BB8"
+    },
+    {
+      "id": "mag-level",
+      "packet": "1327",
+      "off": 2316,
+      "size": 2,
+      "fill": "mag-level",
+      "purpose": "The mag's level (TMyRoom+2E34): its four stats' levels added up (each stat's points / 100, 822CF020)",
+      "source": "823664B0 (+0x90C 0x74 bytes to room+0x2E34), 82361B98, 82361BD8"
+    },
+    {
+      "id": "mag-stats",
+      "packet": "1327",
+      "off": 2420,
+      "size": 12,
+      "fill": "mag-stats",
+      "purpose": "The mag's stats (TMyRoom+2E9C): six u16, the four that make its level, a fifth and a sixth, in points (100 = a level)",
+      "source": "82361B98, 82361BD8, 822CF020"
     }
   ]
 }

@@ -1,0 +1,126 @@
+{
+  "about": "What feeding the mag one item gives, by item code prefix (the longest prefix that matches wins; '' is everything else). stat1-stat4 make the mag's level (100 points = 1 level each), stat5 is the mag's fifth value. Seeded into MongoDB '<mongo_db>-Mag-Feeds' / Feeds the first time; after that the database is the host's to change (creator 2026-11-27: Give item). The game itself won't feed synthesis boards (0D) or drinks (0F) (8236E8C8). Starting numbers chosen for 0.6.211, not from the game.",
+  "columns": [
+    "id",
+    "prefix",
+    "name",
+    "stat1",
+    "stat2",
+    "stat3",
+    "stat4",
+    "stat5",
+    "source"
+  ],
+  "rows": [
+    {
+      "id": "weapons",
+      "prefix": "01",
+      "name": "Weapons",
+      "stat1": 0,
+      "stat2": 20,
+      "stat3": 5,
+      "stat4": 0,
+      "stat5": 2,
+      "source": "0.6.211 choice"
+    },
+    {
+      "id": "line-shields",
+      "prefix": "02",
+      "name": "Line Shields",
+      "stat1": 20,
+      "stat2": 0,
+      "stat3": 5,
+      "stat4": 0,
+      "stat5": 2,
+      "source": "0.6.211 choice"
+    },
+    {
+      "id": "medicine",
+      "prefix": "0301",
+      "name": "Medicine",
+      "stat1": 5,
+      "stat2": 0,
+      "stat3": 0,
+      "stat4": 10,
+      "stat5": 3,
+      "source": "0.6.211 choice"
+    },
+    {
+      "id": "consumables",
+      "prefix": "03",
+      "name": "Other consumables",
+      "stat1": 0,
+      "stat2": 0,
+      "stat3": 5,
+      "stat4": 10,
+      "stat5": 2,
+      "source": "0.6.211 choice"
+    },
+    {
+      "id": "disks",
+      "prefix": "04",
+      "name": "Skill disks",
+      "stat1": 0,
+      "stat2": 10,
+      "stat3": 0,
+      "stat4": 10,
+      "stat5": 2,
+      "source": "0.6.211 choice"
+    },
+    {
+      "id": "bullet-disks",
+      "prefix": "05",
+      "name": "Bullet disks",
+      "stat1": 0,
+      "stat2": 5,
+      "stat3": 15,
+      "stat4": 0,
+      "stat5": 2,
+      "source": "0.6.211 choice"
+    },
+    {
+      "id": "technic-disks",
+      "prefix": "06",
+      "name": "Technic disks",
+      "stat1": 0,
+      "stat2": 0,
+      "stat3": 5,
+      "stat4": 15,
+      "stat5": 2,
+      "source": "0.6.211 choice"
+    },
+    {
+      "id": "materials",
+      "prefix": "07",
+      "name": "Materials",
+      "stat1": 5,
+      "stat2": 5,
+      "stat3": 5,
+      "stat4": 5,
+      "stat5": 1,
+      "source": "0.6.211 choice"
+    },
+    {
+      "id": "units",
+      "prefix": "08",
+      "name": "Units",
+      "stat1": 10,
+      "stat2": 0,
+      "stat3": 10,
+      "stat4": 0,
+      "stat5": 2,
+      "source": "0.6.211 choice"
+    },
+    {
+      "id": "everything-else",
+      "prefix": "",
+      "name": "Everything else",
+      "stat1": 3,
+      "stat2": 3,
+      "stat3": 3,
+      "stat4": 3,
+      "stat5": 1,
+      "source": "0.6.211 choice"
+    }
+  ]
+}

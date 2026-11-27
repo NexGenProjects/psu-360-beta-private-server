@@ -1429,6 +1429,12 @@
       "channel": 2,
       "fields": [
         {
+          "name": "Kind",
+          "off": 48,
+          "type": "u16",
+          "value": "read"
+        },
+        {
           "name": "Count",
           "off": 50,
           "type": "u16",
@@ -1457,7 +1463,59 @@
       "client_handler": "823685B4",
       "swap": "82215598",
       "verified": "decomp",
-      "notes": "Store in the mag (TMyRoomMenuItemStockLeave, 823709E0 -> 82368968): +0x30 u16 0, +0x32 u16 how many, +0x3C which storage (0 or 2 the mag's, 1 the shop's), +0x44 the bag item's id, +0x48 its 0x20 bytes. The game puts it in its own storage list (82364A88) and asks again (130D 0x16); no answer is read. The server takes it off its bag and keeps it in the character's mag storage (Lobby.MagStore, MongoDB <mongo_db>-Mag-Storage)."
+      "notes": "Store in the mag (TMyRoomMenuItemStockLeave, 823709E0 -> 82368968): +0x30 u16 0, +0x32 u16 how many, +0x3C which storage (0 or 2 the mag's, 1 the shop's), +0x44 the bag item's id, +0x48 its 0x20 bytes. The game puts it in its own storage list (82364A88) and asks again (130D 0x16); no answer is read. The server takes it off its bag and keeps it in the character's mag storage (Lobby.MagStore, MongoDB <mongo_db>-Mag-Storage). +0x30 is the kind: 0 store (82368968), 4 give to the mag (82369590, TMyRoomMenuGiveItem's Yes: +0x44 the bag id, +0x48 the item, no count: one of it), answered by S2C 1312."
+    },
+    {
+      "id": "mag-fed",
+      "server": "game",
+      "dir": "S2C",
+      "cmd": "1312",
+      "name": "MagFed",
+      "size": 72,
+      "channel": 3,
+      "fields": [
+        {
+          "name": "Lid",
+          "off": 8,
+          "type": "u16",
+          "value": "arg"
+        },
+        {
+          "name": "DestType",
+          "off": 28,
+          "type": "u32be",
+          "value": "0x11300"
+        },
+        {
+          "name": "DestGid",
+          "off": 32,
+          "type": "u32",
+          "value": "arg"
+        },
+        {
+          "name": "Changed",
+          "off": 48,
+          "type": "u16",
+          "value": "arg"
+        },
+        {
+          "name": "Form",
+          "off": 50,
+          "type": "u16",
+          "value": "arg"
+        },
+        {
+          "name": "Stats",
+          "off": 52,
+          "type": "bytes",
+          "value": "arg",
+          "len": 20
+        }
+      ],
+      "client_handler": "82365BC8",
+      "swap": "822157B0",
+      "verified": "decomp",
+      "notes": "The mag ate (answer to C2S 130F kind 4; TMyRoomMenuGiveItem waits in state 3 until it comes, 8236DA28): +0x30 1 when its form changed (then room+0x2E58 = +0x32 and sound 0x2A), +0x32 the form (below 0x29), from +0x34 five pairs of u16 {stat, second}: the stats go to the window and to room+0x2E34/2E9C (822CF020 -> 82361BD8: level = the first four / 100 added up), the seconds (first four, x DAT_8200A90C) to the window's bars."
     },
     {
       "server": "game",
