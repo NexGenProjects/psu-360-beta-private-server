@@ -922,6 +922,8 @@
       "name": "ZoneStart",
       "hold_ms": 1500,
       "block_hold_ms": 2500,
+      "arrive_gap_ms": 3000,
+      "arrive_gap_source": "creator 2026-11-27 on 0.6.217: 'so still an issue but this time on block 1 ... for the mission part'. palette-Heritic.log 14:50:56: TIC's worn Line Shield (0x1002) came apart (state 0, rows 01 then 02; the same item went to junk at a mission start on 2026-11-25 12:04-12:06) when EMMY was taken into Unsafe Passage B block 1 4 ms after the leader (13:50:55.946/.950); TIC's swap to row 2 then took his Twin Powergun off (13:51:02 0105 action 2 only). Block 2, EMMY 14 s later: nothing. A player arriving in a mission block waits until this long after the last arrival there (the leader's load takes ~0.6 s, then hold_ms 1500 before 0236)",
       "blocks_at_start": 1,
       "blocks_at_start_source": "creator 2026-11-27: 'for missions when the party leader starts the mission make it where it loads all of the blocks at the start of the mission by the leader. Because when the leader does not enter block 2 or 3 as the first player it causes a palette weapon issue' (0.6.216: Unsafe Passage C block 3 was built at 12:34:06 when EMMY walked in ahead of the leader TIC)",
       "block_hold_source": "creator 2026-11-16: 'increase load time for mission block to block by 1 second so that way no handshakes are missed' (hold_ms + 1000, mission blocks after the first)",

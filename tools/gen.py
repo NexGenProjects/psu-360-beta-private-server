@@ -107,6 +107,8 @@ def gen_packets():
             out.append('        public const int HoldMs = %d;     // sent this long after the rest of its load' % row['hold_ms'])
         if 'block_hold_ms' in row:
             out.append('        public const int BlockHoldMs = %d;     // a mission block after the first (block to block)' % row['block_hold_ms'])
+        if 'arrive_gap_ms' in row:
+            out.append('        public const int ArriveGapMs = %d;     // a player arriving in a mission block waits this long after the last arrival there' % int(row['arrive_gap_ms']))
         if 'blocks_at_start' in row:
             out.append('        public const bool BlocksAtStart = %s;     // every block of a mission is built when its leader starts it at the counter' % ('true' if int(row['blocks_at_start']) else 'false'))
         if row['dir'] == 'S2C':

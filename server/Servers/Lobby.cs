@@ -121,6 +121,7 @@ namespace PsuServer.Servers
         public Action Emptied;                          // a mission's last player left: its instance goes
         public Func<List<Session>> Mission;             // everyone in this mission, whichever block they're in
         public DateTime Started = DateTime.UtcNow;      // when the mission began, not this block
+        public DateTime LastArrived = DateTime.MinValue;    // when the last player arrived here, or will (GameProtocolServer.WhenBlockFree: packets.json zone-start arrive_gap_ms)
         public List<Session> Players { get { lock (gate) return players.ToList(); } }
         public bool Debug;                              // debug_overlay
         public Func<List<Lobby>> Blocks;                // this mission's blocks, for the score at the clear
@@ -166,6 +167,7 @@ namespace PsuServer.Servers
                 }
                 others = players.ToList();
                 players.Add(s);
+                if (DateTime.UtcNow > LastArrived) LastArrived = DateTime.UtcNow;
             }
             uint gid = s.Gid;
             ushort lid = s.Lid;

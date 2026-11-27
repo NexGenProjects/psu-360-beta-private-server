@@ -1249,12 +1249,37 @@ namespace PsuServer.Servers
         {
             if (s.Mission == null || s.Counter == null || s.Character == null) return;
             var map = ZoneFiles.MapsOf(s.Mission.Quest).First();
-            s.Counter = null;
-            s.Character.Map = "";
-            s.Lobby = CopyOf(map, s.Character, s.Instance, s.Mission);
-            s.Lobby.Enter(s, -1, false);
-            Log.Info(s.Conn.Name + " was taken into " + s.Mission.Title + " with the party");
-            Melty.Pass("entered-mission");
+            var to = CopyOf(map, s.Character, s.Instance, s.Mission);
+            WhenBlockFree(s, to, () =>
+            {
+                if (s.Mission == null || s.Counter == null) return;      // their own game took them in meanwhile
+                s.Counter = null;
+                s.Character.Map = "";
+                s.Lobby = to;
+                s.Lobby.Enter(s, -1, false);
+                Log.Info(s.Conn.Name + " was taken into " + s.Mission.Title + " with the party");
+                Melty.Pass("entered-mission");
+            });
+        }
+
+        /// <summary>
+        /// A player arriving in a mission block waits until packets.json zone-start arrive_gap_ms after the last arrival there, so two games never
+        /// load one block at once (creator 2026-11-27, 0.6.217: TIC's worn Line Shield came apart in block 1 when EMMY was taken in 4 ms after him,
+        /// and his next palette swap took his gun off). The wait is held for them, so a third player waits after the second.
+        /// </summary>
+        void WhenBlockFree(Session s, Lobby to, Action go)
+        {
+            double wait;
+            lock (to) { wait = to.Map.Kind == ZoneFiles.MissionKind ? (to.LastArrived.AddMilliseconds(ZoneStart.ArriveGapMs) - DateTime.UtcNow).TotalMilliseconds : 0; if (wait > 0) to.LastArrived = DateTime.UtcNow.AddMilliseconds(wait); }
+            if (wait <= 0) { go(); return; }
+            string instance = s.Instance;
+            var from = s.Lobby;
+            Log.Info((s.Character?.Name ?? s.Conn.Name) + " waits " + (int)wait + " ms for the player before them to finish loading " + to.Map.Name);
+            System.Threading.Tasks.Task.Delay((int)wait).ContinueWith(_ =>
+            {
+                lock (sessions) if (!sessions.ContainsKey(s.Conn)) return;      // left the game meanwhile
+                lock (s) { if (s.Character == null || s.Instance != instance || s.Lobby != from) return; go(); }
+            });
         }
 
         /// <summary>The party's leader, when it isn't this player and is in a mission this player can follow.</summary>
@@ -1287,16 +1312,20 @@ namespace PsuServer.Servers
             bool sameMission = s.Lobby?.Map.Quest == map.Quest;
             int entry = AreaChange.Entry(p) == 0xFFFF ? -1 : AreaChange.Entry(p);
             if (entry < 0 && s.Counter == null && s.Lobby != null && s.Lobby.Map == map) return;     // a member the server already took in, whose game asks too
-            bool fromCounter = s.Counter != null;
-            s.Counter = null;
-            s.Lobby?.Leave(s, sameMission);
-            s.Character.Map = "";
-            s.Lobby = CopyOf(map, s.Character, s.Instance, s.Mission);
-            s.Lobby.Enter(s, entry, sameMission);
-            if (settings.DebugOverlay) ListSpawns(s);
-            Melty.Pass("entered-mission");
-            if (fromCounter && s.Party != null && s.Party.Leader == s)
-                foreach (var member in Party.Of(s).Where(x => x != s && x.Counter != null && x.Instance == s.Instance)) TakeIntoMission(member);
+            var to = CopyOf(map, s.Character, s.Instance, s.Mission);
+            WhenBlockFree(s, to, () =>
+            {
+                bool fromCounter = s.Counter != null;
+                s.Counter = null;
+                s.Lobby?.Leave(s, sameMission);
+                s.Character.Map = "";
+                s.Lobby = to;
+                s.Lobby.Enter(s, entry, sameMission);
+                if (settings.DebugOverlay) ListSpawns(s);
+                Melty.Pass("entered-mission");
+                if (fromCounter && s.Party != null && s.Party.Leader == s)
+                    foreach (var member in Party.Of(s).Where(x => x != s && x.Counter != null && x.Instance == s.Instance)) TakeIntoMission(member);
+            });
         }
 
         /// <summary>The mission's last door leads home: the mission is over and the player arrives at that lobby's entrance.</summary>

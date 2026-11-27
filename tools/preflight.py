@@ -1171,6 +1171,8 @@ for need in ('save-copy-get', 'save-copy-put', 'stop', 'account-delete'):
 
 # block-to-block loading (0.6.167): longer than the usual hold, with its reason
 for r in packets['rows']:
+    if 'arrive_gap_ms' in r and (not str(r['arrive_gap_ms']).isdigit() or not 0 <= int(r['arrive_gap_ms']) <= 10000 or not r.get('arrive_gap_source')):
+        problems.append('packets / %s / arrive_gap_ms: 0 to 10000 ms, with arrive_gap_source' % r['id'])
     if 'blocks_at_start' in r and (str(r['blocks_at_start']) not in ('0', '1') or not r.get('blocks_at_start_source')):
         problems.append('packets / %s / blocks_at_start: 0 or 1, with blocks_at_start_source' % r['id'])
     if 'block_hold_ms' in r:
