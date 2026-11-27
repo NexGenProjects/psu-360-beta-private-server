@@ -8,6 +8,7 @@ One sheet row -> one generated piece of code:
   photon_arts.json -> one art per row (tools/photon_arts.py)            -> server/Generated/Zones.g.cs
   run_speed.json   -> the run's code and hook (tools/run_patch.py)      -> two more Xenia patch entries
   type_window.json -> the type change window from a talk (tools/type_patch.py) -> three more Xenia patch entries, Counters.TypeWindow*
+  bag_palette.json -> mag take-outs and shop buys stay off the palette (tools/bag_patch.py) -> three more Xenia patch entries
   xenia_launch.json-> one emulator flag per row                        -> server/Generated/XeniaLaunch.g.cs
   xenia_api.json   -> one HTTP route per row                           -> server/Generated/XeniaApi.g.cs
   zones.json       -> one lobby map per row                            -> server/Generated/Zones.g.cs
@@ -58,6 +59,7 @@ import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import run_patch
 import type_patch
+import bag_patch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHEETS = os.path.join(ROOT, 'sheets')
@@ -187,7 +189,7 @@ def gen_systems():
 
 
 def patch_rows():
-    return load('game_patch.json')['rows'] + run_patch.rows(load('run_speed.json')) + type_patch.rows(load('type_window.json'))
+    return load('game_patch.json')['rows'] + run_patch.rows(load('run_speed.json')) + type_patch.rows(load('type_window.json')) + bag_patch.rows(load('bag_palette.json'))
 
 
 def bullet_row(r):
@@ -610,6 +612,7 @@ def gen_room_data():
             '            new Feed { Id = %s, Prefix = %s, Name = %s, Gains = new[] { %d, %d, %d, %d, %d } },' % (cs_str(f['id']), cs_str(f['prefix']), cs_str(f['name']), f['stat1'], f['stat2'], f['stat3'], f['stat4'], f['stat5'])
             for f in load('mag_feeds.json')['rows']] + ['        };',
             '        public const int Capacity = %d, ReadyKind = %d, ReadyDelayMs = %d;' % (ms['capacity'], ms['ready_kind'], ms['ready_delay_ms']),
+            '        public const byte NoPaletteSlot = %d;      // sheets/bag_palette.json: the 0106 Slot a mag take-out carries so the game patch keeps it off the palette' % {r['id']: r['value'] for r in load('bag_palette.json')['rows']}['no_palette_slot'],
             '        public sealed class Act { public string Id, Does; public uint Kind; }',
             '        public static readonly Act[] Rows =', '        {']
     for r in ms['rows']:

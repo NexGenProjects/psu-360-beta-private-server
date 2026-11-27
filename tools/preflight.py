@@ -354,6 +354,22 @@ except SystemExit as e:
     problems.append(str(e))
 except Exception as e:
     problems.append('type_window: the patch does not build (%s)' % e)
+# mag take-outs and shop buys stay off the palette (bag_palette.json): the patch builds, and the beta has what it replaces
+bp = load('bag_palette.json')
+check_columns(bp, 'bag_palette')
+bpv = {r['id']: r['value'] for r in bp['rows']}
+for key in ('code_address', 'bag_add', 'shop_call', 'pickup_call', 'mark_offset', 'slot_offset', 'no_palette_slot'):
+    if key not in bpv or bpv[key] in ('', None):
+        problems.append('bag_palette / %s: missing' % key)
+if not 1 <= bpv.get('no_palette_slot', 0) <= 0x3B:
+    problems.append('bag_palette / no_palette_slot: 1 to 0x3B (82236D90 drops a 0106 with Slot above 0x3B; 0 is every other item)')
+try:
+    import bag_patch
+    bag_patch.rows(bp)
+except SystemExit as e:
+    problems.append(str(e))
+except Exception as e:
+    problems.append('bag_palette: the patch does not build (%s)' % e)
 pe = os.path.join(os.path.expanduser('~'), 'psu-work', 'xex', 'psu_demo.pe')
 if os.path.exists(pe):
     import struct
@@ -370,7 +386,18 @@ if os.path.exists(pe):
             problems.append('type_window / code_address, flag_address: not free in the game')
     except (KeyError, ValueError, TypeError) as e:
         problems.append('type_window: bad value (%s)' % e)
-class_jobs = {r['job'] for r in load('class_stats.json')['rows']}
+    try:
+        for k, want in bag_patch.original_words(bpv).items():
+            if word(int(bpv[k], 16)) != want:
+                problems.append('bag_palette / %s: the game has %08X there, not bl %s' % (k, word(int(bpv[k], 16)), bpv['bag_add']))
+        code = int(bpv['code_address'], 16)
+        if any(word(a) for a in range(code, code + bag_patch.SIZE, 4)):
+            problems.append('bag_palette / code_address: not free in the game')
+        if code < int(twv['code_address'], 16) + 0x100 and code + bag_patch.SIZE > int(twv['code_address'], 16):
+            problems.append('bag_palette / code_address: overlaps the type change window code')
+    except (KeyError, ValueError, TypeError, NameError) as e:
+        problems.append('bag_palette: bad value (%s)' % e)
+class_jobs ={r['job'] for r in load('class_stats.json')['rows']}
 cap_jobs = {r['job'] for r in load('art_caps.json')['rows']}
 rank_jobs = {r['job'] for r in load('weapon_ranks.json')['rows']}
 if any(r['first_pick'] for r in picks['rows']) and not any(r['list'] == 'classes' and r['open'] for r in counters['rows']):

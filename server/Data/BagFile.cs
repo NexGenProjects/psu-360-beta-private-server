@@ -377,6 +377,32 @@ namespace PsuServer.Data
             return b;
         }
 
+        /// <summary>
+        /// An item that just came out of the mag or a shop stays off the palette (creator 2026-11-27: 'weapons, armor and medicine should not be auto
+        /// equiped'; sheets/bag_palette.json): its id leaves the saved weapon rows (0xFFFFFFFF, an empty row), and when it is the bag's only one of its
+        /// kind its code leaves the saved medicine rows, so the next bag doesn't put it on the palette (the game patch keeps it off until then).
+        /// The item is never worn either. Returns true when the saved palette changed.
+        /// </summary>
+        public static bool KeepOffPalette(Character c, BagItem item)
+        {
+            item.Equipped = 0;
+            item.OffPalette = 1;      // FillPalette passes it over until the player puts it on (ClearOffPalette)
+            if (c.Palette.Length == 0) return false;
+            var palette = System.Convert.FromBase64String(c.Palette);
+            if (palette.Length < PaletteListBytes * 3) return false;
+            bool changed = false;
+            for (int row = 0; row < PaletteRows; row++)
+            {
+                for (int list = 0; list < 2; list++)
+                    if (R.U32(palette, list * PaletteListBytes + row * 4) == (uint)item.Id) { W.U32(palette, list * PaletteListBytes + row * 4, 0xFFFFFFFF); changed = true; }
+                int at = PaletteListBytes * 2 + row * 4;
+                uint code = (uint)(palette[at] << 24 | palette[at + 1] << 16 | palette[at + 2] << 8 | palette[at + 3]);
+                if (code != 0 && code == (uint)item.Code && !c.Items.Any(i => i != item && i.Code == item.Code)) { W.U32(palette, at, 0); changed = true; }
+            }
+            if (changed) c.Palette = System.Convert.ToBase64String(palette);
+            return changed;
+        }
+
         /// <summary>One bit per palette row this item sits on.</summary>
         static byte PaletteMark(byte[] palette, uint id)
         {
@@ -415,12 +441,29 @@ namespace PsuServer.Data
                 rows.Add(row + 1);
             }
             c.Palette = System.Convert.ToBase64String(palette);
+            if (rows.Count > 0) item.OffPalette = 0;      // the player put it on: FillPalette may keep it there
             return rows.Count == 0 ? "on no row" : "on row " + string.Join(", ", rows) + (list == 1 ? " (left hand)" : "");
         }
 
         public static void SetPalette(Character c, byte[] right, byte[] left, byte[] items)
         {
             c.Palette = System.Convert.ToBase64String(right.Concat(left).Concat(items).ToArray());
+            ClearOffPalette(c);
+        }
+
+        /// <summary>An item the player put on the palette themselves is theirs to keep there: its OffPalette mark goes (KeepOffPalette).</summary>
+        public static void ClearOffPalette(Character c)
+        {
+            if (c.Palette.Length == 0) return;
+            var palette = System.Convert.FromBase64String(c.Palette);
+            if (palette.Length < PaletteListBytes * 3) return;
+            foreach (var item in c.Items.Where(i => i.OffPalette != 0))
+                for (int row = 0; row < PaletteRows; row++)
+                {
+                    bool weapon = R.U32(palette, row * 4) == (uint)item.Id || R.U32(palette, PaletteListBytes + row * 4) == (uint)item.Id;
+                    bool healer = item.Type != WeaponType && R.U32Be(palette, PaletteListBytes * 2 + row * 4) == (uint)item.Code;
+                    if (weapon || healer) { item.OffPalette = 0; break; }
+                }
         }
 
         /// <summary>
@@ -474,7 +517,7 @@ namespace PsuServer.Data
             var put = new List<string>();
             bool any = Enumerable.Range(0, PaletteRows).Any(r => Mine(At(0, r)) || Mine(At(1, r)));
             if (!any)
-                foreach (var w in weapons.Where(w => w.Equipped != 0))
+                foreach (var w in weapons.Where(w => w.Equipped != 0 && w.OffPalette == 0))
                 {
                     int list = Hand((uint)w.Code) == LeftHand ? 1 : 0;
                     if (Mine(At(list, 0))) continue;
@@ -482,7 +525,7 @@ namespace PsuServer.Data
                     put.Add(w.Name);
                 }
             var onPalette = new HashSet<long>(weapons.Where(w => Enumerable.Range(0, PaletteRows).Any(r => At(0, r) == (uint)w.Id || At(1, r) == (uint)w.Id)).Select(w => w.Code));
-            var waiting = weapons.Where(w => !onPalette.Contains(w.Code)).GroupBy(w => w.Code).Select(g => g.OrderByDescending(w => w.Equipped).First())
+            var waiting = weapons.Where(w => w.OffPalette == 0 && !onPalette.Contains(w.Code)).GroupBy(w => w.Code).Select(g => g.OrderByDescending(w => w.Equipped).First())
                                  .OrderBy(w => weapons.IndexOf(w)).ToList();
             for (int row = 0; row < PaletteRows && waiting.Count > 0; row++)
             {
@@ -499,6 +542,7 @@ namespace PsuServer.Data
                 foreach (var item in c.Items)
                 {
                     if (at >= PaletteRows) break;
+                    if (item.OffPalette != 0) continue;      // bought or taken out of the mag: the player puts it on
                     string hex = ((uint)item.Code).ToString("x8");
                     if (!Generated.Systems.PwStarterHealers.Any(p => hex.StartsWith(p))) continue;
                     if (Enumerable.Range(0, at).Any(r => R.U32Be(palette, PaletteListBytes * 2 + r * 4) == (uint)item.Code)) continue;

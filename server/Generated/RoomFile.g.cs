@@ -58,6 +58,7 @@ namespace PsuServer.Generated
             new Feed { Id = "everything-else", Prefix = "", Name = "Everything else", Gains = new[] { 3, 3, 3, 3, 1 } },
         };
         public const int Capacity = 300, ReadyKind = 18, ReadyDelayMs = 1000;
+        public const byte NoPaletteSlot = 1;      // sheets/bag_palette.json: the 0106 Slot a mag take-out carries so the game patch keeps it off the palette
         public sealed class Act { public string Id, Does; public uint Kind; }
         public static readonly Act[] Rows =
         {

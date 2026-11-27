@@ -1,0 +1,54 @@
+{
+  "sheet": "bag_palette",
+  "about": "Items taken out of the mag or bought in a shop don't go onto the palette by themselves (creator 2026-11-27: 'for weapons when players are taking them out of mags or shops weapons, armor and medicine should not be auto equiped'). The game's bag add (8224B360) links a new medicine (item type 3, 0x0C, 0x11: 823DEBA8) to the item palette when that medicine's code is already on it (823DD230), setting the item's +0x23; seen 0.6.214 (palette-Mams.log 07:36:38: the Monomate 74F2 and Dimate 7504 taken out came in marked 01). Weapons and armor are never marked by the game or the server on arrival. The patch sends two calls of the bag add through code that clears +0x23 afterwards: the shop's bought item (8223A268, always) and a server-given item (0106 action 0xB, 82237888) only when the message's Slot byte (+0x34, unused by 0xB, must stay at most 0x3B for 82236D90) is no_palette_slot, which the server sets for mag take-outs (Lobby.MagTake). Mission rewards, a sold stack's rest and bag put-backs keep the game's own way. The bag load (8222CC38) keeps linking, so a medicine put on the palette by the player stays there. tools/bag_patch.py builds the rows; the server also drops a new medicine's code from the saved palette (BagFile.DropFromPalette) so the next room load doesn't link it either. Weapons: the server marks a new bought or mag item OffPalette (BagItem, saved as offPalette), and BagFile.FillPalette (which fills empty rows with the bag's other weapons at every bag, creator 2026-11-19) passes it over until the player puts it on (0109 or 0105 action 4 clears the mark).",
+  "columns": [
+    "id",
+    "value",
+    "meaning",
+    "source"
+  ],
+  "rows": [
+    {
+      "id": "code_address",
+      "value": "0x82706800",
+      "meaning": "Where the two pieces of code go: in the free code space the type change window's code also uses (it sits at 82706100, under 0x100 bytes)",
+      "source": "827060C4 .. 82707000 all zero in psu_demo.pe (type_patch.py SIZE); 82706800 .. 82706900 checked zero"
+    },
+    {
+      "id": "bag_add",
+      "value": "0x8224B360",
+      "meaning": "The game's bag add: (bag, item), returns the slot or 0x3C when full; links a medicine to the palette",
+      "source": "8224B360, +0x23 = 1 when 823DD230 finds the code on the palette"
+    },
+    {
+      "id": "shop_call",
+      "value": "0x8223A384",
+      "meaning": "The shop's bought item goes into the bag here (bl 8224B360); the item is in r31",
+      "source": "8223A268 (ShopReply kind 2): 8223A370 or. r31,r3,r3 then 8223A380 or r4,r31,r31"
+    },
+    {
+      "id": "pickup_call",
+      "value": "0x822378F0",
+      "meaning": "A server-given item (0106 action 0xB) goes into the bag here (bl 8224B360); the item is in r31, the message in r29",
+      "source": "82237888: 82237898 or r29,r4,r4 (the message), 822378E0 or. r31,r3,r3 (the item)"
+    },
+    {
+      "id": "mark_offset",
+      "value": 35,
+      "meaning": "The item's byte that says it is the palette's medicine (+0x23), cleared after the add",
+      "source": "8224B360 stb +0x23; 8222CD04 the bag load writes it from the bag's mark"
+    },
+    {
+      "id": "slot_offset",
+      "value": 52,
+      "meaning": "The 0106 message's Slot byte (+0x34), which action 0xB doesn't read",
+      "source": "packets.json item-pick-reply Slot at 52; 82236D90 only checks it is at most 0x3B"
+    },
+    {
+      "id": "no_palette_slot",
+      "value": 1,
+      "meaning": "The Slot value the server sends with a mag take-out so the item stays off the palette",
+      "source": "any value 1 .. 0x3B; 0 is what every other server-given item sends"
+    }
+  ]
+}

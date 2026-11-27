@@ -932,6 +932,7 @@ namespace PsuServer.Servers
             if (type == BagFile.WeaponType || type == BagFile.LineType || type == BagFile.UnitType) count = 1;
             long cost = (long)item.Price * count;
             uint id = (uint)BagFile.NewId(s.Character);
+            int before = s.Character.Items.Count;
             if (s.Character.Meseta < cost || !BagFile.Add(s.Character, id, item.Code, item.Name, count, out var into))
             {
                 ShopRefuse(s, ShopBuy, (uint)index);
@@ -939,6 +940,7 @@ namespace PsuServer.Servers
                 return;
             }
             s.Character.Meseta -= cost;
+            if (s.Character.Items.Count > before) BagFile.KeepOffPalette(s.Character, into);      // a new item, off the palette (the game patch keeps the game's side off, bag_palette.json)
             var tail = new byte[BagFile.ItemBytes + BagFile.FullDetailBytes];
             W.Bytes(tail, 0, BagFile.ItemBlock((uint)into.Id, item.Code, count), BagFile.ItemBytes);
             W.Bytes(tail, BagFile.ItemBytes, BagFile.FullDetail(item.Code, item.Name), BagFile.FullDetailBytes);
@@ -1204,10 +1206,18 @@ namespace PsuServer.Servers
                 if (count >= st.Count && BagFile.StackMax((uint)st.Code) <= 1)
                 {
                     if (c.Items.Count >= BagFile.MaxItems) why = "the bag is full";
-                    else { st.Id = BagFile.NewId(c); c.Items.Add(st); stored.Remove(st); block = BagFile.HeldBlock(c, st); }
+                    else { st.Id = BagFile.NewId(c); c.Items.Add(st); stored.Remove(st); BagFile.KeepOffPalette(c, st); block = BagFile.HeldBlock(c, st); }
                 }
-                else if (!BagFile.Add(c, (uint)BagFile.NewId(c), (uint)st.Code, st.Name, count, out var into)) why = "the bag has no room for it";
-                else { st.Count -= count; if (st.Count <= 0) stored.Remove(st); block = BagFile.ItemBlock((uint)into.Id, (uint)st.Code, count); }
+                else
+                {
+                    int before = c.Items.Count;
+                    if (!BagFile.Add(c, (uint)BagFile.NewId(c), (uint)st.Code, st.Name, count, out var into)) why = "the bag has no room for it";
+                    else
+                    {
+                        if (c.Items.Count > before) BagFile.KeepOffPalette(c, into);      // a new stack, off the palette; onto a stack it is where that stack is
+                        st.Count -= count; if (st.Count <= 0) stored.Remove(st); block = BagFile.ItemBlock((uint)into.Id, (uint)st.Code, count);
+                    }
+                }
             }
             if (why != null)
             {
@@ -1216,8 +1226,9 @@ namespace PsuServer.Servers
             }
             storage.SaveMagItems(c, stored);
             storage.Save(s.Account);
-            // into the game's bag as a picked-up item arrives (ItemPickReply action 0xB, as GiveItem and PutBack do), no room reload
-            s.Conn.Send(ItemPickReply.Build(s.Lid, s.Gid, s.Gid, s.Lid, 0, ActToBag, PickOne, 0, block, BagFile.FullDetail((uint)st.Code, st.Name)));
+            // into the game's bag as a picked-up item arrives (ItemPickReply action 0xB, as GiveItem and PutBack do), no room reload; its Slot asks the
+            // game patch to keep it off the palette (bag_palette.json, creator 2026-11-27: taken out of the mag, not auto equipped)
+            s.Conn.Send(ItemPickReply.Build(s.Lid, s.Gid, s.Gid, s.Lid, MagActs.NoPaletteSlot, ActToBag, PickOne, 0, block, BagFile.FullDetail((uint)st.Code, st.Name)));
             Log.Info(c.Name + " took " + st.Name + " x" + count + " out of the mag (" + stored.Count + " item(s) left in it)");
             Melty.Pass("mag-taken");
         }
