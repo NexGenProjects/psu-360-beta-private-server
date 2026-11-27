@@ -28,6 +28,7 @@ namespace PsuServer.Servers
         public Func<string, string> SaveCopies; // psu/save-copy GET: the signed copies of the players playing from this address (save_rules.json)
         public Func<string, string, int> TakeCopies;
         public Func<string, string, bool> PaletteNotes;
+        public Func<string, double> SpeedOf;                // psu/speed GET: address -> that PC's player's speed, m/s (speed_meter.json)
         public Func<string, string, int> BagCheck;          // psu/bag-check POST: the item ids a game holds, address -> how many were put back    // psu/palette-watch POST: body, address -> kept (palette_watch.json)   // psu/save-copy POST: body, address -> how many copies carry this server's signature
         public Func<bool> StopAsked;
         public Func<string, int?, string> DeleteAccount;   // psu/account-delete: xuid, slot (null = the whole account) -> what was done (this PC only)
@@ -155,6 +156,7 @@ namespace PsuServer.Servers
                        .Replace("{game_patch}", Generated.GamePatch.TomlBase64);
             // after the shared words above, so nothing in a player's save is ever taken for one of them
             if (route.Id == "save-copy-get") text = text.Replace("{save_copies}", SaveCopies != null ? SaveCopies(remote) : "{\"copies\":[]}");
+            else if (route.Id == "speed") text = text.Replace("{speed}", (SpeedOf != null ? SpeedOf(remote) : 0).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture));
             else if (route.Id == "bag-check") text = text.Replace("{bag_put_back}", (BagCheck != null ? BagCheck(body, remote) : 0).ToString());
             else if (route.Id == "palette-watch") text = text.Replace("{palette_kept}", PaletteNotes != null && PaletteNotes(body, remote) ? "true" : "false");
             else if (route.Id == "save-copy-put") text = text.Replace("{copies_taken}", (TakeCopies != null ? TakeCopies(body, remote) : 0).ToString());

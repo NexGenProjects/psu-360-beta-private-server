@@ -32,6 +32,7 @@ namespace GameLauncher
         LocalUpdateCheck updateCheck;
         System.Threading.Timer copyTimer;       // the signed copies of this PC's characters, every CopyEverySeconds while the game runs (save_rules.json)
         string copyServer;
+        SpeedMeter speedMeter;                  // the run speed box over the game window (speed_meter.json)
         PaletteWatch paletteWatch;              // the palette recorder: this game's palette, read from its memory, to the server's log (palette_watch.json)
         long logAt = -1;
 
@@ -242,6 +243,7 @@ namespace GameLauncher
                 int every = PsuServer.Generated.Systems.CopyEverySeconds * 1000;
                 copyTimer = new System.Threading.Timer(_ => SaveCopies.Take(server), null, every, every);
                 paletteWatch = PaletteWatch.Start(game, server);
+                speedMeter = SpeedMeter.Start(game, server);
                 game.EnableRaisingEvents = true;
                 game.Exited += (o, e) => BeginInvoke((Action)GameClosed);
                 status.Text = what;
@@ -273,6 +275,8 @@ namespace GameLauncher
             copyTimer = null;
             paletteWatch?.Stop();
             paletteWatch = null;
+            speedMeter?.Stop();
+            speedMeter = null;
             if (lastOnce && copyServer != null)
             {
                 int kept = SaveCopies.Take(copyServer);

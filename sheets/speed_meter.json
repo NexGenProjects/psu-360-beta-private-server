@@ -1,0 +1,72 @@
+{
+ "sheet": "speed_meter",
+ "about": "The run speed box (creator 2026-11-27). The server works out each player's speed from the positions their game sends (0503 +0x44, a stop 0514 = 0) and answers GET psu/speed for the asking PC's player; that PC's Game Launcher shows it in a small box at the bottom right of its game window, only while the game window is in front, and the box never takes clicks. One row = one setting, generated into Systems.Sm*.",
+ "columns": [
+  "id",
+  "value",
+  "meaning",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "enabled",
+   "value": 1,
+   "meaning": "1: the Game Launcher shows the speed box over its game; 0: off",
+   "source": "creator 2026-11-27: 'For the game clients at the bottom right have it where it shows the current run speed that player is going. For example it would show 5M/S for 5 meters per second'"
+  },
+  {
+   "id": "poll_ms",
+   "value": 250,
+   "meaning": "How often the Game Launcher asks the server for its player's speed (the game sends its position about every 250 ms)",
+   "source": "0503 every ~0.25 s while moving (server log 2026-11-27)"
+  },
+  {
+   "id": "units_per_meter",
+   "value": 10,
+   "meaning": "Game units in one meter: the speed shown is game units per second / this",
+   "source": "server reading: a normal run is ~58.7 units/s and the full EVP run ~87 (log 2026-11-27 14:16, 0503 positions), i.e. 5.9 and 8.7 m/s if a unit is 10 cm; the beta has no unit of its own"
+  },
+  {
+   "id": "smooth_samples",
+   "value": 3,
+   "meaning": "The speed is the average over this many last steps, so it doesn't flicker",
+   "source": "our choice"
+  },
+  {
+   "id": "stop_after_ms",
+   "value": 600,
+   "meaning": "No step for this long (or a stop, 0514) and the speed shows 0",
+   "source": "our choice: 0503 comes every ~250 ms while moving"
+  },
+  {
+   "id": "max_gap_ms",
+   "value": 1000,
+   "meaning": "Two positions further apart in time than this start a fresh measurement (a load, a warp)",
+   "source": "our choice"
+  },
+  {
+   "id": "right_px",
+   "value": 24,
+   "meaning": "The box's distance from the game window's right edge, in pixels",
+   "source": "creator 2026-11-27: 'For the game clients at the bottom right have it where it shows the current run speed that player is going. For example it would show 5M/S for 5 meters per second'"
+  },
+  {
+   "id": "bottom_px",
+   "value": 24,
+   "meaning": "The box's distance from the game window's bottom edge, in pixels",
+   "source": "creator 2026-11-27: 'For the game clients at the bottom right have it where it shows the current run speed that player is going. For example it would show 5M/S for 5 meters per second'"
+  },
+  {
+   "id": "font_size",
+   "value": 16,
+   "meaning": "The text size, in points",
+   "source": "our choice"
+  },
+  {
+   "id": "text_format",
+   "value": "{0:0.0} M/S",
+   "meaning": "How the speed is written ({0} is meters per second)",
+   "source": "creator 2026-11-27: 'For the game clients at the bottom right have it where it shows the current run speed that player is going. For example it would show 5M/S for 5 meters per second'"
+  }
+ ]
+}

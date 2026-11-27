@@ -31,5 +31,10 @@ namespace PsuServer.Generated
         public static readonly string[] PwStarterHealers = { "030100", "030101", "030102", "030200" };
         public const bool PwServerFills = false, PwServerHolds = false;      // the server puts things on the palette / in hand (creator 2026-11-27: only players do)
         public const bool PwStarterPalette = true;      // a character whose palette was never set gets one, once (palette_watch.json starter-palette)
+        /// <summary>sheets/speed_meter.json: the run speed box (server measures, Game Launcher shows).</summary>
+        public const bool SmEnabled = true;
+        public const int SmPollMs = 250, SmSmoothSamples = 3, SmStopAfterMs = 600, SmMaxGapMs = 1000, SmRightPx = 24, SmBottomPx = 24;
+        public const double SmUnitsPerMeter = 10.0, SmFontSize = 16.0;
+        public const string SmTextFormat = "{0:0.0} M/S";
     }
 }

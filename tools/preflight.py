@@ -14,7 +14,7 @@ import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHEETS = os.path.join(ROOT, 'sheets')
-PLACEHOLDERS = {'{server}', '{patch_port}', '{login_port}', '{api_port}', '{title}', '{client_ip}', '{server_ip}', '{player}', '{in_lobby}', '{game_patch}', '{save_copies}', '{copies_taken}', '{palette_kept}', '{bag_put_back}', '{stopping}', '{account_deleted}'}
+PLACEHOLDERS = {'{server}', '{patch_port}', '{login_port}', '{api_port}', '{title}', '{client_ip}', '{server_ip}', '{player}', '{in_lobby}', '{game_patch}', '{save_copies}', '{copies_taken}', '{palette_kept}', '{bag_put_back}', '{speed}', '{stopping}', '{account_deleted}'}
 TYPES = {'u8': 1, 'u16': 2, 'u32': 4, 'u16be': 2, 'u32be': 4, 'f32': 4}
 problems = []
 
@@ -1032,6 +1032,16 @@ if '' not in {r['prefix'] for r in mf['rows']}:
 for r in mf.get('old_seed', []):
     if not all(k in r for k in ('id', 'prefix', 'name', 'stat1', 'stat2', 'stat3', 'stat4', 'stat5')):
         problems.append('mag_feeds / old_seed / %s: needs id, prefix, name, stat1-5' % r.get('id'))
+smt = load('speed_meter.json')
+check_columns(smt, 'speed_meter')
+smv = {r['id']: r['value'] for r in smt['rows']}
+for k, lo_, hi_ in (('enabled', 0, 1), ('poll_ms', 50, 5000), ('smooth_samples', 1, 20), ('stop_after_ms', 100, 10000), ('max_gap_ms', 100, 10000), ('right_px', 0, 2000), ('bottom_px', 0, 2000), ('font_size', 6, 72), ('units_per_meter', 0.01, 1000)):
+    if not isinstance(smv.get(k), (int, float)) or not lo_ <= smv[k] <= hi_:
+        problems.append('speed_meter / %s: a number %s to %s' % (k, lo_, hi_))
+if '{0' not in str(smv.get('text_format', '')):
+    problems.append('speed_meter / text_format: needs {0} for the speed')
+if 'speed' not in {r['id'] for r in load('xenia_api.json')['rows']}:
+    problems.append('speed_meter: xenia_api.json has no speed route')
 mev = load('mag_evolution.json')
 check_columns(mev, 'mag_evolution')
 reach = {0}
