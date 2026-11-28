@@ -50,3 +50,5 @@ stat -c "%s" "$ZIP"
 sha256sum "$ZIP"
 # keep the project map current (code only, no LLM); never fails the build
 G="$HOME/.local/bin/graphify.exe"; [ -x "$G" ] && ("$G" update . >/dev/null 2>&1 && echo "graph refreshed" || echo "graph refresh skipped") || true
+# the Game Launcher's update folder (sheets/launcher_update.json): signed with this PC's update key when it has one; upload dist/update/<version>/
+[ -f "$LOCALAPPDATA/PSUPrivateServer/update-signing-key.json" ] && python -I tools/update_sign.py build "$ZIP" || echo "no update key on this PC: update folder not built"

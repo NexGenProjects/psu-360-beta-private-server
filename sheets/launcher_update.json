@@ -1,0 +1,60 @@
+{
+ "sheet": "launcher_update",
+ "about": "The Game Launcher's updates (creator 2026-11-27). When it opens, the launcher reads base_url + manifest and its signature; if the signature is this project's, every listed file whose SHA-256 differs from the one in the game folder is downloaded, checked and put in place (files in use are renamed old_suffix first), and the launcher restarts itself when it was one of them. A server that can't be reached, or a list that isn't signed, changes nothing. Nothing outside the game folder is ever written. One row = one setting, generated into Systems.Lu*.",
+ "columns": [
+  "id",
+  "value",
+  "meaning",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "enabled",
+   "value": 1,
+   "meaning": "1: the Game Launcher checks for updates each time it opens; 0: never",
+   "source": "creator 2026-11-27: 'Please have it to where the launcher downloads updates from server. Server IP: 167.172.113.251 File Folder where the files will be updating from /Launcher/Update Files'"
+  },
+  {
+   "id": "base_url",
+   "value": "http://167.172.113.251/Launcher/Update%20Files/",
+   "meaning": "Where the update folder is shared on the web: manifest.json, manifest.sig and the files, laid out as they sit in the game folder",
+   "source": "creator 2026-11-27: 'Please have it to where the launcher downloads updates from server. Server IP: 167.172.113.251 File Folder where the files will be updating from /Launcher/Update Files'; 2026-11-27 the machine answered only remote logins (port 22), not the web (80/443 closed), so it has to share that folder on the web first"
+  },
+  {
+   "id": "manifest",
+   "value": "manifest.json",
+   "meaning": "The list of files (path in the game folder, size, SHA-256) and the version",
+   "source": "tools/update_sign.py build"
+  },
+  {
+   "id": "signature",
+   "value": "manifest.sig",
+   "meaning": "The list signed with this PC's update key (RSA 2048, PKCS#1 v1.5, SHA-256, hex); a launcher takes nothing whose list isn't signed",
+   "source": "tools/update_sign.py: so nobody between the server and a player can slip in a file"
+  },
+  {
+   "id": "timeout_seconds",
+   "value": 15,
+   "meaning": "How long a download may take before the launcher gives up and carries on with what it has",
+   "source": "our choice"
+  },
+  {
+   "id": "public_key_n",
+   "value": "c6935161b28a8a6d16599c892b59391bf80dfe79f7cdbe8d90657ca251a4a970d0c9c55a933de53e65a94dcdcd0c01f7bce7e9db6012d9cec50f7a07da295c82ffe71970e6d13cd66601ea54f41ab4119ab3235cde047825d565ac388617f74e94e0957e5b25f376be6d919cf450b4026ad896a6c6d900ab700d0c4c28596924efc81738c536b31c67ec1e8dc6db19c62c0b6fe3a708eb3126dafa093ddebd2ea3c0d69d8613ebfc88064f2267ffe52ead7dc129e96b89d5a24782dc072e62706bb7dc43a07df7c8be57162e50c171c6f566c4f3729bfa18ffae2cd5ef1f1e77aa36110fbe668d3e7024026ff14af42e8d4a98c204932c5f6136e10c63ebd0cf",
+   "meaning": "The update key's public half (modulus, hex); written by tools/update_sign.py keygen",
+   "source": "tools/update_sign.py keygen (the private half stays on the creator's PC)"
+  },
+  {
+   "id": "public_key_e",
+   "value": "10001",
+   "meaning": "The update key's public exponent (hex)",
+   "source": "tools/update_sign.py keygen"
+  },
+  {
+   "id": "old_suffix",
+   "value": ".old",
+   "meaning": "A file in use (the launcher itself) is renamed with this and replaced; the old copy is deleted at the next start",
+   "source": "Windows lets a running program be renamed, not overwritten"
+  }
+ ]
+}

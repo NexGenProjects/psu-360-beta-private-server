@@ -1052,6 +1052,17 @@ _xr = load('xenia_api.json')['rows']
 _star = [k for k, r in enumerate(_xr) if r['path'] == '*']
 if _star and any(r['path'] != '*' for r in _xr[_star[0]:]):
     problems.append('xenia_api: a route after a catch-all (*) route is never reached (the first match wins): %s' % [r['id'] for r in _xr[_star[0]:] if r['path'] != '*'])
+lut = load('launcher_update.json')
+check_columns(lut, 'launcher_update')
+luv = {r['id']: r['value'] for r in lut['rows']}
+if luv.get('enabled') not in (0, 1):
+    problems.append('launcher_update / enabled: 0 or 1')
+if not re.match(r'^https?://[^/ ]+/(.*/)?$', str(luv.get('base_url', ''))):
+    problems.append('launcher_update / base_url: a web address ending in / (spaces written %20)')
+if luv.get('enabled') and not re.match(r'^[0-9a-f]{500,}$', str(luv.get('public_key_n', ''))):
+    problems.append('launcher_update / public_key_n: empty or short; run tools/update_sign.py keygen')
+if not isinstance(luv.get('timeout_seconds'), int) or not 2 <= luv['timeout_seconds'] <= 300:
+    problems.append('launcher_update / timeout_seconds: 2 to 300')
 mev = load('mag_evolution.json')
 check_columns(mev, 'mag_evolution')
 reach = {0}

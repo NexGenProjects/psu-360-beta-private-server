@@ -19,7 +19,7 @@ namespace GameLauncher
         public static readonly Color Back = Color.FromArgb(24, 28, 38), Panel = Color.FromArgb(36, 42, 56), Accent = Color.FromArgb(64, 150, 230), Text1 = Color.FromArgb(230, 234, 242), Text2 = Color.FromArgb(150, 160, 178);
 
         readonly Store store = Store.Load();
-        readonly Button serverBtn, playBtn, joinBtn, stopBtn, gear;
+        readonly Button serverBtn, playBtn, joinBtn, stopBtn, gear, updateBtn;
         readonly TextBox address = new TextBox();
         readonly Label status = new Label();
         readonly TextBox log = new TextBox();
@@ -54,6 +54,12 @@ namespace GameLauncher
             gear = Flat("⚙", new Rectangle(620, 18, 42, 42), Panel);
             gear.Font = new Font("Segoe UI Symbol", 18f);
             new ToolTip().SetToolTip(gear, "Settings");
+            // Update game files (sheets/launcher_update.json, creator 2026-11-27: 'an option to update game files ... and allows them to download the files')
+            updateBtn = Flat("Update game files", new Rectangle(452, 18, 158, 42), Panel);
+            updateBtn.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold);
+            updateBtn.Visible = PsuServer.Generated.Systems.LuEnabled;
+            new ToolTip().SetToolTip(updateBtn, "Downloads the newest game files from the update server");
+            Updater.CleanOld();
 
             serverBtn = Flat("Start server", new Rectangle(22, 96, 200, 64), Panel);
             playBtn = Flat("Play", new Rectangle(240, 96, 200, 64), Accent);
@@ -89,7 +95,7 @@ namespace GameLauncher
             log.Multiline = true; log.ReadOnly = true; log.ScrollBars = ScrollBars.Vertical;
             log.BackColor = Color.FromArgb(16, 18, 26); log.ForeColor = Text2; log.BorderStyle = BorderStyle.None;
             log.Font = new Font("Consolas", 8.5f);
-            Controls.AddRange(new Control[] { title, sub, gear, serverBtn, playBtn, serverHint, playHint, simBox, simCount, simLabel, simHint, joinLabel, address, joinBtn, stopBtn, status, log });
+            Controls.AddRange(new Control[] { title, sub, gear, updateBtn, serverBtn, playBtn, serverHint, playHint, simBox, simCount, simLabel, simHint, joinLabel, address, joinBtn, stopBtn, status, log });
 
             serverBtn.Click += (o, e) => StartServerOnly();
             playBtn.Click += (o, e) => Play();
@@ -97,8 +103,36 @@ namespace GameLauncher
             address.KeyDown += (o, e) => { if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; Join(); } };
             stopBtn.Click += (o, e) => StopAll();
             gear.Click += (o, e) => { using (var f = new SettingsForm(store)) f.ShowDialog(this); };
+            updateBtn.Click += (o, e) => UpdateGameFiles();
             tail.Tick += (o, e) => TailServerLog();
             FormClosing += OnClosingAsked;
+        }
+
+        /// <summary>The Update game files button: downloads what the update server's signed list has newer, then restarts the launcher if it was one of them.</summary>
+        void UpdateGameFiles()
+        {
+            if (game != null && !game.HasExited) { status.Text = "Close the game first, then update."; return; }
+            Busy(true);
+            stopBtn.Enabled = false;
+            updateBtn.Enabled = false;
+            status.Text = "Checking for updates…";
+            new System.Threading.Thread(() =>
+            {
+                var r = Updater.Run(line => { try { BeginInvoke((Action)(() => Say(line))); } catch { } });
+                BeginInvoke((Action)(() =>
+                {
+                    status.Text = r.Note;
+                    Say(r.Note);
+                    updateBtn.Enabled = true;
+                    Busy(false);
+                    if (r.LauncherChanged)
+                    {
+                        MessageBox.Show(this, "The Game Launcher was updated. It will open again now.", "PSU Game Launcher");
+                        System.Diagnostics.Process.Start(Application.ExecutablePath);
+                        Close();
+                    }
+                }));
+            }) { IsBackground = true }.Start();
         }
 
         static Button Flat(string text, Rectangle r, Color back)

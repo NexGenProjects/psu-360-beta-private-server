@@ -9,6 +9,7 @@ One sheet row -> one generated piece of code:
   run_speed.json   -> the run's code and hook (tools/run_patch.py)      -> two more Xenia patch entries
   type_window.json -> the type change window from a talk (tools/type_patch.py) -> three more Xenia patch entries, Counters.TypeWindow*
   bag_palette.json -> mag take-outs and shop buys stay off the palette (tools/bag_patch.py) -> three more Xenia patch entries
+  launcher_update.json -> the Game Launcher's updates (signed list)    -> server/Generated/Systems.g.cs (Lu*)
   speed_meter.json -> the run speed box's settings (Game Launcher)     -> server/Generated/Systems.g.cs (Sm*)
   xenia_launch.json-> one emulator flag per row                        -> server/Generated/XeniaLaunch.g.cs
   xenia_api.json   -> one HTTP route per row                           -> server/Generated/XeniaApi.g.cs
@@ -200,6 +201,12 @@ def gen_systems():
             '        public const int SmPositionAt = 0x%X, SmReadMs = %d, SmSmoothSamples = %d, SmLeftPx = %d, SmBottomPx = %d;' % (hexnum(sm['position_offset']), sm['read_ms'], sm['smooth_samples'], sm['left_px'], sm['bottom_px']),
             '        public const double SmUnitsPerMeter = %s, SmMaxMps = %s, SmFontSize = %s, SmOpacity = %s;' % (repr(float(sm['units_per_meter'])), repr(float(sm['max_mps'])), repr(float(sm['font_size'])), repr(float(sm['opacity']))),
             '        public const string SmBackColor = %s, SmTextColor = %s, SmTextFormat = %s;' % (cs_str(sm['back_color']), cs_str(sm['text_color']), cs_str(sm['text_format']))]
+    lu = {r['id']: r['value'] for r in load('launcher_update.json')['rows']}
+    out += ['        /// <summary>sheets/launcher_update.json: the Game Launcher updates from the update server (a signed list of files).</summary>',
+            '        public const bool LuEnabled = %s;' % ('true' if lu['enabled'] else 'false'),
+            '        public const string LuBaseUrl = %s, LuManifest = %s, LuSignature = %s, LuOldSuffix = %s;' % (cs_str(lu['base_url']), cs_str(lu['manifest']), cs_str(lu['signature']), cs_str(lu['old_suffix'])),
+            '        public const int LuTimeoutSeconds = %d;' % lu['timeout_seconds'],
+            '        public const string LuKeyN = %s, LuKeyE = %s;' % (cs_str(lu['public_key_n']), cs_str(lu['public_key_e']))]
     out += ['    }', '}']
     return '\n'.join(out) + '\n'
 

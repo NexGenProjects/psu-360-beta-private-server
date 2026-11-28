@@ -37,5 +37,10 @@ namespace PsuServer.Generated
         public const int SmPositionAt = 0x114, SmReadMs = 100, SmSmoothSamples = 5, SmLeftPx = 16, SmBottomPx = 16;
         public const double SmUnitsPerMeter = 10.0, SmMaxMps = 40.0, SmFontSize = 10.0, SmOpacity = 0.8;
         public const string SmBackColor = "#5A5A5A", SmTextColor = "#FFFFFF", SmTextFormat = "{0:0.0} M/S";
+        /// <summary>sheets/launcher_update.json: the Game Launcher updates from the update server (a signed list of files).</summary>
+        public const bool LuEnabled = true;
+        public const string LuBaseUrl = "http://167.172.113.251/Launcher/Update%20Files/", LuManifest = "manifest.json", LuSignature = "manifest.sig", LuOldSuffix = ".old";
+        public const int LuTimeoutSeconds = 15;
+        public const string LuKeyN = "c6935161b28a8a6d16599c892b59391bf80dfe79f7cdbe8d90657ca251a4a970d0c9c55a933de53e65a94dcdcd0c01f7bce7e9db6012d9cec50f7a07da295c82ffe71970e6d13cd66601ea54f41ab4119ab3235cde047825d565ac388617f74e94e0957e5b25f376be6d919cf450b4026ad896a6c6d900ab700d0c4c28596924efc81738c536b31c67ec1e8dc6db19c62c0b6fe3a708eb3126dafa093ddebd2ea3c0d69d8613ebfc88064f2267ffe52ead7dc129e96b89d5a24782dc072e62706bb7dc43a07df7c8be57162e50c171c6f566c4f3729bfa18ffae2cd5ef1f1e77aa36110fbe668d3e7024026ff14af42e8d4a98c204932c5f6136e10c63ebd0cf", LuKeyE = "10001";
     }
 }
