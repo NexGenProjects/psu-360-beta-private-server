@@ -243,7 +243,7 @@ namespace GameLauncher
                 int every = PsuServer.Generated.Systems.CopyEverySeconds * 1000;
                 copyTimer = new System.Threading.Timer(_ => SaveCopies.Take(server), null, every, every);
                 paletteWatch = PaletteWatch.Start(game, server);
-                speedMeter = SpeedMeter.Start(game, server);
+                speedMeter = SpeedMeter.Start(game);
                 game.EnableRaisingEvents = true;
                 game.Exited += (o, e) => BeginInvoke((Action)GameClosed);
                 status.Text = what;

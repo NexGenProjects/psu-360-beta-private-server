@@ -25,7 +25,6 @@ namespace PsuServer.Generated
             new Route { Id = "account-delete", Method = "POST", Path = "psu/account-delete", Status = 200, Body = "{\"result\":{account_deleted}}" },
             new Route { Id = "post-fallback", Method = "POST", Path = "*", Status = 201, Body = "{}" },
             new Route { Id = "fallback", Method = "ANY", Path = "*", Status = 200, Body = "{}" },
-            new Route { Id = "speed", Method = "GET", Path = "psu/speed", Status = 200, Body = "{\"speed\":{speed}}" },
         };
     }
 }

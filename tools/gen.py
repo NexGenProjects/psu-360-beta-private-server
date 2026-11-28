@@ -9,7 +9,7 @@ One sheet row -> one generated piece of code:
   run_speed.json   -> the run's code and hook (tools/run_patch.py)      -> two more Xenia patch entries
   type_window.json -> the type change window from a talk (tools/type_patch.py) -> three more Xenia patch entries, Counters.TypeWindow*
   bag_palette.json -> mag take-outs and shop buys stay off the palette (tools/bag_patch.py) -> three more Xenia patch entries
-  speed_meter.json -> the run speed box's settings                     -> server/Generated/Systems.g.cs (Sm*)
+  speed_meter.json -> the run speed box's settings (Game Launcher)     -> server/Generated/Systems.g.cs (Sm*)
   xenia_launch.json-> one emulator flag per row                        -> server/Generated/XeniaLaunch.g.cs
   xenia_api.json   -> one HTTP route per row                           -> server/Generated/XeniaApi.g.cs
   zones.json       -> one lobby map per row                            -> server/Generated/Zones.g.cs
@@ -193,11 +193,13 @@ def gen_systems():
             '        public const bool PwServerFills = %s, PwServerHolds = %s;      // the server puts things on the palette / in hand (creator 2026-11-27: only players do)' % ('true' if pw['server-fills'] else 'false', 'true' if pw['server-holds'] else 'false'),
             '        public const bool PwStarterPalette = %s;      // a character whose palette was never set gets one, once (palette_watch.json starter-palette)' % ('true' if pw['starter-palette'] else 'false')]
     sm = {r['id']: r['value'] for r in load('speed_meter.json')['rows']}
-    out += ['        /// <summary>sheets/speed_meter.json: the run speed box (server measures, Game Launcher shows).</summary>',
+    hexnum = lambda v: int(v, 16) if isinstance(v, str) else int(v)
+    out += ['        /// <summary>sheets/speed_meter.json: the run speed box (the Game Launcher reads its own game position).</summary>',
             '        public const bool SmEnabled = %s;' % ('true' if sm['enabled'] else 'false'),
-            '        public const int SmPollMs = %d, SmSmoothSamples = %d, SmStopAfterMs = %d, SmMaxGapMs = %d, SmRightPx = %d, SmBottomPx = %d;' % (sm['poll_ms'], sm['smooth_samples'], sm['stop_after_ms'], sm['max_gap_ms'], sm['right_px'], sm['bottom_px']),
-            '        public const double SmUnitsPerMeter = %s, SmFontSize = %s;' % (repr(float(sm['units_per_meter'])), repr(float(sm['font_size']))),
-            '        public const string SmTextFormat = %s;' % cs_str(sm['text_format'])]
+            '        public const uint SmPlayer = 0x%X;' % hexnum(sm['player_address']),
+            '        public const int SmPositionAt = 0x%X, SmReadMs = %d, SmSmoothSamples = %d, SmLeftPx = %d, SmBottomPx = %d;' % (hexnum(sm['position_offset']), sm['read_ms'], sm['smooth_samples'], sm['left_px'], sm['bottom_px']),
+            '        public const double SmUnitsPerMeter = %s, SmMaxMps = %s, SmFontSize = %s, SmOpacity = %s;' % (repr(float(sm['units_per_meter'])), repr(float(sm['max_mps'])), repr(float(sm['font_size'])), repr(float(sm['opacity']))),
+            '        public const string SmBackColor = %s, SmTextColor = %s, SmTextFormat = %s;' % (cs_str(sm['back_color']), cs_str(sm['text_color']), cs_str(sm['text_format']))]
     out += ['    }', '}']
     return '\n'.join(out) + '\n'
 

@@ -14,7 +14,7 @@ import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHEETS = os.path.join(ROOT, 'sheets')
-PLACEHOLDERS = {'{server}', '{patch_port}', '{login_port}', '{api_port}', '{title}', '{client_ip}', '{server_ip}', '{player}', '{in_lobby}', '{game_patch}', '{save_copies}', '{copies_taken}', '{palette_kept}', '{bag_put_back}', '{speed}', '{stopping}', '{account_deleted}'}
+PLACEHOLDERS = {'{server}', '{patch_port}', '{login_port}', '{api_port}', '{title}', '{client_ip}', '{server_ip}', '{player}', '{in_lobby}', '{game_patch}', '{save_copies}', '{copies_taken}', '{palette_kept}', '{bag_put_back}', '{stopping}', '{account_deleted}'}
 TYPES = {'u8': 1, 'u16': 2, 'u32': 4, 'u16be': 2, 'u32be': 4, 'f32': 4}
 problems = []
 
@@ -1035,13 +1035,21 @@ for r in mf.get('old_seed', []):
 smt = load('speed_meter.json')
 check_columns(smt, 'speed_meter')
 smv = {r['id']: r['value'] for r in smt['rows']}
-for k, lo_, hi_ in (('enabled', 0, 1), ('poll_ms', 50, 5000), ('smooth_samples', 1, 20), ('stop_after_ms', 100, 10000), ('max_gap_ms', 100, 10000), ('right_px', 0, 2000), ('bottom_px', 0, 2000), ('font_size', 6, 72), ('units_per_meter', 0.01, 1000)):
+for k, lo_, hi_ in (('enabled', 0, 1), ('read_ms', 20, 2000), ('smooth_samples', 2, 50), ('left_px', 0, 2000), ('bottom_px', 0, 2000), ('font_size', 6, 72), ('units_per_meter', 0.01, 1000), ('max_mps', 1, 1000), ('opacity', 0.1, 1)):
     if not isinstance(smv.get(k), (int, float)) or not lo_ <= smv[k] <= hi_:
         problems.append('speed_meter / %s: a number %s to %s' % (k, lo_, hi_))
+for k in ('back_color', 'text_color'):
+    if not re.match(r'^#[0-9A-Fa-f]{6}$', str(smv.get(k, ''))):
+        problems.append('speed_meter / %s: a colour like #5A5A5A' % k)
+for k in ('player_address', 'position_offset'):
+    if not re.match(r'^0x[0-9A-Fa-f]+$', str(smv.get(k, ''))):
+        problems.append('speed_meter / %s: a hex address' % k)
 if '{0' not in str(smv.get('text_format', '')):
     problems.append('speed_meter / text_format: needs {0} for the speed')
-if 'speed' not in {r['id'] for r in load('xenia_api.json')['rows']}:
-    problems.append('speed_meter: xenia_api.json has no speed route')
+_xr = load('xenia_api.json')['rows']
+_star = [k for k, r in enumerate(_xr) if r['path'] == '*']
+if _star and any(r['path'] != '*' for r in _xr[_star[0]:]):
+    problems.append('xenia_api: a route after a catch-all (*) route is never reached (the first match wins): %s' % [r['id'] for r in _xr[_star[0]:] if r['path'] != '*'])
 mev = load('mag_evolution.json')
 check_columns(mev, 'mag_evolution')
 reach = {0}

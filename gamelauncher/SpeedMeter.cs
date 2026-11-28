@@ -1,7 +1,8 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
-using System.Net;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
@@ -10,13 +11,16 @@ using PsuServer.Generated;
 namespace GameLauncher
 {
     /// <summary>
-    /// The run speed box (sheets/speed_meter.json, creator 2026-11-27: 'at the bottom right ... shows the current run speed ... 5M/S'): a small box at
-    /// the bottom right of this PC's game window with its player's speed, which the server measures from the positions the game sends (GET psu/speed).
-    /// Shown only while the game window is in front; it never takes a click or the focus.
+    /// The run speed box (sheets/speed_meter.json, creator 2026-11-27): a small grey box at the bottom left of this PC's game window with how fast its
+    /// player moves. The launcher reads its own game's player position (player +0x114 x, +0x11C z, read only, as the palette recorder reads) every
+    /// read_ms and works the speed out itself; the server takes no part. Shown only while the game window is in front; never takes a click or the focus.
     /// </summary>
     public sealed class SpeedMeter : Form
     {
-        [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h, out Rect r);
+        const long Membase = 0x100000000;       // Xenia's guest memory starts here in the emulator's process
+        [DllImport("kernel32.dll", SetLastError = true)] static extern IntPtr OpenProcess(int access, bool inherit, int pid);
+        [DllImport("kernel32.dll", SetLastError = true)] static extern bool ReadProcessMemory(IntPtr h, IntPtr at, byte[] into, IntPtr size, out IntPtr got);
+        [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr h);
         [DllImport("user32.dll")] static extern bool GetClientRect(IntPtr h, out Rect r);
         [DllImport("user32.dll")] static extern bool ClientToScreen(IntPtr h, ref Pt p);
         [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
@@ -24,42 +28,52 @@ namespace GameLauncher
         [StructLayout(LayoutKind.Sequential)] struct Rect { public int Left, Top, Right, Bottom; }
         [StructLayout(LayoutKind.Sequential)] struct Pt { public int X, Y; }
 
-        readonly Process game;
-        readonly string server;
+        readonly Process launched;
         readonly Label text;
         readonly System.Windows.Forms.Timer place;
-        readonly System.Threading.Timer ask;
-        volatile string shown = string.Format(Systems.SmTextFormat, 0.0);
-        int asking;
+        readonly Thread reader;
+        volatile bool stop;
+        volatile string shown = Format(0);
+        volatile Process emu;
+        IntPtr handle;
+        readonly Queue<Tuple<DateTime, float, float>> reads = new Queue<Tuple<DateTime, float, float>>();
+        uint lastPlayer;
 
-        public static SpeedMeter Start(Process game, string server)
+        public static SpeedMeter Start(Process game)
         {
-            if (!Systems.SmEnabled || game == null) return null;
-            var m = new SpeedMeter(game, server);
+            if (!Systems.SmEnabled || !Environment.Is64BitProcess || game == null) return null;
+            var m = new SpeedMeter(game);
             m.Show();
             return m;
         }
 
-        SpeedMeter(Process game, string server)
+        SpeedMeter(Process game)
         {
-            this.game = game;
-            this.server = server;
+            launched = game;
             FormBorderStyle = FormBorderStyle.None;
             ShowInTaskbar = false;
             TopMost = true;
             StartPosition = FormStartPosition.Manual;
-            BackColor = Color.Black;
-            Opacity = 0.8;
+            BackColor = ColorTranslator.FromHtml(Systems.SmBackColor);
+            Opacity = Systems.SmOpacity;
             AutoSize = true;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;
-            Padding = new Padding(8, 4, 8, 4);
-            text = new Label { AutoSize = true, ForeColor = Color.White, BackColor = Color.Black, Font = new Font("Segoe UI", (float)Systems.SmFontSize, FontStyle.Bold), Text = shown };
+            Padding = new Padding(5, 2, 5, 2);
+            text = new Label
+            {
+                AutoSize = true,
+                ForeColor = ColorTranslator.FromHtml(Systems.SmTextColor),
+                BackColor = BackColor,
+                Font = new Font("Segoe UI", (float)Systems.SmFontSize, FontStyle.Bold),
+                Text = shown
+            };
             Controls.Add(text);
             Location = new Point(-2000, -2000);
-            place = new System.Windows.Forms.Timer { Interval = Math.Max(50, Systems.SmPollMs / 2) };
+            place = new System.Windows.Forms.Timer { Interval = 100 };
             place.Tick += (o, e) => Follow();
             place.Start();
-            ask = new System.Threading.Timer(_ => Ask(), null, 0, Systems.SmPollMs);
+            reader = new Thread(Run) { IsBackground = true, Name = "speed meter" };
+            reader.Start();
         }
 
         protected override bool ShowWithoutActivation => true;
@@ -74,47 +88,102 @@ namespace GameLauncher
             }
         }
 
-        /// <summary>The server's answer for this PC's player, written the way the sheet says.</summary>
-        void Ask()
+        static string Format(double mps) => string.Format(System.Globalization.CultureInfo.InvariantCulture, Systems.SmTextFormat, Math.Round(mps, 1));
+
+        /// <summary>The emulator this launcher started (or the one running, when the launch went through a helper).</summary>
+        Process Emulator()
         {
-            if (Interlocked.CompareExchange(ref asking, 1, 0) != 0) return;
-            try
-            {
-                var req = (HttpWebRequest)WebRequest.Create("http://" + server + ":" + Ports.Api + "/psu/speed");
-                req.Timeout = 2000; req.ReadWriteTimeout = 2000;
-                using (var r = req.GetResponse())
-                using (var sr = new System.IO.StreamReader(r.GetResponseStream()))
-                {
-                    string body = sr.ReadToEnd();
-                    int at = body.IndexOf(':');
-                    if (at > 0 && double.TryParse(body.Substring(at + 1).Trim(' ', '}'), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double mps))
-                        shown = string.Format(System.Globalization.CultureInfo.InvariantCulture, Systems.SmTextFormat, mps);
-                }
-            }
-            catch { }      // the server may be starting or gone: keep the last number
-            finally { Interlocked.Exchange(ref asking, 0); }
+            try { if (launched != null && !launched.HasExited && launched.ProcessName.StartsWith("xenia", StringComparison.OrdinalIgnoreCase)) return launched; } catch { }
+            return Process.GetProcessesByName("xenia_canary_netplay").FirstOrDefault();
         }
 
-        /// <summary>Sits at the bottom right of the game window's picture, and hides when the game isn't the window in front.</summary>
+        void Run()
+        {
+            while (!stop)
+            {
+                try
+                {
+                    if (handle == IntPtr.Zero || emu == null || emu.HasExited)
+                    {
+                        if (handle != IntPtr.Zero) { CloseHandle(handle); handle = IntPtr.Zero; }
+                        emu = Emulator();
+                        if (emu != null) handle = OpenProcess(0x0010 | 0x0400, false, emu.Id);
+                    }
+                    if (handle != IntPtr.Zero) Measure();
+                }
+                catch { }
+                Thread.Sleep(Systems.SmReadMs);
+            }
+            if (handle != IntPtr.Zero) CloseHandle(handle);
+        }
+
+        /// <summary>One read of the player's position; the speed is the distance over the last few reads, game units a second / units_per_meter.</summary>
+        void Measure()
+        {
+            uint player = U32(Systems.SmPlayer);
+            var b = player == 0 ? null : Bytes(player + (uint)Systems.SmPositionAt, 12);
+            var now = DateTime.UtcNow;
+            if (b == null || player != lastPlayer)      // loading, or a new player object (a new place)
+            {
+                reads.Clear();
+                lastPlayer = player;
+                shown = Format(0);
+                if (b == null) return;
+            }
+            float x = F(b, 0), z = F(b, 8);
+            if (float.IsNaN(x) || float.IsNaN(z) || float.IsInfinity(x) || float.IsInfinity(z)) return;
+            reads.Enqueue(Tuple.Create(now, x, z));
+            while (reads.Count > Systems.SmSmoothSamples) reads.Dequeue();
+            var first = reads.Peek();
+            double seconds = (now - first.Item1).TotalSeconds;
+            if (reads.Count < 2 || seconds <= 0) { shown = Format(0); return; }
+            double dx = x - first.Item2, dz = z - first.Item3;
+            double mps = Math.Sqrt(dx * dx + dz * dz) / seconds / Systems.SmUnitsPerMeter;
+            if (mps > Systems.SmMaxMps) { reads.Clear(); reads.Enqueue(Tuple.Create(now, x, z)); return; }      // a warp: start again from here
+            shown = Format(mps);
+        }
+
+        byte[] Bytes(uint at, int n)
+        {
+            if (at == 0 || (ulong)at + (ulong)n > 0x100000000UL) return null;
+            var b = new byte[n];
+            return ReadProcessMemory(handle, new IntPtr(Membase + at), b, new IntPtr(n), out var got) && got.ToInt64() == n ? b : null;
+        }
+
+        uint U32(uint at)
+        {
+            var b = Bytes(at, 4);
+            return b == null ? 0 : (uint)(b[0] << 24 | b[1] << 16 | b[2] << 8 | b[3]);
+        }
+
+        static float F(byte[] b, int at) => BitConverter.ToSingle(new[] { b[at + 3], b[at + 2], b[at + 1], b[at] }, 0);      // the game's floats are big-endian
+
+        /// <summary>Sits at the bottom left of the game window's picture, and hides when the game isn't the window in front.</summary>
         void Follow()
         {
+            var e = emu;
             IntPtr h;
-            try { if (game.HasExited) { Stop(); return; } game.Refresh(); h = game.MainWindowHandle; }
+            try
+            {
+                if (e == null || e.HasExited) { if (Visible) Hide(); return; }
+                e.Refresh();
+                h = e.MainWindowHandle;
+            }
             catch { return; }
             bool front = h != IntPtr.Zero && GetForegroundWindow() == h && !IsIconic(h);
             if (!front) { if (Visible) Hide(); return; }
             if (text.Text != shown) text.Text = shown;
             if (!GetClientRect(h, out var c)) return;
-            var corner = new Pt { X = c.Right, Y = c.Bottom };
+            var corner = new Pt { X = c.Left, Y = c.Bottom };
             if (!ClientToScreen(h, ref corner)) return;
-            var at = new Point(corner.X - Width - Systems.SmRightPx, corner.Y - Height - Systems.SmBottomPx);
+            var at = new Point(corner.X + Systems.SmLeftPx, corner.Y - Height - Systems.SmBottomPx);
             if (Location != at) Location = at;
             if (!Visible) Show();
         }
 
         public void Stop()
         {
-            try { ask.Dispose(); } catch { }
+            stop = true;
             try { place.Stop(); } catch { }
             if (IsHandleCreated && !IsDisposed) BeginInvoke((Action)(() => { try { Close(); Dispose(); } catch { } }));
         }

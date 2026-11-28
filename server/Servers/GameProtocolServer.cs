@@ -13,9 +13,6 @@ namespace PsuServer.Servers
     public sealed class Session
     {
         public Conn Conn;
-        public DateTime MovedAt;            // speed_meter.json: the last position (0503) and when it came
-        public float MoveX, MoveZ;
-        public readonly Queue<double> MoveSpeeds = new Queue<double>();     // the last steps' speeds, game units a second
         public uint Gid;
         public uint AuthKey;
         public string Xuid = "";
@@ -161,8 +158,8 @@ namespace PsuServer.Servers
                 handlers["130D"] = (s, p) => { if (s.Lobby != null && s.Lobby.Map.Kind == RoomKind) s.Lobby.RoomAction(s, p); };      // Your Room's actions: the storage windows wait for an answer (sheets/mag_storage.json)
                 handlers["130F"] = (s, p) => { if (s.Lobby != null && s.Lobby.Map.Kind == RoomKind) s.Lobby.MagStore(s, p); };       // Store in the mag
                 handlers["0304"] = (s, p) => s.Lobby?.Chat(s, p);
-                handlers["0503"] = (s, p) => { Measure(s, p, 0x44); Moved(s, p, 0x44); };
-                handlers["0514"] = (s, p) => { lock (s.MoveSpeeds) s.MoveSpeeds.Clear(); Moved(s, p, 0x38); };      // a stop: the speed box shows 0
+                handlers["0503"] = (s, p) => Moved(s, p, 0x44);
+                handlers["0514"] = (s, p) => Moved(s, p, 0x38);
                 foreach (var cmd in RelayedCommands) handlers[cmd] = (s, p) => s.Lobby?.Relay(s, p);
                 handlers["100A"] = (s, p) => Invite(s, p, PartyInvite.Target(p));
                 handlers["101B"] = (s, p) => Invite(s, p, PartyInviteCard.Target(p));
@@ -855,38 +852,6 @@ namespace PsuServer.Servers
         }
 
         static float Square(float v) { return v * v; }
-
-        /// <summary>speed_meter.json: one step's speed from the last position (game units a second), kept over the last few steps.</summary>
-        static void Measure(Session s, byte[] p, int posAt)
-        {
-            if (p.Length < posAt + 12) return;
-            float x = BitConverter.ToSingle(p, posAt), z = BitConverter.ToSingle(p, posAt + 8);
-            var now = DateTime.UtcNow;
-            lock (s.MoveSpeeds)
-            {
-                double ms = (now - s.MovedAt).TotalMilliseconds;
-                if (ms > PsuServer.Generated.Systems.SmMaxGapMs) s.MoveSpeeds.Clear();
-                else if (ms >= 20)
-                {
-                    s.MoveSpeeds.Enqueue(Math.Sqrt(Square(x - s.MoveX) + Square(z - s.MoveZ)) * 1000 / ms);
-                    while (s.MoveSpeeds.Count > PsuServer.Generated.Systems.SmSmoothSamples) s.MoveSpeeds.Dequeue();
-                }
-                if (ms >= 20 || ms > PsuServer.Generated.Systems.SmMaxGapMs) { s.MovedAt = now; s.MoveX = x; s.MoveZ = z; }
-            }
-        }
-
-        /// <summary>GET psu/speed: the speed of the real player playing from this address, in meters a second (0 when stopped or unknown).</summary>
-        public double SpeedFrom(string ip)
-        {
-            Session s;
-            lock (sessions) s = sessions.Values.FirstOrDefault(x => x.Character != null && !Storage.IsSim(x.Xuid) && x.Conn.Remote.Address.ToString() == ip);
-            if (s == null) return 0;
-            lock (s.MoveSpeeds)
-            {
-                if (s.MoveSpeeds.Count == 0 || (DateTime.UtcNow - s.MovedAt).TotalMilliseconds > PsuServer.Generated.Systems.SmStopAfterMs) return 0;
-                return Math.Round(s.MoveSpeeds.Average() / PsuServer.Generated.Systems.SmUnitsPerMeter, 1);
-            }
-        }
 
         /// <summary>debug_overlay: says so when a player crosses a spawn's trigger sphere.</summary>
         void WatchSpawns(Session s)

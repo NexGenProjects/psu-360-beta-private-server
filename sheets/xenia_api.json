@@ -153,14 +153,6 @@
       "status": 200,
       "body": "{}",
       "source": "anything else the emulator asks"
-    },
-    {
-      "id": "speed",
-      "method": "GET",
-      "path": "psu/speed",
-      "status": 200,
-      "body": "{\"speed\":{speed}}",
-      "source": "our own (speed_meter.json, creator 2026-11-27): the asking PC's player's speed in meters per second, for its Game Launcher's speed box"
     }
   ]
 }
