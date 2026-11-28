@@ -925,7 +925,7 @@ namespace PsuServer.Servers
             long cost = (long)item.Price * count;
             uint id = (uint)BagFile.NewId(s.Character);
             int before = s.Character.Items.Count;
-            if (s.Character.Meseta < cost || !BagFile.Add(s.Character, id, item.Code, item.Name, count, out var into))
+            if (s.Character.Meseta < cost || !AddAsShopDoes(s.Character, id, item.Code, item.Name, count, out var into))
             {
                 ShopRefuse(s, ShopBuy, (uint)index);
                 Log.Info(s.Character.Name + " can't buy " + item.Name + (s.Character.Meseta < cost ? ": not enough Meseta" : ": bag full"));
@@ -939,7 +939,7 @@ namespace PsuServer.Servers
             s.Conn.Send(ShopReply.Build(s.Lid, s.Gid, s.Gid, s.Lid, ShopBuy, 0, (byte)count, 0, (uint)index, tail));
             SendMoney(s);
             storage.Save(s.Account);
-            BagSoon(s, Zones.ShopBagRefreshSeconds);      // creator 2026-11-15: bought items didn't show in the bag; the fresh bag goes once the player steps away (grind_rates shop_refresh_seconds)
+            if (Zones.ShopReloadAfter) BagSoon(s, Zones.ShopBagRefreshSeconds);      // off (grind_rates shop_refresh_after, creator 2026-11-27): the bags follow the same stacking rule
             Log.Info(s.Character.Name + " bought " + item.Name + " x" + count + " for " + cost + " Meseta");
             Melty.Pass("shop-bought");
         }
@@ -955,11 +955,39 @@ namespace PsuServer.Servers
             s.Character.Meseta = Math.Min(s.Character.Meseta + (long)sell * count, BagFile.MaxMeseta);
             // the answer without bit 1 takes the whole stack off the game's bag; what's left of a stack comes back as a new one
             s.Conn.Send(ShopReply.Build(s.Lid, s.Gid, s.Gid, s.Lid, ShopSell, 0, (byte)count, 0, id, new byte[0]));
-            if (left > 0) GiveItem(s, (uint)item.Code, item.Name, left);
+            if (left > 0) GiveBackAtEnd(s, item, left);
             SendMoney(s);
             storage.Save(s.Account);
-            BagSoon(s, Zones.ShopBagRefreshSeconds);      // what's left of a stack moves to the end of the server's bag: the fresh bag goes once the player steps away
+            if (Zones.ShopReloadAfter) BagSoon(s, Zones.ShopBagRefreshSeconds);      // off (creator 2026-11-27): what's left came back at the end in both bags
             Log.Info(s.Character.Name + " sold " + item.Name + " x" + count + " for " + sell * count + " Meseta");
+        }
+
+        /// <summary>
+        /// A bought item into the bag as the game puts it there (grind_rates shop_refresh_after; 8223A268 -> 8224B630): onto the FIRST stack of that
+        /// item when the count fits, otherwise a new item at the end (8224B360). A medicine that stops at its limit gets no second stack (refused).
+        /// </summary>
+        static bool AddAsShopDoes(Character c, uint id, uint code, string name, int count, out BagItem into)
+        {
+            int limit = BagFile.StackMax(code);
+            into = null;
+            if (count > limit) return false;
+            var first = limit > 1 ? c.Items.FirstOrDefault(i => i.Code == code) : null;
+            if (first != null && first.Count + count <= limit) { first.Count += count; into = first; return true; }
+            if (first != null && !BagFile.NewStack(code)) return false;
+            if (c.Items.Count >= BagFile.MaxItems) return false;
+            into = new BagItem { Id = id, Code = code, Count = count, Type = (int)(code >> 24), Name = name };
+            c.Items.Add(into);
+            return true;
+        }
+
+        /// <summary>What's left of a stack sold whole (kind 4) comes back as a new item at the end, as the game's to-bag (0106 action 0xB, 82237888 -> 8224B360) appends it without stacking.</summary>
+        void GiveBackAtEnd(Session s, BagItem sold, int left)
+        {
+            var c = s.Character;
+            if (c.Items.Count >= BagFile.MaxItems) { Log.Info(c.Name + "'s bag is full, " + left + " " + sold.Name + " not given back"); return; }
+            var back = new BagItem { Id = BagFile.NewId(c), Code = sold.Code, Count = left, Type = sold.Type, Name = sold.Name, Grind = sold.Grind, PpUsed = sold.PpUsed, OffPalette = 1 };
+            c.Items.Add(back);
+            s.Conn.Send(ItemPickReply.Build(s.Lid, s.Gid, s.Gid, s.Lid, 0, ActToBag, PickOne, 0, BagFile.ItemBlock((uint)back.Id, (uint)back.Code, left), BagFile.FullDetail((uint)back.Code, back.Name)));
         }
 
         /// <summary>Selling some of a stack (kind 3): the answer names the bag id and how many, and the game takes that many off the stack, or the whole item when none are left (8223A158).</summary>

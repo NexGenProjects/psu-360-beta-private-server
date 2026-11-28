@@ -2498,6 +2498,7 @@ namespace PsuServer.Generated
         public const bool GrindReloadAfterEvery = false;      // grind_rates bag_refresh_after_grind (creator 2026-11-27: no reload during a grind)
         public const double GrindBagRefreshSeconds = 2.0;
         public const double ShopBagRefreshSeconds = 1.5;
+        public const bool ShopReloadAfter = false;      // grind_rates shop_refresh_after (creator 2026-11-27: no reload after a shop)
         public const double GrindCriticalPercent = 0.0;
         public const int GrindCriticalLimit = 15, GrindCriticalAtpTimes = 2, GrindCriticalElementPercent = 2;
         public static readonly GrindRate[] GrindRates =

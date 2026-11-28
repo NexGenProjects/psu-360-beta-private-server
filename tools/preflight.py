@@ -492,6 +492,8 @@ for r in consumables['rows']:
 grinds = load('grind_rates.json')
 if load('grind_rates.json').get('bag_refresh_after_grind') not in (0, 1) or not load('grind_rates.json').get('bag_refresh_after_grind_about'):
     problems.append('grind_rates / bag_refresh_after_grind: 0 or 1, with bag_refresh_after_grind_about')
+if load('grind_rates.json').get('shop_refresh_after') not in (0, 1) or not load('grind_rates.json').get('shop_refresh_after_about'):
+    problems.append('grind_rates / shop_refresh_after: 0 or 1, with shop_refresh_after_about')
 for _k in ('bag_refresh_seconds', 'shop_refresh_seconds'):
     if not isinstance(grinds.get(_k), (int, float)) or not 0.5 <= grinds[_k] <= 10:
         problems.append('grind_rates / %s: 0.5 to 10 seconds' % _k)
