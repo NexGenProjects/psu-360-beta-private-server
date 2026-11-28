@@ -86,6 +86,7 @@ namespace PsuServer.Generated
         };
         public sealed class Evolution { public string Id, Lead, Armor; public int Form, Level, CombatAtLeast; public int[] From; public bool Partner; }
         public const uint CardGidBase = 0x7E000000; public const byte CardRace = 2, CardSex = 1; public const string CardComment = "Your partner machine";      // mag_evolution.json card: the mag partner card
+        public const ushort PartyNpcId = 42; public const byte PartySlotKind = 3, PartyOnline = 1; public const uint PartySlotHead = 0x1E;      // mag_evolution.json party: the mag in a party slot
         /// <summary>From sheets/mag_evolution.json: one row = one evolution, tried in order after each feed (MagEvolution.Next).</summary>
         public static readonly Evolution[] Evolutions =
         {

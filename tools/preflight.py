@@ -1091,6 +1091,9 @@ if not re.match(r'^0x[0-9A-Fa-f]{8}$', str(_card.get('gid_base', ''))) or int(_c
     problems.append('mag_evolution / card / gid_base: 0x and 8 hex digits, its low 24 bits 0')
 if _card.get('race') not in (0, 1, 2, 3) or _card.get('sex') not in (0, 1) or not _card.get('comment') or not _card.get('about'):
     problems.append('mag_evolution / card: race 0-3, sex 0-1, a comment and about')
+_mp = mev.get('party') or {}
+if _mp.get('npc_id') != 0x2A or _mp.get('slot_kind') not in (2, 3) or _mp.get('online') not in (0, 1) or not re.match(r'^0x[0-9A-Fa-f]{8}$', str(_mp.get('slot_head', ''))) or not _mp.get('about'):
+    problems.append('mag_evolution / party: npc_id 42 (the mag: ids below 42 take a story character name, 82208B40), slot_kind 2-3, online 0-1, slot_head 0x and 8 hex digits, about')
 missing = set(range(1, 0x29)) - reach
 if missing:
     problems.append('mag_evolution: forms no row reaches: %s' % sorted(missing))

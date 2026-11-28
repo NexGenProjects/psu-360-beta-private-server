@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using PsuServer.Data;
 using PsuServer.Generated;
 using PsuServer.Net;
 
@@ -31,6 +32,7 @@ namespace PsuServer.Servers
                 { "members", members.Select((m, i) => (object)new Dictionary<string, object> {
                     { "slot", i }, { "name", m.Character?.Name ?? "" }, { "xuid", m.Xuid }, { "level", m.Character?.Level ?? 1 },
                     { "place", m.Place?.Name ?? "" }, { "inMission", m.Mission != null } }).ToList() },
+                { "mags", MagOwners(members).Select((m, i) => (object)new Dictionary<string, object> { { "slot", members.Count + i }, { "name", Lobby.MagNameOf(m) }, { "owner", m.Character?.Name ?? "" } }).ToList() },
                 { "history", HistorySoFar() } };
         }
 
@@ -55,6 +57,12 @@ namespace PsuServer.Servers
         readonly List<object> History = new List<object>();        // who joined and left, and when: the record keeps it after the party ends
         List<object> HistorySoFar() { lock (gate) return History.ToList(); }
         static object Event(Session s, string what) { return new Dictionary<string, object> { { "name", s.Character?.Name ?? "" }, { "xuid", s.Xuid }, { "event", what }, { "at", DateTime.UtcNow } }; }
+
+        /// <summary>The members whose mag is in the party, in slot order: their mags take the slots after the players' (mag_evolution.json party).</summary>
+        public static List<Session> MagOwners(List<Session> members) => members.Where(m => m.MagInParty && m.Character != null && Storage.MagIsPartner(m.Character)).ToList();
+
+        /// <summary>How many slots a party takes: its players and their mags.</summary>
+        public static int Size(List<Session> members) => members.Count + MagOwners(members).Count;
 
         /// <summary>The members a player's game should be told about: their party, or themselves alone.</summary>
         public static List<Session> Of(Session s) { return s.Party != null && s.Party.Count > 1 ? s.Party.All() : new List<Session> { s }; }

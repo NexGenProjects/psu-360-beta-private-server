@@ -650,5 +650,12 @@
   "sex": 1,
   "comment": "Your partner machine",
   "about": "The mag's partner card (creator 2026-11-28: 'I dont see it listed for its partner card after form party'): once the mag is in a partner form (partner true), its owner's Partner Cards list (S2C 1501, Lobby.SendCardsTo) gets one more card, online, after the players': the mag's name (or 'Partner machine'), race/sex here (2 CAST, 1 female: the forms' texts say 'she'), class by its synthesis trend (Striking 0 Hunter, Firearms 1 Ranger, TECHNIC 2 Force), gid = gid_base | the owner's gid's low 24 bits (never a player's), comment. Inviting it doesn't make it join yet (the game's computer-partner system isn't built): the owner is told so."
+ },
+ "party": {
+  "npc_id": 42,
+  "slot_kind": 3,
+  "slot_head": "0x0000001E",
+  "online": 1,
+  "about": "The mag in its owner's party (creator 2026-11-28: 'now we just have to have it working in inviting to the party'). Inviting the mag's card (C2S 101B, Target = the card's gid) puts it in a party slot of 1005 as the game's own computer partner: the game adds one itself with 82209E00 (slot +0 u32 0x1E, +4 u32 npc id + 1, name, +0x50 level, +0x54 kind 3 'invited outside a mission', +0x55 1, +0x56 slot, +0x58 u16 npc id), and the NPC table (DAT_828FFCB4) holds 43 partners: 0-41 story characters, whose names replace the packet's (82208B40 when id < 0x2A), and 42 = the mag, whose partner card the game unlocks with story flag 0x2A for forms 8-12/16-40 (82312758, 82365BC8). Id 42 keeps the name sent. +0x57 stays 0: 1 registers it with the mission partner table (82319718), which needs a spawned partner (1004 kind 2, not built). Players take the first slots, then each member's mag; six slots in all. Leaving the party (1002) sends the mag home first."
  }
 }

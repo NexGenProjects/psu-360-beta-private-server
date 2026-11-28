@@ -36,6 +36,7 @@ namespace PsuServer.Servers
         public string CounterSection;   // a talk menu's list (talk_menus.json list:<counter>:<section>): the counter shows only that section
         public bool PartySent;          // the game has been told who is in this player's party
         public Party Party;                 // null: a party of one
+        public bool MagInParty;             // their mag is in their party, in a slot after the players' (mag_evolution.json party)
         public Session InvitedBy;           // the leader whose invite is waiting for an answer
         public Where Place;                 // where the party is told this player is (100E)
         public sealed class Where { public int Quest, Zone, MapId, Entry, Counter; public string Name = ""; }
@@ -213,17 +214,11 @@ namespace PsuServer.Servers
         void Invite(Session s, byte[] p, uint target)
         {
             if (s.Character == null) return;
-            if (target == Lobby.MagCardGid(s))      // the mag's own card (mag_evolution.json card): it can't join a party yet
-            {
-                s.Conn.Send(PartyAnswered.Build(s.Gid, target, Party.AnswerBusy, s.Character.MagName));
-                Lobby.Say(s, (s.Character.MagName.Length > 0 ? s.Character.MagName : "Your mag") + " can't join a party yet.");
-                Log.Info(s.Character.Name + " invited their mag from its partner card: not built yet");
-                return;
-            }
+            if (target == Lobby.MagCardGid(s)) { InviteMag(s); return; }      // the mag's own card (mag_evolution.json card)
             Session to;
             lock (sessions) to = sessions.Values.FirstOrDefault(x => x.Gid == target && x.Character != null);
             string why = to == null ? "nobody with that id is here" : to == s ? "that is themselves"
-                : s.Party != null && s.Party.Leader != s ? "only the leader can invite" : s.Party != null && s.Party.Count >= Party.MaxMembers ? "the party is full"
+                : s.Party != null && s.Party.Leader != s ? "only the leader can invite" : s.Party != null && Party.Size(s.Party.All()) >= Party.MaxMembers ? "the party is full"
                 : to.Party != null && to.Party.Count > 1 ? to.Character.Name + " is already in a party" : null;
             if (why != null)
             {
@@ -234,6 +229,37 @@ namespace PsuServer.Servers
             to.InvitedBy = s;
             to.Conn.Send(PartyInvited.Build(to.Gid, s.Lid, s.Gid, s.Character.Name));
             Log.Info(s.Character.Name + " invites " + to.Character.Name + " to their party");
+        }
+
+        /// <summary>
+        /// The mag's partner card picked from the invite list (101B): the mag joins its owner's party as the game's own computer partner, in the slot after
+        /// the players' (mag_evolution.json party; creator 2026-11-28: 'now we just have to have it working in inviting to the party'). Nobody is asked:
+        /// the party list (1005) goes to every member with the mag in it.
+        /// </summary>
+        void InviteMag(Session s)
+        {
+            var c = s.Character;
+            string mag = Lobby.MagNameOf(s);
+            var members = Party.Of(s);
+            string why = !Storage.MagIsPartner(c) ? "it isn't a fighting partner (form " + c.MagForm + ")" : s.MagInParty ? "it is already in the party"
+                : s.Party != null && s.Party.Leader != s ? "only the leader can invite" : Party.Size(members) >= Party.MaxMembers ? "the party is full" : null;
+            if (why != null)
+            {
+                s.Conn.Send(PartyAnswered.Build(s.Gid, Lobby.MagCardGid(s), Party.AnswerBusy, c.MagName));
+                Lobby.Say(s, s.MagInParty ? mag + " is already in your party." : Party.Size(members) >= Party.MaxMembers ? "Your party is full." : mag + " can't join: " + why + ".");
+                Log.Info(c.Name + " can't invite their mag " + mag + ": " + why);
+                return;
+            }
+            lock (partyGate)
+            {
+                s.MagInParty = true;
+                Party.SendAll(Party.Of(s));
+                if (s.Party != null) storage.SaveParty(s.Party.Id, s.Party.Document("active"));
+            }
+            Lobby.Say(s, mag + " joined your party.");
+            var now = Party.Of(s);
+            Log.Info(c.Name + "'s mag " + mag + " joined their party (" + string.Join(", ", now.Select(m => m.Character?.Name).Concat(Party.MagOwners(now).Select(m => Lobby.MagNameOf(m) + " (mag)"))) + ")");
+            Melty.Pass("mag-joined-party");
         }
 
         /// <summary>The answer to an invite: yes carries the inviter's id back, no and busy don't.</summary>
@@ -264,13 +290,19 @@ namespace PsuServer.Servers
         {
             var party = from.Party ?? new Party();
             if (from.Party == null) { party.Add(from); from.Party = party; }
-            if (party.Leader != from || party.Count >= Party.MaxMembers)
+            if (party.Leader != from || Party.Size(party.All()) >= Party.MaxMembers)
             {
                 from.Conn.Send(PartyAnswered.Build(from.Gid, s.Gid, Party.AnswerBusy, s.Character.Name));
                 Log.Info(s.Character.Name + " can't join " + from.Character.Name + "'s party: full or no longer theirs");
                 return;
             }
             LeaveParty(s, false);
+            if (s.MagInParty && Party.Size(party.All()) + 2 > Party.MaxMembers)        // no room for their mag too: it goes home
+            {
+                s.MagInParty = false;
+                Lobby.Say(s, Lobby.MagNameOf(s) + " left the party: there was no room for it.");
+                Log.Info(s.Character.Name + "'s mag left the party: no room in " + from.Character.Name + "'s");
+            }
             party.Add(s);
             s.Party = party;
             Party.SendAll(party.All());
@@ -398,6 +430,11 @@ namespace PsuServer.Servers
         void LeaveParty(Session s, bool tell = true)
         {
             Party party;
+            if (tell && s.MagInParty)       // leaving the party from the menu sends the mag home too
+            {
+                s.MagInParty = false;
+                if (s.Character != null) Log.Info(s.Character.Name + "'s mag " + Lobby.MagNameOf(s) + " left the party");
+            }
             lock (partyGate)
             {
                 party = s.Party;

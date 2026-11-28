@@ -1311,6 +1311,11 @@ namespace PsuServer.Servers
                 + (evolved ? "; it evolved: form " + formBefore + " -> " + c.MagForm : ""));
             Melty.Pass("mag-fed");
             if (evolved) { Melty.Pass("mag-evolved"); storage.SyncMagCard(c); SendCardsTo(s); }      // a partner form brings its card (and a form that isn't takes it away)
+            if (s.MagInParty)       // its level shows in the party list; a form that isn't a partner's leaves the party
+            {
+                if (!Storage.MagIsPartner(c)) { s.MagInParty = false; Log.Info(c.Name + "'s mag left the party: form " + c.MagForm + " isn't a fighting partner"); }
+                Party.SendAll(Party.Of(s));
+            }
         }
 
         /// <summary>
@@ -1793,6 +1798,25 @@ namespace PsuServer.Servers
                 t[at + 0x58] = t[at + 0x59] = 0xFF;
                 W.U32(t, at + 0xAC, 0xFFFFFFFF);
             }
+            var mags = Party.MagOwners(members);
+            for (int i = 0; i < mags.Count && members.Count + i < PartySlots; i++)      // the mags after the players: the game's own computer partner (82209E00)
+            {
+                var o = mags[i];
+                int slot = members.Count + i, at = slot * PartySlot;
+                W.U32Be(t, at, Generated.MagActs.PartySlotHead);
+                W.U32Be(t, at + 4, (uint)Generated.MagActs.PartyNpcId + 1);
+                W.Utf16(t, at + 0x10, MagNameOf(o), 0x40);
+                t[at + 0x50] = (byte)Math.Min(255, Math.Max(1, Storage.MagLevel(o.Character)));
+                t[at + 0x52] = 0;
+                t[at + 0x53] = 1;
+                t[at + 0x54] = Generated.MagActs.PartySlotKind;
+                t[at + 0x55] = Generated.MagActs.PartyOnline;
+                t[at + 0x56] = (byte)slot;
+                t[at + 0x57] = 0;       // 1 would register it with the mission partner table (82319718), which needs a spawned partner
+                t[at + 0x58] = (byte)(Generated.MagActs.PartyNpcId >> 8);      // the game's own u16, high byte first (82209E00)
+                t[at + 0x59] = (byte)Generated.MagActs.PartyNpcId;
+                W.U32(t, at + 0x9C, 0xFFFFFFFF);
+            }
             for (int i = 0; i < members.Count && i < PartySlots; i++)
             {
                 var m = members[i];
@@ -1840,9 +1864,16 @@ namespace PsuServer.Servers
         {
             var w = who.Place;
             if (w == null) return;
-            int slot = Math.Max(0, Party.Of(to).IndexOf(who));
+            var members = Party.Of(to);
+            int slot = Math.Max(0, members.IndexOf(who));
             to.Conn.Send(PartyPlace.Build(to.Gid, (byte)slot, (ushort)w.Zone, (ushort)w.MapId, (ushort)w.Entry, (uint)w.Quest, w.Name, (uint)w.Counter, (byte)(w.Counter == NoCounter ? 0 : 1)));
+            int magAt = Party.MagOwners(members).IndexOf(who);      // a mag is wherever its owner is
+            if (magAt >= 0 && members.Count + magAt < PartySlots)
+                to.Conn.Send(PartyPlace.Build(to.Gid, (byte)(members.Count + magAt), (ushort)w.Zone, (ushort)w.MapId, (ushort)w.Entry, (uint)w.Quest, w.Name, (uint)w.Counter, (byte)(w.Counter == NoCounter ? 0 : 1)));
         }
+
+        /// <summary>The mag's name as its card and party slot show it.</summary>
+        public static string MagNameOf(Session owner) => owner.Character != null && owner.Character.MagName.Length > 0 ? owner.Character.MagName : "Partner machine";
 
         const int CardBytes = 0x1D4, CardRow = 0x1D8, MaxCards = 200, CardLooksAt = 0x40, CardGidAt = 0x48, CardCommentAt = 0x68, CardTailAt = 0x1C8;
 
