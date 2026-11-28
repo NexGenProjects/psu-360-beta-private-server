@@ -2000,7 +2000,145 @@
    "client_handler": "82209758",
    "swap": "8220FB10",
    "verified": "static",
-   "notes": "One party slot: tail = the 0xC0 slot from +0x2C (its number at slot +0x56, swapped as 1005's, 8220F820) and a 0x4C record from +0xEC. Slot kind 2 (+0x54) with an npc id (+0x58) puts that partner in the game's mission partner table with the character whose object id is at slot +0xAC (8231A250) and gives it to partner control (823197B0); +0x57 1 registers the slot (82319718). Tried for the mag in 0.6.233 with a copied character (0201): the game recorded it but never moved it (a remote-player object); not sent since 0.6.234 (the mag comes by apc.create)."
+   "notes": "One party slot: tail = the 0xC0 slot from +0x2C (its number at slot +0x56, swapped as 1005's, 8220F820) and a 0x4C record from +0xEC. Slot kind 2 (+0x54) with an npc id (+0x58) puts that partner in the game's mission partner table with the character whose object id is at slot +0xAC (8231A250) and gives it to partner control (823197B0); +0x57 1 registers the slot (82319718). For the mag (0.6.235): sent after its 0201 (with the partner mark) and 100F; 0.6.233 sent it for a plain 0201 copy, which the game never moved."
+  },
+  {
+   "id": "partner-ask",
+   "server": "game",
+   "dir": "C2S",
+   "cmd": "080C",
+   "name": "PartnerAsk",
+   "size": 648,
+   "channel": 2,
+   "fields": [
+    {
+     "name": "Npc",
+     "off": 48,
+     "type": "u32",
+     "value": "read"
+    }
+   ],
+   "client_handler": "8220CA28 (sent by 8220D5E0)",
+   "swap": "none",
+   "verified": "creator's 0.6.234 run",
+   "notes": "A mission script's apc.create asks the server for that partner (online): +0x2C -1, +0x30 the npc id (0x2A = the mag). The game keeps the call waiting in the mission manager's list until 100F answers it. Seen 17:47:56 on 0.6.234."
+  },
+  {
+   "id": "partner-team-ask",
+   "server": "game",
+   "dir": "C2S",
+   "cmd": "1016",
+   "name": "PartnerTeamAsk",
+   "size": 48,
+   "channel": 2,
+   "fields": [
+    {
+     "name": "Seat",
+     "off": 44,
+     "type": "u8",
+     "value": "read"
+    }
+   ],
+   "client_handler": "8220CB28 (sent by 8220D0C8)",
+   "swap": "none",
+   "verified": "creator's 0.6.234 run",
+   "notes": "apc.team_into asks the server to turn the partner's seat on: +0x2C the seat. Seen 17:47:56 on 0.6.234 (seat 5)."
+  },
+  {
+   "id": "partner-made",
+   "server": "game",
+   "dir": "S2C",
+   "cmd": "100F",
+   "name": "PartnerMade",
+   "size": 52,
+   "channel": 3,
+   "fields": [
+    {
+     "name": "Lid",
+     "off": 8,
+     "type": "u16",
+     "value": "0xFFFF"
+    },
+    {
+     "name": "DestType",
+     "off": 28,
+     "type": "u32be",
+     "value": "0x11300"
+    },
+    {
+     "name": "DestGid",
+     "off": 32,
+     "type": "u32",
+     "value": "arg"
+    },
+    {
+     "name": "Npc",
+     "off": 44,
+     "type": "u16",
+     "value": "arg"
+    },
+    {
+     "name": "One",
+     "off": 46,
+     "type": "u8",
+     "value": "1"
+    },
+    {
+     "name": "Seat",
+     "off": 47,
+     "type": "u8",
+     "value": "arg"
+    },
+    {
+     "name": "ObjectId",
+     "off": 48,
+     "type": "u32",
+     "value": "arg"
+    }
+   ],
+   "client_handler": "82210568",
+   "swap": "8220FF30",
+   "verified": "static",
+   "notes": "The answer to 080C: 8220D768 finds the waiting call with that npc id, gives it the character with that object id (vtable +0x118), resumes the script with the seat (822F90E0) and drops the call. +0x2E 0 shows text 0x22B instead."
+  },
+  {
+   "id": "partner-team-on",
+   "server": "game",
+   "dir": "S2C",
+   "cmd": "1016",
+   "name": "PartnerTeamOn",
+   "size": 48,
+   "channel": 3,
+   "fields": [
+    {
+     "name": "Lid",
+     "off": 8,
+     "type": "u16",
+     "value": "0xFFFF"
+    },
+    {
+     "name": "DestType",
+     "off": 28,
+     "type": "u32be",
+     "value": "0x11300"
+    },
+    {
+     "name": "DestGid",
+     "off": 32,
+     "type": "u32",
+     "value": "arg"
+    },
+    {
+     "name": "Seat",
+     "off": 44,
+     "type": "u8",
+     "value": "arg"
+    }
+   ],
+   "client_handler": "82210680",
+   "swap": "82219490",
+   "verified": "static",
+   "notes": "The answer to C2S 1016: 82206980 sets a kind-2 seat on (+0x89 1). 1017 (822069C8) sets it off."
   },
   {
    "id": "party-invite",

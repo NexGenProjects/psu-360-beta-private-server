@@ -88,6 +88,7 @@ namespace PsuServer.Generated
         public const uint CardGidBase = 0x7E000000; public const byte CardRace = 2, CardSex = 1; public const string CardComment = "Your partner machine";      // mag_evolution.json card: the mag partner card
         public const ushort PartyNpcId = 42; public const byte PartySlotKind = 3, PartyOnline = 1; public const uint PartySlotHead = 0x1E;      // mag_evolution.json party: the mag in a party slot
         public const int PartyCreateSyscall = 183, PartyTeamSyscall = 186, PartyTeamSlot = 5; public const float PartyBeside = 25.0f;      // mag_evolution.json party: the mag in a mission
+        public const int PartyApcFlagAt = 20, PartyApcNpcAt = 22; public static readonly ushort[] PartyObjectIds = { 5, 4, 3, 2, 1 }; public const string PartyLook = "UABlAHQAZQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIBACh/AAAAAMoTAADKEwEAyhMCAMoTAwDKEwQAyhMFAAAAAAAAAAAAAAAA/38AAAAAAAD/fwAA/38AAAAAAAD//wAA//8CAP9/AAAAAAAA//8AAP//AAD//wAA//8AAP//AAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAAAAAAAAAAAAAAAAAABZTgBS";      // mag_evolution.json party: the partner 0201
         /// <summary>From sheets/mag_evolution.json: one row = one evolution, tried in order after each feed (MagEvolution.Next).</summary>
         public static readonly Evolution[] Evolutions =
         {

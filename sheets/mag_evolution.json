@@ -661,6 +661,17 @@
   "create_syscall": 183,
   "team_syscall": 186,
   "team_slot": 5,
-  "mission_about": "In a mission (0.6.234; creator: 'not beside me' on 0.6.233, whose copied character (0201 + 1004 kind 2) sat at 0,0,0 as a remote-player object the partner control never moved): the game builds a partner itself from a mission script. Each mission block's EVENT.entr_unit<map> (ZoneFiles.ZoneScript) pushes the npc id, x, y, z and angle (degrees) and calls apc.create (syscall create_syscall, 822EE4D0 -> 822F9100, leader only (822079B8), in a mission (DAT_828F8F3C) -> 8220D5E0 -> 8231B838: a free object id 5..1 (8231A420), the partner's own 0x114 character block from the NPC table DAT_828FFCB4 entry 42 (a CAST female named Pete, the beta's mag partner), its own partner class (8231C1B8, 0x890 bytes), seated in the last free party slot (82209CE8, slot 5 down), recorded (8231A250)), then apc.team_into (team_syscall, 822EE760: the record of that slot -> 823197B0, partner control on). EGS names both (egs_script_lexer). The spot is beside units to the owner's side of where they arrive. While the owner is in a mission the server's 1005 leaves the mag out, so the game's own seat is the only one; 1005 goes again when the owner goes in or comes out. The game's name for it is the NPC table's (Pete)."
+  "mission_about": "In a mission (0.6.235; creator on 0.6.234: 'still does not show up ... look into the game files itself ... npc fight behavior and they usually bring there own weapons'): each mission block's EVENT.entr_unit<map> calls apc.create(42, x, y, z, angle) and apc.team_into(seat) (syscalls create_syscall, team_syscall). Online (825EAB98 0) the game queues the partner in the mission manager's list (DAT_828F8F3C +0xA0, 8220D5E0) and asks the server: C2S 080C (8220CA28, +0x30 npc id), and the team_into asks C2S 1016 (8220CB54, +0x2C seat). The server answers as the game's own handlers want: S2C 0201 (82165570) with block +apc_flag_at 1 and +apc_npc_at the npc id builds it with the game's partner class (8231C1B8 -> 82311730: the npc id's own params (+0x1A..+0x21 gear, 8231A650) and AI (NPC table +0xD8 entry)), at the spot (block +0x12 1, 822359E0), object id = lid from object_ids (8231A420's 5..1) not a player's; S2C 100F (82210568 -> 8220D768: +0x2C npc id, +0x2E 1, +0x2F seat, +0x30 object id) finishes the queued call; S2C 1004 seats it (kind 2, +0x57 1, +0xAC object id: 8231A250, 823197B0 partner control); S2C 1016 (82206980) answers team_into (seat on). 0.6.233's copy (0201 without the flag) became a remote-player object nobody moved. While the owner is in a mission the server's 1005 leaves the seat to this.",
+  "apc_flag_at": 20,
+  "apc_npc_at": 22,
+  "object_ids": [
+   5,
+   4,
+   3,
+   2,
+   1
+  ],
+  "look": "UABlAHQAZQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIBACh/AAAAAMoTAADKEwEAyhMCAMoTAwDKEwQAyhMFAAAAAAAAAAAAAAAA/38AAAAAAAD/fwAA/38AAAAAAAD//wAA//8CAP9/AAAAAAAA//8AAP//AAD//wAA//8AAP//AAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAAAAAAAAAAAAAAAAAABZTgBS",
+  "look_about": "The mag's character block (0x114 bytes, as 0201 sends it at CharOff): the game's own partner 42 (NPC table DAT_828FFCB4 entry 42, a CAST female the beta calls Pete), read from the running game 2026-11-28 and put in the byte order 0201 carries (823DE738 swaps +0..+0x3F u16, +0x48..+0x5C and +0x6C..+0xA0 u32, +0xA4..+0xA8 u16, +0xAC..+0xD0 u32, +0xD4..+0x113 u16). The server writes the mag's name at +0 and its level."
  }
 }

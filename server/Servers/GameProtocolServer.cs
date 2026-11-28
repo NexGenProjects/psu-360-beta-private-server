@@ -165,6 +165,8 @@ namespace PsuServer.Servers
                 foreach (var cmd in RelayedCommands) handlers[cmd] = (s, p) => s.Lobby?.Relay(s, p);
                 handlers["100A"] = (s, p) => Invite(s, p, PartyInvite.Target(p));
                 handlers["101B"] = (s, p) => Invite(s, p, PartyInviteCard.Target(p));
+                handlers["080C"] = (s, p) => s.Lobby?.PartnerAsked(s, (int)PartnerAsk.Npc(p));      // a mission script's apc.create (the mag)
+                handlers["1016"] = (s, p) => s.Lobby?.PartnerTeamAsked(s, PartnerTeamAsk.Seat(p));   // its apc.team_into
                 handlers["100C"] = (s, p) => AnswerInvite(s, p);
                 handlers["1002"] = (s, p) => LeaveParty(s);
                 handlers["1506"] = (s, p) => s.Lobby?.SendCardsTo(s);

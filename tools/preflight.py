@@ -1096,6 +1096,14 @@ if _mp.get('npc_id') != 0x2A or _mp.get('slot_kind') not in (2, 3) or _mp.get('o
     problems.append('mag_evolution / party: npc_id 42 (the mag: ids below 42 take a story character name, 82208B40), slot_kind 2-3, online 0-1, slot_head 0x and 8 hex digits, about')
 if _mp.get('create_syscall') != 183 or _mp.get('team_syscall') != 186 or _mp.get('team_slot') not in range(1, 6) or not isinstance(_mp.get('beside'), (int, float)) or not _mp.get('mission_about'):
     problems.append('mag_evolution / party: create_syscall 183 (apc.create), team_syscall 186 (apc.team_into), team_slot 1-5, beside a number, mission_about')
+import base64 as _b64
+try:
+    _look = _b64.b64decode(_mp.get('look', ''))
+except Exception:
+    _look = b''
+if _mp.get('apc_flag_at') != 0x14 or _mp.get('apc_npc_at') != 0x16 or not _mp.get('object_ids') or any(not 1 <= x <= 5 for x in _mp['object_ids']) \
+        or len(_look) != 0x114 or _look[0x40] != 2 or _look[0x41] != 1 or not _mp.get('look_about'):
+    problems.append('mag_evolution / party: apc_flag_at 0x14 and apc_npc_at 0x16 (0201 +0x40/+0x42, 82165570), object_ids within 1-5 (8231A420), look = a 0x114-byte CAST female block (base64), look_about')
 missing = set(range(1, 0x29)) - reach
 if missing:
     problems.append('mag_evolution: forms no row reaches: %s' % sorted(missing))

@@ -265,7 +265,7 @@ namespace PsuServer.Servers
         ushort FreeLid()
         {
             for (ushort lid = 0; ; lid++)
-                if (!players.Any(p => p.Lid == lid)) return lid;
+                if (!players.Any(p => p.Lid == lid) && !magObjects.ContainsValue(lid)) return lid;
         }
 
         /// <summary>Takes a player out. Walking on through a mission's door keeps the instance, however empty this block is.</summary>
@@ -275,6 +275,7 @@ namespace PsuServer.Servers
             lock (gate)
             {
                 if (!players.Remove(s)) return;
+                magObjects.Remove(s);      // the partner's object went with its owner's place
                 others = players.ToList();
             }
             if (map.Kind != ZoneFiles.MissionKind) s.Character.Spots[map.Id] = new Spot { X = s.Character.X, Y = s.Character.Y, Z = s.Character.Z, Dir = s.Character.Dir };
@@ -1831,6 +1832,60 @@ namespace PsuServer.Servers
             Melty.Pass("mag-called");
             return new ZoneFiles.PartnerCall { Npc = Generated.MagActs.PartyNpcId, Slot = Generated.MagActs.PartyTeamSlot, Dir = c.Dir, Y = c.Y,
                 X = c.X + (float)(Math.Cos(turn) * Generated.MagActs.PartyBeside), Z = c.Z - (float)(Math.Sin(turn) * Generated.MagActs.PartyBeside) };
+        }
+
+        readonly Dictionary<Session, ushort> magObjects = new Dictionary<Session, ushort>();      // the object id each owner's partner has here (never a player's lid)
+
+        /// <summary>
+        /// The game asks for a partner (C2S 080C, from the block script's apc.create): the mag, as the game's own computer partner (mag_evolution.json party
+        /// mission_about). 0201 with the partner mark builds it with the game's partner class, its AI and gear (8231C1B8), beside the owner; 100F gives the waiting
+        /// call its character; 1004 seats it (partner control on). Only the owner's game.
+        /// </summary>
+        public void PartnerAsked(Session s, int npc)
+        {
+            var c = s.Character;
+            if (c == null || npc != Generated.MagActs.PartyNpcId || map.Kind != ZoneFiles.MissionKind || !s.MagInParty || !Storage.MagIsPartner(c))
+            {
+                Log.Info((c?.Name ?? s.Conn.Name) + "'s game asked for partner " + npc + " in " + map.Name + ": not their mag, left alone");
+                return;
+            }
+            ushort obj;
+            lock (gate)
+            {
+                if (!players.Contains(s)) return;
+                if (!magObjects.TryGetValue(s, out obj))
+                {
+                    obj = Generated.MagActs.PartyObjectIds.FirstOrDefault(id => !players.Any(p => p.Lid == id) && !magObjects.ContainsValue(id));
+                    if (obj == 0) { Log.Info(c.Name + "'s mag: no free partner id in " + map.Name); return; }
+                    magObjects[s] = obj;
+                }
+            }
+            int seat = Generated.MagActs.PartyTeamSlot;
+            double turn = c.Dir * Math.PI / 180.0;
+            var look = Convert.FromBase64String(Generated.MagActs.PartyLook);
+            Array.Clear(look, 0, 0x40);
+            var nameBytes = System.Text.Encoding.Unicode.GetBytes(MagNameOf(s));
+            Array.Copy(nameBytes, 0, look, 0, Math.Min(nameBytes.Length, 0x3E));
+            var mc = new Character { Name = MagNameOf(s), Level = MagCharacterLevel(s), Block = Convert.ToBase64String(look), Dir = c.Dir, Y = c.Y,
+                X = c.X + (float)(Math.Cos(turn) * Generated.MagActs.PartyBeside), Z = c.Z - (float)(Math.Sin(turn) * Generated.MagActs.PartyBeside) };
+            var mag = new Session { Character = mc, Gid = MagCardGid(s), Lid = obj, HasPosition = true };
+            var block = Block(mag, map.Quest, map.Zone, map.MapId, s.Entry);
+            block[Generated.MagActs.PartyApcFlagAt] = 1;                                    // a partner: the game's partner class (82165570 -> 8231C1B8)
+            W.U16(block, Generated.MagActs.PartyApcNpcAt, (ushort)npc);
+            s.Conn.Send(PlayerDetails.Build(s.Lid, mag.Gid, s.Gid, block));
+            s.Conn.Send(PartnerMade.Build(s.Gid, (ushort)npc, (byte)seat, obj));
+            var t = new byte[0x138 - PartyMember.Size];
+            MagSlot(t, 0, s, seat, 2, 1, obj);
+            s.Conn.Send(PartyMember.Build(s.Gid, t));
+            Log.Info(c.Name + "'s mag " + MagNameOf(s) + " came into " + map.Name + " as the game's partner " + npc + " (object " + obj + ", seat " + seat + ")");
+            Melty.Pass("mag-in-mission");
+        }
+
+        /// <summary>apc.team_into asks for the partner's seat to be on (C2S 1016): it is.</summary>
+        public void PartnerTeamAsked(Session s, byte seat)
+        {
+            s.Conn.Send(PartnerTeamOn.Build(s.Gid, seat));
+            Log.Info((s.Character?.Name ?? s.Conn.Name) + "'s partner in seat " + seat + " joins the team");
         }
 
         /// <summary>The tail of 1005: each member in their slot, the first as leader. The fixed bytes are the shape of an empty slot and of no quest.</summary>

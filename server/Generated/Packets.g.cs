@@ -746,7 +746,7 @@ namespace PsuServer.Generated
         }
     }
 
-    /// <summary>party-member (1004 S2C, static). Client handler 82209758. One party slot: tail = the 0xC0 slot from +0x2C (its number at slot +0x56, swapped as 1005's, 8220F820) and a 0x4C record from +0xEC. Slot kind 2 (+0x54) with an npc id (+0x58) puts that partner in the game's mission partner table with the character whose object id is at slot +0xAC (8231A250) and gives it to partner control (823197B0); +0x57 1 registers the slot (82319718). Tried for the mag in 0.6.233 with a copied character (0201): the game recorded it but never moved it (a remote-player object); not sent since 0.6.234 (the mag comes by apc.create).</summary>
+    /// <summary>party-member (1004 S2C, static). Client handler 82209758. One party slot: tail = the 0xC0 slot from +0x2C (its number at slot +0x56, swapped as 1005's, 8220F820) and a 0x4C record from +0xEC. Slot kind 2 (+0x54) with an npc id (+0x58) puts that partner in the game's mission partner table with the character whose object id is at slot +0xAC (8231A250) and gives it to partner control (823197B0); +0x57 1 registers the slot (82319718). For the mag (0.6.235): sent after its 0201 (with the partner mark) and 100F; 0.6.233 sent it for a plain 0201 copy, which the game never moved.</summary>
     public static class PartyMember
     {
         public const byte Category = 0x10, Sub = 0x04, Channel = 3;
@@ -758,6 +758,57 @@ namespace PsuServer.Generated
             W.U32Be(p, 0x1C, (uint)(0x11300));
             W.U32(p, 0x20, (uint)(destGid));
             W.Bytes(p, Size, tail, tail.Length);
+            return p;
+        }
+    }
+
+    /// <summary>partner-ask (080C C2S, creator's 0.6.234 run). Client handler 8220CA28 (sent by 8220D5E0). A mission script's apc.create asks the server for that partner (online): +0x2C -1, +0x30 the npc id (0x2A = the mag). The game keeps the call waiting in the mission manager's list until 100F answers it. Seen 17:47:56 on 0.6.234.</summary>
+    public static class PartnerAsk
+    {
+        public const byte Category = 0x08, Sub = 0x0C, Channel = 2;
+        public const int Size = 648;
+        public static uint Npc(byte[] p) { return R.U32(p, 0x30); }
+    }
+
+    /// <summary>partner-team-ask (1016 C2S, creator's 0.6.234 run). Client handler 8220CB28 (sent by 8220D0C8). apc.team_into asks the server to turn the partner's seat on: +0x2C the seat. Seen 17:47:56 on 0.6.234 (seat 5).</summary>
+    public static class PartnerTeamAsk
+    {
+        public const byte Category = 0x10, Sub = 0x16, Channel = 2;
+        public const int Size = 48;
+        public static byte Seat(byte[] p) { return R.U8(p, 0x2C); }
+    }
+
+    /// <summary>partner-made (100F S2C, static). Client handler 82210568. The answer to 080C: 8220D768 finds the waiting call with that npc id, gives it the character with that object id (vtable +0x118), resumes the script with the seat (822F90E0) and drops the call. +0x2E 0 shows text 0x22B instead.</summary>
+    public static class PartnerMade
+    {
+        public const byte Category = 0x10, Sub = 0x0F, Channel = 3;
+        public const int Size = 52;
+        public static byte[] Build(uint destGid, ushort npc, byte seat, uint objectId)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(0xFFFF));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.U16(p, 0x2C, (ushort)(npc));
+            W.U8(p, 0x2E, (byte)(1));
+            W.U8(p, 0x2F, (byte)(seat));
+            W.U32(p, 0x30, (uint)(objectId));
+            return p;
+        }
+    }
+
+    /// <summary>partner-team-on (1016 S2C, static). Client handler 82210680. The answer to C2S 1016: 82206980 sets a kind-2 seat on (+0x89 1). 1017 (822069C8) sets it off.</summary>
+    public static class PartnerTeamOn
+    {
+        public const byte Category = 0x10, Sub = 0x16, Channel = 3;
+        public const int Size = 48;
+        public static byte[] Build(uint destGid, byte seat)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(0xFFFF));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.U8(p, 0x2C, (byte)(seat));
             return p;
         }
     }
