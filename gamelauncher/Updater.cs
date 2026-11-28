@@ -17,7 +17,7 @@ namespace GameLauncher
     /// </summary>
     public static class Updater
     {
-        public sealed class Result { public int Updated; public bool LauncherChanged; public string Version = "", Note = ""; }
+        public sealed class Result { public int Updated, Failed; public bool LauncherChanged; public string Version = "", Note = ""; }
 
         static string folder = AppDomain.CurrentDomain.BaseDirectory;
         static string Folder => folder;
@@ -62,8 +62,8 @@ namespace GameLauncher
                 if (File.Exists(target) && Sha(File.ReadAllBytes(target)) == hash) continue;
                 byte[] data;
                 try { data = Get(url + string.Join("/", rel.Split('/').Select(Uri.EscapeDataString))); }
-                catch (Exception e) { say("update: " + rel + " didn't download (" + e.Message + ")"); continue; }
-                if (Sha(data) != hash) { say("update: " + rel + " didn't match the list; left as it was"); continue; }
+                catch (Exception e) { say("update: " + rel + " didn't download (" + e.Message + ")"); r.Failed++; continue; }
+                if (Sha(data) != hash) { say("update: " + rel + " didn't match the list; left as it was"); r.Failed++; continue; }
                 try
                 {
                     Directory.CreateDirectory(Path.GetDirectoryName(target));
@@ -80,9 +80,11 @@ namespace GameLauncher
                     if (string.Equals(Path.GetFullPath(target), self, StringComparison.OrdinalIgnoreCase)) r.LauncherChanged = true;
                     say("update: " + rel);
                 }
-                catch (Exception e) { say("update: " + rel + " couldn't be put in place (" + e.Message + ")"); }
+                catch (Exception e) { say("update: " + rel + " couldn't be put in place (" + e.Message + ")"); r.Failed++; }
             }
-            r.Note = r.Updated == 0 ? "Up to date" + (r.Version.Length > 0 ? " (" + r.Version + ")." : ".") : "Updated " + r.Updated + " file(s) to " + r.Version + ".";
+            string ver = r.Version.Length > 0 ? " " + r.Version : "";
+            r.Note = r.Failed > 0 ? (r.Updated > 0 ? "Updated " + r.Updated + " file(s) to" + ver + ", but " : "") + r.Failed + " file(s) couldn't be downloaded; try again later."
+                   : r.Updated == 0 ? "Up to date" + (ver.Length > 0 ? " (" + ver.Trim() + ")." : ".") : "Updated " + r.Updated + " file(s) to" + ver + ".";
             return r;
         }
 
