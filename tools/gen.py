@@ -632,7 +632,7 @@ def gen_room_data():
             '        public const long MesetaMax = %d;' % ms['meseta_max'],
             '        public const int FeedKind = %d, FeedReadyKind = %d, LevelMax = %d, StatMax = %d;' % (ms['feed_kind'], ms['feed_ready_kind'], ms['level_max'], ms['stat_max']),
             '        public const string FeedsCollection = %s;' % cs_str(ms['feeds_collection']),
-            '        public const string PartnerCards = %s;      // <player> + this: the player partner cards (mag_storage.json partner_cards)' % cs_str(ms['partner_cards']),
+            '        public const string PartnerCardsCollection = %s, PartnerCardsDoc = %s;      // <mongo_db> / this / this: everyone’s partner cards (mag_storage.json)' % (cs_str(ms['partner_cards_collection']), cs_str(ms['partner_cards_doc'])),
             '        public sealed class Feed { public string Id, Prefix, Name; public int[] Gains; }',
             '        /// <summary>From sheets/mag_feeds.json: what one fed item gives, by item code prefix (stat1-stat5, 100 points = a level).</summary>',
             '        public static readonly Feed[] Feeds =', '        {'] + [

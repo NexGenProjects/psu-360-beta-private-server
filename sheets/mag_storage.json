@@ -78,8 +78,9 @@
   "storage_field": "storage",
   "meseta_field": "meseta",
   "mag_doc": "mag",
-  "partner_cards": ".partner cards",
-  "partner_cards_about": "Creator 2026-11-28: 'Remove the list players in the lobby in the partner card menu and instead have it be a database file for each mag in the players database file. Just make it a folder called partner cards'. Each player's partner cards are the collection <player> + this in the mags' database (PSU-Mags / EMMY.partner cards, beside PSU-Mags / EMMY), one document per card; the Partner Cards list (S2C 1501) shows only these. The mag's card (_id 'mag': name, kind, form, race, sex, class, comment) is written there when the mag reaches a partner form (mag_evolution.json) and taken out when it leaves one. A host may add or change cards by hand.",
+  "partner_cards_collection": "mags",
+  "partner_cards_doc": "partner cards",
+  "partner_cards_about": "Creator 2026-11-28: 'Under the database theres a folder called PSU then under that theres PSU which holds the characters. Make a folder next to that and call it mags and in the folder called mags make a file to hold everyones partner cards' (and 'use mongo'). MongoDB <mongo_db> / partner_cards_collection / partner_cards_doc, i.e. PSU / mags / 'partner cards': one document, its 'players' field holding each player's list of cards under their name (as their mag collection is named). The Partner Cards list (S2C 1501) shows only the player's list. The mag's card (kind 'mag': name, form, race, sex, class, comment) is put in it when the mag reaches a partner form (mag_evolution.json) and taken out when it leaves one; other cards a host adds by hand stay. (0.6.230 had a collection per player, PSU-Mags / <player>.partner cards: replaced.)",
   "old_database": "-Mag-",
   "old_feeds_database": "-Mag-Feeds",
   "old_shared_database": "-Mag-Storage"

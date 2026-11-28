@@ -94,6 +94,7 @@ namespace PsuServer.Data
         MongoLite classes;          // the classes' starting items, "<mongo_db>-Classes": one collection per class, "Hunter"
         MongoLite missions;         // the Mission Importer's missions, "<mongo_db>-Missions" (ImportedMissions)
         MongoLite mags;             // the connection for the mags: one database "<mongo_db>-Mags" (PSU-Mags), a collection per player (creator 2026-11-27, 0.6.212)
+        string mainDatabase = "";   // <mongo_db> (PSU): the characters' collection and mags / 'partner cards'
         string magsDatabase = "";   // "<mongo_db>-Mags": each player's collection (the mag's document and its stored items) and _Feeds
         MongoLite boxes;            // the missions' boxes, "<mongo_db>-Boxes": one collection per mission, "Unsafe Passage" (boxes.json mongo_list)
 
@@ -110,6 +111,7 @@ namespace PsuServer.Data
                 if (string.IsNullOrEmpty(s.MongoUri)) return;
                 var uri = new Uri(s.MongoUri);
                 mongo = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb, s.MongoCollection, 1500);
+                mainDatabase = s.MongoDb;
                 shops = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb + ShopsDatabase, s.MongoCollection, 1500);
                 drops = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb + DropsDatabase, s.MongoCollection, 1500);
                 unused = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb + UnusedDatabase, s.MongoCollection, 1500);
@@ -824,40 +826,50 @@ namespace PsuServer.Data
                 Race = Generated.MagActs.CardRace, Sex = Generated.MagActs.CardSex, Job = (byte)(Stat(2) > Stat(0) && Stat(2) > Stat(1) ? 2 : Stat(1) > Stat(0) ? 1 : 0), Form = c.MagForm };
         }
 
+        /// <summary>Everyone's partner cards: the one document <mongo_db> / mags / 'partner cards' (mag_storage.json), its 'players' field a list of cards under each player's name.</summary>
+        Dictionary<string, object> PartnerCardsDoc() =>
+            mongo.All(Generated.MagActs.PartnerCardsCollection, mainDatabase).FirstOrDefault(x => Str(x, "_id") == Generated.MagActs.PartnerCardsDoc);
+
+        List<Dictionary<string, object>> CardsIn(Dictionary<string, object> doc, string key) =>
+            doc != null && doc.TryGetValue("players", out var pl) && pl is Dictionary<string, object> players && players.TryGetValue(key, out var l) && l is System.Collections.IEnumerable list && !(l is string)
+                ? list.OfType<Dictionary<string, object>>().ToList() : new List<Dictionary<string, object>>();
+
         /// <summary>
-        /// The mag's card in the player's partner cards (PSU-Mags / EMMY.partner cards, creator 2026-11-28): written while the mag is in a partner form,
-        /// taken out when it isn't.
+        /// The mag's card in the player's list in PSU / mags / 'partner cards' (creator 2026-11-28): there while the mag is in a partner form, taken out when it
+        /// isn't; cards a host added by hand stay.
         /// </summary>
         public void SyncMagCard(Character c)
         {
             lock (gate)
             {
-                if (mags == null || c.Name.Length == 0) return;
-                string coll = MagCollection(c.Name) + Generated.MagActs.PartnerCards;
+                if (mongo == null || c.Name.Length == 0) return;
+                string key = MagCollection(c.Name);
                 try
                 {
+                    var cards = CardsIn(PartnerCardsDoc(), key).Where(d => Str(d, "kind") != "mag").Select(d => (object)d).ToList();
                     var card = MagCard(c);
-                    if (card == null) { mags.Delete(coll, Generated.MagActs.MagDoc, magsDatabase); return; }
-                    mags.Replace(coll, card.Id, new Dictionary<string, object> { { "_id", card.Id }, { "name", card.Name }, { "kind", card.Kind }, { "form", card.Form },
-                        { "race", (int)card.Race }, { "sex", (int)card.Sex }, { "class", (int)card.Job }, { "comment", card.Comment } }, magsDatabase);
+                    if (card != null)
+                        cards.Insert(0, new Dictionary<string, object> { { "name", card.Name }, { "kind", card.Kind }, { "form", card.Form },
+                            { "race", (int)card.Race }, { "sex", (int)card.Sex }, { "class", (int)card.Job }, { "comment", card.Comment } });
+                    mongo.Upsert(Generated.MagActs.PartnerCardsCollection, Generated.MagActs.PartnerCardsDoc, new Dictionary<string, object> { { "players." + key, cards } }, mainDatabase);
                 }
                 catch (Exception e) { Log.Warn("MongoDB write failed, " + c.Name + "'s partner cards not changed: " + e.Message); }
             }
         }
 
-        /// <summary>The player's partner cards: their partner cards folder in MongoDB (a host may add cards there); without MongoDB, their mag's card when it is a partner.</summary>
+        /// <summary>The player's partner cards: their list in PSU / mags / 'partner cards' (a host may add cards there); without MongoDB, their mag's card when it is a partner.</summary>
         public List<PartnerCard> PartnerCardsOf(Character c)
         {
             lock (gate)
             {
-                if (mags != null && c.Name.Length > 0)
+                if (mongo != null && c.Name.Length > 0)
                 {
                     try
                     {
-                        return mags.All(MagCollection(c.Name) + Generated.MagActs.PartnerCards, magsDatabase).Select(d => new PartnerCard
+                        return CardsIn(PartnerCardsDoc(), MagCollection(c.Name)).Select(d => new PartnerCard
                         {
-                            Id = Str(d, "_id"), Name = Str(d, "name"), Kind = Str(d, "kind"), Comment = Str(d, "comment"), Form = (int)Number(d, "form"),
-                            Race = (byte)Number(d, "race"), Sex = (byte)Number(d, "sex"), Job = (byte)Number(d, "class")
+                            Id = Str(d, "kind") == "mag" ? Generated.MagActs.MagDoc : Str(d, "name"), Name = Str(d, "name"), Kind = Str(d, "kind"), Comment = Str(d, "comment"),
+                            Form = (int)Number(d, "form"), Race = (byte)Number(d, "race"), Sex = (byte)Number(d, "sex"), Job = (byte)Number(d, "class")
                         }).Where(x => x.Name.Length > 0).ToList();
                     }
                     catch (Exception e) { Log.Warn("MongoDB read failed, " + c.Name + "'s partner cards: " + e.Message); }
