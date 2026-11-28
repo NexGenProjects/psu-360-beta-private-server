@@ -3,7 +3,8 @@ Dev tool, never shipped.
 
 usage: python -I tools/update_sign.py keygen               make this PC's signing key (once) and put its public half in the sheet
        python -I tools/update_sign.py build <package.zip>   lay the package out as it installs into dist/update/<version>/ with manifest.json
-                                                            and manifest.sig: upload that folder's contents into the server's update folder
+                                                            and manifest.sig, and the same as dist/update/<version>.zip: send that zip to the
+                                                            server and unpack it into the cleared update folder
 
 The signing key stays on this PC (%LOCALAPPDATA%/PSUPrivateServer/update-signing-key.json), never in the repo or a package. A launcher only takes
 files whose SHA-256 is in a manifest signed by it (RSA 2048, PKCS#1 v1.5, SHA-256), so nobody between the server and a player can slip in a file."""
@@ -122,7 +123,14 @@ def build(package):
         f.write(manifest)
     with open(os.path.join(out, 'manifest.sig'), 'w') as f:
         f.write(sign(manifest).hex())
-    print('update', version, ':', len(files), 'files in', out)
+    # the same folder as one zip, to send to the server in one go and unpack there into a cleared update folder
+    zpath = out + '.zip'
+    with zipfile.ZipFile(zpath, 'w', zipfile.ZIP_DEFLATED) as z:
+        for d, _, fs in os.walk(out):
+            for f in sorted(fs):
+                full = os.path.join(d, f)
+                z.write(full, os.path.relpath(full, out).replace(os.sep, '/'))
+    print('update', version, ':', len(files), 'files in', out, 'and', zpath)
 
 
 if __name__ == '__main__':

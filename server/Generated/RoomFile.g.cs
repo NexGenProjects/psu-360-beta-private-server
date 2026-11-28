@@ -84,6 +84,7 @@ namespace PsuServer.Generated
             new Feed { Id = "everything-else", Prefix = "", Name = "Everything else", Gains = new[] { 3, 3, 3, 3, 1 } },
         };
         public sealed class Evolution { public string Id, Lead, Armor; public int Form, Level, CombatAtLeast; public int[] From; public bool Partner; }
+        public const uint CardGidBase = 0x7E000000; public const byte CardRace = 2, CardSex = 1; public const string CardComment = "Your partner machine";      // mag_evolution.json card: the mag partner card
         /// <summary>From sheets/mag_evolution.json: one row = one evolution, tried in order after each feed (MagEvolution.Next).</summary>
         public static readonly Evolution[] Evolutions =
         {

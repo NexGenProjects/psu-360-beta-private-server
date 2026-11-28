@@ -213,6 +213,13 @@ namespace PsuServer.Servers
         void Invite(Session s, byte[] p, uint target)
         {
             if (s.Character == null) return;
+            if (target == Lobby.MagCardGid(s))      // the mag's own card (mag_evolution.json card): it can't join a party yet
+            {
+                s.Conn.Send(PartyAnswered.Build(s.Gid, target, Party.AnswerBusy, s.Character.MagName));
+                Lobby.Say(s, (s.Character.MagName.Length > 0 ? s.Character.MagName : "Your mag") + " can't join a party yet.");
+                Log.Info(s.Character.Name + " invited their mag from its partner card: not built yet");
+                return;
+            }
             Session to;
             lock (sessions) to = sessions.Values.FirstOrDefault(x => x.Gid == target && x.Character != null);
             string why = to == null ? "nobody with that id is here" : to == s ? "that is themselves"

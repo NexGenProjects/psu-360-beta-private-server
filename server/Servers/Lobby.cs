@@ -1309,7 +1309,7 @@ namespace PsuServer.Servers
             Log.Info(c.Name + " fed " + item.Name + " to the mag (" + feedName + ": +" + string.Join("/", gains) + "): stats " + string.Join("/", c.MagStats) + ", level " + before + (after != before ? " -> " + after : "")
                 + (evolved ? "; it evolved: form " + formBefore + " -> " + c.MagForm : ""));
             Melty.Pass("mag-fed");
-            if (evolved) Melty.Pass("mag-evolved");
+            if (evolved) { Melty.Pass("mag-evolved"); SendCardsTo(s); }      // a partner form brings its card (and a form that isn't takes it away)
         }
 
         /// <summary>
@@ -1843,7 +1843,10 @@ namespace PsuServer.Servers
             to.Conn.Send(PartyPlace.Build(to.Gid, (byte)slot, (ushort)w.Zone, (ushort)w.MapId, (ushort)w.Entry, (uint)w.Quest, w.Name, (uint)w.Counter, (byte)(w.Counter == NoCounter ? 0 : 1)));
         }
 
-        const int CardBytes = 0x1D4, CardRow = 0x1D8, MaxCards = 200, CardLooksAt = 0x40, CardGidAt = 0x48, CardTailAt = 0x1C8;
+        const int CardBytes = 0x1D4, CardRow = 0x1D8, MaxCards = 200, CardLooksAt = 0x40, CardGidAt = 0x48, CardCommentAt = 0x68, CardTailAt = 0x1C8;
+
+        /// <summary>The id the mag's partner card carries: never a player's (mag_evolution.json card gid_base).</summary>
+        public static uint MagCardGid(Session owner) => Generated.MagActs.CardGidBase | (owner.Gid & 0xFFFFFF);
 
         /// <summary>Everyone on the server with a character, wherever they are (set by GameProtocolServer).</summary>
         public static Func<List<Session>> Online = () => new List<Session>();
@@ -1863,8 +1866,10 @@ namespace PsuServer.Servers
 
         static void SendCardsTo(Session to, List<Session> all)
         {
-            var others = all.Where(x => x != to).Take(MaxCards).ToList();
-            var tail = new byte[others.Count * CardRow];
+            var others = all.Where(x => x != to).Take(MaxCards - 1).ToList();
+            var mag = to.Character != null && Generated.MagActs.Evolutions.Any(e => e.Partner && e.Form == to.Character.MagForm) ? to.Character : null;      // its mag is a partner now
+            int cards = others.Count + (mag != null ? 1 : 0);
+            var tail = new byte[cards * CardRow];
             for (int i = 0; i < others.Count; i++)
             {
                 var c = others[i].Character;
@@ -1879,9 +1884,26 @@ namespace PsuServer.Servers
                 tail[at + CardTailAt + 3] = (byte)Math.Max(0, c.Slot);
                 W.U32(tail, at + CardBytes, (uint)i);
             }
-            to.Conn.Send(PartnerCards.Build(to.Gid, (uint)others.Count, tail));
+            if (mag != null)      // the mag's own card, last (sheets/mag_evolution.json card, creator 2026-11-28)
+            {
+                int at = others.Count * CardRow;
+                int Stat(int k) => k < mag.MagStats.Count ? mag.MagStats[k] : 0;
+                byte job = (byte)(Stat(2) > Stat(0) && Stat(2) > Stat(1) ? 2 : Stat(1) > Stat(0) ? 1 : 0);      // its synthesis trend: Striking Hunter, Firearms Ranger, TECHNIC Force
+                W.Utf16(tail, at, mag.MagName.Length > 0 ? mag.MagName : "Partner machine", 0x40);
+                tail[at + CardLooksAt] = Generated.MagActs.CardRace;
+                tail[at + CardLooksAt + 1] = Generated.MagActs.CardSex;
+                tail[at + CardLooksAt + 2] = job;
+                W.U32(tail, at + CardGidAt, MagCardGid(to));
+                W.Utf16(tail, at + CardCommentAt, Generated.MagActs.CardComment, 0x40);
+                tail[at + CardTailAt] = 1;
+                tail[at + CardTailAt + 1] = 4;
+                tail[at + CardTailAt + 2] = 1;
+                tail[at + CardTailAt + 3] = (byte)Math.Max(0, mag.Slot);
+                W.U32(tail, at + CardBytes, (uint)others.Count);
+            }
+            to.Conn.Send(PartnerCards.Build(to.Gid, (uint)cards, tail));
             var online = new byte[MaxCards];
-            for (int i = 0; i < others.Count; i++) online[i] = 1;
+            for (int i = 0; i < cards; i++) online[i] = 1;
             to.Conn.Send(PartnerOnline.Build(to.Gid, online));
         }
 

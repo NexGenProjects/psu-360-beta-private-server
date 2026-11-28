@@ -643,5 +643,12 @@
    "text": "Protects her owner \\nwith her \\ntwin handguns.\\nCombat: Cover fire\\nSyn. Trend: Firearms",
    "source": "server rule 0.6.222 from the game text 24 40 (MyRoomText)"
   }
- ]
+ ],
+ "card": {
+  "gid_base": "0x7E000000",
+  "race": 2,
+  "sex": 1,
+  "comment": "Your partner machine",
+  "about": "The mag's partner card (creator 2026-11-28: 'I dont see it listed for its partner card after form party'): once the mag is in a partner form (partner true), its owner's Partner Cards list (S2C 1501, Lobby.SendCardsTo) gets one more card, online, after the players': the mag's name (or 'Partner machine'), race/sex here (2 CAST, 1 female: the forms' texts say 'she'), class by its synthesis trend (Striking 0 Hunter, Firearms 1 Ranger, TECHNIC 2 Force), gid = gid_base | the owner's gid's low 24 bits (never a player's), comment. Inviting it doesn't make it join yet (the game's computer-partner system isn't built): the owner is told so."
+ }
 }

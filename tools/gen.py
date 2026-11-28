@@ -642,6 +642,7 @@ def gen_room_data():
             '            new Feed { Id = %s, Prefix = %s, Name = %s, Gains = new[] { %d, %d, %d, %d, %d } },' % (cs_str(f['id']), cs_str(f['prefix']), cs_str(f['name']), f['stat1'], f['stat2'], f['stat3'], f['stat4'], f['stat5'])
             for f in load('mag_feeds.json')['old_seed']] + ['        };',
             '        public sealed class Evolution { public string Id, Lead, Armor; public int Form, Level, CombatAtLeast; public int[] From; public bool Partner; }',
+            '        public const uint CardGidBase = 0x%X; public const byte CardRace = %d, CardSex = %d; public const string CardComment = %s;      // mag_evolution.json card: the mag partner card' % (int(load('mag_evolution.json')['card']['gid_base'], 16), load('mag_evolution.json')['card']['race'], load('mag_evolution.json')['card']['sex'], cs_str(load('mag_evolution.json')['card']['comment'])),
             '        /// <summary>From sheets/mag_evolution.json: one row = one evolution, tried in order after each feed (MagEvolution.Next).</summary>',
             '        public static readonly Evolution[] Evolutions =', '        {'] + [
             '            new Evolution { Id = %s, Form = %d, From = new[] { %s }, Level = %d, Lead = %s, CombatAtLeast = %d, Armor = %s, Partner = %s },' % (cs_str(e['id']), e['form'], ', '.join(str(x) for x in e['from']), e['level'], cs_str(e['lead']), e['combat_at_least'], cs_str(e['armor']), 'true' if e['partner'] else 'false')
