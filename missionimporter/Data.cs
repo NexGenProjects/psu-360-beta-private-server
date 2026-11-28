@@ -17,16 +17,15 @@ namespace MissionImporter
         [Category("Where"), Description("Height. Set from the floor under the spot you clicked.")] public float Y { get; set; }
         [Category("Where")] public float Z { get; set; }
         [Category("Where"), Description("The way it faces, in degrees (0 = toward +Z).")] public float Facing { get; set; }
+        [Category("Where"), Description("When true, XYZ coordinates are locked to avoid moving this object by mistake when clicking it.")] public bool Locked { get; set; }
         [Browsable(false)] public abstract string Label { get; }
         public override string ToString() => Label;
     }
-
     public sealed class EnemyKind
     {
         public string Enemy { get; set; } = "";
         public int Count { get; set; } = 1;
     }
-
     public sealed class EnemyGroup : Placed
     {
         [Category("Enemy group"), Description("A short name for this fight.")] public string Id { get; set; } = "";
@@ -40,7 +39,6 @@ namespace MissionImporter
         public string Who => Enemies.Count == 0 ? "(none yet)" : string.Join(", ", Enemies.Select(e => e.Count + " " + e.Enemy));
         public override string Label => "Enemies " + Id + " (" + Who + ")";
     }
-
     public sealed class BoxSpot : Placed
     {
         [Category("Box"), Description("A short name for this box.")] public string Id { get; set; } = "";
@@ -53,7 +51,6 @@ namespace MissionImporter
         [Browsable(false)] public int ShowFlag { get; set; } = 32;
         public override string Label => "Box " + Id + " (" + MissionData.BoxModelName(Model) + ")";
     }
-
     public sealed class DoorSpot : Placed
     {
         [Category("Door"), Description("A short name for this door.")] public string Id { get; set; } = "";
@@ -70,7 +67,6 @@ namespace MissionImporter
         [Category("Door"), Description("door only: -1 opens for anyone; 0, 1 or 2: stays shut (red) until a player has the key of that number in this block (place it with Key).")] public int OpensWithKey { get; set; } = -1;
         public override string Label => (Kind == "warp" ? "Warp " : Kind == "door" ? "Door " : "Exit (" + Kind + ") ") + Id + (Kind == "end" && !string.IsNullOrEmpty(AfterFight) ? " (after " + AfterFight + ")" : "");
     }
-
     /// <summary>
     /// A laser fence with its terminal (creator 2026-11-15: drag and drop a laser fence with a terminal, opened with a key at the terminal): the laser wall
     /// runs between post A (where you pressed) and post B (where you let go). A player who took key OpensWithKey of this block walks up to the terminal and
@@ -92,7 +88,6 @@ namespace MissionImporter
         [Category("Laser fence"), Description("How long the laser wall is."), ReadOnly(true)] public string Length => Math.Sqrt((EndX - X) * (EndX - X) + (EndZ - Z) * (EndZ - Z)).ToString("0");
         public override string Label => "Laser fence " + Id + " (key " + OpensWithKey + ")";
     }
-
     /// <summary>
     /// A Map object (creator 2026-11-23: 'Add the missing objects as placeable for each map'; 2026-11-24 'setup these to be placeable Checkpoint, Healing pad, PP refill', each its own tool): one of the block map's own checkpoints, healing pads, PP
     /// refills or scenery pieces (sheets/map_objects.json kinds with tool 'object'). The server builds it into the block as the game's own object.
@@ -113,7 +108,6 @@ namespace MissionImporter
             }
         }
     }
-
     /// <summary>The Map object kinds (tool 'object') the shown map has.</summary>
     public sealed class ThingKindChoice : StringConverter
     {
@@ -122,7 +116,6 @@ namespace MissionImporter
         public override StandardValuesCollection GetStandardValues(ITypeDescriptorContext c) =>
             new StandardValuesCollection(PsuServer.Generated.Zones.MapObjectKinds.Where(k => k.Tool == "object" && (MapData.Shown == null || MapData.Shown.ModelsOf(k.Id).Count > 0)).Select(k => k.Id).ToList());
     }
-
     /// <summary>A Map object's model as a pick-list of its kind on the shown map.</summary>
     public sealed class ThingModelChoice : Int32Converter
     {
@@ -141,7 +134,6 @@ namespace MissionImporter
             return base.ConvertFrom(c, culture, value);
         }
     }
-
     /// <summary>A laser fence's terminal: where a player with the key uses it. Drag it anywhere in the block.</summary>
     public sealed class TerminalSpot : Placed
     {
@@ -150,7 +142,6 @@ namespace MissionImporter
         [Category("Terminal"), Description("The laser fence it opens."), ReadOnly(true)] public string Opens => Fence?.Id ?? "";
         public override string Label => "Terminal of " + (Fence?.Id ?? "?");
     }
-
     /// <summary>
     /// A model number in the property list as a pick-list of the shown map's own models of one kind (map_objects.json, MapData.Things): "4  sk0_door01".
     /// A number the map doesn't have can still be typed (the Check button warns about it).
@@ -187,12 +178,9 @@ namespace MissionImporter
     public sealed class FenceModelChoice : MapModelChoice { public FenceModelChoice() : base("fence") { } }
     public sealed class WallModelChoice : MapModelChoice { public WallModelChoice() : base("wall") { } }
     public sealed class TerminalModelChoice : MapModelChoice { public TerminalModelChoice() : base("terminal") { } }
-
     /// <summary>Post B of a laser fence on the sky view (drag it to change where the wall ends).</summary>
     public sealed class FenceEnd { public FenceSpot Fence; public override string ToString() => "Post B of " + Fence.Id; }
-
     public enum KeyAppears { WhenItsFightIsDefeated, FromTheStart, WhenItsBoxBreaks }
-
     /// <summary>A key: picked up, it opens the doors of its number in its block (creator 2026-11-13: keys that open doors, from an enemy wave or a box).</summary>
     public sealed class KeySpot : Placed
     {
@@ -205,14 +193,12 @@ namespace MissionImporter
         [Category("Key"), Description("How close a player with the key comes to its door for it to open.")] public float OpenReach { get; set; } = 70;
         public override string Label => "Key " + Number + " " + Id + (Appears == KeyAppears.FromTheStart ? " (from the start)" : Appears == KeyAppears.WhenItsBoxBreaks ? " (in box " + Box + ")" : " (after " + Fight + ")");
     }
-
     public sealed class Npc : Placed
     {
         [Category("NPC"), Description("Which lobby the NPC stands in (a place id from the server, e.g. colony-4).")] public string Place { get; set; } = "colony-1";
         [Category("NPC"), Description("Its look: a model number from dev/NPCs.json.")] public int Model { get; set; }
         public override string Label => "NPC model " + Model + " in " + Place;
     }
-
     public sealed class Block
     {
         [Category("Block"), Description("The map file this block plays in.")] public string Map { get; set; } = "";
@@ -222,12 +208,12 @@ namespace MissionImporter
         [Category("Player spawn")] public float Y { get; set; }
         [Category("Player spawn")] public float Z { get; set; }
         [Category("Player spawn")] public float Facing { get; set; }
+        [Category("Player spawn"), Description("When true, the player spawn XYZ coordinates are locked to avoid moving it by mistake.")] public bool SpawnLocked { get; set; }
         [Category("Player spawn"), Description("Where the spawn came from."), ReadOnly(true)] public string SpawnFrom { get; set; } = "not found: click Player spawn, then the map";
         /// <summary>A boss fights here (Plains Overlord's nest): its fight stays the server's, so enemy groups can't be added to it.</summary>
         [Browsable(false)] public bool Boss { get; set; }
         public override string ToString() => Title + "  " + Map.Replace("xf_sn_", "").Replace("_00", "");
     }
-
     public sealed class RankRow
     {
         public string Rank { get; set; } = "C";
@@ -243,7 +229,6 @@ namespace MissionImporter
         public static int DefaultBoost(string rank) => rank == "B" ? 125 : rank == "A" ? 150 : rank == "S" ? 200 : rank == "S2" ? 250 : 100;
         public static RankRow For(string rank) => new RankRow { Rank = rank, EnemyHpPercent = DefaultBoost(rank), EnemyDamagePercent = DefaultBoost(rank) };
     }
-
     public sealed class DropRow
     {
         [Description("enemy = an enemy id (or * for every enemy of the mission); box = box type 0 or 1")] public string From { get; set; } = "*";
@@ -255,14 +240,12 @@ namespace MissionImporter
         [Description("Up to: with a number above Amount, each drop is a random amount from Amount up to this (a pile of Meseta). 0 = always Amount.")] public int AmountMax { get; set; }
         [Description("All, or one rank (C, B, A, S, S2)")] public string Rank { get; set; } = "All";
     }
-
     public sealed class RewardRow
     {
         public string Rank { get; set; } = "C";
         public string Item { get; set; } = "";
         public string Name { get; set; } = "";
     }
-
     public sealed class NewCounter
     {
         public bool Use { get; set; }
@@ -272,13 +255,12 @@ namespace MissionImporter
         public float Y { get; set; }
         public float Z { get; set; }
         public float Facing { get; set; }
+        public bool Locked { get; set; }
         public string Name { get; set; } = "";
         public string Text { get; set; } = "";
         public int Background { get; set; }
     }
-
     public enum MissionCategory { None, Story, Event, TradeIn }
-
     /// <summary>One mission as the importer edits it; saved into MongoDB as the server's ImportedMissions reads it.</summary>
     public sealed class Mission
     {
@@ -317,7 +299,6 @@ namespace MissionImporter
         [Browsable(false)] public string SavedAs { get; set; }
         public override string ToString() => Name + (ServerOwn ? (Changed ? "  (server's own, your version)" : "  (server's own)") : Enabled ? "" : "  (off)");
     }
-
     /// <summary>The reference lists the server writes into dev\ (Missions.json, Maps.json, Music.json, All Items.json, NPCs.json), and MongoDB.</summary>
     public static class MissionData
     {
@@ -336,7 +317,6 @@ namespace MissionImporter
         public static List<Mission> BuiltIn = new List<Mission>();
         public static List<int> UsedQuests = new List<int>();
         public static string DevDir;
-
         static readonly JavaScriptSerializer js = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
         static List<object> Arr(object o) => (o as System.Collections.ArrayList)?.Cast<object>().ToList() ?? (o as object[])?.ToList() ?? new List<object>();
         static Dictionary<string, object> Obj(object o) => o as Dictionary<string, object> ?? new Dictionary<string, object>();
@@ -344,17 +324,15 @@ namespace MissionImporter
         static float Fl(object o) { try { return Convert.ToSingle(o, CultureInfo.InvariantCulture); } catch { return 0; } }
         static float Fl(Dictionary<string, object> d, string k, float otherwise = 0) => d.TryGetValue(k, out var v) && v != null ? Fl(v) : otherwise;
         static int In(Dictionary<string, object> d, string k, int otherwise = 0) => d.TryGetValue(k, out var v) && v != null ? (int)Math.Round(Fl(v)) : otherwise;
-
+        static bool Bo(Dictionary<string, object> d, string k) => d.TryGetValue(k, out var v) && v != null && S(d, k).Equals("True", StringComparison.OrdinalIgnoreCase);
         public static string BoxModelName(int model) => model == 0 ? "rubble" : model == 4 ? "hay (medium)" : model == 5 ? "hay (small)" : model == 10 ? "container" : model == 20 ? "capsule"
             : model == 30 || model == 31 || model == 32 ? "tree " + (model - 29) : model == 40 ? "capsule (rare)" : "model " + model;
-
         /// <summary>The box models a map has (the server's rule for its maps: field maps hay, capsules and trees; the nest a container; corridors rubble, container, capsules).</summary>
         public static int[] BoxModels(string file)
         {
             if (file != null && MapData.Cache.TryGetValue(file, out var md) && md.Beta && md.ModelsOf("box").Count > 0) return md.ModelsOf("box").ToArray();     // the map's own (map_objects.json)
             return file.Contains("_sf0") ? new[] { 4, 5, 20, 30, 31, 32, 40 } : file.Contains("_bs0") ? new[] { 10 } : new[] { 0, 10, 20, 40 };
         }
-
         public static List<string> LoadReference(string devDir)
         {
             DevDir = devDir;
@@ -411,7 +389,6 @@ namespace MissionImporter
                 if (!MapSpawns.ContainsKey(b.Map)) MapSpawns[b.Map] = (b.X, b.Y, b.Z, b.Facing, b.Title);
             return notes;
         }
-
         /// <summary>A mission as dev/Missions.json gives it (the server's own missions are shown as they are, and copied to make a new one).</summary>
         static Mission FromGuide(Dictionary<string, object> m)
         {
@@ -469,7 +446,6 @@ namespace MissionImporter
             if (x.Doors.All(d => d.Kind != "start")) x.CancelTo = x.FinishTo;
             return x;
         }
-
         /// <summary>A copy to make a new mission from (the server's own missions are never changed by the importer).</summary>
         public static Mission Copy(Mission m, string name)
         {
@@ -482,12 +458,9 @@ namespace MissionImporter
             foreach (var b in c.Blocks) b.SpawnFrom = "copied from " + m.Name;
             return c;
         }
-
         // ---------------- MongoDB ----------------
-
         public static string MongoHost = "localhost", MongoDb = "PSU";
         public static int MongoPort = 27017;
-
         /// <summary>The server's MongoDB, as its server.ini (and this PC's dev.ini) says.</summary>
         public static void ReadServerSettings()
         {
@@ -498,7 +471,7 @@ namespace MissionImporter
                 if (!File.Exists(f)) continue;
                 foreach (var raw in File.ReadAllLines(f))
                 {
-                    var line = raw.Trim().TrimStart('﻿');
+                    var line = raw.Trim().TrimStart('\uFEFF');
                     if (line.StartsWith("#") || !line.Contains("=")) continue;
                     string k = line.Substring(0, line.IndexOf('=')).Trim().ToLowerInvariant(), v = line.Substring(line.IndexOf('=') + 1).Trim();
                     if (k == "mongo_db" && v.Length > 0) MongoDb = v;
@@ -506,10 +479,8 @@ namespace MissionImporter
                 }
             }
         }
-
         public static MongoLite Db(string suffix) => new MongoLite(MongoHost, MongoPort, MongoDb + suffix, "PSU", 2000);
         const string Missions = "Missions";
-
         public static List<Mission> LoadImported()
         {
             var list = new List<Mission>();
@@ -526,38 +497,37 @@ namespace MissionImporter
                     x.SavedAs = x.Name;
                     x.ServerOwn = x.Changed = S(m, "replaces").Equals("True", StringComparison.OrdinalIgnoreCase);
                     x.HadOwnDrops = S(m, "ownDrops").Equals("True", StringComparison.OrdinalIgnoreCase);
-
                     foreach (var r in Lst(m, "ranks"))
                         x.Ranks.Add(new RankRow { Rank = S(r, "rank"), RequiredLevel = In(r, "requiredLevel"), EnemyLevel = In(r, "enemyLevel", 1), Reward = In(r, "reward"), PartyMin = In(r, "partyMin", 1), PartyMax = In(r, "partyMax", 6),
                             EnemyHpPercent = In(r, "hpPercent", RankRow.DefaultBoost(S(r, "rank"))), EnemyDamagePercent = In(r, "damagePercent", RankRow.DefaultBoost(S(r, "rank"))), EnemyExpPercent = In(r, "expPercent", 100) });
                     if (m.TryGetValue("newCounter", out var ncv) && ncv is Dictionary<string, object> nc)
-                        x.NewCounter = new NewCounter { Use = true, Number = x.Counter, Place = S(nc, "place"), X = Fl(nc, "x"), Y = Fl(nc, "y"), Z = Fl(nc, "z"), Facing = Fl(nc, "facing"), Name = S(nc, "name"), Text = S(nc, "text"), Background = In(nc, "background") };
+                        x.NewCounter = new NewCounter { Use = true, Number = x.Counter, Place = S(nc, "place"), X = Fl(nc, "x"), Y = Fl(nc, "y"), Z = Fl(nc, "z"), Facing = Fl(nc, "facing"), Locked = Bo(nc, "locked"), Name = S(nc, "name"), Text = S(nc, "text"), Background = In(nc, "background") };
                     foreach (var n in Lst(m, "npcs"))
-                        x.Npcs.Add(new Npc { Place = S(n, "place"), Model = In(n, "model"), X = Fl(n, "x"), Y = Fl(n, "y"), Z = Fl(n, "z"), Facing = Fl(n, "facing") });
+                        x.Npcs.Add(new Npc { Place = S(n, "place"), Model = In(n, "model"), X = Fl(n, "x"), Y = Fl(n, "y"), Z = Fl(n, "z"), Facing = Fl(n, "facing"), Locked = Bo(n, "locked") });
                     foreach (var b in db.All(x.Name + " - Blocks").OrderBy(b => In(b, "block")))
-                        x.Blocks.Add(new Block { Map = S(b, "map"), Title = S(b, "title"), Music = In(b, "music", -1), X = Fl(b, "x"), Y = Fl(b, "y"), Z = Fl(b, "z"), Facing = Fl(b, "facing"), SpawnFrom = S(b, "spawnFrom") });
+                        x.Blocks.Add(new Block { Map = S(b, "map"), Title = S(b, "title"), Music = In(b, "music", -1), X = Fl(b, "x"), Y = Fl(b, "y"), Z = Fl(b, "z"), Facing = Fl(b, "facing"), SpawnLocked = Bo(b, "spawnLocked"), SpawnFrom = S(b, "spawnFrom") });
                     foreach (var e in db.All(x.Name + " - Enemies"))
                     {
-                        var g = new EnemyGroup { Id = S(e, "_id"), Block = In(e, "block", 1), X = Fl(e, "x"), Y = Fl(e, "y"), Z = Fl(e, "z"), Facing = Fl(e, "facing"), Wake = Fl(e, "wake", 200), Walk = Fl(e, "walk", 200), FromBox = S(e, "fromBox"), Sequencing = S(e, "sequencing").Equals("True", StringComparison.OrdinalIgnoreCase) };
+                        var g = new EnemyGroup { Id = S(e, "_id"), Block = In(e, "block", 1), X = Fl(e, "x"), Y = Fl(e, "y"), Z = Fl(e, "z"), Facing = Fl(e, "facing"), Locked = Bo(e, "locked"), Wake = Fl(e, "wake", 200), Walk = Fl(e, "walk", 200), FromBox = S(e, "fromBox"), Sequencing = S(e, "sequencing").Equals("True", StringComparison.OrdinalIgnoreCase) };
                         g.Enemies = Lst(e, "enemies").Select(k => new EnemyKind { Enemy = S(k, "enemy"), Count = In(k, "count", 1) }).ToList();
                         x.Enemies.Add(g);
                     }
                     foreach (var d in db.All(x.Name + " - Doors"))
-                        x.Doors.Add(new DoorSpot { Id = S(d, "_id"), Block = In(d, "block", 1), Kind = S(d, "kind"), X = Fl(d, "x"), Y = Fl(d, "y"), Z = Fl(d, "z"), Facing = Fl(d, "facing"), Model = In(d, "model"),
+                        x.Doors.Add(new DoorSpot { Id = S(d, "_id"), Block = In(d, "block", 1), Kind = S(d, "kind"), X = Fl(d, "x"), Y = Fl(d, "y"), Z = Fl(d, "z"), Facing = Fl(d, "facing"), Locked = Bo(d, "locked"), Model = In(d, "model"),
                             ArriveX = Fl(d, "arriveX"), ArriveY = Fl(d, "arriveY"), ArriveZ = Fl(d, "arriveZ"), ArriveFacing = Fl(d, "arriveFacing"), Radius = Fl(d, "radius", 20),
                             OpensWithKey = In(d, "key", 255) <= 2 ? In(d, "key", 255) : -1, AfterFight = S(d, "afterFight") });
                     foreach (var k in Lst(m, "keys"))
-                        x.Keys.Add(new KeySpot { Id = S(k, "id"), Block = In(k, "block", 1), X = Fl(k, "x"), Y = Fl(k, "y"), Z = Fl(k, "z"), Facing = Fl(k, "facing"), Number = In(k, "kind"),
+                        x.Keys.Add(new KeySpot { Id = S(k, "id"), Block = In(k, "block", 1), X = Fl(k, "x"), Y = Fl(k, "y"), Z = Fl(k, "z"), Facing = Fl(k, "facing"), Locked = Bo(k, "locked"), Number = In(k, "kind"),
                             Appears = S(k, "appears") == "start" ? KeyAppears.FromTheStart : S(k, "appears") == "box" ? KeyAppears.WhenItsBoxBreaks : KeyAppears.WhenItsFightIsDefeated,
                             Fight = S(k, "fight"), Box = S(k, "box"), Reach = Fl(k, "reach", 15), OpenReach = Fl(k, "openReach", 70) });
                     foreach (var o in Lst(m, "objects"))
-                        x.Things.Add(new ThingSpot { Id = S(o, "id"), Block = In(o, "block", 1), Kind = S(o, "kind"), Model = In(o, "model"), X = Fl(o, "x"), Y = Fl(o, "y"), Z = Fl(o, "z"), Facing = Fl(o, "facing"), Scale = Fl(o, "scale", 1) });
+                        x.Things.Add(new ThingSpot { Id = S(o, "id"), Block = In(o, "block", 1), Kind = S(o, "kind"), Model = In(o, "model"), X = Fl(o, "x"), Y = Fl(o, "y"), Z = Fl(o, "z"), Facing = Fl(o, "facing"), Locked = Bo(o, "locked"), Scale = Fl(o, "scale", 1) });
                     foreach (var f in Lst(m, "fences"))
                     {
                         var t = f.TryGetValue("terminal", out var to) ? to as Dictionary<string, object> : null;
-                        var fs = new FenceSpot { Id = S(f, "id"), Block = In(f, "block", 1), X = Fl(f, "x"), Y = Fl(f, "y"), Z = Fl(f, "z"), EndX = Fl(f, "x2"), EndY = Fl(f, "y2"), EndZ = Fl(f, "z2"),
+                        var fs = new FenceSpot { Id = S(f, "id"), Block = In(f, "block", 1), X = Fl(f, "x"), Y = Fl(f, "y"), Z = Fl(f, "z"), Locked = Bo(f, "locked"), EndX = Fl(f, "x2"), EndY = Fl(f, "y2"), EndZ = Fl(f, "z2"),
                             Model = In(f, "model"), Wall = In(f, "wall"), OpensWithKey = In(f, "key"), Reach = Fl(f, "reach", 30) };
-                        if (t != null) { fs.Terminal.X = Fl(t, "x"); fs.Terminal.Y = Fl(t, "y"); fs.Terminal.Z = Fl(t, "z"); fs.Terminal.Facing = Fl(t, "facing"); fs.Terminal.Model = In(t, "model"); }
+                        if (t != null) { fs.Terminal.X = Fl(t, "x"); fs.Terminal.Y = Fl(t, "y"); fs.Terminal.Z = Fl(t, "z"); fs.Terminal.Facing = Fl(t, "facing"); fs.Terminal.Model = In(t, "model"); fs.Terminal.Locked = Bo(t, "locked"); }
                         fs.Terminal.Block = fs.Block;
                         x.Fences.Add(fs);
                     }
@@ -568,7 +538,7 @@ namespace MissionImporter
                     {
                         string place = S(b, "place");
                         int block = int.TryParse(place.Substring(place.LastIndexOf('-') + 1), out int n) ? n : 1;
-                        x.Boxes.Add(new BoxSpot { Id = S(b, "_id"), Block = block, X = Fl(b, "x"), Y = Fl(b, "y"), Z = Fl(b, "z"), Facing = Fl(b, "facing"), Model = In(b, "model"), Hits = In(b, "hits", 1),
+                        x.Boxes.Add(new BoxSpot { Id = S(b, "_id"), Block = block, X = Fl(b, "x"), Y = Fl(b, "y"), Z = Fl(b, "z"), Facing = Fl(b, "facing"), Locked = Bo(b, "locked"), Model = In(b, "model"), Hits = In(b, "hits", 1),
                             DropTable = In(b, "dropTable"), DropType = In(b, "dropType"), Slot = In(b, "id", 768), ShowFlag = In(b, "showFlag", 32) });
                     }
                     foreach (var d in Lst(m, "drops"))
@@ -578,16 +548,13 @@ namespace MissionImporter
             }
             return list;
         }
-
         static List<Dictionary<string, object>> Lst(Dictionary<string, object> d, string k) => d.TryGetValue(k, out var v) && v is List<object> l ? l.OfType<Dictionary<string, object>>().ToList() : new List<Dictionary<string, object>>();
-
         public static string Slug(string name)
         {
             var s = new string(name.ToLowerInvariant().Select(c => char.IsLetterOrDigit(c) ? c : '-').ToArray());
             while (s.Contains("--")) s = s.Replace("--", "-");
             return s.Trim('-');
         }
-
         /// <summary>Everything that would stop the server playing it, the way the server checks it (ImportedMissions), before anything is written.</summary>
         public static List<string> Check(Mission m, IEnumerable<Mission> others)
         {
@@ -666,21 +633,18 @@ namespace MissionImporter
             foreach (var n in m.Npcs) if (!Lobbies.Any(l => l.Id == n.Place)) p.Add("An NPC stands in \"" + n.Place + "\", which is not a lobby.");
             return p;
         }
-
         /// <summary>The next quest number no mission uses: 1030000, 1040000... (the server's own are 1000000, 1010000, 1020000; 1100000 and up are lobbies).</summary>
         public static int NextQuest(IEnumerable<Mission> imported)
         {
             var used = new HashSet<int>(UsedQuests.Concat(imported.Select(m => m.Quest)).Select(q => q / 10000));
             for (int q = 103; ; q++) if (q != 110 && q != 112 && !used.Contains(q)) return q * 10000;
         }
-
         static Dictionary<string, object> D(params object[] kv)
         {
             var d = new Dictionary<string, object>();
             for (int i = 0; i < kv.Length; i += 2) d[(string)kv[i]] = kv[i + 1] is float f ? (double)f : kv[i + 1];
             return d;
         }
-
         /// <summary>Each block's boxes numbered 768-1023, each different: a box keeps its number (the server's own boxes theirs), boxes without one or sharing one get free ones.</summary>
         public static void NumberBoxes(Mission m)
         {
@@ -693,13 +657,11 @@ namespace MissionImporter
                 foreach (var b in redo) { while (used.Contains(n) && n < 1023) n++; b.Slot = n; used.Add(n); }
             }
         }
-
         /// <summary>Whether MongoDB already has a mission of this name.</summary>
         public static bool Saved(string name)
         {
             using (var db = Db("-Missions")) return db.All(Missions).Any(d => S(d, "_id") == name);
         }
-
         /// <summary>Writes one mission into MongoDB, replacing what it had there: its row, its blocks, enemies, doors and rewards, its boxes and (when it has any) its drops.</summary>
         public static void Save(Mission m, string oldName)
         {
@@ -707,7 +669,6 @@ namespace MissionImporter
             NumberBoxes(m);
             foreach (var g in new IEnumerable<string>[] { m.Enemies.Select(x => x.Id), m.Boxes.Select(x => x.Id), m.Doors.Select(x => x.Id), m.Fences.Select(x => x.Id), m.Things.Select(x => x.Id) })
                 if (g.Distinct().Count() != g.Count()) throw new Exception("two things share a name (" + string.Join(", ", g.GroupBy(x => x).Where(x => x.Count() > 1).Select(x => x.Key)) + "): rename one");
-
             using (var db = Db("-Missions"))
             using (var boxes = Db("-Boxes"))
             using (var drops = Db("-Drops"))
@@ -719,36 +680,34 @@ namespace MissionImporter
                 var doc = D("_id", m.Name, "enabled", m.Enabled, "city", m.City, "counter", m.NewCounter.Use ? m.NewCounter.Number : m.Counter, "location", m.Location, "orders", m.Orders,
                     "clearText", m.ClearText, "quest", m.Quest, "maxRank", m.MaxRank, "finishTo", m.FinishTo, "cancelTo", m.CancelTo, "ownDrops", m.Drops.Count > 0, "replaces", m.ServerOwn,
                     "ranks", ranks.Select(r => (object)D("rank", r.Rank, "requiredLevel", r.RequiredLevel, "enemyLevel", r.EnemyLevel, "reward", r.Reward, "partyMin", r.PartyMin, "partyMax", r.PartyMax, "hpPercent", r.EnemyHpPercent, "damagePercent", r.EnemyDamagePercent, "expPercent", r.EnemyExpPercent)).ToList(),
-                    "npcs", m.Npcs.Select(n => (object)D("place", n.Place, "model", n.Model, "x", n.X, "y", n.Y, "z", n.Z, "facing", n.Facing)).ToList(),
-                    "keys", m.Keys.Select(k => (object)D("id", k.Id, "block", k.Block, "x", k.X, "y", k.Y, "z", k.Z, "facing", k.Facing, "kind", k.Number,
+                    "npcs", m.Npcs.Select(n => (object)D("place", n.Place, "model", n.Model, "x", n.X, "y", n.Y, "z", n.Z, "facing", n.Facing, "locked", n.Locked)).ToList(),
+                    "keys", m.Keys.Select(k => (object)D("id", k.Id, "block", k.Block, "x", k.X, "y", k.Y, "z", k.Z, "facing", k.Facing, "locked", k.Locked, "kind", k.Number,
                         "appears", k.Appears == KeyAppears.FromTheStart ? "start" : k.Appears == KeyAppears.WhenItsBoxBreaks ? "box" : "fight", "fight", k.Fight, "box", k.Box, "reach", k.Reach, "openReach", k.OpenReach)).ToList(),
-                    "objects", m.Things.Select(o => (object)D("id", o.Id, "block", o.Block, "kind", o.Kind, "model", o.Model, "x", o.X, "y", o.Y, "z", o.Z, "facing", o.Facing, "scale", o.Scale)).ToList(),
-                    "fences", m.Fences.Select(f => (object)D("id", f.Id, "block", f.Block, "x", f.X, "y", f.Y, "z", f.Z, "x2", f.EndX, "y2", f.EndY, "z2", f.EndZ, "model", f.Model, "wall", f.Wall,
-                        "key", f.OpensWithKey, "reach", f.Reach, "terminal", D("x", f.Terminal.X, "y", f.Terminal.Y, "z", f.Terminal.Z, "facing", f.Terminal.Facing, "model", f.Terminal.Model))).ToList(),
+                    "objects", m.Things.Select(o => (object)D("id", o.Id, "block", o.Block, "kind", o.Kind, "model", o.Model, "x", o.X, "y", o.Y, "z", o.Z, "facing", o.Facing, "locked", o.Locked, "scale", o.Scale)).ToList(),
+                    "fences", m.Fences.Select(f => (object)D("id", f.Id, "block", f.Block, "x", f.X, "y", f.Y, "z", f.Z, "locked", f.Locked, "x2", f.EndX, "y2", f.EndY, "z2", f.EndZ, "model", f.Model, "wall", f.Wall,
+                        "key", f.OpensWithKey, "reach", f.Reach, "terminal", D("x", f.Terminal.X, "y", f.Terminal.Y, "z", f.Terminal.Z, "facing", f.Terminal.Facing, "model", f.Terminal.Model, "locked", f.Terminal.Locked))).ToList(),
                     "drops", m.Drops.Select(d => (object)D("kind", d.Kind, "from", d.From, "item", d.Item.ToLowerInvariant(), "name", d.Name, "percent", d.Percent, "amount", d.Amount, "amountMax", d.AmountMax, "rank", d.Rank)).ToList(),
                     "howTo", "Made with the Level Editor (dev\\Level Editor.exe). Change it there, or here: the server reads this database when it starts. ranks: one row a rank, C up to maxRank. " +
                              "Its blocks, enemies, doors and rewards are the collections named after it; its boxes the boxes' database list of the same name; its drops the drops' lists '<name> - C' and so on.");
                 if (m.ServerOwn) doc["howTo"] = "Your version of one of the server's own missions, saved with the Level Editor: the server plays it in place of its own while this row is here. " +
                         "The importer's Restore server's original button takes it out again (and puts the server's boxes back).";
                 if (m.NewCounter.Use)
-                    doc["newCounter"] = D("place", m.NewCounter.Place, "x", m.NewCounter.X, "y", m.NewCounter.Y, "z", m.NewCounter.Z, "facing", m.NewCounter.Facing,
+                    doc["newCounter"] = D("place", m.NewCounter.Place, "x", m.NewCounter.X, "y", m.NewCounter.Y, "z", m.NewCounter.Z, "facing", m.NewCounter.Facing, "locked", m.NewCounter.Locked,
                         "name", m.NewCounter.Name.Length > 0 ? m.NewCounter.Name : m.Name, "text", m.NewCounter.Text.Length > 0 ? m.NewCounter.Text : m.Orders, "background", m.NewCounter.Background);
                 doc["category"] = m.GuardiansList == MissionCategory.Story ? "story" : m.GuardiansList == MissionCategory.Event ? "event" : m.GuardiansList == MissionCategory.TradeIn ? "trade-in" : "";
                 db.Replace(Missions, m.Name, doc);
-
                 void Fill(string list, List<object> rows)
                 {
                     db.DropCollection(list);
                     if (rows.Count > 0) db.Insert(list, rows);
                 }
                 Fill(m.Name + " - Blocks", m.Blocks.Select((b, i) => (object)D("_id", "block-" + (i + 1), "block", i + 1, "map", b.Map, "title", b.Title, "music", b.Music,
-                    "x", b.X, "y", b.Y, "z", b.Z, "facing", b.Facing, "spawnFrom", b.SpawnFrom)).ToList());
-                Fill(m.Name + " - Enemies", m.Enemies.Select(g => (object)D("_id", g.Id, "block", g.Block, "x", g.X, "y", g.Y, "z", g.Z, "facing", g.Facing, "wake", g.Wake, "walk", g.Walk, "fromBox", g.FromBox ?? "", "sequencing", g.Sequencing,
+                    "x", b.X, "y", b.Y, "z", b.Z, "facing", b.Facing, "spawnLocked", b.SpawnLocked, "spawnFrom", b.SpawnFrom)).ToList());
+                Fill(m.Name + " - Enemies", m.Enemies.Select(g => (object)D("_id", g.Id, "block", g.Block, "x", g.X, "y", g.Y, "z", g.Z, "facing", g.Facing, "locked", g.Locked, "wake", g.Wake, "walk", g.Walk, "fromBox", g.FromBox ?? "", "sequencing", g.Sequencing,
                     "enemies", g.Enemies.Select(e => (object)D("enemy", e.Enemy, "count", e.Count)).ToList())).ToList());
-                Fill(m.Name + " - Doors", m.Doors.Select(d => (object)D("_id", d.Id, "block", d.Block, "kind", d.Kind, "x", d.X, "y", d.Y, "z", d.Z, "facing", d.Facing, "model", d.Model,
+                Fill(m.Name + " - Doors", m.Doors.Select(d => (object)D("_id", d.Id, "block", d.Block, "kind", d.Kind, "x", d.X, "y", d.Y, "z", d.Z, "facing", d.Facing, "locked", d.Locked, "model", d.Model,
                     "arriveX", d.ArriveX, "arriveY", d.ArriveY, "arriveZ", d.ArriveZ, "arriveFacing", d.ArriveFacing, "radius", d.Radius, "key", d.OpensWithKey < 0 ? 255 : d.OpensWithKey, "afterFight", d.Kind == "end" ? d.AfterFight ?? "" : "")).ToList());
                 Fill(m.Name + " - Rewards", m.Rewards.Select((r, i) => (object)D("_id", r.Rank + "-" + i, "rank", r.Rank, "item", r.Item.ToLowerInvariant(), "name", r.Name)).ToList());
-
                 // the server's own boxes list, kept once as it was before the first save over it, for Restore server's original
                 if (m.ServerOwn && boxes.All(Backup(m.Name)).Count == 0)
                 {
@@ -763,10 +722,9 @@ namespace MissionImporter
                         if (before.Count > 0) db.Insert(LevelsBackup(m.Name), before);
                     }
                 boxes.DropCollection(m.Name);
-                var boxRows = m.Boxes.Select(b => (object)D("_id", b.Id, "block", b.Block, "place", slug + "-" + b.Block, "x", b.X, "y", b.Y, "z", b.Z, "facing", b.Facing, "model", b.Model,
+                var boxRows = m.Boxes.Select(b => (object)D("_id", b.Id, "block", b.Block, "place", slug + "-" + b.Block, "x", b.X, "y", b.Y, "z", b.Z, "facing", b.Facing, "locked", b.Locked, "model", b.Model,
                     "modelName", BoxModelName(b.Model), "hits", b.Hits, "dropTable", b.DropTable, "dropType", b.DropType, "showFlag", b.ShowFlag, "id", b.Slot)).ToList();
                 if (boxRows.Count > 0) boxes.Insert(m.Name, boxRows);
-
                 foreach (var r in ranks)
                 {
                     string list = m.Name + " - " + (r.Rank == "S" ? "S1" : r.Rank), id = slug + "-" + r.Rank.ToLowerInvariant();
@@ -786,7 +744,6 @@ namespace MissionImporter
                         else
                             foreach (var e in d.From == "*" || d.From == "" ? enemies : new List<string> { d.From })
                                 rows.Add(D("_id", id + ":" + e + ":" + roll, "mission", id, "missionTitle", m.Name + " " + r.Rank, "kind", "enemy", "enemy", e, "roll", roll,
-
                                     "item", d.Item.ToLowerInvariant(), "name", d.Name, "percent", d.Percent, "amount", d.Amount, "amountMax", d.AmountMax, "tier", "Common",
                                     "howItWorks", "Each roll of a defeated enemy gives at most one item: percent is this item's chance in its roll, and what's left of 100 drops nothing."));
                     }
@@ -794,10 +751,8 @@ namespace MissionImporter
                 }
             }
         }
-
         static string Backup(string name) => name + " (the server's, before your version)";
         static string LevelsBackup(string name) => name + " - the server's counter rows, before your version";
-
         /// <summary>
         /// Takes a mission out of MongoDB. For one of the server's own (serverOwn) that is Restore server's original: its boxes list goes back to
         /// what it was before the first save over it (none kept: emptied, and the server writes its own boxes again at its next start), and its
