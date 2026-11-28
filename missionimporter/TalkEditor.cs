@@ -5,17 +5,14 @@ using System.Globalization;
 using System.Linq;
 using System.Windows.Forms;
 using PsuServer.Generated;
-
 namespace MissionImporter
 {
     // What a talking NPC says (creator 2026-11-22: "Make it where we can edit this npc for its tutorial text if we want too and add options in
     // the level editor program"): the Lobby editor's Edit talk. Kept in MongoDB "<db>-Lobbies" collection "Talk", one row a talking NPC
     // (sheets/talk_npcs.json id as _id); the server reads it as it starts (server/Data/TalkEdits.cs).
-
     public sealed class TalkChoice { public string Label = "", Does = "leave"; }
     public sealed class TalkWindow { public string Id = "", Question = "", Back = "leave"; public List<TalkChoice> Choices = new List<TalkChoice>(); }
     public sealed class TalkLesson { public string Id = "", Title = ""; public List<string> Pages = new List<string>(); }
-
     /// <summary>One talking NPC's words: greeting, first window, windows, lessons, and the lines said before each mission list.</summary>
     public sealed class TalkSetup
     {
@@ -23,13 +20,11 @@ namespace MissionImporter
         public List<TalkWindow> Windows = new List<TalkWindow>();
         public List<TalkLesson> Lessons = new List<TalkLesson>();
         public Dictionary<string, List<string>> Lists = new Dictionary<string, List<string>>();
-
         public const int MaxChoices = 8, MaxLabel = 30, BubbleLines = 3, BubbleWidth = 34;
         public const string HowTo = "One row what a talking NPC says (Level Editor, Lobby editor, Edit talk); _id = its name in sheets/talk_npcs.json. greeting = its first speech bubble; " +
             "menu = the first choice window; menus = the choice windows [{id, question, back (what B does), choices [{label, does}]}], does = leave, menu:<window id>, lesson:<lesson id> " +
             "or list:<counter>:<section> (opens that mission list); lessons = [{id, title, pages: one speech bubble each}]; lists = what it says before a mission list opens. Delete the row to put it back. " +
             "The server reads this as it starts.";
-
         /// <summary>The NPC's words as the server's sheets have them.</summary>
         public static TalkSetup FromSheets(Counters.TalkNpc n)
         {
@@ -45,7 +40,6 @@ namespace MissionImporter
             for (int i = 0; i < n.CounterDoors.Length; i++) t.Lists[n.CounterDoors[i]] = n.CounterTalk[i].ToList();
             return t;
         }
-
         /// <summary>A MongoDB row's words (anything it leaves out stays as the sheets have it).</summary>
         public static TalkSetup FromRow(Counters.TalkNpc n, Dictionary<string, object> r)
         {
@@ -68,7 +62,6 @@ namespace MissionImporter
             foreach (var l in L(r, "lists")) t.Lists[S(l, "section")] = P(l);
             return t;
         }
-
         public Dictionary<string, object> ToRow() => new Dictionary<string, object>
         {
             { "_id", NpcId }, { "place", Place }, { "greeting", Greeting }, { "menu", First },
@@ -78,12 +71,9 @@ namespace MissionImporter
             { "lists", Lists.Select(kv => (object)new Dictionary<string, object> { { "section", kv.Key }, { "pages", kv.Value.Cast<object>().ToList() } }).ToList() },
             { "howTo", HowTo },
         };
-
         /// <summary>The same words (for "changed from the server's?").</summary>
         public string Key() => new System.Web.Script.Serialization.JavaScriptSerializer().Serialize(ToRow().Where(kv => kv.Key != "howTo").ToDictionary(kv => kv.Key, kv => kv.Value));
-
         public TalkSetup Copy() { var r = ToRow(); var n = Counters.TalkNpcs.First(x => x.Id == NpcId); return FromRow(n, r); }
-
         /// <summary>Everything a choice can do here, as (code, what the editor shows).</summary>
         public List<(string Code, string Text)> Actions()
         {
@@ -105,7 +95,6 @@ namespace MissionImporter
             foreach (var l in Lessons) a.Add(("lesson:" + l.Id, "Lesson: " + l.Title + " (" + l.Id + ")"));
             return a;
         }
-
         /// <summary>What a Lists key is, for the editor: a GUARDIANS section's list, or the counter a door opens.</summary>
         public static string ListName(string key)
         {
@@ -116,7 +105,6 @@ namespace MissionImporter
             var counter = door == null ? null : Counters.Rows.FirstOrDefault(c => c.Number == door.Counter);
             return counter != null ? "the " + counter.Name.Replace("\n", " ") + " counter" : key;
         }
-
         /// <summary>What would go wrong in the game, one line each. Blocking ones stop OK; the rest are warnings.</summary>
         public List<string> Problems(out bool blocking)
         {
@@ -152,13 +140,11 @@ namespace MissionImporter
             foreach (var kv in Lists) for (int i = 0; i < kv.Value.Count; i++) Bubble(kv.Value[i], "Before " + TalkSetup.ListName(kv.Key) + ", bubble " + (i + 1));
             return p;
         }
-
         /// <summary>Speech bubbles as one text box: an empty line between bubbles.</summary>
         public static string Join(IEnumerable<string> pages) => string.Join("\r\n\r\n", pages.Select(x => x.Replace("\r", "").Replace("\n", "\r\n")));
         public static List<string> Split(string text) =>
             System.Text.RegularExpressions.Regex.Split(text.Replace("\r", ""), "\n[ \t]*\n").Select(x => x.Trim('\n')).Where(x => x.Trim().Length > 0).ToList();
     }
-
     /// <summary>The Edit talk window: greeting, choice windows, lessons, and what's said before the mission lists.</summary>
     public sealed class TalkEditor : Form
     {
@@ -172,18 +158,15 @@ namespace MissionImporter
         readonly ListBox lessons = new ListBox { Dock = DockStyle.Fill, IntegralHeight = false };
         readonly TextBox lessonTitle = Box(1), lessonPages = Box(14);
         readonly Dictionary<string, TextBox> listBoxes = new Dictionary<string, TextBox>();
-        readonly Label problems = new Label { Dock = DockStyle.Bottom, Height = 70, ForeColor = Color.DarkRed, Padding = new Padding(6) };
+        readonly Label problems = new Label { Dock = DockStyle.Bottom, Height = 70, ForeColor = Color.FromArgb(255, 115, 115), Padding = new Padding(6), Tag = "keep-color" };
         bool filling;
         public bool PutBack { get; private set; }
-
         static TextBox Box(int lines) => new TextBox { Multiline = lines > 1, ScrollBars = lines > 1 ? ScrollBars.Vertical : ScrollBars.None, Height = lines > 1 ? 18 * lines + 8 : 24, Dock = DockStyle.Top, Font = new Font("Consolas", 10f), AcceptsReturn = lines > 1 };
-
         public TalkEditor(TalkSetup setup, string npcName)
         {
             t = setup;
             Text = "Edit talk - " + npcName;
             Size = new Size(980, 720); StartPosition = FormStartPosition.CenterParent; MinimizeBox = false;
-
             var top = new Panel { Dock = DockStyle.Top, Height = 120, Padding = new Padding(6) };
             top.Controls.Add(greeting);
             top.Controls.Add(new Label { Dock = DockStyle.Top, Height = 20, Text = "Greeting (her first speech bubble when you press Talk: up to 3 lines of 34 characters):" });
@@ -191,12 +174,10 @@ namespace MissionImporter
             firstRow.Controls.Add(new Label { Text = "First choice window:", AutoSize = true, Padding = new Padding(0, 6, 0, 0) });
             firstRow.Controls.Add(first);
             top.Controls.Add(firstRow);
-
             var tabs = new TabControl { Dock = DockStyle.Fill };
             tabs.TabPages.Add(WindowsTab());
             tabs.TabPages.Add(LessonsTab());
             tabs.TabPages.Add(ListsTab());
-
             var bottom = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = 40, FlowDirection = FlowDirection.RightToLeft, Padding = new Padding(4) };
             var ok = new Button { Text = "OK", Width = 90 }; var cancel = new Button { Text = "Cancel", Width = 90, DialogResult = DialogResult.Cancel };
             var putBack = new Button { Text = "Put back as the server has it", AutoSize = true };
@@ -208,19 +189,17 @@ namespace MissionImporter
                 PutBack = true; DialogResult = DialogResult.OK;
             };
             CancelButton = cancel;
-
             Controls.Add(tabs);
             Controls.Add(problems);
             Controls.Add(top);
             Controls.Add(bottom);
-
             greeting.Text = TalkSetup.Join(new[] { t.Greeting });
             FillWindows(); FillLessons();
             greeting.Leave += (s, e) => { Take(); ShowProblems(); };
             first.SelectedIndexChanged += (s, e) => { if (!filling && first.SelectedItem != null) t.First = (string)first.SelectedItem; ShowProblems(); };
             ShowProblems();
+            MainForm.ApplyDarkTheme(this);
         }
-
         TabPage WindowsTab()
         {
             var page = new TabPage("Choice windows");
@@ -243,7 +222,6 @@ namespace MissionImporter
             left.Controls.Add(windows);
             left.Controls.Add(new Label { Dock = DockStyle.Top, Height = 20, Text = "Windows (each is one list of choices):" });
             left.Controls.Add(lb);
-
             var right = new Panel { Dock = DockStyle.Fill, Padding = new Padding(6) };
             var cb = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = 34 };
             cb.Controls.Add(Btn("Add choice", () =>
@@ -264,7 +242,6 @@ namespace MissionImporter
             right.Controls.Add(question);
             right.Controls.Add(new Label { Dock = DockStyle.Top, Height = 20, Text = "Question (the window's title line):" });
             right.Controls.Add(cb);
-
             choices.Columns.Add(new DataGridViewTextBoxColumn { Name = "Label", HeaderText = "Choice (what the player sees, up to 30 characters)", FillWeight = 45 });
             choices.Columns.Add(new DataGridViewComboBoxColumn { Name = "Does", HeaderText = "Does", FillWeight = 55, DisplayMember = "Text", ValueMember = "Code", FlatStyle = FlatStyle.Flat });
             choices.CurrentCellDirtyStateChanged += (s, e) => { if (choices.IsCurrentCellDirty) choices.CommitEdit(DataGridViewDataErrorContexts.Commit); };
@@ -273,12 +250,10 @@ namespace MissionImporter
             windows.SelectedIndexChanged += (s, e) => { if (!filling) ShowWindow(); };
             question.Leave += (s, e) => { Take(); FillWindowNames(); ShowProblems(); };
             back.SelectedIndexChanged += (s, e) => { if (!filling) { Take(); ShowProblems(); } };
-
             page.Controls.Add(right);
             page.Controls.Add(left);
             return page;
         }
-
         TabPage LessonsTab()
         {
             var page = new TabPage("Lessons");
@@ -311,23 +286,19 @@ namespace MissionImporter
             left.Controls.Add(lessons);
             left.Controls.Add(new Label { Dock = DockStyle.Top, Height = 20, Text = "Lessons:" });
             left.Controls.Add(lb);
-
             var right = new Panel { Dock = DockStyle.Fill, Padding = new Padding(6) };
             lessonPages.Dock = DockStyle.Fill;
             right.Controls.Add(lessonPages);
             right.Controls.Add(new Label { Dock = DockStyle.Top, Height = 38, Text = "What she says, one speech bubble at a time: up to 3 lines of 34 characters each. Leave an empty line between bubbles. After the last one the lesson list comes back." });
             right.Controls.Add(lessonTitle);
             right.Controls.Add(new Label { Dock = DockStyle.Top, Height = 20, Text = "Lesson name (only the editor shows it; the choice's words are what players see):" });
-
             lessons.SelectedIndexChanged += (s, e) => { if (!filling) ShowLesson(); };
             lessonTitle.Leave += (s, e) => { Take(); FillLessonNames(); ShowProblems(); };
             lessonPages.Leave += (s, e) => { Take(); ShowProblems(); };
-
             page.Controls.Add(right);
             page.Controls.Add(left);
             return page;
         }
-
         TabPage ListsTab()
         {
             var page = new TabPage("Before a list or counter");
@@ -346,15 +317,11 @@ namespace MissionImporter
             page.Controls.Add(flow);
             return page;
         }
-
         static Button Btn(string text, Action a) { var b = new Button { Text = text, AutoSize = true }; b.Click += (s, e) => a(); return b; }
-
         TalkWindow Window => (windows.SelectedItem as Item)?.Value as TalkWindow;
         TalkLesson Lesson => (lessons.SelectedItem as Item)?.Value as TalkLesson;
         TalkWindow shownWindow; TalkLesson shownLesson;
-
         sealed class Item { public object Value; public Func<string> Text; public override string ToString() => Text(); }
-
         void FillWindows()
         {
             filling = true;
@@ -373,9 +340,7 @@ namespace MissionImporter
             filling = false;
             ShowWindow();
         }
-
         void FillWindowNames() { filling = true; for (int i = 0; i < windows.Items.Count; i++) windows.Items[i] = windows.Items[i]; filling = false; }
-
         void ShowWindow()
         {
             shownWindow = Window;
@@ -386,7 +351,6 @@ namespace MissionImporter
             filling = false;
             FillChoices();
         }
-
         void FillChoices()
         {
             filling = true;
@@ -396,7 +360,6 @@ namespace MissionImporter
             filling = false;
             ShowProblems();
         }
-
         void MoveChoice(int by)
         {
             Take(); var w = Window; int i = choices.CurrentRow?.Index ?? -1;
@@ -404,7 +367,6 @@ namespace MissionImporter
             var c = w.Choices[i]; w.Choices.RemoveAt(i); w.Choices.Insert(i + by, c);
             FillChoices(); choices.CurrentCell = choices.Rows[i + by].Cells[0];
         }
-
         void FillLessons()
         {
             filling = true;
@@ -415,9 +377,7 @@ namespace MissionImporter
             filling = false;
             ShowLesson();
         }
-
         void FillLessonNames() { filling = true; for (int i = 0; i < lessons.Items.Count; i++) lessons.Items[i] = lessons.Items[i]; filling = false; FillWindows(); }
-
         void ShowLesson()
         {
             shownLesson = Lesson;
@@ -425,7 +385,6 @@ namespace MissionImporter
             lessonPages.Text = shownLesson == null ? "" : TalkSetup.Join(shownLesson.Pages);
             lessonTitle.Enabled = lessonPages.Enabled = shownLesson != null;
         }
-
         /// <summary>Takes what the boxes show into the setup.</summary>
         void Take()
         {
@@ -445,11 +404,10 @@ namespace MissionImporter
             if (shownLesson != null) { shownLesson.Title = lessonTitle.Text.Trim(); shownLesson.Pages = TalkSetup.Split(lessonPages.Text); }
             foreach (var kv in listBoxes) t.Lists[kv.Key] = TalkSetup.Split(kv.Value.Text);
         }
-
         void ShowProblems()
         {
             var p = t.Problems(out bool blocking);
-            problems.ForeColor = blocking ? Color.DarkRed : Color.DarkGoldenrod;
+            problems.ForeColor = blocking ? Color.FromArgb(255, 115, 115) : Color.FromArgb(255, 200, 90);
             problems.Text = p.Count == 0 ? "" : (blocking ? "To fix: " : "Heads-up: ") + string.Join("   ", p.Take(4)) + (p.Count > 4 ? "   (and " + (p.Count - 4) + " more)" : "");
         }
     }
