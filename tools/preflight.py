@@ -1094,14 +1094,8 @@ if _card.get('race') not in (0, 1, 2, 3) or _card.get('sex') not in (0, 1) or no
 _mp = mev.get('party') or {}
 if _mp.get('npc_id') != 0x2A or _mp.get('slot_kind') not in (2, 3) or _mp.get('online') not in (0, 1) or not re.match(r'^0x[0-9A-Fa-f]{8}$', str(_mp.get('slot_head', ''))) or not _mp.get('about'):
     problems.append('mag_evolution / party: npc_id 42 (the mag: ids below 42 take a story character name, 82208B40), slot_kind 2-3, online 0-1, slot_head 0x and 8 hex digits, about')
-import base64 as _b64
-try:
-    _look = _b64.b64decode(_mp.get('look', ''))
-except Exception:
-    _look = b''
-if _mp.get('mission_kind') != 2 or _mp.get('mission_register') not in (0, 1) or not isinstance(_mp.get('spawn_after_ms'), int) or not 0 <= _mp['spawn_after_ms'] <= 10000 \
-        or not isinstance(_mp.get('beside'), (int, float)) or len(_look) != 0x114 or _look[0x40] != 2 or _look[0x41] != 1 or not _mp.get('look_about'):
-    problems.append('mag_evolution / party: mission_kind 2 (1004 in a mission), mission_register 0-1, spawn_after_ms 0-10000, beside a number, look = a 0x114-byte CAST female character block (base64), look_about')
+if _mp.get('create_syscall') != 183 or _mp.get('team_syscall') != 186 or _mp.get('team_slot') not in range(1, 6) or not isinstance(_mp.get('beside'), (int, float)) or not _mp.get('mission_about'):
+    problems.append('mag_evolution / party: create_syscall 183 (apc.create), team_syscall 186 (apc.team_into), team_slot 1-5, beside a number, mission_about')
 missing = set(range(1, 0x29)) - reach
 if missing:
     problems.append('mag_evolution: forms no row reaches: %s' % sorted(missing))

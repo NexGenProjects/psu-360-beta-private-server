@@ -746,7 +746,7 @@ namespace PsuServer.Generated
         }
     }
 
-    /// <summary>party-member (1004 S2C, static). Client handler 82209758. One party slot: tail = the 0xC0 slot from +0x2C (its number at slot +0x56, swapped as 1005's, 8220F820) and a 0x4C record from +0xEC. Slot kind 2 (+0x54) with an npc id (+0x58) puts that partner in the game's mission partner table with the character whose object id is at slot +0xAC (8231A250) and gives it to partner control (823197B0); +0x57 1 registers the slot (82319718). Used for the mag in a mission (mag_evolution.json party).</summary>
+    /// <summary>party-member (1004 S2C, static). Client handler 82209758. One party slot: tail = the 0xC0 slot from +0x2C (its number at slot +0x56, swapped as 1005's, 8220F820) and a 0x4C record from +0xEC. Slot kind 2 (+0x54) with an npc id (+0x58) puts that partner in the game's mission partner table with the character whose object id is at slot +0xAC (8231A250) and gives it to partner control (823197B0); +0x57 1 registers the slot (82319718). Tried for the mag in 0.6.233 with a copied character (0201): the game recorded it but never moved it (a remote-player object); not sent since 0.6.234 (the mag comes by apc.create).</summary>
     public static class PartyMember
     {
         public const byte Category = 0x10, Sub = 0x04, Channel = 3;

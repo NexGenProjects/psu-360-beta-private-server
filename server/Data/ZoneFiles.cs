@@ -704,7 +704,10 @@ namespace PsuServer.Data
         /// With a saved spot the entrance is that spot, so a player comes back where they left.
         /// A row in gone is finished: its box isn't placed, its spawn is, as the ones after it are numbered by it, but nothing wakes it.
         /// </summary>
-        public static byte[] ZoneNbl(int questId, int zone, Character saved = null, ISet<string> gone = null, bool newCharacter = false, int music = -1)
+        /// <summary>A partner the zone's script brings in on arriving (apc.create, then apc.team_into its seat): the mag (mag_evolution.json party).</summary>
+        public sealed class PartnerCall { public int Npc, Slot; public float X, Y, Z, Dir; }
+
+        public static byte[] ZoneNbl(int questId, int zone, Character saved = null, ISet<string> gone = null, bool newCharacter = false, int music = -1, PartnerCall partner = null)
         {
             var maps = MapsOf(questId).Where(m => m.Zone == zone).ToList();
             var w = new RelWriter();
@@ -881,14 +884,16 @@ namespace PsuServer.Data
                 if (spawns.Count > 0) files.Add(EnemyYnr(m, spawns));
             }
             int track = music >= 0 ? music : maps[0].Music;       // music: the mission's own choice in MongoDB (0 = none), or -1 for the zones sheet's
-            if (track > 0 || maps.Any(m => m.Kind == "room" || Zones.Bosses.Any(b => b.Place == m.Id && b.Cutscene >= 0) || TalkersAt(m.Id).Count > 0))
+            if (track > 0 || partner != null || maps.Any(m => m.Kind == "room" || Zones.Bosses.Any(b => b.Place == m.Id && b.Cutscene >= 0) || TalkersAt(m.Id).Count > 0))
             {
                 var texts = new List<string> { maps[0].Name };
-                files.Add(new NblFile { Name = "script.bin", Data = ZoneScript(track, maps, texts) });     // music, any boss's cutscene, the people you talk to, the mag's Talk
+                files.Add(new NblFile { Name = "script.bin", Data = ZoneScript(track, maps, texts, partner) });     // music, any boss's cutscene, the people you talk to, the mag's Talk
                 files.Add(new NblFile { Name = "text.bin", Data = CounterFiles.Text(texts) });     // the script runs only when the zone has a text.bin too (82308A7C); its talk lines too
             }
             return Nbl.Pack(files);
         }
+
+        static uint Bits(float f) => BitConverter.ToUInt32(BitConverter.GetBytes(f), 0);
 
         const int PlayEvent = 301;      // syscall 301 (822F0E00): plays row n of ypdEvent.ynr through the event player (821B6598 +0x24)
         const int PlayBgm = 253;        // sound.play_bgm: syscall table 82741710 numbered from 100 (822EBCE0), entry 153 = 822F85B0, track = second pop x 1000 + first pop
@@ -901,7 +906,7 @@ namespace PsuServer.Data
         /// TSB2 as the original server's compiler wrote it (EGS egs_script_compiler), in the 360's byte order: 825A4128 reads the words natively and the routine kind as a byte.
         /// A lobby zone's flags have bit 8 set, so 82308A7C unpacks it first: {u32 size, u32 packed size, 5 words} then PRS (825FB768).
         /// </summary>
-        static byte[] ZoneScript(int track, List<Zones.Map> maps, List<string> texts)
+        static byte[] ZoneScript(int track, List<Zones.Map> maps, List<string> texts, PartnerCall partner = null)
         {
             var events = new List<string> { "EVENT.entr_zone", "EVENT.entr_unit" };
             events.AddRange(maps.Select(m => "EVENT.entr_unit" + m.MapId.ToString("0000")));
@@ -915,6 +920,9 @@ namespace PsuServer.Data
                         code.AddRange(new uint[] { 0x02, (uint)b.Cutscene, 0x61, PlayEvent });
                     foreach (var t in TalkersAt(maps[e - 2].Id))
                         code.AddRange(new uint[] { 0x02, (uint)t.Npc.Talk, 0x61, TalkScript.TalkOn });
+                    if (partner != null && maps[e - 2].Kind == MissionKind)        // apc.create(npc, x, y, z, angle), then apc.team_into(seat): the game's own partner (822EE4D0, 822EE760)
+                        code.AddRange(new uint[] { 0x02, (uint)partner.Npc, 0x03, Bits(partner.X), 0x03, Bits(partner.Y), 0x03, Bits(partner.Z), 0x03, Bits(partner.Dir),
+                            0x61, (uint)Generated.MagActs.PartyCreateSyscall, 0x02, (uint)partner.Slot, 0x61, (uint)Generated.MagActs.PartyTeamSyscall });
                 }
                 code.Add(0x00);                                                                 // return
                 codes.Add(code);

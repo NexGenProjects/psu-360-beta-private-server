@@ -37,6 +37,7 @@ namespace PsuServer.Servers
         public bool PartySent;          // the game has been told who is in this player's party
         public Party Party;                 // null: a party of one
         public bool MagInParty;             // their mag is in their party, in a slot after the players' (mag_evolution.json party)
+        public bool MagWasInMission;        // the place their game last loaded was a mission (where the game seats the mag itself)
         public Session InvitedBy;           // the leader whose invite is waiting for an answer
         public Where Place;                 // where the party is told this player is (100E)
         public sealed class Where { public int Quest, Zone, MapId, Entry, Counter; public string Name = ""; }
@@ -268,7 +269,7 @@ namespace PsuServer.Servers
         {
             if ((DateTime.UtcNow - magMoveLogged).TotalSeconds < 10) return;
             magMoveLogged = DateTime.UtcNow;
-            Log.Info(s.Character.Name + "'s game moves the mag " + Lobby.MagNameOf(s) + " (" + R.Cmd(p) + ")");
+            Log.Info(s.Character.Name + "'s game moves another character, " + R.U32(p, 0x2C).ToString("X") + " (" + R.Cmd(p) + "): its partner");
             Melty.Pass("mag-moves");
         }
 
@@ -891,7 +892,7 @@ namespace PsuServer.Servers
         void Moved(Session s, byte[] p, int posAt)
         {
             if (s.Lobby == null) return;
-            if (s.MagInParty && p.Length >= 0x30 && R.U32(p, 0x2C) == Lobby.MagCardGid(s)) { MagMoved(s, p); return; }      // the mag's step, which the owner's game runs
+            if (p.Length >= 0x30 && R.U32(p, 0x2C) != s.Gid) { MagMoved(s, p); return; }      // another character's step that this game runs (its partner): never the player's
             if (s.BagDueAt is DateTime due && DateTime.UtcNow >= due)
             {
                 s.BagDueAt = null;
