@@ -1019,6 +1019,8 @@ for need in ('mag-form', 'mag-level', 'mag-stats'):
         problems.append('room_data: one %s row' % need)
 if '1312' not in {r['cmd'] for r in packets['rows']}:
     problems.append('mag_storage: packets.json has no 1312 row (the feed result)')
+if not str(msx.get('partner_cards', '')).startswith('.') or not msx.get('partner_cards_about'):
+    problems.append('mag_storage / partner_cards: a name starting with . (it follows the player name), with partner_cards_about')
 mf = load('mag_feeds.json')
 check_columns(mf, 'mag_feeds')
 for r in mf['rows']:

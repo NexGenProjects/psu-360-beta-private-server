@@ -1264,6 +1264,7 @@ namespace PsuServer.Servers
                 c.MagForm = form;
                 storage.SaveMagStatus(c);
             }
+            storage.SyncMagCard(c);      // the mag's card in their partner cards folder, as its form says
             return RoomFile.Room(c.Name, c.MagName, storage.MagMesetaOf(c), c.MagForm, Storage.MagLevel(c), c.MagStats.ToArray());
         }
 
@@ -1309,7 +1310,7 @@ namespace PsuServer.Servers
             Log.Info(c.Name + " fed " + item.Name + " to the mag (" + feedName + ": +" + string.Join("/", gains) + "): stats " + string.Join("/", c.MagStats) + ", level " + before + (after != before ? " -> " + after : "")
                 + (evolved ? "; it evolved: form " + formBefore + " -> " + c.MagForm : ""));
             Melty.Pass("mag-fed");
-            if (evolved) { Melty.Pass("mag-evolved"); SendCardsTo(s); }      // a partner form brings its card (and a form that isn't takes it away)
+            if (evolved) { Melty.Pass("mag-evolved"); storage.SyncMagCard(c); SendCardsTo(s); }      // a partner form brings its card (and a form that isn't takes it away)
         }
 
         /// <summary>
@@ -1858,52 +1859,37 @@ namespace PsuServer.Servers
         /// </summary>
         public void SendCards()
         {
-            var all = Online();
-            foreach (var to in all) SendCardsTo(to, all);
+            foreach (var to in Online()) SendCardsTo(to);
         }
 
-        public void SendCardsTo(Session to) { SendCardsTo(to, Online()); }
-
-        static void SendCardsTo(Session to, List<Session> all)
+        /// <summary>
+        /// A player's Partner Cards list (1501): only the cards in their partner cards folder (PSU-Mags / EMMY.partner cards; creator 2026-11-28: 'Remove the
+        /// list players in the lobby in the partner card menu'), all shown online (1507). The mag's card carries its own id (MagCardGid).
+        /// </summary>
+        public void SendCardsTo(Session to)
         {
-            var others = all.Where(x => x != to).Take(MaxCards - 1).ToList();
-            var mag = to.Character != null && Generated.MagActs.Evolutions.Any(e => e.Partner && e.Form == to.Character.MagForm) ? to.Character : null;      // its mag is a partner now
-            int cards = others.Count + (mag != null ? 1 : 0);
-            var tail = new byte[cards * CardRow];
-            for (int i = 0; i < others.Count; i++)
+            if (to.Character == null) return;
+            var cards = storage.PartnerCardsOf(to.Character).Take(MaxCards).ToList();
+            var tail = new byte[cards.Count * CardRow];
+            for (int i = 0; i < cards.Count; i++)
             {
-                var c = others[i].Character;
-                var block = c.Block.Length > 0 ? Convert.FromBase64String(c.Block) : new byte[CardLooksAt + 5];
+                var card = cards[i];
                 int at = i * CardRow;
-                W.Utf16(tail, at, c.Name, 0x40);
-                W.Bytes(tail, at + CardLooksAt, R.Bytes(block, CardLooksAt, 5), 5);       // race, sex, class, voice, pitch
-                W.U32(tail, at + CardGidAt, others[i].Gid);
+                W.Utf16(tail, at, card.Name, 0x40);
+                tail[at + CardLooksAt] = card.Race;
+                tail[at + CardLooksAt + 1] = card.Sex;
+                tail[at + CardLooksAt + 2] = card.Job;
+                W.U32(tail, at + CardGidAt, card.Kind == "mag" ? MagCardGid(to) : Generated.MagActs.CardGidBase | (uint)((to.Gid + 1 + i) & 0xFFFFFF));
+                W.Utf16(tail, at + CardCommentAt, card.Comment, 0x40);
                 tail[at + CardTailAt] = 1;
                 tail[at + CardTailAt + 1] = 4;
                 tail[at + CardTailAt + 2] = 1;
-                tail[at + CardTailAt + 3] = (byte)Math.Max(0, c.Slot);
+                tail[at + CardTailAt + 3] = (byte)Math.Max(0, to.Character.Slot);
                 W.U32(tail, at + CardBytes, (uint)i);
             }
-            if (mag != null)      // the mag's own card, last (sheets/mag_evolution.json card, creator 2026-11-28)
-            {
-                int at = others.Count * CardRow;
-                int Stat(int k) => k < mag.MagStats.Count ? mag.MagStats[k] : 0;
-                byte job = (byte)(Stat(2) > Stat(0) && Stat(2) > Stat(1) ? 2 : Stat(1) > Stat(0) ? 1 : 0);      // its synthesis trend: Striking Hunter, Firearms Ranger, TECHNIC Force
-                W.Utf16(tail, at, mag.MagName.Length > 0 ? mag.MagName : "Partner machine", 0x40);
-                tail[at + CardLooksAt] = Generated.MagActs.CardRace;
-                tail[at + CardLooksAt + 1] = Generated.MagActs.CardSex;
-                tail[at + CardLooksAt + 2] = job;
-                W.U32(tail, at + CardGidAt, MagCardGid(to));
-                W.Utf16(tail, at + CardCommentAt, Generated.MagActs.CardComment, 0x40);
-                tail[at + CardTailAt] = 1;
-                tail[at + CardTailAt + 1] = 4;
-                tail[at + CardTailAt + 2] = 1;
-                tail[at + CardTailAt + 3] = (byte)Math.Max(0, mag.Slot);
-                W.U32(tail, at + CardBytes, (uint)others.Count);
-            }
-            to.Conn.Send(PartnerCards.Build(to.Gid, (uint)cards, tail));
+            to.Conn.Send(PartnerCards.Build(to.Gid, (uint)cards.Count, tail));
             var online = new byte[MaxCards];
-            for (int i = 0; i < cards; i++) online[i] = 1;
+            for (int i = 0; i < cards.Count; i++) online[i] = 1;
             to.Conn.Send(PartnerOnline.Build(to.Gid, online));
         }
 

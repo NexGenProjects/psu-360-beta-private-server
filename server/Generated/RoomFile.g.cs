@@ -42,6 +42,7 @@ namespace PsuServer.Generated
         public const long MesetaMax = 99999999;
         public const int FeedKind = 4, FeedReadyKind = 17, LevelMax = 99, StatMax = 9999;
         public const string FeedsCollection = "_Feeds";
+        public const string PartnerCards = ".partner cards";      // <player> + this: the player partner cards (mag_storage.json partner_cards)
         public sealed class Feed { public string Id, Prefix, Name; public int[] Gains; }
         /// <summary>From sheets/mag_feeds.json: what one fed item gives, by item code prefix (stat1-stat5, 100 points = a level).</summary>
         public static readonly Feed[] Feeds =

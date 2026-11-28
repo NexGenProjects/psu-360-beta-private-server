@@ -810,6 +810,63 @@ namespace PsuServer.Data
         }
 
         /// <summary>The mag ate: form, stat1-stat5 and the level they make (for reading) set in the mag document; its Meseta and storage are left as they are.</summary>
+        /// <summary>One partner card as the Partner Cards list shows it (sheets/mag_storage.json partner_cards).</summary>
+        public sealed class PartnerCard { public string Id = "", Name = "", Kind = "", Comment = ""; public byte Race, Sex, Job; public int Form; }
+
+        public static bool MagIsPartner(Character c) => Generated.MagActs.Evolutions.Any(e => e.Partner && e.Form == c.MagForm);
+
+        /// <summary>The mag's own card as it should be: in a partner form, its name, class by its highest of Striking/Ranged/TECHNIC; null otherwise.</summary>
+        static PartnerCard MagCard(Character c)
+        {
+            if (!MagIsPartner(c)) return null;
+            int Stat(int k) => k < c.MagStats.Count ? c.MagStats[k] : 0;
+            return new PartnerCard { Id = Generated.MagActs.MagDoc, Kind = "mag", Name = c.MagName.Length > 0 ? c.MagName : "Partner machine", Comment = Generated.MagActs.CardComment,
+                Race = Generated.MagActs.CardRace, Sex = Generated.MagActs.CardSex, Job = (byte)(Stat(2) > Stat(0) && Stat(2) > Stat(1) ? 2 : Stat(1) > Stat(0) ? 1 : 0), Form = c.MagForm };
+        }
+
+        /// <summary>
+        /// The mag's card in the player's partner cards (PSU-Mags / EMMY.partner cards, creator 2026-11-28): written while the mag is in a partner form,
+        /// taken out when it isn't.
+        /// </summary>
+        public void SyncMagCard(Character c)
+        {
+            lock (gate)
+            {
+                if (mags == null || c.Name.Length == 0) return;
+                string coll = MagCollection(c.Name) + Generated.MagActs.PartnerCards;
+                try
+                {
+                    var card = MagCard(c);
+                    if (card == null) { mags.Delete(coll, Generated.MagActs.MagDoc, magsDatabase); return; }
+                    mags.Replace(coll, card.Id, new Dictionary<string, object> { { "_id", card.Id }, { "name", card.Name }, { "kind", card.Kind }, { "form", card.Form },
+                        { "race", (int)card.Race }, { "sex", (int)card.Sex }, { "class", (int)card.Job }, { "comment", card.Comment } }, magsDatabase);
+                }
+                catch (Exception e) { Log.Warn("MongoDB write failed, " + c.Name + "'s partner cards not changed: " + e.Message); }
+            }
+        }
+
+        /// <summary>The player's partner cards: their partner cards folder in MongoDB (a host may add cards there); without MongoDB, their mag's card when it is a partner.</summary>
+        public List<PartnerCard> PartnerCardsOf(Character c)
+        {
+            lock (gate)
+            {
+                if (mags != null && c.Name.Length > 0)
+                {
+                    try
+                    {
+                        return mags.All(MagCollection(c.Name) + Generated.MagActs.PartnerCards, magsDatabase).Select(d => new PartnerCard
+                        {
+                            Id = Str(d, "_id"), Name = Str(d, "name"), Kind = Str(d, "kind"), Comment = Str(d, "comment"), Form = (int)Number(d, "form"),
+                            Race = (byte)Number(d, "race"), Sex = (byte)Number(d, "sex"), Job = (byte)Number(d, "class")
+                        }).Where(x => x.Name.Length > 0).ToList();
+                    }
+                    catch (Exception e) { Log.Warn("MongoDB read failed, " + c.Name + "'s partner cards: " + e.Message); }
+                }
+            }
+            var mine = MagCard(c);
+            return mine == null ? new List<PartnerCard>() : new List<PartnerCard> { mine };
+        }
+
         public void SaveMagStatus(Character c)
         {
             lock (gate)

@@ -78,6 +78,8 @@
   "storage_field": "storage",
   "meseta_field": "meseta",
   "mag_doc": "mag",
+  "partner_cards": ".partner cards",
+  "partner_cards_about": "Creator 2026-11-28: 'Remove the list players in the lobby in the partner card menu and instead have it be a database file for each mag in the players database file. Just make it a folder called partner cards'. Each player's partner cards are the collection <player> + this in the mags' database (PSU-Mags / EMMY.partner cards, beside PSU-Mags / EMMY), one document per card; the Partner Cards list (S2C 1501) shows only these. The mag's card (_id 'mag': name, kind, form, race, sex, class, comment) is written there when the mag reaches a partner form (mag_evolution.json) and taken out when it leaves one. A host may add or change cards by hand.",
   "old_database": "-Mag-",
   "old_feeds_database": "-Mag-Feeds",
   "old_shared_database": "-Mag-Storage"
