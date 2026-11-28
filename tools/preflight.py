@@ -1060,8 +1060,8 @@ for r in mev['rows']:
         problems.append('mag_evolution / %s / form: 1 to 40 (the game draws forms below 0x29)' % r['id'])
     if not r['from'] or any(f not in reach for f in r['from']):
         problems.append('mag_evolution / %s / from: forms reached by an earlier row (or 0, the first form)' % r['id'])
-    if r['lead'] not in ('any', 'weapon', 'striking', 'ranged', 'technic'):
-        problems.append('mag_evolution / %s / lead: any, weapon, striking, ranged or technic' % r['id'])
+    if r['lead'] not in ('any', 'weapon', 'striking', 'ranged', 'technic', 'armor'):
+        problems.append('mag_evolution / %s / lead: any, weapon, striking, ranged, technic or armor' % r['id'])
     if r['armor'] not in ('any', 'lead'):
         problems.append('mag_evolution / %s / armor: any or lead' % r['id'])
     if not isinstance(r['level'], int) or not 1 <= r['level'] <= msx['level_max']:

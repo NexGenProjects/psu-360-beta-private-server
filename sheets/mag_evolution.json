@@ -1,6 +1,6 @@
 {
  "sheet": "mag_evolution",
- "about": "The mag's evolutions (creator 2026-11-27: 'is the mag evolutions setup for mags at this time? If not set that up instead'). The game has 41 forms (0-40; S2C 1312 +0x32 below 0x29, Your Room +0x2E58; 1327 +0x930) and their descriptions (MyRoomText group 24): 0 prototype, 1 production model, 2-3 second stage, 4-7 third stage (non-combat, a tendency), 8-12 and 16-40 combat models (82365BC8: these get the partner card flag 0x2A), 13-15 non-combat lovers. The game shows a new form when 1312 +0x30 is 1; which form comes when is the server's (the beta's own rule isn't in the client), so these rows are the server's reading of the descriptions. One row = one evolution: a mag whose form is in 'from' reaches 'form' at 'level' (stat1-4 / 100) when 'lead' holds (striking, ranged, technic: that value is the highest of the three; weapon: Striking or Ranged is; any), stat5 (Combat level) is at least combat_at_least, and armor holds (lead: Armor is the highest of the four; any). Rows are tried in order after each feed; the first that fits is taken, one step per feed. partner: a combat model (the game's own split, informational). text: the game's description of the form.",
+ "about": "The mag's evolutions (creator 2026-11-27: 'is the mag evolutions setup for mags at this time? If not set that up instead'). The game has 41 forms (0-40; S2C 1312 +0x32 below 0x29, Your Room +0x2E58; 1327 +0x930) and their descriptions (MyRoomText group 24): 0 prototype, 1 production model, 2-3 second stage, 4-7 third stage (non-combat, a tendency), 8-12 and 16-40 combat models (82365BC8: these get the partner card flag 0x2A), 13-15 non-combat lovers. The game shows a new form when 1312 +0x30 is 1; which form comes when is the server's (the beta's own rule isn't in the client), so these rows are the server's reading of the descriptions. One row = one evolution: a mag whose form is in 'from' reaches 'form' at 'level' (stat1-4 / 100) when 'lead' holds (armor: Armor is the highest of all four; striking, ranged, technic: that value is the highest of the three; weapon: Striking or Ranged is; any), stat5 (Combat level) is at least combat_at_least, and armor holds (lead: Armor is the highest of the four; any). Rows are tried in order after each feed; the first that fits is taken, one step per feed. partner: a combat model (the game's own split, informational). text: the game's description of the form. The form is the end of the path the mag's stats take now, walked from form 0 at each feed (0.6.226), so a mag whose stats lean another way changes to that path's form; the armor rows come first at each stage.",
  "stats": [
   "Striking",
   "Ranged",
@@ -36,6 +36,20 @@
    "source": "server rule 0.6.222 from the game text 24 1 (MyRoomText)"
   },
   {
+   "id": "form-3-from-1-armor",
+   "form": 3,
+   "from": [
+    1
+   ],
+   "level": 10,
+   "lead": "armor",
+   "combat_at_least": 0,
+   "armor": "any",
+   "partner": false,
+   "text": "Partner machine in\\nthe 2nd stage of\\nevolution. It is\\nunclear what type\\nit is evolving toward.",
+   "source": "server rule 0.6.226 (creator 2026-11-27: 'It should be evolving to a armor mag since the bar for armor is the one that's filled more'): Armor-led mags take the support line"
+  },
+  {
    "id": "form-2-from-1",
    "form": 2,
    "from": [
@@ -62,6 +76,21 @@
    "partner": false,
    "text": "Partner machine in\\nthe 2nd stage of\\nevolution. It is\\nunclear what type\\nit is evolving toward.",
    "source": "server rule 0.6.222 from the game text 24 3 (MyRoomText)"
+  },
+  {
+   "id": "form-6-from-2-3-armor",
+   "form": 6,
+   "from": [
+    2,
+    3
+   ],
+   "level": 20,
+   "lead": "armor",
+   "combat_at_least": 0,
+   "armor": "any",
+   "partner": false,
+   "text": "Tendency still\\nunclear. Determined\\nby items given.\\nSyn. Tendency: None\\nNon-combat model",
+   "source": "server rule 0.6.226 (creator 2026-11-27: 'It should be evolving to a armor mag since the bar for armor is the one that's filled more'): Armor-led mags take the support line"
   },
   {
    "id": "form-4-from-2",
@@ -118,6 +147,23 @@
    "partner": false,
    "text": "Tendency still\\nunclear. Determined\\nby items given.\\nSyn. Tendency: None\\nNon-combat model",
    "source": "server rule 0.6.222 from the game text 24 6 (MyRoomText)"
+  },
+  {
+   "id": "form-12-from-4-5-6-7-armor",
+   "form": 12,
+   "from": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "level": 35,
+   "lead": "armor",
+   "combat_at_least": 40,
+   "armor": "any",
+   "partner": true,
+   "text": "Heals owner and\\nattacks enemies.\\nCombat:Support\\nSyn. Trend:TECHNIC\\nTECHNICs:Atk/Heal",
+   "source": "server rule 0.6.226 (creator 2026-11-27: 'It should be evolving to a armor mag since the bar for armor is the one that's filled more'): Armor-led mags take the support line"
   },
   {
    "id": "form-8-from-4",

@@ -752,9 +752,9 @@ namespace PsuServer.Data
         public static int MagLevel(Character c) => Enumerable.Range(0, 4).Sum(i => (i < c.MagStats.Count ? c.MagStats[i] : 0) / 100);
 
         /// <summary>
-        /// The form the mag evolves to now (sheets/mag_evolution.json, creator 2026-11-27), or its form when no row fits: the first row, in order, whose
-        /// 'from' has the mag's form, whose level the mag has reached, whose lead (Striking/Ranged/TECHNIC highest; weapon = Striking or Ranged) and armor
-        /// (Armor highest of the four) hold and whose Combat level (stat5) is reached. One step per feed.
+        /// The mag's form for its stats now (sheets/mag_evolution.json, creator 2026-11-27): from form 0, the first row, in order, whose 'from' has the
+        /// form, whose level the mag has reached, whose lead (armor: Armor highest of all four; Striking/Ranged/TECHNIC highest of the three; weapon =
+        /// Striking or Ranged) and armor hold and whose Combat level (stat5) is reached, again and again: the form at the end of that path.
         /// </summary>
         public static int MagNextForm(Character c)
         {
@@ -764,20 +764,24 @@ namespace PsuServer.Data
             {
                 switch (lead)
                 {
-                    case "striking": return Stat(0) == top && Stat(0) > Math.Max(Stat(1), Stat(2)) - 0 && Stat(0) > 0;
-                    case "ranged": return Stat(1) == top && Stat(1) > Stat(0) && Stat(1) > 0;
-                    case "technic": return Stat(2) == top && Stat(2) > Stat(0) && Stat(2) > Stat(1);
+                    case "armor": return Stat(3) > top;
+                    case "striking": return Stat(0) > Math.Max(Stat(1), Stat(2));
+                    case "ranged": return Stat(1) > Stat(0) && Stat(1) >= Stat(2) && Stat(1) > 0;
+                    case "technic": return Stat(2) > Stat(0) && Stat(2) > Stat(1);
                     case "weapon": return top > 0 && Math.Max(Stat(0), Stat(1)) == top;
                     default: return true;
                 }
             }
-            foreach (var e in Generated.MagActs.Evolutions)
+            // the path the stats take now, walked from the first form (0.6.226): the form at its end
+            int form = 0;
+            for (int step = 0; step < 16; step++)
             {
-                if (!e.From.Contains(c.MagForm) || level < e.Level || Stat(4) < e.CombatAtLeast || !Lead(e.Lead)) continue;
-                if (e.Armor == "lead" && Stat(3) < Math.Max(top, 1)) continue;
-                return e.Form;
+                var next = Generated.MagActs.Evolutions.FirstOrDefault(e => e.From.Contains(form) && level >= e.Level && Stat(4) >= e.CombatAtLeast && Lead(e.Lead)
+                    && (e.Armor != "lead" || Stat(3) >= Math.Max(top, 1)));
+                if (next == null) break;
+                form = next.Form;
             }
-            return c.MagForm;
+            return form;
         }
 
         /// <summary>The mag's form and stats: form and stat1-stat5 in the mag document, which a host may change.</summary>

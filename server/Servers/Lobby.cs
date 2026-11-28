@@ -1257,6 +1257,13 @@ namespace PsuServer.Servers
         byte[] RoomBlock(Character c)
         {
             storage.MagStatusOf(c);
+            int form = Storage.MagNextForm(c);      // the form its stats give (mag_evolution.json): a mag on the wrong path before 0.6.226 is put right
+            if (form != c.MagForm)
+            {
+                Log.Info(c.Name + "'s mag takes the form its stats give: " + c.MagForm + " -> " + form);
+                c.MagForm = form;
+                storage.SaveMagStatus(c);
+            }
             return RoomFile.Room(c.Name, c.MagName, storage.MagMesetaOf(c), c.MagForm, Storage.MagLevel(c), c.MagStats.ToArray());
         }
 

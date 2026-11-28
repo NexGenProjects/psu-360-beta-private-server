@@ -88,12 +88,15 @@ namespace PsuServer.Generated
         public static readonly Evolution[] Evolutions =
         {
             new Evolution { Id = "form-1-from-0", Form = 1, From = new[] { 0 }, Level = 5, Lead = "any", CombatAtLeast = 0, Armor = "any", Partner = false },
+            new Evolution { Id = "form-3-from-1-armor", Form = 3, From = new[] { 1 }, Level = 10, Lead = "armor", CombatAtLeast = 0, Armor = "any", Partner = false },
             new Evolution { Id = "form-2-from-1", Form = 2, From = new[] { 1 }, Level = 10, Lead = "weapon", CombatAtLeast = 0, Armor = "any", Partner = false },
             new Evolution { Id = "form-3-from-1", Form = 3, From = new[] { 1 }, Level = 10, Lead = "any", CombatAtLeast = 0, Armor = "any", Partner = false },
+            new Evolution { Id = "form-6-from-2-3-armor", Form = 6, From = new[] { 2, 3 }, Level = 20, Lead = "armor", CombatAtLeast = 0, Armor = "any", Partner = false },
             new Evolution { Id = "form-4-from-2", Form = 4, From = new[] { 2 }, Level = 20, Lead = "striking", CombatAtLeast = 0, Armor = "any", Partner = false },
             new Evolution { Id = "form-5-from-2", Form = 5, From = new[] { 2 }, Level = 20, Lead = "any", CombatAtLeast = 0, Armor = "any", Partner = false },
             new Evolution { Id = "form-7-from-3", Form = 7, From = new[] { 3 }, Level = 20, Lead = "technic", CombatAtLeast = 0, Armor = "any", Partner = false },
             new Evolution { Id = "form-6-from-3", Form = 6, From = new[] { 3 }, Level = 20, Lead = "any", CombatAtLeast = 0, Armor = "any", Partner = false },
+            new Evolution { Id = "form-12-from-4-5-6-7-armor", Form = 12, From = new[] { 4, 5, 6, 7 }, Level = 35, Lead = "armor", CombatAtLeast = 40, Armor = "any", Partner = true },
             new Evolution { Id = "form-8-from-4", Form = 8, From = new[] { 4 }, Level = 35, Lead = "striking", CombatAtLeast = 40, Armor = "any", Partner = true },
             new Evolution { Id = "form-9-from-5-6-7", Form = 9, From = new[] { 5, 6, 7 }, Level = 35, Lead = "striking", CombatAtLeast = 40, Armor = "any", Partner = true },
             new Evolution { Id = "form-10-from-4-5", Form = 10, From = new[] { 4, 5 }, Level = 35, Lead = "ranged", CombatAtLeast = 40, Armor = "any", Partner = true },
