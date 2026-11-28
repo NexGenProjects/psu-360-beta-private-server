@@ -195,6 +195,12 @@ namespace PsuServer.Servers
             s.LoadAnswered = false;
             s.Conn.Send(LoadEnd.Build(lid, gid, s.AreaNb));
             StartZone(s, lid, gid, map.Kind == ZoneFiles.MissionKind && map.Zone > 0);
+            if (map.Kind == ZoneFiles.MissionKind && s.MagInParty)      // the mag comes along once the block has started
+            {
+                uint areaNow = s.AreaNb;
+                int after = (map.Zone > 0 ? ZoneStart.BlockHoldMs : ZoneStart.HoldMs) + Generated.MagActs.PartySpawnAfterMs;
+                System.Threading.Tasks.Task.Delay(after).ContinueWith(_ => { lock (s) if (s.AreaNb == areaNow && s.Lobby == this) MagJoins(s); });
+            }
             s.HasPosition = true;
             foreach (var o in others)
             {
@@ -260,7 +266,7 @@ namespace PsuServer.Servers
         ushort FreeLid()
         {
             for (ushort lid = 0; ; lid++)
-                if (!players.Any(p => p.Lid == lid)) return lid;
+                if (!players.Any(p => p.Lid == lid) && !magLids.ContainsValue(lid)) return lid;
         }
 
         /// <summary>Takes a player out. Walking on through a mission's door keeps the instance, however empty this block is.</summary>
@@ -270,6 +276,7 @@ namespace PsuServer.Servers
             lock (gate)
             {
                 if (!players.Remove(s)) return;
+                magLids.Remove(s);      // the mag's lid goes with its owner (only their game had it)
                 others = players.ToList();
             }
             if (map.Kind != ZoneFiles.MissionKind) s.Character.Spots[map.Id] = new Spot { X = s.Character.X, Y = s.Character.Y, Z = s.Character.Z, Dir = s.Character.Dir };
@@ -1785,6 +1792,90 @@ namespace PsuServer.Servers
         const ushort BagLid = 0xFFFF;
         const int PartySlot = 0xC0, PartySlots = 6, PartyStateAt = 0x4A8, NoCounter = -1, NoQuest = -1;
 
+        /// <summary>
+        /// A mag's party slot as the game's own computer partner (82209E00: +0 0x1E, +4 npc id + 1, name, level, kind, online, slot, npc id). The game swaps
+        /// the slot's u16/u32 fields on arrival (8220F820: +2, +4, +0x50, +0x52, +0x58, +0x9C..+0xB0, +0xB8, +0xBC), so they go little-endian.
+        /// register 1 puts it in the mission partner table (82319718); objectId (+0xAC) = its character, for kind 2 (82209758).
+        /// </summary>
+        static void MagSlot(byte[] t, int at, Session owner, int slot, byte kind, byte register, uint objectId)
+        {
+            uint head = Generated.MagActs.PartySlotHead;
+            t[at] = (byte)(head >> 24);
+            t[at + 1] = (byte)(head >> 16);
+            W.U16(t, at + 2, (ushort)head);
+            W.U32(t, at + 4, (uint)Generated.MagActs.PartyNpcId + 1);
+            W.Utf16(t, at + 0x10, MagNameOf(owner), 0x40);
+            W.U16(t, at + 0x50, (ushort)MagCharacterLevel(owner));
+            t[at + 0x52] = 0;
+            t[at + 0x53] = 1;
+            t[at + 0x54] = kind;
+            t[at + 0x55] = Generated.MagActs.PartyOnline;
+            t[at + 0x56] = (byte)slot;
+            t[at + 0x57] = register;
+            W.U16(t, at + 0x58, Generated.MagActs.PartyNpcId);
+            var w = owner.Place;
+            if (kind == Generated.MagActs.PartyMissionKind && w != null)
+            {
+                W.U32(t, at + 0x9C, (uint)w.Quest);
+                W.U32(t, at + 0xA0, (uint)w.Zone);
+                W.U32(t, at + 0xA4, (uint)w.MapId);
+                W.U32(t, at + 0xA8, (uint)w.Entry);
+            }
+            else W.U32(t, at + 0x9C, 0xFFFFFFFF);
+            W.U32(t, at + 0xAC, objectId);
+        }
+
+        /// <summary>The mag's level as its party slot and character show it: its own (the four stats), within the character tables.</summary>
+        public static int MagCharacterLevel(Session owner) => Math.Max(1, Math.Min(200, Storage.MagLevel(owner.Character)));
+
+        readonly Dictionary<Session, ushort> magLids = new Dictionary<Session, ushort>();       // the lid each owner's mag has here (kept free for it)
+
+        /// <summary>
+        /// The mag joins the owner in a mission block (mag_evolution.json party; creator 2026-11-28: 'lets try to get the mag to join the mission'):
+        /// once the block has started, the owner's game gets it as a character beside them (0201 + 0203, a lid kept free for it), then 1004 with its slot
+        /// as kind 2 naming that character, which the game's partner system takes over (82209758 -> 8231A250, 823197B0), as EGS's npc_force_invite.
+        /// Only the owner's game: it runs the partner.
+        /// </summary>
+        void MagJoins(Session s)
+        {
+            var c = s.Character;
+            if (c == null || !s.MagInParty || !Storage.MagIsPartner(c) || map.Kind != ZoneFiles.MissionKind) return;
+            var members = Party.Of(s);
+            int at = Party.MagOwners(members).IndexOf(s);
+            if (at < 0 || members.Count + at >= PartySlots) return;
+            int slot = members.Count + at;
+            ushort lid;
+            lock (gate)
+            {
+                if (!players.Contains(s)) return;
+                if (!magLids.TryGetValue(s, out lid)) { lid = FreeLid(); magLids[s] = lid; }
+            }
+            var mag = MagSession(s, lid);
+            s.Conn.Send(PlayerDetails.Build(s.Lid, mag.Gid, s.Gid, Block(mag, map.Quest, map.Zone, map.MapId, s.Entry)));
+            s.Conn.Send(PlayerSpawn.Build(s.Lid, s.Gid, mag.Gid, lid));
+            var t = new byte[0x138 - PartyMember.Size];
+            MagSlot(t, 0, s, slot, Generated.MagActs.PartyMissionKind, Generated.MagActs.PartyMissionRegister, lid);
+            s.Conn.Send(PartyMember.Build(s.Gid, t));
+            Log.Info(c.Name + "'s mag " + MagNameOf(s) + " joined them in " + map.Name + " as player " + lid + ", party slot " + slot);
+            Melty.Pass("mag-in-mission");
+        }
+
+        /// <summary>The mag as a character of its own: its name, a CAST look (party look), class by its trend as its card, its level; beside its owner.</summary>
+        static Session MagSession(Session owner, ushort lid)
+        {
+            var o = owner.Character;
+            var look = Convert.FromBase64String(Generated.MagActs.PartyLook);
+            var nameBytes = System.Text.Encoding.Unicode.GetBytes(MagNameOf(owner));
+            Array.Clear(look, 0, 0x40);
+            Array.Copy(nameBytes, 0, look, 0, Math.Min(nameBytes.Length, 0x3E));
+            int Stat(int i) => i < o.MagStats.Count ? o.MagStats[i] : 0;
+            look[BagFile.JobAt] = (byte)(Stat(2) > Stat(0) && Stat(2) > Stat(1) ? 2 : Stat(1) > Stat(0) ? 1 : 0);
+            double turn = o.Dir * Math.PI / 180.0;
+            var c = new Character { Name = MagNameOf(owner), Level = MagCharacterLevel(owner), Block = Convert.ToBase64String(look), Dir = o.Dir,
+                X = o.X + (float)(Math.Cos(turn) * Generated.MagActs.PartyBeside), Y = o.Y, Z = o.Z - (float)(Math.Sin(turn) * Generated.MagActs.PartyBeside) };
+            return new Session { Character = c, Gid = MagCardGid(owner), Lid = lid, HasPosition = true };
+        }
+
         /// <summary>The tail of 1005: each member in their slot, the first as leader. The fixed bytes are the shape of an empty slot and of no quest.</summary>
         public static byte[] PartyTail(List<Session> members)
         {
@@ -1800,23 +1891,7 @@ namespace PsuServer.Servers
             }
             var mags = Party.MagOwners(members);
             for (int i = 0; i < mags.Count && members.Count + i < PartySlots; i++)      // the mags after the players: the game's own computer partner (82209E00)
-            {
-                var o = mags[i];
-                int slot = members.Count + i, at = slot * PartySlot;
-                W.U32Be(t, at, Generated.MagActs.PartySlotHead);
-                W.U32Be(t, at + 4, (uint)Generated.MagActs.PartyNpcId + 1);
-                W.Utf16(t, at + 0x10, MagNameOf(o), 0x40);
-                t[at + 0x50] = (byte)Math.Min(255, Math.Max(1, Storage.MagLevel(o.Character)));
-                t[at + 0x52] = 0;
-                t[at + 0x53] = 1;
-                t[at + 0x54] = Generated.MagActs.PartySlotKind;
-                t[at + 0x55] = Generated.MagActs.PartyOnline;
-                t[at + 0x56] = (byte)slot;
-                t[at + 0x57] = 0;       // 1 would register it with the mission partner table (82319718), which needs a spawned partner
-                t[at + 0x58] = (byte)(Generated.MagActs.PartyNpcId >> 8);      // the game's own u16, high byte first (82209E00)
-                t[at + 0x59] = (byte)Generated.MagActs.PartyNpcId;
-                W.U32(t, at + 0x9C, 0xFFFFFFFF);
-            }
+                MagSlot(t, (members.Count + i) * PartySlot, mags[i], members.Count + i, Generated.MagActs.PartySlotKind, 0, 0xFFFFFFFF);
             for (int i = 0; i < members.Count && i < PartySlots; i++)
             {
                 var m = members[i];

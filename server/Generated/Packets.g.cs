@@ -746,6 +746,22 @@ namespace PsuServer.Generated
         }
     }
 
+    /// <summary>party-member (1004 S2C, static). Client handler 82209758. One party slot: tail = the 0xC0 slot from +0x2C (its number at slot +0x56, swapped as 1005's, 8220F820) and a 0x4C record from +0xEC. Slot kind 2 (+0x54) with an npc id (+0x58) puts that partner in the game's mission partner table with the character whose object id is at slot +0xAC (8231A250) and gives it to partner control (823197B0); +0x57 1 registers the slot (82319718). Used for the mag in a mission (mag_evolution.json party).</summary>
+    public static class PartyMember
+    {
+        public const byte Category = 0x10, Sub = 0x04, Channel = 3;
+        public const int Size = 44;
+        public static byte[] Build(uint destGid, byte[] tail)
+        {
+            var p = W.New((Size + tail.Length + 3) & ~3, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(0xFFFF));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.Bytes(p, Size, tail, tail.Length);
+            return p;
+        }
+    }
+
     /// <summary>party-invite (100A C2S, static). Client handler 8227A6C0. Party menu, invite: +0x2C the targeted character's gid (822B0200: the cursor's character, matched by 8222EB68 on its +0x336 lid and +0x338 gid), +0x30 a 0x40-byte name. Sent only by a leader with room (822079B8, 82209350)</summary>
     public static class PartyInvite
     {

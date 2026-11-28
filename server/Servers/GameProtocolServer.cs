@@ -262,6 +262,16 @@ namespace PsuServer.Servers
             Melty.Pass("mag-joined-party");
         }
 
+        DateTime magMoveLogged = DateTime.MinValue;
+        /// <summary>The owner's game moving its mag (the partner it runs): noted in the log now and then, never taken as the owner's step.</summary>
+        void MagMoved(Session s, byte[] p)
+        {
+            if ((DateTime.UtcNow - magMoveLogged).TotalSeconds < 10) return;
+            magMoveLogged = DateTime.UtcNow;
+            Log.Info(s.Character.Name + "'s game moves the mag " + Lobby.MagNameOf(s) + " (" + R.Cmd(p) + ")");
+            Melty.Pass("mag-moves");
+        }
+
         /// <summary>The answer to an invite: yes carries the inviter's id back, no and busy don't.</summary>
         void AnswerInvite(Session s, byte[] p)
         {
@@ -881,6 +891,7 @@ namespace PsuServer.Servers
         void Moved(Session s, byte[] p, int posAt)
         {
             if (s.Lobby == null) return;
+            if (s.MagInParty && p.Length >= 0x30 && R.U32(p, 0x2C) == Lobby.MagCardGid(s)) { MagMoved(s, p); return; }      // the mag's step, which the owner's game runs
             if (s.BagDueAt is DateTime due && DateTime.UtcNow >= due)
             {
                 s.BagDueAt = null;
