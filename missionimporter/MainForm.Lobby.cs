@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Drawing.Text;
 using System.Linq;
 using System.Windows.Forms;
 
@@ -22,38 +23,109 @@ namespace MissionImporter
         readonly PropertyGrid lobbyGrid = new PropertyGrid { Dock = DockStyle.Fill, ToolbarVisible = false, HelpVisible = true, PropertySort = PropertySort.Categorized };
         readonly List<Control> missionLeft = new List<Control>(), missionRight = new List<Control>();
         Panel lobbyLeft, lobbyRight;
+        Button lobbyLockBtn, lobbyResetHeightBtn, lobbyResetXyzBtn;
+        Label lobbyCoordX, lobbyCoordY, lobbyCoordZ, lobbyCoordRot;
+        readonly ToolTip lockTip = new ToolTip();
         int lastNpcModel = 1;
-
+        // XYZ coordinate text colors: X = Red, Y = Blue #00FFFF, Z = Green #4CFF00; Y-Axis Rotation = Orange (#FF8C00)
+        static readonly Color CoordColorX = Color.Red;
+        static readonly Color CoordColorY = Color.FromArgb(0x00, 0xFF, 0xFF);
+        static readonly Color CoordColorZ = Color.FromArgb(0x4C, 0xFF, 0x00);
+        static readonly Color CoordColorRot = Color.FromArgb(255, 140, 0);
+        // Lock/Unlock icon helper: uses 🔒/🔓 when supported by the OS, falling back to plain "Lock"/"Unlock" text when unavailable or toggled via Text Fallback
+        static readonly bool emojiFontAvailable = HasEmojiFont();
+        static bool useTextFallback = !emojiFontAvailable;
+        static readonly Font emojiLockFont = emojiFontAvailable ? new Font("Segoe UI Emoji", 9.5f) : SystemFonts.DefaultFont;
+        static bool HasEmojiFont()
+        {
+            try
+            {
+                using (var fonts = new InstalledFontCollection())
+                    return fonts.Families.Any(f => f.Name.Equals("Segoe UI Emoji", StringComparison.OrdinalIgnoreCase)
+                        || f.Name.Equals("Apple Color Emoji", StringComparison.OrdinalIgnoreCase)
+                        || f.Name.Equals("Noto Color Emoji", StringComparison.OrdinalIgnoreCase));
+            }
+            catch { return false; }
+        }
+        static string FormatLockIcon(bool locked) => !useTextFallback && emojiFontAvailable ? (locked ? "🔒" : "🔓") : (locked ? "Lock" : "Unlock");
+        static Font LockButtonFont() => !useTextFallback && emojiFontAvailable ? emojiLockFont : SystemFonts.DefaultFont;
+        static Panel BuildCoordStrip(out Label lx, out Label ly, out Label lz, out Label lrot)
+        {
+            var bar = new FlowLayoutPanel
+            {
+                Dock = DockStyle.Top,
+                Height = 26,
+                BackColor = Color.FromArgb(28, 28, 34),
+                BorderStyle = BorderStyle.FixedSingle,
+                Padding = new Padding(6, 3, 6, 2),
+                WrapContents = false,
+                Tag = "keep-bg"
+            };
+            var mono = new Font("Consolas", 9.5f, FontStyle.Bold);
+            lx = new Label { Text = "X: --", ForeColor = CoordColorX, Font = mono, AutoSize = true, Margin = new Padding(0, 0, 10, 0), Tag = "keep-color" };
+            ly = new Label { Text = "Y: --", ForeColor = CoordColorY, Font = mono, AutoSize = true, Margin = new Padding(0, 0, 10, 0), Tag = "keep-color" };
+            lz = new Label { Text = "Z: --", ForeColor = CoordColorZ, Font = mono, AutoSize = true, Margin = new Padding(0, 0, 10, 0), Tag = "keep-color" };
+            lrot = new Label { Text = "Rot Y: --", ForeColor = CoordColorRot, Font = mono, AutoSize = true, Margin = new Padding(0, 0, 0, 0), Tag = "keep-color" };
+            bar.Controls.Add(lx);
+            bar.Controls.Add(ly);
+            bar.Controls.Add(lz);
+            bar.Controls.Add(lrot);
+            return bar;
+        }
+        static void SetCoordLabels(Label lx, Label ly, Label lz, Label lrot, float? x, float? y, float? z, float? rot = null)
+        {
+            lx.Text = "X: " + (x.HasValue ? x.Value.ToString("0.00") : "--");
+            ly.Text = "Y: " + (y.HasValue ? y.Value.ToString("0.00") : "--");
+            lz.Text = "Z: " + (z.HasValue ? z.Value.ToString("0.00") : "--");
+            if (lrot != null) lrot.Text = "Rot Y: " + (rot.HasValue ? rot.Value.ToString("0.0") + "°" : "--");
+        }
         void BuildLobbyPanels(Panel left, Panel right)
         {
             missionLeft.AddRange(left.Controls.Cast<Control>());
             missionRight.AddRange(right.Controls.Cast<Control>());
-
             lobbyLeft = new Panel { Dock = DockStyle.Fill, Visible = false };
             var box = new GroupBox { Text = "Lobbies (pick one to see it from above)", Dock = DockStyle.Fill };
             box.Controls.Add(lobbyList);
             lobbyLeft.Controls.Add(box);
             lobbyLeft.Controls.Add(new Label { Dock = DockStyle.Bottom, Height = 150, ForeColor = Color.DimGray, Padding = new Padding(4),
-                Text = "Lobby editor\n\nPlace: NPC, Counter, Warp zone, Transporter cube or Grinder, then click the map to put one there. Select / move drags anything (a mission's own, in grey, " +
+                Text = "Lobby editor\n\nPlace: NPC, Counter, Warp zone, Transporter cube or Grinder, then click the map to put one there. Select / move drags anything that is unlocked (a mission's own, in grey, " +
                        "moves in the Mission editor).\n\nServer > Save to MongoDB keeps every lobby's changes. The server uses them from its next start: close and open the Game Launcher." });
             left.Controls.Add(lobbyLeft);
-
             lobbyRight = new Panel { Dock = DockStyle.Fill, Visible = false };
-            var buttons = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 34, Padding = new Padding(2) };
+            var buttons = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true, WrapContents = true, Padding = new Padding(2) };
             Button LB(string t, Action a) { var b = new Button { Text = t, AutoSize = true }; b.Click += (s, e) => a(); buttons.Controls.Add(b); return b; }
             LB("Delete selected", DeleteLobbyThing);
             LB("Put back as the server has it", RestoreLobbyThing);
             LB("Edit talk...", EditTalk);
+            lobbyLockBtn = new Button { Text = FormatLockIcon(false), Font = LockButtonFont(), AutoSize = true, Enabled = false };
+            lobbyLockBtn.Click += (s, e) => ToggleLobbyLock();
+            buttons.Controls.Add(lobbyLockBtn);
+            lobbyResetHeightBtn = LB("Reset Height", ResetSelectedHeight);
+            lobbyResetHeightBtn.Enabled = false;
+            lobbyResetXyzBtn = LB("Reset XYZ", ResetSelectedXYZ);
+            lobbyResetXyzBtn.Enabled = false;
+            var lobbyCoordBar = BuildCoordStrip(out lobbyCoordX, out lobbyCoordY, out lobbyCoordZ, out lobbyCoordRot);
             lobbyRight.Controls.Add(lobbyGrid);
+            lobbyRight.Controls.Add(lobbyCoordBar);
             lobbyRight.Controls.Add(buttons);
             lobbyRight.Controls.Add(lobbyThings);
             lobbyRight.Controls.Add(new Label { Text = "In this lobby (orange: counters, blue: shop clerks, pink: NPCs, yellow: warp zones, green: arrivals, teal: transporter cubes, purple: grinders, grey: a mission's own):", Dock = DockStyle.Top, Height = 46 });
             right.Controls.Add(lobbyRight);
-
             lobbyList.SelectedIndexChanged += (s, e) => ShowLobbyMap();
             lobbyThings.SelectedIndexChanged += (s, e) => { if (!filling) SelectLobbyThing(lobbyThings.SelectedItem); };
             lobbyGrid.PropertyValueChanged += (s, e) =>
             {
+                if (lobbyGrid.SelectedObject is Placed lockedObj && (lockedObj.Locked || sky.LockAll) && e.ChangedItem?.PropertyDescriptor != null)
+                {
+                    string prop = e.ChangedItem.PropertyDescriptor.Name;
+                    if (prop == "X" || prop == "Y" || prop == "Z" || prop == "ArriveX" || prop == "ArriveY" || prop == "ArriveZ")
+                    {
+                        e.ChangedItem.PropertyDescriptor.SetValue(lobbyGrid.SelectedObject, e.OldValue);
+                        lobbyGrid.Refresh();
+                        Say(lockedObj.Label + " XYZ coordinates are locked: press " + FormatLockIcon(true) + " to unlock before moving.");
+                        return;
+                    }
+                }
                 if (lobbyGrid.SelectedObject is LobbyCounter lc && e.ChangedItem.Label == "Number" && e.OldValue is int was && lc.ListsMissionsOf == was) lc.ListsMissionsOf = lc.Number;
                 if (lobbyGrid.SelectedObject is LobbyNpc n) lastNpcModel = n.Model;
                 if (lobbyGrid.SelectedObject is WarpExit w && w.IsNew && e.ChangedItem.Label == "GoesTo")      // a new warp lands at its new place's entrance until its arrow is moved
@@ -62,7 +134,7 @@ namespace MissionImporter
                     if (to != null) { w.ArriveX = to.X; w.ArriveY = to.Y; w.ArriveZ = to.Z; w.ArriveFacing = to.Dir; }
                 }
                 LobbyData.Changed = true;
-                lobbyGrid.Refresh(); FillLobbyThings(); sky.Invalidate();
+                lobbyGrid.Refresh(); FillLobbyThings(); RefreshLobbyLockAndCoords(); sky.Invalidate();
             };
             FormClosing += (s, e) =>
             {
@@ -72,7 +144,40 @@ namespace MissionImporter
                 else if (a == DialogResult.Yes && !SaveLobbies()) e.Cancel = true;
             };
         }
-
+        void ToggleLobbyLock()
+        {
+            var t = (sky.Selected ?? lobbyThings.SelectedItem) as LobbyThing;
+            if (t == null || t.Fixed) return;
+            t.Locked = !t.Locked;
+            LobbyData.Changed = true;
+            RefreshLobbyLockAndCoords();
+            lobbyGrid.Refresh();
+            sky.Invalidate();
+            Say(t.Label + " XYZ coordinates " + (t.Locked ? "locked (" + FormatLockIcon(true) + ")." : "unlocked (" + FormatLockIcon(false) + ")."));
+        }
+        void RefreshLobbyLockAndCoords()
+        {
+            var t = (sky.Selected ?? lobbyThings.SelectedItem) as LobbyThing;
+            bool canEdit = t != null && !t.Fixed;
+            if (lobbyLockBtn != null)
+            {
+                bool locked = canEdit && sky.IsItemLocked(t);
+                StyleLockButton(lobbyLockBtn, canEdit, locked, "",
+                    !canEdit
+                        ? "Select a Counter, NPC, Shop clerk, Warp zone, Cube or Grinder to lock or unlock its XYZ coordinates."
+                        : locked
+                            ? "XYZ coordinates are LOCKED (click to Unlock and move)."
+                            : "XYZ coordinates are UNLOCKED (click to Lock against accidental movement).");
+            }
+            if (lobbyResetHeightBtn != null) lobbyResetHeightBtn.Enabled = canEdit;
+            if (lobbyResetXyzBtn != null) lobbyResetXyzBtn.Enabled = canEdit;
+            if (lobbyCoordX != null)
+            {
+                if (t != null) SetCoordLabels(lobbyCoordX, lobbyCoordY, lobbyCoordZ, lobbyCoordRot, t.X, t.Y, t.Z, SkyView.TryFacingOf(t, out float lr) ? lr : (float?)null);
+                else SetCoordLabels(lobbyCoordX, lobbyCoordY, lobbyCoordZ, lobbyCoordRot, null, null, null, null);
+            }
+            RefreshToolbarLockAndCoords();
+        }
         void SetMode(bool lobby)
         {
             if (lobby && !lobbiesLoaded)
@@ -97,19 +202,19 @@ namespace MissionImporter
             if (lobby)
             {
                 if (lobbyList.SelectedIndex < 0 && lobbyList.Items.Count > 0) lobbyList.SelectedIndex = 0; else ShowLobbyMap();
+                RefreshLobbyLockAndCoords();
                 Say("Lobby editor: " + LobbyData.Things.OfType<LobbyNpc>().Count() + " NPCs and " + LobbyData.Things.OfType<LobbyCounter>().Count() + " new counters of yours, "
-                    + LobbyData.Things.OfType<ShopClerk>().Count() + " shop clerks, " + LobbyData.Things.OfType<WarpExit>().Count() + " warp zones and " + LobbyData.Things.OfType<TransporterCube>().Count() + " transporter cubes in the lobbies."); 
+                    + LobbyData.Things.OfType<ShopClerk>().Count() + " shop clerks, " + LobbyData.Things.OfType<WarpExit>().Count() + " warp zones and " + LobbyData.Things.OfType<TransporterCube>().Count() + " transporter cubes in the lobbies.");
             }
             else
             {
                 sky.LobbyEdit = null;
                 if (current != null && current.Blocks.Count > 0) ShowBlock(Block); else { sky.Map = null; sky.Invalidate(); }
+                RefreshMissionLockAndCoords();
                 Say("Mission editor.");
             }
         }
-
         LobbyInfo Lobby => lobbyList.SelectedItem as LobbyInfo;
-
         void ShowLobbyMap()
         {
             var l = Lobby;
@@ -121,8 +226,8 @@ namespace MissionImporter
             sky.Fit();
             lobbyGrid.SelectedObject = null;
             FillLobbyThings();
+            RefreshLobbyLockAndCoords();
         }
-
         void FillLobbyThings()
         {
             var l = Lobby;
@@ -134,22 +239,21 @@ namespace MissionImporter
             if (keep != null && lobbyThings.Items.Contains(keep)) lobbyThings.SelectedItem = keep;
             filling = false;
         }
-
         void SelectLobbyThing(object o)
         {
             sky.Selected = o;
             sky.Invalidate();
             lobbyGrid.SelectedObject = o;
             filling = true; lobbyThings.SelectedItem = o; filling = false;
+            RefreshLobbyLockAndCoords();
         }
-
         static string CityOf(string place) =>
             place.StartsWith("parum") || place.StartsWith("raffon") ? "Parum" : place.StartsWith("neudaiz") ? "Neudaiz" : "Clyez City";
-
         void PlaceInLobby(float x, float y, float z)
         {
             var l = Lobby;
             if (l == null) { Say("Pick a lobby first."); return; }
+            if (MapData.NormalizeHeight) y = 0f;       // Normalize Height ON: spawn at clean Y = 0; OFF: preserve raw floor height
             LobbyThing made;
             switch (sky.Tool)
             {
@@ -164,7 +268,7 @@ namespace MissionImporter
                 case "lwarp":
                 {
                     var to = LobbyData.Lobbies.FirstOrDefault(o => o.Id != l.Id) ?? l;
-                    var w = new WarpExit { Id = LobbyData.NewId("warp-"), Place = l.Id, X = x, Y = y, Z = z, Radius = 25, LowestHeight = y - 10 };
+                    var w = new WarpExit { Id = LobbyData.NewId("warp-"), Place = l.Id, X = x, Y = y, Z = z, Radius = 25, LowestHeight = y - 10f };
                     w.Arrival = new WarpArrival { Exit = w, Place = to.Id, X = to.X, Y = to.Y, Z = to.Z, Facing = to.Facing };
                     LobbyData.Things.Add(w.Arrival);
                     made = w;
@@ -190,7 +294,6 @@ namespace MissionImporter
                  made is WarpExit nw ? " It sends players to " + nw.GoesTo + "'s entrance: pick another place in Goes to, and drag its green arrow there to where they arrive." :
                  made is GrinderStation ? " The grind counter stands in front of the clerk, the way they face." : ""));
         }
-
         void DeleteLobbyThing()
         {
             var t = (sky.Selected ?? lobbyThings.SelectedItem) as LobbyThing;
@@ -210,10 +313,9 @@ namespace MissionImporter
             LobbyData.Things.Remove(t);
             LobbyData.Changed = true;
             sky.Selected = null; lobbyGrid.SelectedObject = null;
-            FillLobbyThings(); sky.Invalidate();
+            FillLobbyThings(); RefreshLobbyLockAndCoords(); sky.Invalidate();
             Say(t.Label + " taken out. Server > Save to MongoDB to keep that.");
         }
-
         /// <summary>
         /// Edit talk (creator 2026-11-22): what a talking NPC of this lobby says (talk_npcs.json: the GUARDIANS clerk in Guardians Colony 5): greeting,
         /// choice windows and their choices, lessons, and the lines before a mission list. Server > Save to MongoDB keeps it ("Talk").
@@ -237,7 +339,6 @@ namespace MissionImporter
             LobbyData.Changed = true;
             Say("What " + npc.Id + " says is changed. Server > Save to MongoDB keeps it; the server uses it from its next start.");
         }
-
         PsuServer.Generated.Counters.TalkNpc PickTalker(List<PsuServer.Generated.Counters.TalkNpc> talkers)
         {
             using (var f = new Form { Text = "Edit talk", Size = new System.Drawing.Size(360, 220), StartPosition = FormStartPosition.CenterParent, MinimizeBox = false, MaximizeBox = false, FormBorderStyle = FormBorderStyle.FixedDialog })
@@ -251,20 +352,19 @@ namespace MissionImporter
                 f.Controls.Add(ok);
                 f.Controls.Add(new Label { Dock = DockStyle.Top, Height = 22, Text = "Whose words? (or select her in the lobby first)" });
                 f.AcceptButton = ok;
+                ApplyDarkTheme(f);
                 return f.ShowDialog(this) == DialogResult.OK && list.SelectedIndex >= 0 ? talkers[list.SelectedIndex] : null;
             }
         }
-
         void RestoreLobbyThing()
         {
             var t = (sky.Selected ?? lobbyThings.SelectedItem) as LobbyThing;
             if (t == null) { Say("Pick one of the server's counters or shop clerks first."); return; }
             if (!LobbyData.Restore(t)) { Say("Only the server's own counters and shop clerks have a place to go back to. An NPC or a new counter you made can be deleted."); return; }
             LobbyData.Changed = true;
-            lobbyGrid.Refresh(); FillLobbyThings(); sky.Invalidate();
+            lobbyGrid.Refresh(); FillLobbyThings(); RefreshLobbyLockAndCoords(); sky.Invalidate();
             Say(t.Label + " is back as the server has it. Server > Save to MongoDB to keep that.");
         }
-
         bool CheckLobbies(bool show)
         {
             Validate();
@@ -273,7 +373,6 @@ namespace MissionImporter
             MessageBox.Show(this, string.Join("\n", p.Take(20)) + (p.Count > 20 ? "\n..." : ""), "Lobbies: fix these first", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return false;
         }
-
         bool SaveLobbies()
         {
             if (!CheckLobbies(false)) return false;
@@ -286,7 +385,6 @@ namespace MissionImporter
             }
             catch (Exception e) { MessageBox.Show(this, "Saving failed: " + e.Message, Text); return false; }
         }
-
         /// <summary>Server > Delete from MongoDB in the Lobby editor: everything changed in this lobby goes (its NPCs and new counters; the server's counters and clerks back as they were).</summary>
         void DeleteLobbyChanges()
         {
@@ -301,7 +399,7 @@ namespace MissionImporter
             foreach (var t in moved) LobbyData.Restore(t);
             sky.Selected = null; lobbyGrid.SelectedObject = null;
             if (SaveLobbies()) Say(l.Name + "'s changes are out of MongoDB. The server's own lobby comes back at its next start.");
-            FillLobbyThings(); sky.Invalidate();
+            FillLobbyThings(); RefreshLobbyLockAndCoords(); sky.Invalidate();
         }
     }
 }
