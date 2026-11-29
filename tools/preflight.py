@@ -768,8 +768,8 @@ for r in bullets['rows']:
             problems.append('bullets / %s / %s: from 1 to %d' % (r['id'], k, high))
 arts = load('photon_arts.json')
 check_columns(arts, 'photon_arts')
-if not any(r['starter'] for r in arts['rows']):
-    problems.append('photon_arts: no starter art, so a new character knows none')
+if any(r['starter'] for r in arts['rows']):        # creator 2026-11-29: arts come only from bought disks and the class kit (class_picks arts)
+    problems.append('photon_arts: starter arts %s: a new character gets arts only from disks or its class kit' % [r['name'] for r in arts['rows'] if r['starter']])
 if len({r['code'] for r in arts['rows']}) != len(arts['rows']) or len({r['disk'] for r in arts['rows']}) != len(arts['rows']):
     problems.append('photon_arts: a code or disk is used twice')
 for r in arts['rows']:

@@ -1924,7 +1924,7 @@
    "name": "Rising Strike",
    "family": 9,
    "kind": 6,
-   "starter": true,
+   "starter": false,
    "max_level": 30,
    "attack_percent": 126,
    "accuracy_percent": 52,
@@ -1986,7 +1986,7 @@
      ]
     }
    ],
-   "source": "itemSkillParam_09Saver.ynr kind 6, 3 tiers of 10 levels; ItemAbilityText group 8 line 6",
+   "source": "itemSkillParam_09Saver.ynr kind 6, 3 tiers of 10 levels; ItemAbilityText group 8 line 6 | starter false since 0.6.239 (creator 2026-11-29: 'everytime they make a new chracter it keeps giving them photon arts from the start. You are not supposed to give them photon arts. The only time they are supposed to get photon arts is if they buy them themselves or if the class kit at the start has them'): BagFile.FillArts gave every art marked starter to any character knowing none.",
    "wiki": "http://re-psupedia.info/Rising_Strike",
    "category": "skill",
    "disk": "04090600"

@@ -911,6 +911,10 @@ namespace PsuServer.Data
 
         // ---- photon arts: what a character knows (Character.Arts), at what level, and the bag's bytes for it ----
 
+        /// <summary>
+        /// Arts marked starter in photon_arts.json, given to a character who knows none. None are marked since 0.6.239 (creator: a character gets arts only
+        /// from disks they buy or their class kit, class_picks / PSU-Classes 'art' rows, BagFile.PickClass).
+        /// </summary>
         static void FillArts(Character c)
         {
             if (c.Arts.Count > 0) return;
