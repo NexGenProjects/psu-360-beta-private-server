@@ -2669,11 +2669,6 @@ namespace PsuServer.Generated
         };
         public static readonly Restore[] Restores =
         {
-            new Restore { Id = "2026-11-07-akari-twin-brand", Xuid = "0000000069540043", Character = "Akari", Give = "item", Item = 0x01060100, Name = "Twin Brand", Count = 1 },
-            new Restore { Id = "2026-11-07-akari-twin-freeze", Xuid = "0000000069540043", Character = "Akari", Give = "art", Item = 0x05060100, Name = "Twin Freeze", Count = 1 },
-            new Restore { Id = "2026-11-07-akari-frozen-hit", Xuid = "0000000069540043", Character = "Akari", Give = "art", Item = 0x05070100, Name = "Frozen Hit", Count = 1 },
-            new Restore { Id = "2026-11-07-hexen-frozen-prism", Xuid = "000000002e9cec1f", Character = "Hexen", Give = "art", Item = 0x05050100, Name = "Frozen Prism", Count = 1 },
-            new Restore { Id = "2026-11-07-hexen-frozen-prism-2", Xuid = "000000002e9cec1f", Character = "Hexen", Give = "item", Item = 0x05050100, Name = "Frozen Prism", Count = 1 },
         };
         public static readonly DamageRule[] DamageRules =
         {

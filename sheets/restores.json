@@ -1,6 +1,6 @@
 {
  "sheet": "restores",
- "about": "Things the server owes a player, given once at their next login: one row per thing, for one character (account xuid + character name). give: art (the art the disk item teaches, learned as if the disk was used) or item (the item put in the bag, count of it). The character keeps the ids it has had (Character.Restored), so a row is never given twice. Generated into Zones.Restores. Yukki's four 2026-11-07 art rows (Frozen Fury, Frozen Shot, Burning Shot, Frozen Hit) were taken out in 0.6.240 (creator 2026-11-29: 'the fix wont stop applying it to the chracter for yuuki. Please remove that oriignal fix for him'): Restored is kept per character, so every new character Yuuki named Yukki was given them again.",
+ "about": "Things the server owes a player, given once at their next login: one row per thing, for one character (account xuid + character name). give: art (the art the disk item teaches, learned as if the disk was used) or item (the item put in the bag, count of it). The character keeps the ids it has had (Character.Restored), so a row is never given twice. Generated into Zones.Restores. Yukki's four 2026-11-07 art rows (Frozen Fury, Frozen Shot, Burning Shot, Frozen Hit) were taken out in 0.6.240 (creator 2026-11-29: 'the fix wont stop applying it to the chracter for yuuki. Please remove that oriignal fix for him'): Restored is kept per character, so every new character Yuuki named Yukki was given them again. The rest (Akari's three, Hexen's two, all 2026-11-07) were taken out in 0.6.241 (creator 2026-11-29: 'Get rid of those old givebacks please'); the sheet stays for any future give-back.",
  "columns": [
   "id",
   "xuid",
@@ -11,56 +11,5 @@
   "count",
   "reason"
  ],
- "rows": [
-  {
-   "id": "2026-11-07-akari-twin-brand",
-   "xuid": "0000000069540043",
-   "character": "Akari",
-   "give": "item",
-   "item": "01060100",
-   "name": "Twin Brand",
-   "count": 1,
-   "reason": "0.6.49 took it at 01:36:50: a second use with no item id after the Rising Crush disk fell back to its bag slot"
-  },
-  {
-   "id": "2026-11-07-akari-twin-freeze",
-   "xuid": "0000000069540043",
-   "character": "Akari",
-   "give": "art",
-   "item": "05060100",
-   "name": "Twin Freeze",
-   "count": 1,
-   "reason": "0.6.49 used the disk up at 01:40:14 without teaching it (bullets weren't learnable)"
-  },
-  {
-   "id": "2026-11-07-akari-frozen-hit",
-   "xuid": "0000000069540043",
-   "character": "Akari",
-   "give": "art",
-   "item": "05070100",
-   "name": "Frozen Hit",
-   "count": 1,
-   "reason": "0.6.49 used the disk up at 01:40:15 without teaching it"
-  },
-  {
-   "id": "2026-11-07-hexen-frozen-prism",
-   "xuid": "000000002e9cec1f",
-   "character": "Hexen",
-   "give": "art",
-   "item": "05050100",
-   "name": "Frozen Prism",
-   "count": 1,
-   "reason": "0.6.49 used the disk up at 01:41:54 without teaching it"
-  },
-  {
-   "id": "2026-11-07-hexen-frozen-prism-2",
-   "xuid": "000000002e9cec1f",
-   "character": "Hexen",
-   "give": "item",
-   "item": "05050100",
-   "name": "Frozen Prism",
-   "count": 1,
-   "reason": "bought again and used up at 01:54:26; the art comes back once, the second disk as a disk"
-  }
- ]
+ "rows": []
 }
