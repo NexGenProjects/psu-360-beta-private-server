@@ -2672,10 +2672,6 @@ namespace PsuServer.Generated
             new Restore { Id = "2026-11-07-akari-twin-brand", Xuid = "0000000069540043", Character = "Akari", Give = "item", Item = 0x01060100, Name = "Twin Brand", Count = 1 },
             new Restore { Id = "2026-11-07-akari-twin-freeze", Xuid = "0000000069540043", Character = "Akari", Give = "art", Item = 0x05060100, Name = "Twin Freeze", Count = 1 },
             new Restore { Id = "2026-11-07-akari-frozen-hit", Xuid = "0000000069540043", Character = "Akari", Give = "art", Item = 0x05070100, Name = "Frozen Hit", Count = 1 },
-            new Restore { Id = "2026-11-07-yukki-frozen-fury", Xuid = "000000006f7c8796", Character = "Yukki", Give = "art", Item = 0x050A0100, Name = "Frozen Fury", Count = 1 },
-            new Restore { Id = "2026-11-07-yukki-frozen-shot", Xuid = "000000006f7c8796", Character = "Yukki", Give = "art", Item = 0x05010100, Name = "Frozen Shot", Count = 1 },
-            new Restore { Id = "2026-11-07-yukki-burning-shot", Xuid = "000000006f7c8796", Character = "Yukki", Give = "art", Item = 0x05010000, Name = "Burning Shot", Count = 1 },
-            new Restore { Id = "2026-11-07-yukki-frozen-hit", Xuid = "000000006f7c8796", Character = "Yukki", Give = "art", Item = 0x05070100, Name = "Frozen Hit", Count = 1 },
             new Restore { Id = "2026-11-07-hexen-frozen-prism", Xuid = "000000002e9cec1f", Character = "Hexen", Give = "art", Item = 0x05050100, Name = "Frozen Prism", Count = 1 },
             new Restore { Id = "2026-11-07-hexen-frozen-prism-2", Xuid = "000000002e9cec1f", Character = "Hexen", Give = "item", Item = 0x05050100, Name = "Frozen Prism", Count = 1 },
         };
