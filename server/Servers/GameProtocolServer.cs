@@ -99,6 +99,7 @@ namespace PsuServer.Servers
             this.settings = settings;
             this.storage = storage;
             if (!login) Party.Changed = party => { if (party.Count > 1) storage.SaveParty(party.Id, party.Document("active")); };
+            if (!login) BagFile.TakenElsewhere = c => Lobby.IdsHeldBesides(c);      // item ids differ between everyone online (the game finds items by id)
             ZoneFiles.ShowSpawners = settings.DebugMarkers;
             Loot.SheetsDir = settings.SheetsDir;
             handlers["022E"] = (s, p) => { };                       // keep-alive answer
@@ -637,6 +638,13 @@ namespace PsuServer.Servers
             s.BagHeld = false;
             s.BagStale = false;
             foreach (var bad in BagFile.Check(c)) Log.Warn(s.Conn.Name + " inventory check took away " + bad + " from " + c.Name);
+            var untangled = BagFile.Untangle(c);        // ids another player online holds (shared starter ids broke items in party play)
+            if (untangled.Count > 0)
+            {
+                Log.Info(c.Name + "'s items shared ids with other players online, now their own: " + string.Join(", ", untangled));
+                storage.Save(s.Account);
+                Melty.Pass("item-ids-untangled");
+            }
             var back = BagFile.Restore(c, s.Xuid, () => (uint)BagFile.NewId(c));
             if (back.Count > 0)
             {

@@ -159,14 +159,54 @@ namespace PsuServer.Data
         /// </summary>
         public const long FirstItemId = 0x1000, LastItemId = 0x1FFF;
 
-        /// <summary>The next id no item in this character's bag has.</summary>
+        /// <summary>
+        /// The ids every other character online holds (set by the game server). Ids have to differ between players who meet, not only within one bag:
+        /// 2026-11-28 22:21:20 Yukki's Line Shield 0x1002 was put on in EMMY's game (relayed 0105 action 1) and EMMY's own Line Shield, also 0x1002
+        /// (both starter items), came apart in her game 0.2 s later (palette recorder: state 0, then changing junk); TIC's 0x1002 did the same on
+        /// 2026-11-25 and 2026-11-27 (0.6.218). The game finds a player's item by its id alone.
+        /// </summary>
+        public static Func<Character, HashSet<long>> TakenElsewhere = c => new HashSet<long>();
+
+        /// <summary>The next id no item in this character's bag has, nor any other character online.</summary>
         public static long NewId(Character c)
         {
             long id = c.NextItem < FirstItemId || c.NextItem > LastItemId ? FirstItemId : c.NextItem;
-            for (int tries = 0; tries <= LastItemId - FirstItemId && c.Items.Any(i => i.Id == id); tries++)
+            var taken = TakenElsewhere(c);
+            for (int tries = 0; tries <= LastItemId - FirstItemId && (c.Items.Any(i => i.Id == id) || taken.Contains(id)); tries++)
                 id = id >= LastItemId ? FirstItemId : id + 1;
             c.NextItem = id >= LastItemId ? FirstItemId : id + 1;
             return id;
+        }
+
+        /// <summary>
+        /// At character select: every item whose id another character online already holds gets a new one, and the palette follows it (its right and
+        /// left lists name weapons by id). Returns what moved, as 'name old -> new'.
+        /// </summary>
+        public static List<string> Untangle(Character c)
+        {
+            var moved = new List<string>();
+            var taken = TakenElsewhere(c);
+            foreach (var item in c.Items.Where(i => taken.Contains(i.Id)).ToList())
+            {
+                long old = item.Id;
+                item.Id = NewId(c);
+                RenumberPalette(c, old, item.Id);
+                moved.Add(item.Name + " " + old.ToString("X") + " -> " + item.Id.ToString("X"));
+            }
+            return moved;
+        }
+
+        static void RenumberPalette(Character c, long old, long now)
+        {
+            if (c.Palette.Length == 0) return;
+            var palette = System.Convert.FromBase64String(c.Palette);
+            for (int list = 0; list < 2; list++)
+                for (int row = 0; row < PaletteRows; row++)
+                {
+                    int at = list * PaletteListBytes + row * 4;
+                    if (at + 4 <= palette.Length && R.U32(palette, at) == (uint)old) W.U32(palette, at, (uint)now);
+                }
+            c.Palette = System.Convert.ToBase64String(palette);
         }
 
         static void FillIfNew(Character c)

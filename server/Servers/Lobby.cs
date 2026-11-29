@@ -63,7 +63,27 @@ namespace PsuServer.Servers
         // place each run so a bag rarely meets the same one twice (a repeat is renumbered at the next login, BagFile.Check).
         const int FirstGroundId = 0x2000, GroundIds = 0x6000;
         static int groundCount = new Random().Next(GroundIds);
-        static uint NextGroundId() { return (uint)(FirstGroundId + (int)((uint)System.Threading.Interlocked.Increment(ref groundCount) % GroundIds)); }
+        static uint NextGroundId()
+        {
+            var held = IdsHeldBesides(null);         // a picked-up item keeps its id: never one a player online holds
+            uint id = 0;
+            for (int tries = 0; tries < 64; tries++)
+            {
+                id = (uint)(FirstGroundId + (int)((uint)System.Threading.Interlocked.Increment(ref groundCount) % GroundIds));
+                if (!held.Contains(id)) break;
+            }
+            return id;
+        }
+
+        /// <summary>Every item id the characters online hold, but this one's (BagFile.TakenElsewhere).</summary>
+        public static HashSet<long> IdsHeldBesides(Character c)
+        {
+            var ids = new HashSet<long>();
+            foreach (var o in Online())
+                if (o.Character != null && o.Character != c)
+                    foreach (var i in o.Character.Items.ToList()) ids.Add(i.Id);
+            return ids;
+        }
 
         readonly int music;             // the track this copy plays: a mission's own choice in MongoDB (0 = none), or -1 for the zones sheet's
 
