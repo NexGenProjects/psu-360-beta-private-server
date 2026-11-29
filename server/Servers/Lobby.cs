@@ -1376,14 +1376,17 @@ namespace PsuServer.Servers
         /// The game asks before it does anything with an item, and acts when it hears the same thing back (offline 823DAFD0).
         /// Equipping tells everyone here, so they see the weapon change too.
         /// </summary>
+        const int LearnPlaces = 0x24;       // the art list's places (82237000: the answer's place at most 0x23)
+
         public void ItemUse(Session s, byte[] p)
         {
+            byte learnKind = 0;
             byte slot = ItemAction.Slot(p), action = ItemAction.Action(p), arg = ItemAction.Arg(p);
             uint id = ItemAction.ItemId(p);
             var items = s.Character.Items;
             var item = Held(s, p);
             KnownArt learned = null;
-            bool keptDisk = false;
+            bool keptDisk = false, learnedHere = false;     // learnedHere: the game learns it itself from the answer (grind_rates learn_refresh_after 0)
             switch (action)
             {
                 case ActEquip:
@@ -1427,7 +1430,20 @@ namespace PsuServer.Servers
                     if (item == null) return;
                     if ((uint)item.Code >> ChargeShift == PhotonCharge) Recharge(s, ItemAction.Arg2(p));
                     bool disk = BagFile.IsDisk((uint)item.Code);
+                    int knewBefore = disk ? BagFile.Known(s.Character).Count : 0;
                     if (disk) learned = BagFile.Learn(s.Character, (uint)item.Code);
+                    if (learned != null && !Zones.LearnReloadAfter && action == ActUse && item.Count == 1)
+                    {
+                        var known = BagFile.Known(s.Character);
+                        int place = known.FindIndex(k => k.Code == learned.Code);
+                        if (known.Count == knewBefore + 1 && place >= 0 && place < LearnPlaces)        // a new art (not a raise): the game writes it at that place and counts it
+                        {
+                            arg = (byte)place;
+                            id = (uint)item.Id;
+                            learnedHere = true;
+                            learnKind = (byte)((uint)item.Code >> 24);
+                        }
+                    }
                     if (disk && learned == null) { keptDisk = true; break; }      // teaches nothing (a technic, or known at that level): it stays, and the bag goes again
                     if (item.Type == BagFile.WeaponType || item.Type == BagFile.LineType || item.Type == BagFile.UnitType)
                     {
@@ -1443,8 +1459,16 @@ namespace PsuServer.Servers
             List<Session> all;
             lock (gate) all = players.ToList();
             var data = action == ActEquip ? BagFile.EquipData((uint)item.Code) : new byte[BagFile.EquipBytes];
-            foreach (var o in all) o.Conn.Send(ItemActionReply.Build(o.Lid, o.Gid, s.Gid, s.Lid, slot, action, arg, ItemAction.Arg2(p), id, data));
-            if (learned != null)
+            byte arg2 = learnedHere ? learnKind : ItemAction.Arg2(p);
+            foreach (var o in all) o.Conn.Send(ItemActionReply.Build(o.Lid, o.Gid, s.Gid, s.Lid, slot, action, arg, arg2, id, data));
+            if (learnedHere)
+            {
+                SendArts(s);        // every art's row and experience over the game's list, the new one included (0A0B)
+                Log.Info(s.Character.Name + " learned " + learned.Name + " at level " + learned.Level + " (in place " + arg + ", no reload)");
+                Melty.Pass("art-learned");
+                Melty.Pass("art-learned-no-reload");
+            }
+            else if (learned != null)
             {
                 if (!BagSoon(s) && !SendBag(s)) Say(s, learned.Name + " is learned. " + ShowsAfterTrip);     // a new art changes the bag's art count, which 0A0B leaves alone
                 Log.Info(s.Character.Name + " learned " + learned.Name + " at level " + learned.Level);
