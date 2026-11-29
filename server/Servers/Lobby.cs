@@ -1469,6 +1469,7 @@ namespace PsuServer.Servers
             byte arg2 = learnedHere ? learnKind : ItemAction.Arg2(p);
             foreach (var o in all)
             {
+                if (o != s && action == ActEquip && item.Type == BagFile.WeaponType && map.Kind != ZoneFiles.MissionKind) continue;
                 var reply = ItemActionReply.Build(o.Lid, o.Gid, s.Gid, s.Lid, slot, action, arg, arg2, id, data);
                 if (action == ActEquip && o != s) reply = RemoteEquipReply(reply, (uint)item.Code);
                 o.Conn.Send(reply);
@@ -1622,8 +1623,9 @@ namespace PsuServer.Servers
             return reply;
         }
 
-        static void SendEquipped(Session owner, Session receiver)
+        void SendEquipped(Session owner, Session receiver)
         {
+            if (map.Kind != ZoneFiles.MissionKind) return;
             for (int slot = 0; slot < owner.Character.Items.Count && slot < 60; slot++)
             {
                 var item = owner.Character.Items[slot];
