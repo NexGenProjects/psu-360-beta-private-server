@@ -3990,6 +3990,28 @@
    "notes": "Phase 0 trial start, 1 cleared, 2 failed. HasReward 1 passes the reward block (+0x34, 0x628 bytes, little-endian, swapped by 8221A1C8) to 82305608. Block +0x624 flags: bit 0 must be set or nothing is read (+0 rank, +1, +2 party rows, +4 +8 u32); bit 2 meseta +0x8C and items; bit 4 the class part: +0x5F4 class, +0x5F6 u16 mission points ('%d mission points received'), +0x5F8 before and +0x60E after {u8 class level, u16 points, u16 next, u16 HP, ATP, ATA, TP, DFP, EVP, MST, STA}."
   },
   {
+   "id": "remote-bag",
+   "server": "game",
+   "dir": "S2C",
+   "cmd": "0A04",
+   "name": "RemoteBag",
+   "size": 2352,
+   "channel": 3,
+   "fields": [
+    {"name": "Lid", "off": 8, "type": "u16", "value": "arg"},
+    {"name": "SrcType", "off": 12, "type": "u32be", "value": "0x11300"},
+    {"name": "SrcGid", "off": 16, "type": "u32", "value": "arg"},
+    {"name": "DestType", "off": 28, "type": "u32be", "value": "0x11300"},
+    {"name": "DestGid", "off": 32, "type": "u32", "value": "arg"},
+    {"name": "Count", "off": 44, "type": "u8", "value": "arg"},
+    {"name": "Items", "off": 192, "type": "bytes", "value": "arg", "len": 2160}
+   ],
+   "client_handler": "82213158",
+   "swap": "82212CC0",
+   "verified": "static",
+   "notes": "Registers another player's bag for their GID (821CDE50). +0x2C item count, +0x2D secondary count 0, +0xC0 up to 60 item rows of 0x24 copied to that player's bag. 82212CC0 swaps each item row at +0xC4. Send after the remote actor is created and before relayed 0105 equips."
+  },
+  {
    "id": "bag-ids",
    "server": "game",
    "dir": "S2C",

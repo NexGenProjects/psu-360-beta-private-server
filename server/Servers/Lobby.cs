@@ -217,6 +217,9 @@ namespace PsuServer.Servers
                 var tail = new byte[others.Count * (BlockSize + ExtraSize)];
                 for (int i = 0; i < others.Count; i++) W.Bytes(tail, i * BlockSize, PlayerBlock(others[i]), BlockSize);
                 s.Conn.Send(OthersList.Build(lid, gid, gid, (uint)others.Count, tail));
+                // 0A04 registers each remote player's item rows with this client.
+                // Without it, 0105 equips find an empty remote bag and draw nothing.
+                foreach (var other in others) { SendRemoteBag(other, s); SendEquipped(other, s); }
             }
             s.AreaNb++;
             s.LoadAnswered = false;
@@ -227,6 +230,8 @@ namespace PsuServer.Servers
             {
                 o.Conn.Send(PlayerDetails.Build(o.Lid, gid, o.Gid, PlayerBlock(s)));
                 o.Conn.Send(PlayerSpawn.Build(o.Lid, o.Gid, gid, lid));
+                SendRemoteBag(s, o);
+                SendEquipped(s, o);
             }
             storage.Save(s.Account);
             SendCards();
@@ -1462,7 +1467,12 @@ namespace PsuServer.Servers
             lock (gate) all = players.ToList();
             var data = action == ActEquip ? BagFile.EquipData((uint)item.Code) : new byte[BagFile.EquipBytes];
             byte arg2 = learnedHere ? learnKind : ItemAction.Arg2(p);
-            foreach (var o in all) o.Conn.Send(ItemActionReply.Build(o.Lid, o.Gid, s.Gid, s.Lid, slot, action, arg, arg2, id, data));
+            foreach (var o in all)
+            {
+                var reply = ItemActionReply.Build(o.Lid, o.Gid, s.Gid, s.Lid, slot, action, arg, arg2, id, data);
+                if (action == ActEquip && o != s) reply = RemoteEquipReply(reply, (uint)item.Code);
+                o.Conn.Send(reply);
+            }
             if (learnedHere)
             {
                 SendArts(s);        // every art's row and experience over the game's list, the new one included (0A0B)
@@ -1588,6 +1598,42 @@ namespace PsuServer.Servers
             var named = items.FirstOrDefault(i => (uint)i.Id == id);
             if (named != null || action == ActUse || action == ActUseItem || action == ActDrop) return named;
             return id == 0 || id == uint.MaxValue ? (slot < items.Count ? items[slot] : null) : null;
+        }
+
+        static void SendRemoteBag(Session owner, Session receiver)
+        {
+            var data = BagFile.Data(owner.Character);
+            receiver.Conn.Send(RemoteBag.Build(receiver.Lid, owner.Gid, receiver.Gid,
+                (byte)owner.Character.Items.Count, R.Bytes(data, 0x144, 60 * 0x24)));
+        }
+
+        // The remote handler copies the item code at +0x3C and reads visuals at +0x40.
+        static byte[] RemoteEquipReply(byte[] reply, uint code)
+        {
+            Array.Resize(ref reply, 0x50);
+            Buffer.BlockCopy(reply, 0x3C, reply, 0x40, BagFile.EquipBytes);
+            W.U32(reply, 0, (uint)reply.Length);
+            W.U32Be(reply, 0x3C, code);
+            // Remote 82236F30 copies this byte to item +0x17 (weapon hand).
+            reply[0x34] = (byte)BagFile.Hand(code);
+            // 82236FBC copies shot kind to item +0x16, adjacent to hand.
+            reply[0x37] = BagFile.ShotKind(code);
+            W.U32Be(reply, 0x24, code);
+            return reply;
+        }
+
+        static void SendEquipped(Session owner, Session receiver)
+        {
+            for (int slot = 0; slot < owner.Character.Items.Count && slot < 60; slot++)
+            {
+                var item = owner.Character.Items[slot];
+                if (item.Type != BagFile.WeaponType || item.Equipped == 0) continue;
+                var reply = ItemActionReply.Build(receiver.Lid, receiver.Gid, owner.Gid, owner.Lid,
+                    (byte)slot, ActEquip, (byte)(item.Code >> 24), 0, (uint)item.Id,
+                    BagFile.EquipData((uint)item.Code));
+                reply = RemoteEquipReply(reply, (uint)item.Code);
+                receiver.Conn.Send(reply);
+            }
         }
 
         static void Wear(Character c, BagItem item)

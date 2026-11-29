@@ -1107,7 +1107,9 @@ namespace PsuServer.Data
             return news;
         }
 
-        static int Hand(uint code) { return Hex(DetailOf(code)?.Tail, TailBytes)[HandAt]; }
+        internal static byte ShotKind(uint code) { return Hex(DetailOf(code)?.Tail, TailBytes)[ShotKindAt]; }
+
+        internal static int Hand(uint code) { return Hex(DetailOf(code)?.Tail, TailBytes)[HandAt]; }
 
         public const int DetailBytes = 0x18, TailBytes = 0x14, EquipBytes = 0x10, FullDetailBytes = 0x48;
         static readonly Dictionary<uint, Zones.ItemDetail> details = Zones.ItemDetails.ToDictionary(d => d.Code);

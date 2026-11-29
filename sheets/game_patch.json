@@ -14,6 +14,24 @@
  ],
  "rows": [
   {
+   "id": "remote-equip-item-id",
+   "type": "be32",
+   "address": "0x8223D3F8",
+   "value": "0x83BF0038",
+   "max_len": 4,
+   "purpose": "Remote 0105 equip uses the item ID carried at packet +0x38 when the other player's item slot is not yet in this client's bag (lwz r29,0x38(r31)).",
+   "source": "8223D3B0 remote branch: the unpatched 823DCC98 lookup of player+0x5C4 returned null when the remote bag count was zero; 2026-11-29 two-client local trace"
+  },
+  {
+   "id": "remote-equip-skip-empty-slot",
+   "type": "be32",
+   "address": "0x8223D3FC",
+   "value": "0x48000018",
+   "max_len": 4,
+   "purpose": "After loading the remote item ID, continue at 8223D414 to apply the packet's equip data without requiring an inventory slot (b +0x18).",
+   "source": "8223D3B0 remote branch and 8223D414 common equip path; 2026-11-29 two-client local trace"
+  },
+  {
    "id": "patch-host",
    "type": "array",
    "address": "0x8200CE60",
