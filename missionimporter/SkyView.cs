@@ -65,6 +65,23 @@ namespace MissionImporter
         static readonly Color CoordColorZ = Color.FromArgb(0x4C, 0xFF, 0x00);
         static readonly Color RotationColor = Color.FromArgb(255, 140, 0);
         static readonly Color RotationHighlight = Color.FromArgb(255, 180, 50);
+        static readonly Color[] KeyColors =
+        {
+            Color.FromArgb(255, 70, 70),      // 0: Red
+            Color.FromArgb(80, 160, 255),     // 1: Blue
+            Color.FromArgb(255, 220, 60),     // 2: Yellow
+            Color.FromArgb(80, 235, 120),     // 3: Green
+            Color.FromArgb(235, 100, 255),    // 4: Magenta
+            Color.FromArgb(60, 235, 235),     // 5: Cyan
+            Color.FromArgb(255, 145, 55),     // 6: Orange
+            Color.FromArgb(175, 255, 70),     // 7: Lime
+            Color.FromArgb(165, 120, 255),    // 8: Violet
+            Color.FromArgb(255, 130, 195),    // 9: Pink
+            Color.FromArgb(65, 215, 165),     // 10: Teal
+            Color.FromArgb(255, 195, 110),    // 11: Gold
+            Color.FromArgb(255, 115, 115)     // 12: Coral
+        };
+        static Color KeyColor(int number) => KeyColors[((number % KeyColors.Length) + KeyColors.Length) % KeyColors.Length];
         static readonly bool emojiFontAvailable = HasEmojiFont();
         static bool HasEmojiFont()
         {
@@ -344,7 +361,7 @@ namespace MissionImporter
                             g.DrawEllipse(wake, c.X - eg.Wake * zoom, c.Y - eg.Wake * zoom, eg.Wake * 2 * zoom, eg.Wake * 2 * zoom);
                         using (var walk = new Pen(Color.FromArgb(110, 255, 200, 80), 1f))
                             g.DrawEllipse(walk, c.X - eg.Walk * zoom, c.Y - eg.Walk * zoom, eg.Walk * 2 * zoom, eg.Walk * 2 * zoom);
-                        Marker(g, eg.X, eg.Z, eg.Facing, Color.FromArgb(240, 70, 70), eg.Id + " (" + eg.Enemies.Sum(x => x.Count) + (eg.Sequencing ? ", one at a time" : "") + ")" + (eg.FromBox.Length > 0 ? " from box " + eg.FromBox : ""), sel, 8, locked: lck);
+                        Marker(g, eg.X, eg.Z, eg.Facing, Color.FromArgb(240, 70, 70), eg.Id + " (" + eg.Enemies.Sum(x => x.Count) + (eg.Sequencing ? (eg.Enemies.Count > 1 ? ", " + eg.Enemies.Count + " waves" : ", sequenced") : "") + ")" + (eg.FromBox.Length > 0 ? " from box " + eg.FromBox : ""), sel, 8, locked: lck);
                         var from = Mission.Boxes.FirstOrDefault(b => b.Block == eg.Block && b.Id == eg.FromBox);
                         if (from != null) using (var pen = new Pen(Color.FromArgb(200, 240, 70, 70), 1.5f) { DashStyle = DashStyle.Dot }) g.DrawLine(pen, Screen(from.X, from.Z), c);
                         break;
@@ -382,7 +399,7 @@ namespace MissionImporter
                         }
                         break;
                     case KeySpot k:
-                        var kc = k.Number == 0 ? Color.FromArgb(255, 70, 70) : k.Number == 1 ? Color.FromArgb(80, 160, 255) : Color.FromArgb(255, 220, 60);
+                        var kc = KeyColor(k.Number);
                         var kp = Screen(k.X, k.Z);
                         using (var br = new SolidBrush(kc)) g.FillPolygon(br, new[] { new PointF(kp.X, kp.Y - 9), new PointF(kp.X + 7, kp.Y), new PointF(kp.X, kp.Y + 9), new PointF(kp.X - 7, kp.Y) });
                         if (sel) using (var pen = new Pen(Color.White, 2)) g.DrawEllipse(pen, kp.X - 12, kp.Y - 12, 24, 24);
@@ -444,7 +461,7 @@ namespace MissionImporter
                             foreach (var post in new[] { a, b }) { g.FillRectangle(Brushes.Gainsboro, post.X - 4, post.Y - 4, 8, 8); g.DrawRectangle(Pens.Black, post.X - 4, post.Y - 4, 8, 8); }
                             if (sel || Selected == fs.End || Selected == fs.Terminal) using (var pen = new Pen(Color.White, 2)) { g.DrawEllipse(pen, a.X - 9, a.Y - 9, 18, 18); g.DrawEllipse(pen, b.X - 9, b.Y - 9, 18, 18); }
                             TextOut(g, (lck ? LockBadge : "") + fs.Label, (a.X + b.X) / 2 + 6, (a.Y + b.Y) / 2 + 4, 8f);
-                            var fc = fs.OpensWithKey == 0 ? Color.FromArgb(255, 70, 70) : fs.OpensWithKey == 1 ? Color.FromArgb(80, 160, 255) : Color.FromArgb(255, 220, 60);
+                            var fc = KeyColor(fs.OpensWithKey);
                             using (var pen = new Pen(fc, 1.5f) { DashStyle = DashStyle.Dot }) g.DrawLine(pen, Screen(fs.Terminal.X, fs.Terminal.Z), new PointF((a.X + b.X) / 2, (a.Y + b.Y) / 2));
                         }
                         break;
@@ -606,9 +623,7 @@ namespace MissionImporter
                     Color stroke;
                     if (dt.Part == 2)
                     {
-                        if (d.Kind == "door" && d.OpensWithKey == 0) { r = 255; gr = 75; bl = 75; }
-                        else if (d.Kind == "door" && d.OpensWithKey == 1) { r = 80; gr = 175; bl = 255; }
-                        else if (d.Kind == "door" && d.OpensWithKey == 2) { r = 255; gr = 220; bl = 70; }
+                        if (d.Kind == "door" && d.OpensWithKey >= 0) { var dkc = KeyColor(d.OpensWithKey); r = dkc.R; gr = dkc.G; bl = dkc.B; }
                         else if (isExit) { r = 115; gr = 255; bl = 140; }
                         else { r = 175; gr = 135; bl = 255; }
                         stroke = Color.FromArgb(90, 255, 255, 255);
@@ -932,7 +947,7 @@ namespace MissionImporter
                                 DrawCircle3D(g, cam, eg.X, eg.Y + 1.5f, eg.Z, eg.Wake, wake);
                             using (var walk = new Pen(Color.FromArgb(110, 255, 200, 80), 1f))
                                 DrawCircle3D(g, cam, eg.X, eg.Y + 1.5f, eg.Z, eg.Walk, walk);
-                            Marker3D(g, cam, eg.X, eg.Y, eg.Z, eg.Facing, Color.FromArgb(240, 70, 70), eg.Id + " (" + eg.Enemies.Sum(x => x.Count) + (eg.Sequencing ? ", one at a time" : "") + ")" + (eg.FromBox.Length > 0 ? " from box " + eg.FromBox : ""), sel, 8, locked: lck);
+                            Marker3D(g, cam, eg.X, eg.Y, eg.Z, eg.Facing, Color.FromArgb(240, 70, 70), eg.Id + " (" + eg.Enemies.Sum(x => x.Count) + (eg.Sequencing ? (eg.Enemies.Count > 1 ? ", " + eg.Enemies.Count + " waves" : ", sequenced") : "") + ")" + (eg.FromBox.Length > 0 ? " from box " + eg.FromBox : ""), sel, 8, locked: lck);
                             var from = Mission.Boxes.FirstOrDefault(b => b.Block == eg.Block && b.Id == eg.FromBox);
                             if (from != null && Project3D(cam, from.X, from.Y + 4f, from.Z, out var fp, out _) && Project3D(cam, eg.X, eg.Y + 4f, eg.Z, out var ep, out _))
                                 using (var pen = new Pen(Color.FromArgb(200, 240, 70, 70), 1.5f) { DashStyle = DashStyle.Dot }) g.DrawLine(pen, fp, ep);
@@ -960,7 +975,7 @@ namespace MissionImporter
                         break;
                     case KeySpot k:
                         {
-                            var kc = k.Number == 0 ? Color.FromArgb(255, 70, 70) : k.Number == 1 ? Color.FromArgb(80, 160, 255) : Color.FromArgb(255, 220, 60);
+                            var kc = KeyColor(k.Number);
                             if (Project3D(cam, k.X, k.Y + 5f, k.Z, out var kp, out _))
                             {
                                 using (var br = new SolidBrush(kc)) g.FillPolygon(br, new[] { new PointF(kp.X, kp.Y - 9), new PointF(kp.X + 7, kp.Y), new PointF(kp.X, kp.Y + 9), new PointF(kp.X - 7, kp.Y) });
@@ -1024,7 +1039,7 @@ namespace MissionImporter
                                 using (var postPen = new Pen(Color.Gainsboro, 3f)) { g.DrawLine(postPen, a0, a1); g.DrawLine(postPen, b0, b1); }
                                 if (sel || Selected == fs.End || Selected == fs.Terminal) using (var pen = new Pen(Color.White, 2)) { g.DrawEllipse(pen, a0.X - 9, a0.Y - 9, 18, 18); g.DrawEllipse(pen, b0.X - 9, b0.Y - 9, 18, 18); }
                                 TextOut(g, (lck ? LockBadge : "") + fs.Label, (a1.X + b1.X) / 2f + 6f, (a1.Y + b1.Y) / 2f, 8f);
-                                var fc = fs.OpensWithKey == 0 ? Color.FromArgb(255, 70, 70) : fs.OpensWithKey == 1 ? Color.FromArgb(80, 160, 255) : Color.FromArgb(255, 220, 60);
+                                var fc = KeyColor(fs.OpensWithKey);
                                 if (Project3D(cam, fs.Terminal.X, fs.Terminal.Y + 4f, fs.Terminal.Z, out var ftp, out _))
                                     using (var pen = new Pen(fc, 1.5f) { DashStyle = DashStyle.Dot }) g.DrawLine(pen, ftp, new PointF((a0.X + b0.X) / 2f, (a0.Y + b0.Y) / 2f));
                             }
