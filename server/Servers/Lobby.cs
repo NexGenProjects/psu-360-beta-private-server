@@ -175,6 +175,8 @@ namespace PsuServer.Servers
                     else { c.X = 0; c.Z = 0; }
                     c.Map = map.Id;
                 }
+                if (map.Kind != "room" && map.Kind != ZoneFiles.MissionKind)
+                    c.LastFieldMap = map.Id;
                 s.HasPosition = c.X != 0 || c.Z != 0;
                 if (!s.HasPosition)
                 {
