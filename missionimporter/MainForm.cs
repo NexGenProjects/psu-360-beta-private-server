@@ -251,8 +251,8 @@ namespace MissionImporter
         List<Mission> imported = new List<Mission>();
         Mission current;
         bool mongoOk, filling, syncingLock;
-        // QoL controls and Features: Height Detection, Floor/Wall Collision, Route Shape, 3D View, Door Models, Rotate Y, Snapping, Snap Height, Normalize Height, Lock/Unlock XYZ, OS Text Fallback, Reset Height/XYZ, and colored XYZ + Orange Rot Y readouts
-        Button thingLockBtn, spawnLockBtn, counterLockBtn, npcLockBtn;
+        // QoL and Features: Height Detection, Floor/Wall Collision, Route Shape, 3D View, Door Models, Rotate Y, Snapping, Snap Height, Normalize Height, Lock/Unlock XYZ, OS Text Fallback, Reset Height/XYZ, and colored XYZ + Orange Rot Y readouts
+        Button thingLockBtn, spawnLockBtn, counterLockBtn, npcLockBtn, waveUpBtn, waveDownBtn;
         Button toolbarResetHeightBtn, toolbarResetXyzBtn, thingResetHeightBtn, thingResetXyzBtn;
         CheckBox floorCollisionBtn, wallCollisionBtn, routeShapeBtn, heightDetectionBtn, view3DBtn, doorModelsBtn, rotateYBtn, snappingBtn, snapHeightBtn, normalizeHeightBtn, toolbarLockBtn, lockAllBtn, textFallbackBtn;
         Label toolbarCoordTarget, toolbarCoordX, toolbarCoordY, toolbarCoordZ, toolbarCoordRot;
@@ -268,7 +268,7 @@ namespace MissionImporter
             StartPosition = FormStartPosition.CenterScreen;
             Font = new Font("Segoe UI", 9f);
             KeyPreview = true;
-            // ---- tool bar
+            // ---- tool bar (top buttons stay native Windows Aero default so On/Off toggle states are unmistakable)
             var bar = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 64, Padding = new Padding(4), WrapContents = true };
             Button B(string t, Action a) { var b = new Button { Text = t, AutoSize = true, Height = 26, UseVisualStyleBackColor = true, Tag = "aero" }; b.Click += (s, e) => a(); bar.Controls.Add(b); return b; }
             // creator 2026-11-21: the mission buttons go under two menus at the top left, File and Server; the rest stay on the bar as they were
@@ -481,17 +481,23 @@ namespace MissionImporter
             tBlocks.Controls.Add(blockButtons);
             tBlocks.Controls.Add(blocks);
             var tThings = new TabPage("In this block");
-            var kindsBox = new GroupBox { Text = "Enemies in the selected group (at most 10)", Dock = DockStyle.Bottom, Height = 228 };
+            var kindsBox = new GroupBox { Text = "Enemies in the selected group (at most 10 a wave)", Dock = DockStyle.Bottom, Height = 228 };
             kindsBox.Controls.Add(kinds);
-            // creator 2026-11-21: Sequencing, with its explanation in a tooltip on the (?) to its right
-            var seqRow = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 26, WrapContents = false };
-            var seqHelp = new Label { Text = "(?)", AutoSize = true, ForeColor = DarkText, Cursor = Cursors.Help, Padding = new Padding(0, 5, 0, 0), Font = new Font("Segoe UI", 9f, FontStyle.Bold), Tag = "keep-color" };
-            const string seqTip = "Sequencing: this group's enemies come out one at a time.\nThe first one appears; when it is killed the second appears, then the third, and so on,\nuntil the whole group (in the order of the list below) has been beaten.\nOff: they all come out together when a player walks into the group's wake circle.";
+            // Sequencing: each row spawns together as its own wave (e.g. 3 pannons at once, then once defeated the next row spawns)
+            var seqRow = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 28, WrapContents = false };
+            var seqHelp = new Label { Text = "(?)", AutoSize = true, ForeColor = DarkText, Cursor = Cursors.Help, Padding = new Padding(0, 5, 6, 0), Font = new Font("Segoe UI", 9f, FontStyle.Bold), Tag = "keep-color" };
+            const string seqTip = "Sequencing: each row in the list below spawns together as its own wave.\nFor example: row 1 (3 pannon) spawns all 3 at once; once every enemy in that row is defeated,\nrow 2 spawns all at once, then row 3, and so on in list order.\nOff: all rows spawn together at once when a player walks into the group's wake circle.";
             var tip = new ToolTip { AutoPopDelay = 20000, InitialDelay = 100, ReshowDelay = 100, ShowAlways = true };
             tip.SetToolTip(seqHelp, seqTip);
             tip.SetToolTip(sequencing, seqTip);
+            waveUpBtn = new Button { Text = "Wave Up", AutoSize = true, Height = 22, Enabled = false };
+            waveDownBtn = new Button { Text = "Wave Down", AutoSize = true, Height = 22, Enabled = false };
+            waveUpBtn.Click += (s, e) => MoveKindRow(-1);
+            waveDownBtn.Click += (s, e) => MoveKindRow(1);
             seqRow.Controls.Add(sequencing);
             seqRow.Controls.Add(seqHelp);
+            seqRow.Controls.Add(waveUpBtn);
+            seqRow.Controls.Add(waveDownBtn);
             kindsBox.Controls.Add(seqRow);
             var thingButtons = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true, WrapContents = true };
             var del = new Button { Text = "Delete selected", AutoSize = true };
@@ -603,7 +609,7 @@ namespace MissionImporter
                 FillThings(); RefreshMissionLockAndCoords(); sky.Invalidate();
             };
             kinds.CellValueChanged += (s, e) => ReadKinds();
-            sequencing.CheckedChanged += (s, e) => { if (!filling && thingGrid.SelectedObject is EnemyGroup sg) { sg.Sequencing = sequencing.Checked; FillThings(); sky.Invalidate(); } };
+            sequencing.CheckedChanged += (s, e) => { if (!filling && thingGrid.SelectedObject is EnemyGroup sg) { sg.Sequencing = sequencing.Checked; RefreshKindWaveLabels(sg); thingGrid.Refresh(); FillThings(); sky.Invalidate(); } };
             kinds.UserDeletedRow += (s, e) => ReadKinds();
             sky.Placed += PlaceAt;
             sky.FenceDrawn += AddFence;
@@ -760,7 +766,7 @@ namespace MissionImporter
             sky.Invalidate();
             Say("Reset XYZ: " + DescribeLockTarget(target) + " coordinates set to 0, 0, 0.");
         }
-        // Dark UI palette (matches Map Viewer's ApplyDarkTheme exactly.
+        // Dark UI palette
         internal static readonly Color DarkBg = Color.FromArgb(32, 32, 40);
         internal static readonly Color DarkSurface = Color.FromArgb(40, 40, 48);
         internal static readonly Color DarkInput = Color.FromArgb(28, 28, 34);
@@ -1195,6 +1201,7 @@ namespace MissionImporter
             foreach (var e in MissionData.Enemies) enemyCol.Items.Add(e.Id);
             kinds.Columns.Add(enemyCol);
             kinds.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Count", Name = "Count", FillWeight = 30 });
+            kinds.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Wave", Name = "Wave", FillWeight = 28, ReadOnly = true });
             DataGridViewComboBoxColumn ItemCol() { var c = new DataGridViewComboBoxColumn { HeaderText = "Item", Name = "Item", FillWeight = 220, FlatStyle = FlatStyle.Flat, DisplayStyleForCurrentCellOnly = true };
                 foreach (var i in MissionData.Items) c.Items.Add(i.Code + "  " + i.Name); return c; }
             drops.Columns.Add(new DataGridViewComboBoxColumn { HeaderText = "Kind", Name = "Kind", FillWeight = 50, Items = { "enemy", "box" }, FlatStyle = FlatStyle.Flat });
@@ -1515,15 +1522,51 @@ namespace MissionImporter
             kinds.Rows.Clear();
             kinds.Enabled = g != null;
             sequencing.Enabled = g != null;
+            if (waveUpBtn != null) waveUpBtn.Enabled = g != null;
+            if (waveDownBtn != null) waveDownBtn.Enabled = g != null;
             sequencing.Checked = g?.Sequencing ?? false;
-            if (g != null) foreach (var k in g.Enemies) kinds.Rows.Add(MissionData.Enemies.Any(e => e.Id == k.Enemy) ? k.Enemy : null, k.Count);
+            if (g != null)
+                for (int i = 0; i < g.Enemies.Count; i++)
+                {
+                    var k = g.Enemies[i];
+                    kinds.Rows.Add(MissionData.Enemies.Any(e => e.Id == k.Enemy) ? k.Enemy : null, k.Count, g.Sequencing ? "Wave " + (i + 1) : "All");
+                }
             filling = false;
+        }
+        void RefreshKindWaveLabels(EnemyGroup g)
+        {
+            if (kinds.Columns.Count < 3) return;
+            filling = true;
+            int wave = 1;
+            foreach (DataGridViewRow r in kinds.Rows)
+            {
+                if (r.IsNewRow) continue;
+                r.Cells[2].Value = g != null && g.Sequencing ? "Wave " + wave++ : "All";
+            }
+            filling = false;
+        }
+        void MoveKindRow(int by)
+        {
+            if (!(thingGrid.SelectedObject is EnemyGroup g)) return;
+            kinds.EndEdit();
+            ReadKinds();
+            int i = kinds.CurrentRow?.Index ?? -1;
+            if (i < 0 || i >= g.Enemies.Count) return;
+            int j = i + by;
+            if (j < 0 || j >= g.Enemies.Count) return;
+            var item = g.Enemies[i];
+            g.Enemies.RemoveAt(i);
+            g.Enemies.Insert(j, item);
+            FillKinds(g);
+            if (j < kinds.Rows.Count) kinds.CurrentCell = kinds.Rows[j].Cells[0];
+            thingGrid.Refresh(); FillThings(); sky.Invalidate();
         }
         void ReadKinds()
         {
             if (filling || !(thingGrid.SelectedObject is EnemyGroup g)) return;
             g.Enemies = kinds.Rows.Cast<DataGridViewRow>().Where(r => !r.IsNewRow && r.Cells[0].Value != null)
                 .Select(r => new EnemyKind { Enemy = (string)r.Cells[0].Value, Count = int.TryParse(Convert.ToString(r.Cells[1].Value), out int c) ? Math.Max(1, c) : 1 }).ToList();
+            RefreshKindWaveLabels(g);
             thingGrid.Refresh(); FillThings(); sky.Invalidate();
         }
         string NextId(string stem, IEnumerable<string> have)
@@ -1560,7 +1603,7 @@ namespace MissionImporter
             float mx = (ax + bx) / 2, mz = (az + bz) / 2, nx = -(bz - az) / len, nz = (bx - ax) / len;
             if ((b.X - mx) * nx + (b.Z - mz) * nz < 0) { nx = -nx; nz = -nz; }        // the spawn's side
             float tx = mx + nx * 40, tz = mz + nz * 40;
-            int key = Enumerable.Range(0, 3).FirstOrDefault(n => !current.Fences.Any(f => f.Block == Block && f.OpensWithKey == n) && !current.Doors.Any(d => d.Block == Block && d.OpensWithKey == n));
+            int key = Enumerable.Range(0, MissionData.MaxKeyNumber + 1).FirstOrDefault(n => !current.Fences.Any(f => f.Block == Block && f.OpensWithKey == n) && !current.Doors.Any(d => d.Block == Block && d.OpensWithKey == n));
             float faY = MapData.NormalizeHeight ? 0f : ay, fbY = MapData.NormalizeHeight ? 0f : by;
             var fs = new FenceSpot { Id = NextId("b" + Block + "-fence-", current.Fences.Select(o => o.Id)), Block = Block, X = ax, Y = faY, Z = az, EndX = bx, EndY = fbY, EndZ = bz, OpensWithKey = key,
                 Model = known ? posts[0] : 0, Wall = known ? walls[0] : 0 };
@@ -1629,7 +1672,7 @@ namespace MissionImporter
                     break;
                 case "key":
                     {
-                        int number = Enumerable.Range(0, 3).FirstOrDefault(n => !current.Keys.Any(o => o.Block == Block && o.Number == n));
+                        int number = Enumerable.Range(0, MissionData.MaxKeyNumber + 1).FirstOrDefault(n => !current.Keys.Any(o => o.Block == Block && o.Number == n));
                         var fight = current.Enemies.Where(o => o.Block == Block).OrderBy(o => (o.X - x) * (o.X - x) + (o.Z - z) * (o.Z - z)).FirstOrDefault();
                         var box = current.Boxes.Where(o => o.Block == Block).OrderBy(o => (o.X - x) * (o.X - x) + (o.Z - z) * (o.Z - z)).FirstOrDefault();
                         bool byBox = box != null && (box.X - x) * (box.X - x) + (box.Z - z) * (box.Z - z) < 40 * 40;
