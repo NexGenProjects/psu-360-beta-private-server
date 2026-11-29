@@ -68,7 +68,7 @@ namespace PsuServer.Servers
     /// </summary>
     public sealed class GameProtocolServer : TcpServer
     {
-        const int SlotSize = 0x15C, BlockOffset = 8, NameBytes = 0x40;
+        const int SlotSize = 0x15C, BlockOffset = 8, NameBytes = 0x40, LastPlaceOffset = 0x11C;
         const string RoomKind = "room";
         const uint RoomUni = 0xFFFFFFFF, ColonyUni = 0x1A;
         const int UniEntrySize = 0x34, UniNameOff = 8, UniNameBytes = 0x20;
@@ -585,11 +585,21 @@ namespace PsuServer.Servers
                     int at = c.Slot * SlotSize;
                     slots[at + 1] = 1;
                     W.Bytes(slots, at + BlockOffset, BagFile.CharBlock(c), CharacterCreate.CharacterSize);
+                    var lastPlace = LastField(c);
+                    if (lastPlace != null)
+                        W.Utf16(slots, at + LastPlaceOffset, lastPlace.Name, NameBytes);
                 }
             }
             Log.Info(s.Conn.Name + " character list: " + (s.Account?.Characters.Count ?? 0) + " character(s)");
             s.Conn.Send(CharacterList.Build(s.Gid, s.Gid, slots));
             Melty.Pass("character-screen");
+        }
+
+        static Zones.Map LastField(Character c)
+        {
+            var id = c.LastFieldMap != "" ? c.LastFieldMap : c.Map;
+            return Zones.Maps.FirstOrDefault(m => m.Id == id
+                && m.Kind != RoomKind && m.Kind != ZoneFiles.MissionKind);
         }
 
         void CreateCharacter(Session s, byte[] p)
@@ -663,8 +673,12 @@ namespace PsuServer.Servers
                 Log.Info(c.Name + " had no weapon in hand; given the palette's: " + string.Join(" + ", c.Items.Where(i => i.Equipped != 0 && i.Type == BagFile.WeaponType).Select(i => i.Name)));
                 storage.Save(s.Account);
             }
-            s.Going = RoomMap;                  // every session starts in the character's own room, at its entrance
-            c.Spots.Remove(RoomMap.Id);
+            // 020B byte 49 is the native character-select "back to previous field" choice.
+            // A mission or a removed map is never resumed; the Colony is the safe fallback.
+            var previous = p.Length == CharacterSelect.Size && p[49] != 0;
+            var saved = LastField(c);
+            s.Going = previous ? (saved ?? ColonyMap) : RoomMap;
+            if (!previous) c.Spots.Remove(RoomMap.Id);
             c.Map = "";
             Log.Info(s.Conn.Name + " selected \"" + c.Name + "\" (slot " + slot + ")");
             SendCharacter(s);

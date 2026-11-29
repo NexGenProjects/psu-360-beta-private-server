@@ -1459,6 +1459,26 @@ namespace PsuServer.Generated
         public const int RewardSize = 1576;
     }
 
+    /// <summary>remote-bag (0A04 S2C, static). Client handler 82213158. Registers another player's bag for their GID (821CDE50). +0x2C item count, +0x2D secondary count 0, +0xC0 up to 60 item rows of 0x24 copied to that player's bag. 82212CC0 swaps each item row at +0xC4. Send after the remote actor is created and before relayed 0105 equips.</summary>
+    public static class RemoteBag
+    {
+        public const byte Category = 0x0A, Sub = 0x04, Channel = 3;
+        public const int Size = 2352;
+        public static byte[] Build(ushort lid, uint srcGid, uint destGid, byte count, byte[] items)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(lid));
+            W.U32Be(p, 0xC, (uint)(0x11300));
+            W.U32(p, 0x10, (uint)(srcGid));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.U8(p, 0x2C, (byte)(count));
+            W.Bytes(p, 0xC0, items, 2160);
+            return p;
+        }
+        public const int ItemsSize = 2160;
+    }
+
     /// <summary>bag-ids (0A06 S2C, static). Client handler 82213148. 0A0A blanks every id (823DCC60), and until this arrives the bag counts as empty (821CDC68). One u32 per item with a count, in bag order. Needs the local player to exist and +0x10 to be their gid; it then builds the items on the player (8222CC38) and works out their stats (82237C88)</summary>
     public static class BagIds
     {

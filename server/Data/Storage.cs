@@ -43,6 +43,7 @@ namespace PsuServer.Data
         public string Block = "";        // the game's own 0x114-byte character block, base64, exactly as the client sent it
         public string Options = "";      // the game's own option bytes (0D07), base64
         public string Map = "colony-1";  // the place the character is in, a row of sheets/zones.json
+        public string LastFieldMap = ""; // last non-room lobby, retained when a character starts in My Room
         public long RoomId;              // the number of this character's own room
         public string MagName = "";      // the name given to the mag in the room
         public string MagText = "";      // the game's own 0xF8 bytes about the mag (1319), base64
@@ -1569,7 +1570,7 @@ namespace PsuServer.Data
                 foreach (var s in c.Spots)
                     spots[s.Key] = new Dictionary<string, object> { { "x", s.Value.X }, { "y", s.Value.Y }, { "z", s.Value.Z }, { "dir", s.Value.Dir } };
                 chars.Add(new Dictionary<string, object> {
-                    { "slot", c.Slot }, { "name", c.Name }, { "block", c.Block }, { "options", c.Options }, { "map", c.Map }, { "roomId", c.RoomId }, { "magName", c.MagName }, { "magText", c.MagText }, { "palette", c.Palette },
+                    { "slot", c.Slot }, { "name", c.Name }, { "block", c.Block }, { "options", c.Options }, { "map", c.Map }, { "lastFieldMap", c.LastFieldMap }, { "roomId", c.RoomId }, { "magName", c.MagName }, { "magText", c.MagText }, { "palette", c.Palette },
                     { "x", c.X }, { "y", c.Y }, { "z", c.Z }, { "dir", c.Dir }, { "spots", spots }, { "meseta", c.Meseta }, { "level", c.Level }, { "exp", c.Exp }, { "nextItem", c.NextItem }, { "created", c.Created },
                     { "classPoints", c.ClassPoints.Select(v => (object)v).ToList() }, { "restored", c.Restored.Select(v => (object)v).ToList() }, { "classPending", c.ClassPending },
                     { "items", c.Items.Select(i => (object)new Dictionary<string, object> { { "id", i.Id }, { "code", i.Code }, { "count", i.Count }, { "type", i.Type }, { "equipped", i.Equipped }, { "ppUsed", i.PpUsed }, { "grind", i.Grind }, { "grindLimit", i.GrindLimit }, { "critAtp", i.CritAtp }, { "critElement", i.CritElement }, { "offPalette", i.OffPalette }, { "name", i.Name }, { "technics", i.Technics.Select(v => (object)v).ToList() }, { "details", BagFile.Describe(i, c) } }).ToList() },
@@ -1590,7 +1591,7 @@ namespace PsuServer.Data
                 {
                     if (!(o is Dictionary<string, object> c)) continue;
                     var character = new Character {
-                        Slot = (int)Num(c, "slot"), Name = Str(c, "name"), Block = Str(c, "block"), Options = Str(c, "options"), Map = Str(c, "map"), RoomId = (long)Num(c, "roomId"), MagName = Str(c, "magName"), MagText = Str(c, "magText"), Palette = Str(c, "palette"),
+                        Slot = (int)Num(c, "slot"), Name = Str(c, "name"), Block = Str(c, "block"), Options = Str(c, "options"), Map = Str(c, "map"), LastFieldMap = Str(c, "lastFieldMap"), RoomId = (long)Num(c, "roomId"), MagName = Str(c, "magName"), MagText = Str(c, "magText"), Palette = Str(c, "palette"),
                         X = (float)Num(c, "x"), Y = (float)Num(c, "y"), Z = (float)Num(c, "z"), Dir = (float)Num(c, "dir"), Meseta = (long)Num(c, "meseta"), Level = Math.Max((int)Num(c, "level"), 1), Exp = (long)Num(c, "exp"), NextItem = Math.Max((long)Num(c, "nextItem"), 0x1000),
                         Created = c.TryGetValue("created", out var t) && t is DateTime ct ? ct : DateTime.UtcNow,
                         ClassPending = c.TryGetValue("classPending", out var cp0) && cp0 is bool pending && pending };
