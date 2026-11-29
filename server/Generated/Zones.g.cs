@@ -2500,6 +2500,7 @@ namespace PsuServer.Generated
         public const double ShopBagRefreshSeconds = 1.5;
         public const bool ShopReloadAfter = false;      // grind_rates shop_refresh_after (creator 2026-11-27: no reload after a shop)
         public const bool LearnReloadAfter = false;      // grind_rates learn_refresh_after (creator 2026-11-29: no reload after learning an art)
+        public const bool ArtLevelReload = false;      // grind_rates art_level_reload (creator 2026-11-29: arts level up from use, at once)
         public const double GrindCriticalPercent = 0.0;
         public const int GrindCriticalLimit = 15, GrindCriticalAtpTimes = 2, GrindCriticalElementPercent = 2;
         public static readonly GrindRate[] GrindRates =

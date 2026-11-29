@@ -430,7 +430,7 @@ namespace PsuServer.Servers
         /// <summary>An art that damages an enemy gains experience (damage_rules art_exp_per_hit) for the art set on that weapon. The game hears every art again (0A0B); on a level up the whole bag goes again, as the weapon carries the art's level.</summary>
         void ArtExp(Session s, uint weapon)
         {
-            bool canLevel = !s.BagHeld || s.Lobby != null && s.Lobby.Map.Kind != ZoneFiles.MissionKind && Reload != null;     // a new bag can go now (SendBag)
+            bool canLevel = !Zones.ArtLevelReload || !s.BagHeld || s.Lobby != null && s.Lobby.Map.Kind != ZoneFiles.MissionKind && Reload != null;     // grind_rates art_level_reload 0: at once, anywhere (0A0B carries it)
             var cast = s.Cast != null && (DateTime.UtcNow - s.CastAt).TotalSeconds < CastHitSeconds ? s.Cast : null;
             var known = BagFile.GainArtExp(s.Character, weapon, (int)combat.Rule("art_exp_per_hit"), canLevel, cast, out bool leveled, out bool ready);
             if (known == null) return;
@@ -440,7 +440,7 @@ namespace PsuServer.Servers
                 Say(s, known.Name + " reached level " + known.Level + "!");
                 Log.Info(s.Character.Name + "'s " + known.Name + " reached level " + known.Level);
                 Melty.Pass("art-leveled");
-                SendBag(s);
+                if (Zones.ArtLevelReload) SendBag(s);        // off: the 0A0B above already set the level on the game's list and on its weapons (8224C640)
             }
             else if (ready)
             {

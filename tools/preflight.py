@@ -492,6 +492,8 @@ for r in consumables['rows']:
 grinds = load('grind_rates.json')
 if load('grind_rates.json').get('bag_refresh_after_grind') not in (0, 1) or not load('grind_rates.json').get('bag_refresh_after_grind_about'):
     problems.append('grind_rates / bag_refresh_after_grind: 0 or 1, with bag_refresh_after_grind_about')
+if load('grind_rates.json').get('art_level_reload') not in (0, 1) or not load('grind_rates.json').get('art_level_reload_about'):
+    problems.append('grind_rates / art_level_reload: 0 or 1, with art_level_reload_about')
 if load('grind_rates.json').get('learn_refresh_after') not in (0, 1) or not load('grind_rates.json').get('learn_refresh_after_about'):
     problems.append('grind_rates / learn_refresh_after: 0 or 1, with learn_refresh_after_about')
 if load('grind_rates.json').get('shop_refresh_after') not in (0, 1) or not load('grind_rates.json').get('shop_refresh_after_about'):

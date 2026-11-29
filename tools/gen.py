@@ -482,7 +482,8 @@ def gen_zones():
     out += ['        public const bool GrindReloadAfterEvery = %s;      // grind_rates bag_refresh_after_grind (creator 2026-11-27: no reload during a grind)' % ('true' if gr['bag_refresh_after_grind'] else 'false'),
             '        public const double GrindBagRefreshSeconds = %s;' % repr(float(gr['bag_refresh_seconds'])), '        public const double ShopBagRefreshSeconds = %s;' % repr(float(gr['shop_refresh_seconds'])),
             '        public const bool ShopReloadAfter = %s;      // grind_rates shop_refresh_after (creator 2026-11-27: no reload after a shop)' % ('true' if gr['shop_refresh_after'] else 'false'),
-            '        public const bool LearnReloadAfter = %s;      // grind_rates learn_refresh_after (creator 2026-11-29: no reload after learning an art)' % ('true' if gr['learn_refresh_after'] else 'false')]
+            '        public const bool LearnReloadAfter = %s;      // grind_rates learn_refresh_after (creator 2026-11-29: no reload after learning an art)' % ('true' if gr['learn_refresh_after'] else 'false'),
+            '        public const bool ArtLevelReload = %s;      // grind_rates art_level_reload (creator 2026-11-29: arts level up from use, at once)' % ('true' if gr['art_level_reload'] else 'false')]
     out += ['        public const double GrindCriticalPercent = %s;' % repr(float(gr['critical_percent'])),
             '        public const int GrindCriticalLimit = %d, GrindCriticalAtpTimes = %d, GrindCriticalElementPercent = %d;' % (gr['critical_limit'], gr['critical_atp_times'], gr['critical_element_percent'])]
     out += ['        public static readonly GrindRate[] GrindRates =', '        {']
