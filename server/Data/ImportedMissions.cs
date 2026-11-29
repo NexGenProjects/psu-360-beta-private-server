@@ -18,24 +18,21 @@ namespace PsuServer.Data
     public static class ImportedMissions
     {
         public const string Database = "-Missions", MissionList = "Missions";
-
         /// <summary>
         /// The gateway a group needs (spawns.json size): 10 (type 23) holds only 9, as the game numbers a gateway's enemies from the one after its own
         /// number and the next gateway (or the block's first box) starts 10 on, so a 10th enemy shares that number and a hit's Dead never reaches it
         /// (creator 2026-11-21: one enemy in Unsafe Passage can't die; b1-fight-2's 10th, 0x414, hit at 0 in five runs). Types 23/24/25 are one
-        /// class (factory 82346190, params 0x64 in the table at 8203F5E0), only their numbers differ, so a wave of 10 takes size 30 (type 24).
+        /// class (factory 82346190, params 0x64 in the table at 8203F5E0), only their numbers differ, so a wave (or multi-wave total) over 9 takes size 30 (type 24).
         /// </summary>
-        public static int SpawnSize(IEnumerable<Zones.Wave> waves) => waves.Any(w => w.Enemies.Sum(x => x.Count) > 9) ? 30 : 10;
+        public static int SpawnSize(IEnumerable<Zones.Wave> waves) =>
+            waves.Any(w => w.Enemies.Sum(x => x.Count) > 9) || waves.Sum(w => w.Enemies.Sum(x => x.Count)) > 9 ? 30 : 10;
         public static readonly string[] Ranks = { "C", "B", "A", "S", "S2" };
         public static readonly List<string> Loaded = new List<string>();
         /// <summary>Imported missions whose drop lists the importer wrote: the server leaves them as they are (no rows added from the sheets).</summary>
         public static readonly HashSet<string> OwnDrops = new HashSet<string>();
-
         /// <summary>The server's own missions the importer saved over (creator 2026-11-13: "allow me to save over the server's own"), and their place slugs.</summary>
         public static readonly HashSet<string> Replaced = new HashSet<string>(), ReplacedSlugs = new HashSet<string>();
-
         static readonly Dictionary<string, string> boxLists = new Dictionary<string, string>();
-
         /// <summary>The place id a mission's block gets: "ruins-run-2".</summary>
         public static string Slug(string name)
         {
@@ -43,7 +40,6 @@ namespace PsuServer.Data
             while (s.Contains("--")) s = s.Replace("--", "-");
             return s.Trim('-');
         }
-
         static string Text(Dictionary<string, object> d, string k, string otherwise = "") => d != null && d.TryGetValue(k, out var v) && v != null ? Convert.ToString(v, CultureInfo.InvariantCulture) : otherwise;
         static double Num(Dictionary<string, object> d, string k, double otherwise = 0)
         {
@@ -54,7 +50,6 @@ namespace PsuServer.Data
         static int I(Dictionary<string, object> d, string k, int otherwise = 0) => (int)Math.Round(Num(d, k, otherwise));
         static List<Dictionary<string, object>> List(Dictionary<string, object> d, string k) =>
             d != null && d.TryGetValue(k, out var v) && v is List<object> l ? l.OfType<Dictionary<string, object>>().ToList() : new List<Dictionary<string, object>>();
-
         /// <summary>Reads every enabled mission of the database and adds its rows. A mission with a problem is left out whole, and the log says why.</summary>
         public static void Load(MongoLite db, MongoLite boxes)
         {
@@ -84,7 +79,6 @@ namespace PsuServer.Data
                 catch (Exception e) { Log.Warn("imported missions: " + name + " left out: " + e.Message); }
             }
         }
-
         public sealed class Rows
         {
             public List<Zones.Map> Maps = new List<Zones.Map>();
@@ -108,15 +102,41 @@ namespace PsuServer.Data
             public Dictionary<string, string> KeyBoxes = new Dictionary<string, string>();
             public Dictionary<string, string> PadsAfter = new Dictionary<string, string>();
         }
-
         /// <summary>A box's flag when it breaks ("place|box id"), the flag an enemy group waits on (spawn id), the box a key comes out of (key id).</summary>
         public static readonly Dictionary<string, int> BoxFlags = new Dictionary<string, int>(), SpawnFlags = new Dictionary<string, int>();
         /// <summary>
-        /// Enemy groups with Sequencing on (Level Editor, creator 2026-11-21: "the player has to kill the first enemy to then see the 2nd enemy
-        /// spawn and 3rd ... and so on"): their waves go out with "most out at once" 1 (wave +6, ZoneFiles.EnemyYnr), so the gateway lets the
-        /// next one out only when the last has fallen. One wave, so the enemies keep the numbers they have (slot + 1 on).
+        /// Kept for ZoneFiles.EnemyYnr compatibility. Row-by-row Sequencing now builds native multi-wave Zones.Wave entries so all enemies in each row
+        /// spawn together (e.g. 3 pannons at once), and the next row spawns once the current wave is defeated, rather than forcing 1 enemy at a time.
         /// </summary>
         public static readonly HashSet<string> Sequenced = new HashSet<string>();
+        /// <summary>Builds the native wave list for a saved enemy group: reads explicit "waves" when present, or splits "enemies" into one wave per row when Sequencing is enabled.</summary>
+        static List<Zones.Wave> ReadEnemyWaves(Dictionary<string, object> e)
+        {
+            bool waveSeq = On(e, "waveSequencing") || On(e, "sequencing");
+            var rawWaves = List(e, "waves");
+            if (rawWaves.Count == 0)
+            {
+                var flat = List(e, "enemies");
+                rawWaves = waveSeq
+                    ? flat.Select(x => new Dictionary<string, object> { { "enemies", new List<object> { x } } }).ToList()
+                    : new List<Dictionary<string, object>> { new Dictionary<string, object> { { "enemies", flat.Cast<object>().ToList() } } };
+            }
+            var built = new List<Zones.Wave>();
+            foreach (var w in rawWaves)
+            {
+                var list = new List<Zones.WaveEnemy>();
+                foreach (var x in List(w, "enemies"))
+                {
+                    string id = Text(x, "enemy");
+                    var row = Zones.Enemies.FirstOrDefault(z => z.Id == id) ?? throw new Exception("enemy group " + Text(e, "_id") + ": no enemy \"" + id + "\" in enemies.json");
+                    list.Add(new Zones.WaveEnemy { Enemy = id, Row = row.Row, Count = Math.Max(1, I(x, "count", 1)) });
+                }
+                if (list.Count > 0) built.Add(new Zones.Wave { Formation = I(w, "formation"), Delay = I(w, "delay"), Enemies = list.ToArray() });
+            }
+            if (built.Count == 0) throw new Exception("enemy group " + Text(e, "_id") + " has no enemies");
+            if (built.Any(w => w.Enemies.Sum(x => x.Count) > 10)) throw new Exception("enemy group " + Text(e, "_id") + ": at most 10 enemies a wave");
+            return built;
+        }
         /// <summary>The Level Editor's category of each mission (its Missions row's category: story, event, trade-in, or none), for the GUARDIANS counter.</summary>
         static readonly Dictionary<string, string> categories = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         public static string CategoryOf(string mission) => mission != null && categories.TryGetValue(mission, out var c) ? c : "";
@@ -124,30 +144,27 @@ namespace PsuServer.Data
         public static readonly Dictionary<string, string> KeyBoxes = new Dictionary<string, string>();
         /// <summary>A finish pad (an end door's "after fight") and the enemy group whose fall brings it out (pad id -> spawn id).</summary>
         public static readonly Dictionary<string, string> PadsAfter = new Dictionary<string, string>();
-        /// <summary>The flag a finish pad waits on (under the boxes' break flags, past the keys' 64-78); how far above its place the end door's own goal goes, out of reach on foot.</summary>
+        /// <summary>The flag a finish pad waits on (between the keys' 64-79 and 81-95 show flags, under the boxes' 96-127 break flags); how far above its place the end door's own goal goes, out of reach on foot.</summary>
         public const int FinishPadFlag = 80;
         const float HiddenGoalLift = 100;
-        const int FirstBreakFlag = 96, LastBreakFlag = 127, FirstKeyShowFlag = 64;
-        /// <summary>Show flags of pieced keys: 67 + number x 4 + piece (67-78), under the boxes' break flags.</summary>
-        const int FirstPieceShowFlag = 67, MaxKeyPieces = 4;
-
-        /// <summary>The game's key kind for keys numbered 0-2 that come in this many pieces: 1 piece kinds 0-2, 2 pieces 5-7, 3 or 4 pieces 9-11.</summary>
-        public static int KindFor(int number, int pieces) => pieces <= 1 ? number : pieces == 2 ? 5 + number : 9 + number;
-
-        /// <summary>The importer's key number (0-2) of a game key kind.</summary>
+        const int FirstBreakFlag = 96, LastBreakFlag = 127, FirstKeyShowFlag = 64, LastKeyShowFlag = 95;
+        /// <summary>PSU's key table (8203C250) holds 13 key kinds (0-12): 0-4 (1-piece), 5-8 (2-piece), 9-12 (3-4 piece), up to 4 pieces per key.</summary>
+        public const int MaxKeyNumber = 12, MaxKeyKinds = 13;
+        const int MaxKeyPieces = 4;
+        /// <summary>The game's preferred key kind for a key number and piece count: 1 piece kinds 0-4, 2 pieces 5-8, 3 or 4 pieces 9-12.</summary>
+        public static int KindFor(int number, int pieces) =>
+            pieces <= 1 ? (number >= 0 && number <= 4 ? number : Math.Max(0, Math.Min(MaxKeyNumber, number)))
+            : pieces == 2 ? (number >= 5 && number <= 8 ? number : 5 + Math.Max(0, Math.Min(3, number)))
+            : (number >= 9 && number <= 12 ? number : 9 + Math.Max(0, Math.Min(3, number)));
+        /// <summary>The base key index (0-4 for 1-piece, 0-3 for multi-piece) of a game key kind (0-12).</summary>
         public static int NumberOf(int kind) => kind < 5 ? kind : kind < 9 ? kind - 5 : kind - 9;
-
         /// <summary>How many pieces a key kind has (the table at 8203C250 +0).</summary>
         public static int PiecesOf(int kind) => kind < 5 ? 1 : kind < 9 ? 2 : 4;
-
         /// <summary>A piece's flag, from the table at 8203C250 (+6 on): kinds 0-4 0xD6 + kind, 5-8 0xDB on two each, 9-12 0xE3 on four each.</summary>
         public static int PieceFlag(int kind, int piece) => kind < 5 ? 0xD6 + kind : kind < 9 ? 0xDB + (kind - 5) * 2 + piece : 0xE3 + (kind - 9) * 4 + piece;
-
         static readonly float[] DoorBox = { 10, 48, 30, 20 }, DoorMove = { 0, 0, 40 }, CameraBox = { 0, 150, 20, 150 }, CameraMove = { 0, 30, -150 };
-
         /// <summary>A map file's area and number: xf_sn_sn1200_00 is area "sn" (6 in the game's table at 8271AC18), map 1200.</summary>
         public static readonly string[] Areas = { "99", "00", "cg", "cx", "cy", "cz", "sn", "sp", "ss", "sb", "mf", "sf", "sc", "mc", "sl", "sk", "si", "st", "sm", "sv", "sd", "sr", "cm", "bs" };
-
         public static Rows Build(Dictionary<string, object> m, MongoLite db, MongoLite boxes)
         {
             string name = Text(m, "_id"), slug = Slug(name), city = Text(m, "city", "Clyez City");
@@ -157,7 +174,6 @@ namespace PsuServer.Data
                 throw new Exception("quest number " + quest + " is already used");
             if (Generated.Counters.Missions.Any(x => x.Group == name)) throw new Exception("a mission named " + name + " already exists");
             var r = new Rows();
-
             // blocks: one zone each, in order; the last block is the mission's end
             var blocks = db.All(name + " - Blocks").OrderBy(b => I(b, "block")).ToList();
             if (blocks.Count == 0) throw new Exception("it has no blocks (" + name + " - Blocks)");
@@ -174,7 +190,6 @@ namespace PsuServer.Data
                     X = F(b, "x"), Y = F(b, "y"), Z = F(b, "z"), Dir = F(b, "facing"), Init = new uint[] { 0x50006, 0x1, 0x400, 0x100, 0x1400 } });
             }
             string Place(int block) => block >= 1 && block <= r.Maps.Count ? r.Maps[block - 1].Id : throw new Exception("block " + block + " is not one of its " + r.Maps.Count + " blocks");
-
             // ranks: C is the quest itself, B +1, A +2, S +3, S2 +4, as the sheets' missions
             var ranks = List(m, "ranks");
             if (ranks.Count == 0) throw new Exception("it has no ranks");
@@ -190,7 +205,6 @@ namespace PsuServer.Data
                     PartyMax = Math.Min(6, Math.Max(1, I(k, "partyMax", 6))), Reward = I(k, "reward"), HpPercent = Boost(k, "hpPercent", at), DamagePercent = Boost(k, "damagePercent", at), ExpPercent = Math.Max(1, I(k, "expPercent", 100)) });
             }
             if (!r.Missions.Any(x => x.Rank == "C")) throw new Exception("it needs a C rank (its blocks are the C rank's)");
-
             // enemies: groups numbered in each block from 1, their hit slots 16 + 48 a group, as spawns.json
             foreach (var g in db.All(name + " - Enemies").GroupBy(e => I(e, "block")))
             {
@@ -198,30 +212,13 @@ namespace PsuServer.Data
                 foreach (var e in g.OrderBy(x => Text(x, "_id")))
                 {
                     group++;
-                    var waves = List(e, "waves");
-                    if (waves.Count == 0) waves = new List<Dictionary<string, object>> { new Dictionary<string, object> { { "enemies", e.TryGetValue("enemies", out var en) ? en : new List<object>() } } };
-                    var built = new List<Zones.Wave>();
-                    foreach (var w in waves)
-                    {
-                        var list = new List<Zones.WaveEnemy>();
-                        foreach (var x in List(w, "enemies"))
-                        {
-                            string id = Text(x, "enemy");
-                            var row = Zones.Enemies.FirstOrDefault(z => z.Id == id) ?? throw new Exception("enemy group " + Text(e, "_id") + ": no enemy \"" + id + "\" in enemies.json");
-                            list.Add(new Zones.WaveEnemy { Enemy = id, Row = row.Row, Count = Math.Max(1, I(x, "count", 1)) });
-                        }
-                        if (list.Count > 0) built.Add(new Zones.Wave { Formation = I(w, "formation"), Delay = I(w, "delay"), Enemies = list.ToArray() });
-                    }
-                    if (built.Count == 0) throw new Exception("enemy group " + Text(e, "_id") + " has no enemies");
-                    if (built.Any(w => w.Enemies.Sum(x => x.Count) > 10)) throw new Exception("enemy group " + Text(e, "_id") + ": at most 10 enemies a wave");
+                    var built = ReadEnemyWaves(e);
                     r.Spawns.Add(new Zones.Spawn {
                         Id = slug + "-" + Text(e, "_id"), Place = Place(g.Key), Size = SpawnSize(built), Group = group, Slot = 16 + 48 * (group - 1),
                         X = F(e, "x"), Y = F(e, "y"), Z = F(e, "z"), Ry = F(e, "facing"), Trigger = F(e, "wake", 200), Roam = F(e, "walk", 200), Waves = built.ToArray() });
                     r.Groups.Add((g.Key, Text(e, "_id"), r.Spawns.Last().Id, Text(e, "fromBox")));
-                    if (On(e, "sequencing")) r.Sequenced.Add(r.Spawns.Last().Id);
                 }
             }
-
             // doors: next / back between blocks, start (back to the lobby, cancels), end (finishes), door (opens as players come near), warp (a pad)
             string finishTo = Text(m, "finishTo", "colony-1"), cancelTo = Text(m, "cancelTo", finishTo);
             var finishMap = Zones.Maps.FirstOrDefault(x => x.Id == finishTo) ?? throw new Exception("finishTo \"" + finishTo + "\" is not a lobby");
@@ -266,7 +263,6 @@ namespace PsuServer.Data
             if (!r.BlockDoors.Any(x => x.Ends == "finish" && x.Place == r.Maps.Last().Id)) throw new Exception("its last block has no end door, so it could never be finished");
             for (int i = 0; i < r.Maps.Count - 1; i++)
                 if (!r.BlockDoors.Any(x => x.Place == r.Maps[i].Id && x.To == r.Maps[i + 1].Id)) throw new Exception("block " + (i + 1) + " has no next door to block " + (i + 2));
-
             // boxes: the boxes' database list named for the mission; one stand-in row per block so the server reads that list (Storage.BoxesAt)
             if (boxes != null)
             {
@@ -278,7 +274,6 @@ namespace PsuServer.Data
                         Model = I(b, "model"), Hits = Math.Max(1, I(b, "hits", 1)), Table = I(b, "dropTable"), Type = I(b, "dropType"), ShowFlag = I(b, "showFlag", 32), Slot = I(b, "id") });
                 }
             }
-
             foreach (var w in db.All(name + " - Rewards"))
             {
                 string item = Text(w, "item");
@@ -290,18 +285,15 @@ namespace PsuServer.Data
             CounterAndPeople(m, r, name, slug, city);
             return r;
         }
-
         /// <summary>Each rank's enemy health and damage percent when a mission doesn't give them (creator 2026-11-13): C 100, B 125, A 150, S 200, S2 250.</summary>
         public static readonly int[] DefaultBoost = { 100, 125, 150, 200, 250 };
         static int Boost(Dictionary<string, object> k, string key, int rank) => Math.Max(1, I(k, key, DefaultBoost[rank]));
-
-        /// <summary>A door's key: 255 none, 0-2 the key of that number in its block opens it (the importer's "Opens with key").</summary>
+        /// <summary>A door's key: 255 none, 0-12 the key of that number in its block opens it (the importer's "Opens with key").</summary>
         static int DoorKey(Dictionary<string, object> d, int otherwise)
         {
             int k = I(d, "key", otherwise);
-            return k >= 0 && k <= 2 ? k : 255;
+            return k >= 0 && k <= MaxKeyNumber ? k : 255;
         }
-
         /// <summary>
         /// End doors that come out after a fight (creator 2026-11-14: "after he's killed it can spawn the finish zone for the mission on top of you"):
         /// the door's "afterFight" names an enemy group of its block. A goal can't wait on a flag, so the end door's goal goes up out of reach and a
@@ -330,7 +322,6 @@ namespace PsuServer.Data
                 r.PadsAfter[pad.Id] = spawn.Id;
             }
         }
-
         /// <summary>
         /// A mission's keys (the Missions row's "keys": id, block, x, y, z, kind 0-2, appears fight / start / box, fight, box, reach, openReach) and
         /// what its boxes let out (an enemy group's fromBox, a key from a box): each such box gets a flag of its block (96-127) it sets as it
@@ -352,32 +343,77 @@ namespace PsuServer.Data
             foreach (var g in r.Groups.Where(x => !string.IsNullOrEmpty(x.FromBox))) r.SpawnFlags[g.Id] = FlagFor(g.Block, g.FromBox);
             LaserFences(m, r, slug, PlaceOf);
             MapThings(m, r, slug, PlaceOf);
-
             if (m.ContainsKey("keys"))
             {
                 var rows = List(m, "keys").ToList();
-                // several keys of one number in a block (Fight For Food's block 1: four keys, one door) are the pieces of one key, the game's own
-                // way (its key table at 8203C250: kinds 5-8 have 2 pieces, 9-12 have 4): the door opens once every piece is taken
+                // Snapshot each door's and fence's original key number before remapping to engine key kinds (0-12) so keys never steal each other's doors
+                var doorNumbers = r.MapDoors.ToDictionary(d => d, d => d.Key);
+                var fenceNumbers = r.Fences.ToDictionary(f => f, f => f.Key);
                 var pieceCount = rows.GroupBy(k => (I(k, "block", 1), I(k, "kind"))).ToDictionary(g => g.Key, g => g.Count());
+                // Validate key numbers (0-12) and pre-allocate PSU engine key kinds (8203C250: 0-4 1-piece, 5-8 2-piece, 9-12 3-4 piece) per block most-constrained first
+                var kindByKey = new Dictionary<(int Block, int Number), int>();
+                foreach (var blk in pieceCount.Keys.GroupBy(x => x.Item1))
+                {
+                    int block = blk.Key;
+                    string place = PlaceOf(block);
+                    var usedKinds = new HashSet<int>();
+                    int TakeFrom(int preferred, params int[] ranges)
+                    {
+                        if (preferred >= 0 && preferred < MaxKeyKinds && usedKinds.Add(preferred)) return preferred;
+                        for (int ri = 0; ri + 1 < ranges.Length; ri += 2)
+                            for (int cand = ranges[ri]; cand <= ranges[ri + 1]; cand++)
+                                if (usedKinds.Add(cand)) return cand;
+                        return -1;
+                    }
+                    var active = new List<(int Number, int Pieces)>();
+                    foreach (var pair in blk.OrderBy(x => x.Item2))
+                    {
+                        int num = pair.Item2, pcs = pieceCount[pair];
+                        if (num < 0 || num > MaxKeyNumber) throw new Exception("block " + block + " key " + num + ": its number must be 0-" + MaxKeyNumber);
+                        if (pcs > MaxKeyPieces) throw new Exception("block " + block + " has " + pcs + " keys numbered " + num + ": at most " + MaxKeyPieces + " to one door");
+                        bool hasTarget = r.MapDoors.Any(d => d.Place == place && doorNumbers[d] == num) || r.Fences.Any(f => f.Place == place && fenceNumbers[f] == num);
+                        if (hasTarget) active.Add((num, pcs));
+                    }
+                    // 1) 3-4 piece keys require kinds 9-12; 2) 2-piece keys prefer 5-8 then 9-12; 3) 1-piece keys prefer 0-4 then 5-12
+                    foreach (var item in active.OrderByDescending(x => x.Pieces).ThenBy(x => x.Number))
+                    {
+                        int pref = item.Pieces >= 3 ? (item.Number >= 9 && item.Number <= 12 ? item.Number : item.Number <= 3 ? 9 + item.Number : -1)
+                            : item.Pieces == 2 ? (item.Number >= 5 && item.Number <= 8 ? item.Number : item.Number <= 3 ? 5 + item.Number : -1)
+                            : (item.Number >= 0 && item.Number <= 4 ? item.Number : -1);
+                        int kind = item.Pieces >= 3 ? TakeFrom(pref, 9, 12)
+                            : item.Pieces == 2 ? TakeFrom(pref, 5, 8, 9, 12)
+                            : TakeFrom(pref, 0, 4, 5, 8, 9, 12);
+                        if (kind < 0)
+                            throw new Exception("block " + block + ": too many " + (item.Pieces >= 3 ? "3-4 piece" : item.Pieces == 2 ? "multi-piece" : "") + " keys for the game's 13-key table (0-12)");
+                        kindByKey[(block, item.Number)] = kind;
+                    }
+                }
+                var nextShow = new Dictionary<string, int>();
+                int NextShowFlag(string place)
+                {
+                    int f = nextShow.TryGetValue(place, out int cur) ? cur : FirstKeyShowFlag;
+                    if (f == FinishPadFlag) f++;        // never collide with FinishPadFlag (80)
+                    if (f > LastKeyShowFlag) throw new Exception(place + ": at most 31 non-box key pickups per block (show flags 64-95)");
+                    nextShow[place] = f + 1;
+                    return f;
+                }
                 var piecesSoFar = new Dictionary<(int, int), int>();
                 foreach (var k in rows)
                 {
                     int block = I(k, "block", 1), number = I(k, "kind");
                     string place = PlaceOf(block), raw = Text(k, "id"), appears = Text(k, "appears", "fight");
-                    if (number < 0 || number > 2) throw new Exception("key " + raw + ": its number must be 0, 1 or 2");
-                    int pieces = pieceCount[(block, number)];
-                    if (pieces > MaxKeyPieces) throw new Exception("block " + block + " has " + pieces + " keys numbered " + number + ": at most " + MaxKeyPieces + " to one door");
-                    int kind = KindFor(number, pieces), piece = piecesSoFar.TryGetValue((block, number), out int n) ? n : 0;
-                    var doors = r.MapDoors.Where(d => d.Place == place && (d.Key == number || d.Key == kind)).ToList();
-                    var fences = r.Fences.Where(f => f.Place == place && (f.Key == number || f.Key == kind)).ToList();
+                    if (number < 0 || number > MaxKeyNumber) throw new Exception("key " + raw + ": its number must be 0-" + MaxKeyNumber);
+                    var doors = r.MapDoors.Where(d => d.Place == place && doorNumbers[d] == number).ToList();
+                    var fences = r.Fences.Where(f => f.Place == place && fenceNumbers[f] == number).ToList();
                     if (doors.Count == 0 && fences.Count == 0)
                     {
                         // a key with no door of its number (Fight For Food's block 3): left out alone, the rest of the mission plays
                         Log.Warn("imported missions: " + slug + " key " + raw + " left out: no door in block " + block + " opens with key " + number + " (give one Opens with key " + number + " in the Level Editor)");
                         continue;
                     }
+                    int kind = kindByKey[(block, number)], piece = piecesSoFar.TryGetValue((block, number), out int n) ? n : 0;
                     piecesSoFar[(block, number)] = piece + 1;
-                    int show = pieces == 1 ? FirstKeyShowFlag + number : FirstPieceShowFlag + number * MaxKeyPieces + piece;
+                    int show = appears == "box" ? 0 : NextShowFlag(place);
                     var was = oldKeys?.FirstOrDefault(x => x.Id == raw && x.Place == place && x.Kind == kind && x.Piece == piece);
                     var key = was != null ? Clone(was) : new Zones.Key { Id = Zones.Keys.Any(x => x.Id == raw && !oldPlaces.Contains(x.Place)) ? slug + "-" + raw : raw, Kind = kind, Piece = piece,
                         IconFlag = 0xC9 + kind, PieceFlag = PieceFlag(kind, piece), DoorFlag = 0xF3 + kind, ShowFlag = show, Reach = 15, OpenReach = 70 };
@@ -404,8 +440,8 @@ namespace PsuServer.Data
                             break;
                         default: throw new Exception("key " + raw + ": appears \"" + appears + "\" (fight, start or box)");
                     }
-                    foreach (var d in doors) d.Key = kind;      // the door reads the pieced key's own door flag
-                    foreach (var f in fences) f.Key = kind;     // the terminal asks for the pieced key's own pieces
+                    foreach (var d in doors) d.Key = kind;      // the door reads the allocated key kind's own door flag
+                    foreach (var f in fences) f.Key = kind;     // the terminal asks for the allocated key kind's own pieces
                     r.Keys.Add(key);
                 }
             }
@@ -417,7 +453,6 @@ namespace PsuServer.Data
                     else Log.Warn("imported missions: " + k.Id + " left out: " + (!door ? "its door is no longer in its block" : !fight ? "its fight " + k.After + " is no longer in its block" : "its block is gone"));
                 }
         }
-
         /// <summary>
         /// The mission's laser fences (Mission Importer's Laser fence tool, MongoDB 'fences': [{id, block, x,y,z (post A), x2,y2,z2 (post B), model, wall, key,
         /// terminal: {x, y, z, facing, model}, reach}]; sheets/laser_fences.json says what each is). Each gets switch 48 + its number in its block; a key of its
@@ -431,7 +466,7 @@ namespace PsuServer.Data
             {
                 int block = I(f, "block", 1), key = I(f, "key");
                 string place = placeOf(block), raw = Text(f, "id");
-                if (key < 0 || key > 2) throw new Exception("laser fence " + raw + ": its key must be 0, 1 or 2");
+                if (key < 0 || key > MaxKeyNumber) throw new Exception("laser fence " + raw + ": its key must be 0-" + MaxKeyNumber);
                 int n = count.TryGetValue(place, out int c) ? c : 0;
                 if (n >= FenceFlags) throw new Exception("block " + block + ": at most " + FenceFlags + " laser fences");
                 count[place] = n + 1;
@@ -442,7 +477,6 @@ namespace PsuServer.Data
                     TX = F(t, "x"), TY = F(t, "y"), TZ = F(t, "z"), TRy = F(t, "facing"), Reach = F(f, "reach", 30) });
             }
         }
-
         /// <summary>
         /// The Level Editor's Map objects (creator 2026-11-23: checkpoints, healing pads, PP refills, scenery of the block's own map): kinds with tool
         /// 'object' in sheets/map_objects.json; ZoneFiles writes them into the block's set_r0.
@@ -461,10 +495,8 @@ namespace PsuServer.Data
                     X = F(o, "x"), Y = F(o, "y"), Z = F(o, "z"), Ry = F(o, "facing"), Scale = F(o, "scale", 1) });
             }
         }
-
         /// <summary>Laser fences' switches (sheets/laser_fences.json): 48 up, under the keys' show flags.</summary>
         const int FirstFenceFlag = 48, FenceFlags = 16;
-
         /// <summary>A mission's counter of its own (a door in a lobby) and the people standing by it.</summary>
         static void CounterAndPeople(Dictionary<string, object> m, Rows r, string name, string slug, string city)
         {
@@ -485,7 +517,6 @@ namespace PsuServer.Data
                     BackZ = F(counter, "z") - 40 * (float)Math.Cos(rad), BackDir = (ry + 180) % 360, Box = new[] { 10f, 80f, 20f, 20f }, Move = new[] { 15f, 0f, 100f }, CameraBox = CameraBox, CameraMove = CameraMove });
             }
             else if (!Generated.Counters.Rows.Any(x => x.Number == number && x.List == "missions")) throw new Exception("counter " + number + " is not a mission counter");
-
             // people standing by its counter (a model number from dev/NPCs.json), in a lobby
             foreach (var n in List(m, "npcs"))
             {
@@ -496,16 +527,13 @@ namespace PsuServer.Data
                 r.Npcs.Add(new Shops.Row { Id = slug + "-npc-" + r.Npcs.Count, Place = place, Model = model, X = F(n, "x"), Y = F(n, "y"), Z = F(n, "z"), Ry = F(n, "facing") });
             }
         }
-
         /// <summary>A door left arriving at 0, 0, 0: players arrive at the block's player spawn (the importer's rule).</summary>
         static bool Unset(Dictionary<string, object> d) => F(d, "arriveX") == 0 && F(d, "arriveY") == 0 && F(d, "arriveZ") == 0;
-
         static readonly System.Reflection.MethodInfo memberwise = typeof(object).GetMethod("MemberwiseClone", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
         static T Clone<T>(T o) => (T)memberwise.Invoke(o, null);
         /// <summary>The server's value when the saved one is the same but for the guide's rounding (dev/Missions.json gives positions to 0.1).</summary>
         static float Keep(float was, float now) => Math.Abs(was - now) < 0.06f ? was : now;
         static string KindOf(Zones.BlockDoor d) => d.Ends == "finish" ? "end" : d.Ends == "cancel" ? "start" : d.Number == 1 ? "next" : "back";
-
         /// <summary>
         /// One of the server's own missions (the sheets': Unsafe Passage, Mad Creatures, Plains Overlord) as the importer saved it over the server's
         /// (a "Missions" row with replaces = true and the server mission's name). It keeps the mission's quest numbers and place ids, so its boss, the
@@ -524,7 +552,6 @@ namespace PsuServer.Data
             var oldMaps = Zones.Maps.Where(x => x.Quest == quest).OrderBy(x => x.Zone).ToList();
             var oldPlaces = new HashSet<string>(oldMaps.Select(x => x.Id));
             var r = new Rows();
-
             var blocks = db.All(name + " - Blocks").OrderBy(b => I(b, "block")).ToList();
             if (blocks.Count == 0) throw new Exception("it has no blocks (" + name + " - Blocks)");
             for (int i = 0; i < blocks.Count; i++)
@@ -552,7 +579,6 @@ namespace PsuServer.Data
             }
             var places = new HashSet<string>(r.Maps.Select(x => x.Id));
             string Place(int block) => block >= 1 && block <= r.Maps.Count ? r.Maps[block - 1].Id : throw new Exception("block " + block + " is not one of its " + r.Maps.Count + " blocks");
-
             foreach (var k in List(m, "ranks"))
             {
                 string rank = Text(k, "rank");
@@ -570,7 +596,6 @@ namespace PsuServer.Data
                 r.Missions.Add(row);
             }
             if (!r.Missions.Any(x => x.Rank == "C")) throw new Exception("it needs a C rank (its blocks are the C rank's)");
-
             // enemies: the server's groups keep their numbers (and so their hit slots) while none is taken out; new ones come after them
             var oldSpawns = Zones.Spawns.Where(x => oldPlaces.Contains(x.Place)).ToList();
             foreach (var g in db.All(name + " - Enemies").GroupBy(e => I(e, "block")))
@@ -582,36 +607,33 @@ namespace PsuServer.Data
                 foreach (var e in g.OrderBy(x => WasOf(x)?.Group ?? 1000).ThenBy(x => Text(x, "_id")))
                 {
                     group++;
-                    var built = new List<Zones.WaveEnemy>();
-                    foreach (var x in List(e, "enemies"))
-                    {
-                        string id = Text(x, "enemy");
-                        var row = Zones.Enemies.FirstOrDefault(z => z.Id == id) ?? throw new Exception("enemy group " + Text(e, "_id") + ": no enemy \"" + id + "\" in enemies.json");
-                        built.Add(new Zones.WaveEnemy { Enemy = id, Row = row.Row, Count = Math.Max(1, I(x, "count", 1)) });
-                    }
-                    if (built.Count == 0) throw new Exception("enemy group " + Text(e, "_id") + " has no enemies");
-                    if (built.Sum(x => x.Count) > 10) throw new Exception("enemy group " + Text(e, "_id") + ": at most 10 enemies a wave");
+                    var builtWaves = ReadEnemyWaves(e);
                     var was = WasOf(e);
                     string raw = Text(e, "_id");
                     var s = was != null ? Clone(was) : new Zones.Spawn { Id = Zones.Spawns.Any(x => x.Id == raw && !oldPlaces.Contains(x.Place)) ? slug + "-" + raw : raw, Size = 10 };
                     s.Place = place; s.Group = group; s.Slot = 16 + 48 * (group - 1);
                     s.X = Keep(s.X, F(e, "x")); s.Y = Keep(s.Y, F(e, "y")); s.Z = Keep(s.Z, F(e, "z")); s.Ry = Keep(s.Ry, F(e, "facing"));
                     s.Trigger = Keep(s.Trigger, F(e, "wake", 200)); s.Roam = Keep(s.Roam, F(e, "walk", 200));
-                    bool same = was != null && was.Waves.Length > 0 && was.Waves[0].Enemies.Length == built.Count
-                        && was.Waves[0].Enemies.Zip(built, (a, b2) => a.Enemy == b2.Enemy && a.Count == b2.Count).All(x => x);
+                    bool same = was != null && was.Waves.Length == builtWaves.Count
+                        && was.Waves.Zip(builtWaves, (wa, wb) => wa.Enemies.Length == wb.Enemies.Length
+                            && wa.Enemies.Zip(wb.Enemies, (a, b2) => a.Enemy == b2.Enemy && a.Count == b2.Count).All(eq => eq)).All(eq => eq);
                     if (!same)
                     {
-                        var first = was != null && was.Waves.Length > 0 ? was.Waves[0] : null;
-                        s.Waves = new[] { new Zones.Wave { Formation = first?.Formation ?? 0, Delay = first?.Delay ?? 0, Enemies = built.ToArray() } }
-                            .Concat(was != null ? was.Waves.Skip(1) : Enumerable.Empty<Zones.Wave>()).ToArray();
+                        for (int wi = 0; wi < builtWaves.Count; wi++)
+                        {
+                            if (was != null && wi < was.Waves.Length)
+                            {
+                                if (builtWaves[wi].Formation == 0) builtWaves[wi].Formation = was.Waves[wi].Formation;
+                                if (builtWaves[wi].Delay == 0) builtWaves[wi].Delay = was.Waves[wi].Delay;
+                            }
+                        }
+                        s.Waves = builtWaves.ToArray();
                     }
                     s.Size = Math.Max(s.Size, SpawnSize(s.Waves));
                     r.Spawns.Add(s);
                     r.Groups.Add((g.Key, raw, s.Id, Text(e, "fromBox")));
-                    if (On(e, "sequencing")) r.Sequenced.Add(s.Id);
                 }
             }
-
             // doors: the server's keep where they lead (lobby, arrival, door boxes) unless the block they lead to or their lobby changed
             string finishTo = Text(m, "finishTo"), cancelTo = Text(m, "cancelTo");
             var oldBlockDoors = Zones.BlockDoors.Where(x => oldPlaces.Contains(x.Place)).ToList();
@@ -684,7 +706,6 @@ namespace PsuServer.Data
                 throw new Exception("its last block has no end door, so it could never be finished");
             for (int i = 0; i < r.Maps.Count - 1; i++)
                 if (!r.BlockDoors.Any(x => x.Place == r.Maps[i].Id && x.To == r.Maps[i + 1].Id)) throw new Exception("block " + (i + 1) + " has no next door to block " + (i + 2));
-
             // boxes: the mission's list in the boxes' database (the importer writes the list the server already reads), one stand-in row per box
             if (boxes != null)
                 foreach (var b in boxes.All(name))
@@ -694,7 +715,6 @@ namespace PsuServer.Data
                     r.Boxes.Add(new Zones.Box { Id = Text(b, "_id"), Place = place, MongoList = name, X = F(b, "x"), Y = F(b, "y"), Z = F(b, "z"), Ry = F(b, "facing"),
                         Model = I(b, "model"), Hits = Math.Max(1, I(b, "hits", 1)), Table = I(b, "dropTable"), Type = I(b, "dropType"), ShowFlag = I(b, "showFlag", 32), Slot = I(b, "id") });
                 }
-
             foreach (var w in db.All(name + " - Rewards"))
             {
                 string item = Text(w, "item");
@@ -704,7 +724,6 @@ namespace PsuServer.Data
             FinishAfterFights(db.All(name + " - Doors"), r);
             KeysAndReleases(m, r, slug, Zones.Keys.Where(x => oldPlaces.Contains(x.Place)).ToList(), oldPlaces);
             CounterAndPeople(m, r, name, slug, city);
-
             // all of it checked: the server's rows for this mission make way for these
             Zones.Maps = Zones.Maps.Where(x => !oldPlaces.Contains(x.Id)).ToArray();
             Counters.Missions = Counters.Missions.Where(x => x.Group != name).ToArray();
@@ -723,9 +742,7 @@ namespace PsuServer.Data
             if (Text(m, "ownDrops").Equals("True", StringComparison.OrdinalIgnoreCase)) OwnDrops.Add(name);
             Log.Info("imported missions: your version of " + name + " plays in place of the server's (" + r.Maps.Count + " blocks, " + r.Missions.Count + " ranks, " + r.Spawns.Count + " enemy groups, " + r.Boxes.Count + " boxes)");
         }
-
         static string Clip(string s, int n) => s.Length <= n ? s : s.Substring(0, n);
-
         static void Add(Rows r)
         {
             Zones.Maps = Zones.Maps.Concat(r.Maps).ToArray();
@@ -749,12 +766,9 @@ namespace PsuServer.Data
             ImportedRewards.AddRange(r.Rewards);
             npcs.AddRange(r.Npcs);
         }
-
         static readonly List<Shops.Row> npcs = new List<Shops.Row>();
         /// <summary>The imported missions' people in a place (none for every place the sheets know, so their zone files are as before).</summary>
         public static List<Shops.Row> NpcsAt(string place) => npcs.Where(n => n.Place == place).ToList();
-
-
         /// <summary>The imported missions' rewards, which Loot.RewardRows adds to the sheet's (the sheet is read again on a dev PC).</summary>
         public static readonly List<Zones.Reward> ImportedRewards = new List<Zones.Reward>();
     }
