@@ -657,7 +657,7 @@
   "slot_head": "0x0000001E",
   "online": 1,
   "about": "The mag in its owner's party (creator 2026-11-28: 'now we just have to have it working in inviting to the party'). Inviting the mag's card (C2S 101B, Target = the card's gid) puts it in a party slot of 1005 as the game's own computer partner: the game adds one itself with 82209E00 (slot +0 u32 0x1E, +4 u32 npc id + 1, name, +0x50 level, +0x54 kind 3 'invited outside a mission', +0x55 1, +0x56 slot, +0x58 u16 npc id), and the NPC table (DAT_828FFCB4) holds 43 partners: 0-41 story characters, whose names replace the packet's (82208B40 when id < 0x2A), and 42 = the mag, whose partner card the game unlocks with story flag 0x2A for forms 8-12/16-40 (82312758, 82365BC8). Id 42 keeps the name sent. Outside missions +0x57 stays 0 (1 registers it with the mission partner table, 82319718). The slot's u16/u32 fields arrive little-endian: the game swaps +2, +4, +0x50, +0x52, +0x58, +0x9C..+0xB0, +0xB8, +0xBC (8220F820), so slot_head is the value the game holds (bytes +0,+1, then +2 as a u16).",
-  "beside": 25.0,
+  "beside": 0.0,
   "create_syscall": 183,
   "team_syscall": 186,
   "team_slot": 5,
@@ -672,6 +672,7 @@
    1
   ],
   "look": "UABlAHQAZQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIBACh/AAAAAMoTAADKEwEAyhMCAMoTAwDKEwQAyhMFAAAAAAAAAAAAAAAA/38AAAAAAAD/fwAA/38AAAAAAAD//wAA//8CAP9/AAAAAAAA//8AAP//AAD//wAA//8AAP//AAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAAAAAAAAAAAAAAAAAABZTgBS",
-  "look_about": "The mag's character block (0x114 bytes, as 0201 sends it at CharOff): the game's own partner 42 (NPC table DAT_828FFCB4 entry 42, a CAST female the beta calls Pete), read from the running game 2026-11-28 and put in the byte order 0201 carries (823DE738 swaps +0..+0x3F u16, +0x48..+0x5C and +0x6C..+0xA0 u32, +0xA4..+0xA8 u16, +0xAC..+0xD0 u32, +0xD4..+0x113 u16). The server writes the mag's name at +0 and its level."
+  "look_about": "The mag's character block (0x114 bytes, as 0201 sends it at CharOff): the game's own partner 42 (NPC table DAT_828FFCB4 entry 42, a CAST female the beta calls Pete), read from the running game 2026-11-28 and put in the byte order 0201 carries (823DE738 swaps +0..+0x3F u16, +0x48..+0x5C and +0x6C..+0xA0 u32, +0xA4..+0xA8 u16, +0xAC..+0xD0 u32, +0xD4..+0x113 u16). The server writes the mag's name at +0 and its level.",
+  "beside_about": "How far to the owner's side the mag appears (0201) and is called (apc.create). 0 since 0.6.237 (creator on 0.6.236: 'the mag spawned in the wall ... She's supposed to spawn next to me'): 25 put her 25 units sideways of the owner's last reported spot, which in Unsafe Passage block 1's corridor (owner at x 7.9, facing 181 degrees) was x -17.3, inside the wall; her partner AI then walked her to x -12.4 z 1074.6 and she stayed there against it. At the owner's own spot she is always on open floor."
  }
 }
