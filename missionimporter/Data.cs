@@ -33,10 +33,10 @@ namespace MissionImporter
         [Category("Enemy group"), Description("How far these enemies may walk from their spot (game units).")] public float Walk { get; set; } = 200;
         [Category("Enemy group"), Description("The id of a box in this block: these enemies come out when it is broken. Empty: they are there from the start.")] public string FromBox { get; set; } = "";
         [Browsable(false)] public List<EnemyKind> Enemies { get; set; } = new List<EnemyKind>();
-        /// <summary>Sequencing (the checkbox above the group's enemies): one enemy out at a time, the next once the last falls.</summary>
+        /// <summary>Sequencing (the checkbox above the group's enemies): each row in Enemies spawns together as a wave (e.g. 3 pannons at once), and the next row spawns once every enemy in the current wave is defeated.</summary>
         [Browsable(false)] public bool Sequencing { get; set; }
         [Category("Enemy group"), Description("Who is in this group (edit them in the list below the map)."), ReadOnly(true)]
-        public string Who => Enemies.Count == 0 ? "(none yet)" : string.Join(", ", Enemies.Select(e => e.Count + " " + e.Enemy));
+        public string Who => Enemies.Count == 0 ? "(none yet)" : string.Join(Sequencing ? " -> " : ", ", Enemies.Select(e => e.Count + " " + e.Enemy));
         public override string Label => "Enemies " + Id + " (" + Who + ")";
     }
     public sealed class BoxSpot : Placed
@@ -64,7 +64,7 @@ namespace MissionImporter
         [Category("Door"), Description("warp only: how close a player steps to use it.")] public float Radius { get; set; } = 20;
         [Category("Door"), Description("end only: the id of an enemy group in this block. Left empty, the end door is there from the start. With a group, the way out appears only once that group is defeated: a yellow pad comes out where the group stands, and stepping on it finishes the mission.")]
         public string AfterFight { get; set; } = "";
-        [Category("Door"), Description("door only: -1 opens for anyone; 0, 1 or 2: stays shut (red) until a player has the key of that number in this block (place it with Key).")] public int OpensWithKey { get; set; } = -1;
+        [Category("Door"), Description("door only: -1 opens for anyone; 0-12: stays shut (red) until a player has the key of that number in this block (place it with Key).")] public int OpensWithKey { get; set; } = -1;
         public override string Label => (Kind == "warp" ? "Warp " : Kind == "door" ? "Door " : "Exit (" + Kind + ") ") + Id + (Kind == "end" && !string.IsNullOrEmpty(AfterFight) ? " (after " + AfterFight + ")" : "");
     }
     /// <summary>
@@ -76,7 +76,7 @@ namespace MissionImporter
     {
         public FenceSpot() { Terminal = new TerminalSpot { Fence = this }; End = new FenceEnd { Fence = this }; }
         [Category("Laser fence"), Description("A short name for this fence.")] public string Id { get; set; } = "";
-        [Category("Laser fence"), Description("The key (0, 1 or 2) of this block that opens it at its terminal. Place that key with Key.")] public int OpensWithKey { get; set; }
+        [Category("Laser fence"), Description("The key (0-12) of this block that opens it at its terminal. Place that key with Key.")] public int OpensWithKey { get; set; }
         [Category("Laser fence"), Description("Which of the map's fence posts: the list is this map's own (0-2 on the corridor maps, 3-5 on Neudaiz's Mizuraki maps)."), TypeConverter(typeof(FenceModelChoice))] public int Model { get; set; }
         [Category("Laser fence"), Description("Which of the map's laser walls: the list is this map's own (0-2 on the corridor maps; 0, 1 and 3 on Neudaiz's Mizuraki maps)."), TypeConverter(typeof(WallModelChoice))] public int Wall { get; set; }
         [Category("Laser fence"), Description("How close a player with the key comes to the terminal for the fence to open.")] public float Reach { get; set; } = 30;
@@ -185,7 +185,7 @@ namespace MissionImporter
     public sealed class KeySpot : Placed
     {
         [Category("Key"), Description("A short name for this key.")] public string Id { get; set; } = "";
-        [Category("Key"), Description("Its number, 0, 1 or 2: it opens this block's doors whose Opens with key is this number. Up to 4 keys of a block may share a number: they are pieces of one key, and the door opens once every piece is taken.")] public int Number { get; set; }
+        [Category("Key"), Description("Its number, 0-12 (up to 13 keys per block, matching the game's key table): it opens this block's doors or laser fences whose Opens with key is this number. Up to 4 keys of a block may share a number: they are pieces of one key, and the door opens once every piece is taken.")] public int Number { get; set; }
         [Category("Key"), Description("When it shows: after an enemy group is defeated (Fight), lying there from the start, or when a box is broken (Box).")] public KeyAppears Appears { get; set; } = KeyAppears.WhenItsFightIsDefeated;
         [Category("Key"), Description("When its fight is defeated: the id of that enemy group in this block.")] public string Fight { get; set; } = "";
         [Category("Key"), Description("When its box breaks: the id of that box in this block. It comes out where you place the key, so put it by the box.")] public string Box { get; set; } = "";
@@ -302,6 +302,7 @@ namespace MissionImporter
     /// <summary>The reference lists the server writes into dev\ (Missions.json, Maps.json, Music.json, All Items.json, NPCs.json), and MongoDB.</summary>
     public static class MissionData
     {
+        public const int MaxKeyNumber = 12;      // PSU key table (8203C250) has 13 key kinds: 0-4 (1-piece), 5-8 (2-piece), 9-12 (3-4 piece)
         public static readonly string[] Ranks = { "C", "B", "A", "S", "S2" };
         public static List<(string Id, string Name)> Enemies = new List<(string, string)>();
         /// <summary>Each enemy's row in the game's EnemyLVTable (from Missions.json): enemies of one row are one kind to the game (Gohmon and Olgohmon share row 17).</summary>
@@ -409,10 +410,12 @@ namespace MissionImporter
             void At(Placed p, Dictionary<string, object> d) { var a = Arr(d["at"]); p.Block = BlockOf(d); p.X = Fl(a[0]); p.Y = Fl(a[1]); p.Z = Fl(a[2]); p.Facing = Fl(d, "facing"); }
             foreach (var e in Arr(m["enemies"]).Select(Obj))
             {
-                var g = new EnemyGroup { Id = S(e, "id"), Wake = Fl(e, "wake"), Walk = Fl(e, "walk"), Sequencing = S(e, "sequencing").Equals("True", StringComparison.OrdinalIgnoreCase) };
+                var waves = Arr(e["waves"]).Select(Obj).ToList();
+                var g = new EnemyGroup { Id = S(e, "id"), Wake = Fl(e, "wake"), Walk = Fl(e, "walk"), Sequencing = S(e, "sequencing").Equals("True", StringComparison.OrdinalIgnoreCase) || waves.Count > 1 };
                 At(g, e);
-                foreach (var w in Arr(e["waves"]).Select(Obj).Take(1))
-                    g.Enemies = Arr(w["enemies"]).Select(Obj).Select(k => new EnemyKind { Enemy = S(k, "enemy"), Count = In(k, "count", 1) }).ToList();
+                foreach (var w in waves)
+                    foreach (var k in Arr(w["enemies"]).Select(Obj))
+                        g.Enemies.Add(new EnemyKind { Enemy = S(k, "enemy"), Count = In(k, "count", 1) });
                 x.Enemies.Add(g);
             }
             foreach (var b in Arr(m["boxes"]).Select(Obj))
@@ -424,7 +427,8 @@ namespace MissionImporter
             NumberBoxes(x);
             foreach (var d in Arr(m["doors"]).Select(Obj))
             {
-                var s = new DoorSpot { Id = S(d, "id"), Kind = S(d, "kind"), Model = In(d, "model"), OpensWithKey = In(d, "key", 255) <= 2 ? In(d, "key", 255) : -1 };
+                int dk = In(d, "key", 255);
+                var s = new DoorSpot { Id = S(d, "id"), Kind = S(d, "kind"), Model = In(d, "model"), OpensWithKey = dk >= 0 && dk <= MaxKeyNumber ? dk : -1 };
                 At(s, d);
                 if (d.TryGetValue("arrive", out var ar)) { var a = Arr(ar); s.ArriveX = Fl(a[0]); s.ArriveY = Fl(a[1]); s.ArriveZ = Fl(a[2]); s.ArriveFacing = Fl(d, "arriveFacing"); }
                 x.Doors.Add(s);
@@ -508,14 +512,23 @@ namespace MissionImporter
                         x.Blocks.Add(new Block { Map = S(b, "map"), Title = S(b, "title"), Music = In(b, "music", -1), X = Fl(b, "x"), Y = Fl(b, "y"), Z = Fl(b, "z"), Facing = Fl(b, "facing"), SpawnLocked = Bo(b, "spawnLocked"), SpawnFrom = S(b, "spawnFrom") });
                     foreach (var e in db.All(x.Name + " - Enemies"))
                     {
-                        var g = new EnemyGroup { Id = S(e, "_id"), Block = In(e, "block", 1), X = Fl(e, "x"), Y = Fl(e, "y"), Z = Fl(e, "z"), Facing = Fl(e, "facing"), Locked = Bo(e, "locked"), Wake = Fl(e, "wake", 200), Walk = Fl(e, "walk", 200), FromBox = S(e, "fromBox"), Sequencing = S(e, "sequencing").Equals("True", StringComparison.OrdinalIgnoreCase) };
+                        var waves = Lst(e, "waves");
+                        bool seq = Bo(e, "waveSequencing") || S(e, "sequencing").Equals("True", StringComparison.OrdinalIgnoreCase) || waves.Count > 1;
+                        var g = new EnemyGroup { Id = S(e, "_id"), Block = In(e, "block", 1), X = Fl(e, "x"), Y = Fl(e, "y"), Z = Fl(e, "z"), Facing = Fl(e, "facing"), Locked = Bo(e, "locked"), Wake = Fl(e, "wake", 200), Walk = Fl(e, "walk", 200), FromBox = S(e, "fromBox"), Sequencing = seq };
                         g.Enemies = Lst(e, "enemies").Select(k => new EnemyKind { Enemy = S(k, "enemy"), Count = In(k, "count", 1) }).ToList();
+                        if (g.Enemies.Count == 0 && waves.Count > 0)
+                            foreach (var w in waves)
+                                foreach (var k in Lst(w, "enemies"))
+                                    g.Enemies.Add(new EnemyKind { Enemy = S(k, "enemy"), Count = In(k, "count", 1) });
                         x.Enemies.Add(g);
                     }
                     foreach (var d in db.All(x.Name + " - Doors"))
+                    {
+                        int dk = In(d, "key", 255);
                         x.Doors.Add(new DoorSpot { Id = S(d, "_id"), Block = In(d, "block", 1), Kind = S(d, "kind"), X = Fl(d, "x"), Y = Fl(d, "y"), Z = Fl(d, "z"), Facing = Fl(d, "facing"), Locked = Bo(d, "locked"), Model = In(d, "model"),
                             ArriveX = Fl(d, "arriveX"), ArriveY = Fl(d, "arriveY"), ArriveZ = Fl(d, "arriveZ"), ArriveFacing = Fl(d, "arriveFacing"), Radius = Fl(d, "radius", 20),
-                            OpensWithKey = In(d, "key", 255) <= 2 ? In(d, "key", 255) : -1, AfterFight = S(d, "afterFight") });
+                            OpensWithKey = dk >= 0 && dk <= MaxKeyNumber ? dk : -1, AfterFight = S(d, "afterFight") });
+                    }
                     foreach (var k in Lst(m, "keys"))
                         x.Keys.Add(new KeySpot { Id = S(k, "id"), Block = In(k, "block", 1), X = Fl(k, "x"), Y = Fl(k, "y"), Z = Fl(k, "z"), Facing = Fl(k, "facing"), Locked = Bo(k, "locked"), Number = In(k, "kind"),
                             Appears = S(k, "appears") == "start" ? KeyAppears.FromTheStart : S(k, "appears") == "box" ? KeyAppears.WhenItsBoxBreaks : KeyAppears.WhenItsFightIsDefeated,
@@ -586,7 +599,12 @@ namespace MissionImporter
             foreach (var g in m.Enemies)
             {
                 if (g.Enemies.Count == 0) p.Add("Enemy group " + g.Id + " has no enemies.");
-                if (g.Enemies.Sum(e => e.Count) > 10) p.Add("Enemy group " + g.Id + ": at most 10 enemies a group.");
+                if (g.Sequencing)
+                {
+                    if (g.Enemies.Any(e => e.Count > 10)) p.Add("Enemy group " + g.Id + ": at most 10 enemies per wave row.");
+                    if (g.Enemies.Sum(e => e.Count) > 29) p.Add("Enemy group " + g.Id + ": at most 29 enemies total across all waves of one group.");
+                }
+                else if (g.Enemies.Sum(e => e.Count) > 10) p.Add("Enemy group " + g.Id + ": at most 10 enemies a wave (turn on Sequencing to split rows into separate waves).");
                 foreach (var e in g.Enemies) if (!Enemies.Any(x => x.Id == e.Enemy)) p.Add("Enemy group " + g.Id + ": \"" + e.Enemy + "\" is not one of the server's enemies.");
             }
             // a map loads at most 4 enemy kinds (sheets/enemies.json about); enemies of one EnemyLVTable row are one kind
@@ -599,19 +617,33 @@ namespace MissionImporter
                 p.Add("Enemy group " + g.Id + " comes out of box \"" + g.FromBox + "\", which block " + g.Block + " doesn't have.");
             foreach (var k in m.Keys)
             {
-                if (k.Number < 0 || k.Number > 2) p.Add("Key " + k.Id + ": its number must be 0, 1 or 2.");
+                if (k.Number < 0 || k.Number > MaxKeyNumber) p.Add("Key " + k.Id + ": its number must be 0-" + MaxKeyNumber + ".");
                 if (m.Keys.Count(o => o.Block == k.Block && o.Number == k.Number) > 4) p.Add("Block " + k.Block + " has more than 4 keys numbered " + k.Number + ": at most 4 to one door (each is a piece; the door opens once all are taken).");
                 if (!m.Doors.Any(d => d.Block == k.Block && d.Kind == "door" && d.OpensWithKey == k.Number) && !m.Fences.Any(f => f.Block == k.Block && f.OpensWithKey == k.Number)) p.Add("Key " + k.Id + " opens no door or laser fence: give a door of block " + k.Block + " Opens with key " + k.Number + ", or a laser fence that key. Until one does, the server leaves this key out and the rest of the mission plays (fine if you want that).");
                 if (k.Appears == KeyAppears.WhenItsFightIsDefeated && !m.Enemies.Any(g => g.Block == k.Block && g.Id == k.Fight)) p.Add("Key " + k.Id + " comes out after fight \"" + k.Fight + "\", which block " + k.Block + " doesn't have.");
                 if (k.Appears == KeyAppears.WhenItsBoxBreaks && !m.Boxes.Any(b => b.Block == k.Block && b.Id == k.Box)) p.Add("Key " + k.Id + " comes out of box \"" + k.Box + "\", which block " + k.Block + " doesn't have.");
             }
+            // Check per-block PSU key table limits (8203C250: 13 total kinds: 5 single-piece 0-4, 4 two-piece 5-8, 4 four-piece 9-12)
+            foreach (var blk in m.Keys.GroupBy(k => k.Block))
+            {
+                var groups = blk.GroupBy(k => k.Number).Select(g => (Number: g.Key, Pieces: g.Count())).ToList();
+                int fourPiece = groups.Count(g => g.Pieces >= 3);
+                int multiPiece = groups.Count(g => g.Pieces >= 2);
+                int nonBoxPieces = blk.Count(k => k.Appears != KeyAppears.WhenItsBoxBreaks);
+                if (groups.Count > MaxKeyNumber + 1) p.Add("Block " + blk.Key + " has " + groups.Count + " distinct keys: the game supports at most " + (MaxKeyNumber + 1) + " (0-" + MaxKeyNumber + ") per block.");
+                if (fourPiece > 4) p.Add("Block " + blk.Key + " has " + fourPiece + " keys with 3-4 pieces: the game supports at most 4 such keys per block.");
+                if (multiPiece > 8) p.Add("Block " + blk.Key + " has " + multiPiece + " multi-piece keys: the game supports at most 8 keys with 2 or more pieces per block.");
+                if (nonBoxPieces > 31) p.Add("Block " + blk.Key + " has " + nonBoxPieces + " non-box key pickups: at most 31 fit in the block's key show flags (64-95).");
+            }
             foreach (var d in m.Doors.Where(d => d.Kind == "end" && !string.IsNullOrEmpty(d.AfterFight) && !m.Enemies.Any(g => g.Block == d.Block && g.Id == d.AfterFight)))
                 p.Add("End door " + d.Id + " comes out after fight \"" + d.AfterFight + "\", which block " + d.Block + " doesn't have.");
-            foreach (var d in m.Doors.Where(d => d.Kind == "door" && d.OpensWithKey >= 0 && !m.Keys.Any(k => k.Block == d.Block && k.Number == d.OpensWithKey)))
+            foreach (var d in m.Doors.Where(d => d.Kind == "door" && d.OpensWithKey > MaxKeyNumber))
+                p.Add("Door " + d.Id + ": Opens with key must be -1 or 0-" + MaxKeyNumber + ".");
+            foreach (var d in m.Doors.Where(d => d.Kind == "door" && d.OpensWithKey >= 0 && d.OpensWithKey <= MaxKeyNumber && !m.Keys.Any(k => k.Block == d.Block && k.Number == d.OpensWithKey)))
                 p.Add("Door " + d.Id + " waits on key " + d.OpensWithKey + ", but block " + d.Block + " has no key " + d.OpensWithKey + " (fine if you want that: the server's end doors that open when the mission clears are so).");
             foreach (var f in m.Fences)
             {
-                if (f.OpensWithKey < 0 || f.OpensWithKey > 2) p.Add("Laser fence " + f.Id + ": its key must be 0, 1 or 2.");
+                if (f.OpensWithKey < 0 || f.OpensWithKey > MaxKeyNumber) p.Add("Laser fence " + f.Id + ": its key must be 0-" + MaxKeyNumber + ".");
                 if (!m.Keys.Any(k => k.Block == f.Block && k.Number == f.OpensWithKey)) p.Add("Laser fence " + f.Id + " opens with key " + f.OpensWithKey + ", but block " + f.Block + " has no key " + f.OpensWithKey + ": place one with Key, or the fence never opens.");
                 if (f.Model < 0 || f.Model > 49 || f.Wall < 0 || f.Wall > 49 || f.Terminal.Model < 0 || f.Terminal.Model > 9) p.Add("Laser fence " + f.Id + ": post and wall 0-49, terminal 0-9 (the corridor maps have posts and walls 0-2 and terminal 0).");
                 if ((f.EndX - f.X) * (f.EndX - f.X) + (f.EndZ - f.Z) * (f.EndZ - f.Z) < 10 * 10) p.Add("Laser fence " + f.Id + " is too short: drag its post B away from post A.");
@@ -703,8 +735,14 @@ namespace MissionImporter
                 }
                 Fill(m.Name + " - Blocks", m.Blocks.Select((b, i) => (object)D("_id", "block-" + (i + 1), "block", i + 1, "map", b.Map, "title", b.Title, "music", b.Music,
                     "x", b.X, "y", b.Y, "z", b.Z, "facing", b.Facing, "spawnLocked", b.SpawnLocked, "spawnFrom", b.SpawnFrom)).ToList());
-                Fill(m.Name + " - Enemies", m.Enemies.Select(g => (object)D("_id", g.Id, "block", g.Block, "x", g.X, "y", g.Y, "z", g.Z, "facing", g.Facing, "locked", g.Locked, "wake", g.Wake, "walk", g.Walk, "fromBox", g.FromBox ?? "", "sequencing", g.Sequencing,
-                    "enemies", g.Enemies.Select(e => (object)D("enemy", e.Enemy, "count", e.Count)).ToList())).ToList());
+                // sequencing is written false so ImportedMissions.Sequenced does not force 1-by-1 spawns (ZoneFiles.EnemyYnr wave +6 = 1);
+                // instead, waveSequencing splits each row into its own native PSU wave in "waves" (e.g. Wave 1: 3 pannons at once -> Wave 2: next row at once).
+                Fill(m.Name + " - Enemies", m.Enemies.Select(g => (object)D("_id", g.Id, "block", g.Block, "x", g.X, "y", g.Y, "z", g.Z, "facing", g.Facing, "locked", g.Locked, "wake", g.Wake, "walk", g.Walk, "fromBox", g.FromBox ?? "",
+                    "sequencing", false, "waveSequencing", g.Sequencing,
+                    "enemies", g.Enemies.Select(e => (object)D("enemy", e.Enemy, "count", e.Count)).ToList(),
+                    "waves", g.Sequencing
+                        ? g.Enemies.Select(e => (object)D("enemies", new List<object> { D("enemy", e.Enemy, "count", e.Count) })).ToList()
+                        : new List<object> { D("enemies", g.Enemies.Select(e => (object)D("enemy", e.Enemy, "count", e.Count)).ToList()) })).ToList());
                 Fill(m.Name + " - Doors", m.Doors.Select(d => (object)D("_id", d.Id, "block", d.Block, "kind", d.Kind, "x", d.X, "y", d.Y, "z", d.Z, "facing", d.Facing, "locked", d.Locked, "model", d.Model,
                     "arriveX", d.ArriveX, "arriveY", d.ArriveY, "arriveZ", d.ArriveZ, "arriveFacing", d.ArriveFacing, "radius", d.Radius, "key", d.OpensWithKey < 0 ? 255 : d.OpensWithKey, "afterFight", d.Kind == "end" ? d.AfterFight ?? "" : "")).ToList());
                 Fill(m.Name + " - Rewards", m.Rewards.Select((r, i) => (object)D("_id", r.Rank + "-" + i, "rank", r.Rank, "item", r.Item.ToLowerInvariant(), "name", r.Name)).ToList());
