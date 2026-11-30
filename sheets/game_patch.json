@@ -246,6 +246,15 @@
    "max_len": 4,
    "purpose": "Picking a type in the type change window asks 'change type for N Meseta?' (creator 2026-11-27: 'its not giving the promth to spend money to change type'). The talk opens the window in mode 1 (type_window.json opener 823878F0), and the pick routine 82387680 closed a mode-1 window at once (lwz r11,0x268(r31); cmpwi cr6,r11,1; bne cr6,823876AC; else 8226A148 close). bne becomes b 823876AC, so every pick goes on to the counter's own checks: state 2 (1A07 +0x34 = 0), not the type already worn (82387030, message 0x1A), the row pickable (0113 row +0), then the confirm 0xD/4/0x1B with the price (82299B20), whose Yes (823873E8) checks Meseta and sends 0110 kind 3 (player vtable +0xF8, the row at +0x5B4).",
    "source": "0.6.215 log 12:21:46: 0113 10 rows pickable, 1A07 price 1000 allowed, then no 0110 kind 3 before quitting; 8238769C 409A0010 bne cr6,823876AC; nothing else in the beta opens mode 1 except WindowConvert callback 125"
+  },
+  {
+   "id": "partner-params-online",
+   "type": "be32",
+   "address": "0x82311810",
+   "value": "0x60000000",
+   "max_len": 4,
+   "purpose": "A computer partner built online (the mag in a mission, partner 42) gets its own 100-byte AI settings from the game's partner table, as offline: the ctor 82311730 zeroes +0x7D8 and copies the table's entry (ga_apc_param.nbl Param_<npc>.ynr, via 823E6EC0) only when 82716BA0 is 0 (offline); online it waits for S2C 1601 (82312188 -> 823109F0), which the server never sent, so +0x7FC (keep-near 18.0), +0x800 (enemy search radius 30.0), +0x804 and the fighting style bytes +0x818.. stayed 0 and the AI never found an enemy (beq 0x82311840 becomes nop).",
+   "source": "82311804 bl 825EAB98 / 82311810 beq (41820030); 82314EE8 builds the search sphere from +0x800, 82317720 picks the nearest enemy of it into +0x778; creator 2026-11-29: 'Mag is working by following the player. However its not attacking enemys'; 01:21 log: EMMY's game sent 0102 kind 02 (attack) for EMMY and only kinds 01/08 for the partner (2B)"
   }
  ]
 }

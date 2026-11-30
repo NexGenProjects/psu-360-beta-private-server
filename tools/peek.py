@@ -6,6 +6,7 @@ usage: python -I tools/peek.py dump <guest address> [bytes]      hex dump
        python -I tools/peek.py spawners                          each TEnemyGateway: where it is and what state it's in
        python -I tools/peek.py enemies                           each enemy object: its kind and every position-like field
        python -I tools/peek.py reward [seconds]                  the mission result's reward window and class window, as they change
+       python -I tools/peek.py partner [seconds]                 the game's own partner (the mag in a mission, class 82311730): target, think state, flags
        python -I tools/peek.py grind [seconds]                   the grind menu (TWeaponCustomShop 829047FC) as it changes: state, the bar, its result"""
 import ctypes, struct, sys
 from ctypes import wintypes as w
@@ -203,3 +204,28 @@ elif cmd == 'stock':        # Your Room's storage (0.6.206): the room 82904D70 (
             print('   storage slots', now[10], flush=True)
             seen = now
         time.sleep(0.1)
+elif cmd == 'partner':      # the partner object (vtable 8202FD94, 82311730): +0x754 brain (82321488, think 823228C0), +0x760 target finder (823176C0, tick 82317C08 -> 82317720),
+    # +0x770 the search sphere, +0x778 its target (an enemy's collision handle), +0x790 leader id, +0x840 order block (+0 order, +0xC character, +0x10 handle), +0x888 flags
+    # (bit 3 free to think), partner records 828FF7A8[npc] (+9 think now), 828FFB98[npc] made; 828F9548 the map's route table (LndRoute, 0x94 rows), 82716BA0 1 = online
+    import time
+    seen = None
+    for _ in range(int(float(sys.argv[2]) * 4) if len(sys.argv) > 2 else 1):
+        objs = [h for h in find(0x8202FD94) if h < 0x80000000]
+        rows = []
+        for o in objs:
+            npc = u16(o + 0x78E) or 0
+            rec = u32(0x828FF7A8 + 4 * npc) if npc < 72 else 0
+            brain, finder, order = u32(o + 0x754) or 0, u32(o + 0x760) or 0, u32(o + 0x840) or 0
+            route = u32(0x828F9548) or 0
+            rows.append((hex(o), npc, hex(u32(o + 0x790) or 0), hex(u32(o + 0x798) or 0), 'pos', tuple(f32s(o + 0x114, 3) or ()),
+                         'sphere', hex(u32(o + 0x770) or 0), 'target', (read(o + 0x778, 8) or b'').hex(), 'flags', hex(u32(o + 0x888) or 0),
+                         'radius', tuple(f32s(o + 0x7FC, 2) or ()), 'order', (read(order, 0x20) or b'').hex(' ', 4) if order else '-',
+                         'brain', (read(brain, 0x30) or b'').hex(' ', 4) if brain else '-', 'finder', (read(finder, 0x1C) or b'').hex(' ', 4) if finder else '-',
+                         'record', (read(rec, 0x10) or b'').hex(' ') if rec else '-', 'made', (read(0x828FFB98 + npc, 1) or b'').hex(),
+                         'route', hex(route), (read(route, 8) or b'').hex(' ', 4) if route else '-', 'mode', u32(0x82716BA0), 'apc', hex(u32(0x828FFC30) or 0), hex(u32(0x828FFC4C) or 0)))
+        if rows != seen:
+            print(time.strftime('%H:%M:%S'), len(rows), 'partner(s)', flush=True)
+            for r in rows:
+                print('  ', *r, flush=True)
+            seen = rows
+        time.sleep(0.25)
