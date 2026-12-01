@@ -190,7 +190,14 @@ namespace PsuServer.Servers
             base.Start();
             keepAlive = new Timer(_ => { foreach (var s in Everyone()) s.Conn.Send(KeepAlivePing.Build()); }, null, 20000, 20000);     // the list copied first: logins and every message's lookup never wait on it
             int tick = (int)Zones.DamageRules.First(r => r.Id == "pp_tick_seconds").Value;
-            ppRecovery = new Timer(_ => { foreach (var s in Everyone()) s.Lobby?.RecoverPp(s, tick); }, null, tick * 1000, tick * 1000);
+            // a player's weapons and bag are changed only while that player's messages wait (lock s, as every handler takes): 2026-11-30 10:10:58 the refill's save
+            // read EMMY's items while her pickup (0106, Photon) added one, and the unhandled "collection was modified" closed the server mid-fight
+            ppRecovery = new Timer(_ =>
+            {
+                foreach (var s in Everyone())
+                    try { lock (s) if (s.Character != null) s.Lobby?.RecoverPp(s, tick); }
+                    catch (Exception e) { Log.Warn((s.Character?.Name ?? s.Conn.Name) + "'s PP refill skipped: " + e.Message); }
+            }, null, tick * 1000, tick * 1000);
         }
 
         protected override void OnConnect(Conn c)
@@ -704,7 +711,8 @@ namespace PsuServer.Servers
             if (ids.Count == 0) return 0;
             Session s;
             lock (sessions) s = sessions.Values.FirstOrDefault(x => x.Character != null && x.Lobby != null && !Storage.IsSim(x.Xuid) && x.Conn.Remote.Address.ToString() == remote);
-            return s == null ? 0 : s.Lobby.PutBack(s, ids);
+            if (s == null) return 0;
+            lock (s) return s.Character != null && s.Lobby != null ? s.Lobby.PutBack(s, ids) : 0;      // with the player's own messages, never beside them
         }
 
         public bool HasPlayerFrom(string ip)

@@ -10,6 +10,8 @@ namespace PsuServer.Data
     public static class BagFile
     {
         const int ItemsAt = 0x144, ItemSize = 0x24, ItemIdAt = 4, ItemCodeAt = 8, ItemCountAt = 0xC;
+        /// <summary>Where a bag's item rows start in Data, how many and how long (0A04 carries the same rows).</summary>
+        public const int BagItemsAt = ItemsAt, BagRows = 60, BagRowBytes = ItemSize;
         const int DetailsAt = 0x9B4, DetailSize = 0x48, DetailNameBytes = 0x2E, DetailTypeAt = 0x2F;
         const int RaceAt = 0x40, SexAt = 0x41, MaxStack = 99;
         public const int JobAt = 0x42;

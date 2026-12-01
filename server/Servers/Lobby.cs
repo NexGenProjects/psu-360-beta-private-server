@@ -1960,7 +1960,7 @@ namespace PsuServer.Servers
             Array.Copy(nameBytes, 0, look, 0, Math.Min(nameBytes.Length, 0x3E));
             var mc = new Character { Name = MagNameOf(s), Level = MagCharacterLevel(s), Block = Convert.ToBase64String(look), Dir = c.Dir, Y = c.Y,
                 X = c.X + (float)(Math.Cos(turn) * Generated.MagActs.PartyBeside), Z = c.Z - (float)(Math.Sin(turn) * Generated.MagActs.PartyBeside) };
-            var mag = new Session { Character = mc, Gid = MagCardGid(s), Lid = obj, HasPosition = true };
+            var mag = new Session { Character = mc, Gid = MagPartnerGid, Lid = obj, HasPosition = true };      // the seat's id from the start (0.6.245): the game's registry of remote bags finds her by it
             var block = Block(mag, map.Quest, map.Zone, map.MapId, s.Entry);
             block[Generated.MagActs.PartyApcFlagAt] = 1;                                    // a partner: the game's partner class (82165570 -> 8231C1B8)
             W.U16(block, Generated.MagActs.PartyApcNpcAt, (ushort)npc);
@@ -1969,8 +1969,40 @@ namespace PsuServer.Servers
             var t = new byte[0x138 - PartyMember.Size];
             MagSlot(t, 0, s, seat, 2, 1, obj);
             s.Conn.Send(PartyMember.Build(s.Gid, t));
+            SendMagKit(s, mag);
             Log.Info(c.Name + "'s mag " + MagNameOf(s) + " came into " + map.Name + " as the game's partner " + npc + " (object " + obj + ", seat " + seat + ")");
             Melty.Pass("mag-in-mission");
+        }
+
+        /// <summary>The mag partner's id once seated: its party slot's (MagSlot +4, npc + 1 = 0x2B), which 1004 kind 2 gives the character (+0x338) and its own 0503s carry.</summary>
+        public const uint MagPartnerGid = Generated.MagActs.PartyNpcId + 1u;
+
+        /// <summary>
+        /// The mag partner's own kit (mag_evolution.json party kit: the game's partner 42 kit, Item_p01): online the game gives a partner made by 0201 a bag only
+        /// from its registry of remote bags (821CDC68 by gid), and reads the partner's weapons for its attacks (823166C0) only once that registry has it. S2C 0A04
+        /// (82213158) registers the bag, copies it into the partner and equips it; then a 0105 equip puts the worn weapon in its hand. Item ids from the top of the
+        /// range down, never one a player online holds (players' new ids count up from 0x1000, so they don't meet: 0.6.238).
+        /// </summary>
+        void SendMagKit(Session owner, Session mag)
+        {
+            var mc = mag.Character;
+            var taken = IdsHeldBesides(null);
+            long next = BagFile.LastItemId;
+            foreach (var k in Generated.MagActs.PartyKit)
+            {
+                while (next > BagFile.FirstItemId && (taken.Contains(next) || mc.Items.Any(i => i.Id == next))) next--;
+                mc.Items.Add(new BagItem { Id = next--, Code = k.Code, Count = k.Count, Type = (int)(k.Code >> 24), Equipped = k.Worn ? 1 : 0, Name = k.Name });
+            }
+            var data = BagFile.Data(mc);
+            owner.Conn.Send(RemoteBag.Build(owner.Lid, mag.Gid, owner.Gid, (byte)mc.Items.Count, R.Bytes(data, BagFile.BagItemsAt, BagFile.BagRows * BagFile.BagRowBytes)));
+            for (int slot = 0; slot < mc.Items.Count; slot++)
+            {
+                var item = mc.Items[slot];
+                if (item.Type != BagFile.WeaponType || item.Equipped == 0) continue;
+                var reply = ItemActionReply.Build(owner.Lid, owner.Gid, mag.Gid, mag.Lid, (byte)slot, ActEquip, (byte)(item.Code >> 24), 0, (uint)item.Id, BagFile.EquipData((uint)item.Code));
+                owner.Conn.Send(RemoteEquipReply(reply, (uint)item.Code));
+            }
+            Log.Info(owner.Character.Name + "'s mag " + mc.Name + " carries " + string.Join(", ", mc.Items.Select(i => i.Name + (i.Count > 1 ? " x" + i.Count : "") + (i.Equipped != 0 ? " (in hand)" : "") + " #" + i.Id.ToString("X"))));
         }
 
         /// <summary>apc.team_into asks for the partner's seat to be on (C2S 1016): it is.</summary>

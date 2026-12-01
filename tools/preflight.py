@@ -1107,6 +1107,11 @@ if _mp.get('npc_id') != 0x2A or _mp.get('slot_kind') not in (2, 3) or _mp.get('o
     problems.append('mag_evolution / party: npc_id 42 (the mag: ids below 42 take a story character name, 82208B40), slot_kind 2-3, online 0-1, slot_head 0x and 8 hex digits, about')
 if _mp.get('create_syscall') != 183 or _mp.get('team_syscall') != 186 or _mp.get('team_slot') not in range(1, 6) or not isinstance(_mp.get('beside'), (int, float)) or _mp['beside'] < 0 or not _mp.get('beside_about') or not _mp.get('mission_about'):
     problems.append('mag_evolution / party: create_syscall 183 (apc.create), team_syscall 186 (apc.team_into), team_slot 1-5, beside 0 or more with beside_about, mission_about')
+_codes = {str(r.get("item", "")).lower() for r in catalog["rows"]}
+if not _mp.get("kit") or not _mp.get("kit_about") or len(_mp["kit"]) > 60 or sum(1 for k in _mp["kit"] if k.get("worn")) > 1 \
+        or any(str(k.get("item", "")).lower() not in _codes or not k.get("name") or not isinstance(k.get("count"), int) or not 1 <= k["count"] <= 99
+               or not isinstance(k.get("worn"), bool) or (k["worn"] and not str(k["item"]).startswith("01")) for k in _mp["kit"]):
+    problems.append("mag_evolution / party / kit: rows {item (in item_catalog), name, count 1-99, worn (one weapon at most, an 01 code)}, at most 60, and kit_about")
 import base64 as _b64
 try:
     _look = _b64.b64decode(_mp.get('look', ''))
