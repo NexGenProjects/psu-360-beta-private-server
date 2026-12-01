@@ -6,6 +6,7 @@ usage: python -I tools/peek.py dump <guest address> [bytes]      hex dump
        python -I tools/peek.py spawners                          each TEnemyGateway: where it is and what state it's in
        python -I tools/peek.py enemies                           each enemy object: its kind and every position-like field
        python -I tools/peek.py reward [seconds]                  the mission result's reward window and class window, as they change
+       python -I tools/peek.py hits [seconds]                    who may report a hit online: the player's and partner's flags, the session ids, the damage queue
        python -I tools/peek.py partner [seconds]                 the game's own partner (the mag in a mission, class 82311730): target, think state, flags
        python -I tools/peek.py grind [seconds]                   the grind menu (TWeaponCustomShop 829047FC) as it changes: state, the bar, its result"""
 import ctypes, struct, sys
@@ -204,6 +205,24 @@ elif cmd == 'stock':        # Your Room's storage (0.6.206): the room 82904D70 (
             print('   storage slots', now[10], flush=True)
             seen = now
         time.sleep(0.1)
+elif cmd == 'hits':         # who may report a hit online (0.6.246): 821705F8 asks the attacker object (+0x1C) for 0x100, then 82171CC8: 0x10000 a character,
+    # 0x4000000 a partner, 82716BA0 +0 mode (1 online), +8 this game's id, +0x10 the leader's; DAT_828F767C the damage manager (TActorDamageManager, +0x20 its 0E00, +0x2C hits queued)
+    import time
+    seen = None
+    for _ in range(int(float(sys.argv[2]) * 4) if len(sys.argv) > 2 else 1):
+        pl = u32(0x828F93C0) or 0
+        objs = [h for h in find(0x8202FD94) if h < 0x80000000]
+        mgr = u32(0x828F767C) or 0
+        buf = u32(mgr + 0x20) if mgr else 0
+        bits = lambda f: ' '.join(n for b, n in ((0x100, 'reports'), (0x10000, 'character'), (0x4000000, 'partner'), (0x800000, '800000'), (0x200000, 'enemy')) if f & b)
+        row = [('session', u32(0x82716BA0), hex(u32(0x82716BA8) or 0), hex(u32(0x82716BB0) or 0)), ('damage manager', hex(mgr), 'queued', u32(buf + 0x2C) if buf else '-', 'sent', u32(buf + 0x34) if buf else '-')]
+        for name, o in [('player', pl)] + [('partner', o) for o in objs]:
+            if o: f = u32(o + 0x1C) or 0; row.append((name, hex(o), 'id', hex(u32(o + 0x338) or 0), 'flags', hex(f), bits(f)))
+        if row != seen:
+            print(time.strftime('%H:%M:%S'), flush=True)
+            for r in row: print('  ', *r, flush=True)
+            seen = row
+        time.sleep(0.25)
 elif cmd == 'partner':      # the partner object (vtable 8202FD94, 82311730): +0x754 brain (82321488, think 823228C0), +0x760 target finder (823176C0, tick 82317C08 -> 82317720),
     # +0x770 the search sphere, +0x778 its target (an enemy's collision handle), +0x790 leader id, +0x840 order block (+0 order, +0xC character, +0x10 handle), +0x888 flags
     # (bit 3 free to think), partner records 828FF7A8[npc] (+9 think now), 828FFB98[npc] made; 828F9548 the map's route table (LndRoute, 0x94 rows), 82716BA0 1 = online

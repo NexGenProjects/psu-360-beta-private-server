@@ -303,6 +303,7 @@ namespace PsuServer.Servers
             {
                 if (!players.Remove(s)) return;
                 magObjects.Remove(s);      // the partner's object went with its owner's place
+                if (magPartners.TryGetValue(s, out var gone)) { fighters.Remove(gone.Lid); magPartners.Remove(s); }
                 others = players.ToList();
             }
             if (map.Kind != ZoneFiles.MissionKind) s.Character.Spots[map.Id] = new Spot { X = s.Character.X, Y = s.Character.Y, Z = s.Character.Z, Dir = s.Character.Dir };
@@ -322,7 +323,7 @@ namespace PsuServer.Servers
             {
                 Fighter f;
                 if (fighters.TryGetValue(id, out f)) return f;
-                var player = players.FirstOrDefault(x => x.Lid == id);
+                var player = players.FirstOrDefault(x => x.Lid == id) ?? magPartners.Values.FirstOrDefault(m => m.Lid == id);      // a mag partner by her object id (0.6.246)
                 if (player == null) return null;
                 int hp = BagFile.NumbersOf(player.Character).Hp;
                 return fighters[id] = new Fighter { Hp = hp, MaxHp = hp, Player = player };
@@ -1929,6 +1930,13 @@ namespace PsuServer.Servers
         readonly Dictionary<Session, ushort> magObjects = new Dictionary<Session, ushort>();      // the object id each owner's partner has here (never a player's lid)
 
         /// <summary>
+        /// Each owner's mag partner here, as a fighter (0.6.246; creator on 0.6.245: 'make her do damage and take damage'): hits the owner's game reports on or from
+        /// her object id count with her own numbers, as a player's do (FighterFor, StatsOf): her race, sex and type from partner 42's own character block, her level
+        /// (MagCharacterLevel), her kit's Hanzo. She has no connection: Attack only sends to players.
+        /// </summary>
+        readonly Dictionary<Session, Session> magPartners = new Dictionary<Session, Session>();
+
+        /// <summary>
         /// The game asks for a partner (C2S 080C, from the block script's apc.create): the mag, as the game's own computer partner (mag_evolution.json party
         /// mission_about). 0201 with the partner mark builds it with the game's partner class, its AI and gear (8231C1B8), beside the owner; 100F gives the waiting
         /// call its character; 1004 seats it (partner control on). Only the owner's game.
@@ -1958,9 +1966,10 @@ namespace PsuServer.Servers
             Array.Clear(look, 0, 0x40);
             var nameBytes = System.Text.Encoding.Unicode.GetBytes(MagNameOf(s));
             Array.Copy(nameBytes, 0, look, 0, Math.Min(nameBytes.Length, 0x3E));
-            var mc = new Character { Name = MagNameOf(s), Level = MagCharacterLevel(s), Block = Convert.ToBase64String(look), Dir = c.Dir, Y = c.Y,
+            var mc = new Character { Name = MagNameOf(s), Level = Math.Min(MagCharacterLevel(s), BagFile.LevelLimitNow), Block = Convert.ToBase64String(look), Dir = c.Dir, Y = c.Y,
                 X = c.X + (float)(Math.Cos(turn) * Generated.MagActs.PartyBeside), Z = c.Z - (float)(Math.Sin(turn) * Generated.MagActs.PartyBeside) };
             var mag = new Session { Character = mc, Gid = MagPartnerGid, Lid = obj, HasPosition = true };      // the seat's id from the start (0.6.245): the game's registry of remote bags finds her by it
+            lock (gate) { magPartners[s] = mag; fighters.Remove(obj); }      // a fresh fighter, full health, each time she is called
             var block = Block(mag, map.Quest, map.Zone, map.MapId, s.Entry);
             block[Generated.MagActs.PartyApcFlagAt] = 1;                                    // a partner: the game's partner class (82165570 -> 8231C1B8)
             W.U16(block, Generated.MagActs.PartyApcNpcAt, (ushort)npc);
