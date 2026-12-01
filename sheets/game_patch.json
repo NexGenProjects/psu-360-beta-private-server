@@ -255,6 +255,96 @@
    "max_len": 4,
    "purpose": "A computer partner built online (the mag in a mission, partner 42) gets its own 100-byte AI settings from the game's partner table, as offline: the ctor 82311730 zeroes +0x7D8 and copies the table's entry (ga_apc_param.nbl Param_<npc>.ynr, via 823E6EC0) only when 82716BA0 is 0 (offline); online it waits for S2C 1601 (82312188 -> 823109F0), which the server never sent, so +0x7FC (keep-near 18.0), +0x800 (enemy search radius 30.0), +0x804 and the fighting style bytes +0x818.. stayed 0 and the AI never found an enemy (beq 0x82311840 becomes nop).",
    "source": "82311804 bl 825EAB98 / 82311810 beq (41820030); 82314EE8 builds the search sphere from +0x800, 82317720 picks the nearest enemy of it into +0x778; creator 2026-11-29: 'Mag is working by following the player. However its not attacking enemys'; 01:21 log: EMMY's game sent 0102 kind 02 (attack) for EMMY and only kinds 01/08 for the partner (2B)"
+  },
+  {
+   "id": "partner-hitbox-helper-0",
+   "type": "be32",
+   "address": "0x82700230",
+   "value": "0x8163001C",
+   "max_len": 4,
+   "purpose": "A helper in the unused end of .text (82700224-82700400, zero in the image, nothing points there): 'is this character this game own, or a computer partner?' for the weapon hitbox checks below. Word 0: lwz r11,0x1C(r3) (the character flags).",
+   "source": "Creator 2026-12-01 on 0.6.246: 'her hits are still not registereing but she is taking dmg'. Live read (tools/peek.py, 0.6.246): the player +0x30 0 = this game id (82716BA0 +8), the mag partner +0x30 5 (her object id), both +0x1C 0x100 / 0x10000; she +0x4000000. A weapon makes its attack hitbox (weapon vtable +0x2C, 821C8428) only when 822334A8(owner) (owner +0x30 == this game id): 821E2E68 normal attack (bl at 821E2FE4), 821E35D0 (821E3608), 821E3DD0 (821E3F7C), 821E4238 photon arts (821E4360; else 821DA3D0, the effect only). Offline her hits go to the game own server (8220C148 -> 82205D70 -> 823A4CA0, 0E -> 823A5DC8 -> 823A7250)."
+  },
+  {
+   "id": "partner-hitbox-helper-1",
+   "type": "be32",
+   "address": "0x82700234",
+   "value": "0x556B014B",
+   "max_len": 4,
+   "purpose": "A helper in the unused end of .text (82700224-82700400, zero in the image, nothing points there): 'is this character this game own, or a computer partner?' for the weapon hitbox checks below. Word 1: rlwinm. r11,r11,0,5,5 (0x04000000, a partner).",
+   "source": "Creator 2026-12-01 on 0.6.246: 'her hits are still not registereing but she is taking dmg'. Live read (tools/peek.py, 0.6.246): the player +0x30 0 = this game id (82716BA0 +8), the mag partner +0x30 5 (her object id), both +0x1C 0x100 / 0x10000; she +0x4000000. A weapon makes its attack hitbox (weapon vtable +0x2C, 821C8428) only when 822334A8(owner) (owner +0x30 == this game id): 821E2E68 normal attack (bl at 821E2FE4), 821E35D0 (821E3608), 821E3DD0 (821E3F7C), 821E4238 photon arts (821E4360; else 821DA3D0, the effect only). Offline her hits go to the game own server (8220C148 -> 82205D70 -> 823A4CA0, 0E -> 823A5DC8 -> 823A7250)."
+  },
+  {
+   "id": "partner-hitbox-helper-2",
+   "type": "be32",
+   "address": "0x82700238",
+   "value": "0x4182000C",
+   "max_len": 4,
+   "purpose": "A helper in the unused end of .text (82700224-82700400, zero in the image, nothing points there): 'is this character this game own, or a computer partner?' for the weapon hitbox checks below. Word 2: beq +12 (not a partner: ask 822334A8).",
+   "source": "Creator 2026-12-01 on 0.6.246: 'her hits are still not registereing but she is taking dmg'. Live read (tools/peek.py, 0.6.246): the player +0x30 0 = this game id (82716BA0 +8), the mag partner +0x30 5 (her object id), both +0x1C 0x100 / 0x10000; she +0x4000000. A weapon makes its attack hitbox (weapon vtable +0x2C, 821C8428) only when 822334A8(owner) (owner +0x30 == this game id): 821E2E68 normal attack (bl at 821E2FE4), 821E35D0 (821E3608), 821E3DD0 (821E3F7C), 821E4238 photon arts (821E4360; else 821DA3D0, the effect only). Offline her hits go to the game own server (8220C148 -> 82205D70 -> 823A4CA0, 0E -> 823A5DC8 -> 823A7250)."
+  },
+  {
+   "id": "partner-hitbox-helper-3",
+   "type": "be32",
+   "address": "0x8270023C",
+   "value": "0x38600001",
+   "max_len": 4,
+   "purpose": "A helper in the unused end of .text (82700224-82700400, zero in the image, nothing points there): 'is this character this game own, or a computer partner?' for the weapon hitbox checks below. Word 3: li r3,1 (a partner counts as this game own).",
+   "source": "Creator 2026-12-01 on 0.6.246: 'her hits are still not registereing but she is taking dmg'. Live read (tools/peek.py, 0.6.246): the player +0x30 0 = this game id (82716BA0 +8), the mag partner +0x30 5 (her object id), both +0x1C 0x100 / 0x10000; she +0x4000000. A weapon makes its attack hitbox (weapon vtable +0x2C, 821C8428) only when 822334A8(owner) (owner +0x30 == this game id): 821E2E68 normal attack (bl at 821E2FE4), 821E35D0 (821E3608), 821E3DD0 (821E3F7C), 821E4238 photon arts (821E4360; else 821DA3D0, the effect only). Offline her hits go to the game own server (8220C148 -> 82205D70 -> 823A4CA0, 0E -> 823A5DC8 -> 823A7250)."
+  },
+  {
+   "id": "partner-hitbox-helper-4",
+   "type": "be32",
+   "address": "0x82700240",
+   "value": "0x4E800020",
+   "max_len": 4,
+   "purpose": "A helper in the unused end of .text (82700224-82700400, zero in the image, nothing points there): 'is this character this game own, or a computer partner?' for the weapon hitbox checks below. Word 4: blr.",
+   "source": "Creator 2026-12-01 on 0.6.246: 'her hits are still not registereing but she is taking dmg'. Live read (tools/peek.py, 0.6.246): the player +0x30 0 = this game id (82716BA0 +8), the mag partner +0x30 5 (her object id), both +0x1C 0x100 / 0x10000; she +0x4000000. A weapon makes its attack hitbox (weapon vtable +0x2C, 821C8428) only when 822334A8(owner) (owner +0x30 == this game id): 821E2E68 normal attack (bl at 821E2FE4), 821E35D0 (821E3608), 821E3DD0 (821E3F7C), 821E4238 photon arts (821E4360; else 821DA3D0, the effect only). Offline her hits go to the game own server (8220C148 -> 82205D70 -> 823A4CA0, 0E -> 823A5DC8 -> 823A7250)."
+  },
+  {
+   "id": "partner-hitbox-helper-5",
+   "type": "be32",
+   "address": "0x82700244",
+   "value": "0x4BB33264",
+   "max_len": 4,
+   "purpose": "A helper in the unused end of .text (82700224-82700400, zero in the image, nothing points there): 'is this character this game own, or a computer partner?' for the weapon hitbox checks below. Word 5: b 822334A8 (tail call: +0x30 == this game id).",
+   "source": "Creator 2026-12-01 on 0.6.246: 'her hits are still not registereing but she is taking dmg'. Live read (tools/peek.py, 0.6.246): the player +0x30 0 = this game id (82716BA0 +8), the mag partner +0x30 5 (her object id), both +0x1C 0x100 / 0x10000; she +0x4000000. A weapon makes its attack hitbox (weapon vtable +0x2C, 821C8428) only when 822334A8(owner) (owner +0x30 == this game id): 821E2E68 normal attack (bl at 821E2FE4), 821E35D0 (821E3608), 821E3DD0 (821E3F7C), 821E4238 photon arts (821E4360; else 821DA3D0, the effect only). Offline her hits go to the game own server (8220C148 -> 82205D70 -> 823A4CA0, 0E -> 823A5DC8 -> 823A7250)."
+  },
+  {
+   "id": "partner-hitbox-821E2FE4",
+   "type": "be32",
+   "address": "0x821E2FE4",
+   "value": "0x4851D24D",
+   "max_len": 4,
+   "purpose": "The mag partner's weapon makes its attack hitbox, so her sword and arts touch enemies and the leader's game reports her hits (82171CC8 lets the leader report a partner's): bl 822334A8 becomes bl 82700230 (the helper above). Only on the owner's game: the server sends the mag to her owner's game alone, and the owner leads.",
+   "source": "Creator 2026-12-01 on 0.6.246: 'her hits are still not registereing but she is taking dmg'. Live read (tools/peek.py, 0.6.246): the player +0x30 0 = this game id (82716BA0 +8), the mag partner +0x30 5 (her object id), both +0x1C 0x100 / 0x10000; she +0x4000000. A weapon makes its attack hitbox (weapon vtable +0x2C, 821C8428) only when 822334A8(owner) (owner +0x30 == this game id): 821E2E68 normal attack (bl at 821E2FE4), 821E35D0 (821E3608), 821E3DD0 (821E3F7C), 821E4238 photon arts (821E4360; else 821DA3D0, the effect only). Offline her hits go to the game own server (8220C148 -> 82205D70 -> 823A4CA0, 0E -> 823A5DC8 -> 823A7250)."
+  },
+  {
+   "id": "partner-hitbox-821E3608",
+   "type": "be32",
+   "address": "0x821E3608",
+   "value": "0x4851CC29",
+   "max_len": 4,
+   "purpose": "The mag partner's weapon makes its attack hitbox, so her sword and arts touch enemies and the leader's game reports her hits (82171CC8 lets the leader report a partner's): bl 822334A8 becomes bl 82700230 (the helper above). Only on the owner's game: the server sends the mag to her owner's game alone, and the owner leads.",
+   "source": "Creator 2026-12-01 on 0.6.246: 'her hits are still not registereing but she is taking dmg'. Live read (tools/peek.py, 0.6.246): the player +0x30 0 = this game id (82716BA0 +8), the mag partner +0x30 5 (her object id), both +0x1C 0x100 / 0x10000; she +0x4000000. A weapon makes its attack hitbox (weapon vtable +0x2C, 821C8428) only when 822334A8(owner) (owner +0x30 == this game id): 821E2E68 normal attack (bl at 821E2FE4), 821E35D0 (821E3608), 821E3DD0 (821E3F7C), 821E4238 photon arts (821E4360; else 821DA3D0, the effect only). Offline her hits go to the game own server (8220C148 -> 82205D70 -> 823A4CA0, 0E -> 823A5DC8 -> 823A7250)."
+  },
+  {
+   "id": "partner-hitbox-821E3F7C",
+   "type": "be32",
+   "address": "0x821E3F7C",
+   "value": "0x4851C2B5",
+   "max_len": 4,
+   "purpose": "The mag partner's weapon makes its attack hitbox, so her sword and arts touch enemies and the leader's game reports her hits (82171CC8 lets the leader report a partner's): bl 822334A8 becomes bl 82700230 (the helper above). Only on the owner's game: the server sends the mag to her owner's game alone, and the owner leads.",
+   "source": "Creator 2026-12-01 on 0.6.246: 'her hits are still not registereing but she is taking dmg'. Live read (tools/peek.py, 0.6.246): the player +0x30 0 = this game id (82716BA0 +8), the mag partner +0x30 5 (her object id), both +0x1C 0x100 / 0x10000; she +0x4000000. A weapon makes its attack hitbox (weapon vtable +0x2C, 821C8428) only when 822334A8(owner) (owner +0x30 == this game id): 821E2E68 normal attack (bl at 821E2FE4), 821E35D0 (821E3608), 821E3DD0 (821E3F7C), 821E4238 photon arts (821E4360; else 821DA3D0, the effect only). Offline her hits go to the game own server (8220C148 -> 82205D70 -> 823A4CA0, 0E -> 823A5DC8 -> 823A7250)."
+  },
+  {
+   "id": "partner-hitbox-821E4360",
+   "type": "be32",
+   "address": "0x821E4360",
+   "value": "0x4851BED1",
+   "max_len": 4,
+   "purpose": "The mag partner's weapon makes its attack hitbox, so her sword and arts touch enemies and the leader's game reports her hits (82171CC8 lets the leader report a partner's): bl 822334A8 becomes bl 82700230 (the helper above). Only on the owner's game: the server sends the mag to her owner's game alone, and the owner leads.",
+   "source": "Creator 2026-12-01 on 0.6.246: 'her hits are still not registereing but she is taking dmg'. Live read (tools/peek.py, 0.6.246): the player +0x30 0 = this game id (82716BA0 +8), the mag partner +0x30 5 (her object id), both +0x1C 0x100 / 0x10000; she +0x4000000. A weapon makes its attack hitbox (weapon vtable +0x2C, 821C8428) only when 822334A8(owner) (owner +0x30 == this game id): 821E2E68 normal attack (bl at 821E2FE4), 821E35D0 (821E3608), 821E3DD0 (821E3F7C), 821E4238 photon arts (821E4360; else 821DA3D0, the effect only). Offline her hits go to the game own server (8220C148 -> 82205D70 -> 823A4CA0, 0E -> 823A5DC8 -> 823A7250)."
   }
  ]
 }
