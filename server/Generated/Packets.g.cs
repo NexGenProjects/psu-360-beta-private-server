@@ -1751,13 +1751,33 @@ namespace PsuServer.Generated
         public const int WeaponSize = 32;
     }
 
-    /// <summary>type-window-ask (0110 C2S, static). Client handler 82245E98. The game's own type change window (TJobChangeCounter 823874E0) asks through the player's sender (vtable 8201CD1C +0xF4 82243200 / +0xF8 82243218 - +0x248 82245E98, packet 82245AE0): Kind 2 when it opens (82386F80, Arg 0): send the type table (0113) and the price (1A07); Kind 3 after Yes on its confirm (823873E8 - 82279AB8, Arg = the type picked, its +0x5B4), sent only when the game's own meseta (player +0x568) covers the price; the game then shows its 'changed' message (WindowText 0xD/4/0x1A) and closes. +0x2C the sender's gid (+0x338), +0x30 its lid</summary>
+    /// <summary>type-window-ask (0110 C2S, static). Client handler 82245E98. The game's own type change window (TJobChangeCounter 823874E0) asks through the player's sender (vtable 8201CD1C +0xF4 82243200 / +0xF8 82243218 - +0x248 82245E98, packet 82245AE0): Kind 2 when it opens (82386F80, Arg 0): send the type table (0113) and the price (1A07); Kind 3 after Yes on its confirm (823873E8 - 82279AB8, Arg = the type picked, its +0x5B4), sent only when the game's own meseta (player +0x568) covers the price; the game then shows its 'changed' message (WindowText 0xD/4/0x1A) and closes. +0x2C the sender's gid (+0x338), +0x30 its lid Also the player's state (0.6.248, creator 2026-12-01: 'when the player is incapascitated it should pop up a message that says return to lobby? and it should return us to the lobby and no close the mission for us to re go in the mission'): Kind 7 about 1.4 s after a character reaches 0 HP (Who = its gid: the player's own, or the mag partner's 0x2B); Kind 8 after Yes on the downed window (82240860 - +0x248(8)). Offline the game's own server answers (82205218 - 823D7EF0, cat 1 sub 0x10 - 823D7D88, jump table 8203C957: kind 7 - 823D6E58: a Scape Doll (vtable +0x90, 823D81A0) revives (823D9810, 823D6248), else 823D5790(3, +0x98) = S2C 0111 kind 3; kind 8 - 823D6460). Kind 6 comes once as a partner is made.</summary>
     public static class TypeWindowAsk
     {
         public const byte Category = 0x01, Sub = 0x10, Channel = 2;
         public const int Size = 60;
+        public static uint Who(byte[] p) { return R.U32(p, 0x2C); }
         public static byte Kind(byte[] p) { return R.U8(p, 0x34); }
         public static uint Arg(byte[] p) { return R.U32(p, 0x38); }
+    }
+
+    /// <summary>player-down-answer (0111 S2C, static). Client handler 82236200. The answer to a downed character (C2S 0110 kind 7), as the game's own offline server sends it (823D4938: 0x3C bytes, cat 1 sub 0x11, channel 3). 82236200 finds the character by Who/WhoLid (8222DE20, 1 = this game's own) and by Kind: 0 vtable +0x238, 1 82233910(Arg), 2 another player's (8223BA68), 3 vtable +0x274 = 822418C0(Arg != 0): +0x6CA/+0x6CB set and, with Arg, 82241608 opens the downed window: a yes/no (82299B20, text table 0xD/0/0xE as 0xF/0/0xE) whose Yes (82240860) sends 0110 kind 8 and No (822408A0) closes it; 4 effect 0x40FB0034; 5 8223BAD0 (state 0x13 - 0x14); 6 vtable +0x27C. +0x38 is swapped as a u32 (82218450).</summary>
+    public static class PlayerDownAnswer
+    {
+        public const byte Category = 0x01, Sub = 0x11, Channel = 3;
+        public const int Size = 60;
+        public static byte[] Build(uint destGid, uint who, uint whoLid, byte kind, uint arg)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(0xFFFF));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.U32(p, 0x2C, (uint)(who));
+            W.U32(p, 0x30, (uint)(whoLid));
+            W.U8(p, 0x34, (byte)(kind));
+            W.U32(p, 0x38, (uint)(arg));
+            return p;
+        }
     }
 
     /// <summary>type-window-table (0113 S2C, static). Client handler 822365A8. The type change window's table: 16 rows of 0x30 copied to TJobChangeCounter +0x2B0 (82387088), +0x5B0 = 1. Row (82217798 swaps): +0 u32 nonzero = may be picked (82387680; 0 shows window 0x1B), +0x14 the type's numbers (82217690: u32, u16 HP, u16, then 8 u16 in the stat table's order ATP DFP ATA EVP STA - TP MST); the window's comparison (82386C08, TJobChangeCompParam) shows HP ATP ATA TP DFP EVP MST STA of the player's type row against the highlighted one; +0x2C u16, +0x2E u16 (TypeWindow writes the type level and its points)</summary>

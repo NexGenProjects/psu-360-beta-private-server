@@ -42,6 +42,8 @@ namespace PsuServer.Servers
         public Where Place;                 // where the party is told this player is (100E)
         public sealed class Where { public int Quest, Zone, MapId, Entry, Counter; public string Name = ""; }
         public Counters.Mission Mission;    // the mission this player started
+        public HeldMission Held;            // a mission they went back to the lobby from when downed (0.6.248): kept open, so the counter takes them in again
+        public sealed class HeldMission { public Counters.Mission Mission; public string Instance; public Zones.Door Door; }
         public int Entry;                   // the entrance they came in by
         public bool Leaving;                // gone through a block's door, new block not loaded yet
         public byte[] PartyName, PartyComment;     // the party settings window's name and comment (1706), as the game sent them (utf16); null: the leader's name, no comment
@@ -219,6 +221,7 @@ namespace PsuServer.Servers
             s?.Lobby?.Leave(s);
             if (s?.Character != null) storage.Save(s.Account);
             if (s != null) DropUnvisited(s.Instance, s);
+            if (s != null) ReleaseHeld(s);
         }
 
         /// <summary>A leader invites the player their cursor is on (100A) or picks from the invite list (101B): the invite goes to that player's game, which shows the party icon.</summary>
@@ -794,6 +797,7 @@ namespace PsuServer.Servers
         /// <summary>Everyone has left a mission: its copy of the level and its database row are removed, which saves on resources.</summary>
         void CloseInstance(string instance)
         {
+            lock (sessions) if (sessions.Values.Any(x => x.Held?.Instance == instance)) return;      // a downed player's, kept for them (0.6.248)
             lock (lobbies)
             {
                 if (BlocksOf(instance).Any(x => x.Count > 0)) return;
@@ -1166,6 +1170,53 @@ namespace PsuServer.Servers
             Melty.Pass("class-picked");
         }
 
+        const byte DownKind = 7, BackKind = 8, DownWindowKind = 3, QuietMissionEnd = 2;
+
+        /// <summary>
+        /// A character down at 0 HP (C2S 0110 kind 7) and the downed window's Yes (kind 8), as the game's own offline server answers them (packets.json
+        /// player-down-answer; creator 2026-12-01: 'when the player is incapascitated it should pop up a message that says return to lobby? and it should
+        /// return us to the lobby and no close the mission for us to re go in the mission'). Down: S2C 0111 kind 3 with 1 opens the game's yes/no window.
+        /// Yes: back to the lobby by the counter they came in by, the mission kept open (Held) with every block as they left it; picking it at the counter
+        /// again takes them back in (StartMission). The mag partner's own down (her gid) is left to the game.
+        /// </summary>
+        void PlayerDown(Session s, byte kind, uint who)
+        {
+            var c = s.Character;
+            if (c == null || who != s.Gid || s.Mission == null || s.Lobby == null || s.Lobby.Map.Kind != ZoneFiles.MissionKind)
+            {
+                Log.Info((c?.Name ?? s.Conn.Name) + " 0110 kind " + kind + " for " + who.ToString("X") + (who != s.Gid ? " (not their own character: the mag partner's down is the game's)" : ": not in a mission, left alone"));
+                return;
+            }
+            if (kind == DownKind)
+            {
+                s.Conn.Send(PlayerDownAnswer.Build(s.Gid, s.Gid, s.Lid, DownWindowKind, 1));
+                Log.Info(c.Name + " is down in " + s.Mission.Title + ": the game asks whether to go back to the lobby");
+                Melty.Pass("player-down");
+                return;
+            }
+            var held = new Session.HeldMission { Mission = s.Mission, Instance = s.Instance, Door = s.Door };
+            var door = s.Door ?? Zones.Doors[0];
+            var to = Zones.Maps.First(m => m.Id == door.Place);
+            Log.Info(c.Name + " went back to " + to.Name + " from " + s.Mission.Title + " when down: the mission stays open (instance " + s.Instance + ") for them to go in again at the counter");
+            ReleaseHeld(s);
+            s.Held = held;
+            s.Mission = null;
+            s.Instance = "";
+            s.Conn.Send(PartyEvent.Build(s.Gid, QuietMissionEnd, 0));      // the game's mission ends with no message
+            c.Spots[door.Place] = new Spot { X = door.BackX, Y = door.BackY, Z = door.BackZ, Dir = door.BackDir };
+            Travel(s, to);
+            Melty.Pass("down-back-to-lobby");
+        }
+
+        /// <summary>A held mission is let go (another mission, its own end, or the player left): it closes once nobody is in it.</summary>
+        void ReleaseHeld(Session s)
+        {
+            var held = s.Held;
+            if (held == null) return;
+            s.Held = null;
+            CloseInstance(held.Instance);
+        }
+
         /// <summary>
         /// The game's own type change window (TJobChangeCounter), opened by the type clerk's talk (talk_menus type-window, type_window.json; creator
         /// 2026-11-22: 'it does not move us anywhere its just selections similar to shoping except it should allow us to change type and it will ask
@@ -1180,6 +1231,7 @@ namespace PsuServer.Servers
             const byte Opened = 2, Picked = 3;
             byte kind = TypeWindowAsk.Kind(p);
             uint arg = TypeWindowAsk.Arg(p);
+            if (kind == DownKind || kind == BackKind) { PlayerDown(s, kind, TypeWindowAsk.Who(p)); return; }
             var c = s.Character;
             if (c == null || s.Lobby == null || kind != Opened && kind != Picked)
             {
@@ -1287,12 +1339,28 @@ namespace PsuServer.Servers
                 return;
             }
             var m = s.Counter == null ? null : MissionsAt(s).FirstOrDefault(x => (uint)x.Quest == quest);
+            if (m != null && s.Held != null && s.Held.Mission.Quest == m.Quest && BlocksOf(s.Held.Instance).Count > 0)
+            {
+                var held = s.Held;      // the mission they went back to the lobby from when down: the same run, every block as they left it
+                s.Held = null;
+                DropUnvisited(s.Instance, s);
+                s.Mission = held.Mission;
+                s.Instance = held.Instance;
+                var again = CounterFiles.MissionFile(s.Mission, s.Counter);
+                s.Conn.Send(MissionSetup.Build(s.Gid));
+                s.Conn.Send(MissionQuest.Build(s.Gid, quest, (uint)again.Length, again));
+                s.Conn.Send(MissionStartReply.Build(s.Lid, s.Gid, 0));
+                Log.Info(s.Conn.Name + " goes back into " + s.Mission.Title + ", instance " + s.Instance + " (left when down)");
+                Melty.Pass("mission-resumed");
+                return;
+            }
             if (m == null || s.Character.Level < m.RequiredLevel || ZoneFiles.MapsOf(m.Quest).Count == 0)
             {
                 Log.Info(s.Conn.Name + " can't start mission " + quest);
                 s.Conn.Send(MissionStartReply.Build(s.Lid, s.Gid, MissionNotMet));
                 return;
             }
+            ReleaseHeld(s);                    // another mission: the one left when down closes
             DropUnvisited(s.Instance, s);      // a mission started before and never gone into
             s.Mission = m;
             s.Instance = storage.StartMissionInstance(s.Counter.List == "guardians" ? m.City : s.Counter.City, m, s.Xuid, s.Character.Name);      // the GUARDIANS counter lists every city's
