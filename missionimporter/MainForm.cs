@@ -1560,7 +1560,15 @@ namespace MissionImporter
             float mx = (ax + bx) / 2, mz = (az + bz) / 2, nx = -(bz - az) / len, nz = (bx - ax) / len;
             if ((b.X - mx) * nx + (b.Z - mz) * nz < 0) { nx = -nx; nz = -nz; }        // the spawn's side
             float tx = mx + nx * 40, tz = mz + nz * 40;
-            int key = Enumerable.Range(0, 3).FirstOrDefault(n => !current.Fences.Any(f => f.Block == Block && f.OpensWithKey == n) && !current.Doors.Any(d => d.Block == Block && d.OpensWithKey == n));
+            int key = Enumerable.Range(0, MissionData.MaxKeyNumber + 1)
+                .Where(n => !current.Fences.Any(f => f.Block == Block && f.OpensWithKey == n) && !current.Doors.Any(d => d.Block == Block && d.OpensWithKey == n))
+                .DefaultIfEmpty(-1).First();
+            if (key < 0)
+            {
+                key = current.Keys.Where(k => k.Block == Block && k.Number >= 0 && k.Number <= MissionData.MaxKeyNumber)
+                    .Select(k => k.Number).OrderBy(n => n).DefaultIfEmpty(-1).First();
+                if (key < 0) { Say("All 13 key numbers are assigned to doors or fences. Place a matching key before adding another fence."); return; }
+            }
             float faY = MapData.NormalizeHeight ? 0f : ay, fbY = MapData.NormalizeHeight ? 0f : by;
             var fs = new FenceSpot { Id = NextId("b" + Block + "-fence-", current.Fences.Select(o => o.Id)), Block = Block, X = ax, Y = faY, Z = az, EndX = bx, EndY = fbY, EndZ = bz, OpensWithKey = key,
                 Model = known ? posts[0] : 0, Wall = known ? walls[0] : 0 };
@@ -1629,7 +1637,19 @@ namespace MissionImporter
                     break;
                 case "key":
                     {
-                        int number = Enumerable.Range(0, 3).FirstOrDefault(n => !current.Keys.Any(o => o.Block == Block && o.Number == n));
+                        int number = Enumerable.Range(0, MissionData.MaxKeyNumber + 1)
+                            .Where(n => !current.Keys.Any(o => o.Block == Block && o.Number == n)).DefaultIfEmpty(-1).First();
+                        if (number < 0)
+                        {
+                            if (!(thingGrid.SelectedObject is KeySpot selected) || selected.Block != Block
+                                || selected.Number < 0 || selected.Number > MissionData.MaxKeyNumber
+                                || current.Keys.Count(o => o.Block == Block && o.Number == selected.Number) >= PsuServer.Generated.Zones.MaxPiecesPerKey)
+                            {
+                                Say("All 13 key numbers are used. Select a key with fewer than four pieces to place another piece.");
+                                return;
+                            }
+                            number = selected.Number;
+                        }
                         var fight = current.Enemies.Where(o => o.Block == Block).OrderBy(o => (o.X - x) * (o.X - x) + (o.Z - z) * (o.Z - z)).FirstOrDefault();
                         var box = current.Boxes.Where(o => o.Block == Block).OrderBy(o => (o.X - x) * (o.X - x) + (o.Z - z) * (o.Z - z)).FirstOrDefault();
                         bool byBox = box != null && (box.X - x) * (box.X - x) + (box.Z - z) * (box.Z - z) < 40 * 40;

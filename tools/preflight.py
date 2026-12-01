@@ -658,6 +658,13 @@ for r in bosses['rows']:
         problems.append('bosses / %s / slot: overlaps the numbers of a spawn' % r['id'])
 keys = load('keys.json')
 check_columns(keys, 'keys')
+# The client's key table has fixed kind ranges. Show flags must stay between the fence and box flags.
+limits = keys.get('import_limits', {})
+for field, expected in (('key_kinds', 13), ('first_two_piece_kind', 5), ('first_four_piece_kind', 9),
+                        ('max_pieces_per_key', 4), ('finish_pad_flag', 80),
+                        ('first_show_flag', 64), ('last_show_flag', 95)):
+    if type(limits.get(field)) is not int or limits[field] != expected:
+        problems.append('keys / import_limits / %s: must be %d' % (field, expected))
 for r in keys['rows']:
     if r['place'] not in places:
         problems.append('keys / %s / place: "%s" is not a zones row' % (r['id'], r['place']))

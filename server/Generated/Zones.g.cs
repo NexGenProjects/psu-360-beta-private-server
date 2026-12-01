@@ -585,6 +585,13 @@ namespace PsuServer.Generated
             new BlockDoor { Id = "po-3-end", Place = "plains-overlord-3", To = "plains-overlord-4", Ends = "none", Number = 1, Entry = 0, Anim = 2, X = 25.0f, Y = 40.3f, Z = -1460.0f, Ry = 90.0f, ArriveX = 18.0f, ArriveY = 0.0f, ArriveZ = 620.0f, ArriveDir = 180.0f, Box = new[] { 10.0f, 50.0f, 40.0f, 30.0f }, Move = new[] { 0.0f, 0.0f, 40.0f }, CameraBox = new[] { 0.0f, 150.0f, 20.0f, 150.0f }, CameraMove = new[] { 0.0f, 30.0f, -150.0f } },
             new BlockDoor { Id = "po-4-end", Place = "plains-overlord-4", To = "raffon-base", Ends = "finish", Number = 1, Entry = 0, Anim = 2, X = 1048.0f, Y = 0.0f, Z = -240.0f, Ry = 135.0f, ArriveX = -240.0f, ArriveY = 30.0f, ArriveZ = 170.0f, ArriveDir = 180.0f, Box = new[] { 10.0f, 50.0f, 40.0f, 30.0f }, Move = new[] { 0.0f, 0.0f, 40.0f }, CameraBox = new[] { 0.0f, 150.0f, 20.0f, 150.0f }, CameraMove = new[] { 0.0f, 30.0f, -150.0f } },
         };
+        public const int KeyKinds = 13;
+        public const int FirstTwoPieceKind = 5;
+        public const int FirstFourPieceKind = 9;
+        public const int MaxPiecesPerKey = 4;
+        public const int FirstKeyShowFlag = 64;
+        public const int LastKeyShowFlag = 95;
+        public const int FinishPadFlag = 80;
         public static Key[] Keys =
         {
             new Key { Id = "key-b2-red", Place = "unsafe-passage-2", After = "b2-south-room", Kind = 0, Piece = 0, IconFlag = 201, PieceFlag = 214, DoorFlag = 243, ShowFlag = 64, X = -200.0f, Y = 0.0f, Z = 560.0f, Reach = 15.0f, OpenReach = 70.0f },
