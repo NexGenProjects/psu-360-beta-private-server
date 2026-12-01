@@ -413,8 +413,18 @@ def gen_zones():
         out.append('            new BlockDoor { Id = %s, Place = %s, To = %s, Ends = %s, Number = %d, Entry = %d, Anim = %d, X = %sf, Y = %sf, Z = %sf, Ry = %sf, ArriveX = %sf, ArriveY = %sf, ArriveZ = %sf, ArriveDir = %sf, Box = %s, Move = %s, CameraBox = %s, CameraMove = %s },' % (
             cs_str(r['id']), cs_str(r['place']), cs_str(r['to']), cs_str(r['ends']), r['number'], r['entry'], r['anim'], r['pos'][0], r['pos'][1], r['pos'][2], r['ry'],
             r['arrive'][0], r['arrive'][1], r['arrive'][2], r['arrive_dir'], floats(r['box']), floats(r['move']), floats(r['camera_box']), floats(r['camera_move'])))
-    out += ['        };', '        public static Key[] Keys =', '        {']
-    for r in load('keys.json')['rows']:
+    keys = load('keys.json')
+    names = {
+        'key_kinds': 'KeyKinds', 'first_two_piece_kind': 'FirstTwoPieceKind',
+        'first_four_piece_kind': 'FirstFourPieceKind', 'max_pieces_per_key': 'MaxPiecesPerKey',
+        'first_show_flag': 'FirstKeyShowFlag', 'last_show_flag': 'LastKeyShowFlag',
+        'finish_pad_flag': 'FinishPadFlag',
+    }
+    out += ['        };']
+    for key, name in names.items():
+        out.append('        public const int %s = %d;' % (name, keys['import_limits'][key]))
+    out += ['        public static Key[] Keys =', '        {']
+    for r in keys['rows']:
         out.append('            new Key { Id = %s, Place = %s, After = %s, Kind = %d, Piece = %d, IconFlag = %d, PieceFlag = %d, DoorFlag = %d, ShowFlag = %d, X = %sf, Y = %sf, Z = %sf, Reach = %sf, OpenReach = %sf },' % (
             cs_str(r['id']), cs_str(r['place']), cs_str(r['after']), r['kind'], r['piece'], r['icon_flag'], r['piece_flag'], r['door_flag'], r['show_flag'], r['pos'][0], r['pos'][1], r['pos'][2], r['reach'], r['open_reach']))
     out += ['        };', '        public static Fence[] Fences =', '        {']

@@ -1,6 +1,15 @@
 {
   "sheet": "keys",
-  "about": "Keys in a mission map. One row = one TObjKey (object type 31, 0x18 bytes of parameters, ctor 82119740, model row 0x2C6), generated into Zones.Keys. kind: its row in the game's key table at 8203C250, which gives icon_flag (set: the key's icon shows by the minimap, grey until piece_flag is set, then green; 8221CF08, 8221CD88), piece_flag (the flag of this one piece) and door_flag (what a door with this key kind reads; set: the door opens and the icon goes). after: the spawn whose last enemy brings it out. show_flag: the flag it waits on, any free flag of the map under 0x100; the server sets it when after is finished. Flags go out as 1205 with slot = flag and value 0 (the map's index in its zone is 0, as each block is a zone of its own), and are sent again when a player comes back. reach: how close a player has to come for the server to count it as taken, whichever way the game reports it. open_reach: how close a holder of the key has to come to its door for the server to set door_flag. piece: which piece of its kind this key is (0 for a one-piece kind; kinds 5-8 have 2 pieces, 9-12 have 4, each with its own piece_flag from the table's piece list); the door opens once every piece of its kind in the block is taken (2026-11-14, Fight For Food: several keys to one door).",
+  "about": "Keys in a mission map. One row = one TObjKey (object type 31, 0x18 bytes of parameters, ctor 82119740, model row 0x2C6), generated into Zones.Keys. kind: its row in the game's key table at 8203C250, which gives icon_flag (set: the key's icon shows by the minimap, grey until piece_flag is set, then green; 8221CF08, 8221CD88), piece_flag (the flag of this one piece) and door_flag (what a door with this key kind reads; set: the door opens and the icon goes). after: the spawn whose last enemy brings it out. show_flag: the flag it waits on, any free flag of the map under 0x100; the server sets it when after is finished. Flags go out as 1205 with slot = flag and value 0 (the map's index in its zone is 0, as each block is a zone of its own), and are sent again when a player comes back. reach: how close a player has to come for the server to count it as taken, whichever way the game reports it. open_reach: how close a holder of the key has to come to its door for the server to set door_flag. piece: which piece of its kind this key is (0 for a one-piece kind; kinds 5-8 have 2 pieces, 9-12 have 4, each with its own piece_flag from the table's piece list); the door opens once every piece of its kind in the block is taken (2026-11-14, Fight For Food: several keys to one door). Imported missions use editor numbers 0-12 independently of the allocated game kinds. Reserve a distinct show flag from 64-95 for each start or fight pickup, skipping the finish pad flag 80. Box pickups use the flag of their own box.",
+  "import_limits": {
+    "key_kinds": 13,
+    "first_two_piece_kind": 5,
+    "first_four_piece_kind": 9,
+    "max_pieces_per_key": 4,
+    "first_show_flag": 64,
+    "last_show_flag": 95,
+    "finish_pad_flag": 80
+  },
   "columns": [
     "id",
     "place",

@@ -185,7 +185,8 @@ for bi, b in enumerate(mission['blocks']):
         by_number.setdefault(k['kind'], []).append(k)
     print('block %d: %d fights, keys %s' % (bi + 1, len(groups), {n: [k['id'] for k in ks] for n, ks in by_number.items()}))
     for number, ks in by_number.items():
-        kind = kind_for(number, len(ks))
+        kind = ks[0]['gameKind'] if 'gameKind' in ks[0] else kind_for(number, len(ks))
+        ks.sort(key=lambda k: k.get('piece', 0))
         door = next(d for d in doors if d['key'] == number)
         door_flag = 0xF3 + kind
         for piece, k in enumerate(ks):
@@ -202,7 +203,7 @@ for bi, b in enumerate(mission['blocks']):
                 else:
                     raise SystemExit('%s: enemy %d of %s would not go down' % (k['id'], n, k['after']))
             quiet()
-            show = 64 + number if len(ks) == 1 else 67 + number * 4 + piece
+            show = k['showFlag'] if 'showFlag' in k else (64 + number if len(ks) == 1 else 67 + number * 4 + piece)
             if not flag_set(show):
                 raise SystemExit('%s did not come out when %s ended (flag %d)' % (k['id'], k['after'], show))
             if piece == len(ks) - 1 and len(ks) > 1:
