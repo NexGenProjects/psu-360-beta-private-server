@@ -880,20 +880,6 @@ namespace PsuServer.Data
             return mine == null ? new List<PartnerCard>() : new List<PartnerCard> { mine };
         }
 
-        /// <summary>
-        /// The mag's battle stat (the fifth stat, B St.), raised only by clearing missions with
-        /// the mag in the party: S 24%, A 15%, B 10%, C 5% of a level (re-PSUPedia, Partner
-        /// machines). A level is 100 points and B St. caps at 100 levels. Feeding never raises it.
-        /// </summary>
-        public void GainMagBattleStat(Character c, int points)
-        {
-            if (c == null || points <= 0) return;
-            MagStatusOf(c);
-            while (c.MagStats.Count < 5) c.MagStats.Add(0);
-            const int BattleStatCap = 100 * 100;
-            c.MagStats[4] = Math.Max(0, Math.Min(BattleStatCap, c.MagStats[4] + points));
-            SaveMagStatus(c);
-        }
         public void SaveMagStatus(Character c)
         {
             lock (gate)

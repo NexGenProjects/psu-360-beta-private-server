@@ -641,12 +641,6 @@ namespace PsuServer.Servers
                 var rewards = Loot.ChooseRewards(loot.Rewards, o.Mission?.Group ?? "", rank, dice);
                 foreach (var reward in rewards) GiveItem(o, reward.Code, reward.Name, 1);
                 if (classUp) ClassLevelUp(o, all);
-                int magPoints = MagBattleStatPoints(rank);
-                if (magPoints > 0 && magPartners.ContainsKey(o))
-                {
-                    storage.GainMagBattleStat(o.Character, magPoints);
-                    Log.Info(o.Character.Name + " mag battle stat +" + magPoints + "% of a level for rank " + rank);
-                }
                 storage.Save(o.Account);
                 Say(o, "Mission clear! Rank " + rank + ": " + (rewards.Count > 0 ? string.Join(", ", rewards.Select(r => r.Name)) : "no rewards"));
                 Say(o, points + " mission points: class level " + after.Level + (after.Next > 0 ? ", " + after.Points + "/" + after.Next : ", the top") + (classUp ? ". Class level up!" : ""));
@@ -668,8 +662,6 @@ namespace PsuServer.Servers
         /// </summary>
         static readonly string[] GameRanks = { "C", "B", "A", "S" };     // the result window's letters, WindowText sub 3 from 0x2D: rank byte 2 showed A
 
-        /// <summary>B St. a clear gives, as re-PSUPedia has it: S 24%, A 15%, B 10%, C 5% of a level.</summary>
-        static int MagBattleStatPoints(string rank) => rank == "S" ? 24 : rank == "A" ? 15 : rank == "B" ? 10 : rank == "C" ? 5 : 0;
         /// <summary>Every creature a mission's blocks hold, from the spawns sheet.</summary>
         static int CreaturesIn(int quest)
         {
@@ -1329,7 +1321,7 @@ namespace PsuServer.Servers
             if (why == null)
             {
                 gains = storage.MagFeedFor((uint)item.Code, out feedName);
-                for (int i = 0; i < 4; i++) c.MagStats[i] = Math.Min(Generated.MagActs.StatMax, c.MagStats[i] + gains[i]);      // B St. (index 4) comes from missions only
+                for (int i = 0; i < 5; i++) c.MagStats[i] = Math.Min(Generated.MagActs.StatMax, c.MagStats[i] + gains[i]);
                 for (int guard = 0; guard < 8 && Storage.MagLevel(c) > Generated.MagActs.LevelMax; guard++)        // past the top: take the last level back off the stats that went over
                     for (int i = 3; i >= 0 && Storage.MagLevel(c) > Generated.MagActs.LevelMax; i--) if (gains[i] > 0 && c.MagStats[i] >= 100) c.MagStats[i] = c.MagStats[i] / 100 * 100 - 1;
                 if (item.Count > 1) item.Count--; else c.Items.Remove(item);
