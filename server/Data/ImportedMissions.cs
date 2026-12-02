@@ -104,7 +104,7 @@ namespace PsuServer.Data
             /// <summary>Each enemy group as saved: its block, its id in the importer, its id in the server, the box that lets it out.</summary>
             public List<(int Block, string Raw, string Id, string FromBox)> Groups = new List<(int, string, string, string)>();
             public Dictionary<string, int> BoxFlags = new Dictionary<string, int>(), SpawnFlags = new Dictionary<string, int>();
-            public HashSet<string> Sequenced = new HashSet<string>();
+            public HashSet<string> Sequenced = new HashSet<string>(), WaveSequenced = new HashSet<string>();
             public Dictionary<string, string> KeyBoxes = new Dictionary<string, string>();
             public Dictionary<Zones.Key, int> KeyNumbers = new Dictionary<Zones.Key, int>();
             public Dictionary<Zones.MapDoor, int> DoorNumbers = new Dictionary<Zones.MapDoor, int>();
@@ -121,6 +121,40 @@ namespace PsuServer.Data
         /// next one out only when the last has fallen. One wave, so the enemies keep the numbers they have (slot + 1 on).
         /// </summary>
         public static readonly HashSet<string> Sequenced = new HashSet<string>();
+        /// <summary>
+        /// Enemy groups with Sequencing in waves (Level Editor's "In waves (row by row)", Akari's design from her Debug branch, both kept at the creator's word
+        /// 2026-12-01: 'we do want a wave system and we want a 1 by 1 system both'): each row of the group is its own wave (saved "waveSequencing" with one wave a
+        /// row), and the game lets out the next wave when every enemy of the last is down. The gateway numbers every wave's enemies one after another, so its
+        /// size counts them all (WaveSize).
+        /// </summary>
+        public static readonly HashSet<string> WaveSequenced = new HashSet<string>();
+        const int MostInAWave = 10, MostInAllWaves = 30;
+
+        /// <summary>A group's waves when Sequencing is in waves: its saved "waves", or one wave a row of its "enemies" (as Akari's editor reads them).</summary>
+        static List<Zones.Wave> WavesOf(Dictionary<string, object> e)
+        {
+            var raw = List(e, "waves");
+            if (raw.Count == 0) raw = List(e, "enemies").Select(x => new Dictionary<string, object> { { "enemies", new List<object> { x } } }).ToList();
+            var built = new List<Zones.Wave>();
+            foreach (var w in raw)
+            {
+                var list = new List<Zones.WaveEnemy>();
+                foreach (var x in List(w, "enemies"))
+                {
+                    string id = Text(x, "enemy");
+                    var row = Zones.Enemies.FirstOrDefault(z => z.Id == id) ?? throw new Exception("enemy group " + Text(e, "_id") + ": no enemy \"" + id + "\" in enemies.json");
+                    list.Add(new Zones.WaveEnemy { Enemy = id, Row = row.Row, Count = Math.Max(1, I(x, "count", 1)) });
+                }
+                if (list.Count > 0) built.Add(new Zones.Wave { Formation = I(w, "formation"), Delay = I(w, "delay"), Enemies = list.ToArray() });
+            }
+            if (built.Count == 0) throw new Exception("enemy group " + Text(e, "_id") + " has no enemies");
+            if (built.Any(w => w.Enemies.Sum(x => x.Count) > MostInAWave)) throw new Exception("enemy group " + Text(e, "_id") + ": at most " + MostInAWave + " enemies a wave");
+            if (built.Sum(w => w.Enemies.Sum(x => x.Count)) > MostInAllWaves) throw new Exception("enemy group " + Text(e, "_id") + ": at most " + MostInAllWaves + " enemies in all its waves");
+            return built;
+        }
+
+        /// <summary>The gateway for a group in waves: every wave's enemies take numbers one after another, so all of them must fit (10, else 30).</summary>
+        static int WaveSize(IEnumerable<Zones.Wave> waves) => waves.Sum(w => w.Enemies.Sum(x => x.Count)) > 9 ? 30 : 10;
         /// <summary>The Level Editor's category of each mission (its Missions row's category: story, event, trade-in, or none), for the GUARDIANS counter.</summary>
         static readonly Dictionary<string, string> categories = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         public static string CategoryOf(string mission) => mission != null && categories.TryGetValue(mission, out var c) ? c : "";
@@ -219,13 +253,16 @@ namespace PsuServer.Data
                         }
                         if (list.Count > 0) built.Add(new Zones.Wave { Formation = I(w, "formation"), Delay = I(w, "delay"), Enemies = list.ToArray() });
                     }
+                    bool inWaves = On(e, "waveSequencing");
+                    if (inWaves) built = WavesOf(e);
                     if (built.Count == 0) throw new Exception("enemy group " + Text(e, "_id") + " has no enemies");
                     if (built.Any(w => w.Enemies.Sum(x => x.Count) > 10)) throw new Exception("enemy group " + Text(e, "_id") + ": at most 10 enemies a wave");
                     r.Spawns.Add(new Zones.Spawn {
-                        Id = slug + "-" + Text(e, "_id"), Place = Place(g.Key), Size = SpawnSize(built), Group = group, Slot = 16 + 48 * (group - 1),
+                        Id = slug + "-" + Text(e, "_id"), Place = Place(g.Key), Size = inWaves ? WaveSize(built) : SpawnSize(built), Group = group, Slot = 16 + 48 * (group - 1),
                         X = F(e, "x"), Y = F(e, "y"), Z = F(e, "z"), Ry = F(e, "facing"), Trigger = F(e, "wake", 200), Roam = F(e, "walk", 200), Waves = built.ToArray() });
                     r.Groups.Add((g.Key, Text(e, "_id"), r.Spawns.Last().Id, Text(e, "fromBox")));
                     if (On(e, "sequencing")) r.Sequenced.Add(r.Spawns.Last().Id);
+                    if (inWaves) r.WaveSequenced.Add(r.Spawns.Last().Id);
                 }
             }
 
@@ -663,7 +700,9 @@ namespace PsuServer.Data
                         built.Add(new Zones.WaveEnemy { Enemy = id, Row = row.Row, Count = Math.Max(1, I(x, "count", 1)) });
                     }
                     if (built.Count == 0) throw new Exception("enemy group " + Text(e, "_id") + " has no enemies");
-                    if (built.Sum(x => x.Count) > 10) throw new Exception("enemy group " + Text(e, "_id") + ": at most 10 enemies a wave");
+                    bool inWaves = On(e, "waveSequencing");
+                    var inWavesBuilt = inWaves ? WavesOf(e) : null;
+                    if (!inWaves && built.Sum(x => x.Count) > 10) throw new Exception("enemy group " + Text(e, "_id") + ": at most 10 enemies a wave");
                     var was = WasOf(e);
                     string raw = Text(e, "_id");
                     var s = was != null ? Clone(was) : new Zones.Spawn { Id = Zones.Spawns.Any(x => x.Id == raw && !oldPlaces.Contains(x.Place)) ? slug + "-" + raw : raw, Size = 10 };
@@ -672,16 +711,27 @@ namespace PsuServer.Data
                     s.Trigger = Keep(s.Trigger, F(e, "wake", 200)); s.Roam = Keep(s.Roam, F(e, "walk", 200));
                     bool same = was != null && was.Waves.Length > 0 && was.Waves[0].Enemies.Length == built.Count
                         && was.Waves[0].Enemies.Zip(built, (a, b2) => a.Enemy == b2.Enemy && a.Count == b2.Count).All(x => x);
-                    if (!same)
+                    if (inWaves)
+                    {
+                        // one wave a row, each keeping the server's own formation and delay for that wave where it had one
+                        for (int wi = 0; was != null && wi < inWavesBuilt.Count && wi < was.Waves.Length; wi++)
+                        {
+                            if (inWavesBuilt[wi].Formation == 0) inWavesBuilt[wi].Formation = was.Waves[wi].Formation;
+                            if (inWavesBuilt[wi].Delay == 0) inWavesBuilt[wi].Delay = was.Waves[wi].Delay;
+                        }
+                        s.Waves = inWavesBuilt.ToArray();
+                    }
+                    else if (!same)
                     {
                         var first = was != null && was.Waves.Length > 0 ? was.Waves[0] : null;
                         s.Waves = new[] { new Zones.Wave { Formation = first?.Formation ?? 0, Delay = first?.Delay ?? 0, Enemies = built.ToArray() } }
                             .Concat(was != null ? was.Waves.Skip(1) : Enumerable.Empty<Zones.Wave>()).ToArray();
                     }
-                    s.Size = Math.Max(s.Size, SpawnSize(s.Waves));
+                    s.Size = Math.Max(s.Size, inWaves ? WaveSize(s.Waves) : SpawnSize(s.Waves));
                     r.Spawns.Add(s);
                     r.Groups.Add((g.Key, raw, s.Id, Text(e, "fromBox")));
                     if (On(e, "sequencing")) r.Sequenced.Add(s.Id);
+                    if (inWaves) r.WaveSequenced.Add(s.Id);
                 }
             }
 
@@ -822,6 +872,7 @@ namespace PsuServer.Data
             foreach (var kv in r.BoxFlags) BoxFlags[kv.Key] = kv.Value;
             foreach (var kv in r.SpawnFlags) SpawnFlags[kv.Key] = kv.Value;
             Sequenced.UnionWith(r.Sequenced);
+            WaveSequenced.UnionWith(r.WaveSequenced);
             foreach (var kv in r.KeyBoxes) KeyBoxes[kv.Key] = kv.Value;
             foreach (var kv in r.KeyNumbers) keyNumbers[kv.Key] = kv.Value;
             foreach (var kv in r.DoorNumbers) doorNumbers[kv.Key] = kv.Value;

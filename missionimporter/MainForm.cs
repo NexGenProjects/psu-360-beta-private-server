@@ -155,6 +155,7 @@ namespace MissionImporter
                     }
                     else if (c == "box-enemies") { var b = m.Boxes.First(o => o.Block == 1); m.Enemies.First(o => o.Block == 1).FromBox = b.Id; }
                     else if (c == "sequence") m.Enemies.First(o => o.Block == 1).Sequencing = true;
+                    else if (c == "sequence-waves") { var sg = m.Enemies.First(o => o.Block == 1); sg.Sequencing = true; sg.SequenceMode = SequencingMode.Waves; }
                     else if (c == "story") m.GuardiansList = MissionCategory.Story;
                     else if (c == "add-fence")
                     {
@@ -237,6 +238,8 @@ namespace MissionImporter
         readonly PropertyGrid thingGrid = new PropertyGrid { Dock = DockStyle.Fill, ToolbarVisible = false };
         readonly DataGridView kinds = Grid();
         readonly CheckBox sequencing = new CheckBox { Text = "Sequencing", AutoSize = true, Enabled = false, Padding = new Padding(2, 2, 0, 0) };
+        // creator 2026-12-01: 'when you check the box for sequencing it asks which one you want next to it ... we do want a wave system and we want a 1 by 1 system both'
+        readonly ComboBox sequenceMode = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 170, Visible = false, Items = { "One at a time", "In waves (row by row)" } };
         readonly DataGridView drops = Grid(), rewards = Grid();
         readonly CheckBox useCounter = new CheckBox { Text = "This mission gets a counter of its own (a door in a lobby)", Dock = DockStyle.Top, Height = 26 };
         readonly PropertyGrid counterGrid = new PropertyGrid { Dock = DockStyle.Top, Height = 210, ToolbarVisible = false };
@@ -481,17 +484,22 @@ namespace MissionImporter
             tBlocks.Controls.Add(blockButtons);
             tBlocks.Controls.Add(blocks);
             var tThings = new TabPage("In this block");
-            var kindsBox = new GroupBox { Text = "Enemies in the selected group (at most 10)", Dock = DockStyle.Bottom, Height = 228 };
+            var kindsBox = new GroupBox { Text = "Enemies in the selected group (at most 10; in waves, 10 a row)", Dock = DockStyle.Bottom, Height = 228 };
             kindsBox.Controls.Add(kinds);
             // creator 2026-11-21: Sequencing, with its explanation in a tooltip on the (?) to its right
             var seqRow = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 26, WrapContents = false };
             var seqHelp = new Label { Text = "(?)", AutoSize = true, ForeColor = DarkText, Cursor = Cursors.Help, Padding = new Padding(0, 5, 0, 0), Font = new Font("Segoe UI", 9f, FontStyle.Bold), Tag = "keep-color" };
-            const string seqTip = "Sequencing: this group's enemies come out one at a time.\nThe first one appears; when it is killed the second appears, then the third, and so on,\nuntil the whole group (in the order of the list below) has been beaten.\nOff: they all come out together when a player walks into the group's wake circle.";
+            const string seqTip = "Sequencing: this group's enemies come out a few at a time instead of all together. Pick how in the box to the right:\n"
+                + "One at a time: the first enemy appears; when it is killed the second appears, then the third, and so on,\nuntil the whole group (in the order of the list below) has been beaten. At most 10 in the group.\n"
+                + "In waves (row by row): each row of the list below is a wave. All of row 1 appears at once (say 3 pannon);\nwhen every one of them is down, row 2 appears, and so on. At most 10 in a row, 30 in all.\n"
+                + "Off: they all come out together when a player walks into the group's wake circle.";
             var tip = new ToolTip { AutoPopDelay = 20000, InitialDelay = 100, ReshowDelay = 100, ShowAlways = true };
             tip.SetToolTip(seqHelp, seqTip);
             tip.SetToolTip(sequencing, seqTip);
+            tip.SetToolTip(sequenceMode, seqTip);
             seqRow.Controls.Add(sequencing);
             seqRow.Controls.Add(seqHelp);
+            seqRow.Controls.Add(sequenceMode);
             kindsBox.Controls.Add(seqRow);
             var thingButtons = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true, WrapContents = true };
             var del = new Button { Text = "Delete selected", AutoSize = true };
@@ -603,7 +611,15 @@ namespace MissionImporter
                 FillThings(); RefreshMissionLockAndCoords(); sky.Invalidate();
             };
             kinds.CellValueChanged += (s, e) => ReadKinds();
-            sequencing.CheckedChanged += (s, e) => { if (!filling && thingGrid.SelectedObject is EnemyGroup sg) { sg.Sequencing = sequencing.Checked; FillThings(); sky.Invalidate(); } };
+            sequencing.CheckedChanged += (s, e) =>
+            {
+                sequenceMode.Visible = sequencing.Checked;
+                if (!filling && thingGrid.SelectedObject is EnemyGroup sg) { sg.Sequencing = sequencing.Checked; FillThings(); sky.Invalidate(); }
+            };
+            sequenceMode.SelectedIndexChanged += (s, e) =>
+            {
+                if (!filling && thingGrid.SelectedObject is EnemyGroup sg) { sg.SequenceMode = sequenceMode.SelectedIndex == 1 ? SequencingMode.Waves : SequencingMode.OneAtATime; FillThings(); sky.Invalidate(); }
+            };
             kinds.UserDeletedRow += (s, e) => ReadKinds();
             sky.Placed += PlaceAt;
             sky.FenceDrawn += AddFence;
@@ -1516,6 +1532,8 @@ namespace MissionImporter
             kinds.Enabled = g != null;
             sequencing.Enabled = g != null;
             sequencing.Checked = g?.Sequencing ?? false;
+            sequenceMode.SelectedIndex = g?.SequenceMode == SequencingMode.Waves ? 1 : 0;
+            sequenceMode.Visible = sequencing.Checked;
             if (g != null) foreach (var k in g.Enemies) kinds.Rows.Add(MissionData.Enemies.Any(e => e.Id == k.Enemy) ? k.Enemy : null, k.Count);
             filling = false;
         }

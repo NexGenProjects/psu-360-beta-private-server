@@ -34,8 +34,13 @@ namespace MissionImporter
         [Category("Enemy group"), Description("How far these enemies may walk from their spot (game units).")] public float Walk { get; set; } = 200;
         [Category("Enemy group"), Description("The id of a box in this block: these enemies come out when it is broken. Empty: they are there from the start.")] public string FromBox { get; set; } = "";
         [Browsable(false)] public List<EnemyKind> Enemies { get; set; } = new List<EnemyKind>();
-        /// <summary>Sequencing (the checkbox above the group's enemies): one enemy out at a time, the next once the last falls.</summary>
+        /// <summary>Sequencing (the checkbox above the group's enemies), in the way SequenceMode picks (creator 2026-12-01: 'we do want a wave system and we want a 1 by 1 system both').</summary>
         [Browsable(false)] public bool Sequencing { get; set; }
+        /// <summary>OneAtATime: one enemy out at a time, the next once the last falls (saved as sequencing). Waves: each row of the list is its own wave, all of it at
+        /// once, the next row once every enemy of the last is down (saved as waveSequencing and one wave a row, as Akari's Debug editor saves it).</summary>
+        [Browsable(false)] public SequencingMode SequenceMode { get; set; }
+        /// <summary>The map's words for it: "one at a time", "N waves", or nothing.</summary>
+        [Browsable(false)] public string SequenceLabel => !Sequencing ? "" : SequenceMode == SequencingMode.Waves ? ", " + Enemies.Count + (Enemies.Count == 1 ? " wave" : " waves") : ", one at a time";
         [Category("Enemy group"), Description("Who is in this group (edit them in the list below the map)."), ReadOnly(true)]
         public string Who => Enemies.Count == 0 ? "(none yet)" : string.Join(", ", Enemies.Select(e => e.Count + " " + e.Enemy));
         public override string Label => "Enemies " + Id + " (" + Who + ")";
@@ -182,6 +187,7 @@ namespace MissionImporter
     /// <summary>Post B of a laser fence on the sky view (drag it to change where the wall ends).</summary>
     public sealed class FenceEnd { public FenceSpot Fence; public override string ToString() => "Post B of " + Fence.Id; }
     public enum KeyAppears { WhenItsFightIsDefeated, FromTheStart, WhenItsBoxBreaks }
+    public enum SequencingMode { OneAtATime, Waves }
     /// <summary>A key: picked up, it opens the doors of its number in its block (creator 2026-11-13: keys that open doors, from an enemy wave or a box).</summary>
     public sealed class KeySpot : Placed
     {
@@ -411,10 +417,12 @@ namespace MissionImporter
             void At(Placed p, Dictionary<string, object> d) { var a = Arr(d["at"]); p.Block = BlockOf(d); p.X = Fl(a[0]); p.Y = Fl(a[1]); p.Z = Fl(a[2]); p.Facing = Fl(d, "facing"); }
             foreach (var e in Arr(m["enemies"]).Select(Obj))
             {
-                var g = new EnemyGroup { Id = S(e, "id"), Wake = Fl(e, "wake"), Walk = Fl(e, "walk"), Sequencing = S(e, "sequencing").Equals("True", StringComparison.OrdinalIgnoreCase) };
+                bool inWaves = S(e, "waveSequencing").Equals("True", StringComparison.OrdinalIgnoreCase);
+                var g = new EnemyGroup { Id = S(e, "id"), Wake = Fl(e, "wake"), Walk = Fl(e, "walk"), Sequencing = inWaves || S(e, "sequencing").Equals("True", StringComparison.OrdinalIgnoreCase),
+                    SequenceMode = inWaves ? SequencingMode.Waves : SequencingMode.OneAtATime };
                 At(g, e);
-                foreach (var w in Arr(e["waves"]).Select(Obj).Take(1))
-                    g.Enemies = Arr(w["enemies"]).Select(Obj).Select(k => new EnemyKind { Enemy = S(k, "enemy"), Count = In(k, "count", 1) }).ToList();
+                foreach (var w in Arr(e["waves"]).Select(Obj).Take(inWaves ? int.MaxValue : 1))      // in waves: each wave is a row of the list
+                    g.Enemies.AddRange(Arr(w["enemies"]).Select(Obj).Select(k => new EnemyKind { Enemy = S(k, "enemy"), Count = In(k, "count", 1) }));
                 x.Enemies.Add(g);
             }
             foreach (var b in Arr(m["boxes"]).Select(Obj))
@@ -527,7 +535,8 @@ namespace MissionImporter
                         x.Blocks.Add(new Block { Map = S(b, "map"), Title = S(b, "title"), Music = In(b, "music", -1), X = Fl(b, "x"), Y = Fl(b, "y"), Z = Fl(b, "z"), Facing = Fl(b, "facing"), SpawnLocked = Bo(b, "spawnLocked"), SpawnFrom = S(b, "spawnFrom") });
                     foreach (var e in db.All(x.Name + " - Enemies"))
                     {
-                        var g = new EnemyGroup { Id = S(e, "_id"), Block = In(e, "block", 1), X = Fl(e, "x"), Y = Fl(e, "y"), Z = Fl(e, "z"), Facing = Fl(e, "facing"), Locked = Bo(e, "locked"), Wake = Fl(e, "wake", 200), Walk = Fl(e, "walk", 200), FromBox = S(e, "fromBox"), Sequencing = S(e, "sequencing").Equals("True", StringComparison.OrdinalIgnoreCase) };
+                        var g = new EnemyGroup { Id = S(e, "_id"), Block = In(e, "block", 1), X = Fl(e, "x"), Y = Fl(e, "y"), Z = Fl(e, "z"), Facing = Fl(e, "facing"), Locked = Bo(e, "locked"), Wake = Fl(e, "wake", 200), Walk = Fl(e, "walk", 200), FromBox = S(e, "fromBox"), Sequencing = Bo(e, "waveSequencing") || S(e, "sequencing").Equals("True", StringComparison.OrdinalIgnoreCase),
+                            SequenceMode = Bo(e, "waveSequencing") ? SequencingMode.Waves : SequencingMode.OneAtATime };
                         g.Enemies = Lst(e, "enemies").Select(k => new EnemyKind { Enemy = S(k, "enemy"), Count = In(k, "count", 1) }).ToList();
                         x.Enemies.Add(g);
                     }
@@ -605,7 +614,13 @@ namespace MissionImporter
             foreach (var g in m.Enemies)
             {
                 if (g.Enemies.Count == 0) p.Add("Enemy group " + g.Id + " has no enemies.");
-                if (g.Enemies.Sum(e => e.Count) > 10) p.Add("Enemy group " + g.Id + ": at most 10 enemies a group.");
+                if (g.Sequencing && g.SequenceMode == SequencingMode.Waves)
+                {
+                    // each row is a wave: at most 10 in one, and the gateway (size 30) numbers every wave's enemies in a row (ImportedMissions.WavesOf)
+                    foreach (var e in g.Enemies.Where(e => e.Count > 10)) p.Add("Enemy group " + g.Id + ": at most 10 enemies a wave (a row).");
+                    if (g.Enemies.Sum(e => e.Count) > 30) p.Add("Enemy group " + g.Id + ": at most 30 enemies in all its waves together.");
+                }
+                else if (g.Enemies.Sum(e => e.Count) > 10) p.Add("Enemy group " + g.Id + ": at most 10 enemies a group" + (g.Sequencing ? "." : " (Sequencing in waves takes up to 10 a row, 30 in all)."));
                 foreach (var e in g.Enemies) if (!Enemies.Any(x => x.Id == e.Enemy)) p.Add("Enemy group " + g.Id + ": \"" + e.Enemy + "\" is not one of the server's enemies.");
             }
             // a map loads at most 4 enemy kinds (sheets/enemies.json about); enemies of one EnemyLVTable row are one kind
@@ -736,8 +751,12 @@ namespace MissionImporter
                 }
                 Fill(m.Name + " - Blocks", m.Blocks.Select((b, i) => (object)D("_id", "block-" + (i + 1), "block", i + 1, "map", b.Map, "title", b.Title, "music", b.Music,
                     "x", b.X, "y", b.Y, "z", b.Z, "facing", b.Facing, "spawnLocked", b.SpawnLocked, "spawnFrom", b.SpawnFrom)).ToList());
-                Fill(m.Name + " - Enemies", m.Enemies.Select(g => (object)D("_id", g.Id, "block", g.Block, "x", g.X, "y", g.Y, "z", g.Z, "facing", g.Facing, "locked", g.Locked, "wake", g.Wake, "walk", g.Walk, "fromBox", g.FromBox ?? "", "sequencing", g.Sequencing,
-                    "enemies", g.Enemies.Select(e => (object)D("enemy", e.Enemy, "count", e.Count)).ToList())).ToList());
+                Fill(m.Name + " - Enemies", m.Enemies.Select(g => (object)D("_id", g.Id, "block", g.Block, "x", g.X, "y", g.Y, "z", g.Z, "facing", g.Facing, "locked", g.Locked, "wake", g.Wake, "walk", g.Walk, "fromBox", g.FromBox ?? "",
+                    "sequencing", g.Sequencing && g.SequenceMode == SequencingMode.OneAtATime, "waveSequencing", g.Sequencing && g.SequenceMode == SequencingMode.Waves,
+                    "enemies", g.Enemies.Select(e => (object)D("enemy", e.Enemy, "count", e.Count)).ToList(),
+                    "waves", (g.Sequencing && g.SequenceMode == SequencingMode.Waves
+                        ? g.Enemies.Select(e => (object)D("enemies", new List<object> { D("enemy", e.Enemy, "count", e.Count) }))
+                        : new[] { (object)D("enemies", g.Enemies.Select(e => (object)D("enemy", e.Enemy, "count", e.Count)).ToList()) }).ToList())).ToList());
                 Fill(m.Name + " - Doors", m.Doors.Select(d => (object)D("_id", d.Id, "block", d.Block, "kind", d.Kind, "x", d.X, "y", d.Y, "z", d.Z, "facing", d.Facing, "locked", d.Locked, "model", d.Model,
                     "arriveX", d.ArriveX, "arriveY", d.ArriveY, "arriveZ", d.ArriveZ, "arriveFacing", d.ArriveFacing, "radius", d.Radius, "key", d.OpensWithKey == -1 ? 255 : d.OpensWithKey, "afterFight", d.Kind == "end" ? d.AfterFight ?? "" : "")).ToList());
                 Fill(m.Name + " - Rewards", m.Rewards.Select((r, i) => (object)D("_id", r.Rank + "-" + i, "rank", r.Rank, "item", r.Item.ToLowerInvariant(), "name", r.Name)).ToList());
