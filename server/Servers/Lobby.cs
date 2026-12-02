@@ -1975,11 +1975,6 @@ namespace PsuServer.Servers
             W.U16(block, Generated.MagActs.PartyApcNpcAt, (ushort)npc);
             s.Conn.Send(PlayerDetails.Build(s.Lid, mag.Gid, s.Gid, block));
             s.Conn.Send(PartnerMade.Build(s.Gid, (ushort)npc, (byte)seat, obj));
-        // The mag is an instance actor like any character: every other player in the
-        // mission gets the same 0201 block (model, name, position) the owner does.
-        List<Session> magOthers;
-        lock (gate) magOthers = players.Where(x => x != s).ToList();
-        foreach (var o in magOthers) o.Conn.Send(PlayerDetails.Build(o.Lid, mag.Gid, o.Gid, (byte[])block.Clone()));
             var t = new byte[0x138 - PartyMember.Size];
             MagSlot(t, 0, s, seat, 2, 1, obj);
             s.Conn.Send(PartyMember.Build(s.Gid, t));
