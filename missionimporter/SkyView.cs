@@ -361,7 +361,7 @@ namespace MissionImporter
                             g.DrawEllipse(wake, c.X - eg.Wake * zoom, c.Y - eg.Wake * zoom, eg.Wake * 2 * zoom, eg.Wake * 2 * zoom);
                         using (var walk = new Pen(Color.FromArgb(110, 255, 200, 80), 1f))
                             g.DrawEllipse(walk, c.X - eg.Walk * zoom, c.Y - eg.Walk * zoom, eg.Walk * 2 * zoom, eg.Walk * 2 * zoom);
-                        Marker(g, eg.X, eg.Z, eg.Facing, Color.FromArgb(240, 70, 70), eg.Id + " (" + eg.Enemies.Sum(x => x.Count) + (eg.Sequencing ? (eg.Enemies.Count > 1 ? ", " + eg.Enemies.Count + " waves" : ", sequenced") : "") + ")" + (eg.FromBox.Length > 0 ? " from box " + eg.FromBox : ""), sel, 8, locked: lck);
+                        Marker(g, eg.X, eg.Z, eg.Facing, Color.FromArgb(240, 70, 70), eg.Id + " (" + eg.Enemies.Sum(x => x.Count) + eg.SequenceLabel + ")" + (eg.FromBox.Length > 0 ? " from box " + eg.FromBox : ""), sel, 8, locked: lck);
                         var from = Mission.Boxes.FirstOrDefault(b => b.Block == eg.Block && b.Id == eg.FromBox);
                         if (from != null) using (var pen = new Pen(Color.FromArgb(200, 240, 70, 70), 1.5f) { DashStyle = DashStyle.Dot }) g.DrawLine(pen, Screen(from.X, from.Z), c);
                         break;
@@ -947,7 +947,7 @@ namespace MissionImporter
                                 DrawCircle3D(g, cam, eg.X, eg.Y + 1.5f, eg.Z, eg.Wake, wake);
                             using (var walk = new Pen(Color.FromArgb(110, 255, 200, 80), 1f))
                                 DrawCircle3D(g, cam, eg.X, eg.Y + 1.5f, eg.Z, eg.Walk, walk);
-                            Marker3D(g, cam, eg.X, eg.Y, eg.Z, eg.Facing, Color.FromArgb(240, 70, 70), eg.Id + " (" + eg.Enemies.Sum(x => x.Count) + (eg.Sequencing ? (eg.Enemies.Count > 1 ? ", " + eg.Enemies.Count + " waves" : ", sequenced") : "") + ")" + (eg.FromBox.Length > 0 ? " from box " + eg.FromBox : ""), sel, 8, locked: lck);
+                            Marker3D(g, cam, eg.X, eg.Y, eg.Z, eg.Facing, Color.FromArgb(240, 70, 70), eg.Id + " (" + eg.Enemies.Sum(x => x.Count) + eg.SequenceLabel + ")" + (eg.FromBox.Length > 0 ? " from box " + eg.FromBox : ""), sel, 8, locked: lck);
                             var from = Mission.Boxes.FirstOrDefault(b => b.Block == eg.Block && b.Id == eg.FromBox);
                             if (from != null && Project3D(cam, from.X, from.Y + 4f, from.Z, out var fp, out _) && Project3D(cam, eg.X, eg.Y + 4f, eg.Z, out var ep, out _))
                                 using (var pen = new Pen(Color.FromArgb(200, 240, 70, 70), 1.5f) { DashStyle = DashStyle.Dot }) g.DrawLine(pen, fp, ep);

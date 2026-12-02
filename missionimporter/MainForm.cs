@@ -236,6 +236,8 @@ namespace MissionImporter
         readonly ListBox things = new ListBox { Dock = DockStyle.Top, Height = 170, IntegralHeight = false };
         readonly PropertyGrid thingGrid = new PropertyGrid { Dock = DockStyle.Fill, ToolbarVisible = false };
         readonly DataGridView kinds = Grid();
+        // creator 2026-12-01: 'when you check the box for sequencing it asks which one you want next to it ... we do want a wave system and we want a 1 by 1 system both'
+        readonly ComboBox sequenceMode = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 160, Visible = false, Items = { "In waves (row by row)", "One at a time" } };
         readonly CheckBox sequencing = new CheckBox { Text = "Sequencing", AutoSize = true, Enabled = false, Padding = new Padding(2, 2, 0, 0) };
         readonly DataGridView drops = Grid(), rewards = Grid();
         readonly CheckBox useCounter = new CheckBox { Text = "This mission gets a counter of its own (a door in a lobby)", Dock = DockStyle.Top, Height = 26 };
@@ -490,12 +492,15 @@ namespace MissionImporter
             var tip = new ToolTip { AutoPopDelay = 20000, InitialDelay = 100, ReshowDelay = 100, ShowAlways = true };
             tip.SetToolTip(seqHelp, seqTip);
             tip.SetToolTip(sequencing, seqTip);
+            tip.SetToolTip(sequenceMode, "In waves (row by row): each row of the list is a wave; all of it comes out at once, the next row once every one is down.\n"
+                + "One at a time: one enemy out at a time, the next once the last falls, in the order of the list (at most 10 in the group).");
             waveUpBtn = new Button { Text = "Wave Up", AutoSize = true, Height = 22, Enabled = false };
             waveDownBtn = new Button { Text = "Wave Down", AutoSize = true, Height = 22, Enabled = false };
             waveUpBtn.Click += (s, e) => MoveKindRow(-1);
             waveDownBtn.Click += (s, e) => MoveKindRow(1);
             seqRow.Controls.Add(sequencing);
             seqRow.Controls.Add(seqHelp);
+            seqRow.Controls.Add(sequenceMode);
             seqRow.Controls.Add(waveUpBtn);
             seqRow.Controls.Add(waveDownBtn);
             kindsBox.Controls.Add(seqRow);
@@ -609,7 +614,8 @@ namespace MissionImporter
                 FillThings(); RefreshMissionLockAndCoords(); sky.Invalidate();
             };
             kinds.CellValueChanged += (s, e) => ReadKinds();
-            sequencing.CheckedChanged += (s, e) => { if (!filling && thingGrid.SelectedObject is EnemyGroup sg) { sg.Sequencing = sequencing.Checked; RefreshKindWaveLabels(sg); thingGrid.Refresh(); FillThings(); sky.Invalidate(); } };
+            sequencing.CheckedChanged += (s, e) => { sequenceMode.Visible = sequencing.Checked; if (!filling && thingGrid.SelectedObject is EnemyGroup sg) { sg.Sequencing = sequencing.Checked; RefreshKindWaveLabels(sg); thingGrid.Refresh(); FillThings(); sky.Invalidate(); } };
+            sequenceMode.SelectedIndexChanged += (s, e) => { if (!filling && thingGrid.SelectedObject is EnemyGroup sg) { sg.SequenceMode = sequenceMode.SelectedIndex == 1 ? SequencingMode.OneAtATime : SequencingMode.Waves; RefreshKindWaveLabels(sg); thingGrid.Refresh(); FillThings(); sky.Invalidate(); } };
             kinds.UserDeletedRow += (s, e) => ReadKinds();
             sky.Placed += PlaceAt;
             sky.FenceDrawn += AddFence;
@@ -1525,14 +1531,18 @@ namespace MissionImporter
             if (waveUpBtn != null) waveUpBtn.Enabled = g != null;
             if (waveDownBtn != null) waveDownBtn.Enabled = g != null;
             sequencing.Checked = g?.Sequencing ?? false;
+            sequenceMode.SelectedIndex = g?.SequenceMode == SequencingMode.OneAtATime ? 1 : 0;
+            sequenceMode.Visible = sequencing.Checked;
             if (g != null)
                 for (int i = 0; i < g.Enemies.Count; i++)
                 {
                     var k = g.Enemies[i];
-                    kinds.Rows.Add(MissionData.Enemies.Any(e => e.Id == k.Enemy) ? k.Enemy : null, k.Count, g.Sequencing ? "Wave " + (i + 1) : "All");
+                    kinds.Rows.Add(MissionData.Enemies.Any(e => e.Id == k.Enemy) ? k.Enemy : null, k.Count, WaveLabel(g, i));
                 }
             filling = false;
         }
+        /// <summary>The enemy list's third column: the row's wave in waves, its turn one at a time, else "All".</summary>
+        static string WaveLabel(EnemyGroup g, int row) => g == null || !g.Sequencing ? "All" : g.SequenceMode == SequencingMode.OneAtATime ? "1 by 1" : "Wave " + (row + 1);
         void RefreshKindWaveLabels(EnemyGroup g)
         {
             if (kinds.Columns.Count < 3) return;
@@ -1541,7 +1551,7 @@ namespace MissionImporter
             foreach (DataGridViewRow r in kinds.Rows)
             {
                 if (r.IsNewRow) continue;
-                r.Cells[2].Value = g != null && g.Sequencing ? "Wave " + wave++ : "All";
+                r.Cells[2].Value = WaveLabel(g, wave++ - 1);
             }
             filling = false;
         }

@@ -105,14 +105,15 @@ namespace PsuServer.Data
         /// <summary>A box's flag when it breaks ("place|box id"), the flag an enemy group waits on (spawn id), the box a key comes out of (key id).</summary>
         public static readonly Dictionary<string, int> BoxFlags = new Dictionary<string, int>(), SpawnFlags = new Dictionary<string, int>();
         /// <summary>
-        /// Kept for ZoneFiles.EnemyYnr compatibility. Row-by-row Sequencing now builds native multi-wave Zones.Wave entries so all enemies in each row
-        /// spawn together (e.g. 3 pannons at once), and the next row spawns once the current wave is defeated, rather than forcing 1 enemy at a time.
+        /// Groups with Sequencing one at a time (saved "sequencing"): ZoneFiles.EnemyYnr writes their waves' "most out at once" (+6) as 1, so the gateway lets
+        /// the next enemy out only when the last has fallen. Sequencing in waves (saved "waveSequencing") is ReadEnemyWaves: one native wave a row instead.
+        /// Both kept at the creator's word, 2026-12-01: 'we do want a wave system and we want a 1 by 1 system both'.
         /// </summary>
         public static readonly HashSet<string> Sequenced = new HashSet<string>();
         /// <summary>Builds the native wave list for a saved enemy group: reads explicit "waves" when present, or splits "enemies" into one wave per row when Sequencing is enabled.</summary>
         static List<Zones.Wave> ReadEnemyWaves(Dictionary<string, object> e)
         {
-            bool waveSeq = On(e, "waveSequencing") || On(e, "sequencing");
+            bool waveSeq = On(e, "waveSequencing");      // "sequencing" alone is one at a time (Sequenced), not waves (creator 2026-12-01: both)
             var rawWaves = List(e, "waves");
             if (rawWaves.Count == 0)
             {
@@ -217,6 +218,7 @@ namespace PsuServer.Data
                         Id = slug + "-" + Text(e, "_id"), Place = Place(g.Key), Size = SpawnSize(built), Group = group, Slot = 16 + 48 * (group - 1),
                         X = F(e, "x"), Y = F(e, "y"), Z = F(e, "z"), Ry = F(e, "facing"), Trigger = F(e, "wake", 200), Roam = F(e, "walk", 200), Waves = built.ToArray() });
                     r.Groups.Add((g.Key, Text(e, "_id"), r.Spawns.Last().Id, Text(e, "fromBox")));
+                    if (On(e, "sequencing")) r.Sequenced.Add(r.Spawns.Last().Id);      // one at a time (creator 2026-12-01: both)
                 }
             }
             // doors: next / back between blocks, start (back to the lobby, cancels), end (finishes), door (opens as players come near), warp (a pad)
@@ -632,6 +634,7 @@ namespace PsuServer.Data
                     s.Size = Math.Max(s.Size, SpawnSize(s.Waves));
                     r.Spawns.Add(s);
                     r.Groups.Add((g.Key, raw, s.Id, Text(e, "fromBox")));
+                    if (On(e, "sequencing")) r.Sequenced.Add(s.Id);      // one at a time (creator 2026-12-01: both)
                 }
             }
             // doors: the server's keep where they lead (lobby, arrival, door boxes) unless the block they lead to or their lobby changed
