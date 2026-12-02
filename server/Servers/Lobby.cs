@@ -1940,6 +1940,17 @@ namespace PsuServer.Servers
         /// The game asks for a partner (C2S 080C, from the block script's apc.create): the mag, as the game's own computer partner (mag_evolution.json party
         /// mission_about). 0201 with the partner mark builds it with the game's partner class, its AI and gear (8231C1B8), beside the owner; 100F gives the waiting
         /// call its character; 1004 seats it (partner control on). Only the owner's game.
+        /// <para>
+        /// She is an instance actor: the server owns her pose and the owner's client accepts it
+        /// (the reverse would let a modified client place the party's mag anywhere), and her 0201
+        /// block goes to every player in the mission, not only the owner.
+        /// </para>
+        /// <para>
+        /// Only the owner can reach her menu. Room lobbies are keyed map.Id + ":" + c.RoomId from
+        /// the joining character, so nobody else is in the room, and every mag action works on
+        /// s.Character's own mag. If room visiting is added, refuse the menu unless the session's
+        /// RoomId is the room being visited.
+        /// </para>
         /// </summary>
         public void PartnerAsked(Session s, int npc)
         {
