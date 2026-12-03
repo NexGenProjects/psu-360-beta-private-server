@@ -18,6 +18,11 @@ cp "mapviewer/bin/Release/net48/Map Viewer.exe" dist/pkg/dev/
 # the Music Inspector (creator 2026-11-12), beside them: plays the game's music, jingles and sounds, with each track's number
 (cd musicviewer && dotnet build -c Release 2>&1 | grep -E " error |Build succeeded")
 cp "musicviewer/bin/Release/net48/Music Inspector.exe" dist/pkg/dev/
+# the Texture Dumper (creator 2026-12-03), beside them: dumps the game's textures (fonts first, sheets/texture_dump.json) from the player's own
+# files into dev/textures/<set>/; the empty textures folder ships with a note so it is there from the start
+(cd texturedumper && dotnet build -c Release 2>&1 | grep -E " error |Build succeeded")
+cp "texturedumper/bin/Release/net48/Texture Dumper.exe" dist/pkg/dev/
+mkdir -p dist/pkg/dev/textures && cp texturedumper/textures_README.txt dist/pkg/dev/textures/README.txt
 # the Mission Importer (creator 2026-11-13), beside them: makes missions from the game's maps and saves them into MongoDB's <db>-Missions, which the server reads at start
 (cd missionimporter && dotnet build -c Release 2>&1 | grep -E " error |Build succeeded")
 cp "missionimporter/bin/Release/net48/Level Editor.exe" dist/pkg/dev/      # the Mission Importer, renamed (creator 2026-11-21)

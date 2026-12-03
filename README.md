@@ -15,6 +15,7 @@ This repository holds source code only. No game files: every tool reads the game
 | `missionimporter/` | Level Editor.exe (was Mission Importer.exe; File and Server menus): builds missions from the game's maps (sky view, doors, boxes, enemies, drops, rewards, music, counters) into MongoDB, and edits the server's own. |
 | `mapviewer/` | Map Viewer.exe. |
 | `musicviewer/` | Music Inspector.exe. |
+| `texturedumper/` | Texture Dumper.exe: dumps the game's textures from your own copy into `dev/textures/` (fonts first: `sheets/texture_dump.json`). |
 | `viewer/` | NPC Model Viewer.exe (also the archive reader the other tools share). |
 | `flowchart/` | The project's flow chart (`Open Flow Chart.cmd`). |
 | `MODLOG.md` | The version history: what changed in each version and what was learned. |

@@ -1,0 +1,22 @@
+{
+ "sheet": "texture_dump",
+ "about": "The Texture Dumper (dev/Texture Dumper.exe, creator 2026-12-03: 'Could you make a new tool ccalled a texture dumper? It dumps textures but the first thing we want to dump is fonts. Make a folder called textures for where its dumped textures should go'). One row per set of textures it can dump from the player's own game files into dev/textures/<folder>/. kind font: a glyph sheet of cell x cell pixels at bits per pixel (most significant pixel first, rows of cell*bits/8 bytes), a width table of 3-byte rows (u16 big-endian Unicode, u8 width) in the same order, and a code table of 4-byte rows (u16 big-endian Shift-JIS code, u16 big-endian Unicode) giving each glyph's Shift-JIS code where it has one. Nothing from the game goes into the package; the tool reads the player's copy.",
+ "columns": ["id", "label", "kind", "archive", "glyphs", "widths", "map", "cell", "bits", "per_row", "folder", "purpose", "source"],
+ "rows": [
+  {
+   "id": "fonts",
+   "label": "Fonts",
+   "kind": "font",
+   "archive": "de_font.nbl",
+   "glyphs": "segafon.bin",
+   "widths": "sega.bin",
+   "map": "sjis2uni.bin",
+   "cell": 16,
+   "bits": 2,
+   "per_row": 64,
+   "folder": "fonts",
+   "purpose": "The game's text font: 8304 glyphs of 16 x 16 pixels in 4 shades (2 bits a pixel, 64 bytes a glyph), each with its width, as one sheet (font_atlas.png, white on transparent, and font_atlas_preview.png on black), one picture a glyph (glyphs/<index>_U+<code>.png) and a table of every glyph (fonts.csv: index, Shift-JIS code, Unicode, character, width, place on the sheet).",
+   "source": "DATA/de_font.nbl (NMLB, key BEC2A4F0): sega.bin 0x6150 bytes = 8304 rows of 3 (00 20 06 = space, width 6; 00 21 07 = '!', 7), segafon.bin 0x81C00 bytes = 8304 x 64 (glyph 1 '!' rows 00 00 00 00 / 05 00 00 00 / 0B 00 00 00 / 07 00 00 00: a 2-pixel stroke at x 2-3 in shades 1-3), sjis2uni.bin 0x6DF4 bytes = 7037 pairs (0020 0020, 0021 0021 ...). The width table's codes are Unicode: all 7037 pairs' Unicode sides are among its 8304 codes (glyph 1000 is 307C, hiragana bo; CJK 4E00-9FFF and FFE2-FFE8 at the end). Read 2026-12-03; the first 256 glyphs drawn as ASCII, Latin-1 and Greek in the right order (shots/font_check.png)."
+  }
+ ]
+}

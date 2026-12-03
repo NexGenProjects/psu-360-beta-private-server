@@ -710,6 +710,25 @@ for name, keys in (('enemy_drops', ('enemy', 'roll')), ('box_drops', ('table', '
     for key, total in totals.items():
         if abs(total - 100) > 0.01:
             problems.append('%s / %s: adds up to %s percent, not 100' % (name, key, total))
+# the Texture Dumper's sets: every cell filled, a known kind, a glyph cell the font layout can hold, a plain folder name, ids once each
+td = load('texture_dump.json')
+check_columns(td, 'texture_dump')
+seen_td = set()
+for r in td['rows']:
+    if r['id'] in seen_td:
+        problems.append('texture_dump / %s / id: used twice' % r['id'])
+    seen_td.add(r['id'])
+    if r['kind'] != 'font':
+        problems.append('texture_dump / %s / kind: "%s" is not font' % (r['id'], r['kind']))
+    if not isinstance(r['cell'], int) or not 4 <= r['cell'] <= 64 or not isinstance(r['bits'], int) or r['bits'] not in (1, 2, 4, 8) or (r['cell'] * r['bits']) % 8:
+        problems.append('texture_dump / %s / cell, bits: cell 4-64 and bits 1, 2, 4 or 8, a whole number of bytes a row' % r['id'])
+    if not isinstance(r['per_row'], int) or not 1 <= r['per_row'] <= 256:
+        problems.append('texture_dump / %s / per_row: 1-256' % r['id'])
+    if any(ch in str(r['folder']) for ch in '/\\:*?"<>|.'):
+        problems.append('texture_dump / %s / folder: a plain folder name' % r['id'])
+    for c in ('archive', 'glyphs', 'widths', 'map'):
+        if any(ch in str(r[c]) for ch in '/\\'):
+            problems.append('texture_dump / %s / %s: a file name, not a path' % (r['id'], c))
 # the Game Launcher's settings: every cell filled, each target known, game option bytes inside the 24, keys and values matched up
 ls = load('launcher_settings.json')
 check_columns(ls, 'launcher_settings')

@@ -49,6 +49,7 @@ One sheet row -> one generated piece of code:
   npc_models.json  -> one NPC model a clerk can wear per row (tools/npc_models.py) -> server/Generated/Shops.g.cs
   launcher_settings.json -> one Game Launcher setting per row          -> gamelauncher/Generated/LauncherSettings.g.cs
   sim_players.json -> one part of the launcher's simulated players per row -> gamelauncher/Generated/SimPlan.g.cs
+  texture_dump.json -> one set of textures the Texture Dumper can dump per row -> texturedumper/Generated/DumpSets.g.cs
   missions.json    -> one rank of a mission per row                    -> server/Generated/Counters.g.cs
   player_stats.json-> one stat field per row                           -> server/Generated/PlayerStats.g.cs
   room_data.json   -> one field of the room the game gets per row      -> server/Generated/RoomFile.g.cs
@@ -741,6 +742,19 @@ def gen_launcher_settings():
     return '\n'.join(out) + '\n'
 
 
+def gen_texture_dump():
+    """sheets/texture_dump.json -> texturedumper/Generated/DumpSets.g.cs: one DumpSet per row."""
+    out = ['// Generated from sheets/texture_dump.json by tools/gen.py. Do not edit.', 'namespace TextureDumper.Generated', '{',
+           '    public sealed class DumpSet { public string Id, Label, Kind, Archive, Glyphs, Widths, Map, Folder, Purpose; public int Cell, Bits, PerRow; }',
+           '    public static class DumpSets', '    {', '        public static readonly DumpSet[] Rows =', '        {']
+    for r in load('texture_dump.json')['rows']:
+        out.append('            new DumpSet { Id = %s, Label = %s, Kind = %s, Archive = %s, Glyphs = %s, Widths = %s, Map = %s, Folder = %s, Purpose = %s, Cell = %d, Bits = %d, PerRow = %d },' % (
+            cs_str(r['id']), cs_str(r['label']), cs_str(r['kind']), cs_str(r['archive']), cs_str(r['glyphs']), cs_str(r['widths']), cs_str(r['map']),
+            cs_str(r['folder']), cs_str(r['purpose']), r['cell'], r['bits'], r['per_row']))
+    out += ['        };', '    }', '}']
+    return '\n'.join(out) + '\n'
+
+
 def sim_resolve():
     """sheets/sim_players.json with what its rows name looked up in the other sheets; preflight.py checks the same lookups."""
     rows = {r['id']: r for r in load('sim_players.json')['rows']}
@@ -834,6 +848,11 @@ def main():
     with open(os.path.join(ldir, 'SimPlan.g.cs'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(gen_sim_plan())
     print('wrote gamelauncher/Generated/SimPlan.g.cs')
+    tdir = os.path.join(ROOT, 'texturedumper', 'Generated')
+    os.makedirs(tdir, exist_ok=True)
+    with open(os.path.join(tdir, 'DumpSets.g.cs'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write(gen_texture_dump())
+    print('wrote texturedumper/Generated/DumpSets.g.cs')
     for name, text in files.items():
         if text is None:
             continue
