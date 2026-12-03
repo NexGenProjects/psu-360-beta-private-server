@@ -138,7 +138,7 @@ namespace PsuServer.Servers
                 handlers["0815"] = (s, p) => MapLoaded(s, false);
                 handlers["0808"] = (s, p) => { if (!s.LoadAnswered) MapLoaded(s, s.Lobby != null && HasObjects(s.Lobby.Map)); };
                 handlers["0402"] = (s, p) => { if (!s.Leaving) s.Lobby?.SetState(p); };     // what a block's spawns write as it unloads would land on the next block's slots
-                handlers["0E00"] = (s, p) => { s.Lobby?.Attack(s, p); s.Lobby?.ShowBrokenBoxes(); if (s.Lobby != null && fights.TryGetValue(s.Lobby, out var f)) f.AfterHits(); };     // Attack itself is as in 0.6.61
+                handlers["0E00"] = (s, p) => { s.Lobby?.NoteHits(p); s.Lobby?.Attack(s, p); s.Lobby?.ShowBrokenBoxes(); if (s.Lobby != null && fights.TryGetValue(s.Lobby, out var f)) f.AfterHits(); };     // Attack itself is as in 0.6.61
                 handlers["0105"] = (s, p) => { if (s.Lobby != null && s.Lobby.IsGrind(s, p)) s.Lobby.Grind(s, p); else if (s.Lobby != null) s.Lobby.ItemUse(s, p); else if (s.Character != null) Lobby.EquipAway(s, p); };     // a grind at a grind counter never reaches ItemUse
                 handlers["0A09"] = (s, p) => s.Lobby?.GrindQuestion(s, p);
                 handlers["0109"] = (s, p) => SavePalette(s, p);
@@ -1232,6 +1232,7 @@ namespace PsuServer.Servers
             byte kind = TypeWindowAsk.Kind(p);
             uint arg = TypeWindowAsk.Arg(p);
             if (kind == DownKind || kind == BackKind) { PlayerDown(s, kind, TypeWindowAsk.Who(p)); return; }
+            if (TypeWindowAsk.Who(p) == Lobby.MagPartnerGid) return;      // the downed mag partner's own asks (kind 4, many a second): the game's, no line each
             var c = s.Character;
             if (c == null || s.Lobby == null || kind != Opened && kind != Picked)
             {

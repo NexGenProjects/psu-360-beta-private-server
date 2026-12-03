@@ -90,6 +90,7 @@ namespace PsuServer.Generated
         public const int PartyCreateSyscall = 183, PartyTeamSyscall = 186, PartyTeamSlot = 5; public const float PartyBeside = 0.0f;      // mag_evolution.json party: the mag in a mission
         public const int PartyApcFlagAt = 20, PartyApcNpcAt = 22; public static readonly ushort[] PartyObjectIds = { 5, 4, 3, 2, 1 }; public const string PartyLook = "UABlAHQAZQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIBACh/AAAAAMoTAADKEwEAyhMCAMoTAwDKEwQAyhMFAAAAAAAAAAAAAAAA/38AAAAAAAD/fwAA/38AAAAAAAD//wAA//8CAP9/AAAAAAAA//8AAP//AAD//wAA//8AAP//AAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAQAAAAEAAAABAAAAAQABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAEAAAABAAAAAQAAAAAAAAAAAAAAAAAAAAAAAABZTgBS";      // mag_evolution.json party: the partner 0201
         public static readonly (uint Code, string Name, int Count, bool Worn)[] PartyKit = { (0x01010600, "Hanzo", 1, true), (0x03010000, "Monomate", 20, false) };      // mag_evolution.json party kit: the mag partner own bag in a mission
+        public const float PartySwingReach = 60f; public const int PartySwingSeenSeconds = 15, PartySwingMinMs = 300;      // mag_evolution.json party swing: the server lands the mag partner hits
         /// <summary>From sheets/mag_evolution.json: one row = one evolution, tried in order after each feed (MagEvolution.Next).</summary>
         public static readonly Evolution[] Evolutions =
         {

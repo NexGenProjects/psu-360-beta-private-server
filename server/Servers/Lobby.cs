@@ -1542,6 +1542,7 @@ namespace PsuServer.Servers
         /// <summary>The game tells the server each attack as it starts. An art or a shot takes PP from the weapon, and the game shows what the server says is left (8224C478).</summary>
         public void PlayerAction(Session s, byte[] p)
         {
+            if (R.U32(p, ActionWhoAt) == MagPartnerGid && s.Gid != MagPartnerGid) { MagSwing(s, p); Relay(s, p); return; }      // the mag partner's own attack, not the owner's
             var weapon = BagFile.PpSpender(s.Character, global::PsuServer.Generated.PlayerAction.Kind(p), (int)global::PsuServer.Generated.PlayerAction.Step(p), s.GunDrawn, out int cost);
             var cast = BagFile.Casting(s.Character, global::PsuServer.Generated.PlayerAction.Kind(p), s.GunDrawn);
             if (cast != null) { s.Cast = cast; s.CastAt = DateTime.UtcNow; }
@@ -1935,6 +1936,69 @@ namespace PsuServer.Servers
         /// (MagCharacterLevel), her kit's Hanzo. She has no connection: Attack only sends to players.
         /// </summary>
         readonly Dictionary<Session, Session> magPartners = new Dictionary<Session, Session>();
+
+        const int ActionWhoAt = 0x2C, ActionAtX = 0x3C, ActionAtY = 0x40, ActionAtZ = 0x44;
+        const byte SwingKind = 2, ArtKind = 3;
+        /// <summary>Where each enemy was last seen in a hit (0E00 +0x30), and when: the mag's swings land on the nearest.</summary>
+        readonly Dictionary<uint, (float X, float Y, float Z, DateTime At)> enemiesSeen = new Dictionary<uint, (float, float, float, DateTime)>();
+        DateTime lastMagSwing = DateTime.MinValue;
+
+        /// <summary>Every enemy in a hit the game reports, as attacker or target, is noted where the hit was (before Attack counts it).</summary>
+        public void NoteHits(byte[] p)
+        {
+            int count = Math.Min((int)AttackHit.Count(p), MaxHits);
+            lock (gate)
+                for (int i = 0; i < count && HitsAt + i * HitSize + HitPlaceAt + 12 <= p.Length; i++)
+                {
+                    int at = HitsAt + i * HitSize;
+                    var place = (R.F32(p, at + HitPlaceAt), R.F32(p, at + HitPlaceAt + 4), R.F32(p, at + HitPlaceAt + 8), DateTime.UtcNow);
+                    foreach (uint id in new[] { R.U32(p, at + 0xC), R.U32(p, at + 0x10) })
+                        if (id >= FirstEnemyId && fighters.TryGetValue(id, out var f) && f.Enemy.Length > 0) enemiesSeen[id] = place;
+                }
+        }
+
+        /// <summary>
+        /// The mag partner's attack (0102 kind 2, or 3 for an art, gid 0x2B, sent by her owner's game) lands here, as the game's own offline server would have
+        /// counted the hit (mag_evolution.json party swing_about): the game never reports her hits, so the server makes one, on the live enemy nearest where she
+        /// attacked among those seen lately within reach, and Attack counts it as any hit (her numbers and her Hanzo; everyone here hears the result).
+        /// </summary>
+        public void MagSwing(Session owner, byte[] p)
+        {
+            byte kind = global::PsuServer.Generated.PlayerAction.Kind(p);
+            if (kind != SwingKind && kind != ArtKind || p.Length < ActionAtZ + 4) return;
+            Session mag;
+            uint target = 0;
+            float x = R.F32(p, ActionAtX), y = R.F32(p, ActionAtY), z = R.F32(p, ActionAtZ);
+            lock (gate)
+            {
+                if (!magPartners.TryGetValue(owner, out mag)) return;
+                if (fighters.TryGetValue(mag.Lid, out var me) && me.Hp <= 0) return;      // down
+                var now = DateTime.UtcNow;
+                if ((now - lastMagSwing).TotalMilliseconds < Generated.MagActs.PartySwingMinMs) return;
+                double best = Generated.MagActs.PartySwingReach * Generated.MagActs.PartySwingReach;
+                foreach (var kv in enemiesSeen)
+                {
+                    if ((now - kv.Value.At).TotalSeconds > Generated.MagActs.PartySwingSeenSeconds) continue;
+                    if (!fighters.TryGetValue(kv.Key, out var f) || f.Hp <= 0 || f.Box != null) continue;
+                    double dx = kv.Value.X - x, dz = kv.Value.Z - z, d2 = dx * dx + dz * dz;
+                    if (d2 <= best) { best = d2; target = kv.Key; }
+                }
+                if (target == 0) return;
+                lastMagSwing = now;
+            }
+            var weapon = mag.Character.Items.FirstOrDefault(i => i.Equipped != 0 && i.Type == BagFile.WeaponType);
+            var hit = new byte[HitsAt + HitSize];
+            W.U32(hit, 0, (uint)hit.Length);
+            hit[4] = AttackHit.Category; hit[5] = AttackHit.Sub; hit[6] = AttackHit.Channel;
+            W.U32(hit, 0x2C, 1);
+            W.U32(hit, HitsAt + 0xC, mag.Lid);
+            W.U32(hit, HitsAt + 0x10, target);
+            W.U32(hit, HitsAt + HitWeaponAt, (uint)(weapon?.Id ?? 0));
+            Buffer.BlockCopy(BitConverter.GetBytes(x), 0, hit, HitsAt + HitPlaceAt, 4);
+            Buffer.BlockCopy(BitConverter.GetBytes(y), 0, hit, HitsAt + HitPlaceAt + 4, 4);
+            Buffer.BlockCopy(BitConverter.GetBytes(z), 0, hit, HitsAt + HitPlaceAt + 8, 4);
+            Attack(owner, hit);
+        }
 
         /// <summary>
         /// The game asks for a partner (C2S 080C, from the block script's apc.create): the mag, as the game's own computer partner (mag_evolution.json party
