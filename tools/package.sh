@@ -25,7 +25,7 @@ cp "texturedumper/bin/Release/net48/Texture Dumper.exe" dist/pkg/dev/
 mkdir -p dist/pkg/dev/textures && cp texturedumper/textures_README.txt dist/pkg/dev/textures/README.txt
 # the DNS service (creator 2026-12-04), in its own DNS folder: answers an Xbox 360's lookups (Xbox Live, Sega) with this PC's address (DNS/dns.ini)
 (cd DNS && dotnet build -c Release 2>&1 | grep -E " error |Build succeeded")
-mkdir -p dist/pkg/DNS && cp DNS/bin/Release/net48/DNS.exe DNS/bin/Release/net48/DNS.exe.config DNS/dns.ini DNS/README.txt dist/pkg/DNS/
+mkdir -p dist/pkg/dev/DNS && cp DNS/bin/Release/net48/DNS.exe DNS/bin/Release/net48/DNS.exe.config DNS/dns.ini DNS/README.txt dist/pkg/dev/DNS/
 # the Mission Importer (creator 2026-11-13), beside them: makes missions from the game's maps and saves them into MongoDB's <db>-Missions, which the server reads at start
 (cd missionimporter && dotnet build -c Release 2>&1 | grep -E " error |Build succeeded")
 cp "missionimporter/bin/Release/net48/Level Editor.exe" dist/pkg/dev/      # the Mission Importer, renamed (creator 2026-11-21)
