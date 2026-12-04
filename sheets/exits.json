@@ -553,6 +553,46 @@
    "dir": 0.0,
    "purpose": "Behind the arrival spot of Guardians Colony 5 (the floor ends at z 658): back to 4F at the foot of the north ramp, facing away from it",
    "source": "creator (2026-11-21): the 4F spot they were last at (EMMY, 0.2, 329.7, -1678.4, partway up the north ramp, which climbs 5 a step of 10 in z from y 280 at z -1578) warps to xf_sn_cg0005_00 at x -2.6, y 24.0 (eye height), z 578.2, facing 180 (Map Viewer). cg0005 collision: floor y 0 from x -72..67 and z -300..658 there."
+  },
+  {
+   "id": "parum-shop-row-door",
+   "place": "parum-2",
+   "at": [
+    -181.6,
+    1.0,
+    -219.4
+   ],
+   "radius": 12.0,
+   "low": -9.0,
+   "to": "parum-shop-row",
+   "arrive": [
+    -1997.7,
+    0.0,
+    149.5
+   ],
+   "dir": 181.0,
+   "purpose": "The south end of a shopping-district walkway, where the creator last stood: warps to Parum Shop Row (xf_sn_cx0100_00)",
+   "source": "creator 2026-12-03: 'Last position will warp to this location: xf_sn_cx0100_00 at x -1997.7, y 26.8, z 149.5, facing 181' (as 0.6.187's Colony 5). EMMY's last spot (22:17 session, server.log 22:20:37 0514): parum-2 (-181.6, 1.0, -219.4) facing 180, at the south end of a shopping-district walkway (cx0002 collision: floor y 1.0 at x -190..-170, z -230..-150; nothing past z -235). cx0100 (three shops in a row, 0.6.33 notes) collision: floor y 0 in a corridor x -2015..-1985 from z 100 to 246 there, so 26.8 is eye height (about 24 over the floor), as cg0005's 24.0 was."
+  },
+  {
+   "id": "parum-shop-row-back",
+   "place": "parum-shop-row",
+   "at": [
+    -1997.7,
+    0.0,
+    235.0
+   ],
+   "radius": 12.0,
+   "low": -10.0,
+   "to": "parum-2",
+   "arrive": [
+    -181.6,
+    1.0,
+    -180.0
+   ],
+   "dir": 0.0,
+   "purpose": "The north end of Shop Row's entrance corridor, behind where players arrive: back to the shopping district, up the walkway and outside the warp's circle",
+   "source": "creator 2026-12-03: 'Last position will warp to this location: xf_sn_cx0100_00 at x -1997.7, y 26.8, z 149.5, facing 181' (as 0.6.187's Colony 5). EMMY's last spot (22:17 session, server.log 22:20:37 0514): parum-2 (-181.6, 1.0, -219.4) facing 180, at the south end of a shopping-district walkway (cx0002 collision: floor y 1.0 at x -190..-170, z -230..-150; nothing past z -235). cx0100 (three shops in a row, 0.6.33 notes) collision: floor y 0 in a corridor x -2015..-1985 from z 100 to 246 there, so 26.8 is eye height (about 24 over the floor), as cg0005's 24.0 was."
   }
  ]
 }

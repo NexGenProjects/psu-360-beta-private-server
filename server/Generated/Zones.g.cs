@@ -69,6 +69,7 @@ namespace PsuServer.Generated
             new Map { Id = "colony-synthesis", Quest = 1100000, Zone = 12, Area = 2, MapId = 100, Music = 40, File = "xf_sn_cg0100_00", Name = "Synthesis Room", Entry = 0, X = -10.2f, Y = 0.0f, Z = 121.8f, Dir = 186.0f, Kind = "lobby", Menu = "Synthesis Room", Title = "Synthesis Room", Init = new uint[] { 0x400, 0x0, 0x0, 0x0, 0x1400 } },
             new Map { Id = "neudaiz-1", Quest = 1100000, Zone = 13, Area = 4, MapId = 1, Music = 42, File = "xf_sn_cy0001_00", Name = "Neudaiz", Entry = 0, X = 784.7f, Y = 1.9f, Z = 487.8f, Dir = 98.0f, Kind = "lobby", Menu = "Neudaiz", Title = "Neudaiz", Init = new uint[] { 0x400, 0x0, 0x0, 0x0, 0x1400 } },
             new Map { Id = "colony-5", Quest = 1100000, Zone = 14, Area = 2, MapId = 5, Music = 40, File = "xf_sn_cg0005_00", Name = "Guardians Colony 5", Entry = 0, X = -2.6f, Y = 0.0f, Z = 578.2f, Dir = 180.0f, Kind = "lobby", Menu = "Colony 5", Title = "Guardians Colony 5", Init = new uint[] { 0x400, 0x0, 0x0, 0x0, 0x1400 } },
+            new Map { Id = "parum-shop-row", Quest = 1100000, Zone = 15, Area = 3, MapId = 100, Music = 41, File = "xf_sn_cx0100_00", Name = "Parum Shop Row", Entry = 0, X = -1997.7f, Y = 0.0f, Z = 149.5f, Dir = 181.0f, Kind = "lobby", Menu = "Shop Row", Title = "Parum Shop Row", Init = new uint[] { 0x400, 0x0, 0x0, 0x0, 0x1400 } },
         };
         /// <summary>sheets/music_tracks.json: every track sound.play_bgm can play (8202DAD8) and whether the beta holds its file.</summary>
         public static readonly MusicTrack[] MusicTracks =
@@ -215,6 +216,8 @@ namespace PsuServer.Generated
             new Exit { Id = "neudaiz-back", Place = "neudaiz-1", To = "colony-4", X = 724.7f, Z = 479.4f, Radius = 15.0f, Low = -10.0f, ToX = -428.1f, ToY = 280.0f, ToZ = -1903.1f, ToDir = 47.9f },
             new Exit { Id = "colony-5-door", Place = "colony-4", To = "colony-5", X = 0.2f, Z = -1678.4f, Radius = 20.0f, Low = 310.0f, ToX = -2.6f, ToY = 0.0f, ToZ = 578.2f, ToDir = 180.0f },
             new Exit { Id = "colony-5-back", Place = "colony-5", To = "colony-4", X = -2.6f, Z = 645.0f, Radius = 15.0f, Low = -10.0f, ToX = 0.0f, ToY = 280.0f, ToZ = -1560.0f, ToDir = 0.0f },
+            new Exit { Id = "parum-shop-row-door", Place = "parum-2", To = "parum-shop-row", X = -181.6f, Z = -219.4f, Radius = 12.0f, Low = -9.0f, ToX = -1997.7f, ToY = 0.0f, ToZ = 149.5f, ToDir = 181.0f },
+            new Exit { Id = "parum-shop-row-back", Place = "parum-shop-row", To = "parum-2", X = -1997.7f, Z = 235.0f, Radius = 12.0f, Low = -10.0f, ToX = -181.6f, ToY = 1.0f, ToZ = -180.0f, ToDir = 0.0f },
         };
         public static Door[] Doors =
         {
