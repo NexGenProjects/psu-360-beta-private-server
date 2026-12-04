@@ -625,6 +625,8 @@ def gen_room_data():
                 lines.append('            for (int i = 0; i < %d; i++) b[%d + i] = 0xFF;' % (r['size'], at))
             elif r['fill'] == 'stored-count':
                 lines.append('            W.U32(b, %d, (uint)storedCount);' % at)
+            elif r['fill'] == 'mag-boards':
+                lines.append('            if (magBoards != null) W.Bytes(b, %d, magBoards, System.Math.Min(magBoards.Length, %d));      // the mag\'s synthesis board box' % (at, r['size']))
             elif r['fill'] == 'stored-items':
                 lines.append('            W.Bytes(b, %d, stored, stored.Length);      // %d bytes each' % (at, r['size']))
         return lines
@@ -632,7 +634,7 @@ def gen_room_data():
            '    using PsuServer.Net;', '', '    public static class RoomFile', '    {',
            '        const int Start = 0x34, RoomEnd = 0x%X, StorageEnd = 0x%X;' % (ROOM_DATA_END, ROOM_STORAGE_END),
            '        const ushort Capacity = 300;',
-           '        public static byte[] Room(string ownerName, string magName, long magMeseta, int magForm, int magLevel, int[] magStats)', '        {',
+           '        public static byte[] Room(string ownerName, string magName, long magMeseta, int magForm, int magLevel, int[] magStats, byte[] magBoards = null)', '        {',
            '            var b = new byte[RoomEnd - Start];'] + fills('1327') + ['            return b;', '        }', '',
            '        public const int StoredBytes = %d;' % next(r['size'] for r in sheet['rows'] if r['fill'] == 'stored-items'),
            '        public static byte[] Storage(byte[] magText, int storedCount, byte[] stored)', '        {',
@@ -643,6 +645,8 @@ def gen_room_data():
             '        public const string Database = %s, MagDoc = %s, StorageField = %s, MesetaField = %s;      // one database for every mag (<mongo_db> + Database), a collection per player holding one mag document' % (cs_str(ms['database']), cs_str(ms['mag_doc']), cs_str(ms['storage_field']), cs_str(ms['meseta_field'])),
             '        public const string OldDatabase = %s, OldFeedsDatabase = %s, OldSharedDatabase = %s;      // 0.6.205-0.6.211, moved in once at start' % (cs_str(ms['old_database']), cs_str(ms['old_feeds_database']), cs_str(ms['old_shared_database'])),
             '        public const long MesetaMax = %d;' % ms['meseta_max'],
+            '        public const string BoardsField = %s; public const int BoardSlots = %d, MaterialSlots = %d; public static readonly int[] InsertBoardKinds = { %s };      // mag_storage.json boards' % (
+                cs_str(ms['boards_field']), ms['board_slots'], ms['material_slots'], ', '.join(str(k) for k in ms['insert_board_kinds'])),
             '        public const int FeedKind = %d, FeedReadyKind = %d, LevelMax = %d, StatMax = %d;' % (ms['feed_kind'], ms['feed_ready_kind'], ms['level_max'], ms['stat_max']),
             '        public const string FeedsCollection = %s;' % cs_str(ms['feeds_collection']),
             '        public const string PartnerCardsCollection = %s, PartnerCardsDoc = %s;      // <mongo_db> / this / this: everyone’s partner cards (mag_storage.json)' % (cs_str(ms['partner_cards_collection']), cs_str(ms['partner_cards_doc'])),

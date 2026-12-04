@@ -965,7 +965,7 @@ for r in shop_items['rows']:
 rd = load('room_data.json')
 check_columns(rd, 'room_data')
 for r in rd['rows']:
-    if r['fill'] not in ('owner-name', 'ff', 'zero', 'mag-name', 'mag-flag', 'mag-text', 'capacity', 'stored-count', 'stored-items', 'mag-meseta', 'mag-form', 'mag-level', 'mag-stats'):
+    if r['fill'] not in ('owner-name', 'ff', 'zero', 'mag-name', 'mag-flag', 'mag-text', 'capacity', 'stored-count', 'stored-items', 'mag-meseta', 'mag-form', 'mag-level', 'mag-stats', 'mag-boards'):
         problems.append('room_data / %s / fill: %s' % (r['id'], r['fill']))
     if r['packet'] not in ('1327', '130A'):
         problems.append('room_data / %s / packet: %s' % (r['id'], r['packet']))
@@ -1012,7 +1012,7 @@ for r in mtk['rows']:
 msx = load('mag_storage.json')
 check_columns(msx, 'mag_storage')
 for r in msx['rows']:
-    if r['does'] not in ('ready', 'take', 'resend', 'meseta-in', 'meseta-out', 'feed-ready', 'none'):
+    if r['does'] not in ('ready', 'take', 'resend', 'meseta-in', 'meseta-out', 'feed-ready', 'synth-data', 'none'):
         problems.append('mag_storage / %s / does: %s' % (r['id'], r['does']))
     if not isinstance(r['kind'], int) or not 0 <= r['kind'] < 0x100:
         problems.append('mag_storage / %s / kind: a whole number 0-255' % r['id'])
@@ -1042,6 +1042,8 @@ for k in ('feed_kind', 'feed_ready_kind', 'level_max', 'stat_max'):
 for k in ('feeds_collection',):
     if not str(msx.get(k, '')).strip():
         problems.append('mag_storage: %s' % k)
+if not msx.get('boards_field') or msx.get('board_slots') != 32 or msx.get('material_slots') != 4 or not msx.get('insert_board_kinds') or not msx.get('boards_about') or [r['does'] for r in msx['rows']].count('synth-data') != 1:
+    problems.append('mag_storage: boards_field, board_slots 32 (the game\'s), material_slots 4, insert_board_kinds, boards_about and one synth-data row')
 if [r['does'] for r in msx['rows']].count('feed-ready') != 1:
     problems.append('mag_storage: exactly one feed-ready row')
 for need in ('mag-form', 'mag-level', 'mag-stats'):

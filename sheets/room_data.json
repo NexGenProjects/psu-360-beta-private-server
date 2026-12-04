@@ -118,6 +118,15 @@
       "fill": "mag-stats",
       "purpose": "The mag's stats (TMyRoom+2E9C): six u16, the four that make its level, a fifth and a sixth, in points (100 = a level)",
       "source": "82361B98, 82361BD8, 822CF020"
+    },
+    {
+      "id": "mag-boards",
+      "packet": "1327",
+      "off": 260,
+      "size": 2056,
+      "fill": "mag-boards",
+      "purpose": "The mag's synthesis board box (TMyRoom+0x262C): 32 slots of 0x3C bytes, each the inserted board's 0x20 bytes as a bag entry goes (id, code, count; 822057E0) then +0x22 u16 flags (bit 0: synthesizing), +0x24 and +0x2A u16; then 32 u32 at +0x780 and four u16 at +0x800. The Insert board window lists the slots whose code starts 0D (823624A8), Synthesize the ones not synthesizing (82362538).",
+      "source": "1327 handler 823664B0 copies +0x104 (0x808 bytes) to TMyRoom+0x262C; swap 822160D8 -> 82214978 (each slot 82214910). creator 2026-12-04: 'I now have the grinder boards in my inventory. In th mag you hit on pp machinery function then hit on synthesize an item then hit insert board. It should then allow me to submit in the grinder C board in my inventory to the mag.'"
     }
   ]
 }

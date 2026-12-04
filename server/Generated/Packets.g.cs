@@ -549,7 +549,34 @@ namespace PsuServer.Generated
         }
     }
 
-    /// <summary>store-item (130F C2S, decomp). Client handler 823685B4. Store in the mag (TMyRoomMenuItemStockLeave, 823709E0 - 82368968): +0x30 u16 0, +0x32 u16 how many, +0x3C which storage (0 or 2 the mag's, 1 the shop's), +0x44 the bag item's id, +0x48 its 0x20 bytes. The game puts it in its own storage list (82364A88) and asks again (130D 0x16); no answer is read. The server takes it off its bag and keeps it in the character's mag storage (Lobby.MagStore, MongoDB mongo_db-Mag-Storage). +0x30 is the kind: 0 store (82368968), 4 give to the mag (82369590, TMyRoomMenuGiveItem's Yes: +0x44 the bag id, +0x48 the item, no count: one of it), answered by S2C 1312.</summary>
+    /// <summary>synth-slot (131B S2C, decomp). Client handler 82366198. The mag's synthesis manager (822AD7E0), as the game's own offline server builds it (823CF1E8: 0x90 bytes, channel 3). Kind 0 a board slot (823853E8: Slot, Name 0x2E bytes UTF-16, Item the board's 0x20 bytes; 82385490 with E, D, A mod 10, B; 82385860 A / 10), counted at +0xA; kind 1 a material slot (82385588: Slot, A = which of its four, Name, C, D, E, B), counted at +0xC; kind 2 a synthesis slot (823854D0 ... A; 82385790 E; 823857E8 B, C), counted at +0x12; kind 3 (82385880 Slot, C, Name); kind 4 (823856B8). The synthesis windows open only when the counts are 32, 128 and 32 (823858E8). Every u16 and u32 little-endian, Item as a bag entry (822057E0), Name UTF-16 little-endian.</summary>
+    public static class SynthSlot
+    {
+        public const byte Category = 0x13, Sub = 0x1B, Channel = 3;
+        public const int Size = 144;
+        public static byte[] Build(ushort lid, uint destGid, ushort kind, ushort slot, ushort a, ushort b, uint c, byte[] item, ushort d, ushort e, ushort f, byte[] name)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(lid));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.U16(p, 0x30, (ushort)(kind));
+            W.U16(p, 0x32, (ushort)(slot));
+            W.U16(p, 0x34, (ushort)(a));
+            W.U16(p, 0x36, (ushort)(b));
+            W.U32(p, 0x38, (uint)(c));
+            W.Bytes(p, 0x3C, item, 32);
+            W.U16(p, 0x5C, (ushort)(d));
+            W.U16(p, 0x5E, (ushort)(e));
+            W.U16(p, 0x60, (ushort)(f));
+            W.Bytes(p, 0x62, name, 46);
+            return p;
+        }
+        public const int ItemSize = 32;
+        public const int NameSize = 46;
+    }
+
+    /// <summary>store-item (130F C2S, decomp). Client handler 823685B4. Store in the mag (TMyRoomMenuItemStockLeave, 823709E0 - 82368968): +0x30 u16 0, +0x32 u16 how many, +0x3C which storage (0 or 2 the mag's, 1 the shop's), +0x44 the bag item's id, +0x48 its 0x20 bytes. The game puts it in its own storage list (82364A88) and asks again (130D 0x16); no answer is read. The server takes it off its bag and keeps it in the character's mag storage (Lobby.MagStore, MongoDB mongo_db-Mag-Storage). +0x30 is the kind: 0 store (82368968), 4 give to the mag (82369590, TMyRoomMenuGiveItem's Yes: +0x44 the bag id, +0x48 the item, no count: one of it), answered by S2C 1312. Kind 2 (and 5) inserts a synthesis board into the mag (82368D88, TMyRoomMenuProductBoard's Yes): +0x32 the board slot to overwrite (FFFF: the first free one), +0x44 the bag id, +0x48 the board's 0x20 bytes; the game has already taken it off its bag (82233E50). Lobby.InsertBoard (mag_storage.json boards_about).</summary>
     public static class StoreItem
     {
         public const byte Category = 0x13, Sub = 0x0F, Channel = 2;

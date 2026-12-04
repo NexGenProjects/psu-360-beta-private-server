@@ -8,7 +8,7 @@ namespace PsuServer.Generated
     {
         const int Start = 0x34, RoomEnd = 0x980, StorageEnd = 0x1E78;
         const ushort Capacity = 300;
-        public static byte[] Room(string ownerName, string magName, long magMeseta, int magForm, int magLevel, int[] magStats)
+        public static byte[] Room(string ownerName, string magName, long magMeseta, int magForm, int magLevel, int[] magStats, byte[] magBoards = null)
         {
             var b = new byte[RoomEnd - Start];
             W.Utf16(b, 0, ownerName, 64);
@@ -19,6 +19,7 @@ namespace PsuServer.Generated
             W.U32(b, 76, (uint)magMeseta);
             W.U16(b, 2264, (ushort)magLevel);
             for (int i = 0; i < 6 && i < magStats.Length; i++) W.U16(b, 2368 + i * 2, (ushort)magStats[i]);
+            if (magBoards != null) W.Bytes(b, 208, magBoards, System.Math.Min(magBoards.Length, 2056));      // the mag's synthesis board box
             return b;
         }
 
@@ -40,6 +41,7 @@ namespace PsuServer.Generated
         public const string Database = "-Mags", MagDoc = "mag", StorageField = "storage", MesetaField = "meseta";      // one database for every mag (<mongo_db> + Database), a collection per player holding one mag document
         public const string OldDatabase = "-Mag-", OldFeedsDatabase = "-Mag-Feeds", OldSharedDatabase = "-Mag-Storage";      // 0.6.205-0.6.211, moved in once at start
         public const long MesetaMax = 99999999;
+        public const string BoardsField = "boards"; public const int BoardSlots = 32, MaterialSlots = 4; public static readonly int[] InsertBoardKinds = { 2, 5 };      // mag_storage.json boards
         public const int FeedKind = 4, FeedReadyKind = 17, LevelMax = 99, StatMax = 9999;
         public const string FeedsCollection = "_Feeds";
         public const string PartnerCardsCollection = "mags", PartnerCardsDoc = "partner cards";      // <mongo_db> / this / this: everyone’s partner cards (mag_storage.json)
@@ -151,6 +153,7 @@ namespace PsuServer.Generated
             new Act { Id = "meseta-out", Kind = 11, Does = "meseta-out" },      // Meseta out of the mag: +0x38 how much, +0x40 which storage
             new Act { Id = "state", Kind = 12, Does = "resend" },      // A storage window opens or lists again: the game wipes part of what it has and waits for it again. +0x38 0 = the room (BEE8): the server sends 1327 again; 1-3 = the mag and storage (BEE9-BEEB): 130A again; 4 = the room shop's (BEEC, 1318): not sent yet
             new Act { Id = "feed-ask", Kind = 21, Does = "feed-ready" },      // The Give item window opens (FUN_82369628) and lists nothing until S2C 130E kind 0x11 with +0x34 not 0 (DAT_82904D98 = 1) and +0x38 = the mag's level (DAT_82904D9C; 99 shows the game's 'can't' message 7, 8236D108)
+            new Act { Id = "synth-data", Kind = 7, Does = "synth-data" },      // A synthesis window opens (TMyRoomMenuProduct and its Entry and Board windows): the window has just emptied the synthesis manager (82385388) and lists nothing until it has heard 32 board slots, 32 synthesis slots and 128 material slots (823858E8: +0xA 32, +0x12 32, +0xC 128). The server answers as the game's own offline server does (823CE788 case 7 -> 823D0AA0): for each slot S2C 131B kind 0 (the board in it, its name), kind 2 (its synthesis), and kind 1 four times (its four material slots).
         };
     }
 

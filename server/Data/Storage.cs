@@ -50,6 +50,7 @@ namespace PsuServer.Data
         public int MagForm;              // the mag's form, 0 to 0x28 (1327 +0x930, S2C 1312)
         public List<int> MagStats = new List<int>();     // the mag's stats in points, five (100 = a level; the first four make its level); with MongoDB the player's mag file (PSU-Mags / <name> / mag) wins
         public long MagMeseta;           // Meseta kept in the mag (130D kinds 10/11); with MongoDB the player's mag file's meseta wins (Storage.MagMesetaOf)
+        public string[] MagBoards = new string[Generated.MagActs.BoardSlots];     // the mag's synthesis boards (base64 of each slot's 0x20 bytes, null empty); with MongoDB the mag file's boards list wins (Storage.MagBoardsOf)
         public List<BagItem> MagStored = new List<BagItem>();     // what the mag keeps (Your Room's storage, 130F); with MongoDB the player's mag file's storage list wins (Storage.MagItems)
         public float X, Y, Z, Dir;
         public Dictionary<string, Spot> Spots = new Dictionary<string, Spot>();  // last spot in each place
@@ -951,6 +952,61 @@ namespace PsuServer.Data
             if (it.CritElement != 0) f["critElement"] = it.CritElement;
             if (it.PpUsed != 0) f["ppUsed"] = it.PpUsed;
             return f;
+        }
+
+        /// <summary>
+        /// The mag's synthesis boards, one a slot (mag_storage.json boards_about): with MongoDB the mag document's boards list (slot, name, item, block = the
+        /// board's 0x20 bytes as the game sent them, base64), which a host may change; the character's copy without it. Null where a slot is empty.
+        /// </summary>
+        public byte[][] MagBoardsOf(Character c)
+        {
+            var slots = new byte[Generated.MagActs.BoardSlots][];
+            List<Dictionary<string, object>> docs = null;
+            lock (gate)
+            {
+                if (mags != null && c.Name.Length > 0)
+                {
+                    try
+                    {
+                        var d = MagDoc(c.Name);
+                        docs = d != null && d.TryGetValue(Generated.MagActs.BoardsField, out var v) && v is List<object> l ? l.OfType<Dictionary<string, object>>().ToList() : new List<Dictionary<string, object>>();
+                    }
+                    catch (Exception e) { Log.Warn("MongoDB read failed, using " + c.Name + "'s saved mag boards: " + e.Message); }
+                }
+            }
+            if (docs == null)
+            {
+                for (int i = 0; i < slots.Length && i < c.MagBoards.Length; i++) slots[i] = string.IsNullOrEmpty(c.MagBoards[i]) ? null : Convert.FromBase64String(c.MagBoards[i]);
+                return slots;
+            }
+            foreach (var d in docs)
+            {
+                int slot = (int)Number(d, "slot");
+                if (slot < 0 || slot >= slots.Length) continue;
+                try { var b = Convert.FromBase64String(Str(d, "block")); if (b.Length == 0x20 && b[4] == 0x0D) slots[slot] = b; }
+                catch (FormatException) { Log.Warn("mag boards: " + c.Name + "'s slot " + slot + " isn't a board, left out"); }
+            }
+            for (int i = 0; i < slots.Length; i++) c.MagBoards[i] = slots[i] == null ? null : Convert.ToBase64String(slots[i]);
+            return slots;
+        }
+
+        /// <summary>The mag's boards changed: the character's copy, and the mag document's boards list written whole (its storage, Meseta and stats stay).</summary>
+        public void SaveMagBoards(Character c, byte[][] slots)
+        {
+            for (int i = 0; i < c.MagBoards.Length && i < slots.Length; i++) c.MagBoards[i] = slots[i] == null ? null : Convert.ToBase64String(slots[i]);
+            lock (gate)
+            {
+                if (mags == null || c.Name.Length == 0) return;
+                var list = new List<object>();
+                for (int i = 0; i < slots.Length; i++)
+                {
+                    if (slots[i] == null) continue;
+                    uint code = (uint)(slots[i][4] << 24 | slots[i][5] << 16 | slots[i][6] << 8 | slots[i][7]);
+                    list.Add(new Dictionary<string, object> { { "slot", i }, { "name", Shops.Catalog.FirstOrDefault(x => x.Code == code)?.Name ?? "" }, { "item", code.ToString("x8") }, { "block", Convert.ToBase64String(slots[i]) } });
+                }
+                try { SetMag(c.Name, new Dictionary<string, object> { { Generated.MagActs.BoardsField, list } }); }
+                catch (Exception e) { Log.Warn("MongoDB write failed, " + c.Name + "'s mag boards are kept in memory only: " + e.Message); }
+            }
         }
 
         /// <summary>The mag's storage changed: the character's copy, and the mag document's storage list written whole, in order (its Meseta and stats stay).</summary>

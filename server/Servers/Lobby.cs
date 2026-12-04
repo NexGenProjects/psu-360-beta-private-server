@@ -1141,6 +1141,7 @@ namespace PsuServer.Servers
                 Log.Info(s.Character.Name + " opened the mag's Give item (mag level " + level + ")");
                 return;
             }
+            if (act.Does == "synth-data") { SendSynthData(s); return; }
             if (act.Does == "meseta-in" || act.Does == "meseta-out") { MagMeseta(s, act.Does == "meseta-in", (long)Plain(RoomAct.Stored(p), (uint)Generated.MagActs.MesetaMax), RoomAct.Where(p)); return; }
             MagTake(s, (int)Plain(RoomAct.Count(p), 99999), Plain(RoomAct.Stored(p), Generated.MagActs.Capacity) & 0x7FFFFFF, RoomAct.Where(p));
         }
@@ -1216,6 +1217,7 @@ namespace PsuServer.Servers
             var c = s.Character;
             if (c == null) return;
             if (StoreItem.Kind(p) == Generated.MagActs.FeedKind) { MagFeed(s, StoreItem.ItemId(p)); return; }
+            if (Generated.MagActs.InsertBoardKinds.Contains(StoreItem.Kind(p))) { InsertBoard(s, p); return; }
             uint id = StoreItem.ItemId(p), where = StoreItem.Where(p);
             int count = StoreItem.Count(p);
             var item = c.Items.FirstOrDefault(i => (uint)i.Id == id);
@@ -1287,6 +1289,77 @@ namespace PsuServer.Servers
             Melty.Pass("mag-taken");
         }
 
+        const int BoardBoxBytes = 0x808, BoardSlotBytes = 0x3C, BoardBytes = 0x20, BoardCountAt = 8, NameBytes = 0x2E;
+        const ushort SynthBoardKind = 0, SynthMaterialKind = 1, SynthSlotKind = 2, AnySlot = 0xFFFF;
+
+        /// <summary>The mag's synthesis board box as 1327 +0x104 carries it (room_data.json mag-boards): each board's 0x20 bytes at the start of its 0x3C-byte slot.</summary>
+        byte[] BoardBox(Character c)
+        {
+            var box = new byte[BoardBoxBytes];
+            var slots = storage.MagBoardsOf(c);
+            for (int i = 0; i < slots.Length; i++) if (slots[i] != null) Buffer.BlockCopy(slots[i], 0, box, i * BoardSlotBytes, BoardBytes);
+            return box;
+        }
+
+        static byte[] BoardName(byte[] block)
+        {
+            var name = new byte[NameBytes];
+            if (block == null) return name;
+            uint code = (uint)(block[4] << 24 | block[5] << 16 | block[6] << 8 | block[7]);
+            var text = System.Text.Encoding.Unicode.GetBytes(Shops.Catalog.FirstOrDefault(x => x.Code == code)?.Name ?? "");
+            Buffer.BlockCopy(text, 0, name, 0, Math.Min(text.Length, NameBytes - 2));
+            return name;
+        }
+
+        /// <summary>
+        /// A synthesis window opened (130D kind 7, mag_storage.json synth-data): it has emptied the mag's synthesis manager and waits for all of it again, as the
+        /// game's own offline server sends it (823D0AA0): for each of the 32 slots S2C 131B kind 0 (the board in it and its name), kind 2 (its synthesis: none
+        /// yet) and kind 1 four times (its material slots: empty).
+        /// </summary>
+        void SendSynthData(Session s)
+        {
+            var slots = storage.MagBoardsOf(s.Character);
+            var none = new byte[BoardBytes];
+            int boards = 0;
+            for (ushort slot = 0; slot < Generated.MagActs.BoardSlots; slot++)
+            {
+                var block = slots[slot];
+                if (block != null) boards++;
+                s.Conn.Send(SynthSlot.Build(s.Lid, s.Gid, SynthBoardKind, slot, 0, 0, 0, block ?? none, 0, 0, 0, BoardName(block)));
+                s.Conn.Send(SynthSlot.Build(s.Lid, s.Gid, SynthSlotKind, slot, 0, 0, 0, none, 0, 0, 0, new byte[NameBytes]));
+                for (ushort m = 0; m < Generated.MagActs.MaterialSlots; m++)
+                    s.Conn.Send(SynthSlot.Build(s.Lid, s.Gid, SynthMaterialKind, slot, m, 0, 0, none, 0, 0, 0, new byte[NameBytes]));
+            }
+            Log.Info(s.Character.Name + " opened the mag's synthesis: " + boards + " board(s) inserted");
+        }
+
+        /// <summary>
+        /// Insert board (C2S 130F kind 2 or 5, TMyRoomMenuProductBoard's Yes; creator 2026-12-04: 'It should then allow me to submit in the grinder C board in my
+        /// inventory to the mag'): the board goes off the server's bag (the game has taken it off its own already) into the slot named (+0x32), or the first
+        /// free one, as the offline server does (823CF358), and stays in the mag's file; the next synthesis window and the room carry it.
+        /// </summary>
+        void InsertBoard(Session s, byte[] p)
+        {
+            var c = s.Character;
+            uint id = StoreItem.ItemId(p);
+            int slot = StoreItem.Count(p);
+            var item = c.Items.FirstOrDefault(i => (uint)i.Id == id);
+            var slots = storage.MagBoardsOf(c);
+            if (slot == AnySlot) slot = Array.FindIndex(slots, b => b == null);
+            string why = item == null ? "it isn't in the server's bag" : (uint)item.Code >> 24 != 0x0D ? item.Name + " isn't a synthesis board"
+                : slot < 0 ? "all " + slots.Length + " board slots are taken" : slot >= slots.Length ? "there is no board slot " + slot : null;
+            if (why != null) { Log.Info(c.Name + " can't insert board " + (item?.Name ?? id.ToString("X8")) + " into the mag: " + why); return; }
+            var block = R.Bytes(StoreItem.Item(p), 0, BoardBytes);
+            W.U32(block, BoardCountAt, 1);
+            string replaced = slots[slot] == null ? "" : " (over the board that was in it)";
+            slots[slot] = block;
+            if (item.Count <= 1) c.Items.Remove(item); else item.Count--;
+            storage.SaveMagBoards(c, slots);
+            storage.Save(s.Account);
+            Log.Info(c.Name + " inserted " + item.Name + " into the mag's board slot " + slot + replaced + " (" + slots.Count(b => b != null) + " board(s) in it)");
+            Melty.Pass("mag-board-inserted");
+        }
+
         /// <summary>The room the game gets (1327): the owner, the mag's name, Meseta, form, level and stats.</summary>
         byte[] RoomBlock(Character c)
         {
@@ -1299,7 +1372,7 @@ namespace PsuServer.Servers
                 storage.SaveMagStatus(c);
             }
             storage.SyncMagCard(c);      // the mag's card in their partner cards folder, as its form says
-            return RoomFile.Room(c.Name, c.MagName, storage.MagMesetaOf(c), c.MagForm, Storage.MagLevel(c), c.MagStats.ToArray());
+            return RoomFile.Room(c.Name, c.MagName, storage.MagMesetaOf(c), c.MagForm, Storage.MagLevel(c), c.MagStats.ToArray(), BoardBox(c));
         }
 
         /// <summary>

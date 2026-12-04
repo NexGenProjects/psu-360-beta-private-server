@@ -66,6 +66,13 @@
       "does": "feed-ready",
       "purpose": "The Give item window opens (FUN_82369628) and lists nothing until S2C 130E kind 0x11 with +0x34 not 0 (DAT_82904D98 = 1) and +0x38 = the mag's level (DAT_82904D9C; 99 shows the game's 'can't' message 7, 8236D108)",
       "source": "8236DAF8 -> 82369628 (li 0x15), 82365848 case 0x11, 8236D9D8"
+    },
+    {
+      "id": "synth-data",
+      "kind": 7,
+      "does": "synth-data",
+      "purpose": "A synthesis window opens (TMyRoomMenuProduct and its Entry and Board windows): the window has just emptied the synthesis manager (82385388) and lists nothing until it has heard 32 board slots, 32 synthesis slots and 128 material slots (823858E8: +0xA 32, +0x12 32, +0xC 128). The server answers as the game's own offline server does (823CE788 case 7 -> 823D0AA0): for each slot S2C 131B kind 0 (the board in it, its name), kind 2 (its synthesis), and kind 1 four times (its four material slots).",
+      "source": "823738A0, 82374230, 82375978 -> 823693A0 (kind 7); offline answer 823D0AA0: 823CFB80, 823CFCD8, 823D0408, 823CFE48 x 4 per slot. creator 2026-12-04: 'I now have the grinder boards in my inventory. In th mag you hit on pp machinery function then hit on synthesize an item then hit insert board. It should then allow me to submit in the grinder C board in my inventory to the mag.'"
     }
   ],
   "ready_delay_ms": 1000,
@@ -83,5 +90,13 @@
   "partner_cards_about": "Creator 2026-11-28: 'Under the database theres a folder called PSU then under that theres PSU which holds the characters. Make a folder next to that and call it mags and in the folder called mags make a file to hold everyones partner cards' (and 'use mongo'). MongoDB <mongo_db> / partner_cards_collection / partner_cards_doc, i.e. PSU / mags / 'partner cards': one document, its 'players' field holding each player's list of cards under their name (as their mag collection is named). The Partner Cards list (S2C 1501) shows only the player's list. The mag's card (kind 'mag': name, form, race, sex, class, comment) is put in it when the mag reaches a partner form (mag_evolution.json) and taken out when it leaves one; other cards a host adds by hand stay. (0.6.230 had a collection per player, PSU-Mags / <player>.partner cards: replaced.)",
   "old_database": "-Mag-",
   "old_feeds_database": "-Mag-Feeds",
-  "old_shared_database": "-Mag-Storage"
+  "old_shared_database": "-Mag-Storage",
+  "boards_field": "boards",
+  "board_slots": 32,
+  "material_slots": 4,
+  "insert_board_kinds": [
+    2,
+    5
+  ],
+  "boards_about": "The mag's synthesis boards (creator 2026-12-04): Insert board (TMyRoomMenuProductBoard 82374230: lists the bag's boards, code 0D and not flag 0x40, 82373C70; 'Which board do you want to insert? (You can insert up to 32 board types.)') sends C2S 130F kind 2 (82368D88: +0x32 the slot to overwrite or FFFF, +0x44 the bag id, +0x48 its 0x20 bytes) and takes the board off its own bag (82233E50). The offline server puts it in the first free slot or the one named (823CF358 -> 823E8C50 / 823E8D90; kind 5 the same). The server does the same, off its bag too, and keeps the slots in the mag document's boards_field (one entry a slot: slot, name, item, block = the board's 0x20 bytes as the game sent them), sent back in 1327 +0x104 and in 131B kind 0."
 }
