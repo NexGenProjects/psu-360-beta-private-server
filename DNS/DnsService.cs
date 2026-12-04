@@ -27,6 +27,9 @@ namespace PsuDns
         public List<int> WatchUdp = new List<int> { 88 };
         public List<int> WatchTcp = new List<int> { 80 };
         public int Ttl = 60;
+        public bool Capture = true;                 // watch all of the console's IP traffic (needs the exe run as administrator)
+        public IPAddress CaptureIp = null;          // the LAN card to watch from (this PC's address on the console's network); null = answer_ip
+        public IPAddress EmulatorIp = null;         // log only this console's packets; null = every address on that card
 
         public static Settings Load(string path)
         {
@@ -49,6 +52,9 @@ namespace PsuDns
                     case "only_from": s.OnlyFrom = list.Select(IPAddress.Parse).ToList(); break;
                     case "watch_udp": s.WatchUdp = list.Select(int.Parse).ToList(); break;
                     case "watch_tcp": s.WatchTcp = list.Select(int.Parse).ToList(); break;
+                    case "capture": s.Capture = v == "1" || v.ToLowerInvariant() == "true" || v.ToLowerInvariant() == "yes"; break;
+                    case "capture_ip": s.CaptureIp = IPAddress.Parse(v); break;
+                    case "emulator_ip": s.EmulatorIp = IPAddress.Parse(v); break;
                     case "ttl": s.Ttl = int.Parse(v); break;
                 }
             }
@@ -83,6 +89,7 @@ namespace PsuDns
                 "; everything else asked of " + settings.Upstream.Address + (settings.OnlyFrom.Count > 0 ? "; answering only " + string.Join(", ", settings.OnlyFrom) : ""));
             foreach (int p in settings.WatchUdp) WatchUdp(p);
             foreach (int p in settings.WatchTcp) WatchTcp(p);
+            if (settings.Capture) StartCapture();
             while (true)
             {
                 IPEndPoint from = new IPEndPoint(IPAddress.Any, 0);
@@ -196,6 +203,69 @@ namespace PsuDns
         }
 
         static string TypeName(ushort t) { return t == TypeA ? "A" : t == TypeAaaa ? "AAAA" : "type " + t; }
+
+        /// <summary>
+        /// Watches every IP packet that reaches this PC's network card, so once the console is pointed here (its DNS and gateway set to this PC) all of
+        /// its traffic is seen and written to dns.log, not only the ports above. A raw socket in promiscuous mode (SIO_RCVALL), which Windows allows
+        /// only to an administrator; the exe keeps running without it. Only the console's packets are logged (emulator_ip), or every address on the card.
+        /// </summary>
+        static void StartCapture()
+        {
+            IPAddress card = settings.CaptureIp ?? settings.AnswerIp;
+            Socket raw;
+            try
+            {
+                raw = new Socket(AddressFamily.InterNetwork, SocketType.Raw, ProtocolType.IP);
+                raw.Bind(new IPEndPoint(card, 0));
+                raw.SetSocketOption(SocketOptionLevel.IP, SocketOptionName.HeaderIncluded, true);
+                const int SioRcvAll = unchecked((int)0x98000001);
+                raw.IOControl(SioRcvAll, new byte[] { 1, 0, 0, 0 }, new byte[4]);   // every packet on this card, not only ours
+            }
+            catch (SocketException e)
+            {
+                Log("not capturing all traffic on " + card + " (" + e.Message + "). Run DNS.exe as administrator, and set capture_ip to this PC's address on the console's network.");
+                return;
+            }
+            Log("capturing every packet on " + card + (settings.EmulatorIp != null ? ", logging the console " + settings.EmulatorIp : ", logging every device"));
+            new Thread(() =>
+            {
+                var buf = new byte[65535];
+                while (true)
+                {
+                    int n;
+                    try { n = raw.Receive(buf); } catch (SocketException) { continue; }
+                    try { LogPacket(buf, n); } catch { }
+                }
+            }) { IsBackground = true }.Start();
+        }
+
+        static readonly Dictionary<string, long> lastSeen = new Dictionary<string, long>();
+        static void LogPacket(byte[] b, int n)
+        {
+            if (n < 20) return;
+            int ihl = (b[0] & 0x0F) * 4;
+            int proto = b[9];
+            var src = new IPAddress(new[] { b[12], b[13], b[14], b[15] });
+            var dst = new IPAddress(new[] { b[16], b[17], b[18], b[19] });
+            if (settings.EmulatorIp != null && !src.Equals(settings.EmulatorIp) && !dst.Equals(settings.EmulatorIp)) return;
+            string what;
+            if (proto == 6 || proto == 17)
+            {
+                int sport = b[ihl] << 8 | b[ihl + 1], dport = b[ihl + 2] << 8 | b[ihl + 3];
+                string kind = proto == 6 ? "TCP" : "UDP";
+                if (proto == 6)
+                {
+                    int flags = b[ihl + 13];
+                    kind += (flags & 2) != 0 ? ((flags & 0x10) != 0 ? " SYN-ACK" : " SYN") : (flags & 1) != 0 ? " FIN" : (flags & 4) != 0 ? " RST" : "";
+                }
+                what = kind + " " + src + ":" + sport + " > " + dst + ":" + dport;
+                string key = kind.Split(' ')[0] + src + sport + dst + dport;   // one line per flow per second, so a chatty flow doesn't flood the log
+                long now = DateTime.UtcNow.Ticks / TimeSpan.TicksPerSecond;
+                lock (lastSeen) { if (lastSeen.TryGetValue(key, out var t) && t == now) return; lastSeen[key] = now; }
+            }
+            else what = (proto == 1 ? "ICMP" : "IP proto " + proto) + " " + src + " > " + dst;
+            Log("packet: " + what + " (" + n + " bytes)");
+        }
 
         /// <summary>Logs what the console sends to a UDP port after its lookups land here (no reply: only to see what it asks).</summary>
         static void WatchUdp(int port)
