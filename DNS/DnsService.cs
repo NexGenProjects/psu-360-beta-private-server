@@ -81,7 +81,9 @@ namespace PsuDns
             try { udp = new UdpClient(new IPEndPoint(settings.Listen, settings.Port)); }
             catch (SocketException e)
             {
-                Log("can't listen on " + settings.Listen + ":" + settings.Port + " (" + e.Message + "). Is another DNS service using it? (netstat -ano | findstr :" + settings.Port + ")");
+                Log("can't listen on " + settings.Listen + ":" + settings.Port + " (" + e.Message + ").");
+                Log("Something else on this PC is already using port " + settings.Port + ". " + WhoHasPort(settings.Port));
+                Log("Close that program (often the X360 NetLab tool, or turn off Internet Connection Sharing) and start DNS.exe again.");
                 return 1;
             }
             IgnoreUnreachable(udp.Client);
@@ -319,6 +321,34 @@ namespace PsuDns
         }
 
         static string Hex(byte[] b) { return BitConverter.ToString(b, 0, Math.Min(b.Length, 96)).Replace("-", "") + (b.Length > 96 ? "..." : ""); }
+
+        /// <summary>Names the program already holding a UDP port (via netstat's PID), so the creator is told what to close instead of running commands.</summary>
+        static string WhoHasPort(int port)
+        {
+            try
+            {
+                var psi = new System.Diagnostics.ProcessStartInfo("netstat", "-a -n -o -p UDP")
+                { RedirectStandardOutput = true, UseShellExecute = false, CreateNoWindow = true };
+                var names = new HashSet<string>();
+                using (var proc = System.Diagnostics.Process.Start(psi))
+                {
+                    string line;
+                    while ((line = proc.StandardOutput.ReadLine()) != null)
+                    {
+                        var c = line.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                        if (c.Length < 4 || !c[0].Equals("UDP", StringComparison.OrdinalIgnoreCase)) continue;
+                        int colon = c[1].LastIndexOf(':');
+                        if (colon < 0 || c[1].Substring(colon + 1) != port.ToString()) continue;
+                        if (!int.TryParse(c[c.Length - 1], out int pid)) continue;
+                        try { names.Add(System.Diagnostics.Process.GetProcessById(pid).ProcessName + ".exe (PID " + pid + ")"); }
+                        catch { names.Add("PID " + pid); }
+                    }
+                    proc.WaitForExit(3000);
+                }
+                return names.Count > 0 ? "It is: " + string.Join(", ", names) + "." : "Couldn't tell which program (try: netstat -a -n -o | find \":" + port + "\").";
+            }
+            catch (Exception e) { return "Couldn't check which program (" + e.Message + ")."; }
+        }
 
         /// <summary>Windows ends a UDP socket's receives when a reply it sent bounces (ICMP port unreachable); this keeps it listening.</summary>
         static void IgnoreUnreachable(Socket s)
