@@ -335,13 +335,17 @@ namespace PsuDns
             }) { IsBackground = true }.Start();
         }
 
-        /// <summary>Logs the first request a connection to a TCP port carries (for HTTP: what file the console asks for), then closes it.</summary>
+        /// <summary>
+        /// Logs the first request a connection to a TCP port carries, and on port 80 answers it. The console's "is the internet up?" check
+        /// (www.msftncsi.com/ncsi.txt, once that name is redirected here) only passes if it gets the exact body "Microsoft NCSI" back; this serves it,
+        /// and a plain 200 for anything else, so the console believes it is online and goes on to its next step (sign-in), which the log then shows.
+        /// </summary>
         static void WatchTcp(int port)
         {
             TcpListener l;
             try { l = new TcpListener(settings.Listen, port); l.Start(); }
             catch (SocketException e) { Log("not watching TCP " + port + ": " + e.Message); return; }
-            Log("watching TCP " + port);
+            Log("watching TCP " + port + (port == 80 ? " (answering the internet check)" : ""));
             new Thread(() =>
             {
                 while (true)
@@ -358,7 +362,15 @@ namespace PsuDns
                                 var buf = new byte[4096]; int n = c.GetStream().Read(buf, 0, buf.Length);
                                 var b = buf.Take(n).ToArray();
                                 bool text = b.All(x => x == 9 || x == 10 || x == 13 || (x >= 32 && x < 127));
-                                Log(c.Client.RemoteEndPoint + " sent TCP " + port + ", " + n + " bytes: " + (text ? Encoding.ASCII.GetString(b).Replace("\r\n", " | ") : Hex(b)));
+                                string req = Encoding.ASCII.GetString(b);
+                                Log(c.Client.RemoteEndPoint + " sent TCP " + port + ", " + n + " bytes: " + (text ? req.Replace("\r\n", " | ") : Hex(b)));
+                                if (text && (req.StartsWith("GET") || req.StartsWith("HEAD")))
+                                {
+                                    string body = req.IndexOf("ncsi.txt", StringComparison.OrdinalIgnoreCase) >= 0 ? "Microsoft NCSI" : "OK";
+                                    var resp = "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: " + body.Length + "\r\nConnection: close\r\n\r\n" + body;
+                                    var rb = Encoding.ASCII.GetBytes(resp);
+                                    c.GetStream().Write(rb, 0, rb.Length);
+                                }
                             }
                             catch (IOException) { Log(c.Client.RemoteEndPoint + " connected to TCP " + port + " and sent nothing"); }
                         }
