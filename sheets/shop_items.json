@@ -2235,1696 +2235,796 @@
    "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
   },
   {
-   "id": "parum-disc-synthesis-1-04010400",
+   "id": "parum-disc-synthesis-1-0d010000",
    "counter": "parum-disc-synthesis-1",
    "order": 0,
-   "item": "04010400",
-   "name": "Tornado Break",
+   "item": "0d010000",
+   "name": "[B] Gigush",
    "price": 500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-04020200",
+   "id": "parum-disc-synthesis-1-0d010100",
    "counter": "parum-disc-synthesis-1",
    "order": 1,
-   "item": "04020200",
-   "name": "Bogga Zubba",
-   "price": 6000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d010100",
+   "name": "[B] Twin Brand",
+   "price": 500,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-04030000",
+   "id": "parum-disc-synthesis-1-0d010200",
    "counter": "parum-disc-synthesis-1",
    "order": 2,
-   "item": "04030000",
-   "name": "Dus Daggas",
-   "price": 2500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d010200",
+   "name": "[B] Durandal",
+   "price": 10000,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-04040200",
+   "id": "parum-disc-synthesis-1-0d010300",
    "counter": "parum-disc-synthesis-1",
    "order": 3,
-   "item": "04040200",
-   "name": "Tornado Dance",
-   "price": 15000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d010300",
+   "name": "[B] Ascalon",
+   "price": 11000,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-04060600",
+   "id": "parum-disc-synthesis-1-0d010400",
    "counter": "parum-disc-synthesis-1",
    "order": 4,
-   "item": "04060600",
-   "name": "Rising Crush",
-   "price": 500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d010400",
+   "name": "[B] Double Saber",
+   "price": 10000,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-04070400",
+   "id": "parum-disc-synthesis-1-0d010d00",
    "counter": "parum-disc-synthesis-1",
    "order": 5,
-   "item": "04070400",
-   "name": "Renkai Buyou-zan",
-   "price": 480,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d010d00",
+   "name": "[B] Hanzo",
+   "price": 45000,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-04080000",
+   "id": "parum-disc-synthesis-1-0d010e00",
    "counter": "parum-disc-synthesis-1",
    "order": 6,
-   "item": "04080000",
-   "name": "Bukuu Rensen-ga",
-   "price": 14000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d010e00",
+   "name": "[B] Jitseen",
+   "price": 5000,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-04090600",
+   "id": "parum-disc-synthesis-1-0d010f00",
    "counter": "parum-disc-synthesis-1",
    "order": 7,
-   "item": "04090600",
-   "name": "Rising Strike",
-   "price": 350,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d010f00",
+   "name": "[B] Death Dancer",
+   "price": 45000,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-040a0600",
+   "id": "parum-disc-synthesis-1-0d020000",
    "counter": "parum-disc-synthesis-1",
    "order": 8,
-   "item": "040a0600",
-   "name": "Shunbu Shouren-zan",
-   "price": 450,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d020000",
+   "name": "[B] Autogun",
+   "price": 1200,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-040b0100",
+   "id": "parum-disc-synthesis-1-0d020100",
    "counter": "parum-disc-synthesis-1",
    "order": 9,
-   "item": "040b0100",
-   "name": "Shousen Totsuzan-ga",
-   "price": 14000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d020100",
+   "name": "[B] Repeater",
+   "price": 2500,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-05010000",
+   "id": "parum-disc-synthesis-1-0d020200",
    "counter": "parum-disc-synthesis-1",
    "order": 10,
-   "item": "05010000",
-   "name": "Burning Shot",
-   "price": 3000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d020200",
+   "name": "[B] Vulcan",
+   "price": 11000,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-05010100",
+   "id": "parum-disc-synthesis-1-0d020300",
    "counter": "parum-disc-synthesis-1",
    "order": 11,
-   "item": "05010100",
-   "name": "Frozen Shot",
-   "price": 3000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d020300",
+   "name": "[B] Blaster",
+   "price": 1000,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-05010200",
+   "id": "parum-disc-synthesis-1-0d020400",
    "counter": "parum-disc-synthesis-1",
    "order": 12,
-   "item": "05010200",
-   "name": "Plasma Shot",
-   "price": 3000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d020400",
+   "name": "[B] Vullseye",
+   "price": 8000,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-05010300",
+   "id": "parum-disc-synthesis-1-0d020500",
    "counter": "parum-disc-synthesis-1",
    "order": 13,
-   "item": "05010300",
-   "name": "Grav Shot",
-   "price": 3000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d020500",
+   "name": "[B] Dual Railgun",
+   "price": 11000,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-05010400",
+   "id": "parum-disc-synthesis-1-0d020600",
    "counter": "parum-disc-synthesis-1",
    "order": 14,
-   "item": "05010400",
-   "name": "Rising Shot",
-   "price": 12000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d020600",
+   "name": "[B] Laser Cannon",
+   "price": 5000,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-05010500",
+   "id": "parum-disc-synthesis-1-0d020c00",
    "counter": "parum-disc-synthesis-1",
    "order": 15,
-   "item": "05010500",
-   "name": "Dark Shot",
-   "price": 12000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d020c00",
+   "name": "[B] Assassin",
+   "price": 45000,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-05020000",
+   "id": "parum-disc-synthesis-1-0d020f00",
    "counter": "parum-disc-synthesis-1",
    "order": 16,
-   "item": "05020000",
-   "name": "Barada Banga",
-   "price": 4000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d020f00",
+   "name": "[B] Beamgun",
+   "price": 5000,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-05020100",
+   "id": "parum-disc-synthesis-1-0d021000",
    "counter": "parum-disc-synthesis-1",
    "order": 17,
-   "item": "05020100",
-   "name": "Barada Riga",
-   "price": 4000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d021000",
+   "name": "[B] Bulletmaster",
+   "price": 45000,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-05020200",
+   "id": "parum-disc-synthesis-1-0d021100",
    "counter": "parum-disc-synthesis-1",
    "order": 18,
-   "item": "05020200",
-   "name": "Barada Inga",
-   "price": 4000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d021100",
+   "name": "[B] Beam Vulcan",
+   "price": 45000,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-05020300",
+   "id": "parum-disc-synthesis-1-0d040100",
    "counter": "parum-disc-synthesis-1",
    "order": 19,
-   "item": "05020300",
-   "name": "Barada Diga",
-   "price": 4000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d040100",
+   "name": "[B] Perpaline",
+   "price": 300,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-05020400",
+   "id": "parum-disc-synthesis-1-0d040200",
    "counter": "parum-disc-synthesis-1",
    "order": 20,
-   "item": "05020400",
-   "name": "Barada Yoga",
-   "price": 12000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d040200",
+   "name": "[B] Stellaline",
+   "price": 800,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-05020500",
+   "id": "parum-disc-synthesis-1-0d040300",
    "counter": "parum-disc-synthesis-1",
    "order": 21,
-   "item": "05020500",
-   "name": "Barada Megiga",
-   "price": 12000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d040300",
+   "name": "[B] Megaline",
+   "price": 2500,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-05030000",
+   "id": "parum-disc-synthesis-1-0d040400",
    "counter": "parum-disc-synthesis-1",
    "order": 22,
-   "item": "05030000",
-   "name": "Ensei-sou",
-   "price": 3000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d040400",
+   "name": "[B] Gigaline",
+   "price": 8000,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-05030100",
+   "id": "parum-disc-synthesis-1-0d040500",
    "counter": "parum-disc-synthesis-1",
    "order": 23,
-   "item": "05030100",
-   "name": "Reisei-sou",
-   "price": 3000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d040500",
+   "name": "[B] Teroline",
+   "price": 12000,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-05030200",
+   "id": "parum-disc-synthesis-1-0d040600",
    "counter": "parum-disc-synthesis-1",
    "order": 24,
-   "item": "05030200",
-   "name": "Raisei-sou",
-   "price": 3000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d040600",
+   "name": "[B] Hardline",
+   "price": 15500,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-05030300",
+   "id": "parum-disc-synthesis-1-0d050000",
    "counter": "parum-disc-synthesis-1",
    "order": 25,
-   "item": "05030300",
-   "name": "Jisei-sou",
-   "price": 3000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d050000",
+   "name": "[B] Monomate",
+   "price": 5,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-05030400",
+   "id": "parum-disc-synthesis-1-0d050100",
    "counter": "parum-disc-synthesis-1",
    "order": 26,
-   "item": "05030400",
-   "name": "Yousei-sou",
-   "price": 12000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d050100",
+   "name": "[B] Dimate",
+   "price": 10,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-05030500",
+   "id": "parum-disc-synthesis-1-0d050200",
    "counter": "parum-disc-synthesis-1",
    "order": 27,
-   "item": "05030500",
-   "name": "Insei-sou",
-   "price": 12000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d050200",
+   "name": "[B] Trimate",
+   "price": 50,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-05050000",
+   "id": "parum-disc-synthesis-1-0d050f00",
    "counter": "parum-disc-synthesis-1",
    "order": 28,
-   "item": "05050000",
-   "name": "Burning Prism",
-   "price": 10000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d050f00",
+   "name": "[B] Grinder C",
+   "price": 100,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-05050100",
+   "id": "parum-disc-synthesis-1-0d051000",
    "counter": "parum-disc-synthesis-1",
    "order": 29,
-   "item": "05050100",
-   "name": "Frozen Prism",
-   "price": 10000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d051000",
+   "name": "[B] Grinder B",
+   "price": 800,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-05050200",
+   "id": "parum-disc-synthesis-1-0d051100",
    "counter": "parum-disc-synthesis-1",
    "order": 30,
-   "item": "05050200",
-   "name": "Plasma Prism",
-   "price": 10000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d051100",
+   "name": "[B] Grinder A",
+   "price": 2500,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-05050300",
+   "id": "parum-disc-synthesis-1-0d051200",
    "counter": "parum-disc-synthesis-1",
    "order": 31,
-   "item": "05050300",
-   "name": "Grav Prism",
-   "price": 10000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d051200",
+   "name": "[B] Grinder S",
+   "price": 5000,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-05050400",
+   "id": "parum-disc-synthesis-1-0d060a00",
    "counter": "parum-disc-synthesis-1",
    "order": 32,
-   "item": "05050400",
-   "name": "Rising Prism",
-   "price": 12000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d060a00",
+   "name": "[B] Ore C. 1→2☆",
+   "price": 50,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-05050500",
+   "id": "parum-disc-synthesis-1-0d060b00",
    "counter": "parum-disc-synthesis-1",
    "order": 33,
-   "item": "05050500",
-   "name": "Dark Prism",
-   "price": 12000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d060b00",
+   "name": "[B] Ore C. 2→3☆",
+   "price": 200,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-05060000",
+   "id": "parum-disc-synthesis-1-0d060c00",
    "counter": "parum-disc-synthesis-1",
    "order": 34,
-   "item": "05060000",
-   "name": "Twin Burn",
+   "item": "0d060c00",
+   "name": "[B] Ore C. 3→4☆",
    "price": 400,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-05060100",
+   "id": "parum-disc-synthesis-1-0d060d00",
    "counter": "parum-disc-synthesis-1",
    "order": 35,
-   "item": "05060100",
-   "name": "Twin Freeze",
-   "price": 400,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d060d00",
+   "name": "[B] Ore C. 4→5☆",
+   "price": 800,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-05060200",
+   "id": "parum-disc-synthesis-1-0d060e00",
    "counter": "parum-disc-synthesis-1",
    "order": 36,
-   "item": "05060200",
-   "name": "Twin Plasma",
-   "price": 400,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d060e00",
+   "name": "[B] Ore C. 5→6☆",
+   "price": 1200,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-05060300",
+   "id": "parum-disc-synthesis-1-0d060f00",
    "counter": "parum-disc-synthesis-1",
    "order": 37,
-   "item": "05060300",
-   "name": "Twin Grav",
+   "item": "0d060f00",
+   "name": "[B] Ore C. 6→7☆",
    "price": 3000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-05060400",
+   "id": "parum-disc-synthesis-1-0d061800",
    "counter": "parum-disc-synthesis-1",
    "order": 38,
-   "item": "05060400",
-   "name": "Twin Rising",
-   "price": 12000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d061800",
+   "name": "[B] Metal conv. C→B",
+   "price": 200,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-05060500",
+   "id": "parum-disc-synthesis-1-0d061900",
    "counter": "parum-disc-synthesis-1",
    "order": 39,
-   "item": "05060500",
-   "name": "Twin Dark",
-   "price": 12000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d061900",
+   "name": "[B] Metal conv. B→A",
+   "price": 1500,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-05070000",
+   "id": "parum-disc-synthesis-1-0d061c00",
    "counter": "parum-disc-synthesis-1",
    "order": 40,
-   "item": "05070000",
-   "name": "Burning Hit",
-   "price": 400,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "0d061c00",
+   "name": "[B] Wood conv. C→B",
+   "price": 200,
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-05070100",
+   "id": "parum-disc-synthesis-1-0d061d00",
    "counter": "parum-disc-synthesis-1",
    "order": 41,
-   "item": "05070100",
-   "name": "Frozen Hit",
-   "price": 400,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-05070200",
-   "counter": "parum-disc-synthesis-1",
-   "order": 42,
-   "item": "05070200",
-   "name": "Plasma Hit",
-   "price": 400,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-05070300",
-   "counter": "parum-disc-synthesis-1",
-   "order": 43,
-   "item": "05070300",
-   "name": "Grav Hit",
-   "price": 3000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-05070400",
-   "counter": "parum-disc-synthesis-1",
-   "order": 44,
-   "item": "05070400",
-   "name": "Rising Hit",
-   "price": 12000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-05070500",
-   "counter": "parum-disc-synthesis-1",
-   "order": 45,
-   "item": "05070500",
-   "name": "Dark Hit",
-   "price": 12000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-05080000",
-   "counter": "parum-disc-synthesis-1",
-   "order": 46,
-   "item": "05080000",
-   "name": "Yak Banga",
-   "price": 7000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-05080100",
-   "counter": "parum-disc-synthesis-1",
-   "order": 47,
-   "item": "05080100",
-   "name": "Yak Riga",
-   "price": 7000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-05080200",
-   "counter": "parum-disc-synthesis-1",
-   "order": 48,
-   "item": "05080200",
-   "name": "Yak Inga",
-   "price": 7000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-05080300",
-   "counter": "parum-disc-synthesis-1",
-   "order": 49,
-   "item": "05080300",
-   "name": "Yak Diga",
-   "price": 7000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-05080400",
-   "counter": "parum-disc-synthesis-1",
-   "order": 50,
-   "item": "05080400",
-   "name": "Yak Yoga",
-   "price": 12000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-05080500",
-   "counter": "parum-disc-synthesis-1",
-   "order": 51,
-   "item": "05080500",
-   "name": "Yak Megiga",
-   "price": 12000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-050a0000",
-   "counter": "parum-disc-synthesis-1",
-   "order": 52,
-   "item": "050a0000",
-   "name": "Burning Fury",
-   "price": 3000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-050a0100",
-   "counter": "parum-disc-synthesis-1",
-   "order": 53,
-   "item": "050a0100",
-   "name": "Frozen Fury",
-   "price": 3000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-050a0200",
-   "counter": "parum-disc-synthesis-1",
-   "order": 54,
-   "item": "050a0200",
-   "name": "Plasma Fury",
-   "price": 3000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-050a0300",
-   "counter": "parum-disc-synthesis-1",
-   "order": 55,
-   "item": "050a0300",
-   "name": "Grav Fury",
-   "price": 3000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-050a0400",
-   "counter": "parum-disc-synthesis-1",
-   "order": 56,
-   "item": "050a0400",
-   "name": "Rising Fury",
-   "price": 12000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-050a0500",
-   "counter": "parum-disc-synthesis-1",
-   "order": 57,
-   "item": "050a0500",
-   "name": "Dark Fury",
-   "price": 12000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06010000",
-   "counter": "parum-disc-synthesis-1",
-   "order": 58,
-   "item": "06010000",
-   "name": "Foie",
-   "price": 1000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06010100",
-   "counter": "parum-disc-synthesis-1",
-   "order": 59,
-   "item": "06010100",
-   "name": "Rafoie",
-   "price": 3500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06010200",
-   "counter": "parum-disc-synthesis-1",
-   "order": 60,
-   "item": "06010200",
-   "name": "Damfoie",
-   "price": 4500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06010300",
-   "counter": "parum-disc-synthesis-1",
-   "order": 61,
-   "item": "06010300",
-   "name": "Gifoie",
-   "price": 8000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06010500",
-   "counter": "parum-disc-synthesis-1",
-   "order": 62,
-   "item": "06010500",
-   "name": "Shifta",
-   "price": 2500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06010600",
-   "counter": "parum-disc-synthesis-1",
-   "order": 63,
-   "item": "06010600",
-   "name": "Jellen",
+   "item": "0d061d00",
+   "name": "[B] Wood conv. B→A",
    "price": 1500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "source": "itemShopData12_09Board group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-1-06020000",
-   "counter": "parum-disc-synthesis-1",
-   "order": 64,
-   "item": "06020000",
-   "name": "Barta",
-   "price": 1000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06020100",
-   "counter": "parum-disc-synthesis-1",
-   "order": 65,
-   "item": "06020100",
-   "name": "Rabarta",
-   "price": 3500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06020200",
-   "counter": "parum-disc-synthesis-1",
-   "order": 66,
-   "item": "06020200",
-   "name": "Dambarta",
-   "price": 4500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06020300",
-   "counter": "parum-disc-synthesis-1",
-   "order": 67,
-   "item": "06020300",
-   "name": "Gibarta",
-   "price": 8000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06020500",
-   "counter": "parum-disc-synthesis-1",
-   "order": 68,
-   "item": "06020500",
-   "name": "Deband",
-   "price": 2500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06020600",
-   "counter": "parum-disc-synthesis-1",
-   "order": 69,
-   "item": "06020600",
-   "name": "Zalure",
-   "price": 1500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06030000",
-   "counter": "parum-disc-synthesis-1",
-   "order": 70,
-   "item": "06030000",
-   "name": "Zonde",
-   "price": 1000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06030100",
-   "counter": "parum-disc-synthesis-1",
-   "order": 71,
-   "item": "06030100",
-   "name": "Razonde",
-   "price": 3500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06030200",
-   "counter": "parum-disc-synthesis-1",
-   "order": 72,
-   "item": "06030200",
-   "name": "Gizonde",
-   "price": 8000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06030300",
-   "counter": "parum-disc-synthesis-1",
-   "order": 73,
-   "item": "06030300",
-   "name": "Noszonde",
-   "price": 4500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06030500",
-   "counter": "parum-disc-synthesis-1",
-   "order": 74,
-   "item": "06030500",
-   "name": "Zodial",
-   "price": 4000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06030600",
-   "counter": "parum-disc-synthesis-1",
-   "order": 75,
-   "item": "06030600",
-   "name": "Zoldeel",
-   "price": 1500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06040000",
-   "counter": "parum-disc-synthesis-1",
-   "order": 76,
-   "item": "06040000",
-   "name": "Diga",
-   "price": 450,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06040100",
-   "counter": "parum-disc-synthesis-1",
-   "order": 77,
-   "item": "06040100",
-   "name": "Radiga",
-   "price": 3500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06040200",
-   "counter": "parum-disc-synthesis-1",
-   "order": 78,
-   "item": "06040200",
-   "name": "Damdiga",
-   "price": 4500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06040300",
-   "counter": "parum-disc-synthesis-1",
-   "order": 79,
-   "item": "06040300",
-   "name": "Gidiga",
-   "price": 8000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06040400",
-   "counter": "parum-disc-synthesis-1",
-   "order": 80,
-   "item": "06040400",
-   "name": "Nosdiga",
-   "price": 4500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06040500",
-   "counter": "parum-disc-synthesis-1",
-   "order": 81,
-   "item": "06040500",
-   "name": "Dizas",
-   "price": 35000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06050000",
-   "counter": "parum-disc-synthesis-1",
-   "order": 82,
-   "item": "06050000",
-   "name": "Resta",
-   "price": 1200,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06050100",
-   "counter": "parum-disc-synthesis-1",
-   "order": 83,
-   "item": "06050100",
-   "name": "Giresta",
-   "price": 9800,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06050200",
-   "counter": "parum-disc-synthesis-1",
-   "order": 84,
-   "item": "06050200",
-   "name": "Reverser",
-   "price": 3000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06050400",
-   "counter": "parum-disc-synthesis-1",
-   "order": 85,
-   "item": "06050400",
-   "name": "Regrant",
-   "price": 14000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06050500",
-   "counter": "parum-disc-synthesis-1",
-   "order": 86,
-   "item": "06050500",
-   "name": "Rentis",
-   "price": 35000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06050600",
-   "counter": "parum-disc-synthesis-1",
-   "order": 87,
-   "item": "06050600",
-   "name": "Retier",
-   "price": 4000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06060000",
-   "counter": "parum-disc-synthesis-1",
-   "order": 88,
-   "item": "06060000",
-   "name": "Megid",
-   "price": 450,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06060100",
-   "counter": "parum-disc-synthesis-1",
-   "order": 89,
-   "item": "06060100",
-   "name": "Ramegid",
-   "price": 3500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06060200",
-   "counter": "parum-disc-synthesis-1",
-   "order": 90,
-   "item": "06060200",
-   "name": "Dammegid",
-   "price": 4500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06060300",
-   "counter": "parum-disc-synthesis-1",
-   "order": 91,
-   "item": "06060300",
-   "name": "Nosmegid",
-   "price": 8000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06060400",
-   "counter": "parum-disc-synthesis-1",
-   "order": 92,
-   "item": "06060400",
-   "name": "Megiverse",
-   "price": 35000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-1-06060500",
-   "counter": "parum-disc-synthesis-1",
-   "order": 93,
-   "item": "06060500",
-   "name": "Megistar",
-   "price": 35000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-04010400",
+   "id": "parum-disc-synthesis-2-07010000",
    "counter": "parum-disc-synthesis-2",
    "order": 0,
-   "item": "04010400",
-   "name": "Tornado Break",
-   "price": 500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "07010000",
+   "name": "Photon",
+   "price": 300,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-04020200",
+   "id": "parum-disc-synthesis-2-07010100",
    "counter": "parum-disc-synthesis-2",
    "order": 1,
-   "item": "04020200",
-   "name": "Bogga Zubba",
-   "price": 6000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "07010100",
+   "name": "El-photon",
+   "price": 800,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-04030000",
+   "id": "parum-disc-synthesis-2-07010200",
    "counter": "parum-disc-synthesis-2",
    "order": 2,
-   "item": "04030000",
-   "name": "Dus Daggas",
-   "price": 2500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "07010200",
+   "name": "Im-photon",
+   "price": 800,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-04040200",
+   "id": "parum-disc-synthesis-2-07010300",
    "counter": "parum-disc-synthesis-2",
    "order": 3,
-   "item": "04040200",
-   "name": "Tornado Dance",
-   "price": 15000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "07010300",
+   "name": "Ban-photon",
+   "price": 500,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-04060600",
+   "id": "parum-disc-synthesis-2-07010400",
    "counter": "parum-disc-synthesis-2",
    "order": 4,
-   "item": "04060600",
-   "name": "Rising Crush",
+   "item": "07010400",
+   "name": "Ray-photon",
    "price": 500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-04070400",
+   "id": "parum-disc-synthesis-2-07010500",
    "counter": "parum-disc-synthesis-2",
    "order": 5,
-   "item": "04070400",
-   "name": "Renkai Buyou-zan",
-   "price": 480,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "07010500",
+   "name": "Zon-photon",
+   "price": 500,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-04080000",
+   "id": "parum-disc-synthesis-2-07010600",
    "counter": "parum-disc-synthesis-2",
    "order": 6,
-   "item": "04080000",
-   "name": "Bukuu Rensen-ga",
-   "price": 14000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "07010600",
+   "name": "Di-photon",
+   "price": 500,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-04090600",
+   "id": "parum-disc-synthesis-2-07010700",
    "counter": "parum-disc-synthesis-2",
    "order": 7,
-   "item": "04090600",
-   "name": "Rising Strike",
-   "price": 350,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "07010700",
+   "name": "Gra-photon",
+   "price": 800,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-040a0600",
+   "id": "parum-disc-synthesis-2-07010800",
    "counter": "parum-disc-synthesis-2",
    "order": 8,
-   "item": "040a0600",
-   "name": "Shunbu Shouren-zan",
-   "price": 450,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "07010800",
+   "name": "Megi-photon",
+   "price": 800,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-040b0100",
+   "id": "parum-disc-synthesis-2-07020000",
    "counter": "parum-disc-synthesis-2",
    "order": 9,
-   "item": "040b0100",
-   "name": "Shousen Totsuzan-ga",
-   "price": 14000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "07020000",
+   "name": "Carlian",
+   "price": 200,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05010000",
+   "id": "parum-disc-synthesis-2-07020100",
    "counter": "parum-disc-synthesis-2",
    "order": 10,
-   "item": "05010000",
-   "name": "Burning Shot",
-   "price": 3000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "07020100",
+   "name": "Peparian",
+   "price": 1000,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05010100",
+   "id": "parum-disc-synthesis-2-07020200",
    "counter": "parum-disc-synthesis-2",
    "order": 11,
-   "item": "05010100",
-   "name": "Frozen Shot",
-   "price": 3000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "07020200",
+   "name": "Slaterian",
+   "price": 4500,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05010200",
+   "id": "parum-disc-synthesis-2-07030000",
    "counter": "parum-disc-synthesis-2",
    "order": 12,
-   "item": "05010200",
-   "name": "Plasma Shot",
-   "price": 3000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "07030000",
+   "name": "Meganite",
+   "price": 200,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05010300",
+   "id": "parum-disc-synthesis-2-07030100",
    "counter": "parum-disc-synthesis-2",
    "order": 13,
-   "item": "05010300",
-   "name": "Grav Shot",
-   "price": 3000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "07030100",
+   "name": "Giganite",
+   "price": 1000,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05010400",
+   "id": "parum-disc-synthesis-2-07030200",
    "counter": "parum-disc-synthesis-2",
    "order": 14,
-   "item": "05010400",
-   "name": "Rising Shot",
-   "price": 12000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "07030200",
+   "name": "Teranite",
+   "price": 4500,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05010500",
+   "id": "parum-disc-synthesis-2-07040000",
    "counter": "parum-disc-synthesis-2",
    "order": 15,
-   "item": "05010500",
-   "name": "Dark Shot",
-   "price": 12000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "07040000",
+   "name": "Harnium",
+   "price": 200,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05020000",
+   "id": "parum-disc-synthesis-2-07040100",
    "counter": "parum-disc-synthesis-2",
    "order": 16,
-   "item": "05020000",
-   "name": "Barada Banga",
-   "price": 4000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "07040100",
+   "name": "Soldonium",
+   "price": 1000,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05020100",
+   "id": "parum-disc-synthesis-2-07040200",
    "counter": "parum-disc-synthesis-2",
    "order": 17,
-   "item": "05020100",
-   "name": "Barada Riga",
-   "price": 4000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "07040200",
+   "name": "Stelnium",
+   "price": 4500,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05020200",
+   "id": "parum-disc-synthesis-2-07050000",
    "counter": "parum-disc-synthesis-2",
    "order": 18,
-   "item": "05020200",
-   "name": "Barada Inga",
-   "price": 4000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "07050000",
+   "name": "Gamotite",
+   "price": 200,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05020300",
+   "id": "parum-disc-synthesis-2-07050100",
    "counter": "parum-disc-synthesis-2",
    "order": 19,
-   "item": "05020300",
-   "name": "Barada Diga",
-   "price": 4000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "07050100",
+   "name": "Zepotite",
+   "price": 1000,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05020400",
+   "id": "parum-disc-synthesis-2-07050200",
    "counter": "parum-disc-synthesis-2",
    "order": 20,
-   "item": "05020400",
-   "name": "Barada Yoga",
-   "price": 12000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "07050200",
+   "name": "Chicotite",
+   "price": 4500,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05020500",
+   "id": "parum-disc-synthesis-2-07060000",
    "counter": "parum-disc-synthesis-2",
    "order": 21,
-   "item": "05020500",
-   "name": "Barada Megiga",
-   "price": 12000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "07060000",
+   "name": "Soural",
+   "price": 200,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05030000",
+   "id": "parum-disc-synthesis-2-07060100",
    "counter": "parum-disc-synthesis-2",
    "order": 22,
-   "item": "05030000",
-   "name": "Ensei-sou",
-   "price": 3000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "07060100",
+   "name": "Speral",
+   "price": 1000,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05030100",
+   "id": "parum-disc-synthesis-2-07060200",
    "counter": "parum-disc-synthesis-2",
    "order": 23,
-   "item": "05030100",
-   "name": "Reisei-sou",
-   "price": 3000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "07060200",
+   "name": "Cyral",
+   "price": 4500,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05030200",
+   "id": "parum-disc-synthesis-2-07080000",
    "counter": "parum-disc-synthesis-2",
    "order": 24,
-   "item": "05030200",
-   "name": "Raisei-sou",
-   "price": 3000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "07080000",
+   "name": "Acenaline",
+   "price": 100,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05030300",
+   "id": "parum-disc-synthesis-2-07080100",
    "counter": "parum-disc-synthesis-2",
    "order": 25,
-   "item": "05030300",
-   "name": "Jisei-sou",
-   "price": 3000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "07080100",
+   "name": "Wenceline",
+   "price": 300,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05030400",
+   "id": "parum-disc-synthesis-2-07080200",
    "counter": "parum-disc-synthesis-2",
    "order": 26,
-   "item": "05030400",
-   "name": "Yousei-sou",
-   "price": 12000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "07080200",
+   "name": "Aporaline",
+   "price": 900,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05030500",
+   "id": "parum-disc-synthesis-2-07080300",
    "counter": "parum-disc-synthesis-2",
    "order": 27,
-   "item": "05030500",
-   "name": "Insei-sou",
-   "price": 12000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "07080300",
+   "name": "Dianaline",
+   "price": 2500,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05050000",
+   "id": "parum-disc-synthesis-2-07080400",
    "counter": "parum-disc-synthesis-2",
    "order": 28,
-   "item": "05050000",
-   "name": "Burning Prism",
-   "price": 10000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "07080400",
+   "name": "Marseline",
+   "price": 6000,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05050100",
+   "id": "parum-disc-synthesis-2-07090000",
    "counter": "parum-disc-synthesis-2",
    "order": 29,
-   "item": "05050100",
-   "name": "Frozen Prism",
-   "price": 10000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "07090000",
+   "name": "Nanosilica",
+   "price": 200,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05050200",
+   "id": "parum-disc-synthesis-2-07090100",
    "counter": "parum-disc-synthesis-2",
    "order": 30,
-   "item": "05050200",
-   "name": "Plasma Prism",
-   "price": 10000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "07090100",
+   "name": "Nanocarbon",
+   "price": 1000,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05050300",
+   "id": "parum-disc-synthesis-2-070a0000",
    "counter": "parum-disc-synthesis-2",
    "order": 31,
-   "item": "05050300",
-   "name": "Grav Prism",
-   "price": 10000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "070a0000",
+   "name": "Hot Berry",
+   "price": 50,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05050400",
+   "id": "parum-disc-synthesis-2-070a0100",
    "counter": "parum-disc-synthesis-2",
    "order": 32,
-   "item": "05050400",
-   "name": "Rising Prism",
-   "price": 12000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "070a0100",
+   "name": "Cold Berry",
+   "price": 50,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05050500",
+   "id": "parum-disc-synthesis-2-070a0200",
    "counter": "parum-disc-synthesis-2",
    "order": 33,
-   "item": "05050500",
-   "name": "Dark Prism",
-   "price": 12000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "070a0200",
+   "name": "Sweet Berry",
+   "price": 50,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05060000",
+   "id": "parum-disc-synthesis-2-070a0300",
    "counter": "parum-disc-synthesis-2",
    "order": 34,
-   "item": "05060000",
-   "name": "Twin Burn",
-   "price": 400,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "070a0300",
+   "name": "Bitter Berry",
+   "price": 50,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05060100",
+   "id": "parum-disc-synthesis-2-070a0400",
    "counter": "parum-disc-synthesis-2",
    "order": 35,
-   "item": "05060100",
-   "name": "Twin Freeze",
-   "price": 400,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "070a0400",
+   "name": "Stamina Berry",
+   "price": 50,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05060200",
+   "id": "parum-disc-synthesis-2-070b0000",
    "counter": "parum-disc-synthesis-2",
    "order": 36,
-   "item": "05060200",
-   "name": "Twin Plasma",
-   "price": 400,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "070b0000",
+   "name": "Trans Acid",
+   "price": 100,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05060300",
+   "id": "parum-disc-synthesis-2-070b0100",
    "counter": "parum-disc-synthesis-2",
    "order": 37,
-   "item": "05060300",
-   "name": "Twin Grav",
-   "price": 3000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "070b0100",
+   "name": "Metamor Acid",
+   "price": 400,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05060400",
+   "id": "parum-disc-synthesis-2-070b0200",
    "counter": "parum-disc-synthesis-2",
    "order": 38,
-   "item": "05060400",
-   "name": "Twin Rising",
-   "price": 12000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "070b0200",
+   "name": "Ether Acid",
+   "price": 800,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05060500",
+   "id": "parum-disc-synthesis-2-070c0000",
    "counter": "parum-disc-synthesis-2",
    "order": 39,
-   "item": "05060500",
-   "name": "Twin Dark",
-   "price": 12000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "070c0000",
+   "name": "Grinder Base C",
+   "price": 100,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05070000",
+   "id": "parum-disc-synthesis-2-070c0100",
    "counter": "parum-disc-synthesis-2",
    "order": 40,
-   "item": "05070000",
-   "name": "Burning Hit",
-   "price": 400,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "070c0100",
+   "name": "Grinder Base B",
+   "price": 1000,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05070100",
+   "id": "parum-disc-synthesis-2-070c0200",
    "counter": "parum-disc-synthesis-2",
    "order": 41,
-   "item": "05070100",
-   "name": "Frozen Hit",
-   "price": 400,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "070c0200",
+   "name": "Grinder Base A",
+   "price": 2500,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05070200",
+   "id": "parum-disc-synthesis-2-070c0300",
    "counter": "parum-disc-synthesis-2",
    "order": 42,
-   "item": "05070200",
-   "name": "Plasma Hit",
-   "price": 400,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "070c0300",
+   "name": "Grinder Base S",
+   "price": 5000,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05070300",
+   "id": "parum-disc-synthesis-2-07100000",
    "counter": "parum-disc-synthesis-2",
    "order": 43,
-   "item": "05070300",
-   "name": "Grav Hit",
-   "price": 3000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "07100000",
+   "name": "Par Wood",
+   "price": 200,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05070400",
+   "id": "parum-disc-synthesis-2-07100100",
    "counter": "parum-disc-synthesis-2",
    "order": 44,
-   "item": "05070400",
-   "name": "Rising Hit",
-   "price": 12000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "item": "07100100",
+   "name": "Par Ash",
+   "price": 750,
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   },
   {
-   "id": "parum-disc-synthesis-2-05070500",
+   "id": "parum-disc-synthesis-2-07100200",
    "counter": "parum-disc-synthesis-2",
    "order": 45,
-   "item": "05070500",
-   "name": "Dark Hit",
-   "price": 12000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-05080000",
-   "counter": "parum-disc-synthesis-2",
-   "order": 46,
-   "item": "05080000",
-   "name": "Yak Banga",
-   "price": 7000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-05080100",
-   "counter": "parum-disc-synthesis-2",
-   "order": 47,
-   "item": "05080100",
-   "name": "Yak Riga",
-   "price": 7000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-05080200",
-   "counter": "parum-disc-synthesis-2",
-   "order": 48,
-   "item": "05080200",
-   "name": "Yak Inga",
-   "price": 7000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-05080300",
-   "counter": "parum-disc-synthesis-2",
-   "order": 49,
-   "item": "05080300",
-   "name": "Yak Diga",
-   "price": 7000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-05080400",
-   "counter": "parum-disc-synthesis-2",
-   "order": 50,
-   "item": "05080400",
-   "name": "Yak Yoga",
-   "price": 12000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-05080500",
-   "counter": "parum-disc-synthesis-2",
-   "order": 51,
-   "item": "05080500",
-   "name": "Yak Megiga",
-   "price": 12000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-050a0000",
-   "counter": "parum-disc-synthesis-2",
-   "order": 52,
-   "item": "050a0000",
-   "name": "Burning Fury",
+   "item": "07100200",
+   "name": "Par Ebon",
    "price": 3000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-050a0100",
-   "counter": "parum-disc-synthesis-2",
-   "order": 53,
-   "item": "050a0100",
-   "name": "Frozen Fury",
-   "price": 3000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-050a0200",
-   "counter": "parum-disc-synthesis-2",
-   "order": 54,
-   "item": "050a0200",
-   "name": "Plasma Fury",
-   "price": 3000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-050a0300",
-   "counter": "parum-disc-synthesis-2",
-   "order": 55,
-   "item": "050a0300",
-   "name": "Grav Fury",
-   "price": 3000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-050a0400",
-   "counter": "parum-disc-synthesis-2",
-   "order": 56,
-   "item": "050a0400",
-   "name": "Rising Fury",
-   "price": 12000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-050a0500",
-   "counter": "parum-disc-synthesis-2",
-   "order": 57,
-   "item": "050a0500",
-   "name": "Dark Fury",
-   "price": 12000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06010000",
-   "counter": "parum-disc-synthesis-2",
-   "order": 58,
-   "item": "06010000",
-   "name": "Foie",
-   "price": 1000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06010100",
-   "counter": "parum-disc-synthesis-2",
-   "order": 59,
-   "item": "06010100",
-   "name": "Rafoie",
-   "price": 3500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06010200",
-   "counter": "parum-disc-synthesis-2",
-   "order": 60,
-   "item": "06010200",
-   "name": "Damfoie",
-   "price": 4500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06010300",
-   "counter": "parum-disc-synthesis-2",
-   "order": 61,
-   "item": "06010300",
-   "name": "Gifoie",
-   "price": 8000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06010500",
-   "counter": "parum-disc-synthesis-2",
-   "order": 62,
-   "item": "06010500",
-   "name": "Shifta",
-   "price": 2500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06010600",
-   "counter": "parum-disc-synthesis-2",
-   "order": 63,
-   "item": "06010600",
-   "name": "Jellen",
-   "price": 1500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06020000",
-   "counter": "parum-disc-synthesis-2",
-   "order": 64,
-   "item": "06020000",
-   "name": "Barta",
-   "price": 1000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06020100",
-   "counter": "parum-disc-synthesis-2",
-   "order": 65,
-   "item": "06020100",
-   "name": "Rabarta",
-   "price": 3500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06020200",
-   "counter": "parum-disc-synthesis-2",
-   "order": 66,
-   "item": "06020200",
-   "name": "Dambarta",
-   "price": 4500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06020300",
-   "counter": "parum-disc-synthesis-2",
-   "order": 67,
-   "item": "06020300",
-   "name": "Gibarta",
-   "price": 8000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06020500",
-   "counter": "parum-disc-synthesis-2",
-   "order": 68,
-   "item": "06020500",
-   "name": "Deband",
-   "price": 2500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06020600",
-   "counter": "parum-disc-synthesis-2",
-   "order": 69,
-   "item": "06020600",
-   "name": "Zalure",
-   "price": 1500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06030000",
-   "counter": "parum-disc-synthesis-2",
-   "order": 70,
-   "item": "06030000",
-   "name": "Zonde",
-   "price": 1000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06030100",
-   "counter": "parum-disc-synthesis-2",
-   "order": 71,
-   "item": "06030100",
-   "name": "Razonde",
-   "price": 3500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06030200",
-   "counter": "parum-disc-synthesis-2",
-   "order": 72,
-   "item": "06030200",
-   "name": "Gizonde",
-   "price": 8000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06030300",
-   "counter": "parum-disc-synthesis-2",
-   "order": 73,
-   "item": "06030300",
-   "name": "Noszonde",
-   "price": 4500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06030500",
-   "counter": "parum-disc-synthesis-2",
-   "order": 74,
-   "item": "06030500",
-   "name": "Zodial",
-   "price": 4000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06030600",
-   "counter": "parum-disc-synthesis-2",
-   "order": 75,
-   "item": "06030600",
-   "name": "Zoldeel",
-   "price": 1500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06040000",
-   "counter": "parum-disc-synthesis-2",
-   "order": 76,
-   "item": "06040000",
-   "name": "Diga",
-   "price": 450,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06040100",
-   "counter": "parum-disc-synthesis-2",
-   "order": 77,
-   "item": "06040100",
-   "name": "Radiga",
-   "price": 3500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06040200",
-   "counter": "parum-disc-synthesis-2",
-   "order": 78,
-   "item": "06040200",
-   "name": "Damdiga",
-   "price": 4500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06040300",
-   "counter": "parum-disc-synthesis-2",
-   "order": 79,
-   "item": "06040300",
-   "name": "Gidiga",
-   "price": 8000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06040400",
-   "counter": "parum-disc-synthesis-2",
-   "order": 80,
-   "item": "06040400",
-   "name": "Nosdiga",
-   "price": 4500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06040500",
-   "counter": "parum-disc-synthesis-2",
-   "order": 81,
-   "item": "06040500",
-   "name": "Dizas",
-   "price": 35000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06050000",
-   "counter": "parum-disc-synthesis-2",
-   "order": 82,
-   "item": "06050000",
-   "name": "Resta",
-   "price": 1200,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06050100",
-   "counter": "parum-disc-synthesis-2",
-   "order": 83,
-   "item": "06050100",
-   "name": "Giresta",
-   "price": 9800,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06050200",
-   "counter": "parum-disc-synthesis-2",
-   "order": 84,
-   "item": "06050200",
-   "name": "Reverser",
-   "price": 3000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06050400",
-   "counter": "parum-disc-synthesis-2",
-   "order": 85,
-   "item": "06050400",
-   "name": "Regrant",
-   "price": 14000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06050500",
-   "counter": "parum-disc-synthesis-2",
-   "order": 86,
-   "item": "06050500",
-   "name": "Rentis",
-   "price": 35000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06050600",
-   "counter": "parum-disc-synthesis-2",
-   "order": 87,
-   "item": "06050600",
-   "name": "Retier",
-   "price": 4000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06060000",
-   "counter": "parum-disc-synthesis-2",
-   "order": 88,
-   "item": "06060000",
-   "name": "Megid",
-   "price": 450,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06060100",
-   "counter": "parum-disc-synthesis-2",
-   "order": 89,
-   "item": "06060100",
-   "name": "Ramegid",
-   "price": 3500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06060200",
-   "counter": "parum-disc-synthesis-2",
-   "order": 90,
-   "item": "06060200",
-   "name": "Dammegid",
-   "price": 4500,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06060300",
-   "counter": "parum-disc-synthesis-2",
-   "order": 91,
-   "item": "06060300",
-   "name": "Nosmegid",
-   "price": 8000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06060400",
-   "counter": "parum-disc-synthesis-2",
-   "order": 92,
-   "item": "06060400",
-   "name": "Megiverse",
-   "price": 35000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
-  },
-  {
-   "id": "parum-disc-synthesis-2-06060500",
-   "counter": "parum-disc-synthesis-2",
-   "order": 93,
-   "item": "06060500",
-   "name": "Megistar",
-   "price": 35000,
-   "source": "the disk list of GRM Disks (grm-discs), the same items, order and prices"
+   "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
   }
  ]
 }
