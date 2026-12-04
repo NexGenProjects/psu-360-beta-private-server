@@ -437,10 +437,10 @@
    "place": "parum-shop-row",
    "city": "Parum",
    "shop": 61,
-   "name": "GRM Synthesis Materials",
+   "name": "GRM Synthesis Boards 2",
    "stage": 12,
    "group": 0,
-   "category": 8,
+   "category": 9,
    "menu": 0,
    "clerk": 1,
    "model": 80,
@@ -470,8 +470,8 @@
     12.0,
     0.0
    ],
-   "purpose": "Synthesis materials, right-hand desk: the clerk behind the west desk, facing east across it. Sells the GRM (Parum) material list the boards use.",
-   "source": "creator 2026-12-03: 'put a npc shop behind the desk in front of me staring at me. It's going to bee known as a synthesis shop for discs usually theres two npcs in this shop one in front of the desk in front of me and to the right desk an npc as well'. EMMY in parum-shop-row at (-2048.0, 0, -63.9) facing 176 (server.log 22:30:21 0514). cx0100 collision: the desk in front is a counter top y 10 running east-west at z -64..-80 from x -2058 to -2028, floor behind it x -2084..-2036 down to z -110; to her right (west) an L of the same desk runs north-south at x -2064..-2080 from z -8 to -68, floor behind it x -2096..-2084. No disc synthesis menu is known in the game (menus: 0 buy and sell, 5 grinding, 6-9 clothes and parts, 14 Lumilass), so these sell the disc list as GRM Disks does. creator 2026-12-03: 'there should be sheets in the private server files that shows what the grm synthesis shop should have for disks that go into the mag': the game's own Parum lists (group 0, as the GRM counters), itemShopData12_09Board (42 synthesis boards, what the partner machine is given to make items) and itemShopData12_08Material (46 materials the boards use), read by tools/shop_items.py's reader."
+   "purpose": "Synthesis boards, right-hand desk: the clerk behind the west desk, facing east across it. Sells the same GRM (Parum) board list as the front desk.",
+   "source": "creator 2026-12-03: 'put a npc shop behind the desk in front of me staring at me. It's going to bee known as a synthesis shop for discs usually theres two npcs in this shop one in front of the desk in front of me and to the right desk an npc as well'. EMMY in parum-shop-row at (-2048.0, 0, -63.9) facing 176 (server.log 22:30:21 0514). cx0100 collision: the desk in front is a counter top y 10 running east-west at z -64..-80 from x -2058 to -2028, floor behind it x -2084..-2036 down to z -110; to her right (west) an L of the same desk runs north-south at x -2064..-2080 from z -8 to -68, floor behind it x -2096..-2084. No disc synthesis menu is known in the game (menus: 0 buy and sell, 5 grinding, 6-9 clothes and parts, 14 Lumilass), so these sell the disc list as GRM Disks does. creator 2026-12-03: 'there should be sheets in the private server files that shows what the grm synthesis shop should have for disks that go into the mag': the game's own Parum lists (group 0, as the GRM counters), itemShopData12_09Board (42 synthesis boards, what the partner machine is given to make items) and itemShopData12_08Material (46 materials the boards use), read by tools/shop_items.py's reader. creator 2026-12-03: 'both clerks are selling boards'."
   }
  ]
 }
