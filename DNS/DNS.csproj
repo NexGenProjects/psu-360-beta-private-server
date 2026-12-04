@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>DNS</AssemblyName>
+    <RootNamespace>PsuDns</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>PSU DNS</Product>
+    <DebugType>none</DebugType>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="dns.ini" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
