@@ -42,21 +42,26 @@ namespace PsuDns
                 if (eq < 0) continue;
                 string key = line.Substring(0, eq).Trim().ToLowerInvariant(), v = line.Substring(eq + 1).Trim();
                 var list = v.Split(new[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries);
-                switch (key)
+                bool blank = v.Length == 0;         // a key left empty keeps its default; it never stops the program
+                try
                 {
-                    case "listen": s.Listen = IPAddress.Parse(v); break;
-                    case "port": s.Port = int.Parse(v); break;
-                    case "answer_ip": s.AnswerIp = IPAddress.Parse(v); break;
-                    case "upstream": s.Upstream = new IPEndPoint(IPAddress.Parse(v), 53); break;
-                    case "redirect": s.Redirect = list.Select(x => x.Trim('.').ToLowerInvariant()).ToList(); break;
-                    case "only_from": s.OnlyFrom = list.Select(IPAddress.Parse).ToList(); break;
-                    case "watch_udp": s.WatchUdp = list.Select(int.Parse).ToList(); break;
-                    case "watch_tcp": s.WatchTcp = list.Select(int.Parse).ToList(); break;
-                    case "capture": s.Capture = v == "1" || v.ToLowerInvariant() == "true" || v.ToLowerInvariant() == "yes"; break;
-                    case "capture_ip": s.CaptureIp = IPAddress.Parse(v); break;
-                    case "emulator_ip": s.EmulatorIp = IPAddress.Parse(v); break;
-                    case "ttl": s.Ttl = int.Parse(v); break;
+                    switch (key)
+                    {
+                        case "listen": if (!blank) s.Listen = IPAddress.Parse(v); break;
+                        case "port": if (!blank) s.Port = int.Parse(v); break;
+                        case "answer_ip": if (!blank) s.AnswerIp = IPAddress.Parse(v); break;
+                        case "upstream": if (!blank) s.Upstream = new IPEndPoint(IPAddress.Parse(v), 53); break;
+                        case "redirect": s.Redirect = list.Select(x => x.Trim('.').ToLowerInvariant()).ToList(); break;
+                        case "only_from": s.OnlyFrom = list.Select(IPAddress.Parse).ToList(); break;
+                        case "watch_udp": s.WatchUdp = list.Select(int.Parse).ToList(); break;
+                        case "watch_tcp": s.WatchTcp = list.Select(int.Parse).ToList(); break;
+                        case "capture": s.Capture = v == "1" || v.ToLowerInvariant() == "true" || v.ToLowerInvariant() == "yes"; break;
+                        case "capture_ip": s.CaptureIp = blank ? null : IPAddress.Parse(v); break;
+                        case "emulator_ip": s.EmulatorIp = blank ? null : IPAddress.Parse(v); break;
+                        case "ttl": if (!blank) s.Ttl = int.Parse(v); break;
+                    }
                 }
+                catch (Exception e) { Console.WriteLine("dns.ini: ignoring '" + key + " = " + v + "' (" + e.Message + ")"); }
             }
             return s;
         }
@@ -213,7 +218,12 @@ namespace PsuDns
         /// </summary>
         static void StartCapture()
         {
-            IPAddress card = settings.CaptureIp ?? settings.AnswerIp;
+            IPAddress card = PickCaptureCard();
+            if (card == null)
+            {
+                Log("not capturing all traffic: couldn't find this PC's address on the console's network. Set capture_ip in dns.ini to this PC's address (the same one in answer_ip).");
+                return;
+            }
             Socket raw;
             try
             {
@@ -225,7 +235,7 @@ namespace PsuDns
             }
             catch (SocketException e)
             {
-                Log("not capturing all traffic on " + card + " (" + e.Message + "). Run DNS.exe as administrator, and set capture_ip to this PC's address on the console's network.");
+                Log("not capturing all traffic on " + card + " (" + e.Message + "). Right-click DNS.exe and Run as administrator (the name answers above still work without it).");
                 return;
             }
             Log("capturing every packet on " + card + (settings.EmulatorIp != null ? ", logging the console " + settings.EmulatorIp : ", logging every device"));
@@ -239,6 +249,43 @@ namespace PsuDns
                     try { LogPacket(buf, n); } catch { }
                 }
             }) { IsBackground = true }.Start();
+        }
+
+        /// <summary>
+        /// The capture must bind to one of THIS PC's own addresses (the console's address can't be bound here). Uses capture_ip or answer_ip when it is
+        /// really a local address, else picks this PC's address on the console's network (same subnet as emulator_ip), else the first ordinary LAN address,
+        /// so a wrong or missing capture_ip still works.
+        /// </summary>
+        static IPAddress PickCaptureCard()
+        {
+            var locals = System.Net.NetworkInformation.NetworkInterface.GetAllNetworkInterfaces()
+                .Where(n => n.OperationalStatus == System.Net.NetworkInformation.OperationalStatus.Up)
+                .SelectMany(n => n.GetIPProperties().UnicastAddresses)
+                .Where(u => u.Address.AddressFamily == AddressFamily.InterNetwork && !IPAddress.IsLoopback(u.Address)).ToList();
+            bool IsLocal(IPAddress ip) => ip != null && locals.Any(u => u.Address.Equals(ip));
+            foreach (var want in new[] { settings.CaptureIp, settings.AnswerIp })
+            {
+                if (IsLocal(want)) { if (!want.Equals(settings.CaptureIp)) Log("capture using this PC's address " + want); return want; }
+                if (want != null) Log(want + " isn't an address of this PC, so it can't be watched from here" + (want.Equals(settings.EmulatorIp) ? " (that's the console's address, not this PC's)" : "") + "; looking for the right one");
+            }
+            if (settings.EmulatorIp != null)
+            {
+                foreach (var u in locals)
+                {
+                    var mask = u.IPv4Mask ?? IPAddress.Parse("255.255.255.0");
+                    if (SameNet(u.Address, settings.EmulatorIp, mask)) { Log("capture using this PC's address on the console's network: " + u.Address); return u.Address; }
+                }
+            }
+            var pick = locals.Select(u => u.Address).FirstOrDefault(ip => !ip.ToString().StartsWith("169.254."));
+            if (pick != null) Log("capture using this PC's address " + pick);
+            return pick;
+        }
+
+        static bool SameNet(IPAddress a, IPAddress b, IPAddress mask)
+        {
+            byte[] x = a.GetAddressBytes(), y = b.GetAddressBytes(), m = mask.GetAddressBytes();
+            for (int i = 0; i < 4; i++) if ((x[i] & m[i]) != (y[i] & m[i])) return false;
+            return true;
         }
 
         static readonly Dictionary<string, long> lastSeen = new Dictionary<string, long>();
