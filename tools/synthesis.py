@@ -1,7 +1,7 @@
 """Writes sheets/synthesis.json's rows from the game's own recipe tables, xf_BoardParam.nbl (dev tool, never shipped).
 The game's synthesis table (823EC130 -> 823EB218) reads <Kind>Param / Output / Material1-4.ynr for the nine board kinds, by the board's
 code[1] - 1 (0D01 WpnKnock ... 0D09 Goods). In each .ynr the rows start at 0x14: Param 5 bytes (board code, its byte 823EBBE8), Output
-0xA4 (4 bytes, then 8 products of 0x14: code, +8 its rate byte 823EBB78), MaterialN 0x44 (u32 kind 823EBE08: 2 = from this table,
+0xA4 (4 bytes, then 8 products of 0x14: code, +8 its rate byte 823EBB78, +0xC an element row, +0x10 its rank), MaterialN 0x44 (u32 kind 823EBE08: 2 = from this table,
 1 = the player's choice; then 8 choices of 8: code, u16 count 823EBC88 / 823EBD60). Names from sheets/item_catalog.json; a product is named
 as its board without '[B] ' (the catalog's 0F01 names belong to other items).
 usage: python -I tools/synthesis.py <xf_BoardParam.nbl>"""
@@ -31,6 +31,11 @@ def main(nbl):
             if len(o) < 0xA4:
                 continue
             product, rate = o[4:8].hex(), o[12]
+            rank = struct.unpack_from('>I', o, 0x14)[0]      # the product's rank, its entry +0x10 (Gigush 1, Durandal 5, Grinder C 9)
+            kind_byte = int(board[2:4], 16)
+            # how long it takes (the game's 'about %d hours'; the beta's offline server used 0, the times were the online server's): weapons,
+            # shields and disks (board kinds 1-4, 7) an hour a rank; grinders (0F) 15 minutes a step from C (rank 9); anything else 15 minutes
+            minutes = rank * 60 if kind_byte <= 4 or kind_byte == 7 else (max(1, rank - 8) * 15 if product.startswith('0f') else 15)
             if product == '00000000':
                 continue
             materials = []
@@ -40,7 +45,7 @@ def main(nbl):
                 code, count = r[4:8].hex(), struct.unpack_from('>H', r, 8)[0]
                 materials.append({'how': how, 'item': code, 'name': names.get(code, ''), 'count': count})
             rows.append({'id': 'synth-' + board, 'board': board, 'board_name': names.get(board, ''), 'table': kind, 'row': i,
-                         'board_byte': prow[4], 'product': product, 'product_name': names.get(board, '').replace('[B] ', '', 1) or names.get(product, ''), 'rate': rate,
+                         'board_byte': prow[4], 'product': product, 'product_name': names.get(board, '').replace('[B] ', '', 1) or names.get(product, ''), 'rate': rate, 'rank': rank, 'minutes': max(1, minutes),
                          'materials': materials})
     path = os.path.join(ROOT, 'sheets', 'synthesis.json')
     sheet = json.load(open(path, encoding='utf-8'))

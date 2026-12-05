@@ -576,6 +576,44 @@ namespace PsuServer.Generated
         public const int NameSize = 46;
     }
 
+    /// <summary>synth-item (1310 S2C, decomp). Client handler 82366198. An item of the mag's synthesis, as the offline server builds it (823CF180: 0x54 bytes, channel 3, +0x30 kind, +0x32 slot, +0x34 the item's 0x20 bytes): kind 0 the finished product a take-out shows (823CF990, from 823D08A0 on 130D kind 6), kind 2 the product before it (823CFA18), kind 4 a material slot's item (823CFB08, +0x32 which of the four). sheets/synthesis.json.</summary>
+    public static class SynthItem
+    {
+        public const byte Category = 0x13, Sub = 0x10, Channel = 3;
+        public const int Size = 84;
+        public static byte[] Build(ushort lid, uint destGid, ushort kind, ushort slot, byte[] item)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(lid));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.U16(p, 0x30, (ushort)(kind));
+            W.U16(p, 0x32, (ushort)(slot));
+            W.Bytes(p, 0x34, item, 32);
+            return p;
+        }
+        public const int ItemSize = 32;
+    }
+
+    /// <summary>synth-info (131C S2C, decomp). Client handler 82366350. The finished product's name and description for a take-out (offline 823D02A0: 823CF280 0x78 bytes; +0x30 the name, UTF-16, +0x60 its 0x18-byte detail, 823E1E28). The game copies +0x30..+0x77 to the synthesis manager +0x820 and sets +0x86D, one of the four things the Finished pieces window waits for (82375B50 state 7).</summary>
+    public static class SynthInfo
+    {
+        public const byte Category = 0x13, Sub = 0x1C, Channel = 3;
+        public const int Size = 120;
+        public static byte[] Build(ushort lid, uint destGid, byte[] name, byte[] detail)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(lid));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.Bytes(p, 0x30, name, 48);
+            W.Bytes(p, 0x60, detail, 24);
+            return p;
+        }
+        public const int NameSize = 48;
+        public const int DetailSize = 24;
+    }
+
     /// <summary>store-item (130F C2S, decomp). Client handler 823685B4. Store in the mag (TMyRoomMenuItemStockLeave, 823709E0 - 82368968): +0x30 u16 0, +0x32 u16 how many, +0x3C which storage (0 or 2 the mag's, 1 the shop's), +0x44 the bag item's id, +0x48 its 0x20 bytes. The game puts it in its own storage list (82364A88) and asks again (130D 0x16); no answer is read. The server takes it off its bag and keeps it in the character's mag storage (Lobby.MagStore, MongoDB mongo_db-Mag-Storage). +0x30 is the kind: 0 store (82368968), 4 give to the mag (82369590, TMyRoomMenuGiveItem's Yes: +0x44 the bag id, +0x48 the item, no count: one of it), answered by S2C 1312. Kind 2 (and 5) inserts a synthesis board into the mag (82368D88, TMyRoomMenuProductBoard's Yes): +0x32 the board slot to overwrite (FFFF: the first free one), +0x44 the bag id, +0x48 the board's 0x20 bytes; the game has already taken it off its bag (82233E50). Lobby.InsertBoard (mag_storage.json boards_about).</summary>
     public static class StoreItem
     {

@@ -1018,13 +1018,16 @@ for r in syx['rows']:
         problems.append('synthesis / %s / board or product' % r['id'])
 if len({r['board'] for r in syx['rows']}) != len(syx['rows']):
     problems.append('synthesis: a board listed twice')
-for k in ('select_kind', 'material_kind', 'make_kinds', 'select_reply_kinds', 'material_reply_kind', 'success_percent'):
+for r in syx['rows']:
+    if not (1 <= r['minutes'] < 0x1734):
+        problems.append('synthesis / %s / minutes: 1 to 5939 (the game keeps at most 99 hours)' % r['id'])
+for k in ('select_kind', 'material_kind', 'make_kinds', 'select_reply_kinds', 'material_reply_kind', 'success_percent', 'start_kind', 'start_reply_kind', 'take_kind', 'take_reply_kind', 'cancel_kind', 'cancel_reply_kind', 'item_cmd_kind'):
     if k not in syx:
         problems.append('synthesis: %s' % k)
 msx = load('mag_storage.json')
 check_columns(msx, 'mag_storage')
 for r in msx['rows']:
-    if r['does'] not in ('ready', 'take', 'resend', 'meseta-in', 'meseta-out', 'feed-ready', 'synth-data', 'none'):
+    if r['does'] not in ('ready', 'take', 'resend', 'meseta-in', 'meseta-out', 'feed-ready', 'synth-data', 'synth-take', 'none'):
         problems.append('mag_storage / %s / does: %s' % (r['id'], r['does']))
     if not isinstance(r['kind'], int) or not 0 <= r['kind'] < 0x100:
         problems.append('mag_storage / %s / kind: a whole number 0-255' % r['id'])

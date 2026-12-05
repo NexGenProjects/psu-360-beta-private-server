@@ -1519,6 +1519,105 @@
    "notes": "The mag's synthesis manager (822AD7E0), as the game's own offline server builds it (823CF1E8: 0x90 bytes, channel 3). Kind 0 a board slot (823853E8: Slot, Name 0x2E bytes UTF-16, Item the board's 0x20 bytes; 82385490 with E, D, A mod 10, B; 82385860 A / 10), counted at +0xA; kind 1 a material slot (82385588: Slot, A = which of its four, Name, C, D, E, B), counted at +0xC; kind 2 a synthesis slot (823854D0 ... A; 82385790 E; 823857E8 B, C), counted at +0x12; kind 3 (82385880 Slot, C, Name); kind 4 (823856B8). The synthesis windows open only when the counts are 32, 128 and 32 (823858E8). Every u16 and u32 little-endian, Item as a bag entry (822057E0), Name UTF-16 little-endian."
   },
   {
+   "id": "synth-item",
+   "server": "game",
+   "dir": "S2C",
+   "cmd": "1310",
+   "name": "SynthItem",
+   "size": 84,
+   "channel": 3,
+   "fields": [
+    {
+     "name": "Lid",
+     "off": 8,
+     "type": "u16",
+     "value": "arg"
+    },
+    {
+     "name": "DestType",
+     "off": 28,
+     "type": "u32be",
+     "value": "0x11300"
+    },
+    {
+     "name": "DestGid",
+     "off": 32,
+     "type": "u32",
+     "value": "arg"
+    },
+    {
+     "name": "Kind",
+     "off": 48,
+     "type": "u16",
+     "value": "arg"
+    },
+    {
+     "name": "Slot",
+     "off": 50,
+     "type": "u16",
+     "value": "arg"
+    },
+    {
+     "name": "Item",
+     "off": 52,
+     "type": "bytes",
+     "value": "arg",
+     "len": 32
+    }
+   ],
+   "client_handler": "82366198",
+   "swap": "82216A08",
+   "verified": "decomp",
+   "notes": "An item of the mag's synthesis, as the offline server builds it (823CF180: 0x54 bytes, channel 3, +0x30 kind, +0x32 slot, +0x34 the item's 0x20 bytes): kind 0 the finished product a take-out shows (823CF990, from 823D08A0 on 130D kind 6), kind 2 the product before it (823CFA18), kind 4 a material slot's item (823CFB08, +0x32 which of the four). sheets/synthesis.json."
+  },
+  {
+   "id": "synth-info",
+   "server": "game",
+   "dir": "S2C",
+   "cmd": "131C",
+   "name": "SynthInfo",
+   "size": 120,
+   "channel": 3,
+   "fields": [
+    {
+     "name": "Lid",
+     "off": 8,
+     "type": "u16",
+     "value": "arg"
+    },
+    {
+     "name": "DestType",
+     "off": 28,
+     "type": "u32be",
+     "value": "0x11300"
+    },
+    {
+     "name": "DestGid",
+     "off": 32,
+     "type": "u32",
+     "value": "arg"
+    },
+    {
+     "name": "Name",
+     "off": 48,
+     "type": "bytes",
+     "value": "arg",
+     "len": 48
+    },
+    {
+     "name": "Detail",
+     "off": 96,
+     "type": "bytes",
+     "value": "arg",
+     "len": 24
+    }
+   ],
+   "client_handler": "82366350",
+   "swap": "82216A08",
+   "verified": "decomp",
+   "notes": "The finished product's name and description for a take-out (offline 823D02A0: 823CF280 0x78 bytes; +0x30 the name, UTF-16, +0x60 its 0x18-byte detail, 823E1E28). The game copies +0x30..+0x77 to the synthesis manager +0x820 and sets +0x86D, one of the four things the Finished pieces window waits for (82375B50 state 7)."
+  },
+  {
    "id": "store-item",
    "server": "game",
    "dir": "C2S",
@@ -4093,13 +4192,49 @@
    "size": 2352,
    "channel": 3,
    "fields": [
-    {"name": "Lid", "off": 8, "type": "u16", "value": "arg"},
-    {"name": "SrcType", "off": 12, "type": "u32be", "value": "0x11300"},
-    {"name": "SrcGid", "off": 16, "type": "u32", "value": "arg"},
-    {"name": "DestType", "off": 28, "type": "u32be", "value": "0x11300"},
-    {"name": "DestGid", "off": 32, "type": "u32", "value": "arg"},
-    {"name": "Count", "off": 44, "type": "u8", "value": "arg"},
-    {"name": "Items", "off": 192, "type": "bytes", "value": "arg", "len": 2160}
+    {
+     "name": "Lid",
+     "off": 8,
+     "type": "u16",
+     "value": "arg"
+    },
+    {
+     "name": "SrcType",
+     "off": 12,
+     "type": "u32be",
+     "value": "0x11300"
+    },
+    {
+     "name": "SrcGid",
+     "off": 16,
+     "type": "u32",
+     "value": "arg"
+    },
+    {
+     "name": "DestType",
+     "off": 28,
+     "type": "u32be",
+     "value": "0x11300"
+    },
+    {
+     "name": "DestGid",
+     "off": 32,
+     "type": "u32",
+     "value": "arg"
+    },
+    {
+     "name": "Count",
+     "off": 44,
+     "type": "u8",
+     "value": "arg"
+    },
+    {
+     "name": "Items",
+     "off": 192,
+     "type": "bytes",
+     "value": "arg",
+     "len": 2160
+    }
    ],
    "client_handler": "82213158",
    "swap": "82212CC0",

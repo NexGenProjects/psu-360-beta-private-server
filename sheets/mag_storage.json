@@ -1,102 +1,109 @@
 {
-  "about": "Your Room's mag storage: how the server answers the room's actions (C2S 130D, kind at +0x30) and where the stored items live: one MongoDB database for every mag, '<mongo_db>' + database (PSU-Mags), with one collection per player named after their character (their folder: PSU-Mags / EMMY), holding one document, the mag's file (_id mag_doc): meseta_field (its Meseta), storage_field (the stored items in order, one entry each: name, item, count, grind ...), level, form, stat1-stat5; the feed table is that database's feeds_collection (creator 2026-11-27: 'The mags need to be under 1 database then have sub folders for each mag with a database file under each player folder', 'Mags (database) ->Name Of Player(folder)->Database file (meseta and storage)'). The 0.6.205-0.6.211 databases (old_database + a name, old_feeds_database, old_shared_database) are moved in once at start, backed up to the data folder's mag-backups, then dropped. One row = one 130D kind the game sends (every caller of 823611B8). does: ready = answer S2C 130E kind 0x12 (the storage windows wait for it), take = take a stored item out, meseta-in / meseta-out = Meseta into or out of the mag (kept in the mag file's meseta_field, at most meseta_max), resend = send again what the game wiped (+0x38 says which), none = nothing to answer. Generated into RoomFile.MagActs. ready_delay_ms: how long the server waits before each 'ready' answer, so a storage window takes no button for that long after it opens and after each item (creator 2026-11-27: 'it should take an extra second to get to the next button press. Basically ... delay the store item').",
-  "database": "-Mags",
-  "capacity": 300,
-  "ready_kind": 18,
-  "columns": [
-    "id",
-    "kind",
-    "does",
-    "purpose",
-    "source"
-  ],
-  "rows": [
-    {
-      "id": "take-out",
-      "kind": 0,
-      "does": "take",
-      "purpose": "Take out: +0x34 count, +0x38 the stored item's slot, +0x40 which storage",
-      "source": "82368A80"
-    },
-    {
-      "id": "storage-ask",
-      "kind": 22,
-      "does": "ready",
-      "purpose": "A storage window opens or lists again (Store and Take out), waits for 130E 0x12",
-      "source": "82368B90, called from 823704A0"
-    },
-    {
-      "id": "room-ask-25",
-      "kind": 25,
-      "does": "ready",
-      "purpose": "Another room window that clears room+0xC300 and waits the same way",
-      "source": "82362F18"
-    },
-    {
-      "id": "room-ask-30",
-      "kind": 30,
-      "does": "ready",
-      "purpose": "Another room window that clears room+0xC300 and waits the same way",
-      "source": "82362F80"
-    },
-    {
-      "id": "meseta-in",
-      "kind": 10,
-      "does": "meseta-in",
-      "purpose": "Meseta into the mag: +0x38 how much, +0x40 which storage (0 or 2 the mag's, 1 the room shop's). Off what the player carries, into the mag (its own database, collection Meseta)",
-      "source": "82368C20 (from 82370BB8, the Store window's Meseta row)"
-    },
-    {
-      "id": "meseta-out",
-      "kind": 11,
-      "does": "meseta-out",
-      "purpose": "Meseta out of the mag: +0x38 how much, +0x40 which storage",
-      "source": "82368C90"
-    },
-    {
-      "id": "state",
-      "kind": 12,
-      "does": "resend",
-      "purpose": "A storage window opens or lists again: the game wipes part of what it has and waits for it again. +0x38 0 = the room (BEE8): the server sends 1327 again; 1-3 = the mag and storage (BEE9-BEEB): 130A again; 4 = the room shop's (BEEC, 1318): not sent yet",
-      "source": "82368D00 -> 82362040 (clears the flags); seen 0.6.206 with tools/peek.py stock: C300 1, BEE8-BEEC all 0 with Store open"
-    },
-    {
-      "id": "feed-ask",
-      "kind": 21,
-      "does": "feed-ready",
-      "purpose": "The Give item window opens (FUN_82369628) and lists nothing until S2C 130E kind 0x11 with +0x34 not 0 (DAT_82904D98 = 1) and +0x38 = the mag's level (DAT_82904D9C; 99 shows the game's 'can't' message 7, 8236D108)",
-      "source": "8236DAF8 -> 82369628 (li 0x15), 82365848 case 0x11, 8236D9D8"
-    },
-    {
-      "id": "synth-data",
-      "kind": 7,
-      "does": "synth-data",
-      "purpose": "A synthesis window opens (TMyRoomMenuProduct and its Entry and Board windows): the window has just emptied the synthesis manager (82385388) and lists nothing until it has heard 32 board slots, 32 synthesis slots and 128 material slots (823858E8: +0xA 32, +0x12 32, +0xC 128). The server answers as the game's own offline server does (823CE788 case 7 -> 823D0AA0): for each slot S2C 131B kind 0 (the board in it, its name), kind 2 (its synthesis), and kind 1 four times (its four material slots).",
-      "source": "823738A0, 82374230, 82375978 -> 823693A0 (kind 7); offline answer 823D0AA0: 823CFB80, 823CFCD8, 823D0408, 823CFE48 x 4 per slot. creator 2026-12-04: 'I now have the grinder boards in my inventory. In th mag you hit on pp machinery function then hit on synthesize an item then hit insert board. It should then allow me to submit in the grinder C board in my inventory to the mag.'"
-    }
-  ],
-  "ready_delay_ms": 1000,
-  "meseta_max": 99999999,
-  "feed_kind": 4,
-  "feed_ready_kind": 17,
-  "level_max": 99,
-  "stat_max": 9999,
-  "feeds_collection": "_Feeds",
-  "storage_field": "storage",
-  "meseta_field": "meseta",
-  "mag_doc": "mag",
-  "partner_cards_collection": "mags",
-  "partner_cards_doc": "partner cards",
-  "partner_cards_about": "Creator 2026-11-28: 'Under the database theres a folder called PSU then under that theres PSU which holds the characters. Make a folder next to that and call it mags and in the folder called mags make a file to hold everyones partner cards' (and 'use mongo'). MongoDB <mongo_db> / partner_cards_collection / partner_cards_doc, i.e. PSU / mags / 'partner cards': one document, its 'players' field holding each player's list of cards under their name (as their mag collection is named). The Partner Cards list (S2C 1501) shows only the player's list. The mag's card (kind 'mag': name, form, race, sex, class, comment) is put in it when the mag reaches a partner form (mag_evolution.json) and taken out when it leaves one; other cards a host adds by hand stay. (0.6.230 had a collection per player, PSU-Mags / <player>.partner cards: replaced.)",
-  "old_database": "-Mag-",
-  "old_feeds_database": "-Mag-Feeds",
-  "old_shared_database": "-Mag-Storage",
-  "boards_field": "boards",
-  "board_slots": 32,
-  "material_slots": 4,
-  "insert_board_kinds": [
-    2,
-    5
-  ],
-  "boards_about": "The mag's synthesis boards (creator 2026-12-04): Insert board (TMyRoomMenuProductBoard 82374230: lists the bag's boards, code 0D and not flag 0x40, 82373C70; 'Which board do you want to insert? (You can insert up to 32 board types.)') sends C2S 130F kind 2 (82368D88: +0x32 the slot to overwrite or FFFF, +0x44 the bag id, +0x48 its 0x20 bytes) and takes the board off its own bag (82233E50). The offline server puts it in the first free slot or the one named (823CF358 -> 823E8C50 / 823E8D90; kind 5 the same). The server does the same, off its bag too, and keeps the slots in the mag document's boards_field (one entry a slot: slot, name, item, block = the board's 0x20 bytes as the game sent them), sent back in 1327 +0x104 and in 131B kind 0."
+ "about": "Your Room's mag storage: how the server answers the room's actions (C2S 130D, kind at +0x30) and where the stored items live: one MongoDB database for every mag, '<mongo_db>' + database (PSU-Mags), with one collection per player named after their character (their folder: PSU-Mags / EMMY), holding one document, the mag's file (_id mag_doc): meseta_field (its Meseta), storage_field (the stored items in order, one entry each: name, item, count, grind ...), level, form, stat1-stat5; the feed table is that database's feeds_collection (creator 2026-11-27: 'The mags need to be under 1 database then have sub folders for each mag with a database file under each player folder', 'Mags (database) ->Name Of Player(folder)->Database file (meseta and storage)'). The 0.6.205-0.6.211 databases (old_database + a name, old_feeds_database, old_shared_database) are moved in once at start, backed up to the data folder's mag-backups, then dropped. One row = one 130D kind the game sends (every caller of 823611B8). does: ready = answer S2C 130E kind 0x12 (the storage windows wait for it), take = take a stored item out, meseta-in / meseta-out = Meseta into or out of the mag (kept in the mag file's meseta_field, at most meseta_max), resend = send again what the game wiped (+0x38 says which), none = nothing to answer. Generated into RoomFile.MagActs. ready_delay_ms: how long the server waits before each 'ready' answer, so a storage window takes no button for that long after it opens and after each item (creator 2026-11-27: 'it should take an extra second to get to the next button press. Basically ... delay the store item').",
+ "database": "-Mags",
+ "capacity": 300,
+ "ready_kind": 18,
+ "columns": [
+  "id",
+  "kind",
+  "does",
+  "purpose",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "take-out",
+   "kind": 0,
+   "does": "take",
+   "purpose": "Take out: +0x34 count, +0x38 the stored item's slot, +0x40 which storage",
+   "source": "82368A80"
+  },
+  {
+   "id": "storage-ask",
+   "kind": 22,
+   "does": "ready",
+   "purpose": "A storage window opens or lists again (Store and Take out), waits for 130E 0x12",
+   "source": "82368B90, called from 823704A0"
+  },
+  {
+   "id": "room-ask-25",
+   "kind": 25,
+   "does": "ready",
+   "purpose": "Another room window that clears room+0xC300 and waits the same way",
+   "source": "82362F18"
+  },
+  {
+   "id": "room-ask-30",
+   "kind": 30,
+   "does": "ready",
+   "purpose": "Another room window that clears room+0xC300 and waits the same way",
+   "source": "82362F80"
+  },
+  {
+   "id": "meseta-in",
+   "kind": 10,
+   "does": "meseta-in",
+   "purpose": "Meseta into the mag: +0x38 how much, +0x40 which storage (0 or 2 the mag's, 1 the room shop's). Off what the player carries, into the mag (its own database, collection Meseta)",
+   "source": "82368C20 (from 82370BB8, the Store window's Meseta row)"
+  },
+  {
+   "id": "meseta-out",
+   "kind": 11,
+   "does": "meseta-out",
+   "purpose": "Meseta out of the mag: +0x38 how much, +0x40 which storage",
+   "source": "82368C90"
+  },
+  {
+   "id": "state",
+   "kind": 12,
+   "does": "resend",
+   "purpose": "A storage window opens or lists again: the game wipes part of what it has and waits for it again. +0x38 0 = the room (BEE8): the server sends 1327 again; 1-3 = the mag and storage (BEE9-BEEB): 130A again; 4 = the room shop's (BEEC, 1318): not sent yet",
+   "source": "82368D00 -> 82362040 (clears the flags); seen 0.6.206 with tools/peek.py stock: C300 1, BEE8-BEEC all 0 with Store open"
+  },
+  {
+   "id": "feed-ask",
+   "kind": 21,
+   "does": "feed-ready",
+   "purpose": "The Give item window opens (FUN_82369628) and lists nothing until S2C 130E kind 0x11 with +0x34 not 0 (DAT_82904D98 = 1) and +0x38 = the mag's level (DAT_82904D9C; 99 shows the game's 'can't' message 7, 8236D108)",
+   "source": "8236DAF8 -> 82369628 (li 0x15), 82365848 case 0x11, 8236D9D8"
+  },
+  {
+   "id": "synth-data",
+   "kind": 7,
+   "does": "synth-data",
+   "purpose": "A synthesis window opens (TMyRoomMenuProduct and its Entry and Board windows): the window has just emptied the synthesis manager (82385388) and lists nothing until it has heard 32 board slots, 32 synthesis slots and 128 material slots (823858E8: +0xA 32, +0x12 32, +0xC 128). The server answers as the game's own offline server does (823CE788 case 7 -> 823D0AA0): for each slot S2C 131B kind 0 (the board in it, its name), kind 2 (its synthesis), and kind 1 four times (its four material slots).",
+   "source": "823738A0, 82374230, 82375978 -> 823693A0 (kind 7); offline answer 823D0AA0: 823CFB80, 823CFCD8, 823D0408, 823CFE48 x 4 per slot. creator 2026-12-04: 'I now have the grinder boards in my inventory. In th mag you hit on pp machinery function then hit on synthesize an item then hit insert board. It should then allow me to submit in the grinder C board in my inventory to the mag.'"
+  },
+  {
+   "id": "synth-finished",
+   "kind": 6,
+   "does": "synth-take",
+   "purpose": "Finished pieces: the board slot picked (130F kind 6 before) asks for its finished product; answered as the offline server does (823D08A0): S2C 1310 kind 0 the product, 130E kind 11 (slot, how many in storage, room in the bag), 131B kind 3 (sheets/synthesis.json)",
+   "source": "823690E8? / offline 823CE788 case 6"
+  }
+ ],
+ "ready_delay_ms": 1000,
+ "meseta_max": 99999999,
+ "feed_kind": 4,
+ "feed_ready_kind": 17,
+ "level_max": 99,
+ "stat_max": 9999,
+ "feeds_collection": "_Feeds",
+ "storage_field": "storage",
+ "meseta_field": "meseta",
+ "mag_doc": "mag",
+ "partner_cards_collection": "mags",
+ "partner_cards_doc": "partner cards",
+ "partner_cards_about": "Creator 2026-11-28: 'Under the database theres a folder called PSU then under that theres PSU which holds the characters. Make a folder next to that and call it mags and in the folder called mags make a file to hold everyones partner cards' (and 'use mongo'). MongoDB <mongo_db> / partner_cards_collection / partner_cards_doc, i.e. PSU / mags / 'partner cards': one document, its 'players' field holding each player's list of cards under their name (as their mag collection is named). The Partner Cards list (S2C 1501) shows only the player's list. The mag's card (kind 'mag': name, form, race, sex, class, comment) is put in it when the mag reaches a partner form (mag_evolution.json) and taken out when it leaves one; other cards a host adds by hand stay. (0.6.230 had a collection per player, PSU-Mags / <player>.partner cards: replaced.)",
+ "old_database": "-Mag-",
+ "old_feeds_database": "-Mag-Feeds",
+ "old_shared_database": "-Mag-Storage",
+ "boards_field": "boards",
+ "board_slots": 32,
+ "material_slots": 4,
+ "insert_board_kinds": [
+  2,
+  5
+ ],
+ "boards_about": "The mag's synthesis boards (creator 2026-12-04): Insert board (TMyRoomMenuProductBoard 82374230: lists the bag's boards, code 0D and not flag 0x40, 82373C70; 'Which board do you want to insert? (You can insert up to 32 board types.)') sends C2S 130F kind 2 (82368D88: +0x32 the slot to overwrite or FFFF, +0x44 the bag id, +0x48 its 0x20 bytes) and takes the board off its own bag (82233E50). The offline server puts it in the first free slot or the one named (823CF358 -> 823E8C50 / 823E8D90; kind 5 the same). The server does the same, off its bag too, and keeps the slots in the mag document's boards_field (one entry a slot: slot, name, item, block = the board's 0x20 bytes as the game sent them), sent back in 1327 +0x104 and in 131B kind 0."
 }
