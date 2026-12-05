@@ -838,7 +838,7 @@ namespace PsuServer.Data
         /// The game links an art to a weapon (0105 action 3: +0x34 the weapon's bag slot, +0x36 the art's number (ArtAt), +0x37 the button).
         /// A rod or wand keeps a technic on each button, by that number (the bag tail carries it back); any other weapon keeps one skill or bullet
         /// of its own family, by the art's code, which decides what its arts and shots are (SetOn). Returns the art, or null when nothing was kept
-        /// (an art the weapon can't take clears the link: a melee weapon or gun then uses the last art learned for it).
+        /// (an art the weapon can't take clears the link: the weapon then has no art, and a gun fires plain shots).
         /// </summary>
         public static Zones.PhotonArt SetTechnic(Character c, BagItem weapon, int button, int index)
         {
@@ -929,7 +929,8 @@ namespace PsuServer.Data
         /// <summary>The arts the bag lists, in the order learned.</summary>
         public static List<KnownArt> Known(Character c) { FillArts(c); return c.Arts.Where(k => ArtOf(k.Code) != null).Take(MaxArts).ToList(); }
 
-        /// <summary>The art set on a weapon: the last one learned for its family (no menu for choosing one was traced).</summary>
+        /// <summary>The art the player linked to this weapon (0105 action 3), kept on that one item (BagItem.Technics), or null: a weapon never
+        /// picks up an art by itself (creator 2026-12-04: "it should not be auto equiping Photon arts for any weapon"). A gun with none fires plain shots.</summary>
         static KnownArt SetOn(Character c, uint weaponCode, BagItem weapon = null)
         {
             uint family = weaponCode >> FamilyShift & 0xFF;
@@ -939,7 +940,7 @@ namespace PsuServer.Data
                 var linked = known.FirstOrDefault(k => (uint)(k.Code & ArtCodeMask) == (uint)weapon.Technics[0]);      // the art the game linked (0105 action 3)
                 if (linked != null && ArtOf(linked.Code).Family == family) return linked;
             }
-            return known.LastOrDefault(k => !ArtOf(k.Code).Technic && ArtOf(k.Code).Family == family);     // else the last learned for it; a technic's family is its element, not a weapon
+            return null;
         }
 
         /// <summary>The highest level an art works at for this character: the class's cap (art_caps), at most the tables' last level.</summary>
