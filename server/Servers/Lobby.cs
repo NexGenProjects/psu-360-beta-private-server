@@ -1498,7 +1498,7 @@ namespace PsuServer.Servers
             }
             int kind = (int)(r.Board >> 16 & 0xFF);
             if (kind <= 4 || kind == 7) return 1;
-            n = Math.Min(n, Math.Max(0, r.BoardByte - (slot < c.MagBoardsUsed.Length ? c.MagBoardsUsed[slot] : 0)));
+            if (!Synthesis.BoardsKept) n = Math.Min(n, Math.Max(0, r.BoardByte - (slot < c.MagBoardsUsed.Length ? c.MagBoardsUsed[slot] : 0)));      // boards_kept: no use limit
             uint product = OutputOf(r, place).Product;
             int max = BagFile.StackMax(product), inBag = Has(c, product);
             int bagRoom = c.Items.Count < BagFile.MaxItems ? max : Math.Max(0, max - inBag), storageRoom = stored.Count < Generated.MagActs.Capacity ? max : 0;
@@ -1794,9 +1794,9 @@ namespace PsuServer.Servers
             else if (job.Element > 0) { GiveMade(s, job); where = "the bag"; }
             else { GiveItem(s, job.Product, (job.Output?.Name ?? recipe.ProductName), job.Count); where = "the bag"; }
             c.MagBoardJobs[slot] = null;
-            c.MagBoardsUsed[slot] += job.Count;
-            string board = "";
-            if (c.MagBoardsUsed[slot] >= recipe.BoardByte)       // used up: the game clears the slot (823E8360 -> 823E7CE0)
+            string board = Synthesis.BoardsKept ? "; the board stays for the next one" : "";
+            if (!Synthesis.BoardsKept) c.MagBoardsUsed[slot] += job.Count;
+            if (!Synthesis.BoardsKept && c.MagBoardsUsed[slot] >= recipe.BoardByte)       // used up: the game clears the slot (823E8360 -> 823E7CE0)
             {
                 slots[slot] = null; c.MagBoardsUsed[slot] = 0;
                 board = "; the board in slot " + slot + " is used up";
