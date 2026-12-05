@@ -1,5 +1,5 @@
 {
- "about": "The mag's synthesis (P Machinery Function > Synthesize an item), from the game's own recipe tables xf_BoardParam.nbl (rows written by tools/synthesis.py; creator 2026-12-04: 'Look in the private server files for what the synthesis should be and to setup the server for it'). One row = one board with a product. The game's offline room server (130F 823CECF0): kind 6 picks a board slot for synthesis (823D0518: answers S2C 130E kind 3, +0x38 = 0, and kind 4, +0x34 = 0, +0x38 = 0); kind 3 picks a material (823D0620); kind 13 synthesizes into the bag (823EAA10: takes each material slot's count x how many off the MAG'S STORAGE, 823E89E8 -> 823CC7E0 / 823CC668 on the room's storage list (creator 2026-12-04: 'for the item to synthesize it reads the mags storage'), and puts the product in the bag, 823DB498, +0x38 how many, +0x48 the product's 0x20 bytes), kind 14 the same into storage (823EA848). No timer and no failure roll in the beta's offline server: it always makes it. 131B for each inserted board (823D0AA0): kind 0 +0x36 = 0 when a recipe is found (823E8F68), +0x5E the board's Param byte (823E9038); kind 2 the product (823E9228 -> 823EC410), +0x34 its success % (823E9098: 100 here, as the server always makes it); kind 1 per material slot: the item (823E92E0), +0x36 how it is chosen (823E9980: 2 table, 1 the player's), +0x5C the count (823E94B8). The product's name: its board's without '[B] ' (item_catalog's 0F01 names are other items'). How many can be made (131B kind 2 +0x5E, 823E9A20, read by the window as 82385B90): each material's count in the mag's storage over what one takes (short: -10), weapon/shield/disk boards 1, else at most the board's uses left (board_byte = its uses; the slot's +0x27 counts them, 823E8360, and the board goes when they are spent) and the bag's room (none: -11). 131B kind 1 +0x5E: how many of that material the storage holds (823E95D0). Timer (creator 2026-12-05: 'next thing is settting up the slots and a timer for synthesyzing'): the game's texts (MyRoomText: 'Begin synthesis', 'Cancel synthesis', 'Finished pieces', 'The item should be done in about %d hours.', 'This item is currently being synthesized. This probably needs a little bit more time...', 'Here is the finished item.'). Begin (130F kind 11 = start_kind, window 82378180 state 6 via 82368FE8: +0x32 the choice, +0x38 how many) waits for 130E kind 10 (82384EE0: +0x34 hours, 0-99); the board slot keeps a synthesizing flag (+0x24) and a finish date (+0x2A year, month, day, hour, minute; 823EAC78 adds minutes, at most 0x1734); 131B kind 0 A = synthesizing (1) + 10 when a material is the player's choice (823E8EC0 -> client +0x196 / +0x198); kind 2 B = how many (+0x188, at most 99), C = minutes left (+0x18C, 1-0x1733, 0 = done). Finished pieces asks 130D kind 6 (take_kind; offline 823D08A0: S2C 1310 kind 0 the product, 130E kind 11 slot / its count in storage / room in the bag, 131B kind 3); then 130F kind 13 / 14 takes it to the bag / storage. Cancel: 130F kind 12 (82369068, +0x32 the slot), answered 130E kind 12 (823D04B0). minutes per row: weapons, shields, disks an hour a rank; grinders 15 minutes a step from C; else 15 (the beta has no times of its own; change any row). Partner level (creator 2026-12-05: 'Implement this The game also says a higher-level mag synthesizes faster'; MyRoomText: 'it can take less time if your partner machine has a high level'): each mag level (Storage.MagLevel, the first four stats / 100) takes level_speed_percent off a recipe's minutes, at most level_speed_max_percent; at least 1 minute. [???] slots (creator 2026-12-05: 'Could you setup the other boards aka synthesis items too please'; 26 melee weapons, 6 shields, 6 materials): each material slot has 8 choices (materials[].choices) and the Output row a product per place (outputs: product, rate, element 1-6 = the photon's, rank, minutes). The window asks for them (130F kind 16, offline 823D0B98: S2C 131B kind 4 for each slot x choice, +0x34 = slot*10 + choice, +0x36 a choice byte, item = its code, +0x5C count, +0x5E the storage's; client 823856B8). Picking one (130F kind 3, +0x32 the material slot, +0x48 the item; offline 823EA008) sets the place to the first choice of that item and fills every [???] slot with that place's choice; answered 130E kind 7 (+0x34 the place, 82384C50), 131B kind 2 (the place's product), and for each slot 1310 kind 4 (the choice with the storage's count, 823EA1D8) + 131B kind 1. Element (creator 2026-12-05: 'also setup the elements for the weapons customizable for the weapons that support boards for customizing its element phtons'): an output's element is a row of the game's ElementTbl (element_rows, 823EBF70: the element 1-6, and the made item's element % rolled from five percent/chance pairs, 20/40, 30/30, 40/18, 60/11, 80/1); the game puts them on the item (823DF3C8 item +0x14 = tail +8, 823DF480 +0x15 = tail +9). Ban fire, Ray ice, Zon lightning, Di ground, Gra light, Megi dark (sheets/elements.json numbers); plain Photon none. Rolled at Begin, kept with the job, put on the made weapon or line (BagItem.Element / ElementPercent). Take out item (creator 2026-12-05: 'are any of them done with synthesis so that way I can use Take Out Item'): the list (82362628) is the room data's board box (1327 +0x104, client room+0x262C, swapped 82214910) slots whose u16 +0x22 has bit 0 (room_synthesizing_at) - the server never set it, so the list was empty; picking one sends 130F kind 7 (take_pick_kind, 82368EC0: +0x38 the slot; offline 823CF418 answers nothing); Take out needs the slot's 130E kind 11 (room in storage / bag, 823862A0) which the offline server sends per slot with the synthesis data (823D0AA0 -> 823D0408); online (82716BA0) the game counts no time itself (823859B0, 82384FC8 give 0), so the server decides: an unfinished slot gets 0 room (the game says the bag and storage are full). After 'went well' the choices are bag (13), storage (14) or discard (130F kind 15, discard_kind, offline 823CF630).",
+ "about": "The mag's synthesis (P Machinery Function > Synthesize an item), from the game's own recipe tables xf_BoardParam.nbl (rows written by tools/synthesis.py; creator 2026-12-04: 'Look in the private server files for what the synthesis should be and to setup the server for it'). One row = one board with a product. The game's offline room server (130F 823CECF0): kind 6 picks a board slot for synthesis (823D0518: answers S2C 130E kind 3, +0x38 = 0, and kind 4, +0x34 = 0, +0x38 = 0); kind 3 picks a material (823D0620); kind 13 synthesizes into the bag (823EAA10: takes each material slot's count x how many off the MAG'S STORAGE, 823E89E8 -> 823CC7E0 / 823CC668 on the room's storage list (creator 2026-12-04: 'for the item to synthesize it reads the mags storage'), and puts the product in the bag, 823DB498, +0x38 how many, +0x48 the product's 0x20 bytes), kind 14 the same into storage (823EA848). No timer and no failure roll in the beta's offline server: it always makes it. 131B for each inserted board (823D0AA0): kind 0 +0x36 = 0 when a recipe is found (823E8F68), +0x5E the board's Param byte (823E9038); kind 2 the product (823E9228 -> 823EC410), +0x34 its success % (823E9098: 100 here, as the server always makes it); kind 1 per material slot: the item (823E92E0), +0x36 how it is chosen (823E9980: 2 table, 1 the player's), +0x5C the count (823E94B8). The product's name: the game's (item_catalog; grinders 'Grinder C+5' ..., ItemGeneralText group 34), else its board's without '[B] '. How many can be made (131B kind 2 +0x5E, 823E9A20, read by the window as 82385B90): each material's count in the mag's storage over what one takes (short: -10), weapon/shield/disk boards 1, else at most the board's uses left (board_byte = its uses; the slot's +0x27 counts them, 823E8360, and the board goes when they are spent) and the bag's room (none: -11). 131B kind 1 +0x5E: how many of that material the storage holds (823E95D0). Timer (creator 2026-12-05: 'next thing is settting up the slots and a timer for synthesyzing'): the game's texts (MyRoomText: 'Begin synthesis', 'Cancel synthesis', 'Finished pieces', 'The item should be done in about %d hours.', 'This item is currently being synthesized. This probably needs a little bit more time...', 'Here is the finished item.'). Begin (130F kind 11 = start_kind, window 82378180 state 6 via 82368FE8: +0x32 the choice, +0x38 how many) waits for 130E kind 10 (82384EE0: +0x34 hours, 0-99); the board slot keeps a synthesizing flag (+0x24) and a finish date (+0x2A year, month, day, hour, minute; 823EAC78 adds minutes, at most 0x1734); 131B kind 0 A = synthesizing (1) + 10 when a material is the player's choice (823E8EC0 -> client +0x196 / +0x198); kind 2 B = how many (+0x188, at most 99), C = minutes left (+0x18C, 1-0x1733, 0 = done). Finished pieces asks 130D kind 6 (take_kind; offline 823D08A0: S2C 1310 kind 0 the product, 130E kind 11 slot / its count in storage / room in the bag, 131B kind 3); then 130F kind 13 / 14 takes it to the bag / storage. Cancel: 130F kind 12 (82369068, +0x32 the slot), answered 130E kind 12 (823D04B0). minutes per row: weapons, shields, disks an hour a rank; grinders 15 minutes a step from C; else 15 (the beta has no times of its own; change any row). Partner level (creator 2026-12-05: 'Implement this The game also says a higher-level mag synthesizes faster'; MyRoomText: 'it can take less time if your partner machine has a high level'): each mag level (Storage.MagLevel, the first four stats / 100) takes level_speed_percent off a recipe's minutes, at most level_speed_max_percent; at least 1 minute. [???] slots (creator 2026-12-05: 'Could you setup the other boards aka synthesis items too please'; 26 melee weapons, 6 shields, 6 materials): each material slot has 8 choices (materials[].choices) and the Output row a product per place (outputs: product, rate, element 1-6 = the photon's, rank, minutes). The window asks for them (130F kind 16, offline 823D0B98: S2C 131B kind 4 for each slot x choice, +0x34 = slot*10 + choice, +0x36 a choice byte, item = its code, +0x5C count, +0x5E the storage's; client 823856B8). Picking one (130F kind 3, +0x32 the material slot, +0x48 the item; offline 823EA008) sets the place to the first choice of that item and fills every [???] slot with that place's choice; answered 130E kind 7 (+0x34 the place, 82384C50), 131B kind 2 (the place's product), and for each slot 1310 kind 4 (the choice with the storage's count, 823EA1D8) + 131B kind 1. Element (creator 2026-12-05: 'also setup the elements for the weapons customizable for the weapons that support boards for customizing its element phtons'): an output's element is a row of the game's ElementTbl (element_rows, 823EBF70: the element 1-6, and the made item's element % rolled from five percent/chance pairs, 20/40, 30/30, 40/18, 60/11, 80/1); the game puts them on the item (823DF3C8 item +0x14 = tail +8, 823DF480 +0x15 = tail +9). Ban fire, Ray ice, Zon lightning, Di ground, Gra light, Megi dark (sheets/elements.json numbers); plain Photon none. Rolled at Begin, kept with the job, put on the made weapon or line (BagItem.Element / ElementPercent). Take out item (creator 2026-12-05: 'are any of them done with synthesis so that way I can use Take Out Item'): the list (82362628) is the room data's board box (1327 +0x104, client room+0x262C, swapped 82214910) slots whose u16 +0x22 has bit 0 (room_synthesizing_at) - the server never set it, so the list was empty; picking one sends 130F kind 7 (take_pick_kind, 82368EC0: +0x38 the slot; offline 823CF418 answers nothing); Take out needs the slot's 130E kind 11 (room in storage / bag, 823862A0) which the offline server sends per slot with the synthesis data (823D0AA0 -> 823D0408); online (82716BA0) the game counts no time itself (823859B0, 82384FC8 give 0), so the server decides: an unfinished slot gets 0 room (the game says the bag and storage are full). After 'went well' the choices are bag (13), storage (14) or discard (130F kind 15, discard_kind, offline 823CF630). Result (creator 2026-12-05: 'there is a success sound effect and a failed sound. Map the correct one'): Finished pieces' 131B kind 3 +0x32 goes to the manager +0x744 (82385880), read by 82385E58 in the take-out window (8237A2B8 state 6): 0 = 'It looks like it went well!' (7/18, the success sound), anything else '...I'm sorry, that didn't work.' (7/19, the fail sound); the offline server sends 0 (823D08A0 -> 823CFFA0 with 823EA2D8's 0). 0.6.262-0.6.268 sent 1 (fail). take_success 0.",
  "select_kind": 6,
  "material_kind": 3,
  "make_kinds": [
@@ -5496,7 +5496,7 @@
    "row": 20,
    "board_byte": 1,
    "product": "01090003",
-   "product_name": "HarisenBattleFan",
+   "product_name": "Harisen Battle Fan",
    "rate": 90,
    "rank": 5,
    "minutes": 300,
@@ -5697,7 +5697,7 @@
    "outputs": [
     {
      "product": "01090003",
-     "name": "HarisenBattleFan",
+     "name": "Harisen Battle Fan",
      "rate": 90,
      "element": 1,
      "rank": 5,
@@ -5705,7 +5705,7 @@
     },
     {
      "product": "01090003",
-     "name": "HarisenBattleFan",
+     "name": "Harisen Battle Fan",
      "rate": 90,
      "element": 2,
      "rank": 5,
@@ -5713,7 +5713,7 @@
     },
     {
      "product": "01090003",
-     "name": "HarisenBattleFan",
+     "name": "Harisen Battle Fan",
      "rate": 90,
      "element": 3,
      "rank": 5,
@@ -5721,7 +5721,7 @@
     },
     {
      "product": "01090003",
-     "name": "HarisenBattleFan",
+     "name": "Harisen Battle Fan",
      "rate": 90,
      "element": 4,
      "rank": 5,
@@ -5729,7 +5729,7 @@
     },
     {
      "product": "01090003",
-     "name": "HarisenBattleFan",
+     "name": "Harisen Battle Fan",
      "rate": 90,
      "element": 5,
      "rank": 5,
@@ -5737,7 +5737,7 @@
     },
     {
      "product": "01090003",
-     "name": "HarisenBattleFan",
+     "name": "Harisen Battle Fan",
      "rate": 90,
      "element": 6,
      "rank": 5,
@@ -5745,7 +5745,7 @@
     },
     {
      "product": "01090003",
-     "name": "HarisenBattleFan",
+     "name": "Harisen Battle Fan",
      "rate": 90,
      "element": 0,
      "rank": 5,
@@ -5753,7 +5753,7 @@
     },
     {
      "product": "01090003",
-     "name": "HarisenBattleFan",
+     "name": "Harisen Battle Fan",
      "rate": 75,
      "element": 0,
      "rank": 5,
@@ -6588,7 +6588,7 @@
    "row": 24,
    "board_byte": 1,
    "product": "01060003",
-   "product_name": "Duo HarisenFans",
+   "product_name": "Twin Harisen Fans",
    "rate": 90,
    "rank": 5,
    "minutes": 300,
@@ -6789,7 +6789,7 @@
    "outputs": [
     {
      "product": "01060003",
-     "name": "Duo HarisenFans",
+     "name": "Twin Harisen Fans",
      "rate": 90,
      "element": 1,
      "rank": 5,
@@ -6797,7 +6797,7 @@
     },
     {
      "product": "01060003",
-     "name": "Duo HarisenFans",
+     "name": "Twin Harisen Fans",
      "rate": 90,
      "element": 2,
      "rank": 5,
@@ -6805,7 +6805,7 @@
     },
     {
      "product": "01060003",
-     "name": "Duo HarisenFans",
+     "name": "Twin Harisen Fans",
      "rate": 90,
      "element": 3,
      "rank": 5,
@@ -6813,7 +6813,7 @@
     },
     {
      "product": "01060003",
-     "name": "Duo HarisenFans",
+     "name": "Twin Harisen Fans",
      "rate": 90,
      "element": 4,
      "rank": 5,
@@ -6821,7 +6821,7 @@
     },
     {
      "product": "01060003",
-     "name": "Duo HarisenFans",
+     "name": "Twin Harisen Fans",
      "rate": 90,
      "element": 5,
      "rank": 5,
@@ -6829,7 +6829,7 @@
     },
     {
      "product": "01060003",
-     "name": "Duo HarisenFans",
+     "name": "Twin Harisen Fans",
      "rate": 90,
      "element": 6,
      "rank": 5,
@@ -6837,7 +6837,7 @@
     },
     {
      "product": "01060003",
-     "name": "Duo HarisenFans",
+     "name": "Twin Harisen Fans",
      "rate": 90,
      "element": 0,
      "rank": 5,
@@ -6845,7 +6845,7 @@
     },
     {
      "product": "01060003",
-     "name": "Duo HarisenFans",
+     "name": "Twin Harisen Fans",
      "rate": 75,
      "element": 0,
      "rank": 5,
@@ -9010,7 +9010,7 @@
    "row": 12,
    "board_byte": 1,
    "product": "010e0600",
-   "product_name": "Assassin",
+   "product_name": "Assasin",
    "rate": 80,
    "rank": 4,
    "minutes": 240,
@@ -9131,7 +9131,7 @@
    "outputs": [
     {
      "product": "010e0600",
-     "name": "Assassin",
+     "name": "Assasin",
      "rate": 80,
      "element": 0,
      "rank": 4,
@@ -9997,7 +9997,7 @@
    "row": 19,
    "board_byte": 1,
    "product": "01130003",
-   "product_name": "Real Twin H.gun",
+   "product_name": "Twin Real Handgun",
    "rate": 99,
    "rank": 3,
    "minutes": 180,
@@ -10058,7 +10058,7 @@
    "outputs": [
     {
      "product": "01130003",
-     "name": "Real Twin H.gun",
+     "name": "Twin Real Handgun",
      "rate": 99,
      "element": 0,
      "rank": 3,
@@ -13441,7 +13441,7 @@
    "row": 15,
    "board_byte": 1,
    "product": "0f010400",
-   "product_name": "Grinder C",
+   "product_name": "Grinder C+5",
    "rate": 10,
    "rank": 9,
    "minutes": 15,
@@ -13502,7 +13502,7 @@
    "outputs": [
     {
      "product": "0f010400",
-     "name": "Grinder C",
+     "name": "Grinder C+5",
      "rate": 10,
      "element": 0,
      "rank": 9,
@@ -13518,7 +13518,7 @@
    "row": 16,
    "board_byte": 1,
    "product": "0f010900",
-   "product_name": "Grinder B",
+   "product_name": "Grinder B+5",
    "rate": 8,
    "rank": 10,
    "minutes": 30,
@@ -13579,7 +13579,7 @@
    "outputs": [
     {
      "product": "0f010900",
-     "name": "Grinder B",
+     "name": "Grinder B+5",
      "rate": 8,
      "element": 0,
      "rank": 10,
@@ -13595,7 +13595,7 @@
    "row": 17,
    "board_byte": 1,
    "product": "0f010e00",
-   "product_name": "Grinder A",
+   "product_name": "Grinder A+5",
    "rate": 5,
    "rank": 11,
    "minutes": 45,
@@ -13656,7 +13656,7 @@
    "outputs": [
     {
      "product": "0f010e00",
-     "name": "Grinder A",
+     "name": "Grinder A+5",
      "rate": 5,
      "element": 0,
      "rank": 11,
@@ -13672,7 +13672,7 @@
    "row": 18,
    "board_byte": 1,
    "product": "0f011300",
-   "product_name": "Grinder S",
+   "product_name": "Grinder S+5",
    "rate": 5,
    "rank": 12,
    "minutes": 60,
@@ -13733,7 +13733,7 @@
    "outputs": [
     {
      "product": "0f011300",
-     "name": "Grinder S",
+     "name": "Grinder S+5",
      "rate": 5,
      "element": 0,
      "rank": 12,
@@ -13749,7 +13749,7 @@
    "row": 19,
    "board_byte": 3,
    "product": "03030200",
-   "product_name": "Koltova Juice",
+   "product_name": "Un-named item",
    "rate": 100,
    "rank": 0,
    "minutes": 15,
@@ -13810,7 +13810,7 @@
    "outputs": [
     {
      "product": "03030200",
-     "name": "Koltova Juice",
+     "name": "Un-named item",
      "rate": 100,
      "element": 0,
      "rank": 0,
@@ -13826,7 +13826,7 @@
    "row": 20,
    "board_byte": 3,
    "product": "03030000",
-   "product_name": "Fruit Juice",
+   "product_name": "Un-named item",
    "rate": 100,
    "rank": 0,
    "minutes": 15,
@@ -13887,7 +13887,7 @@
    "outputs": [
     {
      "product": "03030000",
-     "name": "Fruit Juice",
+     "name": "Un-named item",
      "rate": 100,
      "element": 0,
      "rank": 0,
@@ -13903,7 +13903,7 @@
    "row": 21,
    "board_byte": 3,
    "product": "03031000",
-   "product_name": "Koltova Sandwich",
+   "product_name": "Un-named item",
    "rate": 100,
    "rank": 0,
    "minutes": 15,
@@ -13964,7 +13964,7 @@
    "outputs": [
     {
      "product": "03031000",
-     "name": "Koltova Sandwich",
+     "name": "Un-named item",
      "rate": 100,
      "element": 0,
      "rank": 0,
@@ -13980,7 +13980,7 @@
    "row": 22,
    "board_byte": 3,
    "product": "03030c00",
-   "product_name": "Kree Mpuff",
+   "product_name": "Un-named item",
    "rate": 100,
    "rank": 0,
    "minutes": 15,
@@ -14041,7 +14041,7 @@
    "outputs": [
     {
      "product": "03030c00",
-     "name": "Kree Mpuff",
+     "name": "Un-named item",
      "rate": 100,
      "element": 0,
      "rank": 0,
@@ -14057,7 +14057,7 @@
    "row": 23,
    "board_byte": 3,
    "product": "03030b00",
-   "product_name": "Ice Candy",
+   "product_name": "Un-named item",
    "rate": 100,
    "rank": 0,
    "minutes": 15,
@@ -14118,7 +14118,7 @@
    "outputs": [
     {
      "product": "03030b00",
-     "name": "Ice Candy",
+     "name": "Un-named item",
      "rate": 100,
      "element": 0,
      "rank": 0,
@@ -14134,7 +14134,7 @@
    "row": 24,
    "board_byte": 3,
    "product": "03030f00",
-   "product_name": "Puyopuyo Drop",
+   "product_name": "Un-named item",
    "rate": 100,
    "rank": 0,
    "minutes": 15,
@@ -14195,7 +14195,7 @@
    "outputs": [
     {
      "product": "03030f00",
-     "name": "Puyopuyo Drop",
+     "name": "Un-named item",
      "rate": 100,
      "element": 0,
      "rank": 0,
@@ -14211,7 +14211,7 @@
    "row": 25,
    "board_byte": 3,
    "product": "03030d00",
-   "product_name": "Shield Gum",
+   "product_name": "Un-named item",
    "rate": 100,
    "rank": 0,
    "minutes": 15,
@@ -14272,7 +14272,7 @@
    "outputs": [
     {
      "product": "03030d00",
-     "name": "Shield Gum",
+     "name": "Un-named item",
      "rate": 100,
      "element": 0,
      "rank": 0,
@@ -14288,7 +14288,7 @@
    "row": 26,
    "board_byte": 3,
    "product": "03031700",
-   "product_name": "Star Drop",
+   "product_name": "Un-named item",
    "rate": 100,
    "rank": 0,
    "minutes": 15,
@@ -14349,7 +14349,7 @@
    "outputs": [
     {
      "product": "03031700",
-     "name": "Star Drop",
+     "name": "Un-named item",
      "rate": 100,
      "element": 0,
      "rank": 0,
@@ -14365,7 +14365,7 @@
    "row": 27,
    "board_byte": 3,
    "product": "03031600",
-   "product_name": "Perori Mate",
+   "product_name": "Un-named item",
    "rate": 100,
    "rank": 0,
    "minutes": 15,
@@ -14426,7 +14426,7 @@
    "outputs": [
     {
      "product": "03031600",
-     "name": "Perori Mate",
+     "name": "Un-named item",
      "rate": 100,
      "element": 0,
      "rank": 0,
@@ -14442,7 +14442,7 @@
    "row": 28,
    "board_byte": 3,
    "product": "03031900",
-   "product_name": "Bruce's Ointment",
+   "product_name": "Un-named item",
    "rate": 100,
    "rank": 0,
    "minutes": 15,
@@ -14503,7 +14503,7 @@
    "outputs": [
     {
      "product": "03031900",
-     "name": "Bruce's Ointment",
+     "name": "Un-named item",
      "rate": 100,
      "element": 0,
      "rank": 0,
@@ -14519,7 +14519,7 @@
    "row": 29,
    "board_byte": 3,
    "product": "03031a00",
-   "product_name": "Knuckles Gum",
+   "product_name": "Un-named item",
    "rate": 100,
    "rank": 0,
    "minutes": 15,
@@ -14580,7 +14580,7 @@
    "outputs": [
     {
      "product": "03031a00",
-     "name": "Knuckles Gum",
+     "name": "Un-named item",
      "rate": 100,
      "element": 0,
      "rank": 0,
@@ -14596,7 +14596,7 @@
    "row": 30,
    "board_byte": 3,
    "product": "03031b00",
-   "product_name": "Amy Gum",
+   "product_name": "Un-named item",
    "rate": 100,
    "rank": 0,
    "minutes": 15,
@@ -14657,7 +14657,7 @@
    "outputs": [
     {
      "product": "03031b00",
-     "name": "Amy Gum",
+     "name": "Un-named item",
      "rate": 100,
      "element": 0,
      "rank": 0,
@@ -14673,7 +14673,7 @@
    "row": 31,
    "board_byte": 3,
    "product": "03031c00",
-   "product_name": "Tails Gum",
+   "product_name": "Un-named item",
    "rate": 100,
    "rank": 0,
    "minutes": 15,
@@ -14734,7 +14734,7 @@
    "outputs": [
     {
      "product": "03031c00",
-     "name": "Tails Gum",
+     "name": "Un-named item",
      "rate": 100,
      "element": 0,
      "rank": 0,
@@ -14750,7 +14750,7 @@
    "row": 0,
    "board_byte": 10,
    "product": "07080100",
-   "product_name": "Ore C. 1→2☆",
+   "product_name": "Wenceline",
    "rate": 100,
    "rank": 0,
    "minutes": 15,
@@ -14811,7 +14811,7 @@
    "outputs": [
     {
      "product": "07080100",
-     "name": "Ore C. 1→2☆",
+     "name": "Wenceline",
      "rate": 100,
      "element": 0,
      "rank": 0,
@@ -14827,7 +14827,7 @@
    "row": 1,
    "board_byte": 10,
    "product": "07080200",
-   "product_name": "Ore C. 2→3☆",
+   "product_name": "Aporaline",
    "rate": 100,
    "rank": 0,
    "minutes": 15,
@@ -14888,7 +14888,7 @@
    "outputs": [
     {
      "product": "07080200",
-     "name": "Ore C. 2→3☆",
+     "name": "Aporaline",
      "rate": 100,
      "element": 0,
      "rank": 0,
@@ -14904,7 +14904,7 @@
    "row": 2,
    "board_byte": 10,
    "product": "07080300",
-   "product_name": "Ore C. 3→4☆",
+   "product_name": "Dianaline",
    "rate": 100,
    "rank": 0,
    "minutes": 15,
@@ -14965,7 +14965,7 @@
    "outputs": [
     {
      "product": "07080300",
-     "name": "Ore C. 3→4☆",
+     "name": "Dianaline",
      "rate": 100,
      "element": 0,
      "rank": 0,
@@ -14981,7 +14981,7 @@
    "row": 3,
    "board_byte": 10,
    "product": "07080400",
-   "product_name": "Ore C. 4→5☆",
+   "product_name": "Marseline",
    "rate": 100,
    "rank": 0,
    "minutes": 15,
@@ -15042,7 +15042,7 @@
    "outputs": [
     {
      "product": "07080400",
-     "name": "Ore C. 4→5☆",
+     "name": "Marseline",
      "rate": 100,
      "element": 0,
      "rank": 0,
@@ -15058,7 +15058,7 @@
    "row": 4,
    "board_byte": 10,
    "product": "07080500",
-   "product_name": "Ore C. 5→6☆",
+   "product_name": "Upteline",
    "rate": 100,
    "rank": 0,
    "minutes": 15,
@@ -15119,7 +15119,7 @@
    "outputs": [
     {
      "product": "07080500",
-     "name": "Ore C. 5→6☆",
+     "name": "Upteline",
      "rate": 100,
      "element": 0,
      "rank": 0,
@@ -15135,7 +15135,7 @@
    "row": 5,
    "board_byte": 10,
    "product": "07080600",
-   "product_name": "Ore C. 6→7☆",
+   "product_name": "Kerseline",
    "rate": 100,
    "rank": 0,
    "minutes": 15,
@@ -15196,7 +15196,7 @@
    "outputs": [
     {
      "product": "07080600",
-     "name": "Ore C. 6→7☆",
+     "name": "Kerseline",
      "rate": 100,
      "element": 0,
      "rank": 0,
@@ -15212,7 +15212,7 @@
    "row": 6,
    "board_byte": 10,
    "product": "07080700",
-   "product_name": "Ore C. 7→8☆",
+   "product_name": "Vestaline",
    "rate": 100,
    "rank": 0,
    "minutes": 15,
@@ -15273,7 +15273,7 @@
    "outputs": [
     {
      "product": "07080700",
-     "name": "Ore C. 7→8☆",
+     "name": "Vestaline",
      "rate": 100,
      "element": 0,
      "rank": 0,
@@ -15289,7 +15289,7 @@
    "row": 7,
    "board_byte": 10,
    "product": "07020100",
-   "product_name": "Metal conv. C→B",
+   "product_name": "Peparian",
    "rate": 100,
    "rank": 0,
    "minutes": 15,
@@ -15430,7 +15430,7 @@
    "outputs": [
     {
      "product": "07020100",
-     "name": "Metal conv. C→B",
+     "name": "Peparian",
      "rate": 100,
      "element": 0,
      "rank": 0,
@@ -15478,7 +15478,7 @@
    "row": 8,
    "board_byte": 10,
    "product": "07020200",
-   "product_name": "Metal conv. B→A",
+   "product_name": "Slaterian",
    "rate": 100,
    "rank": 0,
    "minutes": 15,
@@ -15619,7 +15619,7 @@
    "outputs": [
     {
      "product": "07020200",
-     "name": "Metal conv. B→A",
+     "name": "Slaterian",
      "rate": 100,
      "element": 0,
      "rank": 0,
@@ -15667,7 +15667,7 @@
    "row": 9,
    "board_byte": 10,
    "product": "07020300",
-   "product_name": "Metal conv. A→S",
+   "product_name": "Cladorian",
    "rate": 100,
    "rank": 0,
    "minutes": 15,
@@ -15808,7 +15808,7 @@
    "outputs": [
     {
      "product": "07020300",
-     "name": "Metal conv. A→S",
+     "name": "Cladorian",
      "rate": 100,
      "element": 0,
      "rank": 0,
@@ -15856,7 +15856,7 @@
    "row": 10,
    "board_byte": 10,
    "product": "07100100",
-   "product_name": "Wood conv. C→B",
+   "product_name": "Par Ash",
    "rate": 100,
    "rank": 0,
    "minutes": 15,
@@ -15957,7 +15957,7 @@
    "outputs": [
     {
      "product": "07100100",
-     "name": "Wood conv. C→B",
+     "name": "Par Ash",
      "rate": 100,
      "element": 0,
      "rank": 0,
@@ -15989,7 +15989,7 @@
    "row": 11,
    "board_byte": 10,
    "product": "07100200",
-   "product_name": "Wood conv. B→A",
+   "product_name": "Par Ebon",
    "rate": 100,
    "rank": 0,
    "minutes": 15,
@@ -16090,7 +16090,7 @@
    "outputs": [
     {
      "product": "07100200",
-     "name": "Wood conv. B→A",
+     "name": "Par Ebon",
      "rate": 100,
      "element": 0,
      "rank": 0,
@@ -16122,7 +16122,7 @@
    "row": 12,
    "board_byte": 10,
    "product": "07100900",
-   "product_name": "Wood conv. A→S",
+   "product_name": "Kubara Wood",
    "rate": 100,
    "rank": 0,
    "minutes": 15,
@@ -16223,7 +16223,7 @@
    "outputs": [
     {
      "product": "07100900",
-     "name": "Wood conv. A→S",
+     "name": "Kubara Wood",
      "rate": 100,
      "element": 0,
      "rank": 0,
@@ -16231,7 +16231,7 @@
     },
     {
      "product": "07100900",
-     "name": "Wood conv. A→S",
+     "name": "Kubara Wood",
      "rate": 100,
      "element": 0,
      "rank": 0,
@@ -16239,7 +16239,7 @@
     },
     {
      "product": "07100900",
-     "name": "Wood conv. A→S",
+     "name": "Kubara Wood",
      "rate": 100,
      "element": 0,
      "rank": 0,
@@ -16495,5 +16495,6 @@
  ],
  "take_pick_kind": 7,
  "discard_kind": 15,
- "room_synthesizing_at": 34
+ "room_synthesizing_at": 34,
+ "take_success": 0
 }

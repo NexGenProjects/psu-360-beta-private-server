@@ -7,7 +7,7 @@ import os, struct
 
 MAKERS = ['ItemWeapon01GRM', 'ItemWeapon02CON', 'ItemWeapon03TNR', 'WItemWeapon04KBR']   # weapon code byte 3
 # group of ItemGeneralText or ItemAbilityText by the first two bytes of the code
-GENERAL = {0x0301: 16, 0x0302: 17, 0x0C01: 20, 0x0C02: 21, 0x0F01: 18, 0x0B01: 22}
+GENERAL = {0x0301: 16, 0x0302: 17, 0x0C01: 20, 0x0C02: 21, 0x0F01: 34, 0x0B01: 22}      # 0F01 grinders: group 34 by code[2] (Grinder C+1 ... S+5; +6-+10 named there too, no items) - 18 was the drinks (creator 2026-12-05)
 ART_FIRST = {4: 0, 5: 13, 6: 23}      # skills (by weapon family), bullets (by gun family from 14), technics (fire, ice, lightning, ground, light, dark)
 
 

@@ -1727,7 +1727,7 @@ namespace PsuServer.Servers
             s.Conn.Send(counts);
             var code = new byte[BoardBytes]; W.U32Be(code, 4, job.Product);      // +0x40 the code, in a bag entry's byte order like every 131B item
             string productName = job.Output?.Name ?? recipe.ProductName;
-            s.Conn.Send(SynthSlot.Build(s.Lid, s.Gid, SynthNameKind, 1, 0, 0, 0, code, 0, 0, 0, NameOf(productName)));
+            s.Conn.Send(SynthSlot.Build(s.Lid, s.Gid, SynthNameKind, (ushort)Synthesis.TakeSuccess, 0, 0, 0, code, 0, 0, 0, NameOf(productName)));      // +0x32: 0 = went well (success sound)
             var full = BagFile.FullDetail(job.Product, productName, job.Element, job.ElementPercent);
             s.Conn.Send(SynthInfo.Build(s.Lid, s.Gid, R.Bytes(full, 0, 48), R.Bytes(full, 48, 24)));
             Log.Info(c.Name + " opened the finished pieces of slot " + slot + ": " + productName + (job.Element > 0 ? " (" + ElementName(job.Element) + " " + job.ElementPercent + "%)" : "") + " x" + job.Count);

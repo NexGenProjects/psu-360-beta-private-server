@@ -6413,8 +6413,8 @@
   {
    "id": "item-0f010000",
    "item": "0f010000",
-   "name": "Fruit Juice",
-   "folder": "Consumables - Drinks",
+   "name": "Grinder C+1",
+   "folder": "Consumables - Grinders",
    "price": 300,
    "sell": 14,
    "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
@@ -6422,8 +6422,8 @@
   {
    "id": "item-0f010100",
    "item": "0f010100",
-   "name": "Mixed Juice",
-   "folder": "Consumables - Drinks",
+   "name": "Grinder C+2",
+   "folder": "Consumables - Grinders",
    "price": 800,
    "sell": 39,
    "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
@@ -6431,8 +6431,8 @@
   {
    "id": "item-0f010200",
    "item": "0f010200",
-   "name": "Koltova Juice",
-   "folder": "Consumables - Drinks",
+   "name": "Grinder C+3",
+   "folder": "Consumables - Grinders",
    "price": 1500,
    "sell": 74,
    "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
@@ -6440,8 +6440,8 @@
   {
    "id": "item-0f010300",
    "item": "0f010300",
-   "name": "Groovy Juice",
-   "folder": "Consumables - Drinks",
+   "name": "Grinder C+4",
+   "folder": "Consumables - Grinders",
    "price": 5000,
    "sell": 249,
    "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
@@ -6449,8 +6449,8 @@
   {
    "id": "item-0f010400",
    "item": "0f010400",
-   "name": "Chocolat",
-   "folder": "Consumables - Drinks",
+   "name": "Grinder C+5",
+   "folder": "Consumables - Grinders",
    "price": 10000,
    "sell": 499,
    "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
@@ -6458,8 +6458,8 @@
   {
    "id": "item-0f010500",
    "item": "0f010500",
-   "name": "Gourmet Chocolat",
-   "folder": "Consumables - Drinks",
+   "name": "Grinder B+1",
+   "folder": "Consumables - Grinders",
    "price": 3000,
    "sell": 149,
    "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
@@ -6467,8 +6467,8 @@
   {
    "id": "item-0f010600",
    "item": "0f010600",
-   "name": "Fruitcake",
-   "folder": "Consumables - Drinks",
+   "name": "Grinder B+2",
+   "folder": "Consumables - Grinders",
    "price": 6000,
    "sell": 299,
    "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
@@ -6476,8 +6476,8 @@
   {
    "id": "item-0f010700",
    "item": "0f010700",
-   "name": "Gourmet Cake",
-   "folder": "Consumables - Drinks",
+   "name": "Grinder B+3",
+   "folder": "Consumables - Grinders",
    "price": 10000,
    "sell": 499,
    "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
@@ -6485,8 +6485,8 @@
   {
    "id": "item-0f010800",
    "item": "0f010800",
-   "name": "Homemade Cake",
-   "folder": "Consumables - Drinks",
+   "name": "Grinder B+4",
+   "folder": "Consumables - Grinders",
    "price": 15000,
    "sell": 749,
    "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
@@ -6494,8 +6494,8 @@
   {
    "id": "item-0f010900",
    "item": "0f010900",
-   "name": "Milkina Candy",
-   "folder": "Consumables - Drinks",
+   "name": "Grinder B+5",
+   "folder": "Consumables - Grinders",
    "price": 30000,
    "sell": 1499,
    "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
@@ -6503,8 +6503,8 @@
   {
    "id": "item-0f010a00",
    "item": "0f010a00",
-   "name": "Specina Candy",
-   "folder": "Consumables - Drinks",
+   "name": "Grinder A+1",
+   "folder": "Consumables - Grinders",
    "price": 5000,
    "sell": 249,
    "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
@@ -6512,8 +6512,8 @@
   {
    "id": "item-0f010b00",
    "item": "0f010b00",
-   "name": "Ice Candy",
-   "folder": "Consumables - Drinks",
+   "name": "Grinder A+2",
+   "folder": "Consumables - Grinders",
    "price": 10000,
    "sell": 499,
    "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
@@ -6521,8 +6521,8 @@
   {
    "id": "item-0f010c00",
    "item": "0f010c00",
-   "name": "Kree Mpuff",
-   "folder": "Consumables - Drinks",
+   "name": "Grinder A+3",
+   "folder": "Consumables - Grinders",
    "price": 15000,
    "sell": 749,
    "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
@@ -6530,8 +6530,8 @@
   {
    "id": "item-0f010d00",
    "item": "0f010d00",
-   "name": "Shield Gum",
-   "folder": "Consumables - Drinks",
+   "name": "Grinder A+4",
+   "folder": "Consumables - Grinders",
    "price": 30000,
    "sell": 1499,
    "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
@@ -6539,8 +6539,8 @@
   {
    "id": "item-0f010e00",
    "item": "0f010e00",
-   "name": "Tear of Light",
-   "folder": "Consumables - Drinks",
+   "name": "Grinder A+5",
+   "folder": "Consumables - Grinders",
    "price": 45000,
    "sell": 2249,
    "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
@@ -6548,8 +6548,8 @@
   {
    "id": "item-0f010f00",
    "item": "0f010f00",
-   "name": "Puyopuyo Drop",
-   "folder": "Consumables - Drinks",
+   "name": "Grinder S+1",
+   "folder": "Consumables - Grinders",
    "price": 8000,
    "sell": 399,
    "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
@@ -6557,8 +6557,8 @@
   {
    "id": "item-0f011000",
    "item": "0f011000",
-   "name": "Koltova Sandwich",
-   "folder": "Consumables - Drinks",
+   "name": "Grinder S+2",
+   "folder": "Consumables - Grinders",
    "price": 16000,
    "sell": 799,
    "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
@@ -6566,8 +6566,8 @@
   {
    "id": "item-0f011100",
    "item": "0f011100",
-   "name": "Koltova Noodles",
-   "folder": "Consumables - Drinks",
+   "name": "Grinder S+3",
+   "folder": "Consumables - Grinders",
    "price": 32000,
    "sell": 1599,
    "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
@@ -6575,8 +6575,8 @@
   {
    "id": "item-0f011200",
    "item": "0f011200",
-   "name": "Ollaka Roll",
-   "folder": "Consumables - Drinks",
+   "name": "Grinder S+4",
+   "folder": "Consumables - Grinders",
    "price": 60000,
    "sell": 2999,
    "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
@@ -6584,8 +6584,8 @@
   {
    "id": "item-0f011300",
    "item": "0f011300",
-   "name": "Grilled Hot Dog",
-   "folder": "Consumables - Drinks",
+   "name": "Grinder S+5",
+   "folder": "Consumables - Grinders",
    "price": 80000,
    "sell": 3999,
    "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"

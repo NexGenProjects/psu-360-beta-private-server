@@ -2,8 +2,8 @@
 The game's synthesis table (823EC130 -> 823EB218) reads <Kind>Param / Output / Material1-4.ynr for the nine board kinds, by the board's
 code[1] - 1 (0D01 WpnKnock ... 0D09 Goods). In each .ynr the rows start at 0x14: Param 5 bytes (board code, its byte 823EBBE8), Output
 0xA4 (4 bytes, then 8 products of 0x14: code, +8 its rate byte 823EBB78, +0xC an element row, +0x10 its rank), MaterialN 0x44 (u32 kind 823EBE08: 2 = from this table,
-1 = the player's choice; then 8 choices of 8: code, u16 count 823EBC88 / 823EBD60). Names from sheets/item_catalog.json; a product is named
-as its board without '[B] ' (the catalog's 0F01 names belong to other items).
+1 = the player's choice; then 8 choices of 8: code, u16 count 823EBC88 / 823EBD60). Names from sheets/item_catalog.json (grinders from ItemGeneralText group 34 since 2026-12-05: Grinder C+5 ...); a product
+the catalog doesn't name is named as its board without '[B] '.
 usage: python -I tools/synthesis.py <xf_BoardParam.nbl>"""
 import json, os, re, struct, subprocess, sys, tempfile
 
@@ -57,10 +57,10 @@ def main(nbl):
                     break
                 ork = struct.unpack_from('>I', e, 0x10)[0]
                 omin = ork * 60 if kind_byte <= 4 or kind_byte == 7 else (max(1, ork - 8) * 15 if oc.startswith('0f') else 15)
-                outputs.append({'product': oc, 'name': (names.get(board, '').replace('[B] ', '', 1) if oc == product else '') or names.get(oc, ''),
+                outputs.append({'product': oc, 'name': names.get(oc, '') or (names.get(board, '').replace('[B] ', '', 1) if oc == product else ''),
                                 'rate': e[8], 'element': struct.unpack_from('>I', e, 0x0C)[0], 'rank': ork, 'minutes': max(1, omin)})
             rows.append({'id': 'synth-' + board, 'board': board, 'board_name': names.get(board, ''), 'table': kind, 'row': i,
-                         'board_byte': prow[4], 'product': product, 'product_name': names.get(board, '').replace('[B] ', '', 1) or names.get(product, ''), 'rate': rate, 'rank': rank, 'minutes': max(1, minutes),
+                         'board_byte': prow[4], 'product': product, 'product_name': names.get(product, '') or names.get(board, '').replace('[B] ', '', 1), 'rate': rate, 'rank': rank, 'minutes': max(1, minutes),
                          'materials': materials, 'outputs': outputs})
     # ElementTbl.ynr (823EBF70): rows of 0xB from +0x10, numbered from 1 (an Output entry's +0xC names one): the element (1-6), then five
     # (percent, chance in 100) pairs the made item's element % is rolled from; a row of 00 00 'd' ends it

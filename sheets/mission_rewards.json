@@ -135,7 +135,7 @@
       "mission": "mad-creatures",
       "rank": "S",
       "item": "0f011000",
-      "name": "Koltova Sandwich",
+      "name": "Grinder S+2",
       "source": "re-psupedia Mad_Creatures: what the meadow's boxes give (Koltova Sandwich, Fruit Juice, Koltova Juice, Kubara Wood, Sunflower); a starting set to change on the chart"
     },
     {
@@ -143,7 +143,7 @@
       "mission": "mad-creatures",
       "rank": "S",
       "item": "0f010200",
-      "name": "Koltova Juice",
+      "name": "Grinder C+3",
       "source": "re-psupedia Mad_Creatures: what the meadow's boxes give (Koltova Sandwich, Fruit Juice, Koltova Juice, Kubara Wood, Sunflower); a starting set to change on the chart"
     },
     {
@@ -167,7 +167,7 @@
       "mission": "mad-creatures",
       "rank": "A",
       "item": "0f010200",
-      "name": "Koltova Juice",
+      "name": "Grinder C+3",
       "source": "re-psupedia Mad_Creatures: what the meadow's boxes give (Koltova Sandwich, Fruit Juice, Koltova Juice, Kubara Wood, Sunflower); a starting set to change on the chart"
     },
     {
@@ -175,7 +175,7 @@
       "mission": "mad-creatures",
       "rank": "A",
       "item": "0f010000",
-      "name": "Fruit Juice",
+      "name": "Grinder C+1",
       "source": "re-psupedia Mad_Creatures: what the meadow's boxes give (Koltova Sandwich, Fruit Juice, Koltova Juice, Kubara Wood, Sunflower); a starting set to change on the chart"
     },
     {
@@ -199,7 +199,7 @@
       "mission": "mad-creatures",
       "rank": "B",
       "item": "0f010000",
-      "name": "Fruit Juice",
+      "name": "Grinder C+1",
       "source": "re-psupedia Mad_Creatures: what the meadow's boxes give (Koltova Sandwich, Fruit Juice, Koltova Juice, Kubara Wood, Sunflower); a starting set to change on the chart"
     },
     {
@@ -223,7 +223,7 @@
       "mission": "mad-creatures",
       "rank": "C",
       "item": "0f010000",
-      "name": "Fruit Juice",
+      "name": "Grinder C+1",
       "source": "re-psupedia Mad_Creatures: what the meadow's boxes give (Koltova Sandwich, Fruit Juice, Koltova Juice, Kubara Wood, Sunflower); a starting set to change on the chart"
     },
     {
