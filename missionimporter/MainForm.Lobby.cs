@@ -1,14 +1,14 @@
-using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Drawing.Text;
-using System.Linq;
-using System.Windows.Forms;
+using System;                              // Core CLR types (Action, EventArgs, Math, StringComparison)
+using System.Collections.Generic;          // List<T> for tracking Mission-mode vs Lobby-mode controls and toolbar items
+using System.Drawing;                      // GDI+ Font and Color constants for dark-theme labels and lock icons
+using System.Drawing.Text;                 // InstalledFontCollection check for emoji padlock glyph availability
+using System.Linq;                         // LINQ queries over LobbyData.Things, Lobbies, and Mission counters
+using System.Windows.Forms;                // WinForms Panel, ListBox, PropertyGrid, Button, and MessageBox dialogs
 
 namespace MissionImporter
 {
     /// <summary>
-    /// The Lobby editor (Change mode, creator 2026-11-21): pick a lobby, see it from above with its counters, shop clerks and people; place
+    /// The Lobby editor (Change mode, 2026-11-21): pick a lobby, see it from above with its counters, shop clerks and people; place
     /// NPCs and new mission counters (Place: NPC / Counter, then click), move and turn anything that isn't a mission's own, and Save to MongoDB.
     /// The server takes them from its next start (server/Data/LobbyEdits.cs).
     /// </summary>
@@ -36,6 +36,7 @@ namespace MissionImporter
         static readonly bool emojiFontAvailable = HasEmojiFont();
         static bool useTextFallback = !emojiFontAvailable;
         static readonly Font emojiLockFont = emojiFontAvailable ? new Font("Segoe UI Emoji", 9.5f) : SystemFonts.DefaultFont;
+        /// <summary>Checks whether an OS emoji font (Segoe UI Emoji / Apple / Noto) is installed for padlock badge rendering.</summary>
         static bool HasEmojiFont()
         {
             try
@@ -47,6 +48,7 @@ namespace MissionImporter
             }
             catch { return false; }
         }
+        /// <summary>Formats a lock badge as either an emoji padlock or plain "Lock"/"Unlock" text depending on OS fallback.</summary>
         static string FormatLockIcon(bool locked) => !useTextFallback && emojiFontAvailable ? (locked ? "🔒" : "🔓") : (locked ? "Lock" : "Unlock");
         static Font LockButtonFont() => !useTextFallback && emojiFontAvailable ? emojiLockFont : SystemFonts.DefaultFont;
         static Panel BuildCoordStrip(out Label lx, out Label ly, out Label lz, out Label lrot)
@@ -72,6 +74,7 @@ namespace MissionImporter
             bar.Controls.Add(lrot);
             return bar;
         }
+        /// <summary>Updates colored X (red), Y (cyan), Z (green), and Rot Y (orange) coordinate readout labels.</summary>
         static void SetCoordLabels(Label lx, Label ly, Label lz, Label lrot, float? x, float? y, float? z, float? rot = null)
         {
             lx.Text = "X: " + (x.HasValue ? x.Value.ToString("0.00") : "--");
@@ -79,6 +82,7 @@ namespace MissionImporter
             lz.Text = "Z: " + (z.HasValue ? z.Value.ToString("0.00") : "--");
             if (lrot != null) lrot.Text = "Rot Y: " + (rot.HasValue ? rot.Value.ToString("0.0") + "°" : "--");
         }
+        /// <summary>Constructs the left lobby list and right entity inspector/action panel shown when switching to Lobby Editor mode.</summary>
         void BuildLobbyPanels(Panel left, Panel right)
         {
             missionLeft.AddRange(left.Controls.Cast<Control>());
@@ -133,6 +137,7 @@ namespace MissionImporter
                     var to = PsuServer.Generated.Zones.Maps.FirstOrDefault(m => m.Id == w.GoesTo);
                     if (to != null) { w.ArriveX = to.X; w.ArriveY = to.Y; w.ArriveZ = to.Z; w.ArriveFacing = to.Dir; }
                 }
+                CaptureGridUndo(lobbyGrid, e);
                 LobbyData.Changed = true;
                 lobbyGrid.Refresh(); FillLobbyThings(); RefreshLobbyLockAndCoords(); sky.Invalidate();
             };
@@ -144,6 +149,7 @@ namespace MissionImporter
                 else if (a == DialogResult.Yes && !SaveLobbies()) e.Cancel = true;
             };
         }
+        /// <summary>Toggles XYZ drag-locking on the currently selected lobby entity.</summary>
         void ToggleLobbyLock()
         {
             var t = (sky.Selected ?? lobbyThings.SelectedItem) as LobbyThing;
@@ -155,6 +161,7 @@ namespace MissionImporter
             sky.Invalidate();
             Say(t.Label + " XYZ coordinates " + (t.Locked ? "locked (" + FormatLockIcon(true) + ")." : "unlocked (" + FormatLockIcon(false) + ")."));
         }
+        /// <summary>Syncs the Lobby Editor lock button state and live X/Y/Z/Rot Y coordinate labels with the selected entity.</summary>
         void RefreshLobbyLockAndCoords()
         {
             var t = (sky.Selected ?? lobbyThings.SelectedItem) as LobbyThing;
@@ -178,6 +185,7 @@ namespace MissionImporter
             }
             RefreshToolbarLockAndCoords();
         }
+        /// <summary>Switches between Mission Editor mode and Lobby Editor mode, swapping side panels and toolbar placement buttons.</summary>
         void SetMode(bool lobby)
         {
             if (lobby && !lobbiesLoaded)
@@ -215,6 +223,7 @@ namespace MissionImporter
             }
         }
         LobbyInfo Lobby => lobbyList.SelectedItem as LobbyInfo;
+        /// <summary>Loads the selected lobby's .nbl map geometry into <see cref="SkyView"/> and refreshes its placed entities.</summary>
         void ShowLobbyMap()
         {
             var l = Lobby;
@@ -228,6 +237,7 @@ namespace MissionImporter
             FillLobbyThings();
             RefreshLobbyLockAndCoords();
         }
+        /// <summary>Populates the right-hand entity list for the currently selected lobby.</summary>
         void FillLobbyThings()
         {
             var l = Lobby;
@@ -239,6 +249,7 @@ namespace MissionImporter
             if (keep != null && lobbyThings.Items.Contains(keep)) lobbyThings.SelectedItem = keep;
             filling = false;
         }
+        /// <summary>Selects a lobby entity in the list, PropertyGrid, and <see cref="SkyView"/>.</summary>
         void SelectLobbyThing(object o)
         {
             sky.Selected = o;
@@ -247,13 +258,16 @@ namespace MissionImporter
             filling = true; lobbyThings.SelectedItem = o; filling = false;
             RefreshLobbyLockAndCoords();
         }
+        /// <summary>Infers the PSU planet/city name (Parum, Neudaiz, or Clyez City) from a lobby place ID.</summary>
         static string CityOf(string place) =>
             place.StartsWith("parum") || place.StartsWith("raffon") ? "Parum" : place.StartsWith("neudaiz") ? "Neudaiz" : "Clyez City";
+        /// <summary>Creates and places a new NPC, Counter, Warp zone, Transporter cube, or Grinder station at the clicked map coordinates.</summary>
         void PlaceInLobby(float x, float y, float z)
         {
             var l = Lobby;
             if (l == null) { Say("Pick a lobby first."); return; }
-            if (MapData.NormalizeHeight) y = 0f;       // Normalize Height ON: spawn at clean Y = 0; OFF: preserve raw floor height
+            PushLobbyUndo();
+            y = MapData.NormalizeY(y);                 // Normalize Height ON: clean near-zero floor noise (< 1e-4) to 0 while keeping elevated floor Y
             LobbyThing made;
             switch (sky.Tool)
             {
@@ -294,6 +308,7 @@ namespace MissionImporter
                  made is WarpExit nw ? " It sends players to " + nw.GoesTo + "'s entrance: pick another place in Goes to, and drag its green arrow there to where they arrive." :
                  made is GrinderStation ? " The grind counter stands in front of the clerk, the way they face." : ""));
         }
+        /// <summary>Deletes the selected custom lobby entity (or restores/explains built-in server objects that cannot be deleted).</summary>
         void DeleteLobbyThing()
         {
             var t = (sky.Selected ?? lobbyThings.SelectedItem) as LobbyThing;
@@ -303,13 +318,14 @@ namespace MissionImporter
                 Say(t is MissionMark ? "That one belongs to its mission: change it in the Mission editor." : "The server's own counters and clerks stay. Put back as the server has it undoes your changes to one.");
                 return;
             }
-            if (t is WarpExit we) LobbyData.Things.Remove(we.Arrival);
             if (t is LobbyCounter lc)
             {
                 var using_ = LobbyData.MissionsAt(lc.Number, AllMissions());
                 if (using_.Count > 0 && MessageBox.Show(this, "Missions list at counter " + lc.Number + ": " + string.Join(", ", using_) + ".\n\nWithout it they have no counter until you pick another one for them. Delete it?",
                         Text, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) return;
             }
+            PushLobbyUndo();
+            if (t is WarpExit we) LobbyData.Things.Remove(we.Arrival);
             LobbyData.Things.Remove(t);
             LobbyData.Changed = true;
             sky.Selected = null; lobbyGrid.SelectedObject = null;
@@ -317,7 +333,7 @@ namespace MissionImporter
             Say(t.Label + " taken out. Server > Save to MongoDB to keep that.");
         }
         /// <summary>
-        /// Edit talk (creator 2026-11-22): what a talking NPC of this lobby says (talk_npcs.json: the GUARDIANS clerk in Guardians Colony 5): greeting,
+        /// Edit talk (2026-11-22): what a talking NPC of this lobby says (talk_npcs.json: the GUARDIANS clerk in Guardians Colony 5): greeting,
         /// choice windows and their choices, lessons, and the lines before a mission list. Server > Save to MongoDB keeps it ("Talk").
         /// </summary>
         void EditTalk()
@@ -356,15 +372,24 @@ namespace MissionImporter
                 return f.ShowDialog(this) == DialogResult.OK && list.SelectedIndex >= 0 ? talkers[list.SelectedIndex] : null;
             }
         }
+        /// <summary>Restores the selected built-in server counter, clerk, warp, or cube back to its original sheet coordinates and properties after Critical confirmation.</summary>
         void RestoreLobbyThing()
         {
             var t = (sky.Selected ?? lobbyThings.SelectedItem) as LobbyThing;
             if (t == null) { Say("Pick one of the server's counters or shop clerks first."); return; }
+            if (t is LobbyNpc || t is LobbyCounter || t is GrinderStation || t is MissionMark || (t is WarpExit we && we.IsNew) || (t is TransporterCube tc && tc.IsNew))
+            {
+                Say("Only the server's own counters and shop clerks have a place to go back to. An NPC or a new counter you made can be deleted.");
+                return;
+            }
+            if (!ConfirmRestoreOriginal()) return;
+            PushLobbyUndo();
             if (!LobbyData.Restore(t)) { Say("Only the server's own counters and shop clerks have a place to go back to. An NPC or a new counter you made can be deleted."); return; }
             LobbyData.Changed = true;
             lobbyGrid.Refresh(); FillLobbyThings(); RefreshLobbyLockAndCoords(); sky.Invalidate();
             Say(t.Label + " is back as the server has it. Server > Save to MongoDB to keep that.");
         }
+        /// <summary>Runs <see cref="LobbyData.Check"/> and optionally displays a summary dialog of any lobby configuration issues.</summary>
         bool CheckLobbies(bool show)
         {
             Validate();
@@ -373,6 +398,7 @@ namespace MissionImporter
             MessageBox.Show(this, string.Join("\n", p.Take(20)) + (p.Count > 20 ? "\n..." : ""), "Lobbies: fix these first", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return false;
         }
+        /// <summary>Validates and writes all Lobby Editor changes to MongoDB &lt;db&gt;-Lobbies and &lt;db&gt;-Shops.</summary>
         bool SaveLobbies()
         {
             if (!CheckLobbies(false)) return false;
