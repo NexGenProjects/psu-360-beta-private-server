@@ -1,11 +1,11 @@
-using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Drawing.Drawing2D;
-using System.Drawing.Imaging;
-using System.IO;
-using System.Linq;
-using NpcViewer;
+using System;                              // Core CLR types (Math, BitConverter, StringComparison)
+using System.Collections.Generic;          // List<T>, Dictionary<K,V>, HashSet<T> for collision triangles, routes, and caches
+using System.Drawing;                      // GDI+ Bitmap, Color, PointF, Pen, and SolidBrush for 2D sky-view rendering
+using System.Drawing.Drawing2D;            // SmoothingMode for anti-aliased collision and route-shape bitmaps
+using System.Drawing.Imaging;              // PixelFormat.Format32bppArgb for off-screen sky-view bitmap caching
+using System.IO;                           // Reading .nbl map archive files from DATA\Scene and Scene2
+using System.Linq;                         // LINQ queries over NBL entries, collision triangles, and obj_param rows
+using NpcViewer;                           // Shared Nbl / Bin big-endian binary readers
 
 namespace MissionImporter
 {
@@ -22,7 +22,7 @@ namespace MissionImporter
         public readonly List<(float X, float Y, float Z, float R)> Route = new List<(float, float, float, float)>();
         public readonly List<string> Objects = new List<string>();
         /// <summary>
-        /// The objects this beta map carries ready to place (creator 2026-11-23: 'read the unique objects that can be placed for each different map file for just the
+        /// The objects this beta map carries ready to place (2026-11-23: 'read the unique objects that can be placed for each different map file for just the
         /// beta files'): its obj_param.ynr rows with the model each shows (entry +0 -> +8 the model's name; a row with no model of its own, a laser wall, +0x10 -> +0xC),
         /// grouped by sheets/map_objects.json. Empty for a PSP map.
         /// </summary>
@@ -61,6 +61,7 @@ namespace MissionImporter
         public float MinX = float.MaxValue, MaxX = float.MinValue, MinZ = float.MaxValue, MaxZ = float.MinValue, MinY = float.MaxValue, MaxY = float.MinValue;
         public string Problem = "";
         public struct Vector3 { public float X, Y, Z; public Vector3(float x, float y, float z) { X = x; Y = y; Z = z; } }
+        /// <summary>In-memory cache of parsed map files keyed by filename without extension.</summary>
         public static readonly Dictionary<string, MapData> Cache = new Dictionary<string, MapData>();
         public static MapData Load(string path)
         {
@@ -96,6 +97,7 @@ namespace MissionImporter
                 var route = nbl.Files.FirstOrDefault(f => f.Name == "LndRoute.rel");
                 if (route != null) m.ReadRoute(nbl.Body, route.Pos, route.Size);
                 m.LoadDoorModels(nbl, beNbl);
+                m.LoadBoxModels(nbl, beNbl);
             }
             catch (Exception e) { m.Problem = e.Message; }
             return Cache[file] = m;
@@ -119,6 +121,7 @@ namespace MissionImporter
             long states = Word(entry + 0x10);           // a laser wall: its look (ob_fxx_all_laser_blue) at +0x10 -> +4 -> +4 -> +0, its plain model at +0x10 -> +0xC
             return At(Word(Word(Word(states + 4) + 4))) ?? At(Word(states + 0xC)) ?? "";
         }
+        /// <summary>Parses collision.ynr vertices and triangles, classifying upward-facing surfaces as walkable floor vs. walls.</summary>
         void ReadCollision(byte[] body, int pos)
         {
             int root = (int)Bin.Be32(body, pos + 8) + pos;
@@ -160,6 +163,7 @@ namespace MissionImporter
                 MaxY = Tris.Where(t => t.Floor).Select(t => Math.Max(t.A.Y, Math.Max(t.B.Y, t.C.Y))).DefaultIfEmpty(0).Max();
             }
         }
+        /// <summary>Parses LndRoute.rel 0x94-byte walking route nodes (+0x84 XYZ position, +0x44 node radius).</summary>
         void ReadRoute(byte[] body, int pos, int size)
         {
             for (int o = 0x10; o + 0x94 <= size; o += 0x94)
@@ -217,6 +221,7 @@ namespace MissionImporter
             }
             return true;
         }
+        /// <summary>Returns a short comma-separated summary of built-in object types discovered in the map archive.</summary>
         public string ObjectNote()
         {
             var parts = new List<string>();
@@ -355,6 +360,7 @@ namespace MissionImporter
         }
         RouteShapeData routeShape;
         struct RouteTriIdx { public int A, B, C; public double Ux, Uz, R2, R; }
+        /// <summary>Computes the 2D XZ circumcircle of three route points for Bowyer-Watson Delaunay triangulation.</summary>
         static bool TryCircumcircle(List<Vector3> pts, int a, int b, int c, out RouteTriIdx tri)
         {
             var pa = pts[a]; var pb = pts[b]; var pc = pts[c];
@@ -484,6 +490,7 @@ namespace MissionImporter
         public struct SnapLine { public Vector3 A, B, Mid; public bool IsFloor; }
         List<SnapLine> floorLines, wallLines;
         static float CleanZero(float v) => Math.Abs(v) < 1e-4f ? 0f : v;
+        /// <summary>Deduplicates collision triangle edges into unique <see cref="SnapLine"/> segments with clean zeroed midpoints.</summary>
         List<SnapLine> CollectLines(bool floor)
         {
             var list = new List<SnapLine>();
@@ -522,9 +529,21 @@ namespace MissionImporter
             /// <summary>Part: 0 = frame/body, 1 = door panel, 2 = illuminated trim/status bar.</summary>
             public readonly List<(Vector3 A, Vector3 B, Vector3 C, float Shade, byte Part)> Tris = new List<(Vector3, Vector3, Vector3, float, byte)>();
         }
+        /// <summary>Named visual box/container mesh option shown in the editor's Switch Box Model menu.</summary>
+        public sealed class BoxMeshChoice
+        {
+            public string Label;
+            public DoorModelMesh Mesh;
+        }
         readonly Dictionary<int, DoorModelMesh> doorMeshes = new Dictionary<int, DoorModelMesh>();
-        DoorModelMesh defaultDoorMesh;
+        readonly Dictionary<int, DoorModelMesh> boxMeshes = new Dictionary<int, DoorModelMesh>();
+        readonly List<BoxMeshChoice> archiveBoxChoices = new List<BoxMeshChoice>();
+        List<BoxMeshChoice> allBoxChoices;
+        DoorModelMesh defaultDoorMesh, defaultBoxMesh;
         static DoorModelMesh fallbackDoorMesh;
+        static readonly Dictionary<int, DoorModelMesh> fallbackBoxMeshes = new Dictionary<int, DoorModelMesh>();
+        /// <summary>Editor-only visual override index (-1 = Auto by box Model ID; 0+ = entry in <see cref="GetBoxMeshChoices"/>). Never saved or sent to the game.</summary>
+        public int BoxVisualIndex { get; set; } = -1;
         /// <summary>Returns this map's 3D door model for the given door model number (falls back to the map's primary door .ynj or procedural PSU bulkhead door).</summary>
         public DoorModelMesh GetDoorMesh(int model)
         {
@@ -532,6 +551,46 @@ namespace MissionImporter
             if (defaultDoorMesh != null) return defaultDoorMesh;
             return fallbackDoorMesh ?? (fallbackDoorMesh = BuildFallbackDoorMesh());
         }
+        /// <summary>Returns all visual 3D box/container model choices available for this map in the editor (archive .ynj/.xnj assets + procedural PSU presets).</summary>
+        public List<BoxMeshChoice> GetBoxMeshChoices()
+        {
+            if (allBoxChoices != null) return allBoxChoices;
+            var list = new List<BoxMeshChoice>(archiveBoxChoices);
+            foreach (var preset in new[]
+            {
+                (Model: 10, Label: "PSU Container (editor visual)"),
+                (Model: 20, Label: "PSU Photon Capsule (editor visual)"),
+                (Model: 4,  Label: "PSU Hay Bale (editor visual)"),
+                (Model: 0,  Label: "PSU Rubble / Debris (editor visual)")
+            })
+            {
+                if (!fallbackBoxMeshes.TryGetValue(preset.Model, out var fb))
+                    fallbackBoxMeshes[preset.Model] = fb = BuildFallbackBoxMesh(preset.Model);
+                list.Add(new BoxMeshChoice { Label = preset.Label, Mesh = fb });
+            }
+            return allBoxChoices = list;
+        }
+        /// <summary>Returns the human-readable name of the active editor-only visual box model override (or "Auto").</summary>
+        public string ActiveVisualBoxLabel()
+        {
+            var choices = GetBoxMeshChoices();
+            return BoxVisualIndex >= 0 && BoxVisualIndex < choices.Count ? choices[BoxVisualIndex].Label : "Auto (by Box Model ID)";
+        }
+        /// <summary>Returns this map's 3D box/container model for the given box model number (respecting editor-only <see cref="BoxVisualIndex"/> when set).</summary>
+        public DoorModelMesh GetBoxMesh(int model)
+        {
+            if (BoxVisualIndex >= 0)
+            {
+                var choices = GetBoxMeshChoices();
+                if (BoxVisualIndex < choices.Count) return choices[BoxVisualIndex].Mesh;
+            }
+            if (boxMeshes.TryGetValue(model, out var exact)) return exact;
+            if (model != 0 && model != 4 && model != 5 && model != 20 && model != 40 && defaultBoxMesh != null) return defaultBoxMesh;
+            if (!fallbackBoxMeshes.TryGetValue(model, out var fb))
+                fallbackBoxMeshes[model] = fb = BuildFallbackBoxMesh(model);
+            return fb;
+        }
+        /// <summary>Extracts embedded Sega NN-Conversion (.ynj / .xnj) 3D door meshes from the map's NBL archive and maps them by model ID.</summary>
         void LoadDoorModels(Nbl nbl, bool beNbl)
         {
             if (nbl == null || nbl.Body == null || nbl.Body.Length < 64) return;
@@ -582,6 +641,81 @@ namespace MissionImporter
                 if (!doorMeshes.ContainsKey(i)) doorMeshes[i] = mesh;
             }
         }
+        /// <summary>Extracts embedded Sega NN-Conversion (.ynj / .xnj) 3D box/container/crate/capsule/rubble meshes from the map's NBL archive and maps them by model ID.</summary>
+        void LoadBoxModels(Nbl nbl, bool beNbl)
+        {
+            if (nbl == null || nbl.Body == null || nbl.Body.Length < 64) return;
+            var modelEntries = nbl.Files.Where(f =>
+                f.Name.EndsWith(".ynj", StringComparison.OrdinalIgnoreCase) ||
+                f.Name.EndsWith(".xnj", StringComparison.OrdinalIgnoreCase)).ToList();
+            if (modelEntries.Count == 0) return;
+            NblEntry FindModelEntry(string rawName)
+            {
+                if (string.IsNullOrEmpty(rawName)) return null;
+                string bare = rawName.EndsWith(".ynj", StringComparison.OrdinalIgnoreCase) || rawName.EndsWith(".xnj", StringComparison.OrdinalIgnoreCase)
+                    ? rawName.Substring(0, rawName.Length - 4) : rawName;
+                string shortName = Short(bare);
+                return modelEntries.FirstOrDefault(f =>
+                        f.Name.Equals(bare + ".ynj", StringComparison.OrdinalIgnoreCase) ||
+                        f.Name.Equals(bare + ".xnj", StringComparison.OrdinalIgnoreCase))
+                    ?? modelEntries.FirstOrDefault(f =>
+                        f.Name.IndexOf(bare, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        (shortName.Length >= 4 && f.Name.IndexOf(shortName, StringComparison.OrdinalIgnoreCase) >= 0));
+            }
+            var parsedByFile = new Dictionary<string, DoorModelMesh>(StringComparer.OrdinalIgnoreCase);
+            DoorModelMesh ParseEntry(NblEntry entry)
+            {
+                if (entry == null) return null;
+                if (parsedByFile.TryGetValue(entry.Name, out var cached)) return cached;
+                var mesh = ParseNnModel(nbl.Body, entry.Pos, entry.Size, entry.Name, beNbl);
+                parsedByFile[entry.Name] = mesh;
+                return mesh;
+            }
+            void AddArchiveChoice(string label, DoorModelMesh mesh)
+            {
+                if (mesh == null || mesh.Tris.Count == 0) return;
+                if (!archiveBoxChoices.Any(c => string.Equals(c.Mesh.SourceName, mesh.SourceName, StringComparison.OrdinalIgnoreCase)))
+                    archiveBoxChoices.Add(new BoxMeshChoice { Label = label, Mesh = mesh });
+            }
+            // 1. Load each exact box/container variant listed in this map's obj_param.ynr (rows 100-199)
+            foreach (int modelId in ModelsOf("box"))
+            {
+                string raw = RawNameOf("box", modelId);
+                var entry = FindModelEntry(raw);
+                var mesh = ParseEntry(entry);
+                if (mesh != null && mesh.Tris.Count > 0)
+                {
+                    boxMeshes[modelId] = mesh;
+                    AddArchiveChoice(mesh.SourceName + " (model " + modelId + ")", mesh);
+                    if (modelId == 10 || (modelId != 0 && defaultBoxMesh == null)) defaultBoxMesh = mesh;
+                }
+            }
+            // 2. Also discover loose container/box/crate/rubble/capsule .ynj/.xnj models carried directly by the archive (e.g. Ruins/Relics or PSP maps)
+            bool IsBoxAsset(string name)
+            {
+                string ln = name.ToLowerInvariant();
+                if (ln.Contains("door") || ln.Contains("terminal") || ln.Contains("laser") || ln.Contains("fence") || ln.Contains("warp")) return false;
+                return ln.StartsWith("bx") || ln.Contains("bxx") || ln.Contains("contena") || ln.Contains("container")
+                    || ln.Contains("caprea") || ln.Contains("capsule") || ln.Contains("gareki") || ln.Contains("hay")
+                    || ln.Contains("crate") || ln.Contains("_box");
+            }
+            var looseBoxes = modelEntries.Where(f => IsBoxAsset(f.Name)).OrderBy(f => f.Name, StringComparer.OrdinalIgnoreCase).ToList();
+            foreach (var entry in looseBoxes)
+            {
+                var mesh = ParseEntry(entry);
+                if (mesh == null || mesh.Tris.Count == 0) continue;
+                AddArchiveChoice(entry.Name, mesh);
+                string ln = entry.Name.ToLowerInvariant();
+                bool isDebris = ln.Contains("gareki") || ln.Contains("debris") || ln.Contains("rubble");
+                bool isHay = ln.Contains("hay");
+                bool isCapsule = ln.Contains("caprea") || ln.Contains("capsule");
+                bool isContainer = ln.Contains("contena") || ln.Contains("container") || ln.Contains("crate") || ln.Contains("_box");
+                int guessedId = isDebris ? 0 : isHay ? 4 : isCapsule ? 20 : 10;
+                if (!boxMeshes.ContainsKey(guessedId)) boxMeshes[guessedId] = mesh;
+                // Never let debris/rubble overwrite or become defaultBoxMesh if an actual container/crate exists
+                if (!isDebris && (defaultBoxMesh == null || isContainer)) defaultBoxMesh = mesh;
+            }
+        }
         struct Mat4 { public float[] M; }
         static Mat4 MatIdentity() => new Mat4 { M = new float[] { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 } };
         static Mat4 MatMul(Mat4 a, Mat4 b)
@@ -609,6 +743,7 @@ namespace MissionImporter
             m.M[0] * v.X + m.M[1] * v.Y + m.M[2] * v.Z + m.M[3],
             m.M[4] * v.X + m.M[5] * v.Y + m.M[6] * v.Z + m.M[7],
             m.M[8] * v.X + m.M[9] * v.Y + m.M[10] * v.Z + m.M[11]);
+        /// <summary>Computes simple directional lambertian shading intensity (0.42-1.0) for a 3D door mesh triangle.</summary>
         static float TriShade(Vector3 a, Vector3 b, Vector3 c)
         {
             float ux = b.X - a.X, uy = b.Y - a.Y, uz = b.Z - a.Z;
@@ -851,8 +986,8 @@ namespace MissionImporter
                         if (p.Z < minZ) minZ = p.Z; if (p.Z > maxZ) maxZ = p.Z;
                     }
                 }
-                result.Width = Math.Max(16f, Math.Min(260f, maxX - minX));
-                result.Height = Math.Max(16f, Math.Min(260f, maxY - minY));
+                result.Width = Math.Max(8f, Math.Min(260f, maxX - minX));
+                result.Height = Math.Max(8f, Math.Min(260f, maxY - minY));
                 result.Depth = Math.Max(6f, Math.Min(120f, maxZ - minZ));
                 return result;
             }
@@ -884,6 +1019,72 @@ namespace MissionImporter
             AddBox(0.8f, 2, -2.6f, 24, 38, 2.6f, 1);
             AddBox(-0.8f, 4, -3.1f, 0.8f, 36, 3.1f, 2);
             AddBox(-14, 40.5f, -6.0f, 14, 43.5f, 6.0f, 2);
+            return mesh;
+        }
+        /// <summary>Procedural PSU 3D container/capsule/rubble/hay model used when a map archive carries no readable .ynj/.xnj box file.</summary>
+        static DoorModelMesh BuildFallbackBoxMesh(int model)
+        {
+            string kindName = model == 0 ? "psu-rubble (fallback)"
+                : (model == 20 || model == 40) ? "psu-capsule (fallback)"
+                : (model == 4 || model == 5) ? "psu-hay-bale (fallback)"
+                : "psu-container (fallback)";
+            var mesh = new DoorModelMesh { SourceName = kindName, FromGameFile = false, Width = 20f, Height = 18f, Depth = 20f };
+            void AddCuboid(float x0, float y0, float z0, float x1, float y1, float z1, byte part)
+            {
+                void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 d, float sh)
+                {
+                    mesh.Tris.Add((a, b, c, sh, part));
+                    mesh.Tris.Add((a, c, d, sh, part));
+                }
+                Quad(new Vector3(x0, y0, z1), new Vector3(x1, y0, z1), new Vector3(x1, y1, z1), new Vector3(x0, y1, z1), 0.96f);
+                Quad(new Vector3(x1, y0, z0), new Vector3(x0, y0, z0), new Vector3(x0, y1, z0), new Vector3(x1, y1, z0), 0.72f);
+                Quad(new Vector3(x0, y0, z0), new Vector3(x0, y0, z1), new Vector3(x0, y1, z1), new Vector3(x0, y1, z0), 0.78f);
+                Quad(new Vector3(x1, y0, z1), new Vector3(x1, y0, z0), new Vector3(x1, y1, z0), new Vector3(x1, y1, z1), 0.88f);
+                Quad(new Vector3(x0, y1, z1), new Vector3(x1, y1, z1), new Vector3(x1, y1, z0), new Vector3(x0, y1, z0), 1.00f);
+                Quad(new Vector3(x0, y0, z0), new Vector3(x1, y0, z0), new Vector3(x1, y0, z1), new Vector3(x0, y0, z1), 0.55f);
+            }
+            if (model == 0)
+            {
+                // Rubble / debris pile
+                mesh.Width = 24f; mesh.Height = 14f; mesh.Depth = 22f;
+                AddCuboid(-11f, 0f, -9f, 5f, 7f, 8f, 0);
+                AddCuboid(-3f, 0f, -4f, 11f, 9f, 10f, 1);
+                AddCuboid(-6f, 6f, -6f, 4f, 13f, 4f, 0);
+                AddCuboid(2f, 4f, 1f, 8f, 10f, 7f, 2);
+                return mesh;
+            }
+            if (model == 20 || model == 40)
+            {
+                // PSU photon capsule / caprea pod
+                mesh.Width = 18f; mesh.Height = 22f; mesh.Depth = 18f;
+                AddCuboid(-8.5f, 0f, -8.5f, 8.5f, 4f, 8.5f, 0);
+                AddCuboid(-7f, 4f, -7f, 7f, 16f, 7f, 1);
+                AddCuboid(-7.6f, 9f, -7.6f, 7.6f, 12f, 7.6f, 2);
+                AddCuboid(-5.5f, 16f, -5.5f, 5.5f, 21f, 5.5f, 0);
+                return mesh;
+            }
+            if (model == 4 || model == 5)
+            {
+                // Hay bale / bundle
+                float sc = model == 5 ? 0.78f : 1.0f;
+                mesh.Width = 22f * sc; mesh.Height = 15f * sc; mesh.Depth = 18f * sc;
+                AddCuboid(-11f * sc, 0f, -9f * sc, 11f * sc, 14f * sc, 9f * sc, 1);
+                AddCuboid(-11.3f * sc, 4f * sc, -9.3f * sc, 11.3f * sc, 5.5f * sc, 9.3f * sc, 0);
+                AddCuboid(-11.3f * sc, 9.5f * sc, -9.3f * sc, 11.3f * sc, 11f * sc, 9.3f * sc, 0);
+                return mesh;
+            }
+            // Standard PSU beveled armored cargo container (model 10 / default)
+            AddCuboid(-9.5f, 0f, -9.5f, 9.5f, 2.5f, 9.5f, 0);       // Base plinth
+            AddCuboid(-8.5f, 2.5f, -8.5f, 8.5f, 15.5f, 8.5f, 1);    // Main container core
+            AddCuboid(-9.5f, 15.5f, -9.5f, 9.5f, 18.0f, 9.5f, 0);   // Top lid frame
+            // Corner reinforcement struts
+            AddCuboid(-10f, 0f, -10f, -6.5f, 18f, -6.5f, 0);
+            AddCuboid(6.5f, 0f, -10f, 10f, 18f, -6.5f, 0);
+            AddCuboid(-10f, 0f, 6.5f, -6.5f, 18f, 10f, 0);
+            AddCuboid(6.5f, 0f, 6.5f, 10f, 18f, 10f, 0);
+            // Glowing front/side photon latch strips
+            AddCuboid(-4.5f, 7.5f, -9.0f, 4.5f, 10.5f, 9.0f, 2);
+            AddCuboid(-9.0f, 7.5f, -4.5f, 9.0f, 10.5f, 4.5f, 2);
             return mesh;
         }
     }
