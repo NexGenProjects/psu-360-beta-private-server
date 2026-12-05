@@ -1618,6 +1618,46 @@
    "notes": "The finished product's name and description for a take-out (offline 823D02A0: 823CF280 0x78 bytes; +0x30 the name, UTF-16, +0x60 its 0x18-byte detail, 823E1E28). The game copies +0x30..+0x77 to the synthesis manager +0x820 and sets +0x86D, one of the four things the Finished pieces window waits for (82375B50 state 7)."
   },
   {
+   "id": "jukebox-songs",
+   "server": "game",
+   "dir": "S2C",
+   "cmd": "1325",
+   "name": "JukeboxSongs",
+   "size": 80,
+   "channel": 3,
+   "fields": [
+    {
+     "name": "Lid",
+     "off": 8,
+     "type": "u16",
+     "value": "arg"
+    },
+    {
+     "name": "DestType",
+     "off": 28,
+     "type": "u32be",
+     "value": "0x11300"
+    },
+    {
+     "name": "DestGid",
+     "off": 32,
+     "type": "u32",
+     "value": "arg"
+    },
+    {
+     "name": "Songs",
+     "off": 48,
+     "type": "bytes",
+     "value": "arg",
+     "len": 32
+    }
+   ],
+   "client_handler": "unknown",
+   "swap": "none (bytes)",
+   "verified": "offline server",
+   "notes": "The Jukebox's songs (TMyRoomMenuJukeBox 823718A0 opens with C2S 130D kind 0x17, 82369FA8): the offline server answers with this (823C9E20 -> 823C9A70: 0x50 bytes, channel 3, +0x30 32 bytes each 1 = every song there). Picking one (130D kind 0x18, 8236A038, +0x38 the song) the offline server keeps it (room +0xC0C) and sends everyone in the room S2C 130E kind 0x14 (+0x38 the song; client 82365848 -> 82361B38 plays it). sheets/mag_storage.json."
+  },
+  {
    "id": "store-item",
    "server": "game",
    "dir": "C2S",

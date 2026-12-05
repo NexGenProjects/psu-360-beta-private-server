@@ -48,6 +48,7 @@ namespace PsuServer.Data
         public long RoomId;              // the number of this character's own room
         public string MagName = "";      // the name given to the mag in the room
         public string MagText = "";      // the game's own 0xF8 bytes about the mag (1319), base64
+        public int MagSong = -1;         // the Jukebox song the room plays (130D kind 0x18), -1 none picked
         public int MagForm;              // the mag's form, 0 to 0x28 (1327 +0x930, S2C 1312)
         public List<int> MagStats = new List<int>();     // the mag's stats in points, five (100 = a level; the first four make its level); with MongoDB the player's mag file (PSU-Mags / <name> / mag) wins
         public long MagMeseta;           // Meseta kept in the mag (130D kinds 10/11); with MongoDB the player's mag file's meseta wins (Storage.MagMesetaOf)
@@ -1643,7 +1644,7 @@ namespace PsuServer.Data
                 foreach (var s in c.Spots)
                     spots[s.Key] = new Dictionary<string, object> { { "x", s.Value.X }, { "y", s.Value.Y }, { "z", s.Value.Z }, { "dir", s.Value.Dir } };
                 chars.Add(new Dictionary<string, object> {
-                    { "slot", c.Slot }, { "name", c.Name }, { "block", c.Block }, { "options", c.Options }, { "map", c.Map }, { "lastFieldMap", c.LastFieldMap }, { "roomId", c.RoomId }, { "magName", c.MagName }, { "magText", c.MagText }, { "palette", c.Palette },
+                    { "slot", c.Slot }, { "name", c.Name }, { "block", c.Block }, { "options", c.Options }, { "map", c.Map }, { "lastFieldMap", c.LastFieldMap }, { "roomId", c.RoomId }, { "magName", c.MagName }, { "magText", c.MagText }, { "magSong", c.MagSong }, { "palette", c.Palette },
                     { "x", c.X }, { "y", c.Y }, { "z", c.Z }, { "dir", c.Dir }, { "spots", spots }, { "meseta", c.Meseta }, { "level", c.Level }, { "exp", c.Exp }, { "nextItem", c.NextItem }, { "created", c.Created },
                     { "classPoints", c.ClassPoints.Select(v => (object)v).ToList() }, { "restored", c.Restored.Select(v => (object)v).ToList() }, { "classPending", c.ClassPending },
                     { "items", c.Items.Select(i => (object)new Dictionary<string, object> { { "id", i.Id }, { "code", i.Code }, { "count", i.Count }, { "type", i.Type }, { "equipped", i.Equipped }, { "ppUsed", i.PpUsed }, { "grind", i.Grind }, { "grindLimit", i.GrindLimit }, { "critAtp", i.CritAtp }, { "critElement", i.CritElement }, { "element", i.Element }, { "elementPercent", i.ElementPercent }, { "offPalette", i.OffPalette }, { "name", i.Name }, { "technics", i.Technics.Select(v => (object)v).ToList() }, { "details", BagFile.Describe(i, c) } }).ToList() },
@@ -1664,7 +1665,7 @@ namespace PsuServer.Data
                 {
                     if (!(o is Dictionary<string, object> c)) continue;
                     var character = new Character {
-                        Slot = (int)Num(c, "slot"), Name = Str(c, "name"), Block = Str(c, "block"), Options = Str(c, "options"), Map = Str(c, "map"), LastFieldMap = Str(c, "lastFieldMap"), RoomId = (long)Num(c, "roomId"), MagName = Str(c, "magName"), MagText = Str(c, "magText"), Palette = Str(c, "palette"),
+                        Slot = (int)Num(c, "slot"), Name = Str(c, "name"), Block = Str(c, "block"), Options = Str(c, "options"), Map = Str(c, "map"), LastFieldMap = Str(c, "lastFieldMap"), RoomId = (long)Num(c, "roomId"), MagName = Str(c, "magName"), MagText = Str(c, "magText"), MagSong = c.ContainsKey("magSong") ? (int)Num(c, "magSong") : -1, Palette = Str(c, "palette"),
                         X = (float)Num(c, "x"), Y = (float)Num(c, "y"), Z = (float)Num(c, "z"), Dir = (float)Num(c, "dir"), Meseta = (long)Num(c, "meseta"), Level = Math.Max((int)Num(c, "level"), 1), Exp = (long)Num(c, "exp"), NextItem = Math.Max((long)Num(c, "nextItem"), 0x1000),
                         Created = c.TryGetValue("created", out var t) && t is DateTime ct ? ct : DateTime.UtcNow,
                         ClassPending = c.TryGetValue("classPending", out var cp0) && cp0 is bool pending && pending };

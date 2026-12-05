@@ -80,6 +80,20 @@
    "does": "synth-take",
    "purpose": "Finished pieces: the board slot picked (130F kind 6 before) asks for its finished product; answered as the offline server does (823D08A0): S2C 1310 kind 0 the product, 130E kind 11 (slot, how many in storage, room in the bag), 131B kind 3 (sheets/synthesis.json)",
    "source": "823690E8? / offline 823CE788 case 6"
+  },
+  {
+   "id": "jukebox-open",
+   "kind": 23,
+   "does": "jukebox-open",
+   "purpose": "The Jukebox opens: answered S2C 1325 with every song there (offline 823C9E20)",
+   "source": "82369FA8 (TMyRoomMenuJukeBox 823718A0)"
+  },
+  {
+   "id": "jukebox-play",
+   "kind": 24,
+   "does": "jukebox-play",
+   "purpose": "A song picked (+0x38): everyone in the room gets S2C 130E kind 0x14 with it (82361B38 plays it) and the room keeps it (Character.MagSong), played again on entering (offline 823C9E80)",
+   "source": "8236A038 (82371808)"
   }
  ],
  "ready_delay_ms": 1000,
@@ -105,5 +119,8 @@
   2,
   5
  ],
- "boards_about": "The mag's synthesis boards (creator 2026-12-04): Insert board (TMyRoomMenuProductBoard 82374230: lists the bag's boards, code 0D and not flag 0x40, 82373C70; 'Which board do you want to insert? (You can insert up to 32 board types.)') sends C2S 130F kind 2 (82368D88: +0x32 the slot to overwrite or FFFF, +0x44 the bag id, +0x48 its 0x20 bytes) and takes the board off its own bag (82233E50). The offline server puts it in the first free slot or the one named (823CF358 -> 823E8C50 / 823E8D90; kind 5 the same). The server does the same, off its bag too, and keeps the slots in the mag document's boards_field (one entry a slot: slot, name, item, block = the board's 0x20 bytes as the game sent them), sent back in 1327 +0x104 and in 131B kind 0."
+ "boards_about": "The mag's synthesis boards (creator 2026-12-04): Insert board (TMyRoomMenuProductBoard 82374230: lists the bag's boards, code 0D and not flag 0x40, 82373C70; 'Which board do you want to insert? (You can insert up to 32 board types.)') sends C2S 130F kind 2 (82368D88: +0x32 the slot to overwrite or FFFF, +0x44 the bag id, +0x48 its 0x20 bytes) and takes the board off its own bag (82233E50). The offline server puts it in the first free slot or the one named (823CF358 -> 823E8C50 / 823E8D90; kind 5 the same). The server does the same, off its bag too, and keeps the slots in the mag document's boards_field (one entry a slot: slot, name, item, block = the board's 0x20 bytes as the game sent them), sent back in 1327 +0x104 and in 131B kind 0.",
+ "jukebox_songs": 32,
+ "jukebox_play_kind": 20,
+ "jukebox_about": "Creator 2026-12-05 ('can you also setup the other ones as well?', after the synthesis menu: View status and Change name already worked (130D 12 room resend, C2S 131A MagName); the Jukebox was the one left)."
 }

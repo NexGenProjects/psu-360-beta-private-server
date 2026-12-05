@@ -614,6 +614,23 @@ namespace PsuServer.Generated
         public const int DetailSize = 24;
     }
 
+    /// <summary>jukebox-songs (1325 S2C, offline server). Client handler unknown. The Jukebox's songs (TMyRoomMenuJukeBox 823718A0 opens with C2S 130D kind 0x17, 82369FA8): the offline server answers with this (823C9E20 - 823C9A70: 0x50 bytes, channel 3, +0x30 32 bytes each 1 = every song there). Picking one (130D kind 0x18, 8236A038, +0x38 the song) the offline server keeps it (room +0xC0C) and sends everyone in the room S2C 130E kind 0x14 (+0x38 the song; client 82365848 - 82361B38 plays it). sheets/mag_storage.json.</summary>
+    public static class JukeboxSongs
+    {
+        public const byte Category = 0x13, Sub = 0x25, Channel = 3;
+        public const int Size = 80;
+        public static byte[] Build(ushort lid, uint destGid, byte[] songs)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(lid));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.Bytes(p, 0x30, songs, 32);
+            return p;
+        }
+        public const int SongsSize = 32;
+    }
+
     /// <summary>store-item (130F C2S, decomp). Client handler 823685B4. Store in the mag (TMyRoomMenuItemStockLeave, 823709E0 - 82368968): +0x30 u16 0, +0x32 u16 how many, +0x3C which storage (0 or 2 the mag's, 1 the shop's), +0x44 the bag item's id, +0x48 its 0x20 bytes. The game puts it in its own storage list (82364A88) and asks again (130D 0x16); no answer is read. The server takes it off its bag and keeps it in the character's mag storage (Lobby.MagStore, MongoDB mongo_db-Mag-Storage). +0x30 is the kind: 0 store (82368968), 4 give to the mag (82369590, TMyRoomMenuGiveItem's Yes: +0x44 the bag id, +0x48 the item, no count: one of it), answered by S2C 1312. Kind 2 (and 5) inserts a synthesis board into the mag (82368D88, TMyRoomMenuProductBoard's Yes): +0x32 the board slot to overwrite (FFFF: the first free one), +0x44 the bag id, +0x48 the board's 0x20 bytes; the game has already taken it off its bag (82233E50). Lobby.InsertBoard (mag_storage.json boards_about).</summary>
     public static class StoreItem
     {

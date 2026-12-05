@@ -141,6 +141,7 @@ namespace PsuServer.Generated
             new Evolution { Id = "form-40-from-34", Form = 40, From = new[] { 34 }, Level = 85, Lead = "any", CombatAtLeast = 100, Armor = "any", Partner = true },
         };
         public const int Capacity = 300, ReadyKind = 18, ReadyDelayMs = 1000;
+        public const int JukeboxSongs = 32, JukeboxPlayKind = 20;      // mag_storage.json jukebox
         public const byte NoPaletteSlot = 1;      // sheets/bag_palette.json: the 0106 Slot a mag take-out carries so the game patch keeps it off the palette
         public sealed class Act { public string Id, Does; public uint Kind; }
         public static readonly Act[] Rows =
@@ -155,6 +156,8 @@ namespace PsuServer.Generated
             new Act { Id = "feed-ask", Kind = 21, Does = "feed-ready" },      // The Give item window opens (FUN_82369628) and lists nothing until S2C 130E kind 0x11 with +0x34 not 0 (DAT_82904D98 = 1) and +0x38 = the mag's level (DAT_82904D9C; 99 shows the game's 'can't' message 7, 8236D108)
             new Act { Id = "synth-data", Kind = 7, Does = "synth-data" },      // A synthesis window opens (TMyRoomMenuProduct and its Entry and Board windows): the window has just emptied the synthesis manager (82385388) and lists nothing until it has heard 32 board slots, 32 synthesis slots and 128 material slots (823858E8: +0xA 32, +0x12 32, +0xC 128). The server answers as the game's own offline server does (823CE788 case 7 -> 823D0AA0): for each slot S2C 131B kind 0 (the board in it, its name), kind 2 (its synthesis), and kind 1 four times (its four material slots).
             new Act { Id = "synth-finished", Kind = 6, Does = "synth-take" },      // Finished pieces: the board slot picked (130F kind 6 before) asks for its finished product; answered as the offline server does (823D08A0): S2C 1310 kind 0 the product, 130E kind 11 (slot, how many in storage, room in the bag), 131B kind 3 (sheets/synthesis.json)
+            new Act { Id = "jukebox-open", Kind = 23, Does = "jukebox-open" },      // The Jukebox opens: answered S2C 1325 with every song there (offline 823C9E20)
+            new Act { Id = "jukebox-play", Kind = 24, Does = "jukebox-play" },      // A song picked (+0x38): everyone in the room gets S2C 130E kind 0x14 with it (82361B38 plays it) and the room keeps it (Character.MagSong), played again on entering (offline 823C9E80)
         };
     }
 

@@ -1144,6 +1144,25 @@ namespace PsuServer.Servers
             }
             if (act.Does == "synth-data") { SendSynthData(s); return; }
             if (act.Does == "synth-take") { SynthFinished(s); return; }
+            if (act.Does == "jukebox-open")
+            {
+                var songs = new byte[Generated.MagActs.JukeboxSongs];
+                for (int i = 0; i < songs.Length; i++) songs[i] = 1;
+                s.Conn.Send(JukeboxSongs.Build(s.Lid, s.Gid, songs));
+                return;
+            }
+            if (act.Does == "jukebox-play")
+            {
+                int song = (int)R.U32(p, 0x38);
+                s.Character.MagSong = song;
+                storage.Save(s.Account);
+                List<Session> here;
+                lock (gate) here = players.ToList();
+                if (!here.Contains(s)) here.Add(s);
+                foreach (var o in here) o.Conn.Send(RoomActReply.Build(o.Lid, o.Gid, (uint)Generated.MagActs.JukeboxPlayKind, 0, (uint)song));
+                Log.Info(s.Character.Name + " picked Jukebox song " + song + " (" + here.Count + " in the room hear it)");
+                return;
+            }
             if (act.Does == "meseta-in" || act.Does == "meseta-out") { MagMeseta(s, act.Does == "meseta-in", (long)Plain(RoomAct.Stored(p), (uint)Generated.MagActs.MesetaMax), RoomAct.Where(p)); return; }
             MagTake(s, (int)Plain(RoomAct.Count(p), 99999), Plain(RoomAct.Stored(p), Generated.MagActs.Capacity) & 0x7FFFFFF, RoomAct.Where(p));
         }
@@ -1192,10 +1211,11 @@ namespace PsuServer.Servers
                 var block = BagFile.HeldBlock(c, stored[i]);
                 W.U32(block, 0, (uint)i);        // a stored item goes by its storage slot (82364A88, 82368A80)
                 W.Bytes(entries, i * RoomFile.StoredBytes, block, BagFile.ItemBytes);
-                W.Bytes(entries, i * RoomFile.StoredBytes + BagFile.ItemBytes, BagFile.FullDetail((uint)stored[i].Code, stored[i].Name), BagFile.FullDetailBytes);
+                W.Bytes(entries, i * RoomFile.StoredBytes + BagFile.ItemBytes, BagFile.FullDetail((uint)stored[i].Code, stored[i].Name, stored[i].Element, stored[i].ElementPercent), BagFile.FullDetailBytes);
             }
             s.Conn.Send(RoomStorage.Build(s.Lid, s.Gid, s.Gid, RoomFile.Storage(text, stored.Count, entries)));
-            if (loaded) Log.Info(s.Conn.Name + " room ready, mag \"" + c.MagName + "\", storage sent (" + stored.Count + " item(s) in the mag)");
+            if (loaded && c.MagSong >= 0) s.Conn.Send(RoomActReply.Build(s.Lid, s.Gid, (uint)Generated.MagActs.JukeboxPlayKind, 0, (uint)c.MagSong));      // the Jukebox song the room keeps
+            if (loaded) Log.Info(s.Conn.Name + " room ready, mag \"" + c.MagName + "\", storage sent (" + stored.Count + " item(s) in the mag)" + (c.MagSong >= 0 ? ", Jukebox song " + c.MagSong : ""));
         }
 
         /// <summary>A number the game sends, put the right way round when it came byte-swapped (one of the storage window's 130D copies does, 0.6.204 log 22:33:47).</summary>

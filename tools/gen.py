@@ -673,6 +673,7 @@ def gen_room_data():
             '            new Evolution { Id = %s, Form = %d, From = new[] { %s }, Level = %d, Lead = %s, CombatAtLeast = %d, Armor = %s, Partner = %s },' % (cs_str(e['id']), e['form'], ', '.join(str(x) for x in e['from']), e['level'], cs_str(e['lead']), e['combat_at_least'], cs_str(e['armor']), 'true' if e['partner'] else 'false')
             for e in load('mag_evolution.json')['rows']] + ['        };',
             '        public const int Capacity = %d, ReadyKind = %d, ReadyDelayMs = %d;' % (ms['capacity'], ms['ready_kind'], ms['ready_delay_ms']),
+            '        public const int JukeboxSongs = %d, JukeboxPlayKind = %d;      // mag_storage.json jukebox' % (ms['jukebox_songs'], ms['jukebox_play_kind']),
             '        public const byte NoPaletteSlot = %d;      // sheets/bag_palette.json: the 0106 Slot a mag take-out carries so the game patch keeps it off the palette' % {r['id']: r['value'] for r in load('bag_palette.json')['rows']}['no_palette_slot'],
             '        public sealed class Act { public string Id, Does; public uint Kind; }',
             '        public static readonly Act[] Rows =', '        {']
