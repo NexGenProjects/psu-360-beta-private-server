@@ -2501,6 +2501,7 @@ namespace PsuServer.Generated
         public static readonly StackLimit[] StackLimits =
         {
             new StackLimit { Id = "materials", Prefix = "07", Max = 99, NewStack = true },
+            new StackLimit { Id = "grinders", Prefix = "0f", Max = 99, NewStack = true },
             new StackLimit { Id = "monomate", Prefix = "03010000", Max = 35, NewStack = false },
             new StackLimit { Id = "dimate", Prefix = "03010100", Max = 30, NewStack = false },
             new StackLimit { Id = "trimate", Prefix = "03010200", Max = 25, NewStack = false },

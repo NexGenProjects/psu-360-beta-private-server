@@ -19,6 +19,14 @@
    "source": "creator (2026-11-06): materials stack up to 99; ga_ItemParam tail +0 is 99 for 07040000 and 07050000"
   },
   {
+   "id": "grinders",
+   "item": "0f",
+   "name": "Every grinder (Grinder C+1 ... S+5)",
+   "max": 99,
+   "new_stack": true,
+   "source": "the game's own table: ga_ItemParam tail +0 is 99 (0x63) for every 0F01 grinder (sheets/item_details.json), and itemRefineParam's first byte 0x63; creator 2026-12-05 'bulk craft and bulk stack' - the game already stacked them, the server (1 a slot) now agrees"
+  },
+  {
    "id": "monomate",
    "item": "03010000",
    "name": "Monomate",
