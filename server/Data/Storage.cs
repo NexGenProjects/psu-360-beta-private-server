@@ -51,6 +51,7 @@ namespace PsuServer.Data
         public List<int> MagStats = new List<int>();     // the mag's stats in points, five (100 = a level; the first four make its level); with MongoDB the player's mag file (PSU-Mags / <name> / mag) wins
         public long MagMeseta;           // Meseta kept in the mag (130D kinds 10/11); with MongoDB the player's mag file's meseta wins (Storage.MagMesetaOf)
         public string[] MagBoards = new string[Generated.MagActs.BoardSlots];     // the mag's synthesis boards (base64 of each slot's 0x20 bytes, null empty); with MongoDB the mag file's boards list wins (Storage.MagBoardsOf)
+        public int[] MagBoardsUsed = new int[Generated.MagActs.BoardSlots];     // how many times each slot's board has been used (synthesis.json board_byte: its uses; the game's slot +0x27)
         public List<BagItem> MagStored = new List<BagItem>();     // what the mag keeps (Your Room's storage, 130F); with MongoDB the player's mag file's storage list wins (Storage.MagItems)
         public float X, Y, Z, Dir;
         public Dictionary<string, Spot> Spots = new Dictionary<string, Spot>();  // last spot in each place
@@ -983,7 +984,7 @@ namespace PsuServer.Data
             {
                 int slot = (int)Number(d, "slot");
                 if (slot < 0 || slot >= slots.Length) continue;
-                try { var b = Convert.FromBase64String(Str(d, "block")); if (b.Length == 0x20 && b[4] == 0x0D) slots[slot] = b; }
+                try { var b = Convert.FromBase64String(Str(d, "block")); if (b.Length == 0x20 && b[4] == 0x0D) { slots[slot] = b; if (slot < c.MagBoardsUsed.Length) c.MagBoardsUsed[slot] = (int)Number(d, "used"); } }
                 catch (FormatException) { Log.Warn("mag boards: " + c.Name + "'s slot " + slot + " isn't a board, left out"); }
             }
             for (int i = 0; i < slots.Length; i++) c.MagBoards[i] = slots[i] == null ? null : Convert.ToBase64String(slots[i]);
@@ -1002,7 +1003,7 @@ namespace PsuServer.Data
                 {
                     if (slots[i] == null) continue;
                     uint code = (uint)(slots[i][4] << 24 | slots[i][5] << 16 | slots[i][6] << 8 | slots[i][7]);
-                    list.Add(new Dictionary<string, object> { { "slot", i }, { "name", Shops.Catalog.FirstOrDefault(x => x.Code == code)?.Name ?? "" }, { "item", code.ToString("x8") }, { "block", Convert.ToBase64String(slots[i]) } });
+                    list.Add(new Dictionary<string, object> { { "slot", i }, { "name", Shops.Catalog.FirstOrDefault(x => x.Code == code)?.Name ?? "" }, { "item", code.ToString("x8") }, { "block", Convert.ToBase64String(slots[i]) }, { "used", i < c.MagBoardsUsed.Length ? c.MagBoardsUsed[i] : 0 } });
                 }
                 try { SetMag(c.Name, new Dictionary<string, object> { { Generated.MagActs.BoardsField, list } }); }
                 catch (Exception e) { Log.Warn("MongoDB write failed, " + c.Name + "'s mag boards are kept in memory only: " + e.Message); }
