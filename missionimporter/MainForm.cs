@@ -1,14 +1,15 @@
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Drawing;
-using System.IO;
-using System.Linq;
-using System.Windows.Forms;
-using NpcViewer;
+using System;                              // Core CLR types (STAThread, Action, Environment, Math)
+using System.Collections.Generic;          // List<T>, Dictionary<K,V>, HashSet<T> for caches, controls, and slot allocation
+using System.ComponentModel;               // CancelEventArgs and PropertyGrid binding support
+using System.Drawing;                      // GDI+ colors, fonts, Point, Size, and dark-theme palette constants
+using System.IO;                           // File/Directory discovery for DATA\Scene, Scene2, and .psumission files
+using System.Linq;                         // LINQ queries over missions, blocks, placed objects, and map catalogs
+using System.Windows.Forms;                // WinForms Form, MenuStrip, TabControl, DataGridView, and PropertyGrid
+using NpcViewer;                           // Shared NBL archive reader and PSU map/NPC helpers
 
 namespace MissionImporter
 {
+    /// <summary>Application entry point supporting GUI launch plus CLI automation flags (--draft, --save-over, --export, --lobby-check, --shot).</summary>
     static class Program
     {
         [STAThread]
@@ -89,6 +90,7 @@ namespace MissionImporter
             }
             catch (Exception e) { Console.WriteLine("failed: " + e); return 1; }
         }
+        /// <summary>CLI helper for --export and --import-check verification without launching the GUI.</summary>
         static int FileCheck(string[] a)
         {
             try
@@ -115,6 +117,7 @@ namespace MissionImporter
             }
             catch (Exception e) { Console.WriteLine("failed: " + e.Message); return 1; }
         }
+        /// <summary>CLI test helper (--save-over / --restore) for scripted MongoDB mission overrides.</summary>
         static int SaveOver(string[] a)
         {
             try
@@ -177,6 +180,7 @@ namespace MissionImporter
             }
             catch (Exception e) { Console.WriteLine("failed: " + e); return 1; }
         }
+        /// <summary>CLI batch helper (--draft) that auto-builds and saves a multi-block mission from a list of map IDs.</summary>
         static int Draft(string[] a)
         {
             try
@@ -216,7 +220,7 @@ namespace MissionImporter
         }
     }
     /// <summary>
-    /// The Mission Importer (creator 2026-11-13): every map of the player's own game, a mission made of them block by block, seen from above, with
+    /// The Mission Importer (2026-11-13): every map of the player's own game, a mission made of them block by block, seen from above, with
     /// its player spawns, enemy groups (wake and walk distances), boxes, doors between blocks, warps, drops, rewards, ranks and levels, music,
     /// and its counter with NPCs; saved into MongoDB's "&lt;db&gt;-Missions", which the server reads as it starts (server/Data/ImportedMissions.cs).
     /// </summary>
@@ -238,7 +242,7 @@ namespace MissionImporter
         readonly PropertyGrid thingGrid = new PropertyGrid { Dock = DockStyle.Fill, ToolbarVisible = false };
         readonly DataGridView kinds = Grid();
         readonly CheckBox sequencing = new CheckBox { Text = "Sequencing", AutoSize = true, Enabled = false, Padding = new Padding(2, 2, 0, 0) };
-        // creator 2026-12-01: 'when you check the box for sequencing it asks which one you want next to it ... we do want a wave system and we want a 1 by 1 system both'
+        // 2026-12-01: 'when you check the box for sequencing it asks which one you want next to it ... we do want a wave system and we want a 1 by 1 system both'
         readonly ComboBox sequenceMode = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 170, Visible = false, Items = { "One at a time", "In waves (row by row)" } };
         readonly DataGridView drops = Grid(), rewards = Grid();
         readonly CheckBox useCounter = new CheckBox { Text = "This mission gets a counter of its own (a door in a lobby)", Dock = DockStyle.Top, Height = 26 };
@@ -254,16 +258,22 @@ namespace MissionImporter
         List<Mission> imported = new List<Mission>();
         Mission current;
         bool mongoOk, filling, syncingLock;
+        // 32-step Undo history + Ctrl+Z global keyboard filter (works in both Mission & Lobby mode and via MainForm.Aero.cs Quick Access Undo)
+        const int MaxUndoSteps = 32;
+        sealed class UndoEntry { public bool LobbyMode; public Mission TargetMission; public Mission MissionSnap; public int BlockIndex; public List<LobbyThing> LobbySnap; public bool LobbyChanged; public string LobbyId; }
+        readonly List<UndoEntry> undoStack = new List<UndoEntry>(MaxUndoSteps);
+        UndoKeyFilter undoKeyFilter;
         // QoL controls and Features: Height Detection, Floor/Wall Collision, Route Shape, 3D View, Door Models, Rotate Y, Snapping, Snap Height, Normalize Height, Lock/Unlock XYZ, OS Text Fallback, Reset Height/XYZ, and colored XYZ + Orange Rot Y readouts
         Button thingLockBtn, spawnLockBtn, counterLockBtn, npcLockBtn;
-        Button toolbarResetHeightBtn, toolbarResetXyzBtn, thingResetHeightBtn, thingResetXyzBtn;
-        CheckBox floorCollisionBtn, wallCollisionBtn, routeShapeBtn, heightDetectionBtn, view3DBtn, doorModelsBtn, rotateYBtn, snappingBtn, snapHeightBtn, normalizeHeightBtn, toolbarLockBtn, lockAllBtn, textFallbackBtn;
+        Button toolbarResetHeightBtn, toolbarResetXyzBtn, thingResetHeightBtn, thingResetXyzBtn, boxModelPickBtn;
+        CheckBox floorCollisionBtn, wallCollisionBtn, routeShapeBtn, heightDetectionBtn, view3DBtn, doorModelsBtn, boxModelsBtn, rotateYBtn, snappingBtn, snapHeightBtn, normalizeHeightBtn, toolbarLockBtn, lockAllBtn, textFallbackBtn;
         Label toolbarCoordTarget, toolbarCoordX, toolbarCoordY, toolbarCoordZ, toolbarCoordRot;
         Label thingCoordX, thingCoordY, thingCoordZ, thingCoordRot;
         Label blockCoordX, blockCoordY, blockCoordZ, blockCoordRot;
         Label counterCoordX, counterCoordY, counterCoordZ, counterCoordRot;
         static DataGridView Grid() => new DataGridView { Dock = DockStyle.Fill, AllowUserToAddRows = true, AllowUserToDeleteRows = true, AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
             RowHeadersWidth = 24, BackgroundColor = SystemColors.Window, EditMode = DataGridViewEditMode.EditOnEnter };
+        /// <summary>Builds the WinForms PSU Level Editor window, toolbars, left mission/map lists, SkyView, and right property tabs.</summary>
         public MainForm(string gameArg)
         {
             Text = "PSU Level Editor";
@@ -274,7 +284,7 @@ namespace MissionImporter
             // ---- tool bar
             var bar = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 64, Padding = new Padding(4), WrapContents = true };
             Button B(string t, Action a) { var b = new Button { Text = t, AutoSize = true, Height = 26, UseVisualStyleBackColor = true, Tag = "aero" }; b.Click += (s, e) => a(); bar.Controls.Add(b); return b; }
-            // creator 2026-11-21: the mission buttons go under two menus at the top left, File and Server; the rest stay on the bar as they were
+            // 2026-11-21: the mission buttons go under two menus at the top left, File and Server; the rest stay on the bar as they were
             var menu = new MenuStrip { Dock = DockStyle.Top };
             ToolStripMenuItem Menu(string t, params (string, Action)[] items)
             {
@@ -286,8 +296,9 @@ namespace MissionImporter
             var file = Menu("File", ("New mission", NewMission), ("Copy as new mission", CopyMission), ("Export mission", ExportMission), ("Import mission", ImportMission),
                 ("Restore server's original", () => { if (lobbyMode) RestoreLobbyThing(); else RestoreOriginal(); }));
             missionOnlyItems.AddRange(file.DropDownItems.Cast<ToolStripItem>().Take(4));      // New, Copy, Export, Import: missions only
+            Menu("Edit", ("Undo (Ctrl+Z)", Undo));
             Menu("Server", ("Save to MongoDB", () => { if (lobbyMode) SaveLobbies(); else Save(); }), ("Delete from MongoDB", () => { if (lobbyMode) DeleteLobbyChanges(); else DeleteMission(); }));
-            // creator 2026-11-21: Change mode, Mission editor (as before) or Lobby editor (NPCs, counters and shop clerks of the server's lobbies)
+            // 2026-11-21: Change mode, Mission editor (as before) or Lobby editor (NPCs, counters and shop clerks of the server's lobbies)
             var mapMenu = Menu("Map", ("This map's objects...", ShowMapObjects));
             missionOnlyItems.Add(mapMenu.DropDownItems[0]);
             var mode = Menu("Change mode", ("Mission editor", () => SetMode(false)), ("Lobby editor", () => SetMode(true)));
@@ -304,7 +315,7 @@ namespace MissionImporter
                 toolButtons[id] = r;
                 bar.Controls.Add(r);
             }
-            foreach (var (id, label) in new[] { ("lwarp", "Warp zone"), ("lcube", "Transporter cube"), ("lgrinder", "Grinder") })      // the Lobby editor's (creator 2026-11-21)
+            foreach (var (id, label) in new[] { ("lwarp", "Warp zone"), ("lcube", "Transporter cube"), ("lgrinder", "Grinder") })      // the Lobby editor's (2026-11-21)
             {
                 var r = new RadioButton { Text = label, Appearance = Appearance.Button, AutoSize = true, Height = 26, Visible = false, UseVisualStyleBackColor = true, Tag = "aero" };
                 r.CheckedChanged += (s, e) => { if (r.Checked) { sky.Tool = id; sky.Invalidate(); } };
@@ -411,10 +422,10 @@ namespace MissionImporter
                 MapData.NormalizeHeight = normalizeHeightBtn.Checked;
                 sky.Invalidate();
                 Say(MapData.NormalizeHeight
-                    ? "Normalize Height ON: boxes/objects spawn at clean Y = 0 and near-zero floor heights round cleanly to 0."
+                    ? "Normalize Height ON: near-zero floor heights (e.g. 4.87E-13) round cleanly to 0 while preserving real floor elevations."
                     : "Normalize Height OFF: raw legacy PSU barycentric floor heights preserved (e.g. 4.87E-13) for transferred coordinate compatibility.");
             };
-            lockTip.SetToolTip(normalizeHeightBtn, "ON: spawn objects at clean Y = 0 and round near-zero floor heights to 0. OFF: keep raw legacy barycentric floor heights (e.g. 4.87E-13) for PSU coordinate compatibility.");
+            lockTip.SetToolTip(normalizeHeightBtn, "ON: round near-zero floor heights (< 1e-4) to 0 while keeping actual map floor elevations for fences and objects. OFF: preserve raw legacy barycentric floor heights.");
             doorModelsBtn = new CheckBox { Text = "Door Models", Appearance = Appearance.Button, Checked = true, AutoSize = true, Height = 26, UseVisualStyleBackColor = true, Tag = "aero" };
             doorModelsBtn.CheckedChanged += (s, e) =>
             {
@@ -428,6 +439,22 @@ namespace MissionImporter
                 else Say("Door Models OFF.");
             };
             lockTip.SetToolTip(doorModelsBtn, "Show or hide each mission map's 3D door model variant (loaded from the map's .ynj/.xnj archive, ON by default).");
+            boxModelsBtn = new CheckBox { Text = "Box Models", Appearance = Appearance.Button, Checked = true, AutoSize = true, Height = 26, UseVisualStyleBackColor = true, Tag = "aero" };
+            boxModelsBtn.CheckedChanged += (s, e) =>
+            {
+                sky.ShowBoxModels = boxModelsBtn.Checked;
+                sky.Invalidate();
+                if (sky.ShowBoxModels && sky.Map != null)
+                {
+                    var bm = sky.Map.GetBoxMesh(10);
+                    Say("Box Models ON (" + bm.SourceName + ", " + bm.Tris.Count + " tris).");
+                }
+                else Say("Box Models OFF.");
+            };
+            lockTip.SetToolTip(boxModelsBtn, "Show or hide each mission map's 3D container/box model variant (loaded from the map's .ynj/.xnj archive, ON by default).");
+            boxModelPickBtn = new Button { Text = "Switch Box Model", AutoSize = true, Height = 26, UseVisualStyleBackColor = true, Tag = "aero" };
+            boxModelPickBtn.Click += (s, e) => ShowBoxModelPicker();
+            lockTip.SetToolTip(boxModelPickBtn, "Visually switch the 3D container/box model shown for this map in the editor only (does not change the in-game model).");
             rotateYBtn = new CheckBox { Text = "Rotate Y", Appearance = Appearance.Button, Checked = false, AutoSize = true, Height = 26, UseVisualStyleBackColor = true, Tag = "aero" };
             rotateYBtn.CheckedChanged += (s, e) =>
             {
@@ -447,7 +474,7 @@ namespace MissionImporter
             toolbarCoordZ = new Label { Text = "Z: --", ForeColor = CoordColorZ, Font = coordMono, AutoSize = true, Margin = new Padding(0, 0, 10, 0), Tag = "keep-color" };
             toolbarCoordRot = new Label { Text = "Rot Y: --", ForeColor = CoordColorRot, Font = coordMono, AutoSize = true, Margin = new Padding(0, 0, 0, 0), Tag = "keep-color" };
             toolbarCoords.Controls.AddRange(new Control[] { toolbarCoordTarget, toolbarCoordX, toolbarCoordY, toolbarCoordZ, toolbarCoordRot });
-            qolBar.Controls.AddRange(new Control[] { floorCollisionBtn, wallCollisionBtn, routeShapeBtn, heightDetectionBtn, view3DBtn, doorModelsBtn, rotateYBtn, toolbarLockBtn, lockAllBtn, textFallbackBtn, toolbarResetHeightBtn, toolbarResetXyzBtn, snappingBtn, snapHeightBtn, normalizeHeightBtn, toolbarCoords });
+            qolBar.Controls.AddRange(new Control[] { floorCollisionBtn, wallCollisionBtn, routeShapeBtn, heightDetectionBtn, view3DBtn, doorModelsBtn, boxModelsBtn, boxModelPickBtn, rotateYBtn, toolbarLockBtn, lockAllBtn, textFallbackBtn, toolbarResetHeightBtn, toolbarResetXyzBtn, snappingBtn, snapHeightBtn, normalizeHeightBtn, toolbarCoords });
             // ---- left: missions and maps
             var left = new Panel { Dock = DockStyle.Left, Width = 330 };
             var missionsBox = new GroupBox { Text = "Missions (yours and the server's own: all can be changed and saved)", Dock = DockStyle.Top, Height = 250 };
@@ -486,7 +513,7 @@ namespace MissionImporter
             var tThings = new TabPage("In this block");
             var kindsBox = new GroupBox { Text = "Enemies in the selected group (at most 10; in waves, 10 a row)", Dock = DockStyle.Bottom, Height = 228 };
             kindsBox.Controls.Add(kinds);
-            // creator 2026-11-21: Sequencing, with its explanation in a tooltip on the (?) to its right
+            // 2026-11-21: Sequencing, with its explanation in a tooltip on the (?) to its right
             var seqRow = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 26, WrapContents = false };
             var seqHelp = new Label { Text = "(?)", AutoSize = true, ForeColor = DarkText, Cursor = Cursors.Help, Padding = new Padding(0, 5, 0, 0), Font = new Font("Segoe UI", 9f, FontStyle.Bold), Tag = "keep-color" };
             const string seqTip = "Sequencing: this group's enemies come out a few at a time instead of all together. Pick how in the box to the right:\n"
@@ -583,12 +610,18 @@ namespace MissionImporter
                     Say("Block " + Block + " player spawn XYZ coordinates are locked (" + FormatLockIcon(true) + "). Unlock it before moving.");
                     return;
                 }
+                CaptureGridUndo(blockGrid, e);
                 RefreshBlocks(); RefreshMissionLockAndCoords(); sky.Invalidate();
             };
-            missionGrid.PropertyValueChanged += (s, e) => { if (e.ChangedItem.Label == "MaxRank") FillRanks(); };
+            missionGrid.PropertyValueChanged += (s, e) =>
+            {
+                CaptureGridUndo(missionGrid, e);
+                if (e.ChangedItem.Label == "MaxRank") FillRanks();
+            };
             music.SelectedIndexChanged += (s, e) =>
             {
                 if (filling || current == null || blocks.SelectedIndex < 0) return;
+                PushMissionUndo();
                 current.Blocks[blocks.SelectedIndex].Music = music.SelectedIndex <= 0 ? -1 : MissionData.Music[music.SelectedIndex - 1].Track;
                 blockGrid.Refresh();
             };
@@ -608,19 +641,21 @@ namespace MissionImporter
                     if (have.Count > 0 && !have.Contains(ts.Model)) ts.Model = have[0];
                     thingGrid.Refresh();
                 }
+                CaptureGridUndo(thingGrid, e);
                 FillThings(); RefreshMissionLockAndCoords(); sky.Invalidate();
             };
-            kinds.CellValueChanged += (s, e) => ReadKinds();
+            kinds.CellValueChanged += (s, e) => { if (!filling) { PushMissionUndo(); ReadKinds(); } };
             sequencing.CheckedChanged += (s, e) =>
             {
                 sequenceMode.Visible = sequencing.Checked;
-                if (!filling && thingGrid.SelectedObject is EnemyGroup sg) { sg.Sequencing = sequencing.Checked; FillThings(); sky.Invalidate(); }
+                if (!filling && thingGrid.SelectedObject is EnemyGroup sg) { PushMissionUndo(); sg.Sequencing = sequencing.Checked; FillThings(); sky.Invalidate(); }
             };
             sequenceMode.SelectedIndexChanged += (s, e) =>
             {
-                if (!filling && thingGrid.SelectedObject is EnemyGroup sg) { sg.SequenceMode = sequenceMode.SelectedIndex == 1 ? SequencingMode.Waves : SequencingMode.OneAtATime; FillThings(); sky.Invalidate(); }
+                if (!filling && thingGrid.SelectedObject is EnemyGroup sg) { PushMissionUndo(); sg.SequenceMode = sequenceMode.SelectedIndex == 1 ? SequencingMode.Waves : SequencingMode.OneAtATime; FillThings(); sky.Invalidate(); }
             };
-            kinds.UserDeletedRow += (s, e) => ReadKinds();
+            kinds.UserDeletedRow += (s, e) => { if (!filling) { PushMissionUndo(); ReadKinds(); } };
+            sky.BeforeEdit += () => { if (lobbyMode) PushLobbyUndo(); else PushMissionUndo(); };
             sky.Placed += PlaceAt;
             sky.FenceDrawn += AddFence;
             sky.Picked += o => { if (lobbyMode) SelectLobbyThing(o); else Select(o); };
@@ -652,9 +687,10 @@ namespace MissionImporter
                     Say("Counter " + nc.Number + " XYZ coordinates are locked (" + FormatLockIcon(true) + "). Unlock it before moving.");
                     return;
                 }
+                CaptureGridUndo(counterGrid, e);
                 RefreshMissionLockAndCoords(); sky.Invalidate();
             };
-            counterPick.SelectedIndexChanged += (s, e) => { if (current != null && !filling && counterPick.SelectedIndex >= 0) current.Counter = MissionData.Counters[counterPick.SelectedIndex].Number; missionGrid.Refresh(); };
+            counterPick.SelectedIndexChanged += (s, e) => { if (current != null && !filling && counterPick.SelectedIndex >= 0) { PushMissionUndo(); current.Counter = MissionData.Counters[counterPick.SelectedIndex].Number; } missionGrid.Refresh(); };
             npcs.SelectedIndexChanged += (s, e) => { npcGrid.SelectedObject = npcs.SelectedItem; RefreshMissionLockAndCoords(); };
             npcGrid.PropertyValueChanged += (s, e) =>
             {
@@ -665,16 +701,25 @@ namespace MissionImporter
                     Say(ln.Label + " XYZ coordinates are locked (" + FormatLockIcon(true) + "). Unlock it before moving.");
                     return;
                 }
+                CaptureGridUndo(npcGrid, e);
                 FillNpcs(); RefreshMissionLockAndCoords(); sky.Invalidate();
             };
             showLobby.Click += (s, e) => ShowLobby();
-            KeyDown += (s, e) => { if (e.KeyCode == Keys.Delete && sky.Focused) { DeleteSelected(); e.Handled = true; } };
+            KeyDown += (s, e) =>
+            {
+                if (e.KeyCode == Keys.Delete && sky.Focused) { DeleteSelected(); e.Handled = true; }
+                else if (e.Control && e.KeyCode == Keys.Z) { Undo(); e.Handled = true; e.SuppressKeyPress = true; }
+            };
+            undoKeyFilter = new UndoKeyFilter(this);
+            Application.AddMessageFilter(undoKeyFilter);
+            FormClosed += (s, e) => { if (undoKeyFilter != null) { Application.RemoveMessageFilter(undoKeyFilter); undoKeyFilter = null; } };
             ApplyDarkTheme(this);
             RefreshAllLockTexts();
             Shown += (s, e) => Start(gameArg);
         }
         static bool IsCoordProp(string name) =>
             name == "X" || name == "Y" || name == "Z" || name == "EndX" || name == "EndY" || name == "EndZ" || name == "ArriveX" || name == "ArriveY" || name == "ArriveZ";
+        /// <summary>Returns a short human-readable label for the object targeted by Lock/Reset Height/Reset XYZ.</summary>
         static string DescribeLockTarget(object o)
         {
             switch (o)
@@ -697,6 +742,7 @@ namespace MissionImporter
                 default: x = y = z = 0; return false;
             }
         }
+        /// <summary>Resolves the currently active editable target from the SkyView selection or right-hand inspector tab.</summary>
         object ActiveLockTarget()
         {
             if (lobbyMode)
@@ -715,6 +761,7 @@ namespace MissionImporter
             }
             return null;
         }
+        /// <summary>Toggles XYZ movement locking on the currently active target.</summary>
         void ToggleActiveLock()
         {
             if (lobbyMode) { ToggleLobbyLock(); return; }
@@ -737,11 +784,13 @@ namespace MissionImporter
             sky.Invalidate();
             Say(DescribeLockTarget(target) + " XYZ coordinates " + (nowLocked ? "locked (" + FormatLockIcon(true) + ")." : "unlocked (" + FormatLockIcon(false) + ")."));
         }
+        /// <summary>Resets the selected object's Y elevation (including Post B EndY for laser fences) to 0.</summary>
         void ResetSelectedHeight()
         {
             var target = ActiveLockTarget();
             if (target == null) { Say("Select a box or object first to reset its height."); return; }
             if (sky.IsItemLocked(target)) { Say(DescribeLockTarget(target) + " XYZ coordinates are locked (" + FormatLockIcon(true) + "). Unlock it before resetting height."); return; }
+            if (lobbyMode) PushLobbyUndo(); else PushMissionUndo();
             switch (target)
             {
                 case FenceSpot fs: fs.Y = 0f; fs.EndY = 0f; break;
@@ -757,11 +806,13 @@ namespace MissionImporter
             sky.Invalidate();
             Say("Reset Height: " + DescribeLockTarget(target) + " Y set to 0.");
         }
+        /// <summary>Resets the selected object's X, Y, and Z coordinates to (0, 0, 0).</summary>
         void ResetSelectedXYZ()
         {
             var target = ActiveLockTarget();
             if (target == null) { Say("Select a box or object first to reset its XYZ coordinates."); return; }
             if (sky.IsItemLocked(target)) { Say(DescribeLockTarget(target) + " XYZ coordinates are locked (" + FormatLockIcon(true) + "). Unlock it before resetting XYZ."); return; }
+            if (lobbyMode) PushLobbyUndo(); else PushMissionUndo();
             switch (target)
             {
                 case WarpExit we: we.X = 0f; we.Y = 0f; we.Z = 0f; we.LowestHeight = -10f; break;
@@ -1022,6 +1073,7 @@ namespace MissionImporter
             btn.FlatAppearance.MouseOverBackColor = DarkHover;
             lockTip.SetToolTip(btn, tipText);
         }
+        /// <summary>Updates all Lock/Unlock button captions and tooltips across toolbar, inspector tabs, and Lobby mode.</summary>
         void RefreshAllLockTexts()
         {
             if (lockAllBtn != null)
@@ -1069,6 +1121,7 @@ namespace MissionImporter
                 }
             }
         }
+        /// <summary>Synchronizes lock button states and colored X/Y/Z/Rot Y labels across all Mission Editor inspector panels.</summary>
         void RefreshMissionLockAndCoords()
         {
             var thingTarget = sky.Selected is Placed || sky.Selected is FenceEnd ? sky.Selected : things.SelectedItem;
@@ -1110,6 +1163,7 @@ namespace MissionImporter
         }
         void Say(string s) { status.Text = s; }
         // ---------------- start ----------------
+        /// <summary>Locates the PSU DATA folder, loads reference sheets, reads MongoDB missions/lobbies, and populates UI lists.</summary>
         void Start(string gameArg)
         {
             string here = AppDomain.CurrentDomain.BaseDirectory;
@@ -1203,6 +1257,7 @@ namespace MissionImporter
             }
             return null;
         }
+        /// <summary>Configures columns and edit handlers for the Ranks, Enemy Kinds, Drops, and Rewards DataGridViews.</summary>
         void SetupGrids()
         {
             ranks.AllowUserToAddRows = ranks.AllowUserToDeleteRows = false;
@@ -1233,7 +1288,7 @@ namespace MissionImporter
         }
         // ---------------- maps ----------------
         /// <summary>
-        /// The map list in two folders (creator 2026-11-15): "PSU Demo Base Game", the beta's own maps (DATA\Scene, Scene2), and "PSP DLC Maps",
+        /// The map list in two folders (2026-11-15): "PSU Demo Base Game", the beta's own maps (DATA\Scene, Scene2), and "PSP DLC Maps",
         /// the Phantasy Star Portable maps the DLC Importer brought into DATA\DLC-PSP. A search opens both folders on what it finds.
         /// </summary>
         void FillMaps()
@@ -1335,6 +1390,7 @@ namespace MissionImporter
                 case "bs": return "boss arena"; default: return "area " + code;
             }
         }
+        /// <summary>Looks up and caches the parsed <see cref="MapData"/> for a map filename (e.g. "xf_sn_sn7005_00").</summary>
         MapData MapFor(string file)
         {
             var hit = mapFiles.FirstOrDefault(m => m.File == file);
@@ -1346,6 +1402,39 @@ namespace MissionImporter
                 return psp == null ? null : MapData.Load(psp.Path);
             }
             return MapData.Load(hit.Path);
+        }
+        /// <summary>Opens a dropdown menu to visually switch the 3D box/container model used for the active map in the editor without affecting in-game data.</summary>
+        void ShowBoxModelPicker()
+        {
+            var md = sky.Map ?? CurrentMap();
+            if (md == null) { Say("Select a map or mission block first to switch its visual box model."); return; }
+            var cms = new ContextMenuStrip { Renderer = new ToolStripProfessionalRenderer(new DarkColorTable()) };
+            var autoItem = new ToolStripMenuItem("Auto (by each box's Model ID)") { Checked = md.BoxVisualIndex < 0 };
+            autoItem.Click += (s, e) =>
+            {
+                md.BoxVisualIndex = -1;
+                if (!sky.ShowBoxModels) { sky.ShowBoxModels = true; if (boxModelsBtn != null) boxModelsBtn.Checked = true; }
+                sky.Invalidate();
+                Say("Editor box model for " + md.File + ": Auto (by each box's Model ID; in-game models unchanged).");
+            };
+            cms.Items.Add(autoItem);
+            cms.Items.Add(new ToolStripSeparator());
+            var choices = md.GetBoxMeshChoices();
+            for (int i = 0; i < choices.Count; i++)
+            {
+                int idx = i;
+                var ch = choices[i];
+                var item = new ToolStripMenuItem(ch.Label) { Checked = md.BoxVisualIndex == idx };
+                item.Click += (s, e) =>
+                {
+                    md.BoxVisualIndex = idx;
+                    if (!sky.ShowBoxModels) { sky.ShowBoxModels = true; if (boxModelsBtn != null) boxModelsBtn.Checked = true; }
+                    sky.Invalidate();
+                    Say("Editor visual box model for " + md.File + ": " + ch.Label + " (visual only; in-game models unchanged).");
+                };
+                cms.Items.Add(item);
+            }
+            cms.Show(boxModelPickBtn, new Point(0, boxModelPickBtn.Height));
         }
         void PreviewMap()
         {
@@ -1370,6 +1459,7 @@ namespace MissionImporter
             if (keep != null && missions.Items.Contains(keep)) missions.SelectedItem = keep;
             filling = false;
         }
+        /// <summary>Creates a blank editable mission with default C-S2 rank rows and opens it in the editor.</summary>
         void NewMission()
         {
             var m = new Mission { Name = "New Mission " + (imported.Count + 1), Quest = MissionData.NextQuest(imported) };
@@ -1386,6 +1476,7 @@ namespace MissionImporter
             missions.SelectedItem = m;
             Say("New mission: add its blocks from the map list, then place its spawn, enemies, boxes and doors.");
         }
+        /// <summary>Duplicates the currently open mission under a new name for safe customization.</summary>
         void CopyMission()
         {
             if (current == null) return;
@@ -1396,6 +1487,7 @@ namespace MissionImporter
             missions.SelectedItem = m;
             Say("Copied. Give it a new name; it saves as a mission of its own (the original is not changed).");
         }
+        /// <summary>Binds a <see cref="Mission"/> to all UI tabs, loads Block 1 into SkyView, and refreshes property grids.</summary>
         void Open(Mission m)
         {
             current = m;
@@ -1437,11 +1529,13 @@ namespace MissionImporter
             if (keep >= 0 && keep < blocks.Items.Count) blocks.SelectedIndex = keep;
             filling = false;
         }
+        /// <summary>Appends the map selected in the left tree as the next block of the active mission.</summary>
         void AddBlock()
         {
             if (current == null) NewMission();
             if (!(maps.SelectedNode?.Tag is MapItem mi)) return;
             if (mi.Psp && !mi.InGame) { Say("This PSP map isn't in the game's map folder yet: run the DLC Importer (dev folder) once, and it puts every PSP map there."); return; }
+            PushMissionUndo();
             var b = new Block { Map = mi.File, Title = "Block " + (current.Blocks.Count + 1) };
             if (MissionData.MapSpawns.TryGetValue(mi.File, out var sp)) { b.X = sp.X; b.Y = sp.Y; b.Z = sp.Z; b.Facing = sp.Facing; b.SpawnFrom = "found: " + sp.Name + " starts players here"; }
             else b.SpawnFrom = "not found in the map file: click Player spawn, then the map";
@@ -1455,26 +1549,31 @@ namespace MissionImporter
             ShowBlock(current.Blocks.Count);
             Say("Block " + current.Blocks.Count + " is " + mi.File + ". Player spawn: " + b.SpawnFrom + ".");
         }
+        /// <summary>Moves the active block earlier (-1) or later (+1) in the mission's block sequence.</summary>
         void MoveBlock(int by)
         {
             int i = blocks.SelectedIndex, j = i + by;
             if (current == null || i < 0 || j < 0 || j >= current.Blocks.Count) return;
+            PushMissionUndo();
             var b = current.Blocks[i]; current.Blocks[i] = current.Blocks[j]; current.Blocks[j] = b;
             foreach (var p in current.Enemies.Cast<Placed>().Concat(current.Boxes).Concat(current.Doors)) p.Block = p.Block == i + 1 ? j + 1 : p.Block == j + 1 ? i + 1 : p.Block;
             RefreshBlocks();
             blocks.SelectedIndex = j;
         }
+        /// <summary>Removes the current block from the mission and renumbers subsequent blocks and objects.</summary>
         void RemoveBlock()
         {
             int i = blocks.SelectedIndex;
             if (current == null || i < 0) return;
             if (MessageBox.Show(this, "Remove block " + (i + 1) + " and everything placed in it?", Text, MessageBoxButtons.YesNo) != DialogResult.Yes) return;
+            PushMissionUndo();
             current.Blocks.RemoveAt(i);
             current.Enemies.RemoveAll(p => p.Block == i + 1); current.Boxes.RemoveAll(p => p.Block == i + 1); current.Doors.RemoveAll(p => p.Block == i + 1);
             foreach (var p in current.Enemies.Cast<Placed>().Concat(current.Boxes).Concat(current.Doors)) if (p.Block > i + 1) p.Block--;
             RefreshBlocks();
             ShowBlock(Math.Min(i + 1, current.Blocks.Count));
         }
+        /// <summary>Switches SkyView and the inspector to block number <paramref name="n"/> (1-based).</summary>
         void ShowBlock(int n)
         {
             if (current == null || n < 1 || n > current.Blocks.Count) return;
@@ -1550,7 +1649,7 @@ namespace MissionImporter
             for (int i = 1; ; i++) if (!set.Contains(stem + i)) return stem + i;
         }
         /// <summary>
-        /// The Laser fence tool (creator 2026-11-15): a fence from where the drag started to where it ended, and its terminal beside the middle of it on
+        /// The Laser fence tool (2026-11-15): a fence from where the drag started to where it ended, and its terminal beside the middle of it on
         /// the side the block's player spawn is (where players come from), facing the fence. It opens with the first key of this block no other fence
         /// or door uses, or key 0.
         /// </summary>
@@ -1560,7 +1659,7 @@ namespace MissionImporter
             float len = (float)Math.Sqrt((bx - ax) * (bx - ax) + (bz - az) * (bz - az));
             if (len < 10) { Say("Press where the laser fence starts, drag to where it ends and let go."); return; }
             var md = CurrentMap();
-            // creator 2026-11-23: each map's own fence (Neudaiz's Mizuraki maps: posts 3-5, walls 0, 1, 3, terminal 1), read from its objects (MapData.Things)
+            // 2026-11-23: each map's own fence (Neudaiz's Mizuraki maps: posts 3-5, walls 0, 1, 3, terminal 1), read from its objects (MapData.Things)
             var posts = md?.ModelsOf("fence") ?? new List<int>(); var walls = md?.ModelsOf("wall") ?? new List<int>(); var terminals = md?.ModelsOf("terminal") ?? new List<int>();
             bool known = md != null && md.Things.Count > 0;
             if (known && (posts.Count == 0 || walls.Count == 0 || terminals.Count == 0))
@@ -1574,6 +1673,7 @@ namespace MissionImporter
                 return;
             }
             if (current.Fences.Count(f => f.Block == Block) >= 16) { Say("At most 16 laser fences a block."); return; }
+            PushMissionUndo();
             var b = current.Blocks[Block - 1];
             float mx = (ax + bx) / 2, mz = (az + bz) / 2, nx = -(bz - az) / len, nz = (bx - ax) / len;
             if ((b.X - mx) * nx + (b.Z - mz) * nz < 0) { nx = -nx; nz = -nz; }        // the spawn's side
@@ -1587,11 +1687,11 @@ namespace MissionImporter
                     .Select(k => k.Number).OrderBy(n => n).DefaultIfEmpty(-1).First();
                 if (key < 0) { Say("All 13 key numbers are assigned to doors or fences. Place a matching key before adding another fence."); return; }
             }
-            float faY = MapData.NormalizeHeight ? 0f : ay, fbY = MapData.NormalizeHeight ? 0f : by;
+            float faY = MapData.NormalizeY(ay), fbY = MapData.NormalizeY(by);
             var fs = new FenceSpot { Id = NextId("b" + Block + "-fence-", current.Fences.Select(o => o.Id)), Block = Block, X = ax, Y = faY, Z = az, EndX = bx, EndY = fbY, EndZ = bz, OpensWithKey = key,
                 Model = known ? posts[0] : 0, Wall = known ? walls[0] : 0 };
             fs.Terminal.Model = known ? terminals[0] : 0;
-            fs.Terminal.Block = Block; fs.Terminal.X = tx; fs.Terminal.Z = tz; fs.Terminal.Y = MapData.NormalizeHeight ? 0f : (md?.Ground(tx, tz, ay) ?? ay);
+            fs.Terminal.Block = Block; fs.Terminal.X = tx; fs.Terminal.Z = tz; fs.Terminal.Y = MapData.NormalizeY(md?.Ground(tx, tz, ay) ?? ay);
             fs.Terminal.Facing = (float)(Math.Atan2(mx - tx, mz - tz) * 180 / Math.PI);
             current.Fences.Add(fs);
             FillThings(); Select(fs);
@@ -1599,11 +1699,13 @@ namespace MissionImporter
             Say(fs.Label + " placed (" + len.ToString("0") + " long), its terminal beside it. Drag the terminal or post B with Select / move. " +
                 (hasKey ? "Key " + key + " of this block opens it." : "Now place key " + key + " with Key: a player who takes it opens the fence at the terminal."));
         }
+        /// <summary>Creates or moves a placed mission object (spawn, enemies, box, key, door, warp, scenery, counter, NPC) at world (x, y, z).</summary>
         void PlaceAt(float x, float y, float z)
         {
-            if (MapData.NormalizeHeight) y = 0f;       // Normalize Height ON: spawn at clean Y = 0; OFF: preserve raw floor height
+            y = MapData.NormalizeY(y);                 // Normalize Height ON: clean near-zero floor noise (< 1e-4) to 0 while keeping elevated floor Y
             if (lobbyMode) { PlaceInLobby(x, y, z); return; }
             if (current == null) return;
+            PushMissionUndo();
             string tool = sky.Tool;
             if (sky.BlockNumber <= 0 && tool != "counter" && tool != "npc") { Say("Pick a block of the mission first (Blocks tab)."); return; }
             if (sky.BlockNumber > 0 && (tool == "counter" || tool == "npc")) { Say("Counters and NPCs stand in a lobby: pick one on the Counter tab and press Show this lobby."); return; }
@@ -1638,7 +1740,7 @@ namespace MissionImporter
                     break;
                 case "thing": case "checkpoint": case "heal": case "pp":
                     {
-                        // creator 2026-11-23/24: the block map's own checkpoints, healing pads, PP refills (each its own button) and scenery (sheets/map_objects.json tool 'object')
+                        // 2026-11-23/24: the block map's own checkpoints, healing pads, PP refills (each its own button) and scenery (sheets/map_objects.json tool 'object')
                         var md = CurrentMap();
                         MapData.Shown = md;
                         string kind = tool == "thing" ? "scenery" : tool;
@@ -1722,7 +1824,10 @@ namespace MissionImporter
         {
             if (lobbyMode) { DeleteLobbyThing(); return; }
             if (current == null) return;
-            switch (sky.Selected ?? things.SelectedItem)
+            var target = sky.Selected ?? things.SelectedItem;
+            if (target == null) return;
+            PushMissionUndo();
+            switch (target)
             {
                 case EnemyGroup g: current.Enemies.Remove(g); break;
                 case BoxSpot b: current.Boxes.Remove(b); break;
@@ -1740,27 +1845,33 @@ namespace MissionImporter
         }
         MapData CurrentMap() => current == null || current.Blocks.Count == 0 ? null : MapFor(current.Blocks[Block - 1].Map);
         bool CanChange() { if (current == null || current.Blocks.Count == 0) return false; return true; }
+        /// <summary>Runs <see cref="Auto.Boxes"/> to suggest breakable containers near enemy groups in the active block.</summary>
         void AutoBoxes()
         {
             var md = CurrentMap();
             if (!CanChange() || md == null || md.Tris.Count == 0) return;
+            PushMissionUndo();
             int n = Auto.Boxes(current, Block, md).Count;
             FillThings(); sky.Invalidate();
             Say(n + " boxes placed on open ground by the enemy groups of block " + Block + ". Move or delete any you don't want.");
         }
+        /// <summary>Runs <see cref="Auto.Doors"/> to place entry/exit doors at the ends of the block's walking routes.</summary>
         void AutoDoors()
         {
             var md = CurrentMap();
             if (!CanChange() || md == null) return;
             if (md.Route.Count == 0) { Say("This map has no walking routes to put doors on: place them by hand."); return; }
+            PushMissionUndo();
             var add = Auto.Doors(current, Block, md);
             FillThings(); sky.Invalidate();
             Say(add.Count == 0 ? "Block " + Block + " already has its doors." : add.Count + " doors placed at the ends of block " + Block + "'s routes (" + string.Join(", ", add.Select(a => a.Kind)) + "). Move them to the real doorways.");
         }
+        /// <summary>Runs <see cref="Auto.FillBlock"/> to populate missing spawn, doors, enemies, and boxes in the active block.</summary>
         void AutoFill()
         {
             var md = CurrentMap();
             if (!CanChange() || md == null) return;
+            PushMissionUndo();
             string said = Auto.FillBlock(current, Block, md, (float)wake.Value, (float)walk.Value);
             blockGrid.Refresh(); FillThings(); RefreshMissionLockAndCoords(); sky.Invalidate();
             Say("Auto-fill " + said + ". These are suggestions from the map's routes and floor: check them on the sky view.");
@@ -1832,7 +1943,7 @@ namespace MissionImporter
             return notes;
         }
         /// <summary>
-        /// Map > This map's objects (creator 2026-11-23): what the shown block's beta map carries ready to place, from its own object list (MapData.Things,
+        /// Map > This map's objects (2026-11-23): what the shown block's beta map carries ready to place, from its own object list (MapData.Things,
         /// grouped by sheets/map_objects.json): the number to give a box, door, fence, wall or terminal, its model, its row in the map's list.
         /// </summary>
         void ShowMapObjects()
@@ -1859,6 +1970,7 @@ namespace MissionImporter
             ApplyDarkTheme(f);
             f.ShowDialog(this);
         }
+        /// <summary>Runs <see cref="MissionData.Check"/> and displays blocking errors or warnings found in the current mission.</summary>
         bool ShowProblems(bool always)
         {
             if (current == null) return false;
@@ -1947,16 +2059,30 @@ namespace MissionImporter
             }
             catch (Exception e) { MessageBox.Show(this, "Saving failed: " + e.Message, "Save", MessageBoxButtons.OK, MessageBoxIcon.Error); }
         }
+        /// <summary>Shows a Critical red Yes/No confirmation before restoring original data so unsaved or saved progress is not lost by mistake.</summary>
+        bool ConfirmRestoreOriginal() =>
+            MessageBox.Show(
+                this,
+                "Would you like to restore original? This will delete your progress and restore the previously saved original state.",
+                "Restore server's original",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Error,
+                MessageBoxDefaultButton.Button2) == DialogResult.Yes;
+
         /// <summary>A server mission's saved version taken out of MongoDB: the server plays its own again from its next start.</summary>
         void RestoreOriginal()
         {
             if (current == null || !current.ServerOwn) { Say("Pick one of the server's own missions (Unsafe Passage, Mad Creatures, Plains Overlord): only they have an original to restore."); return; }
-            if (!current.Changed && current.SavedAs == null) { Say(current.Name + " is still the server's own: there is nothing to restore."); return; }
-            if (MessageBox.Show(this, "Put the server's own " + current.Name + " back?\n\nYour saved version is taken out of MongoDB, and its boxes go back to what they were before your first save over it. " +
-                    "The server plays its own from its next start.", "Restore server's original", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
-            try { MissionData.Delete(current.Name, true, current.HadOwnDrops, current.City); }
-            catch (Exception e) { MessageBox.Show(this, "Restoring failed: " + e.Message, Text); return; }
+            bool hasUndo = undoStack.Any(u => !u.LobbyMode && u.TargetMission == current);
+            if (!current.Changed && current.SavedAs == null && !hasUndo) { Say(current.Name + " is still the server's own: there is nothing to restore."); return; }
+            if (!ConfirmRestoreOriginal()) return;
+            if (current.Changed || current.SavedAs != null)
+            {
+                try { MissionData.Delete(current.Name, true, current.HadOwnDrops, current.City); }
+                catch (Exception e) { MessageBox.Show(this, "Restoring failed: " + e.Message, Text); return; }
+            }
             string name = current.Name;
+            undoStack.RemoveAll(u => !u.LobbyMode && u.TargetMission == current);
             imported.Remove(current);
             current = null;
             FillMissions();
@@ -1967,7 +2093,7 @@ namespace MissionImporter
         readonly Dictionary<string, MapData> floorMaps = new Dictionary<string, MapData>();
         /// <summary>
         /// Spawns, enemy groups, boxes and doors standing more than 30 above or below the floor players walk on (MapData.Ground), so out of reach:
-        /// a door up on a corridor's roof never opens (creator 2026-11-13: Unsafe Passage's way out and end door). With put, each is set on that floor.
+        /// a door up on a corridor's roof never opens (2026-11-13: Unsafe Passage's way out and end door). With put, each is set on that floor.
         /// </summary>
         List<string> FloorNotes(bool put)
         {
@@ -1980,16 +2106,24 @@ namespace MissionImporter
                 if (md == null) continue;
                 var g = md.Ground(b.X, b.Z, b.Y);
                 if (g.HasValue && Math.Abs(g.Value - b.Y) > 30) { notes.Add("Block " + (i + 1) + "'s player spawn is " + Math.Abs(b.Y - g.Value).ToString("0") + (b.Y > g.Value ? " up" : " down")); if (put) b.Y = g.Value; }
-                foreach (var p in current.Enemies.Cast<Placed>().Concat(current.Boxes).Concat(current.Doors).Concat(current.Keys).Where(p => p.Block == i + 1))
+                foreach (var p in current.Enemies.Cast<Placed>().Concat(current.Boxes).Concat(current.Doors).Concat(current.Keys).Concat(current.Fences).Concat(current.Fences.Select(f => (Placed)f.Terminal)).Where(p => p.Block == i + 1))
                 {
                     var f = md.Ground(p.X, p.Z, p.Y);
                     if (!f.HasValue || Math.Abs(f.Value - p.Y) <= 30) continue;
                     notes.Add("block " + (i + 1) + ": " + p.Label + " is " + Math.Abs(p.Y - f.Value).ToString("0") + (p.Y > f.Value ? " up" : " down"));
-                    if (put) p.Y = f.Value;
+                    if (put) p.Y = MapData.NormalizeY(f.Value);
+                }
+                foreach (var fn in current.Fences.Where(fn => fn.Block == i + 1))
+                {
+                    var f = md.Ground(fn.EndX, fn.EndZ, fn.EndY);
+                    if (!f.HasValue || Math.Abs(f.Value - fn.EndY) <= 30) continue;
+                    notes.Add("block " + (i + 1) + ": Post B of " + fn.Id + " is " + Math.Abs(fn.EndY - f.Value).ToString("0") + (fn.EndY > f.Value ? " up" : " down"));
+                    if (put) fn.EndY = MapData.NormalizeY(f.Value);
                 }
             }
             return notes;
         }
+        /// <summary>Deletes a custom mission from MongoDB (or restores a server-owned mission back to its original).</summary>
         void DeleteMission()
         {
             if (current != null && current.ServerOwn) { RestoreOriginal(); return; }
@@ -2001,6 +2135,181 @@ namespace MissionImporter
             current = null;
             FillMissions();
             Say("Deleted.");
+        }
+
+        // ---------------- 32-step Undo & Ctrl+Z support ----------------
+        /// <summary>Global Win32 keyboard filter so Ctrl+Z triggers <see cref="Undo"/> even when SkyView, PropertyGrid, or DataGridView holds focus.</summary>
+        sealed class UndoKeyFilter : IMessageFilter
+        {
+            readonly MainForm owner;
+            public UndoKeyFilter(MainForm owner) { this.owner = owner; }
+            public bool PreFilterMessage(ref Message m)
+            {
+                const int WM_KEYDOWN = 0x0100;
+                if (m.Msg != WM_KEYDOWN || Form.ActiveForm != owner) return false;
+                if ((Control.ModifierKeys & Keys.Control) != Keys.Control || (Control.ModifierKeys & Keys.Alt) != 0) return false;
+                if ((Keys)(int)m.WParam != Keys.Z) return false;
+                var focused = Control.FromHandle(m.HWnd);
+                if (focused is TextBoxBase tb && tb.CanUndo) return false; // Preserve native text undo while editing text inside an active TextBox
+                owner.Undo();
+                return true;
+            }
+        }
+        /// <summary>Captures an Undo snapshot before a PropertyGrid edit by briefly reverting to OldValue, pushing, and re-applying the new value.</summary>
+        void CaptureGridUndo(PropertyGrid grid, PropertyValueChangedEventArgs e)
+        {
+            var prop = e.ChangedItem?.PropertyDescriptor;
+            if (prop == null || grid.SelectedObject == null) { if (lobbyMode) PushLobbyUndo(); else PushMissionUndo(); return; }
+            var newVal = prop.GetValue(grid.SelectedObject);
+            try
+            {
+                prop.SetValue(grid.SelectedObject, e.OldValue);
+                if (lobbyMode) PushLobbyUndo(); else PushMissionUndo();
+                prop.SetValue(grid.SelectedObject, newVal);
+            }
+            catch { if (lobbyMode) PushLobbyUndo(); else PushMissionUndo(); }
+        }
+        /// <summary>Pushes an entry onto the 32-step Undo stack, evicting the oldest entry if the cap is exceeded.</summary>
+        void PushUndoEntry(UndoEntry entry)
+        {
+            undoStack.Add(entry);
+            while (undoStack.Count > MaxUndoSteps) undoStack.RemoveAt(0);
+        }
+        /// <summary>Captures the active Mission's current state onto the 32-step Undo stack before a mutation.</summary>
+        void PushMissionUndo()
+        {
+            if (filling || current == null) return;
+            PushUndoEntry(new UndoEntry { LobbyMode = false, TargetMission = current, MissionSnap = CloneMission(current), BlockIndex = blocks.SelectedIndex });
+        }
+        /// <summary>Captures the active Lobby Editor state onto the 32-step Undo stack before a mutation.</summary>
+        void PushLobbyUndo()
+        {
+            if (filling) return;
+            PushUndoEntry(new UndoEntry { LobbyMode = true, LobbySnap = LobbyData.SnapshotThings(), LobbyChanged = LobbyData.Changed, LobbyId = Lobby?.Id });
+        }
+        /// <summary>Restores the most recent state from the 32-step Undo stack (invoked by Ctrl+Z, Edit > Undo, and MainForm.Aero.cs Quick Access Undo).</summary>
+        public void Undo()
+        {
+            for (int i = undoStack.Count - 1; i >= 0; i--)
+            {
+                if (undoStack[i].LobbyMode != lobbyMode) continue;
+                var entry = undoStack[i];
+                undoStack.RemoveAt(i);
+                if (entry.LobbyMode)
+                {
+                    LobbyData.RestoreSnapshot(entry.LobbySnap, entry.LobbyChanged);
+                    if (!string.IsNullOrEmpty(entry.LobbyId))
+                    {
+                        int idx = LobbyData.Lobbies.FindIndex(l => l.Id == entry.LobbyId);
+                        if (idx >= 0 && lobbyList.SelectedIndex != idx) lobbyList.SelectedIndex = idx;
+                    }
+                    sky.Selected = null;
+                    lobbyGrid.SelectedObject = null;
+                    FillLobbyThings();
+                    RefreshLobbyLockAndCoords();
+                    sky.Invalidate();
+                    int leftLobby = undoStack.Count(u => u.LobbyMode);
+                    Say("Undone lobby change (" + leftLobby + " / " + MaxUndoSteps + " undo steps remaining).");
+                    return;
+                }
+                if (entry.TargetMission == null) return;
+                CopyMissionState(entry.MissionSnap, entry.TargetMission);
+                current = entry.TargetMission;
+                if (missions.SelectedItem != current && missions.Items.Contains(current))
+                {
+                    filling = true;
+                    missions.SelectedItem = current;
+                    filling = false;
+                }
+                Open(current);
+                if (entry.BlockIndex >= 0 && entry.BlockIndex < current.Blocks.Count)
+                {
+                    blocks.SelectedIndex = entry.BlockIndex;
+                    ShowBlock(entry.BlockIndex + 1);
+                }
+                int leftMission = undoStack.Count(u => !u.LobbyMode);
+                Say("Undone (" + leftMission + " / " + MaxUndoSteps + " undo steps remaining).");
+                return;
+            }
+            Say("Nothing left to undo (up to " + MaxUndoSteps + " steps tracked).");
+        }
+        /// <summary>Creates a deep clone of a <see cref="Mission"/> without circular-reference issues on FenceSpot.Terminal/End.</summary>
+        static Mission CloneMission(Mission src)
+        {
+            var dst = new Mission();
+            CopyMissionState(src, dst);
+            return dst;
+        }
+        /// <summary>Copies all editable fields and collections from <paramref name="src"/> into <paramref name="dst"/> for Undo restoration.</summary>
+        static void CopyMissionState(Mission src, Mission dst)
+        {
+            dst.Name = src.Name; dst.City = src.City; dst.Counter = src.Counter; dst.Location = src.Location;
+            dst.Orders = src.Orders; dst.ClearText = src.ClearText; dst.Quest = src.Quest; dst.MaxRank = src.MaxRank;
+            dst.FinishTo = src.FinishTo; dst.CancelTo = src.CancelTo; dst.Enabled = src.Enabled; dst.GuardiansList = src.GuardiansList;
+            dst.ServerOwn = src.ServerOwn; dst.Changed = src.Changed; dst.HadOwnDrops = src.HadOwnDrops; dst.SavedAs = src.SavedAs;
+            dst.NewCounter = new NewCounter
+            {
+                Use = src.NewCounter.Use, Number = src.NewCounter.Number, Place = src.NewCounter.Place,
+                X = src.NewCounter.X, Y = src.NewCounter.Y, Z = src.NewCounter.Z, Facing = src.NewCounter.Facing, Locked = src.NewCounter.Locked,
+                Name = src.NewCounter.Name, Text = src.NewCounter.Text, Background = src.NewCounter.Background
+            };
+            dst.Ranks = src.Ranks.Select(r => new RankRow
+            {
+                Rank = r.Rank, RequiredLevel = r.RequiredLevel, EnemyLevel = r.EnemyLevel, Reward = r.Reward,
+                PartyMin = r.PartyMin, PartyMax = r.PartyMax, EnemyHpPercent = r.EnemyHpPercent, EnemyDamagePercent = r.EnemyDamagePercent, EnemyExpPercent = r.EnemyExpPercent
+            }).ToList();
+            dst.Blocks = src.Blocks.Select(b => new Block
+            {
+                Map = b.Map, Title = b.Title, Music = b.Music, X = b.X, Y = b.Y, Z = b.Z, Facing = b.Facing,
+                SpawnLocked = b.SpawnLocked, SpawnFrom = b.SpawnFrom, Boss = b.Boss
+            }).ToList();
+            dst.Enemies = src.Enemies.Select(g => new EnemyGroup
+            {
+                Id = g.Id, Block = g.Block, X = g.X, Y = g.Y, Z = g.Z, Facing = g.Facing, Locked = g.Locked,
+                Wake = g.Wake, Walk = g.Walk, FromBox = g.FromBox, Sequencing = g.Sequencing, SequenceMode = g.SequenceMode,
+                Enemies = g.Enemies.Select(e => new EnemyKind { Enemy = e.Enemy, Count = e.Count }).ToList()
+            }).ToList();
+            dst.Boxes = src.Boxes.Select(b => new BoxSpot
+            {
+                Id = b.Id, Block = b.Block, X = b.X, Y = b.Y, Z = b.Z, Facing = b.Facing, Locked = b.Locked,
+                Model = b.Model, Hits = b.Hits, DropTable = b.DropTable, DropType = b.DropType, Slot = b.Slot, ShowFlag = b.ShowFlag
+            }).ToList();
+            dst.Doors = src.Doors.Select(d => new DoorSpot
+            {
+                Id = d.Id, Block = d.Block, X = d.X, Y = d.Y, Z = d.Z, Facing = d.Facing, Locked = d.Locked,
+                Kind = d.Kind, Model = d.Model, ArriveX = d.ArriveX, ArriveY = d.ArriveY, ArriveZ = d.ArriveZ, ArriveFacing = d.ArriveFacing,
+                Radius = d.Radius, AfterFight = d.AfterFight, OpensWithKey = d.OpensWithKey
+            }).ToList();
+            dst.Keys = src.Keys.Select(k => new KeySpot
+            {
+                Id = k.Id, Block = k.Block, X = k.X, Y = k.Y, Z = k.Z, Facing = k.Facing, Locked = k.Locked,
+                Number = k.Number, Appears = k.Appears, Fight = k.Fight, Box = k.Box, Reach = k.Reach, OpenReach = k.OpenReach
+            }).ToList();
+            dst.Things = src.Things.Select(t => new ThingSpot
+            {
+                Id = t.Id, Block = t.Block, X = t.X, Y = t.Y, Z = t.Z, Facing = t.Facing, Locked = t.Locked,
+                Kind = t.Kind, Model = t.Model, Scale = t.Scale
+            }).ToList();
+            dst.Fences = src.Fences.Select(f =>
+            {
+                var nf = new FenceSpot
+                {
+                    Id = f.Id, Block = f.Block, X = f.X, Y = f.Y, Z = f.Z, Facing = f.Facing, Locked = f.Locked,
+                    OpensWithKey = f.OpensWithKey, Model = f.Model, Wall = f.Wall, Reach = f.Reach, EndX = f.EndX, EndY = f.EndY, EndZ = f.EndZ
+                };
+                nf.Terminal.Block = f.Terminal.Block; nf.Terminal.X = f.Terminal.X; nf.Terminal.Y = f.Terminal.Y; nf.Terminal.Z = f.Terminal.Z;
+                nf.Terminal.Facing = f.Terminal.Facing; nf.Terminal.Locked = f.Terminal.Locked; nf.Terminal.Model = f.Terminal.Model;
+                return nf;
+            }).ToList();
+            dst.Drops = src.Drops.Select(d => new DropRow
+            {
+                From = d.From, Kind = d.Kind, Item = d.Item, Name = d.Name, Percent = d.Percent, Amount = d.Amount, AmountMax = d.AmountMax, Rank = d.Rank
+            }).ToList();
+            dst.Rewards = src.Rewards.Select(r => new RewardRow { Rank = r.Rank, Item = r.Item, Name = r.Name }).ToList();
+            dst.Npcs = src.Npcs.Select(n => new Npc
+            {
+                Place = n.Place, Block = n.Block, X = n.X, Y = n.Y, Z = n.Z, Facing = n.Facing, Locked = n.Locked, Model = n.Model
+            }).ToList();
         }
     }
 }
