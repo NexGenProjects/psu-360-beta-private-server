@@ -413,6 +413,7 @@ namespace PsuServer.Data
                 b[detail + DetailTypeAt] = (byte)item.Type;
                 W.Bytes(b, detail + DetailDataAt, DetailData((uint)item.Code), DetailBytes);
                 if (item.GrindLimit > 0 && item.Code >> 24 == WeaponType) b[detail + DetailDataAt + DMaxGrind] = (byte)MaxGrind(item);     // a critical success's limit (823E2DD8 reads it here)
+                if (item.Element > 0) { b[detail + DetailDataAt + DElementAt] = (byte)item.Element; b[detail + DetailDataAt + DElementPercentAt] = (byte)Math.Min(MaxElementPercent, item.ElementPercent); }      // its own (synthesis)
                 if (item.CritElement > 0 && b[detail + DetailDataAt + DElementAt] != 0) b[detail + DetailDataAt + DElementPercentAt] = (byte)Math.Min(MaxElementPercent, b[detail + DetailDataAt + DElementPercentAt] + item.CritElement);
                 W.Bytes(b, at + SlotItemAt + TailAt, Tail((uint)item.Code, item.PpUsed, c, item), TailBytes);
             }
@@ -677,6 +678,11 @@ namespace PsuServer.Data
                 W.U16(tail, GrindAtpAt, (ushort)Math.Min(MaxStat, GrindAtp(item)));                               // and attack (item +0x10, added to the weapon's attack by 823E1928)
                 if (item.CritElement > 0 && tail[ElementAt] != 0) tail[ElementPercentAt] = (byte)Math.Min(MaxElementPercent, tail[ElementPercentAt] + item.CritElement);     // a critical's element % (item +0x15)
             }
+            if (item != null && item.Element > 0 && (code >> 24 == WeaponType || code >> 24 == LineType))      // a synthesized one's own element (823DF3C8 / 823DF480: item +0x14 / +0x15)
+            {
+                tail[ElementAt] = (byte)item.Element;
+                tail[ElementPercentAt] = (byte)Math.Min(MaxElementPercent, item.ElementPercent + (item.CritElement > 0 && code >> 24 == WeaponType && item.Grind > 0 ? item.CritElement : 0));
+            }
             if (ppUsed > 0) W.U16(tail, PpNowAt, (ushort)Math.Max(0, R.U16(tail, PpFullAt) - ppUsed));
             var known = c != null && code >> 24 == WeaponType ? SetOn(c, code, item) : null;
             var art = known == null ? null : ArtOf(known.Code);
@@ -715,7 +721,7 @@ namespace PsuServer.Data
         /// <summary>The attack step of the grind from +grind to +grind+1.</summary>
         public static int GrindAtpStep(BagItem item, int grind) { return GrindStepOf(DetailOf((uint)item.Code)?.GrindAtp, grind); }
         /// <summary>A melee weapon with an element (tail +0xA shot kind 0, +8 element): the ones a critical success raises the element % of.</summary>
-        public static bool MeleeWithElement(BagItem item) { var t = Hex(DetailOf((uint)item.Code)?.Tail, TailBytes); return item.Code >> 24 == WeaponType && t[ShotKindAt] == MeleeKind && t[ElementAt] != 0; }
+        public static bool MeleeWithElement(BagItem item) { var t = Hex(DetailOf((uint)item.Code)?.Tail, TailBytes); return item.Code >> 24 == WeaponType && t[ShotKindAt] == MeleeKind && (t[ElementAt] != 0 || item.Element > 0); }
         public static int ElementPercent(BagItem item) { var t = Tail((uint)item.Code, 0, null, item); return t[ElementAt] == 0 ? 0 : t[ElementPercentAt]; }
 
         public static int Rank(uint code) { return Hex(DetailOf(code)?.Tail, TailBytes)[GrindAt] & 0x0F; }
@@ -1225,12 +1231,13 @@ namespace PsuServer.Data
         }
 
         /// <summary>The 0x48 bytes of 0106: the name, the class, and the details.</summary>
-        public static byte[] FullDetail(uint code, string name)
+        public static byte[] FullDetail(uint code, string name, int element = 0, int elementPercent = 0)
         {
             var b = new byte[FullDetailBytes];
             W.Utf16(b, 0, name, DetailNameBytes);
             b[DetailTypeAt] = (byte)(code >> 24);
             W.Bytes(b, DetailDataAt, DetailData(code), DetailBytes);
+            if (element > 0) { b[DetailDataAt + DElementAt] = (byte)element; b[DetailDataAt + DElementPercentAt] = (byte)Math.Min(MaxElementPercent, elementPercent); }      // a synthesized one's own
             return b;
         }
 
@@ -1311,7 +1318,7 @@ namespace PsuServer.Data
         /// <summary>A weapon's element as the game meets it in a hit: its tail +8 number (1-6) through sheets/elements.json; 0 for none.</summary>
         public static int ElementByte(BagItem item)
         {
-            int number = Hex(DetailOf((uint)item.Code)?.Tail, TailBytes)[ElementAt];
+            int number = item.Element > 0 ? item.Element : Hex(DetailOf((uint)item.Code)?.Tail, TailBytes)[ElementAt];      // its own (synthesis) else its table's
             return Zones.ElementBytes.TryGetValue(number, out int b) ? b : 0;
         }
     }

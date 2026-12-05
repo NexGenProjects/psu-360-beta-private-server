@@ -62,9 +62,19 @@ def main(nbl):
             rows.append({'id': 'synth-' + board, 'board': board, 'board_name': names.get(board, ''), 'table': kind, 'row': i,
                          'board_byte': prow[4], 'product': product, 'product_name': names.get(board, '').replace('[B] ', '', 1) or names.get(product, ''), 'rate': rate, 'rank': rank, 'minutes': max(1, minutes),
                          'materials': materials, 'outputs': outputs})
+    # ElementTbl.ynr (823EBF70): rows of 0xB from +0x10, numbered from 1 (an Output entry's +0xC names one): the element (1-6), then five
+    # (percent, chance in 100) pairs the made item's element % is rolled from; a row of 00 00 'd' ends it
+    et = open(os.path.join(out, 'ElementTbl.ynr'), 'rb').read()
+    element_rows = []
+    for r in range(1, 100):
+        e = et[0x10 + r * 0xB:0x10 + (r + 1) * 0xB]
+        if len(e) < 0xB or e[0] == 0:
+            break
+        element_rows.append({'row': r, 'element': e[0], 'chances': [{'percent': e[1 + k * 2], 'weight': e[2 + k * 2]} for k in range(5)]})
     path = os.path.join(ROOT, 'sheets', 'synthesis.json')
     sheet = json.load(open(path, encoding='utf-8'))
     sheet['rows'] = rows
+    sheet['element_rows'] = element_rows
     json.dump(sheet, open(path, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
     print(len(rows), 'recipes')
 

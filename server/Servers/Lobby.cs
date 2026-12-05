@@ -1020,7 +1020,7 @@ namespace PsuServer.Servers
         {
             var c = s.Character;
             if (c.Items.Count >= BagFile.MaxItems) { Log.Info(c.Name + "'s bag is full, " + left + " " + sold.Name + " not given back"); return; }
-            var back = new BagItem { Id = BagFile.NewId(c), Code = sold.Code, Count = left, Type = sold.Type, Name = sold.Name, Grind = sold.Grind, PpUsed = sold.PpUsed, OffPalette = 1 };
+            var back = new BagItem { Id = BagFile.NewId(c), Code = sold.Code, Count = left, Type = sold.Type, Name = sold.Name, Grind = sold.Grind, Element = sold.Element, ElementPercent = sold.ElementPercent, PpUsed = sold.PpUsed, OffPalette = 1 };
             c.Items.Add(back);
             s.Conn.Send(ItemPickReply.Build(s.Lid, s.Gid, s.Gid, s.Lid, 0, ActToBag, PickOne, 0, BagFile.ItemBlock((uint)back.Id, (uint)back.Code, left), BagFile.FullDetail((uint)back.Code, back.Name)));
         }
@@ -1248,7 +1248,7 @@ namespace PsuServer.Servers
             else item.Count -= count;
             if (onto != null) onto.Count += count;
             else stored.Add(new BagItem { Code = item.Code, Name = item.Name, Type = item.Type, Count = count, Grind = item.Grind, GrindLimit = item.GrindLimit,
-                CritAtp = item.CritAtp, CritElement = item.CritElement, PpUsed = item.PpUsed, Technics = new List<int>(item.Technics) });
+                CritAtp = item.CritAtp, CritElement = item.CritElement, Element = item.Element, ElementPercent = item.ElementPercent, PpUsed = item.PpUsed, Technics = new List<int>(item.Technics) });
             storage.SaveMagItems(c, stored);
             storage.Save(s.Account);
             TakeOffBag(s, id, count);
@@ -1539,7 +1539,8 @@ namespace PsuServer.Servers
             var stored = storage.MagItems(c);
             s.Conn.Send(RoomActReply.Build(s.Lid, s.Gid, (uint)Synthesis.MaterialReplyKind, (uint)place, 0));
             var output = OutputOf(recipe, place);
-            s.Conn.Send(SynthSlot.Build(s.Lid, s.Gid, SynthSlotKind, (ushort)slot, (ushort)Synthesis.SuccessPercent, 0, 0, BagFile.ItemBlock(0, output.Product, 1), 0,
+            int previewElement = Synthesis.ElementRows.FirstOrDefault(e => e.Row == output.Element)?.Element ?? 0;
+            s.Conn.Send(SynthSlot.Build(s.Lid, s.Gid, SynthSlotKind, (ushort)slot, (ushort)Synthesis.SuccessPercent, 0, 0, ProductBlock(output.Product, 1, (output.Product >> 24) <= BagFile.LineType ? previewElement : 0, 0), 0,
                 (ushort)(short)Makeable(c, recipe, slot, stored, place), 0, new byte[NameBytes]));
             for (ushort i = 0; i < Generated.MagActs.MaterialSlots; i++)
             {
@@ -1548,15 +1549,15 @@ namespace PsuServer.Servers
                 s.Conn.Send(SynthItem.Build(s.Lid, s.Gid, SynthMaterialItemKind, i, mi == null ? new byte[BoardBytes] : BagFile.ItemBlock(0, ch.Item1, Held(stored, ch.Item1))));
                 s.Conn.Send(MaterialSlot(s, (ushort)slot, i, recipe, place, stored));
             }
-            Log.Info(c.Name + " picked " + mat.ChoiceNames[place] + " for " + recipe.BoardName + "'s [???] slots: makes " + output.Name + (output.Element > 0 ? " (element " + output.Element + ")" : ""));
+            Log.Info(c.Name + " picked " + mat.ChoiceNames[place] + " for " + recipe.BoardName + "'s [???] slots: makes " + output.Name + (previewElement > 0 ? " (" + ElementName(previewElement) + ")" : ""));
         }
 
         /// <summary>A synthesis under way in a board slot (Character.MagBoardJobs: "product count finishUtcTicks").</summary>
         sealed class SynthJob
         {
-            public uint Product, Board; public int Count, Place; public DateTime Finish;
+            public uint Product, Board; public int Count, Place, Element, ElementPercent; public DateTime Finish;
             public int MinutesLeft { get { double m = (Finish - DateTime.UtcNow).TotalMinutes; return m <= 0 ? 0 : Math.Min(0x1733, (int)Math.Ceiling(m)); } }
-            public override string ToString() { return Product.ToString("x8") + " " + Count + " " + Finish.Ticks + " " + Place + " " + Board.ToString("x8"); }
+            public override string ToString() { return Product.ToString("x8") + " " + Count + " " + Finish.Ticks + " " + Place + " " + Board.ToString("x8") + " " + Element + " " + ElementPercent; }
             /// <summary>The recipe it follows: its board's (0.6.262 jobs have none written: the one whose products have it).</summary>
             public Synthesis.Recipe Recipe { get { var p = Product; var b = Board; return Synthesis.Recipes.FirstOrDefault(r => b != 0 ? r.Board == b : r.Outputs.Any(o => o.Product == p)); } }
             public Synthesis.Output Output { get { var r = Recipe; var p = Product; return r?.Outputs.FirstOrDefault(o => o.Product == p) ?? (r == null ? null : OutputOf(r, Place)); } }
@@ -1566,14 +1567,42 @@ namespace PsuServer.Servers
         {
             var t = slot >= 0 && slot < c.MagBoardJobs.Length ? c.MagBoardJobs[slot] : null;
             var parts = (t ?? "").Split(' ');
-            if (parts.Length != 3 && parts.Length != 5) return null;      // 0.6.262: product count ticks; then place and board
+            if (parts.Length != 3 && parts.Length != 5 && parts.Length != 7) return null;      // 0.6.262: product count ticks; 0.6.264 place and board; then element and %
             try
             {
                 return new SynthJob { Product = Convert.ToUInt32(parts[0], 16), Count = int.Parse(parts[1]), Finish = new DateTime(long.Parse(parts[2]), DateTimeKind.Utc),
-                    Place = parts.Length == 5 ? int.Parse(parts[3]) : 0, Board = parts.Length == 5 ? Convert.ToUInt32(parts[4], 16) : 0 };
+                    Place = parts.Length >= 5 ? int.Parse(parts[3]) : 0, Board = parts.Length >= 5 ? Convert.ToUInt32(parts[4], 16) : 0,
+                    Element = parts.Length == 7 ? int.Parse(parts[5]) : 0, ElementPercent = parts.Length == 7 ? int.Parse(parts[6]) : 0 };
             }
             catch (FormatException) { return null; }
         }
+
+        static readonly Random synthRandom = new Random();
+
+        /// <summary>
+        /// The element a product gets (creator 2026-12-05: 'setup the elements for the weapons customizable'): its output's ElementTbl row (synthesis.json
+        /// element_rows; the photon picked for a [???] board) gives the element, and the % is rolled from the row's chances (823EBF70). Weapons and lines only.
+        /// </summary>
+        static (int Element, int Percent) RollElement(Synthesis.Output o)
+        {
+            var row = Synthesis.ElementRows.FirstOrDefault(e => e.Row == o.Element);
+            if (row == null || (o.Product >> 24 != BagFile.WeaponType && o.Product >> 24 != BagFile.LineType)) return (0, 0);
+            int roll, at = 0;
+            lock (synthRandom) roll = synthRandom.Next(100) + 1;
+            for (int k = 0; k < row.Weights.Length; k++) { at += row.Weights[k]; if (roll <= at) return (row.Element, row.Percents[k]); }
+            return (row.Element, row.Percents.Last());
+        }
+
+        static string ElementName(int number) { return Zones.ElementNames.TryGetValue(number, out var n) ? n : "element " + number; }
+
+        /// <summary>The product as a bag entry with its own element (item +0x14 / +0x15 = tail +8 / +9), for the window.</summary>
+        static byte[] ProductBlock(uint product, int count, int element, int percent)
+        {
+            var b = BagFile.ItemBlock(0, product, count);
+            if (element > 0) { b[ProductElementAt] = (byte)element; b[ProductElementAt + 1] = (byte)percent; }
+            return b;
+        }
+        const int ProductElementAt = 0x14;
 
         /// <summary>A recipe's time for this mag: each level takes Synthesis.LevelSpeedPercent off, at most LevelSpeedMaxPercent ('it can take less time if your
         /// partner machine has a high level'); at least a minute.</summary>
@@ -1620,14 +1649,15 @@ namespace PsuServer.Servers
             }
             var output = OutputOf(recipe, place);
             int level = Storage.MagLevel(c), minutes = SynthMinutes(output.Minutes, level);
-            var job = new SynthJob { Product = output.Product, Board = recipe.Board, Place = place, Count = count, Finish = DateTime.UtcNow.AddMinutes(minutes) };
+            var (element, percent) = RollElement(output);
+            var job = new SynthJob { Product = output.Product, Board = recipe.Board, Place = place, Count = count, Finish = DateTime.UtcNow.AddMinutes(minutes), Element = element, ElementPercent = percent };
             c.MagBoardJobs[slot] = job.ToString();
             storage.SaveMagItems(c, stored);
             storage.SaveMagBoards(c, slots);
             storage.Save(s.Account);
             int hours = (minutes + 59) / 60;
             s.Conn.Send(RoomActReply.Build(s.Lid, s.Gid, (uint)Synthesis.StartReplyKind, (uint)hours, 0));
-            Log.Info(c.Name + " began synthesizing " + output.Name + (output.Element > 0 ? " (element " + output.Element + ")" : "") + " x" + count + " in slot " + slot + " (" + recipe.BoardName + "): done in " + minutes + " min (" + output.Minutes + " less " + (output.Minutes - minutes) + " for mag level " + level + ", " +
+            Log.Info(c.Name + " began synthesizing " + output.Name + (element > 0 ? " (" + ElementName(element) + " " + percent + "%)" : "") + " x" + count + " in slot " + slot + " (" + recipe.BoardName + "): done in " + minutes + " min (" + output.Minutes + " less " + (output.Minutes - minutes) + " for mag level " + level + ", " +
                 job.Finish.ToLocalTime().ToString("HH:mm") + "), using " + string.Join(", ", needs.Select(n => n.Key.ToString("x8") + " x" + n.Value)) + " from the mag's storage");
             Melty.Pass("synthesis-started");
         }
@@ -1645,7 +1675,7 @@ namespace PsuServer.Servers
             var recipe = job?.Recipe;
             if (job == null || recipe == null) { Log.Info(c.Name + " asked for the finished pieces of slot " + slot + ": nothing synthesizing there"); return; }
             if (job.MinutesLeft > 0) { Log.Info(c.Name + " asked for " + (job.Output?.Name ?? recipe.ProductName) + " in slot " + slot + ": " + job.MinutesLeft + " min to go"); return; }
-            var block = BagFile.ItemBlock(0, job.Product, job.Count);
+            var block = ProductBlock(job.Product, job.Count, job.Element, job.ElementPercent);
             s.Conn.Send(SynthItem.Build(s.Lid, s.Gid, 0, 0, block));
             int inStorage = Held(storage.MagItems(c), job.Product), room = Math.Max(0, BagFile.StackMax(job.Product) - Has(c, job.Product));
             var counts = RoomActReply.Build(s.Lid, s.Gid, (uint)Synthesis.TakeReplyKind, (uint)slot, (uint)inStorage);
@@ -1654,9 +1684,9 @@ namespace PsuServer.Servers
             var code = new byte[BoardBytes]; W.U32Be(code, 4, job.Product);      // +0x40 the code, in a bag entry's byte order like every 131B item
             string productName = job.Output?.Name ?? recipe.ProductName;
             s.Conn.Send(SynthSlot.Build(s.Lid, s.Gid, SynthNameKind, 1, 0, 0, 0, code, 0, 0, 0, NameOf(productName)));
-            var full = BagFile.FullDetail(job.Product, productName);
+            var full = BagFile.FullDetail(job.Product, productName, job.Element, job.ElementPercent);
             s.Conn.Send(SynthInfo.Build(s.Lid, s.Gid, R.Bytes(full, 0, 48), R.Bytes(full, 48, 24)));
-            Log.Info(c.Name + " opened the finished pieces of slot " + slot + ": " + productName + " x" + job.Count);
+            Log.Info(c.Name + " opened the finished pieces of slot " + slot + ": " + productName + (job.Element > 0 ? " (" + ElementName(job.Element) + " " + job.ElementPercent + "%)" : "") + " x" + job.Count);
         }
 
         /// <summary>Cancel synthesis (C2S 130F kind 12, +0x32 the slot): the materials go back to the mag's storage and the slot is free; answered 130E kind 12 (823D04B0).</summary>
@@ -1711,10 +1741,11 @@ namespace PsuServer.Servers
             {
                 var onto = stored.FirstOrDefault(x => (uint)x.Code == job.Product && x.Count + job.Count <= BagFile.StackMax(job.Product));
                 if (onto != null) onto.Count += job.Count;
-                else stored.Add(new BagItem { Code = job.Product, Name = (job.Output?.Name ?? recipe.ProductName), Type = (int)(job.Product >> 24), Count = job.Count });
+                else stored.Add(new BagItem { Code = job.Product, Name = (job.Output?.Name ?? recipe.ProductName), Type = (int)(job.Product >> 24), Count = job.Count, Element = job.Element, ElementPercent = job.ElementPercent });
                 storage.SaveMagItems(c, stored);
                 where = "the mag's storage";
             }
+            else if (job.Element > 0) { GiveMade(s, job); where = "the bag"; }
             else { GiveItem(s, job.Product, (job.Output?.Name ?? recipe.ProductName), job.Count); where = "the bag"; }
             c.MagBoardJobs[slot] = null;
             c.MagBoardsUsed[slot] += job.Count;
@@ -1726,7 +1757,7 @@ namespace PsuServer.Servers
             }
             storage.SaveMagBoards(c, slots);
             storage.Save(s.Account);
-            Log.Info(c.Name + " took out " + (job.Output?.Name ?? recipe.ProductName) + " x" + job.Count + " into " + where + " from slot " + slot + board);
+            Log.Info(c.Name + " took out " + (job.Output?.Name ?? recipe.ProductName) + (job.Element > 0 ? " (" + ElementName(job.Element) + " " + job.ElementPercent + "%)" : "") + " x" + job.Count + " into " + where + " from slot " + slot + board);
             Melty.Pass("synthesized");
         }
 
@@ -1815,6 +1846,20 @@ namespace PsuServer.Servers
                 return;
             }
             s.Conn.Send(ItemPickReply.Build(s.Lid, s.Gid, s.Gid, s.Lid, 0, ActToBag, PickOne, 0, BagFile.ItemBlock((uint)into.Id, code, count), BagFile.FullDetail(code, name)));
+        }
+
+        /// <summary>A synthesized weapon or line with its own element into the bag, one item each (they don't stack), as a picked-up item arrives (0106 0xB).</summary>
+        void GiveMade(Session s, SynthJob job)
+        {
+            var c = s.Character;
+            string name = job.Output?.Name ?? job.Recipe?.ProductName ?? "";
+            for (int i = 0; i < job.Count; i++)
+            {
+                if (c.Items.Count >= BagFile.MaxItems) { Log.Info(c.Name + "'s bag is full, no " + name); return; }
+                var item = new BagItem { Id = BagFile.NewId(c), Code = job.Product, Count = 1, Type = (int)(job.Product >> 24), Name = name, Element = job.Element, ElementPercent = job.ElementPercent };
+                c.Items.Add(item);
+                s.Conn.Send(ItemPickReply.Build(s.Lid, s.Gid, s.Gid, s.Lid, 0, ActToBag, PickOne, 0, BagFile.HeldBlock(c, item), BagFile.FullDetail(job.Product, name, job.Element, job.ElementPercent)));
+            }
         }
 
         /// <summary>The game's money and experience numbers, sent again after they change.</summary>

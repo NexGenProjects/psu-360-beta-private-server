@@ -168,6 +168,9 @@ namespace PsuServer.Generated
         public const int StartKind = 11, StartReplyKind = 10, TakeKind = 6, TakeReplyKind = 11, CancelKind = 12, CancelReplyKind = 12, ItemKind = 0;
         public sealed class Material { public int How, Count; public uint Item; public string Name; public uint[] Choices; public int[] ChoiceCounts; public string[] ChoiceNames; }
         public sealed class Output { public uint Product; public string Name; public int Rate, Element, Rank, Minutes; }
+        public sealed class ElementRow { public int Row, Element; public int[] Percents, Weights; }
+        /// <summary>synthesis.json element_rows: the game ElementTbl (823EBF70), an output Element names a row.</summary>
+        public static readonly ElementRow[] ElementRows = { new ElementRow { Row = 1, Element = 1, Percents = new[] { 20, 30, 40, 60, 80 }, Weights = new[] { 40, 30, 18, 11, 1 } }, new ElementRow { Row = 2, Element = 2, Percents = new[] { 20, 30, 40, 60, 80 }, Weights = new[] { 40, 30, 18, 11, 1 } }, new ElementRow { Row = 3, Element = 3, Percents = new[] { 20, 30, 40, 60, 80 }, Weights = new[] { 40, 30, 18, 11, 1 } }, new ElementRow { Row = 4, Element = 4, Percents = new[] { 20, 30, 40, 60, 80 }, Weights = new[] { 40, 30, 18, 11, 1 } }, new ElementRow { Row = 5, Element = 5, Percents = new[] { 20, 30, 40, 60, 80 }, Weights = new[] { 40, 30, 18, 11, 1 } }, new ElementRow { Row = 6, Element = 6, Percents = new[] { 20, 30, 40, 60, 80 }, Weights = new[] { 40, 30, 18, 11, 1 } } };
         public sealed class Recipe { public string Id, BoardName, Table, ProductName; public uint Board, Product; public int Row, BoardByte, Rate, Rank, Minutes; public Material[] Materials; public Output[] Outputs; }
         public static readonly Recipe[] Recipes =
         {

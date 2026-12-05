@@ -252,6 +252,7 @@ namespace PsuServer.Generated
         };
         /// <summary>sheets/elements.json: an item element number (1-6) -> its byte in a hit (pair | side).</summary>
         public static readonly System.Collections.Generic.Dictionary<int, int> ElementBytes = new System.Collections.Generic.Dictionary<int, int> { { 1, 1 }, { 2, 9 }, { 3, 2 }, { 4, 10 }, { 5, 4 }, { 6, 12 } };
+        public static readonly System.Collections.Generic.Dictionary<int, string> ElementNames = new System.Collections.Generic.Dictionary<int, string> { { 1, "Fire" }, { 2, "Ice" }, { 3, "Lightning" }, { 4, "Ground" }, { 5, "Light" }, { 6, "Dark" } };
         public static readonly EnemyLevel[] EnemyLevels =
         {
             new EnemyLevel { Level = 1, Hp = 70, Atp = 45, Dfp = 14, Ata = 20, Evp = 20, Luck = 100, Exp = 8 },

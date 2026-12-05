@@ -22,6 +22,7 @@ namespace PsuServer.Data
         public int Count, Type, Equipped, PpUsed;      // PpUsed: how far a weapon is below its full PP
         public int Grind;      // a weapon's grind, +0 to +10 (+15 after a critical success; the high half of its tail +6, BagFile.Tail; grind counters, Lobby.Grind)
         public int OffPalette;     // 1: came out of the mag or a shop, so BagFile.FillPalette leaves it off the palette until the player puts it on (creator 2026-11-27, sheets/bag_palette.json)
+        public int Element, ElementPercent;      // a synthesized weapon's or line's own element (1-6, sheets/elements.json numbers) and %, 0 = its table's (synthesis.json element_rows)
         public int GrindLimit, CritAtp, CritElement;   // a critical success's mark (grind_rates.json critical_*): the weapon's own limit (0 = its row's), the extra attack and element % its criticals added
         public string Name = "";
         public List<int> Technics = new List<int>();    // 0105 action 3: a rod's or wand's technic on each button, by the game's number (its place in the art list, BagFile.ArtAt), 0 = none; any other weapon: [its linked art's code]
@@ -731,7 +732,7 @@ namespace PsuServer.Data
                 var item = named != null && named.Count > 0 ? named.FirstOrDefault(x => x.Code == code) ?? named[0] : Shops.Catalog.FirstOrDefault(x => code != 0 && x.Code == code);
                 if (item == null) { Log.Warn("mag storage: " + c.Name + " has an item the game doesn't have, left out: " + (name != "" ? name : Str(d, "item"))); continue; }
                 list.Add(new BagItem { Code = item.Code, Name = item.Name, Type = (int)(item.Code >> 24), Count = Math.Max(1, (int)Number(d, "count")),
-                    Grind = (int)Number(d, "grind"), GrindLimit = (int)Number(d, "grindLimit"), CritAtp = (int)Number(d, "critAtp"), CritElement = (int)Number(d, "critElement"), PpUsed = (int)Number(d, "ppUsed") });
+                    Grind = (int)Number(d, "grind"), GrindLimit = (int)Number(d, "grindLimit"), CritAtp = (int)Number(d, "critAtp"), CritElement = (int)Number(d, "critElement"), Element = (int)Number(d, "element"), ElementPercent = (int)Number(d, "elementPercent"), PpUsed = (int)Number(d, "ppUsed") });
                 if (list.Count >= Generated.MagActs.Capacity) break;
             }
             c.MagStored = list;
@@ -952,6 +953,7 @@ namespace PsuServer.Data
             if (it.GrindLimit != 0) f["grindLimit"] = it.GrindLimit;
             if (it.CritAtp != 0) f["critAtp"] = it.CritAtp;
             if (it.CritElement != 0) f["critElement"] = it.CritElement;
+            if (it.Element != 0) { f["element"] = it.Element; f["elementPercent"] = it.ElementPercent; }
             if (it.PpUsed != 0) f["ppUsed"] = it.PpUsed;
             return f;
         }
@@ -1644,7 +1646,7 @@ namespace PsuServer.Data
                     { "slot", c.Slot }, { "name", c.Name }, { "block", c.Block }, { "options", c.Options }, { "map", c.Map }, { "lastFieldMap", c.LastFieldMap }, { "roomId", c.RoomId }, { "magName", c.MagName }, { "magText", c.MagText }, { "palette", c.Palette },
                     { "x", c.X }, { "y", c.Y }, { "z", c.Z }, { "dir", c.Dir }, { "spots", spots }, { "meseta", c.Meseta }, { "level", c.Level }, { "exp", c.Exp }, { "nextItem", c.NextItem }, { "created", c.Created },
                     { "classPoints", c.ClassPoints.Select(v => (object)v).ToList() }, { "restored", c.Restored.Select(v => (object)v).ToList() }, { "classPending", c.ClassPending },
-                    { "items", c.Items.Select(i => (object)new Dictionary<string, object> { { "id", i.Id }, { "code", i.Code }, { "count", i.Count }, { "type", i.Type }, { "equipped", i.Equipped }, { "ppUsed", i.PpUsed }, { "grind", i.Grind }, { "grindLimit", i.GrindLimit }, { "critAtp", i.CritAtp }, { "critElement", i.CritElement }, { "offPalette", i.OffPalette }, { "name", i.Name }, { "technics", i.Technics.Select(v => (object)v).ToList() }, { "details", BagFile.Describe(i, c) } }).ToList() },
+                    { "items", c.Items.Select(i => (object)new Dictionary<string, object> { { "id", i.Id }, { "code", i.Code }, { "count", i.Count }, { "type", i.Type }, { "equipped", i.Equipped }, { "ppUsed", i.PpUsed }, { "grind", i.Grind }, { "grindLimit", i.GrindLimit }, { "critAtp", i.CritAtp }, { "critElement", i.CritElement }, { "element", i.Element }, { "elementPercent", i.ElementPercent }, { "offPalette", i.OffPalette }, { "name", i.Name }, { "technics", i.Technics.Select(v => (object)v).ToList() }, { "details", BagFile.Describe(i, c) } }).ToList() },
                     { "arts", c.Arts.Select(x => (object)new Dictionary<string, object> { { "code", x.Code }, { "name", x.Name }, { "level", x.Level }, { "exp", x.Exp }, { "percent", BagFile.ArtPercent(c, x) } }).ToList() } });
             }
             return new Dictionary<string, object> {
@@ -1677,7 +1679,7 @@ namespace PsuServer.Data
                     if (c.TryGetValue("items", out var it) && it is List<object> items)
                         foreach (var i in items)
                             if (i is Dictionary<string, object> v)
-                                character.Items.Add(new BagItem { Id = (long)Num(v, "id"), Code = (long)Num(v, "code"), Count = (int)Num(v, "count"), Type = (int)Num(v, "type"), Equipped = (int)Num(v, "equipped"), PpUsed = (int)Num(v, "ppUsed"), Grind = (int)Num(v, "grind"), GrindLimit = (int)Num(v, "grindLimit"), CritAtp = (int)Num(v, "critAtp"), CritElement = (int)Num(v, "critElement"), OffPalette = (int)Num(v, "offPalette"), Name = Str(v, "name"),
+                                character.Items.Add(new BagItem { Id = (long)Num(v, "id"), Code = (long)Num(v, "code"), Count = (int)Num(v, "count"), Type = (int)Num(v, "type"), Equipped = (int)Num(v, "equipped"), PpUsed = (int)Num(v, "ppUsed"), Grind = (int)Num(v, "grind"), GrindLimit = (int)Num(v, "grindLimit"), CritAtp = (int)Num(v, "critAtp"), CritElement = (int)Num(v, "critElement"), Element = (int)Num(v, "element"), ElementPercent = (int)Num(v, "elementPercent"), OffPalette = (int)Num(v, "offPalette"), Name = Str(v, "name"),
                                     Technics = v.TryGetValue("technics", out var tv) && tv is List<object> tl ? tl.Select(x => Convert.ToInt32(x)).ToList() : new List<int>() });
                     if (c.TryGetValue("arts", out var ar) && ar is List<object> arts)
                         foreach (var x in arts)

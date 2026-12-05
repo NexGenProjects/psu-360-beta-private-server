@@ -394,7 +394,8 @@ def gen_zones():
                        cs_str(r['id']), cs_str(r['name']), r['row'], r['kind'], r['hp'], r['atp'], r['dfp'], r['ata'], r['evp'], r['luck'], r['exp'], element_byte, r['element_percent'], r['atp_low'],
                        r['hp_rate'], r['atp_rate'], r['dfp_rate'], r['ata_rate'], r['evp_rate'], r['luck_rate'], r['exp_rate']))
     out += ['        };', '        /// <summary>sheets/elements.json: an item element number (1-6) -> its byte in a hit (pair | side).</summary>',
-            '        public static readonly System.Collections.Generic.Dictionary<int, int> ElementBytes = new System.Collections.Generic.Dictionary<int, int> { %s };' % ', '.join('{ %d, %d }' % (e['number'], e['byte']) for e in load('elements.json')['rows'])]
+            '        public static readonly System.Collections.Generic.Dictionary<int, int> ElementBytes = new System.Collections.Generic.Dictionary<int, int> { %s };' % ', '.join('{ %d, %d }' % (e['number'], e['byte']) for e in load('elements.json')['rows']),
+            '        public static readonly System.Collections.Generic.Dictionary<int, string> ElementNames = new System.Collections.Generic.Dictionary<int, string> { %s };' % ', '.join('{ %d, %s }' % (e['number'], cs_str(e['name'])) for e in load('elements.json')['rows'])]
     out += ['        public static readonly EnemyLevel[] EnemyLevels =', '        {']
     for r in load('enemy_levels.json')['rows']:
         out.append('            new EnemyLevel { Level = %d, Hp = %d, Atp = %d, Dfp = %d, Ata = %d, Evp = %d, Luck = %d, Exp = %d },' % (
@@ -688,6 +689,9 @@ def gen_room_data():
             '        public const int StartKind = %d, StartReplyKind = %d, TakeKind = %d, TakeReplyKind = %d, CancelKind = %d, CancelReplyKind = %d, ItemKind = %d;' % (sy['start_kind'], sy['start_reply_kind'], sy['take_kind'], sy['take_reply_kind'], sy['cancel_kind'], sy['cancel_reply_kind'], sy['item_cmd_kind']),
             '        public sealed class Material { public int How, Count; public uint Item; public string Name; public uint[] Choices; public int[] ChoiceCounts; public string[] ChoiceNames; }',
             '        public sealed class Output { public uint Product; public string Name; public int Rate, Element, Rank, Minutes; }',
+            '        public sealed class ElementRow { public int Row, Element; public int[] Percents, Weights; }',
+            '        /// <summary>synthesis.json element_rows: the game ElementTbl (823EBF70), an output Element names a row.</summary>',
+            '        public static readonly ElementRow[] ElementRows = { %s };' % ', '.join('new ElementRow { Row = %d, Element = %d, Percents = new[] { %s }, Weights = new[] { %s } }' % (e['row'], e['element'], ', '.join(str(c['percent']) for c in e['chances']), ', '.join(str(c['weight']) for c in e['chances'])) for e in sy['element_rows']),
             '        public sealed class Recipe { public string Id, BoardName, Table, ProductName; public uint Board, Product; public int Row, BoardByte, Rate, Rank, Minutes; public Material[] Materials; public Output[] Outputs; }',
             '        public static readonly Recipe[] Recipes =', '        {']
     for r in sy['rows']:

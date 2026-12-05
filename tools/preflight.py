@@ -1010,6 +1010,14 @@ for r in mtk['rows']:
 
 # Your Room's mag storage (0.6.205): every 130D kind the server answers, the database and its size
 shx = load('shop_items.json')
+_sy = load('synthesis.json')
+_rows = {e['row'] for e in _sy.get('element_rows', [])}
+if not _rows or any(not (1 <= e['element'] <= 6) or sum(c['weight'] for c in e['chances']) != 100 for e in _sy['element_rows']):
+    problems.append('synthesis: element_rows, each an element 1-6 with chances adding up to 100')
+for r in _sy['rows']:
+    for o in r['outputs']:
+        if o['element'] and o['element'] not in _rows:
+            problems.append('synthesis / %s / outputs: element row %d is not in element_rows' % (r['id'], o['element']))
 for i in shx.get('add_to_existing', []):
     if i not in {r['id'] for r in shx['rows']}:
         problems.append('shop_items: add_to_existing %s is no row' % i)
