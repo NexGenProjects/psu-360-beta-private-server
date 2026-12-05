@@ -685,7 +685,7 @@ def gen_room_data():
             '        public const int SelectKind = %d, MaterialKind = %d, MaterialReplyKind = %d, SuccessPercent = %d;' % (sy['select_kind'], sy['material_kind'], sy['material_reply_kind'], sy['success_percent']),
             '        public static readonly int[] MakeKinds = { %s }, SelectReplyKinds = { %s };' % (', '.join(str(k) for k in sy['make_kinds']), ', '.join(str(k) for k in sy['select_reply_kinds'])),
             '        public const double LevelSpeedPercent = %r, LevelSpeedMaxPercent = %r;      // synthesis.json: a mag level takes this %% off the time, at most this' % (float(sy['level_speed_percent']), float(sy['level_speed_max_percent'])),
-            '        public const int ChoiceKind = %d;' % sy['choice_kind'],
+            '        public const int ChoiceKind = %d, TakePickKind = %d, DiscardKind = %d, RoomSynthesizingAt = %d;' % (sy['choice_kind'], sy['take_pick_kind'], sy['discard_kind'], sy['room_synthesizing_at']),
             '        public const int StartKind = %d, StartReplyKind = %d, TakeKind = %d, TakeReplyKind = %d, CancelKind = %d, CancelReplyKind = %d, ItemKind = %d;' % (sy['start_kind'], sy['start_reply_kind'], sy['take_kind'], sy['take_reply_kind'], sy['cancel_kind'], sy['cancel_reply_kind'], sy['item_cmd_kind']),
             '        public sealed class Material { public int How, Count; public uint Item; public string Name; public uint[] Choices; public int[] ChoiceCounts; public string[] ChoiceNames; }',
             '        public sealed class Output { public uint Product; public string Name; public int Rate, Element, Rank, Minutes; }',

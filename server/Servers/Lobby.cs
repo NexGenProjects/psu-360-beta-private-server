@@ -1226,6 +1226,8 @@ namespace PsuServer.Servers
             if (StoreItem.Kind(p) == Synthesis.CancelKind) { SynthCancel(s, p); return; }
             if (Synthesis.MakeKinds.Contains(StoreItem.Kind(p))) { SynthMake(s, p); return; }
             if (StoreItem.Kind(p) == Synthesis.ChoiceKind) { SynthChoices(s); return; }
+            if (StoreItem.Kind(p) == Synthesis.TakePickKind) { synthSlots[s] = (int)R.U32(p, 0x38); synthPlaces[s] = -1; Log.Info(s.Character.Name + " picked slot " + R.U32(p, 0x38) + " under Take out item"); return; }
+            if (StoreItem.Kind(p) == Synthesis.DiscardKind) { SynthMake(s, p, discard: true); return; }
             uint id = StoreItem.ItemId(p), where = StoreItem.Where(p);
             int count = StoreItem.Count(p);
             var item = c.Items.FirstOrDefault(i => (uint)i.Id == id);
@@ -1305,7 +1307,12 @@ namespace PsuServer.Servers
         {
             var box = new byte[BoardBoxBytes];
             var slots = storage.MagBoardsOf(c);
-            for (int i = 0; i < slots.Length; i++) if (slots[i] != null) Buffer.BlockCopy(slots[i], 0, box, i * BoardSlotBytes, BoardBytes);
+            for (int i = 0; i < slots.Length; i++)
+            {
+                if (slots[i] == null) continue;
+                Buffer.BlockCopy(slots[i], 0, box, i * BoardSlotBytes, BoardBytes);
+                if (JobOf(c, i) != null) W.U16(box, i * BoardSlotBytes + Synthesis.RoomSynthesizingAt, 1);      // synthesizing: Take out item lists it (82362628)
+            }
             return box;
         }
 
@@ -1343,6 +1350,7 @@ namespace PsuServer.Servers
                     (ushort)(recipe?.BoardByte ?? 0), 0, BoardName(block)));
                 s.Conn.Send(SynthSlot.Build(s.Lid, s.Gid, SynthSlotKind, slot, (ushort)(recipe == null ? 0 : Synthesis.SuccessPercent), (ushort)(job?.Count ?? 0), (uint)(job == null ? 0 : job.MinutesLeft),
                     recipe == null ? none : BagFile.ItemBlock(0, OutputOf(recipe, place).Product, 1), 0, (ushort)(short)(recipe == null ? 0 : Makeable(s.Character, recipe, slot, stored, place)), 0, new byte[NameBytes]));
+                s.Conn.Send(TakeRoom(s, slot, recipe, job, stored));
                 for (ushort m = 0; m < Generated.MagActs.MaterialSlots; m++) s.Conn.Send(MaterialSlot(s, slot, m, recipe, place, stored));
             }
             Log.Info(s.Character.Name + " opened the mag's synthesis: " + boards + " board(s) inserted");
@@ -1405,6 +1413,22 @@ namespace PsuServer.Servers
                 return (m.Choices[j], m.ChoiceCounts[j], m.ChoiceNames[j]);
             }
             return (m.Item, m.Count, m.Name);
+        }
+
+        /// <summary>
+        /// S2C 130E kind 11 for a slot (offline 823D0408, sent with the synthesis data; client 823857B0 +0x19C / +0x1A0, read by Take out, 823862A0): room for its
+        /// product in the mag's storage and in the bag. A synthesis not finished yet gets none, so the game won't take it out (online it counts no time itself).
+        /// </summary>
+        byte[] TakeRoom(Session s, ushort slot, Synthesis.Recipe recipe, SynthJob job, List<BagItem> stored)
+        {
+            var c = s.Character;
+            uint product = job?.Product ?? (recipe == null ? 0 : recipe.Product);
+            bool ready = job == null || job.MinutesLeft == 0;
+            int storageRoom = product == 0 || !ready ? 0 : stored.Count < Generated.MagActs.Capacity ? 1 : 0;
+            int bagRoom = product == 0 || !ready ? 0 : c.Items.Count < BagFile.MaxItems || BagFile.StackMax(product) > Has(c, product) ? 1 : 0;
+            var p = RoomActReply.Build(s.Lid, s.Gid, (uint)Synthesis.TakeReplyKind, slot, (uint)storageRoom);
+            W.U32(p, 0x40, (uint)bagRoom);
+            return p;
         }
 
         /// <summary>S2C 131B kind 1, one material slot (as 823CFE48): its item (the choice), how it is chosen, the count one takes and how many the mag's storage holds.</summary>
@@ -1718,7 +1742,7 @@ namespace PsuServer.Servers
         /// once its time is up the slot's product goes in (the materials came off the mag's storage at Begin synthesis); the board counts the use and goes
         /// when its uses are spent. The beta rolls no failure, so it always makes it.
         /// </summary>
-        void SynthMake(Session s, byte[] p)
+        void SynthMake(Session s, byte[] p, bool discard = false)
         {
             var c = s.Character;
             bool intoStorage = StoreItem.Kind(p) == Synthesis.MakeKinds.Last();
@@ -1733,11 +1757,13 @@ namespace PsuServer.Servers
                 job = JobOf(c, slot);
             }
             var recipe = job?.Recipe;
+            if (discard && job != null && product == 0) product = job.Product;
             if (job == null || recipe == null || job.Product != product) { Log.Info(c.Name + " asked to take out " + product.ToString("x8") + ": nothing finished for it"); return; }
             if (job.MinutesLeft > 0) { Log.Info(c.Name + " asked to take out " + (job.Output?.Name ?? recipe.ProductName) + ": " + job.MinutesLeft + " min to go"); return; }
             var stored = storage.MagItems(c);
             string where;
-            if (intoStorage && stored.Count < Generated.MagActs.Capacity)
+            if (discard) where = "nowhere (discarded)";
+            else if (intoStorage && stored.Count < Generated.MagActs.Capacity)
             {
                 var onto = stored.FirstOrDefault(x => (uint)x.Code == job.Product && x.Count + job.Count <= BagFile.StackMax(job.Product));
                 if (onto != null) onto.Count += job.Count;
