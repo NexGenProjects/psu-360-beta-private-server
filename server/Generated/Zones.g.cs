@@ -187,6 +187,7 @@ namespace PsuServer.Generated
             new Obj { Id = "cube-room-exit", Place = "my-room", Kind = "uni-cube", Class = 0, Type = 60, I = 255, Entry = 0, X = -140.0f, Y = 5.0f, Z = 20.0f, Rx = 0.0f, Ry = 0.0f, Rz = 0.0f },
             new Obj { Id = "cube-raffon-base", Place = "raffon-base", Kind = "uni-cube", Class = 0, Type = 60, I = 0, Entry = 0, X = -400.0f, Y = 30.0f, Z = 0.0f, Rx = 0.0f, Ry = 0.0f, Rz = 0.0f },
         };
+        public const int ExitLeaveNoticeMs = 1500;      // exits.json leave_notice_ms: a player who walks out through an exit leaves the other games this much later
         public static Exit[] Exits =
         {
             new Exit { Id = "stairs-up-east", Place = "colony-1", To = "colony-2", X = 200.0f, Z = -530.0f, Radius = 60.0f, Low = 30.0f, ToX = 200.0f, ToY = 80.0f, ToZ = -730.0f, ToDir = 180.0f },

@@ -376,7 +376,7 @@ def gen_zones():
         out.append('            new Obj { Id = %s, Place = %s, Kind = %s, Class = %d, Type = %d, I = %d, Entry = %d, X = %sf, Y = %sf, Z = %sf, Rx = %sf, Ry = %sf, Rz = %sf },' % (
             cs_str(r['id']), cs_str(r['place']), cs_str(r['kind']), r['class'], r['type'], r['i'], r['entry'],
             r['pos'][0], r['pos'][1], r['pos'][2], r['rot'][0], r['rot'][1], r['rot'][2]))
-    out += ['        };', '        public static Exit[] Exits =', '        {']
+    out += ['        };', '        public const int ExitLeaveNoticeMs = %d;      // exits.json leave_notice_ms: a player who walks out through an exit leaves the other games this much later' % load('exits.json')['leave_notice_ms'], '        public static Exit[] Exits =', '        {']
     for r in load('exits.json')['rows']:
         out.append('            new Exit { Id = %s, Place = %s, To = %s, X = %sf, Z = %sf, Radius = %sf, Low = %sf, ToX = %sf, ToY = %sf, ToZ = %sf, ToDir = %sf },' % (
             cs_str(r['id']), cs_str(r['place']), cs_str(r['to']), r['at'][0], r['at'][2], r['radius'], r['low'], r['arrive'][0], r['arrive'][1], r['arrive'][2], r['dir']))

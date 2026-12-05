@@ -296,7 +296,7 @@ namespace PsuServer.Servers
         }
 
         /// <summary>Takes a player out. Walking on through a mission's door keeps the instance, however empty this block is.</summary>
-        public void Leave(Session s, bool moving = false)
+        public void Leave(Session s, bool moving = false, int noticeMs = 0)
         {
             List<Session> others;
             lock (gate)
@@ -308,8 +308,24 @@ namespace PsuServer.Servers
                 others = players.ToList();
             }
             if (map.Kind != ZoneFiles.MissionKind) s.Character.Spots[map.Id] = new Spot { X = s.Character.X, Y = s.Character.Y, Z = s.Character.Z, Dir = s.Character.Dir };
-            foreach (var o in others) o.Conn.Send(PlayerLeave.Build(o.Lid, s.Gid, o.Gid, s.Gid, s.Lid));
-            SendCards();
+            if (noticeMs > 0 && others.Count > 0)
+            {
+                // through an exit: the others' games take them out once their walk is done there (exits.json leave_notice_ms; at once, a game still
+                // showing them below the warp's height froze, 2026-12-05), unless they are back in this place by then
+                uint gid = s.Gid; ushort lid = s.Lid;
+                System.Threading.Tasks.Task.Delay(noticeMs).ContinueWith(_ =>
+                {
+                    List<Session> still;
+                    lock (gate) { if (players.Contains(s)) return; still = players.Where(o => others.Contains(o)).ToList(); }
+                    foreach (var o in still) o.Conn.Send(PlayerLeave.Build(o.Lid, gid, o.Gid, gid, lid));
+                    SendCards();
+                });
+            }
+            else
+            {
+                foreach (var o in others) o.Conn.Send(PlayerLeave.Build(o.Lid, s.Gid, o.Gid, s.Gid, s.Lid));
+                SendCards();
+            }
             if (map.Kind == ZoneFiles.MissionKind && others.Count > 0)
                 foreach (var o in others) o.Conn.Send(ZoneLeader.Build(o.Lid, o.Gid, others[0].Lid));
             if (others.Count == 0 && !moving) Emptied?.Invoke();

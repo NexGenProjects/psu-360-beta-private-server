@@ -971,7 +971,7 @@ namespace PsuServer.Servers
         void Travel(Session s, Zones.Map to, Zones.Exit through = null)
         {
             s.Going = to;
-            s.Lobby.Leave(s);
+            s.Lobby.Leave(s, noticeMs: through != null ? Zones.ExitLeaveNoticeMs : 0);      // through an exit: the others see the walk finish first (exits.json leave_notice_ms)
             if (through != null)
             {
                 s.Character.Spots.Remove(through.Place);

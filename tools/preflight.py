@@ -1025,6 +1025,8 @@ for r in _jb['rows']:
 _code, _table, _names, _files = jukebox_patch.build(_jb)
 if 0x40 + len(_table) > int(_jb['data_address'], 16) - int(_jb['code_address'], 16) or len(_code) > 0x40 or len(_names) > int(_jb['size'], 16) - 0x100:
     problems.append('jukebox: the code, titles or names outgrow their room')
+if not (0 <= load('exits.json').get('leave_notice_ms', -1) <= 5000):
+    problems.append('exits: leave_notice_ms 0-5000')
 shx = load('shop_items.json')
 _sy = load('synthesis.json')
 _rows = {e['row'] for e in _sy.get('element_rows', [])}
