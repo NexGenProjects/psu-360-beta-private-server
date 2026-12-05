@@ -1147,7 +1147,7 @@ namespace PsuServer.Servers
             if (act.Does == "jukebox-open")
             {
                 var songs = new byte[Generated.MagActs.JukeboxSongs];
-                for (int i = 0; i < songs.Length; i++) songs[i] = 1;
+                for (int i = 0; i < songs.Length && i < Jukebox.Shown.Length; i++) songs[i] = (byte)(Jukebox.Shown[i] ? 1 : 0);      // sheets/jukebox.json: mission music in, songs not on the disc out
                 s.Conn.Send(JukeboxSongs.Build(s.Lid, s.Gid, songs));
                 return;
             }
@@ -1160,7 +1160,7 @@ namespace PsuServer.Servers
                 lock (gate) here = players.ToList();
                 if (!here.Contains(s)) here.Add(s);
                 foreach (var o in here) o.Conn.Send(RoomActReply.Build(o.Lid, o.Gid, (uint)Generated.MagActs.JukeboxPlayKind, 0, (uint)song));
-                Log.Info(s.Character.Name + " picked Jukebox song " + song + " (" + here.Count + " in the room hear it)");
+                Log.Info(s.Character.Name + " picked Jukebox song " + song + (song >= 0 && song < Jukebox.Titles.Length ? " (" + Jukebox.Titles[song] + ")" : "") + " (" + here.Count + " in the room hear it)");
                 return;
             }
             if (act.Does == "meseta-in" || act.Does == "meseta-out") { MagMeseta(s, act.Does == "meseta-in", (long)Plain(RoomAct.Stored(p), (uint)Generated.MagActs.MesetaMax), RoomAct.Where(p)); return; }

@@ -1009,6 +1009,22 @@ for r in mtk['rows']:
             window_text_ok(p, 'mag_talk / %s / pages %d' % (r['id'], i + 1))
 
 # Your Room's mag storage (0.6.205): every 130D kind the server answers, the database and its size
+import jukebox_patch
+_jb = load('jukebox.json')
+check_columns(_jb, 'jukebox')
+_slots = sorted(r['slot'] for r in _jb['rows'])
+if _slots != list(range(32)):
+    problems.append('jukebox: one row for each slot 0-31')
+if any(r['slot'] == 31 and r['file'] != 'none' for r in _jb['rows']):
+    problems.append('jukebox: slot 31 stays empty (the list runs to the first empty slot, and other data follows the table)')
+for r in _jb['rows']:
+    if r['changed'] and (not r['file'].endswith('.adx') or not r['title'] or len(r['title']) > 40 or not r['title'].isascii()):
+        problems.append('jukebox / %s: a changed slot needs an .adx file and a title (ASCII, 40 at most)' % r['id'])
+    if r['shown'] and r['file'] == 'none':
+        problems.append('jukebox / %s: shown with no file' % r['id'])
+_code, _table, _names, _files = jukebox_patch.build(_jb)
+if 0x40 + len(_table) > int(_jb['data_address'], 16) - int(_jb['code_address'], 16) or len(_code) > 0x40 or len(_names) > int(_jb['size'], 16) - 0x100:
+    problems.append('jukebox: the code, titles or names outgrow their room')
 shx = load('shop_items.json')
 _sy = load('synthesis.json')
 _rows = {e['row'] for e in _sy.get('element_rows', [])}

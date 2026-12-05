@@ -1,0 +1,342 @@
+{
+ "sheet": "jukebox",
+ "about": "The mag's Jukebox (TMyRoomMenuJukeBox; creator 2026-12-05: 'Add the music from missions to be playable in the jukebox'). The game plays slot i's file from the table at table_address (8273FEF8, 32 slots; 82361B38 plays it, 825E9D38), lists the slots until the first empty one (82371AE8) whose S2C 1325 flag is set, and titles slot i with MyRoomText group 26 line i (823617E8 at label_call 82371B7C). In this beta the 15 Jukebox songs (xa_bgm000-014) and most city/event themes aren't on the disc (dev/Music.json onDisc), so they play nothing: those slots are hidden (shown false), and slots 0-7 now hold mission music, titled by this sheet. The game patch (tools/jukebox_patch.py) writes the file names and UTF-16 titles (big-endian: the game's own wide strings are, and the _AE text files are swapped when loaded) at data_address, points the changed slots at them, and turns label_call into a call to a small routine at code_address that returns this sheet's title for a changed slot and the game's own otherwise. The server's 1325 sets each slot's flag from shown (Lobby, 130D kind 0x17).",
+ "table_address": "0x8273FEF8",
+ "label_call": "0x82371B7C",
+ "label_text": "0x823617E8",
+ "code_address": "0x82708000",
+ "data_address": "0x82708100",
+ "size": "0x1000",
+ "columns": [
+  "id",
+  "slot",
+  "file",
+  "title",
+  "shown",
+  "changed",
+  "was",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "slot-00",
+   "slot": 0,
+   "file": "xa_AREA_GRASS.adx",
+   "title": "Mad Creatures - Raffon Meadow -",
+   "shown": true,
+   "changed": true,
+   "was": "xa_bgm000.adx (THIS IS MY HAPPINESS, not on the disc)",
+   "source": "mission music: Mad Creatures (Raffon Meadow) (dev/Music.json, on the disc)"
+  },
+  {
+   "id": "slot-01",
+   "slot": 1,
+   "file": "xa_AREA_LEAVES.adx",
+   "title": "Mizuraki Devastation",
+   "shown": true,
+   "changed": true,
+   "was": "xa_bgm001.adx (Feel the Magic, not on the disc)",
+   "source": "mission music: Mizuraki Devastation (dev/Music.json, on the disc)"
+  },
+  {
+   "id": "slot-02",
+   "slot": 2,
+   "file": "xa_INFECTION_DARK.adx",
+   "title": "Unsafe Passage",
+   "shown": true,
+   "changed": true,
+   "was": "xa_bgm002.adx (The Rub Rabbits, not on the disc)",
+   "source": "mission music: Unsafe Passage (dev/Music.json, on the disc)"
+  },
+  {
+   "id": "slot-03",
+   "slot": 3,
+   "file": "xa_BOSS_DRAGON.adx",
+   "title": "Plains Overlord - De Ragan -",
+   "shown": true,
+   "changed": true,
+   "was": "xa_bgm003.adx (Dreams Dreams, not on the disc)",
+   "source": "mission music: Plains Overlord boss (De Ragan) (dev/Music.json, on the disc)"
+  },
+  {
+   "id": "slot-04",
+   "slot": 4,
+   "file": "xa_AREA_RELICS1.adx",
+   "title": "Relics",
+   "shown": true,
+   "changed": true,
+   "was": "xa_bgm004.adx (Burning Hearts - Angel of Fire -, not on the disc)",
+   "source": "mission music: the Relics area (dev/Music.json, on the disc)"
+  },
+  {
+   "id": "slot-05",
+   "slot": 5,
+   "file": "xa_BOSS_GYAOS.adx",
+   "title": "Gyaos Battle",
+   "shown": true,
+   "changed": true,
+   "was": "xa_bgm005.adx (I Just Smile, not on the disc)",
+   "source": "mission music: the Gyaos boss (dev/Music.json, on the disc)"
+  },
+  {
+   "id": "slot-06",
+   "slot": 6,
+   "file": "xa_RESULT_GOOD.adx",
+   "title": "Mission Cleared",
+   "shown": true,
+   "changed": true,
+   "was": "xa_bgm006.adx (The Whole New World, not on the disc)",
+   "source": "mission music: a cleared mission's results (dev/Music.json, on the disc)"
+  },
+  {
+   "id": "slot-07",
+   "slot": 7,
+   "file": "xa_RESULT_BAD.adx",
+   "title": "Mission Failed",
+   "shown": true,
+   "changed": true,
+   "was": "xa_bgm007.adx (World and Me, not on the disc)",
+   "source": "mission music: a failed mission's results (dev/Music.json, on the disc)"
+  },
+  {
+   "id": "slot-08",
+   "slot": 8,
+   "file": "xa_bgm008.adx",
+   "title": "Tricktrack",
+   "shown": false,
+   "changed": false,
+   "was": "unchanged",
+   "source": "the game's own (8273FEF8, MyRoomText 26/8); its file is not on the disc, hidden"
+  },
+  {
+   "id": "slot-09",
+   "slot": 9,
+   "file": "xa_bgm009.adx",
+   "title": "A Longing for Ancient Times",
+   "shown": false,
+   "changed": false,
+   "was": "unchanged",
+   "source": "the game's own (8273FEF8, MyRoomText 26/9); its file is not on the disc, hidden"
+  },
+  {
+   "id": "slot-10",
+   "slot": 10,
+   "file": "xa_bgm010.adx",
+   "title": "You Have Nowhere to Go",
+   "shown": false,
+   "changed": false,
+   "was": "unchanged",
+   "source": "the game's own (8273FEF8, MyRoomText 26/10); its file is not on the disc, hidden"
+  },
+  {
+   "id": "slot-11",
+   "slot": 11,
+   "file": "xa_bgm011.adx",
+   "title": "Nostalgia in Solitude PART2",
+   "shown": false,
+   "changed": false,
+   "was": "unchanged",
+   "source": "the game's own (8273FEF8, MyRoomText 26/11); its file is not on the disc, hidden"
+  },
+  {
+   "id": "slot-12",
+   "slot": 12,
+   "file": "xa_bgm012.adx",
+   "title": "Rose Confession",
+   "shown": false,
+   "changed": false,
+   "was": "unchanged",
+   "source": "the game's own (8273FEF8, MyRoomText 26/12); its file is not on the disc, hidden"
+  },
+  {
+   "id": "slot-13",
+   "slot": 13,
+   "file": "xa_bgm013.adx",
+   "title": "Day Dawns",
+   "shown": false,
+   "changed": false,
+   "was": "unchanged",
+   "source": "the game's own (8273FEF8, MyRoomText 26/13); its file is not on the disc, hidden"
+  },
+  {
+   "id": "slot-14",
+   "slot": 14,
+   "file": "xa_bgm014.adx",
+   "title": "SONIC HEROES",
+   "shown": false,
+   "changed": false,
+   "was": "unchanged",
+   "source": "the game's own (8273FEF8, MyRoomText 26/14); its file is not on the disc, hidden"
+  },
+  {
+   "id": "slot-15",
+   "slot": 15,
+   "file": "xa_GUARDIANS_CITY.adx",
+   "title": "Clyez City - GUARDIANS Colony -",
+   "shown": true,
+   "changed": false,
+   "was": "unchanged",
+   "source": "the game's own (8273FEF8, MyRoomText 26/15)"
+  },
+  {
+   "id": "slot-16",
+   "slot": 16,
+   "file": "xa_PALM_CITY.adx",
+   "title": "Holtes City - PARUM -",
+   "shown": true,
+   "changed": false,
+   "was": "unchanged",
+   "source": "the game's own (8273FEF8, MyRoomText 26/16)"
+  },
+  {
+   "id": "slot-17",
+   "slot": 17,
+   "file": "xa_NEWDAIZ_CITY.adx",
+   "title": "Ohtoku City - NEUDAIZ -",
+   "shown": true,
+   "changed": false,
+   "was": "unchanged",
+   "source": "the game's own (8273FEF8, MyRoomText 26/17)"
+  },
+  {
+   "id": "slot-18",
+   "slot": 18,
+   "file": "xa_MOTWOB_CITY.adx",
+   "title": "Dagora City - MOATOOB -",
+   "shown": false,
+   "changed": false,
+   "was": "unchanged",
+   "source": "the game's own (8273FEF8, MyRoomText 26/18); its file is not on the disc, hidden"
+  },
+  {
+   "id": "slot-19",
+   "slot": 19,
+   "file": "xa_CITY_MARRIAGE.adx",
+   "title": "Wedding",
+   "shown": false,
+   "changed": false,
+   "was": "unchanged",
+   "source": "the game's own (8273FEF8, MyRoomText 26/19); its file is not on the disc, hidden"
+  },
+  {
+   "id": "slot-20",
+   "slot": 20,
+   "file": "xa_CITY_CARNIVAL.adx",
+   "title": "Carnival",
+   "shown": false,
+   "changed": false,
+   "was": "unchanged",
+   "source": "the game's own (8273FEF8, MyRoomText 26/20); its file is not on the disc, hidden"
+  },
+  {
+   "id": "slot-21",
+   "slot": 21,
+   "file": "xa_CITY_NEWYEAR.adx",
+   "title": "New Year",
+   "shown": false,
+   "changed": false,
+   "was": "unchanged",
+   "source": "the game's own (8273FEF8, MyRoomText 26/21); its file is not on the disc, hidden"
+  },
+  {
+   "id": "slot-22",
+   "slot": 22,
+   "file": "xa_CITY_VALENTINE.adx",
+   "title": "Valentine",
+   "shown": false,
+   "changed": false,
+   "was": "unchanged",
+   "source": "the game's own (8273FEF8, MyRoomText 26/22); its file is not on the disc, hidden"
+  },
+  {
+   "id": "slot-23",
+   "slot": 23,
+   "file": "xa_CITY_BLOSSOM.adx",
+   "title": "Cherry Blossoms",
+   "shown": false,
+   "changed": false,
+   "was": "unchanged",
+   "source": "the game's own (8273FEF8, MyRoomText 26/23); its file is not on the disc, hidden"
+  },
+  {
+   "id": "slot-24",
+   "slot": 24,
+   "file": "xa_CITY_HALLOWEEN.adx",
+   "title": "Halloween",
+   "shown": false,
+   "changed": false,
+   "was": "unchanged",
+   "source": "the game's own (8273FEF8, MyRoomText 26/24); its file is not on the disc, hidden"
+  },
+  {
+   "id": "slot-25",
+   "slot": 25,
+   "file": "xa_CITY_CHRISTMAS.adx",
+   "title": "Christmas",
+   "shown": false,
+   "changed": false,
+   "was": "unchanged",
+   "source": "the game's own (8273FEF8, MyRoomText 26/25); its file is not on the disc, hidden"
+  },
+  {
+   "id": "slot-26",
+   "slot": 26,
+   "file": "xa_MYROOM.adx",
+   "title": "My Room",
+   "shown": true,
+   "changed": false,
+   "was": "unchanged",
+   "source": "the game's own (8273FEF8, MyRoomText 26/26)"
+  },
+  {
+   "id": "slot-27",
+   "slot": 27,
+   "file": "none",
+   "title": "none",
+   "shown": false,
+   "changed": false,
+   "was": "empty",
+   "source": "empty in the game; slot 31 must stay empty (the list stops at the first empty slot and the table is followed by other data, 8273FF78)"
+  },
+  {
+   "id": "slot-28",
+   "slot": 28,
+   "file": "none",
+   "title": "none",
+   "shown": false,
+   "changed": false,
+   "was": "empty",
+   "source": "empty in the game; slot 31 must stay empty (the list stops at the first empty slot and the table is followed by other data, 8273FF78)"
+  },
+  {
+   "id": "slot-29",
+   "slot": 29,
+   "file": "none",
+   "title": "none",
+   "shown": false,
+   "changed": false,
+   "was": "empty",
+   "source": "empty in the game; slot 31 must stay empty (the list stops at the first empty slot and the table is followed by other data, 8273FF78)"
+  },
+  {
+   "id": "slot-30",
+   "slot": 30,
+   "file": "none",
+   "title": "none",
+   "shown": false,
+   "changed": false,
+   "was": "empty",
+   "source": "empty in the game; slot 31 must stay empty (the list stops at the first empty slot and the table is followed by other data, 8273FF78)"
+  },
+  {
+   "id": "slot-31",
+   "slot": 31,
+   "file": "none",
+   "title": "none",
+   "shown": false,
+   "changed": false,
+   "was": "empty",
+   "source": "empty in the game; slot 31 must stay empty (the list stops at the first empty slot and the table is followed by other data, 8273FF78)"
+  }
+ ]
+}

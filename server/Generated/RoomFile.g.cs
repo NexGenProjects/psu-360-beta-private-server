@@ -284,6 +284,13 @@ namespace PsuServer.Generated
         };
     }
 
+    /// <summary>From sheets/jukebox.json: which Jukebox slots the list shows (S2C 1325) and their titles (the game patch does the rest).</summary>
+    public static class Jukebox
+    {
+        public static readonly bool[] Shown = { true, true, true, true, true, true, true, true, false, false, false, false, false, false, false, true, true, true, false, false, false, false, false, false, false, false, true, false, false, false, false, false };
+        public static readonly string[] Titles = { "Mad Creatures - Raffon Meadow -", "Mizuraki Devastation", "Unsafe Passage", "Plains Overlord - De Ragan -", "Relics", "Gyaos Battle", "Mission Cleared", "Mission Failed", "Tricktrack", "A Longing for Ancient Times", "You Have Nowhere to Go", "Nostalgia in Solitude PART2", "Rose Confession", "Day Dawns", "SONIC HEROES", "Clyez City - GUARDIANS Colony -", "Holtes City - PARUM -", "Ohtoku City - NEUDAIZ -", "Dagora City - MOATOOB -", "Wedding", "Carnival", "New Year", "Valentine", "Cherry Blossoms", "Halloween", "Christmas", "My Room", "", "", "", "", "" };
+    }
+
     /// <summary>From sheets/mag_talk.json: what the mag says when you pick Talk (Your Room's EVENT.p_robo, TalkScript.MagTalk).</summary>
     public static class MagTalk
     {

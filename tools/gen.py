@@ -64,6 +64,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import run_patch
 import type_patch
 import bag_patch
+import jukebox_patch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHEETS = os.path.join(ROOT, 'sheets')
@@ -213,7 +214,7 @@ def gen_systems():
 
 
 def patch_rows():
-    return load('game_patch.json')['rows'] + run_patch.rows(load('run_speed.json')) + type_patch.rows(load('type_window.json')) + bag_patch.rows(load('bag_palette.json'))
+    return load('game_patch.json')['rows'] + run_patch.rows(load('run_speed.json')) + type_patch.rows(load('type_window.json')) + bag_patch.rows(load('bag_palette.json')) + jukebox_patch.rows(load('jukebox.json'))
 
 
 def bullet_row(r):
@@ -702,6 +703,12 @@ def gen_room_data():
                 ', '.join('0x' + c['item'].upper() for c in m['choices']), ', '.join(str(c['count']) for c in m['choices']), ', '.join(cs_str(c['name']) for c in m['choices'])) for m in r['materials']),
             ', '.join('new Output { Product = 0x%s, Name = %s, Rate = %d, Element = %d, Rank = %d, Minutes = %d }' % (o['product'].upper(), cs_str(o['name']), o['rate'], o['element'], o['rank'], o['minutes']) for o in r['outputs'])))
     out += ['        };', '    }']
+    jb = load('jukebox.json')
+    out += ['', '    /// <summary>From sheets/jukebox.json: which Jukebox slots the list shows (S2C 1325) and their titles (the game patch does the rest).</summary>',
+            '    public static class Jukebox', '    {',
+            '        public static readonly bool[] Shown = { %s };' % ', '.join('true' if r['shown'] else 'false' for r in sorted(jb['rows'], key=lambda r: r['slot'])),
+            '        public static readonly string[] Titles = { %s };' % ', '.join(cs_str('' if r['title'] == 'none' else r['title']) for r in sorted(jb['rows'], key=lambda r: r['slot'])),
+            '    }']
     mt = load('mag_talk.json')
     out += ['', '    /// <summary>From sheets/mag_talk.json: what the mag says when you pick Talk (Your Room\'s EVENT.p_robo, TalkScript.MagTalk).</summary>',
             '    public static class MagTalk', '    {',
