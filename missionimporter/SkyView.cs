@@ -1,10 +1,10 @@
-using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Drawing.Drawing2D;
-using System.Drawing.Text;
-using System.Linq;
-using System.Windows.Forms;
+using System;                              // Core CLR types (Action, Math, Environment, StringComparison)
+using System.Collections.Generic;          // List<T>, Dictionary<K,V>, HashSet<T> for 3D triangle sorting and hit-testing
+using System.Drawing;                      // GDI+ Graphics, Color, Font, PointF, Pen, and SolidBrush for 2D/3D canvas rendering
+using System.Drawing.Drawing2D;            // SmoothingMode, DashStyle, LineCap, and AdjustableArrowCap for markers and gizmos
+using System.Drawing.Text;                 // InstalledFontCollection check for emoji padlock glyph support
+using System.Linq;                         // LINQ queries over block entities, doors, keys, fences, and route nodes
+using System.Windows.Forms;                // WinForms Control base class, mouse/wheel/keyboard events, and zoom buttons
 
 namespace MissionImporter
 {
@@ -38,6 +38,8 @@ namespace MissionImporter
         public bool SnapHeight = false;
         /// <summary>Render each mission map's 3D door model variant in 3D View and exact rotated doorway footprint in 2D Sky View (ON by default).</summary>
         public bool ShowDoorModels = true;
+        /// <summary>Render each mission map's 3D box/container model variant in 3D View and rotated container footprint in 2D Sky View (ON by default).</summary>
+        public bool ShowBoxModels = true;
         /// <summary>Dedicated Orange Y-axis rotation mode for the selected object (grabbing the Orange rotation ring/handle also works anytime).</summary>
         public bool RotateMode = false;
         /// <summary>Height Detection heat map (default false = PSU #7F9191 minimap; true = 0 green, -Y red, +Y blue).</summary>
@@ -49,6 +51,8 @@ namespace MissionImporter
         public object Selected;
         public event Action<float, float, float> Placed;      // x, y, z on the floor
         public event Action<object> Picked;
+        /// <summary>Fired right before SkyView mutates an object during drag, rotation, or snapping so MainForm can capture a 32-step Undo snapshot.</summary>
+        public event Action BeforeEdit;
         public event Action Moving;
         public event Action Moved;
         /// <summary>Fired when an object is snapped onto a floor vertex or vertical line center.</summary>
@@ -66,6 +70,7 @@ namespace MissionImporter
         static readonly Color RotationColor = Color.FromArgb(255, 140, 0);
         static readonly Color RotationHighlight = Color.FromArgb(255, 180, 50);
         static readonly bool emojiFontAvailable = HasEmojiFont();
+        /// <summary>Checks whether an OS emoji font is installed so lock badges can render cleanly.</summary>
         static bool HasEmojiFont()
         {
             try
@@ -78,6 +83,7 @@ namespace MissionImporter
             catch { return false; }
         }
         string LockBadge => !UseTextFallback && emojiFontAvailable ? "🔒 " : "[Lock] ";
+        /// <summary>Returns true if the individual placed object, block spawn, counter, or fence is XYZ-locked.</summary>
         public static bool IsLocked(object o)
         {
             switch (o)
@@ -89,6 +95,7 @@ namespace MissionImporter
                 default: return false;
             }
         }
+        /// <summary>Returns true if the target item cannot be dragged due to its own lock or the global Lock All override.</summary>
         public bool IsItemLocked(object o) => LockAll || IsLocked(o);
         PointF? fenceFrom;       // world x, z where a Laser fence drag started
         Point fenceTo;
@@ -97,7 +104,7 @@ namespace MissionImporter
         MapData fitted3DMap;
         Point last, dragStart, lastHoverPoint, mousePos;
         int lastHoverTick;
-        bool panning, orbiting, rotating, rotHover, camMoved, dragging, dragMoved, lockedDrag, lockedWarned;
+        bool panning, orbiting, rotating, rotHover, camMoved, dragging, dragMoved, lockedDrag, lockedWarned, undoCapturedForGesture;
         float? hoverX, hoverY, hoverZ;
         MapData.SnapLine? hoveredSnap, pendingClickSnap;
         object pendingSnapTarget;
@@ -110,7 +117,7 @@ namespace MissionImporter
             DoubleBuffered = true;
             BackColor = Color.FromArgb(24, 24, 30);
             SetStyle(ControlStyles.Selectable, true);
-            // creator 2026-11-21: + and - at the bottom right corner zoom in and out (round the middle of the view)
+            // 2026-11-21: + and - at the bottom right corner zoom in and out (round the middle of the view)
             foreach (var b in new[] { zoomIn, zoomOut })
             {
                 b.BackColor = Color.FromArgb(55, 55, 68);
@@ -127,18 +134,21 @@ namespace MissionImporter
             zoomOut.Click += (s, e) => ZoomBy(1 / 1.25f);
             PlaceZoomButtons();
         }
+        /// <summary>Switches between 2D top-down Sky View and interactive 3D orbit perspective View3D.</summary>
         public void SetView3D(bool on)
         {
             View3D = on;
             if (on && Map != null && fitted3DMap != Map) Init3DCamera(keepCenter: true);
             Invalidate();
         }
+        /// <summary>Enables or disables vertex/edge line snapping and clears any transient snap preview state.</summary>
         public void SetSnapping(bool on)
         {
             Snapping = on;
             if (!on) { hoveredSnap = null; pendingClickSnap = null; pendingSnapTarget = null; }
             Invalidate();
         }
+        /// <summary>Computes the active map's 3D bounding box from collision geometry or walking route nodes.</summary>
         void GetMapBounds(out float minX, out float maxX, out float minY, out float maxY, out float minZ, out float maxZ)
         {
             if (Map != null && Map.MinX != float.MaxValue)
@@ -157,6 +167,7 @@ namespace MissionImporter
             }
             minX = -200f; maxX = 200f; minY = 0f; maxY = 0f; minZ = -200f; maxZ = 200f;
         }
+        /// <summary>Initializes the 3D orbit camera yaw, pitch, and distance to frame the loaded map.</summary>
         void Init3DCamera(bool keepCenter)
         {
             if (Map == null) return;
@@ -170,17 +181,20 @@ namespace MissionImporter
             camDist = Math.Max(180f, radius * 1.65f);
             fitted3DMap = Map;
         }
+        /// <summary>Zooms in or out by factor <paramref name="f"/> in either 2D Sky View or 3D orbit View.</summary>
         public void ZoomBy(float f)
         {
             if (View3D) camDist = Math.Max(40f, Math.Min(12000f, camDist / f));
             else zoom = Math.Max(0.02f, Math.Min(20f, zoom * f));
             Invalidate();
         }
+        /// <summary>Positions the bottom-right + and - zoom buttons inside the viewport control.</summary>
         void PlaceZoomButtons()
         {
             zoomOut.Location = new Point(Width - zoomOut.Width - 10, Height - zoomOut.Height - 28);
             zoomIn.Location = new Point(zoomOut.Left, zoomOut.Top - zoomIn.Height - 4);
         }
+        /// <summary>Centers and scales the camera so the entire active map fits inside the viewport.</summary>
         public void Fit()
         {
             if (Map == null || (Map.MinX == float.MaxValue && Map.Route.Count == 0)) return;
@@ -190,9 +204,11 @@ namespace MissionImporter
             Init3DCamera(keepCenter: true);
             Invalidate();
         }
+        /// <summary>Pans the camera center to the specified world XZ coordinates.</summary>
         public void CenterOn(float x, float z) { cx = x; cz = z; Invalidate(); }
         PointF Screen(float x, float z) => new PointF(Width / 2f + (x - cx) * zoom, Height / 2f + (z - cz) * zoom);
         (float X, float Z) World(Point p) => (cx + (p.X - Width / 2f) / zoom, cz + (p.Y - Height / 2f) / zoom);
+        /// <summary>Constructs the current 3D perspective camera basis vectors (Forward, Right, Up) from yaw, pitch, and distance.</summary>
         Cam3D MakeCam3D()
         {
             float cosP = (float)Math.Cos(camPitch), sinP = (float)Math.Sin(camPitch);
@@ -215,6 +231,7 @@ namespace MissionImporter
                 HalfH = Height * 0.5f
             };
         }
+        /// <summary>Projects a 3D world point onto 2D viewport pixel coordinates, returning false if behind the near clip plane.</summary>
         static bool Project3D(Cam3D c, float x, float y, float z, out PointF pt, out float depth)
         {
             float dx = x - c.CamX, dy = y - c.CamY, dz = z - c.CamZ;
@@ -227,6 +244,7 @@ namespace MissionImporter
             depth = vz;
             return true;
         }
+        /// <summary>Intersects a 3D mouse ray with a horizontal ground plane at height <paramref name="planeY"/>.</summary>
         static bool RayPlane3D(Cam3D c, Point p, float planeY, out float wx, out float wz)
         {
             float nx = (p.X - c.HalfW) / c.Focal;
@@ -241,6 +259,7 @@ namespace MissionImporter
             wz = c.CamZ + t * dirZ;
             return true;
         }
+        /// <summary>Converts a mouse pixel position to world XZ coordinates in either 2D or 3D mode.</summary>
         bool TryWorldAt(Point p, float refY, out float wx, out float wz)
         {
             if (!View3D) { var w = World(p); wx = w.X; wz = w.Z; return true; }
@@ -261,6 +280,7 @@ namespace MissionImporter
             }
             else foreach (var n in Mission.Npcs.Where(x => x.Place == LobbyPlace)) yield return n;
         }
+        /// <summary>Extracts XYZ world coordinates from any supported mission or lobby entity (including FenceEnd Post B).</summary>
         static bool TryCoordsOf(object o, out float x, out float y, out float z)
         {
             switch (o)
@@ -272,6 +292,7 @@ namespace MissionImporter
                 default: x = y = z = 0; return false;
             }
         }
+        /// <summary>Extracts the Y-axis rotation (Facing degrees) from a selectable entity if it supports rotation.</summary>
         public static bool TryFacingOf(object o, out float facing)
         {
             switch (o)
@@ -285,6 +306,7 @@ namespace MissionImporter
                 default: facing = 0f; return false;
             }
         }
+        /// <summary>Normalizes and assigns the Y-axis rotation (0-360 degrees) on the selected entity.</summary>
         static bool SetFacingOf(object o, float facing)
         {
             facing = ((facing % 360f) + 360f) % 360f;
@@ -300,6 +322,7 @@ namespace MissionImporter
                 default: return false;
             }
         }
+        /// <summary>Renders the 2D Sky View (collision bitmap, route shape, doors, objects, gizmos) or delegates to <see cref="OnPaint3D"/>.</summary>
         protected override void OnPaint(PaintEventArgs e)
         {
             var g = e.Graphics;
@@ -350,7 +373,26 @@ namespace MissionImporter
                         break;
                     case BoxSpot bx:
                         var p = Screen(bx.X, bx.Z);
-                        using (var br = new SolidBrush(Color.FromArgb(230, 190, 80))) g.FillRectangle(br, p.X - 5, p.Y - 5, 10, 10);
+                        if (ShowBoxModels)
+                        {
+                            var bm = Map.GetBoxMesh(bx.Model);
+                            float hw = Math.Max(6f, bm.Width * 0.5f), hd = Math.Max(6f, bm.Depth * 0.5f);
+                            double brad = bx.Facing * Math.PI / 180.0;
+                            float bcos = (float)Math.Cos(brad), bsin = (float)Math.Sin(brad);
+                            var boxCol = bx.Model == 0 ? Color.FromArgb(170, 155, 130) : (bx.Model == 20 || bx.Model == 40) ? Color.FromArgb(90, 200, 240) : Color.FromArgb(230, 190, 80);
+                            var foot = new[]
+                            {
+                                Screen(bx.X - hw * bcos - hd * bsin, bx.Z + hw * bsin - hd * bcos),
+                                Screen(bx.X + hw * bcos - hd * bsin, bx.Z - hw * bsin - hd * bcos),
+                                Screen(bx.X + hw * bcos + hd * bsin, bx.Z - hw * bsin + hd * bcos),
+                                Screen(bx.X - hw * bcos + hd * bsin, bx.Z + hw * bsin + hd * bcos)
+                            };
+                            using (var fbr = new SolidBrush(Color.FromArgb(118, boxCol))) g.FillPolygon(fbr, foot);
+                            using (var fpen = new Pen(sel ? RotationColor : boxCol, sel ? 2f : 1.4f)) g.DrawPolygon(fpen, foot);
+                            using (var fLine = new Pen(Color.FromArgb(190, 20, 20, 24), 1.4f))
+                                g.DrawLine(fLine, p, Screen(bx.X + (float)Math.Sin(brad) * hd * 1.15f, bx.Z + (float)Math.Cos(brad) * hd * 1.15f));
+                        }
+                        using (var br = new SolidBrush(Color.FromArgb(230, 190, 80))) g.FillRectangle(br, p.X - 4, p.Y - 4, 8, 8);
                         if (sel) g.DrawRectangle(Pens.White, p.X - 7, p.Y - 7, 14, 14);
                         if (zoom > 0.6f) TextOut(g, (lck ? LockBadge : "") + bx.Id, p.X + 7, p.Y - 7, 7.5f);
                         else if (lck) TextOut(g, LockBadge.Trim(), p.X + 6, p.Y - 7, 7.5f);
@@ -469,6 +511,7 @@ namespace MissionImporter
             DrawBottomHud(g);
         }
         // ---------------- 3D perspective orbit renderer ----------------
+        /// <summary>Software 3D painter's-algorithm renderer for collision triangles, route shapes, 3D door models, objects, and XYZ axis gizmo.</summary>
         void OnPaint3D(Graphics g)
         {
             var cam = MakeCam3D();
@@ -566,8 +609,9 @@ namespace MissionImporter
                     }
                 }
             }
-            // 5. 3D Per-Mission Door Models + 3D Placed Objects (depth-sorted back-to-front)
+            // 5. 3D Per-Mission Door Models + 3D Box/Container Models + 3D Placed Objects (depth-sorted back-to-front)
             if (ShowDoorModels) DrawDoorModels3D(g, cam);
+            if (ShowBoxModels) DrawBoxModels3D(g, cam);
             DrawObjects3D(g, cam);
             // 6. Orange Y-Axis Rotation Gizmo + Snapping Line Highlight + 3D XYZ Orientation Gizmo + Legend + Colored HUD
             if (Selected != null) DrawRotationGizmo(g, cam);
@@ -576,6 +620,7 @@ namespace MissionImporter
             if (HeightDetection) DrawHeightLegend(g);
             DrawBottomHud(g);
         }
+        /// <summary>Projects and depth-sorts 3D Sega NN-Conversion door meshes for every non-warp door in the active mission block.</summary>
         void DrawDoorModels3D(Graphics g, Cam3D cam)
         {
             if (Map == null || Mission == null || BlockNumber <= 0) return;
@@ -661,6 +706,88 @@ namespace MissionImporter
             return Math.Max(baseR, distFactor);
         }
         float GetRotRingHeightOffset(object o) => o is DoorSpot ? 22f : 14f;
+        /// <summary>Projects and depth-sorts 3D Sega NN-Conversion box/container meshes for every container in the active mission block.</summary>
+        void DrawBoxModels3D(Graphics g, Cam3D cam)
+        {
+            if (Map == null || Mission == null || BlockNumber <= 0) return;
+            var boxes = Mission.Boxes.Where(b => b.Block == BlockNumber).ToList();
+            if (boxes.Count == 0) return;
+            var tris = new List<DrawTri3D>();
+            foreach (var bx in boxes)
+            {
+                var bm = Map.GetBoxMesh(bx.Model);
+                if (bm == null || bm.Tris.Count == 0) continue;
+                bool sel = bx == Selected;
+                bool isRubble = bx.Model == 0;
+                bool isCapsule = bx.Model == 20 || bx.Model == 40;
+                bool isHay = bx.Model == 4 || bx.Model == 5;
+                double rad = bx.Facing * Math.PI / 180.0;
+                float cos = (float)Math.Cos(rad), sin = (float)Math.Sin(rad);
+                bool ProjLocal(MapData.Vector3 v, out PointF p, out float dep) =>
+                    Project3D(cam, bx.X + v.X * cos + v.Z * sin, bx.Y + v.Y, bx.Z - v.X * sin + v.Z * cos, out p, out dep);
+                for (int i = 0; i < bm.Tris.Count; i++)
+                {
+                    var bt = bm.Tris[i];
+                    if (!ProjLocal(bt.A, out var pa, out float da)) continue;
+                    if (!ProjLocal(bt.B, out var pb, out float db)) continue;
+                    if (!ProjLocal(bt.C, out var pc, out float dc)) continue;
+                    float sxMin = Math.Min(pa.X, Math.Min(pb.X, pc.X)), sxMax = Math.Max(pa.X, Math.Max(pb.X, pc.X));
+                    float syMin = Math.Min(pa.Y, Math.Min(pb.Y, pc.Y)), syMax = Math.Max(pa.Y, Math.Max(pb.Y, pc.Y));
+                    if (sxMax < -16f || sxMin > Width + 16f || syMax < -16f || syMin > Height + 16f) continue;
+                    float r, gr, bl;
+                    int alpha = bt.Part == 2 ? 242 : 232;
+                    Color stroke;
+                    if (bt.Part == 2)
+                    {
+                        if (isCapsule) { r = 80; gr = 225; bl = 255; }
+                        else if (isRubble) { r = 215; gr = 175; bl = 105; }
+                        else { r = 255; gr = 205; bl = 65; }
+                        stroke = Color.FromArgb(100, 255, 245, 210);
+                    }
+                    else if (bt.Part == 1)
+                    {
+                        if (isCapsule) { r = 74; gr = 148; bl = 192; }
+                        else if (isRubble) { r = 135; gr = 122; bl = 104; }
+                        else if (isHay) { r = 205; gr = 178; bl = 95; }
+                        else { r = 208; gr = 166; bl = 68; }
+                        stroke = sel ? Color.FromArgb(180, RotationColor) : Color.FromArgb(135, 36, 30, 18);
+                    }
+                    else
+                    {
+                        if (isCapsule) { r = 128; gr = 148; bl = 168; }
+                        else if (isRubble) { r = 112; gr = 104; bl = 94; }
+                        else if (isHay) { r = 152; gr = 126; bl = 64; }
+                        else { r = 142; gr = 146; bl = 158; }
+                        stroke = sel ? Color.FromArgb(220, RotationColor) : Color.FromArgb(150, 24, 24, 30);
+                    }
+                    float sh = bt.Shade * (sel ? 1.15f : 1.0f);
+                    Color fill = Color.FromArgb(alpha,
+                        Math.Max(0, Math.Min(255, (int)(r * sh))),
+                        Math.Max(0, Math.Min(255, (int)(gr * sh))),
+                        Math.Max(0, Math.Min(255, (int)(bl * sh))));
+                    tris.Add(new DrawTri3D { Ax = pa.X, Ay = pa.Y, Bx = pb.X, By = pb.Y, Cx = pc.X, Cy = pc.Y, Depth = (da + db + dc) / 3f, Fill = fill, Stroke = stroke });
+                }
+            }
+            if (tris.Count == 0) return;
+            tris.Sort((u, v) => v.Depth.CompareTo(u.Depth));
+            var poly = new PointF[3];
+            using (var br = new SolidBrush(Color.White))
+            using (var pen = new Pen(Color.White, 0.7f))
+            {
+                for (int i = 0; i < tris.Count; i++)
+                {
+                    var dt = tris[i];
+                    poly[0].X = dt.Ax; poly[0].Y = dt.Ay;
+                    poly[1].X = dt.Bx; poly[1].Y = dt.By;
+                    poly[2].X = dt.Cx; poly[2].Y = dt.Cy;
+                    br.Color = dt.Fill;
+                    g.FillPolygon(br, poly);
+                    pen.Color = dt.Stroke;
+                    g.DrawPolygon(pen, poly);
+                }
+            }
+        }
+        /// <summary>Returns true if the cursor is over the selected object's orange Y-axis rotation ring or drag knob.</summary>
         bool HitTestRotationGizmo(Point p)
         {
             if (Selected == null || !TryCoordsOf(Selected, out float ox, out float oy, out float oz) || !TryFacingOf(Selected, out float facing)) return false;
@@ -697,6 +824,7 @@ namespace MissionImporter
             float dist = (float)Math.Sqrt((c.X - p.X) * (c.X - p.X) + (c.Y - p.Y) * (c.Y - p.Y));
             return Math.Abs(dist - rPx) <= 8f;
         }
+        /// <summary>Draws the orange circular Y-axis rotation ring, handle knob, and live Rot Y degree readout in 2D or 3D.</summary>
         void DrawRotationGizmo(Graphics g, Cam3D? camOpt)
         {
             if (Selected == null || !TryCoordsOf(Selected, out float ox, out float oy, out float oz) || !TryFacingOf(Selected, out float facing)) return;
@@ -790,6 +918,7 @@ namespace MissionImporter
                 ColoredText(g, rText, kx + 9f, ky - 6f, 8.2f, ringCol, bold: true);
             }
         }
+        /// <summary>Computes and applies the new Y-axis Facing angle while dragging the rotation gizmo or in Rotate Mode.</summary>
         void UpdateRotationFromMouse(Point p)
         {
             if (Selected == null || !TryCoordsOf(Selected, out float ox, out float oy, out float oz)) return;
@@ -801,6 +930,7 @@ namespace MissionImporter
                 deg = (float)(Math.Round(deg / 15.0) * 15.0) % 360f;
             else
                 deg = (float)Math.Round(deg, 1) % 360f;
+            CaptureUndoOnce();
             if (SetFacingOf(Selected, deg))
             {
                 dragMoved = true;
@@ -808,6 +938,7 @@ namespace MissionImporter
                 Invalidate();
             }
         }
+        /// <summary>Draws the alpha-shape traced from LndRoute.rel inside the 3D orbit view.</summary>
         void DrawRouteShape3D(Graphics g, Cam3D cam, float ylo, float yhi)
         {
             if (Map == null || Map.Route.Count < 2) return;
@@ -905,6 +1036,7 @@ namespace MissionImporter
             if (sel) using (var pen = new Pen(Color.White, 2f)) g.DrawEllipse(pen, p.X - r - 3, p.Y - r - 3, r * 2 + 6, r * 2 + 6);
             TextOut(g, (locked ? LockBadge : "") + label, p.X + r + 3, p.Y - 7, 8f);
         }
+        /// <summary>Depth-sorts and draws all placed mission or lobby entities, wake/walk circles, laser fences, and key links in 3D.</summary>
         void DrawObjects3D(Graphics g, Cam3D cam)
         {
             if (Mission != null && BlockNumber > 0 && BlockNumber <= Mission.Blocks.Count)
@@ -940,11 +1072,19 @@ namespace MissionImporter
                         break;
                     case BoxSpot bx:
                         {
-                            if (Project3D(cam, bx.X, bx.Y + 3f, bx.Z, out var bp, out _))
+                            float labelY = ShowBoxModels ? bx.Y + (Map != null ? Map.GetBoxMesh(bx.Model).Height * 0.75f : 14f) : bx.Y + 3f;
+                            if (Project3D(cam, bx.X, labelY, bx.Z, out var bp, out _))
                             {
-                                using (var br = new SolidBrush(Color.FromArgb(230, 190, 80))) g.FillRectangle(br, bp.X - 5, bp.Y - 5, 10, 10);
-                                if (sel) g.DrawRectangle(Pens.White, bp.X - 7, bp.Y - 7, 14, 14);
-                                if (camDist < 1200f || sel) TextOut(g, (lck ? LockBadge : "") + bx.Id, bp.X + 7, bp.Y - 7, 7.5f);
+                                if (!ShowBoxModels)
+                                {
+                                    using (var br = new SolidBrush(Color.FromArgb(230, 190, 80))) g.FillRectangle(br, bp.X - 5, bp.Y - 5, 10, 10);
+                                    if (sel) g.DrawRectangle(Pens.White, bp.X - 7, bp.Y - 7, 14, 14);
+                                }
+                                else if (sel)
+                                {
+                                    using (var pen = new Pen(Color.White, 2f)) g.DrawEllipse(pen, bp.X - 11, bp.Y - 11, 22, 22);
+                                }
+                                if (camDist < 1200f || sel) TextOut(g, (lck ? LockBadge : "") + bx.Id, bp.X + 8, bp.Y - 7, 7.5f);
                                 else if (lck) TextOut(g, LockBadge.Trim(), bp.X + 6, bp.Y - 7, 7.5f);
                             }
                         }
@@ -1040,6 +1180,7 @@ namespace MissionImporter
                 }
             }
         }
+        /// <summary>Draws the RGB XYZ orientation triad in the bottom-left corner of the 3D viewport.</summary>
         void DrawAxisGizmo3D(Graphics g, Cam3D cam)
         {
             if (Width < 160 || Height < 160) return;
@@ -1073,6 +1214,7 @@ namespace MissionImporter
             float dx = px - (ax + t * vx), dy = py - (ay + t * vy);
             return (float)Math.Sqrt(dx * dx + dy * dy);
         }
+        /// <summary>Finds the nearest floor, route-shape, or wall collision line segment under the cursor for Snapping.</summary>
         MapData.SnapLine? FindSnapLine(Point p)
         {
             if (!Snapping || Map == null) return null;
@@ -1122,6 +1264,7 @@ namespace MissionImporter
                 foreach (var ln in Map.GetWallLines()) TestEdge(ln, 3.0f);
             return best;
         }
+        /// <summary>Highlights the hovered snap line in yellow with a center diamond and XZ/XYZ snap tooltip.</summary>
         void DrawSnapOverlay(Graphics g, Cam3D? camOpt)
         {
             if (Map == null) return;
@@ -1178,6 +1321,7 @@ namespace MissionImporter
                 : "Snap XZ center (Y kept)";
             ColoredText(g, tag, pmid.X + 10f, pmid.Y - 12f, 8.2f, Color.FromArgb(255, 230, 0), bold: true);
         }
+        /// <summary>Snaps the target entity's XZ (and Y if <see cref="SnapHeight"/> is enabled) onto the midpoint of a collision line.</summary>
         bool ApplySnap(object target, MapData.SnapLine line, bool fireNotice)
         {
             if (target == null || target is LobbyThing lt && lt.Fixed) return false;
@@ -1224,6 +1368,7 @@ namespace MissionImporter
             }
             return true;
         }
+        /// <summary>Draws the filled concave route polygon and outline traced from LndRoute.rel in 2D Sky View.</summary>
         void DrawRouteShape(Graphics g)
         {
             if (Map == null || Map.Route.Count < 2) return;
@@ -1264,6 +1409,7 @@ namespace MissionImporter
                 }
             }
         }
+        /// <summary>Draws the vertical color scale legend in the top-right corner when Height Detection is active.</summary>
         void DrawHeightLegend(Graphics g)
         {
             if (Map == null || Width < 220 || Height < 200) return;
@@ -1298,6 +1444,7 @@ namespace MissionImporter
             ColoredText(g, "0.0 Base", tx, Math.Max(barY + 14, Math.Min(barY + barH - 28, zeroPos - 6)), 7.5f, Color.FromArgb(80, 255, 80));
             ColoredText(g, ylo.ToString("0") + " Low", tx, barY + barH - 12, 7.5f, Color.FromArgb(255, 100, 100));
         }
+        /// <summary>Draws the bottom status HUD strip showing map filename, active tool, and colored XYZ / Rot Y coordinates.</summary>
         void DrawBottomHud(Graphics g)
         {
             string modeNote = View3D ? "3D View (drag: orbit, Mid/Shift: pan, wheel: zoom, WASD/QE: move)" : "(+X right, +Z down)";
@@ -1355,6 +1502,7 @@ namespace MissionImporter
                 return g.MeasureString(s, f, PointF.Empty, fmt).Width;
             }
         }
+        /// <summary>Returns the closest selectable entity within 14px of the mouse cursor in 2D or 3D projection.</summary>
         object HitTest(Point p)
         {
             object best = null; float bestD = 14;
@@ -1377,7 +1525,7 @@ namespace MissionImporter
         {
             Focus();
             last = dragStart = mousePos = e.Location;
-            camMoved = dragMoved = lockedDrag = lockedWarned = false;
+            camMoved = dragMoved = lockedDrag = lockedWarned = undoCapturedForGesture = false;
             pendingClickSnap = null;
             pendingSnapTarget = null;
             if (View3D)
@@ -1425,7 +1573,7 @@ namespace MissionImporter
                 float? near3 = Mission != null && BlockNumber > 0 && BlockNumber <= Mission.Blocks.Count ? Mission.Blocks[BlockNumber - 1].Y : (float?)null;
                 if (!TryWorldAt(e.Location, near3 ?? cy, out float wx3, out float wz3)) return;
                 if (Tool == "fence") { fenceFrom = new PointF(wx3, wz3); fenceTo = e.Location; Invalidate(); return; }
-                float y3 = MapData.NormalizeHeight ? 0f : (Map.Ground(wx3, wz3, near3) ?? near3 ?? 0f);
+                float y3 = MapData.NormalizeY(Map.Ground(wx3, wz3, near3) ?? near3 ?? 0f);
                 Placed?.Invoke(wx3, y3, wz3);
                 Invalidate();
                 return;
@@ -1469,7 +1617,7 @@ namespace MissionImporter
             var w = World(e.Location);
             if (Tool == "fence") { fenceFrom = new PointF(w.X, w.Z); fenceTo = e.Location; Invalidate(); return; }      // drag to post B
             float? near = Mission != null && BlockNumber > 0 && BlockNumber <= Mission.Blocks.Count ? Mission.Blocks[BlockNumber - 1].Y : (float?)null;
-            float y = MapData.NormalizeHeight ? 0f : (Map.Ground(w.X, w.Z, near) ?? near ?? 0f);
+            float y = MapData.NormalizeY(Map.Ground(w.X, w.Z, near) ?? near ?? 0f);
             Placed?.Invoke(w.X, y, w.Z);
             Invalidate();
         }
@@ -1524,6 +1672,7 @@ namespace MissionImporter
             {
                 int dx = e.X - dragStart.X, dy = e.Y - dragStart.Y;
                 if (!dragMoved && dx * dx + dy * dy <= 9) return;       // small click tolerance avoids accidental moves on simple clicks
+                CaptureUndoOnce();
                 if (Snapping)
                 {
                     hoveredSnap = FindSnapLine(e.Location);
@@ -1602,6 +1751,7 @@ namespace MissionImporter
             }
             if (!camMoved && pendingClickSnap.HasValue && pendingSnapTarget != null)
             {
+                CaptureUndoOnce();
                 if (ApplySnap(pendingSnapTarget, pendingClickSnap.Value, fireNotice: true))
                 {
                     Moved?.Invoke();
@@ -1626,18 +1776,14 @@ namespace MissionImporter
                 float? near = Mission != null && BlockNumber > 0 && BlockNumber <= Mission.Blocks.Count ? Mission.Blocks[BlockNumber - 1].Y : (float?)null;
                 if (TryWorldAt(e.Location, near ?? cy, out float wx, out float wz))
                 {
-                    if (MapData.NormalizeHeight)
-                        FenceDrawn?.Invoke(ff.X, 0f, ff.Y, wx, 0f, wz);
-                    else
-                    {
-                        float ya = Map.Ground(ff.X, ff.Y, near) ?? near ?? 0f, yb = Map.Ground(wx, wz, ya) ?? ya;
-                        FenceDrawn?.Invoke(ff.X, ya, ff.Y, wx, yb, wz);
-                    }
+                    float ya = MapData.NormalizeY(Map.Ground(ff.X, ff.Y, near) ?? near ?? 0f);
+                    float yb = MapData.NormalizeY(Map.Ground(wx, wz, ya) ?? ya);
+                    FenceDrawn?.Invoke(ff.X, ya, ff.Y, wx, yb, wz);
                 }
                 Invalidate();
             }
             bool wasMovingCam = orbiting || panning;
-            panning = orbiting = rotating = camMoved = dragging = dragMoved = lockedDrag = lockedWarned = false;
+            panning = orbiting = rotating = camMoved = dragging = dragMoved = lockedDrag = lockedWarned = undoCapturedForGesture = false;
             pendingClickSnap = null;
             pendingSnapTarget = null;
             if (wasMovingCam && View3D) Invalidate();       // crisp anti-aliased redraw once orbit/pan ends
@@ -1681,6 +1827,8 @@ namespace MissionImporter
                 case Keys.Q: cy -= step * 0.6f; Invalidate(); e.Handled = true; break;
             }
         }
+        /// <summary>Fires <see cref="BeforeEdit"/> at most once per mouse drag/rotate gesture so Undo captures the pre-drag state.</summary>
+        void CaptureUndoOnce() { if (!undoCapturedForGesture) { undoCapturedForGesture = true; BeforeEdit?.Invoke(); } }
         protected override void OnResize(EventArgs e) { base.OnResize(e); PlaceZoomButtons(); Invalidate(); }
     }
 }
