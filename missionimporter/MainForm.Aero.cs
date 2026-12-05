@@ -802,8 +802,8 @@ namespace MissionImporter
                 var serverPage = Page();                                    // Ribbon Tab 2: "Server" (Alt+S)
                 var modePage = Page();                                      // Ribbon Tab 3: "Change mode" (Alt+C)
                 var gMission = Group("Mission", 300);                       // Home Group 1: Big Check button + Auto helpers + Wake/Walk + Routes + Fit
-                var gPlace = Group("Place Objects", 600);                   // Home Group 2: All placement tool radio buttons (Select/move, Enemy group, Box, Door, etc.)
-                var gView = Group("Sky View & Layers", 282);                // Home Group 3: Floor/Wall Collision, Route Shape, Height Detection, 3D View, Door Models, Text Fallback
+                var gPlace = Group("Place Objects", 570);                   // Home Group 2: All placement tool radio buttons (Select/move, Enemy group, Box, Door, etc.)
+                var gView = Group("Sky View & Layers", 322);                // Home Group 3: Floor/Wall Collision, Route Shape, Height Detection, 3D View, Door Models, Box Models, Switch Box Model, Text Fallback
                 var gTransform = Group("Transform & Snapping", 330);        // Home Group 4: Rotate Y, Lock, Lock All, Reset Height, Reset XYZ, Snapping, Snap Height, Normalize Height
                 var missionSide = new FlowLayoutPanel { Width = 300 - 78, Height = 102, WrapContents = true, BackColor = Color.Transparent, Margin = Padding.Empty, Padding = Padding.Empty };
                 var missionRest = new List<Control>();
@@ -835,7 +835,7 @@ namespace MissionImporter
                 if (qolBar != null)
                 {
                     // Field names routed into "Sky View & Layers"; all remaining qolBar buttons go to "Transform & Snapping"
-                    var view = new HashSet<string> { "floorCollisionBtn", "wallCollisionBtn", "routeShapeBtn", "heightDetectionBtn", "view3DBtn", "doorModelsBtn", "textFallbackBtn" };
+                    var view = new HashSet<string> { "floorCollisionBtn", "wallCollisionBtn", "routeShapeBtn", "heightDetectionBtn", "view3DBtn", "doorModelsBtn", "boxModelsBtn", "boxModelPickBtn", "textFallbackBtn" };
                     var viewControls = new HashSet<Control>(view.Select(n => Own.Get<Control>(f, n)).Where(x => x != null));
                     foreach (var c in qolBar.Controls.Cast<Control>().ToList())
                     {
@@ -2840,7 +2840,7 @@ namespace MissionImporter
                 var items = file?.DropDownItems.OfType<ToolStripMenuItem>().ToList() ?? new List<ToolStripMenuItem>();
                 ToolStripMenuItem Find(string start) => items.FirstOrDefault(i => i.Text.Replace("&", "").StartsWith(start, StringComparison.OrdinalIgnoreCase));
                 int y = 8;
-                // Left column: "File" Infinity orb commands - New, Copy, Import, Export, Restore server's original — with custom icons
+                // Left column: "File" Infinity orb commands - New, Copy, Import, Export, Restore server's original; with custom icons
                 foreach (var (it, sub, icon) in new[]
                 {
                     (Find("New"), "Start a blank mission", "new"),            // DrawNewIcon (starburst around orb)
