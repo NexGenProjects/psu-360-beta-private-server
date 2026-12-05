@@ -1201,7 +1201,17 @@ namespace PsuServer.Data
             foreach (var counter in Shops.Rows)
             {
                 string list = ShopListOf(counter);
-                if (shops.All(list).Count > 0) continue;
+                var have = shops.All(list);
+                if (have.Count > 0)
+                {
+                    var add = Shops.Items.Where(i => i.Counter == counter.Id && Shops.AddToExisting.Contains(i.Id) && !have.Any(d => Code(Str(d, "item")) == i.Code)).ToList();
+                    if (add.Count > 0)
+                    {
+                        shops.Insert(list, add.Select(i => (object)ToDocument(i)).ToList());
+                        Log.Info("shops: added " + string.Join(", ", add.Select(i => i.Name)) + " to " + list + " (shop_items.json add_to_existing)");
+                    }
+                    continue;
+                }
                 var before = old[counter.City].Where(d => Str(d, "counter") == counter.Id).Select(d => FromShopDocument(d, counter.Id)).ToList();
                 var rows = before.Count > 0 ? before : Shops.Items.Where(i => i.Counter == counter.Id).ToList();
                 if (rows.Count == 0) continue;

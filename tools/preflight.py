@@ -1009,6 +1009,10 @@ for r in mtk['rows']:
             window_text_ok(p, 'mag_talk / %s / pages %d' % (r['id'], i + 1))
 
 # Your Room's mag storage (0.6.205): every 130D kind the server answers, the database and its size
+shx = load('shop_items.json')
+for i in shx.get('add_to_existing', []):
+    if i not in {r['id'] for r in shx['rows']}:
+        problems.append('shop_items: add_to_existing %s is no row' % i)
 syx = load('synthesis.json')
 check_columns(syx, 'synthesis')
 for r in syx['rows']:
@@ -1016,6 +1020,11 @@ for r in syx['rows']:
         problems.append('synthesis / %s / materials: four, each how 0-2 with an item and a count' % r['id'])
     if not r['board'].startswith('0d') or len(r['product']) != 8:
         problems.append('synthesis / %s / board or product' % r['id'])
+for r in syx['rows']:
+    if not r.get('outputs') or r['outputs'][0]['product'] != r['product'] or any(not o['name'] or not (1 <= o['minutes'] < 0x1734) for o in r['outputs']):
+        problems.append('synthesis / %s / outputs: the first is the product; each named, minutes 1-5939' % r['id'])
+    if any(m['how'] and not m.get('choices') for m in r['materials']):
+        problems.append('synthesis / %s / materials: a used slot with no choices' % r['id'])
 if len({r['board'] for r in syx['rows']}) != len(syx['rows']):
     problems.append('synthesis: a board listed twice')
 if not (0 <= syx.get('level_speed_percent', -1) <= 100 and 0 <= syx.get('level_speed_max_percent', -1) < 100):

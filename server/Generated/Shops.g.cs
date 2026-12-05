@@ -450,7 +450,18 @@ namespace PsuServer.Generated
             new Item { Id = "parum-synthesis-materials-2-07100000", Counter = "parum-synthesis-materials-2", Name = "Par Wood", Order = 43, Price = 200, Code = 0x07100000 },
             new Item { Id = "parum-synthesis-materials-2-07100100", Counter = "parum-synthesis-materials-2", Name = "Par Ash", Order = 44, Price = 750, Code = 0x07100100 },
             new Item { Id = "parum-synthesis-materials-2-07100200", Counter = "parum-synthesis-materials-2", Name = "Par Ebon", Order = 45, Price = 3000, Code = 0x07100200 },
+            new Item { Id = "parum-synthesis-materials-2-07070400", Counter = "parum-synthesis-materials-2", Name = "Jao Delma", Order = 46, Price = 1500, Code = 0x07070400 },
+            new Item { Id = "parum-synthesis-materials-2-07070700", Counter = "parum-synthesis-materials-2", Name = "Puyopuyo Jelly", Order = 47, Price = 20000, Code = 0x07070700 },
+            new Item { Id = "parum-synthesis-materials-2-07070800", Counter = "parum-synthesis-materials-2", Name = "Altim Crim", Order = 48, Price = 200, Code = 0x07070800 },
+            new Item { Id = "parum-synthesis-materials-2-07080500", Counter = "parum-synthesis-materials-2", Name = "Upteline", Order = 49, Price = 12000, Code = 0x07080500 },
+            new Item { Id = "parum-synthesis-materials-2-07080600", Counter = "parum-synthesis-materials-2", Name = "Kerseline", Order = 50, Price = 32000, Code = 0x07080600 },
+            new Item { Id = "parum-synthesis-materials-2-07100300", Counter = "parum-synthesis-materials-2", Name = "Mot Wood", Order = 51, Price = 200, Code = 0x07100300 },
+            new Item { Id = "parum-synthesis-materials-2-07100400", Counter = "parum-synthesis-materials-2", Name = "Mot Ash", Order = 52, Price = 750, Code = 0x07100400 },
+            new Item { Id = "parum-synthesis-materials-2-07100600", Counter = "parum-synthesis-materials-2", Name = "Neu Wood", Order = 53, Price = 200, Code = 0x07100600 },
+            new Item { Id = "parum-synthesis-materials-2-07100700", Counter = "parum-synthesis-materials-2", Name = "Neu Ash", Order = 54, Price = 750, Code = 0x07100700 },
         };
+        /// <summary>sheets/shop_items.json add_to_existing: rows put into a counter list that already exists, once, when its item is missing.</summary>
+        public static readonly string[] AddToExisting = { "parum-synthesis-materials-2-07070400", "parum-synthesis-materials-2-07070700", "parum-synthesis-materials-2-07070800", "parum-synthesis-materials-2-07080500", "parum-synthesis-materials-2-07080600", "parum-synthesis-materials-2-07100300", "parum-synthesis-materials-2-07100400", "parum-synthesis-materials-2-07100600", "parum-synthesis-materials-2-07100700" };
         public static readonly Value[] Values =
         {
             new Value { Code = 0x01010000, Price = 250, Sell = 174 },

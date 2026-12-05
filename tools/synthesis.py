@@ -43,10 +43,25 @@ def main(nbl):
                 r = m[0x14 + i * 0x44:0x14 + (i + 1) * 0x44]
                 how = struct.unpack_from('>I', r, 0)[0]
                 code, count = r[4:8].hex(), struct.unpack_from('>H', r, 8)[0]
-                materials.append({'how': how, 'item': code, 'name': names.get(code, ''), 'count': count})
+                choices = []      # the 8 choices (823EBC88): a [???] slot (how 1) is filled with the one the player picks; its place picks the product
+                for j in range(8):
+                    cc, cn = r[4 + j * 8:8 + j * 8].hex(), struct.unpack_from('>H', r, 8 + j * 8)[0]
+                    if cc != '00000000':
+                        choices.append({'item': cc, 'name': names.get(cc, ''), 'count': cn})
+                materials.append({'how': how, 'item': code, 'name': names.get(code, ''), 'count': count, 'choices': choices})
+            outputs = []      # the product for each choice (823EC410: the Output row's entry at the picked place)
+            for k in range(8):
+                e = o[4 + k * 0x14:4 + (k + 1) * 0x14]
+                oc = e[:4].hex()
+                if oc == '00000000':
+                    break
+                ork = struct.unpack_from('>I', e, 0x10)[0]
+                omin = ork * 60 if kind_byte <= 4 or kind_byte == 7 else (max(1, ork - 8) * 15 if oc.startswith('0f') else 15)
+                outputs.append({'product': oc, 'name': (names.get(board, '').replace('[B] ', '', 1) if oc == product else '') or names.get(oc, ''),
+                                'rate': e[8], 'element': struct.unpack_from('>I', e, 0x0C)[0], 'rank': ork, 'minutes': max(1, omin)})
             rows.append({'id': 'synth-' + board, 'board': board, 'board_name': names.get(board, ''), 'table': kind, 'row': i,
                          'board_byte': prow[4], 'product': product, 'product_name': names.get(board, '').replace('[B] ', '', 1) or names.get(product, ''), 'rate': rate, 'rank': rank, 'minutes': max(1, minutes),
-                         'materials': materials})
+                         'materials': materials, 'outputs': outputs})
     path = os.path.join(ROOT, 'sheets', 'synthesis.json')
     sheet = json.load(open(path, encoding='utf-8'))
     sheet['rows'] = rows

@@ -684,14 +684,18 @@ def gen_room_data():
             '        public const int SelectKind = %d, MaterialKind = %d, MaterialReplyKind = %d, SuccessPercent = %d;' % (sy['select_kind'], sy['material_kind'], sy['material_reply_kind'], sy['success_percent']),
             '        public static readonly int[] MakeKinds = { %s }, SelectReplyKinds = { %s };' % (', '.join(str(k) for k in sy['make_kinds']), ', '.join(str(k) for k in sy['select_reply_kinds'])),
             '        public const double LevelSpeedPercent = %r, LevelSpeedMaxPercent = %r;      // synthesis.json: a mag level takes this %% off the time, at most this' % (float(sy['level_speed_percent']), float(sy['level_speed_max_percent'])),
+            '        public const int ChoiceKind = %d;' % sy['choice_kind'],
             '        public const int StartKind = %d, StartReplyKind = %d, TakeKind = %d, TakeReplyKind = %d, CancelKind = %d, CancelReplyKind = %d, ItemKind = %d;' % (sy['start_kind'], sy['start_reply_kind'], sy['take_kind'], sy['take_reply_kind'], sy['cancel_kind'], sy['cancel_reply_kind'], sy['item_cmd_kind']),
-            '        public sealed class Material { public int How, Count; public uint Item; public string Name; }',
-            '        public sealed class Recipe { public string Id, BoardName, Table, ProductName; public uint Board, Product; public int Row, BoardByte, Rate, Rank, Minutes; public Material[] Materials; }',
+            '        public sealed class Material { public int How, Count; public uint Item; public string Name; public uint[] Choices; public int[] ChoiceCounts; public string[] ChoiceNames; }',
+            '        public sealed class Output { public uint Product; public string Name; public int Rate, Element, Rank, Minutes; }',
+            '        public sealed class Recipe { public string Id, BoardName, Table, ProductName; public uint Board, Product; public int Row, BoardByte, Rate, Rank, Minutes; public Material[] Materials; public Output[] Outputs; }',
             '        public static readonly Recipe[] Recipes =', '        {']
     for r in sy['rows']:
-        out.append('            new Recipe { Id = %s, Board = 0x%s, BoardName = %s, Table = %s, Row = %d, BoardByte = %d, Product = 0x%s, ProductName = %s, Rate = %d, Rank = %d, Minutes = %d, Materials = new[] { %s } },' % (
+        out.append('            new Recipe { Id = %s, Board = 0x%s, BoardName = %s, Table = %s, Row = %d, BoardByte = %d, Product = 0x%s, ProductName = %s, Rate = %d, Rank = %d, Minutes = %d, Materials = new[] { %s }, Outputs = new[] { %s } },' % (
             cs_str(r['id']), r['board'].upper(), cs_str(r['board_name']), cs_str(r['table']), r['row'], r['board_byte'], r['product'].upper(),
-            cs_str(r['product_name']), r['rate'], r['rank'], r['minutes'], ', '.join('new Material { How = %d, Item = 0x%s, Name = %s, Count = %d }' % (m['how'], m['item'].upper(), cs_str(m['name']), m['count']) for m in r['materials'])))
+            cs_str(r['product_name']), r['rate'], r['rank'], r['minutes'], ', '.join('new Material { How = %d, Item = 0x%s, Name = %s, Count = %d, Choices = new uint[] { %s }, ChoiceCounts = new[] { %s }, ChoiceNames = new[] { %s } }' % (m['how'], m['item'].upper(), cs_str(m['name']), m['count'],
+                ', '.join('0x' + c['item'].upper() for c in m['choices']), ', '.join(str(c['count']) for c in m['choices']), ', '.join(cs_str(c['name']) for c in m['choices'])) for m in r['materials']),
+            ', '.join('new Output { Product = 0x%s, Name = %s, Rate = %d, Element = %d, Rank = %d, Minutes = %d }' % (o['product'].upper(), cs_str(o['name']), o['rate'], o['element'], o['rank'], o['minutes']) for o in r['outputs'])))
     out += ['        };', '    }']
     mt = load('mag_talk.json')
     out += ['', '    /// <summary>From sheets/mag_talk.json: what the mag says when you pick Talk (Your Room\'s EVENT.p_robo, TalkScript.MagTalk).</summary>',
@@ -735,7 +739,9 @@ def gen_shops():
     for r in load('shop_items.json')['rows']:
         out.append('            new Item { Id = %s, Counter = %s, Name = %s, Order = %d, Price = %d, Code = 0x%s },' % (
             cs_str(r['id']), cs_str(r['counter']), cs_str(r['name']), r['order'], r['price'], r['item'].upper()))
-    out += ['        };', '        public static readonly Value[] Values =', '        {']
+    out += ['        };', '        /// <summary>sheets/shop_items.json add_to_existing: rows put into a counter list that already exists, once, when its item is missing.</summary>',
+            '        public static readonly string[] AddToExisting = { %s };' % ', '.join(cs_str(i) for i in load('shop_items.json').get('add_to_existing', [])),
+            '        public static readonly Value[] Values =', '        {']
     for r in load('item_values.json')['rows']:
         out.append('            new Value { Code = 0x%s, Price = %d, Sell = %d },' % (r['item'].upper(), r['price'], r['sell']))
     out += ['        };', '        public static readonly CatalogItem[] Catalog =', '        {']

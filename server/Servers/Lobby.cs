@@ -1225,7 +1225,7 @@ namespace PsuServer.Servers
             if (StoreItem.Kind(p) == Synthesis.StartKind) { SynthStart(s, p); return; }
             if (StoreItem.Kind(p) == Synthesis.CancelKind) { SynthCancel(s, p); return; }
             if (Synthesis.MakeKinds.Contains(StoreItem.Kind(p))) { SynthMake(s, p); return; }
-            if (StoreItem.Kind(p) == 16) return;      // the window asks for a board's material choices (offline 823D0B98: 131B kind 3 x 32); it goes on without them
+            if (StoreItem.Kind(p) == Synthesis.ChoiceKind) { SynthChoices(s); return; }
             uint id = StoreItem.ItemId(p), where = StoreItem.Where(p);
             int count = StoreItem.Count(p);
             var item = c.Items.FirstOrDefault(i => (uint)i.Id == id);
@@ -1298,7 +1298,7 @@ namespace PsuServer.Servers
         }
 
         const int BoardBoxBytes = 0x808, BoardSlotBytes = 0x3C, BoardBytes = 0x20, BoardCountAt = 8, NameBytes = 0x2E;
-        const ushort SynthBoardKind = 0, SynthMaterialKind = 1, SynthSlotKind = 2, AnySlot = 0xFFFF;
+        const ushort SynthBoardKind = 0, SynthMaterialKind = 1, SynthSlotKind = 2, SynthNameKind = 3, SynthChoiceKind = 4, SynthMaterialItemKind = 4, AnySlot = 0xFFFF;
 
         /// <summary>The mag's synthesis board box as 1327 +0x104 carries it (room_data.json mag-boards): each board's 0x20 bytes at the start of its 0x3C-byte slot.</summary>
         byte[] BoardBox(Character c)
@@ -1337,17 +1337,13 @@ namespace PsuServer.Servers
                 if (block != null) boards++;
                 var recipe = RecipeOf(block);
                 var job = JobOf(s.Character, slot);
+                int place = job?.Place ?? PlaceOf(s, slot, recipe);
                 ushort state = (ushort)((job != null ? 1 : 0) + (recipe != null && recipe.Materials.Any(m => m.How == 1) ? 10 : 0));      // 823E8EC0: synthesizing, +10 a [???] slot
                 s.Conn.Send(SynthSlot.Build(s.Lid, s.Gid, SynthBoardKind, slot, state, (ushort)(block != null && recipe == null ? 1 : 0), 0, block ?? none, 0,
                     (ushort)(recipe?.BoardByte ?? 0), 0, BoardName(block)));
                 s.Conn.Send(SynthSlot.Build(s.Lid, s.Gid, SynthSlotKind, slot, (ushort)(recipe == null ? 0 : Synthesis.SuccessPercent), (ushort)(job?.Count ?? 0), (uint)(job == null ? 0 : job.MinutesLeft),
-                    recipe == null ? none : BagFile.ItemBlock(0, recipe.Product, 1), 0, (ushort)(short)(recipe == null ? 0 : Makeable(s.Character, recipe, slot, stored)), 0, new byte[NameBytes]));
-                for (ushort m = 0; m < Generated.MagActs.MaterialSlots; m++)
-                {
-                    var mat = recipe != null && m < recipe.Materials.Length && recipe.Materials[m].How != 0 ? recipe.Materials[m] : null;
-                    s.Conn.Send(SynthSlot.Build(s.Lid, s.Gid, SynthMaterialKind, slot, m, (ushort)(mat?.How ?? 0), 0, mat == null ? none : BagFile.ItemBlock(0, mat.Item, mat.Count),
-                        (ushort)(mat?.Count ?? 0), (ushort)Math.Min(ushort.MaxValue, mat == null ? 0 : Held(stored, mat.Item)), 0, new byte[NameBytes]));
-                }
+                    recipe == null ? none : BagFile.ItemBlock(0, OutputOf(recipe, place).Product, 1), 0, (ushort)(short)(recipe == null ? 0 : Makeable(s.Character, recipe, slot, stored, place)), 0, new byte[NameBytes]));
+                for (ushort m = 0; m < Generated.MagActs.MaterialSlots; m++) s.Conn.Send(MaterialSlot(s, slot, m, recipe, place, stored));
             }
             Log.Info(s.Character.Name + " opened the mag's synthesis: " + boards + " board(s) inserted");
         }
@@ -1388,13 +1384,49 @@ namespace PsuServer.Servers
         }
 
         readonly Dictionary<Session, int> synthSlots = new Dictionary<Session, int>();      // the board slot each player picked for synthesis (130F kind 6)
+        readonly Dictionary<Session, int> synthPlaces = new Dictionary<Session, int>();      // the choice picked for its [???] slots (130F kind 3), -1 none yet
+
+        /// <summary>The choice a slot's [???] materials use: the one picked for the board being worked on, else -1 (none yet); a board with no [???] slot uses 0.</summary>
+        int PlaceOf(Session s, int slot, Synthesis.Recipe r)
+        {
+            if (r == null || !r.Materials.Any(m => m.How == 1)) return 0;
+            return synthSlots.TryGetValue(s, out int picked) && picked == slot && synthPlaces.TryGetValue(s, out int place) ? place : -1;
+        }
+
+        /// <summary>The product a choice makes (823EC410: the Output row's entry at that place; none picked: the first).</summary>
+        static Synthesis.Output OutputOf(Synthesis.Recipe r, int place) { return r.Outputs[Math.Max(0, Math.Min(place, r.Outputs.Length - 1))]; }
+
+        /// <summary>A material slot's item and count for a choice: a [???] slot (how 1) the picked place's choice, any other its table entry.</summary>
+        static (uint Item, int Count, string Name) ChoiceOf(Synthesis.Material m, int place)
+        {
+            if (m.How == 1 && m.Choices.Length > 0)
+            {
+                int j = Math.Max(0, Math.Min(place, m.Choices.Length - 1));
+                return (m.Choices[j], m.ChoiceCounts[j], m.ChoiceNames[j]);
+            }
+            return (m.Item, m.Count, m.Name);
+        }
+
+        /// <summary>S2C 131B kind 1, one material slot (as 823CFE48): its item (the choice), how it is chosen, the count one takes and how many the mag's storage holds.</summary>
+        byte[] MaterialSlot(Session s, ushort slot, ushort m, Synthesis.Recipe recipe, int place, List<BagItem> stored)
+        {
+            var mat = recipe != null && m < recipe.Materials.Length && recipe.Materials[m].How != 0 ? recipe.Materials[m] : null;
+            if (mat == null) return SynthSlot.Build(s.Lid, s.Gid, SynthMaterialKind, slot, m, 0, 0, new byte[BoardBytes], 0, 0, 0, new byte[NameBytes]);
+            var (item, count, _) = ChoiceOf(mat, place);
+            int held = mat.How == 1 && place < 0 ? mat.Choices.Select((c, j) => Held(stored, c) >= mat.ChoiceCounts[j] ? mat.ChoiceCounts[j] : 0).DefaultIfEmpty(0).Max() : Held(stored, item);      // 823E95D0 with none picked
+            return SynthSlot.Build(s.Lid, s.Gid, SynthMaterialKind, slot, m, (ushort)mat.How, 0, BagFile.ItemBlock(0, item, count), (ushort)count, (ushort)Math.Min(ushort.MaxValue, held), 0, new byte[NameBytes]);
+        }
 
         /// <summary>What a recipe takes, how many times over: each used material slot's item and count (sheets/synthesis.json, the game's 823E89E8).</summary>
-        static Dictionary<uint, int> Needs(Synthesis.Recipe r, int times)
+        static Dictionary<uint, int> Needs(Synthesis.Recipe r, int times, int place = 0)
         {
             var needs = new Dictionary<uint, int>();
-            foreach (var m in r.Materials.Where(m => m.How != 0 && m.Item != 0))
-                needs[m.Item] = (needs.TryGetValue(m.Item, out int n) ? n : 0) + m.Count * times;
+            foreach (var m in r.Materials.Where(m => m.How != 0))
+            {
+                var (item, count, _) = ChoiceOf(m, place);
+                if (item == 0) continue;
+                needs[item] = (needs.TryGetValue(item, out int n) ? n : 0) + count * times;
+            }
             return needs;
         }
 
@@ -1408,10 +1440,13 @@ namespace PsuServer.Servers
         /// -10, not enough materials); a weapon, shield or disk board (code[1] 1-4, 7) one at a time; else no more than the board's uses left (synthesis.json
         /// board_byte less the times used) and the room the bag has for the product (none: -11).
         /// </summary>
-        int Makeable(Character c, Synthesis.Recipe r, int slot, List<BagItem> stored)
+        int Makeable(Character c, Synthesis.Recipe r, int slot, List<BagItem> stored, int place = 0)
         {
             int n = MakeCap;
-            foreach (var need in Needs(r, 1))
+            if (place < 0)      // [???] slots not filled yet: makeable when some choice has enough (823E95D0 with none picked)
+                place = Enumerable.Range(0, r.Materials.Where(m => m.How == 1).Select(m => m.Choices.Length).DefaultIfEmpty(1).Max())
+                    .Where(j => Needs(r, 1, j).All(x => Held(stored, x.Key) >= x.Value)).DefaultIfEmpty(0).First();
+            foreach (var need in Needs(r, 1, place))
             {
                 int held = Held(stored, need.Key);
                 if (held < need.Value) return NotEnough;
@@ -1420,7 +1455,8 @@ namespace PsuServer.Servers
             int kind = (int)(r.Board >> 16 & 0xFF);
             if (kind <= 4 || kind == 7) return 1;
             n = Math.Min(n, Math.Max(0, r.BoardByte - (slot < c.MagBoardsUsed.Length ? c.MagBoardsUsed[slot] : 0)));
-            int max = BagFile.StackMax(r.Product), inBag = Has(c, r.Product);
+            uint product = OutputOf(r, place).Product;
+            int max = BagFile.StackMax(product), inBag = Has(c, product);
             int bagRoom = c.Items.Count < BagFile.MaxItems ? max : Math.Max(0, max - inBag), storageRoom = stored.Count < Generated.MagActs.Capacity ? max : 0;
             int room = Math.Max(bagRoom, storageRoom);      // the game's 823E9A20: room in the bag or in storage (-11 only when neither has any)
             if (room < 1) return NoRoom;
@@ -1439,45 +1475,112 @@ namespace PsuServer.Servers
             var block = slot >= 0 && slot < slots.Length ? slots[slot] : null;
             var recipe = RecipeOf(block) ?? RecipeOf(StoreItem.Item(p));
             synthSlots[s] = slot;
+            synthPlaces[s] = -1;
             foreach (int kind in Synthesis.SelectReplyKinds) s.Conn.Send(RoomActReply.Build(s.Lid, s.Gid, (uint)kind, 0, 0));
             if (recipe == null) { Log.Info(c.Name + " picked board slot " + slot + " to synthesize: no recipe for it in sheets/synthesis.json"); return; }
             Log.Info(c.Name + " picked " + recipe.BoardName + " (slot " + slot + ") to make " + recipe.ProductName + ": needs " +
                 string.Join(", ", Needs(recipe, 1).Select(n => (Synthesis.Recipes.SelectMany(r => r.Materials).FirstOrDefault(m => m.Item == n.Key)?.Name ?? n.Key.ToString("x8")) + " x" + n.Value + " (the mag's storage has " + Held(storage.MagItems(c), n.Key) + ")")) +
-                "; can make " + Makeable(c, recipe, slot, storage.MagItems(c)));
+                "; can make " + Makeable(c, recipe, slot, storage.MagItems(c), PlaceOf(s, slot, recipe)) + (recipe.Materials.Any(m => m.How == 1) ? " (its [???] slots wait for a pick)" : ""));
         }
 
-        /// <summary>A material picked for a slot (C2S 130F kind 3, +0x32 the material slot, +0x48 the item): the offline server answers 130E kind 7 (823D0620).</summary>
+        /// <summary>
+        /// The board's [???] choices (C2S 130F kind 16): for each material slot and each of its 8 choices S2C 131B kind 4 (offline 823D0B98 -> 823D0128;
+        /// client 823856B8): +0x34 slot x 10 + choice, the choice's item, +0x5C the count one takes, +0x5E how many the mag's storage holds.
+        /// </summary>
+        void SynthChoices(Session s)
+        {
+            var c = s.Character;
+            int slot = synthSlots.TryGetValue(s, out int picked) ? picked : -1;
+            var slots = storage.MagBoardsOf(c);
+            var recipe = slot >= 0 && slot < slots.Length ? RecipeOf(slots[slot]) : null;
+            if (recipe == null) return;
+            var stored = storage.MagItems(c);
+            for (int m = 0; m < Generated.MagActs.MaterialSlots; m++)
+                for (int j = 0; j < 8; j++)
+                {
+                    var mat = m < recipe.Materials.Length ? recipe.Materials[m] : null;
+                    bool has = mat != null && mat.How != 0 && j < mat.Choices.Length;
+                    uint item = has ? mat.Choices[j] : 0; int count = has ? mat.ChoiceCounts[j] : 0;
+                    s.Conn.Send(SynthSlot.Build(s.Lid, s.Gid, SynthChoiceKind, (ushort)slot, (ushort)(m * 10 + j), 0, 0, has ? BagFile.ItemBlock(0, item, count) : new byte[BoardBytes],
+                        (ushort)count, (ushort)Math.Min(ushort.MaxValue, has ? Held(stored, item) : 0), 0, has ? NameOf(mat.ChoiceNames[j]) : new byte[NameBytes]));
+                }
+        }
+
+        static byte[] NameOf(string text)
+        {
+            var name = new byte[NameBytes]; var b = System.Text.Encoding.Unicode.GetBytes(text ?? "");
+            Buffer.BlockCopy(b, 0, name, 0, Math.Min(b.Length, NameBytes - 2));
+            return name;
+        }
+
+        /// <summary>
+        /// A material picked for a [???] slot (C2S 130F kind 3, +0x32 the material slot, +0x48 the item; creator 2026-12-05: 'setup the other boards'): as the
+        /// offline server does (823D0620 -> 823EA008) the place is the first choice of that item in that slot, and every [???] slot takes that place's choice;
+        /// answered S2C 130E kind 7 (+0x34 the place), 131B kind 2 (its product), and for each slot 1310 kind 4 (the choice, with the storage's count) and 131B kind 1.
+        /// </summary>
         void SynthMaterial(Session s, byte[] p)
         {
+            var c = s.Character;
             var item = StoreItem.Item(p);
             uint code = (uint)(item[4] << 24 | item[5] << 16 | item[6] << 8 | item[7]);
-            s.Conn.Send(RoomActReply.Build(s.Lid, s.Gid, (uint)Synthesis.MaterialReplyKind, 0, 0));
-            Log.Info(s.Character.Name + " put material " + code.ToString("x8") + " in synthesis slot " + StoreItem.Count(p));
+            int m = StoreItem.Count(p);
+            int slot = synthSlots.TryGetValue(s, out int picked) ? picked : -1;
+            var slots = storage.MagBoardsOf(c);
+            var recipe = slot >= 0 && slot < slots.Length ? RecipeOf(slots[slot]) : null;
+            var mat = recipe != null && m >= 0 && m < recipe.Materials.Length ? recipe.Materials[m] : null;
+            int place = mat == null ? -1 : Array.IndexOf(mat.Choices, code);
+            if (place < 0)
+            {
+                s.Conn.Send(RoomActReply.Build(s.Lid, s.Gid, (uint)Synthesis.MaterialReplyKind, 0xFFFFFFFF, 0));
+                Log.Info(c.Name + " put " + code.ToString("x8") + " in material slot " + m + ": " + (recipe == null ? "no board picked" : "not one of that slot's choices"));
+                return;
+            }
+            synthPlaces[s] = place;
+            var stored = storage.MagItems(c);
+            s.Conn.Send(RoomActReply.Build(s.Lid, s.Gid, (uint)Synthesis.MaterialReplyKind, (uint)place, 0));
+            var output = OutputOf(recipe, place);
+            s.Conn.Send(SynthSlot.Build(s.Lid, s.Gid, SynthSlotKind, (ushort)slot, (ushort)Synthesis.SuccessPercent, 0, 0, BagFile.ItemBlock(0, output.Product, 1), 0,
+                (ushort)(short)Makeable(c, recipe, slot, stored, place), 0, new byte[NameBytes]));
+            for (ushort i = 0; i < Generated.MagActs.MaterialSlots; i++)
+            {
+                var mi = i < recipe.Materials.Length && recipe.Materials[i].How != 0 ? recipe.Materials[i] : null;
+                var ch = mi == null ? (0u, 0, "") : ChoiceOf(mi, place);
+                s.Conn.Send(SynthItem.Build(s.Lid, s.Gid, SynthMaterialItemKind, i, mi == null ? new byte[BoardBytes] : BagFile.ItemBlock(0, ch.Item1, Held(stored, ch.Item1))));
+                s.Conn.Send(MaterialSlot(s, (ushort)slot, i, recipe, place, stored));
+            }
+            Log.Info(c.Name + " picked " + mat.ChoiceNames[place] + " for " + recipe.BoardName + "'s [???] slots: makes " + output.Name + (output.Element > 0 ? " (element " + output.Element + ")" : ""));
         }
 
         /// <summary>A synthesis under way in a board slot (Character.MagBoardJobs: "product count finishUtcTicks").</summary>
         sealed class SynthJob
         {
-            public uint Product; public int Count; public DateTime Finish;
+            public uint Product, Board; public int Count, Place; public DateTime Finish;
             public int MinutesLeft { get { double m = (Finish - DateTime.UtcNow).TotalMinutes; return m <= 0 ? 0 : Math.Min(0x1733, (int)Math.Ceiling(m)); } }
-            public override string ToString() { return Product.ToString("x8") + " " + Count + " " + Finish.Ticks; }
+            public override string ToString() { return Product.ToString("x8") + " " + Count + " " + Finish.Ticks + " " + Place + " " + Board.ToString("x8"); }
+            /// <summary>The recipe it follows: its board's (0.6.262 jobs have none written: the one whose products have it).</summary>
+            public Synthesis.Recipe Recipe { get { var p = Product; var b = Board; return Synthesis.Recipes.FirstOrDefault(r => b != 0 ? r.Board == b : r.Outputs.Any(o => o.Product == p)); } }
+            public Synthesis.Output Output { get { var r = Recipe; var p = Product; return r?.Outputs.FirstOrDefault(o => o.Product == p) ?? (r == null ? null : OutputOf(r, Place)); } }
         }
 
         static SynthJob JobOf(Character c, int slot)
         {
             var t = slot >= 0 && slot < c.MagBoardJobs.Length ? c.MagBoardJobs[slot] : null;
             var parts = (t ?? "").Split(' ');
-            if (parts.Length != 3) return null;
-            try { return new SynthJob { Product = Convert.ToUInt32(parts[0], 16), Count = int.Parse(parts[1]), Finish = new DateTime(long.Parse(parts[2]), DateTimeKind.Utc) }; }
+            if (parts.Length != 3 && parts.Length != 5) return null;      // 0.6.262: product count ticks; then place and board
+            try
+            {
+                return new SynthJob { Product = Convert.ToUInt32(parts[0], 16), Count = int.Parse(parts[1]), Finish = new DateTime(long.Parse(parts[2]), DateTimeKind.Utc),
+                    Place = parts.Length == 5 ? int.Parse(parts[3]) : 0, Board = parts.Length == 5 ? Convert.ToUInt32(parts[4], 16) : 0 };
+            }
             catch (FormatException) { return null; }
         }
 
         /// <summary>A recipe's time for this mag: each level takes Synthesis.LevelSpeedPercent off, at most LevelSpeedMaxPercent ('it can take less time if your
         /// partner machine has a high level'); at least a minute.</summary>
-        static int SynthMinutes(Synthesis.Recipe r, int magLevel)
+        static int SynthMinutes(int baseMinutes, int magLevel)
         {
             double off = Math.Min(Synthesis.LevelSpeedMaxPercent, Math.Max(0, magLevel) * Synthesis.LevelSpeedPercent);
-            return Math.Max(1, (int)Math.Ceiling(r.Minutes * (100 - off) / 100));
+            return Math.Max(1, (int)Math.Ceiling(baseMinutes * (100 - off) / 100));
         }
 
         /// <summary>
@@ -1493,8 +1596,9 @@ namespace PsuServer.Servers
             int slot = synthSlots.TryGetValue(s, out int picked) ? picked : -1;
             var recipe = slot >= 0 && slot < slots.Length ? RecipeOf(slots[slot]) : null;
             var stored = storage.MagItems(c);
-            int can = recipe == null ? 0 : Makeable(c, recipe, slot, stored);
-            string why = recipe == null ? "no board picked" : JobOf(c, slot) != null ? "that slot is already synthesizing" : can == NotEnough ? "the mag's storage is short of materials" : can == NoRoom ? "no room in the bag" : can < 1 ? "the board is used up" : null;
+            int place = PlaceOf(s, slot, recipe);
+            int can = recipe == null || place < 0 ? 0 : Makeable(c, recipe, slot, stored, place);
+            string why = recipe == null ? "no board picked" : JobOf(c, slot) != null ? "that slot is already synthesizing" : place < 0 ? "its [???] slots have no material picked" : can == NotEnough ? "the mag's storage is short of materials" : can == NoRoom ? "no room in the bag" : can < 1 ? "the board is used up" : null;
             if (why != null)
             {
                 s.Conn.Send(RoomActReply.Build(s.Lid, s.Gid, (uint)Synthesis.StartReplyKind, 0, 0));
@@ -1502,7 +1606,7 @@ namespace PsuServer.Servers
                 return;
             }
             int count = Math.Max(1, Math.Min(can, (int)R.U32(p, 0x38)));
-            var needs = Needs(recipe, count);
+            var needs = Needs(recipe, count, place);
             foreach (var n in needs)
             {
                 int left = n.Value;
@@ -1514,15 +1618,16 @@ namespace PsuServer.Servers
                     left -= take;
                 }
             }
-            int level = Storage.MagLevel(c), minutes = SynthMinutes(recipe, level);
-            var job = new SynthJob { Product = recipe.Product, Count = count, Finish = DateTime.UtcNow.AddMinutes(minutes) };
+            var output = OutputOf(recipe, place);
+            int level = Storage.MagLevel(c), minutes = SynthMinutes(output.Minutes, level);
+            var job = new SynthJob { Product = output.Product, Board = recipe.Board, Place = place, Count = count, Finish = DateTime.UtcNow.AddMinutes(minutes) };
             c.MagBoardJobs[slot] = job.ToString();
             storage.SaveMagItems(c, stored);
             storage.SaveMagBoards(c, slots);
             storage.Save(s.Account);
             int hours = (minutes + 59) / 60;
             s.Conn.Send(RoomActReply.Build(s.Lid, s.Gid, (uint)Synthesis.StartReplyKind, (uint)hours, 0));
-            Log.Info(c.Name + " began synthesizing " + recipe.ProductName + " x" + count + " in slot " + slot + " (" + recipe.BoardName + "): done in " + minutes + " min (" + recipe.Minutes + " less " + (recipe.Minutes - minutes) + " for mag level " + level + ", " +
+            Log.Info(c.Name + " began synthesizing " + output.Name + (output.Element > 0 ? " (element " + output.Element + ")" : "") + " x" + count + " in slot " + slot + " (" + recipe.BoardName + "): done in " + minutes + " min (" + output.Minutes + " less " + (output.Minutes - minutes) + " for mag level " + level + ", " +
                 job.Finish.ToLocalTime().ToString("HH:mm") + "), using " + string.Join(", ", needs.Select(n => n.Key.ToString("x8") + " x" + n.Value)) + " from the mag's storage");
             Melty.Pass("synthesis-started");
         }
@@ -1537,21 +1642,21 @@ namespace PsuServer.Servers
             var c = s.Character;
             int slot = synthSlots.TryGetValue(s, out int picked) ? picked : -1;
             var job = JobOf(c, slot);
-            var recipe = Synthesis.Recipes.FirstOrDefault(r => r.Product == job?.Product);
+            var recipe = job?.Recipe;
             if (job == null || recipe == null) { Log.Info(c.Name + " asked for the finished pieces of slot " + slot + ": nothing synthesizing there"); return; }
-            if (job.MinutesLeft > 0) { Log.Info(c.Name + " asked for " + recipe.ProductName + " in slot " + slot + ": " + job.MinutesLeft + " min to go"); return; }
+            if (job.MinutesLeft > 0) { Log.Info(c.Name + " asked for " + (job.Output?.Name ?? recipe.ProductName) + " in slot " + slot + ": " + job.MinutesLeft + " min to go"); return; }
             var block = BagFile.ItemBlock(0, job.Product, job.Count);
             s.Conn.Send(SynthItem.Build(s.Lid, s.Gid, 0, 0, block));
             int inStorage = Held(storage.MagItems(c), job.Product), room = Math.Max(0, BagFile.StackMax(job.Product) - Has(c, job.Product));
             var counts = RoomActReply.Build(s.Lid, s.Gid, (uint)Synthesis.TakeReplyKind, (uint)slot, (uint)inStorage);
             W.U32(counts, 0x40, (uint)room);
             s.Conn.Send(counts);
-            var code = new byte[BoardBytes]; W.U32(code, 4, job.Product);
-            var name = new byte[NameBytes]; var text = System.Text.Encoding.Unicode.GetBytes(recipe.ProductName); Buffer.BlockCopy(text, 0, name, 0, Math.Min(text.Length, NameBytes - 2));
-            s.Conn.Send(SynthSlot.Build(s.Lid, s.Gid, 3, 1, 0, 0, 0, code, 0, 0, 0, name));
-            var full = BagFile.FullDetail(job.Product, recipe.ProductName);
+            var code = new byte[BoardBytes]; W.U32Be(code, 4, job.Product);      // +0x40 the code, in a bag entry's byte order like every 131B item
+            string productName = job.Output?.Name ?? recipe.ProductName;
+            s.Conn.Send(SynthSlot.Build(s.Lid, s.Gid, SynthNameKind, 1, 0, 0, 0, code, 0, 0, 0, NameOf(productName)));
+            var full = BagFile.FullDetail(job.Product, productName);
             s.Conn.Send(SynthInfo.Build(s.Lid, s.Gid, R.Bytes(full, 0, 48), R.Bytes(full, 48, 24)));
-            Log.Info(c.Name + " opened the finished pieces of slot " + slot + ": " + recipe.ProductName + " x" + job.Count);
+            Log.Info(c.Name + " opened the finished pieces of slot " + slot + ": " + productName + " x" + job.Count);
         }
 
         /// <summary>Cancel synthesis (C2S 130F kind 12, +0x32 the slot): the materials go back to the mag's storage and the slot is free; answered 130E kind 12 (823D04B0).</summary>
@@ -1561,13 +1666,13 @@ namespace PsuServer.Servers
             int slot = StoreItem.Count(p);
             if (slot == AnySlot && synthSlots.TryGetValue(s, out int picked)) slot = picked;
             var job = JobOf(c, slot);
-            var recipe = Synthesis.Recipes.FirstOrDefault(r => r.Product == job?.Product);
+            var recipe = job?.Recipe;
             s.Conn.Send(RoomActReply.Build(s.Lid, s.Gid, (uint)Synthesis.CancelReplyKind, 0, 0));
             if (job == null || recipe == null) { Log.Info(c.Name + " cancelled synthesis in slot " + slot + ": nothing was synthesizing"); return; }
             var stored = storage.MagItems(c);
-            foreach (var n in Needs(recipe, job.Count))
+            foreach (var n in Needs(recipe, job.Count, job.Place))
             {
-                var name = recipe.Materials.First(m => m.Item == n.Key).Name;
+                var name = recipe.Materials.Select(m => ChoiceOf(m, job.Place)).First(x => x.Item == n.Key).Name;
                 var onto = stored.FirstOrDefault(x => (uint)x.Code == n.Key && x.Count + n.Value <= BagFile.StackMax(n.Key));
                 if (onto != null) onto.Count += n.Value; else stored.Add(new BagItem { Code = n.Key, Name = name, Type = (int)(n.Key >> 24), Count = n.Value });
             }
@@ -1575,7 +1680,7 @@ namespace PsuServer.Servers
             storage.SaveMagItems(c, stored);
             storage.SaveMagBoards(c, storage.MagBoardsOf(c));
             storage.Save(s.Account);
-            Log.Info(c.Name + " cancelled synthesizing " + recipe.ProductName + " x" + job.Count + " in slot " + slot + ": the materials went back to the mag's storage");
+            Log.Info(c.Name + " cancelled synthesizing " + (job.Output?.Name ?? recipe.ProductName) + " x" + job.Count + " in slot " + slot + ": the materials went back to the mag's storage");
         }
 
         /// <summary>
@@ -1597,20 +1702,20 @@ namespace PsuServer.Servers
                 slot = Enumerable.Range(0, c.MagBoardJobs.Length).FirstOrDefault(i => JobOf(c, i)?.Product == product && JobOf(c, i).MinutesLeft == 0);
                 job = JobOf(c, slot);
             }
-            var recipe = Synthesis.Recipes.FirstOrDefault(r => r.Product == job?.Product);
+            var recipe = job?.Recipe;
             if (job == null || recipe == null || job.Product != product) { Log.Info(c.Name + " asked to take out " + product.ToString("x8") + ": nothing finished for it"); return; }
-            if (job.MinutesLeft > 0) { Log.Info(c.Name + " asked to take out " + recipe.ProductName + ": " + job.MinutesLeft + " min to go"); return; }
+            if (job.MinutesLeft > 0) { Log.Info(c.Name + " asked to take out " + (job.Output?.Name ?? recipe.ProductName) + ": " + job.MinutesLeft + " min to go"); return; }
             var stored = storage.MagItems(c);
             string where;
             if (intoStorage && stored.Count < Generated.MagActs.Capacity)
             {
                 var onto = stored.FirstOrDefault(x => (uint)x.Code == job.Product && x.Count + job.Count <= BagFile.StackMax(job.Product));
                 if (onto != null) onto.Count += job.Count;
-                else stored.Add(new BagItem { Code = job.Product, Name = recipe.ProductName, Type = (int)(job.Product >> 24), Count = job.Count });
+                else stored.Add(new BagItem { Code = job.Product, Name = (job.Output?.Name ?? recipe.ProductName), Type = (int)(job.Product >> 24), Count = job.Count });
                 storage.SaveMagItems(c, stored);
                 where = "the mag's storage";
             }
-            else { GiveItem(s, job.Product, recipe.ProductName, job.Count); where = "the bag"; }
+            else { GiveItem(s, job.Product, (job.Output?.Name ?? recipe.ProductName), job.Count); where = "the bag"; }
             c.MagBoardJobs[slot] = null;
             c.MagBoardsUsed[slot] += job.Count;
             string board = "";
@@ -1621,7 +1726,7 @@ namespace PsuServer.Servers
             }
             storage.SaveMagBoards(c, slots);
             storage.Save(s.Account);
-            Log.Info(c.Name + " took out " + recipe.ProductName + " x" + job.Count + " into " + where + " from slot " + slot + board);
+            Log.Info(c.Name + " took out " + (job.Output?.Name ?? recipe.ProductName) + " x" + job.Count + " into " + where + " from slot " + slot + board);
             Melty.Pass("synthesized");
         }
 
