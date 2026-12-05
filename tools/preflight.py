@@ -1018,6 +1018,8 @@ for r in syx['rows']:
         problems.append('synthesis / %s / board or product' % r['id'])
 if len({r['board'] for r in syx['rows']}) != len(syx['rows']):
     problems.append('synthesis: a board listed twice')
+if not (0 <= syx.get('level_speed_percent', -1) <= 100 and 0 <= syx.get('level_speed_max_percent', -1) < 100):
+    problems.append('synthesis: level_speed_percent 0-100 and level_speed_max_percent 0-99')
 for r in syx['rows']:
     if not (1 <= r['minutes'] < 0x1734):
         problems.append('synthesis / %s / minutes: 1 to 5939 (the game keeps at most 99 hours)' % r['id'])

@@ -683,6 +683,7 @@ def gen_room_data():
             '    public static class Synthesis', '    {',
             '        public const int SelectKind = %d, MaterialKind = %d, MaterialReplyKind = %d, SuccessPercent = %d;' % (sy['select_kind'], sy['material_kind'], sy['material_reply_kind'], sy['success_percent']),
             '        public static readonly int[] MakeKinds = { %s }, SelectReplyKinds = { %s };' % (', '.join(str(k) for k in sy['make_kinds']), ', '.join(str(k) for k in sy['select_reply_kinds'])),
+            '        public const double LevelSpeedPercent = %r, LevelSpeedMaxPercent = %r;      // synthesis.json: a mag level takes this %% off the time, at most this' % (float(sy['level_speed_percent']), float(sy['level_speed_max_percent'])),
             '        public const int StartKind = %d, StartReplyKind = %d, TakeKind = %d, TakeReplyKind = %d, CancelKind = %d, CancelReplyKind = %d, ItemKind = %d;' % (sy['start_kind'], sy['start_reply_kind'], sy['take_kind'], sy['take_reply_kind'], sy['cancel_kind'], sy['cancel_reply_kind'], sy['item_cmd_kind']),
             '        public sealed class Material { public int How, Count; public uint Item; public string Name; }',
             '        public sealed class Recipe { public string Id, BoardName, Table, ProductName; public uint Board, Product; public int Row, BoardByte, Rate, Rank, Minutes; public Material[] Materials; }',

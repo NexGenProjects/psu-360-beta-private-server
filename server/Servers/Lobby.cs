@@ -1472,6 +1472,14 @@ namespace PsuServer.Servers
             catch (FormatException) { return null; }
         }
 
+        /// <summary>A recipe's time for this mag: each level takes Synthesis.LevelSpeedPercent off, at most LevelSpeedMaxPercent ('it can take less time if your
+        /// partner machine has a high level'); at least a minute.</summary>
+        static int SynthMinutes(Synthesis.Recipe r, int magLevel)
+        {
+            double off = Math.Min(Synthesis.LevelSpeedMaxPercent, Math.Max(0, magLevel) * Synthesis.LevelSpeedPercent);
+            return Math.Max(1, (int)Math.Ceiling(r.Minutes * (100 - off) / 100));
+        }
+
         /// <summary>
         /// Begin synthesis (C2S 130F kind 11, the window's 'All materials have been inserted. Do you want to begin synthesizing?' Yes, 82378180 state 6;
         /// +0x38 how many; creator 2026-12-05: 'setting up the slots and a timer for synthesyzing'): the materials come off the mag's storage now, the slot
@@ -1506,14 +1514,15 @@ namespace PsuServer.Servers
                     left -= take;
                 }
             }
-            var job = new SynthJob { Product = recipe.Product, Count = count, Finish = DateTime.UtcNow.AddMinutes(recipe.Minutes) };
+            int level = Storage.MagLevel(c), minutes = SynthMinutes(recipe, level);
+            var job = new SynthJob { Product = recipe.Product, Count = count, Finish = DateTime.UtcNow.AddMinutes(minutes) };
             c.MagBoardJobs[slot] = job.ToString();
             storage.SaveMagItems(c, stored);
             storage.SaveMagBoards(c, slots);
             storage.Save(s.Account);
-            int hours = (recipe.Minutes + 59) / 60;
+            int hours = (minutes + 59) / 60;
             s.Conn.Send(RoomActReply.Build(s.Lid, s.Gid, (uint)Synthesis.StartReplyKind, (uint)hours, 0));
-            Log.Info(c.Name + " began synthesizing " + recipe.ProductName + " x" + count + " in slot " + slot + " (" + recipe.BoardName + "): done in " + recipe.Minutes + " min (" +
+            Log.Info(c.Name + " began synthesizing " + recipe.ProductName + " x" + count + " in slot " + slot + " (" + recipe.BoardName + "): done in " + minutes + " min (" + recipe.Minutes + " less " + (recipe.Minutes - minutes) + " for mag level " + level + ", " +
                 job.Finish.ToLocalTime().ToString("HH:mm") + "), using " + string.Join(", ", needs.Select(n => n.Key.ToString("x8") + " x" + n.Value)) + " from the mag's storage");
             Melty.Pass("synthesis-started");
         }

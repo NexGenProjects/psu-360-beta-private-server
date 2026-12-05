@@ -163,6 +163,7 @@ namespace PsuServer.Generated
     {
         public const int SelectKind = 6, MaterialKind = 3, MaterialReplyKind = 7, SuccessPercent = 100;
         public static readonly int[] MakeKinds = { 13, 14 }, SelectReplyKinds = { 3, 4 };
+        public const double LevelSpeedPercent = 0.5, LevelSpeedMaxPercent = 50.0;      // synthesis.json: a mag level takes this % off the time, at most this
         public const int StartKind = 11, StartReplyKind = 10, TakeKind = 6, TakeReplyKind = 11, CancelKind = 12, CancelReplyKind = 12, ItemKind = 0;
         public sealed class Material { public int How, Count; public uint Item; public string Name; }
         public sealed class Recipe { public string Id, BoardName, Table, ProductName; public uint Board, Product; public int Row, BoardByte, Rate, Rank, Minutes; public Material[] Materials; }
