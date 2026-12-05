@@ -1,15 +1,15 @@
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Globalization;
-using System.IO;
-using System.Linq;
-using System.Web.Script.Serialization;
-using PsuServer.Data;
+using System;                              // Core CLR types (Math, StringComparison)
+using System.Collections.Generic;          // List<T>, Dictionary<K,V>, HashSet<T> for lobby entities and dirty tracking
+using System.ComponentModel;               // PropertyGrid attributes ([Category], [Description], TypeConverter)
+using System.Globalization;                // CultureInfo.InvariantCulture for parsing coordinates and MongoDB fields
+using System.IO;                           // File path helpers for server settings and reference sheets
+using System.Linq;                         // LINQ queries for filtering lobby items, warps, counters, and clerks
+using System.Web.Script.Serialization;     // JavaScriptSerializer for serializing lobby edits and Talk rows
+using PsuServer.Data;                      // Shared MongoDB wrapper (MongoLite)
 
 namespace MissionImporter
 {
-    // The Lobby editor (creator 2026-11-21): the people, mission counters and shop clerks of the server's lobbies. NPCs and counters go into
+    // The Lobby editor (2026-11-21): the people, mission counters and shop clerks of the server's lobbies. NPCs and counters go into
     // MongoDB's "<db>-Lobbies" (server/Data/LobbyEdits.cs reads them as it starts); clerks into the shops' database's "Shop Counters".
     /// <summary>Something standing in a lobby: the sky view draws and moves these like a block's things.</summary>
     public abstract class LobbyThing : Placed
@@ -20,6 +20,7 @@ namespace MissionImporter
         [Browsable(false)] public virtual bool Fixed => false;
         [Browsable(false)] public virtual bool CanDelete => true;
     }
+    /// <summary>A custom non-player character placed in a lobby via the Lobby Editor.</summary>
     public sealed class LobbyNpc : LobbyThing
     {
         [Category("NPC"), Description("A name for it here (only the editor shows it).")] public string Name { get; set; } = "";
@@ -28,6 +29,7 @@ namespace MissionImporter
         [Browsable(false)] public string Id { get; set; } = "";
         public override string Label => "NPC " + (Name.Length > 0 ? Name : Id) + " (model " + Model + ")";
     }
+    /// <summary>PropertyGrid dropdown restricting counter city names to Clyez City, Parum, or Neudaiz.</summary>
     public sealed class CityConverter : StringConverter
     {
         public override bool GetStandardValuesSupported(ITypeDescriptorContext c) => true;
@@ -75,6 +77,7 @@ namespace MissionImporter
         public override string Label => "Clerk " + Shop;
         public bool SameAs(ShopClerk o) => ServerCounter.Near(X, o.X) && ServerCounter.Near(Y, o.Y) && ServerCounter.Near(Z, o.Z) && ServerCounter.Near(Facing, o.Facing) && Model == o.Model && Greeting == o.Greeting;
     }
+    /// <summary>PropertyGrid dropdown listing all valid non-mission lobby/room place IDs for warp destinations.</summary>
     public sealed class PlaceConverter : StringConverter
     {
         public override bool GetStandardValuesSupported(ITypeDescriptorContext c) => true;
@@ -145,12 +148,14 @@ namespace MissionImporter
     }
     /// <summary>Where the server looks for them: the same names as server/Data/LobbyEdits.cs.</summary>
     static class LobbyEdits { public const string Database = "-Lobbies", NpcList = "NPCs", CounterList = "Counters", WarpList = "Warps", GrinderList = "Grinders", TalkList = "Talk"; }
+    /// <summary>Summary metadata and default entrance transform for a lobby map listed in the Lobby Editor.</summary>
     public sealed class LobbyInfo
     {
         public string Id, Name, File;
         public float X, Y, Z, Facing;
         public override string ToString() => Name + "   (" + Id + ")";
     }
+    /// <summary>Loads, validates, restores, and saves all lobby edits (NPCs, counters, warps, cubes, grinders, clerks, and talk) to MongoDB.</summary>
     public static class LobbyData
     {
         public static List<LobbyInfo> Lobbies = new List<LobbyInfo>();
@@ -179,6 +184,7 @@ namespace MissionImporter
         static int In(Dictionary<string, object> d, string k, int otherwise = 0) => d.TryGetValue(k, out var v) && v != null ? (int)Math.Round(Fl(v)) : otherwise;
         static bool Bo(Dictionary<string, object> d, string k) => d.TryGetValue(k, out var v) && v != null && S(d, k).Equals("True", StringComparison.OrdinalIgnoreCase);
         static (float, float, float) At(Dictionary<string, object> d) { var a = Arr(d.TryGetValue("at", out var v) ? v : null); return a.Count == 3 ? (Fl(a[0]), Fl(a[1]), Fl(a[2])) : (0, 0, 0); }
+        /// <summary>Resolves a numeric NPC model ID to its descriptive look string from dev/NPCs.json.</summary>
         public static string LookOf(int model) { var m = MissionData.NpcModels.FirstOrDefault(n => n.Model == model); return m.Look ?? "not a model in dev/NPCs.json"; }
         /// <summary>The lobbies and what the server puts in them, from its sheets (compiled in, the same tables the server has): the "as the server has it".</summary>
         public static void LoadSheets()
@@ -314,8 +320,63 @@ namespace MissionImporter
             }
             Changed = false;
         }
+        /// <summary>Captures a deep snapshot of <see cref="Things"/> (preserving WarpExit/Arrival links and server Original refs) for 32-step Undo.</summary>
+        public static List<LobbyThing> SnapshotThings()
+        {
+            var copy = new List<LobbyThing>(Things.Count);
+            var warpMap = new Dictionary<WarpExit, WarpExit>();
+            foreach (var t in Things)
+            {
+                switch (t)
+                {
+                    case LobbyNpc n:
+                        copy.Add(new LobbyNpc { Id = n.Id, Name = n.Name, Place = n.Place, Model = n.Model, X = n.X, Y = n.Y, Z = n.Z, Facing = n.Facing, Locked = n.Locked });
+                        break;
+                    case LobbyCounter c:
+                        copy.Add(new LobbyCounter { Id = c.Id, Place = c.Place, Number = c.Number, City = c.City, Name = c.Name, Text = c.Text, Background = c.Background, ListsMissionsOf = c.ListsMissionsOf, X = c.X, Y = c.Y, Z = c.Z, Facing = c.Facing, Locked = c.Locked });
+                        break;
+                    case ServerCounter sc:
+                        copy.Add(new ServerCounter { Id = sc.Id, Place = sc.Place, Number = sc.Number, City = sc.City, Name = sc.Name, Text = sc.Text, Background = sc.Background, X = sc.X, Y = sc.Y, Z = sc.Z, Facing = sc.Facing, Locked = sc.Locked, Original = sc.Original });
+                        break;
+                    case ShopClerk sk:
+                        copy.Add(new ShopClerk { Id = sk.Id, Place = sk.Place, Shop = sk.Shop, Model = sk.Model, Greeting = sk.Greeting, X = sk.X, Y = sk.Y, Z = sk.Z, Facing = sk.Facing, Locked = sk.Locked, Original = sk.Original, Loaded = sk.Loaded });
+                        break;
+                    case WarpExit we:
+                    {
+                        var nw = new WarpExit { Id = we.Id, Place = we.Place, X = we.X, Y = we.Y, Z = we.Z, Radius = we.Radius, LowestHeight = we.LowestHeight, Locked = we.Locked, Original = we.Original };
+                        if (we.Arrival != null)
+                            nw.Arrival = new WarpArrival { Exit = nw, Place = we.Arrival.Place, X = we.Arrival.X, Y = we.Arrival.Y, Z = we.Arrival.Z, Facing = we.Arrival.Facing, Locked = we.Arrival.Locked };
+                        warpMap[we] = nw;
+                        copy.Add(nw);
+                        break;
+                    }
+                    case WarpArrival _:
+                        break; // Re-added below via warpMap to keep WarpExit <-> WarpArrival linked
+                    case TransporterCube tc:
+                        copy.Add(new TransporterCube { Id = tc.Id, Place = tc.Place, X = tc.X, Y = tc.Y, Z = tc.Z, Facing = tc.Facing, Locked = tc.Locked, Original = tc.Original });
+                        break;
+                    case GrinderStation gs:
+                        copy.Add(new GrinderStation { Id = gs.Id, Place = gs.Place, Name = gs.Name, Model = gs.Model, Greeting = gs.Greeting, X = gs.X, Y = gs.Y, Z = gs.Z, Facing = gs.Facing, Locked = gs.Locked });
+                        break;
+                    case MissionMark mm:
+                        copy.Add(new MissionMark { Mission = mm.Mission, What = mm.What, Place = mm.Place, X = mm.X, Y = mm.Y, Z = mm.Z, Facing = mm.Facing, Locked = mm.Locked });
+                        break;
+                }
+            }
+            foreach (var nw in warpMap.Values) if (nw.Arrival != null) copy.Add(nw.Arrival);
+            return copy;
+        }
+        /// <summary>Restores <see cref="Things"/> and dirty state from an Undo snapshot.</summary>
+        public static void RestoreSnapshot(List<LobbyThing> snap, bool changed)
+        {
+            Things.Clear();
+            Things.AddRange(snap);
+            Changed = changed;
+        }
+        /// <summary>Returns all lobby entities currently placed inside the specified lobby place ID.</summary>
         public static IEnumerable<LobbyThing> In(string place) => Things.Where(t => t.Place == place);
         static string IdOf(LobbyThing t) => t is LobbyNpc n ? n.Id : t is LobbyCounter c ? c.Id : t is WarpExit w ? w.Id : t is TransporterCube q ? q.Id : t is GrinderStation g ? g.Id : null;
+        /// <summary>Generates a unique lobby entity _id using the given prefix without colliding with saved MongoDB IDs.</summary>
         public static string NewId(string stem)
         {
             var taken = new HashSet<string>(Things.Select(IdOf).Where(x => x != null).Concat(savedNpcs).Concat(savedCounters).Concat(savedWarps).Concat(savedGrinders));
@@ -330,6 +391,7 @@ namespace MissionImporter
             taken.Add(115);
             return taken;
         }
+        /// <summary>Finds the lowest unused mission counter number (5-255, skipping reserved 115) for a new lobby counter.</summary>
         public static int FreeNumber(IEnumerable<Mission> missions)
         {
             var taken = TakenNumbers(missions);
