@@ -1,0 +1,3877 @@
+{
+ "about": "The mag's synthesis (P Machinery Function > Synthesize an item), from the game's own recipe tables xf_BoardParam.nbl (rows written by tools/synthesis.py; creator 2026-12-04: 'Look in the private server files for what the synthesis should be and to setup the server for it'). One row = one board with a product. The game's offline room server (130F 823CECF0): kind 6 picks a board slot for synthesis (823D0518: answers S2C 130E kind 3, +0x38 = 0, and kind 4, +0x34 = 0, +0x38 = 0); kind 3 picks a material (823D0620); kind 13 synthesizes into the bag (823EAA10: takes each material slot's count x how many off the bag, 823E89E8, and puts the product in, 823DB498, +0x38 how many, +0x48 the product's 0x20 bytes), kind 14 the same into storage (823EA848). No timer and no failure roll in the beta's offline server: it always makes it. 131B for each inserted board (823D0AA0): kind 0 +0x36 = 0 when a recipe is found (823E8F68), +0x5E the board's Param byte (823E9038); kind 2 the product (823E9228 -> 823EC410), +0x34 its success % (823E9098: 100 here, as the server always makes it); kind 1 per material slot: the item (823E92E0), +0x36 how it is chosen (823E9980: 2 table, 1 the player's), +0x5C the count (823E94B8). The product's name: its board's without '[B] ' (item_catalog's 0F01 names are other items').",
+ "select_kind": 6,
+ "material_kind": 3,
+ "make_kinds": [
+  13,
+  14
+ ],
+ "select_reply_kinds": [
+  3,
+  4
+ ],
+ "material_reply_kind": 7,
+ "success_percent": 100,
+ "columns": [
+  "id",
+  "board",
+  "board_name",
+  "table",
+  "row",
+  "board_byte",
+  "product",
+  "product_name",
+  "rate",
+  "materials"
+ ],
+ "rows": [
+  {
+   "id": "synth-0d010000",
+   "board": "0d010000",
+   "board_name": "[B] Gigush",
+   "table": "WpnKnock",
+   "row": 0,
+   "board_byte": 1,
+   "product": "01010100",
+   "product_name": "Gigush",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 3
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 3
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 3
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "synth-0d010100",
+   "board": "0d010100",
+   "board_name": "[B] Twin Brand",
+   "table": "WpnKnock",
+   "row": 1,
+   "board_byte": 1,
+   "product": "01060100",
+   "product_name": "Twin Brand",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 3
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 3
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 3
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "synth-0d010200",
+   "board": "0d010200",
+   "board_name": "[B] Durandal",
+   "table": "WpnKnock",
+   "row": 2,
+   "board_byte": 1,
+   "product": "01090400",
+   "product_name": "Durandal",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 7
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 7
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 7
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 7
+    }
+   ]
+  },
+  {
+   "id": "synth-0d010300",
+   "board": "0d010300",
+   "board_name": "[B] Ascalon",
+   "table": "WpnKnock",
+   "row": 3,
+   "board_byte": 1,
+   "product": "01010500",
+   "product_name": "Ascalon",
+   "rate": 90,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 7
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 7
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 7
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 7
+    }
+   ]
+  },
+  {
+   "id": "synth-0d010400",
+   "board": "0d010400",
+   "board_name": "[B] Double Saber",
+   "table": "WpnKnock",
+   "row": 4,
+   "board_byte": 1,
+   "product": "01040600",
+   "product_name": "Double Saber",
+   "rate": 90,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 5
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 5
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 5
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "synth-0d010500",
+   "board": "0d010500",
+   "board_name": "[B] Ryo-Stizashi",
+   "table": "WpnKnock",
+   "row": 5,
+   "board_byte": 1,
+   "product": "01070201",
+   "product_name": "Ryo-Stizashi",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 5
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 5
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 5
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "synth-0d010600",
+   "board": "0d010600",
+   "board_name": "[B] Assino-zashi",
+   "table": "WpnKnock",
+   "row": 6,
+   "board_byte": 1,
+   "product": "01070401",
+   "product_name": "Assino-zashi",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 7
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 7
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 7
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 7
+    }
+   ]
+  },
+  {
+   "id": "synth-0d010700",
+   "board": "0d010700",
+   "board_name": "[B] Sava-zashi",
+   "table": "WpnKnock",
+   "row": 7,
+   "board_byte": 1,
+   "product": "010a0501",
+   "product_name": "Sava-zashi",
+   "rate": 90,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 7
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 7
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 7
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 7
+    }
+   ]
+  },
+  {
+   "id": "synth-0d010800",
+   "board": "0d010800",
+   "board_name": "[B] Misaki",
+   "table": "WpnKnock",
+   "row": 8,
+   "board_byte": 1,
+   "product": "010b0601",
+   "product_name": "Misaki",
+   "rate": 90,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 5
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 5
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 5
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "synth-0d010900",
+   "board": "0d010900",
+   "board_name": "[B] Ryo-Misaki",
+   "table": "WpnKnock",
+   "row": 9,
+   "board_byte": 1,
+   "product": "01080601",
+   "product_name": "Ryo-Misaki",
+   "rate": 90,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 5
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 5
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 5
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "synth-0d010a00",
+   "board": "0d010a00",
+   "board_name": "[B] Gudda Brana",
+   "table": "WpnKnock",
+   "row": 10,
+   "board_byte": 1,
+   "product": "01020202",
+   "product_name": "Gudda Brana",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 4
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 4
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 4
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "synth-0d010b00",
+   "board": "0d010b00",
+   "board_name": "[B] Gudda Ribat",
+   "table": "WpnKnock",
+   "row": 11,
+   "board_byte": 1,
+   "product": "01020402",
+   "product_name": "Gudda Ribat",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 6
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 6
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 6
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "id": "synth-0d010c00",
+   "board": "0d010c00",
+   "board_name": "[B] Mukrudi",
+   "table": "WpnKnock",
+   "row": 12,
+   "board_byte": 1,
+   "product": "01030402",
+   "product_name": "Mukrudi",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 6
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 6
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 6
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "id": "synth-0d010d00",
+   "board": "0d010d00",
+   "board_name": "[B] Hanzo",
+   "table": "WpnKnock",
+   "row": 13,
+   "board_byte": 1,
+   "product": "01010600",
+   "product_name": "Hanzo",
+   "rate": 90,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 30
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 30
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 30
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 30
+    }
+   ]
+  },
+  {
+   "id": "synth-0d010e00",
+   "board": "0d010e00",
+   "board_name": "[B] Jitseen",
+   "table": "WpnKnock",
+   "row": 14,
+   "board_byte": 1,
+   "product": "01090600",
+   "product_name": "Jitseen",
+   "rate": 90,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 5
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 5
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 5
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "synth-0d010f00",
+   "board": "0d010f00",
+   "board_name": "[B] Death Dancer",
+   "table": "WpnKnock",
+   "row": 15,
+   "board_byte": 1,
+   "product": "01060600",
+   "product_name": "Death Dancer",
+   "rate": 90,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 30
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 30
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 30
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 30
+    }
+   ]
+  },
+  {
+   "id": "synth-0d011000",
+   "board": "0d011000",
+   "board_name": "[B] Asami-zashi",
+   "table": "WpnKnock",
+   "row": 16,
+   "board_byte": 1,
+   "product": "010a0601",
+   "product_name": "Asami-zashi",
+   "rate": 90,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 5
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 5
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 5
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "synth-0d011100",
+   "board": "0d011100",
+   "board_name": "[B] Shintsuki-zashi",
+   "table": "WpnKnock",
+   "row": 17,
+   "board_byte": 1,
+   "product": "01070601",
+   "product_name": "Shintsuki-zashi",
+   "rate": 90,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 30
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 30
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 30
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 30
+    }
+   ]
+  },
+  {
+   "id": "synth-0d011200",
+   "board": "0d011200",
+   "board_name": "[B] Mugungri",
+   "table": "WpnKnock",
+   "row": 18,
+   "board_byte": 1,
+   "product": "01030602",
+   "product_name": "Mugungri",
+   "rate": 90,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 30
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 30
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 30
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 30
+    }
+   ]
+  },
+  {
+   "id": "synth-0d011300",
+   "board": "0d011300",
+   "board_name": "[B] Gudda Breba",
+   "table": "WpnKnock",
+   "row": 19,
+   "board_byte": 1,
+   "product": "01020602",
+   "product_name": "Gudda Breba",
+   "rate": 90,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 6
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 6
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 6
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "id": "synth-0d011400",
+   "board": "0d011400",
+   "board_name": "[B] HarisenBattleFan",
+   "table": "WpnKnock",
+   "row": 20,
+   "board_byte": 1,
+   "product": "01090003",
+   "product_name": "HarisenBattleFan",
+   "rate": 90,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 1
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 1
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 1
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "synth-0d011500",
+   "board": "0d011500",
+   "board_name": "[B] Fluorescent Bulb",
+   "table": "WpnKnock",
+   "row": 21,
+   "board_byte": 1,
+   "product": "01090203",
+   "product_name": "Fluorescent Bulb",
+   "rate": 90,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 1
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 1
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 1
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "synth-0d011600",
+   "board": "0d011600",
+   "board_name": "[B] Vahra Claw",
+   "table": "WpnKnock",
+   "row": 22,
+   "board_byte": 1,
+   "product": "01080303",
+   "product_name": "Vahra Claw",
+   "rate": 90,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 1
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 1
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 1
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "synth-0d011700",
+   "board": "0d011700",
+   "board_name": "[B] Svaltus Sword",
+   "table": "WpnKnock",
+   "row": 23,
+   "board_byte": 1,
+   "product": "01010403",
+   "product_name": "Svaltus Sword",
+   "rate": 90,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 1
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 1
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 1
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "synth-0d011800",
+   "board": "0d011800",
+   "board_name": "[B] Duo HarisenFans",
+   "table": "WpnKnock",
+   "row": 24,
+   "board_byte": 1,
+   "product": "01060003",
+   "product_name": "Duo HarisenFans",
+   "rate": 90,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 1
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 1
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 1
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "synth-0d011900",
+   "board": "0d011900",
+   "board_name": "[B] Twin Fluor. Bulbs",
+   "table": "WpnKnock",
+   "row": 25,
+   "board_byte": 1,
+   "product": "01060203",
+   "product_name": "Twin Fluor. Bulbs",
+   "rate": 90,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 1
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 1
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 1
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "synth-0d020000",
+   "board": "0d020000",
+   "board_name": "[B] Autogun",
+   "table": "WpnShoot",
+   "row": 0,
+   "board_byte": 1,
+   "product": "01140200",
+   "product_name": "Autogun",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "synth-0d020100",
+   "board": "0d020100",
+   "board_name": "[B] Repeater",
+   "table": "WpnShoot",
+   "row": 1,
+   "board_byte": 1,
+   "product": "01170300",
+   "product_name": "Repeater",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 3
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 3
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 3
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "synth-0d020200",
+   "board": "0d020200",
+   "board_name": "[B] Vulcan",
+   "table": "WpnShoot",
+   "row": 2,
+   "board_byte": 1,
+   "product": "01170500",
+   "product_name": "Vulcan",
+   "rate": 90,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 5
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 5
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 5
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "synth-0d020300",
+   "board": "0d020300",
+   "board_name": "[B] Blaster",
+   "table": "WpnShoot",
+   "row": 3,
+   "board_byte": 1,
+   "product": "010e0200",
+   "product_name": "Blaster",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "synth-0d020400",
+   "board": "0d020400",
+   "board_name": "[B] Vullseye",
+   "table": "WpnShoot",
+   "row": 4,
+   "board_byte": 1,
+   "product": "010e0400",
+   "product_name": "Vullseye",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 4
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 4
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 4
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "synth-0d020500",
+   "board": "0d020500",
+   "board_name": "[B] Dual Railgun",
+   "table": "WpnShoot",
+   "row": 5,
+   "board_byte": 1,
+   "product": "01130500",
+   "product_name": "Dual Railgun",
+   "rate": 90,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 5
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 5
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 5
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "synth-0d020600",
+   "board": "0d020600",
+   "board_name": "[B] Laser Cannon",
+   "table": "WpnShoot",
+   "row": 6,
+   "board_byte": 1,
+   "product": "01120600",
+   "product_name": "Laser Cannon",
+   "rate": 90,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 3
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 3
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 3
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "synth-0d020700",
+   "board": "0d020700",
+   "board_name": "[B] Compadri",
+   "table": "WpnShoot",
+   "row": 7,
+   "board_byte": 1,
+   "product": "01100201",
+   "product_name": "Compadri",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "synth-0d020800",
+   "board": "0d020800",
+   "board_name": "[B] Baybari",
+   "table": "WpnShoot",
+   "row": 8,
+   "board_byte": 1,
+   "product": "01100401",
+   "product_name": "Baybari",
+   "rate": 95,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 4
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 4
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 4
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "synth-0d020900",
+   "board": "0d020900",
+   "board_name": "[B] Cubo Dunga",
+   "table": "WpnShoot",
+   "row": 9,
+   "board_byte": 1,
+   "product": "01150702",
+   "product_name": "Cubo Dunga",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 4
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 4
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 4
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "synth-0d020a00",
+   "board": "0d020a00",
+   "board_name": "[B] Shigga Bigul",
+   "table": "WpnShoot",
+   "row": 10,
+   "board_byte": 1,
+   "product": "010f0302",
+   "product_name": "Shigga Bigul",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 3
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 3
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 3
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "synth-0d020b00",
+   "board": "0d020b00",
+   "board_name": "[B] Shigga Stam",
+   "table": "WpnShoot",
+   "row": 11,
+   "board_byte": 1,
+   "product": "010f0502",
+   "product_name": "Shigga Stam",
+   "rate": 90,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 5
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 5
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 5
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "synth-0d020c00",
+   "board": "0d020c00",
+   "board_name": "[B] Assassin",
+   "table": "WpnShoot",
+   "row": 12,
+   "board_byte": 1,
+   "product": "010e0600",
+   "product_name": "Assassin",
+   "rate": 80,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 5
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 5
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 5
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "synth-0d020d00",
+   "board": "0d020d00",
+   "board_name": "[B] Hanmateri",
+   "table": "WpnShoot",
+   "row": 13,
+   "board_byte": 1,
+   "product": "01100601",
+   "product_name": "Hanmateri",
+   "rate": 80,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 4
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 4
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 4
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "synth-0d020e00",
+   "board": "0d020e00",
+   "board_name": "[B] Real Hand Gun",
+   "table": "WpnShoot",
+   "row": 14,
+   "board_byte": 1,
+   "product": "01140003",
+   "product_name": "Real Hand Gun",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "synth-0d020f00",
+   "board": "0d020f00",
+   "board_name": "[B] Beamgun",
+   "table": "WpnShoot",
+   "row": 15,
+   "board_byte": 1,
+   "product": "01140600",
+   "product_name": "Beamgun",
+   "rate": 80,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 5
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 5
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 5
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "synth-0d021000",
+   "board": "0d021000",
+   "board_name": "[B] Bulletmaster",
+   "table": "WpnShoot",
+   "row": 16,
+   "board_byte": 1,
+   "product": "01130600",
+   "product_name": "Bulletmaster",
+   "rate": 80,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 15
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 15
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 15
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 15
+    }
+   ]
+  },
+  {
+   "id": "synth-0d021100",
+   "board": "0d021100",
+   "board_name": "[B] Beam Vulcan",
+   "table": "WpnShoot",
+   "row": 17,
+   "board_byte": 1,
+   "product": "01170600",
+   "product_name": "Beam Vulcan",
+   "rate": 80,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 15
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 15
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 15
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 15
+    }
+   ]
+  },
+  {
+   "id": "synth-0d021200",
+   "board": "0d021200",
+   "board_name": "[B] Shigga Boma",
+   "table": "WpnShoot",
+   "row": 18,
+   "board_byte": 1,
+   "product": "010f0602",
+   "product_name": "Shigga Boma",
+   "rate": 80,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 20
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 20
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 20
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "id": "synth-0d021300",
+   "board": "0d021300",
+   "board_name": "[B] Real Twin H.gun",
+   "table": "WpnShoot",
+   "row": 19,
+   "board_byte": 1,
+   "product": "01130003",
+   "product_name": "Real Twin H.gun",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "07010200",
+     "name": "Im-photon",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "synth-0d030000",
+   "board": "0d030000",
+   "board_name": "[B] Batnara",
+   "table": "WpnTech",
+   "row": 0,
+   "board_byte": 1,
+   "product": "01190201",
+   "product_name": "Batnara",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010100",
+     "name": "El-photon",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "07010100",
+     "name": "El-photon",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "07010100",
+     "name": "El-photon",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "07010100",
+     "name": "El-photon",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "synth-0d030100",
+   "board": "0d030100",
+   "board_name": "[B] Cometara",
+   "table": "WpnTech",
+   "row": 1,
+   "board_byte": 1,
+   "product": "01190601",
+   "product_name": "Cometara",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010100",
+     "name": "El-photon",
+     "count": 15
+    },
+    {
+     "how": 2,
+     "item": "07010100",
+     "name": "El-photon",
+     "count": 15
+    },
+    {
+     "how": 2,
+     "item": "07010100",
+     "name": "El-photon",
+     "count": 15
+    },
+    {
+     "how": 2,
+     "item": "07010100",
+     "name": "El-photon",
+     "count": 15
+    }
+   ]
+  },
+  {
+   "id": "synth-0d030200",
+   "board": "0d030200",
+   "board_name": "[B] Slyrod",
+   "table": "WpnTech",
+   "row": 2,
+   "board_byte": 1,
+   "product": "01180301",
+   "product_name": "Slyrod",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010100",
+     "name": "El-photon",
+     "count": 3
+    },
+    {
+     "how": 2,
+     "item": "07010100",
+     "name": "El-photon",
+     "count": 3
+    },
+    {
+     "how": 2,
+     "item": "07010100",
+     "name": "El-photon",
+     "count": 3
+    },
+    {
+     "how": 2,
+     "item": "07010100",
+     "name": "El-photon",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "synth-0d030300",
+   "board": "0d030300",
+   "board_name": "[B] Granarod",
+   "table": "WpnTech",
+   "row": 3,
+   "board_byte": 1,
+   "product": "01180601",
+   "product_name": "Granarod",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010100",
+     "name": "El-photon",
+     "count": 15
+    },
+    {
+     "how": 2,
+     "item": "07010100",
+     "name": "El-photon",
+     "count": 15
+    },
+    {
+     "how": 2,
+     "item": "07010100",
+     "name": "El-photon",
+     "count": 15
+    },
+    {
+     "how": 2,
+     "item": "07010100",
+     "name": "El-photon",
+     "count": 15
+    }
+   ]
+  },
+  {
+   "id": "synth-0d040000",
+   "board": "0d040000",
+   "board_name": "[B] Carline",
+   "table": "Shield",
+   "row": 0,
+   "board_byte": 1,
+   "product": "02010000",
+   "product_name": "Carline",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 1
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 1
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 1
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "synth-0d040100",
+   "board": "0d040100",
+   "board_name": "[B] Perpaline",
+   "table": "Shield",
+   "row": 1,
+   "board_byte": 1,
+   "product": "02010100",
+   "product_name": "Perpaline",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "synth-0d040200",
+   "board": "0d040200",
+   "board_name": "[B] Stellaline",
+   "table": "Shield",
+   "row": 2,
+   "board_byte": 1,
+   "product": "02010200",
+   "product_name": "Stellaline",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010500",
+     "name": "Zon-photon",
+     "count": 5
+    },
+    {
+     "how": 2,
+     "item": "07010500",
+     "name": "Zon-photon",
+     "count": 5
+    },
+    {
+     "how": 2,
+     "item": "07010500",
+     "name": "Zon-photon",
+     "count": 5
+    },
+    {
+     "how": 2,
+     "item": "07010500",
+     "name": "Zon-photon",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "synth-0d040300",
+   "board": "0d040300",
+   "board_name": "[B] Megaline",
+   "table": "Shield",
+   "row": 3,
+   "board_byte": 1,
+   "product": "02010300",
+   "product_name": "Megaline",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 8
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 8
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 8
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "synth-0d040400",
+   "board": "0d040400",
+   "board_name": "[B] Gigaline",
+   "table": "Shield",
+   "row": 4,
+   "board_byte": 1,
+   "product": "02010400",
+   "product_name": "Gigaline",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 10
+    },
+    {
+     "how": 2,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 10
+    },
+    {
+     "how": 2,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 10
+    },
+    {
+     "how": 2,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "id": "synth-0d040500",
+   "board": "0d040500",
+   "board_name": "[B] Teroline",
+   "table": "Shield",
+   "row": 5,
+   "board_byte": 1,
+   "product": "02010500",
+   "product_name": "Teroline",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010500",
+     "name": "Zon-photon",
+     "count": 10
+    },
+    {
+     "how": 2,
+     "item": "07010500",
+     "name": "Zon-photon",
+     "count": 10
+    },
+    {
+     "how": 2,
+     "item": "07010500",
+     "name": "Zon-photon",
+     "count": 10
+    },
+    {
+     "how": 2,
+     "item": "07010500",
+     "name": "Zon-photon",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "id": "synth-0d040e00",
+   "board": "0d040e00",
+   "board_name": "[B] Sta-senba",
+   "table": "Shield",
+   "row": 6,
+   "board_byte": 1,
+   "product": "02010201",
+   "product_name": "Sta-senba",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010700",
+     "name": "Gra-photon",
+     "count": 5
+    },
+    {
+     "how": 2,
+     "item": "07010700",
+     "name": "Gra-photon",
+     "count": 5
+    },
+    {
+     "how": 2,
+     "item": "07010700",
+     "name": "Gra-photon",
+     "count": 5
+    },
+    {
+     "how": 2,
+     "item": "07010700",
+     "name": "Gra-photon",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "synth-0d040f00",
+   "board": "0d040f00",
+   "board_name": "[B] Me-senba",
+   "table": "Shield",
+   "row": 7,
+   "board_byte": 1,
+   "product": "02010301",
+   "product_name": "Me-senba",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 8
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 8
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 8
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "synth-0d041000",
+   "board": "0d041000",
+   "board_name": "[B] Gi-senba",
+   "table": "Shield",
+   "row": 8,
+   "board_byte": 1,
+   "product": "02010401",
+   "product_name": "Gi-senba",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010400",
+     "name": "Ray-photon",
+     "count": 10
+    },
+    {
+     "how": 2,
+     "item": "07010400",
+     "name": "Ray-photon",
+     "count": 10
+    },
+    {
+     "how": 2,
+     "item": "07010400",
+     "name": "Ray-photon",
+     "count": 10
+    },
+    {
+     "how": 2,
+     "item": "07010400",
+     "name": "Ray-photon",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "id": "synth-0d041100",
+   "board": "0d041100",
+   "board_name": "[B] Te-senba",
+   "table": "Shield",
+   "row": 9,
+   "board_byte": 1,
+   "product": "02010501",
+   "product_name": "Te-senba",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010700",
+     "name": "Gra-photon",
+     "count": 10
+    },
+    {
+     "how": 2,
+     "item": "07010700",
+     "name": "Gra-photon",
+     "count": 10
+    },
+    {
+     "how": 2,
+     "item": "07010700",
+     "name": "Gra-photon",
+     "count": 10
+    },
+    {
+     "how": 2,
+     "item": "07010700",
+     "name": "Gra-photon",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "id": "synth-0d041a00",
+   "board": "0d041a00",
+   "board_name": "[B] Rabol Stella",
+   "table": "Shield",
+   "row": 10,
+   "board_byte": 1,
+   "product": "02010202",
+   "product_name": "Rabol Stella",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010800",
+     "name": "Megi-photon",
+     "count": 5
+    },
+    {
+     "how": 2,
+     "item": "07010800",
+     "name": "Megi-photon",
+     "count": 5
+    },
+    {
+     "how": 2,
+     "item": "07010800",
+     "name": "Megi-photon",
+     "count": 5
+    },
+    {
+     "how": 2,
+     "item": "07010800",
+     "name": "Megi-photon",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "synth-0d041b00",
+   "board": "0d041b00",
+   "board_name": "[B] Rabol Mega",
+   "table": "Shield",
+   "row": 11,
+   "board_byte": 1,
+   "product": "02010302",
+   "product_name": "Rabol Mega",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 8
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 8
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 8
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "id": "synth-0d041c00",
+   "board": "0d041c00",
+   "board_name": "[B] Rabol Giga",
+   "table": "Shield",
+   "row": 12,
+   "board_byte": 1,
+   "product": "02010402",
+   "product_name": "Rabol Giga",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010600",
+     "name": "Di-photon",
+     "count": 10
+    },
+    {
+     "how": 2,
+     "item": "07010600",
+     "name": "Di-photon",
+     "count": 10
+    },
+    {
+     "how": 2,
+     "item": "07010600",
+     "name": "Di-photon",
+     "count": 10
+    },
+    {
+     "how": 2,
+     "item": "07010600",
+     "name": "Di-photon",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "id": "synth-0d041d00",
+   "board": "0d041d00",
+   "board_name": "[B] Rabol Tero",
+   "table": "Shield",
+   "row": 13,
+   "board_byte": 1,
+   "product": "02010502",
+   "product_name": "Rabol Tero",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010800",
+     "name": "Megi-photon",
+     "count": 10
+    },
+    {
+     "how": 2,
+     "item": "07010800",
+     "name": "Megi-photon",
+     "count": 10
+    },
+    {
+     "how": 2,
+     "item": "07010800",
+     "name": "Megi-photon",
+     "count": 10
+    },
+    {
+     "how": 2,
+     "item": "07010800",
+     "name": "Megi-photon",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "id": "synth-0d040600",
+   "board": "0d040600",
+   "board_name": "[B] Hardline",
+   "table": "Shield",
+   "row": 14,
+   "board_byte": 1,
+   "product": "02010600",
+   "product_name": "Hardline",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 10
+    },
+    {
+     "how": 2,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 10
+    },
+    {
+     "how": 2,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 10
+    },
+    {
+     "how": 2,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "id": "synth-0d041200",
+   "board": "0d041200",
+   "board_name": "[B] Har-senba",
+   "table": "Shield",
+   "row": 15,
+   "board_byte": 1,
+   "product": "02010601",
+   "product_name": "Har-senba",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 10
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 10
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 10
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "id": "synth-0d041e00",
+   "board": "0d041e00",
+   "board_name": "[B] Rabol Hard",
+   "table": "Shield",
+   "row": 16,
+   "board_byte": 1,
+   "product": "02010602",
+   "product_name": "Rabol Hard",
+   "rate": 99,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 10
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 10
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 10
+    },
+    {
+     "how": 1,
+     "item": "07010300",
+     "name": "Ban-photon",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "id": "synth-0d050000",
+   "board": "0d050000",
+   "board_name": "[B] Monomate",
+   "table": "Consume",
+   "row": 0,
+   "board_byte": 20,
+   "product": "03010000",
+   "product_name": "Monomate",
+   "rate": 100,
+   "materials": [
+    {
+     "how": 2,
+     "item": "070a0200",
+     "name": "Sweet Berry",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070a0200",
+     "name": "Sweet Berry",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070a0200",
+     "name": "Sweet Berry",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070a0200",
+     "name": "Sweet Berry",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "synth-0d050100",
+   "board": "0d050100",
+   "board_name": "[B] Dimate",
+   "table": "Consume",
+   "row": 1,
+   "board_byte": 20,
+   "product": "03010100",
+   "product_name": "Dimate",
+   "rate": 100,
+   "materials": [
+    {
+     "how": 2,
+     "item": "070a0200",
+     "name": "Sweet Berry",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070a0200",
+     "name": "Sweet Berry",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070a0200",
+     "name": "Sweet Berry",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070a0200",
+     "name": "Sweet Berry",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "synth-0d050200",
+   "board": "0d050200",
+   "board_name": "[B] Trimate",
+   "table": "Consume",
+   "row": 2,
+   "board_byte": 20,
+   "product": "03010200",
+   "product_name": "Trimate",
+   "rate": 100,
+   "materials": [
+    {
+     "how": 2,
+     "item": "070a0200",
+     "name": "Sweet Berry",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070a0200",
+     "name": "Sweet Berry",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070a0200",
+     "name": "Sweet Berry",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070a0200",
+     "name": "Sweet Berry",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "synth-0d050600",
+   "board": "0d050600",
+   "board_name": "[B] Sol Atomizer",
+   "table": "Consume",
+   "row": 6,
+   "board_byte": 10,
+   "product": "03010600",
+   "product_name": "Sol Atomizer",
+   "rate": 100,
+   "materials": [
+    {
+     "how": 2,
+     "item": "070a0000",
+     "name": "Hot Berry",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "070a0000",
+     "name": "Hot Berry",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "070a0000",
+     "name": "Hot Berry",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "070a0000",
+     "name": "Hot Berry",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "synth-0d050700",
+   "board": "0d050700",
+   "board_name": "[B] Moon Atomizer",
+   "table": "Consume",
+   "row": 7,
+   "board_byte": 10,
+   "product": "03010700",
+   "product_name": "Moon Atomizer",
+   "rate": 100,
+   "materials": [
+    {
+     "how": 2,
+     "item": "070a0000",
+     "name": "Hot Berry",
+     "count": 3
+    },
+    {
+     "how": 2,
+     "item": "070a0000",
+     "name": "Hot Berry",
+     "count": 3
+    },
+    {
+     "how": 2,
+     "item": "070a0000",
+     "name": "Hot Berry",
+     "count": 3
+    },
+    {
+     "how": 2,
+     "item": "070a0000",
+     "name": "Hot Berry",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "synth-0d050800",
+   "board": "0d050800",
+   "board_name": "Dummy08",
+   "table": "Consume",
+   "row": 8,
+   "board_byte": 3,
+   "product": "03010400",
+   "product_name": "Dummy08",
+   "rate": 100,
+   "materials": [
+    {
+     "how": 2,
+     "item": "070a0200",
+     "name": "Sweet Berry",
+     "count": 5
+    },
+    {
+     "how": 2,
+     "item": "070a0200",
+     "name": "Sweet Berry",
+     "count": 5
+    },
+    {
+     "how": 2,
+     "item": "070a0200",
+     "name": "Sweet Berry",
+     "count": 5
+    },
+    {
+     "how": 2,
+     "item": "070a0200",
+     "name": "Sweet Berry",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "synth-0d050f00",
+   "board": "0d050f00",
+   "board_name": "[B] Grinder C",
+   "table": "Consume",
+   "row": 15,
+   "board_byte": 1,
+   "product": "0f010400",
+   "product_name": "Grinder C",
+   "rate": 10,
+   "materials": [
+    {
+     "how": 2,
+     "item": "070c0000",
+     "name": "Grinder Base C",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070c0000",
+     "name": "Grinder Base C",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070c0000",
+     "name": "Grinder Base C",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070c0000",
+     "name": "Grinder Base C",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "synth-0d051000",
+   "board": "0d051000",
+   "board_name": "[B] Grinder B",
+   "table": "Consume",
+   "row": 16,
+   "board_byte": 1,
+   "product": "0f010900",
+   "product_name": "Grinder B",
+   "rate": 8,
+   "materials": [
+    {
+     "how": 2,
+     "item": "070c0100",
+     "name": "Grinder Base B",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070c0100",
+     "name": "Grinder Base B",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070c0100",
+     "name": "Grinder Base B",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070c0100",
+     "name": "Grinder Base B",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "synth-0d051100",
+   "board": "0d051100",
+   "board_name": "[B] Grinder A",
+   "table": "Consume",
+   "row": 17,
+   "board_byte": 1,
+   "product": "0f010e00",
+   "product_name": "Grinder A",
+   "rate": 5,
+   "materials": [
+    {
+     "how": 2,
+     "item": "070c0200",
+     "name": "Grinder Base A",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070c0200",
+     "name": "Grinder Base A",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070c0200",
+     "name": "Grinder Base A",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070c0200",
+     "name": "Grinder Base A",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "synth-0d051200",
+   "board": "0d051200",
+   "board_name": "[B] Grinder S",
+   "table": "Consume",
+   "row": 18,
+   "board_byte": 1,
+   "product": "0f011300",
+   "product_name": "Grinder S",
+   "rate": 5,
+   "materials": [
+    {
+     "how": 2,
+     "item": "070c0300",
+     "name": "Grinder Base S",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070c0300",
+     "name": "Grinder Base S",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070c0300",
+     "name": "Grinder Base S",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070c0300",
+     "name": "Grinder Base S",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "synth-0d051300",
+   "board": "0d051300",
+   "board_name": "[B] Koltova Juice",
+   "table": "Consume",
+   "row": 19,
+   "board_byte": 3,
+   "product": "03030200",
+   "product_name": "Koltova Juice",
+   "rate": 100,
+   "materials": [
+    {
+     "how": 2,
+     "item": "070a0200",
+     "name": "Sweet Berry",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070a0200",
+     "name": "Sweet Berry",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070a0200",
+     "name": "Sweet Berry",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070a0200",
+     "name": "Sweet Berry",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "synth-0d051400",
+   "board": "0d051400",
+   "board_name": "[B] Fruit Juice",
+   "table": "Consume",
+   "row": 20,
+   "board_byte": 3,
+   "product": "03030000",
+   "product_name": "Fruit Juice",
+   "rate": 100,
+   "materials": [
+    {
+     "how": 2,
+     "item": "070a0200",
+     "name": "Sweet Berry",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070a0200",
+     "name": "Sweet Berry",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070a0200",
+     "name": "Sweet Berry",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070a0200",
+     "name": "Sweet Berry",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "synth-0d051500",
+   "board": "0d051500",
+   "board_name": "[B] Koltova Sandwich",
+   "table": "Consume",
+   "row": 21,
+   "board_byte": 3,
+   "product": "03031000",
+   "product_name": "Koltova Sandwich",
+   "rate": 100,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07070800",
+     "name": "Altim Crim",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "07070800",
+     "name": "Altim Crim",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "07070800",
+     "name": "Altim Crim",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "07070800",
+     "name": "Altim Crim",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "synth-0d051600",
+   "board": "0d051600",
+   "board_name": "[B] Kree Mpuff",
+   "table": "Consume",
+   "row": 22,
+   "board_byte": 3,
+   "product": "03030c00",
+   "product_name": "Kree Mpuff",
+   "rate": 100,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07070800",
+     "name": "Altim Crim",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "07070800",
+     "name": "Altim Crim",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "07070800",
+     "name": "Altim Crim",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "07070800",
+     "name": "Altim Crim",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "synth-0d051700",
+   "board": "0d051700",
+   "board_name": "[B] Ice Candy",
+   "table": "Consume",
+   "row": 23,
+   "board_byte": 3,
+   "product": "03030b00",
+   "product_name": "Ice Candy",
+   "rate": 100,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07070800",
+     "name": "Altim Crim",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "07070800",
+     "name": "Altim Crim",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "07070800",
+     "name": "Altim Crim",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "07070800",
+     "name": "Altim Crim",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "synth-0d051800",
+   "board": "0d051800",
+   "board_name": "[B] Puyopuyo Drop",
+   "table": "Consume",
+   "row": 24,
+   "board_byte": 3,
+   "product": "03030f00",
+   "product_name": "Puyopuyo Drop",
+   "rate": 100,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07070700",
+     "name": "Puyopuyo Jelly",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "07070700",
+     "name": "Puyopuyo Jelly",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "07070700",
+     "name": "Puyopuyo Jelly",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "07070700",
+     "name": "Puyopuyo Jelly",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "synth-0d051900",
+   "board": "0d051900",
+   "board_name": "[B] Shield Gum",
+   "table": "Consume",
+   "row": 25,
+   "board_byte": 3,
+   "product": "03030d00",
+   "product_name": "Shield Gum",
+   "rate": 100,
+   "materials": [
+    {
+     "how": 2,
+     "item": "070a0300",
+     "name": "Bitter Berry",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070a0300",
+     "name": "Bitter Berry",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070a0300",
+     "name": "Bitter Berry",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070a0300",
+     "name": "Bitter Berry",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "synth-0d051a00",
+   "board": "0d051a00",
+   "board_name": "[B] Star Drop",
+   "table": "Consume",
+   "row": 26,
+   "board_byte": 3,
+   "product": "03031700",
+   "product_name": "Star Drop",
+   "rate": 100,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07070800",
+     "name": "Altim Crim",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "07070800",
+     "name": "Altim Crim",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "07070800",
+     "name": "Altim Crim",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "07070800",
+     "name": "Altim Crim",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "synth-0d051b00",
+   "board": "0d051b00",
+   "board_name": "[B] Perori Mate",
+   "table": "Consume",
+   "row": 27,
+   "board_byte": 3,
+   "product": "03031600",
+   "product_name": "Perori Mate",
+   "rate": 100,
+   "materials": [
+    {
+     "how": 2,
+     "item": "070a0000",
+     "name": "Hot Berry",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070a0000",
+     "name": "Hot Berry",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070a0000",
+     "name": "Hot Berry",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070a0000",
+     "name": "Hot Berry",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "synth-0d051c00",
+   "board": "0d051c00",
+   "board_name": "[B] Bruce's Ointment",
+   "table": "Consume",
+   "row": 28,
+   "board_byte": 3,
+   "product": "03031900",
+   "product_name": "Bruce's Ointment",
+   "rate": 100,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07070700",
+     "name": "Puyopuyo Jelly",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "07070700",
+     "name": "Puyopuyo Jelly",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "07070700",
+     "name": "Puyopuyo Jelly",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "07070700",
+     "name": "Puyopuyo Jelly",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "synth-0d051d00",
+   "board": "0d051d00",
+   "board_name": "[B] Knuckles Gum",
+   "table": "Consume",
+   "row": 29,
+   "board_byte": 3,
+   "product": "03031a00",
+   "product_name": "Knuckles Gum",
+   "rate": 100,
+   "materials": [
+    {
+     "how": 2,
+     "item": "070a0000",
+     "name": "Hot Berry",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070a0000",
+     "name": "Hot Berry",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070a0000",
+     "name": "Hot Berry",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070a0000",
+     "name": "Hot Berry",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "synth-0d051e00",
+   "board": "0d051e00",
+   "board_name": "[B] Amy Gum",
+   "table": "Consume",
+   "row": 30,
+   "board_byte": 3,
+   "product": "03031b00",
+   "product_name": "Amy Gum",
+   "rate": 100,
+   "materials": [
+    {
+     "how": 2,
+     "item": "070a0400",
+     "name": "Stamina Berry",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070a0400",
+     "name": "Stamina Berry",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070a0400",
+     "name": "Stamina Berry",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070a0400",
+     "name": "Stamina Berry",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "synth-0d051f00",
+   "board": "0d051f00",
+   "board_name": "[B] Tails Gum",
+   "table": "Consume",
+   "row": 31,
+   "board_byte": 3,
+   "product": "03031c00",
+   "product_name": "Tails Gum",
+   "rate": 100,
+   "materials": [
+    {
+     "how": 2,
+     "item": "070a0100",
+     "name": "Cold Berry",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070a0100",
+     "name": "Cold Berry",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070a0100",
+     "name": "Cold Berry",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "070a0100",
+     "name": "Cold Berry",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "synth-0d060a00",
+   "board": "0d060a00",
+   "board_name": "[B] Ore C. 1→2☆",
+   "table": "Material",
+   "row": 0,
+   "board_byte": 10,
+   "product": "07080100",
+   "product_name": "Ore C. 1→2☆",
+   "rate": 100,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07080000",
+     "name": "Acenaline",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "07080000",
+     "name": "Acenaline",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "07080000",
+     "name": "Acenaline",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "07080000",
+     "name": "Acenaline",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "synth-0d060b00",
+   "board": "0d060b00",
+   "board_name": "[B] Ore C. 2→3☆",
+   "table": "Material",
+   "row": 1,
+   "board_byte": 10,
+   "product": "07080200",
+   "product_name": "Ore C. 2→3☆",
+   "rate": 100,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07080100",
+     "name": "Wenceline",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "07080100",
+     "name": "Wenceline",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "07080100",
+     "name": "Wenceline",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "07080100",
+     "name": "Wenceline",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "synth-0d060c00",
+   "board": "0d060c00",
+   "board_name": "[B] Ore C. 3→4☆",
+   "table": "Material",
+   "row": 2,
+   "board_byte": 10,
+   "product": "07080300",
+   "product_name": "Ore C. 3→4☆",
+   "rate": 100,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07080200",
+     "name": "Aporaline",
+     "count": 3
+    },
+    {
+     "how": 2,
+     "item": "07080200",
+     "name": "Aporaline",
+     "count": 3
+    },
+    {
+     "how": 2,
+     "item": "07080200",
+     "name": "Aporaline",
+     "count": 3
+    },
+    {
+     "how": 2,
+     "item": "07080200",
+     "name": "Aporaline",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "synth-0d060d00",
+   "board": "0d060d00",
+   "board_name": "[B] Ore C. 4→5☆",
+   "table": "Material",
+   "row": 3,
+   "board_byte": 10,
+   "product": "07080400",
+   "product_name": "Ore C. 4→5☆",
+   "rate": 100,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07080300",
+     "name": "Dianaline",
+     "count": 3
+    },
+    {
+     "how": 2,
+     "item": "07080300",
+     "name": "Dianaline",
+     "count": 3
+    },
+    {
+     "how": 2,
+     "item": "07080300",
+     "name": "Dianaline",
+     "count": 3
+    },
+    {
+     "how": 2,
+     "item": "07080300",
+     "name": "Dianaline",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "synth-0d060e00",
+   "board": "0d060e00",
+   "board_name": "[B] Ore C. 5→6☆",
+   "table": "Material",
+   "row": 4,
+   "board_byte": 10,
+   "product": "07080500",
+   "product_name": "Ore C. 5→6☆",
+   "rate": 100,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07080400",
+     "name": "Marseline",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "07080400",
+     "name": "Marseline",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "07080400",
+     "name": "Marseline",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "07080400",
+     "name": "Marseline",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "synth-0d060f00",
+   "board": "0d060f00",
+   "board_name": "[B] Ore C. 6→7☆",
+   "table": "Material",
+   "row": 5,
+   "board_byte": 10,
+   "product": "07080600",
+   "product_name": "Ore C. 6→7☆",
+   "rate": 100,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07080500",
+     "name": "Upteline",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "07080500",
+     "name": "Upteline",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "07080500",
+     "name": "Upteline",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "07080500",
+     "name": "Upteline",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "synth-0d061000",
+   "board": "0d061000",
+   "board_name": "[B] Ore C. 7→8☆",
+   "table": "Material",
+   "row": 6,
+   "board_byte": 10,
+   "product": "07080700",
+   "product_name": "Ore C. 7→8☆",
+   "rate": 100,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07080600",
+     "name": "Kerseline",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "07080600",
+     "name": "Kerseline",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "07080600",
+     "name": "Kerseline",
+     "count": 2
+    },
+    {
+     "how": 2,
+     "item": "07080600",
+     "name": "Kerseline",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "synth-0d061800",
+   "board": "0d061800",
+   "board_name": "[B] Metal conv. C→B",
+   "table": "Material",
+   "row": 7,
+   "board_byte": 10,
+   "product": "07020100",
+   "product_name": "Metal conv. C→B",
+   "rate": 100,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07020000",
+     "name": "Carlian",
+     "count": 4
+    },
+    {
+     "how": 1,
+     "item": "07020000",
+     "name": "Carlian",
+     "count": 4
+    },
+    {
+     "how": 1,
+     "item": "07020000",
+     "name": "Carlian",
+     "count": 4
+    },
+    {
+     "how": 1,
+     "item": "07020000",
+     "name": "Carlian",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "synth-0d061900",
+   "board": "0d061900",
+   "board_name": "[B] Metal conv. B→A",
+   "table": "Material",
+   "row": 8,
+   "board_byte": 10,
+   "product": "07020200",
+   "product_name": "Metal conv. B→A",
+   "rate": 100,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07020100",
+     "name": "Peparian",
+     "count": 4
+    },
+    {
+     "how": 1,
+     "item": "07020100",
+     "name": "Peparian",
+     "count": 4
+    },
+    {
+     "how": 1,
+     "item": "07020100",
+     "name": "Peparian",
+     "count": 4
+    },
+    {
+     "how": 1,
+     "item": "07020100",
+     "name": "Peparian",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "synth-0d061a00",
+   "board": "0d061a00",
+   "board_name": "[B] Metal conv. A→S",
+   "table": "Material",
+   "row": 9,
+   "board_byte": 10,
+   "product": "07020300",
+   "product_name": "Metal conv. A→S",
+   "rate": 100,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07020200",
+     "name": "Slaterian",
+     "count": 4
+    },
+    {
+     "how": 1,
+     "item": "07020200",
+     "name": "Slaterian",
+     "count": 4
+    },
+    {
+     "how": 1,
+     "item": "07020200",
+     "name": "Slaterian",
+     "count": 4
+    },
+    {
+     "how": 1,
+     "item": "07020200",
+     "name": "Slaterian",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "synth-0d061c00",
+   "board": "0d061c00",
+   "board_name": "[B] Wood conv. C→B",
+   "table": "Material",
+   "row": 10,
+   "board_byte": 10,
+   "product": "07100100",
+   "product_name": "Wood conv. C→B",
+   "rate": 100,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07100000",
+     "name": "Par Wood",
+     "count": 4
+    },
+    {
+     "how": 1,
+     "item": "07100000",
+     "name": "Par Wood",
+     "count": 4
+    },
+    {
+     "how": 1,
+     "item": "07100000",
+     "name": "Par Wood",
+     "count": 4
+    },
+    {
+     "how": 1,
+     "item": "07100000",
+     "name": "Par Wood",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "synth-0d061d00",
+   "board": "0d061d00",
+   "board_name": "[B] Wood conv. B→A",
+   "table": "Material",
+   "row": 11,
+   "board_byte": 10,
+   "product": "07100200",
+   "product_name": "Wood conv. B→A",
+   "rate": 100,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07100100",
+     "name": "Par Ash",
+     "count": 4
+    },
+    {
+     "how": 1,
+     "item": "07100100",
+     "name": "Par Ash",
+     "count": 4
+    },
+    {
+     "how": 1,
+     "item": "07100100",
+     "name": "Par Ash",
+     "count": 4
+    },
+    {
+     "how": 1,
+     "item": "07100100",
+     "name": "Par Ash",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "id": "synth-0d061e00",
+   "board": "0d061e00",
+   "board_name": "[B] Wood conv. A→S",
+   "table": "Material",
+   "row": 12,
+   "board_byte": 10,
+   "product": "07100900",
+   "product_name": "Wood conv. A→S",
+   "rate": 100,
+   "materials": [
+    {
+     "how": 1,
+     "item": "07100300",
+     "name": "Mot Wood",
+     "count": 10
+    },
+    {
+     "how": 1,
+     "item": "07100300",
+     "name": "Mot Wood",
+     "count": 10
+    },
+    {
+     "how": 1,
+     "item": "07100300",
+     "name": "Mot Wood",
+     "count": 10
+    },
+    {
+     "how": 1,
+     "item": "07100300",
+     "name": "Mot Wood",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "id": "synth-0d090000",
+   "board": "0d090000",
+   "board_name": "[B] Relaxing Jao",
+   "table": "Goods",
+   "row": 0,
+   "board_byte": 1,
+   "product": "0b013100",
+   "product_name": "Relaxing Jao",
+   "rate": 100,
+   "materials": [
+    {
+     "how": 2,
+     "item": "07070400",
+     "name": "Jao Delma",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "07070400",
+     "name": "Jao Delma",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "07070400",
+     "name": "Jao Delma",
+     "count": 1
+    },
+    {
+     "how": 2,
+     "item": "07070400",
+     "name": "Jao Delma",
+     "count": 1
+    }
+   ]
+  }
+ ]
+}

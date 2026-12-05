@@ -1009,6 +1009,18 @@ for r in mtk['rows']:
             window_text_ok(p, 'mag_talk / %s / pages %d' % (r['id'], i + 1))
 
 # Your Room's mag storage (0.6.205): every 130D kind the server answers, the database and its size
+syx = load('synthesis.json')
+check_columns(syx, 'synthesis')
+for r in syx['rows']:
+    if len(r['materials']) != 4 or any(m['how'] not in (0, 1, 2) or (m['how'] and (len(m['item']) != 8 or m['count'] < 1)) for m in r['materials']):
+        problems.append('synthesis / %s / materials: four, each how 0-2 with an item and a count' % r['id'])
+    if not r['board'].startswith('0d') or len(r['product']) != 8:
+        problems.append('synthesis / %s / board or product' % r['id'])
+if len({r['board'] for r in syx['rows']}) != len(syx['rows']):
+    problems.append('synthesis: a board listed twice')
+for k in ('select_kind', 'material_kind', 'make_kinds', 'select_reply_kinds', 'material_reply_kind', 'success_percent'):
+    if k not in syx:
+        problems.append('synthesis: %s' % k)
 msx = load('mag_storage.json')
 check_columns(msx, 'mag_storage')
 for r in msx['rows']:

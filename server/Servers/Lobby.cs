@@ -303,6 +303,7 @@ namespace PsuServer.Servers
             {
                 if (!players.Remove(s)) return;
                 magObjects.Remove(s);      // the partner's object went with its owner's place
+                synthSlots.Remove(s);      // and the board they picked to synthesize
                 if (magPartners.TryGetValue(s, out var gone)) { fighters.Remove(gone.Lid); magPartners.Remove(s); }
                 others = players.ToList();
             }
@@ -1218,6 +1219,9 @@ namespace PsuServer.Servers
             if (c == null) return;
             if (StoreItem.Kind(p) == Generated.MagActs.FeedKind) { MagFeed(s, StoreItem.ItemId(p)); return; }
             if (Generated.MagActs.InsertBoardKinds.Contains(StoreItem.Kind(p))) { InsertBoard(s, p); return; }
+            if (StoreItem.Kind(p) == Synthesis.SelectKind) { SynthSelect(s, p); return; }
+            if (StoreItem.Kind(p) == Synthesis.MaterialKind) { SynthMaterial(s, p); return; }
+            if (Synthesis.MakeKinds.Contains(StoreItem.Kind(p))) { SynthMake(s, p); return; }
             uint id = StoreItem.ItemId(p), where = StoreItem.Where(p);
             int count = StoreItem.Count(p);
             var item = c.Items.FirstOrDefault(i => (uint)i.Id == id);
@@ -1325,10 +1329,17 @@ namespace PsuServer.Servers
             {
                 var block = slots[slot];
                 if (block != null) boards++;
-                s.Conn.Send(SynthSlot.Build(s.Lid, s.Gid, SynthBoardKind, slot, 0, 0, 0, block ?? none, 0, 0, 0, BoardName(block)));
-                s.Conn.Send(SynthSlot.Build(s.Lid, s.Gid, SynthSlotKind, slot, 0, 0, 0, none, 0, 0, 0, new byte[NameBytes]));
+                var recipe = RecipeOf(block);
+                s.Conn.Send(SynthSlot.Build(s.Lid, s.Gid, SynthBoardKind, slot, 0, (ushort)(block != null && recipe == null ? 1 : 0), 0, block ?? none, 0,
+                    (ushort)(recipe?.BoardByte ?? 0), 0, BoardName(block)));
+                s.Conn.Send(SynthSlot.Build(s.Lid, s.Gid, SynthSlotKind, slot, (ushort)(recipe == null ? 0 : Synthesis.SuccessPercent), 0, 0,
+                    recipe == null ? none : BagFile.ItemBlock(0, recipe.Product, 1), 0, 0, 0, new byte[NameBytes]));
                 for (ushort m = 0; m < Generated.MagActs.MaterialSlots; m++)
-                    s.Conn.Send(SynthSlot.Build(s.Lid, s.Gid, SynthMaterialKind, slot, m, 0, 0, none, 0, 0, 0, new byte[NameBytes]));
+                {
+                    var mat = recipe != null && m < recipe.Materials.Length && recipe.Materials[m].How != 0 ? recipe.Materials[m] : null;
+                    s.Conn.Send(SynthSlot.Build(s.Lid, s.Gid, SynthMaterialKind, slot, m, (ushort)(mat?.How ?? 0), 0, mat == null ? none : BagFile.ItemBlock(0, mat.Item, mat.Count),
+                        (ushort)(mat?.Count ?? 0), 0, 0, new byte[NameBytes]));
+                }
             }
             Log.Info(s.Character.Name + " opened the mag's synthesis: " + boards + " board(s) inserted");
         }
@@ -1358,6 +1369,93 @@ namespace PsuServer.Servers
             storage.Save(s.Account);
             Log.Info(c.Name + " inserted " + item.Name + " into the mag's board slot " + slot + replaced + " (" + slots.Count(b => b != null) + " board(s) in it)");
             Melty.Pass("mag-board-inserted");
+        }
+
+        static Synthesis.Recipe RecipeOf(byte[] block)
+        {
+            if (block == null) return null;
+            uint code = (uint)(block[4] << 24 | block[5] << 16 | block[6] << 8 | block[7]);
+            return Synthesis.Recipes.FirstOrDefault(r => r.Board == code);
+        }
+
+        readonly Dictionary<Session, int> synthSlots = new Dictionary<Session, int>();      // the board slot each player picked for synthesis (130F kind 6)
+
+        /// <summary>What a recipe takes, how many times over: each used material slot's item and count (sheets/synthesis.json, the game's 823E89E8).</summary>
+        static Dictionary<uint, int> Needs(Synthesis.Recipe r, int times)
+        {
+            var needs = new Dictionary<uint, int>();
+            foreach (var m in r.Materials.Where(m => m.How != 0 && m.Item != 0))
+                needs[m.Item] = (needs.TryGetValue(m.Item, out int n) ? n : 0) + m.Count * times;
+            return needs;
+        }
+
+        static int Has(Character c, uint code) { return c.Items.Where(i => (uint)i.Code == code).Sum(i => i.Count); }
+
+        /// <summary>
+        /// Synthesize an item: the board picked (C2S 130F kind 6, +0x38 its slot, +0x48 the board; creator 2026-12-04: 'I have the material that should be
+        /// used for grinder C but its not making the grinder item'). The game waits for S2C 130E kinds 3 and 4, as the offline server answers (823D0518).
+        /// </summary>
+        void SynthSelect(Session s, byte[] p)
+        {
+            var c = s.Character;
+            int slot = (int)R.U32(p, 0x38);
+            var slots = storage.MagBoardsOf(c);
+            var block = slot >= 0 && slot < slots.Length ? slots[slot] : null;
+            var recipe = RecipeOf(block) ?? RecipeOf(StoreItem.Item(p));
+            synthSlots[s] = slot;
+            foreach (int kind in Synthesis.SelectReplyKinds) s.Conn.Send(RoomActReply.Build(s.Lid, s.Gid, (uint)kind, 0, 0));
+            if (recipe == null) { Log.Info(c.Name + " picked board slot " + slot + " to synthesize: no recipe for it in sheets/synthesis.json"); return; }
+            Log.Info(c.Name + " picked " + recipe.BoardName + " (slot " + slot + ") to make " + recipe.ProductName + ": needs " +
+                string.Join(", ", Needs(recipe, 1).Select(n => (Synthesis.Recipes.SelectMany(r => r.Materials).FirstOrDefault(m => m.Item == n.Key)?.Name ?? n.Key.ToString("x8")) + " x" + n.Value + " (has " + Has(c, n.Key) + ")")));
+        }
+
+        /// <summary>A material picked for a slot (C2S 130F kind 3, +0x32 the material slot, +0x48 the item): the offline server answers 130E kind 7 (823D0620).</summary>
+        void SynthMaterial(Session s, byte[] p)
+        {
+            var item = StoreItem.Item(p);
+            uint code = (uint)(item[4] << 24 | item[5] << 16 | item[6] << 8 | item[7]);
+            s.Conn.Send(RoomActReply.Build(s.Lid, s.Gid, (uint)Synthesis.MaterialReplyKind, 0, 0));
+            Log.Info(s.Character.Name + " put material " + code.ToString("x8") + " in synthesis slot " + StoreItem.Count(p));
+        }
+
+        /// <summary>
+        /// Synthesize (C2S 130F kind 13 into the bag, 14 into storage; +0x38 how many, +0x48 the product): as the offline server does (823EAA10 / 823EA848),
+        /// each material slot's count times that many comes off the bag and the product goes in. The beta rolls no failure, so it always makes it.
+        /// </summary>
+        void SynthMake(Session s, byte[] p)
+        {
+            var c = s.Character;
+            int times = Math.Max(1, (int)R.U32(p, 0x38));
+            var item = StoreItem.Item(p);
+            uint product = (uint)(item[4] << 24 | item[5] << 16 | item[6] << 8 | item[7]);
+            var slots = storage.MagBoardsOf(c);
+            var recipe = synthSlots.TryGetValue(s, out int slot) && slot >= 0 && slot < slots.Length ? RecipeOf(slots[slot]) : null;
+            if (recipe == null || recipe.Product != product) recipe = Synthesis.Recipes.FirstOrDefault(r => r.Product == product && slots.Any(b => RecipeOf(b) == r));
+            if (recipe == null) { Log.Info(c.Name + " asked to synthesize " + product.ToString("x8") + " x" + times + ": no board for it in the mag"); return; }
+            var needs = Needs(recipe, times);
+            var shortOf = needs.Where(n => Has(c, n.Key) < n.Value).ToList();
+            if (shortOf.Count > 0)
+            {
+                Log.Info(c.Name + " can't synthesize " + recipe.ProductName + " x" + times + ": short of " + string.Join(", ", shortOf.Select(n => n.Key.ToString("x8") + " (needs " + n.Value + ", has " + Has(c, n.Key) + ")")));
+                return;
+            }
+            foreach (var n in needs)
+            {
+                int left = n.Value;
+                foreach (var stack in c.Items.Where(i => (uint)i.Code == n.Key).ToList())
+                {
+                    if (left <= 0) break;
+                    int take = Math.Min(left, stack.Count);
+                    if (take >= stack.Count) c.Items.Remove(stack); else stack.Count -= take;
+                    TakeOffBag(s, (uint)stack.Id, take);
+                    left -= take;
+                }
+            }
+            GiveItem(s, recipe.Product, recipe.ProductName, times);
+            storage.Save(s.Account);
+            Log.Info(c.Name + " synthesized " + recipe.ProductName + " x" + times + " from " + recipe.BoardName + " (kind " + StoreItem.Kind(p) + "): used " +
+                string.Join(", ", needs.Select(n => n.Key.ToString("x8") + " x" + n.Value)));
+            Melty.Pass("synthesized");
         }
 
         /// <summary>The room the game gets (1327): the owner, the mag's name, Meseta, form, level and stats.</summary>

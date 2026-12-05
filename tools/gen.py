@@ -678,6 +678,19 @@ def gen_room_data():
     for r in ms['rows']:
         out.append('            new Act { Id = %s, Kind = %d, Does = %s },      // %s' % (cs_str(r['id']), r['kind'], cs_str(r['does']), r['purpose']))
     out += ['        };', '    }']
+    sy = load('synthesis.json')
+    out += ['', '    /// <summary>From sheets/synthesis.json: the mag synthesis recipes, from the game xf_BoardParam.nbl (tools/synthesis.py).</summary>',
+            '    public static class Synthesis', '    {',
+            '        public const int SelectKind = %d, MaterialKind = %d, MaterialReplyKind = %d, SuccessPercent = %d;' % (sy['select_kind'], sy['material_kind'], sy['material_reply_kind'], sy['success_percent']),
+            '        public static readonly int[] MakeKinds = { %s }, SelectReplyKinds = { %s };' % (', '.join(str(k) for k in sy['make_kinds']), ', '.join(str(k) for k in sy['select_reply_kinds'])),
+            '        public sealed class Material { public int How, Count; public uint Item; public string Name; }',
+            '        public sealed class Recipe { public string Id, BoardName, Table, ProductName; public uint Board, Product; public int Row, BoardByte, Rate; public Material[] Materials; }',
+            '        public static readonly Recipe[] Recipes =', '        {']
+    for r in sy['rows']:
+        out.append('            new Recipe { Id = %s, Board = 0x%s, BoardName = %s, Table = %s, Row = %d, BoardByte = %d, Product = 0x%s, ProductName = %s, Rate = %d, Materials = new[] { %s } },' % (
+            cs_str(r['id']), r['board'].upper(), cs_str(r['board_name']), cs_str(r['table']), r['row'], r['board_byte'], r['product'].upper(),
+            cs_str(r['product_name']), r['rate'], ', '.join('new Material { How = %d, Item = 0x%s, Name = %s, Count = %d }' % (m['how'], m['item'].upper(), cs_str(m['name']), m['count']) for m in r['materials'])))
+    out += ['        };', '    }']
     mt = load('mag_talk.json')
     out += ['', '    /// <summary>From sheets/mag_talk.json: what the mag says when you pick Talk (Your Room\'s EVENT.p_robo, TalkScript.MagTalk).</summary>',
             '    public static class MagTalk', '    {',

@@ -1,0 +1,53 @@
+"""Writes sheets/synthesis.json's rows from the game's own recipe tables, xf_BoardParam.nbl (dev tool, never shipped).
+The game's synthesis table (823EC130 -> 823EB218) reads <Kind>Param / Output / Material1-4.ynr for the nine board kinds, by the board's
+code[1] - 1 (0D01 WpnKnock ... 0D09 Goods). In each .ynr the rows start at 0x14: Param 5 bytes (board code, its byte 823EBBE8), Output
+0xA4 (4 bytes, then 8 products of 0x14: code, +8 its rate byte 823EBB78), MaterialN 0x44 (u32 kind 823EBE08: 2 = from this table,
+1 = the player's choice; then 8 choices of 8: code, u16 count 823EBC88 / 823EBD60). Names from sheets/item_catalog.json; a product is named
+as its board without '[B] ' (the catalog's 0F01 names belong to other items).
+usage: python -I tools/synthesis.py <xf_BoardParam.nbl>"""
+import json, os, re, struct, subprocess, sys, tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+KINDS = ['WpnKnock', 'WpnShoot', 'WpnTech', 'Shield', 'Consume', 'Material', 'Disk', 'EvoParts', 'Goods']
+
+
+def main(nbl):
+    out = tempfile.mkdtemp()
+    subprocess.run([sys.executable, '-I', os.path.join(HERE, 'nbl.py'), 'dump', nbl, out], check=True, stdout=subprocess.DEVNULL)
+    names = {}
+    for m in re.finditer(r'"item": "([0-9a-f]{8})",\s*"name": "([^"]*)"', open(os.path.join(ROOT, 'sheets', 'item_catalog.json'), encoding='utf-8').read()):
+        names[m.group(1)] = m.group(2)
+    rows = []
+    for k, kind in enumerate(KINDS):
+        tab = lambda n: open(os.path.join(out, kind + n + '.ynr'), 'rb').read()
+        par, outp, mats = tab('Param'), tab('Output'), [tab('Material%d' % i) for i in range(1, 5)]
+        for i in range((len(par) - 0x14) // 5):
+            prow = par[0x14 + i * 5:0x19 + i * 5]
+            board = prow[:4].hex()
+            if not board.startswith('0d') or board not in names:      # a board the item list doesn't have (0D07 / 0D08 rows 0) can't be had
+                continue
+            o = outp[0x14 + i * 0xA4:0x14 + (i + 1) * 0xA4]
+            if len(o) < 0xA4:
+                continue
+            product, rate = o[4:8].hex(), o[12]
+            if product == '00000000':
+                continue
+            materials = []
+            for m in mats:
+                r = m[0x14 + i * 0x44:0x14 + (i + 1) * 0x44]
+                how = struct.unpack_from('>I', r, 0)[0]
+                code, count = r[4:8].hex(), struct.unpack_from('>H', r, 8)[0]
+                materials.append({'how': how, 'item': code, 'name': names.get(code, ''), 'count': count})
+            rows.append({'id': 'synth-' + board, 'board': board, 'board_name': names.get(board, ''), 'table': kind, 'row': i,
+                         'board_byte': prow[4], 'product': product, 'product_name': names.get(board, '').replace('[B] ', '', 1) or names.get(product, ''), 'rate': rate,
+                         'materials': materials})
+    path = os.path.join(ROOT, 'sheets', 'synthesis.json')
+    sheet = json.load(open(path, encoding='utf-8'))
+    sheet['rows'] = rows
+    json.dump(sheet, open(path, 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
+    print(len(rows), 'recipes')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1])
