@@ -234,7 +234,8 @@ namespace PsuServer.Servers
                 SendEquipped(s, o);
             }
             storage.Save(s.Account);
-            SendCards();
+            // no Partner Cards refresh here (2026-12-05): since 0.6.230 the list is the player's own folder, sent when the game asks (1506) or a mag card
+            // changes; refreshing every online player's list (1501 wipes the game's card table) on each enter and leave was in every frozen batch
             Log.Info(s.Conn.Name + " entered " + map.Name + (map.Kind == "room" ? " number " + s.Character.RoomId : "") + " as player " + lid + " of " + (others.Count + 1));
         }
 
@@ -318,13 +319,11 @@ namespace PsuServer.Servers
                     List<Session> still;
                     lock (gate) { if (players.Contains(s)) return; still = players.Where(o => others.Contains(o)).ToList(); }
                     foreach (var o in still) o.Conn.Send(PlayerLeave.Build(o.Lid, gid, o.Gid, gid, lid));
-                    SendCards();
                 });
             }
             else
             {
-                foreach (var o in others) o.Conn.Send(PlayerLeave.Build(o.Lid, s.Gid, o.Gid, s.Gid, s.Lid));
-                SendCards();
+                foreach (var o in others) o.Conn.Send(PlayerLeave.Build(o.Lid, s.Gid, o.Gid, s.Gid, s.Lid));      // only this, as EGS does (send_0204): no card-list refresh
             }
             if (map.Kind == ZoneFiles.MissionKind && others.Count > 0)
                 foreach (var o in others) o.Conn.Send(ZoneLeader.Build(o.Lid, o.Gid, others[0].Lid));
