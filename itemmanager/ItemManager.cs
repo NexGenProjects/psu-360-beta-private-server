@@ -487,7 +487,8 @@ namespace ItemManager
                 var t = Text(Makers[m]);
                 for (int g = 0; g < t.Count; g++)
                     for (int i = 0; i < t[g].Count && i < 256; i++)
-                        Add(string.Format("01{0:X2}{1:X2}{2:X2}", g + 1, i, m), t[g][i], "Weapons", weaponTypes.TryGetValue(g + 1, out var wt) ? wt : "Weapon type " + (g + 1), MakerNames[m] + " (" + Makers[m] + " group " + g + " line " + i + ")");
+                        Add(string.Format("01{0:X2}{1:X2}{2:X2}", g + 1, i, m), t[g][i], g + 1 == 26 || g + 1 == 27 ? "Mags" : "Weapons",
+                            g + 1 == 26 ? "Mags (Pit family)" : g + 1 == 27 ? "Mags (Duke family)" : weaponTypes.TryGetValue(g + 1, out var wt) ? wt : "Weapon type " + (g + 1), MakerNames[m] + " (" + Makers[m] + " group " + g + " line " + i + ")");
             }
             var arts = Text("ItemAbilityText_AE.bin");
             for (int g = 0; g < arts.Count; g++)
@@ -739,7 +740,7 @@ namespace ItemManager
             }
             cats.SelectedIndexChanged += (s, e) => Fill();
             search.TextChanged += (s, e) => Fill();
-            grid.SelectedIndexChanged += (s, e) => { var i = Picked(); if (i != null) { Show(i); if (import != null) import.Enabled = i.Number.Length == 8 && (i.Category == "Weapons" && Items.MoveSetOf(i.Number) is int t && t >= 1 && t <= 25 || IsClothes(i) || ImportForm.IsMag(i)); } };
+            grid.SelectedIndexChanged += (s, e) => { var i = Picked(); if (i != null) { Show(i); if (import != null) import.Enabled = i.Number.Length == 8 && (i.Category == "Weapons" && Items.MoveSetOf(i.Number) is int t && t >= 1 && t <= 25 || IsClothes(i) || ImportForm.IsMag(i)); if (import != null && ImportForm.IsMag(i)) details.Text += "\r\nA PSP mag: press 'Import into the game...' to bring it in, held in the left hand (it attacks like a mechgun or a crossbow, your choice)."; } };
             if (import != null)
                 import.Click += (s, e) =>
                 {
