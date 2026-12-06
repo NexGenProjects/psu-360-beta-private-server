@@ -498,12 +498,66 @@ namespace NpcViewer
             catch (Exception ex) { status.Text = "Can't draw that: " + ex.Message; }
         }
 
+        // ---- a weapon in the hands (the Item Manager's; creator 2026-12-06): each piece is drawn at its weapon bone (R_weapon / L_weapon), posed with the body
+
+        Model weaponRight, weaponLeft;
+
+        /// <summary>Weapon pieces for the hands (xf_ItemWeaponAll.afs IW___ archives: wp_..._r.ynj right, _l.ynj left), in their own bind pose; null for none.</summary>
+        public void SetWeapon(Model right, Model left)
+        {
+            weaponRight = right == null ? null : Posed(right);
+            weaponLeft = left == null ? null : Posed(left);
+            if (IsHandleCreated) Draw();
+        }
+
+        static Model Posed(Model m)
+        {
+            try { var k = Skeleton.Read(m); return k.N > 0 ? k.Pose(m, null, 0) : m; } catch (Exception) { return m; }
+        }
+
+        /// <summary>The body's node for a bone name, from the matched shape's bone list (its own name first, so the list is one short of the nodes).</summary>
+        int NodeOf(string bone)
+        {
+            int i = models.SelectedIndex;
+            if (skel == null || i < 0 || i >= fits.Count || fits[i].S.Bones == null) return -1;
+            var names = fits[i].S.Bones.Split('|').ToList();
+            int k = names.IndexOf(bone);
+            return k < 0 ? -1 : k + Math.Max(0, skel.N - names.Count);
+        }
+
+        Model WithWeapons(Model body)
+        {
+            if (body == null || skel == null || weaponRight == null && weaponLeft == null) return body;
+            var w = skel.World(motion, frame);
+            if (inPlace.Checked && skel.N > 0 && motion != null)
+            {
+                var w0 = skel.World(null, 0);
+                float dx = w[0][3] - w0[0][3], dz = w[0][11] - w0[0][11];
+                for (int i = 0; i < w.Length; i++) { w[i] = (float[])w[i].Clone(); w[i][3] -= dx; w[i][11] -= dz; }
+            }
+            var all = new Model { Textures = new List<Texture>(body.Textures), Cx = body.Cx, Cy = body.Cy, Cz = body.Cz, Radius = body.Radius };
+            all.Tris.AddRange(body.Tris);
+            void Add(Model piece, string bone)
+            {
+                int node = NodeOf(bone);
+                if (piece == null || node < 0 || node >= w.Length) return;
+                var M = w[node];
+                Vtx Move(Vtx v) { var o = v; o.X = M[0] * v.X + M[1] * v.Y + M[2] * v.Z + M[3]; o.Y = M[4] * v.X + M[5] * v.Y + M[6] * v.Z + M[7]; o.Z = M[8] * v.X + M[9] * v.Y + M[10] * v.Z + M[11]; return o; }
+                int at = all.Textures.Count;
+                all.Textures.AddRange(piece.Textures);
+                foreach (var t in piece.Tris) all.Tris.Add(new Tri { A = Move(t.A), B = Move(t.B), C = Move(t.C), Tex = t.Tex >= 0 ? t.Tex + at : -1 });
+            }
+            Add(weaponRight, "R_weapon");
+            Add(weaponLeft, "L_weapon");
+            return all;
+        }
+
         void DrawNow()
         {
             int W = Math.Max(1, view.ClientSize.Width), H = Math.Max(1, view.ClientSize.Height);
             Model posed = null;
             if (bind != null && skel != null)
-                try { posed = skel.Pose(bind, motion, frame, inPlace.Checked); } catch (Exception) { posed = bind; }
+                try { posed = WithWeapons(skel.Pose(bind, motion, frame, inPlace.Checked)); } catch (Exception) { posed = bind; }
             var bmp = Render.Picture(posed, W, H, yaw, pitch, zoom);
             var old = view.Image;
             view.Image = bmp;

@@ -46,7 +46,12 @@ namespace ItemManager
                 bool female = args.Length > 4;
                 string pickFile = mine.FirstOrDefault(f => f.Contains(female ? "_W" : "_M")) ?? mine.FirstOrDefault(f => f.Contains("_C")) ?? mine[0];
                 Console.WriteLine("moves: " + string.Join(", ", mine) + " -> " + pickFile);
-                var form = new NpcViewer.AnimForm(data, pickFile, args.Length > 5 ? args[5] : "act0", new[] { Items.MovesFolder }) { Shot = args[2] };
+                string first = args.Length > 5 ? args[5] : Items.FirstMoveOf(args[1].ToUpperInvariant()) ?? "act0";
+                Console.WriteLine("first move " + first + (Items.HasMove(pickFile, first) ? "" : " (not there)"));
+                var form = new NpcViewer.AnimForm(data, pickFile, first, new[] { Items.MovesFolder }) { Shot = args[2] };
+                var wp = Items.WeaponModel(data, args[1].ToUpperInvariant());
+                Console.WriteLine("weapon model " + (wp.File ?? "none") + (wp.Left != null ? " (both hands)" : ""));
+                form.SetWeapon(wp.Right, wp.Left);
                 Application.Run(form);
                 Console.WriteLine(form.StatusText);
                 return 0;
@@ -175,6 +180,57 @@ namespace ItemManager
             if (number.Length != 8 || !int.TryParse(number.Substring(0, 2), System.Globalization.NumberStyles.HexNumber, null, out int kind)
                 || !int.TryParse(number.Substring(2, 2), System.Globalization.NumberStyles.HexNumber, null, out int type)) return 0;
             switch (kind) { case 1: case 4: return type; case 5: return 0x0D + type; case 6: return 24; default: return 0; }
+        }
+
+        /// <summary>
+        /// The move an item starts on: a weapon its normal combo (act0); a skill disk (04 type art) its art's set, act&lt;art + 1&gt; (the beta's own pairing:
+        /// sword 01 Gravity Break act2_st, 04 Tornado Break act5_ci; saber 06 Rising Strike act7_up; spear 00 Dus Daggas act1_wu, 04 Dus Robado act5_ci);
+        /// a bullet its gun's shot (act0); a technic none.
+        /// </summary>
+        public static string FirstMoveOf(string number)
+        {
+            if (number.Length != 8) return null;
+            int kind = Convert.ToInt32(number.Substring(0, 2), 16), art = Convert.ToInt32(number.Substring(4, 2), 16);
+            return kind == 4 ? "act" + (art + 1) + "_" : kind == 1 || kind == 5 ? "act0" : null;
+        }
+
+        /// <summary>Whether a move archive holds a move (by part of its name).</summary>
+        public static bool HasMove(string file, string move)
+        {
+            try { return move != null && Nbl.Read(File.ReadAllBytes(Path.Combine(MovesFolder, file))).Files.Any(f => f.Name.Contains(move)); } catch (Exception) { return false; }
+        }
+
+        static byte[] weaponsAfs; static string weaponsFrom;
+        /// <summary>
+        /// The weapon's model: DATA/xf_ItemWeaponAll.afs holds IW___&lt;type&gt;_&lt;maker&gt;_&lt;model&gt;.nbl (583), each with the piece for the right hand
+        /// (wp_..._r.ynj) and for twin weapons the left (_l). A weapon 01 TT II MM is read as type TT, maker MM + 1, model II + 1 (the nearest of that type
+        /// when that one isn't there); a disk or bullet shows its weapon type's first model.
+        /// </summary>
+        public static (NpcViewer.Model Right, NpcViewer.Model Left, string File) WeaponModel(string data, string number)
+        {
+            string afs = Path.Combine(data, "xf_ItemWeaponAll.afs");
+            if (!File.Exists(afs) || number.Length != 8) return (null, null, null);
+            if (weaponsFrom != afs) { weaponsAfs = File.ReadAllBytes(afs); weaponsFrom = afs; }
+            var all = Afs.Read(weaponsAfs);
+            int kind = Convert.ToInt32(number.Substring(0, 2), 16), type = MoveSetOf(number);
+            if (type == 0) return (null, null, null);
+            string prefix = "IW___" + type.ToString("00") + "_";
+            string want = kind == 1 ? prefix + (Convert.ToInt32(number.Substring(6, 2), 16) % 64 + 1) + "_" + (Convert.ToInt32(number.Substring(4, 2), 16) + 1).ToString("00") + ".nbl" : null;
+            var hit = all.FirstOrDefault(e => e.Name == want);
+            if (hit.Name == null) hit = all.FirstOrDefault(e => e.Name.StartsWith(prefix));
+            if (hit.Name == null) return (null, null, null);
+            var bytes = new byte[hit.Size];
+            Array.Copy(weaponsAfs, hit.Off, bytes, 0, hit.Size);
+            var nbl = Nbl.Read(bytes);
+            var tex = NpcViewer.Model.LoadTextures(bytes, nbl.Key);
+            NpcViewer.Model Piece(Func<string, bool> pick)
+            {
+                var fj = nbl.Files.FirstOrDefault(f => f.Name.EndsWith(".ynj") && pick(f.Name));
+                return fj == null ? null : NpcViewer.Model.LoadShape(nbl, fj, NpcViewer.Model.TexList(nbl, fj.Name), tex);
+            }
+            var right = Piece(n => !n.EndsWith("_l.ynj"));
+            var left = Piece(n => n.EndsWith("_l.ynj"));
+            return (right, left, hit.Name);
         }
 
         // ---- the PSP's items (Phantasy Star Portable 2 Infinity, from the DLC Importer's DATA/DLC-PSP)
@@ -457,9 +513,14 @@ namespace ItemManager
                         bool female = body.SelectedIndex == 1;
                         string pickFile = mine.FirstOrDefault(f => f.Contains(female ? "_W" : "_M")) ?? mine.FirstOrDefault(f => f.Contains("_C")) ?? mine[0];
                         if (female && !pickFile.Contains("_W") && mine.Count > 1 && pickFile == mine[0]) pickFile = mine[1];      // a cut name: the second of the two is the female's
-                        var form = new NpcViewer.AnimForm(data, pickFile, "act0", new[] { Items.MovesFolder });
-                        form.Text = "Animations: " + i.Name + " (" + i.Type + ", " + Path.GetFileNameWithoutExtension(pickFile).Replace("moves_", "") + ")";
+                        string first = Items.FirstMoveOf(i.Number);
+                        bool has = first == null || Items.HasMove(pickFile, first);
+                        var form = new NpcViewer.AnimForm(data, pickFile, has ? first : "act0", new[] { Items.MovesFolder });
+                        var wp = Items.WeaponModel(data, i.Number);
+                        form.Text = "Animations: " + i.Name + " (" + i.Type + ", " + Path.GetFileNameWithoutExtension(pickFile).Replace("moves_", "") + (wp.File != null ? ", " + wp.File.Replace(".nbl", "") : "") + ")";
+                        form.Shown += (s2, e3) => form.SetWeapon(wp.Right, wp.Left);
                         form.Show(this);
+                        details.Text = i.Name + ": " + (first != null && first.StartsWith("act") && first != "act0" ? (has ? "its move set " + first.TrimEnd('_') + " is picked." : "its move set (" + first.TrimEnd('_') + ") isn't in the beta's files, so its weapon's normal combo is shown.") : "its weapon's moves.");
                     }
                     catch (Exception ex) { details.Text = "Couldn't open the animations: " + ex.Message; }
                     finally { Cursor = Cursors.Default; }
