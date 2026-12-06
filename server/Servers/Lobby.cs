@@ -1381,8 +1381,9 @@ namespace PsuServer.Servers
                 var job = JobOf(s.Character, slot);
                 int place = job?.Place ?? PlaceOf(s, slot, recipe);
                 ushort state = (ushort)((job != null ? 1 : 0) + (recipe != null && recipe.Materials.Any(m => m.How == 1) ? 10 : 0));      // 823E8EC0: synthesizing, +10 a [???] slot
-                s.Conn.Send(SynthSlot.Build(s.Lid, s.Gid, SynthBoardKind, slot, state, (ushort)(block != null && recipe == null ? 1 : 0), 0, block ?? none, 0,
-                    (ushort)(recipe?.BoardByte ?? 0), 0, BoardName(block)));
+                var (usedNow, usesAll) = recipe == null ? (0, 0) : BoardUses(s.Character, slot, recipe);
+                s.Conn.Send(SynthSlot.Build(s.Lid, s.Gid, SynthBoardKind, slot, state, (ushort)(block != null && recipe == null ? 1 : 0), 0, block ?? none, (ushort)usedNow,
+                    (ushort)usesAll, 0, BoardName(block)));      // +0x5C used, +0x5E all the slot's uses (client +0x190 / +0x192): over 1 the window asks 'How many do you want to synthesize?' (82375B50 state 3)
                 s.Conn.Send(SynthSlot.Build(s.Lid, s.Gid, SynthSlotKind, slot, (ushort)(recipe == null ? 0 : Synthesis.SuccessPercent), (ushort)(job?.Count ?? 0), (uint)(job == null ? 0 : job.MinutesLeft),
                     recipe == null ? none : BagFile.ItemBlock(0, OutputOf(recipe, place).Product, 1), 0, (ushort)(short)(recipe == null ? 0 : Makeable(s.Character, recipe, slot, stored, place)), 0, new byte[NameBytes]));
                 s.Conn.Send(TakeRoom(s, slot, recipe, job, stored));
@@ -1525,6 +1526,18 @@ namespace PsuServer.Servers
             if (Synthesis.BoardsKept) return MakeCap;
             int used = slot >= 0 && slot < c.MagBoardsUsed.Length ? c.MagBoardsUsed[slot] : 0;
             return r.BoardByte * BoardCount(BoardIn(c, slot)) - used;
+        }
+
+        /// <summary>
+        /// A slot's uses for the window (131B kind 0 +0x5C / +0x5E): those spent and all its boards' (board_byte x the stack). Creator 2026-12-05: 'make it where we can
+        /// make multiple grinders at a time for the number of boards that we have and have it ask': the game asks how many only when all the uses are over 1, and
+        /// offers up to Makeable (131B kind 2 +0x5E). boards_kept: the cap.
+        /// </summary>
+        static (int Used, int All) BoardUses(Character c, int slot, Synthesis.Recipe r)
+        {
+            if (Synthesis.BoardsKept) return (0, MakeCap);
+            int used = slot >= 0 && slot < c.MagBoardsUsed.Length ? c.MagBoardsUsed[slot] : 0;
+            return (used, Math.Min(ushort.MaxValue, r.BoardByte * BoardCount(BoardIn(c, slot))));
         }
 
         /// <summary>Spends n uses of a slot's boards: a board off the stack for each board_byte uses, the slot empty when none is left. Says what became of it.</summary>
