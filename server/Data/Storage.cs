@@ -158,6 +158,8 @@ namespace PsuServer.Data
             finally
             {
                 string devDir = Path.Combine(Directory.Exists(s.GameDir ?? "") ? s.GameDir : s.DataDir, DevFolder);
+                try { ReadItemEdits(devDir); }      // the Item Manager's changes (dev/Item Edits.json), before the item list is written
+                catch (Exception e) { Log.Warn("item edits: dev/" + ItemEditsFile + " was not read (" + e.Message + ")"); }
                 try { WriteAllItems(devDir); }      // the game folder, where the host looks (creator 2026-11-10)
                 catch (Exception e) { Log.Warn("all items: the dev folder's item list was not written (" + e.Message + ")"); }       // a reference only, never worth stopping the server over
                 try { WriteMusic(devDir); }
@@ -335,6 +337,34 @@ namespace PsuServer.Data
         }
 
         static string UnusedId(uint code) { return "unused-" + code.ToString("x8"); }
+
+        const string ItemEditsFile = "Item Edits.json";
+        /// <summary>The Item Manager's edits by item code: a new name (the server's own lists and logs; the game shows its own text), shop price, sell price.</summary>
+        static readonly Dictionary<uint, (string Name, int? Price, int? Sell)> itemEdits = new Dictionary<uint, (string, int?, int?)>();
+
+        /// <summary>
+        /// dev/Item Edits.json (creator 2026-12-05: 'Editing items from the tool'): [{item, name?, price?, sell?}], written by the Item Manager. Applied at
+        /// start to the item catalog (dev/All Items.json shows them), the sell prices the server tells the game (BagFile detail, selling) and every shop's
+        /// price for that item (ShopItems), over the database's own.
+        /// </summary>
+        void ReadItemEdits(string devDir)
+        {
+            itemEdits.Clear();
+            string f = Path.Combine(devDir, ItemEditsFile);
+            if (!File.Exists(f)) return;
+            var rows = (object[])new System.Web.Script.Serialization.JavaScriptSerializer().DeserializeObject(File.ReadAllText(f));
+            foreach (var r in rows.OfType<Dictionary<string, object>>())
+            {
+                if (!r.TryGetValue("item", out var it) || !uint.TryParse(Convert.ToString(it), System.Globalization.NumberStyles.HexNumber, null, out uint code)) continue;
+                string name = r.TryGetValue("name", out var n) && n != null && Convert.ToString(n).Trim().Length > 0 ? Convert.ToString(n).Trim() : null;
+                int? price = r.TryGetValue("price", out var pr) && pr != null ? Math.Max(0, Convert.ToInt32(pr)) : (int?)null;
+                int? sell = r.TryGetValue("sell", out var se) && se != null ? Math.Max(0, Convert.ToInt32(se)) : (int?)null;
+                itemEdits[code] = (name, price, sell);
+                foreach (var c in Shops.Catalog.Where(x => x.Code == code)) { if (name != null) c.Name = name; if (price != null) c.Price = price.Value; if (sell != null) c.Sell = sell.Value; }
+                foreach (var v in Shops.Values.Where(x => x.Code == (code & 0xFFFFFF3F))) { if (price != null) v.Price = price.Value; if (sell != null) v.Sell = sell.Value; }
+            }
+            Log.Info("item edits: " + itemEdits.Count + " item(s) changed by the Item Manager (dev/" + ItemEditsFile + ")");
+        }
 
         const string DevFolder = "dev", AllItemsFile = "All Items.json", MusicFile = "Music.json", NpcsFile = "NPCs.json", MapsFile = "Maps.json";
 
@@ -1479,6 +1509,7 @@ namespace PsuServer.Data
                 }
             }
             BagFile.Sells(rows);
+            foreach (var i in rows) if (itemEdits.TryGetValue(i.Code, out var ed) && ed.Price != null) i.Price = ed.Price.Value;      // the Item Manager's price
             return rows.OrderBy(i => i.Order).ToList();
         }
 

@@ -212,10 +212,13 @@ namespace NpcViewer
         public List<(Archive A, Shape S)> ModelsFor(Archive a)
         {
             var hits = new List<(Archive, Shape)>();
-            if (a.Bones.Count > 0)
+            var bones = a.Bones;
+            if (bones.Count == 0 && (a.FirstMotion ?? "").StartsWith("pm"))      // a player's moves (xf_PlyMotActDat, no .yna): the player's bones, as ga_PlyCommon's pl_mua / pl_wua
+                bones = Archives.FirstOrDefault(x => x.Shapes.Any(s => s.Name.StartsWith("pl_mua_") && s.Bones != null))?.Shapes.Where(s => s.Name.StartsWith("pl_") && s.Bones != null).Select(s => s.Bones).Distinct().ToList() ?? bones;
+            if (bones.Count > 0)
                 foreach (var x in Archives)
                     foreach (var s in x.Shapes)
-                        if (s.Bones != null && a.Bones.Contains(s.Bones)) hits.Add((x, s));
+                        if (s.Bones != null && bones.Contains(s.Bones)) hits.Add((x, s));
             foreach (var s in a.Shapes) if (!hits.Any(h => h.Item1 == a && h.Item2 == s)) hits.Add((a, s));
             bool psp = IsPsp(a.Path);
             return hits.OrderByDescending(h => IsPsp(h.Item1.Path) == psp ? 1 : 0).ThenByDescending(h => h.Item2.Size).ToList();
@@ -272,9 +275,12 @@ namespace NpcViewer
 
         public string WalkLog;            // --anim-walk <out.txt>: every file of both lists, its models and animations, each failure written down (dev check)
 
-        public AnimForm(string dataDir, string pick = null, string move = null)
+        readonly string[] extraRoots;      // more folders to look through (the Item Manager's player moves, taken out of xf_PlyMotActDat.afs)
+
+        public AnimForm(string dataDir, string pick = null, string move = null, string[] extraRoots = null)
         {
             this.dataDir = dataDir;
+            this.extraRoots = extraRoots ?? new string[0];
             Text = "Animations: Xbox 360 beta and imported PSP enemies";
             Width = 1200; Height = 760;
             StartPosition = FormStartPosition.CenterScreen;
@@ -338,7 +344,7 @@ namespace NpcViewer
         async void Start(string pick, string move)
         {
             status.Text = "Looking for animations (the first time takes a minute or two)...";
-            var roots = new[] { dataDir };
+            var roots = new[] { dataDir }.Concat(extraRoots).ToArray();
             try { index = await System.Threading.Tasks.Task.Run(() => AnimIndex.Build(roots, t => { try { if (IsHandleCreated && !IsDisposed) BeginInvoke((Action)(() => status.Text = t)); } catch (Exception) { } })); }
             catch (Exception ex) { if (!IsDisposed) status.Text = "Couldn't look through the game files: " + ex.Message; return; }
             if (IsDisposed) return;     // closed while it was looking
@@ -347,6 +353,7 @@ namespace NpcViewer
             source.SelectedIndex = pick != null && pick.IndexOf("DLC-PSP", StringComparison.OrdinalIgnoreCase) >= 0 ? 1 : 0;
             if (pick != null)
             {
+                if (extraRoots.Length > 0) search.Text = Path.GetFileNameWithoutExtension(pick);      // the Item Manager's pick: its weapon's moves only
                 var row = archives.Items.Cast<Row>().FirstOrDefault(r => r.A.Path.EndsWith(pick.Replace('/', '\\'), StringComparison.OrdinalIgnoreCase) || Path.GetFileName(r.A.Path) == pick);
                 if (row != null) archives.SelectedItem = row;
             }

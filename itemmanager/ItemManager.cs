@@ -37,6 +37,20 @@ namespace ItemManager
             }
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            if (args.Length >= 3 && args[0] == "--anim")      // dev check: --anim <item number> <out.png> [game folder] [female]: a picture of its animation window
+            {
+                string root = args.Length > 3 ? args[3] : Items.GameFolder(AppDomain.CurrentDomain.BaseDirectory);
+                string data = Items.DataFolder(root);
+                var files = Items.TakeOutMoves(data);
+                var mine = files[Items.MoveSetOf(args[1].ToUpperInvariant())];
+                bool female = args.Length > 4;
+                string pickFile = mine.FirstOrDefault(f => f.Contains(female ? "_W" : "_M")) ?? mine.FirstOrDefault(f => f.Contains("_C")) ?? mine[0];
+                Console.WriteLine("moves: " + string.Join(", ", mine) + " -> " + pickFile);
+                var form = new NpcViewer.AnimForm(data, pickFile, args.Length > 5 ? args[5] : "act0", new[] { Items.MovesFolder }) { Shot = args[2] };
+                Application.Run(form);
+                Console.WriteLine(form.StatusText);
+                return 0;
+            }
             Application.Run(new ManagerForm());
             return 0;
         }
@@ -46,6 +60,7 @@ namespace ItemManager
     {
         public string Number = "", Name = "", Category = "", Type = "", UsedIn = "", Where = "";
         public int Price, Sell, Order;
+        public bool Edited;
     }
 
     static class Items
@@ -72,6 +87,94 @@ namespace ItemManager
                 list.Add(new Item { Number = S("item").ToUpperInvariant(), Name = S("name"), Category = S("category"), Type = S("type"), Price = N("price"), Sell = N("sell"), Order = N("orderInGame"), UsedIn = used, Where = "Xbox 360 beta" });
             }
             return list;
+        }
+
+        // ---- edits (dev/Item Edits.json: the private server reads it at start)
+
+        public sealed class Edit { public string item, name; public int? price, sell; }
+        public static string EditsFile(string game) => Path.Combine(game, "dev", "Item Edits.json");
+
+        public static Dictionary<string, Edit> ReadEdits(string game)
+        {
+            var f = EditsFile(game);
+            var all = new Dictionary<string, Edit>(StringComparer.OrdinalIgnoreCase);
+            if (!File.Exists(f)) return all;
+            foreach (var e in new JavaScriptSerializer().Deserialize<List<Edit>>(File.ReadAllText(f)) ?? new List<Edit>())
+                if (!string.IsNullOrEmpty(e.item)) all[e.item.ToUpperInvariant()] = e;
+            return all;
+        }
+
+        public static void WriteEdits(string game, Dictionary<string, Edit> edits)
+        {
+            var sb = new StringBuilder("[" + Environment.NewLine);
+            var rows = edits.Values.OrderBy(e => e.item).ToList();
+            var js = new JavaScriptSerializer();
+            for (int i = 0; i < rows.Count; i++)
+                sb.Append("  ").Append(js.Serialize(rows[i])).Append(i + 1 < rows.Count ? "," : "").Append(Environment.NewLine);
+            sb.Append("]").Append(Environment.NewLine);
+            File.WriteAllText(EditsFile(game), sb.ToString());
+        }
+
+        /// <summary>Puts the edits over the list (what the server will use after its next start).</summary>
+        public static void Overlay(List<Item> items, Dictionary<string, Edit> edits)
+        {
+            foreach (var i in items)
+                if (edits.TryGetValue(i.Number, out var e))
+                {
+                    if (!string.IsNullOrEmpty(e.name)) i.Name = e.name;
+                    if (e.price != null) i.Price = e.price.Value;
+                    if (e.sell != null) i.Sell = e.sell.Value;
+                    i.Edited = true;
+                }
+        }
+
+        // ---- the player's moves: DATA/xf_PlyMotActDat.afs, one archive per weapon type (male / female, or common), taken out into a folder of
+        // their own so the NPC Model Viewer's animation window can play them on models with the player's bones
+
+        /// <summary>The game's DATA folder (the one with xf_PlyMotActDat.afs), never a DLC Importer copy.</summary>
+        public static string DataFolder(string game)
+        {
+            const string marker = "xf_PlyMotActDat.afs";
+            if (File.Exists(Path.Combine(game, marker))) return game;
+            try
+            {
+                var hit = Directory.EnumerateFiles(game, marker, SearchOption.AllDirectories)
+                    .Where(f => !f.Contains(Path.DirectorySeparatorChar + "DLC Importer" + Path.DirectorySeparatorChar)).OrderBy(f => f.Length).FirstOrDefault();
+                return hit == null ? null : Path.GetDirectoryName(hit);
+            }
+            catch (Exception) { return null; }
+        }
+
+        public static string MovesFolder => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PSUPrivateServer", "item-manager", "moves");
+
+        /// <summary>Takes every archive out of xf_PlyMotActDat.afs (once; again when the AFS changes). Returns the file names by their number.</summary>
+        public static Dictionary<int, List<string>> TakeOutMoves(string data)
+        {
+            string afs = Path.Combine(data, "xf_PlyMotActDat.afs"), dir = MovesFolder;
+            Directory.CreateDirectory(dir);
+            var d = File.ReadAllBytes(afs);
+            var found = new Dictionary<int, List<string>>();
+            foreach (var (off, size, name) in Afs.Read(d))
+            {
+                string stem = name.StartsWith("xf_PlyMotActDat_") ? name.Substring(16) : name;
+                int dot = stem.IndexOf('.'); if (dot >= 0) stem = stem.Substring(0, dot);
+                if (!int.TryParse(stem.Split('_')[0], out int number)) continue;
+                string file = Path.Combine(dir, "moves_" + stem + ".nbl");
+                for (int k = 2; found.Values.Any(l => l.Contains(Path.GetFileName(file))); k++) file = Path.Combine(dir, "moves_" + stem + "_" + k + ".nbl");      // the AFS cuts names at 32 letters: 04_DK_DOUBLESABE twice
+                if (!File.Exists(file) || new FileInfo(file).Length != size) { var b = new byte[size]; Array.Copy(d, off, b, 0, size); File.WriteAllBytes(file, b); }
+                if (!found.TryGetValue(number, out var l)) found[number] = l = new List<string>();
+                l.Add(Path.GetFileName(file));
+            }
+            return found;
+        }
+
+        /// <summary>The move set an item uses: a weapon's by its type (code byte 2 = the file's number: 01 swords ... 25 wands); a skill disk's (04)
+        /// its weapon's; a bullet's (05) its gun's (0x0D + byte 2); a technic's (06) the rod's.</summary>
+        public static int MoveSetOf(string number)
+        {
+            if (number.Length != 8 || !int.TryParse(number.Substring(0, 2), System.Globalization.NumberStyles.HexNumber, null, out int kind)
+                || !int.TryParse(number.Substring(2, 2), System.Globalization.NumberStyles.HexNumber, null, out int type)) return 0;
+            switch (kind) { case 1: case 4: return type; case 5: return 0x0D + type; case 6: return 24; default: return 0; }
         }
 
         // ---- the PSP's items (Phantasy Star Portable 2 Infinity, from the DLC Importer's DATA/DLC-PSP)
@@ -200,13 +303,14 @@ namespace ItemManager
         static readonly Color Back = Color.FromArgb(30, 30, 36), PanelBack = Color.FromArgb(42, 42, 50), Ink = Color.FromArgb(220, 220, 230), Accent = Color.FromArgb(255, 160, 60);
 
         string game;
+        Dictionary<string, Items.Edit> edits = new Dictionary<string, Items.Edit>(StringComparer.OrdinalIgnoreCase);
         readonly TabControl tabs = new TabControl { Dock = DockStyle.Fill };
         readonly Label status = new Label { Dock = DockStyle.Bottom, Height = 26, Padding = new Padding(6, 4, 6, 0) };
 
         public ManagerForm()
         {
             Text = "Item Manager";
-            Width = 1200; Height = 760;
+            Width = 1240; Height = 800;
             BackColor = Back; ForeColor = Ink; Font = new Font("Segoe UI", 9.5f);
             game = Items.GameFolder(AppDomain.CurrentDomain.BaseDirectory);
             var top = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 38, Padding = new Padding(4) };
@@ -228,7 +332,8 @@ namespace ItemManager
             tabs.TabPages.Clear();
             var notes = new List<string>();
             List<Item> mine = new List<Item>(), psp = new List<Item>();
-            try { mine = Items.Game(game, out _); Items.gameItems = mine; notes.Add(mine.Count + " game items"); }
+            try { edits = Items.ReadEdits(game); } catch (Exception e) { notes.Add("edits: " + e.Message); }
+            try { mine = Items.Game(game, out _); Items.gameItems = mine; Items.Overlay(mine, edits); notes.Add(mine.Count + " game items" + (edits.Count > 0 ? " (" + edits.Count + " edited)" : "")); }
             catch (Exception e) { notes.Add("game items: " + e.Message); }
             try { psp = Items.Psp(game, out _); notes.Add(psp.Count + " PSP items"); }
             catch (Exception e) { notes.Add("PSP items: " + e.Message); }
@@ -238,7 +343,8 @@ namespace ItemManager
             status.Text = string.Join("   ·   ", notes) + "   ·   " + game;
         }
 
-        /// <summary>One list: categories on the left, a search box, the items with their numbers, and the picked item's details.</summary>
+        /// <summary>One list: categories on the left, a search box, the items with their numbers, the picked item's details; for the game's own items
+        /// also its edits (name, price, sell: saved to dev/Item Edits.json, used by the private server from its next start) and its animations.</summary>
         TabPage Page(string title, List<Item> items, bool game)
         {
             var page = new TabPage(title) { BackColor = Back, ForeColor = Ink };
@@ -249,45 +355,116 @@ namespace ItemManager
             grid.Columns.Add("Number", 90); grid.Columns.Add("Name", 230); grid.Columns.Add("Category", 130); grid.Columns.Add("Type", 140);
             if (game) { grid.Columns.Add("Price", 70, HorizontalAlignment.Right); grid.Columns.Add("Sell", 70, HorizontalAlignment.Right); grid.Columns.Add("Sold / dropped at", 320); }
             else grid.Columns.Add("Where in the PSP files", 380);
-            var details = new TextBox { Dock = DockStyle.Bottom, Height = 110, Multiline = true, ReadOnly = true, BackColor = Back, ForeColor = Accent, BorderStyle = BorderStyle.None, ScrollBars = ScrollBars.Vertical };
-            var copy = Button("Copy number"); copy.Dock = DockStyle.Bottom;
+            var details = new TextBox { Dock = DockStyle.Bottom, Height = 90, Multiline = true, ReadOnly = true, BackColor = Back, ForeColor = Accent, BorderStyle = BorderStyle.None, ScrollBars = ScrollBars.Vertical };
+            var bar = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = 40, Padding = new Padding(0, 4, 0, 0) };
+            var copy = Button("Copy number");
+            bar.Controls.Add(copy);
+            TextBox nameBox = null, priceBox = null, sellBox = null;
+            Button save = null, undo = null, moves = null;
+            ComboBox body = null;
+            if (game)
+            {
+                TextBox Box(int w) => new TextBox { Width = w, BackColor = PanelBack, ForeColor = Ink, BorderStyle = BorderStyle.FixedSingle };
+                Label L(string t) => new Label { Text = t, AutoSize = true, Padding = new Padding(8, 6, 0, 0) };
+                nameBox = Box(200); priceBox = Box(80); sellBox = Box(80);
+                save = Button("Save change"); undo = Button("Undo change");
+                moves = Button("Play animations"); body = new ComboBox { Width = 90, DropDownStyle = ComboBoxStyle.DropDownList, BackColor = PanelBack, ForeColor = Ink };
+                body.Items.AddRange(new object[] { "Male", "Female" }); body.SelectedIndex = 0;
+                bar.Controls.AddRange(new Control[] { L("Name:"), nameBox, L("Price:"), priceBox, L("Sell:"), sellBox, save, undo, L("   "), moves, body });
+            }
             var right = new Panel { Dock = DockStyle.Fill, Padding = new Padding(6, 0, 0, 0) };
-            right.Controls.Add(grid); right.Controls.Add(search); right.Controls.Add(hint); right.Controls.Add(details); right.Controls.Add(copy);
+            right.Controls.Add(grid); right.Controls.Add(search); right.Controls.Add(hint); right.Controls.Add(details); right.Controls.Add(bar);
             page.Controls.Add(right); page.Controls.Add(cats);
             cats.Items.Add("All (" + items.Count + ")");
             foreach (var g in items.GroupBy(i => i.Category).OrderBy(g => g.Key)) cats.Items.Add(g.Key + " (" + g.Count() + ")");
-            List<Item> shown = items;
+            ListViewItem Row(Item i)
+            {
+                var row = new ListViewItem(i.Number.Length > 0 ? i.Number : "-");
+                row.SubItems.Add(i.Name + (i.Edited ? "  *" : "")); row.SubItems.Add(i.Category); row.SubItems.Add(i.Type);
+                if (game) { row.SubItems.Add(i.Price.ToString("N0")); row.SubItems.Add(i.Sell.ToString("N0")); row.SubItems.Add(i.UsedIn); }
+                else row.SubItems.Add(i.Where);
+                if (i.Edited) row.ForeColor = Accent;
+                row.Tag = i;
+                return row;
+            }
             void Fill()
             {
                 string cat = cats.SelectedIndex > 0 ? ((string)cats.SelectedItem).Substring(0, ((string)cats.SelectedItem).LastIndexOf(" (")) : null;
                 string q = search.Text.Trim();
-                shown = items.Where(i => (cat == null || i.Category == cat) && (q.Length == 0 || i.Name.IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0
+                var shown = items.Where(i => (cat == null || i.Category == cat) && (q.Length == 0 || i.Name.IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0
                     || i.Number.IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0 || i.Type.IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0)).OrderBy(i => i.Order).ToList();
                 grid.BeginUpdate();
                 grid.Items.Clear();
-                foreach (var i in shown)
-                {
-                    var row = new ListViewItem(i.Number.Length > 0 ? i.Number : "-");
-                    row.SubItems.Add(i.Name); row.SubItems.Add(i.Category); row.SubItems.Add(i.Type);
-                    if (game) { row.SubItems.Add(i.Price.ToString("N0")); row.SubItems.Add(i.Sell.ToString("N0")); row.SubItems.Add(i.UsedIn); }
-                    else row.SubItems.Add(i.Where);
-                    row.Tag = i;
-                    grid.Items.Add(row);
-                }
+                foreach (var i in shown) grid.Items.Add(Row(i));
                 grid.EndUpdate();
-                details.Text = shown.Count + " shown";
+                details.Text = shown.Count + " shown" + (game ? ".  Pick an item to change its name, price or sell price, or to play its animations." : "");
+            }
+            Item Picked() => grid.SelectedItems.Count > 0 ? (Item)grid.SelectedItems[0].Tag : null;
+            void Show(Item i)
+            {
+                details.Text = i.Name + "\r\nNumber: " + (i.Number.Length > 0 ? i.Number : "(none in the 360 numbering)") + "    Category: " + i.Category + "    Type: " + i.Type
+                    + (game ? "\r\nPrice: " + i.Price.ToString("N0") + " Meseta    Sells for: " + i.Sell.ToString("N0") + (i.Edited ? "    (edited: the server uses this from its next start)" : "")
+                            + "\r\nSold / dropped at: " + (i.UsedIn.Length > 0 ? i.UsedIn : "nowhere yet")
+                            + (Items.MoveSetOf(i.Number) > 0 ? "\r\nAnimations: its weapon type's moves (normal combo act0, photon art sets act1-act7)" : "")
+                            : "\r\nFrom: " + i.Where + "\r\n(The number is the one this item would have in the 360 game's numbering.)");
+                if (game) { nameBox.Text = i.Name; priceBox.Text = i.Price.ToString(); sellBox.Text = i.Sell.ToString(); moves.Enabled = Items.MoveSetOf(i.Number) > 0; }
             }
             cats.SelectedIndexChanged += (s, e) => Fill();
             search.TextChanged += (s, e) => Fill();
-            grid.SelectedIndexChanged += (s, e) =>
+            grid.SelectedIndexChanged += (s, e) => { var i = Picked(); if (i != null) Show(i); };
+            copy.Click += (s, e) => { var i = Picked(); if (i != null && i.Number.Length > 0) Clipboard.SetText(i.Number); };
+            if (game)
             {
-                if (grid.SelectedItems.Count == 0) return;
-                var i = (Item)grid.SelectedItems[0].Tag;
-                details.Text = i.Name + "\r\nNumber: " + (i.Number.Length > 0 ? i.Number : "(none in the 360 numbering)") + "    Category: " + i.Category + "    Type: " + i.Type
-                    + (game ? "\r\nPrice: " + i.Price.ToString("N0") + " Meseta    Sells for: " + i.Sell.ToString("N0") + "\r\nSold / dropped at: " + (i.UsedIn.Length > 0 ? i.UsedIn : "nowhere yet")
-                            : "\r\nFrom: " + i.Where + "\r\n(The number is the one this item would have in the 360 game's numbering.)");
-            };
-            copy.Click += (s, e) => { if (grid.SelectedItems.Count > 0) Clipboard.SetText(((Item)grid.SelectedItems[0].Tag).Number); };
+                save.Click += (s, e) =>
+                {
+                    var i = Picked();
+                    if (i == null) return;
+                    if (!int.TryParse(priceBox.Text.Replace(",", ""), out int price) || price < 0 || !int.TryParse(sellBox.Text.Replace(",", ""), out int sell) || sell < 0)
+                    { details.Text = "Price and sell price must be whole numbers (0 or more)."; return; }
+                    var e2 = edits.TryGetValue(i.Number, out var had) ? had : new Items.Edit { item = i.Number };
+                    e2.name = nameBox.Text.Trim().Length > 0 && nameBox.Text.Trim() != i.Name ? nameBox.Text.Trim() : e2.name;
+                    e2.price = price; e2.sell = sell;
+                    edits[i.Number] = e2;
+                    try { Items.WriteEdits(this.game, edits); }
+                    catch (Exception ex) { details.Text = "Couldn't save: " + ex.Message; return; }
+                    if (e2.name != null) i.Name = e2.name;
+                    i.Price = price; i.Sell = sell; i.Edited = true;
+                    grid.SelectedItems[0].SubItems[1].Text = i.Name + "  *"; grid.SelectedItems[0].SubItems[4].Text = price.ToString("N0"); grid.SelectedItems[0].SubItems[5].Text = sell.ToString("N0");
+                    grid.SelectedItems[0].ForeColor = Accent;
+                    Show(i);
+                    status.Text = "Saved to dev\\Item Edits.json. The private server uses it from its next start (prices in every shop, sell price).";
+                };
+                undo.Click += (s, e) =>
+                {
+                    var i = Picked();
+                    if (i == null || !edits.Remove(i.Number)) return;
+                    try { Items.WriteEdits(this.game, edits); } catch (Exception ex) { details.Text = "Couldn't save: " + ex.Message; return; }
+                    status.Text = "Change undone for " + i.Number + " (dev\\Item Edits.json). Reloading the list...";
+                    Reload();
+                };
+                moves.Click += (s, e) =>
+                {
+                    var i = Picked();
+                    int set = i == null ? 0 : Items.MoveSetOf(i.Number);
+                    if (set == 0) return;
+                    string data = Items.DataFolder(this.game);
+                    if (data == null) { details.Text = "The game's DATA folder (with xf_PlyMotActDat.afs) wasn't found under " + this.game; return; }
+                    Cursor = Cursors.WaitCursor;
+                    try
+                    {
+                        var files = Items.TakeOutMoves(data);
+                        if (!files.TryGetValue(set, out var mine) || mine.Count == 0) { details.Text = "No move set number " + set + " in xf_PlyMotActDat.afs."; return; }
+                        bool female = body.SelectedIndex == 1;
+                        string pickFile = mine.FirstOrDefault(f => f.Contains(female ? "_W" : "_M")) ?? mine.FirstOrDefault(f => f.Contains("_C")) ?? mine[0];
+                        if (female && !pickFile.Contains("_W") && mine.Count > 1 && pickFile == mine[0]) pickFile = mine[1];      // a cut name: the second of the two is the female's
+                        var form = new NpcViewer.AnimForm(data, pickFile, "act0", new[] { Items.MovesFolder });
+                        form.Text = "Animations: " + i.Name + " (" + i.Type + ", " + Path.GetFileNameWithoutExtension(pickFile).Replace("moves_", "") + ")";
+                        form.Show(this);
+                    }
+                    catch (Exception ex) { details.Text = "Couldn't open the animations: " + ex.Message; }
+                    finally { Cursor = Cursors.Default; }
+                };
+            }
             cats.SelectedIndex = 0;
             return page;
         }

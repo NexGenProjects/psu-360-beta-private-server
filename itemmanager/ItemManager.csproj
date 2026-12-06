@@ -16,6 +16,11 @@
     <!-- the game archive reader is the NPC Model Viewer's, used as it is -->
     <Compile Include="..\viewer\Archive.cs" Link="Shared\Archive.cs" />
     <Compile Include="..\viewer\BlowfishTables.cs" Link="Shared\BlowfishTables.cs" />
+    <!-- the NPC Model Viewer's animation window and what it draws with (Model.cs / Render.cs are KurayamiAkari's: used as they are) -->
+    <Compile Include="..\viewer\AnimForm.cs" Link="Shared\AnimForm.cs" />
+    <Compile Include="..\viewer\Motion.cs" Link="Shared\Motion.cs" />
+    <Compile Include="..\viewer\Model.cs" Link="Shared\Model.cs" />
+    <Compile Include="..\viewer\Render.cs" Link="Shared\Render.cs" />
     <Reference Include="System.Web.Extensions" />
   </ItemGroup>
 </Project>
