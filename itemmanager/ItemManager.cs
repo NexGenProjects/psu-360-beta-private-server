@@ -145,6 +145,37 @@ namespace ItemManager
                 Console.WriteLine(Importer.RaiseModelLimit(args[1], int.Parse(args[2])));
                 return 0;
             }
+            if (args.Length >= 5 && args[0] == "--part-check")      // dev check: --part-check <game folder> <PSP part archive> <game part name> <out folder>: converts the PSP part's shape, pictures both
+            {
+                string data = Items.DataFolder(args[1]);
+                var psp = NpcViewer.Nbl.Read(File.ReadAllBytes(args[2]));
+                var pf = psp.Files[0]; var raw = new byte[pf.Size]; Array.Copy(psp.Body, pf.Pos, raw, 0, raw.Length);
+                var bytes = File.ReadAllBytes(args[2]); bool be = System.Text.Encoding.ASCII.GetString(bytes, 0, 4) == "NMLB";
+                uint U(int o) => be ? (uint)(bytes[o] << 24 | bytes[o + 1] << 16 | bytes[o + 2] << 8 | bytes[o + 3]) : BitConverter.ToUInt32(bytes, o);
+                int hdr = (int)U(8), unc = (int)U(16), comp = (int)U(20), ptrLen = (int)U(24);
+                int dataAt = (hdr + 0x7FF) & ~0x7FF, ptrAt = (dataAt + (comp != 0 ? comp : unc) + 0x7FF) & ~0x7FF;
+                var inner = new NpcViewer.Models.Inner { Name = pf.Name, Bytes = raw };
+                for (int i = 0; i < ptrLen / 4; i++) { int p = (int)U(ptrAt + 4 * i); if (p >= pf.Pos && p + 4 <= pf.Pos + pf.Size) inner.Ptrs.Add(new KeyValuePair<int, int>(p - pf.Pos, BitConverter.ToInt32(raw, p - pf.Pos) - pf.Pos)); }
+                Encoding.ASCII.GetBytes("NUOB").CopyTo(inner.Bytes, 0);
+                var ynj = NpcViewer.Models.Ynj(inner, out var yptrs);
+                Console.WriteLine(pf.Name + " " + raw.Length + " bytes, " + inner.Ptrs.Count + " pointers -> NYOB " + ynj.Length + " bytes, " + yptrs.Count + " pointers");
+                Model Shape(byte[] obj, List<int> ptrs)
+                {
+                    var arc = PsuServer.Data.Nbl.Pack(new List<PsuServer.Data.NblFile> { new PsuServer.Data.NblFile { Name = "part.ynj", Data = obj, Pointers = ptrs } });
+                    var n = NpcViewer.Nbl.Read(arc); return Model.LoadShape(n, n.Files[0], null, new List<Texture>());
+                }
+                var mine = Shape(ynj, yptrs.Select(p => p.Key).ToList());
+                Console.WriteLine("converted: " + mine.Tris.Count + " triangles, centre " + mine.Cx + "," + mine.Cy + "," + mine.Cz + " radius " + mine.Radius);
+                using (var bmp = Render.Picture(mine, 400, 500, 0.5f, 0.1f, 1f)) bmp.Save(Path.Combine(args[4], "part_psp.png"));
+                var d = File.ReadAllBytes(Path.Combine(data, "xf_PlyDrawResParts.afs")); var e = Afs.Read(d).First(x => x.Name.StartsWith(args[3]));
+                var gb = new byte[e.Size]; Array.Copy(d, e.Off, gb, 0, gb.Length);
+                var gf = Importer.ReadNbl(gb).First(f => f.Name.EndsWith("_res_00.ynr"));
+                var gdata = (byte[])gf.Data.Clone(); Encoding.ASCII.GetBytes("NYOB").CopyTo(gdata, 0);
+                var theirs = Shape(gdata, gf.Pointers);
+                Console.WriteLine("game's own: " + theirs.Tris.Count + " triangles, centre " + theirs.Cx + "," + theirs.Cy + "," + theirs.Cz + " radius " + theirs.Radius);
+                using (var bmp = Render.Picture(theirs, 400, 500, 0.5f, 0.1f, 1f)) bmp.Save(Path.Combine(args[4], "part_360.png"));
+                return 0;
+            }
             if (args.Length >= 2 && args[0] == "--undo-check") { Console.WriteLine(Importer.UndoAll(args[1])); return 0; }      // dev check: undo every import in a copy of the game folder
             if (args.Length >= 3 && args[0] == "--import-check")      // dev check: --import-check <a copy of the game folder> <PSP item number>: imports it into that copy and reads it back
             {

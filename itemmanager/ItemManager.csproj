@@ -23,6 +23,8 @@
     <Compile Include="..\viewer\Render.cs" Link="Shared\Render.cs" />
     <!-- the server's archive packer (uncompressed NMLB, as its zone files), for writing the game's item files back -->
     <Compile Include="..\server\Data\Nbl.cs" Link="Shared\Nbl.cs" />
+    <!-- the DLC Importer's PSP model converter (NUOB -> NYOB), used as it is: PSP clothes' shapes are the same objects -->
+    <Compile Include="..\dlcimporter\Models.cs" Link="Shared\Models.cs" />
     <Reference Include="System.Web.Extensions" />
   </ItemGroup>
 </Project>
