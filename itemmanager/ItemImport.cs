@@ -68,36 +68,81 @@ namespace ItemManager
 
         public sealed class Slot
         {
-            public int Type, Maker, Index, Model;
+            public int Type, Maker, Index, Model, Piece, Donor = -1;      // Donor: the weapon list entry whose unused model slot it borrows (-1: its own)
             public string Number => string.Format("01{0:X2}{1:X2}{2:X2}", Type, Index, Maker);
-            public override string ToString() => Number + "  (" + MakerNames[Maker] + ", number " + Index + ")";
+            public override string ToString() => Number + "  (" + MakerNames[Maker] + ", number " + Index + (Donor >= 0 ? ", a borrowed model slot" : "") + ")";
         }
 
         /// <summary>The free numbers of a weapon type: no row in its table, a model slot in the weapon list, used by no other number, and no item of the game's or an import's.</summary>
+        static Dictionary<int, bool> twinSlots; static string twinsFor;
+        /// <summary>Which model slots hold a two-handed pair (a _l.ynj beside the _r): a twin weapon's number may only borrow one of those, a one-handed one the others.</summary>
+        static bool Twin(string data, int slot)
+        {
+            string afs = Path.Combine(data, ModelAfs), key = afs + File.GetLastWriteTimeUtc(afs).Ticks;
+            if (twinsFor != key)
+            {
+                twinSlots = new Dictionary<int, bool>();
+                var d = File.ReadAllBytes(afs); var all = Afs.Read(d);
+                for (int i = 0; i < all.Count; i++)
+                {
+                    var head = new byte[Math.Min(all[i].Size, 0x8000)]; Array.Copy(d, all[i].Off, head, 0, head.Length);
+                    try { twinSlots[i] = NpcViewer.Nbl.Read(head, 0, null, true, true).Files.Any(f => f.Name.EndsWith("_l.ynj")); } catch (Exception) { twinSlots[i] = false; }
+                }
+                twinsFor = key;
+            }
+            return twinSlots.TryGetValue(slot, out bool t) && t;
+        }
+
+        /// <summary>
+        /// The free numbers of a weapon type (creator 2026-12-06: 'can you increase the item limits for the game?'): every number 0-13 of every maker
+        /// (the table's map holds 14 a maker; a maker the type has no group for gets one) that has no row and no game or imported item. Its model
+        /// slot: its own (the weapon list's, when no other number uses that model) or one borrowed from a number of any type that has no row and an
+        /// unused model of the same kind (one hand or two). The game loads 583 model slots, so that's the most there can be in all.
+        /// </summary>
         public static List<Slot> FreeSlots(string data, int type, ISet<string> taken)
         {
             var files = ReadNbl(File.ReadAllBytes(Path.Combine(data, ParamNbl)));
-            var p = Param(files, type).Data;
             var list = files.First(f => f.Name == "itemWeaponList.ynr").Data;
-            int root = (int)Be(p, 8), listRoot = (int)Be(list, 8);
+            int listRoot = (int)Be(list, 8), entries = (list.Length - listRoot) / 4;
             var used = new Dictionary<int, int>();
-            for (int at = listRoot; at + 4 <= list.Length; at += 4) { int m = Be16(list, at); if (m != 0xFFFF) used[m] = used.TryGetValue(m, out int k) ? k + 1 : 1; }
-            var free = new List<Slot>();
-            for (int maker = 0; maker < 4; maker++)
+            for (int k = 0; k < entries; k++) { int m = Be16(list, listRoot + k * 4); if (m != 0xFFFF) used[m] = used.TryGetValue(m, out int c) ? c + 1 : 1; }
+            bool HasRow(int t, int maker, int idx)
             {
-                if (Be(p, root + 8 + maker * 4) == 0) continue;      // no group for that maker in this type
+                var pf = files.FirstOrDefault(f => f.Name.StartsWith("itemWeaponParam_" + t.ToString("00")));
+                if (pf == null || idx >= MapSize) return false;
+                int r = (int)Be(pf.Data, 8);
+                return Be(pf.Data, r + 8 + maker * 4) != 0 && pf.Data[r + MapAt + maker * MapSize + idx] != 0xFF;
+            }
+            bool Free(int t, int maker, int idx) => !HasRow(t, maker, idx) && !taken.Contains(string.Format("01{0:X2}{1:X2}{2:X2}", t, idx, maker));
+            int Entry(int t, int maker, int idx) => ((t - 1) * 4 + maker) * ListPerMaker + idx;
+            int ModelAt(int k) => k < entries ? Be16(list, listRoot + k * 4) : 0xFFFF;
+            // the type's kind: two-handed if its models are
+            bool twinType = Enumerable.Range(0, 4 * ListPerMaker).Select(i => ModelAt(Entry(type, i / ListPerMaker, i % ListPerMaker))).Where(m => m != 0xFFFF).Take(3).Any(m => Twin(data, m));
+            var free = new List<Slot>(); var mine = new HashSet<int>();
+            for (int maker = 0; maker < 4; maker++)
                 for (int idx = 0; idx < MapSize; idx++)
                 {
-                    if (p[root + MapAt + maker * MapSize + idx] != 0xFF) continue;
-                    int at = listRoot + (((type - 1) * 4 + maker) * ListPerMaker + idx) * 4;
-                    if (at + 4 > list.Length) continue;
-                    int model = Be16(list, at);
-                    if (model == 0xFFFF || used[model] != 1) continue;
-                    var s = new Slot { Type = type, Maker = maker, Index = idx, Model = model };
-                    if (!taken.Contains(s.Number)) free.Add(s);
+                    if (!Free(type, maker, idx)) continue;
+                    int k = Entry(type, maker, idx), model = ModelAt(k);
+                    var s = new Slot { Type = type, Maker = maker, Index = idx, Model = -1 };
+                    if (model != 0xFFFF && used[model] == 1) { s.Model = model; s.Piece = Be16(list, listRoot + k * 4 + 2); mine.Add(k); }
+                    free.Add(s);
                 }
+            // the pool to borrow from: entries of numbers without a row, whose model no other number uses, of the same kind, not one of this type's own
+            var pool = new Queue<int>(Enumerable.Range(0, entries).Where(k =>
+            {
+                int m = ModelAt(k);
+                if (m == 0xFFFF || used[m] != 1 || mine.Contains(k)) return false;
+                int t = k / (4 * ListPerMaker) + 1, maker = k / ListPerMaker % 4, idx = k % ListPerMaker;
+                return t != type && !HasRow(t, maker, idx) && Twin(data, m) == twinType;
+            }));
+            foreach (var s in free.Where(x => x.Model < 0))
+            {
+                if (pool.Count == 0) break;
+                int k = pool.Dequeue();
+                s.Model = ModelAt(k); s.Piece = Be16(list, listRoot + k * 4 + 2); s.Donor = k;
             }
-            return free;
+            return free.Where(x => x.Model >= 0).ToList();
         }
 
         static List<NblFile> paramCache; static string paramFrom; static DateTime paramTime;
@@ -167,8 +212,9 @@ namespace ItemManager
             var d = f.Data;
             int root = (int)Be(d, 8);
             var tables = Enumerable.Range(0, 4).Select(m => (int)Be(d, root + 8 + m * 4)).ToArray();
-            int insertAt = tables.Where(t => t > tables[maker]).DefaultIfEmpty(root).Min();
-            int count = (insertAt - tables[maker]) / RowSize;
+            bool newGroup = tables[maker] == 0;      // the type has no rows of that maker yet: a group of its own at the end of the rows
+            int insertAt = newGroup ? root : tables.Where(t => t > tables[maker]).DefaultIfEmpty(root).Min();
+            int count = newGroup ? 0 : (insertAt - tables[maker]) / RowSize;
             if (count >= MapSize) throw new Exception("that maker's group is full");
             var n = new byte[d.Length + RowSize];
             Array.Copy(d, 0, n, 0, insertAt);
@@ -186,6 +232,12 @@ namespace ItemManager
             SetBe(n, 8, (uint)newRoot);
             BitConverter.GetBytes(n.Length - 8).CopyTo(n, 4);      // the one little-endian field (RelWriter.Finish)
             n[newRoot + MapAt + maker * MapSize + idx] = (byte)count;
+            if (newGroup)
+            {
+                SetBe(n, newRoot + 8 + maker * 4, (uint)insertAt);
+                if (!ptrs.Contains(newRoot + 8 + maker * 4)) ptrs.Add(newRoot + 8 + maker * 4);
+                ptrs.Sort();
+            }
             f.Data = n;
             f.Pointers = ptrs;
         }
@@ -461,6 +513,62 @@ namespace ItemManager
             File.WriteAllBytes(Path.Combine(data, TextNbl), PsuServer.Data.Nbl.Pack(texts));
         }
 
+        // ---- weapon stats (creator 2026-12-06: 'make it where we can change item stats too if we want too'): the row's attack (+8), accuracy (+0xA),
+        // the stat needed (+0xE) and PP (+0x18), all big-endian u16, in the game's own table (the menu shows them) and in dev/Item Edits.json for the
+        // server (its detail, tail and equip bytes worked out again, as for an import)
+
+        public sealed class Stats { public int Atp, Ata, Need, Pp; }
+        const int AtpAt = 8, AtaAt = 0xA, NeedAt = 0xE, PpAt = 0x18;
+
+        /// <summary>Where a weapon's row sits in its table file (null: not a weapon, or no row).</summary>
+        static (NblFile File, int At)? RowAt(List<NblFile> files, string number)
+        {
+            if (number == null || number.Length != 8 || !number.StartsWith("01")) return null;
+            int type = Convert.ToInt32(number.Substring(2, 2), 16), idx = Convert.ToInt32(number.Substring(4, 2), 16), maker = Convert.ToInt32(number.Substring(6, 2), 16) & 3;
+            var f = files.FirstOrDefault(x => x.Name.StartsWith("itemWeaponParam_" + type.ToString("00")));
+            if (f == null || idx >= MapSize) return null;
+            int root = (int)Be(f.Data, 8), table = (int)Be(f.Data, root + 8 + maker * 4), n = f.Data[root + MapAt + maker * MapSize + idx];
+            if (table == 0 || n == 0xFF) return null;
+            return (f, table + n * RowSize);
+        }
+
+        static Stats Read(byte[] d, int at) => new Stats { Atp = Be16(d, at + AtpAt), Ata = Be16(d, at + AtaAt), Need = Be16(d, at + NeedAt), Pp = Be16(d, at + PpAt) };
+
+        /// <summary>A weapon's stats as the game has them now (null: not a weapon with a row).</summary>
+        public static Stats StatsOf(string game, string number)
+        {
+            string data = Data(game);
+            if (data == null) return null;
+            var row = RowAt(ReadNbl(File.ReadAllBytes(Path.Combine(data, ParamNbl))), number);
+            return row == null ? null : Read(row.Value.File.Data, row.Value.At);
+        }
+
+        /// <summary>Writes a weapon's stats into the game's table (backed up first); returns the server's numbers for it.</summary>
+        public static Dictionary<string, object> SetStats(string game, string number, Stats st)
+        {
+            if (GameRunning()) throw new Exception("close the game first (it reads its item tables when it starts)");
+            string data = Data(game) ?? throw new Exception("the game's DATA folder wasn't found");
+            Backup(data, ParamNbl);
+            var files = ReadNbl(File.ReadAllBytes(Path.Combine(data, ParamNbl)));
+            var row = RowAt(files, number) ?? throw new Exception("that isn't a weapon with a row in the game's tables");
+            var d = row.File.Data; int at = row.At;
+            void W16(int o, int v) { v = Math.Max(0, Math.Min(0xFFFF, v)); d[at + o] = (byte)(v >> 8); d[at + o + 1] = (byte)v; }
+            W16(AtpAt, st.Atp); W16(AtaAt, st.Ata); W16(NeedAt, st.Need); W16(PpAt, st.Pp);
+            File.WriteAllBytes(Path.Combine(data, ParamNbl), PsuServer.Data.Nbl.Pack(files));
+            int maker = Convert.ToInt32(number.Substring(6, 2), 16) & 3, idx = Convert.ToInt32(number.Substring(4, 2), 16);
+            return DetailsOf(d, maker, idx);
+        }
+
+        /// <summary>A weapon's stats before the Item Manager changed them (the backup's row; the game's now when there is no backup or no row there).</summary>
+        public static Stats OriginalStats(string game, string number)
+        {
+            string data = Data(game);
+            if (data == null) return null;
+            string backup = Path.Combine(data, BackupFolder, ParamNbl);
+            var row = File.Exists(backup) ? RowAt(ReadNbl(File.ReadAllBytes(backup)), number) : null;
+            return row == null ? StatsOf(game, number) : Read(row.Value.File.Data, row.Value.At);
+        }
+
         public static bool GameRunning() => System.Diagnostics.Process.GetProcessesByName("xenia_canary_netplay").Length > 0 || System.Diagnostics.Process.GetProcessesByName("xenia_canary").Length > 0;
 
         /// <summary>Writes the weapon into the game's files and dev/Imported Items.json. Returns what it did, in words.</summary>
@@ -477,6 +585,13 @@ namespace ItemManager
             var row = (byte[])template.Clone();
             row[2] = (byte)slot.Index;
             AddRow(table, slot.Maker, slot.Index, row);
+            if (slot.Donor >= 0)      // the borrowed model slot: this number's weapon list entry takes it, the donor (a number with no item) gives it up
+            {
+                var list = param.First(f => f.Name == "itemWeaponList.ynr").Data;
+                int lr = (int)Be(list, 8), mineAt = lr + (((slot.Type - 1) * 4 + slot.Maker) * ListPerMaker + slot.Index) * 4, donorAt = lr + slot.Donor * 4;
+                list[mineAt] = (byte)(slot.Model >> 8); list[mineAt + 1] = (byte)slot.Model; list[mineAt + 2] = (byte)(slot.Piece >> 8); list[mineAt + 3] = (byte)slot.Piece;
+                for (int i = 0; i < 4; i++) list[donorAt + i] = 0xFF;
+            }
             var details = DetailsOf(table.Data, slot.Maker, slot.Index);
             // 2. the name
             var texts = ReadNbl(File.ReadAllBytes(Path.Combine(data, TextNbl)));
@@ -509,8 +624,12 @@ namespace ItemManager
             int n = 0;
             foreach (var f in new[] { ParamNbl, TextNbl, ModelAfs })
                 if (File.Exists(Path.Combine(dir, f))) { File.Copy(Path.Combine(dir, f), Path.Combine(data, f), true); n++; }
-            foreach (var e in Items.ReadEdits(game).Values.Where(e => !string.IsNullOrEmpty(e.name)))      // names changed by hand stay changed
-                try { Rename(game, e.item, e.name); } catch (Exception) { }
+            foreach (var e in Items.ReadEdits(game).Values)      // names and stats changed by hand stay changed
+            {
+                if (!string.IsNullOrEmpty(e.name)) try { Rename(game, e.item, e.name); } catch (Exception) { }
+                if (e.atp != null && e.ata != null && e.need != null && e.pp != null)
+                    try { SetStats(game, e.item, new Stats { Atp = e.atp.Value, Ata = e.ata.Value, Need = e.need.Value, Pp = e.pp.Value }); } catch (Exception) { }
+            }
             var imports = ReadImported(game);
             int had = imports.Count;
             TakeOutOfLists(game, imports);

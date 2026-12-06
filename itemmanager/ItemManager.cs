@@ -63,6 +63,27 @@ namespace ItemManager
                 Console.WriteLine(args[2] + ": " + before + " -> " + after + " (original " + first + ")");
                 return after == args[3] ? 0 : 1;
             }
+            if (args.Length >= 2 && args[0] == "--free")      // dev check: --free <game folder>: free numbers of every weapon type
+            {
+                var mine = Items.Game(args[1], out _);
+                var taken = new HashSet<string>(mine.Select(x => x.Number));
+                string data = Importer.Data(args[1]); int total = 0;
+                for (int t = 1; t <= 25; t++) { var f = Importer.FreeSlots(data, t, taken); total += f.Count; Console.WriteLine("type " + t + ": " + f.Count + " free (" + f.Count(x => x.Donor >= 0) + " borrowing a model slot, " + f.Select(x => x.Maker).Distinct().Count() + " makers)"); }
+                Console.WriteLine("all types: " + total + " (each type counted on its own; borrowed slots are shared between types)");
+                return 0;
+            }
+            if (args.Length >= 7 && args[0] == "--stats-check")      // dev check: --stats-check <game folder> <number> <attack> <accuracy> <pp> <need>: sets them as Save change does
+            {
+                var before = Importer.StatsOf(args[1], args[2]);
+                var st = new Importer.Stats { Atp = int.Parse(args[3]), Ata = int.Parse(args[4]), Pp = int.Parse(args[5]), Need = int.Parse(args[6]) };
+                var nums = Importer.SetStats(args[1], args[2], st);
+                var edits = Items.ReadEdits(args[1]);
+                edits[args[2]] = new Items.Edit { item = args[2], atp = st.Atp, ata = st.Ata, pp = st.Pp, need = st.Need, detail = (string)nums["detail"], tail = (string)nums["tail"], equip = (string)nums["equip"], grindPp = (string)nums["grindPp"], grindAtp = (string)nums["grindAtp"] };
+                Items.WriteEdits(args[1], edits);
+                var after = Importer.StatsOf(args[1], args[2]); var first = Importer.OriginalStats(args[1], args[2]);
+                Console.WriteLine(args[2] + ": attack " + before.Atp + " -> " + after.Atp + ", accuracy " + before.Ata + " -> " + after.Ata + ", PP " + before.Pp + " -> " + after.Pp + ", need " + before.Need + " -> " + after.Need + " (original attack " + first.Atp + "); detail " + nums["detail"]);
+                return 0;
+            }
             if (args.Length >= 2 && args[0] == "--undo-check") { Console.WriteLine(Importer.UndoAll(args[1])); return 0; }      // dev check: undo every import in a copy of the game folder
             if (args.Length >= 3 && args[0] == "--import-check")      // dev check: --import-check <a copy of the game folder> <PSP item number>: imports it into that copy and reads it back
             {
@@ -78,7 +99,7 @@ namespace ItemManager
                     var models = Importer.PspModels(root, type);
                     var rows = Importer.Rows(data, type);
                     Console.WriteLine(psp.Name + ": " + slots.Count + " free (" + string.Join(", ", slots.Take(6)) + "), " + models.Count + " PSP models, " + rows.Count + " rows");
-                    var slot = slots[0];
+                    var slot = args.Length > 3 ? slots.First(x => x.Number == args[3].ToUpperInvariant()) : slots[0];
                     Console.WriteLine(Importer.Import(root, psp, slot, models[Math.Min(models.Count - 1, Convert.ToInt32(psp.Number.Substring(4, 2), 16))], rows.Last().Number, 5000, 500));
                     var after = Importer.Rows(data, type);
                     bool row = after.Any(r => r.Number == slot.Number) && after.Count == rows.Count + 1;
@@ -150,7 +171,7 @@ namespace ItemManager
 
         // ---- edits (dev/Item Edits.json: the private server reads it at start)
 
-        public sealed class Edit { public string item, name; public int? price, sell; }
+        public sealed class Edit { public string item, name; public int? price, sell, atp, ata, need, pp; public string detail, tail, equip, grindPp, grindAtp; }
         public static string EditsFile(string game) => Path.Combine(game, "dev", "Item Edits.json");
 
         public static Dictionary<string, Edit> ReadEdits(string game)
@@ -487,7 +508,8 @@ namespace ItemManager
                 import.Enabled = false;
                 bar.Controls.Add(import);
             }
-            TextBox nameBox = null, priceBox = null, sellBox = null;
+            TextBox nameBox = null, priceBox = null, sellBox = null, atpBox = null, ataBox = null, needBox = null, ppBox = null;
+            FlowLayoutPanel statsBar = null;
             Button save = null, undo = null, moves = null;
             ComboBox body = null;
             if (game)
@@ -499,9 +521,14 @@ namespace ItemManager
                 moves = Button("Play animations"); body = new ComboBox { Width = 90, DropDownStyle = ComboBoxStyle.DropDownList, BackColor = PanelBack, ForeColor = Ink };
                 body.Items.AddRange(new object[] { "Male", "Female" }); body.SelectedIndex = 0;
                 bar.Controls.AddRange(new Control[] { L("Name:"), nameBox, L("Price:"), priceBox, L("Sell:"), sellBox, save, undo, L("   "), moves, body });
+                atpBox = Box(60); ataBox = Box(60); needBox = Box(60); ppBox = Box(60);
+                statsBar = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = 34, Padding = new Padding(0, 2, 0, 0) };
+                statsBar.Controls.AddRange(new Control[] { L("Weapon stats:  Attack:"), atpBox, L("Accuracy:"), ataBox, L("PP:"), ppBox, L("Stat needed to equip:"), needBox,
+                    new Label { Text = "  (saved with Save change, into the game's own table)", AutoSize = true, Padding = new Padding(8, 6, 0, 0) } });
             }
             var right = new Panel { Dock = DockStyle.Fill, Padding = new Padding(6, 0, 0, 0) };
             right.Controls.Add(grid); right.Controls.Add(search); right.Controls.Add(hint); right.Controls.Add(details); right.Controls.Add(bar);
+            if (statsBar != null) right.Controls.Add(statsBar);
             page.Controls.Add(right); page.Controls.Add(cats);
             cats.Items.Add("All (" + items.Count + ")");
             foreach (var g in items.GroupBy(i => i.Category).OrderBy(g => g.Key)) cats.Items.Add(g.Key + " (" + g.Count() + ")");
@@ -535,7 +562,15 @@ namespace ItemManager
                             + "\r\nSold / dropped at: " + (i.UsedIn.Length > 0 ? i.UsedIn : "nowhere yet")
                             + (Items.MoveSetOf(i.Number) > 0 ? "\r\nAnimations: its weapon type's moves (normal combo act0, photon art sets act1-act7)" : "")
                             : "\r\nFrom: " + i.Where + "\r\n(The number is the one this item would have in the 360 game's numbering.)");
-                if (game) { nameBox.Text = i.Name; priceBox.Text = i.Price.ToString(); sellBox.Text = i.Sell.ToString(); moves.Enabled = Items.MoveSetOf(i.Number) > 0; }
+                if (game)
+                {
+                    nameBox.Text = i.Name; priceBox.Text = i.Price.ToString(); sellBox.Text = i.Sell.ToString(); moves.Enabled = Items.MoveSetOf(i.Number) > 0;
+                    Importer.Stats st = null;
+                    try { st = i.Number.StartsWith("01") ? Importer.StatsOf(this.game, i.Number) : null; } catch (Exception) { }
+                    statsBar.Enabled = st != null;
+                    atpBox.Text = st?.Atp.ToString() ?? ""; ataBox.Text = st?.Ata.ToString() ?? ""; ppBox.Text = st?.Pp.ToString() ?? ""; needBox.Text = st?.Need.ToString() ?? "";
+                    if (st != null) details.Text += "\r\nWeapon stats: attack " + st.Atp + ", accuracy " + st.Ata + ", PP " + st.Pp + ", stat needed " + st.Need;
+                }
             }
             cats.SelectedIndexChanged += (s, e) => Fill();
             search.TextChanged += (s, e) => Fill();
@@ -564,6 +599,22 @@ namespace ItemManager
                     try { Items.WriteEdits(this.game, edits); }
                     catch (Exception ex) { details.Text = "Couldn't save: " + ex.Message; return; }
                     string nameNote = "";
+                    if (statsBar.Enabled && int.TryParse(atpBox.Text, out int atp) && int.TryParse(ataBox.Text, out int ata) && int.TryParse(ppBox.Text, out int pp) && int.TryParse(needBox.Text, out int need))
+                    {
+                        var now = Importer.StatsOf(this.game, i.Number);
+                        if (now != null && (now.Atp != atp || now.Ata != ata || now.Pp != pp || now.Need != need))
+                        {
+                            try
+                            {
+                                var nums = Importer.SetStats(this.game, i.Number, new Importer.Stats { Atp = atp, Ata = ata, Pp = pp, Need = need });
+                                e2.atp = atp; e2.ata = ata; e2.pp = pp; e2.need = need;
+                                e2.detail = (string)nums["detail"]; e2.tail = (string)nums["tail"]; e2.equip = (string)nums["equip"]; e2.grindPp = (string)nums["grindPp"]; e2.grindAtp = (string)nums["grindAtp"];
+                                Items.WriteEdits(this.game, edits);
+                                nameNote += " New stats are in the game's own table; the server uses them from its next start.";
+                            }
+                            catch (Exception ex) { nameNote += " The stats weren't changed: " + ex.Message + "."; }
+                        }
+                    }
                     if (e2.name != null && Importer.TextPlace(i.Number) != null && Importer.GameName(this.game, i.Number) != e2.name)
                     {
                         try { Importer.Rename(this.game, i.Number, e2.name); nameNote = " The game shows the new name now (its text is backed up in DATA\\" + Importer.BackupFolder + ")."; }
@@ -581,6 +632,9 @@ namespace ItemManager
                     var i = Picked();
                     if (i == null || !edits.TryGetValue(i.Number, out var was)) return;
                     edits.Remove(i.Number);
+                    if (was.atp != null)
+                        try { var first = Importer.OriginalStats(this.game, i.Number); if (first != null) Importer.SetStats(this.game, i.Number, first); }
+                        catch (Exception ex) { status.Text = "The game's own stats weren't put back: " + ex.Message; }
                     if (!string.IsNullOrEmpty(was.name) && Importer.TextPlace(i.Number) != null)
                         try { string first = Importer.OriginalName(this.game, i.Number); if (first != null && first != Importer.GameName(this.game, i.Number)) Importer.Rename(this.game, i.Number, first); }
                         catch (Exception ex) { status.Text = "The game's own name wasn't put back: " + ex.Message; }

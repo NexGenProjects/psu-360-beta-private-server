@@ -389,6 +389,9 @@ namespace PsuServer.Data
                 int? price = r.TryGetValue("price", out var pr) && pr != null ? Math.Max(0, Convert.ToInt32(pr)) : (int?)null;
                 int? sell = r.TryGetValue("sell", out var se) && se != null ? Math.Max(0, Convert.ToInt32(se)) : (int?)null;
                 itemEdits[code] = (name, price, sell);
+                string Hex(string k) => r.TryGetValue(k, out var v) && v != null ? Convert.ToString(v) : null;
+                if ((Hex("detail") ?? "").Length == 0x30)      // stats changed in the game's table by the Item Manager: the server's numbers for them too
+                    BagFile.SetDetail(code, Hex("detail"), Hex("tail"), Hex("equip"), Hex("grindPp"), Hex("grindAtp"));
                 foreach (var c in Shops.Catalog.Where(x => x.Code == code)) { if (name != null) c.Name = name; if (price != null) c.Price = price.Value; if (sell != null) c.Sell = sell.Value; }
                 foreach (var v in Shops.Values.Where(x => x.Code == (code & 0xFFFFFF3F))) { if (price != null) v.Price = price.Value; if (sell != null) v.Sell = sell.Value; }
             }

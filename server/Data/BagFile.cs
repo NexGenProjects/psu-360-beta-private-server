@@ -1136,6 +1136,13 @@ namespace PsuServer.Data
             worth[code & WorthMask] = new Shops.Value { Code = code & WorthMask, Price = price, Sell = sell };
         }
 
+        /// <summary>A weapon whose stats the Item Manager changed (dev/Item Edits.json detail/tail/equip, worked out from its new row): the server's numbers for it.</summary>
+        public static void SetDetail(uint code, string detail, string tail, string equip, string grindPp, string grindAtp)
+        {
+            details.TryGetValue(code, out var was);
+            details[code] = new Zones.ItemDetail { Code = code, Detail = detail, Tail = tail, Equip = equip, GrindPp = grindPp ?? was?.GrindPp, GrindAtp = grindAtp ?? was?.GrindAtp, PpSeconds = was?.PpSeconds ?? 0 };
+        }
+
         public static string ImportedName(uint code) { lock (imported) return imported.TryGetValue(code, out var n) ? n : null; }
 
         public static Zones.ItemDetail DetailOf(uint code)
