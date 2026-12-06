@@ -334,6 +334,9 @@ namespace ItemManager
             if (!File.Exists(to)) File.Copy(Path.Combine(data, file), to);
         }
 
+        public static void BackupFile(string data, string file) => Backup(data, file);
+        public static byte[] ReplaceAfsEntry(byte[] afs, int index, byte[] data) => ReplaceAfs(afs, index, data);
+
         public static string ImportedFile(string game) => Path.Combine(game, "dev", "Imported Items.json");
 
         public static List<Dictionary<string, object>> ReadImported(string game)
@@ -572,8 +575,14 @@ namespace ItemManager
         public static bool GameRunning() => System.Diagnostics.Process.GetProcessesByName("xenia_canary_netplay").Length > 0 || System.Diagnostics.Process.GetProcessesByName("xenia_canary").Length > 0;
 
         /// <summary>Writes the weapon into the game's files and dev/Imported Items.json. Returns what it did, in words.</summary>
-        public static string Import(string game, Item psp, Slot slot, string modelPath, string copyFrom, int price, int sell, string name = null)
+        public static string Import(string game, Item psp, Slot slot, string modelPath, string copyFrom, int price, int sell, string name = null, bool withMoves = false)
         {
+            string movesNote = "";
+            if (withMoves)
+            {
+                if (GameRunning()) throw new Exception("close the game first (it reads these files when it starts)");
+                try { movesNote = " Moves: " + Moves.ImportMissing(game, slot.Type) + "."; } catch (Exception e) { movesNote = " Moves not added: " + e.Message + "."; }
+            }
             if (!string.IsNullOrWhiteSpace(name) && name.Trim() != psp.Name) psp = new Item { Number = psp.Number, Name = name.Trim(), Category = psp.Category, Type = psp.Type, Where = psp.Where, Order = psp.Order };
             if (GameRunning()) throw new Exception("close the game first (it reads these files when it starts)");
             string data = Data(game) ?? throw new Exception("the game's DATA folder wasn't found");
@@ -611,7 +620,7 @@ namespace ItemManager
             rows.Add(entry);
             WriteImported(game, rows);
             PutInLists(game, slot.Number, psp.Name, psp.Type, price, sell);      // dev/All Items.json and dev/Weapons/<type>.json, at once
-            return psp.Name + " is in the game as " + slot.Number + " (" + MakerNames[slot.Maker] + ", number " + slot.Index + "), model " + Path.GetFileName(modelPath)
+            return movesNote.TrimStart() + (movesNote.Length > 0 ? " " : "") + psp.Name + " is in the game as " + slot.Number + " (" + MakerNames[slot.Maker] + ", number " + slot.Index + "), model " + Path.GetFileName(modelPath)
                 + ", stats of " + copyFrom + ". The private server knows it from its next start.";
         }
 
@@ -622,7 +631,7 @@ namespace ItemManager
             string data = Data(game) ?? throw new Exception("the game's DATA folder wasn't found");
             string dir = Path.Combine(data, BackupFolder);
             int n = 0;
-            foreach (var f in new[] { ParamNbl, TextNbl, ModelAfs })
+            foreach (var f in new[] { ParamNbl, TextNbl, ModelAfs, Moves.MovesAfs })
                 if (File.Exists(Path.Combine(dir, f))) { File.Copy(Path.Combine(dir, f), Path.Combine(data, f), true); n++; }
             foreach (var e in Items.ReadEdits(game).Values)      // names and stats changed by hand stay changed
             {
@@ -664,6 +673,10 @@ namespace ItemManager
             var price = new TextBox { Width = 90, BackColor = PanelBack, ForeColor = Ink, Text = "5000" };
             var sell = new TextBox { Width = 90, BackColor = PanelBack, ForeColor = Ink, Text = "500" };
             var picture = new PictureBox { Width = 330, Height = 330, BackColor = Color.FromArgb(60, 60, 70) };
+            int missingMoves = 0;
+            try { missingMoves = data == null ? 0 : Moves.Missing(game, data, type).Count; } catch (Exception) { }
+            var withMoves = new CheckBox { AutoSize = true, Checked = missingMoves > 0, Enabled = missingMoves > 0, ForeColor = Ink,
+                Text = missingMoves > 0 ? "Also bring the " + missingMoves + " move(s) of this weapon type the game lacks (from the PSP DLC)" : "The game already has every move the PSP DLC has for this weapon type" };
             var note = new Label { AutoSize = false, Width = 700, Height = 60 };
             var go = new Button { Text = "Import", Width = 120, FlatStyle = FlatStyle.Flat, BackColor = PanelBack, ForeColor = Ink };
             var grid = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, Padding = new Padding(10) };
@@ -675,6 +688,7 @@ namespace ItemManager
             grid.Controls.Add(L("Stats copied from:")); grid.Controls.Add(stats);
             var prices = new FlowLayoutPanel { AutoSize = true }; prices.Controls.AddRange(new Control[] { price, L("  sells for"), sell });
             grid.Controls.Add(L("Shop price:")); grid.Controls.Add(prices);
+            grid.Controls.Add(L("Moves:")); grid.Controls.Add(withMoves);
             grid.Controls.Add(new Label()); grid.Controls.Add(picture);
             grid.Controls.Add(new Label()); grid.Controls.Add(go);
             Controls.Add(grid); Controls.Add(note); note.Dock = DockStyle.Bottom;
@@ -706,7 +720,7 @@ namespace ItemManager
                         "Possible duplicate found", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
                 { note.Text = "Not imported."; return; }
                 Cursor = Cursors.WaitCursor;
-                try { Result = Importer.Import(game, psp, (Importer.Slot)number.SelectedItem, models[model.SelectedIndex], rows[stats.SelectedIndex].Number, p, se, nameBox.Text); DialogResult = DialogResult.OK; Close(); }
+                try { Result = Importer.Import(game, psp, (Importer.Slot)number.SelectedItem, models[model.SelectedIndex], rows[stats.SelectedIndex].Number, p, se, nameBox.Text, withMoves.Checked); DialogResult = DialogResult.OK; Close(); }
                 catch (Exception ex) { note.Text = "Couldn't import: " + ex.Message; }
                 finally { Cursor = Cursors.Default; }
             };

@@ -84,6 +84,34 @@ namespace ItemManager
                 Console.WriteLine(args[2] + ": attack " + before.Atp + " -> " + after.Atp + ", accuracy " + before.Ata + " -> " + after.Ata + ", PP " + before.Pp + " -> " + after.Pp + ", need " + before.Need + " -> " + after.Need + " (original attack " + first.Atp + "); detail " + nums["detail"]);
                 return 0;
             }
+            if (args.Length >= 4 && args[0] == "--convert-moves")      // dev check: --convert-moves <game folder> <PSP archive file name, e.g. 01_DK_SWORD_M.nbl> <out.nbl>
+            {
+                var path = Moves.PspArchives(args[1])[args[2]];
+                var files = Importer.ReadNbl(File.ReadAllBytes(path)).Where(f => f.Name.EndsWith(".nom")).Select(f => Moves.Convert(f.Name, f.Data)).ToList();
+                File.WriteAllBytes(args[3], PsuServer.Data.Nbl.Pack(files));
+                Console.WriteLine(files.Count + " moves converted from " + path);
+                return 0;
+            }
+            if (args.Length >= 3 && args[0] == "--moves-missing")      // dev check: --moves-missing <game folder> <type>
+            {
+                var m = Moves.Missing(args[1], Importer.Data(args[1]), int.Parse(args[2]));
+                Console.WriteLine(m.Count + ": " + string.Join(", ", m.Select(x => x.Name)));
+                return 0;
+            }
+            if (args.Length >= 3 && args[0] == "--import-moves")      // dev check: --import-moves <game folder> <type> [act]: adds the PSP DLC's missing moves, then takes the archives out to the moves folder
+            {
+                Console.WriteLine(Moves.ImportMissing(args[1], int.Parse(args[2]), args.Length > 3 ? args[3] : null));
+                Items.TakeOutMoves(Importer.Data(args[1]));
+                return 0;
+            }
+            if (args.Length >= 5 && args[0] == "--anim-file")      // dev check: --anim-file <game folder for models> <moves file in the moves folder> <move> <out.png>
+            {
+                Application.EnableVisualStyles();
+                var form = new NpcViewer.AnimForm(Items.DataFolder(args[1]), args[2], args[3], new[] { Items.MovesFolder }) { Shot = args[4] };
+                Application.Run(form);
+                Console.WriteLine(form.StatusText);
+                return 0;
+            }
             if (args.Length >= 2 && args[0] == "--undo-check") { Console.WriteLine(Importer.UndoAll(args[1])); return 0; }      // dev check: undo every import in a copy of the game folder
             if (args.Length >= 3 && args[0] == "--import-check")      // dev check: --import-check <a copy of the game folder> <PSP item number>: imports it into that copy and reads it back
             {
@@ -520,7 +548,20 @@ namespace ItemManager
                 save = Button("Save change"); undo = Button("Undo change");
                 moves = Button("Play animations"); body = new ComboBox { Width = 90, DropDownStyle = ComboBoxStyle.DropDownList, BackColor = PanelBack, ForeColor = Ink };
                 body.Items.AddRange(new object[] { "Male", "Female" }); body.SelectedIndex = 0;
-                bar.Controls.AddRange(new Control[] { L("Name:"), nameBox, L("Price:"), priceBox, L("Sell:"), sellBox, save, undo, L("   "), moves, body });
+                var importMoves = Button("Import its moves (PSP DLC)");
+                importMoves.Click += (s, e) =>
+                {
+                    var i = Picked();
+                    int set = i == null ? 0 : Items.MoveSetOf(i.Number);
+                    if (set == 0) return;
+                    if (Importer.GameRunning()) { details.Text = "Close the game first (it reads its moves when it starts)."; return; }
+                    string only = i.Number.StartsWith("04") ? Items.FirstMoveOf(i.Number) : null;      // a photon art: its own set only
+                    Cursor = Cursors.WaitCursor;
+                    try { details.Text = i.Name + ": " + Moves.ImportMissing(this.game, set, only) + "."; }
+                    catch (Exception ex) { details.Text = "Couldn't import the moves: " + ex.Message; }
+                    finally { Cursor = Cursors.Default; }
+                };
+                bar.Controls.AddRange(new Control[] { L("Name:"), nameBox, L("Price:"), priceBox, L("Sell:"), sellBox, save, undo, L("   "), moves, body, importMoves });
                 atpBox = Box(60); ataBox = Box(60); needBox = Box(60); ppBox = Box(60);
                 statsBar = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = 34, Padding = new Padding(0, 2, 0, 0) };
                 statsBar.Controls.AddRange(new Control[] { L("Weapon stats:  Attack:"), atpBox, L("Accuracy:"), ataBox, L("PP:"), ppBox, L("Stat needed to equip:"), needBox,
