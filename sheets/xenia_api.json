@@ -91,6 +91,22 @@
       "source": "our own (creator 2026-11-15: other players got the wrong manufacturer error at the grinder): a joiner's Game Launcher takes the host's game patch file before it starts the game, so every player has the same patches"
     },
     {
+      "id": "content-list",
+      "method": "GET",
+      "path": "psu/content",
+      "status": 200,
+      "body": "{content_list}",
+      "source": "our own (content_share.json, creator 2026-12-06): the host's shared content files and their SHA-256, for a joiner's Game Launcher"
+    },
+    {
+      "id": "content-file",
+      "method": "GET",
+      "path": "psu/content-file",
+      "status": 200,
+      "body": "{}",
+      "source": "our own (content_share.json): one shared content file's bytes (?id=<row id>), for a joiner's Game Launcher"
+    },
+    {
       "id": "save-copy-get",
       "method": "GET",
       "path": "psu/save-copy",

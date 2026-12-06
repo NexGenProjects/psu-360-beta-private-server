@@ -181,6 +181,7 @@ namespace GameLauncher
 
         void StartOwnServer()
         {
+            try { var back = HostContent.Restore(Paths.GameDir); if (back != null) Say(back); } catch (Exception e) { Say("Could not put your own content back: " + e.Message); }
             server = Runner.StartServer();
             ownServer = true;
             server.EnableRaisingEvents = true;
@@ -237,8 +238,14 @@ namespace GameLauncher
             Busy(true);
             updateCheck = new LocalUpdateCheck();
             if (!updateCheck.Start(Ports.Patch)) { updateCheck = null; Say("The update check is already answered on this PC."); }
-            Say(TakeHostPatch(ip));
-            LaunchGame(ip, "Joining " + typed + " (" + ip + ")");
+            status.Text = "Checking the host's content…";
+            new Thread(() =>      // the host's patch and content (content_share.json) before the game starts; downloads can take a while
+            {
+                void Log(string line) { try { BeginInvoke((Action)(() => Say(line))); } catch { } }
+                Log(TakeHostPatch(ip));
+                Log(HostContent.Take(ip, Paths.GameDir, Log));
+                BeginInvoke((Action)(() => LaunchGame(ip, "Joining " + typed + " (" + ip + ")")));
+            }) { IsBackground = true }.Start();
         }
 
         /// <summary>

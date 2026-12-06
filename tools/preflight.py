@@ -14,7 +14,7 @@ import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHEETS = os.path.join(ROOT, 'sheets')
-PLACEHOLDERS = {'{server}', '{patch_port}', '{login_port}', '{api_port}', '{title}', '{client_ip}', '{server_ip}', '{player}', '{in_lobby}', '{game_patch}', '{save_copies}', '{copies_taken}', '{palette_kept}', '{bag_put_back}', '{stopping}', '{account_deleted}'}
+PLACEHOLDERS = {'{server}', '{patch_port}', '{login_port}', '{api_port}', '{title}', '{client_ip}', '{server_ip}', '{player}', '{in_lobby}', '{game_patch}', '{save_copies}', '{copies_taken}', '{palette_kept}', '{bag_put_back}', '{stopping}', '{account_deleted}', '{content_list}'}
 TYPES = {'u8': 1, 'u16': 2, 'u32': 4, 'u16be': 2, 'u32be': 4, 'f32': 4}
 problems = []
 
@@ -1151,6 +1151,15 @@ if luv.get('enabled') and not re.match(r'^[0-9a-f]{500,}$', str(luv.get('public_
     problems.append('launcher_update / public_key_n: empty or short; run tools/update_sign.py keygen')
 if not isinstance(luv.get('timeout_seconds'), int) or not 2 <= luv['timeout_seconds'] <= 300:
     problems.append('launcher_update / timeout_seconds: 2 to 300')
+csh = load('content_share.json')
+check_columns(csh, 'content_share')
+for r in csh['rows']:
+    if r['value'] not in (0, 1):
+        problems.append('content_share / %s / value: 0 or 1' % r['id'])
+    if r['id'] != 'enabled' and (r['place'] not in ('DATA', 'patches') or any(c in r['file'] for c in '/\:') or '..' in r['file']):
+        problems.append('content_share / %s: place DATA or patches, file a bare file name' % r['id'])
+if len({r['file'].lower() for r in csh['rows']}) != len(csh['rows']):
+    problems.append('content_share: a file listed twice')
 mev = load('mag_evolution.json')
 check_columns(mev, 'mag_evolution')
 reach = {0}

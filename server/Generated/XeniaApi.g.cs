@@ -17,6 +17,8 @@ namespace PsuServer.Generated
             new Route { Id = "deletesessions", Method = "DELETE", Path = "DeleteSessions*", Status = 200, Body = "{}" },
             new Route { Id = "in-lobby", Method = "GET", Path = "psu/in-lobby", Status = 200, Body = "{\"inLobby\":{in_lobby}}" },
             new Route { Id = "game-patch", Method = "GET", Path = "psu/game-patch", Status = 200, Body = "{\"toml64\":\"{game_patch}\"}" },
+            new Route { Id = "content-list", Method = "GET", Path = "psu/content", Status = 200, Body = "{content_list}" },
+            new Route { Id = "content-file", Method = "GET", Path = "psu/content-file", Status = 200, Body = "{}" },
             new Route { Id = "save-copy-get", Method = "GET", Path = "psu/save-copy", Status = 200, Body = "{save_copies}" },
             new Route { Id = "save-copy-put", Method = "POST", Path = "psu/save-copy", Status = 200, Body = "{\"taken\":{copies_taken}}" },
             new Route { Id = "palette-watch", Method = "POST", Path = "psu/palette-watch", Status = 200, Body = "{\"kept\":{palette_kept}}" },

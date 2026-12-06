@@ -34,6 +34,8 @@ namespace PsuServer
             api.DeleteAccount = (xuid, slot) => game.Playing(xuid) || login.Playing(xuid) ? "playing" : Storage.Remove(xuid, slot);
             api.TakeCopies = Storage.TakeCopies;
             api.BagCheck = game.BagCheck;
+            api.ContentList = () => Data.ContentShare.List(Settings.GameDir);
+            api.ContentFile = id => Data.ContentShare.File1(Settings.GameDir, id);
             api.PaletteNotes = (body, remote) => Data.PaletteNotes.Keep(Settings.DataDir, api.GamertagFrom(remote) ?? remote, body);
             api.StopAsked = () =>
             {

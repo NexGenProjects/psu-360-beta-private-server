@@ -1,0 +1,86 @@
+{
+ "sheet": "content_share",
+ "about": "What a host's server shares with players who join it (creator 2026-12-06). Before the game starts, the joiner's Game Launcher asks the host's server (psu/content) for these files' SHA-256 and takes every one that differs (psu/content-file), so every player's game has the host's imported items, models, clothes and patches. Only the files listed here are ever shared or written: DATA = the game's DATA folder, patches = the game folder's patches. The joiner's own copy is kept once in DATA/Server content backup (patches/Server content backup) before it is replaced. The game's main patch is shared as before (psu/game-patch).",
+ "columns": [
+  "id",
+  "place",
+  "file",
+  "value",
+  "meaning",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "enabled",
+   "place": "-",
+   "file": "-",
+   "value": 1,
+   "meaning": "1: a joiner's Game Launcher takes the host's content before the game starts; 0: never",
+   "source": "creator 2026-12-06: 'make it where the player that loads in asks the server if theres an update from the server and if there missing content ... it will pull that info'"
+  },
+  {
+   "id": "item-param",
+   "place": "DATA",
+   "file": "ga_ItemParam.nbl",
+   "value": 1,
+   "meaning": "item tables: imported weapons, mags, clothes rows (Item Manager)",
+   "source": "creator 2026-12-06: 'make it where the player that loads in asks the server if theres an update from the server and if there missing content ... it will pull that info'"
+  },
+  {
+   "id": "item-text",
+   "place": "DATA",
+   "file": "ga_Text_AE.nbl",
+   "value": 1,
+   "meaning": "item names (Item Manager imports and renames)",
+   "source": "creator 2026-12-06: 'make it where the player that loads in asks the server if theres an update from the server and if there missing content ... it will pull that info'"
+  },
+  {
+   "id": "weapon-models",
+   "place": "DATA",
+   "file": "xf_ItemWeaponAll.afs",
+   "value": 1,
+   "meaning": "weapon and mag models (Item Manager imports)",
+   "source": "creator 2026-12-06: 'make it where the player that loads in asks the server if theres an update from the server and if there missing content ... it will pull that info'"
+  },
+  {
+   "id": "player-moves",
+   "place": "DATA",
+   "file": "xf_PlyMotActDat.afs",
+   "value": 1,
+   "meaning": "player moves (Item Manager move imports)",
+   "source": "creator 2026-12-06: 'make it where the player that loads in asks the server if theres an update from the server and if there missing content ... it will pull that info'"
+  },
+  {
+   "id": "clothes-pieces",
+   "place": "DATA",
+   "file": "xf_PlyDrawResParts.afs",
+   "value": 1,
+   "meaning": "clothes pieces (Item Manager clothes imports)",
+   "source": "creator 2026-12-06: 'make it where the player that loads in asks the server if theres an update from the server and if there missing content ... it will pull that info'"
+  },
+  {
+   "id": "parts-list",
+   "place": "DATA",
+   "file": "ga_tbl.nbl",
+   "value": 1,
+   "meaning": "partsinfo.ynr, the clothes piece list (Item Manager clothes imports)",
+   "source": "creator 2026-12-06: 'make it where the player that loads in asks the server if theres an update from the server and if there missing content ... it will pull that info'"
+  },
+  {
+   "id": "parts-list-make",
+   "place": "DATA",
+   "file": "ga_PlyMakeCommon.nbl",
+   "value": 1,
+   "meaning": "the second partsinfo.ynr (Item Manager clothes imports)",
+   "source": "creator 2026-12-06: 'make it where the player that loads in asks the server if theres an update from the server and if there missing content ... it will pull that info'"
+  },
+  {
+   "id": "limit-patch",
+   "place": "patches",
+   "file": "534507E9 - Item Manager.patch.toml",
+   "value": 1,
+   "meaning": "the raised weapon model limit (Item Manager); a host without it: the joiner's copy is put aside",
+   "source": "creator 2026-12-06: 'make it where the player that loads in asks the server if theres an update from the server and if there missing content ... it will pull that info'"
+  }
+ ]
+}

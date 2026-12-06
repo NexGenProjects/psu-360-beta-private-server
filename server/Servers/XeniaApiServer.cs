@@ -30,6 +30,8 @@ namespace PsuServer.Servers
         public Func<string, string, bool> PaletteNotes;
         public Func<string, string, int> BagCheck;          // psu/bag-check POST: the item ids a game holds, address -> how many were put back    // psu/palette-watch POST: body, address -> kept (palette_watch.json)   // psu/save-copy POST: body, address -> how many copies carry this server's signature
         public Func<bool> StopAsked;
+        public Func<string> ContentList;                    // psu/content: the shared content files and their SHA-256 (content_share.json)
+        public Func<string, byte[]> ContentFile;            // psu/content-file?id=: one shared file's bytes, null when not shared
         public Func<string, int?, string> DeleteAccount;   // psu/account-delete: xuid, slot (null = the whole account) -> what was done (this PC only)
         readonly Dictionary<string, string> namesByAddress = new Dictionary<string, string>();
 
@@ -125,6 +127,19 @@ namespace PsuServer.Servers
             var route = XeniaApiRoutes.Routes.FirstOrDefault(r => Matches(r, method, path)) ?? XeniaApiRoutes.Routes.Last();
             status = route.Status;
             text = route.Body;
+            if (route.Id == "content-file")      // bytes, not JSON (content_share.json: only the sheet's files, by row id)
+            {
+                string id = rawPath.Contains("?") ? rawPath.Substring(rawPath.IndexOf('?') + 1).Split('&').Select(q => q.Split('=')).Where(q => q.Length == 2 && q[0] == "id").Select(q => Uri.UnescapeDataString(q[1])).FirstOrDefault() : null;
+                byte[] data = id != null && ContentFile != null ? ContentFile(id) : null;
+                status = data == null ? 404 : 200;
+                text = data == null ? "not shared" : data.Length + " bytes of " + id;
+                var payload = data ?? Encoding.UTF8.GetBytes("{\"error\":\"not shared\"}");
+                var h = Encoding.ASCII.GetBytes("HTTP/1.1 " + status + (data == null ? " Not Found" : " OK") + "\r\nContent-Type: " + (data == null ? "application/json" : "application/octet-stream") + "\r\nContent-Length: " + payload.Length + "\r\nConnection: keep-alive\r\n\r\n");
+                s.Write(h, 0, h.Length);
+                s.Write(payload, 0, payload.Length);
+                s.Flush();
+                return;
+            }
             if (route.Id == "players")
             {
                 try
@@ -154,7 +169,8 @@ namespace PsuServer.Servers
                        .Replace("{in_lobby}", InLobby != null && InLobby(remote) ? "true" : "false")
                        .Replace("{game_patch}", Generated.GamePatch.TomlBase64);
             // after the shared words above, so nothing in a player's save is ever taken for one of them
-            if (route.Id == "save-copy-get") text = text.Replace("{save_copies}", SaveCopies != null ? SaveCopies(remote) : "{\"copies\":[]}");
+            if (route.Id == "content-list") text = text.Replace("{content_list}", ContentList != null ? ContentList() : "{\"enabled\":false,\"files\":[]}");
+            else if (route.Id == "save-copy-get") text = text.Replace("{save_copies}", SaveCopies != null ? SaveCopies(remote) : "{\"copies\":[]}");
             else if (route.Id == "bag-check") text = text.Replace("{bag_put_back}", (BagCheck != null ? BagCheck(body, remote) : 0).ToString());
             else if (route.Id == "palette-watch") text = text.Replace("{palette_kept}", PaletteNotes != null && PaletteNotes(body, remote) ? "true" : "false");
             else if (route.Id == "save-copy-put") text = text.Replace("{copies_taken}", (TakeCopies != null ? TakeCopies(body, remote) : 0).ToString());

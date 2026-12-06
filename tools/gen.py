@@ -11,6 +11,7 @@ One sheet row -> one generated piece of code:
   bag_palette.json -> mag take-outs and shop buys stay off the palette (tools/bag_patch.py) -> three more Xenia patch entries
   launcher_update.json -> the Game Launcher's updates (signed list)    -> server/Generated/Systems.g.cs (Lu*)
   speed_meter.json -> the run speed box's settings (Game Launcher)     -> server/Generated/Systems.g.cs (Sm*)
+  content_share.json -> the files a host shares with joiners           -> server/Generated/Systems.g.cs (Content*)
   xenia_launch.json-> one emulator flag per row                        -> server/Generated/XeniaLaunch.g.cs
   xenia_api.json   -> one HTTP route per row                           -> server/Generated/XeniaApi.g.cs
   zones.json       -> one lobby map per row                            -> server/Generated/Zones.g.cs
@@ -209,6 +210,13 @@ def gen_systems():
             '        public const string LuBaseUrl = %s, LuManifest = %s, LuSignature = %s, LuOldSuffix = %s;' % (cs_str(lu['base_url']), cs_str(lu['manifest']), cs_str(lu['signature']), cs_str(lu['old_suffix'])),
             '        public const int LuTimeoutSeconds = %d;' % lu['timeout_seconds'],
             '        public const string LuKeyN = %s, LuKeyE = %s;' % (cs_str(lu['public_key_n']), cs_str(lu['public_key_e']))]
+    cs = load('content_share.json')['rows']
+    cs_on = next(r for r in cs if r['id'] == 'enabled')['value']
+    out += ['        /// <summary>sheets/content_share.json: what a host shares with joiners (psu/content, psu/content-file).</summary>',
+            '        public const bool ContentShareEnabled = %s;' % ('true' if cs_on else 'false'),
+            '        public static readonly (string Id, string Place, string File)[] ContentFiles = {']
+    out += ['            (%s, %s, %s),' % (cs_str(r['id']), cs_str(r['place']), cs_str(r['file'])) for r in cs if r['id'] != 'enabled' and r['value']]
+    out += ['        };']
     out += ['    }', '}']
     return '\n'.join(out) + '\n'
 
