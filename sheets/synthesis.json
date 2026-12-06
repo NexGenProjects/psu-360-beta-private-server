@@ -16499,5 +16499,7 @@
  "take_success": 0,
  "boards_kept": false,
  "board_stack": true,
+ "make_at_once": true,
+ "make_at_once_about": "Creator 2026-12-05: 'make it where we can make multiple grinders at a time for the number of boards that we have and have it ask if you'd like to make multiple'. The game has two kinds of boards (offline 823E8F68 -> 823EBAE0, sent as 131B kind 0 +0x36, client slot +0x195): weapon, shield and disk boards (code byte 1 = 1-4 or 7) and boards with [???] material choices or an element go through Begin synthesis with the timer, one at a time (Begin's 130F kind 11 +0x38 is 0 online: no count); every other board (grinders, consumables, materials) is made at once: picking its slot (window 82375758, state 3) asks 'How many do you want to synthesize?' when the slot's uses (131B kind 0 +0x5E) are over 1 and the product stacks (types 03 07 0C 0F, 823DED00), up to 131B kind 2 +0x5E; then 130F kind 12 with +0x32 the count and +0x48 the product (82369068), 130D kind 6 Finished pieces, and 130F 13 / 14 / 15 (bag / storage / discard, +0x38 the count). true: the game's way; false: every board timed (0.6.262-0.6.275).",
  "board_stack_max": 99
 }

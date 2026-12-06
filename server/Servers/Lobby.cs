@@ -234,8 +234,9 @@ namespace PsuServer.Servers
                 SendEquipped(s, o);
             }
             storage.Save(s.Account);
-            // no Partner Cards refresh here (2026-12-05): since 0.6.230 the list is the player's own folder, sent when the game asks (1506) or a mag card
-            // changes; refreshing every online player's list (1501 wipes the game's card table) on each enter and leave was in every frozen batch
+            SendCardsTo(s);      // the player's own Partner Cards list (their mag's card first), to them only. 0.6.274 dropped it with the others' refresh and the
+            // mag card went (creator 2026-12-05: 'now its not giving partner cards'): the game's 1506 is in QuietCommands, so this is how a player gets the list.
+            // The others' lists are not refreshed (1501 wipes the game's card table; it was in every frozen stairs batch, 0.6.274).
             Log.Info(s.Conn.Name + " entered " + map.Name + (map.Kind == "room" ? " number " + s.Character.RoomId : "") + " as player " + lid + " of " + (others.Count + 1));
         }
 
@@ -304,7 +305,7 @@ namespace PsuServer.Servers
             {
                 if (!players.Remove(s)) return;
                 magObjects.Remove(s);      // the partner's object went with its owner's place
-                synthSlots.Remove(s);      // and the board they picked to synthesize
+                synthSlots.Remove(s); synthBatch.Remove(s);      // and the board they picked to synthesize
                 if (magPartners.TryGetValue(s, out var gone)) { fighters.Remove(gone.Lid); magPartners.Remove(s); }
                 others = players.ToList();
             }
@@ -1258,7 +1259,7 @@ namespace PsuServer.Servers
             if (StoreItem.Kind(p) == Synthesis.SelectKind) { SynthSelect(s, p); return; }
             if (StoreItem.Kind(p) == Synthesis.MaterialKind) { SynthMaterial(s, p); return; }
             if (StoreItem.Kind(p) == Synthesis.StartKind) { SynthStart(s, p); return; }
-            if (StoreItem.Kind(p) == Synthesis.CancelKind) { SynthCancel(s, p); return; }
+            if (StoreItem.Kind(p) == Synthesis.CancelKind) { if (!SynthBatch(s, p)) SynthCancel(s, p); return; }
             if (Synthesis.MakeKinds.Contains(StoreItem.Kind(p))) { SynthMake(s, p); return; }
             if (StoreItem.Kind(p) == Synthesis.ChoiceKind) { SynthChoices(s); return; }
             if (StoreItem.Kind(p) == Synthesis.TakePickKind) { synthSlots[s] = (int)R.U32(p, 0x38); synthPlaces[s] = -1; Log.Info(s.Character.Name + " picked slot " + R.U32(p, 0x38) + " under Take out item"); return; }
@@ -1382,7 +1383,7 @@ namespace PsuServer.Servers
                 int place = job?.Place ?? PlaceOf(s, slot, recipe);
                 ushort state = (ushort)((job != null ? 1 : 0) + (recipe != null && recipe.Materials.Any(m => m.How == 1) ? 10 : 0));      // 823E8EC0: synthesizing, +10 a [???] slot
                 var (usedNow, usesAll) = recipe == null ? (0, 0) : BoardUses(s.Character, slot, recipe);
-                s.Conn.Send(SynthSlot.Build(s.Lid, s.Gid, SynthBoardKind, slot, state, (ushort)(block != null && recipe == null ? 1 : 0), 0, block ?? none, (ushort)usedNow,
+                s.Conn.Send(SynthSlot.Build(s.Lid, s.Gid, SynthBoardKind, slot, state, (ushort)(block != null && (recipe == null || AtOnce(recipe)) ? 1 : 0), 0, block ?? none, (ushort)usedNow,
                     (ushort)usesAll, 0, BoardName(block)));      // +0x5C used, +0x5E all the slot's uses (client +0x190 / +0x192): over 1 the window asks 'How many do you want to synthesize?' (82375B50 state 3)
                 s.Conn.Send(SynthSlot.Build(s.Lid, s.Gid, SynthSlotKind, slot, (ushort)(recipe == null ? 0 : Synthesis.SuccessPercent), (ushort)(job?.Count ?? 0), (uint)(job == null ? 0 : job.MinutesLeft),
                     recipe == null ? none : BagFile.ItemBlock(0, OutputOf(recipe, place).Product, 1), 0, (ushort)(short)(recipe == null ? 0 : Makeable(s.Character, recipe, slot, stored, place)), 0, new byte[NameBytes]));
@@ -1441,6 +1442,7 @@ namespace PsuServer.Servers
         }
 
         readonly Dictionary<Session, int> synthSlots = new Dictionary<Session, int>();      // the board slot each player picked for synthesis (130F kind 6)
+        readonly Dictionary<Session, (int Slot, int Count)> synthBatch = new Dictionary<Session, (int, int)>();      // a make-at-once board's slot and the How many picked (130F kind 12)
         readonly Dictionary<Session, int> synthPlaces = new Dictionary<Session, int>();      // the choice picked for its [???] slots (130F kind 3), -1 none yet
 
         /// <summary>The choice a slot's [???] materials use: the one picked for the board being worked on, else -1 (none yet); a board with no [???] slot uses 0.</summary>
@@ -1526,6 +1528,42 @@ namespace PsuServer.Servers
             if (Synthesis.BoardsKept) return MakeCap;
             int used = slot >= 0 && slot < c.MagBoardsUsed.Length ? c.MagBoardsUsed[slot] : 0;
             return r.BoardByte * BoardCount(BoardIn(c, slot)) - used;
+        }
+
+        /// <summary>
+        /// A board the game makes at once, no timer (offline 823E8F68 -> 823EBAE0, 131B kind 0 +0x36 = 1; synthesis.json make_at_once): not a weapon, shield or
+        /// disk board (code byte 1 = 1-4 or 7), no [???] material choices and no element. Grinder boards are: picking their slot asks how many.
+        /// </summary>
+        static bool AtOnce(Synthesis.Recipe r)
+        {
+            int kind = (int)(r.Board >> 16 & 0xFF);
+            return Synthesis.MakeAtOnce && !(kind >= 1 && kind <= 4 || kind == 7) && r.Materials.All(m => m.How != 1) && r.Outputs.All(o => o.Element == 0);
+        }
+
+        /// <summary>
+        /// How many for a make-at-once board (C2S 130F kind 12 from the slot list, 82376108 case 5 -> 82369068: +0x32 the count, +0x48 the product; the same kind
+        /// as Cancel, which names a slot with a job). The slot is the idle make-at-once one making that product. The game then asks Finished pieces (130D kind 6)
+        /// and sends 13 / 14 / 15 with the count. False when it isn't one (then it is a Cancel).
+        /// </summary>
+        bool SynthBatch(Session s, byte[] p)
+        {
+            var c = s.Character;
+            var item = StoreItem.Item(p);
+            uint product = (uint)(item[4] << 24 | item[5] << 16 | item[6] << 8 | item[7]);
+            int count = StoreItem.Count(p);
+            var slots = storage.MagBoardsOf(c);
+            if (synthSlots.TryGetValue(s, out int under) && JobOf(c, under) != null) return false;      // the slot picked is synthesizing: a Cancel
+            var idle = Enumerable.Range(0, slots.Length).Where(i => slots[i] != null && JobOf(c, i) == null && RecipeOf(slots[i]) is Synthesis.Recipe r && AtOnce(r)).ToList();
+            var match = idle.Where(i => OutputOf(RecipeOf(slots[i]), 0).Product == product).ToList();
+            int slot = match.Count > 0 ? (synthSlots.TryGetValue(s, out int picked) && match.Contains(picked) ? picked : match[0]) : product == 0 && idle.Count == 1 ? idle[0] : -1;
+            if (slot < 0 || count < 1 || count > MakeCap) return false;
+            synthBatch[s] = (slot, count);
+            synthSlots[s] = slot;
+            synthPlaces[s] = -1;
+            s.Conn.Send(RoomActReply.Build(s.Lid, s.Gid, (uint)Synthesis.CancelReplyKind, 0, 0));      // the offline server answers kind 12 so (823D04B0)
+            var recipe = RecipeOf(slots[slot]);
+            Log.Info(c.Name + " asked to make " + OutputOf(recipe, 0).Name + " x" + count + " at once from " + recipe.BoardName + " (slot " + slot + ", can make " + Makeable(c, recipe, slot, storage.MagItems(c)) + ")");
+            return true;
         }
 
         /// <summary>
@@ -1790,6 +1828,18 @@ namespace PsuServer.Servers
             int slot = synthSlots.TryGetValue(s, out int picked) ? picked : -1;
             var job = JobOf(c, slot);
             var recipe = job?.Recipe;
+            if (job == null && synthBatch.TryGetValue(s, out var batch) && batch.Slot == slot && RecipeOf(storage.MagBoardsOf(c)[slot]) is Synthesis.Recipe now)
+            {
+                var o = OutputOf(now, 0);      // a make-at-once board: what the How many makes, for the bag / storage / discard choice
+                s.Conn.Send(SynthItem.Build(s.Lid, s.Gid, 0, 0, ProductBlock(o.Product, batch.Count, 0, 0)));
+                s.Conn.Send(TakeRoom(s, (ushort)slot, now, null, storage.MagItems(c)));
+                var pc = new byte[BoardBytes]; W.U32Be(pc, 4, o.Product);
+                s.Conn.Send(SynthSlot.Build(s.Lid, s.Gid, SynthNameKind, (ushort)Synthesis.TakeSuccess, 0, 0, 0, pc, 0, 0, 0, NameOf(o.Name)));
+                var fd = BagFile.FullDetail(o.Product, o.Name);
+                s.Conn.Send(SynthInfo.Build(s.Lid, s.Gid, R.Bytes(fd, 0, 48), R.Bytes(fd, 48, 24)));
+                Log.Info(c.Name + " is making " + o.Name + " x" + batch.Count + " at once from slot " + slot + ": bag, storage or discard next");
+                return;
+            }
             if (job == null || recipe == null) { Log.Info(c.Name + " asked for the finished pieces of slot " + slot + ": nothing synthesizing there"); return; }
             if (job.MinutesLeft > 0) { Log.Info(c.Name + " asked for " + (job.Output?.Name ?? recipe.ProductName) + " in slot " + slot + ": " + job.MinutesLeft + " min to go"); return; }
             var block = ProductBlock(job.Product, job.Count, job.Element, job.ElementPercent);
@@ -1841,7 +1891,10 @@ namespace PsuServer.Servers
             if (place < 0) place = 0;
             var output = OutputOf(recipe, place);
             var stored = storage.MagItems(c);
-            int want = Math.Max(1, (int)R.U32(p, 0x38)), can = Makeable(c, recipe, slot, stored, place);
+            int asked = (int)R.U32(p, 0x38);
+            if (asked < 1 && synthBatch.TryGetValue(s, out var batch) && batch.Slot == slot) asked = batch.Count;      // the How many the game sent with kind 12
+            synthBatch.Remove(s);
+            int want = Math.Max(1, asked), can = Makeable(c, recipe, slot, stored, place);
             if (can < want)
             {
                 Log.Info(c.Name + " asked to make " + output.Name + " x" + want + " from slot " + slot + ": can make " + can);
@@ -1896,7 +1949,7 @@ namespace PsuServer.Servers
             var job = JobOf(c, slot);
             if (job == null || job.Product != product)
             {
-                slot = Enumerable.Range(0, c.MagBoardJobs.Length).FirstOrDefault(i => JobOf(c, i)?.Product == product && JobOf(c, i).MinutesLeft == 0);
+                slot = Enumerable.Range(0, c.MagBoardJobs.Length).Where(i => JobOf(c, i)?.Product == product && JobOf(c, i).MinutesLeft == 0).DefaultIfEmpty(slot).First();
                 job = JobOf(c, slot);
             }
             if (job == null && synthSlots.TryGetValue(s, out int chosen) && chosen >= 0 && chosen < slots.Length && JobOf(c, chosen) == null && slots[chosen] != null)

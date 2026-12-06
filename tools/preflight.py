@@ -1058,8 +1058,8 @@ if not (0 <= syx.get('level_speed_percent', -1) <= 100 and 0 <= syx.get('level_s
 for r in syx['rows']:
     if not (1 <= r['minutes'] < 0x1734):
         problems.append('synthesis / %s / minutes: 1 to 5939 (the game keeps at most 99 hours)' % r['id'])
-if not isinstance(syx.get('boards_kept'), bool) or not isinstance(syx.get('board_stack'), bool) or not (1 <= syx.get('board_stack_max', 0) <= 999):
-    problems.append('synthesis: boards_kept and board_stack true or false, board_stack_max 1-999')
+if not isinstance(syx.get('boards_kept'), bool) or not isinstance(syx.get('board_stack'), bool) or not isinstance(syx.get('make_at_once'), bool) or not (1 <= syx.get('board_stack_max', 0) <= 999):
+    problems.append('synthesis: boards_kept, board_stack and make_at_once true or false, board_stack_max 1-999')
 for k in ('select_kind', 'material_kind', 'make_kinds', 'select_reply_kinds', 'material_reply_kind', 'success_percent', 'start_kind', 'start_reply_kind', 'take_kind', 'take_reply_kind', 'cancel_kind', 'cancel_reply_kind', 'item_cmd_kind'):
     if k not in syx:
         problems.append('synthesis: %s' % k)
