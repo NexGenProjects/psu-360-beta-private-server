@@ -692,6 +692,8 @@
   "swing_reach": 60,
   "swing_seen_seconds": 15,
   "swing_min_ms": 300,
+  "swing_spawn_area": true,
+  "swing_spawn_area_about": "Creator 2026-12-05: 'mag is able to deal damage but the damage indicators only show for the last hit'. 21:35:06-08 log: three swings at enemy 42C landed nothing (it hadn't hit anyone yet, so it was never seen), the swing after it hit her (21:35:11) killed it: one number a fight. true: a swing with no enemy seen within swing_reach lands on the lowest-numbered live enemy of the spawn group whose area she is in (its spawn point within its roam radius + swing_reach of her; spawns.json read only); false: only enemies seen in a hit (0.6.251-0.6.276).",
   "swing_about": "The mag's swings land on the server (0.6.251; creator 2026-12-03: 'look at the server logs as to why the mag was not able to damage the enemys. CHeck the private server as to how mags are supposed to hurt it and use that logic'). The game never reports her hits (0.6.245-0.6.250: 0 of 89, 21 swings sent a 0E00 from object 5), and the game's own offline server only takes PP for a partner's attack (0102 kinds 2/3: 823D6768 -> 823DAC00 -> 823DA698/768/838); its damage comes from 0E00 hits (823A7250 -> 823A6CC8). So for each attack the owner's game reports for her (0102 kind 2 or 3, gid 0x2B), the server makes that hit itself and runs it through Lobby.Attack unchanged: her stats and her Hanzo (FighterFor/StatsOf), the target the live enemy nearest her among those seen within swing_seen_seconds (an enemy is seen where it hit someone or was hit, 0E00 +0x30) and within swing_reach game units of the spot the attack was reported at (0102 +0x3C/+0x44), at most one hit per swing_min_ms."
  }
 }

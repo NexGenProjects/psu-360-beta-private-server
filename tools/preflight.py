@@ -1187,8 +1187,8 @@ if not _mp.get("kit") or not _mp.get("kit_about") or len(_mp["kit"]) > 60 or sum
         or any(str(k.get("item", "")).lower() not in _codes or not k.get("name") or not isinstance(k.get("count"), int) or not 1 <= k["count"] <= 99
                or not isinstance(k.get("worn"), bool) or (k["worn"] and not str(k["item"]).startswith("01")) for k in _mp["kit"]):
     problems.append("mag_evolution / party / kit: rows {item (in item_catalog), name, count 1-99, worn (one weapon at most, an 01 code)}, at most 60, and kit_about")
-if not isinstance(_mp.get('swing_reach'), (int, float)) or not 10 <= _mp['swing_reach'] <= 300 or not isinstance(_mp.get('swing_seen_seconds'), int) or not 1 <= _mp['swing_seen_seconds'] <= 120 or not isinstance(_mp.get('swing_min_ms'), int) or not 50 <= _mp['swing_min_ms'] <= 5000 or not _mp.get('swing_about'):
-    problems.append("mag_evolution / party / swing: swing_reach 10-300, swing_seen_seconds 1-120, swing_min_ms 50-5000, and swing_about")
+if not isinstance(_mp.get('swing_reach'), (int, float)) or not 10 <= _mp['swing_reach'] <= 300 or not isinstance(_mp.get('swing_seen_seconds'), int) or not 1 <= _mp['swing_seen_seconds'] <= 120 or not isinstance(_mp.get('swing_min_ms'), int) or not 50 <= _mp['swing_min_ms'] <= 5000 or not _mp.get('swing_about') or not isinstance(_mp.get('swing_spawn_area'), bool):
+    problems.append("mag_evolution / party / swing: swing_reach 10-300, swing_seen_seconds 1-120, swing_min_ms 50-5000, swing_spawn_area true or false, and swing_about")
 import base64 as _b64
 try:
     _look = _b64.b64decode(_mp.get('look', ''))

@@ -2692,6 +2692,17 @@ namespace PsuServer.Servers
                     double dx = kv.Value.X - x, dz = kv.Value.Z - z, d2 = dx * dx + dz * dz;
                     if (d2 <= best) { best = d2; target = kv.Key; }
                 }
+                if (target == 0 && Generated.MagActs.PartySwingSpawnArea)      // none seen near her yet: the spawn group whose area she is in (its lowest live enemy, the wave that is out)
+                {
+                    double nearest = double.MaxValue;
+                    foreach (var sp in Zones.Spawns.Where(g => g.Place == map.Id && spawnGroups.ContainsKey(g.Id)))
+                    {
+                        double dx = sp.X - x, dz = sp.Z - z, d = Math.Sqrt(dx * dx + dz * dz);
+                        if (d > sp.Roam + Generated.MagActs.PartySwingReach || d >= nearest) continue;
+                        uint live = spawnGroups[sp.Id].FirstOrDefault(id => fighters.TryGetValue(id, out var f) && f.Hp > 0 && f.Box == null);
+                        if (live != 0) { nearest = d; target = live; }
+                    }
+                }
                 if (target == 0) return;
                 lastMagSwing = now;
             }
