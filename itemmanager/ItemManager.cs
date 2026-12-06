@@ -214,21 +214,22 @@ namespace ItemManager
                     string root = args[1];
                     var mine = Items.Game(root, out _); Items.gameItems = mine;
                     var psp = Items.Psp(root, out _).First(x => x.Number == args[2].ToUpperInvariant());
-                    int type = Convert.ToInt32(psp.Number.Substring(2, 2), 16);
+                    int type = Convert.ToInt32(psp.Number.Substring(2, 2), 16), pspType = type;
+                    if (ImportForm.IsMag(psp)) { type = args.Length > 4 ? int.Parse(args[4]) : 23; psp = new Item { Number = psp.Number, Name = psp.Name, Category = psp.Category, Type = "Mags", Where = psp.Where }; }
                     string data = Importer.Data(root);
                     var taken = new HashSet<string>(mine.Select(x => x.Number));
                     var slots = Importer.FreeSlots(data, type, taken);
-                    var models = Importer.PspModels(root, type);
+                    var models = Importer.PspModels(root, pspType);
                     var rows = Importer.Rows(data, type);
                     Console.WriteLine(psp.Name + ": " + slots.Count + " free (" + string.Join(", ", slots.Take(6)) + "), " + models.Count + " PSP models, " + rows.Count + " rows");
-                    var slot = args.Length > 3 ? slots.First(x => x.Number == args[3].ToUpperInvariant()) : slots[0];
+                    var slot = args.Length > 3 && args[3] != "first" ? slots.First(x => x.Number == args[3].ToUpperInvariant()) : slots[0];
                     Console.WriteLine(Importer.Import(root, psp, slot, models[Math.Min(models.Count - 1, Convert.ToInt32(psp.Number.Substring(4, 2), 16))], rows.Last().Number, 5000, 500));
                     var after = Importer.Rows(data, type);
                     bool row = after.Any(r => r.Number == slot.Number) && after.Count == rows.Count + 1;
                     bool free = !Importer.FreeSlots(data, type, taken).Any(x => x.Number == slot.Number);
                     var wp = Items.WeaponModel(data, slot.Number);
-                    Console.WriteLine("row there: " + row + ", number no longer free: " + free + ", model loads: " + (wp.Right != null) + " (" + wp.File + "), all old rows same: " + rows.All(r => after.Any(a => a.Number == r.Number && a.Row.SequenceEqual(r.Row))));
-                    return row && free && wp.Right != null ? 0 : 1;
+                    Console.WriteLine("row there: " + row + ", number no longer free: " + free + ", model loads: " + (wp.Right != null || wp.Left != null) + " (" + wp.File + "), all old rows same: " + rows.All(r => after.Any(a => a.Number == r.Number && a.Row.SequenceEqual(r.Row))));
+                    return row && free && (wp.Right != null || wp.Left != null) ? 0 : 1;
                 }
                 catch (Exception e) { Console.WriteLine("failed: " + e); return 1; }
             }
@@ -738,7 +739,7 @@ namespace ItemManager
             }
             cats.SelectedIndexChanged += (s, e) => Fill();
             search.TextChanged += (s, e) => Fill();
-            grid.SelectedIndexChanged += (s, e) => { var i = Picked(); if (i != null) { Show(i); if (import != null) import.Enabled = i.Number.Length == 8 && (i.Category == "Weapons" && Items.MoveSetOf(i.Number) is int t && t >= 1 && t <= 25 || IsClothes(i)); } };
+            grid.SelectedIndexChanged += (s, e) => { var i = Picked(); if (i != null) { Show(i); if (import != null) import.Enabled = i.Number.Length == 8 && (i.Category == "Weapons" && Items.MoveSetOf(i.Number) is int t && t >= 1 && t <= 25 || IsClothes(i) || ImportForm.IsMag(i)); } };
             if (import != null)
                 import.Click += (s, e) =>
                 {
@@ -750,8 +751,14 @@ namespace ItemManager
                             if (f.ShowDialog(this) == DialogResult.OK) { Reload(); status.Text = f.Result; }
                         return;
                     }
-                    using (var f = new ImportForm(this.game, i, Items.gameItems ?? new List<Item>()))
-                        if (f.ShowDialog(this) == DialogResult.OK) { Reload(); status.Text = f.Result; }
+                    for (int actsAs = 23; ;)      // a mag's 'acts like' choice opens the window again for that weapon type
+                        using (var f = new ImportForm(this.game, i, Items.gameItems ?? new List<Item>(), actsAs))
+                        {
+                            var r = f.ShowDialog(this);
+                            if (r == DialogResult.OK) { Reload(); status.Text = f.Result; }
+                            if (r == DialogResult.Retry && f.RetryAs > 0) { actsAs = f.RetryAs; continue; }
+                            break;
+                        }
                 };
             copy.Click += (s, e) => { var i = Picked(); if (i != null && i.Number.Length > 0) Clipboard.SetText(i.Number); };
             if (game)

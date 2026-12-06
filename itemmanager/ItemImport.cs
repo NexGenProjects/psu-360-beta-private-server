@@ -831,16 +831,26 @@ namespace ItemManager
         static readonly Color Back = Color.FromArgb(30, 30, 36), PanelBack = Color.FromArgb(42, 42, 50), Ink = Color.FromArgb(220, 220, 230);
         public string Result;
 
-        public ImportForm(string game, Item psp, List<Item> gameItems)
+        /// <summary>The PSP's mags (weapon types 26 STMag 'Pit...' and 27 SSMag 'Duke...') have no weapon type in the beta: they come in as one of its
+        /// left-hand types (creator 2026-12-06: 'The psp add-on has mags'; the quick way: their looks and names, acting like that weapon). Their archives
+        /// are laid out like the beta's mechguns and crossbows (one left-hand piece).</summary>
+        public static readonly (int Type, string Name)[] MagActsAs = { (23, "Mechguns"), (21, "Crossbows") };      // the beta has no cards of its own (no stats to copy)
+        public static bool IsMag(Item i) => i.Number.Length == 8 && i.Number.StartsWith("01") && (i.Number.Substring(2, 2) == "1A" || i.Number.Substring(2, 2) == "1B");
+        public int RetryAs = -1;      // the 'acts like' choice changed: open again with it
+
+        public ImportForm(string game, Item psp, List<Item> gameItems, int actsAs = 23)
         {
             Text = "Import into the game: " + psp.Name;
             Width = 760; Height = 560; StartPosition = FormStartPosition.CenterParent;
             BackColor = Back; ForeColor = Ink; Font = new Font("Segoe UI", 9.5f);
             int type = Convert.ToInt32(psp.Number.Substring(2, 2), 16), pspIndex = Convert.ToInt32(psp.Number.Substring(4, 2), 16);
+            int pspType = type;
+            bool mag = IsMag(psp);
+            if (mag) { type = actsAs; psp = new Item { Number = psp.Number, Name = psp.Name, Category = psp.Category, Type = "Mags", Where = psp.Where, Order = psp.Order }; }
             string data = Importer.Data(game);
             var taken = new HashSet<string>(gameItems.Select(i => i.Number).Concat(Importer.ReadImported(game).Select(r => Convert.ToString(r["item"]))), StringComparer.OrdinalIgnoreCase);
             var slots = data == null ? new List<Importer.Slot>() : Importer.FreeSlots(data, type, taken);
-            var models = Importer.PspModels(game, type);
+            var models = Importer.PspModels(game, pspType);
             var rows = data == null ? new List<(string Number, byte[] Row)>() : Importer.Rows(data, type);
             ComboBox Combo() => new ComboBox { Width = 330, DropDownStyle = ComboBoxStyle.DropDownList, BackColor = PanelBack, ForeColor = Ink };
             var number = Combo(); var model = Combo(); var stats = Combo();
@@ -874,6 +884,14 @@ namespace ItemManager
             Label L(string t) => new Label { Text = t, AutoSize = true, Padding = new Padding(0, 6, 0, 0) };
             grid.Controls.Add(L("PSP weapon:")); grid.Controls.Add(L(psp.Name + "  (" + psp.Type + ", " + psp.Where + ")"));
             grid.Controls.Add(L("Name in the game:")); grid.Controls.Add(nameBox);
+            if (mag)
+            {
+                var acts = new ComboBox { Width = 330, DropDownStyle = ComboBoxStyle.DropDownList, BackColor = PanelBack, ForeColor = Ink };
+                foreach (var a in MagActsAs) acts.Items.Add(a.Name + " (left hand; it attacks like one)");
+                acts.SelectedIndex = Math.Max(0, Array.FindIndex(MagActsAs, a => a.Type == actsAs));
+                acts.SelectedIndexChanged += (s, e) => { if (MagActsAs[acts.SelectedIndex].Type != actsAs) { RetryAs = MagActsAs[acts.SelectedIndex].Type; DialogResult = DialogResult.Retry; Close(); } };
+                grid.Controls.Add(L("Mag acts like:")); grid.Controls.Add(acts);
+            }
             grid.Controls.Add(L("Free number:")); grid.Controls.Add(number);
             grid.Controls.Add(L("Model (PSP):")); grid.Controls.Add(model);
             grid.Controls.Add(L("Stats copied from:")); grid.Controls.Add(stats);
@@ -890,7 +908,7 @@ namespace ItemManager
             if (number.Items.Count > 0) number.SelectedIndex = 0;
             stats.SelectedIndexChanged += (s, e) => FromTemplate();
             if (stats.Items.Count > 0) stats.SelectedIndex = stats.Items.Count - 1;
-            string guess = "IW_" + type.ToString("00") + "_" + (pspIndex + 1).ToString("00");
+            string guess = "IW_" + pspType.ToString("00") + "_" + (pspIndex + 1).ToString("00");
             int g = models.FindIndex(m => Path.GetFileNameWithoutExtension(m).Equals(guess, StringComparison.OrdinalIgnoreCase));
             model.SelectedIndexChanged += (s, e) =>
             {
