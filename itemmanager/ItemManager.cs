@@ -140,6 +140,11 @@ namespace ItemManager
                 Console.WriteLine(Importer.ImportBullets(args[1], int.Parse(args[2]), mine));
                 return 0;
             }
+            if (args.Length >= 3 && args[0] == "--limit")      // dev check: --limit <game folder> <n>: raises the weapon model limit
+            {
+                Console.WriteLine(Importer.RaiseModelLimit(args[1], int.Parse(args[2])));
+                return 0;
+            }
             if (args.Length >= 2 && args[0] == "--undo-check") { Console.WriteLine(Importer.UndoAll(args[1])); return 0; }      // dev check: undo every import in a copy of the game folder
             if (args.Length >= 3 && args[0] == "--import-check")      // dev check: --import-check <a copy of the game folder> <PSP item number>: imports it into that copy and reads it back
             {
@@ -515,7 +520,27 @@ namespace ItemManager
                 if (MessageBox.Show(this, "Put the game's item files back as they were before the first import, and forget every imported weapon?", "Undo all imports", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
                 try { status.Text = Importer.UndoAll(game); Reload(); } catch (Exception ex) { status.Text = "Couldn't undo: " + ex.Message; }
             };
-            top.Controls.Add(pick); top.Controls.Add(undoImports);
+            var limit = Button("Raise weapon model limit...");
+            limit.Click += (s, e) =>
+            {
+                string data = Items.DataFolder(game);
+                if (data == null) { status.Text = "The game's DATA folder wasn't found."; return; }
+                int now = Importer.ModelSlots(data);
+                using (var f = new Form { Text = "Weapon model limit", Width = 520, Height = 220, StartPosition = FormStartPosition.CenterParent, BackColor = Back, ForeColor = Ink, Font = Font, FormBorderStyle = FormBorderStyle.FixedDialog, MaximizeBox = false, MinimizeBox = false })
+                {
+                    var info = new Label { Dock = DockStyle.Top, Height = 80, Padding = new Padding(10), Text = "The game can load " + now + " weapon models now (583 is the game's own). Imported weapons need a model slot each. "
+                        + "Set the new limit (more than " + now + ", up to 32767); new slots are added to the weapon model archive and a patch lets the game load them. Close the game first." };
+                    var box = new NumericUpDown { Minimum = now + 1, Maximum = 32767, Value = Math.Min(32767, now + 200), Width = 120, Left = 12, Top = 92 };
+                    var ok = Button("Raise the limit"); ok.Left = 150; ok.Top = 90; ok.DialogResult = DialogResult.OK;
+                    f.Controls.Add(box); f.Controls.Add(ok); f.Controls.Add(info); f.AcceptButton = ok;
+                    if (f.ShowDialog(this) != DialogResult.OK) return;
+                    Cursor = Cursors.WaitCursor;
+                    try { status.Text = Importer.RaiseModelLimit(game, (int)box.Value); }
+                    catch (Exception ex) { status.Text = "Couldn't raise the limit: " + ex.Message; }
+                    finally { Cursor = Cursors.Default; }
+                }
+            };
+            top.Controls.Add(pick); top.Controls.Add(undoImports); top.Controls.Add(limit);
             Controls.Add(tabs); Controls.Add(top); Controls.Add(status);
             Reload();
         }

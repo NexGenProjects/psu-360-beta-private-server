@@ -70,7 +70,7 @@ namespace ItemManager
         {
             public int Type, Maker, Index, Model, Piece, Donor = -1;      // Donor: the weapon list entry whose unused model slot it borrows (-1: its own)
             public string Number => string.Format("01{0:X2}{1:X2}{2:X2}", Type, Index, Maker);
-            public override string ToString() => Number + "  (" + MakerNames[Maker] + ", number " + Index + (Donor >= 0 ? ", a borrowed model slot" : "") + ")";
+            public override string ToString() => Number + "  (" + MakerNames[Maker] + ", number " + Index + (Donor >= 0 ? ", a borrowed model slot" : Donor == -2 ? ", a new model slot" : "") + ")";
         }
 
         /// <summary>The free numbers of a weapon type: no row in its table, a model slot in the weapon list, used by no other number, and no item of the game's or an import's.</summary>
@@ -129,6 +129,16 @@ namespace ItemManager
                     free.Add(s);
                 }
             // the pool to borrow from: entries of numbers without a row, whose model no other number uses, of the same kind, not one of this type's own
+            // fresh slots first: model slots past the game's 583 (the raised limit) that no number uses, each with a piece of a model of this type
+            int slotsNow = ModelSlots(data);
+            var typePiece = Enumerable.Range(0, 4 * ListPerMaker).Select(i => Entry(type, i / ListPerMaker, i % ListPerMaker)).Where(k => ModelAt(k) != 0xFFFF).Select(k => Be16(list, listRoot + k * 4 + 2)).DefaultIfEmpty(-1).First();
+            var fresh = new Queue<int>(Enumerable.Range(GameModelSlots, Math.Max(0, slotsNow - GameModelSlots)).Where(m => !used.ContainsKey(m)));
+            if (typePiece >= 0)
+                foreach (var s in free.Where(x => x.Model < 0))
+                {
+                    if (fresh.Count == 0) break;
+                    s.Model = fresh.Dequeue(); s.Piece = typePiece; s.Donor = -2;
+                }
             var pool = new Queue<int>(Enumerable.Range(0, entries).Where(k =>
             {
                 int m = ModelAt(k);
@@ -621,6 +631,103 @@ namespace ItemManager
             return missing.Count + " element bullet(s) added: " + string.Join(", ", missing.Select(m => m.Name));
         }
 
+        // ---- the weapon model limit (creator 2026-12-06: 'make a button for us to press in the tool to increase the item limit and have us be able to
+        // specify the limit each time'): the game loads xf_ItemWeaponAll.afs slots 0-0x246 only - 821CB638 (the weapon list's slot, cmpwi 0x247 at
+        // 821CB6F4), 821CC230 (cmpwi 0x247 at 821CC258) and the archive opened with 0x247 entries (li r6,0x247 at 821CC4D0). The Item Manager's own patch
+        // file (patches/534507E9 - Item Manager.patch.toml, beside the server's) sets those three to the new limit, and the archive gets that many slots
+        // (copies of slot 0 until an import fills one). The weapon's second number (its piece, checked against 0x2E0 at 821CB704 / 821CC268) is left
+        // alone: a new slot takes the piece of a model of its own type. Numbers stay 14 a maker (the tables' layout).
+
+        public const int GameModelSlots = 0x247;
+        public const string LimitPatchFile = "534507E9 - Item Manager.patch.toml";
+        static readonly (uint Address, uint Word, string What)[] LimitSites =
+        {
+            (0x821CB6F4, 0x2F0A0247, "the weapon list's model slot check (821CB638)"),
+            (0x821CC258, 0x2F0B0247, "the weapon loader's model slot check (821CC230)"),
+            (0x821CC4D0, 0x38C00247, "the weapon model archive's entry count (821CC230)"),
+        };
+
+        public static int ModelSlots(string data)
+        {
+            using (var f = File.OpenRead(Path.Combine(data, ModelAfs))) { var h = new byte[8]; f.Read(h, 0, 8); return BitConverter.ToInt32(h, 4); }
+        }
+
+        /// <summary>Gives the game n weapon model slots (more than it has): new archive slots and the patch that lets the game load them.</summary>
+        public static string RaiseModelLimit(string game, int n)
+        {
+            if (GameRunning()) throw new Exception("close the game first");
+            string data = Data(game) ?? throw new Exception("the game's DATA folder wasn't found");
+            int now = ModelSlots(data);
+            if (n <= now) throw new Exception("the limit is already " + now + "; pick a bigger number");
+            if (n > 0x7FFF) throw new Exception("the most the game's checks can hold is 32767");
+            Backup(data, ModelAfs);
+            var d = File.ReadAllBytes(Path.Combine(data, ModelAfs));
+            var entries = Afs.Read(d);
+            int ntOff = BitConverter.ToInt32(d, 8 + 8 * entries.Count), ntSize = BitConverter.ToInt32(d, 12 + 8 * entries.Count);
+            var names = new byte[ntSize]; Array.Copy(d, ntOff, names, 0, ntSize);
+            var placeholder = new byte[entries[0].Size]; Array.Copy(d, entries[0].Off, placeholder, 0, placeholder.Length);
+            int total = n, headerEnd = 8 + 8 * (total + 1);
+            int pos = Up(headerEnd, 0x800);
+            var offs = new int[total]; var sizes = new int[total];
+            for (int i = 0; i < total; i++) { offs[i] = pos; sizes[i] = i < entries.Count ? entries[i].Size : placeholder.Length; pos = Up(pos + sizes[i], 0x800); }
+            var newNames = new byte[total * 0x30];
+            Array.Copy(names, 0, newNames, 0, Math.Min(names.Length, entries.Count * 0x30));
+            for (int i = entries.Count; i < total; i++)
+            {
+                Array.Copy(names, 0, newNames, i * 0x30, 0x30);
+                var nm = Encoding.ASCII.GetBytes(("IW___new_" + i.ToString("00000") + ".nbl").PadRight(32, '\0'));
+                Array.Copy(nm, 0, newNames, i * 0x30, 32);
+                BitConverter.GetBytes(placeholder.Length).CopyTo(newNames, i * 0x30 + 0x2C);
+            }
+            int namesAt = pos;
+            var o = new byte[Up(namesAt + newNames.Length, 0x800)];
+            Array.Copy(d, 0, o, 0, 4); BitConverter.GetBytes(total).CopyTo(o, 4);
+            for (int i = 0; i < total; i++)
+            {
+                BitConverter.GetBytes(offs[i]).CopyTo(o, 8 + 8 * i); BitConverter.GetBytes(sizes[i]).CopyTo(o, 12 + 8 * i);
+                if (i < entries.Count) Array.Copy(d, entries[i].Off, o, offs[i], sizes[i]); else Array.Copy(placeholder, 0, o, offs[i], sizes[i]);
+            }
+            BitConverter.GetBytes(namesAt).CopyTo(o, 8 + 8 * total); BitConverter.GetBytes(newNames.Length).CopyTo(o, 12 + 8 * total);
+            Array.Copy(newNames, 0, o, namesAt, newNames.Length);
+            File.WriteAllBytes(Path.Combine(data, ModelAfs), o);
+            WriteLimitPatch(game, total);
+            return "The game can now load " + total + " weapon models (was " + now + "): " + (total - now) + " new slots for imports. The patch is patches\\" + LimitPatchFile + ".";
+        }
+
+        static void WriteLimitPatch(string game, int n)
+        {
+            string dir = Path.Combine(game, "patches");
+            Directory.CreateDirectory(dir);
+            string serverPatch = Path.Combine(dir, "534507E9 - PSU Private Server.patch.toml");
+            string hash = "723BE9A611E5EC09", title = "Phantasy Star Universe (online beta)";
+            if (File.Exists(serverPatch))
+                foreach (var line in File.ReadLines(serverPatch).Take(10))
+                {
+                    if (line.StartsWith("hash = ")) hash = line.Substring(7).Trim().Trim('"');
+                    if (line.StartsWith("title_name = ")) title = line.Substring(13).Trim().Trim('"');
+                }
+            var sb = new StringBuilder();
+            sb.AppendLine("# Written by the Item Manager (dev/Item Manager.exe): the weapon model limit. Undo all imports removes it.");
+            sb.AppendLine("title_name = \"" + title + "\"");
+            sb.AppendLine("title_id = \"534507E9\"");
+            sb.AppendLine("hash = \"" + hash + "\"");
+            sb.AppendLine();
+            sb.AppendLine("[[patch]]");
+            sb.AppendLine("    name = \"Item Manager: weapon model limit " + n + "\"");
+            sb.AppendLine("    desc = \"Lets the game load " + n + " weapon models (was 583) from xf_ItemWeaponAll.afs\"");
+            sb.AppendLine("    author = \"PSU 360 Beta Private Server Item Manager\"");
+            sb.AppendLine("    is_enabled = true");
+            foreach (var site in LimitSites)
+            {
+                sb.AppendLine();
+                sb.AppendLine("    # " + site.What + ": " + GameModelSlots + " -> " + n);
+                sb.AppendLine("    [[patch.be32]]");
+                sb.AppendLine("        address = 0x" + site.Address.ToString("X8"));
+                sb.AppendLine("        value = 0x" + ((site.Word & 0xFFFF0000) | (uint)n).ToString("X8"));
+            }
+            File.WriteAllText(Path.Combine(dir, LimitPatchFile), sb.ToString());
+        }
+
         public static bool GameRunning() => System.Diagnostics.Process.GetProcessesByName("xenia_canary_netplay").Length > 0 || System.Diagnostics.Process.GetProcessesByName("xenia_canary").Length > 0;
 
         /// <summary>Writes the weapon into the game's files and dev/Imported Items.json. Returns what it did, in words.</summary>
@@ -645,6 +752,12 @@ namespace ItemManager
             if (element >= 0) row[ElementAt] = (byte)Math.Min(6, element);      // its color: the game paints the element's
             if (elementPercent >= 0) row[ElementPercentAt] = (byte)Math.Min(100, elementPercent);
             AddRow(table, slot.Maker, slot.Index, row);
+            if (slot.Donor == -2)      // a new model slot (the raised limit): this number's weapon list entry takes it
+            {
+                var list = param.First(f => f.Name == "itemWeaponList.ynr").Data;
+                int mineAt = (int)Be(list, 8) + (((slot.Type - 1) * 4 + slot.Maker) * ListPerMaker + slot.Index) * 4;
+                list[mineAt] = (byte)(slot.Model >> 8); list[mineAt + 1] = (byte)slot.Model; list[mineAt + 2] = (byte)(slot.Piece >> 8); list[mineAt + 3] = (byte)slot.Piece;
+            }
             if (slot.Donor >= 0)      // the borrowed model slot: this number's weapon list entry takes it, the donor (a number with no item) gives it up
             {
                 var list = param.First(f => f.Name == "itemWeaponList.ynr").Data;
@@ -691,6 +804,8 @@ namespace ItemManager
                 if (e.atp != null && e.ata != null && e.need != null && e.pp != null)
                     try { SetStats(game, e.item, new Stats { Atp = e.atp.Value, Ata = e.ata.Value, Need = e.need.Value, Pp = e.pp.Value, Element = e.element ?? -1, ElementPercent = e.elementPercent ?? -1 }); } catch (Exception) { }
             }
+            string limitPatch = Path.Combine(game, "patches", LimitPatchFile);
+            if (File.Exists(limitPatch)) File.Delete(limitPatch);      // the model archive is back to 583 slots
             var imports = ReadImported(game);
             int had = imports.Count;
             TakeOutOfLists(game, imports);
