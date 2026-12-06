@@ -297,11 +297,176 @@ namespace ItemManager
             File.WriteAllText(ImportedFile(game), "[" + Environment.NewLine + string.Join("," + Environment.NewLine, rows.Select(r => "  " + js.Serialize(r))) + Environment.NewLine + "]" + Environment.NewLine);
         }
 
+        // ---- duplicates (creator 2026-12-06: 'when we go to import something from other places it checks to see if our game files already has it and
+        // says possible duplicate found. Are you sure you want to import this?')
+
+        /// <summary>
+        /// What makes an import look like something the game already has, by name (creator 2026-12-06: 'Just do it based on name for now'; the PSP's
+        /// models are lower poly than the 360's, so shapes don't match): the same name among the game's items, the imported ones or the names already
+        /// written in the game's weapon texts (unused numbers are often named). Empty: nothing found.
+        /// </summary>
+        public static List<string> Duplicates(string game, Item psp, string modelPath, List<Item> gameItems)
+        {
+            var why = new List<string>();
+            string name = psp.Name.Trim();
+            string Named(string number) => gameItems.FirstOrDefault(i => i.Number.Equals(number, StringComparison.OrdinalIgnoreCase))?.Name;
+            foreach (var i in gameItems.Where(i => i.Name.Trim().Equals(name, StringComparison.OrdinalIgnoreCase)))
+                why.Add("The game already has an item called \"" + i.Name + "\" (" + i.Number + (i.UsedIn == "Imported from the PSP" ? ", imported before" : "") + ").");
+            var imported = ReadImported(game);
+            foreach (var r in imported)
+            {
+                if (Convert.ToString(r["name"]).Trim().Equals(name, StringComparison.OrdinalIgnoreCase) && !why.Any(w => w.Contains(Convert.ToString(r["item"]).ToUpperInvariant())))
+                    why.Add("\"" + name + "\" was imported before as " + Convert.ToString(r["item"]).ToUpperInvariant() + ".");
+            }
+            string data = Data(game);
+            if (data == null) return why;
+            var texts = ReadNbl(File.ReadAllBytes(Path.Combine(data, TextNbl)));
+            for (int m = 0; m < MakerTexts.Length; m++)
+            {
+                var f = texts.FirstOrDefault(x => x.Name == MakerTexts[m]);
+                if (f == null) continue;
+                var groups = Items.Groups(f.Data);
+                for (int g = 0; g < groups.Count; g++)
+                    for (int i = 0; i < groups[g].Count; i++)
+                    {
+                        if (!groups[g][i].Trim().Equals(name, StringComparison.OrdinalIgnoreCase)) continue;
+                        string number = string.Format("01{0:X2}{1:X2}{2:X2}", g + 1, i, m);
+                        if (!why.Any(w => w.Contains(number))) why.Add("The game's own weapon names already have \"" + name + "\" at " + number + (Named(number) == null ? " (a number with no item yet)" : "") + ".");
+                    }
+            }
+            return why;
+        }
+
+        // ---- the dev lists (creator 2026-12-06: 'anytime you add a new item it will put it into its specified json sheet as well for us to look up where
+        // the item# is'): dev/All Items.json and dev/<category>/<type>.json, the server's own lists (Storage.WriteAllItems), get the import at once
+
+        public const string ImportedUse = "Imported from the PSP";
+
+        static string FileName(string s) => string.Concat(s.Select(c => Path.GetInvalidFileNameChars().Contains(c) ? '_' : c));
+
+        static List<Dictionary<string, object>> ReadList(string f)
+        {
+            if (!File.Exists(f)) return new List<Dictionary<string, object>>();
+            return ((object[])new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.DeserializeObject(File.ReadAllText(f))).OfType<Dictionary<string, object>>().ToList();
+        }
+
+        /// <summary>Written as the server writes them: one item a block, its keys a line each, usedIn on one line.</summary>
+        const string NL = "\n";
+        static void WriteList(string f, List<Dictionary<string, object>> rows)
+        {
+            var js = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
+            var sb = new StringBuilder("[" + NL);
+            for (int i = 0; i < rows.Count; i++)
+            {
+                sb.Append("  {" + NL);
+                sb.Append(string.Join("," + NL, rows[i].Select(kv => "    " + js.Serialize(kv.Key) + ": " + js.Serialize(kv.Value))));
+                sb.Append(NL + "  }" + (i + 1 < rows.Count ? "," : "") + NL);
+            }
+            sb.Append("]" + NL);
+            Directory.CreateDirectory(Path.GetDirectoryName(f));
+            File.WriteAllText(f, sb.ToString());
+        }
+
+        static IEnumerable<string> Lists(string game, string type) =>
+            new[] { Path.Combine(game, "dev", "All Items.json"), Path.Combine(game, "dev", "Weapons", FileName(type) + ".json") };
+
+        /// <summary>The import's row in both lists (replacing any of the same number).</summary>
+        static void PutInLists(string game, string number, string name, string type, int price, int sell)
+        {
+            foreach (var f in Lists(game, type))
+            {
+                var rows = ReadList(f);
+                rows.RemoveAll(r => Convert.ToString(r.TryGetValue("item", out var it) ? it : "").Equals(number, StringComparison.OrdinalIgnoreCase));
+                int order = rows.Count(r => Convert.ToString(r.TryGetValue("type", out var t) ? t : "") == type) + 1;
+                int inGame = rows.Select(r => r.TryGetValue("orderInGame", out var o) ? Convert.ToInt32(o) : 0).DefaultIfEmpty(0).Max() + 1;
+                rows.Add(new Dictionary<string, object> { ["name"] = name, ["item"] = number.ToLowerInvariant(), ["category"] = "Weapons", ["type"] = type,
+                    ["order"] = order, ["orderInGame"] = inGame, ["price"] = price, ["sell"] = sell, ["usedIn"] = new[] { ImportedUse } });
+                WriteList(f, rows);
+            }
+        }
+
+        /// <summary>Takes imports out of the lists (Undo).</summary>
+        static void TakeOutOfLists(string game, IEnumerable<Dictionary<string, object>> imports)
+        {
+            foreach (var g in imports.GroupBy(r => Convert.ToString(r.TryGetValue("type", out var t) ? t : "")))
+            {
+                var numbers = new HashSet<string>(g.Select(r => Convert.ToString(r["item"])), StringComparer.OrdinalIgnoreCase);
+                foreach (var f in Lists(game, g.Key))
+                {
+                    if (!File.Exists(f)) continue;
+                    var rows = ReadList(f);
+                    if (rows.RemoveAll(r => numbers.Contains(Convert.ToString(r.TryGetValue("item", out var it) ? it : ""))) > 0) WriteList(f, rows);
+                }
+            }
+        }
+
+        // ---- names in the game's own text (creator 2026-12-06: 'make it where we can edit names as well for the items in case we need to edit from
+        // Japanese to English'): where an item's name sits in ga_Text_AE.nbl, as tools/item_names.py finds it
+
+        static readonly Dictionary<int, int> GeneralGroups = new Dictionary<int, int> { [0x0301] = 16, [0x0302] = 17, [0x0C01] = 20, [0x0C02] = 21, [0x0F01] = 34, [0x0B01] = 22 };
+        static readonly Dictionary<int, int> ArtFirst = new Dictionary<int, int> { [4] = 0, [5] = 13, [6] = 23 };
+
+        /// <summary>The text file, group and line of an item's name; null when the kind's names aren't known.</summary>
+        public static (string File, int Group, int Line)? TextPlace(string number)
+        {
+            if (number == null || number.Length != 8) return null;
+            int c0 = Convert.ToInt32(number.Substring(0, 2), 16), c1 = Convert.ToInt32(number.Substring(2, 2), 16), c2 = Convert.ToInt32(number.Substring(4, 2), 16), c3 = Convert.ToInt32(number.Substring(6, 2), 16);
+            if (c0 == 1) return (MakerTexts[c3 & 3], c1 - 1, c2);
+            if (c0 == 2) return ("ItemShieldText_AE.bin", c3 & 0x3F, c2);
+            if (c0 == 8) return ("ItemShieldText_AE.bin", 2 + c1, c2);
+            if (ArtFirst.TryGetValue(c0, out int first)) return ("ItemAbilityText_AE.bin", first + c1 - 1, c2);
+            if (c0 == 7) return ("ItemGeneralText_AE.bin", c1 - 1, c2);
+            if (c0 == 0x0D) return ("ItemGeneralText_AE.bin", 23 + c1, c2);
+            if (c0 == 9) return ("ItemCostumeText_AE.bin", c1 - 1, c2);
+            if (c0 == 0x0A) return ("ItemCostumeText_AE.bin", 5 + c1, c2);
+            if (GeneralGroups.TryGetValue(c0 << 8 | c1, out int g)) return ("ItemGeneralText_AE.bin", g, c2);
+            return null;
+        }
+
+        static string NameIn(byte[] textNbl, string number)
+        {
+            var place = TextPlace(number);
+            if (place == null) return null;
+            var f = ReadNbl(textNbl).FirstOrDefault(x => x.Name == place.Value.File);
+            if (f == null) return null;
+            var groups = Items.Groups(f.Data);
+            return place.Value.Group < groups.Count && place.Value.Line < groups[place.Value.Group].Count ? groups[place.Value.Group][place.Value.Line] : null;
+        }
+
+        /// <summary>The name the game shows now, and the one it had before the Item Manager changed anything (its backup).</summary>
+        public static string GameName(string game, string number)
+        {
+            string data = Data(game);
+            return data == null ? null : NameIn(File.ReadAllBytes(Path.Combine(data, TextNbl)), number);
+        }
+
+        public static string OriginalName(string game, string number)
+        {
+            string data = Data(game);
+            if (data == null) return null;
+            string backup = Path.Combine(data, BackupFolder, TextNbl);
+            return NameIn(File.ReadAllBytes(File.Exists(backup) ? backup : Path.Combine(data, TextNbl)), number);
+        }
+
+        /// <summary>Writes an item's name into the game's text (ga_Text_AE.nbl, backed up first).</summary>
+        public static void Rename(string game, string number, string name)
+        {
+            if (GameRunning()) throw new Exception("close the game first (it reads its names when it starts)");
+            string data = Data(game) ?? throw new Exception("the game's DATA folder wasn't found");
+            var place = TextPlace(number) ?? throw new Exception("where this kind of item keeps its name isn't known");
+            Backup(data, TextNbl);
+            var texts = ReadNbl(File.ReadAllBytes(Path.Combine(data, TextNbl)));
+            var f = texts.First(x => x.Name == place.File);
+            f.Data = SetLine(f.Data, place.Group, place.Line, name);
+            File.WriteAllBytes(Path.Combine(data, TextNbl), PsuServer.Data.Nbl.Pack(texts));
+        }
+
         public static bool GameRunning() => System.Diagnostics.Process.GetProcessesByName("xenia_canary_netplay").Length > 0 || System.Diagnostics.Process.GetProcessesByName("xenia_canary").Length > 0;
 
         /// <summary>Writes the weapon into the game's files and dev/Imported Items.json. Returns what it did, in words.</summary>
-        public static string Import(string game, Item psp, Slot slot, string modelPath, string copyFrom, int price, int sell)
+        public static string Import(string game, Item psp, Slot slot, string modelPath, string copyFrom, int price, int sell, string name = null)
         {
+            if (!string.IsNullOrWhiteSpace(name) && name.Trim() != psp.Name) psp = new Item { Number = psp.Number, Name = name.Trim(), Category = psp.Category, Type = psp.Type, Where = psp.Where, Order = psp.Order };
             if (GameRunning()) throw new Exception("close the game first (it reads these files when it starts)");
             string data = Data(game) ?? throw new Exception("the game's DATA folder wasn't found");
             foreach (var f in new[] { ParamNbl, TextNbl, ModelAfs }) Backup(data, f);
@@ -330,6 +495,7 @@ namespace ItemManager
             foreach (var kv in details) entry[kv.Key] = kv.Value;
             rows.Add(entry);
             WriteImported(game, rows);
+            PutInLists(game, slot.Number, psp.Name, psp.Type, price, sell);      // dev/All Items.json and dev/Weapons/<type>.json, at once
             return psp.Name + " is in the game as " + slot.Number + " (" + MakerNames[slot.Maker] + ", number " + slot.Index + "), model " + Path.GetFileName(modelPath)
                 + ", stats of " + copyFrom + ". The private server knows it from its next start.";
         }
@@ -343,7 +509,11 @@ namespace ItemManager
             int n = 0;
             foreach (var f in new[] { ParamNbl, TextNbl, ModelAfs })
                 if (File.Exists(Path.Combine(dir, f))) { File.Copy(Path.Combine(dir, f), Path.Combine(data, f), true); n++; }
-            int had = ReadImported(game).Count;
+            foreach (var e in Items.ReadEdits(game).Values.Where(e => !string.IsNullOrEmpty(e.name)))      // names changed by hand stay changed
+                try { Rename(game, e.item, e.name); } catch (Exception) { }
+            var imports = ReadImported(game);
+            int had = imports.Count;
+            TakeOutOfLists(game, imports);
             if (File.Exists(ImportedFile(game))) File.Delete(ImportedFile(game));
             return n == 0 ? "Nothing to undo: no import was made." : "The game's files are back as they were (" + n + " files) and " + had + " import(s) forgotten.";
         }
@@ -371,6 +541,7 @@ namespace ItemManager
             foreach (var s in slots) number.Items.Add(s);
             foreach (var m in models) model.Items.Add(Path.GetFileNameWithoutExtension(m));
             foreach (var r in rows) stats.Items.Add(r.Number + "  " + (gameItems.FirstOrDefault(i => i.Number == r.Number)?.Name ?? ""));
+            var nameBox = new TextBox { Width = 330, BackColor = PanelBack, ForeColor = Ink, Text = psp.Name };
             var price = new TextBox { Width = 90, BackColor = PanelBack, ForeColor = Ink, Text = "5000" };
             var sell = new TextBox { Width = 90, BackColor = PanelBack, ForeColor = Ink, Text = "500" };
             var picture = new PictureBox { Width = 330, Height = 330, BackColor = Color.FromArgb(60, 60, 70) };
@@ -379,6 +550,7 @@ namespace ItemManager
             var grid = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, Padding = new Padding(10) };
             Label L(string t) => new Label { Text = t, AutoSize = true, Padding = new Padding(0, 6, 0, 0) };
             grid.Controls.Add(L("PSP weapon:")); grid.Controls.Add(L(psp.Name + "  (" + psp.Type + ", " + psp.Where + ")"));
+            grid.Controls.Add(L("Name in the game:")); grid.Controls.Add(nameBox);
             grid.Controls.Add(L("Free number:")); grid.Controls.Add(number);
             grid.Controls.Add(L("Model (PSP):")); grid.Controls.Add(model);
             grid.Controls.Add(L("Stats copied from:")); grid.Controls.Add(stats);
@@ -405,7 +577,17 @@ namespace ItemManager
             {
                 if (!int.TryParse(price.Text, out int p) || p < 0 || !int.TryParse(sell.Text, out int se) || se < 0) { note.Text = "Price and sell price must be whole numbers."; return; }
                 Cursor = Cursors.WaitCursor;
-                try { Result = Importer.Import(game, psp, (Importer.Slot)number.SelectedItem, models[model.SelectedIndex], rows[stats.SelectedIndex].Number, p, se); DialogResult = DialogResult.OK; Close(); }
+                List<string> dupes;
+                if (nameBox.Text.Trim().Length == 0) { note.Text = "Give it a name."; Cursor = Cursors.Default; return; }
+                var named = new Item { Number = psp.Number, Name = nameBox.Text.Trim(), Category = psp.Category, Type = psp.Type, Where = psp.Where };
+                try { dupes = Importer.Duplicates(game, named, models[model.SelectedIndex], gameItems); }
+                catch (Exception ex) { dupes = new List<string> { "The check couldn't finish: " + ex.Message }; }
+                Cursor = Cursors.Default;
+                if (dupes.Count > 0 && MessageBox.Show(this, "Possible duplicate found:\r\n\r\n- " + string.Join("\r\n- ", dupes) + "\r\n\r\nAre you sure you want to import this?",
+                        "Possible duplicate found", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+                { note.Text = "Not imported."; return; }
+                Cursor = Cursors.WaitCursor;
+                try { Result = Importer.Import(game, psp, (Importer.Slot)number.SelectedItem, models[model.SelectedIndex], rows[stats.SelectedIndex].Number, p, se, nameBox.Text); DialogResult = DialogResult.OK; Close(); }
                 catch (Exception ex) { note.Text = "Couldn't import: " + ex.Message; }
                 finally { Cursor = Cursors.Default; }
             };

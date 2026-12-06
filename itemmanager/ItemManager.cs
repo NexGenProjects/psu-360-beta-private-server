@@ -45,6 +45,24 @@ namespace ItemManager
                 Application.Run(f);
                 return 0;
             }
+            if (args.Length >= 3 && args[0] == "--dup-check")      // dev check: --dup-check <game folder> <PSP number> [model file name]: what the duplicate check finds
+            {
+                var mine = Items.Game(args[1], out _); Items.gameItems = mine;
+                var psp = Items.Psp(args[1], out _).First(x => x.Number == args[2].ToUpperInvariant());
+                var models = Importer.PspModels(args[1], Convert.ToInt32(psp.Number.Substring(2, 2), 16));
+                string model = args.Length > 3 ? models.FirstOrDefault(m => Path.GetFileNameWithoutExtension(m) == args[3]) : null;
+                var found = Importer.Duplicates(args[1], psp, model, mine);
+                Console.WriteLine(psp.Name + (model != null ? " with " + Path.GetFileName(model) : "") + ": " + (found.Count == 0 ? "no duplicate" : string.Join(" | ", found)));
+                return 0;
+            }
+            if (args.Length >= 4 && args[0] == "--rename-check")      // dev check: --rename-check <game folder> <number> <new name>: renames it in the game's text and reads it back
+            {
+                string before = Importer.GameName(args[1], args[2]);
+                Importer.Rename(args[1], args[2], args[3]);
+                string after = Importer.GameName(args[1], args[2]), first = Importer.OriginalName(args[1], args[2]);
+                Console.WriteLine(args[2] + ": " + before + " -> " + after + " (original " + first + ")");
+                return after == args[3] ? 0 : 1;
+            }
             if (args.Length >= 2 && args[0] == "--undo-check") { Console.WriteLine(Importer.UndoAll(args[1])); return 0; }      // dev check: undo every import in a copy of the game folder
             if (args.Length >= 3 && args[0] == "--import-check")      // dev check: --import-check <a copy of the game folder> <PSP item number>: imports it into that copy and reads it back
             {
@@ -355,7 +373,7 @@ namespace ItemManager
         }
 
         /// <summary>A text file: groups of UTF-16 lines (little-endian, as every _AE file; tools/item_names.py).</summary>
-        static List<List<string>> Groups(byte[] d)
+        internal static List<List<string>> Groups(byte[] d)
         {
             var groups = new List<List<string>>();
             if (d.Length < 8) return groups;
@@ -545,17 +563,27 @@ namespace ItemManager
                     edits[i.Number] = e2;
                     try { Items.WriteEdits(this.game, edits); }
                     catch (Exception ex) { details.Text = "Couldn't save: " + ex.Message; return; }
+                    string nameNote = "";
+                    if (e2.name != null && Importer.TextPlace(i.Number) != null && Importer.GameName(this.game, i.Number) != e2.name)
+                    {
+                        try { Importer.Rename(this.game, i.Number, e2.name); nameNote = " The game shows the new name now (its text is backed up in DATA\\" + Importer.BackupFolder + ")."; }
+                        catch (Exception ex) { nameNote = " The game's own name wasn't changed: " + ex.Message + " (press Save change again then)."; }
+                    }
                     if (e2.name != null) i.Name = e2.name;
                     i.Price = price; i.Sell = sell; i.Edited = true;
                     grid.SelectedItems[0].SubItems[1].Text = i.Name + "  *"; grid.SelectedItems[0].SubItems[4].Text = price.ToString("N0"); grid.SelectedItems[0].SubItems[5].Text = sell.ToString("N0");
                     grid.SelectedItems[0].ForeColor = Accent;
                     Show(i);
-                    status.Text = "Saved to dev\\Item Edits.json. The private server uses it from its next start (prices in every shop, sell price).";
+                    status.Text = "Saved to dev\\Item Edits.json. The private server uses it from its next start (prices in every shop, sell price)." + nameNote;
                 };
                 undo.Click += (s, e) =>
                 {
                     var i = Picked();
-                    if (i == null || !edits.Remove(i.Number)) return;
+                    if (i == null || !edits.TryGetValue(i.Number, out var was)) return;
+                    edits.Remove(i.Number);
+                    if (!string.IsNullOrEmpty(was.name) && Importer.TextPlace(i.Number) != null)
+                        try { string first = Importer.OriginalName(this.game, i.Number); if (first != null && first != Importer.GameName(this.game, i.Number)) Importer.Rename(this.game, i.Number, first); }
+                        catch (Exception ex) { status.Text = "The game's own name wasn't put back: " + ex.Message; }
                     try { Items.WriteEdits(this.game, edits); } catch (Exception ex) { details.Text = "Couldn't save: " + ex.Message; return; }
                     status.Text = "Change undone for " + i.Number + " (dev\\Item Edits.json). Reloading the list...";
                     Reload();
