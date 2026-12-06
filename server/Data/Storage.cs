@@ -158,6 +158,8 @@ namespace PsuServer.Data
             finally
             {
                 string devDir = Path.Combine(Directory.Exists(s.GameDir ?? "") ? s.GameDir : s.DataDir, DevFolder);
+                try { ReadImported(devDir); }      // the Item Manager's imported weapons (dev/Imported Items.json)
+                catch (Exception e) { Log.Warn("imported items: dev/" + ImportedFile + " was not read (" + e.Message + ")"); }
                 try { ReadItemEdits(devDir); }      // the Item Manager's changes (dev/Item Edits.json), before the item list is written
                 catch (Exception e) { Log.Warn("item edits: dev/" + ItemEditsFile + " was not read (" + e.Message + ")"); }
                 try { WriteAllItems(devDir); }      // the game folder, where the host looks (creator 2026-11-10)
@@ -315,7 +317,8 @@ namespace PsuServer.Data
                 used.UnionWith(drops.All(DropListOf(m)).Select(d => Text(d, "item")).Where(t => t.Length == 8).Select(t => Convert.ToUInt32(t, 16)));
             used.UnionWith(Loot.RewardRows().Select(r => r.Code));
             int added = 0, removed = 0;
-            foreach (var folder in Shops.Catalog.GroupBy(i => i.Folder))
+            var importedRows = importedItems.Select(x => new Shops.CatalogItem { Code = x.Code, Name = x.Name, Folder = "Weapons - " + x.Type, Price = x.Price, Sell = x.Sell });
+            foreach (var folder in Shops.Catalog.Concat(importedRows).GroupBy(i => i.Folder))
             {
                 var have = unused.All(folder.Key);
                 var haveIds = new HashSet<string>(have.Select(d => Text(d, "_id")));
@@ -337,6 +340,32 @@ namespace PsuServer.Data
         }
 
         static string UnusedId(uint code) { return "unused-" + code.ToString("x8"); }
+
+        const string ImportedFile = "Imported Items.json";
+        /// <summary>The imported weapons, for the dev lists: code, name, type folder, price, sell.</summary>
+        static readonly List<(uint Code, string Name, string Type, int Price, int Sell)> importedItems = new List<(uint, string, string, int, int)>();
+
+        /// <summary>
+        /// dev/Imported Items.json (the Item Manager's Import, creator 2026-12-06): [{item, name, type, price, sell, detail, tail, equip, grindPp, grindAtp,
+        /// from}] - weapons it wrote into the game's own files (ga_ItemParam.nbl row, ga_Text_AE.nbl name, xf_ItemWeaponAll.afs model) at a free number.
+        /// The server learns them here: they may be held, their details and sell price are the row's.
+        /// </summary>
+        void ReadImported(string devDir)
+        {
+            importedItems.Clear();
+            string f = Path.Combine(devDir, ImportedFile);
+            if (!File.Exists(f)) return;
+            var rows = (object[])new System.Web.Script.Serialization.JavaScriptSerializer { MaxJsonLength = int.MaxValue }.DeserializeObject(File.ReadAllText(f));
+            foreach (var r in rows.OfType<Dictionary<string, object>>())
+            {
+                string S(string k) => r.TryGetValue(k, out var v) && v != null ? Convert.ToString(v) : "";
+                int N(string k) => r.TryGetValue(k, out var v) && v != null ? Convert.ToInt32(v) : 0;
+                if (!uint.TryParse(S("item"), System.Globalization.NumberStyles.HexNumber, null, out uint code) || S("detail").Length != 0x30) continue;
+                BagFile.AddImported(code, S("name"), S("detail"), S("tail"), S("equip"), S("grindPp"), S("grindAtp"), N("price"), N("sell"));
+                importedItems.Add((code, S("name"), S("type"), N("price"), N("sell")));
+            }
+            Log.Info("imported items: " + importedItems.Count + " weapon(s) from the Item Manager (dev/" + ImportedFile + ")");
+        }
 
         const string ItemEditsFile = "Item Edits.json";
         /// <summary>The Item Manager's edits by item code: a new name (the server's own lists and logs; the game shows its own text), shop price, sell price.</summary>
@@ -399,7 +428,8 @@ namespace PsuServer.Data
             foreach (var r in Loot.RewardRows()) Use(r.Code, "Mission reward");
             var every = new List<string>();
             int order = 0, files = 0;
-            foreach (var folder in Shops.Catalog.GroupBy(i => i.Folder))
+            var importedRows = importedItems.Select(x => new Shops.CatalogItem { Code = x.Code, Name = x.Name, Folder = "Weapons - " + x.Type, Price = x.Price, Sell = x.Sell });
+            foreach (var folder in Shops.Catalog.Concat(importedRows).GroupBy(i => i.Folder))
             {
                 int dash = folder.Key.IndexOf(" - ");
                 string category = dash < 0 ? folder.Key : folder.Key.Substring(0, dash), type = dash < 0 ? folder.Key : folder.Key.Substring(dash + 3);

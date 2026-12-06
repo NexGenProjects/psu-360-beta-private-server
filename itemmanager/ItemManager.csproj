@@ -21,6 +21,8 @@
     <Compile Include="..\viewer\Motion.cs" Link="Shared\Motion.cs" />
     <Compile Include="..\viewer\Model.cs" Link="Shared\Model.cs" />
     <Compile Include="..\viewer\Render.cs" Link="Shared\Render.cs" />
+    <!-- the server's archive packer (uncompressed NMLB, as its zone files), for writing the game's item files back -->
+    <Compile Include="..\server\Data\Nbl.cs" Link="Shared\Nbl.cs" />
     <Reference Include="System.Web.Extensions" />
   </ItemGroup>
 </Project>

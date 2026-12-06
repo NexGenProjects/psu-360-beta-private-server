@@ -332,6 +332,7 @@ namespace PsuServer.Data
                 .Concat(Loot.Rows(Loot.EnemySheet).Concat(Loot.Rows(Loot.BoxSheet)).Select(d => d.Code & VariantMask))
                 .Concat(Loot.RewardRows().Select(r => r.Code & VariantMask)));
             lock (sold) legal.UnionWith(sold);
+            lock (imported) legal.UnionWith(imported.Keys.Select(k => k & VariantMask));      // the Item Manager's imported weapons (dev/Imported Items.json)
             legal.UnionWith(Generated.Shops.Catalog.Select(i => i.Code & VariantMask));      // every item of the game's own lists: a mission made with the Mission Importer drops any of them (2026-11-17 09:44: EMMY's 13 [B] Ore C. from Fight For Food were taken away)
             var bad = c.Items.Where(i => !legal.Contains((uint)i.Code & VariantMask) || i.Count < 1 || i.Count > MaxStack).ToList();
             foreach (var i in bad) c.Items.Remove(i);
@@ -1122,6 +1123,20 @@ namespace PsuServer.Data
 
         public const int DetailBytes = 0x18, TailBytes = 0x14, EquipBytes = 0x10, FullDetailBytes = 0x48;
         static readonly Dictionary<uint, Zones.ItemDetail> details = Zones.ItemDetails.ToDictionary(d => d.Code);
+
+        /// <summary>The Item Manager's imported weapons by code (creator 2026-12-06: 'import weapons from the Phantasy Star Portable into the games code
+        /// and assign numbers that are free'): their name, and the game's numbers worked out from the row it wrote into the game's table.</summary>
+        static readonly Dictionary<uint, string> imported = new Dictionary<uint, string>();
+
+        /// <summary>An imported weapon (Storage.ReadImported at start): legal to hold, its details, equip bytes and sell price as the game's own.</summary>
+        public static void AddImported(uint code, string name, string detail, string tail, string equip, string grindPp, string grindAtp, int price, int sell)
+        {
+            lock (imported) imported[code] = name;
+            details[code] = new Zones.ItemDetail { Code = code, Detail = detail, Tail = tail, Equip = equip, GrindPp = grindPp, GrindAtp = grindAtp };
+            worth[code & WorthMask] = new Shops.Value { Code = code & WorthMask, Price = price, Sell = sell };
+        }
+
+        public static string ImportedName(uint code) { lock (imported) return imported.TryGetValue(code, out var n) ? n : null; }
 
         public static Zones.ItemDetail DetailOf(uint code)
         {

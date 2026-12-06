@@ -35,6 +35,42 @@ namespace ItemManager
                 }
                 catch (Exception e) { Console.WriteLine("failed: " + e.Message); return 1; }
             }
+            if (args.Length >= 4 && args[0] == "--import-shot")      // dev check: a picture of the Import window for a PSP item
+            {
+                Application.EnableVisualStyles();
+                var mine = Items.Game(args[1], out _); Items.gameItems = mine;
+                var psp = Items.Psp(args[1], out _).First(x => x.Number == args[2].ToUpperInvariant());
+                var f = new ImportForm(args[1], psp, mine);
+                f.Shown += (s2, e2) => { Application.DoEvents(); using (var bmp = new Bitmap(f.Width, f.Height)) { f.DrawToBitmap(bmp, new Rectangle(0, 0, f.Width, f.Height)); bmp.Save(args[3]); } f.Close(); };
+                Application.Run(f);
+                return 0;
+            }
+            if (args.Length >= 2 && args[0] == "--undo-check") { Console.WriteLine(Importer.UndoAll(args[1])); return 0; }      // dev check: undo every import in a copy of the game folder
+            if (args.Length >= 3 && args[0] == "--import-check")      // dev check: --import-check <a copy of the game folder> <PSP item number>: imports it into that copy and reads it back
+            {
+                try
+                {
+                    string root = args[1];
+                    var mine = Items.Game(root, out _); Items.gameItems = mine;
+                    var psp = Items.Psp(root, out _).First(x => x.Number == args[2].ToUpperInvariant());
+                    int type = Convert.ToInt32(psp.Number.Substring(2, 2), 16);
+                    string data = Importer.Data(root);
+                    var taken = new HashSet<string>(mine.Select(x => x.Number));
+                    var slots = Importer.FreeSlots(data, type, taken);
+                    var models = Importer.PspModels(root, type);
+                    var rows = Importer.Rows(data, type);
+                    Console.WriteLine(psp.Name + ": " + slots.Count + " free (" + string.Join(", ", slots.Take(6)) + "), " + models.Count + " PSP models, " + rows.Count + " rows");
+                    var slot = slots[0];
+                    Console.WriteLine(Importer.Import(root, psp, slot, models[Math.Min(models.Count - 1, Convert.ToInt32(psp.Number.Substring(4, 2), 16))], rows.Last().Number, 5000, 500));
+                    var after = Importer.Rows(data, type);
+                    bool row = after.Any(r => r.Number == slot.Number) && after.Count == rows.Count + 1;
+                    bool free = !Importer.FreeSlots(data, type, taken).Any(x => x.Number == slot.Number);
+                    var wp = Items.WeaponModel(data, slot.Number);
+                    Console.WriteLine("row there: " + row + ", number no longer free: " + free + ", model loads: " + (wp.Right != null) + " (" + wp.File + "), all old rows same: " + rows.All(r => after.Any(a => a.Number == r.Number && a.Row.SequenceEqual(r.Row))));
+                    return row && free && wp.Right != null ? 0 : 1;
+                }
+                catch (Exception e) { Console.WriteLine("failed: " + e); return 1; }
+            }
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             if (args.Length >= 3 && args[0] == "--anim")      // dev check: --anim <item number> <out.png> [game folder] [female]: a picture of its animation window
@@ -217,6 +253,8 @@ namespace ItemManager
             string prefix = "IW___" + type.ToString("00") + "_";
             string want = kind == 1 ? prefix + (Convert.ToInt32(number.Substring(6, 2), 16) % 64 + 1) + "_" + (Convert.ToInt32(number.Substring(4, 2), 16) + 1).ToString("00") + ".nbl" : null;
             var hit = all.FirstOrDefault(e => e.Name == want);
+            int slot = kind == 1 ? Importer.ModelSlot(data, type, Convert.ToInt32(number.Substring(6, 2), 16) & 3, Convert.ToInt32(number.Substring(4, 2), 16)) : -1;
+            if (slot >= 0 && slot < all.Count) hit = all[slot];      // the game's own: itemWeaponList.ynr (type, maker, number -> slot)
             if (hit.Name == null) hit = all.FirstOrDefault(e => e.Name.StartsWith(prefix));
             if (hit.Name == null) return (null, null, null);
             var bytes = new byte[hit.Size];
@@ -376,7 +414,13 @@ namespace ItemManager
                 using (var f = new FolderBrowserDialog { Description = "Pick the game folder (the one with Game Launcher.exe)" })
                     if (f.ShowDialog(this) == DialogResult.OK) { game = f.SelectedPath; Reload(); }
             };
-            top.Controls.Add(pick);
+            var undoImports = Button("Undo all imports");
+            undoImports.Click += (s, e) =>
+            {
+                if (MessageBox.Show(this, "Put the game's item files back as they were before the first import, and forget every imported weapon?", "Undo all imports", MessageBoxButtons.YesNo) != DialogResult.Yes) return;
+                try { status.Text = Importer.UndoAll(game); Reload(); } catch (Exception ex) { status.Text = "Couldn't undo: " + ex.Message; }
+            };
+            top.Controls.Add(pick); top.Controls.Add(undoImports);
             Controls.Add(tabs); Controls.Add(top); Controls.Add(status);
             Reload();
         }
@@ -389,7 +433,10 @@ namespace ItemManager
             var notes = new List<string>();
             List<Item> mine = new List<Item>(), psp = new List<Item>();
             try { edits = Items.ReadEdits(game); } catch (Exception e) { notes.Add("edits: " + e.Message); }
-            try { mine = Items.Game(game, out _); Items.gameItems = mine; Items.Overlay(mine, edits); notes.Add(mine.Count + " game items" + (edits.Count > 0 ? " (" + edits.Count + " edited)" : "")); }
+            try { mine = Items.Game(game, out _); Items.gameItems = mine;
+                  foreach (var r in Importer.ReadImported(game))      // imported weapons (dev/Imported Items.json), before the server's next start lists them itself
+                  { string num = Convert.ToString(r["item"]).ToUpperInvariant(); if (!mine.Any(x => x.Number == num)) mine.Add(new Item { Number = num, Name = Convert.ToString(r["name"]), Category = "Weapons", Type = Convert.ToString(r["type"]), Price = Convert.ToInt32(r["price"]), Sell = Convert.ToInt32(r["sell"]), UsedIn = "Imported from the PSP", Order = 100000 }); }
+                  Items.Overlay(mine, edits); notes.Add(mine.Count + " game items" + (edits.Count > 0 ? " (" + edits.Count + " edited)" : "")); }
             catch (Exception e) { notes.Add("game items: " + e.Message); }
             try { psp = Items.Psp(game, out _); notes.Add(psp.Count + " PSP items"); }
             catch (Exception e) { notes.Add("PSP items: " + e.Message); }
@@ -415,6 +462,13 @@ namespace ItemManager
             var bar = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = 40, Padding = new Padding(0, 4, 0, 0) };
             var copy = Button("Copy number");
             bar.Controls.Add(copy);
+            Button import = null;
+            if (!game)
+            {
+                import = Button("Import into the game...");
+                import.Enabled = false;
+                bar.Controls.Add(import);
+            }
             TextBox nameBox = null, priceBox = null, sellBox = null;
             Button save = null, undo = null, moves = null;
             ComboBox body = null;
@@ -467,7 +521,15 @@ namespace ItemManager
             }
             cats.SelectedIndexChanged += (s, e) => Fill();
             search.TextChanged += (s, e) => Fill();
-            grid.SelectedIndexChanged += (s, e) => { var i = Picked(); if (i != null) Show(i); };
+            grid.SelectedIndexChanged += (s, e) => { var i = Picked(); if (i != null) { Show(i); if (import != null) import.Enabled = i.Category == "Weapons" && i.Number.Length == 8 && Items.MoveSetOf(i.Number) is int t && t >= 1 && t <= 25; } };
+            if (import != null)
+                import.Click += (s, e) =>
+                {
+                    var i = Picked();
+                    if (i == null) return;
+                    using (var f = new ImportForm(this.game, i, Items.gameItems ?? new List<Item>()))
+                        if (f.ShowDialog(this) == DialogResult.OK) { Reload(); status.Text = f.Result; }
+                };
             copy.Click += (s, e) => { var i = Picked(); if (i != null && i.Number.Length > 0) Clipboard.SetText(i.Number); };
             if (game)
             {
