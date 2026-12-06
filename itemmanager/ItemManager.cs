@@ -134,6 +134,12 @@ namespace ItemManager
                 }
                 return 0;
             }
+            if (args.Length >= 3 && args[0] == "--bullets")      // dev check: --bullets <game folder> <gun type>: adds its missing element bullets
+            {
+                var mine = Items.Game(args[1], out _);
+                Console.WriteLine(Importer.ImportBullets(args[1], int.Parse(args[2]), mine));
+                return 0;
+            }
             if (args.Length >= 2 && args[0] == "--undo-check") { Console.WriteLine(Importer.UndoAll(args[1])); return 0; }      // dev check: undo every import in a copy of the game folder
             if (args.Length >= 3 && args[0] == "--import-check")      // dev check: --import-check <a copy of the game folder> <PSP item number>: imports it into that copy and reads it back
             {
@@ -571,7 +577,7 @@ namespace ItemManager
                 save = Button("Save change"); undo = Button("Undo change");
                 moves = Button("Play animations"); body = new ComboBox { Width = 90, DropDownStyle = ComboBoxStyle.DropDownList, BackColor = PanelBack, ForeColor = Ink };
                 body.Items.AddRange(new object[] { "Male", "Female" }); body.SelectedIndex = 0;
-                var importMoves = Button("Import its moves (PSP DLC)");
+                var importMoves = Button("Import its moves / gun elements");
                 importMoves.Click += (s, e) =>
                 {
                     var i = Picked();
@@ -580,7 +586,11 @@ namespace ItemManager
                     if (Importer.GameRunning()) { details.Text = "Close the game first (it reads its moves when it starts)."; return; }
                     string only = i.Number.StartsWith("04") ? Items.FirstMoveOf(i.Number) : null;      // a photon art: its own set only
                     Cursor = Cursors.WaitCursor;
-                    try { details.Text = i.Name + ": " + Moves.ImportMissing(this.game, set, only) + "."; }
+                    try
+                    {
+                        details.Text = i.Name + ": " + Moves.ImportMissing(this.game, set, only) + ".";
+                        if (set >= 14 && set <= 23) { details.Text += " Bullets: " + Importer.ImportBullets(this.game, set, Items.gameItems ?? items) + "."; }
+                    }
                     catch (Exception ex) { details.Text = "Couldn't import the moves: " + ex.Message; }
                     finally { Cursor = Cursors.Default; }
                 };

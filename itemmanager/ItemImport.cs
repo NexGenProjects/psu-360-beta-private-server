@@ -422,19 +422,19 @@ namespace ItemManager
             File.WriteAllText(f, sb.ToString());
         }
 
-        static IEnumerable<string> Lists(string game, string type) =>
-            new[] { Path.Combine(game, "dev", "All Items.json"), Path.Combine(game, "dev", "Weapons", FileName(type) + ".json") };
+        static IEnumerable<string> Lists(string game, string type, string category = "Weapons") =>
+            new[] { Path.Combine(game, "dev", "All Items.json"), Path.Combine(game, "dev", FileName(category), FileName(type) + ".json") };
 
         /// <summary>The import's row in both lists (replacing any of the same number).</summary>
-        static void PutInLists(string game, string number, string name, string type, int price, int sell)
+        static void PutInLists(string game, string number, string name, string type, int price, int sell, string category = "Weapons")
         {
-            foreach (var f in Lists(game, type))
+            foreach (var f in Lists(game, type, category))
             {
                 var rows = ReadList(f);
                 rows.RemoveAll(r => Convert.ToString(r.TryGetValue("item", out var it) ? it : "").Equals(number, StringComparison.OrdinalIgnoreCase));
                 int order = rows.Count(r => Convert.ToString(r.TryGetValue("type", out var t) ? t : "") == type) + 1;
                 int inGame = rows.Select(r => r.TryGetValue("orderInGame", out var o) ? Convert.ToInt32(o) : 0).DefaultIfEmpty(0).Max() + 1;
-                rows.Add(new Dictionary<string, object> { ["name"] = name, ["item"] = number.ToLowerInvariant(), ["category"] = "Weapons", ["type"] = type,
+                rows.Add(new Dictionary<string, object> { ["name"] = name, ["item"] = number.ToLowerInvariant(), ["category"] = category, ["type"] = type,
                     ["order"] = order, ["orderInGame"] = inGame, ["price"] = price, ["sell"] = sell, ["usedIn"] = new[] { ImportedUse } });
                 WriteList(f, rows);
             }
@@ -446,7 +446,8 @@ namespace ItemManager
             foreach (var g in imports.GroupBy(r => Convert.ToString(r.TryGetValue("type", out var t) ? t : "")))
             {
                 var numbers = new HashSet<string>(g.Select(r => Convert.ToString(r["item"])), StringComparer.OrdinalIgnoreCase);
-                foreach (var f in Lists(game, g.Key))
+                string cat = g.Select(r => r.TryGetValue("category", out var c) ? Convert.ToString(c) : "Weapons").FirstOrDefault() ?? "Weapons";
+                foreach (var f in Lists(game, g.Key, cat))
                 {
                     if (!File.Exists(f)) continue;
                     var rows = ReadList(f);
@@ -577,10 +578,53 @@ namespace ItemManager
             return row == null ? StatsOf(game, number) : Read(row.Value.File.Data, row.Value.At);
         }
 
+        // ---- a gun's element bullets (creator 2026-12-06: 'for guns you need to have it where it imports all of the elements since they're controlled
+        // with photon arts'): a gun's color and element come from the bullet loaded (disk 05 family element: family = gun type - 13, element 0-5 Burning /
+        // Frozen / Plasma / Grav / Rising / Dark). The game has every family's itemBulletParam table and every name (ItemAbilityText groups 13-22, the
+        // PSP's the same), but the beta's items have no Grenade (05 04) or Card (05 09) bullets: those are added as items the server knows.
+
+        public const string BulletType = "Bullets";
+
+        /// <summary>The element bullets of a gun type the game's items (and imports) lack: number and name (the game's own text, else the PSP's).</summary>
+        public static List<(string Number, string Name)> MissingBullets(string game, int type, ICollection<string> taken)
+        {
+            var list = new List<(string, string)>();
+            if (type < 14 || type > 23) return list;
+            for (int el = 0; el < 6; el++)
+            {
+                string number = string.Format("05{0:X2}{1:X2}00", type - 13, el);
+                if (taken.Contains(number)) continue;
+                string name = GameName(game, number);
+                if (string.IsNullOrWhiteSpace(name)) name = "Bullet " + number;
+                list.Add((number, name));
+            }
+            return list;
+        }
+
+        /// <summary>Adds a gun type's missing element bullets as items (dev/Imported Items.json and the dev lists), priced as the Rifle's bullet of that element.</summary>
+        public static string ImportBullets(string game, int type, List<Item> gameItems)
+        {
+            var taken = new HashSet<string>(gameItems.Select(i => i.Number).Concat(ReadImported(game).Select(r => Convert.ToString(r["item"]).ToUpperInvariant())), StringComparer.OrdinalIgnoreCase);
+            var missing = MissingBullets(game, type, taken);
+            if (missing.Count == 0) return "every element bullet of this gun type is already in the game";
+            var rows = ReadImported(game);
+            foreach (var (number, name) in missing)
+            {
+                var like = gameItems.FirstOrDefault(i => i.Number.Equals("0501" + number.Substring(4), StringComparison.OrdinalIgnoreCase));
+                int price = like?.Price ?? 1000, sell = like?.Sell ?? 100;
+                rows.Add(new Dictionary<string, object> { ["item"] = number, ["name"] = name, ["category"] = "Disks", ["type"] = BulletType, ["price"] = price, ["sell"] = sell,
+                    ["from"] = "the game's own bullet table (itemBulletParam)", ["detail"] = new string('0', 0x30), ["tail"] = "63" + new string('0', 0x26), ["equip"] = new string('0', 0x20),
+                    ["grindPp"] = new string('0', 20), ["grindAtp"] = new string('0', 20) });
+                PutInLists(game, number, name, BulletType, price, sell, "Disks");
+            }
+            WriteImported(game, rows);
+            return missing.Count + " element bullet(s) added: " + string.Join(", ", missing.Select(m => m.Name));
+        }
+
         public static bool GameRunning() => System.Diagnostics.Process.GetProcessesByName("xenia_canary_netplay").Length > 0 || System.Diagnostics.Process.GetProcessesByName("xenia_canary").Length > 0;
 
         /// <summary>Writes the weapon into the game's files and dev/Imported Items.json. Returns what it did, in words.</summary>
-        public static string Import(string game, Item psp, Slot slot, string modelPath, string copyFrom, int price, int sell, string name = null, bool withMoves = false, int element = -1, int elementPercent = -1)
+        public static string Import(string game, Item psp, Slot slot, string modelPath, string copyFrom, int price, int sell, string name = null, bool withMoves = false, int element = -1, int elementPercent = -1, List<Item> withBulletsFrom = null)
         {
             string movesNote = "";
             if (withMoves)
@@ -627,6 +671,7 @@ namespace ItemManager
             rows.Add(entry);
             WriteImported(game, rows);
             PutInLists(game, slot.Number, psp.Name, psp.Type, price, sell);      // dev/All Items.json and dev/Weapons/<type>.json, at once
+            if (withBulletsFrom != null) movesNote += " Bullets: " + ImportBullets(game, slot.Type, withBulletsFrom) + ".";
             return movesNote.TrimStart() + (movesNote.Length > 0 ? " " : "") + psp.Name + " is in the game as " + slot.Number + " (" + MakerNames[slot.Maker] + ", number " + slot.Index + "), model " + Path.GetFileName(modelPath)
                 + ", stats of " + copyFrom + ". The private server knows it from its next start.";
         }
@@ -691,6 +736,10 @@ namespace ItemManager
                 var r = rows[stats.SelectedIndex].Row;
                 element.SelectedIndex = Math.Min(6, (int)r[0x13]); elementPercent.Text = r[0x14].ToString();
             }
+            int missingBullets = 0;
+            try { missingBullets = Importer.MissingBullets(game, type, new HashSet<string>(gameItems.Select(i => i.Number).Concat(Importer.ReadImported(game).Select(r => Convert.ToString(r["item"]).ToUpperInvariant())), StringComparer.OrdinalIgnoreCase)).Count; } catch (Exception) { }
+            var withBullets = new CheckBox { AutoSize = true, Checked = missingBullets > 0, Enabled = missingBullets > 0, ForeColor = Ink,
+                Text = type < 14 || type > 23 ? "(not a gun)" : missingBullets > 0 ? "Also add this gun type's " + missingBullets + " element bullet(s) the game lacks (its colors and elements come from them)" : "The game already has all 6 element bullets for this gun type" };
             var withMoves = new CheckBox { AutoSize = true, Checked = missingMoves > 0, Enabled = missingMoves > 0, ForeColor = Ink,
                 Text = missingMoves > 0 ? "Also bring the " + missingMoves + " move(s) of this weapon type the game lacks (from the PSP DLC)" : "The game already has every move the PSP DLC has for this weapon type" };
             var note = new Label { AutoSize = false, Width = 700, Height = 60 };
@@ -708,6 +757,7 @@ namespace ItemManager
             elementRow.Controls.AddRange(new Control[] { element, L("  %"), elementPercent, L("  (its photon color, and its photon arts' color, follow the element)") });
             grid.Controls.Add(L("Element:")); grid.Controls.Add(elementRow);
             grid.Controls.Add(L("Moves:")); grid.Controls.Add(withMoves);
+            grid.Controls.Add(L("Gun elements:")); grid.Controls.Add(withBullets);
             grid.Controls.Add(new Label()); grid.Controls.Add(picture);
             grid.Controls.Add(new Label()); grid.Controls.Add(go);
             Controls.Add(grid); Controls.Add(note); note.Dock = DockStyle.Bottom;
@@ -740,7 +790,7 @@ namespace ItemManager
                         "Possible duplicate found", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
                 { note.Text = "Not imported."; return; }
                 Cursor = Cursors.WaitCursor;
-                try { Result = Importer.Import(game, psp, (Importer.Slot)number.SelectedItem, models[model.SelectedIndex], rows[stats.SelectedIndex].Number, p, se, nameBox.Text, withMoves.Checked, element.SelectedIndex, int.TryParse(elementPercent.Text, out int ep) ? Math.Max(0, Math.Min(100, ep)) : -1); DialogResult = DialogResult.OK; Close(); }
+                try { Result = Importer.Import(game, psp, (Importer.Slot)number.SelectedItem, models[model.SelectedIndex], rows[stats.SelectedIndex].Number, p, se, nameBox.Text, withMoves.Checked, element.SelectedIndex, int.TryParse(elementPercent.Text, out int ep) ? Math.Max(0, Math.Min(100, ep)) : -1, withBullets.Checked ? gameItems : null); DialogResult = DialogResult.OK; Close(); }
                 catch (Exception ex) { note.Text = "Couldn't import: " + ex.Message; }
                 finally { Cursor = Cursors.Default; }
             };

@@ -317,7 +317,7 @@ namespace PsuServer.Data
                 used.UnionWith(drops.All(DropListOf(m)).Select(d => Text(d, "item")).Where(t => t.Length == 8).Select(t => Convert.ToUInt32(t, 16)));
             used.UnionWith(Loot.RewardRows().Select(r => r.Code));
             int added = 0, removed = 0;
-            var importedRows = importedItems.Select(x => new Shops.CatalogItem { Code = x.Code, Name = x.Name, Folder = "Weapons - " + x.Type, Price = x.Price, Sell = x.Sell });
+            var importedRows = importedItems.Select(x => new Shops.CatalogItem { Code = x.Code, Name = x.Name, Folder = x.Category + " - " + x.Type, Price = x.Price, Sell = x.Sell });
             foreach (var folder in Shops.Catalog.Concat(importedRows).GroupBy(i => i.Folder))
             {
                 var have = unused.All(folder.Key);
@@ -343,7 +343,7 @@ namespace PsuServer.Data
 
         const string ImportedFile = "Imported Items.json";
         /// <summary>The imported weapons, for the dev lists: code, name, type folder, price, sell.</summary>
-        static readonly List<(uint Code, string Name, string Type, int Price, int Sell)> importedItems = new List<(uint, string, string, int, int)>();
+        static readonly List<(uint Code, string Name, string Type, int Price, int Sell, string Category)> importedItems = new List<(uint, string, string, int, int, string)>();
 
         /// <summary>
         /// dev/Imported Items.json (the Item Manager's Import, creator 2026-12-06): [{item, name, type, price, sell, detail, tail, equip, grindPp, grindAtp,
@@ -362,7 +362,7 @@ namespace PsuServer.Data
                 int N(string k) => r.TryGetValue(k, out var v) && v != null ? Convert.ToInt32(v) : 0;
                 if (!uint.TryParse(S("item"), System.Globalization.NumberStyles.HexNumber, null, out uint code) || S("detail").Length != 0x30) continue;
                 BagFile.AddImported(code, S("name"), S("detail"), S("tail"), S("equip"), S("grindPp"), S("grindAtp"), N("price"), N("sell"));
-                importedItems.Add((code, S("name"), S("type"), N("price"), N("sell")));
+                importedItems.Add((code, S("name"), S("type"), N("price"), N("sell"), S("category").Length > 0 ? S("category") : "Weapons"));
             }
             Log.Info("imported items: " + importedItems.Count + " weapon(s) from the Item Manager (dev/" + ImportedFile + ")");
         }
