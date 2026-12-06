@@ -461,6 +461,33 @@ namespace ItemManager
             }
         }
 
+        /// <summary>Mags imported before they had a section (0.6.291-0.6.292: category Weapons, type 'Mags') moved to the Mags section: their row in
+        /// dev/Imported Items.json, dev/All Items.json and dev/Mags/<type>.json (out of dev/Weapons/Mags.json). True when something moved.</summary>
+        public static bool FixMagSection(string game)
+        {
+            var rows = ReadImported(game);
+            var old = rows.Where(r => Convert.ToString(r.TryGetValue("type", out var t) ? t : "").StartsWith("Mags")
+                && Convert.ToString(r.TryGetValue("category", out var c) ? c : "Weapons") != "Mags").ToList();
+            if (old.Count == 0) return false;
+            TakeOutOfLists(game, old);
+            string stale = Path.Combine(game, "dev", "Weapons", "Mags.json");
+            if (File.Exists(stale) && ReadList(stale).Count == 0) File.Delete(stale);
+            foreach (var r in old)
+            {
+                string num = Convert.ToString(r["item"]);
+                if (Convert.ToString(r["type"]) == "Mags")
+                {
+                    int t = Convert.ToInt32(num.Substring(2, 2), 16);
+                    var acts = ImportForm.MagActsAs.FirstOrDefault(a => a.Type == t);
+                    r["type"] = "Mags (as " + (acts.Name ?? "Weapon type " + t) + ")";
+                }
+                r["category"] = "Mags";
+                PutInLists(game, num, Convert.ToString(r["name"]), Convert.ToString(r["type"]), Convert.ToInt32(r["price"]), Convert.ToInt32(r["sell"]), "Mags");
+            }
+            WriteImported(game, rows);
+            return true;
+        }
+
         /// <summary>Takes imports out of the lists (Undo).</summary>
         static void TakeOutOfLists(string game, IEnumerable<Dictionary<string, object>> imports)
         {
@@ -789,12 +816,13 @@ namespace ItemManager
             File.WriteAllBytes(Path.Combine(data, TextNbl), PsuServer.Data.Nbl.Pack(texts));
             File.WriteAllBytes(Path.Combine(data, ModelAfs), afs);
             var rows = ReadImported(game).Where(r => Convert.ToString(r["item"]) != slot.Number).ToList();
-            var entry = new Dictionary<string, object> { ["item"] = slot.Number, ["name"] = psp.Name, ["type"] = psp.Type, ["price"] = price, ["sell"] = sell,
+            string category = psp.Category == "Mags" ? "Mags" : "Weapons";      // the PSP's mags: a section of their own (creator: 'mag has to be a mags section under our game items too')
+            var entry = new Dictionary<string, object> { ["item"] = slot.Number, ["name"] = psp.Name, ["category"] = category, ["type"] = psp.Type, ["price"] = price, ["sell"] = sell,
                 ["from"] = psp.Where, ["model"] = Path.GetFileName(modelPath), ["modelSlot"] = slot.Model, ["statsFrom"] = copyFrom };
             foreach (var kv in details) entry[kv.Key] = kv.Value;
             rows.Add(entry);
             WriteImported(game, rows);
-            PutInLists(game, slot.Number, psp.Name, psp.Type, price, sell);      // dev/All Items.json and dev/Weapons/<type>.json, at once
+            PutInLists(game, slot.Number, psp.Name, psp.Type, price, sell, category);      // dev/All Items.json and dev/<Weapons|Mags>/<type>.json, at once
             if (withBulletsFrom != null) movesNote += " Bullets: " + ImportBullets(game, slot.Type, withBulletsFrom) + ".";
             return movesNote.TrimStart() + (movesNote.Length > 0 ? " " : "") + psp.Name + " is in the game as " + slot.Number + " (" + MakerNames[slot.Maker] + ", number " + slot.Index + "), model " + Path.GetFileName(modelPath)
                 + ", stats of " + copyFrom + ". The private server knows it from its next start.";
@@ -846,7 +874,7 @@ namespace ItemManager
             int type = Convert.ToInt32(psp.Number.Substring(2, 2), 16), pspIndex = Convert.ToInt32(psp.Number.Substring(4, 2), 16);
             int pspType = type;
             bool mag = IsMag(psp);
-            if (mag) { type = actsAs; psp = new Item { Number = psp.Number, Name = psp.Name, Category = psp.Category, Type = "Mags", Where = psp.Where, Order = psp.Order }; }
+            if (mag) { type = actsAs; psp = new Item { Number = psp.Number, Name = psp.Name, Category = "Mags", Type = "Mags (as " + MagActsAs.First(a => a.Type == actsAs).Name + ")", Where = psp.Where, Order = psp.Order }; }
             string data = Importer.Data(game);
             var taken = new HashSet<string>(gameItems.Select(i => i.Number).Concat(Importer.ReadImported(game).Select(r => Convert.ToString(r["item"]))), StringComparer.OrdinalIgnoreCase);
             var slots = data == null ? new List<Importer.Slot>() : Importer.FreeSlots(data, type, taken);

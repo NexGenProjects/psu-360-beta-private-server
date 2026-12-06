@@ -362,9 +362,9 @@ namespace PsuServer.Data
                 int N(string k) => r.TryGetValue(k, out var v) && v != null ? Convert.ToInt32(v) : 0;
                 if (!uint.TryParse(S("item"), System.Globalization.NumberStyles.HexNumber, null, out uint code) || S("detail").Length != 0x30) continue;
                 BagFile.AddImported(code, S("name"), S("detail"), S("tail"), S("equip"), S("grindPp"), S("grindAtp"), N("price"), N("sell"));
-                importedItems.Add((code, S("name"), S("type"), N("price"), N("sell"), S("category").Length > 0 ? S("category") : "Weapons"));
+                importedItems.Add((code, S("name"), S("type"), N("price"), N("sell"), S("category").Length > 0 ? S("category") : S("type").StartsWith("Mags") ? "Mags" : "Weapons"));      // mags imported before 0.6.293 have no category
             }
-            Log.Info("imported items: " + importedItems.Count + " weapon(s) from the Item Manager (dev/" + ImportedFile + ")");
+            Log.Info("imported items: " + importedItems.Count + " from the Item Manager (dev/" + ImportedFile + ")");
         }
 
         const string ItemEditsFile = "Item Edits.json";
@@ -431,7 +431,7 @@ namespace PsuServer.Data
             foreach (var r in Loot.RewardRows()) Use(r.Code, "Mission reward");
             var every = new List<string>();
             int order = 0, files = 0;
-            var importedRows = importedItems.Select(x => new Shops.CatalogItem { Code = x.Code, Name = x.Name, Folder = "Weapons - " + x.Type, Price = x.Price, Sell = x.Sell });
+            var importedRows = importedItems.Select(x => new Shops.CatalogItem { Code = x.Code, Name = x.Name, Folder = x.Category + " - " + x.Type, Price = x.Price, Sell = x.Sell });      // its own section: Weapons, Clothes, Mags
             foreach (var folder in Shops.Catalog.Concat(importedRows).GroupBy(i => i.Folder))
             {
                 int dash = folder.Key.IndexOf(" - ");
