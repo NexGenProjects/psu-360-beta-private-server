@@ -345,6 +345,17 @@ namespace ItemManager
         }
 
         public static void BackupFile(string data, string file) => Backup(data, file);
+
+        /// <summary>An import with no stats of its own (clothes): its row in dev/Imported Items.json (the server reads it) and in the dev lists.</summary>
+        public static void AddImportedRow(string game, string number, string name, string category, string type, int price, int sell, string from)
+        {
+            var rows = ReadImported(game).Where(r => !Convert.ToString(r["item"]).Equals(number, StringComparison.OrdinalIgnoreCase)).ToList();
+            rows.Add(new Dictionary<string, object> { ["item"] = number, ["name"] = name, ["category"] = category, ["type"] = type, ["price"] = price, ["sell"] = sell,
+                ["from"] = from, ["detail"] = new string('0', 0x30), ["tail"] = "63" + new string('0', 0x26), ["equip"] = new string('0', 0x20),
+                ["grindPp"] = new string('0', 20), ["grindAtp"] = new string('0', 20) });
+            WriteImported(game, rows);
+            PutInLists(game, number, name, type, price, sell, category);
+        }
         public static byte[] ReplaceAfsEntry(byte[] afs, int index, byte[] data) => ReplaceAfs(afs, index, data);
 
         public static string ImportedFile(string game) => Path.Combine(game, "dev", "Imported Items.json");
@@ -796,7 +807,7 @@ namespace ItemManager
             string data = Data(game) ?? throw new Exception("the game's DATA folder wasn't found");
             string dir = Path.Combine(data, BackupFolder);
             int n = 0;
-            foreach (var f in new[] { ParamNbl, TextNbl, ModelAfs, Moves.MovesAfs })
+            foreach (var f in new[] { ParamNbl, TextNbl, ModelAfs, Moves.MovesAfs, Clothes.PartsAfs, Clothes.TblNbl, Clothes.MakeNbl })
                 if (File.Exists(Path.Combine(dir, f))) { File.Copy(Path.Combine(dir, f), Path.Combine(data, f), true); n++; }
             foreach (var e in Items.ReadEdits(game).Values)      // names and stats changed by hand stay changed
             {

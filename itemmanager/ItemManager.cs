@@ -40,10 +40,34 @@ namespace ItemManager
                 Application.EnableVisualStyles();
                 var mine = Items.Game(args[1], out _); Items.gameItems = mine;
                 var psp = Items.Psp(args[1], out _).First(x => x.Number == args[2].ToUpperInvariant());
-                var f = new ImportForm(args[1], psp, mine);
+                Form f = psp.Number.StartsWith("09") ? (Form)new ClothesImportForm(args[1], psp, mine) : new ImportForm(args[1], psp, mine);
                 f.Shown += (s2, e2) => { Application.DoEvents(); using (var bmp = new Bitmap(f.Width, f.Height)) { f.DrawToBitmap(bmp, new Rectangle(0, 0, f.Width, f.Height)); bmp.Save(args[3]); } f.Close(); };
                 Application.Run(f);
                 return 0;
+            }
+            if (args.Length >= 4 && args[0] == "--import-clothes")      // dev check: --import-clothes <game folder> <PSP number> <free number|first> [name]: a clothes import
+            {
+                try
+                {
+                    var mine = Items.Game(args[1], out _); Items.gameItems = mine;
+                    var psp = Items.Psp(args[1], out _).First(x => x.Number == args[2].ToUpperInvariant());
+                    int type = Convert.ToInt32(psp.Number.Substring(2, 2), 16);
+                    var taken = new HashSet<string>(mine.Select(i => i.Number).Concat(Importer.ReadImported(args[1]).Select(r => Convert.ToString(r["item"]).ToUpperInvariant())), StringComparer.OrdinalIgnoreCase);
+                    var free = Clothes.FreeNumbers(Importer.Data(args[1]), type, taken);
+                    Console.WriteLine(psp.Name + " (" + psp.Type + "): missing " + (Clothes.Missing(args[1], psp) ?? "nothing") + "; " + free.Count + " free: " + string.Join(",", free.Take(12)));
+                    Console.WriteLine("duplicates: " + string.Join("; ", Importer.Duplicates(args[1], psp, null, mine)));
+                    int own = Convert.ToInt32(psp.Number.Substring(4, 2), 16);
+                    Console.WriteLine("own number " + own + " open: " + Clothes.OwnNumberOpen(Importer.Data(args[1]), type, own));
+                    int n = args[3] == "first" ? free[0] : args[3] == "own" ? own : int.Parse(args[3]);
+                    Console.WriteLine(Clothes.Import(args[1], psp, n, args.Length > 4 ? args[4] : psp.Name, 3000, 300));
+                    return 0;
+                }
+                catch (Exception e) { Console.WriteLine("failed: " + e); return 1; }
+            }
+            if (args.Length >= 3 && args[0] == "--clothes-piece")      // dev check: --clothes-piece <game folder> <PSP piece name> <out file>: one converted piece archive
+            {
+                try { File.WriteAllBytes(args[3], Clothes.Piece(Importer.Data(args[1]), Clothes.PspPieces(args[1])[args[2]], args[2])); Console.WriteLine("ok"); return 0; }
+                catch (Exception e) { Console.WriteLine("failed: " + e); return 1; }
             }
             if (args.Length >= 3 && args[0] == "--dup-check")      // dev check: --dup-check <game folder> <PSP number> [model file name]: what the duplicate check finds
             {
@@ -525,6 +549,7 @@ namespace ItemManager
 
     sealed class ManagerForm : Form
     {
+        static bool IsClothes(Item i) => i.Number.Length == 8 && i.Number.StartsWith("09") && Convert.ToInt32(i.Number.Substring(2, 2), 16) is int t && t >= 1 && t <= 3;
         static readonly Color Back = Color.FromArgb(30, 30, 36), PanelBack = Color.FromArgb(42, 42, 50), Ink = Color.FromArgb(220, 220, 230), Accent = Color.FromArgb(255, 160, 60);
 
         string game;
@@ -707,12 +732,18 @@ namespace ItemManager
             }
             cats.SelectedIndexChanged += (s, e) => Fill();
             search.TextChanged += (s, e) => Fill();
-            grid.SelectedIndexChanged += (s, e) => { var i = Picked(); if (i != null) { Show(i); if (import != null) import.Enabled = i.Category == "Weapons" && i.Number.Length == 8 && Items.MoveSetOf(i.Number) is int t && t >= 1 && t <= 25; } };
+            grid.SelectedIndexChanged += (s, e) => { var i = Picked(); if (i != null) { Show(i); if (import != null) import.Enabled = i.Number.Length == 8 && (i.Category == "Weapons" && Items.MoveSetOf(i.Number) is int t && t >= 1 && t <= 25 || IsClothes(i)); } };
             if (import != null)
                 import.Click += (s, e) =>
                 {
                     var i = Picked();
                     if (i == null) return;
+                    if (IsClothes(i))
+                    {
+                        using (var f = new ClothesImportForm(this.game, i, Items.gameItems ?? new List<Item>()))
+                            if (f.ShowDialog(this) == DialogResult.OK) { Reload(); status.Text = f.Result; }
+                        return;
+                    }
                     using (var f = new ImportForm(this.game, i, Items.gameItems ?? new List<Item>()))
                         if (f.ShowDialog(this) == DialogResult.OK) { Reload(); status.Text = f.Result; }
                 };
