@@ -2042,7 +2042,7 @@ namespace PsuServer.Servers
             if (evolved) { Melty.Pass("mag-evolved"); storage.SyncMagCard(c); SendCardsTo(s); }      // a partner form brings its card (and a form that isn't takes it away)
             if (s.MagInParty)       // its level shows in the party list; a form that isn't a partner's leaves the party
             {
-                if (!Storage.MagIsPartner(c)) { s.MagInParty = false; Log.Info(c.Name + "'s mag left the party: form " + c.MagForm + " isn't a fighting partner"); }
+                if (!Storage.MagFights(c)) { s.MagInParty = false; Log.Info(c.Name + "'s mag left the party: form " + c.MagForm + " isn't a fighting partner"); }
                 Party.SendAll(Party.Of(s));
             }
         }
@@ -2629,7 +2629,7 @@ namespace PsuServer.Servers
         ZoneFiles.PartnerCall MagCall(Session s)
         {
             var c = s.Character;
-            if (map.Kind != ZoneFiles.MissionKind || !s.MagInParty || c == null || !Storage.MagIsPartner(c)) return null;
+            if (map.Kind != ZoneFiles.MissionKind || !s.MagInParty || c == null || !Storage.MagFights(c)) return null;
             double turn = c.Dir * Math.PI / 180.0;
             Log.Info(c.Name + "'s mag " + MagNameOf(s) + " is called into " + map.Name + " beside them (apc.create " + Generated.MagActs.PartyNpcId + ")");
             Melty.Pass("mag-called");
@@ -2728,7 +2728,7 @@ namespace PsuServer.Servers
         public void PartnerAsked(Session s, int npc)
         {
             var c = s.Character;
-            if (c == null || npc != Generated.MagActs.PartyNpcId || map.Kind != ZoneFiles.MissionKind || !s.MagInParty || !Storage.MagIsPartner(c))
+            if (c == null || npc != Generated.MagActs.PartyNpcId || map.Kind != ZoneFiles.MissionKind || !s.MagInParty || !Storage.MagFights(c))
             {
                 Log.Info((c?.Name ?? s.Conn.Name) + "'s game asked for partner " + npc + " in " + map.Name + ": not their mag, left alone");
                 return;

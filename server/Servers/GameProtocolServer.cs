@@ -255,7 +255,9 @@ namespace PsuServer.Servers
             var c = s.Character;
             string mag = Lobby.MagNameOf(s);
             var members = Party.Of(s);
-            string why = !Storage.MagIsPartner(c) ? "it isn't a fighting partner (form " + c.MagForm + ")" : s.MagInParty ? "it is already in the party"
+            storage.MagStatusOf(c);      // its form from the mag document (before the room was opened the save's 0 was used: 22:04:10 'form 0')
+            storage.PartnerCardsOf(c);   // and whether its card is held
+            string why = !Storage.MagFights(c) ? "it isn't a fighting partner (form " + c.MagForm + ")" : s.MagInParty ? "it is already in the party"
                 : s.Party != null && s.Party.Leader != s ? "only the leader can invite" : Party.Size(members) >= Party.MaxMembers ? "the party is full" : null;
             if (why != null)
             {

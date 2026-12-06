@@ -48,6 +48,7 @@ namespace PsuServer.Data
         public long RoomId;              // the number of this character's own room
         public string MagName = "";      // the name given to the mag in the room
         public string MagText = "";      // the game's own 0xF8 bytes about the mag (1319), base64
+        public bool MagCardHeld;         // the player holds their mag's partner card (its card in their list in PSU / mags / 'partner cards'); not saved here, read with the list
         public int MagSong = -1;         // the Jukebox song the room plays (130D kind 0x18), -1 none picked
         public int MagForm;              // the mag's form, 0 to 0x28 (1327 +0x930, S2C 1312)
         public List<int> MagStats = new List<int>();     // the mag's stats in points, five (100 = a level; the first four make its level); with MongoDB the player's mag file (PSU-Mags / <name> / mag) wins
@@ -823,6 +824,10 @@ namespace PsuServer.Data
 
         public static bool MagIsPartner(Character c) => Generated.MagActs.Evolutions.Any(e => e.Partner && e.Form == c.MagForm);
 
+        /// <summary>The mag can join the party and fight: a partner form, or its card given once and kept (creator 2026-12-05: 'when the mag gives you there partner
+        /// card it saves that you have the partner card so that way you don't neeed to get it again').</summary>
+        public static bool MagFights(Character c) => MagIsPartner(c) || c.MagCardHeld;
+
         /// <summary>The mag's own card as it should be: in a partner form, its name, class by its highest of Striking/Ranged/TECHNIC; null otherwise.</summary>
         static PartnerCard MagCard(Character c)
         {
@@ -841,8 +846,9 @@ namespace PsuServer.Data
                 ? list.OfType<Dictionary<string, object>>().ToList() : new List<Dictionary<string, object>>();
 
         /// <summary>
-        /// The mag's card in the player's list in PSU / mags / 'partner cards' (creator 2026-11-28): there while the mag is in a partner form, taken out when it
-        /// isn't; cards a host added by hand stay.
+        /// The mag's card in the player's list in PSU / mags / 'partner cards' (creator 2026-11-28): given when the mag is in a partner form, and kept from then on
+        /// (creator 2026-12-05: 'it saves that you have the partner card'; until 0.6.277 a form that wasn't a partner's took it out); a partner form refreshes its
+        /// name, class and form. Cards a host added by hand stay.
         /// </summary>
         public void SyncMagCard(Character c)
         {
@@ -852,8 +858,11 @@ namespace PsuServer.Data
                 string key = MagCollection(c.Name);
                 try
                 {
-                    var cards = CardsIn(PartnerCardsDoc(), key).Where(d => Str(d, "kind") != "mag").Select(d => (object)d).ToList();
+                    var all = CardsIn(PartnerCardsDoc(), key);
                     var card = MagCard(c);
+                    c.MagCardHeld = card != null || all.Any(d => Str(d, "kind") == "mag");
+                    if (card == null) return;      // kept as it was given
+                    var cards = all.Where(d => Str(d, "kind") != "mag").Select(d => (object)d).ToList();
                     if (card != null)
                         cards.Insert(0, new Dictionary<string, object> { { "name", card.Name }, { "kind", card.Kind }, { "form", card.Form },
                             { "race", (int)card.Race }, { "sex", (int)card.Sex }, { "class", (int)card.Job }, { "comment", card.Comment } });
@@ -872,7 +881,9 @@ namespace PsuServer.Data
                 {
                     try
                     {
-                        return CardsIn(PartnerCardsDoc(), MagCollection(c.Name)).Select(d => new PartnerCard
+                        var list = CardsIn(PartnerCardsDoc(), MagCollection(c.Name));
+                        c.MagCardHeld = list.Any(d => Str(d, "kind") == "mag");
+                        return list.Select(d => new PartnerCard
                         {
                             Id = Str(d, "kind") == "mag" ? Generated.MagActs.MagDoc : Str(d, "name"), Name = Str(d, "name"), Kind = Str(d, "kind"), Comment = Str(d, "comment"),
                             Form = (int)Number(d, "form"), Race = (byte)Number(d, "race"), Sex = (byte)Number(d, "sex"), Job = (byte)Number(d, "class")

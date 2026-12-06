@@ -59,7 +59,7 @@ namespace PsuServer.Servers
         static object Event(Session s, string what) { return new Dictionary<string, object> { { "name", s.Character?.Name ?? "" }, { "xuid", s.Xuid }, { "event", what }, { "at", DateTime.UtcNow } }; }
 
         /// <summary>The members whose mag is in the party, in slot order: their mags take the slots after the players' (mag_evolution.json party).</summary>
-        public static List<Session> MagOwners(List<Session> members) => members.Where(m => m.MagInParty && m.Character != null && Storage.MagIsPartner(m.Character)).ToList();
+        public static List<Session> MagOwners(List<Session> members) => members.Where(m => m.MagInParty && m.Character != null && Storage.MagFights(m.Character)).ToList();
 
         /// <summary>How many slots a party takes: its players and their mags.</summary>
         public static int Size(List<Session> members) => members.Count + MagOwners(members).Count;
