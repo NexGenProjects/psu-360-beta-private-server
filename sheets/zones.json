@@ -762,6 +762,34 @@
    "title": "Parum Shop Row",
    "music": "parum-city",
    "source": "creator 2026-12-03: 'Last position will warp to this location: xf_sn_cx0100_00 at x -1997.7, y 26.8, z 149.5, facing 181' (as 0.6.187's Colony 5). EMMY's last spot (22:17 session, server.log 22:20:37 0514): parum-2 (-181.6, 1.0, -219.4) facing 180, at the south end of a shopping-district walkway (cx0002 collision: floor y 1.0 at x -190..-170, z -230..-150; nothing past z -235). cx0100 (three shops in a row, 0.6.33 notes) collision: floor y 0 in a corridor x -2015..-1985 from z 100 to 246 there, so 26.8 is eye height (about 24 over the floor), as cg0005's 24.0 was."
+  },
+  {
+   "id": "neudaiz-yohmei",
+   "quest": 1100000,
+   "zone": 16,
+   "area": 4,
+   "map": 200,
+   "entry": 0,
+   "file": "xf_sn_cy0200_00",
+   "name": "Yohmei Shop",
+   "spawn": [
+    1.2,
+    0.7,
+    205.0
+   ],
+   "dir": 184.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Yohmei Shop",
+   "title": "Yohmei Shop",
+   "music": "neudaiz-city",
+   "source": "creator 2026-12-05: 'Last position I was in make it warp to xf_sn_cy0200_00 at x 1.2, y 20.5, z 205.0, facing 184' (as 0.6.253). EMMY's last spot (22:11 session, server.log 22:12:01 0514): neudaiz-1 (738.0, -9.5, -962.7). cy0001 collision: floor y -9.46 at x 738 from z about -1000 to -925. cy0200 (Neudaiz map 200, as Parum's 200 is GRM's: named Yohmei Shop after Neudaiz's company, a guess) collision: one flat floor y 0.7 over x -195..195, z -195..300, so 20.5 is eye height."
   }
  ]
 }
