@@ -520,8 +520,11 @@ namespace ItemManager
         // the stat needed (+0xE) and PP (+0x18), all big-endian u16, in the game's own table (the menu shows them) and in dev/Item Edits.json for the
         // server (its detail, tail and equip bytes worked out again, as for an import)
 
-        public sealed class Stats { public int Atp, Ata, Need, Pp; }
-        const int AtpAt = 8, AtaAt = 0xA, NeedAt = 0xE, PpAt = 0x18;
+        public sealed class Stats { public int Atp, Ata, Need, Pp, Element = -1, ElementPercent = -1; }      // Element -1: leave as it is
+        const int AtpAt = 8, AtaAt = 0xA, NeedAt = 0xE, PpAt = 0x18, ElementAt = 0x13, ElementPercentAt = 0x14;
+        /// <summary>The element numbers (row +0x13, sheets/elements.json; the item's tail +8): the game paints a weapon's photon parts and its photon arts in
+        /// that element's color as it draws them - no weapon file holds colors (its archive: one model, two body textures, the 360's and the PSP's alike).</summary>
+        public static readonly string[] ElementNames = { "None", "Fire", "Ice", "Lightning", "Ground", "Light", "Dark" };
 
         /// <summary>Where a weapon's row sits in its table file (null: not a weapon, or no row).</summary>
         static (NblFile File, int At)? RowAt(List<NblFile> files, string number)
@@ -535,7 +538,7 @@ namespace ItemManager
             return (f, table + n * RowSize);
         }
 
-        static Stats Read(byte[] d, int at) => new Stats { Atp = Be16(d, at + AtpAt), Ata = Be16(d, at + AtaAt), Need = Be16(d, at + NeedAt), Pp = Be16(d, at + PpAt) };
+        static Stats Read(byte[] d, int at) => new Stats { Atp = Be16(d, at + AtpAt), Ata = Be16(d, at + AtaAt), Need = Be16(d, at + NeedAt), Pp = Be16(d, at + PpAt), Element = d[at + ElementAt], ElementPercent = d[at + ElementPercentAt] };
 
         /// <summary>A weapon's stats as the game has them now (null: not a weapon with a row).</summary>
         public static Stats StatsOf(string game, string number)
@@ -557,6 +560,8 @@ namespace ItemManager
             var d = row.File.Data; int at = row.At;
             void W16(int o, int v) { v = Math.Max(0, Math.Min(0xFFFF, v)); d[at + o] = (byte)(v >> 8); d[at + o + 1] = (byte)v; }
             W16(AtpAt, st.Atp); W16(AtaAt, st.Ata); W16(NeedAt, st.Need); W16(PpAt, st.Pp);
+            if (st.Element >= 0) d[at + ElementAt] = (byte)Math.Min(6, st.Element);
+            if (st.ElementPercent >= 0) d[at + ElementPercentAt] = (byte)Math.Min(100, st.ElementPercent);
             File.WriteAllBytes(Path.Combine(data, ParamNbl), PsuServer.Data.Nbl.Pack(files));
             int maker = Convert.ToInt32(number.Substring(6, 2), 16) & 3, idx = Convert.ToInt32(number.Substring(4, 2), 16);
             return DetailsOf(d, maker, idx);
@@ -575,7 +580,7 @@ namespace ItemManager
         public static bool GameRunning() => System.Diagnostics.Process.GetProcessesByName("xenia_canary_netplay").Length > 0 || System.Diagnostics.Process.GetProcessesByName("xenia_canary").Length > 0;
 
         /// <summary>Writes the weapon into the game's files and dev/Imported Items.json. Returns what it did, in words.</summary>
-        public static string Import(string game, Item psp, Slot slot, string modelPath, string copyFrom, int price, int sell, string name = null, bool withMoves = false)
+        public static string Import(string game, Item psp, Slot slot, string modelPath, string copyFrom, int price, int sell, string name = null, bool withMoves = false, int element = -1, int elementPercent = -1)
         {
             string movesNote = "";
             if (withMoves)
@@ -593,6 +598,8 @@ namespace ItemManager
             var template = Rows(data, slot.Type).First(r => r.Number == copyFrom).Row;
             var row = (byte[])template.Clone();
             row[2] = (byte)slot.Index;
+            if (element >= 0) row[ElementAt] = (byte)Math.Min(6, element);      // its color: the game paints the element's
+            if (elementPercent >= 0) row[ElementPercentAt] = (byte)Math.Min(100, elementPercent);
             AddRow(table, slot.Maker, slot.Index, row);
             if (slot.Donor >= 0)      // the borrowed model slot: this number's weapon list entry takes it, the donor (a number with no item) gives it up
             {
@@ -637,7 +644,7 @@ namespace ItemManager
             {
                 if (!string.IsNullOrEmpty(e.name)) try { Rename(game, e.item, e.name); } catch (Exception) { }
                 if (e.atp != null && e.ata != null && e.need != null && e.pp != null)
-                    try { SetStats(game, e.item, new Stats { Atp = e.atp.Value, Ata = e.ata.Value, Need = e.need.Value, Pp = e.pp.Value }); } catch (Exception) { }
+                    try { SetStats(game, e.item, new Stats { Atp = e.atp.Value, Ata = e.ata.Value, Need = e.need.Value, Pp = e.pp.Value, Element = e.element ?? -1, ElementPercent = e.elementPercent ?? -1 }); } catch (Exception) { }
             }
             var imports = ReadImported(game);
             int had = imports.Count;
@@ -675,6 +682,15 @@ namespace ItemManager
             var picture = new PictureBox { Width = 330, Height = 330, BackColor = Color.FromArgb(60, 60, 70) };
             int missingMoves = 0;
             try { missingMoves = data == null ? 0 : Moves.Missing(game, data, type).Count; } catch (Exception) { }
+            var element = new ComboBox { Width = 120, DropDownStyle = ComboBoxStyle.DropDownList, BackColor = PanelBack, ForeColor = Ink };
+            element.Items.AddRange(Importer.ElementNames);
+            var elementPercent = new TextBox { Width = 50, BackColor = PanelBack, ForeColor = Ink };
+            void FromTemplate()
+            {
+                if (stats.SelectedIndex < 0) return;
+                var r = rows[stats.SelectedIndex].Row;
+                element.SelectedIndex = Math.Min(6, (int)r[0x13]); elementPercent.Text = r[0x14].ToString();
+            }
             var withMoves = new CheckBox { AutoSize = true, Checked = missingMoves > 0, Enabled = missingMoves > 0, ForeColor = Ink,
                 Text = missingMoves > 0 ? "Also bring the " + missingMoves + " move(s) of this weapon type the game lacks (from the PSP DLC)" : "The game already has every move the PSP DLC has for this weapon type" };
             var note = new Label { AutoSize = false, Width = 700, Height = 60 };
@@ -688,11 +704,15 @@ namespace ItemManager
             grid.Controls.Add(L("Stats copied from:")); grid.Controls.Add(stats);
             var prices = new FlowLayoutPanel { AutoSize = true }; prices.Controls.AddRange(new Control[] { price, L("  sells for"), sell });
             grid.Controls.Add(L("Shop price:")); grid.Controls.Add(prices);
+            var elementRow = new FlowLayoutPanel { AutoSize = true };
+            elementRow.Controls.AddRange(new Control[] { element, L("  %"), elementPercent, L("  (its photon color, and its photon arts' color, follow the element)") });
+            grid.Controls.Add(L("Element:")); grid.Controls.Add(elementRow);
             grid.Controls.Add(L("Moves:")); grid.Controls.Add(withMoves);
             grid.Controls.Add(new Label()); grid.Controls.Add(picture);
             grid.Controls.Add(new Label()); grid.Controls.Add(go);
             Controls.Add(grid); Controls.Add(note); note.Dock = DockStyle.Bottom;
             if (number.Items.Count > 0) number.SelectedIndex = 0;
+            stats.SelectedIndexChanged += (s, e) => FromTemplate();
             if (stats.Items.Count > 0) stats.SelectedIndex = stats.Items.Count - 1;
             string guess = "IW_" + type.ToString("00") + "_" + (pspIndex + 1).ToString("00");
             int g = models.FindIndex(m => Path.GetFileNameWithoutExtension(m).Equals(guess, StringComparison.OrdinalIgnoreCase));
@@ -720,7 +740,7 @@ namespace ItemManager
                         "Possible duplicate found", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
                 { note.Text = "Not imported."; return; }
                 Cursor = Cursors.WaitCursor;
-                try { Result = Importer.Import(game, psp, (Importer.Slot)number.SelectedItem, models[model.SelectedIndex], rows[stats.SelectedIndex].Number, p, se, nameBox.Text, withMoves.Checked); DialogResult = DialogResult.OK; Close(); }
+                try { Result = Importer.Import(game, psp, (Importer.Slot)number.SelectedItem, models[model.SelectedIndex], rows[stats.SelectedIndex].Number, p, se, nameBox.Text, withMoves.Checked, element.SelectedIndex, int.TryParse(elementPercent.Text, out int ep) ? Math.Max(0, Math.Min(100, ep)) : -1); DialogResult = DialogResult.OK; Close(); }
                 catch (Exception ex) { note.Text = "Couldn't import: " + ex.Message; }
                 finally { Cursor = Cursors.Default; }
             };

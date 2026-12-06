@@ -75,13 +75,13 @@ namespace ItemManager
             if (args.Length >= 7 && args[0] == "--stats-check")      // dev check: --stats-check <game folder> <number> <attack> <accuracy> <pp> <need>: sets them as Save change does
             {
                 var before = Importer.StatsOf(args[1], args[2]);
-                var st = new Importer.Stats { Atp = int.Parse(args[3]), Ata = int.Parse(args[4]), Pp = int.Parse(args[5]), Need = int.Parse(args[6]) };
+                var st = new Importer.Stats { Atp = int.Parse(args[3]), Ata = int.Parse(args[4]), Pp = int.Parse(args[5]), Need = int.Parse(args[6]), Element = args.Length > 7 ? int.Parse(args[7]) : -1, ElementPercent = args.Length > 8 ? int.Parse(args[8]) : -1 };
                 var nums = Importer.SetStats(args[1], args[2], st);
                 var edits = Items.ReadEdits(args[1]);
-                edits[args[2]] = new Items.Edit { item = args[2], atp = st.Atp, ata = st.Ata, pp = st.Pp, need = st.Need, detail = (string)nums["detail"], tail = (string)nums["tail"], equip = (string)nums["equip"], grindPp = (string)nums["grindPp"], grindAtp = (string)nums["grindAtp"] };
+                edits[args[2]] = new Items.Edit { item = args[2], atp = st.Atp, ata = st.Ata, pp = st.Pp, need = st.Need, element = st.Element, elementPercent = st.ElementPercent, detail = (string)nums["detail"], tail = (string)nums["tail"], equip = (string)nums["equip"], grindPp = (string)nums["grindPp"], grindAtp = (string)nums["grindAtp"] };
                 Items.WriteEdits(args[1], edits);
                 var after = Importer.StatsOf(args[1], args[2]); var first = Importer.OriginalStats(args[1], args[2]);
-                Console.WriteLine(args[2] + ": attack " + before.Atp + " -> " + after.Atp + ", accuracy " + before.Ata + " -> " + after.Ata + ", PP " + before.Pp + " -> " + after.Pp + ", need " + before.Need + " -> " + after.Need + " (original attack " + first.Atp + "); detail " + nums["detail"]);
+                Console.WriteLine(args[2] + ": attack " + before.Atp + " -> " + after.Atp + ", accuracy " + before.Ata + " -> " + after.Ata + ", PP " + before.Pp + " -> " + after.Pp + ", need " + before.Need + " -> " + after.Need + ", element " + before.Element + "/" + before.ElementPercent + " -> " + after.Element + "/" + after.ElementPercent + " (original attack " + first.Atp + "); detail " + nums["detail"]);
                 return 0;
             }
             if (args.Length >= 4 && args[0] == "--convert-moves")      // dev check: --convert-moves <game folder> <PSP archive file name, e.g. 01_DK_SWORD_M.nbl> <out.nbl>
@@ -110,6 +110,28 @@ namespace ItemManager
                 var form = new NpcViewer.AnimForm(Items.DataFolder(args[1]), args[2], args[3], new[] { Items.MovesFolder }) { Shot = args[4] };
                 Application.Run(form);
                 Console.WriteLine(form.StatusText);
+                return 0;
+            }
+            if (args.Length >= 3 && args[0] == "--tex")      // dev check: --tex <game folder> <weapon model slot or IW name prefix>...: its textures
+            {
+                string data = Items.DataFolder(args[1]); var d = File.ReadAllBytes(Path.Combine(data, "xf_ItemWeaponAll.afs")); var all = Afs.Read(d);
+                foreach (var a in args.Skip(2))
+                {
+                    byte[] b; string label = a;
+                    if (File.Exists(a)) b = File.ReadAllBytes(a);
+                    else { var e = int.TryParse(a, out int k) ? all[k] : all.First(x => x.Name.StartsWith(a)); b = new byte[e.Size]; Array.Copy(d, e.Off, b, 0, b.Length); label = e.Name; }
+                    var nbl = NpcViewer.Nbl.Read(b);
+                    var tex = NpcViewer.Model.LoadTextures(b, nbl.Key);
+                    string dump = Environment.GetEnvironmentVariable("IM_TEXDUMP");
+                    if (!string.IsNullOrEmpty(dump))
+                        foreach (var t in tex)
+                            using (var bmp = new Bitmap(t.W, t.H))
+                            {
+                                for (int yy = 0; yy < t.H; yy++) for (int xx = 0; xx < t.W; xx++) bmp.SetPixel(xx, yy, Color.FromArgb(t.Argb[yy * t.W + xx]));
+                                bmp.Save(Path.Combine(dump, t.Name.Replace(".xvr", ".png")));
+                            }
+                    Console.WriteLine(Path.GetFileName(label) + " [" + string.Join(", ", nbl.Files.Select(f => f.Name)) + "]: " + string.Join(", ", tex.Select(t => t.Name + " " + t.W + "x" + t.H)));
+                }
                 return 0;
             }
             if (args.Length >= 2 && args[0] == "--undo-check") { Console.WriteLine(Importer.UndoAll(args[1])); return 0; }      // dev check: undo every import in a copy of the game folder
@@ -199,7 +221,7 @@ namespace ItemManager
 
         // ---- edits (dev/Item Edits.json: the private server reads it at start)
 
-        public sealed class Edit { public string item, name; public int? price, sell, atp, ata, need, pp; public string detail, tail, equip, grindPp, grindAtp; }
+        public sealed class Edit { public string item, name; public int? price, sell, atp, ata, need, pp, element, elementPercent; public string detail, tail, equip, grindPp, grindAtp; }
         public static string EditsFile(string game) => Path.Combine(game, "dev", "Item Edits.json");
 
         public static Dictionary<string, Edit> ReadEdits(string game)
@@ -536,7 +558,8 @@ namespace ItemManager
                 import.Enabled = false;
                 bar.Controls.Add(import);
             }
-            TextBox nameBox = null, priceBox = null, sellBox = null, atpBox = null, ataBox = null, needBox = null, ppBox = null;
+            TextBox nameBox = null, priceBox = null, sellBox = null, atpBox = null, ataBox = null, needBox = null, ppBox = null, elemPctBox = null;
+            ComboBox elemBox = null;
             FlowLayoutPanel statsBar = null;
             Button save = null, undo = null, moves = null;
             ComboBox body = null;
@@ -562,9 +585,11 @@ namespace ItemManager
                     finally { Cursor = Cursors.Default; }
                 };
                 bar.Controls.AddRange(new Control[] { L("Name:"), nameBox, L("Price:"), priceBox, L("Sell:"), sellBox, save, undo, L("   "), moves, body, importMoves });
-                atpBox = Box(60); ataBox = Box(60); needBox = Box(60); ppBox = Box(60);
+                atpBox = Box(60); ataBox = Box(60); needBox = Box(60); ppBox = Box(60); elemPctBox = Box(40);
+                elemBox = new ComboBox { Width = 100, DropDownStyle = ComboBoxStyle.DropDownList, BackColor = PanelBack, ForeColor = Ink };
+                elemBox.Items.AddRange(Importer.ElementNames);
                 statsBar = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = 34, Padding = new Padding(0, 2, 0, 0) };
-                statsBar.Controls.AddRange(new Control[] { L("Weapon stats:  Attack:"), atpBox, L("Accuracy:"), ataBox, L("PP:"), ppBox, L("Stat needed to equip:"), needBox,
+                statsBar.Controls.AddRange(new Control[] { L("Weapon stats:  Attack:"), atpBox, L("Accuracy:"), ataBox, L("PP:"), ppBox, L("Stat needed to equip:"), needBox, L("Element (its color):"), elemBox, L("%"), elemPctBox,
                     new Label { Text = "  (saved with Save change, into the game's own table)", AutoSize = true, Padding = new Padding(8, 6, 0, 0) } });
             }
             var right = new Panel { Dock = DockStyle.Fill, Padding = new Padding(6, 0, 0, 0) };
@@ -610,7 +635,8 @@ namespace ItemManager
                     try { st = i.Number.StartsWith("01") ? Importer.StatsOf(this.game, i.Number) : null; } catch (Exception) { }
                     statsBar.Enabled = st != null;
                     atpBox.Text = st?.Atp.ToString() ?? ""; ataBox.Text = st?.Ata.ToString() ?? ""; ppBox.Text = st?.Pp.ToString() ?? ""; needBox.Text = st?.Need.ToString() ?? "";
-                    if (st != null) details.Text += "\r\nWeapon stats: attack " + st.Atp + ", accuracy " + st.Ata + ", PP " + st.Pp + ", stat needed " + st.Need;
+                    elemBox.SelectedIndex = st == null ? -1 : Math.Min(6, Math.Max(0, st.Element)); elemPctBox.Text = st?.ElementPercent.ToString() ?? "";
+                    if (st != null) details.Text += "\r\nWeapon stats: attack " + st.Atp + ", accuracy " + st.Ata + ", PP " + st.Pp + ", stat needed " + st.Need + ", element " + Importer.ElementNames[Math.Min(6, Math.Max(0, st.Element))] + " " + st.ElementPercent + "%";
                 }
             }
             cats.SelectedIndexChanged += (s, e) => Fill();
@@ -643,12 +669,13 @@ namespace ItemManager
                     if (statsBar.Enabled && int.TryParse(atpBox.Text, out int atp) && int.TryParse(ataBox.Text, out int ata) && int.TryParse(ppBox.Text, out int pp) && int.TryParse(needBox.Text, out int need))
                     {
                         var now = Importer.StatsOf(this.game, i.Number);
-                        if (now != null && (now.Atp != atp || now.Ata != ata || now.Pp != pp || now.Need != need))
+                        int el = elemBox.SelectedIndex, ep = int.TryParse(elemPctBox.Text, out int epv) ? Math.Max(0, Math.Min(100, epv)) : now?.ElementPercent ?? 0;
+                        if (now != null && (now.Atp != atp || now.Ata != ata || now.Pp != pp || now.Need != need || now.Element != el || now.ElementPercent != ep))
                         {
                             try
                             {
-                                var nums = Importer.SetStats(this.game, i.Number, new Importer.Stats { Atp = atp, Ata = ata, Pp = pp, Need = need });
-                                e2.atp = atp; e2.ata = ata; e2.pp = pp; e2.need = need;
+                                var nums = Importer.SetStats(this.game, i.Number, new Importer.Stats { Atp = atp, Ata = ata, Pp = pp, Need = need, Element = el, ElementPercent = ep });
+                                e2.atp = atp; e2.ata = ata; e2.pp = pp; e2.need = need; e2.element = el; e2.elementPercent = ep;
                                 e2.detail = (string)nums["detail"]; e2.tail = (string)nums["tail"]; e2.equip = (string)nums["equip"]; e2.grindPp = (string)nums["grindPp"]; e2.grindAtp = (string)nums["grindAtp"];
                                 Items.WriteEdits(this.game, edits);
                                 nameNote += " New stats are in the game's own table; the server uses them from its next start.";
