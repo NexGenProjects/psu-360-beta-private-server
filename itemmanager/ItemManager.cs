@@ -23,6 +23,12 @@ namespace ItemManager
         [STAThread]
         static int Main(string[] args)
         {
+            if (args.Length >= 3 && args[0] == "--list-type")      // dev check: --list-type <psp|game> <game folder> <first hex number prefix>: every item whose number starts so
+            {
+                var list = args[1] == "psp" ? Items.Psp(args[2], out _) : Items.Game(args[2], out _);
+                foreach (var i in list.Where(i => i.Number.StartsWith(args[3], StringComparison.OrdinalIgnoreCase))) Console.WriteLine(i.Number + "  " + i.Category + " / " + i.Type + "  " + i.Name + "  (" + i.Where + ")");
+                return 0;
+            }
             if (args.Length >= 2 && args[0] == "--list")
             {
                 string root = args.Length > 2 ? args[2] : Items.GameFolder(AppDomain.CurrentDomain.BaseDirectory);
