@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>Item Manager</AssemblyName>
+    <RootNamespace>ItemManager</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>PSU Item Manager</Product>
+    <Nullable>disable</Nullable>
+    <DebugType>none</DebugType>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- the game archive reader is the NPC Model Viewer's, used as it is -->
+    <Compile Include="..\viewer\Archive.cs" Link="Shared\Archive.cs" />
+    <Compile Include="..\viewer\BlowfishTables.cs" Link="Shared\BlowfishTables.cs" />
+    <Reference Include="System.Web.Extensions" />
+  </ItemGroup>
+</Project>

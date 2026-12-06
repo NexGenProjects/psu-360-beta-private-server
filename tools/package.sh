@@ -23,6 +23,9 @@ cp "musicviewer/bin/Release/net48/Music Inspector.exe" dist/pkg/dev/
 (cd texturedumper && dotnet build -c Release 2>&1 | grep -E " error |Build succeeded")
 cp "texturedumper/bin/Release/net48/Texture Dumper.exe" dist/pkg/dev/
 mkdir -p dist/pkg/dev/textures && cp texturedumper/textures_README.txt dist/pkg/dev/textures/README.txt
+# the Item Manager (creator 2026-12-05), beside them: every item of the game with its number, the photon arts, and the PSP's items (DLC-PSP)
+(cd itemmanager && dotnet build -c Release 2>&1 | grep -E " error |Build succeeded")
+cp "itemmanager/bin/Release/net48/Item Manager.exe" dist/pkg/dev/
 # the DNS service (creator 2026-12-04), in its own DNS folder: answers an Xbox 360's lookups (Xbox Live, Sega) with this PC's address (DNS/dns.ini)
 (cd DNS && dotnet build -c Release 2>&1 | grep -E " error |Build succeeded")
 mkdir -p dist/pkg/dev/DNS && cp DNS/bin/Release/net48/DNS.exe DNS/bin/Release/net48/DNS.exe.config DNS/dns.ini DNS/README.txt dist/pkg/dev/DNS/
