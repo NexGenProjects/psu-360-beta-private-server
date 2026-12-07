@@ -139,6 +139,19 @@ def build(v, labels):
     rad_to_units = hx(v['rad_to_units'])
     per_frame = TICKS // 30
     G_ON, G_ITEM, G_YAW, G_PITCH = 0, 4, 8, 12
+    # counters the Game Launcher's recorder notes (palette_watch: 'mag ...'): factory calls, mags made, updates, local ones, listed ones,
+    # searches, targets last seen, shots, the last item number the factory and the update saw
+    C_FAC, C_MAG, C_UPD, C_LOCAL, C_LIST, C_SEARCH, C_TARGETS, C_SHOT, C_FACITEM, C_UPDITEM = 0x10, 0x14, 0x18, 0x1C, 0x20, 0x24, 0x28, 0x2C, 0x30, 0x34
+
+    def inc(off):                                             # uses r11, r12
+        a.addr(12, g)
+        a.lwz(11, off, 12)
+        a.addi(11, 11, 1)
+        a.stw(11, off, 12)
+
+    def keep(off, r):                                         # G+off = r (uses r12)
+        a.addr(12, g)
+        a.stw(r, off, 12)
 
     # ---- find: r3 = item number -> r3 = its mag table entry, or 0 (uses r9-r11)
     a.lab('find')
@@ -169,7 +182,9 @@ def build(v, labels):
     a.std(31, 0x50, 1)
     a.std(30, 0x48, 1)
     a.mr(31, 3)
+    inc(C_FAC)
     a.lwz(3, 4, 31)
+    keep(C_FACITEM, 3)
     a.bll('find')
     a.cmplwi(3, 0)
     a.bne('fac_mag')
@@ -196,6 +211,7 @@ def build(v, labels):
     a.cmplwi(3, 0)
     a.beq('fac_out')
     a.mr(30, 3)
+    inc(C_MAG)
     a.lis(11, (init_arg + 0x8000) >> 16 & 0xFFFF)
     a.lwz(4, init_arg & 0xFFFF, 11)
     a.mr(5, 31)
@@ -229,6 +245,9 @@ def build(v, labels):
         a.stfd(f, 0xD0 + 8 * i, 1)
     a.mr(31, 3)
     a.bl(base_update)
+    inc(C_UPD)
+    a.lwz(3, 0x34, 31)
+    keep(C_UPDITEM, 3)
     a.lwz(3, 0x24, 31)
     a.bl(owner_of)
     a.cmplwi(3, 0)
@@ -241,10 +260,12 @@ def build(v, labels):
     a.vcall(30, 0x30)                                         # the player may act (as the gun fire asks)
     a.clrlwi_(3, 3, 24)
     a.beq('out')
+    inc(C_LOCAL)
     a.lwz(3, 0x34, 31)                                        # the mag's item number (821C7BD0: +0x34)
     a.bll('find')
     a.cmplwi(3, 0)
     a.beq('out')
+    inc(C_LIST)
     a.mr(29, 3)                                               # its entry: +4 wait, +5 gap, +6 shots, +7 bullet kind
     a.mftb(28)
     a.word(27, per_frame)
@@ -271,6 +292,7 @@ def build(v, labels):
     a.addr(12, g)                                             # the last volley's aim ends with the wait after it
     a.li(11, 0)
     a.stw(11, G_ON, 12)
+    inc(C_SEARCH)
     a.mr(3, 30)
     a.bl(targets)
     a.mr(25, 3)
@@ -279,6 +301,7 @@ def build(v, labels):
     a.mr(3, 30)
     a.bl(target_count)
     a.mr(24, 3)
+    keep(C_TARGETS, 24)
     a.cmpwi(24, 0)
     a.ble('rewait')
     a.li(23, 0)
@@ -412,6 +435,7 @@ def build(v, labels):
     a.lab('fire_loop')
     a.cmpwi(26, 0)
     a.ble('fire_end')
+    inc(C_SHOT)
     a.mr(3, 31)
     a.lbz(4, 0x8E, 31)
     a.extsb(4, 4)

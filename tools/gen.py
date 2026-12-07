@@ -212,6 +212,9 @@ def gen_systems():
             '        public const string LuBaseUrl = %s, LuManifest = %s, LuSignature = %s, LuOldSuffix = %s;' % (cs_str(lu['base_url']), cs_str(lu['manifest']), cs_str(lu['signature']), cs_str(lu['old_suffix'])),
             '        public const int LuTimeoutSeconds = %d;' % lu['timeout_seconds'],
             '        public const string LuKeyN = %s, LuKeyE = %s;' % (cs_str(lu['public_key_n']), cs_str(lu['public_key_e']))]
+    ma = {r['id']: r['value'] for r in load('mag_auto.json')['rows']}
+    out += ['        /// <summary>sheets/mag_auto.json: where the R-Mag code keeps its counters, and its factory hook (noted by the Game Launcher recorder).</summary>',
+            '        public const uint MagGlobals = %s, MagFactoryHook = %s, MagCode = %s;' % (ma['globals_address'], ma['factory_hook'], ma['code_address'])]
     cs = load('content_share.json')['rows']
     cs_on = next(r for r in cs if r['id'] == 'enabled')['value']
     out += ['        /// <summary>sheets/content_share.json: what a host shares with joiners (psu/content, psu/content-file).</summary>',
