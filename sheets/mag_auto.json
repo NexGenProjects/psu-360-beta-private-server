@@ -75,6 +75,18 @@
    "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
   },
   {
+   "id": "base_vtable",
+   "value": "0x82017E1C",
+   "meaning": "TItemWeapon's table: the mag's base, as the PSP's TItemWpnMagAuto is a TItemWeapon (no firing by hand, no gun stance)",
+   "source": "creator 2026-12-07: 'the r mag should just auto aim and shoot by itself and make it where we cant swap to the r mag because it shoots by itself'"
+  },
+  {
+   "id": "subgun_slots",
+   "value": "35,60",
+   "meaning": "Slots taken from the left-hand gun: 35 (vfunc 0x8C, the bullet row the game's gun fire asks for, 821E32B0) and 60 (returns 2: the left hand, 821E3240 = PSP MagAuto slot 55)",
+   "source": "creator 2026-12-07: 'the r mag should just auto aim and shoot by itself and make it where we cant swap to the r mag because it shoots by itself'"
+  },
+  {
    "id": "subgun_name",
    "value": "0x82717B28",
    "meaning": "Where its class name pointer is kept",

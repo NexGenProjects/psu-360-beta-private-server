@@ -530,9 +530,15 @@ def asm(vals):
 
 
 def vtable(vals, labels, pe):
-    """The left-hand gun's table (vals subgun_vtable), its every-frame update (slot update_slot) the mag's."""
-    at = hx(vals['subgun_vtable'])
-    words = list(struct.unpack('>%dI' % VT_SLOTS, pe[at - 0x82000000:at - 0x82000000 + 4 * VT_SLOTS]))
+    """The mag's table, shaped as the PSP's TItemWpnMagAuto (a TItemWeapon with a few slots of its own): the base weapon's table (vals
+    base_vtable: no firing by hand, no gun stance - creator 2026-12-07: 'the r mag should just auto aim and shoot by itself and make it where we
+    cant swap to the r mag'), the left-hand gun's slots in vals subgun_slots (its 'left hand' answer, PSP slot 55 = beta 60, and its bullet row
+    0x8C that the game's gun fire asks for), and the every-frame update (slot update_slot) the mag's."""
+    def table(at):
+        return list(struct.unpack('>%dI' % VT_SLOTS, pe[at - 0x82000000:at - 0x82000000 + 4 * VT_SLOTS]))
+    words, gun = table(hx(vals['base_vtable'])), table(hx(vals['subgun_vtable']))
+    for slot in [int(x) for x in str(vals['subgun_slots']).split(',')]:
+        words[slot] = gun[slot]
     words[int(vals['update_slot'])] = labels['update']
     return b''.join(struct.pack('>I', x) for x in words)
 
@@ -554,7 +560,7 @@ def rows(sheet, pe=None):
     return [{'id': 'mag-auto-code', 'type': 'bytes', 'address': vals['code_address'], 'value': code.hex().upper(), 'max_len': len(code),
              'purpose': "The PSP's R-Mag ported (mag_auto.json): the mag's factory, every-frame attack, fire and aim"},
             {'id': 'mag-auto-table', 'type': 'bytes', 'address': vals['vtable_address'], 'value': vt.hex().upper(), 'max_len': len(vt),
-             'purpose': "The mag's function table: the left-hand gun's with the every-frame update the mag's"},
+             'purpose': "The mag's function table: the base weapon's (no firing by hand), the left-hand gun's 'left hand' answer and bullet row, the mag's every-frame update"},
             {'id': 'mag-auto-constants', 'type': 'bytes', 'address': vals['constants_address'], 'value': consts.hex().upper(), 'max_len': len(consts),
              'purpose': "The mag's numbers: the nearest-target start (far away), the chest height its up/down limit is measured from"},
             {'id': 'mag-auto-factory', 'type': 'be32', 'address': vals['factory_hook'], 'value': jump('factory_hook', 'factory'), 'max_len': 4,
