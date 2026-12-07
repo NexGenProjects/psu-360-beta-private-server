@@ -206,6 +206,7 @@ namespace ItemManager
                 using (var bmp = Render.Picture(theirs, 400, 500, 0.5f, 0.1f, 1f)) bmp.Save(Path.Combine(args[4], "part_360.png"));
                 return 0;
             }
+            if (args.Length >= 2 && args[0] == "--fix-models") { Console.WriteLine(Importer.FixModelOrder(args[1]) + " model(s) put in the game's order"); return 0; }      // dev check: imported models in the game's file order
             if (args.Length >= 2 && args[0] == "--mag-section") { Console.WriteLine(Importer.FixMagSection(args[1]) ? "moved" : "nothing to move"); return 0; }      // dev check: the Mags section fix on a game folder
             if (args.Length >= 2 && args[0] == "--undo-check") { Console.WriteLine(Importer.UndoAll(args[1])); return 0; }      // dev check: undo every import in a copy of the game folder
             if (args.Length >= 3 && args[0] == "--import-check")      // dev check: --import-check <a copy of the game folder> <PSP item number>: imports it into that copy and reads it back
@@ -620,6 +621,7 @@ namespace ItemManager
             List<Item> mine = new List<Item>(), psp = new List<Item>();
             try { edits = Items.ReadEdits(game); } catch (Exception e) { notes.Add("edits: " + e.Message); }
             try { if (Importer.FixMagSection(game)) notes.Add("imported mags moved to the Mags section"); } catch (Exception e) { notes.Add("mags section: " + e.Message); }
+            try { int n = Importer.FixModelOrder(game); if (n > 0) notes.Add(n + " imported model(s) put in the game's file order"); } catch (Exception e) { notes.Add("model order: " + e.Message); }
             try { mine = Items.Game(game, out _); Items.gameItems = mine;
                   foreach (var r in Importer.ReadImported(game))      // imported weapons (dev/Imported Items.json), before the server's next start lists them itself
                   { string num = Convert.ToString(r["item"]).ToUpperInvariant(); if (!mine.Any(x => x.Number == num)) mine.Add(new Item { Number = num, Name = Convert.ToString(r["name"]), Category = r.TryGetValue("category", out var rc) && Convert.ToString(rc).Length > 0 ? Convert.ToString(rc) : "Weapons", Type = Convert.ToString(r["type"]), Price = Convert.ToInt32(r["price"]), Sell = Convert.ToInt32(r["sell"]), UsedIn = "Imported from the PSP", Order = 100000 }); }

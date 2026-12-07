@@ -23,7 +23,7 @@
   {
    "id": "constants_address",
    "value": "0x8270A800",
-   "meaning": "The code's numbers (4 bytes)",
+   "meaning": "The code's numbers (8 bytes: far away, chest height)",
    "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
   },
   {
@@ -141,6 +141,12 @@
    "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
   },
   {
+   "id": "forward",
+   "value": "0x82234CC0",
+   "meaning": "Where a character faces: (0,0,1) turned by its +0x124 and +0x224 (the game's own); the mag measures the targets' angles against it",
+   "source": "creator 2026-12-07 second R-Mag test: 'The model is still not visable for duke and its not shooting either' (counters: 42 searches, 1 target listed, 1 shot)"
+  },
+  {
    "id": "atan2",
    "value": "0x8263A788",
    "meaning": "atan2(f1, f2)",
@@ -175,6 +181,12 @@
    "value": "0x2000",
    "meaning": "+-45 deg up or down (PSP 0x2000)",
    "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
+  },
+  {
+   "id": "chest_height",
+   "value": 10.0,
+   "meaning": "Up/down is measured from this far above the player's feet (+0x118): from the feet, close enemies all looked more than 45 deg up",
+   "source": "creator 2026-12-07 second R-Mag test: 'The model is still not visable for duke and its not shooting either' (counters: 42 searches, 1 target listed, 1 shot)"
   }
  ]
 }

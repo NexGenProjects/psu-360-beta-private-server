@@ -416,7 +416,7 @@ if os.path.exists(pe):
         for k, want in mag_patch.original_words(mav).items():
             if word(int(mav[k], 16)) != want:
                 problems.append('mag_auto / %s: the game has %08X there, not %08X' % (k, word(int(mav[k], 16)), want))
-        spans = [(int(mav['code_address'], 16), mag_patch.SIZE), (int(mav['constants_address'], 16), 4), (int(mav['vtable_address'], 16), 4 * mag_patch.VT_SLOTS),
+        spans = [(int(mav['code_address'], 16), mag_patch.SIZE), (int(mav['constants_address'], 16), 8), (int(mav['vtable_address'], 16), 4 * mag_patch.VT_SLOTS),
                  (int(mav['table_address'], 16), 4 + mag_patch.ENTRY * mag_patch.MAX_MAGS)]
         for at, n in spans:
             if any(word(a) for a in range(at, at + n, 4)):

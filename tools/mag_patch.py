@@ -72,6 +72,8 @@ class Asm:
     def mullw(self, t, a, b): self.x(t, a, b, 235)
     def nor(self, a, s, b): self.x(s, a, b, 124)
     def extsb(self, a, s): self.x(s, a, 0, 954)
+    def extsh(self, a, s): self.x(s, a, 0, 922)
+    def neg(self, t, a): self.x(t, a, 0, 104)
     def srawi(self, a, s, sh): self.e(31 << 26 | s << 21 | a << 16 | sh << 11 | 824 << 1)
     def xor(self, a, s, b): self.x(s, a, b, 316)
     def mulli(self, t, a, v): self.d(7, t, a, v)
@@ -113,6 +115,7 @@ class Asm:
 
     # floating point
     def fsubs(self, t, a, b): self.e(59 << 26 | t << 21 | a << 16 | b << 11 | 20 << 1)
+    def fadds(self, t, a, b): self.e(59 << 26 | t << 21 | a << 16 | b << 11 | 21 << 1)
     def fmuls(self, t, a, c): self.e(59 << 26 | t << 21 | a << 16 | c << 6 | 25 << 1)
     def fmadds(self, t, a, c, b): self.e(59 << 26 | t << 21 | a << 16 | b << 11 | c << 6 | 29 << 1)
     def frsp(self, t, b): self.e(63 << 26 | t << 21 | b << 11 | 12 << 1)
@@ -135,6 +138,7 @@ def build(v, labels):
     alloc, base_init, gun_ctor = hx(v['alloc']), hx(v['weapon_init']), hx(v['subgun_ctor'])
     base_update, owner_of, fire = hx(v['base_update']), hx(v['owner_of']), hx(v['gun_fire'])
     targets, target_count, atan2, sqrt, angle_diff = hx(v['target_list']), hx(v['target_count']), hx(v['atan2']), hx(v['sqrt']), hx(v['angle_diff'])
+    forward = hx(v['forward'])
     player_ptr, init_arg, gun_name = hx(v['player_pointer']), hx(v['weapon_init_arg']), hx(v['subgun_name'])
     rad_to_units = hx(v['rad_to_units'])
     per_frame = TICKS // 30
@@ -239,10 +243,10 @@ def build(v, labels):
     a.mflr(12)
     a.stw(12, -8, 1)
     a.stwu(1, -F, 1)
-    for i, r in enumerate(range(22, 32)):
+    for i, r in enumerate(range(20, 32)):
         a.std(r, 0x80 + 8 * i, 1)
     for i, f in enumerate((29, 30, 31)):
-        a.stfd(f, 0xD0 + 8 * i, 1)
+        a.stfd(f, 0xE0 + 8 * i, 1)
     a.mr(31, 3)
     a.bl(base_update)
     inc(C_UPD)
@@ -306,6 +310,36 @@ def build(v, labels):
     a.ble('rewait')
     a.li(23, 0)
     a.li(22, 0)
+    # where the player faces, as the game itself works it out (82234CC0: (0,0,1) turned by +0x124 and +0x224), measured the same way as the
+    # targets (atan2(x, z)), so left and right can't come out swapped; r21 = that angle, 0x78 = +1 or -1: how the player's own angle runs
+    a.mr(3, 30)
+    a.addi(4, 1, 0x68)
+    a.bl(forward)
+    a.lfs(1, 0x68, 1)
+    a.lfs(2, 0x70, 1)
+    a.bl(atan2)
+    a.frsp(0, 1)
+    a.addr(11, rad_to_units)
+    a.lfs(13, 0, 11)
+    a.fmuls(0, 0, 13)
+    a.fctiwz(0, 0)
+    a.addi(11, 1, 0x74)
+    a.stfiwx(0, 0, 11)
+    a.lwz(21, 0x74, 1)
+    a.lwz(3, 0x124, 30)
+    a.mr(4, 21)
+    a.bl(angle_diff)
+    a.mr(20, 3)
+    a.lwz(3, 0x124, 30)
+    a.neg(3, 3)
+    a.mr(4, 21)
+    a.bl(angle_diff)
+    a.li(11, 1)
+    a.cmpw(20, 3)
+    a.ble('sign_ok')
+    a.li(11, -1)
+    a.lab('sign_ok')
+    a.stw(11, 0x78, 1)
     a.addr(11, consts)
     a.lfs(31, 0, 11)                                          # the nearest so far: far away
     a.lab('scan')
@@ -321,6 +355,9 @@ def build(v, labels):
     a.d(52, 2, 1, 0x58)                                       # dz
     a.lfs(3, 0x24, 26)
     a.lfs(0, 0x118, 30)
+    a.addr(11, consts)
+    a.lfs(13, 4, 11)
+    a.fadds(0, 0, 13)                                         # from the player's chest, not the feet
     a.fsubs(3, 3, 0)
     a.d(52, 3, 1, 0x54)                                       # dy
     a.fmuls(0, 1, 1)
@@ -334,11 +371,22 @@ def build(v, labels):
     a.fctiwz(0, 0)
     a.addi(11, 1, 0x60)
     a.stfiwx(0, 0, 11)
-    a.lwz(3, 0x124, 30)
-    a.lwz(4, 0x60, 1)
-    a.bl(angle_diff)
-    a.cmpwi(3, hx(v['side_limit']))
+    a.lwz(11, 0x60, 1)
+    a.subf(11, 21, 11)
+    a.extsh(11, 11)                                           # how far round from where the player faces (16-bit angle)
+    a.srawi(10, 11, 31)
+    a.xor(9, 11, 10)
+    a.subf(9, 10, 9)
+    a.cmpwi(9, hx(v['side_limit']))
     a.bgt('next')
+    a.lwz(10, 0x78, 1)
+    a.cmpwi(10, 0)
+    a.bgt('yaw_same')
+    a.neg(11, 11)
+    a.lab('yaw_same')
+    a.lwz(10, 0x124, 30)
+    a.add(11, 11, 10)
+    a.stw(11, 0x7C, 1)                                        # the bullet's angle: the player's own, turned toward the target
     a.lfs(1, 0x5C, 1)
     a.bl(sqrt)
     a.fmr(2, 1)
@@ -365,7 +413,7 @@ def build(v, labels):
     a.fmr(31, 0)
     a.li(22, 1)
     a.addr(12, g)
-    a.lwz(11, 0x60, 1)
+    a.lwz(11, 0x7C, 1)
     a.stw(11, G_YAW, 12)
     a.lwz(11, 0x64, 1)
     a.stw(11, G_PITCH, 12)
@@ -414,10 +462,10 @@ def build(v, labels):
     a.li(11, 0)
     a.stb(11, 0x8D, 31)
     a.lab('out')
-    for i, r in enumerate(range(22, 32)):
+    for i, r in enumerate(range(20, 32)):
         a.ld(r, 0x80 + 8 * i, 1)
     for i, f in enumerate((29, 30, 31)):
-        a.lfd(f, 0xD0 + 8 * i, 1)
+        a.lfd(f, 0xE0 + 8 * i, 1)
     a.addi(1, 1, F)
     a.lwz(12, -8, 1)
     a.mtlr(12)
@@ -497,7 +545,7 @@ def rows(sheet, pe=None):
     if pe is None:
         pe = open('C:/Users/12175/psu-work/xex/psu_demo.pe', 'rb').read()
     vt = vtable(vals, labels, pe)
-    consts = struct.pack('>f', 1e30)
+    consts = struct.pack('>ff', 1e30, float(vals['chest_height']))
 
     def jump(where, to):
         a = hx(vals[where])
@@ -508,7 +556,7 @@ def rows(sheet, pe=None):
             {'id': 'mag-auto-table', 'type': 'bytes', 'address': vals['vtable_address'], 'value': vt.hex().upper(), 'max_len': len(vt),
              'purpose': "The mag's function table: the left-hand gun's with the every-frame update the mag's"},
             {'id': 'mag-auto-constants', 'type': 'bytes', 'address': vals['constants_address'], 'value': consts.hex().upper(), 'max_len': len(consts),
-             'purpose': "The mag's numbers: the nearest-target start (far away)"},
+             'purpose': "The mag's numbers: the nearest-target start (far away), the chest height its up/down limit is measured from"},
             {'id': 'mag-auto-factory', 'type': 'be32', 'address': vals['factory_hook'], 'value': jump('factory_hook', 'factory'), 'max_len': 4,
              'purpose': "A left-hand gun is made through the mag's factory (b 821E3CE8 becomes b to it): a mag when its number is in the mag table"},
             {'id': 'mag-auto-aim', 'type': 'be32', 'address': vals['aim_hook'], 'value': jump('aim_hook', 'aim'), 'max_len': 4,

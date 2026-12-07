@@ -819,7 +819,7 @@ namespace ItemManager
             var text = texts.First(f => f.Name == MakerTexts[slot.Maker]);
             text.Data = SetLine(text.Data, slot.Type - 1, slot.Index, psp.Name);
             // 3. the model
-            var model = File.ReadAllBytes(modelPath);
+            var model = GameOrder(File.ReadAllBytes(modelPath));
             if (PieceOf(model) == null) throw new Exception(Path.GetFileName(modelPath) + " has no 3D model in the 360's form");
             var afs = ReplaceAfs(File.ReadAllBytes(Path.Combine(data, ModelAfs)), slot.Model, model);
             File.WriteAllBytes(Path.Combine(data, ParamNbl), PsuServer.Data.Nbl.Pack(param));
@@ -836,6 +836,53 @@ namespace ItemManager
             if (withBulletsFrom != null) movesNote += " Bullets: " + ImportBullets(game, slot.Type, withBulletsFrom) + ".";
             return movesNote.TrimStart() + (movesNote.Length > 0 ? " " : "") + psp.Name + " is in the game as " + slot.Number + " (" + MakerNames[slot.Maker] + ", number " + slot.Index + "), model " + Path.GetFileName(modelPath)
                 + ", stats of " + copyFrom + ". The private server knows it from its next start.";
+        }
+
+        /// <summary>
+        /// A weapon's model archive with its files in the game's own order (creator 2026-12-07: 'The model is still not visable for duke'): the
+        /// beta's weapon archives are {.yna, .ynt, .ynj} (xf_ItemWeaponAll.afs, e.g. wp_xxx_mg_pl_03_03_l), the PSP DLC's often {.yna, .ynj, .ynt,
+        /// .ynv, .ynm, filelist}; the model and its texture list go where the game's are, the rest after them. Only the 0x60-byte file records in
+        /// the header move (each is ciphered on its own), so the data, the pointers and the textures stay as they are. Unchanged when already so.
+        /// </summary>
+        public static byte[] GameOrder(byte[] d)
+        {
+            if (d == null || d.Length < 0x30) return d;
+            string magic = Encoding.ASCII.GetString(d, 0, 4);
+            if (magic != "NMLB" && magic != "NMLL") return d;
+            var nbl = NpcViewer.Nbl.Read(d, 0, null, false, true);
+            var names = nbl.Files.Select(f => f.Name).ToList();
+            int Find(string ext) => names.FindIndex(n => n.EndsWith(ext, StringComparison.OrdinalIgnoreCase));
+            var first = new[] { Find(".yna"), Find(".ynt"), Find(".ynj") }.Where(i => i >= 0).ToList();
+            var order = first.Concat(Enumerable.Range(0, names.Count).Where(i => !first.Contains(i))).ToList();
+            if (order.SequenceEqual(Enumerable.Range(0, names.Count))) return d;
+            var o = (byte[])d.Clone();
+            for (int k = 0; k < order.Count; k++) Array.Copy(d, 0x30 + 0x60 * order[k], o, 0x30 + 0x60 * k, 0x60);
+            return o;
+        }
+
+        /// <summary>Imported weapons already in the model archive put in the game's order (GameOrder). Returns how many were changed.</summary>
+        public static int FixModelOrder(string game)
+        {
+            string data = Data(game);
+            if (data == null || GameRunning()) return 0;
+            var slots = ReadImported(game).Where(r => r.ContainsKey("modelSlot")).Select(r => Convert.ToInt32(r["modelSlot"])).Distinct().ToList();
+            if (slots.Count == 0) return 0;
+            string path = Path.Combine(data, ModelAfs);
+            var afs = File.ReadAllBytes(path);
+            var entries = NpcViewer.Afs.Read(afs);
+            int changed = 0;
+            foreach (int slot in slots)
+            {
+                if (slot < 0 || slot >= entries.Count) continue;
+                var e = entries[slot];
+                var bytes = new byte[e.Size]; Array.Copy(afs, e.Off, bytes, 0, e.Size);
+                var fixedBytes = GameOrder(bytes);
+                if (ReferenceEquals(fixedBytes, bytes)) continue;
+                Array.Copy(fixedBytes, 0, afs, e.Off, fixedBytes.Length);      // same size: only the header's records moved
+                changed++;
+            }
+            if (changed > 0) { Backup(data, ModelAfs); File.WriteAllBytes(path, afs); }
+            return changed;
         }
 
         /// <summary>Puts the game's files back as they were before the first import, and forgets every import.</summary>
