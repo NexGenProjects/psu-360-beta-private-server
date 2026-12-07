@@ -402,6 +402,34 @@ if os.path.exists(pe):
             problems.append('bag_palette / code_address: overlaps the type change window code')
     except (KeyError, ValueError, TypeError, NameError) as e:
         problems.append('bag_palette: bad value (%s)' % e)
+mav = {r['id']: r['value'] for r in load('mag_auto.json')['rows']}
+check_columns(load('mag_auto.json'), 'mag_auto')
+try:
+    import mag_patch
+    mag_patch.rows(load('mag_auto.json'))
+except SystemExit as e:
+    problems.append(str(e))
+except Exception as e:
+    problems.append('mag_auto: the patch does not build (%s)' % e)
+if os.path.exists(pe):
+    try:
+        for k, want in mag_patch.original_words(mav).items():
+            if word(int(mav[k], 16)) != want:
+                problems.append('mag_auto / %s: the game has %08X there, not %08X' % (k, word(int(mav[k], 16)), want))
+        spans = [(int(mav['code_address'], 16), mag_patch.SIZE), (int(mav['constants_address'], 16), 4), (int(mav['vtable_address'], 16), 4 * mag_patch.VT_SLOTS),
+                 (int(mav['table_address'], 16), 4 + mag_patch.ENTRY * mag_patch.MAX_MAGS)]
+        for at, n in spans:
+            if any(word(a) for a in range(at, at + n, 4)):
+                problems.append('mag_auto: %08X is not free in the game' % at)
+        for name, at, n in (('jukebox', int(load('jukebox.json')['code_address'], 16), int(load('jukebox.json')['size'], 16)),
+                            ('bag_palette', int(bpv['code_address'], 16), bag_patch.SIZE), ('type_window', int(twv['code_address'], 16), 0xF00)):
+            for m_at, m_n in spans:
+                if m_at < at + n and at < m_at + m_n:
+                    problems.append('mag_auto: %08X overlaps the %s code' % (m_at, name))
+        if int(mav['globals_address'], 16) in (0x82974C00, 0x82974C10):
+            problems.append('mag_auto / globals_address: used by another patch')
+    except (KeyError, ValueError, TypeError, NameError) as e:
+        problems.append('mag_auto: bad value (%s)' % e)
 class_jobs ={r['job'] for r in load('class_stats.json')['rows']}
 cap_jobs = {r['job'] for r in load('art_caps.json')['rows']}
 rank_jobs = {r['job'] for r in load('weapon_ranks.json')['rows']}

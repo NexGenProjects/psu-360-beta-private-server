@@ -367,6 +367,16 @@ namespace ItemManager
             return ((object[])new JavaScriptSerializer().DeserializeObject(File.ReadAllText(f))).OfType<Dictionary<string, object>>().ToList();
         }
 
+        /// <summary>More fields on an import's row in dev/Imported Items.json (an R-Mag's attack row).</summary>
+        public static void SetImportedFields(string game, string number, Dictionary<string, object> fields)
+        {
+            var rows = ReadImported(game);
+            var row = rows.FirstOrDefault(r => Convert.ToString(r["item"]).Equals(number, StringComparison.OrdinalIgnoreCase));
+            if (row == null) return;
+            foreach (var kv in fields) row[kv.Key] = kv.Value;
+            WriteImported(game, rows);
+        }
+
         static void WriteImported(string game, List<Dictionary<string, object>> rows)
         {
             var js = new JavaScriptSerializer();
@@ -845,6 +855,8 @@ namespace ItemManager
             }
             string limitPatch = Path.Combine(game, "patches", LimitPatchFile);
             if (File.Exists(limitPatch)) File.Delete(limitPatch);      // the model archive is back to 583 slots
+            string magsPatch = Path.Combine(game, "patches", RMags.PatchFile);
+            if (File.Exists(magsPatch)) File.Delete(magsPatch);        // no imported R-Mags any more
             var imports = ReadImported(game);
             int had = imports.Count;
             TakeOutOfLists(game, imports);
@@ -862,7 +874,9 @@ namespace ItemManager
         /// <summary>The PSP's mags (weapon types 26 STMag 'Pit...' and 27 SSMag 'Duke...') have no weapon type in the beta: they come in as one of its
         /// left-hand types (creator 2026-12-06: 'The psp add-on has mags'; the quick way: their looks and names, acting like that weapon). Their archives
         /// are laid out like the beta's mechguns and crossbows (one left-hand piece).</summary>
-        public static readonly (int Type, string Name)[] MagActsAs = { (23, "Mechguns"), (21, "Crossbows") };      // the beta has no cards of its own (no stats to copy)
+        public static readonly (int Type, string Name)[] MagActsAs = { (23, "Mechguns"), (21, "Crossbows") };      // R-Mags (PSP 0x1B: left-hand guns, kind 1); the beta has no cards of its own (no stats to copy)
+        public static readonly (int Type, string Name)[] TMagActsAs = { (25, "Wands"), (24, "Rods") };          // T-Mags (PSP 0x1A: technique weapons, kind 3 TItemWpnTech, like rods and wands)
+        public static (int Type, string Name)[] ActsAsFor(Item i) => i.Number.Substring(2, 2).Equals("1A", StringComparison.OrdinalIgnoreCase) ? TMagActsAs : MagActsAs;
         public static bool IsMag(Item i) => i.Number.Length == 8 && i.Number.StartsWith("01") && (i.Number.Substring(2, 2) == "1A" || i.Number.Substring(2, 2) == "1B");
         public int RetryAs = -1;      // the 'acts like' choice changed: open again with it
 
@@ -874,7 +888,10 @@ namespace ItemManager
             int type = Convert.ToInt32(psp.Number.Substring(2, 2), 16), pspIndex = Convert.ToInt32(psp.Number.Substring(4, 2), 16);
             int pspType = type;
             bool mag = IsMag(psp);
-            if (mag) { type = actsAs; psp = new Item { Number = psp.Number, Name = psp.Name, Category = "Mags", Type = "Mags (as " + MagActsAs.First(a => a.Type == actsAs).Name + ")", Where = psp.Where, Order = psp.Order }; }
+            var choices = mag ? ActsAsFor(psp) : MagActsAs;
+            if (mag && !choices.Any(a => a.Type == actsAs)) actsAs = choices[0].Type;      // each kind of mag its own default (T-Mags: wands, R-Mags: mechguns)
+            bool rmag = mag && RMags.IsRMag(psp.Number);
+            if (mag) { type = actsAs; psp = new Item { Number = psp.Number, Name = psp.Name, Category = "Mags", Type = (rmag ? "R-Mags" : "T-Mags") + " (as " + choices.First(a => a.Type == actsAs).Name + ")", Where = psp.Where, Order = psp.Order }; }
             string data = Importer.Data(game);
             var taken = new HashSet<string>(gameItems.Select(i => i.Number).Concat(Importer.ReadImported(game).Select(r => Convert.ToString(r["item"]))), StringComparer.OrdinalIgnoreCase);
             var slots = data == null ? new List<Importer.Slot>() : Importer.FreeSlots(data, type, taken);
@@ -915,9 +932,9 @@ namespace ItemManager
             if (mag)
             {
                 var acts = new ComboBox { Width = 330, DropDownStyle = ComboBoxStyle.DropDownList, BackColor = PanelBack, ForeColor = Ink };
-                foreach (var a in MagActsAs) acts.Items.Add(a.Name + " (left hand; it attacks like one)");
-                acts.SelectedIndex = Math.Max(0, Array.FindIndex(MagActsAs, a => a.Type == actsAs));
-                acts.SelectedIndexChanged += (s, e) => { if (MagActsAs[acts.SelectedIndex].Type != actsAs) { RetryAs = MagActsAs[acts.SelectedIndex].Type; DialogResult = DialogResult.Retry; Close(); } };
+                foreach (var a in choices) acts.Items.Add(rmag ? a.Name + " (left hand; its bullets; attacks by itself as on the PSP)" : a.Name + " (a technique weapon, as on the PSP; the classes that may use " + a.Name.ToLowerInvariant() + ")");
+                acts.SelectedIndex = Math.Max(0, Array.FindIndex(choices, a => a.Type == actsAs));
+                acts.SelectedIndexChanged += (s, e) => { if (choices[acts.SelectedIndex].Type != actsAs) { RetryAs = choices[acts.SelectedIndex].Type; DialogResult = DialogResult.Retry; Close(); } };
                 grid.Controls.Add(L("Mag acts like:")); grid.Controls.Add(acts);
             }
             grid.Controls.Add(L("Free number:")); grid.Controls.Add(number);
@@ -962,7 +979,7 @@ namespace ItemManager
                         "Possible duplicate found", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
                 { note.Text = "Not imported."; return; }
                 Cursor = Cursors.WaitCursor;
-                try { Result = Importer.Import(game, psp, (Importer.Slot)number.SelectedItem, models[model.SelectedIndex], rows[stats.SelectedIndex].Number, p, se, nameBox.Text, withMoves.Checked, element.SelectedIndex, int.TryParse(elementPercent.Text, out int ep) ? Math.Max(0, Math.Min(100, ep)) : -1, withBullets.Checked ? gameItems : null); DialogResult = DialogResult.OK; Close(); }
+                try { Result = Importer.Import(game, psp, (Importer.Slot)number.SelectedItem, models[model.SelectedIndex], rows[stats.SelectedIndex].Number, p, se, nameBox.Text, withMoves.Checked, element.SelectedIndex, int.TryParse(elementPercent.Text, out int ep) ? Math.Max(0, Math.Min(100, ep)) : -1, withBullets.Checked ? gameItems : null); if (rmag) Result += RMags.Add(game, psp.Number, ((Importer.Slot)number.SelectedItem).Number); DialogResult = DialogResult.OK; Close(); }
                 catch (Exception ex) { note.Text = "Couldn't import: " + ex.Message; }
                 finally { Cursor = Cursors.Default; }
             };

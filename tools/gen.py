@@ -10,6 +10,7 @@ One sheet row -> one generated piece of code:
   type_window.json -> the type change window from a talk (tools/type_patch.py) -> three more Xenia patch entries, Counters.TypeWindow*
   bag_palette.json -> mag take-outs and shop buys stay off the palette (tools/bag_patch.py) -> three more Xenia patch entries
   launcher_update.json -> the Game Launcher's updates (signed list)    -> server/Generated/Systems.g.cs (Lu*)
+  mag_auto.json    -> the PSP's R-Mag (tools/mag_patch.py)              -> five more Xenia patch entries
   speed_meter.json -> the run speed box's settings (Game Launcher)     -> server/Generated/Systems.g.cs (Sm*)
   content_share.json -> the files a host shares with joiners           -> server/Generated/Systems.g.cs (Content*)
   xenia_launch.json-> one emulator flag per row                        -> server/Generated/XeniaLaunch.g.cs
@@ -66,6 +67,7 @@ import run_patch
 import type_patch
 import bag_patch
 import jukebox_patch
+import mag_patch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHEETS = os.path.join(ROOT, 'sheets')
@@ -222,7 +224,7 @@ def gen_systems():
 
 
 def patch_rows():
-    return load('game_patch.json')['rows'] + run_patch.rows(load('run_speed.json')) + type_patch.rows(load('type_window.json')) + bag_patch.rows(load('bag_palette.json')) + jukebox_patch.rows(load('jukebox.json'))
+    return load('game_patch.json')['rows'] + run_patch.rows(load('run_speed.json')) + type_patch.rows(load('type_window.json')) + bag_patch.rows(load('bag_palette.json')) + jukebox_patch.rows(load('jukebox.json')) + mag_patch.rows(load('mag_auto.json'))
 
 
 def bullet_row(r):

@@ -40,7 +40,7 @@ namespace ItemManager
         // ---- reading the PSP DLC
 
         /// <summary>A PSP archive's files with their raw bytes, and each file's pointer fields (little-endian values, made file-relative).</summary>
-        static List<(string Name, byte[] Data, List<KeyValuePair<int, int>> Ptrs)> PspFiles(string path)
+        internal static List<(string Name, byte[] Data, List<KeyValuePair<int, int>> Ptrs)> PspFiles(string path)
         {
             var bytes = File.ReadAllBytes(path);
             var nbl = NpcViewer.Nbl.Read(bytes);

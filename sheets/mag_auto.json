@@ -1,0 +1,180 @@
+{
+ "sheet": "mag_auto",
+ "about": "The PSP's R-Mag (TItemWpnMagAuto) in the beta (tools/mag_patch.py, generated into the game patch): imported R-Mags (the Item Manager's mag table) attack by themselves as on the PSP: wait, look for the nearest target within +-30 deg of where the player faces, fire the row's shots the row's gap apart through the game's own gun fire, aimed at it. Their bullets are the gun type they were imported as; hits go through the game's normal hit path (Lobby.Attack unchanged).",
+ "columns": [
+  "id",
+  "value",
+  "meaning",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "enabled",
+   "value": 1,
+   "meaning": "1: the R-Mag code is in the game patch; 0: not",
+   "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
+  },
+  {
+   "id": "code_address",
+   "value": "0x8270A000",
+   "meaning": "Where the code goes: unused space after the game's code (the jukebox ends at 82709000; the gap runs to 82710000), 0x800 checked free",
+   "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
+  },
+  {
+   "id": "constants_address",
+   "value": "0x8270A800",
+   "meaning": "The code's numbers (4 bytes)",
+   "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
+  },
+  {
+   "id": "vtable_address",
+   "value": "0x8270A900",
+   "meaning": "The mag's function table (94 words)",
+   "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
+  },
+  {
+   "id": "table_address",
+   "value": "0x8270B000",
+   "meaning": "The mag table the Item Manager writes (patches/534507E9 - Item Manager mags.patch.toml): u32 count, then 8 bytes a mag {item number, wait, gap, shots, bullet kind}; room for 200",
+   "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
+  },
+  {
+   "id": "globals_address",
+   "value": "0x82974C40",
+   "meaning": "The mag's aim while it fires (16 bytes in the spare end of .data: on, item, yaw, pitch)",
+   "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
+  },
+  {
+   "id": "factory_hook",
+   "value": "0x821DEA50",
+   "meaning": "The weapon factory's left-hand gun branch (b 821E3CE8)",
+   "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
+  },
+  {
+   "id": "aim_hook",
+   "value": "0x821C93F0",
+   "meaning": "In the bullet's aim (821C9198), after its pitch (r23) and yaw (r27) are set",
+   "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
+  },
+  {
+   "id": "aim_original",
+   "value": "0x3D608200",
+   "meaning": "The word at aim_hook (lis r11,-0x7E00), run again after the hook",
+   "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
+  },
+  {
+   "id": "subgun_ctor",
+   "value": "0x821E3CE8",
+   "meaning": "The left-hand gun's constructor (TItemWpnSubGun)",
+   "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
+  },
+  {
+   "id": "subgun_vtable",
+   "value": "0x8201879C",
+   "meaning": "The left-hand gun's function table",
+   "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
+  },
+  {
+   "id": "subgun_name",
+   "value": "0x82717B28",
+   "meaning": "Where its class name pointer is kept",
+   "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
+  },
+  {
+   "id": "update_slot",
+   "value": 82,
+   "meaning": "The every-frame update's slot (821DF250, PSP slot 78)",
+   "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
+  },
+  {
+   "id": "alloc",
+   "value": "0x8226A328",
+   "meaning": "The game's allocator",
+   "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
+  },
+  {
+   "id": "weapon_init",
+   "value": "0x821DEA60",
+   "meaning": "TItemWeapon's constructor (obj, *weapon_init_arg, item)",
+   "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
+  },
+  {
+   "id": "weapon_init_arg",
+   "value": "0x828F9594",
+   "meaning": "Its second argument",
+   "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
+  },
+  {
+   "id": "base_update",
+   "value": "0x821DF250",
+   "meaning": "The weapon's every-frame update",
+   "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
+  },
+  {
+   "id": "owner_of",
+   "value": "0x8222DC10",
+   "meaning": "The character with this id (weapon +0x24)",
+   "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
+  },
+  {
+   "id": "player_pointer",
+   "value": "0x828F93C0",
+   "meaning": "The local player (speed_meter.json)",
+   "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
+  },
+  {
+   "id": "gun_fire",
+   "value": "0x821C87F8",
+   "meaning": "The game's gun fire (PSP 08A500DC)",
+   "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
+  },
+  {
+   "id": "target_list",
+   "value": "0x82234F28",
+   "meaning": "A character's lock-on targets (0x38 each, x/y/z at +0x20)",
+   "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
+  },
+  {
+   "id": "target_count",
+   "value": "0x82233A58",
+   "meaning": "How many",
+   "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
+  },
+  {
+   "id": "atan2",
+   "value": "0x8263A788",
+   "meaning": "atan2(f1, f2)",
+   "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
+  },
+  {
+   "id": "sqrt",
+   "value": "0x825B6608",
+   "meaning": "sqrt(f1)",
+   "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
+  },
+  {
+   "id": "angle_diff",
+   "value": "0x82183DD8",
+   "meaning": "|b - a| as 16-bit angles",
+   "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
+  },
+  {
+   "id": "rad_to_units",
+   "value": "0x82000E60",
+   "meaning": "10430.378: radians to 16-bit angle units",
+   "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
+  },
+  {
+   "id": "side_limit",
+   "value": "0x1555",
+   "meaning": "+-30 deg either side of the player's facing (PSP reach table 0x1555)",
+   "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
+  },
+  {
+   "id": "height_limit",
+   "value": "0x2000",
+   "meaning": "+-45 deg up or down (PSP 0x2000)",
+   "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
+  }
+ ]
+}

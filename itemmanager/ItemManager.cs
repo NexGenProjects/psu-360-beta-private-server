@@ -216,7 +216,7 @@ namespace ItemManager
                     var mine = Items.Game(root, out _); Items.gameItems = mine;
                     var psp = Items.Psp(root, out _).First(x => x.Number == args[2].ToUpperInvariant());
                     int type = Convert.ToInt32(psp.Number.Substring(2, 2), 16), pspType = type;
-                    if (ImportForm.IsMag(psp)) { type = args.Length > 4 ? int.Parse(args[4]) : 23; psp = new Item { Number = psp.Number, Name = psp.Name, Category = "Mags", Type = "Mags (as " + ImportForm.MagActsAs.First(a => a.Type == type).Name + ")", Where = psp.Where }; }
+                    if (ImportForm.IsMag(psp)) { var ch = ImportForm.ActsAsFor(psp); type = args.Length > 4 ? int.Parse(args[4]) : ch[0].Type; psp = new Item { Number = psp.Number, Name = psp.Name, Category = "Mags", Type = (RMags.IsRMag(psp.Number) ? "R-Mags" : "T-Mags") + " (as " + ch.First(a => a.Type == type).Name + ")", Where = psp.Where }; }
                     string data = Importer.Data(root);
                     var taken = new HashSet<string>(mine.Select(x => x.Number));
                     var slots = Importer.FreeSlots(data, type, taken);
@@ -224,7 +224,8 @@ namespace ItemManager
                     var rows = Importer.Rows(data, type);
                     Console.WriteLine(psp.Name + ": " + slots.Count + " free (" + string.Join(", ", slots.Take(6)) + "), " + models.Count + " PSP models, " + rows.Count + " rows");
                     var slot = args.Length > 3 && args[3] != "first" ? slots.First(x => x.Number == args[3].ToUpperInvariant()) : slots[0];
-                    Console.WriteLine(Importer.Import(root, psp, slot, models[Math.Min(models.Count - 1, Convert.ToInt32(psp.Number.Substring(4, 2), 16))], rows.Last().Number, 5000, 500));
+                    Console.WriteLine(Importer.Import(root, psp, slot, models[Math.Min(models.Count - 1, Convert.ToInt32(psp.Number.Substring(4, 2), 16))], rows.Last().Number, 5000, 500)
+                        + (RMags.IsRMag(psp.Number) ? RMags.Add(root, psp.Number, slot.Number) : ""));
                     var after = Importer.Rows(data, type);
                     bool row = after.Any(r => r.Number == slot.Number) && after.Count == rows.Count + 1;
                     bool free = !Importer.FreeSlots(data, type, taken).Any(x => x.Number == slot.Number);
@@ -489,7 +490,7 @@ namespace ItemManager
                 for (int g = 0; g < t.Count; g++)
                     for (int i = 0; i < t[g].Count && i < 256; i++)
                         Add(string.Format("01{0:X2}{1:X2}{2:X2}", g + 1, i, m), t[g][i], g + 1 == 26 || g + 1 == 27 ? "Mags" : "Weapons",
-                            g + 1 == 26 ? "Mags (Pit family)" : g + 1 == 27 ? "Mags (Duke family)" : weaponTypes.TryGetValue(g + 1, out var wt) ? wt : "Weapon type " + (g + 1), MakerNames[m] + " (" + Makers[m] + " group " + g + " line " + i + ")");
+                            g + 1 == 26 ? "T-Mags (Pit family)" : g + 1 == 27 ? "R-Mags (Duke family)" : weaponTypes.TryGetValue(g + 1, out var wt) ? wt : "Weapon type " + (g + 1), MakerNames[m] + " (" + Makers[m] + " group " + g + " line " + i + ")");
             }
             var arts = Text("ItemAbilityText_AE.bin");
             for (int g = 0; g < arts.Count; g++)
@@ -742,7 +743,7 @@ namespace ItemManager
             }
             cats.SelectedIndexChanged += (s, e) => Fill();
             search.TextChanged += (s, e) => Fill();
-            grid.SelectedIndexChanged += (s, e) => { var i = Picked(); if (i != null) { Show(i); if (import != null) import.Enabled = i.Number.Length == 8 && (i.Category == "Weapons" && Items.MoveSetOf(i.Number) is int t && t >= 1 && t <= 25 || IsClothes(i) || ImportForm.IsMag(i)); if (import != null && ImportForm.IsMag(i)) details.Text += "\r\nA PSP mag: press 'Import into the game...' to bring it in, held in the left hand (it attacks like a mechgun or a crossbow, your choice)."; } };
+            grid.SelectedIndexChanged += (s, e) => { var i = Picked(); if (i != null) { Show(i); if (import != null) import.Enabled = i.Number.Length == 8 && (i.Category == "Weapons" && Items.MoveSetOf(i.Number) is int t && t >= 1 && t <= 25 || IsClothes(i) || ImportForm.IsMag(i)); if (import != null && ImportForm.IsMag(i)) details.Text += (RMags.IsRMag(i.Number) ? "\r\nA PSP R-Mag: press 'Import into the game...'. Held in the left hand, it attacks by itself as on the PSP (its bullets: a mechgun's or a crossbow's, your choice)." : "\r\nA PSP T-Mag: press 'Import into the game...'. A technique weapon as on the PSP (as a wand or a rod: the classes that may use those)."); } };
             if (import != null)
                 import.Click += (s, e) =>
                 {
@@ -754,7 +755,7 @@ namespace ItemManager
                             if (f.ShowDialog(this) == DialogResult.OK) { Reload(); status.Text = f.Result; }
                         return;
                     }
-                    for (int actsAs = 23; ;)      // a mag's 'acts like' choice opens the window again for that weapon type
+                    for (int actsAs = -1; ;)      // a mag's 'acts like' choice opens the window again for that weapon type
                         using (var f = new ImportForm(this.game, i, Items.gameItems ?? new List<Item>(), actsAs))
                         {
                             var r = f.ShowDialog(this);

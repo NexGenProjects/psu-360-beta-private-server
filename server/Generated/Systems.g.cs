@@ -53,6 +53,7 @@ namespace PsuServer.Generated
             ("parts-list", "DATA", "ga_tbl.nbl"),
             ("parts-list-make", "DATA", "ga_PlyMakeCommon.nbl"),
             ("limit-patch", "patches", "534507E9 - Item Manager.patch.toml"),
+            ("mags-patch", "patches", "534507E9 - Item Manager mags.patch.toml"),
         };
     }
 }

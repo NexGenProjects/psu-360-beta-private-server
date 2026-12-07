@@ -81,6 +81,14 @@
    "value": 1,
    "meaning": "the raised weapon model limit (Item Manager); a host without it: the joiner's copy is put aside",
    "source": "creator 2026-12-06: 'make it where the player that loads in asks the server if theres an update from the server and if there missing content ... it will pull that info'"
+  },
+  {
+   "id": "mags-patch",
+   "place": "patches",
+   "file": "534507E9 - Item Manager mags.patch.toml",
+   "value": 1,
+   "meaning": "the imported R-Mags and their PSP attack rows (Item Manager); a host without it: the joiner's copy is put aside",
+   "source": "creator 2026-12-07: 'just import the psp code into our psu as it is for those kind of mags' (mag_auto.json: the R-Mag table)"
   }
  ]
 }

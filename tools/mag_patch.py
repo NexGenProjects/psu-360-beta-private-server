@@ -1,0 +1,496 @@
+"""Builds the PSP's R-Mag (TItemWpnMagAuto) for the beta from sheets/mag_auto.json: the code the game patch puts in the gap after the game's
+code (creator 2026-12-07: 'just import the psp code into our psu as it is for those kind of mags'). Used by gen.py and preflight.py.
+
+The PSP's mag (boot_psp1.elf 08A2A3DC..08A2AED4, MODLOG 'PSP mag attacks (2)', 'PSP mag port') ported to the beta's own pieces:
+  - the weapon factory 821DEA20 makes a left-hand gun at 821DEA50 (b 821E3CE8); that branch now goes to `factory`, which makes a mag instead when
+    the item's number is in the mag table (the Item Manager writes it: patches/534507E9 - Item Manager mags.patch.toml): the gun's object
+    (base 821DEA60, 0x90 bytes: the gun's 0x88 + the mag's timer, shots left, state and side), the left-hand gun's table copied with the
+    every-frame update (slot 82) the mag's own;
+  - `update` = PSP 08A2A6FC: the base update (821DF250), then, only for the local player's mag (owner 8222DC10(+0x24) == *828F93C0) while
+    the player may act (vfunc 0x30): state 0 waits the row's wait (frames at 30 a second), 1 looks for the nearest lock-on target
+    (82234F28 / 82233A58, 0x38 a target, its x/y/z at +0x20) within +-30 deg of the player's facing (+0x124) and +-45 deg up/down from the
+    player's position (+0x114) - none: wait again; found: 2 with the row's shots (a shotgun row: all at once) fired the row's gap apart through
+    the game's own gun fire (821C87F8, as the left-hand gun's shot), the aim kept for them;
+  - the bullet's aim (821C9198) takes the mag's aim at 821C93F0 when the bullet's item (+0x34) is the mag that fired last, from its volley
+    until its next wait is over (PSP 08A2A3C0 / 08A509C4).
+Times use the time base (mftb, 50,000,000 a second) like the run's code."""
+import struct
+
+TICKS = 50000000
+SIZE = 0x800                    # bytes checked free at code_address
+VT_SLOTS = 94                   # the beta's weapon tables
+ENTRY = 8                       # the mag table: u32 count, then {u32 item, u8 wait, u8 gap, u8 shots, u8 bullet kind}
+MAX_MAGS = 200
+
+
+def hx(v):
+    return int(v, 16) if isinstance(v, str) else v
+
+
+class Asm:
+    def __init__(self, base, labels):
+        self.base, self.w, self.labels = base, [], labels
+
+    def at(self):
+        return self.base + len(self.w) * 4
+
+    def lab(self, name):
+        self.labels[name] = self.at()
+
+    def L(self, name):
+        return self.labels.get(name, self.at())
+
+    def e(self, word):
+        self.w.append(word & 0xFFFFFFFF)
+
+    def d(self, op, rt, ra, imm):
+        self.e(op << 26 | rt << 21 | ra << 16 | imm & 0xFFFF)
+
+    def x(self, rs, ra, rb, xo, rc=0):
+        self.e(31 << 26 | rs << 21 | ra << 16 | rb << 11 | xo << 1 | rc)
+
+    # loads and stores
+    def lwz(self, r, o, a): self.d(32, r, a, o)
+    def stw(self, r, o, a): self.d(36, r, a, o)
+    def lbz(self, r, o, a): self.d(34, r, a, o)
+    def stb(self, r, o, a): self.d(38, r, a, o)
+    def lfs(self, f, o, a): self.d(48, f, a, o)
+    def stfd(self, f, o, a): self.d(54, f, a, o)
+    def lfd(self, f, o, a): self.d(50, f, a, o)
+    def std(self, r, o, a): self.e(62 << 26 | r << 21 | a << 16 | o & 0xFFFC)
+    def ld(self, r, o, a): self.e(58 << 26 | r << 21 | a << 16 | o & 0xFFFC)
+    def stwu(self, r, o, a): self.d(37, r, a, o)
+
+    # arithmetic
+    def li(self, r, v): self.d(14, r, 0, v)
+    def addi(self, r, a, v): self.d(14, r, a, v)
+    def lis(self, r, v): self.d(15, r, 0, v)
+    def ori(self, a, s, v): self.d(24, s, a, v)
+    def mr(self, a, s): self.x(s, a, s, 444)
+    def add(self, t, a, b): self.x(t, a, b, 266)
+    def subf(self, t, a, b): self.x(t, a, b, 40)              # t = b - a
+    def mullw(self, t, a, b): self.x(t, a, b, 235)
+    def nor(self, a, s, b): self.x(s, a, b, 124)
+    def extsb(self, a, s): self.x(s, a, 0, 954)
+    def srawi(self, a, s, sh): self.e(31 << 26 | s << 21 | a << 16 | sh << 11 | 824 << 1)
+    def xor(self, a, s, b): self.x(s, a, b, 316)
+    def mulli(self, t, a, v): self.d(7, t, a, v)
+    def clrlwi_(self, a, s, n): self.e(21 << 26 | s << 21 | a << 16 | n << 6 | 31 << 1 | 1)
+
+    def addr(self, r, v):                                     # r = v (lis + addi, ha/lo)
+        v &= 0xFFFFFFFF
+        self.lis(r, (v + 0x8000) >> 16 & 0xFFFF)
+        self.addi(r, r, v & 0xFFFF)
+
+    def word(self, r, v):                                     # r = v (lis + ori)
+        self.lis(r, v >> 16 & 0xFFFF)
+        self.ori(r, r, v & 0xFFFF)
+
+    # compares (cr0) and branches
+    def cmpwi(self, a, v): self.d(11, 0, a, v)
+    def cmplwi(self, a, v): self.d(10, 0, a, v)
+    def cmpw(self, a, b): self.x(0, a, b, 0)
+    def cmplw(self, a, b): self.x(0, a, b, 32)
+    def fcmpu(self, a, b): self.e(63 << 26 | a << 16 | b << 11)
+
+    def bc(self, bo, bi, name): self.e(16 << 26 | bo << 21 | bi << 16 | (self.L(name) - self.at()) & 0xFFFC)
+    def blt(self, n): self.bc(12, 0, n)
+    def bgt(self, n): self.bc(12, 1, n)
+    def beq(self, n): self.bc(12, 2, n)
+    def bge(self, n): self.bc(4, 0, n)
+    def ble(self, n): self.bc(4, 1, n)
+    def bne(self, n): self.bc(4, 2, n)
+    def b(self, n): self.e(18 << 26 | (self.L(n) - self.at()) & 0x03FFFFFC)
+    def ba(self, t): self.e(18 << 26 | (t - self.at()) & 0x03FFFFFC)          # b to an address
+    def bl(self, t): self.e(18 << 26 | (t - self.at()) & 0x03FFFFFC | 1)
+    def bll(self, n): self.bl(self.L(n))
+    def blr(self): self.e(0x4E800020)
+    def bctrl(self): self.e(0x4E800421)
+    def mtctr(self, r): self.x(r, 9, 0, 467)                  # mtspr 9
+    def mflr(self, r): self.x(r, 8, 0, 339)
+    def mtlr(self, r): self.x(r, 8, 0, 467)
+    def mftb(self, r): self.e(31 << 26 | r << 21 | 12 << 16 | 8 << 11 | 371 << 1)
+
+    # floating point
+    def fsubs(self, t, a, b): self.e(59 << 26 | t << 21 | a << 16 | b << 11 | 20 << 1)
+    def fmuls(self, t, a, c): self.e(59 << 26 | t << 21 | a << 16 | c << 6 | 25 << 1)
+    def fmadds(self, t, a, c, b): self.e(59 << 26 | t << 21 | a << 16 | b << 11 | c << 6 | 29 << 1)
+    def frsp(self, t, b): self.e(63 << 26 | t << 21 | b << 11 | 12 << 1)
+    def fctiwz(self, t, b): self.e(63 << 26 | t << 21 | b << 11 | 15 << 1)
+    def fmr(self, t, b): self.e(63 << 26 | t << 21 | b << 11 | 72 << 1)
+    def stfiwx(self, f, a, b): self.x(f, a, b, 983)
+
+    def vcall(self, obj, off):                                # r3 = obj; call its vfunc at off
+        self.mr(3, obj)
+        self.lwz(11, 0, obj)
+        self.lwz(11, off, 11)
+        self.mtctr(11)
+        self.bctrl()
+
+
+def build(v, labels):
+    code = hx(v['code_address'])
+    vt, table, g, consts = hx(v['vtable_address']), hx(v['table_address']), hx(v['globals_address']), hx(v['constants_address'])
+    a = Asm(code, labels)
+    alloc, base_init, gun_ctor = hx(v['alloc']), hx(v['weapon_init']), hx(v['subgun_ctor'])
+    base_update, owner_of, fire = hx(v['base_update']), hx(v['owner_of']), hx(v['gun_fire'])
+    targets, target_count, atan2, sqrt, angle_diff = hx(v['target_list']), hx(v['target_count']), hx(v['atan2']), hx(v['sqrt']), hx(v['angle_diff'])
+    player_ptr, init_arg, gun_name = hx(v['player_pointer']), hx(v['weapon_init_arg']), hx(v['subgun_name'])
+    rad_to_units = hx(v['rad_to_units'])
+    per_frame = TICKS // 30
+    G_ON, G_ITEM, G_YAW, G_PITCH = 0, 4, 8, 12
+
+    # ---- find: r3 = item number -> r3 = its mag table entry, or 0 (uses r9-r11)
+    a.lab('find')
+    a.addr(11, table)
+    a.lwz(10, 0, 11)
+    a.addi(11, 11, 4)
+    a.lab('find_loop')
+    a.cmpwi(10, 0)
+    a.beq('find_none')
+    a.lwz(9, 0, 11)
+    a.cmplw(9, 3)
+    a.beq('find_hit')
+    a.addi(11, 11, ENTRY)
+    a.addi(10, 10, -1)
+    a.b('find_loop')
+    a.lab('find_hit')
+    a.mr(3, 11)
+    a.blr()
+    a.lab('find_none')
+    a.li(3, 0)
+    a.blr()
+
+    # ---- factory: r3 = the item (number at +4); a mag, or on to the left-hand gun
+    a.lab('factory')
+    a.mflr(12)
+    a.stw(12, -8, 1)
+    a.stwu(1, -0x60, 1)
+    a.std(31, 0x50, 1)
+    a.std(30, 0x48, 1)
+    a.mr(31, 3)
+    a.lwz(3, 4, 31)
+    a.bll('find')
+    a.cmplwi(3, 0)
+    a.bne('fac_mag')
+    a.mr(3, 31)
+    a.ld(31, 0x50, 1)
+    a.ld(30, 0x48, 1)
+    a.addi(1, 1, 0x60)
+    a.lwz(12, -8, 1)
+    a.mtlr(12)
+    a.ba(gun_ctor)                                            # not a mag: the left-hand gun, as before
+    a.lab('fac_mag')
+    a.lbz(11, 0x18, 31)                                       # the left-hand gun's bullet family rule (821E3CFC)
+    a.addi(11, 11, -14)
+    a.cmplwi(11, 9)
+    a.ble('fac_fam')
+    a.li(0, 0)
+    a.stb(0, 0x19, 31)
+    a.stb(0, 0x1A, 31)
+    a.lbz(11, 5, 31)
+    a.stb(11, 0x18, 31)
+    a.lab('fac_fam')
+    a.li(3, 0x90)
+    a.bl(alloc)
+    a.cmplwi(3, 0)
+    a.beq('fac_out')
+    a.mr(30, 3)
+    a.lis(11, (init_arg + 0x8000) >> 16 & 0xFFFF)
+    a.lwz(4, init_arg & 0xFFFF, 11)
+    a.mr(5, 31)
+    a.bl(base_init)
+    a.addr(11, vt)
+    a.stw(11, 0, 30)
+    a.lis(11, (gun_name + 0x8000) >> 16 & 0xFFFF)
+    a.lwz(11, gun_name & 0xFFFF, 11)
+    a.stw(11, 4, 30)
+    a.li(0, 0)
+    a.stw(0, 0x88, 30)
+    a.stw(0, 0x8C, 30)
+    a.mr(3, 30)
+    a.lab('fac_out')
+    a.ld(31, 0x50, 1)
+    a.ld(30, 0x48, 1)
+    a.addi(1, 1, 0x60)
+    a.lwz(12, -8, 1)
+    a.mtlr(12)
+    a.blr()
+
+    # ---- update: r3 = the mag. +0x88 the time it acts next, +0x8C shots left, +0x8D state, +0x8E side
+    F = 0x120
+    a.lab('update')
+    a.mflr(12)
+    a.stw(12, -8, 1)
+    a.stwu(1, -F, 1)
+    for i, r in enumerate(range(22, 32)):
+        a.std(r, 0x80 + 8 * i, 1)
+    for i, f in enumerate((29, 30, 31)):
+        a.stfd(f, 0xD0 + 8 * i, 1)
+    a.mr(31, 3)
+    a.bl(base_update)
+    a.lwz(3, 0x24, 31)
+    a.bl(owner_of)
+    a.cmplwi(3, 0)
+    a.beq('out')
+    a.lis(11, (player_ptr + 0x8000) >> 16 & 0xFFFF)
+    a.lwz(11, player_ptr & 0xFFFF, 11)
+    a.cmplw(3, 11)
+    a.bne('out')                                              # only the local player's mag
+    a.mr(30, 3)
+    a.vcall(30, 0x30)                                         # the player may act (as the gun fire asks)
+    a.clrlwi_(3, 3, 24)
+    a.beq('out')
+    a.lwz(3, 0x34, 31)                                        # the mag's item number (821C7BD0: +0x34)
+    a.bll('find')
+    a.cmplwi(3, 0)
+    a.beq('out')
+    a.mr(29, 3)                                               # its entry: +4 wait, +5 gap, +6 shots, +7 bullet kind
+    a.mftb(28)
+    a.word(27, per_frame)
+    a.lbz(11, 0x8D, 31)
+    a.cmpwi(11, 1)
+    a.beq('state1')
+    a.cmpwi(11, 2)
+    a.beq('state2')
+    # state 0: wait
+    a.li(11, 1)
+    a.stb(11, 0x8D, 31)
+    a.lab('rewait')
+    a.lbz(10, 4, 29)
+    a.mullw(10, 10, 27)
+    a.add(10, 10, 28)
+    a.stw(10, 0x88, 31)
+    a.b('out')
+    # state 1: look for a target when the wait is over
+    a.lab('state1')
+    a.lwz(10, 0x88, 31)
+    a.subf(10, 10, 28)
+    a.cmpwi(10, 0)
+    a.blt('out')
+    a.addr(12, g)                                             # the last volley's aim ends with the wait after it
+    a.li(11, 0)
+    a.stw(11, G_ON, 12)
+    a.mr(3, 30)
+    a.bl(targets)
+    a.mr(25, 3)
+    a.cmplwi(25, 0)
+    a.beq('rewait')
+    a.mr(3, 30)
+    a.bl(target_count)
+    a.mr(24, 3)
+    a.cmpwi(24, 0)
+    a.ble('rewait')
+    a.li(23, 0)
+    a.li(22, 0)
+    a.addr(11, consts)
+    a.lfs(31, 0, 11)                                          # the nearest so far: far away
+    a.lab('scan')
+    a.mulli(11, 23, 0x38)
+    a.add(26, 25, 11)                                         # this target; its x/y/z at +0x20
+    a.lfs(1, 0x20, 26)
+    a.lfs(0, 0x114, 30)
+    a.fsubs(1, 1, 0)
+    a.d(52, 1, 1, 0x50)                                       # stfs f1,0x50(r1)  dx
+    a.lfs(2, 0x28, 26)
+    a.lfs(0, 0x11C, 30)
+    a.fsubs(2, 2, 0)
+    a.d(52, 2, 1, 0x58)                                       # dz
+    a.lfs(3, 0x24, 26)
+    a.lfs(0, 0x118, 30)
+    a.fsubs(3, 3, 0)
+    a.d(52, 3, 1, 0x54)                                       # dy
+    a.fmuls(0, 1, 1)
+    a.fmadds(30, 2, 2, 0)                                     # f30 = dx*dx + dz*dz
+    a.d(52, 30, 1, 0x5C)
+    a.bl(atan2)                                               # atan2(dx, dz): which way it is
+    a.frsp(0, 1)
+    a.addr(11, rad_to_units)
+    a.lfs(13, 0, 11)
+    a.fmuls(0, 0, 13)
+    a.fctiwz(0, 0)
+    a.addi(11, 1, 0x60)
+    a.stfiwx(0, 0, 11)
+    a.lwz(3, 0x124, 30)
+    a.lwz(4, 0x60, 1)
+    a.bl(angle_diff)
+    a.cmpwi(3, hx(v['side_limit']))
+    a.bgt('next')
+    a.lfs(1, 0x5C, 1)
+    a.bl(sqrt)
+    a.fmr(2, 1)
+    a.lfs(1, 0x54, 1)
+    a.bl(atan2)                                               # atan2(dy, along the ground): how high
+    a.frsp(0, 1)
+    a.addr(11, rad_to_units)
+    a.lfs(13, 0, 11)
+    a.fmuls(0, 0, 13)
+    a.fctiwz(0, 0)
+    a.addi(11, 1, 0x64)
+    a.stfiwx(0, 0, 11)
+    a.lwz(11, 0x64, 1)
+    a.srawi(10, 11, 31)
+    a.xor(9, 11, 10)
+    a.subf(9, 10, 9)                                          # |pitch|
+    a.cmpwi(9, hx(v['height_limit']))
+    a.bgt('next')
+    a.lfs(0, 0x5C, 1)
+    a.lfs(1, 0x54, 1)
+    a.fmadds(0, 1, 1, 0)                                      # distance squared
+    a.fcmpu(0, 31)
+    a.bge('next')
+    a.fmr(31, 0)
+    a.li(22, 1)
+    a.addr(12, g)
+    a.lwz(11, 0x60, 1)
+    a.stw(11, G_YAW, 12)
+    a.lwz(11, 0x64, 1)
+    a.stw(11, G_PITCH, 12)
+    a.lab('next')
+    a.addi(23, 23, 1)
+    a.cmpw(23, 24)
+    a.blt('scan')
+    a.cmpwi(22, 0)
+    a.beq('rewait')
+    a.lbz(11, 6, 29)                                          # shots; a shotgun row fires them together
+    a.stb(11, 0x8C, 31)
+    a.li(11, 2)
+    a.stb(11, 0x8D, 31)
+    a.stw(28, 0x88, 31)
+    a.b('out')
+    # state 2: fire
+    a.lab('state2')
+    a.lwz(10, 0x88, 31)
+    a.subf(10, 10, 28)
+    a.cmpwi(10, 0)
+    a.blt('out')
+    a.lbz(11, 7, 29)
+    a.cmpwi(11, 15)
+    a.beq('all')
+    a.lbz(11, 5, 29)
+    a.cmpwi(11, 0)
+    a.bne('one')
+    a.lab('all')
+    a.lbz(26, 0x8C, 31)
+    a.bll('fire')
+    a.b('done')
+    a.lab('one')
+    a.li(26, 1)
+    a.bll('fire')
+    a.lbz(11, 0x8C, 31)
+    a.addi(11, 11, -1)
+    a.stb(11, 0x8C, 31)
+    a.cmpwi(11, 0)
+    a.ble('done')
+    a.lbz(10, 5, 29)
+    a.mullw(10, 10, 27)
+    a.add(10, 10, 28)
+    a.stw(10, 0x88, 31)
+    a.b('out')
+    a.lab('done')
+    a.li(11, 0)
+    a.stb(11, 0x8D, 31)
+    a.lab('out')
+    for i, r in enumerate(range(22, 32)):
+        a.ld(r, 0x80 + 8 * i, 1)
+    for i, f in enumerate((29, 30, 31)):
+        a.lfd(f, 0xD0 + 8 * i, 1)
+    a.addi(1, 1, F)
+    a.lwz(12, -8, 1)
+    a.mtlr(12)
+    a.blr()
+
+    # ---- fire: r26 shots through the game's gun fire, the mag's aim on (r31 the mag; keeps the update's frame)
+    a.lab('fire')
+    a.mflr(0)
+    a.stw(0, 0x70, 1)
+    a.addr(12, g)
+    a.li(11, 1)
+    a.stw(11, G_ON, 12)
+    a.lwz(11, 0x34, 31)
+    a.stw(11, G_ITEM, 12)
+    a.lab('fire_loop')
+    a.cmpwi(26, 0)
+    a.ble('fire_end')
+    a.mr(3, 31)
+    a.lbz(4, 0x8E, 31)
+    a.extsb(4, 4)
+    a.bl(fire)
+    a.lbz(11, 0x8E, 31)
+    a.nor(11, 11, 11)
+    a.stb(11, 0x8E, 31)
+    a.addi(26, 26, -1)
+    a.b('fire_loop')
+    a.lab('fire_end')
+    a.lwz(0, 0x70, 1)
+    a.mtlr(0)
+    a.blr()
+
+    # ---- aim: at 821C93F0 (r31 the bullet, r23 its pitch, r27 its yaw): the mag's aim for the mag's bullets
+    aim_back = hx(v['aim_hook']) + 4
+    a.lab('aim')
+    a.addr(12, g)
+    a.lwz(11, G_ON, 12)
+    a.cmpwi(11, 0)
+    a.beq('aim_back')
+    a.lwz(11, 0x34, 31)
+    a.lwz(10, G_ITEM, 12)
+    a.cmplw(11, 10)
+    a.bne('aim_back')
+    a.lwz(11, G_PITCH, 12)
+    a.stw(11, 0, 23)
+    a.lwz(11, G_YAW, 12)
+    a.stw(11, 0, 27)
+    a.lab('aim_back')
+    a.e(hx(v['aim_original']))                                # the word the hook replaced (lis r11,-0x7E00)
+    a.ba(aim_back)
+    return a.w
+
+
+def asm(vals):
+    labels = {}
+    build(vals, labels)
+    w = build(vals, labels)
+    code = b''.join(struct.pack('>I', i) for i in w)
+    if len(code) > SIZE:
+        raise SystemExit('mag_auto: the code is %d bytes, %d free' % (len(code), SIZE))
+    return code, labels
+
+
+def vtable(vals, labels, pe):
+    """The left-hand gun's table (vals subgun_vtable), its every-frame update (slot update_slot) the mag's."""
+    at = hx(vals['subgun_vtable'])
+    words = list(struct.unpack('>%dI' % VT_SLOTS, pe[at - 0x82000000:at - 0x82000000 + 4 * VT_SLOTS]))
+    words[int(vals['update_slot'])] = labels['update']
+    return b''.join(struct.pack('>I', x) for x in words)
+
+
+def rows(sheet, pe=None):
+    vals = {r['id']: r['value'] for r in sheet['rows']}
+    if not int(vals['enabled']):
+        return []
+    code, labels = asm(vals)
+    if pe is None:
+        pe = open('C:/Users/12175/psu-work/xex/psu_demo.pe', 'rb').read()
+    vt = vtable(vals, labels, pe)
+    consts = struct.pack('>f', 1e30)
+
+    def jump(where, to):
+        a = hx(vals[where])
+        return '0x%08X' % (18 << 26 | (labels[to] - a) & 0x03FFFFFC)
+
+    return [{'id': 'mag-auto-code', 'type': 'bytes', 'address': vals['code_address'], 'value': code.hex().upper(), 'max_len': len(code),
+             'purpose': "The PSP's R-Mag ported (mag_auto.json): the mag's factory, every-frame attack, fire and aim"},
+            {'id': 'mag-auto-table', 'type': 'bytes', 'address': vals['vtable_address'], 'value': vt.hex().upper(), 'max_len': len(vt),
+             'purpose': "The mag's function table: the left-hand gun's with the every-frame update the mag's"},
+            {'id': 'mag-auto-constants', 'type': 'bytes', 'address': vals['constants_address'], 'value': consts.hex().upper(), 'max_len': len(consts),
+             'purpose': "The mag's numbers: the nearest-target start (far away)"},
+            {'id': 'mag-auto-factory', 'type': 'be32', 'address': vals['factory_hook'], 'value': jump('factory_hook', 'factory'), 'max_len': 4,
+             'purpose': "A left-hand gun is made through the mag's factory (b 821E3CE8 becomes b to it): a mag when its number is in the mag table"},
+            {'id': 'mag-auto-aim', 'type': 'be32', 'address': vals['aim_hook'], 'value': jump('aim_hook', 'aim'), 'max_len': 4,
+             'purpose': "A bullet's aim goes through the mag's: its target's angles while the mag fires"}]
+
+
+def original_words(vals):
+    """What the beta has at the two hooks, for the preflight."""
+    return {'factory_hook': 18 << 26 | (hx(vals['subgun_ctor']) - hx(vals['factory_hook'])) & 0x03FFFFFC, 'aim_hook': hx(vals['aim_original'])}
