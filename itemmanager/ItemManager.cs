@@ -206,6 +206,54 @@ namespace ItemManager
                 using (var bmp = Render.Picture(theirs, 400, 500, 0.5f, 0.1f, 1f)) bmp.Save(Path.Combine(args[4], "part_360.png"));
                 return 0;
             }
+            if (args.Length >= 3 && args[0] == "--dump-tex")      // dev check: --dump-tex <archive.nbl> <out folder>: every texture of the archive as a PNG
+            {
+                var d = File.ReadAllBytes(args[1]);
+                var nbl = NpcViewer.Nbl.Read(d, 0, null, false, true);
+                Directory.CreateDirectory(args[2]);
+                foreach (var t in NpcViewer.Model.LoadTextures(d, nbl.Key))
+                {
+                    using (var bmp = new Bitmap(t.W, t.H, System.Drawing.Imaging.PixelFormat.Format32bppArgb))
+                    {
+                        var bits = bmp.LockBits(new Rectangle(0, 0, t.W, t.H), System.Drawing.Imaging.ImageLockMode.WriteOnly, bmp.PixelFormat);
+                        System.Runtime.InteropServices.Marshal.Copy(t.Argb, 0, bits.Scan0, t.W * t.H);
+                        bmp.UnlockBits(bits);
+                        bmp.Save(Path.Combine(args[2], Path.GetFileNameWithoutExtension(t.Name) + ".png"));
+                    }
+                    Console.WriteLine(t.Name + " " + t.W + "x" + t.H);
+                }
+                return 0;
+            }
+            if (args.Length >= 3 && args[0] == "--find-tex")      // dev check: --find-tex <folder> <text>: every archive (nbl, and each entry of an afs) whose texture names hold text
+            {
+                int Find(byte[] d, string m) { var b = Encoding.ASCII.GetBytes(m); for (int i = 0; i + 4 <= d.Length; i += 4) if (d[i] == b[0] && d[i + 1] == b[1] && d[i + 2] == b[2] && d[i + 3] == b[3]) return i; return -1; }
+                void Look(string where, byte[] d)
+                {
+                    try
+                    {
+                        if (d.Length < 0x40) return;
+                        string magic = Encoding.ASCII.GetString(d, 0, 4);
+                        if (magic != "NMLB" && magic != "NMLL") return;
+                        var nbl = NpcViewer.Nbl.Read(d, 0, null, false, true);
+                        int t = Find(d, "TMLB"); if (t < 0) t = Find(d, "TMLL"); if (t < 0) return;
+                        var tm = NpcViewer.Nbl.Read(d, t, nbl.Key, false, true);
+                        var hit = tm.Files.Select(f => f.Name).Where(n => n.IndexOf(args[2], StringComparison.OrdinalIgnoreCase) >= 0).ToList();
+                        if (hit.Count > 0) Console.WriteLine(where + ": " + tm.Files.Count + " textures, " + string.Join(", ", hit.Take(12)));
+                    }
+                    catch (Exception) { }
+                }
+                foreach (var f in Directory.EnumerateFiles(args[1], "*.*", SearchOption.TopDirectoryOnly))
+                {
+                    var len = new FileInfo(f).Length;
+                    if (f.EndsWith(".nbl", StringComparison.OrdinalIgnoreCase) && len < 80000000) Look(Path.GetFileName(f), File.ReadAllBytes(f));
+                    else if (f.EndsWith(".afs", StringComparison.OrdinalIgnoreCase) && len < 400000000)
+                    {
+                        var d = File.ReadAllBytes(f);
+                        foreach (var e in NpcViewer.Afs.Read(d)) { if (e.Size < 0x40) continue; var b = new byte[e.Size]; Array.Copy(d, e.Off, b, 0, e.Size); Look(Path.GetFileName(f) + "/" + e.Name, b); }
+                    }
+                }
+                return 0;
+            }
             if (args.Length >= 2 && args[0] == "--fix-models") { Console.WriteLine(Importer.FixModelOrder(args[1]) + " model(s) put in the game's order"); return 0; }      // dev check: imported models in the game's file order
             if (args.Length >= 2 && args[0] == "--mag-section") { Console.WriteLine(Importer.FixMagSection(args[1]) ? "moved" : "nothing to move"); return 0; }      // dev check: the Mags section fix on a game folder
             if (args.Length >= 2 && args[0] == "--undo-check") { Console.WriteLine(Importer.UndoAll(args[1])); return 0; }      // dev check: undo every import in a copy of the game folder
