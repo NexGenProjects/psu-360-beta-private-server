@@ -89,6 +89,22 @@
    "value": 1,
    "meaning": "the imported R-Mags and their PSP attack rows (Item Manager); a host without it: the joiner's copy is put aside",
    "source": "creator 2026-12-07: 'just import the psp code into our psu as it is for those kind of mags' (mag_auto.json: the R-Mag table)"
+  },
+  {
+   "id": "window",
+   "place": "DATA",
+   "file": "ga_window.nbl",
+   "value": 1,
+   "meaning": "the item icon picture (ad_icon_all.xvr) with the PSP's mag icons",
+   "source": "creator 2026-12-07: 'bring the icon for it in the game files too' (the Item Manager draws the PSP mag icons into these)"
+  },
+  {
+   "id": "window-wide",
+   "place": "DATA",
+   "file": "ga_window_w.nbl",
+   "value": 1,
+   "meaning": "the item icon picture (ad_icon_all.xvr) with the PSP's mag icons",
+   "source": "creator 2026-12-07: 'bring the icon for it in the game files too' (the Item Manager draws the PSP mag icons into these)"
   }
  ]
 }

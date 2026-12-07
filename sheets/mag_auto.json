@@ -199,6 +199,48 @@
    "value": 10.0,
    "meaning": "Up/down is measured from this far above the player's feet (+0x118): from the feet, close enemies all looked more than 45 deg up",
    "source": "creator 2026-12-07 second R-Mag test: 'The model is still not visable for duke and its not shooting either' (counters: 42 searches, 1 target listed, 1 shot)"
+  },
+  {
+   "id": "icon_hook",
+   "value": "0x822D0F50",
+   "meaning": "The item icon picker (PSP 0892A9FC): its first word, lbz r11,0(r3) (r3 the item's number)",
+   "source": "creator 2026-12-07: 'bring the icon for it in the game files too. It's not supposed to show a machine gun as the icon for it'"
+  },
+  {
+   "id": "icon_original",
+   "value": "0x89630000",
+   "meaning": "The word at icon_hook, run again after the hook",
+   "source": "creator 2026-12-07: 'bring the icon for it in the game files too. It's not supposed to show a machine gun as the icon for it'"
+  },
+  {
+   "id": "tmag_icon",
+   "value": 3,
+   "meaning": "The T-Mag's icon cell: ad_icon_all's blank whip cell (54,0)-(72,18), drawn with the PSP's icon 386",
+   "source": "creator 2026-12-07: 'bring the icon for it in the game files too. It's not supposed to show a machine gun as the icon for it'"
+  },
+  {
+   "id": "rmag_icon",
+   "value": 4,
+   "meaning": "The R-Mag's icon cell: the blank slicer cell (72,0)-(90,18), drawn with the PSP's icon 387",
+   "source": "creator 2026-12-07: 'bring the icon for it in the game files too. It's not supposed to show a machine gun as the icon for it'"
+  },
+  {
+   "id": "icon_table_old",
+   "value": "0x82029038",
+   "meaning": "The beta's weapon icon table by type (26 entries, then other data)",
+   "source": "creator 2026-12-07: 'bring the icon for it in the game files too. It's not supposed to show a machine gun as the icon for it'"
+  },
+  {
+   "id": "icon_table_lis",
+   "value": "0x822D0F8C",
+   "meaning": "Where the picker builds that table's address (lis r11 / addi r11)",
+   "source": "creator 2026-12-07: 'bring the icon for it in the game files too. It's not supposed to show a machine gun as the icon for it'"
+  },
+  {
+   "id": "icon_table_address",
+   "value": "0x8270AB00",
+   "meaning": "The longer table (28 words): types 26 and 27 the mag cells",
+   "source": "creator 2026-12-07: 'bring the icon for it in the game files too. It's not supposed to show a machine gun as the icon for it'"
   }
  ]
 }

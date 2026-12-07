@@ -39,6 +39,7 @@ namespace GameLauncher
         int reporting;
 
         PaletteWatch(Process game, string server) { this.game = game; this.server = server; }
+        int failed;
 
         /// <summary>Starts recording the game's palette; null when this launcher can't read it (a 32-bit launcher can't reach Xenia's memory).</summary>
         public static PaletteWatch Start(Process game, string server)
@@ -75,12 +76,15 @@ namespace GameLauncher
                 {
                     if (handle == IntPtr.Zero)
                     {
-                        var emu = Process.GetProcessesByName("xenia_canary_netplay").FirstOrDefault();
+                        // the emulator this launcher started (0.6.299's test read a leftover one: 'no player' for the whole run), else any
+                        var emu = game != null && !game.HasExited ? game : Process.GetProcessesByName("xenia_canary_netplay").FirstOrDefault(p => !p.HasExited);
                         if (emu != null) handle = OpenProcess(VmRead | QueryInfo, false, emu.Id);
+                        failed = 0;
                     }
                     if (handle != IntPtr.Zero)
                     {
                         string now = Read();
+                        if (now.StartsWith("no player") && ++failed > 300 / Math.Max(1, Systems.PwReadMs / 100)) { CloseHandle(handle); handle = IntPtr.Zero; }      // ~30 s of nothing: open it again
                         if (now != last) { Note(now); last = now; }
                         Report();
                     }

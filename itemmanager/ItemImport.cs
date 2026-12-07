@@ -915,7 +915,7 @@ namespace ItemManager
             string data = Data(game) ?? throw new Exception("the game's DATA folder wasn't found");
             string dir = Path.Combine(data, BackupFolder);
             int n = 0;
-            foreach (var f in new[] { ParamNbl, TextNbl, ModelAfs, Moves.MovesAfs, Clothes.PartsAfs, Clothes.TblNbl, Clothes.MakeNbl })
+            foreach (var f in new[] { ParamNbl, TextNbl, ModelAfs, Moves.MovesAfs, Clothes.PartsAfs, Clothes.TblNbl, Clothes.MakeNbl }.Concat(MagIcons.Files))
                 if (File.Exists(Path.Combine(dir, f))) { File.Copy(Path.Combine(dir, f), Path.Combine(data, f), true); n++; }
             foreach (var e in Items.ReadEdits(game).Values)      // names and stats changed by hand stay changed
             {
@@ -1049,7 +1049,7 @@ namespace ItemManager
                         "Possible duplicate found", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
                 { note.Text = "Not imported."; return; }
                 Cursor = Cursors.WaitCursor;
-                try { Result = Importer.Import(game, psp, (Importer.Slot)number.SelectedItem, models[model.SelectedIndex], rows[stats.SelectedIndex].Number, p, se, nameBox.Text, withMoves.Checked, element.SelectedIndex, int.TryParse(elementPercent.Text, out int ep) ? Math.Max(0, Math.Min(100, ep)) : -1, withBullets.Checked ? gameItems : null); if (rmag) Result += RMags.Add(game, psp.Number, ((Importer.Slot)number.SelectedItem).Number); DialogResult = DialogResult.OK; Close(); }
+                try { Result = Importer.Import(game, psp, (Importer.Slot)number.SelectedItem, models[model.SelectedIndex], rows[stats.SelectedIndex].Number, p, se, nameBox.Text, withMoves.Checked, element.SelectedIndex, int.TryParse(elementPercent.Text, out int ep) ? Math.Max(0, Math.Min(100, ep)) : -1, withBullets.Checked ? gameItems : null); if (rmag) Result += RMags.Add(game, psp.Number, ((Importer.Slot)number.SelectedItem).Number); else if (mag) Result += RMags.AddTech(game, psp.Number, ((Importer.Slot)number.SelectedItem).Number); DialogResult = DialogResult.OK; Close(); }
                 catch (Exception ex) { note.Text = "Couldn't import: " + ex.Message; }
                 finally { Cursor = Cursors.Default; }
             };

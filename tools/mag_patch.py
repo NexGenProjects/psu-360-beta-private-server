@@ -73,6 +73,8 @@ class Asm:
     def nor(self, a, s, b): self.x(s, a, b, 124)
     def extsb(self, a, s): self.x(s, a, 0, 954)
     def extsh(self, a, s): self.x(s, a, 0, 922)
+    def rlwinm(self, a, s, sh, mb, me): self.e(21 << 26 | s << 21 | a << 16 | sh << 11 | mb << 6 | me << 1)
+    def orr(self, a, s, b): self.x(s, a, b, 444)
     def neg(self, t, a): self.x(t, a, 0, 104)
     def srawi(self, a, s, sh): self.e(31 << 26 | s << 21 | a << 16 | sh << 11 | 824 << 1)
     def xor(self, a, s, b): self.x(s, a, b, 316)
@@ -503,6 +505,42 @@ def build(v, labels):
     a.mtlr(0)
     a.blr()
 
+    # ---- icon: at the item icon picker 822D0F50 (r3 the item's number, a byte at a time): a listed mag's own icon (creator 2026-12-07: 'bring
+    # the icon for it in the game files too. It's not supposed to show a machine gun as the icon for it'): T-Mags (table kind 0) the PSP's
+    # icon 386 in cell tmag_icon, R-Mags its 387 in cell rmag_icon (the Item Manager draws them into ad_icon_all.xvr's blank whip/slicer cells)
+    a.lab('icon')
+    a.lbz(11, 0, 3)
+    a.cmpwi(11, 1)
+    a.bne('icon_back')
+    a.lbz(12, 0, 3)
+    for k in (1, 2, 3):
+        a.lbz(11, k, 3)
+        a.rlwinm(12, 12, 8, 0, 23)
+        a.orr(12, 12, 11)
+    a.addr(11, table)
+    a.lwz(10, 0, 11)
+    a.addi(11, 11, 4)
+    a.lab('icon_loop')
+    a.cmpwi(10, 0)
+    a.beq('icon_back')
+    a.lwz(9, 0, 11)
+    a.cmplw(9, 12)
+    a.beq('icon_hit')
+    a.addi(11, 11, ENTRY)
+    a.addi(10, 10, -1)
+    a.b('icon_loop')
+    a.lab('icon_hit')
+    a.lbz(9, 7, 11)
+    a.li(3, hx(v['rmag_icon']))
+    a.cmpwi(9, 0)
+    a.bne('icon_done')
+    a.li(3, hx(v['tmag_icon']))
+    a.lab('icon_done')
+    a.blr()
+    a.lab('icon_back')
+    a.e(hx(v['icon_original']))                               # the word the hook replaced (lbz r11,0(r3))
+    a.ba(hx(v['icon_hook']) + 4)
+
     # ---- aim: at 821C93F0 (r31 the bullet, r23 its pitch, r27 its yaw): the mag's aim for the mag's bullets
     aim_back = hx(v['aim_hook']) + 4
     a.lab('aim')
@@ -557,6 +595,11 @@ def rows(sheet, pe=None):
         pe = open('C:/Users/12175/psu-work/xex/psu_demo.pe', 'rb').read()
     vt = vtable(vals, labels, pe)
     consts = struct.pack('>ff', 1e30, float(vals['chest_height']))
+    # the weapon icon table by type, longer (the PSP's 08C992B4 runs to type 27): the beta's 26 entries (82029038), then the T-Mag and R-Mag cells
+    old = hx(vals['icon_table_old'])
+    types = list(struct.unpack('>26I', pe[old - 0x82000000:old - 0x82000000 + 26 * 4])) + [hx(vals['tmag_icon']), hx(vals['rmag_icon'])]
+    icon_table = b''.join(struct.pack('>I', t) for t in types)
+    it = hx(vals['icon_table_address']); lis_at = hx(vals['icon_table_lis'])
 
     def jump(where, to):
         a = hx(vals[where])
@@ -570,10 +613,20 @@ def rows(sheet, pe=None):
              'purpose': "The mag's numbers: the nearest-target start (far away), the chest height its up/down limit is measured from"},
             {'id': 'mag-auto-factory', 'type': 'be32', 'address': vals['factory_hook'], 'value': jump('factory_hook', 'factory'), 'max_len': 4,
              'purpose': "A left-hand gun is made through the mag's factory (b 821E3CE8 becomes b to it): a mag when its number is in the mag table"},
+            {'id': 'mag-auto-icon', 'type': 'be32', 'address': vals['icon_hook'], 'value': jump('icon_hook', 'icon'), 'max_len': 4,
+             'purpose': "An item's icon goes through the mag's: a listed T-Mag or R-Mag shows the PSP's mag icon"},
+            {'id': 'mag-auto-icon-types', 'type': 'bytes', 'address': vals['icon_table_address'], 'value': icon_table.hex().upper(), 'max_len': len(icon_table),
+             'purpose': "The weapon icon table by type, to type 27 (T-Mag 26, R-Mag 27) as the PSP's"},
+            {'id': 'mag-auto-icon-types-hi', 'type': 'be32', 'address': '0x%08X' % lis_at, 'value': '0x%08X' % (15 << 26 | 11 << 21 | ((it + 0x8000) >> 16 & 0xFFFF)), 'max_len': 4,
+             'purpose': "The icon picker reads the longer table (lis r11)"},
+            {'id': 'mag-auto-icon-types-lo', 'type': 'be32', 'address': '0x%08X' % (lis_at + 4), 'value': '0x%08X' % (14 << 26 | 11 << 21 | 11 << 16 | (it & 0xFFFF)), 'max_len': 4,
+             'purpose': "The icon picker reads the longer table (addi r11)"},
             {'id': 'mag-auto-aim', 'type': 'be32', 'address': vals['aim_hook'], 'value': jump('aim_hook', 'aim'), 'max_len': 4,
              'purpose': "A bullet's aim goes through the mag's: its target's angles while the mag fires"}]
 
 
 def original_words(vals):
     """What the beta has at the two hooks, for the preflight."""
-    return {'factory_hook': 18 << 26 | (hx(vals['subgun_ctor']) - hx(vals['factory_hook'])) & 0x03FFFFFC, 'aim_hook': hx(vals['aim_original'])}
+    old = hx(vals['icon_table_old'])
+    return {'factory_hook': 18 << 26 | (hx(vals['subgun_ctor']) - hx(vals['factory_hook'])) & 0x03FFFFFC, 'aim_hook': hx(vals['aim_original']),
+            'icon_hook': hx(vals['icon_original']), 'icon_table_lis': 15 << 26 | 11 << 21 | ((old + 0x8000) >> 16 & 0xFFFF)}

@@ -254,6 +254,7 @@ namespace ItemManager
                 }
                 return 0;
             }
+            if (args.Length >= 2 && args[0] == "--mag-icons") { Console.WriteLine(MagIcons.Install(args[1]) ? "icons drawn" : "icons not drawn"); return 0; }      // dev check: the PSP mag icons into the icon picture
             if (args.Length >= 2 && args[0] == "--fix-models") { Console.WriteLine(Importer.FixModelOrder(args[1]) + " model(s) put in the game's order"); return 0; }      // dev check: imported models in the game's file order
             if (args.Length >= 2 && args[0] == "--mag-section") { Console.WriteLine(Importer.FixMagSection(args[1]) ? "moved" : "nothing to move"); return 0; }      // dev check: the Mags section fix on a game folder
             if (args.Length >= 2 && args[0] == "--undo-check") { Console.WriteLine(Importer.UndoAll(args[1])); return 0; }      // dev check: undo every import in a copy of the game folder
@@ -274,7 +275,7 @@ namespace ItemManager
                     Console.WriteLine(psp.Name + ": " + slots.Count + " free (" + string.Join(", ", slots.Take(6)) + "), " + models.Count + " PSP models, " + rows.Count + " rows");
                     var slot = args.Length > 3 && args[3] != "first" ? slots.First(x => x.Number == args[3].ToUpperInvariant()) : slots[0];
                     Console.WriteLine(Importer.Import(root, psp, slot, models[Math.Min(models.Count - 1, Convert.ToInt32(psp.Number.Substring(4, 2), 16))], rows.Last().Number, 5000, 500)
-                        + (RMags.IsRMag(psp.Number) ? RMags.Add(root, psp.Number, slot.Number) : ""));
+                        + (RMags.IsRMag(psp.Number) ? RMags.Add(root, psp.Number, slot.Number) : ImportForm.IsMag(psp) ? RMags.AddTech(root, psp.Number, slot.Number) : ""));
                     var after = Importer.Rows(data, type);
                     bool row = after.Any(r => r.Number == slot.Number) && after.Count == rows.Count + 1;
                     bool free = !Importer.FreeSlots(data, type, taken).Any(x => x.Number == slot.Number);
