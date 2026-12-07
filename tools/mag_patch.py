@@ -415,6 +415,11 @@ def build(v, labels):
     a.addr(12, g)
     a.lwz(11, 0x7C, 1)
     a.stw(11, G_YAW, 12)
+    a.lwz(11, 0x124, 30)
+    a.stw(11, 0x38, 12)                                       # for the recorder: the player's facing, the forward angle, the sign
+    a.stw(21, 0x3C, 12)
+    a.lwz(11, 0x78, 1)
+    a.stw(11, 0x40, 12)
     a.lwz(11, 0x64, 1)
     a.stw(11, G_PITCH, 12)
     a.lab('next')

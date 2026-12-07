@@ -41,7 +41,7 @@
   {
    "id": "globals_address",
    "value": "0x82974C40",
-   "meaning": "The mag's aim while it fires and its step counters (0x38 bytes in the spare end of .data: on, item, yaw, pitch; then factory calls, mags made, updates, local, listed, searches, targets, shots, last factory item, last update item - the Game Launcher's recorder notes them)",
+   "meaning": "The mag's aim while it fires and its step counters (0x44 bytes in the spare end of .data: on, item, yaw, pitch; then factory calls, mags made, updates, local, listed, searches, targets, shots, last factory item, last update item, the last aim's facing / forward angle / sign - the Game Launcher's recorder notes them)",
    "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
   },
   {

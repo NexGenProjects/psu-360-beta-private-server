@@ -841,8 +841,9 @@ namespace ItemManager
         /// <summary>
         /// A weapon's model archive with its files in the game's own order (creator 2026-12-07: 'The model is still not visable for duke'): the
         /// beta's weapon archives are {.yna, .ynt, .ynj} (xf_ItemWeaponAll.afs, e.g. wp_xxx_mg_pl_03_03_l), the PSP DLC's often {.yna, .ynj, .ynt,
-        /// .ynv, .ynm, filelist}; the model and its texture list go where the game's are, the rest after them. Only the 0x60-byte file records in
-        /// the header move (each is ciphered on its own), so the data, the pointers and the textures stay as they are. Unchanged when already so.
+        /// .ynv, .ynm, filelist}; the model and its texture list go where the game's are, the rest after them, and the PSP's <model>_00.ynm (its
+        /// own animation: an R-Mag's hover) is renamed <model>.ynm as the beta's weapons name theirs. Only the 0x60-byte file records in the header
+        /// change (each is ciphered on its own), so the data, the pointers and the textures stay as they are. Unchanged when already so.
         /// </summary>
         public static byte[] GameOrder(byte[] d)
         {
@@ -854,9 +855,31 @@ namespace ItemManager
             int Find(string ext) => names.FindIndex(n => n.EndsWith(ext, StringComparison.OrdinalIgnoreCase));
             var first = new[] { Find(".yna"), Find(".ynt"), Find(".ynj") }.Where(i => i >= 0).ToList();
             var order = first.Concat(Enumerable.Range(0, names.Count).Where(i => !first.Contains(i))).ToList();
-            if (order.SequenceEqual(Enumerable.Range(0, names.Count))) return d;
+            // the PSP names a model's own animation <model>_00.ynm (a mag's hover, creator 2026-12-07: 'duke should be hovering'); the beta's weapons
+            // carry theirs as <model>.ynm (e.g. wp_xxx_kn_un_01_25_l.ynm, wp_xxx_gr_mt_12_06_r.ynm), so it takes that name when none has it
+            int model = Find(".ynj");
+            string baseName = model >= 0 ? names[model].Substring(0, names[model].Length - 4) : null;
+            int anim = baseName == null || names.Contains(baseName + ".ynm") ? -1 : names.IndexOf(baseName + "_00.ynm");
+            if (order.SequenceEqual(Enumerable.Range(0, names.Count)) && anim < 0) return d;
             var o = (byte[])d.Clone();
             for (int k = 0; k < order.Count; k++) Array.Copy(d, 0x30 + 0x60 * order[k], o, 0x30 + 0x60 * k, 0x60);
+            if (anim >= 0)
+            {
+                bool be = magic == "NMLB";
+                uint key = be ? (uint)(d[28] << 24 | d[29] << 16 | d[30] << 8 | d[31]) : BitConverter.ToUInt32(d, 28);
+                var bf = key != 0 ? new NpcViewer.Blowfish(key, !be) : null;
+                int at = 0x30 + 0x60 * order.IndexOf(anim) + 16;
+                var mid = new byte[0x30];
+                Array.Copy(o, at, mid, 0, 0x30);
+                if (bf != null) bf.Decrypt(mid, mid.Length);
+                var name = Encoding.ASCII.GetBytes(baseName + ".ynm");
+                if (name.Length < 0x20)
+                {
+                    for (int i = 0; i < 0x20; i++) mid[i] = i < name.Length ? name[i] : (byte)0;
+                    if (bf != null) bf.Encrypt(mid, mid.Length);
+                    Array.Copy(mid, 0, o, at, 0x30);
+                }
+            }
             return o;
         }
 

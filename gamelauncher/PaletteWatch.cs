@@ -131,11 +131,11 @@ namespace GameLauncher
             }
             heldIds = ids;
             sb.Append("] ");
-            var mag = Bytes(Systems.MagGlobals, 0x38);      // the R-Mag code's counters (sheets/mag_auto.json)
+            var mag = Bytes(Systems.MagGlobals, 0x44);      // the R-Mag code's counters (sheets/mag_auto.json)
             uint hook = U32(Systems.MagFactoryHook), code = U32(Systems.MagCode);
             if (mag != null)
-                sb.AppendFormat("mag [hook {0:x8} code {1:x8} factory {2} made {3} updates {4} local {5} listed {6} searches {7} targets {8} shots {9} items {10:x8}/{11:x8} aim {12}] ",
-                    hook, code, Be(mag, 0x10), Be(mag, 0x14), Be(mag, 0x18), Be(mag, 0x1C), Be(mag, 0x20), Be(mag, 0x24), Be(mag, 0x28), Be(mag, 0x2C), Be(mag, 0x30), Be(mag, 0x34), Be(mag, 0));
+                sb.AppendFormat("mag [hook {0:x8} code {1:x8} factory {2} made {3} updates {4} local {5} listed {6} searches {7} targets {8} shots {9} items {10:x8}/{11:x8} aim {12} yaw {13} pitch {14} facing {15} forward {16} sign {17}] ",
+                    hook, code, Be(mag, 0x10), Be(mag, 0x14), Be(mag, 0x18), Be(mag, 0x1C), Be(mag, 0x20), Be(mag, 0x24), Be(mag, 0x28), Be(mag, 0x2C), Be(mag, 0x30), Be(mag, 0x34), Be(mag, 0), (int)Be(mag, 8), (int)Be(mag, 0xC), (int)Be(mag, 0x38), (int)Be(mag, 0x3C), (int)Be(mag, 0x40));
             sb.Append("healers [");
             uint holder = U32(Systems.PwBagHolder), bag = holder != 0 ? U32(holder + (uint)Systems.PwBagImage) : 0;
             var codes = bag != 0 ? Bytes(bag + (uint)Systems.PwBagPaletteItems, 24) : null;
