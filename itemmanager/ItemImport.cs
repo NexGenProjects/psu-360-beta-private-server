@@ -819,7 +819,7 @@ namespace ItemManager
             var text = texts.First(f => f.Name == MakerTexts[slot.Maker]);
             text.Data = SetLine(text.Data, slot.Type - 1, slot.Index, psp.Name);
             // 3. the model
-            var model = GameOrder(File.ReadAllBytes(modelPath));
+            var model = GameModel(File.ReadAllBytes(modelPath));
             if (PieceOf(model) == null) throw new Exception(Path.GetFileName(modelPath) + " has no 3D model in the 360's form");
             var afs = ReplaceAfs(File.ReadAllBytes(Path.Combine(data, ModelAfs)), slot.Model, model);
             File.WriteAllBytes(Path.Combine(data, ParamNbl), PsuServer.Data.Nbl.Pack(param));
@@ -883,6 +883,66 @@ namespace ItemManager
             return o;
         }
 
+        /// <summary>
+        /// A PSP weapon archive rebuilt as the beta's own (creator 2026-12-07: 'I did not see duke. Model is missing'): the DLC Importer's .ynj is
+        /// Models.Ynj's layout ('NYOB', big-endian size, the vertex data among the tables) and its .ynt/.yna/.ynm sizes big-endian, while the beta's
+        /// weapon shapes are 'NYOB' with a little-endian size and the vertex region after the root (+0x10 its little-endian size, +0x14 its
+        /// pointer) and every NY* file's size little-endian (xf_ItemWeaponAll.afs, e.g. wp_xxx_mg_pl_03_03_l: NYNN 68 00 00 00, NYTL 48 00 00 00,
+        /// NYOB a8 25 00 00 .. 07 cc .. a0 1d 00 00 .. 08 10) - read the other way, the shape had no vertex data and drew nothing. So: the shape
+        /// re-laid out (Clothes.Relayout, as the clothes pieces), the other sizes little-endian, the files in the game's order (GameOrder), packed
+        /// (Nbl.Pack: no cipher, no compression) with the archive's picture section after it (its file records deciphered, as the archive has no key
+        /// now; NMLB +0x20..+0x2F its header size, sizes and count). Unchanged when already so (the shape's size little-endian).
+        /// </summary>
+        public static byte[] GameModel(byte[] d)
+        {
+            if (d == null || d.Length < 0x30 || Encoding.ASCII.GetString(d, 0, 4) != "NMLB") return GameOrder(d);
+            d = GameOrder(d);
+            var files = ReadNbl(d);
+            files.RemoveAll(f => f.Name.EndsWith("_filelist.rel", StringComparison.OrdinalIgnoreCase));      // the PSP's own list ('NUR'); the beta's weapon archives have none
+            var shape = files.FirstOrDefault(f => f.Name.EndsWith(".ynj", StringComparison.OrdinalIgnoreCase));
+            if (shape == null || shape.Data.Length < 0x20 || BitConverter.ToInt32(shape.Data, 4) == shape.Data.Length - 8) return d;
+            foreach (var f in files)
+            {
+                if (f.Data.Length < 8 || f.Data[0] != 'N' || f.Data[1] != 'Y') continue;
+                if (f == shape)
+                {
+                    var yptrs = f.Pointers.Select(p => new KeyValuePair<int, int>(p, (int)Be(f.Data, p))).ToList();
+                    var (o, ptrs) = Clothes.Relayout(f.Data, yptrs, "NYOB");
+                    f.Data = o; f.Pointers = ptrs;
+                }
+                else if (Be(f.Data, 4) == f.Data.Length - 8)
+                {
+                    uint size = Be(f.Data, 4);
+                    BitConverter.GetBytes(size).CopyTo(f.Data, 4);
+                }
+            }
+            var packed = PsuServer.Data.Nbl.Pack(files);
+            // the picture section, after the packed archive, its file records deciphered
+            int t = -1;
+            for (int o = 0x800; o + 4 <= d.Length; o += 0x800) if (d[o] == 'T' && d[o + 1] == 'M' && d[o + 2] == 'L' && d[o + 3] == 'B') { t = o; break; }
+            if (t < 0) return packed;
+            var tex = new byte[d.Length - t]; Array.Copy(d, t, tex, 0, tex.Length);
+            uint key = Be(d, 28);
+            int n = (int)Be(tex, 12);
+            if (key != 0)
+            {
+                var bf = new NpcViewer.Blowfish(key, false);
+                for (int i = 0; i < n; i++)
+                {
+                    int at = 0x20 + 0x60 * i + 16;
+                    if (at + 0x30 > tex.Length) break;
+                    var mid = new byte[0x30]; Array.Copy(tex, at, mid, 0, 0x30);
+                    bf.Decrypt(mid, mid.Length);
+                    Array.Copy(mid, 0, tex, at, 0x30);
+                }
+            }
+            var o2 = new byte[packed.Length + tex.Length];
+            Array.Copy(packed, o2, packed.Length);
+            Array.Copy(tex, 0, o2, packed.Length, tex.Length);
+            Array.Copy(d, 0x20, o2, 0x20, 0x10);      // the picture section's header size, sizes and count, as they were
+            return o2;
+        }
+
         /// <summary>Imported weapons already in the model archive put in the game's order (GameOrder). Returns how many were changed.</summary>
         public static int FixModelOrder(string game)
         {
@@ -899,12 +959,14 @@ namespace ItemManager
                 if (slot < 0 || slot >= entries.Count) continue;
                 var e = entries[slot];
                 var bytes = new byte[e.Size]; Array.Copy(afs, e.Off, bytes, 0, e.Size);
-                var fixedBytes = GameOrder(bytes);
-                if (ReferenceEquals(fixedBytes, bytes)) continue;
-                Array.Copy(fixedBytes, 0, afs, e.Off, fixedBytes.Length);      // same size: only the header's records moved
+                var fixedBytes = GameModel(bytes);
+                if (ReferenceEquals(fixedBytes, bytes) || fixedBytes.SequenceEqual(bytes)) continue;
+                if (changed == 0) Backup(data, ModelAfs);
+                afs = ReplaceAfs(afs, slot, fixedBytes);
+                entries = NpcViewer.Afs.Read(afs);
                 changed++;
             }
-            if (changed > 0) { Backup(data, ModelAfs); File.WriteAllBytes(path, afs); }
+            if (changed > 0) File.WriteAllBytes(path, afs);
             return changed;
         }
 

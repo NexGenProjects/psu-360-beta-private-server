@@ -128,6 +128,15 @@ namespace ItemManager
             var inner = new Models.Inner { Name = name, Bytes = (byte[])raw.Clone(), Ptrs = ptrs };
             Encoding.ASCII.GetBytes("NUOB").CopyTo(inner.Bytes, 0);
             var y = Models.Ynj(inner, out var yptrs);
+            var (o, outPtrs) = Relayout(y, yptrs, "NYR\0");
+            return new NblFile { Name = name + "_res_00.ynr", Data = o, Pointers = outPtrs };
+        }
+
+        /// <summary>A shape in Models.Ynj's layout ('NYOB', big-endian size, root, vertex data among the tables) laid out as the beta's own shapes
+        /// (a part .ynr, a weapon .ynj): a 0x20 header ('magic', little-endian size, the root, the vertex region's little-endian size and pointer),
+        /// the tables, the root ending on a 0x20 boundary, then the vertex data back to back.</summary>
+        internal static (byte[] Data, List<int> Ptrs) Relayout(byte[] y, List<KeyValuePair<int, int>> yptrs, string magic)
+        {
             int root = (int)Be(y, 8), rootEnd = root + 0x44;
             int nV = (int)Be(y, root + 24), pV = (int)Be(y, root + 28);
             var lists = new List<(int DataField, int Data, int Size)>();
@@ -177,13 +186,13 @@ namespace ItemManager
                 put += l.Size;
             }
             root = newRoot - 0x10;      // written below as root + 0x10
-            Encoding.ASCII.GetBytes("NYR\0").CopyTo(o, 0);
+            Encoding.ASCII.GetBytes(magic).CopyTo(o, 0);
             BitConverter.GetBytes(o.Length - 8).CopyTo(o, 4);      // little-endian size, as the beta's parts
             SetBe(o, 8, (uint)(root + 0x10));
             BitConverter.GetBytes(region).CopyTo(o, 0x10);          // the vertex region: little-endian size, then its pointer
             SetBe(o, 0x14, (uint)regionAt); outPtrs.Add(0x14);
             outPtrs.Sort();
-            return new NblFile { Name = name + "_res_00.ynr", Data = o, Pointers = outPtrs };
+            return (o, outPtrs);
         }
 
         /// <summary>A PSP 'RIPP' picture as the beta's 'RIZN', twice the size each way (or the same, as the beta's own piece of that kind). Both: 0x10 header, eight u16 fields (+0x12 colours), the palette
