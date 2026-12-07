@@ -417,6 +417,22 @@ def build(v, labels):
     a.addr(12, g)
     a.lwz(11, 0x7C, 1)
     a.stw(11, G_YAW, 12)
+    # where the mag floats: above the player's left shoulder (PSP: the mag fires from itself, in the air), G+0x44/48/4C
+    a.addr(11, consts)
+    a.lfs(13, 8, 11)                                          # how far to the side
+    a.lfs(12, 12, 11)                                         # how high above the feet
+    a.lfs(0, 0x70, 1)                                         # fz
+    a.lfs(1, 0x114, 30)
+    a.fmadds(1, 0, 13, 1)                                     # x + fz * side
+    a.d(52, 1, 12, 0x44)
+    a.lfs(1, 0x118, 30)
+    a.fadds(1, 1, 12)
+    a.d(52, 1, 12, 0x48)
+    a.lfs(0, 0x68, 1)                                         # fx
+    a.lfs(1, 0x11C, 30)
+    a.fmuls(0, 0, 13)
+    a.fsubs(1, 1, 0)                                          # z - fx * side
+    a.d(52, 1, 12, 0x4C)
     a.lwz(11, 0x124, 30)
     a.stw(11, 0x38, 12)                                       # for the recorder: the player's facing, the forward angle, the sign
     a.stw(21, 0x3C, 12)
@@ -556,6 +572,9 @@ def build(v, labels):
     a.stw(11, 0, 23)
     a.lwz(11, G_YAW, 12)
     a.stw(11, 0, 27)
+    for o in (0, 4, 8):                                       # it leaves from the mag in the air, not the hand
+        a.lwz(11, 0x44 + o, 12)
+        a.stw(11, 0x40 + o, 31)
     a.lab('aim_back')
     a.e(hx(v['aim_original']))                                # the word the hook replaced (lis r11,-0x7E00)
     a.ba(aim_back)
@@ -594,7 +613,7 @@ def rows(sheet, pe=None):
     if pe is None:
         pe = open('C:/Users/12175/psu-work/xex/psu_demo.pe', 'rb').read()
     vt = vtable(vals, labels, pe)
-    consts = struct.pack('>ff', 1e30, float(vals['chest_height']))
+    consts = struct.pack('>ffff', 1e30, float(vals['chest_height']), float(vals['float_side']), float(vals['float_height']))
     # the weapon icon table by type, longer (the PSP's 08C992B4 runs to type 27): the beta's 26 entries (82029038), then the T-Mag and R-Mag cells
     old = hx(vals['icon_table_old'])
     types = list(struct.unpack('>26I', pe[old - 0x82000000:old - 0x82000000 + 26 * 4])) + [hx(vals['tmag_icon']), hx(vals['rmag_icon'])]
