@@ -235,7 +235,7 @@ namespace PsuServer.Servers
             }
             storage.Save(s.Account);
             SendCardsTo(s);      // the player's own Partner Cards list (their mag's card first), to them only. 0.6.274 dropped it with the others' refresh and the
-            // mag card went (creator 2026-12-05: 'now its not giving partner cards'): the game's 1506 is in QuietCommands, so this is how a player gets the list.
+            // mag card went ( 2026-12-05: 'now its not giving partner cards'): the game's 1506 is in QuietCommands, so this is how a player gets the list.
             // The others' lists are not refreshed (1501 wipes the game's card table; it was in every frozen stairs batch, 0.6.274).
             Log.Info(s.Conn.Name + " entered " + map.Name + (map.Kind == "room" ? " number " + s.Character.RoomId : "") + " as player " + lid + " of " + (others.Count + 1));
         }
@@ -244,7 +244,7 @@ namespace PsuServer.Servers
         public static void StartZone(Session s, ushort lid, uint gid, bool laterBlock = false)
         {
             uint area = s.AreaNb;
-            int hold = laterBlock ? ZoneStart.BlockHoldMs : ZoneStart.HoldMs;     // block to block a second longer (creator 2026-11-16: so no handshakes are missed)
+            int hold = laterBlock ? ZoneStart.BlockHoldMs : ZoneStart.HoldMs;     // block to block a second longer ( 2026-11-16: so no handshakes are missed)
             System.Threading.Tasks.Task.Delay(hold).ContinueWith(_ => { lock (s) if (s.AreaNb == area) s.Conn.Send(ZoneStart.Build(lid, gid)); });
         }
 
@@ -396,7 +396,7 @@ namespace PsuServer.Servers
                 var used = a.Player?.Used;
                 bool healing = used != null && ((uint)used.Id == weapon      // using an item reports a hit naming it, or (seen 0.6.87) one from the player on a player with no weapon
                     || weapon == NoWeapon && t.Player != null && (DateTime.UtcNow - a.Player.UsedAt).TotalSeconds < ItemHitSeconds);
-                // creator 2026-11-12: Resta and Giresta hurt the player they landed on. A player's hit on a player (a technic cast on them) never hurts:
+                //  2026-11-12: Resta and Giresta hurt the player they landed on. A player's hit on a player (a technic cast on them) never hurts:
                 // a healing technic cast in the last few seconds heals, up to their full HP; anything else does nothing.
                 bool friendly = !healing && a.Player != null && t.Player != null;
                 var cast = friendly && a.Player.Cast != null && (DateTime.UtcNow - a.Player.CastAt).TotalSeconds < CastHitSeconds ? a.Player.Cast : null;
@@ -556,7 +556,7 @@ namespace PsuServer.Servers
         }
 
         /// <summary>
-        /// Party event 10 at the last door: 'Mission "%s" end', as the creator's video shows on arriving (8220A548: manager vtable 8202F17C +0x40 = 82307910, flag 0x20).
+        /// Party event 10 at the last door: 'Mission "%s" end', as the video shows on arriving (8220A548: manager vtable 8202F17C +0x40 = 82307910, flag 0x20).
         /// 11 is 'The party leader has cancelled the mission' (+0x44, flag 0x10), which 0.6.27 and 0.6.28 sent by mistake; EGS's notes give the same two.
         /// </summary>
         public const byte MissionEnd = 10;
@@ -598,7 +598,7 @@ namespace PsuServer.Servers
                     var pieces = Zones.Keys.Where(x => x.Place == map.Id && x.Kind == f.Key).ToList();
                     if (pieces.Count == 0 || pieces.Any(x => !gone.Contains(x.Id)) || !opened.Add("fence " + f.Id)) continue;
                 }
-                Log.Info(s.Character.Name + " used the terminal of laser fence " + f.Id + ": switch " + f.Flag + " opens it");
+                Log.Info(s.Character.Name + " used the terminal of laser fence " + f.Id + " (key kind " + f.Key + "): switch " + f.Flag + " opens it");
                 SetFlag(f.Flag);
             }
         }
@@ -617,7 +617,7 @@ namespace PsuServer.Servers
         /// <summary>The block whose last creature clears the mission; none in a mission with a boss, which clears when the boss falls (BossDefeated).</summary>
         bool LastBlock { get { var maps = ZoneFiles.MapsOf(map.Quest); return !maps.Any(m => Zones.Bosses.Any(b => b.Place == m.Id)) && maps.Last(m => Zones.Spawns.Any(x => x.Place == m.Id)).Id == map.Id; } }
 
-        /// <summary>A mission's boss has fallen: the mission is cleared, its results shown to everyone in it (creator 2026-11-08: De Ragan's kill is the mission complete).</summary>
+        /// <summary>A mission's boss has fallen: the mission is cleared, its results shown to everyone in it ( 2026-11-08: De Ragan's kill is the mission complete).</summary>
         /// <summary>
         /// The boss fell: the mission is cleared, and the block's boxes, which appear only now, take the numbers the game gave them (0x400 + spawn
         /// sizes + their place, made before the boss) in place of the fallen boss's, so hits on them count and the broken ones go (2026-11-12).
@@ -861,7 +861,7 @@ namespace PsuServer.Servers
 
         /// <summary>
         /// The item in one of the game's bag slots (item +0x22, what the grind menu sends): its place in the bag. The game numbers its bag in
-        /// order and closes the gap when an item goes, as the server's list does (creator's 2026-11-14 17:53 grinds: each grinder used moved the
+        /// order and closes the gap when an item goes, as the server's list does ( 2026-11-14 17:53 grinds: each grinder used moved the
         /// Sword after it down one, 0x2C, 0x2B, 0x2A...). 0.6.134-0.6.140 kept the numbers past a removal, read from runs where the game had
         /// dropped the grind result and never removed its grinder; after a grind that worked they were one off and named the grinder.
         /// </summary>
@@ -923,18 +923,18 @@ namespace PsuServer.Servers
             else
             {
                 int chance = BagFile.GrindChance(weapon, material);
-                // no critical success (creator 2026-11-27: 'Remove the critical success since it causes issues for its grind'; grind_rates critical_percent 0)
+                // no critical success ( 2026-11-27: 'Remove the critical success since it causes issues for its grind'; grind_rates critical_percent 0)
                 success = !GrindAlwaysFails && dice.Next(ChanceOutOf) < chance;
                 if (--material.Count <= 0) c.Items.Remove(material);         // one grinder of the stack (the game takes 1 off, 82359978)
                 if (success) weapon.Grind++;
-                else c.Items.Remove(weapon);            // the beta's rule (creator 2026-11-14): a failed grind breaks the weapon; the game deletes it too
+                else c.Items.Remove(weapon);            // the beta's rule ( 2026-11-14): a failed grind breaks the weapon; the game deletes it too
                 storage.Save(s.Account);
                 Log.Info(c.Name + " ground " + weapon.Name + " with " + material.Name + " (" + chance / 100.0 + "% chance): "
                     + (success ? "it worked, now +" + weapon.Grind + " (attack +" + BagFile.GrindAtp(weapon) + ", full PP " + BagFile.PpFull(weapon) + ")" : "it failed: the " + weapon.Name + " +" + weapon.Grind + " broke and is gone") + "; one " + material.Name + " used, " + Math.Max(0, material.Count) + " left");
             }
             var block = weapon != null ? BagFile.WireBlock(c, weapon) : new byte[GrindResult.WeaponSize];
             s.Conn.Send(GrindResult.Build(s.Lid, s.Gid, s.Gid, s.Lid, ItemAction.Slot(p), (byte)(success ? 1 : 0), ItemAction.ItemId(p), block));
-            // no reload during the animation (grind_rates bag_refresh_after_grind, creator 2026-11-27): the game takes the grinder and a broken weapon off by id
+            // no reload during the animation (grind_rates bag_refresh_after_grind,  2026-11-27): the game takes the grinder and a broken weapon off by id
             // (82359978) as the server did; only a grind the server refused (answered as a failure, so the game drops items the server kept) gets the saved bag again
             if (why != null || Zones.GrindReloadAfterEvery) BagAfterGrind(s);
         }
@@ -990,7 +990,7 @@ namespace PsuServer.Servers
             s.Conn.Send(ShopReply.Build(s.Lid, s.Gid, s.Gid, s.Lid, ShopBuy, 0, (byte)count, 0, (uint)index, tail));
             SendMoney(s);
             storage.Save(s.Account);
-            if (Zones.ShopReloadAfter) BagSoon(s, Zones.ShopBagRefreshSeconds);      // off (grind_rates shop_refresh_after, creator 2026-11-27): the bags follow the same stacking rule
+            if (Zones.ShopReloadAfter) BagSoon(s, Zones.ShopBagRefreshSeconds);      // off (grind_rates shop_refresh_after,  2026-11-27): the bags follow the same stacking rule
             Log.Info(s.Character.Name + " bought " + item.Name + " x" + count + " for " + cost + " Meseta");
             Melty.Pass("shop-bought");
         }
@@ -1009,7 +1009,7 @@ namespace PsuServer.Servers
             if (left > 0) GiveBackAtEnd(s, item, left);
             SendMoney(s);
             storage.Save(s.Account);
-            if (Zones.ShopReloadAfter) BagSoon(s, Zones.ShopBagRefreshSeconds);      // off (creator 2026-11-27): what's left came back at the end in both bags
+            if (Zones.ShopReloadAfter) BagSoon(s, Zones.ShopBagRefreshSeconds);      // off ( 2026-11-27): what's left came back at the end in both bags
             Log.Info(s.Character.Name + " sold " + item.Name + " x" + count + " for " + sell * count + " Meseta");
         }
 
@@ -1123,7 +1123,7 @@ namespace PsuServer.Servers
 
         /// <summary>
         /// Your Room's actions (C2S 130D, sheets/mag_storage.json). The storage windows (Store, Take out) ask as they open and after each item, and list
-        /// nothing until the server says the storage is ready (S2C 130E kind 0x12): creator 2026-11-27 'Player hits Use Storage then it shows store and take
+        /// nothing until the server says the storage is ready (S2C 130E kind 0x12):  2026-11-27 'Player hits Use Storage then it shows store and take
         /// out. It should be bringing up the inventory'. Before 0.6.205 nothing answered, so the window waited for ever. A take out moves the item back.
         /// </summary>
         public void RoomAction(Session s, byte[] p)
@@ -1184,7 +1184,7 @@ namespace PsuServer.Servers
         }
 
         /// <summary>
-        /// Meseta into or out of the mag (130D kind 10 / 11: +0x38 how much, +0x40 which storage; creator 2026-11-27: 'I tried to store meseta and it did not save
+        /// Meseta into or out of the mag (130D kind 10 / 11: +0x38 how much, +0x40 which storage;  2026-11-27: 'I tried to store meseta and it did not save
         /// the amount'). Off what the player carries and into the mag, or back, kept in the player's mag database (collection Meseta); the player's Meseta goes
         /// again (0115), and the window asks for the room next (130D 0x0C/0), which now carries the mag's Meseta (1327 +0x80).
         /// </summary>
@@ -1329,7 +1329,7 @@ namespace PsuServer.Servers
             storage.SaveMagItems(c, stored);
             storage.Save(s.Account);
             // into the game's bag as a picked-up item arrives (ItemPickReply action 0xB, as GiveItem and PutBack do), no room reload; its Slot asks the
-            // game patch to keep it off the palette (bag_palette.json, creator 2026-11-27: taken out of the mag, not auto equipped)
+            // game patch to keep it off the palette (bag_palette.json,  2026-11-27: taken out of the mag, not auto equipped)
             s.Conn.Send(ItemPickReply.Build(s.Lid, s.Gid, s.Gid, s.Lid, MagActs.NoPaletteSlot, ActToBag, PickOne, 0, block, BagFile.FullDetail((uint)st.Code, st.Name)));
             Log.Info(c.Name + " took " + st.Name + " x" + count + " out of the mag (" + stored.Count + " item(s) left in it)");
             Melty.Pass("mag-taken");
@@ -1394,7 +1394,7 @@ namespace PsuServer.Servers
         }
 
         /// <summary>
-        /// Insert board (C2S 130F kind 2 or 5, TMyRoomMenuProductBoard's Yes; creator 2026-12-04: 'It should then allow me to submit in the grinder C board in my
+        /// Insert board (C2S 130F kind 2 or 5, TMyRoomMenuProductBoard's Yes;  2026-12-04: 'It should then allow me to submit in the grinder C board in my
         /// inventory to the mag'): the board goes off the server's bag (the game has taken it off its own already) into the slot named (+0x32), or the first
         /// free one, as the offline server does (823CF358), and stays in the mag's file; the next synthesis window and the room carry it.
         /// </summary>
@@ -1567,7 +1567,7 @@ namespace PsuServer.Servers
         }
 
         /// <summary>
-        /// A slot's uses for the window (131B kind 0 +0x5C / +0x5E): those spent and all its boards' (board_byte x the stack). Creator 2026-12-05: 'make it where we can
+        /// A slot's uses for the window (131B kind 0 +0x5C / +0x5E): those spent and all its boards' (board_byte x the stack).  2026-12-05: 'make it where we can
         /// make multiple grinders at a time for the number of boards that we have and have it ask': the game asks how many only when all the uses are over 1, and
         /// offers up to Makeable (131B kind 2 +0x5E). boards_kept: the cap.
         /// </summary>
@@ -1619,7 +1619,7 @@ namespace PsuServer.Servers
         }
 
         /// <summary>
-        /// Synthesize an item: the board picked (C2S 130F kind 6, +0x38 its slot, +0x48 the board; creator 2026-12-04: 'I have the material that should be
+        /// Synthesize an item: the board picked (C2S 130F kind 6, +0x38 its slot, +0x48 the board;  2026-12-04: 'I have the material that should be
         /// used for grinder C but its not making the grinder item'). The game waits for S2C 130E kinds 3 and 4, as the offline server answers (823D0518).
         /// </summary>
         void SynthSelect(Session s, byte[] p)
@@ -1669,7 +1669,7 @@ namespace PsuServer.Servers
         }
 
         /// <summary>
-        /// A material picked for a [???] slot (C2S 130F kind 3, +0x32 the material slot, +0x48 the item; creator 2026-12-05: 'setup the other boards'): as the
+        /// A material picked for a [???] slot (C2S 130F kind 3, +0x32 the material slot, +0x48 the item;  2026-12-05: 'setup the other boards'): as the
         /// offline server does (823D0620 -> 823EA008) the place is the first choice of that item in that slot, and every [???] slot takes that place's choice;
         /// answered S2C 130E kind 7 (+0x34 the place), 131B kind 2 (its product), and for each slot 1310 kind 4 (the choice, with the storage's count) and 131B kind 1.
         /// </summary>
@@ -1735,7 +1735,7 @@ namespace PsuServer.Servers
         static readonly Random synthRandom = new Random();
 
         /// <summary>
-        /// The element a product gets (creator 2026-12-05: 'setup the elements for the weapons customizable'): its output's ElementTbl row (synthesis.json
+        /// The element a product gets ( 2026-12-05: 'setup the elements for the weapons customizable'): its output's ElementTbl row (synthesis.json
         /// element_rows; the photon picked for a [???] board) gives the element, and the % is rolled from the row's chances (823EBF70). Weapons and lines only.
         /// </summary>
         static (int Element, int Percent) RollElement(Synthesis.Output o)
@@ -1769,7 +1769,7 @@ namespace PsuServer.Servers
 
         /// <summary>
         /// Begin synthesis (C2S 130F kind 11, the window's 'All materials have been inserted. Do you want to begin synthesizing?' Yes, 82378180 state 6;
-        /// +0x38 how many; creator 2026-12-05: 'setting up the slots and a timer for synthesyzing'): the materials come off the mag's storage now, the slot
+        /// +0x38 how many;  2026-12-05: 'setting up the slots and a timer for synthesyzing'): the materials come off the mag's storage now, the slot
         /// keeps the product and its finish time (synthesis.json minutes), and the game is told the hours (S2C 130E kind 10, 82384EE0, 'The item should be
         /// done in about %d hours.'). The slot's 131B then carries how many and the minutes left until Finished pieces can take it.
         /// </summary>
@@ -1880,7 +1880,7 @@ namespace PsuServer.Servers
         /// <summary>
         /// A batch made at once (C2S 130F kind 13 bag / 14 storage / 15 discard, +0x38 how many, with no Begin; window 82375B50 after 'How many do you want to
         /// synthesize?'), as the offline server does (823EAA10 / 823EA848 / 823E8B08): that many times each material off the mag's storage, one use of the
-        /// slot's boards each, and the products into the bag or storage (or none for a discard). Creator 2026-12-05: 'bulk craft and bulk stack the boards'.
+        /// slot's boards each, and the products into the bag or storage (or none for a discard).  2026-12-05: 'bulk craft and bulk stack the boards'.
         /// </summary>
         void MakeNow(Session s, byte[] p, int slot, byte[][] slots, bool discard, bool intoStorage)
         {
@@ -1998,7 +1998,7 @@ namespace PsuServer.Servers
         }
 
         /// <summary>
-        /// Give item (C2S 130F kind 4, TMyRoomMenuGiveItem's Yes; creator 2026-11-27: 'select an item from our inventory to then feed the mag ... Mag also has
+        /// Give item (C2S 130F kind 4, TMyRoomMenuGiveItem's Yes;  2026-11-27: 'select an item from our inventory to then feed the mag ... Mag also has
         /// levels'): one of the bag item goes (off the server's bag and the game's, TakeOffBag) and adds the feed table's points to the mag's stats (100 = a stat
         /// level, the first four's levels make the mag's level, at most level_max); the game waits for S2C 1312 with the new stats before it plays the feeding.
         /// A feed that can't be done still gets 1312 with the stats unchanged, so the window never hangs.
@@ -2209,7 +2209,7 @@ namespace PsuServer.Servers
 
         /// <summary>
         /// A disk in a city: its new bag (a reload of the same spot, SendBag) waits until the player moves 2.5 s after the last disk, so a row
-        /// of disks reloads once (creator 2026-11-13: six Fury disks at the GRM shop, six loading screens). False where the bag can't go now.
+        /// of disks reloads once ( 2026-11-13: six Fury disks at the GRM shop, six loading screens). False where the bag can't go now.
         /// </summary>
         bool BagSoon(Session s, double seconds = LearnSettleSeconds)
         {
@@ -2223,7 +2223,7 @@ namespace PsuServer.Servers
         public static Action<Session, double> ReloadLater;
 
         /// <summary>
-        /// A grind answered (creator 2026-11-15: 'save the changes then refresh it while its doing the animation'): the game takes the grinder and a broken
+        /// A grind answered ( 2026-11-15: 'save the changes then refresh it while its doing the animation'): the game takes the grinder and a broken
         /// weapon off its own bag by slot (82359978), so its slots drift from the server's; the same spot reloads during the result animation with the saved bag.
         /// </summary>
         void BagAfterGrind(Session s)
@@ -2448,10 +2448,26 @@ namespace PsuServer.Servers
 
         public void SwitchB(Session s, byte[] p)
         {
+            uint slot = ObjectStateB.Slot(p);
+            int flag = (int)(slot & 0xFFFF);
+            // Guard fence switches so a client 0404 can never open a laser fence unless every piece of its own key (f.Key) has been taken
+            var fence = Zones.Fences.FirstOrDefault(x => x.Place == map.Id && x.Flag == flag);
+            if (fence != null)
+            {
+                lock (gate)
+                {
+                    var pieces = Zones.Keys.Where(x => x.Place == map.Id && x.Kind == fence.Key).ToList();
+                    if (pieces.Count == 0 || pieces.Any(x => !gone.Contains(x.Id)) || !opened.Add("fence " + fence.Id))
+                        return;
+                }
+                Log.Info(s.Character.Name + " opened laser fence " + fence.Id + " (key kind " + fence.Key + ", switch " + fence.Flag + ")");
+                SetFlag(fence.Flag);
+                return;
+            }
             List<Session> all;
             lock (gate) all = players.ToList();
-            foreach (var o in all) o.Conn.Send(ObjectStateBReply.Build(o.Lid, o.Gid, ObjectStateB.Slot(p), ObjectStateB.Value(p)));
-            foreach (var k in Zones.Keys.Where(x => x.Place == map.Id && x.PieceFlag == (ObjectStateB.Slot(p) & 0xFF))) TakeKey(s, k);
+            foreach (var o in all) o.Conn.Send(ObjectStateBReply.Build(o.Lid, o.Gid, slot, ObjectStateB.Value(p)));
+            foreach (var k in Zones.Keys.Where(x => x.Place == map.Id && x.PieceFlag == (slot & 0xFF))) TakeKey(s, k);
         }
 
         /// <summary>The map has loaded: the whole table of object states, without which no spawn in it starts.</summary>
@@ -2475,7 +2491,7 @@ namespace PsuServer.Servers
         /// the game counts the block's spawns, then its boxes in zone file order (0.6.119 run, peek: block 1's two spawns, then boxes at words 2-7,
         /// while 1213s to words 0x14-0x19 landed in the table and moved nothing), for everyone here, so the game plays its break and takes it away
         /// (state 1 -> 2 -> 3). The game would send this itself if it ran the box's hits (823ADF08 -> 823D3190 builds 1213); online the server does
-        /// (creator 2026-11-12: the box broke and dropped loot but stayed there).
+        /// ( 2026-11-12: the box broke and dropped loot but stayed there).
         /// </summary>
         public void ShowBrokenBoxes()
         {
@@ -2623,7 +2639,7 @@ namespace PsuServer.Servers
         public static int MagCharacterLevel(Session owner) => Math.Max(1, Math.Min(200, Storage.MagLevel(owner.Character)));
 
         /// <summary>
-        /// The mag's call in a mission block's script (mag_evolution.json party mission_about; creator 2026-11-28: 'not beside me'): apc.create with the
+        /// The mag's call in a mission block's script (mag_evolution.json party mission_about;  2026-11-28: 'not beside me'): apc.create with the
         /// game's own partner 42 beside where the owner arrives, then apc.team_into its seat. Null outside missions, or with no mag in the party.
         /// </summary>
         ZoneFiles.PartnerCall MagCall(Session s)
@@ -2640,7 +2656,7 @@ namespace PsuServer.Servers
         readonly Dictionary<Session, ushort> magObjects = new Dictionary<Session, ushort>();      // the object id each owner's partner has here (never a player's lid)
 
         /// <summary>
-        /// Each owner's mag partner here, as a fighter (0.6.246; creator on 0.6.245: 'make her do damage and take damage'): hits the owner's game reports on or from
+        /// Each owner's mag partner here, as a fighter (0.6.246;  on 0.6.245: 'make her do damage and take damage'): hits the owner's game reports on or from
         /// her object id count with her own numbers, as a player's do (FighterFor, StatsOf): her race, sex and type from partner 42's own character block, her level
         /// (MagCharacterLevel), her kit's Hanzo. She has no connection: Attack only sends to players.
         /// </summary>
@@ -2889,7 +2905,7 @@ namespace PsuServer.Servers
 
         /// <summary>
         /// The party menu's invite list is the game's Partner Card list (1501). Everyone online gets a card for each of the others, all online (1507),
-        /// so anyone can invite anyone on the server, not only those in the same place (creator 2026-11-08: Yukki and Hexen couldn't invite each other
+        /// so anyone can invite anyone on the server, not only those in the same place ( 2026-11-08: Yukki and Hexen couldn't invite each other
         /// from different places). Sent again whenever someone comes or goes anywhere.
         /// </summary>
         public void SendCards()
@@ -2898,7 +2914,7 @@ namespace PsuServer.Servers
         }
 
         /// <summary>
-        /// A player's Partner Cards list (1501): only the cards in their partner cards folder (PSU-Mags / EMMY.partner cards; creator 2026-11-28: 'Remove the
+        /// A player's Partner Cards list (1501): only the cards in their partner cards folder (PSU-Mags / EMMY.partner cards;  2026-11-28: 'Remove the
         /// list players in the lobby in the partner card menu'), all shown online (1507). The mag's card carries its own id (MagCardGid).
         /// </summary>
         public void SendCardsTo(Session to)
