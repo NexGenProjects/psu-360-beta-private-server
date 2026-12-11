@@ -250,7 +250,7 @@ namespace GameLauncher
 
         /// <summary>
         /// Before joining, the host's game patch file (its server's psu/game-patch) replaces this PC's, so every player's game has the same
-        /// patches as the host's (creator 2026-11-15: other players got the grinder's wrong manufacturer error, a patch their copy didn't have yet).
+        /// patches as the host's (added 2026-11-15: other players got the grinder's wrong manufacturer error, a patch their copy didn't have yet).
         /// </summary>
         static string TakeHostPatch(string server)
         {

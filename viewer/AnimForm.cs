@@ -10,7 +10,7 @@ using System.Windows.Forms;
 namespace NpcViewer
 {
     /// <summary>
-    /// Which archives hold animations, and which models have the same bones (creator 2026-11-15: animation playback for the 360's and the imported
+    /// Which archives hold animations, and which models have the same bones (added 2026-11-15: animation playback for the 360's and the imported
     /// PSP's enemies). An enemy's moves sit in a "share" archive with the family's bone names (.yna); its body sits in its own archive with the same
     /// names beside its .ynj, so models and animations are matched by their bone-name lists. Built once a folder and kept in
     /// %LOCALAPPDATA%\PSUPrivateServer\animation-index.json (a file is read again only when its size or date changes).

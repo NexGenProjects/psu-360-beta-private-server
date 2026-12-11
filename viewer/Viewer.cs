@@ -211,7 +211,7 @@ namespace NpcViewer
     }
 
     /// <summary>
-    /// The NPC model viewer (creator 2026-11-11): a list of every NPC model in the player's own game, what it looks like, and the number to put
+    /// The NPC model viewer (added 2026-11-11): a list of every NPC model in the player's own game, what it looks like, and the number to put
     /// in a shop counter's "model" in MongoDB's "Shop Counters". It lives in the game folder's dev folder, beside NPCs.json, and reads the models
     /// from the game's own Object/xf_obj_npc.afs. Drag the picture to turn the NPC, scroll to zoom, double-click to face it again.
     /// </summary>

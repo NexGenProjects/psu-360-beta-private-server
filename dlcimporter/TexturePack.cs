@@ -10,7 +10,7 @@ using System.Text.RegularExpressions;
 namespace NpcViewer
 {
     /// <summary>
-    /// The PSP Texture Fix Patch (creator 2026-11-20: "use for the psp maps and any psp style maps, weapons and so on the psp texture fix patch ...
+    /// The PSP Texture Fix Patch (added 2026-11-20: "use for the psp maps and any psp style maps, weapons and so on the psp texture fix patch ...
     /// This will only replace PSP files and not our beta files"): a PPSSPP texture pack, textures.ini [hashes] "&lt;address 8&gt;&lt;clut 8&gt;&lt;data 8&gt; = file.png"
     /// (options hash = xxh64, ignoreAddress = true: the address is 0). PPSSPP's TextureReplacer::ComputeHash: the texture's bytes as the PSP holds them
     /// (the GIM's pixels, tiled when it is), w and h the texture's power-of-two size, bufw its row length in pixels: bufw &lt;= w hashes
@@ -53,7 +53,7 @@ namespace NpcViewer
             }
         }
 
-        /// <summary>The patch folder into DATA/DLC-PSP (creator 2026-11-20: "so that way its organized"): files missing or of another size or time.</summary>
+        /// <summary>The patch folder into DATA/DLC-PSP (added 2026-11-20: "so that way its organized"): files missing or of another size or time.</summary>
         public static int CopyInto(string from, string to)
         {
             int n = 0;

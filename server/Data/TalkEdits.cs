@@ -7,7 +7,7 @@ using PsuServer.Generated;
 namespace PsuServer.Data
 {
     /// <summary>
-    /// What the people you talk to say (creator 2026-11-22: "Make it where we can edit this npc for its tutorial text if we want too and add
+    /// What the people you talk to say (added 2026-11-22: "Make it where we can edit this npc for its tutorial text if we want too and add
     /// options in the level editor program"), changed in the Level Editor's Lobby editor (Edit talk) and kept in MongoDB's
     /// "&lt;mongo_db&gt;-Lobbies" collection "Talk": one row a talking NPC (talk_npcs.json id as _id) {greeting, menu (the first window),
     /// menus [{id, question, back, choices [{label, does}]}], lessons [{id, title, pages []}], lists [{section, pages []}]}.

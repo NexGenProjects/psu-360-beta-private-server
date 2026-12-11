@@ -12,7 +12,7 @@ using PsuServer.Data;
 namespace ItemManager
 {
     /// <summary>
-    /// Clothes from the PSP DLC into the game (creator 2026-12-06: 'Make it where we can import clothes as well', 'do all of the steps listed and
+    /// Clothes from the PSP DLC into the game (added 2026-12-06: 'Make it where we can import clothes as well', 'do all of the steps listed and
     /// continue'). MODLOG 'clothes import notes' (1)-(4):
     ///  - a clothes item 09 TT NN (TT 1 Tops / 2 Bottoms / 3 Shoes) wears the pieces m_/f_ &lt;upper|lower|shoes&gt;_&lt;NN x 100&gt; (male / female);
     ///  - a piece is an archive of 8 files: &lt;name&gt;_res_00.ynr (the shape: an NYOB object under 'NYR', its vertex data packed after the root, header

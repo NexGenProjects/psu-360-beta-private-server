@@ -923,10 +923,10 @@
    "hold_ms": 1500,
    "block_hold_ms": 2500,
    "arrive_gap_ms": 3000,
-   "arrive_gap_source": "creator 2026-11-27 on 0.6.217: 'so still an issue but this time on block 1 ... for the mission part'. palette-Heritic.log 14:50:56: TIC's worn Line Shield (0x1002) came apart (state 0, rows 01 then 02; the same item went to junk at a mission start on 2026-11-25 12:04-12:06) when EMMY was taken into Unsafe Passage B block 1 4 ms after the leader (13:50:55.946/.950); TIC's swap to row 2 then took his Twin Powergun off (13:51:02 0105 action 2 only). Block 2, EMMY 14 s later: nothing. A player arriving in a mission block waits until this long after the last arrival there (the leader's load takes ~0.6 s, then hold_ms 1500 before 0236)",
+   "arrive_gap_source": "added 2026-11-27 on 0.6.217: 'so still an issue but this time on block 1 ... for the mission part'. palette-Heritic.log 14:50:56: TIC's worn Line Shield (0x1002) came apart (state 0, rows 01 then 02; the same item went to junk at a mission start on 2026-11-25 12:04-12:06) when EMMY was taken into Unsafe Passage B block 1 4 ms after the leader (13:50:55.946/.950); TIC's swap to row 2 then took his Twin Powergun off (13:51:02 0105 action 2 only). Block 2, EMMY 14 s later: nothing. A player arriving in a mission block waits until this long after the last arrival there (the leader's load takes ~0.6 s, then hold_ms 1500 before 0236)",
    "blocks_at_start": 1,
-   "blocks_at_start_source": "creator 2026-11-27: 'for missions when the party leader starts the mission make it where it loads all of the blocks at the start of the mission by the leader. Because when the leader does not enter block 2 or 3 as the first player it causes a palette weapon issue' (0.6.216: Unsafe Passage C block 3 was built at 12:34:06 when EMMY walked in ahead of the leader TIC)",
-   "block_hold_source": "creator 2026-11-16: 'increase load time for mission block to block by 1 second so that way no handshakes are missed' (hold_ms + 1000, mission blocks after the first)",
+   "blocks_at_start_source": "added 2026-11-27: 'for missions when the party leader starts the mission make it where it loads all of the blocks at the start of the mission by the leader. Because when the leader does not enter block 2 or 3 as the first player it causes a palette weapon issue' (0.6.216: Unsafe Passage C block 3 was built at 12:34:06 when EMMY walked in ahead of the leader TIC)",
+   "block_hold_source": "added 2026-11-16: 'increase load time for mission block to block by 1 second so that way no handshakes are missed' (hold_ms + 1000, mission blocks after the first)",
    "size": 44,
    "channel": 3,
    "fields": [
@@ -2254,7 +2254,7 @@
    ],
    "client_handler": "8220CA28 (sent by 8220D5E0)",
    "swap": "none",
-   "verified": "creator's 0.6.234 run",
+   "verified": "the 0.6.234 test run",
    "notes": "A mission script's apc.create asks the server for that partner (online): +0x2C -1, +0x30 the npc id (0x2A = the mag). The game keeps the call waiting in the mission manager's list until 100F answers it. Seen 17:47:56 on 0.6.234."
   },
   {
@@ -2275,7 +2275,7 @@
    ],
    "client_handler": "8220CB28 (sent by 8220D0C8)",
    "swap": "none",
-   "verified": "creator's 0.6.234 run",
+   "verified": "the 0.6.234 test run",
    "notes": "apc.team_into asks the server to turn the partner's seat on: +0x2C the seat. Seen 17:47:56 on 0.6.234 (seat 5)."
   },
   {
@@ -2413,8 +2413,8 @@
    ],
    "client_handler": "party menu invite, Partner Card list",
    "swap": "none",
-   "verified": "creator's 0.6.39 run",
-   "notes": "Invite picked from the party menu's Partner Card list (the server fills it with everyone in the same place, 1501): +0x28 -1, +0x2C the card's gid (card +0x48), +0x30 the card's name. Seen twice in the creator's 0.6.39 run (MATTHEW picking Hexen); answered like 100A"
+   "verified": "the 0.6.39 test run",
+   "notes": "Invite picked from the party menu's Partner Card list (the server fills it with everyone in the same place, 1501): +0x28 -1, +0x2C the card's gid (card +0x48), +0x30 the card's name. Seen twice in the 0.6.39 test run (MATTHEW picking Hexen); answered like 100A"
   },
   {
    "id": "party-invited",
@@ -4738,7 +4738,7 @@
    "client_handler": "822366B0",
    "swap": "82217980",
    "verified": "egs",
-   "notes": "A player's position, sent to that player to move them, as EGS send_0503 did for warps: +0x34 0x10 (EGS's big-endian 0x1000), +0x35 0, +0x36 dir (degrees x 182.0416), +0x38 from, +0x44 to, +0x50 quest/zone/map/entry (82233878 checks the player is there), +0x60 1. Handler 822366B0 moves the character found by +0x2C/+0x30 (8223CE30). +0x30: the player's seat in the block (Lid). 822366B0 finds the player by (+0x2C gid, +0x30 seat) through 8222DE20, as the game's own 0102/0F0A carry it; up to 0.6.102 it went out 0, so only seat 0 (the first in) moved and other players stayed on the pad (creator 2026-11-11, Mad Creatures and De Ragan)."
+   "notes": "A player's position, sent to that player to move them, as EGS send_0503 did for warps: +0x34 0x10 (EGS's big-endian 0x1000), +0x35 0, +0x36 dir (degrees x 182.0416), +0x38 from, +0x44 to, +0x50 quest/zone/map/entry (82233878 checks the player is there), +0x60 1. Handler 822366B0 moves the character found by +0x2C/+0x30 (8223CE30). +0x30: the player's seat in the block (Lid). 822366B0 finds the player by (+0x2C gid, +0x30 seat) through 8222DE20, as the game's own 0102/0F0A carry it; up to 0.6.102 it went out 0, so only seat 0 (the first in) moved and other players stayed on the pad (added 2026-11-11, Mad Creatures and De Ragan)."
   },
   {
    "id": "object-done",
@@ -4958,7 +4958,7 @@
    "client_handler": "82210F28",
    "swap": "82210BE8",
    "verified": "decomp",
-   "notes": "The counter's 'join a party' list (asked by C2S 1701 from 8238F610): +0x2F count (0 -> 8238BAF0, 'no parties'), from +0x30 up to 128 entries of 0x128 (swap 82210A18). Entry (window 8238F8E8, hover 8238F378, join answer 8238FF88): +2 u16 and +4 u32 = who it is (the leader's lid and gid; the game sends +0..+0xF back in 170D and 1702), +0x10 the party's name (0x40, utf16, the row's text), +0x50/+0x52 u16, +0x54 members (1-6, rows outside 1-6 aren't shown; the members mark 0x164-0x168 and colour by count, 0x447 above 5), +0x55 the leader's status (170A first byte: 2 = locked, mark 0x447), +0x56 the second switch (1 = mark 0x47B), +0x58 u32, +0x5C comment (0xBC, utf16, shown beside the list), +0x118/+0x11A u16, +0x120 the mission row the hover shows (-1 none), +0x124 u32. Server: every other player online in a place or at a counter who leads a party with room, or plays alone, also one whose party holds a mission (at the counter or inside it): joining from the list then gives the joiner that mission too (GameProtocolServer.JoinableFor, JoinFromList; creator 2026-11-26). +0x120 stays -1."
+   "notes": "The counter's 'join a party' list (asked by C2S 1701 from 8238F610): +0x2F count (0 -> 8238BAF0, 'no parties'), from +0x30 up to 128 entries of 0x128 (swap 82210A18). Entry (window 8238F8E8, hover 8238F378, join answer 8238FF88): +2 u16 and +4 u32 = who it is (the leader's lid and gid; the game sends +0..+0xF back in 170D and 1702), +0x10 the party's name (0x40, utf16, the row's text), +0x50/+0x52 u16, +0x54 members (1-6, rows outside 1-6 aren't shown; the members mark 0x164-0x168 and colour by count, 0x447 above 5), +0x55 the leader's status (170A first byte: 2 = locked, mark 0x447), +0x56 the second switch (1 = mark 0x47B), +0x58 u32, +0x5C comment (0xBC, utf16, shown beside the list), +0x118/+0x11A u16, +0x120 the mission row the hover shows (-1 none), +0x124 u32. Server: every other player online in a place or at a counter who leads a party with room, or plays alone, also one whose party holds a mission (at the counter or inside it): joining from the list then gives the joiner that mission too (GameProtocolServer.JoinableFor, JoinFromList; added 2026-11-26). +0x120 stays -1."
   },
   {
    "id": "grind-ask",
@@ -5136,7 +5136,7 @@
    "client_handler": "82236D90",
    "swap": "82218568",
    "verified": "static",
-   "notes": "The answer to a grind (C2S 0105 action 8 sent by 82246628 from the grind menu's confirm 82359540: +0x34 the material's slot, +0x37 the weapon's slot, +0x38 the material's id). It goes as 0106 (creator 2026-11-14, 'its hanging and not showing the progress bar'): 0105's handler 82236888 has no case 0xD and drops it, which left the menu in state 8 (grindwatch: 8 and never 9); 0106's handler 82236D90 sends action 0xD to 82237A28 for a character whose +0x1C & 0x4000400 is set (the player's is 0x02010D00). MaterialId and the weapon (Weapon's first word) must be in the bag; Success != 0 copies Weapon's 0x20 bytes over the weapon's item data (id, code, count, then its 0x14 bytes). 0106's unpacker is 82217EA8 (xex/swaps.tsv), not 0105's 82218568: it swaps +0x38 and runs 822057E0 on +0x3C, so Weapon goes as a bag entry does (id and count little-endian, code bytes as they are, the tail's first three u16s little-endian; BagFile.WireBlock). 0.6.137-0.6.139 sent it big-endian: the id came out 0x76100000, no such item, and 82237A28 played the failure (823594A0(0)), deleting the game's copy. Then 823594A0 runs the bar (822C2878, state 9 success / 10 failure, the grinding sound every 10 ticks) and shows the result; 82359978 removes the material from the game's bag"
+   "notes": "The answer to a grind (C2S 0105 action 8 sent by 82246628 from the grind menu's confirm 82359540: +0x34 the material's slot, +0x37 the weapon's slot, +0x38 the material's id). It goes as 0106 (added 2026-11-14, 'its hanging and not showing the progress bar'): 0105's handler 82236888 has no case 0xD and drops it, which left the menu in state 8 (grindwatch: 8 and never 9); 0106's handler 82236D90 sends action 0xD to 82237A28 for a character whose +0x1C & 0x4000400 is set (the player's is 0x02010D00). MaterialId and the weapon (Weapon's first word) must be in the bag; Success != 0 copies Weapon's 0x20 bytes over the weapon's item data (id, code, count, then its 0x14 bytes). 0106's unpacker is 82217EA8 (xex/swaps.tsv), not 0105's 82218568: it swaps +0x38 and runs 822057E0 on +0x3C, so Weapon goes as a bag entry does (id and count little-endian, code bytes as they are, the tail's first three u16s little-endian; BagFile.WireBlock). 0.6.137-0.6.139 sent it big-endian: the id came out 0x76100000, no such item, and 82237A28 played the failure (823594A0(0)), deleting the game's copy. Then 823594A0 runs the bar (822C2878, state 9 success / 10 failure, the grinding sound every 10 ticks) and shows the result; 82359978 removes the material from the game's bag"
   },
   {
    "id": "type-window-ask",
@@ -5169,7 +5169,7 @@
    "client_handler": "82245E98",
    "swap": "822181B0",
    "verified": "static",
-   "notes": "The game's own type change window (TJobChangeCounter 823874E0) asks through the player's sender (vtable 8201CD1C +0xF4 82243200 / +0xF8 82243218 -> +0x248 82245E98, packet 82245AE0): Kind 2 when it opens (82386F80, Arg 0): send the type table (0113) and the price (1A07); Kind 3 after Yes on its confirm (823873E8 -> 82279AB8, Arg = the type picked, its +0x5B4), sent only when the game's own meseta (player +0x568) covers the price; the game then shows its 'changed' message (WindowText 0xD/4/0x1A) and closes. +0x2C the sender's gid (+0x338), +0x30 its lid Also the player's state (0.6.248, creator 2026-12-01: 'when the player is incapascitated it should pop up a message that says return to lobby? and it should return us to the lobby and no close the mission for us to re go in the mission'): Kind 7 about 1.4 s after a character reaches 0 HP (Who = its gid: the player's own, or the mag partner's 0x2B); Kind 8 after Yes on the downed window (82240860 -> +0x248(8)). Offline the game's own server answers (82205218 -> 823D7EF0, cat 1 sub 0x10 -> 823D7D88, jump table 8203C957: kind 7 -> 823D6E58: a Scape Doll (vtable +0x90, 823D81A0) revives (823D9810, 823D6248), else 823D5790(3, +0x98) = S2C 0111 kind 3; kind 8 -> 823D6460). Kind 6 comes once as a partner is made."
+   "notes": "The game's own type change window (TJobChangeCounter 823874E0) asks through the player's sender (vtable 8201CD1C +0xF4 82243200 / +0xF8 82243218 -> +0x248 82245E98, packet 82245AE0): Kind 2 when it opens (82386F80, Arg 0): send the type table (0113) and the price (1A07); Kind 3 after Yes on its confirm (823873E8 -> 82279AB8, Arg = the type picked, its +0x5B4), sent only when the game's own meseta (player +0x568) covers the price; the game then shows its 'changed' message (WindowText 0xD/4/0x1A) and closes. +0x2C the sender's gid (+0x338), +0x30 its lid Also the player's state (0.6.248, added 2026-12-01: 'when the player is incapascitated it should pop up a message that says return to lobby? and it should return us to the lobby and no close the mission for us to re go in the mission'): Kind 7 about 1.4 s after a character reaches 0 HP (Who = its gid: the player's own, or the mag partner's 0x2B); Kind 8 after Yes on the downed window (82240860 -> +0x248(8)). Offline the game's own server answers (82205218 -> 823D7EF0, cat 1 sub 0x10 -> 823D7D88, jump table 8203C957: kind 7 -> 823D6E58: a Scape Doll (vtable +0x90, 823D81A0) revives (823D9810, 823D6248), else 823D5790(3, +0x98) = S2C 0111 kind 3; kind 8 -> 823D6460). Kind 6 comes once as a partner is made."
   },
   {
    "id": "player-down-answer",

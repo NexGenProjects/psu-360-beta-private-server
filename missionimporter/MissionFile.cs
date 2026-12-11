@@ -10,7 +10,7 @@ using NpcViewer;
 namespace MissionImporter
 {
     /// <summary>
-    /// A mission as a file of its own (creator 2026-11-20: 'an export mission and import mission option ... Generating this file does not use mongo',
+    /// A mission as a file of its own (added 2026-11-20: 'an export mission and import mission option ... Generating this file does not use mongo',
     /// 'people that dont have mongo working can export the map file and the ones hosting can just simply import the map file into the mission
     /// importer tool'). A .psumission file is JSON: {format "psu-mission", version, exported, tool, mission (the Mission as the importer keeps it:
     /// its blocks, spawn, enemy groups, boxes, doors, keys, laser fences, drops, rewards, ranks, counter and NPCs), maps: one row a map a block plays

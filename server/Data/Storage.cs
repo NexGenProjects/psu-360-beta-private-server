@@ -180,7 +180,7 @@ namespace PsuServer.Data
         static string DropsOf(string city) { return MissionsOf(city) + ".Drops"; }      // where 0.6.48/0.6.49 kept every mission's rates together
         const string DropsDatabase = "-Drops";
 
-        /// <summary>One mission rank's list in the drops' database: "Unsafe Passage - S2", "- S1" (the counter's S), "- A", "- B", "- C" (the creator's names).</summary>
+        /// <summary>One mission rank's list in the drops' database: "Unsafe Passage - S2", "- S1" (the counter's S), "- A", "- B", "- C" (the names used in the database).</summary>
         static string DropListOf(Counters.Mission m) { return m.Group + " - " + (m.Rank == "S" ? "S1" : m.Rank); }
 
         /// <summary>
@@ -220,7 +220,7 @@ namespace PsuServer.Data
         const string BoxesDatabase = "-Boxes";
 
         /// <summary>
-        /// The boxes of the missions boxes.json gives a mongo_list (creator 2026-11-12: Unsafe Passage), one row per box in that mission's list of
+        /// The boxes of the missions boxes.json gives a mongo_list (added 2026-11-12: Unsafe Passage), one row per box in that mission's list of
         /// the boxes' database, named for the block it stands in. Rows are added when missing and never overwritten, so a host's moves stay.
         /// </summary>
         void SeedBoxes()
@@ -346,7 +346,7 @@ namespace PsuServer.Data
         static readonly List<(uint Code, string Name, string Type, int Price, int Sell, string Category)> importedItems = new List<(uint, string, string, int, int, string)>();
 
         /// <summary>
-        /// dev/Imported Items.json (the Item Manager's Import, creator 2026-12-06): [{item, name, type, price, sell, detail, tail, equip, grindPp, grindAtp,
+        /// dev/Imported Items.json (the Item Manager's Import, added 2026-12-06): [{item, name, type, price, sell, detail, tail, equip, grindPp, grindAtp,
         /// from}] - weapons it wrote into the game's own files (ga_ItemParam.nbl row, ga_Text_AE.nbl name, xf_ItemWeaponAll.afs model) at a free number.
         /// The server learns them here: they may be held, their details and sell price are the row's.
         /// </summary>
@@ -362,6 +362,7 @@ namespace PsuServer.Data
                 int N(string k) => r.TryGetValue(k, out var v) && v != null ? Convert.ToInt32(v) : 0;
                 if (!uint.TryParse(S("item"), System.Globalization.NumberStyles.HexNumber, null, out uint code) || S("detail").Length != 0x30) continue;
                 BagFile.AddImported(code, S("name"), S("detail"), S("tail"), S("equip"), S("grindPp"), S("grindAtp"), N("price"), N("sell"));
+                if (r.ContainsKey("magWait")) BagFile.AddRMag(code);      // an R-Mag (added 2026-12-10): never a palette row of its own
                 importedItems.Add((code, S("name"), S("type"), N("price"), N("sell"), S("category").Length > 0 ? S("category") : S("type").StartsWith("Mags") ? "Mags" : "Weapons"));      // mags imported before 0.6.293 have no category
             }
             Log.Info("imported items: " + importedItems.Count + " from the Item Manager (dev/" + ImportedFile + ")");
@@ -372,7 +373,7 @@ namespace PsuServer.Data
         static readonly Dictionary<uint, (string Name, int? Price, int? Sell)> itemEdits = new Dictionary<uint, (string, int?, int?)>();
 
         /// <summary>
-        /// dev/Item Edits.json (creator 2026-12-05: 'Editing items from the tool'): [{item, name?, price?, sell?}], written by the Item Manager. Applied at
+        /// dev/Item Edits.json (added 2026-12-05: 'Editing items from the tool'): [{item, name?, price?, sell?}], written by the Item Manager. Applied at
         /// start to the item catalog (dev/All Items.json shows them), the sell prices the server tells the game (BagFile detail, selling) and every shop's
         /// price for that item (ShopItems), over the database's own.
         /// </summary>
@@ -401,9 +402,9 @@ namespace PsuServer.Data
         const string DevFolder = "dev", AllItemsFile = "All Items.json", MusicFile = "Music.json", NpcsFile = "NPCs.json", MapsFile = "Maps.json";
 
         /// <summary>
-        /// Every item the game's files have (item_catalog, the 731 rows of item00ValueData), for the host to look up names and ids (creator 2026-11-10),
-        /// as files in the game folder's "dev" folder (0.6.89 used the data folder, which the creator could not find): a folder per category ("Weapons"), a json file per type in it ("Swords.json"), and "All Items.json"
-        /// with all of them. 0.6.87 kept this in MongoDB, which the creator found got in the way. A reference only: written again at each start, so it
+        /// Every item the game's files have (item_catalog, the 731 rows of item00ValueData), for the host to look up names and ids (added 2026-11-10),
+        /// as files in the game folder's "dev" folder (0.6.89 used the data folder, which was hard to find): a folder per category ("Weapons"), a json file per type in it ("Swords.json"), and "All Items.json"
+        /// with all of them. 0.6.87 kept this in MongoDB, which got in the way. A reference only: written again at each start, so it
         /// follows the sheets and the databases.
         /// </summary>
         void WriteAllItems(string devDir)
@@ -538,7 +539,7 @@ namespace PsuServer.Data
 
         /// <summary>
         /// A collection read on every mission block (its drop list, the city's missions), kept for RememberSeconds: hundreds of simulated players
-        /// read the same few lists over and over under the gate (creator 2026-11-16: a bottleneck). Call it holding gate; the rows are only read.
+        /// read the same few lists over and over under the gate (added 2026-11-16: a bottleneck). Call it holding gate; the rows are only read.
         /// </summary>
         List<Dictionary<string, object>> Remembered(MongoLite db, string which, string collection)
         {
@@ -746,7 +747,7 @@ namespace PsuServer.Data
         const string ClassesDatabase = "-Classes";
 
         /// <summary>
-        /// The collection of one player's mag in the mags' database (creator 2026-11-27: 'Mags (database) -> Name Of Player (folder) -> Database file (meseta and
+        /// The collection of one player's mag in the mags' database (added 2026-11-27: 'Mags (database) -> Name Of Player (folder) -> Database file (meseta and
         /// storage)'): PSU-Mags / EMMY, holding the one mag document. The character's name with / \ . " $ * < > : | ? and spaces as '_' (as the 0.6.208-0.6.211
         /// database names had it, so their move lands in the same place), at most 100 bytes.
         /// </summary>
@@ -824,7 +825,7 @@ namespace PsuServer.Data
         public static int MagLevel(Character c) => Enumerable.Range(0, 4).Sum(i => (i < c.MagStats.Count ? c.MagStats[i] : 0) / 100);
 
         /// <summary>
-        /// The mag's form for its stats now (sheets/mag_evolution.json, creator 2026-11-27): from form 0, the first row, in order, whose 'from' has the
+        /// The mag's form for its stats now (sheets/mag_evolution.json, added 2026-11-27): from form 0, the first row, in order, whose 'from' has the
         /// form, whose level the mag has reached, whose lead (armor: Armor highest of all four; Striking/Ranged/TECHNIC highest of the three; weapon =
         /// Striking or Ranged) and armor hold and whose Combat level (stat5) is reached, again and again: the form at the end of that path.
         /// </summary>
@@ -887,7 +888,7 @@ namespace PsuServer.Data
 
         public static bool MagIsPartner(Character c) => Generated.MagActs.Evolutions.Any(e => e.Partner && e.Form == c.MagForm);
 
-        /// <summary>The mag can join the party and fight: a partner form, or its card given once and kept (creator 2026-12-05: 'when the mag gives you there partner
+        /// <summary>The mag can join the party and fight: a partner form, or its card given once and kept (added 2026-12-05: 'when the mag gives you there partner
         /// card it saves that you have the partner card so that way you don't neeed to get it again').</summary>
         public static bool MagFights(Character c) => MagIsPartner(c) || c.MagCardHeld;
 
@@ -909,8 +910,8 @@ namespace PsuServer.Data
                 ? list.OfType<Dictionary<string, object>>().ToList() : new List<Dictionary<string, object>>();
 
         /// <summary>
-        /// The mag's card in the player's list in PSU / mags / 'partner cards' (creator 2026-11-28): given when the mag is in a partner form, and kept from then on
-        /// (creator 2026-12-05: 'it saves that you have the partner card'; until 0.6.277 a form that wasn't a partner's took it out); a partner form refreshes its
+        /// The mag's card in the player's list in PSU / mags / 'partner cards' (added 2026-11-28): given when the mag is in a partner form, and kept from then on
+        /// (added 2026-12-05: 'it saves that you have the partner card'; until 0.6.277 a form that wasn't a partner's took it out); a partner form refreshes its
         /// name, class and form. Cards a host added by hand stay.
         /// </summary>
         public void SyncMagCard(Character c)
@@ -1167,7 +1168,7 @@ namespace PsuServer.Data
         }
 
         /// <summary>
-        /// Each class's starting items are a collection of their own in the classes' database ("PSU-Classes" / "Hunter"), the creator's wish
+        /// Each class's starting items are a collection of their own in the classes' database ("PSU-Classes" / "Hunter"), as requested
         /// (2026-11-10): one document an item (name, count, order, item code) or a learned art (name, order, art code). The first time, a class's
         /// list comes from the sheet (class_picks); after that the database is the host's to change (add, remove or swap rows).
         /// </summary>
@@ -1266,7 +1267,7 @@ namespace PsuServer.Data
         static string ShopListOf(Shops.Row counter) { return counter.City + " - " + counter.Name; }
 
         /// <summary>
-        /// Each counter's items are a collection of their own in the shops' database ("PSU-Shops" / "Parum - GRM Weapons"), the creator's wish
+        /// Each counter's items are a collection of their own in the shops' database ("PSU-Shops" / "Parum - GRM Weapons"), as requested
         /// (2026-11-07) so each counter reads like a folder. The first time, a counter's list comes from the old one-list-per-city collection
         /// (keeping any prices changed there) or the sheet; after that the database is the host's to change (add, remove or re-price rows).
         /// The old list goes once every counter has its own.
@@ -1404,7 +1405,7 @@ namespace PsuServer.Data
         }
 
         /// <summary>
-        /// dev/Maps.json, for the Map Viewer beside it (creator 2026-11-11): each map file the server uses, the places that load it (name, kind,
+        /// dev/Maps.json, for the Map Viewer beside it (added 2026-11-11): each map file the server uses, the places that load it (name, kind,
         /// where players appear and face) and the missions whose blocks it is. Maps no place uses yet are left to the viewer, which lists every file.
         /// </summary>
         void WriteMaps(string devDir)
@@ -1582,7 +1583,7 @@ namespace PsuServer.Data
         }
 
         /// <summary>
-        /// The track a mission's block plays, as its row in MongoDB says (creator 2026-11-11: change the music sent for a mission there): 0 for none,
+        /// The track a mission's block plays, as its row in MongoDB says (added 2026-11-11: change the music sent for a mission there): 0 for none,
         /// -1 to use the zones sheet's (no database, no row, or a track the game's table doesn't have on the disc).
         /// </summary>
         public int MissionMusic(Counters.Mission m, Zones.Map map)

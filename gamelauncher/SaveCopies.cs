@@ -11,7 +11,7 @@ using PsuServer.Generated;
 namespace GameLauncher
 {
     /// <summary>
-    /// The signed copies of this PC's characters (sheets/save_rules.json; creator 2026-11-16, option 1): fetched from the server's psu/save-copy every
+    /// The signed copies of this PC's characters (sheets/save_rules.json; added 2026-11-16, option 1): fetched from the server's psu/save-copy every
     /// CopyEverySeconds while the game runs and once more when it closes, one file per Xbox profile in save-copies\&lt;server&gt;; handed back before the game
     /// connects, so the server can fill in a save its MongoDB missed. The server signs them; a changed file doesn't match and is ignored there.
     /// </summary>

@@ -5,7 +5,7 @@ using System.Text;
 namespace NpcViewer
 {
     /// <summary>
-    /// PSP textures (GIM) to the 360's (GBIX + PVRT in a TMLB part), creator 2026-11-14: "Textures: lets the model viewer and Map Viewer show PSP pictures".
+    /// PSP textures (GIM) to the 360's (GBIX + PVRT in a TMLB part), added 2026-11-14: "Textures: lets the model viewer and Map Viewer show PSP pictures".
     ///
     /// GIM ("MIG.00.1PSP"): blocks {u16 id, u16, u32 size, u32 next, u32 data offset}: 2 file, 3 picture (their children follow at the data offset),
     /// 4 image, 5 palette, FF info. An image or palette's data: +4 u16 format (0 RGBA5650, 1 RGBA5551, 2 RGBA4444, 3 RGBA8888, 4 index 4-bit,

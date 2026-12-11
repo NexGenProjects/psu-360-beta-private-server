@@ -10,7 +10,7 @@ using PsuServer.Generated;
 namespace GameLauncher
 {
     /// <summary>
-    /// Before a joiner's game starts, the host's shared content (sheets/content_share.json, creator 2026-12-06: 'make it where the player that loads in
+    /// Before a joiner's game starts, the host's shared content (sheets/content_share.json, added 2026-12-06: 'make it where the player that loads in
     /// asks the server if theres an update from the server and if there missing content ... it will pull that info', 'you may have to change how the
     /// update function works in the launcher to check from the server to then send to client'): the host's server lists its files with their SHA-256
     /// (psu/content); every one that differs here is taken (from this PC's backup when that copy is the one wanted, else psu/content-file), checked

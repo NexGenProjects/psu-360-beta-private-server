@@ -5,7 +5,7 @@ namespace GameLauncher
 {
     static class Program
     {
-        /// <summary>Game Launcher.exe in the game folder (creator 2026-11-12): start the server, the game with a server, or the game joining a server; the gear holds the settings. Client only.</summary>
+        /// <summary>Game Launcher.exe in the game folder (added 2026-11-12): start the server, the game with a server, or the game joining a server; the gear holds the settings. Client only.</summary>
         [STAThread]
         static int Main(string[] args)
         {

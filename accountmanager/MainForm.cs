@@ -14,7 +14,7 @@ using PsuServer.Generated;
 namespace AccountManager
 {
     /// <summary>
-    /// The Player Account Manager (creator 2026-11-16: "delete there account completly to start anew ... a deadmans switch if the inventory gets corrupted
+    /// The Player Account Manager (added 2026-11-16: "delete there account completly to start anew ... a deadmans switch if the inventory gets corrupted
     /// for a person. It will just go off of the xbox live accounts name connected and ask which character to delete or just delete whole account profile";
     /// "This program is a server only program"). Lists the server's accounts by Xbox Live name; deletes one character or the whole account. While the
     /// server runs on this PC the deletion goes through it (psu/account-delete), so its memory agrees and a player in the game is refused; otherwise it is

@@ -34,7 +34,7 @@ namespace MissionImporter
         [Category("Enemy group"), Description("How far these enemies may walk from their spot (game units).")] public float Walk { get; set; } = 200;
         [Category("Enemy group"), Description("The id of a box in this block: these enemies come out when it is broken. Empty: they are there from the start.")] public string FromBox { get; set; } = "";
         [Browsable(false)] public List<EnemyKind> Enemies { get; set; } = new List<EnemyKind>();
-        /// <summary>Sequencing (the checkbox above the group's enemies), in the way SequenceMode picks (creator 2026-12-01: 'we do want a wave system and we want a 1 by 1 system both').</summary>
+        /// <summary>Sequencing (the checkbox above the group's enemies), in the way SequenceMode picks (added 2026-12-01: 'we do want a wave system and we want a 1 by 1 system both').</summary>
         [Browsable(false)] public bool Sequencing { get; set; }
         /// <summary>OneAtATime: one enemy out at a time, the next once the last falls (saved as sequencing). Waves: each row of the list is its own wave, all of it at
         /// once, the next row once every enemy of the last is down (saved as waveSequencing and one wave a row, as Akari's Debug editor saves it).</summary>
@@ -74,7 +74,7 @@ namespace MissionImporter
         public override string Label => (Kind == "warp" ? "Warp " : Kind == "door" ? "Door " : "Exit (" + Kind + ") ") + Id + (Kind == "end" && !string.IsNullOrEmpty(AfterFight) ? " (after " + AfterFight + ")" : "");
     }
     /// <summary>
-    /// A laser fence with its terminal (creator 2026-11-15: drag and drop a laser fence with a terminal, opened with a key at the terminal): the laser wall
+    /// A laser fence with its terminal (added 2026-11-15: drag and drop a laser fence with a terminal, opened with a key at the terminal): the laser wall
     /// runs between post A (where you pressed) and post B (where you let go). A player who took key OpensWithKey of this block walks up to the terminal and
     /// the fence opens. The game's own objects (sheets/laser_fences.json): the corridor maps (Linear Line, sn) have them.
     /// </summary>
@@ -95,7 +95,7 @@ namespace MissionImporter
         public override string Label => "Laser fence " + Id + " (key " + OpensWithKey + ")";
     }
     /// <summary>
-    /// A Map object (creator 2026-11-23: 'Add the missing objects as placeable for each map'; 2026-11-24 'setup these to be placeable Checkpoint, Healing pad, PP refill', each its own tool): one of the block map's own checkpoints, healing pads, PP
+    /// A Map object (added 2026-11-23: 'Add the missing objects as placeable for each map'; 2026-11-24 'setup these to be placeable Checkpoint, Healing pad, PP refill', each its own tool): one of the block map's own checkpoints, healing pads, PP
     /// refills or scenery pieces (sheets/map_objects.json kinds with tool 'object'). The server builds it into the block as the game's own object.
     /// </summary>
     public sealed class ThingSpot : Placed
@@ -188,7 +188,7 @@ namespace MissionImporter
     public sealed class FenceEnd { public FenceSpot Fence; public override string ToString() => "Post B of " + Fence.Id; }
     public enum KeyAppears { WhenItsFightIsDefeated, FromTheStart, WhenItsBoxBreaks }
     public enum SequencingMode { OneAtATime, Waves }
-    /// <summary>A key: picked up, it opens the doors of its number in its block (creator 2026-11-13: keys that open doors, from an enemy wave or a box).</summary>
+    /// <summary>A key: picked up, it opens the doors of its number in its block (added 2026-11-13: keys that open doors, from an enemy wave or a box).</summary>
     public sealed class KeySpot : Placed
     {
         [Category("Key"), Description("A short name for this key.")] public string Id { get; set; } = "";
@@ -232,7 +232,7 @@ namespace MissionImporter
         [Description("Enemy health in this rank, percent of their level's (C 100, B 125, A 150, S 200, S2 250 to start).")] public int EnemyHpPercent { get; set; } = 100;
         [Description("Enemy damage in this rank, percent of their level's.")] public int EnemyDamagePercent { get; set; } = 100;
         [Description("Experience from each enemy (and the boss) in this rank, percent of their level's.")] public int EnemyExpPercent { get; set; } = 100;
-        /// <summary>The starting percent of a rank (creator 2026-11-13).</summary>
+        /// <summary>The starting percent of a rank (added 2026-11-13).</summary>
         public static int DefaultBoost(string rank) => rank == "B" ? 125 : rank == "A" ? 150 : rank == "S" ? 200 : rank == "S2" ? 250 : 100;
         public static RankRow For(string rank) => new RankRow { Rank = rank, EnemyHpPercent = DefaultBoost(rank), EnemyDamagePercent = DefaultBoost(rank) };
     }
@@ -296,7 +296,7 @@ namespace MissionImporter
         [Browsable(false)] public List<RewardRow> Rewards { get; set; } = new List<RewardRow>();
         [Browsable(false)] public List<Npc> Npcs { get; set; } = new List<Npc>();
         [Browsable(false)] public NewCounter NewCounter { get; set; } = new NewCounter();
-        /// <summary>One of the server's own missions (Unsafe Passage, Mad Creatures, Plains Overlord): saving it saves over the server's (creator 2026-11-13).</summary>
+        /// <summary>One of the server's own missions (Unsafe Passage, Mad Creatures, Plains Overlord): saving it saves over the server's (added 2026-11-13).</summary>
         [Browsable(false)] public bool ServerOwn { get; set; }
         /// <summary>A server mission with a saved version in MongoDB that the server plays in place of its own.</summary>
         [Browsable(false)] public bool Changed { get; set; }

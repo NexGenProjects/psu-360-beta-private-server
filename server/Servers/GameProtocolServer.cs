@@ -247,7 +247,7 @@ namespace PsuServer.Servers
 
         /// <summary>
         /// The mag's partner card picked from the invite list (101B): the mag joins its owner's party as the game's own computer partner, in the slot after
-        /// the players' (mag_evolution.json party; creator 2026-11-28: 'now we just have to have it working in inviting to the party'). Nobody is asked:
+        /// the players' (mag_evolution.json party; added 2026-11-28: 'now we just have to have it working in inviting to the party'). Nobody is asked:
         /// the party list (1005) goes to every member with the mag in it.
         /// </summary>
         void InviteMag(Session s)
@@ -360,7 +360,7 @@ namespace PsuServer.Servers
 
         /// <summary>
         /// Whose party a player could join from the counter's list: the leaders (or players alone) online, in a place or at a counter, with room, other than their own.
-        /// Creator 2026-11-26 ('joining party at the same counter when you're not in the party... it should allow you to join the mission and party'): a player at a
+        /// Added 2026-11-26 ('joining party at the same counter when you're not in the party... it should allow you to join the mission and party'): a player at a
         /// counter has no place (GoToCounter clears Lobby), so 0.6.203 and before left them out (log 10:52: 'nobody else can be joined', 1 other online, both at
         /// linear-line); a party holding a mission is listed too, and JoinFromList gives the joiner its mission.
         /// </summary>
@@ -387,7 +387,7 @@ namespace PsuServer.Servers
         }
 
         /// <summary>
-        /// The counter's Join a party (creator 2026-11-23: 'when players hit on join party it does not list other partys'): the server used to answer
+        /// The counter's Join a party (added 2026-11-23: 'when players hit on join party it does not list other partys'): the server used to answer
         /// with an empty list. Now every party a player could join (JoinableFor), from the players online; a locked one shows its lock.
         /// </summary>
         void SendPartyList(Session s)
@@ -480,7 +480,7 @@ namespace PsuServer.Servers
         }
 
         /// <summary>
-        /// Out of the party during its mission (creator 2026-11-10: "it should kick them back to mission counter so that way they can always go back"):
+        /// Out of the party during its mission (added 2026-11-10: "it should kick them back to mission counter so that way they can always go back"):
         /// at the counter the mission just stops being theirs; inside it they go to the counter's door in the city, as the starting door takes them,
         /// and the rest carry on. The mission's row is closed only when nobody is left in it.
         /// </summary>
@@ -727,7 +727,7 @@ namespace PsuServer.Servers
 
         /// <summary>
         /// The copy of a place a character goes to: the one shared copy, or their own room. A simulated player (who) goes to the first copy of a city place
-        /// with fewer than Systems.SimsPerCopy simulated players in it, "<place>#2" and on after the first (creator 2026-11-16: up to 1,000 of them, and see them):
+        /// with fewer than Systems.SimsPerCopy simulated players in it, "<place>#2" and on after the first (added 2026-11-16: up to 1,000 of them, and see them):
         /// real players always share the first copy, so the place they're in never holds more than that many simulated players.
         /// </summary>
         Lobby CopyOf(Zones.Map map, Character c, string instance = "", Counters.Mission mission = null, Session who = null)
@@ -767,7 +767,7 @@ namespace PsuServer.Servers
         }
 
         /// <summary>
-        /// Every block of a mission is built when its leader starts it at the counter (packets.json zone-start blocks_at_start, creator 2026-11-27:
+        /// Every block of a mission is built when its leader starts it at the counter (packets.json zone-start blocks_at_start, added 2026-11-27:
         /// 'when the leader does not enter block 2 or 3 as the first player it causes a palette weapon issue'), instead of when the first player walks in.
         /// </summary>
         void BuildBlocks(Session s, Counters.Mission m)
@@ -1099,7 +1099,7 @@ namespace PsuServer.Servers
         static readonly string[] Cities = { "Clyez City", "Parum", "Neudaiz" };
 
         /// <summary>
-        /// The GUARDIANS counter's list (sheets/guardians_counter.json; creator 2026-11-21): its choices are the counter window's groups, each with
+        /// The GUARDIANS counter's list (sheets/guardians_counter.json; added 2026-11-21): its choices are the counter window's groups, each with
         /// its entries under it. Story, Event and Trade-in list every rank of the missions whose Level Editor category is theirs, from every city
         /// (with none, one greyed entry says so); Learn the basics lists the lessons, which show their text and can't be started.
         /// </summary>
@@ -1176,7 +1176,7 @@ namespace PsuServer.Servers
 
         /// <summary>
         /// A character down at 0 HP (C2S 0110 kind 7) and the downed window's Yes (kind 8), as the game's own offline server answers them (packets.json
-        /// player-down-answer; creator 2026-12-01: 'when the player is incapascitated it should pop up a message that says return to lobby? and it should
+        /// player-down-answer; added 2026-12-01: 'when the player is incapascitated it should pop up a message that says return to lobby? and it should
         /// return us to the lobby and no close the mission for us to re go in the mission'). Down: S2C 0111 kind 3 with 1 opens the game's yes/no window.
         /// Yes: back to the lobby by the counter they came in by, the mission kept open (Held) with every block as they left it; picking it at the counter
         /// again takes them back in (StartMission). The mag partner's own down (her gid) is left to the game.
@@ -1220,7 +1220,7 @@ namespace PsuServer.Servers
         }
 
         /// <summary>
-        /// The game's own type change window (TJobChangeCounter), opened by the type clerk's talk (talk_menus type-window, type_window.json; creator
+        /// The game's own type change window (TJobChangeCounter), opened by the type clerk's talk (talk_menus type-window, type_window.json; added
         /// 2026-11-22: 'it does not move us anywhere its just selections similar to shoping except it should allow us to change type and it will ask
         /// us are we sure'). Kind 2 when it opens: every type of class_picks goes in its table (0113: that type's numbers for this character, so the
         /// window compares them with the player's own) and its terms (1A07: the price, and which types it lists). Kind 3 after the player's Yes
@@ -1423,7 +1423,7 @@ namespace PsuServer.Servers
 
         /// <summary>
         /// A player arriving in a mission block waits until packets.json zone-start arrive_gap_ms after the last arrival there, so two games never
-        /// load one block at once (creator 2026-11-27, 0.6.217: TIC's worn Line Shield came apart in block 1 when EMMY was taken in 4 ms after him,
+        /// load one block at once (added 2026-11-27, 0.6.217: TIC's worn Line Shield came apart in block 1 when EMMY was taken in 4 ms after him,
         /// and his next palette swap took his gun off). The wait is held for them, so a third player waits after the second.
         /// </summary>
         void WhenBlockFree(Session s, Lobby to, Action go)

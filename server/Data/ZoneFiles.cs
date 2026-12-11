@@ -79,7 +79,7 @@ namespace PsuServer.Data
             return mission == null ? 1 : Math.Max(1, mission.EnemyLevel);
         }
 
-        /// <summary>A quest's enemy health and damage percent: its mission rank's hp_percent and damage_percent (creator 2026-11-13: C 100, B 125, A 150, S 200, S2 250).</summary>
+        /// <summary>A quest's enemy health and damage percent: its mission rank's hp_percent and damage_percent (added 2026-11-13: C 100, B 125, A 150, S 200, S2 250).</summary>
         public static (int Hp, int Damage, int Exp) EnemyBoostOf(int quest)
         {
             var mission = Counters.Missions.FirstOrDefault(m => m.Quest == quest);
@@ -521,7 +521,7 @@ namespace PsuServer.Data
 
         /// <summary>An entrance's parameters. The game reads the number as the first byte (82122190), so it can't go out as a big-endian u16.</summary>
         /// <summary>
-        /// The shop clerks and counters of one place. Storage puts MongoDB's "Shop Counters" in front of the sheet (creator 2026-11-11: the host
+        /// The shop clerks and counters of one place. Storage puts MongoDB's "Shop Counters" in front of the sheet (added 2026-11-11: the host
         /// picks each clerk's model and where they stand); without a database, the sheet's.
         /// </summary>
         public static Func<string, List<Shops.Row>> ShopsAt = place => Shops.Rows.Where(r => r.Place == place).ToList();

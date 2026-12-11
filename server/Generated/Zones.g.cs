@@ -71,6 +71,7 @@ namespace PsuServer.Generated
             new Map { Id = "colony-5", Quest = 1100000, Zone = 14, Area = 2, MapId = 5, Music = 40, File = "xf_sn_cg0005_00", Name = "Guardians Colony 5", Entry = 0, X = -2.6f, Y = 0.0f, Z = 578.2f, Dir = 180.0f, Kind = "lobby", Menu = "Colony 5", Title = "Guardians Colony 5", Init = new uint[] { 0x400, 0x0, 0x0, 0x0, 0x1400 } },
             new Map { Id = "parum-shop-row", Quest = 1100000, Zone = 15, Area = 3, MapId = 100, Music = 41, File = "xf_sn_cx0100_00", Name = "Parum Shop Row", Entry = 0, X = -1997.7f, Y = 0.0f, Z = 149.5f, Dir = 181.0f, Kind = "lobby", Menu = "Shop Row", Title = "Parum Shop Row", Init = new uint[] { 0x400, 0x0, 0x0, 0x0, 0x1400 } },
             new Map { Id = "neudaiz-yohmei", Quest = 1100000, Zone = 16, Area = 4, MapId = 200, Music = 42, File = "xf_sn_cy0200_00", Name = "Yohmei Shop", Entry = 0, X = 1.2f, Y = 0.7f, Z = 205.0f, Dir = 184.0f, Kind = "lobby", Menu = "Yohmei Shop", Title = "Yohmei Shop", Init = new uint[] { 0x400, 0x0, 0x0, 0x0, 0x1400 } },
+            new Map { Id = "kego-clearing", Quest = 1100000, Zone = 17, Area = 4, MapId = 9100, Music = 42, File = "xf_sn_cy9100_00", Name = "Kego Clearing", Entry = 0, X = 0.0f, Y = 0.0f, Z = 300.0f, Dir = 180.0f, Kind = "lobby", Menu = "Kego Clearing", Title = "Kego Clearing", Init = new uint[] { 0x400, 0x0, 0x0, 0x0, 0x1400 } },
         };
         /// <summary>sheets/music_tracks.json: every track sound.play_bgm can play (8202DAD8) and whether the beta holds its file.</summary>
         public static readonly MusicTrack[] MusicTracks =
@@ -187,6 +188,7 @@ namespace PsuServer.Generated
             new Obj { Id = "cube-front-west", Place = "colony-1", Kind = "uni-cube", Class = 0, Type = 60, I = 0, Entry = 13, X = -335.0f, Y = 0.0f, Z = 205.0f, Rx = 0.0f, Ry = 0.0f, Rz = 0.0f },
             new Obj { Id = "cube-room-exit", Place = "my-room", Kind = "uni-cube", Class = 0, Type = 60, I = 255, Entry = 0, X = -140.0f, Y = 5.0f, Z = 20.0f, Rx = 0.0f, Ry = 0.0f, Rz = 0.0f },
             new Obj { Id = "cube-raffon-base", Place = "raffon-base", Kind = "uni-cube", Class = 0, Type = 60, I = 0, Entry = 0, X = -400.0f, Y = 30.0f, Z = 0.0f, Rx = 0.0f, Ry = 0.0f, Rz = 0.0f },
+            new Obj { Id = "cube-kego-clearing", Place = "kego-clearing", Kind = "uni-cube", Class = 0, Type = 60, I = 0, Entry = 0, X = -150.0f, Y = 0.0f, Z = 300.0f, Rx = 0.0f, Ry = 0.0f, Rz = 0.0f },
         };
         public const int ExitLeaveNoticeMs = 0;      // exits.json leave_notice_ms: a player who walks out through an exit leaves the other games this much later
         public static Exit[] Exits =

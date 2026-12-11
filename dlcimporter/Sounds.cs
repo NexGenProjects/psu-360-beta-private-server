@@ -7,7 +7,7 @@ using System.Text;
 namespace NpcViewer
 {
     /// <summary>
-    /// The PSP's sounds to the 360's (creator 2026-11-15: "Sounds"): RIFF WAVE in ATRAC3plus (format 0xFFFE) -> CRI ADX, the format the beta plays
+    /// The PSP's sounds to the 360's (added 2026-11-15: "Sounds"): RIFF WAVE in ATRAC3plus (format 0xFFFE) -> CRI ADX, the format the beta plays
     /// its music, jingles and sound sets in. FFmpeg decodes the ATRAC3plus (it doesn't trim the encoder's delay: the RIFF "fact" chunk {samples,
     /// delay} does that here); this file encodes the ADX: version 4 like the beta's own music (xa_*.adx), 18-byte frames of 32 four-bit samples with
     /// a 500 Hz predictor, the loop from the RIFF "smpl" chunk (minus the delay; silence put in front so the loop starts on a frame, the count at

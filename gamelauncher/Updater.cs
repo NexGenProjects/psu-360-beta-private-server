@@ -10,7 +10,7 @@ using PsuServer.Generated;
 namespace GameLauncher
 {
     /// <summary>
-    /// The Game Launcher's updates (sheets/launcher_update.json, creator 2026-11-27: 'have it to where the launcher downloads updates from server').
+    /// The Game Launcher's updates (sheets/launcher_update.json, added 2026-11-27: 'have it to where the launcher downloads updates from server').
     /// Reads the update folder's manifest.json and manifest.sig; only a list signed with this project's key (tools/update_sign.py) is taken. Every
     /// listed file whose SHA-256 differs from the game folder's is downloaded, checked against the list and put in place; a file in use (the launcher
     /// itself) is renamed with old_suffix first and the old copy goes at the next start. Nothing outside the game folder is written.

@@ -6,7 +6,7 @@ using System.Text;
 namespace NpcViewer
 {
     /// <summary>
-    /// PSP models (.unj, NUOB) and texture lists (.unt, NUTL) to the 360's (.ynj NYOB, .ynt NYTL), creator 2026-11-15 ("Models next").
+    /// PSP models (.unj, NUOB) and texture lists (.unt, NUTL) to the 360's (.ynj NYOB, .ynt NYTL), added 2026-11-15 ("Models next").
     /// Read from the PSP's files and checked against the 368 models both versions share (Ageeta's en_xxx_1ndin: the same bones, the same box to 0.001).
     ///
     /// Both: a 16-byte header {id, size after 8, root offset, version}, pointers are the package body's offsets (listed in its pointer table).

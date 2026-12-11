@@ -10,7 +10,7 @@ using PsuServer.Data;
 namespace ItemManager
 {
     /// <summary>
-    /// The PSP's player moves into the game (creator 2026-12-06: 'when we import the weapons it also imports the animation from the other game as well
+    /// The PSP's player moves into the game (added 2026-12-06: 'when we import the weapons it also imports the animation from the other game as well
     /// same for photon arts too', 'theres a dlc called PSP do that one only for right now'). Moves belong to a weapon type: the game's are
     /// DATA/xf_PlyMotActDat.afs (NN_..._M / _W / _C, .ynm), the PSP DLC's are DATA/DLC-PSP/594_01_DK_SWORD_M/NN_*.nbl, .nom, which nothing converted.
     ///

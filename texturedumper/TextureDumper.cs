@@ -12,7 +12,7 @@ using TextureDumper.Generated;
 namespace TextureDumper
 {
     /// <summary>
-    /// The Texture Dumper (creator 2026-12-03): dumps the game's textures from the player's own copy into dev/textures/&lt;set&gt;/, one set per row of
+    /// The Texture Dumper (added 2026-12-03): dumps the game's textures from the player's own copy into dev/textures/&lt;set&gt;/, one set per row of
     /// sheets/texture_dump.json (DumpSets). Fonts first. Dev check: --dump &lt;set id|all&gt; [game folder] [out folder] dumps without the window.
     /// </summary>
     static class Program

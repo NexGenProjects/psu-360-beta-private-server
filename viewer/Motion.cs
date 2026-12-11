@@ -6,7 +6,7 @@ using System.Text;
 namespace NpcViewer
 {
     /// <summary>
-    /// A shape's bones (creator 2026-11-15: animation playback, "the best proof the animations work"). Nodes: the shape's root +40 count, +48 list,
+    /// A shape's bones (added 2026-11-15: animation playback, "the best proof the animations work"). Nodes: the shape's root +40 count, +48 list,
     /// 0x90 bytes each: {type, s16 matrix number, parent, child, sibling, translation xyz, rotation xyz (32-bit angles, 65536 a turn), scale xyz,
     /// the inverse of its starting matrix (16 floats), centre, radius, ...}.
     /// </summary>

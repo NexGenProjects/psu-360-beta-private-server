@@ -12,7 +12,7 @@ using PsuServer.Generated;
 namespace PsuServer.Data
 {
     /// <summary>
-    /// How players are saved (sheets/save_rules.json; creator 2026-11-16, option 1): "During play, every inventory, purchase, grind, level, Meseta and
+    /// How players are saved (sheets/save_rules.json; added 2026-11-16, option 1): "During play, every inventory, purchase, grind, level, Meseta and
     /// party change happens in the server's memory, with no waiting on the database. The server writes everyone to MongoDB in the background every few
     /// seconds. Each player's PC also keeps a signed copy of their characters in the launcher's folder, updated with every save. When you connect, the
     /// server checks MongoDB against your PC's copy, then checks again every few minutes. If the database ever missed a save, your copy fills it in. If

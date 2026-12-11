@@ -7,7 +7,7 @@ using System.Text;
 namespace NpcViewer
 {
     /// <summary>
-    /// The beta's own copies of files a PSP map also carries (creator 2026-11-20: 'the mission that we made with the psp map files called plant
+    /// The beta's own copies of files a PSP map also carries (added 2026-11-20: 'the mission that we made with the psp map files called plant
     /// recovery. When a player breaks a box it crashes the server and client'). The PSP maps hold the boxes' files too (bxb_sn0_contena01.dat, the
     /// box's model, its break pieces), and the .dat ones are kept as the PSP's (little-endian, sheets/dlc_import.json formats '.xnr .dat .nom' keep):
     /// the game read them the 360's way when a box broke and stopped (2026-11-17 09:50:24, b1-box-5, no message after). A PSP file whose name a map

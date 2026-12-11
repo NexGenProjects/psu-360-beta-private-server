@@ -5,7 +5,7 @@ using System.Text;
 namespace NpcViewer
 {
     /// <summary>
-    /// PSP animations and bone names to the 360's (creator 2026-11-15: "animations next"): .unm (NUMO, bone motions) -> .ynm, .unv (NUMA, material and
+    /// PSP animations and bone names to the 360's (added 2026-11-15: "animations next"): .unm (NUMO, bone motions) -> .ynm, .unv (NUMA, material and
     /// uv motions) -> .ynv, .una (NUNN, bone names) -> .yna. Learned from the 2,770 motions both versions share (Ageeta's walk: the same size and links,
     /// each number byte-reversed): the 360's are the PSP's with every 32-bit number reversed, except
     ///  - the chunk header's size (bytes 4-7), little-endian in both (the NN chunk rule);

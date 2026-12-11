@@ -7,7 +7,7 @@ using PsuServer.Generated;
 namespace PsuServer.Data
 {
     /// <summary>
-    /// The Level Editor's Lobby editor (creator 2026-11-21: "allows us to make npcs, counters, move them and so on in the server and save to
+    /// The Level Editor's Lobby editor (added 2026-11-21: "allows us to make npcs, counters, move them and so on in the server and save to
     /// mongo"), kept in MongoDB's "&lt;mongo_db&gt;-Lobbies" database:
     ///   "NPCs": one row a person standing in a lobby {_id, place, model, x, y, z, facing, name}: a TObjNpc with no shop, as a mission's NPCs.
     ///   "Counters": one row a mission counter {_id, place, number, x, y, z, facing, name, text, city, background, missionsFrom, server}.

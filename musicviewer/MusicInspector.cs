@@ -197,7 +197,7 @@ namespace NpcViewer
     }
 
     /// <summary>
-    /// The Music Inspector (creator 2026-11-12): every music track, jingle, sound effect and voice in the player's own copy of the game, by the
+    /// The Music Inspector (added 2026-11-12): every music track, jingle, sound effect and voice in the player's own copy of the game, by the
     /// names the game gives them, played in the window, with each track's number (what a place's or mission block's music in MongoDB takes) and
     /// where it plays now (dev/Music.json, written by the server at every start). Notes per sound save to dev/MusicNotes.json.
     /// </summary>

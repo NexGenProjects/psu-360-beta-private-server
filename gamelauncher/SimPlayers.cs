@@ -10,7 +10,7 @@ using GameLauncher.Generated;
 namespace GameLauncher
 {
     /// <summary>
-    /// The launcher's "Simulate players" option (creator 2026-11-16): fake players that talk to this PC's server as the Xbox game does, the way the
+    /// The launcher's "Simulate players" option (added 2026-11-16): fake players that talk to this PC's server as the Xbox game does, the way the
     /// practice players do (tools/sixbot.py, tools/grindbot.py). They connect SimPlan.StartDelaySeconds after the server starts, each makes its own
     /// character the first time (its own name and class, sheets/sim_players.json), then loops: a mission (Unsafe Passage, Mad Creatures, Plains Overlord)
     /// from its counter through every block and out of the last door, a weapon and a grinder from Parum's GRM shop, and a grind in the Grinder Room.

@@ -7,7 +7,7 @@ using PsuServer.Generated;
 namespace PsuServer.Data
 {
     /// <summary>
-    /// Missions made with the Mission Importer (creator 2026-11-13: "mass import missions"), kept in MongoDB's "&lt;mongo_db&gt;-Missions" database and
+    /// Missions made with the Mission Importer (added 2026-11-13: "mass import missions"), kept in MongoDB's "&lt;mongo_db&gt;-Missions" database and
     /// added to the server's own tables as it starts, so they play by the same rules as the sheets' missions (Unsafe Passage, Mad Creatures,
     /// Plains Overlord): each block is a zone of the C rank's quest, the other ranks play its blocks, enemies wake and roam as their rows say,
     /// boxes come from the boxes' database, drops from the drops' database. The sheets' missions are never changed here.
@@ -22,7 +22,7 @@ namespace PsuServer.Data
         /// <summary>
         /// The gateway a group needs (spawns.json size): 10 (type 23) holds only 9, as the game numbers a gateway's enemies from the one after its own
         /// number and the next gateway (or the block's first box) starts 10 on, so a 10th enemy shares that number and a hit's Dead never reaches it
-        /// (creator 2026-11-21: one enemy in Unsafe Passage can't die; b1-fight-2's 10th, 0x414, hit at 0 in five runs). Types 23/24/25 are one
+        /// (added 2026-11-21: one enemy in Unsafe Passage can't die; b1-fight-2's 10th, 0x414, hit at 0 in five runs). Types 23/24/25 are one
         /// class (factory 82346190, params 0x64 in the table at 8203F5E0), only their numbers differ, so a wave of 10 takes size 30 (type 24).
         /// </summary>
         public static int SpawnSize(IEnumerable<Zones.Wave> waves) => waves.Any(w => w.Enemies.Sum(x => x.Count) > 9) ? 30 : 10;
@@ -31,7 +31,7 @@ namespace PsuServer.Data
         /// <summary>Imported missions whose drop lists the importer wrote: the server leaves them as they are (no rows added from the sheets).</summary>
         public static readonly HashSet<string> OwnDrops = new HashSet<string>();
 
-        /// <summary>The server's own missions the importer saved over (creator 2026-11-13: "allow me to save over the server's own"), and their place slugs.</summary>
+        /// <summary>The server's own missions the importer saved over (added 2026-11-13: "allow me to save over the server's own"), and their place slugs.</summary>
         public static readonly HashSet<string> Replaced = new HashSet<string>(), ReplacedSlugs = new HashSet<string>();
 
         static readonly Dictionary<string, string> boxLists = new Dictionary<string, string>();
@@ -116,13 +116,13 @@ namespace PsuServer.Data
         /// <summary>A box's flag when it breaks ("place|box id"), the flag an enemy group waits on (spawn id), the box a key comes out of (key id).</summary>
         public static readonly Dictionary<string, int> BoxFlags = new Dictionary<string, int>(), SpawnFlags = new Dictionary<string, int>();
         /// <summary>
-        /// Enemy groups with Sequencing on (Level Editor, creator 2026-11-21: "the player has to kill the first enemy to then see the 2nd enemy
+        /// Enemy groups with Sequencing on (Level Editor, added 2026-11-21: "the player has to kill the first enemy to then see the 2nd enemy
         /// spawn and 3rd ... and so on"): their waves go out with "most out at once" 1 (wave +6, ZoneFiles.EnemyYnr), so the gateway lets the
         /// next one out only when the last has fallen. One wave, so the enemies keep the numbers they have (slot + 1 on).
         /// </summary>
         public static readonly HashSet<string> Sequenced = new HashSet<string>();
         /// <summary>
-        /// Enemy groups with Sequencing in waves (Level Editor's "In waves (row by row)", Akari's design from her Debug branch, both kept at the creator's word
+        /// Enemy groups with Sequencing in waves (Level Editor's "In waves (row by row)", Akari's design from her Debug branch, both kept as requested
         /// 2026-12-01: 'we do want a wave system and we want a 1 by 1 system both'): each row of the group is its own wave (saved "waveSequencing" with one wave a
         /// row), and the game lets out the next wave when every enemy of the last is down. The gateway numbers every wave's enemies one after another, so its
         /// size counts them all (WaveSize).
@@ -335,7 +335,7 @@ namespace PsuServer.Data
             return r;
         }
 
-        /// <summary>Each rank's enemy health and damage percent when a mission doesn't give them (creator 2026-11-13): C 100, B 125, A 150, S 200, S2 250.</summary>
+        /// <summary>Each rank's enemy health and damage percent when a mission doesn't give them (added 2026-11-13): C 100, B 125, A 150, S 200, S2 250.</summary>
         public static readonly int[] DefaultBoost = { 100, 125, 150, 200, 250 };
         static int Boost(Dictionary<string, object> k, string key, int rank) => Math.Max(1, I(k, key, DefaultBoost[rank]));
 
@@ -349,10 +349,10 @@ namespace PsuServer.Data
         }
 
         /// <summary>
-        /// End doors that come out after a fight (creator 2026-11-14: "after he's killed it can spawn the finish zone for the mission on top of you"):
+        /// End doors that come out after a fight (added 2026-11-14: "after he's killed it can spawn the finish zone for the mission on top of you"):
         /// the door's "afterFight" names an enemy group of its block. A goal can't wait on a flag, so the end door's goal goes up out of reach and a
         /// yellow pad, hidden until the group's last enemy falls (FinishPadFlag), appears where the group stood and sends the player into the goal,
-        /// which finishes the mission as Plains Overlord's pad onto po-4-end does (creator's run 2026-11-13: the area change came 1.2 s after the pad).
+        /// which finishes the mission as Plains Overlord's pad onto po-4-end does (the test run 2026-11-13: the area change came 1.2 s after the pad).
         /// </summary>
         static void FinishAfterFights(IEnumerable<Dictionary<string, object>> doors, Rows r)
         {
@@ -554,7 +554,7 @@ namespace PsuServer.Data
         }
 
         /// <summary>
-        /// The Level Editor's Map objects (creator 2026-11-23: checkpoints, healing pads, PP refills, scenery of the block's own map): kinds with tool
+        /// The Level Editor's Map objects (added 2026-11-23: checkpoints, healing pads, PP refills, scenery of the block's own map): kinds with tool
         /// 'object' in sheets/map_objects.json; ZoneFiles writes them into the block's set_r0.
         /// </summary>
         static void MapThings(Dictionary<string, object> m, Rows r, string slug, Func<int, string> placeOf)

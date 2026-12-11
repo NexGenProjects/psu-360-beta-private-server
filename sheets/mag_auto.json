@@ -17,19 +17,19 @@
   {
    "id": "code_address",
    "value": "0x8270A000",
-   "meaning": "Where the code goes: unused space after the game's code (the jukebox ends at 82709000; the gap runs to 82710000), 0x800 checked free",
+   "meaning": "Where the code goes: unused space after the game's code (the jukebox ends at 82709000; the gap runs to 82710000), 0xB00 checked free (to the icon table at 8270AB00)",
    "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
   },
   {
    "id": "constants_address",
-   "value": "0x8270A800",
-   "meaning": "The code's numbers (16 bytes: far away, chest height, float side, float height)",
+   "value": "0x8270AD80",
+   "meaning": "The code's numbers (16 bytes: far away, chest height, float side, float height), after the mag's function table (moved on 2026-12-10 as the code grew)",
    "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
   },
   {
    "id": "vtable_address",
-   "value": "0x8270A900",
-   "meaning": "The mag's function table (94 words)",
+   "value": "0x8270AC00",
+   "meaning": "The mag's function table (94 words; at 8270A900 until 2026-12-10, moved when the code grew)",
    "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
   },
   {
@@ -41,7 +41,7 @@
   {
    "id": "globals_address",
    "value": "0x82974C40",
-   "meaning": "The mag's aim while it fires and its step counters (0x54 bytes in the spare end of .data: on, item, yaw, pitch; then factory calls, mags made, updates, local, listed, searches, targets, shots, last factory item, last update item, the last aim's facing / forward angle / sign - the Game Launcher's recorder notes them)",
+   "meaning": "The mag's aim while it fires and its step counters (0x7C bytes in the spare end of .data: on, item, yaw, pitch; then factory calls, mags made, updates, local, listed, searches, targets, shots, last factory item, last update item, the last aim's facing / forward angle / sign - the Game Launcher's recorder notes them; from 0.6.304 also +0x54 bullets the aim hook took, +0x58 the model record, +0x5C its state, +0x60 its shape, +0x64 the mag PP, +0x68 the last bullet class, +0x6C..0x74 its start, +0x78 the bullet kind the kind hook gives)",
    "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
   },
   {
@@ -63,6 +63,66 @@
    "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
   },
   {
+   "id": "kind_hook",
+   "value": "0x821C88AC",
+   "meaning": "In the game's gun fire, where it takes the bullet kind from the weapon item's type byte (lbz r11,1(r3); itemBulletCommon row (type-14)*8): the mag's row kind while the mag fires, so a handgun row fires one Normal bullet a shot (TItemBulletNormal, through the aim hook) instead of the mechgun's beam (TItemBulletMachine 82018B48, which never passes the aim hook)",
+   "source": "added 2026-12-10 (request: 'Unleash a swarm to figure out why the R-MAG is not working. It's still not displayingh and it's still not firing'); the swarm's findings, MODLOG 0.6.304"
+  },
+  {
+   "id": "kind_original",
+   "value": "0x89630001",
+   "meaning": "The word at kind_hook (lbz r11,1(r3)), run again for every other weapon",
+   "source": "added 2026-12-10 (request: 'Unleash a swarm to figure out why the R-MAG is not working. It's still not displayingh and it's still not firing'); the swarm's findings, MODLOG 0.6.304"
+  },
+  {
+   "id": "normal_bullet_vtable",
+   "value": "0x82018B78",
+   "meaning": "TItemBulletNormal's function table: the aim hook also writes the mag's point into its start copy (+0x78)",
+   "source": "added 2026-12-10 (request: 'Unleash a swarm to figure out why the R-MAG is not working. It's still not displayingh and it's still not firing'); the swarm's findings, MODLOG 0.6.304"
+  },
+  {
+   "id": "arrow_bullet_vtable",
+   "value": "0x82018AA8",
+   "meaning": "TItemBulletArrow's function table: its start copy is at +0x7C",
+   "source": "added 2026-12-10 (request: 'Unleash a swarm to figure out why the R-MAG is not working. It's still not displayingh and it's still not firing'); the swarm's findings, MODLOG 0.6.304"
+  },
+  {
+   "id": "sound_hook",
+   "value": "0x821E7898",
+   "meaning": "In the Normal bullet's set-up 821E76B0, between the sound pick (821C8F10, by the item's type: *(*(828F8754)+(type+4)*4)+4) and its one-shot play (821C8F88): a mag bullet takes its row kind's type sound (handgun 0x09A9) instead of the mechgun's 0x21A9, the beam's held loop that a one-shot play never stops",
+   "source": "added 2026-12-10 (request: 'its using the shooting sounce effect over and over like in an infinate loop. It hurts my ears ... It would use the handgun sound for pistols when it shoots'), MODLOG 0.6.305"
+  },
+  {
+   "id": "sound_original",
+   "value": "0x7C641B78",
+   "meaning": "The word at sound_hook (mr r4,r3)",
+   "source": "added 2026-12-10 (request: 'its using the shooting sounce effect over and over like in an infinate loop. It hurts my ears ... It would use the handgun sound for pistols when it shoots'), MODLOG 0.6.305"
+  },
+  {
+   "id": "bullet_params",
+   "value": "0x828F8754",
+   "meaning": "The item parameter manager; +(type+4)*4 the type's table, its shot sound at +4 (mechgun 0x21A9, handgun 0x09A9, shotgun 0x25A9, laser cannon 0x29A9)",
+   "source": "added 2026-12-10 (request: 'its using the shooting sounce effect over and over like in an infinate loop. It hurts my ears ... It would use the handgun sound for pistols when it shoots'), MODLOG 0.6.305"
+  },
+  {
+   "id": "palette_hook",
+   "value": "0x8224BE6C",
+   "meaning": "The end of 8224BD48, which reads the palette rows back from the items' marks (right hands r29, left hands r25, 6 rows): a row whose only weapon is a listed R-Mag reads as empty, so the battle palette (82287B70 keeps rows with a right or a left weapon) and RB never reach the mag alone",
+   "source": "added 2026-12-10 (request: 'For R-mags there not supposed to be able to be swapped too as in I cant press rb to swap to the weapon'), MODLOG 0.6.305"
+  },
+  {
+   "id": "palette_original",
+   "value": "0x3D608271",
+   "meaning": "The word at palette_hook (lis r11,-0x7D8F)",
+   "source": "added 2026-12-10 (request: 'For R-mags there not supposed to be able to be swapped too as in I cant press rb to swap to the weapon'), MODLOG 0.6.305"
+  },
+  {
+   "id": "item_by_handle",
+   "value": "0x821C7B58",
+   "meaning": "A weapon object by its bag handle (0 when none; its item number at +0x34)",
+   "source": "added 2026-12-10 (request: 'For R-mags there not supposed to be able to be swapped too as in I cant press rb to swap to the weapon'), MODLOG 0.6.305"
+  },
+  {
    "id": "subgun_ctor",
    "value": "0x821E3CE8",
    "meaning": "The left-hand gun's constructor (TItemWpnSubGun)",
@@ -82,9 +142,9 @@
   },
   {
    "id": "subgun_slots",
-   "value": "35,60",
-   "meaning": "Slots taken from the left-hand gun: 35 (vfunc 0x8C, the bullet row the game's gun fire asks for, 821E32B0) and 60 (returns 2: the left hand, 821E3240 = PSP MagAuto slot 55)",
-   "source": "creator 2026-12-07: 'the r mag should just auto aim and shoot by itself and make it where we cant swap to the r mag because it shoots by itself'"
+   "value": "31,35,40,60",
+   "meaning": "Slots taken from the left-hand gun: 31 (821E3FC8, registers the gun's bullet and art resources; the base's is a blr), 35 (vfunc 0x8C, the bullet row the game's gun fire asks for, 821E32B0), 40 (821E38B8, the element byte for the model) and 60 (returns 2: the left hand, 821E3240). None fires by hand (only slot 76, 821E3650, calls the gun fire)",
+   "source": "added 2026-12-10 (request: 'Unleash a swarm to figure out why the R-MAG is not working. It's still not displayingh and it's still not firing'); the swarm's findings, MODLOG 0.6.304"
   },
   {
    "id": "subgun_name",
@@ -141,16 +201,22 @@
    "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
   },
   {
-   "id": "target_list",
-   "value": "0x82234F28",
-   "meaning": "A character's lock-on targets (0x38 each, x/y/z at +0x20)",
-   "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
+   "id": "sensor",
+   "value": "0x264",
+   "meaning": "The player's sensor (player +0x264, 0x1288 bytes): everything within 150 of the player, sorted nearest first, refreshed every frame (82249A10 -> 822495C8); the lock-on picker 82249710 reads it. Replaces the weapon hit list 82234F28 / 82233A58, which is empty unless the player attacks or is locked on",
+   "source": "added 2026-12-10 (request: 'its shooting only when I lock on'): the lock-on sensor (8222E4F4 -> 82249A10 -> 822495C8), MODLOG 0.6.305"
   },
   {
-   "id": "target_count",
-   "value": "0x82233A58",
-   "meaning": "How many",
-   "source": "creator 2026-12-07: 'Since its similar code to our current psu just import the psp code into our psu as it is for those kind of mags'; PSP boot_psp1.elf TItemWpnMagAuto (MODLOG 'PSP mag attacks (2)', 'PSP mag port')"
+   "id": "sensor_count",
+   "value": "0xF00",
+   "meaning": "How many entries the sensor holds (0-16)",
+   "source": "added 2026-12-10 (request: 'its shooting only when I lock on'): the lock-on sensor (8222E4F4 -> 82249A10 -> 822495C8), MODLOG 0.6.305"
+  },
+  {
+   "id": "sensor_list",
+   "value": "0xF08",
+   "meaning": "The sensor's entries, 0x38 bytes each: +0 distance, +0x18 group (0x10000 players and allies: skipped), +0x1C attributes (bit 1 lock-on target: required), x/y/z at +0x20/+0x24/+0x28",
+   "source": "added 2026-12-10 (request: 'its shooting only when I lock on'): the lock-on sensor (8222E4F4 -> 82249A10 -> 822495C8), MODLOG 0.6.305"
   },
   {
    "id": "forward",

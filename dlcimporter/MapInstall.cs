@@ -8,7 +8,7 @@ using System.Web.Script.Serialization;
 namespace NpcViewer
 {
     /// <summary>
-    /// The converted PSP maps put where the game loads maps (creator 2026-11-15: 'put one converted PSP map into the game's map folder under a free map
+    /// The converted PSP maps put where the game loads maps (added 2026-11-15: 'put one converted PSP map into the game's map folder under a free map
     /// number ... do it for all of the map files so that way I can just make my own version of the psp maps'). The game opens a map as
     /// DATA\Scene\ or DATA\Scene2\xf_sn_&lt;area&gt;&lt;number&gt;_00.nbl, the folder by the area's row in its table at 8271AC18 (82268668, 822608C8).
     /// Each PSP map (DLC-PSP catalog: a scene list and shapes) goes in under its area's code from sheets/dlc_import.json map_install, numbered

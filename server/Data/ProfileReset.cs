@@ -6,7 +6,7 @@ using System.Linq;
 namespace PsuServer.Data
 {
     /// <summary>
-    /// The creator's profile reset (2026-11-12: "reset everyone's inventories, keep their levels and items"; art-link bugs had left bad data).
+    /// A profile reset (added 2026-11-12: "reset everyone's inventories, keep their levels and items"; art-link bugs had left bad data).
     /// Run once with --reset-profiles, no game open. Each character keeps its level, experience, Meseta, look, class, places, learned arts
     /// and every item with its count; what's rebuilt: every item gets a small id from 0x1000 (BagFile.NewId: shop and loot weapons had big ids
     /// the game never named in its hits), PP full, no art links or technics set (set them again in the game), at most one

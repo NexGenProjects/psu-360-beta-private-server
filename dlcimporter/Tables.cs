@@ -6,7 +6,7 @@ using System.Text;
 namespace NpcViewer
 {
     /// <summary>
-    /// PSP map tables to the 360's (creator 2026-11-15: "convert the maps' data tables ... checked against areas that exist in both versions").
+    /// PSP map tables to the 360's (added 2026-11-15: "convert the maps' data tables ... checked against areas that exist in both versions").
     /// A map package holds ten kinds (sheets/dlc_import.json "maps"): NUR chunks (little-endian) that the 360 keeps as NYR chunks with the same
     /// layout, sizes and pointer fields, each number byte-reversed, except
     ///  - the chunk size (bytes 4-7), little-endian in both (the NN chunk rule, as models and motions);

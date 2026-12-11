@@ -9,7 +9,7 @@ using PsuServer.Generated;
 namespace PsuServer.Data
 {
     /// <summary>
-    /// The Player Account Manager's deletions (creator 2026-11-16: "delete there account completly to start anew ... a deadmans switch if the inventory
+    /// The Player Account Manager's deletions (added 2026-11-16: "delete there account completly to start anew ... a deadmans switch if the inventory
     /// gets corrupted ... ask which character to delete or just delete whole account profile"; "a server only program"). Shared by the server (psu/account-delete,
     /// while it runs) and the manager itself (dev/Player Account Manager.exe, while it doesn't). Works on the raw records: MongoDB's account document
     /// (lowercase keys) and the json file (the Account class's field names). Every deletion leaves a note in the data folder's deleted-accounts

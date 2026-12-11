@@ -12,7 +12,7 @@ using PsuServer.Data;
 namespace ItemManager
 {
     /// <summary>
-    /// Importing a PSP weapon into the game (creator 2026-12-06: 'make it a button option for us to import weapons from the Phantasy Star Portable into
+    /// Importing a PSP weapon into the game (added 2026-12-06: 'make it a button option for us to import weapons from the Phantasy Star Portable into
     /// the games code and assign numbers that are free'). A weapon is three things in the beta's files, all written here (each file backed up first):
     ///  - its row in DATA/ga_ItemParam.nbl itemWeaponParam_&lt;type&gt;*.ynr: rows of 0x40 bytes grouped by maker; the root (header +8) holds +0 the combo
     ///    table, +8 + maker x 4 each maker's first row, +0x18 + maker x 0xE fourteen bytes, the row of each item number (0xFF none; tools/item_details.py).
@@ -94,7 +94,7 @@ namespace ItemManager
         }
 
         /// <summary>
-        /// The free numbers of a weapon type (creator 2026-12-06: 'can you increase the item limits for the game?'): every number 0-13 of every maker
+        /// The free numbers of a weapon type (added 2026-12-06: 'can you increase the item limits for the game?'): every number 0-13 of every maker
         /// (the table's map holds 14 a maker; a maker the type has no group for gets one) that has no row and no game or imported item. Its model
         /// slot: its own (the weapon list's, when no other number uses that model) or one borrowed from a number of any type that has no row and an
         /// unused model of the same kind (one hand or two). The game loads 583 model slots, so that's the most there can be in all.
@@ -387,7 +387,7 @@ namespace ItemManager
         // says possible duplicate found. Are you sure you want to import this?')
 
         /// <summary>
-        /// What makes an import look like something the game already has, by name (creator 2026-12-06: 'Just do it based on name for now'; the PSP's
+        /// What makes an import look like something the game already has, by name (added 2026-12-06: 'Just do it based on name for now'; the PSP's
         /// models are lower poly than the 360's, so shapes don't match): the same name among the game's items, the imported ones or the names already
         /// written in the game's weapon texts (unused numbers are often named). Empty: nothing found.
         /// </summary>
@@ -819,7 +819,7 @@ namespace ItemManager
             var text = texts.First(f => f.Name == MakerTexts[slot.Maker]);
             text.Data = SetLine(text.Data, slot.Type - 1, slot.Index, psp.Name);
             // 3. the model
-            var model = GameModel(File.ReadAllBytes(modelPath));
+            var model = GameModel(File.ReadAllBytes(modelPath), PieceNames(data, slot.Piece));
             if (PieceOf(model) == null) throw new Exception(Path.GetFileName(modelPath) + " has no 3D model in the 360's form");
             var afs = ReplaceAfs(File.ReadAllBytes(Path.Combine(data, ModelAfs)), slot.Model, model);
             File.WriteAllBytes(Path.Combine(data, ParamNbl), PsuServer.Data.Nbl.Pack(param));
@@ -839,7 +839,7 @@ namespace ItemManager
         }
 
         /// <summary>
-        /// A weapon's model archive with its files in the game's own order (creator 2026-12-07: 'The model is still not visable for duke'): the
+        /// A weapon's model archive with its files in the game's own order (added 2026-12-07: 'The model is still not visable for duke'): the
         /// beta's weapon archives are {.yna, .ynt, .ynj} (xf_ItemWeaponAll.afs, e.g. wp_xxx_mg_pl_03_03_l), the PSP DLC's often {.yna, .ynj, .ynt,
         /// .ynv, .ynm, filelist}; the model and its texture list go where the game's are, the rest after them, and the PSP's <model>_00.ynm (its
         /// own animation: an R-Mag's hover) is renamed <model>.ynm as the beta's weapons name theirs. Only the 0x60-byte file records in the header
@@ -884,7 +884,7 @@ namespace ItemManager
         }
 
         /// <summary>
-        /// A PSP weapon archive rebuilt as the beta's own (creator 2026-12-07: 'I did not see duke. Model is missing'): the DLC Importer's .ynj is
+        /// A PSP weapon archive rebuilt as the beta's own (added 2026-12-07: 'I did not see duke. Model is missing'): the DLC Importer's .ynj is
         /// Models.Ynj's layout ('NYOB', big-endian size, the vertex data among the tables) and its .ynt/.yna/.ynm sizes big-endian, while the beta's
         /// weapon shapes are 'NYOB' with a little-endian size and the vertex region after the root (+0x10 its little-endian size, +0x14 its
         /// pointer) and every NY* file's size little-endian (xf_ItemWeaponAll.afs, e.g. wp_xxx_mg_pl_03_03_l: NYNN 68 00 00 00, NYTL 48 00 00 00,
@@ -893,16 +893,23 @@ namespace ItemManager
         /// (Nbl.Pack: no cipher, no compression) with the archive's picture section after it (its file records deciphered, as the archive has no key
         /// now; NMLB +0x20..+0x2F its header size, sizes and count). Unchanged when already so (the shape's size little-endian).
         /// </summary>
-        public static byte[] GameModel(byte[] d)
+        /// Added 2026-12-10: names = the piece names the game asks for (PieceNames); the model's .yna/.ynt/.ynj take them, as the loader 821CBE40
+        /// finds each part by name (sprintf name table[piece] + "nj"/"na"/"nt", strcmp 825EBAD0) and a PSP name is never found, and the files
+        /// are packed with the beta's record tags (Nbl.Pack modelTags). An archive already laid out is renamed and re-tagged the same way.
+        public static byte[] GameModel(byte[] d, IList<string> names = null)
         {
             if (d == null || d.Length < 0x30 || Encoding.ASCII.GetString(d, 0, 4) != "NMLB") return GameOrder(d);
             d = GameOrder(d);
             var files = ReadNbl(d);
             files.RemoveAll(f => f.Name.EndsWith("_filelist.rel", StringComparison.OrdinalIgnoreCase));      // the PSP's own list ('NUR'); the beta's weapon archives have none
             var shape = files.FirstOrDefault(f => f.Name.EndsWith(".ynj", StringComparison.OrdinalIgnoreCase));
-            if (shape == null || shape.Data.Length < 0x20 || BitConverter.ToInt32(shape.Data, 4) == shape.Data.Length - 8) return d;
+            if (shape == null || shape.Data.Length < 0x20) return d;
+            bool laid = BitConverter.ToInt32(shape.Data, 4) == shape.Data.Length - 8;
+            bool renamed = RenameParts(files, names);
+            if (laid && !renamed && Tagged(d)) return d;
             foreach (var f in files)
             {
+                if (laid) break;
                 if (f.Data.Length < 8 || f.Data[0] != 'N' || f.Data[1] != 'Y') continue;
                 if (f == shape)
                 {
@@ -916,7 +923,7 @@ namespace ItemManager
                     BitConverter.GetBytes(size).CopyTo(f.Data, 4);
                 }
             }
-            var packed = PsuServer.Data.Nbl.Pack(files);
+            var packed = PsuServer.Data.Nbl.Pack(files, true);
             // the picture section, after the packed archive, its file records deciphered
             int t = -1;
             for (int o = 0x800; o + 4 <= d.Length; o += 0x800) if (d[o] == 'T' && d[o + 1] == 'M' && d[o + 2] == 'L' && d[o + 3] == 'B') { t = o; break; }
@@ -943,7 +950,77 @@ namespace ItemManager
             return o2;
         }
 
-        /// <summary>Imported weapons already in the model archive put in the game's order (GameOrder). Returns how many were changed.</summary>
+        /// <summary>True when none of the archive's first three file records (.yna, .ynt, .ynj, GameOrder) is tagged STD (added 2026-12-10;
+        /// the tags are outside the ciphered part).</summary>
+        static bool Tagged(byte[] d)
+        {
+            int n = (int)Be(d, 12);
+            for (int i = 0; i < Math.Min(n, 3) && 0x34 + 0x60 * i <= d.Length; i++)
+                if (Encoding.ASCII.GetString(d, 0x30 + 0x60 * i, 4) == "STD\0") return false;
+            return true;
+        }
+
+        /// <summary>
+        /// The model's .yna/.ynt/.ynj renamed to the names the game asks for (added 2026-12-10): one model to one name, or by side (_l/_r) for a
+        /// pair. The rest (its .ynm, .ynv) keep their names. True when a name changed.
+        /// </summary>
+        static bool RenameParts(List<PsuServer.Data.NblFile> files, IList<string> names)
+        {
+            if (names == null || names.Count == 0) return false;
+            string Side(string b) => b.EndsWith("_l", StringComparison.OrdinalIgnoreCase) ? "l" : b.EndsWith("_r", StringComparison.OrdinalIgnoreCase) ? "r" : "";
+            var have = files.Where(f => f.Name.EndsWith(".ynj", StringComparison.OrdinalIgnoreCase)).Select(f => f.Name.Substring(0, f.Name.Length - 4)).Distinct().ToList();
+            var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            if (have.Count == 1 && names.Count == 1) map[have[0]] = names[0];
+            else foreach (var h in have) { var w = names.FirstOrDefault(x => Side(x) == Side(h) && Side(h) != ""); if (w != null) map[h] = w; }
+            bool changed = false;
+            foreach (var f in files)
+            {
+                string ext = Path.GetExtension(f.Name).ToLowerInvariant();
+                if (ext != ".yna" && ext != ".ynt" && ext != ".ynj") continue;
+                if (!map.TryGetValue(f.Name.Substring(0, f.Name.Length - 4), out var to) || to + ext == f.Name) continue;
+                f.Name = to + ext; changed = true;
+            }
+            return changed;
+        }
+
+        /// <summary>
+        /// The model names (without .ynj) the game asks for when it loads a piece (added 2026-12-10): read from the game's own model archive of
+        /// a weapon list entry with that piece (the Item Manager's backup of the files, before any import, when there is one). Empty if none.
+        /// </summary>
+        public static List<string> PieceNames(string data, int piece)
+        {
+            var found = new List<string>();
+            if (piece < 0) return found;
+            string Orig(string f) { string b = Path.Combine(data, BackupFolder, f); return File.Exists(b) ? b : Path.Combine(data, f); }
+            var list = ReadNbl(File.ReadAllBytes(Orig(ParamNbl))).First(f => f.Name == "itemWeaponList.ynr").Data;
+            int root = (int)Be(list, 8), n = (list.Length - root) / 4;
+            var afs = File.ReadAllBytes(Orig(ModelAfs));
+            var entries = NpcViewer.Afs.Read(afs);
+            for (int k = 0; k < n && found.Count == 0; k++)
+            {
+                int m = Be16(list, root + k * 4);
+                if (Be16(list, root + k * 4 + 2) != piece || m == 0xFFFF || m >= GameModelSlots || m >= entries.Count) continue;
+                try
+                {
+                    var bytes = new byte[entries[m].Size]; Array.Copy(afs, entries[m].Off, bytes, 0, bytes.Length);
+                    found = NpcViewer.Nbl.Read(bytes).Files.Where(f => f.Name.EndsWith(".ynj", StringComparison.OrdinalIgnoreCase)).Select(f => f.Name.Substring(0, f.Name.Length - 4)).ToList();
+                }
+                catch { }
+            }
+            return found;
+        }
+
+        /// <summary>The piece a model slot's weapon list entry names (added 2026-12-10); -1 none.</summary>
+        static int PieceOfSlot(string data, int model)
+        {
+            var list = ReadNbl(File.ReadAllBytes(Path.Combine(data, ParamNbl))).First(f => f.Name == "itemWeaponList.ynr").Data;
+            int root = (int)Be(list, 8), n = (list.Length - root) / 4;
+            for (int k = 0; k < n; k++) if (Be16(list, root + k * 4) == model) return Be16(list, root + k * 4 + 2);
+            return -1;
+        }
+
+        /// <summary>Imported weapons already in the model archive put in the game's order (GameOrder), named and tagged as the game's own
+        /// (GameModel, 2026-12-10). Returns how many were changed.</summary>
         public static int FixModelOrder(string game)
         {
             string data = Data(game);
@@ -959,7 +1036,7 @@ namespace ItemManager
                 if (slot < 0 || slot >= entries.Count) continue;
                 var e = entries[slot];
                 var bytes = new byte[e.Size]; Array.Copy(afs, e.Off, bytes, 0, e.Size);
-                var fixedBytes = GameModel(bytes);
+                var fixedBytes = GameModel(bytes, PieceNames(data, PieceOfSlot(data, slot)));
                 if (ReferenceEquals(fixedBytes, bytes) || fixedBytes.SequenceEqual(bytes)) continue;
                 if (changed == 0) Backup(data, ModelAfs);
                 afs = ReplaceAfs(afs, slot, fixedBytes);
@@ -1004,7 +1081,7 @@ namespace ItemManager
         public string Result;
 
         /// <summary>The PSP's mags (weapon types 26 STMag 'Pit...' and 27 SSMag 'Duke...') have no weapon type in the beta: they come in as one of its
-        /// left-hand types (creator 2026-12-06: 'The psp add-on has mags'; the quick way: their looks and names, acting like that weapon). Their archives
+        /// left-hand types (added 2026-12-06: 'The psp add-on has mags'; the quick way: their looks and names, acting like that weapon). Their archives
         /// are laid out like the beta's mechguns and crossbows (one left-hand piece).</summary>
         public static readonly (int Type, string Name)[] MagActsAs = { (23, "Mechguns"), (21, "Crossbows") };      // R-Mags (PSP 0x1B: left-hand guns, kind 1); the beta has no cards of its own (no stats to copy)
         public static readonly (int Type, string Name)[] TMagActsAs = { (25, "Wands"), (24, "Rods") };          // T-Mags (PSP 0x1A: technique weapons, kind 3 TItemWpnTech, like rods and wands)

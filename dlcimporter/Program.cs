@@ -10,7 +10,7 @@ using System.Web.Script.Serialization;
 namespace NpcViewer
 {
     /// <summary>
-    /// The DLC Importer (creator 2026-11-14): reads another Phantasy Star game's files and writes them, in the 360 beta's package form, into a folder
+    /// The DLC Importer (added 2026-11-14): reads another Phantasy Star game's files and writes them, in the 360 beta's package form, into a folder
     /// of their own under the game's DATA (DATA/DLC-PSP for Phantasy Star Portable). It writes nowhere else, so the game's own data is never
     /// overwritten. What it reads and does is sheets/dlc_import.json (built in): sources, one row a game; formats, one row a kind of file.
     ///

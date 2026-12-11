@@ -11,7 +11,7 @@ using PsuServer.Generated;
 namespace GameLauncher
 {
     /// <summary>
-    /// The run speed box (sheets/speed_meter.json, creator 2026-11-27): a small grey box at the bottom left of this PC's game window with how fast its
+    /// The run speed box (sheets/speed_meter.json, added 2026-11-27): a small grey box at the bottom left of this PC's game window with how fast its
     /// player moves. The launcher reads its own game's player position (player +0x114 x, +0x11C z, read only, as the palette recorder reads) every
     /// read_ms and works the speed out itself; the server takes no part. Shown only while the game window is in front; never takes a click or the focus.
     /// </summary>

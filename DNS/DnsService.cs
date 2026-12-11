@@ -381,7 +381,7 @@ namespace PsuDns
 
         static string Hex(byte[] b) { return BitConverter.ToString(b, 0, Math.Min(b.Length, 96)).Replace("-", "") + (b.Length > 96 ? "..." : ""); }
 
-        /// <summary>Names the program already holding a UDP port (via netstat's PID), so the creator is told what to close instead of running commands.</summary>
+        /// <summary>Names the program already holding a UDP port (via netstat's PID), so the user is told what to close instead of running commands.</summary>
         static string WhoHasPort(int port)
         {
             try

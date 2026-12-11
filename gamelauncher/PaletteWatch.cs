@@ -11,7 +11,7 @@ using PsuServer.Generated;
 namespace GameLauncher
 {
     /// <summary>
-    /// The palette recorder and bag check (sheets/palette_watch.json, 0.6.168, 0.6.171; creator 2026-11-16: the other player's palette weapons disappear). While this PC's
+    /// The palette recorder and bag check (sheets/palette_watch.json, 0.6.168, 0.6.171; added 2026-11-16: the other player's palette weapons disappear). While this PC's
     /// game runs, reads its palette from the game's memory every PwReadMs, read only: the player, each item's state (3 in hand), bag number and
     /// palette rows, and the bag image's palette healers. Each change is a line with this PC's clock; every PwSendSeconds the lines go to the
     /// server's psu/palette-watch, which keeps them in logs\palette-&lt;name&gt;.log. Nothing in the game is changed.
@@ -135,12 +135,16 @@ namespace GameLauncher
             }
             heldIds = ids;
             sb.Append("] ");
-            var mag = Bytes(Systems.MagGlobals, 0x54);      // the R-Mag code's counters (sheets/mag_auto.json)
+            var mag = Bytes(Systems.MagGlobals, 0x78);      // the R-Mag code's counters (sheets/mag_auto.json; 0x54..0x77 added 2026-12-10)
             uint hook = U32(Systems.MagFactoryHook), code = U32(Systems.MagCode);
             if (mag != null)
                 sb.AppendFormat("mag [hook {0:x8} code {1:x8} factory {2} made {3} updates {4} local {5} listed {6} searches {7} targets {8} shots {9} items {10:x8}/{11:x8} aim {12} yaw {13} pitch {14} facing {15} forward {16} sign {17} made-bullets {18} from {19:0.0},{20:0.0},{21:0.0}] ",
                     hook, code, Be(mag, 0x10), Be(mag, 0x14), Be(mag, 0x18), Be(mag, 0x1C), Be(mag, 0x20), Be(mag, 0x24), Be(mag, 0x28), Be(mag, 0x2C), Be(mag, 0x30), Be(mag, 0x34), Be(mag, 0), (int)Be(mag, 8), (int)Be(mag, 0xC), (int)Be(mag, 0x38), (int)Be(mag, 0x3C), (int)Be(mag, 0x40), Be(mag, 0x50),
                     BitConverter.ToSingle(BitConverter.GetBytes(Be(mag, 0x44)), 0), BitConverter.ToSingle(BitConverter.GetBytes(Be(mag, 0x48)), 0), BitConverter.ToSingle(BitConverter.GetBytes(Be(mag, 0x4C)), 0));
+            if (mag != null)      // added 2026-12-10: bullets the aim hook took, the mag's model record (pointer, state 2 = loaded, shape instance), its PP, the last mag bullet's class and start
+                sb.AppendFormat("mag2 [aimed {0} model {1:x8} state {2} shape {3:x8} pp {4} bullet {5:x8} at {6:0.0},{7:0.0},{8:0.0}] ",
+                    Be(mag, 0x54), Be(mag, 0x58), (int)Be(mag, 0x5C), Be(mag, 0x60), Be(mag, 0x64), Be(mag, 0x68),
+                    BitConverter.ToSingle(BitConverter.GetBytes(Be(mag, 0x6C)), 0), BitConverter.ToSingle(BitConverter.GetBytes(Be(mag, 0x70)), 0), BitConverter.ToSingle(BitConverter.GetBytes(Be(mag, 0x74)), 0));
             sb.Append("healers [");
             uint holder = U32(Systems.PwBagHolder), bag = holder != 0 ? U32(holder + (uint)Systems.PwBagImage) : 0;
             var codes = bag != 0 ? Bytes(bag + (uint)Systems.PwBagPaletteItems, 24) : null;

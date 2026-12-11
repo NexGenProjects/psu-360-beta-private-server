@@ -99,7 +99,7 @@ namespace PsuServer.Data
         }
 
         /// <summary>How many of a drop land: its amount, or with amountMax above it a random amount from amount up to amountMax (a pile of Meseta,
-        /// creator 2026-11-20: 'make it where meseta can be a specified drop and how much meseta can drop as well in a batch').</summary>
+        /// added 2026-11-20: 'make it where meseta can be a specified drop and how much meseta can drop as well in a batch').</summary>
         public static int AmountOf(Zones.Drop d, Random dice)
         {
             int low = Math.Max(1, d.Amount);

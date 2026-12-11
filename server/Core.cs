@@ -58,7 +58,7 @@ namespace PsuServer
         public static bool Wants => Verbose && !QuietHere;
 
         /// <summary>
-        /// Lines wait here and a background thread writes them every LogFlushMs (net_rules.json log-flush; creator 2026-11-23: a line used to be
+        /// Lines wait here and a background thread writes them every LogFlushMs (net_rules.json log-flush; added 2026-11-23: a line used to be
         /// written and flushed to disk under one lock as it happened, so every connection waited its turn). A WARN line, and the server stopping, write at once.
         /// </summary>
         static readonly Queue<string> waiting = new Queue<string>();

@@ -11,7 +11,7 @@ using NpcViewer;
 namespace ItemManager
 {
     /// <summary>
-    /// The Item Manager (creator 2026-12-05: 'it manages all of the items in the game. It allows us to see, edit, manage all items in the game and see
+    /// The Item Manager (added 2026-12-05: 'it manages all of the items in the game. It allows us to see, edit, manage all items in the game and see
     /// their numbers in the game and it allows us to look at the PSP game items as well and it will also let us see all the photon arts with their
     /// animations as well as weapon animations'). Step 1: every item of the game with its number (dev/All Items.json, which the private server writes at
     /// each start from sheets/item_catalog.json), the photon arts (the disk items), and the PSP's items (Phantasy Star Portable 2 Infinity's item texts,
@@ -255,6 +255,8 @@ namespace ItemManager
                 return 0;
             }
             if (args.Length >= 2 && args[0] == "--mag-icons") { Console.WriteLine(MagIcons.Install(args[1]) ? "icons drawn" : "icons not drawn"); return 0; }      // dev check: the PSP mag icons into the icon picture
+            if (args.Length >= 3 && args[0] == "--piece-names") { Console.WriteLine(string.Join(",", Importer.PieceNames(Importer.Data(args[1]), int.Parse(args[2])))); return 0; }      // dev check (added 2026-12-10): the model names the game asks for a piece
+            if (args.Length >= 4 && args[0] == "--game-model") { File.WriteAllBytes(args[2], Importer.GameModel(File.ReadAllBytes(args[1]), args[3].Split(','))); return 0; }      // dev check (added 2026-12-10): one archive through GameModel with the given names
             if (args.Length >= 2 && args[0] == "--fix-models") { Console.WriteLine(Importer.FixModelOrder(args[1]) + " model(s) put in the game's order"); return 0; }      // dev check: imported models in the game's file order
             if (args.Length >= 2 && args[0] == "--mag-section") { Console.WriteLine(Importer.FixMagSection(args[1]) ? "moved" : "nothing to move"); return 0; }      // dev check: the Mags section fix on a game folder
             if (args.Length >= 2 && args[0] == "--undo-check") { Console.WriteLine(Importer.UndoAll(args[1])); return 0; }      // dev check: undo every import in a copy of the game folder

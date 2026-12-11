@@ -34,7 +34,7 @@ namespace PsuServer.Servers
         }
 
         /// <summary>
-        /// Queues a message for this connection; a pool thread writes the queue in order (creator 2026-11-16: bottlenecks with a crowd of simulated players;
+        /// Queues a message for this connection; a pool thread writes the queue in order (added 2026-11-16: bottlenecks with a crowd of simulated players;
         /// a sender used to wait while its message was written, so one game busy on a loading screen held up everyone passing it a step).
         /// </summary>
         public void Send(byte[] p)

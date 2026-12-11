@@ -11,7 +11,7 @@ namespace ItemManager
 {
     /// <summary>
     /// The PSP's R-Mags (weapon type 0x1B, 'Duke...': TItemWpnMagAuto) attack by themselves in the beta through the game patch's mag code
-    /// (sheets/mag_auto.json, tools/mag_patch.py; creator 2026-12-07: 'just import the psp code into our psu as it is for those kind of mags').
+    /// (sheets/mag_auto.json, tools/mag_patch.py; added 2026-12-07: 'just import the psp code into our psu as it is for those kind of mags').
     /// That code finds a mag by its item number in a table this writes (patches/534507E9 - Item Manager mags.patch.toml, at TableAddress):
     /// u32 count, then 8 bytes a mag {u32 item number, wait, gap, shots, bullet kind}, from the PSP's itemBulletParam_27MagAt.unr row of that
     /// R-Mag (0880C19C: by maker (GRM / Yohmei / Tenora / Kubara, root +8 + maker x 4: {rows, map, s16, s16 rows}) and number, 0x24 bytes a row:
@@ -118,7 +118,7 @@ namespace ItemManager
     }
 
     /// <summary>
-    /// The PSP's mag icons in the beta's icon picture (creator 2026-12-07: 'bring the icon for it in the game files too'): the PSP's
+    /// The PSP's mag icons in the beta's icon picture (added 2026-12-07: 'bring the icon for it in the game files too'): the PSP's
     /// ad_icon_all.xvr (DLC-PSP _unlisted/0000f000_window.nbl, 512x128) icons 386 (T-Mag) and 387 (R-Mag), 12x12, scaled to the beta's 18x18 cells
     /// 3 and 4 (its blank whip and slicer cells) of ad_icon_all.xvr in ga_window.nbl and ga_window_w.nbl (512x512, ARGB4444, twiddled); the
     /// icon rectangles are ad_icon_all.ynr / .unr ({u0, v0, u1, v1} fractions from +0x10, the icon number = the index). The game patch's icon

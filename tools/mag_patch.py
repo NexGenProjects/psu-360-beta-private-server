@@ -17,7 +17,7 @@ Times use the time base (mftb, 50,000,000 a second) like the run's code."""
 import struct
 
 TICKS = 50000000
-SIZE = 0x800                    # bytes checked free at code_address
+SIZE = 0xB00                    # bytes checked free at code_address (0x800, then 0x900 on 2026-12-10; the function table and constants moved to 8270AC00 / 8270AD80)
 VT_SLOTS = 94                   # the beta's weapon tables
 ENTRY = 8                       # the mag table: u32 count, then {u32 item, u8 wait, u8 gap, u8 shots, u8 bullet kind}
 MAX_MAGS = 200
@@ -53,6 +53,7 @@ class Asm:
     def lwz(self, r, o, a): self.d(32, r, a, o)
     def stw(self, r, o, a): self.d(36, r, a, o)
     def lbz(self, r, o, a): self.d(34, r, a, o)
+    def lhz(self, r, o, a): self.d(40, r, a, o)
     def stb(self, r, o, a): self.d(38, r, a, o)
     def lfs(self, f, o, a): self.d(48, f, a, o)
     def stfd(self, f, o, a): self.d(54, f, a, o)
@@ -66,11 +67,15 @@ class Asm:
     def addi(self, r, a, v): self.d(14, r, a, v)
     def lis(self, r, v): self.d(15, r, 0, v)
     def ori(self, a, s, v): self.d(24, s, a, v)
+    def andi_(self, a, s, v): self.d(28, s, a, v)
+    def andis_(self, a, s, v): self.d(29, s, a, v)
     def mr(self, a, s): self.x(s, a, s, 444)
     def add(self, t, a, b): self.x(t, a, b, 266)
     def subf(self, t, a, b): self.x(t, a, b, 40)              # t = b - a
     def mullw(self, t, a, b): self.x(t, a, b, 235)
     def nor(self, a, s, b): self.x(s, a, b, 124)
+    def stwx(self, s, a, b): self.x(s, a, b, 151)
+    def lwzx(self, t, a, b): self.x(t, a, b, 23)
     def extsb(self, a, s): self.x(s, a, 0, 954)
     def extsh(self, a, s): self.x(s, a, 0, 922)
     def rlwinm(self, a, s, sh, mb, me): self.e(21 << 26 | s << 21 | a << 16 | sh << 11 | mb << 6 | me << 1)
@@ -139,12 +144,17 @@ def build(v, labels):
     a = Asm(code, labels)
     alloc, base_init, gun_ctor = hx(v['alloc']), hx(v['weapon_init']), hx(v['subgun_ctor'])
     base_update, owner_of, fire = hx(v['base_update']), hx(v['owner_of']), hx(v['gun_fire'])
-    targets, target_count, atan2, sqrt, angle_diff = hx(v['target_list']), hx(v['target_count']), hx(v['atan2']), hx(v['sqrt']), hx(v['angle_diff'])
+    atan2, sqrt, angle_diff = hx(v['atan2']), hx(v['sqrt']), hx(v['angle_diff'])
+    sensor, sensor_count, sensor_list = hx(v['sensor']), hx(v['sensor_count']), hx(v['sensor_list'])
     forward = hx(v['forward'])
     player_ptr, init_arg, gun_name = hx(v['player_pointer']), hx(v['weapon_init_arg']), hx(v['subgun_name'])
     rad_to_units = hx(v['rad_to_units'])
     per_frame = TICKS // 30
     G_ON, G_ITEM, G_YAW, G_PITCH = 0, 4, 8, 12
+    # added 2026-12-10: the bullet kind the mag fires (its row's, e.g. 0x14 handgun; 0 = the weapon's own) and the counters the recorder
+    # notes as 'mag2': bullets the aim hook took, the mag's model record (pointer, state byte, shape instance), its PP, the last bullet's class
+    # and start
+    G_KIND, C_AIMED, C_REC, C_STATE, C_SHAPE, C_PP, C_BCLASS, C_BAT = 0x78, 0x54, 0x58, 0x5C, 0x60, 0x64, 0x68, 0x6C
     # counters the Game Launcher's recorder notes (palette_watch: 'mag ...'): factory calls, mags made, updates, local ones, listed ones,
     # searches, targets last seen, shots, the last item number the factory and the update saw
     C_FAC, C_MAG, C_UPD, C_LOCAL, C_LIST, C_SEARCH, C_TARGETS, C_SHOT, C_FACITEM, C_UPDITEM = 0x10, 0x14, 0x18, 0x1C, 0x20, 0x24, 0x28, 0x2C, 0x30, 0x34
@@ -202,6 +212,17 @@ def build(v, labels):
     a.mtlr(12)
     a.ba(gun_ctor)                                            # not a mag: the left-hand gun, as before
     a.lab('fac_mag')
+    a.lbz(11, 7, 3)                                           # added 2026-12-10: the row's bullet kind (14..23) is the item's bullet family, so the
+    a.cmplwi(11, 14)                                          # weapon's resources (slot 31) are that kind's
+    a.blt('fac_rule')
+    a.cmplwi(11, 23)
+    a.bgt('fac_rule')
+    a.stb(11, 0x18, 31)
+    a.li(0, 0)
+    a.stb(0, 0x19, 31)
+    a.stb(0, 0x1A, 31)
+    a.b('fac_fam')
+    a.lab('fac_rule')
     a.lbz(11, 0x18, 31)                                       # the left-hand gun's bullet family rule (821E3CFC)
     a.addi(11, 11, -14)
     a.cmplwi(11, 9)
@@ -299,14 +320,13 @@ def build(v, labels):
     a.li(11, 0)
     a.stw(11, G_ON, 12)
     inc(C_SEARCH)
-    a.mr(3, 30)
-    a.bl(targets)
-    a.mr(25, 3)
-    a.cmplwi(25, 0)
+    # added 2026-12-10: the player's sensor list (everything within 150 of the player, nearest first, up to 16; refreshed every frame by
+    # 82249A10), not the weapon's hit list (82234F28, filled only while attacking or locked on)
+    a.lwz(11, sensor, 30)
+    a.cmplwi(11, 0)
     a.beq('rewait')
-    a.mr(3, 30)
-    a.bl(target_count)
-    a.mr(24, 3)
+    a.lwz(24, sensor_count, 11)
+    a.addi(25, 11, sensor_list)
     keep(C_TARGETS, 24)
     a.cmpwi(24, 0)
     a.ble('rewait')
@@ -347,6 +367,12 @@ def build(v, labels):
     a.lab('scan')
     a.mulli(11, 23, 0x38)
     a.add(26, 25, 11)                                         # this target; its x/y/z at +0x20
+    a.lwz(10, 0x1C, 26)                                       # added 2026-12-10: lock-on targets only (attribute bit 1, as the PSP's search
+    a.andi_(10, 10, 1)                                        # and the lock-on picker 82249710), not players and allies (group 0x10000)
+    a.beq('next')
+    a.lwz(10, 0x18, 26)
+    a.andis_(10, 10, 1)
+    a.bne('next')
     a.lfs(1, 0x20, 26)
     a.lfs(0, 0x114, 30)
     a.fsubs(1, 1, 0)
@@ -503,21 +529,39 @@ def build(v, labels):
     a.stw(11, G_ON, 12)
     a.lwz(11, 0x34, 31)
     a.stw(11, G_ITEM, 12)
+    a.lbz(11, 7, 29)                                          # added 2026-12-10: the row's bullet kind for the kind hook (one bullet a shot, as
+    a.cmplwi(11, 14)                                          # the PSP's: a handgun row a Normal bullet, not the mechgun's beam)
+    a.blt('fire_nokind')
+    a.cmplwi(11, 23)
+    a.ble('fire_kind')
+    a.lab('fire_nokind')
+    a.li(11, 0)
+    a.lab('fire_kind')
+    a.stw(11, G_KIND, 12)
+    a.lwz(11, 0x7C, 31)                                       # the model record (821CC660 -> +0x7C): state 2 = loaded, +0x2C the shape instance
+    a.stw(11, C_REC, 12)
+    a.li(10, 0xFF)
+    a.li(9, 0)
+    a.cmplwi(11, 0)
+    a.beq('fire_rec')
+    a.lbz(10, 0, 11)
+    a.lwz(9, 0x2C, 11)
+    a.lab('fire_rec')
+    a.stw(10, C_STATE, 12)
+    a.stw(9, C_SHAPE, 12)
+    a.lhz(11, 0x3C, 31)
+    a.stw(11, C_PP, 12)
     a.lab('fire_loop')
     a.cmpwi(26, 0)
     a.ble('fire_end')
     inc(C_SHOT)
     a.mr(3, 31)
-    a.lbz(4, 0x8E, 31)
-    a.extsb(4, 4)
+    a.li(4, 0)                                                # the first muzzle (model part 0; part 1 is a bone the mag has not)
     a.bl(fire)
     a.cmpwi(3, 0)                                             # the game's gun fire made its bullet(s): counted for the recorder (G+0x50)
     a.beq('fire_none')
     inc(0x50)
     a.lab('fire_none')
-    a.lbz(11, 0x8E, 31)
-    a.nor(11, 11, 11)
-    a.stb(11, 0x8E, 31)
     a.addi(26, 26, -1)
     a.b('fire_loop')
     a.lab('fire_end')
@@ -579,9 +623,111 @@ def build(v, labels):
     for o in (0, 4, 8):                                       # it leaves from the mag in the air, not the hand
         a.lwz(11, 0x44 + o, 12)
         a.stw(11, 0x40 + o, 31)
+        a.stw(11, C_BAT + o, 12)
+    a.lwz(11, C_AIMED, 12)                                    # added 2026-12-10: counted, with the bullet's class
+    a.addi(11, 11, 1)
+    a.stw(11, C_AIMED, 12)
+    a.lwz(11, 0, 31)
+    a.stw(11, C_BCLASS, 12)
+    a.word(10, hx(v['normal_bullet_vtable']))                 # its start copy too (a Normal bullet keeps it at +0x78, an Arrow at +0x7C)
+    a.cmplw(11, 10)
+    a.li(10, 0x78)
+    a.beq('aim_copy')
+    a.word(10, hx(v['arrow_bullet_vtable']))
+    a.cmplw(11, 10)
+    a.li(10, 0x7C)
+    a.bne('aim_back')
+    a.lab('aim_copy')
+    for o in (0, 4, 8):
+        a.lwz(11, 0x44 + o, 12)
+        a.stwx(11, 31, 10)
+        a.addi(10, 10, 4)
     a.lab('aim_back')
     a.e(hx(v['aim_original']))                                # the word the hook replaced (lis r11,-0x7E00)
     a.ba(aim_back)
+
+    # ---- kind (added 2026-12-10): at 821C88AC in the gun fire (r3 the weapon's item number, r31 the weapon; the next word reloads r10),
+    # where it takes the bullet kind from the item's type byte: the mag's row kind while the mag fires, so a handgun row makes one Normal
+    # bullet a shot (through the aim hook) instead of the mechgun's beam
+    kind_back = hx(v['kind_hook']) + 4
+    a.lab('kind')
+    a.addr(10, g)
+    a.lwz(11, G_KIND, 10)
+    a.cmpwi(11, 0)
+    a.beq('kind_own')
+    a.lwz(11, G_ITEM, 10)
+    a.lwz(10, 0x34, 31)
+    a.cmplw(11, 10)
+    a.bne('kind_own')
+    a.addr(10, g)
+    a.lwz(11, G_KIND, 10)
+    a.ba(kind_back)
+    a.lab('kind_own')
+    a.e(hx(v['kind_original']))                               # the word the hook replaced (lbz r11,1(r3))
+    a.ba(kind_back)
+
+    # ---- sound (added 2026-12-10: 'its using the shooting sounce effect over and over like in an infinate loop ... It would use the handgun
+    # sound for pistols when it shoots'): at 821E7898 in the Normal bullet's set-up (r3 the sound 821C8F10 chose from the item's type, r31 the
+    # bullet; 821C8F88 plays it once): a mag bullet takes its row kind's type sound instead (the mechgun's 0x21A9 is the beam's held loop,
+    # never stopped when played once; the handgun's 0x09A9 is a single shot)
+    snd_back = hx(v['sound_hook']) + 4
+    params = hx(v['bullet_params'])
+    a.lab('sound')
+    a.e(hx(v['sound_original']))                              # mr r4,r3
+    a.addr(12, g)
+    a.lwz(11, G_ITEM, 12)
+    a.lwz(10, 0x34, 31)
+    a.cmplw(11, 10)
+    a.bne('sound_back')
+    a.lwz(11, G_KIND, 12)
+    a.addi(10, 11, -14)
+    a.cmplwi(10, 9)
+    a.bgt('sound_back')
+    a.lis(10, (params + 0x8000) >> 16 & 0xFFFF)
+    a.lwz(10, params & 0xFFFF, 10)
+    a.cmplwi(10, 0)
+    a.beq('sound_back')
+    a.addi(11, 11, 4)                                         # the type's table: *(*(828F8754) + (type + 4) * 4), its sound at +4
+    a.rlwinm(11, 11, 2, 0, 29)
+    a.lwzx(10, 10, 11)
+    a.cmplwi(10, 0)
+    a.beq('sound_back')
+    a.lwz(4, 4, 10)
+    a.lab('sound_back')
+    a.ba(snd_back)
+
+    # ---- row (added 2026-12-10: 'For R-mags there not supposed to be able to be swapped too as in I cant press rb to swap to the weapon'):
+    # at 8224BE6C, the end of 8224BD48 (the palette rows read back from the items' marks: r29 the right hands, r25 the left hands, 6 rows;
+    # r27 / r28 free): a row whose only weapon is a listed R-Mag reads as empty, so the palette window drops it (82287B70 keeps a row only
+    # with a right or a left weapon) and RB never switches to the mag alone; a mag beside a right-hand weapon stays as its partner
+    a.lab('row')
+    a.li(28, 0)
+    a.lab('row_loop')
+    a.rlwinm(27, 28, 2, 0, 29)
+    a.lwzx(11, 29, 27)
+    a.cmpwi(11, -1)
+    a.bne('row_next')
+    a.lwzx(3, 25, 27)
+    a.cmpwi(3, -1)
+    a.beq('row_next')
+    a.bl(hx(v['item_by_handle']))
+    a.cmplwi(3, 0)
+    a.beq('row_next')
+    a.lwz(3, 0x34, 3)
+    a.bll('find')
+    a.cmplwi(3, 0)
+    a.beq('row_next')
+    a.lbz(11, 7, 3)                                           # R-Mags only (a bullet kind 14..23; T-Mags, kind 0, stay as they are)
+    a.cmplwi(11, 14)
+    a.blt('row_next')
+    a.li(11, -1)
+    a.stwx(11, 25, 27)
+    a.lab('row_next')
+    a.addi(28, 28, 1)
+    a.cmpwi(28, 6)
+    a.blt('row_loop')
+    a.e(hx(v['palette_original']))                            # lis r11,-0x7D8F
+    a.ba(hx(v['palette_hook']) + 4)
     return a.w
 
 
@@ -645,11 +791,18 @@ def rows(sheet, pe=None):
             {'id': 'mag-auto-icon-types-lo', 'type': 'be32', 'address': '0x%08X' % (lis_at + 4), 'value': '0x%08X' % (14 << 26 | 11 << 21 | 11 << 16 | (it & 0xFFFF)), 'max_len': 4,
              'purpose': "The icon picker reads the longer table (addi r11)"},
             {'id': 'mag-auto-aim', 'type': 'be32', 'address': vals['aim_hook'], 'value': jump('aim_hook', 'aim'), 'max_len': 4,
-             'purpose': "A bullet's aim goes through the mag's: its target's angles while the mag fires"}]
+             'purpose': "A bullet's aim goes through the mag's: its target's angles while the mag fires"},
+            {'id': 'mag-auto-kind', 'type': 'be32', 'address': vals['kind_hook'], 'value': jump('kind_hook', 'kind'), 'max_len': 4,
+             'purpose': "The gun fire's bullet kind goes through the mag's: the mag's row kind (one bullet a shot) while the mag fires"},
+            {'id': 'mag-auto-sound', 'type': 'be32', 'address': vals['sound_hook'], 'value': jump('sound_hook', 'sound'), 'max_len': 4,
+             'purpose': "A mag bullet's shot sound is its row kind's (the handgun's single shot), not the mechgun's held loop"},
+            {'id': 'mag-auto-palette', 'type': 'be32', 'address': vals['palette_hook'], 'value': jump('palette_hook', 'row'), 'max_len': 4,
+             'purpose': "A palette row holding only an R-Mag reads as empty, so RB never switches to the mag alone"}]
 
 
 def original_words(vals):
     """What the beta has at the two hooks, for the preflight."""
     old = hx(vals['icon_table_old'])
     return {'factory_hook': 18 << 26 | (hx(vals['subgun_ctor']) - hx(vals['factory_hook'])) & 0x03FFFFFC, 'aim_hook': hx(vals['aim_original']),
-            'icon_hook': hx(vals['icon_original']), 'icon_table_lis': 15 << 26 | 11 << 21 | ((old + 0x8000) >> 16 & 0xFFFF)}
+            'icon_hook': hx(vals['icon_original']), 'kind_hook': hx(vals['kind_original']),
+            'sound_hook': hx(vals['sound_original']), 'palette_hook': hx(vals['palette_original']), 'icon_table_lis': 15 << 26 | 11 << 21 | ((old + 0x8000) >> 16 & 0xFFFF)}

@@ -1,145 +1,166 @@
 {
-  "sheet": "objects",
-  "about": "Objects the set_r0.rel of a place holds besides its entrance. One row = one object, generated into Zones.Objects. uni-cube (class 0 type 60, TObjServerTransporter, ctor 8211B000): the game's own 'where do you want to go' cube; using it sends 021D and shows the 021E list. params: first byte i, second byte entry. The four back rooms of Clyez 1F are just past their doorways; the map's own entrances lie at (+-375,0,-30) and (+-320,0,195). The room's walkable floor runs roughly x -120 to 70, z -40 to 70 (LndRoute.rel); its door is in the west wall at about (-136,0,18).",
-  "columns": [
-    "id",
-    "place",
-    "kind",
-    "class",
-    "type",
-    "pos",
-    "rot",
-    "i",
-    "entry",
-    "purpose",
-    "source"
-  ],
-  "rows": [
-    {
-      "id": "cube-back-east",
-      "place": "colony-1",
-      "kind": "uni-cube",
-      "class": 0,
-      "type": 60,
-      "pos": [
-        392.0,
-        0.0,
-        -31.0
-      ],
-      "rot": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "i": 0,
-      "entry": 12,
-      "purpose": "Back room, east side: go to Your Room",
-      "source": "public protocol notes; map entrance 12"
-    },
-    {
-      "id": "cube-back-west",
-      "place": "colony-1",
-      "kind": "uni-cube",
-      "class": 0,
-      "type": 60,
-      "pos": [
-        -392.0,
-        0.0,
-        -31.0
-      ],
-      "rot": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "i": 0,
-      "entry": 14,
-      "purpose": "Back room, west side: go to Your Room",
-      "source": "public protocol notes; map entrance 14"
-    },
-    {
-      "id": "cube-front-east",
-      "place": "colony-1",
-      "kind": "uni-cube",
-      "class": 0,
-      "type": 60,
-      "pos": [
-        335.0,
-        0.0,
-        205.0
-      ],
-      "rot": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "i": 0,
-      "entry": 11,
-      "purpose": "Far room, east side: go to Your Room",
-      "source": "public protocol notes; map entrance 11"
-    },
-    {
-      "id": "cube-front-west",
-      "place": "colony-1",
-      "kind": "uni-cube",
-      "class": 0,
-      "type": 60,
-      "pos": [
-        -335.0,
-        0.0,
-        205.0
-      ],
-      "rot": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "i": 0,
-      "entry": 13,
-      "purpose": "Far room, west side: go to Your Room",
-      "source": "public protocol notes; map entrance 13"
-    },
-    {
-      "id": "cube-room-exit",
-      "place": "my-room",
-      "kind": "uni-cube",
-      "class": 0,
-      "type": 60,
-      "pos": [
-        -140.0,
-        5.0,
-        20.0
-      ],
-      "rot": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "i": 255,
-      "entry": 0,
-      "purpose": "In the room's doorway: the cube's trigger with nothing showing, back to the Colony. i 255 (byte 0xFF, -1) takes the game patch rows cube-trigger-settings and cube-trigger-no-model. Its reach is a sphere of radius 10 with a solid core of radius 5, so x -140 keeps the core behind the door frame while a player in the doorway (about x -136) is in reach; y 5 keeps it level with the player",
-      "source": "creator: no warp pad, the cube trigger on the doorway; pressing it goes back to the lobby. Doorway spots from 0514: (-136.8,0,21.3), (-137,0,19.1). obj_param.ynr: 0x5E6 reach 5/10"
-    },
-    {
-      "id": "cube-raffon-base",
-      "place": "raffon-base",
-      "kind": "uni-cube",
-      "class": 0,
-      "type": 60,
-      "pos": [
-        -400.0,
-        30.0,
-        0.0
-      ],
-      "rot": [
-        0.0,
-        0.0,
-        0.0
-      ],
-      "i": 0,
-      "entry": 0,
-      "purpose": "The Field Base's teleport cube, by the building's west wall: the way back to the Colony or Your Room",
-      "source": "creator 2026-11-08: block 3's end leads to the Raffon Field Base, a small grassy base (not a mission) with an open building in the middle and two entrances, the other one a counter for the De Ragan mission; the creator's map hash list names xf_sn_cx9000_00 'Raffon: Field Base'; the base's obj_param.ynr has 0x619 (server_trans cube)"
-    }
-  ]
+ "sheet": "objects",
+ "about": "Objects the set_r0.rel of a place holds besides its entrance. One row = one object, generated into Zones.Objects. uni-cube (class 0 type 60, TObjServerTransporter, ctor 8211B000): the game's own 'where do you want to go' cube; using it sends 021D and shows the 021E list. params: first byte i, second byte entry. The four back rooms of Clyez 1F are just past their doorways; the map's own entrances lie at (+-375,0,-30) and (+-320,0,195). The room's walkable floor runs roughly x -120 to 70, z -40 to 70 (LndRoute.rel); its door is in the west wall at about (-136,0,18).",
+ "columns": [
+  "id",
+  "place",
+  "kind",
+  "class",
+  "type",
+  "pos",
+  "rot",
+  "i",
+  "entry",
+  "purpose",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "cube-back-east",
+   "place": "colony-1",
+   "kind": "uni-cube",
+   "class": 0,
+   "type": 60,
+   "pos": [
+    392.0,
+    0.0,
+    -31.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "i": 0,
+   "entry": 12,
+   "purpose": "Back room, east side: go to Your Room",
+   "source": "public protocol notes; map entrance 12"
+  },
+  {
+   "id": "cube-back-west",
+   "place": "colony-1",
+   "kind": "uni-cube",
+   "class": 0,
+   "type": 60,
+   "pos": [
+    -392.0,
+    0.0,
+    -31.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "i": 0,
+   "entry": 14,
+   "purpose": "Back room, west side: go to Your Room",
+   "source": "public protocol notes; map entrance 14"
+  },
+  {
+   "id": "cube-front-east",
+   "place": "colony-1",
+   "kind": "uni-cube",
+   "class": 0,
+   "type": 60,
+   "pos": [
+    335.0,
+    0.0,
+    205.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "i": 0,
+   "entry": 11,
+   "purpose": "Far room, east side: go to Your Room",
+   "source": "public protocol notes; map entrance 11"
+  },
+  {
+   "id": "cube-front-west",
+   "place": "colony-1",
+   "kind": "uni-cube",
+   "class": 0,
+   "type": 60,
+   "pos": [
+    -335.0,
+    0.0,
+    205.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "i": 0,
+   "entry": 13,
+   "purpose": "Far room, west side: go to Your Room",
+   "source": "public protocol notes; map entrance 13"
+  },
+  {
+   "id": "cube-room-exit",
+   "place": "my-room",
+   "kind": "uni-cube",
+   "class": 0,
+   "type": 60,
+   "pos": [
+    -140.0,
+    5.0,
+    20.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "i": 255,
+   "entry": 0,
+   "purpose": "In the room's doorway: the cube's trigger with nothing showing, back to the Colony. i 255 (byte 0xFF, -1) takes the game patch rows cube-trigger-settings and cube-trigger-no-model. Its reach is a sphere of radius 10 with a solid core of radius 5, so x -140 keeps the core behind the door frame while a player in the doorway (about x -136) is in reach; y 5 keeps it level with the player",
+   "source": "creator: no warp pad, the cube trigger on the doorway; pressing it goes back to the lobby. Doorway spots from 0514: (-136.8,0,21.3), (-137,0,19.1). obj_param.ynr: 0x5E6 reach 5/10"
+  },
+  {
+   "id": "cube-raffon-base",
+   "place": "raffon-base",
+   "kind": "uni-cube",
+   "class": 0,
+   "type": 60,
+   "pos": [
+    -400.0,
+    30.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "i": 0,
+   "entry": 0,
+   "purpose": "The Field Base's teleport cube, by the building's west wall: the way back to the Colony or Your Room",
+   "source": "creator 2026-11-08: block 3's end leads to the Raffon Field Base, a small grassy base (not a mission) with an open building in the middle and two entrances, the other one a counter for the De Ragan mission; the creator's map hash list names xf_sn_cx9000_00 'Raffon: Field Base'; the base's obj_param.ynr has 0x619 (server_trans cube)"
+  },
+  {
+   "id": "cube-kego-clearing",
+   "place": "kego-clearing",
+   "kind": "uni-cube",
+   "class": 0,
+   "type": 60,
+   "pos": [
+    -150.0,
+    0.0,
+    300.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "i": 0,
+   "entry": 0,
+   "purpose": "Kego Clearing's teleport cube, beside where players arrive: the way back to the Colony or Your Room",
+   "source": "request 2026-12-10: 'After the mission Mizuraki Devastation it should take us to the map called Kego Clearing', then 'The map id should be this: xf_sn_cy9100_00.nbl'; added 2026-12-10 as Raffon Field Base's cube; cy9100's obj_param.ynr has 0x619 (server_trans cube); floor y 0 at (-150, 300)"
+  }
+ ]
 }

@@ -9,7 +9,7 @@ using PsuServer.Generated;
 namespace PsuServer.Data
 {
     /// <summary>
-    /// What this server's game folder shares with players who join it (sheets/content_share.json, creator 2026-12-06: 'make it where the player that
+    /// What this server's game folder shares with players who join it (sheets/content_share.json, added 2026-12-06: 'make it where the player that
     /// loads in asks the server if theres an update from the server and if there missing content ... it will pull that info'). psu/content lists each
     /// shared file with its SHA-256 (or absent), psu/content-file?id= sends one; the joiner's Game Launcher takes every file that differs before its
     /// game starts. Only the sheet's files, by their row id: nothing else in the game folder can be asked for.

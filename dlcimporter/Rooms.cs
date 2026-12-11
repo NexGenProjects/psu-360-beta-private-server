@@ -7,7 +7,7 @@ using System.Text.RegularExpressions;
 namespace NpcViewer
 {
     /// <summary>
-    /// A PSP map's rooms joined into one shape, as every mission map of the beta's is (creator 2026-11-20, Plant Recovery: 'the entrance and exit
+    /// A PSP map's rooms joined into one shape, as every mission map of the beta's is (added 2026-11-20, Plant Recovery: 'the entrance and exit
     /// ways don't have textures and is just see through', shots of block 1's exit doors standing in empty purple). A PSP map is a grid of rooms,
     /// one shape each (0203.ynj ... 0504.ynj, named by grid place), and the game drew only some of them: sn7005's 0405 (x -240..-80, z -880..-560,
     /// the room the exit doors b1-door-2, b1-next-1, b1-door-3 stand in) was never drawn while its neighbour 0404 was, though both read the same

@@ -260,7 +260,7 @@ namespace PsuServer.Data
         }
 
         /// <summary>
-        /// The type clerk (creator 2026-11-22): an existing character becomes another type (block +0x42). Items, arts, level, and each type's
+        /// The type clerk (added 2026-11-22): an existing character becomes another type (block +0x42). Items, arts, level, and each type's
         /// type level (ClassPoints, by job) stay; the new type's numbers come from class_stats when the block is next written (CharBlock).
         /// Weapons in hand the new type can't wield (the item's class bits and weapon_ranks, as Describe's usableBy) are taken out of its
         /// hands and stay in the bag. Returns their names.
@@ -422,7 +422,7 @@ namespace PsuServer.Data
         }
 
         /// <summary>
-        /// An item that just came out of the mag or a shop stays off the palette (creator 2026-11-27: 'weapons, armor and medicine should not be auto
+        /// An item that just came out of the mag or a shop stays off the palette (added 2026-11-27: 'weapons, armor and medicine should not be auto
         /// equiped'; sheets/bag_palette.json): its id leaves the saved weapon rows (0xFFFFFFFF, an empty row), and when it is the bag's only one of its
         /// kind its code leaves the saved medicine rows, so the next bag doesn't put it on the palette (the game patch keeps it off until then).
         /// The item is never worn either. Returns true when the saved palette changed.
@@ -459,7 +459,7 @@ namespace PsuServer.Data
         /// <summary>
         /// 0105 action 4 (822373A8: the item's vtable +0x128 with +0x37): the game moved a weapon on the palette, and +0x37 is the rows it now
         /// sits on, one bit a row (as the bag's palette mark). Taken off every row (0) it leaves the saved palette, which the next bag sends
-        /// back; until 0.6.128 the server ignored it, so the next area put it back (creator 2026-11-13: the Repeater, after taking it off).
+        /// back; until 0.6.128 the server ignored it, so the next area put it back (added 2026-11-13: the Repeater, after taking it off).
         /// A weapon goes in its hand's list (left-hand guns the left). Returns the rows it is on now, or null for anything but a weapon.
         /// </summary>
         public static string SetPaletteRows(Character c, BagItem item, int mark)
@@ -537,7 +537,7 @@ namespace PsuServer.Data
         }
 
         /// <summary>
-        /// Every player's palette, every time a bag goes to the game (creator 2026-11-19: 'This fix needs to always be appied ... for other players too
+        /// Every player's palette, every time a bag goes to the game (added 2026-11-19: 'This fix needs to always be appied ... for other players too
         /// ... there palettes are supposed to work and weapon swapping works as well'). Rows the player filled stay as they are. A palette with no weapon
         /// of this bag on it (every new character, 2026-11-19 TIC) gets the weapons in hand on row 1; then each empty row (no weapon of this bag in
         /// either hand) gets a weapon not yet on the palette, one a row in bag order, one of each kind (a left-hand one in that row's left list), so a
@@ -606,7 +606,7 @@ namespace PsuServer.Data
                     put.Add(w.Name);
                 }
             var onPalette = new HashSet<long>(weapons.Where(w => Enumerable.Range(0, PaletteRows).Any(r => At(0, r) == (uint)w.Id || At(1, r) == (uint)w.Id)).Select(w => w.Code));
-            var waiting = weapons.Where(w => w.OffPalette == 0 && !onPalette.Contains(w.Code)).GroupBy(w => w.Code).Select(g => g.OrderByDescending(w => w.Equipped).First())
+            var waiting = weapons.Where(w => w.OffPalette == 0 && !onPalette.Contains(w.Code) && !IsRMag((uint)w.Code))      // an R-Mag never gets a row of its own (added 2026-12-10).GroupBy(w => w.Code).Select(g => g.OrderByDescending(w => w.Equipped).First())
                                  .OrderBy(w => weapons.IndexOf(w)).ToList();
             for (int row = 0; row < PaletteRows && waiting.Count > 0; row++)
             {
@@ -748,7 +748,7 @@ namespace PsuServer.Data
         /// An item's 0x20 bytes as a bag entry carries them (the network's byte order), for the grind result (S2C 0106 action 0xD): its unpacker
         /// 82217EA8 runs 822057E0 on +0x3C, which swaps the id, the count and the tail's first three u16s and leaves the code's bytes, as for 0A0A.
         /// 0.6.137-0.6.139 sent them in the game's own order (as if 0105's unpacker, which swaps only +0x38): the id came out 0x76100000, the game
-        /// found no such weapon and played the failure (823594A0(0)), deleting its own copy (creator 2026-11-14: "it shows the animation of the game
+        /// found no such weapon and played the failure (823594A0(0)), deleting its own copy (added 2026-11-14: "it shows the animation of the game
         /// failing for grinding even when the weapon succeeds").
         /// </summary>
         public static byte[] WireBlock(Character c, BagItem item)
@@ -875,7 +875,7 @@ namespace PsuServer.Data
         }
 
         /// <summary>
-        /// What a healing technic restores on a player (creator 2026-11-12: Resta and Giresta hurt the player they landed on): the caster's TP
+        /// What a healing technic restores on a player (added 2026-11-12: Resta and Giresta hurt the player they landed on): the caster's TP
         /// (their stats' seventh value, which grows fastest for a Force) and the casting weapon's, times the technic's power at its level (its tier
         /// row's first u16: 101% for Resta, 151% for Giresta at level 1). 0 for any other technic.
         /// </summary>
@@ -921,7 +921,7 @@ namespace PsuServer.Data
         // ---- photon arts: what a character knows (Character.Arts), at what level, and the bag's bytes for it ----
 
         /// <summary>
-        /// Arts marked starter in photon_arts.json, given to a character who knows none. None are marked since 0.6.239 (creator: a character gets arts only
+        /// Arts marked starter in photon_arts.json, given to a character who knows none. None are marked since 0.6.239 (found in testing: a character gets arts only
         /// from disks they buy or their class kit, class_picks / PSU-Classes 'art' rows, BagFile.PickClass).
         /// </summary>
         static void FillArts(Character c)
@@ -937,7 +937,7 @@ namespace PsuServer.Data
         public static List<KnownArt> Known(Character c) { FillArts(c); return c.Arts.Where(k => ArtOf(k.Code) != null).Take(MaxArts).ToList(); }
 
         /// <summary>The art the player linked to this weapon (0105 action 3), kept on that one item (BagItem.Technics), or null: a weapon never
-        /// picks up an art by itself (creator 2026-12-04: "it should not be auto equiping Photon arts for any weapon"). A gun with none fires plain shots.</summary>
+        /// picks up an art by itself (added 2026-12-04: "it should not be auto equiping Photon arts for any weapon"). A gun with none fires plain shots.</summary>
         static KnownArt SetOn(Character c, uint weaponCode, BagItem weapon = null)
         {
             uint family = weaponCode >> FamilyShift & 0xFF;
@@ -1064,10 +1064,10 @@ namespace PsuServer.Data
         /// every damaging shot, as a bullet works on every shot. Levels up past each level's end, up to the class's top level. Returns the art, or null when none gained.
         /// </summary>
         /// <remarks>
-        /// A rod's or wand's hit is its technic's: the one the player cast last (cast), which gains as a skill does (creator 2026-11-12: technics
+        /// A rod's or wand's hit is its technic's: the one the player cast last (cast), which gains as a skill does (added 2026-11-12: technics
         /// level up too). canLevel false (the game holds its bag, in a mission): the experience still grows but the level waits, its bar full
         /// (ready), until the next bag (CatchUpLevels). The weapon in the game's hands carries its art's level (+0x1E) and only a bag changes it;
-        /// 0A0B with a new level beside a weapon with the old one left the game a weapon whose art it can't find (creator: guns stop shooting,
+        /// 0A0B with a new level beside a weapon with the old one left the game a weapon whose art it can't find (found in testing: guns stop shooting,
         /// melee stops hitting, after a while in Mad Creatures; bullets gain on every shot, so guns went first).
         /// </remarks>
         public static KnownArt GainArtExp(Character c, uint weaponId, int amount, bool canLevel, Zones.PhotonArt cast, out bool leveled, out bool ready)
@@ -1124,7 +1124,7 @@ namespace PsuServer.Data
         public const int DetailBytes = 0x18, TailBytes = 0x14, EquipBytes = 0x10, FullDetailBytes = 0x48;
         static readonly Dictionary<uint, Zones.ItemDetail> details = Zones.ItemDetails.ToDictionary(d => d.Code);
 
-        /// <summary>The Item Manager's imported weapons by code (creator 2026-12-06: 'import weapons from the Phantasy Star Portable into the games code
+        /// <summary>The Item Manager's imported weapons by code (added 2026-12-06: 'import weapons from the Phantasy Star Portable into the games code
         /// and assign numbers that are free'): their name, and the game's numbers worked out from the row it wrote into the game's table.</summary>
         static readonly Dictionary<uint, string> imported = new Dictionary<uint, string>();
 
@@ -1144,6 +1144,12 @@ namespace PsuServer.Data
         }
 
         public static string ImportedName(uint code) { lock (imported) return imported.TryGetValue(code, out var n) ? n : null; }
+
+        /// <summary>Imported R-Mags (Imported Items.json rows with magWait; added 2026-12-10): FillPalette never puts one alone in a row, as the
+        /// game patch hides such a row (RB never switches to the mag alone; it only goes beside a right-hand weapon).</summary>
+        static readonly HashSet<uint> rMags = new HashSet<uint>();
+        public static void AddRMag(uint code) { lock (rMags) rMags.Add(code); }
+        public static bool IsRMag(uint code) { lock (rMags) return rMags.Contains(code); }
 
         public static Zones.ItemDetail DetailOf(uint code)
         {
@@ -1185,7 +1191,7 @@ namespace PsuServer.Data
         public static readonly string[] JobNames = { "Hunter", "Ranger", "Force", "Fighgunner", "Guntecher", "Wartecher", "Fortefighter", "Fortegunner", "Fortetecher", "Protranser" };
 
         /// <summary>
-        /// Everything the game knows about one item in a bag, for the player's MongoDB document (creator 2026-11-11: "all of the data of the weapons in
+        /// Everything the game knows about one item in a bag, for the player's MongoDB document (added 2026-11-11: "all of the data of the weapons in
         /// a person's inventory needs to be in mongo"): name, category and type, rank, price; a weapon's PP now and full, power (ATP, or TP for rods
         /// and wands), accuracy, the stat it needs, its hand and which classes can wield it (weapon_ranks); a medicine's heal. The beta's text files
         /// hold no item descriptions, so "description" is written from those numbers. Written at every save, never read back.

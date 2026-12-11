@@ -116,9 +116,9 @@ namespace PsuServer.Data
 
         /// <summary>
         /// The words of Your Room's EVENT.p_robo, what the game runs when Talk is picked in the mag's menu (82372428 case 0 -> 823075F8, name from 82307570;
-        /// creator 2026-11-27: 'There should be tutorials text'): the greeting, then the topics of sheets/mag_talk.json in a choice window; a topic's pages
+        /// added 2026-11-27: 'There should be tutorials text'): the greeting, then the topics of sheets/mag_talk.json in a choice window; a topic's pages
         /// show one system window each, then the choices come back; leave_label or B ends it with MagTalkEnd (without it the room stays 'talking' and the
-        /// interaction hangs, creator on 0.6.213: 'when I hit on thats all it crashes /hangs the interaction'). The mag is no TObjNpc, so no bubble and no npc.coli_end.
+        /// interaction hangs, seen on 0.6.213: 'when I hit on thats all it crashes /hangs the interaction'). The mag is no TObjNpc, so no bubble and no npc.coli_end.
         /// </summary>
         public static List<uint> MagTalk(List<string> texts)
         {
