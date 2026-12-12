@@ -463,7 +463,7 @@ namespace MissionImporter
                 sky.Invalidate();
                 Say(sky.RotateMode
                     ? "Rotate Y ON (Orange): drag to rotate the selected object around the vertical Y height axis without changing XYZ (hold Shift or enable Snapping for 15° steps)."
-                    : "Rotate Y mode OFF (you can still drag the Orange rotation ring/handle on any selected object anytime).");
+                    : "Rotate Y mode OFF.");
             };
             lockTip.SetToolTip(rotateYBtn, "Rotate the selected object horizontally around the vertical Y height axis (Orange gizmo) without changing XYZ coordinates.");
             var toolbarCoords = new FlowLayoutPanel { AutoSize = true, Height = 26, BackColor = DarkInput, BorderStyle = BorderStyle.FixedSingle, Padding = new Padding(8, 3, 8, 2), Margin = new Padding(8, 1, 0, 0), WrapContents = false, Tag = "keep-bg" };
