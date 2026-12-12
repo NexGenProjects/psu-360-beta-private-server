@@ -40,7 +40,7 @@ namespace MissionImporter
         public bool ShowDoorModels = true;
         /// <summary>Render each mission map's 3D box/container model variant in 3D View and rotated container footprint in 2D Sky View (ON by default).</summary>
         public bool ShowBoxModels = true;
-        /// <summary>Dedicated Orange Y-axis rotation mode for the selected object (grabbing the Orange rotation ring/handle also works anytime).</summary>
+        /// <summary>Dedicated Orange Y-axis rotation mode for the selected object (rotation gizmo only shows and activates when Rotate Y is enabled).</summary>
         public bool RotateMode = false;
         /// <summary>Height Detection heat map (default false = PSU #7F9191 minimap; true = 0 green, -Y red, +Y blue).</summary>
         public bool HeightDetection = false;
@@ -505,7 +505,7 @@ namespace MissionImporter
                 using (var pen = new Pen(Color.FromArgb(255, 90, 90), 2f) { DashStyle = DashStyle.Dash }) g.DrawLine(pen, a, fenceTo);
                 TextOut(g, "let go where the fence ends", fenceTo.X + 8, fenceTo.Y - 7, 8f);
             }
-            if (Selected != null) DrawRotationGizmo(g, null);
+            if (RotateMode && Selected != null) DrawRotationGizmo(g, null);
             if (Snapping) DrawSnapOverlay(g, null);
             if (HeightDetection) DrawHeightLegend(g);
             DrawBottomHud(g);
@@ -614,7 +614,7 @@ namespace MissionImporter
             if (ShowBoxModels) DrawBoxModels3D(g, cam);
             DrawObjects3D(g, cam);
             // 6. Orange Y-Axis Rotation Gizmo + Snapping Line Highlight + 3D XYZ Orientation Gizmo + Legend + Colored HUD
-            if (Selected != null) DrawRotationGizmo(g, cam);
+            if (RotateMode && Selected != null) DrawRotationGizmo(g, cam);
             if (Snapping) DrawSnapOverlay(g, cam);
             DrawAxisGizmo3D(g, cam);
             if (HeightDetection) DrawHeightLegend(g);
@@ -790,7 +790,7 @@ namespace MissionImporter
         /// <summary>Returns true if the cursor is over the selected object's orange Y-axis rotation ring or drag knob.</summary>
         bool HitTestRotationGizmo(Point p)
         {
-            if (Selected == null || !TryCoordsOf(Selected, out float ox, out float oy, out float oz) || !TryFacingOf(Selected, out float facing)) return false;
+            if (!RotateMode || Selected == null || !TryCoordsOf(Selected, out float ox, out float oy, out float oz) || !TryFacingOf(Selected, out float facing)) return false;
             double rad = facing * Math.PI / 180.0;
             if (View3D)
             {
@@ -1536,7 +1536,7 @@ namespace MissionImporter
                 if (e.Button != MouseButtons.Left || Map == null) return;
                 if (Tool == "select")
                 {
-                    if (!shift && Selected != null && TryFacingOf(Selected, out _) && (HitTestRotationGizmo(e.Location) || RotateMode))
+                    if (RotateMode && !shift && Selected != null && TryFacingOf(Selected, out _))
                     {
                         rotating = true;
                         UpdateRotationFromMouse(e.Location);
@@ -1582,7 +1582,7 @@ namespace MissionImporter
             if (e.Button != MouseButtons.Left || Map == null) return;
             if (Tool == "select")
             {
-                if (Selected != null && TryFacingOf(Selected, out _) && (HitTestRotationGizmo(e.Location) || RotateMode))
+                if (RotateMode && Selected != null && TryFacingOf(Selected, out _))
                 {
                     rotating = true;
                     UpdateRotationFromMouse(e.Location);
@@ -1717,7 +1717,7 @@ namespace MissionImporter
                         CursorMoved?.Invoke(hoverX.Value, hoverY, hoverZ.Value);
                     }
                     bool rotHoverChanged = false;
-                    bool nowRotHover = Tool == "select" && Selected != null && TryFacingOf(Selected, out _) && HitTestRotationGizmo(e.Location);
+                    bool nowRotHover = RotateMode && Tool == "select" && Selected != null && TryFacingOf(Selected, out _) && HitTestRotationGizmo(e.Location);
                     if (nowRotHover != rotHover)
                     {
                         rotHover = nowRotHover;
