@@ -79,6 +79,23 @@ namespace PsuServer.Data
         /// STD record stays raw bytes, so a weapon model packed with STD never builds its shape. Other files (a PSP .ynm or .ynv) stay STD.</summary>
         public static byte[] Pack(IList<NblFile> files, bool modelTags = false)
         {
+// Pack validation (fail fast): the entry name field is 0x20 bytes at +0x10
+            // (the record's pos/size follow at +0x30), and the game finds records by
+            // name with no fallback (821CBE40), so a long, missing or repeated name
+            // must stop the pack here instead of corrupting the archive silently.
+            var seenNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var f in files)
+            {
+                if (f == null || string.IsNullOrEmpty(f.Name) || f.Data == null)
+                    throw new InvalidDataException("Nbl.Pack: a file with no name or no data");
+                if (f.Name.Length > 0x1F)
+                    throw new InvalidDataException("Nbl.Pack: file name \"" + f.Name + "\" is " + f.Name.Length + " chars: at most 31 fit the entry");
+                if (!seenNames.Add(f.Name))
+                    throw new InvalidDataException("Nbl.Pack: two files named \"" + f.Name + "\": the game would only ever find the first");
+                foreach (int at in f.Pointers)
+                    if (at < 0 || at + 4 > f.Data.Length)
+                        throw new InvalidDataException("Nbl.Pack: \"" + f.Name + "\" has a pointer at " + at + " outside its " + f.Data.Length + " bytes");
+            }
             int headerLen = HeaderSize + EntrySize * files.Count;
             int bodySize = 0, nameBytes = 0;
             var pos = new int[files.Count];
