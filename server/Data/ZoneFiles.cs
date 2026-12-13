@@ -79,7 +79,7 @@ namespace PsuServer.Data
             return mission == null ? 1 : Math.Max(1, mission.EnemyLevel);
         }
 
-        /// <summary>A quest's enemy health and damage percent: its mission rank's hp_percent and damage_percent (2026-11-13: C 100, B 125, A 150, S 200, S2 250).</summary>
+        /// <summary>A quest's enemy health and damage percent: its mission rank's hp_percent and damage_percent (added 2026-11-13: C 100, B 125, A 150, S 200, S2 250).</summary>
         public static (int Hp, int Damage, int Exp) EnemyBoostOf(int quest)
         {
             var mission = Counters.Missions.FirstOrDefault(m => m.Quest == quest);
@@ -248,7 +248,7 @@ namespace PsuServer.Data
             w.Zero(start + SpawnSwitchesAt - w.Position);
             // +0x5C is never read; +0x5E is the flag the group waits on (82347608: under 0x8000 -> state 7, the tick 823476C0 asks the flag
             // manager until it is set, then on to the trigger sphere); +0x60 a flag that ends the group (823478D0). A group let out by a box
-            // (Mission Importer) waits on the box's flag. Until 0.6.181 the flag went in +0x5C, so those groups came out without the box (2026-11-21).
+            // (Mission Importer) waits on the box's flag. Until 0.6.181 the flag went in +0x5C, so those groups came out without the box (creator 2026-11-21).
             w.U16(0xFFFF); w.U16(ImportedMissions.SpawnFlags.TryGetValue(s.Id, out int waits) ? waits : 0xFFFF); w.U16(0xFFFF);
             w.U8(0);
             w.U8((byte)s.Group);
@@ -521,7 +521,7 @@ namespace PsuServer.Data
 
         /// <summary>An entrance's parameters. The game reads the number as the first byte (82122190), so it can't go out as a big-endian u16.</summary>
         /// <summary>
-        /// The shop clerks and counters of one place. Storage puts MongoDB's "Shop Counters" in front of the sheet (2026-11-11: the host
+        /// The shop clerks and counters of one place. Storage puts MongoDB's "Shop Counters" in front of the sheet (added 2026-11-11: the host
         /// picks each clerk's model and where they stand); without a database, the sheet's.
         /// </summary>
         public static Func<string, List<Shops.Row>> ShopsAt = place => Shops.Rows.Where(r => r.Place == place).ToList();
@@ -584,7 +584,7 @@ namespace PsuServer.Data
         static void ShopBody(RelWriter w, Shops.Row r, bool linked)
         {
             w.F32(r.Radius);
-            // 2026-11-21 ("fix the camera ... to always go to the npcs based on their position"): with the GRM clerks turned to face
+            // creator 2026-11-21 ("fix the camera ... to always go to the npcs based on their position"): with the GRM clerks turned to face
             // +-90 (Lobby editor) the shop camera missed them, so the game places these points by position only, in the world's axes, not turned
             // with the object. The sheet's points are in the clerk's own space (the clerk facing +Z): turned here by the clerk's facing into the
             // world's axes, then (no clerk linked: the counter is what they hang from) less where the counter stands from the clerk. A clerk
@@ -627,9 +627,17 @@ namespace PsuServer.Data
             w.Fill(start + FenceParams - w.Position, 0xFF);
         }
 
-        /// <summary>
-        /// A key terminal (object type 22): its model, the key kind it asks for (the game fills +0x0C with that kind's pieces from 8203C250), how
-        /// close to stand (15, as every PSP terminal), and the switch it turns on: its fence's.
+/// <summary>
+        /// A key terminal (object type 22): its model, the key kind it asks for, how
+        /// close to stand, and the switch it turns on: its fence's.
+        /// The kind byte (+2) is the allocated GAME kind (8203C250 row), not the Level
+        /// Editor number: ImportedMissions.KeysAndReleases remaps every fence to the
+        /// kind it assigned that editor number before ZoneNbl runs. The terminal ctor
+        /// (8211C020) derives its piece list from that byte; the explicit list at
+        /// +0x0C..+0x1B is written anyway so the record is correct either way.
+        /// Reach is the fence's own (the same distance Lobby.TryOpenFence checks on
+        /// the server), not a hardcoded 15: Debug 4cb5bd2 left it at 15f while the
+        /// editor/server used f.Reach (default 30), so the two disagreed.
         /// </summary>
         static void TerminalBody(RelWriter w, Zones.Fence f)
         {
@@ -640,9 +648,9 @@ namespace PsuServer.Data
             w.U8(1);
             w.U16(0);
             w.U16(1);
-            w.F32(15f);
-            // +0x0C..+0x1B: write this key kind's exact piece flags (8 x u16, 0xFFFF unused) so the terminal only accepts its own key
-            int pieceCount = ImportedMissions.PiecesOf(f.Key);
+            w.F32(f.Reach > 0 ? f.Reach : 15f);
+            // +0x0C..+0x1B: this key kind's exact piece flags (8 x u16, 0xFFFF unused)
+            int pieceCount = f.Key >= 0 && f.Key < Zones.KeyKinds ? ImportedMissions.PiecesOf(f.Key) : 0;
             for (int p = 0; p < 8; p++)
                 w.U16(p < pieceCount ? ImportedMissions.PieceFlag(f.Key, p) : 0xFFFF);
             w.U16(f.Flag);                          // +0x1C what it turns on
