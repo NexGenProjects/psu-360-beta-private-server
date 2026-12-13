@@ -235,7 +235,7 @@ namespace PsuServer.Servers
             }
             storage.Save(s.Account);
             SendCardsTo(s);      // the player's own Partner Cards list (their mag's card first), to them only. 0.6.274 dropped it with the others' refresh and the
-            // mag card went (2026-12-05: 'now its not giving partner cards'): the game's 1506 is in QuietCommands, so this is how a player gets the list.
+            // mag card went (creator 2026-12-05: 'now its not giving partner cards'): the game's 1506 is in QuietCommands, so this is how a player gets the list.
             // The others' lists are not refreshed (1501 wipes the game's card table; it was in every frozen stairs batch, 0.6.274).
             Log.Info(s.Conn.Name + " entered " + map.Name + (map.Kind == "room" ? " number " + s.Character.RoomId : "") + " as player " + lid + " of " + (others.Count + 1));
         }
@@ -244,7 +244,7 @@ namespace PsuServer.Servers
         public static void StartZone(Session s, ushort lid, uint gid, bool laterBlock = false)
         {
             uint area = s.AreaNb;
-            int hold = laterBlock ? ZoneStart.BlockHoldMs : ZoneStart.HoldMs;     // block to block a second longer (2026-11-16: so no handshakes are missed)
+            int hold = laterBlock ? ZoneStart.BlockHoldMs : ZoneStart.HoldMs;     // block to block a second longer (creator 2026-11-16: so no handshakes are missed)
             System.Threading.Tasks.Task.Delay(hold).ContinueWith(_ => { lock (s) if (s.AreaNb == area) s.Conn.Send(ZoneStart.Build(lid, gid)); });
         }
 
@@ -396,7 +396,7 @@ namespace PsuServer.Servers
                 var used = a.Player?.Used;
                 bool healing = used != null && ((uint)used.Id == weapon      // using an item reports a hit naming it, or (seen 0.6.87) one from the player on a player with no weapon
                     || weapon == NoWeapon && t.Player != null && (DateTime.UtcNow - a.Player.UsedAt).TotalSeconds < ItemHitSeconds);
-                // 2026-11-12: Resta and Giresta hurt the player they landed on. A player's hit on a player (a technic cast on them) never hurts:
+                // creator 2026-11-12: Resta and Giresta hurt the player they landed on. A player's hit on a player (a technic cast on them) never hurts:
                 // a healing technic cast in the last few seconds heals, up to their full HP; anything else does nothing.
                 bool friendly = !healing && a.Player != null && t.Player != null;
                 var cast = friendly && a.Player.Cast != null && (DateTime.UtcNow - a.Player.CastAt).TotalSeconds < CastHitSeconds ? a.Player.Cast : null;
@@ -572,34 +572,6 @@ namespace PsuServer.Servers
         }
 
         /// <summary>Called as a player moves: the game's own report of a key isn't relied on, being beside one out in the open is enough.</summary>
-/// <summary>
-        /// The one server-side gate for opening a laser fence, used by both ways a
-        /// fence can open: walking up to its terminal (NearKeys, every step) and the
-        /// game's own terminal report (SwitchB, C2S 0404). The sender must stand
-        /// within the fence's Reach of its terminal (XZ, as NearKeys measures), every
-        /// piece of the fence's own key kind in this block must be taken (gone), and
-        /// the fence must not be open already. Anything else is refused here, so a
-        /// client 0404 can never open a fence the server has not verified, and
-        /// NearKeys can never open one for the wrong key. (Debug 238086e guarded
-        /// SwitchB only, with no proximity check and no log; NearKeys was left as a
-        /// second, unguarded opener of the same flag.)
-        /// </summary>
-        bool TryOpenFence(Session s, Zones.Fence f, string how)
-        {
-            var c = s.Character;
-            if (c == null) return false;
-            float reach = f.Reach > 0 ? f.Reach : 15f;
-            if ((c.X - f.TX) * (c.X - f.TX) + (c.Z - f.TZ) * (c.Z - f.TZ) >= reach * reach) return false;
-            lock (gate)
-            {
-                var pieces = Zones.Keys.Where(x => x.Place == map.Id && x.Kind == f.Key).ToList();
-                if (pieces.Count == 0 || pieces.Any(x => !gone.Contains(x.Id)) || !opened.Add("fence " + f.Id)) return false;
-            }
-            Log.Info(c.Name + " opened laser fence " + f.Id + " (key kind " + f.Key + ", switch " + f.Flag + ", via " + how + ")");
-            SetFlag(f.Flag);
-            return true;
-        }
-
         public void NearKeys(Session s)
         {
             var c = s.Character;
@@ -617,9 +589,18 @@ namespace PsuServer.Servers
                 Log.Info(s.Character.Name + " opened the door of " + (ImportedMissions.PiecesOf(k.Kind) > 1 ? "key kind " + k.Kind + " (every piece taken)" : k.Id));
                 SetFlag(k.DoorFlag);
             }
-// laser fences (sheets/laser_fences.json): a player at the fence's terminal
-            // once every piece of its key is taken turns its switch on (TryOpenFence)
-            foreach (var f in Zones.Fences.Where(x => x.Place == map.Id)) TryOpenFence(s, f, "terminal");
+            // laser fences (sheets/laser_fences.json): a player at the fence's terminal once every piece of its key is taken turns its switch on
+            foreach (var f in Zones.Fences.Where(x => x.Place == map.Id))
+            {
+                if ((c.X - f.TX) * (c.X - f.TX) + (c.Z - f.TZ) * (c.Z - f.TZ) >= f.Reach * f.Reach) continue;
+                lock (gate)
+                {
+                    var pieces = Zones.Keys.Where(x => x.Place == map.Id && x.Kind == f.Key).ToList();
+                    if (pieces.Count == 0 || pieces.Any(x => !gone.Contains(x.Id)) || !opened.Add("fence " + f.Id)) continue;
+                }
+                Log.Info(s.Character.Name + " used the terminal of laser fence " + f.Id + ": switch " + f.Flag + " opens it");
+                SetFlag(f.Flag);
+            }
         }
 
         void SetFlag(int flag)
@@ -942,18 +923,18 @@ namespace PsuServer.Servers
             else
             {
                 int chance = BagFile.GrindChance(weapon, material);
-                // no critical success (2026-11-27: 'Remove the critical success since it causes issues for its grind'; grind_rates critical_percent 0)
+                // no critical success (creator 2026-11-27: 'Remove the critical success since it causes issues for its grind'; grind_rates critical_percent 0)
                 success = !GrindAlwaysFails && dice.Next(ChanceOutOf) < chance;
                 if (--material.Count <= 0) c.Items.Remove(material);         // one grinder of the stack (the game takes 1 off, 82359978)
                 if (success) weapon.Grind++;
-                else c.Items.Remove(weapon);            // the beta's rule (2026-11-14): a failed grind breaks the weapon; the game deletes it too
+                else c.Items.Remove(weapon);            // the beta's rule (creator 2026-11-14): a failed grind breaks the weapon; the game deletes it too
                 storage.Save(s.Account);
                 Log.Info(c.Name + " ground " + weapon.Name + " with " + material.Name + " (" + chance / 100.0 + "% chance): "
                     + (success ? "it worked, now +" + weapon.Grind + " (attack +" + BagFile.GrindAtp(weapon) + ", full PP " + BagFile.PpFull(weapon) + ")" : "it failed: the " + weapon.Name + " +" + weapon.Grind + " broke and is gone") + "; one " + material.Name + " used, " + Math.Max(0, material.Count) + " left");
             }
             var block = weapon != null ? BagFile.WireBlock(c, weapon) : new byte[GrindResult.WeaponSize];
             s.Conn.Send(GrindResult.Build(s.Lid, s.Gid, s.Gid, s.Lid, ItemAction.Slot(p), (byte)(success ? 1 : 0), ItemAction.ItemId(p), block));
-            // no reload during the animation (grind_rates bag_refresh_after_grind, 2026-11-27): the game takes the grinder and a broken weapon off by id
+            // no reload during the animation (grind_rates bag_refresh_after_grind, creator 2026-11-27): the game takes the grinder and a broken weapon off by id
             // (82359978) as the server did; only a grind the server refused (answered as a failure, so the game drops items the server kept) gets the saved bag again
             if (why != null || Zones.GrindReloadAfterEvery) BagAfterGrind(s);
         }
@@ -1009,7 +990,7 @@ namespace PsuServer.Servers
             s.Conn.Send(ShopReply.Build(s.Lid, s.Gid, s.Gid, s.Lid, ShopBuy, 0, (byte)count, 0, (uint)index, tail));
             SendMoney(s);
             storage.Save(s.Account);
-            if (Zones.ShopReloadAfter) BagSoon(s, Zones.ShopBagRefreshSeconds);      // off (grind_rates shop_refresh_after, 2026-11-27): the bags follow the same stacking rule
+            if (Zones.ShopReloadAfter) BagSoon(s, Zones.ShopBagRefreshSeconds);      // off (grind_rates shop_refresh_after, creator 2026-11-27): the bags follow the same stacking rule
             Log.Info(s.Character.Name + " bought " + item.Name + " x" + count + " for " + cost + " Meseta");
             Melty.Pass("shop-bought");
         }
@@ -1028,7 +1009,7 @@ namespace PsuServer.Servers
             if (left > 0) GiveBackAtEnd(s, item, left);
             SendMoney(s);
             storage.Save(s.Account);
-            if (Zones.ShopReloadAfter) BagSoon(s, Zones.ShopBagRefreshSeconds);      // off (2026-11-27): what's left came back at the end in both bags
+            if (Zones.ShopReloadAfter) BagSoon(s, Zones.ShopBagRefreshSeconds);      // off (creator 2026-11-27): what's left came back at the end in both bags
             Log.Info(s.Character.Name + " sold " + item.Name + " x" + count + " for " + sell * count + " Meseta");
         }
 
@@ -1348,7 +1329,7 @@ namespace PsuServer.Servers
             storage.SaveMagItems(c, stored);
             storage.Save(s.Account);
             // into the game's bag as a picked-up item arrives (ItemPickReply action 0xB, as GiveItem and PutBack do), no room reload; its Slot asks the
-            // game patch to keep it off the palette (bag_palette.json, 2026-11-27: taken out of the mag, not auto equipped)
+            // game patch to keep it off the palette (bag_palette.json, creator 2026-11-27: taken out of the mag, not auto equipped)
             s.Conn.Send(ItemPickReply.Build(s.Lid, s.Gid, s.Gid, s.Lid, MagActs.NoPaletteSlot, ActToBag, PickOne, 0, block, BagFile.FullDetail((uint)st.Code, st.Name)));
             Log.Info(c.Name + " took " + st.Name + " x" + count + " out of the mag (" + stored.Count + " item(s) left in it)");
             Melty.Pass("mag-taken");
@@ -2468,23 +2449,10 @@ namespace PsuServer.Servers
 
         public void SwitchB(Session s, byte[] p)
         {
-            uint slot = ObjectStateB.Slot(p);
-            int flag = (int)(slot & 0xFFFF);
-            // A fence switch is never taken on the client's word: it goes through the
-            // same server gate as walking up to the terminal (TryOpenFence). A 0404
-            // naming a fence flag from too far away, or without every piece of that
-            // fence's own key, is dropped and logged instead of echoed as 1205.
-            var fence = Zones.Fences.FirstOrDefault(x => x.Place == map.Id && x.Flag == flag);
-            if (fence != null)
-            {
-                if (!TryOpenFence(s, fence, "0404"))
-                    Log.Info((s.Character?.Name ?? s.Conn.Name) + " sent 0404 for laser fence " + fence.Id + " (key kind " + fence.Key + ", switch " + fence.Flag + ") and was refused: not at its terminal with every piece of its key");
-                return;
-            }
             List<Session> all;
             lock (gate) all = players.ToList();
-            foreach (var o in all) o.Conn.Send(ObjectStateBReply.Build(o.Lid, o.Gid, slot, ObjectStateB.Value(p)));
-            foreach (var k in Zones.Keys.Where(x => x.Place == map.Id && x.PieceFlag == (slot & 0xFF))) TakeKey(s, k);
+            foreach (var o in all) o.Conn.Send(ObjectStateBReply.Build(o.Lid, o.Gid, ObjectStateB.Slot(p), ObjectStateB.Value(p)));
+            foreach (var k in Zones.Keys.Where(x => x.Place == map.Id && x.PieceFlag == (ObjectStateB.Slot(p) & 0xFF))) TakeKey(s, k);
         }
 
         /// <summary>The map has loaded: the whole table of object states, without which no spawn in it starts.</summary>
