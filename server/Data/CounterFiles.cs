@@ -24,6 +24,7 @@ namespace PsuServer.Data
             var options = new List<byte>();
             foreach (var g in groups) options.Add(g.Any(m => level >= m.RequiredLevel) ? CanPick : Greyed);
             foreach (var g in groups) foreach (var m in g) options.Add(level >= m.RequiredLevel ? CanPick : Greyed);
+            if ((options.Count & 1) != 0) options.Add(0);   // keep 0C10 option buffer even-byte aligned
             return options.ToArray();
         }
 
@@ -32,7 +33,8 @@ namespace PsuServer.Data
             return missions.GroupBy(m => m.Group).Select(g => g.ToList()).ToList();
         }
 
-        public static byte[] Pack(Counters.Row counter, IList<Counters.Mission> missions)
+        /// <summary>Builds a counter pack (0C06). Optional returnCity wires the home-city warp in table.rel.</summary>
+        public static byte[] Pack(Counters.Row counter, IList<Counters.Mission> missions, (int Quest, int Zone, int Map, int Entry)? returnCity = null, string returnCityName = null)
         {
             var groups = GroupsOf(missions);
             var words = new List<string> { counter.Name, counter.Text };
@@ -71,8 +73,31 @@ namespace PsuServer.Data
             w.U16(counter.CursorY);
             w.U32(0);
             w.U16(0);
-            w.U16(NoText);                      // no city to go back to by name
-            w.U32(0);                           // no warp to the city
+            if (returnCity.HasValue)
+            {
+                int cityNameIdx = NoText;
+                if (!string.IsNullOrEmpty(returnCityName))
+                {
+                    cityNameIdx = words.Count;
+                    words.Add(returnCityName);
+                }
+                w.U16(cityNameIdx);
+                int cityPtrAt = w.Position;
+                w.U32(0);
+                int cityAt = w.Position;
+                var rc = returnCity.Value;
+                w.U32((uint)rc.Quest);
+                w.U16(rc.Zone);
+                w.U16(rc.Map);
+                w.U16(rc.Entry);
+                w.U16(0);
+                w.PatchPtr(cityPtrAt, cityAt);
+            }
+            else
+            {
+                w.U16(NoText);                  // no city to go back to by name
+                w.U32(0);                       // no warp to the city
+            }
 
             files.Add(new NblFile { Name = "table.rel", Data = w.Finish(root), Pointers = w.Pointers });
             files.Add(new NblFile { Name = "text.bin", Data = Text(words) });
@@ -80,7 +105,7 @@ namespace PsuServer.Data
             foreach (var g in groups)
                 foreach (var m in g)
                     files.Add(new NblFile { Name = n++.ToString("D4") + ".nbl", Data = MissionFile(m, counter) });
-            return Nbl.Pack(files);
+            return Nbl.Pack(files, compress: true);
         }
 
         /// <summary>A mission as the list reads it: title, then its orders, then what the player should know, then the place.</summary>
