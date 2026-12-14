@@ -136,24 +136,8 @@ namespace PsuServer.Data
             return files;
         }
 
-        /// <summary>A text file as on the disc: little-endian, turned round by the game as it loads (823E7950). {size, 8, 12, where each line starts}, then the lines.</summary>
-        static byte[] TextBin(List<string> lines)
-        {
-            int first = TextHeader + lines.Count * 4;
-            var strings = lines.Select(l => System.Text.Encoding.Unicode.GetBytes(l + "\0")).ToList();
-            var data = new byte[first + strings.Sum(x => x.Length)];
-            W.U32(data, 0, (uint)data.Length);
-            W.U32(data, 4, TextSections);
-            W.U32(data, 8, TextHeader);
-            int at = first;
-            for (int i = 0; i < strings.Count; i++)
-            {
-                W.U32(data, TextHeader + i * 4, (uint)at);
-                strings[i].CopyTo(data, at);
-                at += strings[i].Length;
-            }
-            return data;
-        }
+        /// <summary>A text file as on the disc: little-endian, 4-byte aligned via shared CounterFiles.Text (823E7950).</summary>
+        static byte[] TextBin(List<string> lines) => CounterFiles.Text(lines);
 
         /// <summary>quest.ynr of a place from the zones sheet. A mission's exit and failure warps lead back to the lobby its door is in.</summary>
         static NblFile PlacesYnr(int questId, QuestLook look)
@@ -980,21 +964,7 @@ namespace PsuServer.Data
 
         static void Be(List<byte> b, uint v) { b.Add((byte)(v >> 24)); b.Add((byte)(v >> 16)); b.Add((byte)(v >> 8)); b.Add((byte)v); }
 
-        /// <summary>PRS with literals only: a control bit 1 before each byte (bits low first, a control byte where the next bit is needed), then 0, 1 and a zero offset to end.</summary>
-        static byte[] Prs(byte[] data)
-        {
-            var o = new List<byte>();
-            int ctrlAt = -1, bit = 8;
-            Action<int> put = v =>
-            {
-                if (bit == 8) { ctrlAt = o.Count; o.Add(0); bit = 0; }
-                if (v != 0) o[ctrlAt] |= (byte)(1 << bit);
-                bit++;
-            };
-            foreach (var b in data) { put(1); o.Add(b); }
-            put(0); put(1);
-            o.Add(0); o.Add(0);
-            return o.ToArray();
-        }
+        /// <summary>Compresses TSB2 script.bin using Nbl.PrsCompress (real LZ77 sliding window instead of literals-only packing).</summary>
+        static byte[] Prs(byte[] data) => Nbl.PrsCompress(data);
     }
 }
