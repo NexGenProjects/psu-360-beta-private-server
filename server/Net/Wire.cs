@@ -90,24 +90,59 @@ namespace PsuServer.Net
         public static string Cmd(byte[] p) { return p.Length >= 6 ? p[4].ToString("X2") + p[5].ToString("X2") : "????"; }
     }
 
-    /// <summary>Splits a TCP stream into packets using the little-endian size at the start of each.</summary>
+    /// <summary>
+    /// Splits a TCP stream into packets using the little-endian size at the start of each.
+    /// Uses a reusable byte[] offset buffer instead of List&lt;byte&gt;.RemoveRange to eliminate O(N) shifts under 1,000-sim load.
+    /// </summary>
     public sealed class Framer
     {
-        readonly List<byte> buf = new List<byte>();
         public const int MaxPacket = 0x8000;
+        byte[] buf = new byte[0x10000];
+        int head, tail;
 
         public IEnumerable<byte[]> Push(byte[] data, int count)
         {
-            for (int i = 0; i < count; i++) buf.Add(data[i]);
-            while (buf.Count >= 8)
+            if (count <= 0) yield break;
+            EnsureSpace(count);
+            Buffer.BlockCopy(data, 0, buf, tail, count);
+            tail += count;
+
+            while (tail - head >= 8)
             {
-                int size = buf[0] | buf[1] << 8 | buf[2] << 16 | buf[3] << 24;
-                if (size < 8 || size > MaxPacket) throw new InvalidOperationException("bad packet size " + size);
-                if (buf.Count < size) yield break;
-                var p = buf.GetRange(0, size).ToArray();
-                buf.RemoveRange(0, size);
+                int size = buf[head] | (buf[head + 1] << 8) | (buf[head + 2] << 16) | (buf[head + 3] << 24);
+                if (size < 8 || size > MaxPacket)
+                    throw new InvalidOperationException("bad packet size " + size);
+                if (tail - head < size)
+                    break;
+                var p = new byte[size];
+                Buffer.BlockCopy(buf, head, p, 0, size);
+                head += size;
+                if (head == tail) head = tail = 0;
                 yield return p;
             }
+        }
+
+        void EnsureSpace(int incoming)
+        {
+            int unread = tail - head;
+            if (unread == 0) head = tail = 0;
+            if (buf.Length - tail >= incoming) return;
+
+            // Compact unread bytes to index 0 before allocating a larger backing array.
+            if (head > 0 && buf.Length - unread >= incoming)
+            {
+                Buffer.BlockCopy(buf, head, buf, 0, unread);
+                head = 0;
+                tail = unread;
+                return;
+            }
+
+            int nextCap = Math.Max(buf.Length * 2, unread + incoming);
+            var bigger = new byte[nextCap];
+            if (unread > 0) Buffer.BlockCopy(buf, head, bigger, 0, unread);
+            buf = bigger;
+            head = 0;
+            tail = unread;
         }
     }
 
