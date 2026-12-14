@@ -67,14 +67,35 @@ namespace PsuServer.Data
         static void Be32(byte[] b, int off, uint v) { b[off] = (byte)(v >> 24); b[off + 1] = (byte)(v >> 16); b[off + 2] = (byte)(v >> 8); b[off + 3] = (byte)v; }
         static uint ReadBe32(byte[] b, int off) { return (uint)(b[off] << 24 | b[off + 1] << 16 | b[off + 2] << 8 | b[off + 3]); }
 
-        static string Ident(string name)
+        static string Ident(string name, bool modelTags)
         {
             string ext = Path.GetExtension(name).ToLowerInvariant();
+            if (modelTags && (ext == ".yna" || ext == ".ynt" || ext == ".ynj")) return ext.Substring(1).ToUpperInvariant() + "\0";
             return ext == ".rel" ? "REL\0" : ext == ".ynr" ? "YNR\0" : "STD\0";
         }
 
-        public static byte[] Pack(IList<NblFile> files)
+        /// <summary>modelTags (added 2026-12-10): tags .yna/.ynt/.ynj records YNA/YNT/YNJ with their NYIF sub-header, as the
+        /// beta's weapon model archives have them (xf_ItemWeaponAll.afs); the archive entry factory 82600CF0 picks the class by that tag, and a
+        /// STD record stays raw bytes, so a weapon model packed with STD never builds its shape. Other files (a PSP .ynm or .ynv) stay STD.</summary>
+        public static byte[] Pack(IList<NblFile> files, bool modelTags = false)
         {
+// Pack validation (fail fast): the entry name field is 0x20 bytes at +0x10
+            // (the record's pos/size follow at +0x30), and the game finds records by
+            // name with no fallback (821CBE40), so a long, missing or repeated name
+            // must stop the pack here instead of corrupting the archive silently.
+            var seenNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var f in files)
+            {
+                if (f == null || string.IsNullOrEmpty(f.Name) || f.Data == null)
+                    throw new InvalidDataException("Nbl.Pack: a file with no name or no data");
+                if (f.Name.Length > 0x1F)
+                    throw new InvalidDataException("Nbl.Pack: file name \"" + f.Name + "\" is " + f.Name.Length + " chars: at most 31 fit the entry");
+                if (!seenNames.Add(f.Name))
+                    throw new InvalidDataException("Nbl.Pack: two files named \"" + f.Name + "\": the game would only ever find the first");
+                foreach (int at in f.Pointers)
+                    if (at < 0 || at + 4 > f.Data.Length)
+                        throw new InvalidDataException("Nbl.Pack: \"" + f.Name + "\" has a pointer at " + at + " outside its " + f.Data.Length + " bytes");
+            }
             int headerLen = HeaderSize + EntrySize * files.Count;
             int bodySize = 0, nameBytes = 0;
             var pos = new int[files.Count];
@@ -99,14 +120,14 @@ namespace PsuServer.Data
                     pointers.Add((uint)(pos[i] + at));
                 }
                 int e = HeaderSize + EntrySize * i;
-                Encoding.ASCII.GetBytes(Ident(f.Name)).CopyTo(header, e);
+                Encoding.ASCII.GetBytes(Ident(f.Name, modelTags)).CopyTo(header, e);
                 if (i + 1 < files.Count) header[e + 4] = EntrySize;     // little-endian in the file; the last entry has 0 like the disc's
                 Encoding.ASCII.GetBytes(f.Name).CopyTo(header, e + 0x10);
                 Be32(header, e + 0x30, (uint)pos[i]);
                 Be32(header, e + 0x34, (uint)f.Data.Length);
                 Be32(header, e + 0x38, (uint)ptrStart);
                 Be32(header, e + 0x3C, (uint)(f.Pointers.Count * 4));
-                if (Ident(f.Name) != "STD\0")
+                if (Ident(f.Name, modelTags) != "STD\0")
                 {
                     int s = e + 0x40;
                     Encoding.ASCII.GetBytes("NYIF").CopyTo(header, s);
