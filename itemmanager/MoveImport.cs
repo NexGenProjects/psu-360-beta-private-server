@@ -10,7 +10,7 @@ using PsuServer.Data;
 namespace ItemManager
 {
     /// <summary>
-    /// The PSP's player moves into the game (creator 2026-12-06: 'when we import the weapons it also imports the animation from the other game as well
+    /// The PSP's player moves into the game (added 2026-12-06: 'when we import the weapons it also imports the animation from the other game as well
     /// same for photon arts too', 'theres a dlc called PSP do that one only for right now'). Moves belong to a weapon type: the game's are
     /// DATA/xf_PlyMotActDat.afs (NN_..._M / _W / _C, .ynm), the PSP DLC's are DATA/DLC-PSP/594_01_DK_SWORD_M/NN_*.nbl, .nom, which nothing converted.
     ///
@@ -40,6 +40,7 @@ namespace ItemManager
         static List<(int Frame, double[] Q)> RotationKeys(byte[] d, int s)
         {
             var keys = new List<(int, double[])>(); double[] prev = null; int o = s;
+            if (o < 0) return keys;
             while (o + 2 <= d.Length)
             {
                 int fr = d[o], fl = d[o + 1]; o += 2;
@@ -47,11 +48,17 @@ namespace ItemManager
                 if ((fl & 0x80) != 0) q = prev;
                 else if ((fl & 0x40) != 0)
                 {
+                    if (o + 4 > d.Length) break;
                     q = new double[] { 0, 0, 0, Half(U16(d, o + 2), 31) };
                     q[(fl & 0x30) == 0x20 ? 1 : (fl & 0x30) == 0x30 ? 2 : 0] = Half(U16(d, o), 31);
                     o += 4;
                 }
-                else { q = new double[] { Half(U16(d, o), 31), Half(U16(d, o + 2), 31), Half(U16(d, o + 4), 31), Half(U16(d, o + 6), 31) }; o += 8; }
+                else
+                {
+                    if (o + 8 > d.Length) break;
+                    q = new double[] { Half(U16(d, o), 31), Half(U16(d, o + 2), 31), Half(U16(d, o + 4), 31), Half(U16(d, o + 6), 31) };
+                    o += 8;
+                }
                 if (q != null) { keys.Add((fr, q)); prev = q; }
                 if ((fl & 0x08) != 0) break;
             }
@@ -61,12 +68,19 @@ namespace ItemManager
         static List<(int Frame, float V)> PositionKeys(byte[] d, int s)
         {
             var keys = new List<(int, float)>(); float? prev = null; int o = s;
+            if (o < 0) return keys;
             while (o + 2 <= d.Length)
             {
                 int fr = d[o], fl = d[o + 1]; o += 2;
                 float? v = null;
                 if ((fl & 0x80) != 0) v = prev;
-                else { v = Half(U16(d, o), 16); o += (fl & 0x40) != 0 ? 6 : 2; }
+                else
+                {
+                    int need = (fl & 0x40) != 0 ? 6 : 2;
+                    if (o + need > d.Length) break;
+                    v = Half(U16(d, o), 16);
+                    o += need;
+                }
                 if (v != null) { keys.Add((fr, v.Value)); prev = v; }
                 if ((fl & 0x20) != 0) break;
             }
@@ -142,20 +156,33 @@ namespace ItemManager
 
         // ---- which archives pair up
 
-        /// <summary>The PSP DLC's move archives (the catalog's .../NN_*_M|W|C.nbl in its 594 group), by file name.</summary>
+        /// <summary>
+        /// The PSP DLC's move archives (NN_*_M|W|C.nbl containing .nom files), by file name.
+        /// Scans DATA/DLC-PSP first, then DATA/DLC-PSP2 (Portable 2 / Infinity) if present so newer PA move sets override/extend PSP1.
+        /// </summary>
         public static Dictionary<string, string> PspArchives(string game)
         {
             var found = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            string catalog = Items.PspCatalog(game);
-            if (catalog == null) return found;
-            var root = (Dictionary<string, object>)new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.DeserializeObject(File.ReadAllText(catalog));
-            foreach (Dictionary<string, object> f in (object[])root["files"])
+            var catalogs = new List<string>();
+            string psp1 = Items.PspCatalog(game);
+            if (psp1 != null) catalogs.Add(psp1);
+            string dataDir = Importer.Data(game);
+            if (dataDir != null)
             {
-                string rel = System.Convert.ToString(f["path"]), name = rel.Substring(rel.LastIndexOf('/') + 1);
-                if (!System.Text.RegularExpressions.Regex.IsMatch(name, @"^\d\d_(DK|MK|DG|SG|DT|MT)_.*\.nbl$")) continue;
-                if (!(f.TryGetValue("inside", out var ins) && ins is object[] inside && inside.Any(x => System.Convert.ToString(x).EndsWith(".nom")))) continue;
-                string path = Path.Combine(Path.GetDirectoryName(catalog), rel.Replace('/', Path.DirectorySeparatorChar));
-                if (File.Exists(path)) found[name] = path;
+                string psp2 = Path.Combine(dataDir, "DLC-PSP2", "catalog.json");
+                if (File.Exists(psp2) && !catalogs.Contains(psp2)) catalogs.Add(psp2);
+            }
+            foreach (string catalog in catalogs)
+            {
+                var root = (Dictionary<string, object>)new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.DeserializeObject(File.ReadAllText(catalog));
+                foreach (Dictionary<string, object> f in (object[])root["files"])
+                {
+                    string rel = System.Convert.ToString(f["path"]), name = rel.Substring(rel.LastIndexOf('/') + 1);
+                    if (!System.Text.RegularExpressions.Regex.IsMatch(name, @"^\d\d_(DK|MK|DG|SG|DT|MT)_.*\.nbl$")) continue;
+                    if (!(f.TryGetValue("inside", out var ins) && ins is object[] inside && inside.Any(x => System.Convert.ToString(x).EndsWith(".nom")))) continue;
+                    string path = Path.Combine(Path.GetDirectoryName(catalog), rel.Replace('/', Path.DirectorySeparatorChar));
+                    if (File.Exists(path)) found[name] = path;
+                }
             }
             return found;
         }
@@ -209,7 +236,7 @@ namespace ItemManager
                 var files = Importer.ReadNbl(b);
                 var pspFiles = Importer.ReadNbl(File.ReadAllBytes(psp));
                 foreach (var n in wanted) files.Add(Convert(n, pspFiles.First(f => f.Name == n).Data));
-                afsBytes = Importer.ReplaceAfsEntry(afsBytes, entry, PsuServer.Data.Nbl.Pack(files));
+                afsBytes = Importer.ReplaceAfsEntry(afsBytes, entry, PsuServer.Data.Nbl.Pack(files, compress: true));
             }
             File.WriteAllBytes(Path.Combine(data, MovesAfs), afsBytes);
             return missing.Count + " move(s) added from the PSP DLC: " + string.Join(", ", missing.Select(m => Path.GetFileNameWithoutExtension(m.Name)).Distinct().Take(8)) + (missing.Count > 8 ? " ..." : "");
