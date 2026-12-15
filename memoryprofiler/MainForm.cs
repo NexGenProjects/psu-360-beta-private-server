@@ -29,6 +29,7 @@ namespace MemoryProfiler
         readonly Label status = new Label { AutoSize = true, Padding = new Padding(8, 6, 0, 0) };
         readonly TextBox details = new TextBox { Dock = DockStyle.Top, Height = 150, Multiline = true, ReadOnly = true, Font = new Font("Consolas", 9f), ScrollBars = ScrollBars.Vertical };
         readonly HexView hex = new HexView { Dock = DockStyle.Fill };
+        readonly DetailView detail = new DetailView { Dock = DockStyle.Fill };      // the Detailed view tab (added 2026-12-15)
         readonly Timer refresh = new Timer(), marker = new Timer();
         readonly Walker walker = new Walker();
         readonly Highlight highlight = new Highlight();
@@ -48,6 +49,8 @@ namespace MemoryProfiler
             rate.SelectedIndexChanged += (s, e) => SetRate();
             size.Items.AddRange(new object[] { "0x100", "0x200", "0x400", "0x1000" }); size.SelectedIndex = 1;
             size.SelectedIndexChanged += (s, e) => hex.Length = Convert.ToInt32((string)size.SelectedItem, 16);
+            detail.Describe = Describe;
+            detail.WordClicked += v => { if (byAddr.ContainsKey(v)) Select(v, true); };
             hex.Length = 0x200;
             filter.TextChanged += (s, e) => ApplyFilter();
             var go = new Button { Text = "Go", Width = 40 };
@@ -62,7 +65,11 @@ namespace MemoryProfiler
                 new Label { Text = "Address:", AutoSize = true, Padding = new Padding(8, 6, 0, 0) }, address, go, new Label { Text = "Show:", AutoSize = true, Padding = new Padding(8, 6, 0, 0) }, size, mark, clear, status });
             var split = new SplitContainer { Dock = DockStyle.Fill, SplitterDistance = 760 };
             split.Panel1.Controls.Add(list);
-            split.Panel2.Controls.Add(hex);
+            var tabs = new TabControl { Dock = DockStyle.Fill };
+            var hexTab = new TabPage("Hex view"); hexTab.Controls.Add(hex);
+            var detailTab = new TabPage("Detailed view"); detailTab.Controls.Add(detail);
+            tabs.TabPages.Add(hexTab); tabs.TabPages.Add(detailTab);
+            split.Panel2.Controls.Add(tabs);
             split.Panel2.Controls.Add(details);
             Controls.Add(split);
             Controls.Add(bar);
@@ -116,7 +123,7 @@ namespace MemoryProfiler
 
         void Select(uint a, bool scroll)
         {
-            if (a != selected) { highlight.Clear(game); hex.Reset(); }
+            if (a != selected) { highlight.Clear(game); hex.Reset(); detail.Reset(); }
             selected = a;
             if (scroll)
             {
@@ -131,7 +138,9 @@ namespace MemoryProfiler
         void RefreshSelected()
         {
             if (game == null || selected == 0) return;
-            hex.Show(selected, game.Read(selected, hex.Length));
+            var bytes = game.Read(selected, hex.Length);
+            hex.Show(selected, bytes);
+            detail.Show(selected, bytes);
             byAddr.TryGetValue(selected, out var t);
             if (t == null) { details.Text = "Address " + selected.ToString("X8") + " (not an object of the task tree)"; return; }
             var parent = byAddr.TryGetValue(t.Parent, out var p) ? p.Class + " " + p.Addr.ToString("X8") : t.Parent.ToString("X8");
@@ -141,6 +150,30 @@ namespace MemoryProfiler
                 + (t.HasPos ? string.Format("Position {0:0.00}, {1:0.00}, {2:0.00}", t.X, t.Y, t.Z) : "No position (not a placed thing)") + Environment.NewLine
                 + (mark.Checked ? (highlight.On ? "Highlighted in the game (yellow reticle)." : t.HasPos ? "Not highlighted: " + (highlight.Why.Length > 0 ? highlight.Why : "waiting") : "") : "") + Environment.NewLine
                 + "Red bytes changed since the last refresh. Click a word that points at another object to jump to it.";
+        }
+
+        /// <summary>What a 32-bit value points at, for the Detailed view: an object of the tree, a class's vtable, code or data in the game's program, a string.</summary>
+        string Describe(uint v)
+        {
+            if (v == 0) return "";
+            if (byAddr.TryGetValue(v, out var t)) return "-> " + t.Class + (t.Name != null && t.Name != t.Class ? " \"" + t.Name + "\"" : "") + " (click to go)";
+            if (game == null) return "";
+            if (v >= 0x82000000 && v < 0x83000000)
+            {
+                var cls = walker.ClassOf(game, v);
+                if (cls != null) return "-> vtable of " + cls;
+                var str = game.CStr(v, 48);
+                return str != null && str.Length >= 3 ? "-> \"" + str + "\" (game data)" : "-> game code/data";
+            }
+            if (v >= 0x40000000 && v < 0xA0000000)
+            {
+                var str = game.CStr(v, 48);
+                if (str != null && str.Length >= 3) return "-> \"" + str + "\"";
+                var vt = game.U32(v);
+                var cls = vt != 0 ? walker.ClassOf(game, vt) : null;
+                if (cls != null) return "-> a " + cls + " (not in the tree)";
+            }
+            return "";
         }
 
         void KeepMark()
@@ -154,6 +187,75 @@ namespace MemoryProfiler
             float x = GameMemory.BeF32(b, at), y = GameMemory.BeF32(b, at + 4), z = GameMemory.BeF32(b, at + 8);
             if (Math.Abs(x - t.X) > 0.01 || Math.Abs(y - t.Y) > 0.01 || Math.Abs(z - t.Z) > 0.01) { if (Math.Abs(t.X) < 1e7) { t.X = x; t.Y = y; t.Z = z; } }
             highlight.Show(game, t.X, t.Y, t.Z);
+        }
+    }
+
+    /// <summary>
+    /// The Detailed view (added 2026-12-15: 'another view in the profiler called detailed view which shows the hex numbers and the byte data'): the memory
+    /// a 4-byte word a row: offset, address, its bytes in hex, and what they read as (u32, s32, the two u16, float, text) and point at. A row whose
+    /// value changed since the last read is red (then orange); clicking a row whose value is an object selects it.
+    /// </summary>
+    sealed class DetailView : ListView
+    {
+        byte[] now;
+        DateTime[] changedAt;
+        uint at;
+        public Func<uint, string> Describe = v => "";
+        public event Action<uint> WordClicked;
+        readonly Dictionary<int, string> described = new Dictionary<int, string>();
+
+        public DetailView()
+        {
+            View = View.Details; FullRowSelect = true; VirtualMode = true; MultiSelect = false; HideSelection = false; Font = new Font("Consolas", 9f);
+            foreach (var c in new[] { ("Offset", 60), ("Address", 85), ("Bytes", 100), ("Hex", 80), ("Unsigned", 95), ("Signed", 95), ("Hi / lo u16", 100), ("Float", 95), ("Text", 50), ("Points to", 330) }) Columns.Add(c.Item1, c.Item2);
+            RetrieveVirtualItem += (s, e) => e.Item = Row(e.ItemIndex);
+            ItemActivate += (s, e) => Pick();
+            MouseClick += (s, e) => Pick();
+        }
+
+        void Pick()
+        {
+            if (SelectedIndices.Count == 0 || now == null) return;
+            int o = SelectedIndices[0] * 4;
+            if (o + 4 <= now.Length) WordClicked?.Invoke(GameMemory.Be32(now, o));
+        }
+
+        public void Reset() { now = null; changedAt = null; described.Clear(); VirtualListSize = 0; }
+
+        public void Show(uint address, byte[] data)
+        {
+            if (address != at) Reset();
+            at = address;
+            if (data != null)
+            {
+                if (changedAt == null || changedAt.Length != data.Length / 4) changedAt = new DateTime[data.Length / 4];
+                if (now != null && now.Length == data.Length)
+                    for (int w = 0; w < data.Length / 4; w++)
+                        if (GameMemory.Be32(now, w * 4) != GameMemory.Be32(data, w * 4)) { changedAt[w] = DateTime.UtcNow; described.Remove(w); }
+            }
+            now = data;
+            int rows = now == null ? 0 : now.Length / 4;
+            if (VirtualListSize != rows) VirtualListSize = rows;
+            Invalidate();
+        }
+
+        ListViewItem Row(int w)
+        {
+            int o = w * 4;
+            if (now == null || o + 4 > now.Length) return new ListViewItem(new[] { "", "", "", "", "", "", "", "", "", "" });
+            uint v = GameMemory.Be32(now, o);
+            float f = GameMemory.BeF32(now, o);
+            var text = new string(now.Skip(o).Take(4).Select(b => b >= 32 && b < 127 ? (char)b : '.').ToArray());
+            if (!described.TryGetValue(w, out var points)) described[w] = points = Describe(v);
+            var item = new ListViewItem(new[] {
+                "+" + o.ToString("X3"), (at + (uint)o).ToString("X8"),
+                string.Join(" ", now.Skip(o).Take(4).Select(b => b.ToString("X2"))), v.ToString("X8"), v.ToString(), ((int)v).ToString(),
+                (v >> 16).ToString() + " / " + (v & 0xFFFF).ToString(),
+                float.IsNaN(f) || float.IsInfinity(f) || (Math.Abs(f) < 1e-6 && f != 0) || Math.Abs(f) > 1e9 ? "" : f.ToString("0.####"),
+                text, points });
+            var age = changedAt == null ? 99 : (DateTime.UtcNow - changedAt[w]).TotalSeconds;
+            item.ForeColor = age < 1.5 ? Color.Red : age < 5 ? Color.DarkOrange : points.Contains("(click to go)") ? Color.RoyalBlue : Color.Black;
+            return item;
         }
     }
 
