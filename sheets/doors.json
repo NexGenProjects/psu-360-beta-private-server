@@ -309,6 +309,54 @@
    "source": "creator 2026-11-14: 'The last position I was in turn that into a mission counter for me to add missions too please': last spot in the Transfer Terminal (-572.5, 0, 12.2) facing 270 (server.log 19:17:30, MongoDB dir 269.5)"
   },
   {
+   "id": "door-kego-clearing-counter",
+   "place": "kego-clearing",
+   "pos": [
+    -240.3,
+    0.2,
+    -612.0
+   ],
+   "rot": [
+    0.0,
+    178.5,
+    0.0
+   ],
+   "counter": 70,
+   "entry": 1,
+   "anim": 2,
+   "box": [
+    10.0,
+    80.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    15.0,
+    0.0,
+    100.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "back": [
+    -240.3,
+    0.0,
+    -572.0
+   ],
+   "back_dir": 358.5,
+   "only": "always",
+   "purpose": "Where the player stood in Kego Clearing's north path, entered walking north (up the path, past its door): mission counter 70; leaving it puts them 40 back, facing the clearing",
+   "source": "request 2026-12-11: 'Last position I was in maske it a mission counter and put a door behind me that opens when you get close.' Last spot in Kego Clearing (server.log 02:25:43 0514: (-240.3, 0.18, -612.0) facing 178.5, in the north path facing up it, away from the clearing); added 2026-12-11 as the Transfer Terminal's counter door; collision.ynr floor y 0.18 there, 0.04 at the back spot"
+  },
+  {
    "id": "door-neudaiz-counter",
    "place": "neudaiz-1",
    "pos": [

@@ -665,13 +665,26 @@ for r in moves['rows']:
     for part, col in enumerate(('head', 'body', 'tail')):
         if r[col] != 255 and not any(m['boss'] == r['boss'] and m['part'] == part and m['index'] == r[col] for m in motions['rows']):
             problems.append('boss_moves / %s / %s: motion list %d is not in boss_motions' % (r['id'], col, r[col]))
+gmoves, gforms = load('gyaos_moves.json'), load('gyaos_forms.json')      # Gyaos-style bosses (added 2026-12-11, Onmagoug)
+check_columns(gmoves, 'gyaos_moves')
+check_columns(gforms, 'gyaos_forms')
 for b in bosses['rows']:
-    if not any(m['boss'] == b['id'] and m['group'] == 0 for m in moves['rows']):
+    if b['style'] not in ('dragon', 'gyaos'):
+        problems.append('bosses / %s / style: dragon or gyaos' % b['id'])
+    elif b['style'] == 'dragon' and not any(m['boss'] == b['id'] and m['group'] == 0 for m in moves['rows']):
         problems.append('bosses / %s: no boss_moves in group 0, so it would never attack' % b['id'])
+    elif b['style'] == 'gyaos':
+        form = next((f for f in gforms['rows'] if f['boss'] == b['id'] and f['form'] == b['form']), None)
+        if form is None:
+            problems.append('bosses / %s / form: no gyaos_forms row for form %s' % (b['id'], b['form']))
+        elif not any(m['boss'] == b['id'] and m['form'] == b['form'] and m['group'] == form['first_group'] for m in gmoves['rows']):
+            problems.append('bosses / %s: no gyaos_moves in its first group %s, so it would never attack' % (b['id'], form['first_group']))
+        elif len(form['points']) == 0 or any(len(x) != 3 for x in form['points']) or len(form['arena_data']) != 8:
+            problems.append('bosses / %s: its gyaos_forms arena needs 8 numbers and points of x, y, z' % b['id'])
     if not b['hit_ids'][0] <= b['hit_ids'][1]:
         problems.append('bosses / %s / hit_ids: [first, last]' % b['id'])
 for r in bosses['rows']:
-    if r['place'] not in places:
+    if r['place'] not in places and not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*-[0-9]+', r['place']):      # or a Level Editor mission's block: "<mission slug>-<block>" (added 2026-12-11)
         problems.append('bosses / %s / place: "%s" is not a zones row' % (r['id'], r['place']))
     if not 0 <= r['boss'] <= 10:
         problems.append('bosses / %s / boss: %s is not a row of the boss table (0-10)' % (r['id'], r['boss']))
@@ -684,6 +697,15 @@ for r in bosses['rows']:
             problems.append('bosses / %s / %s: a map flag is under 0x100 (65535 for none)' % (r['id'], c))
     if any(s['place'] == r['place'] and s['slot'] <= r['slot'] + 1 < s['slot'] + 48 for s in load('spawns.json')['rows']):
         problems.append('bosses / %s / slot: overlaps the numbers of a spawn' % r['id'])
+trans = load('transporters.json')      # party teleporters (added 2026-12-12)
+check_columns(trans, 'transporters')
+for r in trans['rows']:
+    if r['place'] not in places and not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*-[0-9]+', r['place']):
+        problems.append('transporters / %s / place: "%s" is not a zones row or a mission block' % (r['id'], r['place']))
+    if r['model'] not in (0, 1):
+        problems.append('transporters / %s / model: 0 (Parum) or 1 (Neudaiz)' % r['id'])
+    if r['place'] in places and not any(d['id'] == r['door'] and d['place'] == r['place'] for d in load('block_doors.json')['rows']):
+        problems.append('transporters / %s / door: "%s" is not a block door of its place' % (r['id'], r['door']))
 keys = load('keys.json')
 check_columns(keys, 'keys')
 # The client's key table has fixed kind ranges. Show flags must stay between the fence and box flags.
@@ -719,7 +741,9 @@ for name in ('map_doors', 'starter_gear', 'enemy_drops', 'box_drops', 'mission_r
 for r in load('map_doors.json')['rows']:
     if r['place'] not in places:
         problems.append('map_doors / %s / place: "%s" is not a zones row' % (r['id'], r['place']))
-    if r['model'] not in (0, 2, 13):
+    dfile = next((z['file'] for z in load('zones.json')['rows'] if z['id'] == r['place']), '')
+    door_models = (0, 2, 13) + ((4,) if '_cy91' in dfile or '_sk0' in dfile else ())      # obj_param 600 + model; the red-leaf maps (cy9100, sk0101) have 604 ob_dxx_sk0_door01 (added 2026-12-11)
+    if r['model'] not in door_models:
         problems.append('map_doors / %s / model: %s has no row in the map' % (r['id'], r['model']))
 gear = load('starter_gear.json')['rows']
 if len(gear) > 60:

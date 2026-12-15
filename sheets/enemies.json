@@ -385,6 +385,30 @@
       "element": "none",
       "element_percent": 0,
       "source": "creator 2026-11-16: 'import the enemy types for the new mission made called Mizuraki Devastation ... imported from the beta xbox 360 files only'. EnemyLevelBaseParam.ynr level 1 x ParamGoshin.ynr rates (su_en_goshin.nbl pos 0x41C0); EnemyText_AE kind 32; EnemyLVTable row 40 (Goshin at every level). element: none (not in the beta's files)"
+    },
+    {
+      "id": "tengohg",
+      "name": "Tengohg",
+      "row": 56,
+      "kind": 46,
+      "hp": 140,
+      "atp": 67,
+      "dfp": 16,
+      "ata": 18,
+      "evp": 16,
+      "luck": 100,
+      "exp": 33,
+      "atp_low": 0.9,
+      "hp_rate": 2.0,
+      "atp_rate": 1.5,
+      "dfp_rate": 1.2,
+      "ata_rate": 0.9,
+      "evp_rate": 0.8,
+      "luck_rate": 1.0,
+      "exp_rate": 4.2,
+      "element": "none",
+      "element_percent": 0,
+      "source": "request 2026-12-11: 'going to the mission called demons abive. There is a new enemy type we are trying to spawn at enemies b1-fight-2. The enemys we want to spawn there is called Tengohg in the game files. Can you set them up?'; added 2026-12-11. EnemyLevelBaseParam.ynr level 1 x ParamTengohg.ynr rates (su_en_pter_a_gyaos_new1.nbl pos 0x66A0, the beta's own DATA; maths of scratch14/newenemies.py, which reproduces Olgohmon's row); EnemyText_AE kind 46; EnemyLVTable row 56 (Tengohg at every level). element: none (not in the beta's files)"
     }
   ]
 }

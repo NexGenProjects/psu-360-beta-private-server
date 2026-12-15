@@ -119,6 +119,23 @@
    "source": "creator 2026-11-15: 'Last position I was in make it a mission counter for neudaiz missions' (MATTHEW in Neudaiz at (-214.5, 4.2, -14.2), facing 279.6, walking west); counter 4 = Neudaiz Flyerbase in the original server's list (ref/egs priv/counters/README); background 3 = xf_DC_map_newdyz in the game's planet art table at 82740EB8 (colony, palm, motwob, newdyz)"
   },
   {
+   "id": "kego-clearing-counter",
+   "counter": 70,
+   "city": "Neudaiz",
+   "missions_from": 70,
+   "open": false,
+   "list": "missions",
+   "name": "Kego Clearing\nMission Counter",
+   "text": "Missions from\nKego Clearing.",
+   "background": 3,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "Kego Clearing's mission counter, where the player stood in the clearing's north path; Level Editor missions put on counter 70 show here",
+   "source": "request 2026-12-11: 'Last position I was in maske it a mission counter and put a door behind me that opens when you get close.' Last spot in Kego Clearing (server.log 02:25:43 0514: (-240.3, 0.18, -612.0) facing 178.5, in the north path facing up it, away from the clearing); added 2026-12-11. Counter 70 = Neudaiz Mizuraki (entry 0) in the original server's list (ref/egs priv/counters/README), as Raffon Field Base is 30; background 3 = Neudaiz's planet art"
+  },
+  {
    "id": "space-docks",
    "counter": 1,
    "city": "Clyez City",

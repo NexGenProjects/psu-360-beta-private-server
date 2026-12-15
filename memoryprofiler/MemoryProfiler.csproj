@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>Memory Profiler</AssemblyName>
+    <RootNamespace>MemoryProfiler</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>PSU Memory Profiler</Product>
+    <Nullable>disable</Nullable>
+    <DebugType>none</DebugType>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <Compile Include="Generated\*.cs" />
+  </ItemGroup>
+</Project>

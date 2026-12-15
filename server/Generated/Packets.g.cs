@@ -1024,12 +1024,12 @@ namespace PsuServer.Generated
         }
     }
 
-    /// <summary>party-place (100E S2C, static). Client handler 82206880. Where a party member is. CounterKind 1 with Counter = this counter is what 82207F90 asks of the leader. +0x2D is the member's slot: 82206880 writes the place into that slot (+0xD0..+0xE8), and the counter reads the leader's (82207F90). 1005 clears every slot's place, so places go out again after it</summary>
+    /// <summary>party-place (100E S2C, static). Client handler 82206880. Where a party member is. CounterKind 1 with Counter = this counter is what 82207F90 asks of the leader. +0x2D is the member's slot: 82206880 writes the place into that slot (+0xD0..+0xE8), and the counter reads the leader's (82207F90). 1005 clears every slot's place, so places go out again after it +0x78 u32 (added 2026-12-12): the member's lid in the receiver's block, FFFFFFFF when elsewhere (handler 82206880 copies it to the party record +0xE0: the party teleporter lists and counts members by it; 0 read every member as lid 0).</summary>
     public static class PartyPlace
     {
         public const byte Category = 0x10, Sub = 0x0E, Channel = 3;
         public const int Size = 132;
-        public static byte[] Build(uint destGid, byte slot, ushort zone, ushort map, ushort entry, uint quest, string place, uint counter, byte counterKind)
+        public static byte[] Build(uint destGid, byte slot, ushort zone, ushort map, ushort entry, uint quest, string place, uint memberLid, uint counter, byte counterKind)
         {
             var p = W.New(Size, Category, Sub, Channel);
             W.U16(p, 0x8, (ushort)(0xFFFF));
@@ -1042,6 +1042,7 @@ namespace PsuServer.Generated
             W.U16(p, 0x32, (ushort)(entry));
             W.U32(p, 0x34, (uint)(quest));
             W.Utf16(p, 0x38, place, 64);
+            W.U32(p, 0x78, (uint)(memberLid));
             W.U32(p, 0x7C, (uint)(counter));
             W.U8(p, 0x80, (byte)(counterKind));
             return p;
@@ -1174,6 +1175,22 @@ namespace PsuServer.Generated
             W.U16(p, 0x2C, (ushort)(slot));
             W.U16(p, 0x2E, (ushort)(0));
             W.U32(p, 0x30, (uint)(value));
+            return p;
+        }
+    }
+
+    /// <summary>transporter-go (1215 S2C, decomp). Client handler 82111410. The party teleporter (TObjBossTransporter, set object 0x30) sends this player on: +0x2C u8 the warp number (under 0x80), the row of the quest file's warp table {FFFFFFFF, this zone, this map, number} - the handler plays sound 0x40FB0051 and makes the mission manager call a block door makes (vt+0x18 = 82307160(number, 0)), so the game walks into the next block and sends 0807 as through a door. The offline server (823C7AA0 / builder 823C6168) sends it to each player whose bit was in the teleporter's mark word when it went. added 2026-12-12 for the party teleporter (request: 'for block 3. There should be a big teleporter instead of the next door into the 4th block.. The teleporter waits for the whole party to be there first with a prompth then once the whole party is there then it teleports them to the next block.'); ~/psu-work/scratch_bwarp/spec.md</summary>
+    public static class TransporterGo
+    {
+        public const byte Category = 0x12, Sub = 0x15, Channel = 3;
+        public const int Size = 52;
+        public static byte[] Build(ushort lid, uint destGid, byte number)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(lid));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.U8(p, 0x2C, (byte)(number));
             return p;
         }
     }
@@ -1737,6 +1754,101 @@ namespace PsuServer.Generated
         }
         public const int BossSize = 12;
         public const int ActionSize = 100;
+    }
+
+    /// <summary>boss-gyaos-entrance (110A S2C, decomp). Client handler 821726A8. Body from +0x38: the action, 0x14 bytes little-endian {f32 A (a distance), f32 B (seconds), f32 C, u32 seq, u16 kind, u16 step} (kind 1), then +0x4C three f32 = the arena's point 0, +0x58 four f32 = the arena record +0x10..+0x1C, +0x68 three 4-byte entries (the form's +4 list, raw). Onmagoug's entrance. added 2026-12-11 for Onmagoug (request: 'For the 4th block in demons above its supposed to spawn a boss in th thjat boss arena in the middle.'); the offline TBossDaiGyaosServer's builders (header as 1109: 823B7D80 - 82172F20, +6 = 3, sent by 823B1148), client handler 821726A8 (boss vt+0x80 8213C6A8), recv swaps from the table at 8201A1E0; ~/psu-work/scratch_onma/spec.md</summary>
+    public static class BossGyaosEntrance
+    {
+        public const byte Category = 0x11, Sub = 0x0A, Channel = 3;
+        public const int Size = 116;
+        public static byte[] Build(uint destGid, byte[] boss, byte[] body)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(0xFFFF));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.Bytes(p, 0x2C, boss, 12);
+            W.Bytes(p, 0x38, body, 60);
+            return p;
+        }
+        public const int BossSize = 12;
+        public const int BodySize = 60;
+    }
+
+    /// <summary>boss-gyaos-move (1114 S2C, decomp). Client handler 821726A8. Body from +0x38: the action, 0x14 bytes little-endian {f32 A (a distance), f32 B (seconds), f32 C, u32 seq, u16 kind, u16 step} only: a plain move (kind 5, step = the move's type) or the death (kind 3, step 0). added 2026-12-11 for Onmagoug (request: 'For the 4th block in demons above its supposed to spawn a boss in th thjat boss arena in the middle.'); the offline TBossDaiGyaosServer's builders (header as 1109: 823B7D80 - 82172F20, +6 = 3, sent by 823B1148), client handler 821726A8 (boss vt+0x80 8213C6A8), recv swaps from the table at 8201A1E0; ~/psu-work/scratch_onma/spec.md</summary>
+    public static class BossGyaosMove
+    {
+        public const byte Category = 0x11, Sub = 0x14, Channel = 3;
+        public const int Size = 76;
+        public static byte[] Build(uint destGid, byte[] boss, byte[] body)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(0xFFFF));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.Bytes(p, 0x2C, boss, 12);
+            W.Bytes(p, 0x38, body, 20);
+            return p;
+        }
+        public const int BossSize = 12;
+        public const int BodySize = 20;
+    }
+
+    /// <summary>boss-gyaos-swarm (1116 S2C, decomp). Client handler 821726A8. Body from +0x38: the action, 0x14 bytes little-endian {f32 A (a distance), f32 B (seconds), f32 C, u32 seq, u16 kind, u16 step} (kind 5 step 11), then +0x4C u32 n, +0x50 three f32 (the form's +0x3C), +0x5C n x {f32 x, y, z}: every live player's position (n up to 12; the packet is 0x5C + 12n bytes, cut to that). added 2026-12-11 for Onmagoug (request: 'For the 4th block in demons above its supposed to spawn a boss in th thjat boss arena in the middle.'); the offline TBossDaiGyaosServer's builders (header as 1109: 823B7D80 - 82172F20, +6 = 3, sent by 823B1148), client handler 821726A8 (boss vt+0x80 8213C6A8), recv swaps from the table at 8201A1E0; ~/psu-work/scratch_onma/spec.md</summary>
+    public static class BossGyaosSwarm
+    {
+        public const byte Category = 0x11, Sub = 0x16, Channel = 3;
+        public const int Size = 236;
+        public static byte[] Build(uint destGid, byte[] boss, byte[] body)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(0xFFFF));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.Bytes(p, 0x2C, boss, 12);
+            W.Bytes(p, 0x38, body, 180);
+            return p;
+        }
+        public const int BossSize = 12;
+        public const int BodySize = 180;
+    }
+
+    /// <summary>boss-gyaos-strikes (1117 S2C, decomp). Client handler 821726A8. Body from +0x38: the action, 0x14 bytes little-endian {f32 A (a distance), f32 B (seconds), f32 C, u32 seq, u16 kind, u16 step} (kind 5 step 12), then +0x4C four f32 (the form's +0xC..+0x18), +0x5C u8 point count, u8 (the form's +0x1D), two u8 0, +0x60 the points {f32 x, y, z} (823B7600: players and points around them inside the arena; the packet is 0x60 + 12n bytes, cut to that). added 2026-12-11 for Onmagoug (request: 'For the 4th block in demons above its supposed to spawn a boss in th thjat boss arena in the middle.'); the offline TBossDaiGyaosServer's builders (header as 1109: 823B7D80 - 82172F20, +6 = 3, sent by 823B1148), client handler 821726A8 (boss vt+0x80 8213C6A8), recv swaps from the table at 8201A1E0; ~/psu-work/scratch_onma/spec.md</summary>
+    public static class BossGyaosStrikes
+    {
+        public const byte Category = 0x11, Sub = 0x17, Channel = 3;
+        public const int Size = 240;
+        public static byte[] Build(uint destGid, byte[] boss, byte[] body)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(0xFFFF));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.Bytes(p, 0x2C, boss, 12);
+            W.Bytes(p, 0x38, body, 184);
+            return p;
+        }
+        public const int BossSize = 12;
+        public const int BodySize = 184;
+    }
+
+    /// <summary>boss-gyaos-pair (1118 S2C, decomp). Client handler 821726A8. Body from +0x38: the action, 0x14 bytes little-endian {f32 A (a distance), f32 B (seconds), f32 C, u32 seq, u16 kind, u16 step} (kind 5 step 18), then +0x4C f32 and +0x50 four raw bytes from the form's step-18 list (the move's +0x15), +0x54 and +0x58 u32 two random live-player indexes (-1 for none). added 2026-12-11 for Onmagoug (request: 'For the 4th block in demons above its supposed to spawn a boss in th thjat boss arena in the middle.'); the offline TBossDaiGyaosServer's builders (header as 1109: 823B7D80 - 82172F20, +6 = 3, sent by 823B1148), client handler 821726A8 (boss vt+0x80 8213C6A8), recv swaps from the table at 8201A1E0; ~/psu-work/scratch_onma/spec.md</summary>
+    public static class BossGyaosPair
+    {
+        public const byte Category = 0x11, Sub = 0x18, Channel = 3;
+        public const int Size = 92;
+        public static byte[] Build(uint destGid, byte[] boss, byte[] body)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(0xFFFF));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.Bytes(p, 0x2C, boss, 12);
+            W.Bytes(p, 0x38, body, 36);
+            return p;
+        }
+        public const int BossSize = 12;
+        public const int BodySize = 36;
     }
 
     /// <summary>boss-aim (1104 S2C, decomp). Client handler 821725C8. where a boss aims (boss vtable +0x7C 8212D748 - boss+0xA8 82179150): u16 count, u16 mask, 16 x {x,y,z}. The offline server (823B3BB8) sends it before each move with its target player's position in slot 0.</summary>

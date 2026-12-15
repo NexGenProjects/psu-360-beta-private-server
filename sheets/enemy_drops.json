@@ -421,6 +421,28 @@
       "source": "starting drop (creator 2026-11-16, Mizuraki Devastation enemies from the beta's files; the beta's itemEnemyDrop.ynr is not yet matched to enemies): one Monomate a kill and some meseta, like the other enemies; tune on the chart or in the mission's own drops"
     },
     {
+      "id": "tengohg-monomate",
+      "enemy": "tengohg",
+      "roll": 1,
+      "item": "03010000",
+      "name": "Monomate",
+      "percent": 100.0,
+      "amount": 1,
+      "tier": "Common",
+      "source": "starting drop (added 2026-12-11 with Tengohg, from the beta's files; the beta's itemEnemyDrop.ynr is not yet matched to enemies): one Monomate a kill and some meseta, like the other Mizuraki enemies; tune on the chart or in the mission's own drops"
+    },
+    {
+      "id": "tengohg-meseta",
+      "enemy": "tengohg",
+      "roll": 2,
+      "item": "12000000",
+      "name": "Meseta",
+      "percent": 100.0,
+      "amount": 25,
+      "tier": "Common",
+      "source": "starting drop (added 2026-12-11 with Tengohg, from the beta's files; the beta's itemEnemyDrop.ynr is not yet matched to enemies): one Monomate a kill and some meseta, like the other Mizuraki enemies; tune on the chart or in the mission's own drops"
+    },
+    {
       "id": "ollaka-monomate",
       "enemy": "ollaka",
       "roll": 1,

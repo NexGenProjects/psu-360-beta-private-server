@@ -1,0 +1,3993 @@
+{
+  "sheet": "gyaos_moves",
+  "about": "Each Gyaos-style boss's moves (Onmagoug: TBossDaiGyaosServer), one row a move of a form's think table, in the game's order. The server takes the FIRST move of the group whose conditions all pass and whose target rule finds a target (823B8B28), group n after a move of type n, the form's first_group after the entrance; none passing: step 0 or 1 with 5 s. a: a distance (approach/retreat until), seconds: how long the move lasts (the boss waits seconds x 60 frames), c: a second time. target: the target rule (0 keep the last aim, 1-15 players by distance/angle, 16/17 an arena point). point: an arena point index. list18: the form's step-18 list row. reset: 1 restarts the moves-since count (condition 22). conditions: [value, kind, sense] (823B8698): 1-15 distance/angle to players, 19 HP %, 20 random 0-100, 21 the stagger counter at 0, 22 moves since the last reset.",
+  "columns": [
+    "id",
+    "boss",
+    "form",
+    "group",
+    "order",
+    "type",
+    "a",
+    "seconds",
+    "c",
+    "target",
+    "point",
+    "summon",
+    "list18",
+    "reset",
+    "conditions"
+  ],
+  "source": "request 2026-12-11: 'For the 4th block in demons above its supposed to spawn a boss in th thjat boss arena in the middle.'; ThinkDaiGyaos.ynr (DATA/su_boss_gyaos.afs entry 3, archive pos 0x52C80), decoded by ~/psu-work/scratch_onma/gyaos_think.py (read by the beta's offline TBossDaiGyaosServer 823B8B28 / 823B8698); added 2026-12-11",
+  "rows": [
+    {
+      "id": "onmagoug-f0-g0-1",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 0,
+      "order": 1,
+      "type": 7,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 3,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 1,
+      "conditions": [
+        [
+          6.0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g0-2",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 0,
+      "order": 2,
+      "type": 3,
+      "a": 50.0,
+      "seconds": 5.0,
+      "c": 10.0,
+      "target": 15,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          1.0,
+          22,
+          0
+        ],
+        [
+          15.0,
+          1,
+          1
+        ],
+        [
+          35.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g0-3",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 0,
+      "order": 3,
+      "type": 4,
+      "a": 50.0,
+      "seconds": 5.0,
+      "c": 10.0,
+      "target": 15,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          1.0,
+          22,
+          0
+        ],
+        [
+          15.0,
+          1,
+          1
+        ],
+        [
+          15.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g0-4",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 0,
+      "order": 4,
+      "type": 14,
+      "a": 0.0,
+      "seconds": 6.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          1.0,
+          22,
+          0
+        ],
+        [
+          20.0,
+          1,
+          0
+        ],
+        [
+          135.0,
+          11,
+          1
+        ],
+        [
+          80.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g0-5",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 0,
+      "order": 5,
+      "type": 18,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 2,
+      "reset": 0,
+      "conditions": [
+        [
+          3.0,
+          22,
+          0
+        ],
+        [
+          10.0,
+          1,
+          0
+        ],
+        [
+          80.0,
+          19,
+          0
+        ],
+        [
+          25.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g0-6",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 0,
+      "order": 6,
+      "type": 18,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 1,
+      "reset": 0,
+      "conditions": [
+        [
+          25.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g0-7",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 0,
+      "order": 7,
+      "type": 18,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          25.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g0-8",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 0,
+      "order": 8,
+      "type": 11,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 1,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          25.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g0-9",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 0,
+      "order": 9,
+      "type": 15,
+      "a": 0.0,
+      "seconds": 5.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          1.0,
+          22,
+          0
+        ],
+        [
+          30.0,
+          1,
+          0
+        ],
+        [
+          135.0,
+          11,
+          1
+        ],
+        [
+          25.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g0-10",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 0,
+      "order": 10,
+      "type": 14,
+      "a": 0.0,
+      "seconds": 5.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          30.0,
+          1,
+          0
+        ],
+        [
+          135.0,
+          11,
+          1
+        ],
+        [
+          60.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g0-11",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 0,
+      "order": 11,
+      "type": 12,
+      "a": 0.0,
+      "seconds": 2.0,
+      "c": 3.0,
+      "target": 1,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          10.0,
+          1,
+          0
+        ],
+        [
+          60.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g0-12",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 0,
+      "order": 12,
+      "type": 5,
+      "a": 50.0,
+      "seconds": 0.0,
+      "c": 10.0,
+      "target": 14,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          25.0,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g0-13",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 0,
+      "order": 13,
+      "type": 0,
+      "a": 0.0,
+      "seconds": 5.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f0-g1-1",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 1,
+      "order": 1,
+      "type": 6,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 1,
+      "conditions": [
+        [
+          30.0,
+          19,
+          1
+        ],
+        [
+          2.0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g1-2",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 1,
+      "order": 2,
+      "type": 6,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 1,
+      "conditions": [
+        [
+          4.0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g1-3",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 1,
+      "order": 3,
+      "type": 6,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 1,
+      "conditions": [
+        [
+          10.0,
+          1,
+          1
+        ],
+        [
+          4.0,
+          22,
+          0
+        ],
+        [
+          70.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g1-4",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 1,
+      "order": 4,
+      "type": 10,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          9.0,
+          1,
+          1
+        ],
+        [
+          70.0,
+          20,
+          1
+        ],
+        [
+          0.0,
+          9,
+          0
+        ],
+        [
+          135.0,
+          9,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g1-5",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 1,
+      "order": 5,
+      "type": 9,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          9.0,
+          1,
+          1
+        ],
+        [
+          70.0,
+          20,
+          1
+        ],
+        [
+          0.0,
+          9,
+          1
+        ],
+        [
+          -135.0,
+          9,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g1-6",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 1,
+      "order": 6,
+      "type": 17,
+      "a": 0.0,
+      "seconds": 5.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          9.0,
+          1,
+          0
+        ],
+        [
+          40.0,
+          19,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g1-7",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 1,
+      "order": 7,
+      "type": 16,
+      "a": 0.0,
+      "seconds": 5.0,
+      "c": 0.0,
+      "target": 2,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          9.0,
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g1-8",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 1,
+      "order": 8,
+      "type": 1,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f0-g2-1",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 2,
+      "order": 1,
+      "type": 0,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 3,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 1,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f0-g3-1",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 3,
+      "order": 1,
+      "type": 11,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 3,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          50.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g3-2",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 3,
+      "order": 2,
+      "type": 0,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 3,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f0-g4-1",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 4,
+      "order": 1,
+      "type": 11,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 3,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          50.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g4-2",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 4,
+      "order": 2,
+      "type": 0,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 3,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f0-g5-1",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 5,
+      "order": 1,
+      "type": 0,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          5.0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g5-2",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 5,
+      "order": 2,
+      "type": 18,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          3.0,
+          22,
+          0
+        ],
+        [
+          10.0,
+          1,
+          0
+        ],
+        [
+          40.0,
+          19,
+          1
+        ],
+        [
+          60.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g5-3",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 5,
+      "order": 3,
+      "type": 18,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 1,
+      "reset": 0,
+      "conditions": [
+        [
+          3.0,
+          22,
+          0
+        ],
+        [
+          10.0,
+          1,
+          0
+        ],
+        [
+          60.0,
+          19,
+          1
+        ],
+        [
+          60.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g5-4",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 5,
+      "order": 4,
+      "type": 18,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 2,
+      "reset": 0,
+      "conditions": [
+        [
+          3.0,
+          22,
+          0
+        ],
+        [
+          10.0,
+          1,
+          0
+        ],
+        [
+          60.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g5-5",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 5,
+      "order": 5,
+      "type": 0,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f0-g6-1",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 6,
+      "order": 1,
+      "type": 2,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 1,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f0-g7-1",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 7,
+      "order": 1,
+      "type": 1,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          0.0,
+          22,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g7-2",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 7,
+      "order": 2,
+      "type": 1,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f0-g8-1",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 8,
+      "order": 1,
+      "type": 1,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f0-g9-1",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 9,
+      "order": 1,
+      "type": 1,
+      "a": 0.0,
+      "seconds": 2.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          0.0,
+          21,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g9-2",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 9,
+      "order": 2,
+      "type": 1,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f0-g10-1",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 10,
+      "order": 1,
+      "type": 1,
+      "a": 0.0,
+      "seconds": 2.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          0.0,
+          21,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g10-2",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 10,
+      "order": 2,
+      "type": 1,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f0-g11-1",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 11,
+      "order": 1,
+      "type": 15,
+      "a": 0.0,
+      "seconds": 5.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          40.0,
+          19,
+          1
+        ],
+        [
+          30.0,
+          1,
+          1
+        ],
+        [
+          135.0,
+          11,
+          1
+        ],
+        [
+          55.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g11-2",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 11,
+      "order": 2,
+      "type": 14,
+      "a": 0.0,
+      "seconds": 1.5,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          30.0,
+          1,
+          1
+        ],
+        [
+          135.0,
+          11,
+          1
+        ],
+        [
+          55.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g11-3",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 11,
+      "order": 3,
+      "type": 12,
+      "a": 0.0,
+      "seconds": 2.0,
+      "c": 3.0,
+      "target": 1,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          75.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g11-4",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 11,
+      "order": 4,
+      "type": 2,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f0-g12-1",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 12,
+      "order": 1,
+      "type": 0,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          5.0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g12-2",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 12,
+      "order": 2,
+      "type": 0,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 1,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f0-g13-1",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 13,
+      "order": 1,
+      "type": 0,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 1,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f0-g14-1",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 14,
+      "order": 1,
+      "type": 0,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          5.0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g14-2",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 14,
+      "order": 2,
+      "type": 0,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f0-g15-1",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 15,
+      "order": 1,
+      "type": 0,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          5.0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g15-2",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 15,
+      "order": 2,
+      "type": 0,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f0-g16-1",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 16,
+      "order": 1,
+      "type": 1,
+      "a": 0.0,
+      "seconds": 2.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          0.0,
+          21,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g16-2",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 16,
+      "order": 2,
+      "type": 10,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 1,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          11.0,
+          4,
+          1
+        ],
+        [
+          20.0,
+          20,
+          1
+        ],
+        [
+          0.0,
+          9,
+          0
+        ],
+        [
+          135.0,
+          9,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g16-3",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 16,
+      "order": 3,
+      "type": 9,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 1,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          11.0,
+          4,
+          1
+        ],
+        [
+          20.0,
+          20,
+          1
+        ],
+        [
+          0.0,
+          9,
+          1
+        ],
+        [
+          -135.0,
+          9,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g16-4",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 16,
+      "order": 4,
+      "type": 1,
+      "a": 0.0,
+      "seconds": 2.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f0-g17-1",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 17,
+      "order": 1,
+      "type": 1,
+      "a": 0.0,
+      "seconds": 2.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          0.0,
+          21,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g17-2",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 17,
+      "order": 2,
+      "type": 1,
+      "a": 0.0,
+      "seconds": 2.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          6.0,
+          22,
+          0
+        ],
+        [
+          40.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g17-3",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 17,
+      "order": 3,
+      "type": 10,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 1,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          10.0,
+          1,
+          1
+        ],
+        [
+          20.0,
+          20,
+          1
+        ],
+        [
+          0.0,
+          6,
+          0
+        ],
+        [
+          135.0,
+          6,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g17-4",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 17,
+      "order": 4,
+      "type": 9,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 1,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          10.0,
+          1,
+          1
+        ],
+        [
+          20.0,
+          20,
+          1
+        ],
+        [
+          0.0,
+          6,
+          1
+        ],
+        [
+          -135.0,
+          6,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g17-5",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 17,
+      "order": 5,
+      "type": 1,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f0-g18-1",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 18,
+      "order": 1,
+      "type": 0,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f0-g19-1",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 19,
+      "order": 1,
+      "type": 12,
+      "a": 0.0,
+      "seconds": 2.0,
+      "c": 3.0,
+      "target": 1,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f0-g20-1",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 20,
+      "order": 1,
+      "type": 10,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 1,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          10.0,
+          1,
+          1
+        ],
+        [
+          0.0,
+          6,
+          0
+        ],
+        [
+          135.0,
+          6,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g20-2",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 20,
+      "order": 2,
+      "type": 9,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 1,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          10.0,
+          1,
+          1
+        ],
+        [
+          0.0,
+          6,
+          1
+        ],
+        [
+          -135.0,
+          6,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f0-g20-3",
+      "boss": "onmagoug",
+      "form": 0,
+      "group": 20,
+      "order": 3,
+      "type": 1,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f1-g0-1",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 0,
+      "order": 1,
+      "type": 7,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 3,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 1,
+      "conditions": [
+        [
+          5.0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g0-2",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 0,
+      "order": 2,
+      "type": 18,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          4.0,
+          22,
+          0
+        ],
+        [
+          10.0,
+          1,
+          0
+        ],
+        [
+          40.0,
+          19,
+          1
+        ],
+        [
+          50.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g0-3",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 0,
+      "order": 3,
+      "type": 18,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 1,
+      "reset": 0,
+      "conditions": [
+        [
+          4.0,
+          22,
+          0
+        ],
+        [
+          10.0,
+          1,
+          0
+        ],
+        [
+          60.0,
+          19,
+          1
+        ],
+        [
+          50.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g0-4",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 0,
+      "order": 4,
+      "type": 18,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 2,
+      "reset": 0,
+      "conditions": [
+        [
+          4.0,
+          22,
+          0
+        ],
+        [
+          10.0,
+          1,
+          0
+        ],
+        [
+          80.0,
+          19,
+          1
+        ],
+        [
+          50.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g0-5",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 0,
+      "order": 5,
+      "type": 11,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 1,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          75.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g0-6",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 0,
+      "order": 6,
+      "type": 15,
+      "a": 0.0,
+      "seconds": 5.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          40.0,
+          19,
+          1
+        ],
+        [
+          30.0,
+          1,
+          1
+        ],
+        [
+          135.0,
+          11,
+          1
+        ],
+        [
+          60.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g0-7",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 0,
+      "order": 7,
+      "type": 14,
+      "a": 0.0,
+      "seconds": 5.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          30.0,
+          1,
+          1
+        ],
+        [
+          135.0,
+          11,
+          1
+        ],
+        [
+          60.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g0-8",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 0,
+      "order": 8,
+      "type": 12,
+      "a": 0.0,
+      "seconds": 2.0,
+      "c": 3.0,
+      "target": 1,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          10.0,
+          1,
+          0
+        ],
+        [
+          60.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g0-9",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 0,
+      "order": 9,
+      "type": 5,
+      "a": 50.0,
+      "seconds": 0.0,
+      "c": 10.0,
+      "target": 14,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          25.0,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g0-10",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 0,
+      "order": 10,
+      "type": 0,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f1-g1-1",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 1,
+      "order": 1,
+      "type": 6,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 1,
+      "conditions": [
+        [
+          50.0,
+          19,
+          1
+        ],
+        [
+          8.0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g1-2",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 1,
+      "order": 2,
+      "type": 6,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 1,
+      "conditions": [
+        [
+          12.0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g1-3",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 1,
+      "order": 3,
+      "type": 6,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 1,
+      "conditions": [
+        [
+          10.0,
+          1,
+          1
+        ],
+        [
+          6.0,
+          22,
+          0
+        ],
+        [
+          60.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g1-4",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 1,
+      "order": 4,
+      "type": 10,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          11.0,
+          1,
+          1
+        ],
+        [
+          70.0,
+          20,
+          1
+        ],
+        [
+          0.0,
+          9,
+          0
+        ],
+        [
+          135.0,
+          9,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g1-5",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 1,
+      "order": 5,
+      "type": 9,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          11.0,
+          1,
+          1
+        ],
+        [
+          70.0,
+          20,
+          1
+        ],
+        [
+          0.0,
+          9,
+          1
+        ],
+        [
+          -135.0,
+          9,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g1-6",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 1,
+      "order": 6,
+      "type": 17,
+      "a": 0.0,
+      "seconds": 5.0,
+      "c": 0.0,
+      "target": 1,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          10.0,
+          1,
+          0
+        ],
+        [
+          40.0,
+          19,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g1-7",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 1,
+      "order": 7,
+      "type": 16,
+      "a": 0.0,
+      "seconds": 5.0,
+      "c": 0.0,
+      "target": 1,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          10.0,
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g1-8",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 1,
+      "order": 8,
+      "type": 1,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f1-g2-1",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 2,
+      "order": 1,
+      "type": 0,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 3,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 1,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f1-g3-1",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 3,
+      "order": 1,
+      "type": 11,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 3,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          50.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g3-2",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 3,
+      "order": 2,
+      "type": 0,
+      "a": 0.0,
+      "seconds": 2.0,
+      "c": 0.0,
+      "target": 3,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f1-g4-1",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 4,
+      "order": 1,
+      "type": 11,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 3,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          50.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g4-2",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 4,
+      "order": 2,
+      "type": 0,
+      "a": 0.0,
+      "seconds": 2.0,
+      "c": 0.0,
+      "target": 3,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f1-g5-1",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 5,
+      "order": 1,
+      "type": 0,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          5.0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g5-2",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 5,
+      "order": 2,
+      "type": 18,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          3.0,
+          22,
+          0
+        ],
+        [
+          10.0,
+          1,
+          0
+        ],
+        [
+          40.0,
+          19,
+          1
+        ],
+        [
+          60.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g5-3",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 5,
+      "order": 3,
+      "type": 18,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 1,
+      "reset": 0,
+      "conditions": [
+        [
+          3.0,
+          22,
+          0
+        ],
+        [
+          10.0,
+          1,
+          0
+        ],
+        [
+          60.0,
+          19,
+          1
+        ],
+        [
+          60.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g5-4",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 5,
+      "order": 4,
+      "type": 18,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 2,
+      "reset": 0,
+      "conditions": [
+        [
+          3.0,
+          22,
+          0
+        ],
+        [
+          10.0,
+          1,
+          0
+        ],
+        [
+          60.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g5-5",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 5,
+      "order": 5,
+      "type": 0,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f1-g6-1",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 6,
+      "order": 1,
+      "type": 2,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 1,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f1-g7-1",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 7,
+      "order": 1,
+      "type": 1,
+      "a": 0.0,
+      "seconds": 2.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          0.0,
+          22,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g7-2",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 7,
+      "order": 2,
+      "type": 1,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f1-g8-1",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 8,
+      "order": 1,
+      "type": 1,
+      "a": 0.0,
+      "seconds": 8.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 1,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f1-g9-1",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 9,
+      "order": 1,
+      "type": 1,
+      "a": 0.0,
+      "seconds": 2.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          0.0,
+          21,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g9-2",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 9,
+      "order": 2,
+      "type": 1,
+      "a": 0.0,
+      "seconds": 2.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f1-g10-1",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 10,
+      "order": 1,
+      "type": 1,
+      "a": 0.0,
+      "seconds": 2.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          0.0,
+          21,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g10-2",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 10,
+      "order": 2,
+      "type": 1,
+      "a": 0.0,
+      "seconds": 2.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f1-g11-1",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 11,
+      "order": 1,
+      "type": 15,
+      "a": 0.0,
+      "seconds": 5.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          40.0,
+          19,
+          1
+        ],
+        [
+          30.0,
+          1,
+          1
+        ],
+        [
+          135.0,
+          11,
+          1
+        ],
+        [
+          55.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g11-2",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 11,
+      "order": 2,
+      "type": 14,
+      "a": 0.0,
+      "seconds": 1.5,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          30.0,
+          1,
+          1
+        ],
+        [
+          135.0,
+          11,
+          1
+        ],
+        [
+          55.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g11-3",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 11,
+      "order": 3,
+      "type": 12,
+      "a": 0.0,
+      "seconds": 2.0,
+      "c": 3.0,
+      "target": 1,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          75.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g11-4",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 11,
+      "order": 4,
+      "type": 2,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f1-g12-1",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 12,
+      "order": 1,
+      "type": 0,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          5.0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g12-2",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 12,
+      "order": 2,
+      "type": 18,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          4.0,
+          22,
+          0
+        ],
+        [
+          10.0,
+          1,
+          0
+        ],
+        [
+          40.0,
+          19,
+          1
+        ],
+        [
+          40.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g12-3",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 12,
+      "order": 3,
+      "type": 18,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 1,
+      "reset": 0,
+      "conditions": [
+        [
+          4.0,
+          22,
+          0
+        ],
+        [
+          10.0,
+          1,
+          0
+        ],
+        [
+          60.0,
+          19,
+          1
+        ],
+        [
+          40.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g12-4",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 12,
+      "order": 4,
+      "type": 18,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 2,
+      "reset": 0,
+      "conditions": [
+        [
+          4.0,
+          22,
+          0
+        ],
+        [
+          10.0,
+          1,
+          0
+        ],
+        [
+          40.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g12-5",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 12,
+      "order": 5,
+      "type": 5,
+      "a": 50.0,
+      "seconds": 0.0,
+      "c": 10.0,
+      "target": 14,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          80.0,
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g12-6",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 12,
+      "order": 6,
+      "type": 15,
+      "a": 0.0,
+      "seconds": 5.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          50.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g12-7",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 12,
+      "order": 7,
+      "type": 14,
+      "a": 0.0,
+      "seconds": 5.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          25.0,
+          1,
+          1
+        ],
+        [
+          135.0,
+          11,
+          1
+        ],
+        [
+          50.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g12-8",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 12,
+      "order": 8,
+      "type": 11,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 1,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          10.0,
+          1,
+          0
+        ],
+        [
+          50.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g12-9",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 12,
+      "order": 9,
+      "type": 5,
+      "a": 50.0,
+      "seconds": 0.0,
+      "c": 10.0,
+      "target": 14,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          10.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g12-10",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 12,
+      "order": 10,
+      "type": 3,
+      "a": 50.0,
+      "seconds": 0.0,
+      "c": 10.0,
+      "target": 13,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          40.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g12-11",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 12,
+      "order": 11,
+      "type": 4,
+      "a": 50.0,
+      "seconds": 0.0,
+      "c": 10.0,
+      "target": 13,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          40.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g12-12",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 12,
+      "order": 12,
+      "type": 0,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 1,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f1-g13-1",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 13,
+      "order": 1,
+      "type": 0,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 1,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f1-g14-1",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 14,
+      "order": 1,
+      "type": 0,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          5.0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g14-2",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 14,
+      "order": 2,
+      "type": 18,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          4.0,
+          22,
+          0
+        ],
+        [
+          10.0,
+          1,
+          0
+        ],
+        [
+          40.0,
+          19,
+          1
+        ],
+        [
+          60.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g14-3",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 14,
+      "order": 3,
+      "type": 18,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 1,
+      "reset": 0,
+      "conditions": [
+        [
+          4.0,
+          22,
+          0
+        ],
+        [
+          10.0,
+          1,
+          0
+        ],
+        [
+          60.0,
+          19,
+          1
+        ],
+        [
+          60.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g14-4",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 14,
+      "order": 4,
+      "type": 18,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 2,
+      "reset": 0,
+      "conditions": [
+        [
+          4.0,
+          22,
+          0
+        ],
+        [
+          10.0,
+          1,
+          0
+        ],
+        [
+          80.0,
+          19,
+          1
+        ],
+        [
+          60.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g14-5",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 14,
+      "order": 5,
+      "type": 12,
+      "a": 0.0,
+      "seconds": 2.0,
+      "c": 3.0,
+      "target": 1,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          10.0,
+          1,
+          0
+        ],
+        [
+          50.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g14-6",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 14,
+      "order": 6,
+      "type": 11,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 1,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          10.0,
+          1,
+          0
+        ],
+        [
+          50.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g14-7",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 14,
+      "order": 7,
+      "type": 5,
+      "a": 50.0,
+      "seconds": 0.0,
+      "c": 10.0,
+      "target": 14,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          10.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g14-8",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 14,
+      "order": 8,
+      "type": 3,
+      "a": 50.0,
+      "seconds": 0.0,
+      "c": 10.0,
+      "target": 13,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          40.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g14-9",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 14,
+      "order": 9,
+      "type": 4,
+      "a": 50.0,
+      "seconds": 0.0,
+      "c": 10.0,
+      "target": 13,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          40.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g14-10",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 14,
+      "order": 10,
+      "type": 0,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f1-g15-1",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 15,
+      "order": 1,
+      "type": 0,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          5.0,
+          22,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g15-2",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 15,
+      "order": 2,
+      "type": 18,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          4.0,
+          22,
+          0
+        ],
+        [
+          10.0,
+          1,
+          0
+        ],
+        [
+          40.0,
+          19,
+          1
+        ],
+        [
+          60.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g15-3",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 15,
+      "order": 3,
+      "type": 18,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 1,
+      "reset": 0,
+      "conditions": [
+        [
+          4.0,
+          22,
+          0
+        ],
+        [
+          10.0,
+          1,
+          0
+        ],
+        [
+          60.0,
+          19,
+          1
+        ],
+        [
+          60.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g15-4",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 15,
+      "order": 4,
+      "type": 18,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 4,
+      "point": 0,
+      "summon": 0,
+      "list18": 2,
+      "reset": 0,
+      "conditions": [
+        [
+          4.0,
+          22,
+          0
+        ],
+        [
+          10.0,
+          1,
+          0
+        ],
+        [
+          80.0,
+          19,
+          1
+        ],
+        [
+          60.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g15-5",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 15,
+      "order": 5,
+      "type": 5,
+      "a": 50.0,
+      "seconds": 0.0,
+      "c": 10.0,
+      "target": 14,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          10.0,
+          1,
+          1
+        ],
+        [
+          80.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g15-6",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 15,
+      "order": 6,
+      "type": 12,
+      "a": 0.0,
+      "seconds": 2.0,
+      "c": 3.0,
+      "target": 1,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          10.0,
+          1,
+          0
+        ],
+        [
+          40.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g15-7",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 15,
+      "order": 7,
+      "type": 11,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 1,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          10.0,
+          1,
+          0
+        ],
+        [
+          50.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g15-8",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 15,
+      "order": 8,
+      "type": 5,
+      "a": 50.0,
+      "seconds": 0.0,
+      "c": 10.0,
+      "target": 14,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          10.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g15-9",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 15,
+      "order": 9,
+      "type": 3,
+      "a": 50.0,
+      "seconds": 0.0,
+      "c": 10.0,
+      "target": 13,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          40.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g15-10",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 15,
+      "order": 10,
+      "type": 4,
+      "a": 50.0,
+      "seconds": 0.0,
+      "c": 10.0,
+      "target": 13,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          40.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g15-11",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 15,
+      "order": 11,
+      "type": 0,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f1-g16-1",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 16,
+      "order": 1,
+      "type": 1,
+      "a": 0.0,
+      "seconds": 2.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          0.0,
+          21,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g16-2",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 16,
+      "order": 2,
+      "type": 10,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 1,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          11.0,
+          4,
+          1
+        ],
+        [
+          20.0,
+          20,
+          1
+        ],
+        [
+          0.0,
+          9,
+          0
+        ],
+        [
+          135.0,
+          9,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g16-3",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 16,
+      "order": 3,
+      "type": 9,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 1,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          11.0,
+          4,
+          1
+        ],
+        [
+          20.0,
+          20,
+          1
+        ],
+        [
+          0.0,
+          9,
+          1
+        ],
+        [
+          -135.0,
+          9,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g16-4",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 16,
+      "order": 4,
+      "type": 1,
+      "a": 0.0,
+      "seconds": 2.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f1-g17-1",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 17,
+      "order": 1,
+      "type": 1,
+      "a": 0.0,
+      "seconds": 2.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          0.0,
+          21,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g17-2",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 17,
+      "order": 2,
+      "type": 1,
+      "a": 0.0,
+      "seconds": 2.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          6.0,
+          22,
+          0
+        ],
+        [
+          40.0,
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g17-3",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 17,
+      "order": 3,
+      "type": 10,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 1,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          10.0,
+          1,
+          1
+        ],
+        [
+          20.0,
+          20,
+          1
+        ],
+        [
+          0.0,
+          6,
+          0
+        ],
+        [
+          135.0,
+          6,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g17-4",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 17,
+      "order": 4,
+      "type": 9,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 1,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          10.0,
+          1,
+          1
+        ],
+        [
+          20.0,
+          20,
+          1
+        ],
+        [
+          0.0,
+          6,
+          1
+        ],
+        [
+          -135.0,
+          6,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g17-5",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 17,
+      "order": 5,
+      "type": 1,
+      "a": 0.0,
+      "seconds": 2.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f1-g18-1",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 18,
+      "order": 1,
+      "type": 0,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f1-g19-1",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 19,
+      "order": 1,
+      "type": 12,
+      "a": 0.0,
+      "seconds": 2.0,
+      "c": 3.0,
+      "target": 1,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    },
+    {
+      "id": "onmagoug-f1-g20-1",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 20,
+      "order": 1,
+      "type": 10,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 1,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          10.0,
+          1,
+          1
+        ],
+        [
+          0.0,
+          6,
+          0
+        ],
+        [
+          135.0,
+          6,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g20-2",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 20,
+      "order": 2,
+      "type": 9,
+      "a": 0.0,
+      "seconds": 0.0,
+      "c": 0.0,
+      "target": 1,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": [
+        [
+          10.0,
+          1,
+          1
+        ],
+        [
+          0.0,
+          6,
+          1
+        ],
+        [
+          -135.0,
+          6,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "onmagoug-f1-g20-3",
+      "boss": "onmagoug",
+      "form": 1,
+      "group": 20,
+      "order": 3,
+      "type": 1,
+      "a": 0.0,
+      "seconds": 1.0,
+      "c": 0.0,
+      "target": 0,
+      "point": 0,
+      "summon": 0,
+      "list18": 0,
+      "reset": 0,
+      "conditions": []
+    }
+  ]
+}

@@ -304,6 +304,7 @@ namespace PsuServer.Servers
             lock (gate)
             {
                 if (!players.Remove(s)) return;
+                foreach (var w in transporterWords.ToList()) OffTransporter(w, s.Lid);      // off any party teleporter here (added 2026-12-12)
                 magObjects.Remove(s);      // the partner's object went with its owner's place
                 synthSlots.Remove(s); synthBatch.Remove(s);      // and the board they picked to synthesize
                 if (magPartners.TryGetValue(s, out var gone)) { fighters.Remove(gone.Lid); magPartners.Remove(s); }
@@ -561,14 +562,19 @@ namespace PsuServer.Servers
         /// </summary>
         public const byte MissionEnd = 10;
 
-        /// <summary>The game says a player picked up a key: the one out in the open nearest them (one piece, when a door takes several).</summary>
+        /// <summary>The game says a player picked up a key: the one out in the open nearest them (one piece, when a door takes several), only when it lies
+        /// within three times its reach (at least 45). Added 2026-12-11: NearKeys had already taken the key underfoot, so the game's report then took the
+        /// next nearest key wherever it was (Mizuraki Devastation: key 3 picked up also took key 2, 270 away, and fence 2 opened with key 3).</summary>
         public void TakeNearestKey(Session s)
         {
             var c = s.Character;
             Zones.Key near;
-            lock (gate) near = Zones.Keys.Where(x => x.Place == map.Id && shown.Contains(x.Id) && !gone.Contains(x.Id))
-                .OrderBy(x => (c.X - x.X) * (c.X - x.X) + (c.Z - x.Z) * (c.Z - x.Z)).FirstOrDefault();
-            if (near != null) TakeKey(s, near);
+            float Dist2(Zones.Key x) => (c.X - x.X) * (c.X - x.X) + (c.Z - x.Z) * (c.Z - x.Z);
+            lock (gate) near = Zones.Keys.Where(x => x.Place == map.Id && shown.Contains(x.Id) && !gone.Contains(x.Id)).OrderBy(Dist2).FirstOrDefault();
+            if (near == null) return;
+            float limit = Math.Max(near.Reach * 3, 45f);
+            if (Dist2(near) > limit * limit) { Log.Info(s.Character.Name + "'s game reported a key, but the nearest one out (" + near.Id + ") is " + (int)Math.Sqrt(Dist2(near)) + " away: not taken"); return; }
+            TakeKey(s, near);
         }
 
         /// <summary>Called as a player moves: the game's own report of a key isn't relied on, being beside one out in the open is enough.</summary>
@@ -2501,6 +2507,69 @@ namespace PsuServer.Servers
                 foreach (var o in all) o.Conn.Send(ObjectMark.Build(o.Lid, o.Gid, (ushort)word, BitConverter.ToUInt32(marks, word * 4)));
         }
 
+        // ---------------- party teleporter (TObjBossTransporter, added 2026-12-12; ~/psu-work/scratch_bwarp/spec.md) ----------------
+        const uint Activated = 0x40000000, OnMask = 0x3FFFFFFF;
+        readonly HashSet<int> transporterWords = new HashSet<int>();      // the mark words of the teleporters in use here
+
+        /// <summary>
+        /// C2S 0F0A from a party teleporter (type 0x30; the offline server 823C7AA0): +0x34 its mark word, +0x44 the sender's lid, +0x6A the action: 4 stepped on
+        /// (its bit set), 5 stepped off or answered No (cleared), 6 activate (Yes, or every member on it: only with someone on it), 7 the countdown is over (go
+        /// once activated), 8 cancel. It also goes when the whole party is in this block, all on it and activated. Every change goes to everyone here as 1213
+        /// (the game's list marks and 'Transport device activated'); going, the word empties and each player who was on it gets 1215 with the warp number of
+        /// the block door the teleporter replaces, and walks into the next block as through that door.
+        /// </summary>
+        public void Transporter(Session s, byte[] p)
+        {
+            var t = Zones.Transporters.FirstOrDefault(x => x.Place == map.Id);
+            int word = R.U16(p, 0x34), action = R.U8(p, 0x6A);
+            uint id = R.U32(p, 0x44);
+            if (id >= 30) id = s.Lid;
+            if (t == null || word >= ZoneFiles.Marks || id >= 30) return;
+            uint moved = 0;
+            List<Session> all;
+            bool go = false, changed = false;
+            lock (gate)
+            {
+                transporterWords.Add(word);
+                uint value = BitConverter.ToUInt32(marks, word * 4), was = value;
+                if (action == 4) value |= 1u << (int)id;
+                else if (action == 5) value &= ~(1u << (int)id);
+                else if (action == 6) { if ((value & OnMask) != 0) value |= Activated; }
+                else if (action == 7) go = (value & Activated) != 0;
+                else if (action == 8) { bool on = (value & (1u << (int)id)) != 0; value &= ~(1u << (int)id); if (on) value &= ~Activated; }
+                var party = Party.Of(s);
+                uint mask = 0;
+                foreach (var m in party) if (players.Contains(m) && m.Lid < 30) mask |= 1u << m.Lid;
+                if (party.All(m => players.Contains(m)) && mask != 0 && (value & mask) == mask && (value & Activated) != 0) go = true;
+                if (go) { moved = value & OnMask; value = 0; }
+                changed = go || value != was;
+                if (changed) BitConverter.GetBytes(value).CopyTo(marks, word * 4);
+                all = players.ToList();
+            }
+            Log.Info(s.Character?.Name + " at teleporter " + t.Id + ": action " + action + " (lid " + id + "), word " + BitConverter.ToUInt32(marks, word * 4).ToString("X8") + (go ? ", go" : ""));
+            if (changed) foreach (var o in all) o.Conn.Send(ObjectMark.Build(o.Lid, o.Gid, (ushort)word, BitConverter.ToUInt32(marks, word * 4)));
+            if (!go) return;
+            var door = Zones.BlockDoors.FirstOrDefault(d => d.Id == t.Door);
+            if (door == null || door.Number >= 0x80) { Log.Warn("teleporter " + t.Id + ": its door " + t.Door + " has no warp number"); return; }
+            foreach (var o in all.Where(o => o.Lid < 30 && (moved & (1u << o.Lid)) != 0))
+            {
+                Log.Info(o.Character?.Name + " goes through teleporter " + t.Id + " (warp " + door.Number + " to " + door.To + ")");
+                o.Conn.Send(TransporterGo.Build(o.Lid, o.Gid, (byte)door.Number));
+            }
+        }
+
+        /// <summary>A player leaving the block comes off every teleporter here (and it stops being activated if they were on it), as the offline server's action 8. Under gate.</summary>
+        void OffTransporter(int word, int lid)
+        {
+            if (lid >= 30) return;
+            uint value = BitConverter.ToUInt32(marks, word * 4);
+            if ((value & (1u << lid)) == 0) return;
+            value &= ~(1u << lid);
+            value &= ~Activated;
+            BitConverter.GetBytes(value).CopyTo(marks, word * 4);
+            foreach (var o in players) o.Conn.Send(ObjectMark.Build(o.Lid, o.Gid, (ushort)word, value));
+        }
+
         /// <summary>One slot changed: kept for whoever joins, and sent to everyone here, the sender too, since it waits to hear it back.</summary>
         public void SetState(byte[] p)
         {
@@ -2861,7 +2930,7 @@ namespace PsuServer.Servers
             s.Place = new Session.Where { Quest = quest, Zone = zone, MapId = mapId, Entry = entry, Name = place, Counter = counter };
             if (s.Party != null) Party.Changed(s.Party);
             foreach (var m in members) SendPlace(m, s);
-            if (resent) foreach (var who in members) if (who != s) SendPlace(s, who);       // 1005 cleared the others' places in this player's game
+            foreach (var who in members) if (who != s) SendPlace(s, who);       // 1005 cleared the others' places in this player's game; and their lids in this player's new block (2026-12-12)
         }
 
         /// <summary>100E: where one member is, into their slot of another member's party (the counter reads the leader's).</summary>
@@ -2871,10 +2940,11 @@ namespace PsuServer.Servers
             if (w == null) return;
             var members = Party.Of(to);
             int slot = Math.Max(0, members.IndexOf(who));
-            to.Conn.Send(PartyPlace.Build(to.Gid, (byte)slot, (ushort)w.Zone, (ushort)w.MapId, (ushort)w.Entry, (uint)w.Quest, w.Name, (uint)w.Counter, (byte)(w.Counter == NoCounter ? 0 : 1)));
+            uint lid = who.Lobby != null && who.Lobby == to.Lobby ? who.Lid : 0xFFFFFFFF;      // +0x78: the member's lid in the receiver's block, FFFFFFFF elsewhere (added 2026-12-12: the party teleporter counts members by it)
+            to.Conn.Send(PartyPlace.Build(to.Gid, (byte)slot, (ushort)w.Zone, (ushort)w.MapId, (ushort)w.Entry, (uint)w.Quest, w.Name, lid, (uint)w.Counter, (byte)(w.Counter == NoCounter ? 0 : 1)));
             int magAt = Party.MagOwners(members).IndexOf(who);      // a mag is wherever its owner is
             if (magAt >= 0 && members.Count + magAt < PartySlots)
-                to.Conn.Send(PartyPlace.Build(to.Gid, (byte)(members.Count + magAt), (ushort)w.Zone, (ushort)w.MapId, (ushort)w.Entry, (uint)w.Quest, w.Name, (uint)w.Counter, (byte)(w.Counter == NoCounter ? 0 : 1)));
+                to.Conn.Send(PartyPlace.Build(to.Gid, (byte)(members.Count + magAt), (ushort)w.Zone, (ushort)w.MapId, (ushort)w.Entry, (uint)w.Quest, w.Name, 0xFFFFFFFF, (uint)w.Counter, (byte)(w.Counter == NoCounter ? 0 : 1)));
         }
 
         /// <summary>The mag's name as its card and party slot show it.</summary>

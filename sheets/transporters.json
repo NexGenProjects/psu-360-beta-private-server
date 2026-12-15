@@ -1,0 +1,30 @@
+{
+  "sheet": "transporters",
+  "about": "Party teleporters: the game's TObjBossTransporter (set object class 0 type 0x30, factory 82110F98, 0x3C bytes of parameters; ~/psu-work/scratch_bwarp/spec.md). It asks 'Are you ready?' with a list of the party members in the block, marks who stands on it, and when the whole party is on it (or someone says Yes, then 10 s in a party) the server sends each player on it 1215 with the warp number of 'door', the block door it replaces: the game walks into the next block as through that door. One row = one teleporter, generated into Zones.Transporters. place: a zones row or a Level Editor mission's block ('<mission slug>-<block>'). door: the block door row it replaces (a Level Editor mission's door is '<mission slug>-<door id>'): its goal object is left out of the block, its warp row and arrival point stay. model: 0 Parum's warp (obj_param 1521 ob_ybx_prm_bwarp), 1 Neudaiz's (1522 ob_ybx_ndz_bwarp); the map must have that row.",
+  "columns": [
+    "id",
+    "place",
+    "pos",
+    "ry",
+    "model",
+    "door",
+    "purpose",
+    "source"
+  ],
+  "rows": [
+    {
+      "id": "demons-above-b3-teleporter",
+      "place": "demons-above-3",
+      "pos": [
+        1930.0,
+        138.0,
+        -480.0
+      ],
+      "ry": 90.0,
+      "model": 1,
+      "door": "demons-above-b3-next-1",
+      "purpose": "Demons Above block 3's way on to block 4 (Onmagoug's arena): the big Neudaiz teleporter at the end of the east path, in place of the door there; it waits for the whole party",
+      "source": "request 2026-12-12: 'for block 3. There should be a big teleporter instead of the next door into the 4th block.. The teleporter waits for the whole party to be there first with a prompth then once the whole party is there then it teleports them to the next block.'; added 2026-12-12. xf_sn_sk0115_00 obj_param row 1522 ob_ybx_ndz_bwarp (model 1); collision.ynr: the east path end x 1890..1970, z -520..-440, floor 138-148 (the old next door b3-next-1 at (1900, 138, -480))"
+    }
+  ]
+}

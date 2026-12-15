@@ -3817,6 +3817,384 @@
    "name": "Par Ebon",
    "price": 3000,
    "source": "itemShopData12_08Material group 0 (Parum), item00ValueData.ynr"
+  },
+  {
+   "id": "colony-guards-shields-02010000",
+   "counter": "colony-guards-shields",
+   "order": 0,
+   "item": "02010000",
+   "name": "Carline",
+   "price": 300,
+   "source": "itemShopData12_01Shield.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-shields-02010100",
+   "counter": "colony-guards-shields",
+   "order": 1,
+   "item": "02010100",
+   "name": "Perpaline",
+   "price": 2500,
+   "source": "itemShopData12_01Shield.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-shields-02010200",
+   "counter": "colony-guards-shields",
+   "order": 2,
+   "item": "02010200",
+   "name": "Stellaline",
+   "price": 5500,
+   "source": "itemShopData12_01Shield.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-shields-02010300",
+   "counter": "colony-guards-shields",
+   "order": 3,
+   "item": "02010300",
+   "name": "Megaline",
+   "price": 18000,
+   "source": "itemShopData12_01Shield.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-shields-02010400",
+   "counter": "colony-guards-shields",
+   "order": 4,
+   "item": "02010400",
+   "name": "Gigaline",
+   "price": 38000,
+   "source": "itemShopData12_01Shield.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-shields-02010500",
+   "counter": "colony-guards-shields",
+   "order": 5,
+   "item": "02010500",
+   "name": "Teroline",
+   "price": 45000,
+   "source": "itemShopData12_01Shield.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-shields-02010700",
+   "counter": "colony-guards-shields",
+   "order": 6,
+   "item": "02010700",
+   "name": "Cresline",
+   "price": 38000,
+   "source": "itemShopData12_01Shield.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-shields-02010a00",
+   "counter": "colony-guards-shields",
+   "order": 7,
+   "item": "02010a00",
+   "name": "Lightline",
+   "price": 300,
+   "source": "itemShopData12_01Shield.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-shields-02010b00",
+   "counter": "colony-guards-shields",
+   "order": 8,
+   "item": "02010b00",
+   "name": "Brandline",
+   "price": 2500,
+   "source": "itemShopData12_01Shield.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-shields-02010c00",
+   "counter": "colony-guards-shields",
+   "order": 9,
+   "item": "02010c00",
+   "name": "Busterline",
+   "price": 5000,
+   "source": "itemShopData12_01Shield.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-shields-02010d00",
+   "counter": "colony-guards-shields",
+   "order": 10,
+   "item": "02010d00",
+   "name": "Zeetline",
+   "price": 19000,
+   "source": "itemShopData12_01Shield.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-shields-02010201",
+   "counter": "colony-guards-shields",
+   "order": 11,
+   "item": "02010201",
+   "name": "Sta-senba",
+   "price": 5000,
+   "source": "itemShopData12_01Shield.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-shields-02010301",
+   "counter": "colony-guards-shields",
+   "order": 12,
+   "item": "02010301",
+   "name": "Me-senba",
+   "price": 18000,
+   "source": "itemShopData12_01Shield.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-shields-02010401",
+   "counter": "colony-guards-shields",
+   "order": 13,
+   "item": "02010401",
+   "name": "Gi-senba",
+   "price": 38000,
+   "source": "itemShopData12_01Shield.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-shields-02010501",
+   "counter": "colony-guards-shields",
+   "order": 14,
+   "item": "02010501",
+   "name": "Te-senba",
+   "price": 45000,
+   "source": "itemShopData12_01Shield.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-shields-02010a01",
+   "counter": "colony-guards-shields",
+   "order": 15,
+   "item": "02010a01",
+   "name": "Reiha-senba",
+   "price": 5500,
+   "source": "itemShopData12_01Shield.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-shields-02010202",
+   "counter": "colony-guards-shields",
+   "order": 16,
+   "item": "02010202",
+   "name": "Rabol Stella",
+   "price": 5000,
+   "source": "itemShopData12_01Shield.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-shields-02010302",
+   "counter": "colony-guards-shields",
+   "order": 17,
+   "item": "02010302",
+   "name": "Rabol Mega",
+   "price": 18000,
+   "source": "itemShopData12_01Shield.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-shields-02010402",
+   "counter": "colony-guards-shields",
+   "order": 18,
+   "item": "02010402",
+   "name": "Rabol Giga",
+   "price": 38000,
+   "source": "itemShopData12_01Shield.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-shields-02010502",
+   "counter": "colony-guards-shields",
+   "order": 19,
+   "item": "02010502",
+   "name": "Rabol Tero",
+   "price": 45000,
+   "source": "itemShopData12_01Shield.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-shields-02010a02",
+   "counter": "colony-guards-shields",
+   "order": 20,
+   "item": "02010a02",
+   "name": "Rabol Midra",
+   "price": 5500,
+   "source": "itemShopData12_01Shield.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-shields-02010b02",
+   "counter": "colony-guards-shields",
+   "order": 21,
+   "item": "02010b02",
+   "name": "Rabol Patte",
+   "price": 38000,
+   "source": "itemShopData12_01Shield.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-shields-02010c02",
+   "counter": "colony-guards-shields",
+   "order": 22,
+   "item": "02010c02",
+   "name": "Rabol Danga",
+   "price": 45000,
+   "source": "itemShopData12_01Shield.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-units-08010400",
+   "counter": "colony-guards-units",
+   "order": 0,
+   "item": "08010400",
+   "name": "Sta / Force",
+   "price": 3200,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-units-08010500",
+   "counter": "colony-guards-units",
+   "order": 1,
+   "item": "08010500",
+   "name": "Sta / Mind",
+   "price": 2800,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-units-08010600",
+   "counter": "colony-guards-units",
+   "order": 2,
+   "item": "08010600",
+   "name": "Me / Quick",
+   "price": 8000,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-units-08010800",
+   "counter": "colony-guards-units",
+   "order": 3,
+   "item": "08010800",
+   "name": "Gi / Smart",
+   "price": 25000,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-units-08010900",
+   "counter": "colony-guards-units",
+   "order": 4,
+   "item": "08010900",
+   "name": "Gi / Magic",
+   "price": 25000,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-units-08020000",
+   "counter": "colony-guards-units",
+   "order": 5,
+   "item": "08020000",
+   "name": "Car / Power",
+   "price": 200,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-units-08020100",
+   "counter": "colony-guards-units",
+   "order": 6,
+   "item": "08020100",
+   "name": "Car / Hit",
+   "price": 200,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-units-08020200",
+   "counter": "colony-guards-units",
+   "order": 7,
+   "item": "08020200",
+   "name": "Perpa / Power",
+   "price": 2500,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-units-08020300",
+   "counter": "colony-guards-units",
+   "order": 8,
+   "item": "08020300",
+   "name": "Perpa / Hit",
+   "price": 2000,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-units-08020700",
+   "counter": "colony-guards-units",
+   "order": 9,
+   "item": "08020700",
+   "name": "Mega / Power",
+   "price": 13000,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-units-08020800",
+   "counter": "colony-guards-units",
+   "order": 10,
+   "item": "08020800",
+   "name": "Giga / Skill PP Save",
+   "price": 25000,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-units-08020900",
+   "counter": "colony-guards-units",
+   "order": 11,
+   "item": "08020900",
+   "name": "Giga/Bullet PP Save",
+   "price": 25000,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-units-08030400",
+   "counter": "colony-guards-units",
+   "order": 12,
+   "item": "08030400",
+   "name": "Stella / Guard",
+   "price": 2800,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-units-08030500",
+   "counter": "colony-guards-units",
+   "order": 13,
+   "item": "08030500",
+   "name": "Stella / Legs",
+   "price": 2800,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-units-08030600",
+   "counter": "colony-guards-units",
+   "order": 14,
+   "item": "08030600",
+   "name": "Mega / Wall",
+   "price": 17000,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-units-08030700",
+   "counter": "colony-guards-units",
+   "order": 15,
+   "item": "08030700",
+   "name": "Mega / Rainbow",
+   "price": 17000,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-units-08040000",
+   "counter": "colony-guards-units",
+   "order": 16,
+   "item": "08040000",
+   "name": "Mega / Stamina",
+   "price": 15000,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-units-08040100",
+   "counter": "colony-guards-units",
+   "order": 17,
+   "item": "08040100",
+   "name": "Safety Heart",
+   "price": 38000,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+  },
+  {
+   "id": "colony-guards-units-08040300",
+   "counter": "colony-guards-units",
+   "order": 18,
+   "item": "08040300",
+   "name": "Electro Heart",
+   "price": 23000,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
   }
  ],
  "add_to_existing": [],

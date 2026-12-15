@@ -1,0 +1,150 @@
+{
+  "sheet": "memory_profiler",
+  "about": "The Memory Profiler (dev/Memory Profiler.exe, added 2026-12-15): what it reads in the running game and where it draws its highlight. One row = one address or offset, generated into memoryprofiler/Generated/Profiler.g.cs. It walks the task tree from task_root every refresh (child +0x18, next +0x10), names each task by its vtable's MSVC RTTI (vtable -4 -> CompleteObjectLocator, +0xC -> TypeDescriptor, its name from +8) and its +4 name, reads its position through the class's position function (vtable +0x38), and shows its memory with the bytes that changed since the last refresh marked. Clicking an object borrows one of the HUD's lock-on reticle slots and keeps it on the object (only that slot is written; clearing fades it out).",
+  "columns": [
+    "id",
+    "value",
+    "meaning",
+    "source"
+  ],
+  "rows": [
+    {
+      "id": "guest_base",
+      "value": "0x100000000",
+      "meaning": "Where Xenia maps the guest's 4 GB in xenia_canary_netplay.exe (host = base + guest address; +0x1000 more from guest 0xE0000000). Guest memory is big-endian",
+      "source": "request 2026-12-15: 'Lets implement a memory profiler so that way in real time we can view the memory of things that are hapnneing in real time for us to debug better and easier. On the memory profiler when we click on a certain code of memory it should highlight the ibjhect it relates to in its memory ingame highlighted.'; ~/psu-work/scratch_memprof/spec.md (read from the exe, not yet from a running game)"
+    },
+    {
+      "id": "task_root",
+      "value": "0x8271AE5C",
+      "meaning": "The static TMainTask: the root of the task tree every game object hangs in (players, NPCs, enemies, set objects, items, windows, managers)",
+      "source": "request 2026-12-15: 'Lets implement a memory profiler so that way in real time we can view the memory of things that are hapnneing in real time for us to debug better and easier. On the memory profiler when we click on a certain code of memory it should highlight the ibjhect it relates to in its memory ingame highlighted.'; ~/psu-work/scratch_memprof/spec.md (read from the exe, not yet from a running game)"
+    },
+    {
+      "id": "task_name",
+      "value": "0x4",
+      "meaning": "Task +4: char* its name (each constructor stores its class name, e.g. 'TObjNpc'; layers 'TL_PLAYER')",
+      "source": "request 2026-12-15: 'Lets implement a memory profiler so that way in real time we can view the memory of things that are hapnneing in real time for us to debug better and easier. On the memory profiler when we click on a certain code of memory it should highlight the ibjhect it relates to in its memory ingame highlighted.'; ~/psu-work/scratch_memprof/spec.md (read from the exe, not yet from a running game)"
+    },
+    {
+      "id": "task_flags",
+      "value": "0x8",
+      "meaning": "Task +8: u16 flags (0x1 kill asked, 0x2 kill now, 0x40 being destroyed: 0x43 = dying, skipped)",
+      "source": "request 2026-12-15: 'Lets implement a memory profiler so that way in real time we can view the memory of things that are hapnneing in real time for us to debug better and easier. On the memory profiler when we click on a certain code of memory it should highlight the ibjhect it relates to in its memory ingame highlighted.'; ~/psu-work/scratch_memprof/spec.md (read from the exe, not yet from a running game)"
+    },
+    {
+      "id": "task_next",
+      "value": "0x10",
+      "meaning": "Task +0x10: next sibling (0 ends)",
+      "source": "request 2026-12-15: 'Lets implement a memory profiler so that way in real time we can view the memory of things that are hapnneing in real time for us to debug better and easier. On the memory profiler when we click on a certain code of memory it should highlight the ibjhect it relates to in its memory ingame highlighted.'; ~/psu-work/scratch_memprof/spec.md (read from the exe, not yet from a running game)"
+    },
+    {
+      "id": "task_parent",
+      "value": "0x14",
+      "meaning": "Task +0x14: parent",
+      "source": "request 2026-12-15: 'Lets implement a memory profiler so that way in real time we can view the memory of things that are hapnneing in real time for us to debug better and easier. On the memory profiler when we click on a certain code of memory it should highlight the ibjhect it relates to in its memory ingame highlighted.'; ~/psu-work/scratch_memprof/spec.md (read from the exe, not yet from a running game)"
+    },
+    {
+      "id": "task_child",
+      "value": "0x18",
+      "meaning": "Task +0x18: first child",
+      "source": "request 2026-12-15: 'Lets implement a memory profiler so that way in real time we can view the memory of things that are hapnneing in real time for us to debug better and easier. On the memory profiler when we click on a certain code of memory it should highlight the ibjhect it relates to in its memory ingame highlighted.'; ~/psu-work/scratch_memprof/spec.md (read from the exe, not yet from a running game)"
+    },
+    {
+      "id": "task_type",
+      "value": "0x1C",
+      "meaning": "Task +0x1C: type bits (0x100 actor, 0x10000 character, 0x100000 item, 0x200000 enemy)",
+      "source": "request 2026-12-15: 'Lets implement a memory profiler so that way in real time we can view the memory of things that are hapnneing in real time for us to debug better and easier. On the memory profiler when we click on a certain code of memory it should highlight the ibjhect it relates to in its memory ingame highlighted.'; ~/psu-work/scratch_memprof/spec.md (read from the exe, not yet from a running game)"
+    },
+    {
+      "id": "task_limit",
+      "value": "6000",
+      "meaning": "The most tasks a walk visits (a guard against a broken link)",
+      "source": "request 2026-12-15: 'Lets implement a memory profiler so that way in real time we can view the memory of things that are hapnneing in real time for us to debug better and easier. On the memory profiler when we click on a certain code of memory it should highlight the ibjhect it relates to in its memory ingame highlighted.'; ~/psu-work/scratch_memprof/spec.md (read from the exe, not yet from a running game)"
+    },
+    {
+      "id": "actor_netid",
+      "value": "0x30",
+      "meaning": "Actor +0x30: the network id (enemies 0x401.., the hit ids)",
+      "source": "request 2026-12-15: 'Lets implement a memory profiler so that way in real time we can view the memory of things that are hapnneing in real time for us to debug better and easier. On the memory profiler when we click on a certain code of memory it should highlight the ibjhect it relates to in its memory ingame highlighted.'; ~/psu-work/scratch_memprof/spec.md (read from the exe, not yet from a running game)"
+    },
+    {
+      "id": "vt_position",
+      "value": "0x38",
+      "meaning": "The vtable slot of an actor's 'get position' function (+0x38)",
+      "source": "request 2026-12-15: 'Lets implement a memory profiler so that way in real time we can view the memory of things that are hapnneing in real time for us to debug better and easier. On the memory profiler when we click on a certain code of memory it should highlight the ibjhect it relates to in its memory ingame highlighted.'; ~/psu-work/scratch_memprof/spec.md (read from the exe, not yet from a running game)"
+    },
+    {
+      "id": "pos_actor_fn",
+      "value": "0x8226FEE8",
+      "meaning": "That function for TActor3D classes (players, set objects, NPCs, partners): position floats at pos_actor",
+      "source": "request 2026-12-15: 'Lets implement a memory profiler so that way in real time we can view the memory of things that are hapnneing in real time for us to debug better and easier. On the memory profiler when we click on a certain code of memory it should highlight the ibjhect it relates to in its memory ingame highlighted.'; ~/psu-work/scratch_memprof/spec.md (read from the exe, not yet from a running game)"
+    },
+    {
+      "id": "pos_actor",
+      "value": "0x114",
+      "meaning": "TActor3D position x/y/z at +0x114/+0x118/+0x11C",
+      "source": "request 2026-12-15: 'Lets implement a memory profiler so that way in real time we can view the memory of things that are hapnneing in real time for us to debug better and easier. On the memory profiler when we click on a certain code of memory it should highlight the ibjhect it relates to in its memory ingame highlighted.'; ~/psu-work/scratch_memprof/spec.md (read from the exe, not yet from a running game)"
+    },
+    {
+      "id": "pos_enemy_fn",
+      "value": "0x82333078",
+      "meaning": "That function for TEnemyComponent (enemies): position floats at pos_enemy",
+      "source": "request 2026-12-15: 'Lets implement a memory profiler so that way in real time we can view the memory of things that are hapnneing in real time for us to debug better and easier. On the memory profiler when we click on a certain code of memory it should highlight the ibjhect it relates to in its memory ingame highlighted.'; ~/psu-work/scratch_memprof/spec.md (read from the exe, not yet from a running game)"
+    },
+    {
+      "id": "pos_enemy",
+      "value": "0x124",
+      "meaning": "TEnemyComponent position x/y/z at +0x124/+0x128/+0x12C",
+      "source": "request 2026-12-15: 'Lets implement a memory profiler so that way in real time we can view the memory of things that are hapnneing in real time for us to debug better and easier. On the memory profiler when we click on a certain code of memory it should highlight the ibjhect it relates to in its memory ingame highlighted.'; ~/psu-work/scratch_memprof/spec.md (read from the exe, not yet from a running game)"
+    },
+    {
+      "id": "lockon_window",
+      "value": "0x828F9F84",
+      "meaning": "Pointer to the HUD's lock-on window TWindowLockOn (vtable lockon_vtable): 32 reticle slots of 0x1C bytes at +0x24",
+      "source": "request 2026-12-15: 'Lets implement a memory profiler so that way in real time we can view the memory of things that are hapnneing in real time for us to debug better and easier. On the memory profiler when we click on a certain code of memory it should highlight the ibjhect it relates to in its memory ingame highlighted.'; ~/psu-work/scratch_memprof/spec.md (read from the exe, not yet from a running game)"
+    },
+    {
+      "id": "lockon_vtable",
+      "value": "0x820242FC",
+      "meaning": "TWindowLockOn's vtable, checked before writing a slot",
+      "source": "request 2026-12-15: 'Lets implement a memory profiler so that way in real time we can view the memory of things that are hapnneing in real time for us to debug better and easier. On the memory profiler when we click on a certain code of memory it should highlight the ibjhect it relates to in its memory ingame highlighted.'; ~/psu-work/scratch_memprof/spec.md (read from the exe, not yet from a running game)"
+    },
+    {
+      "id": "lockon_slots",
+      "value": "0x24",
+      "meaning": "The first reticle slot in the window; slot i at +0x24 + i x 0x1C: +0 kind, +4 state, +8 spin, +0xC timer, +0x10 x/y/z",
+      "source": "request 2026-12-15: 'Lets implement a memory profiler so that way in real time we can view the memory of things that are hapnneing in real time for us to debug better and easier. On the memory profiler when we click on a certain code of memory it should highlight the ibjhect it relates to in its memory ingame highlighted.'; ~/psu-work/scratch_memprof/spec.md (read from the exe, not yet from a running game)"
+    },
+    {
+      "id": "lockon_slot_size",
+      "value": "0x1C",
+      "meaning": "One reticle slot's size",
+      "source": "request 2026-12-15: 'Lets implement a memory profiler so that way in real time we can view the memory of things that are hapnneing in real time for us to debug better and easier. On the memory profiler when we click on a certain code of memory it should highlight the ibjhect it relates to in its memory ingame highlighted.'; ~/psu-work/scratch_memprof/spec.md (read from the exe, not yet from a running game)"
+    },
+    {
+      "id": "marker_slot",
+      "value": "31",
+      "meaning": "The slot the profiler borrows (the game takes slots from 0 up and uses at most 18)",
+      "source": "request 2026-12-15: 'Lets implement a memory profiler so that way in real time we can view the memory of things that are hapnneing in real time for us to debug better and easier. On the memory profiler when we click on a certain code of memory it should highlight the ibjhect it relates to in its memory ingame highlighted.'; ~/psu-work/scratch_memprof/spec.md (read from the exe, not yet from a running game)"
+    },
+    {
+      "id": "marker_kind",
+      "value": "5",
+      "meaning": "The reticle the profiler shows: 5 = yellow with three marks (0-2 red, 3-4 blue; the game's own lock is 4)",
+      "source": "request 2026-12-15: 'Lets implement a memory profiler so that way in real time we can view the memory of things that are hapnneing in real time for us to debug better and easier. On the memory profiler when we click on a certain code of memory it should highlight the ibjhect it relates to in its memory ingame highlighted.'; ~/psu-work/scratch_memprof/spec.md (read from the exe, not yet from a running game)"
+    },
+    {
+      "id": "marker_lift",
+      "value": "10.0",
+      "meaning": "How far above the object's position the reticle sits (1 m)",
+      "source": "request 2026-12-15: 'Lets implement a memory profiler so that way in real time we can view the memory of things that are hapnneing in real time for us to debug better and easier. On the memory profiler when we click on a certain code of memory it should highlight the ibjhect it relates to in its memory ingame highlighted.'; ~/psu-work/scratch_memprof/spec.md (read from the exe, not yet from a running game)"
+    },
+    {
+      "id": "marker_ms",
+      "value": "40",
+      "meaning": "How often the profiler moves the reticle onto the object (milliseconds)",
+      "source": "request 2026-12-15: 'Lets implement a memory profiler so that way in real time we can view the memory of things that are hapnneing in real time for us to debug better and easier. On the memory profiler when we click on a certain code of memory it should highlight the ibjhect it relates to in its memory ingame highlighted.'; ~/psu-work/scratch_memprof/spec.md (read from the exe, not yet from a running game)"
+    }
+  ]
+}

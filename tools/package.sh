@@ -35,6 +35,9 @@ cp "missionimporter/bin/Release/net48/Level Editor.exe" dist/pkg/dev/      # the
 # the Player Account Manager (creator 2026-11-16), for the server's own PC: deletes a character or a whole account (server/Data/AccountRemoval.cs)
 (cd accountmanager && dotnet build -c Release 2>&1 | grep -E " error |Build succeeded")
 cp "accountmanager/bin/Release/net48/Player Account Manager.exe" dist/pkg/dev/
+# the Memory Profiler (added 2026-12-15): every game object live from the running emulator, its memory with changes lit, a reticle on the one picked
+(cd memoryprofiler && dotnet build -c Release 2>&1 | grep -E " error |Build succeeded")
+cp "memoryprofiler/bin/Release/net48/Memory Profiler.exe" dist/pkg/dev/
 # the DLC Importer (creator 2026-11-14), beside them: imports another Phantasy Star game's files into their own folder under DATA (DLC-PSP for
 # Phantasy Star Portable), in the 360's package form, never writing over the game's own files (sheets/dlc_import.json, built in)
 (cd dlcimporter && dotnet build -c Release 2>&1 | grep -E " error |Build succeeded")

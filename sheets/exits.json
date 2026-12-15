@@ -633,6 +633,46 @@
    "dir": 0.0,
    "purpose": "Behind where players arrive in Yohmei Shop: back to Neudaiz, a little north of the warp's circle",
    "source": "creator 2026-12-05: 'Last position I was in make it warp to xf_sn_cy0200_00 at x 1.2, y 20.5, z 205.0, facing 184' (as 0.6.253). EMMY's last spot (22:11 session, server.log 22:12:01 0514): neudaiz-1 (738.0, -9.5, -962.7). cy0001 collision: floor y -9.46 at x 738 from z about -1000 to -925. cy0200 (Neudaiz map 200, as Parum's 200 is GRM's: named Yohmei Shop after Neudaiz's company, a guess) collision: one flat floor y 0.7 over x -195..195, z -195..300, so 20.5 is eye height."
+  },
+  {
+   "id": "colony-2-cg0101-east-door",
+   "place": "colony-2",
+   "at": [
+    -203.4,
+    80.0,
+    -1499.7
+   ],
+   "radius": 12.0,
+   "low": 70.0,
+   "to": "colony-weapons",
+   "arrive": [
+    2001.0,
+    0.0,
+    126.1
+   ],
+   "dir": 182.0,
+   "purpose": "Where the player last stood on Clyez City 2F: warps to the east room of the weapon shop's map (xf_sn_cg0101_00), into its entrance corridor facing north",
+   "source": "request 2026-12-13: 'Last position im in make it warp to this: xf_sn_cg0101_00 at x 2001.0, y 24.0, z 126.1, facing 182' (as Parum Shop Row, 0.6.253). EMMY's last spot (server.log 16:04:37 0514): colony-2 (-203.4, 80, -1499.7) facing 254.7 (cg0002 floor y 80); cg0101 collision: a corridor x 1985..2015 from z 100 to about 190, floor y 0, opening into a room at z 60 (24 = eye height); added 2026-12-13"
+  },
+  {
+   "id": "colony-2-cg0101-east-back",
+   "place": "colony-weapons",
+   "at": [
+    2001.0,
+    0.0,
+    178.0
+   ],
+   "radius": 15.0,
+   "low": -10.0,
+   "to": "colony-2",
+   "arrive": [
+    -174.5,
+    80.0,
+    -1491.8
+   ],
+   "dir": 74.7,
+   "purpose": "The south end of that corridor, behind where players arrive: back to 2F, 30 behind the warp spot (outside its circle), facing away from it",
+   "source": "request 2026-12-13: 'Last position im in make it warp to this: xf_sn_cg0101_00 at x 2001.0, y 24.0, z 126.1, facing 182' (as Parum Shop Row, 0.6.253). EMMY's last spot (server.log 16:04:37 0514): colony-2 (-203.4, 80, -1499.7) facing 254.7 (cg0002 floor y 80); cg0101 collision: a corridor x 1985..2015 from z 100 to about 190, floor y 0, opening into a room at z 60 (24 = eye height); added 2026-12-13; cg0002 floor y 80 at (-174.5, -1491.8)"
   }
  ],
  "leave_notice_ms": 0,

@@ -371,7 +371,7 @@ namespace PsuServer.Data
                 }
                 float x = F(d, "x"), z = F(d, "z");
                 var goal = r.BlockDoors.Where(b => b.Place == place && b.Ends == "finish").OrderBy(b => (b.X - x) * (b.X - x) + (b.Z - z) * (b.Z - z)).FirstOrDefault()
-                    ?? throw new Exception("end door " + Text(d, \"_id\") + " comes out after fight \"" + fight + "\", but block " + block + " has no end door");
+                    ?? throw new Exception("end door " + Text(d, "_id") + " comes out after fight \"" + fight + "\", but block " + block + " has no end door");
                 goal.Y += HiddenGoalLift;
                 var pad = new Zones.Teleporter { Id = goal.Id + "-pad", Place = place, X = spawn.X, Y = spawn.Y, Z = spawn.Z, Ry = 0, ToX = goal.X, ToY = goal.Y, ToZ = goal.Z, ToDir = goal.Ry,
                     Radius = 20, Warp = true, ShowFlag = FinishPadFlag };

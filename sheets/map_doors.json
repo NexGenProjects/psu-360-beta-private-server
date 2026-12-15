@@ -397,6 +397,22 @@
    "clear_flag": 243,
    "purpose": "Door across the narrow part of the nest's east corridor: shut until De Ragan falls (the boss gate sets key kind 0's door flag 0xF3; the server sets it too at the clear)",
    "source": "boss gate flag_defeat = 0xF3, the door flag of key kind 0 (table 8203C250), which this door waits on; corridor from scratch8/path.py"
+  },
+  {
+   "id": "door-kego-clearing-path",
+   "place": "kego-clearing",
+   "pos": [
+    -240.0,
+    2.6,
+    -540.0
+   ],
+   "ry": 0.0,
+   "model": 4,
+   "locked": 0,
+   "key": 255,
+   "clear_flag": 0,
+   "purpose": "Kego Clearing's door across the north path, behind the mission counter spot (between it and the clearing): opens as a player gets close, closes again when nobody is near",
+   "source": "request 2026-12-11: 'Last position I was in maske it a mission counter and put a door behind me that opens when you get close.' Last spot in Kego Clearing (server.log 02:25:43 0514: (-240.3, 0.18, -612.0) facing 178.5, in the north path facing up it, away from the clearing); added 2026-12-11. cy9100 obj_param row 604 = ob_dxx_sk0_door01 (model 4, Mizuraki's own door); collision.ynr: the path at z -540 runs x -270..-210 (60 wide, middle -240), floor y 2.6; ry 0 = a path running north-south"
   }
  ]
 }

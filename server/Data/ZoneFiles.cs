@@ -19,7 +19,8 @@ namespace PsuServer.Data
         const int DoorClass = 6, DoorType = 27, DoorParams = 0x6C, DoorBlank = 24, DoorTail = 16;
         const int MapDoorSwitches = 0x10;
         const int KeyType = 31, KeyParams = 0x18, KeyWaits = 7;
-        const int PadType = 14, PadParams = 0x5C, PadListsAt = 0x1C, NoFlag = 0xFFFF;      // TObjUnitTransporter (8211CE78): model 1500 + its first byte
+        const int PadType = 14, PadParams = 0x5C, PadListsAt = 0x1C, NoFlag = 0xFFFF;
+        const int TransporterType = 0x30, TransporterParams = 0x3C;      // TObjBossTransporter (factory 82110F98), added 2026-12-12      // TObjUnitTransporter (8211CE78): model 1500 + its first byte
         const int TextHeader = 12;
         const uint TextSections = 8;
         const int BoxType = 12, BoxParams = 0x44, BoxAppearAt = 0x10, BoxLinks = 0x10, BoxSizeAt = 8;
@@ -270,6 +271,26 @@ namespace PsuServer.Data
             w.U16(b.SaveBit);                   // +0x18 the save's boss-defeated bit (82207F18), 65535 none
             w.U8(0);                            // +0x1A 1 sets the boss's flag 8
             w.U8(0);
+        }
+
+        /// <summary>
+        /// A party teleporter's parameters (TObjBossTransporter, set object 0x30, 0x3C bytes, read by ctor 82110640; added 2026-12-12): +0 the model
+        /// (0x5F1 + it: 0 Parum's warp, 1 Neudaiz's), +1..+3 link counts (0: shown at once), +4 / +8 the boss-beaten bits (FFFF: none, so it always
+        /// asks), +6 the warp number 1215 sends the party through (the replaced block door's), +0xA FF, then three lists of 8 flags, all FFFF.
+        /// </summary>
+        static void TransporterBody(RelWriter w, Zones.Transporter t)
+        {
+            int start = w.Position;
+            var door = Zones.BlockDoors.FirstOrDefault(d => d.Id == t.Door);
+            w.U8((byte)t.Model);
+            w.U8(0); w.U8(0); w.U8(0);
+            w.U16(NoFlag);
+            w.U8((byte)(door != null && door.Number < 0x80 ? door.Number : 0xFF));
+            w.U8(0);
+            w.U16(NoFlag);
+            w.U8(0xFF);
+            w.U8(0);
+            w.Fill(TransporterParams - (w.Position - start), 0xFF);
         }
 
         static void PadBody(RelWriter w, Zones.Teleporter t)
@@ -740,7 +761,8 @@ namespace PsuServer.Data
                 var boxes = BoxesAt(m.Id).Where(b => !(gone?.Contains(b.Id) ?? false)).ToList();
                 var markers = ShowSpawners ? spawns : new List<Zones.Spawn>();
                 var mapDoors = Zones.MapDoors.Where(d => d.Place == m.Id).ToList();
-                var goals = Zones.BlockDoors.Where(d => d.Place == m.Id).ToList();
+                var transporters = Zones.Transporters.Where(t => t.Place == m.Id).ToList();      // party teleporters (added 2026-12-12)
+                var goals = Zones.BlockDoors.Where(d => d.Place == m.Id && !transporters.Any(t => t.Door == d.Id)).ToList();      // a door a teleporter replaces: its goal left out (its warp row stays)
                 var arrivals = Zones.BlockDoors.Where(d => d.To == m.Id && d.Entry != m.Entry).ToList();
                 var keys = Zones.Keys.Where(k => k.Place == m.Id && !(gone?.Contains(k.Id) ?? false)).ToList();
                 var shops = ShopsAt(m.Id);
@@ -751,7 +773,7 @@ namespace PsuServer.Data
                 var bosses = Zones.Bosses.Where(b => b.Place == m.Id).ToList();
                 var fences = Zones.Fences.Where(f => f.Place == m.Id).ToList();
                 var things = Zones.Things.Where(t => t.Place == m.Id && Zones.MapObjectKinds.Any(k => k.Id == t.Kind && k.Tool == "object")).ToList();
-                w.U16(things.Count + fences.Count * 3 + npcs.Count + talkers.Count + bosses.Count + pads.Count + shops.Count * 2 + objects.Count + doors.Count + goals.Count + keys.Count + arrivals.Count + spawns.Count + boxes.Count + markers.Count + mapDoors.Count + 1);
+                w.U16(transporters.Count + things.Count + fences.Count * 3 + npcs.Count + talkers.Count + bosses.Count + pads.Count + shops.Count * 2 + objects.Count + doors.Count + goals.Count + keys.Count + arrivals.Count + spawns.Count + boxes.Count + markers.Count + mapDoors.Count + 1);
                 w.Ptr(w.Position + 4);
 
                 int entranceParams = Standard(w, EntranceClass, EntranceType, saved?.X ?? m.X, saved?.Y ?? m.Y, saved?.Z ?? m.Z, 0, saved?.Dir ?? m.Dir, 0, EntranceParams);
@@ -778,6 +800,7 @@ namespace PsuServer.Data
                 var terminalParams = fences.Select(f => Standard(w, 0, TerminalType, f.TX, f.TY, f.TZ, 0, f.TRy, 0, TerminalParams)).ToList();
                 var thingKinds = things.Select(t => Zones.MapObjectKinds.First(k => k.Id == t.Kind)).ToList();
                 var thingParams = things.Select((t, i) => Standard(w, 0, thingKinds[i].ObjType, t.X, t.Y, t.Z, 0, t.Ry, 0, thingKinds[i].ParamSize)).ToList();     // the Map objects: after everything else
+                var transporterParams = transporters.Select(t => Standard(w, 0, TransporterType, t.X, t.Y, t.Z, 0, t.Ry, 0, TransporterParams)).ToList();     // last of all: its mark word is the game's running count, so nothing before it moves
 
                 w.PatchPtr(entranceParams, w.Position);
                 EntranceBody(w, m.Entry, saved != null ? 0f : EntranceWalkIn);
@@ -874,6 +897,11 @@ namespace PsuServer.Data
                 {
                     w.PatchPtr(thingParams[t], w.Position);
                     ThingBody(w, things[t], thingKinds[t]);
+                }
+                for (int t = 0; t < transporters.Count; t++)
+                {
+                    w.PatchPtr(transporterParams[t], w.Position);
+                    TransporterBody(w, transporters[t]);
                 }
             }
 

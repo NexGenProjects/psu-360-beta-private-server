@@ -77,7 +77,7 @@ namespace PsuServer.Servers
         const ushort UniStyleList = 0x283;
         const int MagNameOff = 0x30, MagNameBytes = 0x40, MagTextBytes = 0xF8;
         static readonly uint[] CounterInit = { 0x50006, 1, 0x400, 0x100, 0x1400 };     // 0200 for a mission-type place
-        const int KeyObject = 31, PadObject = 14;
+        const int KeyObject = 31, PadObject = 14, TransporterObject = 0x30;      // 0x30: the party teleporter (added 2026-12-12)
         const byte MissionNotMet = 4;       // the game's 'Prerequisites for mission not met'
         /// <summary>What one player does that everyone else in the zone sees: moving, turning, standing, sitting, animations.</summary>
         static readonly string[] RelayedCommands = { "0101", "0102", "0104", "0107", "010F", "050F" };
@@ -155,7 +155,7 @@ namespace PsuServer.Servers
                 handlers["1105"] = (s, p) => BossMade(s, p);
                 handlers["1102"] = (s, p) => { var f = FightFor(s, p, "1102"); if (f != null && p.Length >= 0x40) f.Ready(R.U16(p, 0x3C)); };
                 handlers["1103"] = (s, p) => { var f = FightFor(s, p, "1103"); if (f != null && p.Length >= 0x40) f.Finished(s.Lid, R.U16(p, 0x3C), R.U16(p, 0x3E)); };
-                handlers["1101"] = (s, p) => { var f = FightFor(s, p, null); if (f != null && p.Length >= 0x48) { f.X = R.F32(p, 0x3C); f.Y = R.F32(p, 0x40); f.Z = R.F32(p, 0x44); } };
+                handlers["1101"] = (s, p) => { var f = FightFor(s, p, null); if (f != null && p.Length >= 0x48) { f.X = R.F32(p, 0x3C); f.Y = R.F32(p, 0x40); f.Z = R.F32(p, 0x44); f.Dir = (ushort)R.U32(p, 0x38); } };      // +0x38 the facing (added 2026-12-11)
                 foreach (var boss in new[] { "1106", "1107" })
                     handlers[boss] = (s, p) => Log.Info(s.Conn.Name + " boss " + boss + " " + BitConverter.ToString(p, 0x2C, Math.Min(p.Length - 0x2C, 96)).Replace("-", ""));
                 handlers["131A"] = (s, p) => SaveMag(s, c => c.MagName = R.Utf16(p, MagNameOff, MagNameBytes));
@@ -923,6 +923,7 @@ namespace PsuServer.Servers
             int type = ObjectEvent.Type(p);
             Log.Info(s.Conn.Name + " object event: type " + type + " action " + ObjectEvent.Action(p));
             if (type == PadObject && ObjectEvent.Action(p) == 0) { TakePad(s); return; }
+            if (type == TransporterObject && s.Lobby != null) { s.Lobby.Transporter(s, p); return; }      // the party teleporter (added 2026-12-12)
             if (type != KeyObject || s.Lobby == null) return;
             s.Lobby.TakeNearestKey(s);
         }

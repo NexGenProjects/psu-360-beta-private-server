@@ -36,6 +36,8 @@ One sheet row -> one generated piece of code:
   teleporters.json -> one warp pad inside a block per row              -> server/Generated/Zones.g.cs
   bosses.json      -> one boss gate (TBossGate) per row, and its fight -> server/Generated/Zones.g.cs
   boss_moves.json, boss_motions.json -> each boss's think table           -> server/Generated/Zones.g.cs
+  gyaos_moves.json, gyaos_forms.json -> Gyaos-style bosses' think tables (Onmagoug) -> server/Generated/Zones.g.cs
+  transporters.json -> party teleporters (TObjBossTransporter)                -> server/Generated/Zones.g.cs
   starter_gear.json-> one item in a new bag per row                    -> server/Generated/Zones.g.cs
   class_stats.json -> one race, sex and class per row                  -> server/Generated/Zones.g.cs
   enemy_drops.json, box_drops.json -> one drop per row                 -> server/Generated/Zones.g.cs
@@ -52,6 +54,7 @@ One sheet row -> one generated piece of code:
   launcher_settings.json -> one Game Launcher setting per row          -> gamelauncher/Generated/LauncherSettings.g.cs
   sim_players.json -> one part of the launcher's simulated players per row -> gamelauncher/Generated/SimPlan.g.cs
   texture_dump.json -> one set of textures the Texture Dumper can dump per row -> texturedumper/Generated/DumpSets.g.cs
+  memory_profiler.json -> the Memory Profiler's addresses and offsets        -> memoryprofiler/Generated/Profiler.g.cs
   missions.json    -> one rank of a mission per row                    -> server/Generated/Counters.g.cs
   player_stats.json-> one stat field per row                           -> server/Generated/PlayerStats.g.cs
   room_data.json   -> one field of the room the game gets per row      -> server/Generated/RoomFile.g.cs
@@ -357,7 +360,10 @@ def gen_zones():
            '        public sealed class GrindRate { public string Id; public int Plus, Strength, FirstPercent, HighPercent, HighBelow, LowPercent, NoneFrom; }',
            '        public sealed class MapDoor { public string Id, Place; public int Model, Locked, Key, ClearFlag; public float X, Y, Z, Ry; }',
            '        public sealed class Teleporter { public string Id, Place; public float X, Y, Z, Ry, ToX, ToY, ToZ, ToDir, Radius; public bool Warp; public int ShowFlag; }',
-           '        public sealed class Boss { public string Id, Place; public float X, Y, Z, Ry; public int Kind, Slot, IntroEvent, Event, FlagStart, FlagDefeat, FlagEnd, SaveBit, Cutscene, LevelBonus, PartMode, HitFirst, HitLast; public float HpRate, AtpRate, DfpRate, AtaRate, EvpRate, LuckRate, ExpRate, ReportWait, MoveWait; }',
+           '        public sealed class Boss { public string Id, Place; public float X, Y, Z, Ry; public int Kind, Slot, IntroEvent, Event, FlagStart, FlagDefeat, FlagEnd, SaveBit, Cutscene, LevelBonus, PartMode, HitFirst, HitLast; public float HpRate, AtpRate, DfpRate, AtaRate, EvpRate, LuckRate, ExpRate, ReportWait, MoveWait; public string Style; public int Form; }',
+           '        public sealed class Transporter { public string Id, Place, Door; public float X, Y, Z, Ry; public int Model; }',
+           '        public sealed class GyaosMove { public string Id, Boss; public int Form, Group, Order, Type, Target, Point, Summon, List18, Reset; public float A, Seconds, C; public float[][] Conditions; }',
+           '        public sealed class GyaosForm { public string Id, Boss; public int Form, FirstGroup, Arena, Stagger; public float StaggerSeconds; public float[] ArenaData, Step11, Step12; public int[] Step12Bytes; public float[][] Points, List18; public int[][] Summons; }',
            '        public sealed class BossMove { public string Id, Boss; public int Group, Order, Type, Target, Head, Body, Tail, Flag; public float F1, Seconds; public float[][] Conditions; }',
            '        public sealed class BossMotion { public string Id, Boss; public int Part, Index; public float[][] Steps; }',
            '        public sealed class Key { public string Id, Place, After; public int Kind, Piece, IconFlag, PieceFlag, DoorFlag, ShowFlag; public float X, Y, Z, Reach, OpenReach; }',
@@ -456,8 +462,8 @@ def gen_zones():
     for r in load('bosses.json')['rows']:
         out.append('            new Boss { Id = %s, Place = %s, X = %sf, Y = %sf, Z = %sf, Ry = %sf, Kind = %d, Slot = %d, IntroEvent = %d, Event = %d, FlagStart = %d, FlagDefeat = %d, FlagEnd = %d, SaveBit = %d, Cutscene = %d },' % (
             cs_str(r['id']), cs_str(r['place']), r['pos'][0], r['pos'][1], r['pos'][2], r['ry'], r['boss'], r['slot'], r['intro_event'], r['event'], r['flag_start'], r['flag_defeat'], r['flag_end'], r['save_bit'], r['cutscene']))
-        out[-1] = out[-1][:-3] + ', LevelBonus = %d, PartMode = %d, HitFirst = %d, HitLast = %d, HpRate = %sf, AtpRate = %sf, DfpRate = %sf, AtaRate = %sf, EvpRate = %sf, LuckRate = %sf, ExpRate = %sf, ReportWait = %sf, MoveWait = %sf },' % (
-            r['level_bonus'], r['part_mode'], r['hit_ids'][0], r['hit_ids'][1], r['hp_rate'], r['atp_rate'], r['dfp_rate'], r['ata_rate'], r['evp_rate'], r['luck_rate'], r['exp_rate'], r['report_wait'], r['move_wait'])
+        out[-1] = out[-1][:-3] + ', LevelBonus = %d, PartMode = %d, HitFirst = %d, HitLast = %d, HpRate = %sf, AtpRate = %sf, DfpRate = %sf, AtaRate = %sf, EvpRate = %sf, LuckRate = %sf, ExpRate = %sf, ReportWait = %sf, MoveWait = %sf, Style = %s, Form = %d },' % (
+            r['level_bonus'], r['part_mode'], r['hit_ids'][0], r['hit_ids'][1], r['hp_rate'], r['atp_rate'], r['dfp_rate'], r['ata_rate'], r['evp_rate'], r['luck_rate'], r['exp_rate'], r['report_wait'], r['move_wait'], cs_str(r['style']), r['form'])
     pairs = lambda v: 'new float[][] { ' + ', '.join('new[] { ' + ', '.join('%sf' % x for x in c) + ' }' for c in v) + ' }'
     out += ['        };', '        public static readonly BossMove[] BossMoves =', '        {']
     for r in load('boss_moves.json')['rows']:
@@ -466,6 +472,23 @@ def gen_zones():
     out += ['        };', '        public static readonly BossMotion[] BossMotions =', '        {']
     for r in load('boss_motions.json')['rows']:
         out.append('            new BossMotion { Id = %s, Boss = %s, Part = %d, Index = %d, Steps = %s },' % (cs_str(r['id']), cs_str(r['boss']), r['part'], r['index'], pairs(r['steps'])))
+    # party teleporters (added 2026-12-12): transporters.json
+    out += ['        };', '        public static readonly Transporter[] Transporters =', '        {']
+    for r in load('transporters.json')['rows']:
+        out.append('            new Transporter { Id = %s, Place = %s, X = %sf, Y = %sf, Z = %sf, Ry = %sf, Model = %d, Door = %s },' % (
+            cs_str(r['id']), cs_str(r['place']), r['pos'][0], r['pos'][1], r['pos'][2], r['ry'], r['model'], cs_str(r['door'])))
+    # Gyaos-style bosses (added 2026-12-11, Onmagoug): gyaos_moves.json and gyaos_forms.json
+    fl = lambda v: 'new float[] { ' + ', '.join('%sf' % x for x in v) + ' }'
+    il = lambda v: 'new int[] { ' + ', '.join('%d' % x for x in v) + ' }'
+    out += ['        };', '        public static readonly GyaosMove[] GyaosMoves =', '        {']
+    for r in load('gyaos_moves.json')['rows']:
+        out.append('            new GyaosMove { Id = %s, Boss = %s, Form = %d, Group = %d, Order = %d, Type = %d, A = %sf, Seconds = %sf, C = %sf, Target = %d, Point = %d, Summon = %d, List18 = %d, Reset = %d, Conditions = %s },' % (
+            cs_str(r['id']), cs_str(r['boss']), r['form'], r['group'], r['order'], r['type'], r['a'], r['seconds'], r['c'], r['target'], r['point'], r['summon'], r['list18'], r['reset'], pairs(r['conditions'])))
+    out += ['        };', '        public static readonly GyaosForm[] GyaosForms =', '        {']
+    for r in load('gyaos_forms.json')['rows']:
+        out.append('            new GyaosForm { Id = %s, Boss = %s, Form = %d, FirstGroup = %d, Arena = %d, Stagger = %d, StaggerSeconds = %sf, ArenaData = %s, Step11 = %s, Step12 = %s, Step12Bytes = %s, Points = %s, List18 = %s, Summons = new int[][] { %s } },' % (
+            cs_str(r['id']), cs_str(r['boss']), r['form'], r['first_group'], r['arena'], r['stagger'], r['stagger_seconds'], fl(r['arena_data']), fl(r['step11']), fl(r['step12']), il(r['step12_bytes']),
+            pairs(r['points']), pairs([[x[0]] + x[1] for x in r['list18']]), ', '.join(il(x) for x in r['summons'])))
     out += ['        };', '        public static MapDoor[] MapDoors =', '        {']
     for r in load('map_doors.json')['rows']:
         out.append('            new MapDoor { Id = %s, Place = %s, Model = %d, Locked = %d, Key = %d, ClearFlag = %d, X = %sf, Y = %sf, Z = %sf, Ry = %sf },' % (cs_str(r['id']), cs_str(r['place']), r['model'], r['locked'], r['key'], r['clear_flag'], r['pos'][0], r['pos'][1], r['pos'][2], r['ry']))
@@ -793,6 +816,22 @@ def gen_launcher_settings():
     return '\n'.join(out) + '\n'
 
 
+def gen_memory_profiler():
+    """sheets/memory_profiler.json -> memoryprofiler/Generated/Profiler.g.cs: one constant per row (added 2026-12-15)."""
+    out = ['// Generated from sheets/memory_profiler.json by tools/gen.py. Do not edit.', 'namespace MemoryProfiler.Generated', '{', '    public static class Profiler', '    {']
+    for r in load('memory_profiler.json')['rows']:
+        v = str(r['value'])
+        name = ''.join(w.capitalize() for w in r['id'].split('_'))
+        if '.' in v:
+            out.append('        public const float %s = %sf;      // %s' % (name, v, r['meaning'].replace('\n', ' ')[:150]))
+        elif v.lower().startswith('0x') and int(v, 16) > 0xFFFFFFFF:
+            out.append('        public const long %s = %s;      // %s' % (name, v, r['meaning'][:150]))
+        else:
+            out.append('        public const uint %s = %s;      // %s' % (name, v, r['meaning'][:150]))
+    out += ['    }', '}']
+    return '\n'.join(out) + '\n'
+
+
 def gen_texture_dump():
     """sheets/texture_dump.json -> texturedumper/Generated/DumpSets.g.cs: one DumpSet per row."""
     out = ['// Generated from sheets/texture_dump.json by tools/gen.py. Do not edit.', 'namespace TextureDumper.Generated', '{',
@@ -899,6 +938,11 @@ def main():
     with open(os.path.join(ldir, 'SimPlan.g.cs'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(gen_sim_plan())
     print('wrote gamelauncher/Generated/SimPlan.g.cs')
+    mdir = os.path.join(ROOT, 'memoryprofiler', 'Generated')
+    os.makedirs(mdir, exist_ok=True)
+    with open(os.path.join(mdir, 'Profiler.g.cs'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write(gen_memory_profiler())
+    print('wrote memoryprofiler/Generated/Profiler.g.cs')
     tdir = os.path.join(ROOT, 'texturedumper', 'Generated')
     os.makedirs(tdir, exist_ok=True)
     with open(os.path.join(tdir, 'DumpSets.g.cs'), 'w', encoding='utf-8', newline='\n') as f:
