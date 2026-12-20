@@ -134,6 +134,6 @@ Close the game, the server and the Game Launcher before copying. The launcher re
 - **Errors:** read `%LOCALAPPDATA%\PSUPrivateServer\server.log`. Messages the server doesn't know yet are logged with a hex dump.
 
 ## Contributors
-
+- **Mams**: Prompting, optimizing ai code to ensure it worked correctly when generated and to conserve tokens, figured out the encryption and understanding the file system of how sega organized there files in the game. Fun fact, all hex code is is folders and file types hidden in the 0fksen0123 files. 
 - **KurayamiAkari**: the Map Viewer's rendering (textures, blend modes, filters, resolution scale, dark theme), and Level Editor work (door models, gizmos, XYZ locks, the Aero ribbon theme).
 - **johnathanhawn**: previous-field login and remote weapon equips.
