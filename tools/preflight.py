@@ -706,6 +706,20 @@ for r in trans['rows']:
         problems.append('transporters / %s / model: 0 (Parum) or 1 (Neudaiz)' % r['id'])
     if r['place'] in places and not any(d['id'] == r['door'] and d['place'] == r['place'] for d in load('block_doors.json')['rows']):
         problems.append('transporters / %s / door: "%s" is not a block door of its place' % (r['id'], r['door']))
+dressers = load('dressing_room.json')      # dressing rooms (added 2026-12-20)
+check_columns(dressers, 'dressing_room')
+for r in dressers['rows']:
+    if r['place'] not in places:
+        problems.append('dressing_room / %s / place: "%s" is not a zones row' % (r['id'], r['place']))
+    if r['only'] not in ('always', 'after-class'):
+        problems.append('dressing_room / %s / only: always or after-class' % r['id'])
+    if not 0 <= r['entry'] < 256 or len(r['pos']) != 3 or len(r['back']) != 3:
+        problems.append('dressing_room / %s: entry 0-255, pos and back three numbers' % r['id'])
+suits = load('clothes_suits.json')
+check_columns(suits, 'clothes_suits')
+for r in suits['rows']:
+    if not re.fullmatch(r'09[0-9A-F]{4}00', r['code']) or r['sex'] not in (0, 1) or not 1 <= r['kind'] <= 6:
+        problems.append('clothes_suits / %s %d: code 09TTNN00, sex 0/1, kind 1-6' % (r['code'], r['sex']))
 keys = load('keys.json')
 check_columns(keys, 'keys')
 # The client's key table has fixed kind ranges. Show flags must stay between the fence and box flags.
@@ -789,9 +803,9 @@ for r in ls['rows']:
     if r['id'] in seen_ls:
         problems.append('launcher_settings / %s / id: used twice' % r['id'])
     seen_ls.add(r['id'])
-    if r['target'] not in ('xenia', 'xconfig', 'game_option', 'game_code', 'remap'):
-        problems.append('launcher_settings / %s / target: "%s" is not xenia, xconfig, game_option, game_code or remap' % (r['id'], r['target']))
-    if r['target'] == 'game_code':
+    if r['target'] not in ('xenia', 'xconfig', 'game_option', 'game_code', 'game_code_late', 'remap'):
+        problems.append('launcher_settings / %s / target: "%s" is not xenia, xconfig, game_option, game_code, game_code_late or remap' % (r['id'], r['target']))
+    if r['target'] in ('game_code', 'game_code_late'):
         for v in r['values']:
             for w in str(v[1]).split(';'):
                 a, _, b = w.partition('=')

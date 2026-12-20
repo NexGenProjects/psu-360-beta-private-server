@@ -126,7 +126,7 @@ namespace NpcViewer
         {
             if (end - start < 5 || d[end - 4] != (byte)'.') return;
             string ext = Encoding.ASCII.GetString(d, end - 4, 4);
-            string to = ext == ".unj" ? ".ynj" : ext == ".unt" ? ".ynt" : ext == ".unm" ? ".ynm" : ext == ".unv" ? ".ynv" : ext == ".una" ? ".yna" : ext == ".unr" ? ".ynr" : ext == ".gim" ? ".xvr" : null;
+            string to = ext == ".unj" ? ".ynj" : ext == ".unt" ? ".ynt" : ext == ".unm" ? ".ynm" : ext == ".unv" ? ".ynv" : ext == ".una" ? ".yna" : ext == ".unr" ? ".ynr" : ext == ".gim" || ext == ".uvr" ? ".xvr" : null;      // .uvr: PSPI's pictures (2026-12-19)
             if (to != null) Encoding.ASCII.GetBytes(to).CopyTo(d, end - 4);
         }
 

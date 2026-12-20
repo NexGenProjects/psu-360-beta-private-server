@@ -105,6 +105,22 @@
    "value": 1,
    "meaning": "the item icon picture (ad_icon_all.xvr) with the PSP's mag icons",
    "source": "creator 2026-12-07: 'bring the icon for it in the game files too' (the Item Manager draws the PSP mag icons into these)"
+  },
+  {
+   "id": "roll-common",
+   "place": "DATA",
+   "file": "ga_PlyCommon.nbl",
+   "value": 1,
+   "meaning": "the common motions with Phantasy Star Portable 2 Infinity's roll (DLC Importer --roll; ga_tbl.nbl, shared above, has it too)",
+   "source": "request 2026-12-19: 'import the rolling mechanic into our player animations' (every player's game needs the roll's motion to show anyone's roll)"
+  },
+  {
+   "id": "roll-patch",
+   "place": "patches",
+   "file": "534507E9 - PSPI Roll.patch.toml",
+   "value": 1,
+   "meaning": "loads PSPI's roll and plays it on the roll button (DLC Importer --roll); a host without it: the joiner's copy is put aside",
+   "source": "request 2026-12-19: 'import the rolling mechanic into our player animations'"
   }
  ]
 }

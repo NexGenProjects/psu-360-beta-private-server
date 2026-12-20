@@ -144,9 +144,9 @@ namespace NpcViewer
         {
             string want = name + ".xvr";
             string dir = System.IO.Path.GetDirectoryName(modelPath);
-            bool psp = IsPsp(modelPath);
+            string psp = DlcOf(modelPath);
             var where = Archives.Where(x => x.Textures != null && x.Textures.Contains(want) && x.Path != modelPath)
-                .OrderByDescending(x => System.IO.Path.GetDirectoryName(x.Path) == dir ? 2 : IsPsp(x.Path) == psp ? 1 : 0).Take(3);
+                .OrderByDescending(x => System.IO.Path.GetDirectoryName(x.Path) == dir ? 2 : DlcOf(x.Path) == psp ? 1 : 0).Take(3);
             foreach (var x in where)
             {
                 try
@@ -169,9 +169,9 @@ namespace NpcViewer
         public List<string> FindList(string shape, string modelPath)
         {
             string want = shape.Substring(0, shape.Length - 4) + ".ynt", dir = System.IO.Path.GetDirectoryName(modelPath);
-            bool psp = IsPsp(modelPath);
+            string psp = DlcOf(modelPath);
             foreach (var x in Archives.Where(x => x.TexLists != null && x.TexLists.Contains(want) && x.Path != modelPath)
-                .OrderByDescending(x => System.IO.Path.GetDirectoryName(x.Path) == dir ? 2 : IsPsp(x.Path) == psp ? 1 : 0).Take(3))
+                .OrderByDescending(x => System.IO.Path.GetDirectoryName(x.Path) == dir ? 2 : DlcOf(x.Path) == psp ? 1 : 0).Take(3))
                 try
                 {
                     var nbl = Nbl.Read(File.ReadAllBytes(x.Path));
@@ -205,7 +205,11 @@ namespace NpcViewer
             return bones.Count > 0 ? string.Join("|", bones) : own;
         }
 
-        public static bool IsPsp(string path) => path.IndexOf(@"DLC-PSP\", StringComparison.OrdinalIgnoreCase) >= 0;
+        public static bool IsPsp(string path) => DlcOf(path) != null;
+
+        /// <summary>The imported game a file is from: "DLC-PSP", "DLC-PSPI" (Phantasy Star Portable 2 Infinity, added 2026-12-19), or null for the beta's own.</summary>
+        static readonly string[] DlcFolders = { "DLC-PSP", "DLC-PSPI" };      // as viewer/PspMaps.cs Folders (the Item Manager builds this file without it)
+        public static string DlcOf(string path) => DlcFolders.FirstOrDefault(f => path.IndexOf("\\" + f + "\\", StringComparison.OrdinalIgnoreCase) >= 0);
 
         /// <summary>The models that can play an archive's animations: those with the same bone names (the biggest first: an enemy's body before the
         /// small stand-ins kept with the animations), then the archive's own.</summary>
@@ -220,8 +224,8 @@ namespace NpcViewer
                     foreach (var s in x.Shapes)
                         if (s.Bones != null && bones.Contains(s.Bones)) hits.Add((x, s));
             foreach (var s in a.Shapes) if (!hits.Any(h => h.Item1 == a && h.Item2 == s)) hits.Add((a, s));
-            bool psp = IsPsp(a.Path);
-            return hits.OrderByDescending(h => IsPsp(h.Item1.Path) == psp ? 1 : 0).ThenByDescending(h => h.Item2.Size).ToList();
+            string psp = DlcOf(a.Path);
+            return hits.OrderByDescending(h => DlcOf(h.Item1.Path) == psp ? 1 : 0).ThenByDescending(h => h.Item2.Size).ToList();
         }
     }
 
@@ -259,7 +263,7 @@ namespace NpcViewer
         public List<string> TryLists()
         {
             var log = new List<string>();
-            for (int src = 1; src >= 0; src--)
+            for (int src = source.Items.Count - 1; src >= 0; src--)
             {
                 source.SelectedIndex = src;
                 log.Add("list " + source.SelectedItem + ": " + archives.Items.Count + " files");
@@ -284,7 +288,7 @@ namespace NpcViewer
             Text = "Animations: Xbox 360 beta and imported PSP enemies";
             Width = 1200; Height = 760;
             StartPosition = FormStartPosition.CenterScreen;
-            source.Items.AddRange(new object[] { "Xbox 360 beta (DATA)", "Phantasy Star Portable (DLC-PSP)" });
+            source.Items.AddRange(new object[] { "Xbox 360 beta (DATA)", "Phantasy Star Portable (DLC-PSP)", "Phantasy Star Portable 2 Infinity (DLC-PSPI)" });
             foreach (var s in new[] { "0.25x", "0.5x", "1x", "2x" }) speed.Items.Add(s);
             speed.SelectedIndex = 2;
             var left = new Panel { Dock = DockStyle.Left, Width = 340 };
@@ -350,7 +354,7 @@ namespace NpcViewer
             if (IsDisposed) return;     // closed while it was looking
             int all = index.Archives.Count(a => a.Motions > 0);
             status.Text = all + " files with animations. Drag to turn the model, wheel to zoom, double-click to reset.";
-            source.SelectedIndex = pick != null && pick.IndexOf("DLC-PSP", StringComparison.OrdinalIgnoreCase) >= 0 ? 1 : 0;
+            source.SelectedIndex = pick == null ? 0 : pick.IndexOf("DLC-PSPI", StringComparison.OrdinalIgnoreCase) >= 0 ? 2 : pick.IndexOf("DLC-PSP", StringComparison.OrdinalIgnoreCase) >= 0 ? 1 : 0;
             if (pick != null)
             {
                 if (extraRoots.Length > 0) search.Text = Path.GetFileNameWithoutExtension(pick);      // the Item Manager's pick: its weapon's moves only
@@ -379,7 +383,7 @@ namespace NpcViewer
         {
             var log = new List<string>();
             int files = 0, fails = 0;
-            for (int src = 0; src < 2; src++)
+            for (int src = 0; src < source.Items.Count; src++)
             {
                 try { source.SelectedIndex = src; } catch (Exception ex) { log.Add("list " + src + ": " + ex); fails++; continue; }
                 foreach (Row row in archives.Items.Cast<Row>().ToList())
@@ -410,14 +414,14 @@ namespace NpcViewer
         void Fill()
         {
             if (index == null) return;
-            bool psp = source.SelectedIndex == 1;
+            string want = source.SelectedIndex == 1 ? "DLC-PSP" : source.SelectedIndex == 2 ? "DLC-PSPI" : null;
             string q = search.Text.Trim().ToLowerInvariant();
             archives.BeginUpdate();
             archives.Items.Clear();
             foreach (var a in index.Archives.Where(x => x.Motions > 0).OrderBy(x => x.Path, StringComparer.OrdinalIgnoreCase))
             {
-                bool isPsp = a.Path.IndexOf("\\DLC-PSP\\", StringComparison.OrdinalIgnoreCase) >= 0;
-                if (isPsp != psp || a.Path.IndexOf("\\DLC-", StringComparison.OrdinalIgnoreCase) >= 0 && !isPsp) continue;
+                string dlc = AnimIndex.DlcOf(a.Path);
+                if (dlc != want || a.Path.IndexOf("\\DLC-", StringComparison.OrdinalIgnoreCase) >= 0 && dlc == null) continue;
                 string name = Path.GetFileNameWithoutExtension(a.Path);
                 string family = a.FirstMotion != null ? a.FirstMotion.Replace(".ynm", "") : "";
                 string text = name + "  (" + a.Motions + ")";

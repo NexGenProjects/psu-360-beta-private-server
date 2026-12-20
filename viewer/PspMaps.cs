@@ -19,12 +19,24 @@ namespace NpcViewer
         /// (catalog path), Name = xf_sn_&lt;area&gt;&lt;number&gt;_00, Folder = Scene or Scene2, Path = the copy.</summary>
         public sealed class Installed { public string Psp, Name, Area, Folder, Label, Path; public int Number; }
 
-        /// <summary>The PSP maps in the game's map folders (DLC-PSP/maps.json), by their DLC-PSP catalog path.</summary>
-        public static Dictionary<string, Installed> InstalledMaps(string data)
+        /// <summary>The PSP-type sources' folders under DATA (added 2026-12-19: Phantasy Star Portable, then Phantasy Star Portable 2 Infinity). Their catalog paths
+        /// are DLC-PSP's as they are and the others' prefixed with their folder ('DLC-PSPI/...'), so a path is unique across them and DLC-PSP's stay as saved.</summary>
+        public static readonly string[] Folders = { "DLC-PSP", "DLC-PSPI" };
+
+        static string Key(string dlc, string rel) => dlc == "DLC-PSP" ? rel : dlc + "/" + rel;
+
+        /// <summary>The PSP maps in the game's map folders (each source's maps.json; dlc null = every source), by their catalog path.</summary>
+        public static Dictionary<string, Installed> InstalledMaps(string data, string dlc = null)
         {
             var found = new Dictionary<string, Installed>(StringComparer.OrdinalIgnoreCase);
-            string f = System.IO.Path.Combine(data, "DLC-PSP", "maps.json");
-            if (!File.Exists(f)) return found;
+            foreach (var d in Folders.Where(x => dlc == null || x.Equals(dlc, StringComparison.OrdinalIgnoreCase))) InstalledInto(found, data, d);
+            return found;
+        }
+
+        static void InstalledInto(Dictionary<string, Installed> found, string data, string dlc)
+        {
+            string f = System.IO.Path.Combine(data, dlc, "maps.json");
+            if (!File.Exists(f)) return;
             try
             {
                 var root = (Dictionary<string, object>)new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.DeserializeObject(File.ReadAllText(f));
@@ -36,14 +48,20 @@ namespace NpcViewer
                 }
             }
             catch (Exception) { }
-            return found;
         }
 
-        public static List<Entry> List(string data)
+        /// <summary>The maps of every PSP-type source (dlc null) or of one (DLC-PSP, DLC-PSPI).</summary>
+        public static List<Entry> List(string data, string dlc = null)
         {
             var found = new List<Entry>();
-            string dir = Path.Combine(data, "DLC-PSP"), cat = Path.Combine(dir, "catalog.json");
-            if (!File.Exists(cat)) return found;
+            foreach (var d in Folders.Where(x => dlc == null || x.Equals(dlc, StringComparison.OrdinalIgnoreCase))) ListInto(found, data, d);
+            return found.OrderBy(r => r.Label).ThenBy(r => r.File).ToList();
+        }
+
+        static void ListInto(List<Entry> found, string data, string dlc)
+        {
+            string dir = Path.Combine(data, dlc), cat = Path.Combine(dir, "catalog.json");
+            if (!File.Exists(cat)) return;
             try
             {
                 var js = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
@@ -56,11 +74,11 @@ namespace NpcViewer
                     if (shapes.Count == 0) continue;
                     string rel = f["path"].ToString(), path = Path.Combine(dir, rel.Replace('/', Path.DirectorySeparatorChar));
                     if (!File.Exists(path)) continue;
-                    found.Add(new Entry { Path = path, File = rel.Replace("_unlisted/", ""), Label = Label(shapes, f.ContainsKey("status") ? f["status"]?.ToString() : null), Area = AreaOf(shapes), Rel = rel });
+                    string label = Label(shapes, f.ContainsKey("status") ? f["status"]?.ToString() : null);
+                    found.Add(new Entry { Path = path, File = (dlc == "DLC-PSP" ? "" : "PSPI ") + rel.Replace("_unlisted/", ""), Label = dlc == "DLC-PSP" ? label : "PSPI: " + label, Area = AreaOf(shapes), Rel = Key(dlc, rel) });
                 }
             }
             catch (Exception) { }
-            return found.OrderBy(r => r.Label).ThenBy(r => r.File).ToList();
         }
 
         /// <summary>The PSP area a map is in: its backdrop's first two letters (sf_..._dvn_: sf), "" when it names none.</summary>
@@ -102,6 +120,11 @@ namespace NpcViewer
                 case "st": return "red block halls";
                 case "sm": return "dark highlands";
                 case "mc": return "mushroom forest";
+                case "sv": return "volcano";                  // these five: Phantasy Star Portable 2 Infinity's own areas (added 2026-12-19)
+                case "mf": return "seaside field";
+                case "sb": return "ship halls";
+                case "sz": return "PSO-style stages";
+                case "sj": return "shrine halls";
                 default: return null;
             }
         }

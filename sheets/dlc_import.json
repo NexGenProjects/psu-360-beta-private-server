@@ -1,5 +1,5 @@
 {
- "about": "The DLC importer (dlcimporter/ (DLC Importer.exe), creator 2026-11-14: import the Phantasy Star Portable content into DATA/DLC-PSP, converted to the 360's file format, never overwriting the game's own data; the tool is to take the next PSP-type import too, and later the 360 full game and Ambition of the Illuminus). sources: one row a game the importer can read. formats: one row a kind of file inside them, and what the importer does with it. Every source writes only inside its own out folder under the game's DATA. map_install: one row a PSP area (its backdrop's first two letters): the game's area code it goes in as (the area table at 8271AC18, rows of 0x14, +7 = 1: DATA/Scene2) and the folder that code reads from; each converted PSP map is copied there as xf_sn_<area><number>_00.nbl, numbers from first_number up that no file of the game has, kept from import to import in DLC-PSP/maps.json; a file the importer didn't write is never replaced. sa (the desert crater) has no code of its own in the beta's table, so it goes in as sd.",
+ "about": "The DLC importer (dlcimporter/ (DLC Importer.exe), creator 2026-11-14: import the Phantasy Star Portable content into DATA/DLC-PSP, converted to the 360's file format, never overwriting the game's own data; the tool is to take the next PSP-type import too, and later the 360 full game and Ambition of the Illuminus). sources: one row a game the importer can read. formats: one row a kind of file inside them, and what the importer does with it. Every source writes only inside its own out folder under the game's DATA. map_install: one row a PSP area (its backdrop's first two letters): the game's area code it goes in as (the area table at 8271AC18, rows of 0x14, +7 = 1: DATA/Scene2) and the folder that code reads from; each converted PSP map is copied there as xf_sn_<area><number>_00.nbl, numbers from first_number up that no file of the game has, kept from import to import in DLC-PSP/maps.json; a file the importer didn't write is never replaced. sa (the desert crater) has no code of its own in the beta's table, so it goes in as sd. pspi (added 2026-12-19): Phantasy Star Portable 2 Infinity, read from its disc image in place (Iso.cs), into DATA/DLC-PSPI; map_numbers: added to every map_install first_number for that source (DLC-PSPI's maps 8001 up, DLC-PSP's 7001 up); the PSP Texture Fix Patch is Phantasy Star Portable's only.",
  "sources": [
   {
    "id": "psp",
@@ -11,7 +11,22 @@
    "movies": "PSP_GAME/USRDIR/Movie",
    "out": "DLC-PSP",
    "status": "imports",
-   "source": "creator 2026-11-14; UMD_DATA.BIN 'ULUS-10410', PARAM.SFO TITLE 'Phantasy Star Portable'; file.fpb read 2026-11-14 (~/psu-work/psp/index.py): AFS groups and AF50 groups"
+   "source": "creator 2026-11-14; UMD_DATA.BIN 'ULUS-10410', PARAM.SFO TITLE 'Phantasy Star Portable'; file.fpb read 2026-11-14 (~/psu-work/psp/index.py): AFS groups and AF50 groups",
+   "map_numbers": 0
+  },
+  {
+   "id": "pspi",
+   "name": "Phantasy Star Portable 2 Infinity",
+   "platform": "psp",
+   "disc_id": "NPJH-50332",
+   "input": "DLC Importer/Full Game Files To Import/PSPI Files To Import",
+   "archive": "PSP_GAME/USRDIR/file.fpb",
+   "more_archives": [{"path": "PSP_GAME/INSDIR/MEDIA.FPB", "folder": "media", "what": "the install data (271,546,368 bytes): 1,992 packages (23,608 files: 5,779 animations, 1,229 models, 4,031 + 197 pictures, the *Text_J.bin texts) and 25 RIFF sounds, into DLC-PSPI/media"}],
+   "movies": "none",
+   "out": "DLC-PSPI",
+   "status": "imports",
+   "source": "request 2026-12-19: 'Time for you to start with the next batch of converting from another game ... phantasy star portaible infinity. Begin importing missions, textures, models, Animations and so on just like last time. Allow us to also import weapons as all later ... The patched files will go in ... DATA\\DLC-PSPI ... This is considered a dlc'. Phantasy Star Portable 2 Infinity (English).iso: UMD_DATA.BIN 'NPJH-50332' (the Japanese release the English patch is applied to); PSP_GAME/USRDIR/file.fpb 872,810,496 bytes, read in place from the image (dlcimporter/Iso.cs). Its file.fpb has no AFS / AF50 groups (its file list is kept encrypted at the start), so every file is one the reader finds by what it is (NMLL packages, RIFF sound) and names from inside, under _unlisted; the packages are the PSP's NMLL / TMLL as Phantasy Star Portable's, most of them (3,128 of 3,828) in PSPI's newer kind (version 0x1002: laid out on 0x40 bytes, Blowfish on the body's first bytes only, raw Deflate instead of PRS; dlcimporter Program.cs ReadPart), and the pictures are UVRT after a 16-byte GBIX (Textures.ReadUvr). Movies (PSP_GAME/USRDIR/Movie, .pmf) are left in the image. Maps go into the game's map folders numbered from each map_install row's first_number + map_numbers (8001 up), apart from DLC-PSP's (7001 up)",
+   "map_numbers": 1000
   },
   {
    "id": "psp2",
@@ -23,7 +38,8 @@
    "movies": "PSP_GAME/USRDIR/Movie",
    "out": "DLC-PSP2",
    "status": "later",
-   "source": "creator 2026-11-14: 'make it a tool for the next psp type of dlc import as well'; same reader as psp, its disc id checked when it is added"
+   "source": "creator 2026-11-14: 'make it a tool for the next psp type of dlc import as well'; same reader as psp, its disc id checked when it is added",
+   "map_numbers": 0
   },
   {
    "id": "xbox360-full",
@@ -35,7 +51,8 @@
    "movies": "none",
    "out": "DLC-Base-360",
    "status": "later",
-   "source": "creator 2026-11-14: 'it will support adding files to the engine as well from the xbox 360 full game' ('We will do the others another day')"
+   "source": "creator 2026-11-14: 'it will support adding files to the engine as well from the xbox 360 full game' ('We will do the others another day')",
+   "map_numbers": 0
   },
   {
    "id": "aoti",
@@ -47,7 +64,8 @@
    "movies": "none",
    "out": "DLC-AOTI-PC",
    "status": "later",
-   "source": "creator 2026-11-14: 'along with ambition of illuminus update'; the folder DATA/DLC-AOTI-PC is already there"
+   "source": "creator 2026-11-14: 'along with ambition of illuminus update'; the folder DATA/DLC-AOTI-PC is already there",
+   "map_numbers": 0
   }
  ],
  "formats": [
@@ -381,6 +399,46 @@
    "psp_area": "mc",
    "label": "mushroom forest",
    "game_area": "mc",
+   "folder": "Scene2",
+   "first_number": 7001,
+   "status": "done"
+  },
+  {
+   "psp_area": "sv",
+   "label": "volcano (PSPI; textures sv_lxf_magma ...)",
+   "game_area": "sv",
+   "folder": "Scene2",
+   "first_number": 7001,
+   "status": "done"
+  },
+  {
+   "psp_area": "mf",
+   "label": "seaside field (PSPI; mf_dvn_sea, sf_ textures)",
+   "game_area": "mf",
+   "folder": "Scene",
+   "first_number": 7001,
+   "status": "done"
+  },
+  {
+   "psp_area": "sb",
+   "label": "ship halls (PSPI; sb_lxx_ / ee_lxx_ textures)",
+   "game_area": "sb",
+   "folder": "Scene",
+   "first_number": 7001,
+   "status": "done"
+  },
+  {
+   "psp_area": "sz",
+   "label": "PSO-style stages (PSPI; sm_xxx_pso_ textures): no code of its own in the beta, in as dark highlands (sm)",
+   "game_area": "sm",
+   "folder": "Scene2",
+   "first_number": 7001,
+   "status": "done"
+  },
+  {
+   "psp_area": "sj",
+   "label": "shrine halls (PSPI; sj_lxx_ yuka/yane/sasa): no code of its own in the beta, in as the red-leaf forest (sk)",
+   "game_area": "sk",
    "folder": "Scene2",
    "first_number": 7001,
    "status": "done"

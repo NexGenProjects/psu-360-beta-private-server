@@ -58,6 +58,8 @@ namespace PsuServer.Generated
             ("mags-patch", "patches", "534507E9 - Item Manager mags.patch.toml"),
             ("window", "DATA", "ga_window.nbl"),
             ("window-wide", "DATA", "ga_window_w.nbl"),
+            ("roll-common", "DATA", "ga_PlyCommon.nbl"),
+            ("roll-patch", "patches", "534507E9 - PSPI Roll.patch.toml"),
         };
     }
 }

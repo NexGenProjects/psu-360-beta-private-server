@@ -75,6 +75,44 @@ namespace NpcViewer
             return p;
         }
 
+        public static bool IsUvr(byte[] d, int at) => at + 16 <= d.Length && Encoding.ASCII.GetString(d, at, 4) == "UVRT";
+
+        /// <summary>A PSPI picture (UVRT, added 2026-12-19; 34,674 on the disc, each after a 16-byte GBIX): {"UVRT", u32 size after these 8 bytes,
+        /// u8 colours (0 RGBA5551, 1 RGBA5650, 2 RGBA4444, 3 RGBA8888: not the GIM's order), u8 kind, u16 0, u16 width, u16 height}, then the palette
+        /// (16 or 256 colours) and the pixels in the PSP's tiles (16 bytes x 8 rows). Kind 0x80 + {0 colours, 1 colours with smaller levels after,
+        /// 6/7 index 4-bit with a 16-bit palette (7 with levels), 8/9 the same with a 32-bit palette, A/B index 8-bit 16-bit palette, C/D 32-bit};
+        /// the 2026-12-19 count: 0x86 11,963, 0x88 5,508, 0x81 323, 0x8A 126, 0x80 39, 0x8C 15. Only the first level is read.</summary>
+        public static Picture ReadUvr(byte[] d, int at, int len)
+        {
+            int cf = d[at + 8], kind = d[at + 9] & 0x7F, w = U16(d, at + 12), h = U16(d, at + 14);
+            if (cf > 3 || w == 0 || h == 0 || w > 4096 || h > 4096 || kind > 0xD || kind >= 2 && kind <= 5) throw new Exception("UVRT kind " + d[at + 8] + "/" + d[at + 9].ToString("x2") + " " + w + "x" + h);
+            int fmt = cf == 0 ? 1 : cf == 1 ? 0 : cf;                 // as the GIM numbers them, for Colour
+            int cb = fmt == 3 ? 4 : 2, idx = kind < 2 ? 0 : kind < 0xA ? 4 : 8, pals = idx == 4 ? 16 : idx == 8 ? 256 : 0;
+            int bpp = idx == 0 ? cb * 8 : idx, end = at + len, o = at + 16;
+            var colours = new int[pals];
+            for (int i = 0; i < pals; i++) colours[i] = Colour(d, o + i * cb, fmt);
+            o += pals * cb;
+            // untile: rows of pitch bytes (at least one 16-byte tile across), in tiles of 16 bytes x 8 rows
+            int pitch = Math.Max(16, w * bpp / 8), across = pitch / 16, rows = Align(h, 8);
+            var lin = new byte[pitch * rows];
+            for (int y = 0; y < rows; y++)
+                for (int bx = 0; bx < across; bx++)
+                {
+                    int s = o + ((y / 8 * across + bx) * 8 + y % 8) * 16;
+                    if (s + 16 <= end) Array.Copy(d, s, lin, y * pitch + bx * 16, 16);
+                }
+            var p = new Picture { W = w, H = h, Argb = new int[w * h], Kind = fmt == 0 ? 5 : fmt == 1 ? 2 : fmt == 2 ? 4 : 6 };
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    int row = y * pitch;
+                    if (idx == 0) { p.Argb[y * w + x] = Colour(lin, row + x * cb, fmt); continue; }
+                    int k = idx == 4 ? ((x & 1) != 0 ? lin[row + x / 2] >> 4 : lin[row + x / 2] & 15) : lin[row + x];
+                    p.Argb[y * w + x] = colours[k];
+                }
+            return p;
+        }
+
         static int Bpp(int fmt) => fmt <= 2 || fmt == 6 ? 16 : fmt == 3 || fmt == 7 ? 32 : fmt == 4 ? 4 : 8;
         static int Align(int v, int a) => (v + a - 1) / a * a;
 
@@ -157,8 +195,11 @@ namespace NpcViewer
         }
 
         /// <summary>Within a channel's rounding (4-bit colour: 17 apart), the viewer reads back what was written.</summary>
+        /// <summary>An effect picture (eff_*) is read by the viewer with its brightness baked into its alpha (viewer/Model.cs IsEffect), so its alpha
+        /// is not compared (added 2026-12-19: PSPI's 1,859 eff_ pictures in 8888, 4444 and 5551).</summary>
         public static bool Same(Picture p, Texture t)
         {
+            bool skipAlpha = t.IsEffect;
             if (t.W != Pow2(p.W) || t.H != Pow2(p.H)) return false;
             int tol = p.Kind == 6 ? 0 : p.Kind == 4 ? 9 : 5;
             for (int y = 0; y < p.H; y++)
@@ -168,6 +209,7 @@ namespace NpcViewer
                     for (int s = 0; s < 32; s += 8)
                     {
                         int ca = (a >> s) & 255, cb = (b >> s) & 255;
+                        if (s == 24 && skipAlpha) continue;
                         if (s == 24 && p.Kind == 2) { if ((ca >= 128) != (cb >= 128)) return false; continue; }
                         if (s == 24 && p.Kind == 5) continue;
                         if (Math.Abs(ca - cb) > (s == 8 && p.Kind == 5 ? tol / 2 + 1 : tol)) return false;

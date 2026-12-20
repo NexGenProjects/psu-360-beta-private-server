@@ -16,6 +16,7 @@ namespace MissionImporter
         static void Main(string[] args)
         {
             if (args.Length >= 6 && args[0] == "--draft") { Environment.Exit(Draft(args)); return; }
+            if (args.Length >= 5 && args[0] == "--import-missions") { Environment.Exit(PspiMissions.Run(args)); return; }      // Phantasy Star Portable 2 Infinity's missions (PspiMissions.cs)
             if (args.Length >= 4 && (args[0] == "--save-over" || args[0] == "--restore")) { Environment.Exit(SaveOver(args)); return; }
             if (args.Length >= 4 && (args[0] == "--export" || args[0] == "--import-check")) { Environment.Exit(FileCheck(args)); return; }
             if (args.Length >= 2 && args[0] == "--lobby-check") { Environment.Exit(LobbyCheck(args)); return; }

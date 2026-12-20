@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
+using System.Threading;
 using System.Text.RegularExpressions;
 using System.Web.Script.Serialization;
 
@@ -66,13 +67,19 @@ namespace NpcViewer
             if ((string)src["status"] != "imports") throw new Exception(src["name"] + " is not imported yet (its row says \"" + src["status"] + "\")");
             string game = pos.Count > 1 ? pos[1] : FindContent();
             string data = Path.Combine(game, "DATA");
-            if (args.Contains("--maps"))            // only put the imported PSP maps in the game's map folders again
+            if (args.Contains("--roll"))            // only PSPI's roll into the game's common motion packs and its patch file (Roll.cs, added 2026-12-19)
             {
-                Console.WriteLine(new JavaScriptSerializer().Serialize(MapInstall.Run(data, (object[])sheet["map_install"], dry)));
+                Console.WriteLine(new JavaScriptSerializer().Serialize(Roll.Install(game, dry)));
                 Pause(args);
                 return 0;
             }
-            if (sheet.TryGetValue("texture_pack", out var tpo) && (string)src["platform"] == "psp")
+            if (args.Contains("--maps"))            // only put the imported PSP maps in the game's map folders again
+            {
+                Console.WriteLine(new JavaScriptSerializer().Serialize(MapInstall.Run(data, (object[])sheet["map_install"], dry, (string)src["out"], src.TryGetValue("map_numbers", out var mn) ? System.Convert.ToInt32(mn) : 0)));
+                Pause(args);
+                return 0;
+            }
+            if (sheet.TryGetValue("texture_pack", out var tpo) && (string)src["id"] == "psp")      // the PSP Texture Fix Patch is Phantasy Star Portable's (2026-12-19: not PSPI's)
             {
                 var tp = (Dictionary<string, object>)tpo;
                 string from = Path.Combine(game, (string)tp["folder"]), kept = Path.Combine(game, ((string)tp["kept_in"]).Replace('/', Path.DirectorySeparatorChar));
@@ -91,8 +98,10 @@ namespace NpcViewer
             beta_mechanics = sheet.TryGetValue("beta_mechanics", out var bmo) ? (Dictionary<string, object>)bmo : null;
             if (sheet.TryGetValue("join_rooms", out var jro) && jro is Dictionary<string, object> jr && jr.TryGetValue("on", out var jon)) JoinRooms = jon is bool jb && jb;
             var summary = ImportPsp(src, game, only, dry, (object[])sheet["formats"]);
-            if (only == null && (string)src["id"] == "psp")
-                foreach (var kv in MapInstall.Run(data, (object[])sheet["map_install"], dry)) summary[kv.Key] = kv.Value;
+            if (only == null && (string)src["platform"] == "psp")      // each PSP-type source's maps into the game's map folders, numbered from its own range (2026-12-19)
+                foreach (var kv in MapInstall.Run(data, (object[])sheet["map_install"], dry, (string)src["out"], src.TryGetValue("map_numbers", out var mn) ? System.Convert.ToInt32(mn) : 0)) summary[kv.Key] = kv.Value;
+            if (only == null && (string)src["id"] == "pspi")        // and PSPI's roll into the game's common motion packs (Roll.cs, added 2026-12-19)
+                try { summary["roll"] = Roll.Install(game, dry); } catch (Exception x) { summary["roll"] = "not installed: " + x.Message; }
             if (TexturePack.Rows > 0)
             {
                 summary["texture_pack_found"] = TexturePack.Found; summary["texture_pack_not_listed"] = TexturePack.Missed;
@@ -147,6 +156,8 @@ namespace NpcViewer
             p.Key = p.Tex ? 0 : p.Rest[1];
             uint use = p.Tex ? entryKey : p.Key;
             var bf = use != 0 ? new Blowfish(use, true) : null;
+            bool fresh = IsNewKind(d, at);
+            int al = fresh ? 0x40 : Sec;
             for (int i = 0; i < n; i++)
             {
                 int e = at + head + 0x60 * i;
@@ -157,19 +168,38 @@ namespace NpcViewer
                 for (int k = 0; k < 4; k++) en.Nums[k] = U32(mid, 0x20 + 4 * k);
                 p.Entries.Add(en);
             }
-            int dataAt = at + A((int)hdr);
+            int dataAt = at + Up((int)hdr, al);
             int size = (int)(comp != 0 ? comp : unc);
             var raw = Sub(d, dataAt, size);
-            if (bf != null && !p.Tex) bf.Decrypt(raw, raw.Length & ~7);
-            p.Body = comp != 0 ? Prs.Unpack(raw, (int)unc) : raw;
-            p.End = A(dataAt + size);
+            if (bf != null && !p.Tex) bf.Decrypt(raw, (fresh ? Math.Min(((size ^ (size >> 11)) & 0xE0) + 0x20, size) : raw.Length) & ~7);
+            p.Body = comp == 0 ? raw : fresh ? Inflate(raw, (int)unc) : Prs.Unpack(raw, (int)unc);
+            p.End = at + Up(dataAt - at + size, al);
             if (ptrlen != 0)
             {
                 p.Ptrs = new uint[ptrlen / 4];
                 for (int i = 0; i < p.Ptrs.Length; i++) p.Ptrs[i] = U32(d, p.End + 4 * i);
-                p.End = A(p.End + (int)ptrlen);
+                p.End = at + Up(p.End - at + (int)ptrlen, al);
             }
             return p;
+        }
+
+        /// <summary>PSPI's newer packages (version 0x1002: byte +5 has 0x10; the PSPI program's header reader 08D56C34) are laid out on 0x40 bytes
+        /// from the package's start instead of 0x800, Blowfish covers only the body's first min(((n ^ n >> 11) & 0xE0) + 0x20, n) bytes (08D5752C;
+        /// a TMLL's body has none), and a compressed body is raw Deflate (RFC 1951, no zlib header; 08DE0C40) instead of PRS (added 2026-12-19).</summary>
+        static bool IsNewKind(byte[] d, int at) => at + 6 <= d.Length && (d[at + 5] & 0x10) != 0;
+        static int Up(int x, int a) => (x + a - 1) & ~(a - 1);
+        static long UpL(long x, long a) => (x + a - 1) & ~(a - 1);
+
+        static byte[] Inflate(byte[] raw, int unc)
+        {
+            var o = new byte[unc];
+            using (var z = new System.IO.Compression.DeflateStream(new MemoryStream(raw), System.IO.Compression.CompressionMode.Decompress))
+            {
+                int got = 0;
+                while (got < unc) { int n = z.Read(o, got, unc - got); if (n <= 0) break; got += n; }
+                if (got != unc) throw new Exception("Deflate gave " + got + " bytes of " + unc);
+            }
+            return o;
         }
 
         static byte[] Sub(byte[] d, int at, int n) { var b = new byte[Math.Max(0, Math.Min(n, d.Length - at))]; Array.Copy(d, at, b, 0, b.Length); return b; }
@@ -222,6 +252,10 @@ namespace NpcViewer
         [ThreadStatic] static int texturesOk, texturesBad, texturesFromPatch;
         static readonly System.Collections.Concurrent.ConcurrentDictionary<string, int> texWhy = new System.Collections.Concurrent.ConcurrentDictionary<string, int>();
         static void Why(string r) => texWhy.AddOrUpdate(r, 1, (_, n) => n + 1);
+        /// <summary>DLCI_DUMP (a folder): the first 40 textures that are not a GIM are written there, to look at a new picture format (added 2026-12-19).</summary>
+        static readonly string DumpTo = Environment.GetEnvironmentVariable("DLCI_DUMP");
+        static int dumped;
+        static readonly System.Collections.Concurrent.ConcurrentDictionary<string, int> dumpedKinds = new System.Collections.Concurrent.ConcurrentDictionary<string, int>();
 
         /// <summary>The TMLL part's GIM textures become the 360's PVRT ones (Textures.cs), in place: names .gim -> .xvr, new subs, a new body.
         /// One picture a texture entry, null where it could not be read (that entry is kept as it was).</summary>
@@ -234,14 +268,28 @@ namespace NpcViewer
                 int pos = (int)e.Nums[0], size = (int)e.Nums[1];
                 Textures.Picture p = null;
                 byte[] bytes = null, sub = null;
-                if (pos >= 0 && size > 0 && pos + size <= t.Body.Length && Textures.IsGim(t.Body, pos))
-                    try { p = Textures.ReadGim(t.Body, pos, size); var rp = TexturePack.Find(t.Body, pos, size); if (rp != null) { TexturePack.Compare(p, rp, TexturePack.LastFile); p = rp; texturesFromPatch++; } bytes = Textures.WritePvrt(p, e.Sub, out sub); } catch (Exception x) { p = null; Why("not read: " + x.Message); }
-                else Why("not a GIM: " + (pos + 4 <= t.Body.Length && pos >= 0 ? Encoding.ASCII.GetString(t.Body, pos, 4).Replace("\0", ".") : "outside"));
+                /// PSPI's textures open with a GBIX block {"GBIX", u32 LE length, length bytes} before the picture; the picture starts after it (added 2026-12-19).
+                if (pos >= 0 && pos + 8 <= t.Body.Length && Encoding.ASCII.GetString(t.Body, pos, 4) == "GBIX")
+                {
+                    int skip = 8 + (int)BitConverter.ToUInt32(t.Body, pos + 4);
+                    if (skip > 8 && skip < size) { pos += skip; size -= skip; }
+                }
+                bool uvr = pos >= 0 && size > 0 && pos + size <= t.Body.Length && Textures.IsUvr(t.Body, pos);
+                if (pos >= 0 && size > 0 && pos + size <= t.Body.Length && (uvr || Textures.IsGim(t.Body, pos)))
+                    try { p = uvr ? Textures.ReadUvr(t.Body, pos, size) : Textures.ReadGim(t.Body, pos, size); var rp = TexturePack.Find(t.Body, pos, size); if (rp != null) { TexturePack.Compare(p, rp, TexturePack.LastFile); p = rp; texturesFromPatch++; } bytes = Textures.WritePvrt(p, e.Sub, out sub); } catch (Exception x) { p = null; Why("not read: " + x.Message); }
+                else if (DumpTo != null && pos >= 0 && size > 16 && pos + size <= t.Body.Length)
+                {
+                    string key = Encoding.ASCII.GetString(t.Body, pos, 4).Replace(" ", ".") + "_" + t.Body[pos + 8].ToString("x2") + "_" + t.Body[pos + 9].ToString("x2");
+                    Why("dump " + key);
+                    if (dumpedKinds.AddOrUpdate(key, 1, (_, n) => n + 1) <= 3)
+                        File.WriteAllBytes(Path.Combine(DumpTo, key + "_" + Interlocked.Increment(ref dumped) + "_" + NameOf(e) + ".tex"), Sub(t.Body, pos, size));
+                }
+                if (p == null && !(pos >= 0 && size > 0 && pos + size <= t.Body.Length && (uvr || Textures.IsGim(t.Body, pos)))) Why("not a GIM: " +(pos + 4 <= t.Body.Length && pos >= 0 ? Encoding.ASCII.GetString(t.Body, pos, 4).Replace("\0", ".") : "outside"));
                 if (p == null) { bytes = Sub(t.Body, Math.Max(0, pos), Math.Max(0, size)); sub = e.Sub; }
                 else
                 {
                     string n = NameOf(e);
-                    if (n.EndsWith(".gim", StringComparison.OrdinalIgnoreCase)) n = n.Substring(0, n.Length - 4) + ".xvr";
+                    if (n.EndsWith(".gim", StringComparison.OrdinalIgnoreCase) || n.EndsWith(".uvr", StringComparison.OrdinalIgnoreCase)) n = n.Substring(0, n.Length - 4) + ".xvr";
                     e.Name = new byte[0x20];
                     Encoding.ASCII.GetBytes(n.Length > 0x1F ? n.Substring(0, 0x1F) : n).CopyTo(e.Name, 0);
                 }
@@ -447,7 +495,7 @@ namespace NpcViewer
                 for (int i = 0; i < pictures.Count; i++)
                 {
                     if (pictures[i] == null) { texturesBad++; continue; }
-                    if (i < read.Count && Textures.Same(pictures[i], read[i])) texturesOk++; else { texturesBad++; Why(i < read.Count ? "read back differently" : "the viewer found fewer"); }
+                    if (i < read.Count && Textures.Same(pictures[i], read[i])) texturesOk++; else { texturesBad++; Why(i < read.Count ? "read back differently" : "the viewer found fewer"); if (Environment.GetEnvironmentVariable("DLC_DEBUG") != null && i < read.Count) Console.Error.WriteLine("read back differently: " + NameOf(t.Entries[i]) + " kind " + pictures[i].Kind + " " + pictures[i].W + "x" + pictures[i].H + " read " + read[i].W + "x" + read[i].H); }
                 }
             }
             return all;
@@ -474,14 +522,16 @@ namespace NpcViewer
         {
             if (a + 0x30 > d.Length) return A(a + 1);
             uint hdr = U32(d, a + 8), unc = U32(d, a + 16), comp = U32(d, a + 20), ptr = U32(d, a + 24);
-            long e = A(a + A((long)hdr) + (comp != 0 ? comp : unc));
-            if (ptr != 0) e = A(e + ptr);
+            long al = IsNewKind(d, a) ? 0x40 : Sec;
+            long e = a + UpL(UpL(hdr, al) + (comp != 0 ? comp : unc), al);
+            if (ptr != 0) e = a + UpL(e - a + ptr, al);
             if (e + 0x20 <= d.Length && Encoding.ASCII.GetString(d, (int)e, 4) == "TMLL")
             {
-                hdr = U32(d, (int)e + 8); unc = U32(d, (int)e + 16); comp = U32(d, (int)e + 20);
-                e = A(e + A((long)hdr) + (comp != 0 ? comp : unc));
+                long t = e; al = IsNewKind(d, (int)t) ? 0x40 : Sec;
+                hdr = U32(d, (int)t + 8); unc = U32(d, (int)t + 16); comp = U32(d, (int)t + 20);
+                e = t + UpL(UpL(hdr, al) + (comp != 0 ? comp : unc), al);
             }
-            return (int)Math.Min(e, d.Length);
+            return (int)Math.Min(A(e), d.Length);      // the next file starts on a sector
         }
 
         sealed class Item { public string Name; public int At, Size, Group; }
@@ -564,34 +614,22 @@ namespace NpcViewer
         static Dictionary<string, object> ImportPsp(Dictionary<string, object> src, string game, string only, bool dry, object[] formats)
         {
             string bas = Path.Combine(game, (string)src["input"]);
-            string umd = Path.Combine(bas, "UMD_DATA.BIN");
-            string disc = File.Exists(umd) ? Encoding.ASCII.GetString(File.ReadAllBytes(umd), 0, 10) : "";
+            var umdBytes = Iso.ReadInput(bas, "UMD_DATA.BIN");      // from the folder, or from its disc image (2026-12-19: PSPI comes as an .iso)
+            string disc = umdBytes != null && umdBytes.Length >= 10 ? Encoding.ASCII.GetString(umdBytes, 0, 10) : "";
             if ((string)src["disc_id"] != "any" && disc != (string)src["disc_id"]) throw new Exception("this folder holds disc \"" + disc + "\", the sheet expects " + src["disc_id"]);
             string data = Path.Combine(game, "DATA"), outDir = Path.GetFullPath(Path.Combine(data, (string)src["out"]));
             if (!Directory.Exists(data) || string.Equals(outDir.TrimEnd('\\'), Path.GetFullPath(data).TrimEnd('\\'), StringComparison.OrdinalIgnoreCase)
                 || !outDir.StartsWith(Path.GetFullPath(data), StringComparison.OrdinalIgnoreCase))
                 throw new Exception("the out folder must be a folder of its own inside DATA");
-            Console.WriteLine("Reading " + src["archive"] + " ...");
-            var d = File.ReadAllBytes(Path.Combine(bas, (string)src["archive"]));
-            var files = MapFpb(d, out int groupCount);
-            Console.WriteLine(files.Count + " files in " + groupCount + " groups");
-            var folder = new Dictionary<int, string>();
-            for (int g = 0; g < groupCount; g++)
-            {
-                var first = files.FirstOrDefault(f => f.Group == g && f.Name.Length > 0)?.Name ?? "group";
-                string stem = Safe(first.Contains('.') ? first.Substring(0, first.LastIndexOf('.')) : first);
-                // the PSP's event bundles cut their names short ("s", "ev_g_", "Event2DVoi"): say what they are instead
-                if (stem.Length < 4) stem = files.Any(f => f.Group == g && f.Name.StartsWith("Event2DVoi")) ? "event" : "set";
-                folder[g] = g.ToString("000") + "_" + stem;
-            }
+            // the archives: the source's own, then any more it lists (added 2026-12-19: PSPI's PSP_GAME/INSDIR/MEDIA.FPB, its install data, into media/)
+            var archives = new List<(string rel, string prefix)> { ((string)src["archive"], "") };
+            if (src.TryGetValue("more_archives", out var mao) && mao is object[] more)
+                foreach (Dictionary<string, object> x in more) archives.Add(((string)x["path"], (string)x["folder"] + "/"));
             var catalog = new List<Dictionary<string, object>>();
             var counts = new SortedDictionary<string, int>();
             var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            int bad = files.Count(f => f.Size <= 0 || f.At + (long)f.Size > d.Length);
-            var work = files.Where(f => f.Size > 0 && f.At + (long)f.Size <= d.Length
-                && (only == null || f.Name.Length == 0 || f.Name.IndexOf(only, StringComparison.OrdinalIgnoreCase) >= 0)).ToList();
-            // 1. convert, on every core (creator 2026-11-14: 8 cores, 16 threads, 32 GB)
-            var res = new (string kind, byte[] bytes, List<string> inner, string status)[work.Count];
+            var writes = new List<(string path, byte[] bytes)>();
+            int groupCount = 0, bad = 0;
             Sounds.FfmpegPath = dry && only == null ? Sounds.FindFfmpeg(false) : Sounds.FindFfmpeg(true);
             if (beta_mechanics != null)
             {
@@ -601,7 +639,29 @@ namespace NpcViewer
             Twins.Load(data);
             Console.WriteLine("the beta's own box and data files to use where a PSP map carries them: " + Twins.Count);
             var snrs = new List<double>(); int soundsKept = 0, loopsKept = 0;
-            int done = 0, texOk = 0, texBad = 0, mdlOk = 0, mdlBad = 0, motOk = 0, motBad = 0, nameOk = 0, tabOk = 0, tabBad = 0;
+            int texOk = 0, texBad = 0, mdlOk = 0, mdlBad = 0, motOk = 0, motBad = 0, nameOk = 0, tabOk = 0, tabBad = 0;
+            foreach (var (arcRel, prefix) in archives)
+            {
+            // 1. convert, on every core (8 cores, 16 threads, 32 GB on the PC it was written for)
+            int done = 0;
+            Console.WriteLine("Reading " + arcRel + " ...");
+            var d = Iso.ReadInput(bas, arcRel) ?? throw new Exception("no " + arcRel + " in " + bas + " (nor in a disc image there)");
+            var files = MapFpb(d, out int groups);
+            groupCount += groups;
+            Console.WriteLine(files.Count + " files in " + groups + " groups");
+            var folder = new Dictionary<int, string>();
+            for (int g = 0; g < groups; g++)
+            {
+                var first = files.FirstOrDefault(f => f.Group == g && f.Name.Length > 0)?.Name ?? "group";
+                string stem = Safe(first.Contains('.') ? first.Substring(0, first.LastIndexOf('.')) : first);
+                // the PSP's event bundles cut their names short ("s", "ev_g_", "Event2DVoi"): say what they are instead
+                if (stem.Length < 4) stem = files.Any(f => f.Group == g && f.Name.StartsWith("Event2DVoi")) ? "event" : "set";
+                folder[g] = g.ToString("000") + "_" + stem;
+            }
+            bad += files.Count(f => f.Size <= 0 || f.At + (long)f.Size > d.Length);
+            var work = files.Where(f => f.Size > 0 && f.At + (long)f.Size <= d.Length
+                && (only == null || f.Name.Length == 0 || f.Name.IndexOf(only, StringComparison.OrdinalIgnoreCase) >= 0)).ToList();
+            var res = new (string kind, byte[] bytes, List<string> inner, string status)[work.Count];
             System.Threading.Tasks.Parallel.For(0, work.Count, new System.Threading.Tasks.ParallelOptions { MaxDegreeOfParallelism = Environment.ProcessorCount }, i =>
             {
                 var f = work[i];
@@ -661,7 +721,6 @@ namespace NpcViewer
                 if (n % 2000 == 0) Console.WriteLine("  converted " + n + " / " + work.Count);
             });
             // 2. names and folders, in file order (so a second run gives the same paths)
-            var writes = new List<(string path, byte[] bytes)>();
             for (int i = 0; i < work.Count; i++)
             {
                 var f = work[i];
@@ -681,7 +740,7 @@ namespace NpcViewer
                     if (!name.EndsWith(".adx", StringComparison.OrdinalIgnoreCase)) name += ".adx";
                 }
                 if (only != null && f.Name.Length == 0 && name.IndexOf(only, StringComparison.OrdinalIgnoreCase) < 0) continue;
-                string rel = (f.Group >= 0 ? folder[f.Group] : "_unlisted") + "/" + Safe(name);
+                string rel = prefix + (f.Group >= 0 ? folder[f.Group] : "_unlisted") + "/" + Safe(name);
                 while (seen.Contains(rel))
                 {
                     int dot = rel.LastIndexOf('.'), slash = rel.LastIndexOf('/');
@@ -689,9 +748,10 @@ namespace NpcViewer
                 }
                 seen.Add(rel);
                 counts[k] = counts.TryGetValue(k, out int c) ? c + 1 : 1;
-                catalog.Add(new Dictionary<string, object> { { "path", rel }, { "name", f.Name.Length > 0 ? f.Name : null }, { "source", "file.fpb" }, { "at", f.At },
+                catalog.Add(new Dictionary<string, object> { { "path", rel }, { "name", f.Name.Length > 0 ? f.Name : null }, { "source", Path.GetFileName(arcRel) }, { "at", f.At },
                     { "size", outBytes.Length }, { "kind", k }, { "inside", inner.Take(400).ToArray() }, { "status", status }, { "sha1", null } });
                 writes.Add((Path.Combine(outDir, rel.Replace('/', Path.DirectorySeparatorChar)), outBytes));
+            }
             }
             // a run before this one: remove the files its catalog lists (and only those), so renamed folders do not linger
             string old = Path.Combine(outDir, "catalog.json");

@@ -675,7 +675,8 @@ namespace MissionImporter
                 if (Counters.Any(c => c.Number == m.NewCounter.Number)) p.Add("Counter " + m.NewCounter.Number + " is already one of the server's counters: pick another number for the new one.");
                 if (!Lobbies.Any(l => l.Id == m.NewCounter.Place)) p.Add("The new counter's place \"" + m.NewCounter.Place + "\" is not a lobby.");
             }
-            else if (!Counters.Any(c => c.Number == m.Counter)) p.Add("Counter " + m.Counter + " is not one of the server's mission counters.");
+            else if (!Counters.Any(c => c.Number == m.Counter) && !others.Any(o => o.Name != m.Name && o.Enabled && o.NewCounter.Use && o.NewCounter.Number == m.Counter))      // or another mission's own counter (added 2026-12-19)
+                p.Add("Counter " + m.Counter + " is not one of the server's mission counters.");
             if (!Lobbies.Any(l => l.Id == m.FinishTo)) p.Add("Finish lobby \"" + m.FinishTo + "\" is not a lobby.");
             if (!Lobbies.Any(l => l.Id == m.CancelTo)) p.Add("Cancel lobby \"" + m.CancelTo + "\" is not a lobby.");
             foreach (var n in m.Npcs) if (!Lobbies.Any(l => l.Id == n.Place)) p.Add("An NPC stands in \"" + n.Place + "\", which is not a lobby.");

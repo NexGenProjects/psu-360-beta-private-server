@@ -4477,12 +4477,24 @@
      "off": 52,
      "type": "u32",
      "value": "read"
+    },
+    {
+     "name": "Kind",
+     "off": 56,
+     "type": "u32",
+     "value": "read"
+    },
+    {
+     "name": "Item",
+     "off": 60,
+     "type": "u32",
+     "value": "read"
     }
    ],
    "client_handler": "82357C2C",
    "swap": "none",
    "verified": "static",
-   "notes": "Pressing a shop counter (82122008 -> 82358810 -> 82357EB0): +0x2C the player, +0x30 the counter's shop, +0x34 event 0 (talk). The menu waits for 1A02."
+   "notes": "Pressing a shop counter (82122008 -> 82358810 -> 82357EB0): +0x2C the player, +0x30 the counter's shop, +0x34 event 0 (talk). The menu waits for 1A02. The dressing room (added 2026-12-20) sends the same packet with no reply: event 6 Put on (823581D8, +0x3C the bag item), event 7 Take off (82358260, +0x38 the clothes kind, +0x3C the bag item)."
   },
   {
    "id": "shop-talk-reply",

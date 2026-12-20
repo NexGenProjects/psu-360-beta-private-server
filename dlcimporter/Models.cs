@@ -592,7 +592,7 @@ namespace NpcViewer
                 int e = list + 20 * k, pn = r.I(e + 4);
                 string s = "";
                 if (pn > 0) { int z = pn; while (z < d.Length && d[z] != 0) z++; s = Encoding.ASCII.GetString(d, pn, z - pn); }
-                if (s.EndsWith(".gim", StringComparison.OrdinalIgnoreCase)) s = s.Substring(0, s.Length - 4) + ".xvr";
+                if (s.EndsWith(".gim", StringComparison.OrdinalIgnoreCase) || s.EndsWith(".uvr", StringComparison.OrdinalIgnoreCase)) s = s.Substring(0, s.Length - 4) + ".xvr";
                 names[k] = w.Pos;
                 w.Raw(Encoding.ASCII.GetBytes(s + "\0"));
             }

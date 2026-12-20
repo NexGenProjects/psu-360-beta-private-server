@@ -61,6 +61,9 @@ namespace PsuServer.Data
             List<Dictionary<string, object>> missions;
             try { missions = db.All(MissionList); }
             catch (Exception e) { Log.Warn("imported missions: " + MissionList + " unreadable (" + e.Message + ")"); return; }
+            sharedCounters.Clear();
+            foreach (var m in missions)
+                if (!Text(m, "enabled", "True").Equals("False", StringComparison.OrdinalIgnoreCase) && m.TryGetValue("newCounter", out var nc0) && nc0 is Dictionary<string, object>) sharedCounters.Add(I(m, "counter"));
             foreach (var m in missions.OrderBy(m => Text(m, "_id")))
             {
                 string name = Text(m, "_id");
@@ -578,6 +581,10 @@ namespace PsuServer.Data
         /// <summary>Laser fences' switches (sheets/laser_fences.json): 48 up, under the keys' show flags.</summary>
         const int FirstFenceFlag = 48, FenceFlags = 16;
 
+        /// <summary>The counter numbers enabled missions give a counter of their own (newCounter): another mission may list itself on one of them by its
+        /// number (added 2026-12-19: Phantasy Star Portable 2 Infinity's missions, a dozen to a counter).</summary>
+        static readonly HashSet<int> sharedCounters = new HashSet<int>();
+
         /// <summary>A mission's counter of its own (a door in a lobby) and the people standing by it.</summary>
         static void CounterAndPeople(Dictionary<string, object> m, Rows r, string name, string slug, string city)
         {
@@ -597,7 +604,7 @@ namespace PsuServer.Data
                     X = F(counter, "x"), Y = F(counter, "y"), Z = F(counter, "z"), Ry = ry, BackX = F(counter, "x") - 40 * (float)Math.Sin(rad), BackY = F(counter, "y"),
                     BackZ = F(counter, "z") - 40 * (float)Math.Cos(rad), BackDir = (ry + 180) % 360, Box = new[] { 10f, 80f, 20f, 20f }, Move = new[] { 15f, 0f, 100f }, CameraBox = CameraBox, CameraMove = CameraMove });
             }
-            else if (!Generated.Counters.Rows.Any(x => x.Number == number && x.List == "missions")) throw new Exception("counter " + number + " is not a mission counter");
+            else if (!Generated.Counters.Rows.Any(x => x.Number == number && x.List == "missions") && !sharedCounters.Contains(number)) throw new Exception("counter " + number + " is not a mission counter");
 
             // people standing by its counter (a model number from dev/NPCs.json), in a lobby
             foreach (var n in List(m, "npcs"))

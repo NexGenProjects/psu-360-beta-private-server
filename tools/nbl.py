@@ -1,7 +1,7 @@
 """Read NMLB archives from the beta's disc (dev tool, never shipped).
 usage: python -I tools/nbl.py list file.nbl
        python -I tools/nbl.py get file.nbl name out
-       python -I tools/nbl.py dump file.nbl outdir
+       python -I tools/nbl.py dump file.nbl outdir   (textures go in outdir/textures)
        python -I tools/nbl.py find dir text        (names of files inside every .nbl under dir containing text)"""
 import os, re, struct, sys
 
@@ -127,22 +127,39 @@ def prs(src, n):
 
 
 def read(path):
+    return part(open(path, 'rb').read())
+
+
+def textures(path):
+    """The texture part (TMLB on the 360, TMLL on PC) after a model archive's pointers: its entries use the model archive's key, its body is not encrypted (added 2026-12-20)."""
     d = open(path, 'rb').read()
-    magic = d[:4]
-    if magic not in (b'NMLB', b'NMLL'):
+    main = part(d)
+    for magic in (b'TMLB', b'TMLL'):
+        t = d.find(magic, 0x30)
+        if t >= 0:
+            return part(d, t, main['key'], False)
+    return None
+
+
+def part(d, at=0, entry_key=None, decrypt_body=True):
+    magic = d[at:at + 4]
+    if magic not in (b'NMLB', b'NMLL', b'TMLB', b'TMLL'):
         return None
-    be = magic == b'NMLB'
+    be = magic in (b'NMLB', b'TMLB')
     e = '>' if be else '<'
+    d = d[at:]
     ver, namelen = struct.unpack(e + 'HH', d[4:8])
     hdr, n, unc, comp, ptrlen, key = struct.unpack(e + 'IIIIII', d[8:32])
     pad = 0x7FF
     data_at = (hdr + pad) & ~pad
     size = comp or unc
     ptr_at = (data_at + size + pad) & ~pad
-    bf = Blew(key, not be) if key else None
+    use = key if entry_key is None else entry_key
+    bf = Blew(use, not be) if use else None
+    first = 0x20 if magic[:1] == b'T' else 0x30        # a texture part's header is 0x20 bytes
     files = []
     for i in range(n):
-        h = d[0x30 + 0x60 * i:0x30 + 0x60 * (i + 1)]
+        h = d[first + 0x60 * i:first + 0x60 * (i + 1)]
         ident = h[:4]
         chunk = struct.unpack(e + 'I', h[4:8])[0]
         mid = h[16:0x40]
@@ -152,7 +169,7 @@ def read(path):
         pos, fsize, ppos, psize = struct.unpack(e + 'IIII', mid[0x20:0x30])
         files.append(dict(ident=ident, chunk=chunk, name=name, pos=pos, size=fsize, ppos=ppos, psize=psize, sub=h[0x40:0x60]))
     raw = d[data_at:data_at + size]
-    if bf:
+    if bf and decrypt_body:
         raw = bf.block(raw, len(raw) & ~7)
     body = prs(raw, unc) if comp else raw
     ptrs = struct.unpack(e + 'I' * (ptrlen // 4), d[ptr_at:ptr_at + ptrlen]) if ptrlen else ()
@@ -178,6 +195,13 @@ def main():
                 open(os.path.join(sys.argv[3], f['name'] or 'unnamed'), 'wb').write(a['body'][f['pos']:f['pos'] + f['size']])
             import json
             open(os.path.join(sys.argv[3], '_ptrs.txt'), 'w').write(' '.join('%x' % p for p in a['ptrs']))
+            t = textures(sys.argv[2])       # the textures too, into textures/ (added 2026-12-20)
+            if t and t['files']:
+                os.makedirs(os.path.join(sys.argv[3], 'textures'), exist_ok=True)
+                for f in t['files']:
+                    head = f['sub'] if f['sub'][:4] == b'GBIX' else b''      # the entry's GBIX+PVRT header lives in the header table: put it back in front
+                    open(os.path.join(sys.argv[3], 'textures', f['name'] or 'unnamed'), 'wb').write(head + t['body'][f['pos']:f['pos'] + f['size']])
+            print('%d files, %d textures' % (len(a['files']), len(t['files']) if t else 0))
     elif cmd == 'find':
         text = sys.argv[3].lower()
         for d, _, fs in os.walk(sys.argv[2]):

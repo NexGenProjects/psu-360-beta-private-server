@@ -726,6 +726,8 @@ namespace PsuServer.Data
         public static int ElementPercent(BagItem item) { var t = Tail((uint)item.Code, 0, null, item); return t[ElementAt] == 0 ? 0 : t[ElementPercentAt]; }
 
         public static int Rank(uint code) { return Hex(DetailOf(code)?.Tail, TailBytes)[GrindAt] & 0x0F; }
+        /// <summary>One byte of an item's tail (item_details.json): the dressing room reads a clothes item's colour at 0x0A (added 2026-12-20).</summary>
+        public static byte TailByte(uint code, int at) { return Hex(DetailOf(code)?.Tail, TailBytes)[at]; }
         public static int MaxGrind(uint code) { return Math.Min((int)DetailData(code)[DMaxGrind], MaxGrinds); }
         /// <summary>A weapon's own limit: its row's, or what a critical success lifted it to.</summary>
         public static int MaxGrind(BagItem item) { return Math.Min(GrindNibble, Math.Max(MaxGrind((uint)item.Code), item.GrindLimit)); }

@@ -1860,6 +1860,78 @@
       ],
       "purpose": "What pressing D-pad right does in the game",
       "source": "the launcher's xinput1_4.dll beside the emulator (gamelauncher/xinput_remap.c) rewrites each XInput read from %LOCALAPPDATA%\\PSUPrivateServer\\controller.ini; the emulator loads xinput1_4.dll from its own folder first (xenia src/xenia/hid/xinput/xinput_input_driver.cc LoadLibraryW) once hid = \"xinput\""
+    },
+    {
+      "id": "roll-button",
+      "tab": "Controller",
+      "label": "Roll button",
+      "kind": "choice",
+      "target": "game_code_late",
+      "key": "roll",
+      "values": [
+        [
+          "RT (the default)",
+          "0x82014638=0x00000008;0x82014480=0x00000008"
+        ],
+        [
+          "LT",
+          "0x82014638=0x00000006;0x82014480=0x00000006"
+        ],
+        [
+          "LB",
+          "0x82014638=0x00000005;0x82014480=0x00000005"
+        ],
+        [
+          "RB",
+          "0x82014638=0x00000007;0x82014480=0x00000007"
+        ],
+        [
+          "X",
+          "0x82014638=0x00000009;0x82014480=0x00000009"
+        ],
+        [
+          "Y",
+          "0x82014638=0x0000000A;0x82014480=0x0000000A"
+        ],
+        [
+          "B",
+          "0x82014638=0x00000003;0x82014480=0x00000003"
+        ],
+        [
+          "A",
+          "0x82014638=0x00000004;0x82014480=0x00000004"
+        ],
+        [
+          "D-pad up",
+          "0x82014638=0x0000000E;0x82014480=0x0000000E"
+        ],
+        [
+          "D-pad down",
+          "0x82014638=0x0000000F;0x82014480=0x0000000F"
+        ],
+        [
+          "D-pad left",
+          "0x82014638=0x00000010;0x82014480=0x00000010"
+        ],
+        [
+          "D-pad right",
+          "0x82014638=0x00000011;0x82014480=0x00000011"
+        ],
+        [
+          "Left stick click",
+          "0x82014638=0x00000012;0x82014480=0x00000012"
+        ],
+        [
+          "Right stick click",
+          "0x82014638=0x00000013;0x82014480=0x00000013"
+        ],
+        [
+          "No roll",
+          "0x82014638=0xFFFFFFFF;0x82014480=0xFFFFFFFF"
+        ]
+      ],
+      "purpose": "Which button rolls (sheets/roll.json): RT unless chosen here. The game's own button numbers for its key-config action 0x2E (82014638, and 82014480 in its other default table); a button the game already uses for something in field play (A, B, X, Y, LB, RB) does both",
+      "source": "request 2026-12-19: 'import the rolling mechanic ... as a button that we can add as a keybind to our controller', 'lets have it be RT for the roll'. Written into its own patch file '534507E9 - Roll Button.patch.toml', which the emulator applies after the main patch (patch files go in name order), so the choice wins over the main patch's RT"
     }
   ]
 }

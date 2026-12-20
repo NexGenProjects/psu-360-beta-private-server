@@ -60,7 +60,7 @@ namespace NpcViewer
     /// Keys: W A S D or arrows move, Q / E down and up, Shift faster; drag to look; the wheel changes speed. Top view shows the whole map from above.
     /// 1 / 2 / 3 switch Default / BLEND ALPHA / BLEND ADDITIVE.
     /// </summary>
-    sealed class MapForm : Form
+    sealed partial class MapForm : Form
     {
         readonly TextBox search = new TextBox { Dock = DockStyle.Top };
         readonly ListBox maps = new ListBox { Dock = DockStyle.Fill, Font = new Font("Consolas", 9.5f), IntegralHeight = false };
@@ -114,6 +114,7 @@ namespace NpcViewer
             left.Controls.Add(parts);
             left.Controls.Add(search);
             left.Controls.Add(new Label { Text = "Search (cg0002, Colony, Raffon, block, notes...):", Dock = DockStyle.Top, Height = 18 });
+            left.Controls.Add(FolderBar());          // Open folder... / Open file... (MapViewer.Folders.cs, added 2026-12-20)
             var bar = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 36, Padding = new Padding(2) };
             bar.Controls.Add(top);
             blend.Items.AddRange(new object[] { "Default", "BLEND ALPHA", "BLEND ADDITIVE", "BLEND LIGHTEN", "BLEND DARKEN" });
@@ -291,6 +292,7 @@ namespace NpcViewer
             }
             AddPcMaps(here, rows);
             AddPspMaps(data, rows);
+            AddPickedFolders(rows);         // the folders picked with Open folder... before (added 2026-12-20)
             if (used.Count == 0) info.Text = "Maps.json wasn't found beside the viewer, so places and missions aren't named. Start the server once to write it.";
             Fill();
             var first = rows.FirstOrDefault(r => r.File == ShotMap) ?? rows.FirstOrDefault(r => r.Places.Count > 0) ?? rows.FirstOrDefault();

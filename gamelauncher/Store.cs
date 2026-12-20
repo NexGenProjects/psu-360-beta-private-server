@@ -15,6 +15,9 @@ namespace GameLauncher
         public static string XeniaConfig => Path.Combine(GameDir, "xenia-canary-netplay.config.toml");
         public static string ConsoleSettings => Path.Combine(GameDir, "xconfig.settings");
         public static string PatchFile => Path.Combine(GameDir, "patches", "534507E9 - Game Launcher.patch.toml");
+        /// <summary>The launcher's words that must win over the main patch (game_code_late, added 2026-12-19: the roll button): Xenia applies the patch files
+        /// in name order (FindFirstFile, NTFS: alphabetical), so this name sorts after "534507E9 - PSU Private Server.patch.toml".</summary>
+        public static string LatePatchFile => Path.Combine(GameDir, "patches", "534507E9 - Roll Button.patch.toml");
         public static string DataDir
         {
             get

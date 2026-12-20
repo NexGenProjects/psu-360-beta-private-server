@@ -1625,13 +1625,15 @@ namespace PsuServer.Generated
         public static byte Action(byte[] p) { return R.U8(p, 0x6A); }
     }
 
-    /// <summary>shop-talk (1A01 C2S, static). Client handler 82357C2C. Pressing a shop counter (82122008 - 82358810 - 82357EB0): +0x2C the player, +0x30 the counter's shop, +0x34 event 0 (talk). The menu waits for 1A02.</summary>
+    /// <summary>shop-talk (1A01 C2S, static). Client handler 82357C2C. Pressing a shop counter (82122008 - 82358810 - 82357EB0): +0x2C the player, +0x30 the counter's shop, +0x34 event 0 (talk). The menu waits for 1A02. The dressing room (added 2026-12-20) sends the same packet with no reply: event 6 Put on (823581D8, +0x3C the bag item), event 7 Take off (82358260, +0x38 the clothes kind, +0x3C the bag item).</summary>
     public static class ShopTalk
     {
         public const byte Category = 0x1A, Sub = 0x01, Channel = 2;
         public const int Size = 64;
         public static uint Shop(byte[] p) { return R.U32(p, 0x30); }
         public static uint Event(byte[] p) { return R.U32(p, 0x34); }
+        public static uint Kind(byte[] p) { return R.U32(p, 0x38); }
+        public static uint Item(byte[] p) { return R.U32(p, 0x3C); }
     }
 
     /// <summary>shop-talk-reply (1A02 S2C, static). Client handler 82357B40. Lets the shop menu open (sets TShopControl +0xA0; +0x36 kept at 829047CA). EGS answers 0,1,0,0 for an ordinary shop.</summary>

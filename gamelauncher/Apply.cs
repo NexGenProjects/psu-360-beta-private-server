@@ -16,7 +16,9 @@ namespace GameLauncher
     {
         public const string Hash = "723BE9A611E5EC09";
         // 822171D4: the CharacterDetails handler's last copy of the server's 24 option bytes into the save (+0x5200): bl 82639F90 (memcpy)
-        const uint OptionCopyCall = 0x822171D4, Memcpy = 0x82639F90, Cave = 0x82700230, OptionsInPacket = 0x538;
+        // Cave: the stores for the chosen options, 8 bytes each and a branch (moved 2026-12-19 from 82700230, where two or more options ran into the
+        // run's code at 82700240; 8270F000 is free space in the range the mag and roll code run from, room for all 24)
+        const uint OptionCopyCall = 0x822171D4, Memcpy = 0x82639F90, Cave = 0x8270F000, OptionsInPacket = 0x538;
 
         public static List<string> All(Store store, bool emulatorRunning)
         {
@@ -142,27 +144,39 @@ namespace GameLauncher
                 words.Add((at, 0x48000000u | ((Memcpy - at) & 0x03FFFFFCu), "then the game's own copy (b 82639F90)"));
                 words.Add((OptionCopyCall, 0x48000001u | ((Cave - OptionCopyCall) & 0x03FFFFFCu), "the option copy goes through the launcher's settings first (bl 82700230)"));
             }
-            foreach (var (row, value) in Chosen(store, "game_code"))
+            words.AddRange(CodeWords(store, "game_code"));
+            WritePatch(Paths.PatchFile, words, "PSU Game Launcher settings", "Game options, radar size and detail level from Game Launcher.exe");
+            // words that must win over the main patch's own (the roll button, added 2026-12-19): their own file, applied after it
+            WritePatch(Paths.LatePatchFile, CodeWords(store, "game_code_late").ToList(), "PSU Game Launcher roll button", "The roll button chosen in Game Launcher.exe");
+        }
+
+        static IEnumerable<(uint addr, uint value, string why)> CodeWords(Store store, string target)
+        {
+            foreach (var (row, value) in Chosen(store, target))
                 foreach (var w in value.Split(';'))
                 {
                     var p = w.Split('=');
-                    words.Add((Convert.ToUInt32(p[0], 16), Convert.ToUInt32(p[1], 16), row.Label + ": " + row.Values.First(x => x[1] == value)[0]));
+                    yield return (Convert.ToUInt32(p[0], 16), Convert.ToUInt32(p[1], 16), row.Label + ": " + row.Values.First(x => x[1] == value)[0]);
                 }
+        }
 
+        /// <summary>One launcher patch file with these words; with none the file is taken away.</summary>
+        static void WritePatch(string file, List<(uint addr, uint value, string why)> words, string name, string desc)
+        {
             if (words.Count == 0)
             {
-                if (File.Exists(Paths.PatchFile)) File.Delete(Paths.PatchFile);
+                if (File.Exists(file)) File.Delete(file);
                 return;
             }
             var sb = new StringBuilder();
             sb.Append("# PSU Game Launcher: the settings chosen in the launcher (rewritten each time they are saved)\n");
             sb.Append("title_name = \"Phantasy Star Universe (online beta)\"\ntitle_id = \"534507E9\"\nhash = \"" + Hash + "\"\n\n");
-            sb.Append("[[patch]]\n    name = \"PSU Game Launcher settings\"\n    desc = \"Game options, radar size and detail level from Game Launcher.exe\"\n");
+            sb.Append("[[patch]]\n    name = \"" + name + "\"\n    desc = \"" + desc + "\"\n");
             sb.Append("    author = \"PSU 360 Beta Private Server\"\n    is_enabled = true\n");
             foreach (var w in words)
                 sb.Append("\n    # " + w.why.Replace("\n", " ") + "\n    [[patch.be32]]\n        address = 0x" + w.addr.ToString("X8") + "\n        value = 0x" + w.value.ToString("X8") + "\n");
-            Directory.CreateDirectory(Path.GetDirectoryName(Paths.PatchFile));
-            File.WriteAllText(Paths.PatchFile, sb.ToString().Replace("\n", "\r\n"));
+            Directory.CreateDirectory(Path.GetDirectoryName(file));
+            File.WriteAllText(file, sb.ToString().Replace("\n", "\r\n"));
         }
 
         public static bool RemapActive(Store store)

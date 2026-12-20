@@ -17,15 +17,17 @@ namespace NpcViewer
     /// </summary>
     static class MapInstall
     {
-        public static Dictionary<string, object> Run(string data, object[] rows, bool dry)
+        /// <summary>One source's maps (dlc: its folder under DATA, DLC-PSP or DLC-PSPI; numberShift: added to each rule's first_number, so each source
+        /// keeps its own number range - added 2026-12-19 for PSPI).</summary>
+        public static Dictionary<string, object> Run(string data, object[] rows, bool dry, string dlc = "DLC-PSP", int numberShift = 0)
         {
             var rules = rows.Cast<Dictionary<string, object>>().ToDictionary(r => r["psp_area"].ToString(), r => r);
-            var before = PspMaps.InstalledMaps(data);                       // ours, from the last import
+            var before = PspMaps.InstalledMaps(data, dlc);                  // ours, from the last import
             var ours = new HashSet<string>(before.Values.Select(v => v.Path), StringComparer.OrdinalIgnoreCase);
             var taken = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             var list = new List<Dictionary<string, object>>();
             int copied = 0, same = 0, kept = 0;
-            foreach (var m in PspMaps.List(data).OrderBy(e => e.Rel, StringComparer.Ordinal))
+            foreach (var m in PspMaps.List(data, dlc).OrderBy(e => e.Rel, StringComparer.Ordinal))
             {
                 var rule = rules.TryGetValue(m.Area ?? "", out var r) ? r : rules["other"];
                 string area = rule["game_area"].ToString(), folder = rule["folder"].ToString();
@@ -33,7 +35,7 @@ namespace NpcViewer
                 if (before.TryGetValue(m.Rel, out var was) && was.Area == area && was.Folder == folder) number = was.Number;
                 if (number < 0 || taken.Contains(area + number))
                 {
-                    number = Convert.ToInt32(rule["first_number"]);
+                    number = Convert.ToInt32(rule["first_number"]) + numberShift;
                     while (number <= 9999 && (taken.Contains(area + number) || Taken(data, area, number, ours) || before.Values.Any(v => v.Area == area && v.Number == number && v.Psp != m.Rel))) number++;
                     if (number > 9999) { kept++; continue; }
                 }
@@ -53,10 +55,10 @@ namespace NpcViewer
             foreach (var v in before.Values.Where(v => !list.Any(l => (string)l["name"] == v.Name)))
                 if (!dry && File.Exists(v.Path)) { File.Delete(v.Path); removed++; }
             if (!dry)
-                File.WriteAllText(Path.Combine(data, "DLC-PSP", "maps.json"), new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.Serialize(new Dictionary<string, object> {
-                    { "about", "The PSP maps the DLC Importer put in the game's map folders (Scene, Scene2) as xf_sn_<area><number>_00.nbl: psp = its file in DLC-PSP. The Level Editor lists them under PSP DLC Maps." },
+                File.WriteAllText(Path.Combine(data, dlc, "maps.json"), new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.Serialize(new Dictionary<string, object> {
+                    { "about", "The " + dlc + " maps the DLC Importer put in the game's map folders (Scene, Scene2) as xf_sn_<area><number>_00.nbl: psp = its file (its catalog path; DLC-PSPI's begin 'DLC-PSPI/'). The Level Editor lists them under PSP DLC Maps." },
                     { "maps", list } }), new UTF8Encoding(false));
-            Console.WriteLine("PSP maps in the game's map folders: " + list.Count + " (" + copied + " copied, " + same + " already there" + (kept > 0 ? ", " + kept + " left out: no free number or a file of the game's own" : "") + (removed > 0 ? ", " + removed + " taken out" : "") + ")");
+            Console.WriteLine(dlc + " maps in the game's map folders: " + list.Count + " (" + copied + " copied, " + same + " already there" + (kept > 0 ? ", " + kept + " left out: no free number or a file of the game's own" : "") + (removed > 0 ? ", " + removed + " taken out" : "") + ")");
             return new Dictionary<string, object> { { "maps_installed", list.Count }, { "maps_copied", copied }, { "maps_left_out", kept } };
         }
 

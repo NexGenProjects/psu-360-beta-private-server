@@ -11,6 +11,7 @@ One sheet row -> one generated piece of code:
   bag_palette.json -> mag take-outs and shop buys stay off the palette (tools/bag_patch.py) -> three more Xenia patch entries
   launcher_update.json -> the Game Launcher's updates (signed list)    -> server/Generated/Systems.g.cs (Lu*)
   mag_auto.json    -> the PSP's R-Mag (tools/mag_patch.py)              -> five more Xenia patch entries
+  roll.json        -> the player's roll (tools/roll_patch.py)           -> nine more Xenia patch entries, dlcimporter/Generated/RollPatch.g.cs (the PSPI roll's own patch)
   speed_meter.json -> the run speed box's settings (Game Launcher)     -> server/Generated/Systems.g.cs (Sm*)
   content_share.json -> the files a host shares with joiners           -> server/Generated/Systems.g.cs (Content*)
   xenia_launch.json-> one emulator flag per row                        -> server/Generated/XeniaLaunch.g.cs
@@ -38,6 +39,7 @@ One sheet row -> one generated piece of code:
   boss_moves.json, boss_motions.json -> each boss's think table           -> server/Generated/Zones.g.cs
   gyaos_moves.json, gyaos_forms.json -> Gyaos-style bosses' think tables (Onmagoug) -> server/Generated/Zones.g.cs
   transporters.json -> party teleporters (TObjBossTransporter)                -> server/Generated/Zones.g.cs
+  dressing_room.json, clothes_suits.json -> dressing rooms (TObjColliDressRoom) and clothes slots -> server/Generated/Zones.g.cs
   starter_gear.json-> one item in a new bag per row                    -> server/Generated/Zones.g.cs
   class_stats.json -> one race, sex and class per row                  -> server/Generated/Zones.g.cs
   enemy_drops.json, box_drops.json -> one drop per row                 -> server/Generated/Zones.g.cs
@@ -71,6 +73,7 @@ import type_patch
 import bag_patch
 import jukebox_patch
 import mag_patch
+import roll_patch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHEETS = os.path.join(ROOT, 'sheets')
@@ -230,7 +233,7 @@ def gen_systems():
 
 
 def patch_rows():
-    return load('game_patch.json')['rows'] + run_patch.rows(load('run_speed.json')) + type_patch.rows(load('type_window.json')) + bag_patch.rows(load('bag_palette.json')) + jukebox_patch.rows(load('jukebox.json')) + mag_patch.rows(load('mag_auto.json'))
+    return load('game_patch.json')['rows'] + run_patch.rows(load('run_speed.json')) + type_patch.rows(load('type_window.json')) + bag_patch.rows(load('bag_palette.json')) + jukebox_patch.rows(load('jukebox.json')) + mag_patch.rows(load('mag_auto.json')) + roll_patch.rows(load('roll.json'))
 
 
 def bullet_row(r):
@@ -362,6 +365,8 @@ def gen_zones():
            '        public sealed class Teleporter { public string Id, Place; public float X, Y, Z, Ry, ToX, ToY, ToZ, ToDir, Radius; public bool Warp; public int ShowFlag; }',
            '        public sealed class Boss { public string Id, Place; public float X, Y, Z, Ry; public int Kind, Slot, IntroEvent, Event, FlagStart, FlagDefeat, FlagEnd, SaveBit, Cutscene, LevelBonus, PartMode, HitFirst, HitLast; public float HpRate, AtpRate, DfpRate, AtaRate, EvpRate, LuckRate, ExpRate, ReportWait, MoveWait; public string Style; public int Form; }',
            '        public sealed class Transporter { public string Id, Place, Door; public float X, Y, Z, Ry; public int Model; }',
+           '        public sealed class DressingRoom { public string Id, Place, Only; public float X, Y, Z, Ry, Radius, BackX, BackY, BackZ, BackDir; public int Entry; }',
+           '        public sealed class ClothesSuit { public uint Code; public int Sex, Kind; }',
            '        public sealed class GyaosMove { public string Id, Boss; public int Form, Group, Order, Type, Target, Point, Summon, List18, Reset; public float A, Seconds, C; public float[][] Conditions; }',
            '        public sealed class GyaosForm { public string Id, Boss; public int Form, FirstGroup, Arena, Stagger; public float StaggerSeconds; public float[] ArenaData, Step11, Step12; public int[] Step12Bytes; public float[][] Points, List18; public int[][] Summons; }',
            '        public sealed class BossMove { public string Id, Boss; public int Group, Order, Type, Target, Head, Body, Tail, Flag; public float F1, Seconds; public float[][] Conditions; }',
@@ -477,6 +482,14 @@ def gen_zones():
     for r in load('transporters.json')['rows']:
         out.append('            new Transporter { Id = %s, Place = %s, X = %sf, Y = %sf, Z = %sf, Ry = %sf, Model = %d, Door = %s },' % (
             cs_str(r['id']), cs_str(r['place']), r['pos'][0], r['pos'][1], r['pos'][2], r['ry'], r['model'], cs_str(r['door'])))
+    # dressing rooms and what each clothes item covers (added 2026-12-20): dressing_room.json, clothes_suits.json
+    out += ['        };', '        public static readonly DressingRoom[] DressingRooms =', '        {']
+    for r in load('dressing_room.json')['rows']:
+        out.append('            new DressingRoom { Id = %s, Place = %s, X = %sf, Y = %sf, Z = %sf, Ry = %sf, Radius = %sf, Entry = %d, BackX = %sf, BackY = %sf, BackZ = %sf, BackDir = %sf, Only = %s },' % (
+            cs_str(r['id']), cs_str(r['place']), r['pos'][0], r['pos'][1], r['pos'][2], r['ry'], r['radius'], r['entry'], r['back'][0], r['back'][1], r['back'][2], r['back_dir'], cs_str(r['only'])))
+    out += ['        };', '        public static readonly ClothesSuit[] ClothesSuits =', '        {']
+    for r in load('clothes_suits.json')['rows']:
+        out.append('            new ClothesSuit { Code = 0x%s, Sex = %d, Kind = %d },' % (r['code'], r['sex'], r['kind']))
     # Gyaos-style bosses (added 2026-12-11, Onmagoug): gyaos_moves.json and gyaos_forms.json
     fl = lambda v: 'new float[] { ' + ', '.join('%sf' % x for x in v) + ' }'
     il = lambda v: 'new int[] { ' + ', '.join('%d' % x for x in v) + ' }'
@@ -816,6 +829,20 @@ def gen_launcher_settings():
     return '\n'.join(out) + '\n'
 
 
+def gen_roll_patch():
+    """sheets/roll.json -> dlcimporter/Generated/RollPatch.g.cs: the [[patch]] block of the PSPI roll's own patch file (added 2026-12-19)."""
+    block = roll_patch.pspi_block(load('roll.json'))
+    return '\n'.join([HEADER.format('roll.json'), 'namespace NpcViewer', '{', '    static class RollPatch', '    {',
+                      '        public const string File = "534507E9 - PSPI Roll.patch.toml";',
+                      '        public const int Slot = %d;' % roll_patch.PSPI_SLOT,
+                      '        public const bool Motion = %s;' % ('true' if int({r['id']: r['value'] for r in load('roll.json')['rows']}.get('pspi_roll_motion', 0)) == 1 else 'false'),
+                      '        public const int MotionMode = %d;' % int({r['id']: r['value'] for r in load('roll.json')['rows']}.get('pspi_roll_motion', 0)),
+                      '        public const bool On = %s;' % ('true' if int({r['id']: r['value'] for r in load('roll.json')['rows']}.get('enabled', 1)) else 'false'),
+                      '        public const bool Bar = %s;' % ('true' if all(int({r['id']: r['value'] for r in load('roll.json')['rows']}.get(k, 1)) for k in ('enabled', 'with_stamina', 'with_pspi_bar')) else 'false'),
+                      '        public const int Writes = %d;' % len(roll_patch.pspi_rows(load('roll.json'))),
+                      '        public const string Block = @"' + block.replace('"', '""') + '";', '    }', '}', ''])
+
+
 def gen_memory_profiler():
     """sheets/memory_profiler.json -> memoryprofiler/Generated/Profiler.g.cs: one constant per row (added 2026-12-15)."""
     out = ['// Generated from sheets/memory_profiler.json by tools/gen.py. Do not edit.', 'namespace MemoryProfiler.Generated', '{', '    public static class Profiler', '    {']
@@ -943,6 +970,11 @@ def main():
     with open(os.path.join(mdir, 'Profiler.g.cs'), 'w', encoding='utf-8', newline='\n') as f:
         f.write(gen_memory_profiler())
     print('wrote memoryprofiler/Generated/Profiler.g.cs')
+    ddir = os.path.join(ROOT, 'dlcimporter', 'Generated')
+    os.makedirs(ddir, exist_ok=True)
+    with open(os.path.join(ddir, 'RollPatch.g.cs'), 'w', encoding='utf-8', newline='\n') as f:
+        f.write(gen_roll_patch())
+    print('wrote dlcimporter/Generated/RollPatch.g.cs')
     tdir = os.path.join(ROOT, 'texturedumper', 'Generated')
     os.makedirs(tdir, exist_ok=True)
     with open(os.path.join(tdir, 'DumpSets.g.cs'), 'w', encoding='utf-8', newline='\n') as f:

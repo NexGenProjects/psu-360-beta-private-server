@@ -57,6 +57,7 @@ namespace PsuServer.Servers
         public string Notice = "";         // a line for the chat once the room has loaded (what was given back at login)
         public bool HasPosition;
         public bool ClassPicked;           // picked a class at the Type Counter: the character goes again on the way out
+        public bool Dressed;               // changed clothes in a dressing room: the block goes again on the way out (added 2026-12-20)
         public readonly HashSet<string> NearSpawns = new HashSet<string>();     // debug_overlay: the spawns they are inside
         public DateTime LastSaved = DateTime.UtcNow;
         public readonly Dictionary<long, DateTime> BagLacks = new Dictionary<long, DateTime>();    // items this player's game was seen without, since when (Lobby.PutBack)
@@ -145,7 +146,7 @@ namespace PsuServer.Servers
                 Lobby.Reload = ReloadHere;
                 Lobby.ReloadLater = ReloadLater;
                 handlers["0106"] = (s, p) => s.Lobby?.PickUp(s, p);
-                handlers["1A01"] = (s, p) => s.Lobby?.ShopTalk(s, p);
+                handlers["1A01"] = (s, p) => { uint ev = ShopTalk.Event(p); if (ev == DressPutOn || ev == DressTakeOff) DressingRoomAct(s, p, ev); else s.Lobby?.ShopTalk(s, p); };     // events 6/7: the dressing room (added 2026-12-20)
                 handlers["0110"] = (s, p) => TypeWindowAsked(s, p);         // the game's type change window (the type clerk)
                 handlers["010A"] = (s, p) => s.Lobby?.Shop(s, p);
                 handlers["0403"] = (s, p) => s.Lobby?.SwitchA(p);
@@ -1037,6 +1038,7 @@ namespace PsuServer.Servers
         void EnterCounter(Session s, byte[] p)
         {
             if (s.Character == null) return;
+            if (CounterEnter.Kind(p) == CounterKindDressing) { GoToDressingRoom(s, CounterEnter.FromEntry(p)); return; }
             int number = (int)CounterEnter.Counter(p);
             var counter = Counters.Rows.FirstOrDefault(c => c.Number == number);
             if (counter == null) { Log.Warn(s.Conn.Name + " no counter " + number); return; }
@@ -1070,6 +1072,48 @@ namespace PsuServer.Servers
             Melty.Pass("entered-counter");
         }
 
+        /// <summary>0811 Kind 2 (82306160) comes from a dressing room (TObjColliDressRoom, sheets/dressing_room.json) with counter 0xFFFFFFFF (added 2026-12-20).</summary>
+        const byte CounterKindDressing = 2;
+        /// <summary>1A01 events: Put on (823581D8, +0x3C the bag item) and Take off (82358260, +0x38 the clothes kind, +0x3C the bag item).</summary>
+        const uint DressPutOn = 6, DressTakeOff = 7;
+        /// <summary>The dressing room goes through the counter's own empty place: no list, no missions (added 2026-12-20).</summary>
+        static readonly Counters.Row DressingCounter = new Counters.Row { Id = "dressing-room", City = "Clyez City", Name = "Dressing room", Text = "", List = "dressing", Number = -1 };
+
+        /// <summary>
+        /// A dressing room: the same empty place (quest 0x7FFFFFFF) as a mission counter. Once it loads, the game opens its clothes
+        /// window by itself (TShopControl +0x5C = 6 -> TDressShop 82353F30, mode 1) and lists the bag's clothes (82354C88). Added 2026-12-20.
+        /// </summary>
+        void GoToDressingRoom(Session s, int entry)
+        {
+            var place = s.Lobby?.Map.Id;
+            var spot = Zones.DressingRooms.FirstOrDefault(d => d.Place == place && d.Entry == entry) ?? Zones.DressingRooms.FirstOrDefault(d => d.Place == place);
+            if (spot == null) Log.Warn(s.Conn.Name + " asked for a dressing room in " + (place ?? "no place") + ", where there is none");
+            var back = spot == null ? null : new Zones.Door { Id = spot.Id, Place = spot.Place, BackX = spot.BackX, BackY = spot.BackY, BackZ = spot.BackZ, BackDir = spot.BackDir };
+            s.Dressed = false;
+            GoToCounter(s, DressingCounter, back, null);
+        }
+
+        /// <summary>Put on / Take off in the dressing room: the block's pieces change and are saved; the game waits for no answer (82357B40).</summary>
+        void DressingRoomAct(Session s, byte[] p, uint ev)
+        {
+            var c = s.Character;
+            if (c == null || s.Counter != DressingCounter) return;
+            uint id = ShopTalk.Item(p);
+            var item = c.Items.FirstOrDefault(i => (uint)i.Id == id);
+            if (!Clothes.IsClothes(item))
+            {
+                Log.Info(c.Name + " dressing room: event " + ev + ", no clothes " + id.ToString("X8") + " in the bag: " + BitConverter.ToString(p, 0x2C, Math.Min(p.Length - 0x2C, 20)).Replace("-", ""));
+                return;
+            }
+            var block = Convert.FromBase64String(c.Block);
+            bool changed = true;
+            if (ev == DressPutOn) changed = Clothes.PutOn(c, block, item); else Clothes.TakeOff(c, block, item);
+            c.Block = Convert.ToBase64String(block);
+            s.Dressed = true;
+            storage.Save(s.Account);
+            Log.Info(c.Name + (ev == DressPutOn ? " puts on " : " takes off ") + item.Code.ToString("X8") + (changed ? "" : " (no suit row for this character: nothing changed)"));
+        }
+
         /// <summary>The counter's place (no map, quest 0x7FFFFFFF): the game builds the counter from scratch and asks for its list (0C05) once.</summary>
         void SendCounterPlace(Session s)
         {
@@ -1093,6 +1137,7 @@ namespace PsuServer.Servers
         List<Counters.Mission> MissionsAt(Session s)
         {
             if (s.Counter.List == "classes") return ClassMissions(s.Counter);
+            if (s.Counter.List == "dressing") return new List<Counters.Mission>();       // the dressing room (added 2026-12-20)
             if (s.Counter.List == "guardians") return GuardianMissions(s.Counter, s.CounterSection);
             return storage.Missions(s.Counter.City).Where(m => m.Counter == s.Counter.MissionsFrom).ToList();      // a counter can list another's missions (the flyer base lists the Linear Line's)
         }
@@ -1320,8 +1365,9 @@ namespace PsuServer.Servers
             s.Counter = null;
             if (s.Mission != null) { DropUnvisited(s.Instance, s); s.Mission = null; s.Instance = ""; }      // left before going in: a member is given the mission again at the next counter
             s.Lobby = CopyOf(s.CameFrom, c, who: s);
-            if (s.ClassPicked)
+            if (s.ClassPicked || s.Dressed)         // Dressed: new clothes from a dressing room (added 2026-12-20)
             {
+                s.Dressed = false;
                 s.ClassPicked = false;          // the game's own copy of the block and bag still has the old class: they go again before the room loads
                 s.BagHeld = false;              // the new class's bag must reach the game (its 0A0A blanks the ids until an 0A06); the old copy stays until the next trip
                 s.Conn.Send(CharacterDetails.Build(0xFFFF, s.Gid, BagFile.CharBlock(c), new byte[CharacterDetails.FlagsSize], c.Options.Length > 0 ? Convert.FromBase64String(c.Options) : new byte[CharacterDetails.OptionsSize]));
