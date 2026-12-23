@@ -280,6 +280,7 @@ for i, b in enumerate(blocks):
             raise SystemExit('block %d: spawn %s has no roam %s in its parameters' % (i + 1, sp['id'], sp['roam']))
     print('block %d: zone %d map %d (%s)%s' % (i + 1, b['zone'], b['map'], b['file'], ', its enemy file there' if name in zone_file else ''))
     step = packet(5, 3, 100)                              # a step in the block: the server checks its keys and exits on every step (2026-11-13: a key without its door dropped players)
+    step[0x2C:0x30] = struct.pack('<I', gid)              # a step names its mover at +0x2C; any other id is the partner's step (0.6.234), added 2026-12-22
     step[0x44:0x50] = struct.pack('<3f', *b.get('spawn', [0.0, 0.0, 0.0]))
     g.sendall(step)
     # a finish pad (an end door's afterFight, '<door>-pad') stays shut until its fight is down: keybot.py tests it
@@ -287,6 +288,7 @@ for i, b in enumerate(blocks):
         if bytes([255, 255, 0, 14]) not in zone_file:           # its record: id FFFF, type 14
             raise SystemExit('block %d has no warp pad object' % (i + 1))
         m = packet(5, 3, 100)                             # stand on the pad, then step on it: the game sends 0F0A type 14 action 0
+        m[0x2C:0x30] = struct.pack('<I', gid)             # the mover's own id, added 2026-12-22
         m[0x44:0x50] = struct.pack('<3f', *t['pos'])
         g.sendall(m)
         e = packet(0xF, 0xA, 112)

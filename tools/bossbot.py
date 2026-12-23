@@ -74,7 +74,7 @@ def login(xuid, name):
     account = json.load(open(SRC, encoding='utf-8'))
     block = bytearray(base64.b64decode(account['Characters'][0]['Block']))
     block[:0x40] = name.encode('utf-16-le').ljust(0x40, b'\0')
-    s = socket.create_connection((HOST, 12020), 5)
+    s = socket.create_connection((HOST, int(__import__('os').environ.get('PSU_LOGIN_PORT', 12020))), 5)
     recv_packet(s)
     q = packet(2, 0x19, 100)
     q[0x2C:0x2C + 17] = ('X' + xuid).encode()
@@ -82,7 +82,7 @@ def login(xuid, name):
     p = recv_packet(s)
     gid, key = struct.unpack('<II', p[0x2C:0x34])
     s.close()
-    g = socket.create_connection((HOST, 12061), 5)
+    g = socket.create_connection((HOST, int(__import__('os').environ.get('PSU_GAME_PORT', 12061))), 5)
     g.settimeout(5)
     hello = recv_packet(g)
     my_gid = struct.unpack('<I', hello[0x2C:0x30])[0]
@@ -300,6 +300,7 @@ hp = int(log_since(mark).split(', HP ')[1].split()[0])
 print('De Ragan has %d HP at %s' % (hp, RANK))
 target = BOSS['hit_ids'][0] + 2                     # 0x402, the number in its name
 rounds, died = 0, set()
+kept = {i: [] for i in range(PLAYERS)}             # everything read while hitting: the clear's flags can come before the last round's 0E07s (added 2026-12-22)
 while rounds < 3000 and 'defeated, death sent' not in log_since(mark):
     rounds += 1
     for i, (g, _) in enumerate(bots):
@@ -310,6 +311,7 @@ while rounds < 3000 and 'defeated, death sent' not in log_since(mark):
     for i, (g, _) in enumerate(bots):
         for _ in range(PLAYERS):
             _, seen = until_seen(g, '0E07')
+            kept[i] += seen
             if any(cmd(x) == '1109' and action(x)[1] == 3 for x in seen):
                 died.add(i)
 hits = [l for l in log_since(mark).splitlines() if 'hit:' in l and ' on %X' % target in l]
@@ -317,7 +319,8 @@ if 'defeated, death sent' not in log_since(mark):
     raise SystemExit('De Ragan never fell: ' + (hits[-1] if hits else 'no hits logged'))
 for i, (g, _) in enumerate(bots):
     while i not in died:
-        p, _ = until_seen(g, '1109')
+        p, seen = until_seen(g, '1109')
+        kept[i] += seen
         if action(p)[1] == 3:
             died.add(i)
 for _ in range(100):                       # the clear line comes after every player's results and save
@@ -335,10 +338,16 @@ print('the kill cleared the mission: results for all %d (%s)' % (PLAYERS, cleare
 print('De Ragan fell after %d hits (last: %s); its death (kind 3) reached all %d games' % (len(hits), hits[-1].split('hit: ')[1], PLAYERS))
 
 pad = next(t for t in sheet('teleporters.json') if t['place'] == NEST['id'] and t['warp'])
-if not any(cmd(x) == '1205' and struct.unpack('<I', x[0x2C:0x30])[0] == pad['show_flag'] for x in until_seen(leader, '1205')[1]):
+def shows_pad(xs):
+    return any(cmd(x) == '1205' and struct.unpack('<I', x[0x2C:0x30])[0] == pad['show_flag'] for x in xs)
+
+
+# the flag may have come already, read with the last hits' answers (the door opens with the clear, at once). Added 2026-12-22.
+if not shows_pad(kept[0]) and not shows_pad(until_seen(leader, '1205')[1]):
     raise SystemExit('the clear did not set flag %d, which shows the way-out pad' % pad['show_flag'])
-for i, (g, _) in enumerate(bots):                   # each steps on the pad that appeared where De Ragan stood
+for i, (g, gid) in enumerate(bots):                 # each steps on the pad that appeared where De Ragan stood
     m = packet(5, 3, 100)
+    m[0x2C:0x30] = struct.pack('<I', gid)          # a step names its mover at +0x2C; any other id is the partner's step (0.6.234), added 2026-12-22
     m[0x44:0x50] = struct.pack('<3f', *pad['pos'])
     g.sendall(m)
     e = packet(0xF, 0xA, 112)
@@ -364,7 +373,9 @@ if boxes:                                           # the boxes that appear with
         leader.sendall(q)
         until(leader, '0E07')
     time.sleep(0.5)
-    words = sorted(int(l.rsplit('mark ', 1)[1], 16) for l in log_since(mark2).splitlines() if 'boxes: nest-' in l and ' broken, mark ' in l)
+    # since the fight began: the last round's hits on 0x402 after De Ragan fell can break the box that takes its number (0x400 + 0 spawns + 2)
+    # before this loop does. Added 2026-12-22.
+    words = sorted(int(l.rsplit('mark ', 1)[1], 16) for l in log_since(mark).splitlines() if 'boxes: nest-' in l and ' broken, mark ' in l)
     if words != list(range(len(boxes))):
         raise SystemExit('the nest boxes should be marked broken in words 0-%d, got %s' % (len(boxes) - 1, words))
     broke = [l for l in log_since(mark2).splitlines() if 'loot: nest-' in l or ('hit:' in l and ' on %X' % (0x400 + nest_spawns) in l)]

@@ -233,7 +233,10 @@ namespace PsuServer.Servers
                 SendRemoteBag(s, o);
                 SendEquipped(s, o);
             }
+            foreach (var o in others) SendTechnics(s, o);      // this player's rod and wand technics, after their bag and equips (added 2026-12-22)
             storage.Save(s.Account);
+            ShowMagsTo(s);       // the mags already here, once the load is done (added 2026-12-22)
+            foreach (var other in others.OrderBy(o => o.Party != null && o.Party == s.Party ? 0 : 1)) SendTechnics(other, s);      // the others' rod and wand technics, as for the mags; the party first, as the game's table holds 5 (TechnicRows; added 2026-12-22)
             SendCardsTo(s);      // the player's own Partner Cards list (their mag's card first), to them only. 0.6.274 dropped it with the others' refresh and the
             // mag card went (2026-12-05: 'now its not giving partner cards'): the game's 1506 is in QuietCommands, so this is how a player gets the list.
             // The others' lists are not refreshed (1501 wipes the game's card table; it was in every frozen stairs batch, 0.6.274).
@@ -308,8 +311,11 @@ namespace PsuServer.Servers
                 magObjects.Remove(s);      // the partner's object went with its owner's place
                 synthSlots.Remove(s); synthBatch.Remove(s);      // and the board they picked to synthesize
                 if (magPartners.TryGetValue(s, out var gone)) { fighters.Remove(gone.Lid); magPartners.Remove(s); }
+                magLinks.Remove(s); lastMagSwing.Remove(s);      // and her technics and swing clock (added 2026-12-22)
+                foreach (var mv in magViews.Values) mv.ShownTo.Remove(s);      // someone else's mag: shown again if they come back (added 2026-12-22)
                 others = players.ToList();
             }
+            HideMag(s, null);      // their mag goes with them (added 2026-12-22)
             if (map.Kind != ZoneFiles.MissionKind) s.Character.Spots[map.Id] = new Spot { X = s.Character.X, Y = s.Character.Y, Z = s.Character.Z, Dir = s.Character.Dir };
             if (noticeMs > 0 && others.Count > 0)
             {
@@ -467,6 +473,7 @@ namespace PsuServer.Servers
                 Log.Info(s.Character.Name + "'s " + known.Name + " reached level " + known.Level);
                 Melty.Pass("art-leveled");
                 if (Zones.ArtLevelReload) SendBag(s);        // off: the 0A0B above already set the level on the game's list and on its weapons (8224C640)
+                TechnicsLeveled(s, BagFile.ArtOf(known.Code));      // the others' games hold the technic at its old level until a new 0A01 (added 2026-12-22)
             }
             else if (ready)
             {
@@ -489,6 +496,7 @@ namespace PsuServer.Servers
                 Melty.Pass("art-leveled");
             }
             news.Clear();
+            s.Lobby?.TechnicsLeveled(s, null);      // a technic in hand that went up with this bag: the others' games get it again (added 2026-12-22)
         }
 
         /// <summary>0A0B: every art the player knows, with its experience and level, over the bag's list.</summary>
@@ -531,6 +539,28 @@ namespace PsuServer.Servers
                 }
                 Log.Info("the finish pad " + pad.Id + " comes out: " + ImportedMissions.PadsAfter[pad.Id] + " is down");
                 SetFlag(pad.ShowFlag);
+            }
+            foreach (var fence in Zones.Fences.Where(x => x.Place == map.Id && ImportedMissions.FencesAfter.ContainsKey(x.Id)))      // fight fences (added 2026-12-21)
+            {
+                lock (gate)
+                {
+                    if (shown.Contains(fence.Id)) continue;
+                    if (!(spawnGroups.TryGetValue(ImportedMissions.FencesAfter[fence.Id], out var ids) && !ids.Any(id => fighters.TryGetValue(id, out var f) && f.Hp > 0))) continue;
+                    shown.Add(fence.Id);
+                }
+                Log.Info("laser fence " + fence.Id + " opens: " + ImportedMissions.FencesAfter[fence.Id] + " is down");
+                SetFlag(fence.Flag);
+            }
+            foreach (var door in Zones.MapDoors.Where(x => x.Place == map.Id && ImportedMissions.DoorsAfter.ContainsKey(x.Id)))      // fight doors (added 2026-12-21)
+            {
+                lock (gate)
+                {
+                    if (shown.Contains(door.Id)) continue;
+                    if (!(spawnGroups.TryGetValue(ImportedMissions.DoorsAfter[door.Id], out var ids) && !ids.Any(id => fighters.TryGetValue(id, out var f) && f.Hp > 0))) continue;
+                    shown.Add(door.Id);
+                }
+                Log.Info("door " + door.Id + " opens: " + ImportedMissions.DoorsAfter[door.Id] + " is down");
+                SetFlag(door.ClearFlag);
             }
             foreach (var kv in ImportedMissions.BoxFlags.Where(x => x.Key.StartsWith(map.Id + "|")))
             {
@@ -1300,6 +1330,91 @@ namespace PsuServer.Servers
             Melty.Pass("mag-stored");
         }
 
+        const ushort NoGood = 0xFFFF;      // 130B +0x32 take back / 130C +0x32 the slot is empty (the game takes away anything above 0xFE, 82365808)
+        const byte EmptySlot = 0xFF, RoomGoodType = 0x0B, UnknownBoxEntry = 0xA5;      // 1327 +0x84 empty slot; a room good's code[0] (823CA3F8); 82361820 shows entries above 0xA5 as the Unknown box (0x56 in the unpatched game; added 2026-12-22: game patch room-goods-entry-cap, the AOTI goods at 0x57-0x7F; room-goods2-*, the other 38 at 0x80-0xA5, the entry kept unsigned in its byte)
+
+        /// <summary>A room goods slot as the character keeps it ("&lt;code hex&gt; &lt;name&gt;", added 2026-12-22): false when it is empty.</summary>
+        static bool GoodIn(Character c, int slot, out uint code, out string name)
+        {
+            code = 0; name = "";
+            if (c.RoomGoods == null || c.RoomGoods.Length != Character.RoomGoodSlots) c.RoomGoods = Enumerable.Range(0, Character.RoomGoodSlots).Select(i => c.RoomGoods != null && i < c.RoomGoods.Length ? c.RoomGoods[i] : null).ToArray();
+            var kept = slot >= 0 && slot < Character.RoomGoodSlots ? c.RoomGoods[slot] : null;
+            if (string.IsNullOrEmpty(kept)) return false;
+            int space = kept.IndexOf(' ');
+            if (!uint.TryParse(space < 0 ? kept : kept.Substring(0, space), System.Globalization.NumberStyles.HexNumber, null, out code)) return false;
+            name = space < 0 ? "" : kept.Substring(space + 1);
+            return true;
+        }
+
+        /// <summary>The objpack entry a room good shows as: its code[2], as the game's own offline server keeps it (823CA3F8; 0B010700 Sunflower = entry 7, myroom_m008_himawari).</summary>
+        static byte GoodEntry(uint code) { return (byte)(code >> 8); }
+
+        /// <summary>Your Room's goods as 1327 +0x84 carries them (added 2026-12-22): each slot's objpack entry, FF empty; 823618E8 places them as the room loads.</summary>
+        static byte[] GoodsBlock(Character c)
+        {
+            var b = new byte[Character.RoomGoodSlots];
+            for (int i = 0; i < b.Length; i++) b[i] = GoodIn(c, i, out var code, out _) ? GoodEntry(code) : EmptySlot;
+            return b;
+        }
+
+        /// <summary>A slot of the room as the server keeps it, to everyone in the room (S2C 130C): the good's entry, or FFFF to take it away.</summary>
+        void SendGood(Session s, int slot)
+        {
+            ushort entry = GoodIn(s.Character, slot, out var code, out _) ? GoodEntry(code) : NoGood;
+            List<Session> here;
+            lock (gate) here = players.ToList();
+            if (!here.Contains(s)) here.Add(s);
+            foreach (var o in here) o.Conn.Send(RoomGoodReply.Build(o.Lid, o.Gid, (ushort)slot, entry));
+        }
+
+        /// <summary>
+        /// Your Room's goods (C2S 130B, the room's setter 8237BCA8; added 2026-12-22: 'the my room probs needs an update as well'). Place: +0x30 the slot,
+        /// +0x32 0, +0x34 the bag item's id; take back: +0x32 FFFF, +0x34 FFFFFFFF. As the game's own offline server does (823CA3F8): only an item whose code
+        /// starts 0B, only into an empty slot, shown as its code[2] (the xf_myroom_objpack.afs entry), one taken off the bag; taking back gives that good back
+        /// and empties the slot. The server keeps the whole code and name, so the good that comes back is the one placed. The game shows nothing until the
+        /// answer (S2C 130C, to everyone in the room); a refused one gets the slot as the server has it. The slots are the character's (Character.RoomGoods)
+        /// and go in 1327 +0x84 when the room loads.
+        /// </summary>
+        public void PlaceGood(Session s, byte[] p)
+        {
+            var c = s.Character;
+            if (c == null) return;
+            int slot = RoomGood.Slot(p);
+            bool takeBack = RoomGood.Remove(p) == NoGood || RoomGood.ItemId(p) == 0xFFFFFFFF;
+            if (slot >= Character.RoomGoodSlots) { Log.Info(c.Name + " can't " + (takeBack ? "take back a room good from" : "place a room good in") + " slot " + slot + ": the room has " + Character.RoomGoodSlots); return; }
+            bool full = GoodIn(c, slot, out var code, out var name);
+            if (takeBack)
+            {
+                if (!full) { Log.Info(c.Name + " can't take back a room good from slot " + slot + ": nothing is there"); SendGood(s, slot); return; }
+                uint id = (uint)BagFile.NewId(c);
+                if (!BagFile.Add(c, id, code, name, 1, out var into)) { Log.Info(c.Name + " can't take back " + name + " from room slot " + slot + ": the bag has no room for it"); SendGood(s, slot); return; }
+                c.RoomGoods[slot] = null;
+                storage.Save(s.Account);
+                SendGood(s, slot);
+                s.Conn.Send(ItemPickReply.Build(s.Lid, s.Gid, s.Gid, s.Lid, 0, ActToBag, PickOne, 0, BagFile.ItemBlock((uint)into.Id, code, 1), BagFile.FullDetail(code, name)));      // into the game's bag as GiveItem does
+                Log.Info(c.Name + " took " + name + " back from room slot " + slot + " (" + c.RoomGoods.Count(g => !string.IsNullOrEmpty(g)) + " of " + Character.RoomGoodSlots + " slots used)");
+                Melty.Pass("room-good-taken");
+                return;
+            }
+            uint itemId = RoomGood.ItemId(p);
+            var item = c.Items.FirstOrDefault(i => (uint)i.Id == itemId);
+            string why = item == null ? "item " + itemId.ToString("X8") + " isn't in the server's bag"
+                : (uint)item.Code >> 24 != RoomGoodType ? item.Name + " (" + ((uint)item.Code).ToString("x8") + ") isn't a room good"
+                : full ? "slot " + slot + " already holds " + name : null;
+            if (why != null) { Log.Info(c.Name + " can't place a room good in slot " + slot + ": " + why); SendGood(s, slot); return; }
+            code = (uint)item.Code;
+            name = item.Name ?? "";
+            c.RoomGoods[slot] = code.ToString("x8") + " " + name;
+            if (item.Count > 1) item.Count--; else c.Items.Remove(item);
+            storage.Save(s.Account);
+            SendGood(s, slot);
+            TakeOffBag(s, itemId, 1);
+            byte entry = GoodEntry(code);
+            Log.Info(c.Name + " placed " + name + " in room slot " + slot + " (objpack entry " + entry + (entry > UnknownBoxEntry ? ", past the game's last model: it shows the Unknown box" : "")
+                + ", " + c.RoomGoods.Count(g => !string.IsNullOrEmpty(g)) + " of " + Character.RoomGoodSlots + " slots used)");
+            Melty.Pass("room-good-placed");
+        }
+
         /// <summary>Take out (C2S 130D kind 0, TMyRoomMenuItemStockTake): the stored item in that slot, or some of its stack, goes back to the bag.</summary>
         void MagTake(Session s, int count, uint slot, uint where)
         {
@@ -1538,12 +1653,12 @@ namespace PsuServer.Servers
 
         /// <summary>
         /// A board the game makes at once, no timer (offline 823E8F68 -> 823EBAE0, 131B kind 0 +0x36 = 1; synthesis.json make_at_once): not a weapon, shield or
-        /// disk board (code byte 1 = 1-4 or 7), no [???] material choices and no element. Grinder boards are: picking their slot asks how many.
+        /// disk board (code byte 1 = 1-4 or 7; the second weapon boards 10-12 too, added 2026-12-22), no [???] material choices and no element. Grinder boards are: picking their slot asks how many.
         /// </summary>
         static bool AtOnce(Synthesis.Recipe r)
         {
             int kind = (int)(r.Board >> 16 & 0xFF);
-            return Synthesis.MakeAtOnce && !(kind >= 1 && kind <= 4 || kind == 7) && r.Materials.All(m => m.How != 1) && r.Outputs.All(o => o.Element == 0);
+            return Synthesis.MakeAtOnce && !(kind >= 1 && kind <= 4 || kind == 7 || kind >= 10 && kind <= 12) && r.Materials.All(m => m.How != 1) && r.Outputs.All(o => o.Element == 0);
         }
 
         /// <summary>
@@ -1615,7 +1730,7 @@ namespace PsuServer.Servers
                 n = Math.Min(n, held / need.Value);
             }
             int kind = (int)(r.Board >> 16 & 0xFF);
-            if (kind <= 4 || kind == 7) return 1;
+            if (kind <= 4 || kind == 7 || kind >= 10 && kind <= 12) return 1;      // kinds 10-12 (0D0A-0D0C) are weapon boards too (added 2026-12-22)
             n = Math.Min(n, Math.Max(0, UsesLeft(c, slot, r)));      // the slot's stack of boards x their uses, less those spent (boards_kept: no limit)
             uint product = OutputOf(r, place).Product;
             int max = BagFile.StackMax(product), inBag = Has(c, product);
@@ -2001,7 +2116,7 @@ namespace PsuServer.Servers
                 storage.SaveMagStatus(c);
             }
             storage.SyncMagCard(c);      // the mag's card in their partner cards folder, as its form says
-            return RoomFile.Room(c.Name, c.MagName, storage.MagMesetaOf(c), c.MagForm, Storage.MagLevel(c), c.MagStats.ToArray(), BoardBox(c));
+            return RoomFile.Room(c.Name, c.MagName, storage.MagMesetaOf(c), c.MagForm, Storage.MagLevel(c), c.MagStats.ToArray(), BoardBox(c), GoodsBlock(c));      // the goods placed in it (added 2026-12-22)
         }
 
         /// <summary>
@@ -2049,7 +2164,7 @@ namespace PsuServer.Servers
             if (evolved) { Melty.Pass("mag-evolved"); storage.SyncMagCard(c); SendCardsTo(s); }      // a partner form brings its card (and a form that isn't takes it away)
             if (s.MagInParty)       // its level shows in the party list; a form that isn't a partner's leaves the party
             {
-                if (!Storage.MagFights(c)) { s.MagInParty = false; Log.Info(c.Name + "'s mag left the party: form " + c.MagForm + " isn't a fighting partner"); }
+                if (!Storage.MagFights(c)) { s.MagInParty = false; MagLeft(s); Log.Info(c.Name + "'s mag left the party: form " + c.MagForm + " isn't a fighting partner"); }      // MagLeft: off the others' games too (added 2026-12-22)
                 Party.SendAll(Party.Of(s));
             }
         }
@@ -2184,12 +2299,17 @@ namespace PsuServer.Servers
             lock (gate) all = players.ToList();
             var data = action == ActEquip ? BagFile.EquipData((uint)item.Code) : new byte[BagFile.EquipBytes];
             byte arg2 = learnedHere ? learnKind : ItemAction.Arg2(p);
+            bool technicWeapon = (action == ActSetTechnic || action == ActEquip) && item != null && item.Type == BagFile.WeaponType && BagFile.ShotKind((uint)item.Code) == MagTechKind;      // added 2026-12-22
+            if (technicWeapon && action == ActSetTechnic)
+                foreach (var o in all) if (o != s) SendTechnics(s, o, item);      // before the echo: the others' games take the new link from it (822372B0; added 2026-12-22)
             foreach (var o in all)
             {
                 var reply = ItemActionReply.Build(o.Lid, o.Gid, s.Gid, s.Lid, slot, action, arg, arg2, id, data);
                 if (action == ActEquip && o != s) reply = RemoteEquipReply(reply, (uint)item.Code);
                 o.Conn.Send(reply);
             }
+            if (technicWeapon && (action == ActEquip || item.Equipped == 0))
+                foreach (var o in all) if (o != s) SendTechnics(s, o);      // the rod or wand in hand is what they cast with (added 2026-12-22)
             if (learnedHere)
             {
                 SendArts(s);        // every art's row and experience over the game's list, the new one included (0A0B)
@@ -2258,7 +2378,7 @@ namespace PsuServer.Servers
         /// <summary>The game tells the server each attack as it starts. An art or a shot takes PP from the weapon, and the game shows what the server says is left (8224C478).</summary>
         public void PlayerAction(Session s, byte[] p)
         {
-            if (R.U32(p, ActionWhoAt) == MagPartnerGid && s.Gid != MagPartnerGid) { MagSwing(s, p); Relay(s, p); return; }      // the mag partner's own attack, not the owner's
+            if (IsMagPartnerGid(R.U32(p, ActionWhoAt)) && s.Gid != R.U32(p, ActionWhoAt)) { MagSwing(s, p); RelayMag(s, p); return; }      // the others see her attack as hers (added 2026-12-22)      // the mag partner's own attack, not the owner's
             var weapon = BagFile.PpSpender(s.Character, global::PsuServer.Generated.PlayerAction.Kind(p), (int)global::PsuServer.Generated.PlayerAction.Step(p), s.GunDrawn, out int cost);
             var cast = BagFile.Casting(s.Character, global::PsuServer.Generated.PlayerAction.Kind(p), s.GunDrawn);
             if (cast != null) { s.Cast = cast; s.CastAt = DateTime.UtcNow; }
@@ -2274,6 +2394,7 @@ namespace PsuServer.Servers
 
         public void PlayerStance(Session s, byte[] p)
         {
+            if (RelayMag(s, p)) return;      // the mag's stance is hers, not her owner's gun (added 2026-12-22)
             s.GunDrawn = (global::PsuServer.Generated.PlayerStance.Flags(p) & GunDrawnBit) != 0;
             Relay(s, p);
         }
@@ -2351,6 +2472,117 @@ namespace PsuServer.Servers
                     BagFile.EquipData((uint)item.Code));
                 reply = RemoteEquipReply(reply, (uint)item.Code);
                 receiver.Conn.Send(reply);
+            }
+        }
+
+        /// <summary>
+        /// A player's rod or wand technics for another player's game (added 2026-12-22): S2C 0A01, as the mag's go (MagTechnics), under the player's gid
+        /// (the +0x338 the other game knows them by). Online a game finds what another character's technic button casts only in that table (821E4410 ->
+        /// 821D9338), and takes a link they make from it when their 0105 action 3 echo comes (82235F98 -> 822372B0 -> 821D9368); without it the others'
+        /// games had nothing for a player's technics. weapon null: the technic weapon in their hands. Nothing goes when it has no technic set.
+        /// </summary>
+        static void SendTechnics(Session owner, Session receiver, BagItem weapon = null)
+        {
+            var c = owner.Character;
+            if (c == null || receiver?.Conn == null) return;
+            weapon = weapon ?? c.Items.FirstOrDefault(i => i.Equipped != 0 && i.Type == BagFile.WeaponType && BagFile.ShotKind((uint)i.Code) == MagTechKind);
+            if (weapon == null || weapon.Type != BagFile.WeaponType || BagFile.ShotKind((uint)weapon.Code) != MagTechKind) return;
+            var links = BagFile.TechnicLinks(c, weapon);
+            var buttons = new byte[MagTechButtons];
+            var data = new byte[MagTechButtons * MagTechData];
+            int count = 0;
+            for (int b = 0; b < MagTechButtons; b++)
+            {
+                var technic = MagTechnicNumbered(links[b * 2]);
+                if (technic == null) continue;
+                buttons[count] = (byte)b;
+                Buffer.BlockCopy(BagFile.ArtRow(technic, links[b * 2 + 1] + 1), MagRowDataAt, data, count * MagTechData, MagTechData);      // the tier's head and pairs at its level
+                count++;
+            }
+            if (count == 0) return;
+            if (!TechnicRoom(receiver, owner.Gid, TechnicOwner.Player))      // the game's table of other characters' technics is full (added 2026-12-22)
+            {
+                Log.Info(c.Name + "'s technics not sent to " + (receiver.Character?.Name ?? receiver.Conn.Name) + ": their game's table of other characters' technics holds " + TechnicRows + " already");
+                return;
+            }
+            receiver.Conn.Send(RemoteTechnics.Build(receiver.Lid, owner.Gid, receiver.Gid, links, (uint)weapon.Id, (byte)count, buttons, data));
+            Log.Info(c.Name + "'s technics on " + weapon.Name + " sent to " + (receiver.Character?.Name ?? receiver.Conn.Name) + ": " + string.Join(", ", Enumerable.Range(0, MagTechButtons).Select(b => MagTechnicNumbered(links[b * 2])).Where(t => t != null).Select(t => t.Name)));
+            Melty.Pass("player-technics");
+        }
+
+        /// <summary>
+        /// A technic went up a level (added 2026-12-22): the others here get the player's rod or wand technics again (0A01). Their games cast and show another
+        /// character's technic from its row in their table (821E4410 -> 821D9338) at the level it was sent with, and nothing else tells them of a level up;
+        /// 0A01 under an id the table holds rewrites that id's row (821D8148). Only when the technic is on a button of the rod or wand in hand; art null:
+        /// any level that waited for a bag (TellLevels), when the one in hand has technics.
+        /// </summary>
+        void TechnicsLeveled(Session s, Zones.PhotonArt art)
+        {
+            var c = s.Character;
+            if (c == null || art != null && !art.Technic) return;
+            var weapon = c.Items.FirstOrDefault(i => i.Equipped != 0 && i.Type == BagFile.WeaponType && BagFile.ShotKind((uint)i.Code) == MagTechKind);
+            if (weapon == null) return;
+            var links = BagFile.TechnicLinks(c, weapon);
+            bool linked = false;
+            for (int b = 0; b < MagTechButtons; b++)
+            {
+                var technic = MagTechnicNumbered(links[b * 2]);
+                if (technic != null && (art == null || technic == art)) linked = true;
+            }
+            if (!linked) return;
+            List<Session> others;
+            lock (gate)
+            {
+                if (!players.Contains(s)) return;
+                others = players.Where(o => o != s).ToList();
+            }
+            foreach (var o in others) SendTechnics(s, o, weapon);
+            if (others.Count > 0) Melty.Pass("player-technics-leveled");
+        }
+
+        /// <summary>
+        /// The game's table of other characters' technics holds 5 (added 2026-12-22; *(828F878C)+0x714, 5 rows of an id and 4 buttons). 821D8148 puts a
+        /// 0A01's entries in the row of that id, else in a free row, and drops them when all 5 rows hold other ids: no error, the technics just don't show
+        /// or cast. Rows are freed only when the game clears the whole table as a place starts (821D7F88 -> 821D9018 -> 821D80E8), so a game holds what it
+        /// was sent since its last load (AreaNb). A party of 6 fills it with the other 5 alone; their mags, or a city full of Forces, would push some out.
+        /// So the server keeps the order: a player's own mag partner always has a row (her owner's game casts for her: 821E4410 reads her row there), then
+        /// the players here (party first, Enter), then the others' mags only while a row stays for each player here whose technics aren't held yet. An id
+        /// the game already holds always goes, as its own row takes it again (a level up).
+        /// </summary>
+        const int TechnicRows = 5;
+        sealed class TechnicRowsHeld { public uint Area; public readonly HashSet<uint> Ids = new HashSet<uint>(); }
+        static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Session, TechnicRowsHeld> technicRows = new System.Runtime.CompilerServices.ConditionalWeakTable<Session, TechnicRowsHeld>();
+        enum TechnicOwner { Player, OwnMag, OtherMag }
+
+        /// <summary>Whether a 0A01 under this id can go to this game now and find a row (added 2026-12-22): true takes the row. See TechnicRows.</summary>
+        static bool TechnicRoom(Session receiver, uint id, TechnicOwner who)
+        {
+            var held = technicRows.GetOrCreateValue(receiver);
+            var lobby = receiver.Lobby;
+            var c = receiver.Character;
+            bool ownMagComes = who != TechnicOwner.OwnMag && lobby != null && c != null && lobby.map.Kind == ZoneFiles.MissionKind && receiver.MagInParty && Storage.MagFights(c);
+            uint seat = ownMagComes ? MagNpcOf(receiver) + 1u : 0;
+            List<uint> waiting = new List<uint>();
+            if (who == TechnicOwner.OtherMag && lobby != null)
+            {
+                List<Session> here;
+                lock (lobby.gate) here = lobby.players.Where(o => o != receiver).ToList();
+                foreach (var o in here)
+                {
+                    var w = o.Character?.Items.FirstOrDefault(i => i.Equipped != 0 && i.Type == BagFile.WeaponType && BagFile.ShotKind((uint)i.Code) == MagTechKind);
+                    if (w == null) continue;
+                    var links = BagFile.TechnicLinks(o.Character, w);
+                    if (Enumerable.Range(0, MagTechButtons).Any(b => MagTechnicNumbered(links[b * 2]) != null)) waiting.Add(o.Gid);
+                }
+            }
+            lock (held)
+            {
+                if (held.Area != receiver.AreaNb) { held.Area = receiver.AreaNb; held.Ids.Clear(); }      // a new place: the game cleared its table
+                if (held.Ids.Contains(id)) return true;
+                int keep = (ownMagComes && !held.Ids.Contains(seat) ? 1 : 0) + waiting.Count(g => !held.Ids.Contains(g));
+                if (held.Ids.Count + keep >= TechnicRows) return false;
+                held.Ids.Add(id);
+                return true;
             }
         }
 
@@ -2588,6 +2820,7 @@ namespace PsuServer.Servers
         /// <summary>Passes a packet on to everyone else, stamped with the sender and each receiver as the original servers did.</summary>
         public void Relay(Session from, byte[] p)
         {
+            if (RelayMag(from, p)) return;      // the owner's game reporting their mag partner: hers (added 2026-12-22)
             List<Session> others;
             lock (gate) others = players.Where(x => x != from).ToList();
             foreach (var o in others)
@@ -2675,7 +2908,7 @@ namespace PsuServer.Servers
             t[at] = (byte)(head >> 24);
             t[at + 1] = (byte)(head >> 16);
             W.U16(t, at + 2, (ushort)head);
-            W.U32(t, at + 4, (uint)Generated.MagActs.PartyNpcId + 1);
+            W.U32(t, at + 4, (uint)MagNpcOf(owner) + 1);      // the form's own partner machine (added 2026-12-22)
             W.Utf16(t, at + 0x10, MagNameOf(owner), 0x40);
             W.U16(t, at + 0x50, (ushort)MagCharacterLevel(owner));
             t[at + 0x52] = 0;
@@ -2684,7 +2917,7 @@ namespace PsuServer.Servers
             t[at + 0x55] = Generated.MagActs.PartyOnline;
             t[at + 0x56] = (byte)slot;
             t[at + 0x57] = register;
-            W.U16(t, at + 0x58, Generated.MagActs.PartyNpcId);
+            W.U16(t, at + 0x58, MagNpcOf(owner));
             W.U32(t, at + 0x9C, 0xFFFFFFFF);
             W.U32(t, at + 0xAC, objectId);
         }
@@ -2701,9 +2934,9 @@ namespace PsuServer.Servers
             var c = s.Character;
             if (map.Kind != ZoneFiles.MissionKind || !s.MagInParty || c == null || !Storage.MagFights(c)) return null;
             double turn = c.Dir * Math.PI / 180.0;
-            Log.Info(c.Name + "'s mag " + MagNameOf(s) + " is called into " + map.Name + " beside them (apc.create " + Generated.MagActs.PartyNpcId + ")");
+            Log.Info(c.Name + "'s mag " + MagNameOf(s) + " is called into " + map.Name + " beside them (apc.create " + MagNpcOf(s) + ", form " + c.MagForm + ")");
             Melty.Pass("mag-called");
-            return new ZoneFiles.PartnerCall { Npc = Generated.MagActs.PartyNpcId, Slot = Generated.MagActs.PartyTeamSlot, Dir = c.Dir, Y = c.Y,
+            return new ZoneFiles.PartnerCall { Npc = MagNpcOf(s), Slot = Generated.MagActs.PartyTeamSlot, Dir = c.Dir, Y = c.Y,
                 X = c.X + (float)(Math.Cos(turn) * Generated.MagActs.PartyBeside), Z = c.Z - (float)(Math.Sin(turn) * Generated.MagActs.PartyBeside) };
         }
 
@@ -2720,7 +2953,36 @@ namespace PsuServer.Servers
         const byte SwingKind = 2, ArtKind = 3;
         /// <summary>Where each enemy was last seen in a hit (0E00 +0x30), and when: the mag's swings land on the nearest.</summary>
         readonly Dictionary<uint, (float X, float Y, float Z, DateTime At)> enemiesSeen = new Dictionary<uint, (float, float, float, DateTime)>();
-        DateTime lastMagSwing = DateTime.MinValue;
+        readonly Dictionary<Session, DateTime> lastMagSwing = new Dictionary<Session, DateTime>();      // each owner's mag swings on its own clock (added 2026-12-22: two mags in a block)
+
+        /// <summary>
+        /// The mag as everyone else in the block sees her (added 2026-12-22): her owner's game runs her as its computer partner, the others' games
+        /// as a remote character under her card id (MagCardGid) and her object id, built from the same character and kit. shownTo: who has her.
+        /// </summary>
+        sealed class MagView { public Session View; public readonly HashSet<Session> ShownTo = new HashSet<Session>(); public readonly object Sync = new object(); }      // Sync: her show and hide go out one at a time, in order (added 2026-12-22); taken before gate, never inside it
+        readonly Dictionary<Session, MagView> magViews = new Dictionary<Session, MagView>();
+        readonly Dictionary<Session, byte[]> magLinks = new Dictionary<Session, byte[]>();      // each owner's mag's weapon technics as her kit gave them (party links; added 2026-12-22)
+
+        /// <summary>The mag's form row (mag_evolution.json party forms; added 2026-12-22): the beta's own partner machine for that combat form, or null.</summary>
+        public static Generated.MagActs.PartyForm MagFormOf(Session owner) =>
+            owner?.Character == null ? null : Generated.MagActs.PartyForms.FirstOrDefault(f => f.Form == owner.Character.MagForm);
+
+        /// <summary>The game's partner npc the mag comes as: its form's (42-71), else partner 42 (a card held at a form with no partner machine).</summary>
+        public static ushort MagNpcOf(Session owner) => MagFormOf(owner)?.Npc ?? Generated.MagActs.PartyNpcId;
+
+        /// <summary>A partner machine's seat id (npc + 1, 0x2B-0x48): what its owner's game puts at +0x2C of the 0503/0102/0110 it sends for her.</summary>
+        public static bool IsMagPartnerGid(uint gid) => gid >= Generated.MagActs.PartyNpcId + 1u && gid <= Generated.MagActs.PartyNpcId + 30u;
+
+        /// <summary>The mag's look: partner 42's live block with her form's body part (the six part words +0x48..+0x5C) and build byte (+0x43) from Chara_pNN.</summary>
+        static byte[] MagLook(Session owner)
+        {
+            var look = Convert.FromBase64String(Generated.MagActs.PartyLook);
+            var form = MagFormOf(owner);
+            if (form == null) return look;
+            look[0x43] = form.Build;
+            for (int i = 0; i < 6; i++) W.U32(look, 0x48 + i * 4, (uint)(i << 24 | form.Part << 8));
+            return look;
+        }
 
         /// <summary>Every enemy in a hit the game reports, as attacker or target, is noted where the hit was (before Attack counts it).</summary>
         public void NoteHits(byte[] p)
@@ -2753,8 +3015,11 @@ namespace PsuServer.Servers
                 if (!magPartners.TryGetValue(owner, out mag)) return;
                 if (fighters.TryGetValue(mag.Lid, out var me) && me.Hp <= 0) return;      // down
                 var now = DateTime.UtcNow;
-                if ((now - lastMagSwing).TotalMilliseconds < Generated.MagActs.PartySwingMinMs) return;
-                double best = Generated.MagActs.PartySwingReach * Generated.MagActs.PartySwingReach;
+                var technic = MagTechnic(owner, kind);      // a rod's or wand's cast: noted as a player's (PlayerAction), so a heal she lands on a player goes the heal path (added 2026-12-22)
+                if (technic != null) { mag.Cast = technic; mag.CastAt = now; if (!MagTechnicHurts(technic)) return; }      // Resta, Giresta and the like make no enemy hit
+                if (lastMagSwing.TryGetValue(owner, out var last) && (now - last).TotalMilliseconds < Generated.MagActs.PartySwingMinMs) return;
+                float reach = MagReach(mag);      // a shooting or technic mag reaches further (party shot_reach; added 2026-12-22)
+                double best = reach * reach;
                 foreach (var kv in enemiesSeen)
                 {
                     if ((now - kv.Value.At).TotalSeconds > Generated.MagActs.PartySwingSeenSeconds) continue;
@@ -2768,13 +3033,13 @@ namespace PsuServer.Servers
                     foreach (var sp in Zones.Spawns.Where(g => g.Place == map.Id && spawnGroups.ContainsKey(g.Id)))
                     {
                         double dx = sp.X - x, dz = sp.Z - z, d = Math.Sqrt(dx * dx + dz * dz);
-                        if (d > sp.Roam + Generated.MagActs.PartySwingReach || d >= nearest) continue;
+                        if (d > sp.Roam + reach || d >= nearest) continue;
                         uint live = spawnGroups[sp.Id].FirstOrDefault(id => fighters.TryGetValue(id, out var f) && f.Hp > 0 && f.Box == null);
                         if (live != 0) { nearest = d; target = live; }
                     }
                 }
                 if (target == 0) return;
-                lastMagSwing = now;
+                lastMagSwing[owner] = now;
             }
             var weapon = mag.Character.Items.FirstOrDefault(i => i.Equipped != 0 && i.Type == BagFile.WeaponType);
             var hit = new byte[HitsAt + HitSize];
@@ -2790,6 +3055,70 @@ namespace PsuServer.Servers
             Attack(owner, hit);
         }
 
+        const int MagFarWeaponType = 0x0C;      // whips, slicers, guns, rods and wands: the weapon type byte (code >> 16) from here on
+
+        /// <summary>How far from where she attacked the mag's attack may land (added 2026-12-22): shot_reach with a far weapon in hand, else swing_reach.</summary>
+        static float MagReach(Session mag)
+        {
+            var weapon = mag.Character.Items.FirstOrDefault(i => i.Equipped != 0 && i.Type == BagFile.WeaponType);
+            return weapon != null && (weapon.Code >> 16 & 0xFF) >= MagFarWeaponType ? Generated.MagActs.PartyShotReach : Generated.MagActs.PartySwingReach;
+        }
+
+        const int MagTechButtons = 4, MagLinkBytes = 8, MagTechData = 0x28, MagRowLinksAt = 0x1C, MagRowDataAt = 8, MagTechKind = 3;      // added 2026-12-22: a technic weapon's 4 buttons (item +0x1C, 823E1310), 0A01's 0x28 a technic (a 0A0B row from +8)
+        const int MagTechsAnElement = 10, MagHealElement = 5, MagFirstSupportKind = 5;
+
+        /// <summary>The technic a link names (added 2026-12-22): number = (element - 1) x 10 + kind + 1, as the game reads a weapon's (823E1310, 8224C640); null for 0 or none.</summary>
+        static Zones.PhotonArt MagTechnicNumbered(int number) =>
+            number <= 0 ? null : Zones.PhotonArts.FirstOrDefault(a => a.Technic && a.Family == (number - 1) / MagTechsAnElement + 1 && a.Kind == (number - 1) % MagTechsAnElement);
+
+        /// <summary>The technic the mag casts with this attack (added 2026-12-22): her kit rod's or wand's on the button, attack = button 0, art = button 1 (BagFile.Casting), or null.</summary>
+        Zones.PhotonArt MagTechnic(Session owner, byte kind)
+        {
+            byte[] links;
+            lock (gate) if (!magLinks.TryGetValue(owner, out links)) return null;
+            int button = kind - SwingKind;
+            return button < 0 || button >= MagTechButtons ? null : MagTechnicNumbered(links[button * 2]);
+        }
+
+        /// <summary>Whether her technic hurts an enemy (added 2026-12-22): light technics (Resta, Giresta, Reverser, Regrant ...) and kinds 5 and up (Shifta, Deband, Jellen ...) don't.</summary>
+        static bool MagTechnicHurts(Zones.PhotonArt technic) => technic.Family != MagHealElement && technic.Kind < MagFirstSupportKind;
+
+        /// <summary>
+        /// The mag's bag rows as 0A04 carries them (added 2026-12-22): BagFile's, with her kit weapon's technic links on its row (item +0x1C), as the beta's own
+        /// partner kit has them (Item_pNN +0x1C); BagFile writes a player's from their art list, which she has none of.
+        /// </summary>
+        static byte[] MagRows(Character mc, byte[] links)
+        {
+            var rows = R.Bytes(BagFile.Data(mc), BagFile.BagItemsAt, BagFile.BagRows * BagFile.BagRowBytes);
+            var weapon = links == null ? null : mc.Items.FirstOrDefault(i => i.Equipped != 0 && i.Type == BagFile.WeaponType && BagFile.ShotKind((uint)i.Code) == MagTechKind);
+            if (weapon != null) Buffer.BlockCopy(links, 0, rows, mc.Items.IndexOf(weapon) * BagFile.BagRowBytes + MagRowLinksAt, MagLinkBytes);
+            return rows;
+        }
+
+        /// <summary>
+        /// Her technics' data for a game (added 2026-12-22): S2C 0A01 puts each linked button in the game's table of other characters' technics (82213198 ->
+        /// 821D8148), keyed by her id as that game knows her (+0x338: her seat id in her owner's, her card id in the others') and her weapon's item id. Online the
+        /// game reads a technic weapon's buttons from there for anyone but the local player (821E4410); without it she has the rod but nothing to cast.
+        /// Null when her weapon has no technics.
+        /// </summary>
+        static byte[] MagTechnics(Session to, uint herId, Character mc, byte[] links)
+        {
+            var weapon = links == null ? null : mc.Items.FirstOrDefault(i => i.Equipped != 0 && i.Type == BagFile.WeaponType && BagFile.ShotKind((uint)i.Code) == MagTechKind);
+            if (weapon == null) return null;
+            var buttons = new byte[MagTechButtons];
+            var data = new byte[MagTechButtons * MagTechData];
+            int count = 0;
+            for (int b = 0; b < MagTechButtons; b++)
+            {
+                var technic = MagTechnicNumbered(links[b * 2]);
+                if (technic == null) continue;
+                buttons[count] = (byte)b;
+                Buffer.BlockCopy(BagFile.ArtRow(technic, links[b * 2 + 1] + 1), MagRowDataAt, data, count * MagTechData, MagTechData);      // the tier's head and pairs at the link's level
+                count++;
+            }
+            return count == 0 ? null : RemoteTechnics.Build(to.Lid, herId, to.Gid, links, (uint)weapon.Id, (byte)count, buttons, data);
+        }
+
         /// <summary>
         /// The game asks for a partner (C2S 080C, from the block script's apc.create): the mag, as the game's own computer partner (mag_evolution.json party
         /// mission_about). 0201 with the partner mark builds it with the game's partner class, its AI and gear (8231C1B8), beside the owner; 100F gives the waiting
@@ -2798,7 +3127,7 @@ namespace PsuServer.Servers
         public void PartnerAsked(Session s, int npc)
         {
             var c = s.Character;
-            if (c == null || npc != Generated.MagActs.PartyNpcId || map.Kind != ZoneFiles.MissionKind || !s.MagInParty || !Storage.MagFights(c))
+            if (c == null || npc != MagNpcOf(s) || map.Kind != ZoneFiles.MissionKind || !s.MagInParty || !Storage.MagFights(c))      // her form's partner machine (added 2026-12-22)
             {
                 Log.Info((c?.Name ?? s.Conn.Name) + "'s game asked for partner " + npc + " in " + map.Name + ": not their mag, left alone");
                 return;
@@ -2816,13 +3145,14 @@ namespace PsuServer.Servers
             }
             int seat = Generated.MagActs.PartyTeamSlot;
             double turn = c.Dir * Math.PI / 180.0;
-            var look = Convert.FromBase64String(Generated.MagActs.PartyLook);
+            var look = MagLook(s);      // her form's own body (added 2026-12-22)
             Array.Clear(look, 0, 0x40);
             var nameBytes = System.Text.Encoding.Unicode.GetBytes(MagNameOf(s));
             Array.Copy(nameBytes, 0, look, 0, Math.Min(nameBytes.Length, 0x3E));
             var mc = new Character { Name = MagNameOf(s), Level = Math.Min(MagCharacterLevel(s), BagFile.LevelLimitNow), Block = Convert.ToBase64String(look), Dir = c.Dir, Y = c.Y,
                 X = c.X + (float)(Math.Cos(turn) * Generated.MagActs.PartyBeside), Z = c.Z - (float)(Math.Sin(turn) * Generated.MagActs.PartyBeside) };
-            var mag = new Session { Character = mc, Gid = MagPartnerGid, Lid = obj, HasPosition = true };      // the seat's id from the start (0.6.245): the game's registry of remote bags finds her by it
+            var mag = new Session { Character = mc, Gid = (uint)npc + 1, Lid = obj, HasPosition = true };      // the seat's id from the start (0.6.245): the game's registry of remote bags finds her by it
+            HideMag(s, null);      // called again here: the others drop the one they had (added 2026-12-22)
             lock (gate) { magPartners[s] = mag; fighters.Remove(obj); }      // a fresh fighter, full health, each time she is called
             var block = Block(mag, map.Quest, map.Zone, map.MapId, s.Entry);
             block[Generated.MagActs.PartyApcFlagAt] = 1;                                    // a partner: the game's partner class (82165570 -> 8231C1B8)
@@ -2833,11 +3163,145 @@ namespace PsuServer.Servers
             MagSlot(t, 0, s, seat, 2, 1, obj);
             s.Conn.Send(PartyMember.Build(s.Gid, t));
             SendMagKit(s, mag);
-            Log.Info(c.Name + "'s mag " + MagNameOf(s) + " came into " + map.Name + " as the game's partner " + npc + " (object " + obj + ", seat " + seat + ")");
+            Log.Info(c.Name + "'s mag " + MagNameOf(s) + " came into " + map.Name + " as the game's partner " + npc + " (form " + c.MagForm + ", object " + obj + ", seat " + seat + ")");
             Melty.Pass("mag-in-mission");
+            List<Session> others;
+            lock (gate) others = players.Where(o => o != s).ToList();
+            ShowMag(s, others);
         }
 
-        /// <summary>The mag partner's id once seated: its party slot's (MagSlot +4, npc + 1 = 0x2B), which 1004 kind 2 gives the character (+0x338) and its own 0503s carry.</summary>
+        /// <summary>
+        /// Shows the owner's mag to other players here (added 2026-12-22, 'JUST DO IT FOR THE MAGS'): as a remote character, the way a player who comes in is
+        /// shown (0201 without the partner mark, 0203, 0A04, 0105), under her card id and object id. Their games draw and move her from the owner's reports
+        /// (RelayMag); her hits are the server's (MagSwing) and every game hears them (Attack).
+        /// </summary>
+        void ShowMag(Session owner, List<Session> receivers)
+        {
+            Session mag;
+            MagView mv;
+            lock (gate)
+            {
+                if (!magPartners.TryGetValue(owner, out mag)) return;
+                if (!magViews.TryGetValue(owner, out mv))
+                    magViews[owner] = mv = new MagView { View = new Session { Character = mag.Character, Gid = MagCardGid(owner), Lid = mag.Lid, HasPosition = true } };
+            }
+            lock (mv.Sync)      // a hide (HideMag) waits until this show is out, so its 0204 never goes before the 0201 (added 2026-12-22)
+            {
+                var fresh = new List<Session>();
+                byte[] links;
+                lock (gate)
+                {
+                    if (!players.Contains(owner) || !magPartners.TryGetValue(owner, out var still) || still != mag || !magViews.TryGetValue(owner, out var view) || view != mv) return;      // she went meanwhile (added 2026-12-22)
+                    foreach (var o in receivers)
+                        if (o != owner && players.Contains(o) && mv.ShownTo.Add(o)) fresh.Add(o);
+                    magLinks.TryGetValue(owner, out links);
+                }
+                if (fresh.Count == 0) return;
+                var block = Block(mv.View, map.Quest, map.Zone, map.MapId, owner.Entry);
+                foreach (var o in fresh)
+                {
+                    o.Conn.Send(PlayerDetails.Build(o.Lid, mv.View.Gid, o.Gid, block));
+                    o.Conn.Send(PlayerSpawn.Build(o.Lid, o.Gid, mv.View.Gid, mv.View.Lid));
+                    o.Conn.Send(RemoteBag.Build(o.Lid, mv.View.Gid, o.Gid, (byte)mv.View.Character.Items.Count, MagRows(mv.View.Character, links)));      // with her technic links (added 2026-12-22)
+                    SendEquipped(mv.View, o);
+                    var technics = MagTechnics(o, mv.View.Gid, mv.View.Character, links);      // and their data, under her card id (added 2026-12-22)
+                    if (technics != null && TechnicRoom(o, mv.View.Gid, TechnicOwner.OtherMag)) o.Conn.Send(technics);      // after the players' (TechnicRows; added 2026-12-22)
+                }
+                Log.Info(owner.Character.Name + "'s mag " + mag.Character.Name + " shown to " + string.Join(", ", fresh.Select(o => o.Character?.Name)) + " (id " + mv.View.Gid.ToString("X") + ", object " + mv.View.Lid + ")");
+            }
+            Melty.Pass("mag-seen-by-others");
+        }
+
+        /// <summary>Takes the owner's mag off the other games that have her (added 2026-12-22): 0204, as for a player who goes. receivers null: all of them.</summary>
+        void HideMag(Session owner, List<Session> receivers)
+        {
+            MagView mv;
+            lock (gate) if (!magViews.TryGetValue(owner, out mv)) return;
+            lock (mv.Sync)      // after any show of her still going out (ShowMag; added 2026-12-22)
+            {
+                List<Session> gone;
+                lock (gate)
+                {
+                    gone = mv.ShownTo.Where(o => receivers == null || receivers.Contains(o)).ToList();
+                    foreach (var o in gone) mv.ShownTo.Remove(o);
+                    if (receivers == null && magViews.TryGetValue(owner, out var view) && view == mv) magViews.Remove(owner);
+                }
+                foreach (var o in gone) o.Conn.Send(PlayerLeave.Build(o.Lid, mv.View.Gid, o.Gid, mv.View.Gid, mv.View.Lid));
+            }
+        }
+
+        /// <summary>
+        /// The mag leaves the party while she is here (added 2026-12-22: MagInParty went false, but the others kept her and RelayMag kept passing her moves on):
+        /// the others drop her (0204) and the server drops her partner, her fighter and her technics. Her owner's own game keeps the partner it made until its
+        /// next block, as when she was called (the server never takes a partner off the owner's game).
+        /// </summary>
+        public void MagLeft(Session owner)
+        {
+            bool had;
+            lock (gate)
+            {
+                had = magPartners.TryGetValue(owner, out var gone);
+                if (had) { fighters.Remove(gone.Lid); magPartners.Remove(owner); }
+                magLinks.Remove(owner);
+                lastMagSwing.Remove(owner);
+            }
+            HideMag(owner, null);
+            if (had) Log.Info((owner.Character?.Name ?? owner.Conn.Name) + "'s mag left the party in " + map.Name + ": taken off the others' games");
+        }
+
+        /// <summary>
+        /// A player who comes into the block gets the mags already here, once their load is done (added 2026-12-22): the hold the zone start waits, and a second more.
+        /// </summary>
+        void ShowMagsTo(Session s)
+        {
+            List<Session> owners;
+            lock (gate) owners = magPartners.Keys.Where(o => o != s).ToList();
+            if (owners.Count == 0) return;
+            uint area = s.AreaNb;
+            System.Threading.Tasks.Task.Delay(ZoneStart.BlockHoldMs + 1000).ContinueWith(_ =>
+            {
+                if (s.AreaNb != area) return;
+                foreach (var o in owners) ShowMag(o, new List<Session> { s });
+            });
+        }
+
+        /// <summary>
+        /// A packet the owner's game sends for her (her seat id at +0x2C: 0503/0514 steps, 0101/0102/0104/0107/010F/050F) goes to the others as hers, stamped
+        /// with her card id and object id (added 2026-12-22). Until then the relay stamped them with the owner's id, so the others saw the owner act out her moves.
+        /// False when it isn't her (the caller relays it as before).
+        /// </summary>
+        public bool RelayMag(Session from, byte[] p, int posAt = 0)
+        {
+            if (p.Length < 0x34) return false;
+            uint who = R.U32(p, 0x2C);
+            if (who == from.Gid || !IsMagPartnerGid(who)) return false;
+            Session mag;
+            List<Session> to;
+            MagView mv;
+            lock (gate)
+            {
+                if (!magPartners.TryGetValue(from, out mag) || mag.Gid != who) return true;      // a partner she no longer is here (she left the party, or was called again): dropped, never passed on as the owner's (added 2026-12-22)
+                if (posAt > 0 && p.Length >= posAt + 12) { mag.Character.X = R.F32(p, posAt); mag.Character.Y = R.F32(p, posAt + 4); mag.Character.Z = R.F32(p, posAt + 8); }
+                if (!magViews.TryGetValue(from, out mv)) return true;      // nobody else has her
+                to = mv.ShownTo.Where(o => players.Contains(o)).ToList();
+            }
+            foreach (var o in to)
+            {
+                var c = (byte[])p.Clone();
+                W.U16(c, 8, mv.View.Lid);
+                W.U32Be(c, 0x0C, 0x00011300);
+                W.U32(c, 0x10, mv.View.Gid);
+                W.U32Be(c, 0x1C, 0x00011300);
+                W.U32(c, 0x20, o.Gid);
+                W.U32(c, 0x2C, mv.View.Gid);
+                W.U32(c, 0x30, mv.View.Lid);
+                o.Conn.Send(c);
+            }
+            return true;
+        }
+
+        /// <summary>Partner 42's id once seated: its party slot's (MagSlot +4, npc + 1 = 0x2B), which 1004 kind 2 gives the character (+0x338) and its own 0503s carry.
+        /// Since 2026-12-22 each form comes as its own partner machine (MagNpcOf), seated as its npc + 1 (IsMagPartnerGid).</summary>
         public const uint MagPartnerGid = Generated.MagActs.PartyNpcId + 1u;
 
         /// <summary>
@@ -2851,13 +3315,21 @@ namespace PsuServer.Servers
             var mc = mag.Character;
             var taken = IdsHeldBesides(null);
             long next = BagFile.LastItemId;
-            foreach (var k in Generated.MagActs.PartyKit)
+            var form = MagFormOf(owner);
+            byte[] links = form?.Links;
+            lock (gate)      // her ids are picked and her items added in one go (added 2026-12-22: two owners' 080C at once gave both mags the same ids, or threw mid-kit)
             {
-                while (next > BagFile.FirstItemId && (taken.Contains(next) || mc.Items.Any(i => i.Id == next))) next--;
-                mc.Items.Add(new BagItem { Id = next--, Code = k.Code, Count = k.Count, Type = (int)(k.Code >> 24), Equipped = k.Worn ? 1 : 0, Name = k.Name });
+                if (!magPartners.TryGetValue(owner, out var now) || now != mag) return;      // called again or gone meanwhile
+                var otherMags = new HashSet<long>(magPartners.Values.Where(m => m != mag).SelectMany(m => m.Character.Items.Select(i => i.Id)));      // two mags here never share an id (added 2026-12-22)
+                foreach (var k in form?.Kit ?? Generated.MagActs.PartyKit)      // her form's own kit (Item_pNN; added 2026-12-22), else partner 42's
+                {
+                    while (next > BagFile.FirstItemId && (taken.Contains(next) || otherMags.Contains(next) || mc.Items.Any(i => i.Id == next))) next--;
+                    mc.Items.Add(new BagItem { Id = next--, Code = k.Code, Count = k.Count, Type = (int)(k.Code >> 24), Equipped = k.Worn ? 1 : 0, Name = k.Name });
+                }
+                if (links != null) magLinks[owner] = links;      // her rod's or wand's technics (party links; added 2026-12-22). Not put in her art list: a technic she
+                else magLinks.Remove(owner);                     // knew would make Attack's ArtExp level it on a session with no connection; her heals work at level 1 (TechnicLevel)
             }
-            var data = BagFile.Data(mc);
-            owner.Conn.Send(RemoteBag.Build(owner.Lid, mag.Gid, owner.Gid, (byte)mc.Items.Count, R.Bytes(data, BagFile.BagItemsAt, BagFile.BagRows * BagFile.BagRowBytes)));
+            owner.Conn.Send(RemoteBag.Build(owner.Lid, mag.Gid, owner.Gid, (byte)mc.Items.Count, MagRows(mc, links)));      // with her weapon's technic links (added 2026-12-22)
             for (int slot = 0; slot < mc.Items.Count; slot++)
             {
                 var item = mc.Items[slot];
@@ -2865,7 +3337,11 @@ namespace PsuServer.Servers
                 var reply = ItemActionReply.Build(owner.Lid, owner.Gid, mag.Gid, mag.Lid, (byte)slot, ActEquip, (byte)(item.Code >> 24), 0, (uint)item.Id, BagFile.EquipData((uint)item.Code));
                 owner.Conn.Send(RemoteEquipReply(reply, (uint)item.Code));
             }
-            Log.Info(owner.Character.Name + "'s mag " + mc.Name + " carries " + string.Join(", ", mc.Items.Select(i => i.Name + (i.Count > 1 ? " x" + i.Count : "") + (i.Equipped != 0 ? " (in hand)" : "") + " #" + i.Id.ToString("X"))));
+            var technics = MagTechnics(owner, mag.Gid, mc, links);      // her technics' data, under her seat id (added 2026-12-22)
+            if (technics != null && TechnicRoom(owner, mag.Gid, TechnicOwner.OwnMag)) owner.Conn.Send(technics);      // always a row: TechnicRows keeps one for her (added 2026-12-22)
+            Log.Info(owner.Character.Name + "'s mag " + mc.Name + " carries " + string.Join(", ", mc.Items.Select(i => i.Name + (i.Count > 1 ? " x" + i.Count : "") + (i.Equipped != 0 ? " (in hand)" : "") + " #" + i.Id.ToString("X")))
+                + (technics != null ? "; technics " + string.Join(", ", Enumerable.Range(0, MagTechButtons).Select(b => MagTechnicNumbered(links[b * 2])).Where(t => t != null).Select(t => t.Name)) : ""));
+            if (technics != null) Melty.Pass("mag-technics");
         }
 
         /// <summary>apc.team_into asks for the partner's seat to be on (C2S 1016): it is.</summary>

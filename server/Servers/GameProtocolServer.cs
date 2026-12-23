@@ -74,6 +74,10 @@ namespace PsuServer.Servers
         const int SlotSize = 0x15C, BlockOffset = 8, NameBytes = 0x40, LastPlaceOffset = 0x11C;
         const string RoomKind = "room";
         const uint RoomUni = 0xFFFFFFFF, ColonyUni = 0x1A;
+        const uint Clad6Uni = 0x1B;            // Clad 6 in the cube's list (zones.json clad-6), added 2026-12-20
+        const uint TerminalUni = 0x1C;         // the Transfer Terminal in the cube's list (its mission counters: PSPI's and the full game's), added 2026-12-21
+        const string TerminalId = "transfer-terminal";
+        const string Clad6Id = "clad-6";
         const int UniEntrySize = 0x34, UniNameOff = 8, UniNameBytes = 0x20;
         const ushort UniStyleList = 0x283;
         const int MagNameOff = 0x30, MagNameBytes = 0x40, MagTextBytes = 0xF8;
@@ -124,7 +128,7 @@ namespace PsuServer.Servers
                 handlers["0D07"] = (s, p) => SaveOptions(s, p);
                 handlers["020B"] = (s, p) => SelectCharacter(s, p);
                 handlers["021C"] = (s, p) => EnterLobby(s);
-                handlers["021D"] = (s, p) => SendPlaces(s);
+                handlers["021D"] = (s, p) => SendPlaces(s, p);
                 handlers["021F"] = (s, p) => ChangePlace(s, UniSelect.Uni(p));
                 handlers["1328"] = (s, p) => SendRoomStorage(s);
                 handlers["0811"] = (s, p) => EnterCounter(s, p);
@@ -163,6 +167,7 @@ namespace PsuServer.Servers
                 handlers["1319"] = (s, p) => SaveMag(s, c => c.MagText = Convert.ToBase64String(R.Bytes(p, MagNameOff, MagTextBytes)));
                 handlers["130D"] = (s, p) => { if (s.Lobby != null && s.Lobby.Map.Kind == RoomKind) s.Lobby.RoomAction(s, p); };      // Your Room's actions: the storage windows wait for an answer (sheets/mag_storage.json)
                 handlers["130F"] = (s, p) => { if (s.Lobby != null && s.Lobby.Map.Kind == RoomKind) s.Lobby.MagStore(s, p); };       // Store in the mag
+                handlers["130B"] = (s, p) => { if (s.Lobby != null && s.Lobby.Map.Kind == RoomKind) s.Lobby.PlaceGood(s, p); };      // Your Room's goods: place or take back (added 2026-12-22)
                 handlers["0304"] = (s, p) => s.Lobby?.Chat(s, p);
                 handlers["0503"] = (s, p) => Moved(s, p, 0x44);
                 handlers["0514"] = (s, p) => Moved(s, p, 0x38);
@@ -327,6 +332,7 @@ namespace PsuServer.Servers
             if (s.MagInParty && Party.Size(party.All()) + 2 > Party.MaxMembers)        // no room for their mag too: it goes home
             {
                 s.MagInParty = false;
+                s.Lobby?.MagLeft(s);      // off the others' games too (added 2026-12-22)
                 Lobby.Say(s, Lobby.MagNameOf(s) + " left the party: there was no room for it.");
                 Log.Info(s.Character.Name + "'s mag left the party: no room in " + from.Character.Name + "'s");
             }
@@ -460,6 +466,7 @@ namespace PsuServer.Servers
             if (tell && s.MagInParty)       // leaving the party from the menu sends the mag home too
             {
                 s.MagInParty = false;
+                s.Lobby?.MagLeft(s);      // off the others' games too (added 2026-12-22)
                 if (s.Character != null) Log.Info(s.Character.Name + "'s mag " + Lobby.MagNameOf(s) + " left the party");
             }
             lock (partyGate)
@@ -661,6 +668,13 @@ namespace PsuServer.Servers
             s.BagHeld = false;
             s.BagStale = false;
             foreach (var bad in BagFile.Check(c)) Log.Warn(s.Conn.Name + " inventory check took away " + bad + " from " + c.Name);
+            var refused = BagFile.HeldButRefused(c);       // added 2026-12-22: weapons the class rules in use (weapon_ranks.json class_rules) no longer allow stay in hand
+            if (refused.Count > 0)
+            {
+                string names = string.Join(", ", refused.Select(i => i.Name));
+                Log.Info(c.Name + " holds weapons the " + Zones.ClassRules + " class rules don't allow its type, left in hand: " + names);
+                s.Notice = "Your type can't equip " + names + " under this server's class rules. " + (refused.Count > 1 ? "They stay" : "It stays") + " in hand until you take " + (refused.Count > 1 ? "them" : "it") + " off.";
+            }
             var untangled = BagFile.Untangle(c);        // ids another player online holds (shared starter ids broke items in party play)
             if (untangled.Count > 0)
             {
@@ -817,6 +831,8 @@ namespace PsuServer.Servers
         static bool IsSim(string xuid) => Storage.IsSim(xuid);
         static Zones.Map ColonyMap { get { return Zones.Maps.First(m => m.Kind != RoomKind); } }
         static Zones.Map RoomMap { get { return Zones.Maps.First(m => m.Kind == RoomKind); } }
+        static Zones.Map Clad6Map { get { return Zones.Maps.FirstOrDefault(m => m.Id == Clad6Id && ImportedMissions.MapInGame(m.File)); } }      // only when its map copy is in the game, as SendFloors checks (added 2026-12-22)
+        static Zones.Map TerminalMap { get { return Zones.Maps.FirstOrDefault(m => m.Id == TerminalId); } }
 
         /// <summary>The game finished reading the character: put them where they were, or where they chose to go.</summary>
         void EnterLobby(Session s)
@@ -839,32 +855,95 @@ namespace PsuServer.Servers
             return h;
         }
 
-        /// <summary>The list a cube shows: from the Colony, Your Room; from a room, back to the Colony.</summary>
-        void SendPlaces(Session s)
+        /// <summary>
+        /// The list a cube shows: from a room, the Colony and Clad 6; from a lobby, Your Room and Clad 6; from Clad 6, Your Room and the Colony
+        /// (Clad 6 added 2026-12-20); every list ends with the Transfer Terminal, where the imported missions' counters stand (added 2026-12-21).
+        /// </summary>
+        void SendPlaces(Session s, byte[] p)
         {
             if (s.Lobby == null) return;
-            var entry = new byte[UniEntrySize];
+            if (LiftHere(s, p) != null) { SendFloors(s); return; }      // a lift button: the other floors (added 2026-12-21)
+            var entries = new List<byte[]>();
+            var clad6 = Clad6Map;
             if (s.Lobby.Map.Kind == RoomKind)
             {
-                int people = Colony().Count;
-                W.U32(entry, 0, ColonyUni);
-                W.U16(entry, 4, (ushort)people);
-                W.U16(entry, 6, UniStyleList);
-                W.Utf16(entry, UniNameOff, ColonyMap.Menu, UniNameBytes);
-                W.Utf16(entry, UniNameOff + UniNameBytes, people.ToString().PadLeft(5), UniEntrySize - UniNameOff - UniNameBytes);
+                entries.Add(LobbyEntry(ColonyUni, ColonyMap));
+                if (clad6 != null) entries.Add(LobbyEntry(Clad6Uni, clad6));      // Your Room's door lists Clad 6 too (added 2026-12-20)
             }
             else
             {
-                W.U32(entry, 0, RoomUni);
-                W.Utf16(entry, UniNameOff, RoomMap.Menu, UniNameBytes);
+                var room = new byte[UniEntrySize];
+                W.U32(room, 0, RoomUni);
+                W.Utf16(room, UniNameOff, RoomMap.Menu, UniNameBytes);
+                entries.Add(room);
+                if (clad6 != null && s.Lobby.Map.Id != Clad6Id) entries.Add(LobbyEntry(Clad6Uni, clad6));
+                if (clad6 != null && s.Lobby.Map.Id == Clad6Id) entries.Add(LobbyEntry(ColonyUni, ColonyMap));
             }
-            s.Conn.Send(UniList.Build(1, entry));
+            var terminal = TerminalMap;
+            if (terminal != null && s.Lobby.Map.Id != TerminalId) entries.Add(LobbyEntry(TerminalUni, terminal));      // every door list: the Transfer Terminal (added 2026-12-21)
+            s.Conn.Send(UniList.Build((uint)entries.Count, entries.SelectMany(e => e).ToArray()));
+        }
+
+        /// <summary>
+        /// The lift stop in this player's place when the cube they used is a lift button (lifts.json): the game sends the cube's entry at +44 of 021D;
+        /// a short request, or another entry, counts too when the player stands within 40 of the place's button. Added 2026-12-21.
+        /// </summary>
+        Zones.Lift LiftHere(Session s, byte[] p)
+        {
+            var lift = Zones.Lifts.FirstOrDefault(l => l.Place == s.Lobby.Map.Id);
+            if (lift == null) return null;
+            if (p != null && p.Length >= 48 && R.U32(p, 44) == Zones.LiftEntry) return lift;
+            var c = s.Character;
+            return c != null && (c.X - lift.X) * (c.X - lift.X) + (c.Z - lift.Z) * (c.Z - lift.Z) < 40 * 40 ? lift : null;
+        }
+
+        /// <summary>A lift button's list: every other stop of its network in lifts.json (the Colony's floors, or a city's full-game rooms with its hub),
+        /// in row order, each with how many are there; a stop whose map is not in the game's DATA is left out (the add-on's, before the DLC Importer ran).
+        /// Added 2026-12-21.</summary>
+        void SendFloors(Session s)
+        {
+            var entries = new List<byte[]>();
+            var here = Zones.Lifts.FirstOrDefault(l => l.Place == s.Lobby.Map.Id);
+            foreach (var l in Zones.Lifts.Where(l => l.Place != s.Lobby.Map.Id && l.Network == here?.Network))
+            {
+                var map = Zones.Maps.FirstOrDefault(m => m.Id == l.Place);
+                if (map == null || !ImportedMissions.MapInGame(map.File)) continue;
+                var e = LobbyEntry(l.Uni, map);
+                Array.Clear(e, UniNameOff, UniNameBytes);
+                W.Utf16(e, UniNameOff, l.Menu, UniNameBytes);
+                entries.Add(e);
+            }
+            Log.Info(s.Conn.Name + " lift in " + s.Lobby.Map.Name + ": " + entries.Count + " floors");
+            s.Conn.Send(UniList.Build((uint)entries.Count, entries.SelectMany(e => e).ToArray()));
+        }
+
+        /// <summary>One lobby in the cube's list: its number, how many are there, and its menu name.</summary>
+        byte[] LobbyEntry(uint uni, Zones.Map map)
+        {
+            var entry = new byte[UniEntrySize];
+            int people = CopyOf(map, null).Count;
+            W.U32(entry, 0, uni);
+            W.U16(entry, 4, (ushort)people);
+            W.U16(entry, 6, UniStyleList);
+            W.Utf16(entry, UniNameOff, map.Menu, UniNameBytes);
+            W.Utf16(entry, UniNameOff + UniNameBytes, people.ToString().PadLeft(5), UniEntrySize - UniNameOff - UniNameBytes);
+            return entry;
         }
 
         /// <summary>A choice from the list: the game clears its party, gets the character again, and answers 021C when ready to go there.</summary>
         void ChangePlace(Session s, uint uni)
         {
             if (uni == 0 || s.Lobby == null || s.Character == null) return;
+            var floor = Zones.Lifts.FirstOrDefault(l => l.Uni == uni);
+            var floorMap = floor != null ? Zones.Maps.FirstOrDefault(m => m.Id == floor.Place) : null;
+            if (floorMap != null)      // a lift floor: arrive at its stop (added 2026-12-21)
+            {
+                s.Character.Spots[floor.Place] = new Spot { X = floor.ArriveX, Y = floor.ArriveY, Z = floor.ArriveZ, Dir = floor.ArriveDir };
+                Travel(s, floorMap);
+                return;
+            }
+            if (uni == Clad6Uni && Clad6Map != null) { s.Character.Spots.Remove(Clad6Id); Travel(s, Clad6Map); return; }
+            if (uni == TerminalUni && TerminalMap != null) { s.Character.Spots.Remove(TerminalId); Travel(s, TerminalMap); return; }      // at its own arrival point (added 2026-12-21)      // always at Clad 6's own arrival point (added 2026-12-20)
             Travel(s, uni == RoomUni ? RoomMap : ColonyMap);
         }
 
@@ -932,7 +1011,7 @@ namespace PsuServer.Servers
         void Moved(Session s, byte[] p, int posAt)
         {
             if (s.Lobby == null) return;
-            if (p.Length >= 0x30 && R.U32(p, 0x2C) != s.Gid) { MagMoved(s, p); return; }      // another character's step that this game runs (its partner): never the player's
+            if (p.Length >= 0x30 && R.U32(p, 0x2C) != s.Gid) { s.Lobby.RelayMag(s, p, posAt); MagMoved(s, p); return; }      // another character's step that this game runs (its partner): never the player's; the others get it as hers (added 2026-12-22)
             if (s.BagDueAt is DateTime due && DateTime.UtcNow >= due)
             {
                 s.BagDueAt = null;
@@ -1280,7 +1359,7 @@ namespace PsuServer.Servers
             byte kind = TypeWindowAsk.Kind(p);
             uint arg = TypeWindowAsk.Arg(p);
             if (kind == DownKind || kind == BackKind) { PlayerDown(s, kind, TypeWindowAsk.Who(p)); return; }
-            if (TypeWindowAsk.Who(p) == Lobby.MagPartnerGid) return;      // the downed mag partner's own asks (kind 4, many a second): the game's, no line each
+            if (Lobby.IsMagPartnerGid(TypeWindowAsk.Who(p))) return;      // the downed mag partner's own asks (kind 4, many a second): the game's, no line each
             var c = s.Character;
             if (c == null || s.Lobby == null || kind != Opened && kind != Picked)
             {

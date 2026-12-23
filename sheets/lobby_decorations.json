@@ -1,0 +1,221 @@
+{
+ "sheet": "lobby_decorations",
+ "about": "Seasonal lobby decorations (added 2026-12-22). The beta draws one of 16 decorations in a zone: 8216D464 reads byte +0xB of the zone's row in the quest file (823E4348 finds the row by zone number), sign-extends it and, unless it is -1, 82223C48 loads DATA/Object/xf_ob_<name>.nbl for index 0-15 from the name table at 82719BD8 (above 15 nothing loads). The server wrote 0xFF (none) for every zone before; it still does unless a row here asks. rows: 'all' = every lobby (zones.json kind lobby) without its own row; a zones.json lobby id = that lobby. value: none (0xFF, the default), date (the calendar below picks by the host's date when the lobby is made, which is when the server starts), or a decoration name. A decoration whose file the game's DATA lacks (in_beta false, or missing on this PC) is never sent: the lobby gets none. Missions and Your Room always get none. Seeing a decoration needs a game run.",
+ "columns": [
+  "id",
+  "value",
+  "meaning",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "all",
+   "value": "none",
+   "meaning": "every lobby without its own row: none (the default: 0xFF, nothing changes), date, or a decoration name (decorations below)",
+   "source": "request 2026-12-22: make the PSU 360 beta's seasonal lobby decorations usable from the server, and swap in AOTI's newer decoration files where they're data-only"
+  }
+ ],
+ "decorations_about": "The client's 16 decorations in its own order (index = the byte the server writes). in_beta: the beta's DATA/Object has the file (all 16, checked 2026-12-22). aoti: the file is AOTI 360's copy converted to the beta's layout by tools/lobby_decorations.py (the beta's own copy kept in DATA/Item Manager backup/Object); shared with joiners by content_share.json.",
+ "decorations": [
+  {
+   "index": 0,
+   "name": "party",
+   "file": "Object/xf_ob_party.nbl",
+   "in_beta": true,
+   "aoti": true
+  },
+  {
+   "index": 1,
+   "name": "newyear",
+   "file": "Object/xf_ob_newyear.nbl",
+   "in_beta": true,
+   "aoti": false
+  },
+  {
+   "index": 2,
+   "name": "valentine",
+   "file": "Object/xf_ob_valentine.nbl",
+   "in_beta": true,
+   "aoti": false
+  },
+  {
+   "index": 3,
+   "name": "whiteday",
+   "file": "Object/xf_ob_whiteday.nbl",
+   "in_beta": true,
+   "aoti": false
+  },
+  {
+   "index": 4,
+   "name": "cherryblossoms",
+   "file": "Object/xf_ob_cherryblossoms.nbl",
+   "in_beta": true,
+   "aoti": false
+  },
+  {
+   "index": 5,
+   "name": "easter",
+   "file": "Object/xf_ob_easter.nbl",
+   "in_beta": true,
+   "aoti": false
+  },
+  {
+   "index": 6,
+   "name": "parumfestival",
+   "file": "Object/xf_ob_parumfestival.nbl",
+   "in_beta": true,
+   "aoti": false
+  },
+  {
+   "index": 7,
+   "name": "sonic",
+   "file": "Object/xf_ob_sonic.nbl",
+   "in_beta": true,
+   "aoti": false
+  },
+  {
+   "index": 8,
+   "name": "neudaizfestival",
+   "file": "Object/xf_ob_neudaizfestival.nbl",
+   "in_beta": true,
+   "aoti": false
+  },
+  {
+   "index": 9,
+   "name": "fireworks",
+   "file": "Object/xf_ob_fireworks.nbl",
+   "in_beta": true,
+   "aoti": true
+  },
+  {
+   "index": 10,
+   "name": "redleaves",
+   "file": "Object/xf_ob_redleaves.nbl",
+   "in_beta": true,
+   "aoti": true
+  },
+  {
+   "index": 11,
+   "name": "halloween",
+   "file": "Object/xf_ob_halloween.nbl",
+   "in_beta": true,
+   "aoti": false
+  },
+  {
+   "index": 12,
+   "name": "moatoobfestival",
+   "file": "Object/xf_ob_moatoobfestival.nbl",
+   "in_beta": true,
+   "aoti": true
+  },
+  {
+   "index": 13,
+   "name": "christmas",
+   "file": "Object/xf_ob_christmas.nbl",
+   "in_beta": true,
+   "aoti": false
+  },
+  {
+   "index": 14,
+   "name": "snow",
+   "file": "Object/xf_ob_snow.nbl",
+   "in_beta": true,
+   "aoti": true
+  },
+  {
+   "index": 15,
+   "name": "wedding",
+   "file": "Object/xf_ob_wedding.nbl",
+   "in_beta": true,
+   "aoti": false
+  }
+ ],
+ "calendar_about": "value date: the first row whose from..to (MM-DD, both days included) holds the host's date picks the decoration; a date no row holds gets none. The dates are a guess at PSU's seasonal events: change them freely.",
+ "calendar": [
+  {
+   "from": "01-01",
+   "to": "01-15",
+   "decoration": "newyear"
+  },
+  {
+   "from": "01-16",
+   "to": "01-31",
+   "decoration": "snow"
+  },
+  {
+   "from": "02-01",
+   "to": "02-14",
+   "decoration": "valentine"
+  },
+  {
+   "from": "02-15",
+   "to": "02-29",
+   "decoration": "snow"
+  },
+  {
+   "from": "03-01",
+   "to": "03-14",
+   "decoration": "whiteday"
+  },
+  {
+   "from": "03-15",
+   "to": "04-10",
+   "decoration": "cherryblossoms"
+  },
+  {
+   "from": "04-11",
+   "to": "04-30",
+   "decoration": "easter"
+  },
+  {
+   "from": "05-01",
+   "to": "05-31",
+   "decoration": "parumfestival"
+  },
+  {
+   "from": "06-01",
+   "to": "06-22",
+   "decoration": "wedding"
+  },
+  {
+   "from": "06-23",
+   "to": "06-30",
+   "decoration": "sonic"
+  },
+  {
+   "from": "07-01",
+   "to": "07-31",
+   "decoration": "neudaizfestival"
+  },
+  {
+   "from": "08-01",
+   "to": "08-31",
+   "decoration": "fireworks"
+  },
+  {
+   "from": "09-01",
+   "to": "09-30",
+   "decoration": "moatoobfestival"
+  },
+  {
+   "from": "10-01",
+   "to": "10-31",
+   "decoration": "halloween"
+  },
+  {
+   "from": "11-01",
+   "to": "11-30",
+   "decoration": "redleaves"
+  },
+  {
+   "from": "12-01",
+   "to": "12-26",
+   "decoration": "christmas"
+  },
+  {
+   "from": "12-27",
+   "to": "12-31",
+   "decoration": "party"
+  }
+ ]
+}

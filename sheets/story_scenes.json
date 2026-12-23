@@ -1,0 +1,12 @@
+{
+ "sheet": "story_scenes",
+ "about": "The full game's story scenes the server can play in the story missions (tools/full360_scenes.py, added 2026-12-21). Empty: story mode's scenes stay out of online play (2026-12-21); tools/full360_scenes.py --story-mode fills it. One row = one scene in one mission place (a block, <mission slug>-<block>), played in row order when a player arrives there. kind movie: movie.play_prm(movie, fade) (a gm_*.sfd the beta's movie table at 82726388 lists; the full game's movies are in CDPSU0/1.AFS after the DLC Importer) with lines shown from..to seconds (movie.text_prm_delay); the controls are off and the screen fades back after. kind chat: mes.cut_in_chat, the player saying the line (b, c: the full game's two numbers).",
+ "columns": [
+  "id",
+  "place",
+  "kind",
+  "purpose",
+  "source"
+ ],
+ "rows": []
+}

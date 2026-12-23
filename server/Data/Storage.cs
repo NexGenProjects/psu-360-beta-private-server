@@ -25,7 +25,7 @@ namespace PsuServer.Data
         public int Element, ElementPercent;      // a synthesized weapon's or line's own element (1-6, sheets/elements.json numbers) and %, 0 = its table's (synthesis.json element_rows)
         public int GrindLimit, CritAtp, CritElement;   // a critical success's mark (grind_rates.json critical_*): the weapon's own limit (0 = its row's), the extra attack and element % its criticals added
         public string Name = "";
-        public List<int> Technics = new List<int>();    // 0105 action 3: a rod's or wand's technic on each button, by the game's number (its place in the art list, BagFile.ArtAt), 0 = none; any other weapon: [its linked art's code]
+        public List<int> Technics = new List<int>();    // 0105 action 3: a rod's or wand's technic on each button, by its art code (added 2026-12-22; saves before kept its place in the art list, BagFile.ArtAt, turned into codes as they load: BagFile.LinksByCode), 0 = none; any other weapon: [its linked art's code]
     }
 
     /// <summary>A photon art a character has learned (photon_arts row by Code, the level byte left 0): Level from 1, Exp the total ever gained.</summary>
@@ -57,6 +57,8 @@ namespace PsuServer.Data
         public string[] MagBoardJobs = new string[Generated.MagActs.BoardSlots];     // each slot's synthesis under way: "product count finishUtcTicks" (hex code), null none (synthesis.json timer)
         public int[] MagBoardsUsed = new int[Generated.MagActs.BoardSlots];     // how many times each slot's board has been used (synthesis.json board_byte: its uses; the game's slot +0x27)
         public List<BagItem> MagStored = new List<BagItem>();     // what the mag keeps (Your Room's storage, 130F); with MongoDB the player's mag file's storage list wins (Storage.MagItems)
+        public string[] RoomGoods = new string[RoomGoodSlots];     // Your Room's 32 goods slots (C2S 130B, Lobby.RoomGood): "<code hex> <name>" of the good placed there, null or "" empty (added 2026-12-22)
+        public const int RoomGoodSlots = 32;
         public float X, Y, Z, Dir;
         public Dictionary<string, Spot> Spots = new Dictionary<string, Spot>();  // last spot in each place
         public List<BagItem> Items = new List<BagItem>();                        // their bag, filled from the starter gear the first time
@@ -113,6 +115,7 @@ namespace PsuServer.Data
             dir = Path.Combine(s.DataDir, "accounts");
             Directory.CreateDirectory(dir);
             LoadKey(s.DataDir);
+            ImportedMissions.DataDir = ContentShare.DataFolder(s.GameDir ?? "");      // before the MongoDB return, so maps and music not in the game are left out without MongoDB too (added 2026-12-22)
             try
             {
                 if (string.IsNullOrEmpty(s.MongoUri)) return;
@@ -132,6 +135,7 @@ namespace PsuServer.Data
                 LobbyEdits.TakeSheet();
                 try { using (var lobbies = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb + LobbyEdits.Database, s.MongoCollection, 1500)) { LobbyEdits.Load(lobbies); TalkEdits.Load(lobbies); } }     // the Lobby editor's NPCs and counters, before the missions that may list at them
                 catch (Exception e) { Log.Warn("lobbies: the Level Editor's lobby changes were not read (" + e.Message + ")"); }
+                ImportedMissions.DataDir = ContentShare.DataFolder(s.GameDir ?? "");      // so a mission whose maps are not in the game is left out (added 2026-12-21)
                 ImportedMissions.Load(missions, boxes);     // the Mission Importer's missions join the tables before anything reads them
                 SeedMissions();
                 SeedDrops();
@@ -166,6 +170,10 @@ namespace PsuServer.Data
                 catch (Exception e) { Log.Warn("all items: the dev folder's item list was not written (" + e.Message + ")"); }       // a reference only, never worth stopping the server over
                 try { WriteMusic(devDir); }
                 catch (Exception e) { Log.Warn("music: the dev folder's music list was not written (" + e.Message + ")"); }
+                try { LobbyDecorations.WriteList(devDir); }      // dev/Decorations.json, added 2026-12-22
+                catch (Exception e) { Log.Warn("decorations: the dev folder's decoration list was not written (" + e.Message + ")"); }
+                try { BagFile.WriteClassRules(devDir); }      // dev/Class Rules.json, added 2026-12-22
+                catch (Exception e) { Log.Warn("class rules: the dev folder's class rules list was not written (" + e.Message + ")"); }
                 try { WriteNpcs(devDir); }
                 catch (Exception e) { Log.Warn("npcs: the dev folder's NPC list was not written (" + e.Message + ")"); }
                 try { WriteMissionsGuide(devDir); }
@@ -447,6 +455,10 @@ namespace PsuServer.Data
             Log.Info("all items: " + every.Count + " items in " + (files + 1) + " files of " + devDir);
         }
 
+        /// <summary>A track the game can play: on the beta's disc, or its file in the game's DATA (copied by the DLC Importer: the full game's and the AOTI add-on's
+        /// music, play_bgm tracks 122-141 from game_patch.json music-table-*). Added 2026-12-22.</summary>
+        static bool Playable(Zones.MusicTrack t) => t.OnDisc || (ImportedMissions.DataDir != null && File.Exists(Path.Combine(ImportedMissions.DataDir, t.File)));
+
         /// <summary>dev/Music.json: every track the game can play, whether the beta has it, and where it plays now (the sheets' places, the missions' rows in MongoDB).</summary>
         void WriteMusic(string devDir)
         {
@@ -454,7 +466,7 @@ namespace PsuServer.Data
             void Use(int track, string where)
             {
                 if (track <= 0) return;
-                if (!Zones.MusicTracks.Any(x => x.Track == track && x.OnDisc)) where += " (set in MongoDB, but the beta's disc lacks it: the usual track plays)";
+                if (!Zones.MusicTracks.Any(x => x.Track == track && Playable(x))) where += " (set in MongoDB, but the game lacks it: the usual track plays)";
                 if (!usedIn.TryGetValue(track, out var l)) usedIn[track] = l = new List<string>();
                 if (!l.Contains(where)) l.Add(where);
             }
@@ -471,10 +483,10 @@ namespace PsuServer.Data
             Directory.CreateDirectory(devDir);
             var list = Zones.MusicTracks.Select(t => "  {\n" + string.Join(",\n", new List<KeyValuePair<string, object>> {
                 new KeyValuePair<string, object>("track", t.Track), new KeyValuePair<string, object>("name", t.Name), new KeyValuePair<string, object>("file", t.File),
-                new KeyValuePair<string, object>("onDisc", t.OnDisc), new KeyValuePair<string, object>("playsIn", usedIn.TryGetValue(t.Track, out var u) ? u : new List<string>()) }
+                new KeyValuePair<string, object>("onDisc", t.OnDisc), new KeyValuePair<string, object>("inGame", Playable(t)), new KeyValuePair<string, object>("playsIn", usedIn.TryGetValue(t.Track, out var u) ? u : new List<string>()) }
                 .Select(f => "    " + json.Serialize(f.Key) + ": " + json.Serialize(f.Value))) + "\n  }").ToList();
             File.WriteAllText(Path.Combine(devDir, MusicFile), JsonList(list));
-            Log.Info("music: " + list.Count + " tracks (" + Zones.MusicTracks.Count(t => t.OnDisc) + " on the disc) in " + Path.Combine(devDir, MusicFile));
+            Log.Info("music: " + list.Count + " tracks (" + Zones.MusicTracks.Count(t => t.OnDisc) + " on the disc, " + Zones.MusicTracks.Count(Playable) + " in the game) in " + Path.Combine(devDir, MusicFile));
         }
 
         static string FileName(string name) { return string.Concat(name.Select(ch => Path.GetInvalidFileNameChars().Contains(ch) ? '_' : ch)); }
@@ -1569,7 +1581,7 @@ namespace PsuServer.Data
                 { "music", MusicDocuments(m) }, { "musicHowTo", MusicHowTo } };
         }
 
-        const string MusicHowTo = "Each block plays its track. Change track to a number from dev/Music.json (onDisc true; 0 = no music); it plays from the next time the mission starts. name and file are only a reminder.";
+        const string MusicHowTo = "Each block plays its track. Change track to a number from dev/Music.json (inGame true; 0 = no music); it plays from the next time the mission starts. name and file are only a reminder.";
 
         /// <summary>A mission's music, one row a block: the zones sheet's track until someone changes it here.</summary>
         static List<object> MusicDocuments(Counters.Mission m)
@@ -1599,9 +1611,9 @@ namespace PsuServer.Data
                 int track = Number(row, "track", -1);
                 if (track == 0) { Log.Info(m.Title + " block " + (map.Zone + 1) + ": no music (MongoDB)"); return 0; }
                 var known = Zones.MusicTracks.FirstOrDefault(x => x.Track == track);
-                if (known == null || !known.OnDisc)
+                if (known == null || !Playable(known))
                 {
-                    Log.Warn(m.Title + " block " + (map.Zone + 1) + ": track " + track + (known == null ? " is not in the game's music table" : " (" + known.File + ") is not on the beta's disc") + "; playing the usual one");
+                    Log.Warn(m.Title + " block " + (map.Zone + 1) + ": track " + track + (known == null ? " is not in the game's music table" : " (" + known.File + ") is not on the beta's disc or in its DATA") + "; playing the usual one");
                     return -1;
                 }
                 Log.Info(m.Title + " block " + (map.Zone + 1) + " music: track " + track + " (" + known.Name + ", " + known.File + ") from MongoDB");
@@ -1671,6 +1683,8 @@ namespace PsuServer.Data
             if (a == null) a = new Account { Xuid = xuid };
             a.Xuid = xuid;
             if (a.SaveNumber < deleted) a.SaveNumber = deleted;
+            foreach (var character in a.Characters)
+                if (BagFile.LinksByCode(character)) Log.Info(xuid + " " + character.Name + ": rod and wand technics now kept by art code (were art-list places)");      // added 2026-12-22
             Save(a);
             return a;
         }
@@ -1723,6 +1737,7 @@ namespace PsuServer.Data
                     { "slot", c.Slot }, { "name", c.Name }, { "block", c.Block }, { "options", c.Options }, { "map", c.Map }, { "lastFieldMap", c.LastFieldMap }, { "roomId", c.RoomId }, { "magName", c.MagName }, { "magText", c.MagText }, { "magSong", c.MagSong }, { "palette", c.Palette },
                     { "x", c.X }, { "y", c.Y }, { "z", c.Z }, { "dir", c.Dir }, { "spots", spots }, { "meseta", c.Meseta }, { "level", c.Level }, { "exp", c.Exp }, { "nextItem", c.NextItem }, { "created", c.Created },
                     { "classPoints", c.ClassPoints.Select(v => (object)v).ToList() }, { "restored", c.Restored.Select(v => (object)v).ToList() }, { "classPending", c.ClassPending },
+                    { "roomGoods", (c.RoomGoods ?? new string[0]).Select(v => (object)(v ?? "")).ToList() },      // Your Room's goods slots (added 2026-12-22)
                     { "items", c.Items.Select(i => (object)new Dictionary<string, object> { { "id", i.Id }, { "code", i.Code }, { "count", i.Count }, { "type", i.Type }, { "equipped", i.Equipped }, { "ppUsed", i.PpUsed }, { "grind", i.Grind }, { "grindLimit", i.GrindLimit }, { "critAtp", i.CritAtp }, { "critElement", i.CritElement }, { "element", i.Element }, { "elementPercent", i.ElementPercent }, { "offPalette", i.OffPalette }, { "name", i.Name }, { "technics", i.Technics.Select(v => (object)v).ToList() }, { "details", BagFile.Describe(i, c) } }).ToList() },
                     { "arts", c.Arts.Select(x => (object)new Dictionary<string, object> { { "code", x.Code }, { "name", x.Name }, { "level", x.Level }, { "exp", x.Exp }, { "percent", BagFile.ArtPercent(c, x) } }).ToList() } });
             }
@@ -1751,6 +1766,8 @@ namespace PsuServer.Data
                                 character.Spots[e.Key] = new Spot { X = (float)Num(v, "x"), Y = (float)Num(v, "y"), Z = (float)Num(v, "z"), Dir = (float)Num(v, "dir") };
                     if (c.TryGetValue("restored", out var rs) && rs is List<object> given)
                         character.Restored.AddRange(given.Select(v => Convert.ToString(v)));
+                    if (c.TryGetValue("roomGoods", out var rg) && rg is List<object> goods)      // Your Room's goods slots (added 2026-12-22)
+                        for (int g = 0; g < goods.Count && g < Character.RoomGoodSlots; g++) character.RoomGoods[g] = Convert.ToString(goods[g]);
                     if (c.TryGetValue("classPoints", out var cp) && cp is List<object> points)
                         character.ClassPoints.AddRange(points.Select(v => Convert.ToInt32(v)));
                     if (c.TryGetValue("items", out var it) && it is List<object> items)

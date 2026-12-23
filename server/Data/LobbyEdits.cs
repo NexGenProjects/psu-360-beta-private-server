@@ -138,7 +138,10 @@ namespace PsuServer.Data
                     else if (kind == "cube")
                     {
                         // a transporter cube as the Colony's: class 0 type 60 (TObjServerTransporter), i 0, entry 0 as Raffon Field Base's; its list is the server's (021E)
-                        newObjects.Add(new Zones.Obj { Id = "lobby-cube-" + id, Place = place, Kind = "uni-cube", Class = 0, Type = 60, I = 0, Entry = 0, X = F(w, "x"), Y = F(w, "y"), Z = F(w, "z"), Ry = F(w, "facing") });
+                        // hidden: first setting 255, no model (8211B000 takes 0-9 as model 1561 + it); lift: a lift button of this place (lifts.json), added 2026-12-21
+                        bool lift = Text(w, "lift") == "True" && Zones.Lifts.Any(l => l.Place == place);
+                        newObjects.Add(new Zones.Obj { Id = "lobby-cube-" + id, Place = place, Kind = lift ? "lift" : "uni-cube", Class = 0, Type = 60, I = Text(w, "hidden") == "True" ? 255 : 0, Entry = lift ? Zones.LiftEntry : 0,
+                            X = F(w, "x"), Y = F(w, "y"), Z = F(w, "z"), Ry = F(w, "facing") });
                         WarpCount++;
                     }
                     continue;
@@ -161,10 +164,25 @@ namespace PsuServer.Data
                     int at = Array.FindIndex(objects, o => o.Id == id);
                     if (at < 0 || !IsLobby(objects[at].Place)) { Log.Warn("lobbies: cube " + id + " left out: the server has no lobby cube by that name"); continue; }
                     var o = objects[at];
-                    objects[at] = new Zones.Obj { Id = o.Id, Place = o.Place, Kind = o.Kind, Class = o.Class, Type = o.Type, I = o.I, Entry = o.Entry,
+                    string hidden = Text(w, "hidden");      // the Level Editor's Visible switch (added 2026-12-21): 255 = no model
+                    int look = hidden == "True" ? 255 : hidden == "False" ? (o.I >= 0 && o.I <= 9 ? o.I : 0) : o.I;
+                    objects[at] = new Zones.Obj { Id = o.Id, Place = o.Place, Kind = o.Kind, Class = o.Class, Type = o.Type, I = look, Entry = o.Entry,
                         X = F(w, "x", o.X), Y = F(w, "y", o.Y), Z = F(w, "z", o.Z), Rx = o.Rx, Ry = F(w, "facing", o.Ry), Rz = o.Rz };
+                    var lift = o.Kind == "lift" ? Zones.Lifts.FirstOrDefault(l => l.Id == o.Id) : null;
+                    if (lift != null)       // a lift button moved: its floor's arrival moves with it (added 2026-12-21)
+                    {
+                        float dx = objects[at].X - lift.X, dy = objects[at].Y - lift.Y, dz = objects[at].Z - lift.Z;
+                        lift.X += dx; lift.Y += dy; lift.Z += dz; lift.ArriveX += dx; lift.ArriveY += dy; lift.ArriveZ += dz;
+                    }
                     WarpCount++;
                 }
+            }
+            foreach (var w in db.All(WarpList).Where(w => Text(w, "kind") == "liftArrive"))      // the Level Editor's lift arrivals, absolute, after any button move (added 2026-12-21)
+            {
+                var lift = Zones.Lifts.FirstOrDefault(l => l.Id == Text(w, "lift"));
+                if (lift == null) { Log.Warn("lobbies: lift arrival " + Text(w, "_id") + " left out: no lift " + Text(w, "lift") + " in lifts.json"); continue; }
+                lift.ArriveX = F(w, "x", lift.ArriveX); lift.ArriveY = F(w, "y", lift.ArriveY); lift.ArriveZ = F(w, "z", lift.ArriveZ); lift.ArriveDir = F(w, "facing", lift.ArriveDir);
+                WarpCount++;
             }
             if (newExits.Count > 0) Zones.Exits = exits.Concat(newExits).ToArray();
             if (newObjects.Count > 0) Zones.Objects = objects.Concat(newObjects).ToArray();

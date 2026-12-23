@@ -40,7 +40,7 @@ def objects(archive):
             if struct.unpack('>H', rel[at + 14:at + 16])[0] == typ:
                 x, y, z, rx, ry, rz = struct.unpack('>6f', rel[at + 20:at + 44])
                 ptr = struct.unpack('>I', rel[at + 48:at + 52])[0]
-                params = rel[ptr:ptr + 0x38] if ptr + 0x38 <= len(rel) else b''
+                params = rel[ptr:ptr + 0x38]     # a clerk's (TObjNpc) block can be shorter: the last object's ended the file 0x24 in; only +0..+4 are read for it, added 2026-12-22
                 out.append({'cls': cls, 'x': x, 'y': y, 'z': z, 'ry': ry, 'npc': struct.unpack('>H', params[:2])[0] if cls == 2 else None,
                             'model': struct.unpack('>H', params[2:4])[0] if cls == 2 else None, 'link': params[0x34] if cls == 1 else None,
                             'camera': struct.unpack('>12f', params[4:0x34]) if cls == 1 else None})
@@ -61,7 +61,9 @@ clerks = [o for o in objs if o['cls'] == 2]
 counters = [o for o in objs if o['cls'] == 1]
 print('clerks', [(o['npc'], o['model'], round(o['x'], 1), round(o['y'], 1), round(o['z'], 1), o['ry']) for o in clerks])
 print('counters', [(o['link'], round(o['x'], 1), round(o['y'], 1), round(o['z'], 1), o['ry']) for o in counters])
-if len(clerks) != len(SHOPS) or len(counters) != len(SHOPS):
+# the shop also holds people who aren't clerks (Extra Mode's people, sheets/lobby_objects.json extra-parum-grm-person-*, 2026-12-21): one clerk per counter is looked for below,
+# and only the counters must match the shops. Added 2026-12-22.
+if len(clerks) < len(SHOPS) or len(counters) != len(SHOPS):
     raise SystemExit('want %d clerks and counters' % len(SHOPS))
 for k, r in enumerate(SHOPS):
     model, x, y, z, facing = CHANGED.get(r['id'], [r['model']] + r['pos'] + [r['ry']])
@@ -75,7 +77,13 @@ for k, r in enumerate(SHOPS):
     linked = model <= 127 and not shared          # a signed byte (82121DF0); a shared number could find either clerk
     link = int(model) if linked else 0xFF
     lx, ly, lz = (0, 0, 0) if linked else (r['at'][0] - r['pos'][0], r['at'][1] - r['pos'][1], r['at'][2] - r['pos'][2])     # unlinked: the camera in the counter's space
-    cam = [v - (lx, ly, lz)[i % 3] for i, v in enumerate(r['camera'])]
+    # the camera's points are turned by the clerk's facing into the world's axes, then less the counter's offset (ZoneFiles.ShopBody since
+    # 2026-11-21: clerks turned +-90 were missed by an unturned camera). Added 2026-12-22.
+    c, s_ = math.cos(math.radians(facing)), math.sin(math.radians(facing))
+    cam = []
+    for i in range(0, len(r['camera']) - 2, 3):
+        cx, cy, cz = r['camera'][i:i + 3]
+        cam += [cx * c + cz * s_ - lx, cy - ly, -cx * s_ + cz * c - lz]
     if not any(max(abs(o['x'] - want[0]), abs(o['y'] - want[1]), abs(o['z'] - want[2]), abs(o['ry'] - facing)) < 0.01 and o['link'] == link
                and max(abs(a - b) for a, b in zip(o['camera'], cam)) < 0.01 for o in counters):
         raise SystemExit('%s: no counter at (%.1f, %.1f, %.1f) facing %g naming clerk %d, camera %s' % ((r['id'],) + want + (facing, link, cam)))

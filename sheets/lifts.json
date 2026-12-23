@@ -1,0 +1,1319 @@
+{
+ "sheet": "lifts",
+ "about": "The Colony's floor lift (added 2026-12-21): one row = one floor's stop. Its button is the game's own 'where do you want to go' cube (TObjServerTransporter, class 0 type 60) with entry set to this sheet's entry; using it sends 021D with that number at +44, and the server answers 021E with every other floor in this sheet, in row order. Picking one takes the player to that floor, standing at its arrive spot. place: a zones row. menu: the name in the list. uni: the number the list sends back (unique, not 0x1A / 0x1B / FFFFFFFF). cube: where the button stands. arrive / arrive_dir: where the player appears on that floor, and which way they face (180 = north, toward -z). network: the stops a button lists (its own network's, the others' not): colony = the Colony's floors; cg/cx/cy/cz = the full game's town rooms of that city, with the city's hub (tools/full360_places.py, added 2026-12-21).",
+ "entry": 100,
+ "columns": [
+  "id",
+  "place",
+  "menu",
+  "uni",
+  "network",
+  "cube",
+  "arrive",
+  "arrive_dir",
+  "purpose",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "lift-1f",
+   "place": "colony-1",
+   "menu": "Clyez City 1F",
+   "uni": 65,
+   "network": "colony",
+   "cube": [
+    30.7,
+    0.0,
+    -614.7
+   ],
+   "arrive": [
+    30.7,
+    0.0,
+    -585.0
+   ],
+   "arrive_dir": 0.0,
+   "purpose": "1F's lift: the button in the nook at the north end under the upper deck, where the player stood; you arrive 30 south of it facing into the Colony",
+   "source": "request 2026-12-21: 'current position im in it's supposed to be a button that I press a on then it gives a menu for floors for guardians colony. It's supposed to show floors 2, 3, 4, 5 as places it can take you to then the elevator up top of each floor'; server.log 14:09:17 0514 in Guardians Colony: (30.7, 0.0, -614.7) facing 166.6; cg0001 collision: floor 0 along x 30.7 from z -615 to -570"
+  },
+  {
+   "id": "lift-2f",
+   "place": "colony-2",
+   "menu": "Clyez City 2F",
+   "uni": 66,
+   "network": "colony",
+   "cube": [
+    200.0,
+    80.0,
+    -755.0
+   ],
+   "arrive": [
+    200.0,
+    80.0,
+    -730.0
+   ],
+   "arrive_dir": 180.0,
+   "purpose": "2F's lift: at the floor's own arrival point (zones.json colony-2 spawn), the button 25 ahead of it; a first guess until the player shows the floor's elevator",
+   "source": "request 2026-12-21 (see lift-1f); cg0002 collision: floor 80 at (200, -730) and (200, -755)"
+  },
+  {
+   "id": "lift-3f",
+   "place": "colony-3",
+   "menu": "Clyez City 3F",
+   "uni": 67,
+   "network": "colony",
+   "cube": [
+    8.0,
+    180.0,
+    -1100.0
+   ],
+   "arrive": [
+    8.0,
+    180.0,
+    -1075.0
+   ],
+   "arrive_dir": 180.0,
+   "purpose": "3F's lift: at the floor's own arrival point (zones.json colony-3 spawn), the button 25 ahead of it; a first guess until the player shows the floor's elevator",
+   "source": "request 2026-12-21 (see lift-1f); cg0003 collision: floor 180 at (8, -1075) and (8, -1100)"
+  },
+  {
+   "id": "lift-4f",
+   "place": "colony-4",
+   "menu": "Clyez City 4F",
+   "uni": 68,
+   "network": "colony",
+   "cube": [
+    0.0,
+    280.0,
+    -1475.0
+   ],
+   "arrive": [
+    0.0,
+    280.0,
+    -1450.0
+   ],
+   "arrive_dir": 180.0,
+   "purpose": "4F's lift: at the floor's own arrival point (zones.json colony-4 spawn), the button 25 ahead of it; a first guess until the player shows the floor's elevator",
+   "source": "request 2026-12-21 (see lift-1f); cg0004 collision: floor 280 at (0, -1450) and (0, -1475)"
+  },
+  {
+   "id": "lift-5f",
+   "place": "colony-5",
+   "menu": "Colony 5",
+   "uni": 69,
+   "network": "colony",
+   "cube": [
+    -2.6,
+    0.0,
+    553.0
+   ],
+   "arrive": [
+    -2.6,
+    0.0,
+    578.2
+   ],
+   "arrive_dir": 180.0,
+   "purpose": "5F's lift: at the floor's own arrival point (zones.json colony-5 spawn), the button 25 ahead of it; a first guess until the player shows the floor's elevator",
+   "source": "request 2026-12-21 (see lift-1f); cg0005 collision: floor 0 at (-2.6, 578.2) and (-2.6, 553)"
+  },
+  {
+   "id": "lift-hub-cg",
+   "place": "transfer-terminal",
+   "menu": "Transfer Term.",
+   "uni": 80,
+   "network": "cg",
+   "cube": [
+    44.0,
+    0.0,
+    -303.8
+   ],
+   "arrive": [
+    28.2,
+    0.0,
+    -284.4
+   ],
+   "arrive_dir": 140.8,
+   "purpose": "the hub of the full game's Transfer Terminal town rooms: its button lists them; a first spot on the lobby's floor about 60 from its arrival point, to be moved in the Level Editor",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; tools/full360_places.py"
+  },
+  {
+   "id": "lift-hub-cx",
+   "place": "parum-1",
+   "menu": "Parum City",
+   "uni": 81,
+   "network": "cx",
+   "cube": [
+    -59.1,
+    0.0,
+    212.5
+   ],
+   "arrive": [
+    -34.3,
+    0.0,
+    215.6
+   ],
+   "arrive_dir": 262.9,
+   "purpose": "the hub of the full game's Parum Central town rooms: its button lists them; a first spot on the lobby's floor about 60 from its arrival point, to be moved in the Level Editor",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; tools/full360_places.py"
+  },
+  {
+   "id": "lift-hub-cy",
+   "place": "neudaiz-1",
+   "menu": "Neudaiz City",
+   "uni": 82,
+   "network": "cy",
+   "cube": [
+    788.6,
+    0.0,
+    548.2
+   ],
+   "arrive": [
+    787.0,
+    0.0,
+    523.3
+   ],
+   "arrive_dir": 3.7,
+   "purpose": "the hub of the full game's Neudaiz town rooms: its button lists them; a first spot on the lobby's floor about 60 from its arrival point, to be moved in the Level Editor",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; tools/full360_places.py"
+  },
+  {
+   "id": "lift-hub-cz",
+   "place": "dagora-1",
+   "menu": "Dagora City",
+   "uni": 83,
+   "network": "cz",
+   "cube": [
+    61.2,
+    0.0,
+    -479.1
+   ],
+   "arrive": [
+    36.2,
+    0.0,
+    -479.5
+   ],
+   "arrive_dir": 89.1,
+   "purpose": "the hub of the full game's Dagora City town rooms: its button lists them; a first spot on the lobby's floor about 60 from its arrival point, to be moved in the Level Editor",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cg0300",
+   "place": "full-cg0300",
+   "menu": "Story Room 1",
+   "uni": 84,
+   "network": "cg",
+   "cube": [
+    12.6,
+    38.5,
+    -10.4
+   ],
+   "arrive": [
+    -3.2,
+    38.5,
+    8.9
+   ],
+   "arrive_dir": 140.7,
+   "purpose": "Story Room 1's button: back to Transfer Terminal and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cg0400",
+   "place": "full-cg0400",
+   "menu": "Story Room 2",
+   "uni": 85,
+   "network": "cg",
+   "cube": [
+    99.8,
+    0.0,
+    99.8
+   ],
+   "arrive": [
+    79.6,
+    0.0,
+    114.5
+   ],
+   "arrive_dir": 126.0,
+   "purpose": "Story Room 2's button: back to Transfer Terminal and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cg0500",
+   "place": "full-cg0500",
+   "menu": "Story Room 3",
+   "uni": 86,
+   "network": "cg",
+   "cube": [
+    29.2,
+    -0.0,
+    18.8
+   ],
+   "arrive": [
+    5.1,
+    -0.0,
+    25.6
+   ],
+   "arrive_dir": 105.8,
+   "purpose": "Story Room 3's button: back to Transfer Terminal and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cg0510",
+   "place": "full-cg0510",
+   "menu": "Story Room 4",
+   "uni": 87,
+   "network": "cg",
+   "cube": [
+    -24.9,
+    24.9,
+    -14.2
+   ],
+   "arrive": [
+    -10.7,
+    24.9,
+    6.4
+   ],
+   "arrive_dir": 214.6,
+   "purpose": "Story Room 4's button: back to Transfer Terminal and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cx0300",
+   "place": "full-cx0300",
+   "menu": "Parum Story Rm",
+   "uni": 88,
+   "network": "cx",
+   "cube": [
+    12.6,
+    38.5,
+    -10.4
+   ],
+   "arrive": [
+    -3.2,
+    38.5,
+    8.9
+   ],
+   "arrive_dir": 140.7,
+   "purpose": "Parum Story Rm's button: back to Parum Central and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cy0004",
+   "place": "full-cy0004",
+   "menu": "Neudaiz Story 1",
+   "uni": 89,
+   "network": "cy",
+   "cube": [
+    530.8,
+    0.0,
+    -78.1
+   ],
+   "arrive": [
+    507.9,
+    0.0,
+    -88.1
+   ],
+   "arrive_dir": 66.4,
+   "purpose": "Neudaiz Story 1's button: back to Neudaiz and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cy0300",
+   "place": "full-cy0300",
+   "menu": "Neudaiz Story 2",
+   "uni": 90,
+   "network": "cy",
+   "cube": [
+    -1.9,
+    0.0,
+    -43.1
+   ],
+   "arrive": [
+    -4.5,
+    0.0,
+    -18.2
+   ],
+   "arrive_dir": 174.0,
+   "purpose": "Neudaiz Story 2's button: back to Neudaiz and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cy0301",
+   "place": "full-cy0301",
+   "menu": "Neudaiz Story 3",
+   "uni": 91,
+   "network": "cy",
+   "cube": [
+    15.6,
+    0.0,
+    -47.2
+   ],
+   "arrive": [
+    1.2,
+    0.0,
+    -26.8
+   ],
+   "arrive_dir": 144.8,
+   "purpose": "Neudaiz Story 3's button: back to Neudaiz and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cz0003",
+   "place": "full-cz0003",
+   "menu": "Dagora Story 1",
+   "uni": 92,
+   "network": "cz",
+   "cube": [
+    -461.4,
+    20.0,
+    12.5
+   ],
+   "arrive": [
+    -445.6,
+    20.0,
+    -6.9
+   ],
+   "arrive_dir": 320.8,
+   "purpose": "Dagora Story 1's button: back to Dagora City and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cz0300",
+   "place": "full-cz0300",
+   "menu": "Dagora Story 2",
+   "uni": 93,
+   "network": "cz",
+   "cube": [
+    -31.2,
+    -0.0,
+    -7.0
+   ],
+   "arrive": [
+    -9.4,
+    -0.0,
+    5.3
+   ],
+   "arrive_dir": 240.6,
+   "purpose": "Dagora Story 2's button: back to Dagora City and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cg1000",
+   "place": "full-cg1000",
+   "menu": "Meeting Room 1",
+   "uni": 94,
+   "network": "cg",
+   "cube": [
+    2.0,
+    0.0,
+    73.9
+   ],
+   "arrive": [
+    -9.9,
+    0.0,
+    51.9
+   ],
+   "arrive_dir": 28.4,
+   "purpose": "Meeting Room 1's button: back to Transfer Terminal and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cg1001",
+   "place": "full-cg1001",
+   "menu": "Meeting Room 2",
+   "uni": 95,
+   "network": "cg",
+   "cube": [
+    -33.2,
+    0.0,
+    25.7
+   ],
+   "arrive": [
+    -9.8,
+    0.0,
+    34.5
+   ],
+   "arrive_dir": 249.4,
+   "purpose": "Meeting Room 2's button: back to Transfer Terminal and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cg1002",
+   "place": "full-cg1002",
+   "menu": "Meeting Room 3",
+   "uni": 96,
+   "network": "cg",
+   "cube": [
+    -19.2,
+    0.0,
+    27.9
+   ],
+   "arrive": [
+    3.7,
+    0.0,
+    37.9
+   ],
+   "arrive_dir": 246.4,
+   "purpose": "Meeting Room 3's button: back to Transfer Terminal and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cg9200",
+   "place": "full-cg9200",
+   "menu": "Rykros",
+   "uni": 97,
+   "network": "cg",
+   "cube": [
+    89.9,
+    -2.0,
+    -24.9
+   ],
+   "arrive": [
+    75.5,
+    -2.0,
+    -4.5
+   ],
+   "arrive_dir": 144.8,
+   "purpose": "AOTI Colony 4's button: back to Transfer Terminal and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cg9201",
+   "place": "full-cg9201",
+   "menu": "AOTI Colony 5",
+   "uni": 98,
+   "network": "cg",
+   "cube": [
+    48.9,
+    0.0,
+    42.0
+   ],
+   "arrive": [
+    48.9,
+    0.0,
+    42.0
+   ],
+   "arrive_dir": 0.0,
+   "purpose": "AOTI Colony 5's button: back to Transfer Terminal and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cg9202",
+   "place": "full-cg9202",
+   "menu": "Falz Memoria",
+   "uni": 99,
+   "network": "cg",
+   "cube": [
+    -13.3,
+    8.0,
+    -66.7
+   ],
+   "arrive": [
+    -13.3,
+    8.0,
+    -41.7
+   ],
+   "arrive_dir": 180.0,
+   "purpose": "Flower Garden's button: back to Transfer Terminal and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cx9200",
+   "place": "full-cx9200",
+   "menu": "Paracabana Coas",
+   "uni": 100,
+   "network": "cx",
+   "cube": [
+    -185.5,
+    0.0,
+    311.7
+   ],
+   "arrive": [
+    -187.6,
+    0.0,
+    336.6
+   ],
+   "arrive_dir": 175.2,
+   "purpose": "AOTI Parum 1's button: back to Parum Central and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cx9201",
+   "place": "full-cx9201",
+   "menu": "AOTI Parum 2",
+   "uni": 101,
+   "network": "cx",
+   "cube": [
+    -31.7,
+    -80.0,
+    -134.2
+   ],
+   "arrive": [
+    -46.9,
+    -80.0,
+    -154.1
+   ],
+   "arrive_dir": 37.4,
+   "purpose": "AOTI Parum 2's button: back to Parum Central and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cx9202",
+   "place": "full-cx9202",
+   "menu": "AOTI Parum 3",
+   "uni": 102,
+   "network": "cx",
+   "cube": [
+    -304.2,
+    -80.0,
+    -96.2
+   ],
+   "arrive": [
+    -295.0,
+    -80.0,
+    -72.9
+   ],
+   "arrive_dir": 201.5,
+   "purpose": "AOTI Parum 3's button: back to Parum Central and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cx9203",
+   "place": "full-cx9203",
+   "menu": "AMF Metro Platf",
+   "uni": 103,
+   "network": "cx",
+   "cube": [
+    -187.9,
+    0.1,
+    27.7
+   ],
+   "arrive": [
+    -167.5,
+    0.1,
+    42.2
+   ],
+   "arrive_dir": 234.6,
+   "purpose": "AOTI Parum 4's button: back to Parum Central and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cx9204",
+   "place": "full-cx9204",
+   "menu": "AOTI Parum 5",
+   "uni": 104,
+   "network": "cx",
+   "cube": [
+    8.0,
+    0.0,
+    46.7
+   ],
+   "arrive": [
+    21.3,
+    0.0,
+    25.5
+   ],
+   "arrive_dir": 327.9,
+   "purpose": "AOTI Parum 5's button: back to Parum Central and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cx9205",
+   "place": "full-cx9205",
+   "menu": "AOTI Parum 6",
+   "uni": 105,
+   "network": "cx",
+   "cube": [
+    -6.7,
+    48.0,
+    -322.8
+   ],
+   "arrive": [
+    -10.9,
+    48.0,
+    -347.4
+   ],
+   "arrive_dir": 9.7,
+   "purpose": "AOTI Parum 6's button: back to Parum Central and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cx9206",
+   "place": "full-cx9206",
+   "menu": "AOTI Parum 7",
+   "uni": 106,
+   "network": "cx",
+   "cube": [
+    -113.7,
+    0.8,
+    9.5
+   ],
+   "arrive": [
+    -94.0,
+    0.8,
+    24.9
+   ],
+   "arrive_dir": 232.0,
+   "purpose": "AOTI Parum 7's button: back to Parum Central and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cx9207",
+   "place": "full-cx9207",
+   "menu": "AOTI Parum 8",
+   "uni": 107,
+   "network": "cx",
+   "cube": [
+    191.7,
+    -80.0,
+    104.2
+   ],
+   "arrive": [
+    191.7,
+    -80.0,
+    79.2
+   ],
+   "arrive_dir": 0.0,
+   "purpose": "AOTI Parum 8's button: back to Parum Central and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cx9208",
+   "place": "full-cx9208",
+   "menu": "AOTI Parum 9",
+   "uni": 108,
+   "network": "cx",
+   "cube": [
+    66.6,
+    95.0,
+    -289.7
+   ],
+   "arrive": [
+    91.5,
+    95.0,
+    -291.9
+   ],
+   "arrive_dir": 275.0,
+   "purpose": "AOTI Parum 9's button: back to Parum Central and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cx9209",
+   "place": "full-cx9209",
+   "menu": "AMF Cen Command",
+   "uni": 109,
+   "network": "cx",
+   "cube": [
+    89.9,
+    -2.0,
+    -24.9
+   ],
+   "arrive": [
+    75.5,
+    -2.0,
+    -4.5
+   ],
+   "arrive_dir": 144.8,
+   "purpose": "AOTI Parum 10's button: back to Parum Central and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cx9210",
+   "place": "full-cx9210",
+   "menu": "AOTI Parum 11",
+   "uni": 110,
+   "network": "cx",
+   "cube": [
+    63.4,
+    -2.0,
+    -48.3
+   ],
+   "arrive": [
+    45.2,
+    -2.0,
+    -31.2
+   ],
+   "arrive_dir": 133.2,
+   "purpose": "AOTI Parum 11's button: back to Parum Central and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cy9300",
+   "place": "full-cy9300",
+   "menu": "Ohtoku Shitenka",
+   "uni": 111,
+   "network": "cy",
+   "cube": [
+    -33.9,
+    0.0,
+    86.7
+   ],
+   "arrive": [
+    -17.1,
+    0.0,
+    105.2
+   ],
+   "arrive_dir": 222.2,
+   "purpose": "AOTI Neudaiz 1's button: back to Neudaiz and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cy9301",
+   "place": "full-cy9301",
+   "menu": "AOTI Neudaiz 2",
+   "uni": 112,
+   "network": "cy",
+   "cube": [
+    -26.7,
+    175.0,
+    383.3
+   ],
+   "arrive": [
+    -26.7,
+    175.0,
+    358.3
+   ],
+   "arrive_dir": 0.0,
+   "purpose": "AOTI Neudaiz 2's button: back to Neudaiz and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cy9302",
+   "place": "full-cy9302",
+   "menu": "Habira FD - Vil",
+   "uni": 113,
+   "network": "cy",
+   "cube": [
+    -46.6,
+    22.1,
+    127.2
+   ],
+   "arrive": [
+    -70.6,
+    22.1,
+    134.0
+   ],
+   "arrive_dir": 105.8,
+   "purpose": "AOTI Neudaiz 3's button: back to Neudaiz and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cy9303",
+   "place": "full-cy9303",
+   "menu": "AOTI Neudaiz 4",
+   "uni": 114,
+   "network": "cy",
+   "cube": [
+    -407.8,
+    0.0,
+    10.0
+   ],
+   "arrive": [
+    -428.4,
+    0.0,
+    -4.2
+   ],
+   "arrive_dir": 55.4,
+   "purpose": "AOTI Neudaiz 4's button: back to Neudaiz and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cy9304",
+   "place": "full-cy9304",
+   "menu": "AOTI Neudaiz 5",
+   "uni": 115,
+   "network": "cy",
+   "cube": [
+    -316.7,
+    0.0,
+    -16.7
+   ],
+   "arrive": [
+    -294.3,
+    0.0,
+    -27.8
+   ],
+   "arrive_dir": 296.4,
+   "purpose": "AOTI Neudaiz 5's button: back to Neudaiz and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cy9305",
+   "place": "full-cy9305",
+   "menu": "Saguraki CD",
+   "uni": 116,
+   "network": "cy",
+   "cube": [
+    -74.4,
+    -4.0,
+    -85.9
+   ],
+   "arrive": [
+    -57.0,
+    -4.0,
+    -103.9
+   ],
+   "arrive_dir": 316.0,
+   "purpose": "AOTI Neudaiz 6's button: back to Neudaiz and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cy9306",
+   "place": "full-cy9306",
+   "menu": "AOTI Neudaiz 7",
+   "uni": 117,
+   "network": "cy",
+   "cube": [
+    365.4,
+    0.0,
+    -66.7
+   ],
+   "arrive": [
+    370.2,
+    0.0,
+    -91.2
+   ],
+   "arrive_dir": 348.9,
+   "purpose": "AOTI Neudaiz 7's button: back to Neudaiz and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cy9307",
+   "place": "full-cy9307",
+   "menu": "AOTI Neudaiz 8",
+   "uni": 118,
+   "network": "cy",
+   "cube": [
+    143.3,
+    58.0,
+    -210.0
+   ],
+   "arrive": [
+    138.9,
+    58.0,
+    -185.4
+   ],
+   "arrive_dir": 169.9,
+   "purpose": "AOTI Neudaiz 8's button: back to Neudaiz and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cy9308",
+   "place": "full-cy9308",
+   "menu": "AOTI Neudaiz 9",
+   "uni": 119,
+   "network": "cy",
+   "cube": [
+    139.1,
+    0.0,
+    -159.9
+   ],
+   "arrive": [
+    132.4,
+    0.0,
+    -184.0
+   ],
+   "arrive_dir": 15.5,
+   "purpose": "AOTI Neudaiz 9's button: back to Neudaiz and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cz9300",
+   "place": "full-cz9300",
+   "menu": "Casino Voloyal",
+   "uni": 120,
+   "network": "cz",
+   "cube": [
+    -16.6,
+    -18.2,
+    86.1
+   ],
+   "arrive": [
+    8.3,
+    -18.2,
+    84.0
+   ],
+   "arrive_dir": 274.8,
+   "purpose": "Casino's button: back to Dagora City and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cz9301",
+   "place": "full-cz9301",
+   "menu": "AOTI Moatoob 2",
+   "uni": 121,
+   "network": "cz",
+   "cube": [
+    -113.7,
+    0.8,
+    9.5
+   ],
+   "arrive": [
+    -94.0,
+    0.8,
+    24.9
+   ],
+   "arrive_dir": 232.0,
+   "purpose": "AOTI Moatoob 2's button: back to Dagora City and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cz9302",
+   "place": "full-cz9302",
+   "menu": "AOTI Moatoob 3",
+   "uni": 122,
+   "network": "cz",
+   "cube": [
+    -26.7,
+    -24.3,
+    203.8
+   ],
+   "arrive": [
+    -26.7,
+    -24.3,
+    203.8
+   ],
+   "arrive_dir": 0.0,
+   "purpose": "AOTI Moatoob 3's button: back to Dagora City and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cz9303",
+   "place": "full-cz9303",
+   "menu": "AOTI Moatoob 4",
+   "uni": 123,
+   "network": "cz",
+   "cube": [
+    -133.3,
+    -30.0,
+    -73.3
+   ],
+   "arrive": [
+    -148.9,
+    -30.0,
+    -92.8
+   ],
+   "arrive_dir": 38.7,
+   "purpose": "AOTI Moatoob 4's button: back to Dagora City and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cz9304",
+   "place": "full-cz9304",
+   "menu": "AOTI Moatoob 5",
+   "uni": 124,
+   "network": "cz",
+   "cube": [
+    -66.7,
+    0.0,
+    53.3
+   ],
+   "arrive": [
+    -66.7,
+    0.0,
+    28.3
+   ],
+   "arrive_dir": 0.0,
+   "purpose": "AOTI Moatoob 5's button: back to Dagora City and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cz9305",
+   "place": "full-cz9305",
+   "menu": "AOTI Moatoob 6",
+   "uni": 125,
+   "network": "cz",
+   "cube": [
+    -53.3,
+    -80.0,
+    53.9
+   ],
+   "arrive": [
+    -78.3,
+    -80.0,
+    52.9
+   ],
+   "arrive_dir": 87.7,
+   "purpose": "AOTI Moatoob 6's button: back to Dagora City and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cz9306",
+   "place": "full-cz9306",
+   "menu": "AOTI Moatoob 7",
+   "uni": 126,
+   "network": "cz",
+   "cube": [
+    -227.3,
+    -40.0,
+    -9.9
+   ],
+   "arrive": [
+    -250.5,
+    -40.0,
+    -0.6
+   ],
+   "arrive_dir": 111.8,
+   "purpose": "AOTI Moatoob 7's button: back to Dagora City and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cz9307",
+   "place": "full-cz9307",
+   "menu": "AOTI Moatoob 8",
+   "uni": 127,
+   "network": "cz",
+   "cube": [
+    346.7,
+    0.0,
+    333.3
+   ],
+   "arrive": [
+    346.7,
+    0.0,
+    358.3
+   ],
+   "arrive_dir": 180.0,
+   "purpose": "AOTI Moatoob 8's button: back to Dagora City and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-full-cz9308",
+   "place": "full-cz9308",
+   "menu": "AOTI Moatoob 9",
+   "uni": 128,
+   "network": "cz",
+   "cube": [
+    -310.7,
+    -30.0,
+    -218.6
+   ],
+   "arrive": [
+    -290.9,
+    -30.0,
+    -203.4
+   ],
+   "arrive_dir": 232.5,
+   "purpose": "AOTI Moatoob 9's button: back to Dagora City and the city's other full-game rooms",
+   "source": "request 2026-12-21; tools/full360_places.py"
+  },
+  {
+   "id": "lift-online-grd-ds-clyez-cg0110",
+   "place": "online-grd-ds-clyez-cg0110",
+   "menu": "GRD-DS - Clyez",
+   "uni": 70,
+   "network": "cg",
+   "cube": [
+    -70.0,
+    0.0,
+    70.0
+   ],
+   "arrive": [
+    -45.6,
+    0.0,
+    75.2
+   ],
+   "arrive_dir": 257.9,
+   "purpose": "GRD-DS - Clyez (cg0110)'s button (where the online game has its own cube): back to the city and its other rooms",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/GRD-DS-Clyez.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "lift-online-aurorey-viewing-plaza",
+   "place": "online-aurorey-viewing-plaza",
+   "menu": "Aurorey Viewing",
+   "uni": 71,
+   "network": "cg",
+   "cube": [
+    30.0,
+    0.0,
+    -400.0
+   ],
+   "arrive": [
+    25.3,
+    0.0,
+    -375.5
+   ],
+   "arrive_dir": 169.1,
+   "purpose": "Aurorey Viewing Plaza's button (where the online game has its own cube): back to the city and its other rooms",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Aurorey-View-Plaza.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "lift-online-dallgun-view-plaza",
+   "place": "online-dallgun-view-plaza",
+   "menu": "Dallgun View - ",
+   "uni": 72,
+   "network": "cg",
+   "cube": [
+    35.0,
+    0.0,
+    -315.0
+   ],
+   "arrive": [
+    25.5,
+    0.0,
+    -338.1
+   ],
+   "arrive_dir": 22.4,
+   "purpose": "Dallgun View - Plaza's button (where the online game has its own cube): back to the city and its other rooms",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Dallgun-View-Plaza.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "lift-online-hive-3",
+   "place": "online-hive-3",
+   "menu": "HIVE - #3",
+   "uni": 73,
+   "network": "cg",
+   "cube": [
+    -155.0,
+    -2.0,
+    0.0
+   ],
+   "arrive": [
+    -162.0,
+    -2.0,
+    24.0
+   ],
+   "arrive_dir": 163.8,
+   "purpose": "HIVE - #3's button (where the online game has its own cube): back to the city and its other rooms",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/HIVE-#3.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "lift-online-raffon-lakeshore",
+   "place": "online-raffon-lakeshore",
+   "menu": "Raffon Lakeshor",
+   "uni": 74,
+   "network": "cx",
+   "cube": [
+    -253.5,
+    2.4,
+    738.3
+   ],
+   "arrive": [
+    -257.8,
+    2.4,
+    762.9
+   ],
+   "arrive_dir": 170.0,
+   "purpose": "Raffon Lakeshore's button (where the online game has its own cube): back to the city and its other rooms",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Raffon-Lakeshore.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "lift-online-foran-waterfall",
+   "place": "online-foran-waterfall",
+   "menu": "Foran Waterfall",
+   "uni": 75,
+   "network": "cx",
+   "cube": [
+    -563.3,
+    90.2,
+    443.4
+   ],
+   "arrive": [
+    -569.1,
+    90.2,
+    467.7
+   ],
+   "arrive_dir": 166.5,
+   "purpose": "Foran Waterfall's button (where the online game has its own cube): back to the city and its other rooms",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Foran-Waterfall.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "lift-online-shikon-tanze-route",
+   "place": "online-shikon-tanze-route",
+   "menu": "Shikon Tanze ro",
+   "uni": 76,
+   "network": "cy",
+   "cube": [
+    118.3,
+    0.0,
+    -178.2
+   ],
+   "arrive": [
+    143.1,
+    0.0,
+    -174.9
+   ],
+   "arrive_dir": 262.4,
+   "purpose": "Shikon Tanze route's button (where the online game has its own cube): back to the city and its other rooms",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Shikon-Tanze-route.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "lift-online-agata-islands-egam",
+   "place": "online-agata-islands-egam",
+   "menu": "Agata Islands -",
+   "uni": 77,
+   "network": "cy",
+   "cube": [
+    -310.5,
+    -0.0,
+    523.0
+   ],
+   "arrive": [
+    -316.3,
+    -0.0,
+    547.3
+   ],
+   "arrive_dir": 166.6,
+   "purpose": "Agata Islands - Egam's button (where the online game has its own cube): back to the city and its other rooms",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Agata-Islands-Egam.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "lift-online-kugo-hot-springs",
+   "place": "online-kugo-hot-springs",
+   "menu": "Kugo Hot Spring",
+   "uni": 78,
+   "network": "cy",
+   "cube": [
+    -63.6,
+    30.0,
+    -126.2
+   ],
+   "arrive": [
+    -84.4,
+    30.0,
+    -140.1
+   ],
+   "arrive_dir": 56.2,
+   "purpose": "Kugo Hot Springs's button (where the online game has its own cube): back to the city and its other rooms",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Kugo-Hot-Springs.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "lift-online-w-kugu-ajis-kugu",
+   "place": "online-w-kugu-ajis-kugu",
+   "menu": "W Kugu - Ajis K",
+   "uni": 79,
+   "network": "cz",
+   "cube": [
+    343.9,
+    5.3,
+    -19.8
+   ],
+   "arrive": [
+    368.7,
+    5.3,
+    -17.4
+   ],
+   "arrive_dir": 264.5,
+   "purpose": "W Kugu - Ajis Kugu's button (where the online game has its own cube): back to the city and its other rooms",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/W-Kugu-Ajis-Kugu.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "lift-online-n-cont-vio-tonga",
+   "place": "online-n-cont-vio-tonga",
+   "menu": "N Cont - Vio To",
+   "uni": 129,
+   "network": "cz",
+   "cube": [
+    -251.4,
+    -3.7,
+    -171.5
+   ],
+   "arrive": [
+    -273.8,
+    -3.7,
+    -160.3
+   ],
+   "arrive_dir": 116.5,
+   "purpose": "N Cont - Vio Tonga's button (where the online game has its own cube): back to the city and its other rooms",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/N-Cont-Vio-Tonga.nbl); tools/online_lobbies.py"
+  }
+ ]
+}

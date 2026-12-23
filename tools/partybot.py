@@ -126,20 +126,34 @@ def answer(g, invite_packet, yes):
     g.sendall(q)
 
 
+def drain(g, wait):
+    """The commands that come in the next wait seconds."""
+    got = []
+    g.settimeout(wait)
+    try:
+        while True:
+            p = recv_packet(g)
+            got.append(cmd(p))
+            if cmd(p) == '022D':
+                g.sendall(packet(2, 0x2E, 60))
+    except socket.timeout:
+        return got
+    finally:
+        g.settimeout(5)
+
+
 a, a_gid = login('feedfacecafe0a01', 'PARTYA')
+drain(a, 1)                         # A's own card list from its own entries
 b, b_gid = login('feedfacecafe0a02', 'PARTYB')
 print('A is %x, B is %x, both in the Colony' % (a_gid, b_gid))
-for _ in range(6):                  # the invite list: a Partner Card for everyone else in the same place, online
-    cards = until(a, '1501')
-    n = struct.unpack('<I', cards[0x2C:0x30])[0]
-    if n:
-        break
-row = cards[0x30:0x30 + 0x1D8]
-card = (row[:0x40].decode('utf-16-le').split(bytes(1).decode())[0], struct.unpack('<I', row[0x48:0x4C])[0])
-online = until(a, '1507')
-if n != 1 or card != ('PARTYB', b_gid) or online[0x2C] != 1:
-    raise SystemExit("A's invite list: %d cards, first %s, online %d" % (n, card, online[0x2C]))
-print("A's invite list holds PARTYB, online")
+# The Partner Card list (1501) holds only the player's own partner cards (their mag's, the saved ones), not the players about (0.6.230,
+# 2026-11-28: 'Remove the list players in the lobby in the partner card menu'), and it goes to the entering player alone: someone else coming no
+# longer refreshes the others' lists (0.6.274/0.6.276: a 1501 wipes the game's card table and was in every frozen stairs batch). So A's list is
+# not checked for PARTYB; A, already here, must get no 1501 when B comes. Invites name the player by id (100A, 101B below). Added 2026-12-22.
+got = drain(a, 1.5)
+if '1501' in got or '1507' in got:
+    raise SystemExit("B's coming sent A a card list (1501/1507): %s" % got)
+print("B's coming sent A no card list (each gets their own on entering)")
 
 invite(a, b_gid)
 inv = until(b, '100A')
@@ -332,8 +346,9 @@ if 'entered Transfer Terminal as player 1 of 2' not in seen_log:
     raise SystemExit('the two should share the Transfer Terminal lobby')
 print('both through the red door: mission finished, together in the Transfer Terminal lobby')
 mark = os.path.getsize(LOG)
-for g in (a, b):
+for g, gid in ((a, a_gid), (b, b_gid)):
     q = packet(5, 3, 0x70)
+    q[0x2C:0x30] = struct.pack('<I', gid)        # a step names its mover at +0x2C; any other id is the partner mag's step (0.6.234), added 2026-12-22
     q[0x44:0x50] = struct.pack('<fff', 0, 0, -560)
     g.sendall(q)
     until_seen(g, '021B')                    # the exit's trip: the game answers 021C

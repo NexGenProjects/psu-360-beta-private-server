@@ -35,6 +35,22 @@
    "source": "creator 2026-12-06: 'make it where the player that loads in asks the server if theres an update from the server and if there missing content ... it will pull that info'"
   },
   {
+   "id": "item-text-f",
+   "place": "DATA",
+   "file": "ga_Text_F.nbl",
+   "value": 1,
+   "meaning": "item names (French) of the items tools/pc_items.py adds, at the same lines as ga_Text_AE.nbl (the game reads the language's own copy)",
+   "source": "request 2026-12-22: imported items show their own names in French and German (tools/pc_items.py writes each imported item's name at its AE line in these, from AOTI 360's or the PC patch's ga_Text_F/G.nbl; added 2026-12-22)"
+  },
+  {
+   "id": "item-text-g",
+   "place": "DATA",
+   "file": "ga_Text_G.nbl",
+   "value": 1,
+   "meaning": "item names (German) of the items tools/pc_items.py adds, at the same lines as ga_Text_AE.nbl (the game reads the language's own copy)",
+   "source": "request 2026-12-22: imported items show their own names in French and German (tools/pc_items.py writes each imported item's name at its AE line in these, from AOTI 360's or the PC patch's ga_Text_F/G.nbl; added 2026-12-22)"
+  },
+  {
    "id": "weapon-models",
    "place": "DATA",
    "file": "xf_ItemWeaponAll.afs",
@@ -121,6 +137,390 @@
    "value": 1,
    "meaning": "loads PSPI's roll and plays it on the roll button (DLC Importer --roll); a host without it: the joiner's copy is put aside",
    "source": "request 2026-12-19: 'import the rolling mechanic into our player animations'"
+  },
+  {
+   "id": "board-recipes",
+   "place": "DATA",
+   "file": "xf_BoardParam.nbl",
+   "value": 1,
+   "meaning": "synthesis recipes: the PC patch's and AOTI's boards written into the beta's tables (tools/pc_items.py)",
+   "source": "request 2026-12-22: 'keep importing pc missions shops and so on but do not import models', 'setup it all' (tools/pc_items.py writes these)"
+  },
+  {
+   "id": "item-prices",
+   "place": "DATA",
+   "file": "xf_ItemShopData.afs",
+   "value": 1,
+   "meaning": "item prices (item00ValueData) of the items tools/pc_items.py adds",
+   "source": "request 2026-12-22: 'keep importing pc missions shops and so on but do not import models', 'setup it all' (tools/pc_items.py writes these)"
+  },
+  {
+   "id": "item-explanations",
+   "place": "DATA",
+   "file": "xf_ItemExplaneTex_AE.afs",
+   "value": 1,
+   "meaning": "item explanations (English) of the items tools/pc_items.py adds: tools/item_explain.py moves a group that needs more lines to the end of the archive (the game patch rows items-explain-* let the client read up to 0x1200 entries), and tools/pc_items.py writes a staging file's own text",
+   "source": "request 2026-12-22: 'keep importing pc missions shops and so on but do not import models', 'setup it all' (tools/pc_items.py writes these)"
+  },
+  {
+   "id": "item-explanations-f",
+   "place": "DATA",
+   "file": "xf_ItemExplaneTex_F.afs",
+   "value": 1,
+   "meaning": "item explanations (French) of the items tools/pc_items.py adds, laid out as xf_ItemExplaneTex_AE.afs",
+   "source": "request 2026-12-22 'just do it all' (the item follow-ups: explanations); tools/item_explain.py writes these with xf_ItemExplaneTex_AE.afs, the same entry count and layout (itemExplaneIndex is shared by every language)"
+  },
+  {
+   "id": "item-explanations-g",
+   "place": "DATA",
+   "file": "xf_ItemExplaneTex_G.afs",
+   "value": 1,
+   "meaning": "item explanations (German) of the items tools/pc_items.py adds, laid out as xf_ItemExplaneTex_AE.afs",
+   "source": "request 2026-12-22 'just do it all' (the item follow-ups: explanations); tools/item_explain.py writes these with xf_ItemExplaneTex_AE.afs, the same entry count and layout (itemExplaneIndex is shared by every language)"
+  },
+  {
+   "id": "skill-effects",
+   "place": "DATA",
+   "file": "xf_ItemTechAll.afs",
+   "value": 1,
+   "meaning": "photon art effects: the AOTI add-on's six new skill art effects at its end (tools/aoti_arts.py); every player's game needs them to show anyone's art",
+   "source": "request 2026-12-22 'Please setup the new AOTI photon arts' (tools/aoti_arts.py write; their moves ride in xf_PlyMotActDat.afs, ga_tbl.nbl and ga_PlyCommon.nbl, shared above)"
+  },
+  {
+   "id": "room-goods-models",
+   "place": "DATA",
+   "file": "xf_myroom_objpack.afs",
+   "value": 1,
+   "meaning": "Your Room goods' models: the 79 AOTI goods as objpack entries 0x57-0xA5 (room goods 0B01 0x57-0xA5; the game patch rows room-goods-* and room-goods2-* load them); a joiner without them would load entries its archive lacks",
+   "source": "request 2026-12-22 'setup ... the aoti room goods' (room_goods/r2/afs_write.py writes it; first copy in DATA/Item Manager backup)"
+  },
+  {
+   "id": "music-pso-forest",
+   "place": "DATA",
+   "file": "xa_PSO_FOREST.adx",
+   "value": 1,
+   "meaning": "music: play_bgm track 122 (PSO Forest (AOTI)); the game plays nothing when the file is missing. Also in the Jukebox.",
+   "source": "request 2026-12-22 'Work on additional things to import' (the full game's and AOTI's music; the host's DLC Importer aoti-360 step copied it into DATA, a joiner who never ran it takes it from the host)"
+  },
+  {
+   "id": "music-pso-cave",
+   "place": "DATA",
+   "file": "xa_PSO_CAVE.adx",
+   "value": 1,
+   "meaning": "music: play_bgm track 123 (PSO Cave (AOTI)); the game plays nothing when the file is missing. Also in the Jukebox.",
+   "source": "request 2026-12-22 'Work on additional things to import' (the full game's and AOTI's music; the host's DLC Importer aoti-360 step copied it into DATA, a joiner who never ran it takes it from the host)"
+  },
+  {
+   "id": "music-pso-machine",
+   "place": "DATA",
+   "file": "xa_PSO_MACHINE.adx",
+   "value": 1,
+   "meaning": "music: play_bgm track 124 (PSO Machine (AOTI)); the game plays nothing when the file is missing. Also in the Jukebox.",
+   "source": "request 2026-12-22 'Work on additional things to import' (the full game's and AOTI's music; the host's DLC Importer aoti-360 step copied it into DATA, a joiner who never ran it takes it from the host)"
+  },
+  {
+   "id": "music-pso-ship",
+   "place": "DATA",
+   "file": "xa_PSO_SHIP.adx",
+   "value": 1,
+   "meaning": "music: play_bgm track 125 (PSO Ship (AOTI)); the game plays nothing when the file is missing. Also in the Jukebox.",
+   "source": "request 2026-12-22 'Work on additional things to import' (the full game's and AOTI's music; the host's DLC Importer aoti-360 step copied it into DATA, a joiner who never ran it takes it from the host)"
+  },
+  {
+   "id": "music-area-neudaiz-forest",
+   "place": "DATA",
+   "file": "xa_AREA_NEUDAIZ_FOREST.adx",
+   "value": 1,
+   "meaning": "music: play_bgm track 126 (Neudaiz Forest (AOTI)); the game plays nothing when the file is missing. Also in the Jukebox.",
+   "source": "request 2026-12-22 'Work on additional things to import' (the full game's and AOTI's music; the host's DLC Importer aoti-360 step copied it into DATA, a joiner who never ran it takes it from the host)"
+  },
+  {
+   "id": "music-illuminus",
+   "place": "DATA",
+   "file": "xa_ILLUMINUS.adx",
+   "value": 1,
+   "meaning": "music: play_bgm track 127 (Illuminus (AOTI)); the game plays nothing when the file is missing. Also in the Jukebox.",
+   "source": "request 2026-12-22 'Work on additional things to import' (the full game's and AOTI's music; the host's DLC Importer aoti-360 step copied it into DATA, a joiner who never ran it takes it from the host)"
+  },
+  {
+   "id": "music-illuminas",
+   "place": "DATA",
+   "file": "xa_ILLUMINAS.adx",
+   "value": 1,
+   "meaning": "music: play_bgm track 128 (Illuminas (AOTI)); the game plays nothing when the file is missing.",
+   "source": "request 2026-12-22 'Work on additional things to import' (the full game's and AOTI's music; the host's DLC Importer aoti-360 step copied it into DATA, a joiner who never ran it takes it from the host)"
+  },
+  {
+   "id": "music-eathan",
+   "place": "DATA",
+   "file": "xa_EATHAN.adx",
+   "value": 1,
+   "meaning": "music: play_bgm track 129 (Ethan (AOTI)); the game plays nothing when the file is missing.",
+   "source": "request 2026-12-22 'Work on additional things to import' (the full game's and AOTI's music; the host's DLC Importer aoti-360 step copied it into DATA, a joiner who never ran it takes it from the host)"
+  },
+  {
+   "id": "music-raia",
+   "place": "DATA",
+   "file": "xa_RAIA.adx",
+   "value": 1,
+   "meaning": "music: play_bgm track 130 (Laia (AOTI)); the game plays nothing when the file is missing.",
+   "source": "request 2026-12-22 'Work on additional things to import' (the full game's and AOTI's music; the host's DLC Importer aoti-360 step copied it into DATA, a joiner who never ran it takes it from the host)"
+  },
+  {
+   "id": "music-mico",
+   "place": "DATA",
+   "file": "xa_MICO.adx",
+   "value": 1,
+   "meaning": "music: play_bgm track 131 (Mico (AOTI)); the game plays nothing when the file is missing.",
+   "source": "request 2026-12-22 'Work on additional things to import' (the full game's and AOTI's music; the host's DLC Importer aoti-360 step copied it into DATA, a joiner who never ran it takes it from the host)"
+  },
+  {
+   "id": "music-boss-mother",
+   "place": "DATA",
+   "file": "xa_BOSS_MOTHER.adx",
+   "value": 1,
+   "meaning": "music: play_bgm track 132 (Boss Mother Brain (AOTI)); the game plays nothing when the file is missing. Also in the Jukebox.",
+   "source": "request 2026-12-22 'Work on additional things to import' (the full game's and AOTI's music; the host's DLC Importer aoti-360 step copied it into DATA, a joiner who never ran it takes it from the host)"
+  },
+  {
+   "id": "music-boss-warm",
+   "place": "DATA",
+   "file": "xa_BOSS_WARM.adx",
+   "value": 1,
+   "meaning": "music: play_bgm track 133 (Boss Worm (AOTI)); the game plays nothing when the file is missing.",
+   "source": "request 2026-12-22 'Work on additional things to import' (the full game's and AOTI's music; the host's DLC Importer aoti-360 step copied it into DATA, a joiner who never ran it takes it from the host)"
+  },
+  {
+   "id": "music-boss-new-magashi",
+   "place": "DATA",
+   "file": "xa_BOSS_NEW_MAGASHI.adx",
+   "value": 1,
+   "meaning": "music: play_bgm track 134 (Boss Magashi (AOTI)); the game plays nothing when the file is missing.",
+   "source": "request 2026-12-22 'Work on additional things to import' (the full game's and AOTI's music; the host's DLC Importer aoti-360 step copied it into DATA, a joiner who never ran it takes it from the host)"
+  },
+  {
+   "id": "music-boss-dragon2",
+   "place": "DATA",
+   "file": "xa_BOSS_DRAGON2.adx",
+   "value": 1,
+   "meaning": "music: play_bgm track 135 (Boss Dragon 2 (AOTI)); the game plays nothing when the file is missing.",
+   "source": "request 2026-12-22 'Work on additional things to import' (the full game's and AOTI's music; the host's DLC Importer aoti-360 step copied it into DATA, a joiner who never ran it takes it from the host)"
+  },
+  {
+   "id": "music-zacoboss1",
+   "place": "DATA",
+   "file": "xa_ZACOBOSS1.adx",
+   "value": 1,
+   "meaning": "music: play_bgm track 136 (Boss 1 (AOTI)); the game plays nothing when the file is missing.",
+   "source": "request 2026-12-22 'Work on additional things to import' (the full game's and AOTI's music; the host's DLC Importer aoti-360 step copied it into DATA, a joiner who never ran it takes it from the host)"
+  },
+  {
+   "id": "music-zacoboss2",
+   "place": "DATA",
+   "file": "xa_ZACOBOSS2.adx",
+   "value": 1,
+   "meaning": "music: play_bgm track 137 (Boss 2 (AOTI)); the game plays nothing when the file is missing.",
+   "source": "request 2026-12-22 'Work on additional things to import' (the full game's and AOTI's music; the host's DLC Importer aoti-360 step copied it into DATA, a joiner who never ran it takes it from the host)"
+  },
+  {
+   "id": "music-theme-vocal-v2",
+   "place": "DATA",
+   "file": "xa_THEME_VOCAL_V2.adx",
+   "value": 1,
+   "meaning": "music: play_bgm track 138 (Theme Vocal 2 (AOTI)); the game plays nothing when the file is missing. Also in the Jukebox.",
+   "source": "request 2026-12-22 'Work on additional things to import' (the full game's and AOTI's music; the host's DLC Importer aoti-360 step copied it into DATA, a joiner who never ran it takes it from the host)"
+  },
+  {
+   "id": "music-ending1-vocal-loop",
+   "place": "DATA",
+   "file": "xa_ENDING1_VOCAL_LOOP.adx",
+   "value": 1,
+   "meaning": "music: play_bgm track 139 (Ending 1 Vocal loop (AOTI)); the game plays nothing when the file is missing.",
+   "source": "request 2026-12-22 'Work on additional things to import' (the full game's and AOTI's music; the host's DLC Importer aoti-360 step copied it into DATA, a joiner who never ran it takes it from the host)"
+  },
+  {
+   "id": "music-ending2-orch-loop",
+   "place": "DATA",
+   "file": "xa_ENDING2_ORCH_LOOP.adx",
+   "value": 1,
+   "meaning": "music: play_bgm track 140 (Ending 2 Orchestra loop (AOTI)); the game plays nothing when the file is missing.",
+   "source": "request 2026-12-22 'Work on additional things to import' (the full game's and AOTI's music; the host's DLC Importer aoti-360 step copied it into DATA, a joiner who never ran it takes it from the host)"
+  },
+  {
+   "id": "music-theme-e3",
+   "place": "DATA",
+   "file": "xa_THEME_E3.adx",
+   "value": 1,
+   "meaning": "music: play_bgm track 141 (Theme E3 (full game)); the game plays nothing when the file is missing.",
+   "source": "request 2026-12-22 'Work on additional things to import' (the full game's and AOTI's music; the host's DLC Importer xbox360-full step copied it into DATA, a joiner who never ran it takes it from the host)"
+  },
+  {
+   "id": "music-area-casino",
+   "place": "DATA",
+   "file": "xa_AREA_CASINO.adx",
+   "value": 1,
+   "meaning": "music: play_bgm track 98 (Casino (AOTI)), the AOTI lobbies and missions; the game plays nothing when the file is missing. Also in the Jukebox.",
+   "source": "request 2026-12-22 'Work on additional things to import' (the full game's and AOTI's music; the host's DLC Importer aoti-360 step copied it into DATA, a joiner who never ran it takes it from the host)"
+  },
+  {
+   "id": "music-area-sea",
+   "place": "DATA",
+   "file": "xa_AREA_SEA.adx",
+   "value": 1,
+   "meaning": "music: play_bgm track 99 (Sea (AOTI)), the AOTI lobbies and missions; the game plays nothing when the file is missing. Also in the Jukebox.",
+   "source": "request 2026-12-22 'Work on additional things to import' (the full game's and AOTI's music; the host's DLC Importer aoti-360 step copied it into DATA, a joiner who never ran it takes it from the host)"
+  },
+  {
+   "id": "music-area-fuji",
+   "place": "DATA",
+   "file": "xa_AREA_FUJI.adx",
+   "value": 1,
+   "meaning": "music: play_bgm track 100 (Mount Fuji (AOTI)), the AOTI lobbies and missions; the game plays nothing when the file is missing.",
+   "source": "request 2026-12-22 'Work on additional things to import' (the full game's and AOTI's music; the host's DLC Importer aoti-360 step copied it into DATA, a joiner who never ran it takes it from the host)"
+  },
+  {
+   "id": "music-area-ruined-palm",
+   "place": "DATA",
+   "file": "xa_AREA_RUINED_PALM.adx",
+   "value": 1,
+   "meaning": "music: play_bgm track 101 (Ruined Parum (AOTI)), the AOTI lobbies and missions; the game plays nothing when the file is missing. Also in the Jukebox.",
+   "source": "request 2026-12-22 'Work on additional things to import' (the full game's and AOTI's music; the host's DLC Importer aoti-360 step copied it into DATA, a joiner who never ran it takes it from the host)"
+  },
+  {
+   "id": "music-bgm008",
+   "place": "DATA",
+   "file": "xa_bgm008.adx",
+   "value": 1,
+   "meaning": "music: Jukebox slot 8 (Tricktrack); the game plays nothing when the file is missing.",
+   "source": "request 2026-12-22 'Work on additional things to import' (the full game's and AOTI's music; the host's DLC Importer aoti-360 step copied it into DATA, a joiner who never ran it takes it from the host)"
+  },
+  {
+   "id": "music-bgm009",
+   "place": "DATA",
+   "file": "xa_bgm009.adx",
+   "value": 1,
+   "meaning": "music: Jukebox slot 9 (A Longing for Ancient Times); the game plays nothing when the file is missing.",
+   "source": "request 2026-12-22 'Work on additional things to import' (the full game's and AOTI's music; the host's DLC Importer aoti-360 step copied it into DATA, a joiner who never ran it takes it from the host)"
+  },
+  {
+   "id": "music-bgm010",
+   "place": "DATA",
+   "file": "xa_bgm010.adx",
+   "value": 1,
+   "meaning": "music: Jukebox slot 10 (You Have Nowhere to Go); the game plays nothing when the file is missing.",
+   "source": "request 2026-12-22 'Work on additional things to import' (the full game's and AOTI's music; the host's DLC Importer aoti-360 step copied it into DATA, a joiner who never ran it takes it from the host)"
+  },
+  {
+   "id": "music-bgm011",
+   "place": "DATA",
+   "file": "xa_bgm011.adx",
+   "value": 1,
+   "meaning": "music: Jukebox slot 11 (Nostalgia in Solitude PART2); the game plays nothing when the file is missing.",
+   "source": "request 2026-12-22 'Work on additional things to import' (the full game's and AOTI's music; the host's DLC Importer aoti-360 step copied it into DATA, a joiner who never ran it takes it from the host)"
+  },
+  {
+   "id": "music-bgm012",
+   "place": "DATA",
+   "file": "xa_bgm012.adx",
+   "value": 1,
+   "meaning": "music: Jukebox slot 12 (Rose Confession); the game plays nothing when the file is missing.",
+   "source": "request 2026-12-22 'Work on additional things to import' (the full game's and AOTI's music; the host's DLC Importer aoti-360 step copied it into DATA, a joiner who never ran it takes it from the host)"
+  },
+  {
+   "id": "music-bgm013",
+   "place": "DATA",
+   "file": "xa_bgm013.adx",
+   "value": 1,
+   "meaning": "music: Jukebox slot 13 (Day Dawns); the game plays nothing when the file is missing.",
+   "source": "request 2026-12-22 'Work on additional things to import' (the full game's and AOTI's music; the host's DLC Importer aoti-360 step copied it into DATA, a joiner who never ran it takes it from the host)"
+  },
+  {
+   "id": "music-bgm014",
+   "place": "DATA",
+   "file": "xa_bgm014.adx",
+   "value": 1,
+   "meaning": "music: Jukebox slot 14 (SONIC HEROES); the game plays nothing when the file is missing.",
+   "source": "request 2026-12-22 'Work on additional things to import' (the full game's and AOTI's music; the host's DLC Importer aoti-360 step copied it into DATA, a joiner who never ran it takes it from the host)"
+  },
+  {
+   "id": "music-motwob-city",
+   "place": "DATA",
+   "file": "xa_MOTWOB_CITY.adx",
+   "value": 1,
+   "meaning": "music: Jukebox slot 18 (Dagora City - MOATOOB -); the game plays nothing when the file is missing.",
+   "source": "request 2026-12-22 'Work on additional things to import' (the full game's and AOTI's music; the host's DLC Importer xbox360-full step copied it into DATA, a joiner who never ran it takes it from the host)"
+  },
+  {
+   "id": "npc-models",
+   "place": "DATA",
+   "file": "Object/xf_obj_npc.afs",
+   "value": 1,
+   "meaning": "NPC models: AOTI 360's 28 NPC models converted to the beta's layout in entries 40-44, 68-73, 260-265, 470-475, 707, 708, 822, 823 and 826 (sheets/npc_models.json lists them for shop counters and the Level Editor); the first sub-folder file shared (DATA/Object), a joiner's copy kept in DATA/Server content backup/Object",
+   "source": "request 2026-12-22 'Work on additional things to import' (AOTI 360's NPC models, psu-work items/extras/npc/npc_write.py; added 2026-12-22)"
+  },
+  {
+   "id": "decoration-party",
+   "place": "DATA",
+   "file": "Object/xf_ob_party.nbl",
+   "value": 1,
+   "meaning": "lobby decoration party (sheets/lobby_decorations.json): AOTI 360's copy converted to the beta's layout (a lighter floor and the fountain's material motion); the beta's own copy in DATA/Item Manager backup/Object",
+   "source": "request 2026-12-22: make the PSU 360 beta's seasonal lobby decorations usable from the server, and swap in AOTI's newer decoration files where they're data-only (tools/lobby_decorations.py)"
+  },
+  {
+   "id": "decoration-fireworks",
+   "place": "DATA",
+   "file": "Object/xf_ob_fireworks.nbl",
+   "value": 1,
+   "meaning": "lobby decoration fireworks (sheets/lobby_decorations.json): AOTI 360's copy converted to the beta's layout (lighter launch stands, three fewer pictures); the beta's own copy in DATA/Item Manager backup/Object",
+   "source": "request 2026-12-22: make the PSU 360 beta's seasonal lobby decorations usable from the server, and swap in AOTI's newer decoration files where they're data-only (tools/lobby_decorations.py)"
+  },
+  {
+   "id": "decoration-redleaves",
+   "place": "DATA",
+   "file": "Object/xf_ob_redleaves.nbl",
+   "value": 1,
+   "meaning": "lobby decoration redleaves (sheets/lobby_decorations.json): AOTI 360's copy converted to the beta's layout (a lighter large maple); the beta's own copy in DATA/Item Manager backup/Object",
+   "source": "request 2026-12-22: make the PSU 360 beta's seasonal lobby decorations usable from the server, and swap in AOTI's newer decoration files where they're data-only (tools/lobby_decorations.py)"
+  },
+  {
+   "id": "decoration-moatoobfestival",
+   "place": "DATA",
+   "file": "Object/xf_ob_moatoobfestival.nbl",
+   "value": 1,
+   "meaning": "lobby decoration moatoobfestival (sheets/lobby_decorations.json): AOTI 360's copy converted to the beta's layout (a lighter campfire); the beta's own copy in DATA/Item Manager backup/Object",
+   "source": "request 2026-12-22: make the PSU 360 beta's seasonal lobby decorations usable from the server, and swap in AOTI's newer decoration files where they're data-only (tools/lobby_decorations.py)"
+  },
+  {
+   "id": "decoration-snow",
+   "place": "DATA",
+   "file": "Object/xf_ob_snow.nbl",
+   "value": 1,
+   "meaning": "lobby decoration snow (sheets/lobby_decorations.json): AOTI 360's copy converted to the beta's layout (tidied snow piles, a smaller crystal picture); the beta's own copy in DATA/Item Manager backup/Object",
+   "source": "request 2026-12-22: make the PSU 360 beta's seasonal lobby decorations usable from the server, and swap in AOTI's newer decoration files where they're data-only (tools/lobby_decorations.py)"
+  },
+  {
+   "id": "looks-making",
+   "place": "DATA",
+   "file": "fa_PlyDrawResMaking.afs",
+   "value": 1,
+   "meaning": "the character creation screen's race packs: AOTI 360's new male face per race (m_face_01100-01400) and its CAST heads (m/f_face and _hair 509xx-520xx) added, shapes converted to the beta's layout (~/psu-work/items/looks/looks.py); the selectable.ynr lists in ga_tbl.nbl / ga_PlyMakeCommon.nbl name them, so a joiner needs this file to open the creation screen; the beta's own copy in DATA/Item Manager backup",
+   "source": "request 2026-12-22 'Work on additional things to import' (AOTI 360 faces and CAST heads)"
+  },
+  {
+   "id": "screens",
+   "place": "DATA",
+   "file": "ga_screenshot.nbl",
+   "value": 1,
+   "meaning": "loading pictures: AOTI 360's own copy (the beta's 12 layout files and 21 pictures byte for byte, plus options_back_stage07-09 and the 10 ss_02_* pictures of the AOTI maps), shown through the game patch's screens- rows when the server names one (quest root +0x5C); the beta's own copy in DATA/Item Manager backup",
+   "source": "request 2026-12-22 'Work on additional things to import' (AOTI 360's loading pictures; ~/psu-work/items/screens/screens.py)"
+  },
+  {
+   "id": "screens-wide",
+   "place": "DATA",
+   "file": "ga_screenshot_w.nbl",
+   "value": 1,
+   "meaning": "loading pictures (widescreen): AOTI 360's own copy (the beta's 12 layout files and 21 pictures byte for byte, plus options_back_stage07-09 and the 10 ss_02_* pictures of the AOTI maps), shown through the game patch's screens- rows when the server names one (quest root +0x5C); the beta's own copy in DATA/Item Manager backup",
+   "source": "request 2026-12-22 'Work on additional things to import' (AOTI 360's loading pictures; ~/psu-work/items/screens/screens.py)"
   }
  ]
 }

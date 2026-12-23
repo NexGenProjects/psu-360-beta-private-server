@@ -1,506 +1,966 @@
 {
  "sheet": "clothes_suits",
- "about": "What each clothes item (09 TT NN 00) covers, by sex (0 male, 1 female), from the game's itemSuitParam.ynr (ga_ItemParam.nbl; ~/psu-work/clothes/look.py --sheet; added 2026-12-20). kind: 1 tops, 2 bottoms, 3 shoes, 4 tops+bottoms, 5 bottoms+shoes, 6 all three. A dressing room's Put on writes the item's number into the block's piece of each slot it covers (Clothes.PutOn).",
+ "about": "What each clothes item (09 TT NN 00) is, from the game's itemSuitParam.ynr (DATA/ga_ItemParam.nbl, the live file; ~/psu-work/clothes/look.py --sheet; added 2026-12-20, codes by position since 2026-12-22). NN is the row's POSITION in type TT's list (823E3030: list + NN x 10), so one code is one row and one sex (0 male, 1 female). kind (row byte 2 >> 4): 1 tops, 2 bottoms, 3 shoes, 4 tops+bottoms, 5 bottoms+shoes, 6 all three. number: the row's u16 number, the piece it wears (82352368: number << 8 | slot base | 0x100000 female; m_/f_<upper|lower|shoes>_<number x 100>). A dressing room's Put on writes that number into the block's piece of each slot it covers (Clothes.PutOn). Rebuild this sheet after any clothes import.",
  "columns": [
   "code",
   "sex",
-  "kind"
+  "kind",
+  "number"
  ],
  "rows": [
   {
+   "code": "09010000",
+   "sex": 0,
+   "kind": 1,
+   "number": 1
+  },
+  {
    "code": "09010100",
    "sex": 0,
-   "kind": 1
+   "kind": 1,
+   "number": 2
   },
   {
    "code": "09010200",
    "sex": 0,
-   "kind": 1
+   "kind": 1,
+   "number": 3
   },
   {
    "code": "09010300",
    "sex": 0,
-   "kind": 1
+   "kind": 1,
+   "number": 4
   },
   {
    "code": "09010400",
    "sex": 0,
-   "kind": 1
+   "kind": 1,
+   "number": 5
   },
   {
    "code": "09010500",
    "sex": 0,
-   "kind": 1
+   "kind": 1,
+   "number": 6
   },
   {
    "code": "09010600",
    "sex": 0,
-   "kind": 1
+   "kind": 1,
+   "number": 7
   },
   {
    "code": "09010700",
    "sex": 0,
-   "kind": 1
+   "kind": 1,
+   "number": 8
   },
   {
    "code": "09010800",
    "sex": 0,
-   "kind": 1
+   "kind": 1,
+   "number": 9
   },
   {
    "code": "09010900",
    "sex": 0,
-   "kind": 1
+   "kind": 1,
+   "number": 10
   },
   {
    "code": "09010A00",
    "sex": 0,
-   "kind": 1
+   "kind": 1,
+   "number": 11
   },
   {
    "code": "09010B00",
    "sex": 0,
-   "kind": 1
+   "kind": 1,
+   "number": 12
   },
   {
    "code": "09010C00",
    "sex": 0,
-   "kind": 1
+   "kind": 1,
+   "number": 13
   },
   {
    "code": "09010D00",
    "sex": 0,
-   "kind": 1
+   "kind": 1,
+   "number": 14
   },
   {
    "code": "09010E00",
    "sex": 0,
-   "kind": 1
+   "kind": 1,
+   "number": 15
   },
   {
    "code": "09010F00",
    "sex": 0,
-   "kind": 1
+   "kind": 1,
+   "number": 16
   },
   {
    "code": "09011000",
+   "sex": 1,
+   "kind": 1,
+   "number": 1
+  },
+  {
+   "code": "09011100",
+   "sex": 1,
+   "kind": 1,
+   "number": 2
+  },
+  {
+   "code": "09011200",
+   "sex": 1,
+   "kind": 1,
+   "number": 3
+  },
+  {
+   "code": "09011300",
+   "sex": 1,
+   "kind": 1,
+   "number": 4
+  },
+  {
+   "code": "09011400",
+   "sex": 1,
+   "kind": 1,
+   "number": 5
+  },
+  {
+   "code": "09011500",
+   "sex": 1,
+   "kind": 1,
+   "number": 6
+  },
+  {
+   "code": "09011600",
+   "sex": 1,
+   "kind": 1,
+   "number": 7
+  },
+  {
+   "code": "09011700",
+   "sex": 1,
+   "kind": 1,
+   "number": 8
+  },
+  {
+   "code": "09011800",
+   "sex": 1,
+   "kind": 1,
+   "number": 9
+  },
+  {
+   "code": "09011900",
+   "sex": 1,
+   "kind": 1,
+   "number": 10
+  },
+  {
+   "code": "09011A00",
+   "sex": 1,
+   "kind": 1,
+   "number": 11
+  },
+  {
+   "code": "09011B00",
+   "sex": 1,
+   "kind": 1,
+   "number": 12
+  },
+  {
+   "code": "09011C00",
+   "sex": 1,
+   "kind": 1,
+   "number": 13
+  },
+  {
+   "code": "09011D00",
+   "sex": 1,
+   "kind": 1,
+   "number": 14
+  },
+  {
+   "code": "09011E00",
+   "sex": 1,
+   "kind": 1,
+   "number": 15
+  },
+  {
+   "code": "09011F00",
+   "sex": 1,
+   "kind": 1,
+   "number": 16
+  },
+  {
+   "code": "09012000",
    "sex": 0,
-   "kind": 1
+   "kind": 1,
+   "number": 18
   },
   {
-   "code": "09010100",
-   "sex": 1,
-   "kind": 1
+   "code": "09012100",
+   "sex": 0,
+   "kind": 1,
+   "number": 19
   },
   {
-   "code": "09010200",
-   "sex": 1,
-   "kind": 1
+   "code": "09012200",
+   "sex": 0,
+   "kind": 1,
+   "number": 20
   },
   {
-   "code": "09010300",
-   "sex": 1,
-   "kind": 1
+   "code": "09012300",
+   "sex": 0,
+   "kind": 1,
+   "number": 22
   },
   {
-   "code": "09010400",
-   "sex": 1,
-   "kind": 1
+   "code": "09012400",
+   "sex": 0,
+   "kind": 1,
+   "number": 23
   },
   {
-   "code": "09010500",
-   "sex": 1,
-   "kind": 1
+   "code": "09012500",
+   "sex": 0,
+   "kind": 1,
+   "number": 24
   },
   {
-   "code": "09010600",
-   "sex": 1,
-   "kind": 1
+   "code": "09012600",
+   "sex": 0,
+   "kind": 1,
+   "number": 25
   },
   {
-   "code": "09010700",
-   "sex": 1,
-   "kind": 1
+   "code": "09012700",
+   "sex": 0,
+   "kind": 1,
+   "number": 17
   },
   {
-   "code": "09010800",
-   "sex": 1,
-   "kind": 1
+   "code": "09012800",
+   "sex": 0,
+   "kind": 1,
+   "number": 28
   },
   {
-   "code": "09010900",
+   "code": "09012900",
    "sex": 1,
-   "kind": 1
+   "kind": 1,
+   "number": 19
   },
   {
-   "code": "09010A00",
+   "code": "09012A00",
    "sex": 1,
-   "kind": 1
+   "kind": 1,
+   "number": 20
   },
   {
-   "code": "09010B00",
+   "code": "09012B00",
    "sex": 1,
-   "kind": 1
+   "kind": 1,
+   "number": 21
   },
   {
-   "code": "09010C00",
+   "code": "09012C00",
    "sex": 1,
-   "kind": 1
+   "kind": 1,
+   "number": 22
   },
   {
-   "code": "09010D00",
+   "code": "09012D00",
    "sex": 1,
-   "kind": 1
+   "kind": 1,
+   "number": 26
   },
   {
-   "code": "09010E00",
+   "code": "09012E00",
    "sex": 1,
-   "kind": 1
+   "kind": 1,
+   "number": 18
   },
   {
-   "code": "09010F00",
+   "code": "09012F00",
    "sex": 1,
-   "kind": 1
+   "kind": 1,
+   "number": 17
   },
   {
-   "code": "09011000",
+   "code": "09013000",
    "sex": 1,
-   "kind": 1
+   "kind": 1,
+   "number": 37
+  },
+  {
+   "code": "09020000",
+   "sex": 0,
+   "kind": 2,
+   "number": 1
   },
   {
    "code": "09020100",
    "sex": 0,
-   "kind": 2
+   "kind": 2,
+   "number": 2
   },
   {
    "code": "09020200",
    "sex": 0,
-   "kind": 2
+   "kind": 2,
+   "number": 3
   },
   {
    "code": "09020300",
    "sex": 0,
-   "kind": 2
+   "kind": 2,
+   "number": 4
   },
   {
    "code": "09020400",
    "sex": 0,
-   "kind": 2
+   "kind": 2,
+   "number": 5
   },
   {
    "code": "09020500",
    "sex": 0,
-   "kind": 2
+   "kind": 2,
+   "number": 6
   },
   {
    "code": "09020600",
    "sex": 0,
-   "kind": 2
+   "kind": 2,
+   "number": 8
+  },
+  {
+   "code": "09020700",
+   "sex": 0,
+   "kind": 2,
+   "number": 10
   },
   {
    "code": "09020800",
    "sex": 0,
-   "kind": 2
+   "kind": 2,
+   "number": 11
+  },
+  {
+   "code": "09020900",
+   "sex": 0,
+   "kind": 2,
+   "number": 12
   },
   {
    "code": "09020A00",
    "sex": 0,
-   "kind": 2
+   "kind": 2,
+   "number": 13
   },
   {
    "code": "09020B00",
    "sex": 0,
-   "kind": 2
-  },
-  {
-   "code": "09020C00",
-   "sex": 0,
-   "kind": 2
-  },
-  {
-   "code": "09020D00",
-   "sex": 0,
-   "kind": 2
-  },
-  {
-   "code": "09021000",
-   "sex": 0,
-   "kind": 2
-  },
-  {
-   "code": "09020100",
-   "sex": 1,
-   "kind": 2
-  },
-  {
-   "code": "09020200",
-   "sex": 1,
-   "kind": 2
-  },
-  {
-   "code": "09020300",
-   "sex": 1,
-   "kind": 2
-  },
-  {
-   "code": "09020400",
-   "sex": 1,
-   "kind": 2
-  },
-  {
-   "code": "09020500",
-   "sex": 1,
-   "kind": 2
-  },
-  {
-   "code": "09020600",
-   "sex": 1,
-   "kind": 2
-  },
-  {
-   "code": "09020700",
-   "sex": 1,
-   "kind": 2
-  },
-  {
-   "code": "09020900",
-   "sex": 1,
-   "kind": 2
-  },
-  {
-   "code": "09020B00",
-   "sex": 1,
-   "kind": 2
+   "kind": 2,
+   "number": 16
   },
   {
    "code": "09020C00",
    "sex": 1,
-   "kind": 2
+   "kind": 2,
+   "number": 1
   },
   {
    "code": "09020D00",
    "sex": 1,
-   "kind": 2
+   "kind": 2,
+   "number": 2
   },
   {
    "code": "09020E00",
    "sex": 1,
-   "kind": 2
+   "kind": 2,
+   "number": 3
   },
   {
    "code": "09020F00",
    "sex": 1,
-   "kind": 2
+   "kind": 2,
+   "number": 4
+  },
+  {
+   "code": "09021000",
+   "sex": 1,
+   "kind": 2,
+   "number": 5
+  },
+  {
+   "code": "09021100",
+   "sex": 1,
+   "kind": 2,
+   "number": 6
+  },
+  {
+   "code": "09021200",
+   "sex": 1,
+   "kind": 2,
+   "number": 7
+  },
+  {
+   "code": "09021300",
+   "sex": 1,
+   "kind": 2,
+   "number": 9
+  },
+  {
+   "code": "09021400",
+   "sex": 1,
+   "kind": 2,
+   "number": 11
+  },
+  {
+   "code": "09021500",
+   "sex": 1,
+   "kind": 2,
+   "number": 12
+  },
+  {
+   "code": "09021600",
+   "sex": 1,
+   "kind": 2,
+   "number": 13
+  },
+  {
+   "code": "09021700",
+   "sex": 1,
+   "kind": 2,
+   "number": 14
+  },
+  {
+   "code": "09021800",
+   "sex": 1,
+   "kind": 2,
+   "number": 15
+  },
+  {
+   "code": "09021900",
+   "sex": 0,
+   "kind": 2,
+   "number": 18
+  },
+  {
+   "code": "09021A00",
+   "sex": 0,
+   "kind": 2,
+   "number": 19
+  },
+  {
+   "code": "09021B00",
+   "sex": 0,
+   "kind": 2,
+   "number": 20
+  },
+  {
+   "code": "09021C00",
+   "sex": 0,
+   "kind": 2,
+   "number": 22
+  },
+  {
+   "code": "09021D00",
+   "sex": 0,
+   "kind": 2,
+   "number": 23
+  },
+  {
+   "code": "09021E00",
+   "sex": 0,
+   "kind": 2,
+   "number": 25
+  },
+  {
+   "code": "09021F00",
+   "sex": 0,
+   "kind": 2,
+   "number": 17
+  },
+  {
+   "code": "09022000",
+   "sex": 1,
+   "kind": 2,
+   "number": 20
+  },
+  {
+   "code": "09022100",
+   "sex": 1,
+   "kind": 2,
+   "number": 21
+  },
+  {
+   "code": "09022200",
+   "sex": 1,
+   "kind": 2,
+   "number": 22
+  },
+  {
+   "code": "09022300",
+   "sex": 1,
+   "kind": 2,
+   "number": 26
+  },
+  {
+   "code": "09022400",
+   "sex": 1,
+   "kind": 2,
+   "number": 18
+  },
+  {
+   "code": "09022500",
+   "sex": 1,
+   "kind": 2,
+   "number": 17
+  },
+  {
+   "code": "09030000",
+   "sex": 0,
+   "kind": 3,
+   "number": 1
   },
   {
    "code": "09030100",
    "sex": 0,
-   "kind": 3
+   "kind": 3,
+   "number": 2
   },
   {
    "code": "09030200",
    "sex": 0,
-   "kind": 3
+   "kind": 3,
+   "number": 3
   },
   {
    "code": "09030300",
    "sex": 0,
-   "kind": 3
+   "kind": 3,
+   "number": 4
   },
   {
    "code": "09030400",
    "sex": 0,
-   "kind": 3
+   "kind": 3,
+   "number": 5
   },
   {
    "code": "09030500",
    "sex": 0,
-   "kind": 3
+   "kind": 3,
+   "number": 6
   },
   {
    "code": "09030600",
    "sex": 0,
-   "kind": 3
+   "kind": 3,
+   "number": 8
+  },
+  {
+   "code": "09030700",
+   "sex": 0,
+   "kind": 3,
+   "number": 10
   },
   {
    "code": "09030800",
    "sex": 0,
-   "kind": 3
+   "kind": 3,
+   "number": 11
+  },
+  {
+   "code": "09030900",
+   "sex": 0,
+   "kind": 3,
+   "number": 12
   },
   {
    "code": "09030A00",
    "sex": 0,
-   "kind": 3
+   "kind": 3,
+   "number": 13
   },
   {
    "code": "09030B00",
    "sex": 0,
-   "kind": 3
-  },
-  {
-   "code": "09030C00",
-   "sex": 0,
-   "kind": 3
-  },
-  {
-   "code": "09030D00",
-   "sex": 0,
-   "kind": 3
-  },
-  {
-   "code": "09031000",
-   "sex": 0,
-   "kind": 3
-  },
-  {
-   "code": "09030100",
-   "sex": 1,
-   "kind": 3
-  },
-  {
-   "code": "09030200",
-   "sex": 1,
-   "kind": 3
-  },
-  {
-   "code": "09030300",
-   "sex": 1,
-   "kind": 3
-  },
-  {
-   "code": "09030400",
-   "sex": 1,
-   "kind": 3
-  },
-  {
-   "code": "09030500",
-   "sex": 1,
-   "kind": 3
-  },
-  {
-   "code": "09030600",
-   "sex": 1,
-   "kind": 3
-  },
-  {
-   "code": "09030700",
-   "sex": 1,
-   "kind": 3
-  },
-  {
-   "code": "09030900",
-   "sex": 1,
-   "kind": 3
-  },
-  {
-   "code": "09030B00",
-   "sex": 1,
-   "kind": 3
+   "kind": 3,
+   "number": 16
   },
   {
    "code": "09030C00",
    "sex": 1,
-   "kind": 3
+   "kind": 3,
+   "number": 1
   },
   {
    "code": "09030D00",
    "sex": 1,
-   "kind": 3
+   "kind": 3,
+   "number": 2
   },
   {
    "code": "09030E00",
    "sex": 1,
-   "kind": 3
+   "kind": 3,
+   "number": 3
   },
   {
    "code": "09030F00",
    "sex": 1,
-   "kind": 3
+   "kind": 3,
+   "number": 4
+  },
+  {
+   "code": "09031000",
+   "sex": 1,
+   "kind": 3,
+   "number": 5
+  },
+  {
+   "code": "09031100",
+   "sex": 1,
+   "kind": 3,
+   "number": 6
+  },
+  {
+   "code": "09031200",
+   "sex": 1,
+   "kind": 3,
+   "number": 7
+  },
+  {
+   "code": "09031300",
+   "sex": 1,
+   "kind": 3,
+   "number": 9
+  },
+  {
+   "code": "09031400",
+   "sex": 1,
+   "kind": 3,
+   "number": 11
+  },
+  {
+   "code": "09031500",
+   "sex": 1,
+   "kind": 3,
+   "number": 12
+  },
+  {
+   "code": "09031600",
+   "sex": 1,
+   "kind": 3,
+   "number": 13
+  },
+  {
+   "code": "09031700",
+   "sex": 1,
+   "kind": 3,
+   "number": 14
+  },
+  {
+   "code": "09031800",
+   "sex": 1,
+   "kind": 3,
+   "number": 15
+  },
+  {
+   "code": "09031900",
+   "sex": 0,
+   "kind": 3,
+   "number": 18
+  },
+  {
+   "code": "09031A00",
+   "sex": 0,
+   "kind": 3,
+   "number": 19
+  },
+  {
+   "code": "09031B00",
+   "sex": 0,
+   "kind": 3,
+   "number": 20
+  },
+  {
+   "code": "09031C00",
+   "sex": 0,
+   "kind": 3,
+   "number": 22
+  },
+  {
+   "code": "09031D00",
+   "sex": 0,
+   "kind": 3,
+   "number": 23
+  },
+  {
+   "code": "09031E00",
+   "sex": 0,
+   "kind": 3,
+   "number": 25
+  },
+  {
+   "code": "09031F00",
+   "sex": 0,
+   "kind": 3,
+   "number": 17
+  },
+  {
+   "code": "09032000",
+   "sex": 0,
+   "kind": 3,
+   "number": 27
+  },
+  {
+   "code": "09032100",
+   "sex": 1,
+   "kind": 3,
+   "number": 20
+  },
+  {
+   "code": "09032200",
+   "sex": 1,
+   "kind": 3,
+   "number": 21
+  },
+  {
+   "code": "09032300",
+   "sex": 1,
+   "kind": 3,
+   "number": 22
+  },
+  {
+   "code": "09032400",
+   "sex": 1,
+   "kind": 3,
+   "number": 23
+  },
+  {
+   "code": "09032500",
+   "sex": 1,
+   "kind": 3,
+   "number": 25
+  },
+  {
+   "code": "09032600",
+   "sex": 1,
+   "kind": 3,
+   "number": 26
+  },
+  {
+   "code": "09032700",
+   "sex": 1,
+   "kind": 3,
+   "number": 18
+  },
+  {
+   "code": "09032800",
+   "sex": 1,
+   "kind": 3,
+   "number": 17
+  },
+  {
+   "code": "09040000",
+   "sex": 0,
+   "kind": 4,
+   "number": 27
+  },
+  {
+   "code": "09040100",
+   "sex": 1,
+   "kind": 4,
+   "number": 23
+  },
+  {
+   "code": "09040200",
+   "sex": 1,
+   "kind": 4,
+   "number": 25
+  },
+  {
+   "code": "09050000",
+   "sex": 0,
+   "kind": 5,
+   "number": 7
+  },
+  {
+   "code": "09050100",
+   "sex": 0,
+   "kind": 5,
+   "number": 9
+  },
+  {
+   "code": "09050200",
+   "sex": 0,
+   "kind": 5,
+   "number": 14
+  },
+  {
+   "code": "09050300",
+   "sex": 0,
+   "kind": 5,
+   "number": 15
+  },
+  {
+   "code": "09050400",
+   "sex": 1,
+   "kind": 5,
+   "number": 8
+  },
+  {
+   "code": "09050500",
+   "sex": 1,
+   "kind": 5,
+   "number": 10
+  },
+  {
+   "code": "09050600",
+   "sex": 1,
+   "kind": 5,
+   "number": 16
   },
   {
    "code": "09050700",
    "sex": 0,
-   "kind": 5
-  },
-  {
-   "code": "09050900",
-   "sex": 0,
-   "kind": 5
-  },
-  {
-   "code": "09050E00",
-   "sex": 0,
-   "kind": 5
-  },
-  {
-   "code": "09050F00",
-   "sex": 0,
-   "kind": 5
+   "kind": 5,
+   "number": 24
   },
   {
    "code": "09050800",
+   "sex": 0,
+   "kind": 5,
+   "number": 28
+  },
+  {
+   "code": "09050900",
    "sex": 1,
-   "kind": 5
+   "kind": 5,
+   "number": 19
   },
   {
    "code": "09050A00",
    "sex": 1,
-   "kind": 5
+   "kind": 5,
+   "number": 37
   },
   {
-   "code": "09051000",
-   "sex": 1,
-   "kind": 5
-  },
-  {
-   "code": "09061E00",
+   "code": "09060000",
    "sex": 0,
-   "kind": 6
+   "kind": 6,
+   "number": 30
   },
   {
-   "code": "09061F00",
+   "code": "09060100",
    "sex": 0,
-   "kind": 6
+   "kind": 6,
+   "number": 31
   },
   {
-   "code": "09062000",
+   "code": "09060200",
    "sex": 0,
-   "kind": 6
+   "kind": 6,
+   "number": 32
   },
   {
-   "code": "09062100",
+   "code": "09060300",
    "sex": 0,
-   "kind": 6
+   "kind": 6,
+   "number": 33
   },
   {
-   "code": "09061E00",
+   "code": "09060400",
    "sex": 1,
-   "kind": 6
+   "kind": 6,
+   "number": 30
   },
   {
-   "code": "09061F00",
+   "code": "09060500",
    "sex": 1,
-   "kind": 6
+   "kind": 6,
+   "number": 31
   },
   {
-   "code": "09062000",
+   "code": "09060600",
    "sex": 1,
-   "kind": 6
+   "kind": 6,
+   "number": 32
   },
   {
-   "code": "09062100",
+   "code": "09060700",
    "sex": 1,
-   "kind": 6
+   "kind": 6,
+   "number": 33
   },
   {
-   "code": "09062200",
+   "code": "09060800",
    "sex": 1,
-   "kind": 6
+   "kind": 6,
+   "number": 34
   },
   {
-   "code": "09068400",
+   "code": "09060900",
    "sex": 0,
-   "kind": 6
+   "kind": 6,
+   "number": 900
+  },
+  {
+   "code": "09060A00",
+   "sex": 0,
+   "kind": 6,
+   "number": 21
+  },
+  {
+   "code": "09060B00",
+   "sex": 0,
+   "kind": 6,
+   "number": 26
+  },
+  {
+   "code": "09060C00",
+   "sex": 0,
+   "kind": 6,
+   "number": 29
+  },
+  {
+   "code": "09060D00",
+   "sex": 1,
+   "kind": 6,
+   "number": 24
+  },
+  {
+   "code": "09060E00",
+   "sex": 1,
+   "kind": 6,
+   "number": 35
+  },
+  {
+   "code": "09060F00",
+   "sex": 1,
+   "kind": 6,
+   "number": 28
+  },
+  {
+   "code": "09061000",
+   "sex": 1,
+   "kind": 6,
+   "number": 36
   }
  ]
 }

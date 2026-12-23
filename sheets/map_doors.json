@@ -413,6 +413,70 @@
    "clear_flag": 0,
    "purpose": "Kego Clearing's door across the north path, behind the mission counter spot (between it and the clearing): opens as a player gets close, closes again when nobody is near",
    "source": "request 2026-12-11: 'Last position I was in maske it a mission counter and put a door behind me that opens when you get close.' Last spot in Kego Clearing (server.log 02:25:43 0514: (-240.3, 0.18, -612.0) facing 178.5, in the north path facing up it, away from the clearing); added 2026-12-11. cy9100 obj_param row 604 = ob_dxx_sk0_door01 (model 4, Mizuraki's own door); collision.ynr: the path at z -540 runs x -270..-210 (60 wide, middle -240), floor y 2.6; ry 0 = a path running north-south"
+  },
+  {
+   "id": "door-clad-6-north",
+   "place": "clad-6",
+   "pos": [
+    0.1,
+    0.0,
+    -221.0
+   ],
+   "ry": 0.0,
+   "model": 60,
+   "locked": 0,
+   "key": 255,
+   "clear_flag": 0,
+   "purpose": "Clad 6, the big gate at the north end: PSPI's sliding door, opens as a player comes near and closes again",
+   "source": "request 2026-12-20: 'behind each door each door should open when you get close enough too it', then 'There are unique doors inside the maps code itself'; added 2026-12-20. Where: the scene's own door panels (sn_lxx_8000.ynj meshes painted ob_dxx_cg2_door02, their centres and planes), now hidden by the DLC Importer's map merge (dlc_import.json map_merges clad-6-doors); model 60 = obj_param row 660 = the Colony's sliding door ob_dxx_cg0_door01 (from xf_sn_cg0001_00 since 2026-12-21: PSPI's door, model 0 = its row 5079 renumbered 600, never appeared in game)"
+  },
+  {
+   "id": "door-clad-6-west",
+   "place": "clad-6",
+   "pos": [
+    -209.4,
+    0.0,
+    -69.6
+   ],
+   "ry": 72.0,
+   "model": 60,
+   "locked": 0,
+   "key": 255,
+   "clear_flag": 0,
+   "purpose": "Clad 6, the west alcove: PSPI's sliding door, opens as a player comes near and closes again",
+   "source": "request 2026-12-20: 'behind each door each door should open when you get close enough too it', then 'There are unique doors inside the maps code itself'; added 2026-12-20. Where: the scene's own door panels (sn_lxx_8000.ynj meshes painted ob_dxx_cg2_door02, their centres and planes), now hidden by the DLC Importer's map merge (dlc_import.json map_merges clad-6-doors); model 60 = obj_param row 660 = the Colony's sliding door ob_dxx_cg0_door01 (from xf_sn_cg0001_00 since 2026-12-21: PSPI's door, model 0 = its row 5079 renumbered 600, never appeared in game)"
+  },
+  {
+   "id": "door-clad-6-southwest",
+   "place": "clad-6",
+   "pos": [
+    -129.8,
+    0.0,
+    178.6
+   ],
+   "ry": 325.1,
+   "model": 60,
+   "locked": 0,
+   "key": 255,
+   "clear_flag": 0,
+   "purpose": "Clad 6, the southwest alcove: PSPI's sliding door, opens as a player comes near and closes again",
+   "source": "request 2026-12-20: 'behind each door each door should open when you get close enough too it', then 'There are unique doors inside the maps code itself'; added 2026-12-20. Where: the scene's own door panels (sn_lxx_8000.ynj meshes painted ob_dxx_cg2_door02, their centres and planes), now hidden by the DLC Importer's map merge (dlc_import.json map_merges clad-6-doors); model 60 = obj_param row 660 = the Colony's sliding door ob_dxx_cg0_door01 (from xf_sn_cg0001_00 since 2026-12-21: PSPI's door, model 0 = its row 5079 renumbered 600, never appeared in game)"
+  },
+  {
+   "id": "door-clad-6-southeast",
+   "place": "clad-6",
+   "pos": [
+    130.0,
+    0.0,
+    178.1
+   ],
+   "ry": 35.0,
+   "model": 60,
+   "locked": 0,
+   "key": 255,
+   "clear_flag": 0,
+   "purpose": "Clad 6, the southeast alcove: PSPI's sliding door, opens as a player comes near and closes again",
+   "source": "request 2026-12-20: 'behind each door each door should open when you get close enough too it', then 'There are unique doors inside the maps code itself'; added 2026-12-20. Where: the scene's own door panels (sn_lxx_8000.ynj meshes painted ob_dxx_cg2_door02, their centres and planes), now hidden by the DLC Importer's map merge (dlc_import.json map_merges clad-6-doors); model 60 = obj_param row 660 = the Colony's sliding door ob_dxx_cg0_door01 (from xf_sn_cg0001_00 since 2026-12-21: PSPI's door, model 0 = its row 5079 renumbered 600, never appeared in game)"
   }
  ]
 }

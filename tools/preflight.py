@@ -104,6 +104,17 @@ for r in gp['rows']:
     if not re.fullmatch(r'0x[0-9A-Fa-f]{8}', r['address']):
         problems.append('game_patch / %s / address: %s' % (r['id'], r['address']))
     placeholders_ok(r['value'], 'game_patch / %s / value' % r['id'])
+# a row's "original" (optional, hex) must be what the beta has at its address, as many bytes as it writes; no two rows write the same byte (added 2026-12-22)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import patch_check
+problems += patch_check.problems(gp['rows'], patch_check.image())
+_spans = sorted((int(r['address'], 16), int(r['address'], 16) + patch_check.written(r), r['id']) for r in gp['rows']
+                if re.fullmatch(r'0x[0-9A-Fa-f]{8}', r['address']) and patch_check.written(r))
+for (a0, a1, i0), (b0, b1, i1) in zip(_spans, _spans[1:]):
+    if b0 < a1:
+        problems.append('game_patch / %s: writes over %s (%08X)' % (i1, i0, b0))
+if len({r['id'] for r in gp['rows']}) != len(gp['rows']):
+    problems.append('game_patch: two rows share an id')
 
 run = load('run_speed.json')
 check_columns(run, 'run_speed')
@@ -140,7 +151,7 @@ if os.path.exists(os.path.join(SHEETS, 'zones.json')):
     table = {r['track']: r for r in tracks['rows']}
     for r in music['rows']:
         t = table.get(r.get('track'))
-        if t is None or t['file'] != r.get('file') or not t['on_disc']:
+        if t is None or t['file'] != r.get('file') or not (t['on_disc'] or r.get('imported_by') in ('xbox360-full', 'aoti-360')):      # imported_by: a DLC Importer step copies the file (the server plays nothing until it has), 2026-12-21
             problems.append('music / %s: track %s must be a music_tracks row with the same file, on the disc' % (r['id'], r.get('track')))
     for r in z['rows']:
         if not (isinstance(r.get('spawn'), list) and len(r['spawn']) == 3):
@@ -166,6 +177,30 @@ if os.path.exists(os.path.join(SHEETS, 'zones.json')):
         for c in ('pos', 'rot'):
             if not (isinstance(r.get(c), list) and len(r[c]) == 3):
                 problems.append('objects / %s / %s: needs 3 numbers' % (r['id'], c))
+    lobj = load('lobby_objects.json')      # the full game's own lobby objects (added 2026-12-21)
+    check_columns(lobj, 'lobby_objects')
+    for r in lobj['rows']:
+        if r['place'] not in places:
+            problems.append('lobby_objects / %s / place: "%s" is not a zones row' % (r['id'], r['place']))
+        if r['type'] not in (4, 18, 40, 53, 56, 62) or len(r['params']) % 2 or not re.fullmatch('[0-9a-f]*', r['params']):
+            problems.append('lobby_objects / %s: type 4, 18, 40, 53, 56 or 62 and params as hex' % r['id'])
+    lifts = load('lifts.json')      # the Colony's floor lift (added 2026-12-21)
+    check_columns(lifts, 'lifts')
+    if not 0 <= lifts['entry'] <= 255 or any(o['entry'] == lifts['entry'] for o in objects['rows']):
+        problems.append('lifts / entry: 0-255 and not a cube in objects.json')
+    unis = [r['uni'] for r in lifts['rows']]
+    for r in lifts['rows']:
+        if r['place'] not in places:
+            problems.append('lifts / %s / place: "%s" is not a zones row' % (r['id'], r['place']))
+        if r['uni'] in (0, 0x1A, 0x1B, 0xFFFFFFFF) or unis.count(r['uni']) > 1:
+            problems.append('lifts / %s / uni: taken' % r['id'])
+        for c in ('cube', 'arrive'):
+            if not (isinstance(r.get(c), list) and len(r[c]) == 3):
+                problems.append('lifts / %s / %s: needs 3 numbers' % (r['id'], c))
+        if not r.get('network') or sum(1 for q in lifts['rows'] if q.get('network') == r['network']) < 2:
+            problems.append('lifts / %s / network: needs a name shared with another stop' % r['id'])      # added 2026-12-21
+    if len({r['place'] for r in lifts['rows']}) != len(lifts['rows']):
+        problems.append('lifts: one stop a place')
     exits = load('exits.json')
     check_columns(exits, 'exits')
     for r in exits['rows']:
@@ -671,13 +706,13 @@ check_columns(gforms, 'gyaos_forms')
 for b in bosses['rows']:
     if b['style'] not in ('dragon', 'gyaos'):
         problems.append('bosses / %s / style: dragon or gyaos' % b['id'])
-    elif b['style'] == 'dragon' and not any(m['boss'] == b['id'] and m['group'] == 0 for m in moves['rows']):
+    elif b['style'] == 'dragon' and not any(m['boss'] == b.get('moves', b['id']) and m['group'] == 0 for m in moves['rows']):      # moves: whose moves it fights with (2026-12-21)
         problems.append('bosses / %s: no boss_moves in group 0, so it would never attack' % b['id'])
     elif b['style'] == 'gyaos':
-        form = next((f for f in gforms['rows'] if f['boss'] == b['id'] and f['form'] == b['form']), None)
+        form = next((f for f in gforms['rows'] if f['boss'] == b.get('moves', b['id']) and f['form'] == b['form']), None)
         if form is None:
             problems.append('bosses / %s / form: no gyaos_forms row for form %s' % (b['id'], b['form']))
-        elif not any(m['boss'] == b['id'] and m['form'] == b['form'] and m['group'] == form['first_group'] for m in gmoves['rows']):
+        elif not any(m['boss'] == b.get('moves', b['id']) and m['form'] == b['form'] and m['group'] == form['first_group'] for m in gmoves['rows']):
             problems.append('bosses / %s: no gyaos_moves in its first group %s, so it would never attack' % (b['id'], form['first_group']))
         elif len(form['points']) == 0 or any(len(x) != 3 for x in form['points']) or len(form['arena_data']) != 8:
             problems.append('bosses / %s: its gyaos_forms arena needs 8 numbers and points of x, y, z' % b['id'])
@@ -688,8 +723,8 @@ for r in bosses['rows']:
         problems.append('bosses / %s / place: "%s" is not a zones row' % (r['id'], r['place']))
     if not 0 <= r['boss'] <= 10:
         problems.append('bosses / %s / boss: %s is not a row of the boss table (0-10)' % (r['id'], r['boss']))
-    if not -1 <= r['cutscene'] <= 5:
-        problems.append('bosses / %s / cutscene: ypdEvent.ynr has rows 0-5 (-1 for none)' % r['id'])
+    if r['cutscene'] not in (-1, 100, 200):
+        problems.append('bosses / %s / cutscene: a scene id of the beta scene table (100 De Ragan, 200 Onmagoug), or -1 for none' % r['id'])      # 2026-12-21
     if not (0 <= r['save_bit'] < 0x100 or r['save_bit'] == 65535):
         problems.append('bosses / %s / save_bit: under 0x100, 65535 for none' % r['id'])
     for c in ('flag_start', 'flag_defeat', 'flag_end'):
@@ -718,8 +753,12 @@ for r in dressers['rows']:
 suits = load('clothes_suits.json')
 check_columns(suits, 'clothes_suits')
 for r in suits['rows']:
-    if not re.fullmatch(r'09[0-9A-F]{4}00', r['code']) or r['sex'] not in (0, 1) or not 1 <= r['kind'] <= 6:
-        problems.append('clothes_suits / %s %d: code 09TTNN00, sex 0/1, kind 1-6' % (r['code'], r['sex']))
+    if not re.fullmatch(r'09[0-9A-F]{4}00', r['code']) or r['sex'] not in (0, 1) or not 1 <= r['kind'] <= 6 or not 0 <= r.get('number', -1) <= 0xFFFF:
+        problems.append('clothes_suits / %s %d: code 09TTNN00, sex 0/1, kind 1-6, number 0-65535' % (r['code'], r['sex']))
+# one code = one row (NN is the row's position in its type's list, 823E3030; added 2026-12-22)
+_codes = [r['code'] for r in suits['rows']]
+for c in sorted(set(x for x in _codes if _codes.count(x) > 1)):
+    problems.append('clothes_suits / %s: two rows with one code (a code is one row, by position)' % c)
 keys = load('keys.json')
 check_columns(keys, 'keys')
 # The client's key table has fixed kind ranges. Show flags must stay between the fence and box flags.
@@ -757,6 +796,8 @@ for r in load('map_doors.json')['rows']:
         problems.append('map_doors / %s / place: "%s" is not a zones row' % (r['id'], r['place']))
     dfile = next((z['file'] for z in load('zones.json')['rows'] if z['id'] == r['place']), '')
     door_models = (0, 2, 13) + ((4,) if '_cy91' in dfile or '_sk0' in dfile else ())      # obj_param 600 + model; the red-leaf maps (cy9100, sk0101) have 604 ob_dxx_sk0_door01 (added 2026-12-11)
+    if dfile and any(dfile in m['target'] and 'cg0001' in m['pack'] for m in load('dlc_import.json').get('map_merges', [])):
+        door_models += (60,)        # a map the DLC Importer merges with the Colony's objects (xf_sn_cg0001_00): 660 ob_dxx_cg0_door01 (added 2026-12-21)
     if r['model'] not in door_models:
         problems.append('map_doors / %s / model: %s has no row in the map' % (r['id'], r['model']))
 gear = load('starter_gear.json')['rows']
@@ -803,8 +844,12 @@ for r in ls['rows']:
     if r['id'] in seen_ls:
         problems.append('launcher_settings / %s / id: used twice' % r['id'])
     seen_ls.add(r['id'])
-    if r['target'] not in ('xenia', 'xconfig', 'game_option', 'game_code', 'game_code_late', 'remap'):
-        problems.append('launcher_settings / %s / target: "%s" is not xenia, xconfig, game_option, game_code, game_code_late or remap' % (r['id'], r['target']))
+    if r['target'] not in ('xenia', 'xconfig', 'game_option', 'game_code', 'game_code_late', 'remap', 'game_file'):
+        problems.append('launcher_settings / %s / target: "%s" is not xenia, xconfig, game_option, game_code, game_code_late, remap or game_file' % (r['id'], r['target']))
+    # game_file (added 2026-12-22): key = a folder of ready-made copies in the game's DATA (one name, no path), values on / off (gamelauncher/Apply.cs GameFiles)
+    if r['target'] == 'game_file' and (not r['key'].strip() or any(c in r['key'] for c in '/\\:') or r['key'].strip('. ') == ''
+                                       or r['key'].lower().endswith(' backup') or any(v[1] not in ('on', 'off') for v in r['values'])):
+        problems.append('launcher_settings / %s: a game_file key is one folder name in DATA (not a backup folder), its values on / off' % r['id'])
     if r['target'] in ('game_code', 'game_code_late'):
         for v in r['values']:
             for w in str(v[1]).split(';'):
@@ -916,15 +961,48 @@ for r in caps['rows']:
         problems.append('art_caps / %s / bullet_cap: 1 to the highest max_level' % r['id'])
     if not 1 <= r['skill_cap'] <= max(x['max_level'] for x in arts['rows']):
         problems.append('art_caps / %s / skill_cap: from 1 to the highest level in the tables' % r['id'])
+    a = r.get('aoti')      # AOTI's caps (added 2026-12-22): 0 = '--', a cap past an art's max_level works as max_level
+    if not isinstance(a, dict) or sorted(a) != sorted(['skill', 'bullet', 'attack_technic', 'support_technic']) or not all(isinstance(v, int) and 0 <= v <= 50 for v in a.values()):
+        problems.append('art_caps / %s / aoti: skill, bullet, attack_technic, support_technic, each 0 to 50' % r['id'])
+    if not isinstance(r.get('technic_cap'), int) or not 1 <= r['technic_cap'] <= max(x['max_level'] for x in arts['rows']):
+        problems.append('art_caps / %s / technic_cap: 1 to the highest max_level' % r['id'])
 for job in jobs - {r['job'] for r in caps['rows']}:
     problems.append('art_caps: no row for job %d' % job)
+if len({r['job'] for r in caps['rows']}) != len(caps['rows']):
+    problems.append('art_caps: a job has two rows')
+technic_names = {x['name'] for x in arts['rows'] if x['category'] == 'technic'}
+for name in caps.get('support_technics', []):
+    if name not in technic_names:
+        problems.append('art_caps / support_technics: %s is no technic in photon_arts' % name)
 wr = load('weapon_ranks.json')
 check_columns(wr, 'weapon_ranks')
 if len(wr['rows']) > 16:
     problems.append('weapon_ranks: the bag holds 16 classes')
 for r in wr['rows']:
-    if len(r['ranks']) != 25 or not all(0 <= v < 16 for v in r['ranks']):
-        problems.append('weapon_ranks / %s / ranks: 25 numbers from 0 to 15' % r['id'])
+    for key in ('ranks', 'aoti_ranks'):
+        if not isinstance(r.get(key), list) or len(r[key]) != 25 or not all(isinstance(v, int) and 0 <= v < 16 for v in r[key]):
+            problems.append('weapon_ranks / %s / %s: 25 numbers from 0 to 15' % (r['id'], key))
+    if not isinstance(r.get('job'), int) or not 0 <= r['job'] < 16:
+        problems.append('weapon_ranks / %s / job: 0 to 15 (the bag holds 16 classes)' % r['id'])
+# class_rules (added 2026-12-22): which set the server sends and checks; a class's own items must be ones it may hold in hand
+if wr.get('class_rules') not in ('aoti', 'beta'):
+    problems.append('weapon_ranks / class_rules: aoti or beta')
+elif len({r['job'] for r in wr['rows']}) != len(wr['rows']):
+    problems.append('weapon_ranks: a job has two rows')
+else:
+    in_use = {r['job']: r['aoti_ranks' if wr['class_rules'] == 'aoti' else 'ranks'] for r in wr['rows'] if isinstance(r.get('job'), int)}
+    detail_of = {r['item'].lower(): r['detail'] for r in load('item_details.json')['rows']}
+
+    def wields(code, job):      # BagFile.CanWield: the item's class bit (detail +0xC) and the job's rank for its type (detail +0x13)
+        d = detail_of.get(code.lower())
+        if d is None or job not in in_use:
+            return d is None
+        b, family = bytes.fromhex(d), int(code[2:4], 16)
+        return 1 <= family <= 25 and (b[0xC] | b[0xD] << 8) >> job & 1 and in_use[job][family - 1] >= max(b[0x13], 1)
+    for p in picks['rows']:
+        for it in p['items']:
+            if it['item'][:2] == '01' and not wields(it['item'], p['job']):
+                problems.append('class_picks / %s / items: %s (%s) is a weapon %s can not hold under the %s class_rules (weapon_ranks)' % (p['id'], it['name'], it['item'], p['name'], wr['class_rules']))
 details = load('item_details.json')
 check_columns(details, 'item_details')
 known = {r['item'] for r in details['rows']}
@@ -1031,7 +1109,7 @@ for r in shop_items['rows']:
 rd = load('room_data.json')
 check_columns(rd, 'room_data')
 for r in rd['rows']:
-    if r['fill'] not in ('owner-name', 'ff', 'zero', 'mag-name', 'mag-flag', 'mag-text', 'capacity', 'stored-count', 'stored-items', 'mag-meseta', 'mag-form', 'mag-level', 'mag-stats', 'mag-boards'):
+    if r['fill'] not in ('owner-name', 'ff', 'zero', 'mag-name', 'mag-flag', 'mag-text', 'capacity', 'stored-count', 'stored-items', 'mag-meseta', 'mag-form', 'mag-level', 'mag-stats', 'mag-boards', 'room-goods'):
         problems.append('room_data / %s / fill: %s' % (r['id'], r['fill']))
     if r['packet'] not in ('1327', '130A'):
         problems.append('room_data / %s / packet: %s' % (r['id'], r['packet']))
@@ -1042,6 +1120,12 @@ for r in rd['rows']:
         problems.append('room_data / %s / off: outside the tail of %s' % (r['id'], r['packet']))
 if [r['fill'] for r in rd['rows']].count('stored-items') != 1 or [r['fill'] for r in rd['rows']].count('stored-count') != 1:
     problems.append('room_data: one stored-count row and one stored-items row')
+# Your Room's goods (added 2026-12-22): 1327 +0x84, 32 slot bytes, and the place / take back packets (Lobby.RoomGood)
+if [(r['packet'], r['off'], r['size']) for r in rd['rows'] if r['fill'] == 'room-goods'] != [('1327', 0x84, 32)]:
+    problems.append('room_data: one room-goods row, 1327 +0x84, 32 bytes')
+for need in ('130B', '130C'):
+    if need not in {r['cmd'] for r in packets['rows']}:
+        problems.append('room_data: packets.json has no %s row (room goods)' % need)
 
 # The mag's Talk (0.6.213): Your Room's EVENT.p_robo, its topics and the windows they fit in
 mtk = load('mag_talk.json')
@@ -1222,8 +1306,12 @@ check_columns(csh, 'content_share')
 for r in csh['rows']:
     if r['value'] not in (0, 1):
         problems.append('content_share / %s / value: 0 or 1' % r['id'])
-    if r['id'] != 'enabled' and (r['place'] not in ('DATA', 'patches') or any(c in r['file'] for c in '/\:') or '..' in r['file']):
-        problems.append('content_share / %s: place DATA or patches, file a bare file name' % r['id'])
+    # a DATA file may sit in a sub-folder of DATA, written with / (Object/xf_obj_npc.afs, added 2026-12-22): no .., no absolute path, not in a backup folder
+    _csparts = str(r['file']).split('/')
+    if r['id'] != 'enabled' and (r['place'] not in ('DATA', 'patches') or any(c in r['file'] for c in '\\:') or '..' in r['file']
+                                 or (len(_csparts) > 1 and r['place'] != 'DATA') or any(not p_.strip() or p_ in ('.', '..') for p_ in _csparts)
+                                 or any(p_.lower().endswith(' backup') for p_ in _csparts[:-1])):
+        problems.append('content_share / %s: place DATA or patches, file a bare file name (DATA: or a sub-folder path like Object/xf_obj_npc.afs, no .. and not in a backup folder)' % r['id'])
 if len({r['file'].lower() for r in csh['rows']}) != len(csh['rows']):
     problems.append('content_share: a file listed twice')
 mev = load('mag_evolution.json')
@@ -1264,6 +1352,27 @@ if not _mp.get("kit") or not _mp.get("kit_about") or len(_mp["kit"]) > 60 or sum
     problems.append("mag_evolution / party / kit: rows {item (in item_catalog), name, count 1-99, worn (one weapon at most, an 01 code)}, at most 60, and kit_about")
 if not isinstance(_mp.get('swing_reach'), (int, float)) or not 10 <= _mp['swing_reach'] <= 300 or not isinstance(_mp.get('swing_seen_seconds'), int) or not 1 <= _mp['swing_seen_seconds'] <= 120 or not isinstance(_mp.get('swing_min_ms'), int) or not 50 <= _mp['swing_min_ms'] <= 5000 or not _mp.get('swing_about') or not isinstance(_mp.get('swing_spawn_area'), bool):
     problems.append("mag_evolution / party / swing: swing_reach 10-300, swing_seen_seconds 1-120, swing_min_ms 50-5000, swing_spawn_area true or false, and swing_about")
+# the mag in its own form (added 2026-12-22): one row per combat form, the beta's partner npc 42-71 (Chara/Param/Item_p01-p30) in order, a kit the server has numbers for
+_combat_forms = list(range(8, 13)) + list(range(16, 41))
+_detail_lower = {c.lower() for c in detail_codes}
+_pf = _mp.get('forms') or []
+if not _mp.get('forms_about') or not _mp.get('others_about') or [f.get('form') for f in _pf] != _combat_forms \
+        or any(f.get('npc') != 42 + i or f.get('chara') != 'Chara_p%02d' % (i + 1) or not re.match(r'^0x13[0-9A-Fa-f]{2}$', str(f.get('part', ''))) or f.get('build') not in range(256)
+               or not f.get('kit') or len(f['kit']) > 60 or sum(1 for k in f['kit'] if k.get('worn')) != 1
+               or any(str(k.get('item', '')).lower() not in _detail_lower or not k.get('name') or not isinstance(k.get('count'), int) or not 1 <= k['count'] <= 99
+                      or not isinstance(k.get('worn'), bool) or (k['worn'] and not str(k['item']).startswith('01')) for k in f['kit']) for i, f in enumerate(_pf)):
+    problems.append("mag_evolution / party / forms: forms 8-12 and 16-40 in order, npc 42-71 and chara Chara_p01-p30 in order, part 0x13xx, build 0-255, a kit {item (in item_details), name, count 1-99, worn} with one worn 01 weapon; forms_about, others_about")
+# a rod's or wand's technics (added 2026-12-22): links on its worn row only, 8 hex bytes, each button's (number (element - 1) x 10 + kind + 1 of a technic row, level - 1 below 30) or (0, 0)
+_tech_numbers = {(r['family'] - 1) * 10 + r['kind'] + 1 for r in load('photon_arts.json')['rows'] if r.get('category') == 'technic'}
+def _links_ok(k):
+    if 'links' not in k: return True
+    if not k.get('worn') or not re.match(r'^[0-9a-f]{16}$', str(k['links'])): return False
+    b = bytes.fromhex(k['links'])
+    return any(b) and all((b[i] == 0 and b[i + 1] == 0) or (b[i] in _tech_numbers and b[i + 1] < 30) for i in range(0, 8, 2))
+if any(not _links_ok(k) for f in _pf for k in f.get('kit') or []) or (any('links' in k for f in _pf for k in f.get('kit') or []) and not _mp.get('links_about')):
+    problems.append("mag_evolution / party / forms / kit: links only on the worn row, 16 hex digits, each button a technic's number ((element - 1) x 10 + kind + 1, photon_arts) and its level - 1 (below 30), or 0000; and links_about")
+if not isinstance(_mp.get('shot_reach'), (int, float)) or not 10 <= _mp['shot_reach'] <= 1000 or not _mp.get('shot_about'):
+    problems.append("mag_evolution / party: shot_reach 10-1000 and shot_about")
 import base64 as _b64
 try:
     _look = _b64.b64decode(_mp.get('look', ''))
@@ -1349,9 +1458,15 @@ if _tables:
     for a, b in _re.findall(r'\["([^"]+)"\] = "([^"]+)"', _tables.split('Known')[1].split('};')[0]):
         if not any(r['psp'] == a for r in dlc.get('map_tables', [])):
             problems.append('dlc_import / map_tables: %s is converted but has no row' % a)
+# added 2026-12-22: a source marked 'imports' needs a reader in dlcimporter/Program.cs for its platform (the second clause used to repeat the
+# first, so it could never fire); the platforms the importer reads are the ones Program.cs branches on
+_dlc_prog = open(os.path.join(ROOT, 'dlcimporter', 'Program.cs'), encoding='utf-8', errors='replace').read() if 'ROOT' in globals() else ''
+_dlc_reads = set(_re.findall(r'\(string\)src\["platform"\] == "([a-z0-9]+)"', _dlc_prog))
 for r in dlc['sources']:
-    if r['platform'] not in ('psp', 'xbox360', 'pc') or (r['status'] == 'imports' and r['platform'] != 'psp'):
-        problems.append('dlc_import / sources / %s / platform: %s (the importer reads psp so far)' % (r['id'], r['platform']))
+    if r['platform'] not in ('psp', 'xbox360', 'pc'):
+        problems.append('dlc_import / sources / %s / platform: %s (psp, xbox360 or pc)' % (r['id'], r['platform']))
+    elif r['status'] == 'imports' and _dlc_prog and r['platform'] not in _dlc_reads:
+        problems.append('dlc_import / sources / %s / status: imports, but dlcimporter/Program.cs reads no %s source (it reads %s)' % (r['id'], r['platform'], ', '.join(sorted(_dlc_reads)) or 'none'))      # xbox360: dlcimporter/Full360.cs, 2026-12-21; pc: dlcimporter/Pc.cs, 2026-12-22
 
 # the Game Launcher's simulated players (creator 2026-11-16): every cell filled, each row's lookups resolve the way gen.py's sim_resolve makes them
 sim = load('sim_players.json')
@@ -1428,6 +1543,43 @@ for r in packets['rows']:
             problems.append('packets / %s / block_hold_ms: a whole number of ms, at least hold_ms' % r['id'])
         if not r.get('block_hold_source'):
             problems.append('packets / %s / block_hold_source: empty' % r['id'])
+
+# lobby decorations (added 2026-12-22): the client's 16 names in its order (82719BD8), picks naming one of them, the calendar's dates
+ld = load('lobby_decorations.json')
+check_columns(ld, 'lobby_decorations')
+_ld_names = ['party', 'newyear', 'valentine', 'whiteday', 'cherryblossoms', 'easter', 'parumfestival', 'sonic', 'neudaizfestival', 'fireworks',
+             'redleaves', 'halloween', 'moatoobfestival', 'christmas', 'snow', 'wedding']
+if [d.get('name') for d in ld.get('decorations', [])] != _ld_names or [d.get('index') for d in ld['decorations']] != list(range(16)):
+    problems.append('lobby_decorations / decorations: the client\'s 16 names in its order, index 0-15 (82719BD8)')
+_ld_ok = {d['name'] for d in ld.get('decorations', []) if d.get('in_beta') is True}
+for d in ld.get('decorations', []):
+    if d.get('file') != 'Object/xf_ob_%s.nbl' % d.get('name') or not isinstance(d.get('in_beta'), bool) or not isinstance(d.get('aoti'), bool):
+        problems.append('lobby_decorations / decorations / %s: file Object/xf_ob_<name>.nbl (82223C48 loads it), in_beta and aoti true or false' % d.get('name'))
+_ld_data = 'E:/Emulators/Xbox 360/Xenia PSU Private EMU/content/0000000000000000/534507E9/00080000/273E47091D5AA1211C9D63C11D5BC4FCC0DE7D7553/DATA'
+if os.path.isdir(_ld_data):         # this PC's game: a decoration marked in_beta must have its file
+    for d in ld.get('decorations', []):
+        if d.get('in_beta') and not os.path.exists(os.path.join(_ld_data, d['file'])):
+            problems.append('lobby_decorations / decorations / %s: in_beta, but the game\'s DATA lacks %s' % (d['name'], d['file']))
+_ld_ids = set()
+for r in ld['rows']:
+    if r['id'] != 'all' and r['id'] not in lobby_places:
+        problems.append('lobby_decorations / %s: all or a zones.json lobby id' % r['id'])
+    if r['id'] in _ld_ids:
+        problems.append('lobby_decorations / %s: listed twice' % r['id'])
+    _ld_ids.add(r['id'])
+    if r['value'] not in ('none', 'date') and r['value'] not in _ld_ok:
+        problems.append('lobby_decorations / %s / value: none, date or a decoration the beta has (%s)' % (r['id'], ', '.join(sorted(_ld_ok))))
+if 'all' not in _ld_ids:
+    problems.append('lobby_decorations: the all row is missing (none keeps the lobbies as they were)')
+def _ld_day(s):
+    m = re.match(r'^(\d\d)-(\d\d)$', str(s))
+    return (int(m.group(1)), int(m.group(2))) if m and 1 <= int(m.group(1)) <= 12 and 1 <= int(m.group(2)) <= 31 else None
+for c in ld.get('calendar', []):
+    a, b = _ld_day(c.get('from')), _ld_day(c.get('to'))
+    if a is None or b is None or a > b:
+        problems.append('lobby_decorations / calendar %s..%s: MM-DD from and to in one year, from not after to' % (c.get('from'), c.get('to')))
+    if c.get('decoration') not in _ld_ok:
+        problems.append('lobby_decorations / calendar %s: decoration %s is not one the beta has' % (c.get('from'), c.get('decoration')))
 
 # how the server passes messages on (0.6.166): every rule filled with a whole number above 0
 nr = load('net_rules.json')

@@ -28,7 +28,124 @@ namespace GameLauncher
             else ConsoleFile(store, notes);
             GamePatch(store, notes);
             Controller(store, notes);
+            MapCopies(notes);
+            GameFiles(store, notes, emulatorRunning);
             return notes;
+        }
+
+        /// <summary>Where GameFiles keeps the game's own copies, in the game's DATA folder (added 2026-12-22).</summary>
+        public const string GameFileBackup = "Game Launcher backup";
+
+        /// <summary>
+        /// Optional sets of game files (launcher_settings target game_file, added 2026-12-22: the AOTI title subtitle). The key names a folder in
+        /// the game's DATA holding ready-made copies of DATA files (e.g. "AOTI title": ga_title*.nbl with "Ambition of the Illuminus" for
+        /// "World Premiere"). "on" puts each copy in place, keeping the game's own once in DATA\Game Launcher backup\&lt;key&gt;; "off" puts the kept
+        /// copy back. A file that is neither the copy nor the kept one (changed since by something else) is left alone and named. Not while the
+        /// game is open (it has the files loaded).
+        /// </summary>
+        static void GameFiles(Store store, List<string> notes, bool emulatorRunning)
+        {
+            var chosen = Chosen(store, "game_file").ToList();
+            if (chosen.Count == 0) return;
+            string xex = Paths.FindGame();
+            if (xex == null) return;
+            string data = Path.Combine(Path.GetDirectoryName(xex), "DATA");
+            foreach (var (row, value) in chosen)
+            {
+                string set = Path.Combine(data, row.Key), keep = Path.Combine(data, GameFileBackup, row.Key);
+                if (!Directory.Exists(set)) { notes.Add(row.Label + ": the folder DATA\\" + row.Key + " isn't there, so the game's files stay as they are."); continue; }
+                int changed = 0;
+                foreach (string copy in Directory.GetFiles(set))
+                {
+                    string name = Path.GetFileName(copy), live = Path.Combine(data, name), own = Path.Combine(keep, name);
+                    try
+                    {
+                        if (!File.Exists(live)) continue;
+                        bool isCopy = SameBytes(live, copy);
+                        bool want = value == "on" ? !isCopy : isCopy && File.Exists(own);
+                        if (!want) continue;
+                        if (emulatorRunning) { notes.Add(row.Label + ": close the game first; its files change the next time the settings are saved."); break; }
+                        if (value == "on")
+                        {
+                            if (File.Exists(own) && !SameBytes(live, own)) { notes.Add(row.Label + ": " + name + " has changed since its copy was kept, so it was left alone."); continue; }
+                            if (!File.Exists(own)) { Directory.CreateDirectory(keep); File.Copy(live, own); }
+                            File.Copy(copy, live, true);
+                        }
+                        else File.Copy(own, live, true);
+                        changed++;
+                    }
+                    catch (Exception ex) { notes.Add(row.Label + ": couldn't change " + name + " (" + ex.Message + ")."); }
+                }
+                if (changed > 0) notes.Add(row.Label + ": " + (value == "on" ? "put in place " : "put the game's own back in ") + changed + " file(s).");
+            }
+        }
+
+        /// <summary>Two files with the same bytes (the length first). Added 2026-12-22.</summary>
+        static bool SameBytes(string a, string b)
+        {
+            if (new FileInfo(a).Length != new FileInfo(b).Length) return false;
+            return File.ReadAllBytes(a).SequenceEqual(File.ReadAllBytes(b));
+        }
+
+        /// <summary>
+        /// Disc maps the server loads under another area's code (zones.json copy_of, e.g. Clad 6: PSPI's full lobby xf_sn_sn8256_00 as xf_sn_cg8116_00,
+        /// a town where weapons stay away): made beside the original in DATA\Scene (or Scene2) by the DLC Importer's merge (with Clad 6's doors) when
+        /// dev\DLC Importer.exe is there, else copied; made again when its source changes (dst + ".from"). Added 2026-12-20, the source check 2026-12-21.
+        /// </summary>
+        static void MapCopies(List<string> notes)
+        {
+            string xex = Paths.FindGame();
+            if (xex == null) return;
+            string data = Path.Combine(Path.GetDirectoryName(xex), "DATA");
+            foreach (var c in LauncherSettings.MapCopies)
+            {
+                try
+                {
+                    string src = new[] { "Scene", "Scene2" }.Select(f => Path.Combine(data, f, c[0] + ".nbl")).FirstOrDefault(File.Exists);
+                    if (src == null) { notes.Add("The map " + c[0] + " isn't in the game's files, so " + c[1] + " can't be made."); continue; }
+                    string dst = Path.Combine(Path.GetDirectoryName(src), c[1] + ".nbl");
+                    string mark = dst + ".from", had = File.Exists(mark) ? File.ReadAllText(mark).Trim() : null;
+                    string importer = Path.Combine(Paths.GameDir, "dev", "DLC Importer.exe");
+                    string made = c.Length > 2 && c[2] != "" ? c[0] + " " + c[2] : c[0];                   // the source and the stamp of its merge rows
+                    if (File.Exists(dst) && had == made) continue;                                          // made from this source by the DLC Importer's merge as it is now
+                    if (File.Exists(dst) && had == "copy " + c[0] && !File.Exists(importer)) continue;      // a plain copy, and no importer to do better
+                    if (File.Exists(importer) && Merge(importer, Path.GetDirectoryName(data), dst))
+                    {
+                        File.WriteAllText(mark, made);
+                        notes.Add("Made " + c[1] + ".nbl from " + c[0] + ".nbl with the DLC Importer (its doors added).");
+                        continue;
+                    }
+                    File.Copy(src, dst, true);
+                    File.WriteAllText(mark, "copy " + c[0]);
+                    notes.Add("Made " + c[1] + ".nbl from " + c[0] + ".nbl.");
+                }
+                catch (Exception ex) { notes.Add("Couldn't make " + c[1] + ".nbl: " + ex.Message); }
+            }
+        }
+
+        /// <summary>
+        /// Runs the DLC Importer's map merges (dlc_import.json map_merges) on the game's content folder, hidden, up to two minutes; true when it
+        /// wrote dst. A copy is remembered in dst + ".from" (the source's name and gen.py's stamp of its dlc_import.json map_merges rows), so a changed source or merge row makes it again. Added 2026-12-21.
+        /// </summary>
+        static bool Merge(string importer, string content, string dst)
+        {
+            try
+            {
+                var start = DateTime.UtcNow.AddSeconds(-2);
+                var psi = new System.Diagnostics.ProcessStartInfo(importer, "pspi \"" + content + "\" --map-merges")
+                {
+                    UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardInput = true,
+                    WorkingDirectory = Path.GetDirectoryName(importer)
+                };
+                using (var p = System.Diagnostics.Process.Start(psi))
+                {
+                    p.StandardInput.Close();
+                    p.StandardOutput.ReadToEnd();
+                    if (!p.WaitForExit(120000)) { try { p.Kill(); } catch { } return false; }
+                }
+                return File.Exists(dst) && File.GetLastWriteTimeUtc(dst) >= start;
+            }
+            catch { return false; }
         }
 
         static IEnumerable<(Setting row, string value)> Chosen(Store store, string target)

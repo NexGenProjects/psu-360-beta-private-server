@@ -118,6 +118,26 @@
       "source": "the emulator's own settings file xenia-canary-netplay.config.toml in the game folder (its comment for this key)"
     },
     {
+      "id": "aoti-title",
+      "tab": "Display",
+      "label": "Title screen subtitle",
+      "kind": "choice",
+      "target": "game_file",
+      "key": "AOTI title",
+      "values": [
+        [
+          "World Premiere (the beta's own)",
+          "off"
+        ],
+        [
+          "Ambition of the Illuminus (AOTI 360)",
+          "on"
+        ]
+      ],
+      "purpose": "The words under the title screen's logo. 'Ambition of the Illuminus' puts the copies of ga_title*.nbl in DATA/AOTI title in place (AOTI 360's subtitle drawn into the beta's subtitle picture); 'World Premiere' puts the game's own back from DATA/Game Launcher backup/AOTI title. Only this PC's look: the files are never shared with joiners' live title",
+      "source": "request 2026-12-22 'Work on additional things to import' (AOTI 360's title, opt-in, off unless chosen); ~/psu-work/items/screens/title_logo.py makes the copies: ad_title_select01.xvr's three World Premiere bands (glow, plain, plaque) redrawn from AOTI 360's ga_title_w*.nbl lines, every other byte as the beta's"
+    },
+    {
       "id": "render-scale",
       "tab": "Graphics",
       "label": "Render resolution",

@@ -27,6 +27,8 @@ namespace NpcViewer
             var d = (byte[])f.Bytes.Clone();
             foreach (var p in f.Ptrs) BitConverter.GetBytes(p.Value).CopyTo(d, p.Key);         // pointers as offsets in this file
             string id = Encoding.ASCII.GetString(d, 0, 4);
+            bool pc = id[1] == 'X';
+            if (id == "NXMO" || id == "NXMA" || id == "NXNN") id = "NU" + id.Substring(2);      // the PC's: the same layouts (Pc.cs, added 2026-12-22)
             if (id != "NUMO" && id != "NUMA" && id != "NUNN") throw new Exception("not a motion or name list (" + id + ")");
             int n4 = d.Length / 4;
             var how = new byte[n4];                  // 0: reverse the 32-bit number; 1: leave; 2: two 16-bit numbers
@@ -52,7 +54,8 @@ namespace NpcViewer
                     uint type = (uint)I(d, s);
                     // a material motion's track names its material as two 16-bit numbers {material, layer}: the beta's own sn1200 0000.ynv has 00 15 00 00
                     // (material 21 of 39), where reversing the PSP's word as one number gave 00 00 00 0d (material 0; 2026-11-20, sn7005 0504.ynv)
-                    if (id == "NUMA") Mark(how, s + 8, 2);
+                    // the PC's (NXMA): {material, layer} only on texture-layer tracks (type bits 0x1C00000), else one 32-bit number, as the 360's (added 2026-12-22)
+                    if (id == "NUMA" && (!pc || (type & 0x1C00000) != 0)) Mark(how, s + 8, 2);
                     int nKey = I(d, s + 28), size = I(d, s + 32), keys = I(d, s + 36);
                     bool frame16 = (type & 2) != 0, value16 = (type & 0x10) != 0;
                     if (!frame16 && !value16) continue;

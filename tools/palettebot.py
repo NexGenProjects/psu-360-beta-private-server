@@ -12,7 +12,21 @@ XUID = 'feedfacecafe%04x' % (int(time.time() * 17) & 0xFFFF)
 REPEATER, REPEATER_ID = 0x01170300, 0x7102
 
 
-def saved():
+def saved(ready=lambda a: True):
+    """The account file once the server's background save (every SaveWriteSeconds, 3) has written it and ready(it) holds, up to 10 s;
+    1 s was too soon. Added 2026-12-22."""
+    acc = None
+    for _ in range(40):
+        time.sleep(0.25)
+        try:
+            acc = json.loads(open(path, encoding='utf-8-sig').read())
+        except (OSError, ValueError):       # not written yet, or caught mid-write
+            continue
+        if ready(acc):
+            break
+    time.sleep(0.5)
+    if acc is None:
+        raise SystemExit('no account file ' + path + ': run against a test server with json storage (mongo_uri empty)')
     return json.loads(open(path, encoding='utf-8-sig').read())
 
 
@@ -55,7 +69,7 @@ p = until(g, '0105')
 g.sendall(packet(3, 4, 80))
 g.close()
 time.sleep(1)
-left = rows_of(saved()['Characters'][0]['Palette'], REPEATER_ID)
+left = rows_of(saved(lambda a: not rows_of(a['Characters'][0]['Palette'], REPEATER_ID))['Characters'][0]['Palette'], REPEATER_ID)
 print('taken off: saved on', left or 'no row')
 if left:
     raise SystemExit('the saved palette still holds the Repeater')
@@ -68,7 +82,7 @@ until(g, '0105')
 g.sendall(packet(3, 4, 80))
 g.close()
 time.sleep(1)
-now = rows_of(saved()['Characters'][0]['Palette'], REPEATER_ID)
+now = rows_of(saved(lambda a: rows_of(a['Characters'][0]['Palette'], REPEATER_ID))['Characters'][0]['Palette'], REPEATER_ID)
 print('put on row 2: saved on', now)
 if now != [(1, 1)]:
     raise SystemExit('the Repeater should be on row 2, left hand')

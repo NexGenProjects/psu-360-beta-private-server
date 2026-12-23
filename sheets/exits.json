@@ -673,6 +673,406 @@
    "dir": 74.7,
    "purpose": "The south end of that corridor, behind where players arrive: back to 2F, 30 behind the warp spot (outside its circle), facing away from it",
    "source": "request 2026-12-13: 'Last position im in make it warp to this: xf_sn_cg0101_00 at x 2001.0, y 24.0, z 126.1, facing 182' (as Parum Shop Row, 0.6.253). EMMY's last spot (server.log 16:04:37 0514): colony-2 (-203.4, 80, -1499.7) facing 254.7 (cg0002 floor y 80); cg0101 collision: a corridor x 1985..2015 from z 100 to about 190, floor y 0, opening into a room at z 60 (24 = eye height); added 2026-12-13; cg0002 floor y 80 at (-174.5, -1491.8)"
+  },
+  {
+   "id": "extra-dagora-shops-to-dagora-1-0",
+   "place": "dagora-shops",
+   "at": [
+    2000.0,
+    0.0,
+    179.0
+   ],
+   "radius": 25.0,
+   "low": -15.0,
+   "to": "dagora-1",
+   "arrive": [
+    408.0,
+    30.0,
+    -236.0
+   ],
+   "dir": 300.0,
+   "purpose": "Extra Mode's door 0 in Dagora City: Shopping District (xf_sn_cz0100_00) to Dagora City, arriving at its entrance 5",
+   "source": "request 2026-12-21 (Extra Mode); quest 13001 warp (5, 100, door 0) -> (5, 1, entry 5); tools/extra_mode.py"
+  },
+  {
+   "id": "extra-neudaiz-1-to-neudaiz-guardians-1",
+   "place": "neudaiz-1",
+   "at": [
+    24.0,
+    -10.0,
+    480.0
+   ],
+   "radius": 25.0,
+   "low": -25.0,
+   "to": "neudaiz-guardians",
+   "arrive": [
+    0.0,
+    0.7,
+    295.0
+   ],
+   "dir": 180.0,
+   "purpose": "Extra Mode's door 1 in Neudaiz (xf_sn_cy0001_00) to GUARDIANS Ohtoku Branch, arriving at its entrance 0",
+   "source": "request 2026-12-21 (Extra Mode); quest 13001 warp (4, 1, door 1) -> (4, 3, entry 0); tools/extra_mode.py"
+  },
+  {
+   "id": "extra-dagora-tenora-to-dagora-1-0",
+   "place": "dagora-tenora",
+   "at": [
+    0.0,
+    0.0,
+    370.0
+   ],
+   "radius": 25.0,
+   "low": -15.0,
+   "to": "dagora-1",
+   "arrive": [
+    345.0,
+    40.0,
+    230.0
+   ],
+   "dir": 225.0,
+   "purpose": "Extra Mode's door 0 in TENORA WORKS Shop (xf_sn_cz0200_00) to Dagora City, arriving at its entrance 4",
+   "source": "request 2026-12-21 (Extra Mode); quest 13001 warp (5, 200, door 0) -> (5, 1, entry 4); tools/extra_mode.py"
+  },
+  {
+   "id": "extra-dagora-pub-to-dagora-1-0",
+   "place": "dagora-pub",
+   "at": [
+    0.0,
+    0.0,
+    65.0
+   ],
+   "radius": 25.0,
+   "low": -15.0,
+   "to": "dagora-1",
+   "arrive": [
+    -560.0,
+    20.0,
+    350.0
+   ],
+   "dir": 146.0,
+   "purpose": "Extra Mode's door 0 in Gawik's Pub (xf_sn_cz0101_00) to Dagora City, arriving at its entrance 3",
+   "source": "request 2026-12-21 (Extra Mode); quest 13001 warp (5, 101, door 0) -> (5, 1, entry 3); tools/extra_mode.py"
+  },
+  {
+   "id": "extra-dagora-1-to-dagora-shops-7",
+   "place": "dagora-1",
+   "at": [
+    550.0,
+    30.0,
+    0.0
+   ],
+   "radius": 25.0,
+   "low": 15.0,
+   "to": "dagora-shops",
+   "arrive": [
+    -2000.0,
+    0.0,
+    110.0
+   ],
+   "dir": 180.0,
+   "purpose": "Extra Mode's door 7 in Dagora City (xf_sn_cz0001_00) to Dagora City: Shopping District, arriving at its entrance 2",
+   "source": "request 2026-12-21 (Extra Mode); quest 13001 warp (5, 1, door 7) -> (5, 100, entry 2); tools/extra_mode.py"
+  },
+  {
+   "id": "extra-neudaiz-1-to-neudaiz-shops-3",
+   "place": "neudaiz-1",
+   "at": [
+    24.0,
+    -8.8,
+    -480.0
+   ],
+   "radius": 25.0,
+   "low": -23.8,
+   "to": "neudaiz-shops",
+   "arrive": [
+    -1000.0,
+    0.0,
+    80.0
+   ],
+   "dir": 180.0,
+   "purpose": "Extra Mode's door 3 in Neudaiz (xf_sn_cy0001_00) to Ohtoku City: Shopping District, arriving at its entrance 0",
+   "source": "request 2026-12-21 (Extra Mode); quest 13001 warp (4, 1, door 3) -> (4, 100, entry 0); tools/extra_mode.py"
+  },
+  {
+   "id": "extra-colony-3-to-colony-3-east-2",
+   "place": "colony-3",
+   "at": [
+    370.0,
+    180.0,
+    -1160.0
+   ],
+   "radius": 25.0,
+   "low": 165.0,
+   "to": "colony-3-east",
+   "arrive": [
+    2000.0,
+    0.0,
+    70.0
+   ],
+   "dir": 180.0,
+   "purpose": "Extra Mode's door 2 in Clyez City 3F (xf_sn_cg0003_00) to Clyez City 3F East Shopping Area, arriving at its entrance 0",
+   "source": "request 2026-12-21 (Extra Mode); quest 13001 warp (2, 3, door 2) -> (2, 102, entry 0); tools/extra_mode.py"
+  },
+  {
+   "id": "extra-neudaiz-shops-to-neudaiz-1-0",
+   "place": "neudaiz-shops",
+   "at": [
+    -1000.0,
+    0.0,
+    170.0
+   ],
+   "radius": 25.0,
+   "low": -15.0,
+   "to": "neudaiz-1",
+   "arrive": [
+    100.0,
+    0.2,
+    -480.0
+   ],
+   "dir": 90.0,
+   "purpose": "Extra Mode's door 0 in Ohtoku City: Shopping District (xf_sn_cy0100_00) to Neudaiz, arriving at its entrance 3",
+   "source": "request 2026-12-21 (Extra Mode); quest 13001 warp (4, 100, door 0) -> (4, 1, entry 3); tools/extra_mode.py"
+  },
+  {
+   "id": "extra-dagora-1-to-dagora-pub-3",
+   "place": "dagora-1",
+   "at": [
+    -680.0,
+    10.0,
+    356.0
+   ],
+   "radius": 25.0,
+   "low": -5.0,
+   "to": "dagora-pub",
+   "arrive": [
+    0.0,
+    0.0,
+    10.0
+   ],
+   "dir": 180.0,
+   "purpose": "Extra Mode's door 3 in Dagora City (xf_sn_cz0001_00) to Gawik's Pub, arriving at its entrance 0",
+   "source": "request 2026-12-21 (Extra Mode); quest 13001 warp (5, 1, door 3) -> (5, 101, entry 0); tools/extra_mode.py"
+  },
+  {
+   "id": "extra-dagora-1-to-dagora-tenora-4",
+   "place": "dagora-1",
+   "at": [
+    440.0,
+    40.0,
+    322.0
+   ],
+   "radius": 25.0,
+   "low": 25.0,
+   "to": "dagora-tenora",
+   "arrive": [
+    0.0,
+    0.0,
+    260.0
+   ],
+   "dir": 180.0,
+   "purpose": "Extra Mode's door 4 in Dagora City (xf_sn_cz0001_00) to TENORA WORKS Shop, arriving at its entrance 0",
+   "source": "request 2026-12-21 (Extra Mode); quest 13001 warp (5, 1, door 4) -> (5, 200, entry 0); tools/extra_mode.py"
+  },
+  {
+   "id": "extra-parum-3-to-parum-guardians-1",
+   "place": "parum-3",
+   "at": [
+    0.0,
+    0.0,
+    -450.0
+   ],
+   "radius": 25.0,
+   "low": -15.0,
+   "to": "parum-guardians",
+   "arrive": [
+    0.0,
+    0.0,
+    265.0
+   ],
+   "dir": 180.0,
+   "purpose": "Extra Mode's door 1 in Parum Flyer Base (xf_sn_cx0003_00) to GUARDIANS Holtes Branch, arriving at its entrance 0",
+   "source": "request 2026-12-21 (Extra Mode); quest 13001 warp (3, 3, door 1) -> (3, 4, entry 0); tools/extra_mode.py"
+  },
+  {
+   "id": "extra-parum-guardians-to-parum-3-0",
+   "place": "parum-guardians",
+   "at": [
+    0.0,
+    0.0,
+    345.0
+   ],
+   "radius": 25.0,
+   "low": -15.0,
+   "to": "parum-3",
+   "arrive": [
+    0.0,
+    0.0,
+    -340.0
+   ],
+   "dir": 0.0,
+   "purpose": "Extra Mode's door 0 in GUARDIANS Holtes Branch (xf_sn_cx0004_00) to Parum Flyer Base, arriving at its entrance 1",
+   "source": "request 2026-12-21 (Extra Mode); quest 13001 warp (3, 4, door 0) -> (3, 3, entry 1); tools/extra_mode.py"
+  },
+  {
+   "id": "extra-colony-president-to-colony-5-0",
+   "place": "colony-president",
+   "at": [
+    -15.0,
+    0.0,
+    -50.0
+   ],
+   "radius": 25.0,
+   "low": -15.0,
+   "to": "colony-5",
+   "arrive": [
+    0.0,
+    30.0,
+    -230.0
+   ],
+   "dir": 0.0,
+   "purpose": "Extra Mode's door 0 in GUARDIANS President's Office (xf_sn_cg0301_00) to Guardians Colony 5, arriving at its entrance 1",
+   "source": "request 2026-12-21 (Extra Mode); quest 13001 warp (2, 301, door 0) -> (2, 5, entry 1); tools/extra_mode.py"
+  },
+  {
+   "id": "extra-dagora-1-to-dagora-guardians-1",
+   "place": "dagora-1",
+   "at": [
+    -649.0,
+    20.0,
+    -420.0
+   ],
+   "radius": 25.0,
+   "low": 5.0,
+   "to": "dagora-guardians",
+   "arrive": [
+    0.0,
+    0.0,
+    295.0
+   ],
+   "dir": 180.0,
+   "purpose": "Extra Mode's door 1 in Dagora City (xf_sn_cz0001_00) to GUARDIANS Dagora Branch, arriving at its entrance 0",
+   "source": "request 2026-12-21 (Extra Mode); quest 13001 warp (5, 1, door 1) -> (5, 2, entry 0); tools/extra_mode.py"
+  },
+  {
+   "id": "extra-colony-3-east-to-colony-3-1",
+   "place": "colony-3-east",
+   "at": [
+    0.0,
+    0.0,
+    115.0
+   ],
+   "radius": 25.0,
+   "low": -15.0,
+   "to": "colony-3",
+   "arrive": [
+    300.0,
+    180.0,
+    -1290.0
+   ],
+   "dir": 270.0,
+   "purpose": "Extra Mode's door 1 in Clyez City 3F East Shopping Area (xf_sn_cg0102_00) to Clyez City 3F, arriving at its entrance 3",
+   "source": "request 2026-12-21 (Extra Mode); quest 13001 warp (2, 102, door 1) -> (2, 3, entry 3); tools/extra_mode.py"
+  },
+  {
+   "id": "extra-colony-3-to-colony-3-lounge-5",
+   "place": "colony-3",
+   "at": [
+    -330.0,
+    180.0,
+    -1090.0
+   ],
+   "radius": 25.0,
+   "low": 165.0,
+   "to": "colony-3-lounge",
+   "arrive": [
+    -535.0,
+    180.0,
+    -1090.0
+   ],
+   "dir": 220.0,
+   "purpose": "Extra Mode's door 5 in Clyez City 3F (xf_sn_cg0003_00) to Clyez City 3F Lounge, arriving at its entrance 0",
+   "source": "request 2026-12-21 (Extra Mode); quest 13001 warp (2, 3, door 5) -> (2, 103, entry 0); tools/extra_mode.py"
+  },
+  {
+   "id": "extra-colony-3-lounge-to-colony-3-0",
+   "place": "colony-3-lounge",
+   "at": [
+    -450.0,
+    180.0,
+    -1090.0
+   ],
+   "radius": 25.0,
+   "low": 165.0,
+   "to": "colony-3",
+   "arrive": [
+    -240.0,
+    180.0,
+    -1090.0
+   ],
+   "dir": 90.0,
+   "purpose": "Extra Mode's door 0 in Clyez City 3F Lounge (xf_sn_cg0103_00) to Clyez City 3F, arriving at its entrance 5",
+   "source": "request 2026-12-21 (Extra Mode); quest 13001 warp (2, 103, door 0) -> (2, 3, entry 5); tools/extra_mode.py"
+  },
+  {
+   "id": "moatoob-door",
+   "place": "colony-4",
+   "at": [
+    -480.0,
+    280.0,
+    -1490.0
+   ],
+   "radius": 50.0,
+   "low": 260.0,
+   "to": "dagora-1",
+   "arrive": [
+    0.0,
+    0.0,
+    -480.0
+   ],
+   "dir": 0.0,
+   "purpose": "The spaceport's Moatoob gate (4th floor west, between the Parum and Neudaiz gates) to Dagora City, at its entrance 0",
+   "source": "request 2026-12-21 (Extra Mode); cg0004's gate posts at x -374, z -1050 / -1490 / -1930; tools/extra_mode.py"
+  },
+  {
+   "id": "moatoob-back",
+   "place": "dagora-1",
+   "at": [
+    0.0,
+    0.0,
+    -590.0
+   ],
+   "radius": 40.0,
+   "low": -15.0,
+   "to": "colony-4",
+   "arrive": [
+    -320.0,
+    280.0,
+    -1490.0
+   ],
+   "dir": 90.0,
+   "purpose": "Dagora City's spaceport door (Extra Mode's door 0, to the travel screen) back to the Colony's 4th floor, by the Moatoob gate",
+   "source": "request 2026-12-21 (Extra Mode); quest 13001 warp (5, 1, door 0) -> travel screen; tools/extra_mode.py"
+  },
+  {
+   "id": "online-grd-ds-clyez-cg0110-to-colony-5-0",
+   "place": "online-grd-ds-clyez-cg0110",
+   "at": [
+    0.0,
+    0.0,
+    140.0
+   ],
+   "radius": 25.0,
+   "low": -15.0,
+   "to": "colony-5",
+   "arrive": [
+    0.0,
+    30.0,
+    -230.0
+   ],
+   "dir": 0.0,
+   "purpose": "The online lobby's door 0 in GRD-DS - Clyez (cg0110) to Guardians Colony 5, arriving at its entrance 1",
+   "source": "request 2026-12-22 (online lobbies); quest 1100000 warp (map 110 door 0) -> (map 5 entry 1); tools/online_lobbies.py"
   }
  ],
  "leave_notice_ms": 0,

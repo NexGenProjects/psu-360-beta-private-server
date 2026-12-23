@@ -81,6 +81,7 @@ def mission_blocks(q, stand_in, notes):
                 return starts[n]['pos'], starts[n].get('facing', 0.0)
             return None, 0.0
 
+        boss = any(o['kind'] == 'boss_gate' for o in objs)      # known before the doors (the end door may come after the boss), 2026-12-21
         kinds_here = set()
         for ex in b.get('exits', []):
             to = ex['to']
@@ -149,7 +150,6 @@ def mission_blocks(q, stand_in, notes):
             elif o['kind'] == 'box' and len(blk['boxes']) < 256:
                 prm = o['params']
                 blk['boxes'].append(dict(xyz(o['pos']), facing=round(o['rot'][1], 1), hits=clamp(prm.get('hits', 1) or 1, 1, 9), dropType=(prm.get('box_type') or 0) % 2))
-        boss = any(o['kind'] == 'boss_gate' for o in objs)
         # enemy groups: every wave's enemies as rows, at most 10 a row and 30 a group
         n = 0
         for g in v.get('enemies', []):

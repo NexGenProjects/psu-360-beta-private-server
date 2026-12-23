@@ -1,10 +1,12 @@
 {
  "sheet": "weapon_ranks",
- "about": "The highest rank of each weapon a class may use. One row = one class (job byte +0x42 of the character block: 0 Hunter). ranks: 25 numbers, one per weapon family, family 1 first (9 Saber, 20 Handgun), 0 = can't use it. Generated into Zones.WeaponRanks and sent in 0A0A at +0x22F8 as 8 rows of 25 bytes, two classes to a byte (82213168 reads the low half, then the high half). All zero and every weapon is refused with Cannot equip: Type.",
+ "about": "The highest rank of each weapon a class may use. One row = one class (job byte +0x42 of the character block: 0 Hunter). ranks: 25 numbers, one per weapon family, family 1 first (9 Saber, 20 Handgun), 0 = can't use it. Generated into Zones.WeaponRanks and sent in 0A0A at +0x22F8 as 8 rows of 25 bytes, two classes to a byte (82213168 reads the low half, then the high half). All zero and every weapon is refused with Cannot equip: Type. class_rules (added 2026-12-22) picks the class rules the server sends and checks itself (BagFile.CanWield, the bag's usableBy, the type clerk, the dev list dev/Class Rules.json) and, with art_caps.json, the art level caps: 'aoti' = aoti_ranks, PSU AOTI's (1 C, 2 B, 3 A, 4 S), from an AOTI-era 0A0A the old community server kept (tools/aoti_class_rules.py fills aoti_ranks for every row, so run it again after adding a class); 'beta' = ranks, the beta's own itemWeaponEquipData.ynr. A character holding a weapon its type can no longer use keeps it in hand (the game checks only when equipping) and is told at login; once taken off, the game refuses it with Cannot equip: Type.",
+ "class_rules": "aoti",
  "columns": [
   "id",
   "job",
   "ranks",
+  "aoti_ranks",
   "source"
  ],
  "rows": [
@@ -38,7 +40,34 @@
     0,
     2
    ],
-   "source": "itemWeaponEquipData.ynr"
+   "aoti_ranks": [
+    2,
+    2,
+    2,
+    0,
+    0,
+    2,
+    2,
+    0,
+    2,
+    2,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "source": "itemWeaponEquipData.ynr | aoti_ranks: AOTI-era 0A0A +0x22F8 kept by the old community server (GameServer-R z_MyCharData.cs ForcePacket0A0A03 and three more captures of two users, all the same; ServerParser.cs's capture of a third user differs only in Double Saber: Guntecher and Wartecher 0); tools/aoti_class_rules.py"
   },
   {
    "id": "job-1",
@@ -70,7 +99,34 @@
     0,
     2
    ],
-   "source": "itemWeaponEquipData.ynr"
+   "aoti_ranks": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    1,
+    0,
+    0,
+    0,
+    2,
+    2,
+    0,
+    2,
+    0,
+    2,
+    2,
+    0,
+    0,
+    2,
+    0,
+    0
+   ],
+   "source": "itemWeaponEquipData.ynr | aoti_ranks: AOTI-era 0A0A +0x22F8 kept by the old community server (GameServer-R z_MyCharData.cs ForcePacket0A0A03 and three more captures of two users, all the same; ServerParser.cs's capture of a third user differs only in Double Saber: Guntecher and Wartecher 0); tools/aoti_class_rules.py"
   },
   {
    "id": "job-2",
@@ -102,7 +158,34 @@
     4,
     4
    ],
-   "source": "itemWeaponEquipData.ynr"
+   "aoti_ranks": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    2,
+    0,
+    2,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    1,
+    2,
+    2
+   ],
+   "source": "itemWeaponEquipData.ynr | aoti_ranks: AOTI-era 0A0A +0x22F8 kept by the old community server (GameServer-R z_MyCharData.cs ForcePacket0A0A03 and three more captures of two users, all the same; ServerParser.cs's capture of a third user differs only in Double Saber: Guntecher and Wartecher 0); tools/aoti_class_rules.py"
   },
   {
    "id": "job-3",
@@ -134,7 +217,34 @@
     0,
     0
    ],
-   "source": "itemWeaponEquipData.ynr"
+   "aoti_ranks": [
+    3,
+    3,
+    3,
+    4,
+    0,
+    4,
+    4,
+    3,
+    4,
+    4,
+    3,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    4,
+    3,
+    0,
+    4,
+    0,
+    0
+   ],
+   "source": "itemWeaponEquipData.ynr | aoti_ranks: AOTI-era 0A0A +0x22F8 kept by the old community server (GameServer-R z_MyCharData.cs ForcePacket0A0A03 and three more captures of two users, all the same; ServerParser.cs's capture of a third user differs only in Double Saber: Guntecher and Wartecher 0); tools/aoti_class_rules.py"
   },
   {
    "id": "job-4",
@@ -166,7 +276,34 @@
     3,
     3
    ],
-   "source": "itemWeaponEquipData.ynr"
+   "aoti_ranks": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    0,
+    0,
+    0,
+    3,
+    3,
+    4,
+    0,
+    3,
+    4,
+    4,
+    4,
+    3,
+    4,
+    0,
+    4
+   ],
+   "source": "itemWeaponEquipData.ynr | aoti_ranks: AOTI-era 0A0A +0x22F8 kept by the old community server (GameServer-R z_MyCharData.cs ForcePacket0A0A03 and three more captures of two users, all the same; ServerParser.cs's capture of a third user differs only in Double Saber: Guntecher and Wartecher 0); tools/aoti_class_rules.py"
   },
   {
    "id": "job-5",
@@ -198,7 +335,34 @@
     4,
     4
    ],
-   "source": "itemWeaponEquipData.ynr"
+   "aoti_ranks": [
+    3,
+    4,
+    3,
+    3,
+    0,
+    3,
+    4,
+    4,
+    3,
+    4,
+    3,
+    3,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    3,
+    0,
+    3,
+    0,
+    0,
+    4
+   ],
+   "source": "itemWeaponEquipData.ynr | aoti_ranks: AOTI-era 0A0A +0x22F8 kept by the old community server (GameServer-R z_MyCharData.cs ForcePacket0A0A03 and three more captures of two users, all the same; ServerParser.cs's capture of a third user differs only in Double Saber: Guntecher and Wartecher 0); tools/aoti_class_rules.py"
   },
   {
    "id": "job-6",
@@ -230,7 +394,34 @@
     0,
     0
    ],
-   "source": "itemWeaponEquipData.ynr"
+   "aoti_ranks": [
+    4,
+    4,
+    4,
+    0,
+    4,
+    4,
+    3,
+    4,
+    4,
+    3,
+    4,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "source": "itemWeaponEquipData.ynr | aoti_ranks: AOTI-era 0A0A +0x22F8 kept by the old community server (GameServer-R z_MyCharData.cs ForcePacket0A0A03 and three more captures of two users, all the same; ServerParser.cs's capture of a third user differs only in Double Saber: Guntecher and Wartecher 0); tools/aoti_class_rules.py"
   },
   {
    "id": "job-7",
@@ -262,7 +453,34 @@
     0,
     0
    ],
-   "source": "itemWeaponEquipData.ynr"
+   "aoti_ranks": [
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    0,
+    0,
+    0,
+    4,
+    4,
+    0,
+    4,
+    4,
+    3,
+    4,
+    3,
+    0,
+    3,
+    0,
+    0
+   ],
+   "source": "itemWeaponEquipData.ynr | aoti_ranks: AOTI-era 0A0A +0x22F8 kept by the old community server (GameServer-R z_MyCharData.cs ForcePacket0A0A03 and three more captures of two users, all the same; ServerParser.cs's capture of a third user differs only in Double Saber: Guntecher and Wartecher 0); tools/aoti_class_rules.py"
   },
   {
    "id": "job-8",
@@ -294,7 +512,34 @@
     4,
     4
    ],
-   "source": "itemWeaponEquipData.ynr"
+   "aoti_ranks": [
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    3,
+    0,
+    3,
+    3,
+    0,
+    3,
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    3,
+    0,
+    4,
+    0,
+    4,
+    4
+   ],
+   "source": "itemWeaponEquipData.ynr | aoti_ranks: AOTI-era 0A0A +0x22F8 kept by the old community server (GameServer-R z_MyCharData.cs ForcePacket0A0A03 and three more captures of two users, all the same; ServerParser.cs's capture of a third user differs only in Double Saber: Guntecher and Wartecher 0); tools/aoti_class_rules.py"
   },
   {
    "id": "job-9",
@@ -326,7 +571,34 @@
     3,
     3
    ],
-   "source": "itemWeaponEquipData.ynr"
+   "aoti_ranks": [
+    4,
+    4,
+    4,
+    0,
+    4,
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    4,
+    4,
+    4,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "source": "itemWeaponEquipData.ynr | aoti_ranks: AOTI-era 0A0A +0x22F8 kept by the old community server (GameServer-R z_MyCharData.cs ForcePacket0A0A03 and three more captures of two users, all the same; ServerParser.cs's capture of a third user differs only in Double Saber: Guntecher and Wartecher 0); tools/aoti_class_rules.py"
   }
  ]
 }

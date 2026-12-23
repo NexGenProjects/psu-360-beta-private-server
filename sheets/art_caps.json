@@ -1,6 +1,6 @@
 {
  "sheet": "art_caps",
- "about": "The highest level each class can use a skill (skill_cap) or bullet (bullet_cap) photon art at, from re-psupedia's Photon arts page (PA level caps). One row = one class, by the job number of the character block (+0x42). An art past its class's cap keeps its level and experience but works, shows and gains experience as the cap, so it comes back whole on a class with a higher cap. The beta's own tables stop at level 30 (three tiers, photon_arts max_level), which no class here reaches. technic_cap: the same for technics.",
+ "about": "The highest level each class can use a skill (skill_cap) or bullet (bullet_cap) photon art at, from re-psupedia's Photon arts page (PA level caps). One row = one class, by the job number of the character block (+0x42). An art past its class's cap keeps its level and experience but works, shows and gains experience as the cap, so it comes back whole on a class with a higher cap. The beta's own tables stop at level 30 (three tiers, photon_arts max_level), which no class here reaches. technic_cap: the same for technics. aoti (added 2026-12-22): AOTI's caps from the same page, unclipped: skill, bullet, attack_technic, support_technic (0 = '--': the type has no such arts; they work at level 1). weapon_ranks.json class_rules picks them ('aoti') or skill_cap, bullet_cap, technic_cap ('beta', the rules before, the technic cap for both groups). A cap above an art's max_level works as max_level (30 in the beta's tables). support_technics: the technics AOTI's support cap applies to (named in photon_arts); the rest take the attack cap.",
  "columns": [
   "id",
   "job",
@@ -8,7 +8,24 @@
   "skill_cap",
   "bullet_cap",
   "technic_cap",
+  "aoti",
   "source"
+ ],
+ "support_technics": [
+  "Resta",
+  "Giresta",
+  "Reverser",
+  "Shifta",
+  "Jellen",
+  "Deband",
+  "Zalure",
+  "Zodial",
+  "Zoldeel",
+  "Dizas",
+  "Rentis",
+  "Retier",
+  "Megiverse",
+  "Megistar"
  ],
  "rows": [
   {
@@ -16,6 +33,12 @@
    "job": 0,
    "class": "Hunter",
    "skill_cap": 20,
+   "aoti": {
+    "skill": 20,
+    "bullet": 10,
+    "attack_technic": 0,
+    "support_technic": 0
+   },
    "source": "http://re-psupedia.info/Photon_arts (HU skill cap 20); bullet cap 10 (Photon arts page, Bullet cap row); technic cap 10 assumed (re-psupedia was down; Force highest)",
    "bullet_cap": 10,
    "technic_cap": 10
@@ -25,6 +48,12 @@
    "job": 1,
    "class": "Ranger",
    "skill_cap": 10,
+   "aoti": {
+    "skill": 10,
+    "bullet": 20,
+    "attack_technic": 0,
+    "support_technic": 0
+   },
    "source": "http://re-psupedia.info/Photon_arts (RA skill cap 10); job 1 assumed Ranger as in class_stats; bullet cap 20 (Photon arts page, Bullet cap row); technic cap 10 assumed (re-psupedia was down; Force highest)",
    "bullet_cap": 20,
    "technic_cap": 10
@@ -34,6 +63,12 @@
    "job": 2,
    "class": "Force",
    "skill_cap": 10,
+   "aoti": {
+    "skill": 10,
+    "bullet": 10,
+    "attack_technic": 20,
+    "support_technic": 20
+   },
    "source": "http://re-psupedia.info/Photon_arts (FO skill cap 10); job 2 assumed Force as in class_stats; bullet cap 10 (Photon arts page, Bullet cap row); technic cap 30 assumed (re-psupedia was down; Force highest)",
    "bullet_cap": 10,
    "technic_cap": 30
@@ -45,6 +80,12 @@
    "skill_cap": 30,
    "bullet_cap": 30,
    "technic_cap": 1,
+   "aoti": {
+    "skill": 40,
+    "bullet": 30,
+    "attack_technic": 0,
+    "support_technic": 0
+   },
    "source": "re-psupedia Photon arts page, PA level caps (saved copy psu-work/wiki/pa_Photon_arts.html): skill 40, bullet 30, TECHNICs '--' (none): 1, its weapons decide whether it can cast; the beta's own tables stop at level 30; creator 2026-11-22: 'Check to see if you can setup the other classes ... If they hold the code for the class tables in the game set them up if there is no code setup to add them do not add them'; skill_cap 40 held to 30 (the beta's highest art level)"
   },
   {
@@ -54,6 +95,12 @@
    "skill_cap": 10,
    "bullet_cap": 30,
    "technic_cap": 30,
+   "aoti": {
+    "skill": 10,
+    "bullet": 40,
+    "attack_technic": 30,
+    "support_technic": 30
+   },
    "source": "re-psupedia Photon arts page, PA level caps (saved copy psu-work/wiki/pa_Photon_arts.html): skill 10, bullet 40, attack/support TECHNICs 30; the beta's own tables stop at level 30; creator 2026-11-22: 'Check to see if you can setup the other classes ... If they hold the code for the class tables in the game set them up if there is no code setup to add them do not add them'; bullet_cap 40 held to 30 (the beta's highest art level)"
   },
   {
@@ -63,6 +110,12 @@
    "skill_cap": 30,
    "bullet_cap": 20,
    "technic_cap": 30,
+   "aoti": {
+    "skill": 30,
+    "bullet": 20,
+    "attack_technic": 30,
+    "support_technic": 30
+   },
    "source": "re-psupedia Photon arts page, PA level caps (saved copy psu-work/wiki/pa_Photon_arts.html): skill 30, bullet 20, attack/support TECHNICs 30; the beta's own tables stop at level 30; creator 2026-11-22: 'Check to see if you can setup the other classes ... If they hold the code for the class tables in the game set them up if there is no code setup to add them do not add them'"
   },
   {
@@ -72,6 +125,12 @@
    "skill_cap": 30,
    "bullet_cap": 20,
    "technic_cap": 1,
+   "aoti": {
+    "skill": 40,
+    "bullet": 20,
+    "attack_technic": 0,
+    "support_technic": 0
+   },
    "source": "re-psupedia Photon arts page, PA level caps (saved copy psu-work/wiki/pa_Photon_arts.html): skill 40, bullet 20, TECHNICs '--' (none): 1, its weapons decide whether it can cast; the beta's own tables stop at level 30; creator 2026-11-22: 'Check to see if you can setup the other classes ... If they hold the code for the class tables in the game set them up if there is no code setup to add them do not add them'; skill_cap 40 held to 30 (the beta's highest art level)"
   },
   {
@@ -81,6 +140,12 @@
    "skill_cap": 20,
    "bullet_cap": 30,
    "technic_cap": 1,
+   "aoti": {
+    "skill": 20,
+    "bullet": 40,
+    "attack_technic": 0,
+    "support_technic": 0
+   },
    "source": "re-psupedia Photon arts page, PA level caps (saved copy psu-work/wiki/pa_Photon_arts.html): skill 20, bullet 40, TECHNICs '--' (none): 1, its weapons decide whether it can cast; the beta's own tables stop at level 30; creator 2026-11-22: 'Check to see if you can setup the other classes ... If they hold the code for the class tables in the game set them up if there is no code setup to add them do not add them'; bullet_cap 40 held to 30 (the beta's highest art level)"
   },
   {
@@ -90,6 +155,12 @@
    "skill_cap": 10,
    "bullet_cap": 30,
    "technic_cap": 30,
+   "aoti": {
+    "skill": 10,
+    "bullet": 30,
+    "attack_technic": 40,
+    "support_technic": 40
+   },
    "source": "re-psupedia Photon arts page, PA level caps (saved copy psu-work/wiki/pa_Photon_arts.html): skill 10, bullet 30, attack/support TECHNICs 40; the beta's own tables stop at level 30; creator 2026-11-22: 'Check to see if you can setup the other classes ... If they hold the code for the class tables in the game set them up if there is no code setup to add them do not add them'; technic_cap 40 held to 30 (the beta's highest art level)"
   },
   {
@@ -99,6 +170,12 @@
    "skill_cap": 30,
    "bullet_cap": 30,
    "technic_cap": 1,
+   "aoti": {
+    "skill": 30,
+    "bullet": 40,
+    "attack_technic": 0,
+    "support_technic": 0
+   },
    "source": "re-psupedia Photon arts page, PA level caps (saved copy psu-work/wiki/pa_Photon_arts.html): skill 30, bullet 40, TECHNICs '--' (none): 1, its weapons decide whether it can cast; the beta's own tables stop at level 30; creator 2026-11-22: 'Check to see if you can setup the other classes ... If they hold the code for the class tables in the game set them up if there is no code setup to add them do not add them'; bullet_cap 40 held to 30 (the beta's highest art level)"
   }
  ]

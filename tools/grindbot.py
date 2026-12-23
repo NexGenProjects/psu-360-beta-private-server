@@ -18,11 +18,11 @@ exec(src[:src.index('g = login()')])            # shopbot's helpers: login, ente
 SHEETS = os.path.join(os.path.dirname(HERE), 'sheets')
 sheet = lambda n: json.load(open(os.path.join(SHEETS, n + '.json'), encoding='utf-8'))['rows']
 COUNTER = next(s for s in sheet('shops') if s['place'] == 'colony-grinder')
-GRM_ITEMS = next(s for s in sheet('shops') if s['id'] == 'grm-items')
+GRM_ITEMS = next(s for s in sheet('shops') if s['place'] == 'parum-grm' and s['shop'] == 3)     # by shop number: the rows are extra-parum-grm-<number> since 0.6.3xx, added 2026-12-22
 DOOR = next(e for e in sheet('exits') if e['id'] == 'colony-grinder-door')
 DETAIL = {r['item']: r for r in sheet('item_details')}
 SABER, HANDGUN, SHIELD, MONOMATE, GRINDER, DAGGER = 0x01090000, 0x01140000, 0x02010000, 0x03010000, 0x0F010000, 0x010A0000
-GRM_WEAPONS = next(s for s in sheet('shops') if s['id'] == 'grm-weapons')
+GRM_WEAPONS = next(s for s in sheet('shops') if s['place'] == 'parum-grm' and s['shop'] == 0)     # added 2026-12-22
 CRITICAL = os.environ.get('PSU_TEST_GRIND_CRITICAL') == '1'       # the server set to make every grind a critical success
 RATES = json.load(open(os.path.join(SHEETS, 'grind_rates.json'), encoding='utf-8'))
 WEAPON = DAGGER if CRITICAL else HANDGUN
@@ -39,7 +39,20 @@ def enter(s):           # keeps what each load brought, the bag (0A0A) with it
 
 def bag():
     time.sleep(0.3)
-    acct = json.load(open(os.path.join(ACCOUNTS, XUID + '.json'), encoding='utf-8'))
+    path = os.path.join(ACCOUNTS, XUID + '.json')
+    # saves are written in the background every SaveWriteSeconds (3): 0.3 s read the bag before the change (or before a new character's
+    # file was there), so wait for the file's next write, up to 3.5 s (10 s for a first file), as shopbot's bag_ids does. Added 2026-12-22.
+    was = os.path.getmtime(path) if os.path.exists(path) else 0
+    end = time.time() + (3.5 if was else 10)
+    while time.time() < end and (not os.path.exists(path) or os.path.getmtime(path) == was):
+        time.sleep(0.1)
+    time.sleep(0.2)
+    for _ in range(20):
+        try:
+            acct = json.load(open(path, encoding='utf-8'))
+            break
+        except (ValueError, OSError):       # caught mid-write, or while the server swaps the file in
+            time.sleep(0.1)
     return next(c for c in acct['Characters'] if c['Name'] == 'SHOPBOT')['Items']
 
 
@@ -86,7 +99,7 @@ for it in items:
         until(g, '0105')
 to_grm(g)
 talk(GRM_ITEMS)
-rows = [r for r in sheet('shop_items') if r['counter'] == 'grm-items']
+rows = [r for r in sheet('shop_items') if r['counter'] == GRM_ITEMS['id']]
 shop(1, GRM_ITEMS['shop'])
 for it in bag():
     if it['Code'] in (SABER, SHIELD) or CRITICAL and it['Code'] in (HANDGUN, MONOMATE):
@@ -109,7 +122,7 @@ q[0x38:0x3C] = struct.pack('<I', GRM_ITEMS['shop'])
 g.sendall(q)
 if CRITICAL:
     talk(GRM_WEAPONS)
-    wrows = sorted([r for r in sheet('shop_items') if r['counter'] == 'grm-weapons'], key=lambda r: r['order'])
+    wrows = sorted([r for r in sheet('shop_items') if r['counter'] == GRM_WEAPONS['id']], key=lambda r: r['order'])
     shop(1, GRM_WEAPONS['shop'])
     p = shop(2, next(k for k, r in enumerate(wrows) if r['item'] == '%08x' % DAGGER), 1)
     if p[0x35] & 1:

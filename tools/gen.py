@@ -26,7 +26,7 @@ One sheet row -> one generated piece of code:
   consumables.json -> one healing item per row                         -> server/Generated/Zones.g.cs
   stack_limits.json -> how many of an item one bag slot holds             -> server/Generated/Zones.g.cs
   grind_rates.json -> one grinder strength (+1 to +5) per row: its chance by grind -> server/Generated/Zones.g.cs
-  art_caps.json    -> the highest skill art level each class uses        -> server/Generated/Zones.g.cs
+  art_caps.json    -> the highest art level each class uses (beta and AOTI rules) -> server/Generated/Zones.g.cs
   class_picks.json -> one class a new character can pick per row          -> server/Generated/Zones.g.cs
   levels.json      -> one level of one race and sex per row             -> server/Generated/Zones.g.cs
   spawns.json      -> one enemy spawn point per row                    -> server/Generated/Zones.g.cs
@@ -35,6 +35,7 @@ One sheet row -> one generated piece of code:
   block_doors.json -> one door between two blocks per row              -> server/Generated/Zones.g.cs
   keys.json        -> one key in a mission map per row                 -> server/Generated/Zones.g.cs
   teleporters.json -> one warp pad inside a block per row              -> server/Generated/Zones.g.cs
+  lifts.json -> one floor of the Colony's lift per row (its button and arrival) -> server/Generated/Zones.g.cs
   bosses.json      -> one boss gate (TBossGate) per row, and its fight -> server/Generated/Zones.g.cs
   boss_moves.json, boss_motions.json -> each boss's think table           -> server/Generated/Zones.g.cs
   gyaos_moves.json, gyaos_forms.json -> Gyaos-style bosses' think tables (Onmagoug) -> server/Generated/Zones.g.cs
@@ -46,8 +47,9 @@ One sheet row -> one generated piece of code:
   mission_rewards.json, rank_times.json, mission_score.json -> one reward, one rank, one score line per row -> server/Generated/Zones.g.cs
   class_levels.json  -> one class level of one class per row            -> server/Generated/Zones.g.cs
   item_details.json-> one item code per row (tools/item_details.py)     -> server/Generated/Zones.g.cs
-  weapon_ranks.json-> one class per row                                 -> server/Generated/Zones.g.cs
+  weapon_ranks.json-> one class per row; class_rules picks beta or AOTI ranks -> server/Generated/Zones.g.cs
   map_objects.json -> one kind of map object (obj_param row range) per row -> server/Generated/Zones.g.cs
+  lobby_decorations.json -> the 16 lobby decorations, the host's picks, the date calendar -> server/Generated/Zones.g.cs (Decoration*)
   counters.json    -> one mission counter per row                      -> server/Generated/Counters.g.cs
   talk_npcs.json, talk_menus.json -> one NPC you talk to, one choice window per row -> server/Generated/Counters.g.cs
   shops.json       -> one shop clerk and counter per row               -> server/Generated/Shops.g.cs
@@ -66,7 +68,7 @@ One sheet row -> one generated piece of code:
   mag_talk.json    -> one topic the mag explains when you pick Talk     -> server/Generated/RoomFile.g.cs (MagTalk)
 usage: python -I tools/gen.py   (run from the project root; run tools/preflight.py first)
 """
-import json, os, sys
+import hashlib, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import run_patch
 import type_patch
@@ -291,6 +293,11 @@ def gen_game_patch():
 def gen_patch_toml():
     """The static Xenia patch file shipped in the package (Melty installs it into <xenia>/patches)."""
     sheet = load('game_patch.json')
+    # a row whose "original" bytes aren't the beta's is never written into the patch file (added 2026-12-22)
+    import patch_check
+    bad = patch_check.problems(patch_rows(), patch_check.image())
+    if bad:
+        raise SystemExit('game patch refused:\n  ' + '\n  '.join(bad))
     lines = ['# PSU 360 Beta Private Server: generated from sheets/game_patch.json by tools/gen.py',
              'title_name = "Phantasy Star Universe (online beta)"',
              'title_id = "%s"' % sheet['title_id'],
@@ -347,6 +354,7 @@ def gen_zones():
            '        public sealed class Map { public string Id, File, Name, Kind, Menu, Title; public int Quest, Zone, Area, MapId, Entry, Music; public float X, Y, Z, Dir; public uint[] Init; }',
            '        public sealed class MusicTrack { public int Track; public string File, Name; public bool OnDisc; }',
            '        public sealed class Obj { public string Id, Place, Kind; public int Class, Type, I, Entry; public float X, Y, Z, Rx, Ry, Rz; }',
+           '        public sealed class Lift { public string Id, Place, Menu, Network; public uint Uni; public float ArriveX, ArriveY, ArriveZ, ArriveDir, X, Y, Z; }',
            '        public sealed class Exit { public string Id, Place, To; public float X, Z, Radius, Low, ToX, ToY, ToZ, ToDir; }',
            '        public sealed class Door { public string Id, Place, Only; public int Counter, Entry, Anim; public float X, Y, Z, Rx, Ry, Rz, BackX, BackY, BackZ, BackDir; public float[] Box, Move, CameraBox, CameraMove; }',
            '        public sealed class Enemy { public string Id, Name; public int Row, Kind, Hp, Atp, Dfp, Ata, Evp, Luck, Exp, Element, ElementPercent; public float AtpLow, HpRate, AtpRate, DfpRate, AtaRate, EvpRate, LuckRate, ExpRate; }',
@@ -356,17 +364,19 @@ def gen_zones():
            '        public sealed class PhotonArt { public string Id, Name; public uint Code, Disk; public int Family, Kind, MaxLevel; public bool Starter, Bullet, Technic; public ArtTier[] Tiers; }',
            '        public sealed class ArtTier { public int Exp, ExpStep, Attack, AttackGrowth, Accuracy, AccuracyGrowth; public int[] WikiAttack, WikiAccuracy; public string Head, Pairs; }',
            '        public sealed class ClassPick { public string Id, Name, Text, StartsWith; public int Job, Quest, ChangePrice; public bool FirstPick; public uint[] Items, Arts; public int[] Counts; public string[] ItemNames; }',
-           '        public sealed class ArtCap { public int Job, SkillCap, BulletCap, TechnicCap; public string Class; }',
+           '        public sealed class ArtCap { public int Job, SkillCap, BulletCap, TechnicCap, SupportCap; public string Class; }',
            '        public sealed class Restore { public string Id, Xuid, Character, Give, Name; public uint Item; public int Count; }',
            '        public sealed class Consumable { public string Name; public uint Code; public int Heal; public bool Percent, Revive; }',
            '        public sealed class StackLimit { public string Id, Prefix; public int Max; public bool NewStack; }',
            '        public sealed class GrindRate { public string Id; public int Plus, Strength, FirstPercent, HighPercent, HighBelow, LowPercent, NoneFrom; }',
            '        public sealed class MapDoor { public string Id, Place; public int Model, Locked, Key, ClearFlag; public float X, Y, Z, Ry; }',
            '        public sealed class Teleporter { public string Id, Place; public float X, Y, Z, Ry, ToX, ToY, ToZ, ToDir, Radius; public bool Warp; public int ShowFlag; }',
-           '        public sealed class Boss { public string Id, Place; public float X, Y, Z, Ry; public int Kind, Slot, IntroEvent, Event, FlagStart, FlagDefeat, FlagEnd, SaveBit, Cutscene, LevelBonus, PartMode, HitFirst, HitLast; public float HpRate, AtpRate, DfpRate, AtaRate, EvpRate, LuckRate, ExpRate, ReportWait, MoveWait; public string Style; public int Form; }',
+           '        public sealed class Boss { public string Id, Place; public float X, Y, Z, Ry; public int Kind, Slot, IntroEvent, Event, FlagStart, FlagDefeat, FlagEnd, SaveBit, Cutscene, LevelBonus, PartMode, HitFirst, HitLast; public float HpRate, AtpRate, DfpRate, AtaRate, EvpRate, LuckRate, ExpRate, ReportWait, MoveWait; public string Style, Moves; public int Form; }',
            '        public sealed class Transporter { public string Id, Place, Door; public float X, Y, Z, Ry; public int Model; }',
            '        public sealed class DressingRoom { public string Id, Place, Only; public float X, Y, Z, Ry, Radius, BackX, BackY, BackZ, BackDir; public int Entry; }',
-           '        public sealed class ClothesSuit { public uint Code; public int Sex, Kind; }',
+           '        public sealed class StoryScene { public string Id, Place, Kind; public int Movie, Fade, B, C; public string[] Lines; public float[] From, To; }',
+           '        public sealed class LobbyObject { public string Id, Place; public int Class, Type, Talk; public float X, Y, Z, Rx, Ry, Rz; public byte[] Params; public string[] Lines; public string Caption; }',
+           '        public sealed class ClothesSuit { public uint Code; public int Sex, Kind, Number; }',      # Number: the row\'s piece number (added 2026-12-22)
            '        public sealed class GyaosMove { public string Id, Boss; public int Form, Group, Order, Type, Target, Point, Summon, List18, Reset; public float A, Seconds, C; public float[][] Conditions; }',
            '        public sealed class GyaosForm { public string Id, Boss; public int Form, FirstGroup, Arena, Stagger; public float StaggerSeconds; public float[] ArenaData, Step11, Step12; public int[] Step12Bytes; public float[][] Points, List18; public int[][] Summons; }',
            '        public sealed class BossMove { public string Id, Boss; public int Group, Order, Type, Target, Head, Body, Tail, Flag; public float F1, Seconds; public float[][] Conditions; }',
@@ -400,6 +410,14 @@ def gen_zones():
         out.append('            new Obj { Id = %s, Place = %s, Kind = %s, Class = %d, Type = %d, I = %d, Entry = %d, X = %sf, Y = %sf, Z = %sf, Rx = %sf, Ry = %sf, Rz = %sf },' % (
             cs_str(r['id']), cs_str(r['place']), cs_str(r['kind']), r['class'], r['type'], r['i'], r['entry'],
             r['pos'][0], r['pos'][1], r['pos'][2], r['rot'][0], r['rot'][1], r['rot'][2]))
+    lifts = load('lifts.json')      # the Colony's floor lift (added 2026-12-21): each stop's button is a uni-cube with the sheet's entry
+    for r in lifts['rows']:
+        out.append('            new Obj { Id = %s, Place = %s, Kind = "lift", Class = 0, Type = 60, I = 0, Entry = %d, X = %sf, Y = %sf, Z = %sf, Rx = 0f, Ry = 0f, Rz = 0f },' % (
+            cs_str(r['id']), cs_str(r['place']), lifts['entry'], r['cube'][0], r['cube'][1], r['cube'][2]))
+    out += ['        };', '        public const int LiftEntry = %d;      // lifts.json entry: the number a lift button sends in 021D' % lifts['entry'], '        public static readonly Lift[] Lifts =', '        {']
+    for r in lifts['rows']:
+        out.append('            new Lift { Id = %s, Place = %s, Menu = %s, Network = %s, Uni = 0x%X, X = %sf, Y = %sf, Z = %sf, ArriveX = %sf, ArriveY = %sf, ArriveZ = %sf, ArriveDir = %sf },' % (
+            cs_str(r['id']), cs_str(r['place']), cs_str(r['menu']), cs_str(r.get('network', 'colony')), r['uni'], r['cube'][0], r['cube'][1], r['cube'][2], r['arrive'][0], r['arrive'][1], r['arrive'][2], r['arrive_dir']))
     out += ['        };', '        public const int ExitLeaveNoticeMs = %d;      // exits.json leave_notice_ms: a player who walks out through an exit leaves the other games this much later' % load('exits.json')['leave_notice_ms'], '        public static Exit[] Exits =', '        {']
     for r in load('exits.json')['rows']:
         out.append('            new Exit { Id = %s, Place = %s, To = %s, X = %sf, Z = %sf, Radius = %sf, Low = %sf, ToX = %sf, ToY = %sf, ToZ = %sf, ToDir = %sf },' % (
@@ -467,8 +485,8 @@ def gen_zones():
     for r in load('bosses.json')['rows']:
         out.append('            new Boss { Id = %s, Place = %s, X = %sf, Y = %sf, Z = %sf, Ry = %sf, Kind = %d, Slot = %d, IntroEvent = %d, Event = %d, FlagStart = %d, FlagDefeat = %d, FlagEnd = %d, SaveBit = %d, Cutscene = %d },' % (
             cs_str(r['id']), cs_str(r['place']), r['pos'][0], r['pos'][1], r['pos'][2], r['ry'], r['boss'], r['slot'], r['intro_event'], r['event'], r['flag_start'], r['flag_defeat'], r['flag_end'], r['save_bit'], r['cutscene']))
-        out[-1] = out[-1][:-3] + ', LevelBonus = %d, PartMode = %d, HitFirst = %d, HitLast = %d, HpRate = %sf, AtpRate = %sf, DfpRate = %sf, AtaRate = %sf, EvpRate = %sf, LuckRate = %sf, ExpRate = %sf, ReportWait = %sf, MoveWait = %sf, Style = %s, Form = %d },' % (
-            r['level_bonus'], r['part_mode'], r['hit_ids'][0], r['hit_ids'][1], r['hp_rate'], r['atp_rate'], r['dfp_rate'], r['ata_rate'], r['evp_rate'], r['luck_rate'], r['exp_rate'], r['report_wait'], r['move_wait'], cs_str(r['style']), r['form'])
+        out[-1] = out[-1][:-3] + ', LevelBonus = %d, PartMode = %d, HitFirst = %d, HitLast = %d, HpRate = %sf, AtpRate = %sf, DfpRate = %sf, AtaRate = %sf, EvpRate = %sf, LuckRate = %sf, ExpRate = %sf, ReportWait = %sf, MoveWait = %sf, Style = %s, Form = %d, Moves = %s },' % (
+            r['level_bonus'], r['part_mode'], r['hit_ids'][0], r['hit_ids'][1], r['hp_rate'], r['atp_rate'], r['dfp_rate'], r['ata_rate'], r['evp_rate'], r['luck_rate'], r['exp_rate'], r['report_wait'], r['move_wait'], cs_str(r['style']), r['form'], cs_str(r.get('moves') or r['id']))
     pairs = lambda v: 'new float[][] { ' + ', '.join('new[] { ' + ', '.join('%sf' % x for x in c) + ' }' for c in v) + ' }'
     out += ['        };', '        public static readonly BossMove[] BossMoves =', '        {']
     for r in load('boss_moves.json')['rows']:
@@ -483,13 +501,26 @@ def gen_zones():
         out.append('            new Transporter { Id = %s, Place = %s, X = %sf, Y = %sf, Z = %sf, Ry = %sf, Model = %d, Door = %s },' % (
             cs_str(r['id']), cs_str(r['place']), r['pos'][0], r['pos'][1], r['pos'][2], r['ry'], r['model'], cs_str(r['door'])))
     # dressing rooms and what each clothes item covers (added 2026-12-20): dressing_room.json, clothes_suits.json
+    # the full game's own lobby objects, raw (added 2026-12-21: the full conversion): lobby_objects.json
+    out += ['        };', '        public static readonly LobbyObject[] LobbyObjects =', '        {']
+    for r in load('lobby_objects.json')['rows']:
+        b = bytes.fromhex(r['params'])
+        out.append('            new LobbyObject { Id = %s, Place = %s, Class = %d, Type = %d, X = %sf, Y = %sf, Z = %sf, Rx = %sf, Ry = %sf, Rz = %sf, Params = new byte[] { %s }, Talk = %d, Lines = new string[] { %s }, Caption = %s },' % (
+            cs_str(r['id']), cs_str(r['place']), r['class'], r['type'], r['pos'][0], r['pos'][1], r['pos'][2], r['rot'][0], r['rot'][1], r['rot'][2], ', '.join('0x%02X' % x for x in b),
+            r.get('talk', -1), ', '.join(''.join(ch if ord(ch) < 128 else '\\u%04x' % ord(ch) for ch in cs_str(x)) for x in r.get('lines', [])), ''.join(ch if ord(ch) < 128 else '\\u%04x' % ord(ch) for ch in cs_str(r['caption'])) if r.get('caption') else 'null'))      # talk / lines: what a person says (tools/full360_talk.py, added 2026-12-21)
+    out += ['        };', '        public static readonly StoryScene[] StoryScenes =', '        {']      # story_scenes.json: the full game's story movies and chats (tools/full360_scenes.py, added 2026-12-21)
+    u = lambda x: ''.join(ch if ord(ch) < 128 else '\\u%04x' % ord(ch) for ch in cs_str(x))
+    for r in load('story_scenes.json')['rows']:
+        out.append('            new StoryScene { Id = %s, Place = %s, Kind = %s, Movie = %d, Fade = %d, B = %d, C = %d, Lines = new string[] { %s }, From = new float[] { %s }, To = new float[] { %s } },' % (
+            cs_str(r['id']), cs_str(r['place']), cs_str(r['kind']), r['movie'], r['fade'], r['b'], r['c'], ', '.join(u(x) for x in r['lines']),
+            ', '.join('%sf' % x for x in r['from']), ', '.join('%sf' % x for x in r['to'])))
     out += ['        };', '        public static readonly DressingRoom[] DressingRooms =', '        {']
     for r in load('dressing_room.json')['rows']:
         out.append('            new DressingRoom { Id = %s, Place = %s, X = %sf, Y = %sf, Z = %sf, Ry = %sf, Radius = %sf, Entry = %d, BackX = %sf, BackY = %sf, BackZ = %sf, BackDir = %sf, Only = %s },' % (
             cs_str(r['id']), cs_str(r['place']), r['pos'][0], r['pos'][1], r['pos'][2], r['ry'], r['radius'], r['entry'], r['back'][0], r['back'][1], r['back'][2], r['back_dir'], cs_str(r['only'])))
     out += ['        };', '        public static readonly ClothesSuit[] ClothesSuits =', '        {']
     for r in load('clothes_suits.json')['rows']:
-        out.append('            new ClothesSuit { Code = 0x%s, Sex = %d, Kind = %d },' % (r['code'], r['sex'], r['kind']))
+        out.append('            new ClothesSuit { Code = 0x%s, Sex = %d, Kind = %d, Number = %d },' % (r['code'], r['sex'], r['kind'], r['number']))      # code by position, number = its piece (added 2026-12-22)
     # Gyaos-style bosses (added 2026-12-11, Onmagoug): gyaos_moves.json and gyaos_forms.json
     fl = lambda v: 'new float[] { ' + ', '.join('%sf' % x for x in v) + ' }'
     il = lambda v: 'new int[] { ' + ', '.join('%d' % x for x in v) + ' }'
@@ -523,10 +554,18 @@ def gen_zones():
     out += ['        };', '        public static readonly ItemDetail[] ItemDetails =', '        {']
     for r in load('item_details.json')['rows']:
         out.append('            new ItemDetail { Code = 0x%s, Detail = %s, Tail = %s, Equip = %s, PpSeconds = %d, GrindPp = %s, GrindAtp = %s },' % (r['item'], cs_str(r['detail']), cs_str(r['tail']), cs_str(r['equip']), r['pp_seconds'], cs_str(r['grind_pp']), cs_str(r['grind_atp'])))
-    out += ['        };', '        public static readonly int[][] WeaponRanks =', '        {']
-    for r in load('weapon_ranks.json')['rows']:
-        out.append('            new[] { %s },' % ', '.join(str(v) for v in r['ranks']))
-    out += ['        };', '        // race * 2 + sex, then level - 1: { exp, hp, 8 stats }', '        public static readonly int[][][] Levels =', '        {']
+    # added 2026-12-22: both rule sets, one per job (a job with no row: all 0), and the one class_rules picks as WeaponRanks
+    wr = load('weapon_ranks.json')
+    rank_jobs = max(r['job'] for r in wr['rows']) + 1
+    out += ['        };', '        public const string ClassRules = %s;      // weapon_ranks.json class_rules: aoti or beta' % cs_str(wr['class_rules'])]
+    for name, key in (('BetaWeaponRanks', 'ranks'), ('AotiWeaponRanks', 'aoti_ranks')):
+        out += ['        public static readonly int[][] %s =' % name, '        {']
+        for job in range(rank_jobs):
+            row = next((r for r in wr['rows'] if r['job'] == job), None)
+            out.append('            new[] { %s },' % ', '.join(str(v) for v in (row[key] if row else [0] * 25)))
+        out.append('        };')
+    out += ['        public static readonly int[][] WeaponRanks = %s;' % ('AotiWeaponRanks' if wr['class_rules'] == 'aoti' else 'BetaWeaponRanks')]
+    out += ['        // race * 2 + sex, then level - 1: { exp, hp, 8 stats }', '        public static readonly int[][][] Levels =', '        {']
     levels = load('levels.json')['rows']
     for key in sorted({r['race'] * 2 + r['sex'] for r in levels}):
         out.append('            new[] {')
@@ -561,10 +600,19 @@ def gen_zones():
         out.append('            new PhotonArt { Id = %s, Name = %s, Code = 0x%s, Disk = 0x%s, Family = %d, Kind = %d, MaxLevel = %d, Starter = %s, Bullet = %s, Technic = %s, Tiers = new[] { %s } },' % (
             cs_str(r['id']), cs_str(r['name']), r['code'].upper(), r['disk'].upper(), r['family'], r['kind'], r['max_level'], str(r['starter']).lower(),
             str(r['category'] == 'bullet').lower(), str(r['category'] == 'technic').lower(), ', '.join(art_tier(x, r['category']) for x in r['tiers'])))
-    out += ['        };', '        public static readonly ArtCap[] ArtCaps =', '        {']
-    for r in load('art_caps.json')['rows']:
-        out.append('            new ArtCap { Job = %d, Class = %s, SkillCap = %d, BulletCap = %d, TechnicCap = %d },' % (r['job'], cs_str(r['class']), r['skill_cap'], r['bullet_cap'], r['technic_cap']))
-    out += ['        };', '        public static readonly ClassPick[] ClassPicks =', '        {']
+    # added 2026-12-22: the beta rules' caps (one technic cap for both groups) and AOTI's (aoti), and the set weapon_ranks.json class_rules picks
+    caps = load('art_caps.json')
+    out += ['        };', '        public static readonly ArtCap[] BetaArtCaps =', '        {']
+    for r in caps['rows']:
+        out.append('            new ArtCap { Job = %d, Class = %s, SkillCap = %d, BulletCap = %d, TechnicCap = %d, SupportCap = %d },' % (r['job'], cs_str(r['class']), r['skill_cap'], r['bullet_cap'], r['technic_cap'], r['technic_cap']))
+    out += ['        };', '        public static readonly ArtCap[] AotiArtCaps =', '        {']
+    for r in caps['rows']:
+        a = r['aoti']
+        out.append('            new ArtCap { Job = %d, Class = %s, SkillCap = %d, BulletCap = %d, TechnicCap = %d, SupportCap = %d },' % (r['job'], cs_str(r['class']), a['skill'], a['bullet'], a['attack_technic'], a['support_technic']))
+    out += ['        };', '        public static readonly ArtCap[] ArtCaps = %s;' % ('AotiArtCaps' if load('weapon_ranks.json')['class_rules'] == 'aoti' else 'BetaArtCaps')]
+    support = [r['code'].upper() for r in load('photon_arts.json')['rows'] if r['category'] == 'technic' and r['name'] in caps['support_technics']]
+    out += ['        public static readonly uint[] SupportTechnics = { %s };      // art_caps.json support_technics' % ', '.join('0x' + c for c in support)]
+    out += ['        public static readonly ClassPick[] ClassPicks =', '        {']
     for r in load('class_picks.json')['rows']:
         out.append('            new ClassPick { Id = %s, Name = %s, Text = %s, StartsWith = %s, Job = %d, Quest = %d, ChangePrice = %d, FirstPick = %s, Items = new uint[] { %s }, Counts = new int[] { %s }, ItemNames = new string[] { %s }, Arts = new uint[] { %s } },' % (
             cs_str(r['id']), cs_str(r['name']), cs_str(r['text']).replace('\n', '\\n'), cs_str(r['starts_with']).replace('\n', '\\n'), r['job'], r['quest'], r['change_price'], 'true' if r['first_pick'] else 'false',
@@ -595,6 +643,25 @@ def gen_zones():
             '        public static readonly MapObjectKind[] MapObjectKinds =', '        {']
     for r in load('map_objects.json')['rows']:
         out.append('            new MapObjectKind { Id = %s, Label = %s, Tool = %s, First = %d, Last = %d, ModelBase = %d, ObjType = %d, ParamSize = %d },' % (cs_str(r['id']), cs_str(r['label']), cs_str(r['tool']), r['first_row'], r['last_row'], r['model_base'], r['obj_type'], r['param_size']))
+    out += ['        };']
+    # sheets/lobby_decorations.json (added 2026-12-22): the client's 16 decorations, the host's picks (all / a lobby id), the date calendar
+    ld = load('lobby_decorations.json')
+    out += ['        /// <summary>sheets/lobby_decorations.json: one of the client\'s 16 lobby decorations (82719BD8; 82223C48 loads DATA/Object/xf_ob_&lt;name&gt;.nbl for index 0-15).</summary>',
+            '        public sealed class Decoration { public int Index; public string Name, File; public bool InBeta, Aoti; }',
+            '        /// <summary>A date range (both days included) the date pick gives a decoration.</summary>',
+            '        public sealed class DecorationDate { public int FromMonth, FromDay, ToMonth, ToDay; public string Decoration; }',
+            '        public static readonly Decoration[] Decorations =', '        {']
+    for d in ld['decorations']:
+        out.append('            new Decoration { Index = %d, Name = %s, File = %s, InBeta = %s, Aoti = %s },' % (d['index'], cs_str(d['name']), cs_str(d['file']), 'true' if d['in_beta'] else 'false', 'true' if d['aoti'] else 'false'))
+    out += ['        };', '        /// <summary>The host\'s picks: "all" or a zones.json lobby id -> none, date or a decoration name.</summary>',
+            '        public static readonly System.Collections.Generic.Dictionary<string, string> DecorationPicks = new System.Collections.Generic.Dictionary<string, string>', '        {']
+    for r in ld['rows']:
+        out.append('            { %s, %s },' % (cs_str(r['id']), cs_str(r['value'])))
+    out += ['        };', '        public static readonly DecorationDate[] DecorationCalendar =', '        {']
+    for c in ld['calendar']:
+        fm, fd = (int(x) for x in c['from'].split('-'))
+        tm, td = (int(x) for x in c['to'].split('-'))
+        out.append('            new DecorationDate { FromMonth = %d, FromDay = %d, ToMonth = %d, ToDay = %d, Decoration = %s },' % (fm, fd, tm, td, cs_str(c['decoration'])))
     out += ['        };', '    }', '}']
     return '\n'.join(out) + '\n'
 
@@ -674,6 +741,8 @@ def gen_room_data():
                 lines.append('            W.U16(b, %d, Capacity);' % at)
             elif r['fill'] == 'ff':
                 lines.append('            for (int i = 0; i < %d; i++) b[%d + i] = 0xFF;' % (r['size'], at))
+            elif r['fill'] == 'room-goods':      # added 2026-12-22: the placed goods' objpack entries, FF empty
+                lines.append('            for (int i = 0; i < %d; i++) b[%d + i] = goods != null && i < goods.Length ? goods[i] : (byte)0xFF;      // Your Room\'s goods' % (r['size'], at))
             elif r['fill'] == 'stored-count':
                 lines.append('            W.U32(b, %d, (uint)storedCount);' % at)
             elif r['fill'] == 'mag-boards':
@@ -685,7 +754,7 @@ def gen_room_data():
            '    using PsuServer.Net;', '', '    public static class RoomFile', '    {',
            '        const int Start = 0x34, RoomEnd = 0x%X, StorageEnd = 0x%X;' % (ROOM_DATA_END, ROOM_STORAGE_END),
            '        const ushort Capacity = 300;',
-           '        public static byte[] Room(string ownerName, string magName, long magMeseta, int magForm, int magLevel, int[] magStats, byte[] magBoards = null)', '        {',
+           '        public static byte[] Room(string ownerName, string magName, long magMeseta, int magForm, int magLevel, int[] magStats, byte[] magBoards = null, byte[] goods = null)', '        {',
            '            var b = new byte[RoomEnd - Start];'] + fills('1327') + ['            return b;', '        }', '',
            '        public const int StoredBytes = %d;' % next(r['size'] for r in sheet['rows'] if r['fill'] == 'stored-items'),
            '        public static byte[] Storage(byte[] magText, int storedCount, byte[] stored)', '        {',
@@ -718,6 +787,14 @@ def gen_room_data():
             '        public static readonly (uint Code, string Name, int Count, bool Worn)[] PartyKit = { %s };      // mag_evolution.json party kit: the mag partner own bag in a mission' % ', '.join(
                 '(0x%s, %s, %d, %s)' % (k['item'].upper(), cs_str(k['name']), k['count'], 'true' if k['worn'] else 'false') for k in load('mag_evolution.json')['party']['kit']),
             '        public const float PartySwingReach = %sf; public const int PartySwingSeenSeconds = %d, PartySwingMinMs = %d; public const bool PartySwingSpawnArea = %s;      // mag_evolution.json party swing: the server lands the mag partner hits' % (load('mag_evolution.json')['party']['swing_reach'], load('mag_evolution.json')['party']['swing_seen_seconds'], load('mag_evolution.json')['party']['swing_min_ms'], 'true' if load('mag_evolution.json')['party']['swing_spawn_area'] else 'false'),
+            '        public const float PartyShotReach = %sf;      // mag_evolution.json party shot_reach: a shooting or technic mag lands on enemies this far (added 2026-12-22)' % load('mag_evolution.json')['party']['shot_reach'],
+            '        public sealed class PartyForm { public int Form; public ushort Npc; public byte Build; public ushort Part; public (uint Code, string Name, int Count, bool Worn)[] Kit; public byte[] Links; }      // Links: the worn rod\'s or wand\'s technics, (number, level - 1) a button (party links_about; added 2026-12-22)',
+            '        /// <summary>mag_evolution.json party forms (added 2026-12-22): the beta\'s own partner machine for each combat form, npc 42-71 (Chara/Param/Item_p01-p30), its body part, build byte and kit.</summary>',
+            '        public static readonly PartyForm[] PartyForms =', '        {'] + [
+            '            new PartyForm { Form = %d, Npc = %d, Build = %d, Part = 0x%04X, Kit = new (uint, string, int, bool)[] { %s }%s },' % (f['form'], f['npc'], f['build'], int(f['part'], 16), ', '.join(
+                '(0x%s, %s, %d, %s)' % (k['item'].upper(), cs_str(k['name']), k['count'], 'true' if k['worn'] else 'false') for k in f['kit']),
+                ''.join(', Links = new byte[] { %s }' % ', '.join('0x%02X' % b for b in bytes.fromhex(k['links'])) for k in f['kit'] if k.get('worn') and k.get('links')))
+            for f in load('mag_evolution.json')['party']['forms']] + ['        };',
             '        /// <summary>From sheets/mag_evolution.json: one row = one evolution, tried in order after each feed (MagEvolution.Next).</summary>',
             '        public static readonly Evolution[] Evolutions =', '        {'] + [
             '            new Evolution { Id = %s, Form = %d, From = new[] { %s }, Level = %d, Lead = %s, CombatAtLeast = %d, Armor = %s, Partner = %s },' % (cs_str(e['id']), e['form'], ', '.join(str(x) for x in e['from']), e['level'], cs_str(e['lead']), e['combat_at_least'], cs_str(e['armor']), 'true' if e['partner'] else 'false')
@@ -825,6 +902,17 @@ def gen_launcher_settings():
         vals = ', '.join('new[] { %s, %s }' % (cs_str(a), cs_str(b)) for a, b in r['values'])
         out.append('            new Setting { Id = %s, Tab = %s, Label = %s, Kind = %s, Target = %s, Key = %s, Purpose = %s, Values = new[] { %s } },' % (
             cs_str(r['id']), cs_str(r['tab']), cs_str(r['label']), cs_str(r['kind']), cs_str(r['target']), cs_str(r['key']), cs_str(r['purpose']), vals))
+    out += ['        };']
+    # map copies (added 2026-12-20): a zones.json row with copy_of is a disc map loaded under another area's code; the launcher makes the copy
+    out += ['        /// <summary>Maps the launcher copies in DATA\\Scene before the game starts (zones.json copy_of): From.nbl -> To.nbl.</summary>',
+            '        public static readonly string[][] MapCopies =', '        {']
+    merges = load('dlc_import.json').get('map_merges', [])
+    for r in load('zones.json')['rows']:
+        if r.get('copy_of'):
+            # third: a stamp of the DLC Importer's merge rows for this file, so the launcher makes it again when they change (added 2026-12-21)
+            rows = [m for m in merges if r['file'] in m['target']]
+            stamp = hashlib.sha1(json.dumps(rows, sort_keys=True).encode('utf-8')).hexdigest()[:12] if rows else ''
+            out.append('            new[] { %s, %s, %s },' % (cs_str(r['copy_of']), cs_str(r['file']), cs_str(stamp)))
     out += ['        };', '    }', '}']
     return '\n'.join(out) + '\n'
 

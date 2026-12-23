@@ -21,7 +21,13 @@
    "disc_id": "NPJH-50332",
    "input": "DLC Importer/Full Game Files To Import/PSPI Files To Import",
    "archive": "PSP_GAME/USRDIR/file.fpb",
-   "more_archives": [{"path": "PSP_GAME/INSDIR/MEDIA.FPB", "folder": "media", "what": "the install data (271,546,368 bytes): 1,992 packages (23,608 files: 5,779 animations, 1,229 models, 4,031 + 197 pictures, the *Text_J.bin texts) and 25 RIFF sounds, into DLC-PSPI/media"}],
+   "more_archives": [
+    {
+     "path": "PSP_GAME/INSDIR/MEDIA.FPB",
+     "folder": "media",
+     "what": "the install data (271,546,368 bytes): 1,992 packages (23,608 files: 5,779 animations, 1,229 models, 4,031 + 197 pictures, the *Text_J.bin texts) and 25 RIFF sounds, into DLC-PSPI/media"
+    }
+   ],
    "movies": "none",
    "out": "DLC-PSPI",
    "status": "imports",
@@ -46,12 +52,31 @@
    "name": "Phantasy Star Universe (Xbox 360 full game)",
    "platform": "xbox360",
    "disc_id": "any",
-   "input": "DLC Importer/Full Game Files To Import/MISCs",
+   "input": "DLC Importer/Full Game Files To Import/PSU XBOX 360 Files To Import/PSU Original/XEX/DATA",
    "archive": "DATA",
    "movies": "none",
    "out": "DLC-Base-360",
-   "status": "later",
-   "source": "creator 2026-11-14: 'it will support adding files to the engine as well from the xbox 360 full game' ('We will do the others another day')",
+   "status": "imports",
+   "source": "creator 2026-11-14: 'it will support adding files to the engine as well from the xbox 360 full game' ('We will do the others another day'); 2026-12-21: 'IMPORT all of the missions and the missing maps from this FULL Version of PSU', 'Import it all!'. The full game's DATA is the beta's own format: its item tables, texts, weapon models (xf_ItemWeaponAll.afs, 583) and enemy files are byte for byte the beta's; it adds 817 maps (Scene 230, Scene2 587, all in the beta's 24 area codes; dlcimporter/Full360.cs copies them as they are, never over the game's own), 105 offline missions in DATA/Quest (12 story chapters and 23 free missions: quest_<lang>.nbl + zone<NN>_<lang>.nbl, the beta's own quest/zone layouts; ~/psu-work/full360/quests360.py), 225 story voice lines, the story movies (CDPSU0/1.AFS, the beta's are blank stand-ins) and the ending credits (left out: the server runs no story mode); 2026-12-21 the full conversion ('All shops all music is to be overwritten by the full game'): overwrite = the sound pack (the beta's slots 14-128 are xa_dummy placeholders where the full game has the characters' grade voices) and the story movies (the beta's gm_dummy), with every .adx both have that differs; the beta's kept in DLC-Base-360/original. Not xf_ypdEvent.afs (6 entries in the beta, 2-5 its boss scenes, against the full game's 162 laid out differently)",
+   "map_numbers": 0,
+   "overwrite": [
+    "xa_SoundAdx.afs",
+    "CDPSU0.AFS",
+    "CDPSU1.AFS"
+   ]
+  },
+  {
+   "id": "aoti-360",
+   "name": "Phantasy Star Universe: Ambition of the Illuminus (Xbox 360 add-on)",
+   "platform": "xbox360",
+   "disc_id": "534507E3",
+   "input": "DLC Importer/Full Game Files To Import/PSU AOTI Files To Import",
+   "archive": "DATA",
+   "package": "stfs",
+   "movies": "none",
+   "out": "DLC-AOTI-360",
+   "status": "imports",
+   "source": "request 2026-12-21: 'Setup everything. Import the new locations and everything'. The add-on is one STFS package (LIVE, content type 2, title 'Phantasy Star Universe: AOTI', 790 files laid out as DATA) inside the zip; dlcimporter/Stfs.cs reads it, Full360.Addon copies what the beta lacks: 275 maps (Scene 103, Scene2 172, all in the beta's 24 area codes: city cg/cx/cy/cz 1000-1002 and 92xx-93xx, 52 rooms cm03xx-, mission areas) and its music (PSO Forest/Cave/Machine/Ship, Illuminus, the bosses'). Left out: no missions (none on the package: they were online), its enemies and bosses (the beta's program has no code for Booma, Gardin, Dark Falz, Mother Brain ...: each enemy has its own SetSelect/Se files in the program; its EnemyLVTable only adds rows 85-128), and its weapons and items (xf_ItemWeaponAll.afs 952 entries named differently from the beta's 583, ga_ItemParam / ga_Text laid out differently).",
    "map_numbers": 0
   },
   {
@@ -66,6 +91,36 @@
    "status": "later",
    "source": "creator 2026-11-14: 'along with ambition of illuminus update'; the folder DATA/DLC-AOTI-PC is already there",
    "map_numbers": 0
+  },
+  {
+   "id": "clementine",
+   "name": "Phantasy Star Universe PC (Clementine patch)",
+   "platform": "pc",
+   "disc_id": "any",
+   "input": "E:/Phantasy Star Universe/PSU Clementine/PSU Game Works Here/DATA",
+   "archive": "DATA",
+   "movies": "none",
+   "out": "DLC-Clementine",
+   "status": "imports",
+   "source": "request 2026-12-22: convert the online-only maps of the PC Clementine patch into the 360 beta's map form, so the Mission Packs' routes that need them (Beach Bum Beast route 3, Snowcap Screamer x3, Sinners' Banquet x3, Castle of Monsters x2, Distant Dream) can be imported by tools/patch_missions.py. The PC's DATA names each file md5(name with '.' made 'a') (PSUC.exe 0x7749C1); the maps are NMLL/TMLL packages, converted file by file (dlcimporter/Pc.cs, rules checked against the 989 maps both versions have: DLC Importer.exe clementine --compare-pc N) and copied into DATA/Scene or Scene2 under their own names (the folder from map_install), never over a file the game has; DATA/DLC-Clementine keeps a copy and maps.json. Run: \"DLC Importer.exe\" clementine",
+   "map_numbers": 0,
+   "maps": [
+    "sn8018",
+    "sv8000",
+    "sv9752",
+    "st8100",
+    "st8101",
+    "st8102",
+    "st8103",
+    "st8104",
+    "st8300",
+    "st9650",
+    "st8501",
+    "st8503",
+    "st8504",
+    "sl9000",
+    "sl9001"
+   ]
   }
  ],
  "formats": [
@@ -204,6 +259,54 @@
    "action": "copy",
    "result": "the PSP's movies (PSMF: H.264 with ATRAC3plus sound), copied into Movie; the beta's DATA has no movies of its own (508 .nbl, 24 .adx, 22 .afs, 1 .csb), so they stay as they are",
    "status": "later"
+  },
+  {
+   "ext": ".nbl",
+   "platform": "pc",
+   "kind": "package",
+   "action": "repack",
+   "result": "the 360's package form (NMLB / TMLB) from the PC's NMLL / TMLL: entries, body laid out again on 0x20 bytes with its pointer table; the texture part's XVR pictures and entry headers are the 360's already (same bytes), only its header is written again",
+   "status": "done"
+  },
+  {
+   "ext": ".xnj",
+   "platform": "pc",
+   "kind": "model",
+   "action": "convert",
+   "result": "the 360's .ynj (NYOB): the same layout, every 32-bit number reversed except the chunk size, strip lengths and indices, node +4..+0xB and texture layer +0x18 (16-bit each), header +0x10 and the root extension kept (dlcimporter/Pc.cs PcYnj); 1,145 of 1,188 shapes in 25 shared maps byte for byte the 360's, the rest other versions of the file",
+   "status": "done"
+  },
+  {
+   "ext": ".xnt",
+   "platform": "pc",
+   "kind": "texture list",
+   "action": "convert",
+   "result": "the 360's .ynt (NYTL): numbers reversed, names kept, each entry's +8 two 16-bit numbers (Pc.cs PcYnt)",
+   "status": "done"
+  },
+  {
+   "ext": ".xnm .xnv .xna",
+   "platform": "pc",
+   "kind": "motion",
+   "action": "convert",
+   "result": "the 360's .ynm / .ynv / .yna: the PSP's rules (Anim.cs), the same layouts under NXMO / NXMA / NXNN",
+   "status": "done"
+  },
+  {
+   "ext": ".dat",
+   "platform": "pc",
+   "kind": "particle",
+   "action": "convert",
+   "result": "the 360's YPD0: numbers reversed except the magic, its name and string table; shape names in it get .ynj/.ynt; version 0x1F -> 0x20 as the 360's (Pc.cs PcDat)",
+   "status": "done"
+  },
+  {
+   "ext": ".rel .xnr",
+   "platform": "pc",
+   "kind": "map table",
+   "action": "convert",
+   "result": "the 360's map tables (LndBlock ... collision.ynr, obj_param.ynr, obj_particle_info.ynr): the PSP's rules (Tables.cs) under NXR",
+   "status": "done"
   }
  ],
  "map_tables": [
@@ -498,5 +601,25 @@
   "about": "A converted PSP map's rooms (its numbered shapes 0203.ynj ... 0504.ynj, a grid of rooms) joined into one shape 0000.ynj, with one texture list 0000.ynt, one material motion 0000.ynv, LndBlock with one room and nbl_scene_filelist naming 0000: the form every field map of the beta's has (dlcimporter/Rooms.cs). A map whose rooms have motions of their own (.ynm, .yna) or didn't convert is left apart.",
   "on": true,
   "source": "creator 2026-11-20 (0.6.176 play, two shots): 'the entrance and exit ways don't have textures and is just see through' - block 1 (sn7005)'s exit doors b1-door-2, b1-next-1, b1-door-3 stood in empty purple: their room 0405 (x -240..-80, z -880..-560) was never drawn, its neighbour 0404 was; both shapes read alike (layout 142/24, materials 0x11, textures a subset of 0404's, centre and radius right). Every beta field map (sn0101-sn1302, sf..., 199 maps) has one room shape 0000.ynj and one LndBlock room; beta cities have several but are built differently (named shapes, no list A). 0.6.178 (creator: 'When players go to look at back the starting door the map disappears', 'Same issue happens when looking at the end doors'): the joined shape kept its first room's node box (+0x70 centre from the node, +0x7C radius, +0x84 half sizes; sn7005 0504's, r 154), which the game culls the whole shape by (beta sn1200: node + box centre = its root centre, r 1427); now the box of every vertex."
- }
+ },
+ "map_merges": [
+  {
+   "id": "clad-6-doors",
+   "base": "Scene/xf_sn_sn8256_00.nbl",
+   "pack": "Scene/xf_sn_cg0001_00.nbl",
+   "target": "Scene/xf_sn_cg8116_00.nbl",
+   "shape": "sn_xxx_psp_lobby.ynj",
+   "hide_textures": [],
+   "take": [
+    "ob_",
+    "obj_param.ynr",
+    "obj_particle_info.ynr",
+    "nbl_obj_unit_filelist.rel",
+    "eff_Point_trans_y75"
+   ],
+   "renumber": {},
+   "door_sound": 0,
+   "purpose": "Clad 6 (zones.json clad-6, the town copy xf_sn_cg8116_00 of PSPI's full lobby sn_xxx_psp_lobby, xf_sn_sn8256_00: the hub with the Little Wing room north, the cafe west and the two shop rooms south, its collision reaching into each through the doorways) with the Colony's objects from the beta's xf_sn_cg0001_00 (take: every ob_ file its nbl_obj_unit_filelist.rel names, its obj_param.ynr and obj_particle_info.ynr, the list itself and the teleport cube's effect eff_Point_trans_y75; only the pictures their .ynt lists name): the Colony sliding door ob_dxx_cg0_door01 (obj_param row 660, TObjDoor model 60) the server places in the four doorways (map_doors.json door-clad-6-*), and the teleport cube ob_yxx_all_server_trans. 2026-12-21: PSPI's own door (its object pack 001d2000, rows 5079..5082 renumbered 600..603) never appeared in game, so the beta's door is used; before that the cut-down lobby sn_lxx_8000 (xf_sn_sn8116_00) whose doors were painted shut and whose floor stopped short of them. Added 2026-12-20"
+  }
+ ]
 }

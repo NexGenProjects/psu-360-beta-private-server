@@ -1,6 +1,6 @@
 {
  "sheet": "music_tracks",
- "about": "Every track the game's script command sound.play_bgm (syscall 253, 822F85B0) can play: one row = one id of its table at 8202DAD8. on_disc: the beta's package holds the file; a track whose file is missing plays nothing. Written into the game folder's dev/Music.json at every start, and checked when a mission's music in MongoDB is changed. Files on the disc that the table never names (jingles and others, which play_bgm can't start): xa_GET_IVENT_ITEM.adx, xa_JOIN_PARTY.adx, xa_LEVEL_UP.adx, xa_LEVEL_UP_JOB.adx, xa_QUEST_IN.adx, xa_SEED_FLOWER_BREAK_DARK.adx, xa_SEED_FLOWER_BREAK_ICE.adx, xa_SEED_FLOWER_BREAL_FIRE.adx, xa_SIGNAL_AFFIAR.adx, xa_SIGNAL_CLEARED.adx, xa_SIGNAL_FAILED.adx, xa_SIGNAL_IVENT.adx, xa_SIGNAL_MISTERY.adx, xa_SIGNAL_PGR.adx, xa_bossA1.adx, xa_bossA2.adx, xa_bossC1.adx, xa_bossC2.adx, xa_dummy.adx, xa_ev02b07.adx.",
+ "about": "Every track the game's script command sound.play_bgm (syscall 253, 822F85B0) can play: one row = one id of its table at 8202DAD8. on_disc: the beta's package holds the file; a track whose file is missing plays nothing. Written into the game folder's dev/Music.json at every start, and checked when a mission's music in MongoDB is changed. Files on the disc that the table never names (jingles and others, which play_bgm can't start): xa_GET_IVENT_ITEM.adx, xa_JOIN_PARTY.adx, xa_LEVEL_UP.adx, xa_LEVEL_UP_JOB.adx, xa_QUEST_IN.adx, xa_SEED_FLOWER_BREAK_DARK.adx, xa_SEED_FLOWER_BREAK_ICE.adx, xa_SEED_FLOWER_BREAL_FIRE.adx, xa_SIGNAL_AFFIAR.adx, xa_SIGNAL_CLEARED.adx, xa_SIGNAL_FAILED.adx, xa_SIGNAL_IVENT.adx, xa_SIGNAL_MISTERY.adx, xa_SIGNAL_PGR.adx, xa_bossA1.adx, xa_bossA2.adx, xa_bossC1.adx, xa_bossC2.adx, xa_dummy.adx, xa_ev02b07.adx. Tracks 122-141 (added 2026-12-22) are rows the beta's table never had: game_patch.json music-table-* moves the table into cave 82709000 and grows it (play_bgm's row count 0x67 -> 123), naming the full game's and the AOTI add-on's looping tracks; imported_by: the DLC Importer step that copies their .adx into DATA (on_disc stays false: the beta's own package lacks them; the server plays them when DATA has the file).",
  "columns": [
   "id",
   "track",
@@ -247,8 +247,8 @@
    "track": 43,
    "file": "xa_MOTWOB_CITY.adx",
    "name": "Moatoob city",
-   "on_disc": false,
-   "source": "psu_demo.pe 8202DAD8 row 29; on_disc from the package"
+   "on_disc": true,
+   "source": "psu_demo.pe 8202DAD8 row 29; on_disc from the package; 2026-12-21: the DLC Importer's full-game step copies xa_MOTWOB_CITY.adx from the Xbox 360 full game (Dagora City); the server plays a track only when its file is in DATA (ZoneFiles.TrackInGame)"
   },
   {
    "id": "track-44",
@@ -645,34 +645,34 @@
   {
    "id": "track-98",
    "track": 98,
-   "file": "xa_EVENT_COMEDY1.adx",
-   "name": "Event Comedy1",
+   "file": "xa_AREA_CASINO.adx",
+   "name": "Casino (AOTI)",
    "on_disc": false,
-   "source": "psu_demo.pe 8202DAD8 row 79; on_disc from the package"
+   "source": "psu_demo.pe 8202DAD8; the name patched by game_patch.json music-track-98 (was xa_EVENT_COMEDY1.adx), 2026-12-21"
   },
   {
    "id": "track-99",
    "track": 99,
-   "file": "xa_EVENT_COMEDY2.adx",
-   "name": "Event Comedy2",
+   "file": "xa_AREA_SEA.adx",
+   "name": "Sea (AOTI)",
    "on_disc": false,
-   "source": "psu_demo.pe 8202DAD8 row 80; on_disc from the package"
+   "source": "psu_demo.pe 8202DAD8; the name patched by game_patch.json music-track-99 (was xa_EVENT_COMEDY2.adx), 2026-12-21"
   },
   {
    "id": "track-100",
    "track": 100,
-   "file": "xa_EVENT_COMEDY3.adx",
-   "name": "Event Comedy3",
+   "file": "xa_AREA_FUJI.adx",
+   "name": "Mount Fuji (AOTI)",
    "on_disc": false,
-   "source": "psu_demo.pe 8202DAD8 row 81; on_disc from the package"
+   "source": "psu_demo.pe 8202DAD8; the name patched by game_patch.json music-track-100 (was xa_EVENT_COMEDY3.adx), 2026-12-21"
   },
   {
    "id": "track-101",
    "track": 101,
-   "file": "xa_EVENT_COMEDY4.adx",
-   "name": "Event Comedy4",
+   "file": "xa_AREA_RUINED_PALM.adx",
+   "name": "Ruined Parum (AOTI)",
    "on_disc": false,
-   "source": "psu_demo.pe 8202DAD8 row 82; on_disc from the package"
+   "source": "psu_demo.pe 8202DAD8; the name patched by game_patch.json music-track-101 (was xa_EVENT_COMEDY4.adx), 2026-12-21"
   },
   {
    "id": "track-102",
@@ -833,6 +833,186 @@
    "name": "Bgm014",
    "on_disc": false,
    "source": "psu_demo.pe 8202DAD8 row 102; on_disc from the package"
+  },
+  {
+   "id": "track-122",
+   "track": 122,
+   "file": "xa_PSO_FOREST.adx",
+   "name": "PSO Forest (AOTI)",
+   "on_disc": false,
+   "imported_by": "aoti-360",
+   "source": "game_patch.json music-table-rows row 103 (moved table 82709000); request 2026-12-22 'Work on additional things to import': the music the beta's table never names; the .adx is in DATA (the DLC Importer's aoti-360 step)"
+  },
+  {
+   "id": "track-123",
+   "track": 123,
+   "file": "xa_PSO_CAVE.adx",
+   "name": "PSO Cave (AOTI)",
+   "on_disc": false,
+   "imported_by": "aoti-360",
+   "source": "game_patch.json music-table-rows row 104 (moved table 82709000); request 2026-12-22 'Work on additional things to import': the music the beta's table never names; the .adx is in DATA (the DLC Importer's aoti-360 step)"
+  },
+  {
+   "id": "track-124",
+   "track": 124,
+   "file": "xa_PSO_MACHINE.adx",
+   "name": "PSO Machine (AOTI)",
+   "on_disc": false,
+   "imported_by": "aoti-360",
+   "source": "game_patch.json music-table-rows row 105 (moved table 82709000); request 2026-12-22 'Work on additional things to import': the music the beta's table never names; the .adx is in DATA (the DLC Importer's aoti-360 step)"
+  },
+  {
+   "id": "track-125",
+   "track": 125,
+   "file": "xa_PSO_SHIP.adx",
+   "name": "PSO Ship (AOTI)",
+   "on_disc": false,
+   "imported_by": "aoti-360",
+   "source": "game_patch.json music-table-rows row 106 (moved table 82709000); request 2026-12-22 'Work on additional things to import': the music the beta's table never names; the .adx is in DATA (the DLC Importer's aoti-360 step)"
+  },
+  {
+   "id": "track-126",
+   "track": 126,
+   "file": "xa_AREA_NEUDAIZ_FOREST.adx",
+   "name": "Neudaiz Forest (AOTI)",
+   "on_disc": false,
+   "imported_by": "aoti-360",
+   "source": "game_patch.json music-table-rows row 107 (moved table 82709000); request 2026-12-22 'Work on additional things to import': the music the beta's table never names; the .adx is in DATA (the DLC Importer's aoti-360 step)"
+  },
+  {
+   "id": "track-127",
+   "track": 127,
+   "file": "xa_ILLUMINUS.adx",
+   "name": "Illuminus (AOTI)",
+   "on_disc": false,
+   "imported_by": "aoti-360",
+   "source": "game_patch.json music-table-rows row 108 (moved table 82709000); request 2026-12-22 'Work on additional things to import': the music the beta's table never names; the .adx is in DATA (the DLC Importer's aoti-360 step)"
+  },
+  {
+   "id": "track-128",
+   "track": 128,
+   "file": "xa_ILLUMINAS.adx",
+   "name": "Illuminas (AOTI)",
+   "on_disc": false,
+   "imported_by": "aoti-360",
+   "source": "game_patch.json music-table-rows row 109 (moved table 82709000); request 2026-12-22 'Work on additional things to import': the music the beta's table never names; the .adx is in DATA (the DLC Importer's aoti-360 step)"
+  },
+  {
+   "id": "track-129",
+   "track": 129,
+   "file": "xa_EATHAN.adx",
+   "name": "Ethan (AOTI)",
+   "on_disc": false,
+   "imported_by": "aoti-360",
+   "source": "game_patch.json music-table-rows row 110 (moved table 82709000); request 2026-12-22 'Work on additional things to import': the music the beta's table never names; the .adx is in DATA (the DLC Importer's aoti-360 step)"
+  },
+  {
+   "id": "track-130",
+   "track": 130,
+   "file": "xa_RAIA.adx",
+   "name": "Laia (AOTI)",
+   "on_disc": false,
+   "imported_by": "aoti-360",
+   "source": "game_patch.json music-table-rows row 111 (moved table 82709000); request 2026-12-22 'Work on additional things to import': the music the beta's table never names; the .adx is in DATA (the DLC Importer's aoti-360 step)"
+  },
+  {
+   "id": "track-131",
+   "track": 131,
+   "file": "xa_MICO.adx",
+   "name": "Mico (AOTI)",
+   "on_disc": false,
+   "imported_by": "aoti-360",
+   "source": "game_patch.json music-table-rows row 112 (moved table 82709000); request 2026-12-22 'Work on additional things to import': the music the beta's table never names; the .adx is in DATA (the DLC Importer's aoti-360 step)"
+  },
+  {
+   "id": "track-132",
+   "track": 132,
+   "file": "xa_BOSS_MOTHER.adx",
+   "name": "Boss Mother Brain (AOTI)",
+   "on_disc": false,
+   "imported_by": "aoti-360",
+   "source": "game_patch.json music-table-rows row 113 (moved table 82709000); request 2026-12-22 'Work on additional things to import': the music the beta's table never names; the .adx is in DATA (the DLC Importer's aoti-360 step)"
+  },
+  {
+   "id": "track-133",
+   "track": 133,
+   "file": "xa_BOSS_WARM.adx",
+   "name": "Boss Worm (AOTI)",
+   "on_disc": false,
+   "imported_by": "aoti-360",
+   "source": "game_patch.json music-table-rows row 114 (moved table 82709000); request 2026-12-22 'Work on additional things to import': the music the beta's table never names; the .adx is in DATA (the DLC Importer's aoti-360 step)"
+  },
+  {
+   "id": "track-134",
+   "track": 134,
+   "file": "xa_BOSS_NEW_MAGASHI.adx",
+   "name": "Boss Magashi (AOTI)",
+   "on_disc": false,
+   "imported_by": "aoti-360",
+   "source": "game_patch.json music-table-rows row 115 (moved table 82709000); request 2026-12-22 'Work on additional things to import': the music the beta's table never names; the .adx is in DATA (the DLC Importer's aoti-360 step)"
+  },
+  {
+   "id": "track-135",
+   "track": 135,
+   "file": "xa_BOSS_DRAGON2.adx",
+   "name": "Boss Dragon 2 (AOTI)",
+   "on_disc": false,
+   "imported_by": "aoti-360",
+   "source": "game_patch.json music-table-rows row 116 (moved table 82709000); request 2026-12-22 'Work on additional things to import': the music the beta's table never names; the .adx is in DATA (the DLC Importer's aoti-360 step)"
+  },
+  {
+   "id": "track-136",
+   "track": 136,
+   "file": "xa_ZACOBOSS1.adx",
+   "name": "Boss 1 (AOTI)",
+   "on_disc": false,
+   "imported_by": "aoti-360",
+   "source": "game_patch.json music-table-rows row 117 (moved table 82709000); request 2026-12-22 'Work on additional things to import': the music the beta's table never names; the .adx is in DATA (the DLC Importer's aoti-360 step)"
+  },
+  {
+   "id": "track-137",
+   "track": 137,
+   "file": "xa_ZACOBOSS2.adx",
+   "name": "Boss 2 (AOTI)",
+   "on_disc": false,
+   "imported_by": "aoti-360",
+   "source": "game_patch.json music-table-rows row 118 (moved table 82709000); request 2026-12-22 'Work on additional things to import': the music the beta's table never names; the .adx is in DATA (the DLC Importer's aoti-360 step)"
+  },
+  {
+   "id": "track-138",
+   "track": 138,
+   "file": "xa_THEME_VOCAL_V2.adx",
+   "name": "Theme Vocal 2 (AOTI)",
+   "on_disc": false,
+   "imported_by": "aoti-360",
+   "source": "game_patch.json music-table-rows row 119 (moved table 82709000); request 2026-12-22 'Work on additional things to import': the music the beta's table never names; the .adx is in DATA (the DLC Importer's aoti-360 step)"
+  },
+  {
+   "id": "track-139",
+   "track": 139,
+   "file": "xa_ENDING1_VOCAL_LOOP.adx",
+   "name": "Ending 1 Vocal loop (AOTI)",
+   "on_disc": false,
+   "imported_by": "aoti-360",
+   "source": "game_patch.json music-table-rows row 120 (moved table 82709000); request 2026-12-22 'Work on additional things to import': the music the beta's table never names; the .adx is in DATA (the DLC Importer's aoti-360 step)"
+  },
+  {
+   "id": "track-140",
+   "track": 140,
+   "file": "xa_ENDING2_ORCH_LOOP.adx",
+   "name": "Ending 2 Orchestra loop (AOTI)",
+   "on_disc": false,
+   "imported_by": "aoti-360",
+   "source": "game_patch.json music-table-rows row 121 (moved table 82709000); request 2026-12-22 'Work on additional things to import': the music the beta's table never names; the .adx is in DATA (the DLC Importer's aoti-360 step)"
+  },
+  {
+   "id": "track-141",
+   "track": 141,
+   "file": "xa_THEME_E3.adx",
+   "name": "Theme E3 (full game)",
+   "on_disc": false,
+   "imported_by": "xbox360-full",
+   "source": "game_patch.json music-table-rows row 122 (moved table 82709000); request 2026-12-22 'Work on additional things to import': the music the beta's table never names; the .adx is in DATA (the DLC Importer's xbox360-full step)"
   }
  ]
 }

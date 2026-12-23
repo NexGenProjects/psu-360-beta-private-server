@@ -2,10 +2,15 @@
 Each counter of sheets/shops.json names one of the game's lists (itemShopData<stage>_<category>.ynr, group = planet;
 loaded the way 821D2E18 and 821D24D8 do offline), its prices come from item00ValueData.ynr (823E1218, 823E1148) and
 its names from the game's text files.
-usage: python -I tools/shop_items.py <folder of unpacked xf_ItemShopData files> <folder of unpacked ga_Text_AE files>"""
+usage: python -I tools/shop_items.py <folder of unpacked xf_ItemShopData files> <folder of unpacked ga_Text_AE files> [dev/All Items.json]"""
 import glob, json, os, struct, sys
 
 SHOPS, TEXT = sys.argv[1], sys.argv[2]
+# optional: the game folder's dev/All Items.json (the server writes it): names for items the text files above don't cover (materials, boards,
+# parts, room goods), added 2026-12-21 for the full conversion's shops
+NAMES = {}
+if len(sys.argv) > 3 and os.path.exists(sys.argv[3]):
+    NAMES = {x['item']: x['name'] for x in json.load(open(sys.argv[3], encoding='utf-8')) if x.get('name')}
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHEETS = os.path.join(ROOT, 'sheets')
 CATEGORIES = ['00Weapon', '01Shield', '02Medicine', '03Disk', '04ButickM', '05ButickF', '06PartsM', '07PartsF',
@@ -76,7 +81,7 @@ def price(code):
     count, table = u32(values, root + (c[0] - 1) * 8), u32(values, root + (c[0] - 1) * 8 + 4)
     variant = c[3] & 0x3F
     if variant >= count:
-        return 0
+        variant = 0         # clothes and parts: the last byte is the colour, every colour at the one price (added 2026-12-21)
     n, at = u16(values, table + variant * 8), u32(values, table + variant * 8 + 4)
     key = int(code[:6], 16) << 8 | variant
     for i in range(n):
@@ -96,8 +101,10 @@ with open(os.path.join(SHEETS, 'shops.json'), encoding='utf-8') as f:
     shops = json.load(f)['rows']
 rows, missing = [], []
 for s in shops:
+    if s.get('menu', 0) != 0:       # only a buy and sell counter has a list (grinders, clothes, Lumilass do not), added 2026-12-21
+        continue
     for order, code in enumerate(items(s['stage'], s['category'], s['group'])):
-        n, p = name(code), price(code)
+        n, p = name(code) or NAMES.get(code, '') or NAMES.get(code[:6] + '00', ''), price(code)
         if not n or p <= 0:
             missing.append((s['id'], code, n, p))
             continue
@@ -130,6 +137,29 @@ for cat in range(1, 0x20):
         for i in range(n):
             code, p = '%08x' % u32(values, at + i * 8), u32(values, at + i * 8 + 4)
             worth.append({'id': 'value-' + code, 'item': code, 'price': p, 'sell': sell(rate, p), 'source': 'item00ValueData.ynr category %d variant %d (sell rate %d/10000); by tools/shop_items.py' % (cat, variant, rate)})
+# clothes and parts sold in a colour (the code's last byte) the value table lists only under colour 0: each colour a shop sells gets
+# that row's price and sell, and its item_details row is the base item's (added 2026-12-21, the full conversion's clothes counters)
+have_value = {w['item']: w for w in worth}
+details_path = os.path.join(SHEETS, 'item_details.json')
+details = json.load(open(details_path, encoding='utf-8'))
+have_detail = {d['item']: d for d in details['rows']}
+added_details = 0
+for r in rows:
+    code, base = r['item'], r['item'][:6] + '00'
+    if code not in have_value and base in have_value:
+        w = dict(have_value[base], id='value-' + code, item=code, source=have_value[base]['source'] + '; colour %s of %s' % (code[6:], base))
+        worth.append(w)
+        have_value[code] = w
+    if code not in have_detail and base in have_detail:
+        d = dict(have_detail[base], id='item-' + code, item=code, source=have_detail[base]['source'] + '; colour %s of %s (tools/shop_items.py)' % (code[6:], base))
+        details['rows'].append(d)
+        have_detail[code] = d
+        added_details += 1
+if added_details:
+    with open(details_path, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(details, f, indent=1, ensure_ascii=False)
+        f.write('\n')
+    print(added_details, 'item_details rows added for colours')
 with open(os.path.join(SHEETS, 'item_values.json'), 'w', encoding='utf-8', newline='\n') as f:
     json.dump({'sheet': 'item_values',
                'about': "What the game says every item is worth, from item00ValueData.ynr by tools/shop_items.py. One row = one item code (its last byte without the top two bits), generated into Shops.Values. sell: what a shop pays for one, worked out the way the game shows it (823E16C8: price x the row's rate / 10000), so the server pays the same.",

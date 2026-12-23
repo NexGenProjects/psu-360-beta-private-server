@@ -549,6 +549,33 @@ namespace PsuServer.Generated
         }
     }
 
+    /// <summary>room-good (130B C2S, decomp). Client handler 823688E8. Your Room's goods (added 2026-12-22): place or take back a room good (TMyRoom setter 8237BCA8 - 823688E8). Place: +0x30 the slot (0-31), +0x32 0, +0x34 the bag item's id. Take back: +0x30 the slot, +0x32 FFFF, +0x34 FFFFFFFF. The game changes nothing itself and waits for S2C 130C. The game's own offline server (823CA3F8) places only an item whose code starts 0B into an empty slot, keeps code[2] as the slot byte, takes one off the bag; taking back gives the good back and empties the slot. Lobby.RoomGood.</summary>
+    public static class RoomGood
+    {
+        public const byte Category = 0x13, Sub = 0x0B, Channel = 2;
+        public const int Size = 56;
+        public static ushort Slot(byte[] p) { return R.U16(p, 0x30); }
+        public static ushort Remove(byte[] p) { return R.U16(p, 0x32); }
+        public static uint ItemId(byte[] p) { return R.U32(p, 0x34); }
+    }
+
+    /// <summary>room-good-reply (130C S2C, decomp). Client handler 82365808. A room good shown or taken away (added 2026-12-22; built by the offline server's 823C9918/823C9B58): +0x30 the slot (below 0x20), +0x32 the xf_myroom_objpack.afs entry, the good's code[2] (0B010700 Sunflower = entry 7, myroom_m008_himawari). 0-0xFE places it (82361820 shows anything above 0x56 as the Unknown box, entry 0x56), anything else (FFFF) takes it away. The room's 32 slot bytes also come in 1327 +0x84 (sheets/room_data.json slots, placed by 823618E8).</summary>
+    public static class RoomGoodReply
+    {
+        public const byte Category = 0x13, Sub = 0x0C, Channel = 3;
+        public const int Size = 56;
+        public static byte[] Build(ushort lid, uint destGid, ushort slot, ushort entry)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(lid));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.U16(p, 0x30, (ushort)(slot));
+            W.U16(p, 0x32, (ushort)(entry));
+            return p;
+        }
+    }
+
     /// <summary>synth-slot (131B S2C, decomp). Client handler 82366198. The mag's synthesis manager (822AD7E0), as the game's own offline server builds it (823CF1E8: 0x90 bytes, channel 3). Kind 0 a board slot (823853E8: Slot, Name 0x2E bytes UTF-16, Item the board's 0x20 bytes; 82385490 with E, D, A mod 10, B; 82385860 A / 10), counted at +0xA; kind 1 a material slot (82385588: Slot, A = which of its four, Name, C, D, E, B), counted at +0xC; kind 2 a synthesis slot (823854D0 ... A; 82385790 E; 823857E8 B, C), counted at +0x12; kind 3 (82385880 Slot, C, Name); kind 4 (823856B8). The synthesis windows open only when the counts are 32, 128 and 32 (823858E8). Every u16 and u32 little-endian, Item as a bag entry (822057E0), Name UTF-16 little-endian.</summary>
     public static class SynthSlot
     {
@@ -2144,6 +2171,32 @@ namespace PsuServer.Generated
             W.U8(p, 0x2D, (byte)(second));
             return p;
         }
+    }
+
+    /// <summary>remote-technics (0A01 S2C, static). Client handler 82213198. Another character's arts on a weapon (added 2026-12-22, for the mag partner's technics): 82213198 puts each of Count entries in the game's table of other characters' arts (*(828F878C)+0x714: 5 characters by id, 4 buttons each, 821D8148 - 821D7E48), keyed by +0x10 (the character's +0x338: a seated partner's npc + 1, a remote player's gid), +0x34 the weapon's item id and the entry's button (+0x3C[i], 0-3); +0x40 + i x 0x28 its data, the technic tier's head and pairs as a 0A0B row carries them from +8 (82211C18 swaps both alike). +0x39 the kind (4 skill, 5 bullet, 6 technic); +0x2C the weapon's 8 link bytes, (number, level - 1) a button, from which 821D7E48 takes the entry's element, kind and level. 821E4410 reads a technic weapon's button from this table for a character that isn't the local player when online (offline it reads the game's own technic table, 823E1310). Needs +0x34 not -1, +0x10 not 0, Count 1 or more. The size is the server's (4 entries).</summary>
+    public static class RemoteTechnics
+    {
+        public const byte Category = 0x0A, Sub = 0x01, Channel = 3;
+        public const int Size = 224;
+        public static byte[] Build(ushort lid, uint srcGid, uint destGid, byte[] links, uint weapon, byte count, byte[] buttons, byte[] data)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(lid));
+            W.U32Be(p, 0xC, (uint)(0x11300));
+            W.U32(p, 0x10, (uint)(srcGid));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.Bytes(p, 0x2C, links, 8);
+            W.U32(p, 0x34, (uint)(weapon));
+            W.U8(p, 0x38, (byte)(count));
+            W.U8(p, 0x39, (byte)(6));
+            W.Bytes(p, 0x3C, buttons, 4);
+            W.Bytes(p, 0x40, data, 160);
+            return p;
+        }
+        public const int LinksSize = 8;
+        public const int ButtonsSize = 4;
+        public const int DataSize = 160;
     }
 
 }

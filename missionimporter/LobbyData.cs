@@ -121,11 +121,24 @@ namespace MissionImporter
     public sealed class TransporterCube : LobbyThing
     {
         [Category("Cube"), ReadOnly(true)] public string Id { get; set; } = "";
+        /// <summary>Off: the game draws no cube (its first setting 255), but players can still use it. Added 2026-12-21.</summary>
+        [Category("Cube"), Description("Off: the cube is invisible in the game, but players can still walk up and use it.")] public bool Visible { get; set; } = true;
+        /// <summary>A Colony lift button (sheets/lifts.json): its list is the other floors. Copies stay lift buttons. Added 2026-12-21.</summary>
+        [Category("Cube"), ReadOnly(true), Description("A lift button: its list is the Colony's other floors (sheets/lifts.json).")] public bool Lift { get; set; }
         [Browsable(false)] public TransporterCube Original { get; set; }
         [Browsable(false)] public bool IsNew => Original == null;
         [Browsable(false)] public override bool CanDelete => IsNew;
-        public override string Label => (IsNew ? "New transporter cube" : "Transporter cube") + " (" + Id + ")";
-        public bool SameAs(TransporterCube o) => o != null && ServerCounter.Near(X, o.X) && ServerCounter.Near(Y, o.Y) && ServerCounter.Near(Z, o.Z) && ServerCounter.Near(Facing, o.Facing);
+        public override string Label => (IsNew ? "New " : "") + (Lift ? "lift button" : "transporter cube") + (Visible ? "" : ", invisible") + " (" + Id + ")";
+        public bool SameAs(TransporterCube o) => o != null && ServerCounter.Near(X, o.X) && ServerCounter.Near(Y, o.Y) && ServerCounter.Near(Z, o.Z) && ServerCounter.Near(Facing, o.Facing) && Visible == o.Visible;
+    }
+    /// <summary>Where a Colony lift button's players arrive on its floor (sheets/lifts.json arrive), dragged like a warp's arrival. Added 2026-12-21.</summary>
+    public sealed class LiftArrival : LobbyThing
+    {
+        [Category("Arrival"), ReadOnly(true), Description("The lift stop (sheets/lifts.json) whose players arrive here, from any other floor's lift.")] public string Lift { get; set; } = "";
+        [Browsable(false)] public LiftArrival Original { get; set; }
+        [Browsable(false)] public override bool CanDelete => false;
+        public override string Label => "Lift arrival (" + Lift + ")";
+        public bool SameAs(LiftArrival o) => o != null && ServerCounter.Near(X, o.X) && ServerCounter.Near(Y, o.Y) && ServerCounter.Near(Z, o.Z) && ServerCounter.Near(Facing, o.Facing);
     }
     /// <summary>A weapon grinding station the Lobby editor made: a clerk and the grind counter in front, as the Grinder Room's.</summary>
     public sealed class GrinderStation : LobbyThing
@@ -164,6 +177,7 @@ namespace MissionImporter
         static readonly List<ShopClerk> sheetClerks = new List<ShopClerk>();
         static readonly List<WarpExit> sheetExits = new List<WarpExit>();
         static readonly List<TransporterCube> sheetCubes = new List<TransporterCube>();
+        static readonly List<LiftArrival> sheetLiftArrivals = new List<LiftArrival>();      // sheets/lifts.json arrive spots (added 2026-12-21)
         static HashSet<string> savedWarps = new HashSet<string>(), savedGrinders = new HashSet<string>();
         static HashSet<string> savedNpcs = new HashSet<string>(), savedCounters = new HashSet<string>();
         static HashSet<int> loadedNumbers = new HashSet<int>();         // the lobby counters' numbers as MongoDB had them (dev/Missions.json lists them as counters too)
@@ -189,7 +203,7 @@ namespace MissionImporter
         /// <summary>The lobbies and what the server puts in them, from its sheets (compiled in, the same tables the server has): the "as the server has it".</summary>
         public static void LoadSheets()
         {
-            Lobbies.Clear(); sheetCounters.Clear(); sheetClerks.Clear(); sheetExits.Clear(); sheetCubes.Clear();
+            Lobbies.Clear(); sheetCounters.Clear(); sheetClerks.Clear(); sheetExits.Clear(); sheetCubes.Clear(); sheetLiftArrivals.Clear();
             var G = PsuServer.Generated.Zones.Maps;
             bool IsLobby(string place) => G.Any(m => m.Id == place && m.Kind == "lobby");
             foreach (var m in G.Where(m => m.Kind == "lobby").GroupBy(m => m.Id).Select(g => g.First()))
@@ -207,8 +221,10 @@ namespace MissionImporter
                 w.Arrival = new WarpArrival { Exit = w, Place = e.To, X = e.ToX, Y = e.ToY, Z = e.ToZ, Facing = e.ToDir };
                 sheetExits.Add(w);
             }
-            foreach (var o in PsuServer.Generated.Zones.Objects.Where(o => IsLobby(o.Place) && o.Kind == "uni-cube"))
-                sheetCubes.Add(new TransporterCube { Id = o.Id, Place = o.Place, X = o.X, Y = o.Y, Z = o.Z, Facing = o.Ry });
+            foreach (var o in PsuServer.Generated.Zones.Objects.Where(o => IsLobby(o.Place) && (o.Kind == "uni-cube" || o.Kind == "lift")))      // lift buttons too (lifts.json, added 2026-12-21)
+                sheetCubes.Add(new TransporterCube { Id = o.Id, Place = o.Place, X = o.X, Y = o.Y, Z = o.Z, Facing = o.Ry, Visible = o.I >= 0 && o.I <= 9, Lift = o.Kind == "lift" });
+            foreach (var l in PsuServer.Generated.Zones.Lifts.Where(l => IsLobby(l.Place)))
+                sheetLiftArrivals.Add(new LiftArrival { Lift = l.Id, Place = l.Place, X = l.ArriveX, Y = l.ArriveY, Z = l.ArriveZ, Facing = l.ArriveDir });
         }
         static WarpExit Clone(WarpExit w)
         {
@@ -216,7 +232,7 @@ namespace MissionImporter
             c.Arrival = new WarpArrival { Exit = c, Place = w.Arrival.Place, X = w.Arrival.X, Y = w.Arrival.Y, Z = w.Arrival.Z, Facing = w.Arrival.Facing, Locked = w.Arrival.Locked };
             return c;
         }
-        static TransporterCube Clone(TransporterCube t) => new TransporterCube { Id = t.Id, Place = t.Place, X = t.X, Y = t.Y, Z = t.Z, Facing = t.Facing, Locked = t.Locked };
+        static TransporterCube Clone(TransporterCube t) => new TransporterCube { Id = t.Id, Place = t.Place, X = t.X, Y = t.Y, Z = t.Z, Facing = t.Facing, Locked = t.Locked, Visible = t.Visible, Lift = t.Lift };
         static ServerCounter Clone(ServerCounter c) => new ServerCounter { Id = c.Id, Place = c.Place, Number = c.Number, City = c.City, Name = c.Name, Text = c.Text, Background = c.Background, X = c.X, Y = c.Y, Z = c.Z, Facing = c.Facing, Locked = c.Locked };
         static ShopClerk Clone(ShopClerk c) => new ShopClerk { Id = c.Id, Place = c.Place, Shop = c.Shop, Model = c.Model, Greeting = c.Greeting, X = c.X, Y = c.Y, Z = c.Z, Facing = c.Facing, Locked = c.Locked };
         /// <summary>Everything in the lobbies: the server's counters and clerks with MongoDB's changes, the Lobby editor's NPCs and counters, and the saved missions' own.</summary>
@@ -291,8 +307,18 @@ namespace MissionImporter
             {
                 var c = Clone(o); c.Original = o;
                 var row = warpRows.FirstOrDefault(r => S(r, "_id") == o.Id && S(r, "kind") == "cube");
-                if (row != null) { c.X = Fl(row, "x"); c.Y = Fl(row, "y"); c.Z = Fl(row, "z"); c.Facing = Fl(row, "facing"); c.Locked = Bo(row, "locked"); savedWarps.Add(o.Id); }
+                if (row != null) { c.X = Fl(row, "x"); c.Y = Fl(row, "y"); c.Z = Fl(row, "z"); c.Facing = Fl(row, "facing"); c.Locked = Bo(row, "locked"); if (row.ContainsKey("hidden")) c.Visible = !Bo(row, "hidden"); savedWarps.Add(o.Id); }
                 Things.Add(c);
+            }
+            foreach (var o in sheetLiftArrivals)       // a lift's arrival: its own row, else moved with its button as the server does (LobbyEdits), added 2026-12-21
+            {
+                var a = new LiftArrival { Lift = o.Lift, Place = o.Place, X = o.X, Y = o.Y, Z = o.Z, Facing = o.Facing, Original = o };
+                var row = warpRows.FirstOrDefault(r => S(r, "_id") == ArrivalId(o.Lift) && S(r, "kind") == "liftArrive");
+                var cubeRow = warpRows.FirstOrDefault(r => S(r, "_id") == o.Lift && S(r, "kind") == "cube");
+                var cube = sheetCubes.FirstOrDefault(q => q.Id == o.Lift);
+                if (row != null) { a.X = Fl(row, "x"); a.Y = Fl(row, "y"); a.Z = Fl(row, "z"); a.Facing = Fl(row, "facing"); a.Locked = Bo(row, "locked"); savedWarps.Add(ArrivalId(o.Lift)); }
+                else if (cubeRow != null && cube != null) { a.X += Fl(cubeRow, "x") - cube.X; a.Y += Fl(cubeRow, "y") - cube.Y; a.Z += Fl(cubeRow, "z") - cube.Z; }
+                Things.Add(a);
             }
             foreach (var r in warpRows.Where(r => S(r, "new") == "True"))
             {
@@ -304,7 +330,7 @@ namespace MissionImporter
                     Things.Add(w); Things.Add(w.Arrival);
                 }
                 else if (S(r, "kind") == "cube")
-                    Things.Add(new TransporterCube { Id = S(r, "_id"), Place = S(r, "place"), X = Fl(r, "x"), Y = Fl(r, "y"), Z = Fl(r, "z"), Facing = Fl(r, "facing"), Locked = Bo(r, "locked") });
+                    Things.Add(new TransporterCube { Id = S(r, "_id"), Place = S(r, "place"), X = Fl(r, "x"), Y = Fl(r, "y"), Z = Fl(r, "z"), Facing = Fl(r, "facing"), Locked = Bo(r, "locked"), Visible = !Bo(r, "hidden"), Lift = Bo(r, "lift") });
                 savedWarps.Add(S(r, "_id"));
             }
             foreach (var r in grinderRows)
@@ -353,10 +379,13 @@ namespace MissionImporter
                     case WarpArrival _:
                         break; // Re-added below via warpMap to keep WarpExit <-> WarpArrival linked
                     case TransporterCube tc:
-                        copy.Add(new TransporterCube { Id = tc.Id, Place = tc.Place, X = tc.X, Y = tc.Y, Z = tc.Z, Facing = tc.Facing, Locked = tc.Locked, Original = tc.Original });
+                        copy.Add(new TransporterCube { Id = tc.Id, Place = tc.Place, X = tc.X, Y = tc.Y, Z = tc.Z, Facing = tc.Facing, Locked = tc.Locked, Original = tc.Original, Visible = tc.Visible, Lift = tc.Lift });
                         break;
                     case GrinderStation gs:
                         copy.Add(new GrinderStation { Id = gs.Id, Place = gs.Place, Name = gs.Name, Model = gs.Model, Greeting = gs.Greeting, X = gs.X, Y = gs.Y, Z = gs.Z, Facing = gs.Facing, Locked = gs.Locked });
+                        break;
+                    case LiftArrival la:
+                        copy.Add(new LiftArrival { Lift = la.Lift, Place = la.Place, X = la.X, Y = la.Y, Z = la.Z, Facing = la.Facing, Locked = la.Locked, Original = la.Original });
                         break;
                     case MissionMark mm:
                         copy.Add(new MissionMark { Mission = mm.Mission, What = mm.What, Place = mm.Place, X = mm.X, Y = mm.Y, Z = mm.Z, Facing = mm.Facing, Locked = mm.Locked });
@@ -375,6 +404,8 @@ namespace MissionImporter
         }
         /// <summary>Returns all lobby entities currently placed inside the specified lobby place ID.</summary>
         public static IEnumerable<LobbyThing> In(string place) => Things.Where(t => t.Place == place);
+        /// <summary>The MongoDB row id of a lift's arrival (Warps, kind liftArrive). Added 2026-12-21.</summary>
+        public static string ArrivalId(string lift) => lift + "-arrive";
         static string IdOf(LobbyThing t) => t is LobbyNpc n ? n.Id : t is LobbyCounter c ? c.Id : t is WarpExit w ? w.Id : t is TransporterCube q ? q.Id : t is GrinderStation g ? g.Id : null;
         /// <summary>Generates a unique lobby entity _id using the given prefix without colliding with saved MongoDB IDs.</summary>
         public static string NewId(string stem)
@@ -479,8 +510,15 @@ namespace MissionImporter
                 }
                 foreach (var c in Things.OfType<TransporterCube>().Where(c => c.IsNew || !c.SameAs(c.Original)))
                 {
-                    db.Replace(LobbyEdits.WarpList, c.Id, D("_id", c.Id, "kind", "cube", "new", c.IsNew, "place", c.Place, "x", c.X, "y", c.Y, "z", c.Z, "facing", c.Facing, "locked", c.Locked, "howTo", WarpHowTo));
+                    db.Replace(LobbyEdits.WarpList, c.Id, D("_id", c.Id, "kind", "cube", "new", c.IsNew, "place", c.Place, "x", c.X, "y", c.Y, "z", c.Z, "facing", c.Facing, "locked", c.Locked, "hidden", !c.Visible, "lift", c.Lift, "howTo", WarpHowTo));
                     keepWarps.Add(c.Id); warps++;
+                }
+                foreach (var a in Things.OfType<LiftArrival>())      // a lift's arrival: kept as shown when it or its button moved (added 2026-12-21)
+                {
+                    var cube = Things.OfType<TransporterCube>().FirstOrDefault(q => q.Id == a.Lift);
+                    if (a.SameAs(a.Original) && (cube == null || cube.SameAs(cube.Original))) continue;
+                    db.Replace(LobbyEdits.WarpList, ArrivalId(a.Lift), D("_id", ArrivalId(a.Lift), "kind", "liftArrive", "lift", a.Lift, "place", a.Place, "x", a.X, "y", a.Y, "z", a.Z, "facing", a.Facing, "locked", a.Locked, "howTo", WarpHowTo));
+                    keepWarps.Add(ArrivalId(a.Lift)); warps++;
                 }
                 foreach (var gone in savedWarps.Where(id => !keepWarps.Contains(id)).ToList()) db.Delete(LobbyEdits.WarpList, gone);
                 savedWarps = keepWarps;
@@ -520,8 +558,9 @@ namespace MissionImporter
         {
             if (t is ServerCounter c) { var o = c.Original; c.X = o.X; c.Y = o.Y; c.Z = o.Z; c.Facing = o.Facing; c.Name = o.Name; c.Text = o.Text; c.Background = o.Background; return true; }
             if (t is WarpArrival a) t = a.Exit;
+            if (t is LiftArrival la && la.Original != null) { var o = la.Original; la.X = o.X; la.Y = o.Y; la.Z = o.Z; la.Facing = o.Facing; return true; }
             if (t is WarpExit w && w.Original != null) { var o = w.Original; w.X = o.X; w.Y = o.Y; w.Z = o.Z; w.Radius = o.Radius; w.LowestHeight = o.LowestHeight; w.GoesTo = o.GoesTo; w.ArriveX = o.ArriveX; w.ArriveY = o.ArriveY; w.ArriveZ = o.ArriveZ; w.ArriveFacing = o.ArriveFacing; return true; }
-            if (t is TransporterCube q && q.Original != null) { var o = q.Original; q.X = o.X; q.Y = o.Y; q.Z = o.Z; q.Facing = o.Facing; return true; }
+            if (t is TransporterCube q && q.Original != null) { var o = q.Original; q.X = o.X; q.Y = o.Y; q.Z = o.Z; q.Facing = o.Facing; q.Visible = o.Visible; return true; }
             if (t is ShopClerk k) { var o = k.Original; k.X = o.X; k.Y = o.Y; k.Z = o.Z; k.Facing = o.Facing; k.Model = o.Model; k.Greeting = o.Greeting; return true; }
             return false;
         }

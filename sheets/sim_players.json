@@ -141,26 +141,26 @@
     {
       "id": "buy-weapon",
       "kind": "shop",
-      "target": "grm-weapons",
+      "target": "extra-parum-grm-0",
       "value": "01010000,01140000,01090000,01060000,01130000,01070000,010a0000",
       "purpose": "A weapon from GRM Weapons: player n tries these in turn from the nth, the first it can pay for (all C grade, so a Grinder C grinds them)",
-      "source": "creator 2026-11-16: 'a new option in the launcher called simulate players ... fake players based on the xbox ... disabled by default by a check box ... connect to the server after 3 minutes ... make different characters ... do the missions Unsafe passage, mad creatures and de-ragan mission ... buy things from the shops for weapons and grind weapons'"
+      "source": "creator 2026-11-16: 'a new option in the launcher called simulate players ... fake players based on the xbox ... disabled by default by a check box ... connect to the server after 3 minutes ... make different characters ... do the missions Unsafe passage, mad creatures and de-ragan mission ... buy things from the shops for weapons and grind weapons'; 2026-12-21 the full conversion's shop (tools/extra_mode.py)"
     },
     {
       "id": "buy-grinder",
       "kind": "shop",
-      "target": "grm-items",
+      "target": "extra-parum-grm-3",
       "value": "0f010000",
       "purpose": "A Grinder C +1 from GRM Items, for the grind",
-      "source": "creator 2026-11-16: 'a new option in the launcher called simulate players ... fake players based on the xbox ... disabled by default by a check box ... connect to the server after 3 minutes ... make different characters ... do the missions Unsafe passage, mad creatures and de-ragan mission ... buy things from the shops for weapons and grind weapons'"
+      "source": "creator 2026-11-16: 'a new option in the launcher called simulate players ... fake players based on the xbox ... disabled by default by a check box ... connect to the server after 3 minutes ... make different characters ... do the missions Unsafe passage, mad creatures and de-ragan mission ... buy things from the shops for weapons and grind weapons'; 2026-12-21 the full conversion's shop (tools/extra_mode.py)"
     },
     {
       "id": "grind",
       "kind": "grind",
-      "target": "colony-grinder-1",
+      "target": "extra-colony-grinder-93",
       "value": "0f010000",
       "purpose": "At the Grinder Room's counter: the grinder on the newest weapon in the bag (0105 action 8, answer 0106)",
-      "source": "tools/grindbot.py"
+      "source": "tools/grindbot.py; 2026-12-21 the full conversion's shop (tools/extra_mode.py)"
     }
   ]
 }

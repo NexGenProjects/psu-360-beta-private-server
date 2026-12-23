@@ -14,14 +14,17 @@ namespace ItemManager
     /// <summary>
     /// Clothes from the PSP DLC into the game (added 2026-12-06: 'Make it where we can import clothes as well', 'do all of the steps listed and
     /// continue'). MODLOG 'clothes import notes' (1)-(4):
-    ///  - a clothes item 09 TT NN (TT 1 Tops / 2 Bottoms / 3 Shoes) wears the pieces m_/f_ &lt;upper|lower|shoes&gt;_&lt;NN x 100&gt; (male / female);
+    ///  - a clothes item 09 TT NN (TT 1 Tops / 2 Bottoms / 3 Shoes) is the row at POSITION NN of type TT's list, one row and one sex (823E3030, the
+    ///    PSP's the same: its text has a line per row); it wears the pieces m_/f_ &lt;upper|lower|shoes&gt;_&lt;the row's number x 100&gt; (82352368)
+    ///    (fixed 2026-12-22: the import took NN for the number, so an imported item's code named another row);
     ///  - a piece is an archive of 8 files: &lt;name&gt;_res_00.ynr (the shape: an NYOB object under 'NYR', its vertex data packed after the root, header
     ///    +0x10 LE region size, +0x14 its pointer), res_01..05.bin (the 5 color versions, 'RIZN' paletted), res_06.bin (a 16-color picture) and
     ///    nbl_&lt;name&gt;_filelist.rel; the PSP's: &lt;xx&gt;&lt;n&gt;a.unr (a NUOB under 'NUR'), b..g.bin ('RIPP', half size, RGBA palettes), its filelist;
     ///  - the game finds a piece through partsinfo.ynr (ga_tbl.nbl and ga_PlyMakeCommon.nbl: names, then 16-byte records {id, name, slot in
     ///    xf_PlyDrawResParts.afs, flags} sorted by id = kind &lt;&lt; 24 | female 0x100000 | (number / 100) &lt;&lt; 8); the PSP's partsinfo.unr gives a piece's flags;
     ///  - itemSuitParam.ynr (ga_ItemParam.nbl): per type {count, pointer}, 10-byte rows {u16 number, kind/style, flags, 0x1B male / 0x2B female, 5 bytes},
-    ///    the PSP's 16-byte rows the same with 6 more bytes; the game scans the rows, so new ones go at the end of the type's list.
+    ///    the PSP's 16-byte rows the same with 6 more bytes; new rows go at the end of the type's list, so their codes are the list's next two
+    ///    positions (male, then female; added 2026-12-22).
     /// </summary>
     static class Clothes
     {
@@ -81,7 +84,9 @@ namespace ItemManager
         }
 
         /// <summary>The PSP's suit rows (16 bytes) for an item: male and female.</summary>
-        static (byte[] Male, byte[] Female) PspRows(string game, int type, int number)
+        /// <summary>The PSP item's own row (its code's NN is its position, added 2026-12-22) gives the piece number; the male and the female
+        /// rows of that number come in together.</summary>
+        static (byte[] Male, byte[] Female, int Number) PspRows(string game, int type, int position)
         {
             string catalog = Items.PspCatalog(game) ?? throw new Exception("no PSP DLC");
             var root = (Dictionary<string, object>)new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.DeserializeObject(File.ReadAllText(catalog));
@@ -90,13 +95,15 @@ namespace ItemManager
             var d = file.Data; var ptr = file.Ptrs.ToDictionary(p => p.Key, p => p.Value);
             int r = BitConverter.ToInt32(d, 8), cnt = BitConverter.ToInt32(d, r + 8 * (type - 1)), at = ptr.TryGetValue(r + 8 * (type - 1) + 4, out int v) ? v : BitConverter.ToInt32(d, r + 8 * (type - 1) + 4);
             byte[] m = null, w = null;
+            if (position < 0 || position >= cnt) return (null, null, -1);
+            int number = BitConverter.ToUInt16(d, at + 16 * position);
             for (int i = 0; i < cnt; i++)
             {
                 var row = new byte[16]; Array.Copy(d, at + 16 * i, row, 0, 16);
                 if (BitConverter.ToUInt16(row, 0) != number) continue;
-                if (row[4] == Male) m = row; else if (row[4] == Female) w = row;
+                if (row[4] == Male && m == null) m = row; else if (row[4] == Female && w == null) w = row;
             }
-            return (m, w);
+            return (m, w, number);
         }
 
         static Dictionary<uint, uint> pspFlags;
@@ -362,13 +369,107 @@ namespace ItemManager
             return new HashSet<int>(Enumerable.Range(0, cnt).Select(i => d[ptr + 10 * i] << 8 | d[ptr + 10 * i + 1]));
         }
 
-        /// <summary>Free numbers of a clothes type: no rows, no pieces of that number for either sex, no game or imported item (1-255).</summary>
+        /// <summary>Free piece numbers of a clothes type: no rows, no pieces of that number for either sex (1-255). The item codes do not
+        /// come from the number but from the list's next positions (NextCodes; added 2026-12-22).</summary>
         public static List<int> FreeNumbers(string data, int type, ISet<string> taken)
         {
             var suit = Importer.ReadNbl(File.ReadAllBytes(Path.Combine(data, Importer.ParamNbl))).First(x => x.Name == "itemSuitParam.ynr").Data;
             var rows = SuitNumbers(suit, type); var ids = PieceIds(data);
-            return Enumerable.Range(1, 255).Where(nn => !rows.Contains(nn) && !ids.Contains(PieceId(false, type, nn)) && !ids.Contains(PieceId(true, type, nn))
-                && !taken.Contains(string.Format("09{0:X2}{1:X2}00", type, nn))).ToList();
+            return Enumerable.Range(1, 255).Where(nn => !rows.Contains(nn) && !ids.Contains(PieceId(false, type, nn)) && !ids.Contains(PieceId(true, type, nn))).ToList();
+        }
+
+        /// <summary>The two codes an import gets: the type's next two list positions, male then female (09 TT NN 00, NN = position, 823E3030),
+        /// or null when the list is full (NN is one byte) or an item already uses one (added 2026-12-22).</summary>
+        public static string[] NextCodes(string data, int type, ISet<string> taken) => NextCodes(data, type, taken, out _);
+
+        /// <summary>NextCodes, and why there are none (added 2026-12-22): also none when itemCommonInfo.ynr can't be made to cover them (CoverCodes).</summary>
+        public static string[] NextCodes(string data, int type, ISet<string> taken, out string why)
+        {
+            var param = Importer.ReadNbl(File.ReadAllBytes(Path.Combine(data, Importer.ParamNbl)));
+            var suit = param.First(x => x.Name == "itemSuitParam.ynr").Data;
+            int root = (int)Be(suit, 8), cnt = (int)Be(suit, root + 8 * (type - 1));
+            why = null;
+            if (cnt + 2 > 255) { why = "the " + TypeNames[type - 1] + " list is full (an itemCommonInfo group holds numbers 0-254)"; return null; }      // was 256: a group's count is one byte (added 2026-12-22)
+            var codes = new[] { string.Format("09{0:X2}{1:X2}00", type, cnt), string.Format("09{0:X2}{1:X2}00", type, cnt + 1) };
+            if (taken != null && codes.Any(taken.Contains)) { why = "an item already uses " + string.Join(" or ", codes.Where(taken.Contains)); return null; }
+            try { CoverCodes(param.First(IsCommonInfo), codes); }      // on this copy only: says whether the import's own CoverCodes can work
+            catch (Exception ex) { why = ex.Message; return null; }
+            return codes;
+        }
+
+        static bool IsCommonInfo(NblFile f) => f.Name.Equals("itemCommonInfo.ynr", StringComparison.OrdinalIgnoreCase);
+        static int S16(byte[] b, int o) => (short)(b[o] << 8 | b[o + 1]);
+        static void SetBe16(byte[] b, int o, int v) { b[o] = (byte)(v >> 8); b[o + 1] = (byte)v; }
+
+        /// <summary>
+        /// itemCommonInfo.ynr made to cover the codes (added 2026-12-22), the rules of tools/pc_items.py's Common.extend and repair: 823E0CC8
+        /// (every item the bag or a shop builds) refuses a code whose number is past its group's count (u8), and also one whose start + number
+        /// reaches the entry's count (s16 at +4). root {u32 entries, u32 type table}; type table 2 bytes a type {s8 first entry, s8 variants};
+        /// an entry (0x10) {u32 bytes, s16 count, s16 groups, u32 starts (s16 each), u32 counts (u8 each)}; the item's byte is
+        /// bytes[starts[group - 1] + number] (the client keeps only its low 5 bits, the rarity). A short group grows at its end, padded to 4
+        /// bytes with 0xC0 (the beta's own byte for most clothes, rarity 0), the groups after it move up, and the count covers every group's
+        /// end, padding included. The new numbers get 0xC0 too. A missing group is refused (new client data layout).
+        /// </summary>
+        internal static void CoverCodes(NblFile f, IEnumerable<string> codes)
+        {
+            foreach (string code in codes.OrderByDescending(x => x, StringComparer.OrdinalIgnoreCase))      // the highest number first: one growth covers the lower ones
+            {
+                byte[] c = Enumerable.Range(0, 4).Select(i => Convert.ToByte(code.Substring(i * 2, 2), 16)).ToArray();
+                var d = f.Data;
+                int root = (int)Be(d, 8), typ = (int)Be(d, root + 4);
+                int first = (sbyte)d[typ + (c[0] - 1) * 2], variants = (sbyte)d[typ + (c[0] - 1) * 2 + 1], v = c[3] & 0x3F;
+                if (first < 0 || v >= variants) throw new Exception(code + ": itemCommonInfo has no entry for this type and variant");
+                int Entry() => (int)Be(f.Data, (int)Be(f.Data, 8)) + (first + v) * 0x10;
+                int e = Entry();
+                int bp = (int)Be(d, e), cnt = S16(d, e + 4), ng = S16(d, e + 6), gs = (int)Be(d, e + 8), gc = (int)Be(d, e + 12), g = c[1] - 1;
+                if (g < 0 || g >= ng) throw new Exception(code + ": itemCommonInfo has " + ng + " groups for this type; the Item Manager doesn't add groups");
+                var starts = Enumerable.Range(0, ng).Select(i => S16(d, gs + i * 2)).ToArray();
+                var counts = Enumerable.Range(0, ng).Select(i => (int)d[gc + i]).ToArray();
+                int need = c[2] + 1;
+                if (need > counts[g])
+                {
+                    if (need > 255) throw new Exception(code + ": an itemCommonInfo group holds at most 255 numbers");
+                    int add = need - counts[g], pad = Up(add, 4) - add, at = bp + starts[g] + counts[g];
+                    var bytes = Enumerable.Repeat((byte)0xC0, add + pad).ToArray();
+                    InsertAt(f, at, bytes, e);      // the entry's own bytes pointer stays when it points at the new bytes
+                    d = f.Data; e = Entry(); gs = (int)Be(d, e + 8); gc = (int)Be(d, e + 12);
+                    for (int i = 0; i < ng; i++)
+                        if (i != g && starts[i] >= starts[g] + counts[g]) { starts[i] += add + pad; SetBe16(d, gs + i * 2, starts[i]); }
+                    counts[g] = need; d[gc + g] = (byte)need;
+                    cnt += add;
+                }
+                int span = Enumerable.Range(0, ng).Select(i => starts[i] + counts[i]).DefaultIfEmpty(0).Max();
+                SetBe16(f.Data, e + 4, Math.Max(cnt, span));
+            }
+        }
+
+        /// <summary>Bytes put into a file at `at`: every pointer to `at` or past it moves (but the one at keepField when it points at `at`), as
+        /// tools/pc_items.py's File.insert (added 2026-12-22).</summary>
+        static void InsertAt(NblFile f, int at, byte[] data, int keepField)
+        {
+            var d = f.Data; int n = data.Length;
+            var o = new byte[d.Length + n];
+            Array.Copy(d, 0, o, 0, at); Array.Copy(data, 0, o, at, n); Array.Copy(d, at, o, at + n, d.Length - at);
+            var ptrs = new List<int>();
+            foreach (int p in f.Pointers)
+            {
+                int q = p >= at ? p + n : p;
+                uint val = Be(o, q);
+                if (val >= at && !(val == at && p == keepField)) SetBe(o, q, val + (uint)n);
+                ptrs.Add(q);
+            }
+            ptrs.Sort();
+            if (Be(o, 8) >= at) SetBe(o, 8, Be(o, 8) + (uint)n);
+            BitConverter.GetBytes(BitConverter.ToInt32(o, 4) + n).CopyTo(o, 4);
+            f.Data = o; f.Pointers = ptrs;
+        }
+
+        /// <summary>The piece number of the PSP item's own row (its code's NN is the row's position; added 2026-12-22), or -1.</summary>
+        public static int PspNumber(string game, Item psp)
+        {
+            int type = Convert.ToInt32(psp.Number.Substring(2, 2), 16), position = Convert.ToInt32(psp.Number.Substring(4, 2), 16);
+            if (type < 1 || type > 3) return -1;
+            try { return PspRows(game, type, position).Number; } catch { return -1; }
         }
 
         /// <summary>Whether the PSP item's own number is open in the game: no rows, no pieces (the game's text often names numbers it never used).</summary>
@@ -382,23 +483,32 @@ namespace ItemManager
         /// <summary>What a PSP clothes item needs that is there: its two pieces and its two rows.</summary>
         public static string Missing(string game, Item psp)
         {
-            int type = Convert.ToInt32(psp.Number.Substring(2, 2), 16), number = Convert.ToInt32(psp.Number.Substring(4, 2), 16);
+            int type = Convert.ToInt32(psp.Number.Substring(2, 2), 16), position = Convert.ToInt32(psp.Number.Substring(4, 2), 16);
             if (type < 1 || type > 3) return "only Tops, Bottoms and Shoes can be imported";
+            var (m, w, number) = PspRows(game, type, position);      // the row at the code's position gives the piece number (added 2026-12-22)
+            if (number < 0) return "the PSP DLC's clothes table has no row at position " + position;
+            if (m == null || w == null) return "the PSP DLC's clothes table has no " + (m == null ? "male" : "female") + " row of number " + number;
             var pieces = PspPieces(game);
             var gone = new[] { false, true }.Select(f => PieceName(f, type, number)).Where(n => !pieces.ContainsKey(n)).ToList();
             if (gone.Count > 0) return "the PSP DLC lacks " + string.Join(" and ", gone);
-            var (m, w) = PspRows(game, type, number);
-            if (m == null || w == null) return "the PSP DLC's clothes table has no " + (m == null ? "male" : "female") + " row for it";
             return null;
         }
 
-        /// <summary>Imports a PSP clothes item at a free number: both pieces converted into new archive slots, both parts lists, the two rows, the name.</summary>
+        /// <summary>Imports a PSP clothes item at a free piece number: both pieces converted into new archive slots, both parts lists, the two
+        /// rows at the end of the type's list and their two codes (male, female: the rows' positions), each named.</summary>
         public static string Import(string game, Item psp, int number, string name, int price, int sell)
         {
             if (Importer.GameRunning()) throw new Exception("close the game first (it reads these files when it starts)");
             string data = Importer.Data(game) ?? throw new Exception("the game's DATA folder wasn't found");
-            int type = Convert.ToInt32(psp.Number.Substring(2, 2), 16), pspNumber = Convert.ToInt32(psp.Number.Substring(4, 2), 16);
+            int type = Convert.ToInt32(psp.Number.Substring(2, 2), 16), pspNumber = PspNumber(game, psp);
             string why = Missing(game, psp); if (why != null) throw new Exception(why);
+            var taken = new HashSet<string>(Importer.ReadImported(game).Select(r => Convert.ToString(r["item"]).ToUpperInvariant()), StringComparer.OrdinalIgnoreCase);
+            var codes = NextCodes(data, type, taken, out string noCodes) ?? throw new Exception("no two free codes at the end of the " + TypeNames[type - 1] + " list: " + noCodes);
+            var param = Importer.ReadNbl(File.ReadAllBytes(Path.Combine(data, Importer.ParamNbl)));      // the rows and itemCommonInfo first, so a refusal writes nothing (added 2026-12-22)
+            var (pm, pw, _) = PspRows(game, type, Convert.ToInt32(psp.Number.Substring(4, 2), 16));
+            byte[] Row(byte[] r) { var b = new byte[10]; b[0] = (byte)(number >> 8); b[1] = (byte)number; b[2] = r[2]; b[3] = r[3]; b[4] = r[4]; Array.Copy(r, 6, b, 5, 5); return b; }
+            AddSuitRows(param.First(x => x.Name == "itemSuitParam.ynr"), type, Row(pm), Row(pw));
+            CoverCodes(param.First(IsCommonInfo), codes);      // added 2026-12-22: the client refuses a code itemCommonInfo doesn't cover (823E0CC8)
             foreach (var f in new[] { PartsAfs, TblNbl, MakeNbl, Importer.ParamNbl, Importer.TextNbl }) Importer.BackupFile(data, f);
             var pieces = PspPieces(game);
             var afs = File.ReadAllBytes(Path.Combine(data, PartsAfs));
@@ -413,20 +523,18 @@ namespace ItemManager
                 AddPieceInfo(tbl.First(x => x.Name == "partsinfo.ynr"), id, newName, slot, flags);
                 AddPieceInfo(make.First(x => x.Name == "partsinfo.ynr"), id, newName, slot, flags);
             }
-            var param = Importer.ReadNbl(File.ReadAllBytes(Path.Combine(data, Importer.ParamNbl)));
-            var (pm, pw) = PspRows(game, type, pspNumber);
-            byte[] Row(byte[] r) { var b = new byte[10]; b[0] = (byte)(number >> 8); b[1] = (byte)number; b[2] = r[2]; b[3] = r[3]; b[4] = r[4]; Array.Copy(r, 6, b, 5, 5); return b; }
-            AddSuitRows(param.First(x => x.Name == "itemSuitParam.ynr"), type, Row(pm), Row(pw));
             var texts = Importer.ReadNbl(File.ReadAllBytes(Path.Combine(data, Importer.TextNbl)));
             File.WriteAllBytes(Path.Combine(data, PartsAfs), afs);
             File.WriteAllBytes(Path.Combine(data, TblNbl), PsuServer.Data.Nbl.Pack(tbl));
             File.WriteAllBytes(Path.Combine(data, MakeNbl), PsuServer.Data.Nbl.Pack(make));
             File.WriteAllBytes(Path.Combine(data, Importer.ParamNbl), PsuServer.Data.Nbl.Pack(param));
-            string item = string.Format("09{0:X2}{1:X2}00", type, number);
-            Importer.Rename(game, item, name);
-            Importer.AddImportedRow(game, item, name, "Clothes", TypeNames[type - 1], price, sell, psp.Where);
-            return name + " is in the game as " + item + " (" + TypeNames[type - 1] + ", pieces " + PieceName(false, type, number) + " and " + PieceName(true, type, number)
-                + "). The private server knows it from its next start.";
+            foreach (string item in codes)      // one code per row: male at the list's old end, female after it (added 2026-12-22)
+            {
+                Importer.Rename(game, item, name);
+                Importer.AddImportedRow(game, item, name, "Clothes", TypeNames[type - 1], price, sell, psp.Where);
+            }
+            return name + " is in the game as " + codes[0] + " (male) and " + codes[1] + " (female) (" + TypeNames[type - 1] + ", pieces " + PieceName(false, type, number) + " and "
+                + PieceName(true, type, number) + "). Rebuild sheets/clothes_suits.json (look.py --sheet) for the dressing room; the private server knows it from its next start.";
         }
     }
 
@@ -446,13 +554,16 @@ namespace ItemManager
             var taken = new HashSet<string>(gameItems.Select(i => i.Number).Concat(Importer.ReadImported(game).Select(r => Convert.ToString(r["item"]).ToUpperInvariant())), StringComparer.OrdinalIgnoreCase);
             string missing = Clothes.Missing(game, psp);
             var free = data == null || type < 1 || type > 3 ? new List<int>() : Clothes.FreeNumbers(data, type, taken);
-            int own = Convert.ToInt32(psp.Number.Substring(4, 2), 16);      // its own number first when the game never used it (not if imported already)
+            int own = Clothes.PspNumber(game, psp);      // its own piece number first when the game never used it (not if imported already); the row's number, not the code's NN (2026-12-22)
             if (data != null && type >= 1 && type <= 3 && !free.Contains(own) && !Importer.ReadImported(game).Any(r => Convert.ToString(r["item"]).Equals(psp.Number, StringComparison.OrdinalIgnoreCase))
                 && Clothes.OwnNumberOpen(data, type, own)) free.Insert(0, own);
             else if (free.Remove(own)) free.Insert(0, own);
             var nameBox = new TextBox { Width = 330, BackColor = PanelBack, ForeColor = Ink, Text = psp.Name };
             var number = new ComboBox { Width = 470, DropDownStyle = ComboBoxStyle.DropDownList, BackColor = PanelBack, ForeColor = Ink };
-            foreach (int n in free) number.Items.Add(string.Format("09{0:X2}{1:X2}00  (number {1}, pieces {2} / {3})", type, n, Clothes.PieceName(false, type, n), Clothes.PieceName(true, type, n)));
+            string noCodes = null;
+            var codes = data == null || type < 1 || type > 3 ? null : Clothes.NextCodes(data, type, taken, out noCodes);      // the codes are the list's next positions (added 2026-12-22)
+            if (codes == null) free.Clear();
+            foreach (int n in free) number.Items.Add(string.Format("number {0}, pieces {1} / {2}  ->  {3} / {4}", n, Clothes.PieceName(false, type, n), Clothes.PieceName(true, type, n), codes[0], codes[1]));
             var price = new TextBox { Width = 90, BackColor = PanelBack, ForeColor = Ink, Text = "3000" };
             var sell = new TextBox { Width = 90, BackColor = PanelBack, ForeColor = Ink, Text = "300" };
             var note = new Label { Dock = DockStyle.Bottom, Height = 60, Padding = new Padding(10) };
@@ -461,13 +572,13 @@ namespace ItemManager
             Label L(string t) => new Label { Text = t, AutoSize = true, Padding = new Padding(0, 6, 0, 0) };
             grid.Controls.Add(L("PSP clothes:")); grid.Controls.Add(L(psp.Name + "  (" + (type >= 1 && type <= 3 ? Clothes.TypeNames[type - 1] : psp.Type) + ", " + psp.Number + ")"));
             grid.Controls.Add(L("Name in the game:")); grid.Controls.Add(nameBox);
-            grid.Controls.Add(L("Free number:")); grid.Controls.Add(number);
+            grid.Controls.Add(L("Free piece number:")); grid.Controls.Add(number);
             var prices = new FlowLayoutPanel { AutoSize = true }; prices.Controls.AddRange(new Control[] { price, L("  sells for"), sell });
             grid.Controls.Add(L("Shop price:")); grid.Controls.Add(prices);
             grid.Controls.Add(new Label()); grid.Controls.Add(go);
             Controls.Add(grid); Controls.Add(note);
             if (number.Items.Count > 0) number.SelectedIndex = 0;
-            note.Text = missing ?? (free.Count == 0 ? "No free number for this clothes type." : free.Count + " free number(s). Both the male and the female version come in, with all 5 colors. The game's files are backed up first. Close the game first.");
+            note.Text = missing ?? (noCodes != null ? "No codes for this clothes type: " + noCodes + "." : free.Count == 0 ? "No free number for this clothes type." : free.Count + " free number(s). Both the male and the female version come in, with all 5 colors. The game's files are backed up first. Close the game first.");
             go.Enabled = missing == null && free.Count > 0;
             go.Click += (s, e) =>
             {

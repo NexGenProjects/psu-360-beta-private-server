@@ -819,6 +819,2036 @@
    "music": "neudaiz-city",
    "purpose": "Where Mizuraki Devastation ends: Neudaiz's red-leaf field lobby (the beta's own map, the same scenery as the mission), arriving in the open middle of the clearing facing north",
    "source": "request 2026-12-10: 'After the mission Mizuraki Devastation it should take us to the map called Kego Clearing', then 'The map id should be this: xf_sn_cy9100_00.nbl'; added 2026-12-10. cy9100 collision.ynr: one large clearing, floor y 0 around (0, 300) (x -150..150 flat), trails west (x -1560), east (x 1080) and south (z 1500); area 4 as the other cy maps; map 9100 as its file"
+  },
+  {
+   "id": "clad-6",
+   "quest": 1100000,
+   "zone": 18,
+   "area": 2,
+   "map": 8116,
+   "entry": 0,
+   "file": "xf_sn_cg8116_00",
+   "copy_of": "xf_sn_sn8256_00",
+   "name": "Clad 6",
+   "spawn": [
+    -6.4,
+    38.0,
+    -10.9
+   ],
+   "dir": 184.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Clad 6",
+   "title": "Clad 6",
+   "music": "guardians-city",
+   "purpose": "Clad 6 (asked 2026-12-20): a choice in the doors' server select list (the uni-cube's 021E list); arrives at x -6.4, y 38.0, z -10.9, facing 184. A town, not a mission: area 2 (cg, flags 0x03E70200 in the area table at 8271AC18: 0x200 = no weapons), so the map goes in as xf_sn_cg8116_00, a copy of PSPI's full lobby xf_sn_sn8256_00 (since 2026-12-21; the DLC Importer's map merge clad-6-doors writes it with the sliding doors) (sn: 0x03E70000, weapons out) that the Game Launcher makes (copy_of)"
+  },
+  {
+   "id": "colony-3-east",
+   "quest": 1100000,
+   "zone": 19,
+   "area": 2,
+   "map": 102,
+   "entry": 0,
+   "file": "xf_sn_cg0102_00",
+   "name": "Clyez City 3F East Shopping Area",
+   "spawn": [
+    2000.0,
+    0.0,
+    70.0
+   ],
+   "dir": 180.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Clyez 3F East",
+   "title": "Clyez City 3F East Shopping Area",
+   "music": "guardians-city",
+   "purpose": "Extra Mode's Clyez City 3F East Shopping Area (the Xbox 360 full game's offline hub, quest 13001 zone 2 map 102): its entrance 0 as the spawn",
+   "source": "request 2026-12-21: 'in the full game you should notice something called extra mode ... Set those all up'; tools/extra_mode.py"
+  },
+  {
+   "id": "colony-3-lounge",
+   "quest": 1100000,
+   "zone": 20,
+   "area": 2,
+   "map": 103,
+   "entry": 0,
+   "file": "xf_sn_cg0103_00",
+   "name": "Clyez City 3F Lounge",
+   "spawn": [
+    -535.0,
+    180.0,
+    -1090.0
+   ],
+   "dir": 220.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Clyez 3F Lounge",
+   "title": "Clyez City 3F Lounge",
+   "music": "guardians-city",
+   "purpose": "Extra Mode's Clyez City 3F Lounge (the Xbox 360 full game's offline hub, quest 13001 zone 2 map 103): its entrance 0 as the spawn",
+   "source": "request 2026-12-21: 'in the full game you should notice something called extra mode ... Set those all up'; tools/extra_mode.py"
+  },
+  {
+   "id": "colony-president",
+   "quest": 1100000,
+   "zone": 21,
+   "area": 2,
+   "map": 301,
+   "entry": 0,
+   "file": "xf_sn_cg0301_00",
+   "name": "GUARDIANS President's Office",
+   "spawn": [
+    -15.0,
+    0.0,
+    -20.0
+   ],
+   "dir": 0.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "President's Off",
+   "title": "GUARDIANS President's Office",
+   "music": "guardians-city",
+   "purpose": "Extra Mode's GUARDIANS President's Office (the Xbox 360 full game's offline hub, quest 13001 zone 2 map 301): its entrance 0 as the spawn",
+   "source": "request 2026-12-21: 'in the full game you should notice something called extra mode ... Set those all up'; tools/extra_mode.py"
+  },
+  {
+   "id": "parum-guardians",
+   "quest": 1100000,
+   "zone": 22,
+   "area": 3,
+   "map": 4,
+   "entry": 0,
+   "file": "xf_sn_cx0004_00",
+   "name": "GUARDIANS Holtes Branch",
+   "spawn": [
+    0.0,
+    0.0,
+    265.0
+   ],
+   "dir": 180.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Holtes Branch",
+   "title": "GUARDIANS Holtes Branch",
+   "music": "parum-city",
+   "purpose": "Extra Mode's GUARDIANS Holtes Branch (the Xbox 360 full game's offline hub, quest 13001 zone 3 map 4): its entrance 0 as the spawn",
+   "source": "request 2026-12-21: 'in the full game you should notice something called extra mode ... Set those all up'; tools/extra_mode.py"
+  },
+  {
+   "id": "parum-amf",
+   "quest": 1100000,
+   "zone": 23,
+   "area": 3,
+   "map": 400,
+   "entry": 0,
+   "file": "xf_sn_cx0400_00",
+   "name": "AMF Headquarters: Meeting Room",
+   "spawn": [
+    0.6,
+    0.0,
+    -4.8
+   ],
+   "dir": 180.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "AMF HQ",
+   "title": "AMF Headquarters: Meeting Room",
+   "music": "parum-city",
+   "purpose": "Extra Mode's AMF Headquarters: Meeting Room (the Xbox 360 full game's offline hub, quest 13001 zone 3 map 400): its entrance 0 as the spawn",
+   "source": "request 2026-12-21: 'in the full game you should notice something called extra mode ... Set those all up'; tools/extra_mode.py"
+  },
+  {
+   "id": "neudaiz-guardians",
+   "quest": 1100000,
+   "zone": 24,
+   "area": 4,
+   "map": 3,
+   "entry": 0,
+   "file": "xf_sn_cy0003_00",
+   "name": "GUARDIANS Ohtoku Branch",
+   "spawn": [
+    0.0,
+    0.7,
+    295.0
+   ],
+   "dir": 180.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Ohtoku Branch",
+   "title": "GUARDIANS Ohtoku Branch",
+   "music": "neudaiz-city",
+   "purpose": "Extra Mode's GUARDIANS Ohtoku Branch (the Xbox 360 full game's offline hub, quest 13001 zone 4 map 3): its entrance 0 as the spawn",
+   "source": "request 2026-12-21: 'in the full game you should notice something called extra mode ... Set those all up'; tools/extra_mode.py"
+  },
+  {
+   "id": "neudaiz-shops",
+   "quest": 1100000,
+   "zone": 25,
+   "area": 4,
+   "map": 100,
+   "entry": 0,
+   "file": "xf_sn_cy0100_00",
+   "name": "Ohtoku City: Shopping District",
+   "spawn": [
+    -1000.0,
+    0.0,
+    80.0
+   ],
+   "dir": 180.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Ohtoku Shops",
+   "title": "Ohtoku City: Shopping District",
+   "music": "neudaiz-city",
+   "purpose": "Extra Mode's Ohtoku City: Shopping District (the Xbox 360 full game's offline hub, quest 13001 zone 4 map 100): its entrance 0 as the spawn",
+   "source": "request 2026-12-21: 'in the full game you should notice something called extra mode ... Set those all up'; tools/extra_mode.py"
+  },
+  {
+   "id": "dagora-1",
+   "quest": 1100000,
+   "zone": 26,
+   "area": 5,
+   "map": 1,
+   "entry": 0,
+   "file": "xf_sn_cz0001_00",
+   "name": "Dagora City",
+   "spawn": [
+    0.0,
+    0.0,
+    -480.0
+   ],
+   "dir": 0.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Dagora City",
+   "title": "Dagora City",
+   "music": "moatoob-city",
+   "purpose": "Extra Mode's Dagora City (the Xbox 360 full game's offline hub, quest 13001 zone 5 map 1): its entrance 0 as the spawn",
+   "source": "request 2026-12-21: 'in the full game you should notice something called extra mode ... Set those all up'; tools/extra_mode.py"
+  },
+  {
+   "id": "dagora-guardians",
+   "quest": 1100000,
+   "zone": 27,
+   "area": 5,
+   "map": 2,
+   "entry": 0,
+   "file": "xf_sn_cz0002_00",
+   "name": "GUARDIANS Dagora Branch",
+   "spawn": [
+    0.0,
+    0.0,
+    295.0
+   ],
+   "dir": 180.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Dagora Branch",
+   "title": "GUARDIANS Dagora Branch",
+   "music": "moatoob-city",
+   "purpose": "Extra Mode's GUARDIANS Dagora Branch (the Xbox 360 full game's offline hub, quest 13001 zone 5 map 2): its entrance 0 as the spawn",
+   "source": "request 2026-12-21: 'in the full game you should notice something called extra mode ... Set those all up'; tools/extra_mode.py"
+  },
+  {
+   "id": "dagora-shops",
+   "quest": 1100000,
+   "zone": 28,
+   "area": 5,
+   "map": 100,
+   "entry": 0,
+   "file": "xf_sn_cz0100_00",
+   "name": "Dagora City: Shopping District",
+   "spawn": [
+    2000.0,
+    0.0,
+    110.0
+   ],
+   "dir": 180.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Dagora Shops",
+   "title": "Dagora City: Shopping District",
+   "music": "moatoob-city",
+   "purpose": "Extra Mode's Dagora City: Shopping District (the Xbox 360 full game's offline hub, quest 13001 zone 5 map 100): its entrance 0 as the spawn",
+   "source": "request 2026-12-21: 'in the full game you should notice something called extra mode ... Set those all up'; tools/extra_mode.py"
+  },
+  {
+   "id": "dagora-pub",
+   "quest": 1100000,
+   "zone": 29,
+   "area": 5,
+   "map": 101,
+   "entry": 0,
+   "file": "xf_sn_cz0101_00",
+   "name": "Gawik's Pub",
+   "spawn": [
+    0.0,
+    0.0,
+    10.0
+   ],
+   "dir": 180.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Gawik's Pub",
+   "title": "Gawik's Pub",
+   "music": "moatoob-city",
+   "purpose": "Extra Mode's Gawik's Pub (the Xbox 360 full game's offline hub, quest 13001 zone 5 map 101): its entrance 0 as the spawn",
+   "source": "request 2026-12-21: 'in the full game you should notice something called extra mode ... Set those all up'; tools/extra_mode.py"
+  },
+  {
+   "id": "dagora-pub-2",
+   "quest": 1100000,
+   "zone": 30,
+   "area": 5,
+   "map": 102,
+   "entry": 0,
+   "file": "xf_sn_cz0102_00",
+   "name": "Gawik's Pub (upstairs)",
+   "spawn": [
+    0.0,
+    0.0,
+    10.0
+   ],
+   "dir": 180.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Gawik's Pub 2",
+   "title": "Gawik's Pub (upstairs)",
+   "music": "moatoob-city",
+   "purpose": "Extra Mode's Gawik's Pub (upstairs) (the Xbox 360 full game's offline hub, quest 13001 zone 5 map 102): its entrance 0 as the spawn",
+   "source": "request 2026-12-21: 'in the full game you should notice something called extra mode ... Set those all up'; tools/extra_mode.py"
+  },
+  {
+   "id": "dagora-tenora",
+   "quest": 1100000,
+   "zone": 31,
+   "area": 5,
+   "map": 200,
+   "entry": 0,
+   "file": "xf_sn_cz0200_00",
+   "name": "TENORA WORKS Shop",
+   "spawn": [
+    0.0,
+    0.0,
+    260.0
+   ],
+   "dir": 180.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Tenora Works",
+   "title": "TENORA WORKS Shop",
+   "music": "moatoob-city",
+   "purpose": "Extra Mode's TENORA WORKS Shop (the Xbox 360 full game's offline hub, quest 13001 zone 5 map 200): its entrance 0 as the spawn",
+   "source": "request 2026-12-21: 'in the full game you should notice something called extra mode ... Set those all up'; tools/extra_mode.py"
+  },
+  {
+   "id": "full-cg0300",
+   "quest": 1130000,
+   "zone": 0,
+   "area": 2,
+   "map": 300,
+   "entry": 0,
+   "file": "xf_sn_cg0300_00",
+   "name": "Story Room 1",
+   "spawn": [
+    -12.6,
+    38.5,
+    20.4
+   ],
+   "dir": 140.7,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Story Room 1",
+   "title": "Story Room 1",
+   "music": "guardians-city",
+   "purpose": "the full game's Story Room 1 (xf_sn_cg0300_00), from the story chapters' lobby quests (xf_qe_off_storyNN_lobby01); reached by Transfer Terminal's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cg0400",
+   "quest": 1130000,
+   "zone": 1,
+   "area": 2,
+   "map": 400,
+   "entry": 0,
+   "file": "xf_sn_cg0400_00",
+   "name": "Story Room 2",
+   "spawn": [
+    64.1,
+    0.0,
+    125.8
+   ],
+   "dir": 126.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Story Room 2",
+   "title": "Story Room 2",
+   "music": "guardians-city",
+   "purpose": "the full game's Story Room 2 (xf_sn_cg0400_00), from the story chapters' lobby quests (xf_qe_off_storyNN_lobby01); reached by Transfer Terminal's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cg0500",
+   "quest": 1130000,
+   "zone": 2,
+   "area": 2,
+   "map": 500,
+   "entry": 0,
+   "file": "xf_sn_cg0500_00",
+   "name": "Story Room 3",
+   "spawn": [
+    -8.6,
+    -0.0,
+    29.4
+   ],
+   "dir": 105.8,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Story Room 3",
+   "title": "Story Room 3",
+   "music": "guardians-city",
+   "purpose": "the full game's Story Room 3 (xf_sn_cg0500_00), from the story chapters' lobby quests (xf_qe_off_storyNN_lobby01); reached by Transfer Terminal's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cg0510",
+   "quest": 1130000,
+   "zone": 3,
+   "area": 2,
+   "map": 510,
+   "entry": 0,
+   "file": "xf_sn_cg0510_00",
+   "name": "Story Room 4",
+   "spawn": [
+    -3.5,
+    24.9,
+    16.7
+   ],
+   "dir": 214.6,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Story Room 4",
+   "title": "Story Room 4",
+   "music": "guardians-city",
+   "purpose": "the full game's Story Room 4 (xf_sn_cg0510_00), from the story chapters' lobby quests (xf_qe_off_storyNN_lobby01); reached by Transfer Terminal's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cx0300",
+   "quest": 1130000,
+   "zone": 4,
+   "area": 3,
+   "map": 300,
+   "entry": 0,
+   "file": "xf_sn_cx0300_00",
+   "name": "Parum Story Rm",
+   "spawn": [
+    -12.6,
+    38.5,
+    20.4
+   ],
+   "dir": 140.7,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Parum Story Rm",
+   "title": "Parum Story Rm",
+   "music": "parum-city",
+   "purpose": "the full game's Parum Story Rm (xf_sn_cx0300_00), from the story chapters' lobby quests (xf_qe_off_storyNN_lobby01); reached by Parum Central's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cy0004",
+   "quest": 1140000,
+   "zone": 0,
+   "area": 4,
+   "map": 4,
+   "entry": 0,
+   "file": "xf_sn_cy0004_00",
+   "name": "Neudaiz Story 1",
+   "spawn": [
+    505.0,
+    0.0,
+    -89.4
+   ],
+   "dir": 66.4,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Neudaiz Story 1",
+   "title": "Neudaiz Story 1",
+   "music": "neudaiz-city",
+   "purpose": "the full game's Neudaiz Story 1 (xf_sn_cy0004_00), from the story chapters' lobby quests (xf_qe_off_storyNN_lobby01); reached by Neudaiz's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cy0300",
+   "quest": 1140000,
+   "zone": 1,
+   "area": 4,
+   "map": 300,
+   "entry": 0,
+   "file": "xf_sn_cy0300_00",
+   "name": "Neudaiz Story 2",
+   "spawn": [
+    -6.0,
+    0.0,
+    -3.3
+   ],
+   "dir": 174.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Neudaiz Story 2",
+   "title": "Neudaiz Story 2",
+   "music": "neudaiz-city",
+   "purpose": "the full game's Neudaiz Story 2 (xf_sn_cy0300_00), from the story chapters' lobby quests (xf_qe_off_storyNN_lobby01); reached by Neudaiz's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cy0301",
+   "quest": 1140000,
+   "zone": 2,
+   "area": 4,
+   "map": 301,
+   "entry": 0,
+   "file": "xf_sn_cy0301_00",
+   "name": "Neudaiz Story 3",
+   "spawn": [
+    -6.0,
+    0.0,
+    -16.7
+   ],
+   "dir": 144.8,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Neudaiz Story 3",
+   "title": "Neudaiz Story 3",
+   "music": "neudaiz-city",
+   "purpose": "the full game's Neudaiz Story 3 (xf_sn_cy0301_00), from the story chapters' lobby quests (xf_qe_off_storyNN_lobby01); reached by Neudaiz's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cz0003",
+   "quest": 1140000,
+   "zone": 3,
+   "area": 5,
+   "map": 3,
+   "entry": 0,
+   "file": "xf_sn_cz0003_00",
+   "name": "Dagora Story 1",
+   "spawn": [
+    -423.4,
+    20.0,
+    -34.1
+   ],
+   "dir": 320.8,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Dagora Story 1",
+   "title": "Dagora Story 1",
+   "music": "moatoob-city",
+   "purpose": "the full game's Dagora Story 1 (xf_sn_cz0003_00), from the story chapters' lobby quests (xf_qe_off_storyNN_lobby01); reached by Dagora City's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cz0300",
+   "quest": 1140000,
+   "zone": 4,
+   "area": 5,
+   "map": 300,
+   "entry": 0,
+   "file": "xf_sn_cz0300_00",
+   "name": "Dagora Story 2",
+   "spawn": [
+    7.7,
+    0.0,
+    15.0
+   ],
+   "dir": 240.6,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Dagora Story 2",
+   "title": "Dagora Story 2",
+   "music": "moatoob-city",
+   "purpose": "the full game's Dagora Story 2 (xf_sn_cz0300_00), from the story chapters' lobby quests (xf_qe_off_storyNN_lobby01); reached by Dagora City's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cg1000",
+   "quest": 1130000,
+   "zone": 5,
+   "area": 2,
+   "map": 1000,
+   "entry": 0,
+   "file": "xf_sn_cg1000_00",
+   "name": "Meeting Room 1",
+   "spawn": [
+    -20.0,
+    0.0,
+    33.3
+   ],
+   "dir": 28.4,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Meeting Room 1",
+   "title": "Meeting Room 1",
+   "music": "guardians-city",
+   "purpose": "the full game's Meeting Room 1 (xf_sn_cg1000_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Transfer Terminal's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cg1001",
+   "quest": 1130000,
+   "zone": 6,
+   "area": 2,
+   "map": 1001,
+   "entry": 0,
+   "file": "xf_sn_cg1001_00",
+   "name": "Meeting Room 2",
+   "spawn": [
+    4.0,
+    0.0,
+    39.6
+   ],
+   "dir": 249.4,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Meeting Room 2",
+   "title": "Meeting Room 2",
+   "music": "guardians-city",
+   "purpose": "the full game's Meeting Room 2 (xf_sn_cg1001_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Transfer Terminal's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cg1002",
+   "quest": 1130000,
+   "zone": 7,
+   "area": 2,
+   "map": 1002,
+   "entry": 0,
+   "file": "xf_sn_cg1002_00",
+   "name": "Meeting Room 3",
+   "spawn": [
+    18.3,
+    0.0,
+    44.3
+   ],
+   "dir": 246.4,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Meeting Room 3",
+   "title": "Meeting Room 3",
+   "music": "guardians-city",
+   "purpose": "the full game's Meeting Room 3 (xf_sn_cg1002_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Transfer Terminal's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cg9200",
+   "quest": 1130000,
+   "zone": 8,
+   "area": 2,
+   "map": 9200,
+   "entry": 0,
+   "file": "xf_sn_cg9200_00",
+   "name": "Rykros",
+   "spawn": [
+    66.6,
+    -2.0,
+    8.2
+   ],
+   "dir": 144.8,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Rykros",
+   "title": "Rykros",
+   "music": "guardians-city",
+   "purpose": "the full game's AOTI Colony 4 (xf_sn_cg9200_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Transfer Terminal's lift button; named as the online game names it (2026-12-22, tools/online_lobbies.py)",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cg9201",
+   "quest": 1130000,
+   "zone": 9,
+   "area": 2,
+   "map": 9201,
+   "entry": 0,
+   "file": "xf_sn_cg9201_00",
+   "name": "AOTI Colony 5",
+   "spawn": [
+    48.9,
+    0.0,
+    42.0
+   ],
+   "dir": 0.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "AOTI Colony 5",
+   "title": "AOTI Colony 5",
+   "music": "guardians-city",
+   "purpose": "the full game's AOTI Colony 5 (xf_sn_cg9201_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Transfer Terminal's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cg9202",
+   "quest": 1130000,
+   "zone": 10,
+   "area": 2,
+   "map": 9202,
+   "entry": 0,
+   "file": "xf_sn_cg9202_00",
+   "name": "Falz Memoria",
+   "spawn": [
+    -13.3,
+    8.0,
+    -26.7
+   ],
+   "dir": 180.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Falz Memoria",
+   "title": "Falz Memoria",
+   "music": "guardians-city",
+   "purpose": "the full game's Flower Garden (xf_sn_cg9202_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Transfer Terminal's lift button; named as the online game names it (2026-12-22, tools/online_lobbies.py)",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cx9200",
+   "quest": 1130000,
+   "zone": 11,
+   "area": 3,
+   "map": 9200,
+   "entry": 0,
+   "file": "xf_sn_cx9200_00",
+   "name": "Paracabana Coast",
+   "spawn": [
+    -188.6,
+    0.0,
+    347.7
+   ],
+   "dir": 175.2,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Paracabana Coas",
+   "title": "Paracabana Coast",
+   "music": "aoti-sea",
+   "purpose": "the full game's AOTI Parum 1 (xf_sn_cx9200_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Parum Central's lift button; named as the online game names it (2026-12-22, tools/online_lobbies.py)",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cx9201",
+   "quest": 1130000,
+   "zone": 12,
+   "area": 3,
+   "map": 9201,
+   "entry": 0,
+   "file": "xf_sn_cx9201_00",
+   "name": "AOTI Parum 2",
+   "spawn": [
+    -55.8,
+    -80.0,
+    -165.8
+   ],
+   "dir": 37.4,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "AOTI Parum 2",
+   "title": "AOTI Parum 2",
+   "music": "aoti-ruined-palm",
+   "purpose": "the full game's AOTI Parum 2 (xf_sn_cx9201_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Parum Central's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cx9202",
+   "quest": 1130000,
+   "zone": 13,
+   "area": 3,
+   "map": 9202,
+   "entry": 0,
+   "file": "xf_sn_cx9202_00",
+   "name": "AOTI Parum 3",
+   "spawn": [
+    -288.3,
+    -80.0,
+    -55.8
+   ],
+   "dir": 201.5,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "AOTI Parum 3",
+   "title": "AOTI Parum 3",
+   "music": "aoti-ruined-palm",
+   "purpose": "the full game's AOTI Parum 3 (xf_sn_cx9202_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Parum Central's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cx9203",
+   "quest": 1130000,
+   "zone": 14,
+   "area": 3,
+   "map": 9203,
+   "entry": 0,
+   "file": "xf_sn_cx9203_00",
+   "name": "AMF Metro Platform",
+   "spawn": [
+    -152.0,
+    0.0,
+    53.3
+   ],
+   "dir": 234.6,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "AMF Metro Platf",
+   "title": "AMF Metro Platform",
+   "music": "aoti-ruined-palm",
+   "purpose": "the full game's AOTI Parum 4 (xf_sn_cx9203_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Parum Central's lift button; named as the online game names it (2026-12-22, tools/online_lobbies.py)",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cx9204",
+   "quest": 1130000,
+   "zone": 15,
+   "area": 3,
+   "map": 9204,
+   "entry": 0,
+   "file": "xf_sn_cx9204_00",
+   "name": "AOTI Parum 5",
+   "spawn": [
+    29.0,
+    0.0,
+    13.3
+   ],
+   "dir": 327.9,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "AOTI Parum 5",
+   "title": "AOTI Parum 5",
+   "music": "aoti-ruined-palm",
+   "purpose": "the full game's AOTI Parum 5 (xf_sn_cx9204_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Parum Central's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cx9205",
+   "quest": 1130000,
+   "zone": 16,
+   "area": 3,
+   "map": 9205,
+   "entry": 0,
+   "file": "xf_sn_cx9205_00",
+   "name": "AOTI Parum 6",
+   "spawn": [
+    -13.3,
+    48.0,
+    -361.7
+   ],
+   "dir": 9.7,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "AOTI Parum 6",
+   "title": "AOTI Parum 6",
+   "music": "aoti-ruined-palm",
+   "purpose": "the full game's AOTI Parum 6 (xf_sn_cx9205_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Parum Central's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cx9206",
+   "quest": 1130000,
+   "zone": 17,
+   "area": 3,
+   "map": 9206,
+   "entry": 0,
+   "file": "xf_sn_cx9206_00",
+   "name": "AOTI Parum 7",
+   "spawn": [
+    -83.3,
+    0.0,
+    33.3
+   ],
+   "dir": 232.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "AOTI Parum 7",
+   "title": "AOTI Parum 7",
+   "music": "aoti-ruined-palm",
+   "purpose": "the full game's AOTI Parum 7 (xf_sn_cx9206_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Parum Central's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cx9207",
+   "quest": 1130000,
+   "zone": 18,
+   "area": 3,
+   "map": 9207,
+   "entry": 0,
+   "file": "xf_sn_cx9207_00",
+   "name": "AOTI Parum 8",
+   "spawn": [
+    191.7,
+    -80.0,
+    55.0
+   ],
+   "dir": 0.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "AOTI Parum 8",
+   "title": "AOTI Parum 8",
+   "music": "aoti-ruined-palm",
+   "purpose": "the full game's AOTI Parum 8 (xf_sn_cx9207_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Parum Central's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cx9208",
+   "quest": 1130000,
+   "zone": 19,
+   "area": 3,
+   "map": 9208,
+   "entry": 0,
+   "file": "xf_sn_cx9208_00",
+   "name": "AOTI Parum 9",
+   "spawn": [
+    106.7,
+    95.0,
+    -293.3
+   ],
+   "dir": 275.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "AOTI Parum 9",
+   "title": "AOTI Parum 9",
+   "music": "aoti-ruined-palm",
+   "purpose": "the full game's AOTI Parum 9 (xf_sn_cx9208_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Parum Central's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cx9209",
+   "quest": 1130000,
+   "zone": 20,
+   "area": 3,
+   "map": 9209,
+   "entry": 0,
+   "file": "xf_sn_cx9209_00",
+   "name": "AMF Cen Command",
+   "spawn": [
+    66.6,
+    -2.0,
+    8.2
+   ],
+   "dir": 144.8,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "AMF Cen Command",
+   "title": "AMF Cen Command",
+   "music": "aoti-ruined-palm",
+   "purpose": "the full game's AOTI Parum 10 (xf_sn_cx9209_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Parum Central's lift button; named as the online game names it (2026-12-22, tools/online_lobbies.py)",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cx9210",
+   "quest": 1130000,
+   "zone": 21,
+   "area": 3,
+   "map": 9210,
+   "entry": 0,
+   "file": "xf_sn_cx9210_00",
+   "name": "AOTI Parum 11",
+   "spawn": [
+    34.7,
+    -2.0,
+    -21.3
+   ],
+   "dir": 133.2,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "AOTI Parum 11",
+   "title": "AOTI Parum 11",
+   "music": "aoti-ruined-palm",
+   "purpose": "the full game's AOTI Parum 11 (xf_sn_cx9210_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Parum Central's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cy9300",
+   "quest": 1140000,
+   "zone": 5,
+   "area": 4,
+   "map": 9300,
+   "entry": 0,
+   "file": "xf_sn_cy9300_00",
+   "name": "Ohtoku Shitenkaku",
+   "spawn": [
+    -6.7,
+    -0.0,
+    116.7
+   ],
+   "dir": 222.2,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Ohtoku Shitenka",
+   "title": "Ohtoku Shitenkaku",
+   "music": "aoti-fuji",
+   "purpose": "the full game's AOTI Neudaiz 1 (xf_sn_cy9300_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Neudaiz's lift button; named as the online game names it (2026-12-22, tools/online_lobbies.py)",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cy9301",
+   "quest": 1140000,
+   "zone": 6,
+   "area": 4,
+   "map": 9301,
+   "entry": 0,
+   "file": "xf_sn_cy9301_00",
+   "name": "AOTI Neudaiz 2",
+   "spawn": [
+    -26.7,
+    175.0,
+    336.7
+   ],
+   "dir": 0.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "AOTI Neudaiz 2",
+   "title": "AOTI Neudaiz 2",
+   "music": "aoti-fuji",
+   "purpose": "the full game's AOTI Neudaiz 2 (xf_sn_cy9301_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Neudaiz's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cy9302",
+   "quest": 1140000,
+   "zone": 7,
+   "area": 4,
+   "map": 9302,
+   "entry": 0,
+   "file": "xf_sn_cy9302_00",
+   "name": "Habira FD - Village",
+   "spawn": [
+    -87.1,
+    22.1,
+    138.7
+   ],
+   "dir": 105.8,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Habira FD - Vil",
+   "title": "Habira FD - Village",
+   "music": "aoti-fuji",
+   "purpose": "the full game's AOTI Neudaiz 3 (xf_sn_cy9302_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Neudaiz's lift button; named as the online game names it (2026-12-22, tools/online_lobbies.py)",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cy9303",
+   "quest": 1140000,
+   "zone": 8,
+   "area": 4,
+   "map": 9303,
+   "entry": 0,
+   "file": "xf_sn_cy9303_00",
+   "name": "AOTI Neudaiz 4",
+   "spawn": [
+    -438.8,
+    0.0,
+    -11.4
+   ],
+   "dir": 55.4,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "AOTI Neudaiz 4",
+   "title": "AOTI Neudaiz 4",
+   "music": "aoti-fuji",
+   "purpose": "the full game's AOTI Neudaiz 4 (xf_sn_cy9303_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Neudaiz's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cy9304",
+   "quest": 1140000,
+   "zone": 9,
+   "area": 4,
+   "map": 9304,
+   "entry": 0,
+   "file": "xf_sn_cy9304_00",
+   "name": "AOTI Neudaiz 5",
+   "spawn": [
+    -283.3,
+    0.0,
+    -33.3
+   ],
+   "dir": 296.4,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "AOTI Neudaiz 5",
+   "title": "AOTI Neudaiz 5",
+   "music": "aoti-fuji",
+   "purpose": "the full game's AOTI Neudaiz 5 (xf_sn_cy9304_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Neudaiz's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cy9305",
+   "quest": 1140000,
+   "zone": 10,
+   "area": 4,
+   "map": 9305,
+   "entry": 0,
+   "file": "xf_sn_cy9305_00",
+   "name": "Saguraki CD",
+   "spawn": [
+    -49.8,
+    -4.0,
+    -111.3
+   ],
+   "dir": 316.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Saguraki CD",
+   "title": "Saguraki CD",
+   "music": "aoti-fuji",
+   "purpose": "the full game's AOTI Neudaiz 6 (xf_sn_cy9305_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Neudaiz's lift button; named as the online game names it (2026-12-22, tools/online_lobbies.py)",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cy9306",
+   "quest": 1140000,
+   "zone": 11,
+   "area": 4,
+   "map": 9306,
+   "entry": 0,
+   "file": "xf_sn_cy9306_00",
+   "name": "AOTI Neudaiz 7",
+   "spawn": [
+    373.3,
+    0.0,
+    -106.7
+   ],
+   "dir": 348.9,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "AOTI Neudaiz 7",
+   "title": "AOTI Neudaiz 7",
+   "music": "aoti-fuji",
+   "purpose": "the full game's AOTI Neudaiz 7 (xf_sn_cy9306_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Neudaiz's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cy9307",
+   "quest": 1140000,
+   "zone": 12,
+   "area": 4,
+   "map": 9307,
+   "entry": 0,
+   "file": "xf_sn_cy9307_00",
+   "name": "AOTI Neudaiz 8",
+   "spawn": [
+    136.7,
+    58.0,
+    -173.3
+   ],
+   "dir": 169.9,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "AOTI Neudaiz 8",
+   "title": "AOTI Neudaiz 8",
+   "music": "aoti-fuji",
+   "purpose": "the full game's AOTI Neudaiz 8 (xf_sn_cy9307_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Neudaiz's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cy9308",
+   "quest": 1140000,
+   "zone": 13,
+   "area": 4,
+   "map": 9308,
+   "entry": 0,
+   "file": "xf_sn_cy9308_00",
+   "name": "AOTI Neudaiz 9",
+   "spawn": [
+    128.3,
+    0.0,
+    -198.6
+   ],
+   "dir": 15.5,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "AOTI Neudaiz 9",
+   "title": "AOTI Neudaiz 9",
+   "music": "aoti-fuji",
+   "purpose": "the full game's AOTI Neudaiz 9 (xf_sn_cy9308_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Neudaiz's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cz9300",
+   "quest": 1140000,
+   "zone": 14,
+   "area": 5,
+   "map": 9300,
+   "entry": 0,
+   "file": "xf_sn_cz9300_00",
+   "name": "Casino Voloyal",
+   "spawn": [
+    29.1,
+    -18.2,
+    82.2
+   ],
+   "dir": 274.8,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Casino Voloyal",
+   "title": "Casino Voloyal",
+   "music": "aoti-casino",
+   "purpose": "the full game's Casino (xf_sn_cz9300_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Dagora City's lift button; named as the online game names it (2026-12-22, tools/online_lobbies.py)",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cz9301",
+   "quest": 1140000,
+   "zone": 15,
+   "area": 5,
+   "map": 9301,
+   "entry": 0,
+   "file": "xf_sn_cz9301_00",
+   "name": "AOTI Moatoob 2",
+   "spawn": [
+    -83.3,
+    0.0,
+    33.3
+   ],
+   "dir": 232.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "AOTI Moatoob 2",
+   "title": "AOTI Moatoob 2",
+   "music": "moatoob-city",
+   "purpose": "the full game's AOTI Moatoob 2 (xf_sn_cz9301_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Dagora City's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cz9302",
+   "quest": 1140000,
+   "zone": 16,
+   "area": 5,
+   "map": 9302,
+   "entry": 0,
+   "file": "xf_sn_cz9302_00",
+   "name": "AOTI Moatoob 3",
+   "spawn": [
+    -26.7,
+    -24.3,
+    203.8
+   ],
+   "dir": 0.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "AOTI Moatoob 3",
+   "title": "AOTI Moatoob 3",
+   "music": "moatoob-city",
+   "purpose": "the full game's AOTI Moatoob 3 (xf_sn_cz9302_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Dagora City's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cz9303",
+   "quest": 1140000,
+   "zone": 17,
+   "area": 5,
+   "map": 9303,
+   "entry": 0,
+   "file": "xf_sn_cz9303_00",
+   "name": "AOTI Moatoob 4",
+   "spawn": [
+    -160.0,
+    -30.0,
+    -106.7
+   ],
+   "dir": 38.7,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "AOTI Moatoob 4",
+   "title": "AOTI Moatoob 4",
+   "music": "moatoob-city",
+   "purpose": "the full game's AOTI Moatoob 4 (xf_sn_cz9303_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Dagora City's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cz9304",
+   "quest": 1140000,
+   "zone": 18,
+   "area": 5,
+   "map": 9304,
+   "entry": 0,
+   "file": "xf_sn_cz9304_00",
+   "name": "AOTI Moatoob 5",
+   "spawn": [
+    -66.7,
+    0.0,
+    13.3
+   ],
+   "dir": 0.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "AOTI Moatoob 5",
+   "title": "AOTI Moatoob 5",
+   "music": "moatoob-city",
+   "purpose": "the full game's AOTI Moatoob 5 (xf_sn_cz9304_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Dagora City's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cz9305",
+   "quest": 1140000,
+   "zone": 19,
+   "area": 5,
+   "map": 9305,
+   "entry": 0,
+   "file": "xf_sn_cz9305_00",
+   "name": "AOTI Moatoob 6",
+   "spawn": [
+    -98.0,
+    -80.0,
+    52.2
+   ],
+   "dir": 87.7,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "AOTI Moatoob 6",
+   "title": "AOTI Moatoob 6",
+   "music": "moatoob-city",
+   "purpose": "the full game's AOTI Moatoob 6 (xf_sn_cz9305_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Dagora City's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cz9306",
+   "quest": 1140000,
+   "zone": 20,
+   "area": 5,
+   "map": 9306,
+   "entry": 0,
+   "file": "xf_sn_cz9306_00",
+   "name": "AOTI Moatoob 7",
+   "spawn": [
+    -266.7,
+    -41.4,
+    5.9
+   ],
+   "dir": 111.8,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "AOTI Moatoob 7",
+   "title": "AOTI Moatoob 7",
+   "music": "moatoob-city",
+   "purpose": "the full game's AOTI Moatoob 7 (xf_sn_cz9306_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Dagora City's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cz9307",
+   "quest": 1140000,
+   "zone": 21,
+   "area": 5,
+   "map": 9307,
+   "entry": 0,
+   "file": "xf_sn_cz9307_00",
+   "name": "AOTI Moatoob 8",
+   "spawn": [
+    346.7,
+    0.0,
+    373.3
+   ],
+   "dir": 180.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "AOTI Moatoob 8",
+   "title": "AOTI Moatoob 8",
+   "music": "moatoob-city",
+   "purpose": "the full game's AOTI Moatoob 8 (xf_sn_cz9307_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Dagora City's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "full-cz9308",
+   "quest": 1140000,
+   "zone": 22,
+   "area": 5,
+   "map": 9308,
+   "entry": 0,
+   "file": "xf_sn_cz9308_00",
+   "name": "AOTI Moatoob 9",
+   "spawn": [
+    -273.4,
+    -30.0,
+    -189.9
+   ],
+   "dir": 232.5,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "AOTI Moatoob 9",
+   "title": "AOTI Moatoob 9",
+   "music": "moatoob-city",
+   "purpose": "the full game's AOTI Moatoob 9 (xf_sn_cz9308_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Dagora City's lift button",
+   "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
+  },
+  {
+   "id": "online-grd-ds-clyez-cg0110",
+   "quest": 1150000,
+   "zone": 0,
+   "area": 2,
+   "map": 110,
+   "entry": 0,
+   "file": "xf_sn_cg0110_00",
+   "name": "GRD-DS - Clyez (cg0110)",
+   "spawn": [
+    0.0,
+    0.0,
+    85.0
+   ],
+   "dir": 180.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "GRD-DS - Clyez",
+   "title": "GRD-DS - Clyez (cg0110)",
+   "music": "guardians-city",
+   "purpose": "The online game's GRD-DS - Clyez (cg0110) (xf_sn_cg0110_00), from Sega's PC servers as a fan server kept it: its entrance 0 as the spawn",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/GRD-DS-Clyez.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "online-aurorey-viewing-plaza",
+   "quest": 1150000,
+   "zone": 1,
+   "area": 2,
+   "map": 9000,
+   "entry": 0,
+   "file": "xf_sn_cg9000_00",
+   "name": "Aurorey Viewing Plaza",
+   "spawn": [
+    1.0,
+    0.0,
+    -250.0
+   ],
+   "dir": 0.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Aurorey Viewing",
+   "title": "Aurorey Viewing Plaza",
+   "music": "guardians-city",
+   "purpose": "The online game's Aurorey Viewing Plaza (xf_sn_cg9000_00), from Sega's PC servers as a fan server kept it: its entrance 0 as the spawn",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Aurorey-View-Plaza.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "online-dallgun-view-plaza",
+   "quest": 1150000,
+   "zone": 2,
+   "area": 2,
+   "map": 9010,
+   "entry": 0,
+   "file": "xf_sn_cg9010_00",
+   "name": "Dallgun View - Plaza",
+   "spawn": [
+    0.0,
+    0.0,
+    -400.0
+   ],
+   "dir": 0.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Dallgun View - ",
+   "title": "Dallgun View - Plaza",
+   "music": "guardians-city",
+   "purpose": "The online game's Dallgun View - Plaza (xf_sn_cg9010_00), from Sega's PC servers as a fan server kept it: its entrance 0 as the spawn",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Dallgun-View-Plaza.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "online-hive-3",
+   "quest": 1150000,
+   "zone": 3,
+   "area": 2,
+   "map": 9102,
+   "entry": 0,
+   "file": "xf_sn_cg9102_00",
+   "name": "HIVE - #3",
+   "spawn": [
+    -200.0,
+    -2.0,
+    155.0
+   ],
+   "dir": 180.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "HIVE - #3",
+   "title": "HIVE - #3",
+   "music": "guardians-city",
+   "purpose": "The online game's HIVE - #3 (xf_sn_cg9102_00), from Sega's PC servers as a fan server kept it: its entrance 0 as the spawn",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/HIVE-#3.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "online-raffon-lakeshore",
+   "quest": 1150000,
+   "zone": 4,
+   "area": 3,
+   "map": 9010,
+   "entry": 0,
+   "file": "xf_sn_cx9010_00",
+   "name": "Raffon Lakeshore",
+   "spawn": [
+    -332.4,
+    0.0,
+    1187.9
+   ],
+   "dir": 176.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Raffon Lakeshor",
+   "title": "Raffon Lakeshore",
+   "music": "parum-city",
+   "purpose": "The online game's Raffon Lakeshore (xf_sn_cx9010_00), from Sega's PC servers as a fan server kept it: its entrance 0 as the spawn",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Raffon-Lakeshore.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "online-foran-waterfall",
+   "quest": 1150000,
+   "zone": 5,
+   "area": 3,
+   "map": 9030,
+   "entry": 0,
+   "file": "xf_sn_cx9030_00",
+   "name": "Foran Waterfall",
+   "spawn": [
+    -602.8,
+    97.9,
+    608.1
+   ],
+   "dir": 160.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Foran Waterfall",
+   "title": "Foran Waterfall",
+   "music": "parum-city",
+   "purpose": "The online game's Foran Waterfall (xf_sn_cx9030_00), from Sega's PC servers as a fan server kept it: its entrance 0 as the spawn",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Foran-Waterfall.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "online-shikon-tanze-route",
+   "quest": 1150000,
+   "zone": 6,
+   "area": 4,
+   "map": 9000,
+   "entry": 0,
+   "file": "xf_sn_cy9000_00",
+   "name": "Shikon Tanze route",
+   "spawn": [
+    532.3,
+    -12.0,
+    -122.9
+   ],
+   "dir": 270.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Shikon Tanze ro",
+   "title": "Shikon Tanze route",
+   "music": "neudaiz-city",
+   "purpose": "The online game's Shikon Tanze route (xf_sn_cy9000_00), from Sega's PC servers as a fan server kept it: its entrance 0 as the spawn",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Shikon-Tanze-route.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "online-agata-islands-egam",
+   "quest": 1150000,
+   "zone": 7,
+   "area": 4,
+   "map": 9010,
+   "entry": 0,
+   "file": "xf_sn_cy9010_00",
+   "name": "Agata Islands - Egam",
+   "spawn": [
+    -348.0,
+    -0.0,
+    680.0
+   ],
+   "dir": 180.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Agata Islands -",
+   "title": "Agata Islands - Egam",
+   "music": "neudaiz-city",
+   "purpose": "The online game's Agata Islands - Egam (xf_sn_cy9010_00), from Sega's PC servers as a fan server kept it: its entrance 0 as the spawn",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Agata-Islands-Egam.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "online-kugo-hot-springs",
+   "quest": 1150000,
+   "zone": 8,
+   "area": 4,
+   "map": 9120,
+   "entry": 0,
+   "file": "xf_sn_cy9120_00",
+   "name": "Kugo Hot Springs",
+   "spawn": [
+    -256.6,
+    26.3,
+    -255.5
+   ],
+   "dir": 50.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "Kugo Hot Spring",
+   "title": "Kugo Hot Springs",
+   "music": "neudaiz-city",
+   "purpose": "The online game's Kugo Hot Springs (xf_sn_cy9120_00), from Sega's PC servers as a fan server kept it: its entrance 0 as the spawn",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Kugo-Hot-Springs.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "online-w-kugu-ajis-kugu",
+   "quest": 1150000,
+   "zone": 9,
+   "area": 5,
+   "map": 9030,
+   "entry": 0,
+   "file": "xf_sn_cz9030_00",
+   "name": "W Kugu - Ajis Kugu",
+   "spawn": [
+    550.0,
+    92.8,
+    0.0
+   ],
+   "dir": 270.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "W Kugu - Ajis K",
+   "title": "W Kugu - Ajis Kugu",
+   "music": "moatoob-city",
+   "purpose": "The online game's W Kugu - Ajis Kugu (xf_sn_cz9030_00), from Sega's PC servers as a fan server kept it: its entrance 0 as the spawn",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/W-Kugu-Ajis-Kugu.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "online-n-cont-vio-tonga",
+   "quest": 1150000,
+   "zone": 10,
+   "area": 5,
+   "map": 9040,
+   "entry": 0,
+   "file": "xf_sn_cz9040_00",
+   "name": "N Cont - Vio Tonga",
+   "spawn": [
+    -395.0,
+    -3.9,
+    -100.0
+   ],
+   "dir": 90.0,
+   "kind": "lobby",
+   "init": [
+    1024,
+    0,
+    0,
+    0,
+    5120
+   ],
+   "menu": "N Cont - Vio To",
+   "title": "N Cont - Vio Tonga",
+   "music": "moatoob-city",
+   "purpose": "The online game's N Cont - Vio Tonga (xf_sn_cz9040_00), from Sega's PC servers as a fan server kept it: its entrance 0 as the spawn",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/N-Cont-Vio-Tonga.nbl); tools/online_lobbies.py"
   }
  ]
 }

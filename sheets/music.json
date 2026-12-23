@@ -1,6 +1,6 @@
 {
  "sheet": "music",
- "about": "The game's own music tracks a place can start. track = the number the game's script command sound.play_bgm (syscall 253, 822F85B0) looks up in its table at 8202DAD8 ({id, file} pairs, 0x68 rows); file = the track in the player's own DATA folder (the beta's disc holds only some of the table's files, so only tracks on it are listed). A zone whose zones row names a music row gets a script.bin in its zone archive (020F) whose EVENT.entr_zone / EVENT.entr_unit events push 0, push track, syscall 253, as the original server's zone scripts did (EGS priv/quests/1100000/zone-0/script.es: 40 = Clyez City).",
+ "about": "The game's own music tracks a place can start. track = the number the game's script command sound.play_bgm (syscall 253, 822F85B0) looks up in its table at 8202DAD8 ({id, file} pairs, 0x68 rows); file = the track in the player's own DATA folder (the beta's disc holds only some of the table's files, so only tracks on it are listed). A zone whose zones row names a music row gets a script.bin in its zone archive (020F) whose EVENT.entr_zone / EVENT.entr_unit events push 0, push track, syscall 253, as the original server's zone scripts did (EGS priv/quests/1100000/zone-0/script.es: 40 = Clyez City). imported_by (optional): the DLC Importer step that copies a track not on the beta's disc (aoti-360: the add-on's music, named in the game's table by game_patch.json music-track-* rows). Tracks 122-141 (added 2026-12-22): rows game_patch.json music-table-* adds to the moved table (cave 82709000).",
  "columns": [
   "id",
   "name",
@@ -49,6 +49,180 @@
    "name": "Infection Dark (Unsafe Passage, creator 2026-11-12)",
    "track": 19,
    "file": "xa_INFECTION_DARK.adx"
+  },
+  {
+   "id": "moatoob-city",
+   "name": "Moatoob city",
+   "track": 43,
+   "file": "xa_MOTWOB_CITY.adx"
+  },
+  {
+   "id": "aoti-casino",
+   "name": "Casino (AOTI)",
+   "track": 98,
+   "file": "xa_AREA_CASINO.adx",
+   "imported_by": "aoti-360"
+  },
+  {
+   "id": "aoti-sea",
+   "name": "Sea (AOTI)",
+   "track": 99,
+   "file": "xa_AREA_SEA.adx",
+   "imported_by": "aoti-360"
+  },
+  {
+   "id": "aoti-fuji",
+   "name": "Mount Fuji (AOTI)",
+   "track": 100,
+   "file": "xa_AREA_FUJI.adx",
+   "imported_by": "aoti-360"
+  },
+  {
+   "id": "aoti-ruined-palm",
+   "name": "Ruined Parum (AOTI)",
+   "track": 101,
+   "file": "xa_AREA_RUINED_PALM.adx",
+   "imported_by": "aoti-360"
+  },
+  {
+   "id": "aoti-pso-forest",
+   "name": "PSO Forest (AOTI)",
+   "track": 122,
+   "file": "xa_PSO_FOREST.adx",
+   "imported_by": "aoti-360"
+  },
+  {
+   "id": "aoti-pso-cave",
+   "name": "PSO Cave (AOTI)",
+   "track": 123,
+   "file": "xa_PSO_CAVE.adx",
+   "imported_by": "aoti-360"
+  },
+  {
+   "id": "aoti-pso-machine",
+   "name": "PSO Machine (AOTI)",
+   "track": 124,
+   "file": "xa_PSO_MACHINE.adx",
+   "imported_by": "aoti-360"
+  },
+  {
+   "id": "aoti-pso-ship",
+   "name": "PSO Ship (AOTI)",
+   "track": 125,
+   "file": "xa_PSO_SHIP.adx",
+   "imported_by": "aoti-360"
+  },
+  {
+   "id": "aoti-neudaiz-forest",
+   "name": "Neudaiz Forest (AOTI: Habirao F.D.)",
+   "track": 126,
+   "file": "xa_AREA_NEUDAIZ_FOREST.adx",
+   "imported_by": "aoti-360"
+  },
+  {
+   "id": "aoti-illuminus",
+   "name": "Illuminus (AOTI)",
+   "track": 127,
+   "file": "xa_ILLUMINUS.adx",
+   "imported_by": "aoti-360"
+  },
+  {
+   "id": "aoti-illuminas",
+   "name": "Illuminas (AOTI)",
+   "track": 128,
+   "file": "xa_ILLUMINAS.adx",
+   "imported_by": "aoti-360"
+  },
+  {
+   "id": "aoti-ethan",
+   "name": "Ethan (AOTI)",
+   "track": 129,
+   "file": "xa_EATHAN.adx",
+   "imported_by": "aoti-360"
+  },
+  {
+   "id": "aoti-laia",
+   "name": "Laia (AOTI)",
+   "track": 130,
+   "file": "xa_RAIA.adx",
+   "imported_by": "aoti-360"
+  },
+  {
+   "id": "aoti-mico",
+   "name": "Mico (AOTI)",
+   "track": 131,
+   "file": "xa_MICO.adx",
+   "imported_by": "aoti-360"
+  },
+  {
+   "id": "aoti-boss-mother",
+   "name": "Mother Brain fight (AOTI)",
+   "track": 132,
+   "file": "xa_BOSS_MOTHER.adx",
+   "imported_by": "aoti-360"
+  },
+  {
+   "id": "aoti-boss-worm",
+   "name": "Worm fight (AOTI)",
+   "track": 133,
+   "file": "xa_BOSS_WARM.adx",
+   "imported_by": "aoti-360"
+  },
+  {
+   "id": "aoti-boss-magashi",
+   "name": "Magashi fight (AOTI)",
+   "track": 134,
+   "file": "xa_BOSS_NEW_MAGASHI.adx",
+   "imported_by": "aoti-360"
+  },
+  {
+   "id": "aoti-boss-dragon",
+   "name": "Dragon fight 2 (AOTI)",
+   "track": 135,
+   "file": "xa_BOSS_DRAGON2.adx",
+   "imported_by": "aoti-360"
+  },
+  {
+   "id": "aoti-boss-1",
+   "name": "Boss 1 (AOTI)",
+   "track": 136,
+   "file": "xa_ZACOBOSS1.adx",
+   "imported_by": "aoti-360"
+  },
+  {
+   "id": "aoti-boss-2",
+   "name": "Boss 2 (AOTI)",
+   "track": 137,
+   "file": "xa_ZACOBOSS2.adx",
+   "imported_by": "aoti-360"
+  },
+  {
+   "id": "aoti-theme-vocal",
+   "name": "Theme vocal 2 (AOTI)",
+   "track": 138,
+   "file": "xa_THEME_VOCAL_V2.adx",
+   "imported_by": "aoti-360"
+  },
+  {
+   "id": "aoti-ending-vocal",
+   "name": "Ending 1 vocal loop (AOTI)",
+   "track": 139,
+   "file": "xa_ENDING1_VOCAL_LOOP.adx",
+   "imported_by": "aoti-360"
+  },
+  {
+   "id": "aoti-ending-orchestra",
+   "name": "Ending 2 orchestra loop (AOTI)",
+   "track": 140,
+   "file": "xa_ENDING2_ORCH_LOOP.adx",
+   "imported_by": "aoti-360"
+  },
+  {
+   "id": "full-theme-e3",
+   "name": "Theme E3 (full game)",
+   "track": 141,
+   "file": "xa_THEME_E3.adx",
+   "imported_by": "xbox360-full"
   }
  ]
 }

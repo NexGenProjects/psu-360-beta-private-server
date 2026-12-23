@@ -1,7 +1,9 @@
 """A fake player who learns by using an art: a new character equips the Saber, starts Unsafe Passage and hits block 1's enemies with Rising
 Strike. Every damaging art hit has to bring 0A0B with the art's experience up by the rule's amount, and each level's end a level up: the art's
-code, its attack and accuracy grown, a whole bag and a chat line. Run it against a test server whose sheets_dir raises art_exp_per_hit (13 makes
-Rising Strike level up every second hit, its 26 a level).
+code, its attack and accuracy grown, a whole bag and a chat line. A raised art_exp_per_hit (13 makes Rising Strike level up every second hit, its
+26 a level) makes it quick; at the sheet's 1 it goes on through blocks 2 and 3 until the first level up (26 hits), added 2026-12-22.
+A new Hunter knows no art, so it learns Rising Strike by an edit of its account file between two logins, as lootbot does (json storage only:
+mongo_uri empty), and links it to the Saber with 0105 action 3 (a weapon takes no art by itself since 2026-12-04). Added 2026-12-22.
 usage: python -I tools/artbot.py <account json holding a character> [host]"""
 import base64, json, os, socket, struct, sys, time
 
@@ -28,15 +30,34 @@ block = bytearray(base64.b64decode(account['Characters'][0]['Block']))
 block[:0x40] = 'ARTBOT'.encode('utf-16-le').ljust(0x40, b'\0')
 g, bag = login(block)
 until(g, '0236')
+# learn Rising Strike as a used disk would: written into the test server's account file between two logins (lootbot's way). Added 2026-12-22.
+g.sendall(packet(3, 4, 80))
+g.close()
+path = os.path.join(os.environ.get('MELTY_NET_DIR') or os.path.join(os.environ['LOCALAPPDATA'], 'PSUPrivateServer'), 'accounts', XUID + '.json')
+for _ in range(40):                 # saves are written in the background, every SaveWriteSeconds (3)
+    time.sleep(0.25)
+    if os.path.exists(path):
+        break
+time.sleep(0.5)
+if not os.path.exists(path):
+    raise SystemExit('no account file ' + path + ': run against a test server with json storage (mongo_uri empty)')
+saved = json.loads(open(path, encoding='utf-8-sig').read())
+rising = next(r for r in json.load(open(os.path.join(os.path.dirname(HERE), 'sheets', 'photon_arts.json'), encoding='utf-8'))['rows'] if r['name'] == 'Rising Strike')
+saved['Characters'][0]['Arts'] = [{'Code': int(rising['code'], 16), 'Name': 'Rising Strike', 'Level': 1, 'Exp': 0}]
+open(path, 'w', encoding='utf-8').write(json.dumps(saved).replace('"/Date(', '"\\/Date(').replace(')/"', ')\\/"'))
+g, bag = login(None)
+until(g, '0236')
 first = art(bag, 0, bag=True)
 if bag[0x2D] != 1 or first != (0, '04090600', 191, 52, 26):
-    raise SystemExit('a new character should know Rising Strike at level 1: %d arts, %s' % (bag[0x2D], first))
-print('a new character knows Rising Strike, level 1:', first)
+    raise SystemExit('the learned Rising Strike should be the only art, at level 1: %d arts, %s' % (bag[0x2D], first))
+print('Rising Strike learned, level 1:', first)
 items = bag_items(bag)
 saber = items[0][1]
 g.sendall(packet(8, 0x15, 44))
 until(g, '0A06')
 g.sendall(action(0, 1, saber, 0, 0))
+until(g, '0105')
+g.sendall(action(0, 3, saber, 0, 0))   # link place 0 of the art list (Rising Strike) to the Saber, as the game does. Added 2026-12-22.
 until(g, '0105')
 
 q = packet(8, 0x11, 60)                 # the mission counter, then Unsafe Passage
@@ -58,8 +79,37 @@ until(g, '0236')
 g.sendall(packet(8, 0x14, 44))
 until(g, '1202')                        # the game holds its bag from the city: none goes again in the mission (0.6.95)
 
+
+
+def enter_block(zone, map_id):
+    """Through a door to the next block of the same quest, as lootbot's block() does. Added 2026-12-22."""
+    q = packet(8, 7, 60)
+    q[0x2C:0x30] = struct.pack('<I', QUEST)
+    q[0x30:0x36] = struct.pack('<HHH', zone, map_id, 0)
+    g.sendall(q)
+    until(g, '0236')
+    g.sendall(packet(8, 0x14, 44))
+    until(g, '1202')
+
+
+# block 1, then blocks 2 and 3 while no level up has come (at art_exp_per_hit 1 a level is 26 hits). Added 2026-12-22.
+BLOCKS = [(None, ENEMIES),
+          ((1, 1201), [0x401 + a + b for a, n in ((0, 5), (10, 5), (20, 4), (30, 5)) for b in range(n)]),
+          ((2, 1131), [0x401 + a + b for a, n in ((0, 5), (10, 5), (20, 5), (30, 5)) for b in range(n)])]
+FIGHT = []
+for door, enemies in BLOCKS:
+    FIGHT.append(door)
+    FIGHT.extend(enemies)
 exp, level, levels_seen, hits = 0, 0, [], 0
-for e in ENEMIES:
+for e in FIGHT:
+    if isinstance(e, tuple):
+        if levels_seen:
+            break
+        enter_block(*e)
+        print('no level up yet after %d hits (experience %d): on to zone %d, map %d' % (hits, exp, e[0], e[1]))
+        continue
+    if e is None:
+        continue
     while True:
         start = len(seen)
         status, left = hit(g, e, 0, saber | ART_HIT)

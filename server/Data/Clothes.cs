@@ -10,6 +10,8 @@ namespace PsuServer.Data
     /// server does it (823D4028; added 2026-12-20). The pieces are little-endian u32s: +0x48 tops, +0x4C bottoms, +0x50 shoes, each
     /// number << 8 | 0 / 0x1000000 / 0x2000000, | 0x100000 for a female; +0x60..62 their colours (not a CAST's). What an item covers
     /// comes from sheets/clothes_suits.json (Zones.ClothesSuits).
+    /// A code 09 TT NN is the row at POSITION NN of type TT's list (823E3030), one row and one sex; the piece number is the row's own
+    /// number field (82352368), not NN (fixed 2026-12-22: before, NN went into the pieces, so every item wore another item's pieces).
     /// </summary>
     public static class Clothes
     {
@@ -22,26 +24,36 @@ namespace PsuServer.Data
         // kinds: 1 tops, 2 bottoms, 3 shoes, 4 tops+bottoms, 5 bottoms+shoes, 6 all three
         static readonly int[][] Slots = { new int[0], new[] { 0 }, new[] { 1 }, new[] { 2 }, new[] { 0, 1 }, new[] { 1, 2 }, new[] { 0, 1, 2 } };
 
-        /// <summary>The slots a clothes item covers for this sex (none when the game has no row for it: it would not list it).</summary>
-        static int[] SlotsOf(long code, int sex)
+        /// <summary>The item's suit row (its code by position, so one row), or null when the game has none or it is the other sex's.</summary>
+        static Zones.ClothesSuit RowOf(long code, int sex)
         {
             uint key = (uint)code & 0xFFFFFF00;
-            var row = Zones.ClothesSuits.FirstOrDefault(r => r.Code == key && r.Sex == sex);
-            return row == null || row.Kind >= Slots.Length ? Slots[0] : Slots[row.Kind];
+            var row = Zones.ClothesSuits.FirstOrDefault(r => r.Code == key);
+            return row == null || row.Sex != sex || row.Kind >= Slots.Length ? null : row;
+        }
+
+        /// <summary>The slots a clothes item covers for this sex (none when the game has no row for it or the row is the other sex's: the
+        /// game would not let it be worn, 823E24E0).</summary>
+        static int[] SlotsOf(long code, int sex)
+        {
+            var row = RowOf(code, sex);
+            return row == null ? Slots[0] : Slots[row.Kind];
         }
 
         public static bool IsClothes(BagItem item) { return item != null && (item.Code >> 24) == ClothesType; }
 
-        /// <summary>Puts the item on: what else covers its slots comes off, its number goes into each slot's piece. Returns false when it covers nothing.</summary>
+        /// <summary>Puts the item on: what else covers its slots comes off, its row's number goes into each slot's piece. Returns false when it covers nothing.</summary>
         public static bool PutOn(Character c, byte[] block, BagItem item)
         {
             int sex = block[SexAt];
-            var slots = SlotsOf(item.Code, sex);
+            var row = RowOf(item.Code, sex);
+            if (row == null) return false;
+            var slots = Slots[row.Kind];
             if (slots.Length == 0) return false;
             foreach (var worn in c.Items.Where(i => i != item && i.Equipped != 0 && IsClothes(i)).ToList())
                 if (SlotsOf(worn.Code, sex).Intersect(slots).Any()) worn.Equipped = 0;
             item.Equipped = 1;
-            uint number = (uint)item.Code >> 8 & 0xFF, female = sex == 1 ? Female : 0;
+            uint number = (uint)row.Number & 0xFFFF, female = sex == 1 ? Female : 0;      // the row's number, not the code's NN (2026-12-22)
             byte colour = BagFile.TailByte((uint)item.Code, ColourTailAt);
             foreach (int slot in slots)
             {

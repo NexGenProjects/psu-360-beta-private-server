@@ -694,6 +694,645 @@
   "swing_min_ms": 300,
   "swing_spawn_area": true,
   "swing_spawn_area_about": "Creator 2026-12-05: 'mag is able to deal damage but the damage indicators only show for the last hit'. 21:35:06-08 log: three swings at enemy 42C landed nothing (it hadn't hit anyone yet, so it was never seen), the swing after it hit her (21:35:11) killed it: one number a fight. true: a swing with no enemy seen within swing_reach lands on the lowest-numbered live enemy of the spawn group whose area she is in (its spawn point within its roam radius + swing_reach of her; spawns.json read only); false: only enemies seen in a hit (0.6.251-0.6.276).",
-  "swing_about": "The mag's swings land on the server (0.6.251; creator 2026-12-03: 'look at the server logs as to why the mag was not able to damage the enemys. CHeck the private server as to how mags are supposed to hurt it and use that logic'). The game never reports her hits (0.6.245-0.6.250: 0 of 89, 21 swings sent a 0E00 from object 5), and the game's own offline server only takes PP for a partner's attack (0102 kinds 2/3: 823D6768 -> 823DAC00 -> 823DA698/768/838); its damage comes from 0E00 hits (823A7250 -> 823A6CC8). So for each attack the owner's game reports for her (0102 kind 2 or 3, gid 0x2B), the server makes that hit itself and runs it through Lobby.Attack unchanged: her stats and her Hanzo (FighterFor/StatsOf), the target the live enemy nearest her among those seen within swing_seen_seconds (an enemy is seen where it hit someone or was hit, 0E00 +0x30) and within swing_reach game units of the spot the attack was reported at (0102 +0x3C/+0x44), at most one hit per swing_min_ms."
+  "swing_about": "The mag's swings land on the server (0.6.251; creator 2026-12-03: 'look at the server logs as to why the mag was not able to damage the enemys. CHeck the private server as to how mags are supposed to hurt it and use that logic'). The game never reports her hits (0.6.245-0.6.250: 0 of 89, 21 swings sent a 0E00 from object 5), and the game's own offline server only takes PP for a partner's attack (0102 kinds 2/3: 823D6768 -> 823DAC00 -> 823DA698/768/838); its damage comes from 0E00 hits (823A7250 -> 823A6CC8). So for each attack the owner's game reports for her (0102 kind 2 or 3, gid 0x2B), the server makes that hit itself and runs it through Lobby.Attack unchanged: her stats and her Hanzo (FighterFor/StatsOf), the target the live enemy nearest her among those seen within swing_seen_seconds (an enemy is seen where it hit someone or was hit, 0E00 +0x30) and within swing_reach game units of the spot the attack was reported at (0102 +0x3C/+0x44), at most one hit per swing_min_ms.",
+  "forms": [
+   {
+    "form": 8,
+    "npc": 42,
+    "chara": "Chara_p01",
+    "part": "0x13CA",
+    "build": 40,
+    "kit": [
+     {
+      "item": "01010600",
+      "name": "Hanzo",
+      "count": 1,
+      "worn": true
+     },
+     {
+      "item": "03010000",
+      "name": "Monomate",
+      "count": 20,
+      "worn": false
+     }
+    ]
+   },
+   {
+    "form": 9,
+    "npc": 43,
+    "chara": "Chara_p02",
+    "part": "0x13D9",
+    "build": 40,
+    "kit": [
+     {
+      "item": "010B0601",
+      "name": "Misaki",
+      "count": 1,
+      "worn": true
+     },
+     {
+      "item": "03010000",
+      "name": "Monomate",
+      "count": 20,
+      "worn": false
+     }
+    ]
+   },
+   {
+    "form": 10,
+    "npc": 44,
+    "chara": "Chara_p03",
+    "part": "0x13CF",
+    "build": 40,
+    "kit": [
+     {
+      "item": "01140500",
+      "name": "Railgun",
+      "count": 1,
+      "worn": true
+     },
+     {
+      "item": "03010000",
+      "name": "Monomate",
+      "count": 20,
+      "worn": false
+     }
+    ]
+   },
+   {
+    "form": 11,
+    "npc": 45,
+    "chara": "Chara_p04",
+    "part": "0x13DE",
+    "build": 40,
+    "kit": [
+     {
+      "item": "010F0502",
+      "name": "Shigga Stam",
+      "count": 1,
+      "worn": true
+     },
+     {
+      "item": "03010000",
+      "name": "Monomate",
+      "count": 20,
+      "worn": false
+     }
+    ]
+   },
+   {
+    "form": 12,
+    "npc": 46,
+    "chara": "Chara_p05",
+    "part": "0x13D4",
+    "build": 40,
+    "kit": [
+     {
+      "item": "01180501",
+      "name": "Tomoirod",
+      "count": 1,
+      "worn": true,
+      "links": "011c2a1c0e1c341c"
+     }
+    ]
+   },
+   {
+    "form": 16,
+    "npc": 47,
+    "chara": "Chara_p06",
+    "part": "0x13CB",
+    "build": 17,
+    "kit": [
+     {
+      "item": "01010500",
+      "name": "Ascalon",
+      "count": 1,
+      "worn": true
+     },
+     {
+      "item": "03010000",
+      "name": "Monomate",
+      "count": 20,
+      "worn": false
+     }
+    ]
+   },
+   {
+    "form": 17,
+    "npc": 48,
+    "chara": "Chara_p07",
+    "part": "0x13CC",
+    "build": 17,
+    "kit": [
+     {
+      "item": "01090600",
+      "name": "Jitseen",
+      "count": 1,
+      "worn": true
+     },
+     {
+      "item": "03010000",
+      "name": "Monomate",
+      "count": 20,
+      "worn": false
+     }
+    ]
+   },
+   {
+    "form": 18,
+    "npc": 49,
+    "chara": "Chara_p08",
+    "part": "0x13CD",
+    "build": 17,
+    "kit": [
+     {
+      "item": "010A0601",
+      "name": "Asami-zashi",
+      "count": 1,
+      "worn": true
+     },
+     {
+      "item": "03010000",
+      "name": "Monomate",
+      "count": 20,
+      "worn": false
+     }
+    ]
+   },
+   {
+    "form": 19,
+    "npc": 50,
+    "chara": "Chara_p09",
+    "part": "0x13CE",
+    "build": 17,
+    "kit": [
+     {
+      "item": "01040600",
+      "name": "Double Saber",
+      "count": 1,
+      "worn": true
+     },
+     {
+      "item": "03010000",
+      "name": "Monomate",
+      "count": 20,
+      "worn": false
+     }
+    ]
+   },
+   {
+    "form": 20,
+    "npc": 51,
+    "chara": "Chara_p10",
+    "part": "0x13DA",
+    "build": 40,
+    "kit": [
+     {
+      "item": "010B0701",
+      "name": "Ga-Misaki",
+      "count": 1,
+      "worn": true
+     },
+     {
+      "item": "03010000",
+      "name": "Monomate",
+      "count": 20,
+      "worn": false
+     }
+    ]
+   },
+   {
+    "form": 21,
+    "npc": 52,
+    "chara": "Chara_p11",
+    "part": "0x13DB",
+    "build": 17,
+    "kit": [
+     {
+      "item": "01020602",
+      "name": "Gudda Breba",
+      "count": 1,
+      "worn": true
+     },
+     {
+      "item": "03010000",
+      "name": "Monomate",
+      "count": 20,
+      "worn": false
+     }
+    ]
+   },
+   {
+    "form": 22,
+    "npc": 53,
+    "chara": "Chara_p12",
+    "part": "0x13DC",
+    "build": 17,
+    "kit": [
+     {
+      "item": "01030602",
+      "name": "Mugungri",
+      "count": 1,
+      "worn": true
+     },
+     {
+      "item": "03010000",
+      "name": "Monomate",
+      "count": 20,
+      "worn": false
+     }
+    ]
+   },
+   {
+    "form": 23,
+    "npc": 54,
+    "chara": "Chara_p13",
+    "part": "0x13DD",
+    "build": 17,
+    "kit": [
+     {
+      "item": "01050602",
+      "name": "Axe (partner kit 01050602)",
+      "count": 1,
+      "worn": true
+     },
+     {
+      "item": "03010000",
+      "name": "Monomate",
+      "count": 20,
+      "worn": false
+     }
+    ]
+   },
+   {
+    "form": 24,
+    "npc": 55,
+    "chara": "Chara_p14",
+    "part": "0x13D0",
+    "build": 17,
+    "kit": [
+     {
+      "item": "01140600",
+      "name": "Beamgun",
+      "count": 1,
+      "worn": true
+     },
+     {
+      "item": "03010000",
+      "name": "Monomate",
+      "count": 20,
+      "worn": false
+     }
+    ]
+   },
+   {
+    "form": 25,
+    "npc": 56,
+    "chara": "Chara_p15",
+    "part": "0x13D1",
+    "build": 17,
+    "kit": [
+     {
+      "item": "01150602",
+      "name": "Cubo Upinde",
+      "count": 1,
+      "worn": true
+     },
+     {
+      "item": "03010000",
+      "name": "Monomate",
+      "count": 20,
+      "worn": false
+     }
+    ]
+   },
+   {
+    "form": 26,
+    "npc": 57,
+    "chara": "Chara_p16",
+    "part": "0x13D2",
+    "build": 17,
+    "kit": [
+     {
+      "item": "01170600",
+      "name": "Beam Vulcan",
+      "count": 1,
+      "worn": true
+     },
+     {
+      "item": "03010000",
+      "name": "Monomate",
+      "count": 20,
+      "worn": false
+     }
+    ]
+   },
+   {
+    "form": 27,
+    "npc": 58,
+    "chara": "Chara_p17",
+    "part": "0x13D3",
+    "build": 17,
+    "kit": [
+     {
+      "item": "010E0600",
+      "name": "Assasin",
+      "count": 1,
+      "worn": true
+     },
+     {
+      "item": "03010000",
+      "name": "Monomate",
+      "count": 20,
+      "worn": false
+     }
+    ]
+   },
+   {
+    "form": 28,
+    "npc": 59,
+    "chara": "Chara_p18",
+    "part": "0x13DF",
+    "build": 17,
+    "kit": [
+     {
+      "item": "010F0602",
+      "name": "Shigga Boma",
+      "count": 1,
+      "worn": true
+     },
+     {
+      "item": "03010000",
+      "name": "Monomate",
+      "count": 20,
+      "worn": false
+     }
+    ]
+   },
+   {
+    "form": 29,
+    "npc": 60,
+    "chara": "Chara_p19",
+    "part": "0x13E0",
+    "build": 17,
+    "kit": [
+     {
+      "item": "01100601",
+      "name": "Hanmateri",
+      "count": 1,
+      "worn": true
+     },
+     {
+      "item": "03010000",
+      "name": "Monomate",
+      "count": 20,
+      "worn": false
+     }
+    ]
+   },
+   {
+    "form": 30,
+    "npc": 61,
+    "chara": "Chara_p20",
+    "part": "0x13E1",
+    "build": 17,
+    "kit": [
+     {
+      "item": "01120600",
+      "name": "Laser Cannon",
+      "count": 1,
+      "worn": true
+     },
+     {
+      "item": "03010000",
+      "name": "Monomate",
+      "count": 20,
+      "worn": false
+     }
+    ]
+   },
+   {
+    "form": 31,
+    "npc": 62,
+    "chara": "Chara_p21",
+    "part": "0x13E2",
+    "build": 17,
+    "kit": [
+     {
+      "item": "01110602",
+      "name": "Grenade Launcher (partner kit 01110602)",
+      "count": 1,
+      "worn": true
+     },
+     {
+      "item": "03010000",
+      "name": "Monomate",
+      "count": 20,
+      "worn": false
+     }
+    ]
+   },
+   {
+    "form": 32,
+    "npc": 63,
+    "chara": "Chara_p22",
+    "part": "0x13D5",
+    "build": 17,
+    "kit": [
+     {
+      "item": "01190501",
+      "name": "Crozara",
+      "count": 1,
+      "worn": true,
+      "links": "0c00290000000000"
+     },
+     {
+      "item": "03010000",
+      "name": "Monomate",
+      "count": 20,
+      "worn": false
+     }
+    ],
+    "note": "the kit weapon 01190500 (Crozier) has no stats in the beta, the 360 full game or AOTI 360 (no itemWeaponParam row, only its name; checked 2026-12-22); 01190501 (Crozara) stands in"
+   },
+   {
+    "form": 33,
+    "npc": 64,
+    "chara": "Chara_p23",
+    "part": "0x13D6",
+    "build": 17,
+    "kit": [
+     {
+      "item": "01190501",
+      "name": "Crozara",
+      "count": 1,
+      "worn": true,
+      "links": "1600290000000000"
+     },
+     {
+      "item": "03010000",
+      "name": "Monomate",
+      "count": 20,
+      "worn": false
+     }
+    ]
+   },
+   {
+    "form": 34,
+    "npc": 65,
+    "chara": "Chara_p24",
+    "part": "0x13D7",
+    "build": 17,
+    "kit": [
+     {
+      "item": "01160601",
+      "name": "Card (partner kit 01160601)",
+      "count": 1,
+      "worn": true
+     },
+     {
+      "item": "03010000",
+      "name": "Monomate",
+      "count": 20,
+      "worn": false
+     }
+    ],
+    "note": "the spare 010A0701 (Mimimi-zashi) (not worn) has no stats in the beta, the 360 full game or AOTI 360 (no itemWeaponParam row, only its name; checked 2026-12-22): left out"
+   },
+   {
+    "form": 35,
+    "npc": 66,
+    "chara": "Chara_p25",
+    "part": "0x13D8",
+    "build": 17,
+    "kit": [
+     {
+      "item": "01190501",
+      "name": "Crozara",
+      "count": 1,
+      "worn": true,
+      "links": "2000290000000000"
+     },
+     {
+      "item": "03010000",
+      "name": "Monomate",
+      "count": 20,
+      "worn": false
+     }
+    ],
+    "note": "the kit weapon 01190502 (W'gacros) has no stats in the beta, the 360 full game or AOTI 360 (no itemWeaponParam row, only its name; checked 2026-12-22); 01190501 (Crozara) stands in"
+   },
+   {
+    "form": 36,
+    "npc": 67,
+    "chara": "Chara_p26",
+    "part": "0x13E3",
+    "build": 17,
+    "kit": [
+     {
+      "item": "01060600",
+      "name": "Death Dancer",
+      "count": 1,
+      "worn": true
+     },
+     {
+      "item": "03010000",
+      "name": "Monomate",
+      "count": 20,
+      "worn": false
+     }
+    ]
+   },
+   {
+    "form": 37,
+    "npc": 68,
+    "chara": "Chara_p27",
+    "part": "0x13E4",
+    "build": 17,
+    "kit": [
+     {
+      "item": "01070601",
+      "name": "Shintsuki-zashi",
+      "count": 1,
+      "worn": true
+     },
+     {
+      "item": "03010000",
+      "name": "Monomate",
+      "count": 20,
+      "worn": false
+     }
+    ]
+   },
+   {
+    "form": 38,
+    "npc": 69,
+    "chara": "Chara_p28",
+    "part": "0x13E5",
+    "build": 17,
+    "kit": [
+     {
+      "item": "01080601",
+      "name": "Ryo-Misaki",
+      "count": 1,
+      "worn": true
+     },
+     {
+      "item": "03010000",
+      "name": "Monomate",
+      "count": 20,
+      "worn": false
+     }
+    ]
+   },
+   {
+    "form": 39,
+    "npc": 70,
+    "chara": "Chara_p29",
+    "part": "0x13E6",
+    "build": 17,
+    "kit": [
+     {
+      "item": "01190601",
+      "name": "Cometara",
+      "count": 1,
+      "worn": true,
+      "links": "3300290000000000"
+     },
+     {
+      "item": "03010000",
+      "name": "Monomate",
+      "count": 20,
+      "worn": false
+     }
+    ]
+   },
+   {
+    "form": 40,
+    "npc": 71,
+    "chara": "Chara_p30",
+    "part": "0x13E7",
+    "build": 17,
+    "kit": [
+     {
+      "item": "01130600",
+      "name": "Bulletmaster",
+      "count": 1,
+      "worn": true
+     },
+     {
+      "item": "03010000",
+      "name": "Monomate",
+      "count": 20,
+      "worn": false
+     }
+    ]
+   }
+  ],
+  "forms_about": "The mag in its own form in a mission (added 2026-12-22, 'JUST DO IT FOR THE MAGS ... just do it all'): the beta keeps one computer partner a combat form, npc 42-71 = ga_apc_chara.nbl Chara_p01-p30 (look: the body part code +0x58 x6 and +0x53), ga_apc_param.nbl Param_p01-p30 (its AI) and ga_apc_itempack.nbl Item_p01-p30 (its kit). Forms 8-12 are p01-p05 and 16-40 p06-p30, in order: each kit matches its form's MyRoomText 24 line (8 two-hand sword, 9 claw, 11 shotgun, 12 rod and technics, 20 claws, 21 knuckles, 22 spear, 23 axe, 26 machinegun, 30 laser cannon, 34 cards, 36 twin sabers, 37 twin daggers, 38 twin claws, 40 twin handguns). The server calls the form's npc (apc.create), sends partner 42's live look with this form's part and build byte, seats it as npc + 1, and gives it this kit. A mag holding its card at a form not listed here comes as npc_id (42).",
+  "shot_reach": 250,
+  "shot_about": "How far from where a shooting or technic mag attacked the server looks for the enemy her attack lands on (added 2026-12-22): her weapon type 0x0C and up (whips, slicers, guns, rods, wands) reaches shot_reach, the rest swing_reach. MagSwing only; Attack is unchanged.",
+  "others_about": "Others in the block see the mag (added 2026-12-22): her owner's game runs her (the partner AI), so everyone else gets her as a remote character: 0201 (no partner mark) with her look, 0203, her kit (0A04 + 0105), under the card id (MagCardGid) and her object id; the owner's 0503/0514 and relayed 0101/0102/0104/0107/010F/050F for her go to them as hers, and 0204 when she goes. A player who comes into the block later gets her once their load is done.",
+  "links_about": "A rod's or wand's kit row's links (added 2026-12-22): the 8 bytes at +0x1C of its Item_pNN row, the weapon's technic on each of its 4 buttons as (number, level - 1); number = (element - 1) x 10 + kind + 1, as the game reads a weapon's technic (823E1310, 8224C640). The server puts them on her bag row (item +0x1C) and sends each technic's data (S2C 0A01, the game's table of other characters' technics, 82213198 -> 821D8148, read by 821E4410 for a character that isn't the local player); MagSwing makes no enemy hit for a cast of a technic that doesn't hurt (light, or kind 5 and up) and notes her cast for the heal path, as a player's."
  }
 }

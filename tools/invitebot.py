@@ -1,6 +1,6 @@
-"""Three fake players invite each other from different places against a running server: the invite list (1501) lists everyone online, not only
-those in the same place; a player who isn't the host invites another from their room, then a third who has just logged in; the counter's
-join-a-party list (1701) gets an answer.
+"""Three fake players invite each other from different places against a running server: an invite reaches a player in another place (their
+room), and a third who has just logged in; the card list (1501) is the player's own and isn't refreshed by others coming and going (added
+2026-12-22: it no longer lists everyone online); the counter's join-a-party list (1701) gets an answer.
 usage: python -I tools/invitebot.py <account json holding a character> [host]"""
 import os, time, base64, json, socket, struct, sys
 
@@ -70,7 +70,7 @@ def login(xuid, name):
     account = json.load(open(SRC, encoding='utf-8'))
     block = bytearray(base64.b64decode(account['Characters'][0]['Block']))
     block[:0x40] = name.encode('utf-16-le').ljust(0x40, b'\0')
-    s = socket.create_connection((HOST, 12020), 5)
+    s = socket.create_connection((HOST, int(__import__('os').environ.get('PSU_LOGIN_PORT', 12020))), 5)
     recv_packet(s)
     q = packet(2, 0x19, 100)
     q[0x2C:0x2C + 17] = ('X' + xuid).encode()
@@ -78,7 +78,7 @@ def login(xuid, name):
     p = recv_packet(s)
     gid, key = struct.unpack('<II', p[0x2C:0x34])
     s.close()
-    g = socket.create_connection((HOST, 12061), 5)
+    g = socket.create_connection((HOST, int(__import__('os').environ.get('PSU_GAME_PORT', 12061))), 5)
     g.settimeout(5)
     hello = recv_packet(g)
     my_gid = struct.unpack('<I', hello[0x2C:0x30])[0]
@@ -149,6 +149,22 @@ def latest_cards(g, want):
     raise SystemExit('the invite list never held %s: last %s' % (want, c))
 
 
+def drain(g, wait):
+    """The commands that come in the next wait seconds (partybot's), added 2026-12-22."""
+    got = []
+    g.settimeout(wait)
+    try:
+        while True:
+            p = recv_packet(g)
+            got.append(cmd(p))
+            if cmd(p) == '022D':
+                g.sendall(packet(2, 0x2E, 60))
+    except socket.timeout:
+        return got
+    finally:
+        g.settimeout(5)
+
+
 def say(g, text):
     q = packet(3, 4, 0x60)
     q[0x3F] = len(text)
@@ -162,13 +178,16 @@ say(h, '/room')                                     # Hexen goes home to their r
 until(h, '021B')
 enter(h)
 print('YUKKI is in the Colony, HEXEN in their own room')
-c = latest_cards(y, ['HEXEN'])
-print("YUKKI's invite list holds HEXEN from another place:", sorted(c))
-y.sendall(packet(0x15, 6, 44))                      # opening the invite list asks again (1506)
-c = latest_cards(y, ['HEXEN'])
+# The Partner Card list (1501) holds only the player's own partner cards now, not everyone online (0.6.230), and goes to the entering player
+# alone: no one else's coming refreshes it (0.6.274/0.6.276), and 1506 (asking again) is left unanswered. So the invites below name the player by
+# the id the login server handed out, as partybot's do (100A, 101B); HEXEN's going home must send YUKKI no list. Added 2026-12-22.
+got = drain(y, 1.5)
+if '1501' in got or '1507' in got:
+    raise SystemExit("HEXEN's going home sent YUKKI a card list (1501/1507): %s" % got)
+print("HEXEN's going home sent YUKKI no card list")
 q = packet(0x10, 0x1B, 0x70)                        # YUKKI picks HEXEN from the list (101B), as Hexen's game did for MATTHEW
 q[0x28:0x2C] = bytes([0xFF] * 4)
-q[0x2C:0x30] = struct.pack('<I', c['HEXEN'])
+q[0x2C:0x30] = struct.pack('<I', h_gid)
 q[0x30:0x70] = 'HEXEN'.encode('utf-16-le').ljust(0x40, bytes(1))
 y.sendall(q)
 inv = until(h, '100A')
@@ -181,9 +200,8 @@ if [m[0] for m in party(py)[2]] != ['YUKKI', 'HEXEN'] or [m[0] for m in party(ph
 print('YUKKI invited HEXEN across places; HEXEN said yes; both see the party YUKKI + HEXEN')
 
 s3, s3_gid = login('feedfacecafe0c03', 'SHIRA')
-c = latest_cards(y, ['HEXEN', 'SHIRA'])
-print('SHIRA logged in; the leader YUKKI sees them on the list at once:', sorted(c))
-invite(y, c['SHIRA'])
+print('SHIRA logged in; the leader YUKKI invites them at once by their id')
+invite(y, s3_gid)
 answer(s3, until(s3, '100A'), True)
 p = until(y, '1005')
 while len(party(p)[2]) < 3:

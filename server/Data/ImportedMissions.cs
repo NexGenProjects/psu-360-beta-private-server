@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 using PsuServer.Generated;
 
@@ -62,6 +63,7 @@ namespace PsuServer.Data
             try { missions = db.All(MissionList); }
             catch (Exception e) { Log.Warn("imported missions: " + MissionList + " unreadable (" + e.Message + ")"); return; }
             sharedCounters.Clear();
+            CustomModelMaps.BeginLoad();
             foreach (var m in missions)
                 if (!Text(m, "enabled", "True").Equals("False", StringComparison.OrdinalIgnoreCase) && m.TryGetValue("newCounter", out var nc0) && nc0 is Dictionary<string, object>) sharedCounters.Add(I(m, "counter"));
             foreach (var m in missions.OrderBy(m => Text(m, "_id")))
@@ -86,6 +88,7 @@ namespace PsuServer.Data
                 }
                 catch (Exception e) { Log.Warn("imported missions: " + name + " left out: " + e.Message); }
             }
+            try { CustomModelMaps.Prune(DataDir); } catch (Exception e) { Log.Warn("custom models: " + e.Message); }      // copies no mission uses any more (added 2026-12-22)
         }
 
         public sealed class Rows
@@ -114,6 +117,8 @@ namespace PsuServer.Data
             public Dictionary<Zones.Fence, int> FenceNumbers = new Dictionary<Zones.Fence, int>();
             public HashSet<Zones.MapDoor> ScriptedDoors = new HashSet<Zones.MapDoor>();
             public Dictionary<string, string> PadsAfter = new Dictionary<string, string>();
+            public Dictionary<string, string> DoorsAfter = new Dictionary<string, string>();
+            public Dictionary<string, string> FencesAfter = new Dictionary<string, string>();      // fight fence -> the spawn whose group opens it (added 2026-12-21)      // fight door -> the spawn whose group opens it (added 2026-12-21)
         }
 
         /// <summary>A box's flag when it breaks ("place|box id"), the flag an enemy group waits on (spawn id), the box a key comes out of (key id).</summary>
@@ -165,6 +170,10 @@ namespace PsuServer.Data
         public static readonly Dictionary<string, string> KeyBoxes = new Dictionary<string, string>();
         /// <summary>A finish pad (an end door's "after fight") and the enemy group whose fall brings it out (pad id -> spawn id).</summary>
         public static readonly Dictionary<string, string> PadsAfter = new Dictionary<string, string>();
+        /// <summary>A fight door (MapDoor id) and the spawn whose group, once down, sets its flag (ClearFlag). Added 2026-12-21.</summary>
+        public static readonly Dictionary<string, string> DoorsAfter = new Dictionary<string, string>();
+        /// <summary>A fight fence (Fence id, no terminal) and the spawn whose group, once down, sets its switch. Added 2026-12-21.</summary>
+        public static readonly Dictionary<string, string> FencesAfter = new Dictionary<string, string>();
         public const int FinishPadFlag = Zones.FinishPadFlag;
         const float HiddenGoalLift = 100;
         const int FirstBreakFlag = 96, LastBreakFlag = 127;
@@ -188,6 +197,12 @@ namespace PsuServer.Data
         public static int PieceFlag(int kind, int piece) => kind < 5 ? 0xD6 + kind : kind < 9 ? 0xDB + (kind - 5) * 2 + piece : 0xE3 + (kind - 9) * 4 + piece;
 
         static readonly float[] DoorBox = { 10, 48, 30, 20 }, DoorMove = { 0, 0, 40 }, CameraBox = { 0, 150, 20, 150 }, CameraMove = { 0, 30, -150 };
+
+        /// <summary>The game's DATA folder (Storage sets it); null = not found, and every map counts as there.</summary>
+        public static string DataDir;
+
+        /// <summary>Whether a map file is in the game's DATA\Scene or Scene2: a mission on a map the game lacks would hang its loading. Added 2026-12-21.</summary>
+        public static bool MapInGame(string file) => DataDir == null || File.Exists(Path.Combine(DataDir, "Scene", file + ".nbl")) || File.Exists(Path.Combine(DataDir, "Scene2", file + ".nbl"));
 
         /// <summary>A map file's area and number: xf_sn_sn1200_00 is area "sn" (6 in the game's table at 8271AC18), map 1200.</summary>
         public static readonly string[] Areas = { "99", "00", "cg", "cx", "cy", "cz", "sn", "sp", "ss", "sb", "mf", "sf", "sc", "mc", "sl", "sk", "si", "st", "sm", "sv", "sd", "sr", "cm", "bs" };
@@ -214,6 +229,7 @@ namespace PsuServer.Data
                 if (file.Length < 13 || !file.StartsWith("xf_sn_")) throw new Exception("block " + (i + 1) + ": map \"" + file + "\" is not a map file name like xf_sn_sn1200_00");
                 int area = Array.IndexOf(Areas, file.Substring(6, 2));
                 if (area < 0 || !int.TryParse(file.Substring(8, 4), out int mapId)) throw new Exception("block " + (i + 1) + ": map " + file + " has no area in the game's table");
+                if (!MapInGame(file)) throw new Exception("block " + (i + 1) + ": map " + file + " is not in the game's DATA/Scene or Scene2 (run the DLC Importer)");
                 r.Maps.Add(new Zones.Map {
                     Id = slug + "-" + (i + 1), Quest = quest, Zone = i, Area = area, MapId = mapId, Entry = 0, File = file, Name = Text(m, "location", name), Kind = ZoneFiles.MissionKind,
                     Menu = Clip(Text(m, "location", name), 15), Title = Text(b, "title", "Block " + (i + 1)), Music = I(b, "music", -1),
@@ -359,8 +375,27 @@ namespace PsuServer.Data
         /// yellow pad, hidden until the group's last enemy falls (FinishPadFlag), appears where the group stood and sends the player into the goal,
         /// which finishes the mission as Plains Overlord's pad onto po-4-end does (the test run 2026-11-13: the area change came 1.2 s after the pad).
         /// </summary>
+        /// <summary>Fight doors' flags (added 2026-12-21, the full game's doors that open once a group is down): 16-31 of the block, under the boxes' 32.</summary>
+        const int FirstFightDoorFlag = 16, LastFightDoorFlag = 31;
+
         static void FinishAfterFights(IEnumerable<Dictionary<string, object>> doors, Rows r)
         {
+            // a door with a fight (kind door, afterFight): shut, its wait list holds a flag of the block the server sets when that group's last enemy falls
+            var next = new Dictionary<string, int>();
+            foreach (var d in doors.Where(x => Text(x, "kind") == "door" && Text(x, "afterFight").Length > 0))
+            {
+                int block = I(d, "block");
+                string fight = Text(d, "afterFight"), place = block >= 1 && block <= r.Maps.Count ? r.Maps[block - 1].Id : null;
+                var g = r.Groups.FirstOrDefault(x => x.Block == block && x.Raw == fight);
+                float x = F(d, "x"), z = F(d, "z");
+                var door = r.MapDoors.FirstOrDefault(q => q.Place == place && Math.Abs(q.X - x) < 0.01f && Math.Abs(q.Z - z) < 0.01f);
+                if (g.Id == null || door == null) { Log.Warn("imported missions: door " + Text(d, "_id") + " waits on fight \"" + fight + "\", which block " + block + " doesn't have: it opens for anyone"); continue; }
+                int flag = next.TryGetValue(place, out int n) ? n : FirstFightDoorFlag;
+                if (flag > LastFightDoorFlag) { Log.Warn("imported missions: block " + block + " has more than 16 fight doors: door " + Text(d, "_id") + " opens for anyone"); continue; }
+                next[place] = flag + 1;
+                door.ClearFlag = flag;
+                r.DoorsAfter[door.Id] = g.Id;
+            }
             foreach (var d in doors.Where(x => Text(x, "kind") == "end" && Text(x, "afterFight").Length > 0))
             {
                 int block = I(d, "block");
@@ -404,6 +439,7 @@ namespace PsuServer.Data
             foreach (var g in r.Groups.Where(x => !string.IsNullOrEmpty(x.FromBox))) r.SpawnFlags[g.Id] = FlagFor(g.Block, g.FromBox);
             LaserFences(m, r, slug, PlaceOf);
             MapThings(m, r, slug, PlaceOf);
+            ModelThings(m, r, slug);
 
             var editorDoors = r.MapDoors.Where(d => !r.ScriptedDoors.Contains(d) && d.Key != 255).ToList();
             foreach (var d in editorDoors) r.DoorNumbers[d] = d.Key;
@@ -527,6 +563,7 @@ namespace PsuServer.Data
                 }
                 foreach (var f in fences)
                 {
+                    if (r.FenceNumbers[f] < 0) continue;        // a fight fence: no key (added 2026-12-21)
                     if (!assigned.TryGetValue(r.FenceNumbers[f], out int kind))
                         throw new Exception("laser fence " + f.Id + ": block " + block + " has no key " + r.FenceNumbers[f]);
                     f.Key = kind;
@@ -546,14 +583,24 @@ namespace PsuServer.Data
             foreach (var f in List(m, "fences"))
             {
                 int block = I(f, "block", 1), key = I(f, "key");
-                string place = placeOf(block), raw = Text(f, "id");
-                if (key < 0 || key >= Zones.KeyKinds) throw new Exception("laser fence " + raw + ": its key must be 0-12");
+                string place = placeOf(block), raw = Text(f, "id"), fight = Text(f, "afterFight");
+                string after = null;
+                if (fight.Length > 0)       // a fight fence: no key, no terminal; open once that group is down (added 2026-12-21)
+                {
+                    var g = r.Groups.FirstOrDefault(x => x.Block == block && x.Raw == fight);
+                    if (g.Id == null) throw new Exception("laser fence " + raw + " opens after fight \"" + fight + "\", which block " + block + " doesn't have");
+                    after = g.Id;
+                    key = -1;
+                }
+                else if (key < 0 || key >= Zones.KeyKinds) throw new Exception("laser fence " + raw + ": its key must be 0-12");
                 int n = count.TryGetValue(place, out int c) ? c : 0;
                 if (n >= FenceFlags) throw new Exception("block " + block + ": at most " + FenceFlags + " laser fences");
                 count[place] = n + 1;
                 var t = f.TryGetValue("terminal", out var to) ? to as Dictionary<string, object> : null;
-                if (t == null) throw new Exception("laser fence " + raw + " has no terminal");
-                r.Fences.Add(new Zones.Fence { Id = slug + "-" + raw, Place = place, Model = I(f, "model"), Wall = I(f, "wall"), Key = key, Flag = FirstFenceFlag + n, TerminalModel = I(t, "model"),
+                if (t == null && after == null) throw new Exception("laser fence " + raw + " has no terminal");
+                t = t ?? new Dictionary<string, object>();
+                if (after != null) r.FencesAfter[slug + "-" + raw] = after;
+                r.Fences.Add(new Zones.Fence { Id = slug + "-" + raw, Place = place, Model = I(f, "model"), Wall = I(f, "wall"), Key = key, Flag = FirstFenceFlag + n, TerminalModel = after != null ? -1 : I(t, "model"),
                     AX = F(f, "x"), AY = F(f, "y"), AZ = F(f, "z"), BX = F(f, "x2"), BY = F(f, "y2"), BZ = F(f, "z2"),
                     TX = F(t, "x"), TY = F(t, "y"), TZ = F(t, "z"), TRy = F(t, "facing"), Reach = F(f, "reach", 30) });
             }
@@ -577,6 +624,46 @@ namespace PsuServer.Data
                     X = F(o, "x"), Y = F(o, "y"), Z = F(o, "z"), Ry = F(o, "facing"), Scale = F(o, "scale", 1) });
             }
         }
+
+        /// <summary>
+        /// The Level Editor's imported models (added 2026-12-22, the mission's "models": id, block, x, y, z, facing, size, package, gameName,
+        /// convertedSize): a block with converted models plays in a copy of its map that carries them (CustomModelMaps: the game takes a map object's
+        /// model only from the map's own file), and each model is a scenery object (TObjUnbreak) on its obj_param row there, at its spot and facing,
+        /// sized by size / convertedSize (the package is already made at the size it was converted at). A model without its package, or a block whose
+        /// copy can't be made, is left out with a warning; the mission still plays.
+        /// </summary>
+        static void ModelThings(Dictionary<string, object> m, Rows r, string slug)
+        {
+            var spots = List(m, "models");
+            if (spots.Count == 0) return;
+            foreach (var block in spots.GroupBy(o => Math.Max(1, I(o, "block", 1))))
+            {
+                if (block.Key > r.Maps.Count) { Log.Warn("imported missions: " + slug + ": models in block " + block.Key + ", which it doesn't have: left out"); continue; }
+                var map = r.Maps[block.Key - 1];
+                var placed = new List<(Dictionary<string, object> Spot, CustomModelMaps.Model Model)>();
+                foreach (var o in block)
+                {
+                    string id = Text(o, "id"), pkg = CustomModelMaps.FindPackage(DataDir, Text(o, "package")), game = Text(o, "gameName");
+                    if (pkg == null) { Log.Warn("imported missions: " + slug + ": model " + id + " isn't converted (no package" + (Text(o, "package").Length > 0 ? " " + Text(o, "package") : "") + "): left out"); continue; }
+                    if (game.Length == 0) game = System.IO.Path.GetFileNameWithoutExtension(pkg);
+                    placed.Add((o, new CustomModelMaps.Model { GameName = game, Package = pkg }));
+                }
+                if (placed.Count == 0) continue;
+                CustomModelMaps.Made copy;
+                try { copy = CustomModelMaps.For(DataDir, map.File, placed.Select(x => x.Model).ToList()); }
+                catch (Exception e) { Log.Warn("imported missions: " + slug + ": block " + block.Key + "'s models left out (its map " + map.File + " can't carry them: " + e.Message + ")"); continue; }
+                map.MapId = copy.MapId;         // the zone file names the copy (File stays the map the mission was made on, as tools that read the server's missions show it)
+                foreach (var (o, model) in placed)
+                {
+                    float size = F(o, "size", 1), made = F(o, "convertedSize", size);
+                    r.Things.Add(new Zones.Thing { Id = slug + "-model-" + Text(o, "id"), Place = map.Id, Kind = "scenery", Model = copy.Rows[model.GameName] - SceneryRowBase,
+                        X = F(o, "x"), Y = F(o, "y"), Z = F(o, "z"), Ry = F(o, "facing"), Scale = made > 0 && size > 0 ? size / made : 1 });
+                }
+            }
+        }
+
+        /// <summary>The scenery kind's model base (sheets/map_objects.json "scenery": TObjUnbreak, row = 3000 + model).</summary>
+        static int SceneryRowBase => Zones.MapObjectKinds.First(k => k.Id == "scenery").ModelBase;
 
         /// <summary>Laser fences' switches (sheets/laser_fences.json): 48 up, under the keys' show flags.</summary>
         const int FirstFenceFlag = 48, FenceFlags = 16;
@@ -604,7 +691,7 @@ namespace PsuServer.Data
                     X = F(counter, "x"), Y = F(counter, "y"), Z = F(counter, "z"), Ry = ry, BackX = F(counter, "x") - 40 * (float)Math.Sin(rad), BackY = F(counter, "y"),
                     BackZ = F(counter, "z") - 40 * (float)Math.Cos(rad), BackDir = (ry + 180) % 360, Box = new[] { 10f, 80f, 20f, 20f }, Move = new[] { 15f, 0f, 100f }, CameraBox = CameraBox, CameraMove = CameraMove });
             }
-            else if (!Generated.Counters.Rows.Any(x => x.Number == number && x.List == "missions") && !sharedCounters.Contains(number)) throw new Exception("counter " + number + " is not a mission counter");
+            else if (!Generated.Counters.Rows.Any(x => x.Number == number && (x.List == "missions" || x.List == "guardians")) && !sharedCounters.Contains(number)) throw new Exception("counter " + number + " is not a mission counter");      // guardians: the GUARDIANS clerk lists it by its category (added 2026-12-21, story missions on floor 5)
 
             // people standing by its counter (a model number from dev/NPCs.json), in a lobby
             foreach (var n in List(m, "npcs"))
@@ -888,6 +975,8 @@ namespace PsuServer.Data
             foreach (var kv in r.DoorNumbers) doorNumbers[kv.Key] = kv.Value;
             foreach (var kv in r.FenceNumbers) fenceNumbers[kv.Key] = kv.Value;
             foreach (var kv in r.PadsAfter) PadsAfter[kv.Key] = kv.Value;
+            foreach (var kv in r.DoorsAfter) DoorsAfter[kv.Key] = kv.Value;
+            foreach (var kv in r.FencesAfter) FencesAfter[kv.Key] = kv.Value;
             ImportedRewards.AddRange(r.Rewards);
             npcs.AddRange(r.Npcs);
         }

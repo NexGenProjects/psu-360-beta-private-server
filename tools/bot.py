@@ -41,7 +41,7 @@ account = json.load(open(SRC, encoding='utf-8'))
 block = bytearray(base64.b64decode(account['Characters'][0]['Block']))
 block[:0x40] = NAME.encode('utf-16-le').ljust(0x40, b'\0')
 
-s = socket.create_connection((HOST, 12020), 5)
+s = socket.create_connection((HOST, int(__import__('os').environ.get('PSU_LOGIN_PORT', 12020))), 5)
 recv_packet(s)
 q = packet(2, 0x19, 100)
 q[0x2C:0x2C + 17] = ('X' + XUID).encode()
@@ -50,7 +50,7 @@ p = recv_packet(s)
 gid, key = struct.unpack('<II', p[0x2C:0x34])
 s.close()
 
-g = socket.create_connection((HOST, 12061), 5)
+g = socket.create_connection((HOST, int(__import__('os').environ.get('PSU_GAME_PORT', 12061))), 5)
 recv_packet(g)
 q = packet(2, 0x0D, 60)
 q[0x2C:0x34] = struct.pack('<II', gid, key)
@@ -92,6 +92,7 @@ while time.time() - start < SECONDS:
     x, z = 60 * math.cos(t / 2), -325 + 60 * math.sin(t / 2)
     q = packet(5, 3, 100, 1)
     q[8:10] = struct.pack('<H', lid)
+    q[0x2C:0x30] = struct.pack('<I', gid)          # a step names its mover at +0x2C; any other id is the partner's step (0.6.234), added 2026-12-22
     q[0x34] = 8
     q[0x36:0x38] = struct.pack('<H', int(((-t / 2) % (2 * math.pi)) / (2 * math.pi) * 65536) & 0xFFFF)
     q[0x38:0x44] = struct.pack('<fff', *prev)

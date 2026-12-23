@@ -17,6 +17,8 @@
     <Compile Include="..\viewer\Archive.cs" Link="Shared\Archive.cs" />
     <Compile Include="..\viewer\BlowfishTables.cs" Link="Shared\BlowfishTables.cs" />
     <Compile Include="..\viewer\PspMaps.cs" Link="Shared\PspMaps.cs" />
+    <!-- the Map Viewer's model reader, as it is: Convert to low poly reads its package back with it (added 2026-12-22) -->
+    <Compile Include="..\viewer\Model.cs" Link="Shared\Model.cs" />
     <Compile Include="..\server\Data\MongoLite.cs" Link="Shared\MongoLite.cs" />
     <!-- the server's tables from the sheets (lobbies, their counters, clerks, warps): the Lobby editor's "as the server has it", no server start needed -->
     <Compile Include="..\server\Generated\Zones.g.cs" Link="Shared\Zones.g.cs" />

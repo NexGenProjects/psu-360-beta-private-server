@@ -21,150 +21,6 @@
  ],
  "rows": [
   {
-   "id": "door-linear-line",
-   "place": "colony-4",
-   "pos": [
-    415.0,
-    280.0,
-    -1930.0
-   ],
-   "rot": [
-    0.0,
-    90.0,
-    0.0
-   ],
-   "counter": 0,
-   "entry": 6,
-   "anim": 2,
-   "box": [
-    10.0,
-    80.0,
-    20.0,
-    20.0
-   ],
-   "move": [
-    15.0,
-    0.0,
-    100.0
-   ],
-   "camera_box": [
-    0.0,
-    150.0,
-    20.0,
-    150.0
-   ],
-   "camera_move": [
-    0.0,
-    30.0,
-    -150.0
-   ],
-   "back": [
-    380.0,
-    280.0,
-    -1930.0
-   ],
-   "back_dir": 270.0,
-   "purpose": "Far east door of 4F: the Linear Line mission counter",
-   "source": "cg0004 LndRoute node (332,280,-1964) radius 92 reaches this wall; public protocol notes for the door object",
-   "only": "always"
-  },
-  {
-   "id": "door-space-docks",
-   "place": "colony-4",
-   "pos": [
-    478.0,
-    280.0,
-    -1050.0
-   ],
-   "rot": [
-    0.0,
-    90.0,
-    0.0
-   ],
-   "counter": 1,
-   "entry": 7,
-   "anim": 2,
-   "box": [
-    10.0,
-    80.0,
-    20.0,
-    20.0
-   ],
-   "move": [
-    15.0,
-    0.0,
-    100.0
-   ],
-   "camera_box": [
-    0.0,
-    150.0,
-    20.0,
-    150.0
-   ],
-   "camera_move": [
-    0.0,
-    30.0,
-    -150.0
-   ],
-   "back": [
-    438.0,
-    280.0,
-    -1050.0
-   ],
-   "back_dir": 270.0,
-   "only": "always",
-   "purpose": "4F's east doorway, entered walking east: the Space Docks mission counter 1",
-   "source": "creator 2026-11-23: 'Last position I was in make it a mission counter for that doorway': EMMY on Clyez City 4F at (430.5, 280, -1047.9) facing 86.6 (server.log 13:14:30, 0503 +0x36 0x3D9A), the east doorway across from the Parum door (-480, 280, -1050); the doorway itself is the east end of the floor (cg0004 collision: floor y 280 ends at x 480-490 over z -1025..-1075, the mirror of the Parum door's exit at x -480): the door at x 478 facing east (rot 90 as door-linear-line), back 40 behind it facing west; entry 7 (the Linear Line door has 6)"
-  },
-  {
-   "id": "door-parum-flyer",
-   "place": "parum-3",
-   "pos": [
-    450.0,
-    38.0,
-    0.0
-   ],
-   "rot": [
-    0.0,
-    90.0,
-    0.0
-   ],
-   "counter": 2,
-   "entry": 7,
-   "anim": 2,
-   "box": [
-    10.0,
-    80.0,
-    20.0,
-    20.0
-   ],
-   "move": [
-    15.0,
-    0.0,
-    100.0
-   ],
-   "camera_box": [
-    0.0,
-    150.0,
-    20.0,
-    150.0
-   ],
-   "camera_move": [
-    0.0,
-    30.0,
-    -150.0
-   ],
-   "back": [
-    410.0,
-    28.2,
-    0.0
-   ],
-   "back_dir": 270.0,
-   "purpose": "Top of the flyer base's east stairs: Parum's mission counter",
-   "source": "creator (2026-11-07): the flyer base's mission counter for Parum, up the stairs. In the 0.6.53 test run the creator walked up cx0003's east stairs to (451, 40, -5). cx0003 collision.ynr: the stairs climb east 2.5 a step every 10 from y 20.5 at x 360 to y 38.1 at x 450, z -60 to 60, and the collision ends at x 450, so the counter is through the top; walls 64 from the middle at x 420. Door shape as the Linear Line door, which also faces east (+x)",
-   "only": "always"
-  },
-  {
    "id": "door-raffon-base",
    "place": "raffon-base",
    "pos": [
@@ -357,54 +213,6 @@
    "source": "request 2026-12-11: 'Last position I was in maske it a mission counter and put a door behind me that opens when you get close.' Last spot in Kego Clearing (server.log 02:25:43 0514: (-240.3, 0.18, -612.0) facing 178.5, in the north path facing up it, away from the clearing); added 2026-12-11 as the Transfer Terminal's counter door; collision.ynr floor y 0.18 there, 0.04 at the back spot"
   },
   {
-   "id": "door-neudaiz-counter",
-   "place": "neudaiz-1",
-   "pos": [
-    -214.5,
-    4.2,
-    -14.2
-   ],
-   "rot": [
-    0.0,
-    279.6,
-    0.0
-   ],
-   "counter": 4,
-   "entry": 1,
-   "anim": 2,
-   "box": [
-    10.0,
-    80.0,
-    20.0,
-    20.0
-   ],
-   "move": [
-    15.0,
-    0.0,
-    100.0
-   ],
-   "camera_box": [
-    0.0,
-    150.0,
-    20.0,
-    150.0
-   ],
-   "camera_move": [
-    0.0,
-    30.0,
-    -150.0
-   ],
-   "back": [
-    -175.1,
-    4.2,
-    -20.9
-   ],
-   "back_dir": 99.6,
-   "only": "always",
-   "purpose": "Where the creator stood in Neudaiz, entered walking west: Neudaiz's mission counter 4",
-   "source": "creator 2026-11-15: 'Last position I was in make it a mission counter for neudaiz missions' (MATTHEW in Neudaiz at (-214.5, 4.2, -14.2), facing 279.6, walking west); laid out like door-transfer-terminal-counter (back 40 behind the door, facing away)"
-  },
-  {
    "id": "door-guardians-story",
    "place": "colony-5",
    "pos": [
@@ -547,6 +355,1350 @@
    "only": "always",
    "purpose": "Hidden GUARDIANS counter door for the trade-in list, in the clerk's closed-off space behind Guardians Colony 5's desk (x -20..20, z 34..84), out of players' reach: the clerk's talk menu moves the player into it (player.set_pos), and the game runs the counter as from any counter door. Leaving the counter puts them back at the desk front, facing her",
    "source": "creator 2026-11-22 on 0.6.190: 'story missions warp us to an empty room is that intented?', then 'the go to counter is supposed to open the counter window. You might have to put the counter somewhere away from the player in the map for this clerk'. 0.6.190's 0807 (player.change_unit) loaded the counter place but the game never opened its window: it builds the counter only for a move aimed at quest 0x7FFFFFFF (82306110 sends 0811 then), which only a counter door (TObjColliGoalWithEvent kind 1, 8211FB60 -> script manager +0x2C -> +0x100 82306A28) asks for; no script call does; creator 2026-11-22 on 0.6.191: 'its working, now make it where the camera does not zoom into the counter like its a mission warp': camera_move [0, 0, 0] (was the counter doors' [0, 30, -150]), so the camera stays put"
+  },
+  {
+   "id": "door-extra-counter-0",
+   "place": "colony-4",
+   "pos": [
+    412.0,
+    280.0,
+    -1930.0
+   ],
+   "rot": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counter": 320,
+   "entry": 6,
+   "anim": 2,
+   "box": [
+    10.0,
+    80.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    15.0,
+    0.0,
+    100.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "back": [
+    320.0,
+    280.0,
+    -1930.0
+   ],
+   "back_dir": 270.0,
+   "only": "always",
+   "purpose": "Extra Mode's counter 0 (Clyez City Linear Line Platform) in Clyez City 4F, as the full game has it: its trigger and camera boxes, and players come back at its entrance 6",
+   "source": "request 2026-12-21 (Extra Mode); quest 13001 xf_sn_cg0004_00 block door 0 kind 1 -> fa_qe_table0000.afs; tools/extra_mode.py"
+  },
+  {
+   "id": "door-extra-counter-1",
+   "place": "colony-4",
+   "pos": [
+    412.0,
+    280.0,
+    -1050.0
+   ],
+   "rot": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counter": 321,
+   "entry": 5,
+   "anim": 2,
+   "box": [
+    10.0,
+    80.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    15.0,
+    0.0,
+    100.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "back": [
+    310.0,
+    280.0,
+    -1050.0
+   ],
+   "back_dir": 270.0,
+   "only": "always",
+   "purpose": "Extra Mode's counter 1 (Clyez City Space Dock) in Clyez City 4F, as the full game has it: its trigger and camera boxes, and players come back at its entrance 5",
+   "source": "request 2026-12-21 (Extra Mode); quest 13001 xf_sn_cg0004_00 block door 1 kind 1 -> fa_qe_table0001.afs; tools/extra_mode.py"
+  },
+  {
+   "id": "door-extra-counter-3",
+   "place": "parum-2",
+   "pos": [
+    -465.0,
+    -100.0,
+    297.0
+   ],
+   "rot": [
+    0.0,
+    270.0,
+    0.0
+   ],
+   "counter": 323,
+   "entry": 6,
+   "anim": 2,
+   "box": [
+    10.0,
+    120.0,
+    25.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    70.0
+   ],
+   "camera_box": [
+    10.0,
+    120.0,
+    20.0,
+    120.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "back": [
+    -340.0,
+    -102.5,
+    300.0
+   ],
+   "back_dir": 90.0,
+   "only": "always",
+   "purpose": "Extra Mode's counter 3 (Holtes City Linear Train Platform) in Parum Shopping District, as the full game has it: its trigger and camera boxes, and players come back at its entrance 6",
+   "source": "request 2026-12-21 (Extra Mode); quest 13001 xf_sn_cx0002_00 block door 3 kind 1 -> fa_qe_table0003.afs; tools/extra_mode.py"
+  },
+  {
+   "id": "door-extra-counter-2",
+   "place": "parum-3",
+   "pos": [
+    310.0,
+    -1.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counter": 322,
+   "entry": 2,
+   "anim": 2,
+   "box": [
+    10.0,
+    40.0,
+    40.0,
+    180.0
+   ],
+   "move": [
+    70.0,
+    23.5,
+    0.0
+   ],
+   "camera_box": [
+    10.0,
+    140.0,
+    50.0,
+    140.0
+   ],
+   "camera_move": [
+    -160.0,
+    50.0,
+    0.0
+   ],
+   "back": [
+    210.0,
+    0.0,
+    -30.0
+   ],
+   "back_dir": 250.0,
+   "only": "always",
+   "purpose": "Extra Mode's counter 2 (Holtes City Flyer Base) in Parum Flyer Base, as the full game has it: its trigger and camera boxes, and players come back at its entrance 2",
+   "source": "request 2026-12-21 (Extra Mode); quest 13001 xf_sn_cx0003_00 block door 2 kind 1 -> fa_qe_table0002.afs; tools/extra_mode.py"
+  },
+  {
+   "id": "door-extra-counter-4",
+   "place": "neudaiz-1",
+   "pos": [
+    -203.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counter": 324,
+   "entry": 6,
+   "anim": 0,
+   "box": [
+    10.0,
+    20.0,
+    20.0,
+    120.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "camera_box": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "camera_move": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "back": [
+    -140.0,
+    0.0,
+    0.0
+   ],
+   "back_dir": 90.0,
+   "only": "always",
+   "purpose": "Extra Mode's counter 4 (Ohtoku City Flyer Base) in Neudaiz, as the full game has it: its trigger and camera boxes, and players come back at its entrance 6",
+   "source": "request 2026-12-21 (Extra Mode); quest 13001 xf_sn_cy0001_00 block door 4 kind 1 -> fa_qe_table0004.afs; tools/extra_mode.py"
+  },
+  {
+   "id": "door-extra-counter-5",
+   "place": "dagora-1",
+   "pos": [
+    -1017.2,
+    27.4,
+    -80.0
+   ],
+   "rot": [
+    0.0,
+    270.0,
+    0.0
+   ],
+   "counter": 325,
+   "entry": 2,
+   "anim": 2,
+   "box": [
+    10.0,
+    200.0,
+    25.0,
+    30.0
+   ],
+   "move": [
+    0.0,
+    14.2,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    135.0,
+    20.0,
+    100.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -160.0
+   ],
+   "back": [
+    -915.0,
+    20.0,
+    -80.0
+   ],
+   "back_dir": 90.0,
+   "only": "always",
+   "purpose": "Extra Mode's counter 5 (Dagora City Flyer Base) in Dagora City, as the full game has it: its trigger and camera boxes, and players come back at its entrance 2",
+   "source": "request 2026-12-21 (Extra Mode); quest 13001 xf_sn_cz0001_00 block door 5 kind 1 -> fa_qe_table0005.afs; tools/extra_mode.py"
+  },
+  {
+   "id": "door-linear-line",
+   "place": "transfer-terminal",
+   "pos": [
+    320.0,
+    0.0,
+    -200.0
+   ],
+   "rot": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counter": 0,
+   "entry": 1,
+   "anim": 2,
+   "box": [
+    10.0,
+    80.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    15.0,
+    0.0,
+    100.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "back": [
+    280.0,
+    0.0,
+    -200.0
+   ],
+   "back_dir": 270.0,
+   "purpose": "The beta's own counter 0, moved by the full conversion (2026-12-21) to the Transfer Terminal's hall, east wall (x 320; floor checked in cg9001's collision) (the full game's Extra Mode counter stands where it was); its missions stay playable here",
+   "source": "cg0004 LndRoute node (332,280,-1964) radius 92 reaches this wall; public protocol notes for the door object",
+   "only": "always"
+  },
+  {
+   "id": "door-space-docks",
+   "place": "transfer-terminal",
+   "pos": [
+    320.0,
+    0.0,
+    -100.0
+   ],
+   "rot": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counter": 1,
+   "entry": 1,
+   "anim": 2,
+   "box": [
+    10.0,
+    80.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    15.0,
+    0.0,
+    100.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "back": [
+    280.0,
+    0.0,
+    -100.0
+   ],
+   "back_dir": 270.0,
+   "only": "always",
+   "purpose": "The beta's own counter 1, moved by the full conversion (2026-12-21) to the Transfer Terminal's hall, east wall (x 320; floor checked in cg9001's collision) (the full game's Extra Mode counter stands where it was); its missions stay playable here",
+   "source": "creator 2026-11-23: 'Last position I was in make it a mission counter for that doorway': EMMY on Clyez City 4F at (430.5, 280, -1047.9) facing 86.6 (server.log 13:14:30, 0503 +0x36 0x3D9A), the east doorway across from the Parum door (-480, 280, -1050); the doorway itself is the east end of the floor (cg0004 collision: floor y 280 ends at x 480-490 over z -1025..-1075, the mirror of the Parum door's exit at x -480): the door at x 478 facing east (rot 90 as door-linear-line), back 40 behind it facing west; entry 7 (the Linear Line door has 6)"
+  },
+  {
+   "id": "door-parum-flyer",
+   "place": "transfer-terminal",
+   "pos": [
+    320.0,
+    0.0,
+    100.0
+   ],
+   "rot": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counter": 2,
+   "entry": 1,
+   "anim": 2,
+   "box": [
+    10.0,
+    80.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    15.0,
+    0.0,
+    100.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "back": [
+    280.0,
+    0.0,
+    100.0
+   ],
+   "back_dir": 270.0,
+   "purpose": "The beta's own counter 2, moved by the full conversion (2026-12-21) to the Transfer Terminal's hall, east wall (x 320; floor checked in cg9001's collision) (the full game's Extra Mode counter stands where it was); its missions stay playable here",
+   "source": "creator (2026-11-07): the flyer base's mission counter for Parum, up the stairs. In the 0.6.53 test run the creator walked up cx0003's east stairs to (451, 40, -5). cx0003 collision.ynr: the stairs climb east 2.5 a step every 10 from y 20.5 at x 360 to y 38.1 at x 450, z -60 to 60, and the collision ends at x 450, so the counter is through the top; walls 64 from the middle at x 420. Door shape as the Linear Line door, which also faces east (+x)",
+   "only": "always"
+  },
+  {
+   "id": "door-neudaiz-counter",
+   "place": "transfer-terminal",
+   "pos": [
+    320.0,
+    0.0,
+    200.0
+   ],
+   "rot": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counter": 4,
+   "entry": 1,
+   "anim": 2,
+   "box": [
+    10.0,
+    80.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    15.0,
+    0.0,
+    100.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "back": [
+    280.0,
+    0.0,
+    200.0
+   ],
+   "back_dir": 270.0,
+   "only": "always",
+   "purpose": "The beta's own counter 4, moved by the full conversion (2026-12-21) to the Transfer Terminal's hall, east wall (x 320; floor checked in cg9001's collision) (the full game's Extra Mode counter stands where it was); its missions stay playable here",
+   "source": "creator 2026-11-15: 'Last position I was in make it a mission counter for neudaiz missions' (MATTHEW in Neudaiz at (-214.5, 4.2, -14.2), facing 279.6, walking west); laid out like door-transfer-terminal-counter (back 40 behind the door, facing away)"
+  },
+  {
+   "id": "door-online-grd-ds-clyez-cg0110-counter-177",
+   "place": "online-grd-ds-clyez-cg0110",
+   "pos": [
+    -65.0,
+    0.0,
+    -59.2
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counter": 330,
+   "entry": 1,
+   "anim": 0,
+   "box": [
+    25.0,
+    20.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "camera_box": [
+    0.0,
+    20.0,
+    20.0,
+    20.0
+   ],
+   "camera_move": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "back": [
+    -33.9,
+    0.0,
+    -24.0
+   ],
+   "back_dir": 45.0,
+   "only": "always",
+   "purpose": "The online GRD-DS - Clyez (cg0110)'s mission counter (block door 177 kind 1) with its trigger and camera boxes; players come back at its entrance 1",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/GRD-DS-Clyez.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "door-online-aurorey-viewing-plaza-counter-15",
+   "place": "online-aurorey-viewing-plaza",
+   "pos": [
+    0.0,
+    0.0,
+    -505.0
+   ],
+   "rot": [
+    0.0,
+    180.0,
+    0.0
+   ],
+   "counter": 331,
+   "entry": 0,
+   "anim": 2,
+   "box": [
+    0.0,
+    100.0,
+    25.0,
+    40.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    70.0
+   ],
+   "camera_box": [
+    0.0,
+    100.0,
+    30.0,
+    130.0
+   ],
+   "camera_move": [
+    0.0,
+    40.0,
+    -110.0
+   ],
+   "back": [
+    1.0,
+    0.0,
+    -250.0
+   ],
+   "back_dir": 0.0,
+   "only": "always",
+   "purpose": "The online Aurorey Viewing Plaza's mission counter (block door 15 kind 1) with its trigger and camera boxes; players come back at its entrance 0",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Aurorey-View-Plaza.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "door-online-dallgun-view-plaza-counter-25",
+   "place": "online-dallgun-view-plaza",
+   "pos": [
+    0.0,
+    0.0,
+    -480.0
+   ],
+   "rot": [
+    0.0,
+    180.0,
+    0.0
+   ],
+   "counter": 332,
+   "entry": 0,
+   "anim": 2,
+   "box": [
+    10.0,
+    40.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "camera_box": [
+    10.0,
+    40.0,
+    20.0,
+    60.0
+   ],
+   "camera_move": [
+    0.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    0.0,
+    0.0,
+    -400.0
+   ],
+   "back_dir": 0.0,
+   "only": "always",
+   "purpose": "The online Dallgun View - Plaza's mission counter (block door 25 kind 1) with its trigger and camera boxes; players come back at its entrance 0",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Dallgun-View-Plaza.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "door-online-hive-3-counter-20",
+   "place": "online-hive-3",
+   "pos": [
+    -200.0,
+    -6.0,
+    260.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counter": 333,
+   "entry": 0,
+   "anim": 2,
+   "box": [
+    10.0,
+    60.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    60.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    40.0,
+    -170.0
+   ],
+   "back": [
+    -200.0,
+    -2.0,
+    155.0
+   ],
+   "back_dir": 180.0,
+   "only": "always",
+   "purpose": "The online HIVE - #3's mission counter (block door 20 kind 1) with its trigger and camera boxes; players come back at its entrance 0",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/HIVE-#3.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "door-online-hive-3-counter-21",
+   "place": "online-hive-3",
+   "pos": [
+    -200.0,
+    -6.0,
+    -665.0
+   ],
+   "rot": [
+    0.0,
+    180.0,
+    0.0
+   ],
+   "counter": 333,
+   "entry": 1,
+   "anim": 2,
+   "box": [
+    10.0,
+    60.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    60.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    40.0,
+    -170.0
+   ],
+   "back": [
+    -200.0,
+    -2.0,
+    -555.0
+   ],
+   "back_dir": 0.0,
+   "only": "always",
+   "purpose": "The online HIVE - #3's mission counter (block door 21 kind 1) with its trigger and camera boxes; players come back at its entrance 1",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/HIVE-#3.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "door-online-raffon-lakeshore-counter-36",
+   "place": "online-raffon-lakeshore",
+   "pos": [
+    -244.5,
+    0.0,
+    -506.3
+   ],
+   "rot": [
+    0.0,
+    180.0,
+    0.0
+   ],
+   "counter": 334,
+   "entry": 1,
+   "anim": 2,
+   "box": [
+    10.0,
+    140.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    -5.0,
+    0.0,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    140.0,
+    20.0,
+    130.0
+   ],
+   "camera_move": [
+    0.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    -158.7,
+    1.0,
+    -361.2
+   ],
+   "back_dir": 0.0,
+   "only": "always",
+   "purpose": "The online Raffon Lakeshore's mission counter (block door 36 kind 1) with its trigger and camera boxes; players come back at its entrance 1",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Raffon-Lakeshore.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "door-online-raffon-lakeshore-counter-35",
+   "place": "online-raffon-lakeshore",
+   "pos": [
+    -352.3,
+    0.0,
+    1278.7
+   ],
+   "rot": [
+    0.0,
+    338.0,
+    0.0
+   ],
+   "counter": 334,
+   "entry": 0,
+   "anim": 2,
+   "box": [
+    10.0,
+    120.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    120.0,
+    20.0,
+    110.0
+   ],
+   "camera_move": [
+    -20.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    -332.4,
+    0.0,
+    1187.9
+   ],
+   "back_dir": 176.0,
+   "only": "always",
+   "purpose": "The online Raffon Lakeshore's mission counter (block door 35 kind 1) with its trigger and camera boxes; players come back at its entrance 0",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Raffon-Lakeshore.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "door-online-foran-waterfall-counter-48",
+   "place": "online-foran-waterfall",
+   "pos": [
+    -617.5,
+    105.0,
+    666.4
+   ],
+   "rot": [
+    0.0,
+    338.0,
+    0.0
+   ],
+   "counter": 335,
+   "entry": 0,
+   "anim": 2,
+   "box": [
+    10.0,
+    120.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    5.0,
+    4.3,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    120.0,
+    20.0,
+    80.0
+   ],
+   "camera_move": [
+    0.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    -602.8,
+    97.9,
+    608.1
+   ],
+   "back_dir": 160.0,
+   "only": "always",
+   "purpose": "The online Foran Waterfall's mission counter (block door 48 kind 1) with its trigger and camera boxes; players come back at its entrance 0",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Foran-Waterfall.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "door-online-foran-waterfall-counter-49",
+   "place": "online-foran-waterfall",
+   "pos": [
+    -720.0,
+    -4.8,
+    -630.0
+   ],
+   "rot": [
+    0.0,
+    225.0,
+    0.0
+   ],
+   "counter": 335,
+   "entry": 1,
+   "anim": 2,
+   "box": [
+    10.0,
+    120.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    -0.0,
+    3.8,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    120.0,
+    20.0,
+    80.0
+   ],
+   "camera_move": [
+    0.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    -680.0,
+    -4.7,
+    -585.0
+   ],
+   "back_dir": 30.0,
+   "only": "always",
+   "purpose": "The online Foran Waterfall's mission counter (block door 49 kind 1) with its trigger and camera boxes; players come back at its entrance 1",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Foran-Waterfall.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "door-online-shikon-tanze-route-counter-51",
+   "place": "online-shikon-tanze-route",
+   "pos": [
+    -308.5,
+    0.0,
+    -478.9
+   ],
+   "rot": [
+    0.0,
+    270.0,
+    0.0
+   ],
+   "counter": 336,
+   "entry": 1,
+   "anim": 2,
+   "box": [
+    10.0,
+    120.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    3.0,
+    0.0,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    120.0,
+    20.0,
+    110.0
+   ],
+   "camera_move": [
+    0.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    -180.4,
+    0.0,
+    -470.2
+   ],
+   "back_dir": 90.0,
+   "only": "always",
+   "purpose": "The online Shikon Tanze route's mission counter (block door 51 kind 1) with its trigger and camera boxes; players come back at its entrance 1",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Shikon-Tanze-route.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "door-online-shikon-tanze-route-counter-50",
+   "place": "online-shikon-tanze-route",
+   "pos": [
+    670.0,
+    -9.5,
+    -35.0
+   ],
+   "rot": [
+    0.0,
+    45.0,
+    0.0
+   ],
+   "counter": 336,
+   "entry": 0,
+   "anim": 2,
+   "box": [
+    10.0,
+    120.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    1.0,
+    0.0,
+    60.0
+   ],
+   "camera_box": [
+    10.0,
+    120.0,
+    20.0,
+    80.0
+   ],
+   "camera_move": [
+    -15.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    532.3,
+    -12.0,
+    -122.9
+   ],
+   "back_dir": 270.0,
+   "only": "always",
+   "purpose": "The online Shikon Tanze route's mission counter (block door 50 kind 1) with its trigger and camera boxes; players come back at its entrance 0",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Shikon-Tanze-route.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "door-online-shikon-tanze-route-counter-52",
+   "place": "online-shikon-tanze-route",
+   "pos": [
+    -380.0,
+    0.0,
+    720.0
+   ],
+   "rot": [
+    0.0,
+    270.0,
+    0.0
+   ],
+   "counter": 336,
+   "entry": 2,
+   "anim": 2,
+   "box": [
+    10.0,
+    120.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    1.0,
+    0.0,
+    60.0
+   ],
+   "camera_box": [
+    10.0,
+    120.0,
+    20.0,
+    80.0
+   ],
+   "camera_move": [
+    -15.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    -315.0,
+    0.0,
+    720.0
+   ],
+   "back_dir": 90.0,
+   "only": "always",
+   "purpose": "The online Shikon Tanze route's mission counter (block door 52 kind 1) with its trigger and camera boxes; players come back at its entrance 2",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Shikon-Tanze-route.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "door-online-agata-islands-egam-counter-55",
+   "place": "online-agata-islands-egam",
+   "pos": [
+    -348.0,
+    22.9,
+    805.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counter": 337,
+   "entry": 0,
+   "anim": 2,
+   "box": [
+    10.0,
+    80.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    80.0,
+    20.0,
+    110.0
+   ],
+   "camera_move": [
+    0.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    -348.0,
+    -0.0,
+    680.0
+   ],
+   "back_dir": 180.0,
+   "only": "always",
+   "purpose": "The online Agata Islands - Egam's mission counter (block door 55 kind 1) with its trigger and camera boxes; players come back at its entrance 0",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Agata-Islands-Egam.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "door-online-agata-islands-egam-counter-56",
+   "place": "online-agata-islands-egam",
+   "pos": [
+    255.0,
+    0.0,
+    -185.0
+   ],
+   "rot": [
+    0.0,
+    180.0,
+    0.0
+   ],
+   "counter": 337,
+   "entry": 1,
+   "anim": 2,
+   "box": [
+    10.0,
+    250.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    250.0,
+    20.0,
+    110.0
+   ],
+   "camera_move": [
+    0.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    255.0,
+    0.0,
+    -105.0
+   ],
+   "back_dir": 0.0,
+   "only": "always",
+   "purpose": "The online Agata Islands - Egam's mission counter (block door 56 kind 1) with its trigger and camera boxes; players come back at its entrance 1",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Agata-Islands-Egam.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "door-online-kugo-hot-springs-counter-75",
+   "place": "online-kugo-hot-springs",
+   "pos": [
+    -322.8,
+    16.2,
+    -316.6
+   ],
+   "rot": [
+    0.0,
+    231.0,
+    0.0
+   ],
+   "counter": 338,
+   "entry": 0,
+   "anim": 2,
+   "box": [
+    10.0,
+    120.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    120.0,
+    20.0,
+    130.0
+   ],
+   "camera_move": [
+    12.0,
+    35.0,
+    -135.0
+   ],
+   "back": [
+    -256.6,
+    26.3,
+    -255.5
+   ],
+   "back_dir": 50.0,
+   "only": "always",
+   "purpose": "The online Kugo Hot Springs's mission counter (block door 75 kind 1) with its trigger and camera boxes; players come back at its entrance 0",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Kugo-Hot-Springs.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "door-online-w-kugu-ajis-kugu-counter-105",
+   "place": "online-w-kugu-ajis-kugu",
+   "pos": [
+    635.0,
+    93.6,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counter": 339,
+   "entry": 0,
+   "anim": 2,
+   "box": [
+    10.0,
+    120.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    120.0,
+    20.0,
+    100.0
+   ],
+   "camera_move": [
+    0.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    550.0,
+    92.8,
+    0.0
+   ],
+   "back_dir": 270.0,
+   "only": "always",
+   "purpose": "The online W Kugu - Ajis Kugu's mission counter (block door 105 kind 1) with its trigger and camera boxes; players come back at its entrance 0",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/W-Kugu-Ajis-Kugu.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "door-online-n-cont-vio-tonga-counter-108",
+   "place": "online-n-cont-vio-tonga",
+   "pos": [
+    -460.0,
+    -3.9,
+    -100.0
+   ],
+   "rot": [
+    0.0,
+    270.0,
+    0.0
+   ],
+   "counter": 340,
+   "entry": 0,
+   "anim": 2,
+   "box": [
+    10.0,
+    120.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    120.0,
+    20.0,
+    100.0
+   ],
+   "camera_move": [
+    0.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    -395.0,
+    -3.9,
+    -100.0
+   ],
+   "back_dir": 90.0,
+   "only": "always",
+   "purpose": "The online N Cont - Vio Tonga's mission counter (block door 108 kind 1) with its trigger and camera boxes; players come back at its entrance 0",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/N-Cont-Vio-Tonga.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "door-online-n-cont-vio-tonga-counter-109",
+   "place": "online-n-cont-vio-tonga",
+   "pos": [
+    -495.0,
+    54.0,
+    230.0
+   ],
+   "rot": [
+    0.0,
+    340.0,
+    0.0
+   ],
+   "counter": 340,
+   "entry": 1,
+   "anim": 2,
+   "box": [
+    10.0,
+    120.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    -15.0,
+    13.0,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    120.0,
+    20.0,
+    100.0
+   ],
+   "camera_move": [
+    0.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    -473.9,
+    37.1,
+    163.7
+   ],
+   "back_dir": 135.0,
+   "only": "always",
+   "purpose": "The online N Cont - Vio Tonga's mission counter (block door 109 kind 1) with its trigger and camera boxes; players come back at its entrance 1",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/N-Cont-Vio-Tonga.nbl); tools/online_lobbies.py"
   }
  ]
 }

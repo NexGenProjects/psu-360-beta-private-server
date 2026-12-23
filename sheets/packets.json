@@ -1424,6 +1424,84 @@
    "notes": "Your Room's answers, a switch on +0x30 (82365848): kind 0x12 sets room+0xC300 = 1, which the storage windows wait for before they list the bag or the storage (82370800, with room flags BEE8 and BEEB/BEEC from 1327/130A); 0x17 sets +0xC301 from +0x38; 0x15 sets the u16 +0xC302; 0x10 room+0x24 from +0x38. The server answers 130D kinds 0x16, 0x19 and 0x1E with kind 0x12 (sheets/mag_storage.json)."
   },
   {
+   "id": "room-good",
+   "server": "game",
+   "dir": "C2S",
+   "cmd": "130B",
+   "name": "RoomGood",
+   "size": 56,
+   "channel": 2,
+   "fields": [
+    {
+     "name": "Slot",
+     "off": 48,
+     "type": "u16",
+     "value": "read"
+    },
+    {
+     "name": "Remove",
+     "off": 50,
+     "type": "u16",
+     "value": "read"
+    },
+    {
+     "name": "ItemId",
+     "off": 52,
+     "type": "u32",
+     "value": "read"
+    }
+   ],
+   "client_handler": "823688E8",
+   "swap": "82215378",
+   "verified": "decomp",
+   "notes": "Your Room's goods (added 2026-12-22): place or take back a room good (TMyRoom setter 8237BCA8 -> 823688E8). Place: +0x30 the slot (0-31), +0x32 0, +0x34 the bag item's id. Take back: +0x30 the slot, +0x32 FFFF, +0x34 FFFFFFFF. The game changes nothing itself and waits for S2C 130C. The game's own offline server (823CA3F8) places only an item whose code starts 0B into an empty slot, keeps code[2] as the slot byte, takes one off the bag; taking back gives the good back and empties the slot. Lobby.RoomGood."
+  },
+  {
+   "id": "room-good-reply",
+   "server": "game",
+   "dir": "S2C",
+   "cmd": "130C",
+   "name": "RoomGoodReply",
+   "size": 56,
+   "channel": 3,
+   "fields": [
+    {
+     "name": "Lid",
+     "off": 8,
+     "type": "u16",
+     "value": "arg"
+    },
+    {
+     "name": "DestType",
+     "off": 28,
+     "type": "u32be",
+     "value": "0x11300"
+    },
+    {
+     "name": "DestGid",
+     "off": 32,
+     "type": "u32",
+     "value": "arg"
+    },
+    {
+     "name": "Slot",
+     "off": 48,
+     "type": "u16",
+     "value": "arg"
+    },
+    {
+     "name": "Entry",
+     "off": 50,
+     "type": "u16",
+     "value": "arg"
+    }
+   ],
+   "client_handler": "82365808",
+   "swap": "82215410",
+   "verified": "decomp",
+   "notes": "A room good shown or taken away (added 2026-12-22; built by the offline server's 823C9918/823C9B58): +0x30 the slot (below 0x20), +0x32 the xf_myroom_objpack.afs entry, the good's code[2] (0B010700 Sunflower = entry 7, myroom_m008_himawari). 0-0xFE places it (82361820 shows anything above 0x56 as the Unknown box, entry 0x56), anything else (FFFF) takes it away. The room's 32 slot bytes also come in 1327 +0x84 (sheets/room_data.json slots, placed by 823618E8)."
+  },
+  {
    "id": "synth-slot",
    "server": "game",
    "dir": "S2C",
@@ -5965,6 +6043,90 @@
    "swap": "82219490",
    "verified": "decomp",
    "notes": "The join setting as the server keeps it (82210ED8 -> 82390D50)."
+  },
+  {
+   "id": "remote-technics",
+   "server": "game",
+   "dir": "S2C",
+   "cmd": "0A01",
+   "name": "RemoteTechnics",
+   "size": 224,
+   "channel": 3,
+   "fields": [
+    {
+     "name": "Lid",
+     "off": 8,
+     "type": "u16",
+     "value": "arg"
+    },
+    {
+     "name": "SrcType",
+     "off": 12,
+     "type": "u32be",
+     "value": "0x11300"
+    },
+    {
+     "name": "SrcGid",
+     "off": 16,
+     "type": "u32",
+     "value": "arg"
+    },
+    {
+     "name": "DestType",
+     "off": 28,
+     "type": "u32be",
+     "value": "0x11300"
+    },
+    {
+     "name": "DestGid",
+     "off": 32,
+     "type": "u32",
+     "value": "arg"
+    },
+    {
+     "name": "Links",
+     "off": 44,
+     "type": "bytes",
+     "value": "arg",
+     "len": 8
+    },
+    {
+     "name": "Weapon",
+     "off": 52,
+     "type": "u32",
+     "value": "arg"
+    },
+    {
+     "name": "Count",
+     "off": 56,
+     "type": "u8",
+     "value": "arg"
+    },
+    {
+     "name": "Kind",
+     "off": 57,
+     "type": "u8",
+     "value": "6"
+    },
+    {
+     "name": "Buttons",
+     "off": 60,
+     "type": "bytes",
+     "value": "arg",
+     "len": 4
+    },
+    {
+     "name": "Data",
+     "off": 64,
+     "type": "bytes",
+     "value": "arg",
+     "len": 160
+    }
+   ],
+   "client_handler": "82213198",
+   "swap": "82213028",
+   "verified": "static",
+   "notes": "Another character's arts on a weapon (added 2026-12-22, for the mag partner's technics): 82213198 puts each of Count entries in the game's table of other characters' arts (*(828F878C)+0x714: 5 characters by id, 4 buttons each, 821D8148 -> 821D7E48), keyed by +0x10 (the character's +0x338: a seated partner's npc + 1, a remote player's gid), +0x34 the weapon's item id and the entry's button (+0x3C[i], 0-3); +0x40 + i x 0x28 its data, the technic tier's head and pairs as a 0A0B row carries them from +8 (82211C18 swaps both alike). +0x39 the kind (4 skill, 5 bullet, 6 technic); +0x2C the weapon's 8 link bytes, (number, level - 1) a button, from which 821D7E48 takes the entry's element, kind and level. 821E4410 reads a technic weapon's button from this table for a character that isn't the local player when online (offline it reads the game's own technic table, 823E1310). Needs +0x34 not -1, +0x10 not 0, Count 1 or more. The size is the server's (4 entries)."
   }
  ]
 }

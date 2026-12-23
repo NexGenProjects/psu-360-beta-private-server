@@ -103,70 +103,70 @@
    "slot": 8,
    "file": "xa_bgm008.adx",
    "title": "Tricktrack",
-   "shown": false,
+   "shown": true,
    "changed": false,
    "was": "unchanged",
-   "source": "the game's own (8273FEF8, MyRoomText 26/8); its file is not on the disc, hidden"
+   "source": "the game's own (8273FEF8, MyRoomText 26/8); its file is in DATA now (the DLC Importer's aoti-360 step), shown (added 2026-12-22)"
   },
   {
    "id": "slot-09",
    "slot": 9,
    "file": "xa_bgm009.adx",
    "title": "A Longing for Ancient Times",
-   "shown": false,
+   "shown": true,
    "changed": false,
    "was": "unchanged",
-   "source": "the game's own (8273FEF8, MyRoomText 26/9); its file is not on the disc, hidden"
+   "source": "the game's own (8273FEF8, MyRoomText 26/9); its file is in DATA now (the DLC Importer's aoti-360 step), shown (added 2026-12-22)"
   },
   {
    "id": "slot-10",
    "slot": 10,
    "file": "xa_bgm010.adx",
    "title": "You Have Nowhere to Go",
-   "shown": false,
+   "shown": true,
    "changed": false,
    "was": "unchanged",
-   "source": "the game's own (8273FEF8, MyRoomText 26/10); its file is not on the disc, hidden"
+   "source": "the game's own (8273FEF8, MyRoomText 26/10); its file is in DATA now (the DLC Importer's aoti-360 step), shown (added 2026-12-22)"
   },
   {
    "id": "slot-11",
    "slot": 11,
    "file": "xa_bgm011.adx",
    "title": "Nostalgia in Solitude PART2",
-   "shown": false,
+   "shown": true,
    "changed": false,
    "was": "unchanged",
-   "source": "the game's own (8273FEF8, MyRoomText 26/11); its file is not on the disc, hidden"
+   "source": "the game's own (8273FEF8, MyRoomText 26/11); its file is in DATA now (the DLC Importer's aoti-360 step), shown (added 2026-12-22)"
   },
   {
    "id": "slot-12",
    "slot": 12,
    "file": "xa_bgm012.adx",
    "title": "Rose Confession",
-   "shown": false,
+   "shown": true,
    "changed": false,
    "was": "unchanged",
-   "source": "the game's own (8273FEF8, MyRoomText 26/12); its file is not on the disc, hidden"
+   "source": "the game's own (8273FEF8, MyRoomText 26/12); its file is in DATA now (the DLC Importer's aoti-360 step), shown (added 2026-12-22)"
   },
   {
    "id": "slot-13",
    "slot": 13,
    "file": "xa_bgm013.adx",
    "title": "Day Dawns",
-   "shown": false,
+   "shown": true,
    "changed": false,
    "was": "unchanged",
-   "source": "the game's own (8273FEF8, MyRoomText 26/13); its file is not on the disc, hidden"
+   "source": "the game's own (8273FEF8, MyRoomText 26/13); its file is in DATA now (the DLC Importer's aoti-360 step), shown (added 2026-12-22)"
   },
   {
    "id": "slot-14",
    "slot": 14,
    "file": "xa_bgm014.adx",
    "title": "SONIC HEROES",
-   "shown": false,
+   "shown": true,
    "changed": false,
    "was": "unchanged",
-   "source": "the game's own (8273FEF8, MyRoomText 26/14); its file is not on the disc, hidden"
+   "source": "the game's own (8273FEF8, MyRoomText 26/14); its file is in DATA now (the DLC Importer's aoti-360 step), shown (added 2026-12-22)"
   },
   {
    "id": "slot-15",
@@ -203,80 +203,80 @@
    "slot": 18,
    "file": "xa_MOTWOB_CITY.adx",
    "title": "Dagora City - MOATOOB -",
-   "shown": false,
+   "shown": true,
    "changed": false,
    "was": "unchanged",
-   "source": "the game's own (8273FEF8, MyRoomText 26/18); its file is not on the disc, hidden"
+   "source": "the game's own (8273FEF8, MyRoomText 26/18); its file is in DATA now (the DLC Importer's xbox360-full step), shown (added 2026-12-22)"
   },
   {
    "id": "slot-19",
    "slot": 19,
-   "file": "xa_CITY_MARRIAGE.adx",
-   "title": "Wedding",
-   "shown": false,
-   "changed": false,
-   "was": "unchanged",
-   "source": "the game's own (8273FEF8, MyRoomText 26/19); its file is not on the disc, hidden"
+   "file": "xa_PSO_FOREST.adx",
+   "title": "PSO - Forest -",
+   "shown": true,
+   "changed": true,
+   "was": "xa_CITY_MARRIAGE.adx (Wedding, its file in DATA now; the jukebox has 31 slots)",
+   "source": "request 2026-12-22 'Work on additional things to import': the AOTI add-on's own music (its .adx, copied into DATA by the DLC Importer's aoti-360 step; the Jukebox plays it by file name)"
   },
   {
    "id": "slot-20",
    "slot": 20,
-   "file": "xa_CITY_CARNIVAL.adx",
-   "title": "Carnival",
-   "shown": false,
-   "changed": false,
-   "was": "unchanged",
-   "source": "the game's own (8273FEF8, MyRoomText 26/20); its file is not on the disc, hidden"
+   "file": "xa_PSO_CAVE.adx",
+   "title": "PSO - Cave -",
+   "shown": true,
+   "changed": true,
+   "was": "xa_CITY_CARNIVAL.adx (Carnival, its file in DATA now; the jukebox has 31 slots)",
+   "source": "request 2026-12-22 'Work on additional things to import': the AOTI add-on's own music (its .adx, copied into DATA by the DLC Importer's aoti-360 step; the Jukebox plays it by file name)"
   },
   {
    "id": "slot-21",
    "slot": 21,
-   "file": "xa_CITY_NEWYEAR.adx",
-   "title": "New Year",
-   "shown": false,
-   "changed": false,
-   "was": "unchanged",
-   "source": "the game's own (8273FEF8, MyRoomText 26/21); its file is not on the disc, hidden"
+   "file": "xa_PSO_MACHINE.adx",
+   "title": "PSO - Machine -",
+   "shown": true,
+   "changed": true,
+   "was": "xa_CITY_NEWYEAR.adx (New Year, its file in DATA now; the jukebox has 31 slots)",
+   "source": "request 2026-12-22 'Work on additional things to import': the AOTI add-on's own music (its .adx, copied into DATA by the DLC Importer's aoti-360 step; the Jukebox plays it by file name)"
   },
   {
    "id": "slot-22",
    "slot": 22,
-   "file": "xa_CITY_VALENTINE.adx",
-   "title": "Valentine",
-   "shown": false,
-   "changed": false,
-   "was": "unchanged",
-   "source": "the game's own (8273FEF8, MyRoomText 26/22); its file is not on the disc, hidden"
+   "file": "xa_PSO_SHIP.adx",
+   "title": "PSO - Ship -",
+   "shown": true,
+   "changed": true,
+   "was": "xa_CITY_VALENTINE.adx (Valentine, its file in DATA now; the jukebox has 31 slots)",
+   "source": "request 2026-12-22 'Work on additional things to import': the AOTI add-on's own music (its .adx, copied into DATA by the DLC Importer's aoti-360 step; the Jukebox plays it by file name)"
   },
   {
    "id": "slot-23",
    "slot": 23,
-   "file": "xa_CITY_BLOSSOM.adx",
-   "title": "Cherry Blossoms",
-   "shown": false,
-   "changed": false,
-   "was": "unchanged",
-   "source": "the game's own (8273FEF8, MyRoomText 26/23); its file is not on the disc, hidden"
+   "file": "xa_ILLUMINUS.adx",
+   "title": "Illuminus",
+   "shown": true,
+   "changed": true,
+   "was": "xa_CITY_BLOSSOM.adx (Cherry Blossoms, its file in DATA now; the jukebox has 31 slots)",
+   "source": "request 2026-12-22 'Work on additional things to import': the AOTI add-on's own music (its .adx, copied into DATA by the DLC Importer's aoti-360 step; the Jukebox plays it by file name)"
   },
   {
    "id": "slot-24",
    "slot": 24,
-   "file": "xa_CITY_HALLOWEEN.adx",
-   "title": "Halloween",
-   "shown": false,
-   "changed": false,
-   "was": "unchanged",
-   "source": "the game's own (8273FEF8, MyRoomText 26/24); its file is not on the disc, hidden"
+   "file": "xa_THEME_VOCAL_V2.adx",
+   "title": "Theme of AOTI (vocal)",
+   "shown": true,
+   "changed": true,
+   "was": "xa_CITY_HALLOWEEN.adx (Halloween, its file in DATA now; the jukebox has 31 slots)",
+   "source": "request 2026-12-22 'Work on additional things to import': the AOTI add-on's own music (its .adx, copied into DATA by the DLC Importer's aoti-360 step; the Jukebox plays it by file name)"
   },
   {
    "id": "slot-25",
    "slot": 25,
-   "file": "xa_CITY_CHRISTMAS.adx",
-   "title": "Christmas",
-   "shown": false,
-   "changed": false,
-   "was": "unchanged",
-   "source": "the game's own (8273FEF8, MyRoomText 26/25); its file is not on the disc, hidden"
+   "file": "xa_AREA_CASINO.adx",
+   "title": "Casino Voloyal",
+   "shown": true,
+   "changed": true,
+   "was": "xa_CITY_CHRISTMAS.adx (Christmas, its file in DATA now; the jukebox has 31 slots)",
+   "source": "request 2026-12-22 'Work on additional things to import': the AOTI add-on's own music (its .adx, copied into DATA by the DLC Importer's aoti-360 step; the Jukebox plays it by file name)"
   },
   {
    "id": "slot-26",
@@ -291,42 +291,42 @@
   {
    "id": "slot-27",
    "slot": 27,
-   "file": "none",
-   "title": "none",
-   "shown": false,
-   "changed": false,
+   "file": "xa_AREA_SEA.adx",
+   "title": "Paracabana Coast",
+   "shown": true,
+   "changed": true,
    "was": "empty",
-   "source": "empty in the game; slot 31 must stay empty (the list stops at the first empty slot and the table is followed by other data, 8273FF78)"
+   "source": "request 2026-12-22 'Work on additional things to import': the AOTI add-on's own music (its .adx, copied into DATA by the DLC Importer's aoti-360 step; the Jukebox plays it by file name)"
   },
   {
    "id": "slot-28",
    "slot": 28,
-   "file": "none",
-   "title": "none",
-   "shown": false,
-   "changed": false,
+   "file": "xa_AREA_NEUDAIZ_FOREST.adx",
+   "title": "Habirao Forest District",
+   "shown": true,
+   "changed": true,
    "was": "empty",
-   "source": "empty in the game; slot 31 must stay empty (the list stops at the first empty slot and the table is followed by other data, 8273FF78)"
+   "source": "request 2026-12-22 'Work on additional things to import': the AOTI add-on's own music (its .adx, copied into DATA by the DLC Importer's aoti-360 step; the Jukebox plays it by file name)"
   },
   {
    "id": "slot-29",
    "slot": 29,
-   "file": "none",
-   "title": "none",
-   "shown": false,
-   "changed": false,
+   "file": "xa_AREA_RUINED_PALM.adx",
+   "title": "Ruined Parum",
+   "shown": true,
+   "changed": true,
    "was": "empty",
-   "source": "empty in the game; slot 31 must stay empty (the list stops at the first empty slot and the table is followed by other data, 8273FF78)"
+   "source": "request 2026-12-22 'Work on additional things to import': the AOTI add-on's own music (its .adx, copied into DATA by the DLC Importer's aoti-360 step; the Jukebox plays it by file name)"
   },
   {
    "id": "slot-30",
    "slot": 30,
-   "file": "none",
-   "title": "none",
-   "shown": false,
-   "changed": false,
+   "file": "xa_BOSS_MOTHER.adx",
+   "title": "Mother Brain",
+   "shown": true,
+   "changed": true,
    "was": "empty",
-   "source": "empty in the game; slot 31 must stay empty (the list stops at the first empty slot and the table is followed by other data, 8273FF78)"
+   "source": "request 2026-12-22 'Work on additional things to import': the AOTI add-on's own music (its .adx, copied into DATA by the DLC Importer's aoti-360 step; the Jukebox plays it by file name)"
   },
   {
    "id": "slot-31",

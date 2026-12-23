@@ -5125,6 +5125,6789 @@
    "price": 80000,
    "sell": 3999,
    "source": "item00ValueData.ynr category 15 variant 0 (sell rate 500/10000); by tools/shop_items.py"
+  },
+  {
+   "id": "value-09010103",
+   "item": "09010103",
+   "price": 14000,
+   "sell": 9799,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 03 of 09010100"
+  },
+  {
+   "id": "value-09010203",
+   "item": "09010203",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 03 of 09010200"
+  },
+  {
+   "id": "value-09010303",
+   "item": "09010303",
+   "price": 85000,
+   "sell": 59499,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 03 of 09010300"
+  },
+  {
+   "id": "value-09010503",
+   "item": "09010503",
+   "price": 15000,
+   "sell": 10499,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 03 of 09010500"
+  },
+  {
+   "id": "value-09010a03",
+   "item": "09010a03",
+   "price": 14000,
+   "sell": 9799,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 03 of 09010a00"
+  },
+  {
+   "id": "value-09020103",
+   "item": "09020103",
+   "price": 8000,
+   "sell": 5599,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 03 of 09020100"
+  },
+  {
+   "id": "value-09020203",
+   "item": "09020203",
+   "price": 6500,
+   "sell": 4549,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 03 of 09020200"
+  },
+  {
+   "id": "value-09020303",
+   "item": "09020303",
+   "price": 58000,
+   "sell": 40599,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 03 of 09020300"
+  },
+  {
+   "id": "value-09020503",
+   "item": "09020503",
+   "price": 9500,
+   "sell": 6649,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 03 of 09020500"
+  },
+  {
+   "id": "value-09020803",
+   "item": "09020803",
+   "price": 8500,
+   "sell": 5949,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 03 of 09020800"
+  },
+  {
+   "id": "value-09030103",
+   "item": "09030103",
+   "price": 7500,
+   "sell": 5249,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 03 of 09030100"
+  },
+  {
+   "id": "value-09030203",
+   "item": "09030203",
+   "price": 5000,
+   "sell": 3499,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 03 of 09030200"
+  },
+  {
+   "id": "value-09030303",
+   "item": "09030303",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 03 of 09030300"
+  },
+  {
+   "id": "value-09030503",
+   "item": "09030503",
+   "price": 7000,
+   "sell": 4899,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 03 of 09030500"
+  },
+  {
+   "id": "value-09030803",
+   "item": "09030803",
+   "price": 7000,
+   "sell": 4899,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 03 of 09030800"
+  },
+  {
+   "id": "value-09011003",
+   "item": "09011003",
+   "price": 16000,
+   "sell": 11199,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 03 of 09011000"
+  },
+  {
+   "id": "value-09011103",
+   "item": "09011103",
+   "price": 15000,
+   "sell": 10499,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 03 of 09011100"
+  },
+  {
+   "id": "value-09011203",
+   "item": "09011203",
+   "price": 11000,
+   "sell": 7699,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 03 of 09011200"
+  },
+  {
+   "id": "value-09011603",
+   "item": "09011603",
+   "price": 18000,
+   "sell": 12599,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 03 of 09011600"
+  },
+  {
+   "id": "value-09011803",
+   "item": "09011803",
+   "price": 78000,
+   "sell": 54599,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 03 of 09011800"
+  },
+  {
+   "id": "value-09020c03",
+   "item": "09020c03",
+   "price": 12000,
+   "sell": 8399,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 03 of 09020c00"
+  },
+  {
+   "id": "value-09020d03",
+   "item": "09020d03",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 03 of 09020d00"
+  },
+  {
+   "id": "value-09020e03",
+   "item": "09020e03",
+   "price": 5000,
+   "sell": 3499,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 03 of 09020e00"
+  },
+  {
+   "id": "value-09021203",
+   "item": "09021203",
+   "price": 15000,
+   "sell": 10499,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 03 of 09021200"
+  },
+  {
+   "id": "value-09021303",
+   "item": "09021303",
+   "price": 75000,
+   "sell": 52499,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 03 of 09021300"
+  },
+  {
+   "id": "value-09030c03",
+   "item": "09030c03",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 03 of 09030c00"
+  },
+  {
+   "id": "value-09030d03",
+   "item": "09030d03",
+   "price": 7000,
+   "sell": 4899,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 03 of 09030d00"
+  },
+  {
+   "id": "value-09030e03",
+   "item": "09030e03",
+   "price": 5000,
+   "sell": 3499,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 03 of 09030e00"
+  },
+  {
+   "id": "value-09031203",
+   "item": "09031203",
+   "price": 8500,
+   "sell": 5949,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 03 of 09031200"
+  },
+  {
+   "id": "value-09031303",
+   "item": "09031303",
+   "price": 65000,
+   "sell": 45499,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 03 of 09031300"
+  },
+  {
+   "id": "value-0901031f",
+   "item": "0901031f",
+   "price": 85000,
+   "sell": 59499,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 1f of 09010300"
+  },
+  {
+   "id": "value-0901051f",
+   "item": "0901051f",
+   "price": 15000,
+   "sell": 10499,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 1f of 09010500"
+  },
+  {
+   "id": "value-0902031f",
+   "item": "0902031f",
+   "price": 58000,
+   "sell": 40599,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 1f of 09020300"
+  },
+  {
+   "id": "value-0902051f",
+   "item": "0902051f",
+   "price": 9500,
+   "sell": 6649,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 1f of 09020500"
+  },
+  {
+   "id": "value-0903031f",
+   "item": "0903031f",
+   "price": 25000,
+   "sell": 17499,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 1f of 09030300"
+  },
+  {
+   "id": "value-0903051f",
+   "item": "0903051f",
+   "price": 7000,
+   "sell": 4899,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 1f of 09030500"
+  },
+  {
+   "id": "value-0901101f",
+   "item": "0901101f",
+   "price": 16000,
+   "sell": 11199,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 1f of 09011000"
+  },
+  {
+   "id": "value-0901181f",
+   "item": "0901181f",
+   "price": 78000,
+   "sell": 54599,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 1f of 09011800"
+  },
+  {
+   "id": "value-09020c1f",
+   "item": "09020c1f",
+   "price": 12000,
+   "sell": 8399,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 1f of 09020c00"
+  },
+  {
+   "id": "value-0902131f",
+   "item": "0902131f",
+   "price": 75000,
+   "sell": 52499,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 1f of 09021300"
+  },
+  {
+   "id": "value-09030c1f",
+   "item": "09030c1f",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 1f of 09030c00"
+  },
+  {
+   "id": "value-0903131f",
+   "item": "0903131f",
+   "price": 65000,
+   "sell": 45499,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 1f of 09031300"
+  },
+  {
+   "id": "value-0901011f",
+   "item": "0901011f",
+   "price": 14000,
+   "sell": 9799,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 1f of 09010100"
+  },
+  {
+   "id": "value-09010a1f",
+   "item": "09010a1f",
+   "price": 14000,
+   "sell": 9799,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 1f of 09010a00"
+  },
+  {
+   "id": "value-0902011f",
+   "item": "0902011f",
+   "price": 8000,
+   "sell": 5599,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 1f of 09020100"
+  },
+  {
+   "id": "value-0902081f",
+   "item": "0902081f",
+   "price": 8500,
+   "sell": 5949,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 1f of 09020800"
+  },
+  {
+   "id": "value-0903011f",
+   "item": "0903011f",
+   "price": 7500,
+   "sell": 5249,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 1f of 09030100"
+  },
+  {
+   "id": "value-0903081f",
+   "item": "0903081f",
+   "price": 7000,
+   "sell": 4899,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 1f of 09030800"
+  },
+  {
+   "id": "value-0901111f",
+   "item": "0901111f",
+   "price": 15000,
+   "sell": 10499,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 1f of 09011100"
+  },
+  {
+   "id": "value-0901161f",
+   "item": "0901161f",
+   "price": 18000,
+   "sell": 12599,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 1f of 09011600"
+  },
+  {
+   "id": "value-09020d1f",
+   "item": "09020d1f",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 1f of 09020d00"
+  },
+  {
+   "id": "value-0902121f",
+   "item": "0902121f",
+   "price": 15000,
+   "sell": 10499,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 1f of 09021200"
+  },
+  {
+   "id": "value-09030d1f",
+   "item": "09030d1f",
+   "price": 7000,
+   "sell": 4899,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 1f of 09030d00"
+  },
+  {
+   "id": "value-0903121f",
+   "item": "0903121f",
+   "price": 8500,
+   "sell": 5949,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 1f of 09031200"
+  },
+  {
+   "id": "value-0901021f",
+   "item": "0901021f",
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 1f of 09010200"
+  },
+  {
+   "id": "value-0902021f",
+   "item": "0902021f",
+   "price": 6500,
+   "sell": 4549,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 1f of 09020200"
+  },
+  {
+   "id": "value-0903021f",
+   "item": "0903021f",
+   "price": 5000,
+   "sell": 3499,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 1f of 09030200"
+  },
+  {
+   "id": "value-0901121f",
+   "item": "0901121f",
+   "price": 11000,
+   "sell": 7699,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 1f of 09011200"
+  },
+  {
+   "id": "value-09020e1f",
+   "item": "09020e1f",
+   "price": 5000,
+   "sell": 3499,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 1f of 09020e00"
+  },
+  {
+   "id": "value-09030e1f",
+   "item": "09030e1f",
+   "price": 5000,
+   "sell": 3499,
+   "source": "item00ValueData.ynr category 9 variant 0 (sell rate 7000/10000); by tools/shop_items.py; colour 1f of 09030e00"
+  },
+  {
+   "id": "value-04020100",
+   "item": "04020100",
+   "price": 25000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-04040100",
+   "item": "04040100",
+   "price": 25000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-04060200",
+   "item": "04060200",
+   "price": 25000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-04070100",
+   "item": "04070100",
+   "price": 25000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-04080200",
+   "item": "04080200",
+   "price": 25000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-040b0400",
+   "item": "040b0400",
+   "price": 25000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-040c0000",
+   "item": "040c0000",
+   "price": 25000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-040c0400",
+   "item": "040c0400",
+   "price": 2000,
+   "sell": 199,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-040d0000",
+   "item": "040d0000",
+   "price": 25000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-040d0100",
+   "item": "040d0100",
+   "price": 2000,
+   "sell": 199,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0a0700",
+   "item": "0d0a0700",
+   "price": 45000,
+   "sell": 4499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0a0c00",
+   "item": "0d0a0c00",
+   "price": 45000,
+   "sell": 4499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0a0f00",
+   "item": "0d0a0f00",
+   "price": 80000,
+   "sell": 7999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0a1200",
+   "item": "0d0a1200",
+   "price": 45000,
+   "sell": 4499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0a1500",
+   "item": "0d0a1500",
+   "price": 80000,
+   "sell": 7999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0a1800",
+   "item": "0d0a1800",
+   "price": 45000,
+   "sell": 4499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0a1b00",
+   "item": "0d0a1b00",
+   "price": 80000,
+   "sell": 7999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0a1f00",
+   "item": "0d0a1f00",
+   "price": 45000,
+   "sell": 4499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0a2700",
+   "item": "0d0a2700",
+   "price": 45000,
+   "sell": 4499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0a2e00",
+   "item": "0d0a2e00",
+   "price": 45000,
+   "sell": 4499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0a3500",
+   "item": "0d0a3500",
+   "price": 45000,
+   "sell": 4499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0a3d00",
+   "item": "0d0a3d00",
+   "price": 45000,
+   "sell": 4499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0a4400",
+   "item": "0d0a4400",
+   "price": 45000,
+   "sell": 4499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0a4a00",
+   "item": "0d0a4a00",
+   "price": 45000,
+   "sell": 4499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0a4d00",
+   "item": "0d0a4d00",
+   "price": 80000,
+   "sell": 7999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0a4e00",
+   "item": "0d0a4e00",
+   "price": 100000,
+   "sell": 9999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0a4f00",
+   "item": "0d0a4f00",
+   "price": 120000,
+   "sell": 11999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0a5400",
+   "item": "0d0a5400",
+   "price": 45000,
+   "sell": 4499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0a5700",
+   "item": "0d0a5700",
+   "price": 80000,
+   "sell": 7999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0a5800",
+   "item": "0d0a5800",
+   "price": 100000,
+   "sell": 9999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0a5900",
+   "item": "0d0a5900",
+   "price": 120000,
+   "sell": 11999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0b0000",
+   "item": "0d0b0000",
+   "price": 45000,
+   "sell": 4499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0b0300",
+   "item": "0d0b0300",
+   "price": 80000,
+   "sell": 7999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0b0800",
+   "item": "0d0b0800",
+   "price": 100,
+   "sell": 9,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0b1200",
+   "item": "0d0b1200",
+   "price": 100,
+   "sell": 9,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0b1a00",
+   "item": "0d0b1a00",
+   "price": 45000,
+   "sell": 4499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0b1f00",
+   "item": "0d0b1f00",
+   "price": 45000,
+   "sell": 4499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0b2200",
+   "item": "0d0b2200",
+   "price": 80000,
+   "sell": 7999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0b2500",
+   "item": "0d0b2500",
+   "price": 45000,
+   "sell": 4499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0b3000",
+   "item": "0d0b3000",
+   "price": 45000,
+   "sell": 4499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0b3300",
+   "item": "0d0b3300",
+   "price": 45000,
+   "sell": 4499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0b3c00",
+   "item": "0d0b3c00",
+   "price": 60000,
+   "sell": 5999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0b4000",
+   "item": "0d0b4000",
+   "price": 45000,
+   "sell": 4499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0b4500",
+   "item": "0d0b4500",
+   "price": 45000,
+   "sell": 4499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0b4a00",
+   "item": "0d0b4a00",
+   "price": 100,
+   "sell": 9,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0b5000",
+   "item": "0d0b5000",
+   "price": 45000,
+   "sell": 4499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0b5300",
+   "item": "0d0b5300",
+   "price": 80000,
+   "sell": 7999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0b5400",
+   "item": "0d0b5400",
+   "price": 100000,
+   "sell": 9999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0c0000",
+   "item": "0d0c0000",
+   "price": 100,
+   "sell": 9,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0c0b00",
+   "item": "0d0c0b00",
+   "price": 45000,
+   "sell": 4499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0c1200",
+   "item": "0d0c1200",
+   "price": 100,
+   "sell": 9,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0c1800",
+   "item": "0d0c1800",
+   "price": 45000,
+   "sell": 4499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0c1b00",
+   "item": "0d0c1b00",
+   "price": 80000,
+   "sell": 7999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d0c1c00",
+   "item": "0d0c1c00",
+   "price": 100000,
+   "sell": 9999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a010000",
+   "item": "0a010000",
+   "price": 40000,
+   "sell": 27999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a010100",
+   "item": "0a010100",
+   "price": 30000,
+   "sell": 20999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a010500",
+   "item": "0a010500",
+   "price": 60000,
+   "sell": 41999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a010600",
+   "item": "0a010600",
+   "price": 50000,
+   "sell": 34999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a010a00",
+   "item": "0a010a00",
+   "price": 30000,
+   "sell": 20999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a010b00",
+   "item": "0a010b00",
+   "price": 30000,
+   "sell": 20999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a010e00",
+   "item": "0a010e00",
+   "price": 40000,
+   "sell": 27999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a010f00",
+   "item": "0a010f00",
+   "price": 60000,
+   "sell": 41999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a011000",
+   "item": "0a011000",
+   "price": 20000,
+   "sell": 13999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a011100",
+   "item": "0a011100",
+   "price": 5000,
+   "sell": 3499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a011200",
+   "item": "0a011200",
+   "price": 10000,
+   "sell": 6999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a011300",
+   "item": "0a011300",
+   "price": 7500,
+   "sell": 5249,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a011400",
+   "item": "0a011400",
+   "price": 50000,
+   "sell": 34999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a011500",
+   "item": "0a011500",
+   "price": 50000,
+   "sell": 34999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a011600",
+   "item": "0a011600",
+   "price": 10000,
+   "sell": 6999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a011700",
+   "item": "0a011700",
+   "price": 5000,
+   "sell": 3499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a011800",
+   "item": "0a011800",
+   "price": 20000,
+   "sell": 13999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a011900",
+   "item": "0a011900",
+   "price": 7500,
+   "sell": 5249,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a011a00",
+   "item": "0a011a00",
+   "price": 50000,
+   "sell": 34999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a011b00",
+   "item": "0a011b00",
+   "price": 50000,
+   "sell": 34999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a011c00",
+   "item": "0a011c00",
+   "price": 40000,
+   "sell": 27999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a011d00",
+   "item": "0a011d00",
+   "price": 30000,
+   "sell": 20999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a011e00",
+   "item": "0a011e00",
+   "price": 1000,
+   "sell": 699,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a011f00",
+   "item": "0a011f00",
+   "price": 20000,
+   "sell": 13999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a012000",
+   "item": "0a012000",
+   "price": 1000,
+   "sell": 699,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a012100",
+   "item": "0a012100",
+   "price": 60000,
+   "sell": 41999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a012200",
+   "item": "0a012200",
+   "price": 50000,
+   "sell": 34999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a012300",
+   "item": "0a012300",
+   "price": 1000,
+   "sell": 699,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a012400",
+   "item": "0a012400",
+   "price": 1000,
+   "sell": 699,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a012500",
+   "item": "0a012500",
+   "price": 10000,
+   "sell": 6999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a012600",
+   "item": "0a012600",
+   "price": 30000,
+   "sell": 20999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a012700",
+   "item": "0a012700",
+   "price": 30000,
+   "sell": 20999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a012800",
+   "item": "0a012800",
+   "price": 1000,
+   "sell": 699,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a012900",
+   "item": "0a012900",
+   "price": 1000,
+   "sell": 699,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a012a00",
+   "item": "0a012a00",
+   "price": 40000,
+   "sell": 27999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a012b00",
+   "item": "0a012b00",
+   "price": 60000,
+   "sell": 41999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a012c00",
+   "item": "0a012c00",
+   "price": 20000,
+   "sell": 13999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a012d00",
+   "item": "0a012d00",
+   "price": 5000,
+   "sell": 3499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a012e00",
+   "item": "0a012e00",
+   "price": 10000,
+   "sell": 6999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a012f00",
+   "item": "0a012f00",
+   "price": 7500,
+   "sell": 5249,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a013000",
+   "item": "0a013000",
+   "price": 10000,
+   "sell": 6999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a013100",
+   "item": "0a013100",
+   "price": 5000,
+   "sell": 3499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a013200",
+   "item": "0a013200",
+   "price": 20000,
+   "sell": 13999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a013300",
+   "item": "0a013300",
+   "price": 7500,
+   "sell": 5249,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a020000",
+   "item": "0a020000",
+   "price": 25000,
+   "sell": 17499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a020100",
+   "item": "0a020100",
+   "price": 18000,
+   "sell": 12599,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a020500",
+   "item": "0a020500",
+   "price": 30000,
+   "sell": 20999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a020600",
+   "item": "0a020600",
+   "price": 30000,
+   "sell": 20999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a020a00",
+   "item": "0a020a00",
+   "price": 18000,
+   "sell": 12599,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a020b00",
+   "item": "0a020b00",
+   "price": 50000,
+   "sell": 34999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a020e00",
+   "item": "0a020e00",
+   "price": 25000,
+   "sell": 17499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a020f00",
+   "item": "0a020f00",
+   "price": 40000,
+   "sell": 27999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a021000",
+   "item": "0a021000",
+   "price": 12000,
+   "sell": 8399,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a021100",
+   "item": "0a021100",
+   "price": 3000,
+   "sell": 2099,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a021200",
+   "item": "0a021200",
+   "price": 6000,
+   "sell": 4199,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a021300",
+   "item": "0a021300",
+   "price": 4500,
+   "sell": 3149,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a021400",
+   "item": "0a021400",
+   "price": 30000,
+   "sell": 20999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a021500",
+   "item": "0a021500",
+   "price": 30000,
+   "sell": 20999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a021600",
+   "item": "0a021600",
+   "price": 6000,
+   "sell": 4199,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a021700",
+   "item": "0a021700",
+   "price": 3000,
+   "sell": 2099,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a021800",
+   "item": "0a021800",
+   "price": 12000,
+   "sell": 8399,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a021900",
+   "item": "0a021900",
+   "price": 4500,
+   "sell": 3149,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a021a00",
+   "item": "0a021a00",
+   "price": 30000,
+   "sell": 20999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a021b00",
+   "item": "0a021b00",
+   "price": 30000,
+   "sell": 20999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a021c00",
+   "item": "0a021c00",
+   "price": 25000,
+   "sell": 17499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a021d00",
+   "item": "0a021d00",
+   "price": 18000,
+   "sell": 12599,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a021e00",
+   "item": "0a021e00",
+   "price": 1000,
+   "sell": 699,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a021f00",
+   "item": "0a021f00",
+   "price": 12500,
+   "sell": 8749,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a022000",
+   "item": "0a022000",
+   "price": 1000,
+   "sell": 699,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a022100",
+   "item": "0a022100",
+   "price": 30000,
+   "sell": 20999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a022200",
+   "item": "0a022200",
+   "price": 30000,
+   "sell": 20999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a022300",
+   "item": "0a022300",
+   "price": 1000,
+   "sell": 699,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a022400",
+   "item": "0a022400",
+   "price": 1000,
+   "sell": 699,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a022500",
+   "item": "0a022500",
+   "price": 7500,
+   "sell": 5249,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a022600",
+   "item": "0a022600",
+   "price": 18000,
+   "sell": 12599,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a022700",
+   "item": "0a022700",
+   "price": 50000,
+   "sell": 34999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a022800",
+   "item": "0a022800",
+   "price": 1000,
+   "sell": 699,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a022900",
+   "item": "0a022900",
+   "price": 1000,
+   "sell": 699,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a022a00",
+   "item": "0a022a00",
+   "price": 25000,
+   "sell": 17499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a022b00",
+   "item": "0a022b00",
+   "price": 40000,
+   "sell": 27999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a022c00",
+   "item": "0a022c00",
+   "price": 12000,
+   "sell": 8399,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a022d00",
+   "item": "0a022d00",
+   "price": 3000,
+   "sell": 2099,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a022e00",
+   "item": "0a022e00",
+   "price": 6000,
+   "sell": 4199,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a022f00",
+   "item": "0a022f00",
+   "price": 4500,
+   "sell": 3149,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a023000",
+   "item": "0a023000",
+   "price": 6000,
+   "sell": 4199,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a023100",
+   "item": "0a023100",
+   "price": 3000,
+   "sell": 2099,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a023200",
+   "item": "0a023200",
+   "price": 12000,
+   "sell": 8399,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a023300",
+   "item": "0a023300",
+   "price": 4500,
+   "sell": 3149,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a030000",
+   "item": "0a030000",
+   "price": 18000,
+   "sell": 12599,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a030100",
+   "item": "0a030100",
+   "price": 13500,
+   "sell": 9449,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a030500",
+   "item": "0a030500",
+   "price": 40000,
+   "sell": 27999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a030600",
+   "item": "0a030600",
+   "price": 20000,
+   "sell": 13999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a030a00",
+   "item": "0a030a00",
+   "price": 13500,
+   "sell": 9449,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a030b00",
+   "item": "0a030b00",
+   "price": 20000,
+   "sell": 13999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a030e00",
+   "item": "0a030e00",
+   "price": 18000,
+   "sell": 12599,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a030f00",
+   "item": "0a030f00",
+   "price": 20000,
+   "sell": 13999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a031000",
+   "item": "0a031000",
+   "price": 8000,
+   "sell": 5599,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a031100",
+   "item": "0a031100",
+   "price": 2000,
+   "sell": 1399,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a031200",
+   "item": "0a031200",
+   "price": 4000,
+   "sell": 2799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a031300",
+   "item": "0a031300",
+   "price": 3000,
+   "sell": 2099,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a031400",
+   "item": "0a031400",
+   "price": 20000,
+   "sell": 13999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a031500",
+   "item": "0a031500",
+   "price": 20000,
+   "sell": 13999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a031600",
+   "item": "0a031600",
+   "price": 4000,
+   "sell": 2799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a031700",
+   "item": "0a031700",
+   "price": 2000,
+   "sell": 1399,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a031800",
+   "item": "0a031800",
+   "price": 8000,
+   "sell": 5599,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a031900",
+   "item": "0a031900",
+   "price": 3000,
+   "sell": 2099,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a031a00",
+   "item": "0a031a00",
+   "price": 20000,
+   "sell": 13999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a031b00",
+   "item": "0a031b00",
+   "price": 20000,
+   "sell": 13999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a031c00",
+   "item": "0a031c00",
+   "price": 18000,
+   "sell": 12599,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a031d00",
+   "item": "0a031d00",
+   "price": 13500,
+   "sell": 9449,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a031e00",
+   "item": "0a031e00",
+   "price": 1000,
+   "sell": 699,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a031f00",
+   "item": "0a031f00",
+   "price": 9000,
+   "sell": 6299,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a032000",
+   "item": "0a032000",
+   "price": 1000,
+   "sell": 699,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a032100",
+   "item": "0a032100",
+   "price": 40000,
+   "sell": 27999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a032200",
+   "item": "0a032200",
+   "price": 20000,
+   "sell": 13999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a032300",
+   "item": "0a032300",
+   "price": 1000,
+   "sell": 699,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a032400",
+   "item": "0a032400",
+   "price": 1000,
+   "sell": 699,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a032500",
+   "item": "0a032500",
+   "price": 1000,
+   "sell": 699,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a032600",
+   "item": "0a032600",
+   "price": 13500,
+   "sell": 9449,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a032700",
+   "item": "0a032700",
+   "price": 20000,
+   "sell": 13999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a032800",
+   "item": "0a032800",
+   "price": 1000,
+   "sell": 699,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a032900",
+   "item": "0a032900",
+   "price": 4000,
+   "sell": 2799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a032a00",
+   "item": "0a032a00",
+   "price": 18000,
+   "sell": 12599,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a032b00",
+   "item": "0a032b00",
+   "price": 20000,
+   "sell": 13999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a032c00",
+   "item": "0a032c00",
+   "price": 8000,
+   "sell": 5599,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a032d00",
+   "item": "0a032d00",
+   "price": 2000,
+   "sell": 1399,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a032e00",
+   "item": "0a032e00",
+   "price": 4000,
+   "sell": 2799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a032f00",
+   "item": "0a032f00",
+   "price": 3000,
+   "sell": 2099,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a033000",
+   "item": "0a033000",
+   "price": 4000,
+   "sell": 2799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a033100",
+   "item": "0a033100",
+   "price": 2000,
+   "sell": 1399,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a033200",
+   "item": "0a033200",
+   "price": 8000,
+   "sell": 5599,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a033300",
+   "item": "0a033300",
+   "price": 3000,
+   "sell": 2099,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09010000",
+   "item": "09010000",
+   "price": 1000,
+   "sell": 699,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09010400",
+   "item": "09010400",
+   "price": 20000,
+   "sell": 13999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09010600",
+   "item": "09010600",
+   "price": 125000,
+   "sell": 87499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09010700",
+   "item": "09010700",
+   "price": 10000,
+   "sell": 6999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09010800",
+   "item": "09010800",
+   "price": 60000,
+   "sell": 41999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09010900",
+   "item": "09010900",
+   "price": 40000,
+   "sell": 27999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09010B00",
+   "item": "09010B00",
+   "price": 30000,
+   "sell": 20999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09010C00",
+   "item": "09010C00",
+   "price": 35000,
+   "sell": 24499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09010D00",
+   "item": "09010D00",
+   "price": 50000,
+   "sell": 34999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09010E00",
+   "item": "09010E00",
+   "price": 52000,
+   "sell": 36399,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09010F00",
+   "item": "09010F00",
+   "price": 45000,
+   "sell": 31499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09011300",
+   "item": "09011300",
+   "price": 40000,
+   "sell": 27999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09011400",
+   "item": "09011400",
+   "price": 20000,
+   "sell": 13999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09011500",
+   "item": "09011500",
+   "price": 35000,
+   "sell": 24499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09011700",
+   "item": "09011700",
+   "price": 50000,
+   "sell": 34999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09011900",
+   "item": "09011900",
+   "price": 125000,
+   "sell": 87499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09011A00",
+   "item": "09011A00",
+   "price": 30000,
+   "sell": 20999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09011B00",
+   "item": "09011B00",
+   "price": 40000,
+   "sell": 27999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09011C00",
+   "item": "09011C00",
+   "price": 38000,
+   "sell": 26599,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09011D00",
+   "item": "09011D00",
+   "price": 40000,
+   "sell": 27999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09011E00",
+   "item": "09011E00",
+   "price": 20000,
+   "sell": 13999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09011F00",
+   "item": "09011F00",
+   "price": 52000,
+   "sell": 36399,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09012000",
+   "item": "09012000",
+   "price": 20000,
+   "sell": 13999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09012100",
+   "item": "09012100",
+   "price": 5000,
+   "sell": 3499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09012200",
+   "item": "09012200",
+   "price": 7500,
+   "sell": 5249,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09012300",
+   "item": "09012300",
+   "price": 20000,
+   "sell": 13999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09012400",
+   "item": "09012400",
+   "price": 10000,
+   "sell": 6999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09012500",
+   "item": "09012500",
+   "price": 40000,
+   "sell": 27999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09012600",
+   "item": "09012600",
+   "price": 20000,
+   "sell": 13999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09012700",
+   "item": "09012700",
+   "price": 50000,
+   "sell": 34999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09012800",
+   "item": "09012800",
+   "price": 50000,
+   "sell": 34999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09012900",
+   "item": "09012900",
+   "price": 20000,
+   "sell": 13999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09012A00",
+   "item": "09012A00",
+   "price": 10000,
+   "sell": 6999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09012B00",
+   "item": "09012B00",
+   "price": 7500,
+   "sell": 5249,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09012C00",
+   "item": "09012C00",
+   "price": 5000,
+   "sell": 3499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09012D00",
+   "item": "09012D00",
+   "price": 20000,
+   "sell": 13999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09012E00",
+   "item": "09012E00",
+   "price": 50000,
+   "sell": 34999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09012F00",
+   "item": "09012F00",
+   "price": 50000,
+   "sell": 34999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09013000",
+   "item": "09013000",
+   "price": 50000,
+   "sell": 34999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09020000",
+   "item": "09020000",
+   "price": 1000,
+   "sell": 699,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09020400",
+   "item": "09020400",
+   "price": 15000,
+   "sell": 10499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09020600",
+   "item": "09020600",
+   "price": 7500,
+   "sell": 5249,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09020700",
+   "item": "09020700",
+   "price": 32500,
+   "sell": 22749,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09020900",
+   "item": "09020900",
+   "price": 22500,
+   "sell": 15749,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09020A00",
+   "item": "09020A00",
+   "price": 20000,
+   "sell": 13999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09020B00",
+   "item": "09020B00",
+   "price": 20000,
+   "sell": 13999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09020F00",
+   "item": "09020F00",
+   "price": 30000,
+   "sell": 20999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09021000",
+   "item": "09021000",
+   "price": 12500,
+   "sell": 8749,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09021100",
+   "item": "09021100",
+   "price": 20000,
+   "sell": 13999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09021400",
+   "item": "09021400",
+   "price": 22500,
+   "sell": 15749,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09021500",
+   "item": "09021500",
+   "price": 25000,
+   "sell": 17499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09021600",
+   "item": "09021600",
+   "price": 32000,
+   "sell": 22399,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09021700",
+   "item": "09021700",
+   "price": 30000,
+   "sell": 20999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09021800",
+   "item": "09021800",
+   "price": 15000,
+   "sell": 10499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09021900",
+   "item": "09021900",
+   "price": 12000,
+   "sell": 8399,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09021A00",
+   "item": "09021A00",
+   "price": 3000,
+   "sell": 2099,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09021B00",
+   "item": "09021B00",
+   "price": 4500,
+   "sell": 3149,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09021C00",
+   "item": "09021C00",
+   "price": 12000,
+   "sell": 8399,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09021D00",
+   "item": "09021D00",
+   "price": 6000,
+   "sell": 4199,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09021E00",
+   "item": "09021E00",
+   "price": 12000,
+   "sell": 8399,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09021F00",
+   "item": "09021F00",
+   "price": 30000,
+   "sell": 20999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09022000",
+   "item": "09022000",
+   "price": 6000,
+   "sell": 4199,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09022100",
+   "item": "09022100",
+   "price": 4500,
+   "sell": 3149,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09022200",
+   "item": "09022200",
+   "price": 3000,
+   "sell": 2099,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09022300",
+   "item": "09022300",
+   "price": 12000,
+   "sell": 8399,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09022400",
+   "item": "09022400",
+   "price": 30000,
+   "sell": 20999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09022500",
+   "item": "09022500",
+   "price": 30000,
+   "sell": 20999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09030000",
+   "item": "09030000",
+   "price": 1500,
+   "sell": 1049,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09030400",
+   "item": "09030400",
+   "price": 10000,
+   "sell": 6999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09030600",
+   "item": "09030600",
+   "price": 5000,
+   "sell": 3499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09030700",
+   "item": "09030700",
+   "price": 15000,
+   "sell": 10499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09030900",
+   "item": "09030900",
+   "price": 15000,
+   "sell": 10499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09030A00",
+   "item": "09030A00",
+   "price": 10000,
+   "sell": 6999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09030B00",
+   "item": "09030B00",
+   "price": 15000,
+   "sell": 10499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09030F00",
+   "item": "09030F00",
+   "price": 10000,
+   "sell": 6999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09031000",
+   "item": "09031000",
+   "price": 9000,
+   "sell": 6299,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09031100",
+   "item": "09031100",
+   "price": 10000,
+   "sell": 6999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09031400",
+   "item": "09031400",
+   "price": 15000,
+   "sell": 10499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09031500",
+   "item": "09031500",
+   "price": 15000,
+   "sell": 10499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09031600",
+   "item": "09031600",
+   "price": 10000,
+   "sell": 6999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09031700",
+   "item": "09031700",
+   "price": 15000,
+   "sell": 10499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09031800",
+   "item": "09031800",
+   "price": 10000,
+   "sell": 6999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09031900",
+   "item": "09031900",
+   "price": 8000,
+   "sell": 5599,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09031A00",
+   "item": "09031A00",
+   "price": 2000,
+   "sell": 1399,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09031B00",
+   "item": "09031B00",
+   "price": 3000,
+   "sell": 2099,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09031C00",
+   "item": "09031C00",
+   "price": 8000,
+   "sell": 5599,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09031D00",
+   "item": "09031D00",
+   "price": 4000,
+   "sell": 2799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09031E00",
+   "item": "09031E00",
+   "price": 8000,
+   "sell": 5599,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09031F00",
+   "item": "09031F00",
+   "price": 20000,
+   "sell": 13999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09032000",
+   "item": "09032000",
+   "price": 50000,
+   "sell": 34999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09032100",
+   "item": "09032100",
+   "price": 4000,
+   "sell": 2799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09032200",
+   "item": "09032200",
+   "price": 3000,
+   "sell": 2099,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09032300",
+   "item": "09032300",
+   "price": 2000,
+   "sell": 1399,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09032400",
+   "item": "09032400",
+   "price": 20000,
+   "sell": 13999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09032500",
+   "item": "09032500",
+   "price": 40000,
+   "sell": 27999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09032600",
+   "item": "09032600",
+   "price": 8000,
+   "sell": 5599,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09032700",
+   "item": "09032700",
+   "price": 20000,
+   "sell": 13999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09032800",
+   "item": "09032800",
+   "price": 20000,
+   "sell": 13999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09040000",
+   "item": "09040000",
+   "price": 50000,
+   "sell": 34999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09040100",
+   "item": "09040100",
+   "price": 20000,
+   "sell": 13999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09040200",
+   "item": "09040200",
+   "price": 40000,
+   "sell": 27999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09050000",
+   "item": "09050000",
+   "price": 65000,
+   "sell": 45499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09050100",
+   "item": "09050100",
+   "price": 50000,
+   "sell": 34999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09050200",
+   "item": "09050200",
+   "price": 40000,
+   "sell": 27999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09050300",
+   "item": "09050300",
+   "price": 38000,
+   "sell": 26599,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09050400",
+   "item": "09050400",
+   "price": 40000,
+   "sell": 27999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09050500",
+   "item": "09050500",
+   "price": 65000,
+   "sell": 45499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09050600",
+   "item": "09050600",
+   "price": 40000,
+   "sell": 27999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09050700",
+   "item": "09050700",
+   "price": 40000,
+   "sell": 27999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09050800",
+   "item": "09050800",
+   "price": 50000,
+   "sell": 34999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09050900",
+   "item": "09050900",
+   "price": 20000,
+   "sell": 13999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09050A00",
+   "item": "09050A00",
+   "price": 50000,
+   "sell": 34999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09060000",
+   "item": "09060000",
+   "price": 5000,
+   "sell": 3499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09060100",
+   "item": "09060100",
+   "price": 10000,
+   "sell": 6999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09060200",
+   "item": "09060200",
+   "price": 1000000,
+   "sell": 158993,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09060300",
+   "item": "09060300",
+   "price": 250000,
+   "sell": 174999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09060400",
+   "item": "09060400",
+   "price": 10000,
+   "sell": 6999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09060500",
+   "item": "09060500",
+   "price": 5000,
+   "sell": 3499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09060600",
+   "item": "09060600",
+   "price": 10000,
+   "sell": 6999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09060700",
+   "item": "09060700",
+   "price": 250000,
+   "sell": 174999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09060800",
+   "item": "09060800",
+   "price": 1000000,
+   "sell": 158993,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09060A00",
+   "item": "09060A00",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09060B00",
+   "item": "09060B00",
+   "price": 10000,
+   "sell": 6999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09060C00",
+   "item": "09060C00",
+   "price": 100000,
+   "sell": 69999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09060D00",
+   "item": "09060D00",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09060E00",
+   "item": "09060E00",
+   "price": 10000,
+   "sell": 6999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09060F00",
+   "item": "09060F00",
+   "price": 80000,
+   "sell": 55999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-09061000",
+   "item": "09061000",
+   "price": 100000,
+   "sell": 69999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0c010300",
+   "item": "0c010300",
+   "price": 70,
+   "sell": 48,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0c010400",
+   "item": "0c010400",
+   "price": 60,
+   "sell": 41,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0c010500",
+   "item": "0c010500",
+   "price": 60,
+   "sell": 41,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0c010600",
+   "item": "0c010600",
+   "price": 80,
+   "sell": 55,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0c010700",
+   "item": "0c010700",
+   "price": 60,
+   "sell": 41,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0c010800",
+   "item": "0c010800",
+   "price": 60,
+   "sell": 41,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0c010900",
+   "item": "0c010900",
+   "price": 200,
+   "sell": 139,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0c010a00",
+   "item": "0c010a00",
+   "price": 200,
+   "sell": 139,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0c020300",
+   "item": "0c020300",
+   "price": 400,
+   "sell": 279,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0c020400",
+   "item": "0c020400",
+   "price": 350,
+   "sell": 244,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0c020500",
+   "item": "0c020500",
+   "price": 350,
+   "sell": 244,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0c020600",
+   "item": "0c020600",
+   "price": 500,
+   "sell": 349,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0c020700",
+   "item": "0c020700",
+   "price": 350,
+   "sell": 244,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0c020800",
+   "item": "0c020800",
+   "price": 350,
+   "sell": 244,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0c020900",
+   "item": "0c020900",
+   "price": 700,
+   "sell": 489,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0c020a00",
+   "item": "0c020a00",
+   "price": 700,
+   "sell": 489,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0c020b00",
+   "item": "0c020b00",
+   "price": 700,
+   "sell": 489,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-04050100",
+   "item": "04050100",
+   "price": 18000,
+   "sell": 1799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-04050200",
+   "item": "04050200",
+   "price": 5000,
+   "sell": 499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-04050400",
+   "item": "04050400",
+   "price": 25000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-05010600",
+   "item": "05010600",
+   "price": 25000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-05020600",
+   "item": "05020600",
+   "price": 25000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-05030600",
+   "item": "05030600",
+   "price": 25000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-05040000",
+   "item": "05040000",
+   "price": 7000,
+   "sell": 699,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-05040100",
+   "item": "05040100",
+   "price": 7000,
+   "sell": 699,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-05040200",
+   "item": "05040200",
+   "price": 7000,
+   "sell": 699,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-05040300",
+   "item": "05040300",
+   "price": 7000,
+   "sell": 699,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-05040400",
+   "item": "05040400",
+   "price": 12000,
+   "sell": 1199,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-05040500",
+   "item": "05040500",
+   "price": 12000,
+   "sell": 1199,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-05040600",
+   "item": "05040600",
+   "price": 25000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-05050600",
+   "item": "05050600",
+   "price": 25000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-05060600",
+   "item": "05060600",
+   "price": 25000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-05070600",
+   "item": "05070600",
+   "price": 25000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-05080600",
+   "item": "05080600",
+   "price": 25000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-05090000",
+   "item": "05090000",
+   "price": 7000,
+   "sell": 699,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-05090100",
+   "item": "05090100",
+   "price": 7000,
+   "sell": 699,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-05090200",
+   "item": "05090200",
+   "price": 7000,
+   "sell": 699,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-05090300",
+   "item": "05090300",
+   "price": 7000,
+   "sell": 699,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-05090400",
+   "item": "05090400",
+   "price": 12000,
+   "sell": 1199,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-05090500",
+   "item": "05090500",
+   "price": 12000,
+   "sell": 1199,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-05090600",
+   "item": "05090600",
+   "price": 25000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-050a0600",
+   "item": "050a0600",
+   "price": 25000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-02010f00",
+   "item": "02010f00",
+   "price": 80000,
+   "sell": 55999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-02011200",
+   "item": "02011200",
+   "price": 160000,
+   "sell": 111999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-02011900",
+   "item": "02011900",
+   "price": 520000,
+   "sell": 65496,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-02011c00",
+   "item": "02011c00",
+   "price": 1040000,
+   "sell": 130993,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-02011b01",
+   "item": "02011b01",
+   "price": 520000,
+   "sell": 65496,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-02011c01",
+   "item": "02011c01",
+   "price": 520000,
+   "sell": 65496,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-02011c02",
+   "item": "02011c02",
+   "price": 520000,
+   "sell": 65496,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d01b600",
+   "item": "0d01b600",
+   "price": 100000,
+   "sell": 9999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08010f00",
+   "item": "08010f00",
+   "price": 100000,
+   "sell": 69999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08011100",
+   "item": "08011100",
+   "price": 35000,
+   "sell": 24499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08011200",
+   "item": "08011200",
+   "price": 35000,
+   "sell": 24499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08011700",
+   "item": "08011700",
+   "price": 100000,
+   "sell": 69999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08011800",
+   "item": "08011800",
+   "price": 100000,
+   "sell": 69999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08011c00",
+   "item": "08011c00",
+   "price": 250000,
+   "sell": 174999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08011e00",
+   "item": "08011e00",
+   "price": 520000,
+   "sell": 65496,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08011f00",
+   "item": "08011f00",
+   "price": 520000,
+   "sell": 65496,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08012200",
+   "item": "08012200",
+   "price": 650000,
+   "sell": 25503,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08021600",
+   "item": "08021600",
+   "price": 60000,
+   "sell": 41999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08021900",
+   "item": "08021900",
+   "price": 650000,
+   "sell": 25503,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08021a00",
+   "item": "08021a00",
+   "price": 650000,
+   "sell": 25503,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08021c00",
+   "item": "08021c00",
+   "price": 250000,
+   "sell": 174999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08031000",
+   "item": "08031000",
+   "price": 50000,
+   "sell": 34999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08031100",
+   "item": "08031100",
+   "price": 50000,
+   "sell": 34999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08031200",
+   "item": "08031200",
+   "price": 50000,
+   "sell": 34999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08031300",
+   "item": "08031300",
+   "price": 50000,
+   "sell": 34999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08031400",
+   "item": "08031400",
+   "price": 50000,
+   "sell": 34999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08031500",
+   "item": "08031500",
+   "price": 50000,
+   "sell": 34999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08031600",
+   "item": "08031600",
+   "price": 50000,
+   "sell": 34999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08031700",
+   "item": "08031700",
+   "price": 50000,
+   "sell": 34999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08031800",
+   "item": "08031800",
+   "price": 50000,
+   "sell": 34999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08031900",
+   "item": "08031900",
+   "price": 75000,
+   "sell": 52499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08031a00",
+   "item": "08031a00",
+   "price": 75000,
+   "sell": 52499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08031b00",
+   "item": "08031b00",
+   "price": 100000,
+   "sell": 69999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08031c00",
+   "item": "08031c00",
+   "price": 100000,
+   "sell": 69999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08032100",
+   "item": "08032100",
+   "price": 900000,
+   "sell": 200503,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08032200",
+   "item": "08032200",
+   "price": 650000,
+   "sell": 25503,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08041600",
+   "item": "08041600",
+   "price": 50000,
+   "sell": 34999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08041900",
+   "item": "08041900",
+   "price": 1600000,
+   "sell": 168490,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08040f00",
+   "item": "08040f00",
+   "price": 80000,
+   "sell": 55999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08041500",
+   "item": "08041500",
+   "price": 70000,
+   "sell": 48999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08041700",
+   "item": "08041700",
+   "price": 90000,
+   "sell": 62999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08041800",
+   "item": "08041800",
+   "price": 240000,
+   "sell": 167999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08041a00",
+   "item": "08041a00",
+   "price": 30000,
+   "sell": 20999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08041d00",
+   "item": "08041d00",
+   "price": 90000,
+   "sell": 62999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08041e00",
+   "item": "08041e00",
+   "price": 180000,
+   "sell": 125999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08041f00",
+   "item": "08041f00",
+   "price": 240000,
+   "sell": 167999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08042000",
+   "item": "08042000",
+   "price": 480000,
+   "sell": 93496,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08042100",
+   "item": "08042100",
+   "price": 38000,
+   "sell": 26599,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08042200",
+   "item": "08042200",
+   "price": 38000,
+   "sell": 26599,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08042300",
+   "item": "08042300",
+   "price": 80000,
+   "sell": 55999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08042400",
+   "item": "08042400",
+   "price": 80000,
+   "sell": 55999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08042500",
+   "item": "08042500",
+   "price": 80000,
+   "sell": 55999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08042600",
+   "item": "08042600",
+   "price": 80000,
+   "sell": 55999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07072e00",
+   "item": "07072e00",
+   "price": 10000,
+   "sell": 499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07072f00",
+   "item": "07072f00",
+   "price": 10000,
+   "sell": 499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07073300",
+   "item": "07073300",
+   "price": 10000,
+   "sell": 499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07073400",
+   "item": "07073400",
+   "price": 10000,
+   "sell": 499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07073500",
+   "item": "07073500",
+   "price": 10000,
+   "sell": 499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07073700",
+   "item": "07073700",
+   "price": 10000,
+   "sell": 499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07073a00",
+   "item": "07073a00",
+   "price": 10000,
+   "sell": 499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07073b00",
+   "item": "07073b00",
+   "price": 10000,
+   "sell": 499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07073c00",
+   "item": "07073c00",
+   "price": 10000,
+   "sell": 499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07073d00",
+   "item": "07073d00",
+   "price": 10000,
+   "sell": 499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07073e00",
+   "item": "07073e00",
+   "price": 10000,
+   "sell": 499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07073f00",
+   "item": "07073f00",
+   "price": 10000,
+   "sell": 499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07074000",
+   "item": "07074000",
+   "price": 10000,
+   "sell": 499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07074100",
+   "item": "07074100",
+   "price": 10000,
+   "sell": 499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07074200",
+   "item": "07074200",
+   "price": 10000,
+   "sell": 499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07074500",
+   "item": "07074500",
+   "price": 10000,
+   "sell": 499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07074600",
+   "item": "07074600",
+   "price": 10000,
+   "sell": 499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07074700",
+   "item": "07074700",
+   "price": 10000,
+   "sell": 499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07074800",
+   "item": "07074800",
+   "price": 10000,
+   "sell": 499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07074900",
+   "item": "07074900",
+   "price": 10000,
+   "sell": 499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07074c00",
+   "item": "07074c00",
+   "price": 10000,
+   "sell": 499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07075000",
+   "item": "07075000",
+   "price": 10000,
+   "sell": 499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07075100",
+   "item": "07075100",
+   "price": 10000,
+   "sell": 499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08041100",
+   "item": "08041100",
+   "price": 340000,
+   "sell": 191496,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08041200",
+   "item": "08041200",
+   "price": 680000,
+   "sell": 46503,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08041b00",
+   "item": "08041b00",
+   "price": 35000,
+   "sell": 24499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01190200",
+   "item": "01190200",
+   "price": 400,
+   "sell": 279,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01190300",
+   "item": "01190300",
+   "price": 64000,
+   "sell": 44799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01190400",
+   "item": "01190400",
+   "price": 550000,
+   "sell": 44496,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01190500",
+   "item": "01190500",
+   "price": 780000,
+   "sell": 116503,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01170100",
+   "item": "01170100",
+   "price": 400,
+   "sell": 279,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01170700",
+   "item": "01170700",
+   "price": 64000,
+   "sell": 44799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01170800",
+   "item": "01170800",
+   "price": 550000,
+   "sell": 44496,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01170a00",
+   "item": "01170a00",
+   "price": 780000,
+   "sell": 116503,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01170b00",
+   "item": "01170b00",
+   "price": 1100000,
+   "sell": 88993,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07030400",
+   "item": "07030400",
+   "price": 50000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07040400",
+   "item": "07040400",
+   "price": 50000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07060400",
+   "item": "07060400",
+   "price": 50000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07080800",
+   "item": "07080800",
+   "price": 16000,
+   "sell": 799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07080900",
+   "item": "07080900",
+   "price": 32000,
+   "sell": 1599,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07080a00",
+   "item": "07080a00",
+   "price": 48000,
+   "sell": 2399,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07080b00",
+   "item": "07080b00",
+   "price": 60000,
+   "sell": 2999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07080c00",
+   "item": "07080c00",
+   "price": 80000,
+   "sell": 3999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07090900",
+   "item": "07090900",
+   "price": 12000,
+   "sell": 599,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07090a00",
+   "item": "07090a00",
+   "price": 30000,
+   "sell": 1499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07090b00",
+   "item": "07090b00",
+   "price": 12000,
+   "sell": 599,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07090c00",
+   "item": "07090c00",
+   "price": 30000,
+   "sell": 1499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07090d00",
+   "item": "07090d00",
+   "price": 12000,
+   "sell": 599,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07090e00",
+   "item": "07090e00",
+   "price": 30000,
+   "sell": 1499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07100a00",
+   "item": "07100a00",
+   "price": 36000,
+   "sell": 1799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07100b00",
+   "item": "07100b00",
+   "price": 60000,
+   "sell": 2999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07100c00",
+   "item": "07100c00",
+   "price": 36000,
+   "sell": 1799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07100d00",
+   "item": "07100d00",
+   "price": 60000,
+   "sell": 2999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07100e00",
+   "item": "07100e00",
+   "price": 36000,
+   "sell": 1799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07100f00",
+   "item": "07100f00",
+   "price": 60000,
+   "sell": 2999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d012200",
+   "item": "0d012200",
+   "price": 1500,
+   "sell": 149,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d012300",
+   "item": "0d012300",
+   "price": 4000,
+   "sell": 399,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d012a00",
+   "item": "0d012a00",
+   "price": 8000,
+   "sell": 799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d012c00",
+   "item": "0d012c00",
+   "price": 100,
+   "sell": 9,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d013f00",
+   "item": "0d013f00",
+   "price": 500,
+   "sell": 49,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d014c00",
+   "item": "0d014c00",
+   "price": 1500,
+   "sell": 149,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d015400",
+   "item": "0d015400",
+   "price": 8000,
+   "sell": 799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d015800",
+   "item": "0d015800",
+   "price": 1500,
+   "sell": 149,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d015900",
+   "item": "0d015900",
+   "price": 4000,
+   "sell": 399,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d015e00",
+   "item": "0d015e00",
+   "price": 1500,
+   "sell": 149,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d016000",
+   "item": "0d016000",
+   "price": 8000,
+   "sell": 799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d016300",
+   "item": "0d016300",
+   "price": 500,
+   "sell": 49,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d017200",
+   "item": "0d017200",
+   "price": 8000,
+   "sell": 799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d017500",
+   "item": "0d017500",
+   "price": 500,
+   "sell": 49,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d018400",
+   "item": "0d018400",
+   "price": 8000,
+   "sell": 799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d018700",
+   "item": "0d018700",
+   "price": 500,
+   "sell": 49,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d018e00",
+   "item": "0d018e00",
+   "price": 1500,
+   "sell": 149,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d019600",
+   "item": "0d019600",
+   "price": 8000,
+   "sell": 799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d019d00",
+   "item": "0d019d00",
+   "price": 150000,
+   "sell": 14999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d01a600",
+   "item": "0d01a600",
+   "price": 45000,
+   "sell": 4499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d01aa00",
+   "item": "0d01aa00",
+   "price": 8000,
+   "sell": 799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d01b500",
+   "item": "0d01b500",
+   "price": 150000,
+   "sell": 14999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d021500",
+   "item": "0d021500",
+   "price": 600,
+   "sell": 59,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d022100",
+   "item": "0d022100",
+   "price": 500,
+   "sell": 49,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d022e00",
+   "item": "0d022e00",
+   "price": 1200,
+   "sell": 119,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d023a00",
+   "item": "0d023a00",
+   "price": 1500,
+   "sell": 149,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d023c00",
+   "item": "0d023c00",
+   "price": 8000,
+   "sell": 799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d024600",
+   "item": "0d024600",
+   "price": 1500,
+   "sell": 149,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d025000",
+   "item": "0d025000",
+   "price": 8000,
+   "sell": 799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d025700",
+   "item": "0d025700",
+   "price": 8000,
+   "sell": 799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d026e00",
+   "item": "0d026e00",
+   "price": 8000,
+   "sell": 799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d027c00",
+   "item": "0d027c00",
+   "price": 1500,
+   "sell": 149,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d027e00",
+   "item": "0d027e00",
+   "price": 8000,
+   "sell": 799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d028200",
+   "item": "0d028200",
+   "price": 1500,
+   "sell": 149,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d028400",
+   "item": "0d028400",
+   "price": 8000,
+   "sell": 799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d028a00",
+   "item": "0d028a00",
+   "price": 8000,
+   "sell": 799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d028e00",
+   "item": "0d028e00",
+   "price": 1500,
+   "sell": 149,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d029000",
+   "item": "0d029000",
+   "price": 8000,
+   "sell": 799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d029400",
+   "item": "0d029400",
+   "price": 1500,
+   "sell": 149,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d030900",
+   "item": "0d030900",
+   "price": 10000,
+   "sell": 999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d031100",
+   "item": "0d031100",
+   "price": 500,
+   "sell": 49,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d031800",
+   "item": "0d031800",
+   "price": 1500,
+   "sell": 149,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d031a00",
+   "item": "0d031a00",
+   "price": 8000,
+   "sell": 799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d031e00",
+   "item": "0d031e00",
+   "price": 1500,
+   "sell": 149,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d042000",
+   "item": "0d042000",
+   "price": 30000,
+   "sell": 2999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d042100",
+   "item": "0d042100",
+   "price": 42000,
+   "sell": 4199,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d042600",
+   "item": "0d042600",
+   "price": 21000,
+   "sell": 2099,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d042700",
+   "item": "0d042700",
+   "price": 30000,
+   "sell": 2999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d042800",
+   "item": "0d042800",
+   "price": 42000,
+   "sell": 4199,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d042d00",
+   "item": "0d042d00",
+   "price": 21000,
+   "sell": 2099,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d042e00",
+   "item": "0d042e00",
+   "price": 30000,
+   "sell": 2999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d042f00",
+   "item": "0d042f00",
+   "price": 42000,
+   "sell": 4199,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d043800",
+   "item": "0d043800",
+   "price": 21000,
+   "sell": 2099,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d061100",
+   "item": "0d061100",
+   "price": 50,
+   "sell": 4,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d061200",
+   "item": "0d061200",
+   "price": 50,
+   "sell": 4,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d061300",
+   "item": "0d061300",
+   "price": 50,
+   "sell": 4,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d061400",
+   "item": "0d061400",
+   "price": 50,
+   "sell": 4,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07020400",
+   "item": "07020400",
+   "price": 50000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07050400",
+   "item": "07050400",
+   "price": 50000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07070900",
+   "item": "07070900",
+   "price": 10000,
+   "sell": 499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07070a00",
+   "item": "07070a00",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07070b00",
+   "item": "07070b00",
+   "price": 300,
+   "sell": 14,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07070c00",
+   "item": "07070c00",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07070d00",
+   "item": "07070d00",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07070e00",
+   "item": "07070e00",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07071000",
+   "item": "07071000",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07071100",
+   "item": "07071100",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07071200",
+   "item": "07071200",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07071300",
+   "item": "07071300",
+   "price": 10000,
+   "sell": 499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07071400",
+   "item": "07071400",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07071500",
+   "item": "07071500",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07071600",
+   "item": "07071600",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07071700",
+   "item": "07071700",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07071800",
+   "item": "07071800",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07071900",
+   "item": "07071900",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07071a00",
+   "item": "07071a00",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07071b00",
+   "item": "07071b00",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07071c00",
+   "item": "07071c00",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07071d00",
+   "item": "07071d00",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07071e00",
+   "item": "07071e00",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07071f00",
+   "item": "07071f00",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07072000",
+   "item": "07072000",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07072100",
+   "item": "07072100",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07072200",
+   "item": "07072200",
+   "price": 10000,
+   "sell": 499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07072300",
+   "item": "07072300",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07072400",
+   "item": "07072400",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07072500",
+   "item": "07072500",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07072600",
+   "item": "07072600",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07072700",
+   "item": "07072700",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07072800",
+   "item": "07072800",
+   "price": 10000,
+   "sell": 499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07072900",
+   "item": "07072900",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07072a00",
+   "item": "07072a00",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07072b00",
+   "item": "07072b00",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07072c00",
+   "item": "07072c00",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07072d00",
+   "item": "07072d00",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07080d00",
+   "item": "07080d00",
+   "price": 100000,
+   "sell": 4999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-07080e00",
+   "item": "07080e00",
+   "price": 120000,
+   "sell": 5999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08010e00",
+   "item": "08010e00",
+   "price": 18000,
+   "sell": 12599,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08011000",
+   "item": "08011000",
+   "price": 35000,
+   "sell": 24499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08011300",
+   "item": "08011300",
+   "price": 60000,
+   "sell": 41999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08011400",
+   "item": "08011400",
+   "price": 60000,
+   "sell": 41999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08011500",
+   "item": "08011500",
+   "price": 60000,
+   "sell": 41999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08011600",
+   "item": "08011600",
+   "price": 60000,
+   "sell": 41999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08011900",
+   "item": "08011900",
+   "price": 100000,
+   "sell": 69999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08011a00",
+   "item": "08011a00",
+   "price": 100000,
+   "sell": 69999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08011b00",
+   "item": "08011b00",
+   "price": 250000,
+   "sell": 174999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08011d00",
+   "item": "08011d00",
+   "price": 520000,
+   "sell": 65496,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08012000",
+   "item": "08012000",
+   "price": 650000,
+   "sell": 25503,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08012100",
+   "item": "08012100",
+   "price": 650000,
+   "sell": 25503,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08021000",
+   "item": "08021000",
+   "price": 30000,
+   "sell": 20999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08021100",
+   "item": "08021100",
+   "price": 30000,
+   "sell": 20999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08021300",
+   "item": "08021300",
+   "price": 60000,
+   "sell": 41999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08021400",
+   "item": "08021400",
+   "price": 60000,
+   "sell": 41999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08021500",
+   "item": "08021500",
+   "price": 60000,
+   "sell": 41999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08021700",
+   "item": "08021700",
+   "price": 100000,
+   "sell": 69999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08021800",
+   "item": "08021800",
+   "price": 100000,
+   "sell": 69999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08021b00",
+   "item": "08021b00",
+   "price": 250000,
+   "sell": 174999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08021d00",
+   "item": "08021d00",
+   "price": 520000,
+   "sell": 65496,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08021e00",
+   "item": "08021e00",
+   "price": 520000,
+   "sell": 65496,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08021f00",
+   "item": "08021f00",
+   "price": 520000,
+   "sell": 65496,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08022000",
+   "item": "08022000",
+   "price": 650000,
+   "sell": 25503,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08022100",
+   "item": "08022100",
+   "price": 650000,
+   "sell": 25503,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08022200",
+   "item": "08022200",
+   "price": 1200000,
+   "sell": 18993,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08030e00",
+   "item": "08030e00",
+   "price": 35000,
+   "sell": 24499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08030f00",
+   "item": "08030f00",
+   "price": 35000,
+   "sell": 24499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08031d00",
+   "item": "08031d00",
+   "price": 250000,
+   "sell": 174999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08031f00",
+   "item": "08031f00",
+   "price": 360000,
+   "sell": 177496,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08032000",
+   "item": "08032000",
+   "price": 1000000,
+   "sell": 158993,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08040e00",
+   "item": "08040e00",
+   "price": 30000,
+   "sell": 20999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08041000",
+   "item": "08041000",
+   "price": 50000,
+   "sell": 34999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08041300",
+   "item": "08041300",
+   "price": 300000,
+   "sell": 209999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08041400",
+   "item": "08041400",
+   "price": 10000,
+   "sell": 6999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08041c00",
+   "item": "08041c00",
+   "price": 40000,
+   "sell": 27999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d022500",
+   "item": "0d022500",
+   "price": 1,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d061500",
+   "item": "0d061500",
+   "price": 50,
+   "sell": 4,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d061600",
+   "item": "0d061600",
+   "price": 50,
+   "sell": 4,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d061700",
+   "item": "0d061700",
+   "price": 50,
+   "sell": 4,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0d061f00",
+   "item": "0d061f00",
+   "price": 50,
+   "sell": 4,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b015700",
+   "item": "0b015700",
+   "price": 8000,
+   "sell": 3999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b015800",
+   "item": "0b015800",
+   "price": 10000,
+   "sell": 4999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b015900",
+   "item": "0b015900",
+   "price": 8000,
+   "sell": 3999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b015a00",
+   "item": "0b015a00",
+   "price": 2500,
+   "sell": 1249,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b015b00",
+   "item": "0b015b00",
+   "price": 2500,
+   "sell": 1249,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b015c00",
+   "item": "0b015c00",
+   "price": 5000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b015d00",
+   "item": "0b015d00",
+   "price": 5000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b015e00",
+   "item": "0b015e00",
+   "price": 10000,
+   "sell": 4999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b015f00",
+   "item": "0b015f00",
+   "price": 3000,
+   "sell": 1499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b016000",
+   "item": "0b016000",
+   "price": 3000,
+   "sell": 1499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b016100",
+   "item": "0b016100",
+   "price": 3000,
+   "sell": 1499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b016200",
+   "item": "0b016200",
+   "price": 3000,
+   "sell": 1499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b016300",
+   "item": "0b016300",
+   "price": 3000,
+   "sell": 1499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b016400",
+   "item": "0b016400",
+   "price": 5000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b016500",
+   "item": "0b016500",
+   "price": 11000,
+   "sell": 5499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b016600",
+   "item": "0b016600",
+   "price": 3000,
+   "sell": 1499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b016700",
+   "item": "0b016700",
+   "price": 5000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b016800",
+   "item": "0b016800",
+   "price": 3000,
+   "sell": 1499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b016900",
+   "item": "0b016900",
+   "price": 5000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b016a00",
+   "item": "0b016a00",
+   "price": 5000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b016b00",
+   "item": "0b016b00",
+   "price": 3000,
+   "sell": 1499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b016c00",
+   "item": "0b016c00",
+   "price": 5000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b016d00",
+   "item": "0b016d00",
+   "price": 1000,
+   "sell": 499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b016e00",
+   "item": "0b016e00",
+   "price": 15000,
+   "sell": 7499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b016f00",
+   "item": "0b016f00",
+   "price": 16800,
+   "sell": 8399,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b017000",
+   "item": "0b017000",
+   "price": 21000,
+   "sell": 10499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b017100",
+   "item": "0b017100",
+   "price": 44800,
+   "sell": 22399,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b017200",
+   "item": "0b017200",
+   "price": 29800,
+   "sell": 14899,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b017300",
+   "item": "0b017300",
+   "price": 15000,
+   "sell": 7499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b017400",
+   "item": "0b017400",
+   "price": 1000,
+   "sell": 499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b017500",
+   "item": "0b017500",
+   "price": 2000,
+   "sell": 999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b017600",
+   "item": "0b017600",
+   "price": 5000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b017700",
+   "item": "0b017700",
+   "price": 10000,
+   "sell": 4999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b017800",
+   "item": "0b017800",
+   "price": 8000,
+   "sell": 3999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b017900",
+   "item": "0b017900",
+   "price": 8000,
+   "sell": 3999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b017a00",
+   "item": "0b017a00",
+   "price": 8000,
+   "sell": 3999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b017b00",
+   "item": "0b017b00",
+   "price": 8000,
+   "sell": 3999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b017c00",
+   "item": "0b017c00",
+   "price": 30000,
+   "sell": 14999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b017d00",
+   "item": "0b017d00",
+   "price": 5000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b017e00",
+   "item": "0b017e00",
+   "price": 5000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b017f00",
+   "item": "0b017f00",
+   "price": 1000,
+   "sell": 499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b018000",
+   "item": "0b018000",
+   "price": 1000,
+   "sell": 499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b018100",
+   "item": "0b018100",
+   "price": 2000,
+   "sell": 999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b018200",
+   "item": "0b018200",
+   "price": 30000,
+   "sell": 14999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b018300",
+   "item": "0b018300",
+   "price": 50000,
+   "sell": 24999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b018400",
+   "item": "0b018400",
+   "price": 10000,
+   "sell": 4999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b018500",
+   "item": "0b018500",
+   "price": 100000,
+   "sell": 49999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b018600",
+   "item": "0b018600",
+   "price": 50000,
+   "sell": 24999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b018700",
+   "item": "0b018700",
+   "price": 10000,
+   "sell": 4999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b018800",
+   "item": "0b018800",
+   "price": 3000,
+   "sell": 1499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b018900",
+   "item": "0b018900",
+   "price": 1000,
+   "sell": 499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b018a00",
+   "item": "0b018a00",
+   "price": 9000,
+   "sell": 4499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b018b00",
+   "item": "0b018b00",
+   "price": 3000,
+   "sell": 1499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b018c00",
+   "item": "0b018c00",
+   "price": 3000,
+   "sell": 1499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b018d00",
+   "item": "0b018d00",
+   "price": 3000,
+   "sell": 1499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b018e00",
+   "item": "0b018e00",
+   "price": 50000,
+   "sell": 24999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b018f00",
+   "item": "0b018f00",
+   "price": 15000,
+   "sell": 7499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b019000",
+   "item": "0b019000",
+   "price": 10000,
+   "sell": 4999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b019100",
+   "item": "0b019100",
+   "price": 10000,
+   "sell": 4999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b019200",
+   "item": "0b019200",
+   "price": 10000,
+   "sell": 4999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b019300",
+   "item": "0b019300",
+   "price": 10000,
+   "sell": 4999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b019400",
+   "item": "0b019400",
+   "price": 10000,
+   "sell": 4999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b019500",
+   "item": "0b019500",
+   "price": 1500,
+   "sell": 749,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b019600",
+   "item": "0b019600",
+   "price": 10000,
+   "sell": 4999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b019700",
+   "item": "0b019700",
+   "price": 3000,
+   "sell": 1499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b019800",
+   "item": "0b019800",
+   "price": 3000,
+   "sell": 1499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b019900",
+   "item": "0b019900",
+   "price": 3000,
+   "sell": 1499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b019a00",
+   "item": "0b019a00",
+   "price": 24000,
+   "sell": 11999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b019b00",
+   "item": "0b019b00",
+   "price": 8000,
+   "sell": 3999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b019c00",
+   "item": "0b019c00",
+   "price": 100000,
+   "sell": 49999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b019d00",
+   "item": "0b019d00",
+   "price": 10000,
+   "sell": 4999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b019e00",
+   "item": "0b019e00",
+   "price": 10000,
+   "sell": 4999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b019f00",
+   "item": "0b019f00",
+   "price": 10000,
+   "sell": 4999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b01a000",
+   "item": "0b01a000",
+   "price": 10000,
+   "sell": 4999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b01a100",
+   "item": "0b01a100",
+   "price": 5000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b01a200",
+   "item": "0b01a200",
+   "price": 2000,
+   "sell": 999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b01a300",
+   "item": "0b01a300",
+   "price": 10000,
+   "sell": 4999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b01a400",
+   "item": "0b01a400",
+   "price": 10000,
+   "sell": 4999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0b01a500",
+   "item": "0b01a500",
+   "price": 10000,
+   "sell": 4999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a060000",
+   "item": "0a060000",
+   "price": 5000,
+   "sell": 3499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a060100",
+   "item": "0a060100",
+   "price": 10000,
+   "sell": 6999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a060200",
+   "item": "0a060200",
+   "price": 1000000,
+   "sell": 158993,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a060300",
+   "item": "0a060300",
+   "price": 250000,
+   "sell": 174999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a060400",
+   "item": "0a060400",
+   "price": 10000,
+   "sell": 6999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a060500",
+   "item": "0a060500",
+   "price": 5000,
+   "sell": 3499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a060600",
+   "item": "0a060600",
+   "price": 8000,
+   "sell": 5599,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a060700",
+   "item": "0a060700",
+   "price": 1000000,
+   "sell": 158993,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a060800",
+   "item": "0a060800",
+   "price": 250000,
+   "sell": 174999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a060900",
+   "item": "0a060900",
+   "price": 10000,
+   "sell": 6999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0a060a00",
+   "item": "0a060a00",
+   "price": 10000,
+   "sell": 6999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0f011400",
+   "item": "0f011400",
+   "price": 20000,
+   "sell": 999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0f011500",
+   "item": "0f011500",
+   "price": 30000,
+   "sell": 1499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0f011600",
+   "item": "0f011600",
+   "price": 40000,
+   "sell": 1999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0f011700",
+   "item": "0f011700",
+   "price": 50000,
+   "sell": 2499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0f011800",
+   "item": "0f011800",
+   "price": 60000,
+   "sell": 2999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0f011900",
+   "item": "0f011900",
+   "price": 60000,
+   "sell": 2999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0f011a00",
+   "item": "0f011a00",
+   "price": 90000,
+   "sell": 4499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0f011b00",
+   "item": "0f011b00",
+   "price": 120000,
+   "sell": 5999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0f011c00",
+   "item": "0f011c00",
+   "price": 150000,
+   "sell": 7499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0f011d00",
+   "item": "0f011d00",
+   "price": 180000,
+   "sell": 8999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0f011e00",
+   "item": "0f011e00",
+   "price": 90000,
+   "sell": 4499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0f011f00",
+   "item": "0f011f00",
+   "price": 135000,
+   "sell": 6749,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0f012000",
+   "item": "0f012000",
+   "price": 180000,
+   "sell": 8999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0f012100",
+   "item": "0f012100",
+   "price": 225000,
+   "sell": 11249,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0f012200",
+   "item": "0f012200",
+   "price": 270000,
+   "sell": 13499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0f012300",
+   "item": "0f012300",
+   "price": 160000,
+   "sell": 7999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0f012400",
+   "item": "0f012400",
+   "price": 240000,
+   "sell": 11999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0f012500",
+   "item": "0f012500",
+   "price": 320000,
+   "sell": 15999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0f012600",
+   "item": "0f012600",
+   "price": 400000,
+   "sell": 19999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-0f012700",
+   "item": "0f012700",
+   "price": 480000,
+   "sell": 23999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-03031d00",
+   "item": "03031d00",
+   "price": 1500,
+   "sell": 749,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-03020100",
+   "item": "03020100",
+   "price": 1500,
+   "sell": 749,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-03020200",
+   "item": "03020200",
+   "price": 1500,
+   "sell": 749,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-03020300",
+   "item": "03020300",
+   "price": 1500,
+   "sell": 749,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-070a0500",
+   "item": "070a0500",
+   "price": 50,
+   "sell": 2,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-070a0600",
+   "item": "070a0600",
+   "price": 50,
+   "sell": 2,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-070a0700",
+   "item": "070a0700",
+   "price": 50,
+   "sell": 2,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-070a0800",
+   "item": "070a0800",
+   "price": 50,
+   "sell": 2,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-070a0900",
+   "item": "070a0900",
+   "price": 50,
+   "sell": 2,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-070a0a00",
+   "item": "070a0a00",
+   "price": 50,
+   "sell": 2,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-070a0b00",
+   "item": "070a0b00",
+   "price": 50,
+   "sell": 2,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-070b0500",
+   "item": "070b0500",
+   "price": 100,
+   "sell": 4,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-070b0600",
+   "item": "070b0600",
+   "price": 400,
+   "sell": 19,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-070b0700",
+   "item": "070b0700",
+   "price": 800,
+   "sell": 39,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-070b0800",
+   "item": "070b0800",
+   "price": 1000,
+   "sell": 49,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-070b0900",
+   "item": "070b0900",
+   "price": 2500,
+   "sell": 124,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-070f0000",
+   "item": "070f0000",
+   "price": 200,
+   "sell": 9,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-070f0100",
+   "item": "070f0100",
+   "price": 200,
+   "sell": 9,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-070f0200",
+   "item": "070f0200",
+   "price": 200,
+   "sell": 9,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-070f0300",
+   "item": "070f0300",
+   "price": 200,
+   "sell": 9,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-070f0400",
+   "item": "070f0400",
+   "price": 200,
+   "sell": 9,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-070f0500",
+   "item": "070f0500",
+   "price": 200,
+   "sell": 9,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-070f0600",
+   "item": "070f0600",
+   "price": 200,
+   "sell": 9,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-08031e00",
+   "item": "08031e00",
+   "price": 650000,
+   "sell": 25503,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01010b00",
+   "item": "01010b00",
+   "price": 600000,
+   "sell": 9496,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01010d03",
+   "item": "01010d03",
+   "price": 580000,
+   "sell": 23496,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01020601",
+   "item": "01020601",
+   "price": 68000,
+   "sell": 47599,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01020903",
+   "item": "01020903",
+   "price": 1060000,
+   "sell": 116993,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01030601",
+   "item": "01030601",
+   "price": 72000,
+   "sell": 50399,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01030901",
+   "item": "01030901",
+   "price": 540000,
+   "sell": 51496,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01040b00",
+   "item": "01040b00",
+   "price": 1240000,
+   "sell": 9006,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01040901",
+   "item": "01040901",
+   "price": 580000,
+   "sell": 23496,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01040003",
+   "item": "01040003",
+   "price": 1100000,
+   "sell": 88993,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01040103",
+   "item": "01040103",
+   "price": 1200000,
+   "sell": 18993,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01050601",
+   "item": "01050601",
+   "price": 72000,
+   "sell": 50399,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01050901",
+   "item": "01050901",
+   "price": 520000,
+   "sell": 65496,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01050602",
+   "item": "01050602",
+   "price": 10000,
+   "sell": 6999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01050702",
+   "item": "01050702",
+   "price": 24000,
+   "sell": 16799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01050802",
+   "item": "01050802",
+   "price": 32000,
+   "sell": 22399,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01050b02",
+   "item": "01050b02",
+   "price": 1024000,
+   "sell": 142193,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01050103",
+   "item": "01050103",
+   "price": 730000,
+   "sell": 81503,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01060d00",
+   "item": "01060d00",
+   "price": 1150000,
+   "sell": 53993,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01060701",
+   "item": "01060701",
+   "price": 67000,
+   "sell": 46899,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01070700",
+   "item": "01070700",
+   "price": 72000,
+   "sell": 50399,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01070903",
+   "item": "01070903",
+   "price": 10000,
+   "sell": 6999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01080b01",
+   "item": "01080b01",
+   "price": 1200000,
+   "sell": 18993,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01080602",
+   "item": "01080602",
+   "price": 78000,
+   "sell": 54599,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01090d03",
+   "item": "01090d03",
+   "price": 240000,
+   "sell": 167999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-010a0700",
+   "item": "010a0700",
+   "price": 75000,
+   "sell": 52499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-010b0b01",
+   "item": "010b0b01",
+   "price": 1240000,
+   "sell": 9006,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-010b0602",
+   "item": "010b0602",
+   "price": 72000,
+   "sell": 50399,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-010b0503",
+   "item": "010b0503",
+   "price": 760000,
+   "sell": 102503,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-010b0603",
+   "item": "010b0603",
+   "price": 42000,
+   "sell": 29399,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-010e0000",
+   "item": "010e0000",
+   "price": 300,
+   "sell": 209,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-010e0100",
+   "item": "010e0100",
+   "price": 1500,
+   "sell": 1049,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-010e0903",
+   "item": "010e0903",
+   "price": 1100000,
+   "sell": 88993,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-010f0001",
+   "item": "010f0001",
+   "price": 320,
+   "sell": 223,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-010f0603",
+   "item": "010f0603",
+   "price": 124000,
+   "sell": 86799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-010f0703",
+   "item": "010f0703",
+   "price": 124000,
+   "sell": 86799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-010f0803",
+   "item": "010f0803",
+   "price": 1250000,
+   "sell": 16006,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01100000",
+   "item": "01100000",
+   "price": 350,
+   "sell": 244,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01100b01",
+   "item": "01100b01",
+   "price": 1060000,
+   "sell": 116993,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01110600",
+   "item": "01110600",
+   "price": 70000,
+   "sell": 48999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01110602",
+   "item": "01110602",
+   "price": 10000,
+   "sell": 6999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01110702",
+   "item": "01110702",
+   "price": 24000,
+   "sell": 16799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01110802",
+   "item": "01110802",
+   "price": 32000,
+   "sell": 22399,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01110b02",
+   "item": "01110b02",
+   "price": 1120000,
+   "sell": 74993,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01110003",
+   "item": "01110003",
+   "price": 500000,
+   "sell": 79496,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01110703",
+   "item": "01110703",
+   "price": 34000,
+   "sell": 23799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01120b00",
+   "item": "01120b00",
+   "price": 1010000,
+   "sell": 151993,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01120901",
+   "item": "01120901",
+   "price": 510000,
+   "sell": 72496,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01120003",
+   "item": "01120003",
+   "price": 124000,
+   "sell": 86799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01130d03",
+   "item": "01130d03",
+   "price": 1000000,
+   "sell": 158993,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01140b00",
+   "item": "01140b00",
+   "price": 1002000,
+   "sell": 157593,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01140b03",
+   "item": "01140b03",
+   "price": 245000,
+   "sell": 171500,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01140d03",
+   "item": "01140d03",
+   "price": 680000,
+   "sell": 46503,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01150601",
+   "item": "01150601",
+   "price": 65000,
+   "sell": 45499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01150b02",
+   "item": "01150b02",
+   "price": 1140000,
+   "sell": 60993,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01160600",
+   "item": "01160600",
+   "price": 70000,
+   "sell": 48999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01160601",
+   "item": "01160601",
+   "price": 10000,
+   "sell": 6999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01160701",
+   "item": "01160701",
+   "price": 25000,
+   "sell": 17499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01160801",
+   "item": "01160801",
+   "price": 32000,
+   "sell": 22399,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01160b01",
+   "item": "01160b01",
+   "price": 1000000,
+   "sell": 158993,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01170c00",
+   "item": "01170c00",
+   "price": 1000000,
+   "sell": 158993,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01180000",
+   "item": "01180000",
+   "price": 300,
+   "sell": 209,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01180b01",
+   "item": "01180b01",
+   "price": 710000,
+   "sell": 67503,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01180903",
+   "item": "01180903",
+   "price": 1300000,
+   "sell": 51006,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01180a03",
+   "item": "01180a03",
+   "price": 10000,
+   "sell": 6999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01180b03",
+   "item": "01180b03",
+   "price": 25000,
+   "sell": 17499,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01180c03",
+   "item": "01180c03",
+   "price": 120000,
+   "sell": 83999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01190600",
+   "item": "01190600",
+   "price": 68000,
+   "sell": 47599,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01190c01",
+   "item": "01190c01",
+   "price": 1200000,
+   "sell": 18993,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01180203",
+   "item": "01180203",
+   "price": 0,
+   "sell": 1,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-010c0602",
+   "item": "010c0602",
+   "price": 40000,
+   "sell": 27999,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-010c0902",
+   "item": "010c0902",
+   "price": 480000,
+   "sell": 93496,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-010c0a02",
+   "item": "010c0a02",
+   "price": 720000,
+   "sell": 74503,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-010c0b02",
+   "item": "010c0b02",
+   "price": 1160000,
+   "sell": 46993,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-010d0601",
+   "item": "010d0601",
+   "price": 64000,
+   "sell": 44799,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-010d0901",
+   "item": "010d0901",
+   "price": 490000,
+   "sell": 86496,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-010d0a01",
+   "item": "010d0a01",
+   "price": 750000,
+   "sell": 95503,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-010d0b01",
+   "item": "010d0b01",
+   "price": 1200000,
+   "sell": 18993,
+   "source": "the PC patch's price, written into item00ValueData; tools/pc_items.py"
+  },
+  {
+   "id": "value-01040601",
+   "item": "01040601",
+   "price": 71000,
+   "sell": 49699,
+   "source": "AOTI item00ValueData.ynr (sell rate 7000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-01090701",
+   "item": "01090701",
+   "price": 74000,
+   "sell": 51799,
+   "source": "AOTI item00ValueData.ynr (sell rate 7000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-010e0601",
+   "item": "010e0601",
+   "price": 72000,
+   "sell": 50399,
+   "source": "AOTI item00ValueData.ynr (sell rate 7000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-010e0901",
+   "item": "010e0901",
+   "price": 520000,
+   "sell": 65496,
+   "source": "AOTI item00ValueData.ynr (sell rate 7000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-01120601",
+   "item": "01120601",
+   "price": 68000,
+   "sell": 47599,
+   "source": "AOTI item00ValueData.ynr (sell rate 7000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-01130601",
+   "item": "01130601",
+   "price": 64000,
+   "sell": 44799,
+   "source": "AOTI item00ValueData.ynr (sell rate 7000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-01140601",
+   "item": "01140601",
+   "price": 63000,
+   "sell": 44099,
+   "source": "AOTI item00ValueData.ynr (sell rate 7000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-01130602",
+   "item": "01130602",
+   "price": 66000,
+   "sell": 46199,
+   "source": "AOTI item00ValueData.ynr (sell rate 7000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-01140602",
+   "item": "01140602",
+   "price": 64000,
+   "sell": 44799,
+   "source": "AOTI item00ValueData.ynr (sell rate 7000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-01170602",
+   "item": "01170602",
+   "price": 68000,
+   "sell": 47599,
+   "source": "AOTI item00ValueData.ynr (sell rate 7000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0901001f",
+   "item": "0901001f",
+   "price": 1000,
+   "sell": 499,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0902001f",
+   "item": "0902001f",
+   "price": 1000,
+   "sell": 499,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0903001f",
+   "item": "0903001f",
+   "price": 1500,
+   "sell": 749,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0901041f",
+   "item": "0901041f",
+   "price": 20000,
+   "sell": 9999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0902041f",
+   "item": "0902041f",
+   "price": 15000,
+   "sell": 7499,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0903041f",
+   "item": "0903041f",
+   "price": 10000,
+   "sell": 4999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0901071f",
+   "item": "0901071f",
+   "price": 10000,
+   "sell": 4999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0902061f",
+   "item": "0902061f",
+   "price": 7500,
+   "sell": 3749,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0903061f",
+   "item": "0903061f",
+   "price": 5000,
+   "sell": 2499,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0901091f",
+   "item": "0901091f",
+   "price": 40000,
+   "sell": 19999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0902071f",
+   "item": "0902071f",
+   "price": 32500,
+   "sell": 16249,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0903071f",
+   "item": "0903071f",
+   "price": 15000,
+   "sell": 7499,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0902091f",
+   "item": "0902091f",
+   "price": 22500,
+   "sell": 11249,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0903091f",
+   "item": "0903091f",
+   "price": 15000,
+   "sell": 7499,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0905031f",
+   "item": "0905031f",
+   "price": 38000,
+   "sell": 18999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0905011f",
+   "item": "0905011f",
+   "price": 50000,
+   "sell": 24999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0901081f",
+   "item": "0901081f",
+   "price": 60000,
+   "sell": 29999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0905021f",
+   "item": "0905021f",
+   "price": 40000,
+   "sell": 19999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0901061f",
+   "item": "0901061f",
+   "price": 125000,
+   "sell": 62499,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0905001f",
+   "item": "0905001f",
+   "price": 65000,
+   "sell": 32499,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0906001f",
+   "item": "0906001f",
+   "price": 5000,
+   "sell": 2499,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0906011f",
+   "item": "0906011f",
+   "price": 10000,
+   "sell": 4999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0906021f",
+   "item": "0906021f",
+   "price": 1000000,
+   "sell": 70503,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0906031f",
+   "item": "0906031f",
+   "price": 250000,
+   "sell": 124999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0901201f",
+   "item": "0901201f",
+   "price": 20000,
+   "sell": 9999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0902191f",
+   "item": "0902191f",
+   "price": 12000,
+   "sell": 5999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0903191f",
+   "item": "0903191f",
+   "price": 8000,
+   "sell": 3999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0901211f",
+   "item": "0901211f",
+   "price": 5000,
+   "sell": 2499,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0901221f",
+   "item": "0901221f",
+   "price": 7500,
+   "sell": 3749,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0901231f",
+   "item": "0901231f",
+   "price": 20000,
+   "sell": 9999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0901241f",
+   "item": "0901241f",
+   "price": 10000,
+   "sell": 4999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0901251f",
+   "item": "0901251f",
+   "price": 40000,
+   "sell": 19999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0905071f",
+   "item": "0905071f",
+   "price": 40000,
+   "sell": 19999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0901261f",
+   "item": "0901261f",
+   "price": 20000,
+   "sell": 9999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0901271f",
+   "item": "0901271f",
+   "price": 50000,
+   "sell": 24999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0901281f",
+   "item": "0901281f",
+   "price": 50000,
+   "sell": 24999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0905081f",
+   "item": "0905081f",
+   "price": 50000,
+   "sell": 24999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0904001f",
+   "item": "0904001f",
+   "price": 50000,
+   "sell": 24999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0903201f",
+   "item": "0903201f",
+   "price": 50000,
+   "sell": 24999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0901131f",
+   "item": "0901131f",
+   "price": 40000,
+   "sell": 19999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0901141f",
+   "item": "0901141f",
+   "price": 20000,
+   "sell": 9999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0902101f",
+   "item": "0902101f",
+   "price": 12500,
+   "sell": 6249,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0903101f",
+   "item": "0903101f",
+   "price": 9000,
+   "sell": 4499,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0901151f",
+   "item": "0901151f",
+   "price": 35000,
+   "sell": 17499,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0902111f",
+   "item": "0902111f",
+   "price": 20000,
+   "sell": 9999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0903111f",
+   "item": "0903111f",
+   "price": 10000,
+   "sell": 4999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0902141f",
+   "item": "0902141f",
+   "price": 22500,
+   "sell": 11249,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0903141f",
+   "item": "0903141f",
+   "price": 15000,
+   "sell": 7499,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0902151f",
+   "item": "0902151f",
+   "price": 25000,
+   "sell": 12499,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0903151f",
+   "item": "0903151f",
+   "price": 15000,
+   "sell": 7499,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0902161f",
+   "item": "0902161f",
+   "price": 32000,
+   "sell": 15999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0903161f",
+   "item": "0903161f",
+   "price": 10000,
+   "sell": 4999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0902181f",
+   "item": "0902181f",
+   "price": 15000,
+   "sell": 7499,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0903181f",
+   "item": "0903181f",
+   "price": 10000,
+   "sell": 4999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0902171f",
+   "item": "0902171f",
+   "price": 30000,
+   "sell": 14999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0903171f",
+   "item": "0903171f",
+   "price": 15000,
+   "sell": 7499,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0905041f",
+   "item": "0905041f",
+   "price": 40000,
+   "sell": 19999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0901171f",
+   "item": "0901171f",
+   "price": 50000,
+   "sell": 24999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0901191f",
+   "item": "0901191f",
+   "price": 125000,
+   "sell": 62499,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0905051f",
+   "item": "0905051f",
+   "price": 65000,
+   "sell": 32499,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0905061f",
+   "item": "0905061f",
+   "price": 40000,
+   "sell": 19999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0906041f",
+   "item": "0906041f",
+   "price": 10000,
+   "sell": 4999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0906051f",
+   "item": "0906051f",
+   "price": 5000,
+   "sell": 2499,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0906061f",
+   "item": "0906061f",
+   "price": 10000,
+   "sell": 4999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0906071f",
+   "item": "0906071f",
+   "price": 250000,
+   "sell": 124999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0906081f",
+   "item": "0906081f",
+   "price": 1000000,
+   "sell": 70503,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0901291f",
+   "item": "0901291f",
+   "price": 20000,
+   "sell": 9999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0905091f",
+   "item": "0905091f",
+   "price": 20000,
+   "sell": 9999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0902201f",
+   "item": "0902201f",
+   "price": 6000,
+   "sell": 2999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0903211f",
+   "item": "0903211f",
+   "price": 4000,
+   "sell": 1999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0902211f",
+   "item": "0902211f",
+   "price": 4500,
+   "sell": 2249,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0903221f",
+   "item": "0903221f",
+   "price": 3000,
+   "sell": 1499,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0902221f",
+   "item": "0902221f",
+   "price": 3000,
+   "sell": 1499,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0903231f",
+   "item": "0903231f",
+   "price": 2000,
+   "sell": 999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0904011f",
+   "item": "0904011f",
+   "price": 20000,
+   "sell": 9999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0903241f",
+   "item": "0903241f",
+   "price": 20000,
+   "sell": 9999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0904021f",
+   "item": "0904021f",
+   "price": 40000,
+   "sell": 19999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0903251f",
+   "item": "0903251f",
+   "price": 40000,
+   "sell": 19999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0902231f",
+   "item": "0902231f",
+   "price": 12000,
+   "sell": 5999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0903261f",
+   "item": "0903261f",
+   "price": 8000,
+   "sell": 3999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0902241f",
+   "item": "0902241f",
+   "price": 30000,
+   "sell": 14999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0903271f",
+   "item": "0903271f",
+   "price": 20000,
+   "sell": 9999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0902251f",
+   "item": "0902251f",
+   "price": 30000,
+   "sell": 14999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0903281f",
+   "item": "0903281f",
+   "price": 20000,
+   "sell": 9999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0901301f",
+   "item": "0901301f",
+   "price": 50000,
+   "sell": 24999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
+  },
+  {
+   "id": "value-0906101f",
+   "item": "0906101f",
+   "price": 100000,
+   "sell": 49999,
+   "source": "AOTI item00ValueData.ynr (sell rate 5000/10000); tools/aoti_shop_items.py"
   }
  ]
 }

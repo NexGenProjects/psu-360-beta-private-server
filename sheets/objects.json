@@ -1,6 +1,6 @@
 {
   "sheet": "objects",
-  "about": "Objects the set_r0.rel of a place holds besides its entrance. One row = one object, generated into Zones.Objects. uni-cube (class 0 type 60, TObjServerTransporter, ctor 8211B000): the game's own 'where do you want to go' cube; using it sends 021D and shows the 021E list. params: first byte i, second byte entry. The four back rooms of Clyez 1F are just past their doorways; the map's own entrances lie at (+-375,0,-30) and (+-320,0,195). The room's walkable floor runs roughly x -120 to 70, z -40 to 70 (LndRoute.rel); its door is in the west wall at about (-136,0,18).",
+  "about": "Objects the set_r0.rel of a place holds besides its entrance. One row = one object, generated into Zones.Objects. uni-cube (class 0 type 60, TObjServerTransporter, ctor 8211B000): the game's own 'where do you want to go' cube; using it sends 021D and shows the 021E list. params: first byte i (its look: 0-9 a cube, obj_param row 1561 + i; anything else, e.g. 255, no model: invisible but still usable, 8211B000; the Level Editor's Visible switch, added 2026-12-21), second byte entry (sent back in 021D +44). The four back rooms of Clyez 1F are just past their doorways; the map's own entrances lie at (+-375,0,-30) and (+-320,0,195). The room's walkable floor runs roughly x -120 to 70, z -40 to 70 (LndRoute.rel); its door is in the west wall at about (-136,0,18).",
   "columns": [
     "id",
     "place",
@@ -161,6 +161,27 @@
       "entry": 0,
       "purpose": "Kego Clearing's teleport cube, beside where players arrive: the way back to the Colony or Your Room",
       "source": "request 2026-12-10: 'After the mission Mizuraki Devastation it should take us to the map called Kego Clearing', then 'The map id should be this: xf_sn_cy9100_00.nbl'; added 2026-12-10 as Raffon Field Base's cube; cy9100's obj_param.ynr has 0x619 (server_trans cube); floor y 0 at (-150, 300)"
+    },
+    {
+      "id": "cube-clad-6",
+      "place": "clad-6",
+      "kind": "uni-cube",
+      "class": 0,
+      "type": 60,
+      "pos": [
+        -8.5,
+        38.0,
+        -40.8
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "i": 0,
+      "entry": 0,
+      "purpose": "Clad 6's teleport cube, 30 ahead of where players arrive (facing 184): the way back to Your Room or the Colony",
+      "source": "request 2026-12-20: 'add a new section to this list and have it be clad 6. Clad 6 goes to this: xf_sn_sn8116_00 at x -6.4, y 38.0, z -10.9, facing 184'; added 2026-12-20 as Kego Clearing's cube"
     }
   ]
 }

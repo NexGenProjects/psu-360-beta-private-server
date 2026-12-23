@@ -1967,119 +1967,119 @@
   {
    "id": "item-03030000",
    "item": "03030000",
-   "name": "Un-named item",
+   "name": "Fruit Juice",
    "folder": "Consumables - Other",
    "price": 200,
    "sell": 99,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py ; name: ItemGeneralText group 18 (added 2026-12-22)"
   },
   {
    "id": "item-03030200",
    "item": "03030200",
-   "name": "Un-named item",
+   "name": "Koltova Juice",
    "folder": "Consumables - Other",
    "price": 200,
    "sell": 99,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py ; name: ItemGeneralText group 18 (added 2026-12-22)"
   },
   {
    "id": "item-03030b00",
    "item": "03030b00",
-   "name": "Un-named item",
+   "name": "Ice Candy",
    "folder": "Consumables - Other",
    "price": 200,
    "sell": 99,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py ; name: ItemGeneralText group 18 (added 2026-12-22)"
   },
   {
    "id": "item-03030c00",
    "item": "03030c00",
-   "name": "Un-named item",
+   "name": "Kree Mpuff",
    "folder": "Consumables - Other",
    "price": 200,
    "sell": 99,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py ; name: ItemGeneralText group 18 (added 2026-12-22)"
   },
   {
    "id": "item-03030d00",
    "item": "03030d00",
-   "name": "Un-named item",
+   "name": "Shield Gum",
    "folder": "Consumables - Other",
    "price": 200,
    "sell": 99,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py ; name: ItemGeneralText group 18 (added 2026-12-22)"
   },
   {
    "id": "item-03030f00",
    "item": "03030f00",
-   "name": "Un-named item",
+   "name": "Puyopuyo Drop",
    "folder": "Consumables - Other",
    "price": 200,
    "sell": 99,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py ; name: ItemGeneralText group 18 (added 2026-12-22)"
   },
   {
    "id": "item-03031000",
    "item": "03031000",
-   "name": "Un-named item",
+   "name": "Koltova Sandwich",
    "folder": "Consumables - Other",
    "price": 200,
    "sell": 99,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py ; name: ItemGeneralText group 18 (added 2026-12-22)"
   },
   {
    "id": "item-03031600",
    "item": "03031600",
-   "name": "Un-named item",
+   "name": "Perori Mate",
    "folder": "Consumables - Other",
    "price": 200,
    "sell": 99,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py ; name: ItemGeneralText group 18 (added 2026-12-22)"
   },
   {
    "id": "item-03031700",
    "item": "03031700",
-   "name": "Un-named item",
+   "name": "Star Drop",
    "folder": "Consumables - Other",
    "price": 200,
    "sell": 99,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py ; name: ItemGeneralText group 18 (added 2026-12-22)"
   },
   {
    "id": "item-03031900",
    "item": "03031900",
-   "name": "Un-named item",
+   "name": "Bruce's Ointment",
    "folder": "Consumables - Other",
    "price": 3000,
    "sell": 1499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py ; name: ItemGeneralText group 18 (added 2026-12-22)"
   },
   {
    "id": "item-03031a00",
    "item": "03031a00",
-   "name": "Un-named item",
+   "name": "Knuckles Gum",
    "folder": "Consumables - Other",
    "price": 1500,
    "sell": 749,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py ; name: ItemGeneralText group 18 (added 2026-12-22)"
   },
   {
    "id": "item-03031b00",
    "item": "03031b00",
-   "name": "Un-named item",
+   "name": "Amy Gum",
    "folder": "Consumables - Other",
    "price": 1500,
    "sell": 749,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py ; name: ItemGeneralText group 18 (added 2026-12-22)"
   },
   {
    "id": "item-03031c00",
    "item": "03031c00",
-   "name": "Un-named item",
+   "name": "Tails Gum",
    "folder": "Consumables - Other",
    "price": 1500,
    "sell": 749,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py ; name: ItemGeneralText group 18 (added 2026-12-22)"
   },
   {
    "id": "item-04010100",

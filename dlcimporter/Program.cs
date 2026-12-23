@@ -26,7 +26,7 @@ namespace NpcViewer
     /// usage: "DLC Importer.exe" [source id, psp by default] [game content folder: the one holding DATA and "DLC Importer"] [--only text] [--dry] [--maps: only put the imported maps in the game's map folders]
     /// With no folder it looks for the content folder beside the game (the exe sits in the game folder's dev).
     /// </summary>
-    static class Program
+    static partial class Program
     {
         const int Sec = 0x800;
         static int A(int x) => (x + Sec - 1) & ~(Sec - 1);
@@ -69,7 +69,16 @@ namespace NpcViewer
             string data = Path.Combine(game, "DATA");
             if (args.Contains("--roll"))            // only PSPI's roll into the game's common motion packs and its patch file (Roll.cs, added 2026-12-19)
             {
-                Console.WriteLine(new JavaScriptSerializer().Serialize(Roll.Install(game, dry)));
+                var packsBefore = AfterRoll.Hashes(data);      // added 2026-12-22: the imports the roll wiped put back (AfterRoll.cs)
+                var rolled = Roll.Install(game, dry);
+                foreach (var kv in AfterRoll.Run(game, packsBefore, dry, args)) rolled[kv.Key] = kv.Value;
+                Console.WriteLine(new JavaScriptSerializer().Serialize(rolled));
+                Pause(args);
+                return 0;
+            }
+            if (args.Contains("--map-merges"))      // only the map merges (MapMerge.cs: Clad 6's doors), added 2026-12-20
+            {
+                Console.WriteLine(new JavaScriptSerializer().Serialize(Roll.MergeMaps(game, sheet.TryGetValue("map_merges", out var mmo) ? (object[])mmo : null, dry)));
                 Pause(args);
                 return 0;
             }
@@ -94,6 +103,33 @@ namespace NpcViewer
                     Console.WriteLine(n + " " + TexturePack.Xxh64(tb, 0, n, 0xBACD7814).ToString("x16") + " " + TexturePack.Xxh32(tb, 0, n, 0xC0108888).ToString("x8"));
                 return 0;
             }
+            if ((string)src["platform"] == "pc")      // the PC version's maps, converted to the 360's (Pc.cs, added 2026-12-22)
+            {
+                beta_mechanics = sheet.TryGetValue("beta_mechanics", out var pbm) ? (Dictionary<string, object>)pbm : null;
+                if (beta_mechanics != null)
+                {
+                    Twins.Take = ((object[])beta_mechanics["take"]).Cast<string>().ToArray(); Twins.TakeKinds = ((object[])beta_mechanics["take_kinds"]).Cast<string>().ToArray();
+                    Twins.Keep = ((object[])beta_mechanics["keep"]).Cast<string>().ToArray();
+                }
+                if (sheet.TryGetValue("join_rooms", out var pjr) && pjr is Dictionary<string, object> pj && pj.TryGetValue("on", out var pjon)) JoinRooms = pjon is bool pjb && pjb;
+                int ci = Array.IndexOf(args, "--compare-pc");
+                if (ci >= 0)
+                {
+                    int n = ci + 1 < args.Length && int.TryParse(args[ci + 1], out int cn) ? cn : 40;
+                    Console.WriteLine(new JavaScriptSerializer().Serialize(ComparePc(src, game, n)));
+                    return 0;
+                }
+                Twins.Load(data);
+                Console.WriteLine(new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.Serialize(ImportPc(src, game, dry, (object[])sheet["map_install"])));
+                Pause(args);
+                return 0;
+            }
+            if ((string)src["platform"] == "xbox360")      // the 360 full game: its maps as they are (Full360.cs, added 2026-12-21)
+            {
+                Console.WriteLine(new JavaScriptSerializer().Serialize(Full360.Run(src, game, dry)));
+                Pause(args);
+                return 0;
+            }
             Console.WriteLine("Importing " + src["name"] + " from " + Path.Combine(game, (string)src["input"]));
             beta_mechanics = sheet.TryGetValue("beta_mechanics", out var bmo) ? (Dictionary<string, object>)bmo : null;
             if (sheet.TryGetValue("join_rooms", out var jro) && jro is Dictionary<string, object> jr && jr.TryGetValue("on", out var jon)) JoinRooms = jon is bool jb && jb;
@@ -101,7 +137,13 @@ namespace NpcViewer
             if (only == null && (string)src["platform"] == "psp")      // each PSP-type source's maps into the game's map folders, numbered from its own range (2026-12-19)
                 foreach (var kv in MapInstall.Run(data, (object[])sheet["map_install"], dry, (string)src["out"], src.TryGetValue("map_numbers", out var mn) ? System.Convert.ToInt32(mn) : 0)) summary[kv.Key] = kv.Value;
             if (only == null && (string)src["id"] == "pspi")        // and PSPI's roll into the game's common motion packs (Roll.cs, added 2026-12-19)
+            {
+                var packsBefore = AfterRoll.Hashes(data);      // added 2026-12-22: the imports the roll wiped put back (AfterRoll.cs)
                 try { summary["roll"] = Roll.Install(game, dry); } catch (Exception x) { summary["roll"] = "not installed: " + x.Message; }
+                try { summary["after roll"] = AfterRoll.Run(game, packsBefore, dry, args); } catch (Exception x) { summary["after roll"] = "not run: " + x.Message; }
+            }
+            if (only == null && (string)src["id"] == "pspi" && sheet.TryGetValue("map_merges", out var mmr))      // and the map merges (Clad 6's doors, added 2026-12-20)
+                foreach (var kv in Roll.MergeMaps(game, (object[])mmr, dry)) summary["merge " + kv.Key] = kv.Value;
             if (TexturePack.Rows > 0)
             {
                 summary["texture_pack_found"] = TexturePack.Found; summary["texture_pack_not_listed"] = TexturePack.Missed;

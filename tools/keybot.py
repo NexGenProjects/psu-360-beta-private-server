@@ -83,6 +83,8 @@ def login(block):
     s.sendall(q)
     p = recv_packet(s)
     gid, key = struct.unpack('<II', p[0x2C:0x34])
+    global GID
+    GID = gid           # walk() names this player's steps by it, added 2026-12-22
     s.close()
     g = socket.create_connection((HOST, int(os.environ.get('PSU_GAME_PORT', 12061))), 5)
     g.settimeout(5)
@@ -116,6 +118,7 @@ def flag_set(flag, since=0):
 
 def walk(x, z):
     q = packet(5, 3, 0x70)
+    q[0x2C:0x30] = struct.pack('<I', GID)         # a step names its mover at +0x2C; any other id is the partner's step (0.6.234), added 2026-12-22
     q[0x44:0x50] = struct.pack('<fff', x, 0, z)
     g.sendall(q)
     quiet(0.2)
@@ -239,9 +242,11 @@ before_fight = len(seen)
 for gi, grp in enumerate(groups):
     if pads and flag_set(FINISH_PAD_FLAG, before_fight):
         raise SystemExit('the finish pad came out before its fight was down')
+    n = -1                                  # numbered through the whole group, every wave and kind (a mixed wave hit its first ones twice). Added 2026-12-22.
     for w in grp['waves']:
         for x in w['enemies']:
-            for n in range(x['count']):
+            for _ in range(x['count']):
+                n += 1
                 hits = 0
                 while not hit(0x400 + 10 * gi + n + 1) & 0x20000:
                     hits += 1

@@ -22,14 +22,14 @@
    "city": "Clyez City",
    "missions_from": 0,
    "open": true,
-   "name": "Clyez City\nLinear Line Platform",
+   "name": "Clyez City\n(beta) Linear Line Platform",
    "text": "Take the Linear Line\nfrom this platform for\nmissions inside the\nGUARDIANS colony.",
    "background": 0,
    "cursor": [
     640,
     425
    ],
-   "purpose": "The Linear Line door on 4F: Unsafe Passage",
+   "purpose": "The Linear Line door on 4F: Unsafe Passage Full conversion (2026-12-21): the full game's counter stands where this one stood (Extra Mode, counters 320-325); this one is the beta's, kept in the Transfer Terminal.",
    "source": "creator's Unsafe Passage C video: the Colony art behind the counter; public protocol notes, counter 0",
    "list": "missions"
   },
@@ -39,16 +39,50 @@
    "city": "Parum",
    "missions_from": 2,
    "open": true,
-   "name": "Parum\nFlyer Base",
+   "name": "Parum\n(beta) Flyer Base",
    "text": "Board a flyer from\nthis base for\nmissions on Parum.",
    "background": 2,
    "cursor": [
     640,
     425
    ],
-   "purpose": "The flyer base's counter up the stairs: Parum's own missions (Mad Creatures)",
+   "purpose": "The flyer base's counter up the stairs: Parum's own missions (Mad Creatures) Full conversion (2026-12-21): the full game's counter stands where this one stood (Extra Mode, counters 320-325); this one is the beta's, kept in the Transfer Terminal.",
    "source": "creator: the counter up the flyer base stairs, its mission Mad Creatures; counter and backdrop 2 = Parum Flyerbase in the original server's counter list (EGS priv/counters/README)",
    "list": "missions"
+  },
+  {
+   "id": "neudaiz-counter",
+   "counter": 4,
+   "city": "Neudaiz",
+   "missions_from": 4,
+   "open": false,
+   "list": "missions",
+   "name": "Neudaiz\n(beta) Mission Counter",
+   "text": "Missions on\nNeudaiz.",
+   "background": 3,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "Neudaiz's mission counter, where the creator stood in Neudaiz; Mission Importer missions put on counter 4 show here Full conversion (2026-12-21): the full game's counter stands where this one stood (Extra Mode, counters 320-325); this one is the beta's, kept in the Transfer Terminal.",
+   "source": "creator 2026-11-15: 'Last position I was in make it a mission counter for neudaiz missions' (MATTHEW in Neudaiz at (-214.5, 4.2, -14.2), facing 279.6, walking west); counter 4 = Neudaiz Flyerbase in the original server's list (ref/egs priv/counters/README); background 3 = xf_DC_map_newdyz in the game's planet art table at 82740EB8 (colony, palm, motwob, newdyz)"
+  },
+  {
+   "id": "space-docks",
+   "counter": 1,
+   "city": "Clyez City",
+   "missions_from": 1,
+   "open": false,
+   "list": "missions",
+   "name": "Clyez City\n(beta) Space Docks",
+   "text": "Missions from the\nSpace Docks.",
+   "background": 0,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "The creator's mission counter at 4F's east doorway; Level Editor missions put on counter 1 show here (open false: no sheet missions yet) Full conversion (2026-12-21): the full game's counter stands where this one stood (Extra Mode, counters 320-325); this one is the beta's, kept in the Transfer Terminal.",
+   "source": "creator 2026-11-23: 'Last position I was in make it a mission counter for that doorway': EMMY on Clyez City 4F at (430.5, 280, -1047.9) facing 86.6 (server.log 13:14:30, 0503 +0x36 0x3D9A), the east doorway across from the Parum door (-480, 280, -1050); counter 1 = Space Docks in the original server's list (ref/egs priv/counters/README): 4F's doorways are the Colony's space docks"
   },
   {
    "id": "raffon-field-base",
@@ -102,23 +136,6 @@
    "source": "creator 2026-11-14: 'The last position I was in turn that into a mission counter for me to add missions too please': last spot in the Transfer Terminal (-572.5, 0, 12.2) facing 270 (server.log 19:17:30, MongoDB dir 269.5)"
   },
   {
-   "id": "neudaiz-counter",
-   "counter": 4,
-   "city": "Neudaiz",
-   "missions_from": 4,
-   "open": false,
-   "list": "missions",
-   "name": "Neudaiz\nMission Counter",
-   "text": "Missions on\nNeudaiz.",
-   "background": 3,
-   "cursor": [
-    640,
-    425
-   ],
-   "purpose": "Neudaiz's mission counter, where the creator stood in Neudaiz; Mission Importer missions put on counter 4 show here",
-   "source": "creator 2026-11-15: 'Last position I was in make it a mission counter for neudaiz missions' (MATTHEW in Neudaiz at (-214.5, 4.2, -14.2), facing 279.6, walking west); counter 4 = Neudaiz Flyerbase in the original server's list (ref/egs priv/counters/README); background 3 = xf_DC_map_newdyz in the game's planet art table at 82740EB8 (colony, palm, motwob, newdyz)"
-  },
-  {
    "id": "kego-clearing-counter",
    "counter": 70,
    "city": "Neudaiz",
@@ -136,23 +153,6 @@
    "source": "request 2026-12-11: 'Last position I was in maske it a mission counter and put a door behind me that opens when you get close.' Last spot in Kego Clearing (server.log 02:25:43 0514: (-240.3, 0.18, -612.0) facing 178.5, in the north path facing up it, away from the clearing); added 2026-12-11. Counter 70 = Neudaiz Mizuraki (entry 0) in the original server's list (ref/egs priv/counters/README), as Raffon Field Base is 30; background 3 = Neudaiz's planet art"
   },
   {
-   "id": "space-docks",
-   "counter": 1,
-   "city": "Clyez City",
-   "missions_from": 1,
-   "open": false,
-   "list": "missions",
-   "name": "Clyez City\nSpace Docks",
-   "text": "Missions from the\nSpace Docks.",
-   "background": 0,
-   "cursor": [
-    640,
-    425
-   ],
-   "purpose": "The creator's mission counter at 4F's east doorway; Level Editor missions put on counter 1 show here (open false: no sheet missions yet)",
-   "source": "creator 2026-11-23: 'Last position I was in make it a mission counter for that doorway': EMMY on Clyez City 4F at (430.5, 280, -1047.9) facing 86.6 (server.log 13:14:30, 0503 +0x36 0x3D9A), the east doorway across from the Parum door (-480, 280, -1050); counter 1 = Space Docks in the original server's list (ref/egs priv/counters/README): 4F's doorways are the Colony's space docks"
-  },
-  {
    "id": "guardians-counter",
    "counter": 20,
    "city": "Clyez City",
@@ -168,6 +168,295 @@
    ],
    "purpose": "The GUARDIANS clerk's mission lists (talk_menus.json list:guardians-counter:<section>): opened by talking to her, one section at a time; no door",
    "source": "creator 2026-11-21: 'create a counter npc in front of me ... 1st option is missions with sub menu with these options story missions, event missions, trade-in missions. 2nd option would be to learn basics ... It should teach you on how types work for the game aka classes'; EMMY's last spot colony-5 (-0.3, 10, 104.6) facing 178, at the front of cg0005's desk (top y 19.4 at x -15..15, z 94-100; the clerk's pocket behind it y 11.1, x -20..20, z 34..84); creator 2026-11-22: 'its not considered a warp/mission counter per say. It's supposed to be a npc counter with the options' (on 0.6.189's walk-in GUARDIANS counter): the walk-in door removed, the clerk opens it"
+  },
+  {
+   "id": "extra-counter-0",
+   "counter": 320,
+   "city": "Clyez City",
+   "missions_from": 320,
+   "open": false,
+   "list": "missions",
+   "name": "Clyez City\nLinear Line Platform",
+   "text": "Take the\nLinear Line\nfrom this platform for\nmissions inside the\nGUARDIANS colony.",
+   "background": 0,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "Extra Mode's Clyez City Linear Line Platform counter (table 0): the full game's missions it lists (2) are the Level Editor import's (tools/full360_missions.py)",
+   "source": "request 2026-12-21 (Extra Mode); DATA/Quest/fa_qe_table0000.afs text.bin; quests 110000, 110010; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-counter-1",
+   "counter": 321,
+   "city": "Clyez City",
+   "missions_from": 321,
+   "open": false,
+   "list": "missions",
+   "name": "Clyez City\nSpace Dock",
+   "text": "The use of\nindividually owned\nspace vessels is\napproved only for\nextraordinary\nmissions to outer\nspace.",
+   "background": 0,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "Extra Mode's Clyez City Space Dock counter (table 1): the full game's missions it lists (2) are the Level Editor import's (tools/full360_missions.py)",
+   "source": "request 2026-12-21 (Extra Mode); DATA/Quest/fa_qe_table0001.afs text.bin; quests 12101, 110100; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-counter-3",
+   "counter": 323,
+   "city": "Parum",
+   "missions_from": 323,
+   "open": false,
+   "list": "missions",
+   "name": "Holtes City\nLinear Train Platform",
+   "text": "Take the Linear\nTrain from this\nplatform to reach\nParum's underground\nfacilities and\nany missions that\noccur there.",
+   "background": 2,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "Extra Mode's Holtes City Linear Train Platform counter (table 3): the full game's missions it lists (4) are the Level Editor import's (tools/full360_missions.py)",
+   "source": "request 2026-12-21 (Extra Mode); DATA/Quest/fa_qe_table0003.afs text.bin; quests 4101, 111110, 111200, 111300; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-counter-2",
+   "counter": 322,
+   "city": "Parum",
+   "missions_from": 322,
+   "open": false,
+   "list": "missions",
+   "name": "Holtes City\nFlyer Base",
+   "text": "All outdoor missions\non Parum can be\nreached via G-Flyer\nfrom this base.",
+   "background": 2,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "Extra Mode's Holtes City Flyer Base counter (table 2): the full game's missions it lists (18) are the Level Editor import's (tools/full360_missions.py)",
+   "source": "request 2026-12-21 (Extra Mode); DATA/Quest/fa_qe_table0002.afs text.bin; quests 2102, 2103, 2104, 2105, 3101, 3102, 3103, 3104, 8102, 8104, 8105, 8106, 8107, 111000, 111010, 111020, 111030, 111100; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-counter-4",
+   "counter": 324,
+   "city": "Neudaiz",
+   "missions_from": 324,
+   "open": false,
+   "list": "missions",
+   "name": "Ohtoku City\nFlyer Base",
+   "text": "Missions in various\nlocations throughout\nNeudaiz can be\nreached via G-Flyer\nfrom this base.",
+   "background": 3,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "Extra Mode's Ohtoku City Flyer Base counter (table 4): the full game's missions it lists (17) are the Level Editor import's (tools/full360_missions.py)",
+   "source": "request 2026-12-21 (Extra Mode); DATA/Quest/fa_qe_table0004.afs text.bin; quests 5101, 5102, 5103, 5104, 7101, 7102, 7103, 10101, 10102, 10103, 112000, 112010, 112020, 112100, 112120, 112200, 112210; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-counter-5",
+   "counter": 325,
+   "city": "Neudaiz",
+   "missions_from": 325,
+   "open": false,
+   "list": "missions",
+   "name": "Dagora City\nFlyer Base",
+   "text": "Missions in various\nlocations throughout\nMoatoob's vast\ndeserts can be\nreached via G-Flyer\nfrom this base.",
+   "background": 3,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "Extra Mode's Dagora City Flyer Base counter (table 5): the full game's missions it lists (13) are the Level Editor import's (tools/full360_missions.py)",
+   "source": "request 2026-12-21 (Extra Mode); DATA/Quest/fa_qe_table0005.afs text.bin; quests 6101, 6102, 9101, 11101, 11102, 11103, 11105, 11106, 113000, 113100, 113200, 113230, 113240; tools/extra_mode.py"
+  },
+  {
+   "id": "online-grd-ds-clyez-cg0110-counter",
+   "counter": 330,
+   "city": "Clyez City",
+   "missions_from": 320,
+   "open": false,
+   "list": "missions",
+   "name": "GRD-DS\nClyez",
+   "text": "Missions from\nGRD-DS - Clyez.",
+   "background": 0,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "The online GRD-DS - Clyez (cg0110)'s mission counter: the online lists came from Sega's server and were not kept, so it lists counter 320's missions (its planet's Extra Mode list)",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/GRD-DS-Clyez.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "online-aurorey-viewing-plaza-counter",
+   "counter": 331,
+   "city": "Clyez City",
+   "missions_from": 320,
+   "open": false,
+   "list": "missions",
+   "name": "Aurorey Viewing Plaza",
+   "text": "Missions from\nAurorey Viewing.",
+   "background": 0,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "The online Aurorey Viewing Plaza's mission counter: the online lists came from Sega's server and were not kept, so it lists counter 320's missions (its planet's Extra Mode list)",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Aurorey-View-Plaza.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "online-dallgun-view-plaza-counter",
+   "counter": 332,
+   "city": "Clyez City",
+   "missions_from": 320,
+   "open": false,
+   "list": "missions",
+   "name": "Dallgun View\nPlaza",
+   "text": "Missions from\nDallgun View - .",
+   "background": 0,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "The online Dallgun View - Plaza's mission counter: the online lists came from Sega's server and were not kept, so it lists counter 320's missions (its planet's Extra Mode list)",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Dallgun-View-Plaza.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "online-hive-3-counter",
+   "counter": 333,
+   "city": "Clyez City",
+   "missions_from": 320,
+   "open": false,
+   "list": "missions",
+   "name": "HIVE\n#3",
+   "text": "Missions from\nHIVE - #3.",
+   "background": 0,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "The online HIVE - #3's mission counter: the online lists came from Sega's server and were not kept, so it lists counter 320's missions (its planet's Extra Mode list)",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/HIVE-#3.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "online-raffon-lakeshore-counter",
+   "counter": 334,
+   "city": "Parum",
+   "missions_from": 322,
+   "open": false,
+   "list": "missions",
+   "name": "Raffon Lakeshore",
+   "text": "Missions from\nRaffon Lakeshor.",
+   "background": 2,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "The online Raffon Lakeshore's mission counter: the online lists came from Sega's server and were not kept, so it lists counter 322's missions (its planet's Extra Mode list)",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Raffon-Lakeshore.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "online-foran-waterfall-counter",
+   "counter": 335,
+   "city": "Parum",
+   "missions_from": 322,
+   "open": false,
+   "list": "missions",
+   "name": "Foran Waterfall",
+   "text": "Missions from\nForan Waterfall.",
+   "background": 2,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "The online Foran Waterfall's mission counter: the online lists came from Sega's server and were not kept, so it lists counter 322's missions (its planet's Extra Mode list)",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Foran-Waterfall.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "online-shikon-tanze-route-counter",
+   "counter": 336,
+   "city": "Neudaiz",
+   "missions_from": 324,
+   "open": false,
+   "list": "missions",
+   "name": "Shikon Tanze route",
+   "text": "Missions from\nShikon Tanze ro.",
+   "background": 3,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "The online Shikon Tanze route's mission counter: the online lists came from Sega's server and were not kept, so it lists counter 324's missions (its planet's Extra Mode list)",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Shikon-Tanze-route.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "online-agata-islands-egam-counter",
+   "counter": 337,
+   "city": "Neudaiz",
+   "missions_from": 324,
+   "open": false,
+   "list": "missions",
+   "name": "Agata Islands\nEgam",
+   "text": "Missions from\nAgata Islands -.",
+   "background": 3,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "The online Agata Islands - Egam's mission counter: the online lists came from Sega's server and were not kept, so it lists counter 324's missions (its planet's Extra Mode list)",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Agata-Islands-Egam.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "online-kugo-hot-springs-counter",
+   "counter": 338,
+   "city": "Neudaiz",
+   "missions_from": 324,
+   "open": false,
+   "list": "missions",
+   "name": "Kugo Hot Springs",
+   "text": "Missions from\nKugo Hot Spring.",
+   "background": 3,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "The online Kugo Hot Springs's mission counter: the online lists came from Sega's server and were not kept, so it lists counter 324's missions (its planet's Extra Mode list)",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Kugo-Hot-Springs.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "online-w-kugu-ajis-kugu-counter",
+   "counter": 339,
+   "city": "Neudaiz",
+   "missions_from": 325,
+   "open": false,
+   "list": "missions",
+   "name": "W Kugu\nAjis Kugu",
+   "text": "Missions from\nW Kugu - Ajis K.",
+   "background": 3,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "The online W Kugu - Ajis Kugu's mission counter: the online lists came from Sega's server and were not kept, so it lists counter 325's missions (its planet's Extra Mode list)",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/W-Kugu-Ajis-Kugu.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "online-n-cont-vio-tonga-counter",
+   "counter": 340,
+   "city": "Neudaiz",
+   "missions_from": 325,
+   "open": false,
+   "list": "missions",
+   "name": "N Cont\nVio Tonga",
+   "text": "Missions from\nN Cont - Vio To.",
+   "background": 3,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "The online N Cont - Vio Tonga's mission counter: the online lists came from Sega's server and were not kept, so it lists counter 325's missions (its planet's Extra Mode list)",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/N-Cont-Vio-Tonga.nbl); tools/online_lobbies.py"
   }
  ]
 }

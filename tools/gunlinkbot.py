@@ -22,11 +22,17 @@ def attack(kind, step):
     g.sendall(q)
 
 
-def pp_left(weapon):
-    p = until(g, '0105')
-    while p[0x35] != 0xA or struct.unpack('<I', p[0x38:0x3C])[0] != weapon:
+def pp_left(weapon, before=None):
+    """The PP after the next shot; with before, a message that doesn't drop below it is PP coming back by itself (every 5 s, 0.6.14), not
+    the shot, and is skipped. Added 2026-12-22."""
+    while True:
         p = until(g, '0105')
-    return struct.unpack('<I', p[0x3C:0x40])[0]
+        while p[0x35] != 0xA or struct.unpack('<I', p[0x38:0x3C])[0] != weapon:
+            p = until(g, '0105')
+        left = struct.unpack('<I', p[0x3C:0x40])[0]
+        if before is None or left < before:
+            return left
+        before = left
 
 
 account = json.load(open(SRC, encoding='utf-8'))
@@ -36,8 +42,14 @@ g, bag = login(block)
 until(g, '0236')
 g.sendall(packet(3, 4, 80))
 g.close()
-time.sleep(1)
 path = os.path.join(os.environ['MELTY_NET_DIR'], 'accounts', XUID + '.json')
+for _ in range(40):                 # saves are written in the background every SaveWriteSeconds (3), so 1 s was too soon: wait as lootbot does. Added 2026-12-22.
+    time.sleep(0.25)
+    if os.path.exists(path):
+        break
+time.sleep(0.5)
+if not os.path.exists(path):
+    raise SystemExit('no account file ' + path + ': run against a test server with json storage (mongo_uri empty)')
 saved = json.loads(open(path, encoding='utf-8-sig').read())
 ch = saved['Characters'][0]
 ch['Items'].append({'Id': BLASTER_ID, 'Code': BLASTER, 'Count': 1, 'Type': 1, 'Equipped': 0, 'PpUsed': 0, 'Name': 'Blaster', 'Technics': []})
@@ -52,9 +64,10 @@ until(g, '0105')
 g.sendall(action(slot, 3, BLASTER_ID, ORDER.index('Frozen Shot'), 0))
 until(g, '0105')
 attack(2, 0x11)
-first = pp_left(BLASTER_ID)
+first = pp_left(BLASTER_ID, 1 << 30)
 attack(2, 0x11)
-cost = first - pp_left(BLASTER_ID)
+second = pp_left(BLASTER_ID, first)
+cost = first - second
 print('a shot with Frozen Shot linked costs', cost)
 if cost != ARTS['Frozen Shot']['pp_cost']:
     raise SystemExit('the shot should be Frozen Shot (%d PP), not Burning Shot' % ARTS['Frozen Shot']['pp_cost'])
@@ -64,8 +77,14 @@ for name in ('Burning Shot', 'Frozen Shot'):
 time.sleep(0.5)
 g.sendall(packet(3, 4, 80))
 g.close()
-time.sleep(1)
-kept = next(i for i in json.loads(open(path, encoding='utf-8-sig').read())['Characters'][0]['Items'] if i['Id'] == BLASTER_ID)
+for _ in range(40):                 # wait for the save after the links, up to 10 s (saves every 3 s), as linkbot does. Added 2026-12-22.
+    time.sleep(0.25)
+    try:
+        kept = next(i for i in json.loads(open(path, encoding='utf-8-sig').read())['Characters'][0]['Items'] if i['Id'] == BLASTER_ID)
+    except (ValueError, OSError):   # caught mid-write, or while the server swaps the file in
+        continue
+    if kept.get('Technics') == [int(ARTS['Frozen Shot']['code'], 16)]:
+        break
 print('saved Blaster links', kept.get('Technics'))
 if kept.get('Technics') != [int(ARTS['Frozen Shot']['code'], 16)]:
     raise SystemExit('the Blaster should keep Frozen Shot linked')

@@ -1,7 +1,7 @@
 """A fake Force whose Staff casts Foie (creator 2026-11-12: technics should level up like skills and bullets). A new character is given Foie
 and a Staff (written into the test server's account file between logins), sets Foie on the Staff's button 1, starts Unsafe Passage and casts
-at block 1's enemies (0102 kind 2, then the hit naming the Staff). Each damaging cast must raise Foie's experience; at its level's end the bar
-waits full in the mission and Foie reaches level 2 back in the city, with the Staff's bag entry naming level 2. Needs art_exp_per_hit raised.
+at block 1's enemies (0102 kind 2, then the hit naming the Staff). Each damaging cast must raise Foie's experience; at its level's end
+Foie reaches level 2 there and then (since 0.6.243, added 2026-12-22), and the city's bag names level 2 on the Staff.
 usage: python -I tools/techbot.py <account json holding a character> [host]"""
 import base64, json, os, re, socket, struct, sys, time
 
@@ -26,12 +26,19 @@ def art(p, i):
 account = json.load(open(SRC, encoding='utf-8'))
 block = bytearray(base64.b64decode(account['Characters'][0]['Block']))
 block[:0x40] = 'TECHBOT'.encode('utf-16-le').ljust(0x40, b'\0')
+block[0x42] = 2         # a Force (job 2): under AOTI's class rules a Hunter has no technics, so Foie would stay at level 1 (added 2026-12-22)
 g, bag = login(block)
 until(g, '0236')
 g.sendall(packet(3, 4, 80))
 g.close()
-time.sleep(1)
 path = os.path.join(os.environ['MELTY_NET_DIR'], 'accounts', XUID + '.json')
+for _ in range(40):                 # saves are written in the background every SaveWriteSeconds (3), so 1 s was too soon: wait as lootbot does. Added 2026-12-22.
+    time.sleep(0.25)
+    if os.path.exists(path):
+        break
+time.sleep(0.5)
+if not os.path.exists(path):
+    raise SystemExit('no account file ' + path + ': run against a test server with json storage (mongo_uri empty)')
 saved = open(path, encoding='utf-8-sig').read()
 given = '{"Code":%d,"Name":"Foie","Level":1,"Exp":18}' % int(BULLET, 16)
 saved = saved.replace('"Items":[', '"Items":[{"Id":%d,"Code":%d,"Count":1,"Type":1,"Equipped":0,"PpUsed":0,"Name":"Staff","Technics":[]},' % (STAFF_ID, STAFF), 1)
@@ -73,9 +80,12 @@ until(g, '0236')
 g.sendall(packet(8, 0x14, 44))
 until(g, '1202')                        # the game holds its bag from the city: none goes again in the mission (0.6.95)
 
-exp, shots, ready = 0, 0, None
+# Since 0.6.243 (art_level_reload 0) an art levels up at once where it is used, in a mission too: the 0A0B that ends the bar carries the new
+# level byte (the game writes it over every item carrying the art, 8224C640), a chat line comes and no bag goes again. 0.6.110's full bar that
+# waited for the city is gone. Added 2026-12-22.
+exp, shots, said = 0, 0, None
 for e in ENEMIES:
-    while ready is None:
+    while said is None:
         q = packet(1, 2, 92); q[0x34] = 2; q[0x38:0x3C] = struct.pack('<I', 0x11); g.sendall(q)     # the cast
         status, left = hit(g, e, 0, gun[1])
         shots += 1
@@ -86,26 +96,28 @@ for e in ENEMIES:
         mark = len(seen)
         p = until(g, '0A0B')
         now = art(p, at)
-        if int(now[1][-2:], 16) != 0:
-            raise SystemExit('Foie levelled up in the mission: the gun in the game hands still has level 1 (0.6.110 waits for the city)')
-        if any(cmd(x) in ('0A0A', '0A06') for x in seen[mark:]):
-            raise SystemExit('the bag went again in a mission: the game would hold a second copy')
-        if now[0] <= exp and now[0] < now[4] and exp > 0:
+        if now[0] <= exp and exp > 0:
             raise SystemExit('a damaging shot gained nothing: %s' % (now,))
         exp = now[0]
-        if exp >= now[4]:
-            say = until(g, '0304')
-            ready = say[0x44:].decode('utf-16-le', 'replace').split(chr(0))[0]
-            print('full bar after %d shots (%d experience); chat: %s' % (shots, exp, ready))
+        if int(now[1][-2:], 16) != 0:
+            g.settimeout(2)
+            try:
+                say = until(g, '0304')
+            except socket.timeout:
+                raise SystemExit('a level up should send a chat line')
+            g.settimeout(5)
+            if any(cmd(x) in ('0A0A', '0A06') for x in seen[mark:]):
+                raise SystemExit('the bag went again in a mission: the game would hold a second copy')
+            said = say[0x44:].decode('utf-16-le', 'replace').split(chr(0))[0]
+            print('level 2 in the mission after %d shots (%d experience, level byte %s); chat: %s' % (shots, exp, now[1][-2:], said))
         if status & 0x20000:
             break
-    if ready:
+    if said:
         break
-if not ready or 'ready for level 2' not in ready:
-    raise SystemExit('no Foie bar filled in %d shots, experience %d' % (shots, exp))
+if not said or 'Foie reached level 2' not in said:
+    raise SystemExit('no Foie level up in %d shots, experience %d, chat %r' % (shots, exp, said))
 
-# the starting door back to Clyez City 4F: the mission ends, the city's bag goes, and the level with it
-mark = len(seen)
+# the starting door out (back to the counter door, lootbot's check): the city's bag must still put Foie level 2 on the Staff
 q = packet(8, 7, 60)
 q[0x2C:0x30] = struct.pack('<I', 1100000)
 q[0x30:0x36] = struct.pack('<HHH', 3, 4, 0)
@@ -113,20 +125,9 @@ g.sendall(q)
 until(g, '0236')
 g.sendall(packet(2, 0x0B, 52))          # the city asks for its bag, as the game does
 fresh = until(g, '0A0A')
-said = []
-end = time.time() + 3
-while time.time() < end and not any('reached level 2' in x for x in said):
-    try:
-        x = until(g, '0304')
-        said.append(x[0x44:].decode('utf-16-le', 'replace').split(chr(0))[0])
-    except Exception:
-        break
-codes = arts_in(fresh)
 entry = ITEMS_AT + next(i for i, x in enumerate(bag_items(fresh)) if x[1] == gun[1]) * 0x24
 tail = fresh[entry + 0x1C:entry + 0x1F].hex()
-print('back in the city: chat %s; Staff +0x1C %s' % (said, tail))
-if not any('Foie reached level 2' in x for x in said):
-    raise SystemExit('back in the city, Foie should reach level 2')
+print('back in the city: Staff +0x1C %s' % tail)
 if tail[2:4] != '01':
     raise SystemExit('the city bag should put Foie level 2 on the Staff button 1 (place, level - 1 = 01): ' + tail)
 print('technic levels ok')

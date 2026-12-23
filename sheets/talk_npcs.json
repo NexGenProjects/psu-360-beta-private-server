@@ -61,6 +61,84 @@
    ],
    "purpose": "The type clerk behind the GUARDIANS clerk, at the back of Guardians Colony 5's round desk, facing the other way (180): players talk to her from the floor behind the desk (z <= 12) and change their type for meseta",
    "source": "creator 2026-11-22: 'add a lady behind her npc counter, it faces the opposite direction from her at the desk. It is a change type(class) npc. It allows the player to change there class from any class there currently on for meseta. You should notice in the code something for this as well.'; model 117 (human woman, black hair, blue outfit, clerk moves; worn by no one else); the pocket's back at x 0 starts at z ~28 (desk top 19.4 at z 20-25), so z 33 with a 30 radius reaches players behind the desk (z ~5-12) and not those at the front (z 105); creator 2026-11-22: 'it does not move us anywhere its just selections similar to shoping ... it will ask us are we sure': her Change type opens the game's own type change window where the player stands"
+  },
+  {
+   "id": "type-clerk-parum-guardians",
+   "place": "parum-guardians",
+   "talk": 1,
+   "lobby_npc": "npc-type-clerk-parum-guardians",
+   "model": 82,
+   "pos": [
+    0.0,
+    10.6,
+    85.0
+   ],
+   "ry": 0.0,
+   "radius": 30.0,
+   "greeting": "Welcome to the Type Counter.\nI can change your type\nfor a fee.",
+   "menu": "type-main-parum-guardians",
+   "counter_lines": [
+    [
+     "type-window",
+     [
+      "Here are the types.\nYour items and levels stay\nwith you."
+     ]
+    ]
+   ],
+   "purpose": "The GUARDIANS Holtes branch's counter clerk (Extra Mode's, where the full game has them) as a type clerk: change your type here as at GUARDIANS HQ",
+   "source": "request 2026-12-21: 'keep going until I say stop' (the full conversion); quest 13001 parum-guardians TObjNpc; copied from type-clerk"
+  },
+  {
+   "id": "type-clerk-neudaiz-guardians",
+   "place": "neudaiz-guardians",
+   "talk": 1,
+   "lobby_npc": "npc-type-clerk-neudaiz-guardians",
+   "model": 84,
+   "pos": [
+    0.0,
+    11.0,
+    88.0
+   ],
+   "ry": 0.0,
+   "radius": 30.0,
+   "greeting": "Welcome to the Type Counter.\nI can change your type\nfor a fee.",
+   "menu": "type-main-neudaiz-guardians",
+   "counter_lines": [
+    [
+     "type-window",
+     [
+      "Here are the types.\nYour items and levels stay\nwith you."
+     ]
+    ]
+   ],
+   "purpose": "The GUARDIANS Ohtoku branch's counter clerk (Extra Mode's, where the full game has them) as a type clerk: change your type here as at GUARDIANS HQ",
+   "source": "request 2026-12-21: 'keep going until I say stop' (the full conversion); quest 13001 neudaiz-guardians TObjNpc; copied from type-clerk"
+  },
+  {
+   "id": "type-clerk-dagora-guardians",
+   "place": "dagora-guardians",
+   "talk": 1,
+   "lobby_npc": "npc-type-clerk-dagora-guardians",
+   "model": 86,
+   "pos": [
+    0.0,
+    11.0,
+    85.0
+   ],
+   "ry": 0.0,
+   "radius": 30.0,
+   "greeting": "Welcome to the Type Counter.\nI can change your type\nfor a fee.",
+   "menu": "type-main-dagora-guardians",
+   "counter_lines": [
+    [
+     "type-window",
+     [
+      "Here are the types.\nYour items and levels stay\nwith you."
+     ]
+    ]
+   ],
+   "purpose": "The GUARDIANS Dagora branch's counter clerk (Extra Mode's, where the full game has them) as a type clerk: change your type here as at GUARDIANS HQ",
+   "source": "request 2026-12-21: 'keep going until I say stop' (the full conversion); quest 13001 dagora-guardians TObjNpc; copied from type-clerk"
   }
  ]
 }

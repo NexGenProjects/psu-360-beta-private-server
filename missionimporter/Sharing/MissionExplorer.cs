@@ -1,0 +1,391 @@
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using NpcViewer;
+
+namespace MissionImporter.Sharing
+{
+    /// <summary>
+    /// Mission Explorer Online (added 2026-12-22: 'a list of shared missions with a map image and the creator's 360 profile name'): every
+    /// mission pack this PC has or another Level Editor lists, as a grid of map images. Each shows its name, its creator and what they are to
+    /// this PC (yours / seen before / new / name clash / blocked: Trust), its size, how many editors have it, and the maps it needs with
+    /// whether this PC has them. Download takes it from those editors (checked chunk by chunk, then whole); Import puts a pack on this PC
+    /// into the mission list as Import mission does; Block creator stops their packs being listed, downloaded, imported or shared on; Share
+    /// my mission packs the mission open in the editor (signed as the Xbox 360 profile Xenia signs in). The peer service keeps running when
+    /// this window is closed, until the Level Editor closes.
+    /// </summary>
+    public sealed class MissionExplorer : Form
+    {
+        static readonly Color Bg = Color.FromArgb(24, 25, 31), Card = Color.FromArgb(36, 37, 46), CardSel = Color.FromArgb(52, 60, 86), Text1 = Color.FromArgb(228, 228, 236),
+            Muted = Color.FromArgb(150, 152, 168), Good = Color.FromArgb(110, 210, 130), Warn = Color.FromArgb(240, 190, 80), Bad = Color.FromArgb(240, 95, 85), Info = Color.FromArgb(120, 180, 250);
+
+        public sealed class Item
+        {
+            public SharedPack Pack; public bool Local; public int Holders; public Trust.Status Status;
+            public List<(string Text, bool Have)> Maps = new List<(string, bool)>();
+        }
+
+        readonly PeerService svc;
+        readonly ShareSettings settings;
+        readonly string data;
+        readonly Dictionary<string, PspMaps.Installed> psp;
+        readonly Func<Mission> current;
+        readonly Action<string> import;
+        readonly FlowLayoutPanel grid = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoScroll = true, BackColor = Bg, Padding = new Padding(8) };
+        readonly Label status = new Label { Dock = DockStyle.Fill, ForeColor = Text1, Font = new Font("Segoe UI", 9f), Padding = new Padding(6, 6, 6, 0) };
+        readonly Label progress = new Label { AutoSize = true, ForeColor = Muted, Padding = new Padding(8, 8, 0, 0) };
+        readonly CheckBox internet = new CheckBox { Text = "Share and find missions over the internet too", AutoSize = true, ForeColor = Text1, Padding = new Padding(0, 4, 0, 0) };
+        readonly NumericUpDown cap = new NumericUpDown { Minimum = 16, Maximum = 65536, Increment = 64, Width = 70 };
+        readonly TextBox find = new TextBox { Width = 160, BackColor = Color.FromArgb(30, 31, 38), ForeColor = Text1, BorderStyle = BorderStyle.FixedSingle };
+        readonly Button download, importBtn, block, share, remove;
+        readonly Dictionary<string, Tile> tiles = new Dictionary<string, Tile>();
+        readonly Dictionary<string, Image> images = new Dictionary<string, Image>();
+        readonly Timer timer = new Timer { Interval = 1000 };
+        volatile bool dirty = true;
+        string selected;
+        bool busy;
+
+        public MissionExplorer(PeerService svc, ShareSettings settings, string data, Dictionary<string, PspMaps.Installed> psp, Func<Mission> current, Action<string> import)
+        {
+            this.svc = svc; this.settings = settings; this.data = data; this.psp = psp ?? new Dictionary<string, PspMaps.Installed>(); this.current = current; this.import = import;
+            Text = "Mission Explorer Online";
+            Width = 1180; Height = 800; MinimumSize = new Size(700, 420);
+            StartPosition = FormStartPosition.CenterParent;
+            BackColor = Bg; ForeColor = Text1; Font = new Font("Segoe UI", 9f);
+
+            var top = new Panel { Dock = DockStyle.Top, Height = 104, BackColor = Color.FromArgb(30, 31, 38) };
+            var opts = new FlowLayoutPanel { Dock = DockStyle.Right, Width = 430, FlowDirection = FlowDirection.TopDown, WrapContents = false, Padding = new Padding(4, 6, 4, 0), BackColor = top.BackColor };
+            opts.Controls.Add(internet);
+            var capRow = new FlowLayoutPanel { AutoSize = true, WrapContents = false, Margin = Padding.Empty };
+            capRow.Controls.Add(new Label { Text = "Share up to", AutoSize = true, ForeColor = Text1, Padding = new Padding(0, 4, 0, 0) });
+            capRow.Controls.Add(cap);
+            capRow.Controls.Add(new Label { Text = "MB    Find:", AutoSize = true, ForeColor = Text1, Padding = new Padding(0, 4, 0, 0) });
+            capRow.Controls.Add(find);
+            opts.Controls.Add(capRow);
+            top.Controls.Add(status);
+            top.Controls.Add(opts);
+
+            var bottom = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = 44, Padding = new Padding(6), BackColor = top.BackColor };
+            Button B(string t, Action a, string tip)
+            {
+                var b = new Button { Text = t, AutoSize = true, Height = 30, FlatStyle = FlatStyle.Flat, BackColor = Color.FromArgb(48, 50, 62), ForeColor = Text1, Margin = new Padding(0, 0, 6, 0) };
+                b.FlatAppearance.BorderColor = Color.FromArgb(80, 82, 100);
+                b.Click += (s, e) => a();
+                new ToolTip().SetToolTip(b, tip);
+                bottom.Controls.Add(b);
+                return b;
+            }
+            download = B("Download", Download, "Download the selected mission from the editors that have it (each piece is checked, then the whole pack and its signature).");
+            importBtn = B("Import", Import, "Put the selected mission (downloaded or yours) into the Level Editor's mission list, as Import mission does.");
+            block = B("Block creator", Block, "Stop listing, downloading, importing and sharing on this creator's missions (their key, not just the name).");
+            share = B("Share my mission...", Share, "Pack the mission open in the Level Editor, signed as your Xbox 360 profile, and share it.");
+            remove = B("Remove from this PC", Remove, "Delete the selected pack from this PC: it stops being shared from here.");
+            bottom.Controls.Add(progress);
+
+            Controls.Add(grid);
+            Controls.Add(top);
+            Controls.Add(bottom);
+
+            cap.Value = Math.Max(cap.Minimum, Math.Min(cap.Maximum, settings.CapMB));
+            cap.ValueChanged += (s, e) => { settings.CapMB = (int)cap.Value; svc.Library.CapBytes = (long)settings.CapMB << 20; settings.Save(); dirty = true; };
+            internet.Checked = svc.Internet;
+            internet.CheckedChanged += (s, e) => Internet();
+            find.TextChanged += (s, e) => dirty = true;
+            svc.Changed += OnChanged;
+            timer.Tick += (s, e) => { if (dirty) Rebuild(); };
+            timer.Start();
+            FormClosed += (s, e) => { svc.Changed -= OnChanged; timer.Stop(); foreach (var i in images.Values) i?.Dispose(); };
+            Rebuild();
+        }
+
+        void OnChanged() => dirty = true;
+
+        void Internet()
+        {
+            if (internet.Checked == svc.Internet) return;
+            if (internet.Checked && !settings.Internet)
+            {
+                var r = MessageBox.Show(this, "Over the internet, other Level Editors find yours through BitTorrent's public DHT. That shows this PC's internet " +
+                    "address and the sharing port (" + svc.Port + ") to anyone who looks, as any BitTorrent program does. Nothing else about you is sent: " +
+                    "the missions' listings carry only what each pack says (its name, maps, and its creator's profile name and key).\n\nThe Level Editor also asks your router " +
+                    "(UPnP) to open that port while it's open.\n\nShare over the internet?", Text, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+                if (r != DialogResult.Yes) { internet.Checked = false; return; }
+            }
+            settings.Internet = internet.Checked;
+            settings.Save();
+            svc.SetInternet(internet.Checked);
+            dirty = true;
+        }
+
+        // ---------------- the list
+        List<Item> Items()
+        {
+            var list = new Dictionary<string, Item>();
+            foreach (var p in svc.Library.All) list[p.Id] = new Item { Pack = p, Local = true };
+            foreach (var (p, n) in svc.Listed())
+            {
+                if (list.TryGetValue(p.Id, out var have)) have.Holders = n;
+                else list[p.Id] = new Item { Pack = p, Holders = n };
+            }
+            var trust = Trust.Load();
+            foreach (var it in list.Values)
+            {
+                it.Status = Trust.Of(it.Pack.Creator, it.Pack.Fingerprint);
+                foreach (var m in it.Pack.Manifest.maps ?? new List<MissionFile.MapRef>())
+                {
+                    bool have = !string.IsNullOrEmpty(m.Psp) ? psp.ContainsKey(m.Psp) : data != null && MissionFile.MapPath(data, m.File, out _) != null;
+                    it.Maps.Add((string.IsNullOrEmpty(m.Psp) ? m.File : m.File + " (PSP " + (m.Label ?? m.Psp) + ")", have));
+                }
+            }
+            string q = find.Text.Trim();
+            return list.Values.Where(i => q.Length == 0 || (i.Pack.Manifest.name ?? "").IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0 || (i.Pack.Creator ?? "").IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0)
+                .OrderBy(i => i.Status == Trust.Status.Blocked).ThenByDescending(i => i.Pack.Manifest.created).ToList();
+        }
+
+        Image ImageOf(SharedPack p)
+        {
+            string sha = p.ImageSha;
+            if (sha == null) return null;
+            if (images.TryGetValue(sha, out var img) && img != null) return img;
+            var b = svc.Library.Image(p);
+            if (b == null) return null;
+            try { using (var ms = new MemoryStream(b)) img = new Bitmap(Image.FromStream(ms)); } catch { img = null; }
+            images[sha] = img;
+            return img;
+        }
+
+        void Rebuild()
+        {
+            dirty = false;
+            var items = Items();
+            grid.SuspendLayout();
+            foreach (var id in tiles.Keys.Where(k => !items.Any(i => i.Pack.Id == k)).ToList()) { grid.Controls.Remove(tiles[id]); tiles[id].Dispose(); tiles.Remove(id); }
+            for (int i = 0; i < items.Count; i++)
+            {
+                var it = items[i];
+                if (!tiles.TryGetValue(it.Pack.Id, out var t))
+                {
+                    t = new Tile();
+                    t.Click += (s, e) => Pick(((Tile)s).Item.Pack.Id);
+                    t.DoubleClick += (s, e) => { Pick(((Tile)s).Item.Pack.Id); if (((Tile)s).Item.Local) Import(); else Download(); };
+                    tiles[it.Pack.Id] = t;
+                    grid.Controls.Add(t);
+                }
+                t.Item = it; t.Picture = ImageOf(it.Pack); t.Selected = it.Pack.Id == selected;
+                grid.Controls.SetChildIndex(t, i);
+                t.Invalidate();
+            }
+            grid.ResumeLayout();
+            if (items.Count == 0 && !grid.Controls.OfType<Label>().Any())
+                grid.Controls.Add(new Label { Text = "No missions yet. Press Share my mission to share the one open in the Level Editor; missions other editors share show here as they are found.", AutoSize = true, ForeColor = Muted, Padding = new Padding(8) });
+            if (items.Count > 0) foreach (var l in grid.Controls.OfType<Label>().ToList()) grid.Controls.Remove(l);
+            if (selected != null && !tiles.ContainsKey(selected)) selected = null;
+            var prof = data == null ? null : XeniaProfile.Current(XeniaProfile.GameRoot(data));
+            int lan = svc.Peers.Count(p => p.Lan), net = svc.Peers.Count(p => !p.Lan), shared = svc.Library.Offered().Count;
+            string lanWay = svc.Lan ? "This network: working, " + lan + " editor" + (lan == 1 ? "" : "s") + " found."
+                : svc.LanProblem != null ? "This network: NOT WORKING (" + svc.LanProblem + "). Editors met before are still asked." : "This network: off.";
+            string dhtWay;
+            switch (svc.DhtState)
+            {
+                case PeerService.DhtStates.Off: dhtWay = "Internet (BitTorrent DHT): off. Tick the box to share and find missions beyond this network."; break;
+                case PeerService.DhtStates.Joining: dhtWay = "Internet (BitTorrent DHT): joining... this network works meanwhile."; break;
+                case PeerService.DhtStates.Working: dhtWay = "Internet (BitTorrent DHT): working, " + (svc.Dht?.NodeCount ?? 0) + " nodes, " + net + " editor" + (net == 1 ? "" : "s") + " found. " + svc.UpnpStatus; break;
+                default: dhtWay = "Internet (BitTorrent DHT): CAN'T BE REACHED. Only this network and editors met before are in use (" + net + " answering); the DHT is tried again every 2 minutes."; break;
+            }
+            status.Text = "This PC shares " + shared + " mission" + (shared == 1 ? "" : "s") + " (" + Mb(svc.Library.TotalBytes) + " of " + settings.CapMB + " MB) on port " + svc.Port + ".\n" +
+                lanWay + "\n" + dhtWay + "\n" + (prof == null ? Trust.NoProfile : "Your missions are signed as " + prof.Gamertag + ".");
+            UpdateButtons();
+        }
+
+        static string Mb(long b) => b < 1 << 20 ? (b / 1024.0).ToString("0.#") + " KB" : (b / 1048576.0).ToString("0.##") + " MB";
+
+        void Pick(string id)
+        {
+            selected = id;
+            foreach (var t in tiles.Values) { bool s = t.Item.Pack.Id == id; if (t.Selected != s) { t.Selected = s; t.Invalidate(); } }
+            UpdateButtons();
+        }
+
+        Item Sel => selected != null && tiles.TryGetValue(selected, out var t) ? t.Item : null;
+
+        void UpdateButtons()
+        {
+            var s = Sel;
+            bool blocked = s?.Status == Trust.Status.Blocked;
+            download.Enabled = !busy && s != null && !s.Local && !blocked && s.Holders > 0;
+            importBtn.Enabled = !busy && s != null && s.Local && !blocked && import != null;
+            block.Enabled = s != null && s.Status != Trust.Status.Mine;
+            block.Text = blocked ? "Unblock creator" : "Block creator";
+            share.Enabled = !busy && current != null;
+            remove.Enabled = !busy && s != null && s.Local;
+        }
+
+        // ---------------- buttons
+        async void Download()
+        {
+            var s = Sel;
+            if (s == null || s.Local || busy) return;
+            if (s.Status == Trust.Status.NameClash &&
+                MessageBox.Show(this, "Another key has used the name " + s.Pack.Creator + " before: this may not be the player you know.\n\nDownload it anyway?", Text, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) return;
+            busy = true; UpdateButtons();
+            progress.Text = "Downloading " + s.Pack.Manifest.name + "...";
+            try
+            {
+                var name = s.Pack.Manifest.name;
+                await Task.Run(() => svc.Download(s.Pack.Id, (d, all) => { if (!IsDisposed) BeginInvoke((Action)(() => progress.Text = "Downloading " + name + ": " + (100 * d / Math.Max(1, all)) + "%")); }));
+                progress.Text = "Downloaded " + name + " and checked it. Press Import to put it in your missions.";
+            }
+            catch (Exception e) { progress.Text = "Download failed: " + e.Message; }
+            busy = false;
+            if (!IsDisposed) Rebuild();
+        }
+
+        void Import()
+        {
+            var s = Sel;
+            if (s == null || !s.Local || import == null) return;
+            if (s.Status == Trust.Status.NameClash &&
+                MessageBox.Show(this, "Another key has used the name " + s.Pack.Creator + " before: this may not be the player you know.\n\nImport it anyway?", Text, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) return;
+            import(s.Pack.Path);
+            dirty = true;
+        }
+
+        void Block()
+        {
+            var s = Sel;
+            if (s == null || s.Status == Trust.Status.Mine) return;
+            if (s.Status == Trust.Status.Blocked) { Trust.Block(s.Pack.Fingerprint, false); progress.Text = "Unblocked " + s.Pack.Creator + "."; }
+            else
+            {
+                if (MessageBox.Show(this, "Block " + s.Pack.Creator + " (key " + s.Pack.Fingerprint + ")?\n\nTheir missions are then not downloaded, imported or shared on from this PC. " +
+                    "A blocked key stays blocked whatever name it uses.", Text, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
+                Trust.Block(s.Pack.Fingerprint);
+                progress.Text = "Blocked " + s.Pack.Creator + ".";
+            }
+            Rebuild();
+        }
+
+        void Share()
+        {
+            var m = current?.Invoke();
+            if (m == null) { MessageBox.Show(this, "Open the mission to share in the Level Editor first.", Text); return; }
+            var prof = data == null ? null : XeniaProfile.Current(XeniaProfile.GameRoot(data));
+            if (prof == null) { MessageBox.Show(this, Trust.NoProfile, Text, MessageBoxButtons.OK, MessageBoxIcon.Information); return; }
+            var r = MessageBox.Show(this, "Share \"" + m.Name + "\" as " + prof.Gamertag + "?\n\nYes: with a map image drawn from the mission.\nNo: pick a picture of your own for its map image.",
+                Text, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+            if (r == DialogResult.Cancel) return;
+            try
+            {
+                byte[] image;
+                if (r == DialogResult.No)
+                {
+                    using (var d = new OpenFileDialog { Title = "Map image for " + m.Name, Filter = "Pictures|*.png;*.jpg;*.jpeg;*.bmp;*.gif" })
+                    {
+                        if (d.ShowDialog(this) != DialogResult.OK) return;
+                        image = MapImage.FromPicture(d.FileName);
+                    }
+                }
+                else image = MapImage.Make(m, data);
+                string dir = Path.Combine(svc.Library.Folder, "incoming");
+                Directory.CreateDirectory(dir);
+                string tmp = Path.Combine(dir, "new-" + Guid.NewGuid().ToString("N") + ".psumission");
+                MissionPack.Write(m, tmp, data, psp, Application.ProductVersion, image, prof);
+                MissionPack.Open(tmp);
+                var p = svc.Library.Add(tmp);
+                if (svc.Library.TotalBytes > svc.Library.CapBytes) progress.Text = "Shared, but this PC now shares more than " + settings.CapMB + " MB: raise the limit or remove a mission.";
+                else progress.Text = "Sharing " + m.Name + " (" + Mb(p.Size) + ").";
+                selected = p.Id;
+                Rebuild();
+            }
+            catch (Exception e) { MessageBox.Show(this, "The mission couldn't be shared: " + e.Message, Text); }
+        }
+
+        void Remove()
+        {
+            var s = Sel;
+            if (s == null || !s.Local) return;
+            if (MessageBox.Show(this, "Remove " + s.Pack.Manifest.name + " from this PC? It stops being shared from here (missions already imported stay in your list).", Text, MessageBoxButtons.YesNo) != DialogResult.Yes) return;
+            if (!svc.Library.Remove(s.Pack.Id)) progress.Text = "It couldn't be removed (is it open somewhere?).";
+            Rebuild();
+        }
+
+        /// <summary>Draws the window to a picture, for checking (--share-shot).</summary>
+        public void Shot(string path)
+        {
+            Rebuild();
+            if (tiles.Count > 0) Pick(tiles.Keys.First());
+            Application.DoEvents();
+            using (var bmp = new Bitmap(Width, Height)) { DrawToBitmap(bmp, new Rectangle(0, 0, Width, Height)); bmp.Save(path); }
+        }
+
+        // ---------------- one mission
+        sealed class Tile : Control
+        {
+            public Item Item; public Image Picture; public bool Selected;
+            static readonly Font Mono = new Font("Consolas", 8f);
+            public Tile()
+            {
+                SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
+                Size = new Size(300, 318); Margin = new Padding(6); Cursor = Cursors.Hand;
+            }
+
+            protected override void OnPaint(PaintEventArgs e)
+            {
+                var g = e.Graphics;
+                g.SmoothingMode = SmoothingMode.AntiAlias;
+                g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
+                g.Clear(Bg);
+                using (var b = new SolidBrush(Selected ? CardSel : Card)) g.FillRectangle(b, 0, 0, Width, Height);
+                if (Selected) using (var pen = new Pen(Info, 2)) g.DrawRectangle(pen, 1, 1, Width - 2, Height - 2);
+                if (Item == null) return;
+                var p = Item.Pack;
+                var pic = new Rectangle(6, 6, 288, 162);
+                if (Picture != null) g.DrawImage(Picture, pic);
+                else
+                {
+                    using (var b = new SolidBrush(Color.FromArgb(20, 22, 30))) g.FillRectangle(b, pic);
+                    TextRenderer.DrawText(g, "map image coming", Font, pic, Muted, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+                }
+                if (Item.Status == Trust.Status.Blocked) using (var b = new SolidBrush(Color.FromArgb(170, 20, 20, 24))) g.FillRectangle(b, pic);
+                int y = 172;
+                using (var f = new Font("Segoe UI", 10.5f, FontStyle.Bold))
+                    TextRenderer.DrawText(g, p.Manifest.name, f, new Rectangle(6, y, 288, 20), Text1, TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
+                y += 21;
+                Color tc = Item.Status == Trust.Status.Mine ? Good : Item.Status == Trust.Status.Known ? Info : Item.Status == Trust.Status.New ? Warn : Bad;
+                string who = Item.Status == Trust.Status.Mine ? "yours" : Item.Status == Trust.Status.Known ? "seen before" : Item.Status == Trust.Status.New ? "new creator"
+                    : Item.Status == Trust.Status.NameClash ? "NAME CLASH: another key used this name" : "blocked";
+                TextRenderer.DrawText(g, "by " + p.Creator + "  ", Font, new Point(6, y), Text1, TextFormatFlags.NoPrefix);
+                int w = TextRenderer.MeasureText(g, "by " + p.Creator + "  ", Font, Size.Empty, TextFormatFlags.NoPrefix).Width;
+                TextRenderer.DrawText(g, who, Font, new Rectangle(6 + w, y, 288 - w, 18), tc, TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
+                y += 18;
+                TextRenderer.DrawText(g, "key " + p.Fingerprint, Mono, new Point(6, y), Muted, TextFormatFlags.NoPrefix);
+                y += 16;
+                int models = p.Manifest.entries.Count(x => x.name.StartsWith("models/"));
+                string where = Item.Local ? "on this PC" + (Item.Holders > 0 ? ", " + Item.Holders + " other editor" + (Item.Holders == 1 ? "" : "s") : "") : Item.Holders + " editor" + (Item.Holders == 1 ? " has" : "s have") + " it";
+                TextRenderer.DrawText(g, Mb(p.Size) + "  ·  " + p.Manifest.blocks + " block" + (p.Manifest.blocks == 1 ? "" : "s") + (models > 0 ? ", " + models + " model" + (models == 1 ? "" : "s") : "") + "  ·  " + where,
+                    Font, new Rectangle(6, y, 288, 18), Item.Local ? Good : Text1, TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
+                y += 19;
+                int miss = Item.Maps.Count(m => !m.Have);
+                string maps = Item.Maps.Count == 0 ? "Maps: none named" : miss == 0 ? "Maps: all " + Item.Maps.Count + " on this PC" : "Maps: " + miss + " of " + Item.Maps.Count + " missing";
+                TextRenderer.DrawText(g, maps, Font, new Point(6, y), miss == 0 ? Good : Warn, TextFormatFlags.NoPrefix);
+                y += 17;
+                using (var small = new Font("Segoe UI", 7.5f))
+                {
+                    // the missing ones first
+                    var shown = Item.Maps.OrderBy(m => m.Have).Take(miss == 0 ? 2 : 3).ToList();
+                    foreach (var m in shown)
+                    {
+                        TextRenderer.DrawText(g, (m.Have ? "✓ " : "✗ ") + m.Text, small, new Rectangle(12, y, 282, 14), m.Have ? Muted : Warn, TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
+                        y += 14;
+                    }
+                    if (Item.Maps.Count > shown.Count) TextRenderer.DrawText(g, "and " + (Item.Maps.Count - shown.Count) + " more", small, new Point(12, y), Muted, TextFormatFlags.NoPrefix);
+                }
+            }
+        }
+    }
+}

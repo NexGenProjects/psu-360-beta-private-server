@@ -21,6 +21,12 @@ namespace GameLauncher
     {
         public const string BackupFolder = "Server content backup", TakenFile = "taken.json";
 
+        /// <summary>A map copy the host's server made for Level Editor models (server CustomModelMaps, listed as "custom-map:" + its file; added 2026-12-22):
+        /// taken only as a file of that form, and only where this PC has no map of that name or has one a host gave it, so a player's own map is never
+        /// replaced. Hosting again takes the copies away (the hosting server makes its own).</summary>
+        public const string CustomMapId = "custom-map:";
+        static readonly System.Text.RegularExpressions.Regex CustomMapFile = new System.Text.RegularExpressions.Regex(@"^Scene2?[/\\]xf_sn_[a-z]{2}\d{4}_00\.nbl$");
+
         /// <summary>What was taken from a host in a folder: file -> the host's SHA-256 ("aside": a patch of ours put aside), so hosting again can put the
         /// player's own back (only files still as the host had them: anything changed here since stays).</summary>
         static Dictionary<string, string> Taken(string backupDir)
@@ -53,6 +59,7 @@ namespace GameLauncher
                     try
                     {
                         if (kv.Value == "aside") { if (!File.Exists(target) && File.Exists(backup)) { File.Copy(backup, target); back++; } continue; }
+                        if (CustomMapFile.IsMatch(kv.Key) && !File.Exists(backup)) { if (File.Exists(target) && Sha(target) == kv.Value) { File.Delete(target); back++; } continue; }      // a host's model map copy (added 2026-12-22)
                         if (File.Exists(target) && File.Exists(backup) && Sha(target) == kv.Value) { File.Copy(backup, target, true); back++; }
                     }
                     catch (Exception) { }
@@ -108,7 +115,11 @@ namespace GameLauncher
             {
                 string id = r.TryGetValue("id", out var i) ? i as string : null;
                 var mine = Systems.ContentFiles.FirstOrDefault(f => f.Id == id);
+                bool custom = mine.Id == null && id != null && id.StartsWith(CustomMapId) && r.TryGetValue("file", out var cf) && cf is string cfs && CustomMapFile.IsMatch(cfs);
+                if (custom) mine = (id, "DATA", ((string)r["file"]).Replace('/', Path.DirectorySeparatorChar));      // a map copy carrying Level Editor models (added 2026-12-22)
                 if (mine.Id == null) { say("content: skipped " + id + " (this launcher doesn't share that file)"); continue; }      // only our own sheet's files
+                if (!custom && mine.File.IndexOf('/') >= 0) mine = (mine.Id, mine.Place, mine.File.Replace('/', Path.DirectorySeparatorChar));      // a file in a DATA sub-folder (Object/xf_obj_npc.afs; preflight allows no .. or absolute path; added 2026-12-22)
+                if (Path.IsPathRooted(mine.File) || mine.File.Contains("..")) { say("content: skipped " + id + " (not a file inside the game's folders)"); continue; }      // added 2026-12-22
                 string want = r.TryGetValue("sha256", out var h) ? (h as string ?? "").ToLowerInvariant() : "";
                 string dir = mine.Place == "patches" ? Path.Combine(gameDir, "patches") : data;
                 if (dir == null) { say("content: the game's DATA folder wasn't found"); failed++; continue; }
@@ -117,6 +128,7 @@ namespace GameLauncher
                 try
                 {
                     bool have = File.Exists(target);
+                    if (custom && have && !taken.ContainsKey(mine.File)) { say("content: skipped " + mine.File + " (this PC has its own map of that name)"); continue; }
                     if (want.Length != 64)      // the host hasn't this file: a patch of ours is put aside (game data stays)
                     {
                         if (have && mine.Place == "patches")
@@ -131,6 +143,7 @@ namespace GameLauncher
                     }
                     if (have && Sha(target) == want) { same++; continue; }
                     Directory.CreateDirectory(backupDir);
+                    Directory.CreateDirectory(Path.GetDirectoryName(backup)); Directory.CreateDirectory(Path.GetDirectoryName(target));      // a sub-folder file's folders (added 2026-12-22)
                     if (have && !taken.ContainsKey(mine.File)) File.Copy(target, backup, true);      // the player's own copy (not one a host gave)
                     byte[] bytes;
                     if (File.Exists(backup) && Sha(backup) == want) { bytes = File.ReadAllBytes(backup); fromBackup++; }
@@ -146,7 +159,7 @@ namespace GameLauncher
                     File.WriteAllBytes(fresh, bytes);
                     if (have) File.Delete(target);
                     File.Move(fresh, target);
-                    if (have || File.Exists(backup)) taken[mine.File] = want;
+                    if (have || File.Exists(backup) || custom) taken[mine.File] = want;
                     say("content: " + mine.File + " is now the host's");
                 }
                 catch (Exception e) { say("content: " + mine.File + " couldn't be taken (" + e.Message + ")"); failed++; }

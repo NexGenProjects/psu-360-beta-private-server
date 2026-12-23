@@ -42,6 +42,7 @@ cp "memoryprofiler/bin/Release/net48/Memory Profiler.exe" dist/pkg/dev/
 # Phantasy Star Portable), in the 360's package form, never writing over the game's own files (sheets/dlc_import.json, built in)
 (cd dlcimporter && dotnet build -c Release 2>&1 | grep -E " error |Build succeeded")
 cp "dlcimporter/bin/Release/net48/DLC Importer.exe" dist/pkg/dev/
+cp "dlcimporter/Import PSU Full Game Maps.bat" dist/pkg/dev/      # one click: the 360 full game's maps (added 2026-12-21)
 # the Game Launcher (creator 2026-11-12), installed into the game folder itself: start server / play / join, and the gear's settings.
 # Client only: it starts the server exe as it is and writes only the player's own emulator, console and patch files.
 (cd gamelauncher && dotnet build -c Release 2>&1 | grep -E " error |Build succeeded")

@@ -6471,6 +6471,1574 @@
    ],
    "source": "itemTechParam_06Dark.ynr kind 5, 3 tiers of 10 levels; name from the disk 06060500",
    "wiki": "none: technics use the game's own numbers"
+  },
+  {
+   "id": "art-0201",
+   "code": "04020100",
+   "disk": "04020100",
+   "category": "skill",
+   "name": "Ikk Hikk",
+   "family": 2,
+   "kind": 1,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 202,
+   "accuracy_percent": 55,
+   "pp_cost": 9,
+   "exp": 36,
+   "tiers": [
+    {
+     "head": "030303100900000100000105",
+     "exp": 36,
+     "exp_step": 0,
+     "attack": 202,
+     "attack_growth": 2,
+     "accuracy": 55,
+     "accuracy_growth": 2,
+     "pairs": "2aab2aab1a502aab1a502aab"
+    },
+    {
+     "head": "030303100909000102000205",
+     "exp": 108,
+     "exp_step": 0,
+     "attack": 222,
+     "attack_growth": 2,
+     "accuracy": 78,
+     "accuracy_growth": 1,
+     "pairs": "2aab2aab2aab2aab1a502aab"
+    },
+    {
+     "head": "030303100909090102020305",
+     "exp": 276,
+     "exp_step": 0,
+     "attack": 242,
+     "attack_growth": 2,
+     "accuracy": 92,
+     "accuracy_growth": 1,
+     "pairs": "2aab2aab2aab2aab2aab2aab"
+    }
+   ],
+   "wiki": "none: the AOTI add-on's own numbers (its itemSkillParam rows)",
+   "source": "AOTI 360 itemSkillParam_02Knuckle.ynr kind 1, 3 tiers of 10 levels; ItemAbilityText group 1 line 1; tools/pc_items.py"
+  },
+  {
+   "id": "art-0401",
+   "code": "04040100",
+   "disk": "04040100",
+   "category": "skill",
+   "name": "Absolute Dance",
+   "family": 4,
+   "kind": 1,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 176,
+   "accuracy_percent": 52,
+   "pp_cost": 9,
+   "exp": 52,
+   "tiers": [
+    {
+     "head": "030303100900000200000105",
+     "exp": 52,
+     "exp_step": 0,
+     "attack": 176,
+     "attack_growth": 1,
+     "accuracy": 52,
+     "accuracy_growth": 2,
+     "pairs": "2aab2aab2aab2aab2aab2aab"
+    },
+    {
+     "head": "030303100909000202000205",
+     "exp": 156,
+     "exp_step": 0,
+     "attack": 186,
+     "attack_growth": 1,
+     "accuracy": 75,
+     "accuracy_growth": 1,
+     "pairs": "2aab2aab2aab2aab2aab2aab"
+    },
+    {
+     "head": "030303100909090202020305",
+     "exp": 416,
+     "exp_step": 0,
+     "attack": 196,
+     "attack_growth": 1,
+     "accuracy": 89,
+     "accuracy_growth": 1,
+     "pairs": "2aab2aab2aab2aab7f4a2aab"
+    }
+   ],
+   "wiki": "none: the AOTI add-on's own numbers (its itemSkillParam rows)",
+   "source": "AOTI 360 itemSkillParam_04DSaber.ynr kind 1, 3 tiers of 10 levels; ItemAbilityText group 3 line 1; tools/pc_items.py"
+  },
+  {
+   "id": "art-0602",
+   "code": "04060200",
+   "disk": "04060200",
+   "category": "skill",
+   "name": "Cross Hurricane",
+   "family": 6,
+   "kind": 2,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 152,
+   "accuracy_percent": 45,
+   "pp_cost": 10,
+   "exp": 52,
+   "tiers": [
+    {
+     "head": "040404100a00000200000105",
+     "exp": 52,
+     "exp_step": 0,
+     "attack": 152,
+     "attack_growth": 2,
+     "accuracy": 45,
+     "accuracy_growth": 2,
+     "pairs": "38e42e39238e2aab238e2aab"
+    },
+    {
+     "head": "040404100a0a000202000205",
+     "exp": 156,
+     "exp_step": 0,
+     "attack": 171,
+     "attack_growth": 1,
+     "accuracy": 68,
+     "accuracy_growth": 2,
+     "pairs": "38e42e3938e42e39238e2aab"
+    },
+    {
+     "head": "040404100a0a0a0202020305",
+     "exp": 416,
+     "exp_step": 0,
+     "attack": 181,
+     "attack_growth": 1,
+     "accuracy": 90,
+     "accuracy_growth": 2,
+     "pairs": "38e42e3938e42e3938e42e39"
+    }
+   ],
+   "wiki": "none: the AOTI add-on's own numbers (its itemSkillParam rows)",
+   "source": "AOTI 360 itemSkillParam_06TSaber.ynr kind 2, 3 tiers of 10 levels; ItemAbilityText group 5 line 2; tools/pc_items.py"
+  },
+  {
+   "id": "art-0701",
+   "code": "04070100",
+   "disk": "04070100",
+   "category": "skill",
+   "name": "Renga Chujin-shou",
+   "family": 7,
+   "kind": 1,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 132,
+   "accuracy_percent": 56,
+   "pp_cost": 9,
+   "exp": 56,
+   "tiers": [
+    {
+     "head": "030303100900000200000105",
+     "exp": 56,
+     "exp_step": 0,
+     "attack": 132,
+     "attack_growth": 2,
+     "accuracy": 56,
+     "accuracy_growth": 2,
+     "pairs": "3c723c721a502aab1a502aab"
+    },
+    {
+     "head": "030303100909000202000205",
+     "exp": 168,
+     "exp_step": 0,
+     "attack": 151,
+     "attack_growth": 1,
+     "accuracy": 79,
+     "accuracy_growth": 1,
+     "pairs": "3c723c723c723c721a502aab"
+    },
+    {
+     "head": "030303100909090202020305",
+     "exp": 448,
+     "exp_step": 0,
+     "attack": 160,
+     "attack_growth": 0,
+     "accuracy": 93,
+     "accuracy_growth": 1,
+     "pairs": "3c723c723c723c723c723c72"
+    }
+   ],
+   "wiki": "none: the AOTI add-on's own numbers (its itemSkillParam rows)",
+   "source": "AOTI 360 itemSkillParam_07TDagger.ynr kind 1, 3 tiers of 10 levels; ItemAbilityText group 6 line 1; tools/pc_items.py"
+  },
+  {
+   "id": "art-0802",
+   "code": "04080200",
+   "disk": "04080200",
+   "category": "skill",
+   "name": "Chuei Jitotsushin",
+   "family": 8,
+   "kind": 2,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 151,
+   "accuracy_percent": 42,
+   "pp_cost": 10,
+   "exp": 52,
+   "tiers": [
+    {
+     "head": "040404100a00000200000105",
+     "exp": 52,
+     "exp_step": 0,
+     "attack": 151,
+     "attack_growth": 1,
+     "accuracy": 42,
+     "accuracy_growth": 2,
+     "pairs": "238e3c72238e3c72238e3c72"
+    },
+    {
+     "head": "040404100a0a000202000205",
+     "exp": 156,
+     "exp_step": 0,
+     "attack": 161,
+     "attack_growth": 1,
+     "accuracy": 65,
+     "accuracy_growth": 2,
+     "pairs": "238e3c72238e3c72238e3c72"
+    },
+    {
+     "head": "040404100a0a0a0202010305",
+     "exp": 416,
+     "exp_step": 0,
+     "attack": 171,
+     "attack_growth": 1,
+     "accuracy": 87,
+     "accuracy_growth": 2,
+     "pairs": "238e3c72238e3c7255553c72"
+    }
+   ],
+   "wiki": "none: the AOTI add-on's own numbers (its itemSkillParam rows)",
+   "source": "AOTI 360 itemSkillParam_08TClaw.ynr kind 2, 3 tiers of 10 levels; ItemAbilityText group 7 line 2; tools/pc_items.py"
+  },
+  {
+   "id": "art-0b04",
+   "code": "040b0400",
+   "disk": "040b0400",
+   "category": "skill",
+   "name": "Bukuu Saien-zan",
+   "family": 11,
+   "kind": 4,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 137,
+   "accuracy_percent": 40,
+   "pp_cost": 10,
+   "exp": 52,
+   "tiers": [
+    {
+     "head": "030303100a00000200000105",
+     "exp": 52,
+     "exp_step": 0,
+     "attack": 137,
+     "attack_growth": 2,
+     "accuracy": 40,
+     "accuracy_growth": 1,
+     "pairs": "7c723c721dde3c721dde3c72"
+    },
+    {
+     "head": "030303100a0a000203000205",
+     "exp": 156,
+     "exp_step": 0,
+     "attack": 157,
+     "attack_growth": 2,
+     "accuracy": 54,
+     "accuracy_growth": 2,
+     "pairs": "7c723c727c723c721dde3c72"
+    },
+    {
+     "head": "030303100a0a000203000205",
+     "exp": 416,
+     "exp_step": 0,
+     "attack": 186,
+     "attack_growth": 1,
+     "accuracy": 76,
+     "accuracy_growth": 2,
+     "pairs": "7c723c727c723c721dde3c72"
+    }
+   ],
+   "wiki": "none: the AOTI add-on's own numbers (its itemSkillParam rows)",
+   "source": "AOTI 360 itemSkillParam_11Claw.ynr kind 4, 3 tiers of 10 levels; ItemAbilityText group 10 line 4; tools/pc_items.py"
+  },
+  {
+   "id": "art-0c00",
+   "code": "040c0000",
+   "disk": "040c0000",
+   "category": "skill",
+   "name": "Vivi Danga",
+   "family": 12,
+   "kind": 0,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 106,
+   "accuracy_percent": 32,
+   "pp_cost": 7,
+   "exp": 36,
+   "tiers": [
+    {
+     "head": "030303000700000400000105",
+     "exp": 36,
+     "exp_step": 0,
+     "attack": 106,
+     "attack_growth": 1,
+     "accuracy": 32,
+     "accuracy_growth": 1,
+     "pairs": "7c72238e7c72238e7c72238e"
+    },
+    {
+     "head": "030303000707000405000205",
+     "exp": 108,
+     "exp_step": 0,
+     "attack": 116,
+     "attack_growth": 1,
+     "accuracy": 44,
+     "accuracy_growth": 1,
+     "pairs": "7c72238e7c72238e7c72238e"
+    },
+    {
+     "head": "030303100707000405000205",
+     "exp": 276,
+     "exp_step": 0,
+     "attack": 126,
+     "attack_growth": 1,
+     "accuracy": 56,
+     "accuracy_growth": 1,
+     "pairs": "7c72238e7c72238e7c72238e"
+    }
+   ],
+   "wiki": "none: the AOTI add-on's own numbers (its itemSkillParam rows)",
+   "source": "AOTI 360 itemSkillParam_12Whip.ynr kind 0, 3 tiers of 10 levels; ItemAbilityText group 11 line 0; tools/pc_items.py"
+  },
+  {
+   "id": "art-0c04",
+   "code": "040c0400",
+   "disk": "040c0400",
+   "category": "skill",
+   "name": "Visshi Grudda",
+   "family": 12,
+   "kind": 4,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 101,
+   "accuracy_percent": 28,
+   "pp_cost": 9,
+   "exp": 36,
+   "tiers": [
+    {
+     "head": "030303000900000500000105",
+     "exp": 36,
+     "exp_step": 0,
+     "attack": 101,
+     "attack_growth": 1,
+     "accuracy": 28,
+     "accuracy_growth": 1,
+     "pairs": "7c72238e7c72238e7c72238e"
+    },
+    {
+     "head": "030303000909000505000205",
+     "exp": 108,
+     "exp_step": 0,
+     "attack": 111,
+     "attack_growth": 1,
+     "accuracy": 40,
+     "accuracy_growth": 1,
+     "pairs": "7c72238e7c72238e7c72238e"
+    },
+    {
+     "head": "030303100909000505000205",
+     "exp": 276,
+     "exp_step": 0,
+     "attack": 121,
+     "attack_growth": 1,
+     "accuracy": 52,
+     "accuracy_growth": 1,
+     "pairs": "7c72238e7c72238e7c72238e"
+    }
+   ],
+   "wiki": "none: the AOTI add-on's own numbers (its itemSkillParam rows)",
+   "source": "AOTI 360 itemSkillParam_12Whip.ynr kind 4, 3 tiers of 10 levels; ItemAbilityText group 11 line 4; tools/pc_items.py"
+  },
+  {
+   "id": "art-0d00",
+   "code": "040d0000",
+   "disk": "040d0000",
+   "category": "skill",
+   "name": "Choutou Kantsu-jin",
+   "family": 13,
+   "kind": 0,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 146,
+   "accuracy_percent": 43,
+   "pp_cost": 8,
+   "exp": 36,
+   "tiers": [
+    {
+     "head": "030303100800000100000105",
+     "exp": 36,
+     "exp_step": 0,
+     "attack": 146,
+     "attack_growth": 1,
+     "accuracy": 43,
+     "accuracy_growth": 1,
+     "pairs": "2aab238e2aab238e2aab238e"
+    },
+    {
+     "head": "030303100808000101000205",
+     "exp": 108,
+     "exp_step": 0,
+     "attack": 156,
+     "attack_growth": 1,
+     "accuracy": 53,
+     "accuracy_growth": 1,
+     "pairs": "2aab238e2aab238e2aab238e"
+    },
+    {
+     "head": "030303100808000101000205",
+     "exp": 276,
+     "exp_step": 0,
+     "attack": 166,
+     "attack_growth": 1,
+     "accuracy": 63,
+     "accuracy_growth": 1,
+     "pairs": "2aab238e2aab238e2aab238e"
+    }
+   ],
+   "wiki": "none: the AOTI add-on's own numbers (its itemSkillParam rows)",
+   "source": "AOTI 360 itemSkillParam_13Slicer.ynr kind 0, 3 tiers of 10 levels; ItemAbilityText group 12 line 0; tools/pc_items.py"
+  },
+  {
+   "id": "art-0d01",
+   "code": "040d0100",
+   "disk": "040d0100",
+   "category": "skill",
+   "name": "Chikki Kyoren-jin",
+   "family": 13,
+   "kind": 1,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 161,
+   "accuracy_percent": 48,
+   "pp_cost": 9,
+   "exp": 36,
+   "tiers": [
+    {
+     "head": "030303100900000100000105",
+     "exp": 36,
+     "exp_step": 0,
+     "attack": 161,
+     "attack_growth": 1,
+     "accuracy": 48,
+     "accuracy_growth": 1,
+     "pairs": "2aab238e2aab238e2aab238e"
+    },
+    {
+     "head": "030303100909000101000205",
+     "exp": 108,
+     "exp_step": 0,
+     "attack": 171,
+     "attack_growth": 1,
+     "accuracy": 58,
+     "accuracy_growth": 1,
+     "pairs": "2aab238e2aab238e2aab238e"
+    },
+    {
+     "head": "030303100909000101000205",
+     "exp": 276,
+     "exp_step": 0,
+     "attack": 181,
+     "attack_growth": 1,
+     "accuracy": 68,
+     "accuracy_growth": 1,
+     "pairs": "2aab238e2aab238e2aab238e"
+    }
+   ],
+   "wiki": "none: the AOTI add-on's own numbers (its itemSkillParam rows)",
+   "source": "AOTI 360 itemSkillParam_13Slicer.ynr kind 1, 3 tiers of 10 levels; ItemAbilityText group 12 line 1; tools/pc_items.py"
+  },
+  {
+   "id": "bullet-0e07",
+   "code": "050e0700",
+   "disk": "05010600",
+   "category": "bullet",
+   "name": "Killer Shot",
+   "family": 14,
+   "kind": 7,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 52,
+   "pp_cost": 6,
+   "exp": 28,
+   "tiers": [
+    {
+     "head": "080004000601070a01020b01",
+     "pairs": "00001900003209d804440889",
+     "exp": 28,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 52,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "080008000801071401020b02",
+     "pairs": "00001a9000320a1e04440889",
+     "exp": 78,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 72,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "08000c000a01071e01030b03",
+     "pairs": "00001c2000320a6404440889",
+     "exp": 134,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 82,
+     "accuracy_growth": 0
+    }
+   ],
+   "wiki": "none: bullets use the game's own numbers",
+   "source": "itemBulletParam_14Rifle.ynr kind 7, 3 tiers of 10 levels; name ItemAbilityText group 13 line 6; disk from AOTI/PC item00ValueData (added 2026-12-22); tools/pc_items.py"
+  },
+  {
+   "id": "bullet-0f07",
+   "code": "050f0700",
+   "disk": "05020600",
+   "category": "bullet",
+   "name": "Barada Chamga",
+   "family": 15,
+   "kind": 7,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 41,
+   "pp_cost": 8,
+   "exp": 84,
+   "tiers": [
+    {
+     "head": "060004000802070a01020a01",
+     "pairs": "030017d40037058c149f0aab",
+     "exp": 84,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 41,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "060004000b02071401020a01",
+     "pairs": "04001964003705be1e940aab",
+     "exp": 234,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 61,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "060004000e02071e01020a02",
+     "pairs": "05001af4003705f024fa0aab",
+     "exp": 402,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 71,
+     "accuracy_growth": 0
+    }
+   ],
+   "wiki": "none: bullets use the game's own numbers",
+   "source": "itemBulletParam_15Shotgun.ynr kind 7, 3 tiers of 10 levels; name ItemAbilityText group 14 line 6; disk from AOTI/PC item00ValueData (added 2026-12-22); tools/pc_items.py"
+  },
+  {
+   "id": "bullet-1007",
+   "code": "05100700",
+   "disk": "05030600",
+   "category": "bullet",
+   "name": "Chousei-sou",
+   "family": 16,
+   "kind": 7,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 50,
+   "pp_cost": 10,
+   "exp": 42,
+   "tiers": [
+    {
+     "head": "0a0002000a02070f01020000",
+     "pairs": "0000206c003c09c404440889",
+     "exp": 42,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 50,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "0b0003000e02071901020000",
+     "pairs": "000021fc003c0a0004440889",
+     "exp": 117,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 70,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "0c0004001202072301030000",
+     "pairs": "0000251c003c0a3204440889",
+     "exp": 206,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 80,
+     "accuracy_growth": 0
+    }
+   ],
+   "wiki": "none: bullets use the game's own numbers",
+   "source": "itemBulletParam_16Bow.ynr kind 7, 3 tiers of 10 levels; name ItemAbilityText group 15 line 6; disk from AOTI/PC item00ValueData (added 2026-12-22); tools/pc_items.py"
+  },
+  {
+   "id": "bullet-1101",
+   "code": "05110100",
+   "disk": "05040000",
+   "category": "bullet",
+   "name": "Boma Banga",
+   "family": 17,
+   "kind": 1,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 110,
+   "accuracy_percent": 40,
+   "pp_cost": 12,
+   "exp": 84,
+   "tiers": [
+    {
+     "head": "07000a000c04010a01030101",
+     "pairs": "0000007d015e05146aab238e",
+     "exp": 84,
+     "exp_step": 0,
+     "attack": 110,
+     "attack_growth": 1,
+     "accuracy": 40,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "07000a000f05011401030102",
+     "pairs": "0000007d015e05146aab238e",
+     "exp": 234,
+     "exp_step": 0,
+     "attack": 125,
+     "attack_growth": 1,
+     "accuracy": 60,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "0a000f001206011e01050103",
+     "pairs": "0000007d015e05146aab238e",
+     "exp": 402,
+     "exp_step": 0,
+     "attack": 140,
+     "attack_growth": 1,
+     "accuracy": 70,
+     "accuracy_growth": 0
+    }
+   ],
+   "wiki": "none: bullets use the game's own numbers",
+   "source": "itemBulletParam_17Grenade.ynr kind 1, 3 tiers of 10 levels; name ItemAbilityText group 16 line 0; disk from AOTI/PC item00ValueData (added 2026-12-22); tools/pc_items.py"
+  },
+  {
+   "id": "bullet-1102",
+   "code": "05110200",
+   "disk": "05040100",
+   "category": "bullet",
+   "name": "Boma Riga",
+   "family": 17,
+   "kind": 2,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 40,
+   "pp_cost": 14,
+   "exp": 84,
+   "tiers": [
+    {
+     "head": "07000a000e04020a01030601",
+     "pairs": "0000007d015e05146aab238e",
+     "exp": 84,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 40,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "07000a001105021401030602",
+     "pairs": "0000007d015e05146aab238e",
+     "exp": 234,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 60,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "0a000f001406021e01050603",
+     "pairs": "0000007d015e05146aab238e",
+     "exp": 402,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 70,
+     "accuracy_growth": 0
+    }
+   ],
+   "wiki": "none: bullets use the game's own numbers",
+   "source": "itemBulletParam_17Grenade.ynr kind 2, 3 tiers of 10 levels; name ItemAbilityText group 16 line 1; disk from AOTI/PC item00ValueData (added 2026-12-22); tools/pc_items.py"
+  },
+  {
+   "id": "bullet-1103",
+   "code": "05110300",
+   "disk": "05040200",
+   "category": "bullet",
+   "name": "Boma Inga",
+   "family": 17,
+   "kind": 3,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 40,
+   "pp_cost": 14,
+   "exp": 84,
+   "tiers": [
+    {
+     "head": "07000a000e04030a01030401",
+     "pairs": "0000007d015e05146aab238e",
+     "exp": 84,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 40,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "07000a001105031401030402",
+     "pairs": "0000007d015e05146aab238e",
+     "exp": 234,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 60,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "0a000f001406031e01050403",
+     "pairs": "0000007d015e05146aab238e",
+     "exp": 402,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 70,
+     "accuracy_growth": 0
+    }
+   ],
+   "wiki": "none: bullets use the game's own numbers",
+   "source": "itemBulletParam_17Grenade.ynr kind 3, 3 tiers of 10 levels; name ItemAbilityText group 16 line 2; disk from AOTI/PC item00ValueData (added 2026-12-22); tools/pc_items.py"
+  },
+  {
+   "id": "bullet-1104",
+   "code": "05110400",
+   "disk": "05040300",
+   "category": "bullet",
+   "name": "Boma Diga",
+   "family": 17,
+   "kind": 4,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 110,
+   "accuracy_percent": 40,
+   "pp_cost": 12,
+   "exp": 84,
+   "tiers": [
+    {
+     "head": "07000a000c04040a01030501",
+     "pairs": "0000007d015e05146aab238e",
+     "exp": 84,
+     "exp_step": 0,
+     "attack": 110,
+     "attack_growth": 1,
+     "accuracy": 40,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "07000a000f05041401030502",
+     "pairs": "0000007d015e05146aab238e",
+     "exp": 234,
+     "exp_step": 0,
+     "attack": 125,
+     "attack_growth": 1,
+     "accuracy": 60,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "0a000f001206041e01050503",
+     "pairs": "0000007d015e05146aab238e",
+     "exp": 402,
+     "exp_step": 0,
+     "attack": 140,
+     "attack_growth": 1,
+     "accuracy": 70,
+     "accuracy_growth": 0
+    }
+   ],
+   "wiki": "none: bullets use the game's own numbers",
+   "source": "itemBulletParam_17Grenade.ynr kind 4, 3 tiers of 10 levels; name ItemAbilityText group 16 line 3; disk from AOTI/PC item00ValueData (added 2026-12-22); tools/pc_items.py"
+  },
+  {
+   "id": "bullet-1105",
+   "code": "05110500",
+   "disk": "05040400",
+   "category": "bullet",
+   "name": "Boma Yoga",
+   "family": 17,
+   "kind": 5,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 40,
+   "pp_cost": 14,
+   "exp": 84,
+   "tiers": [
+    {
+     "head": "07000a000e04050a01030901",
+     "pairs": "0000007d015e05146aab238e",
+     "exp": 84,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 40,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "07000a001105051401030901",
+     "pairs": "0000007d015e05146aab238e",
+     "exp": 234,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 60,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "0a000f001406051e01050902",
+     "pairs": "0000007d015e05146aab238e",
+     "exp": 402,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 70,
+     "accuracy_growth": 0
+    }
+   ],
+   "wiki": "none: bullets use the game's own numbers",
+   "source": "itemBulletParam_17Grenade.ynr kind 5, 3 tiers of 10 levels; name ItemAbilityText group 16 line 4; disk from AOTI/PC item00ValueData (added 2026-12-22); tools/pc_items.py"
+  },
+  {
+   "id": "bullet-1106",
+   "code": "05110600",
+   "disk": "05040500",
+   "category": "bullet",
+   "name": "Boma Megiga",
+   "family": 17,
+   "kind": 6,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 110,
+   "accuracy_percent": 40,
+   "pp_cost": 14,
+   "exp": 84,
+   "tiers": [
+    {
+     "head": "07000a000e04060a01030301",
+     "pairs": "0000007d015e05146aab238e",
+     "exp": 84,
+     "exp_step": 0,
+     "attack": 110,
+     "attack_growth": 1,
+     "accuracy": 40,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "07000a001105061401030302",
+     "pairs": "0000007d015e05146aab238e",
+     "exp": 234,
+     "exp_step": 0,
+     "attack": 125,
+     "attack_growth": 1,
+     "accuracy": 60,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "0a000f001406061e01050303",
+     "pairs": "0000007d015e05146aab238e",
+     "exp": 402,
+     "exp_step": 0,
+     "attack": 140,
+     "attack_growth": 1,
+     "accuracy": 70,
+     "accuracy_growth": 0
+    }
+   ],
+   "wiki": "none: bullets use the game's own numbers",
+   "source": "itemBulletParam_17Grenade.ynr kind 6, 3 tiers of 10 levels; name ItemAbilityText group 16 line 5; disk from AOTI/PC item00ValueData (added 2026-12-22); tools/pc_items.py"
+  },
+  {
+   "id": "bullet-1107",
+   "code": "05110700",
+   "disk": "05040600",
+   "category": "bullet",
+   "name": "Boma Duranga",
+   "family": 17,
+   "kind": 7,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 40,
+   "pp_cost": 45,
+   "exp": 84,
+   "tiers": [
+    {
+     "head": "07000a002d04070a01030000",
+     "pairs": "0000007d015e05146aab238e",
+     "exp": 84,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 40,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "07000a003c05071401050000",
+     "pairs": "0000007d015e05146aab238e",
+     "exp": 234,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 60,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "0a000f006406071e01050000",
+     "pairs": "0000007d015e05146aab238e",
+     "exp": 402,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 70,
+     "accuracy_growth": 0
+    }
+   ],
+   "wiki": "none: bullets use the game's own numbers",
+   "source": "itemBulletParam_17Grenade.ynr kind 7, 3 tiers of 10 levels; name ItemAbilityText group 16 line 6; disk from AOTI/PC item00ValueData (added 2026-12-22); tools/pc_items.py"
+  },
+  {
+   "id": "bullet-1207",
+   "code": "05120700",
+   "disk": "05050600",
+   "category": "bullet",
+   "name": "Phantasm Prism",
+   "family": 18,
+   "kind": 7,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 44,
+   "pp_cost": 13,
+   "exp": 49,
+   "tiers": [
+    {
+     "head": "070004400d02070a01020702",
+     "pairs": "00000780003c074e06660aab",
+     "exp": 49,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 44,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "070008401103071401020703",
+     "pairs": "000007f7003c078006660aab",
+     "exp": 137,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 64,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "07000c401404071e01030704",
+     "pairs": "00000870003c07b206660aab",
+     "exp": 236,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 74,
+     "accuracy_growth": 0
+    }
+   ],
+   "wiki": "none: bullets use the game's own numbers",
+   "source": "itemBulletParam_18LCannon.ynr kind 7, 3 tiers of 10 levels; name ItemAbilityText group 17 line 6; disk from AOTI/PC item00ValueData (added 2026-12-22); tools/pc_items.py"
+  },
+  {
+   "id": "bullet-1307",
+   "code": "05130700",
+   "disk": "05060600",
+   "category": "bullet",
+   "name": "Twin Penetration",
+   "family": 19,
+   "kind": 7,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 47,
+   "pp_cost": 6,
+   "exp": 42,
+   "tiers": [
+    {
+     "head": "040002400602070a01010000",
+     "pairs": "000016a80032063606660aab",
+     "exp": 42,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 47,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "040004400802071401020000",
+     "pairs": "000017d40032065e06660aab",
+     "exp": 117,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 67,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "040008400a02071e01020000",
+     "pairs": "000019000032068606660aab",
+     "exp": 206,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 77,
+     "accuracy_growth": 0
+    }
+   ],
+   "wiki": "none: bullets use the game's own numbers",
+   "source": "itemBulletParam_19THGun.ynr kind 7, 3 tiers of 10 levels; name ItemAbilityText group 18 line 6; disk from AOTI/PC item00ValueData (added 2026-12-22); tools/pc_items.py"
+  },
+  {
+   "id": "bullet-1407",
+   "code": "05140700",
+   "disk": "05070600",
+   "category": "bullet",
+   "name": "Penetrating Hit",
+   "family": 20,
+   "kind": 7,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 47,
+   "pp_cost": 4,
+   "exp": 28,
+   "tiers": [
+    {
+     "head": "020001400402070c01010000",
+     "pairs": "000016a80037063604fa0c17",
+     "exp": 28,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 47,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "020002400602071801020000",
+     "pairs": "000017d40037065e04fa0c17",
+     "exp": 78,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 67,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "020003400802072401020000",
+     "pairs": "000019000037068604fa0c17",
+     "exp": 134,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 77,
+     "accuracy_growth": 0
+    }
+   ],
+   "wiki": "none: bullets use the game's own numbers",
+   "source": "itemBulletParam_20HGun.ynr kind 7, 3 tiers of 10 levels; name ItemAbilityText group 19 line 6; disk from AOTI/PC item00ValueData (added 2026-12-22); tools/pc_items.py"
+  },
+  {
+   "id": "bullet-1507",
+   "code": "05150700",
+   "disk": "05080600",
+   "category": "bullet",
+   "name": "Yak Zagenga",
+   "family": 21,
+   "kind": 7,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 43,
+   "pp_cost": 5,
+   "exp": 56,
+   "tiers": [
+    {
+     "head": "030001000501070a01010e01",
+     "pairs": "0100157c003c053c06660c17",
+     "exp": 56,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 43,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "030002000701071401010e01",
+     "pairs": "020016a8003c056409f50c17",
+     "exp": 156,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 63,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "030003000901071e01010e02",
+     "pairs": "030017d4003c058c127d0c17",
+     "exp": 268,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 73,
+     "accuracy_growth": 0
+    }
+   ],
+   "wiki": "none: bullets use the game's own numbers",
+   "source": "itemBulletParam_21CBow.ynr kind 7, 3 tiers of 10 levels; name ItemAbilityText group 20 line 6; disk from AOTI/PC item00ValueData (added 2026-12-22); tools/pc_items.py"
+  },
+  {
+   "id": "bullet-1601",
+   "code": "05160100",
+   "disk": "05090000",
+   "category": "bullet",
+   "name": "Ensei-shiki",
+   "family": 22,
+   "kind": 1,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 110,
+   "accuracy_percent": 45,
+   "pp_cost": 4,
+   "exp": 49,
+   "tiers": [
+    {
+     "head": "030003000401010f01020101",
+     "pairs": "02170226004606a40d832000",
+     "exp": 49,
+     "exp_step": 0,
+     "attack": 110,
+     "attack_growth": 1,
+     "accuracy": 45,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "030003000601011901020102",
+     "pairs": "03150258004606d60eef2000",
+     "exp": 137,
+     "exp_step": 0,
+     "attack": 125,
+     "attack_growth": 1,
+     "accuracy": 65,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "030003000801012301020103",
+     "pairs": "0312028a00460708105b2000",
+     "exp": 236,
+     "exp_step": 0,
+     "attack": 140,
+     "attack_growth": 1,
+     "accuracy": 75,
+     "accuracy_growth": 0
+    }
+   ],
+   "wiki": "none: bullets use the game's own numbers",
+   "source": "itemBulletParam_22Card.ynr kind 1, 3 tiers of 10 levels; name ItemAbilityText group 21 line 0; disk from AOTI/PC item00ValueData (added 2026-12-22); tools/pc_items.py"
+  },
+  {
+   "id": "bullet-1602",
+   "code": "05160200",
+   "disk": "05090100",
+   "category": "bullet",
+   "name": "Reisei-shiki",
+   "family": 22,
+   "kind": 2,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 45,
+   "pp_cost": 5,
+   "exp": 49,
+   "tiers": [
+    {
+     "head": "030003000501020f01020601",
+     "pairs": "02170226004606a40d832000",
+     "exp": 49,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 45,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "030003000701021901020602",
+     "pairs": "03150258004606d60eef2000",
+     "exp": 137,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 65,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "030003000901022301020603",
+     "pairs": "0312028a00460708105b2000",
+     "exp": 236,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 75,
+     "accuracy_growth": 0
+    }
+   ],
+   "wiki": "none: bullets use the game's own numbers",
+   "source": "itemBulletParam_22Card.ynr kind 2, 3 tiers of 10 levels; name ItemAbilityText group 21 line 1; disk from AOTI/PC item00ValueData (added 2026-12-22); tools/pc_items.py"
+  },
+  {
+   "id": "bullet-1603",
+   "code": "05160300",
+   "disk": "05090200",
+   "category": "bullet",
+   "name": "Raisei-shiki",
+   "family": 22,
+   "kind": 3,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 45,
+   "pp_cost": 5,
+   "exp": 49,
+   "tiers": [
+    {
+     "head": "030003000501030f01020401",
+     "pairs": "02170226004606a40d832000",
+     "exp": 49,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 45,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "030003000701031901020402",
+     "pairs": "03150258004606d60eef2000",
+     "exp": 137,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 65,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "030003000901032301020403",
+     "pairs": "0312028a00460708105b2000",
+     "exp": 236,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 75,
+     "accuracy_growth": 0
+    }
+   ],
+   "wiki": "none: bullets use the game's own numbers",
+   "source": "itemBulletParam_22Card.ynr kind 3, 3 tiers of 10 levels; name ItemAbilityText group 21 line 2; disk from AOTI/PC item00ValueData (added 2026-12-22); tools/pc_items.py"
+  },
+  {
+   "id": "bullet-1604",
+   "code": "05160400",
+   "disk": "05090300",
+   "category": "bullet",
+   "name": "Jusei-shiki",
+   "family": 22,
+   "kind": 4,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 110,
+   "accuracy_percent": 45,
+   "pp_cost": 4,
+   "exp": 49,
+   "tiers": [
+    {
+     "head": "030003000401040f01020501",
+     "pairs": "02170226004606a40d832000",
+     "exp": 49,
+     "exp_step": 0,
+     "attack": 110,
+     "attack_growth": 1,
+     "accuracy": 45,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "030003000601041901020502",
+     "pairs": "03150258004606d60eef2000",
+     "exp": 137,
+     "exp_step": 0,
+     "attack": 125,
+     "attack_growth": 1,
+     "accuracy": 65,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "030003000801042301020503",
+     "pairs": "0312028a00460708105b2000",
+     "exp": 236,
+     "exp_step": 0,
+     "attack": 140,
+     "attack_growth": 1,
+     "accuracy": 75,
+     "accuracy_growth": 0
+    }
+   ],
+   "wiki": "none: bullets use the game's own numbers",
+   "source": "itemBulletParam_22Card.ynr kind 4, 3 tiers of 10 levels; name ItemAbilityText group 21 line 3; disk from AOTI/PC item00ValueData (added 2026-12-22); tools/pc_items.py"
+  },
+  {
+   "id": "bullet-1605",
+   "code": "05160500",
+   "disk": "05090400",
+   "category": "bullet",
+   "name": "Yousei-shiki",
+   "family": 22,
+   "kind": 5,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 45,
+   "pp_cost": 5,
+   "exp": 49,
+   "tiers": [
+    {
+     "head": "030003000501050f01020901",
+     "pairs": "02170226004606a40d832000",
+     "exp": 49,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 45,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "030003000701051901020901",
+     "pairs": "03150258004606d60eef2000",
+     "exp": 137,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 65,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "030003000901052301020902",
+     "pairs": "0312028a00460708105b2000",
+     "exp": 236,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 75,
+     "accuracy_growth": 0
+    }
+   ],
+   "wiki": "none: bullets use the game's own numbers",
+   "source": "itemBulletParam_22Card.ynr kind 5, 3 tiers of 10 levels; name ItemAbilityText group 21 line 4; disk from AOTI/PC item00ValueData (added 2026-12-22); tools/pc_items.py"
+  },
+  {
+   "id": "bullet-1606",
+   "code": "05160600",
+   "disk": "05090500",
+   "category": "bullet",
+   "name": "Insei-shiki",
+   "family": 22,
+   "kind": 6,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 110,
+   "accuracy_percent": 45,
+   "pp_cost": 5,
+   "exp": 49,
+   "tiers": [
+    {
+     "head": "030003000501060f01020301",
+     "pairs": "02170226004606a40d832000",
+     "exp": 49,
+     "exp_step": 0,
+     "attack": 110,
+     "attack_growth": 1,
+     "accuracy": 45,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "030003000701061901020302",
+     "pairs": "03150258004606d60eef2000",
+     "exp": 137,
+     "exp_step": 0,
+     "attack": 125,
+     "attack_growth": 1,
+     "accuracy": 65,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "030003000901062301020303",
+     "pairs": "0312028a00460708105b2000",
+     "exp": 236,
+     "exp_step": 0,
+     "attack": 140,
+     "attack_growth": 1,
+     "accuracy": 75,
+     "accuracy_growth": 0
+    }
+   ],
+   "wiki": "none: bullets use the game's own numbers",
+   "source": "itemBulletParam_22Card.ynr kind 6, 3 tiers of 10 levels; name ItemAbilityText group 21 line 5; disk from AOTI/PC item00ValueData (added 2026-12-22); tools/pc_items.py"
+  },
+  {
+   "id": "bullet-1607",
+   "code": "05160700",
+   "disk": "05090600",
+   "category": "bullet",
+   "name": "Kyumeisei-shiki",
+   "family": 22,
+   "kind": 7,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 45,
+   "pp_cost": 5,
+   "exp": 49,
+   "tiers": [
+    {
+     "head": "030003000501070f01020c01",
+     "pairs": "02170226004606a40d832000",
+     "exp": 49,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 45,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "030003000701071901020c02",
+     "pairs": "03150258004606d60eef2000",
+     "exp": 137,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 65,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "030003000901072301020c03",
+     "pairs": "0312028a00460708105b2000",
+     "exp": 236,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 75,
+     "accuracy_growth": 0
+    }
+   ],
+   "wiki": "none: bullets use the game's own numbers",
+   "source": "itemBulletParam_22Card.ynr kind 7, 3 tiers of 10 levels; name ItemAbilityText group 21 line 6; disk from AOTI/PC item00ValueData (added 2026-12-22); tools/pc_items.py"
+  },
+  {
+   "id": "bullet-1707",
+   "code": "05170700",
+   "disk": "050a0600",
+   "category": "bullet",
+   "name": "Meseta Fury",
+   "family": 23,
+   "kind": 7,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 105,
+   "accuracy_percent": 38,
+   "pp_cost": 4,
+   "exp": 117,
+   "tiers": [
+    {
+     "head": "030003000401070a01010000",
+     "pairs": "08000000004103fb04fa0889",
+     "exp": 117,
+     "exp_step": 0,
+     "attack": 105,
+     "attack_growth": 1,
+     "accuracy": 38,
+     "accuracy_growth": 2
+    },
+    {
+     "head": "030003000601071401010000",
+     "pairs": "080000000041042e04fa0889",
+     "exp": 312,
+     "exp_step": 0,
+     "attack": 120,
+     "attack_growth": 1,
+     "accuracy": 58,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "030003000801071e01010000",
+     "pairs": "080000000041046004fa0889",
+     "exp": 536,
+     "exp_step": 0,
+     "attack": 135,
+     "attack_growth": 1,
+     "accuracy": 68,
+     "accuracy_growth": 0
+    }
+   ],
+   "wiki": "none: bullets use the game's own numbers",
+   "source": "itemBulletParam_23MGun.ynr kind 7, 3 tiers of 10 levels; name ItemAbilityText group 22 line 6; disk from AOTI/PC item00ValueData (added 2026-12-22); tools/pc_items.py"
   }
  ]
 }

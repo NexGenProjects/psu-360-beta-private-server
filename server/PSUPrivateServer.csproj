@@ -17,4 +17,10 @@
   <ItemGroup>
     <Reference Include="System.Web.Extensions" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- the game's archives (NBL, Blowfish, PRS) for Level Editor models in map copies (Data/CustomModelMaps.cs, added 2026-12-22) -->
+    <Compile Include="..\viewer\Archive.cs" Link="Shared\Archive.cs" />
+    <Compile Include="..\viewer\BlowfishTables.cs" Link="Shared\BlowfishTables.cs" />
+    <Compile Include="..\dlcimporter\PrsPack.cs" Link="Shared\PrsPack.cs" />
+  </ItemGroup>
 </Project>

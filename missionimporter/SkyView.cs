@@ -14,7 +14,7 @@ namespace MissionImporter
     /// In 2D: left click places or selects/drags; right/middle drag pans; wheel zooms.
     /// In 3D View: right drag (or left drag on empty space) orbits; middle or Shift+drag pans; wheel zooms; WASD/QE moves.
     /// </summary>
-    public sealed class SkyView : Control
+    public sealed partial class SkyView : Control      // partial: ModelSpots.cs draws imported models (added 2026-12-22)
     {
         public MapData Map;
         public Mission Mission;
@@ -277,6 +277,7 @@ namespace MissionImporter
                 foreach (var k in Mission.Keys.Where(x => x.Block == BlockNumber)) yield return k;
                 foreach (var f in Mission.Fences.Where(x => x.Block == BlockNumber)) { yield return f; yield return f.Terminal; }
                 foreach (var t in Mission.Things.Where(x => x.Block == BlockNumber)) yield return t;
+                foreach (var mo in Mission.Models.Where(x => x.Block == BlockNumber)) yield return mo;      // imported models (added 2026-12-22)
             }
             else foreach (var n in Mission.Npcs.Where(x => x.Place == LobbyPlace)) yield return n;
         }
@@ -464,6 +465,9 @@ namespace MissionImporter
                     case WarpArrival wa:
                         Marker(g, wa.X, wa.Z, wa.Facing, Color.FromArgb(120, 255, 120), wa.Label, sel, 7, locked: lck);
                         break;
+                    case LiftArrival la:      // a lift's arrival (added 2026-12-21)
+                        Marker(g, la.X, la.Z, la.Facing, Color.FromArgb(120, 255, 200), la.Label, sel, 7, locked: lck);
+                        break;
                     case TransporterCube tc:
                         Marker(g, tc.X, tc.Z, tc.Facing, Color.FromArgb(60, 220, 200), tc.Label, sel, 8, square: true, locked: lck);
                         break;
@@ -496,6 +500,9 @@ namespace MissionImporter
                     case ThingSpot th:
                         var thc = th.Kind == "checkpoint" ? Color.FromArgb(255, 160, 40) : th.Kind == "heal" ? Color.FromArgb(90, 230, 120) : th.Kind == "pp" ? Color.FromArgb(90, 200, 255) : Color.FromArgb(150, 200, 120);
                         Marker(g, th.X, th.Z, th.Facing, thc, th.Label, sel, th.Kind == "scenery" ? 5 : 7, square: th.Kind != "scenery", locked: lck);
+                        break;
+                    case ModelSpot mo:      // an imported model (ModelSpots.cs, added 2026-12-22)
+                        DrawModelSpot2D(g, mo, sel, lck);
                         break;
                 }
             }
@@ -612,6 +619,7 @@ namespace MissionImporter
             // 5. 3D Per-Mission Door Models + 3D Box/Container Models + 3D Placed Objects (depth-sorted back-to-front)
             if (ShowDoorModels) DrawDoorModels3D(g, cam);
             if (ShowBoxModels) DrawBoxModels3D(g, cam);
+            DrawImportedModels3D(g, cam);      // imported models, shaded (ModelSpots.cs, added 2026-12-22)
             DrawObjects3D(g, cam);
             // 6. Orange Y-Axis Rotation Gizmo + Snapping Line Highlight + 3D XYZ Orientation Gizmo + Legend + Colored HUD
             if (RotateMode && Selected != null) DrawRotationGizmo(g, cam);
@@ -1145,6 +1153,9 @@ namespace MissionImporter
                     case WarpArrival wa:
                         Marker3D(g, cam, wa.X, wa.Y, wa.Z, wa.Facing, Color.FromArgb(120, 255, 120), wa.Label, sel, 7, locked: lck);
                         break;
+                    case LiftArrival la:      // a lift's arrival (added 2026-12-21)
+                        Marker3D(g, cam, la.X, la.Y, la.Z, la.Facing, Color.FromArgb(120, 255, 200), la.Label, sel, 7, locked: lck);
+                        break;
                     case TransporterCube tc:
                         Marker3D(g, cam, tc.X, tc.Y, tc.Z, tc.Facing, Color.FromArgb(60, 220, 200), tc.Label, sel, 8, square: true, locked: lck);
                         break;
@@ -1176,6 +1187,9 @@ namespace MissionImporter
                     case ThingSpot th:
                         var thc = th.Kind == "checkpoint" ? Color.FromArgb(255, 160, 40) : th.Kind == "heal" ? Color.FromArgb(90, 230, 120) : th.Kind == "pp" ? Color.FromArgb(90, 200, 255) : Color.FromArgb(150, 200, 120);
                         Marker3D(g, cam, th.X, th.Y, th.Z, th.Facing, thc, th.Label, sel, th.Kind == "scenery" ? 5 : 7, square: th.Kind != "scenery", locked: lck);
+                        break;
+                    case ModelSpot mo:      // an imported model (added 2026-12-22)
+                        DrawModelSpot3DMarker(g, cam, mo, sel, lck);
                         break;
                 }
             }

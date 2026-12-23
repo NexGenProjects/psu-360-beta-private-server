@@ -118,6 +118,60 @@
    "back": "leave",
    "purpose": "The type clerk's first window: Change type opens the game's own type change window (type list, each type's numbers against yours, its 'are you sure', the meseta check) where the player stands",
    "source": "creator 2026-11-22: 'its not supposed to open a mission counter for the change type, it will happen through talking with them with making selections'; then 'it does not move us anywhere its just selections similar to shoping except it should allow us to change type and it will ask us are we sure. It will also show a visual of the class for its weapons types as well. You should notice it in the code somewhere.' (the game's TJobChangeCounter, type_window.json)"
+  },
+  {
+   "id": "type-main-parum-guardians",
+   "npc": "type-clerk-parum-guardians",
+   "question": "What would you like?",
+   "choices": [
+    [
+     "Change type",
+     "type-window"
+    ],
+    [
+     "Leave",
+     "leave"
+    ]
+   ],
+   "back": "leave",
+   "purpose": "The type-change menu of type-clerk-parum-guardians (a copy of type-main)",
+   "source": "request 2026-12-21 (the full conversion's branch type clerks)"
+  },
+  {
+   "id": "type-main-neudaiz-guardians",
+   "npc": "type-clerk-neudaiz-guardians",
+   "question": "What would you like?",
+   "choices": [
+    [
+     "Change type",
+     "type-window"
+    ],
+    [
+     "Leave",
+     "leave"
+    ]
+   ],
+   "back": "leave",
+   "purpose": "The type-change menu of type-clerk-neudaiz-guardians (a copy of type-main)",
+   "source": "request 2026-12-21 (the full conversion's branch type clerks)"
+  },
+  {
+   "id": "type-main-dagora-guardians",
+   "npc": "type-clerk-dagora-guardians",
+   "question": "What would you like?",
+   "choices": [
+    [
+     "Change type",
+     "type-window"
+    ],
+    [
+     "Leave",
+     "leave"
+    ]
+   ],
+   "back": "leave",
+   "purpose": "The type-change menu of type-clerk-dagora-guardians (a copy of type-main)",
+   "source": "request 2026-12-21 (the full conversion's branch type clerks)"
   }
  ]
 }

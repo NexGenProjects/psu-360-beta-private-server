@@ -23,29 +23,29 @@
  ],
  "rows": [
   {
-   "id": "grm-discs",
-   "place": "parum-grm",
-   "city": "Parum",
-   "shop": 2,
-   "name": "GRM Disks",
+   "id": "extra-neudaiz-yohmei-92",
+   "place": "neudaiz-yohmei",
+   "city": "Clyez City",
+   "shop": 92,
+   "name": "Grinding (Yohmei Shop)",
    "stage": 12,
-   "group": 0,
-   "category": 3,
-   "menu": 0,
-   "clerk": 5,
-   "model": 81,
+   "group": 3,
+   "category": 0,
+   "menu": 5,
+   "clerk": 7,
+   "model": 114,
    "pos": [
-    -40.0,
     0.0,
-    -150.0
+    0.0,
+    -40.0
    ],
-   "ry": 0.0,
+   "ry": 180.0,
    "at": [
-    -40.0,
     0.0,
-    -112.0
+    0.0,
+    -55.0
    ],
-   "radius": 9.0,
+   "radius": 15.0,
    "camera": [
     0.0,
     16.0,
@@ -60,33 +60,115 @@
     12.0,
     0.0
    ],
-   "purpose": "Photon art and technic disks: the disk list of every Parum shop (disks have no maker in this game)",
-   "source": "creator (2026-11-06): the GRM shop gets its clerks and counters, selling GRM's own weapons, armor, technics and photon arts. psu-clementine.com/wiki/GRM: the GRM Shop sells GRM-brand weapons and line shields, arm units, field consumables, photon art disks, and has a grind counter. itemShopList.ynr: shop 2 = group 0 (Parum: its weapon list is only GRM-made weapons, code byte 3 = 0) category 3. cx0200 collision: a counter shaped like a П at the north wall (prongs x +-60 z -170..-130, top z -130 at height 11.6), clerks inside it at z -150, customers in front at z -112."
+   "purpose": "Extra Mode's shop counter 92 (Grinding (Yohmei Shop)) in Yohmei Shop: its clerk (model 114, greeting 7) where the full game has them; grinding",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cy0200_00 type 45 / 18; tools/extra_mode.py"
   },
   {
-   "id": "grm-armor",
-   "place": "parum-grm",
-   "city": "Parum",
-   "shop": 1,
-   "name": "GRM Line Shields",
+   "id": "extra-neudaiz-yohmei-20",
+   "place": "neudaiz-yohmei",
+   "city": "Neudaiz",
+   "shop": 20,
+   "name": "Weapons (Yohmei Shop)",
    "stage": 12,
-   "group": 0,
+   "group": 1,
+   "category": 0,
+   "menu": 0,
+   "clerk": 2,
+   "model": 98,
+   "pos": [
+    160.0,
+    0.0,
+    -70.0
+   ],
+   "ry": 270.0,
+   "at": [
+    145.0,
+    0.0,
+    -70.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 20 (Weapons (Yohmei Shop)) in Yohmei Shop: its clerk (model 98, greeting 2) where the full game has them; itemShopList row: group 1, category 0",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cy0200_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-neudaiz-yohmei-23",
+   "place": "neudaiz-yohmei",
+   "city": "Neudaiz",
+   "shop": 23,
+   "name": "Items (Yohmei Shop)",
+   "stage": 12,
+   "group": 1,
+   "category": 2,
+   "menu": 0,
+   "clerk": 9,
+   "model": 111,
+   "pos": [
+    0.0,
+    0.0,
+    -160.0
+   ],
+   "ry": 0.0,
+   "at": [
+    0.0,
+    0.0,
+    -145.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 23 (Items (Yohmei Shop)) in Yohmei Shop: its clerk (model 111, greeting 9) where the full game has them; itemShopList row: group 1, category 2",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cy0200_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-neudaiz-yohmei-21",
+   "place": "neudaiz-yohmei",
+   "city": "Neudaiz",
+   "shop": 21,
+   "name": "Line Shields (Yohmei Shop)",
+   "stage": 12,
+   "group": 1,
    "category": 1,
    "menu": 0,
-   "clerk": 1,
-   "model": 81,
+   "clerk": 6,
+   "model": 109,
    "pos": [
-    -20.0,
+    -160.0,
     0.0,
-    -150.0
+    -70.0
    ],
-   "ry": 0.0,
+   "ry": 90.0,
    "at": [
-    -20.0,
+    -145.0,
     0.0,
-    -112.0
+    -70.0
    ],
-   "radius": 9.0,
+   "radius": 15.0,
    "camera": [
     0.0,
     16.0,
@@ -101,33 +183,976 @@
     12.0,
     0.0
    ],
-   "purpose": "Armor: GRM line shields",
-   "source": "creator (2026-11-06): the GRM shop gets its clerks and counters, selling GRM's own weapons, armor, technics and photon arts. psu-clementine.com/wiki/GRM: the GRM Shop sells GRM-brand weapons and line shields, arm units, field consumables, photon art disks, and has a grind counter. itemShopList.ynr: shop 1 = group 0 (Parum: its weapon list is only GRM-made weapons, code byte 3 = 0) category 1. cx0200 collision: a counter shaped like a П at the north wall (prongs x +-60 z -170..-130, top z -130 at height 11.6), clerks inside it at z -150, customers in front at z -112."
+   "purpose": "Extra Mode's shop counter 21 (Line Shields (Yohmei Shop)) in Yohmei Shop: its clerk (model 109, greeting 6) where the full game has them; itemShopList row: group 1, category 1",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cy0200_00 type 45 / 18; tools/extra_mode.py"
   },
   {
-   "id": "grm-weapons",
+   "id": "extra-neudaiz-yohmei-22",
+   "place": "neudaiz-yohmei",
+   "city": "Neudaiz",
+   "shop": 22,
+   "name": "Disks (Yohmei Shop)",
+   "stage": 12,
+   "group": 1,
+   "category": 3,
+   "menu": 0,
+   "clerk": 3,
+   "model": 103,
+   "pos": [
+    160.0,
+    0.0,
+    70.0
+   ],
+   "ry": 270.0,
+   "at": [
+    145.0,
+    0.0,
+    70.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 22 (Disks (Yohmei Shop)) in Yohmei Shop: its clerk (model 103, greeting 3) where the full game has them; itemShopList row: group 1, category 3",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cy0200_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-neudaiz-yohmei-44",
+   "place": "neudaiz-yohmei",
+   "city": "Neudaiz",
+   "shop": 44,
+   "name": "Units (Yohmei Shop)",
+   "stage": 12,
+   "group": 1,
+   "category": 11,
+   "menu": 0,
+   "clerk": 3,
+   "model": 93,
+   "pos": [
+    -160.0,
+    0.0,
+    70.0
+   ],
+   "ry": 90.0,
+   "at": [
+    -145.0,
+    0.0,
+    70.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 44 (Units (Yohmei Shop)) in Yohmei Shop: its clerk (model 93, greeting 3) where the full game has them; itemShopList row: group 1, category 11",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cy0200_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-dagora-tenora-91",
+   "place": "dagora-tenora",
+   "city": "Clyez City",
+   "shop": 91,
+   "name": "Grinding (TENORA WORKS Shop)",
+   "stage": 12,
+   "group": 3,
+   "category": 0,
+   "menu": 5,
+   "clerk": 6,
+   "model": 113,
+   "pos": [
+    0.0,
+    0.0,
+    -165.0
+   ],
+   "ry": 0.0,
+   "at": [
+    0.0,
+    0.0,
+    -150.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 91 (Grinding (TENORA WORKS Shop)) in TENORA WORKS Shop: its clerk (model 113, greeting 6) where the full game has them; grinding",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cz0200_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-dagora-tenora-10",
+   "place": "dagora-tenora",
+   "city": "Neudaiz",
+   "shop": 10,
+   "name": "Weapons (TENORA WORKS Shop)",
+   "stage": 12,
+   "group": 2,
+   "category": 0,
+   "menu": 0,
+   "clerk": 3,
+   "model": 99,
+   "pos": [
+    165.0,
+    0.0,
+    -120.0
+   ],
+   "ry": 270.0,
+   "at": [
+    150.0,
+    0.0,
+    -120.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 10 (Weapons (TENORA WORKS Shop)) in TENORA WORKS Shop: its clerk (model 99, greeting 3) where the full game has them; itemShopList row: group 2, category 0",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cz0200_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-dagora-tenora-12",
+   "place": "dagora-tenora",
+   "city": "Neudaiz",
+   "shop": 12,
+   "name": "Disks (TENORA WORKS Shop)",
+   "stage": 12,
+   "group": 2,
+   "category": 3,
+   "menu": 0,
+   "clerk": 2,
+   "model": 94,
+   "pos": [
+    165.0,
+    0.0,
+    -80.0
+   ],
+   "ry": 270.0,
+   "at": [
+    150.0,
+    0.0,
+    -80.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 12 (Disks (TENORA WORKS Shop)) in TENORA WORKS Shop: its clerk (model 94, greeting 2) where the full game has them; itemShopList row: group 2, category 3",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cz0200_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-dagora-tenora-13",
+   "place": "dagora-tenora",
+   "city": "Neudaiz",
+   "shop": 13,
+   "name": "Items (TENORA WORKS Shop)",
+   "stage": 12,
+   "group": 2,
+   "category": 2,
+   "menu": 0,
+   "clerk": 4,
+   "model": 101,
+   "pos": [
+    165.0,
+    0.0,
+    100.0
+   ],
+   "ry": 270.0,
+   "at": [
+    150.0,
+    0.0,
+    100.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 13 (Items (TENORA WORKS Shop)) in TENORA WORKS Shop: its clerk (model 101, greeting 4) where the full game has them; itemShopList row: group 2, category 2",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cz0200_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-dagora-tenora-43",
+   "place": "dagora-tenora",
+   "city": "Neudaiz",
+   "shop": 43,
+   "name": "Units (TENORA WORKS Shop)",
+   "stage": 12,
+   "group": 2,
+   "category": 11,
+   "menu": 0,
+   "clerk": 1,
+   "model": 104,
+   "pos": [
+    -165.0,
+    0.0,
+    -80.0
+   ],
+   "ry": 90.0,
+   "at": [
+    -150.0,
+    0.0,
+    -80.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 43 (Units (TENORA WORKS Shop)) in TENORA WORKS Shop: its clerk (model 104, greeting 1) where the full game has them; itemShopList row: group 2, category 11",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cz0200_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-dagora-tenora-11",
+   "place": "dagora-tenora",
+   "city": "Neudaiz",
+   "shop": 11,
+   "name": "Line Shields (TENORA WORKS Shop)",
+   "stage": 12,
+   "group": 2,
+   "category": 1,
+   "menu": 0,
+   "clerk": 6,
+   "model": 108,
+   "pos": [
+    -165.0,
+    0.0,
+    -120.0
+   ],
+   "ry": 90.0,
+   "at": [
+    -150.0,
+    0.0,
+    -120.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 11 (Line Shields (TENORA WORKS Shop)) in TENORA WORKS Shop: its clerk (model 108, greeting 6) where the full game has them; itemShopList row: group 2, category 1",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cz0200_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-colony-synthesis-41",
+   "place": "colony-synthesis",
+   "city": "Clyez City",
+   "shop": 41,
+   "name": "Misc (Synthesis Room)",
+   "stage": 12,
+   "group": 3,
+   "category": 10,
+   "menu": 0,
+   "clerk": 1,
+   "model": 93,
+   "pos": [
+    2022.0,
+    0.0,
+    -83.0
+   ],
+   "ry": 0.0,
+   "at": [
+    2025.0,
+    0.0,
+    -75.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 41 (Misc (Synthesis Room)) in Synthesis Room: its clerk (model 93, greeting 1) where the full game has them; itemShopList row: group 3, category 10",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cg0100_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-colony-synthesis-38",
+   "place": "colony-synthesis",
+   "city": "Clyez City",
+   "shop": 38,
+   "name": "Materials (Synthesis Room)",
+   "stage": 12,
+   "group": 3,
+   "category": 8,
+   "menu": 0,
+   "clerk": 5,
+   "model": 110,
+   "pos": [
+    50.0,
+    0.0,
+    -82.0
+   ],
+   "ry": 0.0,
+   "at": [
+    50.0,
+    0.0,
+    -70.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 38 (Materials (Synthesis Room)) in Synthesis Room: its clerk (model 110, greeting 5) where the full game has them; itemShopList row: group 3, category 8",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cg0100_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-colony-synthesis-39",
+   "place": "colony-synthesis",
+   "city": "Clyez City",
+   "shop": 39,
+   "name": "Boards (Synthesis Room)",
+   "stage": 12,
+   "group": 3,
+   "category": 9,
+   "menu": 0,
+   "clerk": 5,
+   "model": 115,
+   "pos": [
+    -50.0,
+    0.0,
+    -82.0
+   ],
+   "ry": 0.0,
+   "at": [
+    -50.0,
+    0.0,
+    -70.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 39 (Boards (Synthesis Room)) in Synthesis Room: its clerk (model 115, greeting 5) where the full game has them; itemShopList row: group 3, category 9",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cg0100_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-colony-grinder-93",
+   "place": "colony-grinder",
+   "city": "Clyez City",
+   "shop": 93,
+   "name": "Grinding (Grinder Room)",
+   "stage": 12,
+   "group": 3,
+   "category": 0,
+   "menu": 5,
+   "clerk": 2,
+   "model": 92,
+   "pos": [
+    -1984.0,
+    0.0,
+    -88.0
+   ],
+   "ry": 0.0,
+   "at": [
+    -1975.0,
+    -1.0,
+    -80.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 93 (Grinding (Grinder Room)) in Grinder Room: its clerk (model 92, greeting 2) where the full game has them; grinding",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cg0100_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-colony-weapons-33",
+   "place": "colony-weapons",
+   "city": "Clyez City",
+   "shop": 33,
+   "name": "Items (Weapon Shop)",
+   "stage": 12,
+   "group": 3,
+   "category": 2,
+   "menu": 0,
+   "clerk": 9,
+   "model": 111,
+   "pos": [
+    -2022.0,
+    0.0,
+    -82.0
+   ],
+   "ry": 0.0,
+   "at": [
+    -2022.0,
+    0.0,
+    -75.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 33 (Items (Weapon Shop)) in Weapon Shop: its clerk (model 111, greeting 9) where the full game has them; itemShopList row: group 3, category 2",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cg0101_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-colony-weapons-32",
+   "place": "colony-weapons",
+   "city": "Clyez City",
+   "shop": 32,
+   "name": "Disks (Weapon Shop)",
+   "stage": 12,
+   "group": 3,
+   "category": 3,
+   "menu": 0,
+   "clerk": 2,
+   "model": 92,
+   "pos": [
+    50.0,
+    0.0,
+    -82.0
+   ],
+   "ry": 0.0,
+   "at": [
+    50.0,
+    0.0,
+    -70.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 32 (Disks (Weapon Shop)) in Weapon Shop: its clerk (model 92, greeting 2) where the full game has them; itemShopList row: group 3, category 3",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cg0101_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-colony-weapons-30",
+   "place": "colony-weapons",
+   "city": "Clyez City",
+   "shop": 30,
+   "name": "Weapons (Weapon Shop)",
+   "stage": 12,
+   "group": 3,
+   "category": 0,
+   "menu": 0,
+   "clerk": 3,
+   "model": 97,
+   "pos": [
+    -50.0,
+    0.0,
+    -82.0
+   ],
+   "ry": 0.0,
+   "at": [
+    -50.0,
+    0.0,
+    -70.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 30 (Weapons (Weapon Shop)) in Weapon Shop: its clerk (model 97, greeting 3) where the full game has them; itemShopList row: group 3, category 0",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cg0101_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-colony-weapons-40",
+   "place": "colony-weapons",
+   "city": "Clyez City",
+   "shop": 40,
+   "name": "Units (Weapon Shop)",
+   "stage": 12,
+   "group": 3,
+   "category": 11,
+   "menu": 0,
+   "clerk": 7,
+   "model": 110,
+   "pos": [
+    2050.0,
+    0.0,
+    -82.0
+   ],
+   "ry": 0.0,
+   "at": [
+    2050.0,
+    0.0,
+    -70.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 40 (Units (Weapon Shop)) in Weapon Shop: its clerk (model 110, greeting 7) where the full game has them; itemShopList row: group 3, category 11",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cg0101_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-colony-weapons-31",
+   "place": "colony-weapons",
+   "city": "Clyez City",
+   "shop": 31,
+   "name": "Line Shields (Weapon Shop)",
+   "stage": 12,
+   "group": 3,
+   "category": 1,
+   "menu": 0,
+   "clerk": 8,
+   "model": 115,
+   "pos": [
+    1950.0,
+    0.0,
+    -82.0
+   ],
+   "ry": 0.0,
+   "at": [
+    1950.0,
+    0.0,
+    -70.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 31 (Line Shields (Weapon Shop)) in Weapon Shop: its clerk (model 115, greeting 8) where the full game has them; itemShopList row: group 3, category 1",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cg0101_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-colony-3-east-36",
+   "place": "colony-3-east",
+   "city": "Clyez City",
+   "shop": 36,
+   "name": "Men's Parts (Clyez City 3F East Shopping Area)",
+   "stage": 12,
+   "group": 3,
+   "category": 6,
+   "menu": 0,
+   "clerk": 1,
+   "model": 101,
+   "pos": [
+    2050.0,
+    0.0,
+    -83.0
+   ],
+   "ry": 0.0,
+   "at": [
+    2050.0,
+    0.0,
+    -70.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 36 (Men's Parts (Clyez City 3F East Shopping Area)) in Clyez City 3F East Shopping Area: its clerk (model 101, greeting 1) where the full game has them; itemShopList row: group 3, category 6",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cg0102_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-colony-3-east-37",
+   "place": "colony-3-east",
+   "city": "Clyez City",
+   "shop": 37,
+   "name": "Women's Parts (Clyez City 3F East Shopping Area)",
+   "stage": 12,
+   "group": 3,
+   "category": 7,
+   "menu": 0,
+   "clerk": 6,
+   "model": 116,
+   "pos": [
+    1950.0,
+    0.0,
+    -83.0
+   ],
+   "ry": 0.0,
+   "at": [
+    1950.0,
+    0.0,
+    -70.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 37 (Women's Parts (Clyez City 3F East Shopping Area)) in Clyez City 3F East Shopping Area: its clerk (model 116, greeting 6) where the full game has them; itemShopList row: group 3, category 7",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cg0102_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-parum-shop-row-6",
+   "place": "parum-shop-row",
+   "city": "Parum",
+   "shop": 6,
+   "name": "Men's Parts (Parum Shop Row)",
+   "stage": 12,
+   "group": 0,
+   "category": 6,
+   "menu": 0,
+   "clerk": 4,
+   "model": 101,
+   "pos": [
+    2050.0,
+    0.0,
+    -82.0
+   ],
+   "ry": 0.0,
+   "at": [
+    2050.0,
+    0.0,
+    -65.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 6 (Men's Parts (Parum Shop Row)) in Parum Shop Row: its clerk (model 101, greeting 4) where the full game has them; itemShopList row: group 0, category 6",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cx0100_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-parum-shop-row-7",
+   "place": "parum-shop-row",
+   "city": "Parum",
+   "shop": 7,
+   "name": "Women's Parts (Parum Shop Row)",
+   "stage": 12,
+   "group": 0,
+   "category": 7,
+   "menu": 0,
+   "clerk": 9,
+   "model": 116,
+   "pos": [
+    1950.0,
+    0.0,
+    -82.0
+   ],
+   "ry": 0.0,
+   "at": [
+    1950.0,
+    0.0,
+    -70.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 7 (Women's Parts (Parum Shop Row)) in Parum Shop Row: its clerk (model 116, greeting 9) where the full game has them; itemShopList row: group 0, category 7",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cx0100_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-parum-shop-row-9",
+   "place": "parum-shop-row",
+   "city": "Parum",
+   "shop": 9,
+   "name": "Boards (Parum Shop Row)",
+   "stage": 12,
+   "group": 0,
+   "category": 9,
+   "menu": 0,
+   "clerk": 6,
+   "model": 110,
+   "pos": [
+    -1950.0,
+    0.0,
+    -82.0
+   ],
+   "ry": 0.0,
+   "at": [
+    -1950.0,
+    0.0,
+    -70.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 9 (Boards (Parum Shop Row)) in Parum Shop Row: its clerk (model 110, greeting 6) where the full game has them; itemShopList row: group 0, category 9",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cx0100_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-parum-shop-row-8",
+   "place": "parum-shop-row",
+   "city": "Parum",
+   "shop": 8,
+   "name": "Materials (Parum Shop Row)",
+   "stage": 12,
+   "group": 0,
+   "category": 8,
+   "menu": 0,
+   "clerk": 8,
+   "model": 115,
+   "pos": [
+    -2050.0,
+    0.0,
+    -82.0
+   ],
+   "ry": 0.0,
+   "at": [
+    -2050.0,
+    0.0,
+    -70.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 8 (Materials (Parum Shop Row)) in Parum Shop Row: its clerk (model 115, greeting 8) where the full game has them; itemShopList row: group 0, category 8",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cx0100_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-parum-grm-0",
    "place": "parum-grm",
    "city": "Parum",
    "shop": 0,
-   "name": "GRM Weapons",
+   "name": "Weapons (GRM Shop)",
    "stage": 12,
    "group": 0,
    "category": 0,
    "menu": 0,
-   "clerk": 0,
-   "model": 80,
+   "clerk": 3,
+   "model": 97,
    "pos": [
+    138.0,
     0.0,
-    0.0,
-    -150.0
+    -95.0
    ],
-   "ry": 0.0,
+   "ry": 270.0,
    "at": [
+    130.0,
     0.0,
-    0.0,
-    -112.0
+    -95.0
    ],
-   "radius": 9.0,
+   "radius": 15.0,
    "camera": [
     0.0,
     16.0,
@@ -142,402 +1167,33 @@
     12.0,
     0.0
    ],
-   "purpose": "GRM-made weapons only",
-   "source": "creator (2026-11-06): the GRM shop gets its clerks and counters, selling GRM's own weapons, armor, technics and photon arts. psu-clementine.com/wiki/GRM: the GRM Shop sells GRM-brand weapons and line shields, arm units, field consumables, photon art disks, and has a grind counter. itemShopList.ynr: shop 0 = group 0 (Parum: its weapon list is only GRM-made weapons, code byte 3 = 0) category 0. cx0200 collision: a counter shaped like a П at the north wall (prongs x +-60 z -170..-130, top z -130 at height 11.6), clerks inside it at z -150, customers in front at z -112."
+   "purpose": "Extra Mode's shop counter 0 (Weapons (GRM Shop)) in GRM Shop: its clerk (model 97, greeting 3) where the full game has them; itemShopList row: group 0, category 0",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cx0200_00 type 45 / 18; tools/extra_mode.py"
   },
   {
-   "id": "grm-units",
-   "place": "parum-grm",
-   "city": "Parum",
-   "shop": 42,
-   "name": "GRM Units",
-   "stage": 12,
-   "group": 0,
-   "category": 11,
-   "menu": 0,
-   "clerk": 4,
-   "model": 80,
-   "pos": [
-    20.0,
-    0.0,
-    -150.0
-   ],
-   "ry": 0.0,
-   "at": [
-    20.0,
-    0.0,
-    -112.0
-   ],
-   "radius": 9.0,
-   "camera": [
-    0.0,
-    16.0,
-    45.0,
-    0.0,
-    13.0,
-    0.0,
-    -10.0,
-    15.0,
-    35.0,
-    0.0,
-    12.0,
-    0.0
-   ],
-   "purpose": "Arm and extra units",
-   "source": "creator (2026-11-06): the GRM shop gets its clerks and counters, selling GRM's own weapons, armor, technics and photon arts. psu-clementine.com/wiki/GRM: the GRM Shop sells GRM-brand weapons and line shields, arm units, field consumables, photon art disks, and has a grind counter. itemShopList.ynr: shop 42 = group 0 (Parum: its weapon list is only GRM-made weapons, code byte 3 = 0) category 11. cx0200 collision: a counter shaped like a П at the north wall (prongs x +-60 z -170..-130, top z -130 at height 11.6), clerks inside it at z -150, customers in front at z -112."
-  },
-  {
-   "id": "grm-items",
+   "id": "extra-parum-grm-3",
    "place": "parum-grm",
    "city": "Parum",
    "shop": 3,
-   "name": "GRM Items",
+   "name": "Items (GRM Shop)",
    "stage": 12,
    "group": 0,
    "category": 2,
    "menu": 0,
-   "clerk": 6,
-   "model": 81,
-   "pos": [
-    40.0,
-    0.0,
-    -150.0
-   ],
-   "ry": 0.0,
-   "at": [
-    40.0,
-    0.0,
-    -112.0
-   ],
-   "radius": 9.0,
-   "camera": [
-    0.0,
-    16.0,
-    45.0,
-    0.0,
-    13.0,
-    0.0,
-    -10.0,
-    15.0,
-    35.0,
-    0.0,
-    12.0,
-    0.0
-   ],
-   "purpose": "Field consumables: mates, photon charges, traps, drinks",
-   "source": "creator (2026-11-06): the GRM shop gets its clerks and counters, selling GRM's own weapons, armor, technics and photon arts. psu-clementine.com/wiki/GRM: the GRM Shop sells GRM-brand weapons and line shields, arm units, field consumables, photon art disks, and has a grind counter. itemShopList.ynr: shop 3 = group 0 (Parum: its weapon list is only GRM-made weapons, code byte 3 = 0) category 2. cx0200 collision: a counter shaped like a П at the north wall (prongs x +-60 z -170..-130, top z -130 at height 11.6), clerks inside it at z -150, customers in front at z -112."
-  },
-  {
-   "id": "colony-weapons-weapons",
-   "place": "colony-weapons",
-   "city": "Clyez City",
-   "shop": 30,
-   "name": "Weapons",
-   "stage": 12,
-   "group": 3,
-   "category": 0,
-   "menu": 0,
-   "clerk": 0,
-   "model": 88,
-   "pos": [
-    -50.0,
-    0.0,
-    -86.0
-   ],
-   "ry": 0.0,
-   "at": [
-    -50.0,
-    0.0,
-    -60.0
-   ],
-   "radius": 9.0,
-   "camera": [
-    0.0,
-    16.0,
-    45.0,
-    0.0,
-    13.0,
-    0.0,
-    -10.0,
-    15.0,
-    35.0,
-    0.0,
-    12.0,
-    0.0
-   ],
-   "purpose": "The Guardians weapon shop: every maker's weapons (itemShopData12_00Weapon group 3)",
-   "source": "creator (2026-11-11): the 2F doorway they stopped at (-316, 80, -1214) leads to the weapons room; Map Viewer: xf_sn_cg0101_00 at x -7.8, z 104.5, facing 183 is its entrance. cg0101 'arms' room (x 0): back counter in two sections at z -70..-80 (x -75..-25 and 25..75, top 20-23), floor behind at z -85..-90, customers in front at z -60. itemShopList.ynr group 3 = the Colony (its weapon list mixes all makers). Shop 30 = group 3 category 0."
-  },
-  {
-   "id": "colony-weapons-units",
-   "place": "colony-weapons",
-   "city": "Clyez City",
-   "shop": 40,
-   "name": "Units",
-   "stage": 12,
-   "group": 3,
-   "category": 11,
-   "menu": 0,
    "clerk": 4,
-   "model": 89,
+   "model": 101,
    "pos": [
-    50.0,
+    138.0,
     0.0,
-    -86.0
-   ],
-   "ry": 0.0,
-   "at": [
-    50.0,
-    0.0,
-    -60.0
-   ],
-   "radius": 9.0,
-   "camera": [
-    0.0,
-    16.0,
-    45.0,
-    0.0,
-    13.0,
-    0.0,
-    -10.0,
-    15.0,
-    35.0,
-    0.0,
-    12.0,
-    0.0
-   ],
-   "purpose": "Arm, body and leg units (itemShopData12_11Unit group 3)",
-   "source": "creator (2026-11-11): the 2F doorway they stopped at (-316, 80, -1214) leads to the weapons room; Map Viewer: xf_sn_cg0101_00 at x -7.8, z 104.5, facing 183 is its entrance. cg0101 'arms' room (x 0): back counter in two sections at z -70..-80 (x -75..-25 and 25..75, top 20-23), floor behind at z -85..-90, customers in front at z -60. itemShopList.ynr group 3 = the Colony (its weapon list mixes all makers). Shop 40 = group 3 category 11."
-  },
-  {
-   "id": "colony-grinder-1",
-   "place": "colony-grinder",
-   "city": "Clyez City",
-   "shop": 50,
-   "name": "Weapon Grinding 1",
-   "stage": 12,
-   "group": 3,
-   "category": 0,
-   "menu": 5,
-   "clerk": 0,
-   "model": 80,
-   "pos": [
-    -2010.0,
-    0.0,
-    -92.0
-   ],
-   "ry": 0.0,
-   "at": [
-    -2010.0,
-    0.0,
-    -62.0
-   ],
-   "radius": 9.0,
-   "camera": [
-    0.0,
-    16.0,
-    45.0,
-    0.0,
-    13.0,
-    0.0,
-    -10.0,
-    15.0,
-    35.0,
-    0.0,
-    12.0,
-    0.0
-   ],
-   "purpose": "Weapon grinding (Wpn. Upgrade): the game's grind menu; the server answers a grind request it doesn't know yet with a refusal",
-   "source": "creator (2026-11-14): 'in my last position in front of me at the desk there should be 2 assistants just like the video (youtube H4sc4RUanBg), make the counters in the little space behind the desk facing at me'. Last spot (06:55 session) (-1998, 0, -73.5) at cg0100's junk room desk: collision.ynr: desk top y 23 at x -2042..-1957 z -104..-72, front counter y 9 with two raised terminals y 14 at x -2015..-2005 and -1995..-1985 (z -86..-72), floor pocket behind them y 0 at x -2025..-1975 z -98..-86. The beta has no male clerk with shop motions; 80/81 are the blue-capped clerks (as GRM). menu 5 = the grind menu (TShopControl mode 4, 82358810)."
-  },
-  {
-   "id": "colony-grinder-2",
-   "place": "colony-grinder",
-   "city": "Clyez City",
-   "shop": 51,
-   "name": "Weapon Grinding 2",
-   "stage": 12,
-   "group": 3,
-   "category": 0,
-   "menu": 5,
-   "clerk": 0,
-   "model": 81,
-   "pos": [
-    -1990.0,
-    0.0,
-    -92.0
-   ],
-   "ry": 0.0,
-   "at": [
-    -1990.0,
-    0.0,
-    -62.0
-   ],
-   "radius": 9.0,
-   "camera": [
-    0.0,
-    16.0,
-    45.0,
-    0.0,
-    13.0,
-    0.0,
-    -10.0,
-    15.0,
-    35.0,
-    0.0,
-    12.0,
-    0.0
-   ],
-   "purpose": "Weapon grinding (Wpn. Upgrade): the game's grind menu; the server answers a grind request it doesn't know yet with a refusal",
-   "source": "creator (2026-11-14): 'in my last position in front of me at the desk there should be 2 assistants just like the video (youtube H4sc4RUanBg), make the counters in the little space behind the desk facing at me'. Last spot (06:55 session) (-1998, 0, -73.5) at cg0100's junk room desk: collision.ynr: desk top y 23 at x -2042..-1957 z -104..-72, front counter y 9 with two raised terminals y 14 at x -2015..-2005 and -1995..-1985 (z -86..-72), floor pocket behind them y 0 at x -2025..-1975 z -98..-86. The beta has no male clerk with shop motions; 80/81 are the blue-capped clerks (as GRM). menu 5 = the grind menu (TShopControl mode 4, 82358810)."
-  },
-  {
-   "id": "parum-disc-synthesis-1",
-   "place": "parum-shop-row",
-   "city": "Parum",
-   "shop": 60,
-   "name": "GRM Synthesis Boards",
-   "stage": 12,
-   "group": 0,
-   "category": 9,
-   "menu": 0,
-   "clerk": 5,
-   "model": 81,
-   "pos": [
-    -2048.0,
-    0.0,
-    -95.0
-   ],
-   "ry": 0.0,
-   "at": [
-    -2048.0,
-    0.0,
-    -56.0
-   ],
-   "radius": 9.0,
-   "camera": [
-    0.0,
-    16.0,
-    45.0,
-    0.0,
-    13.0,
-    0.0,
-    -10.0,
-    15.0,
-    35.0,
-    0.0,
-    12.0,
-    0.0
-   ],
-   "purpose": "Synthesis boards, front desk: the clerk behind the desk in front of where players walk up, facing them (north). Sells the GRM (Parum) board list: the boards the mag is given to make items.",
-   "source": "creator 2026-12-03: 'put a npc shop behind the desk in front of me staring at me. It's going to bee known as a synthesis shop for discs usually theres two npcs in this shop one in front of the desk in front of me and to the right desk an npc as well'. EMMY in parum-shop-row at (-2048.0, 0, -63.9) facing 176 (server.log 22:30:21 0514). cx0100 collision: the desk in front is a counter top y 10 running east-west at z -64..-80 from x -2058 to -2028, floor behind it x -2084..-2036 down to z -110; to her right (west) an L of the same desk runs north-south at x -2064..-2080 from z -8 to -68, floor behind it x -2096..-2084. No disc synthesis menu is known in the game (menus: 0 buy and sell, 5 grinding, 6-9 clothes and parts, 14 Lumilass), so these sell the disc list as GRM Disks does. creator 2026-12-03: 'there should be sheets in the private server files that shows what the grm synthesis shop should have for disks that go into the mag': the game's own Parum lists (group 0, as the GRM counters), itemShopData12_09Board (42 synthesis boards, what the partner machine is given to make items) and itemShopData12_08Material (46 materials the boards use), read by tools/shop_items.py's reader."
-  },
-  {
-   "id": "parum-disc-synthesis-2",
-   "place": "parum-shop-row",
-   "city": "Parum",
-   "shop": 61,
-   "name": "GRM Synthesis Boards 2",
-   "stage": 12,
-   "group": 0,
-   "category": 9,
-   "menu": 0,
-   "clerk": 1,
-   "model": 80,
-   "pos": [
-    -2090.0,
-    0.0,
-    -38.0
-   ],
-   "ry": 90.0,
-   "at": [
-    -2054.0,
-    0.0,
-    -38.0
-   ],
-   "radius": 9.0,
-   "camera": [
-    0.0,
-    16.0,
-    45.0,
-    0.0,
-    13.0,
-    0.0,
-    -10.0,
-    15.0,
-    35.0,
-    0.0,
-    12.0,
-    0.0
-   ],
-   "purpose": "Synthesis boards, right-hand desk: the clerk behind the west desk, facing east across it. Sells the same GRM (Parum) board list as the front desk.",
-   "source": "creator 2026-12-03: 'put a npc shop behind the desk in front of me staring at me. It's going to bee known as a synthesis shop for discs usually theres two npcs in this shop one in front of the desk in front of me and to the right desk an npc as well'. EMMY in parum-shop-row at (-2048.0, 0, -63.9) facing 176 (server.log 22:30:21 0514). cx0100 collision: the desk in front is a counter top y 10 running east-west at z -64..-80 from x -2058 to -2028, floor behind it x -2084..-2036 down to z -110; to her right (west) an L of the same desk runs north-south at x -2064..-2080 from z -8 to -68, floor behind it x -2096..-2084. No disc synthesis menu is known in the game (menus: 0 buy and sell, 5 grinding, 6-9 clothes and parts, 14 Lumilass), so these sell the disc list as GRM Disks does. creator 2026-12-03: 'there should be sheets in the private server files that shows what the grm synthesis shop should have for disks that go into the mag': the game's own Parum lists (group 0, as the GRM counters), itemShopData12_09Board (42 synthesis boards, what the partner machine is given to make items) and itemShopData12_08Material (46 materials the boards use), read by tools/shop_items.py's reader. creator 2026-12-03: 'both clerks are selling boards'."
-  },
-  {
-   "id": "parum-synthesis-materials-1",
-   "place": "parum-shop-row",
-   "city": "Parum",
-   "shop": 62,
-   "name": "GRM Synthesis Materials",
-   "stage": 12,
-   "group": 0,
-   "category": 8,
-   "menu": 0,
-   "clerk": 5,
-   "model": 81,
-   "pos": [
-    -1955.0,
-    0.0,
-    -95.0
-   ],
-   "ry": 0.0,
-   "at": [
-    -1955.0,
-    0.0,
-    -56.0
-   ],
-   "radius": 9.0,
-   "camera": [
-    0.0,
-    16.0,
-    45.0,
-    0.0,
-    13.0,
-    0.0,
-    -10.0,
-    15.0,
-    35.0,
-    0.0,
-    12.0,
-    0.0
-   ],
-   "purpose": "Synthesis materials, front desk: the clerk behind the desk in front of where players walk up, facing them (north). Sells the GRM (Parum) material list the mag's boards use.",
-   "source": "creator 2026-12-04: 'put a npoc in front of me and a npc to the right of me behind the desk and have it provide resources to make sythenesis'. EMMY in parum-shop-row at (-1955.3, 0, -63.8) facing 176 (server.log 00:31:40 0514). cx0100 collision (scratch20/desks2.py): the desk in front runs east-west at z -66..-78 from x -1982 to -1930, floor behind it x -1966..-1930 down to z -114; to her right (west, as at the board shop) a desk runs north-south at x -1986..-1966 from z -114 to -78, customers' floor west of it x -2014..-1986. Sells the game's own Parum material list (itemShopData12_08Material group 0: what the mag's synthesis boards use), read by tools/shop_items.py's reader."
-  },
-  {
-   "id": "parum-synthesis-materials-2",
-   "place": "parum-shop-row",
-   "city": "Parum",
-   "shop": 63,
-   "name": "GRM Synthesis Materials 2",
-   "stage": 12,
-   "group": 0,
-   "category": 8,
-   "menu": 0,
-   "clerk": 1,
-   "model": 80,
-   "pos": [
-    -1960.0,
-    0.0,
-    -97.0
+    95.0
    ],
    "ry": 270.0,
    "at": [
-    -1995.0,
+    130.0,
     0.0,
-    -97.0
+    95.0
    ],
-   "radius": 9.0,
+   "radius": 15.0,
    "camera": [
     0.0,
     16.0,
@@ -552,33 +1208,33 @@
     12.0,
     0.0
    ],
-   "purpose": "Synthesis materials, right-hand desk: the clerk behind the north-south desk, facing west across it. Sells the same material list.",
-   "source": "creator 2026-12-04: 'put a npoc in front of me and a npc to the right of me behind the desk and have it provide resources to make sythenesis'. EMMY in parum-shop-row at (-1955.3, 0, -63.8) facing 176 (server.log 00:31:40 0514). cx0100 collision (scratch20/desks2.py): the desk in front runs east-west at z -66..-78 from x -1982 to -1930, floor behind it x -1966..-1930 down to z -114; to her right (west, as at the board shop) a desk runs north-south at x -1986..-1966 from z -114 to -78, customers' floor west of it x -2014..-1986. Sells the game's own Parum material list (itemShopData12_08Material group 0: what the mag's synthesis boards use), read by tools/shop_items.py's reader."
+   "purpose": "Extra Mode's shop counter 3 (Items (GRM Shop)) in GRM Shop: its clerk (model 101, greeting 4) where the full game has them; itemShopList row: group 0, category 2",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cx0200_00 type 45 / 18; tools/extra_mode.py"
   },
   {
-   "id": "colony-guards-shields",
-   "place": "colony-weapons",
-   "city": "Clyez City",
-   "shop": 31,
-   "name": "Line Shields",
+   "id": "extra-parum-grm-1",
+   "place": "parum-grm",
+   "city": "Parum",
+   "shop": 1,
+   "name": "Line Shields (GRM Shop)",
    "stage": 12,
-   "group": 3,
+   "group": 0,
    "category": 1,
    "menu": 0,
-   "clerk": 1,
-   "model": 88,
+   "clerk": 7,
+   "model": 112,
    "pos": [
-    1948.0,
+    -138.0,
     0.0,
-    -86.0
+    -95.0
    ],
-   "ry": 0.0,
+   "ry": 90.0,
    "at": [
-    1948.0,
+    -130.0,
     0.0,
-    -58.0
+    -95.0
    ],
-   "radius": 9.0,
+   "radius": 15.0,
    "camera": [
     0.0,
     16.0,
@@ -593,33 +1249,33 @@
     12.0,
     0.0
    ],
-   "purpose": "Armor, the guards room's left desk: the clerk behind it at its computer, facing the customers (south). Sells the Colony's line shields (itemShopData12_01Shield group 3)",
-   "source": "request 2026-12-13: 'for the two desks in front of me put a npc behind behind them facing me each at that computer. The one on the left is supposed to sell armor pieces and the one on the right is supposed to sell armor pices to put into the armor.' EMMY's last spot (server.log 22:57:56 0514): colony-weapons (1949.8, 0, -66.1) facing 145, at the front of the left desk of cg0101's 'guards' room (x 2000; reached by the 0.6.313 warp). cg0101 collision: two curved desks against the north wall, mirror images about x 1995; their middle sections run east-west, top y 23 at z -78..-66, floor behind at z -88..-80, customers' floor in front from z -64 (as the arms room's counter at x 0); itemShopList.ynr row 31 = group 3 (the Colony) category 1 (shields), unused until now; added 2026-12-13"
+   "purpose": "Extra Mode's shop counter 1 (Line Shields (GRM Shop)) in GRM Shop: its clerk (model 112, greeting 7) where the full game has them; itemShopList row: group 0, category 1",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cx0200_00 type 45 / 18; tools/extra_mode.py"
   },
   {
-   "id": "colony-guards-units",
-   "place": "colony-weapons",
-   "city": "Clyez City",
-   "shop": 64,
-   "name": "Units",
+   "id": "extra-parum-grm-42",
+   "place": "parum-grm",
+   "city": "Parum",
+   "shop": 42,
+   "name": "Units (GRM Shop)",
    "stage": 12,
-   "group": 3,
+   "group": 0,
    "category": 11,
    "menu": 0,
-   "clerk": 4,
-   "model": 89,
+   "clerk": 3,
+   "model": 102,
    "pos": [
-    2042.0,
+    -23.0,
     0.0,
-    -86.0
+    -50.0
    ],
-   "ry": 0.0,
+   "ry": 270.0,
    "at": [
-    2042.0,
+    -30.0,
     0.0,
-    -58.0
+    -50.0
    ],
-   "radius": 9.0,
+   "radius": 15.0,
    "camera": [
     0.0,
     16.0,
@@ -634,8 +1290,1197 @@
     12.0,
     0.0
    ],
-   "purpose": "Units for line shields, the guards room's right desk: the clerk behind it at its computer, facing the customers (south). Sells the Colony's units (itemShopData12_11Unit group 3), the same list as the arms room's units counter",
-   "source": "request 2026-12-13: 'for the two desks in front of me put a npc behind behind them facing me each at that computer. The one on the left is supposed to sell armor pieces and the one on the right is supposed to sell armor pices to put into the armor.' EMMY's last spot (server.log 22:57:56 0514): colony-weapons (1949.8, 0, -66.1) facing 145, at the front of the left desk of cg0101's 'guards' room (x 2000; reached by the 0.6.313 warp). cg0101 collision: two curved desks against the north wall, mirror images about x 1995; their middle sections run east-west, top y 23 at z -78..-66, floor behind at z -88..-80, customers' floor in front from z -64 (as the arms room's counter at x 0); the Colony's unit list is itemShopList.ynr row 40 (group 3 category 11), which the arms room's counter (colony-weapons-units) already uses, so this counter takes a shop number of its own past the table (64), with its own MongoDB list, as parum-synthesis-materials-2 (63); added 2026-12-13"
+   "purpose": "Extra Mode's shop counter 42 (Units (GRM Shop)) in GRM Shop: its clerk (model 102, greeting 3) where the full game has them; itemShopList row: group 0, category 11",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cx0200_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-parum-grm-2",
+   "place": "parum-grm",
+   "city": "Parum",
+   "shop": 2,
+   "name": "Disks (GRM Shop)",
+   "stage": 12,
+   "group": 0,
+   "category": 3,
+   "menu": 0,
+   "clerk": 2,
+   "model": 92,
+   "pos": [
+    23.0,
+    0.0,
+    -50.0
+   ],
+   "ry": 90.0,
+   "at": [
+    30.0,
+    0.0,
+    -50.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 2 (Disks (GRM Shop)) in GRM Shop: its clerk (model 92, greeting 2) where the full game has them; itemShopList row: group 0, category 3",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cx0200_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-parum-grm-90",
+   "place": "parum-grm",
+   "city": "Clyez City",
+   "shop": 90,
+   "name": "Grinding (GRM Shop)",
+   "stage": 12,
+   "group": 3,
+   "category": 0,
+   "menu": 5,
+   "clerk": 7,
+   "model": 107,
+   "pos": [
+    25.0,
+    0.0,
+    -142.0
+   ],
+   "ry": 0.0,
+   "at": [
+    25.0,
+    0.0,
+    -130.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 90 (Grinding (GRM Shop)) in GRM Shop: its clerk (model 107, greeting 7) where the full game has them; grinding",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cx0200_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-neudaiz-shops-26",
+   "place": "neudaiz-shops",
+   "city": "Neudaiz",
+   "shop": 26,
+   "name": "Men's Parts (Ohtoku City: Shopping District)",
+   "stage": 12,
+   "group": 1,
+   "category": 6,
+   "menu": 0,
+   "clerk": 4,
+   "model": 96,
+   "pos": [
+    1056.0,
+    0.0,
+    -82.0
+   ],
+   "ry": 0.0,
+   "at": [
+    1055.0,
+    0.0,
+    -65.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 26 (Men's Parts (Ohtoku City: Shopping District)) in Ohtoku City: Shopping District: its clerk (model 96, greeting 4) where the full game has them; itemShopList row: group 1, category 6",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cy0100_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-neudaiz-shops-27",
+   "place": "neudaiz-shops",
+   "city": "Neudaiz",
+   "shop": 27,
+   "name": "Women's Parts (Ohtoku City: Shopping District)",
+   "stage": 12,
+   "group": 1,
+   "category": 7,
+   "menu": 0,
+   "clerk": 9,
+   "model": 111,
+   "pos": [
+    943.0,
+    0.0,
+    -82.0
+   ],
+   "ry": 0.0,
+   "at": [
+    945.0,
+    0.0,
+    -65.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 27 (Women's Parts (Ohtoku City: Shopping District)) in Ohtoku City: Shopping District: its clerk (model 111, greeting 9) where the full game has them; itemShopList row: group 1, category 7",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cy0100_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-neudaiz-shops-29",
+   "place": "neudaiz-shops",
+   "city": "Neudaiz",
+   "shop": 29,
+   "name": "Boards (Ohtoku City: Shopping District)",
+   "stage": 12,
+   "group": 1,
+   "category": 9,
+   "menu": 0,
+   "clerk": 8,
+   "model": 110,
+   "pos": [
+    -917.0,
+    0.0,
+    5.0
+   ],
+   "ry": 270.0,
+   "at": [
+    -930.0,
+    0.0,
+    5.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 29 (Boards (Ohtoku City: Shopping District)) in Ohtoku City: Shopping District: its clerk (model 110, greeting 8) where the full game has them; itemShopList row: group 1, category 9",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cy0100_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-neudaiz-shops-28",
+   "place": "neudaiz-shops",
+   "city": "Neudaiz",
+   "shop": 28,
+   "name": "Materials (Ohtoku City: Shopping District)",
+   "stage": 12,
+   "group": 1,
+   "category": 8,
+   "menu": 0,
+   "clerk": 8,
+   "model": 115,
+   "pos": [
+    -1000.0,
+    0.0,
+    -82.0
+   ],
+   "ry": 0.0,
+   "at": [
+    -1000.0,
+    0.0,
+    -70.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 28 (Materials (Ohtoku City: Shopping District)) in Ohtoku City: Shopping District: its clerk (model 115, greeting 8) where the full game has them; itemShopList row: group 1, category 8",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cy0100_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-dagora-shops-18",
+   "place": "dagora-shops",
+   "city": "Neudaiz",
+   "shop": 18,
+   "name": "Materials (Dagora City: Shopping District)",
+   "stage": 12,
+   "group": 2,
+   "category": 8,
+   "menu": 0,
+   "clerk": 7,
+   "model": 115,
+   "pos": [
+    -2084.0,
+    0.0,
+    -40.0
+   ],
+   "ry": 90.0,
+   "at": [
+    -2070.0,
+    0.0,
+    -40.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 18 (Materials (Dagora City: Shopping District)) in Dagora City: Shopping District: its clerk (model 115, greeting 7) where the full game has them; itemShopList row: group 2, category 8",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cz0100_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-dagora-shops-19",
+   "place": "dagora-shops",
+   "city": "Neudaiz",
+   "shop": 19,
+   "name": "Boards (Dagora City: Shopping District)",
+   "stage": 12,
+   "group": 2,
+   "category": 9,
+   "menu": 0,
+   "clerk": 8,
+   "model": 110,
+   "pos": [
+    -1916.0,
+    0.0,
+    -40.0
+   ],
+   "ry": 270.0,
+   "at": [
+    -1930.0,
+    0.0,
+    -40.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 19 (Boards (Dagora City: Shopping District)) in Dagora City: Shopping District: its clerk (model 110, greeting 8) where the full game has them; itemShopList row: group 2, category 9",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cz0100_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-dagora-shops-17",
+   "place": "dagora-shops",
+   "city": "Neudaiz",
+   "shop": 17,
+   "name": "Women's Parts (Dagora City: Shopping District)",
+   "stage": 12,
+   "group": 2,
+   "category": 7,
+   "menu": 0,
+   "clerk": 9,
+   "model": 116,
+   "pos": [
+    1916.0,
+    0.0,
+    -40.0
+   ],
+   "ry": 90.0,
+   "at": [
+    1930.0,
+    0.0,
+    -40.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 17 (Women's Parts (Dagora City: Shopping District)) in Dagora City: Shopping District: its clerk (model 116, greeting 9) where the full game has them; itemShopList row: group 2, category 7",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cz0100_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-dagora-shops-16",
+   "place": "dagora-shops",
+   "city": "Neudaiz",
+   "shop": 16,
+   "name": "Men's Parts (Dagora City: Shopping District)",
+   "stage": 12,
+   "group": 2,
+   "category": 6,
+   "menu": 0,
+   "clerk": 4,
+   "model": 101,
+   "pos": [
+    2084.0,
+    0.0,
+    -40.0
+   ],
+   "ry": 270.0,
+   "at": [
+    2070.0,
+    0.0,
+    -40.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 16 (Men's Parts (Dagora City: Shopping District)) in Dagora City: Shopping District: its clerk (model 101, greeting 4) where the full game has them; itemShopList row: group 2, category 6",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cz0100_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-colony-3-east-34",
+   "place": "colony-3-east",
+   "city": "Clyez City",
+   "shop": 34,
+   "name": "Men's Clothes (Clyez City 3F East Shopping Area)",
+   "stage": 12,
+   "group": 3,
+   "category": 4,
+   "menu": 0,
+   "clerk": 2,
+   "model": 126,
+   "pos": [
+    50.0,
+    0.0,
+    -82.0
+   ],
+   "ry": 0.0,
+   "at": [
+    50.0,
+    0.0,
+    -70.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 34 (Men's Clothes (Clyez City 3F East Shopping Area)) in Clyez City 3F East Shopping Area: its clerk (model 126, greeting 2) where the full game has them; itemShopList row: group 3, category 4",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cg0102_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-colony-3-east-35",
+   "place": "colony-3-east",
+   "city": "Clyez City",
+   "shop": 35,
+   "name": "Women's Clothes (Clyez City 3F East Shopping Area)",
+   "stage": 12,
+   "group": 3,
+   "category": 5,
+   "menu": 0,
+   "clerk": 7,
+   "model": 122,
+   "pos": [
+    -50.0,
+    0.0,
+    -82.0
+   ],
+   "ry": 0.0,
+   "at": [
+    -50.0,
+    0.0,
+    -70.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 35 (Women's Clothes (Clyez City 3F East Shopping Area)) in Clyez City 3F East Shopping Area: its clerk (model 122, greeting 7) where the full game has them; itemShopList row: group 3, category 5",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cg0102_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-parum-shop-row-4",
+   "place": "parum-shop-row",
+   "city": "Parum",
+   "shop": 4,
+   "name": "Men's Clothes (Parum Shop Row)",
+   "stage": 12,
+   "group": 0,
+   "category": 4,
+   "menu": 0,
+   "clerk": 1,
+   "model": 127,
+   "pos": [
+    50.0,
+    0.0,
+    -82.0
+   ],
+   "ry": 0.0,
+   "at": [
+    50.0,
+    0.0,
+    -70.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 4 (Men's Clothes (Parum Shop Row)) in Parum Shop Row: its clerk (model 127, greeting 1) where the full game has them; itemShopList row: group 0, category 4",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cx0100_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-parum-shop-row-5",
+   "place": "parum-shop-row",
+   "city": "Parum",
+   "shop": 5,
+   "name": "Women's Clothes (Parum Shop Row)",
+   "stage": 12,
+   "group": 0,
+   "category": 5,
+   "menu": 0,
+   "clerk": 6,
+   "model": 123,
+   "pos": [
+    -50.0,
+    0.0,
+    -82.0
+   ],
+   "ry": 0.0,
+   "at": [
+    -50.0,
+    0.0,
+    -70.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 5 (Women's Clothes (Parum Shop Row)) in Parum Shop Row: its clerk (model 123, greeting 6) where the full game has them; itemShopList row: group 0, category 5",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cx0100_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-neudaiz-shops-24",
+   "place": "neudaiz-shops",
+   "city": "Neudaiz",
+   "shop": 24,
+   "name": "Men's Clothes (Ohtoku City: Shopping District)",
+   "stage": 12,
+   "group": 1,
+   "category": 4,
+   "menu": 0,
+   "clerk": 2,
+   "model": 127,
+   "pos": [
+    50.0,
+    0.0,
+    -82.0
+   ],
+   "ry": 0.0,
+   "at": [
+    50.0,
+    0.0,
+    -70.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 24 (Men's Clothes (Ohtoku City: Shopping District)) in Ohtoku City: Shopping District: its clerk (model 127, greeting 2) where the full game has them; itemShopList row: group 1, category 4",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cy0100_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-neudaiz-shops-25",
+   "place": "neudaiz-shops",
+   "city": "Neudaiz",
+   "shop": 25,
+   "name": "Women's Clothes (Ohtoku City: Shopping District)",
+   "stage": 12,
+   "group": 1,
+   "category": 5,
+   "menu": 0,
+   "clerk": 7,
+   "model": 123,
+   "pos": [
+    -50.0,
+    0.0,
+    -82.0
+   ],
+   "ry": 0.0,
+   "at": [
+    -50.0,
+    0.0,
+    -70.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 25 (Women's Clothes (Ohtoku City: Shopping District)) in Ohtoku City: Shopping District: its clerk (model 123, greeting 7) where the full game has them; itemShopList row: group 1, category 5",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cy0100_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-dagora-shops-14",
+   "place": "dagora-shops",
+   "city": "Neudaiz",
+   "shop": 14,
+   "name": "Men's Clothes (Dagora City: Shopping District)",
+   "stage": 12,
+   "group": 2,
+   "category": 4,
+   "menu": 0,
+   "clerk": 2,
+   "model": 126,
+   "pos": [
+    84.0,
+    0.0,
+    -40.0
+   ],
+   "ry": 270.0,
+   "at": [
+    70.0,
+    0.0,
+    -40.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 14 (Men's Clothes (Dagora City: Shopping District)) in Dagora City: Shopping District: its clerk (model 126, greeting 2) where the full game has them; itemShopList row: group 2, category 4",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cz0100_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "extra-dagora-shops-15",
+   "place": "dagora-shops",
+   "city": "Neudaiz",
+   "shop": 15,
+   "name": "Women's Clothes (Dagora City: Shopping District)",
+   "stage": 12,
+   "group": 2,
+   "category": 5,
+   "menu": 0,
+   "clerk": 7,
+   "model": 122,
+   "pos": [
+    -84.0,
+    0.0,
+    -40.0
+   ],
+   "ry": 90.0,
+   "at": [
+    -70.0,
+    0.0,
+    -40.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Extra Mode's shop counter 15 (Women's Clothes (Dagora City: Shopping District)) in Dagora City: Shopping District: its clerk (model 122, greeting 7) where the full game has them; itemShopList row: group 2, category 5",
+   "source": "request 2026-12-21: 'Setup everything'; quest 13001 xf_sn_cz0100_00 type 45 / 18; tools/extra_mode.py"
+  },
+  {
+   "id": "online-aurorey-viewing-plaza-shop-620",
+   "place": "online-aurorey-viewing-plaza",
+   "city": "Clyez City",
+   "shop": 2,
+   "name": "Items (Aurorey Viewing Plaza)",
+   "stage": 12,
+   "group": 3,
+   "category": 2,
+   "menu": 0,
+   "clerk": 4,
+   "model": 101,
+   "pos": [
+    -196.5,
+    0.0,
+    323.2
+   ],
+   "ry": 140.0,
+   "at": [
+    -188.6,
+    0.0,
+    310.7
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "The online Aurorey Viewing Plaza's shop counter and its clerk (model 101, greeting 4) where the online game has them. Its online shop 620 was a list Sega's server sent, kept nowhere, so it sells the planet's Items list (itemShopList group 3, category 2)",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Aurorey-View-Plaza.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "online-dallgun-view-plaza-shop-620",
+   "place": "online-dallgun-view-plaza",
+   "city": "Clyez City",
+   "shop": 2,
+   "name": "Items (Dallgun View - Plaza)",
+   "stage": 12,
+   "group": 3,
+   "category": 2,
+   "menu": 0,
+   "clerk": 4,
+   "model": 101,
+   "pos": [
+    80.0,
+    0.0,
+    -410.0
+   ],
+   "ry": 0.0,
+   "at": [
+    80.0,
+    0.0,
+    -395.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "The online Dallgun View - Plaza's shop counter and its clerk (model 101, greeting 4) where the online game has them. Its online shop 620 was a list Sega's server sent, kept nowhere, so it sells the planet's Items list (itemShopList group 3, category 2)",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Dallgun-View-Plaza.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "online-dallgun-view-plaza-shop-644",
+   "place": "online-dallgun-view-plaza",
+   "city": "Clyez City",
+   "shop": 2,
+   "name": "Items (Dallgun View - Plaza)",
+   "stage": 12,
+   "group": 3,
+   "category": 2,
+   "menu": 0,
+   "clerk": 3,
+   "model": 94,
+   "pos": [
+    0.0,
+    0.0,
+    -40.0
+   ],
+   "ry": 180.0,
+   "at": [
+    0.0,
+    0.0,
+    -53.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "The online Dallgun View - Plaza's shop counter and its clerk (model 94, greeting 3) where the online game has them. Its online shop 644 was a list Sega's server sent, kept nowhere, so it sells the planet's Items list (itemShopList group 3, category 2)",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Dallgun-View-Plaza.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "online-hive-3-shop-620",
+   "place": "online-hive-3",
+   "city": "Clyez City",
+   "shop": 2,
+   "name": "Items (HIVE - #3)",
+   "stage": 12,
+   "group": 3,
+   "category": 2,
+   "menu": 0,
+   "clerk": 4,
+   "model": 101,
+   "pos": [
+    1.3,
+    -2.0,
+    -164.1
+   ],
+   "ry": 0.0,
+   "at": [
+    1.1,
+    -2.0,
+    -150.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "The online HIVE - #3's shop counter and its clerk (model 101, greeting 4) where the online game has them. Its online shop 620 was a list Sega's server sent, kept nowhere, so it sells the planet's Items list (itemShopList group 3, category 2)",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/HIVE-#3.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "online-raffon-lakeshore-shop-512",
+   "place": "online-raffon-lakeshore",
+   "city": "Parum",
+   "shop": 2,
+   "name": "Items (Raffon Lakeshore)",
+   "stage": 12,
+   "group": 0,
+   "category": 2,
+   "menu": 0,
+   "clerk": 4,
+   "model": 101,
+   "pos": [
+    24.2,
+    0.0,
+    52.2
+   ],
+   "ry": 270.0,
+   "at": [
+    16.9,
+    0.0,
+    52.5
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "The online Raffon Lakeshore's shop counter and its clerk (model 101, greeting 4) where the online game has them. Its online shop 512 was a list Sega's server sent, kept nowhere, so it sells the planet's Items list (itemShopList group 0, category 2)",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Raffon-Lakeshore.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "online-foran-waterfall-shop-512",
+   "place": "online-foran-waterfall",
+   "city": "Parum",
+   "shop": 2,
+   "name": "Items (Foran Waterfall)",
+   "stage": 12,
+   "group": 0,
+   "category": 2,
+   "menu": 0,
+   "clerk": 4,
+   "model": 101,
+   "pos": [
+    65.0,
+    0.0,
+    -16.0
+   ],
+   "ry": 270.0,
+   "at": [
+    50.3,
+    0.0,
+    -14.8
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "The online Foran Waterfall's shop counter and its clerk (model 101, greeting 4) where the online game has them. Its online shop 512 was a list Sega's server sent, kept nowhere, so it sells the planet's Items list (itemShopList group 0, category 2)",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Foran-Waterfall.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "online-shikon-tanze-route-shop-586",
+   "place": "online-shikon-tanze-route",
+   "city": "Neudaiz",
+   "shop": 2,
+   "name": "Items (Shikon Tanze route)",
+   "stage": 12,
+   "group": 1,
+   "category": 2,
+   "menu": 0,
+   "clerk": 4,
+   "model": 101,
+   "pos": [
+    95.1,
+    0.0,
+    -376.6
+   ],
+   "ry": 45.0,
+   "at": [
+    105.1,
+    0.0,
+    -368.2
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "The online Shikon Tanze route's shop counter and its clerk (model 101, greeting 4) where the online game has them. Its online shop 586 was a list Sega's server sent, kept nowhere, so it sells the planet's Items list (itemShopList group 1, category 2)",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Shikon-Tanze-route.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "online-agata-islands-egam-shop-586",
+   "place": "online-agata-islands-egam",
+   "city": "Neudaiz",
+   "shop": 2,
+   "name": "Items (Agata Islands - Egam)",
+   "stage": 12,
+   "group": 1,
+   "category": 2,
+   "menu": 0,
+   "clerk": 4,
+   "model": 101,
+   "pos": [
+    83.7,
+    0.0,
+    258.1
+   ],
+   "ry": 270.0,
+   "at": [
+    67.3,
+    0.0,
+    257.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "The online Agata Islands - Egam's shop counter and its clerk (model 101, greeting 4) where the online game has them. Its online shop 586 was a list Sega's server sent, kept nowhere, so it sells the planet's Items list (itemShopList group 1, category 2)",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Agata-Islands-Egam.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "online-kugo-hot-springs-shop-586",
+   "place": "online-kugo-hot-springs",
+   "city": "Neudaiz",
+   "shop": 2,
+   "name": "Items (Kugo Hot Springs)",
+   "stage": 12,
+   "group": 1,
+   "category": 2,
+   "menu": 0,
+   "clerk": 4,
+   "model": 101,
+   "pos": [
+    -24.2,
+    30.0,
+    -53.0
+   ],
+   "ry": 270.0,
+   "at": [
+    -37.8,
+    30.1,
+    -52.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "The online Kugo Hot Springs's shop counter and its clerk (model 101, greeting 4) where the online game has them. Its online shop 586 was a list Sega's server sent, kept nowhere, so it sells the planet's Items list (itemShopList group 1, category 2)",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Kugo-Hot-Springs.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "online-w-kugu-ajis-kugu-shop-549",
+   "place": "online-w-kugu-ajis-kugu",
+   "city": "Neudaiz",
+   "shop": 2,
+   "name": "Items (W Kugu - Ajis Kugu)",
+   "stage": 12,
+   "group": 2,
+   "category": 2,
+   "menu": 0,
+   "clerk": 4,
+   "model": 101,
+   "pos": [
+    156.5,
+    6.1,
+    -35.0
+   ],
+   "ry": 0.0,
+   "at": [
+    156.5,
+    6.1,
+    -32.0
+   ],
+   "radius": 10.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "The online W Kugu - Ajis Kugu's shop counter and its clerk (model 101, greeting 4) where the online game has them. Its online shop 549 was a list Sega's server sent, kept nowhere, so it sells the planet's Items list (itemShopList group 2, category 2)",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/W-Kugu-Ajis-Kugu.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "online-n-cont-vio-tonga-shop-549",
+   "place": "online-n-cont-vio-tonga",
+   "city": "Neudaiz",
+   "shop": 2,
+   "name": "Items (N Cont - Vio Tonga)",
+   "stage": 12,
+   "group": 2,
+   "category": 2,
+   "menu": 0,
+   "clerk": 4,
+   "model": 101,
+   "pos": [
+    -120.0,
+    -4.6,
+    -270.0
+   ],
+   "ry": 0.0,
+   "at": [
+    -120.0,
+    -5.2,
+    -260.0
+   ],
+   "radius": 15.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "The online N Cont - Vio Tonga's shop counter and its clerk (model 101, greeting 4) where the online game has them. Its online shop 549 was a list Sega's server sent, kept nowhere, so it sells the planet's Items list (itemShopList group 2, category 2)",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/N-Cont-Vio-Tonga.nbl); tools/online_lobbies.py"
   }
  ]
 }

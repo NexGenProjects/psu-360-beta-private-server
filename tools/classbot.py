@@ -3,10 +3,12 @@ reads the class list, picks one (class_picks), checks a second pick is refused, 
 the class's job and items. Reads the result back from the server's saved account.
 By default the character arrives with the class already set, as the patched creation menu sends it (game_patch class-*), and must have its
 class's items at once. With 'door' it arrives with no known class (job 9) and picks at the Type Counter instead.
-usage: python -I tools/classbot.py <account json holding a character> <server data folder> [class id, ranger by default] [door]"""
+Also checks the bag's class table is weapon_ranks.json's class_rules set (added 2026-12-22).
+usage: python -I tools/classbot.py <account json holding a character> [server data folder, else MELTY_NET_DIR] [class id, ranger by default] [door]"""
 import base64, json, os, socket, struct, sys, time
 
-SRC, DATA = sys.argv[1], sys.argv[2]
+SRC = sys.argv[1]
+DATA = sys.argv[2] if len(sys.argv) > 2 else os.environ.get('MELTY_NET_DIR', '')     # the runbot scripts give the data folder as MELTY_NET_DIR (added 2026-12-22)
 PICK = sys.argv[3] if len(sys.argv) > 3 else 'ranger'
 DOOR_WAY = len(sys.argv) > 4 and sys.argv[4] == 'door'
 HOST = '127.0.0.1'
@@ -56,11 +58,15 @@ def packet(cat, sub, size, chan=2):
     return p
 
 
+LAST = {}      # the last packet of each command (added 2026-12-22: the bag's class table is read from 0A0A)
+
+
 def until(s, want):
     seen = []
     while True:
         p = recv_packet(s)
         seen.append(cmd(p))
+        LAST[cmd(p)] = p
         if cmd(p) == '022D':
             s.sendall(packet(2, 0x2E, 60))
         if cmd(p) == want:
@@ -115,13 +121,30 @@ recv_packet(g)
 g.sendall(packet(2, 0x1C, 44))
 _, seen = until(g, '0236')
 print('first place loaded:', seen)
-acct = json.load(open(saved, encoding='utf-8'))
+
+
+def read_saved(first=False):
+    """The saved account after the server's next background write (every SaveWriteSeconds, 3): up to 10 s for the first file, 3.5 s for a
+    change; 0.5 s read it before the change, or before the file was there. Added 2026-12-22."""
+    was = os.path.getmtime(saved) if os.path.exists(saved) else 0
+    end = time.time() + (10 if first or not was else 3.5)
+    while time.time() < end and (not os.path.exists(saved) or (not first and os.path.getmtime(saved) == was)):
+        time.sleep(0.1)
+    time.sleep(0.2)
+    for _ in range(20):
+        try:
+            return json.load(open(saved, encoding='utf-8'))
+        except (ValueError, OSError):       # caught mid-write, or while the server swaps the file in
+            time.sleep(0.1)
+    return json.load(open(saved, encoding='utf-8'))
+
+
+acct = read_saved(first=True)
 c = acct['Characters'][0]
 
 
 def check_saved():
-    time.sleep(0.5)
-    c = json.load(open(saved, encoding='utf-8'))['Characters'][0]
+    c = read_saved()['Characters'][0]
     job = base64.b64decode(c['Block'])[0x42]
     items = [(i['Name'], i['Count']) for i in c['Items']]
     arts = [a['Name'] for a in c.get('Arts', [])]
@@ -139,6 +162,26 @@ def check_saved():
         raise SystemExit('the pack weapons should have gone: %s' % items)
 
 
+def check_class_table():
+    """The bag's class table (0A0A +0x22F8, 8 rows of 25 bytes, two classes a byte) must be weapon_ranks.json's rules in use (class_rules), and
+    one rule AOTI changed must read AOTI's way or the beta's, as the setting says (added 2026-12-22)."""
+    p = LAST.get('0A0A')
+    if p is None or p[4:6] != b'\x0a\x0a' or len(p) < 0x22F8 + 200:
+        raise SystemExit('no whole 0A0A to read the class table from')
+    sheet = json.load(open(SHEETS + 'weapon_ranks.json', encoding='utf-8'))
+    key = 'aoti_ranks' if sheet['class_rules'] == 'aoti' else 'ranks'
+    sent = {job: [p[0x22F8 + job // 2 * 25 + w] >> (job % 2 * 4) & 15 for w in range(25)] for job in range(16)}
+    for r in sheet['rows']:
+        if sent[r['job']] != r[key]:
+            raise SystemExit('job %d: the bag sent %s, weapon_ranks %s is %s' % (r['job'], sent[r['job']], key, r[key]))
+    hunter = next(r for r in sheet['rows'] if r['job'] == 0)
+    saber = 9 - 1       # type 9, the Saber: the beta lets a Hunter hold an S-rank one (4), AOTI a B-rank one at most (2)
+    print('class table: %s rules, %d classes as the sheet; Hunter Saber rank %d (AOTI %d, beta %d)' % (sheet['class_rules'], len(sheet['rows']), sent[0][saber], hunter['aoti_ranks'][saber], hunter['ranks'][saber]))
+    if hunter['aoti_ranks'][saber] == hunter['ranks'][saber] or sent[0][saber] != hunter[key][saber]:
+        raise SystemExit('the Hunter Saber rule is not the %s one' % sheet['class_rules'])
+
+
+check_class_table()
 if not DOOR_WAY:
     check_saved()
     print('PASS')

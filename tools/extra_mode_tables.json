@@ -1,0 +1,103 @@
+{
+ "first_counter": 320,
+ "tables": [
+  {
+   "table": 0,
+   "name": "Clyez City\nLinear Line Platform",
+   "text": "Take the\nLinear Line\nfrom this platform for\nmissions inside the\nGUARDIANS colony.",
+   "quests": [
+    110000,
+    110010
+   ]
+  },
+  {
+   "table": 1,
+   "name": "Clyez City\nSpace Dock",
+   "text": "The use of\nindividually owned\nspace vessels is\napproved only for\nextraordinary\nmissions to outer\nspace.",
+   "quests": [
+    12101,
+    110100
+   ]
+  },
+  {
+   "table": 2,
+   "name": "Holtes City\nFlyer Base",
+   "text": "All outdoor missions\non Parum can be\nreached via G-Flyer\nfrom this base.",
+   "quests": [
+    2102,
+    2103,
+    2104,
+    2105,
+    3101,
+    3102,
+    3103,
+    3104,
+    8102,
+    8104,
+    8105,
+    8106,
+    8107,
+    111000,
+    111010,
+    111020,
+    111030,
+    111100
+   ]
+  },
+  {
+   "table": 3,
+   "name": "Holtes City\nLinear Train Platform",
+   "text": "Take the Linear\nTrain from this\nplatform to reach\nParum's underground\nfacilities and\nany missions that\noccur there.",
+   "quests": [
+    4101,
+    111110,
+    111200,
+    111300
+   ]
+  },
+  {
+   "table": 4,
+   "name": "Ohtoku City\nFlyer Base",
+   "text": "Missions in various\nlocations throughout\nNeudaiz can be\nreached via G-Flyer\nfrom this base.",
+   "quests": [
+    5101,
+    5102,
+    5103,
+    5104,
+    7101,
+    7102,
+    7103,
+    10101,
+    10102,
+    10103,
+    112000,
+    112010,
+    112020,
+    112100,
+    112120,
+    112200,
+    112210
+   ]
+  },
+  {
+   "table": 5,
+   "name": "Dagora City\nFlyer Base",
+   "text": "Missions in various\nlocations throughout\nMoatoob's vast\ndeserts can be\nreached via G-Flyer\nfrom this base.",
+   "quests": [
+    6101,
+    6102,
+    9101,
+    11101,
+    11102,
+    11103,
+    11105,
+    11106,
+    113000,
+    113100,
+    113200,
+    113230,
+    113240
+   ]
+  }
+ ]
+}

@@ -62,7 +62,8 @@ namespace ItemManager
                     var free = Clothes.FreeNumbers(Importer.Data(args[1]), type, taken);
                     Console.WriteLine(psp.Name + " (" + psp.Type + "): missing " + (Clothes.Missing(args[1], psp) ?? "nothing") + "; " + free.Count + " free: " + string.Join(",", free.Take(12)));
                     Console.WriteLine("duplicates: " + string.Join("; ", Importer.Duplicates(args[1], psp, null, mine)));
-                    int own = Convert.ToInt32(psp.Number.Substring(4, 2), 16);
+                    int own = Clothes.PspNumber(args[1], psp);      // the PSP row's number, not the code's NN (added 2026-12-22)
+                    Console.WriteLine("codes " + string.Join(" / ", Clothes.NextCodes(Importer.Data(args[1]), type, taken) ?? new[] { "none free" }));
                     Console.WriteLine("own number " + own + " open: " + Clothes.OwnNumberOpen(Importer.Data(args[1]), type, own));
                     int n = args[3] == "first" ? free[0] : args[3] == "own" ? own : int.Parse(args[3]);
                     Console.WriteLine(Clothes.Import(args[1], psp, n, args.Length > 4 ? args[4] : psp.Name, 3000, 300));
@@ -259,7 +260,14 @@ namespace ItemManager
             if (args.Length >= 4 && args[0] == "--game-model") { File.WriteAllBytes(args[2], Importer.GameModel(File.ReadAllBytes(args[1]), args[3].Split(','))); return 0; }      // dev check (added 2026-12-10): one archive through GameModel with the given names
             if (args.Length >= 2 && args[0] == "--fix-models") { Console.WriteLine(Importer.FixModelOrder(args[1]) + " model(s) put in the game's order"); return 0; }      // dev check: imported models in the game's file order
             if (args.Length >= 2 && args[0] == "--mag-section") { Console.WriteLine(Importer.FixMagSection(args[1]) ? "moved" : "nothing to move"); return 0; }      // dev check: the Mags section fix on a game folder
-            if (args.Length >= 2 && args[0] == "--undo-check") { Console.WriteLine(Importer.UndoAll(args[1])); return 0; }      // dev check: undo every import in a copy of the game folder
+            if (args.Length >= 4 && args[0] == "--cover-check")      // dev check (added 2026-12-22): --cover-check <ga_ItemParam.nbl> <out.nbl> <code,code>: Clothes.CoverCodes on a copy
+            {
+                var files = Importer.ReadNbl(File.ReadAllBytes(args[1]));
+                Clothes.CoverCodes(files.First(x => x.Name == "itemCommonInfo.ynr"), args[3].Split(','));
+                File.WriteAllBytes(args[2], PsuServer.Data.Nbl.Pack(files));
+                return 0;
+            }
+            if (args.Length >= 2 && args[0] == "--undo-check") { Console.WriteLine(Importer.UndoAll(args[1], false)); return 0; }      // dev check: undo every import in a copy of the game folder (its sheets are left alone, added 2026-12-22)
             if (args.Length >= 3 && args[0] == "--import-check")      // dev check: --import-check <a copy of the game folder> <PSP item number>: imports it into that copy and reads it back
             {
                 try

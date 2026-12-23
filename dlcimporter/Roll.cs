@@ -19,7 +19,7 @@ namespace NpcViewer
     /// beside the main one (RollPatch.Block, from sheets/roll.json by tools/gen.py): the loader's longer name list and use_pspi = 1, so the roll
     /// button (main patch, tools/roll_patch.py) plays PSPI's roll instead of the beta's forward step.
     /// </summary>
-    static class Roll
+    static partial class Roll
     {
         static readonly string[] Packs = { "ga_PlyCommon.nbl", "ga_tbl.nbl" };
         const string NameM = "pm00M_pl_nm_00_mv_roll_f", NameW = "pm00W_pl_nm_00_mv_roll_f";

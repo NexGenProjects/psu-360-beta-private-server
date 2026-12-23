@@ -27,6 +27,9 @@ namespace NpcViewer
             ["collision.unr"] = "collision.ynr", ["obj_param.unr"] = "obj_param.ynr", ["obj_particle_info.unr"] = "obj_particle_info.ynr",
         };
 
+        /// <summary>Set while a PC map's table (NXR, its names .xnj ...) is converted (Pc.cs, added 2026-12-22).</summary>
+        [ThreadStatic] public static bool Pc;
+
         const byte Num32 = 0, Bytes = 1, Num16 = 2;       // what each 2-byte half of the file is
 
         static int I(byte[] d, int o) => o >= 0 && o + 4 <= d.Length ? BitConverter.ToInt32(d, o) : 0;
@@ -42,7 +45,7 @@ namespace NpcViewer
         public static byte[] Convert(Models.Inner f, out List<KeyValuePair<int, int>> ptrs)
         {
             var d = (byte[])f.Bytes.Clone();
-            if (d.Length < 0x10 || Encoding.ASCII.GetString(d, 0, 4) != "NUR\0") throw new Exception("not a PSP table (" + Encoding.ASCII.GetString(d, 0, Math.Min(4, d.Length)) + ")");
+            if (d.Length < 0x10 || (Encoding.ASCII.GetString(d, 0, 4) != "NUR\0" && !(Pc && Encoding.ASCII.GetString(d, 0, 4) == "NXR\0"))) throw new Exception("not a PSP table (" + Encoding.ASCII.GetString(d, 0, Math.Min(4, d.Length)) + ")");
             foreach (var p in f.Ptrs) BitConverter.GetBytes(p.Value).CopyTo(d, p.Key);            // pointers as offsets in this file
             var k = new Kinds(d.Length);
             k.Set(0, 8, Bytes);                                                                     // "NUR\0" and the size (little-endian on the 360 too)
@@ -102,6 +105,17 @@ namespace NpcViewer
                             int g1 = I(d, obj), g4 = I(d, obj + 12);
                             if (g1 > 0) k.Set(I(d, g1 + 4), 8 * I(d, g1), Bytes);
                             if (g4 > 0) { k.Set(g4 + 8, 2, Bytes); k.Set(g4 + 10, 2, Num16); }
+                            int g2 = Pc ? I(d, obj + 4) : 0;
+                            if (g2 > 0) k.Set(g2 + 32, 4, Num16);       // the PC's second group: +0x20 two 16-bit numbers (added 2026-12-22)
+                            // the PC's fifth group {8, pointer, entries of 0x30 up to the next thing a pointer points at}: +0x14 two 16-bit numbers,
+                            // +0x2C one 16-bit number and two bytes (added 2026-12-22)
+                            int g5 = Pc ? I(d, obj + 16) : 0;
+                            if (g5 > 0)
+                            {
+                                int end = f.Ptrs.Select(p => p.Value).Where(v => v > g5 + 8).DefaultIfEmpty(d.Length).Min();
+                                for (int at = g5 + 8; at + 0x30 <= end && at + 0x30 <= d.Length; at += 0x30)
+                                { k.Set(at + 0x14, 4, Num16); k.Set(at + 0x2C, 2, Num16); k.Set(at + 0x2E, 2, Bytes); }
+                            }
                         }
                     }
                     break;
@@ -126,6 +140,7 @@ namespace NpcViewer
         {
             if (end - start < 5 || d[end - 4] != (byte)'.') return;
             string ext = Encoding.ASCII.GetString(d, end - 4, 4);
+            if (Pc) ext = ext == ".xnj" ? ".unj" : ext == ".xnt" ? ".unt" : ext == ".xnm" ? ".unm" : ext == ".xnv" ? ".unv" : ext == ".xna" ? ".una" : ext == ".xnr" ? ".unr" : ext;      // a PC map's names (added 2026-12-22)
             string to = ext == ".unj" ? ".ynj" : ext == ".unt" ? ".ynt" : ext == ".unm" ? ".ynm" : ext == ".unv" ? ".ynv" : ext == ".una" ? ".yna" : ext == ".unr" ? ".ynr" : ext == ".gim" || ext == ".uvr" ? ".xvr" : null;      // .uvr: PSPI's pictures (2026-12-19)
             if (to != null) Encoding.ASCII.GetBytes(to).CopyTo(d, end - 4);
         }

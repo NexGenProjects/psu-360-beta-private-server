@@ -303,6 +303,50 @@ namespace PsuServer.Data
             return family >= 1 && family <= WeaponFamilies && job < Zones.WeaponRanks.Length && (U16(d, DClasses) >> job & 1) != 0 && Zones.WeaponRanks[job][family - 1] >= Math.Max(rank, 1);
         }
 
+        /// <summary>
+        /// Weapons in hand the character's type may not wield under the class rules in use (weapon_ranks.json class_rules), added 2026-12-22 for
+        /// the change to AOTI's rules. They are left in hand: the game checks a weapon only when it is put on (823E24E0 from 823D8968), not when
+        /// the bag arrives (82213168), so the player keeps using it until it comes off, and then the game refuses it (Cannot equip: Type).
+        /// </summary>
+        public static List<BagItem> HeldButRefused(Character c)
+        {
+            int job = JobOf(c);
+            return c.Items.Where(i => i.Type == WeaponType && i.Equipped != 0 && !CanWield((uint)i.Code, job)).ToList();
+        }
+
+        static readonly string[] RankLetters = { "-", "C", "B", "A", "S" };
+        static readonly string[] FamilyNames = { "Sword", "Knuckles", "Spear", "Double Saber", "Axe", "Twin Sabers", "Twin Daggers", "Twin Claws", "Saber", "Dagger", "Claw", "Whip",
+            "Slicer", "Rifle", "Shotgun", "Longbow", "Grenade Launcher", "Laser Cannon", "Twin Handguns", "Handgun", "Crossbow", "Card", "Machinegun", "Rod", "Wand" };
+
+        /// <summary>
+        /// dev/Class Rules.json (added 2026-12-22): each class's highest rank of each weapon type and its art level caps, under the rules in use
+        /// (weapon_ranks.json class_rules) and under the other set, for the host to look up. A reference only, written at each start.
+        /// </summary>
+        public static void WriteClassRules(string devDir)
+        {
+            string Name(int job) => job < JobNames.Length ? JobNames[job] : Zones.ArtCaps.FirstOrDefault(r => r.Job == job)?.Class ?? "job " + job;
+            string Letter(int r) => r < RankLetters.Length ? RankLetters[r] : r.ToString();
+            Dictionary<string, object> Caps(Zones.ArtCap a) => a == null ? null : new Dictionary<string, object> {
+                { "skill", a.SkillCap }, { "bullet", a.BulletCap }, { "attackTechnic", a.TechnicCap }, { "supportTechnic", a.SupportCap } };
+            Dictionary<string, object> Weapons(int[][] t, int job) => job >= t.Length ? new Dictionary<string, object>()
+                : Enumerable.Range(0, WeaponFamilies).Where(f => t[job][f] > 0).ToDictionary(f => FamilyNames[f], f => (object)Letter(t[job][f]));
+            bool aoti = Zones.ClassRules == "aoti";
+            var other = aoti ? Zones.BetaWeaponRanks : Zones.AotiWeaponRanks;
+            var otherCaps = aoti ? Zones.BetaArtCaps : Zones.AotiArtCaps;
+            var rows = new List<object>();
+            for (int job = 0; job < Math.Max(Zones.WeaponRanks.Length, other.Length); job++)
+                rows.Add(new Dictionary<string, object> {
+                    { "job", job }, { "class", Name(job) }, { "weapons", Weapons(Zones.WeaponRanks, job) }, { "artCaps", Caps(Zones.ArtCaps.FirstOrDefault(r => r.Job == job)) },
+                    { aoti ? "betaWeapons" : "aotiWeapons", Weapons(other, job) }, { aoti ? "betaArtCaps" : "aotiArtCaps", Caps(otherCaps.FirstOrDefault(r => r.Job == job)) } });
+            var js = new System.Web.Script.Serialization.JavaScriptSerializer();
+            string how = "weapons: the highest rank (C, B, A, S) of each weapon type the class may hold, as the server sends it in 0A0A and checks it (with each item's own class bits). "
+                + "artCaps: the highest level an art works at (0 = none; past an art's own last level it works at that level). Set in sheets/weapon_ranks.json class_rules (aoti or beta), then gen.";
+            string text = "{\n  \"classRules\": " + js.Serialize(Zones.ClassRules) + ",\n  \"howItWorks\": " + js.Serialize(how) + ",\n  \"classes\": [\n"
+                + string.Join(",\n", rows.Select(r => "    " + js.Serialize(r))) + "\n  ]\n}\n";
+            System.IO.Directory.CreateDirectory(devDir);
+            System.IO.File.WriteAllText(System.IO.Path.Combine(devDir, "Class Rules.json"), text);
+        }
+
         static readonly HashSet<uint> sold = new HashSet<uint>(Shops.Items.Select(i => i.Code & VariantMask));
 
         /// <summary>Items a shop sells may be held too, including ones a host added to the database.</summary>
@@ -699,7 +743,7 @@ namespace PsuServer.Data
                 {
                     var technic = TechnicOf(c, item.Technics[button]);
                     if (technic == null) continue;
-                    tail[WeaponArtAt + button * 2] = (byte)item.Technics[button];
+                    tail[WeaponArtAt + button * 2] = (byte)TechnicNumber(technic);      // the game's number for it, not its art-list place (added 2026-12-22, TechnicNumber)
                     tail[WeaponArtAt + button * 2 + 1] = (byte)(TechnicLevel(c, technic) - 1);
                 }
             return tail;
@@ -819,10 +863,11 @@ namespace PsuServer.Data
         }
 
         /// <summary>
-        /// The art the game means by a number in 0105 action 3 and in a weapon's bag tail: its place in the character's art list, from 0, in the
+        /// The art the game means by a number in 0105 action 3 (+0x36): its place in the character's art list, from 0, in the
         /// order the bag lists them (Known). Read off the 2026-11-11 session: Shira-Yukki (Rising Strike, Foie, Rabarta, Resta, Giresta, Diga, Megid)
         /// set 2-6 on her Staff, MATTHEW 9 on Mijin-Misaki (Bukuu Rensen-ga) and 1 on Ascalon (Tornado Break). 0.6.96-0.6.106 read it as
-        /// (element - 1) x 10 + kind + 1, so Resta was taken for Damfoie, Megid for Shifta and Diga for nothing.
+        /// (element - 1) x 10 + kind + 1, so Resta was taken for Damfoie, Megid for Shifta and Diga for nothing. A weapon's bag tail is not this place
+        /// (TechnicNumber; added 2026-12-22).
         /// </summary>
         public static Zones.PhotonArt ArtAt(Character c, int index)
         {
@@ -830,11 +875,56 @@ namespace PsuServer.Data
             return known != null && index >= 0 && index < known.Count ? ArtOf(known[index].Code) : null;
         }
 
-        /// <summary>The technic a rod's or wand's button holds: the game's number for it (ArtAt), when that is a technic.</summary>
-        public static Zones.PhotonArt TechnicOf(Character c, int index)
+        /// <summary>
+        /// The technic a rod's or wand's button holds (BagItem.Technics): a technic the character knows, by its art code (from 2026-12-22), or by its
+        /// place in the art list (ArtAt; saves before that, until LinksByCode turns them into codes). 0 = none.
+        /// </summary>
+        public static Zones.PhotonArt TechnicOf(Character c, int link)
         {
-            var art = ArtAt(c, index);
+            if (link == 0) return null;
+            if (link > 0xFFFF)      // added 2026-12-22
+            {
+                var known = c == null ? null : Known(c).FirstOrDefault(k => (uint)(k.Code & ArtCodeMask) == (uint)link);
+                var byCode = known == null ? null : ArtOf(known.Code);
+                return byCode != null && byCode.Technic ? byCode : null;
+            }
+            var art = ArtAt(c, link);
             return art != null && art.Technic ? art : null;
+        }
+
+        /// <summary>
+        /// The game's own number for a technic (added 2026-12-22): (element - 1) x 10 + kind + 1, Foie 1, Resta 41. It is what a rod's or wand's item
+        /// +0x1C (bag tail +0xC) holds per button, with the level - 1 after it: the game writes it so when it links one (823DD878 offline, 821E51A8 ->
+        /// 821E4238 on the server's 0105 action 3 echo, both from the art list entry's element and kind) and reads it back as element and kind
+        /// (821E4410 -> 823DE1F0 / 821CCD88 for the player's own, 823E1310, 8224C640, 823DA464). The art-list place went there before 2026-12-22, so after
+        /// a trip or a login Resta in place 3 came back as Damfoie, which the player didn't know: the button cast nothing.
+        /// </summary>
+        public static int TechnicNumber(Zones.PhotonArt technic) { return (technic.Family - 1) * TechKinds + technic.Kind + 1; }
+
+        /// <summary>
+        /// A rod's or wand's links as the game keeps them (added 2026-12-22): 4 buttons of (TechnicNumber, level - 1), item +0x1C; what S2C 0A01 carries
+        /// for another player's game. Zeros for a button with nothing on it.
+        /// </summary>
+        public static byte[] TechnicLinks(Character c, BagItem weapon) { return R.Bytes(Tail((uint)weapon.Code, weapon.PpUsed, c, weapon), WeaponArtAt, TechButtons * 2); }
+
+        /// <summary>
+        /// Saves from before 2026-12-22 kept a rod's or wand's technics by art-list place; this keeps them by art code instead, so a link stays the
+        /// same technic whatever the list does (codes are above 0xFFFF, places at most 0x23, so the two never mix). Run as an account loads. True
+        /// when anything changed.
+        /// </summary>
+        public static bool LinksByCode(Character c)
+        {
+            bool changed = false;
+            foreach (var weapon in c.Items.Where(i => i.Type == WeaponType && i.Technics.Count > 0 && i.Technics.Any(v => v > 0 && v <= 0xFFFF) && Hex(DetailOf((uint)i.Code)?.Tail, TailBytes)[ShotKindAt] == TechKind))
+                for (int button = 0; button < weapon.Technics.Count; button++)
+                {
+                    int v = weapon.Technics[button];
+                    if (v <= 0 || v > 0xFFFF) continue;
+                    var technic = TechnicOf(c, v);
+                    weapon.Technics[button] = technic == null ? 0 : (int)(technic.Code & ArtCodeMask);
+                    changed = true;
+                }
+            return changed;
         }
 
         static int TechnicLevel(Character c, Zones.PhotonArt technic)
@@ -844,8 +934,9 @@ namespace PsuServer.Data
         }
 
         /// <summary>
-        /// The game links an art to a weapon (0105 action 3: +0x34 the weapon's bag slot, +0x36 the art's number (ArtAt), +0x37 the button).
-        /// A rod or wand keeps a technic on each button, by that number (the bag tail carries it back); any other weapon keeps one skill or bullet
+        /// The game links an art to a weapon (0105 action 3: +0x34 the weapon's bag slot, +0x36 the art's place in the list (ArtAt), +0x37 the button).
+        /// A rod or wand keeps a technic on each button, by the technic's art code (added 2026-12-22; its place before), and the bag tail carries it back
+        /// as the game's number for it (TechnicNumber); any other weapon keeps one skill or bullet
         /// of its own family, by the art's code, which decides what its arts and shots are (SetOn). Returns the art, or null when nothing was kept
         /// (an art the weapon can't take clears the link: the weapon then has no art, and a gun fires plain shots).
         /// </summary>
@@ -857,7 +948,7 @@ namespace PsuServer.Data
             {
                 var technic = art != null && art.Technic ? art : null;
                 while (weapon.Technics.Count <= button) weapon.Technics.Add(0);
-                weapon.Technics[button] = technic == null ? 0 : index;
+                weapon.Technics[button] = technic == null ? 0 : (int)(technic.Code & ArtCodeMask);      // by code (added 2026-12-22)
                 return technic;
             }
             bool fits = art != null && !art.Technic && art.Family == ((uint)weapon.Code >> FamilyShift & 0xFF);
@@ -955,8 +1046,8 @@ namespace PsuServer.Data
         /// <summary>The highest level an art works at for this character: the class's cap (art_caps), at most the tables' last level.</summary>
         static int TopLevel(Character c, Zones.PhotonArt art)
         {
-            var caps = Zones.ArtCaps.FirstOrDefault(r => r.Job == JobOf(c));
-            int cap = caps == null ? art.MaxLevel : art.Bullet ? caps.BulletCap : art.Technic ? caps.TechnicCap : caps.SkillCap;
+            var caps = Zones.ArtCaps.FirstOrDefault(r => r.Job == JobOf(c));      // the set weapon_ranks.json class_rules picks (AOTI's or the beta rules', 2026-12-22)
+            int cap = caps == null ? art.MaxLevel : art.Bullet ? caps.BulletCap : art.Technic ? (Zones.SupportTechnics.Contains(art.Code) ? caps.SupportCap : caps.TechnicCap) : caps.SkillCap;
             return Math.Max(1, Math.Min(cap, art.MaxLevel));
         }
 
@@ -991,7 +1082,7 @@ namespace PsuServer.Data
         }
 
         /// <summary>The 0x30 bytes of an art at a level (823E1AA8): attack % and accuracy % from re-psupedia's bands (the game's base and growth where it has none), the experience that ends the level, the tier's head and pairs.</summary>
-        static byte[] ArtRow(Zones.PhotonArt art, int level)
+        internal static byte[] ArtRow(Zones.PhotonArt art, int level)
         {
             var b = new byte[ArtRowSize];
             var row = TierOf(art, level);
@@ -1226,7 +1317,7 @@ namespace PsuServer.Data
                 o["hand"] = hand < Hands.Length ? Hands[hand] : hand.ToString();
                 var who = new List<object>();
                 for (int job = 0; job < Zones.WeaponRanks.Length && job < JobNames.Length; job++)
-                    if (family >= 1 && family <= WeaponFamilies && (U16(d, DClasses) >> job & 1) != 0 && Zones.WeaponRanks[job][family - 1] >= Math.Max(rank, 1)) who.Add(JobNames[job]);
+                    if (DetailOf(code) != null && CanWield(code, job)) who.Add(JobNames[job]);      // the same check as the type clerk's and the login note's (added 2026-12-22)
                 o["usableBy"] = who;
                 var technics = item.Technics.Select(v => v > 0xFFFF ? ArtOf((uint)v) : TechnicOf(c, v)).ToList();
                 if (technics.Any(x => x != null))

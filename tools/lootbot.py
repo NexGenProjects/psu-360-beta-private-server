@@ -1,7 +1,7 @@
 """A fake player through the fight: bag bytes, equipping, switches, every enemy and a box down, drops, pickups, money, using a Monomate, the mission clear and
 its rewards, the instance gone, and the bag still right at the next login.
 usage: python -I tools/lootbot.py <account json holding a character> [host]"""
-import base64, json, socket, struct, sys, time
+import base64, json, os, socket, struct, sys, time
 
 SRC = sys.argv[1]
 HOST = sys.argv[2] if len(sys.argv) > 2 else '127.0.0.1'
@@ -93,6 +93,8 @@ def login(block):
     s.sendall(q)
     p = recv_packet(s)
     gid, key = struct.unpack('<II', p[0x2C:0x34])
+    global GID
+    GID = gid           # a step names its mover at +0x2C; any other id is the partner's step (0.6.234), added 2026-12-22
     s.close()
     g = socket.create_connection((HOST, int(__import__('os').environ.get('PSU_GAME_PORT', 12061))), 5)
     g.settimeout(5)
@@ -135,6 +137,26 @@ block = bytearray(base64.b64decode(account['Characters'][0]['Block']))
 block[:0x40] = 'LOOTBOT'.encode('utf-16-le').ljust(0x40, b'\0')
 
 g, bag = login(block)
+until(g, '0236')
+# A new Hunter knows no art (class_picks gives it none) and no weapon takes one by itself (2026-12-04), so the art swing below spent no PP.
+# The bot learns Rising Strike as a used disk would: written into the test server's account file between two logins, as linkbot does
+# (json storage only: mongo_uri empty). Added 2026-12-22.
+g.sendall(packet(3, 4, 80))
+g.close()
+_path = os.path.join(os.environ.get('MELTY_NET_DIR') or os.path.join(os.environ['LOCALAPPDATA'], 'PSUPrivateServer'), 'accounts', XUID + '.json')
+for _ in range(40):                 # saves are written in the background, every SaveWriteSeconds (3)
+    time.sleep(0.25)
+    if os.path.exists(_path):
+        break
+time.sleep(0.5)
+if not os.path.exists(_path):
+    raise SystemExit('no account file ' + _path + ': run against a test server with json storage (mongo_uri empty)')
+_saved = json.loads(open(_path, encoding='utf-8-sig').read())
+_art = next(r for r in json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'sheets', 'photon_arts.json'),
+                                    encoding='utf-8'))['rows'] if r['name'] == 'Rising Strike')
+_saved['Characters'][0]['Arts'] = [{'Code': int(_art['code'], 16), 'Name': 'Rising Strike', 'Level': 1, 'Exp': 0}]
+open(_path, 'w', encoding='utf-8').write(json.dumps(_saved).replace('"/Date(', '"\\/Date(').replace(')/"', ')\\/"'))
+g, bag = login(None)
 until(g, '0236')
 items = bag_items(bag)
 g.sendall(packet(8, 0x15, 44))
@@ -398,6 +420,7 @@ if not flag_set(201):
 
 def walk(x, z):
     q = packet(5, 3, 0x70)
+    q[0x2C:0x30] = struct.pack('<I', GID)
     q[0x44:0x50] = struct.pack('<fff', x, 0, z)
     g.sendall(q)
     quiet('never', 0.2)
@@ -406,6 +429,11 @@ def walk(x, z):
 walk(-160, -600)
 if flag_set(243):
     raise SystemExit('the door opened with the key still lying there')
+# beside key-b2-red (-200, 560): outside its reach 15, so walking doesn't take it, inside the 45 the game's report may take it from (0.6.311);
+# the report from the door was refused as 811 away. Added 2026-12-22.
+walk(-200, 590)
+if flag_set(214):
+    raise SystemExit('walking beside the key took it')
 q = packet(0xF, 0xA, 112)
 q[0x68:0x6A] = struct.pack('<H', 31)
 q[0x6A] = 20
@@ -493,6 +521,14 @@ def pp_after(weapon):
     return struct.unpack('<I', p[0x38:0x3C])[0], struct.unpack('<I', p[0x3C:0x40])[0], p[0x37]
 
 
+# link the art learned at the start (place 0 of the art list, Rising Strike) to the Saber as the game does, 0105 action 3: a weapon never takes an art
+# by itself since 2026-12-04, so the art swing spent nothing and no PP message came. Added 2026-12-22.
+# The server no longer puts the palette row back on after the take-offs above (palette_watch server-holds off, 2026-11-27: what is in
+# hand is the player's choice), so the Saber and Handgun are put on again first, as a player would. Added 2026-12-22.
+for _slot in (0, 1):
+    g.sendall(action(_slot, 1, items[_slot][1], 0, 0))
+    until(g, '0105')
+g.sendall(action(0, 3, items[0][1], 0, 0))
 attack(2, 0x11)                     # a plain swing is free, so the first PP message is the art's
 attack(3, 0x21)
 art = pp_after(items[0][1])
@@ -574,9 +610,11 @@ got = seen[start:]
 if not any(cmd(p) == '1006' and p[0x2C] == 11 for p in got):
     raise SystemExit('the starting door did not cancel the mission: ' + ' '.join(cmd(p) for p in got))
 p = next(p for p in got if cmd(p) == '0205')
-if struct.unpack('<II', p[0x30:0x38]) != (3, 4):
+# the linear-line counter's only door (door-linear-line) is in the Transfer Terminal (zone 9, map 9001), no longer on 4F: the cancel goes
+# back to the counter door the mission was taken by (CancelMission). Added 2026-12-22.
+if struct.unpack('<II', p[0x30:0x38]) != (9, 9001):
     raise SystemExit('the starting door went somewhere else: ' + p[0x30:0x3C].hex())
-print('out through the starting door: mission cancelled, back on 4F')
+print('out through the starting door: mission cancelled, back at the counter door in the Transfer Terminal')
 g.sendall(packet(3, 4, 80))
 g.close()
 time.sleep(0.5)

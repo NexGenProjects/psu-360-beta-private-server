@@ -64,6 +64,7 @@ def where(zone):
 
 def walk(s, x, y, z):
     p = packet(5, 3, 0x70)
+    p[0x2C:0x30] = struct.pack('<I', gid)         # a step names its mover at +0x2C; any other id is the partner's step (0.6.234), added 2026-12-22
     p[0x44:0x50] = struct.pack('<fff', x, y, z)
     s.sendall(p)
 

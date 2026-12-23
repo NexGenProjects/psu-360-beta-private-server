@@ -1047,15 +1047,31 @@ namespace ItemManager
             return changed;
         }
 
-        /// <summary>Puts the game's files back as they were before the first import, and forgets every import.</summary>
-        public static string UndoAll(string game)
+        /// <summary>The other files tools/pc_items.py writes (added 2026-12-22, the PC patch's items): their first copies are in the same backup folder.</summary>
+        static readonly string[] PcItemFiles = { "xf_BoardParam.nbl", "xf_ItemShopData.afs", "xf_ItemExplaneTex_AE.afs",
+            "xf_ItemExplaneTex_F.afs", "xf_ItemExplaneTex_G.afs",      // F and G: tools/item_explain.py lays them out as AE (added 2026-12-22)
+            "ga_Text_F.nbl", "ga_Text_G.nbl",      // added 2026-12-22: the imported items' French and German names (tools/pc_items.py, at their AE lines)
+            "xf_ItemTechAll.afs", "ga_PlyCommon.nbl" };      // added 2026-12-22: tools/aoti_arts.py (the new arts' effects, their MotTbl rows)
+
+        /// <summary>Puts the game's files back as they were before the first import, and forgets every import. sheets (added 2026-12-22):
+        /// also take the item tools' rows out of the private server's sheets (UndoSheets); false for the dev check on a copy of the game folder.</summary>
+        public static string UndoAll(string game, bool sheets = true)
         {
             if (GameRunning()) throw new Exception("close the game first");
             string data = Data(game) ?? throw new Exception("the game's DATA folder wasn't found");
             string dir = Path.Combine(data, BackupFolder);
             int n = 0;
-            foreach (var f in new[] { ParamNbl, TextNbl, ModelAfs, Moves.MovesAfs, Clothes.PartsAfs, Clothes.TblNbl, Clothes.MakeNbl }.Concat(MagIcons.Files))
+            var files = new[] { ParamNbl, TextNbl, ModelAfs, Moves.MovesAfs, Clothes.PartsAfs, Clothes.TblNbl, Clothes.MakeNbl }.Concat(MagIcons.Files).Concat(PcItemFiles).ToList();
+            if (Directory.Exists(dir))      // added 2026-12-22: any other first copy kept there (the room goods' xf_myroom_objpack.afs) goes back too
+                files.AddRange(Directory.GetFiles(dir).Select(Path.GetFileName).Where(f => File.Exists(Path.Combine(data, f)) && !files.Contains(f, StringComparer.OrdinalIgnoreCase)).ToList());
+            foreach (var f in files)
                 if (File.Exists(Path.Combine(dir, f))) { File.Copy(Path.Combine(dir, f), Path.Combine(data, f), true); n++; }
+            if (Directory.Exists(dir))      // added 2026-12-22: a first copy kept as <file>.orig in a sub-folder (Object/xf_obj_npc.afs.orig, AOTI's NPC models: the NPC Model
+                foreach (var o in Directory.GetFiles(dir, "*.orig", SearchOption.AllDirectories))      // Viewer opens the first xf_obj_npc.afs under DATA, so the backup keeps its .orig name)
+                {
+                    string rel = o.Substring(dir.Length).TrimStart(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar), to = Path.Combine(data, rel.Substring(0, rel.Length - 5));
+                    if (File.Exists(to)) { File.Copy(o, to, true); n++; }
+                }
             foreach (var e in Items.ReadEdits(game).Values)      // names and stats changed by hand stay changed
             {
                 if (!string.IsNullOrEmpty(e.name)) try { Rename(game, e.item, e.name); } catch (Exception) { }
@@ -1068,9 +1084,41 @@ namespace ItemManager
             if (File.Exists(magsPatch)) File.Delete(magsPatch);        // no imported R-Mags any more
             var imports = ReadImported(game);
             int had = imports.Count;
+            string sheetNote = sheets ? UndoSheets(game) : "";      // added 2026-12-22; before Imported Items.json goes (the tool reads it for the imported codes)
             TakeOutOfLists(game, imports);
             if (File.Exists(ImportedFile(game))) File.Delete(ImportedFile(game));
-            return n == 0 ? "Nothing to undo: no import was made." : "The game's files are back as they were (" + n + " files) and " + had + " import(s) forgotten.";
+            return (n == 0 ? "Nothing to undo: no import was made." : "The game's files are back as they were (" + n + " files) and " + had + " import(s) forgotten.") + sheetNote;
+        }
+
+        /// <summary>
+        /// The item tools' rows in the private server's sheets (added 2026-12-22): tools/pc_items.py, tools/aoti_shop_items.py and tools/aoti_arts.py
+        /// add rows to sheets/item_values.json, item_details.json, photon_arts.json and shop_items.json for the items they put in, and the server
+        /// has them built in (tools/gen.py makes its tables from the sheets), so after the files go back it would still price, sell and teach
+        /// them. The Item Manager itself never changes a sheet: the sheets and gen are in the source checkout, not in the game folder. So when
+        /// this Item Manager runs from a checkout's build (a folder above it holds tools/pc_items.py and sheets), it runs
+        /// "python -I -X utf8 tools/pc_items.py undo-sheets &lt;game&gt;" there, which takes those rows out and runs gen; otherwise it says how.
+        /// </summary>
+        static string UndoSheets(string game)
+        {
+            const string how = "python -I -X utf8 tools/pc_items.py undo-sheets \"<game folder>\" in the source checkout, then rebuild the server";
+            string root = null;
+            for (var d = new DirectoryInfo(AppDomain.CurrentDomain.BaseDirectory); d != null; d = d.Parent)
+                if (File.Exists(Path.Combine(d.FullName, "tools", "pc_items.py")) && Directory.Exists(Path.Combine(d.FullName, "sheets"))) { root = d.FullName; break; }
+            if (root == null) return " The private server's sheets may still list imported items: run " + how + ".";
+            try
+            {
+                var psi = new System.Diagnostics.ProcessStartInfo("python", "-I -X utf8 tools/pc_items.py undo-sheets \"" + game.TrimEnd('\\', '/') + "\"")
+                    { WorkingDirectory = root, UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true, CreateNoWindow = true };
+                using (var p = System.Diagnostics.Process.Start(psi))
+                {
+                    var err = p.StandardError.ReadToEndAsync();
+                    string output = p.StandardOutput.ReadToEnd();
+                    if (!p.WaitForExit(300000)) { try { p.Kill(); } catch (Exception) { } return " The sheets weren't changed (tools/pc_items.py undo-sheets took too long): run " + how + "."; }
+                    string last = (output + "\n" + err.Result).Split('\n').Select(l => l.Trim()).LastOrDefault(l => l.Length > 0) ?? "";
+                    return p.ExitCode == 0 ? " Sheets: " + last + " Rebuild the server to use them." : " The sheets weren't changed (" + last + "): run " + how + ".";
+                }
+            }
+            catch (Exception ex) { return " The sheets weren't changed (" + ex.Message + "): run " + how + "."; }
         }
     }
 

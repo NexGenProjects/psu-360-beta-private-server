@@ -68,7 +68,7 @@ namespace MissionImporter
         [Category("Arrive")] public float ArriveZ { get; set; }
         [Category("Arrive")] public float ArriveFacing { get; set; }
         [Category("Door"), Description("warp only: how close a player steps to use it.")] public float Radius { get; set; } = 20;
-        [Category("Door"), Description("end only: the id of an enemy group in this block. Left empty, the end door is there from the start. With a group, the way out appears only once that group is defeated: a yellow pad comes out where the group stands, and stepping on it finishes the mission.")]
+        [Category("Door"), Description("end only: the id of an enemy group in this block. Left empty, the end door is there from the start. With a group, the way out appears only once that group is defeated: a yellow pad comes out where the group stands, and stepping on it finishes the mission. door: with a group, the door stays shut until that group is defeated.")]
         public string AfterFight { get; set; } = "";
         [Category("Door"), Description("door only: -1 opens for anyone; 0-12: stays shut (red) until a player has the key of that number in this block (place it with Key).")] public int OpensWithKey { get; set; } = -1;
         public override string Label => (Kind == "warp" ? "Warp " : Kind == "door" ? "Door " : "Exit (" + Kind + ") ") + Id + (Kind == "end" && !string.IsNullOrEmpty(AfterFight) ? " (after " + AfterFight + ")" : "");
@@ -86,6 +86,7 @@ namespace MissionImporter
         [Category("Laser fence"), Description("Which of the map's fence posts: the list is this map's own (0-2 on the corridor maps, 3-5 on Neudaiz's Mizuraki maps)."), TypeConverter(typeof(FenceModelChoice))] public int Model { get; set; }
         [Category("Laser fence"), Description("Which of the map's laser walls: the list is this map's own (0-2 on the corridor maps; 0, 1 and 3 on Neudaiz's Mizuraki maps)."), TypeConverter(typeof(WallModelChoice))] public int Wall { get; set; }
         [Category("Laser fence"), Description("How close a player with the key comes to the terminal for the fence to open.")] public float Reach { get; set; } = 30;
+        [Category("Laser fence"), Description("The id of an enemy group in this block: the fence opens once that group is defeated, with no key and no terminal (the full game's fight fences). Empty: it opens with its key at its terminal.")] public string AfterFight { get; set; } = "";      // added 2026-12-21
         [Category("Post B"), Description("The other end of the laser wall. Drag it on the map (Select / move).")] public float EndX { get; set; }
         [Category("Post B")] public float EndY { get; set; }
         [Category("Post B")] public float EndZ { get; set; }
@@ -246,6 +247,9 @@ namespace MissionImporter
         [Description("How many land (for Meseta, how much).")] public int Amount { get; set; } = 1;
         [Description("Up to: with a number above Amount, each drop is a random amount from Amount up to this (a pile of Meseta). 0 = always Amount.")] public int AmountMax { get; set; }
         [Description("All, or one rank (C, B, A, S, S2)")] public string Rank { get; set; } = "All";
+        /// <summary>Rows of one roll share its number, so a kill (or a box) gives at most one of them, as the games' tables do (added 2026-12-22, tools/mission_drops.py). 0 = a roll of its own.</summary>
+        [Description("Rows with the same roll number share one roll: at most one of them drops. 0 = a roll of its own.")] public int Roll { get; set; }
+        [Description("Box rows: the box's drop table (list) it belongs to.")] public int Table { get; set; }
     }
     public sealed class RewardRow
     {
@@ -295,6 +299,8 @@ namespace MissionImporter
         [Browsable(false)] public List<DropRow> Drops { get; set; } = new List<DropRow>();
         [Browsable(false)] public List<RewardRow> Rewards { get; set; } = new List<RewardRow>();
         [Browsable(false)] public List<Npc> Npcs { get; set; } = new List<Npc>();
+        /// <summary>Imported 3D models placed in its blocks (ModelSpots.cs, added 2026-12-22).</summary>
+        [Browsable(false)] public List<ModelSpot> Models { get; set; } = new List<ModelSpot>();
         [Browsable(false)] public NewCounter NewCounter { get; set; } = new NewCounter();
         /// <summary>One of the server's own missions (Unsafe Passage, Mad Creatures, Plains Overlord): saving it saves over the server's (added 2026-11-13).</summary>
         [Browsable(false)] public bool ServerOwn { get; set; }
@@ -550,11 +556,12 @@ namespace MissionImporter
                             Fight = S(k, "fight"), Box = S(k, "box"), Reach = Fl(k, "reach", 15), OpenReach = Fl(k, "openReach", 70) });
                     foreach (var o in Lst(m, "objects"))
                         x.Things.Add(new ThingSpot { Id = S(o, "id"), Block = In(o, "block", 1), Kind = S(o, "kind"), Model = In(o, "model"), X = Fl(o, "x"), Y = Fl(o, "y"), Z = Fl(o, "z"), Facing = Fl(o, "facing"), Locked = Bo(o, "locked"), Scale = Fl(o, "scale", 1) });
+                    foreach (var o in Lst(m, "models")) x.Models.Add(ModelSpot.FromRow(o));      // imported models (added 2026-12-22)
                     foreach (var f in Lst(m, "fences"))
                     {
                         var t = f.TryGetValue("terminal", out var to) ? to as Dictionary<string, object> : null;
                         var fs = new FenceSpot { Id = S(f, "id"), Block = In(f, "block", 1), X = Fl(f, "x"), Y = Fl(f, "y"), Z = Fl(f, "z"), Locked = Bo(f, "locked"), EndX = Fl(f, "x2"), EndY = Fl(f, "y2"), EndZ = Fl(f, "z2"),
-                            Model = In(f, "model"), Wall = In(f, "wall"), OpensWithKey = In(f, "key"), Reach = Fl(f, "reach", 30) };
+                            Model = In(f, "model"), Wall = In(f, "wall"), OpensWithKey = In(f, "key"), Reach = Fl(f, "reach", 30), AfterFight = S(f, "afterFight") };
                         if (t != null) { fs.Terminal.X = Fl(t, "x"); fs.Terminal.Y = Fl(t, "y"); fs.Terminal.Z = Fl(t, "z"); fs.Terminal.Facing = Fl(t, "facing"); fs.Terminal.Model = In(t, "model"); fs.Terminal.Locked = Bo(t, "locked"); }
                         fs.Terminal.Block = fs.Block;
                         x.Fences.Add(fs);
@@ -570,7 +577,8 @@ namespace MissionImporter
                             DropTable = In(b, "dropTable"), DropType = In(b, "dropType"), Slot = In(b, "id", 768), ShowFlag = In(b, "showFlag", 32) });
                     }
                     foreach (var d in Lst(m, "drops"))
-                        x.Drops.Add(new DropRow { Kind = S(d, "kind"), From = S(d, "from"), Item = S(d, "item"), Name = S(d, "name"), Percent = Fl(d, "percent"), Amount = In(d, "amount", 1), AmountMax = In(d, "amountMax", 0), Rank = S(d, "rank") });
+                        x.Drops.Add(new DropRow { Kind = S(d, "kind"), From = S(d, "from"), Item = S(d, "item"), Name = S(d, "name"), Percent = Fl(d, "percent"), Amount = In(d, "amount", 1), AmountMax = In(d, "amountMax", 0), Rank = S(d, "rank"),
+                            Roll = In(d, "roll", 0), Table = In(d, "table", 0) });      // shared rolls and box tables (added 2026-12-22)
                     list.Add(x);
                 }
             }
@@ -659,8 +667,12 @@ namespace MissionImporter
                 p.Add("Door " + d.Id + " waits on key " + d.OpensWithKey + ", but block " + d.Block + " has no key " + d.OpensWithKey + " (fine if you want that: the server's end doors that open when the mission clears are so).");
             foreach (var f in m.Fences)
             {
-                if (f.OpensWithKey < 0 || f.OpensWithKey > MaxKeyNumber) p.Add("Laser fence " + f.Id + ": its key must be 0-" + MaxKeyNumber + ".");
-                if (!m.Keys.Any(k => k.Block == f.Block && k.Number == f.OpensWithKey)) p.Add("Laser fence " + f.Id + " opens with key " + f.OpensWithKey + ", but block " + f.Block + " has no key " + f.OpensWithKey + ": place one with Key so the server can load the mission.");
+                if (!string.IsNullOrEmpty(f.AfterFight))
+                {
+                    if (!m.Enemies.Any(g => g.Block == f.Block && g.Id == f.AfterFight)) p.Add("Laser fence " + f.Id + " opens after fight \"" + f.AfterFight + "\", which block " + f.Block + " doesn't have.");
+                }
+                else if (f.OpensWithKey < 0 || f.OpensWithKey > MaxKeyNumber) p.Add("Laser fence " + f.Id + ": its key must be 0-" + MaxKeyNumber + ".");
+                else if (!m.Keys.Any(k => k.Block == f.Block && k.Number == f.OpensWithKey)) p.Add("Laser fence " + f.Id + " opens with key " + f.OpensWithKey + ", but block " + f.Block + " has no key " + f.OpensWithKey + ": place one with Key so the server can load the mission.");
                 if (f.Model < 0 || f.Model > 49 || f.Wall < 0 || f.Wall > 49 || f.Terminal.Model < 0 || f.Terminal.Model > 9) p.Add("Laser fence " + f.Id + ": post and wall 0-49, terminal 0-9 (the corridor maps have posts and walls 0-2 and terminal 0).");
                 if ((f.EndX - f.X) * (f.EndX - f.X) + (f.EndZ - f.Z) * (f.EndZ - f.Z) < 10 * 10) p.Add("Laser fence " + f.Id + " is too short: drag its post B away from post A.");
             }
@@ -685,7 +697,7 @@ namespace MissionImporter
         /// <summary>The next quest number no mission uses: 1030000, 1040000... (the server's own are 1000000, 1010000, 1020000; 1100000 and up are lobbies).</summary>
         public static int NextQuest(IEnumerable<Mission> imported)
         {
-            var used = new HashSet<int>(UsedQuests.Concat(imported.Select(m => m.Quest)).Select(q => q / 10000));
+            var used = new HashSet<int>(UsedQuests.Concat(imported.Select(m => m.Quest)).Concat(PsuServer.Generated.Zones.Maps.Select(z => z.Quest)).Select(q => q / 10000));      // and the server's own places' quests (1130000, 1140000: the full game's town rooms, added 2026-12-21)
             for (int q = 103; ; q++) if (q != 110 && q != 112 && !used.Contains(q)) return q * 10000;
         }
         static Dictionary<string, object> D(params object[] kv)
@@ -733,9 +745,10 @@ namespace MissionImporter
                     "keys", m.Keys.Select(k => (object)D("id", k.Id, "block", k.Block, "x", k.X, "y", k.Y, "z", k.Z, "facing", k.Facing, "locked", k.Locked, "kind", k.Number,
                         "appears", k.Appears == KeyAppears.FromTheStart ? "start" : k.Appears == KeyAppears.WhenItsBoxBreaks ? "box" : "fight", "fight", k.Fight, "box", k.Box, "reach", k.Reach, "openReach", k.OpenReach)).ToList(),
                     "objects", m.Things.Select(o => (object)D("id", o.Id, "block", o.Block, "kind", o.Kind, "model", o.Model, "x", o.X, "y", o.Y, "z", o.Z, "facing", o.Facing, "locked", o.Locked, "scale", o.Scale)).ToList(),
+                    "models", m.Models.Select(o => (object)o.Row()).ToList(),      // imported models (ModelSpots.cs, added 2026-12-22)
                     "fences", m.Fences.Select(f => (object)D("id", f.Id, "block", f.Block, "x", f.X, "y", f.Y, "z", f.Z, "locked", f.Locked, "x2", f.EndX, "y2", f.EndY, "z2", f.EndZ, "model", f.Model, "wall", f.Wall,
-                        "key", f.OpensWithKey, "reach", f.Reach, "terminal", D("x", f.Terminal.X, "y", f.Terminal.Y, "z", f.Terminal.Z, "facing", f.Terminal.Facing, "model", f.Terminal.Model, "locked", f.Terminal.Locked))).ToList(),
-                    "drops", m.Drops.Select(d => (object)D("kind", d.Kind, "from", d.From, "item", d.Item.ToLowerInvariant(), "name", d.Name, "percent", d.Percent, "amount", d.Amount, "amountMax", d.AmountMax, "rank", d.Rank)).ToList(),
+                        "key", f.OpensWithKey, "reach", f.Reach, "afterFight", f.AfterFight ?? "", "terminal", D("x", f.Terminal.X, "y", f.Terminal.Y, "z", f.Terminal.Z, "facing", f.Terminal.Facing, "model", f.Terminal.Model, "locked", f.Terminal.Locked))).ToList(),
+                    "drops", m.Drops.Select(d => (object)D("kind", d.Kind, "from", d.From, "item", d.Item.ToLowerInvariant(), "name", d.Name, "percent", d.Percent, "amount", d.Amount, "amountMax", d.AmountMax, "rank", d.Rank, "roll", d.Roll, "table", d.Table)).ToList(),
                     "howTo", "Made with the Level Editor (dev\\Level Editor.exe). Change it there, or here: the server reads this database when it starts. ranks: one row a rank, C up to maxRank. " +
                              "Its blocks, enemies, doors and rewards are the collections named after it; its boxes the boxes' database list of the same name; its drops the drops' lists '<name> - C' and so on.");
                 if (m.ServerOwn) doc["howTo"] = "Your version of one of the server's own missions, saved with the Level Editor: the server plays it in place of its own while this row is here. " +
@@ -759,7 +772,7 @@ namespace MissionImporter
                         ? g.Enemies.Select(e => (object)D("enemies", new List<object> { D("enemy", e.Enemy, "count", e.Count) }))
                         : new[] { (object)D("enemies", g.Enemies.Select(e => (object)D("enemy", e.Enemy, "count", e.Count)).ToList()) }).ToList())).ToList());
                 Fill(m.Name + " - Doors", m.Doors.Select(d => (object)D("_id", d.Id, "block", d.Block, "kind", d.Kind, "x", d.X, "y", d.Y, "z", d.Z, "facing", d.Facing, "locked", d.Locked, "model", d.Model,
-                    "arriveX", d.ArriveX, "arriveY", d.ArriveY, "arriveZ", d.ArriveZ, "arriveFacing", d.ArriveFacing, "radius", d.Radius, "key", d.OpensWithKey == -1 ? 255 : d.OpensWithKey, "afterFight", d.Kind == "end" ? d.AfterFight ?? "" : "")).ToList());
+                    "arriveX", d.ArriveX, "arriveY", d.ArriveY, "arriveZ", d.ArriveZ, "arriveFacing", d.ArriveFacing, "radius", d.Radius, "key", d.OpensWithKey == -1 ? 255 : d.OpensWithKey, "afterFight", d.Kind == "end" || d.Kind == "door" ? d.AfterFight ?? "" : "")).ToList());      // door: shut until that group is down (added 2026-12-21)
                 Fill(m.Name + " - Rewards", m.Rewards.Select((r, i) => (object)D("_id", r.Rank + "-" + i, "rank", r.Rank, "item", r.Item.ToLowerInvariant(), "name", r.Name)).ToList());
                 // the server's own boxes list, kept once as it was before the first save over it, for Restore server's original
                 if (m.ServerOwn && boxes.All(Backup(m.Name)).Count == 0)
@@ -786,17 +799,20 @@ namespace MissionImporter
                     if (m.Drops.Count == 0) continue;     // no drops of its own: the server fills the lists from its enemies' and boxes' usual drops
                     var rows = new List<object>();
                     var enemies = m.Enemies.SelectMany(g => g.Enemies).Select(e => e.Enemy).Distinct().ToList();
-                    int roll = 0;
-                    foreach (var d in m.Drops.Where(d => d.Rank == "All" || d.Rank == r.Rank))
+                    var mine = m.Drops.Where(d => d.Rank == "All" || d.Rank == r.Rank).ToList();
+                    int roll = 0, shared = mine.Select(d => d.Roll).DefaultIfEmpty(0).Max(), n = 0;      // a row's own roll comes after the shared ones (added 2026-12-22)
+                    foreach (var d in mine)
                     {
                         roll++;
+                        int at = d.Roll > 0 ? d.Roll : shared + roll;
+                        string tail = d.Roll > 0 ? ":" + d.Item.ToLowerInvariant() + ":" + (++n) : "";      // rows sharing a roll: one id each
                         if (d.Kind == "box")
-                            rows.Add(D("_id", id + ":box:" + roll, "mission", id, "missionTitle", m.Name + " " + r.Rank, "kind", "box", "boxType", int.TryParse(d.From, out int t) ? t : 0, "table", 0,
+                            rows.Add(D("_id", id + ":box:" + (d.Roll > 0 ? d.Table + ":" + d.From : at.ToString()) + tail, "mission", id, "missionTitle", m.Name + " " + r.Rank, "kind", "box", "boxType", int.TryParse(d.From, out int t) ? t : 0, "table", d.Table,
                                 "item", d.Item.ToLowerInvariant(), "name", d.Name, "percent", d.Percent, "amount", d.Amount, "amountMax", d.AmountMax, "tier", "Common",
                                 "howItWorks", "A broken box rolls its type's table once: percent is this item's chance, and what's left of 100 drops nothing."));
                         else
                             foreach (var e in d.From == "*" || d.From == "" ? enemies : new List<string> { d.From })
-                                rows.Add(D("_id", id + ":" + e + ":" + roll, "mission", id, "missionTitle", m.Name + " " + r.Rank, "kind", "enemy", "enemy", e, "roll", roll,
+                                rows.Add(D("_id", id + ":" + e + ":" + at + tail, "mission", id, "missionTitle", m.Name + " " + r.Rank, "kind", "enemy", "enemy", e, "roll", at,
                                     "item", d.Item.ToLowerInvariant(), "name", d.Name, "percent", d.Percent, "amount", d.Amount, "amountMax", d.AmountMax, "tier", "Common",
                                     "howItWorks", "Each roll of a defeated enemy gives at most one item: percent is this item's chance in its roll, and what's left of 100 drops nothing."));
                     }

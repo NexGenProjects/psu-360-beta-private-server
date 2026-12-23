@@ -20,21 +20,38 @@ namespace NpcViewer
         static ushort U16(byte[] d, int o) => (ushort)(d[o] | d[o + 1] << 8);
         static int I32(byte[] d, int o) => BitConverter.ToInt32(d, o);
 
+        // Bounds checks (added 2026-12-22, from KurayamiAkari's e330b1f "Harden NOM parsing"): a key list that starts outside the file, a key whose
+        // numbers run past its end, or a list that ends without its last-key flag is a bad .nom, an InvalidDataException saying where, not an
+        // IndexOutOfRange. e330b1f stops reading there (break); here it throws, as the callers (MoveImport, Roll) report errors by exception.
+        static void Need(byte[] d, int o, int n, string what)
+        {
+            if (o < 0 || (long)o + n > d.Length)
+                throw new InvalidDataException("bad .nom: " + what + " at " + (o < 0 ? o.ToString() : "0x" + o.ToString("X")) + " needs " + n + " bytes, the file is 0x" + d.Length.ToString("X"));
+        }
+
         static List<(int Frame, double[] Q)> RotationKeys(byte[] d, int s)
         {
             var keys = new List<(int, double[])>(); double[] prev = null; int o = s;
-            while (o + 2 <= d.Length)
+            Need(d, o, 2, "a rotation key list");                                                    // added 2026-12-22, from KurayamiAkari's e330b1f
+            while (true)
             {
+                Need(d, o, 2, "a rotation key (no last-key flag before the end)");                   // added 2026-12-22, from KurayamiAkari's e330b1f
                 int fr = d[o], fl = d[o + 1]; o += 2;
                 double[] q;
                 if ((fl & 0x80) != 0) q = prev;
                 else if ((fl & 0x40) != 0)
                 {
+                    Need(d, o, 4, "a one-axis rotation key");                                        // added 2026-12-22, from KurayamiAkari's e330b1f
                     q = new double[] { 0, 0, 0, Half(U16(d, o + 2), 31) };
                     q[(fl & 0x30) == 0x20 ? 1 : (fl & 0x30) == 0x30 ? 2 : 0] = Half(U16(d, o), 31);
                     o += 4;
                 }
-                else { q = new double[] { Half(U16(d, o), 31), Half(U16(d, o + 2), 31), Half(U16(d, o + 4), 31), Half(U16(d, o + 6), 31) }; o += 8; }
+                else
+                {
+                    Need(d, o, 8, "a quaternion rotation key");                                      // added 2026-12-22, from KurayamiAkari's e330b1f
+                    q = new double[] { Half(U16(d, o), 31), Half(U16(d, o + 2), 31), Half(U16(d, o + 4), 31), Half(U16(d, o + 6), 31) };
+                    o += 8;
+                }
                 if (q != null) { keys.Add((fr, q)); prev = q; }
                 if ((fl & 0x08) != 0) break;
             }
@@ -44,12 +61,19 @@ namespace NpcViewer
         static List<(int Frame, float V)> PositionKeys(byte[] d, int s)
         {
             var keys = new List<(int, float)>(); float? prev = null; int o = s;
-            while (o + 2 <= d.Length)
+            Need(d, o, 2, "a position key list");                                                    // added 2026-12-22, from KurayamiAkari's e330b1f
+            while (true)
             {
+                Need(d, o, 2, "a position key (no last-key flag before the end)");                   // added 2026-12-22, from KurayamiAkari's e330b1f
                 int fr = d[o], fl = d[o + 1]; o += 2;
                 float? v = null;
                 if ((fl & 0x80) != 0) v = prev;
-                else { v = Half(U16(d, o), 16); o += (fl & 0x40) != 0 ? 6 : 2; }
+                else
+                {
+                    int need = (fl & 0x40) != 0 ? 6 : 2;
+                    Need(d, o, need, "a position key");                                              // added 2026-12-22, from KurayamiAkari's e330b1f
+                    v = Half(U16(d, o), 16); o += need;
+                }
                 if (v != null) { keys.Add((fr, v.Value)); prev = v; }
                 if ((fl & 0x20) != 0) break;
             }
@@ -79,9 +103,13 @@ namespace NpcViewer
         /// <summary>A PSP .nom as the game's .ynm (big-endian NYMO, its pointer fields listed for the archive).</summary>
         public static (byte[] Data, List<int> Pointers) Convert(byte[] nom)
         {
+            // the header, the node count and the four node tables inside the file (added 2026-12-22, from KurayamiAkari's e330b1f)
+            if (nom == null || nom.Length < 0x30) throw new InvalidDataException("bad .nom: " + (nom == null ? "no data" : "0x" + nom.Length.ToString("X") + " bytes, the header is 0x30"));
             int typeHigh = U16(nom, 2), end = U16(nom, 6), nodes = I32(nom, 0xC);
             float fps = BitConverter.ToSingle(nom, 8);
             var tables = Enumerable.Range(0, 4).Select(t => I32(nom, 0x20 + 4 * t)).ToArray();
+            if (nodes < 0) throw new InvalidDataException("bad .nom: node count " + nodes);
+            for (int t = 0; t < 4; t++) Need(nom, tables[t], (int)Math.Min(int.MaxValue, 4L * nodes), "node table " + t + " (" + nodes + " nodes)");
             var ms = new MemoryStream(); var ptrs = new List<int>();
             void B32(uint v) { ms.WriteByte((byte)(v >> 24)); ms.WriteByte((byte)(v >> 16)); ms.WriteByte((byte)(v >> 8)); ms.WriteByte((byte)v); }
             void F32(float v) => B32(BitConverter.ToUInt32(BitConverter.GetBytes(v), 0));

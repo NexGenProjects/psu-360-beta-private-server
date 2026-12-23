@@ -24,9 +24,9 @@
       "id": "slots",
       "off": 132,
       "size": 32,
-      "fill": "ff",
-      "purpose": "One byte per decoration slot, FF = empty",
-      "source": "ctor 8216D7D0",
+      "fill": "room-goods",
+      "purpose": "One byte per room goods slot, FF = empty, else the placed good's xf_myroom_objpack.afs entry (its code[2], as S2C 130C sends it); the server keeps the 32 goods per character (Character.RoomGoods, Lobby.RoomGood; added 2026-12-22)",
+      "source": "ctor 8216D7D0; 1327 handler 823664B0 -> TMyRoom+0x2C, placed by 823618E8 (82361820 caps the entry at 0x56)",
       "packet": "1327"
     },
     {

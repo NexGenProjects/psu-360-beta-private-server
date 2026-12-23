@@ -39,7 +39,8 @@ namespace PsuServer.Data
         {
             if (f.Place == "patches") return Path.Combine(gameDir, "patches", f.File);
             string data = DataFolder(gameDir);
-            return data == null ? null : Path.Combine(data, f.File);
+            if (Path.IsPathRooted(f.File) || f.File.Contains("..")) return null;      // a DATA sub-folder file (Object/xf_obj_npc.afs) is written with /; never outside DATA (added 2026-12-22)
+            return data == null ? null : Path.Combine(data, f.File.Replace('/', Path.DirectorySeparatorChar));
         }
 
         static string Sha(string path)
@@ -53,6 +54,10 @@ namespace PsuServer.Data
             return sha;
         }
 
+        /// <summary>The id a map copy with Level Editor models goes by (CustomModelMaps): this + its file name. Only the copies this server made are served
+        /// under it; a Game Launcher takes them only once it knows the id form (its HostContent lists only its own sheet's files). Added 2026-12-22.</summary>
+        public const string CustomMapId = "custom-map:";
+
         /// <summary>psu/content: {"enabled", "files": [{id, place, file, size, sha256 (null: this host hasn't it)}]}.</summary>
         public static string List(string gameDir)
         {
@@ -65,6 +70,10 @@ namespace PsuServer.Data
                     files.Add(new Dictionary<string, object> { ["id"] = f.Id, ["place"] = f.Place, ["file"] = f.File,
                         ["size"] = there ? new FileInfo(p).Length : 0, ["sha256"] = there ? Sha(p) : null });
                 }
+            if (Systems.ContentShareEnabled)
+                foreach (var c in CustomModelMaps.Copies().Where(c => File.Exists(c.Path)))      // map copies carrying Level Editor models (added 2026-12-22)
+                    files.Add(new Dictionary<string, object> { ["id"] = CustomMapId + c.File, ["place"] = "DATA", ["file"] = c.Folder + "/" + c.File + ".nbl",
+                        ["size"] = new FileInfo(c.Path).Length, ["sha256"] = Sha(c.Path) });
             return new JavaScriptSerializer().Serialize(new Dictionary<string, object> { ["enabled"] = Systems.ContentShareEnabled, ["files"] = files });
         }
 
@@ -72,6 +81,11 @@ namespace PsuServer.Data
         public static byte[] File1(string gameDir, string id)
         {
             if (!Systems.ContentShareEnabled) return null;
+            if (id != null && id.StartsWith(CustomMapId))
+            {
+                var c = CustomModelMaps.Copies().FirstOrDefault(x => CustomMapId + x.File == id);
+                return c != null && File.Exists(c.Path) ? File.ReadAllBytes(c.Path) : null;
+            }
             var f = Systems.ContentFiles.FirstOrDefault(x => x.Id == id);
             if (f.Id == null) return null;
             string p = PathOf(gameDir, f);

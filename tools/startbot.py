@@ -80,15 +80,17 @@ def where(z):
 
 
 def login(block):
-    s = socket.create_connection((HOST, 12020), 5)
+    s = socket.create_connection((HOST, int(__import__('os').environ.get('PSU_LOGIN_PORT', 12020))), 5)
     recv_packet(s)
     q = packet(2, 0x19, 100)
     q[0x2C:0x2C + 17] = ('X' + XUID).encode()
     s.sendall(q)
     p = recv_packet(s)
     gid, key = struct.unpack('<II', p[0x2C:0x34])
+    global GID
+    GID = gid           # the step below names this player by it, added 2026-12-22
     s.close()
-    g = socket.create_connection((HOST, 12061), 5)
+    g = socket.create_connection((HOST, int(__import__('os').environ.get('PSU_GAME_PORT', 12061))), 5)
     g.settimeout(5)
     recv_packet(g)
     q = packet(2, 0x0D, 60)
@@ -114,6 +116,7 @@ g = login(block)
 z = zone(g)
 print('first boot', where(z))
 walk = packet(5, 0x14, 0x60)
+walk[0x2C:0x30] = struct.pack('<I', GID)           # a step names its mover at +0x2C; any other id is the partner's step (0.6.234), added 2026-12-22
 walk[0x38:0x44] = struct.pack('<fff', -131, 0, 18)      # the doorway
 g.sendall(walk)
 g.sendall(packet(3, 4, 80))

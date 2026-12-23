@@ -19,7 +19,10 @@ namespace MissionImporter
             if (args.Length >= 5 && args[0] == "--import-missions") { Environment.Exit(PspiMissions.Run(args)); return; }      // Phantasy Star Portable 2 Infinity's missions (PspiMissions.cs)
             if (args.Length >= 4 && (args[0] == "--save-over" || args[0] == "--restore")) { Environment.Exit(SaveOver(args)); return; }
             if (args.Length >= 4 && (args[0] == "--export" || args[0] == "--import-check")) { Environment.Exit(FileCheck(args)); return; }
+            if (args.Length >= 2 && (args[0] == "--profile" || args[0] == "--pack" && args.Length >= 4 || args[0] == "--open-pack" && args.Length >= 3)) { Environment.Exit(Sharing.PackCommand.Run(args)); return; }      // mission packs to share (Sharing/, added 2026-12-22)
+            if (args.Length >= 1 && Sharing.ShareCommand.Handles(args[0])) { Environment.Exit(Sharing.ShareCommand.Run(args)); return; }      // mission sharing checks (Sharing/ShareCommand.cs, added 2026-12-22)
             if (args.Length >= 2 && args[0] == "--lobby-check") { Environment.Exit(LobbyCheck(args)); return; }
+            if (args.Length >= 3 && args[0] == "--convert-model") { Environment.Exit(MainForm.ConvertModelCli(args)); return; }      // ModelSpots.cs (added 2026-12-22)
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             var f = new MainForm(args.Length > 0 && !args[0].StartsWith("--") ? args[0] : null);
@@ -480,6 +483,7 @@ namespace MissionImporter
             var left = new Panel { Dock = DockStyle.Left, Width = 330 };
             var missionsBox = new GroupBox { Text = "Missions (yours and the server's own: all can be changed and saved)", Dock = DockStyle.Top, Height = 250 };
             missionsBox.Controls.Add(missions);
+            missionsBox.Controls.Add(ShareButton());      // Mission Explorer Online: shared missions (Sharing/MainForm.Share.cs, added 2026-12-22)
             var mapsBox = new GroupBox { Text = "Maps in your game (double-click or Add block)", Dock = DockStyle.Fill };
             var addBlock = new Button { Text = "Add the selected map as the next block", Dock = DockStyle.Bottom, Height = 28 };
             mapsBox.Controls.Add(maps);
@@ -542,6 +546,7 @@ namespace MissionImporter
             thingButtons.Controls.Add(thingLockBtn);
             thingButtons.Controls.Add(thingResetHeightBtn);
             thingButtons.Controls.Add(thingResetXyzBtn);
+            HookModelButtons(thingButtons);      // Import model / Convert to low poly (ModelSpots.cs, added 2026-12-22)
             var thingCoordBar = BuildCoordStrip(out thingCoordX, out thingCoordY, out thingCoordZ, out thingCoordRot);
             tThings.Controls.Add(thingGrid);
             tThings.Controls.Add(thingCoordBar);
@@ -706,6 +711,7 @@ namespace MissionImporter
                 FillNpcs(); RefreshMissionLockAndCoords(); sky.Invalidate();
             };
             showLobby.Click += (s, e) => ShowLobby();
+            HookCubeClipboard();      // Ctrl+C / Ctrl+V for transporter cubes in the Lobby editor (MainForm.Clipboard.cs, added 2026-12-21)
             KeyDown += (s, e) =>
             {
                 if (e.KeyCode == Keys.Delete && sky.Focused) { DeleteSelected(); e.Handled = true; }
@@ -1281,6 +1287,8 @@ namespace MissionImporter
             var rk = new DataGridViewComboBoxColumn { HeaderText = "Rank", Name = "Rank", FillWeight = 40, FlatStyle = FlatStyle.Flat };
             rk.Items.Add("All"); foreach (var r in MissionData.Ranks) rk.Items.Add(r);
             drops.Columns.Add(rk);
+            drops.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Roll", Name = "Roll", FillWeight = 30, ToolTipText = "Rows with the same roll number share one roll: at most one of them drops. Empty = a roll of its own." });      // added 2026-12-22
+            drops.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Table", Name = "Table", FillWeight = 30, ToolTipText = "Box rows: the box's drop table (list)." });
             var rk2 = new DataGridViewComboBoxColumn { HeaderText = "Rank", Name = "Rank", FillWeight = 40, FlatStyle = FlatStyle.Flat };
             foreach (var r in MissionData.Ranks) rk2.Items.Add(r);
             rewards.Columns.Add(rk2);
@@ -1605,6 +1613,7 @@ namespace MissionImporter
             foreach (var t in current.Keys.Where(x => x.Block == Block)) things.Items.Add(t);
             foreach (var t in current.Fences.Where(x => x.Block == Block)) { things.Items.Add(t); things.Items.Add(t.Terminal); }
             foreach (var t in current.Things.Where(x => x.Block == Block)) things.Items.Add(t);
+            foreach (var t in current.Models.Where(x => x.Block == Block)) things.Items.Add(t);      // imported models (added 2026-12-22)
             if (keep != null && things.Items.Contains(keep)) things.SelectedItem = keep;
             filling = false;
         }
@@ -1838,6 +1847,7 @@ namespace MissionImporter
                 case TerminalSpot t: current.Fences.Remove(t.Fence); break;        // a fence and its terminal go together
                 case FenceEnd fe: current.Fences.Remove(fe.Fence); break;
                 case ThingSpot th: current.Things.Remove(th); break;
+                case ModelSpot mo: current.Models.Remove(mo); break;      // an imported model (added 2026-12-22)
                 case Npc n: current.Npcs.Remove(n); FillNpcs(); break;
                 default: return;
             }
@@ -1900,7 +1910,10 @@ namespace MissionImporter
             drops.Rows.Clear(); rewards.Rows.Clear();
             if (current == null) return;
             string ItemText(string code) { var i = MissionData.Items.FirstOrDefault(x => x.Code.Equals(code, StringComparison.OrdinalIgnoreCase)); return i.Code == null ? null : i.Code + "  " + i.Name; }
-            foreach (var d in current.Drops) drops.Rows.Add(d.Kind, d.From, ItemText(d.Item), d.Percent, d.Amount, d.AmountMax > 0 ? (object)d.AmountMax : null, d.Rank);
+            var fromCol = (DataGridViewComboBoxColumn)drops.Columns["From"];
+            foreach (var f in current.Drops.Select(d => d.From).Distinct()) if (!fromCol.Items.Contains(f)) fromCol.Items.Add(f);      // a box entry past 0 and 1 (added 2026-12-22)
+            foreach (var d in current.Drops) drops.Rows.Add(d.Kind, d.From, ItemText(d.Item), d.Percent, d.Amount, d.AmountMax > 0 ? (object)d.AmountMax : null, d.Rank,
+                d.Roll > 0 ? (object)d.Roll : null, d.Kind == "box" ? (object)d.Table : null);
             foreach (var r in current.Rewards) rewards.Rows.Add(r.Rank, ItemText(r.Item));
             drops.ReadOnly = rewards.ReadOnly = false;
         }
@@ -1914,7 +1927,8 @@ namespace MissionImporter
                 return new DropRow { Kind = Convert.ToString(r.Cells["Kind"].Value ?? "enemy"), From = Convert.ToString(r.Cells["From"].Value ?? "*"), Item = it.Code, Name = it.Name,
                     Percent = double.TryParse(Convert.ToString(r.Cells["Percent"].Value), out double p) ? p : 10, Amount = int.TryParse(Convert.ToString(r.Cells["Amount"].Value), out int a) ? a : 1,
                     AmountMax = int.TryParse(Convert.ToString(r.Cells["AmountMax"].Value), out int am) ? am : 0,
-                    Rank = Convert.ToString(r.Cells["Rank"].Value ?? "All") };
+                    Rank = Convert.ToString(r.Cells["Rank"].Value ?? "All"),
+                    Roll = int.TryParse(Convert.ToString(r.Cells["Roll"].Value), out int ro) ? ro : 0, Table = int.TryParse(Convert.ToString(r.Cells["Table"].Value), out int tb) ? tb : 0 };
             }).ToList();
             current.Rewards = rewards.Rows.Cast<DataGridViewRow>().Where(r => !r.IsNewRow && r.Cells[1].Value != null).Select(r =>
             {
@@ -2304,7 +2318,7 @@ namespace MissionImporter
             }).ToList();
             dst.Drops = src.Drops.Select(d => new DropRow
             {
-                From = d.From, Kind = d.Kind, Item = d.Item, Name = d.Name, Percent = d.Percent, Amount = d.Amount, AmountMax = d.AmountMax, Rank = d.Rank
+                From = d.From, Kind = d.Kind, Item = d.Item, Name = d.Name, Percent = d.Percent, Amount = d.Amount, AmountMax = d.AmountMax, Rank = d.Rank, Roll = d.Roll, Table = d.Table
             }).ToList();
             dst.Rewards = src.Rewards.Select(r => new RewardRow { Rank = r.Rank, Item = r.Item, Name = r.Name }).ToList();
             dst.Npcs = src.Npcs.Select(n => new Npc

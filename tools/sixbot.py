@@ -145,12 +145,12 @@ class Player:
             self.until('1202')
 
     def account(self):
-        for _ in range(40):                         # the server may be swapping the file in at that moment
+        for _ in range(200):                        # the server may be swapping the file in at that moment: up to 5 s (1 s ran out once), added 2026-12-22
             try:
                 with open(os.path.join(DATA, 'accounts', self.xuid + '.json'), encoding='utf-8-sig') as f:
                     a = json.load(f)
                 return next(c for c in a['Characters'] if c['Name'] == self.name)
-            except (PermissionError, FileNotFoundError, ValueError):
+            except (OSError, ValueError):
                 time.sleep(0.025)
         fail('%s: the account file could not be read' % self)
 
@@ -240,7 +240,7 @@ def leave(P):
 
 
 def bag_check(P, where):
-    for _ in range(30):                             # the server writes the file just after it answers
+    for _ in range(100):                            # the server writes the file in the background within SaveWriteSeconds (3): up to 5 s, added 2026-12-22
         c = P.account()
         if P.meseta is None or c['Meseta'] == P.meseta:
             break
@@ -261,7 +261,7 @@ def bag_check(P, where):
 
 def saved(P, item_id, key, want=None):
     x = None
-    for _ in range(30):
+    for _ in range(100):                # up to 5 s: saves are written in the background every SaveWriteSeconds (3), so 1.5 s was too short. Added 2026-12-22.
         x = next((x for x in P.account()['Items'] if x['Id'] == item_id), None)
         if x is not None and (want is None or x[key] == want):
             return x
@@ -284,7 +284,8 @@ for P in players:
     login(P, True)
 for P in players:
     P.g.close()
-time.sleep(1.5)
+# the logout saves are written in the background within SaveWriteSeconds (3): an edit made after 1.5 s was written over by them. Added 2026-12-22.
+time.sleep(4)
 for P in players:
     path = os.path.join(DATA, 'accounts', P.xuid + '.json')
     text = open(path, encoding='utf-8-sig').read()
@@ -333,6 +334,7 @@ print('two parties of three at once, then all left: everyone alone')
 # ---------- place to place ----------
 def walk(P, x, y, z):
     q = packet(5, 3, 0x70)
+    q[0x2C:0x30] = struct.pack('<I', P.gid)        # a step names its mover at +0x2C; any other id is the partner's step (0.6.234), added 2026-12-22
     q[0x44:0x50] = struct.pack('<fff', x, y, z)
     P.send(q)
 
@@ -353,8 +355,11 @@ print('each went room, Colony, 2F, 3F, 4F, Parum, the shopping district and the 
 
 
 # ---------- the GRM shop ----------
+GRM_SHOP = {'weapons': 0, 'armor': 1, 'discs': 2, 'items': 3, 'units': 42}     # Parum's GRM counters by the game's shop number: the rows are extra-parum-grm-<number> since 0.6.3xx (tools/extra_mode.py), added 2026-12-22
+
+
 def counter(P, word):
-    row = next(r for r in SHOPS if word in r['id'])
+    row = next(r for r in SHOPS if r['place'] == 'parum-grm' and r['shop'] == GRM_SHOP[word])
     t = packet(0x1A, 1, 0x40)
     t[0x30:0x34] = struct.pack('<I', row['shop'])
     P.send(t)
@@ -450,7 +455,11 @@ for P in players:
         maybe_reload(P)
         said = log_since(mark)
         learned = ' learned ' + want[k]['name'] in said
-        still = any(x['Id'] == disk for x in P.account()['Items'])
+        for _ in range(100):                # the file is written in the background within SaveWriteSeconds (3): wait up to 5 s for it, added 2026-12-22
+            still = any(x['Id'] == disk for x in P.account()['Items'])
+            if learned != still:
+                break
+            time.sleep(0.05)
         if learned == still:
             fail('%s: the %s disk %s and is %s the bag' % (P, want[k]['name'], 'taught' if learned else 'taught nothing', 'still in' if still else 'gone from'))
         learned_total += learned

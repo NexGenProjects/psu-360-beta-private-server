@@ -1,0 +1,480 @@
+{
+ "about": "The enemy level table's rows past the 360's 85 (su_EnemyLVTableZN rows 0-84), for the PC's online missions (added 2026-12-22: 'extend the 360 table, push it furthur'). The PC's own table is in no file at hand; PSPI's (made from the same game) matches the 360's rows 0-84 in order, and its rows 85-111 follow the game's enemy name list, so they stand in for the PC's. Checked against the missions: The Black Nest's zone that uses row 106 ships DelpuSulamyTutor.bin (row 106 = DelpuSulamy); Bladed Legacy (the Il Cabo base) uses the Rogues and Magashi rows; Beach Bum Beast (Paracabana) BalSoza and GrassAssassin. Rows 112-127 are PSPI's own; only those the missions use are listed as used_by. None of these enemies has a model in the 360 full game or the beta (no su_en_* file); AOTI 360's package.stfs has them all (su_en_*/su_boss_*, its table's rows 85-128 = EnemyText kinds 94-136), but no 360 program has their code (checked 2026-12-22: neither the beta's nor the full game's default.xex names any of their packages or Param/MotTbl/Se/Tutor files, and the package holds no executable), so they still can't spawn; rows 112-116, 126 and 128 are named from AOTI 360's table (added 2026-12-22): stand_in names the server's enemy (sheets/enemies.json id) that plays it; the others go by sheets/pspi_enemies.json. Read by tools/patch_missions.py. Checked 2026-12-22 in the beta's program: enemy types are a closed set of 94 (type table 8273DBC8 = the EnemyText kind, each with its su_en_* packages from the 220-name list 82726FE0, its model/ActData/AtkDat/MotTbl/Param/Se/TargetSelect names and Tutor.bin; 'type < 0x5E' checks in ~28 places and per-type arrays in the 0x550-byte enemy manager). The PC-only enemies (BeadGrude, GrarlObume, DelpuSulamy, Naval2, GoBadira, RoguesMazzu, RoguesWikko, Magashi, BafalBlagga, Raigtas, row 112) are not among them, so they stay stand-ins; JaggoAmure and VandaOrga are (see their rows).",
+ "rows": [
+  {
+   "row": 85,
+   "name": "LavaWorm",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 85 (rows 0-84 equal the 360's but row 18's third level band)"
+  },
+  {
+   "row": 86,
+   "name": "Naval2",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 86 (rows 0-84 equal the 360's but row 18's third level band)",
+   "used_by": "Citadel of Sand",
+   "stand_in": "naval",
+   "why": "the same creature"
+  },
+  {
+   "row": 87,
+   "name": "GrassAssassin",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 87 (rows 0-84 equal the 360's but row 18's third level band)",
+   "used_by": "Beach Bum Beast"
+  },
+  {
+   "row": 88,
+   "name": "Kudetwob",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 88 (rows 0-84 equal the 360's but row 18's third level band)"
+  },
+  {
+   "row": 89,
+   "name": "BafalBlagga",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 89 (rows 0-84 equal the 360's but row 18's third level band)",
+   "used_by": "Citadel of Sand",
+   "stand_in": "olgohmon",
+   "why": "a big heavy beast (guess)"
+  },
+  {
+   "row": 90,
+   "name": "GoBadira",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 90 (rows 0-84 equal the 360's but row 18's third level band)",
+   "used_by": "SEED Express",
+   "stand_in": "badira",
+   "why": "a bigger Badira"
+  },
+  {
+   "row": 91,
+   "name": "Saugita",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 91 (rows 0-84 equal the 360's but row 18's third level band)"
+  },
+  {
+   "row": 92,
+   "name": "Gardin",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 92 (rows 0-84 equal the 360's but row 18's third level band)",
+   "used_by": "The Black Nest, Distant Dream"
+  },
+  {
+   "row": 93,
+   "name": "Booma",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 93 (rows 0-84 equal the 360's but row 18's third level band)"
+  },
+  {
+   "row": 94,
+   "name": "BalSoza",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 94 (rows 0-84 equal the 360's but row 18's third level band)",
+   "used_by": "Beach Bum Beast"
+  },
+  {
+   "row": 95,
+   "name": "Kakuwane",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 95 (rows 0-84 equal the 360's but row 18's third level band)",
+   "stand_in": "rappy",
+   "stand_in_why": "by model family (added 2026-12-22, was Pannon): AOTI 360's su_en_kakuwane.nbl model en_xxx_1nrap is a Rappy-family body (the beta's Rappy is en_xxx_1prap)"
+  },
+  {
+   "row": 96,
+   "name": "SEEDArdite",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 96 (rows 0-84 equal the 360's but row 18's third level band)",
+   "used_by": "SEED Express, Castle of Monsters, Distant Dream"
+  },
+  {
+   "row": 97,
+   "name": "Delnadian",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 97 (rows 0-84 equal the 360's but row 18's third level band)"
+  },
+  {
+   "row": 98,
+   "name": "Orkdiran",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 98 (rows 0-84 equal the 360's but row 18's third level band)",
+   "used_by": "The Black Nest, SEED Express"
+  },
+  {
+   "row": 99,
+   "name": "SinowaHidoki",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 99 (rows 0-84 equal the 360's but row 18's third level band)",
+   "used_by": "Sinners' Banquet, Distant Dream"
+  },
+  {
+   "row": 100,
+   "name": "SEEDArgine",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 100 (rows 0-84 equal the 360's but row 18's third level band)",
+   "used_by": "Distant Dream"
+  },
+  {
+   "row": 101,
+   "name": "BilDeMeran",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 101 (rows 0-84 equal the 360's but row 18's third level band)"
+  },
+  {
+   "row": 102,
+   "name": "Kohmazri",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 102 (rows 0-84 equal the 360's but row 18's third level band)"
+  },
+  {
+   "row": 103,
+   "name": "Ubakurada",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 103 (rows 0-84 equal the 360's but row 18's third level band)"
+  },
+  {
+   "row": 104,
+   "name": "Zasyarogan",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 104 (rows 0-84 equal the 360's but row 18's third level band)",
+   "used_by": "The Black Nest, Castle of Monsters"
+  },
+  {
+   "row": 105,
+   "name": "BeadGrude",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 105 (rows 0-84 equal the 360's but row 18's third level band)",
+   "used_by": "Bladed Legacy",
+   "stand_in": "grinna-bete-s",
+   "stand_in_why": "guess by model family (added 2026-12-22, was Pannon): AOTI 360's su_en_bead_grude.nbl model en_xxx_1rgrb_m with separate arms, the 1r* machines like Grinna Bete S (en_xxx_1rbrb, its arms apart too) that the beta's Il Cabo base has"
+  },
+  {
+   "row": 106,
+   "name": "DelpuSulamy",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 106 (rows 0-84 equal the 360's but row 18's third level band)",
+   "used_by": "The Black Nest (its zone ships DelpuSulamyTutor.bin), Castle of Monsters"
+  },
+  {
+   "row": 107,
+   "name": "GainoZeros",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 107 (rows 0-84 equal the 360's but row 18's third level band)"
+  },
+  {
+   "row": 108,
+   "name": "Raigtas",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 108 (rows 0-84 equal the 360's but row 18's third level band)",
+   "used_by": "Citadel of Sand",
+   "stand_in": "olgohmon",
+   "why": "a big desert boss beast (guess)"
+  },
+  {
+   "row": 109,
+   "name": "RappyGug",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 109 (rows 0-84 equal the 360's but row 18's third level band)"
+  },
+  {
+   "row": 110,
+   "name": "RappyIggu",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 110 (rows 0-84 equal the 360's but row 18's third level band)"
+  },
+  {
+   "row": 111,
+   "name": "RappyPoreck",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 111 (rows 0-84 equal the 360's but row 18's third level band)"
+  },
+  {
+   "row": 112,
+   "name": "GolDolva2",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "AOTI 360's su_EnemyLVTableZN row 112 (package.stfs; rows 85-128 name kinds 94-136 of its EnemyText_AE, 'Gol Dolva', levels 1-200; added 2026-12-22)",
+   "used_by": "Beach Bum Beast (sn8020)",
+   "stand_in": "gol-dolva",
+   "why": "the AOTI 360 table names it Gol Dolva's second version: su_en_gol_dolva2.nbl, model en_xxx_1pcltli (the beta's Gol Dolva is en_xxx_1pcltl) with a fire skin (_tf), the 'creature engulfed in flames' of Beach Bum Beast; the beta's own Gol Dolva plays it (added 2026-12-22, was Pannon)"
+  },
+  {
+   "row": 113,
+   "name": "SEEDOrachio2",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "AOTI 360's su_EnemyLVTableZN row 113 (package.stfs; rows 85-128 name kinds 94-136 of its EnemyText_AE, 'SEED-Venas', levels 1-200; added 2026-12-22)"
+  },
+  {
+   "row": 114,
+   "name": "EthanWaber2",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "AOTI 360's su_EnemyLVTableZN row 114 (package.stfs; rows 85-128 name kinds 94-136 of its EnemyText_AE, 'Ethan Waber', levels 1-200; added 2026-12-22)"
+  },
+  {
+   "row": 115,
+   "name": "LiinaSukaya2",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "AOTI 360's su_EnemyLVTableZN row 115 (package.stfs; rows 85-128 name kinds 94-136 of its EnemyText_AE, 'Liina Sukaya', levels 1-200; added 2026-12-22)"
+  },
+  {
+   "row": 116,
+   "name": "LucaimNave2",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "AOTI 360's su_EnemyLVTableZN row 116 (package.stfs; rows 85-128 name kinds 94-136 of its EnemyText_AE, 'Lucaim Nav', levels 1-200; added 2026-12-22)"
+  },
+  {
+   "row": 117,
+   "name": "VandaOrga",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 117 (rows 0-84 equal the 360's but row 18's third level band)",
+   "used_by": "Citadel of Sand",
+   "stand_in": "vanda",
+   "why": "the 360's own row 18 lists Vanda, VandaMerha, VandaOrga by level; the beta has VandaOrga as its type 1 (su_en_hum_gob_mot_4.nbl, checked 2026-12-22) but no row shows it below level 150, so at lower levels it plays as Vanda. A row of its own would need a new row in the game's su_EnemyLVTableZN.nbl (the game reads the row count from the file, FUN_823d2da8)"
+  },
+  {
+   "row": 118,
+   "name": "GoBooma",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 118 (rows 0-84 equal the 360's but row 18's third level band)"
+  },
+  {
+   "row": 119,
+   "name": "JigoBooma",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 119 (rows 0-84 equal the 360's but row 18's third level band)"
+  },
+  {
+   "row": 120,
+   "name": "EndrumSpada",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 120 (rows 0-84 equal the 360's but row 18's third level band)"
+  },
+  {
+   "row": 121,
+   "name": "EndrumVobis",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 121 (rows 0-84 equal the 360's but row 18's third level band)"
+  },
+  {
+   "row": 122,
+   "name": "GrarlBasta",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 122 (rows 0-84 equal the 360's but row 18's third level band)",
+   "used_by": "Sinners' Banquet"
+  },
+  {
+   "row": 123,
+   "name": "GrarlObume",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 123 (rows 0-84 equal the 360's but row 18's third level band)",
+   "used_by": "Sinners' Banquet, Castle of Monsters",
+   "stand_in": "rogues-female",
+   "stand_in_why": "guess (added 2026-12-22): its PC model en_xxx_068_wn is a woman Newman with bow moves (en_nw_bo_*), so the 360's own ranged humanoid"
+  },
+  {
+   "row": 124,
+   "name": "RoguesMazzu",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 124 (rows 0-84 equal the 360's but row 18's third level band)",
+   "used_by": "Bladed Legacy",
+   "stand_in": "rogues-male",
+   "why": "a Rogues member"
+  },
+  {
+   "row": 125,
+   "name": "RoguesWikko",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 125 (rows 0-84 equal the 360's but row 18's third level band)",
+   "used_by": "Bladed Legacy",
+   "stand_in": "rogues-female",
+   "why": "a Rogues member"
+  },
+  {
+   "row": 126,
+   "name": "Houzer",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "AOTI 360's su_EnemyLVTableZN row 126 (package.stfs; rows 85-128 name kinds 94-136 of its EnemyText_AE, 'Karl F. Howzer', levels 1-200; added 2026-12-22)"
+  },
+  {
+   "row": 127,
+   "name": "Magashi",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "PSPI's su_EnemyLVTablePSP row 127 (rows 0-84 equal the 360's but row 18's third level band)",
+   "used_by": "Bladed Legacy (sp5801, the base's last room)",
+   "stand_in": "seedmagashi",
+   "why": "SEED-Magashi is his SEED form"
+  },
+  {
+   "row": 128,
+   "name": "Tylor",
+   "levels": [
+    1,
+    300
+   ],
+   "source": "AOTI 360's su_EnemyLVTableZN row 128 (package.stfs; rows 85-128 name kinds 94-136 of its EnemyText_AE, 'Alfort Tylor', levels 1-200; added 2026-12-22)"
+  }
+ ],
+ "names": {
+  "JaggoAmure": {
+   "stand_in": "jaggo-amure",
+   "why": "the beta's own enemy (added 2026-12-22): EnemyLVTable row 6, type/kind 64, su_en_jaggo_amure.nbl in the beta's DATA (the white en_xxx_1mjyo_white.ynt on Jaggo's body); was bul-buna"
+  },
+  "Mizura": {
+   "stand_in": "mizura",
+   "why": "the beta's own enemy (added 2026-12-22): EnemyLVTable row 29, kind 27, its su_en_* package in the beta's DATA; sheets/enemies.json row mizura by tools/full360_enemy_rows.py also=29; was ollaka"
+  },
+  "SEEDOrachio": {
+   "stand_in": "seedorachio",
+   "why": "the beta's own enemy (added 2026-12-22): EnemyLVTable row 64, kind 78, its su_en_* package in the beta's DATA; sheets/enemies.json row seedorachio by tools/full360_enemy_rows.py also=64; was seed-vance"
+  },
+  "FullyenCurtz": {
+   "stand_in": "fullyen-curtz",
+   "why": "the beta's own enemy (added 2026-12-22): EnemyLVTable row 78, kind 87, its su_en_* package in the beta's DATA; sheets/enemies.json row fullyen-curtz by tools/full360_enemy_rows.py also=78; was pannon"
+  },
+  "AMFHeavyArmed": {
+   "stand_in": "amfheavy-armed",
+   "why": "the beta's own enemy (added 2026-12-22): EnemyLVTable row 79, kind 88, its su_en_* package in the beta's DATA; sheets/enemies.json row amfheavy-armed by tools/full360_enemy_rows.py also=79; was sendillan"
+  },
+  "SEEDGuardianKn": {
+   "stand_in": "seedguardian-kn",
+   "why": "the beta's own enemy (added 2026-12-22): EnemyLVTable row 82, kind 91, its su_en_* package in the beta's DATA; sheets/enemies.json row seedguardian-kn by tools/full360_enemy_rows.py also=82; was seed-vance"
+  },
+  "SEEDGuardianTw": {
+   "stand_in": "seedguardian-tw",
+   "why": "the beta's own enemy (added 2026-12-22): EnemyLVTable row 83, kind 92, its su_en_* package in the beta's DATA; sheets/enemies.json row seedguardian-tw by tools/full360_enemy_rows.py also=83; was seed-vance"
+  },
+  "SEEDGuardianSa": {
+   "stand_in": "seedguardian-sa",
+   "why": "the beta's own enemy (added 2026-12-22): EnemyLVTable row 84, kind 93, its su_en_* package in the beta's DATA; sheets/enemies.json row seedguardian-sa by tools/full360_enemy_rows.py also=84; was seed-vance"
+  }
+ }
+}

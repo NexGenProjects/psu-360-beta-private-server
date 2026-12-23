@@ -111,6 +111,18 @@ namespace PsuServer.Data
             return c.Finish();
         }
 
+        /// <summary>The words of a full-game townsperson's EVENT.coli_unit&lt;map&gt;_npc&lt;talk&gt; (lobby_objects.json lines): one bubble a line, then the talk ends. Added 2026-12-21.</summary>
+        public static List<uint> Lines(int talk, string[] lines, List<string> texts)
+        {
+            int Text(string s) { int i = texts.IndexOf(s); if (i < 0) { texts.Add(s); i = texts.Count - 1; } return i; }
+            var c = new Code();
+            c.Add(Syscall, PadOff);
+            foreach (var line in lines)
+                c.Add(Push, 0, Push, 0, Push, 0, Push, (uint)Text(line), PushFloat, Bits(BubbleWidth), PushFloat, Bits(BubbleHeight), Push, (uint)talk, Syscall, Bubble, Wait);
+            c.Add(Syscall, PadOn, Push, (uint)talk, Syscall, TalkEnd, Return);
+            return c.Finish();
+        }
+
         public const int SystemWindow = 111;        // mes.system_win (822F1BB0): pops the text and its three counts (822ED348), a window in the middle, no speaker
         public const int MagTalkEnd = 355;          // no pops: 822F5670 -> 822206F8 sets bit 1 of talk object kind 5 id 0, which TMyRoom2D waits for (8234EFE0 in 82365240) before it clears its +0x88 'talking' and lets the mag be used again (0.6.214)
 

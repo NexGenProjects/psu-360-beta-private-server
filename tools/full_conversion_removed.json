@@ -1,0 +1,1145 @@
+{
+ "about": "Rows the full conversion to the Xbox 360 full game took out (2026-12-21: 'A FULL CONVERSION TO FULL GAME ... Even overwrite our current missions and shops'); put a row back into its sheet to restore it.",
+ "doors": [
+  {
+   "id": "door-linear-line",
+   "place": "transfer-terminal",
+   "pos": [
+    572.5,
+    0.0,
+    -150.0
+   ],
+   "rot": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counter": 0,
+   "entry": 1,
+   "anim": 2,
+   "box": [
+    10.0,
+    80.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    15.0,
+    0.0,
+    100.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "back": [
+    532.5,
+    0.0,
+    -150.0
+   ],
+   "back_dir": 270.0,
+   "purpose": "The beta's own counter 0, moved by the full conversion (2026-12-21) to the Transfer Terminal's east wall (the full game's Extra Mode counter stands where it was); its missions stay playable here",
+   "source": "cg0004 LndRoute node (332,280,-1964) radius 92 reaches this wall; public protocol notes for the door object",
+   "only": "always"
+  },
+  {
+   "id": "door-space-docks",
+   "place": "transfer-terminal",
+   "pos": [
+    572.5,
+    0.0,
+    -50.0
+   ],
+   "rot": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counter": 1,
+   "entry": 1,
+   "anim": 2,
+   "box": [
+    10.0,
+    80.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    15.0,
+    0.0,
+    100.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "back": [
+    532.5,
+    0.0,
+    -50.0
+   ],
+   "back_dir": 270.0,
+   "only": "always",
+   "purpose": "The beta's own counter 1, moved by the full conversion (2026-12-21) to the Transfer Terminal's east wall (the full game's Extra Mode counter stands where it was); its missions stay playable here",
+   "source": "creator 2026-11-23: 'Last position I was in make it a mission counter for that doorway': EMMY on Clyez City 4F at (430.5, 280, -1047.9) facing 86.6 (server.log 13:14:30, 0503 +0x36 0x3D9A), the east doorway across from the Parum door (-480, 280, -1050); the doorway itself is the east end of the floor (cg0004 collision: floor y 280 ends at x 480-490 over z -1025..-1075, the mirror of the Parum door's exit at x -480): the door at x 478 facing east (rot 90 as door-linear-line), back 40 behind it facing west; entry 7 (the Linear Line door has 6)"
+  },
+  {
+   "id": "door-parum-flyer",
+   "place": "transfer-terminal",
+   "pos": [
+    572.5,
+    0.0,
+    50.0
+   ],
+   "rot": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counter": 2,
+   "entry": 1,
+   "anim": 2,
+   "box": [
+    10.0,
+    80.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    15.0,
+    0.0,
+    100.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "back": [
+    532.5,
+    0.0,
+    50.0
+   ],
+   "back_dir": 270.0,
+   "purpose": "The beta's own counter 2, moved by the full conversion (2026-12-21) to the Transfer Terminal's east wall (the full game's Extra Mode counter stands where it was); its missions stay playable here",
+   "source": "creator (2026-11-07): the flyer base's mission counter for Parum, up the stairs. In the 0.6.53 test run the creator walked up cx0003's east stairs to (451, 40, -5). cx0003 collision.ynr: the stairs climb east 2.5 a step every 10 from y 20.5 at x 360 to y 38.1 at x 450, z -60 to 60, and the collision ends at x 450, so the counter is through the top; walls 64 from the middle at x 420. Door shape as the Linear Line door, which also faces east (+x)",
+   "only": "always"
+  },
+  {
+   "id": "door-neudaiz-counter",
+   "place": "transfer-terminal",
+   "pos": [
+    572.5,
+    0.0,
+    150.0
+   ],
+   "rot": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counter": 4,
+   "entry": 1,
+   "anim": 2,
+   "box": [
+    10.0,
+    80.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    15.0,
+    0.0,
+    100.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "back": [
+    532.5,
+    0.0,
+    150.0
+   ],
+   "back_dir": 270.0,
+   "only": "always",
+   "purpose": "The beta's own counter 4, moved by the full conversion (2026-12-21) to the Transfer Terminal's east wall (the full game's Extra Mode counter stands where it was); its missions stay playable here",
+   "source": "creator 2026-11-15: 'Last position I was in make it a mission counter for neudaiz missions' (MATTHEW in Neudaiz at (-214.5, 4.2, -14.2), facing 279.6, walking west); laid out like door-transfer-terminal-counter (back 40 behind the door, facing away)"
+  }
+ ],
+ "counters": [
+  {
+   "id": "linear-line",
+   "counter": 0,
+   "city": "Clyez City",
+   "missions_from": 0,
+   "open": true,
+   "name": "Clyez City\n(beta) Linear Line Platform",
+   "text": "Take the Linear Line\nfrom this platform for\nmissions inside the\nGUARDIANS colony.",
+   "background": 0,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "The Linear Line door on 4F: Unsafe Passage Full conversion (2026-12-21): the full game's counter stands where this one stood (Extra Mode, counters 320-325); this one is the beta's, kept in the Transfer Terminal.",
+   "source": "creator's Unsafe Passage C video: the Colony art behind the counter; public protocol notes, counter 0",
+   "list": "missions"
+  },
+  {
+   "id": "parum-flyer",
+   "counter": 2,
+   "city": "Parum",
+   "missions_from": 2,
+   "open": true,
+   "name": "Parum\n(beta) Flyer Base",
+   "text": "Board a flyer from\nthis base for\nmissions on Parum.",
+   "background": 2,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "The flyer base's counter up the stairs: Parum's own missions (Mad Creatures) Full conversion (2026-12-21): the full game's counter stands where this one stood (Extra Mode, counters 320-325); this one is the beta's, kept in the Transfer Terminal.",
+   "source": "creator: the counter up the flyer base stairs, its mission Mad Creatures; counter and backdrop 2 = Parum Flyerbase in the original server's counter list (EGS priv/counters/README)",
+   "list": "missions"
+  },
+  {
+   "id": "neudaiz-counter",
+   "counter": 4,
+   "city": "Neudaiz",
+   "missions_from": 4,
+   "open": false,
+   "list": "missions",
+   "name": "Neudaiz\n(beta) Mission Counter",
+   "text": "Missions on\nNeudaiz.",
+   "background": 3,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "Neudaiz's mission counter, where the creator stood in Neudaiz; Mission Importer missions put on counter 4 show here Full conversion (2026-12-21): the full game's counter stands where this one stood (Extra Mode, counters 320-325); this one is the beta's, kept in the Transfer Terminal.",
+   "source": "creator 2026-11-15: 'Last position I was in make it a mission counter for neudaiz missions' (MATTHEW in Neudaiz at (-214.5, 4.2, -14.2), facing 279.6, walking west); counter 4 = Neudaiz Flyerbase in the original server's list (ref/egs priv/counters/README); background 3 = xf_DC_map_newdyz in the game's planet art table at 82740EB8 (colony, palm, motwob, newdyz)"
+  },
+  {
+   "id": "space-docks",
+   "counter": 1,
+   "city": "Clyez City",
+   "missions_from": 1,
+   "open": false,
+   "list": "missions",
+   "name": "Clyez City\n(beta) Space Docks",
+   "text": "Missions from the\nSpace Docks.",
+   "background": 0,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "The creator's mission counter at 4F's east doorway; Level Editor missions put on counter 1 show here (open false: no sheet missions yet) Full conversion (2026-12-21): the full game's counter stands where this one stood (Extra Mode, counters 320-325); this one is the beta's, kept in the Transfer Terminal.",
+   "source": "creator 2026-11-23: 'Last position I was in make it a mission counter for that doorway': EMMY on Clyez City 4F at (430.5, 280, -1047.9) facing 86.6 (server.log 13:14:30, 0503 +0x36 0x3D9A), the east doorway across from the Parum door (-480, 280, -1050); counter 1 = Space Docks in the original server's list (ref/egs priv/counters/README): 4F's doorways are the Colony's space docks"
+  }
+ ],
+ "missions": [
+  {
+   "id": "unsafe-passage-s2",
+   "city": "Clyez City",
+   "counter": 0,
+   "group": "Unsafe Passage",
+   "rank": "S2",
+   "order": 0,
+   "quest": 1000004,
+   "title": "Unsafe Passage S2",
+   "location": "Linear Line",
+   "orders": "Clear the Linear Line.",
+   "clear_text": "Cleared the corridor!",
+   "required_level": 50,
+   "enemy_level": 55,
+   "difficulty": 4,
+   "party_min": 1,
+   "party_max": 6,
+   "reward": 1400,
+   "purpose": "Rank S2 of Unsafe Passage: level 50 and up",
+   "source": "creator: five levels from no requirement to level 50, S on top down to C; quest number from the public protocol notes; levels are the host's to change in MongoDB",
+   "hp_percent": 250,
+   "damage_percent": 250,
+   "exp_percent": 100
+  },
+  {
+   "id": "unsafe-passage-s",
+   "city": "Clyez City",
+   "counter": 0,
+   "group": "Unsafe Passage",
+   "rank": "S",
+   "order": 1,
+   "quest": 1000003,
+   "title": "Unsafe Passage S",
+   "location": "Linear Line",
+   "orders": "Clear the Linear Line.",
+   "clear_text": "Cleared the corridor!",
+   "required_level": 35,
+   "enemy_level": 40,
+   "difficulty": 3,
+   "party_min": 1,
+   "party_max": 6,
+   "reward": 1100,
+   "purpose": "Rank S of Unsafe Passage: level 35 and up",
+   "source": "creator: five levels from no requirement to level 50, S on top down to C; quest number from the public protocol notes; levels are the host's to change in MongoDB",
+   "hp_percent": 200,
+   "damage_percent": 200,
+   "exp_percent": 100
+  },
+  {
+   "id": "unsafe-passage-a",
+   "city": "Clyez City",
+   "counter": 0,
+   "group": "Unsafe Passage",
+   "rank": "A",
+   "order": 2,
+   "quest": 1000002,
+   "title": "Unsafe Passage A",
+   "location": "Linear Line",
+   "orders": "Clear the Linear Line.",
+   "clear_text": "Cleared the corridor!",
+   "required_level": 20,
+   "enemy_level": 25,
+   "difficulty": 2,
+   "party_min": 1,
+   "party_max": 6,
+   "reward": 800,
+   "purpose": "Rank A of Unsafe Passage: level 20 and up",
+   "source": "creator: five levels from no requirement to level 50, S on top down to C; quest number from the public protocol notes; levels are the host's to change in MongoDB",
+   "hp_percent": 150,
+   "damage_percent": 150,
+   "exp_percent": 100
+  },
+  {
+   "id": "unsafe-passage-b",
+   "city": "Clyez City",
+   "counter": 0,
+   "group": "Unsafe Passage",
+   "rank": "B",
+   "order": 3,
+   "quest": 1000001,
+   "title": "Unsafe Passage B",
+   "location": "Linear Line",
+   "orders": "Clear the Linear Line.",
+   "clear_text": "Cleared the corridor!",
+   "required_level": 10,
+   "enemy_level": 15,
+   "difficulty": 1,
+   "party_min": 1,
+   "party_max": 6,
+   "reward": 500,
+   "purpose": "Rank B of Unsafe Passage: level 10 and up",
+   "source": "creator: five levels from no requirement to level 50, S on top down to C; quest number from the public protocol notes; levels are the host's to change in MongoDB",
+   "hp_percent": 125,
+   "damage_percent": 125,
+   "exp_percent": 100
+  },
+  {
+   "id": "unsafe-passage-c",
+   "city": "Clyez City",
+   "counter": 0,
+   "group": "Unsafe Passage",
+   "rank": "C",
+   "order": 4,
+   "quest": 1000000,
+   "title": "Unsafe Passage C",
+   "location": "Linear Line",
+   "orders": "Clear the Linear Line.",
+   "clear_text": "Cleared the corridor!",
+   "required_level": 0,
+   "enemy_level": 1,
+   "difficulty": 0,
+   "party_min": 1,
+   "party_max": 6,
+   "reward": 200,
+   "purpose": "Rank C of Unsafe Passage: the starting mission, no level needed",
+   "source": "creator: five levels from no requirement to level 50, S on top down to C; quest number from the public protocol notes; levels are the host's to change in MongoDB",
+   "hp_percent": 100,
+   "damage_percent": 100,
+   "exp_percent": 100
+  },
+  {
+   "id": "mad-creatures-s2",
+   "city": "Parum",
+   "counter": 2,
+   "group": "Mad Creatures",
+   "rank": "S2",
+   "order": 0,
+   "quest": 1010004,
+   "title": "Mad Creatures S2",
+   "location": "Raffon Meadow",
+   "orders": "Subdue the meadow's creatures.",
+   "clear_text": "Made it through the meadow!",
+   "required_level": 70,
+   "enemy_level": 95,
+   "difficulty": 4,
+   "party_min": 1,
+   "party_max": 6,
+   "reward": 4725,
+   "purpose": "Rank S2 of Mad Creatures: level 70 and up",
+   "source": "re-psupedia.info Mad_Creatures: required level, creature level and meseta at result rank S",
+   "hp_percent": 250,
+   "damage_percent": 250,
+   "exp_percent": 100
+  },
+  {
+   "id": "mad-creatures-s",
+   "city": "Parum",
+   "counter": 2,
+   "group": "Mad Creatures",
+   "rank": "S",
+   "order": 1,
+   "quest": 1010003,
+   "title": "Mad Creatures S",
+   "location": "Raffon Meadow",
+   "orders": "Subdue the meadow's creatures.",
+   "clear_text": "Made it through the meadow!",
+   "required_level": 45,
+   "enemy_level": 50,
+   "difficulty": 3,
+   "party_min": 1,
+   "party_max": 6,
+   "reward": 1725,
+   "purpose": "Rank S of Mad Creatures: level 45 and up",
+   "source": "re-psupedia.info Mad_Creatures: required level, creature level and meseta at result rank S",
+   "hp_percent": 200,
+   "damage_percent": 200,
+   "exp_percent": 100
+  },
+  {
+   "id": "mad-creatures-a",
+   "city": "Parum",
+   "counter": 2,
+   "group": "Mad Creatures",
+   "rank": "A",
+   "order": 2,
+   "quest": 1010002,
+   "title": "Mad Creatures A",
+   "location": "Raffon Meadow",
+   "orders": "Subdue the meadow's creatures.",
+   "clear_text": "Made it through the meadow!",
+   "required_level": 25,
+   "enemy_level": 30,
+   "difficulty": 2,
+   "party_min": 1,
+   "party_max": 6,
+   "reward": 1350,
+   "purpose": "Rank A of Mad Creatures: level 25 and up",
+   "source": "re-psupedia.info Mad_Creatures: required level, creature level and meseta at result rank S",
+   "hp_percent": 150,
+   "damage_percent": 150,
+   "exp_percent": 100
+  },
+  {
+   "id": "mad-creatures-b",
+   "city": "Parum",
+   "counter": 2,
+   "group": "Mad Creatures",
+   "rank": "B",
+   "order": 3,
+   "quest": 1010001,
+   "title": "Mad Creatures B",
+   "location": "Raffon Meadow",
+   "orders": "Subdue the meadow's creatures.",
+   "clear_text": "Made it through the meadow!",
+   "required_level": 10,
+   "enemy_level": 20,
+   "difficulty": 1,
+   "party_min": 1,
+   "party_max": 6,
+   "reward": 1125,
+   "purpose": "Rank B of Mad Creatures: level 10 and up",
+   "source": "re-psupedia.info Mad_Creatures: required level, creature level and meseta at result rank S",
+   "hp_percent": 125,
+   "damage_percent": 125,
+   "exp_percent": 100
+  },
+  {
+   "id": "mad-creatures-c",
+   "city": "Parum",
+   "counter": 2,
+   "group": "Mad Creatures",
+   "rank": "C",
+   "order": 4,
+   "quest": 1010000,
+   "title": "Mad Creatures C",
+   "location": "Raffon Meadow",
+   "orders": "Subdue the meadow's creatures.",
+   "clear_text": "Made it through the meadow!",
+   "required_level": 0,
+   "enemy_level": 1,
+   "difficulty": 0,
+   "party_min": 1,
+   "party_max": 6,
+   "reward": 750,
+   "purpose": "Rank C of Mad Creatures: the starting rank, no level needed, creatures at level 1 as in Unsafe Passage C",
+   "source": "re-psupedia.info Mad_Creatures: required level, creature level and meseta at result rank S; C's enemy_level is 1 as in 0.6.61 (re-psupedia says LV10+; 0.6.64-0.6.67 used 10, reverted with the creator's return to 0.6.61, do not change without the creator)",
+   "hp_percent": 100,
+   "damage_percent": 100,
+   "exp_percent": 100
+  }
+ ],
+ "sim_players": [
+  {
+   "id": "unsafe-passage",
+   "kind": "mission",
+   "target": "unsafe-passage-c",
+   "value": "C",
+   "purpose": "Unsafe Passage at C rank: counter, every block, out of the last door",
+   "source": "creator 2026-11-16: 'a new option in the launcher called simulate players ... fake players based on the xbox ... disabled by default by a check box ... connect to the server after 3 minutes ... make different characters ... do the missions Unsafe passage, mad creatures and de-ragan mission ... buy things from the shops for weapons and grind weapons'"
+  },
+  {
+   "id": "mad-creatures",
+   "kind": "mission",
+   "target": "mad-creatures-c",
+   "value": "C",
+   "purpose": "Mad Creatures at C rank",
+   "source": "creator 2026-11-16: 'a new option in the launcher called simulate players ... fake players based on the xbox ... disabled by default by a check box ... connect to the server after 3 minutes ... make different characters ... do the missions Unsafe passage, mad creatures and de-ragan mission ... buy things from the shops for weapons and grind weapons'"
+  }
+ ],
+ "note": "2026-12-21: these rows were put back; the four doors now stand in the Transfer Terminal (east wall) and the counters' names say (beta).",
+ "shops": [
+  {
+   "id": "grm-discs",
+   "place": "parum-grm",
+   "city": "Parum",
+   "shop": 2,
+   "name": "GRM Disks",
+   "stage": 12,
+   "group": 0,
+   "category": 3,
+   "menu": 0,
+   "clerk": 5,
+   "model": 81,
+   "pos": [
+    -40.0,
+    0.0,
+    -150.0
+   ],
+   "ry": 0.0,
+   "at": [
+    -40.0,
+    0.0,
+    -112.0
+   ],
+   "radius": 9.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Photon art and technic disks: the disk list of every Parum shop (disks have no maker in this game)",
+   "source": "creator (2026-11-06): the GRM shop gets its clerks and counters, selling GRM's own weapons, armor, technics and photon arts. psu-clementine.com/wiki/GRM: the GRM Shop sells GRM-brand weapons and line shields, arm units, field consumables, photon art disks, and has a grind counter. itemShopList.ynr: shop 2 = group 0 (Parum: its weapon list is only GRM-made weapons, code byte 3 = 0) category 3. cx0200 collision: a counter shaped like a П at the north wall (prongs x +-60 z -170..-130, top z -130 at height 11.6), clerks inside it at z -150, customers in front at z -112."
+  },
+  {
+   "id": "grm-armor",
+   "place": "parum-grm",
+   "city": "Parum",
+   "shop": 1,
+   "name": "GRM Line Shields",
+   "stage": 12,
+   "group": 0,
+   "category": 1,
+   "menu": 0,
+   "clerk": 1,
+   "model": 81,
+   "pos": [
+    -20.0,
+    0.0,
+    -150.0
+   ],
+   "ry": 0.0,
+   "at": [
+    -20.0,
+    0.0,
+    -112.0
+   ],
+   "radius": 9.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Armor: GRM line shields",
+   "source": "creator (2026-11-06): the GRM shop gets its clerks and counters, selling GRM's own weapons, armor, technics and photon arts. psu-clementine.com/wiki/GRM: the GRM Shop sells GRM-brand weapons and line shields, arm units, field consumables, photon art disks, and has a grind counter. itemShopList.ynr: shop 1 = group 0 (Parum: its weapon list is only GRM-made weapons, code byte 3 = 0) category 1. cx0200 collision: a counter shaped like a П at the north wall (prongs x +-60 z -170..-130, top z -130 at height 11.6), clerks inside it at z -150, customers in front at z -112."
+  },
+  {
+   "id": "grm-weapons",
+   "place": "parum-grm",
+   "city": "Parum",
+   "shop": 0,
+   "name": "GRM Weapons",
+   "stage": 12,
+   "group": 0,
+   "category": 0,
+   "menu": 0,
+   "clerk": 0,
+   "model": 80,
+   "pos": [
+    0.0,
+    0.0,
+    -150.0
+   ],
+   "ry": 0.0,
+   "at": [
+    0.0,
+    0.0,
+    -112.0
+   ],
+   "radius": 9.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "GRM-made weapons only",
+   "source": "creator (2026-11-06): the GRM shop gets its clerks and counters, selling GRM's own weapons, armor, technics and photon arts. psu-clementine.com/wiki/GRM: the GRM Shop sells GRM-brand weapons and line shields, arm units, field consumables, photon art disks, and has a grind counter. itemShopList.ynr: shop 0 = group 0 (Parum: its weapon list is only GRM-made weapons, code byte 3 = 0) category 0. cx0200 collision: a counter shaped like a П at the north wall (prongs x +-60 z -170..-130, top z -130 at height 11.6), clerks inside it at z -150, customers in front at z -112."
+  },
+  {
+   "id": "grm-units",
+   "place": "parum-grm",
+   "city": "Parum",
+   "shop": 42,
+   "name": "GRM Units",
+   "stage": 12,
+   "group": 0,
+   "category": 11,
+   "menu": 0,
+   "clerk": 4,
+   "model": 80,
+   "pos": [
+    20.0,
+    0.0,
+    -150.0
+   ],
+   "ry": 0.0,
+   "at": [
+    20.0,
+    0.0,
+    -112.0
+   ],
+   "radius": 9.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Arm and extra units",
+   "source": "creator (2026-11-06): the GRM shop gets its clerks and counters, selling GRM's own weapons, armor, technics and photon arts. psu-clementine.com/wiki/GRM: the GRM Shop sells GRM-brand weapons and line shields, arm units, field consumables, photon art disks, and has a grind counter. itemShopList.ynr: shop 42 = group 0 (Parum: its weapon list is only GRM-made weapons, code byte 3 = 0) category 11. cx0200 collision: a counter shaped like a П at the north wall (prongs x +-60 z -170..-130, top z -130 at height 11.6), clerks inside it at z -150, customers in front at z -112."
+  },
+  {
+   "id": "grm-items",
+   "place": "parum-grm",
+   "city": "Parum",
+   "shop": 3,
+   "name": "GRM Items",
+   "stage": 12,
+   "group": 0,
+   "category": 2,
+   "menu": 0,
+   "clerk": 6,
+   "model": 81,
+   "pos": [
+    40.0,
+    0.0,
+    -150.0
+   ],
+   "ry": 0.0,
+   "at": [
+    40.0,
+    0.0,
+    -112.0
+   ],
+   "radius": 9.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Field consumables: mates, photon charges, traps, drinks",
+   "source": "creator (2026-11-06): the GRM shop gets its clerks and counters, selling GRM's own weapons, armor, technics and photon arts. psu-clementine.com/wiki/GRM: the GRM Shop sells GRM-brand weapons and line shields, arm units, field consumables, photon art disks, and has a grind counter. itemShopList.ynr: shop 3 = group 0 (Parum: its weapon list is only GRM-made weapons, code byte 3 = 0) category 2. cx0200 collision: a counter shaped like a П at the north wall (prongs x +-60 z -170..-130, top z -130 at height 11.6), clerks inside it at z -150, customers in front at z -112."
+  },
+  {
+   "id": "colony-weapons-weapons",
+   "place": "colony-weapons",
+   "city": "Clyez City",
+   "shop": 30,
+   "name": "Weapons",
+   "stage": 12,
+   "group": 3,
+   "category": 0,
+   "menu": 0,
+   "clerk": 0,
+   "model": 88,
+   "pos": [
+    -50.0,
+    0.0,
+    -86.0
+   ],
+   "ry": 0.0,
+   "at": [
+    -50.0,
+    0.0,
+    -60.0
+   ],
+   "radius": 9.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "The Guardians weapon shop: every maker's weapons (itemShopData12_00Weapon group 3)",
+   "source": "creator (2026-11-11): the 2F doorway they stopped at (-316, 80, -1214) leads to the weapons room; Map Viewer: xf_sn_cg0101_00 at x -7.8, z 104.5, facing 183 is its entrance. cg0101 'arms' room (x 0): back counter in two sections at z -70..-80 (x -75..-25 and 25..75, top 20-23), floor behind at z -85..-90, customers in front at z -60. itemShopList.ynr group 3 = the Colony (its weapon list mixes all makers). Shop 30 = group 3 category 0."
+  },
+  {
+   "id": "colony-weapons-units",
+   "place": "colony-weapons",
+   "city": "Clyez City",
+   "shop": 40,
+   "name": "Units",
+   "stage": 12,
+   "group": 3,
+   "category": 11,
+   "menu": 0,
+   "clerk": 4,
+   "model": 89,
+   "pos": [
+    50.0,
+    0.0,
+    -86.0
+   ],
+   "ry": 0.0,
+   "at": [
+    50.0,
+    0.0,
+    -60.0
+   ],
+   "radius": 9.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Arm, body and leg units (itemShopData12_11Unit group 3)",
+   "source": "creator (2026-11-11): the 2F doorway they stopped at (-316, 80, -1214) leads to the weapons room; Map Viewer: xf_sn_cg0101_00 at x -7.8, z 104.5, facing 183 is its entrance. cg0101 'arms' room (x 0): back counter in two sections at z -70..-80 (x -75..-25 and 25..75, top 20-23), floor behind at z -85..-90, customers in front at z -60. itemShopList.ynr group 3 = the Colony (its weapon list mixes all makers). Shop 40 = group 3 category 11."
+  },
+  {
+   "id": "colony-grinder-1",
+   "place": "colony-grinder",
+   "city": "Clyez City",
+   "shop": 50,
+   "name": "Weapon Grinding 1",
+   "stage": 12,
+   "group": 3,
+   "category": 0,
+   "menu": 5,
+   "clerk": 0,
+   "model": 80,
+   "pos": [
+    -2010.0,
+    0.0,
+    -92.0
+   ],
+   "ry": 0.0,
+   "at": [
+    -2010.0,
+    0.0,
+    -62.0
+   ],
+   "radius": 9.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Weapon grinding (Wpn. Upgrade): the game's grind menu; the server answers a grind request it doesn't know yet with a refusal",
+   "source": "creator (2026-11-14): 'in my last position in front of me at the desk there should be 2 assistants just like the video (youtube H4sc4RUanBg), make the counters in the little space behind the desk facing at me'. Last spot (06:55 session) (-1998, 0, -73.5) at cg0100's junk room desk: collision.ynr: desk top y 23 at x -2042..-1957 z -104..-72, front counter y 9 with two raised terminals y 14 at x -2015..-2005 and -1995..-1985 (z -86..-72), floor pocket behind them y 0 at x -2025..-1975 z -98..-86. The beta has no male clerk with shop motions; 80/81 are the blue-capped clerks (as GRM). menu 5 = the grind menu (TShopControl mode 4, 82358810)."
+  },
+  {
+   "id": "colony-grinder-2",
+   "place": "colony-grinder",
+   "city": "Clyez City",
+   "shop": 51,
+   "name": "Weapon Grinding 2",
+   "stage": 12,
+   "group": 3,
+   "category": 0,
+   "menu": 5,
+   "clerk": 0,
+   "model": 81,
+   "pos": [
+    -1990.0,
+    0.0,
+    -92.0
+   ],
+   "ry": 0.0,
+   "at": [
+    -1990.0,
+    0.0,
+    -62.0
+   ],
+   "radius": 9.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Weapon grinding (Wpn. Upgrade): the game's grind menu; the server answers a grind request it doesn't know yet with a refusal",
+   "source": "creator (2026-11-14): 'in my last position in front of me at the desk there should be 2 assistants just like the video (youtube H4sc4RUanBg), make the counters in the little space behind the desk facing at me'. Last spot (06:55 session) (-1998, 0, -73.5) at cg0100's junk room desk: collision.ynr: desk top y 23 at x -2042..-1957 z -104..-72, front counter y 9 with two raised terminals y 14 at x -2015..-2005 and -1995..-1985 (z -86..-72), floor pocket behind them y 0 at x -2025..-1975 z -98..-86. The beta has no male clerk with shop motions; 80/81 are the blue-capped clerks (as GRM). menu 5 = the grind menu (TShopControl mode 4, 82358810)."
+  },
+  {
+   "id": "parum-disc-synthesis-1",
+   "place": "parum-shop-row",
+   "city": "Parum",
+   "shop": 60,
+   "name": "GRM Synthesis Boards",
+   "stage": 12,
+   "group": 0,
+   "category": 9,
+   "menu": 0,
+   "clerk": 5,
+   "model": 81,
+   "pos": [
+    -2048.0,
+    0.0,
+    -95.0
+   ],
+   "ry": 0.0,
+   "at": [
+    -2048.0,
+    0.0,
+    -56.0
+   ],
+   "radius": 9.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Synthesis boards, front desk: the clerk behind the desk in front of where players walk up, facing them (north). Sells the GRM (Parum) board list: the boards the mag is given to make items.",
+   "source": "creator 2026-12-03: 'put a npc shop behind the desk in front of me staring at me. It's going to bee known as a synthesis shop for discs usually theres two npcs in this shop one in front of the desk in front of me and to the right desk an npc as well'. EMMY in parum-shop-row at (-2048.0, 0, -63.9) facing 176 (server.log 22:30:21 0514). cx0100 collision: the desk in front is a counter top y 10 running east-west at z -64..-80 from x -2058 to -2028, floor behind it x -2084..-2036 down to z -110; to her right (west) an L of the same desk runs north-south at x -2064..-2080 from z -8 to -68, floor behind it x -2096..-2084. No disc synthesis menu is known in the game (menus: 0 buy and sell, 5 grinding, 6-9 clothes and parts, 14 Lumilass), so these sell the disc list as GRM Disks does. creator 2026-12-03: 'there should be sheets in the private server files that shows what the grm synthesis shop should have for disks that go into the mag': the game's own Parum lists (group 0, as the GRM counters), itemShopData12_09Board (42 synthesis boards, what the partner machine is given to make items) and itemShopData12_08Material (46 materials the boards use), read by tools/shop_items.py's reader."
+  },
+  {
+   "id": "parum-disc-synthesis-2",
+   "place": "parum-shop-row",
+   "city": "Parum",
+   "shop": 61,
+   "name": "GRM Synthesis Boards 2",
+   "stage": 12,
+   "group": 0,
+   "category": 9,
+   "menu": 0,
+   "clerk": 1,
+   "model": 80,
+   "pos": [
+    -2090.0,
+    0.0,
+    -38.0
+   ],
+   "ry": 90.0,
+   "at": [
+    -2054.0,
+    0.0,
+    -38.0
+   ],
+   "radius": 9.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Synthesis boards, right-hand desk: the clerk behind the west desk, facing east across it. Sells the same GRM (Parum) board list as the front desk.",
+   "source": "creator 2026-12-03: 'put a npc shop behind the desk in front of me staring at me. It's going to bee known as a synthesis shop for discs usually theres two npcs in this shop one in front of the desk in front of me and to the right desk an npc as well'. EMMY in parum-shop-row at (-2048.0, 0, -63.9) facing 176 (server.log 22:30:21 0514). cx0100 collision: the desk in front is a counter top y 10 running east-west at z -64..-80 from x -2058 to -2028, floor behind it x -2084..-2036 down to z -110; to her right (west) an L of the same desk runs north-south at x -2064..-2080 from z -8 to -68, floor behind it x -2096..-2084. No disc synthesis menu is known in the game (menus: 0 buy and sell, 5 grinding, 6-9 clothes and parts, 14 Lumilass), so these sell the disc list as GRM Disks does. creator 2026-12-03: 'there should be sheets in the private server files that shows what the grm synthesis shop should have for disks that go into the mag': the game's own Parum lists (group 0, as the GRM counters), itemShopData12_09Board (42 synthesis boards, what the partner machine is given to make items) and itemShopData12_08Material (46 materials the boards use), read by tools/shop_items.py's reader. creator 2026-12-03: 'both clerks are selling boards'."
+  },
+  {
+   "id": "parum-synthesis-materials-1",
+   "place": "parum-shop-row",
+   "city": "Parum",
+   "shop": 62,
+   "name": "GRM Synthesis Materials",
+   "stage": 12,
+   "group": 0,
+   "category": 8,
+   "menu": 0,
+   "clerk": 5,
+   "model": 81,
+   "pos": [
+    -1955.0,
+    0.0,
+    -95.0
+   ],
+   "ry": 0.0,
+   "at": [
+    -1955.0,
+    0.0,
+    -56.0
+   ],
+   "radius": 9.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Synthesis materials, front desk: the clerk behind the desk in front of where players walk up, facing them (north). Sells the GRM (Parum) material list the mag's boards use.",
+   "source": "creator 2026-12-04: 'put a npoc in front of me and a npc to the right of me behind the desk and have it provide resources to make sythenesis'. EMMY in parum-shop-row at (-1955.3, 0, -63.8) facing 176 (server.log 00:31:40 0514). cx0100 collision (scratch20/desks2.py): the desk in front runs east-west at z -66..-78 from x -1982 to -1930, floor behind it x -1966..-1930 down to z -114; to her right (west, as at the board shop) a desk runs north-south at x -1986..-1966 from z -114 to -78, customers' floor west of it x -2014..-1986. Sells the game's own Parum material list (itemShopData12_08Material group 0: what the mag's synthesis boards use), read by tools/shop_items.py's reader."
+  },
+  {
+   "id": "parum-synthesis-materials-2",
+   "place": "parum-shop-row",
+   "city": "Parum",
+   "shop": 63,
+   "name": "GRM Synthesis Materials 2",
+   "stage": 12,
+   "group": 0,
+   "category": 8,
+   "menu": 0,
+   "clerk": 1,
+   "model": 80,
+   "pos": [
+    -1960.0,
+    0.0,
+    -97.0
+   ],
+   "ry": 270.0,
+   "at": [
+    -1995.0,
+    0.0,
+    -97.0
+   ],
+   "radius": 9.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Synthesis materials, right-hand desk: the clerk behind the north-south desk, facing west across it. Sells the same material list.",
+   "source": "creator 2026-12-04: 'put a npoc in front of me and a npc to the right of me behind the desk and have it provide resources to make sythenesis'. EMMY in parum-shop-row at (-1955.3, 0, -63.8) facing 176 (server.log 00:31:40 0514). cx0100 collision (scratch20/desks2.py): the desk in front runs east-west at z -66..-78 from x -1982 to -1930, floor behind it x -1966..-1930 down to z -114; to her right (west, as at the board shop) a desk runs north-south at x -1986..-1966 from z -114 to -78, customers' floor west of it x -2014..-1986. Sells the game's own Parum material list (itemShopData12_08Material group 0: what the mag's synthesis boards use), read by tools/shop_items.py's reader."
+  },
+  {
+   "id": "colony-guards-shields",
+   "place": "colony-weapons",
+   "city": "Clyez City",
+   "shop": 31,
+   "name": "Line Shields",
+   "stage": 12,
+   "group": 3,
+   "category": 1,
+   "menu": 0,
+   "clerk": 1,
+   "model": 88,
+   "pos": [
+    1948.0,
+    0.0,
+    -86.0
+   ],
+   "ry": 0.0,
+   "at": [
+    1948.0,
+    0.0,
+    -58.0
+   ],
+   "radius": 9.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Armor, the guards room's left desk: the clerk behind it at its computer, facing the customers (south). Sells the Colony's line shields (itemShopData12_01Shield group 3)",
+   "source": "request 2026-12-13: 'for the two desks in front of me put a npc behind behind them facing me each at that computer. The one on the left is supposed to sell armor pieces and the one on the right is supposed to sell armor pices to put into the armor.' EMMY's last spot (server.log 22:57:56 0514): colony-weapons (1949.8, 0, -66.1) facing 145, at the front of the left desk of cg0101's 'guards' room (x 2000; reached by the 0.6.313 warp). cg0101 collision: two curved desks against the north wall, mirror images about x 1995; their middle sections run east-west, top y 23 at z -78..-66, floor behind at z -88..-80, customers' floor in front from z -64 (as the arms room's counter at x 0); itemShopList.ynr row 31 = group 3 (the Colony) category 1 (shields), unused until now; added 2026-12-13"
+  },
+  {
+   "id": "colony-guards-units",
+   "place": "colony-weapons",
+   "city": "Clyez City",
+   "shop": 64,
+   "name": "Units",
+   "stage": 12,
+   "group": 3,
+   "category": 11,
+   "menu": 0,
+   "clerk": 4,
+   "model": 89,
+   "pos": [
+    2042.0,
+    0.0,
+    -86.0
+   ],
+   "ry": 0.0,
+   "at": [
+    2042.0,
+    0.0,
+    -58.0
+   ],
+   "radius": 9.0,
+   "camera": [
+    0.0,
+    16.0,
+    45.0,
+    0.0,
+    13.0,
+    0.0,
+    -10.0,
+    15.0,
+    35.0,
+    0.0,
+    12.0,
+    0.0
+   ],
+   "purpose": "Units for line shields, the guards room's right desk: the clerk behind it at its computer, facing the customers (south). Sells the Colony's units (itemShopData12_11Unit group 3), the same list as the arms room's units counter",
+   "source": "request 2026-12-13: 'for the two desks in front of me put a npc behind behind them facing me each at that computer. The one on the left is supposed to sell armor pieces and the one on the right is supposed to sell armor pices to put into the armor.' EMMY's last spot (server.log 22:57:56 0514): colony-weapons (1949.8, 0, -66.1) facing 145, at the front of the left desk of cg0101's 'guards' room (x 2000; reached by the 0.6.313 warp). cg0101 collision: two curved desks against the north wall, mirror images about x 1995; their middle sections run east-west, top y 23 at z -78..-66, floor behind at z -88..-80, customers' floor in front from z -64 (as the arms room's counter at x 0); the Colony's unit list is itemShopList.ynr row 40 (group 3 category 11), which the arms room's counter (colony-weapons-units) already uses, so this counter takes a shop number of its own past the table (64), with its own MongoDB list, as parum-synthesis-materials-2 (63); added 2026-12-13"
+  }
+ ]
+}

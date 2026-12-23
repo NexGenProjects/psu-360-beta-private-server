@@ -50,7 +50,7 @@ namespace PsuServer.Servers
             this.boss = boss; this.place = place; this.id = id;
             partMode = boss.PartMode;
             gyaos = boss.Style == "gyaos";
-            if (gyaos) { form = Zones.GyaosForms.First(f => f.Boss == boss.Id && f.Form == boss.Form); stagger = form.Stagger; }
+            if (gyaos) { form = Zones.GyaosForms.First(f => f.Boss == boss.Moves && f.Form == boss.Form); stagger = form.Stagger; }
             clock = new Timer(_ => Tick(), null, 500, 500);
         }
 
@@ -137,8 +137,8 @@ namespace PsuServer.Servers
         {
             if (gyaos) { GyaosNext(); return; }
             int group = kind == Move ? step : 0;
-            var moves = Zones.BossMoves.Where(m => m.Boss == boss.Id && m.Group == group).ToList();
-            if (moves.Count == 0) moves = Zones.BossMoves.Where(m => m.Boss == boss.Id && m.Group == 0).ToList();
+            var moves = Zones.BossMoves.Where(m => m.Boss == boss.Moves && m.Group == group).ToList();
+            if (moves.Count == 0) moves = Zones.BossMoves.Where(m => m.Boss == boss.Moves && m.Group == 0).ToList();
             var move = moves[dice.Next(moves.Count)];
             Aim();
             Send(Move, (ushort)move.Type, move.F1, move.Seconds, Steps(move));
@@ -155,7 +155,7 @@ namespace PsuServer.Servers
             for (int part = 0; part < 3; part++)
             {
                 if (part == (partMode == 0 ? 0 : 1)) continue;
-                var list = Zones.BossMotions.FirstOrDefault(m => m.Boss == boss.Id && m.Part == part && m.Index == lists[part]);
+                var list = Zones.BossMotions.FirstOrDefault(m => m.Boss == boss.Moves && m.Part == part && m.Index == lists[part]);
                 if (list == null) continue;
                 foreach (var s in list.Steps) steps.Add(new[] { s[0], part, s[1] });
             }
@@ -230,7 +230,7 @@ namespace PsuServer.Servers
         void GyaosNext()
         {
             int group = kind == Move ? step : form.FirstGroup;
-            var moves = Zones.GyaosMoves.Where(m => m.Boss == boss.Id && m.Form == form.Form).ToList();
+            var moves = Zones.GyaosMoves.Where(m => m.Boss == boss.Moves && m.Form == form.Form).ToList();
             if (!moves.Any(m => m.Group == group)) group = 0;
             picks++;
             var players = Live().Select(MarkOf).ToList();

@@ -86,6 +86,61 @@
    "low_percent": 15,
    "none_from": 7,
    "source": "creator 2026-11-14: 'For +3 grinders there supposed to have a high chance of success until you get to the 3rd grind then its supposed to be rare or low chance of success then once they get to 5 grinds then it turns to no chance of success'; +1, +2 and the unsold strength-15/20 grinders follow the same pattern from their own number (server's reading)"
+  },
+  {
+   "id": "grinder-plus-6",
+   "plus": 6,
+   "strength": 11,
+   "first_percent": 100,
+   "high_percent": 90,
+   "high_below": 6,
+   "low_percent": 15,
+   "none_from": 8,
+   "source": "added 2026-12-22 for the AOTI items' grinders +6..+10 (0F01 numbers 20-39, tools/pc_items.py via smaller_groups.json): the +1..+5 rows' pattern from their own number (creator 2026-11-14's +3 rule), none_from capped at 10 (a weapon's limit); strength 11 is their itemRefineParam row's (AOTI 360's 11/13/14 for +6..+8; its 15/16 for +9/+10 moved up one, as 15 is the beta's +4)"
+  },
+  {
+   "id": "grinder-plus-7",
+   "plus": 7,
+   "strength": 13,
+   "first_percent": 100,
+   "high_percent": 90,
+   "high_below": 7,
+   "low_percent": 15,
+   "none_from": 9,
+   "source": "added 2026-12-22 for the AOTI items' grinders +6..+10 (0F01 numbers 20-39, tools/pc_items.py via smaller_groups.json): the +1..+5 rows' pattern from their own number (creator 2026-11-14's +3 rule), none_from capped at 10 (a weapon's limit); strength 13 is their itemRefineParam row's (AOTI 360's 11/13/14 for +6..+8; its 15/16 for +9/+10 moved up one, as 15 is the beta's +4)"
+  },
+  {
+   "id": "grinder-plus-8",
+   "plus": 8,
+   "strength": 14,
+   "first_percent": 100,
+   "high_percent": 90,
+   "high_below": 8,
+   "low_percent": 15,
+   "none_from": 10,
+   "source": "added 2026-12-22 for the AOTI items' grinders +6..+10 (0F01 numbers 20-39, tools/pc_items.py via smaller_groups.json): the +1..+5 rows' pattern from their own number (creator 2026-11-14's +3 rule), none_from capped at 10 (a weapon's limit); strength 14 is their itemRefineParam row's (AOTI 360's 11/13/14 for +6..+8; its 15/16 for +9/+10 moved up one, as 15 is the beta's +4)"
+  },
+  {
+   "id": "grinder-plus-9",
+   "plus": 9,
+   "strength": 16,
+   "first_percent": 100,
+   "high_percent": 90,
+   "high_below": 9,
+   "low_percent": 15,
+   "none_from": 10,
+   "source": "added 2026-12-22 for the AOTI items' grinders +6..+10 (0F01 numbers 20-39, tools/pc_items.py via smaller_groups.json): the +1..+5 rows' pattern from their own number (creator 2026-11-14's +3 rule), none_from capped at 10 (a weapon's limit); strength 16 is their itemRefineParam row's (AOTI 360's 11/13/14 for +6..+8; its 15/16 for +9/+10 moved up one, as 15 is the beta's +4)"
+  },
+  {
+   "id": "grinder-plus-10",
+   "plus": 10,
+   "strength": 17,
+   "first_percent": 100,
+   "high_percent": 90,
+   "high_below": 10,
+   "low_percent": 15,
+   "none_from": 10,
+   "source": "added 2026-12-22 for the AOTI items' grinders +6..+10 (0F01 numbers 20-39, tools/pc_items.py via smaller_groups.json): the +1..+5 rows' pattern from their own number (creator 2026-11-14's +3 rule), none_from capped at 10 (a weapon's limit); strength 17 is their itemRefineParam row's (AOTI 360's 11/13/14 for +6..+8; its 15/16 for +9/+10 moved up one, as 15 is the beta's +4)"
   }
  ]
 }

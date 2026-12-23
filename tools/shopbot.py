@@ -71,6 +71,7 @@ def where(zone):
 
 def walk(s, x, y, z):
     p = packet(5, 3, 0x70)
+    p[0x2C:0x30] = struct.pack('<I', GID)         # a step names its mover at +0x2C; any other id is the partner's step (0.6.234), added 2026-12-22
     p[0x44:0x50] = struct.pack('<fff', x, y, z)
     s.sendall(p)
 
@@ -95,6 +96,8 @@ def login(create=True):
     s.sendall(q)
     p = recv_packet(s)
     gid, key = struct.unpack('<II', p[0x2C:0x34])
+    global GID
+    GID = gid           # walk() names this player's steps by it, added 2026-12-22
     s.close()
     g = socket.create_connection((HOST, int(__import__('os').environ.get('PSU_GAME_PORT', 12061))), 5)
     g.settimeout(5)
@@ -120,8 +123,20 @@ ACCOUNTS = os.environ.get('PSU_TEST_ACCOUNTS', os.path.expanduser('~/psu-work/co
 def bag_ids(g):
     # 0.6.93: the server no longer sends the bag again to a game that holds it (each resend added a copy), so the bag is read where the
     # server keeps it, the test server's account file, written at every change
-    time.sleep(0.3)
-    acct = json.load(open(os.path.join(ACCOUNTS, XUID + '.json'), encoding='utf-8'))
+    # saves are written in the background every SaveWriteSeconds (3) since 0.6.3xx, so 0.3 s read the bag before the change: wait for the
+    # file's next write, up to 3.5 s. Added 2026-12-22.
+    path = os.path.join(ACCOUNTS, XUID + '.json')
+    was = os.path.getmtime(path) if os.path.exists(path) else 0
+    end = time.time() + 3.5
+    while time.time() < end and (not os.path.exists(path) or os.path.getmtime(path) == was):
+        time.sleep(0.1)
+    time.sleep(0.2)
+    for _ in range(20):
+        try:
+            acct = json.load(open(path, encoding='utf-8'))
+            break
+        except (ValueError, OSError):       # caught mid-write, or while the server swaps the file in
+            time.sleep(0.1)
     c = next(c for c in acct['Characters'] if c['Name'] == 'SHOPBOT')
     return [i['Id'] for i in c['Items']]
 
@@ -197,8 +212,11 @@ for i in ids:
     if not p[0x35] & 1:
         m, _ = until(g, '0115')
         print('sold starter item %x: Meseta %d' % (i, meseta(m)))
+GRM_SHOP = {'weapons': 0, 'armor': 1, 'discs': 2, 'items': 3, 'units': 42}     # counters by the game's shop number: the rows are extra-parum-grm-<number> since 0.6.3xx (tools/extra_mode.py), added 2026-12-22
+
+
 def counter(kind_word):
-    row = next(r for r in SHOPS if kind_word in r['id'])
+    row = next(r for r in SHOPS if r['shop'] == GRM_SHOP[kind_word])
     t = packet(0x1A, 1, 0x40)
     t[0x30:0x34] = struct.pack('<I', row['shop'])
     g.sendall(t)
@@ -250,6 +268,8 @@ g.sendall(shop_packet(5, row['shop']))
 print('bought %s to keep' % want[k]['name'])
 
 for row in SHOPS:
+    if row['menu'] != 0:            # the GRM grinding counter (menu 5, extra-parum-grm-90) lists nothing: grindbot talks to grinders. Added 2026-12-22.
+        continue
     t = packet(0x1A, 1, 0x40)
     t[0x30:0x34] = struct.pack('<I', row['shop'])
     g.sendall(t)
@@ -299,9 +319,9 @@ if kept not in bag_ids(g):
 print('%s bought at the shop is still in the bag after logging in again' % kept_name)
 # more money, written into the test server's own account file between logins (its data folder is MELTY_NET_DIR, as runbot.sh sets it)
 g.close()
-time.sleep(1)
 path = os.path.join(os.environ['MELTY_NET_DIR'], 'accounts', XUID + '.json')
-saved = open(path, encoding='utf-8-sig').read()        # edited as text: the server's dates don't survive a round trip through json
+time.sleep(4)                       # the logout save comes in the background within SaveWriteSeconds (3) and wrote over an edit made after 1 s. Added 2026-12-22.
+saved = open(path, encoding='utf-8-sig').read()       # edited as text: the server's dates don't survive a round trip through json
 open(path, 'w', encoding='utf-8').write(re.sub(r'"Meseta":\d+', '"Meseta":20000', saved))
 g = login(create=False)
 to_grm(g)
@@ -407,9 +427,10 @@ settle(g, check=True)
 bag, _ = until(g, '0A0A')
 reloaded(g)
 arts = [(struct.unpack('<I', bag[0x2C + 0x24 + i * 8:0x2C + 0x28 + i * 8])[0], bag[0x2C + 0x28 + i * 8:0x2C + 0x2C + i * 8].hex()) for i in range(bag[0x2D])]
-if bag[0x2D] != 2 or arts[1][1] != want[k]['item'][:6] + '00':
+# a new Hunter knows no art now (class_picks gives it none), so the disk's art is the list's only one, not a second after Rising Strike. Added 2026-12-22.
+if bag[0x2D] != 1 or arts[0][1] != want[k]['item'][:6] + '00':
     raise SystemExit('after the %s disk the bag lists %s' % (want[k]['name'], arts))
-row_at = 0x2C + 0x1A94 + 0x30
+row_at = 0x2C + 0x1A94
 print('used the %s disk: the bag lists %s; level 1 row %d%% attack, %d%% accuracy, %d experience to level 2' % (
     want[k]['name'], arts, *struct.unpack('<HH', bag[row_at:row_at + 4]), struct.unpack('<I', bag[row_at + 4:row_at + 8])[0]))
 learned_name = want[k]['name']
@@ -428,17 +449,22 @@ q = packet(1, 5, 60)
 q[0x34], q[0x35], q[0x36] = 5, 7, 0x24
 q[0x38:0x3C] = struct.pack('<I', disk)
 g.sendall(q)
-until(g, '0105')
-settle(g)
-bag, _ = until(g, '0A0A')
-reloaded(g)
-codes = [bag[0x2C + 0x28 + i * 8:0x2C + 0x2C + i * 8].hex() for i in range(bag[0x2D])]
+# since 0.6.242 a disk used the game's own way (action 7) that teaches a new art is learned with no reload: the answer names the art's place
+# (+0x36) and kind (+0x37, 5 a bullet), and 0A0B lays every art's row over the game's list; no bag goes again. Added 2026-12-22.
+p, _ = until(g, '0105')
+arts_p, seen = until(g, '0A0B')
+if '0A0A' in seen or '021B' in seen:
+    raise SystemExit('the Frozen Hit disk reloaded the place: %s' % seen)
+n = struct.unpack('<I', arts_p[0x2C:0x30])[0]
+codes = [arts_p[0x34 + i * 0x38:0x38 + i * 0x38].hex() for i in range(n)]
 if '05140200' not in codes:
-    raise SystemExit('after the Frozen Hit disk the bag lists %s' % codes)
+    raise SystemExit('after the Frozen Hit disk the arts are %s' % codes)
 at = codes.index('05140200')
-row_at = 0x2C + 0x1A94 + at * 0x30
-print('used the Frozen Hit disk: the bag lists %s; level 1 row %d%% attack, %d%% accuracy, %d experience to level 2' % (
-    codes, *struct.unpack('<HH', bag[row_at:row_at + 4]), struct.unpack('<I', bag[row_at + 4:row_at + 8])[0]))
+if p[0x36] != at or p[0x37] != 5:
+    raise SystemExit('the Frozen Hit answer should name place %d, kind 5: %d, %d' % (at, p[0x36], p[0x37]))
+row_at = 0x38 + at * 0x38
+print('used the Frozen Hit disk: no reload, answer place %d kind 5, arts %s; level 1 row %d%% attack, %d%% accuracy, %d experience to level 2' % (
+    at, codes, *struct.unpack('<HH', arts_p[row_at:row_at + 4]), struct.unpack('<I', arts_p[row_at + 4:row_at + 8])[0]))
 
 # the game's second use with no item id (as Akari's did after a disk): nothing in that bag slot may be used up
 before = bag_ids(g)
@@ -467,14 +493,22 @@ if k is not None:
     q[0x38:0x3C] = struct.pack('<I', tech)
     g.sendall(q)
     until(g, '0105')
-    settle(g)
-    until(g, '0A0A')
-    reloaded(g)
+    # a technic it teaches is learned with no reload since 0.6.242 (0A0B comes); one it can't teach stays and the bag goes again. Added 2026-12-22.
+    g.settimeout(1.5)
+    try:
+        until(g, '0A0B')
+        g.settimeout(5)
+    except socket.timeout:
+        g.settimeout(5)
+        settle(g)
+        until(g, '0A0A')
+        reloaded(g)
     # since 0.6.82 technics are learned (Force's Foie): the disk goes and the art is known
+    held = bag_ids(g)                   # waits for the save after the disk (added 2026-12-22), so the file read next is the new one
     acct = json.load(open(os.path.join(ACCOUNTS, XUID + '.json'), encoding='utf-8'))
     known = [a.get('Name') for a in next(c for c in acct['Characters'] if c['Name'] == 'SHOPBOT')['Arts']]
-    if tech in bag_ids(g) or want[k]['name'] not in known:
-        raise SystemExit('the %s technic disk: still in the bag %s, known %s' % (want[k]['name'], tech in bag_ids(g), known))
+    if tech in held or want[k]['name'] not in known:
+        raise SystemExit('the %s technic disk: still in the bag %s, known %s' % (want[k]['name'], tech in held, known))
     print('the %s technic disk teaches %s' % (want[k]['name'], want[k]['name']))
 
 print('shops ok')

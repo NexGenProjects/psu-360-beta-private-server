@@ -1,0 +1,23 @@
+{
+  "sheet": "full360_enemies",
+  "about": "The Xbox 360 full game's enemies (62 kinds in its 105 offline missions, by su_EnemyLVTableZN row names) as the server's 16 (sheets/enemies.json ids), for the missions tools/full360_missions.py builds (added 2026-12-21). The server has stats for 16 enemies only (enemies.json is frozen with the enemy hits), so each other enemy plays as the one of them closest in build and role. Rules are tried in order: the first whose pattern (a regular expression, any case) matches the enemy's name wins. Change a row and run tools/full360_missions.py again, then the Level Editor's --import-missions.",
+  "columns": ["pattern", "enemy", "why"],
+  "rows": [
+    {"pattern": "^(Pannon|Ageeta|Delsaban|Distova|Gohmon|Olgohmon|Goshin|Koltova|Ollaka|Polty|Rappy|Sendillan|Shagreece|Tengohg|Vahra)$", "enemy": "same", "why": "the server has it"},
+    {"pattern": "^(Jarba|Polavohra)$", "enemy": "polty", "why": "plants and things that stay put and shoot"},
+    {"pattern": "^(DruaGohra|BilDeVear|Golmoro|GolDolva|Orgdus|Gaozoran)$", "enemy": "olgohmon", "why": "big heavy beasts"},
+    {"pattern": "Gohma|GohmaDilla|GohmaMethna", "enemy": "gohmon", "why": "armoured beasts"},
+    {"pattern": "^(Vanda|VandaMerha|VandaOrga)$", "enemy": "vahra", "why": "lizard warriors"},
+    {"pattern": "^(Lapucha|BelPannon)$", "enemy": "pannon", "why": "small hoppers"},
+    {"pattern": "SEED|Svaltus", "enemy": "seed-vance", "why": "SEED forms"},
+    {"pattern": "^(Badira|Naval|Volfu|BulBuna|Jishagara)$", "enemy": "ageeta", "why": "beasts that rush"},
+    {"pattern": "^(Kamatoze|Zoona|Mizura|Carriguine|Bugge|Bugges)$", "enemy": "ollaka", "why": "flyers"},
+    {"pattern": "^(BUG|Kagajibari|Jusnagun)$", "enemy": "distova", "why": "insects and crawlers"},
+    {"pattern": "GSM|Bysha|AMF|Armed|Grinna|Galvapas|^DG$", "enemy": "sendillan", "why": "machines and soldiers"},
+    {"pattern": "Rogues", "enemy": "shagreece", "why": "rogues: tricksters"},
+    {"pattern": "^(KogNadd|Dilnazen|HiruVol|NoVol|DoVol)$", "enemy": "koltova", "why": "brawlers"},
+    {"pattern": "^boss:big$", "enemy": "olgohmon", "why": "a boss arena's stand-in boss (the full game's bosses are no enemy group)"},
+    {"pattern": "^boss:guards$", "enemy": "gohmon", "why": "the guards with it"},
+    {"pattern": ".*", "enemy": "pannon", "why": "fallback: none of the rules above"}
+  ]
+}

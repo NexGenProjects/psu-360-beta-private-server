@@ -89,6 +89,13 @@ namespace PsuServer.Data
             return mission == null ? (100, 100, 100) : (Or100(mission.HpPercent), Or100(mission.DamagePercent), Or100(mission.ExpPercent));
         }
 
+        /// <summary>Whether the game's DATA has a music track's file (sheets/music_tracks.json); true when the DATA folder is unknown. Added 2026-12-21.</summary>
+        static bool TrackInGame(int track)
+        {
+            var t = Zones.MusicTracks.FirstOrDefault(x => x.Track == track);
+            return t == null || ImportedMissions.DataDir == null || System.IO.File.Exists(System.IO.Path.Combine(ImportedMissions.DataDir, t.File));
+        }
+
         /// <summary>debug_overlay: a solid block stands at every spawn.</summary>
         public static bool ShowSpawners;
 
@@ -189,7 +196,7 @@ namespace PsuServer.Data
                 w.U32((uint)z.First().Area);
                 w.U16(0);
                 w.U8((byte)Math.Min(255, EnemyLevelOf(questId)));        // enemy level: the game names and makes its enemies at it
-                w.U8(0xFF);
+                w.U8(LobbyDecorations.Of(z.First()));      // +0xB the lobby's decoration (8216D464, signed: 0xFF none, 0-15 xf_ob_<name>.nbl): sheets/lobby_decorations.json, added 2026-12-22
                 w.U32(LobbyZoneFlags);
                 w.Ptr(setsPtr[z.Key]);
                 w.U32(first.Kind == MissionKind && Zones.Spawns.Any(s => z.Any(m => m.Id == s.Place)) ? ZoneHasEnemies : 0);
@@ -213,6 +220,7 @@ namespace PsuServer.Data
                 var door = Zones.Doors.FirstOrDefault(d => mission != null && d.Counter == mission.Counter) ?? Zones.Doors[0];     // the counter it is taken at
                 var home = Zones.Maps.First(m => m.Id == door.Place);
                 leave = x => RawWarp(x, (uint)home.Quest, home.Zone, home.MapId, home.Entry);
+                if (look.Picture < 0) look.Picture = AotiLoadingPicture(maps);        // added 2026-12-22: the AOTI maps' own loading picture
             }
             QuestRoot(w, root, questId, zonesAt, zones.Count, warpsAt, x => Warp(x, first), leave, itemsPtr, look, blockDoors.Count);
             return new NblFile { Name = "quest.ynr", Data = w.Finish(root), Pointers = w.Pointers };
@@ -365,7 +373,8 @@ namespace PsuServer.Data
             w.U8(0);
             w.U8(0xFF);
             w.U8(0);
-            w.Fill(MapDoorSwitches, 0xFF);
+            if (d.ClearFlag > 0 && d.ClearFlag < 0xFFFF) { w.U16((ushort)d.ClearFlag); w.Fill(MapDoorSwitches - 2, 0xFF); }      // a fight door waits on its flag (the full game's +0xC wait list), added 2026-12-21
+            else w.Fill(MapDoorSwitches, 0xFF);
             w.Zero(start + MapDoorParams - w.Position);
         }
 
@@ -489,7 +498,41 @@ namespace PsuServer.Data
         }
 
         /// <summary>What the counter's list reads from a mission's quest file.</summary>
-        public sealed class QuestLook { public uint Options = QuestOptions; public int Reward, Difficulty, PartyMin, PartyMax, CursorX, CursorY; }
+        public sealed class QuestLook
+        {
+            public uint Options = QuestOptions; public int Reward, Difficulty, PartyMin, PartyMax, CursorX, CursorY;
+            /// <summary>The loading picture (root +0x5C, added 2026-12-22): -1 none (0xFFFF), else s = set s/4 of ga_screenshot's options_back_stage01-09, picture s%4.</summary>
+            public int Picture = -1;
+        }
+
+        /// <summary>
+        /// The loading picture AOTI gives its own maps (added 2026-12-22, 'Work on additional things to import'). The game reads it from the quest
+        /// root +0x5C (8238C934 -> 823923D0; 8235BA38/8235BA08 pick the set s/4, 8235BB08 the picture s%4); the game patch's screens- rows let s go
+        /// to 33 so AOTI 360's options_back_stage07-09 (ga_screenshot(_w).nbl) show. The rule is the PC Clementine patch's 502 quest packs' own
+        /// +0x5C, by the map families that carry AOTI's new pictures there (sb52xx 24, sb63xx/sb68xx 25, sm51xx/sm53xx/sv80xx/sv97xx 26,
+        /// sp58xx 27, mc01xx 28, st53xx/st58xx 30, sl01xx 32; no pack names 29, 31 or 33). Other maps keep 0xFFFF (no picture), as before.
+        /// The first mission map in zone order that the rule knows decides.
+        /// </summary>
+        public static int AotiLoadingPicture(IEnumerable<Zones.Map> maps)
+        {
+            foreach (var m in maps.Where(x => x.Kind == MissionKind).OrderBy(x => x.Zone))
+            {
+                string code = m.Area >= 0 && m.Area < ImportedMissions.Areas.Length ? ImportedMissions.Areas[m.Area] : "";
+                int n = m.MapId;
+                string family = code + (n / 100).ToString("D2");
+                switch (family)
+                {
+                    case "sb52": return 24;
+                    case "sb63": case "sb68": return 25;
+                    case "sm51": case "sm53": case "sv80": case "sv97": return 26;
+                    case "sp58": return 27;
+                    case "mc01": return 28;
+                    case "st53": case "st58": return 30;
+                    case "sl01": return 32;
+                }
+            }
+            return -1;
+        }
 
         static void RawWarp(RelWriter w, uint quest, int zone, int map, int entry)
         {
@@ -515,7 +558,7 @@ namespace PsuServer.Data
             w.U32(look.Options);
             w.Zero(0x20);
             w.U32((uint)look.Reward);
-            w.U16(0xFFFF);                          // icon
+            w.U16(look.Picture >= 0 ? look.Picture : 0xFFFF);      // the loading picture (was always 0xFFFF; added 2026-12-22: AotiLoadingPicture)
             w.U8((byte)look.Difficulty);
             w.U8(0);
             w.U8((byte)look.PartyMin); w.U8((byte)look.PartyMax);
@@ -577,6 +620,39 @@ namespace PsuServer.Data
 
         /// <summary>A person you talk to (talk_npcs.json) and where they stand: the Lobby editor's NPC of that name when the database has one, else the sheet's spot.</summary>
         public sealed class Talker { public Counters.TalkNpc Npc; public Shops.Row Spot; }
+
+        /// <summary>The full game's townspeople of a place who talk (lobby_objects.json people with lines, tools/full360_talk.py). Added 2026-12-21.</summary>
+        /// <summary>
+        /// A story scene's words (story_scenes.json, tools/full360_scenes.py; added 2026-12-21). A movie: controls off, fade out, each subtitle as
+        /// the full game's cwPrm_Movie_Subtitle does it (push text, from, to; copy top, swap, roll 3, subtract, swap: text, to - from, from) into
+        /// movie.text_prm_delay (by name), movie.play_prm(id, fade) and wait, then fade back in and controls on. A chat: mes.cut_in_chat(0, 0, 0, text,
+        /// the player, b, c, -1). link(word, routine) records a call by name at that word of the returned words.
+        /// </summary>
+        static List<uint> SceneWords(Zones.StoryScene sc, List<string> texts, Action<int, string> link)
+        {
+            int Text(string t) { int i = texts.IndexOf(t); if (i < 0) { texts.Add(t); i = texts.Count - 1; } return i; }
+            var w = new List<uint>();
+            if (sc.Kind == "movie")
+            {
+                w.AddRange(new uint[] { 0x61, TalkScript.PadOff, 0x02, 0, 0x61, FadeOut });
+                for (int i = 0; i < sc.Lines.Length; i++)
+                {
+                    w.AddRange(new uint[] { 0x02, (uint)Text(sc.Lines[i]), 0x03, Bits(sc.From[i]), 0x03, Bits(sc.To[i]), 0x1A, 0x1C, 0x28, 0x05, 0x1C, 0x60 });
+                    link(w.Count, "movie.text_prm_delay");
+                    w.Add(0xFFFFFFFF);
+                }
+                w.AddRange(new uint[] { 0x02, (uint)sc.Movie, 0x02, (uint)sc.Fade, 0x61, PlayPrm, 0x56, 0x02, 30, 0x61, FadeIn, 0x61, TalkScript.PadOn });
+            }
+            else if (sc.Kind == "chat")
+                foreach (var line in sc.Lines)
+                    w.AddRange(new uint[] { 0x02, 0, 0x02, 0, 0x02, 0, 0x02, (uint)Text(line), 0x61, TalkScript.MyId, 0x02, (uint)sc.B, 0x02, (uint)sc.C, 0x02, 0xFFFFFFFF, 0x61, CutInChat });
+            return w;
+        }
+
+        /// <summary>The name boards of a place with words to show (lobby_objects.json caption, tools/full360_boards.py). Added 2026-12-21.</summary>
+        public static List<Zones.LobbyObject> CaptionsAt(string place) => Zones.LobbyObjects.Where(o => o.Place == place && !string.IsNullOrEmpty(o.Caption) && o.Params.Length > 0x10).ToList();
+
+        public static List<Zones.LobbyObject> SpeakersAt(string place) => Zones.LobbyObjects.Where(o => o.Place == place && o.Talk >= 0 && o.Lines.Length > 0).ToList();
 
         public static List<Talker> TalkersAt(string place)
         {
@@ -774,6 +850,7 @@ namespace PsuServer.Data
                 var mapDoors = Zones.MapDoors.Where(d => d.Place == m.Id).ToList();
                 var transporters = Zones.Transporters.Where(t => t.Place == m.Id).ToList();      // party teleporters (added 2026-12-12)
                 var dressers = Zones.DressingRooms.Where(d => d.Place == m.Id && !(d.Only == "after-class" && newCharacter)).ToList();      // dressing rooms (added 2026-12-20)
+                var raws = Zones.LobbyObjects.Where(o => o.Place == m.Id).ToList();      // the full game's own people and fittings (lobby_objects.json, added 2026-12-21)
                 var goals = Zones.BlockDoors.Where(d => d.Place == m.Id && !transporters.Any(t => t.Door == d.Id)).ToList();      // a door a teleporter replaces: its goal left out (its warp row stays)
                 var arrivals = Zones.BlockDoors.Where(d => d.To == m.Id && d.Entry != m.Entry).ToList();
                 var keys = Zones.Keys.Where(k => k.Place == m.Id && !(gone?.Contains(k.Id) ?? false)).ToList();
@@ -785,7 +862,7 @@ namespace PsuServer.Data
                 var bosses = Zones.Bosses.Where(b => b.Place == m.Id).ToList();
                 var fences = Zones.Fences.Where(f => f.Place == m.Id).ToList();
                 var things = Zones.Things.Where(t => t.Place == m.Id && Zones.MapObjectKinds.Any(k => k.Id == t.Kind && k.Tool == "object")).ToList();
-                w.U16(dressers.Count + transporters.Count + things.Count + fences.Count * 3 + npcs.Count + talkers.Count + bosses.Count + pads.Count + shops.Count * 2 + objects.Count + doors.Count + goals.Count + keys.Count + arrivals.Count + spawns.Count + boxes.Count + markers.Count + mapDoors.Count + 1);
+                w.U16(raws.Count + dressers.Count + transporters.Count + things.Count + fences.Count * 2 + fences.Count(f => f.TerminalModel >= 0) + npcs.Count + talkers.Count + bosses.Count + pads.Count + shops.Count * 2 + objects.Count + doors.Count + goals.Count + keys.Count + arrivals.Count + spawns.Count + boxes.Count + markers.Count + mapDoors.Count + 1);
                 w.Ptr(w.Position + 4);
 
                 int entranceParams = Standard(w, EntranceClass, EntranceType, saved?.X ?? m.X, saved?.Y ?? m.Y, saved?.Z ?? m.Z, 0, saved?.Dir ?? m.Dir, 0, EntranceParams);
@@ -809,11 +886,13 @@ namespace PsuServer.Data
                 var postParams = fences.SelectMany(f => new[] {
                     Standard(w, 0, FenceType, f.AX, f.AY, f.AZ, 0, Facing(f.BX - f.AX, f.BZ - f.AZ), 0, FenceParams),
                     Standard(w, 0, FenceType, f.BX, f.BY, f.BZ, 0, Facing(f.AX - f.BX, f.AZ - f.BZ), 0, FenceParams) }).ToList();
-                var terminalParams = fences.Select(f => Standard(w, 0, TerminalType, f.TX, f.TY, f.TZ, 0, f.TRy, 0, TerminalParams)).ToList();
+                var terminalFences = fences.Where(f => f.TerminalModel >= 0).ToList();      // a fight fence has none (added 2026-12-21)
+                var terminalParams = terminalFences.Select(f => Standard(w, 0, TerminalType, f.TX, f.TY, f.TZ, 0, f.TRy, 0, TerminalParams)).ToList();
                 var thingKinds = things.Select(t => Zones.MapObjectKinds.First(k => k.Id == t.Kind)).ToList();
                 var thingParams = things.Select((t, i) => Standard(w, 0, thingKinds[i].ObjType, t.X, t.Y, t.Z, 0, t.Ry, 0, thingKinds[i].ParamSize)).ToList();     // the Map objects: after everything else
                 var transporterParams = transporters.Select(t => Standard(w, 0, TransporterType, t.X, t.Y, t.Z, 0, t.Ry, 0, TransporterParams)).ToList();     // last of all: its mark word is the game's running count, so nothing before it moves
                 var dresserParams = dressers.Select(d => Standard(w, DressRoomClass, DressRoomType, d.X, d.Y, d.Z, 0, d.Ry, 0, DressRoomParams)).ToList();     // after the teleporters, so no running number moves (added 2026-12-20)
+                var rawParams = raws.Select(o => Standard(w, o.Class, o.Type, o.X, o.Y, o.Z, o.Rx, o.Ry, o.Rz, o.Params.Length)).ToList();     // last of all, so no running number moves (added 2026-12-21)
 
                 w.PatchPtr(entranceParams, w.Position);
                 EntranceBody(w, m.Entry, saved != null ? 0f : EntranceWalkIn);
@@ -901,10 +980,10 @@ namespace PsuServer.Data
                         w.PatchPtr(postParams[2 * f + post], w.Position);
                         FenceBody(w, fences[f], f);
                     }
-                for (int f = 0; f < fences.Count; f++)
+                for (int f = 0; f < terminalFences.Count; f++)
                 {
                     w.PatchPtr(terminalParams[f], w.Position);
-                    TerminalBody(w, fences[f]);
+                    TerminalBody(w, terminalFences[f]);
                 }
                 for (int t = 0; t < things.Count; t++)
                 {
@@ -921,6 +1000,11 @@ namespace PsuServer.Data
                     w.PatchPtr(dresserParams[d], w.Position);
                     DresserBody(w, dressers[d]);
                 }
+                for (int o = 0; o < raws.Count; o++)
+                {
+                    w.PatchPtr(rawParams[o], w.Position);
+                    foreach (var b in raws[o].Params) w.U8(b);      // the full game's own bytes (no pointers in these types' settings)
+                }
             }
 
             var files = new List<NblFile> { new NblFile { Name = "set_r0.rel", Data = w.Finish(root), Pointers = w.Pointers } };
@@ -930,7 +1014,8 @@ namespace PsuServer.Data
                 if (spawns.Count > 0) files.Add(EnemyYnr(m, spawns));
             }
             int track = music >= 0 ? music : maps[0].Music;       // music: the mission's own choice in MongoDB (0 = none), or -1 for the zones sheet's
-            if (track > 0 || partner != null || maps.Any(m => m.Kind == "room" || Zones.Bosses.Any(b => b.Place == m.Id && b.Cutscene >= 0) || TalkersAt(m.Id).Count > 0))
+            if (track > 0 && !TrackInGame(track)) track = 0;      // a track whose file the game lacks (the full game's, before the DLC Importer copies it): none, added 2026-12-21
+            if (track > 0 || partner != null || maps.Any(m => m.Kind == "room" || Zones.Bosses.Any(b => b.Place == m.Id && b.Cutscene >= 0) || TalkersAt(m.Id).Count > 0 || SpeakersAt(m.Id).Count > 0 || CaptionsAt(m.Id).Count > 0 || Zones.StoryScenes.Any(x => x.Place == m.Id)))
             {
                 var texts = new List<string> { maps[0].Name };
                 files.Add(new NblFile { Name = "script.bin", Data = ZoneScript(track, maps, texts, partner) });     // music, any boss's cutscene, the people you talk to, the mag's Talk
@@ -941,7 +1026,8 @@ namespace PsuServer.Data
 
         static uint Bits(float f) => BitConverter.ToUInt32(BitConverter.GetBytes(f), 0);
 
-        const int PlayEvent = 301;      // syscall 301 (822F0E00): plays row n of ypdEvent.ynr through the event player (821B6598 +0x24)
+        const int PlayRtm = 242;        // movie.play_rtm(id, fade) (822F4888): a real-time scene by the id the beta's scene table (82726130) lists; 301 (822F0E00), used before 2026-12-21, is work.zone_cndflag_on and played nothing
+        const int PlayPrm = 240, FadeIn = 232, FadeOut = 233, CutInChat = 109;      // movie.play_prm(id, fade), direction.fade_in(frames) / fade_out(n), mes.cut_in_chat (the full game's story scripts), added 2026-12-21
         const int PlayBgm = 253;        // sound.play_bgm: syscall table 82741710 numbered from 100 (822EBCE0), entry 153 = 822F85B0, track = second pop x 1000 + first pop
 
         /// <summary>
@@ -956,6 +1042,15 @@ namespace PsuServer.Data
         {
             var events = new List<string> { "EVENT.entr_zone", "EVENT.entr_unit" };
             events.AddRange(maps.Select(m => "EVENT.entr_unit" + m.MapId.ToString("0000")));
+            var names = new List<string>();                                          // the game's own routines called by name (0x60): the names table after the routines
+            var links = new Dictionary<int, List<uint[]>>();                         // per event: {name's index, the operand's word} (added 2026-12-21)
+            void Link(int ev, int word, string routine)
+            {
+                int n = names.IndexOf(routine);
+                if (n < 0) { names.Add(routine); n = names.Count - 1; }
+                if (!links.ContainsKey(ev)) links[ev] = new List<uint[]>();
+                links[ev].Add(new[] { (uint)n, (uint)word });
+            }
             var codes = new List<List<uint>>();
             for (int e = 0; e < events.Count; e++)
             {
@@ -963,9 +1058,21 @@ namespace PsuServer.Data
                 if (e >= 2)                                                                     // arriving in this map: its boss's cutscene, and its people may be talked to
                 {
                     foreach (var b in Zones.Bosses.Where(b => b.Place == maps[e - 2].Id && b.Cutscene >= 0))
-                        code.AddRange(new uint[] { 0x02, (uint)b.Cutscene, 0x61, PlayEvent });
+                        code.AddRange(new uint[] { 0x02, (uint)b.Cutscene, 0x02, 1, 0x61, PlayRtm, 0x56 });
                     foreach (var t in TalkersAt(maps[e - 2].Id))
                         code.AddRange(new uint[] { 0x02, (uint)t.Npc.Talk, 0x61, TalkScript.TalkOn });
+                    foreach (var o in SpeakersAt(maps[e - 2].Id))
+                        code.AddRange(new uint[] { 0x02, (uint)o.Talk, 0x61, TalkScript.TalkOn });
+                    foreach (var sc in Zones.StoryScenes.Where(x => x.Place == maps[e - 2].Id))      // the full game's story movies and chats (story_scenes.json), added 2026-12-21
+                        code.AddRange(SceneWords(sc, texts, (word, routine) => Link(e, code.Count + word, routine)));
+                    foreach (var o in CaptionsAt(maps[e - 2].Id))      // a name board's words: obj.set_caption(text, slot), called by name (0x60 and a link), as the full game's cwLobbyNameBoardSet does (added 2026-12-21)
+                    {
+                        int t = texts.IndexOf(o.Caption);
+                        if (t < 0) { texts.Add(o.Caption); t = texts.Count - 1; }
+                        code.AddRange(new uint[] { 0x02, (uint)t, 0x02, o.Params[0x10] });
+                        Link(e, code.Count + 1, "obj.set_caption");
+                        code.AddRange(new uint[] { 0x60, 0xFFFFFFFF });
+                    }
                     if (partner != null && maps[e - 2].Kind == MissionKind)        // apc.create(npc, x, y, z, angle), then apc.team_into(seat): the game's own partner (822EE4D0, 822EE760)
                         code.AddRange(new uint[] { 0x02, (uint)partner.Npc, 0x03, Bits(partner.X), 0x03, Bits(partner.Y), 0x03, Bits(partner.Z), 0x03, Bits(partner.Dir),
                             0x61, (uint)Generated.MagActs.PartyCreateSyscall, 0x02, (uint)partner.Slot, 0x61, (uint)Generated.MagActs.PartyTeamSyscall });
@@ -979,6 +1086,12 @@ namespace PsuServer.Data
                     events.Add("EVENT.coli_unit" + m.MapId.ToString("0000") + "_npc" + t.Npc.Talk.ToString("000"));
                     codes.Add(TalkScript.Talk(t.Npc, m, texts));
                 }
+            foreach (var m in maps)
+                foreach (var o in SpeakersAt(m.Id))
+                {
+                    events.Add("EVENT.coli_unit" + m.MapId.ToString("0000") + "_npc" + o.Talk.ToString("000"));
+                    codes.Add(TalkScript.Lines(o.Talk, o.Lines, texts));
+                }
             if (maps.Any(m => m.Kind == "room"))           // Your Room: the mag's Talk (sheets/mag_talk.json), which the game runs as EVENT.p_robo (823075F8)
             {
                 events.Add(Generated.MagTalk.Event);
@@ -988,20 +1101,23 @@ namespace PsuServer.Data
             for (int e = 0; e < events.Count; e++)
             {
                 var code = codes[e];
-                int size = 4 + 32 + 12 + code.Count * 4;
+                var mine = links.TryGetValue(e, out var l) ? l : new List<uint[]>();
+                int size = 4 + 32 + 12 + code.Count * 4 + mine.Count * 8;
                 Be(routines, e == events.Count - 1 ? 0u : (uint)(routines.Count + size));
                 var name = new byte[32];
                 System.Text.Encoding.ASCII.GetBytes(events[e]).CopyTo(name, 0);
                 routines.AddRange(name);
                 Be(routines, (uint)code.Count * 4);
                 routines.AddRange(new byte[] { (byte)'L', 0, 0, 0 });
-                Be(routines, 0);                                    // no variables
+                Be(routines, (uint)mine.Count);                     // its links (calls by name), after the code
                 foreach (var c in code) Be(routines, c);
+                foreach (var k in mine) { Be(routines, k[0]); Be(routines, k[1]); }
             }
             var tsb = new List<byte>(System.Text.Encoding.ASCII.GetBytes("TSB2"));
-            Be(tsb, (uint)routines.Count);                          // the names of called functions follow the routines: none
-            Be(tsb, 0);
+            Be(tsb, (uint)routines.Count);                          // the names of called functions follow the routines, 32 bytes each
+            Be(tsb, (uint)names.Count * 32);
             tsb.AddRange(routines);
+            foreach (var n in names) { var nb = new byte[32]; System.Text.Encoding.ASCII.GetBytes(n).CopyTo(nb, 0); tsb.AddRange(nb); }
 
             var packed = Prs(tsb.ToArray());
             var file = new List<byte>();

@@ -72,6 +72,7 @@ namespace MissionImporter
         /// </summary>
         public static Mission Import(string path, string data, Dictionary<string, PspMaps.Installed> psp, out List<string> notes)
         {
+            if (Sharing.MissionPack.IsPack(path)) return Sharing.MissionPack.ImportMission(path, data, psp, out notes);      // a signed mission pack (Sharing/MissionPack.cs, added 2026-12-22)
             notes = new List<string>();
             var c = js.Deserialize<Content>(File.ReadAllText(path));
             if (c == null || c.format != Format || c.mission == null) throw new Exception("this isn't a mission file made by the Level Editor (Mission Importer)");

@@ -4,12 +4,13 @@ code[1] - 1 (0D01 WpnKnock ... 0D09 Goods). In each .ynr the rows start at 0x14:
 0xA4 (4 bytes, then 8 products of 0x14: code, +8 its rate byte 823EBB78, +0xC an element row, +0x10 its rank), MaterialN 0x44 (u32 kind 823EBE08: 2 = from this table,
 1 = the player's choice; then 8 choices of 8: code, u16 count 823EBC88 / 823EBD60). Names from sheets/item_catalog.json (grinders from ItemGeneralText group 34 since 2026-12-05: Grinder C+5 ...); a product
 the catalog doesn't name is named as its board without '[B] '.
-usage: python -I tools/synthesis.py <xf_BoardParam.nbl>"""
+usage: python -I tools/synthesis.py <xf_BoardParam.nbl> [<dev/Imported Items.json>]"""
 import json, os, re, struct, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-KINDS = ['WpnKnock', 'WpnShoot', 'WpnTech', 'Shield', 'Consume', 'Material', 'Disk', 'EvoParts', 'Goods']
+KINDS = ['WpnKnock', 'WpnShoot', 'WpnTech', 'Shield', 'Consume', 'Material', 'Disk', 'EvoParts', 'Goods',
+         'WpnKnock2', 'WpnShoot2', 'WpnTech2']      # added 2026-12-22: kinds 10-12 (0D0A-0D0C, AOTI 360's tables; game patch rows boards-*)
 
 
 def main(nbl):
@@ -18,8 +19,13 @@ def main(nbl):
     names = {}
     for m in re.finditer(r'"item": "([0-9a-f]{8})",\s*"name": "([^"]*)"', open(os.path.join(ROOT, 'sheets', 'item_catalog.json'), encoding='utf-8').read()):
         names[m.group(1)] = m.group(2)
+    if len(sys.argv) > 2 and os.path.exists(sys.argv[2]):      # added 2026-12-22: items the game files gained by tools/pc_items.py (dev/Imported Items.json) count too
+        for r in json.load(open(sys.argv[2], encoding='utf-8')):
+            names.setdefault(r['item'], r['name'])
     rows = []
     for k, kind in enumerate(KINDS):
+        if not os.path.exists(os.path.join(out, kind + 'Param.ynr')):      # added 2026-12-22: kinds 10-12 are there once tools/pc_items.py added them
+            continue
         tab = lambda n: open(os.path.join(out, kind + n + '.ynr'), 'rb').read()
         par, outp, mats = tab('Param'), tab('Output'), [tab('Material%d' % i) for i in range(1, 5)]
         for i in range((len(par) - 0x14) // 5):
@@ -34,8 +40,8 @@ def main(nbl):
             rank = struct.unpack_from('>I', o, 0x14)[0]      # the product's rank, its entry +0x10 (Gigush 1, Durandal 5, Grinder C 9)
             kind_byte = int(board[2:4], 16)
             # how long it takes (the game's 'about %d hours'; the beta's offline server used 0, the times were the online server's): weapons,
-            # shields and disks (board kinds 1-4, 7) an hour a rank; grinders (0F) 15 minutes a step from C (rank 9); anything else 15 minutes
-            minutes = rank * 60 if kind_byte <= 4 or kind_byte == 7 else (max(1, rank - 8) * 15 if product.startswith('0f') else 15)
+            # shields and disks (board kinds 1-4, 7; 10-12 since 2026-12-22) an hour a rank; grinders (0F) 15 minutes a step from C (rank 9); anything else 15 minutes
+            minutes = rank * 60 if kind_byte <= 4 or kind_byte == 7 or kind_byte >= 10 else (max(1, rank - 8) * 15 if product.startswith('0f') else 15)
             if product == '00000000':
                 continue
             materials = []
@@ -56,7 +62,7 @@ def main(nbl):
                 if oc == '00000000':
                     break
                 ork = struct.unpack_from('>I', e, 0x10)[0]
-                omin = ork * 60 if kind_byte <= 4 or kind_byte == 7 else (max(1, ork - 8) * 15 if oc.startswith('0f') else 15)
+                omin = ork * 60 if kind_byte <= 4 or kind_byte == 7 or kind_byte >= 10 else (max(1, ork - 8) * 15 if oc.startswith('0f') else 15)
                 outputs.append({'product': oc, 'name': names.get(oc, '') or (names.get(board, '').replace('[B] ', '', 1) if oc == product else ''),
                                 'rate': e[8], 'element': struct.unpack_from('>I', e, 0x0C)[0], 'rank': ork, 'minutes': max(1, omin)})
             rows.append({'id': 'synth-' + board, 'board': board, 'board_name': names.get(board, ''), 'table': kind, 'row': i,
