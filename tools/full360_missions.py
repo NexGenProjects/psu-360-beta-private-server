@@ -36,9 +36,9 @@ def music_of(code):
 THING_KINDS = {4: 'scenery', 49: 'checkpoint', 50: 'heal', 62: 'pp'}      # sheets/map_objects.json kinds the Map object tool places
 THING_LAST = {'scenery': 999, 'checkpoint': 8, 'heal': 8, 'pp': 19}      # its rows (first_row .. last_row) less the model base
 STORY_COUNTER = 20      # counters.json guardians-counter: GUARDIANS HQ (colony-5), whose Story missions section lists category story
-REAL_BOSSES = {0: 'de-ragan', 1: 'de-ragan', 2: 'onmagoug', 3: 'onmagoug'}     # BossText_AE row -> the sheets/bosses.json row whose fight it borrows (0 De Ragnus and 3 Dimmagolus: the beta's boss table has them, 8200E650 rows 0 and 3; their own moves are not worked out, so De Ragan's / Onmagoug's: experimental, 2026-12-21)
 sys.path.insert(0, HERE)
 import pspi_missions as P      # noqa: E402  (mission_blocks, clamp)
+import boss_gates as G         # noqa: E402  (real_bosses)
 
 
 def pc_stand_ins():
@@ -188,25 +188,9 @@ def main():
         if not blocks:
             skipped['no playable blocks'] += 1
             continue
-        # a boss the server can fight for real (De Ragan, Onmagoug: sheets/bosses.json): its arena gets no stand-in groups, its end door
-        # opens as Demons Above's does, and the mission names the boss row to copy (tools/full360_bosses.py writes it), added 2026-12-21
-        real = []
-        for b in r['blocks']:
-            v = b['variants'].get('r0') or {}
-            if 'same_as' in v:
-                v = b['variants'][v['same_as']]
-            for o in v.get('objects', []):
-                row = (o.get('params') or {}).get('boss_row') if o['type'] == 35 else None
-                if row in REAL_BOSSES:
-                    for i, blk in enumerate(blocks):
-                        if blk['pspi']['zone'] == b['zone'] and blk['pspi']['map'] == b['map'] and not blk.get('boss'):      # the gate's own block, not another on the same map (2026-12-21)
-                            blk['boss'] = REAL_BOSSES[row]
-                            blk['enemies'] = []
-                            for d in blk['doors']:
-                                d.pop('afterFight', None)
-                            real.append({'block': i + 1, 'boss': REAL_BOSSES[row], 'number': row})
-                            notes['real boss: ' + REAL_BOSSES[row]] += 1
-                            break
+        # its boss arenas (tools/boss_gates.py, shared with the other imports since 2026-12-23): a boss with a template in sheets/bosses.json gets
+        # no stand-in groups and an end door as Demons Above's; tools/boss_saved.py writes the boss's row
+        gates = G.real_bosses(r['blocks'], blocks, 'psu', notes, (r['name'] or 'Story %s: part %s' % (chapter, part)).strip())
         if r['role'] == 'free':
             name = (r['name'] or r['id']).strip()
             req = r.get('requirements') or ''
@@ -231,8 +215,8 @@ def main():
             ('ranks', ranks_for(tag, need, enemy)),
             ('full360', {'pack': r['id'], 'quest_id': r['quest_id'], 'kind': tag, 'chapter': chapter, 'part': part}),
             ('blocks', blocks)]))
-        if real:
-            missions[-1]['bosses'] = real
+        if gates:
+            missions[-1]['gates'] = gates
         for blk in blocks:
             code = blk['map'][6:12]
             blk['music'] = music_of(code)

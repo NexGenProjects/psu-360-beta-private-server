@@ -9,7 +9,7 @@ stand, its warp pads, its enemy groups (PSPI's enemies as the beta's, sheets/psp
 --import-missions saves them into MongoDB. Left out: PSPI's versus and mini games (quest kind 2), its test lobbies, keys, laser fences
 and locked doors (every door opens), and its bosses (a boss arena gets its boss as a stand-in enemy group; the way out comes after it).
 """
-import json, math, os, re, sys
+import json, math, os, re, struct, sys
 from collections import Counter, OrderedDict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -40,10 +40,32 @@ def xyz(p):
     return {'x': round(p[0], 3), 'y': round(p[1], 3), 'z': round(p[2], 3)}
 
 
-def mission_blocks(q, stand_in, notes):
-    blocks = [b for b in q['blocks'] if b.get('reached_by_warps') and b.get('installed_as')]
-    if not blocks:
+ELEMENTS = {2: 'fire', 4: 'ice', 8: 'lightning', 0x10: 'ground', 0x20: 'light', 0x40: 'dark'}       # an entry's +2 (823D0FC8); 1 or anything else = its own
+
+
+def entry_fields(e):
+    """What an enemy entry says beyond who and how many (added 2026-12-23): {'element': its colour, unless it is the enemy's own (1)} and
+    {'level': its level offset, unless 0}, from the readers' element_mask / level_delta or the raw 0x24 bytes (PSPI and the PC patch, little-endian:
+    u16 at +2, s16 at +0x18). As a tuple of pairs, so rows can be told apart by it."""
+    raw = bytes.fromhex((e.get('raw') or '').replace(' ', ''))
+    mask = e.get('element_mask', struct.unpack_from('<H', raw, 2)[0] if len(raw) >= 0x1A else 1)
+    level = e.get('level_delta', struct.unpack_from('<h', raw, 0x18)[0] if len(raw) >= 0x1A else 0)
+    out = []
+    if ELEMENTS.get(mask & 0xFF):
+        out.append(('element', ELEMENTS[mask & 0xFF]))
+    if level and -200 <= level <= 200:
+        out.append(('level', level))
+    return tuple(out)
+
+
+def mission_blocks(q, stand_in, notes, order=None):
+    # order: Infinity's own missions pass boss_gates.arena_order; the full game's and the patch's scripts lead on from an arena with no door, so theirs stay (2026-12-23)
+    import boss_gates as G
+    # a last arena no warp leads to is one the disc's script sends the party on to when the boss before it falls: Dark Falz's second fight (2026-12-23)
+    listed = [b for b in q['blocks'] if (b.get('reached_by_warps') or order and b is q['blocks'][-1] and G.gates_of(b)) and b.get('installed_as')]
+    if not listed:
         return None
+    blocks = order(listed, notes) if order else listed
     index = {(b['zone'], b['map']): i for i, b in enumerate(blocks)}
     out = []
     for i, b in enumerate(blocks):
@@ -89,8 +111,8 @@ def mission_blocks(q, stand_in, notes):
             j = None
             if to.get('quest') == 'this':
                 j = index.get((to.get('zone'), to.get('map')))
-                if j is None and isinstance(tb, int) and tb - 1 < len(blocks):
-                    j = tb - 1
+                if j is None and isinstance(tb, int) and tb - 1 < len(listed):
+                    j = next((k for k, x in enumerate(blocks) if x is listed[tb - 1]), None)
                 for c in ex.get('branch_candidates') or []:      # a branch PSPI picks while playing: its first candidate that is a block here
                     if j is None: j = index.get((c.get('zone'), c.get('map')))
             if j is not None and j == i + 1: kind = 'next'
@@ -161,14 +183,20 @@ def mission_blocks(q, stand_in, notes):
             for w in g.get('waves', []):
                 c = OrderedDict()
                 for e in w.get('enemies', []):
-                    k = stand_in(e.get('enemy'))
-                    c[k] = c.get(k, 0) + max(1, e.get('count', 1))
-                for k, cnt in c.items():
-                    rows.append([k, min(cnt, 10)])
+                    # an enemy's own coloured and level offset lines stay apart: {enemy: {fields: count}} (added 2026-12-23)
+                    f = c.setdefault(stand_in(e.get('enemy')), OrderedDict())
+                    x = entry_fields(e)
+                    f[x] = f.get(x, 0) + max(1, e.get('count', 1))
+                for k, f in c.items():
+                    left = 10
+                    for n2, (x, cnt) in enumerate(f.items()):
+                        # 'with': in the same wave as the row above (they are one enemy of one wave), so waves come as they did without the fields
+                        if left > 0: rows.append([k, min(cnt, left), dict(x, **({'with': True} if n2 else {}))])
+                        left -= min(cnt, left)
             total = 0; kept = []
-            for k, cnt in rows:
+            for k, cnt, x in rows:
                 if total >= 30: break
-                cnt = min(cnt, 30 - total); kept.append([k, cnt]); total += cnt
+                cnt = min(cnt, 30 - total); kept.append([k, cnt, x]); total += cnt
             if not kept:
                 continue
             n += 1
@@ -177,28 +205,35 @@ def mission_blocks(q, stand_in, notes):
         # a boss arena: PSPI's boss is no enemy group, so a stand-in fight stands where its gate is (its kind: sheets/pspi_enemies.json "boss")
         if boss and not blk['enemies']:
             gate = next(o for o in objs if o['kind'] == 'boss_gate')
-            blk['enemies'].append(dict(xyz(gate['pos']), facing=0.0, id='b%d-boss' % (i + 1), wake=300, walk=400, rows=[[stand_in('boss:big'), 1], [stand_in('boss:guards'), 4]]))
+            blk['enemies'].append(dict(xyz(gate['pos']), facing=0.0, id='b%d-boss' % (i + 1), wake=300, walk=400, rows=[[stand_in('boss:big'), 1, {}], [stand_in('boss:guards'), 4, {}]]))
             notes['boss arena given a stand-in fight'] += 1
         # a map loads at most 4 kinds of enemies: the rest play as the most common of those 4
         count = Counter()
         for g in blk['enemies']:
-            for k, c in g['rows']: count[k] += c
+            for k, c, _ in g['rows']: count[k] += c
         keep = [k for k, _ in count.most_common(4)]
         if len(count) > 4:
             notes['blocks with more than 4 kinds'] += 1
             for g in blk['enemies']:
-                g['rows'] = [[k if k in keep else keep[0], c] for k, c in g['rows']]
+                g['rows'] = [[k if k in keep else keep[0], c, x] for k, c, x in g['rows']]
         for g in blk['enemies']:
             # up to 10 in all: one group, all out at once; more: waves, one row a wave (the Level Editor's "In waves (row by row)")
-            if sum(c for _, c in g['rows']) <= 10:
+            if sum(r[1] for r in g['rows']) <= 10:
                 merged = OrderedDict()
-                for k, c in g['rows']: merged[k] = merged.get(k, 0) + c
-                g['rows'] = [[k, c] for k, c in merged.items()]
+                for k, c, x in g['rows']:
+                    x.pop('with', None)
+                    f = merged.setdefault(k, OrderedDict())
+                    f[tuple(x.items())] = f.get(tuple(x.items()), 0) + c
+                g['rows'] = [[k, c, dict(x)] for k, f in merged.items() for x, c in f.items()]
                 g['waves'] = False
             else:
                 g['waves'] = True
+            for r in g['rows']:
+                for f in ('element', 'level'):
+                    if f in r[2]: notes['enemy rows with ' + ('an element' if f == 'element' else 'a level offset')] += 1
+            g['rows'] = [r if r[2] else r[:2] for r in g['rows']]      # [enemy, count], and a third part only when it says something
         if blk['enemies']:
-            big = max(blk['enemies'], key=lambda g: sum(c for _, c in g['rows']))
+            big = max(blk['enemies'], key=lambda g: sum(r[1] for r in g['rows']))
             for d in blk['doors']:
                 if d['kind'] == 'end' and (boss or d.pop('afterLast', False)):
                     last = big if boss else blk['enemies'][-1]
@@ -210,6 +245,8 @@ def mission_blocks(q, stand_in, notes):
 
 def main():
     src, dst = sys.argv[1], sys.argv[2]
+    sys.path.insert(0, HERE)
+    import boss_gates as G      # real bosses for its boss arenas, as the other imports (added 2026-12-23)
     stand_in = load_rules()
     q = json.load(open(src, encoding='utf-8'))
     groups = OrderedDict()
@@ -232,7 +269,7 @@ def main():
     for key, ms in groups.items():
         ms.sort(key=lambda m: RANKS.index(m['rank']) if m.get('rank') in RANKS else 0)
         lay = ms[0]
-        blocks = mission_blocks(lay, stand_in, notes)
+        blocks = mission_blocks(lay, stand_in, notes, G.arena_order)
         if not blocks:
             skipped['no playable blocks'] += 1; continue
         base = key.split('\0')[0]
@@ -244,6 +281,7 @@ def main():
         used[name] += 1
         if used[name] > 1:
             name = name[:52] + ' ' + str(used[name])
+        gates = G.real_bosses(lay['blocks'], blocks, 'pspi', notes, name)
         ranks = []
         for m in ms:
             r = TO_RANK.get(m.get('rank'), 'C')
@@ -255,6 +293,8 @@ def main():
         missions.append({'name': name, 'location': (lay.get('subtitle') or base).strip()[:40], 'orders': desc[:200] or 'Clear the area.',
                          'clearText': (lay.get('clear_text') or 'Mission cleared!').strip()[:60], 'maxRank': ranks[-1]['rank'], 'ranks': ranks,
                          'pspi': {'quest_ids': [m['quest_id'] for m in ms], 'layout_from': lay['name'], 'kind': lay['header'].get('kind')}, 'blocks': blocks})
+        if gates:
+            missions[-1]['gates'] = gates
     out = {'made': 'tools/pspi_missions.py from ' + os.path.basename(src), 'missions': missions,
            'summary': {'missions': len(missions), 'blocks': sum(len(m['blocks']) for m in missions),
                        'enemy_groups': sum(len(b['enemies']) for m in missions for b in m['blocks']),

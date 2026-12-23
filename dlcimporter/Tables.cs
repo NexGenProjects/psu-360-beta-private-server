@@ -79,6 +79,8 @@ namespace NpcViewer
                     break;
                 case "collision.unr":
                     {
+                        // the corner points are numbers, also when the first one's bytes read as letters (sn8028: "#[TC" = 212.356; added 2026-12-23)
+                        k.Set(I(d, root + 4), 12 * I(d, root), Num32);
                         int nt = I(d, root + 8), pt = I(d, root + 12);
                         for (int i = 0; i < nt; i++) k.Set(pt + 16 * i, 8, Num16);
                         int ng = I(d, root + 0x28), pl = I(d, root + 0x2C);

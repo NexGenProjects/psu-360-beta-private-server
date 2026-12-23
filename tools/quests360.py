@@ -14,11 +14,12 @@ import collections, json, os, re, struct, sys, hashlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'pspi'))
-sys.path.insert(0, os.path.join(os.path.expanduser('~'), 'psu-work', 'pspi'))      # the PSPI reader (quests.py) this builds on
-sys.path.insert(0, os.path.join(os.path.dirname(HERE), '..', 'Melty', 'xenia-psu-private-emu', 'tools'))
+sys.path.append(os.path.join(os.path.dirname(HERE), 'pspi'))
+sys.path.append(os.path.join(os.path.expanduser('~'), 'psu-work', 'pspi'))      # the PSPI reader (quests.py) this builds on
+sys.path.append(os.path.join(os.path.dirname(HERE), '..', 'Melty', 'xenia-psu-private-emu', 'tools'))
 import afs as AFS            # noqa: E402
 import quests as Q           # noqa: E402  (PSPI reader: read_set, read_enemies, block_order, NAMES, AREAS, TYPES)
+sys.path.insert(0, HERE)      # quests.py puts the live checkout's tools first: a copy of the repo would import that one's modules, not its own (2026-12-23)
 NBL = None
 LANG = 'ae'
 
@@ -84,7 +85,7 @@ def text_lines(b):
 def read_enemies(F, lvtable):
     """enemy<zone>_<map>_r<v>.ynr (the beta's EnemyYnr): root {ptr groups, u32 count}; group 0x18 {ptr head, 0, ptr waves, u16 count, 0,
     ptr lists, u16 count, 0}; head {u16 group, u16 mode}; wave 0x10 {u16 n, delay, formation, most out}; list {ptr, u16 count};
-    entry 0x24 {u16 row, ..., +0x10 u16 count}. The counts are u16 (PSPI's reader takes u32)."""
+    entry 0x24 {u16 row, u16 element bit, ..., +0x10 u16 count, +0x18 s16 level offset}. The counts are u16 (PSPI's reader takes u32)."""
     r = F.root()
     gp, gc = F.p(r), F.u32(r + 4)
     out = []
@@ -105,7 +106,7 @@ def read_enemies(F, lvtable):
                     row = F.u16(ea)
                     lv = lvtable.get(row)
                     ents.append({'row': row, 'enemy': lv[0]['name'] if lv else None, 'by_level': lv, 'count': F.u16(ea + 0x10),
-                                 'level_delta': F.s16(ea + 0x18)})
+                                 'element_mask': F.u16(ea + 2), 'level_delta': F.s16(ea + 0x18)})      # element_mask: 1 its own, 2 fire, 4 ice, 8 lightning, 0x10 ground, 0x20 light, 0x40 dark (added 2026-12-23)
             wave['enemies'] = ents
             grp['waves'].append(wave)
         out.append(grp)

@@ -93,9 +93,10 @@ namespace PsuServer.Servers
             this.storage = storage;
             this.music = music;
             questNbl = ZoneFiles.QuestNbl(map.Quest);
-            zoneNbl = ZoneFiles.ZoneNbl(map.Quest, map.Zone, music: music);
+            zoneNbl = ZoneFiles.ZoneNbl(map, music: music);
             int slot = 0, level = ZoneFiles.EnemyLevelOf(map.Quest);
             boost = ZoneFiles.EnemyBoostOf(map.Quest);
+            var fields = SpawnFields.At(map.Id, level);        // each row's own level and element, as the enemy file has them (added 2026-12-23)
             foreach (var spawn in Zones.Spawns.Where(x => x.Place == map.Id))
             {
                 int n = 0;
@@ -103,12 +104,13 @@ namespace PsuServer.Servers
                 foreach (var wave in spawn.Waves)
                     foreach (var line in wave.Enemies)
                     {
-                        var e = Combat.AtLevel(combat.Enemies.First(x => x.Id == line.Enemy), level);
+                        // the season's Rappy or Jaggo, at its row's own level and with its element (added 2026-12-23)
+                        var e = SpawnFields.Dress(Combat.AtLevel(SeasonEnemies.Shown(combat.Enemies, combat.Enemies.First(x => x.Id == line.Enemy)), fields[line].Level), fields[line]);
                         for (int i = 0; i < line.Count; i++)
                         {
                             ids.Add((uint)(FirstEnemyId + slot + ++n));
                             int hp = Boosted(Combat.EnemyHp(combat, e));
-                            fighters[ids.Last()] = new Fighter { Hp = hp, MaxHp = hp, Enemy = e.Id, Row = e, DamagePercent = boost.Damage };
+                            fighters[ids.Last()] = new Fighter { Hp = hp, MaxHp = hp, Enemy = line.Enemy, Row = e, DamagePercent = boost.Damage };
                         }
                     }
                 spawnGroups[spawn.Id] = ids;
@@ -129,8 +131,11 @@ namespace PsuServer.Servers
                 shown.Add(k.Id);                    // a key lying there from the start (Mission Importer): out as the block loads
                 flags.Add(k.ShowFlag);
             }
-            var later = new HashSet<int>(Zones.Bosses.Where(b => b.Place == map.Id).Select(b => b.FlagDefeat).Concat(Zones.MapDoors.Where(x => x.Place == map.Id && x.ClearFlag != 0).Select(x => x.ClearFlag)));
+            var later = new HashSet<int>(Zones.Bosses.Where(b => b.Place == map.Id).Select(b => b.FlagDefeat).Concat(ImportedMissions.BoxesAfter.TryGetValue(map.Id, out int won) ? new[] { won } : new int[0]).Concat(Zones.MapDoors.Where(x => x.Place == map.Id && x.ClearFlag != 0).Select(x => x.ClearFlag)));
             flags.AddRange(boxes.Where(x => x.ShowFlag != 0xFFFF).Select(x => x.ShowFlag).Distinct().Where(f => !later.Contains(f)));     // boxes appear as the map loads, except those waiting for a boss to fall
+
+            string told = SpawnFields.Told(map.Id, level);
+            if (told.Length > 0) Log.Info("enemies of " + map.Id + " at level " + level + ": " + told);
             Log.Info("lobby ready: " + map.Name + " (quest file " + questNbl.Length + " bytes, zone file " + zoneNbl.Length + " bytes)");
         }
 
@@ -180,7 +185,7 @@ namespace PsuServer.Servers
                 s.HasPosition = c.X != 0 || c.Z != 0;
                 if (!s.HasPosition)
                 {
-                    var door = Zones.BlockDoors.FirstOrDefault(d => d.To == map.Id && d.Entry == s.Entry);
+                    var door = Zones.BlockDoors.FirstOrDefault(d => d.To == MissionLayouts.Home(map).Id && d.Entry == s.Entry);
                     s.Character.X = door?.ArriveX ?? map.X;
                     s.Character.Y = door?.ArriveY ?? map.Y;
                     s.Character.Z = door?.ArriveZ ?? map.Z;
@@ -198,10 +203,10 @@ namespace PsuServer.Servers
             s.Conn.Send(ZoneInit.Build(lid, gid, lid, (ushort)map.Zone, (ushort)(others.Count + 1), map.Init[0], map.Init[1], map.Init[2], map.Init[3], map.Init[4]));
             if (map.Kind == ZoneFiles.MissionKind) s.Conn.Send(ZoneLeader.Build(lid, gid, others.Count > 0 ? others[0].Lid : lid));
             var partner = MagCall(s);
-            var zone = partner != null ? ZoneFiles.ZoneNbl(map.Quest, map.Zone, s.HasPosition ? s.Character : null, gone.Count > 0 ? gone : null, false, music, partner)      // the mag comes by the zone's script
-                : s.Character.ClassPending && map.Kind == "room" ? ZoneFiles.ZoneNbl(map.Quest, map.Zone, s.HasPosition ? s.Character : null, null, true, music)     // the Type Counter's door, until a class is picked
-                : s.HasPosition ? ZoneFiles.ZoneNbl(map.Quest, map.Zone, s.Character, null, false, music) : gone.Count > 0 ? ZoneFiles.ZoneNbl(map.Quest, map.Zone, null, gone, false, music)
-                : ZoneFiles.HasShops(map.Id) ? ZoneFiles.ZoneNbl(map.Quest, map.Zone, null, null, false, music) : zoneNbl;     // shop clerks MongoDB moved show at the next visit
+            var zone = partner != null ? ZoneFiles.ZoneNbl(map, s.HasPosition ? s.Character : null, gone.Count > 0 ? gone : null, false, music, partner)      // the mag comes by the zone's script
+                : s.Character.ClassPending && map.Kind == "room" ? ZoneFiles.ZoneNbl(map, s.HasPosition ? s.Character : null, null, true, music)     // the Type Counter's door, until a class is picked
+                : s.HasPosition ? ZoneFiles.ZoneNbl(map, s.Character, null, false, music) : gone.Count > 0 ? ZoneFiles.ZoneNbl(map, null, gone, false, music)
+                : ZoneFiles.HasShops(map.Id) ? ZoneFiles.ZoneNbl(map, null, null, false, music) : zoneNbl;     // shop clerks MongoDB moved show at the next visit
             s.Conn.Send(ZoneFile.Build((uint)zone.Length, zone));
             s.AreaNb++;
             s.Conn.Send(LoadMap.Build(lid, gid, (uint)map.Zone, (uint)map.MapId, (uint)s.Entry, s.AreaNb, lid));
@@ -651,7 +656,10 @@ namespace PsuServer.Servers
         }
 
         /// <summary>The block whose last creature clears the mission; none in a mission with a boss, which clears when the boss falls (BossDefeated).</summary>
-        bool LastBlock { get { var maps = ZoneFiles.MapsOf(map.Quest); return !maps.Any(m => Zones.Bosses.Any(b => b.Place == m.Id)) && maps.Last(m => Zones.Spawns.Any(x => x.Place == m.Id)).Id == map.Id; } }
+        bool LastBlock { get { return LastFight && !Zones.Bosses.Any(b => b.Place == map.Id); } }
+
+        /// <summary>The mission's last block with creatures or a boss (added 2026-12-23): a boss with fights after it, or the first of two bosses (The Dark Satellite), doesn't clear the mission.</summary>
+        bool LastFight { get { return ZoneFiles.MapsOf(map.Quest).LastOrDefault(m => Zones.Spawns.Any(x => x.Place == m.Id) || Zones.Bosses.Any(b => b.Place == m.Id))?.Id == MissionLayouts.Home(map).Id; } }
 
         /// <summary>A mission's boss has fallen: the mission is cleared, its results shown to everyone in it (added 2026-11-08: De Ragan's kill is the mission complete).</summary>
         /// <summary>
@@ -661,7 +669,9 @@ namespace PsuServer.Servers
         public void BossDefeated()
         {
             lock (gate) if (boxesBySlot) { boxesBySlot = false; NumberBoxes(true); }
-            if (map.Kind == ZoneFiles.MissionKind && !cleared) ClearMission();
+            foreach (int flag in Zones.Bosses.Where(b => b.Place == map.Id && b.FlagDefeat < 0x100 && Zones.Teleporters.Any(t => t.Place == map.Id && t.ShowFlag == b.FlagDefeat)).Select(b => b.FlagDefeat).ToList())
+                SetFlag(flag);      // the pad out (ImportedMissions.BossDoors), also for a player who comes in later (added 2026-12-23)
+            if (map.Kind == ZoneFiles.MissionKind && !cleared && LastFight) ClearMission();
         }
 
         bool AllEnemiesDown()
@@ -681,7 +691,7 @@ namespace PsuServer.Servers
             double minutes = (DateTime.UtcNow - Started).TotalMinutes;
             var blocks = Blocks?.Invoke() ?? new List<Lobby> { this };
             var counts = new Dictionary<string, int> { { "defeated", blocks.Sum(b => b.Defeated) }, { "incapacitations", blocks.Sum(b => b.Knockouts) } };
-            var totals = new Dictionary<string, int> { { "defeated", CreaturesIn(map.Quest) } };
+            var totals = new Dictionary<string, int> { { "defeated", CreaturesIn(map.Quest, blocks) } };
             var score = Loot.ScoreFor(counts, totals, minutes);
             string rank = score.Rank.Rank;
             int points = score.Rank.MissionPoints;
@@ -716,9 +726,9 @@ namespace PsuServer.Servers
         static readonly string[] GameRanks = { "C", "B", "A", "S" };     // the result window's letters, WindowText sub 3 from 0x2D: rank byte 2 showed A
 
         /// <summary>Every creature a mission's blocks hold, from the spawns sheet.</summary>
-        static int CreaturesIn(int quest)
+        static int CreaturesIn(int quest, List<Lobby> made)
         {
-            var blocks = new HashSet<string>(ZoneFiles.MapsOf(quest).Where(m => m.Kind == ZoneFiles.MissionKind).Select(m => m.Id));
+            var blocks = new HashSet<string>(ZoneFiles.MapsOf(quest).Where(m => m.Kind == ZoneFiles.MissionKind).Select(m => made.FirstOrDefault(b => MissionLayouts.Home(b.map).Id == m.Id)?.map.Id ?? m.Id));      // as this run lays them out (added 2026-12-23)
             return Zones.Spawns.Where(x => blocks.Contains(x.Place)).Sum(x => x.Waves.Sum(w => w.Enemies.Sum(e => e.Count)));
         }
 
@@ -2895,7 +2905,7 @@ namespace PsuServer.Servers
         byte[] PlayerBlock(Session s) { return Block(s, map.Quest, map.Zone, map.MapId, s.Entry); }
 
         const ushort BagLid = 0xFFFF;
-        const int PartySlot = 0xC0, PartySlots = 6, PartyStateAt = 0x4A8, NoCounter = -1, NoQuest = -1;
+        const int PartySlot = 0xC0, PartySlots = 6, PartyStateAt = 0x4A8, SeasonAt = 0x508 - PartyInfo.Size, NoCounter = -1, NoQuest = -1;
 
         /// <summary>
         /// A mag's party slot as the game's own computer partner (82209E00: +0 0x1E, +4 npc id + 1, name, level, kind, online, slot, npc id). The game swaps
@@ -3387,6 +3397,7 @@ namespace PsuServer.Servers
             t[PartyStateAt + 8] = 0xFF;
             t[PartyStateAt + 9] = 2;
             for (int i = 0; i < PartySlots; i++) t[PartyStateAt + 0xC + i * 4] = t[PartyStateAt + 0xD + i * 4] = 0xFF;
+            W.U16(t, SeasonAt, SeasonEnemies.Number);      // 1005 +0x508 (LE, 8220FA38): the season its Rappies and Jaggos follow, added 2026-12-23
             return t;
         }
 

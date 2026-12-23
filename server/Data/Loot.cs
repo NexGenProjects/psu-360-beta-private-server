@@ -44,7 +44,9 @@ namespace PsuServer.Data
         static System.Collections.ArrayList SheetRows(string sheet)
         {
             var doc = new JavaScriptSerializer { MaxJsonLength = 1 << 24 }.Deserialize<Dictionary<string, object>>(File.ReadAllText(Path.Combine(SheetsDir, sheet + ".json")));
-            return (System.Collections.ArrayList)doc["rows"];
+            // enemy_drops.json holds AOTI's rows and the beta's; its drop_rules picks (added 2026-12-23)
+            bool beta = sheet == EnemySheet && doc.TryGetValue("drop_rules", out var rules) && (string)rules == "beta";
+            return (System.Collections.ArrayList)doc[beta ? "beta_rows" : "rows"];
         }
 
         static List<Zones.Drop> FromSheet(string sheet)

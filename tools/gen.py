@@ -21,6 +21,8 @@ One sheet row -> one generated piece of code:
   exits.json       -> one walk-in exit per row                         -> server/Generated/Zones.g.cs
   doors.json       -> one door the game walks through per row          -> server/Generated/Zones.g.cs
   enemies.json     -> one enemy per row                                -> server/Generated/Zones.g.cs
+  enemy_forms.json -> the forms, skins and elements of each enemy row    -> server/Generated/Zones.g.cs
+  spawn_fields.json -> whether an enemy entry's element and level count   -> server/Generated/Zones.g.cs
   enemy_levels.json -> one level per row (an enemy's stats before its rates) -> server/Generated/Zones.g.cs
   damage_rules.json-> one number per row                               -> server/Generated/Zones.g.cs
   consumables.json -> one healing item per row                         -> server/Generated/Zones.g.cs
@@ -37,8 +39,9 @@ One sheet row -> one generated piece of code:
   teleporters.json -> one warp pad inside a block per row              -> server/Generated/Zones.g.cs
   lifts.json -> one floor of the Colony's lift per row (its button and arrival) -> server/Generated/Zones.g.cs
   bosses.json      -> one boss gate (TBossGate) per row, and its fight -> server/Generated/Zones.g.cs
-  boss_moves.json, boss_motions.json -> each boss's think table           -> server/Generated/Zones.g.cs
-  gyaos_moves.json, gyaos_forms.json -> Gyaos-style bosses' think tables (Onmagoug) -> server/Generated/Zones.g.cs
+  boss_moves.json, boss_motions.json, dragon_forms.json -> each boss's think table -> server/Generated/Zones.g.cs
+  robot_moves.json, robot_forms.json -> robot-style bosses' tables (Adahna Degahna, Magas Maggahna) -> server/Generated/Zones.g.cs
+  gyaos_moves.json, gyaos_forms.json -> Gyaos-style bosses' think tables (Onmagoug, Dimmagolus) -> server/Generated/Zones.g.cs
   transporters.json -> party teleporters (TObjBossTransporter)                -> server/Generated/Zones.g.cs
   dressing_room.json, clothes_suits.json -> dressing rooms (TObjColliDressRoom) and clothes slots -> server/Generated/Zones.g.cs
   starter_gear.json-> one item in a new bag per row                    -> server/Generated/Zones.g.cs
@@ -49,6 +52,7 @@ One sheet row -> one generated piece of code:
   item_details.json-> one item code per row (tools/item_details.py)     -> server/Generated/Zones.g.cs
   weapon_ranks.json-> one class per row; class_rules picks beta or AOTI ranks -> server/Generated/Zones.g.cs
   map_objects.json -> one kind of map object (obj_param row range) per row -> server/Generated/Zones.g.cs
+  season_enemies.json -> the season number and the enemy rows it swaps -> server/Generated/Zones.g.cs (Season*)
   lobby_decorations.json -> the 16 lobby decorations, the host's picks, the date calendar -> server/Generated/Zones.g.cs (Decoration*)
   counters.json    -> one mission counter per row                      -> server/Generated/Counters.g.cs
   talk_npcs.json, talk_menus.json -> one NPC you talk to, one choice window per row -> server/Generated/Counters.g.cs
@@ -249,8 +253,13 @@ def level_set(rows, key, cap):
     return [dict(r, **r.get('beta', {})) for r in rows if r['in_beta']]
 
 
+def own_type_rows():
+    """The rows that make AOTI's enemies types of their own, while sheets/own_types.json is on (added 2026-12-23)."""
+    return load('own_types_patch.json')['rows'] if load('own_types.json')['on'] else []
+
+
 def patch_rows():
-    return [r for r in load('game_patch.json')['rows'] if level_rules() == 'aoti' or not r['id'].startswith('levels-aoti-')] + run_patch.rows(load('run_speed.json')) + type_patch.rows(load('type_window.json')) + bag_patch.rows(load('bag_palette.json')) + jukebox_patch.rows(load('jukebox.json')) + mag_patch.rows(load('mag_auto.json')) + roll_patch.rows(load('roll.json'))
+    return [r for r in load('game_patch.json')['rows'] if level_rules() == 'aoti' or not r['id'].startswith('levels-aoti-')] + run_patch.rows(load('run_speed.json')) + type_patch.rows(load('type_window.json')) + bag_patch.rows(load('bag_palette.json')) + jukebox_patch.rows(load('jukebox.json')) + mag_patch.rows(load('mag_auto.json')) + roll_patch.rows(load('roll.json')) + own_type_rows()
 
 
 def bullet_row(r):
@@ -386,15 +395,18 @@ def gen_zones():
            '        public sealed class GrindRate { public string Id; public int Plus, Strength, FirstPercent, HighPercent, HighBelow, LowPercent, NoneFrom; }',
            '        public sealed class MapDoor { public string Id, Place; public int Model, Locked, Key, ClearFlag; public float X, Y, Z, Ry; }',
            '        public sealed class Teleporter { public string Id, Place; public float X, Y, Z, Ry, ToX, ToY, ToZ, ToDir, Radius; public bool Warp; public int ShowFlag; }',
-           '        public sealed class Boss { public string Id, Place; public float X, Y, Z, Ry; public int Kind, Slot, IntroEvent, Event, FlagStart, FlagDefeat, FlagEnd, SaveBit, Cutscene, LevelBonus, PartMode, HitFirst, HitLast; public float HpRate, AtpRate, DfpRate, AtaRate, EvpRate, LuckRate, ExpRate, ReportWait, MoveWait; public string Style, Moves; public int Form; }',
+           '        public sealed class Boss { public string Id, Place; public float X, Y, Z, Ry; public int Kind, Slot, IntroEvent, Event, FlagStart, FlagDefeat, FlagEnd, SaveBit, Cutscene, DefeatScene, LevelBonus, PartMode, HitFirst, HitLast; public float HpRate, AtpRate, DfpRate, AtaRate, EvpRate, LuckRate, ExpRate, ReportWait, MoveWait; public string Style, Moves, Arena; public int Form, Variant; public float[][] Param; public byte Element; }',
+           '        public sealed class RobotMove { public string Id, Boss; public int Phase, Band, Order, Step, Weight, Seconds; public int[] Ints; public float[] Floats; }',      # added 2026-12-23
+           '        public sealed class RobotForm { public string Id, Boss; public int[] Phases, PhaseSteps, StaySteps, RoamSteps; public float[] Bands; public float Together, Roam, Elsewhere, Beside; public int RandomTarget, ChargeStep, ChargeDamage, ChargeRow, ChargeSeconds, ChargeEndStep, GoneStep, GoneRow, FinalRow, FinalFirst, FinalAgain, FinalTimes, PairStep, WeakPart, WeakHits, WeakSeconds, StaggerWait, StaggerRow; public bool ThreatFades; }',
            '        public sealed class Transporter { public string Id, Place, Door; public float X, Y, Z, Ry; public int Model; }',
            '        public sealed class DressingRoom { public string Id, Place, Only; public float X, Y, Z, Ry, Radius, BackX, BackY, BackZ, BackDir; public int Entry; }',
            '        public sealed class StoryScene { public string Id, Place, Kind; public int Movie, Fade, B, C; public string[] Lines; public float[] From, To; }',
            '        public sealed class LobbyObject { public string Id, Place; public int Class, Type, Talk; public float X, Y, Z, Rx, Ry, Rz; public byte[] Params; public string[] Lines; public string Caption; }',
            '        public sealed class ClothesSuit { public uint Code; public int Sex, Kind, Number; }',      # Number: the row\'s piece number (added 2026-12-22)
            '        public sealed class GyaosMove { public string Id, Boss; public int Form, Group, Order, Type, Target, Point, Summon, List18, Reset; public float A, Seconds, C; public float[][] Conditions; }',
-           '        public sealed class GyaosForm { public string Id, Boss; public int Form, FirstGroup, Arena, Stagger; public float StaggerSeconds; public float[] ArenaData, Step11, Step12; public int[] Step12Bytes; public float[][] Points, List18; public int[][] Summons; }',
-           '        public sealed class BossMove { public string Id, Boss; public int Group, Order, Type, Target, Head, Body, Tail, Flag; public float F1, Seconds; public float[][] Conditions; }',
+           '        public sealed class DragonForm { public string Id, Boss; public int Command, FirstGroup, EnrageWait, EnrageCount; public float[][] GroundPoints, AirPoints; }',      # added 2026-12-23
+           '        public sealed class GyaosForm { public string Id, Boss; public int Form, FirstGroup, Arena, Stagger; public float StaggerSeconds; public float[] ArenaData, Step11, Step12, Step13; public int[] Step12Bytes, Step13Ints; public float[][] Points, List18; public int[][] Summons; }',
+           '        public sealed class BossMove { public string Id, Boss; public int Group, Order, Type, Target, Point, Head, Body, Tail, Flag; public float F1, Seconds; public float[][] Conditions; }',
            '        public sealed class BossMotion { public string Id, Boss; public int Part, Index; public float[][] Steps; }',
            '        public sealed class Key { public string Id, Place, After; public int Kind, Piece, IconFlag, PieceFlag, DoorFlag, ShowFlag; public float X, Y, Z, Reach, OpenReach; }',
            '        public sealed class Fence { public string Id, Place; public int Model, Wall, Key, Flag, TerminalModel; public float AX, AY, AZ, BX, BY, BZ, TX, TY, TZ, TRy, Reach; }',
@@ -407,7 +419,10 @@ def gen_zones():
            '        public sealed class RankTime { public string Rank; public int MinScore, MissionPoints; }',
            '        public sealed class ScoreRow { public string Id, Label, Kind; public int Points, Step, Limit; }',
            '        public sealed class ClassLevel { public int Job, Level, Points, HpRate; public int[] StatRates, RaceRates; }',
-           '        public sealed class WaveEnemy { public int Row, Count; public string Enemy; }',
+           '        /// <summary>Element: the entry\'s own (1-6, elements.json), 0 = none; Level: added to the rank\'s creature level (server/Data/SpawnFields.cs, added 2026-12-23).</summary>',
+           '        public sealed class WaveEnemy { public int Row, Count, Element, Level; public string Enemy; }',
+           '        /// <summary>enemy_forms.json: one form of an EnemyLVTable row. Skins: bit = 1 << element number (bit 0 its plain one); Element: its byte in a hit.</summary>',
+           '        public sealed class EnemyForm { public int Row, Kind, From, To, Skins, Element, ElementPercent; public string Name; }',
            '        public sealed class Wave { public int Formation, Delay; public WaveEnemy[] Enemies; }',
            '        public sealed class Spawn { public string Id, Place; public int Size, Group, Slot; public float X, Y, Z, Rx, Ry, Rz, Trigger, Roam; public Wave[] Waves; }',
            '        public sealed class Box { public string Id, Place, MongoList; public int Model, Slot, Hits, Table, Type, ShowFlag; public float X, Y, Z, Ry; }',
@@ -455,13 +470,21 @@ def gen_zones():
             '        public static readonly System.Collections.Generic.Dictionary<int, int> ElementBytes = new System.Collections.Generic.Dictionary<int, int> { %s };' % ', '.join('{ %d, %d }' % (e['number'], e['byte']) for e in load('elements.json')['rows']),
             '        public static readonly System.Collections.Generic.Dictionary<int, string> ElementNames = new System.Collections.Generic.Dictionary<int, string> { %s };' % ', '.join('{ %d, %s }' % (e['number'], cs_str(e['name'])) for e in load('elements.json')['rows'])]
     out += ['        public static readonly EnemyLevel[] EnemyLevels =', '        {']
+    ELS = {'none': (0, 0), **{e['id']: (e['number'], e['byte']) for e in load('elements.json')['rows']}}
+    on = {r['id']: 'true' if r['on'] else 'false' for r in load('spawn_fields.json')['rows']}
+    out[-2:-2] = ['        /// <summary>sheets/spawn_fields.json: which of an enemy entry\'s fields count (server/Data/SpawnFields.cs).</summary>',
+                  '        public static readonly bool SpawnElements = %s, SpawnLevelOffsets = %s, SpawnOwnElement = %s;' % (on['elements'], on['level_offsets'], on['own_element']),
+                  '        public static readonly EnemyForm[] EnemyForms =', '        {'] + [
+                  '            new EnemyForm { Row = %d, Kind = %d, Name = %s, From = %d, To = %d, Skins = 0x%X, Element = %d, ElementPercent = %d },' % (
+                      r['row'], r['kind'], cs_str(r['name']), r['from'], r['to'], sum(1 << ELS[s][0] for s in r['skins']), ELS[r['element']][1], r['element_percent']) for r in load('enemy_forms.json')['rows']] + ['        };']
     for r in load('enemy_levels.json')['rows']:
         out.append('            new EnemyLevel { Level = %d, Hp = %d, Atp = %d, Dfp = %d, Ata = %d, Evp = %d, Luck = %d, Exp = %d },' % (
             r['level'], r['hp'], r['atp'], r['dfp'], r['ata'], r['evp'], r['luck'], r['exp']))
     out += ['        };', '        public static Spawn[] Spawns =', '        {']
     for r in load('spawns.json')['rows']:
         waves = ', '.join('new Wave { Formation = %d, Delay = %d, Enemies = new[] { %s } }' % (
-            w['formation'], w['delay'], ', '.join('new WaveEnemy { Row = %d, Count = %d, Enemy = %s }' % (enemies[e['enemy']]['row'], e['count'], cs_str(e['enemy'])) for e in w['enemies'])) for w in r['waves'])
+            w['formation'], w['delay'], ', '.join('new WaveEnemy { Row = %d, Count = %d, Enemy = %s%s }' % (enemies[e['enemy']]['row'], e['count'], cs_str(e['enemy']),
+                (', Element = %d' % ELS[e['element']][0] if e.get('element') else '') + (', Level = %d' % e['level'] if e.get('level') else '')) for e in w['enemies'])) for w in r['waves'])
         out.append('            new Spawn { Id = %s, Place = %s, Size = %d, Group = %d, Slot = %d, X = %sf, Y = %sf, Z = %sf, Rx = %sf, Ry = %sf, Rz = %sf, Trigger = %sf, Roam = %sf, Waves = new[] { %s } },' % (
             cs_str(r['id']), cs_str(r['place']), r['size'], r['group'], r['slot'], r['pos'][0], r['pos'][1], r['pos'][2], r['rot'][0], r['rot'][1], r['rot'][2], r['trigger'], r['roam'], waves))
     out += ['        };', '        public static Box[] Boxes =', '        {']
@@ -498,18 +521,28 @@ def gen_zones():
             cs_str(r['id']), cs_str(r['place']), r['pos'][0], r['pos'][1], r['pos'][2], r['ry'], r['to'][0], r['to'][1], r['to'][2], r['to_dir'], r['radius'], 'true' if r['warp'] else 'false', r['show_flag']))
     out += ['        };', '        public static readonly Boss[] Bosses =', '        {']
     for r in load('bosses.json')['rows']:
-        out.append('            new Boss { Id = %s, Place = %s, X = %sf, Y = %sf, Z = %sf, Ry = %sf, Kind = %d, Slot = %d, IntroEvent = %d, Event = %d, FlagStart = %d, FlagDefeat = %d, FlagEnd = %d, SaveBit = %d, Cutscene = %d },' % (
-            cs_str(r['id']), cs_str(r['place']), r['pos'][0], r['pos'][1], r['pos'][2], r['ry'], r['boss'], r['slot'], r['intro_event'], r['event'], r['flag_start'], r['flag_defeat'], r['flag_end'], r['save_bit'], r['cutscene']))
-        out[-1] = out[-1][:-3] + ', LevelBonus = %d, PartMode = %d, HitFirst = %d, HitLast = %d, HpRate = %sf, AtpRate = %sf, DfpRate = %sf, AtaRate = %sf, EvpRate = %sf, LuckRate = %sf, ExpRate = %sf, ReportWait = %sf, MoveWait = %sf, Style = %s, Form = %d, Moves = %s },' % (
-            r['level_bonus'], r['part_mode'], r['hit_ids'][0], r['hit_ids'][1], r['hp_rate'], r['atp_rate'], r['dfp_rate'], r['ata_rate'], r['evp_rate'], r['luck_rate'], r['exp_rate'], r['report_wait'], r['move_wait'], cs_str(r['style']), r['form'], cs_str(r.get('moves') or r['id']))
+        out.append('            new Boss { Id = %s, Place = %s, X = %sf, Y = %sf, Z = %sf, Ry = %sf, Kind = %d, Slot = %d, IntroEvent = %d, Event = %d, FlagStart = %d, FlagDefeat = %d, FlagEnd = %d, SaveBit = %d, Cutscene = %d, DefeatScene = %d },' % (
+            cs_str(r['id']), cs_str(r['place']), r['pos'][0], r['pos'][1], r['pos'][2], r['ry'], r['boss'], r['slot'], r['intro_event'], r['event'], r['flag_start'], r['flag_defeat'], r['flag_end'], r['save_bit'], r['cutscene'],
+            r.get('defeat_scene', r['cutscene'] + 1 if r['cutscene'] >= 0 else -1)))      # the scene table numbers each boss's death one after its start (2026-12-23)
+        out[-1] = out[-1][:-3] + ', LevelBonus = %d, PartMode = %d, HitFirst = %d, HitLast = %d, HpRate = %sf, AtpRate = %sf, DfpRate = %sf, AtaRate = %sf, EvpRate = %sf, LuckRate = %sf, ExpRate = %sf, ReportWait = %sf, MoveWait = %sf, Style = %s, Form = %d, Moves = %s, Arena = %s },' % (
+            r['level_bonus'], r['part_mode'], r['hit_ids'][0], r['hit_ids'][1], r['hp_rate'], r['atp_rate'], r['dfp_rate'], r['ata_rate'], r['evp_rate'], r['luck_rate'], r['exp_rate'], r['report_wait'], r['move_wait'], cs_str(r['style']), r['form'], cs_str(r.get('moves') or r['id']), cs_str(r.get('arena') or ''))
+        if r.get('param'):      # the boss's own Param file, base and growth a level: hp atp dfp ata evp luck exp element% (added 2026-12-23)
+            q = r['param']
+            out[-1] = out[-1][:-3] + ', Element = %d, Param = new float[][] { %s } },' % (q.get('element', 0), ', '.join('new[] { %sf, %sf }' % tuple(q[k]) for k in ('hp', 'atp', 'dfp', 'ata', 'evp', 'luck', 'exp', 'element_percent')))
+        if r.get('variant'):      # the gate's +0xA (added 2026-12-23)
+            out[-1] = out[-1][:-3] + ', Variant = %d },' % r['variant']
     pairs = lambda v: 'new float[][] { ' + ', '.join('new[] { ' + ', '.join('%sf' % x for x in c) + ' }' for c in v) + ' }'
     out += ['        };', '        public static readonly BossMove[] BossMoves =', '        {']
     for r in load('boss_moves.json')['rows']:
-        out.append('            new BossMove { Id = %s, Boss = %s, Group = %d, Order = %d, Type = %d, Target = %d, Head = %d, Body = %d, Tail = %d, Flag = %d, F1 = %sf, Seconds = %sf, Conditions = %s },' % (
-            cs_str(r['id']), cs_str(r['boss']), r['group'], r['order'], r['type'], r['target'], r['head'], r['body'], r['tail'], r['flag'], r['f1'], r['seconds'], pairs(r['conditions'])))
+        out.append('            new BossMove { Id = %s, Boss = %s, Group = %d, Order = %d, Type = %d, Target = %d, Point = %d, Head = %d, Body = %d, Tail = %d, Flag = %d, F1 = %sf, Seconds = %sf, Conditions = %s },' % (
+            cs_str(r['id']), cs_str(r['boss']), r['group'], r['order'], r['type'], r['target'], r.get('point', 0), r['head'], r['body'], r['tail'], r['flag'], r['f1'], r['seconds'], pairs(r['conditions'])))
     out += ['        };', '        public static readonly BossMotion[] BossMotions =', '        {']
     for r in load('boss_motions.json')['rows']:
         out.append('            new BossMotion { Id = %s, Boss = %s, Part = %d, Index = %d, Steps = %s },' % (cs_str(r['id']), cs_str(r['boss']), r['part'], r['index'], pairs(r['steps'])))
+    out += ['        };', '        public static readonly DragonForm[] DragonForms =', '        {']      # dragon_forms.json: a dragon boss's own think (tools/boss_think.py, added 2026-12-23)
+    for r in load('dragon_forms.json')['rows']:
+        out.append('            new DragonForm { Id = %s, Boss = %s, Command = 0x%s, FirstGroup = %d, EnrageWait = %d, EnrageCount = %d, GroundPoints = %s, AirPoints = %s },' % (
+            cs_str(r['id']), cs_str(r['boss']), r['command'][2:], r['first_group'], r['enrage_wait'], r['enrage_count'], pairs(r['ground_points']), pairs(r['air_points'])))
     # party teleporters (added 2026-12-12): transporters.json
     out += ['        };', '        public static readonly Transporter[] Transporters =', '        {']
     for r in load('transporters.json')['rows']:
@@ -545,9 +578,20 @@ def gen_zones():
             cs_str(r['id']), cs_str(r['boss']), r['form'], r['group'], r['order'], r['type'], r['a'], r['seconds'], r['c'], r['target'], r['point'], r['summon'], r['list18'], r['reset'], pairs(r['conditions'])))
     out += ['        };', '        public static readonly GyaosForm[] GyaosForms =', '        {']
     for r in load('gyaos_forms.json')['rows']:
-        out.append('            new GyaosForm { Id = %s, Boss = %s, Form = %d, FirstGroup = %d, Arena = %d, Stagger = %d, StaggerSeconds = %sf, ArenaData = %s, Step11 = %s, Step12 = %s, Step12Bytes = %s, Points = %s, List18 = %s, Summons = new int[][] { %s } },' % (
-            cs_str(r['id']), cs_str(r['boss']), r['form'], r['first_group'], r['arena'], r['stagger'], r['stagger_seconds'], fl(r['arena_data']), fl(r['step11']), fl(r['step12']), il(r['step12_bytes']),
+        out.append('            new GyaosForm { Id = %s, Boss = %s, Form = %d, FirstGroup = %d, Arena = %d, Stagger = %d, StaggerSeconds = %sf, ArenaData = %s, Step11 = %s, Step12 = %s, Step12Bytes = %s, Step13 = %s, Step13Ints = %s, Points = %s, List18 = %s, Summons = new int[][] { %s } },' % (
+            cs_str(r['id']), cs_str(r['boss']), r['form'], r['first_group'], r['arena'], r['stagger'], r['stagger_seconds'], fl(r['arena_data']), fl(r['step11']), fl(r['step12']), il(r['step12_bytes']), fl(r['step13'][0]), il(r['step13'][1] + r['step13'][2]),
             pairs(r['points']), pairs([[x[0]] + x[1] for x in r['list18']]), ', '.join(il(x) for x in r['summons'])))
+    # robot-style bosses (added 2026-12-23, Adahna Degahna and Magas Maggahna): robot_moves.json and robot_forms.json
+    out += ['        };', '        public static readonly RobotMove[] RobotMoves =', '        {']
+    for r in load('robot_moves.json')['rows']:
+        out.append('            new RobotMove { Id = %s, Boss = %s, Phase = %d, Band = %d, Order = %d, Step = %d, Weight = %d, Seconds = %d, Ints = %s, Floats = %s },' % (
+            cs_str(r['id']), cs_str(r['boss']), r['phase'], r['band'], r['order'], r['step'], r['weight'], r['seconds'], il(r['ints']), fl(r['floats'])))
+    out += ['        };', '        public static readonly RobotForm[] RobotForms =', '        {']
+    for r in load('robot_forms.json')['rows']:
+        out.append('            new RobotForm { Id = %s, Boss = %s, Phases = %s, PhaseSteps = %s, StaySteps = %s, RoamSteps = %s, Bands = %s, Together = %sf, Roam = %sf, Elsewhere = %sf, Beside = %sf, ThreatFades = %s, %s },' % (
+            cs_str(r['id']), cs_str(r['boss']), il(r['phases']), il(r['phase_steps']), il(r['stay_steps']), il(r['roam_steps']), fl(r['bands']), r['together'], r['roam'], r['elsewhere'], r['beside'], 'true' if r['threat_fades'] else 'false',
+            ', '.join('%s = %d' % (''.join(w.capitalize() for w in c.split('_')), r[c]) for c in ('random_target', 'charge_step', 'charge_damage', 'charge_row', 'charge_seconds', 'charge_end_step', 'gone_step', 'gone_row',
+                'final_row', 'final_first', 'final_again', 'final_times', 'pair_step', 'weak_part', 'weak_hits', 'weak_seconds', 'stagger_wait', 'stagger_row'))))
     out += ['        };', '        public static MapDoor[] MapDoors =', '        {']
     for r in load('map_doors.json')['rows']:
         out.append('            new MapDoor { Id = %s, Place = %s, Model = %d, Locked = %d, Key = %d, ClearFlag = %d, X = %sf, Y = %sf, Z = %sf, Ry = %sf },' % (cs_str(r['id']), cs_str(r['place']), r['model'], r['locked'], r['key'], r['clear_flag'], r['pos'][0], r['pos'][1], r['pos'][2], r['ry']))
@@ -558,7 +602,10 @@ def gen_zones():
     for r in load('class_stats.json')['rows']:
         out.append('            new ClassRow { Race = %d, Sex = %d, Job = %d, Variant = %d, HpRate = %d, RaceRate = %d, StatRates = new[] { %s } },' % (r['race'], r['sex'], r['job'], r['variant'], r['hp_rate'], r['race_rate'], ', '.join(str(v) for v in r['stat_rates'])))
     out += ['        };', '        public static readonly Drop[] EnemyDrops =', '        {']
-    for r in load('enemy_drops.json')['rows']:
+    ed = load('enemy_drops.json')
+    if ed.get('drop_rules', 'aoti') not in ('aoti', 'beta'):       # added 2026-12-23: AOTI's drops (rows) or the beta's (beta_rows)
+        raise SystemExit('enemy_drops.json drop_rules: aoti or beta')
+    for r in ed['beta_rows' if ed.get('drop_rules') == 'beta' else 'rows']:
         out.append('            new Drop { Group = %s, Roll = %d, Code = 0x%s, Name = %s, Percent = %sf, Amount = %d, Tier = %s },' % (cs_str(r['enemy']), r['roll'], r['item'], cs_str(r['name']), r['percent'], r['amount'], cs_str(r['tier'])))
     out += ['        };', '        public static readonly Drop[] BoxDrops =', '        {']
     for r in load('box_drops.json')['rows']:
@@ -685,6 +732,21 @@ def gen_zones():
         fm, fd = (int(x) for x in c['from'].split('-'))
         tm, td = (int(x) for x in c['to'].split('-'))
         out.append('            new DecorationDate { FromMonth = %d, FromDay = %d, ToMonth = %d, ToDay = %d, Decoration = %s },' % (fm, fd, tm, td, cs_str(c['decoration'])))
+    out += ['        };']
+    # sheets/season_enemies.json (added 2026-12-23): the season number of 1005 +0x508 and the enemy rows 823D2DA8 swaps for it
+    se = load('season_enemies.json')
+    out += ['        /// <summary>sheets/season_enemies.json: the season numbers, and the EnemyLVTable row each swaps for another (823D2DA8).</summary>',
+            '        public sealed class Season { public int Number, FromRow, ToRow; public string Id; }',
+            '        public sealed class SeasonDate { public int FromMonth, FromDay, ToMonth, ToDay; public string Season; }',
+            '        public const string SeasonPick = %s;' % cs_str(next(r['value'] for r in se['rows'] if r['id'] == 'season')),
+            '        public static readonly Season[] Seasons =', '        {']
+    for s in se['seasons']:
+        out.append('            new Season { Number = %d, Id = %s, FromRow = %d, ToRow = %d },' % (s['number'], cs_str(s['id']), s['from_row'], s['to_row']))
+    out += ['        };', '        public static readonly SeasonDate[] SeasonCalendar =', '        {']
+    for c in se['calendar']:
+        fm, fd = (int(x) for x in c['from'].split('-'))
+        tm, td = (int(x) for x in c['to'].split('-'))
+        out.append('            new SeasonDate { FromMonth = %d, FromDay = %d, ToMonth = %d, ToDay = %d, Season = %s },' % (fm, fd, tm, td, cs_str(c['season'])))
     out += ['        };', '    }', '}']
     return '\n'.join(out) + '\n'
 

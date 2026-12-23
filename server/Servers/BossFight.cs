@@ -16,7 +16,7 @@ namespace PsuServer.Servers
     /// entrance), with an aim (1104) at one player first. Hits on it go through Lobby.Attack like any creature's (Lobby.AddBoss); at 0 HP the server sends
     /// kind 3, its death, which the gate turns into flag_defeat.
     /// </summary>
-    sealed class BossFight
+    sealed partial class BossFight
     {
         const int ActionSize = 0x64, Slots = 10;
         const ushort Entrance = 1, Death = 3, Move = 5;
@@ -36,22 +36,36 @@ namespace PsuServer.Servers
         DateTime sentAt, firstReport;
         float seconds;
 
+        // The boss's own scenes (bosses.json cutscene and defeat_scene, played by the boss in each game, added 2026-12-23)
+        const float SceneSeconds = 12;                              // every boss scene's timeline is 300 frames (10 s); 2 more for loading and the fade
+        static readonly HashSet<BossFight> clearing = new HashSet<BossFight>();     // fights whose defeat scene is playing: kept here until the mission is cleared
+        readonly HashSet<ushort> made = new HashSet<ushort>();      // the players whose game has made the boss
+        readonly HashSet<ushort> entranceSent = new HashSet<ushort>();   // the players whose game has been sent the entrance
+        Timer clearClock;
+
         public float X, Y, Z;
         public ushort Dir;      // the boss's facing from its 1101 (added 2026-12-11; the Gyaos style measures angles from it)
 
         // Gyaos style (added 2026-12-11, Onmagoug: the beta's offline TBossDaiGyaosServer, 823B8B28 / 823B8698 / 823B7928 / 823B8FD0; ~/psu-work/scratch_onma/spec.md)
         readonly bool gyaos;
+        readonly bool gargoil;      // Dimmagolus (boss table row 3, TBossSandGargoil): the same fight under its own message numbers, and step 13, its tornado (added 2026-12-23)
         readonly Zones.GyaosForm form;
         int maxHp, lastHp, stagger, picks, point, targetLid = -1;
         float aimX, aimY, aimZ;
 
-        BossFight(Zones.Boss boss, Lobby place, byte[] id)
+        BossFight(Zones.Boss boss, Lobby place, byte[] id, float x, float y, float z)
         {
             this.boss = boss; this.place = place; this.id = id;
             partMode = boss.PartMode;
             gyaos = boss.Style == "gyaos";
-            if (gyaos) { form = Zones.GyaosForms.First(f => f.Boss == boss.Moves && f.Form == boss.Form); stagger = form.Stagger; }
-            clock = new Timer(_ => Tick(), null, 500, 500);
+            gargoil = gyaos && boss.Kind == 3;
+            if (gyaos) { form = Zones.GyaosForms.FirstOrDefault(f => f.Id == boss.Arena) ?? Zones.GyaosForms.First(f => f.Boss == boss.Moves && f.Form == boss.Form);      /* arena: a gyaos_forms row with that map's own points (added 2026-12-23) */ stagger = form.Stagger; }
+            else if (boss.Style == "dragon" && (dragon = Zones.DragonForms.FirstOrDefault(f => f.Id == boss.Arena) ?? Zones.DragonForms.FirstOrDefault(f => f.Boss == boss.Moves)) != null) enrageLeft = dragon.EnrageCount;      // its own think: BossFight.Dragon.cs (added 2026-12-23)
+            else if (boss.Style == "robot") robot = Zones.RobotForms.First(f => f.Boss == boss.Moves);      // BossFight.Robot.cs (added 2026-12-23)
+            X = x; Y = y; Z = z;
+            if (boss.Style == "fakis2") fakis2 = new Fakis2(this, x, z);      // BossFight.DulkFakis2.cs (added 2026-12-23)
+            else if (boss.Style == "fakis1") fakis = NewFakis();      // Dulk Fakis, first form: BossFight.Fakis1.cs (added 2026-12-23)
+            clock = new Timer(_ => Tick(), null, fakis != null ? FakisClockMs : 500, fakis != null ? FakisClockMs : 500);
         }
 
         public bool Dead { get { return dead; } }
@@ -61,27 +75,63 @@ namespace PsuServer.Servers
         {
             var boss = Zones.Bosses.FirstOrDefault(b => b.Place == place.Map.Id);
             if (boss == null) return null;
-            var f = new BossFight(boss, place, R.Bytes(p, 0x2C, 12));
-            if (p.Length >= 0x44) { f.X = R.F32(p, 0x38); f.Y = R.F32(p, 0x3C); f.Z = R.F32(p, 0x40); }
+            bool where = p.Length >= 0x44;
+            var f = new BossFight(boss, place, R.Bytes(p, 0x2C, 12), where ? R.F32(p, 0x38) : 0, where ? R.F32(p, 0x3C) : 0, where ? R.F32(p, 0x40) : 0);
             int level = ZoneFiles.EnemyLevelOf(place.Map.Quest) + boss.LevelBonus;
             var rates = new Zones.Enemy { Id = boss.Id, Name = boss.Id, AtpLow = 0.9f, HpRate = boss.HpRate, AtpRate = boss.AtpRate, DfpRate = boss.DfpRate, AtaRate = boss.AtaRate,
                 EvpRate = boss.EvpRate, LuckRate = boss.LuckRate, ExpRate = boss.ExpRate };
-            var row = Combat.AtLevel(rates, Math.Max(2, level));
+            var row = boss.Param != null ? OwnStats(boss, rates, level) : Combat.AtLevel(rates, Math.Max(2, level));
             place.AddBoss((uint)boss.HitFirst, (uint)boss.HitLast, row);
             f.maxHp = f.lastHp = place.BossHp((uint)boss.HitFirst);
             Log.Info("boss " + boss.Id + " made at " + f.X + "," + f.Y + "," + f.Z + ": level " + level + ", HP " + place.BossHp((uint)boss.HitFirst));
             return f;
         }
 
+        /// <summary>A boss with its own Param file's numbers (bosses.json param, added 2026-12-23): each stat its base + growth x level, the level held to
+        /// 1-200 as the file's first word says (823B3968), and its element.</summary>
+        static Zones.Enemy OwnStats(Zones.Boss boss, Zones.Enemy rates, int level)
+        {
+            level = Math.Min(200, Math.Max(1, level));
+            Func<int, int> at = i => (int)(boss.Param[i][0] + boss.Param[i][1] * level);
+            rates.Hp = Math.Max(1, at(0)); rates.Atp = at(1); rates.Dfp = at(2); rates.Ata = at(3); rates.Evp = at(4); rates.Luck = at(5); rates.Exp = at(6);
+            rates.Element = boss.Element; rates.ElementPercent = (byte)Math.Min(100, at(7));
+            return rates;
+        }
+
         public bool Names(byte[] p) { return p.Length >= 0x38 && R.Bytes(p, 0x2C, 12).SequenceEqual(id); }
 
-        /// <summary>1102: the boss's state in one game. Kind 1 (started by its gate, waiting) gets the entrance, once.</summary>
-        public void Ready(ushort reportedKind)
+        /// <summary>A boss that runs on its server class's own clock and dies by the hit's answer: no entrance (1109 / 110A), no reports of finished moves, no death message (added 2026-12-23).</summary>
+        bool OwnClock { get { return robot != null || fakis != null || fakis2 != null; } }
+
+        /// <summary>1112 from one player's game: the boss is there and its start scene may play (added 2026-12-23).</summary>
+        public void Asked() { lock (gate) fakis2?.Asked(); }
+
+        /// <summary>1106 from one player's game: the boss's start scene is over (added 2026-12-23).</summary>
+        public void Started(ushort lid) { lock (gate) { fakis2?.Started(lid); RobotStarted(lid); } }
+
+        /// <summary>1105 from one player: their game has the boss from here on (added 2026-12-23).</summary>
+        public void MadeBy(ushort lid) { lock (gate) { made.Add(lid); entranceSent.Remove(lid); } }
+
+        /// <summary>
+        /// 1102: the boss's state in one game. Kind 1 (started by its gate, waiting) gets the entrance, once. A player whose game made the boss only after the
+        /// entrance went out gets one of their own (added 2026-12-23): without it their gate never starts, and the entrance scene would play at the boss's death.
+        /// </summary>
+        public void Ready(Session s, ushort reportedKind)
         {
             lock (gate)
             {
-                if (reportedKind != Entrance || entered || dead) return;
+                if (OwnClock || reportedKind != Entrance || dead) return;
+                if (entered)
+                {
+                    if (!entranceSent.Add(s.Lid)) return;
+                    if (gyaos) s.Conn.Send(Stamp(GyaosEntranceFor(s, GyaosEntranceBody()), s));
+                    else s.Conn.Send(Stamp(MoveFor(s, EntranceBody()), s));
+                    Log.Info("boss " + boss.Id + " entrance for a late player " + s.Lid);
+                    return;
+                }
                 entered = true;
+                entranceSent.UnionWith(made);
+                entranceSent.Add(s.Lid);
                 if (gyaos) GyaosEntrance();
                 else Send(Entrance, 0, 0, 0, new List<float[]>());
                 Log.Info("boss " + boss.Id + " entrance sent");
@@ -93,7 +143,7 @@ namespace PsuServer.Servers
         {
             lock (gate)
             {
-                if (dead || !entered || doneKind != kind || doneStep != step) return;
+                if (OwnClock || dead || !entered || doneKind != kind || doneStep != step) return;
                 if (reported.Count == 0) firstReport = DateTime.UtcNow;
                 reported.Add(lid);
                 if (reported.Count >= place.Players.Count) Next();
@@ -101,20 +151,45 @@ namespace PsuServer.Servers
         }
 
         /// <summary>After each batch of hits: at 0 HP the boss dies in every game.</summary>
-        public void AfterHits()
+        public void AfterHits(byte[] hits = null)
         {
             lock (gate)
             {
                 int hp = place.BossHp((uint)boss.HitFirst);
                 if (gyaos && !dead && hp > 0) { Stagger(lastHp - hp); lastHp = hp; }
+                if (fakis != null && !dead && hp > 0) { FakisHits(hits, lastHp - hp); lastHp = hp; }
                 if (dead || hp != 0) return;
                 dead = true;
                 clock.Dispose();
                 if (gyaos) GyaosSend(Death, 0, 0, 0, 0, null);
-                else Send(Death, 0, 0, 0, new List<float[]>());
+                else if (!OwnClock) Send(Death, 0, 0, 0, new List<float[]>());      // the others fall by the dead flag in the hit's own answer, 0E07 (added 2026-12-23)
                 Log.Info("boss " + boss.Id + " defeated, death sent");
-                place.BossDefeated();
+                if (ZoneFiles.SceneInGame(boss.DefeatScene)) ClearAfterScene();
+                else place.BossDefeated();
             }
+        }
+
+        /// <summary>
+        /// The defeat scene plays in every game first, then the mission is cleared and its result shown, as the full game's scripts wait for the scene's end
+        /// (cwFade_Boss_Rtm_To_Result). Someone leaving the block, or finishing through its last door, clears it at once, so nobody misses the result. Added 2026-12-23.
+        /// </summary>
+        void ClearAfterScene()
+        {
+            int here = place.Players.Count;
+            var fell = DateTime.UtcNow;
+            lock (clearing) clearing.Add(this);
+            clearClock = new Timer(_ =>
+            {
+                if ((DateTime.UtcNow - fell).TotalSeconds >= SceneSeconds || place.Players.Count < here) ClearNow();
+            }, null, 250, 250);
+        }
+
+        /// <summary>The clear that waits for the defeat scene, now; nothing when none waits.</summary>
+        public void ClearNow()
+        {
+            lock (clearing) if (!clearing.Remove(this)) return;
+            clearClock?.Dispose();
+            place.BossDefeated();
         }
 
         public void Stop() { lock (gate) { dead = true; clock.Dispose(); } }
@@ -125,8 +200,12 @@ namespace PsuServer.Servers
             {
                 if (dead) return;
                 if (place.Players.Count == 0) { Stop(); return; }
+                if (robot != null) { RobotTick(); return; }
+                if (fakis != null) { FakisTick(); return; }
+                if (fakis2 != null) { fakis2.Tick(); return; }
                 if (!entered) return;
                 var now = DateTime.UtcNow;
+                if (kind == Entrance && ZoneFiles.SceneInGame(boss.Cutscene) && (now - sentAt).TotalSeconds < SceneSeconds) return;      // the entrance scene is still playing in someone's game (a move would cut it short), added 2026-12-23
                 if (reported.Count > 0 && (now - firstReport).TotalSeconds >= boss.ReportWait) Next();
                 else if (reported.Count == 0 && (now - sentAt).TotalSeconds >= seconds + boss.MoveWait) Next();     // no game reported: keep the fight going
             }
@@ -136,6 +215,7 @@ namespace PsuServer.Servers
         void Next()
         {
             if (gyaos) { GyaosNext(); return; }
+            if (dragon != null) { DragonNext(); return; }
             int group = kind == Move ? step : 0;
             var moves = Zones.BossMoves.Where(m => m.Boss == boss.Moves && m.Group == group).ToList();
             if (moves.Count == 0) moves = Zones.BossMoves.Where(m => m.Boss == boss.Moves && m.Group == 0).ToList();
@@ -154,7 +234,7 @@ namespace PsuServer.Servers
             int[] lists = { move.Head, move.Body, move.Tail };
             for (int part = 0; part < 3; part++)
             {
-                if (part == (partMode == 0 ? 0 : 1)) continue;
+                if (partMode != BothHeads && part == (partMode == 0 ? 0 : 1)) continue;      // De Ragnus moves both heads at once (823B4B50, added 2026-12-23)
                 var list = Zones.BossMotions.FirstOrDefault(m => m.Boss == boss.Moves && m.Part == part && m.Index == lists[part]);
                 if (list == null) continue;
                 foreach (var s in list.Steps) steps.Add(new[] { s[0], part, s[1] });
@@ -189,13 +269,22 @@ namespace PsuServer.Servers
             kind = newKind; step = newStep; seconds = secs;
             reported.Clear();
             sentAt = DateTime.UtcNow;
-            foreach (var o in place.Players) o.Conn.Send(Stamp(BossMove.Build(o.Gid, id, a), o));
+            foreach (var o in place.Players)
+                o.Conn.Send(Stamp(MoveFor(o, a), o));
+        }
+
+        /// <summary>A dragon's action for one player: 1109, or the same body under the boss's own command (dragon_forms, added 2026-12-23).</summary>
+        byte[] MoveFor(Session o, byte[] a)
+        {
+            var p = BossMove.Build(o.Gid, id, a);
+            if (dragon != null) p[5] = (byte)dragon.Command;
+            return p;
         }
 
         static byte[] Stamp(byte[] p, Session o) { W.U16(p, 8, o.Lid); return p; }
 
-        // ---------------- Gyaos style (Onmagoug), added 2026-12-11 ----------------
-        const ushort Swarm = 11, Strikes = 12, Pair = 18, StaggerShort = 8, StaggerLong = 20;
+        // ---------------- Gyaos style (Onmagoug), added 2026-12-11; Dimmagolus's own server class (823BA2B0) differs only in message numbers and step 13 (2026-12-23) ----------------
+        const ushort Swarm = 11, Strikes = 12, Tornado = 13, Pair = 18, StaggerShort = 8, StaggerLong = 20;
 
         /// <summary>One player the boss can measure against: its seat, where it stands, its distance and angle (degrees, s16 from the boss's facing).</summary>
         sealed class Mark { public int Lid; public float X, Y, Z, Dist, Angle; }
@@ -213,7 +302,7 @@ namespace PsuServer.Servers
         short Rel(float dx, float dz) => unchecked((short)((int)(Math.Atan2(dx, dz) * 65536.0 / (2 * Math.PI)) - Dir));
 
         /// <summary>The entrance (110A): the action (kind 1), the arena's point 0, the arena record +0x10..+0x1C, the form's three 4-byte entries.</summary>
-        void GyaosEntrance()
+        byte[] GyaosEntranceBody()
         {
             var b = new byte[60];
             Action(b, 0, 0, 0, Entrance, 0);
@@ -221,7 +310,28 @@ namespace PsuServer.Servers
             W.F32(b, 0x14, p0[0]); W.F32(b, 0x18, p0[1]); W.F32(b, 0x1C, p0[2]);
             for (int i = 0; i < 4; i++) W.F32(b, 0x20 + 4 * i, form.ArenaData[4 + i]);
             for (int i = 0; i < 3 && i < form.Summons.Length; i++) for (int k = 0; k < 4; k++) b[0x30 + 4 * i + k] = (byte)form.Summons[i][k];
-            Broadcast(o => BossGyaosEntrance.Build(o.Gid, id, b));
+            return b;
+        }
+
+        /// <summary>The entrance as this boss's game class listens for it: 110A, or Dimmagolus's 110B.</summary>
+        byte[] GyaosEntranceFor(Session o, byte[] b) => gargoil ? BossGargoilEntrance.Build(o.Gid, id, b) : BossGyaosEntrance.Build(o.Gid, id, b);
+
+        /// <summary>A late player's entrance of the dragon style (kind 1, no motions), added 2026-12-23.</summary>
+        byte[] EntranceBody()
+        {
+            var a = new byte[ActionSize];
+            W.U32(a, 0xC, seq++);
+            W.U16(a, 0x10, Entrance);
+            return a;
+        }
+
+        void GyaosEntrance()
+        {
+            var b = GyaosEntranceBody();
+            kind = Entrance; step = 0; seconds = 0;      // the first move waits for the entrance (scene and all) to be reported done; before 2026-12-23 it followed within half a second
+            reported.Clear();
+            sentAt = DateTime.UtcNow;
+            Broadcast(o => GyaosEntranceFor(o, b));
             Log.Info("boss " + boss.Id + " entrance sent (gyaos, form " + form.Form + ")");
         }
 
@@ -357,7 +467,8 @@ namespace PsuServer.Servers
             W.F32(b, 0, a); W.F32(b, 4, secs); W.F32(b, 8, c); W.U32(b, 0xC, s); W.U16(b, 0x10, newKind); W.U16(b, 0x12, newStep);
         }
 
-        /// <summary>A Gyaos move: 1116 for step 11 (every player's spot), 1117 for step 12 (strike points), 1118 for step 18 (two players), else 1114.</summary>
+        /// <summary>A Gyaos move: 1116 for step 11 (every player's spot), 1117 for step 12 (strike points), 1118 for step 18 (two players), else 1114.
+        /// Dimmagolus's (added 2026-12-23): 111B, 111C, 111E, 111D for step 13 (its tornado), else 1119.</summary>
         void GyaosSend(ushort newKind, ushort newStep, float a, float secs, float c, Zones.GyaosMove m)
         {
             uint s = seq++;
@@ -373,7 +484,7 @@ namespace PsuServer.Servers
                 W.U32(b, 0x14, (uint)n);
                 for (int i = 0; i < 3; i++) W.F32(b, 0x18 + 4 * i, form.Step11[i]);
                 for (int i = 0; i < n; i++) { var ch = players[i].Character; W.F32(b, 0x24 + 12 * i, ch.X); W.F32(b, 0x28 + 12 * i, ch.Y); W.F32(b, 0x2C + 12 * i, ch.Z); }
-                Broadcast(o => Cut(BossGyaosSwarm.Build(o.Gid, id, b), 0x5C + 12 * n));
+                Broadcast(o => Cut(gargoil ? BossGargoilSwarm.Build(o.Gid, id, b) : BossGyaosSwarm.Build(o.Gid, id, b), 0x5C + 12 * n));
             }
             else if (newKind == Move && newStep == Strikes && players.Count > 0)
             {
@@ -383,7 +494,16 @@ namespace PsuServer.Servers
                 for (int i = 0; i < 4; i++) W.F32(b, 0x14 + 4 * i, form.Step12[i]);
                 b[0x24] = (byte)pts.Count; b[0x25] = (byte)form.Step12Bytes[1];
                 for (int i = 0; i < pts.Count; i++) { W.F32(b, 0x28 + 12 * i, pts[i][0]); W.F32(b, 0x2C + 12 * i, pts[i][1]); W.F32(b, 0x30 + 12 * i, pts[i][2]); }
-                Broadcast(o => Cut(BossGyaosStrikes.Build(o.Gid, id, b), 0x60 + 12 * pts.Count));
+                Broadcast(o => Cut(gargoil ? BossGargoilStrikes.Build(o.Gid, id, b) : BossGyaosStrikes.Build(o.Gid, id, b), 0x60 + 12 * pts.Count));
+            }
+            else if (newKind == Move && newStep == Tornado && gargoil)
+            {
+                var b = new byte[48];       // the form's 0x1C bytes at +0x20: four floats, two whole numbers, four bytes (823B9E88)
+                Action(b, a, secs, c, newKind, newStep, s);
+                for (int i = 0; i < 4; i++) W.F32(b, 0x14 + 4 * i, form.Step13[i]);
+                for (int i = 0; i < 2; i++) W.U32(b, 0x24 + 4 * i, (uint)form.Step13Ints[i]);
+                for (int i = 0; i < 4; i++) b[0x2C + i] = (byte)form.Step13Ints[2 + i];
+                Broadcast(o => BossGargoilTornado.Build(o.Gid, id, b));
             }
             else if (newKind == Move && newStep == Pair && m != null && form.List18.Length > 0)
             {
@@ -394,13 +514,13 @@ namespace PsuServer.Servers
                 for (int k = 0; k < 4; k++) b[0x18 + k] = (byte)row[1 + k];
                 W.U32(b, 0x1C, players.Count > 0 ? (uint)dice.Next(players.Count) : 0xFFFFFFFF);
                 W.U32(b, 0x20, players.Count > 0 ? (uint)dice.Next(players.Count) : 0xFFFFFFFF);
-                Broadcast(o => BossGyaosPair.Build(o.Gid, id, b));
+                Broadcast(o => gargoil ? BossGargoilPair.Build(o.Gid, id, b) : BossGyaosPair.Build(o.Gid, id, b));
             }
             else
             {
                 var b = new byte[20];
                 Action(b, a, secs, c, newKind, newStep, s);
-                Broadcast(o => BossGyaosMove.Build(o.Gid, id, b));
+                Broadcast(o => gargoil ? BossGargoilMove.Build(o.Gid, id, b) : BossGyaosMove.Build(o.Gid, id, b));
             }
         }
 

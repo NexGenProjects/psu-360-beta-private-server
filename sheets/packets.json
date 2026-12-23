@@ -5074,6 +5074,100 @@
    "notes": "Body from +0x38: the action, 0x14 bytes little-endian {f32 A (a distance), f32 B (seconds), f32 C, u32 seq, u16 kind, u16 step} only: a plain move (kind 5, step = the move's type) or the death (kind 3, step 0). added 2026-12-11 for Onmagoug (request: 'For the 4th block in demons above its supposed to spawn a boss in th thjat boss arena in the middle.'); the offline TBossDaiGyaosServer's builders (header as 1109: 823B7D80 -> 82172F20, +6 = 3, sent by 823B1148), client handler 821726A8 (boss vt+0x80 8213C6A8), recv swaps from the table at 8201A1E0; ~/psu-work/scratch_onma/spec.md"
   },
   {
+   "id": "boss-adahna-move",
+   "server": "game",
+   "dir": "S2C",
+   "cmd": "110F",
+   "name": "BossAdahnaMove",
+   "size": 148,
+   "channel": 3,
+   "fields": [
+    {
+     "name": "Lid",
+     "off": 8,
+     "type": "u16",
+     "value": "0xFFFF"
+    },
+    {
+     "name": "DestType",
+     "off": 28,
+     "type": "u32be",
+     "value": "0x11300"
+    },
+    {
+     "name": "DestGid",
+     "off": 32,
+     "type": "u32",
+     "value": "arg"
+    },
+    {
+     "name": "Boss",
+     "off": 44,
+     "type": "bytes",
+     "value": "arg",
+     "len": 12
+    },
+    {
+     "name": "Body",
+     "off": 56,
+     "type": "bytes",
+     "value": "arg",
+     "len": 92
+    }
+   ],
+   "client_handler": "82172558",
+   "swap": "8220F1B8",
+   "verified": "decomp",
+   "notes": "Body from +0x38, little-endian: u32 step (under 0x11), i32 the target player's object number (-1 none), 2 x i32 more players (only the pair step), 5 x i32 and 5 x f32 of the step's row, 3 x {x, y, z} (the first = where the step ends). Handler -> boss vt+0x78 (8214B888); dropped until the boss's start scene has ended (82172ED8). added 2026-12-23 (request: 'I noticed that enemys are not all in the game and bosses'); the offline server's 823BF958 builds it, header as 1109"
+  },
+  {
+   "id": "boss-magas-move",
+   "server": "game",
+   "dir": "S2C",
+   "cmd": "1110",
+   "name": "BossMagasMove",
+   "size": 148,
+   "channel": 3,
+   "fields": [
+    {
+     "name": "Lid",
+     "off": 8,
+     "type": "u16",
+     "value": "0xFFFF"
+    },
+    {
+     "name": "DestType",
+     "off": 28,
+     "type": "u32be",
+     "value": "0x11300"
+    },
+    {
+     "name": "DestGid",
+     "off": 32,
+     "type": "u32",
+     "value": "arg"
+    },
+    {
+     "name": "Boss",
+     "off": 44,
+     "type": "bytes",
+     "value": "arg",
+     "len": 12
+    },
+    {
+     "name": "Body",
+     "off": 56,
+     "type": "bytes",
+     "value": "arg",
+     "len": 92
+    }
+   ],
+   "client_handler": "82172558",
+   "swap": "8220F1B8",
+   "verified": "decomp",
+   "notes": "Body from +0x38, little-endian: u32 step (under 0x14), i32 the target player's object number (-1 none), 2 x i32 more players (only the pair step), 5 x i32 and 5 x f32 of the step's row, 3 x {x, y, z} (the first = where the step ends). Handler -> boss vt+0x78 (its own +0x78); dropped until the boss's start scene has ended (82172ED8). added 2026-12-23 (request: 'I noticed that enemys are not all in the game and bosses'); the offline server's 823BF958 builds it, header as 1109"
+  },
+  {
    "id": "boss-gyaos-swarm",
    "server": "game",
    "dir": "S2C",
@@ -6127,6 +6221,382 @@
    "swap": "82213028",
    "verified": "static",
    "notes": "Another character's arts on a weapon (added 2026-12-22, for the mag partner's technics): 82213198 puts each of Count entries in the game's table of other characters' arts (*(828F878C)+0x714: 5 characters by id, 4 buttons each, 821D8148 -> 821D7E48), keyed by +0x10 (the character's +0x338: a seated partner's npc + 1, a remote player's gid), +0x34 the weapon's item id and the entry's button (+0x3C[i], 0-3); +0x40 + i x 0x28 its data, the technic tier's head and pairs as a 0A0B row carries them from +8 (82211C18 swaps both alike). +0x39 the kind (4 skill, 5 bullet, 6 technic); +0x2C the weapon's 8 link bytes, (number, level - 1) a button, from which 821D7E48 takes the entry's element, kind and level. 821E4410 reads a technic weapon's button from this table for a character that isn't the local player when online (offline it reads the game's own technic table, 823E1310). Needs +0x34 not -1, +0x10 not 0, Count 1 or more. The size is the server's (4 entries)."
+  },
+  {
+   "id": "boss-gargoil-entrance",
+   "server": "game",
+   "dir": "S2C",
+   "cmd": "110B",
+   "name": "BossGargoilEntrance",
+   "size": 116,
+   "channel": 3,
+   "fields": [
+    {
+     "name": "Lid",
+     "off": 8,
+     "type": "u16",
+     "value": "0xFFFF"
+    },
+    {
+     "name": "DestType",
+     "off": 28,
+     "type": "u32be",
+     "value": "0x11300"
+    },
+    {
+     "name": "DestGid",
+     "off": 32,
+     "type": "u32",
+     "value": "arg"
+    },
+    {
+     "name": "Boss",
+     "off": 44,
+     "type": "bytes",
+     "value": "arg",
+     "len": 12
+    },
+    {
+     "name": "Body",
+     "off": 56,
+     "type": "bytes",
+     "value": "arg",
+     "len": 60
+    }
+   ],
+   "client_handler": "821726A8",
+   "swap": "8220E938",
+   "verified": "decomp",
+   "notes": "the same body as 110A (its row says what is in it), under Dimmagolus's own number: the offline TBossSandGargoilServer's builders (823B9338 110B, 823B9450 1119, 823B95D8 111B, 823B96D0 111C, 823B98E8 111E); client handler 821726A8 (boss vt+0x80 8213DAE8, which does not read the number), the swap functions are 110A's own. added 2026-12-23 (request: 'I noticed that enemys are not all in the game and bosses')"
+  },
+  {
+   "id": "boss-gargoil-move",
+   "server": "game",
+   "dir": "S2C",
+   "cmd": "1119",
+   "name": "BossGargoilMove",
+   "size": 76,
+   "channel": 3,
+   "fields": [
+    {
+     "name": "Lid",
+     "off": 8,
+     "type": "u16",
+     "value": "0xFFFF"
+    },
+    {
+     "name": "DestType",
+     "off": 28,
+     "type": "u32be",
+     "value": "0x11300"
+    },
+    {
+     "name": "DestGid",
+     "off": 32,
+     "type": "u32",
+     "value": "arg"
+    },
+    {
+     "name": "Boss",
+     "off": 44,
+     "type": "bytes",
+     "value": "arg",
+     "len": 12
+    },
+    {
+     "name": "Body",
+     "off": 56,
+     "type": "bytes",
+     "value": "arg",
+     "len": 20
+    }
+   ],
+   "client_handler": "821726A8",
+   "swap": "8220EA20",
+   "verified": "decomp",
+   "notes": "the same body as 1114 (its row says what is in it), under Dimmagolus's own number: the offline TBossSandGargoilServer's builders (823B9338 110B, 823B9450 1119, 823B95D8 111B, 823B96D0 111C, 823B98E8 111E); client handler 821726A8 (boss vt+0x80 8213DAE8, which does not read the number), the swap functions are 1114's own. added 2026-12-23 (request: 'I noticed that enemys are not all in the game and bosses')"
+  },
+  {
+   "id": "boss-gargoil-swarm",
+   "server": "game",
+   "dir": "S2C",
+   "cmd": "111B",
+   "name": "BossGargoilSwarm",
+   "size": 236,
+   "channel": 3,
+   "fields": [
+    {
+     "name": "Lid",
+     "off": 8,
+     "type": "u16",
+     "value": "0xFFFF"
+    },
+    {
+     "name": "DestType",
+     "off": 28,
+     "type": "u32be",
+     "value": "0x11300"
+    },
+    {
+     "name": "DestGid",
+     "off": 32,
+     "type": "u32",
+     "value": "arg"
+    },
+    {
+     "name": "Boss",
+     "off": 44,
+     "type": "bytes",
+     "value": "arg",
+     "len": 12
+    },
+    {
+     "name": "Body",
+     "off": 56,
+     "type": "bytes",
+     "value": "arg",
+     "len": 180
+    }
+   ],
+   "client_handler": "821726A8",
+   "swap": "8220EF00",
+   "verified": "decomp",
+   "notes": "the same body as 1116 (its row says what is in it), under Dimmagolus's own number: the offline TBossSandGargoilServer's builders (823B9338 110B, 823B9450 1119, 823B95D8 111B, 823B96D0 111C, 823B98E8 111E); client handler 821726A8 (boss vt+0x80 8213DAE8, which does not read the number), the swap functions are 1116's own. added 2026-12-23 (request: 'I noticed that enemys are not all in the game and bosses')"
+  },
+  {
+   "id": "boss-gargoil-strikes",
+   "server": "game",
+   "dir": "S2C",
+   "cmd": "111C",
+   "name": "BossGargoilStrikes",
+   "size": 240,
+   "channel": 3,
+   "fields": [
+    {
+     "name": "Lid",
+     "off": 8,
+     "type": "u16",
+     "value": "0xFFFF"
+    },
+    {
+     "name": "DestType",
+     "off": 28,
+     "type": "u32be",
+     "value": "0x11300"
+    },
+    {
+     "name": "DestGid",
+     "off": 32,
+     "type": "u32",
+     "value": "arg"
+    },
+    {
+     "name": "Boss",
+     "off": 44,
+     "type": "bytes",
+     "value": "arg",
+     "len": 12
+    },
+    {
+     "name": "Body",
+     "off": 56,
+     "type": "bytes",
+     "value": "arg",
+     "len": 184
+    }
+   ],
+   "client_handler": "821726A8",
+   "swap": "8220F060",
+   "verified": "decomp",
+   "notes": "the same body as 1117 (its row says what is in it), under Dimmagolus's own number: the offline TBossSandGargoilServer's builders (823B9338 110B, 823B9450 1119, 823B95D8 111B, 823B96D0 111C, 823B98E8 111E); client handler 821726A8 (boss vt+0x80 8213DAE8, which does not read the number), the swap functions are 1117's own. added 2026-12-23 (request: 'I noticed that enemys are not all in the game and bosses')"
+  },
+  {
+   "id": "boss-gargoil-pair",
+   "server": "game",
+   "dir": "S2C",
+   "cmd": "111E",
+   "name": "BossGargoilPair",
+   "size": 92,
+   "channel": 3,
+   "fields": [
+    {
+     "name": "Lid",
+     "off": 8,
+     "type": "u16",
+     "value": "0xFFFF"
+    },
+    {
+     "name": "DestType",
+     "off": 28,
+     "type": "u32be",
+     "value": "0x11300"
+    },
+    {
+     "name": "DestGid",
+     "off": 32,
+     "type": "u32",
+     "value": "arg"
+    },
+    {
+     "name": "Boss",
+     "off": 44,
+     "type": "bytes",
+     "value": "arg",
+     "len": 12
+    },
+    {
+     "name": "Body",
+     "off": 56,
+     "type": "bytes",
+     "value": "arg",
+     "len": 36
+    }
+   ],
+   "client_handler": "821726A8",
+   "swap": "8220EC68",
+   "verified": "decomp",
+   "notes": "the same body as 1118 (its row says what is in it), under Dimmagolus's own number: the offline TBossSandGargoilServer's builders (823B9338 110B, 823B9450 1119, 823B95D8 111B, 823B96D0 111C, 823B98E8 111E); client handler 821726A8 (boss vt+0x80 8213DAE8, which does not read the number), the swap functions are 1118's own. added 2026-12-23 (request: 'I noticed that enemys are not all in the game and bosses')"
+  },
+  {
+   "id": "boss-gargoil-tornado",
+   "server": "game",
+   "dir": "S2C",
+   "cmd": "111D",
+   "name": "BossGargoilTornado",
+   "size": 104,
+   "channel": 3,
+   "fields": [
+    {
+     "name": "Lid",
+     "off": 8,
+     "type": "u16",
+     "value": "0xFFFF"
+    },
+    {
+     "name": "DestType",
+     "off": 28,
+     "type": "u32be",
+     "value": "0x11300"
+    },
+    {
+     "name": "DestGid",
+     "off": 32,
+     "type": "u32",
+     "value": "arg"
+    },
+    {
+     "name": "Boss",
+     "off": 44,
+     "type": "bytes",
+     "value": "arg",
+     "len": 12
+    },
+    {
+     "name": "Body",
+     "off": 56,
+     "type": "bytes",
+     "value": "arg",
+     "len": 48
+    }
+   ],
+   "client_handler": "821726A8",
+   "swap": "8220F178",
+   "verified": "decomp",
+   "notes": "Dimmagolus's tornado (step 13), which Onmagoug has not. Body from +0x38: the action, 0x14 bytes little-endian {f32 A, f32 B (seconds), f32 C, u32 seq, u16 kind 5, u16 step 13}, then the form's +0x20 (gyaos_forms step13), 0x1C bytes: +0x4C four f32, +0x5C two i32 (little-endian, swap 8220DF58), +0x64 four raw bytes. Offline builder 823B97F8 / 823B9E88; the client keeps it at boss +0x290 (8213DAE8) and makes the tornado from it (8213D7B8 -> 82142E48, ef_en_sand_d_tornade.dat). added 2026-12-23 (request: 'I noticed that enemys are not all in the game and bosses')"
+  },
+  {
+   "id": "boss-fakis1-move",
+   "server": "game",
+   "dir": "S2C",
+   "cmd": "110C",
+   "name": "BossFakis1Move",
+   "size": 76,
+   "channel": 3,
+   "fields": [
+    {
+     "name": "Lid",
+     "off": 8,
+     "type": "u16",
+     "value": "0xFFFF"
+    },
+    {
+     "name": "DestType",
+     "off": 28,
+     "type": "u32be",
+     "value": "0x11300"
+    },
+    {
+     "name": "DestGid",
+     "off": 32,
+     "type": "u32",
+     "value": "arg"
+    },
+    {
+     "name": "Boss",
+     "off": 44,
+     "type": "bytes",
+     "value": "arg",
+     "len": 12
+    },
+    {
+     "name": "Body",
+     "off": 56,
+     "type": "bytes",
+     "value": "arg",
+     "len": 20
+    }
+   ],
+   "client_handler": "821726A8",
+   "swap": "8220E590",
+   "verified": "decomp",
+   "notes": "Dulk Fakis's first form (boss table rows 6 and 7), its only message. Body from +0x38, 0x14 bytes big-endian (the receive swap turns only the header round): u32 0, u16 kind (5), u16 step (0-0x2A: 3-0xB the body, 0xC-0x12 and 0x13-0x19 the arms, 0x1A-0x1F both arms, 0x21 / 0x22 the trap, 0x23-0x25 a tentacle, 0x26-0x2A a flinch), u32 target (the player's number; for 0x23 / 0x25 the tentacle, for a flinch the part), u16 wind-up seconds, u16 end seconds, u32 extra (the arm's aim, the tentacle's place). added 2026-12-23; the offline TBossDulkFakis1Server's builder 823BAA30, sent by 823BB6A0; client handler 821726A8 (boss vt+0x80 821432A8 -> 82144448)"
+  },
+  {
+   "id": "boss-fakis2-move",
+   "server": "game",
+   "dir": "S2C",
+   "cmd": "110E",
+   "name": "BossFakis2Move",
+   "size": 72,
+   "channel": 3,
+   "fields": [
+    {
+     "name": "Lid",
+     "off": 8,
+     "type": "u16",
+     "value": "0xFFFF"
+    },
+    {
+     "name": "DestType",
+     "off": 28,
+     "type": "u32be",
+     "value": "0x11300"
+    },
+    {
+     "name": "DestGid",
+     "off": 32,
+     "type": "u32",
+     "value": "arg"
+    },
+    {
+     "name": "Boss",
+     "off": 44,
+     "type": "bytes",
+     "value": "arg",
+     "len": 12
+    },
+    {
+     "name": "Body",
+     "off": 56,
+     "type": "bytes",
+     "value": "arg",
+     "len": 16
+    }
+   ],
+   "client_handler": "821726A8",
+   "swap": "8220E590",
+   "verified": "decomp",
+   "notes": "Dulk Fakis's second form (boss table rows 8 and 9), its only message. Body from +0x38, 0x10 bytes big-endian (the receive swap turns only the header round): u32 0, u16 kind (5), u16 step (0-0x3E: 1-0x12 on the ground, 0x14-0x19 the chase, 0x1E-0x2C turned away, 0x2E the tail, 0x2F the return, 0x30-0x33 mode changes, 0x3E a pause), u32 the target's player number (-1 none), u8 the step's seconds, u8 the cooldown's seconds, u16 extra (degrees of a turn, length of a dash, angle of the return). added 2026-12-23; the offline TBossDulkFakis2Server's builder 823C0DF8, sent by 823C0FD0; client handler 821726A8 (boss vt+0x80 821530E8 -> 821546A0 -> 821537B0)"
   }
  ]
 }

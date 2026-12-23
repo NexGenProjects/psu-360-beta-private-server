@@ -56,6 +56,7 @@ namespace MissionImporter
                 var ours = imported.Where(m => Ours(m, first) || Again(m)).ToList();
                 Console.WriteLine((dry ? "would take out " : "taking out ") + ours.Count + " " + tag + " missions an earlier run saved");
                 foreach (var m in ours) Console.WriteLine("  " + m.Name + " (counter " + (m.NewCounter.Use ? m.NewCounter.Number : m.Counter) + ")");      // which ones, by name (added 2026-12-22)
+                var off = new HashSet<string>(ours.Where(m => !m.Enabled).Select(m => m.Name), StringComparer.OrdinalIgnoreCase);      // switched off in the Level Editor: they stay off (added 2026-12-23)
                 if (!dry) foreach (var m in ours) Retry(() => MissionData.Delete(m.Name), m.Name);
                 imported = imported.Where(m => !Ours(m, first) && !Again(m)).ToList();
 
@@ -118,7 +119,15 @@ namespace MissionImporter
                         {
                             var grp = new EnemyGroup { Id = S(g, "id"), Block = bn, X = F(g, "x"), Y = F(g, "y"), Z = F(g, "z"), Facing = F(g, "facing"), Wake = F(g, "wake"), Walk = F(g, "walk"),
                                 Sequencing = g.TryGetValue("waves", out var w) && w is bool wb && wb, SequenceMode = SequencingMode.Waves };
-                            foreach (object[] row in L(g, "rows").Cast<object[]>()) grp.Enemies.Add(new EnemyKind { Enemy = (string)row[0], Count = Convert.ToInt32(row[1]) });
+                            foreach (object[] row in L(g, "rows").Cast<object[]>())
+                            {
+                                var e = new EnemyKind { Enemy = (string)row[0], Count = Convert.ToInt32(row[1]) };
+                                if (row.Length > 2 && row[2] is Dictionary<string, object> x)      // its element, level offset and Same wave (added 2026-12-23)
+                                {
+                                    e.Element = S(x, "element"); e.Level = x.ContainsKey("level") ? I(x, "level") : 0; e.With = x.TryGetValue("with", out var wi) && wi is bool wb2 && wb2;
+                                }
+                                grp.Enemies.Add(e);
+                            }
                             m.Enemies.Add(grp);
                         }
                         var models = MissionData.BoxModels(map).Where(x => x != 0 && x < 30).DefaultIfEmpty(10).ToArray();
@@ -158,7 +167,9 @@ namespace MissionImporter
                         if (!fixedCounter && i % per == 0) throw new Exception("the mission that brings counter " + counter + " was left out; fix it first (" + m.Name + ")");
                         continue;
                     }
+                    m.Enabled = !off.Contains(m.Name);      // only as it is saved: the checks count an enabled mission's counter
                     if (!dry) Retry(() => MissionData.Save(m, null), m.Name);
+                    m.Enabled = true;
                     done.Add(m);
                     saved++;
                 }

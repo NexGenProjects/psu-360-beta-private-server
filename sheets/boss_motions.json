@@ -1,6 +1,6 @@
 {
  "sheet": "boss_motions",
- "about": "Each boss's motion lists per part (0 head, 1 body, 2 tail), from its Think*.ynr: steps [start second, motion number]. A move names one list per part; the offline server (823B5630) merges them by time into the action's 10 slots {time, part, motion}.",
+ "about": "Each boss's motion lists per part (0 head, 1 body, 2 tail, 3 the air attacks of step 15, sent as part 1: added 2026-12-23), from its Think*.ynr: steps [start second, motion number]. A move names one list per part; the offline server (823B5630) merges them by time into the action's 10 slots {time, part, motion}.",
  "columns": [
   "id",
   "boss",
@@ -9,6 +9,474 @@
   "steps"
  ],
  "rows": [
+  {
+   "id": "de-ragnus-head-1",
+   "boss": "de-ragnus",
+   "part": 0,
+   "index": 1,
+   "steps": [
+    [
+     0.0,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-head-2",
+   "boss": "de-ragnus",
+   "part": 0,
+   "index": 2,
+   "steps": [
+    [
+     0.0,
+     5
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-head-3",
+   "boss": "de-ragnus",
+   "part": 0,
+   "index": 3,
+   "steps": [
+    [
+     0.0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-head-4",
+   "boss": "de-ragnus",
+   "part": 0,
+   "index": 4,
+   "steps": [
+    [
+     0.0,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-head-5",
+   "boss": "de-ragnus",
+   "part": 0,
+   "index": 5,
+   "steps": [
+    [
+     0.0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-head-6",
+   "boss": "de-ragnus",
+   "part": 0,
+   "index": 6,
+   "steps": [
+    [
+     0.0,
+     6
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-head-7",
+   "boss": "de-ragnus",
+   "part": 0,
+   "index": 7,
+   "steps": [
+    [
+     0.0,
+     7
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-head-8",
+   "boss": "de-ragnus",
+   "part": 0,
+   "index": 8,
+   "steps": [
+    [
+     0.0,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-body-1",
+   "boss": "de-ragnus",
+   "part": 1,
+   "index": 1,
+   "steps": [
+    [
+     0.0,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-body-2",
+   "boss": "de-ragnus",
+   "part": 1,
+   "index": 2,
+   "steps": [
+    [
+     0.0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-body-3",
+   "boss": "de-ragnus",
+   "part": 1,
+   "index": 3,
+   "steps": [
+    [
+     0.0,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-body-4",
+   "boss": "de-ragnus",
+   "part": 1,
+   "index": 4,
+   "steps": [
+    [
+     0.0,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-body-5",
+   "boss": "de-ragnus",
+   "part": 1,
+   "index": 5,
+   "steps": [
+    [
+     0.0,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-body-6",
+   "boss": "de-ragnus",
+   "part": 1,
+   "index": 6,
+   "steps": [
+    [
+     0.0,
+     5
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-body-7",
+   "boss": "de-ragnus",
+   "part": 1,
+   "index": 7,
+   "steps": [
+    [
+     0.0,
+     6
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-tail-1",
+   "boss": "de-ragnus",
+   "part": 2,
+   "index": 1,
+   "steps": [
+    [
+     0.0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-tail-2",
+   "boss": "de-ragnus",
+   "part": 2,
+   "index": 2,
+   "steps": [
+    [
+     0.0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-air-1",
+   "boss": "de-ragnus",
+   "part": 3,
+   "index": 1,
+   "steps": [
+    [
+     0.0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-air-2",
+   "boss": "de-ragnus",
+   "part": 3,
+   "index": 2,
+   "steps": [
+    [
+     0.0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-air-3",
+   "boss": "de-ragnus",
+   "part": 3,
+   "index": 3,
+   "steps": [
+    [
+     0.0,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-air-4",
+   "boss": "de-ragnus",
+   "part": 3,
+   "index": 4,
+   "steps": [
+    [
+     0.0,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-head-1",
+   "boss": "zoal-goug",
+   "part": 0,
+   "index": 1,
+   "steps": [
+    [
+     0.0,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-head-2",
+   "boss": "zoal-goug",
+   "part": 0,
+   "index": 2,
+   "steps": [
+    [
+     0.0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-head-3",
+   "boss": "zoal-goug",
+   "part": 0,
+   "index": 3,
+   "steps": [
+    [
+     0.0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-head-4",
+   "boss": "zoal-goug",
+   "part": 0,
+   "index": 4,
+   "steps": [
+    [
+     0.0,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-head-5",
+   "boss": "zoal-goug",
+   "part": 0,
+   "index": 5,
+   "steps": [
+    [
+     0.0,
+     6
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-head-6",
+   "boss": "zoal-goug",
+   "part": 0,
+   "index": 6,
+   "steps": [
+    [
+     0.0,
+     7
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-body-1",
+   "boss": "zoal-goug",
+   "part": 1,
+   "index": 1,
+   "steps": [
+    [
+     0.0,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-body-2",
+   "boss": "zoal-goug",
+   "part": 1,
+   "index": 2,
+   "steps": [
+    [
+     0.0,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-body-3",
+   "boss": "zoal-goug",
+   "part": 1,
+   "index": 3,
+   "steps": [
+    [
+     0.0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-body-4",
+   "boss": "zoal-goug",
+   "part": 1,
+   "index": 4,
+   "steps": [
+    [
+     0.0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-body-5",
+   "boss": "zoal-goug",
+   "part": 1,
+   "index": 5,
+   "steps": [
+    [
+     0.0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-body-6",
+   "boss": "zoal-goug",
+   "part": 1,
+   "index": 6,
+   "steps": [
+    [
+     0.0,
+     6
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-tail-1",
+   "boss": "zoal-goug",
+   "part": 2,
+   "index": 1,
+   "steps": [
+    [
+     2.0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-tail-2",
+   "boss": "zoal-goug",
+   "part": 2,
+   "index": 2,
+   "steps": [
+    [
+     2.0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-air-1",
+   "boss": "zoal-goug",
+   "part": 3,
+   "index": 1,
+   "steps": [
+    [
+     0.0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-air-2",
+   "boss": "zoal-goug",
+   "part": 3,
+   "index": 2,
+   "steps": [
+    [
+     0.0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-air-3",
+   "boss": "zoal-goug",
+   "part": 3,
+   "index": 3,
+   "steps": [
+    [
+     0.0,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-air-4",
+   "boss": "zoal-goug",
+   "part": 3,
+   "index": 4,
+   "steps": [
+    [
+     0.0,
+     4
+    ]
+   ]
+  },
   {
    "id": "de-ragan-head-1",
    "boss": "de-ragan",
@@ -174,6 +642,270 @@
     [
      2.0,
      1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragan-air-1",
+   "boss": "de-ragan",
+   "part": 3,
+   "index": 1,
+   "steps": [
+    [
+     0.0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragan-air-2",
+   "boss": "de-ragan",
+   "part": 3,
+   "index": 2,
+   "steps": [
+    [
+     0.0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragan-air-3",
+   "boss": "de-ragan",
+   "part": 3,
+   "index": 3,
+   "steps": [
+    [
+     0.0,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "de-ragan-air-4",
+   "boss": "de-ragan",
+   "part": 3,
+   "index": 4,
+   "steps": [
+    [
+     0.0,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-head-1",
+   "boss": "bil-de-golus",
+   "part": 0,
+   "index": 1,
+   "steps": [
+    [
+     0.0,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-head-2",
+   "boss": "bil-de-golus",
+   "part": 0,
+   "index": 2,
+   "steps": [
+    [
+     0.0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-head-3",
+   "boss": "bil-de-golus",
+   "part": 0,
+   "index": 3,
+   "steps": [
+    [
+     10.0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-head-4",
+   "boss": "bil-de-golus",
+   "part": 0,
+   "index": 4,
+   "steps": [
+    [
+     0.0,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-head-5",
+   "boss": "bil-de-golus",
+   "part": 0,
+   "index": 5,
+   "steps": [
+    [
+     0.0,
+     6
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-head-6",
+   "boss": "bil-de-golus",
+   "part": 0,
+   "index": 6,
+   "steps": [
+    [
+     0.0,
+     7
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-body-1",
+   "boss": "bil-de-golus",
+   "part": 1,
+   "index": 1,
+   "steps": [
+    [
+     0.0,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-body-2",
+   "boss": "bil-de-golus",
+   "part": 1,
+   "index": 2,
+   "steps": [
+    [
+     0.0,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-body-3",
+   "boss": "bil-de-golus",
+   "part": 1,
+   "index": 3,
+   "steps": [
+    [
+     0.0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-body-4",
+   "boss": "bil-de-golus",
+   "part": 1,
+   "index": 4,
+   "steps": [
+    [
+     0.0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-body-5",
+   "boss": "bil-de-golus",
+   "part": 1,
+   "index": 5,
+   "steps": [
+    [
+     10.0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-body-6",
+   "boss": "bil-de-golus",
+   "part": 1,
+   "index": 6,
+   "steps": [
+    [
+     0.0,
+     6
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-tail-1",
+   "boss": "bil-de-golus",
+   "part": 2,
+   "index": 1,
+   "steps": [
+    [
+     2.0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-tail-2",
+   "boss": "bil-de-golus",
+   "part": 2,
+   "index": 2,
+   "steps": [
+    [
+     2.0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-air-1",
+   "boss": "bil-de-golus",
+   "part": 3,
+   "index": 1,
+   "steps": [
+    [
+     0.0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-air-2",
+   "boss": "bil-de-golus",
+   "part": 3,
+   "index": 2,
+   "steps": [
+    [
+     0.0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-air-3",
+   "boss": "bil-de-golus",
+   "part": 3,
+   "index": 3,
+   "steps": [
+    [
+     0.0,
+     3
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-air-4",
+   "boss": "bil-de-golus",
+   "part": 3,
+   "index": 4,
+   "steps": [
+    [
+     0.0,
+     4
     ]
    ]
   }

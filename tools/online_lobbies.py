@@ -51,14 +51,15 @@ KEEP = EM.KEEP
 SRC = "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/%s); tools/online_lobbies.py"
 
 
-def be(typ, raw):
-    """A PC object's settings bytes in the 360's order."""
+def be(typ, raw, own=()):
+    """A PC object's settings bytes in the 360's order. own: the scenery models the map's own file carries (added 2026-12-23), kept as they are."""
     lay = LAYOUT[typ]
     out = bytearray(raw)
     if typ == 4:
         m = struct.unpack('<h', raw[0:2])[0]
-        m = SCENERY_PC.get(m, 51 if 500 <= m < 600 else m)
-        if m not in SCENERY_360:
+        if m not in own:
+            m = SCENERY_PC.get(m, 51 if 500 <= m < 600 else m)
+        if m not in SCENERY_360 and m not in own:
             return None
         raw = struct.pack('<h', m) + raw[2:]
         out = bytearray(raw)

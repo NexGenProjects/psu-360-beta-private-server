@@ -3,7 +3,7 @@ story parts and SEED-Form Purge on counter 20, the fan server's Parum routes lai
 the online game (added 2026-12-22: 'you also need to setup item drops from the missions too, do that too').
 
 usage: python -I tools/mission_drops.py <patch DATA folder> <dev folder> <out.json> [--write] [--db PSU] [--backup <dir>] [--lists a.json,b.json,c.json]
-           [--host 127.0.0.1] [--port 27017] [--force]
+           [--host 127.0.0.1] [--port 27017] [--force] [--saved [name,name]]
   <dev folder>  the game folder's dev (All Items.json, Imported Items.json): an item the beta has neither in can't drop, so a later run after more
                 items are imported picks them up
   <out.json>    every mission's rows, and what was left out and why (always written)
@@ -11,6 +11,11 @@ usage: python -I tools/mission_drops.py <patch DATA folder> <dev folder> <out.js
                 its Missions row (ownDrops true, its "drops" rows for the Level Editor, dropsBy), and its boxes' dropTable / dropType in "<db>-Boxes";
                 each collection touched is first saved as JSON under --backup (default ~/psu-work/items/drops/backup/<time>)
   --force       also a mission whose drops were set by hand in the Level Editor (ownDrops true without this tool's dropsBy)
+  --saved       (added 2026-12-23) instead of the lists: every mission in MongoDB still rolling the sheet's copies (ownDrops false; or only the
+                names given): the full game's, Portable 2 Infinity's and the server's own. Each enemy drops its own PC / AOTI row, by the enemy
+                that plays there, at each rank's level (so Bel Pannon, Go Vahra, Vanda Merha and Orga, Deljaban, SEED-Vitace and Zamvapas drop
+                their own from their levels on) and in its map's area. Its box rows stay as they are. A mission with a rate changed by hand in
+                its lists is kept (--force to replace it). A mission this tool already did is done again only when named.
 A rerun replaces only what this tool wrote: its rows (dropsBy) in the lists and in the Missions row; any row added by hand stays. The first run
 replaces the lists the server filled from sheets/enemy_drops.json and box_drops.json (they are the server's copies, made while ownDrops was false).
 The beta's own missions and the sheets are never changed. Run it again after the Level Editor's --import-missions saves these missions anew.
@@ -43,6 +48,7 @@ import patch_missions as PM     # noqa: E402  (read_pack, lvtable, the pack read
 import quests as Q              # noqa: E402  (NAMES: the enemy name list, AREAS)
 import full360_missions as FM   # noqa: E402
 import pspi_missions as P       # noqa: E402
+import mission_layouts as ML     # noqa: E402  (a mission's other layouts, added 2026-12-23)
 
 MARK = 'tools/mission_drops.py'
 ITEM_PARAM, AREA_DROP = 'aa243ddcea3dab2a7246ceb74dd12da0', '89bcb1feaa8e1fdc19fea5e454cd556b'
@@ -50,7 +56,8 @@ MESETA = '12000000'
 RANKS = ['C', 'B', 'A', 'S', 'S2']
 LISTS = ['patch_missions.json', 'free_missions.json', 'story_missions.json', 'fan_missions.json']
 # fan_missions.json (added 2026-12-22): tools/patch_missions.py --fan, the fan server's Parum counter routes laid out from the patch (counter 2)
-COUNTERS = {'patch_missions.json': range(500, 600), 'free_missions.json': range(600, 700), 'story_missions.json': range(20, 21), 'fan_missions.json': range(2, 3)}
+# the counters they were imported on, and where those stand since 2026-12-22 (counters.json moved_to; the saved missions name these)
+COUNTERS = {'patch_missions.json': [*range(500, 600), 326, 327], 'free_missions.json': [*range(600, 700), *range(320, 326)], 'story_missions.json': [20], 'fan_missions.json': [2, 322]}
 # the AOTI maps' area files (PSUC.exe 0x8CAB6C: area, map number // 1000 % 10, file index)
 AOTI_AREA = {(6, 5): 0x10, (7, 5): 0x11, (9, 5): 0x12, (9, 6): 0x13, (12, 5): 0x14, (12, 6): 0x15, (12, 7): 0x16, (12, 8): 0x17,
              (15, 5): 0x18, (17, 5): 0x19, (18, 5): 0x1A, (21, 3): 0x1B}
@@ -61,7 +68,18 @@ ENEMY_HOW = ("Each defeated enemy rolls once, as the online game did (PC patch i
 # spots keep their drops. SEED-Venas (pc_enemy_rows.json row 113) is played by the beta's SEED-Orachio (kind 78, no PC row) since 2026-12-22,
 # by seed-vance (kind 48) before; Jaggo Amure (the beta's own, kind 64, no PC row) by bul-buna before 0.6.370 (pc_enemy_rows.json names
 # JaggoAmure 'was bul-buna'; added 2026-12-22)
-DROPS_AS = {'seedorachio': 'seed-vance', 'jaggo-amure': 'bul-buna'}
+# an enemy whose row looks like its stand-in drops by its own kind in the PC's table (sheets/stand_ins.json pc_kind); one the PC lacks, as its
+# stand-in (added 2026-12-23)
+def own_kinds():
+    p = os.path.join(HERE, '..', 'sheets', 'stand_ins.json')
+    rows = json.load(open(p, encoding='utf-8'))['rows'] if os.path.exists(p) else []
+    slug = lambda n: re.sub(r'(?<=[a-z0-9])(?=[A-Z])', '-', n).lower()
+    return {slug(r['name']): r['pc_kind'] for r in rows if r['pc_kind']}, {slug(r['name']): r['stand_in'] for r in rows if not r['pc_kind']}
+
+
+OWN_KIND, LIKE = own_kinds()
+DROPS_AS = {**LIKE, 'seedorachio': 'seed-vance', 'jaggo-amure': 'bul-buna',
+            'jaggo-sonichi': 'jaggo', 'jaggo-acte': 'jaggo', 'rappy-amure': 'rappy', 'rappy-noel': 'rappy', 'rappy-paska': 'rappy', 'rappy-latan': 'rappy'}      # the season Rappies, no PC row (added 2026-12-23)
 BOX_HOW = "A broken box rolls its list's entry once, as the online game did (PC patch itemObjectDrop): percent is this item's chance, and what's left of 100 drops nothing."
 
 
@@ -349,6 +367,86 @@ def kind_of(row, level, lv):
     return i, pickn['name']
 
 
+def saved_missions(T, mg, db, saved, only, names, aoti, enemies, lv, notes, left_items, force):
+    """--saved (added 2026-12-23): the missions with the sheet's copies, as main()'s results, enemy rows only."""
+    sheet = json.load(open(os.path.join(HERE, '..', 'sheets', 'enemy_drops.json'), encoding='utf-8'))
+    known = {(r['enemy'], int(r['roll']), r['item'], round(float(r['percent']), 2), int(r['amount'])) for k in ('rows', 'beta_rows') for r in sheet.get(k, [])}
+    known |= {(e, int(roll), c, round(float(p), 2), int(n)) for e, roll, c, p, n in (r.split('|') for r in sheet.get('former', []))}
+    have = mg.collections(db + '-Drops')
+    out = []
+    for name, doc in sorted(saved.items()):
+        if (doc.get('ownDrops') and not (name in only and doc.get('dropsBy') == MARK)) or (only and name not in only) or not doc.get('ranks'):
+            continue
+        maps = {b['block']: b['map'] for b in mg.find(db + '-Missions', name + ' - Blocks')}
+        order = sorted(maps)
+        afiles, last = {}, None
+        for bn in order:
+            m = re.match(r'xf_[a-z]+_([a-z]{2})(\d{4})', maps[bn])
+            af = area_file(Q.AREAS.index(m.group(1)), int(m.group(2))) if m and m.group(1) in Q.AREAS else None
+            last = afiles[bn] = af if af is not None else last          # a boss arena keeps the last area's list
+        first = next((afiles[bn] for bn in order if afiles[bn] is not None), None)
+        by_id = collections.defaultdict(collections.Counter)            # enemy id -> {area file: count}
+        for g in mg.find(db + '-Missions', name + ' - Enemies'):
+            for w in (g.get('waves') or [{'enemies': g.get('enemies', [])}]):
+                for e in w.get('enemies', []):
+                    af = afiles.get(g.get('block'))
+                    by_id[e['enemy']][first if af is None else af] += int(e.get('count', 1))
+        rows, ed_rows, edited = {}, [], 0
+        for r in doc['ranks']:
+            rank, level = r['rank'], int(r.get('enemyLevel') or 1)
+            mid, docs = slug(name) + '-' + rank.lower(), []
+            old = mg.find(db + '-Drops', drop_list(name, rank)) if drop_list(name, rank) in have else []
+            edited += sum(1 for d in old if d.get('kind') == 'enemy' and d.get('dropsBy') != MARK and (d['enemy'], int(d['roll']), d['item'], round(float(d['percent']), 2), int(d['amount'])) not in known)
+            for eid in sorted(by_id):
+                e = enemies.get(eid)
+                kind = OWN_KIND.get(eid) or (kind_of(e['row'], level, lv)[0] if e else None)
+                if kind not in T.kinds and eid in DROPS_AS:
+                    kind = kind_of(enemies[DROPS_AS[eid]]['row'], level, lv)[0]
+                if kind not in T.kinds:
+                    notes['%s: no PC drop row, left out' % eid] += 1
+                    continue
+                if e and kind != e['kind'] and eid not in DROPS_AS and eid not in OWN_KIND:
+                    notes['ranks where %s drops as its form, kind %d' % (eid, kind)] += 1
+                mix, mes, n = collections.Counter(), [], sum(by_id[eid].values())
+                for af, cnt in by_id[eid].items():
+                    items, mes = enemy_drop(T, kind, level, af)
+                    for c, p in items.items():
+                        mix[aoti.get(c, c)] += p * cnt / n
+                lst = [(MESETA, 'Meseta', p, lo, hi, ':%d' % (i + 1)) for i, (p, lo, hi) in enumerate(mes)]
+                for c, p in sorted(mix.items(), key=lambda x: -x[1]):
+                    if c in names:
+                        lst.append((c, names[c], p, 1, 0, ''))
+                    else:
+                        left_items[c][eid] += 1
+                for c, nm, p, lo, hi, tail in lst:
+                    if p < 0.000005:
+                        continue
+                    d = collections.OrderedDict([('_id', '%s:%s:1:%s%s' % (mid, eid, c, tail)), ('name', nm), ('percent', round(p * 100, 4)), ('amount', lo)])
+                    if hi > lo:
+                        d['amountMax'] = hi
+                    d.update([('kind', 'enemy'), ('enemy', eid), ('roll', 1), ('item', c), ('tier', 'Common'), ('mission', mid), ('missionTitle', name + ' ' + rank),
+                              ('howItWorks', ENEMY_HOW), ('dropsBy', MARK), ('source', 'PC patch itemEnemyDrop + su_ItemAreaDrop, kind %d, level %d' % (kind, level))])
+                    docs.append(d)
+            for d in docs + [d for d in old if d.get('kind') == 'box']:
+                box = d['kind'] == 'box'
+                ed = collections.OrderedDict([('kind', d['kind']), ('from', str(d['boxType']) if box else d['enemy']), ('item', d['item']), ('name', d['name']),
+                                              ('percent', d['percent']), ('amount', d.get('amount', 1)), ('amountMax', d.get('amountMax', 0)), ('rank', rank),
+                                              ('roll', int(d['table']) if box else 1), ('table', int(d['table']) if box else 0), ('by', MARK)])
+                ed_rows.append(ed)
+            rows[rank] = docs
+        if edited and not force:
+            print('kept %s: %d rows changed by hand (--force to replace them)' % (name, edited))
+            notes['missions kept for their hand-made rows'] += 1
+            continue
+        if not any(rows.values()):
+            notes['missions with no enemy the PC table has'] += 1
+            continue
+        out.append({'name': name, 'file': 'saved', 'ranks': [(r['rank'], int(r.get('enemyLevel') or 1)) for r in doc['ranks']], 'rows': rows,
+                    'editor': ed_rows, 'boxes': [], 'doc': doc, 'enemy_only': True})
+        notes['missions'] += 1
+    return out
+
+
 FULL = {}
 
 
@@ -393,6 +491,11 @@ def main():
     packs = {}
     result = []
     json_names = set()
+    if '--saved' in a:          # (added 2026-12-23)
+        at = a.index('--saved') + 1
+        only = a[at] if at < len(a) else '--'
+        result = saved_missions(T, mg, db, saved, set() if only.startswith('--') else set(only.split(',')), names, aoti, enemies, lv, notes, left_items, force)
+        lists = []
     for path in lists:
         for m in json.load(open(path, encoding='utf-8'))['missions']:
             json_names.add(m['name'])
@@ -417,7 +520,7 @@ def main():
             full_src = {s.split(': ')[0]: s.split(': full ')[1].split() for s in src['online']['sources'] if ': full ' in s}
             # each block's area file, enemies (source rows by count) and boxes (source params)
             ids_saved = collections.Counter()
-            for g in mg.find(db + '-Missions', name + ' - Enemies'):
+            for g in mg.find(db + '-Missions', name + ' - Enemies') + ML.groups_of(mg.find(db + '-Missions', name + ML.LIST)):      # and of its other layouts (added 2026-12-23)
                 for w in (g.get('waves') or [{'enemies': g.get('enemies', [])}]):
                     for e in w.get('enemies', []):
                         ids_saved[e['enemy']] += int(e.get('count', 1))
@@ -579,7 +682,7 @@ def main():
             lst = drop_list(name, rank)
             old = back['drops'][lst]
             # the server's copies of the sheets (made while ownDrops was false) and this tool's rows go; a row added by hand stays
-            gone = [d['_id'] for d in old if d.get('dropsBy') == MARK or not doc.get('ownDrops')]
+            gone = [d['_id'] for d in old if (d.get('dropsBy') == MARK or not doc.get('ownDrops')) and not (r.get('enemy_only') and d.get('kind') != 'enemy')]
             if gone:
                 mg.delete(db + '-Drops', lst, gone)
             keep = {d['_id'] for d in old} - set(gone)

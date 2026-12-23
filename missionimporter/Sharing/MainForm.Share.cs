@@ -34,6 +34,9 @@ namespace MissionImporter
             return b;
         }
 
+        /// <summary>"Mission Explorer Online" in the File menu, the same window as the button under the mission list (added 2026-12-23).</summary>
+        ToolStripItem ShareItem(ToolStripMenuItem file) => file.DropDownItems.Add("Mission Explorer Online", null, (s, e) => ShowExplorer());
+
         readonly object shareLock = new object();
 
         PeerService StartSharing()

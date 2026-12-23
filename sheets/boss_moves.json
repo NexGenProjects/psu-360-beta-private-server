@@ -18,12 +18,3305 @@
  ],
  "rows": [
   {
+   "id": "de-ragnus-g0-1",
+   "boss": "de-ragnus",
+   "group": 0,
+   "order": 1,
+   "type": 10,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     80.0,
+     19,
+     1
+    ],
+    [
+     30.0,
+     21,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g0-2",
+   "boss": "de-ragnus",
+   "group": 0,
+   "order": 2,
+   "type": 5,
+   "target": 6,
+   "point": 0,
+   "f1": 10.0,
+   "seconds": 6.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     40.0,
+     20,
+     1
+    ],
+    [
+     1.0,
+     18,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g0-3",
+   "boss": "de-ragnus",
+   "group": 0,
+   "order": 3,
+   "type": 6,
+   "target": 6,
+   "point": 0,
+   "f1": 40.0,
+   "seconds": 5.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     40.0,
+     20,
+     1
+    ],
+    [
+     1.0,
+     18,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g0-4",
+   "boss": "de-ragnus",
+   "group": 0,
+   "order": 4,
+   "type": 7,
+   "target": 1,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 3.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     20.0,
+     1,
+     1
+    ],
+    [
+     30.0,
+     11,
+     1
+    ],
+    [
+     50.0,
+     20,
+     1
+    ],
+    [
+     1.0,
+     21,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g0-5",
+   "boss": "de-ragnus",
+   "group": 0,
+   "order": 5,
+   "type": 7,
+   "target": 1,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 3.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     20.0,
+     1,
+     1
+    ],
+    [
+     30.0,
+     20,
+     1
+    ],
+    [
+     5.0,
+     21,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g0-6",
+   "boss": "de-ragnus",
+   "group": 0,
+   "order": 6,
+   "type": 11,
+   "target": 14,
+   "point": 0,
+   "f1": 30.0,
+   "seconds": 10.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 1,
+   "conditions": [
+    [
+     30.0,
+     20,
+     1
+    ],
+    [
+     0.0,
+     22,
+     0
+    ],
+    [
+     12.0,
+     21,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g0-7",
+   "boss": "de-ragnus",
+   "group": 0,
+   "order": 7,
+   "type": 6,
+   "target": 14,
+   "point": 0,
+   "f1": 100.0,
+   "seconds": 3.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     18.0,
+     20,
+     1
+    ],
+    [
+     2.0,
+     1,
+     0
+    ],
+    [
+     5.0,
+     21,
+     0
+    ],
+    [
+     50.0,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g0-8",
+   "boss": "de-ragnus",
+   "group": 0,
+   "order": 8,
+   "type": 1,
+   "target": 15,
+   "point": 0,
+   "f1": 100.0,
+   "seconds": 6.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     40.0,
+     20,
+     1
+    ],
+    [
+     10.0,
+     1,
+     1
+    ],
+    [
+     4.0,
+     21,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g0-9",
+   "boss": "de-ragnus",
+   "group": 0,
+   "order": 9,
+   "type": 11,
+   "target": 14,
+   "point": 0,
+   "f1": 100.0,
+   "seconds": 3.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 1,
+   "conditions": [
+    [
+     70.0,
+     19,
+     1
+    ],
+    [
+     50.0,
+     20,
+     1
+    ],
+    [
+     12.0,
+     21,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g0-10",
+   "boss": "de-ragnus",
+   "group": 0,
+   "order": 10,
+   "type": 4,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 5.0,
+   "head": 6,
+   "body": 2,
+   "tail": 1,
+   "flag": 0,
+   "conditions": [
+    [
+     20.0,
+     20,
+     1
+    ],
+    [
+     6.0,
+     3,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g0-11",
+   "boss": "de-ragnus",
+   "group": 0,
+   "order": 11,
+   "type": 5,
+   "target": 6,
+   "point": 0,
+   "f1": 100.0,
+   "seconds": 6.0,
+   "head": 6,
+   "body": 1,
+   "tail": 2,
+   "flag": 0,
+   "conditions": [
+    [
+     30.0,
+     20,
+     1
+    ],
+    [
+     20.0,
+     1,
+     1
+    ],
+    [
+     1.0,
+     1,
+     0
+    ],
+    [
+     10.0,
+     6,
+     0
+    ],
+    [
+     80.0,
+     6,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g0-12",
+   "boss": "de-ragnus",
+   "group": 0,
+   "order": 12,
+   "type": 8,
+   "target": 6,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     30.0,
+     20,
+     1
+    ],
+    [
+     3.0,
+     21,
+     0
+    ],
+    [
+     15.0,
+     1,
+     1
+    ],
+    [
+     -45.0,
+     6,
+     1
+    ],
+    [
+     -165.0,
+     6,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g0-13",
+   "boss": "de-ragnus",
+   "group": 0,
+   "order": 13,
+   "type": 9,
+   "target": 6,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     40.0,
+     20,
+     1
+    ],
+    [
+     3.0,
+     21,
+     0
+    ],
+    [
+     15.0,
+     1,
+     1
+    ],
+    [
+     45.0,
+     6,
+     0
+    ],
+    [
+     165.0,
+     6,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g0-14",
+   "boss": "de-ragnus",
+   "group": 0,
+   "order": 14,
+   "type": 3,
+   "target": 6,
+   "point": 0,
+   "f1": 100.0,
+   "seconds": 6.0,
+   "head": 6,
+   "body": 1,
+   "tail": 2,
+   "flag": 0,
+   "conditions": [
+    [
+     30.0,
+     20,
+     1
+    ],
+    [
+     20.0,
+     1,
+     1
+    ],
+    [
+     5.0,
+     1,
+     0
+    ],
+    [
+     10.0,
+     6,
+     0
+    ],
+    [
+     80.0,
+     6,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g0-15",
+   "boss": "de-ragnus",
+   "group": 0,
+   "order": 15,
+   "type": 3,
+   "target": 6,
+   "point": 0,
+   "f1": 100.0,
+   "seconds": 6.0,
+   "head": 7,
+   "body": 1,
+   "tail": 1,
+   "flag": 0,
+   "conditions": [
+    [
+     30.0,
+     20,
+     1
+    ],
+    [
+     20.0,
+     1,
+     1
+    ],
+    [
+     5.0,
+     1,
+     0
+    ],
+    [
+     -10.0,
+     6,
+     1
+    ],
+    [
+     -80.0,
+     6,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g0-16",
+   "boss": "de-ragnus",
+   "group": 0,
+   "order": 16,
+   "type": 1,
+   "target": 9,
+   "point": 0,
+   "f1": 100.0,
+   "seconds": 6.0,
+   "head": 2,
+   "body": 4,
+   "tail": 2,
+   "flag": 0,
+   "conditions": [
+    [
+     8.0,
+     21,
+     0
+    ],
+    [
+     50.0,
+     3,
+     1
+    ],
+    [
+     10.0,
+     1,
+     0
+    ],
+    [
+     120.0,
+     6,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g0-17",
+   "boss": "de-ragnus",
+   "group": 0,
+   "order": 17,
+   "type": 1,
+   "target": 9,
+   "point": 0,
+   "f1": 100.0,
+   "seconds": 6.0,
+   "head": 2,
+   "body": 4,
+   "tail": 1,
+   "flag": 0,
+   "conditions": [
+    [
+     4.0,
+     21,
+     0
+    ],
+    [
+     50.0,
+     3,
+     1
+    ],
+    [
+     10.0,
+     1,
+     0
+    ],
+    [
+     -120.0,
+     6,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g0-18",
+   "boss": "de-ragnus",
+   "group": 0,
+   "order": 18,
+   "type": 0,
+   "target": 1,
+   "point": 0,
+   "f1": 100.0,
+   "seconds": 6.0,
+   "head": 7,
+   "body": 1,
+   "tail": 1,
+   "flag": 0,
+   "conditions": [
+    [
+     50.0,
+     20,
+     1
+    ],
+    [
+     20.0,
+     1,
+     1
+    ],
+    [
+     5.0,
+     1,
+     0
+    ],
+    [
+     -10.0,
+     6,
+     1
+    ],
+    [
+     -80.0,
+     6,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g0-19",
+   "boss": "de-ragnus",
+   "group": 0,
+   "order": 19,
+   "type": 7,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     60.0,
+     20,
+     1
+    ],
+    [
+     10.0,
+     1,
+     1
+    ],
+    [
+     75.0,
+     11,
+     1
+    ],
+    [
+     5.0,
+     21,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g0-20",
+   "boss": "de-ragnus",
+   "group": 0,
+   "order": 20,
+   "type": 5,
+   "target": 6,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     30.0,
+     20,
+     0
+    ],
+    [
+     2.0,
+     21,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g0-21",
+   "boss": "de-ragnus",
+   "group": 0,
+   "order": 21,
+   "type": 1,
+   "target": 11,
+   "point": 0,
+   "f1": 100.0,
+   "seconds": 6.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     60.0,
+     20,
+     0
+    ],
+    [
+     15.0,
+     21,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g0-22",
+   "boss": "de-ragnus",
+   "group": 0,
+   "order": 22,
+   "type": 3,
+   "target": 4,
+   "point": 0,
+   "f1": 100.0,
+   "seconds": 6.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     50.0,
+     20,
+     1
+    ],
+    [
+     20.0,
+     4,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g0-23",
+   "boss": "de-ragnus",
+   "group": 0,
+   "order": 23,
+   "type": 6,
+   "target": 14,
+   "point": 0,
+   "f1": 100.0,
+   "seconds": 3.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     45.0,
+     20,
+     1
+    ],
+    [
+     12.0,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g0-24",
+   "boss": "de-ragnus",
+   "group": 0,
+   "order": 24,
+   "type": 6,
+   "target": 14,
+   "point": 0,
+   "f1": 100.0,
+   "seconds": 3.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "de-ragnus-g1-1",
+   "boss": "de-ragnus",
+   "group": 1,
+   "order": 1,
+   "type": 10,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     40.0,
+     19,
+     1
+    ],
+    [
+     1.0,
+     21,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g1-2",
+   "boss": "de-ragnus",
+   "group": 1,
+   "order": 2,
+   "type": 6,
+   "target": 14,
+   "point": 0,
+   "f1": 100.0,
+   "seconds": 3.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     50.0,
+     20,
+     1
+    ],
+    [
+     40.0,
+     2,
+     1
+    ],
+    [
+     90.0,
+     13,
+     0
+    ],
+    [
+     5.0,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g1-3",
+   "boss": "de-ragnus",
+   "group": 1,
+   "order": 3,
+   "type": 7,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     10.0,
+     1,
+     1
+    ],
+    [
+     90.0,
+     6,
+     0
+    ],
+    [
+     5.0,
+     21,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g1-4",
+   "boss": "de-ragnus",
+   "group": 1,
+   "order": 4,
+   "type": 0,
+   "target": 1,
+   "point": 0,
+   "f1": 30.0,
+   "seconds": 5.0,
+   "head": 2,
+   "body": 4,
+   "tail": 2,
+   "flag": 0,
+   "conditions": [
+    [
+     15.0,
+     1,
+     0
+    ],
+    [
+     90.0,
+     9,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g1-5",
+   "boss": "de-ragnus",
+   "group": 1,
+   "order": 5,
+   "type": 0,
+   "target": 4,
+   "point": 0,
+   "f1": 30.0,
+   "seconds": 5.0,
+   "head": 2,
+   "body": 4,
+   "tail": 255,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "de-ragnus-g2-1",
+   "boss": "de-ragnus",
+   "group": 2,
+   "order": 1,
+   "type": 1,
+   "target": 2,
+   "point": 0,
+   "f1": 150.0,
+   "seconds": 4.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "de-ragnus-g3-1",
+   "boss": "de-ragnus",
+   "group": 3,
+   "order": 1,
+   "type": 7,
+   "target": 3,
+   "point": 0,
+   "f1": 100.0,
+   "seconds": 5.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     25.0,
+     20,
+     1
+    ],
+    [
+     120.0,
+     13,
+     1
+    ],
+    [
+     8.0,
+     3,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g3-2",
+   "boss": "de-ragnus",
+   "group": 3,
+   "order": 2,
+   "type": 4,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 5.0,
+   "head": 6,
+   "body": 2,
+   "tail": 1,
+   "flag": 0,
+   "conditions": [
+    [
+     20.0,
+     20,
+     1
+    ],
+    [
+     45.0,
+     13,
+     0
+    ],
+    [
+     120.0,
+     13,
+     1
+    ],
+    [
+     12.0,
+     3,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g3-3",
+   "boss": "de-ragnus",
+   "group": 3,
+   "order": 3,
+   "type": 6,
+   "target": 9,
+   "point": 0,
+   "f1": 100.0,
+   "seconds": 5.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     20.0,
+     20,
+     1
+    ],
+    [
+     12.0,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g3-4",
+   "boss": "de-ragnus",
+   "group": 3,
+   "order": 4,
+   "type": 0,
+   "target": 3,
+   "point": 0,
+   "f1": 30.0,
+   "seconds": 10.0,
+   "head": 5,
+   "body": 4,
+   "tail": 2,
+   "flag": 0,
+   "conditions": [
+    [
+     30.0,
+     20,
+     1
+    ],
+    [
+     60.0,
+     13,
+     1
+    ],
+    [
+     14.0,
+     3,
+     0
+    ],
+    [
+     12.0,
+     3,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g3-5",
+   "boss": "de-ragnus",
+   "group": 3,
+   "order": 5,
+   "type": 0,
+   "target": 3,
+   "point": 0,
+   "f1": 30.0,
+   "seconds": 10.0,
+   "head": 2,
+   "body": 2,
+   "tail": 2,
+   "flag": 0,
+   "conditions": [
+    [
+     40.0,
+     20,
+     1
+    ],
+    [
+     18.0,
+     3,
+     0
+    ],
+    [
+     12.0,
+     3,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g3-6",
+   "boss": "de-ragnus",
+   "group": 3,
+   "order": 6,
+   "type": 4,
+   "target": 2,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 5.0,
+   "head": 6,
+   "body": 2,
+   "tail": 1,
+   "flag": 0,
+   "conditions": [
+    [
+     20.0,
+     2,
+     0
+    ],
+    [
+     90.0,
+     11,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g3-7",
+   "boss": "de-ragnus",
+   "group": 3,
+   "order": 7,
+   "type": 0,
+   "target": 3,
+   "point": 0,
+   "f1": 30.0,
+   "seconds": 10.0,
+   "head": 7,
+   "body": 2,
+   "tail": 2,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "de-ragnus-g4-1",
+   "boss": "de-ragnus",
+   "group": 4,
+   "order": 1,
+   "type": 4,
+   "target": 1,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 5.0,
+   "head": 7,
+   "body": 1,
+   "tail": 1,
+   "flag": 0,
+   "conditions": [
+    [
+     10.0,
+     20,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g4-2",
+   "boss": "de-ragnus",
+   "group": 4,
+   "order": 2,
+   "type": 8,
+   "target": 1,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     20.0,
+     20,
+     1
+    ],
+    [
+     1.0,
+     21,
+     0
+    ],
+    [
+     24.0,
+     1,
+     1
+    ],
+    [
+     -45.0,
+     6,
+     1
+    ],
+    [
+     -165.0,
+     6,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g4-3",
+   "boss": "de-ragnus",
+   "group": 4,
+   "order": 3,
+   "type": 9,
+   "target": 1,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     20.0,
+     20,
+     1
+    ],
+    [
+     1.0,
+     21,
+     0
+    ],
+    [
+     24.0,
+     1,
+     1
+    ],
+    [
+     45.0,
+     6,
+     0
+    ],
+    [
+     165.0,
+     6,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g4-4",
+   "boss": "de-ragnus",
+   "group": 4,
+   "order": 4,
+   "type": 7,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     20.0,
+     20,
+     1
+    ],
+    [
+     10.0,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g4-5",
+   "boss": "de-ragnus",
+   "group": 4,
+   "order": 5,
+   "type": 6,
+   "target": 9,
+   "point": 0,
+   "f1": 100.0,
+   "seconds": 4.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     30.0,
+     20,
+     1
+    ],
+    [
+     40.0,
+     2,
+     1
+    ],
+    [
+     4.0,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g4-6",
+   "boss": "de-ragnus",
+   "group": 4,
+   "order": 6,
+   "type": 0,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 6.0,
+   "head": 3,
+   "body": 2,
+   "tail": 1,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "de-ragnus-g5-1",
+   "boss": "de-ragnus",
+   "group": 5,
+   "order": 1,
+   "type": 4,
+   "target": 6,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 5.0,
+   "head": 6,
+   "body": 2,
+   "tail": 1,
+   "flag": 0,
+   "conditions": [
+    [
+     20.0,
+     20,
+     1
+    ],
+    [
+     45.0,
+     13,
+     0
+    ],
+    [
+     150.0,
+     13,
+     1
+    ],
+    [
+     12.0,
+     3,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g5-2",
+   "boss": "de-ragnus",
+   "group": 5,
+   "order": 2,
+   "type": 8,
+   "target": 1,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     40.0,
+     20,
+     1
+    ],
+    [
+     25.0,
+     1,
+     1
+    ],
+    [
+     -45.0,
+     6,
+     1
+    ],
+    [
+     -165.0,
+     6,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g5-3",
+   "boss": "de-ragnus",
+   "group": 5,
+   "order": 3,
+   "type": 9,
+   "target": 1,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     40.0,
+     20,
+     1
+    ],
+    [
+     25.0,
+     1,
+     1
+    ],
+    [
+     45.0,
+     6,
+     0
+    ],
+    [
+     165.0,
+     6,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g5-4",
+   "boss": "de-ragnus",
+   "group": 5,
+   "order": 4,
+   "type": 7,
+   "target": 6,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     30.0,
+     20,
+     1
+    ],
+    [
+     8.0,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g5-5",
+   "boss": "de-ragnus",
+   "group": 5,
+   "order": 5,
+   "type": 0,
+   "target": 6,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 6.0,
+   "head": 6,
+   "body": 1,
+   "tail": 2,
+   "flag": 0,
+   "conditions": [
+    [
+     40.0,
+     20,
+     1
+    ],
+    [
+     20.0,
+     1,
+     1
+    ],
+    [
+     5.0,
+     1,
+     0
+    ],
+    [
+     10.0,
+     6,
+     0
+    ],
+    [
+     80.0,
+     6,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g5-6",
+   "boss": "de-ragnus",
+   "group": 5,
+   "order": 6,
+   "type": 0,
+   "target": 6,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 6.0,
+   "head": 7,
+   "body": 1,
+   "tail": 1,
+   "flag": 0,
+   "conditions": [
+    [
+     40.0,
+     20,
+     1
+    ],
+    [
+     20.0,
+     1,
+     1
+    ],
+    [
+     5.0,
+     1,
+     0
+    ],
+    [
+     -10.0,
+     6,
+     1
+    ],
+    [
+     -80.0,
+     6,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g5-7",
+   "boss": "de-ragnus",
+   "group": 5,
+   "order": 7,
+   "type": 1,
+   "target": 7,
+   "point": 0,
+   "f1": 100.0,
+   "seconds": 6.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     4.0,
+     21,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g5-8",
+   "boss": "de-ragnus",
+   "group": 5,
+   "order": 8,
+   "type": 0,
+   "target": 1,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 5.0,
+   "head": 4,
+   "body": 2,
+   "tail": 1,
+   "flag": 0,
+   "conditions": [
+    [
+     15.0,
+     1,
+     1
+    ],
+    [
+     90.0,
+     6,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g5-9",
+   "boss": "de-ragnus",
+   "group": 5,
+   "order": 9,
+   "type": 0,
+   "target": 5,
+   "point": 0,
+   "f1": 30.0,
+   "seconds": 5.0,
+   "head": 2,
+   "body": 1,
+   "tail": 1,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "de-ragnus-g6-1",
+   "boss": "de-ragnus",
+   "group": 6,
+   "order": 1,
+   "type": 8,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     55.0,
+     20,
+     1
+    ],
+    [
+     25.0,
+     1,
+     1
+    ],
+    [
+     -45.0,
+     6,
+     1
+    ],
+    [
+     -165.0,
+     6,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g6-2",
+   "boss": "de-ragnus",
+   "group": 6,
+   "order": 2,
+   "type": 9,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     55.0,
+     20,
+     1
+    ],
+    [
+     25.0,
+     1,
+     1
+    ],
+    [
+     45.0,
+     6,
+     0
+    ],
+    [
+     165.0,
+     6,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g6-3",
+   "boss": "de-ragnus",
+   "group": 6,
+   "order": 3,
+   "type": 0,
+   "target": 2,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 3.0,
+   "head": 1,
+   "body": 4,
+   "tail": 1,
+   "flag": 0,
+   "conditions": [
+    [
+     15.0,
+     2,
+     0
+    ],
+    [
+     90.0,
+     6,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g6-4",
+   "boss": "de-ragnus",
+   "group": 6,
+   "order": 4,
+   "type": 0,
+   "target": 4,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 3.0,
+   "head": 1,
+   "body": 5,
+   "tail": 255,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "de-ragnus-g7-1",
+   "boss": "de-ragnus",
+   "group": 7,
+   "order": 1,
+   "type": 6,
+   "target": 14,
+   "point": 0,
+   "f1": 100.0,
+   "seconds": 3.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 1,
+   "conditions": [
+    [
+     0.0,
+     22,
+     0
+    ],
+    [
+     0.0,
+     21,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g7-2",
+   "boss": "de-ragnus",
+   "group": 7,
+   "order": 2,
+   "type": 3,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 6.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     75.0,
+     20,
+     1
+    ],
+    [
+     35.0,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g7-3",
+   "boss": "de-ragnus",
+   "group": 7,
+   "order": 3,
+   "type": 0,
+   "target": 4,
+   "point": 0,
+   "f1": 30.0,
+   "seconds": 8.0,
+   "head": 2,
+   "body": 4,
+   "tail": 2,
+   "flag": 0,
+   "conditions": [
+    [
+     50.0,
+     20,
+     1
+    ],
+    [
+     45.0,
+     11,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g7-4",
+   "boss": "de-ragnus",
+   "group": 7,
+   "order": 4,
+   "type": 0,
+   "target": 6,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 8.0,
+   "head": 2,
+   "body": 4,
+   "tail": 1,
+   "flag": 0,
+   "conditions": [
+    [
+     5.0,
+     1,
+     0
+    ],
+    [
+     4.0,
+     21,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g7-5",
+   "boss": "de-ragnus",
+   "group": 7,
+   "order": 5,
+   "type": 0,
+   "target": 1,
+   "point": 0,
+   "f1": 30.0,
+   "seconds": 5.0,
+   "head": 6,
+   "body": 1,
+   "tail": 2,
+   "flag": 0,
+   "conditions": [
+    [
+     10.0,
+     1,
+     1
+    ],
+    [
+     90.0,
+     6,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g7-6",
+   "boss": "de-ragnus",
+   "group": 7,
+   "order": 6,
+   "type": 0,
+   "target": 4,
+   "point": 0,
+   "f1": 30.0,
+   "seconds": 5.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "de-ragnus-g8-1",
+   "boss": "de-ragnus",
+   "group": 8,
+   "order": 1,
+   "type": 5,
+   "target": 6,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 5.0,
+   "head": 3,
+   "body": 5,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     50.0,
+     20,
+     1
+    ],
+    [
+     10.0,
+     3,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g8-2",
+   "boss": "de-ragnus",
+   "group": 8,
+   "order": 2,
+   "type": 0,
+   "target": 3,
+   "point": 0,
+   "f1": 30.0,
+   "seconds": 5.0,
+   "head": 6,
+   "body": 1,
+   "tail": 2,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "de-ragnus-g9-1",
+   "boss": "de-ragnus",
+   "group": 9,
+   "order": 1,
+   "type": 5,
+   "target": 6,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 5.0,
+   "head": 3,
+   "body": 5,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     50.0,
+     20,
+     1
+    ],
+    [
+     10.0,
+     3,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g9-2",
+   "boss": "de-ragnus",
+   "group": 9,
+   "order": 2,
+   "type": 0,
+   "target": 3,
+   "point": 0,
+   "f1": 30.0,
+   "seconds": 5.0,
+   "head": 7,
+   "body": 1,
+   "tail": 1,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "de-ragnus-g10-1",
+   "boss": "de-ragnus",
+   "group": 10,
+   "order": 1,
+   "type": 11,
+   "target": 4,
+   "point": 0,
+   "f1": 30.0,
+   "seconds": 10.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 1,
+   "conditions": []
+  },
+  {
+   "id": "de-ragnus-g11-1",
+   "boss": "de-ragnus",
+   "group": 11,
+   "order": 1,
+   "type": 15,
+   "target": 4,
+   "point": 0,
+   "f1": 50.0,
+   "seconds": 3.0,
+   "head": 255,
+   "body": 2,
+   "tail": 255,
+   "flag": 1,
+   "conditions": [
+    [
+     40.0,
+     19,
+     1
+    ],
+    [
+     70.0,
+     20,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g11-2",
+   "boss": "de-ragnus",
+   "group": 11,
+   "order": 2,
+   "type": 15,
+   "target": 4,
+   "point": 0,
+   "f1": 50.0,
+   "seconds": 3.0,
+   "head": 255,
+   "body": 2,
+   "tail": 255,
+   "flag": 1,
+   "conditions": [
+    [
+     70.0,
+     19,
+     0
+    ],
+    [
+     70.0,
+     20,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g11-3",
+   "boss": "de-ragnus",
+   "group": 11,
+   "order": 3,
+   "type": 15,
+   "target": 4,
+   "point": 0,
+   "f1": 50.0,
+   "seconds": 3.0,
+   "head": 255,
+   "body": 2,
+   "tail": 255,
+   "flag": 1,
+   "conditions": []
+  },
+  {
+   "id": "de-ragnus-g12-1",
+   "boss": "de-ragnus",
+   "group": 12,
+   "order": 1,
+   "type": 13,
+   "target": 14,
+   "point": 0,
+   "f1": 100.0,
+   "seconds": 7.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     40.0,
+     19,
+     1
+    ],
+    [
+     45.0,
+     20,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g12-2",
+   "boss": "de-ragnus",
+   "group": 12,
+   "order": 2,
+   "type": 15,
+   "target": 4,
+   "point": 0,
+   "f1": 50.0,
+   "seconds": 3.0,
+   "head": 255,
+   "body": 2,
+   "tail": 255,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "de-ragnus-g13-1",
+   "boss": "de-ragnus",
+   "group": 13,
+   "order": 1,
+   "type": 13,
+   "target": 14,
+   "point": 0,
+   "f1": 100.0,
+   "seconds": 7.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     20.0,
+     20,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g13-2",
+   "boss": "de-ragnus",
+   "group": 13,
+   "order": 2,
+   "type": 15,
+   "target": 4,
+   "point": 0,
+   "f1": 50.0,
+   "seconds": 4.0,
+   "head": 255,
+   "body": 2,
+   "tail": 255,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "de-ragnus-g14-1",
+   "boss": "de-ragnus",
+   "group": 14,
+   "order": 1,
+   "type": 0,
+   "target": 3,
+   "point": 0,
+   "f1": 30.0,
+   "seconds": 6.0,
+   "head": 3,
+   "body": 1,
+   "tail": 2,
+   "flag": 0,
+   "conditions": [
+    [
+     20.0,
+     1,
+     1
+    ],
+    [
+     5.0,
+     1,
+     0
+    ],
+    [
+     10.0,
+     11,
+     0
+    ],
+    [
+     80.0,
+     11,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g14-2",
+   "boss": "de-ragnus",
+   "group": 14,
+   "order": 2,
+   "type": 1,
+   "target": 16,
+   "point": 12,
+   "f1": 50.0,
+   "seconds": 6.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "de-ragnus-g15-1",
+   "boss": "de-ragnus",
+   "group": 15,
+   "order": 1,
+   "type": 12,
+   "target": 14,
+   "point": 0,
+   "f1": 50.0,
+   "seconds": 4.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     20.0,
+     20,
+     1
+    ],
+    [
+     5.0,
+     21,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g15-2",
+   "boss": "de-ragnus",
+   "group": 15,
+   "order": 2,
+   "type": 13,
+   "target": 14,
+   "point": 0,
+   "f1": 100.0,
+   "seconds": 7.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     0.0,
+     22,
+     0
+    ],
+    [
+     7.0,
+     21,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g15-3",
+   "boss": "de-ragnus",
+   "group": 15,
+   "order": 3,
+   "type": 14,
+   "target": 16,
+   "point": 0,
+   "f1": 50.0,
+   "seconds": 4.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 1,
+   "conditions": [
+    [
+     0.0,
+     22,
+     0
+    ],
+    [
+     8.0,
+     21,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g15-4",
+   "boss": "de-ragnus",
+   "group": 15,
+   "order": 4,
+   "type": 14,
+   "target": 16,
+   "point": 0,
+   "f1": 50.0,
+   "seconds": 4.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 1,
+   "conditions": [
+    [
+     5.0,
+     21,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "de-ragnus-g15-5",
+   "boss": "de-ragnus",
+   "group": 15,
+   "order": 5,
+   "type": 13,
+   "target": 14,
+   "point": 0,
+   "f1": 100.0,
+   "seconds": 7.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "zoal-goug-g0-1",
+   "boss": "zoal-goug",
+   "group": 0,
+   "order": 1,
+   "type": 3,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 8.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     50.0,
+     19,
+     0
+    ],
+    [
+     50.0,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-g0-2",
+   "boss": "zoal-goug",
+   "group": 0,
+   "order": 2,
+   "type": 1,
+   "target": 16,
+   "point": 20,
+   "f1": 20.0,
+   "seconds": 10.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     6.0,
+     21,
+     0
+    ],
+    [
+     70.0,
+     20,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-g0-3",
+   "boss": "zoal-goug",
+   "group": 0,
+   "order": 3,
+   "type": 3,
+   "target": 6,
+   "point": 20,
+   "f1": 20.0,
+   "seconds": 10.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "zoal-goug-g1-1",
+   "boss": "zoal-goug",
+   "group": 1,
+   "order": 1,
+   "type": 11,
+   "target": 16,
+   "point": 1,
+   "f1": 50.0,
+   "seconds": 8.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 1,
+   "conditions": [
+    [
+     2.0,
+     21,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-g1-2",
+   "boss": "zoal-goug",
+   "group": 1,
+   "order": 2,
+   "type": 0,
+   "target": 4,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 6.0,
+   "head": 4,
+   "body": 255,
+   "tail": 2,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "zoal-goug-g2-1",
+   "boss": "zoal-goug",
+   "group": 2,
+   "order": 1,
+   "type": 1,
+   "target": 7,
+   "point": 0,
+   "f1": 20.0,
+   "seconds": 8.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     5.0,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-g2-2",
+   "boss": "zoal-goug",
+   "group": 2,
+   "order": 2,
+   "type": 11,
+   "target": 16,
+   "point": 1,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 1,
+   "conditions": []
+  },
+  {
+   "id": "zoal-goug-g3-1",
+   "boss": "zoal-goug",
+   "group": 3,
+   "order": 1,
+   "type": 6,
+   "target": 3,
+   "point": 0,
+   "f1": 10.0,
+   "seconds": 8.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     50.0,
+     20,
+     0
+    ],
+    [
+     10.0,
+     3,
+     0
+    ],
+    [
+     90.0,
+     13,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-g3-2",
+   "boss": "zoal-goug",
+   "group": 3,
+   "order": 2,
+   "type": 7,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     30.0,
+     20,
+     0
+    ],
+    [
+     10.0,
+     3,
+     1
+    ],
+    [
+     150.0,
+     8,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-g3-3",
+   "boss": "zoal-goug",
+   "group": 3,
+   "order": 3,
+   "type": 11,
+   "target": 16,
+   "point": 1,
+   "f1": 60.0,
+   "seconds": 10.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 1,
+   "conditions": []
+  },
+  {
+   "id": "zoal-goug-g4-1",
+   "boss": "zoal-goug",
+   "group": 4,
+   "order": 1,
+   "type": 3,
+   "target": 3,
+   "point": 0,
+   "f1": 20.0,
+   "seconds": 8.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     3.0,
+     21,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-g4-2",
+   "boss": "zoal-goug",
+   "group": 4,
+   "order": 2,
+   "type": 0,
+   "target": 6,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.5,
+   "head": 4,
+   "body": 255,
+   "tail": 1,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "zoal-goug-g5-1",
+   "boss": "zoal-goug",
+   "group": 5,
+   "order": 1,
+   "type": 0,
+   "target": 2,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 6.0,
+   "head": 1,
+   "body": 255,
+   "tail": 1,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "zoal-goug-g6-1",
+   "boss": "zoal-goug",
+   "group": 6,
+   "order": 1,
+   "type": 7,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 6.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 1,
+   "conditions": [
+    [
+     8.0,
+     21,
+     0
+    ],
+    [
+     12.0,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-g6-2",
+   "boss": "zoal-goug",
+   "group": 6,
+   "order": 2,
+   "type": 3,
+   "target": 6,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 6.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "zoal-goug-g7-1",
+   "boss": "zoal-goug",
+   "group": 7,
+   "order": 1,
+   "type": 0,
+   "target": 4,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 6.0,
+   "head": 5,
+   "body": 255,
+   "tail": 2,
+   "flag": 0,
+   "conditions": [
+    [
+     90.0,
+     6,
+     1
+    ],
+    [
+     15.0,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-g7-2",
+   "boss": "zoal-goug",
+   "group": 7,
+   "order": 2,
+   "type": 0,
+   "target": 4,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 6.0,
+   "head": 6,
+   "body": 255,
+   "tail": 1,
+   "flag": 0,
+   "conditions": [
+    [
+     -90.0,
+     6,
+     1
+    ],
+    [
+     15.0,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-g7-3",
+   "boss": "zoal-goug",
+   "group": 7,
+   "order": 3,
+   "type": 9,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     35.0,
+     20,
+     1
+    ],
+    [
+     20.0,
+     1,
+     1
+    ],
+    [
+     30.0,
+     6,
+     0
+    ],
+    [
+     150.0,
+     6,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-g7-4",
+   "boss": "zoal-goug",
+   "group": 7,
+   "order": 4,
+   "type": 8,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     45.0,
+     20,
+     1
+    ],
+    [
+     20.0,
+     1,
+     1
+    ],
+    [
+     -30.0,
+     6,
+     1
+    ],
+    [
+     -150.0,
+     6,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-g7-5",
+   "boss": "zoal-goug",
+   "group": 7,
+   "order": 5,
+   "type": 4,
+   "target": 4,
+   "point": 0,
+   "f1": 60.0,
+   "seconds": 6.0,
+   "head": 255,
+   "body": 1,
+   "tail": 255,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "zoal-goug-g8-1",
+   "boss": "zoal-goug",
+   "group": 8,
+   "order": 1,
+   "type": 9,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     25.0,
+     20,
+     1
+    ],
+    [
+     20.0,
+     1,
+     1
+    ],
+    [
+     30.0,
+     6,
+     0
+    ],
+    [
+     150.0,
+     6,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-g8-2",
+   "boss": "zoal-goug",
+   "group": 8,
+   "order": 2,
+   "type": 3,
+   "target": 6,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 8.0,
+   "head": 4,
+   "body": 1,
+   "tail": 2,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "zoal-goug-g9-1",
+   "boss": "zoal-goug",
+   "group": 9,
+   "order": 1,
+   "type": 8,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     25.0,
+     20,
+     1
+    ],
+    [
+     20.0,
+     1,
+     1
+    ],
+    [
+     -30.0,
+     6,
+     1
+    ],
+    [
+     -150.0,
+     6,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-g9-2",
+   "boss": "zoal-goug",
+   "group": 9,
+   "order": 2,
+   "type": 3,
+   "target": 6,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 8.0,
+   "head": 4,
+   "body": 1,
+   "tail": 1,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "zoal-goug-g10-1",
+   "boss": "zoal-goug",
+   "group": 10,
+   "order": 1,
+   "type": 7,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     15.0,
+     8,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-g10-2",
+   "boss": "zoal-goug",
+   "group": 10,
+   "order": 2,
+   "type": 5,
+   "target": 11,
+   "point": 0,
+   "f1": 60.0,
+   "seconds": 10.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 1,
+   "conditions": []
+  },
+  {
+   "id": "zoal-goug-g11-1",
+   "boss": "zoal-goug",
+   "group": 11,
+   "order": 1,
+   "type": 15,
+   "target": 6,
+   "point": 4,
+   "f1": 0.0,
+   "seconds": 7.0,
+   "head": 255,
+   "body": 3,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     2.0,
+     18,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-g11-2",
+   "boss": "zoal-goug",
+   "group": 11,
+   "order": 2,
+   "type": 15,
+   "target": 6,
+   "point": 1,
+   "f1": 0.0,
+   "seconds": 7.0,
+   "head": 255,
+   "body": 3,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     5.0,
+     18,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-g11-3",
+   "boss": "zoal-goug",
+   "group": 11,
+   "order": 3,
+   "type": 15,
+   "target": 6,
+   "point": 1,
+   "f1": 0.0,
+   "seconds": 7.0,
+   "head": 255,
+   "body": 3,
+   "tail": 255,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "zoal-goug-g12-1",
+   "boss": "zoal-goug",
+   "group": 12,
+   "order": 1,
+   "type": 15,
+   "target": 6,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 7.0,
+   "head": 255,
+   "body": 2,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     0.0,
+     22,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-g12-2",
+   "boss": "zoal-goug",
+   "group": 12,
+   "order": 2,
+   "type": 15,
+   "target": 6,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 7.0,
+   "head": 255,
+   "body": 2,
+   "tail": 255,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "zoal-goug-g13-1",
+   "boss": "zoal-goug",
+   "group": 13,
+   "order": 1,
+   "type": 15,
+   "target": 6,
+   "point": 12,
+   "f1": 60.0,
+   "seconds": 7.0,
+   "head": 255,
+   "body": 3,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     5.0,
+     21,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-g13-2",
+   "boss": "zoal-goug",
+   "group": 13,
+   "order": 2,
+   "type": 15,
+   "target": 6,
+   "point": 1,
+   "f1": 60.0,
+   "seconds": 7.0,
+   "head": 255,
+   "body": 2,
+   "tail": 255,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "zoal-goug-g14-1",
+   "boss": "zoal-goug",
+   "group": 14,
+   "order": 1,
+   "type": 0,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.5,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 1,
+   "conditions": []
+  },
+  {
+   "id": "zoal-goug-g15-1",
+   "boss": "zoal-goug",
+   "group": 15,
+   "order": 1,
+   "type": 14,
+   "target": 11,
+   "point": 0,
+   "f1": 60.0,
+   "seconds": 7.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     8.0,
+     21,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-g15-2",
+   "boss": "zoal-goug",
+   "group": 15,
+   "order": 2,
+   "type": 14,
+   "target": 11,
+   "point": 0,
+   "f1": 60.0,
+   "seconds": 7.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     6.0,
+     21,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-g15-3",
+   "boss": "zoal-goug",
+   "group": 15,
+   "order": 3,
+   "type": 13,
+   "target": 16,
+   "point": 7,
+   "f1": 60.0,
+   "seconds": 7.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     5.0,
+     21,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-g15-4",
+   "boss": "zoal-goug",
+   "group": 15,
+   "order": 4,
+   "type": 13,
+   "target": 16,
+   "point": 7,
+   "f1": 60.0,
+   "seconds": 7.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     4.0,
+     21,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-g15-5",
+   "boss": "zoal-goug",
+   "group": 15,
+   "order": 5,
+   "type": 13,
+   "target": 16,
+   "point": 12,
+   "f1": 60.0,
+   "seconds": 7.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     3.0,
+     21,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-g15-6",
+   "boss": "zoal-goug",
+   "group": 15,
+   "order": 6,
+   "type": 13,
+   "target": 16,
+   "point": 12,
+   "f1": 60.0,
+   "seconds": 7.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     2.0,
+     21,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-g15-7",
+   "boss": "zoal-goug",
+   "group": 15,
+   "order": 7,
+   "type": 13,
+   "target": 14,
+   "point": 0,
+   "f1": 60.0,
+   "seconds": 7.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     1.0,
+     21,
+     2
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-g15-8",
+   "boss": "zoal-goug",
+   "group": 15,
+   "order": 8,
+   "type": 14,
+   "target": 15,
+   "point": 0,
+   "f1": 60.0,
+   "seconds": 7.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "zoal-goug-g16-1",
+   "boss": "zoal-goug",
+   "group": 16,
+   "order": 1,
+   "type": 15,
+   "target": 6,
+   "point": 4,
+   "f1": 0.0,
+   "seconds": 7.0,
+   "head": 255,
+   "body": 2,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     0.0,
+     22,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "zoal-goug-g16-2",
+   "boss": "zoal-goug",
+   "group": 16,
+   "order": 2,
+   "type": 15,
+   "target": 6,
+   "point": 1,
+   "f1": 0.0,
+   "seconds": 7.0,
+   "head": 255,
+   "body": 2,
+   "tail": 255,
+   "flag": 0,
+   "conditions": []
+  },
+  {
    "id": "de-ragan-g0-1",
    "boss": "de-ragan",
    "group": 0,
    "order": 1,
    "type": 10,
    "target": 3,
+   "point": 0,
    "f1": 0.0,
    "seconds": 0.0,
    "head": 255,
@@ -50,6 +3343,7 @@
    "order": 2,
    "type": 0,
    "target": 1,
+   "point": 0,
    "f1": 0.0,
    "seconds": 6.0,
    "head": 4,
@@ -96,6 +3390,7 @@
    "order": 3,
    "type": 0,
    "target": 1,
+   "point": 0,
    "f1": 0.0,
    "seconds": 6.0,
    "head": 6,
@@ -132,6 +3427,7 @@
    "order": 4,
    "type": 0,
    "target": 1,
+   "point": 0,
    "f1": 0.0,
    "seconds": 6.0,
    "head": 5,
@@ -178,6 +3474,7 @@
    "order": 5,
    "type": 8,
    "target": 3,
+   "point": 0,
    "f1": 0.0,
    "seconds": 0.0,
    "head": 255,
@@ -219,6 +3516,7 @@
    "order": 6,
    "type": 9,
    "target": 3,
+   "point": 0,
    "f1": 0.0,
    "seconds": 0.0,
    "head": 255,
@@ -260,6 +3558,7 @@
    "order": 7,
    "type": 7,
    "target": 3,
+   "point": 0,
    "f1": 0.0,
    "seconds": 0.0,
    "head": 255,
@@ -291,6 +3590,7 @@
    "order": 8,
    "type": 2,
    "target": 1,
+   "point": 0,
    "f1": 150.0,
    "seconds": 4.0,
    "head": 255,
@@ -322,6 +3622,7 @@
    "order": 9,
    "type": 6,
    "target": 2,
+   "point": 0,
    "f1": 30.0,
    "seconds": 6.0,
    "head": 255,
@@ -353,6 +3654,7 @@
    "order": 10,
    "type": 11,
    "target": 14,
+   "point": 0,
    "f1": 60.0,
    "seconds": 10.0,
    "head": 255,
@@ -379,6 +3681,7 @@
    "order": 11,
    "type": 1,
    "target": 1,
+   "point": 0,
    "f1": 30.0,
    "seconds": 6.0,
    "head": 255,
@@ -400,6 +3703,7 @@
    "order": 12,
    "type": 6,
    "target": 2,
+   "point": 0,
    "f1": 30.0,
    "seconds": 6.0,
    "head": 255,
@@ -426,6 +3730,7 @@
    "order": 13,
    "type": 3,
    "target": 2,
+   "point": 0,
    "f1": 30.0,
    "seconds": 5.0,
    "head": 255,
@@ -447,6 +3752,7 @@
    "order": 14,
    "type": 5,
    "target": 3,
+   "point": 0,
    "f1": 0.0,
    "seconds": 0.0,
    "head": 255,
@@ -473,6 +3779,7 @@
    "order": 15,
    "type": 1,
    "target": 17,
+   "point": 0,
    "f1": 30.0,
    "seconds": 6.0,
    "head": 255,
@@ -488,6 +3795,7 @@
    "order": 1,
    "type": 0,
    "target": 1,
+   "point": 0,
    "f1": 0.0,
    "seconds": 6.0,
    "head": 4,
@@ -503,6 +3811,7 @@
    "order": 1,
    "type": 7,
    "target": 3,
+   "point": 0,
    "f1": 0.0,
    "seconds": 0.0,
    "head": 255,
@@ -529,6 +3838,7 @@
    "order": 2,
    "type": 0,
    "target": 1,
+   "point": 0,
    "f1": 0.0,
    "seconds": 6.0,
    "head": 4,
@@ -560,6 +3870,7 @@
    "order": 3,
    "type": 11,
    "target": 9,
+   "point": 0,
    "f1": 30.0,
    "seconds": 3.0,
    "head": 255,
@@ -586,6 +3897,7 @@
    "order": 4,
    "type": 0,
    "target": 3,
+   "point": 0,
    "f1": 0.0,
    "seconds": 6.0,
    "head": 4,
@@ -617,6 +3929,7 @@
    "order": 5,
    "type": 0,
    "target": 3,
+   "point": 0,
    "f1": 0.0,
    "seconds": 6.0,
    "head": 6,
@@ -653,6 +3966,7 @@
    "order": 6,
    "type": 0,
    "target": 3,
+   "point": 0,
    "f1": 0.0,
    "seconds": 6.0,
    "head": 5,
@@ -689,6 +4003,7 @@
    "order": 7,
    "type": 5,
    "target": 3,
+   "point": 0,
    "f1": 0.0,
    "seconds": 0.0,
    "head": 255,
@@ -704,6 +4019,7 @@
    "order": 1,
    "type": 7,
    "target": 3,
+   "point": 0,
    "f1": 0.0,
    "seconds": 0.0,
    "head": 255,
@@ -730,6 +4046,7 @@
    "order": 2,
    "type": 0,
    "target": 3,
+   "point": 0,
    "f1": 0.0,
    "seconds": 6.0,
    "head": 4,
@@ -761,6 +4078,7 @@
    "order": 3,
    "type": 0,
    "target": 3,
+   "point": 0,
    "f1": 0.0,
    "seconds": 6.0,
    "head": 6,
@@ -797,6 +4115,7 @@
    "order": 4,
    "type": 0,
    "target": 3,
+   "point": 0,
    "f1": 0.0,
    "seconds": 6.0,
    "head": 5,
@@ -833,6 +4152,7 @@
    "order": 5,
    "type": 0,
    "target": 3,
+   "point": 0,
    "f1": 0.0,
    "seconds": 1.0,
    "head": 255,
@@ -848,6 +4168,7 @@
    "order": 1,
    "type": 10,
    "target": 3,
+   "point": 0,
    "f1": 0.0,
    "seconds": 0.0,
    "head": 255,
@@ -874,6 +4195,7 @@
    "order": 2,
    "type": 11,
    "target": 14,
+   "point": 0,
    "f1": 60.0,
    "seconds": 10.0,
    "head": 255,
@@ -895,6 +4217,7 @@
    "order": 3,
    "type": 0,
    "target": 4,
+   "point": 0,
    "f1": 0.0,
    "seconds": 0.5,
    "head": 255,
@@ -910,6 +4233,7 @@
    "order": 1,
    "type": 3,
    "target": 2,
+   "point": 0,
    "f1": 150.0,
    "seconds": 4.0,
    "head": 255,
@@ -931,6 +4255,7 @@
    "order": 2,
    "type": 0,
    "target": 4,
+   "point": 0,
    "f1": 0.0,
    "seconds": 6.0,
    "head": 4,
@@ -946,6 +4271,7 @@
    "order": 1,
    "type": 5,
    "target": 3,
+   "point": 0,
    "f1": 0.0,
    "seconds": 0.0,
    "head": 255,
@@ -967,6 +4293,7 @@
    "order": 2,
    "type": 0,
    "target": 3,
+   "point": 0,
    "f1": 0.0,
    "seconds": 0.5,
    "head": 255,
@@ -982,6 +4309,7 @@
    "order": 1,
    "type": 6,
    "target": 7,
+   "point": 0,
    "f1": 30.0,
    "seconds": 6.0,
    "head": 255,
@@ -1008,6 +4336,7 @@
    "order": 2,
    "type": 0,
    "target": 1,
+   "point": 0,
    "f1": 0.0,
    "seconds": 6.0,
    "head": 4,
@@ -1023,6 +4352,7 @@
    "order": 1,
    "type": 9,
    "target": 3,
+   "point": 0,
    "f1": 0.0,
    "seconds": 0.0,
    "head": 255,
@@ -1059,6 +4389,7 @@
    "order": 2,
    "type": 0,
    "target": 1,
+   "point": 0,
    "f1": 0.0,
    "seconds": 6.0,
    "head": 4,
@@ -1074,6 +4405,7 @@
    "order": 1,
    "type": 8,
    "target": 3,
+   "point": 0,
    "f1": 0.0,
    "seconds": 0.0,
    "head": 255,
@@ -1110,6 +4442,7 @@
    "order": 2,
    "type": 0,
    "target": 1,
+   "point": 0,
    "f1": 0.0,
    "seconds": 6.0,
    "head": 4,
@@ -1125,6 +4458,7 @@
    "order": 1,
    "type": 7,
    "target": 3,
+   "point": 0,
    "f1": 0.0,
    "seconds": 0.0,
    "head": 255,
@@ -1146,6 +4480,7 @@
    "order": 2,
    "type": 6,
    "target": 11,
+   "point": 0,
    "f1": 60.0,
    "seconds": 10.0,
    "head": 255,
@@ -1161,6 +4496,7 @@
    "order": 1,
    "type": 16,
    "target": 3,
+   "point": 0,
    "f1": 0.0,
    "seconds": 0.0,
    "head": 255,
@@ -1182,6 +4518,7 @@
    "order": 2,
    "type": 15,
    "target": 2,
+   "point": 0,
    "f1": 0.0,
    "seconds": 10.0,
    "head": 255,
@@ -1208,6 +4545,7 @@
    "order": 3,
    "type": 15,
    "target": 2,
+   "point": 0,
    "f1": 0.0,
    "seconds": 10.0,
    "head": 255,
@@ -1239,6 +4577,7 @@
    "order": 4,
    "type": 15,
    "target": 2,
+   "point": 0,
    "f1": 0.0,
    "seconds": 2.0,
    "head": 255,
@@ -1254,6 +4593,7 @@
    "order": 1,
    "type": 15,
    "target": 3,
+   "point": 0,
    "f1": 0.0,
    "seconds": 10.0,
    "head": 255,
@@ -1280,6 +4620,7 @@
    "order": 2,
    "type": 15,
    "target": 2,
+   "point": 0,
    "f1": 0.0,
    "seconds": 10.0,
    "head": 255,
@@ -1311,6 +4652,7 @@
    "order": 3,
    "type": 15,
    "target": 2,
+   "point": 0,
    "f1": 0.0,
    "seconds": 2.0,
    "head": 255,
@@ -1326,6 +4668,7 @@
    "order": 1,
    "type": 13,
    "target": 2,
+   "point": 0,
    "f1": 60.0,
    "seconds": 8.0,
    "head": 255,
@@ -1347,6 +4690,7 @@
    "order": 2,
    "type": 14,
    "target": 11,
+   "point": 0,
    "f1": 60.0,
    "seconds": 8.0,
    "head": 255,
@@ -1368,6 +4712,7 @@
    "order": 3,
    "type": 15,
    "target": 2,
+   "point": 0,
    "f1": 0.0,
    "seconds": 10.0,
    "head": 255,
@@ -1394,6 +4739,7 @@
    "order": 4,
    "type": 15,
    "target": 2,
+   "point": 0,
    "f1": 0.0,
    "seconds": 10.0,
    "head": 255,
@@ -1425,6 +4771,7 @@
    "order": 5,
    "type": 15,
    "target": 2,
+   "point": 0,
    "f1": 0.0,
    "seconds": 2.0,
    "head": 255,
@@ -1440,6 +4787,7 @@
    "order": 1,
    "type": 0,
    "target": 3,
+   "point": 0,
    "f1": 0.0,
    "seconds": 0.5,
    "head": 255,
@@ -1455,6 +4803,7 @@
    "order": 1,
    "type": 14,
    "target": 11,
+   "point": 0,
    "f1": 60.0,
    "seconds": 8.0,
    "head": 255,
@@ -1476,6 +4825,7 @@
    "order": 2,
    "type": 14,
    "target": 11,
+   "point": 0,
    "f1": 60.0,
    "seconds": 8.0,
    "head": 255,
@@ -1502,6 +4852,7 @@
    "order": 3,
    "type": 13,
    "target": 14,
+   "point": 0,
    "f1": 60.0,
    "seconds": 8.0,
    "head": 255,
@@ -1517,6 +4868,7 @@
    "order": 1,
    "type": 15,
    "target": 2,
+   "point": 0,
    "f1": 0.0,
    "seconds": 4.0,
    "head": 255,
@@ -1543,6 +4895,7 @@
    "order": 2,
    "type": 15,
    "target": 2,
+   "point": 0,
    "f1": 0.0,
    "seconds": 10.0,
    "head": 255,
@@ -1574,10 +4927,1195 @@
    "order": 3,
    "type": 15,
    "target": 2,
+   "point": 0,
    "f1": 0.0,
    "seconds": 2.0,
    "head": 255,
    "body": 1,
+   "tail": 255,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "bil-de-golus-g0-1",
+   "boss": "bil-de-golus",
+   "group": 0,
+   "order": 1,
+   "type": 1,
+   "target": 3,
+   "point": 0,
+   "f1": 30.0,
+   "seconds": 6.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 1,
+   "conditions": [
+    [
+     30.0,
+     19,
+     0
+    ],
+    [
+     25.0,
+     20,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-g0-2",
+   "boss": "bil-de-golus",
+   "group": 0,
+   "order": 2,
+   "type": 11,
+   "target": 3,
+   "point": 0,
+   "f1": 60.0,
+   "seconds": 8.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 1,
+   "conditions": [
+    [
+     10.0,
+     21,
+     0
+    ],
+    [
+     35.0,
+     20,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-g0-3",
+   "boss": "bil-de-golus",
+   "group": 0,
+   "order": 3,
+   "type": 7,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 1,
+   "conditions": [
+    [
+     3.0,
+     21,
+     0
+    ],
+    [
+     25.0,
+     1,
+     1
+    ],
+    [
+     60.0,
+     20,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-g0-4",
+   "boss": "bil-de-golus",
+   "group": 0,
+   "order": 4,
+   "type": 6,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 30.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     40.0,
+     20,
+     1
+    ],
+    [
+     4.0,
+     21,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-g0-5",
+   "boss": "bil-de-golus",
+   "group": 0,
+   "order": 5,
+   "type": 6,
+   "target": 4,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 30.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "bil-de-golus-g1-1",
+   "boss": "bil-de-golus",
+   "group": 1,
+   "order": 1,
+   "type": 0,
+   "target": 1,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 6.0,
+   "head": 4,
+   "body": 1,
+   "tail": 255,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "bil-de-golus-g2-1",
+   "boss": "bil-de-golus",
+   "group": 2,
+   "order": 1,
+   "type": 7,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     5.0,
+     2,
+     1
+    ],
+    [
+     45.0,
+     12,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-g2-2",
+   "boss": "bil-de-golus",
+   "group": 2,
+   "order": 2,
+   "type": 0,
+   "target": 1,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 6.0,
+   "head": 4,
+   "body": 6,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     10.0,
+     3,
+     0
+    ],
+    [
+     15.0,
+     3,
+     1
+    ],
+    [
+     15.0,
+     13,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-g2-3",
+   "boss": "bil-de-golus",
+   "group": 2,
+   "order": 3,
+   "type": 11,
+   "target": 9,
+   "point": 0,
+   "f1": 30.0,
+   "seconds": 3.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     20.0,
+     4,
+     0
+    ],
+    [
+     30.0,
+     14,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-g2-4",
+   "boss": "bil-de-golus",
+   "group": 2,
+   "order": 4,
+   "type": 0,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 6.0,
+   "head": 4,
+   "body": 2,
+   "tail": 2,
+   "flag": 0,
+   "conditions": [
+    [
+     10.0,
+     3,
+     0
+    ],
+    [
+     50.0,
+     3,
+     1
+    ],
+    [
+     15.0,
+     13,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-g2-5",
+   "boss": "bil-de-golus",
+   "group": 2,
+   "order": 5,
+   "type": 0,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 6.0,
+   "head": 6,
+   "body": 1,
+   "tail": 1,
+   "flag": 0,
+   "conditions": [
+    [
+     10.0,
+     3,
+     0
+    ],
+    [
+     30.0,
+     3,
+     1
+    ],
+    [
+     0.0,
+     8,
+     0
+    ],
+    [
+     60.0,
+     8,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-g2-6",
+   "boss": "bil-de-golus",
+   "group": 2,
+   "order": 6,
+   "type": 0,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 6.0,
+   "head": 5,
+   "body": 1,
+   "tail": 2,
+   "flag": 0,
+   "conditions": [
+    [
+     10.0,
+     3,
+     0
+    ],
+    [
+     30.0,
+     3,
+     1
+    ],
+    [
+     0.0,
+     8,
+     1
+    ],
+    [
+     -60.0,
+     8,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-g2-7",
+   "boss": "bil-de-golus",
+   "group": 2,
+   "order": 7,
+   "type": 5,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 1,
+   "conditions": []
+  },
+  {
+   "id": "bil-de-golus-g3-1",
+   "boss": "bil-de-golus",
+   "group": 3,
+   "order": 1,
+   "type": 7,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     5.0,
+     3,
+     1
+    ],
+    [
+     30.0,
+     13,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-g3-2",
+   "boss": "bil-de-golus",
+   "group": 3,
+   "order": 2,
+   "type": 0,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 6.0,
+   "head": 4,
+   "body": 2,
+   "tail": 1,
+   "flag": 0,
+   "conditions": [
+    [
+     10.0,
+     3,
+     0
+    ],
+    [
+     50.0,
+     3,
+     1
+    ],
+    [
+     15.0,
+     13,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-g3-3",
+   "boss": "bil-de-golus",
+   "group": 3,
+   "order": 3,
+   "type": 0,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 6.0,
+   "head": 6,
+   "body": 1,
+   "tail": 1,
+   "flag": 0,
+   "conditions": [
+    [
+     10.0,
+     3,
+     0
+    ],
+    [
+     30.0,
+     3,
+     1
+    ],
+    [
+     0.0,
+     8,
+     0
+    ],
+    [
+     60.0,
+     8,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-g3-4",
+   "boss": "bil-de-golus",
+   "group": 3,
+   "order": 4,
+   "type": 0,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 6.0,
+   "head": 5,
+   "body": 1,
+   "tail": 1,
+   "flag": 0,
+   "conditions": [
+    [
+     10.0,
+     3,
+     0
+    ],
+    [
+     30.0,
+     3,
+     1
+    ],
+    [
+     0.0,
+     8,
+     1
+    ],
+    [
+     -60.0,
+     8,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-g3-5",
+   "boss": "bil-de-golus",
+   "group": 3,
+   "order": 5,
+   "type": 0,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 1.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "bil-de-golus-g4-1",
+   "boss": "bil-de-golus",
+   "group": 4,
+   "order": 1,
+   "type": 10,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 1,
+   "conditions": [
+    [
+     50.0,
+     19,
+     1
+    ],
+    [
+     50.0,
+     20,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-g4-2",
+   "boss": "bil-de-golus",
+   "group": 4,
+   "order": 2,
+   "type": 11,
+   "target": 14,
+   "point": 0,
+   "f1": 60.0,
+   "seconds": 10.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 1,
+   "conditions": [
+    [
+     15.0,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-g4-3",
+   "boss": "bil-de-golus",
+   "group": 4,
+   "order": 3,
+   "type": 0,
+   "target": 4,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.5,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 1,
+   "conditions": []
+  },
+  {
+   "id": "bil-de-golus-g5-1",
+   "boss": "bil-de-golus",
+   "group": 5,
+   "order": 1,
+   "type": 3,
+   "target": 2,
+   "point": 0,
+   "f1": 150.0,
+   "seconds": 4.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     0.0,
+     23,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-g5-2",
+   "boss": "bil-de-golus",
+   "group": 5,
+   "order": 2,
+   "type": 0,
+   "target": 4,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 6.0,
+   "head": 4,
+   "body": 1,
+   "tail": 255,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "bil-de-golus-g6-1",
+   "boss": "bil-de-golus",
+   "group": 6,
+   "order": 1,
+   "type": 9,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     55.0,
+     20,
+     1
+    ],
+    [
+     25.0,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-g6-2",
+   "boss": "bil-de-golus",
+   "group": 6,
+   "order": 2,
+   "type": 8,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     55.0,
+     20,
+     1
+    ],
+    [
+     25.0,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-g6-3",
+   "boss": "bil-de-golus",
+   "group": 6,
+   "order": 3,
+   "type": 6,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 30.0,
+   "head": 255,
+   "body": 1,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     10.0,
+     3,
+     0
+    ],
+    [
+     4.0,
+     21,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-g6-4",
+   "boss": "bil-de-golus",
+   "group": 6,
+   "order": 4,
+   "type": 0,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.5,
+   "head": 255,
+   "body": 1,
+   "tail": 255,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "bil-de-golus-g7-1",
+   "boss": "bil-de-golus",
+   "group": 7,
+   "order": 1,
+   "type": 6,
+   "target": 1,
+   "point": 0,
+   "f1": 20.0,
+   "seconds": 10.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     10.0,
+     1,
+     1
+    ],
+    [
+     55.0,
+     20,
+     1
+    ],
+    [
+     45.0,
+     11,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-g7-2",
+   "boss": "bil-de-golus",
+   "group": 7,
+   "order": 2,
+   "type": 0,
+   "target": 1,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 6.0,
+   "head": 4,
+   "body": 2,
+   "tail": 255,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "bil-de-golus-g8-1",
+   "boss": "bil-de-golus",
+   "group": 8,
+   "order": 1,
+   "type": 9,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     55.0,
+     20,
+     1
+    ],
+    [
+     10.0,
+     1,
+     1
+    ],
+    [
+     45.0,
+     6,
+     0
+    ],
+    [
+     180.0,
+     6,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-g8-2",
+   "boss": "bil-de-golus",
+   "group": 8,
+   "order": 2,
+   "type": 7,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 1,
+   "conditions": [
+    [
+     25.0,
+     1,
+     1
+    ],
+    [
+     30.0,
+     20,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-g8-3",
+   "boss": "bil-de-golus",
+   "group": 8,
+   "order": 3,
+   "type": 6,
+   "target": 1,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 30.0,
+   "head": 4,
+   "body": 1,
+   "tail": 2,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "bil-de-golus-g9-1",
+   "boss": "bil-de-golus",
+   "group": 9,
+   "order": 1,
+   "type": 8,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     55.0,
+     20,
+     1
+    ],
+    [
+     10.0,
+     1,
+     1
+    ],
+    [
+     -45.0,
+     6,
+     1
+    ],
+    [
+     -180.0,
+     6,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-g9-2",
+   "boss": "bil-de-golus",
+   "group": 9,
+   "order": 2,
+   "type": 7,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 1,
+   "conditions": [
+    [
+     25.0,
+     1,
+     1
+    ],
+    [
+     30.0,
+     20,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-g9-3",
+   "boss": "bil-de-golus",
+   "group": 9,
+   "order": 3,
+   "type": 6,
+   "target": 1,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 30.0,
+   "head": 4,
+   "body": 1,
+   "tail": 1,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "bil-de-golus-g10-1",
+   "boss": "bil-de-golus",
+   "group": 10,
+   "order": 1,
+   "type": 7,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 0.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     15.0,
+     8,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-g10-2",
+   "boss": "bil-de-golus",
+   "group": 10,
+   "order": 2,
+   "type": 6,
+   "target": 11,
+   "point": 0,
+   "f1": 60.0,
+   "seconds": 10.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "bil-de-golus-g11-1",
+   "boss": "bil-de-golus",
+   "group": 11,
+   "order": 1,
+   "type": 15,
+   "target": 6,
+   "point": 0,
+   "f1": 60.0,
+   "seconds": 7.0,
+   "head": 255,
+   "body": 4,
+   "tail": 255,
+   "flag": 1,
+   "conditions": []
+  },
+  {
+   "id": "bil-de-golus-g12-1",
+   "boss": "bil-de-golus",
+   "group": 12,
+   "order": 1,
+   "type": 15,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 10.0,
+   "head": 255,
+   "body": 4,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     20.0,
+     1,
+     1
+    ],
+    [
+     45.0,
+     11,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-g12-2",
+   "boss": "bil-de-golus",
+   "group": 12,
+   "order": 2,
+   "type": 15,
+   "target": 2,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 10.0,
+   "head": 255,
+   "body": 4,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     20.0,
+     2,
+     0
+    ],
+    [
+     100.0,
+     2,
+     1
+    ],
+    [
+     30.0,
+     12,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-g12-3",
+   "boss": "bil-de-golus",
+   "group": 12,
+   "order": 3,
+   "type": 15,
+   "target": 2,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 2.0,
+   "head": 255,
+   "body": 4,
+   "tail": 255,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "bil-de-golus-g13-1",
+   "boss": "bil-de-golus",
+   "group": 13,
+   "order": 1,
+   "type": 15,
+   "target": 6,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 2.0,
+   "head": 255,
+   "body": 4,
+   "tail": 255,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "bil-de-golus-g14-1",
+   "boss": "bil-de-golus",
+   "group": 14,
+   "order": 1,
+   "type": 0,
+   "target": 6,
+   "point": 0,
+   "f1": 20.0,
+   "seconds": 2.0,
+   "head": 255,
+   "body": 255,
+   "tail": 255,
+   "flag": 1,
+   "conditions": []
+  },
+  {
+   "id": "bil-de-golus-g15-1",
+   "boss": "bil-de-golus",
+   "group": 15,
+   "order": 1,
+   "type": 13,
+   "target": 6,
+   "point": 0,
+   "f1": 30.0,
+   "seconds": 5.0,
+   "head": 255,
+   "body": 4,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     4.0,
+     21,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-g15-2",
+   "boss": "bil-de-golus",
+   "group": 15,
+   "order": 2,
+   "type": 14,
+   "target": 3,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 4.0,
+   "head": 255,
+   "body": 4,
+   "tail": 255,
+   "flag": 0,
+   "conditions": []
+  },
+  {
+   "id": "bil-de-golus-g16-1",
+   "boss": "bil-de-golus",
+   "group": 16,
+   "order": 1,
+   "type": 15,
+   "target": 2,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 4.0,
+   "head": 255,
+   "body": 4,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     20.0,
+     1,
+     1
+    ],
+    [
+     45.0,
+     11,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-g16-2",
+   "boss": "bil-de-golus",
+   "group": 16,
+   "order": 2,
+   "type": 15,
+   "target": 2,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 10.0,
+   "head": 255,
+   "body": 4,
+   "tail": 255,
+   "flag": 0,
+   "conditions": [
+    [
+     20.0,
+     2,
+     0
+    ],
+    [
+     100.0,
+     2,
+     1
+    ],
+    [
+     30.0,
+     12,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "bil-de-golus-g16-3",
+   "boss": "bil-de-golus",
+   "group": 16,
+   "order": 3,
+   "type": 15,
+   "target": 2,
+   "point": 0,
+   "f1": 0.0,
+   "seconds": 2.0,
+   "head": 255,
+   "body": 4,
    "tail": 255,
    "flag": 0,
    "conditions": []

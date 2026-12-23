@@ -1823,6 +1823,44 @@ namespace PsuServer.Generated
         public const int BodySize = 20;
     }
 
+    /// <summary>boss-adahna-move (110F S2C, decomp). Client handler 82172558. Body from +0x38, little-endian: u32 step (under 0x11), i32 the target player's object number (-1 none), 2 x i32 more players (only the pair step), 5 x i32 and 5 x f32 of the step's row, 3 x {x, y, z} (the first = where the step ends). Handler - boss vt+0x78 (8214B888); dropped until the boss's start scene has ended (82172ED8). added 2026-12-23 (request: 'I noticed that enemys are not all in the game and bosses'); the offline server's 823BF958 builds it, header as 1109</summary>
+    public static class BossAdahnaMove
+    {
+        public const byte Category = 0x11, Sub = 0x0F, Channel = 3;
+        public const int Size = 148;
+        public static byte[] Build(uint destGid, byte[] boss, byte[] body)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(0xFFFF));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.Bytes(p, 0x2C, boss, 12);
+            W.Bytes(p, 0x38, body, 92);
+            return p;
+        }
+        public const int BossSize = 12;
+        public const int BodySize = 92;
+    }
+
+    /// <summary>boss-magas-move (1110 S2C, decomp). Client handler 82172558. Body from +0x38, little-endian: u32 step (under 0x14), i32 the target player's object number (-1 none), 2 x i32 more players (only the pair step), 5 x i32 and 5 x f32 of the step's row, 3 x {x, y, z} (the first = where the step ends). Handler - boss vt+0x78 (its own +0x78); dropped until the boss's start scene has ended (82172ED8). added 2026-12-23 (request: 'I noticed that enemys are not all in the game and bosses'); the offline server's 823BF958 builds it, header as 1109</summary>
+    public static class BossMagasMove
+    {
+        public const byte Category = 0x11, Sub = 0x10, Channel = 3;
+        public const int Size = 148;
+        public static byte[] Build(uint destGid, byte[] boss, byte[] body)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(0xFFFF));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.Bytes(p, 0x2C, boss, 12);
+            W.Bytes(p, 0x38, body, 92);
+            return p;
+        }
+        public const int BossSize = 12;
+        public const int BodySize = 92;
+    }
+
     /// <summary>boss-gyaos-swarm (1116 S2C, decomp). Client handler 821726A8. Body from +0x38: the action, 0x14 bytes little-endian {f32 A (a distance), f32 B (seconds), f32 C, u32 seq, u16 kind, u16 step} (kind 5 step 11), then +0x4C u32 n, +0x50 three f32 (the form's +0x3C), +0x5C n x {f32 x, y, z}: every live player's position (n up to 12; the packet is 0x5C + 12n bytes, cut to that). added 2026-12-11 for Onmagoug (request: 'For the 4th block in demons above its supposed to spawn a boss in th thjat boss arena in the middle.'); the offline TBossDaiGyaosServer's builders (header as 1109: 823B7D80 - 82172F20, +6 = 3, sent by 823B1148), client handler 821726A8 (boss vt+0x80 8213C6A8), recv swaps from the table at 8201A1E0; ~/psu-work/scratch_onma/spec.md</summary>
     public static class BossGyaosSwarm
     {
@@ -2197,6 +2235,158 @@ namespace PsuServer.Generated
         public const int LinksSize = 8;
         public const int ButtonsSize = 4;
         public const int DataSize = 160;
+    }
+
+    /// <summary>boss-gargoil-entrance (110B S2C, decomp). Client handler 821726A8. the same body as 110A (its row says what is in it), under Dimmagolus's own number: the offline TBossSandGargoilServer's builders (823B9338 110B, 823B9450 1119, 823B95D8 111B, 823B96D0 111C, 823B98E8 111E); client handler 821726A8 (boss vt+0x80 8213DAE8, which does not read the number), the swap functions are 110A's own. added 2026-12-23 (request: 'I noticed that enemys are not all in the game and bosses')</summary>
+    public static class BossGargoilEntrance
+    {
+        public const byte Category = 0x11, Sub = 0x0B, Channel = 3;
+        public const int Size = 116;
+        public static byte[] Build(uint destGid, byte[] boss, byte[] body)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(0xFFFF));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.Bytes(p, 0x2C, boss, 12);
+            W.Bytes(p, 0x38, body, 60);
+            return p;
+        }
+        public const int BossSize = 12;
+        public const int BodySize = 60;
+    }
+
+    /// <summary>boss-gargoil-move (1119 S2C, decomp). Client handler 821726A8. the same body as 1114 (its row says what is in it), under Dimmagolus's own number: the offline TBossSandGargoilServer's builders (823B9338 110B, 823B9450 1119, 823B95D8 111B, 823B96D0 111C, 823B98E8 111E); client handler 821726A8 (boss vt+0x80 8213DAE8, which does not read the number), the swap functions are 1114's own. added 2026-12-23 (request: 'I noticed that enemys are not all in the game and bosses')</summary>
+    public static class BossGargoilMove
+    {
+        public const byte Category = 0x11, Sub = 0x19, Channel = 3;
+        public const int Size = 76;
+        public static byte[] Build(uint destGid, byte[] boss, byte[] body)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(0xFFFF));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.Bytes(p, 0x2C, boss, 12);
+            W.Bytes(p, 0x38, body, 20);
+            return p;
+        }
+        public const int BossSize = 12;
+        public const int BodySize = 20;
+    }
+
+    /// <summary>boss-gargoil-swarm (111B S2C, decomp). Client handler 821726A8. the same body as 1116 (its row says what is in it), under Dimmagolus's own number: the offline TBossSandGargoilServer's builders (823B9338 110B, 823B9450 1119, 823B95D8 111B, 823B96D0 111C, 823B98E8 111E); client handler 821726A8 (boss vt+0x80 8213DAE8, which does not read the number), the swap functions are 1116's own. added 2026-12-23 (request: 'I noticed that enemys are not all in the game and bosses')</summary>
+    public static class BossGargoilSwarm
+    {
+        public const byte Category = 0x11, Sub = 0x1B, Channel = 3;
+        public const int Size = 236;
+        public static byte[] Build(uint destGid, byte[] boss, byte[] body)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(0xFFFF));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.Bytes(p, 0x2C, boss, 12);
+            W.Bytes(p, 0x38, body, 180);
+            return p;
+        }
+        public const int BossSize = 12;
+        public const int BodySize = 180;
+    }
+
+    /// <summary>boss-gargoil-strikes (111C S2C, decomp). Client handler 821726A8. the same body as 1117 (its row says what is in it), under Dimmagolus's own number: the offline TBossSandGargoilServer's builders (823B9338 110B, 823B9450 1119, 823B95D8 111B, 823B96D0 111C, 823B98E8 111E); client handler 821726A8 (boss vt+0x80 8213DAE8, which does not read the number), the swap functions are 1117's own. added 2026-12-23 (request: 'I noticed that enemys are not all in the game and bosses')</summary>
+    public static class BossGargoilStrikes
+    {
+        public const byte Category = 0x11, Sub = 0x1C, Channel = 3;
+        public const int Size = 240;
+        public static byte[] Build(uint destGid, byte[] boss, byte[] body)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(0xFFFF));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.Bytes(p, 0x2C, boss, 12);
+            W.Bytes(p, 0x38, body, 184);
+            return p;
+        }
+        public const int BossSize = 12;
+        public const int BodySize = 184;
+    }
+
+    /// <summary>boss-gargoil-pair (111E S2C, decomp). Client handler 821726A8. the same body as 1118 (its row says what is in it), under Dimmagolus's own number: the offline TBossSandGargoilServer's builders (823B9338 110B, 823B9450 1119, 823B95D8 111B, 823B96D0 111C, 823B98E8 111E); client handler 821726A8 (boss vt+0x80 8213DAE8, which does not read the number), the swap functions are 1118's own. added 2026-12-23 (request: 'I noticed that enemys are not all in the game and bosses')</summary>
+    public static class BossGargoilPair
+    {
+        public const byte Category = 0x11, Sub = 0x1E, Channel = 3;
+        public const int Size = 92;
+        public static byte[] Build(uint destGid, byte[] boss, byte[] body)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(0xFFFF));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.Bytes(p, 0x2C, boss, 12);
+            W.Bytes(p, 0x38, body, 36);
+            return p;
+        }
+        public const int BossSize = 12;
+        public const int BodySize = 36;
+    }
+
+    /// <summary>boss-gargoil-tornado (111D S2C, decomp). Client handler 821726A8. Dimmagolus's tornado (step 13), which Onmagoug has not. Body from +0x38: the action, 0x14 bytes little-endian {f32 A, f32 B (seconds), f32 C, u32 seq, u16 kind 5, u16 step 13}, then the form's +0x20 (gyaos_forms step13), 0x1C bytes: +0x4C four f32, +0x5C two i32 (little-endian, swap 8220DF58), +0x64 four raw bytes. Offline builder 823B97F8 / 823B9E88; the client keeps it at boss +0x290 (8213DAE8) and makes the tornado from it (8213D7B8 - 82142E48, ef_en_sand_d_tornade.dat). added 2026-12-23 (request: 'I noticed that enemys are not all in the game and bosses')</summary>
+    public static class BossGargoilTornado
+    {
+        public const byte Category = 0x11, Sub = 0x1D, Channel = 3;
+        public const int Size = 104;
+        public static byte[] Build(uint destGid, byte[] boss, byte[] body)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(0xFFFF));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.Bytes(p, 0x2C, boss, 12);
+            W.Bytes(p, 0x38, body, 48);
+            return p;
+        }
+        public const int BossSize = 12;
+        public const int BodySize = 48;
+    }
+
+    /// <summary>boss-fakis1-move (110C S2C, decomp). Client handler 821726A8. Dulk Fakis's first form (boss table rows 6 and 7), its only message. Body from +0x38, 0x14 bytes big-endian (the receive swap turns only the header round): u32 0, u16 kind (5), u16 step (0-0x2A: 3-0xB the body, 0xC-0x12 and 0x13-0x19 the arms, 0x1A-0x1F both arms, 0x21 / 0x22 the trap, 0x23-0x25 a tentacle, 0x26-0x2A a flinch), u32 target (the player's number; for 0x23 / 0x25 the tentacle, for a flinch the part), u16 wind-up seconds, u16 end seconds, u32 extra (the arm's aim, the tentacle's place). added 2026-12-23; the offline TBossDulkFakis1Server's builder 823BAA30, sent by 823BB6A0; client handler 821726A8 (boss vt+0x80 821432A8 - 82144448)</summary>
+    public static class BossFakis1Move
+    {
+        public const byte Category = 0x11, Sub = 0x0C, Channel = 3;
+        public const int Size = 76;
+        public static byte[] Build(uint destGid, byte[] boss, byte[] body)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(0xFFFF));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.Bytes(p, 0x2C, boss, 12);
+            W.Bytes(p, 0x38, body, 20);
+            return p;
+        }
+        public const int BossSize = 12;
+        public const int BodySize = 20;
+    }
+
+    /// <summary>boss-fakis2-move (110E S2C, decomp). Client handler 821726A8. Dulk Fakis's second form (boss table rows 8 and 9), its only message. Body from +0x38, 0x10 bytes big-endian (the receive swap turns only the header round): u32 0, u16 kind (5), u16 step (0-0x3E: 1-0x12 on the ground, 0x14-0x19 the chase, 0x1E-0x2C turned away, 0x2E the tail, 0x2F the return, 0x30-0x33 mode changes, 0x3E a pause), u32 the target's player number (-1 none), u8 the step's seconds, u8 the cooldown's seconds, u16 extra (degrees of a turn, length of a dash, angle of the return). added 2026-12-23; the offline TBossDulkFakis2Server's builder 823C0DF8, sent by 823C0FD0; client handler 821726A8 (boss vt+0x80 821530E8 - 821546A0 - 821537B0)</summary>
+    public static class BossFakis2Move
+    {
+        public const byte Category = 0x11, Sub = 0x0E, Channel = 3;
+        public const int Size = 72;
+        public static byte[] Build(uint destGid, byte[] boss, byte[] body)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(0xFFFF));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.Bytes(p, 0x2C, boss, 12);
+            W.Bytes(p, 0x38, body, 16);
+            return p;
+        }
+        public const int BossSize = 12;
+        public const int BodySize = 16;
     }
 
 }

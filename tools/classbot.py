@@ -187,10 +187,10 @@ def check_saved():
     print('saved: job', job, 'items', items, 'arts', arts, 'map', c.get('Map'))
     if job != CLASS['job'] or c.get('ClassPending'):
         raise SystemExit('job %d, pending %s' % (job, c.get('ClassPending')))
-    for it in CLASS['items']:
+    for it in [] if WINDOW_WAY else CLASS['items']:      # a type change gives no starter gear (added 2026-12-23)
         if not any(n == it['name'] and k >= it['count'] for n, k in items):
             raise SystemExit('missing ' + it['name'])
-    for a in CLASS['arts']:
+    for a in [] if WINDOW_WAY else CLASS['arts']:
         if not any(k['Code'] == int(a, 16) for k in c.get('Arts', [])):
             raise SystemExit('art %s not learned' % a)
     starter = {r['name'] for r in load('starter_gear.json') if r['type'] == 1} - {it['name'] for it in CLASS['items']}

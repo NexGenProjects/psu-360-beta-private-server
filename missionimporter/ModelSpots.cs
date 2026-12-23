@@ -341,7 +341,7 @@ namespace MissionImporter
 
         void ImportModel()
         {
-            if (lobbyMode || current == null || current.Blocks.Count == 0) { Say("Import model: open a mission with a block first (models go into a block)."); return; }
+            if (lobbyMode || current == null || current.Blocks.Count == 0) { MessageBox.Show(this, "Open a mission that has a block first: a model is placed in a block.\n\nPick a mission on the left, or File > New mission and add a map as its first block.", "Import model", MessageBoxButtons.OK, MessageBoxIcon.Information); return; }
             string path;
             using (var dlg = new OpenFileDialog { Title = "Import a 3D model", Filter = ModelImport.Filter, InitialDirectory = LastModelDir ?? "" })
             {
@@ -366,6 +366,7 @@ namespace MissionImporter
             Select(spot);
             sky.Selected = spot;
             sky.Invalidate();
+            tabs.SelectedTab = tabs.TabPages.Cast<TabPage>().FirstOrDefault(p => p.Text == "In this block") ?? tabs.SelectedTab;      // where Convert to low poly is (added 2026-12-23)
             Say(spot.Label + " placed at the view's centre: drag it where it goes, then Convert to low poly for the Xbox 360.");
         }
 

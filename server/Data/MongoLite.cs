@@ -10,7 +10,7 @@ namespace PsuServer.Data
     /// The little of MongoDB's wire protocol the server needs: one connection, no login, a find by _id and a replace-or-insert.
     /// Documents are Dictionary&lt;string, object&gt; with string, int, long, double, bool, DateTime, byte[], List&lt;object&gt; and nested dictionaries.
     /// </summary>
-    public sealed class MongoLite : IDisposable
+    public class MongoLite : IDisposable
     {
         const int OpMsg = 2013;
         readonly TcpClient client;
@@ -19,6 +19,9 @@ namespace PsuServer.Data
         readonly object gate = new object();
         int nextId = 1;
         public string Collection { get { return collection; } }
+
+        /// <summary>Rows held in memory, no server (MissionLayouts, added 2026-12-23).</summary>
+        protected MongoLite() { }
 
         public MongoLite(string host, int port, string db, string collection, int timeoutMs)
         {
@@ -53,13 +56,20 @@ namespace PsuServer.Data
         }
 
         /// <summary>Every document of another collection of the same database (or of inDb, another database on the same connection: each player's mag, 0.6.208).</summary>
-        public List<Dictionary<string, object>> All(string other, string inDb = null)
+        public virtual List<Dictionary<string, object>> All(string other, string inDb = null)
         {
-            var r = Command(new Dictionary<string, object> { { "find", other }, { "filter", new Dictionary<string, object>() }, { "batchSize", 1000 }, { "singleBatch", true }, { "$db", inDb ?? db } });
+            // one answer holds at most 16 MB: a longer list comes in several (added 2026-12-23: the missions' list with every drop is 30 MB, and the
+            // missions past the first 16 were left out without a word)
+            var r = Command(new Dictionary<string, object> { { "find", other }, { "filter", new Dictionary<string, object>() }, { "batchSize", 1000 }, { "$db", inDb ?? db } });
             var list = new List<Dictionary<string, object>>();
-            var batch = (r["cursor"] as Dictionary<string, object>)?["firstBatch"] as List<object>;
-            if (batch != null) foreach (var o in batch) if (o is Dictionary<string, object> d) list.Add(d);
-            return list;
+            for (string part = "firstBatch"; ; part = "nextBatch")
+            {
+                var cursor = r["cursor"] as Dictionary<string, object>;
+                if (cursor != null && cursor.TryGetValue(part, out var got) && got is List<object> batch) foreach (var o in batch) if (o is Dictionary<string, object> d) list.Add(d);
+                long more = cursor != null && cursor.TryGetValue("id", out var id) ? Convert.ToInt64(id) : 0;
+                if (more == 0) return list;
+                r = Command(new Dictionary<string, object> { { "getMore", more }, { "collection", other }, { "batchSize", 1000 }, { "$db", inDb ?? db } });
+            }
         }
 
         public void Set(string other, string id, Dictionary<string, object> fields)
@@ -159,7 +169,7 @@ namespace PsuServer.Data
             return b;
         }
 
-        public void Dispose() { try { client.Close(); } catch { } }
+        public void Dispose() { try { client?.Close(); } catch { } }
     }
 
     /// <summary>BSON for the value types above.</summary>

@@ -300,6 +300,7 @@ namespace MissionImporter
             var file = Menu("File", ("New mission", NewMission), ("Copy as new mission", CopyMission), ("Export mission", ExportMission), ("Import mission", ImportMission),
                 ("Restore server's original", () => { if (lobbyMode) RestoreLobbyThing(); else RestoreOriginal(); }));
             missionOnlyItems.AddRange(file.DropDownItems.Cast<ToolStripItem>().Take(4));      // New, Copy, Export, Import: missions only
+            missionOnlyItems.Add(ShareItem(file));      // Mission Explorer Online (Sharing/MainForm.Share.cs, added 2026-12-23)
             Menu("Edit", ("Undo (Ctrl+Z)", Undo));
             Menu("Server", ("Save to MongoDB", () => { if (lobbyMode) SaveLobbies(); else Save(); }), ("Delete from MongoDB", () => { if (lobbyMode) DeleteLobbyChanges(); else DeleteMission(); }));
             // 2026-11-21: Change mode, Mission editor (as before) or Lobby editor (NPCs, counters and shop clerks of the server's lobbies)
@@ -338,6 +339,7 @@ namespace MissionImporter
             route.CheckedChanged += (s, e) => { sky.ShowRoute = route.Checked; sky.Invalidate(); };
             bar.Controls.Add(route);
             B("Fit", () => sky.Fit());
+            B("Import model...", ImportModel);      // on the Home tab too, beside Fit (ModelSpots.cs, added 2026-12-23)
             var lobbyKeeps = new HashSet<Control>(bar.Controls.Cast<Control>().Where(c => c.Text == "Check" || c.Text == "   Place:" || c.Text == "Routes" || c.Text == "Fit"));
             foreach (var id in new[] { "select", "npc", "counter" }) lobbyKeeps.Add(toolButtons[id]);
             lobbyKeeps.UnionWith(lobbyOnlyTools);
@@ -1273,6 +1275,18 @@ namespace MissionImporter
             foreach (var e in MissionData.Enemies) enemyCol.Items.Add(e.Id);
             kinds.Columns.Add(enemyCol);
             kinds.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Count", Name = "Count", FillWeight = 30 });
+            // the enemy's colour and level (added 2026-12-23): an element it has no skin for plays as its own
+            var elementCol = new DataGridViewComboBoxColumn { HeaderText = "Element", Name = "Element", FillWeight = 45, FlatStyle = FlatStyle.Flat, ToolTipText = "The same enemy in another element's colour. Empty: its own." };
+            elementCol.Items.Add(""); foreach (var el in MissionData.ElementNames) elementCol.Items.Add(el);
+            kinds.Columns.Add(elementCol);
+            kinds.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Level +", Name = "Level", FillWeight = 34, ToolTipText = "Added to the rank's creature level for these enemies (may be below 0). Empty: the rank's own." });
+            kinds.Columns.Add(new DataGridViewCheckBoxColumn { HeaderText = "Same wave", Name = "With", FillWeight = 34, ToolTipText = "In waves: this row comes out with the row above." });
+            kinds.CellToolTipTextNeeded += (s, e) =>
+            {
+                if (e.RowIndex < 0 || e.ColumnIndex != 2 || !(kinds.Rows[e.RowIndex].Cells[0].Value is string who)) return;
+                var skins = MissionData.SkinsOf(who, Math.Max(1, current?.Ranks.FirstOrDefault()?.EnemyLevel ?? 1));
+                e.ToolTipText = skins.Count == 0 ? who + " has no other colours" : who + " also comes as " + string.Join(", ", skins);
+            };
             DataGridViewComboBoxColumn ItemCol() { var c = new DataGridViewComboBoxColumn { HeaderText = "Item", Name = "Item", FillWeight = 220, FlatStyle = FlatStyle.Flat, DisplayStyleForCurrentCellOnly = true };
                 foreach (var i in MissionData.Items) c.Items.Add(i.Code + "  " + i.Name); return c; }
             drops.Columns.Add(new DataGridViewComboBoxColumn { HeaderText = "Kind", Name = "Kind", FillWeight = 50, Items = { "enemy", "box" }, FlatStyle = FlatStyle.Flat });
@@ -1643,14 +1657,15 @@ namespace MissionImporter
             sequencing.Checked = g?.Sequencing ?? false;
             sequenceMode.SelectedIndex = g?.SequenceMode == SequencingMode.Waves ? 1 : 0;
             sequenceMode.Visible = sequencing.Checked;
-            if (g != null) foreach (var k in g.Enemies) kinds.Rows.Add(MissionData.Enemies.Any(e => e.Id == k.Enemy) ? k.Enemy : null, k.Count);
+            if (g != null) foreach (var k in g.Enemies) kinds.Rows.Add(MissionData.Enemies.Any(e => e.Id == k.Enemy) ? k.Enemy : null, k.Count, k.Element ?? "", k.Level != 0 ? (object)k.Level : null, k.With);
             filling = false;
         }
         void ReadKinds()
         {
             if (filling || !(thingGrid.SelectedObject is EnemyGroup g)) return;
             g.Enemies = kinds.Rows.Cast<DataGridViewRow>().Where(r => !r.IsNewRow && r.Cells[0].Value != null)
-                .Select(r => new EnemyKind { Enemy = (string)r.Cells[0].Value, Count = int.TryParse(Convert.ToString(r.Cells[1].Value), out int c) ? Math.Max(1, c) : 1 }).ToList();
+                .Select(r => new EnemyKind { Enemy = (string)r.Cells[0].Value, Count = int.TryParse(Convert.ToString(r.Cells[1].Value), out int c) ? Math.Max(1, c) : 1, Element = r.Cells[2].Value as string ?? "",
+                    Level = int.TryParse(Convert.ToString(r.Cells[3].Value), out int lv) ? Math.Max(-200, Math.Min(200, lv)) : 0, With = r.Cells[4].Value is bool same && same }).ToList();
             thingGrid.Refresh(); FillThings(); sky.Invalidate();
         }
         string NextId(string stem, IEnumerable<string> have)
@@ -2261,7 +2276,7 @@ namespace MissionImporter
             dst.Name = src.Name; dst.City = src.City; dst.Counter = src.Counter; dst.Location = src.Location;
             dst.Orders = src.Orders; dst.ClearText = src.ClearText; dst.Quest = src.Quest; dst.MaxRank = src.MaxRank;
             dst.FinishTo = src.FinishTo; dst.CancelTo = src.CancelTo; dst.Enabled = src.Enabled; dst.GuardiansList = src.GuardiansList;
-            dst.ServerOwn = src.ServerOwn; dst.Changed = src.Changed; dst.HadOwnDrops = src.HadOwnDrops; dst.SavedAs = src.SavedAs;
+            dst.ServerOwn = src.ServerOwn; dst.Changed = src.Changed; dst.HadOwnDrops = src.HadOwnDrops; dst.SavedAs = src.SavedAs; dst.RandomLayouts = src.RandomLayouts; dst.Layouts = src.Layouts;
             dst.NewCounter = new NewCounter
             {
                 Use = src.NewCounter.Use, Number = src.NewCounter.Number, Place = src.NewCounter.Place,
@@ -2282,7 +2297,7 @@ namespace MissionImporter
             {
                 Id = g.Id, Block = g.Block, X = g.X, Y = g.Y, Z = g.Z, Facing = g.Facing, Locked = g.Locked,
                 Wake = g.Wake, Walk = g.Walk, FromBox = g.FromBox, Sequencing = g.Sequencing, SequenceMode = g.SequenceMode,
-                Enemies = g.Enemies.Select(e => new EnemyKind { Enemy = e.Enemy, Count = e.Count }).ToList()
+                Enemies = g.Enemies.Select(e => e.Copy()).ToList()
             }).ToList();
             dst.Boxes = src.Boxes.Select(b => new BoxSpot
             {

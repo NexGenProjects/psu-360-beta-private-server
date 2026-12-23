@@ -1,0 +1,141 @@
+{
+ "sheet": "robot_forms",
+ "about": "How each robot-style boss picks its moves (server/Servers/BossFight.Robot.cs), as the beta's own offline server classes do. phases: health percents that start the next phase; phase_steps: a step sent within the move as it starts, -1 none. bands: how far the target is from the boss's last goal for near / middle. Where a step ends: stay_steps don't move it, roam_steps go anywhere within roam of the arena's middle (the gate), the others to the players' middle; with everyone within together of it 30% of the time a spot within elsewhere of the arena's middle, else beside the players' middle. The target: whoever has hit it most, random_target percent anyone; threat_fades: being the target costs a hit. charge_step: with under charge_damage taken during it, the special row charge_row follows and charge_seconds later charge_end_step is sent. gone_step is always followed by gone_row. final_row (-1 none): at final_first percent health, then at final_again, final_times in all. pair_step names two more players. weak_part: the number a hit report has at +0x18 when it struck the weak place; weak_hits of those in weak_seconds bring stagger_row, not again for stagger_wait seconds. steps: the game refuses a step from this number on.",
+ "columns": [
+  "id",
+  "boss",
+  "phases",
+  "phase_steps",
+  "bands",
+  "together",
+  "roam",
+  "elsewhere",
+  "beside",
+  "random_target",
+  "threat_fades",
+  "stay_steps",
+  "roam_steps",
+  "charge_step",
+  "charge_damage",
+  "charge_row",
+  "charge_seconds",
+  "charge_end_step",
+  "gone_step",
+  "gone_row",
+  "final_row",
+  "final_first",
+  "final_again",
+  "final_times",
+  "pair_step",
+  "weak_part",
+  "weak_hits",
+  "weak_seconds",
+  "stagger_wait",
+  "stagger_row",
+  "steps",
+  "source"
+ ],
+ "source": "request 2026-12-23: 'I noticed that enemys are not all in the game and bosses'; the beta's program (the addresses in each row)",
+ "rows": [
+  {
+   "id": "adahna-degahna",
+   "boss": "adahna-degahna",
+   "phases": [
+    70,
+    30
+   ],
+   "phase_steps": [
+    -1,
+    -1
+   ],
+   "bands": [
+    100.0,
+    290.0
+   ],
+   "together": 150.0,
+   "roam": 390.0,
+   "elsewhere": 292.5,
+   "beside": 130.0,
+   "random_target": 0,
+   "threat_fades": false,
+   "stay_steps": [
+    5,
+    6,
+    7
+   ],
+   "roam_steps": [
+    13,
+    14
+   ],
+   "charge_step": 5,
+   "charge_damage": 400,
+   "charge_row": 0,
+   "charge_seconds": 16,
+   "charge_end_step": 7,
+   "gone_step": 13,
+   "gone_row": 2,
+   "final_row": 4,
+   "final_first": 50,
+   "final_again": 20,
+   "final_times": 3,
+   "pair_step": 15,
+   "weak_part": 5,
+   "weak_hits": 5,
+   "weak_seconds": 30,
+   "stagger_wait": 30,
+   "stagger_row": 3,
+   "steps": 17,
+   "source": "823BF2F8, 823BF688, 823BF958, 823BFB10; phases 82743A50"
+  },
+  {
+   "id": "magas-maggahna",
+   "boss": "magas-maggahna",
+   "phases": [
+    70,
+    20
+   ],
+   "phase_steps": [
+    -1,
+    18
+   ],
+   "bands": [
+    120.0,
+    330.0
+   ],
+   "together": 170.0,
+   "roam": 390.0,
+   "elsewhere": 292.5,
+   "beside": 130.0,
+   "random_target": 19,
+   "threat_fades": true,
+   "stay_steps": [
+    9,
+    10,
+    11
+   ],
+   "roam_steps": [
+    7,
+    8
+   ],
+   "charge_step": 9,
+   "charge_damage": 400,
+   "charge_row": 0,
+   "charge_seconds": 16,
+   "charge_end_step": 11,
+   "gone_step": 7,
+   "gone_row": 2,
+   "final_row": -1,
+   "final_first": 0,
+   "final_again": 0,
+   "final_times": 0,
+   "pair_step": 17,
+   "weak_part": 3,
+   "weak_hits": 10,
+   "weak_seconds": 30,
+   "stagger_wait": 60,
+   "stagger_row": 3,
+   "steps": 20,
+   "source": "the offline TBossMagasMaggahnaServer (out/magas/protocol.md); phases after 82744708"
+  }
+ ]
+}

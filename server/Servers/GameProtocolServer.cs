@@ -143,7 +143,7 @@ namespace PsuServer.Servers
                 handlers["0815"] = (s, p) => MapLoaded(s, false);
                 handlers["0808"] = (s, p) => { if (!s.LoadAnswered) MapLoaded(s, s.Lobby != null && HasObjects(s.Lobby.Map)); };
                 handlers["0402"] = (s, p) => { if (!s.Leaving) s.Lobby?.SetState(p); };     // what a block's spawns write as it unloads would land on the next block's slots
-                handlers["0E00"] = (s, p) => { s.Lobby?.NoteHits(p); s.Lobby?.Attack(s, p); s.Lobby?.ShowBrokenBoxes(); if (s.Lobby != null && fights.TryGetValue(s.Lobby, out var f)) f.AfterHits(); };     // Attack itself is as in 0.6.61
+                handlers["0E00"] = (s, p) => { s.Lobby?.NoteHits(p); s.Lobby?.Attack(s, p); s.Lobby?.ShowBrokenBoxes(); if (s.Lobby != null && fights.TryGetValue(s.Lobby, out var f)) { f.Struck(s, p); f.AfterHits(p); } };     // Attack itself is as in 0.6.61
                 handlers["0105"] = (s, p) => { if (s.Lobby != null && s.Lobby.IsGrind(s, p)) s.Lobby.Grind(s, p); else if (s.Lobby != null) s.Lobby.ItemUse(s, p); else if (s.Character != null) Lobby.EquipAway(s, p); };     // a grind at a grind counter never reaches ItemUse
                 handlers["0A09"] = (s, p) => s.Lobby?.GrindQuestion(s, p);
                 handlers["0109"] = (s, p) => SavePalette(s, p);
@@ -156,13 +156,13 @@ namespace PsuServer.Servers
                 handlers["0403"] = (s, p) => s.Lobby?.SwitchA(p);
                 handlers["0404"] = (s, p) => s.Lobby?.SwitchB(s, p);
                 handlers["0F0A"] = (s, p) => ObjectHappened(s, p);
-                handlers["1112"] = (s, p) => BossMayStart(s, p);
+                handlers["1112"] = (s, p) => { BossMayStart(s, p); FightFor(s, p, null)?.Asked(); };
                 handlers["1105"] = (s, p) => BossMade(s, p);
-                handlers["1102"] = (s, p) => { var f = FightFor(s, p, "1102"); if (f != null && p.Length >= 0x40) f.Ready(R.U16(p, 0x3C)); };
+                handlers["1102"] = (s, p) => { var f = FightFor(s, p, "1102"); if (f != null && p.Length >= 0x40) f.Ready(s, R.U16(p, 0x3C)); };
                 handlers["1103"] = (s, p) => { var f = FightFor(s, p, "1103"); if (f != null && p.Length >= 0x40) f.Finished(s.Lid, R.U16(p, 0x3C), R.U16(p, 0x3E)); };
                 handlers["1101"] = (s, p) => { var f = FightFor(s, p, null); if (f != null && p.Length >= 0x48) { f.X = R.F32(p, 0x3C); f.Y = R.F32(p, 0x40); f.Z = R.F32(p, 0x44); f.Dir = (ushort)R.U32(p, 0x38); } };      // +0x38 the facing (added 2026-12-11)
-                foreach (var boss in new[] { "1106", "1107" })
-                    handlers[boss] = (s, p) => Log.Info(s.Conn.Name + " boss " + boss + " " + BitConverter.ToString(p, 0x2C, Math.Min(p.Length - 0x2C, 96)).Replace("-", ""));
+                handlers["1106"] = (s, p) => FightFor(s, p, "1106")?.Started(s.Lid);       // the boss's start scene is over in this game (added 2026-12-23: the robot bosses and Dulk Fakis's second form wait for it)
+                handlers["1107"] = (s, p) => Log.Info(s.Conn.Name + " boss 1107 " + BitConverter.ToString(p, 0x2C, Math.Min(p.Length - 0x2C, 96)).Replace("-", ""));
                 handlers["131A"] = (s, p) => SaveMag(s, c => c.MagName = R.Utf16(p, MagNameOff, MagNameBytes));
                 handlers["1319"] = (s, p) => SaveMag(s, c => c.MagText = Convert.ToBase64String(R.Bytes(p, MagNameOff, MagTextBytes)));
                 handlers["130D"] = (s, p) => { if (s.Lobby != null && s.Lobby.Map.Kind == RoomKind) s.Lobby.RoomAction(s, p); };      // Your Room's actions: the storage windows wait for an answer (sheets/mag_storage.json)
@@ -762,6 +762,7 @@ namespace PsuServer.Servers
             // A new copy is built (its files, its music and drops from MongoDB) without holding lobbies, so everyone else's trips don't wait on it
             // (creator 2026-11-16: bottlenecks with a crowd; each simulated player's missions are copies of their own). Two built at once: the first one kept.
             int music = map.Kind == ZoneFiles.MissionKind && mission != null ? storage.MissionMusic(mission, map) : -1;      // the mission's music in MongoDB, if it says one
+            if (map.Kind == ZoneFiles.MissionKind) map = MissionLayouts.Pick(map, instance, mission?.Rank);      // this run's layout of the block (added 2026-12-23)
             var fresh = new Lobby(map, storage, music) { Command = ChatCommand, Debug = settings.DebugOverlay };
             var loot = map.Kind == ZoneFiles.MissionKind && mission != null ? storage.MissionLoot(mission.City, mission.Id) : null;
             lock (lobbies)
@@ -803,6 +804,7 @@ namespace PsuServer.Servers
                 if (blocks.Count == 0 || blocks.Any(x => x.Value.Count > 0)) return;
                 foreach (var b in blocks) lobbies.Remove(b.Key);
             }
+            MissionLayouts.Forget(instance);
         }
 
         /// <summary>The copies of a mission's blocks one started instance has reached.</summary>
@@ -821,6 +823,7 @@ namespace PsuServer.Servers
                 foreach (var key in lobbies.Where(x => x.Value.Map.Kind == ZoneFiles.MissionKind && x.Key.EndsWith(":" + instance)).Select(x => x.Key).ToList()) lobbies.Remove(key);
             }
             foreach (var city in Counters.Rows.Select(r => r.City).Distinct()) storage.DeleteMissionInstance(city, instance);     // its row is under its counter's city
+            MissionLayouts.Forget(instance);
             Log.Info("instance " + instance + " cleaned up");
         }
 
@@ -982,10 +985,10 @@ namespace PsuServer.Servers
             if (s.Lobby == null || p.Length < 0x38) return;
             lock (fights)
             {
-                if (fights.TryGetValue(s.Lobby, out var old) && !old.Dead) return;
+                if (fights.TryGetValue(s.Lobby, out var old) && !old.Dead) { old.MadeBy(s.Lid); return; }
                 if (old != null) fights.Remove(s.Lobby);
                 var f = BossFight.Made(s.Lobby, p);
-                if (f != null) fights.Add(s.Lobby, f);
+                if (f != null) { f.MadeBy(s.Lid); fights.Add(s.Lobby, f); }
             }
         }
 
@@ -1599,7 +1602,7 @@ namespace PsuServer.Servers
             var map = maps.FirstOrDefault(m => m.Zone == zone && m.MapId == mapId) ?? maps.First();
             bool sameMission = s.Lobby?.Map.Quest == map.Quest;
             int entry = AreaChange.Entry(p) == 0xFFFF ? -1 : AreaChange.Entry(p);
-            if (entry < 0 && s.Counter == null && s.Lobby != null && s.Lobby.Map == map) return;     // a member the server already took in, whose game asks too
+            if (entry < 0 && s.Counter == null && s.Lobby != null && MissionLayouts.Home(s.Lobby.Map) == map) return;     // a member the server already took in, whose game asks too
             var to = CopyOf(map, s.Character, s.Instance, s.Mission);
             WhenBlockFree(s, to, () =>
             {
@@ -1619,6 +1622,7 @@ namespace PsuServer.Servers
         /// <summary>The mission's last door leads home: the mission is over and the player arrives at that lobby's entrance.</summary>
         void FinishMission(Session s, Zones.Map home)
         {
+            if (s.Lobby != null && fights.TryGetValue(s.Lobby, out var fight)) fight.ClearNow();      // through the last door while the boss's defeat scene still plays: the result first, added 2026-12-23
             storage.FinishMissionInstance(s.Mission.City, s.Instance, "finished");
             Log.Info(s.Conn.Name + " finished " + s.Mission.Title + " through its last door, back to " + home.Name);
             s.Mission = null;

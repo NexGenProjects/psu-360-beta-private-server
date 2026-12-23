@@ -32,6 +32,8 @@ def check_columns(sheet, name):
     for i, row in enumerate(sheet['rows']):
         rid = row.get('id', '#%d' % i)
         for c in sheet['columns']:
+            if name == 'bosses' and c == 'arena' and row.get(c) == '':
+                continue        # '' is the fight's own arena points (added 2026-12-23)
             if name == 'mag_feeds' and c == 'prefix' and row.get(c) == '':
                 continue        # '' is the row for everything else
             if c not in row or empty(row[c]):
@@ -97,6 +99,9 @@ for row in packets['rows']:
 
 gp = load('game_patch.json')
 check_columns(gp, 'game_patch')
+owt = load('own_types.json')           # AOTI's enemies as types of their own (added 2026-12-23): checked with the others, on or off
+if owt['on'] or os.path.exists(os.path.join(SHEETS, 'own_types_patch.json')):
+    gp = dict(gp, rows=gp['rows'] + load('own_types_patch.json')['rows'])
 for k in ('title_id', 'module_hash'):
     if empty(gp.get(k)):
         problems.append('game_patch / %s: empty' % k)
@@ -295,6 +300,11 @@ for n in talk_npcs['rows']:
     if not 0 <= n['talk'] <= 999 or (n['place'], n['talk']) in talks:
         problems.append('talk_npcs / %s / talk: 0-999 and one NPC per number in a place' % n['id'])
     talks.add((n['place'], n['talk']))
+for r in load('lobby_objects.json')['rows']:      # the game keeps one person a talk number in a place, the last one made (added 2026-12-23)
+    if r.get('talk') is not None and r.get('lines') and (r['place'], r['talk']) in talks:
+        problems.append('lobby_objects / %s / talk: %s is taken by another person in %s, who could not be talked to' % (r['id'], r['talk'], r['place']))
+    if r.get('talk') is not None and r.get('lines'):
+        talks.add((r['place'], r['talk']))
     if n['menu'] not in menu_ids:
         problems.append('talk_npcs / %s / menu: no talk_menus row %s' % (n['id'], n['menu']))
     if not (isinstance(n['pos'], list) and len(n['pos']) == 3):
@@ -551,6 +561,25 @@ enemy_ids = {r['id']: r for r in enemies['rows']}
 enemy_levels = load('enemy_levels.json')
 check_columns(enemy_levels, 'enemy_levels')
 have_levels = {r['level'] for r in enemy_levels['rows']}
+# an enemy entry's element and level (added 2026-12-23): the switches, the forms each enemy row has, and any row of spawns.json that uses them
+spawn_fields, enemy_forms = load('spawn_fields.json'), load('enemy_forms.json')
+check_columns(spawn_fields, 'spawn_fields')
+check_columns(enemy_forms, 'enemy_forms')
+if [r['id'] for r in spawn_fields['rows']] != ['elements', 'level_offsets', 'own_element'] or any(r['on'] not in (0, 1) for r in spawn_fields['rows']):
+    problems.append('spawn_fields: it holds the rows elements, level_offsets and own_element, each on 0 or 1')
+element_names = {e['id'] for e in load('elements.json')['rows']}
+for r in enemy_forms['rows']:
+    if set(r['skins']) - element_names - {'none'} or r['element'] not in element_names | {'none'} or not 1 <= r['from'] <= r['to'] <= 200:
+        problems.append('enemy_forms / %s: a skin, element or level that is not one' % r['id'])
+for r in enemies['rows']:
+    forms = [f for f in enemy_forms['rows'] if f['row'] == r['row']]
+    if not forms or r['kind'] not in {f['kind'] for f in forms}:
+        problems.append('enemies / %s: enemy_forms has no form of row %s with kind %s (python -I tools/enemy_forms.py)' % (r['id'], r['row'], r['kind']))
+for r in load('spawns.json')['rows']:
+    for w in r['waves']:
+        for e in w['enemies']:
+            if e.get('element') and e['element'] not in element_names or not -200 <= e.get('level', 0) <= 200:
+                problems.append('spawns / %s: %s has an element or level that is not one' % (r['id'], e['enemy']))
 for r in load('missions.json')['rows']:
     if r['enemy_level'] not in have_levels:
         problems.append('missions / %s / enemy_level: no enemy_levels row for level %s' % (r['id'], r['enemy_level']))
@@ -735,19 +764,53 @@ for r in load('teleporters.json')['rows']:
 moves, motions = load('boss_moves.json'), load('boss_motions.json')
 check_columns(moves, 'boss_moves')
 check_columns(motions, 'boss_motions')
-boss_ids = {b['id'] for b in bosses['rows']}
+boss_ids = {b['id'] for b in bosses['rows']} | {b.get('moves') for b in bosses['rows']}      # moves: a boss with another one's body (Bil De Golus, added 2026-12-23)
 for r in moves['rows']:
     if r['boss'] not in boss_ids:
         problems.append('boss_moves / %s / boss: "%s" is not a bosses row' % (r['id'], r['boss']))
     for part, col in enumerate(('head', 'body', 'tail')):
         if r[col] != 255 and not any(m['boss'] == r['boss'] and m['part'] == part and m['index'] == r[col] for m in motions['rows']):
             problems.append('boss_moves / %s / %s: motion list %d is not in boss_motions' % (r['id'], col, r[col]))
+dforms = load('dragon_forms.json')      # dragons with their own think (added 2026-12-23, Zoal Goug)
+check_columns(dforms, 'dragon_forms')
+for r in dforms['rows']:
+    if not re.fullmatch('11(08|09|0D)', r['command']):
+        problems.append('dragon_forms / %s / command: 1108, 1109 or 110D' % r['id'])
+    if not any(m['boss'] == r['boss'] and m['group'] == r['first_group'] for m in moves['rows']):
+        problems.append('dragon_forms / %s / first_group: no boss_moves in group %s' % (r['id'], r['first_group']))
+    if any(len(x) != 2 for x in r['ground_points']) or any(len(x) != 3 for x in r['air_points']):
+        problems.append('dragon_forms / %s: ground points are x, z and air points x, y, z' % r['id'])
+    for m in moves['rows']:
+        if m['boss'] == r['boss'] and m['type'] == 15 and m['body'] != 255 and not any(x['boss'] == r['boss'] and x['part'] == 3 and x['index'] == m['body'] for x in motions['rows']):
+            problems.append('boss_moves / %s / body: air motion list %d is not in boss_motions part 3' % (m['id'], m['body']))
 gmoves, gforms = load('gyaos_moves.json'), load('gyaos_forms.json')      # Gyaos-style bosses (added 2026-12-11, Onmagoug)
 check_columns(gmoves, 'gyaos_moves')
 check_columns(gforms, 'gyaos_forms')
+rmoves, rforms = load('robot_moves.json'), load('robot_forms.json')      # robot-style bosses (added 2026-12-23, Adahna Degahna and Magas Maggahna)
+check_columns(rmoves, 'robot_moves')
+check_columns(rforms, 'robot_forms')
+for f in rforms['rows']:
+    mine = [m for m in rmoves['rows'] if m['boss'] == f['boss']]
+    for phase in range(len(f['phases']) + 1):
+        for band in range(3):
+            if not any(m['phase'] == phase and m['band'] == band and m['step'] != f['charge_step'] and m['weight'] > 0 for m in mine):
+                problems.append('robot_forms / %s: no robot_moves in phase %d band %d, so it would stop there' % (f['id'], phase, band))
+    for c in ('charge_row', 'gone_row', 'stagger_row', 'final_row'):
+        if not (c == 'final_row' and f[c] == -1) and not any(m['band'] == 3 and m['order'] == f[c] for m in mine):
+            problems.append('robot_forms / %s / %s: no special row %s in robot_moves' % (f['id'], c, f[c]))
+    if len(f['bands']) != 2 or len(f['phase_steps']) != len(f['phases']):
+        problems.append('robot_forms / %s: two bands, and a phase step (or -1) for each phase' % f['id'])
+    if any(m['step'] >= f['steps'] or len(m['ints']) != 5 or len(m['floats']) != 5 for m in mine):
+        problems.append('robot_moves / %s: steps under %d (the game refuses others), 5 ints and 5 floats' % (f['boss'], f['steps']))
 for b in bosses['rows']:
-    if b['style'] not in ('dragon', 'gyaos'):
-        problems.append('bosses / %s / style: dragon or gyaos' % b['id'])
+    if b['style'] not in ('dragon', 'gyaos', 'robot', 'fakis1', 'fakis2'):
+        problems.append('bosses / %s / style: dragon, gyaos, robot, fakis1 or fakis2' % b['id'])
+    elif b['style'] == 'robot' and (b['boss'] not in (4, 5) or not any(f['boss'] == b.get('moves', b['id']) for f in rforms['rows'])):
+        problems.append('bosses / %s: the robot style is for bosses 4 and 5, with a robot_forms row of its moves' % b['id'])
+    elif b['style'] == 'fakis1' and b['boss'] not in (6, 7):      # added 2026-12-23
+        problems.append('bosses / %s: the fakis1 style is for bosses 6 and 7 (no other knows its message, 110C)' % b['id'])
+    elif b['style'] == 'fakis2' and b['boss'] not in (8, 9):      # added 2026-12-23
+        problems.append('bosses / %s: the fakis2 style is for bosses 8 and 9 (no other knows its message, 110E)' % b['id'])
     elif b['style'] == 'dragon' and not any(m['boss'] == b.get('moves', b['id']) and m['group'] == 0 for m in moves['rows']):      # moves: whose moves it fights with (2026-12-21)
         problems.append('bosses / %s: no boss_moves in group 0, so it would never attack' % b['id'])
     elif b['style'] == 'gyaos':
@@ -758,6 +821,10 @@ for b in bosses['rows']:
             problems.append('bosses / %s: no gyaos_moves in its first group %s, so it would never attack' % (b['id'], form['first_group']))
         elif len(form['points']) == 0 or any(len(x) != 3 for x in form['points']) or len(form['arena_data']) != 8:
             problems.append('bosses / %s: its gyaos_forms arena needs 8 numbers and points of x, y, z' % b['id'])
+    if b.get('arena') and not any(f['id'] == b['arena'] and f['boss'] == b.get('moves', b['id']) for f in gforms['rows'] + dforms['rows']):      # a map's own arena points (2026-12-23)
+        problems.append('bosses / %s / arena: "%s" is not a gyaos_forms or dragon_forms row of its moves' % (b['id'], b['arena']))
+    if 'param' in b and any(len(b['param'].get(k, [])) != 2 for k in ('hp', 'atp', 'dfp', 'ata', 'evp', 'luck', 'exp', 'element_percent')):      # added 2026-12-23
+        problems.append('bosses / %s / param: each stat is [base, a level]' % b['id'])
     if not b['hit_ids'][0] <= b['hit_ids'][1]:
         problems.append('bosses / %s / hit_ids: [first, last]' % b['id'])
 for r in bosses['rows']:
@@ -765,8 +832,11 @@ for r in bosses['rows']:
         problems.append('bosses / %s / place: "%s" is not a zones row' % (r['id'], r['place']))
     if not 0 <= r['boss'] <= 10:
         problems.append('bosses / %s / boss: %s is not a row of the boss table (0-10)' % (r['id'], r['boss']))
-    if r['cutscene'] not in (-1, 100, 200):
-        problems.append('bosses / %s / cutscene: a scene id of the beta scene table (100 De Ragan, 200 Onmagoug), or -1 for none' % r['id'])      # 2026-12-21
+    scene = {0: 400, 1: 100, 2: 200, 3: 600, 4: 300, 5: 500, 6: 700, 7: 700, 8: 800, 9: 800, 10: 900}.get(r['boss'])      # each boss's start scene in the game's table 82726130; its death is one more (2026-12-23)
+    if r['cutscene'] not in (-1, scene):
+        problems.append('bosses / %s / cutscene: %s, the start scene of boss %s, or -1 for none' % (r['id'], scene, r['boss']))
+    if 'defeat_scene' in r and r['defeat_scene'] not in (-1, scene and scene + 1):
+        problems.append('bosses / %s / defeat_scene: %s, the death scene of boss %s, or -1 for none' % (r['id'], scene and scene + 1, r['boss']))
     if not (0 <= r['save_bit'] < 0x100 or r['save_bit'] == 65535):
         problems.append('bosses / %s / save_bit: under 0x100, 65535 for none' % r['id'])
     for c in ('flag_start', 'flag_defeat', 'flag_end'):
@@ -848,12 +918,15 @@ if len(gear) > 60:
 for r in gear:
     if len(r['item']) != 8:
         problems.append('starter_gear / %s / item: needs 8 hex digits' % r['id'])
-for r in load('enemy_drops.json')['rows']:
+_drops = load('enemy_drops.json')
+if _drops.get('drop_rules', 'aoti') not in ('aoti', 'beta'):        # added 2026-12-23: rows are AOTI's, beta_rows the beta's; both sets must hold
+    problems.append('enemy_drops / drop_rules: aoti or beta')
+for r in _drops['rows'] + _drops.get('beta_rows', []):
     if r['enemy'] not in enemy_ids:
         problems.append('enemy_drops / %s: "%s" is not an enemies row' % (r['id'], r['enemy']))
-for name, keys in (('enemy_drops', ('enemy', 'roll')), ('box_drops', ('table', 'type'))):
+for name, part, keys in (('enemy_drops', 'rows', ('enemy', 'roll')), ('enemy_drops', 'beta_rows', ('enemy', 'roll')), ('box_drops', 'rows', ('table', 'type'))):
     totals = {}
-    for r in load(name + '.json')['rows']:
+    for r in load(name + '.json').get(part, []):
         key = tuple(r[k] for k in keys)
         totals[key] = totals.get(key, 0) + float(r['percent'])
     for key, total in totals.items():
@@ -1052,7 +1125,7 @@ for r in details['rows']:
     if len(r['detail']) != 48 or len(r['tail']) != 40 or len(r['equip']) != 32:
         problems.append('item_details / %s: detail 24, tail 20, equip 16 bytes' % r['id'])
 for name in ('starter_gear', 'enemy_drops', 'box_drops', 'mission_rewards'):
-    for r in load(name + '.json')['rows']:
+    for r in load(name + '.json')['rows'] + (load(name + '.json').get('beta_rows', []) if name == 'enemy_drops' else []):
         if r['item'] not in known and not r['item'].startswith('12'):
             problems.append('%s / %s / item: %s has no item_details row' % (name, r['id'], r['item']))
 for r in load('class_picks.json')['rows']:
@@ -1624,6 +1697,19 @@ for c in ld.get('calendar', []):
         problems.append('lobby_decorations / calendar %s..%s: MM-DD from and to in one year, from not after to' % (c.get('from'), c.get('to')))
     if c.get('decoration') not in _ld_ok:
         problems.append('lobby_decorations / calendar %s: decoration %s is not one the beta has' % (c.get('from'), c.get('decoration')))
+
+# season enemies (added 2026-12-23): 1005 +0x508's number and the EnemyLVTable rows 823D2DA8 swaps for it, a pick naming one, the calendar's dates
+se = load('season_enemies.json')
+check_columns(se, 'season_enemies')
+if [(s.get('number'), s.get('from_row'), s.get('to_row')) for s in se.get('seasons', [])] != [(1, 0, 1), (2, 5, 6), (3, 5, 8), (4, 0, 4), (5, 0, 2), (6, 5, 7), (7, 0, 3)]:
+    problems.append('season_enemies / seasons: number, from_row and to_row as the program has them (823D2DA8)')
+_se_ids = [s.get('id') for s in se.get('seasons', [])]
+if [r['id'] for r in se['rows']] != ['season'] or se['rows'][0]['value'] not in ['none', 'date'] + _se_ids:
+    problems.append('season_enemies / season / value: none, date or one of %s' % ', '.join(map(str, _se_ids)))
+for c in se.get('calendar', []):
+    a, b = _ld_day(c.get('from')), _ld_day(c.get('to'))
+    if a is None or b is None or a > b or c.get('season') not in _se_ids:
+        problems.append('season_enemies / calendar %s..%s: MM-DD from and to in one year, from not after to, and a season of the sheet' % (c.get('from'), c.get('to')))
 
 # how the server passes messages on (0.6.166): every rule filled with a whole number above 0
 nr = load('net_rules.json')

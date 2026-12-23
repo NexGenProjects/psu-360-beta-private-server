@@ -33,6 +33,7 @@ import quests as Q              # noqa: E402  (little-endian File, read_set, rea
 import online_lobbies as OL     # noqa: E402  (package: the fan server's little-endian packages)
 import full360_missions as FM   # noqa: E402  (load_rules, ranks_for, area_level, music_of, THING_KINDS)
 import pspi_missions as P       # noqa: E402  (mission_blocks, clamp)
+import boss_gates as G          # noqa: E402  (real_bosses)
 
 GAME_DATA = 'E:/Emulators/Xbox 360/Xenia PSU Private EMU/content/0000000000000000/534507E9/00080000/273E47091D5AA1211C9D63C11D5BC4FCC0DE7D7553/DATA'
 COUNTER, END_AT = 322, 'parum-3'      # counters.json extra-counter-2: Holtes City Flyer Base, where the online game and the PC patch have them (was 2, 'transfer-terminal' until 2026-12-22)
@@ -92,8 +93,9 @@ def capture_variant(objs, enemies):
             'objects': objs, 'enemies': egs}
 
 
-def record(qid, name, q, layout_of):
+def record(qid, name, q, layout_of, zone_layout=None):
     """A quests360.json-shaped quest from an online quest (zones, warps) and a layout per map; None if a map has none."""
+    # zone_layout(zone, map): that zone's own layout of the map, asked first (added 2026-12-23: a story part lays one map out in several zones)
     real = [(z['zone'], m) for z in q['zones'] for m in z['maps']]
     area = {z['zone']: z for z in q['zones']}
     order, exits, branch = Q.block_order(q, set(real))
@@ -106,7 +108,7 @@ def record(qid, name, q, layout_of):
         if (z, mp) == (q['start']['zone'], q['start']['map']):
             entries.add(q['start']['n'])
         leaving = {n for n, t in exits.get((z, mp), []) if t['quest'] != 'this'}
-        lay = layout_of(code, mp, doors, entries, leaving)
+        lay = (zone_layout(z, mp) if zone_layout else None) or layout_of(code, mp, doors, entries, leaving)
         if lay is None:
             missing.append('%s%04d' % (code, mp))
             continue
@@ -185,10 +187,24 @@ def rank_rows(qids, quests, text):
     return out
 
 
+def own_scenery(map_file):
+    """The scenery models (row less 3000) a map's own obj_param.ynr carries in the game's DATA (added 2026-12-23): bs1100's cave is six of them,
+    ob_uxx_bso_mwlight_on ... mwcave04 = 220-225, which stand on it as objects and were left out as models the 360 lacks."""
+    p = next((os.path.join(GAME_DATA, s, map_file + '.nbl') for s in ('Scene', 'Scene2') if os.path.exists(os.path.join(GAME_DATA, s, map_file + '.nbl'))), None)
+    f = Q3.package(open(p, 'rb').read()).get('obj_param.ynr') if p else None
+    if f is None:
+        return set()
+    n, at = f.u32(f.root()), f.p(f.root() + 4)
+    return {r - 3000 for r in (f.u32(at + 8 * i) for i in range(n)) if 3000 <= r < 4000}
+
+
 def mission(rec, ranks, title, orders, clear, notes, stand_in, by_pack):
     blocks = P.mission_blocks(rec, stand_in, notes)
     if not blocks:
         return None
+    # its boss arenas (tools/boss_gates.py): the free, pack, story and fan missions had only stand-ins, and an (Ultimate) copy, built by its own
+    # call, gets its own gates (added 2026-12-23)
+    gates = G.real_bosses(rec['blocks'], blocks, 'psu', notes, title)
     for blk in blocks:
         blk['music'] = FM.music_of(blk['map'][6:12])
         blk.setdefault('keys', []); blk.setdefault('fences', [])
@@ -196,19 +212,22 @@ def mission(rec, ranks, title, orders, clear, notes, stand_in, by_pack):
                                  ('maxRank', ranks[-1]['rank']), ('ranks', ranks),
                                  ('online', {'quest_id': rec['quest_id'], 'sources': rec['sources']}), ('blocks', blocks),
                                  ('counter', COUNTER), ('endAt', END_AT)])
+    if gates:
+        m['gates'] = gates
     # the map objects (scenery, healing pads, PP refills, checkpoints) of a layout in the 360's byte order (the full game's)
     for i, blk in enumerate(blocks):
         qb = next((b for b in rec['blocks'] if (b['zone'], b['map']) == (blk['pspi']['zone'], blk['pspi']['map'])), None)
         blk['things'] = []
         if not qb or qb.get('_src') not in ('full', 'capture', 'patch'):
             continue
+        own = own_scenery(blk['map']) if blk['map'][6:8] == 'bs' and qb['_src'] == 'patch' else ()      # a boss arena's own scenery (added 2026-12-23)
         for o in variant(qb).get('objects', []):
             kind = FM.THING_KINDS.get(o['type'])
             if not kind or not o.get('raw'):
                 continue
             raw = bytes.fromhex(o['raw'])
             if qb['_src'] != 'full' and o['type'] in OL.LAYOUT:      # the PC's little-endian bytes in the 360's order (added 2026-12-22)
-                raw = OL.be(o['type'], raw)
+                raw = OL.be(o['type'], raw, own)
                 if raw is None:         # a scenery model the 360 does not have
                     continue
             model = int.from_bytes(raw[0:2], 'big') if o['type'] == 4 else raw[0]

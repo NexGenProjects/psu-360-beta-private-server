@@ -118,7 +118,7 @@ namespace PsuServer.Data
             ImportedMissions.DataDir = ContentShare.DataFolder(s.GameDir ?? "");      // before the MongoDB return, so maps and music not in the game are left out without MongoDB too (added 2026-12-22)
             try
             {
-                if (string.IsNullOrEmpty(s.MongoUri)) return;
+                if (string.IsNullOrEmpty(s.MongoUri)) { MissionLayouts.LoadTest(); return; }      // practice servers' saved missions (added 2026-12-23)
                 var uri = new Uri(s.MongoUri);
                 mongo = new MongoLite(uri.Host, uri.Port > 0 ? uri.Port : 27017, s.MongoDb, s.MongoCollection, 1500);
                 mainDatabase = s.MongoDb;
@@ -293,7 +293,7 @@ namespace PsuServer.Data
                     var rows = boxes.All(list).Where(d => Text(d, "place") == place).Select(d => new Zones.Box {
                         Id = Text(d, "_id"), Place = place, MongoList = list, X = (float)Num(d, "x"), Y = (float)Num(d, "y"), Z = (float)Num(d, "z"), Ry = (float)Num(d, "facing"),
                         Model = (int)Num(d, "model"), Hits = Math.Max(1, (int)Num(d, "hits")), Table = (int)Num(d, "dropTable"), Type = (int)Num(d, "dropType"),
-                        ShowFlag = d.ContainsKey("showFlag") ? (int)Num(d, "showFlag") : 0xFFFF, Slot = (int)Num(d, "id") }).ToList();
+                        ShowFlag = ImportedMissions.BoxFlag(place, d.ContainsKey("showFlag") ? (int)Num(d, "showFlag") : 0xFFFF), Slot = (int)Num(d, "id") }).ToList();
                     var seen = new HashSet<int>();
                     foreach (var bad in rows.Where(b => b.Slot < FirstBoxId || b.Slot > LastBoxId || !seen.Add(b.Slot)).ToList())
                     {
@@ -522,6 +522,7 @@ namespace PsuServer.Data
         static IEnumerable<Dictionary<string, object>> DropDocuments(Counters.Mission m)
         {
             var places = new HashSet<string>(ZoneFiles.MapsOf(m.Quest).Select(x => x.Id));
+            places.UnionWith(places.ToList().SelectMany(MissionLayouts.PlacesOf));      // the enemies of its other layouts too (added 2026-12-23)
             var enemies = new HashSet<string>(Zones.Spawns.Where(x => places.Contains(x.Place)).SelectMany(x => x.Waves).SelectMany(w => w.Enemies).Select(e => e.Enemy));
             var enemyRows = Loot.Rows(Loot.EnemySheet);
             if (enemies.Count > 0) enemyRows = enemyRows.Where(d => enemies.Contains(d.Group)).ToList();
@@ -657,8 +658,8 @@ namespace PsuServer.Data
             var doc = new Dictionary<string, object> {
                 { "_id", id }, { "city", city }, { "mission", m.Id }, { "questId", m.Quest }, { "rank", m.Rank }, { "xuid", xuid }, { "character", character },
                 { "state", "started" }, { "started", DateTime.UtcNow },
-                { "spawns", Zones.Spawns.Select(s => (object)new Dictionary<string, object> { { "id", s.Id }, { "place", s.Place }, { "x", s.X }, { "y", s.Y }, { "z", s.Z }, { "waves", s.Waves.Length } }).ToList() },
-                { "boxes", Zones.Boxes.Select(b => (object)new Dictionary<string, object> { { "id", b.Id }, { "place", b.Place }, { "x", b.X }, { "y", b.Y }, { "z", b.Z } }).ToList() },
+                { "spawns", Zones.Spawns.Where(s => !MissionLayouts.IsLayout(s.Place)).Select(s => (object)new Dictionary<string, object> { { "id", s.Id }, { "place", s.Place }, { "x", s.X }, { "y", s.Y }, { "z", s.Z }, { "waves", s.Waves.Length } }).ToList() },
+                { "boxes", Zones.Boxes.Where(b => !MissionLayouts.IsLayout(b.Place)).Select(b => (object)new Dictionary<string, object> { { "id", b.Id }, { "place", b.Place }, { "x", b.X }, { "y", b.Y }, { "z", b.Z } }).ToList() },
                 { "enemyLoot", loot.Enemy.Select(CopyOfDrop).ToList() },
                 { "boxLoot", loot.Box.Select(CopyOfDrop).ToList() },
                 { "rewards", Loot.RewardRows().Where(r => r.Mission == m.Group.ToLowerInvariant().Replace(' ', '-')).Select(r => (object)new Dictionary<string, object> { { "rank", r.Rank }, { "code", (long)r.Code }, { "name", r.Name } }).ToList() } };
@@ -1498,7 +1499,7 @@ namespace PsuServer.Data
                             { "enemies", Zones.Spawns.Where(s => places.Contains(s.Place)).Select(s => new Dictionary<string, object> { { "id", s.Id }, { "place", s.Place }, { "group", s.Group }, { "at", P(s.X, s.Y, s.Z) },
                                 { "facing", s.Ry }, { "wake", s.Trigger }, { "walk", s.Roam }, { "sequencing", ImportedMissions.Sequenced.Contains(s.Id) }, { "waveSequencing", ImportedMissions.WaveSequenced.Contains(s.Id) },
                                 { "waves", s.Waves.Select(w => new Dictionary<string, object> { { "formation", w.Formation }, { "delay", w.Delay },
-                                    { "enemies", w.Enemies.Select(e => new Dictionary<string, object> { { "enemy", e.Enemy }, { "count", e.Count } }).ToList() } }).ToList() } }).ToList() },
+                                    { "enemies", w.Enemies.Select(SpawnFields.Row).ToList() } }).ToList() } }).ToList() },
                             { "boxes", maps.SelectMany(m => ZoneFiles.BoxesAt(m.Id)).Select(b => new Dictionary<string, object> { { "id", b.Id }, { "place", b.Place }, { "at", P(b.X, b.Y, b.Z) }, { "facing", b.Ry },
                                 { "model", b.Model }, { "hits", b.Hits }, { "dropTable", b.Table }, { "dropType", b.Type }, { "slot", b.Slot }, { "showFlag", b.ShowFlag } }).ToList() },
                             { "doors", Zones.BlockDoors.Where(d => places.Contains(d.Place)).Select(d => new Dictionary<string, object> { { "id", d.Id }, { "place", d.Place },

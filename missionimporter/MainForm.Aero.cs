@@ -2847,6 +2847,7 @@ namespace MissionImporter
                     (Find("Copy"), "Duplicate the current mission", "copy"),  // DrawCopyIcon (1-2-3 stacked blocks pyramid)
                     (Find("Import"), "Open a .psumission file", "import"),    // DrawImportIcon (|<< wall + twin left chevrons)
                     (Find("Export"), "Write a .psumission file", "export"),   // DrawExportIcon (split storage case + clasp orb)
+                    (Find("Mission Explorer"), "Find and share missions", "import"), // Mission Explorer Online (Sharing/MainForm.Share.cs, added 2026-12-23)
                     (Find("Restore"), "Put back the server's own", "restore"), // DrawRestoreIcon (golden-amber orbs + coral-rose wings)
                 })
                 {

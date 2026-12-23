@@ -2069,6 +2069,76 @@
    "original": "2B1E000A",
    "purpose": "cmplwi cr6,r30,30 (was cmplwi cr6,r30,10) in 823D78A0, the player's set-class-level command (823D79F8 in the 823D79xx command switch): class levels 1-30 are taken (was 1-10). Only under sheets/levels.json level_rules 'aoti' (gen leaves the levels-aoti-* rows out under 'beta'). (added 2026-12-22)",
    "source": "psu_demo.pe; AOTI 360 PlyLevelParamData.ynr (package.stfs ga_PlyCommon.nbl): 30 class levels a class, 0x10 bytes a row; tools/aoti_levels.py writes it into ga_PlyCommon.nbl and ga_tbl.nbl"
+  },
+  {
+   "id": "pack-objects-room",
+   "type": "be32",
+   "address": "0x8216F4FC",
+   "value": "0x38600200",
+   "max_len": 4,
+   "original": "38600060",
+   "purpose": "li r3,512 (was li r3,96) before bl 825EB9C8, which sets aside 0x134 bytes each for the objects of the packs open at one time: 29,568 bytes hold 142 of them (0xD0 each), 157,696 hold 758. A mission counter keeps one open for its list and one for every entry (8230A628), on top of the 30-40 the game holds anyway; when none is left the open gets object 0 and writes to address 0x84, and the game stops. The story list (125 entries) stopped after its 104th entry. (added 2026-12-23)",
+   "source": "psu_demo.pe: 8216F4F0 -> 825EB9C8 -> 825F29E0 (pool 8292A1BC), 825EBA48 -> 825F2B00 (0xC4 a pack), 8230A628 (one pack an entry), 825EBC88; server.log and xenia.log of 2026-12-23 09:49 (104 entry tasks started, then nothing); room from the 288 MB main heap (0x12000000)"
+  },
+  {
+   "id": "enemy-kind-direct-823D2DC8",
+   "type": "be32",
+   "address": "0x823D2DC8",
+   "value": "0x40990124",
+   "max_len": 4,
+   "original": "40990114",
+   "purpose": "An enemy file row of 256 or more names an enemy kind directly (row - 256), at any level: a row past the level table goes to 823D2EEC (ble cr6 +0x124; was the \"no enemy\" exit 823D2EDC)",
+   "source": "psu_demo.pe 823D2DA8 (the one place a kind is picked: 82338D68 for the map's load list 82347EEC / 82348CF8 and the spawner 823492D0, 823D2F10 for 823D2560); 2026-12-23"
+  },
+  {
+   "id": "enemy-kind-direct-823D2EE4",
+   "type": "be32",
+   "address": "0x823D2EE4",
+   "value": "0x806BFFFC",
+   "max_len": 4,
+   "original": "552b1838",
+   "purpose": "An enemy file row of 256 or more names an enemy kind directly (row - 256), at any level: the found band's kind, lwz r3,-4(r11): r11 is already the band + 4 (was the first of three words that worked its address out again)",
+   "source": "psu_demo.pe 823D2DA8 (the one place a kind is picked: 82338D68 for the map's load list 82347EEC / 82348CF8 and the spawner 823492D0, 823D2F10 for 823D2560); 2026-12-23"
+  },
+  {
+   "id": "enemy-kind-direct-823D2EE8",
+   "type": "be32",
+   "address": "0x823D2EE8",
+   "value": "0x4E800020",
+   "max_len": 4,
+   "original": "7d6b5215",
+   "purpose": "An enemy file row of 256 or more names an enemy kind directly (row - 256), at any level: blr, which frees the three words after it",
+   "source": "psu_demo.pe 823D2DA8 (the one place a kind is picked: 82338D68 for the map's load list 82347EEC / 82348CF8 and the spawner 823492D0, 823D2F10 for 823D2560); 2026-12-23"
+  },
+  {
+   "id": "enemy-kind-direct-823D2EEC",
+   "type": "be32",
+   "address": "0x823D2EEC",
+   "value": "0x346BFF00",
+   "max_len": 4,
+   "original": "4182fff0",
+   "purpose": "An enemy file row of 256 or more names an enemy kind directly (row - 256), at any level: addic. r3,r11,-256: the kind",
+   "source": "psu_demo.pe 823D2DA8 (the one place a kind is picked: 82338D68 for the map's load list 82347EEC / 82348CF8 and the spawner 823492D0, 823D2F10 for 823D2560); 2026-12-23"
+  },
+  {
+   "id": "enemy-kind-direct-823D2EF0",
+   "type": "be32",
+   "address": "0x823D2EF0",
+   "value": "0x4C800020",
+   "max_len": 4,
+   "original": "806b0000",
+   "purpose": "An enemy file row of 256 or more names an enemy kind directly (row - 256), at any level: bgelr: back with it when the row was 256 or more",
+   "source": "psu_demo.pe 823D2DA8 (the one place a kind is picked: 82338D68 for the map's load list 82347EEC / 82348CF8 and the spawner 823492D0, 823D2F10 for 823D2560); 2026-12-23"
+  },
+  {
+   "id": "enemy-kind-direct-823D2EF4",
+   "type": "be32",
+   "address": "0x823D2EF4",
+   "value": "0x4BFFFFE8",
+   "max_len": 4,
+   "original": "4e800020",
+   "purpose": "An enemy file row of 256 or more names an enemy kind directly (row - 256), at any level: b 823D2EDC: rows from the table's end to 255 are still \"no enemy\"",
+   "source": "psu_demo.pe 823D2DA8 (the one place a kind is picked: 82338D68 for the map's load list 82347EEC / 82348CF8 and the spawner 823492D0, 823D2F10 for 823D2560); 2026-12-23"
   }
  ]
 }

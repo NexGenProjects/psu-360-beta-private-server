@@ -1,0 +1,192 @@
+{
+  "sheet": "own_types",
+  "about": "Enemies that are types of their own in the patched beta, made of AOTI's files (added 2026-12-23): the row and kind enemies.json gives them while 'on' is true; false puts the stand-ins back (then tools/own_enemy_rows.py and gen.py). Needs game_patch.json's rows and the su_en_*.nbl files in every player's game.",
+  "on": true,
+  "columns": [
+    "enemy",
+    "row",
+    "kind"
+  ],
+  "rows": [
+    {
+      "enemy": "naval2",
+      "row": 351,
+      "kind": 95
+    },
+    {
+      "enemy": "grass-assassin",
+      "row": 352,
+      "kind": 96
+    },
+    {
+      "enemy": "kudetwob",
+      "row": 353,
+      "kind": 97
+    },
+    {
+      "enemy": "bafal-blagga",
+      "row": 354,
+      "kind": 98
+    },
+    {
+      "enemy": "go-badira",
+      "row": 355,
+      "kind": 99
+    },
+    {
+      "enemy": "saugita",
+      "row": 356,
+      "kind": 100
+    },
+    {
+      "enemy": "gardin",
+      "row": 357,
+      "kind": 101
+    },
+    {
+      "enemy": "booma",
+      "row": 358,
+      "kind": 102
+    },
+    {
+      "enemy": "bal-soza",
+      "row": 359,
+      "kind": 103
+    },
+    {
+      "enemy": "kakuwane",
+      "row": 360,
+      "kind": 104
+    },
+    {
+      "enemy": "seedardite",
+      "row": 361,
+      "kind": 105
+    },
+    {
+      "enemy": "delnadian",
+      "row": 362,
+      "kind": 106
+    },
+    {
+      "enemy": "orkdiran",
+      "row": 363,
+      "kind": 107
+    },
+    {
+      "enemy": "sinowa-hidoki",
+      "row": 364,
+      "kind": 108
+    },
+    {
+      "enemy": "seedargine",
+      "row": 365,
+      "kind": 109
+    },
+    {
+      "enemy": "bil-de-meran",
+      "row": 366,
+      "kind": 110
+    },
+    {
+      "enemy": "kohmazri",
+      "row": 367,
+      "kind": 111
+    },
+    {
+      "enemy": "ubakurada",
+      "row": 368,
+      "kind": 112
+    },
+    {
+      "enemy": "zasyarogan",
+      "row": 369,
+      "kind": 113
+    },
+    {
+      "enemy": "bead-grude",
+      "row": 370,
+      "kind": 114
+    },
+    {
+      "enemy": "delpu-sulamy",
+      "row": 371,
+      "kind": 115
+    },
+    {
+      "enemy": "gaino-zeros",
+      "row": 372,
+      "kind": 116
+    },
+    {
+      "enemy": "raigtas",
+      "row": 373,
+      "kind": 117
+    },
+    {
+      "enemy": "rappy-gug",
+      "row": 374,
+      "kind": 118
+    },
+    {
+      "enemy": "rappy-iggu",
+      "row": 375,
+      "kind": 119
+    },
+    {
+      "enemy": "rappy-poreck",
+      "row": 376,
+      "kind": 120
+    },
+    {
+      "enemy": "gol-dolva2",
+      "row": 377,
+      "kind": 121
+    },
+    {
+      "enemy": "go-booma",
+      "row": 382,
+      "kind": 126
+    },
+    {
+      "enemy": "jigo-booma",
+      "row": 383,
+      "kind": 127
+    },
+    {
+      "enemy": "endrum-spada",
+      "row": 384,
+      "kind": 128
+    },
+    {
+      "enemy": "endrum-vobis",
+      "row": 385,
+      "kind": 129
+    },
+    {
+      "enemy": "grarl-basta",
+      "row": 386,
+      "kind": 130
+    },
+    {
+      "enemy": "grarl-obume",
+      "row": 387,
+      "kind": 131
+    },
+    {
+      "enemy": "rogues-mazzu",
+      "row": 388,
+      "kind": 132
+    },
+    {
+      "enemy": "rogues-wikko",
+      "row": 389,
+      "kind": 133
+    },
+    {
+      "enemy": "magashi",
+      "row": 391,
+      "kind": 135
+    }
+  ]
+}

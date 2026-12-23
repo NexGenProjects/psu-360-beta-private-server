@@ -2,8 +2,10 @@
 the server as the beta's boss gate and boss do (1105 made, 1112 may start, 1102 ready, 1103 finished a move, 0E00 hits), then leave through the exit.
 Checks that every game gets the same entrance and moves, from the right groups of boss_moves, an aim before each, and the death at 0 HP.
 First run with BOSSBOT_PREP=1 and the test server stopped (after one normal run has made the bots) to give them a level (BOSSBOT_LEVEL, 25) and a weapon.
+A Gyaos-style boss (added 2026-12-23) is played too when the nest's row in bosses.json is one, in a test copy of the sheets: its own message numbers
+(Onmagoug's or Dimmagolus's), sizes and groups of gyaos_moves are checked, and the players and the boss move about between its moves.
 usage: python -I tools/bossbot.py <account json holding a character> [host] [players, 5 by default] [rank, C by default] [moves, 8 by default]"""
-import os, time, base64, json, socket, struct, sys
+import os, time, base64, json, random, socket, struct, sys
 
 SRC = sys.argv[1]
 HOST = sys.argv[2] if len(sys.argv) > 2 else '127.0.0.1'
@@ -147,9 +149,36 @@ MISSION = next(r for r in sheet('missions.json') if r['counter'] == COUNTER and 
 QUEST = MISSION['quest']
 BOSS = sheet('bosses.json')[0]
 NEST = next(z for z in sheet('zones.json') if z['id'] == BOSS['place'])
+FORM = next((f for f in sheet('dragon_forms.json') if f['boss'] == BOSS['moves']), {'command': '1109', 'first_group': 0})     # a boss with its own think: its packet, its first group (added 2026-12-23)
+MOVE, FIRST = FORM['command'], FORM['first_group']
 GROUPS = {}
 for m in sheet('boss_moves.json'):
-    GROUPS.setdefault(m['group'], set()).add(m['type'])
+    if m['boss'] == BOSS['moves']:
+        GROUPS.setdefault(m['group'], set()).add(m['type'])
+OWN = [m for m in sheet('boss_moves.json') if m['boss'] == BOSS['moves']]
+
+
+def motions_of(m):
+    """A De Ragnus move's motions as they go out: (second, part, motion)."""
+    lists = {(x['part'], x['index']): x['steps'] for x in sheet('boss_motions.json') if x['boss'] == BOSS['moves']}
+    if m['type'] == 15:
+        return [(t, 1, k) for t, k in lists[3, m['body']]]
+    return [(t, p, k) for p, c in enumerate(('head', 'body', 'tail')) for t, k in lists.get((p, m[c]), [])] if m['type'] in (0, 4) else []
+
+
+GYAOS = BOSS['style'] == 'gyaos'
+if GYAOS:                                           # added 2026-12-23
+    GROUPS = {}
+    for m in sheet('gyaos_moves.json'):
+        if m['boss'] == BOSS['moves'] and m['form'] == BOSS['form']:
+            GROUPS.setdefault(m['group'], set()).add(m['type'])
+    FORM = next(f for f in sheet('gyaos_forms.json') if f['boss'] == BOSS['moves'] and f['form'] == BOSS['form'])
+    FIRST = FORM['first_group']
+# the message each step comes in: Dimmagolus (row 3) has its own numbers
+STEP_CMDS = {11: '111B', 12: '111C', 13: '111D', 18: '111E'} if BOSS['boss'] == 3 else {11: '1116', 12: '1117', 18: '1118'}
+ENTRANCE_CMD, PLAIN_CMD = (MOVE, MOVE) if not GYAOS else ('110B', '1119') if BOSS['boss'] == 3 else ('110A', '1114')
+MOVE_CMDS = {MOVE} if not GYAOS else {PLAIN_CMD} | set(STEP_CMDS.values())
+WHO = {0: 'De Ragnus', 1: 'De Ragan', 2: 'Onmagoug', 3: 'Dimmagolus', 10: 'Zoal Goug'}.get(BOSS['boss'], 'boss %d' % BOSS['boss'])
 NAME = bytes.fromhex('02040000640001FFFFFF0000')     # the 12-byte name the beta's gate gave De Ragan in the creator's 0.6.71 run
 
 
@@ -166,7 +195,7 @@ def until_seen(g, want):
         seen.append(p)
         if cmd(p) == '022D':
             g.sendall(packet(2, 0x2E, 60))
-        if cmd(p) == want:
+        if cmd(p) == want or (isinstance(want, set) and cmd(p) in want):
             return p, seen
 
 
@@ -178,6 +207,17 @@ def boss_msg(sub, size, tail=b''):
 
 
 def action(p):
+    if GYAOS:                                       # f32 a distance, seconds, a second time, then seq, kind, step; the message and its size by the step (added 2026-12-23)
+        f1, secs, c, seq, kind, step = struct.unpack('<fffIHH', p[0x38:0x4C])
+        if kind == 5:
+            size = {11: 0x5C + 12 * PLAYERS, 12: 0x60 + 12 * p[0x5C] if len(p) > 0x5C else 0, 13: 0x68, 18: 0x5C}.get(step, 0x4C)
+            if cmd(p) != STEP_CMDS.get(step, PLAIN_CMD) or len(p) != size:
+                raise SystemExit('step %d came in %s, %d bytes (%s, %d expected)' % (step, cmd(p), len(p), STEP_CMDS.get(step, PLAIN_CMD), size))
+            if step == 13:
+                want = struct.pack('<4f2i', *FORM['step13'][0], *FORM['step13'][1]) + bytes(FORM['step13'][2])
+                if p[0x4C:0x68] != want:
+                    raise SystemExit('the tornado carries %s, the form says %s' % (p[0x4C:0x68].hex(), want.hex()))
+        return seq, kind, step, f1, secs, []
     count, f1, secs, seq, kind, step = struct.unpack('<IffIHH', p[0x38:0x4C])
     steps = [struct.unpack('<fBB', p[0x4C + 8 * i:0x52 + 8 * i]) for i in range(count)]
     return seq, kind, step, f1, secs, steps
@@ -253,7 +293,7 @@ if len(lids) != PLAYERS:
     raise SystemExit('not all %d are in the nest: %s' % (PLAYERS, lids))
 print('all in the nest, as players', sorted(lids.values()))
 
-pos = struct.pack('<3f', *BOSS['pos'])
+pos = struct.pack('<3f', *[float(v) for v in os.environ['BOSSBOT_POS'].split(',')] if os.environ.get('BOSSBOT_POS') else BOSS['pos'])      # BOSSBOT_POS=x,y,z: the boss made there, to try its close or far moves (added 2026-12-23)
 for g, _ in bots:                                   # every game's gate makes the boss and asks to start it
     g.sendall(boss_msg(5, 0x44, pos))
 for g, _ in bots:
@@ -266,39 +306,105 @@ print('each game asked to start the fight (1112) and was answered (1113) with th
 for g, _ in bots:                                   # the gate starts the boss: 1102 kind 1
     g.sendall(boss_msg(2, 0x40, struct.pack('<IHH', 0, 1, 0)))
 for i, (g, _) in enumerate(bots):
-    p, _ = until_seen(g, '1109')
+    p, _ = until_seen(g, ENTRANCE_CMD)
     seq, kind, step, *_ = action(p)
     if kind != 1 or p[0x2C:0x38] != NAME:
         raise SystemExit('%s: the first move was kind %d' % (names[i], kind))
 time.sleep(0.5)
-if log_since(mark).count('entrance sent') != 1:
-    raise SystemExit('the entrance went out %d times' % log_since(mark).count('entrance sent'))
+sent = len([l for l in log_since(mark).splitlines() if l.endswith('entrance sent')])      # a Gyaos-style boss logs a line of its own too (2026-12-23)
+if sent != 1:
+    raise SystemExit('the entrance went out %d times' % sent)
 print('the entrance (kind 1) reached all %d games, once' % PLAYERS)
 
 last = (1, 0, seq)
+for _ in range(int(os.environ.get('BOSSBOT_HURT', '0'))):      # hits before its moves, for those that wait on lost HP (added 2026-12-23)
+    q = packet(0xE, 0, 136)
+    q[0x2C:0x30] = struct.pack('<I', 1)
+    q[0x38 + 0xC:0x38 + 0x14] = struct.pack('<II', lids[names[0]], BOSS['hit_ids'][0] + 2)
+    leader.sendall(q)
+    until(leader, '0E07')
 moves = []
+kinds = {}
+rand = random.Random(4)
 for n in range(MOVES):                              # each game says the boss finished; the next move follows
+    if GYAOS and n % 3 == 0:                        # the players run about and the boss turns, so its distance and angle tests come out differently (added 2026-12-23)
+        x, z = rand.uniform(-60, 60), rand.uniform(-60, 60)
+        for g, gid in bots:
+            g.sendall(boss_msg(1, 0x48, struct.pack('<Ifff', rand.randrange(65536), x, 0, z)))
+            m = packet(5, 3, 100)
+            m[0x2C:0x30] = struct.pack('<I', gid)
+            m[0x44:0x50] = struct.pack('<3f', x + rand.uniform(-240, 240), 0, z + rand.uniform(-240, 240))
+            g.sendall(m)
     for g, _ in bots:
         g.sendall(boss_msg(3, 0x40, struct.pack('<IHH', last[2], last[0], last[1])))
     got = []
     for i, (g, _) in enumerate(bots):
-        p, seen = until_seen(g, '1109')
+        p, seen = until_seen(g, MOVE_CMDS)
         if not any(cmd(x) == '1104' for x in seen):
             raise SystemExit('%s got a move without an aim (1104) first' % names[i])
         got.append(action(p))
     if len({a[:3] for a in got}) != 1:
         raise SystemExit('the games got different moves: %s' % got)
     seq, kind, step, f1, secs, steps = got[0]
-    group = 0 if last[0] == 1 else last[1]
-    if kind != 5 or step not in GROUPS.get(group, GROUPS[0]):
+    group = FIRST if last[0] == 1 else last[1]
+    if kind != 5 or step not in GROUPS.get(group, GROUPS[0]) and not (GYAOS and step in (0, 1) and secs == 5) and not (not GYAOS and 'id' in FORM and step in (0, 15) and secs == 5):      # nothing of the group fits: a wait of 5 s
         raise SystemExit('move %d: kind %d type %d is not in group %d' % (n + 1, kind, step, group))
+    if BOSS['part_mode'] == 2:                      # De Ragnus: the two heads' and the tail's lists all play, only in steps 0 and 4; step 15 has an air list (added 2026-12-23)
+        fits = [m for m in OWN if m['group'] == (group if group in GROUPS else 0) and m['type'] == step and abs(m['seconds'] - secs) < .01 and sorted(steps) == sorted(motions_of(m))]
+        if not fits and not (step in (0, 15) and secs == 5 and not steps):
+            raise SystemExit('move %d: type %d in group %d has the wrong motions: %s' % (n + 1, step, group, steps))
     moves.append('type %d (%.0f s, %d motions)' % (step, secs, len(steps)))
+    kinds[step] = kinds.get(step, 0) + 1
     last = (kind, step, seq)
+if GYAOS:
+    print('steps played: ' + ', '.join('%d x%d' % k for k in sorted(kinds.items())))
+late, _ = bots[-1]                                 # a game that makes the boss after the entrance went out (a late joiner) gets an entrance of its own (added 2026-12-23)
+late.sendall(boss_msg(5, 0x44, pos))
+late.sendall(boss_msg(0x12, 0x38))
+until_seen(late, '1113')
+late.sendall(boss_msg(2, 0x40, struct.pack('<IHH', 0, 1, 0)))
+while action(until_seen(late, ENTRANCE_CMD)[0])[1] != 1:
+    pass
+time.sleep(0.5)
+if len([l for l in log_since(mark).splitlines() if l.endswith('entrance sent')]) != 1 or log_since(mark).count('entrance for a late player') != 1:
+    raise SystemExit('the late game should get one entrance, the others none')
+print('a game that made the boss late got its own entrance, once')
 print('%d moves, each after all %d reported the last, each from the right group: %s' % (MOVES, PLAYERS, ', '.join(moves)))
 
 hp = int(log_since(mark).split(', HP ')[1].split()[0])
-print('De Ragan has %d HP at %s' % (hp, RANK))
+print('%s has %d HP at %s' % (WHO, hp, RANK))
 target = BOSS['hit_ids'][0] + 2                     # 0x402, the number in its name
+if GYAOS:                                          # hurt it to about a third and play on: the steps it keeps for then (Dimmagolus's tornado) (added 2026-12-23)
+    left, tries = hp, 0
+    while left > hp * 0.35 and tries < 400:
+        tries += 1
+        q = packet(0xE, 0, 136)
+        q[0x2C:0x30] = struct.pack('<I', 1)
+        q[0x38 + 0xC:0x38 + 0x14] = struct.pack('<II', lids[names[0]], target)
+        leader.sendall(q)
+        for i, (g, _) in enumerate(bots):
+            _, seen = until_seen(g, '0E07')
+        lines = [l for l in log_since(mark).splitlines() if 'hit:' in l and ' on %X' % target in l and ' left' in l]
+        left = int(lines[-1].split(' left')[0].split()[-1]) if lines else hp
+    time.sleep(0.5)
+    staggers = [l for l in log_since(mark).splitlines() if ' staggered: step ' in l]
+    print('hurt to %d HP; staggered %d times: %s' % (left, len(staggers), sorted({int(l.split('staggered: step ')[1]) for l in staggers})))
+    kinds = {}
+    step = last[1]
+    if staggers:                                    # the last thing it was told to do, if the hits staggered it
+        step = int(staggers[-1].split('staggered: step ')[1])
+    for n in range(MOVES):
+        for g, _ in bots:
+            g.sendall(boss_msg(3, 0x40, struct.pack('<IHH', 0, 5, step)))
+        for i, (g, _) in enumerate(bots):
+            while True:                             # past any left from the hits
+                p, _ = until_seen(g, MOVE_CMDS)
+                got = action(p)
+                if got[0] >= seq + 1 + len(staggers) + n:
+                    break
+        step = got[2]
+        kinds[step] = kinds.get(step, 0) + 1
+    print('steps played hurt: ' + ', '.join('%d x%d' % k for k in sorted(kinds.items())))
 rounds, died = 0, set()
 kept = {i: [] for i in range(PLAYERS)}             # everything read while hitting: the clear's flags can come before the last round's 0E07s (added 2026-12-22)
 while rounds < 3000 and 'defeated, death sent' not in log_since(mark):
@@ -312,18 +418,35 @@ while rounds < 3000 and 'defeated, death sent' not in log_since(mark):
         for _ in range(PLAYERS):
             _, seen = until_seen(g, '0E07')
             kept[i] += seen
-            if any(cmd(x) == '1109' and action(x)[1] == 3 for x in seen):
+            if any(cmd(x) in MOVE_CMDS and action(x)[1] == 3 for x in seen):
                 died.add(i)
 hits = [l for l in log_since(mark).splitlines() if 'hit:' in l and ' on %X' % target in l]
 if 'defeated, death sent' not in log_since(mark):
-    raise SystemExit('De Ragan never fell: ' + (hits[-1] if hits else 'no hits logged'))
+    raise SystemExit(WHO + ' never fell: ' + (hits[-1] if hits else 'no hits logged'))
 for i, (g, _) in enumerate(bots):
     while i not in died:
-        p, seen = until_seen(g, '1109')
+        p, seen = until_seen(g, MOVE_CMDS)
         kept[i] += seen
         if action(p)[1] == 3:
             died.add(i)
-for _ in range(100):                       # the clear line comes after every player's results and save
+if os.environ.get('BOSSBOT_EARLY'):       # the first leaves through the last door while the defeat scene still plays: everyone must have the result already (added 2026-12-23)
+    door = next(d for d in sheet('block_doors.json') if d['place'] == NEST['id'] and d['ends'] == 'finish')
+    home = next(z for z in sheet('zones.json') if z['id'] == door['to'])
+    if ' cleared in ' in log_since(mark):
+        raise SystemExit('cleared before the defeat scene could play')
+    q = packet(8, 7, 60)
+    q[0x2C:0x30] = struct.pack('<I', home['quest'])
+    q[0x30:0x36] = struct.pack('<HHH', home['zone'], home['map'], door['entry'])
+    leader.sendall(q)
+    until(leader, '0236')
+    time.sleep(0.5)
+    text = log_since(mark)
+    n = len([l for l in text.splitlines() if 'mission points, class' in l])
+    if n != PLAYERS or text.index(' cleared in ') > text.index('through its last door') + 400:
+        raise SystemExit('leaving early: %d of %d results' % (n, PLAYERS))
+    print('one left during the defeat scene: all %d had their result first' % n)
+    raise SystemExit(0)
+for _ in range(320):                       # the clear line comes after the defeat scene (12 s, when the game folder holds it), every player's results and save
     text = log_since(mark)
     if ' cleared in ' in text:
         break
@@ -333,9 +456,9 @@ got = text.count('Mission clear!') if False else len([l for l in text.splitlines
 if len(cleared) != 1 or got != PLAYERS:
     raise SystemExit('the kill should clear the mission once for all %d: %d clears, %d results' % (PLAYERS, len(cleared), got))
 if text.index('defeated, death sent') > text.index(cleared[0]):
-    raise SystemExit('the mission cleared before De Ragan fell')
+    raise SystemExit('the mission cleared before ' + WHO + ' fell')
 print('the kill cleared the mission: results for all %d (%s)' % (PLAYERS, cleared[0].split('INFO ')[1][:90]))
-print('De Ragan fell after %d hits (last: %s); its death (kind 3) reached all %d games' % (len(hits), hits[-1].split('hit: ')[1], PLAYERS))
+print(WHO + ' fell after %d hits (last: %s); its death (kind 3) reached all %d games' % (len(hits), hits[-1].split('hit: ')[1], PLAYERS))
 
 pad = next(t for t in sheet('teleporters.json') if t['place'] == NEST['id'] and t['warp'])
 def shows_pad(xs):

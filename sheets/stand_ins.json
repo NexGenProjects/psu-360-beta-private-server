@@ -1,0 +1,630 @@
+{
+  "sheet": "stand_ins",
+  "about": "The enemies the beta has no body for (PC patch, AOTI, Portable 2 Infinity) and the beta enemy each looks like (added 2026-12-23). tools/own_enemy_rows.py gives each its own row in enemies.json with its own HP, ATP and EXP. pc_kind: its kind in the PC / AOTI tables, for its drops (null: none there, it drops as its stand-in).",
+  "columns": [
+    "name",
+    "stand_in",
+    "pc_kind",
+    "why"
+  ],
+  "rows": [
+    {
+      "name": "BilDeMeran",
+      "stand_in": "bil-de-vear",
+      "pc_kind": 110,
+      "why": "the same creature in another skin: same 34 bones in the same rest pose as Infinity's own Bil De Vear, and all 50 of its motions are the shared giant's the beta has; HP 4.0 both"
+    },
+    {
+      "name": "Delnadian",
+      "stand_in": "delsaban",
+      "pc_kind": 106,
+      "why": "a SEED swordsman with a shield, on a man's skeleton (19 of Delsaban's 26 bone names) and the same set of moves (slash, lunge, jump, back step, run, guard); from level 50 the row shows Deljaban, which has its dark grey, magenta and yellow skin. It is a third taller than Delsaban and has 4 times the H"
+    },
+    {
+      "name": "SeedRhino",
+      "stand_in": "galvapas",
+      "pc_kind": null,
+      "why": "a SEED beast on four legs that charges: Galvapas has 31 of its bone names, nearly the same rest pose (41 long, 18 high) and a charge; the beta's one SEED beast of that build"
+    },
+    {
+      "name": "ShieldRhino",
+      "stand_in": "kog-nadd",
+      "pc_kind": null,
+      "why": "horned armoured beasts on four legs whose main attack is a long charge: Kog Nadd has 31 of their bone names, a charge and a jump, and the same HP rate (4.0; ATP 1.3 against 1.4 and 1.6)"
+    },
+    {
+      "name": "HeatRhino",
+      "stand_in": "kog-nadd",
+      "pc_kind": null,
+      "why": "horned armoured beasts on four legs whose main attack is a long charge: Kog Nadd has 31 of their bone names, a charge and a jump, and the same HP rate (4.0; ATP 1.3 against 1.4 and 1.6)"
+    },
+    {
+      "name": "MelonTortoise",
+      "stand_in": "kog-nadd",
+      "pc_kind": null,
+      "why": "a low wide four-legged beast with a long tail that charges and jumps: Kog Nadd is the lowest of the beta's big four-legged ones, with scale plates on its back. Kog Nadd has twice the HP rate (4.0 against 2.0)"
+    },
+    {
+      "name": "MotwobHydra",
+      "stand_in": "drua-gohra",
+      "pc_kind": null,
+      "why": "a long-tailed beast that tackles, spins its tail, jumps on its prey and breathes: Drua Gohra has all four (tail left and right, charge, jump, breath) and near rates (HP 4.0, ATP 1.5). The hydra stands upright with two arms, Drua Gohra goes on four legs"
+    },
+    {
+      "name": "NewdayzHydra",
+      "stand_in": "drua-gohra",
+      "pc_kind": null,
+      "why": "a long-tailed beast that tackles, spins its tail, jumps on its prey and breathes: Drua Gohra has all four (tail left and right, charge, jump, breath) and near rates (HP 4.0, ATP 1.5). The hydra stands upright with two arms, Drua Gohra goes on four legs"
+    },
+    {
+      "name": "SeedHydra",
+      "stand_in": "dilnazen",
+      "pc_kind": null,
+      "why": "a SEED giant that stands upright with two arms and a tail of four bones: Dilnazen is the beta's one SEED giant of that build, HP 4.0 against 4.5; it steps, jumps, strikes and sends shock waves, but has no breath or tail spin"
+    },
+    {
+      "name": "Medusa",
+      "stand_in": "seed-vance",
+      "pc_kind": null,
+      "why": "a body on long tentacles that spins round and spits: SEED-Vance has the same left and right tentacle bones, an attack all round it, a shot, and near rates (HP 5.0 against 4.8). SEED-Vance is about twice as wide and dives to move, a Medusa walks"
+    },
+    {
+      "name": "SeedMedusa",
+      "stand_in": "seed-vance",
+      "pc_kind": null,
+      "why": "a body on long tentacles that spins round and spits: SEED-Vance has the same left and right tentacle bones, an attack all round it, a shot, and near rates (HP 5.0 against 4.8). SEED-Vance is about twice as wide and dives to move, a Medusa walks"
+    },
+    {
+      "name": "MotwobMedusa",
+      "stand_in": "seed-vance",
+      "pc_kind": null,
+      "why": "a body on long tentacles that spins round and spits: SEED-Vance has the same left and right tentacle bones, an attack all round it, a shot, and near rates (HP 5.0 against 4.8). SEED-Vance is about twice as wide and dives to move, a Medusa walks"
+    },
+    {
+      "name": "ChaosSorcerer",
+      "stand_in": "gaozoran",
+      "pc_kind": null,
+      "why": "A legless caster that hovers and warps. Gaozoran has the same body (24 of its 26 bones: wings, collars, one tail bone, split waist), the same height (14.9, scale 110% against 100%) and the same motion list one for one (front and top technic casts, warp, hover jump, one swing). Difference: Chaos Sorc"
+    },
+    {
+      "name": "ChaosBringer",
+      "stand_in": "kamatoze",
+      "pc_kind": null,
+      "why": "A four-legged rider's body with a second pair of arms: only Kamatoze and Carriguine are built so in the beta (two waists/chests, four legs, tail). Same fight: left and right swing, rush, charged shot. Kamatoze rather than Carriguine because its health and power fit (beta HP 4.5 / ATP 1.5 against the"
+    },
+    {
+      "name": "LightBringer",
+      "stand_in": "kamatoze",
+      "pc_kind": null,
+      "why": "A four-legged rider's body with a second pair of arms: only Kamatoze and Carriguine are built so in the beta (two waists/chests, four legs, tail). Same fight: left and right swing, rush, charged shot. Kamatoze rather than Carriguine because its health and power fit (beta HP 4.5 / ATP 1.5 against the"
+    },
+    {
+      "name": "DarkBelra",
+      "stand_in": "svaltus",
+      "pc_kind": null,
+      "why": "A tall, heavy, slow two-legged statue that turns on the spot. Svaltus has the same first four attacks (two arm blows, a slam, one shot), a turning mode in its script, the same height (50 against 45 and 49) and health (beta HP 4.8 against their own 5.0 and 4.8). Difference: a Belra throws its forearm"
+    },
+    {
+      "name": "IndiBelra",
+      "stand_in": "svaltus",
+      "pc_kind": null,
+      "why": "A tall, heavy, slow two-legged statue that turns on the spot. Svaltus has the same first four attacks (two arm blows, a slam, one shot), a turning mode in its script, the same height (50 against 45 and 49) and health (beta HP 4.8 against their own 5.0 and 4.8). Difference: a Belra throws its forearm"
+    },
+    {
+      "name": "DelBiter",
+      "stand_in": "polavohra",
+      "pc_kind": null,
+      "why": "A big four-legged beast. Polavohra has its skeleton (all but the four toe bones), nearly the same rate row (HP 3.8 / ATP 1.5 / DFP 1.2 / EVP 0.8 / EXP 3.8 against 4.0 / 1.2 / 1.1 / 0.8 / 3.8 on Infinity's disc), bite, rush and swipe on the same frames and a breath; radius 26 against 30. Difference: "
+    },
+    {
+      "name": "IllGill",
+      "stand_in": "delsaban",
+      "pc_kind": null,
+      "why": "An upright blade fighter with a dark shot. Delsaban slashes left and right and leaps in; from level 50 its row becomes Deljaban, which adds a dark shot and side walking, as Ill Gill has. Height 27 against 24. Difference: Ill Gill has a human skeleton with one scythe, rolls and lays dark smoke, and h"
+    },
+    {
+      "name": "Vivienne",
+      "stand_in": "seedguardian-tw",
+      "pc_kind": null,
+      "why": "woman CAST with two handguns: the beta's SEED Guardian Tw is a woman CAST with two handguns too (model codes wc, twin handgun motions), unnamed"
+    },
+    {
+      "name": "Shizuru2",
+      "stand_in": "rogues-male",
+      "pc_kind": null,
+      "why": "man with sabers, fights close up: the male Rogue is the beta's unnamed man with a saber (Fullyen Curtz has the two sabers but is a named CAST, and up to five stand here at once)"
+    },
+    {
+      "name": "ShizuruFake",
+      "stand_in": "rogues-male",
+      "pc_kind": null,
+      "why": "man with sabers, fights close up: the male Rogue is the beta's unnamed man with a saber (Fullyen Curtz has the two sabers but is a named CAST, and up to five stand here at once)"
+    },
+    {
+      "name": "Yuto",
+      "stand_in": "rogues-male",
+      "pc_kind": null,
+      "why": "young man who rushes in with a spear; the beta has no spear user, the male Rogue is its unnamed man who fights close up (Armed Servant Taguba is the same race with a long rod but only casts)"
+    },
+    {
+      "name": "Helga",
+      "stand_in": "armed-ozuna",
+      "pc_kind": null,
+      "why": "woman who casts technics: Armed Servant Ozuna is the beta's unnamed woman caster; Helga's hair whips have no match"
+    },
+    {
+      "name": "RelicsFly",
+      "stand_in": "gohma-dilla",
+      "pc_kind": null,
+      "why": "hovers, moves in all four directions and shoots; beta body with the same way of fighting: Gohma Dilla hovers, side-steps, fires a gun, missiles and lightning; size 17.5 against 12.3 (scaled radius). No drill charge in it"
+    },
+    {
+      "name": "SpeedFlyZero",
+      "stand_in": "gsm05m-tirentos",
+      "pc_kind": null,
+      "why": "small hovering gun machine; Tirentos hovers, side-steps, fires missiles and lightning (no gun shot). Not Gohma Dilla, so it differs from SpeedFly beside it (10 block variants), nor Seeker, which stands beside it in 25"
+    },
+    {
+      "name": "SpeedFly",
+      "stand_in": "gohma-dilla",
+      "pc_kind": null,
+      "why": "hovering gun machines (shots only, no charge); Gohma Dilla hovers, side-steps and shoots; size 17.5 against 20.8 and about 17"
+    },
+    {
+      "name": "BeeFlapper",
+      "stand_in": "gohma-dilla",
+      "pc_kind": null,
+      "why": "hovering gun machines (shots only, no charge); Gohma Dilla hovers, side-steps and shoots; size 17.5 against 20.8 and about 17"
+    },
+    {
+      "name": "DragonFly",
+      "stand_in": "gohma-dilla",
+      "pc_kind": null,
+      "why": "hovering shooters with a drill charge; the beta's insects (BUG, Mizura) cannot shoot and are far smaller (radius 9 and 5 against 31 and 19), so Gohma Dilla by movement, attack and size though it looks like a machine"
+    },
+    {
+      "name": "GiantBee",
+      "stand_in": "gohma-dilla",
+      "pc_kind": null,
+      "why": "hovering shooters with a drill charge; the beta's insects (BUG, Mizura) cannot shoot and are far smaller (radius 9 and 5 against 31 and 19), so Gohma Dilla by movement, attack and size though it looks like a machine"
+    },
+    {
+      "name": "NanoDragon",
+      "stand_in": "jusnagun",
+      "pc_kind": null,
+      "why": "large dragon that walks, takes off, breathes from the ground and air and lands: Jusnagun does all of it, same size (78 against 80) and same HP rate (4)"
+    },
+    {
+      "name": "PoisonLily",
+      "stand_in": "goshin",
+      "pc_kind": null,
+      "why": "A plant on a rooted stalk: bones Waist01-03, Chest, Head, three petals, five roots; no legs, no walking motion, and no move part in its think script. In the beta only Bul Buna, Goshin and the far bigger SEED-Vance/SEED-Vitace/DG have those stalk bones. Goshin has the lily's size (radius 15.6 against"
+    },
+    {
+      "name": "NarLily",
+      "stand_in": "goshin",
+      "pc_kind": null,
+      "why": "A plant on a rooted stalk: bones Waist01-03, Chest, Head, three petals, five roots; no legs, no walking motion, and no move part in its think script. In the beta only Bul Buna, Goshin and the far bigger SEED-Vance/SEED-Vitace/DG have those stalk bones. Goshin has the lily's size (radius 15.6 against"
+    },
+    {
+      "name": "FireLily",
+      "stand_in": "goshin",
+      "pc_kind": null,
+      "why": "A plant on a rooted stalk: bones Waist01-03, Chest, Head, three petals, five roots; no legs, no walking motion, and no move part in its think script. In the beta only Bul Buna, Goshin and the far bigger SEED-Vance/SEED-Vitace/DG have those stalk bones. Goshin has the lily's size (radius 15.6 against"
+    },
+    {
+      "name": "IceLily",
+      "stand_in": "goshin",
+      "pc_kind": null,
+      "why": "A plant on a rooted stalk: bones Waist01-03, Chest, Head, three petals, five roots; no legs, no walking motion, and no move part in its think script. In the beta only Bul Buna, Goshin and the far bigger SEED-Vance/SEED-Vitace/DG have those stalk bones. Goshin has the lily's size (radius 15.6 against"
+    },
+    {
+      "name": "MilLily",
+      "stand_in": "goshin",
+      "pc_kind": null,
+      "why": "A plant on a rooted stalk: bones Waist01-03, Chest, Head, three petals, five roots; no legs, no walking motion, and no move part in its think script. In the beta only Bul Buna, Goshin and the far bigger SEED-Vance/SEED-Vitace/DG have those stalk bones. Goshin has the lily's size (radius 15.6 against"
+    },
+    {
+      "name": "ObLily",
+      "stand_in": "goshin",
+      "pc_kind": null,
+      "why": "A plant on a rooted stalk: bones Waist01-03, Chest, Head, three petals, five roots; no legs, no walking motion, and no move part in its think script. In the beta only Bul Buna, Goshin and the far bigger SEED-Vance/SEED-Vitace/DG have those stalk bones. Goshin has the lily's size (radius 15.6 against"
+    },
+    {
+      "name": "FinjerR",
+      "stand_in": "gsm05-seeker",
+      "pc_kind": null,
+      "why": "a man-shaped robot 28 units tall that dashes on boosters: spin, close strike and a shot; GSM05 Seeker is a floating robot 27 tall with a charge, an electric close attack, a shot and missiles"
+    },
+    {
+      "name": "FinjerG",
+      "stand_in": "gsm05b-bomalta",
+      "pc_kind": null,
+      "why": "the Finjer that lays land mines instead of shooting; GSM05b Bomalta is the same size of floating robot, the GSM05 with a run-in explosion; another kind than the Seekers it meets in Machinery Mayhem"
+    },
+    {
+      "name": "FinjerB",
+      "stand_in": "gsm05m-tirentos",
+      "pc_kind": null,
+      "why": "the Finjer with only the spin and the close strike; GSM05m Tirentos is the same size of floating robot (charge, electric close attack), and the third kind so Seabed Echoes keeps three different ones"
+    },
+    {
+      "name": "Gyaranzo",
+      "stand_in": "grinna-bete-c",
+      "pc_kind": null,
+      "why": "a heavy walking gun platform 46 units tall that fires missiles and lays mines; Grinna Bete C is the beta's heavy walking robot (35 tall) that fights with guns and a stomp (Grinna Bete S has the same body but swords, boosts and warps)"
+    },
+    {
+      "name": "Baranz",
+      "stand_in": "grinna-bete-c",
+      "pc_kind": null,
+      "why": "a heavy walking gun platform 46 units tall that fires missiles and lays mines; Grinna Bete C is the beta's heavy walking robot (35 tall) that fights with guns and a stomp (Grinna Bete S has the same body but swords, boosts and warps)"
+    },
+    {
+      "name": "RelicsOoze",
+      "stand_in": "sendillan",
+      "pc_kind": null,
+      "why": "a low crawler on four limbs with a tail that shoots at its prey: Sendillan has that build (18 shared bone names, 23 long and 13 high against RelicsOoze's 34 and 17), and is the one small four-legged beast of the beta whose plain, neutral script has a shot. HP 1.0 against 1.2; the old SEED-Vance is a"
+    },
+    {
+      "name": "GreenOoze",
+      "stand_in": "sendillan",
+      "pc_kind": null,
+      "why": "a low crawler on four limbs with a tail that shoots at its prey: Sendillan has that build (18 shared bone names, 23 long and 13 high against RelicsOoze's 34 and 17), and is the one small four-legged beast of the beta whose plain, neutral script has a shot. HP 1.0 against 1.2; the old SEED-Vance is a"
+    },
+    {
+      "name": "SeedOoze",
+      "stand_in": "sendillan",
+      "pc_kind": null,
+      "why": "a small SEED crawler that leaps on its prey and spits: Sendillan is the beta's small four-legged SEED beast, with a leap and a shot in its plain script. HP 1.0 against 1.3"
+    },
+    {
+      "name": "Ooze",
+      "stand_in": "jishagara",
+      "pc_kind": null,
+      "why": "Moatoob's ooze, a low wide crawler that leaps on its prey: Jishagara is Moatoob's own four-legged beast of the beta, with a leap, a charge and a kick in its plain script. HP 1.0 against 1.3"
+    },
+    {
+      "name": "YellowOoze",
+      "stand_in": "ollaka",
+      "pc_kind": null,
+      "why": "Neudaiz's ooze, a low crawler that leaps on its prey: Ollaka is Neudaiz's own four-legged beast of the beta, with a leap, a charge and a kick in its plain script. HP 1.0 against 1.25, ATP 1.0 both"
+    },
+    {
+      "name": "RelicsSvaltus",
+      "stand_in": "svaltus",
+      "pc_kind": null,
+      "why": "a Svaltus of the RELICS: the same upright giant build (19 of Svaltus's 22 bone names), body press, chest lightning and the two sword waves by the same names, HP 4.8 against 5.0. The RELICS one is a little taller, and its dash, roll and leap Svaltus does not have"
+    },
+    {
+      "name": "SandRappy",
+      "stand_in": "rappy",
+      "pc_kind": null,
+      "why": "same 17-bone body and near size, closest in colour (orange; Rappy is yellow). It burrows, which only lapucha does (same bones, other look). Rappy pays EXP x5.0, SandRappy x0.8"
+    },
+    {
+      "name": "SummerRappy",
+      "stand_in": "rappy-paska",
+      "pc_kind": null,
+      "why": "same body, light blue like it; the season rates are nearer (EXP x0.8 is its own). Needs the rappy-paska row; until then rappy"
+    },
+    {
+      "name": "SakuRappy",
+      "stand_in": "rappy-amure",
+      "pc_kind": null,
+      "why": "same body, pink like it; EXP x0.8 is its own. Needs the rappy-amure row; until then rappy"
+    },
+    {
+      "name": "MechaRappy",
+      "stand_in": "rappy-paska",
+      "pc_kind": null,
+      "why": "a bird of the same bones; pale blue-white is the nearest to its steel. It is about 1.5 times as tall and shoots, which no beta bird does. Needs the rappy-paska row; until then rappy"
+    },
+    {
+      "name": "MiniRappy",
+      "stand_in": "rappy",
+      "pc_kind": null,
+      "why": "yellow chick, closest in colour; rates in step with Rappy's; 12 bones and about three quarters as tall"
+    },
+    {
+      "name": "RappyGug",
+      "stand_in": "bil-de-vear",
+      "pc_kind": 118,
+      "why": "king birds about four times a Rappy's height: BilDeVear stands as tall and has nearly their HP and ATP in Infinity (x4.0/1.7; they x3.8/1.6 and x4.2/1.7). Second choice jarba"
+    },
+    {
+      "name": "RappyIggu",
+      "stand_in": "bil-de-vear",
+      "pc_kind": 119,
+      "why": "king birds about four times a Rappy's height: BilDeVear stands as tall and has nearly their HP and ATP in Infinity (x4.0/1.7; they x3.8/1.6 and x4.2/1.7). Second choice jarba"
+    },
+    {
+      "name": "SummerJaggo",
+      "stand_in": "jaggo-acte",
+      "pc_kind": null,
+      "why": "the same summer Jaggo: Jaggo's body with a swim ring, Jaggo's rates. Needs the jaggo-acte row; until then jaggo-amure"
+    },
+    {
+      "name": "EvilShark",
+      "stand_in": "delsaban",
+      "pc_kind": null,
+      "why": "same 19-bone two-legged body and mostly the same kinds and lengths of motion; two slashes and a lunge, melee only like Delsaban"
+    },
+    {
+      "name": "PalShark",
+      "stand_in": "delsaban",
+      "pc_kind": null,
+      "why": "same 19-bone two-legged body and mostly the same kinds and lengths of motion; two slashes and a lunge, melee only like Delsaban"
+    },
+    {
+      "name": "GuilShark",
+      "stand_in": "delsaban",
+      "pc_kind": null,
+      "why": "same 19-bone two-legged body and mostly the same kinds and lengths of motion; two slashes and a lunge, melee only like Delsaban"
+    },
+    {
+      "name": "NewdayzShark",
+      "stand_in": "delsaban",
+      "pc_kind": null,
+      "why": "the same shark body and slashes; only its burst out of a guard has no Delsaban counterpart"
+    },
+    {
+      "name": "SinowBeat",
+      "stand_in": "delsaban",
+      "pc_kind": null,
+      "why": "upright man-sized blade fighters (24 bones, hips at 8.7, size 18.8): Delsaban has the same hips height and bone names, a weapon part on the arms, and the same moves with the same lengths (slash 40, heavy slash 50, diving attack 30, back step 20, guard 20); from level 50 the game shows it as Deljaban"
+    },
+    {
+      "name": "SinowGold",
+      "stand_in": "delsaban",
+      "pc_kind": null,
+      "why": "upright man-sized blade fighters (24 bones, hips at 8.7, size 18.8): Delsaban has the same hips height and bone names, a weapon part on the arms, and the same moves with the same lengths (slash 40, heavy slash 50, diving attack 30, back step 20, guard 20); from level 50 the game shows it as Deljaban"
+    },
+    {
+      "name": "GainoZeros",
+      "stand_in": "kamatoze",
+      "pc_kind": 116,
+      "why": "a centaur with a blade on each arm: it uses the centaur motions Kamatoze has (all of its attacks, breath walk included) and has nearly its health (5.0 against 4.5; Carriguine is as close in body but has 14.0 here)"
+    },
+    {
+      "name": "Astark",
+      "stand_in": "bil-de-vear",
+      "pc_kind": null,
+      "why": "an upright giant with long arms, fingers and jaws that claws, breathes, grabs and presses with its body, not a four-legged animal: Bil De Vear has the same hips and leg lengths, fingers and jaws, breath and body press, and the nearest rates (health 4.0 against 5.0)"
+    },
+    {
+      "name": "EndrumSpada",
+      "stand_in": "amfassault",
+      "pc_kind": 128,
+      "why": "male CAST soldier with a two-handed sword (combos, rolls); AMF Assault wears the same suit (body texture 0.99 alike, other colour), same 28-bone human skeleton, close-range blades (twin claws)"
+    },
+    {
+      "name": "EndrumVobis",
+      "stand_in": "amfsolda",
+      "pc_kind": 129,
+      "why": "female CAST soldier with a grenade launcher; AMF Solda wears the same suit (body texture 0.93 alike), same 28-bone human skeleton, fights at range with a two-handed gun (shotgun)"
+    },
+    {
+      "name": "StateriaBerserk",
+      "stand_in": "dilnazen",
+      "pc_kind": null,
+      "why": "a tailed giant, not a human (37 units tall, HP x4.5, ATP x1.6): claws, leap, charge, breath; Dilnazen is 37 tall, HP x4.0, ATP x1.5, and its shared giant motions have the claw, leap, step and breath moves"
+    },
+    {
+      "name": "StateriaFighter",
+      "stand_in": "delsaban",
+      "pc_kind": null,
+      "why": "an armoured humanoid twice a man's height (31 units, HP x2.0) that slashes, steps, rolls and dashes with a weapon in hand; Delsaban is the beta's quick humanoid with a hand weapon (21 tall, HP x1.0: smaller and weaker)"
+    },
+    {
+      "name": "StateriaBeast",
+      "stand_in": "jusnagun",
+      "pc_kind": null,
+      "why": "a winged giant, not a human (wing span 128 units, HP x4.0, ATP x1.5) that takes off, lands and fires lasers and bombs; Jusnagun has span 118, HP x4.0, ATP x2.0, flies and shoots breath"
+    },
+    {
+      "name": "SavageWolf",
+      "stand_in": "volfu",
+      "pc_kind": null,
+      "why": "a wolf on four legs: Volfu has all 25 of its named body bones, nearly the same size (22 long and 10 high against 25-27 and 10-11), the same list of actions (stand, walk, run and circling, then a leaping bite) and the same rates (Infinity gives Volfu and both wolves HP 1.5, ATP 1.5, EXP 1.0). The two"
+    },
+    {
+      "name": "BarbarousWolf",
+      "stand_in": "volfu",
+      "pc_kind": null,
+      "why": "a wolf on four legs: Volfu has all 25 of its named body bones, nearly the same size (22 long and 10 high against 25-27 and 10-11), the same list of actions (stand, walk, run and circling, then a leaping bite) and the same rates (Infinity gives Volfu and both wolves HP 1.5, ATP 1.5, EXP 1.0). The two"
+    },
+    {
+      "name": "Komainu",
+      "stand_in": "sendillan",
+      "pc_kind": null,
+      "why": "a guardian dog on four legs that charges, bites and breathes: Sendillan is a four-legged beast of the same build (hips 13 high both, 23 long against 25) with a charge, a bite, a kick and a breath, and is another kind than the Volfu and the wolves it always stands with. Komainu has 1.5 times Sendilla"
+    },
+    {
+      "name": "Lion",
+      "stand_in": "polavohra",
+      "pc_kind": null,
+      "why": "a big beast on four legs that charges, strikes round itself and shoots fire: Polavohra has the same trunk (hip to neck 26 both, hips 22 high against 20), a charge, a bite, a strike all round, tail strikes and a ranged attack, and near rates (Infinity: HP 3.8, ATP 1.5, EXP 3.8 against 4.5, 1.25, 4.0)"
+    },
+    {
+      "name": "Marmadillo",
+      "stand_in": "kog-nadd",
+      "pc_kind": null,
+      "why": "a big armadillo that rolls at you, jumps and fires missiles: Kog Nadd is a big low beast on four legs (60 long both, hips 19 high against 18), with a charge for the roll, a jump, a strike all round and a ranged attack, and near rates (Infinity: HP 4.0, ATP 1.35, EXP 3.8 against 4.3, 1.6, 3.9). Its s"
+    },
+    {
+      "name": "Naval2",
+      "stand_in": "naval",
+      "pc_kind": 95,
+      "why": "nearest body, motions and attacks the beta has (out of its own files; the agents reports of 2026-12-23)"
+    },
+    {
+      "name": "GoBadira",
+      "stand_in": "badira",
+      "pc_kind": 99,
+      "why": "nearest body, motions and attacks the beta has (out of its own files; the agents reports of 2026-12-23)"
+    },
+    {
+      "name": "Saugita",
+      "stand_in": "ageeta",
+      "pc_kind": 100,
+      "why": "nearest body, motions and attacks the beta has (out of its own files; the agents reports of 2026-12-23)"
+    },
+    {
+      "name": "Gardin",
+      "stand_in": "ageeta",
+      "pc_kind": 101,
+      "why": "nearest body, motions and attacks the beta has (out of its own files; the agents reports of 2026-12-23)"
+    },
+    {
+      "name": "Kudetwob",
+      "stand_in": "zoona",
+      "pc_kind": 97,
+      "why": "nearest body, motions and attacks the beta has (out of its own files; the agents reports of 2026-12-23)"
+    },
+    {
+      "name": "GrassAssassin",
+      "stand_in": "kamatoze",
+      "pc_kind": 96,
+      "why": "nearest body, motions and attacks the beta has (out of its own files; the agents reports of 2026-12-23)"
+    },
+    {
+      "name": "BafalBlagga",
+      "stand_in": "kamatoze",
+      "pc_kind": 98,
+      "why": "nearest body, motions and attacks the beta has (out of its own files; the agents reports of 2026-12-23)"
+    },
+    {
+      "name": "Booma",
+      "stand_in": "golmoro",
+      "pc_kind": 102,
+      "why": "nearest body, motions and attacks the beta has (out of its own files; the agents reports of 2026-12-23)"
+    },
+    {
+      "name": "GoBooma",
+      "stand_in": "golmoro",
+      "pc_kind": 126,
+      "why": "nearest body, motions and attacks the beta has (out of its own files; the agents reports of 2026-12-23)"
+    },
+    {
+      "name": "JigoBooma",
+      "stand_in": "golmoro",
+      "pc_kind": 127,
+      "why": "nearest body, motions and attacks the beta has (out of its own files; the agents reports of 2026-12-23)"
+    },
+    {
+      "name": "BalSoza",
+      "stand_in": "gaozoran",
+      "pc_kind": 103,
+      "why": "nearest body, motions and attacks the beta has (out of its own files; the agents reports of 2026-12-23)"
+    },
+    {
+      "name": "Kakuwane",
+      "stand_in": "rappy",
+      "pc_kind": 104,
+      "why": "nearest body, motions and attacks the beta has (out of its own files; the agents reports of 2026-12-23)"
+    },
+    {
+      "name": "SEEDArdite",
+      "stand_in": "dilnazen",
+      "pc_kind": 105,
+      "why": "nearest body, motions and attacks the beta has (out of its own files; the agents reports of 2026-12-23)"
+    },
+    {
+      "name": "Orkdiran",
+      "stand_in": "sendillan",
+      "pc_kind": 107,
+      "why": "nearest body, motions and attacks the beta has (out of its own files; the agents reports of 2026-12-23)"
+    },
+    {
+      "name": "SinowaHidoki",
+      "stand_in": "grinna-bete-s",
+      "pc_kind": 108,
+      "why": "nearest body, motions and attacks the beta has (out of its own files; the agents reports of 2026-12-23)"
+    },
+    {
+      "name": "SEEDArgine",
+      "stand_in": "carriguine",
+      "pc_kind": 109,
+      "why": "nearest body, motions and attacks the beta has (out of its own files; the agents reports of 2026-12-23)"
+    },
+    {
+      "name": "Kohmazri",
+      "stand_in": "gaozoran",
+      "pc_kind": 111,
+      "why": "nearest body, motions and attacks the beta has (out of its own files; the agents reports of 2026-12-23)"
+    },
+    {
+      "name": "Ubakurada",
+      "stand_in": "polavohra",
+      "pc_kind": 112,
+      "why": "nearest body, motions and attacks the beta has (out of its own files; the agents reports of 2026-12-23)"
+    },
+    {
+      "name": "Zasyarogan",
+      "stand_in": "kamatoze",
+      "pc_kind": 113,
+      "why": "nearest body, motions and attacks the beta has (out of its own files; the agents reports of 2026-12-23)"
+    },
+    {
+      "name": "BeadGrude",
+      "stand_in": "grinna-bete-c",
+      "pc_kind": 114,
+      "why": "nearest body, motions and attacks the beta has (out of its own files; the agents reports of 2026-12-23)"
+    },
+    {
+      "name": "DelpuSulamy",
+      "stand_in": "bul-buna",
+      "pc_kind": 115,
+      "why": "nearest body, motions and attacks the beta has (out of its own files; the agents reports of 2026-12-23)"
+    },
+    {
+      "name": "Raigtas",
+      "stand_in": "tengohg",
+      "pc_kind": 117,
+      "why": "nearest body, motions and attacks the beta has (out of its own files; the agents reports of 2026-12-23)"
+    },
+    {
+      "name": "RappyPoreck",
+      "stand_in": "rappy",
+      "pc_kind": 120,
+      "why": "nearest body, motions and attacks the beta has (out of its own files; the agents reports of 2026-12-23)"
+    },
+    {
+      "name": "GolDolva2",
+      "stand_in": "gol-dolva",
+      "pc_kind": 121,
+      "why": "nearest body, motions and attacks the beta has (out of its own files; the agents reports of 2026-12-23)"
+    },
+    {
+      "name": "GrarlBasta",
+      "stand_in": "armed-taguba",
+      "pc_kind": 130,
+      "why": "nearest body, motions and attacks the beta has (out of its own files; the agents reports of 2026-12-23)"
+    },
+    {
+      "name": "GrarlObume",
+      "stand_in": "armed-ozuna",
+      "pc_kind": 131,
+      "why": "nearest body, motions and attacks the beta has (out of its own files; the agents reports of 2026-12-23)"
+    },
+    {
+      "name": "RoguesMazzu",
+      "stand_in": "rogues-male",
+      "pc_kind": 132,
+      "why": "nearest body, motions and attacks the beta has (out of its own files; the agents reports of 2026-12-23)"
+    },
+    {
+      "name": "RoguesWikko",
+      "stand_in": "rogues-female",
+      "pc_kind": 133,
+      "why": "nearest body, motions and attacks the beta has (out of its own files; the agents reports of 2026-12-23)"
+    },
+    {
+      "name": "Magashi",
+      "stand_in": "fullyen-curtz",
+      "pc_kind": 135,
+      "why": "nearest body, motions and attacks the beta has (out of its own files; the agents reports of 2026-12-23)"
+    }
+  ]
+}

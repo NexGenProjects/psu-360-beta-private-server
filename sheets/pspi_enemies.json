@@ -1,26 +1,106 @@
 {
   "sheet": "pspi_enemies",
   "about": "Phantasy Star Portable 2 Infinity's enemies (162 kinds in its missions) as the beta's 16 (sheets/enemies.json ids), for the PSPI missions tools/pspi_missions.py builds (added 2026-12-19). The beta can only show its own 16, so each PSPI enemy plays as the one of them closest in build and role. Rules are tried in order: the first whose pattern (a regular expression, any case) matches the PSPI name wins; fallback when none does. Change a row and run tools/pspi_missions.py again, then the Level Editor's --import-missions.",
-  "columns": ["pattern", "enemy", "why"],
+  "columns": [
+    "pattern",
+    "enemy",
+    "why"
+  ],
   "rows": [
-    {"pattern": "^(Pannon|Ageeta|Delsaban|Distova|Gohmon|Olgohmon|Goshin|Koltova|Ollaka|Polty|Rappy|Sendillan|Shagreece|Tengohg|Vahra)$", "enemy": "same", "why": "the beta has it"},
-    {"pattern": "Vahra|Vanda|Vohra|Gohra", "enemy": "vahra", "why": "lizard warriors"},
-    {"pattern": "^Ol|Drua|BilDeVear|Golmoro", "enemy": "olgohmon", "why": "big heavy beasts"},
-    {"pattern": "Gohm|Gohma", "enemy": "gohmon", "why": "armoured beasts"},
-    {"pattern": "Rappy", "enemy": "rappy", "why": "rappies"},
-    {"pattern": "Pannon|Lapucha|Kakuwane", "enemy": "pannon", "why": "small hoppers"},
-    {"pattern": "SEED|Ooze|Ardite|Svaltus", "enemy": "seed-vance", "why": "SEED forms"},
-    {"pattern": "Shark|Delpu|Delsaban|Deljaban|Saugita", "enemy": "delsaban", "why": "fast blade fighters"},
-    {"pattern": "Wolf|Volfu|Badira|Booma|BulBuna|Naval|Gardin", "enemy": "ageeta", "why": "beasts that rush"},
-    {"pattern": "Fly|Bee|Flapper|Kamatoze|Zoona|Mizura", "enemy": "ollaka", "why": "flyers"},
-    {"pattern": "Lily|Polavohra|Orkdiran|Jarba", "enemy": "polty", "why": "things that stay put and shoot"},
-    {"pattern": "Sinow|GSM|Bysha|Seeker|Bomalta|Gaino|Ozuna|Astark|BalSoza|Kudetwob|Robo|Mech|Canon|Cannon|Gun", "enemy": "sendillan", "why": "machines"},
-    {"pattern": "Kohmazri|Jishagara|Ubakurada|GrarlBasta|Oni|Tengu", "enemy": "tengohg", "why": "Neudaiz's ogres"},
-    {"pattern": "BUG|IllGill|Zasyarogan|Distova|Spider", "enemy": "distova", "why": "insects"},
-    {"pattern": "Sorcerer|Vobis|Assassin|Mazzu|Rogue", "enemy": "shagreece", "why": "tricksters"},
-    {"pattern": "Koltova|Ape|Kong", "enemy": "koltova", "why": "furry brawlers"},
-    {"pattern": "^boss:big$", "enemy": "olgohmon", "why": "a boss arena's stand-in boss (PSPI's bosses are no enemy group)"},
-    {"pattern": "^boss:guards$", "enemy": "gohmon", "why": "the guards with it"},
-    {"pattern": ".*", "enemy": "pannon", "why": "fallback: none of the rules above"}
+    {
+      "pattern": "^(AMFAssault|AMFHeavyArmed|AMFKanohne|AMFSolda|Ageeta|ArmedOzuna|ArmedTaguba|Astark|BUG|Badira|BafalBlagga|BalSoza|Baranz|BarbarousWolf|BeadGrude|BeeFlapper|BilDeMeran|BilDeVear|Booma|Bugge|Bugges|BulBuna|ByshaTypeKoh21|ByshaTypeOtsu32|Carriguine|ChaosBringer|ChaosSorcerer|DG|Darbelan|DarkBelra|DelBiter|Delnadian|DelpuSulamy|Delsaban|Dilnazen|Distova|DoVol|DragonFly|DruaGohra|EndrumSpada|EndrumVobis|EthanWaber|EvilShark|FinjerB|FinjerG|FinjerR|FireLily|FullyenCurtz|GSM05Seeker|GSM05bBomalta|GSM05mTirentos|GainoZeros|Galvapas|Gaozoran|Gardin|GiantBee|GoBadira|GoBooma|GohmaDilla|GohmaMethna|Gohmon|GolDolva|GolDolva2|Golmoro|Goshin|GrarlBasta|GrarlObume|GrassAssassin|GreenOoze|GrinnaBeteC|GrinnaBeteS|GuilShark|Gyaranzo|HeatRhino|Helga|HiruVol|IceLily|IllGill|IndiBelra|Jaggo|JaggoActe|JaggoAmure|JaggoSonichi|Jarba|JigoBooma|Jishagara|Jusnagun|Kagajibari|Kakuwane|Kamatoze|KogNadd|Kohmazri|Koltova|Komainu|Kudetwob|Lapucha|LightBringer|LiinaSukaya|Lion|LucaimNave|LutusJigga|Magashi|Marmadillo|MechaRappy|Medusa|MelonTortoise|MilLily|MiniRappy|Mizura|MotwobHydra|MotwobMedusa|NanoDragon|NarLily|Naval|Naval2|NewdayzHydra|NewdayzShark|NoVol|ObLily|Olgohmon|Ollaka|Ooze|Orgdus|Orkdiran|PalShark|Pannon|PoisonLily|Polavohra|Polty|Raigtas|Rappy|RappyAmure|RappyGug|RappyIggu|RappyLatan|RappyNoel|RappyPaska|RappyPoreck|RelicsFly|RelicsOoze|RelicsSvaltus|RoguesFemale|RoguesMale|RoguesMazzu|RoguesWikko|SEED-Vance|SEEDArdite|SEEDArgine|SEEDGuardianKn|SEEDGuardianSa|SEEDGuardianSh|SEEDGuardianTw|SEEDLabStaff|SEEDMagashi|SEEDOrachio|SakuRappy|SandRappy|Saugita|SavageWolf|SeedHydra|SeedMedusa|SeedOoze|SeedRhino|Sendillan|Shagreece|ShieldRhino|Shizuru2|ShizuruFake|SinowBeat|SinowGold|SinowaHidoki|SpeedFly|SpeedFlyZero|StateriaBeast|StateriaBerserk|StateriaFighter|SummerJaggo|SummerRappy|Svaltus|Tengohg|Ubakurada|Vahra|Vanda|VandaOrga|Vivienne|Volfu|YellowOoze|Yuto|Zasyarogan|Zoona)$",
+      "enemy": "same",
+      "why": "the server has it: the beta's own, or a row of its own by tools/own_enemy_rows.py (2026-12-23)"
+    },
+    {
+      "pattern": "Vahra|Vanda|Vohra|Gohra",
+      "enemy": "vahra",
+      "why": "lizard warriors"
+    },
+    {
+      "pattern": "^Ol|Drua|BilDeVear|Golmoro",
+      "enemy": "olgohmon",
+      "why": "big heavy beasts"
+    },
+    {
+      "pattern": "Gohm|Gohma",
+      "enemy": "gohmon",
+      "why": "armoured beasts"
+    },
+    {
+      "pattern": "Rappy",
+      "enemy": "rappy",
+      "why": "rappies"
+    },
+    {
+      "pattern": "Pannon|Lapucha|Kakuwane",
+      "enemy": "pannon",
+      "why": "small hoppers"
+    },
+    {
+      "pattern": "SEED|Ooze|Ardite|Svaltus",
+      "enemy": "seed-vance",
+      "why": "SEED forms"
+    },
+    {
+      "pattern": "Shark|Delpu|Delsaban|Deljaban|Saugita",
+      "enemy": "delsaban",
+      "why": "fast blade fighters"
+    },
+    {
+      "pattern": "Wolf|Volfu|Badira|Booma|BulBuna|Naval|Gardin",
+      "enemy": "ageeta",
+      "why": "beasts that rush"
+    },
+    {
+      "pattern": "Fly|Bee|Flapper|Kamatoze|Zoona|Mizura",
+      "enemy": "ollaka",
+      "why": "flyers"
+    },
+    {
+      "pattern": "Lily|Polavohra|Orkdiran|Jarba",
+      "enemy": "polty",
+      "why": "things that stay put and shoot"
+    },
+    {
+      "pattern": "Sinow|GSM|Bysha|Seeker|Bomalta|Gaino|Ozuna|Astark|BalSoza|Kudetwob|Robo|Mech|Canon|Cannon|Gun",
+      "enemy": "sendillan",
+      "why": "machines"
+    },
+    {
+      "pattern": "Kohmazri|Jishagara|Ubakurada|GrarlBasta|Oni|Tengu",
+      "enemy": "tengohg",
+      "why": "Neudaiz's ogres"
+    },
+    {
+      "pattern": "BUG|IllGill|Zasyarogan|Distova|Spider",
+      "enemy": "distova",
+      "why": "insects"
+    },
+    {
+      "pattern": "Sorcerer|Vobis|Assassin|Mazzu|Rogue",
+      "enemy": "shagreece",
+      "why": "tricksters"
+    },
+    {
+      "pattern": "Koltova|Ape|Kong",
+      "enemy": "koltova",
+      "why": "furry brawlers"
+    },
+    {
+      "pattern": "^boss:big$",
+      "enemy": "olgohmon",
+      "why": "a boss arena's stand-in boss (PSPI's bosses are no enemy group)"
+    },
+    {
+      "pattern": "^boss:guards$",
+      "enemy": "gohmon",
+      "why": "the guards with it"
+    },
+    {
+      "pattern": ".*",
+      "enemy": "pannon",
+      "why": "fallback: none of the rules above"
+    }
   ]
 }

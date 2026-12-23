@@ -1,0 +1,1345 @@
+{
+ "about": "What a boss arena's map needs of its own (added 2026-12-23), read by tools/boss_gates.py. One row a map (map: its file name with no .nbl; game: psu = the 360 / PC numbers, pspi = Portable 2 Infinity's; numbers: only gates of these boss numbers, in that game's own count; missions: only these missions, by the name the importer gives). boss_template: the sheets/bosses.json row to copy (null: the boss's own by its number, or the enemy group). pos, ry: in place of the gate's own spot and facing. points: the gyaos moves' arena points (x, y, z) where the template's don't fit. exit [x, y, z]: where the way out (and a stand-in group) stands when the gate itself is off the floor or above it. enemy_group [[enemy id, count]], wake, walk, group_pos: the stand-in while no template serves and where it stands. Any of tools/boss_gates.py OWN's columns (cutscene, form, moves, hp_rate ...) goes into the boss's row. from: whose finding it is. Infinity's arenas of the bosses the beta has (sr8001, sk8002, si8001, sd8003, sn8008, sd8002, sn8009, sn8010) have the beta arena's own floor, corner for corner (boss_gates.py floor), with the gate at the same spot: they need no row, but for the exits of Dulk Fakis' two arenas. area [centre x, z, radius] (added 2026-12-23): the level floor a borrowed dragon has here; its think's own arena points are moved and drawn in to it (boss_saved.py row_dragon).",
+ "rows": [
+  {
+   "map": "xf_sn_bs0701_00",
+   "game": "psu",
+   "numbers": [
+    6,
+    7
+   ],
+   "exit": [
+    0.0,
+    -22.2,
+    0.0
+   ],
+   "why": "the gate stands 22 above the arena's floor",
+   "from": "boss-placing"
+  },
+  {
+   "map": "xf_sn_sn8009_00",
+   "game": "pspi",
+   "numbers": [
+    7
+   ],
+   "exit": [
+    0.0,
+    -22.2,
+    0.0
+   ],
+   "why": "as bs0701",
+   "from": "boss-placing"
+  },
+  {
+   "map": "xf_sn_bs0800_00",
+   "game": "psu",
+   "numbers": [
+    8,
+    9
+   ],
+   "exit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "why": "the gate (0, -10, -300 or +300) is outside the round floor (radius 175 about 0, 0)",
+   "from": "boss-placing"
+  },
+  {
+   "map": "xf_sn_sn8010_00",
+   "game": "pspi",
+   "numbers": [
+    9
+   ],
+   "exit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "why": "as bs0800",
+   "from": "boss-placing"
+  },
+  {
+   "map": "xf_sn_bs1400_00",
+   "game": "psu",
+   "numbers": [
+    13
+   ],
+   "name": "Mother Brain",
+   "exit": [
+    0.0,
+    -38.3,
+    150.0
+   ],
+   "group_pos": [
+    0.0,
+    -38.3,
+    150.0
+   ],
+   "why": "the gate (0, -22, 0) hangs over open space: the walkway runs from z 50 to 365 and a wall closes it at z 46-61, so nobody could reach the stand-in or its pad (out/boss13)",
+   "from": "boss-placing"
+  },
+  {
+   "map": "xf_sn_sn8014_00",
+   "game": "pspi",
+   "numbers": [
+    14
+   ],
+   "name": "Mother Brain",
+   "exit": [
+    0.0,
+    -38.3,
+    150.0
+   ],
+   "group_pos": [
+    0.0,
+    -38.3,
+    150.0
+   ],
+   "why": "Infinity's map of bs1400: same walkway, floor -38.4 at z 150; the gate (0, -22, 0) is 12 under the floor there",
+   "from": "boss-placing"
+  },
+  {
+   "map": "xf_sn_sn8011_00",
+   "game": "pspi",
+   "numbers": [
+    12
+   ],
+   "name": "De Rol Le",
+   "boss_template": "onmagoug",
+   "pos": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "ry": 180.0,
+   "cutscene": -1,
+   "points": [
+    [
+     0.0,
+     45.0,
+     45.0
+    ],
+    [
+     45.0,
+     45.0,
+     0.0
+    ],
+    [
+     0.0,
+     45.0,
+     -45.0
+    ],
+    [
+     -45.0,
+     45.0,
+     0.0
+    ]
+   ],
+   "exit": [
+    0.0,
+    0.0,
+    50.0
+   ],
+   "group_pos": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "why": "Infinity's map of the same raft (collision equal to bs1100's); its gate too is over the water; the arena is a raft, a 148 x 148 floor at y 0 round 0, 0 (collision.ynr); the gate (200, 0, 0) is off it, over the water, for a boss that swims; the beta has no class for De Rol Le, so Onmagoug circles over the raft at 45, low and near enough to land on it",
+   "from": "boss-placing"
+  },
+  {
+   "map": "xf_sn_bs1100_00",
+   "game": "psu",
+   "numbers": [
+    12
+   ],
+   "name": "De Rol Le",
+   "boss_template": "onmagoug",
+   "pos": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "ry": 180.0,
+   "cutscene": -1,
+   "points": [
+    [
+     0.0,
+     45.0,
+     45.0
+    ],
+    [
+     45.0,
+     45.0,
+     0.0
+    ],
+    [
+     0.0,
+     45.0,
+     -45.0
+    ],
+    [
+     -45.0,
+     45.0,
+     0.0
+    ]
+   ],
+   "exit": [
+    0.0,
+    0.0,
+    50.0
+   ],
+   "group_pos": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "why": "the arena is a raft, a 148 x 148 floor at y 0 round 0, 0 (collision.ynr); the gate (200, 0, 0) is off it, over the water, for a boss that swims; the beta has no class for De Rol Le, so Onmagoug circles over the raft at 45, low and near enough to land on it",
+   "from": "boss12"
+  },
+  {
+   "map": "xf_sn_sn8012_00",
+   "game": "pspi",
+   "enemy_group": [
+    [
+     "seedmagashi",
+     1
+    ]
+   ],
+   "wake": 300,
+   "walk": 60,
+   "group_pos": [
+    0.0,
+    0.0,
+    40.0
+   ],
+   "why": "The real boss swims round a raft; the beta has no worm class. The raft is 148 wide; the flyers, dragons and Dulk Fakis 2 fight on much more floor (Dulk Fakis 2: 350 across), and Dulk Fakis 1 is fixed on a floor that runs 530 in front of it (bs0701), so none is a safe fit. The gate spot is 126 off th",
+   "from": "dark-falz"
+  },
+  {
+   "map": "xf_sn_sn8013_00",
+   "game": "pspi",
+   "boss_template": "dulk-fakis-2",
+   "pos": [
+    0.0,
+    -10.0,
+    -300.0
+   ],
+   "ry": 0.0,
+   "enemy_group": [
+    [
+     "seedmagashi",
+     1
+    ]
+   ],
+   "wake": 300,
+   "walk": 200,
+   "group_pos": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "why": "Same body model, textures and all 104 motions as Dulk Fakis 2; the gate in Max Attack Cross III is at the very place of Dulk Fakis 2's own gate on bs0800; this floor is wider (283 against 175).",
+   "from": "dark-falz"
+  },
+  {
+   "map": "xf_sn_sn8013_00",
+   "game": "pspi",
+   "boss_template": "dulk-fakis-2",
+   "pos": [
+    0.0,
+    -10.0,
+    -300.0
+   ],
+   "ry": 0.0,
+   "enemy_group": [
+    [
+     "seedmagashi",
+     1
+    ]
+   ],
+   "wake": 300,
+   "walk": 200,
+   "group_pos": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "why": "Same body model, textures and all 104 motions as Dulk Fakis 2; the gate in Max Attack Cross III is at the very place of Dulk Fakis 2's own gate on bs0800; this floor is wider (283 against 175).",
+   "from": "dark-falz",
+   "missions": [
+    "Max Attack Cross III"
+   ]
+  },
+  {
+   "map": "xf_sn_sn8013_00",
+   "game": "pspi",
+   "boss_template": "dulk-fakis-2",
+   "pos": [
+    0.0,
+    0.0,
+    -200.0
+   ],
+   "ry": 0.0,
+   "enemy_group": [
+    [
+     "seedmagashi",
+     1
+    ]
+   ],
+   "wake": 300,
+   "walk": 200,
+   "group_pos": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "why": "Same body model, textures and all 104 motions as Dulk Fakis 2; the gate in Max Attack Cross III is at the very place of Dulk Fakis 2's own gate on bs0800; this floor is wider (283 against 175).",
+   "from": "dark-falz",
+   "missions": [
+    "The 4th System"
+   ]
+  },
+  {
+   "map": "xf_sn_sn8013_00",
+   "game": "pspi",
+   "boss_template": "dulk-fakis-2",
+   "pos": [
+    0.0,
+    0.0,
+    -200.0
+   ],
+   "ry": 0.0,
+   "enemy_group": [
+    [
+     "seedmagashi",
+     1
+    ]
+   ],
+   "wake": 300,
+   "walk": 200,
+   "group_pos": [
+    0.0,
+    0.0,
+    -90.0
+   ],
+   "why": "Same body model, textures and all 104 motions as Dulk Fakis 2; the gate in Max Attack Cross III is at the very place of Dulk Fakis 2's own gate on bs0800; this floor is wider (283 against 175).",
+   "from": "dark-falz",
+   "missions": [
+    "The Dark God"
+   ]
+  },
+  {
+   "map": "xf_sn_sm8037_00",
+   "game": "pspi",
+   "numbers": [
+    18
+   ],
+   "name": "Reol Badia",
+   "boss_template": "magas-maggahna",
+   "pos": [
+    0.0,
+    -42.5,
+    0.0
+   ],
+   "ry": 180.0,
+   "cutscene": -1,
+   "hp_rate": 20.0,
+   "points": [
+    [
+     0.0,
+     -42.5,
+     -400.0
+    ],
+    [
+     -282.84,
+     -42.5,
+     -282.84
+    ],
+    [
+     -400.0,
+     -42.5,
+     0.0
+    ],
+    [
+     -282.84,
+     -42.5,
+     282.84
+    ],
+    [
+     0.0,
+     -42.5,
+     400.0
+    ],
+    [
+     282.84,
+     -42.5,
+     282.84
+    ],
+    [
+     400.0,
+     -42.5,
+     0.0
+    ],
+    [
+     282.84,
+     -42.5,
+     -282.84
+    ]
+   ],
+   "enemy_group": [
+    [
+     "grinna-bete-s",
+     1
+    ]
+   ],
+   "wake": 300,
+   "walk": 400,
+   "group_pos": [
+    0.0,
+    -42.5,
+    0.0
+   ],
+   "why": "One big walking machine, alone in its arena, with laser, homing missiles, mines, napalm, a jump attack and armour. Magas Maggahna is the beta's big ground machine boss with laser and missiles, and its own arena is as wide. Grinna Bete S is the beta machine with the nearest attacks: homing, napalm, s",
+   "from": "pspi-18"
+  },
+  {
+   "map": "xf_sn_sm8038_00",
+   "game": "pspi",
+   "numbers": [
+    19
+   ],
+   "name": "Duga Dunga",
+   "boss_template": "magas-maggahna",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 180.0,
+   "hp_rate": 20.0,
+   "points": [
+    [
+     0.0,
+     0.0,
+     -250.0
+    ],
+    [
+     -176.78,
+     0.0,
+     -176.78
+    ],
+    [
+     -250.0,
+     0.0,
+     -0.0
+    ],
+    [
+     -176.78,
+     0.0,
+     176.78
+    ],
+    [
+     0.0,
+     0.0,
+     250.0
+    ],
+    [
+     176.78,
+     0.0,
+     176.78
+    ],
+    [
+     250.0,
+     0.0,
+     -0.0
+    ],
+    [
+     176.78,
+     0.0,
+     -176.78
+    ]
+   ],
+   "enemy_group": [
+    [
+     "dg",
+     1
+    ]
+   ],
+   "wake": 300,
+   "walk": 250,
+   "group_pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "why": "Duga Dunga: one ground machine on four legs with laser, homing missiles, bombs and mines. Magas Maggahna is the beta's one big ground machine boss with laser and missiles; DG is the closest fixed body among the beta's enemies (bounding radius 59 against 93; its family's SEED plant is 70 but organic)",
+   "from": "pspi-19"
+  },
+  {
+   "map": "xf_sn_sp8001_00",
+   "game": "pspi",
+   "enemy_group": [
+    [
+     "kagajibari",
+     2
+    ]
+   ],
+   "wake": 300,
+   "walk": 250,
+   "group_pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "why": "Two bodies of one kind, the largest two-legged clawed giant in the beta (head 45 high, reach 38, against the ogres' 60 and 54; Olgohmon 15 and 14), with jump, body press, shockwave and spin motions like the ogres' own",
+   "from": "pspi-20"
+  },
+  {
+   "map": "xf_sn_sl8001_00",
+   "game": "pspi",
+   "enemy_group": [
+    [
+     "kagajibari",
+     2
+    ]
+   ],
+   "wake": 300,
+   "walk": 220,
+   "group_pos": [
+    -45.891,
+    0.0,
+    0.0
+   ],
+   "why": "Two bodies of one kind, the largest two-legged clawed giant in the beta (head 45 high, reach 38, against the ogres' 60 and 54; Olgohmon 15 and 14), with jump, body press, shockwave and spin motions like the ogres' own",
+   "from": "pspi-20"
+  },
+  {
+   "map": "xf_sn_mc8001_00",
+   "game": "pspi",
+   "numbers": [
+    21
+   ],
+   "enemy_group": [
+    [
+     "kagajibari",
+     2
+    ]
+   ],
+   "wake": 300,
+   "walk": 400,
+   "group_pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "why": "two big fighters on foot, as the real pair: Kagajibari is the beta enemy nearest in height (45 to 62), arm span (76 to 98) and bones (37 to 40, 26 names shared). De Ragan's nest is flat for 340 round him, here at most 273, with a 300 drop and no wall at much of the rim; the flyers and dragons are si",
+   "from": "pspi-21"
+  },
+  {
+   "map": "xf_sn_sn8020_00",
+   "game": "pspi",
+   "numbers": [
+    22
+   ],
+   "name": "Olga Spiritus",
+   "boss_template": "onmagoug",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 180.0,
+   "points": [
+    [
+     0.0,
+     70.0,
+     -250.0
+    ],
+    [
+     -166.67,
+     70.0,
+     -166.67
+    ],
+    [
+     -250.0,
+     70.0,
+     0.0
+    ],
+    [
+     -166.67,
+     70.0,
+     166.67
+    ],
+    [
+     0.0,
+     70.0,
+     250.0
+    ],
+    [
+     166.67,
+     70.0,
+     166.67
+    ],
+    [
+     250.0,
+     70.0,
+     0.0
+    ],
+    [
+     166.67,
+     70.0,
+     -166.67
+    ]
+   ],
+   "enemy_group": [
+    [
+     "dg",
+     1
+    ]
+   ],
+   "walk": 220,
+   "group_pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "why": "One big hovering body that stays in the middle and fights with lasers, shots and arms; round open floor with no wall above 9.6, the same gate and arrival layout as Onmagoug's own arena.",
+   "from": "pspi-22"
+  },
+  {
+   "map": "xf_sn_sd8004_00",
+   "game": "pspi",
+   "numbers": [
+    23
+   ],
+   "name": "Dol Vaveer",
+   "boss_template": "adahna-degahna",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "hp_rate": 16.0,
+   "points": [
+    [
+     0.0,
+     0.0,
+     -170.0
+    ],
+    [
+     -120.2,
+     0.0,
+     -120.2
+    ],
+    [
+     -170.0,
+     0.0,
+     -0.0
+    ],
+    [
+     -120.2,
+     0.0,
+     120.2
+    ],
+    [
+     -0.0,
+     0.0,
+     170.0
+    ],
+    [
+     120.2,
+     0.0,
+     120.2
+    ],
+    [
+     170.0,
+     0.0,
+     0.0
+    ],
+    [
+     120.2,
+     0.0,
+     -120.2
+    ]
+   ],
+   "enemy_group": [
+    [
+     "seed-vance",
+     1
+    ]
+   ],
+   "wake": 300,
+   "walk": 170,
+   "group_pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "why": "Dol Vaveer is one huge wooden body that stands in the middle and only turns, with two separate arms. SEED-Vance is the beta's biggest fixed body (radius 70 against 122), organic, with turn, stab and seed-shot motions and no walk. Adahna Degahna is nearest in size (131) and has separate hands, but is",
+   "from": "pspi-23"
+  },
+  {
+   "map": "xf_sn_sn8021_00",
+   "game": "pspi",
+   "numbers": [
+    24,
+    25
+   ],
+   "boss_template": "onmagoug",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "cutscene": -1,
+   "form": 1,
+   "style": "gyaos",
+   "enemy_group": [
+    [
+     "jusnagun",
+     1
+    ]
+   ],
+   "group_pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "why": "floor radius 204, no walls: Onmagoug's own points lie at 250, past it; these are its form 1 scaled to 130 (out/pspi-24/small_arena_rows.json)",
+   "from": "pspi-24",
+   "points": [
+    [
+     0.0,
+     70.0,
+     -130.0
+    ],
+    [
+     -86.67,
+     70.0,
+     -86.67
+    ],
+    [
+     -130.0,
+     70.0,
+     0.0
+    ],
+    [
+     -86.67,
+     70.0,
+     86.67
+    ],
+    [
+     0.0,
+     70.0,
+     130.0
+    ],
+    [
+     86.67,
+     70.0,
+     86.67
+    ],
+    [
+     130.0,
+     70.0,
+     0.0
+    ],
+    [
+     86.67,
+     70.0,
+     -86.67
+    ]
+   ]
+  },
+  {
+   "map": "xf_sn_sn8016_00",
+   "game": "pspi",
+   "boss_template": "de-ragan",
+   "pos": [
+    0.26,
+    0.3,
+    30.09
+   ],
+   "ry": 180.0,
+   "cutscene": -1,
+   "moves": "de-ragan",
+   "style": "dragon",
+   "enemy_group": [
+    [
+     "drua-gohra",
+     1
+    ]
+   ],
+   "group_pos": [
+    0.26,
+    0.3,
+    30.09
+   ],
+   "missions": [
+    "Fiery Onslaught"
+   ],
+   "why": "Both are one big winged dragon that walks, rushes, spins, bites, breathes fire and flies; De Ragan is the beta's one-headed one and runs with its own moves. The spot and facing are the disc's own gate.",
+   "from": "pspi-26",
+   "area": [
+    0.0,
+    0.0,
+    215.0
+   ]
+  },
+  {
+   "map": "xf_sn_sn8016_00",
+   "game": "pspi",
+   "boss_template": "de-ragan",
+   "pos": [
+    0.26,
+    0.3,
+    30.09
+   ],
+   "ry": 180.0,
+   "cutscene": -1,
+   "moves": "de-ragan",
+   "style": "dragon",
+   "enemy_group": [
+    [
+     "drua-gohra",
+     1
+    ]
+   ],
+   "group_pos": [
+    0.26,
+    0.3,
+    30.09
+   ],
+   "missions": [
+    "LWG Stage 2: Cave"
+   ],
+   "why": "Both are one big winged dragon that walks, rushes, spins, bites, breathes fire and flies; De Ragan is the beta's one-headed one and runs with its own moves. The spot and facing are the disc's own gate.",
+   "from": "pspi-26",
+   "area": [
+    0.0,
+    0.0,
+    215.0
+   ]
+  },
+  {
+   "map": "xf_sn_sn8016_00",
+   "game": "pspi",
+   "boss_template": "de-ragan",
+   "pos": [
+    0.26,
+    0.3,
+    30.09
+   ],
+   "ry": 180.0,
+   "cutscene": -1,
+   "moves": "de-ragan",
+   "style": "dragon",
+   "enemy_group": [
+    [
+     "drua-gohra",
+     1
+    ]
+   ],
+   "group_pos": [
+    0.26,
+    0.3,
+    30.09
+   ],
+   "missions": [
+    "Phantom Fissure"
+   ],
+   "why": "Both are one big winged dragon that walks, rushes, spins, bites, breathes fire and flies; De Ragan is the beta's one-headed one and runs with its own moves. The spot and facing are the disc's own gate.",
+   "from": "pspi-26",
+   "area": [
+    0.0,
+    0.0,
+    215.0
+   ]
+  },
+  {
+   "map": "xf_sn_sn8016_00",
+   "game": "pspi",
+   "boss_template": "de-ragan",
+   "pos": [
+    0.0,
+    0.3,
+    0.0
+   ],
+   "ry": 180.0,
+   "cutscene": -1,
+   "moves": "de-ragan",
+   "style": "dragon",
+   "enemy_group": [
+    [
+     "drua-gohra",
+     1
+    ]
+   ],
+   "group_pos": [
+    0.0,
+    0.3,
+    0.0
+   ],
+   "missions": [
+    "Forest of Illusion"
+   ],
+   "why": "Both are one big winged dragon that walks, rushes, spins, bites, breathes fire and flies; De Ragan is the beta's one-headed one and runs with its own moves. The spot and facing are the disc's own gate.",
+   "from": "pspi-26",
+   "area": [
+    0.0,
+    0.0,
+    215.0
+   ]
+  },
+  {
+   "map": "xf_sn_sn8016_00",
+   "game": "pspi",
+   "boss_template": "de-ragan",
+   "pos": [
+    12.89,
+    0.3,
+    26.17
+   ],
+   "ry": 180.0,
+   "cutscene": -1,
+   "moves": "de-ragan",
+   "style": "dragon",
+   "enemy_group": [
+    [
+     "drua-gohra",
+     1
+    ]
+   ],
+   "group_pos": [
+    12.89,
+    0.3,
+    26.17
+   ],
+   "missions": [
+    "Stage 4: Trial by Fire: VR"
+   ],
+   "why": "Both are one big winged dragon that walks, rushes, spins, bites, breathes fire and flies; De Ragan is the beta's one-headed one and runs with its own moves. The spot and facing are the disc's own gate.",
+   "from": "pspi-26",
+   "area": [
+    0.0,
+    0.0,
+    215.0
+   ]
+  },
+  {
+   "map": "xf_sn_sn8017_00",
+   "game": "pspi",
+   "numbers": [
+    27
+   ],
+   "name": "Orga Dyran",
+   "boss_template": "de-ragan",
+   "pos": [
+    -1.64,
+    -0.6,
+    1.51
+   ],
+   "ry": 0.0,
+   "cutscene": -1,
+   "form": 0,
+   "moves": "de-ragan",
+   "style": "dragon",
+   "exit": [
+    -0.02,
+    -0.15,
+    -80.89
+   ],
+   "enemy_group": [
+    [
+     "drua-gohra",
+     1
+    ]
+   ],
+   "group_pos": [
+    -1.64,
+    -0.6,
+    1.51
+   ],
+   "why": "Both are one big winged dragon that walks, rushes, spins, bites, stomps or strikes with the tail, breathes and flies; De Ragan is the only one-headed dragon of the beta and its fight runs. Same choice as Infinity bosses 26 and 28.",
+   "from": "pspi-27",
+   "area": [
+    0.0,
+    0.0,
+    250.0
+   ]
+  },
+  {
+   "map": "xf_sn_sd8005_00",
+   "game": "pspi",
+   "numbers": [
+    28
+   ],
+   "name": "Dyla Bravas",
+   "boss_template": "de-ragan",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "cutscene": -1,
+   "form": 0,
+   "moves": "de-ragan",
+   "style": "dragon",
+   "enemy_group": [
+    [
+     "jusnagun",
+     1
+    ]
+   ],
+   "group_pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "why": "Dyla Bravas is a winged dragon on two legs that bites, breathes, stamps, charges, spins its tail and takes off; De Ragan has a motion for each of these. It is the beta's own boss with a working fight, and this floor is clear farther out than its own nest's nearest edge (140 from its spot).",
+   "from": "pspi-28",
+   "area": [
+    0.0,
+    0.0,
+    260.0
+   ]
+  },
+  {
+   "map": "xf_sn_sn8023_00",
+   "game": "pspi",
+   "name": "Olga Flow",
+   "enemy_group": [
+    [
+     "seedmagashi",
+     1
+    ]
+   ],
+   "wake": 300,
+   "walk": 70,
+   "group_pos": [
+    0.0,
+    2.0,
+    0.0
+   ],
+   "why": "95 radius is too small for a beta dragon (body sphere 97-106, neck 74 and tail 112 more) or a flyer (wings 152 across, arena points 250 out, over no floor). SEED Magashi is the beta's toughest giant but Carriguine (hp rate 11, Olgohmon today 0.9), a corrupted man like Olga Flow, with breath, charge ",
+   "from": "pspi-29"
+  },
+  {
+   "map": "xf_sn_sn8024_00",
+   "game": "pspi",
+   "name": "Olga Flow (final form)",
+   "boss_template": "onmagoug",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 180.0,
+   "cutscene": -1,
+   "form": 1,
+   "moves": "onmagoug",
+   "style": "gyaos",
+   "enemy_group": [
+    [
+     "seedmagashi",
+     1
+    ]
+   ],
+   "group_pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "why": "the arena matches Onmagoug's own (xf_sn_bs0200_00: centre 0, 0, floor y 0, round floor 345-390) so its fight fits unchanged. De Ragan would fit by size too, but this boss is one tall body and Onmagoug (bones to 130 high) is nearer than a dragon with neck and tail",
+   "from": "pspi-29"
+  },
+  {
+   "map": "xf_sn_sn8025_00",
+   "game": "pspi",
+   "numbers": [
+    31
+   ],
+   "name": "Giel Zohg",
+   "enemy_group": [
+    [
+     "kagajibari",
+     1
+    ]
+   ],
+   "wake": 300,
+   "walk": 150,
+   "group_pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "why": "One ground body with a shell, claws, dash and rolling attack, alone in its arena. No beta boss is a ground animal but the dragons, and they don't fit: body sphere 97-106 with neck and tail as extra bodies, on a floor of radius 195, while De Ragan's own nest is 355-735 to the wall and its own move po",
+   "from": "pspi-31"
+  },
+  {
+   "map": "xf_sn_sn8027_00",
+   "game": "pspi",
+   "boss_template": "de-ragan",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 90.0,
+   "cutscene": -1,
+   "moves": "de-ragan",
+   "style": "dragon",
+   "enemy_group": [
+    [
+     "seedmagashi",
+     1
+    ]
+   ],
+   "group_pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "why": "Dios is one big ground boss that walks, rushes, jumps, breathes flame and has a tail; De Ragan is the beta boss nearest to that and the one that runs with its own moves. The disc is wider than De Ragnus's own arena.",
+   "from": "pspi-32",
+   "area": [
+    0.0,
+    0.0,
+    340.0
+   ]
+  },
+  {
+   "map": "xf_sn_sn8026_00",
+   "game": "pspi",
+   "numbers": [
+    33
+   ],
+   "name": "Volna Gravka",
+   "boss_template": "adahna-degahna",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "hp_rate": 8.0,
+   "points": [
+    [
+     0.0,
+     0.0,
+     200.0
+    ],
+    [
+     141.42,
+     0.0,
+     141.42
+    ],
+    [
+     200.0,
+     0.0,
+     0.0
+    ],
+    [
+     141.42,
+     0.0,
+     -141.42
+    ],
+    [
+     0.0,
+     0.0,
+     -200.0
+    ],
+    [
+     -141.42,
+     0.0,
+     -141.42
+    ],
+    [
+     -200.0,
+     0.0,
+     0.0
+    ],
+    [
+     -141.42,
+     0.0,
+     141.42
+    ]
+   ],
+   "enemy_group": [
+    [
+     "grinna-bete-s",
+     1
+    ],
+    [
+     "gsm05-seeker",
+     4
+    ]
+   ],
+   "wake": 300,
+   "walk": 250,
+   "group_pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "why": "One big ground machine (caterpillar feet with drills, claws on chains, body cannon, rockets, mines, 2 bits, dash). Adahna Degahna is the beta's big machine boss with a whip arm, dash attack, laser, missiles and barrage, on a flat arena with its gate at the centre as here. A dragon has no such arena ",
+   "from": "pspi-33"
+  },
+  {
+   "map": "xf_sn_sn8028_00",
+   "game": "pspi",
+   "boss_template": "onmagoug",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 90.0,
+   "enemy_group": [
+    [
+     "kagajibari",
+     1
+    ]
+   ],
+   "wake": 300,
+   "walk": 180,
+   "group_pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "why": "Big (radius 124) and works in our server already; its fight is built round (0, 0) with a radius of 250, the same centre as this arena. The dragons' own files fix their area elsewhere (De Ragan centre 230,-220; Zoal Goug centre 130,130, 750 long).",
+   "from": "pspi-34"
+  },
+  {
+   "map": "xf_sn_bs1500_00",
+   "game": "psu",
+   "numbers": [
+    11
+   ],
+   "name": "Alterazgohg",
+   "boss_template": "de-ragnus",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "cutscene": -1,
+   "hp_rate": 12.7,
+   "atp_rate": 1.9,
+   "dfp_rate": 1.6,
+   "ata_rate": 4.1,
+   "evp_rate": 1.7,
+   "luck_rate": 0.9,
+   "exp_rate": 22.5,
+   "exit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "group_pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "why": "Alterazgohg (TBossRutsuDragon) has no class in the beta; its think is De Ragnus's (78 of 81 moves the same, both arenas centre 0, 0, size 300 x 300), so De Ragnus plays it at the gate's own spot; the floor is flat at y 0 to 493 from the middle, no wall, players come in at (0, 0, 365) facing it. Rate",
+   "from": "boss11"
+  },
+  {
+   "map": "xf_sn_sn8029_00",
+   "game": "pspi",
+   "numbers": [
+    13
+   ],
+   "name": "Bil De Golus",
+   "boss_template": "de-ragan",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "cutscene": -1,
+   "moves": "bil-de-golus",
+   "style": "dragon",
+   "enemy_group": [
+    [
+     "olgohmon",
+     1
+    ],
+    [
+     "gohmon",
+     4
+    ]
+   ],
+   "group_pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "why": "Bil De Golus is a single-headed ground and air dragon with De Ragan's skeleton, size and motion list; the floor is flat and open, wider than the dragon needs.",
+   "from": "pspi-13",
+   "area": [
+    0.0,
+    0.0,
+    300.0
+   ]
+  },
+  {
+   "map": "xf_sn_sn8015_00",
+   "game": "pspi",
+   "numbers": [
+    11
+   ],
+   "name": "Alterazgohg",
+   "boss_template": "de-ragnus",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "cutscene": -1,
+   "hp_rate": 12.7,
+   "atp_rate": 1.9,
+   "dfp_rate": 1.6,
+   "ata_rate": 4.1,
+   "evp_rate": 1.7,
+   "luck_rate": 0.9,
+   "exp_rate": 22.5,
+   "exit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "group_pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "why": "Infinity's map of bs1500 (White Beast, Fiery Fugue): the same gate and arrival spot, and floor at y 0 under the gate and all 36 arena points of De Ragnus's think",
+   "from": "join-boss"
+  },
+  {
+   "map": "xf_sn_sk8001_00",
+   "game": "pspi",
+   "numbers": [
+    10
+   ],
+   "name": "Zoal Goug",
+   "area": [
+    0.0,
+    130.0,
+    637.5
+   ],
+   "why": "Infinity's map of bs0110 ends at x 650: five of Zoal Goug's ground points lay past it. Its points drawn in to 85 % round (0, 130) all have floor under them",
+   "from": "join-boss"
+  }
+ ]
+}

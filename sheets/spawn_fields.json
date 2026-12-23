@@ -1,0 +1,30 @@
+{
+ "sheet": "spawn_fields",
+ "about": "Which of an enemy entry's own fields the server sends and plays by (added 2026-12-23), generated into Zones as switches and read by server/Data/SpawnFields.cs. An enemy row of a saved mission (or of spawns.json) may name an element (fire, ice, lightning, ground, light, dark: another coloured skin of the same enemy) and a level (added to the mission rank's creature level). A row with neither plays exactly as before. The skins and levels each enemy has are in enemy_forms.json. on: 1 or 0.",
+ "columns": [
+  "id",
+  "on",
+  "what",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "elements",
+   "on": 1,
+   "what": "An entry's element goes into the enemy file (+2) when the enemy has textures for it, else its own (1); the server's enemy carries the same element in hits",
+   "source": "82347E00 loads the skins asked for, 82349340 / 823D0FC8 / 823D10A8 give the enemy that skin and element"
+  },
+  {
+   "id": "level_offsets",
+   "on": 1,
+   "what": "An entry's level goes into the enemy file (+0x18) and the server makes the enemy at the rank's creature level + it (1-200): its health, attack, defence, EXP and its form",
+   "source": "82338DC0 / 823D2D48: the game makes an enemy at the zone's level + the entry's +0x18, held to 1-200; 823D2DA8 picks its form at that level"
+  },
+  {
+   "id": "own_element",
+   "on": 0,
+   "what": "An enemy with no element of its own row carries its type's element, and every enemy the game's element percent (enemy_forms.json). Off: enemies.json's element and element_percent, as before",
+   "source": "823320A0: a neutral entry's enemy takes its Param file's element (+0x5C); 823AD920 / 823AD088: percent = level row +0x14 (5) x Param +0x24. Off until the user asks: it changes every hit (enemy hits are frozen)"
+  }
+ ]
+}

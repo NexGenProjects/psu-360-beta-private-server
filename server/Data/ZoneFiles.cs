@@ -29,8 +29,8 @@ namespace PsuServer.Data
         const int FenceType = 17, FenceParams = 0x3C, TerminalType = 22, TerminalParams = 0x2C;     // TObjFence (82124088), the key terminal (8211C5A0): sheets/laser_fences.json
         const int BossType = 0x23, BossParams = 0x1C;     // TBossGate (821769F0, ctor 82176848): makes its boss as it is built (sheets/bosses.json)
         const int SpawnParams = 0x64, SpawnTriggerAt = 0x0C, SpawnRoamAt = 0x54, SpawnSwitchesAt = 0x5C;
-        const int SpawnHeadSize = 12, SpawnEntrySize = 0x24, WaveSize = 0x10, GroupSize = 0x18, EntryCountAt = 0x10;
-        const int WaitForPlayer = 1, FirstBit = 1;
+        const int SpawnHeadSize = 12, SpawnEntrySize = 0x24, WaveSize = 0x10, GroupSize = 0x18, EntryCountAt = 0x10, EntryLevelAt = 0x18;
+        const int WaitForPlayer = 1;
         const int ClerkClass = 2, ClerkType = 18, ClerkParams = 0x24, ClerkBlank = 0x10;      // TObjNpc (82125EB8, 821258F8)
         const int ShopClass = 1, ShopType = 45, ShopParams = 0x40, MaxLinkedClerk = 127;       // TObjColliShopCounter (82121FA0, params read by 82122008)
         const int MarkerType = 4, MarkerParams = 0x2C;      // TObjUnbreak: model row 3000 + its first two bytes
@@ -94,6 +94,25 @@ namespace PsuServer.Data
         {
             var t = Zones.MusicTracks.FirstOrDefault(x => x.Track == track);
             return t == null || ImportedMissions.DataDir == null || System.IO.File.Exists(System.IO.Path.Combine(ImportedMissions.DataDir, t.File));
+        }
+
+        /// <summary>
+        /// A boss scene (an id of the game's scene table) whose files the server's copy of the game holds. DATA/xf_ypdEvent.afs has one entry a scene: the beta's
+        /// 6 (De Ragan's and Onmagoug's), the full game's 162 (every boss's). Added 2026-12-23.
+        /// </summary>
+        public static bool SceneInGame(int scene)
+        {
+            const int FullGame = 162;
+            if (scene < 0 || ImportedMissions.DataDir == null) return false;
+            try
+            {
+                var head = new byte[8];
+                using (var f = System.IO.File.OpenRead(System.IO.Path.Combine(ImportedMissions.DataDir, "xf_ypdEvent.afs")))
+                    if (f.Read(head, 0, 8) < 8) return false;
+                int count = BitConverter.ToInt32(head, 4);
+                return count >= FullGame || count >= 6 && (scene == 100 || scene == 101 || scene == 200 || scene == 201);
+            }
+            catch (System.IO.IOException) { return false; }
         }
 
         /// <summary>debug_overlay: a solid block stands at every spawn.</summary>
@@ -273,10 +292,11 @@ namespace PsuServer.Data
             w.U16(b.FlagStart);                 // +4
             w.U16(b.FlagDefeat);                // +6 set when the boss falls
             w.U16(b.FlagEnd);                   // +8 set when the fight is over, or at once with no boss
-            w.U16(0);                           // +0xA
+            w.U16(b.Variant);                   // +0xA (added 2026-12-23) 65535: the boss speaks, and Adahna Degahna and Magas Maggahna (ctor 8214B980) show the other of their two pilot parts; anything else is silent
             w.U8((byte)(b.Kind + 1));           // +0xC the boss table's row + 1 (82175B50 takes it less one); 8239EF28 gets it at the defeat
             w.Zero(3);                          // +0xD..+0xF, each less one goes into the boss's description (only passed along in messages)
-            w.Zero(8);                          // +0x10
+            w.U32(unchecked((uint)b.Cutscene));     // +0x10 the scene the boss plays at its entrance, +0x14 the one at its death: ids of the scene table 82726130, -1 none (821765B8 hands both
+            w.U32(unchecked((uint)b.DefeatScene));  // to the boss, 82172718 loads them; a scene the game's ypdEvent.ynr doesn't hold is passed over); as in the full game's gates, added 2026-12-23
             w.U16(b.SaveBit);                   // +0x18 the save's boss-defeated bit (82207F18), 65535 none
             w.U8(0);                            // +0x1A 1 sets the boss's flag 8
             w.U8(0);
@@ -385,6 +405,7 @@ namespace PsuServer.Data
             var heads = new List<int>();
             var lists = new List<int>();
             var waves = new List<int>();
+            var fields = SpawnFields.At(map.Id, EnemyLevelOf(map.Quest));        // each entry's element and level offset (added 2026-12-23)
             foreach (var s in spawns)
             {
                 heads.Add(w.Position);
@@ -400,9 +421,11 @@ namespace PsuServer.Data
                     {
                         int at = w.Position;
                         w.U16(e.Row);
-                        w.U16(FirstBit);
+                        w.U16(fields[e].Mask);                  // its element's bit: 1 its own, 2 fire, 4 ice, 8 lightning, 0x10 ground, 0x20 light, 0x40 dark
                         w.Zero(at + EntryCountAt - w.Position);
                         w.U16(e.Count);
+                        w.Zero(at + EntryLevelAt - w.Position);
+                        w.U16((ushort)(short)fields[e].LevelOffset);
                         w.Zero(at + SpawnEntrySize - w.Position);
                     }
                 }
@@ -683,6 +706,25 @@ namespace PsuServer.Data
         }
 
         /// <summary>
+        /// A full-game person's settings, with a talk number no one else needs. The game keeps one person a number in a place: each TObjNpc puts itself
+        /// under its number (+2, 82124A48) and takes out whoever had it (8221FAF8), and the script turns talking on for whoever is there then
+        /// (syscall 324: 8221FEC0). Extra Mode's silent people come last in the file, and the one numbered 1 took the type clerk's number on
+        /// Guardians Colony 5 and in the three GUARDIANS branches, so she could not be talked to. A person with no lines here steps aside. Added 2026-12-23.
+        /// </summary>
+        static byte[] KeepTalkNumber(Zones.LobbyObject o, List<Zones.LobbyObject> people, List<Talker> talkers)
+        {
+            const int NumberAt = 2, Spare = 900;
+            if (o.Class != ClerkClass || o.Type != ClerkType || o.Params.Length < NumberAt + 2 || o.Talk >= 0 && o.Lines.Length > 0) return o.Params;
+            var needed = new HashSet<int>(talkers.Select(t => t.Npc.Talk).Concat(people.Where(x => x.Talk >= 0 && x.Lines.Length > 0).Select(x => x.Talk)));
+            if (!needed.Contains(o.Params[NumberAt] << 8 | o.Params[NumberAt + 1])) return o.Params;
+            int free = Enumerable.Range(Spare, 1000).Where(n => !needed.Contains(n)).ElementAt(people.IndexOf(o));
+            var b = (byte[])o.Params.Clone();
+            b[NumberAt] = (byte)(free >> 8);
+            b[NumberAt + 1] = (byte)free;
+            return b;
+        }
+
+        /// <summary>
         /// A shop counter (82122008): its reach, the camera's points in the clerk's own space, the clerk, its greeting, the shop and the kind of menu.
         /// The counter names its clerk by npc number (= model) in a signed byte (82121DF0). A model above 127, or one another clerk of the place
         /// also wears (the game takes whichever object 1800 + it it finds: 0.6.101 linked the first wearer, and its camera sometimes turned to the
@@ -815,9 +857,14 @@ namespace PsuServer.Data
         /// <summary>A partner the zone's script brings in on arriving (apc.create, then apc.team_into its seat): the mag (mag_evolution.json party).</summary>
         public sealed class PartnerCall { public int Npc, Slot; public float X, Y, Z, Dir; }
 
-        public static byte[] ZoneNbl(int questId, int zone, Character saved = null, ISet<string> gone = null, bool newCharacter = false, int music = -1, PartnerCall partner = null)
+        /// <summary>The zone of one block, that block as this run lays it out (MissionLayouts, added 2026-12-23).</summary>
+        public static byte[] ZoneNbl(Zones.Map at, Character saved = null, ISet<string> gone = null, bool newCharacter = false, int music = -1, PartnerCall partner = null) =>
+            ZoneNbl(at.Quest, at.Zone, saved, gone, newCharacter, music, partner, at);
+
+        public static byte[] ZoneNbl(int questId, int zone, Character saved = null, ISet<string> gone = null, bool newCharacter = false, int music = -1, PartnerCall partner = null, Zones.Map block = null)
         {
-            var maps = MapsOf(questId).Where(m => m.Zone == zone).ToList();
+            var homes = MapsOf(questId).Where(m => m.Zone == zone).ToList();
+            var maps = MissionLayouts.In(homes, block);      // block: the one being made, as this run lays it out (added 2026-12-23)
             var w = new RelWriter();
             int root = w.Position;
             w.U16(maps[0].Area);
@@ -852,7 +899,7 @@ namespace PsuServer.Data
                 var dressers = Zones.DressingRooms.Where(d => d.Place == m.Id && !(d.Only == "after-class" && newCharacter)).ToList();      // dressing rooms (added 2026-12-20)
                 var raws = Zones.LobbyObjects.Where(o => o.Place == m.Id).ToList();      // the full game's own people and fittings (lobby_objects.json, added 2026-12-21)
                 var goals = Zones.BlockDoors.Where(d => d.Place == m.Id && !transporters.Any(t => t.Door == d.Id)).ToList();      // a door a teleporter replaces: its goal left out (its warp row stays)
-                var arrivals = Zones.BlockDoors.Where(d => d.To == m.Id && d.Entry != m.Entry).ToList();
+                var arrivals = Zones.BlockDoors.Where(d => d.To == homes[i].Id && d.Entry != m.Entry && !MissionLayouts.IsLayout(d.Place)).ToList();
                 var keys = Zones.Keys.Where(k => k.Place == m.Id && !(gone?.Contains(k.Id) ?? false)).ToList();
                 var shops = ShopsAt(m.Id);
                 var npcs = ImportedMissions.NpcsAt(m.Id).Concat(LobbyEdits.NpcsAt(m.Id)).ToList();     // the Level Editor's people (a mission's, the Lobby editor's): a clerk with no shop
@@ -1003,7 +1050,7 @@ namespace PsuServer.Data
                 for (int o = 0; o < raws.Count; o++)
                 {
                     w.PatchPtr(rawParams[o], w.Position);
-                    foreach (var b in raws[o].Params) w.U8(b);      // the full game's own bytes (no pointers in these types' settings)
+                    foreach (var b in KeepTalkNumber(raws[o], raws, talkers)) w.U8(b);      // the full game's own bytes (no pointers in these types' settings)
                 }
             }
 
@@ -1015,10 +1062,10 @@ namespace PsuServer.Data
             }
             int track = music >= 0 ? music : maps[0].Music;       // music: the mission's own choice in MongoDB (0 = none), or -1 for the zones sheet's
             if (track > 0 && !TrackInGame(track)) track = 0;      // a track whose file the game lacks (the full game's, before the DLC Importer copies it): none, added 2026-12-21
-            if (track > 0 || partner != null || maps.Any(m => m.Kind == "room" || Zones.Bosses.Any(b => b.Place == m.Id && b.Cutscene >= 0) || TalkersAt(m.Id).Count > 0 || SpeakersAt(m.Id).Count > 0 || CaptionsAt(m.Id).Count > 0 || Zones.StoryScenes.Any(x => x.Place == m.Id)))
+            if (track > 0 || partner != null || homes.Any(m => m.Kind == "room" || TalkersAt(m.Id).Count > 0 || SpeakersAt(m.Id).Count > 0 || CaptionsAt(m.Id).Count > 0 || Zones.StoryScenes.Any(x => x.Place == m.Id)))
             {
                 var texts = new List<string> { maps[0].Name };
-                files.Add(new NblFile { Name = "script.bin", Data = ZoneScript(track, maps, texts, partner) });     // music, any boss's cutscene, the people you talk to, the mag's Talk
+                files.Add(new NblFile { Name = "script.bin", Data = ZoneScript(track, homes, texts, partner) });     // music, the people you talk to, the mag's Talk
                 files.Add(new NblFile { Name = "text.bin", Data = CounterFiles.Text(texts) });     // the script runs only when the zone has a text.bin too (82308A7C); its talk lines too
             }
             return Nbl.Pack(files);
@@ -1026,7 +1073,6 @@ namespace PsuServer.Data
 
         static uint Bits(float f) => BitConverter.ToUInt32(BitConverter.GetBytes(f), 0);
 
-        const int PlayRtm = 242;        // movie.play_rtm(id, fade) (822F4888): a real-time scene by the id the beta's scene table (82726130) lists; 301 (822F0E00), used before 2026-12-21, is work.zone_cndflag_on and played nothing
         const int PlayPrm = 240, FadeIn = 232, FadeOut = 233, CutInChat = 109;      // movie.play_prm(id, fade), direction.fade_in(frames) / fade_out(n), mes.cut_in_chat (the full game's story scripts), added 2026-12-21
         const int PlayBgm = 253;        // sound.play_bgm: syscall table 82741710 numbered from 100 (822EBCE0), entry 153 = 822F85B0, track = second pop x 1000 + first pop
 
@@ -1055,10 +1101,8 @@ namespace PsuServer.Data
             for (int e = 0; e < events.Count; e++)
             {
                 var code = track > 0 ? new List<uint> { 0x02, 0, 0x02, (uint)track, 0x61, PlayBgm } : new List<uint>();     // push 0, push track, syscall
-                if (e >= 2)                                                                     // arriving in this map: its boss's cutscene, and its people may be talked to
+                if (e >= 2)                                                                     // arriving in this map: its people may be talked to (a boss plays its own scenes, BossBody; until 2026-12-23 the script did)
                 {
-                    foreach (var b in Zones.Bosses.Where(b => b.Place == maps[e - 2].Id && b.Cutscene >= 0))
-                        code.AddRange(new uint[] { 0x02, (uint)b.Cutscene, 0x02, 1, 0x61, PlayRtm, 0x56 });
                     foreach (var t in TalkersAt(maps[e - 2].Id))
                         code.AddRange(new uint[] { 0x02, (uint)t.Npc.Talk, 0x61, TalkScript.TalkOn });
                     foreach (var o in SpeakersAt(maps[e - 2].Id))

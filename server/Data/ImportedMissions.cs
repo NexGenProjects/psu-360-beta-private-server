@@ -45,15 +45,15 @@ namespace PsuServer.Data
             return s.Trim('-');
         }
 
-        static string Text(Dictionary<string, object> d, string k, string otherwise = "") => d != null && d.TryGetValue(k, out var v) && v != null ? Convert.ToString(v, CultureInfo.InvariantCulture) : otherwise;
+        internal static string Text(Dictionary<string, object> d, string k, string otherwise = "") => d != null && d.TryGetValue(k, out var v) && v != null ? Convert.ToString(v, CultureInfo.InvariantCulture) : otherwise;
         static double Num(Dictionary<string, object> d, string k, double otherwise = 0)
         {
             if (d == null || !d.TryGetValue(k, out var v) || v == null) return otherwise;
             try { return Convert.ToDouble(v, CultureInfo.InvariantCulture); } catch { return otherwise; }
         }
         static float F(Dictionary<string, object> d, string k, double otherwise = 0) => (float)Num(d, k, otherwise);
-        static int I(Dictionary<string, object> d, string k, int otherwise = 0) => (int)Math.Round(Num(d, k, otherwise));
-        static List<Dictionary<string, object>> List(Dictionary<string, object> d, string k) =>
+        internal static int I(Dictionary<string, object> d, string k, int otherwise = 0) => (int)Math.Round(Num(d, k, otherwise));
+        internal static List<Dictionary<string, object>> List(Dictionary<string, object> d, string k) =>
             d != null && d.TryGetValue(k, out var v) && v is List<object> l ? l.OfType<Dictionary<string, object>>().ToList() : new List<Dictionary<string, object>>();
 
         /// <summary>Reads every enabled mission of the database and adds its rows. A mission with a problem is left out whole, and the log says why.</summary>
@@ -81,10 +81,12 @@ namespace PsuServer.Data
                 try
                 {
                     var rows = Build(m, db, boxes);
+                    var others = MissionLayouts.Build(m, rows, db, boxes);      // its random layouts (added 2026-12-23)
                     Add(rows);
+                    MissionLayouts.Add(others, Add);
                     Loaded.Add(name);
                     if (Text(m, "ownDrops").Equals("True", StringComparison.OrdinalIgnoreCase)) OwnDrops.Add(name);
-                    Log.Info("imported missions: " + name + " (" + rows.Maps.Count + " blocks, " + rows.Missions.Count + " ranks, " + rows.Spawns.Count + " enemy groups, " + rows.Boxes.Count + " boxes)");
+                    Log.Info("imported missions: " + name + " (" + rows.Maps.Count + " blocks, " + rows.Missions.Count + " ranks, " + rows.Spawns.Count + " enemy groups, " + rows.Boxes.Count + " boxes" + (others.Rows.Count > 0 ? ", " + others.Rows.Count + " other layouts" : "") + ")");
                 }
                 catch (Exception e) { Log.Warn("imported missions: " + name + " left out: " + e.Message); }
             }
@@ -117,6 +119,7 @@ namespace PsuServer.Data
             public Dictionary<Zones.Fence, int> FenceNumbers = new Dictionary<Zones.Fence, int>();
             public HashSet<Zones.MapDoor> ScriptedDoors = new HashSet<Zones.MapDoor>();
             public Dictionary<string, string> PadsAfter = new Dictionary<string, string>();
+            public Dictionary<string, int> BoxesAfter = new Dictionary<string, int>();
             public Dictionary<string, string> DoorsAfter = new Dictionary<string, string>();
             public Dictionary<string, string> FencesAfter = new Dictionary<string, string>();      // fight fence -> the spawn whose group opens it (added 2026-12-21)      // fight door -> the spawn whose group opens it (added 2026-12-21)
         }
@@ -151,7 +154,7 @@ namespace PsuServer.Data
                 {
                     string id = Text(x, "enemy");
                     var row = Zones.Enemies.FirstOrDefault(z => z.Id == id) ?? throw new Exception("enemy group " + Text(e, "_id") + ": no enemy \"" + id + "\" in enemies.json");
-                    list.Add(new Zones.WaveEnemy { Enemy = id, Row = row.Row, Count = Math.Max(1, I(x, "count", 1)) });
+                    list.Add(new Zones.WaveEnemy { Enemy = id, Row = row.Row, Count = Math.Max(1, I(x, "count", 1)), Element = SpawnFields.ElementOf(x), Level = SpawnFields.LevelOf(x) });
                 }
                 if (list.Count > 0) built.Add(new Zones.Wave { Formation = I(w, "formation"), Delay = I(w, "delay"), Enemies = list.ToArray() });
             }
@@ -256,6 +259,8 @@ namespace PsuServer.Data
             // enemies: groups numbered in each block from 1, their hit slots 16 + 48 a group, as spawns.json
             foreach (var g in db.All(name + " - Enemies").GroupBy(e => I(e, "block")))
             {
+                // a block whose boss is real (sheets/bosses.json) keeps no groups: the stand-in saved before its boss had a row takes the boss's numbers (added 2026-12-23)
+                if (Zones.Bosses.Any(x => x.Place == Place(g.Key))) { Log.Info("imported missions: " + name + " block " + g.Key + " has its boss, its " + g.Count() + " enemy groups stay out"); continue; }
                 int group = 0;
                 foreach (var e in g.OrderBy(x => Text(x, "_id")))
                 {
@@ -270,7 +275,7 @@ namespace PsuServer.Data
                         {
                             string id = Text(x, "enemy");
                             var row = Zones.Enemies.FirstOrDefault(z => z.Id == id) ?? throw new Exception("enemy group " + Text(e, "_id") + ": no enemy \"" + id + "\" in enemies.json");
-                            list.Add(new Zones.WaveEnemy { Enemy = id, Row = row.Row, Count = Math.Max(1, I(x, "count", 1)) });
+                            list.Add(new Zones.WaveEnemy { Enemy = id, Row = row.Row, Count = Math.Max(1, I(x, "count", 1)), Element = SpawnFields.ElementOf(x), Level = SpawnFields.LevelOf(x) });
                         }
                         if (list.Count > 0) built.Add(new Zones.Wave { Formation = I(w, "formation"), Delay = I(w, "delay"), Enemies = list.ToArray() });
                     }
@@ -351,6 +356,7 @@ namespace PsuServer.Data
                 r.Rewards.Add(new Zones.Reward { Mission = slug, Rank = Text(w, "rank"), Code = code, Name = Text(w, "name") });
             }
             FinishAfterFights(db.All(name + " - Doors"), r);
+            ArenaBoxes(r);
             KeysAndReleases(m, r, slug, null, new HashSet<string>());
             CounterAndPeople(m, r, name, slug, city);
             return r;
@@ -396,7 +402,8 @@ namespace PsuServer.Data
                 door.ClearFlag = flag;
                 r.DoorsAfter[door.Id] = g.Id;
             }
-            foreach (var d in doors.Where(x => Text(x, "kind") == "end" && Text(x, "afterFight").Length > 0))
+            BossDoors(doors, r);
+            foreach (var d in doors.Where(x => (Text(x, "kind") == "end" || Text(x, "kind") == "next") && Text(x, "afterFight").Length > 0 && !WaitsOnBoss(x, r)))      // next: added 2026-12-23, an arena that is not the last block
             {
                 int block = I(d, "block");
                 string fight = Text(d, "afterFight"), place = block >= 1 && block <= r.Maps.Count ? r.Maps[block - 1].Id : null;
@@ -404,17 +411,70 @@ namespace PsuServer.Data
                 var spawn = g.Id == null ? null : r.Spawns.FirstOrDefault(s => s.Id == g.Id);
                 if (spawn == null)
                 {
-                    Log.Warn("imported missions: end door " + Text(d, "_id") + " comes out after fight \"" + fight + "\", which block " + block + " doesn't have: it is there from the start");
+                    if (place == null || !place.Contains("-layout-z"))      // another layout's trial copy (MissionLayouts): its boss blocks are dropped again (added 2026-12-23)
+                        Log.Warn("imported missions: " + Text(d, "kind") + " door " + Text(d, "_id") + " comes out after fight \"" + fight + "\", which block " + block + " doesn't have: it is there from the start");
                     continue;
                 }
                 float x = F(d, "x"), z = F(d, "z");
-                var goal = r.BlockDoors.Where(b => b.Place == place && b.Ends == "finish").OrderBy(b => (b.X - x) * (b.X - x) + (b.Z - z) * (b.Z - z)).FirstOrDefault()
+                var goal = r.BlockDoors.Where(b => b.Place == place && (Text(d, "kind") == "end" ? b.Ends == "finish" : b.Ends == "none" && b.Number == 1)).OrderBy(b => (b.X - x) * (b.X - x) + (b.Z - z) * (b.Z - z)).FirstOrDefault()
                     ?? throw new Exception("end door " + Text(d, "_id") + " comes out after fight \"" + fight + "\", but block " + block + " has no end door");
                 goal.Y += HiddenGoalLift;
                 var pad = new Zones.Teleporter { Id = goal.Id + "-pad", Place = place, X = spawn.X, Y = spawn.Y, Z = spawn.Z, Ry = 0, ToX = goal.X, ToY = goal.Y, ToZ = goal.Z, ToDir = goal.Ry,
                     Radius = 20, Warp = true, ShowFlag = FinishPadFlag };
                 r.Teleporters.Add(pad);
                 r.PadsAfter[pad.Id] = spawn.Id;
+            }
+        }
+
+        /// <summary>
+        /// An arena's boxes stay hidden until its fight is won (added 2026-12-23): Infinity's stand round the boss and wait for its flag, and stood inside
+        /// it from the start here. Place -> the flag they show on: the gate's flag_defeat, or for a stand-in fight ("b3-boss", the importers') its pad's.
+        /// </summary>
+        public static readonly Dictionary<string, int> BoxesAfter = new Dictionary<string, int>();
+
+        /// <summary>The flag a box shows on: a box with one of its own (not the importers' 32) keeps it.</summary>
+        public static int BoxFlag(string place, int flag) => (flag == 32 || flag == 0xFFFF) && BoxesAfter.TryGetValue(place, out int f) ? f : flag;
+
+        static void ArenaBoxes(Rows r)
+        {
+            foreach (var map in r.Maps)
+            {
+                var boss = Zones.Bosses.FirstOrDefault(b => b.Place == map.Id && b.Id != "de-ragan" && b.Id != "onmagoug" && b.FlagDefeat < 0x100);      // not the two built-in arenas, whose boxes name their flag
+                if (boss != null) r.BoxesAfter[map.Id] = boss.FlagDefeat;
+                else if (r.Groups.Any(g => g.Raw.EndsWith("-boss") && r.Teleporters.Any(t => t.Place == map.Id && r.PadsAfter.TryGetValue(t.Id, out var after) && after == g.Id))) r.BoxesAfter[map.Id] = FinishPadFlag;
+            }
+        }
+
+        /// <summary>The afterFight of a way on that comes out when its block's boss falls (added 2026-12-23).</summary>
+        public const string AfterBoss = "boss";
+
+        static Zones.Boss BossOf(int block, Rows r) => block >= 1 && block <= r.Maps.Count ? Zones.Bosses.FirstOrDefault(b => b.Place == r.Maps[block - 1].Id) : null;
+
+        /// <summary>A door that names the boss, or a stand-in fight the boss took the place of.</summary>
+        static bool WaitsOnBoss(Dictionary<string, object> d, Rows r)
+        {
+            string fight = Text(d, "afterFight"), kind = Text(d, "kind");
+            int block = I(d, "block");
+            return (kind == "end" || kind == "next") && fight.Length > 0 && BossOf(block, r) != null && !r.Groups.Any(g => g.Block == block && g.Raw == fight);
+        }
+
+        /// <summary>
+        /// The ways on out of a boss's arena (added 2026-12-23): an end or next door whose afterFight is "boss" stands out of reach, and a pad into it
+        /// shows where the door stood once the gate's flag_defeat is set, as Plains Overlord's pad at De Ragan's spot. The arenas' end doors stand on
+        /// the gate itself: without this a player who walked to the boss had left the mission before the fight.
+        /// </summary>
+        static void BossDoors(IEnumerable<Dictionary<string, object>> doors, Rows r)
+        {
+            foreach (var d in doors.Where(x => WaitsOnBoss(x, r)))
+            {
+                var boss = BossOf(I(d, "block"), r);
+                string id = "-" + Text(d, "_id");
+                var way = r.BlockDoors.FirstOrDefault(b => b.Place == boss.Place && b.Id.EndsWith(id));
+                if (way == null || boss.FlagDefeat >= 0x100) { Log.Warn("imported missions: door " + Text(d, "_id") + " can't wait on the boss: it is there from the start"); continue; }
+                float y = way.Y;
+                way.Y += HiddenGoalLift;
+                r.Teleporters.Add(new Zones.Teleporter { Id = way.Id + "-pad", Place = way.Place, X = way.X, Y = y, Z = way.Z, Ry = 0, ToX = way.X, ToY = way.Y, ToZ = way.Z, ToDir = way.Ry,
+                    Radius = 20, Warp = true, ShowFlag = boss.FlagDefeat });
             }
         }
 
@@ -794,7 +854,7 @@ namespace PsuServer.Data
                     {
                         string id = Text(x, "enemy");
                         var row = Zones.Enemies.FirstOrDefault(z => z.Id == id) ?? throw new Exception("enemy group " + Text(e, "_id") + ": no enemy \"" + id + "\" in enemies.json");
-                        built.Add(new Zones.WaveEnemy { Enemy = id, Row = row.Row, Count = Math.Max(1, I(x, "count", 1)) });
+                        built.Add(new Zones.WaveEnemy { Enemy = id, Row = row.Row, Count = Math.Max(1, I(x, "count", 1)), Element = SpawnFields.ElementOf(x), Level = SpawnFields.LevelOf(x) });
                     }
                     if (built.Count == 0) throw new Exception("enemy group " + Text(e, "_id") + " has no enemies");
                     bool inWaves = On(e, "waveSequencing");
@@ -807,7 +867,7 @@ namespace PsuServer.Data
                     s.X = Keep(s.X, F(e, "x")); s.Y = Keep(s.Y, F(e, "y")); s.Z = Keep(s.Z, F(e, "z")); s.Ry = Keep(s.Ry, F(e, "facing"));
                     s.Trigger = Keep(s.Trigger, F(e, "wake", 200)); s.Roam = Keep(s.Roam, F(e, "walk", 200));
                     bool same = was != null && was.Waves.Length > 0 && was.Waves[0].Enemies.Length == built.Count
-                        && was.Waves[0].Enemies.Zip(built, (a, b2) => a.Enemy == b2.Enemy && a.Count == b2.Count).All(x => x);
+                        && was.Waves[0].Enemies.Zip(built, (a, b2) => a.Enemy == b2.Enemy && a.Count == b2.Count && a.Element == b2.Element && a.Level == b2.Level).All(x => x);
                     if (inWaves)
                     {
                         // one wave a row, each keeping the server's own formation and delay for that wave where it had one
@@ -975,6 +1035,7 @@ namespace PsuServer.Data
             foreach (var kv in r.DoorNumbers) doorNumbers[kv.Key] = kv.Value;
             foreach (var kv in r.FenceNumbers) fenceNumbers[kv.Key] = kv.Value;
             foreach (var kv in r.PadsAfter) PadsAfter[kv.Key] = kv.Value;
+            foreach (var kv in r.BoxesAfter) BoxesAfter[kv.Key] = kv.Value;
             foreach (var kv in r.DoorsAfter) DoorsAfter[kv.Key] = kv.Value;
             foreach (var kv in r.FencesAfter) FencesAfter[kv.Key] = kv.Value;
             ImportedRewards.AddRange(r.Rewards);

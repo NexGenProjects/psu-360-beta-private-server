@@ -312,8 +312,9 @@ for e in ENEMIES[:-1]:
             drops.append(p)
 drops = [p for p in seen[kills_from:] if cmd(p) == '0A02']
 print('kills', kills, 'drops', [(d[0x2E:0x5C].decode('utf-16-le').rstrip('\0'), struct.unpack('<I', d[0x74 + 8:0x74 + 12])[0]) for d in drops])
-if not any(d[0x78] == 0x12 for d in drops) or not any(d[0x78] == 3 for d in drops):
-    raise SystemExit('expected a meseta drop and a consumable drop')
+# AOTI's drops (sheets/enemy_drops.json, 2026-12-23) give an item in about 4 kills of 10, a consumable in about 1 of 13: any item that stacks does (03, 07)
+if not any(d[0x78] == 0x12 for d in drops) or not any(d[0x78] in (3, 7) for d in drops):
+    raise SystemExit('expected a meseta drop and an item drop: chance can leave one out (about 1 run in 20), run it again')
 
 pick = packet(1, 6, 92)
 pick[0x35] = 6
@@ -327,7 +328,7 @@ print('meseta now', struct.unpack('<I', p[0x38 + 0x14:0x38 + 0x18])[0], len(p))
 if struct.unpack('<I', p[0x38 + 0x14:0x38 + 0x18])[0] == 0:
     raise SystemExit('meseta did not land')
 
-thing = next(d for d in drops if d[0x78] == 3)
+thing = next((d for d in drops if d[0x78] == 3), None) or next(d for d in drops if d[0x78] == 7)
 pick[0x3C:0x5C] = thing[0x74:0x94]
 g.sendall(pick)
 p = until(g, '0106')

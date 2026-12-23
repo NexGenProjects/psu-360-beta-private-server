@@ -26,6 +26,14 @@ namespace MissionImporter
     {
         public string Enemy { get; set; } = "";
         public int Count { get; set; } = 1;
+        /// <summary>Its element, one of MissionData.ElementNames: the same enemy in that colour, where it has one (server/Data/SpawnFields.cs). Empty: its own (added 2026-12-23).</summary>
+        public string Element { get; set; } = "";
+        /// <summary>Added to the rank's creature level for these enemies (0 = the rank's own; added 2026-12-23).</summary>
+        public int Level { get; set; }
+        /// <summary>In waves: this row comes out with the row above, in the same wave (added 2026-12-23).</summary>
+        public bool With { get; set; }
+        public EnemyKind Copy() => (EnemyKind)MemberwiseClone();
+        public override string ToString() => Count + " " + (Element.Length > 0 ? Element + " " : "") + Enemy + (Level != 0 ? " " + Level.ToString("+0;-0") : "");
     }
     public sealed class EnemyGroup : Placed
     {
@@ -40,9 +48,19 @@ namespace MissionImporter
         /// once, the next row once every enemy of the last is down (saved as waveSequencing and one wave a row, as Akari's Debug editor saves it).</summary>
         [Browsable(false)] public SequencingMode SequenceMode { get; set; }
         /// <summary>The map's words for it: "one at a time", "N waves", or nothing.</summary>
-        [Browsable(false)] public string SequenceLabel => !Sequencing ? "" : SequenceMode == SequencingMode.Waves ? ", " + Enemies.Count + (Enemies.Count == 1 ? " wave" : " waves") : ", one at a time";
+        [Browsable(false)] public string SequenceLabel => !Sequencing ? "" : SequenceMode == SequencingMode.Waves ? ", " + Waves.Count + (Waves.Count == 1 ? " wave" : " waves") : ", one at a time";
+        /// <summary>The rows as waves: one a row, a row marked With in the wave of the row above (added 2026-12-23).</summary>
+        [Browsable(false), ScriptIgnore] public List<List<EnemyKind>> Waves
+        {
+            get
+            {
+                var waves = new List<List<EnemyKind>>();
+                foreach (var e in Enemies) { if (!e.With || waves.Count == 0) waves.Add(new List<EnemyKind>()); waves.Last().Add(e); }
+                return waves;
+            }
+        }
         [Category("Enemy group"), Description("Who is in this group (edit them in the list below the map)."), ReadOnly(true)]
-        public string Who => Enemies.Count == 0 ? "(none yet)" : string.Join(", ", Enemies.Select(e => e.Count + " " + e.Enemy));
+        public string Who => Enemies.Count == 0 ? "(none yet)" : string.Join(", ", Enemies);
         public override string Label => "Enemies " + Id + " (" + Who + ")";
     }
     public sealed class BoxSpot : Placed
@@ -68,10 +86,10 @@ namespace MissionImporter
         [Category("Arrive")] public float ArriveZ { get; set; }
         [Category("Arrive")] public float ArriveFacing { get; set; }
         [Category("Door"), Description("warp only: how close a player steps to use it.")] public float Radius { get; set; } = 20;
-        [Category("Door"), Description("end only: the id of an enemy group in this block. Left empty, the end door is there from the start. With a group, the way out appears only once that group is defeated: a yellow pad comes out where the group stands, and stepping on it finishes the mission. door: with a group, the door stays shut until that group is defeated.")]
+        [Category("Door"), Description("end and next: the id of an enemy group in this block, or boss for the boss of its arena. Left empty, the way out is there from the start. With a group, the way out appears only once that group is defeated: a yellow pad comes out where the group stands, and stepping on it finishes the mission or leads on. door: with a group, the door stays shut until that group is defeated.")]
         public string AfterFight { get; set; } = "";
         [Category("Door"), Description("door only: -1 opens for anyone; 0-12: stays shut (red) until a player has the key of that number in this block (place it with Key).")] public int OpensWithKey { get; set; } = -1;
-        public override string Label => (Kind == "warp" ? "Warp " : Kind == "door" ? "Door " : "Exit (" + Kind + ") ") + Id + (Kind == "end" && !string.IsNullOrEmpty(AfterFight) ? " (after " + AfterFight + ")" : "");
+        public override string Label => (Kind == "warp" ? "Warp " : Kind == "door" ? "Door " : "Exit (" + Kind + ") ") + Id + ((Kind == "end" || Kind == "next") && !string.IsNullOrEmpty(AfterFight) ? " (after " + AfterFight + ")" : "");
     }
     /// <summary>
     /// A laser fence with its terminal (added 2026-11-15: drag and drop a laser fence with a terminal, opened with a key at the terminal): the laser wall
@@ -288,6 +306,10 @@ namespace MissionImporter
         [Category("Mission"), Description("Off: the server leaves it out (it stays in MongoDB).")] public bool Enabled { get; set; } = true;
         [Category("Mission"), Description("Where the GUARDIANS counter (Guardians Colony 5) lists it: Story, Event or Trade-in missions. None: only at its own counter.")]
         public MissionCategory GuardiansList { get; set; } = MissionCategory.None;
+        [Category("Mission"), Description("An imported online mission's other layouts: who is in its enemy groups, picked anew each run by the online game's own chances. Off: always the enemies shown here. Nothing changes for a mission that has none.")]
+        public bool RandomLayouts { get; set; } = true;
+        /// <summary>Those layouts as saved (its "- Layouts" list, tools/mission_layouts.py), carried along as text: the editor doesn't show them (added 2026-12-23).</summary>
+        [Browsable(false)] public string Layouts { get; set; } = "";
         [Browsable(false)] public List<RankRow> Ranks { get; set; } = new List<RankRow>();
         [Browsable(false)] public List<Block> Blocks { get; set; } = new List<Block>();
         [Browsable(false)] public List<EnemyGroup> Enemies { get; set; } = new List<EnemyGroup>();
@@ -338,6 +360,31 @@ namespace MissionImporter
         static float Fl(object o) { try { return Convert.ToSingle(o, CultureInfo.InvariantCulture); } catch { return 0; } }
         static float Fl(Dictionary<string, object> d, string k, float otherwise = 0) => d.TryGetValue(k, out var v) && v != null ? Fl(v) : otherwise;
         static int In(Dictionary<string, object> d, string k, int otherwise = 0) => d.TryGetValue(k, out var v) && v != null ? (int)Math.Round(Fl(v)) : otherwise;
+        /// <summary>The elements an enemy row can ask for (sheets/elements.json's names, as they are saved).</summary>
+        public static readonly string[] ElementNames = { "fire", "ice", "lightning", "ground", "light", "dark" };
+
+        /// <summary>A saved enemy row, with its element, level and Same wave when it has them (added 2026-12-23; older missions have none).</summary>
+        static EnemyKind KindOf(Dictionary<string, object> k) => new EnemyKind { Enemy = S(k, "enemy"), Count = In(k, "count", 1), Level = In(k, "level"), With = Bo(k, "with"),
+            Element = ElementNames.Contains(S(k, "element")) ? S(k, "element") : "" };
+
+        /// <summary>An enemy row as it is saved: the added fields only when they say something, so a mission without them is saved as it always was.</summary>
+        static object KindDoc(EnemyKind e)
+        {
+            var d = D("enemy", e.Enemy, "count", e.Count);
+            if (!string.IsNullOrEmpty(e.Element)) d["element"] = e.Element;
+            if (e.Level != 0) d["level"] = e.Level;
+            if (e.With) d["with"] = true;
+            return d;
+        }
+
+        /// <summary>The elements an enemy has skins for at a level (sheets/enemy_forms.json), as names.</summary>
+        public static List<string> SkinsOf(string enemy, int level)
+        {
+            int row = PsuServer.Generated.Zones.Enemies.FirstOrDefault(e => e.Id == enemy)?.Row ?? -1;
+            var form = PsuServer.Generated.Zones.EnemyForms.FirstOrDefault(f => f.Row == row && f.From <= level && level <= f.To);
+            return form == null ? new List<string>() : ElementNames.Where((n, i) => (form.Skins & 2 << i) != 0).ToList();
+        }
+
         static bool Bo(Dictionary<string, object> d, string k) => d.TryGetValue(k, out var v) && v != null && S(d, k).Equals("True", StringComparison.OrdinalIgnoreCase);
         public static string BoxModelName(int model) => model == 0 ? "rubble" : model == 4 ? "hay (medium)" : model == 5 ? "hay (small)" : model == 10 ? "container" : model == 20 ? "capsule"
             : model == 30 || model == 31 || model == 32 ? "tree " + (model - 29) : model == 40 ? "capsule (rare)" : "model " + model;
@@ -428,7 +475,7 @@ namespace MissionImporter
                     SequenceMode = inWaves ? SequencingMode.Waves : SequencingMode.OneAtATime };
                 At(g, e);
                 foreach (var w in Arr(e["waves"]).Select(Obj).Take(inWaves ? int.MaxValue : 1))      // in waves: each wave is a row of the list
-                    g.Enemies.AddRange(Arr(w["enemies"]).Select(Obj).Select(k => new EnemyKind { Enemy = S(k, "enemy"), Count = In(k, "count", 1) }));
+                    g.Enemies.AddRange(Arr(w["enemies"]).Select(Obj).Select((k, i) => { var e2 = KindOf(k); e2.With = inWaves && i > 0; return e2; }));
                 x.Enemies.Add(g);
             }
             foreach (var b in Arr(m["boxes"]).Select(Obj))
@@ -514,6 +561,9 @@ namespace MissionImporter
         }
         public static MongoLite Db(string suffix) => new MongoLite(MongoHost, MongoPort, MongoDb + suffix, "PSU", 2000);
         const string Missions = "Missions";
+        /// <summary>A mission's other layouts (server/Data/MissionLayouts.cs), added 2026-12-23.</summary>
+        const string LayoutList = " - Layouts";
+        static object Plain(object o) => o is Dictionary<string, object> d ? d.ToDictionary(k => k.Key, k => Plain(k.Value)) : o is object[] a ? a.Select(Plain).ToList() : o is decimal n ? (double)n : o;
         public static List<Mission> LoadImported()
         {
             var list = new List<Mission>();
@@ -528,6 +578,9 @@ namespace MissionImporter
                     string cat = S(m, "category").ToLowerInvariant();
                     x.GuardiansList = cat == "story" ? MissionCategory.Story : cat == "event" ? MissionCategory.Event : cat == "trade-in" ? MissionCategory.TradeIn : MissionCategory.None;
                     x.SavedAs = x.Name;
+                    x.RandomLayouts = !S(m, "randomLayouts").Equals("False", StringComparison.OrdinalIgnoreCase);
+                    var laid = db.All(x.Name + LayoutList);
+                    if (laid.Count > 0) x.Layouts = js.Serialize(laid);
                     x.ServerOwn = x.Changed = S(m, "replaces").Equals("True", StringComparison.OrdinalIgnoreCase);
                     x.HadOwnDrops = S(m, "ownDrops").Equals("True", StringComparison.OrdinalIgnoreCase);
                     foreach (var r in Lst(m, "ranks"))
@@ -543,7 +596,7 @@ namespace MissionImporter
                     {
                         var g = new EnemyGroup { Id = S(e, "_id"), Block = In(e, "block", 1), X = Fl(e, "x"), Y = Fl(e, "y"), Z = Fl(e, "z"), Facing = Fl(e, "facing"), Locked = Bo(e, "locked"), Wake = Fl(e, "wake", 200), Walk = Fl(e, "walk", 200), FromBox = S(e, "fromBox"), Sequencing = Bo(e, "waveSequencing") || S(e, "sequencing").Equals("True", StringComparison.OrdinalIgnoreCase),
                             SequenceMode = Bo(e, "waveSequencing") ? SequencingMode.Waves : SequencingMode.OneAtATime };
-                        g.Enemies = Lst(e, "enemies").Select(k => new EnemyKind { Enemy = S(k, "enemy"), Count = In(k, "count", 1) }).ToList();
+                        g.Enemies = Lst(e, "enemies").Select(KindOf).ToList();
                         x.Enemies.Add(g);
                     }
                     foreach (var d in db.All(x.Name + " - Doors"))
@@ -625,7 +678,7 @@ namespace MissionImporter
                 if (g.Sequencing && g.SequenceMode == SequencingMode.Waves)
                 {
                     // each row is a wave: at most 10 in one, and the gateway (size 30) numbers every wave's enemies in a row (ImportedMissions.WavesOf)
-                    foreach (var e in g.Enemies.Where(e => e.Count > 10)) p.Add("Enemy group " + g.Id + ": at most 10 enemies a wave (a row).");
+                    foreach (var w in g.Waves.Where(w => w.Sum(e => e.Count) > 10)) p.Add("Enemy group " + g.Id + ": at most 10 enemies a wave (a row, with the rows marked Same wave under it).");
                     if (g.Enemies.Sum(e => e.Count) > 30) p.Add("Enemy group " + g.Id + ": at most 30 enemies in all its waves together.");
                 }
                 else if (g.Enemies.Sum(e => e.Count) > 10) p.Add("Enemy group " + g.Id + ": at most 10 enemies a group" + (g.Sequencing ? "." : " (Sequencing in waves takes up to 10 a row, 30 in all)."));
@@ -661,8 +714,8 @@ namespace MissionImporter
             }
             foreach (var d in m.Doors.Where(d => d.Kind == "door" && (d.OpensWithKey < -1 || d.OpensWithKey > MaxKeyNumber)))
                 p.Add("Door " + d.Id + ": Opens with key must be -1 or 0-" + MaxKeyNumber + ".");
-            foreach (var d in m.Doors.Where(d => d.Kind == "end" && !string.IsNullOrEmpty(d.AfterFight) && !m.Enemies.Any(g => g.Block == d.Block && g.Id == d.AfterFight)))
-                p.Add("End door " + d.Id + " comes out after fight \"" + d.AfterFight + "\", which block " + d.Block + " doesn't have.");
+            foreach (var d in m.Doors.Where(d => (d.Kind == "end" || d.Kind == "next") && !string.IsNullOrEmpty(d.AfterFight) && d.AfterFight != "boss" && !m.Enemies.Any(g => g.Block == d.Block && g.Id == d.AfterFight)))      // boss: the block's real boss (sheets/bosses.json), added 2026-12-23
+                p.Add("Door " + d.Id + " (" + d.Kind + ") comes out after fight \"" + d.AfterFight + "\", which block " + d.Block + " doesn't have.");
             foreach (var d in m.Doors.Where(d => d.Kind == "door" && d.OpensWithKey >= 0 && d.OpensWithKey <= MaxKeyNumber && !m.Keys.Any(k => k.Block == d.Block && k.Number == d.OpensWithKey)))
                 p.Add("Door " + d.Id + " waits on key " + d.OpensWithKey + ", but block " + d.Block + " has no key " + d.OpensWithKey + " (fine if you want that: the server's end doors that open when the mission clears are so).");
             foreach (var f in m.Fences)
@@ -757,6 +810,7 @@ namespace MissionImporter
                     doc["newCounter"] = D("place", m.NewCounter.Place, "x", m.NewCounter.X, "y", m.NewCounter.Y, "z", m.NewCounter.Z, "facing", m.NewCounter.Facing, "locked", m.NewCounter.Locked,
                         "name", m.NewCounter.Name.Length > 0 ? m.NewCounter.Name : m.Name, "text", m.NewCounter.Text.Length > 0 ? m.NewCounter.Text : m.Orders, "background", m.NewCounter.Background);
                 doc["category"] = m.GuardiansList == MissionCategory.Story ? "story" : m.GuardiansList == MissionCategory.Event ? "event" : m.GuardiansList == MissionCategory.TradeIn ? "trade-in" : "";
+                if (!m.RandomLayouts) doc["randomLayouts"] = false;      // said only when off (added 2026-12-23)
                 db.Replace(Missions, m.Name, doc);
                 void Fill(string list, List<object> rows)
                 {
@@ -767,12 +821,13 @@ namespace MissionImporter
                     "x", b.X, "y", b.Y, "z", b.Z, "facing", b.Facing, "spawnLocked", b.SpawnLocked, "spawnFrom", b.SpawnFrom)).ToList());
                 Fill(m.Name + " - Enemies", m.Enemies.Select(g => (object)D("_id", g.Id, "block", g.Block, "x", g.X, "y", g.Y, "z", g.Z, "facing", g.Facing, "locked", g.Locked, "wake", g.Wake, "walk", g.Walk, "fromBox", g.FromBox ?? "",
                     "sequencing", g.Sequencing && g.SequenceMode == SequencingMode.OneAtATime, "waveSequencing", g.Sequencing && g.SequenceMode == SequencingMode.Waves,
-                    "enemies", g.Enemies.Select(e => (object)D("enemy", e.Enemy, "count", e.Count)).ToList(),
+                    "enemies", g.Enemies.Select(KindDoc).ToList(),
                     "waves", (g.Sequencing && g.SequenceMode == SequencingMode.Waves
-                        ? g.Enemies.Select(e => (object)D("enemies", new List<object> { D("enemy", e.Enemy, "count", e.Count) }))
-                        : new[] { (object)D("enemies", g.Enemies.Select(e => (object)D("enemy", e.Enemy, "count", e.Count)).ToList()) }).ToList())).ToList());
+                        ? g.Waves.Select(w => (object)D("enemies", w.Select(KindDoc).ToList()))
+                        : new[] { (object)D("enemies", g.Enemies.Select(KindDoc).ToList()) }).ToList())).ToList());
                 Fill(m.Name + " - Doors", m.Doors.Select(d => (object)D("_id", d.Id, "block", d.Block, "kind", d.Kind, "x", d.X, "y", d.Y, "z", d.Z, "facing", d.Facing, "locked", d.Locked, "model", d.Model,
                     "arriveX", d.ArriveX, "arriveY", d.ArriveY, "arriveZ", d.ArriveZ, "arriveFacing", d.ArriveFacing, "radius", d.Radius, "key", d.OpensWithKey == -1 ? 255 : d.OpensWithKey, "afterFight", d.Kind == "end" || d.Kind == "door" ? d.AfterFight ?? "" : "")).ToList());      // door: shut until that group is down (added 2026-12-21)
+                Fill(m.Name + LayoutList, string.IsNullOrEmpty(m.Layouts) ? new List<object>() : ((object[])js.DeserializeObject(m.Layouts)).Select(Plain).ToList());
                 Fill(m.Name + " - Rewards", m.Rewards.Select((r, i) => (object)D("_id", r.Rank + "-" + i, "rank", r.Rank, "item", r.Item.ToLowerInvariant(), "name", r.Name)).ToList());
                 // the server's own boxes list, kept once as it was before the first save over it, for Restore server's original
                 if (m.ServerOwn && boxes.All(Backup(m.Name)).Count == 0)
@@ -844,7 +899,7 @@ namespace MissionImporter
                         foreach (var d in before) main.Replace(list, S(d, "_id"), d);
                         db.DropCollection(LevelsBackup(name));
                     }
-                foreach (var part in new[] { " - Blocks", " - Enemies", " - Doors", " - Rewards" }) db.DropCollection(name + part);
+                foreach (var part in new[] { " - Blocks", " - Enemies", " - Doors", " - Rewards", LayoutList }) db.DropCollection(name + part);
                 boxes.DropCollection(name);
                 if (serverOwn)
                 {

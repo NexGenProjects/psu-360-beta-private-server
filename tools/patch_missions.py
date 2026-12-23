@@ -1,7 +1,7 @@
 """The PC Clementine patch's Mission Packs (the online game's Ambition of the Illuminus missions, whole) as Level Editor missions
 (added 2026-12-22: 'keep working', 'extend the 360 table, push it furthur').
 
-usage: python -I tools/patch_missions.py <patch DATA folder> <out.json> [--free | --story | --fan <fan server data>] [--taken <names.txt>]
+usage: python -I tools/patch_missions.py <patch DATA folder> <out.json> [--free | --story | --fan <fan server data>] [--taken <names.txt>] [--layouts sb0111=3,sb0802=3]
 --fan (added 2026-12-22): the fan server's Parum counter routes with no layout elsewhere, laid out from the patch's packs of the same maps (fan_routes);
       a map no pack has takes the full game's layout of it or of its twin map (TWINS, added 2026-12-22: Mad Creatures' second route).
 --story (added 2026-12-22): Ambition of the Illuminus's story chapters (quest ids 213100-222199: two parts a chapter, three packs a part, taken as
@@ -50,6 +50,12 @@ FREE_TABLES = {'a736d04bd9ed056e513c4ef2f1475693': (320, 'colony-4'), '3e9f2c73d
                'a4362329cfaa12271298fef02d726832': (322, 'parum-3'), 'a61c9f161f8e1f8414a33310e14f4565': (323, 'parum-2'),
                '0ff362f1701098dafc1efe5c40745575': (324, 'neudaiz-1'), 'f08026991f684747413daafab7a4b232': (325, 'dagora-1')}
 VEHICLES = {'Floader Rush', 'Lunga Rodeo', 'Striking Out'}
+# A story fight whose script moves the player first (added 2026-12-23): Illuminus Ambition 1's zone 5 puts the entrance and Lucaim Nave's spawn on the one
+# spot (0, 0, 575), and its script starts the fight (by the event area at z 243, it seems). With no script he stands where the script's talk is (its marker 0x69,
+# 10, 0, 250) facing the entrance, and the way on is the block's own lift door (-25, 30, -290), not the spot the player arrives on.
+STORY_SPOTS = {('Illuminus Ambition 1', 5, 5): {'fight': {'x': 10.0, 'y': 0.0, 'z': 250.0, 'facing': 0.0},
+                                               'next': {'x': -25.0, 'y': 31.0, 'z': -275.0, 'facing': 0.0, 'made': "the block's own lift door"}}}
+
 RANKS = ['C', 'B', 'A', 'S', 'S2']
 LOCATION = {'sb': 'Rykros', 'sc': 'Military Metro Linear', 'sn': 'Paracabana Coast', 'sr': 'West Kugu Desert', 'sp': 'Il Cabo Base',
             'sk': 'Mizuraki', 'st': 'Kokuran Temple', 'sd': 'West Kugu Desert'}
@@ -116,8 +122,9 @@ def free_counters(data):
     return out
 
 
-def read_pack(path, lv):
-    """One rank of a route: its quest, text and every map's r0 layout."""
+def read_pack(path, lv, pick=None):
+    """One rank of a route: its quest, text and every map's layout: r0, or the one pick names, {(area code, map): layout number}
+    (added 2026-12-23: the packs have four layouts, r0-r3, a block; Darbelan stands only in r3)."""
     qp = OL.package(entry(path, 'quest_ae.nbl'))
     q = Q3.read_quest(qp['quest.xnr'])
     text = [l.replace('\n', ' ') for l in Q.text_lines(qp['text.bin'].d)] if 'text.bin' in qp else []
@@ -136,8 +143,15 @@ def read_pack(path, lv):
         if zone is not None and not zone['maps']:
             zone['maps'] = list(maps)        # a zone the quest lists without maps (a boss arena): its set file's
         for mp, mm in maps.items():
-            en = zp.get('enemy%02d_%04d_r0.xnr' % (0, mp)) or zp.get('enemy%02d_%04d_r0.xnr' % (z, mp))
+            r = (pick or {}).get((Q.AREAS[area], mp), 0)
+            if r:
+                if 'set_r%d.rel' % r not in zp:
+                    raise SystemExit('%s zone %d has no layout r%d' % (os.path.basename(path), z, r))
+                mm = Q.read_set(zp['set_r%d.rel' % r])[1][mp]
+            en = zp.get('enemy%02d_%04d_r%d.xnr' % (0, mp, r)) or zp.get('enemy%02d_%04d_r%d.xnr' % (z, mp, r))
             layouts[(Q.AREAS[area], mp)] = OM.capture_variant(mm['objects'], Q.read_enemies(en, lv) if en else [])
+            layouts[(z, Q.AREAS[area], mp)] = layouts[(Q.AREAS[area], mp)]      # and by zone (added 2026-12-23: zones 5 and 6 of Illuminus Ambition 1 share ss0005;
+            # by map alone the last zone's layout took the other's place, and its fight, Lucaim Nave, was lost)
     return q, text, result, layouts
 
 
@@ -247,6 +261,14 @@ def main():
     story = '--story' in sys.argv
     kind_of = lambda qid: 'free' if 300000 <= qid < 340000 else 'story' if 213100 <= qid < 222200 and qid % 1000 >= 100 else 'event' if 200110 <= qid < 200120 else None
     want = 'free' if free else 'story' if story else None
+    # --layouts sb0111=3,sb0802=3 (added 2026-12-23): these blocks take the pack's layout r<n> instead of r0
+    chosen = {}
+    if '--layouts' in sys.argv:
+        for one in sys.argv[sys.argv.index('--layouts') + 1].split(','):
+            m = re.match(r'([a-z]{2})(\d{4})=([0-3])$', one)
+            if not m:
+                raise SystemExit('--layouts takes <area code><map>=<0-3>, as sb0111=3: ' + one)
+            chosen[(m.group(1), int(m.group(2)))] = int(m.group(3))
     taken = set()
     if '--taken' in sys.argv:
         taken = {l.strip().lower() for l in open(sys.argv[sys.argv.index('--taken') + 1], encoding='utf-8') if l.strip()}
@@ -297,8 +319,19 @@ def main():
     notes, made, not_made, names = collections.Counter(), [], [], collections.Counter()
     for route, qids in routes.items():
         ranks, first = [], None
+        # a story zone whose level is the same in every rank's pack while others follow the rank is a scripted fight (added 2026-12-23: The Mask 2's
+        # zone 4, Ethan Waber and Liina Sukaya at level 60 for C, B and A, ended by the script after 60 seconds): it must not set the ranks' level
+        fixed = set()
+        if want == 'story' and len(qids) > 1:
+            lvs = collections.defaultdict(set)
+            for x in qids:
+                for z in Q3.read_quest(OL.package(entry(packs[x], 'quest_ae.nbl'))['quest.xnr'])['zones']:
+                    if z['maps']:
+                        lvs[z['zone']].add(z['enemy_level'])
+            if any(len(v) > 1 for v in lvs.values()):
+                fixed = {z for z, v in lvs.items() if len(v) == 1}
         for qid in sorted(qids):
-            q, text, result, layouts = read_pack(packs[qid], lv)
+            q, text, result, layouts = read_pack(packs[qid], lv, chosen)
             m = re.match(r'(.*?)\s+(C|B|A|S|S2|S3|S4)$', text[0] if text else '')
             # a name without its rank (Frozen Woods, Temple of Ice, Absolute Zero): the quest id's last digit, 0 = C
             base, rank = (m.group(1), m.group(2)) if m else (text[0] if text else str(qid), (RANKS + ['S3', 'S4'])[qid % 10])
@@ -306,7 +339,7 @@ def main():
                 first = (qid, q, text, result, layouts, base)
             req = text[2] if len(text) > 2 else ''
             mm = re.search(r'LV\s*(\d+)\+?\s*Creatures', req) or re.search(r'must be LV\s*(\d+)', req) or re.search(r'(?:LV|level)\s*(\d+)', req, re.I)
-            lvl = P.clamp(max(z['enemy_level'] for z in q['zones'] if z['area_code'] != 'bs') if any(z['area_code'] != 'bs' for z in q['zones'])
+            lvl = P.clamp(max(z['enemy_level'] for z in q['zones'] if z['area_code'] != 'bs' and z['zone'] not in fixed) if any(z['area_code'] != 'bs' and z['zone'] not in fixed for z in q['zones'])
                           else q['zones'][0]['enemy_level'], 1, 200)
             ranks.append({'rank': rank, 'requiredLevel': int(mm.group(1)) if mm and 'No prerequisites' not in req[:20] else 0, 'enemyLevel': lvl,
                           'reward': q['reward'] or int(round((100 + 12 * lvl) / 10.0)) * 10})
@@ -332,7 +365,9 @@ def main():
             notes['routes with no C pack, ranks moved down'] += 1
         if not ranks or ranks[0]['rank'] != 'C':
             not_made.append((base, 'no rank C pack')); continue
-        rec, missing, sources = OM.record(qid, base, q, lambda c, mp, d, e, l: ('patch', layouts[(c, mp)], os.path.basename(packs[qid])) if (c, mp) in layouts else None)
+        by_zone = {(k[0], k[2]): v for k, v in layouts.items() if len(k) == 3}
+        rec, missing, sources = OM.record(qid, base, q, lambda c, mp, d, e, l: ('patch', layouts[(c, mp)], os.path.basename(packs[qid])) if (c, mp) in layouts else None,
+                                          lambda z, mp: ('patch', by_zone[(z, mp)], os.path.basename(packs[qid])) if (z, mp) in by_zone else None)
         if rec is None:
             not_made.append((base, 'no layout of ' + ', '.join(missing))); continue
         for b, s in zip(rec['blocks'], sources):
@@ -364,6 +399,11 @@ def main():
         if m is None:
             not_made.append((title, 'builder: no playable blocks')); continue
         m['counter'], m['endAt'] = free_at[route] if want == 'free' else PACK_COUNTER.get(listed[qid][0], (326, 'colony-3-lounge'))
+        for (mission, zone, mp), spot in STORY_SPOTS.items():
+            for b in m['blocks'] if want == 'story' and base == mission else []:
+                if (b['pspi']['zone'], b['pspi']['map']) == (zone, mp):
+                    b['doors'] = [dict(d, **spot['next']) if d['kind'] == 'next' else d for d in b['doors']]
+                    b['enemies'] = [dict(e, **spot['fight']) for e in b['enemies']]
         if want == 'story':      # the GUARDIANS counter's Story / Event missions lists (counters.json guardians-counter)
             m['counter'], m['endAt'], m['category'] = 20, 'colony-5', kind_of(qid)
         m['online']['pack'] = listed[qid][0]
