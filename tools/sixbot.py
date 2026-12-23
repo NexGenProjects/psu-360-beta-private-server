@@ -357,7 +357,7 @@ print('each went room, Colony, 2F, 3F, 4F, Parum, the shopping district and the 
 
 
 # ---------- the GRM shop ----------
-GRM_SHOP = {'weapons': 0, 'armor': 1, 'discs': 2, 'items': 3, 'units': 42}     # Parum's GRM counters by the game's shop number: the rows are extra-parum-grm-<number> since 0.6.3xx (tools/extra_mode.py), added 2026-12-22
+GRM_SHOP = {'weapons': 500, 'armor': 1, 'discs': 2, 'items': 3, 'units': 42}     # Parum's GRM counters by the game's shop number: the rows are extra-parum-grm-<number> since 0.6.3xx (tools/extra_mode.py), added 2026-12-22
 
 
 def counter(P, word):
@@ -623,9 +623,9 @@ for counter_no, title in ((0, 'Unsafe Passage'), (2, 'Mad Creatures'), (30, 'Pla
         # the fifth member walks back out of the starting door: alone back at the counter door, the other four carry on
         quitter = players[4]
         start = next(d for d in BLOCK_DOORS if d['place'] == blocks[0]['id'] and d['ends'] == 'cancel')
-        home = next(z for z in ZONES if z['id'] == start['to'])
+        lobby = next(z for z in ZONES if z['id'] == start['to'])
         mark = os.path.getsize(LOG)
-        warp(quitter, home['quest'], home['zone'], home['map'], start['entry'])
+        warp(quitter, lobby['quest'], lobby['zone'], lobby['map'], start['entry'])
         quitter.loaded()
         said = log_since(mark)
         if 'went back through the starting door alone' not in said or 'cancelled for' in said:
@@ -639,10 +639,10 @@ for counter_no, title in ((0, 'Unsafe Passage'), (2, 'Mad Creatures'), (30, 'Pla
             for P in inside:
                 equip_round(P)
         end = next(d for d in BLOCK_DOORS if d['place'] == blocks[-1]['id'] and d['ends'] == 'finish')
-        home = next(z for z in ZONES if z['id'] == end['to'])
+        lobby = next(z for z in ZONES if z['id'] == end['to'])
         mark = os.path.getsize(LOG)
         for i, P in enumerate(inside):
-            warp(P, home['quest'], home['zone'], home['map'], end['entry'])
+            warp(P, lobby['quest'], lobby['zone'], lobby['map'], end['entry'])
             P.loaded(member=i > 0)
         said = log_since(mark)
         if said.count('finished ' + m['title']) != 4:

@@ -462,16 +462,16 @@
    "uni": 97,
    "network": "cg",
    "cube": [
-    89.9,
+    30.0,
     -2.0,
-    -24.9
+    -105.0
    ],
    "arrive": [
-    75.5,
+    24.6,
     -2.0,
-    -4.5
+    -129.4
    ],
-   "arrive_dir": 144.8,
+   "arrive_dir": 12.5,
    "purpose": "AOTI Colony 4's button: back to Transfer Terminal and the city's other full-game rooms",
    "source": "request 2026-12-21; tools/full360_places.py"
   },
@@ -502,16 +502,16 @@
    "uni": 99,
    "network": "cg",
    "cube": [
-    -13.3,
-    8.0,
-    -66.7
+    165.0,
+    5.0,
+    175.0
    ],
    "arrive": [
-    -13.3,
-    8.0,
-    -41.7
+    143.1,
+    5.0,
+    187.0
    ],
-   "arrive_dir": 180.0,
+   "arrive_dir": 118.6,
    "purpose": "Flower Garden's button: back to Transfer Terminal and the city's other full-game rooms",
    "source": "request 2026-12-21; tools/full360_places.py"
   },
@@ -522,36 +522,36 @@
    "uni": 100,
    "network": "cx",
    "cube": [
-    -185.5,
-    0.0,
-    311.7
+    220.0,
+    -2.0,
+    -140.0
    ],
    "arrive": [
-    -187.6,
-    0.0,
-    336.6
+    221.8,
+    -2.0,
+    -164.9
    ],
-   "arrive_dir": 175.2,
+   "arrive_dir": 355.8,
    "purpose": "AOTI Parum 1's button: back to Parum Central and the city's other full-game rooms",
    "source": "request 2026-12-21; tools/full360_places.py"
   },
   {
    "id": "lift-full-cx9201",
    "place": "full-cx9201",
-   "menu": "AOTI Parum 2",
+   "menu": "Old Rozenom",
    "uni": 101,
    "network": "cx",
    "cube": [
-    -31.7,
+    -125.0,
     -80.0,
-    -134.2
+    -140.0
    ],
    "arrive": [
-    -46.9,
+    -100.2,
     -80.0,
-    -154.1
+    -143.1
    ],
-   "arrive_dir": 37.4,
+   "arrive_dir": 277.1,
    "purpose": "AOTI Parum 2's button: back to Parum Central and the city's other full-game rooms",
    "source": "request 2026-12-21; tools/full360_places.py"
   },
@@ -582,16 +582,16 @@
    "uni": 103,
    "network": "cx",
    "cube": [
-    -187.9,
-    0.1,
-    27.7
+    -25.0,
+    0.0,
+    -125.0
    ],
    "arrive": [
-    -167.5,
-    0.1,
-    42.2
+    -4.4,
+    0.0,
+    -139.1
    ],
-   "arrive_dir": 234.6,
+   "arrive_dir": 304.4,
    "purpose": "AOTI Parum 4's button: back to Parum Central and the city's other full-game rooms",
    "source": "request 2026-12-21; tools/full360_places.py"
   },
@@ -702,16 +702,16 @@
    "uni": 109,
    "network": "cx",
    "cube": [
-    89.9,
+    17.0,
     -2.0,
-    -24.9
+    150.0
    ],
    "arrive": [
-    75.5,
+    41.5,
     -2.0,
-    -4.5
+    155.1
    ],
-   "arrive_dir": 144.8,
+   "arrive_dir": 258.1,
    "purpose": "AOTI Parum 10's button: back to Parum Central and the city's other full-game rooms",
    "source": "request 2026-12-21; tools/full360_places.py"
   },
@@ -742,36 +742,36 @@
    "uni": 111,
    "network": "cy",
    "cube": [
-    -33.9,
-    0.0,
-    86.7
+    65.0,
+    -94.0,
+    320.0
    ],
    "arrive": [
-    -17.1,
-    0.0,
-    105.2
+    84.8,
+    -94.0,
+    335.2
    ],
-   "arrive_dir": 222.2,
+   "arrive_dir": 232.4,
    "purpose": "AOTI Neudaiz 1's button: back to Neudaiz and the city's other full-game rooms",
    "source": "request 2026-12-21; tools/full360_places.py"
   },
   {
    "id": "lift-full-cy9301",
    "place": "full-cy9301",
-   "menu": "AOTI Neudaiz 2",
+   "menu": "Pavilion of Air",
    "uni": 112,
    "network": "cy",
    "cube": [
-    -26.7,
-    175.0,
-    383.3
+    185.0,
+    0.0,
+    -110.0
    ],
    "arrive": [
-    -26.7,
-    175.0,
-    358.3
+    180.4,
+    0.0,
+    -134.6
    ],
-   "arrive_dir": 0.0,
+   "arrive_dir": 10.5,
    "purpose": "AOTI Neudaiz 2's button: back to Neudaiz and the city's other full-game rooms",
    "source": "request 2026-12-21; tools/full360_places.py"
   },
@@ -782,16 +782,16 @@
    "uni": 113,
    "network": "cy",
    "cube": [
-    -46.6,
-    22.1,
-    127.2
+    230.0,
+    -119.1,
+    -705.0
    ],
    "arrive": [
-    -70.6,
-    22.1,
-    134.0
+    221.6,
+    -119.1,
+    -728.5
    ],
-   "arrive_dir": 105.8,
+   "arrive_dir": 19.7,
    "purpose": "AOTI Neudaiz 3's button: back to Neudaiz and the city's other full-game rooms",
    "source": "request 2026-12-21; tools/full360_places.py"
   },
@@ -842,16 +842,16 @@
    "uni": 116,
    "network": "cy",
    "cube": [
-    -74.4,
-    -4.0,
-    -85.9
+    225.0,
+    0.0,
+    -205.0
    ],
    "arrive": [
-    -57.0,
-    -4.0,
-    -103.9
+    228.1,
+    0.0,
+    -229.8
    ],
-   "arrive_dir": 316.0,
+   "arrive_dir": 352.9,
    "purpose": "AOTI Neudaiz 6's button: back to Neudaiz and the city's other full-game rooms",
    "source": "request 2026-12-21; tools/full360_places.py"
   },
@@ -922,16 +922,16 @@
    "uni": 120,
    "network": "cz",
    "cube": [
-    -16.6,
-    -18.2,
-    86.1
+    -30.0,
+    0.0,
+    380.0
    ],
    "arrive": [
-    8.3,
-    -18.2,
-    84.0
+    -28.3,
+    0.0,
+    404.9
    ],
-   "arrive_dir": 274.8,
+   "arrive_dir": 184.0,
    "purpose": "Casino's button: back to Dagora City and the city's other full-game rooms",
    "source": "request 2026-12-21; tools/full360_places.py"
   },
@@ -958,20 +958,20 @@
   {
    "id": "lift-full-cz9302",
    "place": "full-cz9302",
-   "menu": "AOTI Moatoob 3",
+   "menu": "Il Cabo Base",
    "uni": 122,
    "network": "cz",
    "cube": [
-    -26.7,
-    -24.3,
-    203.8
+    75.0,
+    0.0,
+    30.0
    ],
    "arrive": [
-    -26.7,
-    -24.3,
-    203.8
+    98.6,
+    0.0,
+    21.7
    ],
-   "arrive_dir": 0.0,
+   "arrive_dir": 289.4,
    "purpose": "AOTI Moatoob 3's button: back to Dagora City and the city's other full-game rooms",
    "source": "request 2026-12-21; tools/full360_places.py"
   },
@@ -998,20 +998,20 @@
   {
    "id": "lift-full-cz9304",
    "place": "full-cz9304",
-   "menu": "AOTI Moatoob 5",
+   "menu": "Granigs Mine",
    "uni": 124,
    "network": "cz",
    "cube": [
-    -66.7,
+    -120.0,
     0.0,
-    53.3
+    220.0
    ],
    "arrive": [
-    -66.7,
+    -127.9,
     0.0,
-    28.3
+    243.7
    ],
-   "arrive_dir": 0.0,
+   "arrive_dir": 161.6,
    "purpose": "AOTI Moatoob 5's button: back to Dagora City and the city's other full-game rooms",
    "source": "request 2026-12-21; tools/full360_places.py"
   },

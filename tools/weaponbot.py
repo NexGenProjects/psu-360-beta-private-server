@@ -85,7 +85,7 @@ if objs is None and SHOPS:
 for s in SHOPS:
     c = next((o for o in objs if o['cls'] == 2 and o['npc'] == s['model'] and near(o['pos'], s['pos'])), None)
     k = next((o for o in objs if o['cls'] == 1 and o['shop'] == s['shop'] and near(o['pos'], s['at'])), None)
-    if c is None or k is None or k['link'] != s['model'] or k['menu'] != s['menu']:
+    if c is None or k is None or k['link'] not in (s['model'], None, -1, 255) or k['menu'] != (s['menu'] or s['heading'][0]):      # heading: the window's title (added 2026-12-23); a model worn twice links no clerk
         raise SystemExit('%s: clerk %s, counter %s' % (s['id'], c, k))
     t = packet(0x1A, 1, 0x40)
     t[0x30:0x34] = struct.pack('<I', s['shop'])

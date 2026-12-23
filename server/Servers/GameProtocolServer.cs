@@ -1218,11 +1218,23 @@ namespace PsuServer.Servers
         /// <summary>The counter's list comes from the database every time, so a change there shows the next time someone opens it.</summary>
         List<Counters.Mission> MissionsAt(Session s)
         {
+            // a mission set to this very counter shows here too, whatever else it lists (the Level Editor's counter picker offers them all; added 2026-12-23)
+            List<Counters.Mission> WithOwn(List<Counters.Mission> list)
+            {
+                if (s.Counter.Missions.Length > 0 || s.Counter.MissionsFrom != s.Counter.Number)
+                    list.AddRange(Cities.SelectMany(c => storage.Missions(c)).Where(m => m.Counter == s.Counter.Number && !list.Any(x => x.Id == m.Id && x.City == m.City)).ToList());
+                return list;
+            }
             if (s.Counter.List == "classes") return ClassMissions(s.Counter);
             if (s.Counter.List == "dressing") return new List<Counters.Mission>();       // the dressing room (added 2026-12-20)
             if (s.Counter.List == "guardians") return GuardianMissions(s.Counter, s.CounterSection);
+            if (s.Counter.Missions.Length > 0)       // a field lobby's counter lists the missions set there, from any city (counters.json missions; added 2026-12-23)
+            {
+                var named = Cities.SelectMany(c => storage.Missions(c)).Where(m => s.Counter.Missions.Contains(m.Group)).ToList();
+                if (named.Count > 0) return WithOwn(named);
+            }
             int home = CounterFiles.Home(s.Counter.MissionsFrom);
-            return storage.Missions(s.Counter.City).Where(m => CounterFiles.Home(m.Counter) == home).ToList();      // a counter can list another's missions (the flyer base lists the Linear Line's)
+            return WithOwn(storage.Missions(s.Counter.City).Where(m => CounterFiles.Home(m.Counter) == home).ToList());      // a counter can list another's missions (the flyer base lists the Linear Line's)
         }
 
         static readonly string[] Cities = { "Clyez City", "Parum", "Neudaiz" };
@@ -1498,7 +1510,7 @@ namespace PsuServer.Servers
             ReleaseHeld(s);                    // another mission: the one left when down closes
             DropUnvisited(s.Instance, s);      // a mission started before and never gone into
             s.Mission = m;
-            s.Instance = storage.StartMissionInstance(s.Counter.List == "guardians" ? m.City : s.Counter.City, m, s.Xuid, s.Character.Name);      // the GUARDIANS counter lists every city's
+            s.Instance = storage.StartMissionInstance(string.IsNullOrEmpty(m.City) ? s.Counter.City : m.City, m, s.Xuid, s.Character.Name);      // the GUARDIANS counter lists every city's
             var file = CounterFiles.MissionFile(m, s.Counter);
             s.Conn.Send(MissionSetup.Build(s.Gid));
             s.Conn.Send(MissionQuest.Build(s.Gid, quest, (uint)file.Length, file));

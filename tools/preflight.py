@@ -237,6 +237,8 @@ for r in counters['rows']:
         problems.append('counters / %s / cursor: needs [x, y]' % r['id'])
     if r['list'] not in ('missions', 'classes', 'guardians', 'type-change'):
         problems.append('counters / %s / list: missions, classes, guardians or type-change' % r['id'])
+    if not (isinstance(r['missions'], list) and all(isinstance(x, str) and x for x in r['missions'])) or r['missions'] and r['list'] != 'missions':
+        problems.append('counters / %s / missions: a list of mission names, on a counter whose list is missions' % r['id'])
     has = any(home(m['counter']) == home(r['missions_from']) and m['city'] == r['city'] for m in missions['rows'])
     if r['list'] in ('classes', 'type-change'):
         has = has or bool(load('class_picks.json')['rows'])
@@ -300,11 +302,6 @@ for n in talk_npcs['rows']:
     if not 0 <= n['talk'] <= 999 or (n['place'], n['talk']) in talks:
         problems.append('talk_npcs / %s / talk: 0-999 and one NPC per number in a place' % n['id'])
     talks.add((n['place'], n['talk']))
-for r in load('lobby_objects.json')['rows']:      # the game keeps one person a talk number in a place, the last one made (added 2026-12-23)
-    if r.get('talk') is not None and r.get('lines') and (r['place'], r['talk']) in talks:
-        problems.append('lobby_objects / %s / talk: %s is taken by another person in %s, who could not be talked to' % (r['id'], r['talk'], r['place']))
-    if r.get('talk') is not None and r.get('lines'):
-        talks.add((r['place'], r['talk']))
     if n['menu'] not in menu_ids:
         problems.append('talk_npcs / %s / menu: no talk_menus row %s' % (n['id'], n['menu']))
     if not (isinstance(n['pos'], list) and len(n['pos']) == 3):
@@ -324,6 +321,11 @@ for r in load('lobby_objects.json')['rows']:      # the game keeps one person a 
             continue
         for i, page in enumerate(pair[1]):
             bubble_ok(page, 'talk_npcs / %s / counter_lines %s %d' % (n['id'], pair[0], i + 1))
+for r in load('lobby_objects.json')['rows']:      # the game keeps one person a talk number in a place, the last one made (added 2026-12-23)
+    if r.get('talk') is not None and r.get('lines') and (r['place'], r['talk']) in talks:
+        problems.append('lobby_objects / %s / talk: %s is taken by another person in %s, who could not be talked to' % (r['id'], r['talk'], r['place']))
+    if r.get('talk') is not None and r.get('lines'):
+        talks.add((r['place'], r['talk']))
 for m in talk_menus['rows']:
     if m['npc'] not in npc_ids:
         problems.append('talk_menus / %s / npc: no talk_npcs row %s' % (m['id'], m['npc']))
@@ -1206,6 +1208,8 @@ for r in shops['rows']:
         problems.append('shops / %s / radius: must be above 0' % r['id'])
     if r.get('menu') not in (0, 5, 6, 7, 8, 9, 14):
         problems.append('shops / %s / menu: 0 buy and sell, 5 grinding, 6-9 clothes and parts, 14 Lumilass' % r['id'])
+    if not (isinstance(r['heading'], list) and len(r['heading']) == 2 and all(isinstance(x, int) for x in r['heading']) and 0 <= r['heading'][1] <= 18) or r.get('menu') == 0 and r['heading'][0] not in (0, 1, 2, 3, 4, 10, 11, 13):
+        problems.append('shops / %s / heading: [window title 0-4, 10, 11 or 13, shop name 0-18]' % r['id'])
     items = [i for i in shop_items['rows'] if i['counter'] == r['id']]
     if r.get('menu') == 0 and (not items or len(items) > 255):
         problems.append('shops / %s: %d items (1 to 255 fit the list)' % (r['id'], len(items)))

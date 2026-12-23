@@ -1613,11 +1613,11 @@
    "file": "xf_sn_cg9200_00",
    "name": "Rykros",
    "spawn": [
-    66.6,
+    0.0,
     -2.0,
-    8.2
+    -240.0
    ],
-   "dir": 144.8,
+   "dir": 0.0,
    "kind": "lobby",
    "init": [
     1024,
@@ -1671,9 +1671,9 @@
    "file": "xf_sn_cg9202_00",
    "name": "Falz Memoria",
    "spawn": [
-    -13.3,
-    8.0,
-    -26.7
+    0.0,
+    5.0,
+    265.0
    ],
    "dir": 180.0,
    "kind": "lobby",
@@ -1700,11 +1700,11 @@
    "file": "xf_sn_cx9200_00",
    "name": "Paracabana Coast",
    "spawn": [
-    -188.6,
-    0.0,
-    347.7
+    230.0,
+    4.0,
+    -275.0
    ],
-   "dir": 175.2,
+   "dir": 340.0,
    "kind": "lobby",
    "init": [
     1024,
@@ -1727,13 +1727,13 @@
    "map": 9201,
    "entry": 0,
    "file": "xf_sn_cx9201_00",
-   "name": "AOTI Parum 2",
+   "name": "Old Rozenom City",
    "spawn": [
-    -55.8,
-    -80.0,
-    -165.8
+    35.0,
+    -90.0,
+    -160.0
    ],
-   "dir": 37.4,
+   "dir": 270.0,
    "kind": "lobby",
    "init": [
     1024,
@@ -1742,8 +1742,8 @@
     0,
     5120
    ],
-   "menu": "AOTI Parum 2",
-   "title": "AOTI Parum 2",
+   "menu": "Old Rozenom",
+   "title": "Old Rozenom City",
    "music": "aoti-ruined-palm",
    "purpose": "the full game's AOTI Parum 2 (xf_sn_cx9201_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Parum Central's lift button",
    "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
@@ -1787,11 +1787,11 @@
    "file": "xf_sn_cx9203_00",
    "name": "AMF Metro Platform",
    "spawn": [
-    -152.0,
+    260.0,
     0.0,
-    53.3
+    -320.0
    ],
-   "dir": 234.6,
+   "dir": 270.0,
    "kind": "lobby",
    "init": [
     1024,
@@ -1961,11 +1961,11 @@
    "file": "xf_sn_cx9209_00",
    "name": "AMF Cen Command",
    "spawn": [
-    66.6,
+    255.0,
     -2.0,
-    8.2
+    200.0
    ],
-   "dir": 144.8,
+   "dir": 270.0,
    "kind": "lobby",
    "init": [
     1024,
@@ -2019,11 +2019,11 @@
    "file": "xf_sn_cy9300_00",
    "name": "Ohtoku Shitenkaku",
    "spawn": [
-    -6.7,
-    -0.0,
-    116.7
+    130.0,
+    -94.0,
+    370.0
    ],
-   "dir": 222.2,
+   "dir": 270.0,
    "kind": "lobby",
    "init": [
     1024,
@@ -2046,11 +2046,11 @@
    "map": 9301,
    "entry": 0,
    "file": "xf_sn_cy9301_00",
-   "name": "AOTI Neudaiz 2",
+   "name": "Pavilion of Air: Top",
    "spawn": [
-    -26.7,
-    175.0,
-    336.7
+    160.0,
+    0.0,
+    -245.0
    ],
    "dir": 0.0,
    "kind": "lobby",
@@ -2061,8 +2061,8 @@
     0,
     5120
    ],
-   "menu": "AOTI Neudaiz 2",
-   "title": "AOTI Neudaiz 2",
+   "menu": "Pavilion of Air",
+   "title": "Pavilion of Air: Top",
    "music": "aoti-fuji",
    "purpose": "the full game's AOTI Neudaiz 2 (xf_sn_cy9301_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Neudaiz's lift button",
    "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
@@ -2077,11 +2077,11 @@
    "file": "xf_sn_cy9302_00",
    "name": "Habira FD - Village",
    "spawn": [
-    -87.1,
-    22.1,
-    138.7
+    205.0,
+    -119.1,
+    -775.0
    ],
-   "dir": 105.8,
+   "dir": 0.0,
    "kind": "lobby",
    "init": [
     1024,
@@ -2164,11 +2164,11 @@
    "file": "xf_sn_cy9305_00",
    "name": "Saguraki CD",
    "spawn": [
-    -49.8,
-    -4.0,
-    -111.3
+    240.0,
+    0.3,
+    -325.0
    ],
-   "dir": 316.0,
+   "dir": 0.0,
    "kind": "lobby",
    "init": [
     1024,
@@ -2280,11 +2280,11 @@
    "file": "xf_sn_cz9300_00",
    "name": "Casino Voloyal",
    "spawn": [
-    29.1,
-    -18.2,
-    82.2
+    0.0,
+    0.0,
+    810.0
    ],
-   "dir": 274.8,
+   "dir": 180.0,
    "kind": "lobby",
    "init": [
     1024,
@@ -2336,13 +2336,13 @@
    "map": 9302,
    "entry": 0,
    "file": "xf_sn_cz9302_00",
-   "name": "AOTI Moatoob 3",
+   "name": "Il Cabo Base",
    "spawn": [
-    -26.7,
-    -24.3,
-    203.8
+    160.0,
+    -5.0,
+    0.0
    ],
-   "dir": 0.0,
+   "dir": 270.0,
    "kind": "lobby",
    "init": [
     1024,
@@ -2351,8 +2351,8 @@
     0,
     5120
    ],
-   "menu": "AOTI Moatoob 3",
-   "title": "AOTI Moatoob 3",
+   "menu": "Il Cabo Base",
+   "title": "Il Cabo Base",
    "music": "moatoob-city",
    "purpose": "the full game's AOTI Moatoob 3 (xf_sn_cz9302_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Dagora City's lift button",
    "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"
@@ -2394,13 +2394,13 @@
    "map": 9304,
    "entry": 0,
    "file": "xf_sn_cz9304_00",
-   "name": "AOTI Moatoob 5",
+   "name": "Granigs Mine",
    "spawn": [
-    -66.7,
+    -160.0,
     0.0,
-    13.3
+    340.0
    ],
-   "dir": 0.0,
+   "dir": 180.0,
    "kind": "lobby",
    "init": [
     1024,
@@ -2409,8 +2409,8 @@
     0,
     5120
    ],
-   "menu": "AOTI Moatoob 5",
-   "title": "AOTI Moatoob 5",
+   "menu": "Granigs Mine",
+   "title": "Granigs Mine",
    "music": "moatoob-city",
    "purpose": "the full game's AOTI Moatoob 5 (xf_sn_cz9304_00), from the Ambition of the Illuminus add-on (its STFS package, DATA/Scene); reached by Dagora City's lift button",
    "source": "request 2026-12-21 'keep going you have more to do', 'remember we are converting the demo to the full game'; collision floor spot; tools/full360_places.py"

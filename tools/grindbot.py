@@ -22,7 +22,7 @@ GRM_ITEMS = next(s for s in sheet('shops') if s['place'] == 'parum-grm' and s['s
 DOOR = next(e for e in sheet('exits') if e['id'] == 'colony-grinder-door')
 DETAIL = {r['item']: r for r in sheet('item_details')}
 SABER, HANDGUN, SHIELD, MONOMATE, GRINDER, DAGGER = 0x01090000, 0x01140000, 0x02010000, 0x03010000, 0x0F010000, 0x010A0000
-GRM_WEAPONS = next(s for s in sheet('shops') if s['place'] == 'parum-grm' and s['shop'] == 0)     # added 2026-12-22
+GRM_WEAPONS = next(s for s in sheet('shops') if s['place'] == 'parum-grm' and s['shop'] == 500)     # added 2026-12-22 (500 since 2026-12-23)
 CRITICAL = os.environ.get('PSU_TEST_GRIND_CRITICAL') == '1'       # the server set to make every grind a critical success
 RATES = json.load(open(os.path.join(SHEETS, 'grind_rates.json'), encoding='utf-8'))
 WEAPON = DAGGER if CRITICAL else HANDGUN

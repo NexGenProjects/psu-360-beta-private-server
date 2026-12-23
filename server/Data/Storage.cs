@@ -1291,10 +1291,33 @@ namespace PsuServer.Data
         {
             var old = new Dictionary<string, List<Dictionary<string, object>>>();
             foreach (var city in Shops.Rows.Select(r => r.City).Distinct()) old[city] = mongo.All(ShopItemsOf(city));
+            var stocked = mongo.All("ShopStock");
             foreach (var counter in Shops.Rows)
             {
                 string list = ShopListOf(counter);
                 var have = shops.All(list);
+                var stock = Shops.Items.Where(i => i.Counter == counter.Id).ToList();
+                if (stock.Count > 0)
+                {
+                    // Lists were written once, so items added to the sheet later never reached a host's shops (36 lists were short in 0.6.377). Each item is
+                    // offered to a list once, and which ones were is kept (PSU / ShopStock): a row the host then takes out or re-prices stays so. Added 2026-12-23.
+                    var offered = new HashSet<string>(Str(stocked.FirstOrDefault(d => Str(d, "_id") == list) ?? new Dictionary<string, object>(), "items").Split(' '));
+                    var fresh = stock.Where(i => !offered.Contains(i.Code.ToString("x8"))).ToList();
+                    if (fresh.Count > 0)
+                    {
+                        var more = have.Count == 0 ? new List<Shops.Item>() : fresh.Where(i => !have.Any(d => Code(Str(d, "item")) == i.Code)).ToList();
+                        if (more.Count > 0)
+                        {
+                            shops.Insert(list, more.OrderBy(i => i.Order).Select(i => (object)ToDocument(i)).ToList());
+                            Log.Info("shops: added " + more.Count + " new items to " + list);
+                            have = shops.All(list);
+                        }
+                        offered.UnionWith(fresh.Select(i => i.Code.ToString("x8")));
+                        var doc = new Dictionary<string, object> { { "_id", list }, { "items", string.Join(" ", offered.Where(c => c.Length > 0).OrderBy(c => c)) }, { "howTo", "Which items the server already put on this shop's list once. Take an item off the shop's own list in the shops' database and it stays off; take it out of here too and the server offers it again." } };
+                        mongo.Replace("ShopStock", list, doc);
+                        stocked.RemoveAll(d => Str(d, "_id") == list); stocked.Add(doc);
+                    }
+                }
                 if (have.Count > 0)
                 {
                     var add = Shops.Items.Where(i => i.Counter == counter.Id && Shops.AddToExisting.Contains(i.Id) && !have.Any(d => Code(Str(d, "item")) == i.Code)).ToList();
@@ -1385,7 +1408,7 @@ namespace PsuServer.Data
                 double turn = (facing - r.Ry) * Math.PI / 180, dx = r.AtX - r.X, dz = r.AtZ - r.Z;
                 return new Shops.Row {
                     Id = r.Id, Place = r.Place, City = r.City, Name = r.Name, Shop = r.Shop, Category = r.Category, Menu = r.Menu, Clerk = greeting, Npc = model, Model = model,
-                    X = x, Y = y, Z = z, Ry = facing, Radius = r.Radius, Camera = r.Camera,
+                    X = x, Y = y, Z = z, Ry = facing, Radius = r.Radius, Camera = r.Camera, Window = r.Window, Title = r.Title,
                     AtX = x + (float)(dx * Math.Cos(turn) + dz * Math.Sin(turn)), AtY = y + (r.AtY - r.Y), AtZ = z + (float)(-dx * Math.Sin(turn) + dz * Math.Cos(turn)) };
             }).ToList();
         }

@@ -10,6 +10,7 @@ import nbl
 src = open(os.path.join(HERE, 'shopbot.py'), encoding='utf-8').read()
 exec(src[:src.index('g = login()')])            # shopbot's helpers: login, enter, trip, to_grm
 SHOPS = [r for r in json.load(open(os.path.join(os.path.dirname(HERE), 'sheets', 'shops.json'), encoding='utf-8'))['rows'] if r['place'] == 'parum-grm']
+PEOPLE = [int(o['params'][:4], 16) for o in json.load(open(os.path.join(os.path.dirname(HERE), 'sheets', 'lobby_objects.json'), encoding='utf-8'))['rows'] if o['place'] == 'parum-grm' and o['class'] == 2 and o['type'] == 18]
 CHANGED = {a.split('=')[0]: [float(v) for v in a.split('=')[1].split(',')] for a in sys.argv[3:] if '=' in a}
 archives = []
 _recv = recv_packet
@@ -74,6 +75,7 @@ for k, r in enumerate(SHOPS):
     t = math.radians(facing - r['ry'])
     dx, dz = r['at'][0] - r['pos'][0], r['at'][2] - r['pos'][2]
     want = (x + dx * math.cos(t) + dz * math.sin(t), y + r['at'][1] - r['pos'][1], z - dx * math.sin(t) + dz * math.cos(t))
+    shared = shared or model in PEOPLE              # a townsperson in the same model answers to the number too (added 2026-12-23)
     linked = model <= 127 and not shared          # a signed byte (82121DF0); a shared number could find either clerk
     link = int(model) if linked else 0xFF
     lx, ly, lz = (0, 0, 0) if linked else (r['at'][0] - r['pos'][0], r['at'][1] - r['pos'][1], r['at'][2] - r['pos'][2])     # unlinked: the camera in the counter's space

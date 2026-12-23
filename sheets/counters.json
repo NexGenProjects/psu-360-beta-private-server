@@ -1,6 +1,6 @@
 {
  "sheet": "counters",
- "about": "Mission counters. One row = one counter the game can open, generated into Counters.Rows. The game walks through a door (sheets/doors.json), sends 0811 with this counter number and gets a place with no map (quest 0x7FFFFFFF); it then asks for the background (1710), the pack of missions (0C05) and which of them can be picked (0C0F). background: 0-3 = the planet art of xf_DC_map_*.nbl (0 Colony), 4-7 = a logo; 255 keeps the game's own choice. city: the database folder the missions come from, sheets/missions.json rows with the same city. name and text are the counter's own title and description; cursor is where the map centres in 1280x720. missions_from: the counter number whose missions (sheets/missions.json counter, in the city's database list) this counter lists, so two counters can offer the same missions and share their drop rates. open: false for a counter whose missions aren't in yet; it opens with an empty list. list: 'missions' (the city's database missions) or 'classes' (sheets/class_picks, the Type Counter). Each missions.json group is one mission name: the game lists the names first and a name's ranks after it is picked (8238E400, with game_patch counter-names-always for a counter holding one mission). moved_to: the counter this one's missions list at instead (null: itself); every counter listing that one shows them too, and a moved counter needs no door.",
+ "about": "Mission counters. One row = one counter the game can open, generated into Counters.Rows. The game walks through a door (sheets/doors.json), sends 0811 with this counter number and gets a place with no map (quest 0x7FFFFFFF); it then asks for the background (1710), the pack of missions (0C05) and which of them can be picked (0C0F). background: 0-3 = the planet art of xf_DC_map_*.nbl (0 Colony), 4-7 = a logo; 255 keeps the game's own choice. city: the database folder the missions come from, sheets/missions.json rows with the same city. name and text are the counter's own title and description; cursor is where the map centres in 1280x720. missions_from: the counter number whose missions (sheets/missions.json counter, in the city's database list) this counter lists, so two counters can offer the same missions and share their drop rates. open: false for a counter whose missions aren't in yet; it opens with an empty list. list: 'missions' (the city's database missions) or 'classes' (sheets/class_picks, the Type Counter). Each missions.json group is one mission name: the game lists the names first and a name's ranks after it is picked (8238E400, with game_patch counter-names-always for a counter holding one mission). moved_to: the counter this one's missions list at instead (null: itself); every counter listing that one shows them too, and a moved counter needs no door. missions: names of missions (the group, from any city) this counter lists instead, so a field lobby offers what is set there; with none of them switched on it lists missions_from's (added 2026-12-23).",
  "columns": [
   "id",
   "counter",
@@ -13,7 +13,8 @@
   "background",
   "cursor",
   "purpose",
-  "source"
+  "source",
+  "missions"
  ],
  "rows": [
   {
@@ -32,7 +33,8 @@
    "purpose": "The beta's own counter 0: it has no door of its own any more (2026-12-22). moved_to: its missions list at Extra Mode's counter 320, where the PC patch has them.",
    "source": "creator's Unsafe Passage C video: the Colony art behind the counter; public protocol notes, counter 0",
    "list": "missions",
-   "moved_to": 320
+   "moved_to": 320,
+   "missions": []
   },
   {
    "id": "parum-flyer",
@@ -50,7 +52,8 @@
    "purpose": "The beta's own counter 2: it has no door of its own any more (2026-12-22). moved_to: its missions list at Extra Mode's counter 322, where the PC patch has them.",
    "source": "creator: the counter up the flyer base stairs, its mission Mad Creatures; counter and backdrop 2 = Parum Flyerbase in the original server's counter list (EGS priv/counters/README)",
    "list": "missions",
-   "moved_to": 322
+   "moved_to": 322,
+   "missions": []
   },
   {
    "id": "neudaiz-counter",
@@ -68,7 +71,8 @@
    ],
    "purpose": "The beta's own counter 4: it has no door of its own any more (2026-12-22). moved_to: its missions list at Extra Mode's counter 324, where the PC patch has them.",
    "source": "creator 2026-11-15: 'Last position I was in make it a mission counter for neudaiz missions' (MATTHEW in Neudaiz at (-214.5, 4.2, -14.2), facing 279.6, walking west); counter 4 = Neudaiz Flyerbase in the original server's list (ref/egs priv/counters/README); background 3 = xf_DC_map_newdyz in the game's planet art table at 82740EB8 (colony, palm, motwob, newdyz)",
-   "moved_to": 324
+   "moved_to": 324,
+   "missions": []
   },
   {
    "id": "space-docks",
@@ -86,7 +90,8 @@
    ],
    "purpose": "The beta's own counter 1: it has no door of its own any more (2026-12-22). moved_to: its missions list at Extra Mode's counter 321, where the PC patch has them.",
    "source": "creator 2026-11-23: 'Last position I was in make it a mission counter for that doorway': EMMY on Clyez City 4F at (430.5, 280, -1047.9) facing 86.6 (server.log 13:14:30, 0503 +0x36 0x3D9A), the east doorway across from the Parum door (-480, 280, -1050); counter 1 = Space Docks in the original server's list (ref/egs priv/counters/README): 4F's doorways are the Colony's space docks",
-   "moved_to": 321
+   "moved_to": 321,
+   "missions": []
   },
   {
    "id": "raffon-field-base",
@@ -101,10 +106,21 @@
     640,
     425
    ],
-   "purpose": "The mission counter at the Field Base's north entrance: Plains Overlord (De Ragan)",
-   "source": "creator 2026-11-08: block 3's end leads to the Raffon Field Base, a small grassy base (not a mission) with an open building in the middle and two entrances, the other one a counter for the De Ragan mission; the creator's map hash list names xf_sn_cx9000_00 'Raffon: Field Base'; EGS priv/counters/README: 30 Raffon Fieldbase (entry 0), 31 (entry 1); background 2 as the Flyer Base, a guess",
+   "purpose": "The mission counter at the Field Base's north entrance: Plains Overlord (De Ragan). The chart starts Sleeping Warriors and Plains Overlord here (What is in the Ruins and Ruler of the Plains are their version 1 missions)",
+   "source": "creator 2026-11-08: block 3's end leads to the Raffon Field Base, a small grassy base (not a mission) with an open building in the middle and two entrances, the other one a counter for the De Ragan mission; the creator's map hash list names xf_sn_cx9000_00 'Raffon: Field Base'; EGS priv/counters/README: 30 Raffon Fieldbase (entry 0), 31 (entry 1); background 2 as the Flyer Base, a guess; lists by the re-PSUPedia's mission chart (request 2026-12-23: 'If you need to know where missions are supposed to start counter wise and end counter wise here is the wiki for it')",
    "list": "missions",
-   "moved_to": null
+   "moved_to": null,
+   "missions": [
+    "What is in the Ruins",
+    "Sleeping Warrior S",
+    "Sleeping Warriors (Free)",
+    "Sleeping Warriors 2",
+    "Sleeping Warriors 3",
+    "Ruler of the Plains",
+    "Plains Overlord (Network)",
+    "Plains Overlord 2",
+    "Plains Overlord 3"
+   ]
   },
   {
    "id": "type-counter",
@@ -122,7 +138,8 @@
    ],
    "purpose": "A new character's first stop: the door in Your Room leads here; the list is class_picks, not missions",
    "source": "creator 2026-11-09: pick a class right after creation; counter 115 is GUARDIANS HQ in the reference counter list (ref/egs/priv/counters/README)",
-   "moved_to": null
+   "moved_to": null,
+   "missions": []
   },
   {
    "id": "transfer-terminal",
@@ -138,9 +155,15 @@
     640,
     425
    ],
-   "purpose": "The creator's own counter in the Transfer Terminal, for missions made with the Mission Importer (their Counter 3, city Clyez City); open false: no sheet missions; its list is the importer's missions with counter 3 (ImportedMissions adds them at start; creator 2026-11-14: 'You can add the mission Fight For Food To it', already counter 3 in PSU-Missions, left out before as 'counter 3 is not a mission counter')",
-   "source": "creator 2026-11-14: 'The last position I was in turn that into a mission counter for me to add missions too please': last spot in the Transfer Terminal (-572.5, 0, 12.2) facing 270 (server.log 19:17:30, MongoDB dir 269.5)",
-   "moved_to": null
+   "purpose": "The creator's own counter in the Transfer Terminal, for missions made with the Mission Importer (their Counter 3, city Clyez City); open false: no sheet missions; its list is the importer's missions with counter 3 (ImportedMissions adds them at start; creator 2026-11-14: 'You can add the mission Fight For Food To it', already counter 3 in PSU-Missions, left out before as 'counter 3 is not a mission counter'). The chart starts Fight for Food here (Annihilation: PSU version 1's mission at the same farming plant)",
+   "source": "creator 2026-11-14: 'The last position I was in turn that into a mission counter for me to add missions too please': last spot in the Transfer Terminal (-572.5, 0, 12.2) facing 270 (server.log 19:17:30, MongoDB dir 269.5); lists by the re-PSUPedia's mission chart (request 2026-12-23: 'If you need to know where missions are supposed to start counter wise and end counter wise here is the wiki for it')",
+   "moved_to": null,
+   "missions": [
+    "Fight for Food (Network)",
+    "Fight for Food 2",
+    "Fight for Food 3",
+    "Annihilation"
+   ]
   },
   {
    "id": "kego-clearing-counter",
@@ -156,9 +179,18 @@
     640,
     425
    ],
-   "purpose": "Kego Clearing's mission counter, where the player stood in the clearing's north path; Level Editor missions put on counter 70 show here",
-   "source": "request 2026-12-11: 'Last position I was in maske it a mission counter and put a door behind me that opens when you get close.' Last spot in Kego Clearing (server.log 02:25:43 0514: (-240.3, 0.18, -612.0) facing 178.5, in the north path facing up it, away from the clearing); added 2026-12-11. Counter 70 = Neudaiz Mizuraki (entry 0) in the original server's list (ref/egs priv/counters/README), as Raffon Field Base is 30; background 3 = Neudaiz's planet art",
-   "moved_to": null
+   "purpose": "Kego Clearing's mission counter, where the player stood in the clearing's north path; Level Editor missions put on counter 70 show here. The chart starts Demons Above and Moonlight Beast here (Flying Beast: the Onmagoug again, same place)",
+   "source": "request 2026-12-11: 'Last position I was in maske it a mission counter and put a door behind me that opens when you get close.' Last spot in Kego Clearing (server.log 02:25:43 0514: (-240.3, 0.18, -612.0) facing 178.5, in the north path facing up it, away from the clearing); added 2026-12-11. Counter 70 = Neudaiz Mizuraki (entry 0) in the original server's list (ref/egs priv/counters/README), as Raffon Field Base is 30; background 3 = Neudaiz's planet art; lists by the re-PSUPedia's mission chart (request 2026-12-23: 'If you need to know where missions are supposed to start counter wise and end counter wise here is the wiki for it')",
+   "moved_to": null,
+   "missions": [
+    "The Demons Above",
+    "Flying Beast",
+    "Flying Beast 2",
+    "Flying Beast 3",
+    "Moonlight Beast (Free)",
+    "Moonlight Beast 2",
+    "Moonlight Beast 3"
+   ]
   },
   {
    "id": "guardians-counter",
@@ -176,7 +208,8 @@
    ],
    "purpose": "The GUARDIANS clerk's mission lists (talk_menus.json list:guardians-counter:<section>): opened by talking to her, one section at a time; no door",
    "source": "creator 2026-11-21: 'create a counter npc in front of me ... 1st option is missions with sub menu with these options story missions, event missions, trade-in missions. 2nd option would be to learn basics ... It should teach you on how types work for the game aka classes'; EMMY's last spot colony-5 (-0.3, 10, 104.6) facing 178, at the front of cg0005's desk (top y 19.4 at x -15..15, z 94-100; the clerk's pocket behind it y 11.1, x -20..20, z 34..84); creator 2026-11-22: 'its not considered a warp/mission counter per say. It's supposed to be a npc counter with the options' (on 0.6.189's walk-in GUARDIANS counter): the walk-in door removed, the clerk opens it",
-   "moved_to": null
+   "moved_to": null,
+   "missions": []
   },
   {
    "id": "extra-counter-0",
@@ -194,7 +227,8 @@
    ],
    "purpose": "Extra Mode's Clyez City Linear Line Platform counter (table 0): the full game's missions it lists (2) are the Level Editor import's (tools/full360_missions.py)",
    "source": "request 2026-12-21 (Extra Mode); DATA/Quest/fa_qe_table0000.afs text.bin; quests 110000, 110010; tools/extra_mode.py",
-   "moved_to": null
+   "moved_to": null,
+   "missions": []
   },
   {
    "id": "extra-counter-1",
@@ -212,7 +246,8 @@
    ],
    "purpose": "Extra Mode's Clyez City Space Dock counter (table 1): the full game's missions it lists (2) are the Level Editor import's (tools/full360_missions.py)",
    "source": "request 2026-12-21 (Extra Mode); DATA/Quest/fa_qe_table0001.afs text.bin; quests 12101, 110100; tools/extra_mode.py",
-   "moved_to": null
+   "moved_to": null,
+   "missions": []
   },
   {
    "id": "extra-counter-3",
@@ -230,7 +265,8 @@
    ],
    "purpose": "Extra Mode's Holtes City Linear Train Platform counter (table 3): the full game's missions it lists (4) are the Level Editor import's (tools/full360_missions.py)",
    "source": "request 2026-12-21 (Extra Mode); DATA/Quest/fa_qe_table0003.afs text.bin; quests 4101, 111110, 111200, 111300; tools/extra_mode.py",
-   "moved_to": null
+   "moved_to": null,
+   "missions": []
   },
   {
    "id": "extra-counter-2",
@@ -248,7 +284,8 @@
    ],
    "purpose": "Extra Mode's Holtes City Flyer Base counter (table 2): the full game's missions it lists (18) are the Level Editor import's (tools/full360_missions.py)",
    "source": "request 2026-12-21 (Extra Mode); DATA/Quest/fa_qe_table0002.afs text.bin; quests 2102, 2103, 2104, 2105, 3101, 3102, 3103, 3104, 8102, 8104, 8105, 8106, 8107, 111000, 111010, 111020, 111030, 111100; tools/extra_mode.py",
-   "moved_to": null
+   "moved_to": null,
+   "missions": []
   },
   {
    "id": "extra-counter-4",
@@ -266,7 +303,8 @@
    ],
    "purpose": "Extra Mode's Ohtoku City Flyer Base counter (table 4): the full game's missions it lists (17) are the Level Editor import's (tools/full360_missions.py)",
    "source": "request 2026-12-21 (Extra Mode); DATA/Quest/fa_qe_table0004.afs text.bin; quests 5101, 5102, 5103, 5104, 7101, 7102, 7103, 10101, 10102, 10103, 112000, 112010, 112020, 112100, 112120, 112200, 112210; tools/extra_mode.py",
-   "moved_to": null
+   "moved_to": null,
+   "missions": []
   },
   {
    "id": "extra-counter-5",
@@ -284,7 +322,8 @@
    ],
    "purpose": "Extra Mode's Dagora City Flyer Base counter (table 5): the full game's missions it lists (13) are the Level Editor import's (tools/full360_missions.py)",
    "source": "request 2026-12-21 (Extra Mode); DATA/Quest/fa_qe_table0005.afs text.bin; quests 6101, 6102, 9101, 11101, 11102, 11103, 11105, 11106, 113000, 113100, 113200, 113230, 113240; tools/extra_mode.py",
-   "moved_to": null
+   "moved_to": null,
+   "missions": []
   },
   {
    "id": "online-grd-ds-clyez-cg0110-counter",
@@ -302,7 +341,8 @@
    ],
    "purpose": "The online GRD-DS - Clyez (cg0110)'s mission counter: the online lists came from Sega's server and were not kept, so it lists counter 320's missions (its planet's Extra Mode list)",
    "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/GRD-DS-Clyez.nbl); tools/online_lobbies.py",
-   "moved_to": null
+   "moved_to": null,
+   "missions": []
   },
   {
    "id": "online-aurorey-viewing-plaza-counter",
@@ -318,9 +358,10 @@
     640,
     425
    ],
-   "purpose": "The online Aurorey Viewing Plaza's mission counter: the online lists came from Sega's server and were not kept, so it lists counter 320's missions (its planet's Extra Mode list)",
-   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Aurorey-View-Plaza.nbl); tools/online_lobbies.py",
-   "moved_to": null
+   "purpose": "Aurorey Viewing Plaza's mission counter: the chart starts nothing here (Fight for Food ends here); it lists counter 320's missions",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Aurorey-View-Plaza.nbl); tools/online_lobbies.py; lists by the re-PSUPedia's mission chart (request 2026-12-23: 'If you need to know where missions are supposed to start counter wise and end counter wise here is the wiki for it')",
+   "moved_to": null,
+   "missions": []
   },
   {
    "id": "online-dallgun-view-plaza-counter",
@@ -336,9 +377,17 @@
     640,
     425
    ],
-   "purpose": "The online Dallgun View - Plaza's mission counter: the online lists came from Sega's server and were not kept, so it lists counter 320's missions (its planet's Extra Mode list)",
-   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Dallgun-View-Plaza.nbl); tools/online_lobbies.py",
-   "moved_to": null
+   "purpose": "Dallgun View Plaza's mission counter: the chart starts The Black Nest here",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Dallgun-View-Plaza.nbl); tools/online_lobbies.py; lists by the re-PSUPedia's mission chart (request 2026-12-23: 'If you need to know where missions are supposed to start counter wise and end counter wise here is the wiki for it')",
+   "moved_to": null,
+   "missions": [
+    "The Black Nest (Packs)",
+    "The Black Nest (Ultimate)",
+    "The Black Nest 2",
+    "The Black Nest 2 (Ultimate)",
+    "The Black Nest 3",
+    "The Black Nest 3 (Ultimate)"
+   ]
   },
   {
    "id": "online-hive-3-counter",
@@ -354,9 +403,14 @@
     640,
     425
    ],
-   "purpose": "The online HIVE - #3's mission counter: the online lists came from Sega's server and were not kept, so it lists counter 320's missions (its planet's Extra Mode list)",
-   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/HIVE-#3.nbl); tools/online_lobbies.py",
-   "moved_to": null
+   "purpose": "HIVE #3's mission counter: the chart starts SEED Awakened here (Dark Satellite starts at the Space Dock and ends here)",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/HIVE-#3.nbl); tools/online_lobbies.py; lists by the re-PSUPedia's mission chart (request 2026-12-23: 'If you need to know where missions are supposed to start counter wise and end counter wise here is the wiki for it')",
+   "moved_to": null,
+   "missions": [
+    "SEED Awakened (Free)",
+    "SEED Awakened 2",
+    "SEED Awakened 3"
+   ]
   },
   {
    "id": "online-raffon-lakeshore-counter",
@@ -372,9 +426,15 @@
     640,
     425
    ],
-   "purpose": "The online Raffon Lakeshore's mission counter: the online lists came from Sega's server and were not kept, so it lists counter 322's missions (its planet's Extra Mode list)",
-   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Raffon-Lakeshore.nbl); tools/online_lobbies.py",
-   "moved_to": null
+   "purpose": "Raffon Lakeshore's mission counter: the chart starts The Mad Beasts here",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Raffon-Lakeshore.nbl); tools/online_lobbies.py; lists by the re-PSUPedia's mission chart (request 2026-12-23: 'If you need to know where missions are supposed to start counter wise and end counter wise here is the wiki for it')",
+   "moved_to": null,
+   "missions": [
+    "The Mad Beasts (PSU)",
+    "The Mad Beasts (Free)",
+    "The Mad Beasts 2",
+    "The Mad Beasts 3"
+   ]
   },
   {
    "id": "online-foran-waterfall-counter",
@@ -390,9 +450,10 @@
     640,
     425
    ],
-   "purpose": "The online Foran Waterfall's mission counter: the online lists came from Sega's server and were not kept, so it lists counter 322's missions (its planet's Extra Mode list)",
-   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Foran-Waterfall.nbl); tools/online_lobbies.py",
-   "moved_to": null
+   "purpose": "Foran Waterfall's mission counter: the chart starts Duel in the Ruins and Two-Headed Ruins here, neither in any file we have; it lists counter 322's missions",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Foran-Waterfall.nbl); tools/online_lobbies.py; lists by the re-PSUPedia's mission chart (request 2026-12-23: 'If you need to know where missions are supposed to start counter wise and end counter wise here is the wiki for it')",
+   "moved_to": null,
+   "missions": []
   },
   {
    "id": "online-shikon-tanze-route-counter",
@@ -408,9 +469,21 @@
     640,
     425
    ],
-   "purpose": "The online Shikon Tanze route's mission counter: the online lists came from Sega's server and were not kept, so it lists counter 324's missions (its planet's Extra Mode list)",
-   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Shikon-Tanze-route.nbl); tools/online_lobbies.py",
-   "moved_to": null
+   "purpose": "Shikon Tanze route's mission counter: the chart starts Rainbow Beast, Hill of Spores and Grove of Fanatics here",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Shikon-Tanze-route.nbl); tools/online_lobbies.py; lists by the re-PSUPedia's mission chart (request 2026-12-23: 'If you need to know where missions are supposed to start counter wise and end counter wise here is the wiki for it')",
+   "moved_to": null,
+   "missions": [
+    "Rainbow Beast (Free)",
+    "Rainbow Beast 2",
+    "Rainbow Beast 3",
+    "Hill of Spores",
+    "Hill of Spores 2",
+    "Hill of Spores 3",
+    "Grove of Fanatics (PSU)",
+    "Grove of Fanatics (Free)",
+    "Grove of Fanatics 2",
+    "Grove of Fanatics 3"
+   ]
   },
   {
    "id": "online-agata-islands-egam-counter",
@@ -426,9 +499,21 @@
     640,
     425
    ],
-   "purpose": "The online Agata Islands - Egam's mission counter: the online lists came from Sega's server and were not kept, so it lists counter 324's missions (its planet's Extra Mode list)",
-   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Agata-Islands-Egam.nbl); tools/online_lobbies.py",
-   "moved_to": null
+   "purpose": "Agata Islands Egam's mission counter: the chart starts The Holy Ground and Sinners' Banquet here (Woodland Flames is not on the chart; it is set on these islands)",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Agata-Islands-Egam.nbl); tools/online_lobbies.py; lists by the re-PSUPedia's mission chart (request 2026-12-23: 'If you need to know where missions are supposed to start counter wise and end counter wise here is the wiki for it')",
+   "moved_to": null,
+   "missions": [
+    "Woodland Flames",
+    "The Holy Ground (Free)",
+    "The Holy Ground 2",
+    "The Holy Ground 3",
+    "Sinners' Banquet",
+    "Sinners' Banquet (Ultimate)",
+    "Sinners' Banquet 2",
+    "Sinners' Banquet 2 (Ultimate)",
+    "Sinners' Banquet 3",
+    "Sinners' Banquet 3 (Ultimate)"
+   ]
   },
   {
    "id": "online-kugo-hot-springs-counter",
@@ -444,9 +529,14 @@
     640,
     425
    ],
-   "purpose": "The online Kugo Hot Springs's mission counter: the online lists came from Sega's server and were not kept, so it lists counter 324's missions (its planet's Extra Mode list)",
-   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Kugo-Hot-Springs.nbl); tools/online_lobbies.py",
-   "moved_to": null
+   "purpose": "Kugo Hot Springs's mission counter: the chart starts Cost of Research and Sakura Blast here, neither in any file we have; Frozen Woods is not on the chart, it is set in the Mizuraki woods here",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/Kugo-Hot-Springs.nbl); tools/online_lobbies.py; lists by the re-PSUPedia's mission chart (request 2026-12-23: 'If you need to know where missions are supposed to start counter wise and end counter wise here is the wiki for it')",
+   "moved_to": null,
+   "missions": [
+    "Frozen Woods",
+    "Frozen Woods (Packs)",
+    "Frozen Woods (Ultimate)"
+   ]
   },
   {
    "id": "online-w-kugu-ajis-kugu-counter",
@@ -462,9 +552,14 @@
     640,
     425
    ],
-   "purpose": "The online W Kugu - Ajis Kugu's mission counter: the online lists came from Sega's server and were not kept, so it lists counter 325's missions (its planet's Extra Mode list)",
-   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/W-Kugu-Ajis-Kugu.nbl); tools/online_lobbies.py",
-   "moved_to": null
+   "purpose": "W Kugu Ajis Kugu's mission counter: the chart starts Stolen Weapon and Red Hot Jungle here, neither in any file we have; Absolute Zero is not on the chart, it is set in this desert",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/W-Kugu-Ajis-Kugu.nbl); tools/online_lobbies.py; lists by the re-PSUPedia's mission chart (request 2026-12-23: 'If you need to know where missions are supposed to start counter wise and end counter wise here is the wiki for it')",
+   "moved_to": null,
+   "missions": [
+    "Absolute Zero",
+    "Absolute Zero (Packs)",
+    "Absolute Zero (Ultimate)"
+   ]
   },
   {
    "id": "online-n-cont-vio-tonga-counter",
@@ -480,9 +575,17 @@
     640,
     425
    ],
-   "purpose": "The online N Cont - Vio Tonga's mission counter: the online lists came from Sega's server and were not kept, so it lists counter 325's missions (its planet's Extra Mode list)",
-   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/N-Cont-Vio-Tonga.nbl); tools/online_lobbies.py",
-   "moved_to": null
+   "purpose": "N Cont Vio Tonga's mission counter: the chart starts Snowcap Screamer here",
+   "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/N-Cont-Vio-Tonga.nbl); tools/online_lobbies.py; lists by the re-PSUPedia's mission chart (request 2026-12-23: 'If you need to know where missions are supposed to start counter wise and end counter wise here is the wiki for it')",
+   "moved_to": null,
+   "missions": [
+    "Snowcap Screamer",
+    "Snowcap Screamer (Ultimate)",
+    "Snowcap Screamer 2",
+    "Snowcap Screamer 2 (Ultimate)",
+    "Snowcap Screamer 3",
+    "Snowcap Screamer 3 (Ultimate)"
+   ]
   },
   {
    "id": "club-mission-packs-1",
@@ -500,7 +603,8 @@
    ],
    "purpose": "Club Commune's counter for Mission Packs 1 and 2 (Clyez City 3F Lounge): the missions tools/patch_missions.py imports list here",
    "source": "request 2026-12-22: 'why are there so many counters in the transfer terminal, fix this please. You should see it in the offline pc patch where these all go'; the PC Clementine patch's two 'Mission Packs, Club Commune' tables (a4d382d5bd4033a1264755bc1801a1c3: packs 1, 2; 83cf9ee8c2d5b579a3ee320cd6334733: packs 4, 5); the club is on the 3rd floor (psu-clementine.com wiki)",
-   "moved_to": null
+   "moved_to": null,
+   "missions": []
   },
   {
    "id": "club-mission-packs-2",
@@ -518,7 +622,326 @@
    ],
    "purpose": "Club Commune's counter for Mission Packs 4 and 5 (Clyez City 3F Lounge): the missions tools/patch_missions.py imports list here",
    "source": "request 2026-12-22: 'why are there so many counters in the transfer terminal, fix this please. You should see it in the offline pc patch where these all go'; the PC Clementine patch's two 'Mission Packs, Club Commune' tables (a4d382d5bd4033a1264755bc1801a1c3: packs 1, 2; 83cf9ee8c2d5b579a3ee320cd6334733: packs 4, 5); the club is on the 3rd floor (psu-clementine.com wiki)",
-   "moved_to": null
+   "moved_to": null,
+   "missions": []
+  },
+  {
+   "id": "counter-full-cg9200",
+   "counter": 341,
+   "city": "Clyez City",
+   "missions_from": 321,
+   "open": false,
+   "list": "missions",
+   "name": "Rykros",
+   "text": "Missions from the\nHIVE planet Rykros.",
+   "background": 0,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "Rykros's mission counter: the chart starts The Dark God here, in no file we have (The Black Nest ends here); it lists counter 321's missions",
+   "source": "request 2026-12-23: 'setup all of the counters now'; door from the 2010 fan server's captures (xf_sn_cg9200_00); the list by our missions' own maps, as the online lists were Sega's server's; words ours, place name from the capture or the game's texts; lists by the re-PSUPedia's mission chart (request 2026-12-23: 'If you need to know where missions are supposed to start counter wise and end counter wise here is the wiki for it')",
+   "moved_to": null,
+   "missions": []
+  },
+  {
+   "id": "counter-full-cg9202",
+   "counter": 342,
+   "city": "Clyez City",
+   "missions_from": 321,
+   "open": false,
+   "list": "missions",
+   "name": "Falz Memoria",
+   "text": "Missions from\nFalz Memoria.",
+   "background": 0,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "Falz Memoria's mission counter: the chart starts Distant Memory and Fantastic Voyage here, neither in any file we have; it lists counter 321's missions",
+   "source": "request 2026-12-23: 'setup all of the counters now'; door from the 2010 fan server's captures (xf_sn_cg9202_00); the list by our missions' own maps, as the online lists were Sega's server's; words ours, place name from the capture or the game's texts; lists by the re-PSUPedia's mission chart (request 2026-12-23: 'If you need to know where missions are supposed to start counter wise and end counter wise here is the wiki for it')",
+   "moved_to": null,
+   "missions": []
+  },
+  {
+   "id": "counter-full-cx9200",
+   "counter": 343,
+   "city": "Clyez City",
+   "missions_from": 326,
+   "open": false,
+   "list": "missions",
+   "name": "Paracabana\nCoast",
+   "text": "Missions from the\nParacabana Coast.",
+   "background": 2,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "Paracabana Coast's mission counter: the chart starts Beach Bum Beast and SEED Express here",
+   "source": "request 2026-12-23: 'setup all of the counters now'; door from the 2010 fan server's captures (xf_sn_cx9200_00); the list by our missions' own maps, as the online lists were Sega's server's; words ours, place name from the capture or the game's texts; lists by the re-PSUPedia's mission chart (request 2026-12-23: 'If you need to know where missions are supposed to start counter wise and end counter wise here is the wiki for it')",
+   "moved_to": null,
+   "missions": [
+    "Beach Bum Beast",
+    "Beach Bum Beast (Ultimate)",
+    "Beach Bum Beast 2",
+    "Beach Bum Beast 2 (Ultimate)",
+    "Beach Bum Beast 3",
+    "Beach Bum Beast 3 (Ultimate)",
+    "SEED Express (Packs)",
+    "SEED Express (Ultimate)",
+    "SEED Express 2",
+    "SEED Express 2 (Ultimate)",
+    "SEED Express 3",
+    "SEED Express 3 (Ultimate)"
+   ]
+  },
+  {
+   "id": "counter-full-cx9201",
+   "counter": 344,
+   "city": "Parum",
+   "missions_from": 322,
+   "open": true,
+   "list": "missions",
+   "name": "Old Rozenom\nCity",
+   "text": "Missions from\nOld Rozenom City.",
+   "background": 2,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "Old Rozenom City's mission counter: the chart starts Lightning Beasts here, in no file we have (Scarred Planet ends here); it lists counter 322's missions",
+   "source": "request 2026-12-23: 'setup all of the counters now'; door from the 2010 fan server's captures (xf_sn_cx9201_00); the list by our missions' own maps, as the online lists were Sega's server's; words ours, place name from the capture or the game's texts; lists by the re-PSUPedia's mission chart (request 2026-12-23: 'If you need to know where missions are supposed to start counter wise and end counter wise here is the wiki for it')",
+   "moved_to": null,
+   "missions": []
+  },
+  {
+   "id": "counter-full-cx9203",
+   "counter": 345,
+   "city": "Parum",
+   "missions_from": 323,
+   "open": false,
+   "list": "missions",
+   "name": "AMF Metro\nPlatform",
+   "text": "Missions from the\nAMF Metro Platform.",
+   "background": 2,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "AMF Metro Platform's mission counter: the chart starts Military Subway here, in no file we have; it lists counter 323's missions",
+   "source": "request 2026-12-23: 'setup all of the counters now'; door from the 2010 fan server's captures (xf_sn_cx9203_00); the list by our missions' own maps, as the online lists were Sega's server's; words ours, place name from the capture or the game's texts; lists by the re-PSUPedia's mission chart (request 2026-12-23: 'If you need to know where missions are supposed to start counter wise and end counter wise here is the wiki for it')",
+   "moved_to": null,
+   "missions": []
+  },
+  {
+   "id": "counter-full-cx9209",
+   "counter": 346,
+   "city": "Parum",
+   "missions_from": 323,
+   "open": false,
+   "list": "missions",
+   "name": "AMF Central\nCommand",
+   "text": "Missions from AMF\nCentral Command.",
+   "background": 2,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "AMF Central Command's mission counter: the chart starts Electronic Brain here",
+   "source": "request 2026-12-23: 'setup all of the counters now'; door from the 2010 fan server's captures (xf_sn_cx9209_00); the list by our missions' own maps, as the online lists were Sega's server's; words ours, place name from the capture or the game's texts; lists by the re-PSUPedia's mission chart (request 2026-12-23: 'If you need to know where missions are supposed to start counter wise and end counter wise here is the wiki for it')",
+   "moved_to": null,
+   "missions": [
+    "Electronic Brain (Free)",
+    "Electronic Brain 2",
+    "Electronic Brain 3"
+   ]
+  },
+  {
+   "id": "counter-full-cy9300",
+   "counter": 347,
+   "city": "Neudaiz",
+   "missions_from": 324,
+   "open": false,
+   "list": "missions",
+   "name": "Ohtoku\nShitenkaku",
+   "text": "Missions from the\nOhtoku Shitenkaku.",
+   "background": 3,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "Ohtoku Shitenkaku's mission counter: the chart starts nothing here (White Beast ends here); it lists counter 324's missions",
+   "source": "request 2026-12-23: 'setup all of the counters now'; door from the 2010 fan server's captures (xf_sn_cy9300_00); the list by our missions' own maps, as the online lists were Sega's server's; words ours, place name from the capture or the game's texts; lists by the re-PSUPedia's mission chart (request 2026-12-23: 'If you need to know where missions are supposed to start counter wise and end counter wise here is the wiki for it')",
+   "moved_to": null,
+   "missions": []
+  },
+  {
+   "id": "counter-full-cy9301",
+   "counter": 348,
+   "city": "Neudaiz",
+   "missions_from": 324,
+   "open": false,
+   "list": "missions",
+   "name": "Pavilion of Air\nTop",
+   "text": "Missions from the\nPavilion of Air.",
+   "background": 3,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "Pavilion of Air Top's mission counter: the chart starts White Beast here",
+   "source": "request 2026-12-23: 'setup all of the counters now'; door from the 2010 fan server's captures (xf_sn_cy9301_00); the list by our missions' own maps, as the online lists were Sega's server's; words ours, place name from the capture or the game's texts; lists by the re-PSUPedia's mission chart (request 2026-12-23: 'If you need to know where missions are supposed to start counter wise and end counter wise here is the wiki for it')",
+   "moved_to": null,
+   "missions": [
+    "White Beast (Free)",
+    "White Beast 2",
+    "White Beast 3"
+   ]
+  },
+  {
+   "id": "counter-full-cy9302",
+   "counter": 349,
+   "city": "Neudaiz",
+   "missions_from": 324,
+   "open": false,
+   "list": "missions",
+   "name": "Habirao F.D.\nVillage",
+   "text": "Missions from the\nHabirao F.D.",
+   "background": 3,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "Habirao F.D. Village's mission counter: the chart starts Dancing Birds here, in no file we have (Hill of Spores ends here); it lists counter 324's missions",
+   "source": "request 2026-12-23: 'setup all of the counters now'; door from the 2010 fan server's captures (xf_sn_cy9302_00); the list by our missions' own maps, as the online lists were Sega's server's; words ours, place name from the capture or the game's texts; lists by the re-PSUPedia's mission chart (request 2026-12-23: 'If you need to know where missions are supposed to start counter wise and end counter wise here is the wiki for it')",
+   "moved_to": null,
+   "missions": []
+  },
+  {
+   "id": "counter-full-cy9305",
+   "counter": 350,
+   "city": "Neudaiz",
+   "missions_from": 324,
+   "open": false,
+   "list": "missions",
+   "name": "Saguraki C.D.",
+   "text": "Missions from the\nSaguraki C.D.",
+   "background": 3,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "Saguraki C.D.'s mission counter: the chart starts Flowery Pursuit here, in no file we have; it lists counter 324's missions",
+   "source": "request 2026-12-23: 'setup all of the counters now'; door from the 2010 fan server's captures (xf_sn_cy9305_00); the list by our missions' own maps, as the online lists were Sega's server's; words ours, place name from the capture or the game's texts; lists by the re-PSUPedia's mission chart (request 2026-12-23: 'If you need to know where missions are supposed to start counter wise and end counter wise here is the wiki for it')",
+   "moved_to": null,
+   "missions": []
+  },
+  {
+   "id": "counter-full-cz9300",
+   "counter": 351,
+   "city": "Neudaiz",
+   "missions_from": 325,
+   "open": false,
+   "list": "missions",
+   "name": "Casino Voloyal",
+   "text": "Missions from the\nCasino Voloyal.",
+   "background": 3,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "Casino Voloyal's mission counter: the chart starts Dusty Mines here, in no file we have; it lists counter 325's missions",
+   "source": "request 2026-12-23: 'setup all of the counters now'; door from the 2010 fan server's captures (xf_sn_cz9300_00); the list by our missions' own maps, as the online lists were Sega's server's; words ours, place name from the capture or the game's texts; lists by the re-PSUPedia's mission chart (request 2026-12-23: 'If you need to know where missions are supposed to start counter wise and end counter wise here is the wiki for it')",
+   "moved_to": null,
+   "missions": []
+  },
+  {
+   "id": "counter-full-cz9302",
+   "counter": 352,
+   "city": "Clyez City",
+   "missions_from": 326,
+   "open": false,
+   "list": "missions",
+   "name": "Il Cabo Base",
+   "text": "Missions from the\nIl Cabo Base.",
+   "background": 3,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "Il Cabo Base's mission counter: the chart starts Bladed Legacy here",
+   "source": "request 2026-12-23: 'setup all of the counters now'; door from the 2010 fan server's captures (xf_sn_cz9302_00); the list by our missions' own maps, as the online lists were Sega's server's; words ours, place name from the capture or the game's texts; lists by the re-PSUPedia's mission chart (request 2026-12-23: 'If you need to know where missions are supposed to start counter wise and end counter wise here is the wiki for it')",
+   "moved_to": null,
+   "missions": [
+    "Bladed Legacy (Packs)",
+    "Bladed Legacy 2",
+    "Bladed Legacy 3"
+   ]
+  },
+  {
+   "id": "counter-full-cz9304",
+   "counter": 353,
+   "city": "Neudaiz",
+   "missions_from": 325,
+   "open": false,
+   "list": "missions",
+   "name": "Granigs Mine",
+   "text": "Missions from the\nGranigs Mine.",
+   "background": 3,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "Granigs Mine's mission counter: the chart starts Awoken Serpent here",
+   "source": "request 2026-12-23: 'setup all of the counters now'; door from the 2010 fan server's captures (xf_sn_cz9304_00); the list by our missions' own maps, as the online lists were Sega's server's; words ours, place name from the capture or the game's texts; lists by the re-PSUPedia's mission chart (request 2026-12-23: 'If you need to know where missions are supposed to start counter wise and end counter wise here is the wiki for it')",
+   "moved_to": null,
+   "missions": [
+    "Awoken Serpent (Free)",
+    "Awoken Serpent 2",
+    "Awoken Serpent 3"
+   ]
+  },
+  {
+   "id": "counter-parum-2",
+   "counter": 354,
+   "city": "Parum",
+   "missions_from": 323,
+   "open": false,
+   "list": "missions",
+   "name": "AMF\nHeadquarters",
+   "text": "Missions from the\nAMF Headquarters.",
+   "background": 2,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "AMF Headquarters's mission counter: the chart starts AMF HQ Recovery here, in no file we have; it lists counter 323's missions",
+   "source": "request 2026-12-23: 'setup all of the counters now'; door from the 2010 fan server's captures (xf_sn_cx0002_00); the list by our missions' own maps, as the online lists were Sega's server's; words ours, place name from the capture or the game's texts; lists by the re-PSUPedia's mission chart (request 2026-12-23: 'If you need to know where missions are supposed to start counter wise and end counter wise here is the wiki for it')",
+   "moved_to": null,
+   "missions": []
+  },
+  {
+   "id": "counter-neudaiz-1",
+   "counter": 355,
+   "city": "Neudaiz",
+   "missions_from": 324,
+   "open": false,
+   "list": "missions",
+   "name": "Communion\nof Gurhal",
+   "text": "Missions from the\nCommunion of Gurhal.",
+   "background": 3,
+   "cursor": [
+    640,
+    425
+   ],
+   "purpose": "Communion of Gurhal's mission counter: the chart starts Sacred Stream here, in no file we have; Temple of Ice is not on the chart, it is set in the Communion's own Kokura Temple",
+   "source": "request 2026-12-23: 'setup all of the counters now'; door from the 2010 fan server's captures (xf_sn_cy0001_00); the list by our missions' own maps, as the online lists were Sega's server's; words ours, place name from the capture or the game's texts; lists by the re-PSUPedia's mission chart (request 2026-12-23: 'If you need to know where missions are supposed to start counter wise and end counter wise here is the wiki for it')",
+   "moved_to": null,
+   "missions": [
+    "Temple of Ice",
+    "Temple of Ice (Packs)",
+    "Temple of Ice (Ultimate)"
+   ]
   }
  ]
 }

@@ -754,7 +754,7 @@ def gen_zones():
 def gen_counters():
     out = [HEADER.format('counters.json and missions.json'), 'namespace PsuServer.Generated', '{',
            '    public static class Counters', '    {',
-           '        public sealed class Row { public string Id, City, Name, Text, List; public int Number, MissionsFrom, Background, CursorX, CursorY; public int? MovedTo; }',
+           '        public sealed class Row { public string Id, City, Name, Text, List; public int Number, MissionsFrom, Background, CursorX, CursorY; public int? MovedTo; public string[] Missions = new string[0]; }',
            '        public sealed class Mission { public string Id, City, Group, Rank, Title, Location, Orders, ClearText; public int Counter, Order, Quest, RequiredLevel, EnemyLevel, Difficulty, PartyMin, PartyMax, Reward, HpPercent, DamagePercent, ExpPercent; }',
            '        /// <summary>sheets/guardians_counter.json: the GUARDIANS counter\'s choices (kind section) and its lessons (kind lesson).</summary>',
            '        public sealed class Guardian { public string Id, Kind, Title, Text, More, Chat, Door; public string[] Talk; public int Order, Quest; }',
@@ -789,7 +789,7 @@ def gen_counters():
     for r in load('counters.json')['rows']:
         out.append('            new Row { Id = %s, City = %s, Name = %s, Text = %s, List = %s, Number = %d, MissionsFrom = %d, Background = %d, CursorX = %d, CursorY = %d%s },' % (
             cs_str(r['id']), cs_str(r['city']), cs_str(r['name']).replace('\n', '\\n'), cs_str(r['text']).replace('\n', '\\n'), cs_str(r['list']), r['counter'], r['missions_from'], r['background'], r['cursor'][0], r['cursor'][1],
-            '' if r.get('moved_to') is None else ', MovedTo = %d' % r['moved_to']))
+            ('' if r.get('moved_to') is None else ', MovedTo = %d' % r['moved_to']) + ('' if not r['missions'] else ', Missions = ' + strs(r['missions']))))
     out += ['        };', '        public static Mission[] Missions =', '        {']
     for r in load('missions.json')['rows']:
         out.append('            new Mission { Id = %s, City = %s, Group = %s, Rank = %s, Title = %s, Location = %s, Orders = %s, ClearText = %s, Counter = %d, Order = %d, Quest = %d, RequiredLevel = %d, EnemyLevel = %d, Difficulty = %d, PartyMin = %d, PartyMax = %d, Reward = %d, HpPercent = %d, DamagePercent = %d, ExpPercent = %d },' % (
@@ -912,7 +912,7 @@ def gen_room_data():
     for r in sy['rows']:
         out.append('            new Recipe { Id = %s, Board = 0x%s, BoardName = %s, Table = %s, Row = %d, BoardByte = %d, Product = 0x%s, ProductName = %s, Rate = %d, Rank = %d, Minutes = %d, Materials = new[] { %s }, Outputs = new[] { %s } },' % (
             cs_str(r['id']), r['board'].upper(), cs_str(r['board_name']), cs_str(r['table']), r['row'], r['board_byte'], r['product'].upper(),
-            cs_str(r['product_name']), r['rate'], r['rank'], r['minutes'], ', '.join('new Material { How = %d, Item = 0x%s, Name = %s, Count = %d, Choices = new uint[] { %s }, ChoiceCounts = new[] { %s }, ChoiceNames = new[] { %s } }' % (m['how'], m['item'].upper(), cs_str(m['name']), m['count'],
+            cs_str(r['product_name']), r['rate'], r['rank'], r['minutes'], ', '.join('new Material { How = %d, Item = 0x%s, Name = %s, Count = %d, Choices = new uint[] { %s }, ChoiceCounts = new int[] { %s }, ChoiceNames = new string[] { %s } }' % (m['how'], m['item'].upper(), cs_str(m['name']), m['count'],
                 ', '.join('0x' + c['item'].upper() for c in m['choices']), ', '.join(str(c['count']) for c in m['choices']), ', '.join(cs_str(c['name']) for c in m['choices'])) for m in r['materials']),
             ', '.join('new Output { Product = 0x%s, Name = %s, Rate = %d, Element = %d, Rank = %d, Minutes = %d }' % (o['product'].upper(), cs_str(o['name']), o['rate'], o['element'], o['rank'], o['minutes']) for o in r['outputs'])))
     out += ['        };', '    }']
@@ -949,7 +949,7 @@ def gen_player_stats():
 def gen_shops():
     out = [HEADER.format('shops.json, shop_items.json, item_values.json and item_catalog.json'), 'namespace PsuServer.Generated', '{',
            '    public static class Shops', '    {',
-           '        public sealed class Row { public string Id, Place, City, Name; public int Shop, Category, Menu, Clerk, Npc, Model; public float X, Y, Z, Ry, AtX, AtY, AtZ, Radius; public float[] Camera; }',
+           '        public sealed class Row { public string Id, Place, City, Name; public int Shop, Category, Menu, Clerk, Npc, Model, Window, Title; public float X, Y, Z, Ry, AtX, AtY, AtZ, Radius; public float[] Camera; }',
            '        public sealed class Item { public string Id, Counter, Name; public int Order, Price; public uint Code; }',
            '        public sealed class Value { public uint Code; public int Price, Sell; }',
            '        public sealed class CatalogItem { public string Name, Folder; public uint Code; public int Price, Sell; }',
@@ -957,9 +957,9 @@ def gen_shops():
            '        public static Row[] Rows =', '        {']
     f = lambda v: '%sf' % repr(float(v))
     for r in load('shops.json')['rows']:
-        out.append('            new Row { Id = %s, Place = %s, City = %s, Name = %s, Shop = %d, Category = %d, Menu = %d, Clerk = %d, Npc = %d, Model = %d, X = %s, Y = %s, Z = %s, Ry = %s, AtX = %s, AtY = %s, AtZ = %s, Radius = %s, Camera = new float[] { %s } },' % (
+        out.append('            new Row { Id = %s, Place = %s, City = %s, Name = %s, Shop = %d, Category = %d, Menu = %d, Clerk = %d, Npc = %d, Model = %d, X = %s, Y = %s, Z = %s, Ry = %s, AtX = %s, AtY = %s, AtZ = %s, Radius = %s, Camera = new float[] { %s }, Window = %d, Title = %d },' % (
             cs_str(r['id']), cs_str(r['place']), cs_str(r['city']), cs_str(r['name']), r['shop'], r['category'], r['menu'], r['clerk'], r['model'], r['model'],
-            f(r['pos'][0]), f(r['pos'][1]), f(r['pos'][2]), f(r['ry']), f(r['at'][0]), f(r['at'][1]), f(r['at'][2]), f(r['radius']), ', '.join(f(v) for v in r['camera'])))
+            f(r['pos'][0]), f(r['pos'][1]), f(r['pos'][2]), f(r['ry']), f(r['at'][0]), f(r['at'][1]), f(r['at'][2]), f(r['radius']), ', '.join(f(v) for v in r['camera']), r['heading'][0], r['heading'][1]))
     out += ['        };', '        public static readonly Item[] Items =', '        {']
     for r in load('shop_items.json')['rows']:
         out.append('            new Item { Id = %s, Counter = %s, Name = %s, Order = %d, Price = %d, Code = 0x%s },' % (

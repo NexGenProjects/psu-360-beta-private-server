@@ -1073,6 +1073,446 @@
    "dir": 0.0,
    "purpose": "The online lobby's door 0 in GRD-DS - Clyez (cg0110) to Guardians Colony 5, arriving at its entrance 1",
    "source": "request 2026-12-22 (online lobbies); quest 1100000 warp (map 110 door 0) -> (map 5 entry 1); tools/online_lobbies.py"
+  },
+  {
+   "id": "fan-colony-2-to-colony-weapons-items",
+   "place": "colony-2",
+   "at": [
+    -203.0,
+    80.0,
+    -925.0
+   ],
+   "radius": 25.0,
+   "low": 65.0,
+   "to": "colony-weapons",
+   "arrive": [
+    -2000.0,
+    0.0,
+    70.0
+   ],
+   "dir": 180.0,
+   "purpose": "The full game's door 3 in Clyez City 2F (xf_sn_cg0002_00) to Weapon Shop's room at x -2000: we had no way through it, as one exit a pair of places was imported",
+   "source": "request 2026-12-23: 'setup all of the npcs and setup all of the counters' / 'setup the ones for grd-ds correctly'; quest 13001 warp and its type 26 / 27 objects (the online quest 1100000-1103000 has the same); psu-work/npcs/out/shops/make_rows.py"
+  },
+  {
+   "id": "fan-colony-weapons-to-colony-2-items-back",
+   "place": "colony-weapons",
+   "at": [
+    -2000.0,
+    0.0,
+    115.0
+   ],
+   "radius": 25.0,
+   "low": -15.0,
+   "to": "colony-2",
+   "arrive": [
+    -135.0,
+    80.0,
+    -925.0
+   ],
+   "dir": 90.0,
+   "purpose": "The full game's door 0 in Weapon Shop (xf_sn_cg0101_00) to Clyez City 2F's room at x -135: we had no way through it, as one exit a pair of places was imported",
+   "source": "request 2026-12-23: 'setup all of the npcs and setup all of the counters' / 'setup the ones for grd-ds correctly'; quest 13001 warp and its type 26 / 27 objects (the online quest 1100000-1103000 has the same); psu-work/npcs/out/shops/make_rows.py"
+  },
+  {
+   "id": "fan-colony-3-to-colony-3-east-lumilass",
+   "place": "colony-3",
+   "at": [
+    370.0,
+    180.0,
+    -1420.0
+   ],
+   "radius": 25.0,
+   "low": 165.0,
+   "to": "colony-3-east",
+   "arrive": [
+    -2000.0,
+    0.0,
+    70.0
+   ],
+   "dir": 180.0,
+   "purpose": "The full game's door 4 in Clyez City 3F (xf_sn_cg0003_00) to Clyez City 3F East Shopping Area's room at x -2000: we had no way through it, as one exit a pair of places was imported",
+   "source": "request 2026-12-23: 'setup all of the npcs and setup all of the counters' / 'setup the ones for grd-ds correctly'; quest 13001 warp and its type 26 / 27 objects (the online quest 1100000-1103000 has the same); psu-work/npcs/out/shops/make_rows.py"
+  },
+  {
+   "id": "fan-colony-3-east-to-colony-3-lumilass-back",
+   "place": "colony-3-east",
+   "at": [
+    -2000.0,
+    0.0,
+    115.0
+   ],
+   "radius": 25.0,
+   "low": -15.0,
+   "to": "colony-3",
+   "arrive": [
+    300.0,
+    180.0,
+    -1420.0
+   ],
+   "dir": 270.0,
+   "purpose": "The full game's door 2 in Clyez City 3F East Shopping Area (xf_sn_cg0102_00) to Clyez City 3F's room at x 300: we had no way through it, as one exit a pair of places was imported",
+   "source": "request 2026-12-23: 'setup all of the npcs and setup all of the counters' / 'setup the ones for grd-ds correctly'; quest 13001 warp and its type 26 / 27 objects (the online quest 1100000-1103000 has the same); psu-work/npcs/out/shops/make_rows.py"
+  },
+  {
+   "id": "fan-colony-2-to-colony-synthesis-decor",
+   "place": "colony-2",
+   "at": [
+    203.0,
+    80.0,
+    -925.0
+   ],
+   "radius": 25.0,
+   "low": 65.0,
+   "to": "colony-synthesis",
+   "arrive": [
+    2000.0,
+    0.0,
+    70.0
+   ],
+   "dir": 180.0,
+   "purpose": "The full game's door 6 in Clyez City 2F (xf_sn_cg0002_00) to Synthesis Room's room at x 2000: we had no way through it, as one exit a pair of places was imported",
+   "source": "request 2026-12-23: 'setup all of the npcs and setup all of the counters' / 'setup the ones for grd-ds correctly'; quest 13001 warp and its type 26 / 27 objects (the online quest 1100000-1103000 has the same); psu-work/npcs/out/shops/make_rows.py"
+  },
+  {
+   "id": "fan-colony-synthesis-to-colony-2-decor-back",
+   "place": "colony-synthesis",
+   "at": [
+    2000.0,
+    0.0,
+    115.0
+   ],
+   "radius": 25.0,
+   "low": -15.0,
+   "to": "colony-2",
+   "arrive": [
+    135.0,
+    80.0,
+    -925.0
+   ],
+   "dir": 270.0,
+   "purpose": "The full game's door 0 in Synthesis Room (xf_sn_cg0100_00) to Clyez City 2F's room at x 135: we had no way through it, as one exit a pair of places was imported",
+   "source": "request 2026-12-23: 'setup all of the npcs and setup all of the counters' / 'setup the ones for grd-ds correctly'; quest 13001 warp and its type 26 / 27 objects (the online quest 1100000-1103000 has the same); psu-work/npcs/out/shops/make_rows.py"
+  },
+  {
+   "id": "fan-colony-3-to-colony-3-east-clothes",
+   "place": "colony-3",
+   "at": [
+    370.0,
+    180.0,
+    -1290.0
+   ],
+   "radius": 25.0,
+   "low": 165.0,
+   "to": "colony-3-east",
+   "arrive": [
+    0.0,
+    0.0,
+    70.0
+   ],
+   "dir": 180.0,
+   "purpose": "The full game's door 3 in Clyez City 3F (xf_sn_cg0003_00) to Clyez City 3F East Shopping Area's room at x 0: we had no way through it, as one exit a pair of places was imported",
+   "source": "request 2026-12-23: 'setup all of the npcs and setup all of the counters' / 'setup the ones for grd-ds correctly'; quest 13001 warp and its type 26 / 27 objects (the online quest 1100000-1103000 has the same); psu-work/npcs/out/shops/make_rows.py"
+  },
+  {
+   "id": "fan-colony-3-east-to-colony-3-parts-back",
+   "place": "colony-3-east",
+   "at": [
+    2000.0,
+    0.0,
+    115.0
+   ],
+   "radius": 25.0,
+   "low": -15.0,
+   "to": "colony-3",
+   "arrive": [
+    300.0,
+    180.0,
+    -1160.0
+   ],
+   "dir": 270.0,
+   "purpose": "The full game's door 0 in Clyez City 3F East Shopping Area (xf_sn_cg0102_00) to Clyez City 3F's room at x 300: we had no way through it, as one exit a pair of places was imported",
+   "source": "request 2026-12-23: 'setup all of the npcs and setup all of the counters' / 'setup the ones for grd-ds correctly'; quest 13001 warp and its type 26 / 27 objects (the online quest 1100000-1103000 has the same); psu-work/npcs/out/shops/make_rows.py"
+  },
+  {
+   "id": "fan-parum-2-to-parum-shop-row-clothes",
+   "place": "parum-2",
+   "at": [
+    0.0,
+    1.0,
+    -210.0
+   ],
+   "radius": 25.0,
+   "low": -14.0,
+   "to": "parum-shop-row",
+   "arrive": [
+    0.0,
+    0.0,
+    100.0
+   ],
+   "dir": 180.0,
+   "purpose": "The full game's door 2 in Parum Shopping District (xf_sn_cx0002_00) to Parum Shop Row's room at x 0: we had no way through it, as one exit a pair of places was imported",
+   "source": "request 2026-12-23: 'setup all of the npcs and setup all of the counters' / 'setup the ones for grd-ds correctly'; quest 13001 warp and its type 26 / 27 objects (the online quest 1100000-1103000 has the same); psu-work/npcs/out/shops/make_rows.py"
+  },
+  {
+   "id": "fan-parum-shop-row-to-parum-2-clothes-back",
+   "place": "parum-shop-row",
+   "at": [
+    0.0,
+    0.0,
+    175.0
+   ],
+   "radius": 25.0,
+   "low": -15.0,
+   "to": "parum-2",
+   "arrive": [
+    0.0,
+    0.0,
+    -135.0
+   ],
+   "dir": 0.0,
+   "purpose": "The full game's door 1 in Parum Shop Row (xf_sn_cx0100_00) to Parum Shopping District's room at x 0: we had no way through it, as one exit a pair of places was imported",
+   "source": "request 2026-12-23: 'setup all of the npcs and setup all of the counters' / 'setup the ones for grd-ds correctly'; quest 13001 warp and its type 26 / 27 objects (the online quest 1100000-1103000 has the same); psu-work/npcs/out/shops/make_rows.py"
+  },
+  {
+   "id": "fan-parum-2-to-parum-shop-row-parts",
+   "place": "parum-2",
+   "at": [
+    181.0,
+    1.0,
+    -210.0
+   ],
+   "radius": 25.0,
+   "low": -14.0,
+   "to": "parum-shop-row",
+   "arrive": [
+    2000.0,
+    0.0,
+    100.0
+   ],
+   "dir": 180.0,
+   "purpose": "The full game's door 1 in Parum Shopping District (xf_sn_cx0002_00) to Parum Shop Row's room at x 2000: we had no way through it, as one exit a pair of places was imported",
+   "source": "request 2026-12-23: 'setup all of the npcs and setup all of the counters' / 'setup the ones for grd-ds correctly'; quest 13001 warp and its type 26 / 27 objects (the online quest 1100000-1103000 has the same); psu-work/npcs/out/shops/make_rows.py"
+  },
+  {
+   "id": "fan-parum-shop-row-to-parum-2-parts-back",
+   "place": "parum-shop-row",
+   "at": [
+    2000.0,
+    0.0,
+    175.0
+   ],
+   "radius": 25.0,
+   "low": -15.0,
+   "to": "parum-2",
+   "arrive": [
+    180.0,
+    0.0,
+    -140.0
+   ],
+   "dir": 0.0,
+   "purpose": "The full game's door 0 in Parum Shop Row (xf_sn_cx0100_00) to Parum Shopping District's room at x 180: we had no way through it, as one exit a pair of places was imported",
+   "source": "request 2026-12-23: 'setup all of the npcs and setup all of the counters' / 'setup the ones for grd-ds correctly'; quest 13001 warp and its type 26 / 27 objects (the online quest 1100000-1103000 has the same); psu-work/npcs/out/shops/make_rows.py"
+  },
+  {
+   "id": "fan-neudaiz-1-to-neudaiz-shops-clothes",
+   "place": "neudaiz-1",
+   "at": [
+    24.0,
+    -8.8,
+    -640.0
+   ],
+   "radius": 25.0,
+   "low": -23.8,
+   "to": "neudaiz-shops",
+   "arrive": [
+    0.0,
+    0.0,
+    80.0
+   ],
+   "dir": 180.0,
+   "purpose": "The full game's door 4 in Neudaiz (xf_sn_cy0001_00) to Ohtoku City: Shopping District's room at x 0: we had no way through it, as one exit a pair of places was imported",
+   "source": "request 2026-12-23: 'setup all of the npcs and setup all of the counters' / 'setup the ones for grd-ds correctly'; quest 13001 warp and its type 26 / 27 objects (the online quest 1100000-1103000 has the same); psu-work/npcs/out/shops/make_rows.py"
+  },
+  {
+   "id": "fan-neudaiz-shops-to-neudaiz-1-clothes-back",
+   "place": "neudaiz-shops",
+   "at": [
+    0.0,
+    0.0,
+    170.0
+   ],
+   "radius": 25.0,
+   "low": -15.0,
+   "to": "neudaiz-1",
+   "arrive": [
+    100.0,
+    0.0,
+    -640.0
+   ],
+   "dir": 90.0,
+   "purpose": "The full game's door 1 in Ohtoku City: Shopping District (xf_sn_cy0100_00) to Neudaiz's room at x 100: we had no way through it, as one exit a pair of places was imported",
+   "source": "request 2026-12-23: 'setup all of the npcs and setup all of the counters' / 'setup the ones for grd-ds correctly'; quest 13001 warp and its type 26 / 27 objects (the online quest 1100000-1103000 has the same); psu-work/npcs/out/shops/make_rows.py"
+  },
+  {
+   "id": "fan-neudaiz-1-to-neudaiz-shops-parts",
+   "place": "neudaiz-1",
+   "at": [
+    24.0,
+    -8.8,
+    -800.0
+   ],
+   "radius": 25.0,
+   "low": -23.8,
+   "to": "neudaiz-shops",
+   "arrive": [
+    1000.0,
+    0.0,
+    80.0
+   ],
+   "dir": 180.0,
+   "purpose": "The full game's door 5 in Neudaiz (xf_sn_cy0001_00) to Ohtoku City: Shopping District's room at x 1000: we had no way through it, as one exit a pair of places was imported",
+   "source": "request 2026-12-23: 'setup all of the npcs and setup all of the counters' / 'setup the ones for grd-ds correctly'; quest 13001 warp and its type 26 / 27 objects (the online quest 1100000-1103000 has the same); psu-work/npcs/out/shops/make_rows.py"
+  },
+  {
+   "id": "fan-neudaiz-shops-to-neudaiz-1-parts-back",
+   "place": "neudaiz-shops",
+   "at": [
+    1000.0,
+    0.0,
+    170.0
+   ],
+   "radius": 25.0,
+   "low": -15.0,
+   "to": "neudaiz-1",
+   "arrive": [
+    100.0,
+    0.0,
+    -800.0
+   ],
+   "dir": 90.0,
+   "purpose": "The full game's door 2 in Ohtoku City: Shopping District (xf_sn_cy0100_00) to Neudaiz's room at x 100: we had no way through it, as one exit a pair of places was imported",
+   "source": "request 2026-12-23: 'setup all of the npcs and setup all of the counters' / 'setup the ones for grd-ds correctly'; quest 13001 warp and its type 26 / 27 objects (the online quest 1100000-1103000 has the same); psu-work/npcs/out/shops/make_rows.py"
+  },
+  {
+   "id": "fan-dagora-1-to-dagora-shops-parts",
+   "place": "dagora-1",
+   "at": [
+    475.0,
+    30.0,
+    -275.0
+   ],
+   "radius": 25.0,
+   "low": 15.0,
+   "to": "dagora-shops",
+   "arrive": [
+    2000.0,
+    0.0,
+    110.0
+   ],
+   "dir": 180.0,
+   "purpose": "The full game's door 5 in Dagora City (xf_sn_cz0001_00) to Dagora City: Shopping District's room at x 2000: we had no way through it, as one exit a pair of places was imported",
+   "source": "request 2026-12-23: 'setup all of the npcs and setup all of the counters' / 'setup the ones for grd-ds correctly'; quest 13001 warp and its type 26 / 27 objects (the online quest 1100000-1103000 has the same); psu-work/npcs/out/shops/make_rows.py"
+  },
+  {
+   "id": "fan-dagora-1-to-dagora-shops-clothes",
+   "place": "dagora-1",
+   "at": [
+    530.0,
+    30.0,
+    -143.0
+   ],
+   "radius": 25.0,
+   "low": 15.0,
+   "to": "dagora-shops",
+   "arrive": [
+    0.0,
+    0.0,
+    110.0
+   ],
+   "dir": 180.0,
+   "purpose": "The full game's door 6 in Dagora City (xf_sn_cz0001_00) to Dagora City: Shopping District's room at x 0: we had no way through it, as one exit a pair of places was imported",
+   "source": "request 2026-12-23: 'setup all of the npcs and setup all of the counters' / 'setup the ones for grd-ds correctly'; quest 13001 warp and its type 26 / 27 objects (the online quest 1100000-1103000 has the same); psu-work/npcs/out/shops/make_rows.py"
+  },
+  {
+   "id": "fan-dagora-shops-to-dagora-1-clothes-back",
+   "place": "dagora-shops",
+   "at": [
+    0.0,
+    0.0,
+    179.0
+   ],
+   "radius": 25.0,
+   "low": -15.0,
+   "to": "dagora-1",
+   "arrive": [
+    455.0,
+    30.0,
+    -122.0
+   ],
+   "dir": 286.0,
+   "purpose": "The full game's door 1 in Dagora City: Shopping District (xf_sn_cz0100_00) to Dagora City's room at x 455: we had no way through it, as one exit a pair of places was imported",
+   "source": "request 2026-12-23: 'setup all of the npcs and setup all of the counters' / 'setup the ones for grd-ds correctly'; quest 13001 warp and its type 26 / 27 objects (the online quest 1100000-1103000 has the same); psu-work/npcs/out/shops/make_rows.py"
+  },
+  {
+   "id": "fan-dagora-shops-to-dagora-1-synthesis-back",
+   "place": "dagora-shops",
+   "at": [
+    -2000.0,
+    0.0,
+    179.0
+   ],
+   "radius": 25.0,
+   "low": -15.0,
+   "to": "dagora-1",
+   "arrive": [
+    470.0,
+    30.4,
+    0.0
+   ],
+   "dir": 270.0,
+   "purpose": "The full game's door 2 in Dagora City: Shopping District (xf_sn_cz0100_00) to Dagora City's room at x 470: we had no way through it, as one exit a pair of places was imported",
+   "source": "request 2026-12-23: 'setup all of the npcs and setup all of the counters' / 'setup the ones for grd-ds correctly'; quest 13001 warp and its type 26 / 27 objects (the online quest 1100000-1103000 has the same); psu-work/npcs/out/shops/make_rows.py"
+  },
+  {
+   "id": "fan-neudaiz-guardians-to-neudaiz-1-back",
+   "place": "neudaiz-guardians",
+   "at": [
+    0.0,
+    0.0,
+    348.0
+   ],
+   "radius": 25.0,
+   "low": -15.0,
+   "to": "neudaiz-1",
+   "arrive": [
+    105.0,
+    0.0,
+    480.0
+   ],
+   "dir": 90.0,
+   "purpose": "The full game's door 0 in GUARDIANS Ohtoku Branch (xf_sn_cy0003_00) to Neudaiz's room at x 105: we had no way through it, as one exit a pair of places was imported",
+   "source": "request 2026-12-23: 'setup all of the npcs and setup all of the counters' / 'setup the ones for grd-ds correctly'; quest 13001 warp and its type 26 / 27 objects (the online quest 1100000-1103000 has the same); psu-work/npcs/out/shops/make_rows.py"
+  },
+  {
+   "id": "fan-dagora-guardians-to-dagora-1-back",
+   "place": "dagora-guardians",
+   "at": [
+    0.0,
+    0.0,
+    348.0
+   ],
+   "radius": 25.0,
+   "low": -15.0,
+   "to": "dagora-1",
+   "arrive": [
+    -649.0,
+    20.0,
+    -290.0
+   ],
+   "dir": 0.0,
+   "purpose": "The full game's door 0 in GUARDIANS Dagora Branch (xf_sn_cz0002_00) to Dagora City's room at x -649: we had no way through it, as one exit a pair of places was imported",
+   "source": "request 2026-12-23: 'setup all of the npcs and setup all of the counters' / 'setup the ones for grd-ds correctly'; quest 13001 warp and its type 26 / 27 objects (the online quest 1100000-1103000 has the same); psu-work/npcs/out/shops/make_rows.py"
   }
  ],
  "leave_notice_ms": 0,

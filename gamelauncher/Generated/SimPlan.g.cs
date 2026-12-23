@@ -19,7 +19,7 @@ namespace GameLauncher.Generated
         };
         public static readonly float[][] ToShops = { new[] { 192.0f, 34.7f, -520.0f }, new[] { 4.4f, 116.9f, -891.5f }, new[] { -2.8f, 226.4f, -1289.9f }, new[] { -482.0f, 280.0f, -1052.0f }, new[] { -487.0f, 5.5f, 2.0f }, new[] { -572.0f, 0.0f, -245.0f } };
         public static readonly float[][] ToGrinder = { new[] { 192.0f, 34.7f, -520.0f }, new[] { 225.0f, 80.0f, -1511.0f } };
-        public static readonly SimBuy BuyWeapon = new SimBuy { Shop = 0, Index = new[] { 0, 35, 17, 9, 32, 15, 22 }, Code = new[] { 0x01010000u, 0x01140000u, 0x01090000u, 0x01060000u, 0x01130000u, 0x01070000u, 0x010A0000u }, Price = new[] { 250, 180, 220, 300, 290, 280, 200 }, Name = new[] { "Sword", "Handgun", "Saber", "Twin Saber", "Twin Handgun", "Twin Dagger", "Dagger" } };
+        public static readonly SimBuy BuyWeapon = new SimBuy { Shop = 500, Index = new[] { 0, 35, 17, 9, 32, 15, 22 }, Code = new[] { 0x01010000u, 0x01140000u, 0x01090000u, 0x01060000u, 0x01130000u, 0x01070000u, 0x010A0000u }, Price = new[] { 250, 180, 220, 300, 290, 280, 200 }, Name = new[] { "Sword", "Handgun", "Saber", "Twin Saber", "Twin Handgun", "Twin Dagger", "Dagger" } };
         public static readonly SimBuy BuyGrinder = new SimBuy { Shop = 3, Index = new[] { 12 }, Code = new[] { 0x0F010000u }, Price = new[] { 300 }, Name = new[] { "Fruit Juice" } };
         public const int GrindShop = 93; public const uint GrinderCode = 0x0F010000u;
     }

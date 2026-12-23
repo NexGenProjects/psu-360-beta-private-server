@@ -295,7 +295,7 @@ namespace MissionImporter
     {
         [Category("Mission"), Description("Its name in the counter's list. Each mission's name is its own.")] public string Name { get; set; } = "New Mission";
         [Category("Mission"), Description("Clyez City, Parum or Neudaiz. Saving sets it to the chosen counter's city.")] public string City { get; set; } = "Clyez City";
-        [Category("Mission"), Description("Which mission counter lists it (dev/Missions.json counters), or the number of a new counter (Counter tab).")] public int Counter { get; set; }
+        [Category("Mission"), Description("Which mission counter lists it: click for the list and type part of its name, place or number. Or the number of a new counter (Counter tab)."), TypeConverter(typeof(CounterConverter)), Editor(typeof(CounterEditor), typeof(System.Drawing.Design.UITypeEditor))] public int Counter { get; set; }
         [Category("Mission"), Description("The area name the game shows.")] public string Location { get; set; } = "";
         [Category("Mission"), Description("The mission's orders.")] public string Orders { get; set; } = "Clear the area.";
         [Category("Mission"), Description("The result window's line when it is cleared.")] public string ClearText { get; set; } = "Mission cleared!";

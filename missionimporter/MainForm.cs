@@ -251,7 +251,7 @@ namespace MissionImporter
         readonly DataGridView drops = Grid(), rewards = Grid();
         readonly CheckBox useCounter = new CheckBox { Text = "This mission gets a counter of its own (a door in a lobby)", Dock = DockStyle.Top, Height = 26 };
         readonly PropertyGrid counterGrid = new PropertyGrid { Dock = DockStyle.Top, Height = 210, ToolbarVisible = false };
-        readonly ComboBox counterPick = new ComboBox { Dock = DockStyle.Top, DropDownStyle = ComboBoxStyle.DropDownList };
+        readonly CounterPicker counterPick = new CounterPicker { Dock = DockStyle.Top };      // CounterPick.cs (added 2026-12-23)
         readonly ListBox npcs = new ListBox { Dock = DockStyle.Top, Height = 80, IntegralHeight = false };
         readonly PropertyGrid npcGrid = new PropertyGrid { Dock = DockStyle.Fill, ToolbarVisible = false };
         readonly ComboBox lobbyPick = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 200 };
@@ -714,6 +714,7 @@ namespace MissionImporter
             };
             showLobby.Click += (s, e) => ShowLobby();
             HookCubeClipboard();      // Ctrl+C / Ctrl+V for transporter cubes in the Lobby editor (MainForm.Clipboard.cs, added 2026-12-21)
+            HookCounterPick();        // the counter list: click and type (CounterPick.cs, added 2026-12-23)
             KeyDown += (s, e) =>
             {
                 if (e.KeyCode == Keys.Delete && sky.Focused) { DeleteSelected(); e.Handled = true; }
@@ -1200,7 +1201,7 @@ namespace MissionImporter
             var notes = MissionData.LoadReference(devDir);
             music.Items.Add("(the map's own)");
             foreach (var m in MissionData.Music) music.Items.Add(m.Track + "  " + m.Name);
-            foreach (var c in MissionData.Counters) counterPick.Items.Add(c.Number + "  " + c.Name + (c.Place.Length > 0 ? "  (" + c.Place + ")" : ""));
+            CounterChoice.AddFromSheets();      // counters newer than the server's last start; Open fills the picker (added 2026-12-23)
             foreach (var l in MissionData.Lobbies) lobbyPick.Items.Add(l.Id + "  " + l.Name);
             if (lobbyPick.Items.Count > 0) lobbyPick.SelectedIndex = 0;
             SetupGrids();
@@ -1523,7 +1524,7 @@ namespace MissionImporter
             useCounter.Checked = m.NewCounter.Use;
             counterGrid.SelectedObject = m.NewCounter;
             counterGrid.Enabled = m.NewCounter.Use;
-            counterPick.SelectedIndex = MissionData.Counters.FindIndex(c => c.Number == m.Counter);
+            counterPick.ShowCounter(m.Counter);
             filling = false;
             FillNpcs();
             FillDrops();

@@ -751,8 +751,9 @@ namespace PsuServer.Data
             w.U8(linked ? (byte)r.Model : (byte)0xFF);
             w.U8((byte)r.Clerk);
             w.U16(r.Shop);
-            w.U8((byte)r.Menu);                 // 0 buy and sell, 5 weapon grinding (82358810)
-            w.Zero(3);
+            w.U8((byte)(r.Menu != 0 ? r.Menu : r.Window));      // 5 weapon grinding (82358810); a buy and sell counter: its window's title (82357710; shops.json heading, added 2026-12-23)
+            w.U8((byte)r.Title);                // the shop its clerk greets for (82357738); 0 reads "Debug"
+            w.Zero(2);
             w.Fill(4, 0xFF);                    // no switches
         }
 
@@ -993,12 +994,15 @@ namespace PsuServer.Data
                     w.PatchPtr(keyParams[k], w.Position);
                     KeyBody(w, keys[k]);
                 }
+                // every model worn in the place: a counter finds its clerk as object 1800 + model (82121DF0), and a townsperson or an NPC in the same model answers to it too (added 2026-12-23)
+                var worn = shops.Select(o => o.Model).Concat(npcs.Select(o => o.Model)).Concat(talkers.Select(t => t.Spot.Model))
+                    .Concat(raws.Where(o => o.Class == ClerkClass && o.Type == ClerkType && o.Params.Length > 1).Select(o => o.Params[0] << 8 | o.Params[1])).ToList();
                 for (int c = 0; c < shops.Count; c++)
                 {
                     w.PatchPtr(clerkParams[c], w.Position);
                     ClerkBody(w, shops[c]);
                     w.PatchPtr(shopParams[c], w.Position);
-                    ShopBody(w, shops[c], shops[c].Model <= MaxLinkedClerk && shops.Count(o => o.Model == shops[c].Model) == 1);
+                    ShopBody(w, shops[c], shops[c].Model <= MaxLinkedClerk && worn.Count(n => n == shops[c].Model) == 1);
                 }
                 for (int c = 0; c < npcs.Count; c++)
                 {

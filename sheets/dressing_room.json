@@ -32,6 +32,69 @@
    "back_dir": 270.0,
    "only": "after-class",
    "purpose": "East doorway of Your Room, where the Type Counter door stands for a new character: changing clothes (asked 2026-12-20, the player stood at x 72, z 36.6, facing 91)"
+  },
+  {
+   "id": "fan-full-cx9200-dresser",
+   "place": "full-cx9200",
+   "pos": [
+    380.0,
+    23.0,
+    -95.0
+   ],
+   "ry": 0.0,
+   "radius": 50.0,
+   "entry": 10,
+   "back": [
+    310.0,
+    9.0,
+    -135.0
+   ],
+   "back_dir": 270.0,
+   "only": "always",
+   "purpose": "The online game's changing spot (TObjColliDressRoom) in Paracabana Coast; players come back at its entrance 10",
+   "source": "request 2026-12-23 'setup all of the npcs'; the 2010 fan server's capture data/scenes/AMF-Cen-Command.nbl; out/fields/make_rows.py"
+  },
+  {
+   "id": "fan-online-kugo-hot-springs-dresser",
+   "place": "online-kugo-hot-springs",
+   "pos": [
+    148.4,
+    41.0,
+    -154.3
+   ],
+   "ry": 0.0,
+   "radius": 25.0,
+   "entry": 10,
+   "back": [
+    77.0,
+    30.5,
+    -105.7
+   ],
+   "back_dir": 270.0,
+   "only": "always",
+   "purpose": "The online game's changing spot (TObjColliDressRoom) in Kugo Hot Springs; players come back at its entrance 10",
+   "source": "request 2026-12-23 'setup all of the npcs'; the 2010 fan server's capture data/scenes/Kugo-Hot-Springs.nbl; out/fields/make_rows.py"
+  },
+  {
+   "id": "fan-online-w-kugu-ajis-kugu-dresser",
+   "place": "online-w-kugu-ajis-kugu",
+   "pos": [
+    -185.0,
+    10.0,
+    175.0
+   ],
+   "ry": 0.0,
+   "radius": 50.0,
+   "entry": 1,
+   "back": [
+    -185.0,
+    0.0,
+    110.0
+   ],
+   "back_dir": 180.0,
+   "only": "always",
+   "purpose": "The online game's changing spot (TObjColliDressRoom) in W Kugu - Ajis Kugu; players come back at its entrance 1",
+   "source": "request 2026-12-23 'setup all of the npcs'; the 2010 fan server's capture data/scenes/W-Kugu-Ajis-Kugu.nbl; out/fields/make_rows.py"
   }
  ]
 }

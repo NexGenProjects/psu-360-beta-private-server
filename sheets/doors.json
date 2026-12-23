@@ -1553,7 +1553,7 @@
    ],
    "back_dir": 0.0,
    "purpose": "Club Commune's Mission Packs counter 1, at the back of the club (Clyez City 3F Lounge)",
-   "source": "request 2026-12-22: 'why are there so many counters in the transfer terminal, fix this please. You should see it in the offline pc patch where these all go'; the PC patch does not hold the club's own set file, so the spot is ours: floor checked in cg0103's collision, clear of the benches; move it in the Level Editor",
+   "source": "request 2026-12-22: 'why are there so many counters in the transfer terminal, fix this please. You should see it in the offline pc patch where these all go'; the PC patch (quest 200000, zone 2 map 103) opens both at (-615, 180, -1350) by talking to a clerk; two walk-in doors cannot share a spot, so ours stand to each side of it: floor checked in cg0103's collision, clear of the benches; move it in the Level Editor",
    "only": "always"
   },
   {
@@ -1601,8 +1601,1496 @@
    ],
    "back_dir": 0.0,
    "purpose": "Club Commune's Mission Packs counter 2, at the back of the club (Clyez City 3F Lounge)",
-   "source": "request 2026-12-22: 'why are there so many counters in the transfer terminal, fix this please. You should see it in the offline pc patch where these all go'; the PC patch does not hold the club's own set file, so the spot is ours: floor checked in cg0103's collision, clear of the benches; move it in the Level Editor",
+   "source": "request 2026-12-22: 'why are there so many counters in the transfer terminal, fix this please. You should see it in the offline pc patch where these all go'; the PC patch (quest 200000, zone 2 map 103) opens both at (-615, 180, -1350) by talking to a clerk; two walk-in doors cannot share a spot, so ours stand to each side of it: floor checked in cg0103's collision, clear of the benches; move it in the Level Editor",
    "only": "always"
+  },
+  {
+   "id": "counter-full-cg9200-door-200",
+   "place": "full-cg9200",
+   "pos": [
+    0.0,
+    -2.0,
+    -300.0
+   ],
+   "rot": [
+    0.0,
+    180.0,
+    0.0
+   ],
+   "counter": 341,
+   "entry": 0,
+   "anim": 2,
+   "box": [
+    10.0,
+    120.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    3.8,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    120.0,
+    20.0,
+    80.0
+   ],
+   "camera_move": [
+    0.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    0.0,
+    -2.0,
+    -240.0
+   ],
+   "back_dir": 0.0,
+   "only": "always",
+   "purpose": "Rykros's mission counter, online door 200, with its own trigger and camera boxes; players come back at its entrance 0",
+   "source": "request 2026-12-23: 'setup all of the counters now'; the 2010 fan server's captures (data/scenes, xf_sn_cg9200_00 set_r0.rel, block door 200 kind 1); out/missions/make_rows.py"
+  },
+  {
+   "id": "counter-full-cg9200-door-201",
+   "place": "full-cg9200",
+   "pos": [
+    -200.0,
+    -2.0,
+    300.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counter": 341,
+   "entry": 1,
+   "anim": 2,
+   "box": [
+    10.0,
+    120.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    3.8,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    120.0,
+    20.0,
+    80.0
+   ],
+   "camera_move": [
+    0.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    -200.0,
+    -2.0,
+    240.0
+   ],
+   "back_dir": 180.0,
+   "only": "always",
+   "purpose": "Rykros's mission counter, online door 201, with its own trigger and camera boxes; players come back at its entrance 1",
+   "source": "request 2026-12-23: 'setup all of the counters now'; the 2010 fan server's captures (data/scenes, xf_sn_cg9200_00 set_r0.rel, block door 201 kind 1); out/missions/make_rows.py"
+  },
+  {
+   "id": "counter-full-cg9202-door-203",
+   "place": "full-cg9202",
+   "pos": [
+    0.0,
+    5.0,
+    355.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counter": 342,
+   "entry": 0,
+   "anim": 2,
+   "box": [
+    0.0,
+    150.0,
+    25.0,
+    25.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    150.0,
+    20.0,
+    130.0
+   ],
+   "camera_move": [
+    0.0,
+    25.0,
+    -110.0
+   ],
+   "back": [
+    0.0,
+    5.0,
+    265.0
+   ],
+   "back_dir": 180.0,
+   "only": "always",
+   "purpose": "Falz Memoria's mission counter, online door 203, with its own trigger and camera boxes; players come back at its entrance 0",
+   "source": "request 2026-12-23: 'setup all of the counters now'; the 2010 fan server's captures (data/scenes, xf_sn_cg9202_00 set_r0.rel, block door 203 kind 1); out/missions/make_rows.py"
+  },
+  {
+   "id": "counter-full-cx9200-door-210",
+   "place": "full-cx9200",
+   "pos": [
+    255.0,
+    9.0,
+    -350.0
+   ],
+   "rot": [
+    0.0,
+    180.0,
+    0.0
+   ],
+   "counter": 343,
+   "entry": 0,
+   "anim": 2,
+   "box": [
+    10.0,
+    200.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    220.0,
+    20.0,
+    120.0
+   ],
+   "camera_move": [
+    0.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    230.0,
+    4.0,
+    -275.0
+   ],
+   "back_dir": -20.0,
+   "only": "always",
+   "purpose": "Paracabana Coast's mission counter, online door 210, with its own trigger and camera boxes; players come back at its entrance 0",
+   "source": "request 2026-12-23: 'setup all of the counters now'; the 2010 fan server's captures (data/scenes, xf_sn_cx9200_00 set_r0.rel, block door 210 kind 1); out/missions/make_rows.py"
+  },
+  {
+   "id": "counter-full-cx9200-door-211",
+   "place": "full-cx9200",
+   "pos": [
+    -240.0,
+    9.0,
+    -325.0
+   ],
+   "rot": [
+    0.0,
+    180.0,
+    0.0
+   ],
+   "counter": 343,
+   "entry": 1,
+   "anim": 2,
+   "box": [
+    10.0,
+    160.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    160.0,
+    20.0,
+    80.0
+   ],
+   "camera_move": [
+    0.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    -240.0,
+    4.0,
+    -260.0
+   ],
+   "back_dir": 0.0,
+   "only": "always",
+   "purpose": "Paracabana Coast's mission counter, online door 211, with its own trigger and camera boxes; players come back at its entrance 1",
+   "source": "request 2026-12-23: 'setup all of the counters now'; the 2010 fan server's captures (data/scenes, xf_sn_cx9200_00 set_r0.rel, block door 211 kind 1); out/missions/make_rows.py"
+  },
+  {
+   "id": "counter-full-cx9201-door-206",
+   "place": "full-cx9201",
+   "pos": [
+    0.0,
+    -90.0,
+    315.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counter": 344,
+   "entry": 1,
+   "anim": 2,
+   "box": [
+    10.0,
+    120.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    3.8,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    120.0,
+    20.0,
+    80.0
+   ],
+   "camera_move": [
+    0.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    0.0,
+    -90.0,
+    260.0
+   ],
+   "back_dir": 180.0,
+   "only": "always",
+   "purpose": "Old Rozenom City's mission counter, online door 206, with its own trigger and camera boxes; players come back at its entrance 1",
+   "source": "request 2026-12-23: 'setup all of the counters now'; the 2010 fan server's captures (data/scenes, xf_sn_cx9201_00 set_r0.rel, block door 206 kind 1); out/missions/make_rows.py"
+  },
+  {
+   "id": "counter-full-cx9201-door-205",
+   "place": "full-cx9201",
+   "pos": [
+    100.0,
+    -90.0,
+    -160.0
+   ],
+   "rot": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counter": 344,
+   "entry": 0,
+   "anim": 2,
+   "box": [
+    10.0,
+    120.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    3.8,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    120.0,
+    20.0,
+    80.0
+   ],
+   "camera_move": [
+    0.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    35.0,
+    -90.0,
+    -160.0
+   ],
+   "back_dir": -90.0,
+   "only": "always",
+   "purpose": "Old Rozenom City's mission counter, online door 205, with its own trigger and camera boxes; players come back at its entrance 0",
+   "source": "request 2026-12-23: 'setup all of the counters now'; the 2010 fan server's captures (data/scenes, xf_sn_cx9201_00 set_r0.rel, block door 205 kind 1); out/missions/make_rows.py"
+  },
+  {
+   "id": "counter-full-cx9203-door-216",
+   "place": "full-cx9203",
+   "pos": [
+    -480.0,
+    0.0,
+    -160.0
+   ],
+   "rot": [
+    0.0,
+    -90.0,
+    0.0
+   ],
+   "counter": 345,
+   "entry": 1,
+   "anim": 2,
+   "box": [
+    10.0,
+    120.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    3.8,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    120.0,
+    20.0,
+    80.0
+   ],
+   "camera_move": [
+    0.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    -405.0,
+    0.0,
+    -160.0
+   ],
+   "back_dir": 90.0,
+   "only": "always",
+   "purpose": "AMF Metro Platform's mission counter, online door 216, with its own trigger and camera boxes; players come back at its entrance 1",
+   "source": "request 2026-12-23: 'setup all of the counters now'; the 2010 fan server's captures (data/scenes, xf_sn_cx9203_00 set_r0.rel, block door 216 kind 1); out/missions/make_rows.py"
+  },
+  {
+   "id": "counter-full-cx9203-door-215",
+   "place": "full-cx9203",
+   "pos": [
+    330.0,
+    0.0,
+    -315.0
+   ],
+   "rot": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counter": 345,
+   "entry": 0,
+   "anim": 2,
+   "box": [
+    10.0,
+    120.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    120.0,
+    20.0,
+    80.0
+   ],
+   "camera_move": [
+    0.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    260.0,
+    0.0,
+    -320.0
+   ],
+   "back_dir": -90.0,
+   "only": "always",
+   "purpose": "AMF Metro Platform's mission counter, online door 215, with its own trigger and camera boxes; players come back at its entrance 0",
+   "source": "request 2026-12-23: 'setup all of the counters now'; the 2010 fan server's captures (data/scenes, xf_sn_cx9203_00 set_r0.rel, block door 215 kind 1); out/missions/make_rows.py"
+  },
+  {
+   "id": "counter-full-cx9209-door-220",
+   "place": "full-cx9209",
+   "pos": [
+    310.0,
+    -2.1,
+    200.0
+   ],
+   "rot": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counter": 346,
+   "entry": 0,
+   "anim": 2,
+   "box": [
+    10.0,
+    120.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    3.8,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    120.0,
+    20.0,
+    80.0
+   ],
+   "camera_move": [
+    0.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    255.0,
+    -2.0,
+    200.0
+   ],
+   "back_dir": -90.0,
+   "only": "always",
+   "purpose": "AMF Central Command's mission counter, online door 220, with its own trigger and camera boxes; players come back at its entrance 0",
+   "source": "request 2026-12-23: 'setup all of the counters now'; the 2010 fan server's captures (data/scenes, xf_sn_cx9209_00 set_r0.rel, block door 220 kind 1); out/missions/make_rows.py"
+  },
+  {
+   "id": "counter-full-cx9209-door-221",
+   "place": "full-cx9209",
+   "pos": [
+    0.0,
+    -2.0,
+    -310.0
+   ],
+   "rot": [
+    0.0,
+    180.0,
+    0.0
+   ],
+   "counter": 346,
+   "entry": 1,
+   "anim": 2,
+   "box": [
+    10.0,
+    120.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    3.8,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    120.0,
+    20.0,
+    80.0
+   ],
+   "camera_move": [
+    0.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    0.0,
+    0.6,
+    -255.0
+   ],
+   "back_dir": 0.0,
+   "only": "always",
+   "purpose": "AMF Central Command's mission counter, online door 221, with its own trigger and camera boxes; players come back at its entrance 1",
+   "source": "request 2026-12-23: 'setup all of the counters now'; the 2010 fan server's captures (data/scenes, xf_sn_cx9209_00 set_r0.rel, block door 221 kind 1); out/missions/make_rows.py"
+  },
+  {
+   "id": "counter-full-cy9300-door-240",
+   "place": "full-cy9300",
+   "pos": [
+    195.0,
+    -94.0,
+    370.0
+   ],
+   "rot": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counter": 347,
+   "entry": 0,
+   "anim": 2,
+   "box": [
+    10.0,
+    120.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    3.8,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    120.0,
+    20.0,
+    80.0
+   ],
+   "camera_move": [
+    0.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    130.0,
+    -94.0,
+    370.0
+   ],
+   "back_dir": -90.0,
+   "only": "always",
+   "purpose": "Ohtoku Shitenkaku's mission counter, online door 240, with its own trigger and camera boxes; players come back at its entrance 0",
+   "source": "request 2026-12-23: 'setup all of the counters now'; the 2010 fan server's captures (data/scenes, xf_sn_cy9300_00 set_r0.rel, block door 240 kind 1); out/missions/make_rows.py"
+  },
+  {
+   "id": "counter-full-cy9301-door-231",
+   "place": "full-cy9301",
+   "pos": [
+    -455.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -90.0,
+    0.0
+   ],
+   "counter": 348,
+   "entry": 1,
+   "anim": 2,
+   "box": [
+    10.0,
+    120.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    120.0,
+    20.0,
+    80.0
+   ],
+   "camera_move": [
+    0.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    -400.0,
+    0.0,
+    0.0
+   ],
+   "back_dir": 90.0,
+   "only": "always",
+   "purpose": "Pavilion of Air Top's mission counter, online door 231, with its own trigger and camera boxes; players come back at its entrance 1",
+   "source": "request 2026-12-23: 'setup all of the counters now'; the 2010 fan server's captures (data/scenes, xf_sn_cy9301_00 set_r0.rel, block door 231 kind 1); out/missions/make_rows.py"
+  },
+  {
+   "id": "counter-full-cy9301-door-230",
+   "place": "full-cy9301",
+   "pos": [
+    160.0,
+    0.0,
+    -305.0
+   ],
+   "rot": [
+    0.0,
+    180.0,
+    0.0
+   ],
+   "counter": 348,
+   "entry": 0,
+   "anim": 2,
+   "box": [
+    10.0,
+    120.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    120.0,
+    20.0,
+    80.0
+   ],
+   "camera_move": [
+    0.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    160.0,
+    0.0,
+    -245.0
+   ],
+   "back_dir": 0.0,
+   "only": "always",
+   "purpose": "Pavilion of Air Top's mission counter, online door 230, with its own trigger and camera boxes; players come back at its entrance 0",
+   "source": "request 2026-12-23: 'setup all of the counters now'; the 2010 fan server's captures (data/scenes, xf_sn_cy9301_00 set_r0.rel, block door 230 kind 1); out/missions/make_rows.py"
+  },
+  {
+   "id": "counter-full-cy9301-door-232",
+   "place": "full-cy9301",
+   "pos": [
+    455.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counter": 348,
+   "entry": 2,
+   "anim": 2,
+   "box": [
+    10.0,
+    120.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    120.0,
+    20.0,
+    80.0
+   ],
+   "camera_move": [
+    0.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    400.0,
+    0.0,
+    0.0
+   ],
+   "back_dir": -90.0,
+   "only": "always",
+   "purpose": "Pavilion of Air Top's mission counter, online door 232, with its own trigger and camera boxes; players come back at its entrance 2",
+   "source": "request 2026-12-23: 'setup all of the counters now'; the 2010 fan server's captures (data/scenes, xf_sn_cy9301_00 set_r0.rel, block door 232 kind 1); out/missions/make_rows.py"
+  },
+  {
+   "id": "counter-full-cy9302-door-235",
+   "place": "full-cy9302",
+   "pos": [
+    205.0,
+    -119.1,
+    -830.0
+   ],
+   "rot": [
+    0.0,
+    180.0,
+    0.0
+   ],
+   "counter": 349,
+   "entry": 0,
+   "anim": 2,
+   "box": [
+    10.0,
+    100.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    -10.0,
+    0.0,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    100.0,
+    20.0,
+    80.0
+   ],
+   "camera_move": [
+    5.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    205.0,
+    -119.1,
+    -775.0
+   ],
+   "back_dir": 0.0,
+   "only": "always",
+   "purpose": "Habirao F.D. Village's mission counter, online door 235, with its own trigger and camera boxes; players come back at its entrance 0",
+   "source": "request 2026-12-23: 'setup all of the counters now'; the 2010 fan server's captures (data/scenes, xf_sn_cy9302_00 set_r0.rel, block door 235 kind 1); out/missions/make_rows.py"
+  },
+  {
+   "id": "counter-full-cy9302-door-236",
+   "place": "full-cy9302",
+   "pos": [
+    -930.0,
+    -118.4,
+    245.0
+   ],
+   "rot": [
+    0.0,
+    -90.0,
+    0.0
+   ],
+   "counter": 349,
+   "entry": 1,
+   "anim": 2,
+   "box": [
+    10.0,
+    100.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    -15.0,
+    0.0,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    100.0,
+    20.0,
+    70.0
+   ],
+   "camera_move": [
+    5.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    -875.0,
+    -118.4,
+    245.0
+   ],
+   "back_dir": 90.0,
+   "only": "always",
+   "purpose": "Habirao F.D. Village's mission counter, online door 236, with its own trigger and camera boxes; players come back at its entrance 1",
+   "source": "request 2026-12-23: 'setup all of the counters now'; the 2010 fan server's captures (data/scenes, xf_sn_cy9302_00 set_r0.rel, block door 236 kind 1); out/missions/make_rows.py"
+  },
+  {
+   "id": "counter-full-cy9305-door-227",
+   "place": "full-cy9305",
+   "pos": [
+    -620.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -90.0,
+    0.0
+   ],
+   "counter": 350,
+   "entry": 2,
+   "anim": 2,
+   "box": [
+    10.0,
+    120.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    3.8,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    120.0,
+    20.0,
+    80.0
+   ],
+   "camera_move": [
+    0.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    -565.0,
+    0.5,
+    0.0
+   ],
+   "back_dir": 90.0,
+   "only": "always",
+   "purpose": "Saguraki C.D.'s mission counter, online door 227, with its own trigger and camera boxes; players come back at its entrance 2",
+   "source": "request 2026-12-23: 'setup all of the counters now'; the 2010 fan server's captures (data/scenes, xf_sn_cy9305_00 set_r0.rel, block door 227 kind 1); out/missions/make_rows.py"
+  },
+  {
+   "id": "counter-full-cy9305-door-225",
+   "place": "full-cy9305",
+   "pos": [
+    240.0,
+    0.0,
+    -380.0
+   ],
+   "rot": [
+    0.0,
+    180.0,
+    0.0
+   ],
+   "counter": 350,
+   "entry": 0,
+   "anim": 2,
+   "box": [
+    10.0,
+    120.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    3.8,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    120.0,
+    20.0,
+    80.0
+   ],
+   "camera_move": [
+    0.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    240.0,
+    0.3,
+    -325.0
+   ],
+   "back_dir": 0.0,
+   "only": "always",
+   "purpose": "Saguraki C.D.'s mission counter, online door 225, with its own trigger and camera boxes; players come back at its entrance 0",
+   "source": "request 2026-12-23: 'setup all of the counters now'; the 2010 fan server's captures (data/scenes, xf_sn_cy9305_00 set_r0.rel, block door 225 kind 1); out/missions/make_rows.py"
+  },
+  {
+   "id": "counter-full-cy9305-door-226",
+   "place": "full-cy9305",
+   "pos": [
+    0.0,
+    0.0,
+    380.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counter": 350,
+   "entry": 1,
+   "anim": 2,
+   "box": [
+    10.0,
+    120.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    3.8,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    120.0,
+    20.0,
+    80.0
+   ],
+   "camera_move": [
+    0.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    0.0,
+    0.8,
+    320.0
+   ],
+   "back_dir": 180.0,
+   "only": "always",
+   "purpose": "Saguraki C.D.'s mission counter, online door 226, with its own trigger and camera boxes; players come back at its entrance 1",
+   "source": "request 2026-12-23: 'setup all of the counters now'; the 2010 fan server's captures (data/scenes, xf_sn_cy9305_00 set_r0.rel, block door 226 kind 1); out/missions/make_rows.py"
+  },
+  {
+   "id": "counter-full-cz9300-door-255",
+   "place": "full-cz9300",
+   "pos": [
+    0.0,
+    0.0,
+    880.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counter": 351,
+   "entry": 0,
+   "anim": 2,
+   "box": [
+    10.0,
+    120.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    5.0,
+    0.0,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    120.0,
+    20.0,
+    80.0
+   ],
+   "camera_move": [
+    -5.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    0.0,
+    0.0,
+    810.0
+   ],
+   "back_dir": 180.0,
+   "only": "always",
+   "purpose": "Casino Voloyal's mission counter, online door 255, with its own trigger and camera boxes; players come back at its entrance 0",
+   "source": "request 2026-12-23: 'setup all of the counters now'; the 2010 fan server's captures (data/scenes, xf_sn_cz9300_00 set_r0.rel, block door 255 kind 1); out/missions/make_rows.py"
+  },
+  {
+   "id": "counter-full-cz9302-door-250",
+   "place": "full-cz9302",
+   "pos": [
+    215.0,
+    -5.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counter": 352,
+   "entry": 0,
+   "anim": 2,
+   "box": [
+    10.0,
+    120.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    3.8,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    120.0,
+    20.0,
+    80.0
+   ],
+   "camera_move": [
+    0.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    160.0,
+    -5.0,
+    0.0
+   ],
+   "back_dir": -90.0,
+   "only": "always",
+   "purpose": "Il Cabo Base's mission counter, online door 250, with its own trigger and camera boxes; players come back at its entrance 0",
+   "source": "request 2026-12-23: 'setup all of the counters now'; the 2010 fan server's captures (data/scenes, xf_sn_cz9302_00 set_r0.rel, block door 250 kind 1); out/missions/make_rows.py"
+  },
+  {
+   "id": "counter-full-cz9302-door-251",
+   "place": "full-cz9302",
+   "pos": [
+    -220.0,
+    -5.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -90.0,
+    0.0
+   ],
+   "counter": 352,
+   "entry": 1,
+   "anim": 2,
+   "box": [
+    10.0,
+    120.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    3.8,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    120.0,
+    20.0,
+    80.0
+   ],
+   "camera_move": [
+    0.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    -160.0,
+    -5.0,
+    0.0
+   ],
+   "back_dir": 90.0,
+   "only": "always",
+   "purpose": "Il Cabo Base's mission counter, online door 251, with its own trigger and camera boxes; players come back at its entrance 1",
+   "source": "request 2026-12-23: 'setup all of the counters now'; the 2010 fan server's captures (data/scenes, xf_sn_cz9302_00 set_r0.rel, block door 251 kind 1); out/missions/make_rows.py"
+  },
+  {
+   "id": "counter-full-cz9304-door-245",
+   "place": "full-cz9304",
+   "pos": [
+    -160.0,
+    0.0,
+    400.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counter": 353,
+   "entry": 0,
+   "anim": 2,
+   "box": [
+    10.0,
+    120.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    3.8,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    120.0,
+    20.0,
+    80.0
+   ],
+   "camera_move": [
+    0.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    -160.0,
+    0.0,
+    340.0
+   ],
+   "back_dir": -180.0,
+   "only": "always",
+   "purpose": "Granigs Mine's mission counter, online door 245, with its own trigger and camera boxes; players come back at its entrance 0",
+   "source": "request 2026-12-23: 'setup all of the counters now'; the 2010 fan server's captures (data/scenes, xf_sn_cz9304_00 set_r0.rel, block door 245 kind 1); out/missions/make_rows.py"
+  },
+  {
+   "id": "counter-full-cz9304-door-246",
+   "place": "full-cz9304",
+   "pos": [
+    0.0,
+    0.0,
+    -400.0
+   ],
+   "rot": [
+    0.0,
+    -180.0,
+    0.0
+   ],
+   "counter": 353,
+   "entry": 1,
+   "anim": 2,
+   "box": [
+    10.0,
+    120.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    3.8,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    120.0,
+    20.0,
+    80.0
+   ],
+   "camera_move": [
+    0.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    0.0,
+    0.0,
+    -345.0
+   ],
+   "back_dir": 0.0,
+   "only": "always",
+   "purpose": "Granigs Mine's mission counter, online door 246, with its own trigger and camera boxes; players come back at its entrance 1",
+   "source": "request 2026-12-23: 'setup all of the counters now'; the 2010 fan server's captures (data/scenes, xf_sn_cz9304_00 set_r0.rel, block door 246 kind 1); out/missions/make_rows.py"
+  },
+  {
+   "id": "counter-full-cz9304-door-247",
+   "place": "full-cz9304",
+   "pos": [
+    240.0,
+    0.0,
+    -165.0
+   ],
+   "rot": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counter": 353,
+   "entry": 2,
+   "anim": 2,
+   "box": [
+    10.0,
+    120.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    3.8,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    120.0,
+    20.0,
+    80.0
+   ],
+   "camera_move": [
+    0.0,
+    25.0,
+    -120.0
+   ],
+   "back": [
+    180.0,
+    0.0,
+    -160.0
+   ],
+   "back_dir": -90.0,
+   "only": "always",
+   "purpose": "Granigs Mine's mission counter, online door 247, with its own trigger and camera boxes; players come back at its entrance 2",
+   "source": "request 2026-12-23: 'setup all of the counters now'; the 2010 fan server's captures (data/scenes, xf_sn_cz9304_00 set_r0.rel, block door 247 kind 1); out/missions/make_rows.py"
+  },
+  {
+   "id": "counter-parum-2-door-7",
+   "place": "parum-2",
+   "pos": [
+    -530.0,
+    0.0,
+    300.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counter": 354,
+   "entry": 5,
+   "anim": 2,
+   "box": [
+    10.0,
+    120.0,
+    25.0,
+    40.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    100.0
+   ],
+   "camera_box": [
+    10.0,
+    120.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "back": [
+    -525.0,
+    0.0,
+    110.0
+   ],
+   "back_dir": 180.0,
+   "only": "always",
+   "purpose": "AMF Headquarters's mission counter, online door 7, with its own trigger and camera boxes; players come back at its entrance 5",
+   "source": "request 2026-12-23: 'setup all of the counters now'; the 2010 fan server's captures (data/scenes, xf_sn_cx0002_00 set_r0.rel, block door 7 kind 1); out/missions/make_rows.py"
+  },
+  {
+   "id": "counter-neudaiz-1-door-6",
+   "place": "neudaiz-1",
+   "pos": [
+    1106.0,
+    36.8,
+    -160.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counter": 355,
+   "entry": 7,
+   "anim": 2,
+   "box": [
+    0.0,
+    20.0,
+    25.0,
+    50.0
+   ],
+   "move": [
+    35.0,
+    0.0,
+    0.0
+   ],
+   "camera_box": [
+    0.0,
+    165.0,
+    20.0,
+    95.0
+   ],
+   "camera_move": [
+    -130.0,
+    30.0,
+    0.0
+   ],
+   "back": [
+    1000.0,
+    0.0,
+    -160.0
+   ],
+   "back_dir": -90.0,
+   "only": "always",
+   "purpose": "Communion of Gurhal's mission counter, online door 6, with its own trigger and camera boxes; players come back at its entrance 7",
+   "source": "request 2026-12-23: 'setup all of the counters now'; the 2010 fan server's captures (data/scenes, xf_sn_cy0001_00 set_r0.rel, block door 6 kind 1); out/missions/make_rows.py"
+  },
+  {
+   "id": "counter-raffon-base-door-30",
+   "place": "raffon-base",
+   "pos": [
+    -365.0,
+    -8.3,
+    750.9
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counter": 30,
+   "entry": 0,
+   "anim": 2,
+   "box": [
+    10.0,
+    100.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    -12.0,
+    0.0,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    100.0,
+    20.0,
+    110.0
+   ],
+   "camera_move": [
+    8.0,
+    30.0,
+    -110.0
+   ],
+   "back": [
+    -288.5,
+    -0.1,
+    602.1
+   ],
+   "back_dir": 158.0,
+   "only": "always",
+   "purpose": "Raffon Field Base's mission counter, online door 30, with its own trigger and camera boxes; players come back at its entrance 0",
+   "source": "request 2026-12-23: 'setup all of the counters now'; the 2010 fan server's captures (data/scenes, xf_sn_cx9000_00 set_r0.rel, block door 30 kind 1); out/missions/make_rows.py"
+  },
+  {
+   "id": "counter-kego-clearing-door-70",
+   "place": "kego-clearing",
+   "pos": [
+    -4.3,
+    30.1,
+    1057.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "counter": 70,
+   "entry": 0,
+   "anim": 2,
+   "box": [
+    10.0,
+    60.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    60.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    -4.0,
+    25.0,
+    -115.0
+   ],
+   "back": [
+    -32.0,
+    30.0,
+    873.7
+   ],
+   "back_dir": -165.0,
+   "only": "always",
+   "purpose": "Kego Clearing's mission counter, online door 70, with its own trigger and camera boxes; players come back at its entrance 0",
+   "source": "request 2026-12-23: 'setup all of the counters now'; the 2010 fan server's captures (data/scenes, xf_sn_cy9100_00 set_r0.rel, block door 70 kind 1); out/missions/make_rows.py"
+  },
+  {
+   "id": "counter-kego-clearing-door-72",
+   "place": "kego-clearing",
+   "pos": [
+    -575.0,
+    0.0,
+    -240.0
+   ],
+   "rot": [
+    0.0,
+    -90.0,
+    0.0
+   ],
+   "counter": 70,
+   "entry": 2,
+   "anim": 2,
+   "box": [
+    10.0,
+    60.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    50.0
+   ],
+   "camera_box": [
+    10.0,
+    60.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    -10.0,
+    25.0,
+    -115.0
+   ],
+   "back": [
+    -470.0,
+    0.0,
+    -240.0
+   ],
+   "back_dir": 90.0,
+   "only": "always",
+   "purpose": "Kego Clearing's mission counter, online door 72, with its own trigger and camera boxes; players come back at its entrance 2",
+   "source": "request 2026-12-23: 'setup all of the counters now'; the 2010 fan server's captures (data/scenes, xf_sn_cy9100_00 set_r0.rel, block door 72 kind 1); out/missions/make_rows.py"
   }
  ]
 }

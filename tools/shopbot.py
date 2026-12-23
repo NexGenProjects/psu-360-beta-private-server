@@ -212,7 +212,7 @@ for i in ids:
     if not p[0x35] & 1:
         m, _ = until(g, '0115')
         print('sold starter item %x: Meseta %d' % (i, meseta(m)))
-GRM_SHOP = {'weapons': 0, 'armor': 1, 'discs': 2, 'items': 3, 'units': 42}     # counters by the game's shop number: the rows are extra-parum-grm-<number> since 0.6.3xx (tools/extra_mode.py), added 2026-12-22
+GRM_SHOP = {'weapons': 500, 'armor': 1, 'discs': 2, 'items': 3, 'units': 42}     # counters by the game's shop number: the rows are extra-parum-grm-<number> since 0.6.3xx (tools/extra_mode.py), added 2026-12-22
 
 
 def counter(kind_word):

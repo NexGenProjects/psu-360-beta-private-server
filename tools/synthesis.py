@@ -46,7 +46,8 @@ def main(nbl):
                 continue
             materials = []
             for m in mats:
-                r = m[0x14 + i * 0x44:0x14 + (i + 1) * 0x44]
+                at = struct.unpack_from('>I', m, 8)[0] + 4 + i * 0x44      # each MaterialN.ynr holds all four tables; its header (+8) says which is its own (added 2026-12-23: 0x14 for all four read the first material four times)
+                r = m[at:at + 0x44]
                 how = struct.unpack_from('>I', r, 0)[0]
                 code, count = r[4:8].hex(), struct.unpack_from('>H', r, 8)[0]
                 choices = []      # the 8 choices (823EBC88): a [???] slot (how 1) is filled with the one the player picks; its place picks the product
@@ -54,6 +55,8 @@ def main(nbl):
                     cc, cn = r[4 + j * 8:8 + j * 8].hex(), struct.unpack_from('>H', r, 8 + j * 8)[0]
                     if cc != '00000000':
                         choices.append({'item': cc, 'name': names.get(cc, ''), 'count': cn})
+                if not choices:       # Crozara's and Staff's fourth slot says 2 with no item in it: unused
+                    how = 0
                 materials.append({'how': how, 'item': code, 'name': names.get(code, ''), 'count': count, 'choices': choices})
             outputs = []      # the product for each choice (823EC410: the Output row's entry at the picked place)
             for k in range(8):
