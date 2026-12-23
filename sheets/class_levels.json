@@ -1,6 +1,6 @@
 {
 "sheet": "class_levels",
-"about": "The game's class levels: one row per class and class level. points: the class's total mission points that reach this level. hp_rate, stat_rates (ATP, DFP, ATA, EVP, STA, luck, TP, MST) and race_rates (human, newman, cast, beast) replace class level 1's in class_stats as the class levels up. Generated into Zones.ClassLevels.",
+"about": "The game's class levels: one row per class and class level. points: the class's total mission points that reach this level. hp_rate, stat_rates (ATP, DFP, ATA, EVP, STA, luck, TP, MST) and race_rates (human, newman, cast, beast) replace class level 1's in class_stats as the class levels up. Rows are PSU AOTI's 30 class levels for all 16 job numbers (PlyLevelParamData.ynr of the AOTI 360 package; jobs 10-15 have all rates 100 there: jobs 10-14's are re-psupedia's type tables instead, ~/psu-work/items/classes/aoti_type_rates.json, added 2026-12-22; job 15 keeps the 100s). in_beta: the beta has the class level (1-10); beta: the beta's numbers where they differ (Force and Protranser luck rates). levels.json level_rules picks AOTI's 30 or the beta's 10 (added 2026-12-22). Mission points are never taken away: under the beta's set a class past 2250 points stays at class level 10 and keeps them. Generated into Zones.ClassLevels.",
 "columns": [
 "id",
 "job",
@@ -9,6 +9,7 @@
 "hp_rate",
 "stat_rates",
 "race_rates",
+"in_beta",
 "source"
 ],
 "rows": [
@@ -34,7 +35,8 @@
 100,
 105
 ],
-"source": "PlyLevelParamData.ynr class table 0 row 0"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 0 row 0"
 },
 {
 "id": "job0-cl2",
@@ -58,7 +60,8 @@
 100,
 105
 ],
-"source": "PlyLevelParamData.ynr class table 0 row 1"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 0 row 1"
 },
 {
 "id": "job0-cl3",
@@ -82,7 +85,8 @@
 100,
 105
 ],
-"source": "PlyLevelParamData.ynr class table 0 row 2"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 0 row 2"
 },
 {
 "id": "job0-cl4",
@@ -106,7 +110,8 @@
 100,
 105
 ],
-"source": "PlyLevelParamData.ynr class table 0 row 3"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 0 row 3"
 },
 {
 "id": "job0-cl5",
@@ -130,7 +135,8 @@
 100,
 105
 ],
-"source": "PlyLevelParamData.ynr class table 0 row 4"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 0 row 4"
 },
 {
 "id": "job0-cl6",
@@ -154,7 +160,8 @@
 100,
 105
 ],
-"source": "PlyLevelParamData.ynr class table 0 row 5"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 0 row 5"
 },
 {
 "id": "job0-cl7",
@@ -178,7 +185,8 @@
 100,
 105
 ],
-"source": "PlyLevelParamData.ynr class table 0 row 6"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 0 row 6"
 },
 {
 "id": "job0-cl8",
@@ -202,7 +210,8 @@
 100,
 105
 ],
-"source": "PlyLevelParamData.ynr class table 0 row 7"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 0 row 7"
 },
 {
 "id": "job0-cl9",
@@ -226,7 +235,8 @@
 100,
 105
 ],
-"source": "PlyLevelParamData.ynr class table 0 row 8"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 0 row 8"
 },
 {
 "id": "job0-cl10",
@@ -250,7 +260,508 @@
 100,
 105
 ],
-"source": "PlyLevelParamData.ynr class table 0 row 9"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 0 row 9"
+},
+{
+"id": "job0-cl11",
+"job": 0,
+"class_level": 11,
+"points": 2500,
+"hp_rate": 140,
+"stat_rates": [
+135,
+124,
+52,
+50,
+100,
+100,
+80,
+80
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 0 row 10"
+},
+{
+"id": "job0-cl12",
+"job": 0,
+"class_level": 12,
+"points": 2800,
+"hp_rate": 140,
+"stat_rates": [
+135,
+126,
+52,
+52,
+100,
+100,
+80,
+83
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 0 row 11"
+},
+{
+"id": "job0-cl13",
+"job": 0,
+"class_level": 13,
+"points": 3100,
+"hp_rate": 140,
+"stat_rates": [
+139,
+126,
+54,
+52,
+100,
+100,
+80,
+83
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 0 row 12"
+},
+{
+"id": "job0-cl14",
+"job": 0,
+"class_level": 14,
+"points": 3400,
+"hp_rate": 140,
+"stat_rates": [
+139,
+128,
+54,
+54,
+100,
+100,
+80,
+86
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 0 row 13"
+},
+{
+"id": "job0-cl15",
+"job": 0,
+"class_level": 15,
+"points": 3700,
+"hp_rate": 140,
+"stat_rates": [
+144,
+128,
+56,
+54,
+100,
+100,
+80,
+86
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 0 row 14"
+},
+{
+"id": "job0-cl16",
+"job": 0,
+"class_level": 16,
+"points": 4000,
+"hp_rate": 140,
+"stat_rates": [
+144,
+131,
+56,
+56,
+100,
+100,
+80,
+89
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 0 row 15"
+},
+{
+"id": "job0-cl17",
+"job": 0,
+"class_level": 17,
+"points": 4300,
+"hp_rate": 140,
+"stat_rates": [
+149,
+131,
+58,
+56,
+100,
+100,
+80,
+89
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 0 row 16"
+},
+{
+"id": "job0-cl18",
+"job": 0,
+"class_level": 18,
+"points": 4600,
+"hp_rate": 140,
+"stat_rates": [
+149,
+134,
+58,
+58,
+100,
+100,
+80,
+92
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 0 row 17"
+},
+{
+"id": "job0-cl19",
+"job": 0,
+"class_level": 19,
+"points": 4900,
+"hp_rate": 140,
+"stat_rates": [
+154,
+134,
+60,
+58,
+100,
+100,
+80,
+92
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 0 row 18"
+},
+{
+"id": "job0-cl20",
+"job": 0,
+"class_level": 20,
+"points": 5200,
+"hp_rate": 140,
+"stat_rates": [
+154,
+137,
+60,
+60,
+100,
+100,
+80,
+95
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 0 row 19"
+},
+{
+"id": "job0-cl21",
+"job": 0,
+"class_level": 21,
+"points": 5500,
+"hp_rate": 180,
+"stat_rates": [
+159,
+137,
+62,
+60,
+100,
+100,
+80,
+95
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 0 row 20"
+},
+{
+"id": "job0-cl22",
+"job": 0,
+"class_level": 22,
+"points": 6000,
+"hp_rate": 180,
+"stat_rates": [
+159,
+142,
+62,
+62,
+100,
+100,
+80,
+98
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 0 row 21"
+},
+{
+"id": "job0-cl23",
+"job": 0,
+"class_level": 23,
+"points": 6500,
+"hp_rate": 180,
+"stat_rates": [
+164,
+142,
+64,
+62,
+100,
+100,
+80,
+98
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 0 row 22"
+},
+{
+"id": "job0-cl24",
+"job": 0,
+"class_level": 24,
+"points": 7000,
+"hp_rate": 180,
+"stat_rates": [
+164,
+144,
+64,
+64,
+100,
+100,
+80,
+102
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 0 row 23"
+},
+{
+"id": "job0-cl25",
+"job": 0,
+"class_level": 25,
+"points": 7500,
+"hp_rate": 180,
+"stat_rates": [
+169,
+144,
+66,
+64,
+100,
+100,
+80,
+102
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 0 row 24"
+},
+{
+"id": "job0-cl26",
+"job": 0,
+"class_level": 26,
+"points": 8000,
+"hp_rate": 180,
+"stat_rates": [
+169,
+147,
+66,
+66,
+100,
+100,
+80,
+106
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 0 row 25"
+},
+{
+"id": "job0-cl27",
+"job": 0,
+"class_level": 27,
+"points": 8500,
+"hp_rate": 180,
+"stat_rates": [
+173,
+147,
+68,
+66,
+100,
+100,
+80,
+106
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 0 row 26"
+},
+{
+"id": "job0-cl28",
+"job": 0,
+"class_level": 28,
+"points": 9000,
+"hp_rate": 180,
+"stat_rates": [
+173,
+150,
+68,
+68,
+100,
+100,
+80,
+110
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 0 row 27"
+},
+{
+"id": "job0-cl29",
+"job": 0,
+"class_level": 29,
+"points": 9500,
+"hp_rate": 180,
+"stat_rates": [
+181,
+150,
+70,
+68,
+100,
+100,
+80,
+110
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 0 row 28"
+},
+{
+"id": "job0-cl30",
+"job": 0,
+"class_level": 30,
+"points": 10000,
+"hp_rate": 180,
+"stat_rates": [
+181,
+155,
+70,
+70,
+100,
+100,
+80,
+115
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 0 row 29"
 },
 {
 "id": "job1-cl1",
@@ -274,7 +785,8 @@
 105,
 95
 ],
-"source": "PlyLevelParamData.ynr class table 1 row 0"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 1 row 0"
 },
 {
 "id": "job1-cl2",
@@ -298,7 +810,8 @@
 105,
 95
 ],
-"source": "PlyLevelParamData.ynr class table 1 row 1"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 1 row 1"
 },
 {
 "id": "job1-cl3",
@@ -322,7 +835,8 @@
 105,
 95
 ],
-"source": "PlyLevelParamData.ynr class table 1 row 2"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 1 row 2"
 },
 {
 "id": "job1-cl4",
@@ -346,7 +860,8 @@
 105,
 95
 ],
-"source": "PlyLevelParamData.ynr class table 1 row 3"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 1 row 3"
 },
 {
 "id": "job1-cl5",
@@ -370,7 +885,8 @@
 105,
 95
 ],
-"source": "PlyLevelParamData.ynr class table 1 row 4"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 1 row 4"
 },
 {
 "id": "job1-cl6",
@@ -394,7 +910,8 @@
 105,
 95
 ],
-"source": "PlyLevelParamData.ynr class table 1 row 5"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 1 row 5"
 },
 {
 "id": "job1-cl7",
@@ -418,7 +935,8 @@
 105,
 95
 ],
-"source": "PlyLevelParamData.ynr class table 1 row 6"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 1 row 6"
 },
 {
 "id": "job1-cl8",
@@ -442,7 +960,8 @@
 105,
 95
 ],
-"source": "PlyLevelParamData.ynr class table 1 row 7"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 1 row 7"
 },
 {
 "id": "job1-cl9",
@@ -466,7 +985,8 @@
 105,
 95
 ],
-"source": "PlyLevelParamData.ynr class table 1 row 8"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 1 row 8"
 },
 {
 "id": "job1-cl10",
@@ -490,12 +1010,533 @@
 105,
 95
 ],
-"source": "PlyLevelParamData.ynr class table 1 row 9"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 1 row 9"
+},
+{
+"id": "job1-cl11",
+"job": 1,
+"class_level": 11,
+"points": 2500,
+"hp_rate": 120,
+"stat_rates": [
+124,
+90,
+241,
+70,
+120,
+100,
+70,
+80
+],
+"race_rates": [
+100,
+100,
+105,
+95
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 1 row 10"
+},
+{
+"id": "job1-cl12",
+"job": 1,
+"class_level": 12,
+"points": 2800,
+"hp_rate": 120,
+"stat_rates": [
+124,
+92,
+241,
+73,
+120,
+100,
+70,
+83
+],
+"race_rates": [
+100,
+100,
+105,
+95
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 1 row 11"
+},
+{
+"id": "job1-cl13",
+"job": 1,
+"class_level": 13,
+"points": 3100,
+"hp_rate": 120,
+"stat_rates": [
+128,
+92,
+243,
+73,
+120,
+100,
+70,
+83
+],
+"race_rates": [
+100,
+100,
+105,
+95
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 1 row 12"
+},
+{
+"id": "job1-cl14",
+"job": 1,
+"class_level": 14,
+"points": 3400,
+"hp_rate": 120,
+"stat_rates": [
+128,
+94,
+243,
+76,
+120,
+100,
+70,
+86
+],
+"race_rates": [
+100,
+100,
+105,
+95
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 1 row 13"
+},
+{
+"id": "job1-cl15",
+"job": 1,
+"class_level": 15,
+"points": 3700,
+"hp_rate": 120,
+"stat_rates": [
+133,
+94,
+245,
+76,
+120,
+100,
+70,
+86
+],
+"race_rates": [
+100,
+100,
+105,
+95
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 1 row 14"
+},
+{
+"id": "job1-cl16",
+"job": 1,
+"class_level": 16,
+"points": 4000,
+"hp_rate": 120,
+"stat_rates": [
+133,
+96,
+245,
+79,
+120,
+100,
+70,
+89
+],
+"race_rates": [
+100,
+100,
+105,
+95
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 1 row 15"
+},
+{
+"id": "job1-cl17",
+"job": 1,
+"class_level": 17,
+"points": 4300,
+"hp_rate": 120,
+"stat_rates": [
+138,
+96,
+247,
+79,
+120,
+100,
+70,
+89
+],
+"race_rates": [
+100,
+100,
+105,
+95
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 1 row 16"
+},
+{
+"id": "job1-cl18",
+"job": 1,
+"class_level": 18,
+"points": 4600,
+"hp_rate": 120,
+"stat_rates": [
+138,
+98,
+247,
+82,
+120,
+100,
+70,
+92
+],
+"race_rates": [
+100,
+100,
+105,
+95
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 1 row 17"
+},
+{
+"id": "job1-cl19",
+"job": 1,
+"class_level": 19,
+"points": 4900,
+"hp_rate": 120,
+"stat_rates": [
+142,
+98,
+249,
+82,
+120,
+100,
+70,
+92
+],
+"race_rates": [
+100,
+100,
+105,
+95
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 1 row 18"
+},
+{
+"id": "job1-cl20",
+"job": 1,
+"class_level": 20,
+"points": 5200,
+"hp_rate": 120,
+"stat_rates": [
+142,
+100,
+249,
+85,
+120,
+100,
+70,
+95
+],
+"race_rates": [
+100,
+100,
+105,
+95
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 1 row 19"
+},
+{
+"id": "job1-cl21",
+"job": 1,
+"class_level": 21,
+"points": 5500,
+"hp_rate": 140,
+"stat_rates": [
+146,
+100,
+250,
+85,
+120,
+100,
+80,
+95
+],
+"race_rates": [
+100,
+100,
+105,
+95
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 1 row 20"
+},
+{
+"id": "job1-cl22",
+"job": 1,
+"class_level": 22,
+"points": 6000,
+"hp_rate": 140,
+"stat_rates": [
+146,
+102,
+250,
+88,
+120,
+100,
+80,
+98
+],
+"race_rates": [
+100,
+100,
+105,
+95
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 1 row 21"
+},
+{
+"id": "job1-cl23",
+"job": 1,
+"class_level": 23,
+"points": 6500,
+"hp_rate": 140,
+"stat_rates": [
+150,
+102,
+251,
+88,
+120,
+100,
+80,
+98
+],
+"race_rates": [
+100,
+100,
+105,
+95
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 1 row 22"
+},
+{
+"id": "job1-cl24",
+"job": 1,
+"class_level": 24,
+"points": 7000,
+"hp_rate": 140,
+"stat_rates": [
+150,
+104,
+251,
+91,
+120,
+100,
+80,
+102
+],
+"race_rates": [
+100,
+100,
+105,
+95
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 1 row 23"
+},
+{
+"id": "job1-cl25",
+"job": 1,
+"class_level": 25,
+"points": 7500,
+"hp_rate": 140,
+"stat_rates": [
+154,
+104,
+252,
+91,
+120,
+100,
+80,
+102
+],
+"race_rates": [
+100,
+100,
+105,
+95
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 1 row 24"
+},
+{
+"id": "job1-cl26",
+"job": 1,
+"class_level": 26,
+"points": 8000,
+"hp_rate": 140,
+"stat_rates": [
+154,
+106,
+252,
+94,
+120,
+100,
+80,
+106
+],
+"race_rates": [
+100,
+100,
+105,
+95
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 1 row 25"
+},
+{
+"id": "job1-cl27",
+"job": 1,
+"class_level": 27,
+"points": 8500,
+"hp_rate": 140,
+"stat_rates": [
+159,
+106,
+253,
+94,
+120,
+100,
+80,
+106
+],
+"race_rates": [
+100,
+100,
+105,
+95
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 1 row 26"
+},
+{
+"id": "job1-cl28",
+"job": 1,
+"class_level": 28,
+"points": 9000,
+"hp_rate": 140,
+"stat_rates": [
+159,
+108,
+253,
+97,
+120,
+100,
+80,
+110
+],
+"race_rates": [
+100,
+100,
+105,
+95
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 1 row 27"
+},
+{
+"id": "job1-cl29",
+"job": 1,
+"class_level": 29,
+"points": 9500,
+"hp_rate": 140,
+"stat_rates": [
+166,
+108,
+254,
+97,
+120,
+100,
+80,
+110
+],
+"race_rates": [
+100,
+100,
+105,
+95
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 1 row 28"
+},
+{
+"id": "job1-cl30",
+"job": 1,
+"class_level": 30,
+"points": 10000,
+"hp_rate": 140,
+"stat_rates": [
+166,
+110,
+254,
+100,
+120,
+100,
+80,
+115
+],
+"race_rates": [
+100,
+100,
+105,
+95
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 1 row 29"
 },
 {
 "id": "job2-cl1",
 "job": 2,
 "class_level": 1,
+"points": 0,
+"hp_rate": 70,
+"stat_rates": [
+80,
+60,
+50,
+60,
+100,
+120,
+100,
+120
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 0,
 "hp_rate": 70,
 "stat_rates": [
@@ -513,13 +1554,34 @@
 110,
 95,
 100
-],
-"source": "PlyLevelParamData.ynr class table 2 row 0"
+]
+},
+"source": "AOTI PlyLevelParamData.ynr class table 2 row 0 (beta: its own row 0)"
 },
 {
 "id": "job2-cl2",
 "job": 2,
 "class_level": 2,
+"points": 250,
+"hp_rate": 70,
+"stat_rates": [
+80,
+65,
+50,
+60,
+100,
+120,
+103,
+123
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 250,
 "hp_rate": 70,
 "stat_rates": [
@@ -537,13 +1599,34 @@
 110,
 95,
 100
-],
-"source": "PlyLevelParamData.ynr class table 2 row 1"
+]
+},
+"source": "AOTI PlyLevelParamData.ynr class table 2 row 1 (beta: its own row 1)"
 },
 {
 "id": "job2-cl3",
 "job": 2,
 "class_level": 3,
+"points": 500,
+"hp_rate": 70,
+"stat_rates": [
+80,
+65,
+50,
+60,
+100,
+120,
+106,
+127
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 500,
 "hp_rate": 70,
 "stat_rates": [
@@ -561,13 +1644,34 @@
 110,
 95,
 100
-],
-"source": "PlyLevelParamData.ynr class table 2 row 2"
+]
+},
+"source": "AOTI PlyLevelParamData.ynr class table 2 row 2 (beta: its own row 2)"
 },
 {
 "id": "job2-cl4",
 "job": 2,
 "class_level": 4,
+"points": 750,
+"hp_rate": 70,
+"stat_rates": [
+80,
+70,
+50,
+60,
+100,
+120,
+109,
+130
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 750,
 "hp_rate": 70,
 "stat_rates": [
@@ -585,13 +1689,34 @@
 110,
 95,
 100
-],
-"source": "PlyLevelParamData.ynr class table 2 row 3"
+]
+},
+"source": "AOTI PlyLevelParamData.ynr class table 2 row 3 (beta: its own row 3)"
 },
 {
 "id": "job2-cl5",
 "job": 2,
 "class_level": 5,
+"points": 1000,
+"hp_rate": 70,
+"stat_rates": [
+80,
+70,
+50,
+60,
+100,
+120,
+112,
+133
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 1000,
 "hp_rate": 70,
 "stat_rates": [
@@ -609,13 +1734,34 @@
 110,
 95,
 100
-],
-"source": "PlyLevelParamData.ynr class table 2 row 4"
+]
+},
+"source": "AOTI PlyLevelParamData.ynr class table 2 row 4 (beta: its own row 4)"
 },
 {
 "id": "job2-cl6",
 "job": 2,
 "class_level": 6,
+"points": 1250,
+"hp_rate": 70,
+"stat_rates": [
+80,
+75,
+50,
+60,
+100,
+120,
+115,
+137
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 1250,
 "hp_rate": 70,
 "stat_rates": [
@@ -633,13 +1779,34 @@
 110,
 95,
 100
-],
-"source": "PlyLevelParamData.ynr class table 2 row 5"
+]
+},
+"source": "AOTI PlyLevelParamData.ynr class table 2 row 5 (beta: its own row 5)"
 },
 {
 "id": "job2-cl7",
 "job": 2,
 "class_level": 7,
+"points": 1500,
+"hp_rate": 70,
+"stat_rates": [
+80,
+75,
+50,
+60,
+100,
+120,
+118,
+140
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 1500,
 "hp_rate": 70,
 "stat_rates": [
@@ -657,13 +1824,34 @@
 110,
 95,
 100
-],
-"source": "PlyLevelParamData.ynr class table 2 row 6"
+]
+},
+"source": "AOTI PlyLevelParamData.ynr class table 2 row 6 (beta: its own row 6)"
 },
 {
 "id": "job2-cl8",
 "job": 2,
 "class_level": 8,
+"points": 1750,
+"hp_rate": 70,
+"stat_rates": [
+80,
+80,
+50,
+60,
+100,
+120,
+121,
+143
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 1750,
 "hp_rate": 70,
 "stat_rates": [
@@ -681,13 +1869,34 @@
 110,
 95,
 100
-],
-"source": "PlyLevelParamData.ynr class table 2 row 7"
+]
+},
+"source": "AOTI PlyLevelParamData.ynr class table 2 row 7 (beta: its own row 7)"
 },
 {
 "id": "job2-cl9",
 "job": 2,
 "class_level": 9,
+"points": 2000,
+"hp_rate": 70,
+"stat_rates": [
+80,
+80,
+50,
+60,
+100,
+120,
+124,
+147
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 2000,
 "hp_rate": 70,
 "stat_rates": [
@@ -705,13 +1914,34 @@
 110,
 95,
 100
-],
-"source": "PlyLevelParamData.ynr class table 2 row 8"
+]
+},
+"source": "AOTI PlyLevelParamData.ynr class table 2 row 8 (beta: its own row 8)"
 },
 {
 "id": "job2-cl10",
 "job": 2,
 "class_level": 10,
+"points": 2250,
+"hp_rate": 70,
+"stat_rates": [
+80,
+82,
+50,
+60,
+100,
+120,
+127,
+150
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 2250,
 "hp_rate": 70,
 "stat_rates": [
@@ -729,8 +1959,509 @@
 110,
 95,
 100
+]
+},
+"source": "AOTI PlyLevelParamData.ynr class table 2 row 9 (beta: its own row 9)"
+},
+{
+"id": "job2-cl11",
+"job": 2,
+"class_level": 11,
+"points": 2500,
+"hp_rate": 90,
+"stat_rates": [
+90,
+82,
+50,
+60,
+100,
+120,
+130,
+150
 ],
-"source": "PlyLevelParamData.ynr class table 2 row 9"
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 2 row 10"
+},
+{
+"id": "job2-cl12",
+"job": 2,
+"class_level": 12,
+"points": 2800,
+"hp_rate": 90,
+"stat_rates": [
+90,
+84,
+50,
+63,
+100,
+120,
+130,
+152
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 2 row 11"
+},
+{
+"id": "job2-cl13",
+"job": 2,
+"class_level": 13,
+"points": 3100,
+"hp_rate": 90,
+"stat_rates": [
+90,
+84,
+50,
+66,
+100,
+120,
+134,
+152
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 2 row 12"
+},
+{
+"id": "job2-cl14",
+"job": 2,
+"class_level": 14,
+"points": 3400,
+"hp_rate": 90,
+"stat_rates": [
+90,
+86,
+50,
+69,
+100,
+120,
+134,
+154
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 2 row 13"
+},
+{
+"id": "job2-cl15",
+"job": 2,
+"class_level": 15,
+"points": 3700,
+"hp_rate": 90,
+"stat_rates": [
+90,
+86,
+50,
+69,
+100,
+120,
+138,
+154
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 2 row 14"
+},
+{
+"id": "job2-cl16",
+"job": 2,
+"class_level": 16,
+"points": 4000,
+"hp_rate": 90,
+"stat_rates": [
+90,
+88,
+50,
+72,
+100,
+120,
+138,
+156
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 2 row 15"
+},
+{
+"id": "job2-cl17",
+"job": 2,
+"class_level": 17,
+"points": 4300,
+"hp_rate": 90,
+"stat_rates": [
+90,
+88,
+50,
+72,
+100,
+120,
+143,
+156
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 2 row 16"
+},
+{
+"id": "job2-cl18",
+"job": 2,
+"class_level": 18,
+"points": 4600,
+"hp_rate": 90,
+"stat_rates": [
+90,
+90,
+50,
+75,
+100,
+120,
+143,
+158
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 2 row 17"
+},
+{
+"id": "job2-cl19",
+"job": 2,
+"class_level": 19,
+"points": 4900,
+"hp_rate": 90,
+"stat_rates": [
+90,
+90,
+50,
+75,
+100,
+120,
+148,
+158
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 2 row 18"
+},
+{
+"id": "job2-cl20",
+"job": 2,
+"class_level": 20,
+"points": 5200,
+"hp_rate": 90,
+"stat_rates": [
+90,
+92,
+50,
+78,
+100,
+120,
+148,
+161
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 2 row 19"
+},
+{
+"id": "job2-cl21",
+"job": 2,
+"class_level": 21,
+"points": 5500,
+"hp_rate": 120,
+"stat_rates": [
+100,
+92,
+50,
+78,
+100,
+120,
+153,
+161
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 2 row 20"
+},
+{
+"id": "job2-cl22",
+"job": 2,
+"class_level": 22,
+"points": 6000,
+"hp_rate": 120,
+"stat_rates": [
+100,
+94,
+50,
+81,
+100,
+120,
+153,
+163
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 2 row 21"
+},
+{
+"id": "job2-cl23",
+"job": 2,
+"class_level": 23,
+"points": 6500,
+"hp_rate": 120,
+"stat_rates": [
+100,
+94,
+50,
+81,
+100,
+120,
+158,
+163
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 2 row 22"
+},
+{
+"id": "job2-cl24",
+"job": 2,
+"class_level": 24,
+"points": 7000,
+"hp_rate": 120,
+"stat_rates": [
+100,
+96,
+50,
+84,
+100,
+120,
+158,
+165
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 2 row 23"
+},
+{
+"id": "job2-cl25",
+"job": 2,
+"class_level": 25,
+"points": 7500,
+"hp_rate": 120,
+"stat_rates": [
+100,
+96,
+50,
+84,
+100,
+120,
+162,
+165
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 2 row 24"
+},
+{
+"id": "job2-cl26",
+"job": 2,
+"class_level": 26,
+"points": 8000,
+"hp_rate": 120,
+"stat_rates": [
+100,
+98,
+50,
+87,
+100,
+120,
+162,
+167
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 2 row 25"
+},
+{
+"id": "job2-cl27",
+"job": 2,
+"class_level": 27,
+"points": 8500,
+"hp_rate": 120,
+"stat_rates": [
+100,
+98,
+50,
+87,
+100,
+120,
+167,
+167
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 2 row 26"
+},
+{
+"id": "job2-cl28",
+"job": 2,
+"class_level": 28,
+"points": 9000,
+"hp_rate": 120,
+"stat_rates": [
+100,
+100,
+50,
+90,
+100,
+120,
+167,
+169
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 2 row 27"
+},
+{
+"id": "job2-cl29",
+"job": 2,
+"class_level": 29,
+"points": 9500,
+"hp_rate": 120,
+"stat_rates": [
+100,
+100,
+50,
+90,
+100,
+120,
+172,
+169
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 2 row 28"
+},
+{
+"id": "job2-cl30",
+"job": 2,
+"class_level": 30,
+"points": 10000,
+"hp_rate": 120,
+"stat_rates": [
+100,
+105,
+50,
+94,
+100,
+120,
+172,
+172
+],
+"race_rates": [
+100,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 2 row 29"
 },
 {
 "id": "job3-cl1",
@@ -754,7 +2485,8 @@
 110,
 105
 ],
-"source": "PlyLevelParamData.ynr class table 3 row 0"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 3 row 0"
 },
 {
 "id": "job3-cl2",
@@ -778,7 +2510,8 @@
 110,
 105
 ],
-"source": "PlyLevelParamData.ynr class table 3 row 1"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 3 row 1"
 },
 {
 "id": "job3-cl3",
@@ -802,7 +2535,8 @@
 110,
 105
 ],
-"source": "PlyLevelParamData.ynr class table 3 row 2"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 3 row 2"
 },
 {
 "id": "job3-cl4",
@@ -826,7 +2560,8 @@
 110,
 105
 ],
-"source": "PlyLevelParamData.ynr class table 3 row 3"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 3 row 3"
 },
 {
 "id": "job3-cl5",
@@ -850,7 +2585,8 @@
 110,
 105
 ],
-"source": "PlyLevelParamData.ynr class table 3 row 4"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 3 row 4"
 },
 {
 "id": "job3-cl6",
@@ -874,7 +2610,8 @@
 110,
 105
 ],
-"source": "PlyLevelParamData.ynr class table 3 row 5"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 3 row 5"
 },
 {
 "id": "job3-cl7",
@@ -898,7 +2635,8 @@
 110,
 105
 ],
-"source": "PlyLevelParamData.ynr class table 3 row 6"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 3 row 6"
 },
 {
 "id": "job3-cl8",
@@ -922,7 +2660,8 @@
 110,
 105
 ],
-"source": "PlyLevelParamData.ynr class table 3 row 7"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 3 row 7"
 },
 {
 "id": "job3-cl9",
@@ -946,7 +2685,8 @@
 110,
 105
 ],
-"source": "PlyLevelParamData.ynr class table 3 row 8"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 3 row 8"
 },
 {
 "id": "job3-cl10",
@@ -970,7 +2710,508 @@
 110,
 105
 ],
-"source": "PlyLevelParamData.ynr class table 3 row 9"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 3 row 9"
+},
+{
+"id": "job3-cl11",
+"job": 3,
+"class_level": 11,
+"points": 2500,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 3 row 10"
+},
+{
+"id": "job3-cl12",
+"job": 3,
+"class_level": 12,
+"points": 2800,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 3 row 11"
+},
+{
+"id": "job3-cl13",
+"job": 3,
+"class_level": 13,
+"points": 3100,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 3 row 12"
+},
+{
+"id": "job3-cl14",
+"job": 3,
+"class_level": 14,
+"points": 3400,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 3 row 13"
+},
+{
+"id": "job3-cl15",
+"job": 3,
+"class_level": 15,
+"points": 3700,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 3 row 14"
+},
+{
+"id": "job3-cl16",
+"job": 3,
+"class_level": 16,
+"points": 4000,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 3 row 15"
+},
+{
+"id": "job3-cl17",
+"job": 3,
+"class_level": 17,
+"points": 4300,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 3 row 16"
+},
+{
+"id": "job3-cl18",
+"job": 3,
+"class_level": 18,
+"points": 4600,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 3 row 17"
+},
+{
+"id": "job3-cl19",
+"job": 3,
+"class_level": 19,
+"points": 4900,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 3 row 18"
+},
+{
+"id": "job3-cl20",
+"job": 3,
+"class_level": 20,
+"points": 5200,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 3 row 19"
+},
+{
+"id": "job3-cl21",
+"job": 3,
+"class_level": 21,
+"points": 5500,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 3 row 20"
+},
+{
+"id": "job3-cl22",
+"job": 3,
+"class_level": 22,
+"points": 6000,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 3 row 21"
+},
+{
+"id": "job3-cl23",
+"job": 3,
+"class_level": 23,
+"points": 6500,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 3 row 22"
+},
+{
+"id": "job3-cl24",
+"job": 3,
+"class_level": 24,
+"points": 7000,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 3 row 23"
+},
+{
+"id": "job3-cl25",
+"job": 3,
+"class_level": 25,
+"points": 7500,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 3 row 24"
+},
+{
+"id": "job3-cl26",
+"job": 3,
+"class_level": 26,
+"points": 8000,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 3 row 25"
+},
+{
+"id": "job3-cl27",
+"job": 3,
+"class_level": 27,
+"points": 8500,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 3 row 26"
+},
+{
+"id": "job3-cl28",
+"job": 3,
+"class_level": 28,
+"points": 9000,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 3 row 27"
+},
+{
+"id": "job3-cl29",
+"job": 3,
+"class_level": 29,
+"points": 9500,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 3 row 28"
+},
+{
+"id": "job3-cl30",
+"job": 3,
+"class_level": 30,
+"points": 10000,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 3 row 29"
 },
 {
 "id": "job4-cl1",
@@ -994,7 +3235,8 @@
 110,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 4 row 0"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 4 row 0"
 },
 {
 "id": "job4-cl2",
@@ -1018,7 +3260,8 @@
 110,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 4 row 1"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 4 row 1"
 },
 {
 "id": "job4-cl3",
@@ -1042,7 +3285,8 @@
 110,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 4 row 2"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 4 row 2"
 },
 {
 "id": "job4-cl4",
@@ -1066,7 +3310,8 @@
 110,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 4 row 3"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 4 row 3"
 },
 {
 "id": "job4-cl5",
@@ -1090,7 +3335,8 @@
 110,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 4 row 4"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 4 row 4"
 },
 {
 "id": "job4-cl6",
@@ -1114,7 +3360,8 @@
 110,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 4 row 5"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 4 row 5"
 },
 {
 "id": "job4-cl7",
@@ -1138,7 +3385,8 @@
 110,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 4 row 6"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 4 row 6"
 },
 {
 "id": "job4-cl8",
@@ -1162,7 +3410,8 @@
 110,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 4 row 7"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 4 row 7"
 },
 {
 "id": "job4-cl9",
@@ -1186,7 +3435,8 @@
 110,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 4 row 8"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 4 row 8"
 },
 {
 "id": "job4-cl10",
@@ -1210,7 +3460,508 @@
 110,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 4 row 9"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 4 row 9"
+},
+{
+"id": "job4-cl11",
+"job": 4,
+"class_level": 11,
+"points": 2500,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 4 row 10"
+},
+{
+"id": "job4-cl12",
+"job": 4,
+"class_level": 12,
+"points": 2800,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 4 row 11"
+},
+{
+"id": "job4-cl13",
+"job": 4,
+"class_level": 13,
+"points": 3100,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 4 row 12"
+},
+{
+"id": "job4-cl14",
+"job": 4,
+"class_level": 14,
+"points": 3400,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 4 row 13"
+},
+{
+"id": "job4-cl15",
+"job": 4,
+"class_level": 15,
+"points": 3700,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 4 row 14"
+},
+{
+"id": "job4-cl16",
+"job": 4,
+"class_level": 16,
+"points": 4000,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 4 row 15"
+},
+{
+"id": "job4-cl17",
+"job": 4,
+"class_level": 17,
+"points": 4300,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 4 row 16"
+},
+{
+"id": "job4-cl18",
+"job": 4,
+"class_level": 18,
+"points": 4600,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 4 row 17"
+},
+{
+"id": "job4-cl19",
+"job": 4,
+"class_level": 19,
+"points": 4900,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 4 row 18"
+},
+{
+"id": "job4-cl20",
+"job": 4,
+"class_level": 20,
+"points": 5200,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 4 row 19"
+},
+{
+"id": "job4-cl21",
+"job": 4,
+"class_level": 21,
+"points": 5500,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 4 row 20"
+},
+{
+"id": "job4-cl22",
+"job": 4,
+"class_level": 22,
+"points": 6000,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 4 row 21"
+},
+{
+"id": "job4-cl23",
+"job": 4,
+"class_level": 23,
+"points": 6500,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 4 row 22"
+},
+{
+"id": "job4-cl24",
+"job": 4,
+"class_level": 24,
+"points": 7000,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 4 row 23"
+},
+{
+"id": "job4-cl25",
+"job": 4,
+"class_level": 25,
+"points": 7500,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 4 row 24"
+},
+{
+"id": "job4-cl26",
+"job": 4,
+"class_level": 26,
+"points": 8000,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 4 row 25"
+},
+{
+"id": "job4-cl27",
+"job": 4,
+"class_level": 27,
+"points": 8500,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 4 row 26"
+},
+{
+"id": "job4-cl28",
+"job": 4,
+"class_level": 28,
+"points": 9000,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 4 row 27"
+},
+{
+"id": "job4-cl29",
+"job": 4,
+"class_level": 29,
+"points": 9500,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 4 row 28"
+},
+{
+"id": "job4-cl30",
+"job": 4,
+"class_level": 30,
+"points": 10000,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 4 row 29"
 },
 {
 "id": "job5-cl1",
@@ -1234,7 +3985,8 @@
 95,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 5 row 0"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 5 row 0"
 },
 {
 "id": "job5-cl2",
@@ -1258,7 +4010,8 @@
 95,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 5 row 1"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 5 row 1"
 },
 {
 "id": "job5-cl3",
@@ -1282,7 +4035,8 @@
 95,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 5 row 2"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 5 row 2"
 },
 {
 "id": "job5-cl4",
@@ -1306,7 +4060,8 @@
 95,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 5 row 3"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 5 row 3"
 },
 {
 "id": "job5-cl5",
@@ -1330,7 +4085,8 @@
 95,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 5 row 4"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 5 row 4"
 },
 {
 "id": "job5-cl6",
@@ -1354,7 +4110,8 @@
 95,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 5 row 5"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 5 row 5"
 },
 {
 "id": "job5-cl7",
@@ -1378,7 +4135,8 @@
 95,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 5 row 6"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 5 row 6"
 },
 {
 "id": "job5-cl8",
@@ -1402,7 +4160,8 @@
 95,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 5 row 7"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 5 row 7"
 },
 {
 "id": "job5-cl9",
@@ -1426,7 +4185,8 @@
 95,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 5 row 8"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 5 row 8"
 },
 {
 "id": "job5-cl10",
@@ -1450,7 +4210,508 @@
 95,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 5 row 9"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 5 row 9"
+},
+{
+"id": "job5-cl11",
+"job": 5,
+"class_level": 11,
+"points": 2500,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 5 row 10"
+},
+{
+"id": "job5-cl12",
+"job": 5,
+"class_level": 12,
+"points": 2800,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 5 row 11"
+},
+{
+"id": "job5-cl13",
+"job": 5,
+"class_level": 13,
+"points": 3100,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 5 row 12"
+},
+{
+"id": "job5-cl14",
+"job": 5,
+"class_level": 14,
+"points": 3400,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 5 row 13"
+},
+{
+"id": "job5-cl15",
+"job": 5,
+"class_level": 15,
+"points": 3700,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 5 row 14"
+},
+{
+"id": "job5-cl16",
+"job": 5,
+"class_level": 16,
+"points": 4000,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 5 row 15"
+},
+{
+"id": "job5-cl17",
+"job": 5,
+"class_level": 17,
+"points": 4300,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 5 row 16"
+},
+{
+"id": "job5-cl18",
+"job": 5,
+"class_level": 18,
+"points": 4600,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 5 row 17"
+},
+{
+"id": "job5-cl19",
+"job": 5,
+"class_level": 19,
+"points": 4900,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 5 row 18"
+},
+{
+"id": "job5-cl20",
+"job": 5,
+"class_level": 20,
+"points": 5200,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 5 row 19"
+},
+{
+"id": "job5-cl21",
+"job": 5,
+"class_level": 21,
+"points": 5500,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 5 row 20"
+},
+{
+"id": "job5-cl22",
+"job": 5,
+"class_level": 22,
+"points": 6000,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 5 row 21"
+},
+{
+"id": "job5-cl23",
+"job": 5,
+"class_level": 23,
+"points": 6500,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 5 row 22"
+},
+{
+"id": "job5-cl24",
+"job": 5,
+"class_level": 24,
+"points": 7000,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 5 row 23"
+},
+{
+"id": "job5-cl25",
+"job": 5,
+"class_level": 25,
+"points": 7500,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 5 row 24"
+},
+{
+"id": "job5-cl26",
+"job": 5,
+"class_level": 26,
+"points": 8000,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 5 row 25"
+},
+{
+"id": "job5-cl27",
+"job": 5,
+"class_level": 27,
+"points": 8500,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 5 row 26"
+},
+{
+"id": "job5-cl28",
+"job": 5,
+"class_level": 28,
+"points": 9000,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 5 row 27"
+},
+{
+"id": "job5-cl29",
+"job": 5,
+"class_level": 29,
+"points": 9500,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 5 row 28"
+},
+{
+"id": "job5-cl30",
+"job": 5,
+"class_level": 30,
+"points": 10000,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 5 row 29"
 },
 {
 "id": "job6-cl1",
@@ -1474,7 +4735,8 @@
 110,
 105
 ],
-"source": "PlyLevelParamData.ynr class table 6 row 0"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 6 row 0"
 },
 {
 "id": "job6-cl2",
@@ -1498,7 +4760,8 @@
 110,
 105
 ],
-"source": "PlyLevelParamData.ynr class table 6 row 1"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 6 row 1"
 },
 {
 "id": "job6-cl3",
@@ -1522,7 +4785,8 @@
 110,
 105
 ],
-"source": "PlyLevelParamData.ynr class table 6 row 2"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 6 row 2"
 },
 {
 "id": "job6-cl4",
@@ -1546,7 +4810,8 @@
 110,
 105
 ],
-"source": "PlyLevelParamData.ynr class table 6 row 3"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 6 row 3"
 },
 {
 "id": "job6-cl5",
@@ -1570,7 +4835,8 @@
 110,
 105
 ],
-"source": "PlyLevelParamData.ynr class table 6 row 4"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 6 row 4"
 },
 {
 "id": "job6-cl6",
@@ -1594,7 +4860,8 @@
 110,
 105
 ],
-"source": "PlyLevelParamData.ynr class table 6 row 5"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 6 row 5"
 },
 {
 "id": "job6-cl7",
@@ -1618,7 +4885,8 @@
 110,
 105
 ],
-"source": "PlyLevelParamData.ynr class table 6 row 6"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 6 row 6"
 },
 {
 "id": "job6-cl8",
@@ -1642,7 +4910,8 @@
 110,
 105
 ],
-"source": "PlyLevelParamData.ynr class table 6 row 7"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 6 row 7"
 },
 {
 "id": "job6-cl9",
@@ -1666,7 +4935,8 @@
 110,
 105
 ],
-"source": "PlyLevelParamData.ynr class table 6 row 8"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 6 row 8"
 },
 {
 "id": "job6-cl10",
@@ -1690,7 +4960,508 @@
 110,
 105
 ],
-"source": "PlyLevelParamData.ynr class table 6 row 9"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 6 row 9"
+},
+{
+"id": "job6-cl11",
+"job": 6,
+"class_level": 11,
+"points": 2500,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 6 row 10"
+},
+{
+"id": "job6-cl12",
+"job": 6,
+"class_level": 12,
+"points": 2800,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 6 row 11"
+},
+{
+"id": "job6-cl13",
+"job": 6,
+"class_level": 13,
+"points": 3100,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 6 row 12"
+},
+{
+"id": "job6-cl14",
+"job": 6,
+"class_level": 14,
+"points": 3400,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 6 row 13"
+},
+{
+"id": "job6-cl15",
+"job": 6,
+"class_level": 15,
+"points": 3700,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 6 row 14"
+},
+{
+"id": "job6-cl16",
+"job": 6,
+"class_level": 16,
+"points": 4000,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 6 row 15"
+},
+{
+"id": "job6-cl17",
+"job": 6,
+"class_level": 17,
+"points": 4300,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 6 row 16"
+},
+{
+"id": "job6-cl18",
+"job": 6,
+"class_level": 18,
+"points": 4600,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 6 row 17"
+},
+{
+"id": "job6-cl19",
+"job": 6,
+"class_level": 19,
+"points": 4900,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 6 row 18"
+},
+{
+"id": "job6-cl20",
+"job": 6,
+"class_level": 20,
+"points": 5200,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 6 row 19"
+},
+{
+"id": "job6-cl21",
+"job": 6,
+"class_level": 21,
+"points": 5500,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 6 row 20"
+},
+{
+"id": "job6-cl22",
+"job": 6,
+"class_level": 22,
+"points": 6000,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 6 row 21"
+},
+{
+"id": "job6-cl23",
+"job": 6,
+"class_level": 23,
+"points": 6500,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 6 row 22"
+},
+{
+"id": "job6-cl24",
+"job": 6,
+"class_level": 24,
+"points": 7000,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 6 row 23"
+},
+{
+"id": "job6-cl25",
+"job": 6,
+"class_level": 25,
+"points": 7500,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 6 row 24"
+},
+{
+"id": "job6-cl26",
+"job": 6,
+"class_level": 26,
+"points": 8000,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 6 row 25"
+},
+{
+"id": "job6-cl27",
+"job": 6,
+"class_level": 27,
+"points": 8500,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 6 row 26"
+},
+{
+"id": "job6-cl28",
+"job": 6,
+"class_level": 28,
+"points": 9000,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 6 row 27"
+},
+{
+"id": "job6-cl29",
+"job": 6,
+"class_level": 29,
+"points": 9500,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 6 row 28"
+},
+{
+"id": "job6-cl30",
+"job": 6,
+"class_level": 30,
+"points": 10000,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 6 row 29"
 },
 {
 "id": "job7-cl1",
@@ -1714,7 +5485,8 @@
 110,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 7 row 0"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 7 row 0"
 },
 {
 "id": "job7-cl2",
@@ -1738,7 +5510,8 @@
 110,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 7 row 1"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 7 row 1"
 },
 {
 "id": "job7-cl3",
@@ -1762,7 +5535,8 @@
 110,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 7 row 2"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 7 row 2"
 },
 {
 "id": "job7-cl4",
@@ -1786,7 +5560,8 @@
 110,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 7 row 3"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 7 row 3"
 },
 {
 "id": "job7-cl5",
@@ -1810,7 +5585,8 @@
 110,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 7 row 4"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 7 row 4"
 },
 {
 "id": "job7-cl6",
@@ -1834,7 +5610,8 @@
 110,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 7 row 5"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 7 row 5"
 },
 {
 "id": "job7-cl7",
@@ -1858,7 +5635,8 @@
 110,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 7 row 6"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 7 row 6"
 },
 {
 "id": "job7-cl8",
@@ -1882,7 +5660,8 @@
 110,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 7 row 7"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 7 row 7"
 },
 {
 "id": "job7-cl9",
@@ -1906,7 +5685,8 @@
 110,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 7 row 8"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 7 row 8"
 },
 {
 "id": "job7-cl10",
@@ -1930,7 +5710,508 @@
 110,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 7 row 9"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 7 row 9"
+},
+{
+"id": "job7-cl11",
+"job": 7,
+"class_level": 11,
+"points": 2500,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 7 row 10"
+},
+{
+"id": "job7-cl12",
+"job": 7,
+"class_level": 12,
+"points": 2800,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 7 row 11"
+},
+{
+"id": "job7-cl13",
+"job": 7,
+"class_level": 13,
+"points": 3100,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 7 row 12"
+},
+{
+"id": "job7-cl14",
+"job": 7,
+"class_level": 14,
+"points": 3400,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 7 row 13"
+},
+{
+"id": "job7-cl15",
+"job": 7,
+"class_level": 15,
+"points": 3700,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 7 row 14"
+},
+{
+"id": "job7-cl16",
+"job": 7,
+"class_level": 16,
+"points": 4000,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 7 row 15"
+},
+{
+"id": "job7-cl17",
+"job": 7,
+"class_level": 17,
+"points": 4300,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 7 row 16"
+},
+{
+"id": "job7-cl18",
+"job": 7,
+"class_level": 18,
+"points": 4600,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 7 row 17"
+},
+{
+"id": "job7-cl19",
+"job": 7,
+"class_level": 19,
+"points": 4900,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 7 row 18"
+},
+{
+"id": "job7-cl20",
+"job": 7,
+"class_level": 20,
+"points": 5200,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 7 row 19"
+},
+{
+"id": "job7-cl21",
+"job": 7,
+"class_level": 21,
+"points": 5500,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 7 row 20"
+},
+{
+"id": "job7-cl22",
+"job": 7,
+"class_level": 22,
+"points": 6000,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 7 row 21"
+},
+{
+"id": "job7-cl23",
+"job": 7,
+"class_level": 23,
+"points": 6500,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 7 row 22"
+},
+{
+"id": "job7-cl24",
+"job": 7,
+"class_level": 24,
+"points": 7000,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 7 row 23"
+},
+{
+"id": "job7-cl25",
+"job": 7,
+"class_level": 25,
+"points": 7500,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 7 row 24"
+},
+{
+"id": "job7-cl26",
+"job": 7,
+"class_level": 26,
+"points": 8000,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 7 row 25"
+},
+{
+"id": "job7-cl27",
+"job": 7,
+"class_level": 27,
+"points": 8500,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 7 row 26"
+},
+{
+"id": "job7-cl28",
+"job": 7,
+"class_level": 28,
+"points": 9000,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 7 row 27"
+},
+{
+"id": "job7-cl29",
+"job": 7,
+"class_level": 29,
+"points": 9500,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 7 row 28"
+},
+{
+"id": "job7-cl30",
+"job": 7,
+"class_level": 30,
+"points": 10000,
+"hp_rate": 100,
+"stat_rates": [
+140,
+120,
+140,
+100,
+120,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+100,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 7 row 29"
 },
 {
 "id": "job8-cl1",
@@ -1954,7 +6235,8 @@
 95,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 8 row 0"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 8 row 0"
 },
 {
 "id": "job8-cl2",
@@ -1978,7 +6260,8 @@
 95,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 8 row 1"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 8 row 1"
 },
 {
 "id": "job8-cl3",
@@ -2002,7 +6285,8 @@
 95,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 8 row 2"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 8 row 2"
 },
 {
 "id": "job8-cl4",
@@ -2026,7 +6310,8 @@
 95,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 8 row 3"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 8 row 3"
 },
 {
 "id": "job8-cl5",
@@ -2050,7 +6335,8 @@
 95,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 8 row 4"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 8 row 4"
 },
 {
 "id": "job8-cl6",
@@ -2074,7 +6360,8 @@
 95,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 8 row 5"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 8 row 5"
 },
 {
 "id": "job8-cl7",
@@ -2098,7 +6385,8 @@
 95,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 8 row 6"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 8 row 6"
 },
 {
 "id": "job8-cl8",
@@ -2122,7 +6410,8 @@
 95,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 8 row 7"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 8 row 7"
 },
 {
 "id": "job8-cl9",
@@ -2146,7 +6435,8 @@
 95,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 8 row 8"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 8 row 8"
 },
 {
 "id": "job8-cl10",
@@ -2170,12 +6460,533 @@
 95,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 8 row 9"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 8 row 9"
+},
+{
+"id": "job8-cl11",
+"job": 8,
+"class_level": 11,
+"points": 2500,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 8 row 10"
+},
+{
+"id": "job8-cl12",
+"job": 8,
+"class_level": 12,
+"points": 2800,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 8 row 11"
+},
+{
+"id": "job8-cl13",
+"job": 8,
+"class_level": 13,
+"points": 3100,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 8 row 12"
+},
+{
+"id": "job8-cl14",
+"job": 8,
+"class_level": 14,
+"points": 3400,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 8 row 13"
+},
+{
+"id": "job8-cl15",
+"job": 8,
+"class_level": 15,
+"points": 3700,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 8 row 14"
+},
+{
+"id": "job8-cl16",
+"job": 8,
+"class_level": 16,
+"points": 4000,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 8 row 15"
+},
+{
+"id": "job8-cl17",
+"job": 8,
+"class_level": 17,
+"points": 4300,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 8 row 16"
+},
+{
+"id": "job8-cl18",
+"job": 8,
+"class_level": 18,
+"points": 4600,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 8 row 17"
+},
+{
+"id": "job8-cl19",
+"job": 8,
+"class_level": 19,
+"points": 4900,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 8 row 18"
+},
+{
+"id": "job8-cl20",
+"job": 8,
+"class_level": 20,
+"points": 5200,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 8 row 19"
+},
+{
+"id": "job8-cl21",
+"job": 8,
+"class_level": 21,
+"points": 5500,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 8 row 20"
+},
+{
+"id": "job8-cl22",
+"job": 8,
+"class_level": 22,
+"points": 6000,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 8 row 21"
+},
+{
+"id": "job8-cl23",
+"job": 8,
+"class_level": 23,
+"points": 6500,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 8 row 22"
+},
+{
+"id": "job8-cl24",
+"job": 8,
+"class_level": 24,
+"points": 7000,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 8 row 23"
+},
+{
+"id": "job8-cl25",
+"job": 8,
+"class_level": 25,
+"points": 7500,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 8 row 24"
+},
+{
+"id": "job8-cl26",
+"job": 8,
+"class_level": 26,
+"points": 8000,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 8 row 25"
+},
+{
+"id": "job8-cl27",
+"job": 8,
+"class_level": 27,
+"points": 8500,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 8 row 26"
+},
+{
+"id": "job8-cl28",
+"job": 8,
+"class_level": 28,
+"points": 9000,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 8 row 27"
+},
+{
+"id": "job8-cl29",
+"job": 8,
+"class_level": 29,
+"points": 9500,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 8 row 28"
+},
+{
+"id": "job8-cl30",
+"job": 8,
+"class_level": 30,
+"points": 10000,
+"hp_rate": 60,
+"stat_rates": [
+100,
+100,
+80,
+80,
+100,
+100,
+140,
+140
+],
+"race_rates": [
+105,
+110,
+95,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 8 row 29"
 },
 {
 "id": "job9-cl1",
 "job": 9,
 "class_level": 1,
+"points": 0,
+"hp_rate": 60,
+"stat_rates": [
+80,
+80,
+100,
+100,
+100,
+200,
+80,
+80
+],
+"race_rates": [
+105,
+110,
+100,
+105
+],
+"in_beta": true,
+"beta": {
 "points": 0,
 "hp_rate": 60,
 "stat_rates": [
@@ -2193,13 +7004,34 @@
 110,
 100,
 105
-],
-"source": "PlyLevelParamData.ynr class table 9 row 0"
+]
+},
+"source": "AOTI PlyLevelParamData.ynr class table 9 row 0 (beta: its own row 0)"
 },
 {
 "id": "job9-cl2",
 "job": 9,
 "class_level": 2,
+"points": 250,
+"hp_rate": 60,
+"stat_rates": [
+80,
+80,
+100,
+100,
+100,
+200,
+80,
+80
+],
+"race_rates": [
+105,
+110,
+100,
+105
+],
+"in_beta": true,
+"beta": {
 "points": 250,
 "hp_rate": 60,
 "stat_rates": [
@@ -2217,13 +7049,34 @@
 110,
 100,
 105
-],
-"source": "PlyLevelParamData.ynr class table 9 row 1"
+]
+},
+"source": "AOTI PlyLevelParamData.ynr class table 9 row 1 (beta: its own row 1)"
 },
 {
 "id": "job9-cl3",
 "job": 9,
 "class_level": 3,
+"points": 500,
+"hp_rate": 60,
+"stat_rates": [
+80,
+80,
+100,
+100,
+100,
+200,
+80,
+80
+],
+"race_rates": [
+105,
+110,
+100,
+105
+],
+"in_beta": true,
+"beta": {
 "points": 500,
 "hp_rate": 60,
 "stat_rates": [
@@ -2241,13 +7094,34 @@
 110,
 100,
 105
-],
-"source": "PlyLevelParamData.ynr class table 9 row 2"
+]
+},
+"source": "AOTI PlyLevelParamData.ynr class table 9 row 2 (beta: its own row 2)"
 },
 {
 "id": "job9-cl4",
 "job": 9,
 "class_level": 4,
+"points": 750,
+"hp_rate": 60,
+"stat_rates": [
+80,
+80,
+100,
+100,
+100,
+200,
+80,
+80
+],
+"race_rates": [
+105,
+110,
+100,
+105
+],
+"in_beta": true,
+"beta": {
 "points": 750,
 "hp_rate": 60,
 "stat_rates": [
@@ -2265,13 +7139,34 @@
 110,
 100,
 105
-],
-"source": "PlyLevelParamData.ynr class table 9 row 3"
+]
+},
+"source": "AOTI PlyLevelParamData.ynr class table 9 row 3 (beta: its own row 3)"
 },
 {
 "id": "job9-cl5",
 "job": 9,
 "class_level": 5,
+"points": 1000,
+"hp_rate": 60,
+"stat_rates": [
+80,
+80,
+100,
+100,
+100,
+200,
+80,
+80
+],
+"race_rates": [
+105,
+110,
+100,
+105
+],
+"in_beta": true,
+"beta": {
 "points": 1000,
 "hp_rate": 60,
 "stat_rates": [
@@ -2289,13 +7184,34 @@
 110,
 100,
 105
-],
-"source": "PlyLevelParamData.ynr class table 9 row 4"
+]
+},
+"source": "AOTI PlyLevelParamData.ynr class table 9 row 4 (beta: its own row 4)"
 },
 {
 "id": "job9-cl6",
 "job": 9,
 "class_level": 6,
+"points": 1250,
+"hp_rate": 60,
+"stat_rates": [
+80,
+80,
+100,
+100,
+100,
+200,
+80,
+80
+],
+"race_rates": [
+105,
+110,
+100,
+105
+],
+"in_beta": true,
+"beta": {
 "points": 1250,
 "hp_rate": 60,
 "stat_rates": [
@@ -2313,13 +7229,34 @@
 110,
 100,
 105
-],
-"source": "PlyLevelParamData.ynr class table 9 row 5"
+]
+},
+"source": "AOTI PlyLevelParamData.ynr class table 9 row 5 (beta: its own row 5)"
 },
 {
 "id": "job9-cl7",
 "job": 9,
 "class_level": 7,
+"points": 1500,
+"hp_rate": 60,
+"stat_rates": [
+80,
+80,
+100,
+100,
+100,
+200,
+80,
+80
+],
+"race_rates": [
+105,
+110,
+100,
+105
+],
+"in_beta": true,
+"beta": {
 "points": 1500,
 "hp_rate": 60,
 "stat_rates": [
@@ -2337,13 +7274,34 @@
 110,
 100,
 105
-],
-"source": "PlyLevelParamData.ynr class table 9 row 6"
+]
+},
+"source": "AOTI PlyLevelParamData.ynr class table 9 row 6 (beta: its own row 6)"
 },
 {
 "id": "job9-cl8",
 "job": 9,
 "class_level": 8,
+"points": 1750,
+"hp_rate": 60,
+"stat_rates": [
+80,
+80,
+100,
+100,
+100,
+200,
+80,
+80
+],
+"race_rates": [
+105,
+110,
+100,
+105
+],
+"in_beta": true,
+"beta": {
 "points": 1750,
 "hp_rate": 60,
 "stat_rates": [
@@ -2361,13 +7319,34 @@
 110,
 100,
 105
-],
-"source": "PlyLevelParamData.ynr class table 9 row 7"
+]
+},
+"source": "AOTI PlyLevelParamData.ynr class table 9 row 7 (beta: its own row 7)"
 },
 {
 "id": "job9-cl9",
 "job": 9,
 "class_level": 9,
+"points": 2000,
+"hp_rate": 60,
+"stat_rates": [
+80,
+80,
+100,
+100,
+100,
+200,
+80,
+80
+],
+"race_rates": [
+105,
+110,
+100,
+105
+],
+"in_beta": true,
+"beta": {
 "points": 2000,
 "hp_rate": 60,
 "stat_rates": [
@@ -2385,13 +7364,34 @@
 110,
 100,
 105
-],
-"source": "PlyLevelParamData.ynr class table 9 row 8"
+]
+},
+"source": "AOTI PlyLevelParamData.ynr class table 9 row 8 (beta: its own row 8)"
 },
 {
 "id": "job9-cl10",
 "job": 9,
 "class_level": 10,
+"points": 2250,
+"hp_rate": 60,
+"stat_rates": [
+80,
+80,
+100,
+100,
+100,
+200,
+80,
+80
+],
+"race_rates": [
+105,
+110,
+100,
+105
+],
+"in_beta": true,
+"beta": {
 "points": 2250,
 "hp_rate": 60,
 "stat_rates": [
@@ -2409,13 +7409,534 @@
 110,
 100,
 105
+]
+},
+"source": "AOTI PlyLevelParamData.ynr class table 9 row 9 (beta: its own row 9)"
+},
+{
+"id": "job9-cl11",
+"job": 9,
+"class_level": 11,
+"points": 2500,
+"hp_rate": 120,
+"stat_rates": [
+60,
+80,
+80,
+100,
+100,
+100,
+200,
+80
 ],
-"source": "PlyLevelParamData.ynr class table 9 row 9"
+"race_rates": [
+80,
+105,
+110,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 9 row 10"
+},
+{
+"id": "job9-cl12",
+"job": 9,
+"class_level": 12,
+"points": 2800,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 9 row 11"
+},
+{
+"id": "job9-cl13",
+"job": 9,
+"class_level": 13,
+"points": 3100,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 9 row 12"
+},
+{
+"id": "job9-cl14",
+"job": 9,
+"class_level": 14,
+"points": 3400,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 9 row 13"
+},
+{
+"id": "job9-cl15",
+"job": 9,
+"class_level": 15,
+"points": 3700,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 9 row 14"
+},
+{
+"id": "job9-cl16",
+"job": 9,
+"class_level": 16,
+"points": 4000,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 9 row 15"
+},
+{
+"id": "job9-cl17",
+"job": 9,
+"class_level": 17,
+"points": 4300,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 9 row 16"
+},
+{
+"id": "job9-cl18",
+"job": 9,
+"class_level": 18,
+"points": 4600,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 9 row 17"
+},
+{
+"id": "job9-cl19",
+"job": 9,
+"class_level": 19,
+"points": 4900,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 9 row 18"
+},
+{
+"id": "job9-cl20",
+"job": 9,
+"class_level": 20,
+"points": 5200,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 9 row 19"
+},
+{
+"id": "job9-cl21",
+"job": 9,
+"class_level": 21,
+"points": 5500,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 9 row 20"
+},
+{
+"id": "job9-cl22",
+"job": 9,
+"class_level": 22,
+"points": 6000,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 9 row 21"
+},
+{
+"id": "job9-cl23",
+"job": 9,
+"class_level": 23,
+"points": 6500,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 9 row 22"
+},
+{
+"id": "job9-cl24",
+"job": 9,
+"class_level": 24,
+"points": 7000,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 9 row 23"
+},
+{
+"id": "job9-cl25",
+"job": 9,
+"class_level": 25,
+"points": 7500,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 9 row 24"
+},
+{
+"id": "job9-cl26",
+"job": 9,
+"class_level": 26,
+"points": 8000,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 9 row 25"
+},
+{
+"id": "job9-cl27",
+"job": 9,
+"class_level": 27,
+"points": 8500,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 9 row 26"
+},
+{
+"id": "job9-cl28",
+"job": 9,
+"class_level": 28,
+"points": 9000,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 9 row 27"
+},
+{
+"id": "job9-cl29",
+"job": 9,
+"class_level": 29,
+"points": 9500,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 9 row 28"
+},
+{
+"id": "job9-cl30",
+"job": 9,
+"class_level": 30,
+"points": 10000,
+"hp_rate": 120,
+"stat_rates": [
+155,
+120,
+100,
+120,
+140,
+100,
+60,
+80
+],
+"race_rates": [
+105,
+105,
+110,
+105
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 9 row 29"
 },
 {
 "id": "job10-cl1",
 "job": 10,
 "class_level": 1,
+"points": 0,
+"hp_rate": 102,
+"stat_rates": [
+106,
+122,
+110,
+210,
+120,
+100,
+122,
+90
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 0,
 "hp_rate": 100,
 "stat_rates": [
@@ -2433,13 +7954,34 @@
 100,
 100,
 100
-],
-"source": "PlyLevelParamData.ynr class table 10 row 0"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 0; rates: re-psupedia Acrofighter type level 1 (aoti_type_rates.json) (beta: its own row 0)"
 },
 {
 "id": "job10-cl2",
 "job": 10,
 "class_level": 2,
+"points": 100,
+"hp_rate": 106,
+"stat_rates": [
+108,
+124,
+112,
+212,
+120,
+100,
+124,
+90
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 100,
 "hp_rate": 100,
 "stat_rates": [
@@ -2457,13 +7999,34 @@
 100,
 100,
 100
-],
-"source": "PlyLevelParamData.ynr class table 10 row 1"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 1; rates: re-psupedia Acrofighter type level 2 (aoti_type_rates.json) (beta: its own row 1)"
 },
 {
 "id": "job10-cl3",
 "job": 10,
 "class_level": 3,
+"points": 200,
+"hp_rate": 108,
+"stat_rates": [
+110,
+126,
+114,
+214,
+120,
+100,
+125,
+90
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 200,
 "hp_rate": 100,
 "stat_rates": [
@@ -2481,13 +8044,34 @@
 100,
 100,
 100
-],
-"source": "PlyLevelParamData.ynr class table 10 row 2"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 2; rates: re-psupedia Acrofighter type level 3 (aoti_type_rates.json) (beta: its own row 2)"
 },
 {
 "id": "job10-cl4",
 "job": 10,
 "class_level": 4,
+"points": 300,
+"hp_rate": 110,
+"stat_rates": [
+112,
+128,
+116,
+216,
+120,
+100,
+127,
+90
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 300,
 "hp_rate": 100,
 "stat_rates": [
@@ -2505,13 +8089,34 @@
 100,
 100,
 100
-],
-"source": "PlyLevelParamData.ynr class table 10 row 3"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 3; rates: re-psupedia Acrofighter type level 4 (aoti_type_rates.json) (beta: its own row 3)"
 },
 {
 "id": "job10-cl5",
 "job": 10,
 "class_level": 5,
+"points": 400,
+"hp_rate": 112,
+"stat_rates": [
+114,
+130,
+118,
+218,
+120,
+100,
+129,
+90
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 400,
 "hp_rate": 100,
 "stat_rates": [
@@ -2529,13 +8134,34 @@
 100,
 100,
 100
-],
-"source": "PlyLevelParamData.ynr class table 10 row 4"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 4; rates: re-psupedia Acrofighter type level 5 (aoti_type_rates.json) (beta: its own row 4)"
 },
 {
 "id": "job10-cl6",
 "job": 10,
 "class_level": 6,
+"points": 500,
+"hp_rate": 114,
+"stat_rates": [
+116,
+132,
+120,
+220,
+120,
+100,
+130,
+100
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 500,
 "hp_rate": 100,
 "stat_rates": [
@@ -2553,13 +8179,34 @@
 100,
 100,
 100
-],
-"source": "PlyLevelParamData.ynr class table 10 row 5"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 5; rates: re-psupedia Acrofighter type level 6 (aoti_type_rates.json) (beta: its own row 5)"
 },
 {
 "id": "job10-cl7",
 "job": 10,
 "class_level": 7,
+"points": 600,
+"hp_rate": 116,
+"stat_rates": [
+118,
+134,
+122,
+222,
+120,
+100,
+131,
+100
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 600,
 "hp_rate": 100,
 "stat_rates": [
@@ -2577,13 +8224,34 @@
 100,
 100,
 100
-],
-"source": "PlyLevelParamData.ynr class table 10 row 6"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 6; rates: re-psupedia Acrofighter type level 7 (aoti_type_rates.json) (beta: its own row 6)"
 },
 {
 "id": "job10-cl8",
 "job": 10,
 "class_level": 8,
+"points": 700,
+"hp_rate": 118,
+"stat_rates": [
+120,
+136,
+124,
+224,
+120,
+100,
+133,
+100
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 700,
 "hp_rate": 100,
 "stat_rates": [
@@ -2601,13 +8269,34 @@
 100,
 100,
 100
-],
-"source": "PlyLevelParamData.ynr class table 10 row 7"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 7; rates: re-psupedia Acrofighter type level 8 (aoti_type_rates.json) (beta: its own row 7)"
 },
 {
 "id": "job10-cl9",
 "job": 10,
 "class_level": 9,
+"points": 800,
+"hp_rate": 120,
+"stat_rates": [
+122,
+138,
+126,
+226,
+120,
+100,
+134,
+100
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 800,
 "hp_rate": 100,
 "stat_rates": [
@@ -2625,13 +8314,34 @@
 100,
 100,
 100
-],
-"source": "PlyLevelParamData.ynr class table 10 row 8"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 8; rates: re-psupedia Acrofighter type level 9 (aoti_type_rates.json) (beta: its own row 8)"
 },
 {
 "id": "job10-cl10",
 "job": 10,
 "class_level": 10,
+"points": 900,
+"hp_rate": 124,
+"stat_rates": [
+124,
+140,
+130,
+230,
+120,
+100,
+136,
+100
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 900,
 "hp_rate": 100,
 "stat_rates": [
@@ -2649,13 +8359,534 @@
 100,
 100,
 100
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 9; rates: re-psupedia Acrofighter type level 10 (aoti_type_rates.json) (beta: its own row 9)"
+},
+{
+"id": "job10-cl11",
+"job": 10,
+"class_level": 11,
+"points": 2500,
+"hp_rate": 126,
+"stat_rates": [
+126,
+142,
+132,
+232,
+120,
+100,
+138,
+110
 ],
-"source": "PlyLevelParamData.ynr class table 10 row 9"
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 10; rates: re-psupedia Acrofighter type level 11 (aoti_type_rates.json)"
+},
+{
+"id": "job10-cl12",
+"job": 10,
+"class_level": 12,
+"points": 2800,
+"hp_rate": 128,
+"stat_rates": [
+128,
+144,
+134,
+234,
+120,
+100,
+140,
+110
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 11; rates: re-psupedia Acrofighter type level 12 (aoti_type_rates.json)"
+},
+{
+"id": "job10-cl13",
+"job": 10,
+"class_level": 13,
+"points": 3100,
+"hp_rate": 130,
+"stat_rates": [
+130,
+146,
+136,
+236,
+120,
+100,
+142,
+110
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 12; rates: re-psupedia Acrofighter type level 13 (aoti_type_rates.json)"
+},
+{
+"id": "job10-cl14",
+"job": 10,
+"class_level": 14,
+"points": 3400,
+"hp_rate": 132,
+"stat_rates": [
+132,
+148,
+138,
+238,
+120,
+100,
+144,
+110
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 13; rates: re-psupedia Acrofighter type level 14 (aoti_type_rates.json)"
+},
+{
+"id": "job10-cl15",
+"job": 10,
+"class_level": 15,
+"points": 3700,
+"hp_rate": 134,
+"stat_rates": [
+134,
+150,
+140,
+240,
+120,
+100,
+145,
+110
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 14; rates: re-psupedia Acrofighter type level 15 (aoti_type_rates.json)"
+},
+{
+"id": "job10-cl16",
+"job": 10,
+"class_level": 16,
+"points": 4000,
+"hp_rate": 136,
+"stat_rates": [
+136,
+153,
+142,
+242,
+120,
+100,
+147,
+120
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 15; rates: re-psupedia Acrofighter type level 16 (DFP: \"--\" there, linear between its known levels) (aoti_type_rates.json)"
+},
+{
+"id": "job10-cl17",
+"job": 10,
+"class_level": 17,
+"points": 4300,
+"hp_rate": 138,
+"stat_rates": [
+138,
+156,
+144,
+244,
+120,
+100,
+149,
+120
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 16; rates: re-psupedia Acrofighter type level 17 (DFP: \"--\" there, linear between its known levels) (aoti_type_rates.json)"
+},
+{
+"id": "job10-cl18",
+"job": 10,
+"class_level": 18,
+"points": 4600,
+"hp_rate": 140,
+"stat_rates": [
+140,
+159,
+146,
+246,
+120,
+100,
+151,
+120
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 17; rates: re-psupedia Acrofighter type level 18 (DFP: \"--\" there, linear between its known levels) (aoti_type_rates.json)"
+},
+{
+"id": "job10-cl19",
+"job": 10,
+"class_level": 19,
+"points": 4900,
+"hp_rate": 142,
+"stat_rates": [
+142,
+162,
+148,
+248,
+120,
+100,
+153,
+120
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 18; rates: re-psupedia Acrofighter type level 19 (DFP: \"--\" there, linear between its known levels) (aoti_type_rates.json)"
+},
+{
+"id": "job10-cl20",
+"job": 10,
+"class_level": 20,
+"points": 5200,
+"hp_rate": 144,
+"stat_rates": [
+144,
+165,
+150,
+250,
+120,
+100,
+155,
+120
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 19; rates: re-psupedia Acrofighter type level 20 (aoti_type_rates.json)"
+},
+{
+"id": "job10-cl21",
+"job": 10,
+"class_level": 21,
+"points": 5500,
+"hp_rate": 144,
+"stat_rates": [
+144,
+165,
+150,
+250,
+120,
+100,
+155,
+120
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 20; rates: re-psupedia Acrofighter type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job10-cl22",
+"job": 10,
+"class_level": 22,
+"points": 6000,
+"hp_rate": 144,
+"stat_rates": [
+144,
+165,
+150,
+250,
+120,
+100,
+155,
+120
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 21; rates: re-psupedia Acrofighter type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job10-cl23",
+"job": 10,
+"class_level": 23,
+"points": 6500,
+"hp_rate": 144,
+"stat_rates": [
+144,
+165,
+150,
+250,
+120,
+100,
+155,
+120
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 22; rates: re-psupedia Acrofighter type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job10-cl24",
+"job": 10,
+"class_level": 24,
+"points": 7000,
+"hp_rate": 144,
+"stat_rates": [
+144,
+165,
+150,
+250,
+120,
+100,
+155,
+120
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 23; rates: re-psupedia Acrofighter type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job10-cl25",
+"job": 10,
+"class_level": 25,
+"points": 7500,
+"hp_rate": 144,
+"stat_rates": [
+144,
+165,
+150,
+250,
+120,
+100,
+155,
+120
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 24; rates: re-psupedia Acrofighter type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job10-cl26",
+"job": 10,
+"class_level": 26,
+"points": 8000,
+"hp_rate": 144,
+"stat_rates": [
+144,
+165,
+150,
+250,
+120,
+100,
+155,
+120
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 25; rates: re-psupedia Acrofighter type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job10-cl27",
+"job": 10,
+"class_level": 27,
+"points": 8500,
+"hp_rate": 144,
+"stat_rates": [
+144,
+165,
+150,
+250,
+120,
+100,
+155,
+120
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 26; rates: re-psupedia Acrofighter type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job10-cl28",
+"job": 10,
+"class_level": 28,
+"points": 9000,
+"hp_rate": 144,
+"stat_rates": [
+144,
+165,
+150,
+250,
+120,
+100,
+155,
+120
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 27; rates: re-psupedia Acrofighter type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job10-cl29",
+"job": 10,
+"class_level": 29,
+"points": 9500,
+"hp_rate": 144,
+"stat_rates": [
+144,
+165,
+150,
+250,
+120,
+100,
+155,
+120
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 28; rates: re-psupedia Acrofighter type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job10-cl30",
+"job": 10,
+"class_level": 30,
+"points": 10000,
+"hp_rate": 144,
+"stat_rates": [
+144,
+165,
+150,
+250,
+120,
+100,
+155,
+120
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 29; rates: re-psupedia Acrofighter type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job11-cl1",
 "job": 11,
 "class_level": 1,
+"points": 0,
+"hp_rate": 92,
+"stat_rates": [
+78,
+100,
+122,
+174,
+100,
+100,
+110,
+162
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 0,
 "hp_rate": 100,
 "stat_rates": [
@@ -2673,13 +8904,34 @@
 100,
 100,
 100
-],
-"source": "PlyLevelParamData.ynr class table 11 row 0"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 11 row 0; rates: re-psupedia Acrotecher type level 1 (aoti_type_rates.json) (beta: its own row 0)"
 },
 {
 "id": "job11-cl2",
 "job": 11,
 "class_level": 2,
+"points": 100,
+"hp_rate": 94,
+"stat_rates": [
+80,
+100,
+124,
+178,
+100,
+100,
+112,
+164
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 100,
 "hp_rate": 100,
 "stat_rates": [
@@ -2697,13 +8949,34 @@
 100,
 100,
 100
-],
-"source": "PlyLevelParamData.ynr class table 11 row 1"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 11 row 1; rates: re-psupedia Acrotecher type level 2 (aoti_type_rates.json) (beta: its own row 1)"
 },
 {
 "id": "job11-cl3",
 "job": 11,
 "class_level": 3,
+"points": 200,
+"hp_rate": 96,
+"stat_rates": [
+82,
+100,
+126,
+182,
+100,
+100,
+114,
+166
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 200,
 "hp_rate": 100,
 "stat_rates": [
@@ -2721,13 +8994,34 @@
 100,
 100,
 100
-],
-"source": "PlyLevelParamData.ynr class table 11 row 2"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 11 row 2; rates: re-psupedia Acrotecher type level 3 (aoti_type_rates.json) (beta: its own row 2)"
 },
 {
 "id": "job11-cl4",
 "job": 11,
 "class_level": 4,
+"points": 300,
+"hp_rate": 98,
+"stat_rates": [
+84,
+100,
+128,
+186,
+100,
+100,
+116,
+168
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 300,
 "hp_rate": 100,
 "stat_rates": [
@@ -2745,8 +9039,9 @@
 100,
 100,
 100
-],
-"source": "PlyLevelParamData.ynr class table 11 row 3"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 11 row 3; rates: re-psupedia Acrotecher type level 4 (aoti_type_rates.json) (beta: its own row 3)"
 },
 {
 "id": "job11-cl5",
@@ -2755,243 +9050,23 @@
 "points": 400,
 "hp_rate": 100,
 "stat_rates": [
+86,
+100,
+130,
+190,
 100,
 100,
-100,
-100,
-100,
-100,
-100,
-100
+118,
+170
 ],
 "race_rates": [
-100,
-100,
-100,
-100
-],
-"source": "PlyLevelParamData.ynr class table 11 row 4"
-},
-{
-"id": "job11-cl6",
-"job": 11,
-"class_level": 6,
-"points": 500,
-"hp_rate": 100,
-"stat_rates": [
-100,
-100,
-100,
-100,
-100,
+105,
 100,
 100,
 100
 ],
-"race_rates": [
-100,
-100,
-100,
-100
-],
-"source": "PlyLevelParamData.ynr class table 11 row 5"
-},
-{
-"id": "job11-cl7",
-"job": 11,
-"class_level": 7,
-"points": 600,
-"hp_rate": 100,
-"stat_rates": [
-100,
-100,
-100,
-100,
-100,
-100,
-100,
-100
-],
-"race_rates": [
-100,
-100,
-100,
-100
-],
-"source": "PlyLevelParamData.ynr class table 11 row 6"
-},
-{
-"id": "job11-cl8",
-"job": 11,
-"class_level": 8,
-"points": 700,
-"hp_rate": 100,
-"stat_rates": [
-100,
-100,
-100,
-100,
-100,
-100,
-100,
-100
-],
-"race_rates": [
-100,
-100,
-100,
-100
-],
-"source": "PlyLevelParamData.ynr class table 11 row 7"
-},
-{
-"id": "job11-cl9",
-"job": 11,
-"class_level": 9,
-"points": 800,
-"hp_rate": 100,
-"stat_rates": [
-100,
-100,
-100,
-100,
-100,
-100,
-100,
-100
-],
-"race_rates": [
-100,
-100,
-100,
-100
-],
-"source": "PlyLevelParamData.ynr class table 11 row 8"
-},
-{
-"id": "job11-cl10",
-"job": 11,
-"class_level": 10,
-"points": 900,
-"hp_rate": 100,
-"stat_rates": [
-100,
-100,
-100,
-100,
-100,
-100,
-100,
-100
-],
-"race_rates": [
-100,
-100,
-100,
-100
-],
-"source": "PlyLevelParamData.ynr class table 11 row 9"
-},
-{
-"id": "job12-cl1",
-"job": 12,
-"class_level": 1,
-"points": 0,
-"hp_rate": 100,
-"stat_rates": [
-100,
-100,
-100,
-100,
-100,
-100,
-100,
-100
-],
-"race_rates": [
-100,
-100,
-100,
-100
-],
-"source": "PlyLevelParamData.ynr class table 12 row 0"
-},
-{
-"id": "job12-cl2",
-"job": 12,
-"class_level": 2,
-"points": 100,
-"hp_rate": 100,
-"stat_rates": [
-100,
-100,
-100,
-100,
-100,
-100,
-100,
-100
-],
-"race_rates": [
-100,
-100,
-100,
-100
-],
-"source": "PlyLevelParamData.ynr class table 12 row 1"
-},
-{
-"id": "job12-cl3",
-"job": 12,
-"class_level": 3,
-"points": 200,
-"hp_rate": 100,
-"stat_rates": [
-100,
-100,
-100,
-100,
-100,
-100,
-100,
-100
-],
-"race_rates": [
-100,
-100,
-100,
-100
-],
-"source": "PlyLevelParamData.ynr class table 12 row 2"
-},
-{
-"id": "job12-cl4",
-"job": 12,
-"class_level": 4,
-"points": 300,
-"hp_rate": 100,
-"stat_rates": [
-100,
-100,
-100,
-100,
-100,
-100,
-100,
-100
-],
-"race_rates": [
-100,
-100,
-100,
-100
-],
-"source": "PlyLevelParamData.ynr class table 12 row 3"
-},
-{
-"id": "job12-cl5",
-"job": 12,
-"class_level": 5,
+"in_beta": true,
+"beta": {
 "points": 400,
 "hp_rate": 100,
 "stat_rates": [
@@ -3009,13 +9084,34 @@
 100,
 100,
 100
-],
-"source": "PlyLevelParamData.ynr class table 12 row 4"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 11 row 4; rates: re-psupedia Acrotecher type level 5 (aoti_type_rates.json) (beta: its own row 4)"
 },
 {
-"id": "job12-cl6",
-"job": 12,
+"id": "job11-cl6",
+"job": 11,
 "class_level": 6,
+"points": 500,
+"hp_rate": 102,
+"stat_rates": [
+88,
+100,
+132,
+194,
+100,
+100,
+120,
+172
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 500,
 "hp_rate": 100,
 "stat_rates": [
@@ -3033,13 +9129,34 @@
 100,
 100,
 100
-],
-"source": "PlyLevelParamData.ynr class table 12 row 5"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 11 row 5; rates: re-psupedia Acrotecher type level 6 (aoti_type_rates.json) (beta: its own row 5)"
 },
 {
-"id": "job12-cl7",
-"job": 12,
+"id": "job11-cl7",
+"job": 11,
 "class_level": 7,
+"points": 600,
+"hp_rate": 104,
+"stat_rates": [
+90,
+100,
+134,
+198,
+100,
+100,
+122,
+174
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 600,
 "hp_rate": 100,
 "stat_rates": [
@@ -3057,13 +9174,34 @@
 100,
 100,
 100
-],
-"source": "PlyLevelParamData.ynr class table 12 row 6"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 11 row 6; rates: re-psupedia Acrotecher type level 7 (aoti_type_rates.json) (beta: its own row 6)"
 },
 {
-"id": "job12-cl8",
-"job": 12,
+"id": "job11-cl8",
+"job": 11,
 "class_level": 8,
+"points": 700,
+"hp_rate": 106,
+"stat_rates": [
+92,
+100,
+136,
+202,
+100,
+100,
+124,
+176
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 700,
 "hp_rate": 100,
 "stat_rates": [
@@ -3081,13 +9219,34 @@
 100,
 100,
 100
-],
-"source": "PlyLevelParamData.ynr class table 12 row 7"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 11 row 7; rates: re-psupedia Acrotecher type level 8 (aoti_type_rates.json) (beta: its own row 7)"
 },
 {
-"id": "job12-cl9",
-"job": 12,
+"id": "job11-cl9",
+"job": 11,
 "class_level": 9,
+"points": 800,
+"hp_rate": 108,
+"stat_rates": [
+94,
+100,
+138,
+206,
+100,
+100,
+126,
+178
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 800,
 "hp_rate": 100,
 "stat_rates": [
@@ -3105,13 +9264,34 @@
 100,
 100,
 100
-],
-"source": "PlyLevelParamData.ynr class table 12 row 8"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 11 row 8; rates: re-psupedia Acrotecher type level 9 (aoti_type_rates.json) (beta: its own row 8)"
 },
 {
-"id": "job12-cl10",
-"job": 12,
+"id": "job11-cl10",
+"job": 11,
 "class_level": 10,
+"points": 900,
+"hp_rate": 110,
+"stat_rates": [
+96,
+100,
+140,
+210,
+100,
+100,
+128,
+180
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 900,
 "hp_rate": 100,
 "stat_rates": [
@@ -3129,8 +9309,1459 @@
 100,
 100,
 100
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 11 row 9; rates: re-psupedia Acrotecher type level 10 (aoti_type_rates.json) (beta: its own row 9)"
+},
+{
+"id": "job11-cl11",
+"job": 11,
+"class_level": 11,
+"points": 2500,
+"hp_rate": 112,
+"stat_rates": [
+100,
+110,
+142,
+212,
+100,
+100,
+130,
+182
 ],
-"source": "PlyLevelParamData.ynr class table 12 row 9"
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 11 row 10; rates: re-psupedia Acrotecher type level 11 (aoti_type_rates.json)"
+},
+{
+"id": "job11-cl12",
+"job": 11,
+"class_level": 12,
+"points": 2800,
+"hp_rate": 112,
+"stat_rates": [
+104,
+110,
+144,
+214,
+100,
+100,
+132,
+184
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 11 row 11; rates: re-psupedia Acrotecher type level 12 (aoti_type_rates.json)"
+},
+{
+"id": "job11-cl13",
+"job": 11,
+"class_level": 13,
+"points": 3100,
+"hp_rate": 114,
+"stat_rates": [
+108,
+110,
+146,
+216,
+100,
+100,
+134,
+186
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 11 row 12; rates: re-psupedia Acrotecher type level 13 (aoti_type_rates.json)"
+},
+{
+"id": "job11-cl14",
+"job": 11,
+"class_level": 14,
+"points": 3400,
+"hp_rate": 114,
+"stat_rates": [
+112,
+110,
+148,
+218,
+100,
+100,
+136,
+188
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 11 row 13; rates: re-psupedia Acrotecher type level 14 (aoti_type_rates.json)"
+},
+{
+"id": "job11-cl15",
+"job": 11,
+"class_level": 15,
+"points": 3700,
+"hp_rate": 116,
+"stat_rates": [
+116,
+110,
+150,
+220,
+100,
+100,
+138,
+190
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 11 row 14; rates: re-psupedia Acrotecher type level 15 (aoti_type_rates.json)"
+},
+{
+"id": "job11-cl16",
+"job": 11,
+"class_level": 16,
+"points": 4000,
+"hp_rate": 116,
+"stat_rates": [
+120,
+120,
+152,
+222,
+100,
+100,
+140,
+192
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 11 row 15; rates: re-psupedia Acrotecher type level 16 (aoti_type_rates.json)"
+},
+{
+"id": "job11-cl17",
+"job": 11,
+"class_level": 17,
+"points": 4300,
+"hp_rate": 118,
+"stat_rates": [
+124,
+120,
+154,
+224,
+100,
+100,
+142,
+194
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 11 row 16; rates: re-psupedia Acrotecher type level 17 (aoti_type_rates.json)"
+},
+{
+"id": "job11-cl18",
+"job": 11,
+"class_level": 18,
+"points": 4600,
+"hp_rate": 118,
+"stat_rates": [
+128,
+120,
+156,
+226,
+100,
+100,
+144,
+196
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 11 row 17; rates: re-psupedia Acrotecher type level 18 (aoti_type_rates.json)"
+},
+{
+"id": "job11-cl19",
+"job": 11,
+"class_level": 19,
+"points": 4900,
+"hp_rate": 120,
+"stat_rates": [
+132,
+120,
+158,
+228,
+100,
+100,
+148,
+198
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 11 row 18; rates: re-psupedia Acrotecher type level 19 (aoti_type_rates.json)"
+},
+{
+"id": "job11-cl20",
+"job": 11,
+"class_level": 20,
+"points": 5200,
+"hp_rate": 122,
+"stat_rates": [
+136,
+120,
+160,
+230,
+100,
+100,
+152,
+200
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 11 row 19; rates: re-psupedia Acrotecher type level 20 (aoti_type_rates.json)"
+},
+{
+"id": "job11-cl21",
+"job": 11,
+"class_level": 21,
+"points": 5500,
+"hp_rate": 122,
+"stat_rates": [
+136,
+120,
+160,
+230,
+100,
+100,
+152,
+200
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 11 row 20; rates: re-psupedia Acrotecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job11-cl22",
+"job": 11,
+"class_level": 22,
+"points": 6000,
+"hp_rate": 122,
+"stat_rates": [
+136,
+120,
+160,
+230,
+100,
+100,
+152,
+200
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 11 row 21; rates: re-psupedia Acrotecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job11-cl23",
+"job": 11,
+"class_level": 23,
+"points": 6500,
+"hp_rate": 122,
+"stat_rates": [
+136,
+120,
+160,
+230,
+100,
+100,
+152,
+200
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 11 row 22; rates: re-psupedia Acrotecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job11-cl24",
+"job": 11,
+"class_level": 24,
+"points": 7000,
+"hp_rate": 122,
+"stat_rates": [
+136,
+120,
+160,
+230,
+100,
+100,
+152,
+200
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 11 row 23; rates: re-psupedia Acrotecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job11-cl25",
+"job": 11,
+"class_level": 25,
+"points": 7500,
+"hp_rate": 122,
+"stat_rates": [
+136,
+120,
+160,
+230,
+100,
+100,
+152,
+200
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 11 row 24; rates: re-psupedia Acrotecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job11-cl26",
+"job": 11,
+"class_level": 26,
+"points": 8000,
+"hp_rate": 122,
+"stat_rates": [
+136,
+120,
+160,
+230,
+100,
+100,
+152,
+200
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 11 row 25; rates: re-psupedia Acrotecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job11-cl27",
+"job": 11,
+"class_level": 27,
+"points": 8500,
+"hp_rate": 122,
+"stat_rates": [
+136,
+120,
+160,
+230,
+100,
+100,
+152,
+200
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 11 row 26; rates: re-psupedia Acrotecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job11-cl28",
+"job": 11,
+"class_level": 28,
+"points": 9000,
+"hp_rate": 122,
+"stat_rates": [
+136,
+120,
+160,
+230,
+100,
+100,
+152,
+200
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 11 row 27; rates: re-psupedia Acrotecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job11-cl29",
+"job": 11,
+"class_level": 29,
+"points": 9500,
+"hp_rate": 122,
+"stat_rates": [
+136,
+120,
+160,
+230,
+100,
+100,
+152,
+200
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 11 row 28; rates: re-psupedia Acrotecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job11-cl30",
+"job": 11,
+"class_level": 30,
+"points": 10000,
+"hp_rate": 122,
+"stat_rates": [
+136,
+120,
+160,
+230,
+100,
+100,
+152,
+200
+],
+"race_rates": [
+105,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 11 row 29; rates: re-psupedia Acrotecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job12-cl1",
+"job": 12,
+"class_level": 1,
+"points": 0,
+"hp_rate": 121,
+"stat_rates": [
+144,
+118,
+100,
+20,
+80,
+100,
+30,
+116
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
+"points": 0,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 12 row 0; rates: re-psupedia Fighmaster type level 1 (aoti_type_rates.json) (beta: its own row 0)"
+},
+{
+"id": "job12-cl2",
+"job": 12,
+"class_level": 2,
+"points": 100,
+"hp_rate": 122,
+"stat_rates": [
+148,
+127,
+102,
+20,
+80,
+100,
+30,
+117
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
+"points": 100,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 12 row 1; rates: re-psupedia Fighmaster type level 2 (aoti_type_rates.json) (beta: its own row 1)"
+},
+{
+"id": "job12-cl3",
+"job": 12,
+"class_level": 3,
+"points": 200,
+"hp_rate": 124,
+"stat_rates": [
+149,
+129,
+104,
+20,
+80,
+100,
+30,
+118
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
+"points": 200,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 12 row 2; rates: re-psupedia Fighmaster type level 3 (ATA, ATP, DFP, EVP, HP, MST, STA, TP: \"--\" there, linear between its known levels) (aoti_type_rates.json) (beta: its own row 2)"
+},
+{
+"id": "job12-cl4",
+"job": 12,
+"class_level": 4,
+"points": 300,
+"hp_rate": 125,
+"stat_rates": [
+150,
+131,
+106,
+20,
+80,
+100,
+30,
+119
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
+"points": 300,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 12 row 3; rates: re-psupedia Fighmaster type level 4 (ATA, ATP, DFP, EVP, HP, MST, STA, TP: \"--\" there, linear between its known levels) (aoti_type_rates.json) (beta: its own row 3)"
+},
+{
+"id": "job12-cl5",
+"job": 12,
+"class_level": 5,
+"points": 400,
+"hp_rate": 127,
+"stat_rates": [
+151,
+134,
+108,
+20,
+80,
+100,
+30,
+120
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
+"points": 400,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 12 row 4; rates: re-psupedia Fighmaster type level 5 (ATA, ATP, DFP, EVP, HP, MST, STA, TP: \"--\" there, linear between its known levels) (aoti_type_rates.json) (beta: its own row 4)"
+},
+{
+"id": "job12-cl6",
+"job": 12,
+"class_level": 6,
+"points": 500,
+"hp_rate": 128,
+"stat_rates": [
+152,
+136,
+110,
+20,
+80,
+100,
+30,
+121
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
+"points": 500,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 12 row 5; rates: re-psupedia Fighmaster type level 6 (ATA, ATP, DFP, EVP, HP, MST, STA, TP: \"--\" there, linear between its known levels) (aoti_type_rates.json) (beta: its own row 5)"
+},
+{
+"id": "job12-cl7",
+"job": 12,
+"class_level": 7,
+"points": 600,
+"hp_rate": 130,
+"stat_rates": [
+154,
+138,
+112,
+20,
+80,
+100,
+30,
+122
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
+"points": 600,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 12 row 6; rates: re-psupedia Fighmaster type level 7 (ATA, ATP, DFP, EVP, HP, MST, STA, TP: \"--\" there, linear between its known levels) (aoti_type_rates.json) (beta: its own row 6)"
+},
+{
+"id": "job12-cl8",
+"job": 12,
+"class_level": 8,
+"points": 700,
+"hp_rate": 131,
+"stat_rates": [
+155,
+140,
+114,
+20,
+80,
+100,
+30,
+123
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
+"points": 700,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 12 row 7; rates: re-psupedia Fighmaster type level 8 (ATA, ATP, DFP, EVP, HP, MST, STA, TP: \"--\" there, linear between its known levels) (aoti_type_rates.json) (beta: its own row 7)"
+},
+{
+"id": "job12-cl9",
+"job": 12,
+"class_level": 9,
+"points": 800,
+"hp_rate": 133,
+"stat_rates": [
+156,
+142,
+116,
+20,
+80,
+100,
+30,
+124
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
+"points": 800,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 12 row 8; rates: re-psupedia Fighmaster type level 9 (ATA, ATP, DFP, EVP, HP, MST, STA, TP: \"--\" there, linear between its known levels) (aoti_type_rates.json) (beta: its own row 8)"
+},
+{
+"id": "job12-cl10",
+"job": 12,
+"class_level": 10,
+"points": 900,
+"hp_rate": 134,
+"stat_rates": [
+157,
+144,
+118,
+20,
+80,
+100,
+30,
+125
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
+"points": 900,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 12 row 9; rates: re-psupedia Fighmaster type level 10 (ATA, ATP, DFP, EVP, HP, MST, STA, TP: \"--\" there, linear between its known levels) (aoti_type_rates.json) (beta: its own row 9)"
+},
+{
+"id": "job12-cl11",
+"job": 12,
+"class_level": 11,
+"points": 2500,
+"hp_rate": 136,
+"stat_rates": [
+158,
+146,
+120,
+20,
+80,
+100,
+30,
+126
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 12 row 10; rates: re-psupedia Fighmaster type level 11 (ATA, ATP, DFP, EVP, HP, MST, STA, TP: \"--\" there, linear between its known levels) (aoti_type_rates.json)"
+},
+{
+"id": "job12-cl12",
+"job": 12,
+"class_level": 12,
+"points": 2800,
+"hp_rate": 138,
+"stat_rates": [
+159,
+149,
+122,
+20,
+80,
+100,
+30,
+127
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 12 row 11; rates: re-psupedia Fighmaster type level 12 (ATA, ATP, DFP, EVP, HP, MST, STA, TP: \"--\" there, linear between its known levels) (aoti_type_rates.json)"
+},
+{
+"id": "job12-cl13",
+"job": 12,
+"class_level": 13,
+"points": 3100,
+"hp_rate": 139,
+"stat_rates": [
+160,
+151,
+124,
+20,
+80,
+100,
+30,
+128
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 12 row 12; rates: re-psupedia Fighmaster type level 13 (ATA, ATP, DFP, EVP, HP, MST, STA, TP: \"--\" there, linear between its known levels) (aoti_type_rates.json)"
+},
+{
+"id": "job12-cl14",
+"job": 12,
+"class_level": 14,
+"points": 3400,
+"hp_rate": 141,
+"stat_rates": [
+161,
+153,
+126,
+20,
+80,
+100,
+30,
+129
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 12 row 13; rates: re-psupedia Fighmaster type level 14 (ATA, ATP, DFP, EVP, HP, MST, STA, TP: \"--\" there, linear between its known levels) (aoti_type_rates.json)"
+},
+{
+"id": "job12-cl15",
+"job": 12,
+"class_level": 15,
+"points": 3700,
+"hp_rate": 142,
+"stat_rates": [
+162,
+155,
+128,
+20,
+80,
+100,
+30,
+130
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 12 row 14; rates: re-psupedia Fighmaster type level 15 (ATA, ATP, DFP, EVP, HP, MST, STA, TP: \"--\" there, linear between its known levels) (aoti_type_rates.json)"
+},
+{
+"id": "job12-cl16",
+"job": 12,
+"class_level": 16,
+"points": 4000,
+"hp_rate": 144,
+"stat_rates": [
+164,
+157,
+130,
+20,
+80,
+100,
+30,
+131
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 12 row 15; rates: re-psupedia Fighmaster type level 16 (ATA, ATP, DFP, EVP, HP, MST, STA, TP: \"--\" there, linear between its known levels) (aoti_type_rates.json)"
+},
+{
+"id": "job12-cl17",
+"job": 12,
+"class_level": 17,
+"points": 4300,
+"hp_rate": 145,
+"stat_rates": [
+165,
+160,
+132,
+20,
+80,
+100,
+30,
+132
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 12 row 16; rates: re-psupedia Fighmaster type level 17 (ATA, ATP, DFP, EVP, HP, MST, STA, TP: \"--\" there, linear between its known levels) (aoti_type_rates.json)"
+},
+{
+"id": "job12-cl18",
+"job": 12,
+"class_level": 18,
+"points": 4600,
+"hp_rate": 147,
+"stat_rates": [
+166,
+162,
+134,
+20,
+80,
+100,
+30,
+133
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 12 row 17; rates: re-psupedia Fighmaster type level 18 (ATA, ATP, DFP, EVP, HP, MST, STA, TP: \"--\" there, linear between its known levels) (aoti_type_rates.json)"
+},
+{
+"id": "job12-cl19",
+"job": 12,
+"class_level": 19,
+"points": 4900,
+"hp_rate": 148,
+"stat_rates": [
+167,
+164,
+136,
+20,
+80,
+100,
+30,
+134
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 12 row 18; rates: re-psupedia Fighmaster type level 19 (ATA, ATP, DFP, EVP, HP, MST, STA, TP: \"--\" there, linear between its known levels) (aoti_type_rates.json)"
+},
+{
+"id": "job12-cl20",
+"job": 12,
+"class_level": 20,
+"points": 5200,
+"hp_rate": 150,
+"stat_rates": [
+168,
+166,
+138,
+20,
+80,
+100,
+30,
+135
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 12 row 19; rates: re-psupedia Fighmaster type level 20 (aoti_type_rates.json)"
+},
+{
+"id": "job12-cl21",
+"job": 12,
+"class_level": 21,
+"points": 5500,
+"hp_rate": 150,
+"stat_rates": [
+168,
+166,
+138,
+20,
+80,
+100,
+30,
+135
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 12 row 20; rates: re-psupedia Fighmaster type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job12-cl22",
+"job": 12,
+"class_level": 22,
+"points": 6000,
+"hp_rate": 150,
+"stat_rates": [
+168,
+166,
+138,
+20,
+80,
+100,
+30,
+135
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 12 row 21; rates: re-psupedia Fighmaster type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job12-cl23",
+"job": 12,
+"class_level": 23,
+"points": 6500,
+"hp_rate": 150,
+"stat_rates": [
+168,
+166,
+138,
+20,
+80,
+100,
+30,
+135
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 12 row 22; rates: re-psupedia Fighmaster type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job12-cl24",
+"job": 12,
+"class_level": 24,
+"points": 7000,
+"hp_rate": 150,
+"stat_rates": [
+168,
+166,
+138,
+20,
+80,
+100,
+30,
+135
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 12 row 23; rates: re-psupedia Fighmaster type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job12-cl25",
+"job": 12,
+"class_level": 25,
+"points": 7500,
+"hp_rate": 150,
+"stat_rates": [
+168,
+166,
+138,
+20,
+80,
+100,
+30,
+135
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 12 row 24; rates: re-psupedia Fighmaster type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job12-cl26",
+"job": 12,
+"class_level": 26,
+"points": 8000,
+"hp_rate": 150,
+"stat_rates": [
+168,
+166,
+138,
+20,
+80,
+100,
+30,
+135
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 12 row 25; rates: re-psupedia Fighmaster type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job12-cl27",
+"job": 12,
+"class_level": 27,
+"points": 8500,
+"hp_rate": 150,
+"stat_rates": [
+168,
+166,
+138,
+20,
+80,
+100,
+30,
+135
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 12 row 26; rates: re-psupedia Fighmaster type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job12-cl28",
+"job": 12,
+"class_level": 28,
+"points": 9000,
+"hp_rate": 150,
+"stat_rates": [
+168,
+166,
+138,
+20,
+80,
+100,
+30,
+135
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 12 row 27; rates: re-psupedia Fighmaster type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job12-cl29",
+"job": 12,
+"class_level": 29,
+"points": 9500,
+"hp_rate": 150,
+"stat_rates": [
+168,
+166,
+138,
+20,
+80,
+100,
+30,
+135
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 12 row 28; rates: re-psupedia Fighmaster type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job12-cl30",
+"job": 12,
+"class_level": 30,
+"points": 10000,
+"hp_rate": 150,
+"stat_rates": [
+168,
+166,
+138,
+20,
+80,
+100,
+30,
+135
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 12 row 29; rates: re-psupedia Fighmaster type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job13-cl1",
@@ -3139,14 +10770,14 @@
 "points": 0,
 "hp_rate": 100,
 "stat_rates": [
+116,
+90,
+200,
+40,
+80,
 100,
-100,
-100,
-100,
-100,
-100,
-100,
-100
+30,
+105
 ],
 "race_rates": [
 100,
@@ -3154,228 +10785,8 @@
 100,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 13 row 0"
-},
-{
-"id": "job13-cl2",
-"job": 13,
-"class_level": 2,
-"points": 100,
-"hp_rate": 100,
-"stat_rates": [
-100,
-100,
-100,
-100,
-100,
-100,
-100,
-100
-],
-"race_rates": [
-100,
-100,
-100,
-100
-],
-"source": "PlyLevelParamData.ynr class table 13 row 1"
-},
-{
-"id": "job13-cl3",
-"job": 13,
-"class_level": 3,
-"points": 200,
-"hp_rate": 100,
-"stat_rates": [
-100,
-100,
-100,
-100,
-100,
-100,
-100,
-100
-],
-"race_rates": [
-100,
-100,
-100,
-100
-],
-"source": "PlyLevelParamData.ynr class table 13 row 2"
-},
-{
-"id": "job13-cl4",
-"job": 13,
-"class_level": 4,
-"points": 300,
-"hp_rate": 100,
-"stat_rates": [
-100,
-100,
-100,
-100,
-100,
-100,
-100,
-100
-],
-"race_rates": [
-100,
-100,
-100,
-100
-],
-"source": "PlyLevelParamData.ynr class table 13 row 3"
-},
-{
-"id": "job13-cl5",
-"job": 13,
-"class_level": 5,
-"points": 400,
-"hp_rate": 100,
-"stat_rates": [
-100,
-100,
-100,
-100,
-100,
-100,
-100,
-100
-],
-"race_rates": [
-100,
-100,
-100,
-100
-],
-"source": "PlyLevelParamData.ynr class table 13 row 4"
-},
-{
-"id": "job13-cl6",
-"job": 13,
-"class_level": 6,
-"points": 500,
-"hp_rate": 100,
-"stat_rates": [
-100,
-100,
-100,
-100,
-100,
-100,
-100,
-100
-],
-"race_rates": [
-100,
-100,
-100,
-100
-],
-"source": "PlyLevelParamData.ynr class table 13 row 5"
-},
-{
-"id": "job13-cl7",
-"job": 13,
-"class_level": 7,
-"points": 600,
-"hp_rate": 100,
-"stat_rates": [
-100,
-100,
-100,
-100,
-100,
-100,
-100,
-100
-],
-"race_rates": [
-100,
-100,
-100,
-100
-],
-"source": "PlyLevelParamData.ynr class table 13 row 6"
-},
-{
-"id": "job13-cl8",
-"job": 13,
-"class_level": 8,
-"points": 700,
-"hp_rate": 100,
-"stat_rates": [
-100,
-100,
-100,
-100,
-100,
-100,
-100,
-100
-],
-"race_rates": [
-100,
-100,
-100,
-100
-],
-"source": "PlyLevelParamData.ynr class table 13 row 7"
-},
-{
-"id": "job13-cl9",
-"job": 13,
-"class_level": 9,
-"points": 800,
-"hp_rate": 100,
-"stat_rates": [
-100,
-100,
-100,
-100,
-100,
-100,
-100,
-100
-],
-"race_rates": [
-100,
-100,
-100,
-100
-],
-"source": "PlyLevelParamData.ynr class table 13 row 8"
-},
-{
-"id": "job13-cl10",
-"job": 13,
-"class_level": 10,
-"points": 900,
-"hp_rate": 100,
-"stat_rates": [
-100,
-100,
-100,
-100,
-100,
-100,
-100,
-100
-],
-"race_rates": [
-100,
-100,
-100,
-100
-],
-"source": "PlyLevelParamData.ynr class table 13 row 9"
-},
-{
-"id": "job14-cl1",
-"job": 14,
-"class_level": 1,
+"in_beta": true,
+"beta": {
 "points": 0,
 "hp_rate": 100,
 "stat_rates": [
@@ -3393,13 +10804,34 @@
 100,
 100,
 100
-],
-"source": "PlyLevelParamData.ynr class table 14 row 0"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 13 row 0; rates: re-psupedia Gunmaster type level 1 (aoti_type_rates.json) (beta: its own row 0)"
 },
 {
-"id": "job14-cl2",
-"job": 14,
+"id": "job13-cl2",
+"job": 13,
 "class_level": 2,
+"points": 100,
+"hp_rate": 101,
+"stat_rates": [
+117,
+91,
+203,
+40,
+80,
+100,
+30,
+106
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 100,
 "hp_rate": 100,
 "stat_rates": [
@@ -3417,13 +10849,34 @@
 100,
 100,
 100
-],
-"source": "PlyLevelParamData.ynr class table 14 row 1"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 13 row 1; rates: re-psupedia Gunmaster type level 2 (ATA, ATP, DFP, HP, MST: \"--\" there, linear between its known levels) (aoti_type_rates.json) (beta: its own row 1)"
 },
 {
-"id": "job14-cl3",
-"job": 14,
+"id": "job13-cl3",
+"job": 13,
 "class_level": 3,
+"points": 200,
+"hp_rate": 102,
+"stat_rates": [
+118,
+92,
+205,
+40,
+80,
+100,
+30,
+107
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 200,
 "hp_rate": 100,
 "stat_rates": [
@@ -3441,13 +10894,34 @@
 100,
 100,
 100
-],
-"source": "PlyLevelParamData.ynr class table 14 row 2"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 13 row 2; rates: re-psupedia Gunmaster type level 3 (ATA, ATP, DFP, HP, MST: \"--\" there, linear between its known levels) (aoti_type_rates.json) (beta: its own row 2)"
 },
 {
-"id": "job14-cl4",
-"job": 14,
+"id": "job13-cl4",
+"job": 13,
 "class_level": 4,
+"points": 300,
+"hp_rate": 103,
+"stat_rates": [
+119,
+93,
+208,
+40,
+80,
+100,
+30,
+108
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 300,
 "hp_rate": 100,
 "stat_rates": [
@@ -3465,13 +10939,34 @@
 100,
 100,
 100
-],
-"source": "PlyLevelParamData.ynr class table 14 row 3"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 13 row 3; rates: re-psupedia Gunmaster type level 4 (ATA, ATP, DFP, HP, MST: \"--\" there, linear between its known levels) (aoti_type_rates.json) (beta: its own row 3)"
 },
 {
-"id": "job14-cl5",
-"job": 14,
+"id": "job13-cl5",
+"job": 13,
 "class_level": 5,
+"points": 400,
+"hp_rate": 104,
+"stat_rates": [
+120,
+94,
+211,
+40,
+80,
+100,
+30,
+109
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 400,
 "hp_rate": 100,
 "stat_rates": [
@@ -3489,13 +10984,34 @@
 100,
 100,
 100
-],
-"source": "PlyLevelParamData.ynr class table 14 row 4"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 13 row 4; rates: re-psupedia Gunmaster type level 5 (ATA, ATP, DFP, HP, MST: \"--\" there, linear between its known levels) (aoti_type_rates.json) (beta: its own row 4)"
 },
 {
-"id": "job14-cl6",
-"job": 14,
+"id": "job13-cl6",
+"job": 13,
 "class_level": 6,
+"points": 500,
+"hp_rate": 105,
+"stat_rates": [
+121,
+95,
+213,
+40,
+80,
+100,
+30,
+110
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 500,
 "hp_rate": 100,
 "stat_rates": [
@@ -3513,13 +11029,34 @@
 100,
 100,
 100
-],
-"source": "PlyLevelParamData.ynr class table 14 row 5"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 13 row 5; rates: re-psupedia Gunmaster type level 6 (ATA, ATP, DFP, HP, MST: \"--\" there, linear between its known levels) (aoti_type_rates.json) (beta: its own row 5)"
 },
 {
-"id": "job14-cl7",
-"job": 14,
+"id": "job13-cl7",
+"job": 13,
 "class_level": 7,
+"points": 600,
+"hp_rate": 106,
+"stat_rates": [
+122,
+96,
+216,
+40,
+80,
+100,
+30,
+111
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 600,
 "hp_rate": 100,
 "stat_rates": [
@@ -3537,13 +11074,34 @@
 100,
 100,
 100
-],
-"source": "PlyLevelParamData.ynr class table 14 row 6"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 13 row 6; rates: re-psupedia Gunmaster type level 7 (ATA, ATP, DFP, HP, MST: \"--\" there, linear between its known levels) (aoti_type_rates.json) (beta: its own row 6)"
 },
 {
-"id": "job14-cl8",
-"job": 14,
+"id": "job13-cl8",
+"job": 13,
 "class_level": 8,
+"points": 700,
+"hp_rate": 107,
+"stat_rates": [
+123,
+97,
+218,
+40,
+80,
+100,
+30,
+112
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 700,
 "hp_rate": 100,
 "stat_rates": [
@@ -3561,13 +11119,34 @@
 100,
 100,
 100
-],
-"source": "PlyLevelParamData.ynr class table 14 row 7"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 13 row 7; rates: re-psupedia Gunmaster type level 8 (ATA, ATP, DFP, HP, MST: \"--\" there, linear between its known levels) (aoti_type_rates.json) (beta: its own row 7)"
 },
 {
-"id": "job14-cl9",
-"job": 14,
+"id": "job13-cl9",
+"job": 13,
 "class_level": 9,
+"points": 800,
+"hp_rate": 108,
+"stat_rates": [
+124,
+98,
+221,
+40,
+80,
+100,
+30,
+113
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 800,
 "hp_rate": 100,
 "stat_rates": [
@@ -3585,13 +11164,34 @@
 100,
 100,
 100
-],
-"source": "PlyLevelParamData.ynr class table 14 row 8"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 13 row 8; rates: re-psupedia Gunmaster type level 9 (ATA, ATP, DFP, HP, MST: \"--\" there, linear between its known levels) (aoti_type_rates.json) (beta: its own row 8)"
 },
 {
-"id": "job14-cl10",
-"job": 14,
+"id": "job13-cl10",
+"job": 13,
 "class_level": 10,
+"points": 900,
+"hp_rate": 109,
+"stat_rates": [
+125,
+99,
+224,
+40,
+80,
+100,
+30,
+114
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 900,
 "hp_rate": 100,
 "stat_rates": [
@@ -3609,8 +11209,1459 @@
 100,
 100,
 100
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 13 row 9; rates: re-psupedia Gunmaster type level 10 (ATA, ATP, DFP, HP, MST: \"--\" there, linear between its known levels) (aoti_type_rates.json) (beta: its own row 9)"
+},
+{
+"id": "job13-cl11",
+"job": 13,
+"class_level": 11,
+"points": 2500,
+"hp_rate": 111,
+"stat_rates": [
+127,
+101,
+226,
+40,
+80,
+100,
+30,
+116
 ],
-"source": "PlyLevelParamData.ynr class table 14 row 9"
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 13 row 10; rates: re-psupedia Gunmaster type level 11 (ATA, ATP, DFP, HP, MST: \"--\" there, linear between its known levels) (aoti_type_rates.json)"
+},
+{
+"id": "job13-cl12",
+"job": 13,
+"class_level": 12,
+"points": 2800,
+"hp_rate": 112,
+"stat_rates": [
+128,
+102,
+229,
+40,
+80,
+100,
+30,
+117
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 13 row 11; rates: re-psupedia Gunmaster type level 12 (ATA, ATP, DFP, HP, MST: \"--\" there, linear between its known levels) (aoti_type_rates.json)"
+},
+{
+"id": "job13-cl13",
+"job": 13,
+"class_level": 13,
+"points": 3100,
+"hp_rate": 113,
+"stat_rates": [
+129,
+103,
+232,
+40,
+80,
+100,
+30,
+118
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 13 row 12; rates: re-psupedia Gunmaster type level 13 (ATA, ATP, DFP, HP, MST: \"--\" there, linear between its known levels) (aoti_type_rates.json)"
+},
+{
+"id": "job13-cl14",
+"job": 13,
+"class_level": 14,
+"points": 3400,
+"hp_rate": 114,
+"stat_rates": [
+130,
+104,
+234,
+40,
+80,
+100,
+30,
+119
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 13 row 13; rates: re-psupedia Gunmaster type level 14 (ATA, ATP, DFP, HP, MST: \"--\" there, linear between its known levels) (aoti_type_rates.json)"
+},
+{
+"id": "job13-cl15",
+"job": 13,
+"class_level": 15,
+"points": 3700,
+"hp_rate": 115,
+"stat_rates": [
+131,
+105,
+237,
+40,
+80,
+100,
+30,
+120
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 13 row 14; rates: re-psupedia Gunmaster type level 15 (ATA, ATP, DFP, HP, MST: \"--\" there, linear between its known levels) (aoti_type_rates.json)"
+},
+{
+"id": "job13-cl16",
+"job": 13,
+"class_level": 16,
+"points": 4000,
+"hp_rate": 116,
+"stat_rates": [
+132,
+106,
+239,
+40,
+80,
+100,
+30,
+121
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 13 row 15; rates: re-psupedia Gunmaster type level 16 (ATA, ATP, DFP, HP, MST: \"--\" there, linear between its known levels) (aoti_type_rates.json)"
+},
+{
+"id": "job13-cl17",
+"job": 13,
+"class_level": 17,
+"points": 4300,
+"hp_rate": 117,
+"stat_rates": [
+133,
+107,
+242,
+40,
+80,
+100,
+30,
+122
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 13 row 16; rates: re-psupedia Gunmaster type level 17 (ATA, ATP, DFP, HP, MST: \"--\" there, linear between its known levels) (aoti_type_rates.json)"
+},
+{
+"id": "job13-cl18",
+"job": 13,
+"class_level": 18,
+"points": 4600,
+"hp_rate": 118,
+"stat_rates": [
+134,
+108,
+245,
+40,
+80,
+100,
+30,
+123
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 13 row 17; rates: re-psupedia Gunmaster type level 18 (ATA, ATP, DFP, HP, MST: \"--\" there, linear between its known levels) (aoti_type_rates.json)"
+},
+{
+"id": "job13-cl19",
+"job": 13,
+"class_level": 19,
+"points": 4900,
+"hp_rate": 119,
+"stat_rates": [
+135,
+109,
+247,
+40,
+80,
+100,
+30,
+124
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 13 row 18; rates: re-psupedia Gunmaster type level 19 (ATA, ATP, DFP, HP, MST: \"--\" there, linear between its known levels) (aoti_type_rates.json)"
+},
+{
+"id": "job13-cl20",
+"job": 13,
+"class_level": 20,
+"points": 5200,
+"hp_rate": 120,
+"stat_rates": [
+136,
+110,
+250,
+40,
+80,
+100,
+30,
+125
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 13 row 19; rates: re-psupedia Gunmaster type level 20 (aoti_type_rates.json)"
+},
+{
+"id": "job13-cl21",
+"job": 13,
+"class_level": 21,
+"points": 5500,
+"hp_rate": 120,
+"stat_rates": [
+136,
+110,
+250,
+40,
+80,
+100,
+30,
+125
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 13 row 20; rates: re-psupedia Gunmaster type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job13-cl22",
+"job": 13,
+"class_level": 22,
+"points": 6000,
+"hp_rate": 120,
+"stat_rates": [
+136,
+110,
+250,
+40,
+80,
+100,
+30,
+125
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 13 row 21; rates: re-psupedia Gunmaster type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job13-cl23",
+"job": 13,
+"class_level": 23,
+"points": 6500,
+"hp_rate": 120,
+"stat_rates": [
+136,
+110,
+250,
+40,
+80,
+100,
+30,
+125
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 13 row 22; rates: re-psupedia Gunmaster type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job13-cl24",
+"job": 13,
+"class_level": 24,
+"points": 7000,
+"hp_rate": 120,
+"stat_rates": [
+136,
+110,
+250,
+40,
+80,
+100,
+30,
+125
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 13 row 23; rates: re-psupedia Gunmaster type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job13-cl25",
+"job": 13,
+"class_level": 25,
+"points": 7500,
+"hp_rate": 120,
+"stat_rates": [
+136,
+110,
+250,
+40,
+80,
+100,
+30,
+125
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 13 row 24; rates: re-psupedia Gunmaster type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job13-cl26",
+"job": 13,
+"class_level": 26,
+"points": 8000,
+"hp_rate": 120,
+"stat_rates": [
+136,
+110,
+250,
+40,
+80,
+100,
+30,
+125
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 13 row 25; rates: re-psupedia Gunmaster type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job13-cl27",
+"job": 13,
+"class_level": 27,
+"points": 8500,
+"hp_rate": 120,
+"stat_rates": [
+136,
+110,
+250,
+40,
+80,
+100,
+30,
+125
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 13 row 26; rates: re-psupedia Gunmaster type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job13-cl28",
+"job": 13,
+"class_level": 28,
+"points": 9000,
+"hp_rate": 120,
+"stat_rates": [
+136,
+110,
+250,
+40,
+80,
+100,
+30,
+125
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 13 row 27; rates: re-psupedia Gunmaster type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job13-cl29",
+"job": 13,
+"class_level": 29,
+"points": 9500,
+"hp_rate": 120,
+"stat_rates": [
+136,
+110,
+250,
+40,
+80,
+100,
+30,
+125
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 13 row 28; rates: re-psupedia Gunmaster type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job13-cl30",
+"job": 13,
+"class_level": 30,
+"points": 10000,
+"hp_rate": 120,
+"stat_rates": [
+136,
+110,
+250,
+40,
+80,
+100,
+30,
+125
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 13 row 29; rates: re-psupedia Gunmaster type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job14-cl1",
+"job": 14,
+"class_level": 1,
+"points": 0,
+"hp_rate": 74,
+"stat_rates": [
+50,
+80,
+50,
+100,
+80,
+100,
+132,
+232
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
+"points": 0,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 14 row 0; rates: re-psupedia Masterforce type level 1 (aoti_type_rates.json) (beta: its own row 0)"
+},
+{
+"id": "job14-cl2",
+"job": 14,
+"class_level": 2,
+"points": 100,
+"hp_rate": 74,
+"stat_rates": [
+50,
+81,
+50,
+100,
+80,
+100,
+133,
+234
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
+"points": 100,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 14 row 1; rates: re-psupedia Masterforce type level 2 (aoti_type_rates.json) (beta: its own row 1)"
+},
+{
+"id": "job14-cl3",
+"job": 14,
+"class_level": 3,
+"points": 200,
+"hp_rate": 74,
+"stat_rates": [
+50,
+82,
+50,
+100,
+80,
+100,
+134,
+235
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
+"points": 200,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 14 row 2; rates: re-psupedia Masterforce type level 3 (aoti_type_rates.json) (beta: its own row 2)"
+},
+{
+"id": "job14-cl4",
+"job": 14,
+"class_level": 4,
+"points": 300,
+"hp_rate": 76,
+"stat_rates": [
+50,
+83,
+50,
+100,
+80,
+100,
+135,
+236
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
+"points": 300,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 14 row 3; rates: re-psupedia Masterforce type level 4 (aoti_type_rates.json) (beta: its own row 3)"
+},
+{
+"id": "job14-cl5",
+"job": 14,
+"class_level": 5,
+"points": 400,
+"hp_rate": 76,
+"stat_rates": [
+50,
+84,
+50,
+100,
+80,
+100,
+136,
+237
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
+"points": 400,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 14 row 4; rates: re-psupedia Masterforce type level 5 (aoti_type_rates.json) (beta: its own row 4)"
+},
+{
+"id": "job14-cl6",
+"job": 14,
+"class_level": 6,
+"points": 500,
+"hp_rate": 76,
+"stat_rates": [
+50,
+85,
+50,
+100,
+80,
+100,
+137,
+238
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
+"points": 500,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 14 row 5; rates: re-psupedia Masterforce type level 6 (aoti_type_rates.json) (beta: its own row 5)"
+},
+{
+"id": "job14-cl7",
+"job": 14,
+"class_level": 7,
+"points": 600,
+"hp_rate": 76,
+"stat_rates": [
+50,
+86,
+50,
+100,
+80,
+100,
+138,
+239
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
+"points": 600,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 14 row 6; rates: re-psupedia Masterforce type level 7 (aoti_type_rates.json) (beta: its own row 6)"
+},
+{
+"id": "job14-cl8",
+"job": 14,
+"class_level": 8,
+"points": 700,
+"hp_rate": 78,
+"stat_rates": [
+50,
+87,
+50,
+100,
+80,
+100,
+139,
+240
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
+"points": 700,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 14 row 7; rates: re-psupedia Masterforce type level 8 (aoti_type_rates.json) (beta: its own row 7)"
+},
+{
+"id": "job14-cl9",
+"job": 14,
+"class_level": 9,
+"points": 800,
+"hp_rate": 78,
+"stat_rates": [
+50,
+88,
+50,
+100,
+80,
+100,
+140,
+241
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
+"points": 800,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 14 row 8; rates: re-psupedia Masterforce type level 9 (aoti_type_rates.json) (beta: its own row 8)"
+},
+{
+"id": "job14-cl10",
+"job": 14,
+"class_level": 10,
+"points": 900,
+"hp_rate": 78,
+"stat_rates": [
+50,
+89,
+50,
+100,
+80,
+100,
+141,
+242
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
+"points": 900,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 14 row 9; rates: re-psupedia Masterforce type level 10 (aoti_type_rates.json) (beta: its own row 9)"
+},
+{
+"id": "job14-cl11",
+"job": 14,
+"class_level": 11,
+"points": 2500,
+"hp_rate": 78,
+"stat_rates": [
+50,
+90,
+50,
+100,
+80,
+100,
+142,
+243
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 14 row 10; rates: re-psupedia Masterforce type level 11 (aoti_type_rates.json)"
+},
+{
+"id": "job14-cl12",
+"job": 14,
+"class_level": 12,
+"points": 2800,
+"hp_rate": 80,
+"stat_rates": [
+50,
+91,
+50,
+100,
+80,
+100,
+143,
+244
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 14 row 11; rates: re-psupedia Masterforce type level 12 (aoti_type_rates.json)"
+},
+{
+"id": "job14-cl13",
+"job": 14,
+"class_level": 13,
+"points": 3100,
+"hp_rate": 81,
+"stat_rates": [
+50,
+92,
+50,
+100,
+80,
+100,
+144,
+245
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 14 row 12; rates: re-psupedia Masterforce type level 13 (DFP, HP, MST, TP: \"--\" there, linear between its known levels) (aoti_type_rates.json)"
+},
+{
+"id": "job14-cl14",
+"job": 14,
+"class_level": 14,
+"points": 3400,
+"hp_rate": 81,
+"stat_rates": [
+50,
+93,
+50,
+100,
+80,
+100,
+145,
+246
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 14 row 13; rates: re-psupedia Masterforce type level 14 (DFP, HP, MST, TP: \"--\" there, linear between its known levels) (aoti_type_rates.json)"
+},
+{
+"id": "job14-cl15",
+"job": 14,
+"class_level": 15,
+"points": 3700,
+"hp_rate": 82,
+"stat_rates": [
+50,
+94,
+50,
+100,
+80,
+100,
+146,
+248
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 14 row 14; rates: re-psupedia Masterforce type level 15 (DFP, HP, MST, TP: \"--\" there, linear between its known levels) (aoti_type_rates.json)"
+},
+{
+"id": "job14-cl16",
+"job": 14,
+"class_level": 16,
+"points": 4000,
+"hp_rate": 82,
+"stat_rates": [
+50,
+96,
+50,
+100,
+80,
+100,
+148,
+249
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 14 row 15; rates: re-psupedia Masterforce type level 16 (DFP, HP, MST, TP: \"--\" there, linear between its known levels) (aoti_type_rates.json)"
+},
+{
+"id": "job14-cl17",
+"job": 14,
+"class_level": 17,
+"points": 4300,
+"hp_rate": 83,
+"stat_rates": [
+50,
+97,
+50,
+100,
+80,
+100,
+149,
+250
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 14 row 16; rates: re-psupedia Masterforce type level 17 (DFP, HP, MST, TP: \"--\" there, linear between its known levels) (aoti_type_rates.json)"
+},
+{
+"id": "job14-cl18",
+"job": 14,
+"class_level": 18,
+"points": 4600,
+"hp_rate": 84,
+"stat_rates": [
+50,
+98,
+50,
+100,
+80,
+100,
+150,
+252
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 14 row 17; rates: re-psupedia Masterforce type level 18 (DFP, HP, MST, TP: \"--\" there, linear between its known levels) (aoti_type_rates.json)"
+},
+{
+"id": "job14-cl19",
+"job": 14,
+"class_level": 19,
+"points": 4900,
+"hp_rate": 84,
+"stat_rates": [
+50,
+99,
+50,
+100,
+80,
+100,
+151,
+253
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 14 row 18; rates: re-psupedia Masterforce type level 19 (DFP, HP, MST, TP: \"--\" there, linear between its known levels) (aoti_type_rates.json)"
+},
+{
+"id": "job14-cl20",
+"job": 14,
+"class_level": 20,
+"points": 5200,
+"hp_rate": 85,
+"stat_rates": [
+50,
+100,
+50,
+100,
+80,
+100,
+152,
+254
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 14 row 19; rates: re-psupedia Masterforce type level 20 (aoti_type_rates.json)"
+},
+{
+"id": "job14-cl21",
+"job": 14,
+"class_level": 21,
+"points": 5500,
+"hp_rate": 85,
+"stat_rates": [
+50,
+100,
+50,
+100,
+80,
+100,
+152,
+254
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 14 row 20; rates: re-psupedia Masterforce type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job14-cl22",
+"job": 14,
+"class_level": 22,
+"points": 6000,
+"hp_rate": 85,
+"stat_rates": [
+50,
+100,
+50,
+100,
+80,
+100,
+152,
+254
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 14 row 21; rates: re-psupedia Masterforce type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job14-cl23",
+"job": 14,
+"class_level": 23,
+"points": 6500,
+"hp_rate": 85,
+"stat_rates": [
+50,
+100,
+50,
+100,
+80,
+100,
+152,
+254
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 14 row 22; rates: re-psupedia Masterforce type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job14-cl24",
+"job": 14,
+"class_level": 24,
+"points": 7000,
+"hp_rate": 85,
+"stat_rates": [
+50,
+100,
+50,
+100,
+80,
+100,
+152,
+254
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 14 row 23; rates: re-psupedia Masterforce type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job14-cl25",
+"job": 14,
+"class_level": 25,
+"points": 7500,
+"hp_rate": 85,
+"stat_rates": [
+50,
+100,
+50,
+100,
+80,
+100,
+152,
+254
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 14 row 24; rates: re-psupedia Masterforce type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job14-cl26",
+"job": 14,
+"class_level": 26,
+"points": 8000,
+"hp_rate": 85,
+"stat_rates": [
+50,
+100,
+50,
+100,
+80,
+100,
+152,
+254
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 14 row 25; rates: re-psupedia Masterforce type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job14-cl27",
+"job": 14,
+"class_level": 27,
+"points": 8500,
+"hp_rate": 85,
+"stat_rates": [
+50,
+100,
+50,
+100,
+80,
+100,
+152,
+254
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 14 row 26; rates: re-psupedia Masterforce type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job14-cl28",
+"job": 14,
+"class_level": 28,
+"points": 9000,
+"hp_rate": 85,
+"stat_rates": [
+50,
+100,
+50,
+100,
+80,
+100,
+152,
+254
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 14 row 27; rates: re-psupedia Masterforce type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job14-cl29",
+"job": 14,
+"class_level": 29,
+"points": 9500,
+"hp_rate": 85,
+"stat_rates": [
+50,
+100,
+50,
+100,
+80,
+100,
+152,
+254
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 14 row 28; rates: re-psupedia Masterforce type level 20's (its tables stop at 20) (aoti_type_rates.json)"
+},
+{
+"id": "job14-cl30",
+"job": 14,
+"class_level": 30,
+"points": 10000,
+"hp_rate": 85,
+"stat_rates": [
+50,
+100,
+50,
+100,
+80,
+100,
+152,
+254
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "points: AOTI PlyLevelParamData.ynr class table 14 row 29; rates: re-psupedia Masterforce type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job15-cl1",
@@ -3634,7 +12685,8 @@
 100,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 15 row 0"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 15 row 0"
 },
 {
 "id": "job15-cl2",
@@ -3658,7 +12710,8 @@
 100,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 15 row 1"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 15 row 1"
 },
 {
 "id": "job15-cl3",
@@ -3682,7 +12735,8 @@
 100,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 15 row 2"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 15 row 2"
 },
 {
 "id": "job15-cl4",
@@ -3706,7 +12760,8 @@
 100,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 15 row 3"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 15 row 3"
 },
 {
 "id": "job15-cl5",
@@ -3730,7 +12785,8 @@
 100,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 15 row 4"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 15 row 4"
 },
 {
 "id": "job15-cl6",
@@ -3754,7 +12810,8 @@
 100,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 15 row 5"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 15 row 5"
 },
 {
 "id": "job15-cl7",
@@ -3778,7 +12835,8 @@
 100,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 15 row 6"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 15 row 6"
 },
 {
 "id": "job15-cl8",
@@ -3802,7 +12860,8 @@
 100,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 15 row 7"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 15 row 7"
 },
 {
 "id": "job15-cl9",
@@ -3826,7 +12885,8 @@
 100,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 15 row 8"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 15 row 8"
 },
 {
 "id": "job15-cl10",
@@ -3850,7 +12910,508 @@
 100,
 100
 ],
-"source": "PlyLevelParamData.ynr class table 15 row 9"
+"in_beta": true,
+"source": "AOTI PlyLevelParamData.ynr class table 15 row 9"
+},
+{
+"id": "job15-cl11",
+"job": 15,
+"class_level": 11,
+"points": 2500,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 15 row 10"
+},
+{
+"id": "job15-cl12",
+"job": 15,
+"class_level": 12,
+"points": 2800,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 15 row 11"
+},
+{
+"id": "job15-cl13",
+"job": 15,
+"class_level": 13,
+"points": 3100,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 15 row 12"
+},
+{
+"id": "job15-cl14",
+"job": 15,
+"class_level": 14,
+"points": 3400,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 15 row 13"
+},
+{
+"id": "job15-cl15",
+"job": 15,
+"class_level": 15,
+"points": 3700,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 15 row 14"
+},
+{
+"id": "job15-cl16",
+"job": 15,
+"class_level": 16,
+"points": 4000,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 15 row 15"
+},
+{
+"id": "job15-cl17",
+"job": 15,
+"class_level": 17,
+"points": 4300,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 15 row 16"
+},
+{
+"id": "job15-cl18",
+"job": 15,
+"class_level": 18,
+"points": 4600,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 15 row 17"
+},
+{
+"id": "job15-cl19",
+"job": 15,
+"class_level": 19,
+"points": 4900,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 15 row 18"
+},
+{
+"id": "job15-cl20",
+"job": 15,
+"class_level": 20,
+"points": 5200,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 15 row 19"
+},
+{
+"id": "job15-cl21",
+"job": 15,
+"class_level": 21,
+"points": 5500,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 15 row 20"
+},
+{
+"id": "job15-cl22",
+"job": 15,
+"class_level": 22,
+"points": 6000,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 15 row 21"
+},
+{
+"id": "job15-cl23",
+"job": 15,
+"class_level": 23,
+"points": 6500,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 15 row 22"
+},
+{
+"id": "job15-cl24",
+"job": 15,
+"class_level": 24,
+"points": 7000,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 15 row 23"
+},
+{
+"id": "job15-cl25",
+"job": 15,
+"class_level": 25,
+"points": 7500,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 15 row 24"
+},
+{
+"id": "job15-cl26",
+"job": 15,
+"class_level": 26,
+"points": 8000,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 15 row 25"
+},
+{
+"id": "job15-cl27",
+"job": 15,
+"class_level": 27,
+"points": 8500,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 15 row 26"
+},
+{
+"id": "job15-cl28",
+"job": 15,
+"class_level": 28,
+"points": 9000,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 15 row 27"
+},
+{
+"id": "job15-cl29",
+"job": 15,
+"class_level": 29,
+"points": 9500,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 15 row 28"
+},
+{
+"id": "job15-cl30",
+"job": 15,
+"class_level": 30,
+"points": 10000,
+"hp_rate": 100,
+"stat_rates": [
+100,
+100,
+100,
+100,
+100,
+100,
+100,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": false,
+"source": "AOTI PlyLevelParamData.ynr class table 15 row 29"
 }
 ]
 }

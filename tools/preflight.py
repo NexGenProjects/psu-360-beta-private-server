@@ -497,6 +497,17 @@ for r in picks['rows']:
     for a in r['arts']:
         if not any(x['code'] == a for x in load('photon_arts.json')['rows']):
             problems.append('class_picks / %s / arts: %s is not in photon_arts' % (r['id'], a))
+    pick_jobs = {x['job'] for x in picks['rows']}      # needs (added 2026-12-22): other types' levels, each one both level_rules sets reach
+    if not isinstance(r.get('needs'), list):
+        problems.append('class_picks / %s / needs: a list of {job, level} ([] = none)' % r['id'])
+    elif r['needs'] and r['first_pick']:
+        problems.append('class_picks / %s / needs: a first pick has no type levels yet to need' % r['id'])
+    else:
+        for n in r['needs']:
+            if not (isinstance(n.get('job'), int) and isinstance(n.get('level'), int)) or n['job'] == r['job'] or n['job'] not in pick_jobs:
+                problems.append('class_picks / %s / needs: %s must name another class_picks job and a level' % (r['id'], n))
+            elif not 2 <= n['level'] <= max((x['class_level'] for x in load('class_levels.json')['rows'] if x['job'] == n['job'] and x['in_beta']), default=0):
+                problems.append('class_picks / %s / needs: job %d level %d: 2 up to the class levels both level_rules sets have' % (r['id'], n['job'], n['level']))
 seen_quests = set()
 for r in missions['rows']:
     if r['counter'] not in numbers or numbers[r['counter']]['city'] != r['city']:
@@ -541,12 +552,39 @@ for r in load('missions.json')['rows']:
         problems.append('missions / %s / enemy_level: no enemy_levels row for level %s' % (r['id'], r['enemy_level']))
 levels = load('levels.json')
 check_columns(levels, 'levels')
+# added 2026-12-22: level_rules picks AOTI's rows (up to aoti_level_cap) or the in_beta ones with their beta numbers; both sets must hold
+level_rules = levels.get('level_rules', 'beta')
+if level_rules not in ('aoti', 'beta'):
+    problems.append('levels / level_rules: aoti or beta, not %r' % level_rules)
+cap = levels.get('aoti_level_cap', 200)
+if not isinstance(cap, int) or not 2 <= cap <= 200:
+    problems.append('levels / aoti_level_cap: 2 to 200 (the program clamps levels to 200: 823D55D0, 823DC818, 8231A598)')
+
+
+def _level_sets(rows, key):
+    """(name, rows) of both sets: AOTI's and the beta's (in_beta rows with their beta numbers), each in order."""
+    return (('aoti', sorted(rows, key=lambda r: r[key])),
+            ('beta', sorted((dict(r, **r.get('beta', {})) for r in rows if r.get('in_beta')), key=lambda r: r[key])))
+
+
 for key in {r['race'] * 2 + r['sex'] for r in levels['rows']}:
-    rows = sorted((r for r in levels['rows'] if r['race'] * 2 + r['sex'] == key), key=lambda r: r['level'])
-    if [r['level'] for r in rows] != list(range(1, len(rows) + 1)) or any(a['exp'] >= b['exp'] for a, b in zip(rows, rows[1:])):
-        problems.append('levels: race and sex %d must run from level 1 with XP rising' % key)
-    if any(len(r['stats']) != 8 for r in rows):
-        problems.append('levels: 8 stats a row')
+    for which, rows in _level_sets([r for r in levels['rows'] if r['race'] * 2 + r['sex'] == key], 'level'):
+        if [r['level'] for r in rows] != list(range(1, len(rows) + 1)) or any(a['exp'] >= b['exp'] for a, b in zip(rows, rows[1:])):
+            problems.append('levels (%s): race and sex %d must run from level 1 with XP rising' % (which, key))
+        if any(len(r['stats']) != 8 for r in rows):
+            problems.append('levels (%s): 8 stats a row' % which)
+        if any(r['exp'] > 99999999 for r in rows):
+            problems.append('levels (%s): race and sex %d: XP at most 99999999 (823DC800 takes no more)' % (which, key))
+    if len([r for r in levels['rows'] if r['race'] * 2 + r['sex'] == key and r['in_beta']]) != 100:
+        problems.append('levels: race and sex %d: the beta has 100 levels (in_beta)' % key)
+if level_rules == 'aoti' and not any(r['id'].startswith('levels-aoti-') for r in gp['rows']):
+    problems.append('levels / level_rules aoti: game_patch.json has no levels-aoti-* rows (class levels past 10 need them)')
+try:      # the client's PlyLevelParamData.ynr in ga_PlyCommon.nbl and ga_tbl.nbl (only where the game folder is)
+    import aoti_levels
+    if os.path.isdir(aoti_levels.P.DATA):
+        problems += ['levels / %s: %s' % (level_rules, m) for m in aoti_levels.problems()]
+except SystemExit as e:
+    problems.append('levels: tools/aoti_levels.py: %s' % e)
 consumables = load('consumables.json')
 check_columns(consumables, 'consumables')
 for r in consumables['rows']:
@@ -1033,12 +1071,14 @@ for r in load('boxes.json')['rows']:
     if any(k['place'] == r['place'] and r['show_flag'] in (k['show_flag'], k['icon_flag'], k['piece_flag'], k['door_flag']) for k in key_rows):
         problems.append('boxes / %s / show_flag: %s is a key flag of its map' % (r['id'], r['show_flag']))
 class_levels = load('class_levels.json')['rows']
-for job in {r['job'] for r in load('class_stats.json')['rows']}:
-    mine = sorted((r for r in class_levels if r['job'] == job), key=lambda r: r['class_level'])
-    if [r['class_level'] for r in mine] != list(range(1, len(mine) + 1)) or not mine or mine[0]['points'] != 0:
-        problems.append('class_levels / job %d: needs levels 1, 2, ... from 0 points' % job)
-    if any(b['points'] <= a['points'] for a, b in zip(mine, mine[1:])):
-        problems.append('class_levels / job %d: points must rise level by level' % job)
+for job in {r['job'] for r in load('class_stats.json')['rows']} | set(range(15)):      # added 2026-12-22: jobs 0-14 always (AOTI's 15 classes)
+    for which, mine in _level_sets([r for r in class_levels if r['job'] == job], 'class_level'):      # both sets (levels.json level_rules)
+        if [r['class_level'] for r in mine] != list(range(1, len(mine) + 1)) or not mine or mine[0]['points'] != 0:
+            problems.append('class_levels (%s) / job %d: needs levels 1, 2, ... from 0 points' % (which, job))
+        if any(b['points'] <= a['points'] for a, b in zip(mine, mine[1:])):
+            problems.append('class_levels (%s) / job %d: points must rise level by level' % (which, job))
+        if len(mine) > 30 or any(r['points'] > 0xFFFF for r in mine):
+            problems.append('class_levels (%s) / job %d: at most 30 class levels (the levels-aoti-* clamps) and points under 65536 (a u16 in the character block)' % (which, job))
 for r in class_levels:
     if len(r['stat_rates']) != 8 or len(r['race_rates']) != 4:
         problems.append('class_levels / %s: needs 8 stat rates and 4 race rates' % r['id'])

@@ -28,7 +28,7 @@ One sheet row -> one generated piece of code:
   grind_rates.json -> one grinder strength (+1 to +5) per row: its chance by grind -> server/Generated/Zones.g.cs
   art_caps.json    -> the highest art level each class uses (beta and AOTI rules) -> server/Generated/Zones.g.cs
   class_picks.json -> one class a new character can pick per row          -> server/Generated/Zones.g.cs
-  levels.json      -> one level of one race and sex per row             -> server/Generated/Zones.g.cs
+  levels.json      -> one level of one race and sex per row; level_rules picks AOTI's or the beta's levels, class levels and levels-aoti-* patch rows -> server/Generated/Zones.g.cs
   spawns.json      -> one enemy spawn point per row                    -> server/Generated/Zones.g.cs
   boxes.json       -> one breakable box per row                        -> server/Generated/Zones.g.cs
   map_doors.json   -> one door in a mission map per row                -> server/Generated/Zones.g.cs
@@ -234,8 +234,23 @@ def gen_systems():
     return '\n'.join(out) + '\n'
 
 
+def level_rules():
+    """sheets/levels.json level_rules (added 2026-12-22): 'aoti' or 'beta'; the game patch's levels-aoti-* rows only go with 'aoti'."""
+    r = load('levels.json').get('level_rules', 'beta')
+    if r not in ('aoti', 'beta'):
+        raise SystemExit('levels.json level_rules: aoti or beta, not %r' % r)
+    return r
+
+
+def level_set(rows, key, cap):
+    """The rows level_rules picks (added 2026-12-22): AOTI's up to cap, or the in_beta ones with the beta's own numbers (beta) over them."""
+    if level_rules() == 'aoti':
+        return [r for r in rows if r[key] <= cap]
+    return [dict(r, **r.get('beta', {})) for r in rows if r['in_beta']]
+
+
 def patch_rows():
-    return load('game_patch.json')['rows'] + run_patch.rows(load('run_speed.json')) + type_patch.rows(load('type_window.json')) + bag_patch.rows(load('bag_palette.json')) + jukebox_patch.rows(load('jukebox.json')) + mag_patch.rows(load('mag_auto.json')) + roll_patch.rows(load('roll.json'))
+    return [r for r in load('game_patch.json')['rows'] if level_rules() == 'aoti' or not r['id'].startswith('levels-aoti-')] + run_patch.rows(load('run_speed.json')) + type_patch.rows(load('type_window.json')) + bag_patch.rows(load('bag_palette.json')) + jukebox_patch.rows(load('jukebox.json')) + mag_patch.rows(load('mag_auto.json')) + roll_patch.rows(load('roll.json'))
 
 
 def bullet_row(r):
@@ -363,7 +378,7 @@ def gen_zones():
            '        public sealed class Bullet { public int Family, AttackPercent, AccuracyPercent; public string Row; }',
            '        public sealed class PhotonArt { public string Id, Name; public uint Code, Disk; public int Family, Kind, MaxLevel; public bool Starter, Bullet, Technic; public ArtTier[] Tiers; }',
            '        public sealed class ArtTier { public int Exp, ExpStep, Attack, AttackGrowth, Accuracy, AccuracyGrowth; public int[] WikiAttack, WikiAccuracy; public string Head, Pairs; }',
-           '        public sealed class ClassPick { public string Id, Name, Text, StartsWith; public int Job, Quest, ChangePrice; public bool FirstPick; public uint[] Items, Arts; public int[] Counts; public string[] ItemNames; }',
+           '        public sealed class ClassPick { public string Id, Name, Text, StartsWith; public int Job, Quest, ChangePrice; public bool FirstPick; public uint[] Items, Arts; public int[] Counts; public string[] ItemNames; public int[] NeedJobs, NeedLevels; }',      # Need*: class_picks needs (added 2026-12-22)
            '        public sealed class ArtCap { public int Job, SkillCap, BulletCap, TechnicCap, SupportCap; public string Class; }',
            '        public sealed class Restore { public string Id, Xuid, Character, Give, Name; public uint Item; public int Count; }',
            '        public sealed class Consumable { public string Name; public uint Code; public int Heal; public bool Percent, Revive; }',
@@ -566,7 +581,8 @@ def gen_zones():
         out.append('        };')
     out += ['        public static readonly int[][] WeaponRanks = %s;' % ('AotiWeaponRanks' if wr['class_rules'] == 'aoti' else 'BetaWeaponRanks')]
     out += ['        // race * 2 + sex, then level - 1: { exp, hp, 8 stats }', '        public static readonly int[][][] Levels =', '        {']
-    levels = load('levels.json')['rows']
+    ls = load('levels.json')
+    levels = level_set(ls['rows'], 'level', ls.get('aoti_level_cap', 200))      # added 2026-12-22: level_rules picks AOTI's or the beta's
     for key in sorted({r['race'] * 2 + r['sex'] for r in levels}):
         out.append('            new[] {')
         for r in sorted((x for x in levels if x['race'] * 2 + x['sex'] == key), key=lambda x: x['level']):
@@ -614,10 +630,10 @@ def gen_zones():
     out += ['        public static readonly uint[] SupportTechnics = { %s };      // art_caps.json support_technics' % ', '.join('0x' + c for c in support)]
     out += ['        public static readonly ClassPick[] ClassPicks =', '        {']
     for r in load('class_picks.json')['rows']:
-        out.append('            new ClassPick { Id = %s, Name = %s, Text = %s, StartsWith = %s, Job = %d, Quest = %d, ChangePrice = %d, FirstPick = %s, Items = new uint[] { %s }, Counts = new int[] { %s }, ItemNames = new string[] { %s }, Arts = new uint[] { %s } },' % (
+        out.append('            new ClassPick { Id = %s, Name = %s, Text = %s, StartsWith = %s, Job = %d, Quest = %d, ChangePrice = %d, FirstPick = %s, Items = new uint[] { %s }, Counts = new int[] { %s }, ItemNames = new string[] { %s }, Arts = new uint[] { %s }, NeedJobs = new int[] { %s }, NeedLevels = new int[] { %s } },' % (
             cs_str(r['id']), cs_str(r['name']), cs_str(r['text']).replace('\n', '\\n'), cs_str(r['starts_with']).replace('\n', '\\n'), r['job'], r['quest'], r['change_price'], 'true' if r['first_pick'] else 'false',
             ', '.join('0x' + i['item'].upper() for i in r['items']), ', '.join(str(i['count']) for i in r['items']), ', '.join(cs_str(i['name']) for i in r['items']),
-            ', '.join('0x' + a.upper() for a in r['arts'])))
+            ', '.join('0x' + a.upper() for a in r['arts']), ', '.join(str(n['job']) for n in r.get('needs', [])), ', '.join(str(n['level']) for n in r.get('needs', []))))
     out += ['        };', '        public static readonly Restore[] Restores =', '        {']
     for r in load('restores.json')['rows']:
         out.append('            new Restore { Id = %s, Xuid = %s, Character = %s, Give = %s, Item = 0x%s, Name = %s, Count = %d },' % (
@@ -631,8 +647,15 @@ def gen_zones():
     out += ['        };', '        public static readonly ScoreRow[] ScoreRows =', '        {']
     for r in load('mission_score.json')['rows']:
         out.append('            new ScoreRow { Id = %s, Label = %s, Kind = %s, Points = %d, Step = %d, Limit = %d },' % (cs_str(r['id']), cs_str(r['label']), cs_str(r['kind']), r['points'], r['step'], r['limit']))
-    out += ['        };', "        // each class's levels in order, from class_levels.json", '        public static readonly ClassLevel[] ClassLevels =', '        {']
-    for r in sorted(load('class_levels.json')['rows'], key=lambda x: (x['job'], x['class_level'])):
+    class_levels = level_set(load('class_levels.json')['rows'], 'class_level', 30)      # added 2026-12-22: levels.json level_rules picks the set
+    out += ['        };', '        public const string LevelRules = %s;      // levels.json level_rules: aoti or beta (added 2026-12-22)' % cs_str(level_rules()),
+            '        public const int LevelCap = %d, ClassLevelCap = %d;      // the highest level and class level under LevelRules' % (
+                max(r['level'] for r in levels), max(r['class_level'] for r in class_levels)),
+            '        public const int AotiLevelCap = %d, BetaLevelCap = %d, AotiClassLevelCap = %d, BetaClassLevelCap = %d;      // both sets, for dev/Level Rules.json' % (
+                min(ls.get('aoti_level_cap', 200), max(r['level'] for r in ls['rows'])), max(r['level'] for r in ls['rows'] if r['in_beta']),
+                max(r['class_level'] for r in load('class_levels.json')['rows']), max(r['class_level'] for r in load('class_levels.json')['rows'] if r['in_beta'])),
+            "        // each class's levels in order, from class_levels.json", '        public static readonly ClassLevel[] ClassLevels =', '        {']
+    for r in sorted(class_levels, key=lambda x: (x['job'], x['class_level'])):
         out.append('            new ClassLevel { Job = %d, Level = %d, Points = %d, HpRate = %d, StatRates = new[] { %s }, RaceRates = new[] { %s } },' % (
             r['job'], r['class_level'], r['points'], r['hp_rate'], ', '.join(str(v) for v in r['stat_rates']), ', '.join(str(v) for v in r['race_rates'])))
     out += ['        };', '        /// <summary>sheets/map_objects.json: the kinds of object a beta map carries, by obj_param row range (the Level Editor\'s Map objects).</summary>',

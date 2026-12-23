@@ -8,6 +8,8 @@ BASE = 0xA8040          # pointers in the file count from here
 JOBS, TABLES = 0xA224, 0xA264
 LEVELS, ROW = 100, 0x18
 SHEETS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'sheets')
+if 'level_rules' in json.load(open(os.path.join(SHEETS, 'levels.json'), encoding='utf-8')):      # added 2026-12-22
+    raise SystemExit('levels.json and class_levels.json now hold AOTI\'s and the beta\'s levels: tools/aoti_levels.py sheets writes them')
 with open(sys.argv[1], 'rb') as f:
     d = f.read()
 

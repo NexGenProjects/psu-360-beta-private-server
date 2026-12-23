@@ -1,6 +1,6 @@
 {
  "sheet": "class_picks",
- "about": "The classes a new character picks from at the Type Counter (counters list 'classes'), right after creation. One row = one class: job is the character block's +0x42 (class_stats, weapon_ranks, art_caps rows of that job); text is the game's own type description from the character editor's text (PlayerText); items replace the starter pack's weapons (starter_gear rows of type 1) and go in the bag, with the race's variant byte when that item exists in it (item_details); arts are learned at level 1 (photon_arts codes). quest is the number the counter's list uses for the row (no mission has it). A character made before 0.6.82 counts as having picked (its class came from its race). Since 0.6.86 the items and arts here only fill MongoDB the first time: each class's list is a collection in the database <mongo_db>-Classes (PSU-Classes / Hunter, Ranger, Force), one document an item {name, count, order, item} or a learned art {name, order, art}, and the host changes it there (creator 2026-11-10); the name wins over a code left in the document (the code only picks among items of the same name); a document with an art code is a learned art, looked up by name in photon_arts; a name alone is looked up in item_catalog, then photon_arts. Without MongoDB the rows here are used. change_price: the meseta the game's type change window (type_window.json, opened by the type clerk in Guardians Colony 5) takes to change an existing character to this type; the character keeps its items, level, meseta left and each type's type level (block +0xD4), and weapons the new type can't wield (item_details class bits, weapon_ranks) are taken out of its hands. first_pick: true = a new character may pick it (Your Room's Type Counter, the creation menu) and gets its items and arts; false = only the type clerk offers it (changing type keeps your own gear), with no items or arts here. The window shows one price for every type, so every row's change_price must be the same (preflight).",
+ "about": "The classes a new character picks from at the Type Counter (counters list 'classes'), right after creation. One row = one class: job is the character block's +0x42 (class_stats, weapon_ranks, art_caps rows of that job); text is the game's own type description from the character editor's text (PlayerText); items replace the starter pack's weapons (starter_gear rows of type 1) and go in the bag, with the race's variant byte when that item exists in it (item_details); arts are learned at level 1 (photon_arts codes). quest is the number the counter's list uses for the row (no mission has it). A character made before 0.6.82 counts as having picked (its class came from its race). Since 0.6.86 the items and arts here only fill MongoDB the first time: each class's list is a collection in the database <mongo_db>-Classes (PSU-Classes / Hunter, Ranger, Force), one document an item {name, count, order, item} or a learned art {name, order, art}, and the host changes it there (creator 2026-11-10); the name wins over a code left in the document (the code only picks among items of the same name); a document with an art code is a learned art, looked up by name in photon_arts; a name alone is looked up in item_catalog, then photon_arts. Without MongoDB the rows here are used. change_price: the meseta the game's type change window (type_window.json, opened by the type clerk in Guardians Colony 5) takes to change an existing character to this type; the character keeps its items, level, meseta left and each type's type level (block +0xD4), and weapons the new type can't wield (item_details class bits, weapon_ranks) are taken out of its hands. first_pick: true = a new character may pick it (Your Room's Type Counter, the creation menu) and gets its items and arts; false = only the type clerk offers it (changing type keeps your own gear), with no items or arts here. The window shows one price for every type, so every row's change_price must be the same (preflight). needs (added 2026-12-22): the type levels a character must have first, [{job, level}] (all of them; the type level as class_levels gives it for that job's mission points); the type change window marks a type whose needs aren't met as not pickable (0113 row +0 = 0: the game's own refusal window 0x1B) and the server refuses it too. [] = none. AOTI's five new types: re-psupedia's type pages (Acrofighter HU 3 + RA 5, Acrotecher RA 3 + FO 5, Fighmaster FF 10 + FI 10, Gunmaster FG 10 + GT 10, Masterforce FT 10 + WT 10).",
  "columns": [
   "id",
   "job",
@@ -12,6 +12,7 @@
   "quest",
   "change_price",
   "first_pick",
+  "needs",
   "source"
  ],
  "rows": [
@@ -37,6 +38,7 @@
    "quest": 1900000,
    "change_price": 1000,
    "first_pick": true,
+   "needs": [],
    "source": "creator 2026-11-09: Hunter starts with Saber and Handgun; text PlayerText_AE.bin (the editor's type descriptions)"
   },
   {
@@ -61,6 +63,7 @@
    "quest": 1900001,
    "change_price": 1000,
    "first_pick": true,
+   "needs": [],
    "source": "creator 2026-11-09: Ranger starts with Twin Handgun and 2 Photon Charges; text PlayerText_AE.bin (the editor's type descriptions)"
   },
   {
@@ -87,6 +90,7 @@
    "quest": 1900002,
    "change_price": 1000,
    "first_pick": true,
+   "needs": [],
    "source": "creator 2026-11-09: Force starts with a Rod and a Saber and knows Foie. The beta has no plain 'Rod': Rayharod is its first rod (item_catalog Weapons - Rods); text PlayerText_AE.bin (the editor's type descriptions)"
   },
   {
@@ -100,6 +104,7 @@
    "quest": 1900003,
    "change_price": 1000,
    "first_pick": false,
+   "needs": [],
    "source": "PlayerText_AE.bin (the character editor's type description, its own line breaks; type name PlayerText 40); class tables PlyLevelParamData class 3, weapons itemWeaponEquipData row 3; creator 2026-11-22: 'Check to see if you can setup the other classes ... If they hold the code for the class tables in the game set them up if there is no code setup to add them do not add them'"
   },
   {
@@ -113,6 +118,7 @@
    "quest": 1900004,
    "change_price": 1000,
    "first_pick": false,
+   "needs": [],
    "source": "PlayerText_AE.bin (the character editor's type description, its own line breaks; type name PlayerText 41); class tables PlyLevelParamData class 4, weapons itemWeaponEquipData row 4; creator 2026-11-22: 'Check to see if you can setup the other classes ... If they hold the code for the class tables in the game set them up if there is no code setup to add them do not add them'"
   },
   {
@@ -126,6 +132,7 @@
    "quest": 1900005,
    "change_price": 1000,
    "first_pick": false,
+   "needs": [],
    "source": "PlayerText_AE.bin (the character editor's type description, its own line breaks; type name PlayerText 42); class tables PlyLevelParamData class 5, weapons itemWeaponEquipData row 5; creator 2026-11-22: 'Check to see if you can setup the other classes ... If they hold the code for the class tables in the game set them up if there is no code setup to add them do not add them'"
   },
   {
@@ -139,6 +146,7 @@
    "quest": 1900006,
    "change_price": 1000,
    "first_pick": false,
+   "needs": [],
    "source": "PlayerText_AE.bin (the character editor's type description, its own line breaks; type name PlayerText 43); class tables PlyLevelParamData class 6, weapons itemWeaponEquipData row 6; creator 2026-11-22: 'Check to see if you can setup the other classes ... If they hold the code for the class tables in the game set them up if there is no code setup to add them do not add them'"
   },
   {
@@ -152,6 +160,7 @@
    "quest": 1900007,
    "change_price": 1000,
    "first_pick": false,
+   "needs": [],
    "source": "PlayerText_AE.bin (the character editor's type description, its own line breaks; type name PlayerText 44); class tables PlyLevelParamData class 7, weapons itemWeaponEquipData row 7; creator 2026-11-22: 'Check to see if you can setup the other classes ... If they hold the code for the class tables in the game set them up if there is no code setup to add them do not add them'"
   },
   {
@@ -165,6 +174,7 @@
    "quest": 1900008,
    "change_price": 1000,
    "first_pick": false,
+   "needs": [],
    "source": "PlayerText_AE.bin (the character editor's type description, its own line breaks; type name PlayerText 45); class tables PlyLevelParamData class 8, weapons itemWeaponEquipData row 8; creator 2026-11-22: 'Check to see if you can setup the other classes ... If they hold the code for the class tables in the game set them up if there is no code setup to add them do not add them'"
   },
   {
@@ -178,7 +188,123 @@
    "quest": 1900009,
    "change_price": 1000,
    "first_pick": false,
+   "needs": [],
    "source": "PlayerText_AE.bin (the character editor's type description, its own line breaks; type name PlayerText 46); class tables PlyLevelParamData class 9, weapons itemWeaponEquipData row 9; creator 2026-11-22: 'Check to see if you can setup the other classes ... If they hold the code for the class tables in the game set them up if there is no code setup to add them do not add them'"
+  },
+  {
+   "id": "acrofighter",
+   "job": 10,
+   "name": "Acrofighter",
+   "text": "Advanced type\nskilled with single-\nhanded weapons.\nHas very fast reflexes\nand can use multiple\nweapons.",
+   "starts_with": "Changing type keeps\nyour own gear.",
+   "items": [],
+   "arts": [],
+   "quest": 1900010,
+   "change_price": 1000,
+   "first_pick": false,
+   "needs": [
+    {
+     "job": 0,
+     "level": 3
+    },
+    {
+     "job": 1,
+     "level": 5
+    }
+   ],
+   "source": "AOTI 360 PlayerText_AE.bin (package.stfs ga_Text_AE.nbl: type name line 48, description line 80, its own line breaks; the beta's PlayerText gets them at 47 and 79 through tools/pc_items.py text_lines, staging ~/psu-work/items/classes.json); class table PlyLevelParamData 10 (all 100: no data); weapons weapon_ranks job 10; AOTI's unlock rules (which type levels open it) are in no file: the type clerk offers it to everyone, as the other types; 'converting everything to aoti' (2026-12-22); needs: re-psupedia's Acrofighter page ('Requirements', http://re-psupedia.info/Acrofighter, saved 2026-12-22 in ~/psu-work/items/classes/finish/web), the same on the Clementine wiki's Types page"
+  },
+  {
+   "id": "acrotecher",
+   "job": 11,
+   "name": "Acrotecher",
+   "text": "Advanced type\nspecializing in\nsupport. Has\nvarious combat\nabilities, and\nTECHNIC focus.",
+   "starts_with": "Changing type keeps\nyour own gear.",
+   "items": [],
+   "arts": [],
+   "quest": 1900011,
+   "change_price": 1000,
+   "first_pick": false,
+   "needs": [
+    {
+     "job": 1,
+     "level": 3
+    },
+    {
+     "job": 2,
+     "level": 5
+    }
+   ],
+   "source": "AOTI 360 PlayerText_AE.bin (package.stfs ga_Text_AE.nbl: type name line 49, description line 81, its own line breaks; the beta's PlayerText gets them at 48 and 80 through tools/pc_items.py text_lines, staging ~/psu-work/items/classes.json); class table PlyLevelParamData 11 (all 100: no data); weapons weapon_ranks job 11; AOTI's unlock rules (which type levels open it) are in no file: the type clerk offers it to everyone, as the other types; 'converting everything to aoti' (2026-12-22); needs: re-psupedia's Acrotecher page ('Requirements', http://re-psupedia.info/Acrotecher, saved 2026-12-22 in ~/psu-work/items/classes/finish/web), the same on the Clementine wiki's Types page and in the AOTI-era FAQs (Neoseeker, PSO-World)"
+  },
+  {
+   "id": "fighmaster",
+   "job": 12,
+   "name": "Fighmaster",
+   "text": "An advanced type\nspecializing in\nclose-quarters\nmelee combat.\nAn expert at striking\nattacks.",
+   "starts_with": "Changing type keeps\nyour own gear.",
+   "items": [],
+   "arts": [],
+   "quest": 1900012,
+   "change_price": 1000,
+   "first_pick": false,
+   "needs": [
+    {
+     "job": 6,
+     "level": 10
+    },
+    {
+     "job": 3,
+     "level": 10
+    }
+   ],
+   "source": "AOTI 360 PlayerText_AE.bin (package.stfs ga_Text_AE.nbl: type name line 50, description line 82, its own line breaks; the beta's PlayerText gets them at 49 and 81 through tools/pc_items.py text_lines, staging ~/psu-work/items/classes.json); class table PlyLevelParamData 12 (all 100: no data); weapons weapon_ranks job 12; AOTI's unlock rules (which type levels open it) are in no file: the type clerk offers it to everyone, as the other types; 'converting everything to aoti' (2026-12-22); needs: re-psupedia's Fighmaster page ('Requirements', http://re-psupedia.info/Fighmaster, saved 2026-12-22 in ~/psu-work/items/classes/finish/web), the same on the Clementine wiki's Types page"
+  },
+  {
+   "id": "gunmaster",
+   "job": 13,
+   "name": "Gunmaster",
+   "text": "An advanced type\nspecializing in\nlong-range combat.\nAn expert at ranged\nattacks.",
+   "starts_with": "Changing type keeps\nyour own gear.",
+   "items": [],
+   "arts": [],
+   "quest": 1900013,
+   "change_price": 1000,
+   "first_pick": false,
+   "needs": [
+    {
+     "job": 7,
+     "level": 10
+    },
+    {
+     "job": 4,
+     "level": 10
+    }
+   ],
+   "source": "AOTI 360 PlayerText_AE.bin (package.stfs ga_Text_AE.nbl: type name line 51, description line 83, its own line breaks; the beta's PlayerText gets them at 50 and 82 through tools/pc_items.py text_lines, staging ~/psu-work/items/classes.json); class table PlyLevelParamData 13 (all 100: no data); weapons weapon_ranks job 13; AOTI's unlock rules (which type levels open it) are in no file: the type clerk offers it to everyone, as the other types; 'converting everything to aoti' (2026-12-22); needs: re-psupedia's Gunmaster page ('Requirements', http://re-psupedia.info/Gunmaster, saved 2026-12-22 in ~/psu-work/items/classes/finish/web), the same on the Clementine wiki's Types page; an AOTI-era 0D03 the old community server kept (ServerParser.cs) shows a Gunmaster with Fortegunner and Guntecher at type level 20"
+  },
+  {
+   "id": "masterforce",
+   "job": 14,
+   "name": "Masterforce",
+   "text": "An advanced type\nspecializing in\nTECHNICs. An\nexpert at TECHNIC\nbased attacks.",
+   "starts_with": "Changing type keeps\nyour own gear.",
+   "items": [],
+   "arts": [],
+   "quest": 1900014,
+   "change_price": 1000,
+   "first_pick": false,
+   "needs": [
+    {
+     "job": 8,
+     "level": 10
+    },
+    {
+     "job": 5,
+     "level": 10
+    }
+   ],
+   "source": "AOTI 360 PlayerText_AE.bin (package.stfs ga_Text_AE.nbl: type name line 52, description line 84, its own line breaks; the beta's PlayerText gets them at 51 and 83 through tools/pc_items.py text_lines, staging ~/psu-work/items/classes.json); class table PlyLevelParamData 14 (all 100: no data); weapons weapon_ranks job 14; AOTI's unlock rules (which type levels open it) are in no file: the type clerk offers it to everyone, as the other types; 'converting everything to aoti' (2026-12-22); needs: re-psupedia's Masterforce page ('Requirements', http://re-psupedia.info/Masterforce, saved 2026-12-22 in ~/psu-work/items/classes/finish/web), the same on the Clementine wiki's Types page"
   }
  ]
 }

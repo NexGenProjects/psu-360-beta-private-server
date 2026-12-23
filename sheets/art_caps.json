@@ -177,6 +177,81 @@
     "support_technic": 0
    },
    "source": "re-psupedia Photon arts page, PA level caps (saved copy psu-work/wiki/pa_Photon_arts.html): skill 30, bullet 40, TECHNICs '--' (none): 1, its weapons decide whether it can cast; the beta's own tables stop at level 30; creator 2026-11-22: 'Check to see if you can setup the other classes ... If they hold the code for the class tables in the game set them up if there is no code setup to add them do not add them'; bullet_cap 40 held to 30 (the beta's highest art level)"
+  },
+  {
+   "id": "acrofighter",
+   "job": 10,
+   "class": "Acrofighter",
+   "skill_cap": 30,
+   "bullet_cap": 30,
+   "technic_cap": 1,
+   "aoti": {
+    "skill": 40,
+    "bullet": 30,
+    "attack_technic": 0,
+    "support_technic": 0
+   },
+   "source": "re-psupedia Photon arts page, PA level caps (saved copy psu-work/wiki/pa_Photon_arts.html), column AF: skill 40, bullet 30, attack TECHNICs --, support TECHNICs --; beta rules (one technic cap): held to 30 (the beta's highest art level), '--' = 1; aoti: the page's numbers, 0 = '--'; 'converting everything to aoti' (2026-12-22)"
+  },
+  {
+   "id": "acrotecher",
+   "job": 11,
+   "class": "Acrotecher",
+   "skill_cap": 20,
+   "bullet_cap": 20,
+   "technic_cap": 30,
+   "aoti": {
+    "skill": 20,
+    "bullet": 20,
+    "attack_technic": 30,
+    "support_technic": 50
+   },
+   "source": "re-psupedia Photon arts page, PA level caps (saved copy psu-work/wiki/pa_Photon_arts.html), column AT: skill 20, bullet 20, attack TECHNICs 30, support TECHNICs 50; beta rules (one technic cap): held to 30 (the beta's highest art level), '--' = 1; aoti: the page's numbers, 0 = '--'; 'converting everything to aoti' (2026-12-22)"
+  },
+  {
+   "id": "fighmaster",
+   "job": 12,
+   "class": "Fighmaster",
+   "skill_cap": 30,
+   "bullet_cap": 1,
+   "technic_cap": 1,
+   "aoti": {
+    "skill": 50,
+    "bullet": 0,
+    "attack_technic": 0,
+    "support_technic": 0
+   },
+   "source": "re-psupedia Photon arts page, PA level caps (saved copy psu-work/wiki/pa_Photon_arts.html), column FM: skill 50, bullet --, attack TECHNICs --, support TECHNICs --; beta rules (one technic cap): held to 30 (the beta's highest art level), '--' = 1; aoti: the page's numbers, 0 = '--'; 'converting everything to aoti' (2026-12-22)"
+  },
+  {
+   "id": "gunmaster",
+   "job": 13,
+   "class": "Gunmaster",
+   "skill_cap": 1,
+   "bullet_cap": 30,
+   "technic_cap": 1,
+   "aoti": {
+    "skill": 0,
+    "bullet": 50,
+    "attack_technic": 0,
+    "support_technic": 0
+   },
+   "source": "re-psupedia Photon arts page, PA level caps (saved copy psu-work/wiki/pa_Photon_arts.html), column GM: skill --, bullet 50, attack TECHNICs --, support TECHNICs --; beta rules (one technic cap): held to 30 (the beta's highest art level), '--' = 1; aoti: the page's numbers, 0 = '--'; 'converting everything to aoti' (2026-12-22)"
+  },
+  {
+   "id": "masterforce",
+   "job": 14,
+   "class": "Masterforce",
+   "skill_cap": 1,
+   "bullet_cap": 1,
+   "technic_cap": 30,
+   "aoti": {
+    "skill": 0,
+    "bullet": 0,
+    "attack_technic": 50,
+    "support_technic": 10
+   },
+   "source": "re-psupedia Photon arts page, PA level caps (saved copy psu-work/wiki/pa_Photon_arts.html), column MF: skill --, bullet --, attack TECHNICs 50, support TECHNICs 10; beta rules (one technic cap): held to 30 (the beta's highest art level), '--' = 1; aoti: the page's numbers, 0 = '--'; 'converting everything to aoti' (2026-12-22)"
   }
  ]
 }

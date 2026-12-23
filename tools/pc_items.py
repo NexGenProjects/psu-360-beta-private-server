@@ -533,6 +533,307 @@ def weapon_replace(f, maker, idx, was, row):
     return True
 
 
+# ---- class bits and type text for AOTI's classes (added 2026-12-22, 'converting everything to aoti': jobs 10-14, Acrofighter .. Masterforce)
+# The beta's 823E24E0 refuses an item whose class mask lacks bit (1 << job): a weapon's row +0x10 / detail +0xC, a line shield's row +0x16 /
+# detail +0xE, all read as 16 bits (lhz; 823E2C20 / 823E2E40 copy the whole row). Nearly every beta weapon and shield has 0x03FF (jobs 0-9 = every
+# beta class); AOTI's own data has 16-bit masks (the PC patch's shields: 0xFFFF for every class), so a staging file's "class_bits" {"from": "03ff",
+# "to": "7fff"} sets every weapon and shield mask that is exactly "from" to "to" in ga_ItemParam.nbl, sheets/item_details.json and
+# dev/Imported Items.json. Masks naming fewer classes stay as they are.
+def load_class_bits():
+    """The staging files' class_bits rules: [(from, to)]."""
+    out = []
+    for path in sorted(glob.glob(os.path.join(STAGE, '*.json'))):
+        try:
+            s = json.load(open(path, encoding='utf-8'))
+        except ValueError:
+            continue
+        cb = s.get('class_bits') if isinstance(s, dict) else None
+        if cb:
+            out.append((int(cb['from'], 16), int(cb['to'], 16)))
+    return out
+
+
+def class_bits_param(param, rules):
+    """Weapon rows (+0x10) and line shield rows (+0x16) of ga_ItemParam whose mask is a rule's 'from': set to its 'to'. Returns the count."""
+    n = 0
+    for f in param:
+        if f.name.startswith('itemWeaponParam_'):
+            r = f.root()
+            for m in range(4):
+                table = f.u32(r + 8 + m * 4)
+                ks = {f.d[r + 0x18 + m * 0xE + i] for i in range(0xE)} - {0xFF}
+                for k in sorted(ks) if table else []:
+                    at = table + k * 0x40 + 0x10
+                    for a, b in rules:
+                        if f.u16(at) == a:
+                            f.set16(at, b); n += 1
+        elif f.name.startswith('itemShieldParam_'):
+            r = f.root()
+            count, table = f.u32(r), f.u32(r + 4)
+            for i in range(count):
+                at = table + i * 0x18 + 0x16
+                for a, b in rules:
+                    if at + 2 <= len(f.d) and f.u16(at) == a:
+                        f.set16(at, b); n += 1
+    return n
+
+
+def class_bits_detail(code, detail, rules):
+    """An item's 0A0A detail hex with its class mask (weapon +0xC, line shield +0xE, little-endian) set by the rules."""
+    at = {'01': 0xC, '02': 0xE}.get(code[:2].lower())
+    if at is None or not detail or len(detail) < (at + 2) * 2:
+        return detail
+    d = bytearray.fromhex(detail)
+    for a, b in rules:
+        if struct.unpack('<H', d[at:at + 2])[0] == a:
+            d[at:at + 2] = struct.pack('<H', b)
+    return d.hex()
+
+
+def class_bits_sheets(rules):
+    """sheets/item_details.json and dev/Imported Items.json: the same rules on every row's detail. Returns the rows changed."""
+    n = 0
+    path = os.path.join(SHEETS, 'item_details.json')
+    s = json.load(open(path, encoding='utf-8'))
+    for r in s['rows']:
+        d = class_bits_detail(r['item'], r.get('detail'), rules)
+        if d != r.get('detail'):
+            r['detail'] = d; n += 1
+    if n:
+        with open(path, 'w', encoding='utf-8', newline='\n') as f:
+            json.dump(s, f, indent=1, ensure_ascii=False)
+            f.write('\n')
+    path = os.path.join(DEV, 'Imported Items.json')
+    rows, m = read_json(path, []), 0
+    for r in rows:
+        d = class_bits_detail(r['item'], r.get('detail'), rules)
+        if d != r.get('detail'):
+            r['detail'] = d; m += 1
+    if m:
+        with open(path, 'w', encoding='utf-8', newline='\n') as f:
+            f.write('[\n' + ',\n'.join('  ' + json.dumps(r, ensure_ascii=False, separators=(',', ':')) for r in rows) + '\n]\n')
+    return n + m
+
+
+def load_text_lines():
+    """The staging files' text_lines: lines of a text archive's inner files that are no item's name (the type names and descriptions in
+    PlayerText_AE/F/G.bin). Each {"lang": AE/F/G, "file", "group", "line", "was", "text"}: written while the line is "was" (null: one past the
+    group's end, so the group grows by it), kept when it already is "text"."""
+    out = []
+    for path in sorted(glob.glob(os.path.join(STAGE, '*.json'))):
+        try:
+            s = json.load(open(path, encoding='utf-8'))
+        except ValueError:
+            continue
+        out += [dict(t, _file=os.path.basename(path)) for t in (s.get('text_lines', []) if isinstance(s, dict) else [])]
+    return out
+
+
+def text_lines_apply(files_by_lang, lines, report, skipped):
+    """files_by_lang {AE/F/G: [File]}: writes the staged lines in order. Returns nothing; the files' bytes change in place."""
+    for lang in sorted({t['lang'] for t in lines}):
+        fs = {f.name: f for f in files_by_lang.get(lang, [])}
+        for name in sorted({t['file'] for t in lines if t['lang'] == lang}):
+            f = fs.get(name)
+            if f is None:
+                skipped.append('text_lines: no %s in ga_Text_%s.nbl' % (name, lang)); continue
+            g, wrote = text_groups(bytes(f.d)), 0
+            for t in sorted((t for t in lines if t['lang'] == lang and t['file'] == name), key=lambda t: (t['group'], t['line'])):
+                grp = g[t['group']] if t['group'] < len(g) else None
+                have = grp[t['line']] if grp is not None and t['line'] < len(grp) else None
+                if have == t['text']:
+                    continue
+                if grp is not None and ((t['was'] is None and t['line'] == len(grp)) or (t['was'] is not None and have == t['was'])):
+                    if t['was'] is None:
+                        grp.append(t['text'])
+                    else:
+                        grp[t['line']] = t['text']
+                    wrote += 1
+                else:
+                    skipped.append('text_lines: %s %s group %d line %d is %r, not %r (kept)' % (lang, name, t['group'], t['line'], have, t['was']))
+            if wrote:
+                f.d = text_write(bytes(f.d), g)
+                f.d[0:4] = struct.pack('<I', len(f.d))      # the file's +0 is its size (PlayerText_AE.bin's first copy: 0x19EE, its length)
+                report.append('text_lines: %s %s, %d line(s) written' % (lang, name, wrote))
+
+
+# ---- AOTI's values on the beta's own items (added 2026-12-22, 'converting everything to aoti': ~/psu-work/items/aoti_values.json, made by
+# ~/psu-work/items/aoti_values/stage.py). A staging file's "beta_values" entries each change one value of an item the beta already has, and
+# only while it still holds the entry's "was" (the first copy's value; a turned-round file, stage.py --undo, puts the first copies back):
+#   {"what": "row", "file", "layout": "weapon"|"groups", "group", "index", "row", "was", "mask_at"}  a ga_ItemParam row (mask_at: its class
+#       mask, compared and written through the class_bits rules, which may have set it 03ff -> 7fff)
+#   {"what": "common", "code", "value", "was"}   itemCommonInfo byte     {"what": "price", "code", "price", "was"}   item00ValueData price
+#   {"what": "sheet", "code", "sheet", "id", "set": {..}, "was": {..}}   the server's copy: a row of sheets/<sheet> by id (detail through class_bits)
+#   {"what": "recipe", "code", "kind", "output", "materials": [4], "was": {"output", "materials"}}   a board's Output and Material1-4 rows of
+#       xf_BoardParam.nbl (added 2026-12-22; its Param row stays), then tools/synthesis.py makes sheets/synthesis.json from the file again
+def load_beta_values():
+    """The staging files' beta_values entries."""
+    out = []
+    for path in sorted(glob.glob(os.path.join(STAGE, '*.json'))):
+        try:
+            s = json.load(open(path, encoding='utf-8'))
+        except ValueError:
+            continue
+        out += [dict(e, _file=os.path.basename(path)) for e in (s.get('beta_values', []) if isinstance(s, dict) else [])]
+    return out
+
+
+def class_bits_row(row, at, rules):
+    """A row with its class mask (big-endian u16 at `at`) set by the class_bits rules."""
+    if at is None:
+        return row
+    r = bytearray(row)
+    for a, b in rules:
+        if struct.unpack('>H', bytes(r[at:at + 2]))[0] == a:
+            r[at:at + 2] = struct.pack('>H', b)
+    return bytes(r)
+
+
+def beta_row_at(f, e):
+    """Where a beta_values row sits in its file (None: no such row)."""
+    if e['layout'] == 'weapon':
+        r = f.root()
+        table, k = f.u32(r + 8 + e['group'] * 4), f.d[r + 0x18 + e['group'] * 0xE + e['index']]
+        return None if not table or k == 0xFF else table + k * 0x40
+    n, p = groups_rows(f, e['group'])
+    return p + e['index'] * (len(e['row']) // 2) if e['index'] < n else None
+
+
+def value_at(f, code):
+    """Where the item's price sits in item00ValueData (None: no row)."""
+    slot, key = value_slot(f, code)
+    n, at = f.u16(slot), f.u32(slot + 4)
+    return next((at + i * 8 + 4 for i in range(n) if f.u32(at + i * 8) == key), None)
+
+
+def beta_value_now(param, common, values, e):
+    """A beta_values entry's value as the files hold it now, in the entry's own form (row hex, byte, price); None when absent."""
+    if e['what'] == 'row':
+        f = by_name(param, e['file'].rsplit('.', 1)[0])
+        at = beta_row_at(f, e) if f is not None else None
+        return None if at is None else bytes(f.d[at:at + len(e['row']) // 2]).hex()
+    if e['what'] == 'common':
+        return common.get(e['code'])
+    if e['what'] == 'price':
+        at = value_at(values, e['code'])
+        return None if at is None else values.u32(at)
+    return None
+
+
+def beta_value_state(e, now, rules):
+    """'in' (the staged value), 'was' (still the old one) or 'other'."""
+    if e['what'] == 'row':
+        m = e.get('mask_at')
+        if now in (e['row'], class_bits_row(bytes.fromhex(e['row']), m, rules).hex()):
+            return 'in'
+        return 'was' if now in (e['was'], class_bits_row(bytes.fromhex(e['was']), m, rules).hex()) else 'other'
+    want = e['value'] if e['what'] == 'common' else e['price']
+    return 'in' if now == want else 'was' if now == e['was'] else 'other'
+
+
+def beta_values_apply(param, common, values, entries, rules, report, skipped):
+    """The row, common and price entries, each written only while the file holds its 'was'."""
+    n = 0
+    for e in entries:
+        if e['what'] not in ('row', 'common', 'price'):
+            continue
+        now = beta_value_now(param, common, values, e)
+        state = beta_value_state(e, now, rules)
+        if state == 'in':
+            continue
+        if state == 'other':
+            skipped.append('beta_values %s %s %s: holds %s, not its staged was (kept)' % (e['code'], e.get('name', ''), e['what'], now))
+            continue
+        if e['what'] == 'row':
+            f = by_name(param, e['file'].rsplit('.', 1)[0])
+            at, row = beta_row_at(f, e), bytes.fromhex(e['row'])
+            if now != e['was']:      # the mask already set by class_bits: the new row the same way
+                row = class_bits_row(row, e.get('mask_at'), rules)
+            f.d[at:at + len(row)] = row
+        elif e['what'] == 'common':
+            common.set(e['code'], e['value'])
+        else:
+            values.set32(value_at(values, e['code']), e['price'])
+        n += 1
+    if n:
+        report.append('beta_values: %d value(s) of the beta\'s own items written (rows, itemCommonInfo, prices)' % n)
+
+
+def beta_recipe_now(boards, e):
+    """added 2026-12-22: a beta_values recipe's board as xf_BoardParam.nbl holds it now ({output, materials}); None when it has no row."""
+    if by_name(boards, e['kind'] + 'Param') is None:
+        return None
+    i = board_rows(boards, e['kind']).get(e['code'])
+    if i is None:
+        return None
+    o, m = board_recipe(boards, e['kind'], i)
+    return {'output': o.hex(), 'materials': [x.hex() for x in m]}
+
+
+def beta_recipe_state(e, now):
+    """added 2026-12-22: 'in', 'was' or 'other'."""
+    if now == {'output': e['output'], 'materials': e['materials']}:
+        return 'in'
+    return 'was' if now == e['was'] else 'other'
+
+
+def beta_values_recipes(boards, entries, report, skipped):
+    """added 2026-12-22: the recipe entries, each written only while the board's Output and Material rows are its 'was'."""
+    n = 0
+    for e in entries:
+        if e['what'] != 'recipe':
+            continue
+        now = beta_recipe_now(boards, e)
+        state = beta_recipe_state(e, now)
+        if state == 'in':
+            continue
+        if state == 'other':
+            skipped.append('beta_values %s %s recipe: %s (kept)' % (e['code'], e.get('name', ''), 'no row' if now is None else 'not its staged was'))
+            continue
+        i = board_rows(boards, e['kind'])[e['code']]
+        param = bytes(by_name(boards, e['kind'] + 'Param').d[0x14 + i * 5:0x19 + i * 5])
+        board_write(boards, e['kind'], i, param, bytes.fromhex(e['output']), [bytes.fromhex(x) for x in e['materials']])
+        n += 1
+    if n:
+        report.append('beta_values: %d board recipe(s) of the beta\'s own boards written' % n)
+
+
+def synthesis_sheet():
+    """added 2026-12-22: sheets/synthesis.json made again from xf_BoardParam.nbl (tools/synthesis.py), after the file changed."""
+    r = subprocess.run([sys.executable, '-I', '-X', 'utf8', os.path.join(HERE, 'synthesis.py'), os.path.join(DATA, BOARD),
+                        os.path.join(DEV, 'Imported Items.json')], cwd=ROOT, capture_output=True, text=True)
+    print('synthesis.json: ' + (r.stdout.strip().splitlines() or ['?'])[-1] if r.returncode == 0 else
+          'synthesis.json NOT made again (tools/synthesis.py failed: %s)' % ((r.stdout + r.stderr).strip().splitlines() or ['?'])[-1])
+
+
+def beta_values_sheets(entries, rules, sheets=SHEETS, write=True):
+    """The sheet entries: each row (by id) set while its fields hold 'was' (the detail through class_bits). Returns (written, [not written])."""
+    by, n, skip = {}, 0, []
+    for e in entries:
+        if e['what'] == 'sheet':
+            by.setdefault(e['sheet'], []).append(e)
+    for name, es in sorted(by.items()):
+        path = os.path.join(sheets, name)
+        s = json.load(open(path, encoding='utf-8'))
+        rows, dirty = {r.get('id'): r for r in s['rows']}, False
+        for e in es:
+            norm = lambda d: {k: (class_bits_detail(e['code'], v, rules) if k == 'detail' else v) for k, v in d.items()}
+            r = rows.get(e['id'])
+            have = norm({k: r.get(k) for k in e['set']}) if r is not None else None
+            if have == norm(e['set']):
+                continue
+            if have != norm(e['was']):
+                skip.append('beta_values %s / %s: %s, not its staged was (kept)' % (name, e['id'], 'no such row' if r is None else have))
+                continue
+            r.update(norm(e['set']))
+            n, dirty = n + 1, True
+        if dirty and write:
+            with open(path, 'w', encoding='utf-8', newline='\n') as f:
+                json.dump(s, f, indent=1, ensure_ascii=False)
+                f.write('\n')
+    return n, skip
+
+
 def skill_kind_add(f, kind, rows, pairs):
     """added 2026-12-22 (tools/aoti_arts.py): an itemSkillParam kind the beta has no rows for (root {tiers, ptr pairs, ptr kind[7]}, 823E01B0): its tier
     rows before the root and the kind's pointer; bytes 0x18-0x1A of each row name the pairs (pairs: per tier three 4-byte hex values) by value,
@@ -1423,7 +1724,12 @@ def apply(dry):
                 n, ptr = groups_rows(f, group)
                 width = len(bytes.fromhex(next(iter(rows.values()))['row']))
                 for i, p in rows.items():
-                    if i < n and bytes(f.d[ptr + i * width:ptr + (i + 1) * width]).hex() != p['row'] and p.get('_item'):
+                    now = bytes(f.d[ptr + i * width:ptr + (i + 1) * width]).hex() if i < n else None
+                    was = p.get('was') or []      # added 2026-12-22: 'was' (one row or a list) = what an earlier apply wrote: replaced by 'row'
+                    if now is not None and now != p['row'] and now in (was if isinstance(was, list) else [was]):
+                        f.d[ptr + i * width:ptr + (i + 1) * width] = bytes.fromhex(p['row'])
+                        report.append('%s group %d row %d: row replaced (it was the staged "was")' % (fname, group, i))
+                    elif now is not None and now != p['row'] and p.get('_item'):
                         report.append('%s group %d row %d: the beta has its own row (kept): %s' % (fname, group, i, p.get('_item')))
                 added = groups_add(f, group, {i: bytes.fromhex(p['row']) for i, p in rows.items() if i >= n}, width) if any(i >= n for i in rows) else 0
                 if added:
@@ -1432,7 +1738,8 @@ def apply(dry):
                 for i, p in rows.items():
                     if weapon_add(f, group, i, bytes.fromhex(p['row'])):
                         report.append('%s maker %d number %d: row added' % (fname, group, i))
-                    elif p.get('was') and weapon_replace(f, group, i, bytes.fromhex(p['was']), bytes.fromhex(p['row'])):
+                    elif p.get('was') and any(weapon_replace(f, group, i, bytes.fromhex(w), bytes.fromhex(p['row']))      # 'was' may list several (added 2026-12-22)
+                                              for w in (p['was'] if isinstance(p['was'], list) else [p['was']])):
                         report.append('%s maker %d number %d: row replaced (it was the staged "was")' % (fname, group, i))
             elif layout == 'skillkind':      # added 2026-12-22: tools/aoti_arts.py
                 for p in rows.values():
@@ -1605,6 +1912,22 @@ def apply(dry):
                 explain_changes.setdefault(lang, {})[e] = pack_nbl([File(a['files'][0]['name'], atk, [])])
                 report.append('%s: explanation written (%s entry %d)' % (it['code'], lang, e))
 
+    # 4a. AOTI's values on the beta's own items (added 2026-12-22): beta_values rows, itemCommonInfo bytes and prices, each only over its 'was'
+    bv = load_beta_values()
+    if bv:
+        beta_values_apply(param, common, values, bv, load_class_bits(), report, skipped)
+        beta_values_recipes(boards, bv, report, skipped)      # added 2026-12-22
+
+    # 4b. AOTI's classes (added 2026-12-22): staged text_lines (type names and descriptions) and class_bits (weapon and shield masks)
+    tl = load_text_lines()
+    if tl:
+        text_lines_apply(dict({'AE': texts}, **lang_texts), tl, report, skipped)
+    cb = load_class_bits()
+    if cb:
+        n = class_bits_param(param, cb)
+        if n:
+            report.append('class_bits: %d weapon/shield class masks %s' % (n, ', '.join('%04x -> %04x' % r for r in cb)))
+
     # 5. the files
     after = {PARAM: pack_nbl(param), TEXT: pack_nbl(texts), BOARD: pack_nbl(boards), SHOP: bytes(values.d)}
     after.update({lang_text(l): pack_nbl(fs) for l, fs in lang_texts.items()})      # added 2026-12-22
@@ -1613,6 +1936,9 @@ def apply(dry):
     if skipped:
         print('\nnot added:\n  ' + '\n  '.join(skipped))
     if dry:
+        if bv:      # added 2026-12-22
+            k, sk = beta_values_sheets(bv, load_class_bits(), write=False)
+            print('beta_values: %d sheet row(s) would be set%s' % (k, ''.join('\n  ' + x for x in sk)))
         print('\n(dry run) would write:', changed or 'nothing')
         return
     for n in changed:
@@ -1692,6 +2018,15 @@ def apply(dry):
         json.dump(arts, f, indent=1, ensure_ascii=False)
         if ends:
             f.write('\n')
+    if bv:      # added 2026-12-22: the server's copy of the beta_values (item_details, item_values, item_catalog, shop_items rows), before class_bits
+        k, sk = beta_values_sheets(bv, load_class_bits())
+        print('beta_values: %d sheet row(s) set%s' % (k, ''.join('\n  ' + x for x in sk)))
+    if cb:      # added 2026-12-22: the server's copy of the masks (item_details.json, dev/Imported Items.json), after their rows are written
+        n = class_bits_sheets(cb)
+        if n:
+            print('class_bits: %d detail rows (item_details.json, Imported Items.json)' % n)
+    if BOARD in changed:      # added 2026-12-22: the server's recipes follow the file
+        synthesis_sheet()
     print('\nwritten:', changed or 'no game file (already in)', '| applied:', ', '.join(used), '|', len(done), 'items known to the server (dev/Imported Items.json)')
     if left:
         print(len(left), 'left out by the staging files')
@@ -1738,6 +2073,9 @@ def undo_sheets(game, sheets=SHEETS, gen=True):
                     json.dump(sheet, f, indent=1, ensure_ascii=False)
                     if ends:
                         f.write('\n')
+        # added 2026-12-22: the beta_values sheet rows (AOTI's values on the beta's own items) back to their 'was', where they still hold 'set'
+        back = [dict(e, set=e['was'], was=e['set']) for e in load_beta_values() if e['what'] == 'sheet']
+        out['beta_values.json'] = beta_values_sheets(back, load_class_bits(), sheets)[0] if back else 0
         ran = ''
         if gen and any(out.values()):
             r = subprocess.run([sys.executable, '-I', '-X', 'utf8', os.path.join(HERE, 'gen.py')], cwd=ROOT, capture_output=True, text=True)
@@ -1767,10 +2105,16 @@ def check():
     bad = 0
     # every old item reads as before
     catalog = [r['item'] for r in json.load(open(os.path.join(SHEETS, 'item_catalog.json'), encoding='utf-8'))['rows']]
+    bv = load_beta_values()      # added 2026-12-22: the beta's own values a staging file changes (beta_values) are checked against those
+    bv_common = {e['code']: e['value'] for e in bv if e['what'] == 'common'}
+    bv_price = {e['code']: e['price'] for e in bv if e['what'] == 'price'}
+    bv_rows = {(e['file'], e['group'], e['index']): e for e in bv if e['what'] == 'row'}
     for code in catalog:
         place = text_place(code)
         name = lambda t: (t[place[0]][place[1]][place[2]] if place and place[1] < len(t[place[0]]) and place[2] < len(t[place[0]][place[1]]) else None)
-        if c_now.get(code) != c_was.get(code) or value_get(v_now, code) != value_get(v_was, code) or name(t_now) != name(t_was):
+        c_want = bv_common.get(code, c_was.get(code))
+        v_want = (bv_price[code], value_get(v_was, code)[1]) if code in bv_price else value_get(v_was, code)
+        if c_now.get(code) != c_want or value_get(v_now, code) != v_want or name(t_now) != name(t_was):
             print('CHANGED old item', code)
             bad += 1
     for t, v, e in c_now.all_entries():      # added 2026-12-22: 823E0CC8 refuses a number whose start + number reaches the entry's count
@@ -1780,10 +2124,11 @@ def check():
         g = by_name(p_now, f.name.rsplit('.', 1)[0])
         if g is None:
             print('MISSING file', f.name); bad += 1
+    bv_recipes = {(e['kind'], e['code']) for e in bv if e['what'] == 'recipe'}      # added 2026-12-22: checked in check_beta_values
     for k in KINDS:
         rows_was, rows_now = board_rows(b_was, k), board_rows(b_now, k)
         for c, i in rows_was.items():
-            if not board_empty(b_was, k, i) and (c not in rows_now or board_recipe(b_was, k, i) != board_recipe(b_now, k, rows_now[c])):
+            if not board_empty(b_was, k, i) and (c not in rows_now or board_recipe(b_was, k, i) != board_recipe(b_now, k, rows_now[c])) and (k, c) not in bv_recipes:
                 print('CHANGED old recipe', c); bad += 1
     # the old tables' rows are the same: {count, rows} tables by their known widths, weapon rows by their maps
     widths = {'itemLineUnitParam': {1: 0xC, 2: 0x10, 3: 0xC, 4: 0xC}, 'itemBoardParam': {g: 2 for g in range(1, 10)},
@@ -1795,7 +2140,15 @@ def check():
                 continue
             (n, p), (n2, p2) = groups_rows(fw, g), groups_rows(fn, g)
             if n2 < n or fw.d[p:p + n * w] != fn.d[p2:p2 + n * w]:
-                print('CHANGED rows', name, g); bad += 1
+                staged = lambda i: bv_rows.get((name + '.ynr', g, i))      # added 2026-12-22: a beta_values row (checked below) may differ
+                if n2 < n or any(fw.d[p + i * w:p + (i + 1) * w] != fn.d[p2 + i * w:p2 + (i + 1) * w] and not staged(i) for i in range(n)):
+                    print('CHANGED rows', name, g); bad += 1
+    cb = load_class_bits()      # added 2026-12-22: a class mask the staged class_bits set (+0x10, 'from' -> 'to') is the only change allowed
+
+    def same_row(a, b):
+        if a == b:
+            return True
+        return any(a[:0x10] + a[0x12:] == b[:0x10] + b[0x12:] and a[0x10:0x12] == struct.pack('>H', x) and b[0x10:0x12] == struct.pack('>H', y) for x, y in cb)
     for fw in p_was:
         if not fw.name.startswith('itemWeaponParam_'):
             continue
@@ -1805,7 +2158,8 @@ def check():
             tw, tn = fw.u32(rw + 8 + m * 4), fn.u32(rn + 8 + m * 4)
             for i in range(0xE):
                 k = fw.d[rw + 0x18 + m * 0xE + i]
-                if tw and k != 0xFF and (fn.d[rn + 0x18 + m * 0xE + i] != k or fw.d[tw + k * 0x40:tw + k * 0x40 + 0x40] != fn.d[tn + k * 0x40:tn + k * 0x40 + 0x40]):
+                if tw and k != 0xFF and (fn.d[rn + 0x18 + m * 0xE + i] != k or not same_row(bytes(fw.d[tw + k * 0x40:tw + k * 0x40 + 0x40]), bytes(fn.d[tn + k * 0x40:tn + k * 0x40 + 0x40]))) \
+                        and (fw.name, m, i) not in bv_rows:      # added 2026-12-22: a beta_values row is checked below
                     print('CHANGED weapon row', fw.name, m, i); bad += 1
     # every staged item that went in
     for it in items:
@@ -1822,7 +2176,64 @@ def check():
         print(('ok  ' if ok else 'BAD ') + code, it['name'], price, 'common', c_now.get(code))
         bad += not ok
     bad += check_fg_names(items, imported, catalog)      # added 2026-12-22
+    bad += check_text_lines(cb)      # added 2026-12-22
+    bad += check_beta_values(bv, cb, p_now, c_now, v_now, b_now)      # added 2026-12-22
     print('check:', 'all good' if bad == 0 else '%d problem(s)' % bad)
+
+
+def check_beta_values(bv, cb, param, common, values, boards=None):
+    """added 2026-12-22: every staged beta_values entry reads as staged (rows through the class_bits rules; sheet rows by id)."""
+    if not bv:
+        return 0
+    bad, counts = 0, {}
+    for e in bv:
+        if e['what'] == 'sheet':
+            continue
+        if e['what'] == 'recipe':      # added 2026-12-22
+            if boards is None or beta_recipe_state(e, beta_recipe_now(boards, e)) != 'in':
+                print('BAD beta_values %s %s recipe: not as staged' % (e['code'], e.get('name', '')))
+                bad += 1
+            counts['recipe'] = counts.get('recipe', 0) + 1
+            continue
+        now = beta_value_now(param, common, values, e)
+        if beta_value_state(e, now, cb) != 'in':
+            print('BAD beta_values %s %s %s: %s, staged %s' % (e['code'], e.get('name', ''), e['what'], now, e.get('row', e.get('value', e.get('price')))))
+            bad += 1
+        counts[e['what']] = counts.get(e['what'], 0) + 1
+    left, skip = beta_values_sheets(bv, cb, write=False)
+    for x in skip:
+        print('BAD ' + x)
+    bad += left + len(skip)
+    if left:
+        print('BAD beta_values: %d sheet row(s) still to set' % left)
+    counts['sheet'] = sum(1 for e in bv if e['what'] == 'sheet')
+    print('beta_values: %s%s' % (', '.join('%d %s' % (k, w) for w, k in sorted(counts.items())), '' if bad else ', all as staged'))
+    return bad
+
+
+def check_text_lines(cb):
+    """added 2026-12-22: every staged text_lines line reads as staged, and (with class_bits) no weapon or shield mask is still a rule's 'from'."""
+    bad, lines = 0, load_text_lines()
+    for lang in sorted({t['lang'] for t in lines}):
+        path = os.path.join(DATA, TEXT if lang == 'AE' else lang_text(lang))
+        now = {f.name: text_groups(bytes(f.d)) for f in read_nbl(path)}
+        for t in lines:
+            if t['lang'] != lang:
+                continue
+            g = now.get(t['file'], [])
+            have = g[t['group']][t['line']] if t['group'] < len(g) and t['line'] < len(g[t['group']]) else None
+            if have != t['text']:
+                print('BAD text_lines %s %s group %d line %d: %r, not %r' % (lang, t['file'], t['group'], t['line'], have, t['text'])); bad += 1
+    left = 0
+    if cb:
+        p = read_nbl(os.path.join(DATA, PARAM))
+        probe = [File(f.name, bytearray(f.d), list(f.ptrs)) for f in p]
+        left = class_bits_param(probe, cb)
+        details = sum(class_bits_detail(r['item'], r.get('detail'), cb) != r.get('detail') for r in json.load(open(os.path.join(SHEETS, 'item_details.json'), encoding='utf-8'))['rows'])
+        if left or details:
+            print('BAD class_bits: %d ga_ItemParam masks and %d item_details rows still to set' % (left, details)); bad += 1
+    print('text_lines: %d line(s) as staged | class_bits: %s' % (len(lines) - bad, ', '.join('%04x -> %04x' % r for r in cb) or 'none') + ('' if bad else ', all set'))
+    return bad
 
 
 def check_fg_names(items, imported, catalog):
@@ -1858,6 +2269,9 @@ def check_fg_names(items, imported, catalog):
         if [f.name for f in f_now] != [f.name for f in f_was]:
             print('CHANGED %s: its inner files' % lang_text(l)); bad += 1
         own = {f.name: bytes(f.d) for f in f_was}
+        staged = {(t['file'], t['group'], t['line']) for t in load_text_lines() if t['lang'] == l}      # added 2026-12-22: checked in check_text_lines
+        for t in staged:
+            placed.setdefault(t, 'text_lines')
         for f in f_now:
             if f.name not in own:
                 continue

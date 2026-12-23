@@ -70,18 +70,18 @@
    "item": "01020000",
    "name": "Knuckles",
    "folder": "Weapons - Knuckles",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 300,
+   "sell": 209,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-01030100",
    "item": "01030100",
    "name": "Pike",
    "folder": "Weapons - Spears",
-   "price": 1800,
-   "sell": 1259,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 2800,
+   "sell": 1959,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-01040600",
@@ -169,9 +169,9 @@
    "item": "01060800",
    "name": "Heavy Twins",
    "folder": "Weapons - Twin Sabers",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 270000,
+   "sell": 188999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-01060900",
@@ -250,9 +250,9 @@
    "item": "01090700",
    "name": "Rapier",
    "folder": "Weapons - Sabers",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 68000,
+   "sell": 47599,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-01090900",
@@ -268,9 +268,9 @@
    "item": "01090a00",
    "name": "Blackheart",
    "folder": "Weapons - Sabers",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000000,
+   "sell": 158993,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-010a0000",
@@ -1114,9 +1114,9 @@
    "item": "01030802",
    "name": "Muktrand",
    "folder": "Weapons - Spears",
-   "price": 540000,
-   "sell": 51496,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 560000,
+   "sell": 37496,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-01060202",
@@ -1366,9 +1366,9 @@
    "item": "01010403",
    "name": "Svaltus Sword",
    "folder": "Weapons - Swords",
-   "price": 500000,
-   "sell": 79496,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 740000,
+   "sell": 88503,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-01060003",
@@ -1393,9 +1393,9 @@
    "item": "01070003",
    "name": "Dagger of Serafi",
    "folder": "Weapons - Twin Daggers",
-   "price": 500000,
-   "sell": 79496,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 780000,
+   "sell": 116503,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-01080303",
@@ -1546,18 +1546,18 @@
    "item": "02010800",
    "name": "Catiline",
    "folder": "Line Shields - Lines",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 240000,
+   "sell": 167999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-02010900",
    "item": "02010900",
    "name": "Orpaline",
    "folder": "Line Shields - Lines",
-   "price": 900000,
-   "sell": 200503,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 520000,
+   "sell": 65496,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-02010a00",
@@ -1600,9 +1600,9 @@
    "item": "02010e00",
    "name": "Midiline",
    "folder": "Line Shields - Lines",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 45000,
+   "sell": 31499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-02010001",
@@ -1618,18 +1618,18 @@
    "item": "02010101",
    "name": "Hel-senba",
    "folder": "Line Shields - Lines",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 2500,
+   "sell": 1749,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-02010201",
    "item": "02010201",
    "name": "Sta-senba",
    "folder": "Line Shields - Lines",
-   "price": 5000,
-   "sell": 3499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 5500,
+   "sell": 3849,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-02010301",
@@ -1672,54 +1672,54 @@
    "item": "02010701",
    "name": "Sori-senba",
    "folder": "Line Shields - Lines",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 160000,
+   "sell": 111999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-02010801",
    "item": "02010801",
    "name": "Cati-senba",
    "folder": "Line Shields - Lines",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 240000,
+   "sell": 167999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-02010901",
    "item": "02010901",
    "name": "Orpa-senba",
    "folder": "Line Shields - Lines",
-   "price": 900000,
-   "sell": 200503,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 520000,
+   "sell": 65496,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-02010a01",
    "item": "02010a01",
    "name": "Reiha-senba",
    "folder": "Line Shields - Lines",
-   "price": 5500,
-   "sell": 3849,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 5000,
+   "sell": 3499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-02010b01",
    "item": "02010b01",
    "name": "Assino-senba",
    "folder": "Line Shields - Lines",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 38000,
+   "sell": 26599,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-02010c01",
    "item": "02010c01",
    "name": "Hoza-senba",
    "folder": "Line Shields - Lines",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 45000,
+   "sell": 31499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-02010002",
@@ -1735,18 +1735,18 @@
    "item": "02010102",
    "name": "Rabol Perpa",
    "folder": "Line Shields - Lines",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 2500,
+   "sell": 1749,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-02010202",
    "item": "02010202",
    "name": "Rabol Stella",
    "folder": "Line Shields - Lines",
-   "price": 5000,
-   "sell": 3499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 5500,
+   "sell": 3849,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-02010302",
@@ -1789,36 +1789,36 @@
    "item": "02010702",
    "name": "Rabol Solid",
    "folder": "Line Shields - Lines",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 160000,
+   "sell": 111999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-02010802",
    "item": "02010802",
    "name": "Rabol Cati",
    "folder": "Line Shields - Lines",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 240000,
+   "sell": 167999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-02010902",
    "item": "02010902",
    "name": "Rabol Orpad",
    "folder": "Line Shields - Lines",
-   "price": 900000,
-   "sell": 200503,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 520000,
+   "sell": 65496,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-02010a02",
    "item": "02010a02",
    "name": "Rabol Midra",
    "folder": "Line Shields - Lines",
-   "price": 5500,
-   "sell": 3849,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 5000,
+   "sell": 3499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-02010b02",
@@ -1915,54 +1915,54 @@
    "item": "03010a00",
    "name": "Agtaride",
    "folder": "Consumables - Medicine",
-   "price": 2000,
-   "sell": 999,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 500,
+   "sell": 249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-03010b00",
    "item": "03010b00",
    "name": "Defbaride",
    "folder": "Consumables - Medicine",
-   "price": 2000,
-   "sell": 999,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 500,
+   "sell": 249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-03010c00",
    "item": "03010c00",
    "name": "Retaride",
    "folder": "Consumables - Medicine",
-   "price": 2000,
-   "sell": 999,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 500,
+   "sell": 249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-03010d00",
    "item": "03010d00",
    "name": "Zodiaride",
    "folder": "Consumables - Medicine",
-   "price": 2000,
-   "sell": 999,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 500,
+   "sell": 249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-03010e00",
    "item": "03010e00",
    "name": "Megistaride",
    "folder": "Consumables - Medicine",
-   "price": 3000,
-   "sell": 1499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-03020000",
    "item": "03020000",
    "name": "Photon Charge",
    "folder": "Consumables - Photon Charges",
-   "price": 1500,
-   "sell": 749,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-03030000",
@@ -1987,9 +1987,9 @@
    "item": "03030b00",
    "name": "Ice Candy",
    "folder": "Consumables - Other",
-   "price": 200,
-   "sell": 99,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py ; name: ItemGeneralText group 18 (added 2026-12-22)"
+   "price": 500,
+   "sell": 249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py ; name: ItemGeneralText group 18 (added 2026-12-22); AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-03030c00",
@@ -2050,54 +2050,54 @@
    "item": "03031900",
    "name": "Bruce's Ointment",
    "folder": "Consumables - Other",
-   "price": 3000,
-   "sell": 1499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py ; name: ItemGeneralText group 18 (added 2026-12-22)"
+   "price": 1000,
+   "sell": 499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py ; name: ItemGeneralText group 18 (added 2026-12-22); AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-03031a00",
    "item": "03031a00",
    "name": "Knuckles Gum",
    "folder": "Consumables - Other",
-   "price": 1500,
-   "sell": 749,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py ; name: ItemGeneralText group 18 (added 2026-12-22)"
+   "price": 300,
+   "sell": 149,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py ; name: ItemGeneralText group 18 (added 2026-12-22); AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-03031b00",
    "item": "03031b00",
    "name": "Amy Gum",
    "folder": "Consumables - Other",
-   "price": 1500,
-   "sell": 749,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py ; name: ItemGeneralText group 18 (added 2026-12-22)"
+   "price": 300,
+   "sell": 149,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py ; name: ItemGeneralText group 18 (added 2026-12-22); AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-03031c00",
    "item": "03031c00",
    "name": "Tails Gum",
    "folder": "Consumables - Other",
-   "price": 1500,
-   "sell": 749,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py ; name: ItemGeneralText group 18 (added 2026-12-22)"
+   "price": 300,
+   "sell": 149,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py ; name: ItemGeneralText group 18 (added 2026-12-22); AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-04010100",
    "item": "04010100",
    "name": "Gravity Break",
    "folder": "Disks - Skills",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 18000,
+   "sell": 1799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-04010200",
    "item": "04010200",
    "name": "Spinning Break",
    "folder": "Disks - Skills",
-   "price": 800,
-   "sell": 79,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 2500,
+   "sell": 249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-04010400",
@@ -2122,36 +2122,36 @@
    "item": "04020200",
    "name": "Bogga Zubba",
    "folder": "Disks - Skills",
-   "price": 6000,
-   "sell": 599,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 2500,
+   "sell": 249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-04020400",
    "item": "04020400",
    "name": "Bogga Robado",
    "folder": "Disks - Skills",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 18000,
+   "sell": 1799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-04030000",
    "item": "04030000",
    "name": "Dus Daggas",
    "folder": "Disks - Skills",
-   "price": 2500,
-   "sell": 249,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1500,
+   "sell": 149,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-04030200",
    "item": "04030200",
    "name": "Dus Majarra",
    "folder": "Disks - Skills",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 18000,
+   "sell": 1799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-04030400",
@@ -2167,45 +2167,45 @@
    "item": "04040000",
    "name": "Spiral Dance",
    "folder": "Disks - Skills",
-   "price": 10000,
-   "sell": 999,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 5000,
+   "sell": 499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-04040200",
    "item": "04040200",
    "name": "Tornado Dance",
    "folder": "Disks - Skills",
-   "price": 15000,
-   "sell": 1499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 18000,
+   "sell": 1799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-04040400",
    "item": "04040400",
    "name": "Gravity Dance",
    "folder": "Disks - Skills",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-04060000",
    "item": "04060000",
    "name": "Splendor Crush",
    "folder": "Disks - Skills",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-04060100",
    "item": "04060100",
    "name": "Assault Crush",
    "folder": "Disks - Skills",
-   "price": 500,
-   "sell": 49,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 18000,
+   "sell": 1799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-04060600",
@@ -2221,9 +2221,9 @@
    "item": "04070000",
    "name": "Moubu Seiren-zan",
    "folder": "Disks - Skills",
-   "price": 500,
-   "sell": 49,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 18000,
+   "sell": 1799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-04070400",
@@ -2239,54 +2239,54 @@
    "item": "04070600",
    "name": "Hishou Jinren-zan",
    "folder": "Disks - Skills",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-04080000",
    "item": "04080000",
    "name": "Bukuu Rensen-ga",
    "folder": "Disks - Skills",
-   "price": 14000,
-   "sell": 1399,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-04080100",
    "item": "04080100",
    "name": "Renzan Seidan-ga",
    "folder": "Disks - Skills",
-   "price": 14000,
-   "sell": 1399,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 18000,
+   "sell": 1799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-04080600",
    "item": "04080600",
    "name": "Rensan Senshou-ga",
    "folder": "Disks - Skills",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-04090000",
    "item": "04090000",
    "name": "Gravity Strike",
    "folder": "Disks - Skills",
-   "price": 800,
-   "sell": 79,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 2500,
+   "sell": 249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-04090100",
    "item": "04090100",
    "name": "Spinning Strike",
    "folder": "Disks - Skills",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 15000,
+   "sell": 1499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-04090600",
@@ -2302,18 +2302,18 @@
    "item": "040a0000",
    "name": "Buten Shuren-zan",
    "folder": "Disks - Skills",
-   "price": 800,
-   "sell": 79,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 2500,
+   "sell": 249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-040a0100",
    "item": "040a0100",
    "name": "Hikai Shuha-zan",
    "folder": "Disks - Skills",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 15000,
+   "sell": 1499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-040a0600",
@@ -2329,18 +2329,18 @@
    "item": "040b0100",
    "name": "Shousen Totsuzan-ga",
    "folder": "Disks - Skills",
-   "price": 14000,
-   "sell": 1399,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 15000,
+   "sell": 1499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-040b0200",
    "item": "040b0200",
    "name": "Senten Kanzan-ga",
    "folder": "Disks - Skills",
-   "price": 1000,
-   "sell": 99,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 3000,
+   "sell": 299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-05010000",
@@ -3454,63 +3454,63 @@
    "item": "07080100",
    "name": "Wenceline",
    "folder": "Materials - Chemicals",
-   "price": 300,
-   "sell": 14,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 200,
+   "sell": 9,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-07080200",
    "item": "07080200",
    "name": "Aporaline",
    "folder": "Materials - Chemicals",
-   "price": 900,
-   "sell": 44,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 600,
+   "sell": 29,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-07080300",
    "item": "07080300",
    "name": "Dianaline",
    "folder": "Materials - Chemicals",
-   "price": 2500,
-   "sell": 124,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1200,
+   "sell": 59,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-07080400",
    "item": "07080400",
    "name": "Marseline",
    "folder": "Materials - Chemicals",
-   "price": 6000,
-   "sell": 299,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 2500,
+   "sell": 124,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-07080500",
    "item": "07080500",
    "name": "Upteline",
    "folder": "Materials - Chemicals",
-   "price": 12000,
-   "sell": 599,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 5000,
+   "sell": 249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-07080600",
    "item": "07080600",
    "name": "Kerseline",
    "folder": "Materials - Chemicals",
-   "price": 32000,
-   "sell": 1599,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 8000,
+   "sell": 399,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-07080700",
    "item": "07080700",
    "name": "Vestaline",
    "folder": "Materials - Chemicals",
-   "price": 64000,
-   "sell": 3199,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 12000,
+   "sell": 599,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-07090000",
@@ -3679,9 +3679,9 @@
    "item": "070b0400",
    "name": "Omega Acid",
    "folder": "Materials - Acids and Gels",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 2500,
+   "sell": 124,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-070c0000",
@@ -3724,81 +3724,81 @@
    "item": "07100000",
    "name": "Par Wood",
    "folder": "Materials - Wood",
-   "price": 200,
-   "sell": 9,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 150,
+   "sell": 7,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-07100100",
    "item": "07100100",
    "name": "Par Ash",
    "folder": "Materials - Wood",
-   "price": 750,
-   "sell": 37,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 49,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-07100200",
    "item": "07100200",
    "name": "Par Ebon",
    "folder": "Materials - Wood",
-   "price": 3000,
-   "sell": 149,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 6400,
+   "sell": 319,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-07100300",
    "item": "07100300",
    "name": "Mot Wood",
    "folder": "Materials - Wood",
-   "price": 200,
-   "sell": 9,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 150,
+   "sell": 7,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-07100400",
    "item": "07100400",
    "name": "Mot Ash",
    "folder": "Materials - Wood",
-   "price": 750,
-   "sell": 37,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 49,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-07100500",
    "item": "07100500",
    "name": "Mot Ebon",
    "folder": "Materials - Wood",
-   "price": 3000,
-   "sell": 149,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 6400,
+   "sell": 319,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-07100600",
    "item": "07100600",
    "name": "Neu Wood",
    "folder": "Materials - Wood",
-   "price": 200,
-   "sell": 9,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 150,
+   "sell": 7,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-07100700",
    "item": "07100700",
    "name": "Neu Ash",
    "folder": "Materials - Wood",
-   "price": 750,
-   "sell": 37,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 49,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-07100800",
    "item": "07100800",
    "name": "Neu Ebon",
    "folder": "Materials - Wood",
-   "price": 3000,
-   "sell": 149,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 6400,
+   "sell": 319,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-07100900",
@@ -3841,9 +3841,9 @@
    "item": "08010300",
    "name": "Hel / Mind",
    "folder": "Units - Rear",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1800,
+   "sell": 1259,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-08010400",
@@ -3886,54 +3886,54 @@
    "item": "08010800",
    "name": "Gi / Smart",
    "folder": "Units - Rear",
-   "price": 25000,
-   "sell": 17499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 12000,
+   "sell": 8399,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-08010900",
    "item": "08010900",
    "name": "Gi / Magic",
    "folder": "Units - Rear",
-   "price": 25000,
-   "sell": 17499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 12000,
+   "sell": 8399,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-08010a00",
    "item": "08010a00",
    "name": "Te / Force S",
    "folder": "Units - Rear",
-   "price": 35000,
-   "sell": 24499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 18000,
+   "sell": 12599,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-08010b00",
    "item": "08010b00",
    "name": "Te / TECH Charge",
    "folder": "Units - Rear",
-   "price": 35000,
-   "sell": 24499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 18000,
+   "sell": 12599,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-08010c00",
    "item": "08010c00",
    "name": "Har / Force S",
    "folder": "Units - Rear",
-   "price": 25000,
-   "sell": 17499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 30000,
+   "sell": 20999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-08010d00",
    "item": "08010d00",
    "name": "Orpa / Force",
    "folder": "Units - Rear",
-   "price": 650000,
-   "sell": 25503,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 250000,
+   "sell": 174999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-08020000",
@@ -4048,18 +4048,18 @@
    "item": "08020c00",
    "name": "Hard / Night",
    "folder": "Units - Arm",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 30000,
+   "sell": 20999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-08020d00",
    "item": "08020d00",
    "name": "Orpa / Power Charge",
    "folder": "Units - Arm",
-   "price": 650000,
-   "sell": 25503,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 250000,
+   "sell": 174999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-08030000",
@@ -4174,9 +4174,9 @@
    "item": "08030c00",
    "name": "Cati / Maintenance",
    "folder": "Units - Leg",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 100000,
+   "sell": 69999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-08030d00",
@@ -4318,495 +4318,495 @@
    "item": "09010100",
    "name": "Seyagya Vest",
    "folder": "Clothes - Tops",
-   "price": 14000,
-   "sell": 9799,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-09010200",
    "item": "09010200",
    "name": "Gojgoj Vest",
    "folder": "Clothes - Tops",
-   "price": 10000,
-   "sell": 6999,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-09010300",
    "item": "09010300",
    "name": "Innocent Jacket",
    "folder": "Clothes - Tops",
-   "price": 85000,
-   "sell": 59499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 20000,
+   "sell": 13999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-09010500",
    "item": "09010500",
    "name": "Speeders Jersey",
    "folder": "Clothes - Tops",
-   "price": 15000,
-   "sell": 10499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-09010a00",
    "item": "09010a00",
    "name": "Kusatarika Vest",
    "folder": "Clothes - Tops",
-   "price": 14000,
-   "sell": 9799,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-09011000",
    "item": "09011000",
    "name": "Braves Jacket",
    "folder": "Clothes - Tops",
-   "price": 16000,
-   "sell": 11199,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 40000,
+   "sell": 27999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-09011100",
    "item": "09011100",
    "name": "Seyagya Vest",
    "folder": "Clothes - Tops",
-   "price": 15000,
-   "sell": 10499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-09011200",
    "item": "09011200",
    "name": "Gojgoj Tunic",
    "folder": "Clothes - Tops",
-   "price": 11000,
-   "sell": 7699,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-09011600",
    "item": "09011600",
    "name": "Karawai One-piece",
    "folder": "Clothes - Tops",
-   "price": 18000,
-   "sell": 12599,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 6000,
+   "sell": 4199,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-09011800",
    "item": "09011800",
    "name": "Pritia One-piece",
    "folder": "Clothes - Tops",
-   "price": 78000,
-   "sell": 54599,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 20000,
+   "sell": 13999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-09020100",
    "item": "09020100",
    "name": "Seyagya Pants",
    "folder": "Clothes - Bottoms",
-   "price": 8000,
-   "sell": 5599,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 2500,
+   "sell": 1749,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-09020200",
    "item": "09020200",
    "name": "Gojgoj Shorts",
    "folder": "Clothes - Bottoms",
-   "price": 6500,
-   "sell": 4549,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-09020300",
    "item": "09020300",
    "name": "Innocent Slacks",
    "folder": "Clothes - Bottoms",
-   "price": 58000,
-   "sell": 40599,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 12500,
+   "sell": 8749,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-09020500",
    "item": "09020500",
    "name": "Speeders Shorts",
    "folder": "Clothes - Bottoms",
-   "price": 9500,
-   "sell": 6649,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-09020800",
    "item": "09020800",
    "name": "Kusatarika Pants",
    "folder": "Clothes - Bottoms",
-   "price": 8500,
-   "sell": 5949,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-09020c00",
    "item": "09020c00",
    "name": "Braves Shorts",
    "folder": "Clothes - Bottoms",
-   "price": 12000,
-   "sell": 8399,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 32500,
+   "sell": 22749,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-09020d00",
    "item": "09020d00",
    "name": "Seyagya Shorts",
    "folder": "Clothes - Bottoms",
-   "price": 10000,
-   "sell": 6999,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 2500,
+   "sell": 1749,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-09020e00",
    "item": "09020e00",
    "name": "Gojgoj Shorts",
    "folder": "Clothes - Bottoms",
-   "price": 5000,
-   "sell": 3499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-09021200",
    "item": "09021200",
    "name": "Karawai Shorts",
    "folder": "Clothes - Bottoms",
-   "price": 15000,
-   "sell": 10499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 4000,
+   "sell": 2799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-09021300",
    "item": "09021300",
    "name": "Pritia Shorts",
    "folder": "Clothes - Bottoms",
-   "price": 75000,
-   "sell": 52499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 12500,
+   "sell": 8749,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-09030100",
    "item": "09030100",
    "name": "Seyagya Shoes",
    "folder": "Clothes - Shoes",
-   "price": 7500,
-   "sell": 5249,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-09030200",
    "item": "09030200",
    "name": "Gojgoj Boots",
    "folder": "Clothes - Shoes",
-   "price": 5000,
-   "sell": 3499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1500,
+   "sell": 1049,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-09030300",
    "item": "09030300",
    "name": "Innocent Shoes",
    "folder": "Clothes - Shoes",
-   "price": 25000,
-   "sell": 17499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-09030500",
    "item": "09030500",
    "name": "Speeders Shoes",
    "folder": "Clothes - Shoes",
-   "price": 7000,
-   "sell": 4899,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-09030800",
    "item": "09030800",
    "name": "Kusatarika Shoes",
    "folder": "Clothes - Shoes",
-   "price": 7000,
-   "sell": 4899,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 5000,
+   "sell": 3499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-09030c00",
    "item": "09030c00",
    "name": "Braves Short Boots",
    "folder": "Clothes - Shoes",
-   "price": 10000,
-   "sell": 6999,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 15000,
+   "sell": 10499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-09030d00",
    "item": "09030d00",
    "name": "Seyagya Short Boots",
    "folder": "Clothes - Shoes",
-   "price": 7000,
-   "sell": 4899,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-09030e00",
    "item": "09030e00",
    "name": "Gojgoj Boots",
    "folder": "Clothes - Shoes",
-   "price": 5000,
-   "sell": 3499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-09031200",
    "item": "09031200",
    "name": "Karawai Shoes",
    "folder": "Clothes - Shoes",
-   "price": 8500,
-   "sell": 5949,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-09031300",
    "item": "09031300",
    "name": "Pritia Short Boots",
    "folder": "Clothes - Shoes",
-   "price": 65000,
-   "sell": 45499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-09060900",
    "item": "09060900",
    "name": "Braves Custom",
    "folder": "Clothes - Swimwear",
-   "price": 100,
-   "sell": 69,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1,
+   "sell": 1,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0a010200",
    "item": "0a010200",
    "name": "Raptus Torso",
    "folder": "CAST Parts - Torso",
-   "price": 95000,
-   "sell": 66499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0a010300",
    "item": "0a010300",
    "name": "Vilogis Torso",
    "folder": "CAST Parts - Torso",
-   "price": 80000,
-   "sell": 55999,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 20000,
+   "sell": 13999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0a010400",
    "item": "0a010400",
    "name": "Lobas Torso",
    "folder": "CAST Parts - Torso",
-   "price": 25000,
-   "sell": 17499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0a010700",
    "item": "0a010700",
    "name": "Gimnas Torso",
    "folder": "CAST Parts - Torso",
-   "price": 13500,
-   "sell": 9449,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0a010800",
    "item": "0a010800",
    "name": "Elaciel Torso",
    "folder": "CAST Parts - Torso",
-   "price": 12000,
-   "sell": 8399,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0a010900",
    "item": "0a010900",
    "name": "Batrelle Torso",
    "folder": "CAST Parts - Torso",
-   "price": 24000,
-   "sell": 16799,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 10000,
+   "sell": 6999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0a010c00",
    "item": "0a010c00",
    "name": "Agriel Torso",
    "folder": "CAST Parts - Torso",
-   "price": 24000,
-   "sell": 16799,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0a010d00",
    "item": "0a010d00",
    "name": "Epicarel Torso",
    "folder": "CAST Parts - Torso",
-   "price": 23000,
-   "sell": 16099,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0a020200",
    "item": "0a020200",
    "name": "Raptus Legs",
    "folder": "CAST Parts - Legs",
-   "price": 45000,
-   "sell": 31499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0a020300",
    "item": "0a020300",
    "name": "Vilogis Legs",
    "folder": "CAST Parts - Legs",
-   "price": 38000,
-   "sell": 26599,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 12500,
+   "sell": 8749,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0a020400",
    "item": "0a020400",
    "name": "Lobas Legs",
    "folder": "CAST Parts - Legs",
-   "price": 10000,
-   "sell": 6999,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0a020700",
    "item": "0a020700",
    "name": "Gimnas Legs",
    "folder": "CAST Parts - Legs",
-   "price": 15000,
-   "sell": 10499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0a020800",
    "item": "0a020800",
    "name": "Elaciel Legs",
    "folder": "CAST Parts - Legs",
-   "price": 10000,
-   "sell": 6999,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0a020900",
    "item": "0a020900",
    "name": "Batrelle Legs",
    "folder": "CAST Parts - Legs",
-   "price": 50000,
-   "sell": 34999,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 7500,
+   "sell": 5249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0a020c00",
    "item": "0a020c00",
    "name": "Agriel Legs",
    "folder": "CAST Parts - Legs",
-   "price": 12000,
-   "sell": 8399,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0a020d00",
    "item": "0a020d00",
    "name": "Epicarel Legs",
    "folder": "CAST Parts - Legs",
-   "price": 9000,
-   "sell": 6299,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0a030200",
    "item": "0a030200",
    "name": "Raptus Arms",
    "folder": "CAST Parts - Arms",
-   "price": 25000,
-   "sell": 17499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0a030300",
    "item": "0a030300",
    "name": "Vilogis Arms",
    "folder": "CAST Parts - Arms",
-   "price": 30000,
-   "sell": 20999,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 9000,
+   "sell": 6299,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0a030400",
    "item": "0a030400",
    "name": "Lobas Arms",
    "folder": "CAST Parts - Arms",
-   "price": 10000,
-   "sell": 6999,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0a030700",
    "item": "0a030700",
    "name": "Gimnas Arms",
    "folder": "CAST Parts - Arms",
-   "price": 10000,
-   "sell": 6999,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0a030800",
    "item": "0a030800",
    "name": "Elaciel Arms",
    "folder": "CAST Parts - Arms",
-   "price": 15000,
-   "sell": 10499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0a030900",
    "item": "0a030900",
    "name": "Batrelle Arms",
    "folder": "CAST Parts - Arms",
-   "price": 35000,
-   "sell": 24499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0a030c00",
    "item": "0a030c00",
    "name": "Agriel Arms",
    "folder": "CAST Parts - Arms",
-   "price": 16000,
-   "sell": 11199,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 699,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0a030d00",
    "item": "0a030d00",
    "name": "Epicarel Arms",
    "folder": "CAST Parts - Arms",
-   "price": 10000,
-   "sell": 6999,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 4000,
+   "sell": 2799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b010700",
@@ -4876,9 +4876,9 @@
    "item": "0b011300",
    "name": "Petrified Rappy",
    "folder": "Room Goods - Decorations",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 15000,
+   "sell": 7499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b011400",
@@ -4948,45 +4948,45 @@
    "item": "0b011b00",
    "name": "Rahuli Rahule",
    "folder": "Room Goods - Decorations",
-   "price": 25000,
-   "sell": 12499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 2500,
+   "sell": 1249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b011c00",
    "item": "0b011c00",
    "name": "Scroll",
    "folder": "Room Goods - Decorations",
-   "price": 25000,
-   "sell": 12499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 2500,
+   "sell": 1249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b011d00",
    "item": "0b011d00",
    "name": "Refreshing Jelly",
    "folder": "Room Goods - Decorations",
-   "price": 25000,
-   "sell": 12499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 8000,
+   "sell": 3999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b011e00",
    "item": "0b011e00",
    "name": "Paper Lantern",
    "folder": "Room Goods - Decorations",
-   "price": 25000,
-   "sell": 12499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 2500,
+   "sell": 1249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b011f00",
    "item": "0b011f00",
    "name": "Touro",
    "folder": "Room Goods - Decorations",
-   "price": 30000,
-   "sell": 14999,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 3000,
+   "sell": 1499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b012000",
@@ -5002,9 +5002,9 @@
    "item": "0b012100",
    "name": "Round Lantern",
    "folder": "Room Goods - Decorations",
-   "price": 30000,
-   "sell": 14999,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 2500,
+   "sell": 1249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b012200",
@@ -5020,90 +5020,90 @@
    "item": "0b012300",
    "name": "Photon Star",
    "folder": "Room Goods - Decorations",
-   "price": 45000,
-   "sell": 22499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 2500,
+   "sell": 1249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b012400",
    "item": "0b012400",
    "name": "Gumball Machine",
    "folder": "Room Goods - Decorations",
-   "price": 45000,
-   "sell": 22499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 2500,
+   "sell": 1249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b012500",
    "item": "0b012500",
    "name": "Hourglass",
    "folder": "Room Goods - Decorations",
-   "price": 45000,
-   "sell": 22499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 2500,
+   "sell": 1249,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b012600",
    "item": "0b012600",
    "name": "Okiku Doll",
    "folder": "Room Goods - Decorations",
-   "price": 45000,
-   "sell": 22499,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 5000,
+   "sell": 2499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b012700",
    "item": "0b012700",
    "name": "G Flyer (Blue)",
    "folder": "Room Goods - Decorations",
-   "price": 80000,
-   "sell": 39999,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 40000,
+   "sell": 19999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b012800",
    "item": "0b012800",
    "name": "G Flyer (Orange)",
    "folder": "Room Goods - Decorations",
-   "price": 80000,
-   "sell": 39999,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 40000,
+   "sell": 19999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b012900",
    "item": "0b012900",
    "name": "PPT Shuttle",
    "folder": "Room Goods - Decorations",
-   "price": 10000,
-   "sell": 4999,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 25000,
+   "sell": 12499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b012a00",
    "item": "0b012a00",
    "name": "Endrum PPT Shuttle",
    "folder": "Room Goods - Decorations",
-   "price": 10000,
-   "sell": 4999,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 25000,
+   "sell": 12499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b012b00",
    "item": "0b012b00",
    "name": "Military PPT Shuttle",
    "folder": "Room Goods - Decorations",
-   "price": 10000,
-   "sell": 4999,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 25000,
+   "sell": 12499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b012c00",
    "item": "0b012c00",
    "name": "Airboard",
    "folder": "Room Goods - Decorations",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 12000,
+   "sell": 5999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b012d00",
@@ -5119,117 +5119,117 @@
    "item": "0b012e00",
    "name": "Floader",
    "folder": "Room Goods - Decorations",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 12000,
+   "sell": 5999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b012f00",
    "item": "0b012f00",
    "name": "Bruce's Cargo",
    "folder": "Room Goods - Decorations",
-   "price": 10000,
-   "sell": 4999,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 12000,
+   "sell": 5999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b013000",
    "item": "0b013000",
    "name": "Linear Line",
    "folder": "Room Goods - Decorations",
-   "price": 10000,
-   "sell": 4999,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 5000,
+   "sell": 2499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b013100",
    "item": "0b013100",
    "name": "Relaxing Jao",
    "folder": "Room Goods - Decorations",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b013200",
    "item": "0b013200",
    "name": "Unknown 307",
    "folder": "Room Goods - Decorations",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 5000,
+   "sell": 2499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b013300",
    "item": "0b013300",
    "name": "Zoona",
    "folder": "Room Goods - Decorations",
-   "price": 10000,
-   "sell": 4999,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 5000,
+   "sell": 2499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b013400",
    "item": "0b013400",
    "name": "Unknown 504",
    "folder": "Room Goods - Decorations",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 5000,
+   "sell": 2499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b013500",
    "item": "0b013500",
    "name": "Bul Buna",
    "folder": "Room Goods - Decorations",
-   "price": 10000,
-   "sell": 4999,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 5000,
+   "sell": 2499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b013600",
    "item": "0b013600",
    "name": "Walking Pannon",
    "folder": "Room Goods - Decorations",
-   "price": 10000,
-   "sell": 4999,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 5000,
+   "sell": 2499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b013700",
    "item": "0b013700",
    "name": "Hopping Bel Pannon",
    "folder": "Room Goods - Decorations",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 5000,
+   "sell": 2499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b013800",
    "item": "0b013800",
    "name": "Rappy Figure",
    "folder": "Room Goods - Decorations",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b013900",
    "item": "0b013900",
    "name": "Lapucha Figure",
    "folder": "Room Goods - Decorations",
-   "price": 10000,
-   "sell": 4999,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 5000,
+   "sell": 2499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b013a00",
    "item": "0b013a00",
    "name": "Jao",
    "folder": "Room Goods - Decorations",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b013b00",
@@ -5263,27 +5263,27 @@
    "item": "0b013e00",
    "name": "Vanda",
    "folder": "Room Goods - Decorations",
-   "price": 10000,
-   "sell": 4999,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 5000,
+   "sell": 2499,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b013f00",
    "item": "0b013f00",
    "name": "Sonic",
    "folder": "Room Goods - Decorations",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 2000,
+   "sell": 999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b014100",
    "item": "0b014100",
    "name": "Tails",
    "folder": "Room Goods - Decorations",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 2000,
+   "sell": 999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b014500",
@@ -5308,9 +5308,9 @@
    "item": "0b014700",
    "name": "Striker",
    "folder": "Room Goods - Decorations",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 10000,
+   "sell": 4999,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0b014800",
@@ -5425,45 +5425,45 @@
    "item": "0c010100",
    "name": "Burn Trap",
    "folder": "Consumables - Traps",
-   "price": 100,
-   "sell": 69,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 75,
+   "sell": 52,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0c010200",
    "item": "0c010200",
    "name": "Freeze Trap",
    "folder": "Consumables - Traps",
-   "price": 120,
-   "sell": 83,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 60,
+   "sell": 41,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0c020000",
    "item": "0c020000",
    "name": "Damage Trap G",
    "folder": "Consumables - Traps G",
-   "price": 600,
-   "sell": 419,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 300,
+   "sell": 209,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0c020100",
    "item": "0c020100",
    "name": "Burn Trap G",
    "folder": "Consumables - Traps G",
-   "price": 750,
-   "sell": 524,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 450,
+   "sell": 314,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0c020200",
    "item": "0c020200",
    "name": "Freeze Trap G",
    "folder": "Consumables - Traps G",
-   "price": 750,
-   "sell": 524,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 350,
+   "sell": 244,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0d010000",
@@ -5785,9 +5785,9 @@
    "item": "0d020900",
    "name": "[B] Cubo Dunga",
    "folder": "Synthesis Boards - Guns",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 8000,
+   "sell": 799,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0d020a00",
@@ -5920,9 +5920,9 @@
    "item": "0d040000",
    "name": "[B] Carline",
    "folder": "Synthesis Boards - Line Shields",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 100,
+   "sell": 9,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0d040100",
@@ -6136,18 +6136,18 @@
    "item": "0d051000",
    "name": "[B] Grinder B",
    "folder": "Synthesis Boards - Medicine",
-   "price": 800,
-   "sell": 79,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 500,
+   "sell": 49,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0d051100",
    "item": "0d051100",
    "name": "[B] Grinder A",
    "folder": "Synthesis Boards - Medicine",
-   "price": 2500,
-   "sell": 249,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 1000,
+   "sell": 99,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0d051200",
@@ -6208,72 +6208,72 @@
    "item": "0d051800",
    "name": "[B] Puyopuyo Drop",
    "folder": "Synthesis Boards - Medicine",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 100,
+   "sell": 9,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0d051900",
    "item": "0d051900",
    "name": "[B] Shield Gum",
    "folder": "Synthesis Boards - Medicine",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 100,
+   "sell": 9,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0d051a00",
    "item": "0d051a00",
    "name": "[B] Star Drop",
    "folder": "Synthesis Boards - Medicine",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 100,
+   "sell": 9,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0d051b00",
    "item": "0d051b00",
    "name": "[B] Perori Mate",
    "folder": "Synthesis Boards - Medicine",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 100,
+   "sell": 9,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0d051c00",
    "item": "0d051c00",
    "name": "[B] Bruce's Ointment",
    "folder": "Synthesis Boards - Medicine",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 100,
+   "sell": 9,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0d051d00",
    "item": "0d051d00",
    "name": "[B] Knuckles Gum",
    "folder": "Synthesis Boards - Medicine",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 100,
+   "sell": 9,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0d051e00",
    "item": "0d051e00",
    "name": "[B] Amy Gum",
    "folder": "Synthesis Boards - Medicine",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 100,
+   "sell": 9,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0d051f00",
    "item": "0d051f00",
    "name": "[B] Tails Gum",
    "folder": "Synthesis Boards - Medicine",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 100,
+   "sell": 9,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0d060a00",
@@ -6289,108 +6289,108 @@
    "item": "0d060b00",
    "name": "[B] Ore C. 2→3☆",
    "folder": "Synthesis Boards - Materials",
-   "price": 200,
-   "sell": 19,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 50,
+   "sell": 4,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0d060c00",
    "item": "0d060c00",
    "name": "[B] Ore C. 3→4☆",
    "folder": "Synthesis Boards - Materials",
-   "price": 400,
-   "sell": 39,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 50,
+   "sell": 4,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0d060d00",
    "item": "0d060d00",
    "name": "[B] Ore C. 4→5☆",
    "folder": "Synthesis Boards - Materials",
-   "price": 800,
-   "sell": 79,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 50,
+   "sell": 4,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0d060e00",
    "item": "0d060e00",
    "name": "[B] Ore C. 5→6☆",
    "folder": "Synthesis Boards - Materials",
-   "price": 1200,
-   "sell": 119,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 50,
+   "sell": 4,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0d060f00",
    "item": "0d060f00",
    "name": "[B] Ore C. 6→7☆",
    "folder": "Synthesis Boards - Materials",
-   "price": 3000,
-   "sell": 299,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 50,
+   "sell": 4,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0d061000",
    "item": "0d061000",
    "name": "[B] Ore C. 7→8☆",
    "folder": "Synthesis Boards - Materials",
-   "price": 1,
-   "sell": 1,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 50,
+   "sell": 4,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0d061800",
    "item": "0d061800",
    "name": "[B] Metal conv. C→B",
    "folder": "Synthesis Boards - Materials",
-   "price": 200,
-   "sell": 19,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 50,
+   "sell": 4,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0d061900",
    "item": "0d061900",
    "name": "[B] Metal conv. B→A",
    "folder": "Synthesis Boards - Materials",
-   "price": 1500,
-   "sell": 149,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 50,
+   "sell": 4,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0d061a00",
    "item": "0d061a00",
    "name": "[B] Metal conv. A→S",
    "folder": "Synthesis Boards - Materials",
-   "price": 8000,
-   "sell": 799,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 50,
+   "sell": 4,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0d061c00",
    "item": "0d061c00",
    "name": "[B] Wood conv. C→B",
    "folder": "Synthesis Boards - Materials",
-   "price": 200,
-   "sell": 19,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 50,
+   "sell": 4,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0d061d00",
    "item": "0d061d00",
    "name": "[B] Wood conv. B→A",
    "folder": "Synthesis Boards - Materials",
-   "price": 1500,
-   "sell": 149,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 50,
+   "sell": 4,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0d061e00",
    "item": "0d061e00",
    "name": "[B] Wood conv. A→S",
    "folder": "Synthesis Boards - Materials",
-   "price": 8000,
-   "sell": 799,
-   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+   "price": 50,
+   "sell": 4,
+   "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "item-0d090000",

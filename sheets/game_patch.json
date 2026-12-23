@@ -1979,6 +1979,96 @@
    "original": "4BFFF4B5",
    "purpose": "bl 8270BA00 (was bl 82282990) in 822834C0, the palette HUD's weapon icon: a listed mag shows the T-Mag or R-Mag icon, every other weapon its type's as before (added 2026-12-22)",
    "source": "psu_demo.pe: 822834C0 (weapon -> 821C7BD0 -> lwz item number -> bl 82282990) is the palette HUD's only weapon icon source (callers 822810D0/8228112C set_pallet_weapon, 82284DC8/82284DFC/82284E14 TWindowActionPalette, 82288B74/82288BEC change_pallet); 82282990 returns a weapon's type byte, set as the cast's pattern by 82615910; interface.yncp (ga_window.nbl/_w) patterns are sub-images of ad_actionpallet002.xvr; AOTI 360's interface.yncp gives the T-Mag pattern 26 (cell 224,32) and the R-Mag 27 (cell 128,192); mag table 8270B000 (tools/mag_patch.py ENTRY 8, kind 0 = T-Mag as its icon hook 822D0F50)"
+  },
+  {
+   "id": "classes-aoti-name-bound",
+   "type": "be32",
+   "address": "0x8238F1A0",
+   "value": "0x2B0B000E",
+   "max_len": 4,
+   "original": "2B0B0009",
+   "purpose": "cmplwi cr6,r11,14 (was cmplwi cr6,r11,9) in 8238F198 (job -> PlayerText line for the party list 8238BEC8, 823904A0 and the counter list 82306050): jobs 0-14 get 0x25 + job, a higher job Hunter (0x25) as before (added 2026-12-22)",
+   "source": "psu_demo.pe; AOTI 360 PlayerText_AE.bin (package.stfs ga_Text_AE.nbl) names the jobs 48-53 and describes 10-15 at 80-85; the beta has no data at 47-52 and nothing past 78 (~/psu-work/items/classes)"
+  },
+  {
+   "id": "classes-aoti-name-index",
+   "type": "be32",
+   "address": "0x8238F1A8",
+   "value": "0x386B0025",
+   "max_len": 4,
+   "original": "3D808204",
+   "purpose": "addi r3,r11,0x25 (was lis r12,-0x7dfc, the switch table 8203A250 of jobs 0-9) in 8238F198: PlayerText 37 + job, the same line the type window (82387AD0) and the status window (8226D3B8) use (added 2026-12-22)",
+   "source": "psu_demo.pe; AOTI 360 PlayerText_AE.bin (package.stfs ga_Text_AE.nbl) names the jobs 48-53 and describes 10-15 at 80-85; the beta has no data at 47-52 and nothing past 78 (~/psu-work/items/classes)"
+  },
+  {
+   "id": "classes-aoti-name-return",
+   "type": "be32",
+   "address": "0x8238F1AC",
+   "value": "0x4E800020",
+   "max_len": 4,
+   "original": "398CA250",
+   "purpose": "blr (was addi r12,r12,-0x5db0) in 8238F198: returns the line; the old switch cases 8238F1D0-8238F218 are no longer reached (added 2026-12-22)",
+   "source": "psu_demo.pe; AOTI 360 PlayerText_AE.bin (package.stfs ga_Text_AE.nbl) names the jobs 48-53 and describes 10-15 at 80-85; the beta has no data at 47-52 and nothing past 78 (~/psu-work/items/classes)"
+  },
+  {
+   "id": "classes-aoti-desc-code",
+   "type": "bytes",
+   "address": "0x8270D1E0",
+   "value": "38BFFFF62B05000438BF00394D99002038BF00454E800020",
+   "max_len": 24,
+   "original": "000000000000000000000000000000000000000000000000",
+   "purpose": "code cave 8270D1E0 (CAVES.md classes-aoti-): the type change window description line, r5 = 0x39 + job for jobs 0-9 and 15, 0x45 + job for jobs 10-14 (PlayerText 79-83, the AOTI descriptions); uses r5 and cr6 only (added 2026-12-22)",
+   "source": "psu_demo.pe; AOTI 360 PlayerText_AE.bin (package.stfs ga_Text_AE.nbl) names the jobs 48-53 and describes 10-15 at 80-85; the beta has no data at 47-52 and nothing past 78 (~/psu-work/items/classes)"
+  },
+  {
+   "id": "classes-aoti-desc-call",
+   "type": "be32",
+   "address": "0x822CAAEC",
+   "value": "0x484426F5",
+   "max_len": 4,
+   "original": "38BF0039",
+   "purpose": "bl 8270D1E0 (was addi r5,r31,0x39) in 822CAA40, the type change window description pane: the job's description from the cave (r31 = 822CA530 the highlighted job; LR is saved by the prologue, cr6 is not read before 8226CDA0) (added 2026-12-22)",
+   "source": "psu_demo.pe; AOTI 360 PlayerText_AE.bin (package.stfs ga_Text_AE.nbl) names the jobs 48-53 and describes 10-15 at 80-85; the beta has no data at 47-52 and nothing past 78 (~/psu-work/items/classes)"
+  },
+  {
+   "id": "levels-aoti-class-points-cap",
+   "type": "be32",
+   "address": "0x823E482C",
+   "value": "0x2F1F001E",
+   "max_len": 4,
+   "original": "2F1F000A",
+   "purpose": "cmpwi cr6,r31,30 (was cmpwi cr6,r31,10) in 823E4800, a class's total mission points at a class level (root +0xC class table, row level - 1): class levels past 10 read their own rows, as AOTI's 30-row tables have them. Only under sheets/levels.json level_rules 'aoti' (gen leaves the levels-aoti-* rows out under 'beta'). (added 2026-12-22)",
+   "source": "psu_demo.pe; AOTI 360 PlyLevelParamData.ynr (package.stfs ga_PlyCommon.nbl): 30 class levels a class, 0x10 bytes a row; tools/aoti_levels.py writes it into ga_PlyCommon.nbl and ga_tbl.nbl; 823E4800 is called by 823E4BF8/823E4C0C (points into the level and to the next, for the window) and from the table 820FF400"
+  },
+  {
+   "id": "levels-aoti-class-points-cap-li",
+   "type": "be32",
+   "address": "0x823E4834",
+   "value": "0x3BE0001E",
+   "max_len": 4,
+   "original": "3BE0000A",
+   "purpose": "li r31,30 (was li r31,10) in 823E4800: a class level past the top reads class level 30's points (was 10's). Only under sheets/levels.json level_rules 'aoti' (gen leaves the levels-aoti-* rows out under 'beta'). (added 2026-12-22)",
+   "source": "psu_demo.pe; AOTI 360 PlyLevelParamData.ynr (package.stfs ga_PlyCommon.nbl): 30 class levels a class, 0x10 bytes a row; tools/aoti_levels.py writes it into ga_PlyCommon.nbl and ga_tbl.nbl"
+  },
+  {
+   "id": "levels-aoti-class-next-points",
+   "type": "be32",
+   "address": "0x823D668C",
+   "value": "0x2B0B001E",
+   "max_len": 4,
+   "original": "2B0B000A",
+   "purpose": "cmplwi cr6,r11,30 (was cmplwi cr6,r11,10) in 823D65A8, the 16 classes' {+0x18 points at the class level, +0x1A points of the next}: a class under level 30 has a next level (was under 10; at 10 the next was 0). Only under sheets/levels.json level_rules 'aoti' (gen leaves the levels-aoti-* rows out under 'beta'). (added 2026-12-22)",
+   "source": "psu_demo.pe; AOTI 360 PlyLevelParamData.ynr (package.stfs ga_PlyCommon.nbl): 30 class levels a class, 0x10 bytes a row; tools/aoti_levels.py writes it into ga_PlyCommon.nbl and ga_tbl.nbl; 823D65A8 is called by 823D7DE8"
+  },
+  {
+   "id": "levels-aoti-set-class-level",
+   "type": "be32",
+   "address": "0x823D78C4",
+   "value": "0x2B1E001E",
+   "max_len": 4,
+   "original": "2B1E000A",
+   "purpose": "cmplwi cr6,r30,30 (was cmplwi cr6,r30,10) in 823D78A0, the player's set-class-level command (823D79F8 in the 823D79xx command switch): class levels 1-30 are taken (was 1-10). Only under sheets/levels.json level_rules 'aoti' (gen leaves the levels-aoti-* rows out under 'beta'). (added 2026-12-22)",
+   "source": "psu_demo.pe; AOTI 360 PlyLevelParamData.ynr (package.stfs ga_PlyCommon.nbl): 30 class levels a class, 0x10 bytes a row; tools/aoti_levels.py writes it into ga_PlyCommon.nbl and ga_tbl.nbl"
   }
  ]
 }

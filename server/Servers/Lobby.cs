@@ -3374,7 +3374,7 @@ namespace PsuServer.Servers
                 W.U32Be(t, at, 0x00011200);
                 W.U32(t, at + 4, m.Gid);
                 W.Utf16(t, at + 0x10, m.Character?.Name ?? "", 0x40);
-                t[at + 0x50] = (byte)(m.Character?.Level ?? 1);
+                t[at + 0x50] = (byte)(m.Character == null ? 1 : BagFile.ShownLevel(m.Character));      // added 2026-12-22: the level in play
                 t[at + 0x52] = 0;
                 t[at + 0x53] = 1;
                 t[at + 0x54] = 1;       // a player (0 empty, 2-3 NPC)

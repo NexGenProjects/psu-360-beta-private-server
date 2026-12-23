@@ -86,7 +86,7 @@ namespace PsuServer.Data
         public static void WriteStats(byte[] block, int table, Character c)
         {
             var row = NumbersOf(c);
-            block[table + TableLevelAt] = (byte)c.Level;
+            block[table + TableLevelAt] = (byte)ShownLevel(c);
             W.U32(block, table + HpNowAt, (uint)row.Hp);
             W.U32(block, table + HpMaxAt, (uint)row.Hp);
             W.U32(block, table + BaseHpAt, (uint)row.Hp);
@@ -100,6 +100,16 @@ namespace PsuServer.Data
         }
 
         public static int LevelLimitNow { get { return Zones.Levels[0].Length; } }
+
+        /// <summary>
+        /// The level the game is shown and plays at (added 2026-12-22): the saved level, at most the top of the level table in use (Zones.LevelCap;
+        /// sheets/levels.json level_rules). A character saved past it (an AOTI level under the beta's set) keeps its level and XP saved and gets
+        /// them back under a higher cap; the game never sees a level its PlyLevelParamData.ynr has no row for (rows past 100 are zero in the beta's).
+        /// </summary>
+        public static int ShownLevel(Character c) { return Math.Max(1, Math.Min(c.Level, Zones.Levels[0].Length)); }
+
+        /// <summary>The XP the game is shown (added 2026-12-22): the saved XP, at most the top level's (as ShownLevel).</summary>
+        public static long ShownExp(Character c) { var top = Zones.Levels[0]; return Math.Min(c.Exp, (long)top[top.Length - 1][0]); }
 
         public sealed class Numbers { public int Hp, LevelExp, NextExp; public int[] Stats; }
 
@@ -118,7 +128,7 @@ namespace PsuServer.Data
         {
             const int HpAt = 1, FirstStatAt = 2, RateScale = 10000;
             var levels = Zones.Levels[row.Race * 2 + row.Sex];
-            var level = levels[c.Level - 1];
+            var level = levels[Math.Max(1, Math.Min(c.Level, levels.Length)) - 1];      // ShownLevel (added 2026-12-22)
             var classLevel = ClassLevelOf(c, row.Job);         // the class level's rates take the place of class level 1's
             int hpRate = classLevel?.HpRate ?? row.HpRate, raceRate = classLevel?.RaceRates[row.Race] ?? row.RaceRate;
             var statRates = classLevel?.StatRates ?? row.StatRates;
@@ -130,8 +140,8 @@ namespace PsuServer.Data
         public static byte[] CharBlock(Character c)
         {
             var b = System.Convert.FromBase64String(c.Block);
-            W.U16(b, LevelAt, (ushort)c.Level);
-            W.U32(b, ExpAt, (uint)c.Exp);
+            W.U16(b, LevelAt, (ushort)ShownLevel(c));      // added 2026-12-22: past the cap in use, the cap (the saved numbers stay)
+            W.U32(b, ExpAt, (uint)ShownExp(c));
             W.U32(b, MesetaAt, (uint)c.Meseta);
             for (int job = 0; job < c.ClassPoints.Count && ClassLevelsAt + (job + 1) * ClassLevelSize <= b.Length; job++)
             {
@@ -146,7 +156,8 @@ namespace PsuServer.Data
         {
             var row = ClassOf(c);
             var levels = Zones.Levels[row.Race * 2 + row.Sex];
-            c.Exp = Math.Min(c.Exp + exp, levels[levels.Length - 1][0]);
+            if (c.Exp < levels[levels.Length - 1][0])      // added 2026-12-22: XP saved past the top (a higher cap's) is kept, never cut down
+                c.Exp = Math.Min(c.Exp + exp, levels[levels.Length - 1][0]);
             int before = c.Level;
             while (c.Level < levels.Length && c.Exp >= levels[c.Level][0]) c.Level++;
             return c.Level > before;
@@ -274,6 +285,22 @@ namespace PsuServer.Data
             var off = c.Items.Where(i => i.Type == WeaponType && i.Equipped != 0 && !CanWield((uint)i.Code, job)).ToList();
             foreach (var w in off) w.Equipped = 0;
             return off;
+        }
+
+        /// <summary>
+        /// What a character still lacks for a type (added 2026-12-22): class_picks needs, the other types' levels it must have first (AOTI's
+        /// five new types: re-psupedia's requirements), as "Hunter Lv3 (you: 1)" parts (type levels); empty when every need is met.
+        /// </summary>
+        public static List<string> MissingNeeds(Character c, Zones.ClassPick pick)
+        {
+            var missing = new List<string>();
+            for (int i = 0; pick.NeedJobs != null && i < pick.NeedJobs.Length; i++)
+            {
+                int job = pick.NeedJobs[i], have = ClassLevelOf(c, job)?.Level ?? 1;
+                if (have < pick.NeedLevels[i])
+                    missing.Add((job < JobNames.Length ? JobNames[job] : "job " + job) + " Lv" + pick.NeedLevels[i] + " (you: " + have + ")");      // short: a chat line holds 80
+            }
+            return missing;
         }
 
         /// <summary>
@@ -1280,8 +1307,10 @@ namespace PsuServer.Data
         static readonly string[] NeedStats = { "ATP", "ATA", "ATA", "TP" };
         static readonly string[] Hands = { "both hands", "right hand", "left hand" };
 
-        /// <summary>The class names in job order, from the game's own text (PlayerText 37-46).</summary>
-        public static readonly string[] JobNames = { "Hunter", "Ranger", "Force", "Fighgunner", "Guntecher", "Wartecher", "Fortefighter", "Fortegunner", "Fortetecher", "Protranser" };
+        /// <summary>The class names in job order, from the game's own text (PlayerText 37-46); jobs 10-14 are AOTI's (added 2026-12-22: AOTI 360's
+        /// PlayerText names them, and tools/pc_items.py text_lines writes them over the beta's 'no data' lines 47-51).</summary>
+        public static readonly string[] JobNames = { "Hunter", "Ranger", "Force", "Fighgunner", "Guntecher", "Wartecher", "Fortefighter", "Fortegunner", "Fortetecher", "Protranser",
+                                                     "Acrofighter", "Acrotecher", "Fighmaster", "Gunmaster", "Masterforce" };
 
         /// <summary>
         /// Everything the game knows about one item in a bag, for the player's MongoDB document (added 2026-11-11: "all of the data of the weapons in

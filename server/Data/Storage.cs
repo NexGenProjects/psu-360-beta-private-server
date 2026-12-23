@@ -174,6 +174,8 @@ namespace PsuServer.Data
                 catch (Exception e) { Log.Warn("decorations: the dev folder's decoration list was not written (" + e.Message + ")"); }
                 try { BagFile.WriteClassRules(devDir); }      // dev/Class Rules.json, added 2026-12-22
                 catch (Exception e) { Log.Warn("class rules: the dev folder's class rules list was not written (" + e.Message + ")"); }
+                try { LevelRules.Write(devDir); }      // dev/Level Rules.json, added 2026-12-22
+                catch (Exception e) { Log.Warn("level rules: the dev folder's level rules list was not written (" + e.Message + ")"); }
                 try { WriteNpcs(devDir); }
                 catch (Exception e) { Log.Warn("npcs: the dev folder's NPC list was not written (" + e.Message + ")"); }
                 try { WriteMissionsGuide(devDir); }

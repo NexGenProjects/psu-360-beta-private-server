@@ -422,7 +422,7 @@ namespace PsuServer.Servers
                 if (c == null) continue;
                 int at = i * MemberBytes;
                 W.Utf16(b, at, c.Name, NameBytes);
-                W.U16(b, at + LevelAt, (ushort)c.Level);
+                W.U16(b, at + LevelAt, (ushort)BagFile.ShownLevel(c));      // added 2026-12-22: the level in play (at most the cap in use)
                 var block = Convert.FromBase64String(c.Block);
                 b[at + RaceAt] = (byte)Math.Min((int)block[BlockRaceAt], Races - 1);
                 b[at + JobAt] = (byte)BagFile.JobOf(c);
@@ -673,7 +673,7 @@ namespace PsuServer.Servers
             {
                 string names = string.Join(", ", refused.Select(i => i.Name));
                 Log.Info(c.Name + " holds weapons the " + Zones.ClassRules + " class rules don't allow its type, left in hand: " + names);
-                s.Notice = "Your type can't equip " + names + " under this server's class rules. " + (refused.Count > 1 ? "They stay" : "It stays") + " in hand until you take " + (refused.Count > 1 ? "them" : "it") + " off.";
+                s.Notice = "Kept in hand; your type can't re-equip: " + names;      // a chat line holds 80 characters
             }
             var untangled = BagFile.Untangle(c);        // ids another player online holds (shared starter ids broke items in party play)
             if (untangled.Count > 0)
@@ -1377,7 +1377,7 @@ namespace PsuServer.Servers
                 var listed = new byte[Counters.TypeWindowRows];
                 foreach (var pick in Zones.ClassPicks.Where(x => x.Job >= 0 && x.Job < Counters.TypeWindowRows))
                 {
-                    var row = BagFile.TypeWindowRow(c, pick.Job, here);
+                    var row = BagFile.TypeWindowRow(c, pick.Job, here && BagFile.MissingNeeds(c, pick).Count == 0);      // unmet needs: +0 = 0, the game's own refusal (added 2026-12-22)
                     Buffer.BlockCopy(row, 0, table, pick.Job * row.Length, row.Length);
                     listed[pick.Job] = here ? (byte)1 : (byte)0;
                 }
@@ -1385,7 +1385,8 @@ namespace PsuServer.Servers
                     Buffer.BlockCopy(BagFile.TypeWindowRow(c, job, false), 0, table, job * 0x30, 0x30);
                 s.Conn.Send(TypeWindowTable.Build(s.Lid, s.Gid, table));
                 s.Conn.Send(TypeWindowInfo.Build(s.Lid, s.Gid, (uint)price, here ? 0u : 1u, listed));
-                Log.Info(s.Conn.Name + " " + c.Name + " opened the type change window in " + place.Name + (here ? ": " + listed.Count(x => x != 0) + " types at " + price + " meseta" : ": no type clerk here, nothing listed"));
+                int locked = here ? Zones.ClassPicks.Count(x => x.Job >= 0 && x.Job < Counters.TypeWindowRows && BagFile.MissingNeeds(c, x).Count > 0) : 0;      // added 2026-12-22
+                Log.Info(s.Conn.Name + " " + c.Name + " opened the type change window in " + place.Name + (here ? ": " + listed.Count(x => x != 0) + " types at " + price + " meseta" + (locked > 0 ? ", " + locked + " not yet open to them (class_picks needs)" : "") : ": no type clerk here, nothing listed"));
                 return;
             }
             var to = Zones.ClassPicks.FirstOrDefault(x => x.Job == (int)arg);
@@ -1393,6 +1394,7 @@ namespace PsuServer.Servers
                 : to == null ? "That type can't be picked here."
                 : to.Job == job && !c.ClassPending ? "You are already a " + to.Name + "."
                 : c.Meseta < to.ChangePrice ? "Changing to " + to.Name + " costs " + to.ChangePrice + " Meseta. You have " + c.Meseta + "."
+                : BagFile.MissingNeeds(c, to).Count > 0 ? to.Name + " needs " + string.Join(" and ", BagFile.MissingNeeds(c, to)) + "."      // class_picks needs (added 2026-12-22)
                 : null;
             if (refuse != null)
             {

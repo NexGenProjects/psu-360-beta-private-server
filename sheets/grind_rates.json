@@ -57,35 +57,35 @@
   {
    "id": "grinder-plus-3",
    "plus": 3,
-   "strength": 6,
+   "strength": 5,
    "first_percent": 100,
    "high_percent": 90,
    "high_below": 3,
    "low_percent": 15,
    "none_from": 5,
-   "source": "creator 2026-11-14: 'For +3 grinders there supposed to have a high chance of success until you get to the 3rd grind then its supposed to be rare or low chance of success then once they get to 5 grinds then it turns to no chance of success'; +1, +2 and the unsold strength-15/20 grinders follow the same pattern from their own number (server's reading)"
+   "source": "creator 2026-11-14: 'For +3 grinders there supposed to have a high chance of success until you get to the 3rd grind then its supposed to be rare or low chance of success then once they get to 5 grinds then it turns to no chance of success'; +1, +2 and the unsold strength-15/20 grinders follow the same pattern from their own number (server's reading); strength 6 -> 5: AOTI 360's grinder (added 2026-12-22, ~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "grinder-plus-4",
    "plus": 4,
-   "strength": 15,
+   "strength": 7,
    "first_percent": 100,
    "high_percent": 90,
    "high_below": 4,
    "low_percent": 15,
    "none_from": 6,
-   "source": "creator 2026-11-14: 'For +3 grinders there supposed to have a high chance of success until you get to the 3rd grind then its supposed to be rare or low chance of success then once they get to 5 grinds then it turns to no chance of success'; +1, +2 and the unsold strength-15/20 grinders follow the same pattern from their own number (server's reading)"
+   "source": "creator 2026-11-14: 'For +3 grinders there supposed to have a high chance of success until you get to the 3rd grind then its supposed to be rare or low chance of success then once they get to 5 grinds then it turns to no chance of success'; +1, +2 and the unsold strength-15/20 grinders follow the same pattern from their own number (server's reading); strength 15 -> 7: AOTI 360's grinder (added 2026-12-22, ~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "grinder-plus-5",
    "plus": 5,
-   "strength": 20,
+   "strength": 9,
    "first_percent": 100,
    "high_percent": 90,
    "high_below": 5,
    "low_percent": 15,
    "none_from": 7,
-   "source": "creator 2026-11-14: 'For +3 grinders there supposed to have a high chance of success until you get to the 3rd grind then its supposed to be rare or low chance of success then once they get to 5 grinds then it turns to no chance of success'; +1, +2 and the unsold strength-15/20 grinders follow the same pattern from their own number (server's reading)"
+   "source": "creator 2026-11-14: 'For +3 grinders there supposed to have a high chance of success until you get to the 3rd grind then its supposed to be rare or low chance of success then once they get to 5 grinds then it turns to no chance of success'; +1, +2 and the unsold strength-15/20 grinders follow the same pattern from their own number (server's reading); strength 20 -> 9: AOTI 360's grinder (added 2026-12-22, ~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "grinder-plus-6",

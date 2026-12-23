@@ -467,8 +467,8 @@
    "order": 5,
    "item": "03020000",
    "name": "Photon Charge",
-   "price": 1500,
-   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-yohmei-23-0c010000",
@@ -485,8 +485,8 @@
    "order": 7,
    "item": "0c010100",
    "name": "Burn Trap",
-   "price": 100,
-   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 75,
+   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-yohmei-23-0c010200",
@@ -494,8 +494,8 @@
    "order": 8,
    "item": "0c010200",
    "name": "Freeze Trap",
-   "price": 120,
-   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 60,
+   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-yohmei-23-0c020000",
@@ -503,8 +503,8 @@
    "order": 9,
    "item": "0c020000",
    "name": "Damage Trap G",
-   "price": 600,
-   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 300,
+   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-yohmei-23-0c020100",
@@ -512,8 +512,8 @@
    "order": 10,
    "item": "0c020100",
    "name": "Burn Trap G",
-   "price": 750,
-   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 450,
+   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-yohmei-23-0c020200",
@@ -521,8 +521,8 @@
    "order": 11,
    "item": "0c020200",
    "name": "Freeze Trap G",
-   "price": 750,
-   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 350,
+   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-yohmei-23-0f010000",
@@ -638,8 +638,8 @@
    "order": 0,
    "item": "02010201",
    "name": "Sta-senba",
-   "price": 5000,
-   "source": "itemShopData12_01Shield.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 5500,
+   "source": "itemShopData12_01Shield.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-yohmei-21-02010301",
@@ -683,8 +683,8 @@
    "order": 5,
    "item": "02010901",
    "name": "Orpa-senba",
-   "price": 900000,
-   "source": "itemShopData12_01Shield.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 520000,
+   "source": "itemShopData12_01Shield.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-yohmei-21-02010a01",
@@ -692,8 +692,8 @@
    "order": 6,
    "item": "02010a01",
    "name": "Reiha-senba",
-   "price": 5500,
-   "source": "itemShopData12_01Shield.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 5000,
+   "source": "itemShopData12_01Shield.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-yohmei-22-04010400",
@@ -710,8 +710,8 @@
    "order": 1,
    "item": "04020200",
    "name": "Bogga Zubba",
-   "price": 6000,
-   "source": "itemShopData12_03Disk.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 2500,
+   "source": "itemShopData12_03Disk.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-yohmei-22-04030000",
@@ -719,8 +719,8 @@
    "order": 2,
    "item": "04030000",
    "name": "Dus Daggas",
-   "price": 2500,
-   "source": "itemShopData12_03Disk.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1500,
+   "source": "itemShopData12_03Disk.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-yohmei-22-04040200",
@@ -728,8 +728,8 @@
    "order": 3,
    "item": "04040200",
    "name": "Tornado Dance",
-   "price": 15000,
-   "source": "itemShopData12_03Disk.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 18000,
+   "source": "itemShopData12_03Disk.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-yohmei-22-04060600",
@@ -755,8 +755,8 @@
    "order": 6,
    "item": "04080000",
    "name": "Bukuu Rensen-ga",
-   "price": 14000,
-   "source": "itemShopData12_03Disk.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 3000,
+   "source": "itemShopData12_03Disk.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-yohmei-22-04090600",
@@ -782,8 +782,8 @@
    "order": 9,
    "item": "040b0100",
    "name": "Shousen Totsuzan-ga",
-   "price": 14000,
-   "source": "itemShopData12_03Disk.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 15000,
+   "source": "itemShopData12_03Disk.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-yohmei-22-05010000",
@@ -1574,8 +1574,8 @@
    "order": 3,
    "item": "08010800",
    "name": "Gi / Smart",
-   "price": 25000,
-   "source": "itemShopData12_11Unit.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 12000,
+   "source": "itemShopData12_11Unit.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-yohmei-44-08010900",
@@ -1583,8 +1583,8 @@
    "order": 4,
    "item": "08010900",
    "name": "Gi / Magic",
-   "price": 25000,
-   "source": "itemShopData12_11Unit.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 12000,
+   "source": "itemShopData12_11Unit.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-yohmei-44-08010a00",
@@ -1592,8 +1592,8 @@
    "order": 5,
    "item": "08010a00",
    "name": "Te / Force S",
-   "price": 35000,
-   "source": "itemShopData12_11Unit.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 18000,
+   "source": "itemShopData12_11Unit.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-yohmei-44-08010b00",
@@ -1601,8 +1601,8 @@
    "order": 6,
    "item": "08010b00",
    "name": "Te / TECH Charge",
-   "price": 35000,
-   "source": "itemShopData12_11Unit.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 18000,
+   "source": "itemShopData12_11Unit.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-yohmei-44-08010d00",
@@ -1610,8 +1610,8 @@
    "order": 7,
    "item": "08010d00",
    "name": "Orpa / Force",
-   "price": 650000,
-   "source": "itemShopData12_11Unit.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 250000,
+   "source": "itemShopData12_11Unit.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-yohmei-44-08040300",
@@ -1727,8 +1727,8 @@
    "order": 10,
    "item": "01030802",
    "name": "Muktrand",
-   "price": 540000,
-   "source": "itemShopData12_00Weapon.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 560000,
+   "source": "itemShopData12_00Weapon.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-tenora-10-01060202",
@@ -1943,8 +1943,8 @@
    "order": 1,
    "item": "04020200",
    "name": "Bogga Zubba",
-   "price": 6000,
-   "source": "itemShopData12_03Disk.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 2500,
+   "source": "itemShopData12_03Disk.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-tenora-12-04030000",
@@ -1952,8 +1952,8 @@
    "order": 2,
    "item": "04030000",
    "name": "Dus Daggas",
-   "price": 2500,
-   "source": "itemShopData12_03Disk.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1500,
+   "source": "itemShopData12_03Disk.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-tenora-12-04040200",
@@ -1961,8 +1961,8 @@
    "order": 3,
    "item": "04040200",
    "name": "Tornado Dance",
-   "price": 15000,
-   "source": "itemShopData12_03Disk.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 18000,
+   "source": "itemShopData12_03Disk.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-tenora-12-04060600",
@@ -1988,8 +1988,8 @@
    "order": 6,
    "item": "04080000",
    "name": "Bukuu Rensen-ga",
-   "price": 14000,
-   "source": "itemShopData12_03Disk.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 3000,
+   "source": "itemShopData12_03Disk.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-tenora-12-04090600",
@@ -2015,8 +2015,8 @@
    "order": 9,
    "item": "040b0100",
    "name": "Shousen Totsuzan-ga",
-   "price": 14000,
-   "source": "itemShopData12_03Disk.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 15000,
+   "source": "itemShopData12_03Disk.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-tenora-12-05010000",
@@ -2825,8 +2825,8 @@
    "order": 5,
    "item": "03020000",
    "name": "Photon Charge",
-   "price": 1500,
-   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-tenora-13-0c010000",
@@ -2843,8 +2843,8 @@
    "order": 7,
    "item": "0c010100",
    "name": "Burn Trap",
-   "price": 100,
-   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 75,
+   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-tenora-13-0c010200",
@@ -2852,8 +2852,8 @@
    "order": 8,
    "item": "0c010200",
    "name": "Freeze Trap",
-   "price": 120,
-   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 60,
+   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-tenora-13-0c020000",
@@ -2861,8 +2861,8 @@
    "order": 9,
    "item": "0c020000",
    "name": "Damage Trap G",
-   "price": 600,
-   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 300,
+   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-tenora-13-0c020100",
@@ -2870,8 +2870,8 @@
    "order": 10,
    "item": "0c020100",
    "name": "Burn Trap G",
-   "price": 750,
-   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 450,
+   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-tenora-13-0c020200",
@@ -2879,8 +2879,8 @@
    "order": 11,
    "item": "0c020200",
    "name": "Freeze Trap G",
-   "price": 750,
-   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 350,
+   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-tenora-13-0f010000",
@@ -3077,8 +3077,8 @@
    "order": 0,
    "item": "02010202",
    "name": "Rabol Stella",
-   "price": 5000,
-   "source": "itemShopData12_01Shield.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 5500,
+   "source": "itemShopData12_01Shield.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-tenora-11-02010302",
@@ -3122,8 +3122,8 @@
    "order": 5,
    "item": "02010902",
    "name": "Rabol Orpad",
-   "price": 900000,
-   "source": "itemShopData12_01Shield.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 520000,
+   "source": "itemShopData12_01Shield.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-tenora-11-02010a02",
@@ -3131,8 +3131,8 @@
    "order": 6,
    "item": "02010a02",
    "name": "Rabol Midra",
-   "price": 5500,
-   "source": "itemShopData12_01Shield.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 5000,
+   "source": "itemShopData12_01Shield.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-tenora-11-02010b02",
@@ -3284,8 +3284,8 @@
    "order": 14,
    "item": "0b011b00",
    "name": "Rahuli Rahule",
-   "price": 25000,
-   "source": "itemShopData12_10Misc.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 2500,
+   "source": "itemShopData12_10Misc.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-41-0b011c00",
@@ -3293,8 +3293,8 @@
    "order": 15,
    "item": "0b011c00",
    "name": "Scroll",
-   "price": 25000,
-   "source": "itemShopData12_10Misc.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 2500,
+   "source": "itemShopData12_10Misc.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-41-0b011d00",
@@ -3302,8 +3302,8 @@
    "order": 16,
    "item": "0b011d00",
    "name": "Refreshing Jelly",
-   "price": 25000,
-   "source": "itemShopData12_10Misc.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 8000,
+   "source": "itemShopData12_10Misc.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-41-0b011e00",
@@ -3311,8 +3311,8 @@
    "order": 17,
    "item": "0b011e00",
    "name": "Paper Lantern",
-   "price": 25000,
-   "source": "itemShopData12_10Misc.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 2500,
+   "source": "itemShopData12_10Misc.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-41-0b011f00",
@@ -3320,8 +3320,8 @@
    "order": 18,
    "item": "0b011f00",
    "name": "Touro",
-   "price": 30000,
-   "source": "itemShopData12_10Misc.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 3000,
+   "source": "itemShopData12_10Misc.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-41-0b012000",
@@ -3338,8 +3338,8 @@
    "order": 20,
    "item": "0b012100",
    "name": "Round Lantern",
-   "price": 30000,
-   "source": "itemShopData12_10Misc.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 2500,
+   "source": "itemShopData12_10Misc.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-41-0b012200",
@@ -3356,8 +3356,8 @@
    "order": 22,
    "item": "0b012300",
    "name": "Photon Star",
-   "price": 45000,
-   "source": "itemShopData12_10Misc.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 2500,
+   "source": "itemShopData12_10Misc.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-41-0b012400",
@@ -3365,8 +3365,8 @@
    "order": 23,
    "item": "0b012400",
    "name": "Gumball Machine",
-   "price": 45000,
-   "source": "itemShopData12_10Misc.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 2500,
+   "source": "itemShopData12_10Misc.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-41-0b012500",
@@ -3374,8 +3374,8 @@
    "order": 24,
    "item": "0b012500",
    "name": "Hourglass",
-   "price": 45000,
-   "source": "itemShopData12_10Misc.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 2500,
+   "source": "itemShopData12_10Misc.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-41-0b012600",
@@ -3383,8 +3383,8 @@
    "order": 25,
    "item": "0b012600",
    "name": "Okiku Doll",
-   "price": 45000,
-   "source": "itemShopData12_10Misc.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 5000,
+   "source": "itemShopData12_10Misc.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-41-0b012700",
@@ -3392,8 +3392,8 @@
    "order": 26,
    "item": "0b012700",
    "name": "G Flyer (Blue)",
-   "price": 80000,
-   "source": "itemShopData12_10Misc.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 40000,
+   "source": "itemShopData12_10Misc.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-41-0b012800",
@@ -3401,8 +3401,8 @@
    "order": 27,
    "item": "0b012800",
    "name": "G Flyer (Orange)",
-   "price": 80000,
-   "source": "itemShopData12_10Misc.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 40000,
+   "source": "itemShopData12_10Misc.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-38-07010000",
@@ -3635,8 +3635,8 @@
    "order": 25,
    "item": "07080100",
    "name": "Wenceline",
-   "price": 300,
-   "source": "itemShopData12_08Material.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 200,
+   "source": "itemShopData12_08Material.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-38-07080200",
@@ -3644,8 +3644,8 @@
    "order": 26,
    "item": "07080200",
    "name": "Aporaline",
-   "price": 900,
-   "source": "itemShopData12_08Material.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 600,
+   "source": "itemShopData12_08Material.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-38-07080300",
@@ -3653,8 +3653,8 @@
    "order": 27,
    "item": "07080300",
    "name": "Dianaline",
-   "price": 2500,
-   "source": "itemShopData12_08Material.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1200,
+   "source": "itemShopData12_08Material.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-38-07080400",
@@ -3662,8 +3662,8 @@
    "order": 28,
    "item": "07080400",
    "name": "Marseline",
-   "price": 6000,
-   "source": "itemShopData12_08Material.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 2500,
+   "source": "itemShopData12_08Material.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-38-07090000",
@@ -3797,8 +3797,8 @@
    "order": 43,
    "item": "07100000",
    "name": "Par Wood",
-   "price": 200,
-   "source": "itemShopData12_08Material.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 150,
+   "source": "itemShopData12_08Material.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-38-07100100",
@@ -3806,8 +3806,8 @@
    "order": 44,
    "item": "07100100",
    "name": "Par Ash",
-   "price": 750,
-   "source": "itemShopData12_08Material.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_08Material.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-38-07100200",
@@ -3815,8 +3815,8 @@
    "order": 45,
    "item": "07100200",
    "name": "Par Ebon",
-   "price": 3000,
-   "source": "itemShopData12_08Material.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 6400,
+   "source": "itemShopData12_08Material.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-38-07100300",
@@ -3824,8 +3824,8 @@
    "order": 46,
    "item": "07100300",
    "name": "Mot Wood",
-   "price": 200,
-   "source": "itemShopData12_08Material.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 150,
+   "source": "itemShopData12_08Material.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-38-07100400",
@@ -3833,8 +3833,8 @@
    "order": 47,
    "item": "07100400",
    "name": "Mot Ash",
-   "price": 750,
-   "source": "itemShopData12_08Material.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_08Material.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-38-07100500",
@@ -3842,8 +3842,8 @@
    "order": 48,
    "item": "07100500",
    "name": "Mot Ebon",
-   "price": 3000,
-   "source": "itemShopData12_08Material.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 6400,
+   "source": "itemShopData12_08Material.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-38-07100600",
@@ -3851,8 +3851,8 @@
    "order": 49,
    "item": "07100600",
    "name": "Neu Wood",
-   "price": 200,
-   "source": "itemShopData12_08Material.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 150,
+   "source": "itemShopData12_08Material.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-38-07100700",
@@ -3860,8 +3860,8 @@
    "order": 50,
    "item": "07100700",
    "name": "Neu Ash",
-   "price": 750,
-   "source": "itemShopData12_08Material.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_08Material.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-38-07100800",
@@ -3869,8 +3869,8 @@
    "order": 51,
    "item": "07100800",
    "name": "Neu Ebon",
-   "price": 3000,
-   "source": "itemShopData12_08Material.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 6400,
+   "source": "itemShopData12_08Material.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-39-0d010000",
@@ -4481,8 +4481,8 @@
    "order": 67,
    "item": "0d051000",
    "name": "[B] Grinder B",
-   "price": 800,
-   "source": "itemShopData12_09Board.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 500,
+   "source": "itemShopData12_09Board.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-39-0d051100",
@@ -4490,8 +4490,8 @@
    "order": 68,
    "item": "0d051100",
    "name": "[B] Grinder A",
-   "price": 2500,
-   "source": "itemShopData12_09Board.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_09Board.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-39-0d051200",
@@ -4517,8 +4517,8 @@
    "order": 71,
    "item": "0d060b00",
    "name": "[B] Ore C. 2→3☆",
-   "price": 200,
-   "source": "itemShopData12_09Board.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-39-0d060c00",
@@ -4526,8 +4526,8 @@
    "order": 72,
    "item": "0d060c00",
    "name": "[B] Ore C. 3→4☆",
-   "price": 400,
-   "source": "itemShopData12_09Board.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-39-0d060d00",
@@ -4535,8 +4535,8 @@
    "order": 73,
    "item": "0d060d00",
    "name": "[B] Ore C. 4→5☆",
-   "price": 800,
-   "source": "itemShopData12_09Board.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-39-0d060e00",
@@ -4544,8 +4544,8 @@
    "order": 74,
    "item": "0d060e00",
    "name": "[B] Ore C. 5→6☆",
-   "price": 1200,
-   "source": "itemShopData12_09Board.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-39-0d060f00",
@@ -4553,8 +4553,8 @@
    "order": 75,
    "item": "0d060f00",
    "name": "[B] Ore C. 6→7☆",
-   "price": 3000,
-   "source": "itemShopData12_09Board.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-39-0d061800",
@@ -4562,8 +4562,8 @@
    "order": 76,
    "item": "0d061800",
    "name": "[B] Metal conv. C→B",
-   "price": 200,
-   "source": "itemShopData12_09Board.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-39-0d061900",
@@ -4571,8 +4571,8 @@
    "order": 77,
    "item": "0d061900",
    "name": "[B] Metal conv. B→A",
-   "price": 1500,
-   "source": "itemShopData12_09Board.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-39-0d061c00",
@@ -4580,8 +4580,8 @@
    "order": 78,
    "item": "0d061c00",
    "name": "[B] Wood conv. C→B",
-   "price": 200,
-   "source": "itemShopData12_09Board.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-synthesis-39-0d061d00",
@@ -4589,8 +4589,8 @@
    "order": 79,
    "item": "0d061d00",
    "name": "[B] Wood conv. B→A",
-   "price": 1500,
-   "source": "itemShopData12_09Board.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-weapons-33-03010000",
@@ -4643,8 +4643,8 @@
    "order": 5,
    "item": "03020000",
    "name": "Photon Charge",
-   "price": 1500,
-   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-weapons-33-0c010000",
@@ -4661,8 +4661,8 @@
    "order": 7,
    "item": "0c010100",
    "name": "Burn Trap",
-   "price": 100,
-   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 75,
+   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-weapons-33-0c010200",
@@ -4670,8 +4670,8 @@
    "order": 8,
    "item": "0c010200",
    "name": "Freeze Trap",
-   "price": 120,
-   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 60,
+   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-weapons-33-0c020000",
@@ -4679,8 +4679,8 @@
    "order": 9,
    "item": "0c020000",
    "name": "Damage Trap G",
-   "price": 600,
-   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 300,
+   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-weapons-33-0c020100",
@@ -4688,8 +4688,8 @@
    "order": 10,
    "item": "0c020100",
    "name": "Burn Trap G",
-   "price": 750,
-   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 450,
+   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-weapons-33-0c020200",
@@ -4697,8 +4697,8 @@
    "order": 11,
    "item": "0c020200",
    "name": "Freeze Trap G",
-   "price": 750,
-   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 350,
+   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-weapons-33-0f010000",
@@ -4823,8 +4823,8 @@
    "order": 1,
    "item": "04020200",
    "name": "Bogga Zubba",
-   "price": 6000,
-   "source": "itemShopData12_03Disk.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 2500,
+   "source": "itemShopData12_03Disk.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-weapons-32-04030000",
@@ -4832,8 +4832,8 @@
    "order": 2,
    "item": "04030000",
    "name": "Dus Daggas",
-   "price": 2500,
-   "source": "itemShopData12_03Disk.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1500,
+   "source": "itemShopData12_03Disk.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-weapons-32-04040200",
@@ -4841,8 +4841,8 @@
    "order": 3,
    "item": "04040200",
    "name": "Tornado Dance",
-   "price": 15000,
-   "source": "itemShopData12_03Disk.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 18000,
+   "source": "itemShopData12_03Disk.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-weapons-32-04060600",
@@ -4868,8 +4868,8 @@
    "order": 6,
    "item": "04080000",
    "name": "Bukuu Rensen-ga",
-   "price": 14000,
-   "source": "itemShopData12_03Disk.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 3000,
+   "source": "itemShopData12_03Disk.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-weapons-32-04090600",
@@ -4895,8 +4895,8 @@
    "order": 9,
    "item": "040b0100",
    "name": "Shousen Totsuzan-ga",
-   "price": 14000,
-   "source": "itemShopData12_03Disk.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 15000,
+   "source": "itemShopData12_03Disk.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-weapons-32-05010000",
@@ -5669,8 +5669,8 @@
    "order": 1,
    "item": "01030100",
    "name": "Pike",
-   "price": 1800,
-   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 2800,
+   "source": "itemShopData12_00Weapon.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-weapons-30-01040700",
@@ -6029,8 +6029,8 @@
    "order": 3,
    "item": "08010800",
    "name": "Gi / Smart",
-   "price": 25000,
-   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 12000,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-weapons-40-08010900",
@@ -6038,8 +6038,8 @@
    "order": 4,
    "item": "08010900",
    "name": "Gi / Magic",
-   "price": 25000,
-   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 12000,
+   "source": "itemShopData12_11Unit.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-weapons-40-08020000",
@@ -6272,8 +6272,8 @@
    "order": 11,
    "item": "02010201",
    "name": "Sta-senba",
-   "price": 5000,
-   "source": "itemShopData12_01Shield.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 5500,
+   "source": "itemShopData12_01Shield.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-weapons-31-02010301",
@@ -6308,8 +6308,8 @@
    "order": 15,
    "item": "02010a01",
    "name": "Reiha-senba",
-   "price": 5500,
-   "source": "itemShopData12_01Shield.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 5000,
+   "source": "itemShopData12_01Shield.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-weapons-31-02010202",
@@ -6317,8 +6317,8 @@
    "order": 16,
    "item": "02010202",
    "name": "Rabol Stella",
-   "price": 5000,
-   "source": "itemShopData12_01Shield.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 5500,
+   "source": "itemShopData12_01Shield.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-weapons-31-02010302",
@@ -6353,8 +6353,8 @@
    "order": 20,
    "item": "02010a02",
    "name": "Rabol Midra",
-   "price": 5500,
-   "source": "itemShopData12_01Shield.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 5000,
+   "source": "itemShopData12_01Shield.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-weapons-31-02010b02",
@@ -6380,8 +6380,8 @@
    "order": 0,
    "item": "0a010400",
    "name": "Lobas Torso",
-   "price": 25000,
-   "source": "itemShopData12_06PartsM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_06PartsM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-36-0a010700",
@@ -6389,8 +6389,8 @@
    "order": 1,
    "item": "0a010700",
    "name": "Gimnas Torso",
-   "price": 13500,
-   "source": "itemShopData12_06PartsM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_06PartsM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-36-0a020400",
@@ -6398,8 +6398,8 @@
    "order": 2,
    "item": "0a020400",
    "name": "Lobas Legs",
-   "price": 10000,
-   "source": "itemShopData12_06PartsM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_06PartsM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-36-0a020700",
@@ -6407,8 +6407,8 @@
    "order": 3,
    "item": "0a020700",
    "name": "Gimnas Legs",
-   "price": 15000,
-   "source": "itemShopData12_06PartsM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_06PartsM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-36-0a030400",
@@ -6416,8 +6416,8 @@
    "order": 4,
    "item": "0a030400",
    "name": "Lobas Arms",
-   "price": 10000,
-   "source": "itemShopData12_06PartsM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_06PartsM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-36-0a030700",
@@ -6425,8 +6425,8 @@
    "order": 5,
    "item": "0a030700",
    "name": "Gimnas Arms",
-   "price": 10000,
-   "source": "itemShopData12_06PartsM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_06PartsM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-37-0a010800",
@@ -6434,8 +6434,8 @@
    "order": 0,
    "item": "0a010800",
    "name": "Elaciel Torso",
-   "price": 12000,
-   "source": "itemShopData12_07PartsF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_07PartsF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-37-0a010d00",
@@ -6443,8 +6443,8 @@
    "order": 1,
    "item": "0a010d00",
    "name": "Epicarel Torso",
-   "price": 23000,
-   "source": "itemShopData12_07PartsF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_07PartsF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-37-0a020800",
@@ -6452,8 +6452,8 @@
    "order": 2,
    "item": "0a020800",
    "name": "Elaciel Legs",
-   "price": 10000,
-   "source": "itemShopData12_07PartsF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_07PartsF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-37-0a020d00",
@@ -6461,8 +6461,8 @@
    "order": 3,
    "item": "0a020d00",
    "name": "Epicarel Legs",
-   "price": 9000,
-   "source": "itemShopData12_07PartsF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_07PartsF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-37-0a030800",
@@ -6470,8 +6470,8 @@
    "order": 4,
    "item": "0a030800",
    "name": "Elaciel Arms",
-   "price": 15000,
-   "source": "itemShopData12_07PartsF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_07PartsF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-37-0a030d00",
@@ -6479,8 +6479,8 @@
    "order": 5,
    "item": "0a030d00",
    "name": "Epicarel Arms",
-   "price": 10000,
-   "source": "itemShopData12_07PartsF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 4000,
+   "source": "itemShopData12_07PartsF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-6-0a010400",
@@ -6488,8 +6488,8 @@
    "order": 0,
    "item": "0a010400",
    "name": "Lobas Torso",
-   "price": 25000,
-   "source": "itemShopData12_06PartsM.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_06PartsM.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-6-0a010700",
@@ -6497,8 +6497,8 @@
    "order": 1,
    "item": "0a010700",
    "name": "Gimnas Torso",
-   "price": 13500,
-   "source": "itemShopData12_06PartsM.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_06PartsM.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-6-0a020400",
@@ -6506,8 +6506,8 @@
    "order": 2,
    "item": "0a020400",
    "name": "Lobas Legs",
-   "price": 10000,
-   "source": "itemShopData12_06PartsM.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_06PartsM.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-6-0a020700",
@@ -6515,8 +6515,8 @@
    "order": 3,
    "item": "0a020700",
    "name": "Gimnas Legs",
-   "price": 15000,
-   "source": "itemShopData12_06PartsM.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_06PartsM.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-6-0a030400",
@@ -6524,8 +6524,8 @@
    "order": 4,
    "item": "0a030400",
    "name": "Lobas Arms",
-   "price": 10000,
-   "source": "itemShopData12_06PartsM.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_06PartsM.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-6-0a030700",
@@ -6533,8 +6533,8 @@
    "order": 5,
    "item": "0a030700",
    "name": "Gimnas Arms",
-   "price": 10000,
-   "source": "itemShopData12_06PartsM.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_06PartsM.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-7-0a010800",
@@ -6542,8 +6542,8 @@
    "order": 0,
    "item": "0a010800",
    "name": "Elaciel Torso",
-   "price": 12000,
-   "source": "itemShopData12_07PartsF.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_07PartsF.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-7-0a010d00",
@@ -6551,8 +6551,8 @@
    "order": 1,
    "item": "0a010d00",
    "name": "Epicarel Torso",
-   "price": 23000,
-   "source": "itemShopData12_07PartsF.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_07PartsF.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-7-0a020800",
@@ -6560,8 +6560,8 @@
    "order": 2,
    "item": "0a020800",
    "name": "Elaciel Legs",
-   "price": 10000,
-   "source": "itemShopData12_07PartsF.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_07PartsF.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-7-0a020d00",
@@ -6569,8 +6569,8 @@
    "order": 3,
    "item": "0a020d00",
    "name": "Epicarel Legs",
-   "price": 9000,
-   "source": "itemShopData12_07PartsF.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_07PartsF.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-7-0a030800",
@@ -6578,8 +6578,8 @@
    "order": 4,
    "item": "0a030800",
    "name": "Elaciel Arms",
-   "price": 15000,
-   "source": "itemShopData12_07PartsF.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_07PartsF.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-7-0a030d00",
@@ -6587,8 +6587,8 @@
    "order": 5,
    "item": "0a030d00",
    "name": "Epicarel Arms",
-   "price": 10000,
-   "source": "itemShopData12_07PartsF.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 4000,
+   "source": "itemShopData12_07PartsF.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-9-0d010000",
@@ -6857,8 +6857,8 @@
    "order": 29,
    "item": "0d051000",
    "name": "[B] Grinder B",
-   "price": 800,
-   "source": "itemShopData12_09Board.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 500,
+   "source": "itemShopData12_09Board.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-9-0d051100",
@@ -6866,8 +6866,8 @@
    "order": 30,
    "item": "0d051100",
    "name": "[B] Grinder A",
-   "price": 2500,
-   "source": "itemShopData12_09Board.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_09Board.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-9-0d051200",
@@ -6893,8 +6893,8 @@
    "order": 33,
    "item": "0d060b00",
    "name": "[B] Ore C. 2→3☆",
-   "price": 200,
-   "source": "itemShopData12_09Board.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-9-0d060c00",
@@ -6902,8 +6902,8 @@
    "order": 34,
    "item": "0d060c00",
    "name": "[B] Ore C. 3→4☆",
-   "price": 400,
-   "source": "itemShopData12_09Board.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-9-0d060d00",
@@ -6911,8 +6911,8 @@
    "order": 35,
    "item": "0d060d00",
    "name": "[B] Ore C. 4→5☆",
-   "price": 800,
-   "source": "itemShopData12_09Board.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-9-0d060e00",
@@ -6920,8 +6920,8 @@
    "order": 36,
    "item": "0d060e00",
    "name": "[B] Ore C. 5→6☆",
-   "price": 1200,
-   "source": "itemShopData12_09Board.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-9-0d060f00",
@@ -6929,8 +6929,8 @@
    "order": 37,
    "item": "0d060f00",
    "name": "[B] Ore C. 6→7☆",
-   "price": 3000,
-   "source": "itemShopData12_09Board.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-9-0d061800",
@@ -6938,8 +6938,8 @@
    "order": 38,
    "item": "0d061800",
    "name": "[B] Metal conv. C→B",
-   "price": 200,
-   "source": "itemShopData12_09Board.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-9-0d061900",
@@ -6947,8 +6947,8 @@
    "order": 39,
    "item": "0d061900",
    "name": "[B] Metal conv. B→A",
-   "price": 1500,
-   "source": "itemShopData12_09Board.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-9-0d061c00",
@@ -6956,8 +6956,8 @@
    "order": 40,
    "item": "0d061c00",
    "name": "[B] Wood conv. C→B",
-   "price": 200,
-   "source": "itemShopData12_09Board.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-9-0d061d00",
@@ -6965,8 +6965,8 @@
    "order": 41,
    "item": "0d061d00",
    "name": "[B] Wood conv. B→A",
-   "price": 1500,
-   "source": "itemShopData12_09Board.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-8-07010000",
@@ -7199,8 +7199,8 @@
    "order": 25,
    "item": "07080100",
    "name": "Wenceline",
-   "price": 300,
-   "source": "itemShopData12_08Material.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 200,
+   "source": "itemShopData12_08Material.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-8-07080200",
@@ -7208,8 +7208,8 @@
    "order": 26,
    "item": "07080200",
    "name": "Aporaline",
-   "price": 900,
-   "source": "itemShopData12_08Material.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 600,
+   "source": "itemShopData12_08Material.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-8-07080300",
@@ -7217,8 +7217,8 @@
    "order": 27,
    "item": "07080300",
    "name": "Dianaline",
-   "price": 2500,
-   "source": "itemShopData12_08Material.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1200,
+   "source": "itemShopData12_08Material.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-8-07080400",
@@ -7226,8 +7226,8 @@
    "order": 28,
    "item": "07080400",
    "name": "Marseline",
-   "price": 6000,
-   "source": "itemShopData12_08Material.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 2500,
+   "source": "itemShopData12_08Material.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-8-07090000",
@@ -7361,8 +7361,8 @@
    "order": 43,
    "item": "07100000",
    "name": "Par Wood",
-   "price": 200,
-   "source": "itemShopData12_08Material.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 150,
+   "source": "itemShopData12_08Material.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-8-07100100",
@@ -7370,8 +7370,8 @@
    "order": 44,
    "item": "07100100",
    "name": "Par Ash",
-   "price": 750,
-   "source": "itemShopData12_08Material.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_08Material.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-8-07100200",
@@ -7379,8 +7379,8 @@
    "order": 45,
    "item": "07100200",
    "name": "Par Ebon",
-   "price": 3000,
-   "source": "itemShopData12_08Material.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 6400,
+   "source": "itemShopData12_08Material.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-grm-0-01010000",
@@ -7433,8 +7433,8 @@
    "order": 5,
    "item": "01030100",
    "name": "Pike",
-   "price": 1800,
-   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 2800,
+   "source": "itemShopData12_00Weapon.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-grm-0-01040600",
@@ -7847,8 +7847,8 @@
    "order": 5,
    "item": "03020000",
    "name": "Photon Charge",
-   "price": 1500,
-   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-grm-3-0c010000",
@@ -7865,8 +7865,8 @@
    "order": 7,
    "item": "0c010100",
    "name": "Burn Trap",
-   "price": 100,
-   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 75,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-grm-3-0c010200",
@@ -7874,8 +7874,8 @@
    "order": 8,
    "item": "0c010200",
    "name": "Freeze Trap",
-   "price": 120,
-   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 60,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-grm-3-0c020000",
@@ -7883,8 +7883,8 @@
    "order": 9,
    "item": "0c020000",
    "name": "Damage Trap G",
-   "price": 600,
-   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 300,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-grm-3-0c020100",
@@ -7892,8 +7892,8 @@
    "order": 10,
    "item": "0c020100",
    "name": "Burn Trap G",
-   "price": 750,
-   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 450,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-grm-3-0c020200",
@@ -7901,8 +7901,8 @@
    "order": 11,
    "item": "0c020200",
    "name": "Freeze Trap G",
-   "price": 750,
-   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 350,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-grm-3-0f010000",
@@ -8090,8 +8090,8 @@
    "order": 8,
    "item": "02010900",
    "name": "Orpaline",
-   "price": 900000,
-   "source": "itemShopData12_01Shield.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 520000,
+   "source": "itemShopData12_01Shield.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-grm-1-02010a00",
@@ -8216,8 +8216,8 @@
    "order": 9,
    "item": "08020d00",
    "name": "Orpa / Power Charge",
-   "price": 650000,
-   "source": "itemShopData12_11Unit.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 250000,
+   "source": "itemShopData12_11Unit.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-grm-42-08040000",
@@ -8261,8 +8261,8 @@
    "order": 1,
    "item": "04020200",
    "name": "Bogga Zubba",
-   "price": 6000,
-   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 2500,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-grm-2-04030000",
@@ -8270,8 +8270,8 @@
    "order": 2,
    "item": "04030000",
    "name": "Dus Daggas",
-   "price": 2500,
-   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1500,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-grm-2-04040200",
@@ -8279,8 +8279,8 @@
    "order": 3,
    "item": "04040200",
    "name": "Tornado Dance",
-   "price": 15000,
-   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 18000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-grm-2-04060600",
@@ -8306,8 +8306,8 @@
    "order": 6,
    "item": "04080000",
    "name": "Bukuu Rensen-ga",
-   "price": 14000,
-   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 3000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-grm-2-04090600",
@@ -8333,8 +8333,8 @@
    "order": 9,
    "item": "040b0100",
    "name": "Shousen Totsuzan-ga",
-   "price": 14000,
-   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 15000,
+   "source": "itemShopData12_03Disk.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-grm-2-05010000",
@@ -9098,8 +9098,8 @@
    "order": 0,
    "item": "0a010200",
    "name": "Raptus Torso",
-   "price": 95000,
-   "source": "itemShopData12_06PartsM.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_06PartsM.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-26-0a010400",
@@ -9107,8 +9107,8 @@
    "order": 1,
    "item": "0a010400",
    "name": "Lobas Torso",
-   "price": 25000,
-   "source": "itemShopData12_06PartsM.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_06PartsM.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-26-0a010700",
@@ -9116,8 +9116,8 @@
    "order": 2,
    "item": "0a010700",
    "name": "Gimnas Torso",
-   "price": 13500,
-   "source": "itemShopData12_06PartsM.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_06PartsM.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-26-0a020200",
@@ -9125,8 +9125,8 @@
    "order": 3,
    "item": "0a020200",
    "name": "Raptus Legs",
-   "price": 45000,
-   "source": "itemShopData12_06PartsM.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_06PartsM.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-26-0a020400",
@@ -9134,8 +9134,8 @@
    "order": 4,
    "item": "0a020400",
    "name": "Lobas Legs",
-   "price": 10000,
-   "source": "itemShopData12_06PartsM.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_06PartsM.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-26-0a020700",
@@ -9143,8 +9143,8 @@
    "order": 5,
    "item": "0a020700",
    "name": "Gimnas Legs",
-   "price": 15000,
-   "source": "itemShopData12_06PartsM.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_06PartsM.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-26-0a030200",
@@ -9152,8 +9152,8 @@
    "order": 6,
    "item": "0a030200",
    "name": "Raptus Arms",
-   "price": 25000,
-   "source": "itemShopData12_06PartsM.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_06PartsM.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-26-0a030400",
@@ -9161,8 +9161,8 @@
    "order": 7,
    "item": "0a030400",
    "name": "Lobas Arms",
-   "price": 10000,
-   "source": "itemShopData12_06PartsM.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_06PartsM.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-26-0a030700",
@@ -9170,8 +9170,8 @@
    "order": 8,
    "item": "0a030700",
    "name": "Gimnas Arms",
-   "price": 10000,
-   "source": "itemShopData12_06PartsM.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_06PartsM.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-27-0a010800",
@@ -9179,8 +9179,8 @@
    "order": 0,
    "item": "0a010800",
    "name": "Elaciel Torso",
-   "price": 12000,
-   "source": "itemShopData12_07PartsF.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_07PartsF.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-27-0a010900",
@@ -9188,8 +9188,8 @@
    "order": 1,
    "item": "0a010900",
    "name": "Batrelle Torso",
-   "price": 24000,
-   "source": "itemShopData12_07PartsF.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 10000,
+   "source": "itemShopData12_07PartsF.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-27-0a010d00",
@@ -9197,8 +9197,8 @@
    "order": 2,
    "item": "0a010d00",
    "name": "Epicarel Torso",
-   "price": 23000,
-   "source": "itemShopData12_07PartsF.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_07PartsF.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-27-0a020800",
@@ -9206,8 +9206,8 @@
    "order": 3,
    "item": "0a020800",
    "name": "Elaciel Legs",
-   "price": 10000,
-   "source": "itemShopData12_07PartsF.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_07PartsF.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-27-0a020900",
@@ -9215,8 +9215,8 @@
    "order": 4,
    "item": "0a020900",
    "name": "Batrelle Legs",
-   "price": 50000,
-   "source": "itemShopData12_07PartsF.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 7500,
+   "source": "itemShopData12_07PartsF.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-27-0a020d00",
@@ -9224,8 +9224,8 @@
    "order": 5,
    "item": "0a020d00",
    "name": "Epicarel Legs",
-   "price": 9000,
-   "source": "itemShopData12_07PartsF.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_07PartsF.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-27-0a030800",
@@ -9233,8 +9233,8 @@
    "order": 6,
    "item": "0a030800",
    "name": "Elaciel Arms",
-   "price": 15000,
-   "source": "itemShopData12_07PartsF.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_07PartsF.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-27-0a030900",
@@ -9242,8 +9242,8 @@
    "order": 7,
    "item": "0a030900",
    "name": "Batrelle Arms",
-   "price": 35000,
-   "source": "itemShopData12_07PartsF.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_07PartsF.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-27-0a030d00",
@@ -9251,8 +9251,8 @@
    "order": 8,
    "item": "0a030d00",
    "name": "Epicarel Arms",
-   "price": 10000,
-   "source": "itemShopData12_07PartsF.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 4000,
+   "source": "itemShopData12_07PartsF.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-29-0d010500",
@@ -9458,8 +9458,8 @@
    "order": 22,
    "item": "0d051000",
    "name": "[B] Grinder B",
-   "price": 800,
-   "source": "itemShopData12_09Board.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 500,
+   "source": "itemShopData12_09Board.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-29-0d051100",
@@ -9467,8 +9467,8 @@
    "order": 23,
    "item": "0d051100",
    "name": "[B] Grinder A",
-   "price": 2500,
-   "source": "itemShopData12_09Board.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_09Board.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-29-0d051200",
@@ -9494,8 +9494,8 @@
    "order": 26,
    "item": "0d060b00",
    "name": "[B] Ore C. 2→3☆",
-   "price": 200,
-   "source": "itemShopData12_09Board.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-29-0d060c00",
@@ -9503,8 +9503,8 @@
    "order": 27,
    "item": "0d060c00",
    "name": "[B] Ore C. 3→4☆",
-   "price": 400,
-   "source": "itemShopData12_09Board.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-29-0d060d00",
@@ -9512,8 +9512,8 @@
    "order": 28,
    "item": "0d060d00",
    "name": "[B] Ore C. 4→5☆",
-   "price": 800,
-   "source": "itemShopData12_09Board.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-29-0d060e00",
@@ -9521,8 +9521,8 @@
    "order": 29,
    "item": "0d060e00",
    "name": "[B] Ore C. 5→6☆",
-   "price": 1200,
-   "source": "itemShopData12_09Board.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-29-0d060f00",
@@ -9530,8 +9530,8 @@
    "order": 30,
    "item": "0d060f00",
    "name": "[B] Ore C. 6→7☆",
-   "price": 3000,
-   "source": "itemShopData12_09Board.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-29-0d061800",
@@ -9539,8 +9539,8 @@
    "order": 31,
    "item": "0d061800",
    "name": "[B] Metal conv. C→B",
-   "price": 200,
-   "source": "itemShopData12_09Board.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-29-0d061900",
@@ -9548,8 +9548,8 @@
    "order": 32,
    "item": "0d061900",
    "name": "[B] Metal conv. B→A",
-   "price": 1500,
-   "source": "itemShopData12_09Board.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-29-0d061c00",
@@ -9557,8 +9557,8 @@
    "order": 33,
    "item": "0d061c00",
    "name": "[B] Wood conv. C→B",
-   "price": 200,
-   "source": "itemShopData12_09Board.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-29-0d061d00",
@@ -9566,8 +9566,8 @@
    "order": 34,
    "item": "0d061d00",
    "name": "[B] Wood conv. B→A",
-   "price": 1500,
-   "source": "itemShopData12_09Board.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-28-07010000",
@@ -9800,8 +9800,8 @@
    "order": 25,
    "item": "07080100",
    "name": "Wenceline",
-   "price": 300,
-   "source": "itemShopData12_08Material.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 200,
+   "source": "itemShopData12_08Material.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-28-07080200",
@@ -9809,8 +9809,8 @@
    "order": 26,
    "item": "07080200",
    "name": "Aporaline",
-   "price": 900,
-   "source": "itemShopData12_08Material.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 600,
+   "source": "itemShopData12_08Material.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-28-07080300",
@@ -9818,8 +9818,8 @@
    "order": 27,
    "item": "07080300",
    "name": "Dianaline",
-   "price": 2500,
-   "source": "itemShopData12_08Material.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1200,
+   "source": "itemShopData12_08Material.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-28-07080400",
@@ -9827,8 +9827,8 @@
    "order": 28,
    "item": "07080400",
    "name": "Marseline",
-   "price": 6000,
-   "source": "itemShopData12_08Material.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 2500,
+   "source": "itemShopData12_08Material.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-28-07090000",
@@ -9962,8 +9962,8 @@
    "order": 43,
    "item": "07100600",
    "name": "Neu Wood",
-   "price": 200,
-   "source": "itemShopData12_08Material.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 150,
+   "source": "itemShopData12_08Material.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-28-07100700",
@@ -9971,8 +9971,8 @@
    "order": 44,
    "item": "07100700",
    "name": "Neu Ash",
-   "price": 750,
-   "source": "itemShopData12_08Material.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_08Material.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-28-07100800",
@@ -9980,8 +9980,8 @@
    "order": 45,
    "item": "07100800",
    "name": "Neu Ebon",
-   "price": 3000,
-   "source": "itemShopData12_08Material.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 6400,
+   "source": "itemShopData12_08Material.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-18-07010000",
@@ -10214,8 +10214,8 @@
    "order": 25,
    "item": "07080100",
    "name": "Wenceline",
-   "price": 300,
-   "source": "itemShopData12_08Material.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 200,
+   "source": "itemShopData12_08Material.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-18-07080200",
@@ -10223,8 +10223,8 @@
    "order": 26,
    "item": "07080200",
    "name": "Aporaline",
-   "price": 900,
-   "source": "itemShopData12_08Material.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 600,
+   "source": "itemShopData12_08Material.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-18-07080300",
@@ -10232,8 +10232,8 @@
    "order": 27,
    "item": "07080300",
    "name": "Dianaline",
-   "price": 2500,
-   "source": "itemShopData12_08Material.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1200,
+   "source": "itemShopData12_08Material.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-18-07080400",
@@ -10241,8 +10241,8 @@
    "order": 28,
    "item": "07080400",
    "name": "Marseline",
-   "price": 6000,
-   "source": "itemShopData12_08Material.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 2500,
+   "source": "itemShopData12_08Material.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-18-07090000",
@@ -10376,8 +10376,8 @@
    "order": 43,
    "item": "07100300",
    "name": "Mot Wood",
-   "price": 200,
-   "source": "itemShopData12_08Material.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 150,
+   "source": "itemShopData12_08Material.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-18-07100400",
@@ -10385,8 +10385,8 @@
    "order": 44,
    "item": "07100400",
    "name": "Mot Ash",
-   "price": 750,
-   "source": "itemShopData12_08Material.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_08Material.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-18-07100500",
@@ -10394,8 +10394,8 @@
    "order": 45,
    "item": "07100500",
    "name": "Mot Ebon",
-   "price": 3000,
-   "source": "itemShopData12_08Material.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 6400,
+   "source": "itemShopData12_08Material.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-19-0d010a00",
@@ -10556,8 +10556,8 @@
    "order": 17,
    "item": "0d051000",
    "name": "[B] Grinder B",
-   "price": 800,
-   "source": "itemShopData12_09Board.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 500,
+   "source": "itemShopData12_09Board.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-19-0d051100",
@@ -10565,8 +10565,8 @@
    "order": 18,
    "item": "0d051100",
    "name": "[B] Grinder A",
-   "price": 2500,
-   "source": "itemShopData12_09Board.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_09Board.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-19-0d051200",
@@ -10592,8 +10592,8 @@
    "order": 21,
    "item": "0d060b00",
    "name": "[B] Ore C. 2→3☆",
-   "price": 200,
-   "source": "itemShopData12_09Board.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-19-0d060c00",
@@ -10601,8 +10601,8 @@
    "order": 22,
    "item": "0d060c00",
    "name": "[B] Ore C. 3→4☆",
-   "price": 400,
-   "source": "itemShopData12_09Board.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-19-0d060d00",
@@ -10610,8 +10610,8 @@
    "order": 23,
    "item": "0d060d00",
    "name": "[B] Ore C. 4→5☆",
-   "price": 800,
-   "source": "itemShopData12_09Board.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-19-0d060e00",
@@ -10619,8 +10619,8 @@
    "order": 24,
    "item": "0d060e00",
    "name": "[B] Ore C. 5→6☆",
-   "price": 1200,
-   "source": "itemShopData12_09Board.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-19-0d060f00",
@@ -10628,8 +10628,8 @@
    "order": 25,
    "item": "0d060f00",
    "name": "[B] Ore C. 6→7☆",
-   "price": 3000,
-   "source": "itemShopData12_09Board.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-19-0d061800",
@@ -10637,8 +10637,8 @@
    "order": 26,
    "item": "0d061800",
    "name": "[B] Metal conv. C→B",
-   "price": 200,
-   "source": "itemShopData12_09Board.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-19-0d061900",
@@ -10646,8 +10646,8 @@
    "order": 27,
    "item": "0d061900",
    "name": "[B] Metal conv. B→A",
-   "price": 1500,
-   "source": "itemShopData12_09Board.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-19-0d061c00",
@@ -10655,8 +10655,8 @@
    "order": 28,
    "item": "0d061c00",
    "name": "[B] Wood conv. C→B",
-   "price": 200,
-   "source": "itemShopData12_09Board.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-19-0d061d00",
@@ -10664,8 +10664,8 @@
    "order": 29,
    "item": "0d061d00",
    "name": "[B] Wood conv. B→A",
-   "price": 1500,
-   "source": "itemShopData12_09Board.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 50,
+   "source": "itemShopData12_09Board.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-17-0a010800",
@@ -10673,8 +10673,8 @@
    "order": 0,
    "item": "0a010800",
    "name": "Elaciel Torso",
-   "price": 12000,
-   "source": "itemShopData12_07PartsF.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_07PartsF.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-17-0a010c00",
@@ -10682,8 +10682,8 @@
    "order": 1,
    "item": "0a010c00",
    "name": "Agriel Torso",
-   "price": 24000,
-   "source": "itemShopData12_07PartsF.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_07PartsF.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-17-0a010d00",
@@ -10691,8 +10691,8 @@
    "order": 2,
    "item": "0a010d00",
    "name": "Epicarel Torso",
-   "price": 23000,
-   "source": "itemShopData12_07PartsF.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_07PartsF.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-17-0a020800",
@@ -10700,8 +10700,8 @@
    "order": 3,
    "item": "0a020800",
    "name": "Elaciel Legs",
-   "price": 10000,
-   "source": "itemShopData12_07PartsF.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_07PartsF.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-17-0a020c00",
@@ -10709,8 +10709,8 @@
    "order": 4,
    "item": "0a020c00",
    "name": "Agriel Legs",
-   "price": 12000,
-   "source": "itemShopData12_07PartsF.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_07PartsF.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-17-0a020d00",
@@ -10718,8 +10718,8 @@
    "order": 5,
    "item": "0a020d00",
    "name": "Epicarel Legs",
-   "price": 9000,
-   "source": "itemShopData12_07PartsF.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_07PartsF.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-17-0a030800",
@@ -10727,8 +10727,8 @@
    "order": 6,
    "item": "0a030800",
    "name": "Elaciel Arms",
-   "price": 15000,
-   "source": "itemShopData12_07PartsF.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_07PartsF.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-17-0a030c00",
@@ -10736,8 +10736,8 @@
    "order": 7,
    "item": "0a030c00",
    "name": "Agriel Arms",
-   "price": 16000,
-   "source": "itemShopData12_07PartsF.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_07PartsF.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-17-0a030d00",
@@ -10745,8 +10745,8 @@
    "order": 8,
    "item": "0a030d00",
    "name": "Epicarel Arms",
-   "price": 10000,
-   "source": "itemShopData12_07PartsF.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 4000,
+   "source": "itemShopData12_07PartsF.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-16-0a010300",
@@ -10754,8 +10754,8 @@
    "order": 0,
    "item": "0a010300",
    "name": "Vilogis Torso",
-   "price": 80000,
-   "source": "itemShopData12_06PartsM.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 20000,
+   "source": "itemShopData12_06PartsM.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-16-0a010400",
@@ -10763,8 +10763,8 @@
    "order": 1,
    "item": "0a010400",
    "name": "Lobas Torso",
-   "price": 25000,
-   "source": "itemShopData12_06PartsM.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_06PartsM.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-16-0a010700",
@@ -10772,8 +10772,8 @@
    "order": 2,
    "item": "0a010700",
    "name": "Gimnas Torso",
-   "price": 13500,
-   "source": "itemShopData12_06PartsM.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_06PartsM.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-16-0a020300",
@@ -10781,8 +10781,8 @@
    "order": 3,
    "item": "0a020300",
    "name": "Vilogis Legs",
-   "price": 38000,
-   "source": "itemShopData12_06PartsM.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 12500,
+   "source": "itemShopData12_06PartsM.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-16-0a020400",
@@ -10790,8 +10790,8 @@
    "order": 4,
    "item": "0a020400",
    "name": "Lobas Legs",
-   "price": 10000,
-   "source": "itemShopData12_06PartsM.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_06PartsM.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-16-0a020700",
@@ -10799,8 +10799,8 @@
    "order": 5,
    "item": "0a020700",
    "name": "Gimnas Legs",
-   "price": 15000,
-   "source": "itemShopData12_06PartsM.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_06PartsM.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-16-0a030300",
@@ -10808,8 +10808,8 @@
    "order": 6,
    "item": "0a030300",
    "name": "Vilogis Arms",
-   "price": 30000,
-   "source": "itemShopData12_06PartsM.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 9000,
+   "source": "itemShopData12_06PartsM.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-16-0a030400",
@@ -10817,8 +10817,8 @@
    "order": 7,
    "item": "0a030400",
    "name": "Lobas Arms",
-   "price": 10000,
-   "source": "itemShopData12_06PartsM.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_06PartsM.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-16-0a030700",
@@ -10826,8 +10826,8 @@
    "order": 8,
    "item": "0a030700",
    "name": "Gimnas Arms",
-   "price": 10000,
-   "source": "itemShopData12_06PartsM.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_06PartsM.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-34-09010103",
@@ -10835,8 +10835,8 @@
    "order": 0,
    "item": "09010103",
    "name": "Seyagya Vest",
-   "price": 14000,
-   "source": "itemShopData12_04ButickM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_04ButickM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-34-09010203",
@@ -10844,8 +10844,8 @@
    "order": 1,
    "item": "09010203",
    "name": "Gojgoj Vest",
-   "price": 10000,
-   "source": "itemShopData12_04ButickM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_04ButickM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-34-09010303",
@@ -10853,8 +10853,8 @@
    "order": 2,
    "item": "09010303",
    "name": "Innocent Jacket",
-   "price": 85000,
-   "source": "itemShopData12_04ButickM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 20000,
+   "source": "itemShopData12_04ButickM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-34-09010503",
@@ -10862,8 +10862,8 @@
    "order": 3,
    "item": "09010503",
    "name": "Speeders Jersey",
-   "price": 15000,
-   "source": "itemShopData12_04ButickM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_04ButickM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-34-09010a03",
@@ -10871,8 +10871,8 @@
    "order": 4,
    "item": "09010a03",
    "name": "Kusatarika Vest",
-   "price": 14000,
-   "source": "itemShopData12_04ButickM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 10000,
+   "source": "itemShopData12_04ButickM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-34-09020103",
@@ -10880,8 +10880,8 @@
    "order": 5,
    "item": "09020103",
    "name": "Seyagya Pants",
-   "price": 8000,
-   "source": "itemShopData12_04ButickM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 2500,
+   "source": "itemShopData12_04ButickM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-34-09020203",
@@ -10889,8 +10889,8 @@
    "order": 6,
    "item": "09020203",
    "name": "Gojgoj Shorts",
-   "price": 6500,
-   "source": "itemShopData12_04ButickM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_04ButickM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-34-09020303",
@@ -10898,8 +10898,8 @@
    "order": 7,
    "item": "09020303",
    "name": "Innocent Slacks",
-   "price": 58000,
-   "source": "itemShopData12_04ButickM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 12500,
+   "source": "itemShopData12_04ButickM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-34-09020503",
@@ -10907,8 +10907,8 @@
    "order": 8,
    "item": "09020503",
    "name": "Speeders Shorts",
-   "price": 9500,
-   "source": "itemShopData12_04ButickM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_04ButickM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-34-09020803",
@@ -10916,8 +10916,8 @@
    "order": 9,
    "item": "09020803",
    "name": "Kusatarika Pants",
-   "price": 8500,
-   "source": "itemShopData12_04ButickM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_04ButickM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-34-09030103",
@@ -10925,8 +10925,8 @@
    "order": 10,
    "item": "09030103",
    "name": "Seyagya Shoes",
-   "price": 7500,
-   "source": "itemShopData12_04ButickM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_04ButickM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-34-09030203",
@@ -10934,8 +10934,8 @@
    "order": 11,
    "item": "09030203",
    "name": "Gojgoj Boots",
-   "price": 5000,
-   "source": "itemShopData12_04ButickM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1500,
+   "source": "itemShopData12_04ButickM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-34-09030303",
@@ -10943,8 +10943,8 @@
    "order": 12,
    "item": "09030303",
    "name": "Innocent Shoes",
-   "price": 25000,
-   "source": "itemShopData12_04ButickM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_04ButickM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-34-09030503",
@@ -10952,8 +10952,8 @@
    "order": 13,
    "item": "09030503",
    "name": "Speeders Shoes",
-   "price": 7000,
-   "source": "itemShopData12_04ButickM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_04ButickM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-34-09030803",
@@ -10961,8 +10961,8 @@
    "order": 14,
    "item": "09030803",
    "name": "Kusatarika Shoes",
-   "price": 7000,
-   "source": "itemShopData12_04ButickM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 5000,
+   "source": "itemShopData12_04ButickM.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-35-09011003",
@@ -10970,8 +10970,8 @@
    "order": 0,
    "item": "09011003",
    "name": "Braves Jacket",
-   "price": 16000,
-   "source": "itemShopData12_05ButickF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 40000,
+   "source": "itemShopData12_05ButickF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-35-09011103",
@@ -10979,8 +10979,8 @@
    "order": 1,
    "item": "09011103",
    "name": "Seyagya Vest",
-   "price": 15000,
-   "source": "itemShopData12_05ButickF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_05ButickF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-35-09011203",
@@ -10988,8 +10988,8 @@
    "order": 2,
    "item": "09011203",
    "name": "Gojgoj Tunic",
-   "price": 11000,
-   "source": "itemShopData12_05ButickF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_05ButickF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-35-09011603",
@@ -10997,8 +10997,8 @@
    "order": 3,
    "item": "09011603",
    "name": "Karawai One-piece",
-   "price": 18000,
-   "source": "itemShopData12_05ButickF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 6000,
+   "source": "itemShopData12_05ButickF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-35-09011803",
@@ -11006,8 +11006,8 @@
    "order": 4,
    "item": "09011803",
    "name": "Pritia One-piece",
-   "price": 78000,
-   "source": "itemShopData12_05ButickF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 20000,
+   "source": "itemShopData12_05ButickF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-35-09020c03",
@@ -11015,8 +11015,8 @@
    "order": 5,
    "item": "09020c03",
    "name": "Braves Shorts",
-   "price": 12000,
-   "source": "itemShopData12_05ButickF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 32500,
+   "source": "itemShopData12_05ButickF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-35-09020d03",
@@ -11024,8 +11024,8 @@
    "order": 6,
    "item": "09020d03",
    "name": "Seyagya Shorts",
-   "price": 10000,
-   "source": "itemShopData12_05ButickF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 2500,
+   "source": "itemShopData12_05ButickF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-35-09020e03",
@@ -11033,8 +11033,8 @@
    "order": 7,
    "item": "09020e03",
    "name": "Gojgoj Shorts",
-   "price": 5000,
-   "source": "itemShopData12_05ButickF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_05ButickF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-35-09021203",
@@ -11042,8 +11042,8 @@
    "order": 8,
    "item": "09021203",
    "name": "Karawai Shorts",
-   "price": 15000,
-   "source": "itemShopData12_05ButickF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 4000,
+   "source": "itemShopData12_05ButickF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-35-09021303",
@@ -11051,8 +11051,8 @@
    "order": 9,
    "item": "09021303",
    "name": "Pritia Shorts",
-   "price": 75000,
-   "source": "itemShopData12_05ButickF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 12500,
+   "source": "itemShopData12_05ButickF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-35-09030c03",
@@ -11060,8 +11060,8 @@
    "order": 10,
    "item": "09030c03",
    "name": "Braves Short Boots",
-   "price": 10000,
-   "source": "itemShopData12_05ButickF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 15000,
+   "source": "itemShopData12_05ButickF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-35-09030d03",
@@ -11069,8 +11069,8 @@
    "order": 11,
    "item": "09030d03",
    "name": "Seyagya Short Boots",
-   "price": 7000,
-   "source": "itemShopData12_05ButickF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_05ButickF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-35-09030e03",
@@ -11078,8 +11078,8 @@
    "order": 12,
    "item": "09030e03",
    "name": "Gojgoj Boots",
-   "price": 5000,
-   "source": "itemShopData12_05ButickF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_05ButickF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-35-09031203",
@@ -11087,8 +11087,8 @@
    "order": 13,
    "item": "09031203",
    "name": "Karawai Shoes",
-   "price": 8500,
-   "source": "itemShopData12_05ButickF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_05ButickF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-colony-3-east-35-09031303",
@@ -11096,8 +11096,8 @@
    "order": 14,
    "item": "09031303",
    "name": "Pritia Short Boots",
-   "price": 65000,
-   "source": "itemShopData12_05ButickF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_05ButickF.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-4-0901031f",
@@ -11105,8 +11105,8 @@
    "order": 0,
    "item": "0901031f",
    "name": "Innocent Jacket",
-   "price": 85000,
-   "source": "itemShopData12_04ButickM.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 20000,
+   "source": "itemShopData12_04ButickM.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-4-0901051f",
@@ -11114,8 +11114,8 @@
    "order": 1,
    "item": "0901051f",
    "name": "Speeders Jersey",
-   "price": 15000,
-   "source": "itemShopData12_04ButickM.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_04ButickM.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-4-0902031f",
@@ -11123,8 +11123,8 @@
    "order": 2,
    "item": "0902031f",
    "name": "Innocent Slacks",
-   "price": 58000,
-   "source": "itemShopData12_04ButickM.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 12500,
+   "source": "itemShopData12_04ButickM.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-4-0902051f",
@@ -11132,8 +11132,8 @@
    "order": 3,
    "item": "0902051f",
    "name": "Speeders Shorts",
-   "price": 9500,
-   "source": "itemShopData12_04ButickM.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_04ButickM.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-4-0903031f",
@@ -11141,8 +11141,8 @@
    "order": 4,
    "item": "0903031f",
    "name": "Innocent Shoes",
-   "price": 25000,
-   "source": "itemShopData12_04ButickM.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_04ButickM.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-4-0903051f",
@@ -11150,8 +11150,8 @@
    "order": 5,
    "item": "0903051f",
    "name": "Speeders Shoes",
-   "price": 7000,
-   "source": "itemShopData12_04ButickM.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_04ButickM.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-5-0901101f",
@@ -11159,8 +11159,8 @@
    "order": 0,
    "item": "0901101f",
    "name": "Braves Jacket",
-   "price": 16000,
-   "source": "itemShopData12_05ButickF.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 40000,
+   "source": "itemShopData12_05ButickF.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-5-0901181f",
@@ -11168,8 +11168,8 @@
    "order": 1,
    "item": "0901181f",
    "name": "Pritia One-piece",
-   "price": 78000,
-   "source": "itemShopData12_05ButickF.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 20000,
+   "source": "itemShopData12_05ButickF.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-5-09020c1f",
@@ -11177,8 +11177,8 @@
    "order": 2,
    "item": "09020c1f",
    "name": "Braves Shorts",
-   "price": 12000,
-   "source": "itemShopData12_05ButickF.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 32500,
+   "source": "itemShopData12_05ButickF.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-5-0902131f",
@@ -11186,8 +11186,8 @@
    "order": 3,
    "item": "0902131f",
    "name": "Pritia Shorts",
-   "price": 75000,
-   "source": "itemShopData12_05ButickF.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 12500,
+   "source": "itemShopData12_05ButickF.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-5-09030c1f",
@@ -11195,8 +11195,8 @@
    "order": 4,
    "item": "09030c1f",
    "name": "Braves Short Boots",
-   "price": 10000,
-   "source": "itemShopData12_05ButickF.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 15000,
+   "source": "itemShopData12_05ButickF.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-parum-shop-row-5-0903131f",
@@ -11204,8 +11204,8 @@
    "order": 5,
    "item": "0903131f",
    "name": "Pritia Short Boots",
-   "price": 65000,
-   "source": "itemShopData12_05ButickF.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_05ButickF.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-24-0901011f",
@@ -11213,8 +11213,8 @@
    "order": 0,
    "item": "0901011f",
    "name": "Seyagya Vest",
-   "price": 14000,
-   "source": "itemShopData12_04ButickM.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_04ButickM.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-24-09010a1f",
@@ -11222,8 +11222,8 @@
    "order": 1,
    "item": "09010a1f",
    "name": "Kusatarika Vest",
-   "price": 14000,
-   "source": "itemShopData12_04ButickM.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 10000,
+   "source": "itemShopData12_04ButickM.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-24-0902011f",
@@ -11231,8 +11231,8 @@
    "order": 2,
    "item": "0902011f",
    "name": "Seyagya Pants",
-   "price": 8000,
-   "source": "itemShopData12_04ButickM.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 2500,
+   "source": "itemShopData12_04ButickM.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-24-0902081f",
@@ -11240,8 +11240,8 @@
    "order": 3,
    "item": "0902081f",
    "name": "Kusatarika Pants",
-   "price": 8500,
-   "source": "itemShopData12_04ButickM.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_04ButickM.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-24-0903011f",
@@ -11249,8 +11249,8 @@
    "order": 4,
    "item": "0903011f",
    "name": "Seyagya Shoes",
-   "price": 7500,
-   "source": "itemShopData12_04ButickM.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_04ButickM.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-24-0903081f",
@@ -11258,8 +11258,8 @@
    "order": 5,
    "item": "0903081f",
    "name": "Kusatarika Shoes",
-   "price": 7000,
-   "source": "itemShopData12_04ButickM.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 5000,
+   "source": "itemShopData12_04ButickM.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-25-0901111f",
@@ -11267,8 +11267,8 @@
    "order": 0,
    "item": "0901111f",
    "name": "Seyagya Vest",
-   "price": 15000,
-   "source": "itemShopData12_05ButickF.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_05ButickF.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-25-0901161f",
@@ -11276,8 +11276,8 @@
    "order": 1,
    "item": "0901161f",
    "name": "Karawai One-piece",
-   "price": 18000,
-   "source": "itemShopData12_05ButickF.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 6000,
+   "source": "itemShopData12_05ButickF.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-25-09020d1f",
@@ -11285,8 +11285,8 @@
    "order": 2,
    "item": "09020d1f",
    "name": "Seyagya Shorts",
-   "price": 10000,
-   "source": "itemShopData12_05ButickF.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 2500,
+   "source": "itemShopData12_05ButickF.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-25-0902121f",
@@ -11294,8 +11294,8 @@
    "order": 3,
    "item": "0902121f",
    "name": "Karawai Shorts",
-   "price": 15000,
-   "source": "itemShopData12_05ButickF.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 4000,
+   "source": "itemShopData12_05ButickF.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-25-09030d1f",
@@ -11303,8 +11303,8 @@
    "order": 4,
    "item": "09030d1f",
    "name": "Seyagya Short Boots",
-   "price": 7000,
-   "source": "itemShopData12_05ButickF.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_05ButickF.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-neudaiz-shops-25-0903121f",
@@ -11312,8 +11312,8 @@
    "order": 5,
    "item": "0903121f",
    "name": "Karawai Shoes",
-   "price": 8500,
-   "source": "itemShopData12_05ButickF.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_05ButickF.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-14-0901021f",
@@ -11321,8 +11321,8 @@
    "order": 0,
    "item": "0901021f",
    "name": "Gojgoj Vest",
-   "price": 10000,
-   "source": "itemShopData12_04ButickM.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_04ButickM.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-14-0902021f",
@@ -11330,8 +11330,8 @@
    "order": 1,
    "item": "0902021f",
    "name": "Gojgoj Shorts",
-   "price": 6500,
-   "source": "itemShopData12_04ButickM.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_04ButickM.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-14-0903021f",
@@ -11339,8 +11339,8 @@
    "order": 2,
    "item": "0903021f",
    "name": "Gojgoj Boots",
-   "price": 5000,
-   "source": "itemShopData12_04ButickM.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1500,
+   "source": "itemShopData12_04ButickM.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-15-0901121f",
@@ -11348,8 +11348,8 @@
    "order": 0,
    "item": "0901121f",
    "name": "Gojgoj Tunic",
-   "price": 11000,
-   "source": "itemShopData12_05ButickF.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_05ButickF.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-15-09020e1f",
@@ -11357,8 +11357,8 @@
    "order": 1,
    "item": "09020e1f",
    "name": "Gojgoj Shorts",
-   "price": 5000,
-   "source": "itemShopData12_05ButickF.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_05ButickF.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "extra-dagora-shops-15-09030e1f",
@@ -11366,8 +11366,8 @@
    "order": 2,
    "item": "09030e1f",
    "name": "Gojgoj Boots",
-   "price": 5000,
-   "source": "itemShopData12_05ButickF.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_05ButickF.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-aurorey-viewing-plaza-shop-620-03010000",
@@ -11420,8 +11420,8 @@
    "order": 5,
    "item": "03020000",
    "name": "Photon Charge",
-   "price": 1500,
-   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-aurorey-viewing-plaza-shop-620-0c010000",
@@ -11438,8 +11438,8 @@
    "order": 7,
    "item": "0c010100",
    "name": "Burn Trap",
-   "price": 100,
-   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 75,
+   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-aurorey-viewing-plaza-shop-620-0c010200",
@@ -11447,8 +11447,8 @@
    "order": 8,
    "item": "0c010200",
    "name": "Freeze Trap",
-   "price": 120,
-   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 60,
+   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-aurorey-viewing-plaza-shop-620-0c020000",
@@ -11456,8 +11456,8 @@
    "order": 9,
    "item": "0c020000",
    "name": "Damage Trap G",
-   "price": 600,
-   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 300,
+   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-aurorey-viewing-plaza-shop-620-0c020100",
@@ -11465,8 +11465,8 @@
    "order": 10,
    "item": "0c020100",
    "name": "Burn Trap G",
-   "price": 750,
-   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 450,
+   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-aurorey-viewing-plaza-shop-620-0c020200",
@@ -11474,8 +11474,8 @@
    "order": 11,
    "item": "0c020200",
    "name": "Freeze Trap G",
-   "price": 750,
-   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 350,
+   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-aurorey-viewing-plaza-shop-620-0f010000",
@@ -11636,8 +11636,8 @@
    "order": 5,
    "item": "03020000",
    "name": "Photon Charge",
-   "price": 1500,
-   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-dallgun-view-plaza-shop-620-0c010000",
@@ -11654,8 +11654,8 @@
    "order": 7,
    "item": "0c010100",
    "name": "Burn Trap",
-   "price": 100,
-   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 75,
+   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-dallgun-view-plaza-shop-620-0c010200",
@@ -11663,8 +11663,8 @@
    "order": 8,
    "item": "0c010200",
    "name": "Freeze Trap",
-   "price": 120,
-   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 60,
+   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-dallgun-view-plaza-shop-620-0c020000",
@@ -11672,8 +11672,8 @@
    "order": 9,
    "item": "0c020000",
    "name": "Damage Trap G",
-   "price": 600,
-   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 300,
+   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-dallgun-view-plaza-shop-620-0c020100",
@@ -11681,8 +11681,8 @@
    "order": 10,
    "item": "0c020100",
    "name": "Burn Trap G",
-   "price": 750,
-   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 450,
+   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-dallgun-view-plaza-shop-620-0c020200",
@@ -11690,8 +11690,8 @@
    "order": 11,
    "item": "0c020200",
    "name": "Freeze Trap G",
-   "price": 750,
-   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 350,
+   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-dallgun-view-plaza-shop-620-0f010000",
@@ -11852,8 +11852,8 @@
    "order": 5,
    "item": "03020000",
    "name": "Photon Charge",
-   "price": 1500,
-   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-dallgun-view-plaza-shop-644-0c010000",
@@ -11870,8 +11870,8 @@
    "order": 7,
    "item": "0c010100",
    "name": "Burn Trap",
-   "price": 100,
-   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 75,
+   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-dallgun-view-plaza-shop-644-0c010200",
@@ -11879,8 +11879,8 @@
    "order": 8,
    "item": "0c010200",
    "name": "Freeze Trap",
-   "price": 120,
-   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 60,
+   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-dallgun-view-plaza-shop-644-0c020000",
@@ -11888,8 +11888,8 @@
    "order": 9,
    "item": "0c020000",
    "name": "Damage Trap G",
-   "price": 600,
-   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 300,
+   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-dallgun-view-plaza-shop-644-0c020100",
@@ -11897,8 +11897,8 @@
    "order": 10,
    "item": "0c020100",
    "name": "Burn Trap G",
-   "price": 750,
-   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 450,
+   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-dallgun-view-plaza-shop-644-0c020200",
@@ -11906,8 +11906,8 @@
    "order": 11,
    "item": "0c020200",
    "name": "Freeze Trap G",
-   "price": 750,
-   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 350,
+   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-dallgun-view-plaza-shop-644-0f010000",
@@ -12068,8 +12068,8 @@
    "order": 5,
    "item": "03020000",
    "name": "Photon Charge",
-   "price": 1500,
-   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-hive-3-shop-620-0c010000",
@@ -12086,8 +12086,8 @@
    "order": 7,
    "item": "0c010100",
    "name": "Burn Trap",
-   "price": 100,
-   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 75,
+   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-hive-3-shop-620-0c010200",
@@ -12095,8 +12095,8 @@
    "order": 8,
    "item": "0c010200",
    "name": "Freeze Trap",
-   "price": 120,
-   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 60,
+   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-hive-3-shop-620-0c020000",
@@ -12104,8 +12104,8 @@
    "order": 9,
    "item": "0c020000",
    "name": "Damage Trap G",
-   "price": 600,
-   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 300,
+   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-hive-3-shop-620-0c020100",
@@ -12113,8 +12113,8 @@
    "order": 10,
    "item": "0c020100",
    "name": "Burn Trap G",
-   "price": 750,
-   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 450,
+   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-hive-3-shop-620-0c020200",
@@ -12122,8 +12122,8 @@
    "order": 11,
    "item": "0c020200",
    "name": "Freeze Trap G",
-   "price": 750,
-   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 350,
+   "source": "itemShopData12_02Medicine.ynr group 3, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-hive-3-shop-620-0f010000",
@@ -12284,8 +12284,8 @@
    "order": 5,
    "item": "03020000",
    "name": "Photon Charge",
-   "price": 1500,
-   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-raffon-lakeshore-shop-512-0c010000",
@@ -12302,8 +12302,8 @@
    "order": 7,
    "item": "0c010100",
    "name": "Burn Trap",
-   "price": 100,
-   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 75,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-raffon-lakeshore-shop-512-0c010200",
@@ -12311,8 +12311,8 @@
    "order": 8,
    "item": "0c010200",
    "name": "Freeze Trap",
-   "price": 120,
-   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 60,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-raffon-lakeshore-shop-512-0c020000",
@@ -12320,8 +12320,8 @@
    "order": 9,
    "item": "0c020000",
    "name": "Damage Trap G",
-   "price": 600,
-   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 300,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-raffon-lakeshore-shop-512-0c020100",
@@ -12329,8 +12329,8 @@
    "order": 10,
    "item": "0c020100",
    "name": "Burn Trap G",
-   "price": 750,
-   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 450,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-raffon-lakeshore-shop-512-0c020200",
@@ -12338,8 +12338,8 @@
    "order": 11,
    "item": "0c020200",
    "name": "Freeze Trap G",
-   "price": 750,
-   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 350,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-raffon-lakeshore-shop-512-0f010000",
@@ -12500,8 +12500,8 @@
    "order": 5,
    "item": "03020000",
    "name": "Photon Charge",
-   "price": 1500,
-   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-foran-waterfall-shop-512-0c010000",
@@ -12518,8 +12518,8 @@
    "order": 7,
    "item": "0c010100",
    "name": "Burn Trap",
-   "price": 100,
-   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 75,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-foran-waterfall-shop-512-0c010200",
@@ -12527,8 +12527,8 @@
    "order": 8,
    "item": "0c010200",
    "name": "Freeze Trap",
-   "price": 120,
-   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 60,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-foran-waterfall-shop-512-0c020000",
@@ -12536,8 +12536,8 @@
    "order": 9,
    "item": "0c020000",
    "name": "Damage Trap G",
-   "price": 600,
-   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 300,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-foran-waterfall-shop-512-0c020100",
@@ -12545,8 +12545,8 @@
    "order": 10,
    "item": "0c020100",
    "name": "Burn Trap G",
-   "price": 750,
-   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 450,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-foran-waterfall-shop-512-0c020200",
@@ -12554,8 +12554,8 @@
    "order": 11,
    "item": "0c020200",
    "name": "Freeze Trap G",
-   "price": 750,
-   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 350,
+   "source": "itemShopData12_02Medicine.ynr group 0, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-foran-waterfall-shop-512-0f010000",
@@ -12716,8 +12716,8 @@
    "order": 5,
    "item": "03020000",
    "name": "Photon Charge",
-   "price": 1500,
-   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-shikon-tanze-route-shop-586-0c010000",
@@ -12734,8 +12734,8 @@
    "order": 7,
    "item": "0c010100",
    "name": "Burn Trap",
-   "price": 100,
-   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 75,
+   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-shikon-tanze-route-shop-586-0c010200",
@@ -12743,8 +12743,8 @@
    "order": 8,
    "item": "0c010200",
    "name": "Freeze Trap",
-   "price": 120,
-   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 60,
+   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-shikon-tanze-route-shop-586-0c020000",
@@ -12752,8 +12752,8 @@
    "order": 9,
    "item": "0c020000",
    "name": "Damage Trap G",
-   "price": 600,
-   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 300,
+   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-shikon-tanze-route-shop-586-0c020100",
@@ -12761,8 +12761,8 @@
    "order": 10,
    "item": "0c020100",
    "name": "Burn Trap G",
-   "price": 750,
-   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 450,
+   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-shikon-tanze-route-shop-586-0c020200",
@@ -12770,8 +12770,8 @@
    "order": 11,
    "item": "0c020200",
    "name": "Freeze Trap G",
-   "price": 750,
-   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 350,
+   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-shikon-tanze-route-shop-586-0f010000",
@@ -12932,8 +12932,8 @@
    "order": 5,
    "item": "03020000",
    "name": "Photon Charge",
-   "price": 1500,
-   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-agata-islands-egam-shop-586-0c010000",
@@ -12950,8 +12950,8 @@
    "order": 7,
    "item": "0c010100",
    "name": "Burn Trap",
-   "price": 100,
-   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 75,
+   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-agata-islands-egam-shop-586-0c010200",
@@ -12959,8 +12959,8 @@
    "order": 8,
    "item": "0c010200",
    "name": "Freeze Trap",
-   "price": 120,
-   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 60,
+   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-agata-islands-egam-shop-586-0c020000",
@@ -12968,8 +12968,8 @@
    "order": 9,
    "item": "0c020000",
    "name": "Damage Trap G",
-   "price": 600,
-   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 300,
+   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-agata-islands-egam-shop-586-0c020100",
@@ -12977,8 +12977,8 @@
    "order": 10,
    "item": "0c020100",
    "name": "Burn Trap G",
-   "price": 750,
-   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 450,
+   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-agata-islands-egam-shop-586-0c020200",
@@ -12986,8 +12986,8 @@
    "order": 11,
    "item": "0c020200",
    "name": "Freeze Trap G",
-   "price": 750,
-   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 350,
+   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-agata-islands-egam-shop-586-0f010000",
@@ -13148,8 +13148,8 @@
    "order": 5,
    "item": "03020000",
    "name": "Photon Charge",
-   "price": 1500,
-   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-kugo-hot-springs-shop-586-0c010000",
@@ -13166,8 +13166,8 @@
    "order": 7,
    "item": "0c010100",
    "name": "Burn Trap",
-   "price": 100,
-   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 75,
+   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-kugo-hot-springs-shop-586-0c010200",
@@ -13175,8 +13175,8 @@
    "order": 8,
    "item": "0c010200",
    "name": "Freeze Trap",
-   "price": 120,
-   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 60,
+   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-kugo-hot-springs-shop-586-0c020000",
@@ -13184,8 +13184,8 @@
    "order": 9,
    "item": "0c020000",
    "name": "Damage Trap G",
-   "price": 600,
-   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 300,
+   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-kugo-hot-springs-shop-586-0c020100",
@@ -13193,8 +13193,8 @@
    "order": 10,
    "item": "0c020100",
    "name": "Burn Trap G",
-   "price": 750,
-   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 450,
+   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-kugo-hot-springs-shop-586-0c020200",
@@ -13202,8 +13202,8 @@
    "order": 11,
    "item": "0c020200",
    "name": "Freeze Trap G",
-   "price": 750,
-   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 350,
+   "source": "itemShopData12_02Medicine.ynr group 1, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-kugo-hot-springs-shop-586-0f010000",
@@ -13364,8 +13364,8 @@
    "order": 5,
    "item": "03020000",
    "name": "Photon Charge",
-   "price": 1500,
-   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-w-kugu-ajis-kugu-shop-549-0c010000",
@@ -13382,8 +13382,8 @@
    "order": 7,
    "item": "0c010100",
    "name": "Burn Trap",
-   "price": 100,
-   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 75,
+   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-w-kugu-ajis-kugu-shop-549-0c010200",
@@ -13391,8 +13391,8 @@
    "order": 8,
    "item": "0c010200",
    "name": "Freeze Trap",
-   "price": 120,
-   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 60,
+   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-w-kugu-ajis-kugu-shop-549-0c020000",
@@ -13400,8 +13400,8 @@
    "order": 9,
    "item": "0c020000",
    "name": "Damage Trap G",
-   "price": 600,
-   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 300,
+   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-w-kugu-ajis-kugu-shop-549-0c020100",
@@ -13409,8 +13409,8 @@
    "order": 10,
    "item": "0c020100",
    "name": "Burn Trap G",
-   "price": 750,
-   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 450,
+   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-w-kugu-ajis-kugu-shop-549-0c020200",
@@ -13418,8 +13418,8 @@
    "order": 11,
    "item": "0c020200",
    "name": "Freeze Trap G",
-   "price": 750,
-   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 350,
+   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-w-kugu-ajis-kugu-shop-549-0f010000",
@@ -13580,8 +13580,8 @@
    "order": 5,
    "item": "03020000",
    "name": "Photon Charge",
-   "price": 1500,
-   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 1000,
+   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-n-cont-vio-tonga-shop-549-0c010000",
@@ -13598,8 +13598,8 @@
    "order": 7,
    "item": "0c010100",
    "name": "Burn Trap",
-   "price": 100,
-   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 75,
+   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-n-cont-vio-tonga-shop-549-0c010200",
@@ -13607,8 +13607,8 @@
    "order": 8,
    "item": "0c010200",
    "name": "Freeze Trap",
-   "price": 120,
-   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 60,
+   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-n-cont-vio-tonga-shop-549-0c020000",
@@ -13616,8 +13616,8 @@
    "order": 9,
    "item": "0c020000",
    "name": "Damage Trap G",
-   "price": 600,
-   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 300,
+   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-n-cont-vio-tonga-shop-549-0c020100",
@@ -13625,8 +13625,8 @@
    "order": 10,
    "item": "0c020100",
    "name": "Burn Trap G",
-   "price": 750,
-   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 450,
+   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-n-cont-vio-tonga-shop-549-0c020200",
@@ -13634,8 +13634,8 @@
    "order": 11,
    "item": "0c020200",
    "name": "Freeze Trap G",
-   "price": 750,
-   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py"
+   "price": 350,
+   "source": "itemShopData12_02Medicine.ynr group 2, item00ValueData.ynr, text files; by tools/shop_items.py; AOTI 360's value (~/psu-work/items/aoti_values.json)"
   },
   {
    "id": "online-n-cont-vio-tonga-shop-549-0f010000",

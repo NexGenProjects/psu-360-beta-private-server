@@ -1,5 +1,6 @@
 """A fake player through the fight: bag bytes, equipping, switches, every enemy and a box down, drops, pickups, money, using a Monomate, the mission clear and
 its rewards, the instance gone, and the bag still right at the next login.
+LOOTBOT_LEVEL=n (added 2026-12-22): start at level n one XP short of n + 1 and check the level-up and a class level-up at the clear (see below).
 usage: python -I tools/lootbot.py <account json holding a character> [host]"""
 import base64, json, os, socket, struct, sys, time
 
@@ -155,9 +156,33 @@ _saved = json.loads(open(_path, encoding='utf-8-sig').read())
 _art = next(r for r in json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'sheets', 'photon_arts.json'),
                                     encoding='utf-8'))['rows'] if r['name'] == 'Rising Strike')
 _saved['Characters'][0]['Arts'] = [{'Code': int(_art['code'], 16), 'Name': 'Rising Strike', 'Level': 1, 'Exp': 0}]
+# LOOTBOT_LEVEL (added 2026-12-22): the character starts at that level, one XP short of the next, and Hunter one mission point short of the next
+# class level, both in the set sheets/levels.json level_rules picks; at the top of the set (the beta's 100, its 10 class levels) it starts with
+# XP and points past the top instead, which must be kept and never cut down. LOOTBOT_LEVEL=100 is a level-up past the beta's old cap under 'aoti'.
+_sheet = lambda n: json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'sheets', n), encoding='utf-8'))
+
+
+def _level_set(rows, key):
+    if os.environ.get('LOOTBOT_LEVEL_RULES', _sheet('levels.json').get('level_rules')) == 'aoti':      # LOOTBOT_LEVEL_RULES: a server built with the other set
+        return sorted((r for r in rows if r[key] <= _sheet('levels.json').get('aoti_level_cap', 200)), key=lambda r: r[key])
+    return sorted((dict(r, **r.get('beta', {})) for r in rows if r['in_beta']), key=lambda r: r[key])
+
+
+EXP = [r['exp'] for r in _level_set([r for r in _sheet('levels.json')['rows'] if r['race'] == 0 and r['sex'] == 0], 'level')]
+POINTS = [r['points'] for r in _level_set([r for r in _sheet('class_levels.json')['rows'] if r['job'] == 0], 'class_level')]
+LEVEL = int(os.environ.get('LOOTBOT_LEVEL', '0'))
+if LEVEL:
+    START_EXP = EXP[LEVEL] - 1 if LEVEL < len(EXP) else EXP[-1] + 5000
+    START_POINTS = POINTS[-1] + 249 if len(POINTS) == 10 else POINTS[10] - 1       # beta: 249 past its top; AOTI: one short of class level 11
+    _saved['Characters'][0].update({'Level': LEVEL, 'Exp': START_EXP, 'ClassPoints': [START_POINTS]})
+    print('starts at level %d with %d XP (next level at %s), Hunter %d mission points, %d levels and %d class levels in use' % (
+        LEVEL, START_EXP, EXP[LEVEL] if LEVEL < len(EXP) else 'none', START_POINTS, len(EXP), len(POINTS)))
 open(_path, 'w', encoding='utf-8').write(json.dumps(_saved).replace('"/Date(', '"\\/Date(').replace(')/"', ')\\/"'))
 g, bag = login(None)
 until(g, '0236')
+FULL_HP = struct.unpack('<I', SEEN['0201'][0x2C + 0x180 + 0x24:0x2C + 0x180 + 0x28])[0]      # the stat table's HP max (added 2026-12-22: 112 at level 1)
+if not LEVEL and FULL_HP != 112:
+    raise SystemExit('a level 1 Human Hunter should have 112 HP, not %d' % FULL_HP)
 items = bag_items(bag)
 g.sendall(packet(8, 0x15, 44))
 ids = until(g, '0A06')
@@ -172,8 +197,10 @@ if items[mono][3] != 5 or len({x[1] for x in items}) != len(items):
     raise SystemExit('Monomate count or ids are wrong')
 if items[mono][4] < items[mono][3] or items[0][4] == 0:
     raise SystemExit('stack limit or PP missing: %s' % items)
-if bag[0x22F8 + 8] & 0xF != 4 or bag[0x22F8 + 19] & 0xF != 2:
-    raise SystemExit('a Hunter should reach rank 4 sabers and rank 2 handguns')
+_wr = _sheet('weapon_ranks.json')      # added 2026-12-22: the ranks of the set class_rules picks (the beta's 4 and 2, AOTI's 2 and 2)
+_hu = next(r for r in _wr['rows'] if r['job'] == 0)['aoti_ranks' if _wr.get('class_rules') == 'aoti' else 'ranks']
+if bag[0x22F8 + 8] & 0xF != _hu[8] or bag[0x22F8 + 19] & 0xF != _hu[19]:
+    raise SystemExit('a Hunter should reach rank %d sabers and rank %d handguns' % (_hu[8], _hu[19]))
 saber = 0x2C + 0x9B4 + 0x30
 if struct.unpack('<H', bag[saber + 0xC:saber + 0xE])[0] == 0 or bag[saber + 0xE] == 0:
     raise SystemExit('the Saber has no class or race mask')
@@ -250,15 +277,17 @@ if word != 2 or not value & 1:
     raise SystemExit('the broken box should be marked in word 2 (block 1: 2 spawns, then the first box), bit 0')
 
 drops, kills = [], 0
+kills_from = len(seen)      # added 2026-12-22: a first hit that kills (LOOTBOT_LEVEL) sends its drops before the next hit's reply
 for i in range(12):
     status, left = hit(g, 0, ENEMIES[0])
     print('a Pannon on the player: status 0x%x, %d left' % (status, left))
-    if left < 112:
+    if left < FULL_HP:
         break
 else:
-    raise SystemExit('the Pannon never hurt the player')
-if not 112 - left in range(1, 8):
-    raise SystemExit('a Pannon took %d HP' % (112 - left))
+    if not LEVEL:       # at a high level (LOOTBOT_LEVEL) a Pannon may only scratch 0
+        raise SystemExit('the Pannon never hurt the player')
+if not LEVEL and not FULL_HP - left in range(1, 8):
+    raise SystemExit('a Pannon took %d HP' % (FULL_HP - left))
 for e in ENEMIES[:-1]:
     status, left = hit(g, e)
     if not status & 1 and status != 0x10:
@@ -281,6 +310,7 @@ for e in ENEMIES[:-1]:
         seen.append(p)
         if cmd(p) == '0A02':
             drops.append(p)
+drops = [p for p in seen[kills_from:] if cmd(p) == '0A02']
 print('kills', kills, 'drops', [(d[0x2E:0x5C].decode('utf-16-le').rstrip('\0'), struct.unpack('<I', d[0x74 + 8:0x74 + 12])[0]) for d in drops])
 if not any(d[0x78] == 0x12 for d in drops) or not any(d[0x78] == 3 for d in drops):
     raise SystemExit('expected a meseta drop and a consumable drop')
@@ -313,7 +343,7 @@ if p[0x35] != 8:
 print('used a Monomate')
 status, healed_to = hit(g, 0, 0, 0xFFFFFFFF)      # the real game's report of an item names no weapon (0.6.87 logs)
 print('healed: status 0x%x, %d HP' % (status, healed_to))
-if status != 0x80000 or healed_to != 112:
+if (status != 0x80000 or healed_to != FULL_HP) if not LEVEL else (status not in (0, 0x80000) or healed_to < FULL_HP):      # LOOTBOT_LEVEL: maybe never hurt, and a level up fills HP
     raise SystemExit('the Monomate did not heal')
 
 while True:
@@ -476,6 +506,13 @@ print('mission cleared, phase', p[0x2C], 'time', struct.unpack('<I', p[0x30:0x34
 if p[0x2C] != 1:
     raise SystemExit('0C09 phase')
 r = p[0x34:]
+if LEVEL:      # the class part (added 2026-12-22): +0x5F8 before / +0x60E after {u8 class level, u16 points, u16 next, ...}
+    cl_before, cl_after = r[0x5F8], r[0x60E]
+    pts_after, nxt_after = struct.unpack('<HH', r[0x60E + 2:0x60E + 6])
+    print('class level', cl_before, '->', cl_after, 'points', pts_after, 'next', nxt_after)
+    want = (10, 11) if len(POINTS) > 10 else (10, 10)
+    if (cl_before, cl_after) != want or pts_after <= START_POINTS:
+        raise SystemExit('the class level should go %d -> %d with the points added' % want)
 lines = r[2]
 party, individual = struct.unpack('<II', r[4:12])
 print('score: rank byte', r[0], 'time', r[1], '%%, %d lines' % lines, [struct.unpack('<III', r[0x10 + i * 16:0x1C + i * 16]) for i in range(lines)], 'party', party, 'individual', individual)
@@ -627,8 +664,20 @@ limit = struct.unpack('<H', SEEN['0222'][0x60:0x62])[0]
 block = SEEN['0201'][0x2C:]
 nxt, here = struct.unpack('<II', block[0x164:0x16C])
 print('level limit', limit, 'this level from', here, 'next at', nxt)
-if limit != 100 or (here, nxt) not in ((50, 200), (200, 450), (450, 800)):
+if not LEVEL and (limit != len(EXP) or (here, nxt) not in ((50, 200), (200, 450), (450, 800))):      # the limit is the set's top (added 2026-12-22)
     raise SystemExit('the XP bar numbers are wrong')
+if LEVEL:      # added 2026-12-22: past the old top under AOTI's set; kept at the top, XP and points uncut, under the beta's
+    shown = struct.unpack('<H', block[0x50 + 0xA4:0x50 + 0xA6])[0]      # the character block at +0x50 (Lobby CharOff), its level at +0xA4
+    saved = json.loads(open(_path, encoding='utf-8-sig').read())['Characters'][0]
+    print('level shown', shown, 'saved', saved['Level'], 'XP', saved['Exp'], 'points', saved['ClassPoints'], 'stat table level', block[0x180 + 0xC],
+          'HP', struct.unpack('<I', block[0x180 + 0x24:0x180 + 0x28])[0])
+    if limit != len(EXP):
+        raise SystemExit('the level limit should be %d' % len(EXP))
+    if LEVEL < len(EXP):
+        if (shown, saved['Level'], block[0x180 + 0xC]) != (LEVEL + 1,) * 3 or (here, nxt) != (EXP[LEVEL], EXP[min(LEVEL + 1, len(EXP) - 1)]):
+            raise SystemExit('the level-up past %d is wrong' % LEVEL)
+    elif (shown, saved['Level']) != (min(LEVEL, len(EXP)), LEVEL) or saved['Exp'] < START_EXP or (here, nxt) != (EXP[-1], EXP[-1]) or saved['ClassPoints'][0] <= START_POINTS:
+        raise SystemExit('at the top: the level, XP or points were not kept')
 if items[0][0] != 1 or items[1][0] != 1:
     raise SystemExit('the Saber and the Handgun did not both stay equipped (palette row 1 back in hand)')
 if not 79 <= items[0][4] < 85 or items[1][4] != 95:
