@@ -13,8 +13,8 @@ namespace GameLauncher.Generated
         public static readonly string[] JobNames = { "Hunter", "Ranger", "Force" };
         public static readonly SimMission[] Missions =
         {
-            new SimMission { Id = "unsafe-passage", Title = "Unsafe Passage", Counter = 0, Quest = 1000000u, Door = new[] { 9, 9001, 1 }, Blocks = new[] { new[] { 0, 1200 }, new[] { 1, 1201 }, new[] { 2, 1131 } }, EndQuest = 1100000u, End = new[] { 9, 9001, 0 } },
-            new SimMission { Id = "mad-creatures", Title = "Mad Creatures", Counter = 2, Quest = 1010000u, Door = new[] { 9, 9001, 1 }, Blocks = new[] { new[] { 0, 110 }, new[] { 1, 120 }, new[] { 2, 130 } }, EndQuest = 1100000u, End = new[] { 8, 9000, 0 } },
+            new SimMission { Id = "unsafe-passage", Title = "Unsafe Passage", Counter = 320, Quest = 1000000u, Door = new[] { 3, 4, 6 }, Blocks = new[] { new[] { 0, 1200 }, new[] { 1, 1201 }, new[] { 2, 1131 } }, EndQuest = 1100000u, End = new[] { 9, 9001, 0 } },
+            new SimMission { Id = "mad-creatures", Title = "Mad Creatures", Counter = 322, Quest = 1010000u, Door = new[] { 7, 3, 2 }, Blocks = new[] { new[] { 0, 110 }, new[] { 1, 120 }, new[] { 2, 130 } }, EndQuest = 1100000u, End = new[] { 8, 9000, 0 } },
             new SimMission { Id = "de-ragan", Title = "Plains Overlord", Counter = 30, Quest = 1020000u, Door = new[] { 8, 9000, 1 }, Blocks = new[] { new[] { 0, 101 }, new[] { 1, 102 }, new[] { 2, 103 }, new[] { 3, 100 } }, EndQuest = 1100000u, End = new[] { 8, 9000, 0 } },
         };
         public static readonly float[][] ToShops = { new[] { 192.0f, 34.7f, -520.0f }, new[] { 4.4f, 116.9f, -891.5f }, new[] { -2.8f, 226.4f, -1289.9f }, new[] { -482.0f, 280.0f, -1052.0f }, new[] { -487.0f, 5.5f, 2.0f }, new[] { -572.0f, 0.0f, -245.0f } };

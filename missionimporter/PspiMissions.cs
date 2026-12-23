@@ -168,8 +168,10 @@ namespace MissionImporter
             catch (Exception e) { Console.WriteLine("failed: " + e); return 1; }
         }
 
-        /// <summary>A mission an earlier run saved: on one of the PSPI counters (first .. first + 99).</summary>
-        static bool Ours(Mission m, int first) => (m.NewCounter.Use ? m.NewCounter.Number : m.Counter) is int c && c >= first && c < first + 100;
+        /// <summary>A mission an earlier run saved: on one of the import's own counters (first .. first + 99). One of the server's counters in that range
+        /// (Extra Mode's 320-325, the club's 326-327) holds several imports' missions, so there only the names the list saves count (Again; added 2026-12-22).</summary>
+        static bool Ours(Mission m, int first) => (m.NewCounter.Use ? m.NewCounter.Number : m.Counter) is int c && c >= first && c < first + 100
+            && (m.NewCounter.Use || !PsuServer.Generated.Counters.Rows.Any(r => r.Number == c));
 
         /// <summary>Where the counters stand: open floor of the lobby's map in a ring round its player spawn, 70 apart, clear of the lobby's own
         /// doors and objects, facing the spawn.</summary>

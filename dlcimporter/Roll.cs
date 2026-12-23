@@ -171,12 +171,21 @@ namespace NpcViewer
             return p;
         }
 
+        /// <summary>+6 of an NMLB's header: the bytes its file names take together, which the game sets aside as it loads the pack. The source's own number stays unless
+        /// files were added past it (the map merge left xf_sn_cg8116_00.nbl with a PSP map's 0x117 for 0x48B; added 2026-12-22).</summary>
+        static void NameRoom(byte[] o, Part p)
+        {
+            if (p.Tex) return;
+            int need = p.Entries.Sum(e => e.Text.Length + 1);
+            if (((o[6] << 8) | o[7]) < need) { o[6] = (byte)(need >> 8); o[7] = (byte)need; }
+        }
+
         /// <summary>A part plain: no key, no compression (texNumbers: an NMLB's TMLB header size, body size, 0, count; null for a TMLB).</summary>
         static byte[] Write(Part p, uint[] texNumbers)
         {
             int head = p.Tex ? 0x20 : 0x30, n = p.Entries.Count, hdr = head + 0x60 * n;
             var o = new byte[Up(hdr, 0x800)];
-            Array.Copy(p.Head, o, head);
+            Array.Copy(p.Head, o, head); NameRoom(o, p);
             Be(o, 8, (uint)hdr); Be(o, 12, (uint)n); Be(o, 16, (uint)p.Body.Length); Be(o, 20, 0);
             if (!p.Tex) { Be(o, 0x18, (uint)(p.Ptrs.Count * 4)); Be(o, 0x1C, 0); for (int i = 0; i < 4; i++) Be(o, 0x20 + 4 * i, texNumbers[i]); }
             for (int i = 0; i < n; i++)
@@ -210,7 +219,7 @@ namespace NpcViewer
             var bf = key != 0 ? new Blowfish(key, false) : null;
             var comp = PrsPack.Pack(p.Body);
             var o = new byte[Up(hdr, 0x800)];
-            Array.Copy(p.Head, o, head);
+            Array.Copy(p.Head, o, head); NameRoom(o, p);
             Be(o, 8, (uint)hdr); Be(o, 12, (uint)n); Be(o, 16, (uint)p.Body.Length); Be(o, 20, (uint)comp.Length);
             if (!p.Tex) { Be(o, 0x18, (uint)(p.Ptrs.Count * 4)); Be(o, 0x1C, key); for (int i = 0; i < 4; i++) Be(o, 0x20 + 4 * i, texNumbers[i]); }
             for (int i = 0; i < n; i++)

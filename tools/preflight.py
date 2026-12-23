@@ -223,12 +223,16 @@ check_columns(missions, 'missions')
 doors = load('doors.json')
 check_columns(doors, 'doors')
 numbers = {r['counter']: r for r in counters['rows']}
+home = lambda n: n if n not in numbers or numbers[n].get('moved_to') is None else numbers[n]['moved_to']      # where a counter's missions list now (added 2026-12-22)
+for r in counters['rows']:
+    if r.get('moved_to') is not None and (r['moved_to'] not in numbers or numbers[r['moved_to']].get('moved_to') is not None or numbers[r['moved_to']]['city'] != r['city']):
+        problems.append('counters / %s / moved_to: a counter of the same city that is not moved itself' % r['id'])
 for r in counters['rows']:
     if not (isinstance(r.get('cursor'), list) and len(r['cursor']) == 2):
         problems.append('counters / %s / cursor: needs [x, y]' % r['id'])
     if r['list'] not in ('missions', 'classes', 'guardians', 'type-change'):
         problems.append('counters / %s / list: missions, classes, guardians or type-change' % r['id'])
-    has = any(m['counter'] == r['missions_from'] and m['city'] == r['city'] for m in missions['rows'])
+    has = any(home(m['counter']) == home(r['missions_from']) and m['city'] == r['city'] for m in missions['rows'])
     if r['list'] in ('classes', 'type-change'):
         has = has or bool(load('class_picks.json')['rows'])
         if any(m['counter'] == r['missions_from'] and m['city'] == r['city'] for m in missions['rows']):
@@ -240,7 +244,7 @@ for r in counters['rows']:
     if not r['open'] and has:
         problems.append('counters / %s / open: false, but it has missions' % r['id'])
     talked_to = any(c[1].startswith('list:%s:' % r['id']) for m in load('talk_menus.json')['rows'] for c in m['choices'])
-    if not any(d['counter'] == r['counter'] for d in doors['rows']) and not talked_to:
+    if not any(d['counter'] == r['counter'] for d in doors['rows']) and not talked_to and r.get('moved_to') is None:
         problems.append('counters / %s: no door leads to it, and no talk menu opens it' % r['id'])
 for d in doors['rows']:
     if d['only'] not in ('always', 'new-character'):

@@ -1463,7 +1463,7 @@ namespace PsuServer.Data
                 { "lobbyClerks", LobbyEdits.SheetClerks.Select(r => new Dictionary<string, object> { { "id", r.Id }, { "place", r.Place }, { "name", r.Name }, { "model", r.Model },
                     { "at", P(r.X, r.Y, r.Z) }, { "facing", r.Ry }, { "greeting", r.Clerk } }).ToList() },
                 { "counters", Counters.Rows.Where(c => c.List == "missions").Select(c => new Dictionary<string, object> { { "number", c.Number }, { "city", c.City }, { "name", c.Name.Replace("\n", " ") },
-                    { "place", Zones.Doors.Where(d => d.Counter == c.Number).Select(d => d.Place).FirstOrDefault() ?? "" } }).ToList() },
+                    { "place", CounterFiles.DoorOf(c.Number)?.Place ?? "" } }).ToList() },
                 { "imported", ImportedMissions.Loaded.ToList() },
                 { "missions", Counters.Missions.GroupBy(m => m.Group).Select(g =>
                     {

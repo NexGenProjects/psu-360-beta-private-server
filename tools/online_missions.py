@@ -21,7 +21,7 @@ What the fan server kept, and what this makes of it:
                                     Not made: Mad Creatures' second route (sf0120, sf0121), Scarred Planet's first (sl0100, sl0111) and third (sl0102, sl0113): no file
                                     has those maps' layouts; Illusionary Shaft S2, Fire purification and the second Scarred Planet group were not
                                     captured.
-They go on the Parum Flyer Base counter (2, the beta's own, in the Transfer Terminal), where the online game had them.
+They go on the Holtes City Flyer Base counter (322, Extra Mode's), where the online game had them.
 Keys, laser fences and locked doors: the full game's where its layout is used (tools/full360_keys.py); every door opens on the others.
 """
 import collections, json, os, re, struct, sys
@@ -35,7 +35,7 @@ import full360_missions as FM   # noqa: E402  (load_rules, ranks_for, area_level
 import pspi_missions as P       # noqa: E402  (mission_blocks, clamp)
 
 GAME_DATA = 'E:/Emulators/Xbox 360/Xenia PSU Private EMU/content/0000000000000000/534507E9/00080000/273E47091D5AA1211C9D63C11D5BC4FCC0DE7D7553/DATA'
-COUNTER, END_AT = 2, 'transfer-terminal'      # counters.json parum-flyer: Parum Flyer Base (its door stands in the Transfer Terminal)
+COUNTER, END_AT = 322, 'parum-3'      # counters.json extra-counter-2: Holtes City Flyer Base, where the online game and the PC patch have them (was 2, 'transfer-terminal' until 2026-12-22)
 LEAVE = {'quest': 2147483646, 'zone': 2, 'map': 4, 'n': 6}        # back to the city, as the full game's free missions
 # the counter's missions: a group of table.rel, its variant (the first quest id) and its name here
 # (Mad Creatures' first route, 1010000-1010004 on sf0101-0103, is the beta's own: sheets/missions.json mad-creatures-*, counter 2)

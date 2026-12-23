@@ -647,11 +647,11 @@ got = seen[start:]
 if not any(cmd(p) == '1006' and p[0x2C] == 11 for p in got):
     raise SystemExit('the starting door did not cancel the mission: ' + ' '.join(cmd(p) for p in got))
 p = next(p for p in got if cmd(p) == '0205')
-# the linear-line counter's only door (door-linear-line) is in the Transfer Terminal (zone 9, map 9001), no longer on 4F: the cancel goes
-# back to the counter door the mission was taken by (CancelMission). Added 2026-12-22.
-if struct.unpack('<II', p[0x30:0x38]) != (9, 9001):
+# counter 0 lists at Extra Mode's Linear Line counter on 4F (counters.json moved_to; zone 3, map 4): the cancel goes back to the counter door the
+# mission was taken by (CancelMission). Added 2026-12-22.
+if struct.unpack('<II', p[0x30:0x38]) != (3, 4):
     raise SystemExit('the starting door went somewhere else: ' + p[0x30:0x3C].hex())
-print('out through the starting door: mission cancelled, back at the counter door in the Transfer Terminal')
+print('out through the starting door: mission cancelled, back at the counter door on 4F')
 g.sendall(packet(3, 4, 80))
 g.close()
 time.sleep(0.5)

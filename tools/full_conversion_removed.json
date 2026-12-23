@@ -1141,5 +1141,199 @@
    "purpose": "Units for line shields, the guards room's right desk: the clerk behind it at its computer, facing the customers (south). Sells the Colony's units (itemShopData12_11Unit group 3), the same list as the arms room's units counter",
    "source": "request 2026-12-13: 'for the two desks in front of me put a npc behind behind them facing me each at that computer. The one on the left is supposed to sell armor pieces and the one on the right is supposed to sell armor pices to put into the armor.' EMMY's last spot (server.log 22:57:56 0514): colony-weapons (1949.8, 0, -66.1) facing 145, at the front of the left desk of cg0101's 'guards' room (x 2000; reached by the 0.6.313 warp). cg0101 collision: two curved desks against the north wall, mirror images about x 1995; their middle sections run east-west, top y 23 at z -78..-66, floor behind at z -88..-80, customers' floor in front from z -64 (as the arms room's counter at x 0); the Colony's unit list is itemShopList.ynr row 40 (group 3 category 11), which the arms room's counter (colony-weapons-units) already uses, so this counter takes a shop number of its own past the table (64), with its own MongoDB list, as parum-synthesis-materials-2 (63); added 2026-12-13"
   }
+ ],
+ "terminal_doors_2026_12_22": [
+  {
+   "id": "door-linear-line",
+   "place": "transfer-terminal",
+   "pos": [
+    320.0,
+    0.0,
+    -200.0
+   ],
+   "rot": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counter": 0,
+   "entry": 1,
+   "anim": 2,
+   "box": [
+    10.0,
+    80.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    15.0,
+    0.0,
+    100.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "back": [
+    280.0,
+    0.0,
+    -200.0
+   ],
+   "back_dir": 270.0,
+   "purpose": "The beta's own counter 0, moved by the full conversion (2026-12-21) to the Transfer Terminal's hall, east wall (x 320; floor checked in cg9001's collision) (the full game's Extra Mode counter stands where it was); its missions stay playable here",
+   "source": "cg0004 LndRoute node (332,280,-1964) radius 92 reaches this wall; public protocol notes for the door object",
+   "only": "always"
+  },
+  {
+   "id": "door-space-docks",
+   "place": "transfer-terminal",
+   "pos": [
+    320.0,
+    0.0,
+    -100.0
+   ],
+   "rot": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counter": 1,
+   "entry": 1,
+   "anim": 2,
+   "box": [
+    10.0,
+    80.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    15.0,
+    0.0,
+    100.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "back": [
+    280.0,
+    0.0,
+    -100.0
+   ],
+   "back_dir": 270.0,
+   "only": "always",
+   "purpose": "The beta's own counter 1, moved by the full conversion (2026-12-21) to the Transfer Terminal's hall, east wall (x 320; floor checked in cg9001's collision) (the full game's Extra Mode counter stands where it was); its missions stay playable here",
+   "source": "creator 2026-11-23: 'Last position I was in make it a mission counter for that doorway': EMMY on Clyez City 4F at (430.5, 280, -1047.9) facing 86.6 (server.log 13:14:30, 0503 +0x36 0x3D9A), the east doorway across from the Parum door (-480, 280, -1050); the doorway itself is the east end of the floor (cg0004 collision: floor y 280 ends at x 480-490 over z -1025..-1075, the mirror of the Parum door's exit at x -480): the door at x 478 facing east (rot 90 as door-linear-line), back 40 behind it facing west; entry 7 (the Linear Line door has 6)"
+  },
+  {
+   "id": "door-parum-flyer",
+   "place": "transfer-terminal",
+   "pos": [
+    320.0,
+    0.0,
+    100.0
+   ],
+   "rot": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counter": 2,
+   "entry": 1,
+   "anim": 2,
+   "box": [
+    10.0,
+    80.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    15.0,
+    0.0,
+    100.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "back": [
+    280.0,
+    0.0,
+    100.0
+   ],
+   "back_dir": 270.0,
+   "purpose": "The beta's own counter 2, moved by the full conversion (2026-12-21) to the Transfer Terminal's hall, east wall (x 320; floor checked in cg9001's collision) (the full game's Extra Mode counter stands where it was); its missions stay playable here",
+   "source": "creator (2026-11-07): the flyer base's mission counter for Parum, up the stairs. In the 0.6.53 test run the creator walked up cx0003's east stairs to (451, 40, -5). cx0003 collision.ynr: the stairs climb east 2.5 a step every 10 from y 20.5 at x 360 to y 38.1 at x 450, z -60 to 60, and the collision ends at x 450, so the counter is through the top; walls 64 from the middle at x 420. Door shape as the Linear Line door, which also faces east (+x)",
+   "only": "always"
+  },
+  {
+   "id": "door-neudaiz-counter",
+   "place": "transfer-terminal",
+   "pos": [
+    320.0,
+    0.0,
+    200.0
+   ],
+   "rot": [
+    0.0,
+    90.0,
+    0.0
+   ],
+   "counter": 4,
+   "entry": 1,
+   "anim": 2,
+   "box": [
+    10.0,
+    80.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    15.0,
+    0.0,
+    100.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "back": [
+    280.0,
+    0.0,
+    200.0
+   ],
+   "back_dir": 270.0,
+   "only": "always",
+   "purpose": "The beta's own counter 4, moved by the full conversion (2026-12-21) to the Transfer Terminal's hall, east wall (x 320; floor checked in cg9001's collision) (the full game's Extra Mode counter stands where it was); its missions stay playable here",
+   "source": "creator 2026-11-15: 'Last position I was in make it a mission counter for neudaiz missions' (MATTHEW in Neudaiz at (-214.5, 4.2, -14.2), facing 279.6, walking west); laid out like door-transfer-terminal-counter (back 40 behind the door, facing away)"
+  }
  ]
 }

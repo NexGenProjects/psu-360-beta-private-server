@@ -170,6 +170,9 @@ def main():
         sys.exit(1)
     if again:
         print('=== run 2 changed nothing: every step idempotent')
+    # last: the game must be able to walk every pack written (an entry step of 0 before the last one froze character select, 2026-12-22)
+    outs = sorted({os.path.join(data, f) for _, o, _ in STEPS for f in o})
+    sys.exit(subprocess.call([sys.executable, '-I', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pack_check.py')] + outs))
 
 
 if __name__ == '__main__':

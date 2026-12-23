@@ -1124,7 +1124,7 @@ namespace PsuServer.Servers
             // the door by its entry too: the GUARDIANS clerk's hidden doors share counter 20, one a section (guardians_counter.json door)
             int entry = CounterEnter.FromEntry(p);
             var place = s.Lobby?.Map.Id;
-            var door = Zones.Doors.FirstOrDefault(d => d.Counter == number && d.Place == place && d.Entry == entry) ?? Zones.Doors.FirstOrDefault(d => d.Counter == number);
+            var door = Zones.Doors.FirstOrDefault(d => d.Counter == number && d.Place == place && d.Entry == entry) ?? CounterFiles.DoorOf(number);
             GoToCounter(s, counter, door, TalkScript.SectionOf(door));
         }
 
@@ -1218,7 +1218,8 @@ namespace PsuServer.Servers
             if (s.Counter.List == "classes") return ClassMissions(s.Counter);
             if (s.Counter.List == "dressing") return new List<Counters.Mission>();       // the dressing room (added 2026-12-20)
             if (s.Counter.List == "guardians") return GuardianMissions(s.Counter, s.CounterSection);
-            return storage.Missions(s.Counter.City).Where(m => m.Counter == s.Counter.MissionsFrom).ToList();      // a counter can list another's missions (the flyer base lists the Linear Line's)
+            int home = CounterFiles.Home(s.Counter.MissionsFrom);
+            return storage.Missions(s.Counter.City).Where(m => CounterFiles.Home(m.Counter) == home).ToList();      // a counter can list another's missions (the flyer base lists the Linear Line's)
         }
 
         static readonly string[] Cities = { "Clyez City", "Parum", "Neudaiz" };

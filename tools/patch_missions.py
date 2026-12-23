@@ -43,6 +43,12 @@ import full360_missions as FM   # noqa: E402
 import pspi_missions as P       # noqa: E402
 
 TABLES = {'a4d382d5bd4033a1264755bc1801a1c3': 'Mission Packs 1, 2', '83cf9ee8c2d5b579a3ee320cd6334733': 'Mission Packs 4, 5'}
+# where the patch lists them (added 2026-12-22, 'you should see it in the offline pc patch where these all go'): the Mission Packs on Club Commune's
+# two counters (Clyez City 3F Lounge), the free missions on Extra Mode's six (its fa_qe_table0000-0005.afs, names md5 with '.' as 'a')
+PACK_COUNTER = {'Mission Packs 1, 2': (326, 'colony-3-lounge'), 'Mission Packs 4, 5': (327, 'colony-3-lounge')}
+FREE_TABLES = {'a736d04bd9ed056e513c4ef2f1475693': (320, 'colony-4'), '3e9f2c73d1ddec43f243eab595ad0857': (321, 'colony-4'),
+               'a4362329cfaa12271298fef02d726832': (322, 'parum-3'), 'a61c9f161f8e1f8414a33310e14f4565': (323, 'parum-2'),
+               '0ff362f1701098dafc1efe5c40745575': (324, 'neudaiz-1'), 'f08026991f684747413daafab7a4b232': (325, 'dagora-1')}
 VEHICLES = {'Floader Rush', 'Lunga Rodeo', 'Striking Out'}
 RANKS = ['C', 'B', 'A', 'S', 'S2']
 LOCATION = {'sb': 'Rykros', 'sc': 'Military Metro Linear', 'sn': 'Paracabana Coast', 'sr': 'West Kugu Desert', 'sp': 'Il Cabo Base',
@@ -96,6 +102,17 @@ def table_quests(data):
             sub = OL.package(p[n].d)
             name = Q.text_lines(sub['text.bin'].d)[0].replace('\n', ' ') if 'text.bin' in sub else ''
             out.setdefault(Q3.read_quest(sub['quest.xnr'])['quest_id'], (label, name))
+    return out
+
+
+def free_counters(data):
+    """route (quest id // 10) -> (counter, the lobby it stands in), as the patch's Extra Mode tables list the free missions."""
+    out = {}
+    for f, at in FREE_TABLES.items():
+        nm = next(n for n, _, _ in A.afs(os.path.join(data, f)) if n.endswith('_ae.nbl'))
+        p = OL.package(entry(os.path.join(data, f), nm))
+        for n in (k for k in p if re.match(r'\d{4}\.nbl$', k)):
+            out[Q3.read_quest(OL.package(p[n].d)['quest.xnr'])['quest_id'] // 10] = at
     return out
 
 
@@ -248,6 +265,7 @@ def main():
             unknown[name or 'row with no name'] += 1
         return b
     listed = table_quests(data) if not want else {}
+    free_at = free_counters(data) if want == 'free' else {}
     have = set()
     for s in ('Scene', 'Scene2'):
         have |= set(os.listdir(os.path.join(OM.GAME_DATA, s)))
@@ -345,7 +363,7 @@ def main():
         m = OM.mission(rec, ranks, title, orders, clear, notes, stand_in, {})
         if m is None:
             not_made.append((title, 'builder: no playable blocks')); continue
-        m.pop('counter', None); m.pop('endAt', None)        # counters of their own (--first-counter)
+        m['counter'], m['endAt'] = free_at[route] if want == 'free' else PACK_COUNTER.get(listed[qid][0], (326, 'colony-3-lounge'))
         if want == 'story':      # the GUARDIANS counter's Story / Event missions lists (counters.json guardians-counter)
             m['counter'], m['endAt'], m['category'] = 20, 'colony-5', kind_of(qid)
         m['online']['pack'] = listed[qid][0]
@@ -354,7 +372,7 @@ def main():
         if ultimate:
             u = OM.mission(rec, ultimate, title + ' (Ultimate)', orders, clear, collections.Counter(), stand_in, {})
             if u is not None:
-                u.pop('counter', None); u.pop('endAt', None)
+                u['counter'], u['endAt'] = m['counter'], m['endAt']
                 u['online']['pack'] = listed[qid][0]
                 u['online']['route'] = route
                 u['online']['ranks'] = 'C-S2 here are the online A, S, S2, S3, S4'

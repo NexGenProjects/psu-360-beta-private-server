@@ -150,7 +150,7 @@ until(g, '0236')
 g.sendall(packet(8, 0x15, 44))
 quiet()
 SHEETS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'sheets')
-door = next(d for d in json.load(open(os.path.join(SHEETS, 'doors.json'), encoding='utf-8'))['rows'] if d['counter'] == mission['counter'])
+door = next(d for d in json.load(open(os.path.join(SHEETS, 'doors.json'), encoding='utf-8'))['rows'] if d['counter'] == next((c['moved_to'] for c in json.load(open(os.path.join(SHEETS, 'counters.json'), encoding='utf-8'))['rows'] if c['counter'] == mission['counter'] and c.get('moved_to') is not None), mission['counter']))
 lobby = next(z for z in json.load(open(os.path.join(SHEETS, 'zones.json'), encoding='utf-8'))['rows'] if z['id'] == door['place'])
 q = packet(8, 0x11, 60)                     # the mission's counter door (4F's for counter 0, the Transfer Terminal's for 3)
 q[0x2C] = 1

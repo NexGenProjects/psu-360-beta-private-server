@@ -26,6 +26,8 @@ def sheet(name):
 
 SHOPS, ITEMS, MISSIONS, ZONES = sheet('shops'), sheet('shop_items'), sheet('missions'), sheet('zones')
 DOORS, BLOCK_DOORS, HEALS = sheet('doors'), sheet('block_doors'), sheet('consumables')
+MOVED = {c['counter']: c.get('moved_to') for c in sheet('counters')}      # where a counter's missions list now (added 2026-12-22)
+home = lambda n: n if MOVED.get(n) is None else MOVED[n]
 problems = []
 LEVEL70_EXP = next(r['exp'] for r in sheet('levels') if r['level'] == 70 and r['race'] == 0 and r['sex'] == 0)
 
@@ -487,11 +489,11 @@ def place_of(door):
 
 
 def to_counter(P, number):
-    door = next(d for d in DOORS if d['counter'] == number)
+    door = next(d for d in DOORS if d['counter'] == home(number))
     zone, mp = place_of(door)
     q = packet(8, 0x11, 60)
     q[0x2C] = 1
-    q[0x2E:0x38] = struct.pack('<HHHI', zone, mp, door['entry'], number)
+    q[0x2E:0x38] = struct.pack('<HHHI', zone, mp, door['entry'], door['counter'])
     P.send(q)
     P.until('0236')
     P.loaded()

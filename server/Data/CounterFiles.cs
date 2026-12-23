@@ -17,6 +17,12 @@ namespace PsuServer.Data
         const uint TableVersion = 0x00010000;
         const ushort NoText = 0xFFFF, GroupFlags = 0x03FF;
 
+        /// <summary>The counter whose list a counter's missions are in: its own, or the one it moved to (counters.json moved_to; added 2026-12-22).</summary>
+        public static int Home(int number) => Counters.Rows.FirstOrDefault(r => r.Number == number)?.MovedTo ?? number;
+
+        /// <summary>The door players take a mission at: its counter's, or the one its counter moved to.</summary>
+        public static Zones.Door DoorOf(int number) => Zones.Doors.FirstOrDefault(d => d.Counter == number) ?? Zones.Doors.FirstOrDefault(d => d.Counter == Home(number));
+
         /// <summary>One byte per group, then one per mission: greyed out below the mission's level.</summary>
         public static byte[] Options(IList<Counters.Mission> missions, int level)
         {

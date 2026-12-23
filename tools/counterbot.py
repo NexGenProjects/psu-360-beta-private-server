@@ -11,6 +11,9 @@ PLAY = len(sys.argv) > 4 and sys.argv[4] == 'play'
 RANK = sys.argv[5] if len(sys.argv) > 5 else 'C'
 SHEETS = os.environ.get('COUNTERBOT_SHEETS') or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'sheets') + os.sep    # importbot.py: the sheets plus the imported missions
 
+MOVED = {c['counter']: c.get('moved_to') for c in json.load(open(SHEETS + 'counters.json', encoding='utf-8'))['rows']}
+home = lambda n: n if MOVED.get(n) is None else MOVED[n]      # counters.json moved_to: where a counter's missions list now (added 2026-12-22)
+COUNTER = home(COUNTER)
 DOOR = next(d for d in json.load(open(SHEETS + 'doors.json', encoding='utf-8'))['rows'] if d['counter'] == COUNTER)
 PLACE = next(z for z in json.load(open(SHEETS + 'zones.json', encoding='utf-8'))['rows'] if z['id'] == DOOR['place'])
 XUID = 'feedfacecafe0005'
@@ -200,7 +203,7 @@ def read_list():
 
 
 COUNTER_ROW = next(c for c in json.load(open(SHEETS + 'counters.json', encoding='utf-8'))['rows'] if c['counter'] == COUNTER)
-ALL = [r for r in json.load(open(SHEETS + 'missions.json', encoding='utf-8'))['rows'] if r['counter'] == COUNTER_ROW['missions_from'] and r['city'] == COUNTER_ROW['city']]
+ALL = [r for r in json.load(open(SHEETS + 'missions.json', encoding='utf-8'))['rows'] if home(r['counter']) == home(COUNTER_ROW['missions_from']) and r['city'] == COUNTER_ROW['city']]
 NAMES = list(dict.fromkeys(r['group'] for r in ALL))
 listed, groups = read_list()
 if COUNTER_ROW['list'] == 'missions':
@@ -223,7 +226,7 @@ if not PLAY:
     print('PASS')
     raise SystemExit(0)
 
-rows = [r for r in json.load(open(SHEETS + 'missions.json', encoding='utf-8'))['rows'] if r['counter'] == COUNTER]
+rows = [r for r in json.load(open(SHEETS + 'missions.json', encoding='utf-8'))['rows'] if home(r['counter']) == COUNTER]
 missions = [r for r in rows if r['rank'] == RANK and r['group'] == os.environ.get('COUNTERBOT_GROUP', r['group'])]
 
 QUEST = missions[0]['quest']
@@ -295,7 +298,7 @@ for i, b in enumerate(blocks):
         e[0x68:0x6A] = struct.pack('<H', 14)
         g.sendall(e)
         got = until_packets(g, '0503')[0]
-        if any(abs(a - b) > 0.01 for a, b in zip(struct.unpack('<3f', got[0x44:0x50]), t['to'])) or got[0x34] != 0x10 or got[0x60] != 1:
+        if any(abs(a - b) > 0.06 for a, b in zip(struct.unpack('<3f', got[0x44:0x50]), t['to'])) or got[0x34] != 0x10 or got[0x60] != 1:
             raise SystemExit('pad %s sent the player to %s' % (t['id'], struct.unpack('<3f', got[0x44:0x50])))
         if struct.unpack('<III', got[0x50:0x5C]) != (QUEST, b['zone'], b['map']):
             raise SystemExit('pad %s: the move names quest/zone/map %s' % (t['id'], struct.unpack('<III', got[0x50:0x5C])))

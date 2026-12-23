@@ -645,198 +645,6 @@
    "source": "request 2026-12-21 (Extra Mode); quest 13001 xf_sn_cz0001_00 block door 5 kind 1 -> fa_qe_table0005.afs; tools/extra_mode.py"
   },
   {
-   "id": "door-linear-line",
-   "place": "transfer-terminal",
-   "pos": [
-    320.0,
-    0.0,
-    -200.0
-   ],
-   "rot": [
-    0.0,
-    90.0,
-    0.0
-   ],
-   "counter": 0,
-   "entry": 1,
-   "anim": 2,
-   "box": [
-    10.0,
-    80.0,
-    20.0,
-    20.0
-   ],
-   "move": [
-    15.0,
-    0.0,
-    100.0
-   ],
-   "camera_box": [
-    0.0,
-    150.0,
-    20.0,
-    150.0
-   ],
-   "camera_move": [
-    0.0,
-    30.0,
-    -150.0
-   ],
-   "back": [
-    280.0,
-    0.0,
-    -200.0
-   ],
-   "back_dir": 270.0,
-   "purpose": "The beta's own counter 0, moved by the full conversion (2026-12-21) to the Transfer Terminal's hall, east wall (x 320; floor checked in cg9001's collision) (the full game's Extra Mode counter stands where it was); its missions stay playable here",
-   "source": "cg0004 LndRoute node (332,280,-1964) radius 92 reaches this wall; public protocol notes for the door object",
-   "only": "always"
-  },
-  {
-   "id": "door-space-docks",
-   "place": "transfer-terminal",
-   "pos": [
-    320.0,
-    0.0,
-    -100.0
-   ],
-   "rot": [
-    0.0,
-    90.0,
-    0.0
-   ],
-   "counter": 1,
-   "entry": 1,
-   "anim": 2,
-   "box": [
-    10.0,
-    80.0,
-    20.0,
-    20.0
-   ],
-   "move": [
-    15.0,
-    0.0,
-    100.0
-   ],
-   "camera_box": [
-    0.0,
-    150.0,
-    20.0,
-    150.0
-   ],
-   "camera_move": [
-    0.0,
-    30.0,
-    -150.0
-   ],
-   "back": [
-    280.0,
-    0.0,
-    -100.0
-   ],
-   "back_dir": 270.0,
-   "only": "always",
-   "purpose": "The beta's own counter 1, moved by the full conversion (2026-12-21) to the Transfer Terminal's hall, east wall (x 320; floor checked in cg9001's collision) (the full game's Extra Mode counter stands where it was); its missions stay playable here",
-   "source": "creator 2026-11-23: 'Last position I was in make it a mission counter for that doorway': EMMY on Clyez City 4F at (430.5, 280, -1047.9) facing 86.6 (server.log 13:14:30, 0503 +0x36 0x3D9A), the east doorway across from the Parum door (-480, 280, -1050); the doorway itself is the east end of the floor (cg0004 collision: floor y 280 ends at x 480-490 over z -1025..-1075, the mirror of the Parum door's exit at x -480): the door at x 478 facing east (rot 90 as door-linear-line), back 40 behind it facing west; entry 7 (the Linear Line door has 6)"
-  },
-  {
-   "id": "door-parum-flyer",
-   "place": "transfer-terminal",
-   "pos": [
-    320.0,
-    0.0,
-    100.0
-   ],
-   "rot": [
-    0.0,
-    90.0,
-    0.0
-   ],
-   "counter": 2,
-   "entry": 1,
-   "anim": 2,
-   "box": [
-    10.0,
-    80.0,
-    20.0,
-    20.0
-   ],
-   "move": [
-    15.0,
-    0.0,
-    100.0
-   ],
-   "camera_box": [
-    0.0,
-    150.0,
-    20.0,
-    150.0
-   ],
-   "camera_move": [
-    0.0,
-    30.0,
-    -150.0
-   ],
-   "back": [
-    280.0,
-    0.0,
-    100.0
-   ],
-   "back_dir": 270.0,
-   "purpose": "The beta's own counter 2, moved by the full conversion (2026-12-21) to the Transfer Terminal's hall, east wall (x 320; floor checked in cg9001's collision) (the full game's Extra Mode counter stands where it was); its missions stay playable here",
-   "source": "creator (2026-11-07): the flyer base's mission counter for Parum, up the stairs. In the 0.6.53 test run the creator walked up cx0003's east stairs to (451, 40, -5). cx0003 collision.ynr: the stairs climb east 2.5 a step every 10 from y 20.5 at x 360 to y 38.1 at x 450, z -60 to 60, and the collision ends at x 450, so the counter is through the top; walls 64 from the middle at x 420. Door shape as the Linear Line door, which also faces east (+x)",
-   "only": "always"
-  },
-  {
-   "id": "door-neudaiz-counter",
-   "place": "transfer-terminal",
-   "pos": [
-    320.0,
-    0.0,
-    200.0
-   ],
-   "rot": [
-    0.0,
-    90.0,
-    0.0
-   ],
-   "counter": 4,
-   "entry": 1,
-   "anim": 2,
-   "box": [
-    10.0,
-    80.0,
-    20.0,
-    20.0
-   ],
-   "move": [
-    15.0,
-    0.0,
-    100.0
-   ],
-   "camera_box": [
-    0.0,
-    150.0,
-    20.0,
-    150.0
-   ],
-   "camera_move": [
-    0.0,
-    30.0,
-    -150.0
-   ],
-   "back": [
-    280.0,
-    0.0,
-    200.0
-   ],
-   "back_dir": 270.0,
-   "only": "always",
-   "purpose": "The beta's own counter 4, moved by the full conversion (2026-12-21) to the Transfer Terminal's hall, east wall (x 320; floor checked in cg9001's collision) (the full game's Extra Mode counter stands where it was); its missions stay playable here",
-   "source": "creator 2026-11-15: 'Last position I was in make it a mission counter for neudaiz missions' (MATTHEW in Neudaiz at (-214.5, 4.2, -14.2), facing 279.6, walking west); laid out like door-transfer-terminal-counter (back 40 behind the door, facing away)"
-  },
-  {
    "id": "door-online-grd-ds-clyez-cg0110-counter-177",
    "place": "online-grd-ds-clyez-cg0110",
    "pos": [
@@ -1699,6 +1507,102 @@
    "only": "always",
    "purpose": "The online N Cont - Vio Tonga's mission counter (block door 109 kind 1) with its trigger and camera boxes; players come back at its entrance 1",
    "source": "request 2026-12-22: 'Import the online data'; the 2010 fan server's captures (data/scenes/N-Cont-Vio-Tonga.nbl); tools/online_lobbies.py"
+  },
+  {
+   "id": "door-club-mission-packs-1",
+   "place": "colony-3-lounge",
+   "pos": [
+    -645.0,
+    180.0,
+    -1335.0
+   ],
+   "rot": [
+    0.0,
+    180.0,
+    0.0
+   ],
+   "counter": 326,
+   "entry": 2,
+   "anim": 2,
+   "box": [
+    10.0,
+    80.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    15.0,
+    0.0,
+    100.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "back": [
+    -645.0,
+    180.0,
+    -1295.0
+   ],
+   "back_dir": 0.0,
+   "purpose": "Club Commune's Mission Packs counter 1, at the back of the club (Clyez City 3F Lounge)",
+   "source": "request 2026-12-22: 'why are there so many counters in the transfer terminal, fix this please. You should see it in the offline pc patch where these all go'; the PC patch does not hold the club's own set file, so the spot is ours: floor checked in cg0103's collision, clear of the benches; move it in the Level Editor",
+   "only": "always"
+  },
+  {
+   "id": "door-club-mission-packs-2",
+   "place": "colony-3-lounge",
+   "pos": [
+    -585.0,
+    180.0,
+    -1335.0
+   ],
+   "rot": [
+    0.0,
+    180.0,
+    0.0
+   ],
+   "counter": 327,
+   "entry": 3,
+   "anim": 2,
+   "box": [
+    10.0,
+    80.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    15.0,
+    0.0,
+    100.0
+   ],
+   "camera_box": [
+    0.0,
+    150.0,
+    20.0,
+    150.0
+   ],
+   "camera_move": [
+    0.0,
+    30.0,
+    -150.0
+   ],
+   "back": [
+    -585.0,
+    180.0,
+    -1295.0
+   ],
+   "back_dir": 0.0,
+   "purpose": "Club Commune's Mission Packs counter 2, at the back of the club (Clyez City 3F Lounge)",
+   "source": "request 2026-12-22: 'why are there so many counters in the transfer terminal, fix this please. You should see it in the offline pc patch where these all go'; the PC patch does not hold the club's own set file, so the spot is ours: floor checked in cg0103's collision, clear of the benches; move it in the Level Editor",
+   "only": "always"
   }
  ]
 }

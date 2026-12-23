@@ -692,7 +692,7 @@ def gen_zones():
 def gen_counters():
     out = [HEADER.format('counters.json and missions.json'), 'namespace PsuServer.Generated', '{',
            '    public static class Counters', '    {',
-           '        public sealed class Row { public string Id, City, Name, Text, List; public int Number, MissionsFrom, Background, CursorX, CursorY; }',
+           '        public sealed class Row { public string Id, City, Name, Text, List; public int Number, MissionsFrom, Background, CursorX, CursorY; public int? MovedTo; }',
            '        public sealed class Mission { public string Id, City, Group, Rank, Title, Location, Orders, ClearText; public int Counter, Order, Quest, RequiredLevel, EnemyLevel, Difficulty, PartyMin, PartyMax, Reward, HpPercent, DamagePercent, ExpPercent; }',
            '        /// <summary>sheets/guardians_counter.json: the GUARDIANS counter\'s choices (kind section) and its lessons (kind lesson).</summary>',
            '        public sealed class Guardian { public string Id, Kind, Title, Text, More, Chat, Door; public string[] Talk; public int Order, Quest; }',
@@ -725,8 +725,9 @@ def gen_counters():
             "        public const bool TypeWindowAnyPlace = %s;      // type_window.json any_place: the beta's own Type Counters list types too" % ('true' if tw['any_place'] else 'false'),
            '        public static Row[] Rows =', '        {']
     for r in load('counters.json')['rows']:
-        out.append('            new Row { Id = %s, City = %s, Name = %s, Text = %s, List = %s, Number = %d, MissionsFrom = %d, Background = %d, CursorX = %d, CursorY = %d },' % (
-            cs_str(r['id']), cs_str(r['city']), cs_str(r['name']).replace('\n', '\\n'), cs_str(r['text']).replace('\n', '\\n'), cs_str(r['list']), r['counter'], r['missions_from'], r['background'], r['cursor'][0], r['cursor'][1]))
+        out.append('            new Row { Id = %s, City = %s, Name = %s, Text = %s, List = %s, Number = %d, MissionsFrom = %d, Background = %d, CursorX = %d, CursorY = %d%s },' % (
+            cs_str(r['id']), cs_str(r['city']), cs_str(r['name']).replace('\n', '\\n'), cs_str(r['text']).replace('\n', '\\n'), cs_str(r['list']), r['counter'], r['missions_from'], r['background'], r['cursor'][0], r['cursor'][1],
+            '' if r.get('moved_to') is None else ', MovedTo = %d' % r['moved_to']))
     out += ['        };', '        public static Mission[] Missions =', '        {']
     for r in load('missions.json')['rows']:
         out.append('            new Mission { Id = %s, City = %s, Group = %s, Rank = %s, Title = %s, Location = %s, Orders = %s, ClearText = %s, Counter = %d, Order = %d, Quest = %d, RequiredLevel = %d, EnemyLevel = %d, Difficulty = %d, PartyMin = %d, PartyMax = %d, Reward = %d, HpPercent = %d, DamagePercent = %d, ExpPercent = %d },' % (
@@ -1001,10 +1002,11 @@ def sim_resolve():
         group = [x for x in missions if x['counter'] == m['counter'] and x['group'] == m['group']]
         played = next(x['quest'] for x in group if any(z['quest'] == x['quest'] for z in zones))
         blocks = [z for z in zones if z['quest'] == played]
-        door = next(d for d in doors if d['counter'] == m['counter'])
+        moved = next((c.get('moved_to') for c in load('counters.json')['rows'] if c['counter'] == m['counter']), None)      # where the counter's missions list now (added 2026-12-22)
+        door = next(d for d in doors if d['counter'] == (m['counter'] if moved is None else moved))
         end = next(d for d in block_doors if d['place'] == blocks[-1]['id'] and d['ends'] == 'finish')
         home = zone[end['to']]
-        out['missions'].append(dict(id=r['id'], title=m['group'], counter=m['counter'], quest=m['quest'],
+        out['missions'].append(dict(id=r['id'], title=m['group'], counter=door['counter'], quest=m['quest'],
                                     door=(zone[door['place']]['zone'], zone[door['place']]['map'], door['entry']),
                                     blocks=[(b['zone'], b['map']) for b in blocks], end=(home['quest'], home['zone'], home['map'], end['entry'])))
     for r in by('route'):

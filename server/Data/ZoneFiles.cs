@@ -217,7 +217,7 @@ namespace PsuServer.Data
             if (first.Kind == MissionKind)
             {
                 var mission = Counters.Missions.FirstOrDefault(m => m.Quest == questId);
-                var door = Zones.Doors.FirstOrDefault(d => mission != null && d.Counter == mission.Counter) ?? Zones.Doors[0];     // the counter it is taken at
+                var door = (mission == null ? null : CounterFiles.DoorOf(mission.Counter)) ?? Zones.Doors[0];     // the counter it is taken at
                 var home = Zones.Maps.First(m => m.Id == door.Place);
                 leave = x => RawWarp(x, (uint)home.Quest, home.Zone, home.MapId, home.Entry);
                 if (look.Picture < 0) look.Picture = AotiLoadingPicture(maps);        // added 2026-12-22: the AOTI maps' own loading picture

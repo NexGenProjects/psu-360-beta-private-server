@@ -132,6 +132,10 @@ MEGID_SHORT = ARTS['Megid']['tiers'][0]['exp'] - 1
 time.sleep(0.5)
 saved = json.loads(open(path, encoding='utf-8-sig').read())
 next(a for a in saved['Characters'][0]['Arts'] if a['Name'] == 'Megid')['Exp'] = MEGID_SHORT
+# a Force from here on: the AOTI class rules (weapon_ranks.json class_rules) give a Hunter no attack technics, so Megid never rose. Added 2026-12-22.
+force = bytearray(base64.b64decode(saved['Characters'][0]['Block']))
+force[0x42] = 2
+saved['Characters'][0]['Block'] = base64.b64encode(bytes(force)).decode()
 open(path, 'w', encoding='utf-8').write(json.dumps(saved).replace('"/Date(', '"\\/Date(').replace(')/"', ')\\/"'))
 g, bag = login(None)
 megid_exp = struct.unpack('<I', bag[0x2C + 0x24 + place['Megid'] * 8:0x2C + 0x24 + place['Megid'] * 8 + 4])[0]

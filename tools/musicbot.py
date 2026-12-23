@@ -12,6 +12,8 @@ exec(src[:src.index('account = json.load')])          # lootbot's helpers: login
 SHEETS = os.path.join(os.path.dirname(HERE), 'sheets') + os.sep
 sheet = lambda n: json.load(open(SHEETS + n + '.json', encoding='utf-8'))['rows']
 MISSIONS, ZONES, DOORS, MUSIC = sheet('missions'), sheet('zones'), sheet('doors'), {r['id']: r for r in sheet('music')}
+MOVED = {c['counter']: c.get('moved_to') for c in sheet('counters')}      # where a counter's missions list now (added 2026-12-22)
+home = lambda n: n if MOVED.get(n) is None else MOVED[n]
 PLAY_BGM = 253
 CHANGED = {int(a.split('=')[0]): int(a.split('=')[1]) for a in sys.argv[3:] if '=' in a}
 
@@ -60,11 +62,11 @@ for counter_no, title in ((0, 'Unsafe Passage'), (2, 'Mad Creatures'), (30, 'Pla
     g, bag = login(block)
     until(g, '0236')
     g.sendall(packet(8, 0x15, 44))
-    door = next(d for d in DOORS if d['counter'] == counter_no)
+    door = next(d for d in DOORS if d['counter'] == home(counter_no))
     place = next(z for z in ZONES if z['id'] == door['place'])
     q = packet(8, 0x11, 60)
     q[0x2C] = 1
-    q[0x2E:0x38] = struct.pack('<HHHI', place['zone'], place['map'], door['entry'], counter_no)
+    q[0x2E:0x38] = struct.pack('<HHHI', place['zone'], place['map'], door['entry'], door['counter'])
     g.sendall(q)
     until(g, '0236')
     g.sendall(packet(8, 0x15, 44))

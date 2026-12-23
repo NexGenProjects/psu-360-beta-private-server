@@ -4,7 +4,7 @@ namespace PsuServer.Generated
 {
     public static class Counters
     {
-        public sealed class Row { public string Id, City, Name, Text, List; public int Number, MissionsFrom, Background, CursorX, CursorY; }
+        public sealed class Row { public string Id, City, Name, Text, List; public int Number, MissionsFrom, Background, CursorX, CursorY; public int? MovedTo; }
         public sealed class Mission { public string Id, City, Group, Rank, Title, Location, Orders, ClearText; public int Counter, Order, Quest, RequiredLevel, EnemyLevel, Difficulty, PartyMin, PartyMax, Reward, HpPercent, DamagePercent, ExpPercent; }
         /// <summary>sheets/guardians_counter.json: the GUARDIANS counter's choices (kind section) and its lessons (kind lesson).</summary>
         public sealed class Guardian { public string Id, Kind, Title, Text, More, Chat, Door; public string[] Talk; public int Order, Quest; }
@@ -49,10 +49,10 @@ namespace PsuServer.Generated
         public const bool TypeWindowAnyPlace = true;      // type_window.json any_place: the beta's own Type Counters list types too
         public static Row[] Rows =
         {
-            new Row { Id = "linear-line", City = "Clyez City", Name = "Clyez City\n(beta) Linear Line Platform", Text = "Take the Linear Line\nfrom this platform for\nmissions inside the\nGUARDIANS colony.", List = "missions", Number = 0, MissionsFrom = 0, Background = 0, CursorX = 640, CursorY = 425 },
-            new Row { Id = "parum-flyer", City = "Parum", Name = "Parum\n(beta) Flyer Base", Text = "Board a flyer from\nthis base for\nmissions on Parum.", List = "missions", Number = 2, MissionsFrom = 2, Background = 2, CursorX = 640, CursorY = 425 },
-            new Row { Id = "neudaiz-counter", City = "Neudaiz", Name = "Neudaiz\n(beta) Mission Counter", Text = "Missions on\nNeudaiz.", List = "missions", Number = 4, MissionsFrom = 4, Background = 3, CursorX = 640, CursorY = 425 },
-            new Row { Id = "space-docks", City = "Clyez City", Name = "Clyez City\n(beta) Space Docks", Text = "Missions from the\nSpace Docks.", List = "missions", Number = 1, MissionsFrom = 1, Background = 0, CursorX = 640, CursorY = 425 },
+            new Row { Id = "linear-line", City = "Clyez City", Name = "Clyez City\nLinear Line Platform", Text = "Take the Linear Line\nfrom this platform for\nmissions inside the\nGUARDIANS colony.", List = "missions", Number = 0, MissionsFrom = 0, Background = 0, CursorX = 640, CursorY = 425, MovedTo = 320 },
+            new Row { Id = "parum-flyer", City = "Parum", Name = "Parum\nFlyer Base", Text = "Board a flyer from\nthis base for\nmissions on Parum.", List = "missions", Number = 2, MissionsFrom = 2, Background = 2, CursorX = 640, CursorY = 425, MovedTo = 322 },
+            new Row { Id = "neudaiz-counter", City = "Neudaiz", Name = "Neudaiz\nMission Counter", Text = "Missions on\nNeudaiz.", List = "missions", Number = 4, MissionsFrom = 4, Background = 3, CursorX = 640, CursorY = 425, MovedTo = 324 },
+            new Row { Id = "space-docks", City = "Clyez City", Name = "Clyez City\nSpace Docks", Text = "Missions from the\nSpace Docks.", List = "missions", Number = 1, MissionsFrom = 1, Background = 0, CursorX = 640, CursorY = 425, MovedTo = 321 },
             new Row { Id = "raffon-field-base", City = "Parum", Name = "Raffon\nField Base", Text = "Missions from the\nRaffon Field Base.", List = "missions", Number = 30, MissionsFrom = 30, Background = 2, CursorX = 640, CursorY = 425 },
             new Row { Id = "type-counter", City = "Clyez City", Name = "GUARDIANS\nType Counter", Text = "Choose your type.\nYour starter gear\ncomes with it.", List = "classes", Number = 115, MissionsFrom = 115, Background = 0, CursorX = 640, CursorY = 425 },
             new Row { Id = "transfer-terminal", City = "Clyez City", Name = "Transfer Terminal\nMission Counter", Text = "Missions from the\nTransfer Terminal.", List = "missions", Number = 3, MissionsFrom = 3, Background = 0, CursorX = 640, CursorY = 425 },
@@ -67,7 +67,7 @@ namespace PsuServer.Generated
             new Row { Id = "online-grd-ds-clyez-cg0110-counter", City = "Clyez City", Name = "GRD-DS\nClyez", Text = "Missions from\nGRD-DS - Clyez.", List = "missions", Number = 330, MissionsFrom = 320, Background = 0, CursorX = 640, CursorY = 425 },
             new Row { Id = "online-aurorey-viewing-plaza-counter", City = "Clyez City", Name = "Aurorey Viewing Plaza", Text = "Missions from\nAurorey Viewing.", List = "missions", Number = 331, MissionsFrom = 320, Background = 0, CursorX = 640, CursorY = 425 },
             new Row { Id = "online-dallgun-view-plaza-counter", City = "Clyez City", Name = "Dallgun View\nPlaza", Text = "Missions from\nDallgun View - .", List = "missions", Number = 332, MissionsFrom = 320, Background = 0, CursorX = 640, CursorY = 425 },
-            new Row { Id = "online-hive-3-counter", City = "Clyez City", Name = "HIVE\n#3", Text = "Missions from\nHIVE - #3.", List = "missions", Number = 333, MissionsFrom = 320, Background = 0, CursorX = 640, CursorY = 425 },
+            new Row { Id = "online-hive-3-counter", City = "Clyez City", Name = "HIVE\n#3", Text = "Missions from\nHIVE - #3.", List = "missions", Number = 333, MissionsFrom = 321, Background = 0, CursorX = 640, CursorY = 425 },
             new Row { Id = "online-raffon-lakeshore-counter", City = "Parum", Name = "Raffon Lakeshore", Text = "Missions from\nRaffon Lakeshor.", List = "missions", Number = 334, MissionsFrom = 322, Background = 2, CursorX = 640, CursorY = 425 },
             new Row { Id = "online-foran-waterfall-counter", City = "Parum", Name = "Foran Waterfall", Text = "Missions from\nForan Waterfall.", List = "missions", Number = 335, MissionsFrom = 322, Background = 2, CursorX = 640, CursorY = 425 },
             new Row { Id = "online-shikon-tanze-route-counter", City = "Neudaiz", Name = "Shikon Tanze route", Text = "Missions from\nShikon Tanze ro.", List = "missions", Number = 336, MissionsFrom = 324, Background = 3, CursorX = 640, CursorY = 425 },
@@ -75,6 +75,8 @@ namespace PsuServer.Generated
             new Row { Id = "online-kugo-hot-springs-counter", City = "Neudaiz", Name = "Kugo Hot Springs", Text = "Missions from\nKugo Hot Spring.", List = "missions", Number = 338, MissionsFrom = 324, Background = 3, CursorX = 640, CursorY = 425 },
             new Row { Id = "online-w-kugu-ajis-kugu-counter", City = "Neudaiz", Name = "W Kugu\nAjis Kugu", Text = "Missions from\nW Kugu - Ajis K.", List = "missions", Number = 339, MissionsFrom = 325, Background = 3, CursorX = 640, CursorY = 425 },
             new Row { Id = "online-n-cont-vio-tonga-counter", City = "Neudaiz", Name = "N Cont\nVio Tonga", Text = "Missions from\nN Cont - Vio To.", List = "missions", Number = 340, MissionsFrom = 325, Background = 3, CursorX = 640, CursorY = 425 },
+            new Row { Id = "club-mission-packs-1", City = "Clyez City", Name = "Club Commune\nMission Packs 1, 2", Text = "Missions of the online\ngame's Mission Packs\n1 and 2.", List = "missions", Number = 326, MissionsFrom = 326, Background = 0, CursorX = 640, CursorY = 425 },
+            new Row { Id = "club-mission-packs-2", City = "Clyez City", Name = "Club Commune\nMission Packs 4, 5", Text = "Missions of the online\ngame's Mission Packs\n4 and 5.", List = "missions", Number = 327, MissionsFrom = 327, Background = 0, CursorX = 640, CursorY = 425 },
         };
         public static Mission[] Missions =
         {
