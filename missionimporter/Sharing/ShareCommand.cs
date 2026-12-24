@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
@@ -22,6 +23,8 @@ namespace MissionImporter.Sharing
     ///                                               (two: as two editors on two ports, each must find the other); with map the router is
     ///                                               asked to open a port, which is given back at once
     ///   --punch-test [pack]                        two editors behind two make-believe home routers (PunchTest.cs; added 2026-12-24)
+    ///   --setup-check &lt;game folder&gt; &lt;server mission&gt; &lt;model file&gt; &lt;out pack&gt; &lt;empty DATA folder&gt;   Get and set up, start to end (MainForm.SetUpCheck)
+    ///   --needs-shot &lt;pack&gt; &lt;DATA folder&gt; &lt;out.png&gt;   the window that says what a mission needs, drawn off screen
     ///   --internet-test &lt;pack&gt; [router]                two editors with no LAN discovery that meet in BitTorrent's real DHT and talk by this home's
     ///                                               outside address (its router must let a PC reach that from inside); router: ports opened on it, given back
     ///   --view-map &lt;pack&gt; &lt;out.png&gt; &lt;game folder&gt; [block]   the View map window drawn off screen
@@ -31,7 +34,7 @@ namespace MissionImporter.Sharing
     /// </summary>
     static class ShareCommand
     {
-        public static bool Handles(string a) => a == "--share-serve" || a == "--share-test" || a == "--punch-test" || a == "--internet-test" || a == "--view-map" || a == "--dht-test" || a == "--share-shot" || a == "--pack-big";
+        public static bool Handles(string a) => a == "--share-serve" || a == "--share-test" || a == "--punch-test" || a == "--setup-check" || a == "--needs-shot" || a == "--internet-test" || a == "--view-map" || a == "--dht-test" || a == "--share-shot" || a == "--pack-big";
 
         static void Out(string s) { Console.WriteLine(DateTime.Now.ToString("HH:mm:ss.fff ") + s); Console.Out.Flush(); }
 
@@ -43,6 +46,18 @@ namespace MissionImporter.Sharing
                 {
                     case "--share-serve": return Serve(a[1], int.Parse(a[2]), a.Length > 3 && a[3] != "internet" ? int.Parse(a[3]) : 0, a.Contains("internet"));
                     case "--share-test": return Test(a[1], a.Contains("deaddht"));
+                    case "--setup-check": return MainForm.SetUpCheck(a[1], a[2], a[3], a[4], a[5], a.Length > 6 ? a[6] : "Forge Check", Out);
+                    case "--needs-shot":
+                        {
+                            Application.EnableVisualStyles();
+                            var man = MissionPack.Open(a[1]).Manifest;
+                            using (var f = new NeedsForm(man.name, a[2], () => Needs.Of(man, a[2], new Dictionary<string, PspMaps.Installed>())))
+                            {
+                                f.StartPosition = FormStartPosition.Manual; f.Location = new Point(-4000, -4000); f.ShowInTaskbar = false; f.Show(); Application.DoEvents();
+                                using (var b = new Bitmap(f.Width, f.Height)) { f.DrawToBitmap(b, new Rectangle(0, 0, f.Width, f.Height)); b.Save(a[3]); }
+                            }
+                            return 0;
+                        }
                     case "--internet-test": return InternetTest(a[1], a.Contains("router"));
                     case "--punch-test": return PunchTest.Run(Out) + (a.Length > 1 ? PunchTest.Whole(a[1], Out) : 0);
                     case "--view-map": return ViewMap(a);

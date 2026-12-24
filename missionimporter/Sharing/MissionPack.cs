@@ -48,6 +48,9 @@ namespace MissionImporter.Sharing
             public string maxRank { get; set; }
             public int blocks { get; set; }
             public List<MissionFile.MapRef> maps { get; set; } = new List<MissionFile.MapRef>();
+            /// <summary>What it uses that isn't in the pack (Needs.cs, added 2026-12-24): enemies by their id, music by its file.</summary>
+            public List<string> enemies { get; set; } = new List<string>();
+            public List<string> music { get; set; } = new List<string>();
             public Creator creator { get; set; }
             public List<Entry> entries { get; set; } = new List<Entry>();
         }
@@ -129,6 +132,7 @@ namespace MissionImporter.Sharing
                     blocks = m.Blocks.Count, maps = c.maps,
                     creator = new Creator { name = profile.Gamertag, xuid = profile.Xuid, key = Convert.ToBase64String(pub), fingerprint = CreatorKey.Fingerprint(pub) },
                 };
+                Needs.Note(m, man);
                 var packed = files.Select(f => Deflate(f.Bytes)).ToList();
                 for (int i = 0; i < files.Count; i++)
                     man.entries.Add(new Entry { name = files[i].Name, sha256 = Sha256(files[i].Bytes), size = files[i].Bytes.Length, packed = packed[i].Length });
@@ -167,6 +171,7 @@ namespace MissionImporter.Sharing
                 byte[] pub = Convert.FromBase64String(man.creator.key ?? "");
                 if (CreatorKey.Fingerprint(pub) != man.creator.fingerprint) throw new InvalidDataException("this pack's key is not the one its fingerprint names");
                 if (!CreatorKey.Verify(pub, mb, sig)) throw new InvalidDataException("this pack's signature does not match: it was changed after " + man.creator.name + " signed it");
+                if ((man.enemies?.Count ?? 0) > 1000 || (man.music?.Count ?? 0) > 200 || (man.maps?.Count ?? 0) > 500) throw new InvalidDataException("this pack's manifest is damaged");
                 if (man.entries.Count > MaxEntries) throw new InvalidDataException("this pack has too many files");
                 var o = new Opened { Manifest = man, Id = Sha256(mb), Status = Trust.Of(man.creator.name, man.creator.fingerprint) };
                 foreach (var e in man.entries)
@@ -184,7 +189,7 @@ namespace MissionImporter.Sharing
         }
 
         /// <summary>Where shared models are kept on this PC, one file each by its SHA-256 (so a model many missions use is kept once).</summary>
-        public static string ModelFolder => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PSUPrivateServer", "shared-models");
+        public static string ModelFolder => Environment.GetEnvironmentVariable("PSU_SHARE_CHECK") is string c && c.Length > 0 ? Path.Combine(c, "shared-models") : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PSUPrivateServer", "shared-models");
 
         /// <summary>A pack's mission, read as MissionFile.Import reads a mission file; its models go to ModelFolder. A blocked creator's is refused.
         /// lookOnly: to be seen, not kept (MapOverview): no model is written and the creator isn't noted (added 2026-12-24).</summary>

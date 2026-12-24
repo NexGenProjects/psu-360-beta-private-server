@@ -97,7 +97,8 @@ namespace PsuServer.Data
         {
             if (dataDir == null) throw new Exception("the game's DATA folder isn't known");
             var list = models.GroupBy(x => x.GameName).Select(g => g.First()).OrderBy(x => x.GameName, StringComparer.Ordinal).ToList();
-            string key = sourceFile + "|" + string.Join(",", list.Select(x => x.GameName));
+            // by what the models are, not only their names: two players' missions may each have an ob_cus_tree of their own (added 2026-12-24)
+            string key = sourceFile + "|" + string.Join(",", list.Select(x => x.GameName + ":" + Mark(x.Package)));
             lock (gate)
             {
                 usedThisLoad.Add(key);
@@ -138,6 +139,11 @@ namespace PsuServer.Data
                 }
                 return madeThisRun[key] = made;
             }
+        }
+
+        static string Mark(string package)
+        {
+            using (var h = SHA256.Create()) using (var f = File.OpenRead(package)) return BitConverter.ToString(h.ComputeHash(f), 0, 6).Replace("-", "").ToLowerInvariant();
         }
 
         static string S(Dictionary<string, object> d, string k) => d.TryGetValue(k, out var v) && v != null ? Convert.ToString(v) : "";

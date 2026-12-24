@@ -26,7 +26,7 @@ namespace MissionImporter.Sharing
 
         public sealed class Item
         {
-            public SharedPack Pack; public bool Local; public int Holders; public Trust.Status Status;
+            public SharedPack Pack; public bool Local; public int Holders; public Trust.Status Status; public string Ready; public bool IsReady, Newer;
             public List<(string Text, bool Have)> Maps = new List<(string, bool)>();
         }
 
@@ -36,13 +36,14 @@ namespace MissionImporter.Sharing
         readonly Dictionary<string, PspMaps.Installed> psp;
         readonly Func<Mission> current;
         readonly Action<string> import;
+        readonly Func<string, SharedPack, string> setUp;
         readonly FlowLayoutPanel grid = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoScroll = true, BackColor = Bg, Padding = new Padding(8) };
         readonly Label status = new Label { Dock = DockStyle.Fill, ForeColor = Text1, Font = new Font("Segoe UI", 9f), Padding = new Padding(6, 6, 6, 0) };
         readonly Label progress = new Label { AutoSize = true, ForeColor = Muted, Padding = new Padding(8, 8, 0, 0) };
         readonly CheckBox internet = new CheckBox { Text = "Share and find missions over the internet too", AutoSize = true, ForeColor = Text1, Padding = new Padding(0, 4, 0, 0) };
         readonly NumericUpDown cap = new NumericUpDown { Minimum = 16, Maximum = 65536, Increment = 64, Width = 70 };
         readonly TextBox find = new TextBox { Width = 160, BackColor = Color.FromArgb(30, 31, 38), ForeColor = Text1, BorderStyle = BorderStyle.FixedSingle };
-        readonly Button view, download, importBtn, block, share, remove;
+        readonly Button play, view, download, importBtn, block, share, remove;
         readonly Dictionary<string, Tile> tiles = new Dictionary<string, Tile>();
         readonly Dictionary<string, Image> images = new Dictionary<string, Image>();
         readonly Timer timer = new Timer { Interval = 1000 };
@@ -50,8 +51,9 @@ namespace MissionImporter.Sharing
         string selected;
         bool busy;
 
-        public MissionExplorer(PeerService svc, ShareSettings settings, string data, Dictionary<string, PspMaps.Installed> psp, Func<Mission> current, Action<string> import)
+        public MissionExplorer(PeerService svc, ShareSettings settings, string data, Dictionary<string, PspMaps.Installed> psp, Func<Mission> current, Action<string> import, Func<string, SharedPack, string> setUp = null)
         {
+            this.setUp = setUp;
             this.svc = svc; this.settings = settings; this.data = data; this.psp = psp ?? new Dictionary<string, PspMaps.Installed>(); this.current = current; this.import = import;
             Text = "Mission Explorer Online";
             Width = 1180; Height = 800; MinimumSize = new Size(700, 420);
@@ -80,6 +82,8 @@ namespace MissionImporter.Sharing
                 bottom.Controls.Add(b);
                 return b;
             }
+            play = B("Get && set up", Play, "One press: downloads the mission with its models, adds what else it needs, puts it in your missions and saves it, so your server plays it from its next start.");
+            play.BackColor = Color.FromArgb(44, 92, 62);
             view = B("View map", ViewMap, "See the selected mission's maps large, block by block, with its enemies, boxes and doors, before importing it. One that isn't on this PC yet is downloaded first (it is not imported).");
             download = B("Download", Download, "Download the selected mission from the editors that have it (each piece is checked, then the whole pack and its signature).");
             importBtn = B("Import", Import, "Put the selected mission (downloaded or yours) into the Level Editor's mission list, as Import mission does.");
@@ -134,14 +138,15 @@ namespace MissionImporter.Sharing
                 else list[p.Id] = new Item { Pack = p, Holders = n };
             }
             var trust = Trust.Load();
+            var taken = Taken.Load();
             foreach (var it in list.Values)
             {
                 it.Status = Trust.Of(it.Pack.Creator, it.Pack.Fingerprint);
-                foreach (var m in it.Pack.Manifest.maps ?? new List<MissionFile.MapRef>())
-                {
-                    bool have = !string.IsNullOrEmpty(m.Psp) ? psp.ContainsKey(m.Psp) : data != null && MissionFile.MapPath(data, m.File, out _) != null;
-                    it.Maps.Add((string.IsNullOrEmpty(m.Psp) ? m.File : m.File + " (PSP " + (m.Label ?? m.Psp) + ")", have));
-                }
+                var needs = Needs.Of(it.Pack.Manifest, data, psp);      // maps, enemies and music, and the game each map is from (added 2026-12-24)
+                it.Ready = Needs.Line(needs, out it.IsReady);
+                foreach (var n in needs.Where(n => n.Kind == "map" || !n.Have)) it.Maps.Add((n.Says, n.Have));
+                var mine = taken.FirstOrDefault(r => r.Shared == it.Pack.Manifest.name && r.Fingerprint == it.Pack.Fingerprint);
+                it.Newer = mine != null && mine.Id != it.Pack.Id && string.CompareOrdinal(it.Pack.Manifest.created, mine.Created) > 0;
             }
             string q = find.Text.Trim();
             return list.Values.Where(i => q.Length == 0 || (i.Pack.Manifest.name ?? "").IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0 || (i.Pack.Creator ?? "").IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0)
@@ -218,6 +223,7 @@ namespace MissionImporter.Sharing
         {
             var s = Sel;
             bool blocked = s?.Status == Trust.Status.Blocked;
+            play.Enabled = !busy && s != null && !blocked && setUp != null && (s.Local || s.Holders > 0);
             view.Enabled = !busy && s != null && !blocked && (s.Local || s.Holders > 0);
             download.Enabled = !busy && s != null && !s.Local && !blocked && s.Holders > 0;
             importBtn.Enabled = !busy && s != null && s.Local && !blocked && import != null;
@@ -228,6 +234,28 @@ namespace MissionImporter.Sharing
         }
 
         // ---------------- buttons
+        /// <summary>One press from the list to a mission the server plays (added 2026-12-24): fetched, what it needs added, imported and saved.</summary>
+        async void Play()
+        {
+            var s = Sel;
+            if (s == null || busy || setUp == null) return;
+            string id = s.Pack.Id;
+            if (!s.Local) { await Fetch(); s = Sel; if (IsDisposed || s == null || s.Pack.Id != id || !s.Local) return; }
+            else if (s.Status == Trust.Status.NameClash && MessageBox.Show(this, "Another key has used the name " + s.Pack.Creator + " before: this may not be the player you know.\n\nSet it up anyway?", Text, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) return;
+            List<Needs.Need> Look()
+            {
+                if (data != null) { var now = PspMaps.InstalledMaps(data); psp.Clear(); foreach (var kv in now) psp[kv.Key] = kv.Value; }      // the editor's own list too: it is the same one
+                return Needs.Of(s.Pack.Manifest, data, psp);
+            }
+            Needs.Reread();
+            if (Look().Any(n => !n.Have && n.Kind != "music"))
+                using (var f = new NeedsForm(s.Pack.Manifest.name, data, Look)) if (f.ShowDialog(this) != DialogResult.OK) { progress.Text = "Downloaded, not set up."; Rebuild(); return; }
+            busy = true; UpdateButtons();
+            try { progress.Text = setUp(s.Pack.Path, s.Pack); }
+            catch (Exception e) { progress.Text = "It couldn't be set up: " + e.Message; }
+            busy = false; dirty = true; UpdateButtons();
+        }
+
         /// <summary>The selected mission's maps seen large (MapOverview.cs, added 2026-12-24); downloaded first when it isn't here, never imported.</summary>
         async void ViewMap()
         {
@@ -304,6 +332,9 @@ namespace MissionImporter.Sharing
             if (r == DialogResult.Cancel) return;
             try
             {
+                Cursor = Cursors.WaitCursor;
+                var models = Needs.ConvertModels(m, data);      // imported models go along by themselves (added 2026-12-24)
+                Cursor = Cursors.Default;
                 byte[] image;
                 if (r == DialogResult.No)
                 {
@@ -321,11 +352,11 @@ namespace MissionImporter.Sharing
                 MissionPack.Open(tmp);
                 var p = svc.Library.Add(tmp);
                 if (svc.Library.TotalBytes > svc.Library.CapBytes) progress.Text = "Shared, but this PC now shares more than " + settings.CapMB + " MB: raise the limit or remove a mission.";
-                else progress.Text = "Sharing " + m.Name + " (" + Mb(p.Size) + ").";
+                else progress.Text = "Sharing " + m.Name + " (" + Mb(p.Size) + ")" + (models.Count > 0 ? ": " + string.Join(", ", models) : "") + ".";
                 selected = p.Id;
                 Rebuild();
             }
-            catch (Exception e) { MessageBox.Show(this, "The mission couldn't be shared: " + e.Message, Text); }
+            catch (Exception e) { Cursor = Cursors.Default; MessageBox.Show(this, "The mission couldn't be shared: " + e.Message, Text); }
         }
 
         void Remove()
@@ -394,8 +425,7 @@ namespace MissionImporter.Sharing
                     Font, new Rectangle(6, y, 288, 18), Item.Local ? Good : Text1, TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
                 y += 19;
                 int miss = Item.Maps.Count(m => !m.Have);
-                string maps = Item.Maps.Count == 0 ? "Maps: none named" : miss == 0 ? "Maps: all " + Item.Maps.Count + " on this PC" : "Maps: " + miss + " of " + Item.Maps.Count + " missing";
-                TextRenderer.DrawText(g, maps, Font, new Point(6, y), miss == 0 ? Good : Warn, TextFormatFlags.NoPrefix);
+                TextRenderer.DrawText(g, (Item.Newer ? "NEW VERSION.  " : "") + Item.Ready, Font, new Rectangle(6, y, 290, 18), Item.Newer ? Info : Item.IsReady ? Good : Warn, TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
                 y += 17;
                 using (var small = new Font("Segoe UI", 7.5f))
                 {

@@ -24,7 +24,7 @@ namespace MissionImporter
         public const int Version = 1;
         static readonly JavaScriptSerializer js = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
 
-        public sealed class MapRef { public string File { get; set; } public string Folder { get; set; } public long Size { get; set; } public string Sha1 { get; set; } public string Psp { get; set; } public string Label { get; set; } }
+        public sealed class MapRef { public string File { get; set; } public string Folder { get; set; } public long Size { get; set; } public string Sha1 { get; set; } public string Psp { get; set; } /* Source: the game it was imported from (the DLC Importer's id; added 2026-12-24) */ public string Source { get; set; } public string Label { get; set; } }
         public sealed class Content
         {
             public string format { get; set; } = Format;
@@ -60,6 +60,7 @@ namespace MissionImporter
                 var r = new MapRef { File = map };
                 string p = MapPath(data, map, out string folder);
                 if (p != null) { r.Folder = folder; r.Size = new FileInfo(p).Length; r.Sha1 = Sha1(p); }
+                r.Source = Sharing.Needs.SourceOf(data, map);
                 if (byName.TryGetValue(map, out var inst)) { r.Psp = inst.Psp; r.Label = inst.Label; }
                 c.maps.Add(r);
             }
@@ -92,7 +93,7 @@ namespace MissionImporter
                     continue;
                 }
                 string p = MapPath(data, r.File, out _);
-                if (p == null) notes.Add("Its map " + r.File + " isn't in this game's map folders.");
+                if (p == null) notes.Add("Its map " + r.File + (Sharing.Needs.GameOf(r.Source) is Sharing.Needs.Game from ? " is from " + from.Name + ": add it with the DLC Importer from your own copy." : " isn't in this game's map folders."));
                 else if (!string.IsNullOrEmpty(r.Sha1) && Sha1(p) != r.Sha1) notes.Add("Its map " + r.File + " is a different file on this PC than on the PC it was made on: check where things stand.");
             }
             foreach (var b in m.Blocks) if (b.Map != null && rename.TryGetValue(b.Map, out var to)) b.Map = to;

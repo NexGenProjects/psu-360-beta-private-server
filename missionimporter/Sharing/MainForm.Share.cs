@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -68,7 +69,7 @@ namespace MissionImporter
             var svc = StartSharing();
             if (svc == null) { MessageBox.Show(this, "Mission sharing couldn't start: see the line at the bottom of the Level Editor.", "Mission Explorer Online"); return; }
             if (!shareSettings.Enabled) { shareSettings.Enabled = true; shareSettings.Save(); }
-            explorer = new MissionExplorer(svc, shareSettings, dataDir, pspInstalled, MissionToShare, ImportPack);
+            explorer = new MissionExplorer(svc, shareSettings, dataDir, pspInstalled, MissionToShare, ImportPack, SetUpPack);
             explorer.Show(this);
         }
 
@@ -80,6 +81,90 @@ namespace MissionImporter
             foreach (var g in new[] { ranks, kinds, drops, rewards }) g.EndEdit();
             ReadKinds(); ReadDrops();
             return current;
+        }
+
+        /// <summary>
+        /// Get and set up with no window, for checks (--setup-check): shares mission name from the game folder with a model file put in its first block unconverted,
+        /// then takes the pack as another PC would. Needs PSU_SHARE_CHECK (a folder for what it writes) and MELTY_NET_DIR with a throwaway mongo_db. Added 2026-12-24.
+        /// </summary>
+        internal static int SetUpCheck(string game, string mission, string modelFile, string outPack, string bareData, string name, Action<string> say)
+        {
+            string check = Environment.GetEnvironmentVariable("PSU_SHARE_CHECK");
+            if (string.IsNullOrEmpty(check)) throw new Exception("PSU_SHARE_CHECK isn't set");
+            var f = new MainForm(game);
+            f.Start(game);      // as the window does when it opens; the reference lists are read from beside the program
+            if (!MissionData.MongoDb.StartsWith("PSUCopy")) throw new Exception("the database isn't a throwaway one: " + MissionData.MongoDb);
+            bool ok = true; void Check(string what, bool good) { say((good ? "ok   " : "BAD  ") + what); ok &= good; }
+            var src = MissionData.BuiltIn.FirstOrDefault(x => x.Name == mission) ?? MissionData.BuiltIn.First(x => x.Enemies.Count > 0 && x.Blocks.Count > 0);
+            var m = MissionData.Copy(src, name);
+            for (int i = 0; i < 2; i++) m.Models.Add(new ModelSpot { Id = "m" + i, Block = 1, Source = modelFile, Size = 1, X = m.Blocks[0].X + 20 * i, Y = m.Blocks[0].Y, Z = m.Blocks[0].Z });
+            m.Models.Add(new ModelSpot { Id = "big", Block = 1, Source = modelFile, Size = 2, X = m.Blocks[0].X, Y = m.Blocks[0].Y, Z = m.Blocks[0].Z + 20 });
+            say(string.Join("; ", Needs.ConvertModels(m, Path.Combine(check, "DATA"))));
+            Check("all three placed models converted, two sizes, two packages", m.Models.All(x => x.IsConverted) && m.Models.Select(x => x.Package).Distinct().Count() == 2);
+            m.Blocks[0].Music = 5;
+            string id = MissionPack.Write(m, outPack, f.dataDir, f.pspInstalled, "check", MapImage.Make(m, f.dataDir), XeniaProfile.Current(XeniaProfile.GameRoot(f.dataDir)));
+            var o = MissionPack.Open(outPack);
+            Check("the pack carries mission, picture and both models: " + string.Join(", ", o.Files.Select(x => x.Key.Substring(0, Math.Min(14, x.Key.Length)) + " " + x.Value.Length)), o.Files.Count(x => x.Key.StartsWith("models/")) == 2);
+            Check("it names " + o.Manifest.enemies.Count + " enemies, music " + string.Join(",", o.Manifest.music) + ", maps " + string.Join(",", o.Manifest.maps.Select(x => x.File + ":" + (x.Source ?? "beta"))), o.Manifest.enemies.Count > 0 && o.Manifest.music.Contains("xa_MYROOM.adx"));
+            Check("this PC: " + Needs.Line(Needs.Of(o.Manifest, f.dataDir, f.pspInstalled), out bool ready), ready);
+            Needs.Reread();
+            var none = Needs.Of(o.Manifest, bareData, new Dictionary<string, PspMaps.Installed>());
+            Check("a PC with an empty game: " + Needs.Line(none, out bool bare), !bare && none.Count(n => !n.Have) > 0);
+            Needs.Reread();
+            // another PC: its converted models and the file they came from are gone
+            foreach (var p in m.Models.Select(x => x.Package).Distinct()) File.Delete(p);
+            var sp = SharedPack.Read(outPack);
+            say(f.SetUpPack(outPack, sp));
+            var back = MissionData.LoadImported().FirstOrDefault(x => x.Name == name);
+            Check("saved, read back from the database", back != null);
+            Check("its models are on this PC and read as the game reads them", back != null && back.Models.Count == 3 && back.Models.All(x => File.Exists(x.Package) && LowPoly.ReadBack(File.ReadAllBytes(x.Package), out _).Tris.Count > 0));
+            Check("blocks, fights, boxes and doors are all there", back != null && back.Blocks.Count == m.Blocks.Count && back.Enemies.Count == m.Enemies.Count && back.Boxes.Count == m.Boxes.Count && back.Doors.Count == m.Doors.Count);
+            Check("remembered as this creator's, for updates", Taken.Of(name, o.Manifest.creator.fingerprint)?.Id == id);
+            say(ok ? "SETUP CHECK PASSED" : "SETUP CHECK FAILED");
+            return ok ? 0 : 1;
+        }
+
+        /// <summary>
+        /// A shared pack made ready to play in one go (Get and set up, added 2026-12-24): in the mission list and saved, with a name and quest number of its own.
+        /// A newer pack by the creator an earlier one came from takes that mission's place, when the player agrees. Returns what happened, in plain words.
+        /// </summary>
+        string SetUpPack(string path, SharedPack p)
+        {
+            var m = MissionFile.Import(path, dataDir, pspInstalled, out _);
+            string shared = p.Manifest.name;
+            var was = Taken.Of(shared, p.Fingerprint);
+            bool Free(string n) => !MissionData.BuiltIn.Any(b => b.Name.Equals(n, StringComparison.OrdinalIgnoreCase)) && !AllMissions().Any(x => x.Name.Equals(n, StringComparison.OrdinalIgnoreCase));
+            var old = was == null ? null : imported.FirstOrDefault(x => x.Name.Equals(was.Mission, StringComparison.OrdinalIgnoreCase));
+            if (old != null)
+            {
+                var r = MessageBox.Show(this, "You already have \"" + old.Name + "\", set up from " + p.Creator + "'s pack before." + (was.Id == p.Id ? " This is the same version." : " This is another version of it.") +
+                    "\n\nYes: put this one in its place (changes you made to yourself are lost).\nNo: keep both.", "Get and set up", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
+                if (r == DialogResult.Cancel) return "Nothing was changed.";
+                if (r == DialogResult.No) old = null;
+            }
+            if (old != null) { m.Name = old.Name; m.Quest = old.Quest; }
+            else
+            {
+                m.Name = shared;
+                if (!Free(m.Name)) m.Name = shared + " by " + p.Creator;
+                for (int i = 2; !Free(m.Name); i++) m.Name = shared + " by " + p.Creator + " " + i;
+                if (m.Quest == 0 || imported.Any(x => x.Quest == m.Quest) || MissionData.UsedQuests.Contains(m.Quest)) m.Quest = MissionData.NextQuest(imported);
+            }
+            m.ServerOwn = false; m.Changed = false; m.SavedAs = null;
+            MissionData.NumberBoxes(m);
+            var hard = MissionData.Check(m, imported.Where(x => x != old)).Where(x => !x.Contains("fine if you want that")).ToList();
+            string where = MissionData.Counters.Where(c => c.Number == m.Counter).Select(c => c.Name + " in " + c.City).FirstOrDefault() ?? "its counter";
+            bool saved = false; string no = null;
+            try { MissionData.Save(m, null); m.SavedAs = m.Name; m.HadOwnDrops = m.Drops.Count > 0; mongoOk = true; saved = true; }
+            catch (Exception e) { no = e.Message; }
+            if (old != null) imported.Remove(old);
+            imported.Add(m);
+            FillMissions();
+            missions.SelectedItem = m;
+            Taken.Note(m.Name, p.Manifest, p.Id);
+            if (!saved) return m.Name + " is in your list, but it couldn't be saved (" + no + "): press Save to MongoDB when it runs.";
+            if (hard.Count > 0) return m.Name + " is set up, but the server leaves it out until this is fixed: " + hard[0];
+            return m.Name + " is ready: start your server again and take it at " + where + ".";
         }
 
         /// <summary>A shared pack into the mission list (unsaved), as Import mission does with a file it was given.</summary>
