@@ -13,8 +13,8 @@ namespace MissionImporter.Sharing
     /// Opens the sharing port on the home router with UPnP IGD (added 2026-12-22), so editors on other networks can reach this one. SSDP
     /// M-SEARCH on 239.255.255.250:1900 for an Internet Gateway Device; its description (only from the address that answered, on this LAN,
     /// 256 KB at most) names the WANIPConnection or WANPPPConnection control URL; AddPortMapping then maps the port for TCP and UDP to this PC.
-    /// Many routers have UPnP off: then Say tells the player to forward the port themselves. Remove takes the mappings away when the editor
-    /// closes. Nothing is mapped unless the player turned internet sharing on.
+    /// Remove takes the mappings away when the editor closes. Nothing is mapped unless the player turned internet sharing on. RouterPort.cs asks it,
+    /// after NAT-PMP, for one adapter and its router (2026-12-24): the question went out by the adapter Windows ranks first, a VPN's on some PCs.
     /// </summary>
     public sealed class Upnp
     {
@@ -23,17 +23,28 @@ namespace MissionImporter.Sharing
         public int Port;
         public string Error;
 
-        /// <summary>Looks for the router (about 3 seconds); null when none answers.</summary>
-        public static Upnp Find(int timeoutMs = 3000)
+        /// <summary>
+        /// Looks for the router from one adapter (about 3 seconds), asking the group and the router itself, then trying the descriptions home routers keep at
+        /// known places, for those that answer no search; null when there is none.
+        /// </summary>
+        public static Upnp Find(IPAddress from, IPAddress router, int timeoutMs = 3000)
         {
-            using (var s = new UdpClient(new IPEndPoint(IPAddress.Any, 0)))
+            return Search(from, router, timeoutMs)
+                ?? new[] { ":5000/rootDesc.xml", ":49152/rootDesc.xml", ":49000/igddesc.xml", ":1900/rootDesc.xml", ":2869/rootDesc.xml", ":49152/gatedesc.xml", ":5431/dyndev/uuid:0000e068-20a0-00e0-20a0-48a8000808e0" }
+                    .Select(x => Describe(new Uri("http://" + router + x))).FirstOrDefault(u => u != null);
+        }
+
+        static Upnp Search(IPAddress me, IPAddress router, int timeoutMs)
+        {
+            using (var s = new UdpClient(new IPEndPoint(me, 0)))
             {
+                s.Client.SetSocketOption(SocketOptionLevel.IP, SocketOptionName.MulticastInterface, me.GetAddressBytes());
                 s.Client.ReceiveTimeout = 700;
                 var to = new IPEndPoint(IPAddress.Parse("239.255.255.250"), 1900);
                 foreach (var st in new[] { "urn:schemas-upnp-org:device:InternetGatewayDevice:1", "urn:schemas-upnp-org:device:InternetGatewayDevice:2", "urn:schemas-upnp-org:service:WANIPConnection:1" })
                 {
                     var q = Encoding.ASCII.GetBytes("M-SEARCH * HTTP/1.1\r\nHOST: 239.255.255.250:1900\r\nMAN: \"ssdp:discover\"\r\nMX: 2\r\nST: " + st + "\r\n\r\n");
-                    try { s.Send(q, q.Length, to); } catch { }
+                    try { s.Send(q, q.Length, to); s.Send(q, q.Length, new IPEndPoint(router, 1900)); } catch { }
                 }
                 var stop = DateTime.UtcNow.AddMilliseconds(timeoutMs);
                 while (DateTime.UtcNow < stop)
@@ -154,10 +165,5 @@ namespace MissionImporter.Sharing
                 if (on) try { Soap("DeletePortMapping", "<NewRemoteHost></NewRemoteHost><NewExternalPort>" + Port + "</NewExternalPort><NewProtocol>" + proto + "</NewProtocol>"); } catch { }
             MappedTcp = MappedUdp = false;
         }
-
-        public static string ForwardAdvice(int port) =>
-            "Your router didn't open the port by itself (UPnP is off or missing), so editors on other networks can't download from you. You can still " +
-            "find and download missions. To share yours too, forward port " + port + " (TCP and UDP) to this PC in your router's settings, and allow " +
-            "\"Level Editor\" through Windows Firewall.";
     }
 }

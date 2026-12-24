@@ -10,11 +10,15 @@ namespace MissionImporter.Sharing
     /// <summary>Address helpers for mission sharing (added 2026-12-22): which addresses may be dialled, BitTorrent's compact form, rate limits.</summary>
     public static class Net
     {
+        /// <summary>For PunchTest only: this PC's 127.x addresses stand for editors out on the internet whose ports are closed to TCP.</summary>
+        internal static bool LoopbackIsFar;
+
         /// <summary>An IPv4 address on the public internet: not private, loopback, link-local, carrier NAT, multicast, reserved or 0.x.</summary>
         public static bool IsPublic(IPAddress a)
         {
             if (a == null || a.AddressFamily != AddressFamily.InterNetwork) return false;
             var b = a.GetAddressBytes();
+            if (LoopbackIsFar && b[0] == 127) return true;
             if (b[0] == 0 || b[0] == 10 || b[0] == 127 || b[0] >= 224) return false;
             if (b[0] == 100 && b[1] >= 64 && b[1] < 128) return false;
             if (b[0] == 169 && b[1] == 254) return false;
@@ -31,7 +35,29 @@ namespace MissionImporter.Sharing
         {
             if (a == null || a.AddressFamily != AddressFamily.InterNetwork) return false;
             var b = a.GetAddressBytes();
-            return b[0] == 10 || b[0] == 127 || b[0] == 172 && b[1] >= 16 && b[1] < 32 || b[0] == 192 && b[1] == 168 || b[0] == 169 && b[1] == 254;
+            return b[0] == 10 || b[0] == 127 && !LoopbackIsFar || b[0] == 172 && b[1] >= 16 && b[1] < 32 || b[0] == 192 && b[1] == 168 || b[0] == 169 && b[1] == 254;
+        }
+
+        /// <summary>
+        /// "This network": a home-network address, or one of a private network this PC is a member of: Radmin VPN (26/8), Hamachi (25/8) and Tailscale (100.64/10)
+        /// use addresses that look like internet or carrier ones, so editors met there were thrown away (added 2026-12-24: 'no it does not list the other pcs').
+        /// Only while this PC has an adapter with such an address itself.
+        /// </summary>
+        public static bool IsNear(IPAddress a)
+        {
+            if (IsLan(a)) return true;
+            int k = Vpn(a);
+            if (k == 0) return false;
+            if ((DateTime.UtcNow - nearAt).TotalSeconds > 15) { near = LocalAddresses().Select(Vpn).Where(x => x != 0).ToArray(); nearAt = DateTime.UtcNow; }
+            return near.Contains(k);
+        }
+        static volatile int[] near = new int[0];
+        static DateTime nearAt;
+        static int Vpn(IPAddress a)
+        {
+            if (a == null || a.AddressFamily != AddressFamily.InterNetwork) return 0;
+            var b = a.GetAddressBytes();
+            return b[0] == 26 || b[0] == 25 ? b[0] : b[0] == 100 && b[1] >= 64 && b[1] < 128 ? 100 : 0;
         }
 
         /// <summary>BitTorrent's compact peer: 4 bytes of IPv4 address and 2 of port, network order.</summary>

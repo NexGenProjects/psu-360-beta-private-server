@@ -15,7 +15,7 @@ namespace MissionImporter.Sharing
     /// <summary>
     /// A client of BitTorrent's public mainline DHT (BEP 5, KRPC over UDP, added 2026-12-22: missions shared over the internet with no server
     /// of ours). Level Editors find each other by announcing on, and asking for peers of, one fixed info-hash, Rendezvous (SHA-1 of
-    /// "psu-mission-share-v1"); then they talk their own TCP protocol (PeerLink) on the same port number. Only DHT messages are sent: ping,
+    /// "psu-mission-share-v1"); then they talk their own protocol, over TCP on the same port number (PeerLink) or on this socket (Punch). To others only DHT messages are sent: ping,
     /// find_node, get_peers and announce_peer, and the answers to them. What it tells the DHT is this PC's IP address and port, nothing else.
     ///
     /// It bootstraps from the well-known routers and from the nodes it knew last time (%LOCALAPPDATA%\PSUPrivateServer\dht-nodes.dat: its
@@ -56,6 +56,9 @@ namespace MissionImporter.Sharing
         public byte[] Id { get; private set; }
         public int Port { get; }
         public Action<string> Log = s => { };
+        /// <summary>What comes in on this socket and isn't the DHT's: the editors' own packets (Punch.cs, added 2026-12-24).</summary>
+        public Action<byte[], IPEndPoint> Other;
+        public void SendRaw(byte[] b, IPEndPoint to) { if (closed) return; try { udp.SendTo(b, to); } catch (SocketException) { } catch (ObjectDisposedException) { } }
         /// <summary>This PC's address as DHT nodes see it (the "ip" BEP 42 adds to answers), once one has said.</summary>
         public IPEndPoint External { get; private set; }
         public long Sent, Received, Answered;
@@ -65,6 +68,7 @@ namespace MissionImporter.Sharing
         {
             udp = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
             Net.NoConnReset(udp);
+            udp.ReceiveBufferSize = udp.SendBufferSize = 1 << 20;
             udp.Bind(new IPEndPoint(IPAddress.Any, port));
             Port = ((IPEndPoint)udp.LocalEndPoint).Port;
             Id = LoadCache() ?? Random(20);
@@ -179,6 +183,7 @@ namespace MissionImporter.Sharing
                 catch (SocketException) { continue; }
                 catch (ObjectDisposedException) { return; }
                 var ep = (IPEndPoint)from;
+                if (Punch.Mine(buf, len)) { var mine = new byte[len]; Buffer.BlockCopy(buf, 0, mine, 0, len); try { Other?.Invoke(mine, ep); } catch { } continue; }
                 if (len > MaxDatagram || !overall.Allow("all")) continue;
                 Interlocked.Increment(ref Received);
                 if (!(Bencode.Decode(buf, len) is Bencode.Dict msg)) continue;

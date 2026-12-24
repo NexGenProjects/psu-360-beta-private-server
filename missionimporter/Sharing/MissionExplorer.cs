@@ -42,7 +42,7 @@ namespace MissionImporter.Sharing
         readonly CheckBox internet = new CheckBox { Text = "Share and find missions over the internet too", AutoSize = true, ForeColor = Text1, Padding = new Padding(0, 4, 0, 0) };
         readonly NumericUpDown cap = new NumericUpDown { Minimum = 16, Maximum = 65536, Increment = 64, Width = 70 };
         readonly TextBox find = new TextBox { Width = 160, BackColor = Color.FromArgb(30, 31, 38), ForeColor = Text1, BorderStyle = BorderStyle.FixedSingle };
-        readonly Button download, importBtn, block, share, remove;
+        readonly Button view, download, importBtn, block, share, remove;
         readonly Dictionary<string, Tile> tiles = new Dictionary<string, Tile>();
         readonly Dictionary<string, Image> images = new Dictionary<string, Image>();
         readonly Timer timer = new Timer { Interval = 1000 };
@@ -80,6 +80,7 @@ namespace MissionImporter.Sharing
                 bottom.Controls.Add(b);
                 return b;
             }
+            view = B("View map", ViewMap, "See the selected mission's maps large, block by block, with its enemies, boxes and doors, before importing it. One that isn't on this PC yet is downloaded first (it is not imported).");
             download = B("Download", Download, "Download the selected mission from the editors that have it (each piece is checked, then the whole pack and its signature).");
             importBtn = B("Import", Import, "Put the selected mission (downloaded or yours) into the Level Editor's mission list, as Import mission does.");
             block = B("Block creator", Block, "Stop listing, downloading, importing and sharing on this creator's missions (their key, not just the name).");
@@ -113,7 +114,7 @@ namespace MissionImporter.Sharing
                 var r = MessageBox.Show(this, "Over the internet, other Level Editors find yours through BitTorrent's public DHT. That shows this PC's internet " +
                     "address and the sharing port (" + svc.Port + ") to anyone who looks, as any BitTorrent program does. Nothing else about you is sent: " +
                     "the missions' listings carry only what each pack says (its name, maps, and its creator's profile name and key).\n\nThe Level Editor also asks your router " +
-                    "(UPnP) to open that port while it's open.\n\nShare over the internet?", Text, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+                    "to open that port while it's open, a new one picked at random each time it starts.\n\nShare over the internet?", Text, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
                 if (r != DialogResult.Yes) { internet.Checked = false; return; }
             }
             settings.Internet = internet.Checked;
@@ -194,7 +195,7 @@ namespace MissionImporter.Sharing
             {
                 case PeerService.DhtStates.Off: dhtWay = "Internet (BitTorrent DHT): off. Tick the box to share and find missions beyond this network."; break;
                 case PeerService.DhtStates.Joining: dhtWay = "Internet (BitTorrent DHT): joining... this network works meanwhile."; break;
-                case PeerService.DhtStates.Working: dhtWay = "Internet (BitTorrent DHT): working, " + (svc.Dht?.NodeCount ?? 0) + " nodes, " + net + " editor" + (net == 1 ? "" : "s") + " found. " + svc.UpnpStatus; break;
+                case PeerService.DhtStates.Working: dhtWay = "Internet (BitTorrent DHT): working, " + (svc.Dht?.NodeCount ?? 0) + " nodes, " + net + " editor" + (net == 1 ? "" : "s") + " found" + ((svc.Punch?.Count.Calling ?? 0) is int c && c > 0 ? ", trying " + c + " more address" + (c == 1 ? "" : "es") : "") + ". " + svc.RouterStatus; break;
                 default: dhtWay = "Internet (BitTorrent DHT): CAN'T BE REACHED. Only this network and editors met before are in use (" + net + " answering); the DHT is tried again every 2 minutes."; break;
             }
             status.Text = "This PC shares " + shared + " mission" + (shared == 1 ? "" : "s") + " (" + Mb(svc.Library.TotalBytes) + " of " + settings.CapMB + " MB) on port " + svc.Port + ".\n" +
@@ -217,6 +218,7 @@ namespace MissionImporter.Sharing
         {
             var s = Sel;
             bool blocked = s?.Status == Trust.Status.Blocked;
+            view.Enabled = !busy && s != null && !blocked && (s.Local || s.Holders > 0);
             download.Enabled = !busy && s != null && !s.Local && !blocked && s.Holders > 0;
             importBtn.Enabled = !busy && s != null && s.Local && !blocked && import != null;
             block.Enabled = s != null && s.Status != Trust.Status.Mine;
@@ -226,7 +228,28 @@ namespace MissionImporter.Sharing
         }
 
         // ---------------- buttons
-        async void Download()
+        /// <summary>The selected mission's maps seen large (MapOverview.cs, added 2026-12-24); downloaded first when it isn't here, never imported.</summary>
+        async void ViewMap()
+        {
+            var s = Sel;
+            if (s == null || busy) return;
+            string id = s.Pack.Id;
+            if (!s.Local) { await Fetch(); s = Sel; if (s == null || s.Pack.Id != id || !s.Local) return; }
+            busy = true; UpdateButtons();
+            string file = s.Pack.Path, creator = s.Pack.Creator;
+            Mission m = null;
+            try { m = await Task.Run(() => MissionPack.ImportMission(file, data, psp, out _, lookOnly: true)); }
+            catch (Exception e) { progress.Text = "Its maps can't be shown: " + e.Message; }
+            busy = false;
+            if (IsDisposed) return;
+            UpdateButtons();
+            if (m == null) return;
+            using (var f = new MapOverview(m, creator, data, import == null ? (Action)null : () => { Pick(id); Import(); })) f.ShowDialog(this);
+        }
+
+        async void Download() => await Fetch();
+
+        async Task Fetch()
         {
             var s = Sel;
             if (s == null || s.Local || busy) return;

@@ -14,20 +14,24 @@ namespace MissionImporter.Sharing
     /// <summary>
     /// Mission sharing from the command line (added 2026-12-22), to check it without the window:
     ///   --share-serve &lt;folder&gt; &lt;seconds&gt; [port] [internet]   a Level Editor peer sharing the packs in folder (LAN discovery on; internet:
-    ///                                               the DHT too, without UPnP), for that long
+    ///                                               the DHT too, the router left alone), for that long
     ///   --share-test &lt;pack&gt; [deaddht]             two editors on this PC (deaddht: internet on but the DHT unreachable; LAN alone and the
     ///                                               editors met before must carry it): a second process shares the pack, this one finds it on the LAN and
     ///                                               downloads it in chunks; the copy must pass MissionPack.Open and be the same bytes
     ///   --dht-test [two] [map]                     joins BitTorrent's DHT, announces on the rendezvous info-hash and asks for its peers
-    ///                                               (two: as two editors on two ports, each must find the other); UPnP is only looked
-    ///                                               for and asked for the internet address, unless map is given
+    ///                                               (two: as two editors on two ports, each must find the other); with map the router is
+    ///                                               asked to open a port, which is given back at once
+    ///   --punch-test [pack]                        two editors behind two make-believe home routers (PunchTest.cs; added 2026-12-24)
+    ///   --internet-test &lt;pack&gt; [router]                two editors with no LAN discovery that meet in BitTorrent's real DHT and talk by this home's
+    ///                                               outside address (its router must let a PC reach that from inside); router: ports opened on it, given back
+    ///   --view-map &lt;pack&gt; &lt;out.png&gt; &lt;game folder&gt; [block]   the View map window drawn off screen
     ///   --pack-big &lt;game folder&gt; &lt;mission&gt; &lt;out&gt; &lt;KB&gt;  a pack of that mission carrying a stand-in model package of that size
     ///                                               (random bytes: a transport check of many chunks, not a model for the game)
     ///   --share-shot &lt;out.png&gt; &lt;folder|default&gt; [seconds] [game folder] [internet]   Mission Explorer Online drawn off screen after listening that long
     /// </summary>
     static class ShareCommand
     {
-        public static bool Handles(string a) => a == "--share-serve" || a == "--share-test" || a == "--dht-test" || a == "--share-shot" || a == "--pack-big";
+        public static bool Handles(string a) => a == "--share-serve" || a == "--share-test" || a == "--punch-test" || a == "--internet-test" || a == "--view-map" || a == "--dht-test" || a == "--share-shot" || a == "--pack-big";
 
         static void Out(string s) { Console.WriteLine(DateTime.Now.ToString("HH:mm:ss.fff ") + s); Console.Out.Flush(); }
 
@@ -39,6 +43,9 @@ namespace MissionImporter.Sharing
                 {
                     case "--share-serve": return Serve(a[1], int.Parse(a[2]), a.Length > 3 && a[3] != "internet" ? int.Parse(a[3]) : 0, a.Contains("internet"));
                     case "--share-test": return Test(a[1], a.Contains("deaddht"));
+                    case "--internet-test": return InternetTest(a[1], a.Contains("router"));
+                    case "--punch-test": return PunchTest.Run(Out) + (a.Length > 1 ? PunchTest.Whole(a[1], Out) : 0);
+                    case "--view-map": return ViewMap(a);
                     case "--pack-big": return PackBig(a);
                     case "--dht-test": return DhtTest(a.Contains("two"), a.Contains("map")).GetAwaiter().GetResult();
                     default: return Shot(a);
@@ -51,7 +58,7 @@ namespace MissionImporter.Sharing
         {
             var svc = new PeerService(new ShareLibrary(folder)) { Echo = s => Out("[serve] " + s) };
             svc.Start(port, true);
-            if (internet) svc.SetInternet(true, tryUpnp: false);      // the check never changes the router
+            if (internet) svc.SetInternet(true, askRouter: false);      // the check never changes the router
             Out("[serve] port " + svc.Port + ", packs " + string.Join(", ", svc.Library.All.Select(p => p.Manifest.name + " " + p.Id.Substring(0, 12))));
             Thread.Sleep(seconds * 1000);
             svc.Dispose();
@@ -112,7 +119,7 @@ namespace MissionImporter.Sharing
                 using (var b = new PeerService(new ShareLibrary(fb)) { Echo = s => Out("B| " + s) })
                 {
                     b.Start(0, true);
-                    if (deadDht) b.SetInternet(true, tryUpnp: false);
+                    if (deadDht) b.SetInternet(true, askRouter: false);
                     Out("A serves on " + aPort + ", B on " + b.Port + "; waiting for B to find A on the LAN" + (deadDht ? " (B's DHT: " + b.DhtState + ")" : ""));
                     var sw = Stopwatch.StartNew();
                     bool viaLan = WaitFor(() => Has(b, orig.Id), 20);
@@ -149,7 +156,7 @@ namespace MissionImporter.Sharing
                     using (var b2 = new PeerService(new ShareLibrary(fb)) { Echo = s => Out("B2| " + s) })
                     {
                         b2.Start(0, false);
-                        b2.SetInternet(true, tryUpnp: false);
+                        b2.SetInternet(true, askRouter: false);
                         var sw = Stopwatch.StartNew();
                         bool found = WaitFor(() => Has(b2, orig.Id), 20);
                         Out(found ? "B2 (no LAN discovery, no DHT) found A's pack again from the editors it met before, after " + sw.Elapsed.TotalSeconds.ToString("0.0") + " s" : "B2 didn't find A from the editors it met before");
@@ -238,19 +245,53 @@ namespace MissionImporter.Sharing
                 Out("node cache: " + Dht.CachePath + " (" + (File.Exists(Dht.CachePath) ? new FileInfo(Dht.CachePath).Length : 0) + " bytes), " + d1.NodeCount + " nodes known");
             }
             finally { d1.Dispose(); d2?.Dispose(); }
-            var u = Upnp.Find();
-            if (u == null) Out("UPnP: no Internet Gateway Device answered. " + Upnp.ForwardAdvice(0).Replace("port 0", "the port"));
-            else
+            foreach (var (l, g) in RouterPort.Routers()) Out("router " + g + " by this PC's " + l);
+            if (map)
             {
-                Out("UPnP: " + u.Router + ", " + u.Service + ", this PC " + u.LocalIp + ", internet address " + (u.GetExternalIp() ?? "unknown: " + u.Error));
-                if (map)
-                {
-                    bool m = u.Map(47999);
-                    Out("UPnP map 47999: " + (m ? "mapped TCP+UDP" : "refused: " + u.Error));
-                    u.Remove();
-                    Out("UPnP mapping removed");
-                }
+                var r = RouterPort.Open(PeerService.RandomPort(), out string why);
+                Out(r == null ? "router: " + why : "router " + r.Router + " opened port " + r.OutsideTcp + " (TCP) and " + r.OutsideUdp + " (UDP) by " + r.By + "; renewed: " + r.Renew());
+                r?.Close();
+                Out("given back");
             }
+            return 0;
+        }
+
+        static int InternetTest(string pack, bool router)
+        {
+            string root = Path.Combine(Path.GetTempPath(), "psu-internet-test"), fa = Path.Combine(root, "A"), fb = Path.Combine(root, "B");
+            foreach (var f in new[] { fa, fb }) { if (Directory.Exists(f)) Directory.Delete(f, true); Directory.CreateDirectory(f); }
+            var orig = MissionPack.Open(pack);
+            File.Copy(pack, Path.Combine(fa, orig.Id + ".psumission"));
+            string Hide(string x) => System.Text.RegularExpressions.Regex.Replace(x, @"\d+\.\d+\.\d+\.\d+", "(address)");
+            using (var a = new PeerService(new ShareLibrary(fa)) { Echo = x => Out("A| " + Hide(x)) })
+            using (var b = new PeerService(new ShareLibrary(fb)) { Echo = x => Out("B| " + Hide(x)) })
+            {
+                a.Start(0, false); b.Start(0, false);
+                a.SetInternet(true, router);
+                WaitFor(() => a.DhtAt != default, 40);      // A is announced before B looks
+                b.SetInternet(true, router);
+                bool listed = WaitFor(() => Has(b, orig.Id), 60);
+                var way = b.Punch?.Count ?? (0, 0);
+                Out("B lists A's mission: " + listed + "; ways through routers: B " + way.Item2 + " open, " + way.Item1 + " being called");
+                if (!listed) return 1;
+                var got = b.Download(orig.Id).GetAwaiter().GetResult();
+                bool same = File.ReadAllBytes(got.Path).SequenceEqual(File.ReadAllBytes(pack));
+                Out("downloaded over " + (b.Peers.Any(p => !p.Lan && b.Punch.Ready(p.Ep)) ? "UDP through the router" : "TCP") + ", same bytes: " + same);
+                return same ? 0 : 1;
+            }
+        }
+
+        static int ViewMap(string[] a)
+        {
+            Application.EnableVisualStyles();
+            string data = MainForm.FindData(a[3], a[3]);
+            var m = MissionPack.ImportMission(a[1], data, PspMaps.InstalledMaps(data), out _, lookOnly: true);
+            using (var f = new MapOverview(m, "check", data, () => { }))
+            {
+                f.StartPosition = FormStartPosition.Manual; f.Location = new Point(-4000, -4000); f.ShowInTaskbar = false; f.Show();
+                f.Shot(a[2], a.Length > 4 ? int.Parse(a[4]) : 1);
+            }
+            Out("drawn " + a[2]);
             return 0;
         }
 
@@ -287,7 +328,7 @@ namespace MissionImporter.Sharing
             using (var svc = new PeerService(new ShareLibrary(folder)) { Echo = s => Out(s) })
             {
                 svc.Start(0, true);
-                if (a.Contains("internet")) svc.SetInternet(true, tryUpnp: false);
+                if (a.Contains("internet")) svc.SetInternet(true, askRouter: false);
                 var stop = DateTime.UtcNow.AddSeconds(seconds);
                 while (DateTime.UtcNow < stop) { Thread.Sleep(200); Application.DoEvents(); }
                 var settings = new ShareSettings { CapMB = 512, Enabled = true, Internet = svc.Internet };

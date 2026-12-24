@@ -19,20 +19,23 @@ namespace MissionImporter.Sharing
     ///   peers                               -> {p: compact addresses (6 bytes each) of other editors it knows}
     /// Frames are 8 MB at most and every read has a timeout; whoever receives checks what it gets (SharedPack.Verify, the hashes) itself.
     /// </summary>
-    public sealed class PeerLink : IDisposable
+    public sealed class PeerLink : IPeerLink
     {
         public static readonly byte[] Magic = Encoding.ASCII.GetBytes("PSUMSH01");
         public const int MaxFrame = 8 << 20;
         readonly TcpClient tcp;
         readonly NetworkStream s;
         public readonly IPEndPoint To;
-        public byte[] TheirId; public int TheirPort; public long TheirCv;
+        public byte[] TheirId { get; private set; }
+        public int TheirPort;
+        public long TheirCv { get; private set; }
 
         PeerLink(TcpClient c, IPEndPoint to) { tcp = c; s = c.GetStream(); To = to; }
 
         /// <summary>Connects (5 seconds at most), swaps the magic and says hello; throws when the other end is not a Level Editor.</summary>
         public static PeerLink Open(IPEndPoint to, byte[] myId, int myPort, int timeoutMs = 5000)
         {
+            if (Net.LoopbackIsFar && IPAddress.IsLoopback(to.Address)) throw new IOException("its port is closed (a check)");
             var c = new TcpClient(AddressFamily.InterNetwork) { NoDelay = true, ReceiveTimeout = 15000, SendTimeout = 15000 };
             try
             {

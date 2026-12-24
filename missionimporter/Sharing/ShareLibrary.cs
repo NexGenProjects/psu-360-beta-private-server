@@ -110,10 +110,9 @@ namespace MissionImporter.Sharing
     {
         /// <summary>On once Mission Explorer Online was opened: the peer service then starts with the Level Editor.</summary>
         public bool Enabled { get; set; }
-        /// <summary>Internet too (the DHT and UPnP): off until the player ticks it, as it makes this PC's IP address and port visible.</summary>
+        /// <summary>Internet too (BitTorrent's DHT, and the router asked to open the port): off until the player ticks it, as it makes this PC's IP address and port visible.</summary>
         public bool Internet { get; set; }
         public int CapMB { get; set; } = 512;
-        public int Port { get; set; }
         static readonly JavaScriptSerializer js = new JavaScriptSerializer();
         public static string PathOf => System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PSUPrivateServer", "mission-sharing.json");
         public static ShareSettings Load()

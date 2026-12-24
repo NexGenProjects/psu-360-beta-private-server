@@ -49,8 +49,7 @@ namespace MissionImporter
                 {
                     var lib = new ShareLibrary { CapBytes = (long)shareSettings.CapMB << 20 };
                     shareService = new PeerService(lib);
-                    shareService.Start(shareSettings.Port, true);
-                    if (shareSettings.Port != shareService.Port) { shareSettings.Port = shareService.Port; shareSettings.Save(); }
+                    shareService.Start(0, true);      // a new port, picked at random, each time the Level Editor starts
                     if (shareSettings.Internet) shareService.SetInternet(true);
                 }
                 catch (Exception e)

@@ -17,7 +17,7 @@ namespace MissionImporter.Sharing
     ///  - finds editors on the home network: every 5 seconds a small hello {psu, id, port, cv} goes to multicast 239.255.80.85:47585 and each
     ///    adapter's broadcast address (several editors on one PC all hear it);
     ///  - with Internet on, finds editors anywhere through BitTorrent's DHT (Dht, on the same port number as TCP, so the port the DHT stores
-    ///    is the one to dial) and asks UPnP to open the port;
+    ///    is the one to dial), has the router open the port (RouterPort) and, where that can't be, reaches the other editor through both routers (Punch);
     ///  - remembers every editor that answered (known-editors.json beside the packs) and asks them again after a restart.
     /// LAN is the way that keeps working when BitTorrent's DHT is down or can't be reached (2026-12-22: 'incase if the bittorrent dns goes
     /// down'): the DHT runs in tasks of its own, its failures only change DhtState (and it is tried again every 2 minutes), and editors from
@@ -51,17 +51,18 @@ namespace MissionImporter.Sharing
         public bool Lan { get; private set; }
         public bool Internet { get; private set; }
         public Dht Dht { get; private set; }
-        public Upnp Upnp { get; private set; }
+        public RouterPort Router { get; private set; }
+        public Punch Punch { get; private set; }
         /// <summary>How the DHT is doing. LAN sharing never waits on it: a DHT that is down, blocked or slow changes only this.</summary>
         public enum DhtStates { Off, Joining, Working, Unreachable }
         public DhtStates DhtState { get; private set; } = DhtStates.Off;
-        public string DhtStatus = "Internet sharing is off.", UpnpStatus = "";
-        public string InternetStatus => (DhtStatus + " " + UpnpStatus).Trim();
+        public string DhtStatus = "Internet sharing is off.", RouterStatus = "";
         /// <summary>Why LAN discovery isn't running, when it isn't (null when it is, or wasn't asked for).</summary>
         public string LanProblem;
         public int DhtPeersFound; public DateTime DhtAt;
         DateTime dhtRetry = DateTime.MaxValue;
-        bool upnpTried;
+        readonly object routerLock = new object();
+        bool tryRouter;
         public event Action Changed;
 
         readonly object sync = new object();
@@ -89,9 +90,19 @@ namespace MissionImporter.Sharing
         public List<string> Log { get { lock (log) return log.ToList(); } }
         void Changes() { try { Changed?.Invoke(); } catch { } }
 
-        /// <summary>Starts serving on port (0: any free one; a taken port moves on to the next) and, if lan, LAN discovery.</summary>
+        /// <summary>A port picked at random (added 2026-12-24: 'Make it also to where it randomizes ports as well'), away from the ones games and servers like.</summary>
+        public static int RandomPort()
+        {
+            var b = new byte[4];
+            using (var r = RandomNumberGenerator.Create()) r.GetBytes(b);
+            return 20000 + (int)(BitConverter.ToUInt32(b, 0) % 44000);
+        }
+
+        /// <summary>Starts serving on port (0: one picked at random; a taken one is changed for another) and, if lan, LAN discovery.</summary>
         public void Start(int port, bool lan)
         {
+            bool any = port == 0;
+            if (any) port = RandomPort();
             for (int tries = 0; ; tries++)
             {
                 try
@@ -107,7 +118,7 @@ namespace MissionImporter.Sharing
                 catch (SocketException) when (tries < 20)
                 {
                     try { listener?.Stop(); } catch { }
-                    port = port == 0 ? 0 : port + 1;
+                    port = any ? RandomPort() : port + 1;
                 }
             }
             acceptor = new Thread(Accept) { IsBackground = true, Name = "share accept" };
@@ -139,43 +150,27 @@ namespace MissionImporter.Sharing
 
         /// <summary>
         /// Turns internet sharing on or off. Returns at once. On: the editors on the internet met before are dialled at once (no DHT needed),
-        /// the DHT is joined in the background (DhtState; when it can't be reached it is tried again every 2 minutes) and, once, UPnP.
+        /// the DHT is joined in the background (DhtState; when it can't be reached it is tried again every 2 minutes) and the router asked for the port.
         /// Nothing here touches the LAN side: its threads, sockets and peers are its own.
         /// </summary>
-        public void SetInternet(bool on, bool tryUpnp = true)
+        public void SetInternet(bool on, bool askRouter = true)
         {
             if (on == Internet) return;
             Internet = on;
             if (!on)
             {
-                var (d, u) = (Dht, Upnp);
-                Dht = null; Upnp = null; upnpTried = false;
-                Task.Run(() => { try { u?.Remove(); } catch { } try { d?.Dispose(); } catch { } });
+                var (d, r, h) = (Dht, Router, Punch);
+                Dht = null; Router = null; Punch = null; tryRouter = false;
+                Task.Run(() => { h?.Dispose(); try { r?.Close(); } catch { } try { d?.Dispose(); } catch { } });
                 lock (sync) foreach (var p in peers.Values.Where(x => !x.Lan).ToList()) DropPeer(p);
-                DhtState = DhtStates.Off; DhtStatus = "Internet sharing is off."; UpnpStatus = "";
+                DhtState = DhtStates.Off; DhtStatus = "Internet sharing is off."; RouterStatus = "";
                 Changes();
                 return;
             }
             Remembered(lan: false);
             internetTask = Task.Run(() => JoinDht());
-            if (tryUpnp && !upnpTried)
-            {
-                upnpTried = true;
-                Task.Run(() =>
-                {
-                    try
-                    {
-                        UpnpStatus = "Asking the router to open port " + Port + "...";
-                        var u = Upnp.Find();
-                        if (!Internet) return;
-                        if (u == null) { UpnpStatus = Upnp.ForwardAdvice(Port); Say("UPnP: no router answered."); }
-                        else if (u.Map(Port)) { Upnp = u; UpnpStatus = "Port " + Port + " opened on " + u.Router + " (internet address " + u.ExternalIp + ")."; Say("UPnP: mapped " + Port + " on " + u.Router); }
-                        else { UpnpStatus = Upnp.ForwardAdvice(Port); Say("UPnP: " + u.Router + " refused: " + u.Error); }
-                    }
-                    catch (Exception e) { UpnpStatus = Upnp.ForwardAdvice(Port); Say("UPnP: " + e.Message); }
-                    Changes();
-                });
-            }
+            tryRouter = askRouter;
+            if (askRouter) routerTask = Task.Run(() => AskRouter());
         }
 
         async Task JoinDht()
@@ -185,7 +180,13 @@ namespace MissionImporter.Sharing
                 if (!Internet) return;
                 DhtState = DhtStates.Joining; DhtStatus = "Joining BitTorrent's DHT...";
                 Changes();
-                if (Dht == null) Dht = new Dht(Port) { Log = s => Say("DHT: " + s) };
+                if (Dht == null)
+                {
+                    var made = new Dht(Port) { Log = s => Say("DHT: " + s) };
+                    var way = new Punch(PeerId, made.SendRaw, FromUdp) { Opened = WayOpened };
+                    made.Other = way.Take;
+                    Punch = way; Dht = made;
+                }
                 int n = await Dht.Bootstrap().ConfigureAwait(false);
                 if (!Internet) return;
                 Say("DHT: " + n + " nodes after bootstrap.");
@@ -229,10 +230,11 @@ namespace MissionImporter.Sharing
         /// <summary>Adds an editor to talk to. LAN addresses only from LAN discovery (or "local", for checks); others must be public.</summary>
         public bool AddPeer(IPEndPoint ep, string source, byte[] id = null)
         {
-            bool lan = Net.IsLan(ep.Address);
+            bool lan = Net.IsNear(ep.Address);
             if (ep.Port < 1024 || ep.Port > 65535) return false;
             if (lan && source != "LAN" && source != "local" && source != "remembered") return false;
             if (!lan && (!Net.IsPublic(ep.Address) || ep.Port < 1024 || !Internet && source != "local")) return false;
+            if (!lan) Punch?.Want(ep);
             lock (sync)
             {
                 if (self.Contains(ep.ToString()) || id != null && id.SequenceEqual(PeerId)) return false;
@@ -250,6 +252,59 @@ namespace MissionImporter.Sharing
             Say("Editor " + ep + " (" + source + ").");
             return true;
         }
+
+        // ---------------- through home routers (added 2026-12-24)
+        /// <summary>A way to an editor opened: it is asked at once, whatever was tried before.</summary>
+        void WayOpened(IPEndPoint ep, byte[] id)
+        {
+            if (closed || !Internet) return;
+            AddPeer(ep, "internet", id);
+            lock (sync) if (peers.TryGetValue(ep.ToString(), out var p)) { p.Seen = DateTime.UtcNow; p.Fails = 0; p.Dirty = true; }
+            Say("Editor " + ep + ": a way through both routers is open.");
+        }
+
+        /// <summary>A question that came by UDP. The asker's address is the one it came from; asked who is here, this end introduces them too.</summary>
+        Bencode.Dict FromUdp(string q, Bencode.Dict a, IPEndPoint from)
+        {
+            if (q == "hello") return new Bencode.Dict().Set("id", PeerId).Set("port", Port).Set("cv", CatalogVersion());
+            var r = Handle(q, a, from);
+            if (q == "peers" && Punch is Punch h && r?.L("p") is List<object> l)
+                foreach (var o in l) if (o is byte[] b && b.Length == 6) { var ep = Net.FromCompact(b, 0); if (!ep.Equals(from)) h.Introduce(ep, from); }
+            return r;
+        }
+
+        /// <summary>A connection to an editor: through both routers when that way is open, else to its port.</summary>
+        IPeerLink Link(Peer p) => !p.Lan && Punch is Punch h && h.Ready(p.Ep) ? new UdpLink(h, p.Ep, PeerId, Port) : (IPeerLink)PeerLink.Open(p.Ep, PeerId, Port);
+
+        /// <summary>Has the router open the port, or keep it open: the first time, and before the hour it gave is over.</summary>
+        void AskRouter()
+        {
+            lock (routerLock)
+            {
+                if (!Internet || closed) return;
+                try
+                {
+                    if (Router == null)
+                    {
+                        RouterStatus = "Asking the router to open port " + Port + "...";
+                        Changes();
+                        var r = RouterPort.Open(Port, out string why);
+                        if (!Internet || closed) { r?.Close(); return; }
+                        Router = r;
+                        if (r != null) Say("Router " + r.Router + ": opened port " + r.OutsideTcp + " by " + r.By + ".");
+                        else Say("Router: " + why);
+                    }
+                    else if (!Router.Renew()) { Say("Router " + Router.Router + " didn't renew the port."); Router = null; }
+                }
+                catch (Exception e) { Router = null; Say("Router: " + e.Message); }
+                RouterStatus = Router != null ? "Your router opened port " + Router.OutsideTcp + ": anyone can reach you."
+                    : "Your router doesn't open ports by itself; editors are reached by calling each other at the same time instead.";
+                routerAt = Router?.RenewAt ?? DateTime.UtcNow.AddMinutes(15);
+            }
+            Changes();
+        }
+        DateTime routerAt = DateTime.MaxValue;
+        Task routerTask;
 
         // ---------------- editors met before
         /// <summary>
@@ -276,7 +331,7 @@ namespace MissionImporter.Sharing
                     if (colon < 0 || !IPAddress.TryParse(r.Ep.Substring(0, colon), out var ip) || !int.TryParse(r.Ep.Substring(colon + 1), out int port)) continue;
                     if (!DateTime.TryParse(r.LastOk, null, System.Globalization.DateTimeStyles.AdjustToUniversal | System.Globalization.DateTimeStyles.AssumeUniversal, out var at) || (DateTime.UtcNow - at).TotalDays > 30) continue;
                     var ep = new IPEndPoint(ip, port);
-                    lock (known) known[ep.ToString()] = (ep, Net.IsLan(ip), at);
+                    lock (known) known[ep.ToString()] = (ep, Net.IsNear(ip), at);
                 }
             }
             catch { }
@@ -356,7 +411,7 @@ namespace MissionImporter.Sharing
                 try { b = lanSock.Receive(ref from); }
                 catch (SocketException) { continue; }
                 catch (ObjectDisposedException) { return; }
-                if (b.Length > 512 || !Net.IsLan(from.Address) || !lanLimit.Allow(from.Address.ToString())) continue;
+                if (b.Length > 512 || !Net.IsNear(from.Address) || !lanLimit.Allow(from.Address.ToString())) continue;
                 if (!(Bencode.Decode(b) is Bencode.Dict d) || d.Str("psu") != "mshare1") continue;
                 var id = d.Bytes("id");
                 long port = d.Int("port") ?? 0, cv = d.Int("cv") ?? -1;
@@ -383,7 +438,8 @@ namespace MissionImporter.Sharing
                         if (DhtState == DhtStates.Unreachable && now >= dhtRetry) { dhtRetry = DateTime.MaxValue; internetTask = Task.Run(() => JoinDht()); }
                         else if (DhtState == DhtStates.Working && Dht != null && now >= rendezvous)
                         {
-                            rendezvous = now.AddMinutes(DhtPeersFound == 0 ? 3 : 10);
+                            // soon again while there is nobody, or somebody listed who isn't reached yet: they may be waiting for this end to call back
+                            rendezvous = now.AddMinutes(DhtPeersFound == 0 || (Punch?.Count.Calling ?? 0) > 0 ? 3 : 10);
                             internetTask = Task.Run(async () =>
                             {
                                 try { var r = await Rendezvous().ConfigureAwait(false); if (r != null && r.Answered == 0) Unreachable("no DHT node answered"); }
@@ -391,6 +447,7 @@ namespace MissionImporter.Sharing
                             });
                         }
                     }
+                    if (Internet && tryRouter && now >= routerAt && routerTask?.IsCompleted != false) routerTask = Task.Run(() => AskRouter());
                     if ((now - knownSaved).TotalMinutes >= 2) { SaveKnown(); knownSaved = now; }
                     List<Peer> due;
                     lock (sync)
@@ -411,7 +468,7 @@ namespace MissionImporter.Sharing
         {
             try
             {
-                using (var l = PeerLink.Open(p.Ep, PeerId, Port))
+                using (var l = Link(p))
                 {
                     if (l.TheirId.SequenceEqual(PeerId)) { lock (sync) { self.Add(p.Key); peers.Remove(p.Key); } return; }
                     lock (sync)
@@ -539,7 +596,7 @@ namespace MissionImporter.Sharing
                         long port = a.Int("port") ?? 0;
                         // the asker says which port it serves on: noted as an editor to visit (internet ones only with Internet on)
                         if (id != null && id.Length == 20 && !id.SequenceEqual(PeerId) && port >= 1 && port <= 65535)
-                            AddPeer(new IPEndPoint(from.Address, (int)port), Net.IsLan(from.Address) ? "LAN" : "told", id);
+                            AddPeer(new IPEndPoint(from.Address, (int)port), Net.IsNear(from.Address) ? "LAN" : "told", id);
                         return new Bencode.Dict().Set("id", PeerId).Set("port", Port).Set("cv", CatalogVersion());
                     }
                 case "catalog":
@@ -569,7 +626,7 @@ namespace MissionImporter.Sharing
                     }
                 case "peers":
                     {
-                        bool askerLan = Net.IsLan(from.Address);
+                        bool askerLan = Net.IsNear(from.Address);
                         List<Peer> list;
                         lock (sync) list = peers.Values.Where(p => p.Id != null && p.Fails == 0 && (askerLan || !p.Lan)).OrderByDescending(p => p.Seen).Take(50).ToList();
                         return new Bencode.Dict().Set("p", list.Select(p => (object)Net.Compact(p.Ep)).ToList());
@@ -615,7 +672,7 @@ namespace MissionImporter.Sharing
                 {
                     try
                     {
-                        using (var l = PeerLink.Open(p.Ep, PeerId, Port))
+                        using (var l = Link(p))
                         {
                             var h = l.Ask("hashes", new Bencode.Dict().Set("id", id), 64 * 1024).Bytes("h");
                             if (h != null && h.Length == 32 * sp.Chunks && SharedPack.RootMatches(h, root)) { hashes = h; break; }
@@ -632,10 +689,10 @@ namespace MissionImporter.Sharing
                 async Task Worker(Peer p)
                 {
                     await Task.Yield();
-                    PeerLink l = null;
+                    IPeerLink l = null;
                     try
                     {
-                        l = PeerLink.Open(p.Ep, PeerId, Port);
+                        l = Link(p);
                         while (!cancel.IsCancellationRequested)
                         {
                             int i;
@@ -694,7 +751,8 @@ namespace MissionImporter.Sharing
             SaveKnown();
             try { listener?.Stop(); } catch { }
             try { lanSock?.Close(); } catch { }
-            try { Upnp?.Remove(); } catch { }
+            Punch?.Dispose();
+            try { Router?.Close(); } catch { }      // the port is given back (at most a second and a half; it would lapse within the hour anyway)
             Dht?.Dispose();
         }
     }

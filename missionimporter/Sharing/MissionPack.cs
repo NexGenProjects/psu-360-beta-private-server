@@ -186,13 +186,14 @@ namespace MissionImporter.Sharing
         /// <summary>Where shared models are kept on this PC, one file each by its SHA-256 (so a model many missions use is kept once).</summary>
         public static string ModelFolder => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PSUPrivateServer", "shared-models");
 
-        /// <summary>A pack's mission, read as MissionFile.Import reads a mission file; its models go to ModelFolder. A blocked creator's is refused.</summary>
-        public static Mission ImportMission(string path, string data, Dictionary<string, PspMaps.Installed> psp, out List<string> notes)
+        /// <summary>A pack's mission, read as MissionFile.Import reads a mission file; its models go to ModelFolder. A blocked creator's is refused.
+        /// lookOnly: to be seen, not kept (MapOverview): no model is written and the creator isn't noted (added 2026-12-24).</summary>
+        public static Mission ImportMission(string path, string data, Dictionary<string, PspMaps.Installed> psp, out List<string> notes, bool lookOnly = false)
         {
             var o = Open(path);
             if (o.Status == Trust.Status.Blocked) throw new InvalidOperationException("you blocked this pack's creator (" + o.Manifest.creator.name + ")");
-            Directory.CreateDirectory(ModelFolder);
-            foreach (var kv in o.Files.Where(f => f.Key.StartsWith("models/")))
+            if (!lookOnly) Directory.CreateDirectory(ModelFolder);
+            foreach (var kv in o.Files.Where(f => !lookOnly && f.Key.StartsWith("models/")))
             {
                 string to = Path.Combine(ModelFolder, kv.Key.Substring(7));
                 if (!File.Exists(to)) File.WriteAllBytes(to, kv.Value);
@@ -206,7 +207,7 @@ namespace MissionImporter.Sharing
                 File.WriteAllText(tmp, js.Serialize(c), new UTF8Encoding(false));
                 var m = MissionFile.Import(tmp, data, psp, out notes);
                 notes.Insert(0, "Made by " + o.Manifest.creator.name + " (key " + o.Manifest.creator.fingerprint + "): " + Trust.Say(o.Status) + ".");
-                Trust.Note(o.Manifest.creator.name, o.Manifest.creator.xuid, o.Manifest.creator.fingerprint);
+                if (!lookOnly) Trust.Note(o.Manifest.creator.name, o.Manifest.creator.xuid, o.Manifest.creator.fingerprint);
                 return m;
             }
             finally { try { File.Delete(tmp); } catch { } }
