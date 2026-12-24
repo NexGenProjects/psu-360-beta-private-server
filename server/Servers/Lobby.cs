@@ -8,7 +8,7 @@ using PsuServer.Net;
 namespace PsuServer.Servers
 {
     /// <summary>One shared instance of a zone: who is in it, and passing what one player does on to the others.</summary>
-    public sealed class Lobby
+    public sealed partial class Lobby
     {
         public const int BlockSize = 0x2CC, ExtraSize = 0x4C;
         const int SaveEverySeconds = 30, UsePosOff = 0x12;
@@ -51,12 +51,11 @@ namespace PsuServer.Servers
         bool boxesBySlot;
         readonly HashSet<string> gone = new HashSet<string>();       // spawns, boxes and keys finished on an earlier visit
         readonly List<int> flags = new List<int>();                  // flags set in this copy, sent again to whoever comes in
-        readonly HashSet<string> shown = new HashSet<string>();      // keys out in the open (and finish pads, ImportedMissions.PadsAfter)
-        /// <summary>A pad may be used: always, but a finish pad (an end door's afterFight) only once its fight is down.</summary>
-        public bool PadOut(string id) { lock (gate) return !ImportedMissions.PadsAfter.ContainsKey(id) || shown.Contains(id); }
+        readonly HashSet<string> shown = new HashSet<string>();      // keys out in the open (and ways on that waited for a fight, ImportedMissions.GoalsAfter)
         readonly HashSet<string> opened = new HashSet<string>();     // keys used on their doors
         bool visited;
         const uint FlagOn = 0;                          // 823A5B40: 0 sets the bit, and a plain flag reads true with it set
+        const uint FlagOff = 1;                         // the same routine: 1 clears it (added 2026-12-24)
         bool cleared;
         int knockouts;                                  // players who fell in this block, for the result window
         // A dropped item keeps its id in the bag of whoever picks it up, so it is small too (BagFile.NewId): 0x2000-0x7FFF, from a different
@@ -131,7 +130,7 @@ namespace PsuServer.Servers
                 shown.Add(k.Id);                    // a key lying there from the start (Mission Importer): out as the block loads
                 flags.Add(k.ShowFlag);
             }
-            var later = new HashSet<int>(Zones.Bosses.Where(b => b.Place == map.Id).Select(b => b.FlagDefeat).Concat(ImportedMissions.BoxesAfter.TryGetValue(map.Id, out int won) ? new[] { won } : new int[0]).Concat(Zones.MapDoors.Where(x => x.Place == map.Id && x.ClearFlag != 0).Select(x => x.ClearFlag)));
+            var later = new HashSet<int>(Zones.Bosses.Where(b => b.Place == map.Id).Select(b => b.FlagDefeat).Concat(ImportedMissions.BoxesAfter.TryGetValue(map.Id, out int won) ? new[] { won } : new int[0]).Concat(Zones.MapDoors.Where(x => x.Place == map.Id && x.ClearFlag != 0).Select(x => x.ClearFlag)).Concat(boxes.Where(b => ImportedMissions.BoxWaits.Contains(map.Id + "|" + b.Id)).Select(b => b.ShowFlag)));      // and those a fight, a switch or another box brings out (added 2026-12-24)
             flags.AddRange(boxes.Where(x => x.ShowFlag != 0xFFFF).Select(x => x.ShowFlag).Distinct().Where(f => !later.Contains(f)));     // boxes appear as the map loads, except those waiting for a boss to fall
 
             string told = SpawnFields.Told(map.Id, level);
@@ -197,6 +196,7 @@ namespace PsuServer.Servers
             }
             uint gid = s.Gid;
             ushort lid = s.Lid;
+            EmptySeats(s, sameQuest);
             if (!sameQuest) s.Conn.Send(QuestFile.Build(lid, gid, (uint)questNbl.Length, questNbl));
             if (map.Kind == "room") s.Conn.Send(RoomData.Build(lid, gid, gid, RoomBlock(s.Character)));
             lock (gate) fighters.Remove(lid);
@@ -302,7 +302,7 @@ namespace PsuServer.Servers
         ushort FreeLid()
         {
             for (ushort lid = 0; ; lid++)
-                if (!players.Any(p => p.Lid == lid) && !magObjects.ContainsValue(lid)) return lid;
+                if (!players.Any(p => p.Lid == lid) && !magObjects.ContainsValue(lid) && !storyMates.Values.Any(l => l.Any(m => m.Lid == lid))) return lid;      // nor a story partner's (added 2026-12-23)
         }
 
         /// <summary>Takes a player out. Walking on through a mission's door keeps the instance, however empty this block is.</summary>
@@ -314,6 +314,7 @@ namespace PsuServer.Servers
                 if (!players.Remove(s)) return;
                 foreach (var w in transporterWords.ToList()) OffTransporter(w, s.Lid);      // off any party teleporter here (added 2026-12-12)
                 magObjects.Remove(s);      // the partner's object went with its owner's place
+                storyMates.Remove(s);      // and the story partners' (added 2026-12-23)
                 synthSlots.Remove(s); synthBatch.Remove(s);      // and the board they picked to synthesize
                 if (magPartners.TryGetValue(s, out var gone)) { fighters.Remove(gone.Lid); magPartners.Remove(s); }
                 magLinks.Remove(s); lastMagSwing.Remove(s);      // and her technics and swing clock (added 2026-12-22)
@@ -534,16 +535,16 @@ namespace PsuServer.Servers
                 Log.Info(k.Id + " comes out");
                 SetFlag(k.ShowFlag);
             }
-            foreach (var pad in Zones.Teleporters.Where(x => x.Place == map.Id && ImportedMissions.PadsAfter.ContainsKey(x.Id)))
+            foreach (var goal in Zones.BlockDoors.Where(x => x.Place == map.Id && ImportedMissions.GoalsAfter.ContainsKey(x.Id)))
             {
                 lock (gate)
                 {
-                    if (shown.Contains(pad.Id)) continue;
-                    if (!(spawnGroups.TryGetValue(ImportedMissions.PadsAfter[pad.Id], out var ids) && !ids.Any(id => fighters.TryGetValue(id, out var f) && f.Hp > 0))) continue;
-                    shown.Add(pad.Id);
+                    if (shown.Contains(goal.Id)) continue;
+                    if (!(spawnGroups.TryGetValue(ImportedMissions.GoalsAfter[goal.Id], out var ids) && !ids.Any(id => fighters.TryGetValue(id, out var f) && f.Hp > 0))) continue;
+                    shown.Add(goal.Id);
                 }
-                Log.Info("the finish pad " + pad.Id + " comes out: " + ImportedMissions.PadsAfter[pad.Id] + " is down");
-                SetFlag(pad.ShowFlag);
+                Log.Info("the way on " + goal.Id + " comes out: " + ImportedMissions.GoalsAfter[goal.Id] + " is down");
+                SetFlag(ImportedMissions.GoalFlags[goal.Id]);
             }
             foreach (var fence in Zones.Fences.Where(x => x.Place == map.Id && ImportedMissions.FencesAfter.ContainsKey(x.Id)))      // fight fences (added 2026-12-21)
             {
@@ -567,12 +568,24 @@ namespace PsuServer.Servers
                 Log.Info("door " + door.Id + " opens: " + ImportedMissions.DoorsAfter[door.Id] + " is down");
                 SetFlag(door.ClearFlag);
             }
+            foreach (var fight in Zones.Spawns.Where(x => x.Place == map.Id && ImportedMissions.FightFlags.ContainsKey(x.Id)))      // a group's own flag, as Sega's servers raised it (added 2026-12-23)
+            {
+                lock (gate)
+                {
+                    if (shown.Contains(fight.Id)) continue;
+                    if (!(spawnGroups.TryGetValue(fight.Id, out var ids) && !ids.Any(id => fighters.TryGetValue(id, out var f) && f.Hp > 0))) continue;
+                    shown.Add(fight.Id);
+                }
+                Log.Info("fight " + fight.Id + " is won: flag " + (ImportedMissions.FightFlags[fight.Id] & 0xFFF) + (ImportedMissions.FightFlags[fight.Id] >> 12 == 1 ? " off" : ""));
+                WorkFlag(ImportedMissions.FightFlags[fight.Id]);
+            }
             foreach (var kv in ImportedMissions.BoxFlags.Where(x => x.Key.StartsWith(map.Id + "|")))
             {
                 string box = kv.Key.Substring(map.Id.Length + 1);
                 lock (gate) if (!BoxBroken(box) || !released.Add(box)) continue;
                 Log.Info("box " + box + " broke: flag " + kv.Value + " lets out what waits on it");
                 SetFlag(kv.Value);
+                if (ImportedMissions.BoxMore.TryGetValue(kv.Key, out var more)) foreach (int f in more) WorkFlag(f);
             }
         }
 
@@ -616,6 +629,7 @@ namespace PsuServer.Servers
         public void NearKeys(Session s)
         {
             var c = s.Character;
+            NearPlayObjects(s);
             foreach (var k in Zones.Keys.Where(x => x.Place == map.Id))
             {
                 if ((c.X - k.X) * (c.X - k.X) + (c.Z - k.Z) * (c.Z - k.Z) < k.Reach * k.Reach) TakeKey(s, k);
@@ -653,6 +667,63 @@ namespace PsuServer.Servers
                 all = players.ToList();
             }
             foreach (var o in all) o.Conn.Send(ObjectStateBReply.Build(o.Lid, o.Gid, (uint)flag, FlagOn));
+            FlagIsOn(flag);
+        }
+
+        /// <summary>What waits on the map flags without looking at them itself: a group a flag ends (it counts as gone, and raises nothing), and a way on with a list of flags (added 2026-12-24).</summary>
+        void FlagIsOn(int flag)
+        {
+            foreach (var g in Zones.Spawns.Where(x => x.Place == map.Id && ImportedMissions.EndFlags.TryGetValue(x.Id, out int ends) && ends == flag))
+                lock (gate)
+                {
+                    shown.Add(g.Id);
+                    if (spawnGroups.TryGetValue(g.Id, out var ids)) foreach (var id in ids) if (fighters.TryGetValue(id, out var f)) f.Hp = 0;
+                }
+            foreach (var goal in Zones.BlockDoors.Where(x => x.Place == map.Id && ImportedMissions.GoalsWait.ContainsKey(x.Id)))
+            {
+                lock (gate) if (shown.Contains(goal.Id) || !ImportedMissions.GoalsWait[goal.Id].All(f => flags.Contains(f)) || !shown.Add(goal.Id)) continue;
+                Log.Info("the way on " + goal.Id + " comes out: flags " + string.Join(", ", ImportedMissions.GoalsWait[goal.Id]) + " are on");
+                SetFlag(ImportedMissions.GoalFlags[goal.Id]);
+            }
+        }
+
+        /// <summary>A flag as Sega's lists name it: n on, 0x1000 + n off, 0x2000 + n turned over (823A5580; added 2026-12-24).</summary>
+        public void WorkFlag(int f)
+        {
+            int flag = f & 0xFFF;
+            bool on;
+            lock (gate) on = f >> 12 == 2 ? !flags.Contains(flag) : f >> 12 == 0;
+            if (on) SetFlag(flag); else DropFlag(flag);
+        }
+
+        /// <summary>
+        /// A flag a block's own script worked (0404: 0 on, 1 off, 2 turned over, 823A5B40), kept like one the server raised, so switches, groups and ways on that
+        /// wait for it see it, and so does a player who comes later. Only in a block with a play or a way on that waits for flags (added 2026-12-24).
+        /// </summary>
+        void RememberFlag(int flag, uint value)
+        {
+            if (map.Kind != ZoneFiles.MissionKind || flag < 0 || flag > 255) return;
+            if (PlayObjects.Count == 0 && !Zones.BlockDoors.Any(d => d.Place == map.Id && ImportedMissions.GoalsWait.ContainsKey(d.Id))) return;
+            bool on;
+            lock (gate)
+            {
+                on = value == FlagOn || value == 2 && !flags.Contains(flag);
+                if (!on) flags.RemoveAll(f => f == flag);
+                else if (!flags.Contains(flag)) flags.Add(flag);
+            }
+            if (on) FlagIsOn(flag);
+        }
+
+        /// <summary>Switches a map flag off again, for everyone in the place (added 2026-12-24).</summary>
+        void DropFlag(int flag)
+        {
+            List<Session> all;
+            lock (gate)
+            {
+                flags.RemoveAll(f => f == flag);
+                all = players.ToList();
+            }
+            foreach (var o in all) o.Conn.Send(ObjectStateBReply.Build(o.Lid, o.Gid, (uint)flag, FlagOff));
         }
 
         /// <summary>The block whose last creature clears the mission; none in a mission with a boss, which clears when the boss falls (BossDefeated).</summary>
@@ -669,8 +740,8 @@ namespace PsuServer.Servers
         public void BossDefeated()
         {
             lock (gate) if (boxesBySlot) { boxesBySlot = false; NumberBoxes(true); }
-            foreach (int flag in Zones.Bosses.Where(b => b.Place == map.Id && b.FlagDefeat < 0x100 && Zones.Teleporters.Any(t => t.Place == map.Id && t.ShowFlag == b.FlagDefeat)).Select(b => b.FlagDefeat).ToList())
-                SetFlag(flag);      // the pad out (ImportedMissions.BossDoors), also for a player who comes in later (added 2026-12-23)
+            foreach (int flag in Zones.Bosses.Where(b => b.Place == map.Id && b.FlagDefeat < 0x100 && Zones.BlockDoors.Any(d => d.Place == map.Id && ImportedMissions.GoalFlags.TryGetValue(d.Id, out int f) && f == b.FlagDefeat)).Select(b => b.FlagDefeat).ToList())
+                SetFlag(flag);      // the way on out (ImportedMissions.BossDoors), also for a player who comes in later (added 2026-12-23)
             if (map.Kind == ZoneFiles.MissionKind && !cleared && LastFight) ClearMission();
         }
 
@@ -1045,7 +1116,7 @@ namespace PsuServer.Servers
         {
             var item = s.Character.Items.FirstOrDefault(i => (uint)i.Id == id);
             int sell = item == null ? 0 : BagFile.SellPrice((uint)item.Code);
-            if (item == null || item.Equipped != 0 || sell <= 0) { ShopRefuse(s, ShopSell, id); return; }
+            if (item == null || item.Equipped != 0 || sell <= 0 || BagFile.IsFixed(item)) { ShopRefuse(s, ShopSell, id); return; }
             count = Math.Min(count, item.Count);
             int left = item.Count - count;
             s.Character.Items.Remove(item);
@@ -1092,7 +1163,7 @@ namespace PsuServer.Servers
         {
             var item = s.Character.Items.FirstOrDefault(i => (uint)i.Id == id);
             int sell = item == null ? 0 : BagFile.SellPrice((uint)item.Code);
-            if (item == null || item.Equipped != 0 || sell <= 0 || count > item.Count)
+            if (item == null || item.Equipped != 0 || sell <= 0 || count > item.Count || BagFile.IsFixed(item))
             {
                 ShopRefuse(s, ShopSellSome, id);
                 Log.Info(s.Character.Name + " can't sell " + (item?.Name ?? "item " + id.ToString("X8")) + " x" + count);
@@ -1315,7 +1386,7 @@ namespace PsuServer.Servers
             var item = c.Items.FirstOrDefault(i => (uint)i.Id == id);
             string why = where == ShopStorage ? "that's the room shop's storage, not kept yet"
                 : item == null ? "it isn't in the server's bag"
-                : item.Equipped != 0 ? "it is equipped" : null;
+                : item.Equipped != 0 ? "it is equipped" : BagFile.IsFixed(item) ? "it always stays with its owner" : null;
             var stored = storage.MagItems(c);
             int limit = item == null ? 1 : BagFile.StackMax((uint)item.Code);
             if (item != null) count = Math.Max(1, Math.Min(count, item.Count));
@@ -2141,7 +2212,7 @@ namespace PsuServer.Servers
             storage.MagStatusOf(c);
             var item = c.Items.FirstOrDefault(i => (uint)i.Id == id);
             int before = Storage.MagLevel(c);
-            string why = item == null ? "it isn't in the server's bag" : item.Equipped != 0 ? "it is equipped" : before >= Generated.MagActs.LevelMax ? "the mag is at level " + before : null;
+            string why = item == null ? "it isn't in the server's bag" : item.Equipped != 0 ? "it is equipped" : BagFile.IsFixed(item) ? "it always stays with its owner" : before >= Generated.MagActs.LevelMax ? "the mag is at level " + before : null;
             var gains = new int[5];
             string feedName = "";
             int formBefore = c.MagForm;
@@ -2199,6 +2270,17 @@ namespace PsuServer.Servers
                 return;
             }
             s.Conn.Send(ItemPickReply.Build(s.Lid, s.Gid, s.Gid, s.Lid, 0, ActToBag, PickOne, 0, BagFile.ItemBlock((uint)into.Id, code, count), BagFile.FullDetail(code, name)));
+        }
+
+        /// <summary>A casino prize into the bag, as a shop puts a bought item there (false: no room). Added 2026-12-23.</summary>
+        public bool GivePrize(Session s, uint code, string name)
+        {
+            int before = s.Character.Items.Count;
+            uint id = (uint)BagFile.NewId(s.Character);
+            if (!AddAsShopDoes(s.Character, id, code, name, 1, out var into)) return false;
+            if (s.Character.Items.Count > before) BagFile.KeepOffPalette(s.Character, into);
+            s.Conn.Send(ItemPickReply.Build(s.Lid, s.Gid, s.Gid, s.Lid, 0, ActToBag, PickOne, 0, BagFile.ItemBlock((uint)into.Id, code, 1), BagFile.FullDetail(code, name)));
+            return true;
         }
 
         /// <summary>A synthesized weapon or line with its own element into the bag, one item each (they don't stack), as a picked-up item arrives (0106 0xB).</summary>
@@ -2300,6 +2382,7 @@ namespace PsuServer.Servers
                         if (!SendBag(s)) Say(s, item.Name + " is still yours. " + ShowsAfterTrip);
                         return;
                     }
+                    if (BagFile.IsFixed(item)) break;      // putting the goggles on or off uses nothing up (added 2026-12-23)
                     if (--item.Count <= 0) items.Remove(item);
                     s.Used = item;
                     s.UsedAt = DateTime.UtcNow;
@@ -2388,6 +2471,7 @@ namespace PsuServer.Servers
         /// <summary>The game tells the server each attack as it starts. An art or a shot takes PP from the weapon, and the game shows what the server says is left (8224C478).</summary>
         public void PlayerAction(Session s, byte[] p)
         {
+            if (s.Gid != R.U32(p, ActionWhoAt) && IsStoryMate(s, R.U32(p, ActionWhoAt))) return;      // a story partner's swing costs the player no PP and does no damage (added 2026-12-23)
             if (IsMagPartnerGid(R.U32(p, ActionWhoAt)) && s.Gid != R.U32(p, ActionWhoAt)) { MagSwing(s, p); RelayMag(s, p); return; }      // the others see her attack as hers (added 2026-12-22)      // the mag partner's own attack, not the owner's
             var weapon = BagFile.PpSpender(s.Character, global::PsuServer.Generated.PlayerAction.Kind(p), (int)global::PsuServer.Generated.PlayerAction.Step(p), s.GunDrawn, out int cost);
             var cast = BagFile.Casting(s.Character, global::PsuServer.Generated.PlayerAction.Kind(p), s.GunDrawn);
@@ -2598,6 +2682,7 @@ namespace PsuServer.Servers
 
         static void Wear(Character c, BagItem item)
         {
+            if (BagFile.IsFixed(item)) return;      // the goggles take nothing out of the player's hands (added 2026-12-23)
             foreach (var other in c.Items.Where(i => i.Equipped != 0 && BagFile.Replaces(item, i))) other.Equipped = 0;
             item.Equipped = 1;
         }
@@ -2661,7 +2746,7 @@ namespace PsuServer.Servers
             float x = R.F32(p, WhereAt), y = R.F32(p, WhereAt + 4), z = R.F32(p, WhereAt + 8);
             bool meseta = ItemAction.Arg2(p) == MesetaCategory;
             Ground g;
-            if (count < 1 || (meseta ? count > s.Character.Meseta : item == null || item.Equipped != 0 || count > item.Count))
+            if (count < 1 || (meseta ? count > s.Character.Meseta : item == null || item.Equipped != 0 || count > item.Count || BagFile.IsFixed(item)))
             {
                 Log.Info(s.Character.Name + " can't drop " + (meseta ? "Meseta" : item?.Name ?? "slot " + ItemAction.Slot(p)) + " x" + count);
                 if (!SendBag(s)) Say(s, "Nothing was dropped. " + ShowsAfterTrip);
@@ -2700,6 +2785,7 @@ namespace PsuServer.Servers
             List<Session> all;
             lock (gate) all = players.ToList();
             foreach (var o in all) o.Conn.Send(ObjectStateBReply.Build(o.Lid, o.Gid, ObjectStateB.Slot(p), ObjectStateB.Value(p)));
+            RememberFlag((int)ObjectStateB.Slot(p), ObjectStateB.Value(p));
             foreach (var k in Zones.Keys.Where(x => x.Place == map.Id && x.PieceFlag == (ObjectStateB.Slot(p) & 0xFF))) TakeKey(s, k);
         }
 
@@ -2912,24 +2998,115 @@ namespace PsuServer.Servers
         /// the slot's u16/u32 fields on arrival (8220F820: +2, +4, +0x50, +0x52, +0x58, +0x9C..+0xB0, +0xB8, +0xBC), so they go little-endian.
         /// register 1 puts it in the mission partner table (82319718); objectId (+0xAC) = its character, for kind 2 (82209758).
         /// </summary>
-        static void MagSlot(byte[] t, int at, Session owner, int slot, byte kind, byte register, uint objectId)
+        static void MagSlot(byte[] t, int at, Session owner, int slot, byte kind, byte register, uint objectId, uint quest = 0xFFFFFFFF) =>
+            PartnerSlot(t, at, MagNpcOf(owner), MagNameOf(owner), MagCharacterLevel(owner), slot, kind, register, objectId, quest);
+
+        // Any computer partner's (added 2026-12-23). quest: the mission they stand in with the player. The party's health bars read a member's own character only when
+        // the seat's quest is the one being played (822080B8 compares slot +0x9C); without it Laia's bar showed 0 of 9999.
+        static void PartnerSlot(byte[] t, int at, int npc, string name, int level, int slot, byte kind, byte register, uint objectId, uint quest = 0xFFFFFFFF)
         {
             uint head = Generated.MagActs.PartySlotHead;
             t[at] = (byte)(head >> 24);
             t[at + 1] = (byte)(head >> 16);
             W.U16(t, at + 2, (ushort)head);
-            W.U32(t, at + 4, (uint)MagNpcOf(owner) + 1);      // the form's own partner machine (added 2026-12-22)
-            W.Utf16(t, at + 0x10, MagNameOf(owner), 0x40);
-            W.U16(t, at + 0x50, (ushort)MagCharacterLevel(owner));
+            W.U32(t, at + 4, (uint)npc + 1);      // the form's own partner machine (added 2026-12-22)
+            W.Utf16(t, at + 0x10, name, 0x40);
+            W.U16(t, at + 0x50, (ushort)level);
             t[at + 0x52] = 0;
             t[at + 0x53] = 1;
             t[at + 0x54] = kind;
             t[at + 0x55] = Generated.MagActs.PartyOnline;
             t[at + 0x56] = (byte)slot;
             t[at + 0x57] = register;
-            W.U16(t, at + 0x58, MagNpcOf(owner));
-            W.U32(t, at + 0x9C, 0xFFFFFFFF);
+            W.U16(t, at + 0x58, (ushort)npc);
+            W.U32(t, at + 0x9C, quest);
             W.U32(t, at + 0xAC, objectId);
+        }
+
+        // Story partners (added 2026-12-23, sheets/story_partners.json): the game's own computer partners beside a player who plays a mission of category story
+        // alone, as the original zone scripts call them. No damage is made for them; enemies' hits on them find nothing by that id.
+        readonly Dictionary<Session, List<Session>> storyMates = new Dictionary<Session, List<Session>>();
+
+        /// <summary>The people this block's story puts beside the player; none outside story missions or with other players in the party.</summary>
+        int[] StoryTeam(Session s)
+        {
+            if (!Generated.StoryPartners.On || map.Kind != ZoneFiles.MissionKind || s.Character == null || Party.Of(s).Count > 1) return new int[0];
+            string mission = Generated.Counters.Missions.FirstOrDefault(m => m.Quest / 10 == map.Quest / 10)?.Group;
+            if (mission == null || ImportedMissions.CategoryOf(mission) != "story") return new int[0];
+            return Generated.StoryPartners.Teams.FirstOrDefault(t => t.Mission == mission && t.Block == map.Zone + 1)?.Npcs ?? new int[0];
+        }
+
+        ZoneFiles.PartnerCall StoryCalls(Session s)
+        {
+            var team = StoryTeam(s);
+            ZoneFiles.PartnerCall first = null;
+            for (int i = team.Length - 1; i >= 0; i--) first = StoryCall(s, team[i], i, first);
+            if (first != null) Log.Info(s.Character.Name + "'s story partners are called into " + map.Name + ": " + string.Join(", ", team));
+            return first;
+        }
+
+        /// <summary>Each stands a little to one side of the player, the first on the right, the second on the left.</summary>
+        static ZoneFiles.PartnerCall StoryCall(Session s, int npc, int place, ZoneFiles.PartnerCall next)
+        {
+            var c = s.Character;
+            double turn = c.Dir * Math.PI / 180.0, side = Generated.StoryPartners.Beside * (place % 2 == 0 ? 1 : -1);
+            return new ZoneFiles.PartnerCall { Npc = npc, Slot = Generated.StoryPartners.Seats[place], Dir = c.Dir, Y = c.Y, X = c.X + (float)(Math.Cos(turn) * side), Z = c.Z - (float)(Math.Sin(turn) * side), Next = next };
+        }
+
+        bool IsStoryMate(Session owner, uint gid)
+        {
+            lock (gate) return storyMates.TryGetValue(owner, out var mates) && mates.Any(m => m.Gid == gid);
+        }
+
+        /// <summary>The game asks for one of them (C2S 080C): the same answer as the mag's, with the beta's own look and weapon for that person. False when it isn't one.</summary>
+        bool StoryAsked(Session s, int npc)
+        {
+            int place = Array.IndexOf(StoryTeam(s), npc);
+            var who = place < 0 ? null : Generated.StoryPartners.People.FirstOrDefault(x => x.Npc == npc);
+            if (who == null) return false;
+            var at = StoryCall(s, npc, place, null);
+            var look = Convert.FromBase64String(Generated.MagActs.PartyLook);
+            Array.Clear(look, 0, 0x40);
+            var nameBytes = System.Text.Encoding.Unicode.GetBytes(who.Name);
+            Array.Copy(nameBytes, 0, look, 0, Math.Min(nameBytes.Length, 0x3E));
+            Array.Copy(who.Body, 0, look, 0x40, who.Body.Length);
+            for (int i = 0; i < who.Parts.Length; i++) W.U32(look, 0x48 + i * 4, who.Parts[i]);
+            Array.Copy(who.Face, 0, look, 0x60, who.Face.Length);
+            var mc = new Character { Name = who.Name, Level = Math.Min(s.Character.Level, BagFile.LevelLimitNow), Block = Convert.ToBase64String(look), Dir = at.Dir, X = at.X, Y = at.Y, Z = at.Z };
+            var links = who.Links.Length == 0 ? null : who.Links;
+            var taken = IdsHeldBesides(null);
+            Session mate;
+            lock (gate)
+            {
+                if (!players.Contains(s)) return true;
+                if (!storyMates.TryGetValue(s, out var mates)) storyMates[s] = mates = new List<Session>();
+                mates.RemoveAll(m => m.Gid == (uint)npc + 1);
+                ushort obj = Generated.MagActs.PartyObjectIds.FirstOrDefault(id => id != Generated.MagActs.PartyObjectIds[0] && !players.Any(p => p.Lid == id) && !magObjects.ContainsValue(id) && !storyMates.Values.Any(l => l.Any(m => m.Lid == id)));
+                if (obj == 0) { Log.Info(who.Name + ": no free partner id in " + map.Name); return true; }
+                long id_ = BagFile.LastItemId;
+                while (id_ > BagFile.FirstItemId && (taken.Contains(id_) || magPartners.Values.Concat(storyMates.Values.SelectMany(l => l)).Any(m => m.Character.Items.Any(i => i.Id == id_)))) id_--;
+                mc.Items.Add(new BagItem { Id = id_, Code = who.Weapon, Count = 1, Type = BagFile.WeaponType, Equipped = 1, Name = who.WeaponName });
+                mate = new Session { Character = mc, Gid = (uint)npc + 1, Lid = obj, HasPosition = true };
+                mates.Add(mate);
+            }
+            int seat = Generated.StoryPartners.Seats[place];
+            var block = Block(mate, map.Quest, map.Zone, map.MapId, s.Entry);
+            block[Generated.MagActs.PartyApcFlagAt] = 1;
+            W.U16(block, Generated.MagActs.PartyApcNpcAt, (ushort)npc);
+            s.Conn.Send(PlayerDetails.Build(s.Lid, mate.Gid, s.Gid, block));
+            s.Conn.Send(PartnerMade.Build(s.Gid, (ushort)npc, (byte)seat, mate.Lid));
+            lock (s.NpcSeats) s.NpcSeats[(byte)seat] = npc;
+            var t = new byte[0x138 - PartyMember.Size];
+            PartnerSlot(t, 0, npc, who.Name, mc.Level, seat, 2, 1, mate.Lid, (uint)map.Quest);
+            s.Conn.Send(PartyMember.Build(s.Gid, t));
+            s.Conn.Send(RemoteBag.Build(s.Lid, mate.Gid, s.Gid, (byte)mc.Items.Count, MagRows(mc, links)));
+            var weapon = mc.Items[0];
+            s.Conn.Send(RemoteEquipReply(ItemActionReply.Build(s.Lid, s.Gid, mate.Gid, mate.Lid, 0, ActEquip, (byte)(weapon.Code >> 24), 0, (uint)weapon.Id, BagFile.EquipData((uint)weapon.Code)), (uint)weapon.Code));
+            var technics = MagTechnics(s, mate.Gid, mc, links);
+            if (technics != null && TechnicRoom(s, mate.Gid, TechnicOwner.OwnMag)) s.Conn.Send(technics);
+            Log.Info(who.Name + " came into " + map.Name + " beside " + s.Character.Name + " (partner " + npc + ", object " + mate.Lid + ", seat " + seat + ", " + weapon.Name + ")");
+            Melty.Pass("story-partner");
+            return true;
         }
 
         /// <summary>The mag's level as its party slot and character show it: its own (the four stats), within the character tables.</summary>
@@ -2939,7 +3116,18 @@ namespace PsuServer.Servers
         /// The mag's call in a mission block's script (mag_evolution.json party mission_about; added 2026-11-28: 'not beside me'): apc.create with the
         /// game's own partner 42 beside where the owner arrives, then apc.team_into its seat. Null outside missions, or with no mag in the party.
         /// </summary>
-        ZoneFiles.PartnerCall MagCall(Session s)
+        ZoneFiles.PartnerCall MagCall(Session s) => WithScenes(s, PartnerCalls(s));      // a story block's staged scenes play first (LobbyScenes.cs, added 2026-12-23)
+
+        ZoneFiles.PartnerCall PartnerCalls(Session s)
+        {
+            var story = StoryCalls(s);      // a story mission's own partners, after the mag (added 2026-12-23)
+            var mag = MagOnlyCall(s);
+            if (mag == null) return story;
+            mag.Next = story;
+            return mag;
+        }
+
+        ZoneFiles.PartnerCall MagOnlyCall(Session s)
         {
             var c = s.Character;
             if (map.Kind != ZoneFiles.MissionKind || !s.MagInParty || c == null || !Storage.MagFights(c)) return null;
@@ -3136,6 +3324,8 @@ namespace PsuServer.Servers
         /// </summary>
         public void PartnerAsked(Session s, int npc)
         {
+            if (SceneAsked(s, npc)) return;      // someone a staged scene brings in (added 2026-12-23)
+            if (StoryAsked(s, npc)) return;      // a story mission's own partner (added 2026-12-23)
             var c = s.Character;
             if (c == null || npc != MagNpcOf(s) || map.Kind != ZoneFiles.MissionKind || !s.MagInParty || !Storage.MagFights(c))      // her form's partner machine (added 2026-12-22)
             {
@@ -3169,8 +3359,9 @@ namespace PsuServer.Servers
             W.U16(block, Generated.MagActs.PartyApcNpcAt, (ushort)npc);
             s.Conn.Send(PlayerDetails.Build(s.Lid, mag.Gid, s.Gid, block));
             s.Conn.Send(PartnerMade.Build(s.Gid, (ushort)npc, (byte)seat, obj));
+            lock (s.NpcSeats) s.NpcSeats[(byte)seat] = npc;
             var t = new byte[0x138 - PartyMember.Size];
-            MagSlot(t, 0, s, seat, 2, 1, obj);
+            MagSlot(t, 0, s, seat, 2, 1, obj, (uint)map.Quest);
             s.Conn.Send(PartyMember.Build(s.Gid, t));
             SendMagKit(s, mag);
             Log.Info(c.Name + "'s mag " + MagNameOf(s) + " came into " + map.Name + " as the game's partner " + npc + " (form " + c.MagForm + ", object " + obj + ", seat " + seat + ")");
@@ -3284,6 +3475,8 @@ namespace PsuServer.Servers
         {
             if (p.Length < 0x34) return false;
             uint who = R.U32(p, 0x2C);
+            if (who != from.Gid && IsSceneCast(from, who)) return true;      // a staged scene's person: never the player's step (added 2026-12-23)
+            if (who != from.Gid && IsStoryMate(from, who)) return true;      // a story partner's step, stance or swing: never the player's, and nobody else is here to see it (added 2026-12-23)
             if (who == from.Gid || !IsMagPartnerGid(who)) return false;
             Session mag;
             List<Session> to;

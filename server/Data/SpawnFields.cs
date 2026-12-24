@@ -18,7 +18,9 @@ namespace PsuServer.Data
         const int MostKinds = 4, MostLevel = 200;       // the kinds a map can load (82347D48's four slots); 823D2D48's limit
 
         /// <summary>One row of a wave as it plays: the bit its entry holds, the offset, and the level, form and element the enemy ends up with.</summary>
-        public sealed class Line { public int Mask = 1, LevelOffset, Level; public Zones.EnemyForm Form; public int Number; }
+        public sealed class Line { public int Mask = 1, LevelOffset, Level; public Zones.EnemyForm Form; public int Number;
+            /// <summary>The parts it starts with switched on (sheets/enemy_parts.json): off, its weapon is not in its hand.</summary>
+            public int Parts => Form != null && Zones.EnemyParts.TryGetValue(Form.Kind, out int parts) ? parts : 0; }
 
         /// <summary>A saved row's element as its number (1-6, elements.json), 0 for none or a name that isn't one.</summary>
         public static int ElementOf(Dictionary<string, object> row)

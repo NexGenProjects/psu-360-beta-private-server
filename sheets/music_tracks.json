@@ -1013,6 +1013,38 @@
    "on_disc": false,
    "imported_by": "xbox360-full",
    "source": "game_patch.json music-table-rows row 122 (moved table 82709000); request 2026-12-22 'Work on additional things to import': the music the beta's table never names; the .adx is in DATA (the DLC Importer's xbox360-full step)"
+  },
+  {
+   "id": "track-142",
+   "track": 142,
+   "file": "xa_EVENT_COMEDY1.adx",
+   "name": "Event Comedy 1",
+   "on_disc": true,
+   "source": "game_patch.json music-table-rows, 2026-12-23: the beta's own track 98, whose number the AOTI music has"
+  },
+  {
+   "id": "track-143",
+   "track": 143,
+   "file": "xa_EVENT_COMEDY2.adx",
+   "name": "Event Comedy 2",
+   "on_disc": true,
+   "source": "game_patch.json music-table-rows, 2026-12-23: the beta's own track 99, whose number the AOTI music has"
+  },
+  {
+   "id": "track-144",
+   "track": 144,
+   "file": "xa_EVENT_COMEDY3.adx",
+   "name": "Event Comedy 3",
+   "on_disc": true,
+   "source": "game_patch.json music-table-rows, 2026-12-23: the beta's own track 100, whose number the AOTI music has"
+  },
+  {
+   "id": "track-145",
+   "track": 145,
+   "file": "xa_EVENT_COMEDY4.adx",
+   "name": "Event Comedy 4",
+   "on_disc": true,
+   "source": "game_patch.json music-table-rows, 2026-12-23: the beta's own track 101, whose number the AOTI music has"
   }
  ]
 }

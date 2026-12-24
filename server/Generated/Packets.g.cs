@@ -793,6 +793,32 @@ namespace PsuServer.Generated
         public static uint Counter(byte[] p) { return R.U32(p, 0x2C); }
     }
 
+    /// <summary>item-count-ask (0C11 C2S, runtime). Client handler 822F7D78. A mission script's q.seq.get_item_num: how many of the mission's item (its number in the mission's own list) the player holds. Script = the script slot that asks (0x8291CF78 + 4 * slot). The script stops until 0C12 comes; seen 2026-12-23 in The Mask 1 Story's briefing (item 0, the goggles), which hung there</summary>
+    public static class ItemCountAsk
+    {
+        public const byte Category = 0x0C, Sub = 0x11, Channel = 2;
+        public const int Size = 52;
+        public static uint Script(byte[] p) { return R.U32(p, 0x2C); }
+        public static uint Item(byte[] p) { return R.U32(p, 0x30); }
+    }
+
+    /// <summary>item-count (0C12 S2C, static). Client handler 822FDC90. The answer to 0C11: the slot it named and the count (below 0 = the script gets -1 and asks again). Added 2026-12-23</summary>
+    public static class ItemCount
+    {
+        public const byte Category = 0x0C, Sub = 0x12, Channel = 3;
+        public const int Size = 52;
+        public static byte[] Build(ushort lid, uint destGid, uint script, uint count)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(lid));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.U32(p, 0x2C, (uint)(script));
+            W.U32(p, 0x30, (uint)(count));
+            return p;
+        }
+    }
+
     /// <summary>counter-options (0C10 S2C, static). Client handler 82309D50. Tail: the same bytes as 0C06, must be the same size</summary>
     public static class CounterOptions
     {
@@ -871,12 +897,12 @@ namespace PsuServer.Generated
         }
     }
 
-    /// <summary>partner-ask (080C C2S, the 0.6.234 test run). Client handler 8220CA28 (sent by 8220D5E0). A mission script's apc.create asks the server for that partner (online): +0x2C -1, +0x30 the npc id (0x2A = the mag). The game keeps the call waiting in the mission manager's list until 100F answers it. Seen 17:47:56 on 0.6.234.</summary>
+    /// <summary>partner-ask (080C C2S, the 0.6.234 test run). Client handler 8220CA28 (sent by 8220D5E0). A mission script's apc.create asks the server for that partner (online): +0x2C -1, +0x30 the npc id (0x2A = the mag). The game keeps the call waiting in the mission manager's list until 100F answers it. Seen 17:47:56 on 0.6.234. Two bytes only (8220D6DC sth): the two after them are whatever was on the stack, and read as one number with them the asked person was not known (2026-12-23: Laia, 25, came as 1164836889 and the scene waited for ever).</summary>
     public static class PartnerAsk
     {
         public const byte Category = 0x08, Sub = 0x0C, Channel = 2;
         public const int Size = 648;
-        public static uint Npc(byte[] p) { return R.U32(p, 0x30); }
+        public static ushort Npc(byte[] p) { return R.U16(p, 0x30); }
     }
 
     /// <summary>partner-team-ask (1016 C2S, the 0.6.234 test run). Client handler 8220CB28 (sent by 8220D0C8). apc.team_into asks the server to turn the partner's seat on: +0x2C the seat. Seen 17:47:56 on 0.6.234 (seat 5).</summary>
@@ -2387,6 +2413,44 @@ namespace PsuServer.Generated
         }
         public const int BossSize = 12;
         public const int BodySize = 16;
+    }
+
+    /// <summary>work-number-ask (0D04 C2S, static). Client handler 8220C9C8. A script's work number (q.work.partyworknum_get / _set, 822F7460 / 822F74A8, built by 8220C9C8; full-game name work.on_partyworknum_set): +0x3C 3 = party work number (1 account, 2 character work, 4 flag: not used), +0x3D 1 get 2 set, +0x40 the number 0-255, +0x44 the value. The script waits for the answer; none in 450 ticks gives it -1. Used by the casino (casino.json).</summary>
+    public static class WorkNumberAsk
+    {
+        public const byte Category = 0x0D, Sub = 0x04, Channel = 2;
+        public const int Size = 72;
+        public const int NameSize = 16;
+        public static byte[] Name(byte[] p) { return R.Bytes(p, 0x2C, 16); }
+        public static byte Kind(byte[] p) { return R.U8(p, 0x3C); }
+        public static byte Op(byte[] p) { return R.U8(p, 0x3D); }
+        public static byte Spare(byte[] p) { return R.U8(p, 0x3E); }
+        public static ushort Id(byte[] p) { return R.U16(p, 0x40); }
+        public static ushort Spare2(byte[] p) { return R.U16(p, 0x42); }
+        public static uint Value(byte[] p) { return R.U32(p, 0x44); }
+    }
+
+    /// <summary>work-number-answer (0D04 S2C, static). Client handler 82216FD0. The answer to 0D04, same places: +0x44 is what the waiting script gets (8220DB38, 822FEF18). Matched by kind in the order asked.</summary>
+    public static class WorkNumberAnswer
+    {
+        public const byte Category = 0x0D, Sub = 0x04, Channel = 3;
+        public const int Size = 72;
+        public static byte[] Build(ushort lid, uint destGid, byte[] name, byte kind, byte op, byte spare, ushort id, ushort spare2, uint value)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(lid));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.Bytes(p, 0x2C, name, 16);
+            W.U8(p, 0x3C, (byte)(kind));
+            W.U8(p, 0x3D, (byte)(op));
+            W.U8(p, 0x3E, (byte)(spare));
+            W.U16(p, 0x40, (ushort)(id));
+            W.U16(p, 0x42, (ushort)(spare2));
+            W.U32(p, 0x44, (uint)(value));
+            return p;
+        }
+        public const int NameSize = 16;
     }
 
 }

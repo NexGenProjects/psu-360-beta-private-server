@@ -521,6 +521,14 @@
    "value": 1,
    "meaning": "loading pictures (widescreen): AOTI 360's own copy (the beta's 12 layout files and 21 pictures byte for byte, plus options_back_stage07-09 and the 10 ss_02_* pictures of the AOTI maps), shown through the game patch's screens- rows when the server names one (quest root +0x5C); the beta's own copy in DATA/Item Manager backup",
    "source": "request 2026-12-22 'Work on additional things to import' (AOTI 360's loading pictures; ~/psu-work/items/screens/screens.py)"
+  },
+  {
+   "id": "story-clips",
+   "place": "DATA",
+   "file": "xf_ypdEvent.afs",
+   "value": 1,
+   "meaning": "real-time clips at the numbers the game asks for (ga_tbl.nbl's list of 162 names): the beta's own six (its two Episode 1 clips, De Ragan's and Onmagoug's entrance and end) and the story's two flyer clips (The Mask 1, Valley of Suspicion 1); the other numbers are empty and the server never asks for them. The beta's own pack is in E:/PSU backups",
+   "source": "request 2026-12-23 'Can you install the events?' (~/psu-work/lumia/clips/build_pack.py; AOTI 360 entries 4 and 5, byte for byte the full game's 70 and 95)"
   }
  ]
 }

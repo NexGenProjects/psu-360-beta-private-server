@@ -2117,6 +2117,78 @@
    "notes": "Asked each time Select mission opens"
   },
   {
+   "id": "item-count-ask",
+   "server": "game",
+   "dir": "C2S",
+   "cmd": "0C11",
+   "name": "ItemCountAsk",
+   "size": 52,
+   "channel": 2,
+   "fields": [
+    {
+     "name": "Script",
+     "off": 44,
+     "type": "u32",
+     "value": "read"
+    },
+    {
+     "name": "Item",
+     "off": 48,
+     "type": "u32",
+     "value": "read"
+    }
+   ],
+   "client_handler": "822F7D78",
+   "swap": "8221A360",
+   "verified": "runtime",
+   "notes": "A mission script's q.seq.get_item_num: how many of the mission's item (its number in the mission's own list) the player holds. Script = the script slot that asks (0x8291CF78 + 4 * slot). The script stops until 0C12 comes; seen 2026-12-23 in The Mask 1 Story's briefing (item 0, the goggles), which hung there"
+  },
+  {
+   "id": "item-count",
+   "server": "game",
+   "dir": "S2C",
+   "cmd": "0C12",
+   "name": "ItemCount",
+   "size": 52,
+   "channel": 3,
+   "fields": [
+    {
+     "name": "Lid",
+     "off": 8,
+     "type": "u16",
+     "value": "arg"
+    },
+    {
+     "name": "DestType",
+     "off": 28,
+     "type": "u32be",
+     "value": "0x11300"
+    },
+    {
+     "name": "DestGid",
+     "off": 32,
+     "type": "u32",
+     "value": "arg"
+    },
+    {
+     "name": "Script",
+     "off": 44,
+     "type": "u32",
+     "value": "arg"
+    },
+    {
+     "name": "Count",
+     "off": 48,
+     "type": "u32",
+     "value": "arg"
+    }
+   ],
+   "client_handler": "822FDC90",
+   "swap": "8221A360",
+   "verified": "static",
+   "notes": "The answer to 0C11: the slot it named and the count (below 0 = the script gets -1 and asks again). Added 2026-12-23"
+  },
+  {
    "id": "counter-options",
    "server": "game",
    "dir": "S2C",
@@ -2326,14 +2398,14 @@
     {
      "name": "Npc",
      "off": 48,
-     "type": "u32",
+     "type": "u16",
      "value": "read"
     }
    ],
    "client_handler": "8220CA28 (sent by 8220D5E0)",
    "swap": "none",
    "verified": "the 0.6.234 test run",
-   "notes": "A mission script's apc.create asks the server for that partner (online): +0x2C -1, +0x30 the npc id (0x2A = the mag). The game keeps the call waiting in the mission manager's list until 100F answers it. Seen 17:47:56 on 0.6.234."
+   "notes": "A mission script's apc.create asks the server for that partner (online): +0x2C -1, +0x30 the npc id (0x2A = the mag). The game keeps the call waiting in the mission manager's list until 100F answers it. Seen 17:47:56 on 0.6.234. Two bytes only (8220D6DC sth): the two after them are whatever was on the stack, and read as one number with them the asked person was not known (2026-12-23: Laia, 25, came as 1164836889 and the scene waited for ever)."
   },
   {
    "id": "partner-team-ask",
@@ -6597,6 +6669,140 @@
    "swap": "8220E590",
    "verified": "decomp",
    "notes": "Dulk Fakis's second form (boss table rows 8 and 9), its only message. Body from +0x38, 0x10 bytes big-endian (the receive swap turns only the header round): u32 0, u16 kind (5), u16 step (0-0x3E: 1-0x12 on the ground, 0x14-0x19 the chase, 0x1E-0x2C turned away, 0x2E the tail, 0x2F the return, 0x30-0x33 mode changes, 0x3E a pause), u32 the target's player number (-1 none), u8 the step's seconds, u8 the cooldown's seconds, u16 extra (degrees of a turn, length of a dash, angle of the return). added 2026-12-23; the offline TBossDulkFakis2Server's builder 823C0DF8, sent by 823C0FD0; client handler 821726A8 (boss vt+0x80 821530E8 -> 821546A0 -> 821537B0)"
+  },
+  {
+   "id": "work-number-ask",
+   "server": "game",
+   "dir": "C2S",
+   "cmd": "0D04",
+   "name": "WorkNumberAsk",
+   "size": 72,
+   "channel": 2,
+   "fields": [
+    {
+     "name": "Name",
+     "off": 44,
+     "type": "bytes",
+     "value": "read",
+     "len": 16
+    },
+    {
+     "name": "Kind",
+     "off": 60,
+     "type": "u8",
+     "value": "read"
+    },
+    {
+     "name": "Op",
+     "off": 61,
+     "type": "u8",
+     "value": "read"
+    },
+    {
+     "name": "Spare",
+     "off": 62,
+     "type": "u8",
+     "value": "read"
+    },
+    {
+     "name": "Id",
+     "off": 64,
+     "type": "u16",
+     "value": "read"
+    },
+    {
+     "name": "Spare2",
+     "off": 66,
+     "type": "u16",
+     "value": "read"
+    },
+    {
+     "name": "Value",
+     "off": 68,
+     "type": "u32",
+     "value": "read"
+    }
+   ],
+   "client_handler": "8220C9C8",
+   "swap": "82216E98",
+   "verified": "static",
+   "notes": "A script's work number (q.work.partyworknum_get / _set, 822F7460 / 822F74A8, built by 8220C9C8; full-game name work.on_partyworknum_set): +0x3C 3 = party work number (1 account, 2 character work, 4 flag: not used), +0x3D 1 get 2 set, +0x40 the number 0-255, +0x44 the value. The script waits for the answer; none in 450 ticks gives it -1. Used by the casino (casino.json)."
+  },
+  {
+   "id": "work-number-answer",
+   "server": "game",
+   "dir": "S2C",
+   "cmd": "0D04",
+   "name": "WorkNumberAnswer",
+   "size": 72,
+   "channel": 3,
+   "fields": [
+    {
+     "name": "Lid",
+     "off": 8,
+     "type": "u16",
+     "value": "arg"
+    },
+    {
+     "name": "DestType",
+     "off": 28,
+     "type": "u32be",
+     "value": "0x11300"
+    },
+    {
+     "name": "DestGid",
+     "off": 32,
+     "type": "u32",
+     "value": "arg"
+    },
+    {
+     "name": "Name",
+     "off": 44,
+     "type": "bytes",
+     "value": "arg",
+     "len": 16
+    },
+    {
+     "name": "Kind",
+     "off": 60,
+     "type": "u8",
+     "value": "arg"
+    },
+    {
+     "name": "Op",
+     "off": 61,
+     "type": "u8",
+     "value": "arg"
+    },
+    {
+     "name": "Spare",
+     "off": 62,
+     "type": "u8",
+     "value": "arg"
+    },
+    {
+     "name": "Id",
+     "off": 64,
+     "type": "u16",
+     "value": "arg"
+    },
+    {
+     "name": "Spare2",
+     "off": 66,
+     "type": "u16",
+     "value": "arg"
+    },
+    {
+     "name": "Value",
+     "off": 68,
+     "type": "u32",
+     "value": "arg"
+    }
+   ],
+   "client_handler": "82216FD0",
+   "swap": "82216E98",
+   "verified": "static",
+   "notes": "The answer to 0D04, same places: +0x44 is what the waiting script gets (8220DB38, 822FEF18). Matched by kind in the order asked."
   }
  ]
 }

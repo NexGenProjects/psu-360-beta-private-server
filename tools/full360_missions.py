@@ -20,7 +20,7 @@ AREA_MUSIC = {'sf': 55, 'mf': 55, 'sr': 63, 'sn': 62, 'sb': 61, 'sc': 54, 'sp': 
 # boss arenas by arena map in vw_Boss_Appear_End_Event, 66 when the arena is not listed)
 INFECTED = {'sn': {1: 19}, 'sp': {1: 20, 2: 20}, 'mf': {1: 20, 2: 20}, 'sf': {1: 20, 2: 20}, 'sk': {1: 21, 2: 21}, 'si': {1: 20, 2: 20},
             'st': {1: 21}, 'sm': {1: 20, 2: 20}, 'sv': {1: 20, 2: 20}, 'sd': {1: 21, 2: 21}, 'sr': {1: 64}}
-BOSS_MUSIC = {'bs0100': 67, 'bs0200': 69, 'bs0210': 69, 'bs0300': 71, 'bs0400': 68, 'bs0500': 72, 'bs0600': 70, 'bs0700': 73, 'bs0701': 73, 'bs0800': 74}
+BOSS_MUSIC = {'bs0100': 67, 'bs0110': 67, 'bs0200': 69, 'bs0210': 69, 'bs0300': 71, 'bs0400': 68, 'bs0500': 72, 'bs0600': 70, 'bs0700': 73, 'bs0701': 73, 'bs0800': 74}
 # the AOTI add-on's own maps and its music (added 2026-12-22: play_bgm tracks 122-141, game_patch.json music-table-*): Habirao F.D. (mc, its banks
 # habirao/kinoko) xa_AREA_NEUDAIZ_FOREST; the worm cave arena bs1100 (ob_uxx_bso_mwcave) xa_BOSS_WARM; bs1400 (Electronic Brain) xa_BOSS_MOTHER;
 # its other arenas its boss theme xa_ZACOBOSS2 (the beta's xa_BOSS_ZACO2 is 66). Paracabana Coast (sn80xx) takes xa_AREA_SEA (99) by hand in MongoDB.

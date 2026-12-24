@@ -1,6 +1,6 @@
 {
   "sheet": "bag_palette",
-  "about": "Items taken out of the mag or bought in a shop don't go onto the palette by themselves (creator 2026-11-27: 'for weapons when players are taking them out of mags or shops weapons, armor and medicine should not be auto equiped'). The game's bag add (8224B360) links a new medicine (item type 3, 0x0C, 0x11: 823DEBA8) to the item palette when that medicine's code is already on it (823DD230), setting the item's +0x23; seen 0.6.214 (palette-Mams.log 07:36:38: the Monomate 74F2 and Dimate 7504 taken out came in marked 01). Weapons and armor are never marked by the game or the server on arrival. The patch sends two calls of the bag add through code that clears +0x23 afterwards: the shop's bought item (8223A268, always) and a server-given item (0106 action 0xB, 82237888) only when the message's Slot byte (+0x34, unused by 0xB, must stay at most 0x3B for 82236D90) is no_palette_slot, which the server sets for mag take-outs (Lobby.MagTake). Mission rewards, a sold stack's rest and bag put-backs keep the game's own way. The bag load (8222CC38) keeps linking, so a medicine put on the palette by the player stays there. tools/bag_patch.py builds the rows; the server also drops a new medicine's code from the saved palette (BagFile.DropFromPalette) so the next room load doesn't link it either. Weapons: the server marks a new bought or mag item OffPalette (BagItem, saved as offPalette), and BagFile.FillPalette (which fills empty rows with the bag's other weapons at every bag, creator 2026-11-19) passes it over until the player puts it on (0109 or 0105 action 4 clears the mark).",
+  "about": "Items taken out of the mag or bought in a shop don't go onto the palette by themselves (creator 2026-11-27: 'for weapons when players are taking them out of mags or shops weapons, armor and medicine should not be auto equiped'). The game's bag add (8224B360) links a new medicine (item type 3, 0x0C, 0x11: 823DEBA8) to the item palette when that medicine's code is already on it (823DD230), setting the item's +0x23; seen 0.6.214 (palette-Mams.log 07:36:38: the Monomate 74F2 and Dimate 7504 taken out came in marked 01). Weapons and armor are never marked by the game or the server on arrival. The patch sends two calls of the bag add through code that clears +0x23 afterwards: the shop's bought item (8223A268, always) and a server-given item (0106 action 0xB, 82237888) only when the message's Slot byte (+0x34, unused by 0xB, must stay at most 0x3B for 82236D90) is no_palette_slot, which the server sets for mag take-outs (Lobby.MagTake). Mission rewards, a sold stack's rest and bag put-backs keep the game's own way. The bag load (8222CC38) keeps linking, so a medicine put on the palette by the player stays there. tools/bag_patch.py builds the rows; the server also drops a new medicine's code from the saved palette (BagFile.DropFromPalette) so the next room load doesn't link it either. Weapons: the server marks a new bought or mag item OffPalette (BagItem, saved as offPalette), and BagFile.FillPalette (which fills empty rows with the bag's other weapons at every bag, creator 2026-11-19) passes it over until the player puts it on (0109 or 0105 action 4 clears the mark). Added 2026-12-23, the goggles: every character holds one pair (the fixed_ rows), always on the same row of the item palette; the server puts them back into any palette saved without them and never lets them be sold, dropped, stored, fed or used up, and the game itself writes them into that row whenever its palette menu saves (the save_point row). fixed_on 0 = no goggles and no game change, as before.",
   "columns": [
     "id",
     "value",
@@ -49,6 +49,36 @@
       "value": 1,
       "meaning": "The Slot value the server sends with a mag take-out so the item stays off the palette",
       "source": "any value 1 .. 0x3B; 0 is what every other server-given item sends"
+    },
+    {
+      "id": "fixed_on",
+      "value": 1,
+      "meaning": "1: every character has the fixed item, always on the palette. 0: off, as before 0.6.388",
+      "source": "user 2026-12-23: 'You need to setup goggles in our inventory now. They are equiped always by default in the palette and CAN NEVER BE REMOVED from the palette' / never sold either"
+    },
+    {
+      "id": "fixed_item",
+      "value": "11010000",
+      "meaning": "The fixed item: Goggles",
+      "source": "821C7910 kind 0x11 -> 821DD1B0: second byte 1, third byte 0 -> 821E1AC0 builds TItemToolGoggle; valid by 823DE988; ItemGeneralText group 35 'Goggles', 'Sonar'"
+    },
+    {
+      "id": "fixed_name",
+      "value": "Goggles",
+      "meaning": "The fixed item's name in the bag",
+      "source": "ga_Text_AE.nbl ItemGeneralText_AE.bin group 35 line 0"
+    },
+    {
+      "id": "fixed_row",
+      "value": 6,
+      "meaning": "Its row on the item palette, 1-6 (the last, so the medicines keep the first five)",
+      "source": "our choice; the palette takes item kinds 3, 0x0C and 0x11 (823DEBA8)"
+    },
+    {
+      "id": "save_point",
+      "value": "0x8222D008",
+      "meaning": "The palette menu's save starts here (or r31,r6,r6: r6 = its six item codes); it goes through code that writes the fixed item into its row first, so it can't be taken off in the menu",
+      "source": "82280FA0 calls 8222CFF0(player, right, left, items); 8224BB10 stores them on the palette and 0109 sends them"
     }
   ]
 }

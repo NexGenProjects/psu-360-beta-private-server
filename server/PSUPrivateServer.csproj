@@ -22,5 +22,6 @@
     <Compile Include="..\viewer\Archive.cs" Link="Shared\Archive.cs" />
     <Compile Include="..\viewer\BlowfishTables.cs" Link="Shared\BlowfishTables.cs" />
     <Compile Include="..\dlcimporter\PrsPack.cs" Link="Shared\PrsPack.cs" />
+    <EmbeddedResource Include="Data\StoryScripts.gz" LogicalName="StoryScripts.gz" />      <!-- the AOTI story's staged scenes (convert_scenes.py, an offline tool that is not in the project, added 2026-12-23) -->
   </ItemGroup>
 </Project>

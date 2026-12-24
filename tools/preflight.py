@@ -187,8 +187,8 @@ if os.path.exists(os.path.join(SHEETS, 'zones.json')):
     for r in lobj['rows']:
         if r['place'] not in places:
             problems.append('lobby_objects / %s / place: "%s" is not a zones row' % (r['id'], r['place']))
-        if r['type'] not in (4, 18, 40, 53, 56, 62) or len(r['params']) % 2 or not re.fullmatch('[0-9a-f]*', r['params']):
-            problems.append('lobby_objects / %s: type 4, 18, 40, 53, 56 or 62 and params as hex' % r['id'])
+        if r['type'] not in (4, 9, 18, 40, 53, 56, 62) or len(r['params']) % 2 or not re.fullmatch('[0-9a-f]*', r['params']):
+            problems.append('lobby_objects / %s: type 4, 9 (the casino), 18, 40, 53, 56 or 62 and params as hex' % r['id'])
     lifts = load('lifts.json')      # the Colony's floor lift (added 2026-12-21)
     check_columns(lifts, 'lifts')
     if not 0 <= lifts['entry'] <= 255 or any(o['entry'] == lifts['entry'] for o in objects['rows']):
@@ -445,7 +445,9 @@ if os.path.exists(pe):
     try:
         for k, want in bag_patch.original_words(bpv).items():
             if word(int(bpv[k], 16)) != want:
-                problems.append('bag_palette / %s: the game has %08X there, not bl %s' % (k, word(int(bpv[k], 16)), bpv['bag_add']))
+                problems.append('bag_palette / %s: the game has %08X there, not %08X' % (k, word(int(bpv[k], 16)), want))
+        if bpv['fixed_on'] and (not 1 <= bpv['fixed_row'] <= 6 or int(bpv['fixed_item'], 16) >> 24 not in (3, 0x0C, 0x11)):
+            problems.append('bag_palette / fixed_item, fixed_row: the item palette has rows 1-6 and takes item kinds 03, 0C and 11 only')
         code = int(bpv['code_address'], 16)
         if any(word(a) for a in range(code, code + bag_patch.SIZE, 4)):
             problems.append('bag_palette / code_address: not free in the game')
@@ -573,6 +575,38 @@ element_names = {e['id'] for e in load('elements.json')['rows']}
 for r in enemy_forms['rows']:
     if set(r['skins']) - element_names - {'none'} or r['element'] not in element_names | {'none'} or not 1 <= r['from'] <= r['to'] <= 200:
         problems.append('enemy_forms / %s: a skin, element or level that is not one' % r['id'])
+enemy_parts = load('enemy_parts.json')
+check_columns(enemy_parts, 'enemy_parts')
+if len({r['kind'] for r in enemy_parts['rows']}) != len(enemy_parts['rows']):
+    problems.append('enemy_parts: a kind twice')
+for r in enemy_parts['rows']:
+    if set(r['parts']) - {1, 2, 3, 4} or r['kind'] not in {f['kind'] for f in enemy_forms['rows']}:
+        problems.append('enemy_parts / %s: parts are 1 to 4 (0 makes the entry a leader), its kind one of enemy_forms' % r['id'])
+# the casino (sheets/casino.json, added 2026-12-23)
+casino = load('casino.json')
+check_columns(casino, 'casino')
+cas = lambda k: [r for r in casino['rows'] if r['kind'] == k]
+if [r['number'] for r in cas('symbol')] != list(range(8)):
+    problems.append('casino: 8 slot symbols, numbered 0 to 7 (the script packs each in 3 bits)')
+if [len(r['stops']) for r in cas('reel')] != [21, 21, 21] or any(x not in range(8) for r in cas('reel') for x in r['stops']):
+    problems.append('casino: 3 reels of 21 stops, each a symbol 0 to 7')
+for odds in ('chance', 'chance_fever'):
+    if 3 * sum(r[odds] for r in cas('symbol')) >= 100000:
+        problems.append('casino / symbols / %s: three coins would win more often than always' % odds)
+if [r['number'] for r in cas('square')] != list(range(42)) or any(not r['spots'] or set(r['wins']) - set(range(37)) for r in cas('square')):
+    problems.append('casino: 42 roulette squares numbered 0 to 41, each with a spot and the numbers it wins on')
+if [r['number'] for r in cas('prize')] != list(range(len(cas('prize')))) or any(len(r['label']) > 30 or r['price'] < 1 for r in cas('prize')):
+    problems.append('casino: prizes numbered from 0, a price of 1 or more, a label of at most 30 characters')
+if len({r['group'] for r in cas('prize')}) > 6:
+    problems.append('casino: at most 6 kinds of prize (the window takes 8 choices)')
+objects_by_id = {r['id']: r for r in load('lobby_objects.json')['rows']}
+for r in cas('person'):
+    if not objects_by_id.get(r['object'], {}).get('lines'):
+        problems.append('casino / %s: no person who talks in lobby_objects.json' % r['id'])
+for r in cas('machine'):
+    o = objects_by_id.get('casino-machine-%d' % r['number'])
+    if r['area'] and (not o or int(o['params'][0x30:0x34], 16) != r['area'] or o['type'] != 9):
+        problems.append('casino / %s: no area %d in lobby_objects.json' % (r['id'], r['area']))
 for r in enemies['rows']:
     forms = [f for f in enemy_forms['rows'] if f['row'] == r['row']]
     if not forms or r['kind'] not in {f['kind'] for f in forms}:
@@ -1714,6 +1748,21 @@ for c in se.get('calendar', []):
     a, b = _ld_day(c.get('from')), _ld_day(c.get('to'))
     if a is None or b is None or a > b or c.get('season') not in _se_ids:
         problems.append('season_enemies / calendar %s..%s: MM-DD from and to in one year, from not after to, and a season of the sheet' % (c.get('from'), c.get('to')))
+
+# story partners (added 2026-12-23): people the game has a partner for (1-35), at most one a seat, every row's people described
+sp = load('story_partners.json')
+check_columns(sp, 'story_partners')
+_sp_who = {w['npc'] for w in sp['people']}
+if len(sp['seats']) != 2 or not set(sp['seats']) <= {1, 2, 3, 4} or len(set(sp['seats'])) != 2:
+    problems.append('story_partners / seats: two different seats of 1-4 (0 is the player, 5 the mag)')
+for w in sp['people']:
+    if not 1 <= w['npc'] <= 35 or len(w['body']) != 8 or len(w['parts']) != 6 or len(w['face']) != 24 or len(w['weapon']) != 8 or len(w['links']) not in (0, 16):
+        problems.append('story_partners / people %s: npc 1-35, body 8, parts 6, face 24, weapon 8, links 0 or 16 hex digits' % w.get('npc'))
+for r in sp['rows']:
+    if not 1 <= len(r['npcs']) <= 2 or len(set(r['npcs'])) != len(r['npcs']) or not set(r['npcs']) <= _sp_who or r['block'] < 1:
+        problems.append('story_partners / %s: one or two different people of the sheet, block 1 up' % r['id'])
+if len({(r['mission'], r['block']) for r in sp['rows']}) != len(sp['rows']):
+    problems.append('story_partners: two rows for one block')
 
 # how the server passes messages on (0.6.166): every rule filled with a whole number above 0
 nr = load('net_rules.json')

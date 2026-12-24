@@ -47,6 +47,11 @@ namespace MissionImporter
         /// <summary>OneAtATime: one enemy out at a time, the next once the last falls (saved as sequencing). Waves: each row of the list is its own wave, all of it at
         /// once, the next row once every enemy of the last is down (saved as waveSequencing and one wave a row, as Akari's Debug editor saves it).</summary>
         [Browsable(false)] public SequencingMode SequenceMode { get; set; }
+        /// <summary>The map flags this group raises as its last enemy falls and waits for before it comes out (raisesFlag, waitsFlag; 0: none). Set by the story missions; kept as they are on a save (added 2026-12-23).</summary>
+        [Browsable(false)] public int RaisesFlag { get; set; }
+        [Browsable(false)] public int WaitsFlag { get; set; }
+        /// <summary>What else Sega's story missions say about it (MissionData.StoryKeys), as JSON; kept as it is on a save (added 2026-12-24).</summary>
+        [Browsable(false)] public string StoryFlags { get; set; } = "";
         /// <summary>The map's words for it: "one at a time", "N waves", or nothing.</summary>
         [Browsable(false)] public string SequenceLabel => !Sequencing ? "" : SequenceMode == SequencingMode.Waves ? ", " + Waves.Count + (Waves.Count == 1 ? " wave" : " waves") : ", one at a time";
         /// <summary>The rows as waves: one a row, a row marked With in the wave of the row above (added 2026-12-23).</summary>
@@ -73,6 +78,8 @@ namespace MissionImporter
         [Category("Box"), Description("Its number in the block (768-1023, each different). Given by itself.")] public int Slot { get; set; } = 768;
         /// <summary>When the game shows it (32 = at once; the nest's reward boxes 243 = once De Ragan falls). The server's own boxes keep theirs.</summary>
         [Browsable(false)] public int ShowFlag { get; set; } = 32;
+        /// <summary>What else Sega's story missions say about it (MissionData.StoryKeys), as JSON; kept as it is on a save (added 2026-12-24).</summary>
+        [Browsable(false)] public string StoryFlags { get; set; } = "";
         public override string Label => "Box " + Id + " (" + MissionData.BoxModelName(Model) + ")";
     }
     public sealed class DoorSpot : Placed
@@ -88,6 +95,10 @@ namespace MissionImporter
         [Category("Door"), Description("warp only: how close a player steps to use it.")] public float Radius { get; set; } = 20;
         [Category("Door"), Description("end and next: the id of an enemy group in this block, or boss for the boss of its arena. Left empty, the way out is there from the start. With a group, the way out appears only once that group is defeated: a yellow pad comes out where the group stands, and stepping on it finishes the mission or leads on. door: with a group, the door stays shut until that group is defeated.")]
         public string AfterFight { get; set; } = "";
+        /// <summary>A next door that takes the players along by itself this many frames (30 a second) after its fight (goesOn; 0: they walk). Set by the story missions; kept on a save (added 2026-12-23).</summary>
+        [Browsable(false)] public int GoesOn { get; set; }
+        /// <summary>What else Sega's story missions say about it (MissionData.StoryKeys), as JSON; kept as it is on a save (added 2026-12-24).</summary>
+        [Browsable(false)] public string StoryFlags { get; set; } = "";
         [Category("Door"), Description("door only: -1 opens for anyone; 0-12: stays shut (red) until a player has the key of that number in this block (place it with Key).")] public int OpensWithKey { get; set; } = -1;
         public override string Label => (Kind == "warp" ? "Warp " : Kind == "door" ? "Door " : "Exit (" + Kind + ") ") + Id + ((Kind == "end" || Kind == "next") && !string.IsNullOrEmpty(AfterFight) ? " (after " + AfterFight + ")" : "");
     }
@@ -563,6 +574,9 @@ namespace MissionImporter
         const string Missions = "Missions";
         /// <summary>A mission's other layouts (server/Data/MissionLayouts.cs), added 2026-12-23.</summary>
         const string LayoutList = " - Layouts";
+        static readonly string[] GroupKeys = { "endsFlag" }, DoorKeys = { "afterFlags", "waitsFlag", "raisesFlag" }, BoxKeys = { "raisesFlag", "waitsFlag", "breakableAt", "alsoFlags" };
+        static string KeptOf(Dictionary<string, object> row, string[] keys) { var kept = keys.Where(row.ContainsKey).ToDictionary(k => k, k => row[k]); return kept.Count == 0 ? "" : js.Serialize(kept); }
+        static object WithKept(Dictionary<string, object> row, string kept) { if (!string.IsNullOrEmpty(kept)) foreach (var kv in (Dictionary<string, object>)js.DeserializeObject(kept)) row[kv.Key] = Plain(kv.Value); return row; }
         static object Plain(object o) => o is Dictionary<string, object> d ? d.ToDictionary(k => k.Key, k => Plain(k.Value)) : o is object[] a ? a.Select(Plain).ToList() : o is decimal n ? (double)n : o;
         public static List<Mission> LoadImported()
         {
@@ -595,14 +609,15 @@ namespace MissionImporter
                     foreach (var e in db.All(x.Name + " - Enemies"))
                     {
                         var g = new EnemyGroup { Id = S(e, "_id"), Block = In(e, "block", 1), X = Fl(e, "x"), Y = Fl(e, "y"), Z = Fl(e, "z"), Facing = Fl(e, "facing"), Locked = Bo(e, "locked"), Wake = Fl(e, "wake", 200), Walk = Fl(e, "walk", 200), FromBox = S(e, "fromBox"), Sequencing = Bo(e, "waveSequencing") || S(e, "sequencing").Equals("True", StringComparison.OrdinalIgnoreCase),
-                            SequenceMode = Bo(e, "waveSequencing") ? SequencingMode.Waves : SequencingMode.OneAtATime };
+                            SequenceMode = Bo(e, "waveSequencing") ? SequencingMode.Waves : SequencingMode.OneAtATime,
+                            RaisesFlag = In(e, "raisesFlag"), WaitsFlag = In(e, "waitsFlag"), StoryFlags = KeptOf(e, GroupKeys) };
                         g.Enemies = Lst(e, "enemies").Select(KindOf).ToList();
                         x.Enemies.Add(g);
                     }
                     foreach (var d in db.All(x.Name + " - Doors"))
                         x.Doors.Add(new DoorSpot { Id = S(d, "_id"), Block = In(d, "block", 1), Kind = S(d, "kind"), X = Fl(d, "x"), Y = Fl(d, "y"), Z = Fl(d, "z"), Facing = Fl(d, "facing"), Locked = Bo(d, "locked"), Model = In(d, "model"),
                             ArriveX = Fl(d, "arriveX"), ArriveY = Fl(d, "arriveY"), ArriveZ = Fl(d, "arriveZ"), ArriveFacing = Fl(d, "arriveFacing"), Radius = Fl(d, "radius", 20),
-                            OpensWithKey = DoorKey(d), AfterFight = S(d, "afterFight") });
+                            OpensWithKey = DoorKey(d), AfterFight = S(d, "afterFight"), GoesOn = In(d, "goesOn"), StoryFlags = KeptOf(d, DoorKeys) });
                     foreach (var k in Lst(m, "keys"))
                         x.Keys.Add(new KeySpot { Id = S(k, "id"), Block = In(k, "block", 1), X = Fl(k, "x"), Y = Fl(k, "y"), Z = Fl(k, "z"), Facing = Fl(k, "facing"), Locked = Bo(k, "locked"), Number = In(k, "kind"),
                             Appears = S(k, "appears") == "start" ? KeyAppears.FromTheStart : S(k, "appears") == "box" ? KeyAppears.WhenItsBoxBreaks : KeyAppears.WhenItsFightIsDefeated,
@@ -627,7 +642,7 @@ namespace MissionImporter
                         string place = S(b, "place");
                         int block = int.TryParse(place.Substring(place.LastIndexOf('-') + 1), out int n) ? n : 1;
                         x.Boxes.Add(new BoxSpot { Id = S(b, "_id"), Block = block, X = Fl(b, "x"), Y = Fl(b, "y"), Z = Fl(b, "z"), Facing = Fl(b, "facing"), Locked = Bo(b, "locked"), Model = In(b, "model"), Hits = In(b, "hits", 1),
-                            DropTable = In(b, "dropTable"), DropType = In(b, "dropType"), Slot = In(b, "id", 768), ShowFlag = In(b, "showFlag", 32) });
+                            DropTable = In(b, "dropTable"), DropType = In(b, "dropType"), Slot = In(b, "id", 768), ShowFlag = In(b, "showFlag", 32), StoryFlags = KeptOf(b, BoxKeys) });
                     }
                     foreach (var d in Lst(m, "drops"))
                         x.Drops.Add(new DropRow { Kind = S(d, "kind"), From = S(d, "from"), Item = S(d, "item"), Name = S(d, "name"), Percent = Fl(d, "percent"), Amount = In(d, "amount", 1), AmountMax = In(d, "amountMax", 0), Rank = S(d, "rank"),
@@ -740,7 +755,7 @@ namespace MissionImporter
                 if (Counters.Any(c => c.Number == m.NewCounter.Number)) p.Add("Counter " + m.NewCounter.Number + " is already one of the server's counters: pick another number for the new one.");
                 if (!Lobbies.Any(l => l.Id == m.NewCounter.Place)) p.Add("The new counter's place \"" + m.NewCounter.Place + "\" is not a lobby.");
             }
-            else if (!Counters.Any(c => c.Number == m.Counter) && !others.Any(o => o.Name != m.Name && o.Enabled && o.NewCounter.Use && o.NewCounter.Number == m.Counter))      // or another mission's own counter (added 2026-12-19)
+            else if (!(m.Counter == 20 && m.GuardiansList != MissionCategory.None) && !Counters.Any(c => c.Number == m.Counter) && !others.Any(o => o.Name != m.Name && o.Enabled && o.NewCounter.Use && o.NewCounter.Number == m.Counter))      // or another mission's own counter (added 2026-12-19); 20: the GUARDIANS counter, whose own missions are its Story, Event or Trade-in lists (added 2026-12-23)
                 p.Add("Counter " + m.Counter + " is not one of the server's mission counters.");
             if (!Lobbies.Any(l => l.Id == m.FinishTo)) p.Add("Finish lobby \"" + m.FinishTo + "\" is not a lobby.");
             if (!Lobbies.Any(l => l.Id == m.CancelTo)) p.Add("Cancel lobby \"" + m.CancelTo + "\" is not a lobby.");
@@ -819,14 +834,14 @@ namespace MissionImporter
                 }
                 Fill(m.Name + " - Blocks", m.Blocks.Select((b, i) => (object)D("_id", "block-" + (i + 1), "block", i + 1, "map", b.Map, "title", b.Title, "music", b.Music,
                     "x", b.X, "y", b.Y, "z", b.Z, "facing", b.Facing, "spawnLocked", b.SpawnLocked, "spawnFrom", b.SpawnFrom)).ToList());
-                Fill(m.Name + " - Enemies", m.Enemies.Select(g => (object)D("_id", g.Id, "block", g.Block, "x", g.X, "y", g.Y, "z", g.Z, "facing", g.Facing, "locked", g.Locked, "wake", g.Wake, "walk", g.Walk, "fromBox", g.FromBox ?? "",
-                    "sequencing", g.Sequencing && g.SequenceMode == SequencingMode.OneAtATime, "waveSequencing", g.Sequencing && g.SequenceMode == SequencingMode.Waves,
+                Fill(m.Name + " - Enemies", m.Enemies.Select(g => WithKept(D("_id", g.Id, "block", g.Block, "x", g.X, "y", g.Y, "z", g.Z, "facing", g.Facing, "locked", g.Locked, "wake", g.Wake, "walk", g.Walk, "fromBox", g.FromBox ?? "",
+                    "sequencing", g.Sequencing && g.SequenceMode == SequencingMode.OneAtATime, "waveSequencing", g.Sequencing && g.SequenceMode == SequencingMode.Waves, "raisesFlag", g.RaisesFlag, "waitsFlag", g.WaitsFlag,
                     "enemies", g.Enemies.Select(KindDoc).ToList(),
                     "waves", (g.Sequencing && g.SequenceMode == SequencingMode.Waves
                         ? g.Waves.Select(w => (object)D("enemies", w.Select(KindDoc).ToList()))
-                        : new[] { (object)D("enemies", g.Enemies.Select(KindDoc).ToList()) }).ToList())).ToList());
-                Fill(m.Name + " - Doors", m.Doors.Select(d => (object)D("_id", d.Id, "block", d.Block, "kind", d.Kind, "x", d.X, "y", d.Y, "z", d.Z, "facing", d.Facing, "locked", d.Locked, "model", d.Model,
-                    "arriveX", d.ArriveX, "arriveY", d.ArriveY, "arriveZ", d.ArriveZ, "arriveFacing", d.ArriveFacing, "radius", d.Radius, "key", d.OpensWithKey == -1 ? 255 : d.OpensWithKey, "afterFight", d.Kind == "end" || d.Kind == "door" ? d.AfterFight ?? "" : "")).ToList());      // door: shut until that group is down (added 2026-12-21)
+                        : new[] { (object)D("enemies", g.Enemies.Select(KindDoc).ToList()) }).ToList()), g.StoryFlags)).ToList());
+                Fill(m.Name + " - Doors", m.Doors.Select(d => WithKept(D("_id", d.Id, "block", d.Block, "kind", d.Kind, "x", d.X, "y", d.Y, "z", d.Z, "facing", d.Facing, "locked", d.Locked, "model", d.Model,
+                    "arriveX", d.ArriveX, "arriveY", d.ArriveY, "arriveZ", d.ArriveZ, "arriveFacing", d.ArriveFacing, "radius", d.Radius, "key", d.OpensWithKey == -1 ? 255 : d.OpensWithKey, "afterFight", d.Kind == "end" || d.Kind == "door" || d.Kind == "next" ? d.AfterFight ?? "" : "", "goesOn", d.GoesOn), d.StoryFlags)).ToList());      // door: shut until that group is down (added 2026-12-21)
                 Fill(m.Name + LayoutList, string.IsNullOrEmpty(m.Layouts) ? new List<object>() : ((object[])js.DeserializeObject(m.Layouts)).Select(Plain).ToList());
                 Fill(m.Name + " - Rewards", m.Rewards.Select((r, i) => (object)D("_id", r.Rank + "-" + i, "rank", r.Rank, "item", r.Item.ToLowerInvariant(), "name", r.Name)).ToList());
                 // the server's own boxes list, kept once as it was before the first save over it, for Restore server's original
@@ -843,8 +858,8 @@ namespace MissionImporter
                         if (before.Count > 0) db.Insert(LevelsBackup(m.Name), before);
                     }
                 boxes.DropCollection(m.Name);
-                var boxRows = m.Boxes.Select(b => (object)D("_id", b.Id, "block", b.Block, "place", slug + "-" + b.Block, "x", b.X, "y", b.Y, "z", b.Z, "facing", b.Facing, "locked", b.Locked, "model", b.Model,
-                    "modelName", BoxModelName(b.Model), "hits", b.Hits, "dropTable", b.DropTable, "dropType", b.DropType, "showFlag", b.ShowFlag, "id", b.Slot)).ToList();
+                var boxRows = m.Boxes.Select(b => WithKept(D("_id", b.Id, "block", b.Block, "place", slug + "-" + b.Block, "x", b.X, "y", b.Y, "z", b.Z, "facing", b.Facing, "locked", b.Locked, "model", b.Model,
+                    "modelName", BoxModelName(b.Model), "hits", b.Hits, "dropTable", b.DropTable, "dropType", b.DropType, "showFlag", b.ShowFlag, "id", b.Slot), b.StoryFlags)).ToList();
                 if (boxRows.Count > 0) boxes.Insert(m.Name, boxRows);
                 foreach (var r in ranks)
                 {

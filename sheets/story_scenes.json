@@ -1,6 +1,6 @@
 {
  "sheet": "story_scenes",
- "about": "The full game's story scenes the server can play in the story missions (tools/full360_scenes.py, added 2026-12-21). Empty: story mode's scenes stay out of online play (2026-12-21); tools/full360_scenes.py --story-mode fills it. One row = one scene in one mission place (a block, <mission slug>-<block>), played in row order when a player arrives there. kind movie: movie.play_prm(movie, fade) (a gm_*.sfd the beta's movie table at 82726388 lists; the full game's movies are in CDPSU0/1.AFS after the DLC Importer) with lines shown from..to seconds (movie.text_prm_delay); the controls are off and the screen fades back after. kind chat: mes.cut_in_chat, the player saying the line (b, c: the full game's two numbers).",
+ "about": "The full game's story scenes the server can play in the story missions (tools/full360_scenes.py, added 2026-12-21). Empty: story mode's scenes stay out of online play (2026-12-21); tools/full360_scenes.py --story-mode fills it. One row = one scene in one mission place (a block, <mission slug>-<block>), played in row order when a player arrives there. kind movie: movie.play_prm(movie, fade) (a gm_*.sfd the beta's movie table at 82726388 lists; the full game's movies are in CDPSU0/1.AFS after the DLC Importer) with lines shown from..to seconds (movie.text_prm_delay); the controls are off and the screen fades back after. kind chat: mes.cut_in_chat, the player saying the line (b, c: the full game's two numbers). kind script (added 2026-12-23): a staged scene of The Ambition of the Illuminus' story (server/Data/StoryScripts.gz, convert_scenes.py, an offline tool that is not in the project: the original zone script's own routines): script = its name there. It plays only for a player alone in a mission of category story, once a visit, before the block's fight, and only on the scene's own map. then: next = the block is only this scene, and the game goes on to the next block by itself when it is over (its door stays, for a second visit).",
  "columns": [
   "id",
   "place",
@@ -8,5 +8,1407 @@
   "purpose",
   "source"
  ],
- "rows": []
+ "rows": [
+  {
+   "id": "mask1-01",
+   "place": "the-mask-1-story-1",
+   "kind": "script",
+   "script": "mask1-01",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 213100 zone 1 map 0005 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "mask1-02",
+   "place": "the-mask-1-story-2",
+   "kind": "script",
+   "script": "mask1-02",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 213100 zone 1 map 4001 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "mask1-03",
+   "place": "the-mask-1-story-3",
+   "kind": "script",
+   "script": "mask1-03",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 213100 zone 2 map 3114 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "mask1-05",
+   "place": "the-mask-1-story-4",
+   "kind": "script",
+   "script": "mask1-05",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 213100 zone 3 map 3800 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "mask1-07",
+   "place": "the-mask-1-story-6",
+   "kind": "script",
+   "script": "mask1-07",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 213100 zone 4 map 3800 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "mask1-08",
+   "place": "the-mask-1-story-7",
+   "kind": "script",
+   "script": "mask1-08",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 213100 zone 4 map 3900 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "mask1-10",
+   "place": "the-mask-1-story-9",
+   "kind": "script",
+   "script": "mask1-10",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 213100 zone 6 map 4103 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "mask2-12",
+   "place": "the-mask-2-story-2",
+   "kind": "script",
+   "script": "mask2-12",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 213110 zone 2 map 4103 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23",
+   "then": "next"
+  },
+  {
+   "id": "mask2-13",
+   "place": "the-mask-2-story-4",
+   "kind": "script",
+   "script": "mask2-13",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 213110 zone 3 map 4901 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "mask2-14",
+   "place": "the-mask-2-story-6",
+   "kind": "script",
+   "script": "mask2-14",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 213110 zone 5 map 4901 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "mask2-15",
+   "place": "the-mask-2-story-7",
+   "kind": "script",
+   "script": "mask2-15",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 213110 zone 6 map 0010 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "desert1-prologue",
+   "place": "desert-s-end-1-story-1",
+   "kind": "script",
+   "script": "desert1-prologue",
+   "purpose": "the opening words of The Ambition of the Illuminus' story",
+   "source": "zone 0 EVENT.entr_unit0000; zone 1 EVENT.entr_unit0005 (Ev01); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "desert1-01",
+   "place": "desert-s-end-1-story-1",
+   "kind": "script",
+   "script": "desert1-01",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 214100 zone 1 map 0005 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "desert1-02",
+   "place": "desert-s-end-1-story-2",
+   "kind": "script",
+   "script": "desert1-02",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 214100 zone 1 map 5001 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "desert1-03",
+   "place": "desert-s-end-1-story-3",
+   "kind": "script",
+   "script": "desert1-03",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 214100 zone 1 map 5101 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "desert1-05",
+   "place": "desert-s-end-1-story-4",
+   "kind": "script",
+   "script": "desert1-05",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 214100 zone 3 map 0241 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "desert1-z4-end",
+   "place": "desert-s-end-1-story-6",
+   "kind": "script",
+   "script": "desert1-z4-end",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 214100 zone 4 map 0160 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "desert1-07",
+   "place": "desert-s-end-1-story-7",
+   "kind": "script",
+   "script": "desert1-07",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 214100 zone 5 map 0800 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "desert1-08",
+   "place": "desert-s-end-1-story-8",
+   "kind": "script",
+   "script": "desert1-08",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 214100 zone 5 map 0800 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "desert2-09",
+   "place": "desert-s-end-2-story-3",
+   "kind": "script",
+   "script": "desert2-09",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 214110 zone 0 map 0100 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "desert2-10",
+   "place": "desert-s-end-2-story-4",
+   "kind": "script",
+   "script": "desert2-10",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 214110 zone 1 map 0100 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "desert2-11",
+   "place": "desert-s-end-2-story-5",
+   "kind": "script",
+   "script": "desert2-11",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 214110 zone 1 map 0140 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "desert2-12",
+   "place": "desert-s-end-2-story-6",
+   "kind": "script",
+   "script": "desert2-12",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 214110 zone 3 map 0501 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "desert2-13",
+   "place": "desert-s-end-2-story-8",
+   "kind": "script",
+   "script": "desert2-13",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 214110 zone 5 map 0501 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "hive1-01",
+   "place": "hive-clean-up-1-story-1",
+   "kind": "script",
+   "script": "hive1-01",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 215100 zone 1 map 0005 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "hive1-02",
+   "place": "hive-clean-up-1-story-2",
+   "kind": "script",
+   "script": "hive1-02",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 215100 zone 1 map 0300 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "hive1-03",
+   "place": "hive-clean-up-1-story-3",
+   "kind": "script",
+   "script": "hive1-03",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 215100 zone 2 map 0900 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "hive1-04",
+   "place": "hive-clean-up-1-story-6",
+   "kind": "script",
+   "script": "hive1-04",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 215100 zone 4 map 0804 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "hive2-z5-0131",
+   "place": "hive-clean-up-2-story-1",
+   "kind": "script",
+   "script": "hive2-z5-0131",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 215110 zone 5 map 0131 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "hive2-z1-end",
+   "place": "hive-clean-up-2-story-3",
+   "kind": "script",
+   "script": "hive2-z1-end",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 215110 zone 1 map 0131 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "hive2-z1-0800",
+   "place": "hive-clean-up-2-story-4",
+   "kind": "script",
+   "script": "hive2-z1-0800",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 215110 zone 1 map 0800 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23",
+   "then": "next"
+  },
+  {
+   "id": "hive2-z2-0800",
+   "place": "hive-clean-up-2-story-5",
+   "kind": "script",
+   "script": "hive2-z2-0800",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 215110 zone 2 map 0800 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "hive2-z2-end",
+   "place": "hive-clean-up-2-story-6",
+   "kind": "script",
+   "script": "hive2-z2-end",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 215110 zone 2 map 0800 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "hive2-z3-0701",
+   "place": "hive-clean-up-2-story-7",
+   "kind": "script",
+   "script": "hive2-z3-0701",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 215110 zone 3 map 0701 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "hive2-z4-0900",
+   "place": "hive-clean-up-2-story-8",
+   "kind": "script",
+   "script": "hive2-z4-0900",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 215110 zone 4 map 0900 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "conspiracy1-z1-0005",
+   "place": "shadow-conspiracy-1-story-1",
+   "kind": "script",
+   "script": "conspiracy1-z1-0005",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 216100 zone 1 map 0005 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "conspiracy1-z1-0300",
+   "place": "shadow-conspiracy-1-story-2",
+   "kind": "script",
+   "script": "conspiracy1-z1-0300",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 216100 zone 1 map 0300 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "conspiracy1-z1-0301",
+   "place": "shadow-conspiracy-1-story-3",
+   "kind": "script",
+   "script": "conspiracy1-z1-0301",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 216100 zone 1 map 0301 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "conspiracy1-z1-0110",
+   "place": "shadow-conspiracy-1-story-4",
+   "kind": "script",
+   "script": "conspiracy1-z1-0110",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 216100 zone 1 map 0110 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "conspiracy1-z2-1806",
+   "place": "shadow-conspiracy-1-story-5",
+   "kind": "script",
+   "script": "conspiracy1-z2-1806",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 216100 zone 2 map 1806 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "conspiracy1-z3-1201",
+   "place": "shadow-conspiracy-1-story-7",
+   "kind": "script",
+   "script": "conspiracy1-z3-1201",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 216100 zone 3 map 1201 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "conspiracy2-z1-1808",
+   "place": "shadow-conspiracy-2-story-1",
+   "kind": "script",
+   "script": "conspiracy2-z1-1808",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 216110 zone 1 map 1808 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "conspiracy2-10",
+   "place": "shadow-conspiracy-2-story-2",
+   "kind": "script",
+   "script": "conspiracy2-10",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 216110 zone 3 map 1110 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "conspiracy2-z4-1801",
+   "place": "shadow-conspiracy-2-story-3",
+   "kind": "script",
+   "script": "conspiracy2-z4-1801",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 216110 zone 4 map 1801 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "conspiracy2-12",
+   "place": "shadow-conspiracy-2-story-4",
+   "kind": "script",
+   "script": "conspiracy2-12",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 216110 zone 5 map 1801 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "conspiracy2-13",
+   "place": "shadow-conspiracy-2-story-5",
+   "kind": "script",
+   "script": "conspiracy2-13",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 216110 zone 5 map 1110 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "valley1-z1-0005",
+   "place": "valley-of-suspicion-1-story-1",
+   "kind": "script",
+   "script": "valley1-z1-0005",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 217100 zone 1 map 0005 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "valley1-z1-0301",
+   "place": "valley-of-suspicion-1-story-2",
+   "kind": "script",
+   "script": "valley1-z1-0301",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 217100 zone 1 map 0301 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "valley1-z1-5001",
+   "place": "valley-of-suspicion-1-story-3",
+   "kind": "script",
+   "script": "valley1-z1-5001",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 217100 zone 1 map 5001 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "valley1-z2-0112",
+   "place": "valley-of-suspicion-1-story-4",
+   "kind": "script",
+   "script": "valley1-z2-0112",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 217100 zone 2 map 0112 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "valley1-z4-3113",
+   "place": "valley-of-suspicion-1-story-7",
+   "kind": "script",
+   "script": "valley1-z4-3113",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 217100 zone 4 map 3113 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "valley2-z0-3113",
+   "place": "valley-of-suspicion-2-story-1",
+   "kind": "script",
+   "script": "valley2-z0-3113",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 217110 zone 0 map 3113 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "valley2-z2-0801",
+   "place": "valley-of-suspicion-2-story-4",
+   "kind": "script",
+   "script": "valley2-z2-0801",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 217110 zone 2 map 0801 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "valley2-z3-0123",
+   "place": "valley-of-suspicion-2-story-5",
+   "kind": "script",
+   "script": "valley2-z3-0123",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 217110 zone 3 map 0123 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "valley2-z4-3113",
+   "place": "valley-of-suspicion-2-story-6",
+   "kind": "script",
+   "script": "valley2-z4-3113",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 217110 zone 4 map 3113 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "hyuga1-z1-0005",
+   "place": "rescuing-hyuga-1-story-1",
+   "kind": "script",
+   "script": "hyuga1-z1-0005",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 218100 zone 1 map 0005 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "hyuga1-z1-0301",
+   "place": "rescuing-hyuga-1-story-2",
+   "kind": "script",
+   "script": "hyuga1-z1-0301",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 218100 zone 1 map 0301 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "hyuga1-z1-0004",
+   "place": "rescuing-hyuga-1-story-3",
+   "kind": "script",
+   "script": "hyuga1-z1-0004",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 218100 zone 1 map 0004 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "hyuga1-z1-3001",
+   "place": "rescuing-hyuga-1-story-4",
+   "kind": "script",
+   "script": "hyuga1-z1-3001",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 218100 zone 1 map 3001 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "hyuga1-z1-3002",
+   "place": "rescuing-hyuga-1-story-5",
+   "kind": "script",
+   "script": "hyuga1-z1-3002",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 218100 zone 1 map 3002 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "hyuga1-z3-0105",
+   "place": "rescuing-hyuga-1-story-6",
+   "kind": "script",
+   "script": "hyuga1-z3-0105",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 218100 zone 3 map 0105 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "hyuga1-z5-0101",
+   "place": "rescuing-hyuga-1-story-9",
+   "kind": "script",
+   "script": "hyuga1-z5-0101",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 218100 zone 5 map 0101 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "hyuga1-z6-0107",
+   "place": "rescuing-hyuga-1-story-10",
+   "kind": "script",
+   "script": "hyuga1-z6-0107",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 218100 zone 6 map 0107 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "hyuga1-z7-0107",
+   "place": "rescuing-hyuga-1-story-11",
+   "kind": "script",
+   "script": "hyuga1-z7-0107",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 218100 zone 7 map 0107 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "hyuga1-z8-0805",
+   "place": "rescuing-hyuga-1-story-12",
+   "kind": "script",
+   "script": "hyuga1-z8-0805",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 218100 zone 8 map 0805 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "hyuga2-z0-0801",
+   "place": "rescuing-hyuga-2-story-1",
+   "kind": "script",
+   "script": "hyuga2-z0-0801",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 218110 zone 0 map 0801 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "hyuga2-z2-0900",
+   "place": "rescuing-hyuga-2-story-4",
+   "kind": "script",
+   "script": "hyuga2-z2-0900",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 218110 zone 2 map 0900 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "hyuga2-z3-3002",
+   "place": "rescuing-hyuga-2-story-5",
+   "kind": "script",
+   "script": "hyuga2-z3-3002",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 218110 zone 3 map 3002 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "festa1-z1-0005",
+   "place": "protect-the-festa-1-story-1",
+   "kind": "script",
+   "script": "festa1-z1-0005",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 219100 zone 1 map 0005 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "festa1-z1-4001",
+   "place": "protect-the-festa-1-story-2",
+   "kind": "script",
+   "script": "festa1-z1-4001",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 219100 zone 1 map 4001 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "festa1-z2-4804",
+   "place": "protect-the-festa-1-story-3",
+   "kind": "script",
+   "script": "festa1-z2-4804",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 219100 zone 2 map 4804 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "festa1-z2-4232",
+   "place": "protect-the-festa-1-story-4",
+   "kind": "script",
+   "script": "festa1-z2-4232",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 219100 zone 2 map 4232 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "festa1-z4-4803",
+   "place": "protect-the-festa-1-story-5",
+   "kind": "script",
+   "script": "festa1-z4-4803",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 219100 zone 4 map 4803 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "festa1-z6-4802",
+   "place": "protect-the-festa-1-story-7",
+   "kind": "script",
+   "script": "festa1-z6-4802",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 219100 zone 6 map 4802 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "festa2-z1-4005",
+   "place": "protect-the-festa-2-story-1",
+   "kind": "script",
+   "script": "festa2-z1-4005",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 219110 zone 1 map 4005 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "festa2-z2-0202",
+   "place": "protect-the-festa-2-story-2",
+   "kind": "script",
+   "script": "festa2-z2-0202",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 219110 zone 2 map 0202 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "festa2-z4-0900",
+   "place": "protect-the-festa-2-story-5",
+   "kind": "script",
+   "script": "festa2-z4-0900",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 219110 zone 4 map 0900 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "festa2-z6-0900",
+   "place": "protect-the-festa-2-story-7",
+   "kind": "script",
+   "script": "festa2-z6-0900",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 219110 zone 6 map 0900 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "festa2-z6-0010",
+   "place": "protect-the-festa-2-story-8",
+   "kind": "script",
+   "script": "festa2-z6-0010",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 219110 zone 6 map 0010 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "festa2-z7-4001",
+   "place": "protect-the-festa-2-story-9",
+   "kind": "script",
+   "script": "festa2-z7-4001",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 219110 zone 7 map 4001 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "flash1-z1-0005",
+   "place": "flash-of-ruin-1-story-1",
+   "kind": "script",
+   "script": "flash1-z1-0005",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 220100 zone 1 map 0005 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "flash1-z1-5001",
+   "place": "flash-of-ruin-1-story-2",
+   "kind": "script",
+   "script": "flash1-z1-5001",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 220100 zone 1 map 5001 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "flash1-z1-5101",
+   "place": "flash-of-ruin-1-story-3",
+   "kind": "script",
+   "script": "flash1-z1-5101",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 220100 zone 1 map 5101 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "flash1-z3-0210",
+   "place": "flash-of-ruin-1-story-4",
+   "kind": "script",
+   "script": "flash1-z3-0210",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 220100 zone 3 map 0210 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "flash1-z5-0220",
+   "place": "flash-of-ruin-1-story-7",
+   "kind": "script",
+   "script": "flash1-z5-0220",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 220100 zone 5 map 0220 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "flash2-z0-0241",
+   "place": "flash-of-ruin-2-story-1",
+   "kind": "script",
+   "script": "flash2-z0-0241",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 220110 zone 0 map 0241 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "flash2-z1-0121",
+   "place": "flash-of-ruin-2-story-2",
+   "kind": "script",
+   "script": "flash2-z1-0121",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 220110 zone 1 map 0121 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "flash2-z3-0220",
+   "place": "flash-of-ruin-2-story-4",
+   "kind": "script",
+   "script": "flash2-z3-0220",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 220110 zone 3 map 0220 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "flash2-z5-4001",
+   "place": "flash-of-ruin-2-story-5",
+   "kind": "script",
+   "script": "flash2-z5-4001",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 220110 zone 5 map 4001 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "genocide1-z1-0005",
+   "place": "price-of-genocide-1-story-1",
+   "kind": "script",
+   "script": "genocide1-z1-0005",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 221100 zone 1 map 0005 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "genocide1-z1-5001",
+   "place": "price-of-genocide-1-story-2",
+   "kind": "script",
+   "script": "genocide1-z1-5001",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 221100 zone 1 map 5001 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "genocide1-z2-0804",
+   "place": "price-of-genocide-1-story-3",
+   "kind": "script",
+   "script": "genocide1-z2-0804",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 221100 zone 2 map 0804 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "genocide1-z4-0800",
+   "place": "price-of-genocide-1-story-7",
+   "kind": "script",
+   "script": "genocide1-z4-0800",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 221100 zone 4 map 0800 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "genocide2-z1-4802",
+   "place": "price-of-genocide-2-story-1",
+   "kind": "script",
+   "script": "genocide2-z1-4802",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 221110 zone 1 map 4802 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "genocide2-z3-0804",
+   "place": "price-of-genocide-2-story-3",
+   "kind": "script",
+   "script": "genocide2-z3-0804",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 221110 zone 3 map 0804 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "genocide2-z5-0802",
+   "place": "price-of-genocide-2-story-5",
+   "kind": "script",
+   "script": "genocide2-z5-0802",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 221110 zone 5 map 0802 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "genocide2-z7-4802",
+   "place": "price-of-genocide-2-story-7",
+   "kind": "script",
+   "script": "genocide2-z7-4802",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 221110 zone 7 map 4802 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "ambition1-z1-3001",
+   "place": "illuminus-ambition-1-story-1",
+   "kind": "script",
+   "script": "ambition1-z1-3001",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 222100 zone 1 map 3001 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "ambition1-z2-end",
+   "place": "illuminus-ambition-1-story-3",
+   "kind": "script",
+   "script": "ambition1-z2-end",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 222100 zone 2 map 3003 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "ambition1-z3-3001",
+   "place": "illuminus-ambition-1-story-4",
+   "kind": "script",
+   "script": "ambition1-z3-3001",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 222100 zone 3 map 3001 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "ambition1-z3-end",
+   "place": "illuminus-ambition-1-story-5",
+   "kind": "script",
+   "script": "ambition1-z3-end",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 222100 zone 3 map 3001 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "ambition1-z5-0005",
+   "place": "illuminus-ambition-1-story-7",
+   "kind": "script",
+   "script": "ambition1-z5-0005",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 222100 zone 5 map 0005 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "ambition1-z6-0005",
+   "place": "illuminus-ambition-1-story-8",
+   "kind": "script",
+   "script": "ambition1-z6-0005",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 222100 zone 6 map 0005 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "ambition1-z7-0001",
+   "place": "illuminus-ambition-1-story-12",
+   "kind": "script",
+   "script": "ambition1-z7-0001",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 222100 zone 7 map 0001 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "ambition1-z8-0905",
+   "place": "illuminus-ambition-1-story-13",
+   "kind": "script",
+   "script": "ambition1-z8-0905",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 222100 zone 8 map 0905 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "ambition1-z8-end",
+   "place": "illuminus-ambition-1-story-14",
+   "kind": "script",
+   "script": "ambition1-z8-end",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 222100 zone 8 map 0905 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "ambition2-z0-0900",
+   "place": "illuminus-ambition-2-story-1",
+   "kind": "script",
+   "script": "ambition2-z0-0900",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 222110 zone 0 map 0900 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "ambition2-z8-1800",
+   "place": "illuminus-ambition-2-story-3",
+   "kind": "script",
+   "script": "ambition2-z8-1800",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 222110 zone 8 map 1800 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "ambition2-z2-end",
+   "place": "illuminus-ambition-2-story-4",
+   "kind": "script",
+   "script": "ambition2-z2-end",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 222110 zone 2 map 1800 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "ambition2-z3-1800",
+   "place": "illuminus-ambition-2-story-5",
+   "kind": "script",
+   "script": "ambition2-z3-1800",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 222110 zone 3 map 1800 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "ambition2-z4-0900",
+   "place": "illuminus-ambition-2-story-8",
+   "kind": "script",
+   "script": "ambition2-z4-0900",
+   "then": "next",
+   "purpose": "a scene of The Ambition of the Illuminus' story, then on to the next block",
+   "source": "story quest 222110 zone 4 map 0900 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "ambition2-z6-0900",
+   "place": "illuminus-ambition-2-story-9",
+   "kind": "script",
+   "script": "ambition2-z6-0900",
+   "purpose": "a scene of The Ambition of the Illuminus' story",
+   "source": "story quest 222110 zone 6 map 0900 (script.bin, text.bin, set_r0.rel); convert_scenes.py, an offline tool that is not in the project, added 2026-12-23"
+  },
+  {
+   "id": "desert1-canyon",
+   "place": "desert-s-end-1-story-4",
+   "kind": "play",
+   "script": "desert1-canyon",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 214100 zone 4 map 0241 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "desert1-cave",
+   "place": "desert-s-end-1-story-5",
+   "kind": "play",
+   "script": "desert1-cave",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 214100 zone 4 map 0160 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "desert1-hideout",
+   "place": "desert-s-end-1-story-7",
+   "kind": "play",
+   "script": "desert1-hideout",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 214100 zone 5 map 0800 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "desert2-mine",
+   "place": "desert-s-end-2-story-1",
+   "kind": "play",
+   "script": "desert2-mine",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 214110 zone 0 map 0140 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "desert2-entry",
+   "place": "desert-s-end-2-story-2",
+   "kind": "play",
+   "script": "desert2-entry",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 214110 zone 0 map 0100 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "desert2-lab",
+   "place": "desert-s-end-2-story-3",
+   "kind": "play",
+   "script": "desert2-lab",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 214110 zone 1 map 0100 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "desert2-escape",
+   "place": "desert-s-end-2-story-5",
+   "kind": "play",
+   "script": "desert2-escape",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 214110 zone 2 map 0140 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "desert2-epilogue",
+   "place": "desert-s-end-2-story-8",
+   "kind": "play",
+   "script": "desert2-epilogue",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 214110 zone 6 map 0501 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "flash1-z4-0800",
+   "place": "flash-of-ruin-1-story-5",
+   "kind": "play",
+   "script": "flash1-z4-0800",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 220100 zone 4 map 0800 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "flash1-z4-0801",
+   "place": "flash-of-ruin-1-story-6",
+   "kind": "play",
+   "script": "flash1-z4-0801",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 220100 zone 4 map 0801 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "flash2-z2-0120",
+   "place": "flash-of-ruin-2-story-3",
+   "kind": "play",
+   "script": "flash2-z2-0120",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 220110 zone 2 map 0120 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "hive1-b4",
+   "place": "hive-clean-up-1-story-4",
+   "kind": "play",
+   "script": "hive1-b4",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 215100 zone 3 map 0801 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "hive1-b5",
+   "place": "hive-clean-up-1-story-5",
+   "kind": "play",
+   "script": "hive1-b5",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 215100 zone 3 map 0803 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "hive2-trial",
+   "place": "hive-clean-up-2-story-2",
+   "kind": "play",
+   "script": "hive2-trial",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 215110 zone 1 map 0131 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "ambition1-z2-3003",
+   "place": "illuminus-ambition-1-story-2",
+   "kind": "play",
+   "script": "ambition1-z2-3003",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 222100 zone 2 map 3003 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "ambition1-z3-play",
+   "place": "illuminus-ambition-1-story-4",
+   "kind": "play",
+   "script": "ambition1-z3-play",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 222100 zone 3 map 3001 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "ambition1-z4-0004",
+   "place": "illuminus-ambition-1-story-6",
+   "kind": "play",
+   "script": "ambition1-z4-0004",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 222100 zone 4 map 0004 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "ambition1-z5-play",
+   "place": "illuminus-ambition-1-story-7",
+   "kind": "play",
+   "script": "ambition1-z5-play",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 222100 zone 5 map 0005 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "ambition1-z6-0002",
+   "place": "illuminus-ambition-1-story-11",
+   "kind": "play",
+   "script": "ambition1-z6-0002",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 222100 zone 6 map 0002 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "ambition1-z6-0003",
+   "place": "illuminus-ambition-1-story-10",
+   "kind": "play",
+   "script": "ambition1-z6-0003",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 222100 zone 6 map 0003 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "ambition1-z6-0004",
+   "place": "illuminus-ambition-1-story-9",
+   "kind": "play",
+   "script": "ambition1-z6-0004",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 222100 zone 6 map 0004 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "ambition2-z1-1803",
+   "place": "illuminus-ambition-2-story-2",
+   "kind": "play",
+   "script": "ambition2-z1-1803",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 222110 zone 1 map 1803 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "ambition2-z3-play",
+   "place": "illuminus-ambition-2-story-5",
+   "kind": "play",
+   "script": "ambition2-z3-play",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 222110 zone 3 map 1800 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "ambition2-z3-1132",
+   "place": "illuminus-ambition-2-story-6",
+   "kind": "play",
+   "script": "ambition2-z3-1132",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 222110 zone 3 map 1132 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "ambition2-z3-1804",
+   "place": "illuminus-ambition-2-story-7",
+   "kind": "play",
+   "script": "ambition2-z3-1804",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 222110 zone 3 map 1804 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "geno1-0120",
+   "place": "price-of-genocide-1-story-4",
+   "kind": "play",
+   "script": "geno1-0120",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 221100 zone 3 map 0120 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "geno1-0803",
+   "place": "price-of-genocide-1-story-5",
+   "kind": "play",
+   "script": "geno1-0803",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 221100 zone 11 map 0803 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "geno1-0800",
+   "place": "price-of-genocide-1-story-6",
+   "kind": "play",
+   "script": "geno1-0800",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 221100 zone 12 map 0800 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "geno2-0805",
+   "place": "price-of-genocide-2-story-2",
+   "kind": "play",
+   "script": "geno2-0805",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 221110 zone 2 map 0805 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "geno2-boy",
+   "place": "price-of-genocide-2-story-4",
+   "kind": "play",
+   "script": "geno2-boy",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 221110 zone 4 map 0802 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "geno2-beast",
+   "place": "price-of-genocide-2-story-6",
+   "kind": "play",
+   "script": "geno2-beast",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 221110 zone 6 map 0802 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "festa1-4232",
+   "place": "protect-the-festa-1-story-4",
+   "kind": "play",
+   "script": "festa1-4232",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 219100 zone 3 map 4232 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "festa1-4803",
+   "place": "protect-the-festa-1-story-5",
+   "kind": "play",
+   "script": "festa1-4803",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 219100 zone 5 map 4803 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "festa1-4802",
+   "place": "protect-the-festa-1-story-6",
+   "kind": "play",
+   "script": "festa1-4802",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 219100 zone 5 map 4802 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "festa2-0802",
+   "place": "protect-the-festa-2-story-3",
+   "kind": "play",
+   "script": "festa2-0802",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 219110 zone 3 map 0802 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "festa2-0805",
+   "place": "protect-the-festa-2-story-4",
+   "kind": "play",
+   "script": "festa2-0805",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 219110 zone 3 map 0805 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "hyuga1-106",
+   "place": "rescuing-hyuga-1-story-7",
+   "kind": "play",
+   "script": "hyuga1-106",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 218100 zone 4 map 0106 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "hyuga1-107-car",
+   "place": "rescuing-hyuga-1-story-8",
+   "kind": "play",
+   "script": "hyuga1-107-car",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 218100 zone 4 map 0107 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "hyuga1-107-100",
+   "place": "rescuing-hyuga-1-story-10",
+   "kind": "play",
+   "script": "hyuga1-107-100",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 218100 zone 6 map 0107 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "hyuga2-809",
+   "place": "rescuing-hyuga-2-story-2",
+   "kind": "play",
+   "script": "hyuga2-809",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 218110 zone 1 map 0809 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "hyuga2-800",
+   "place": "rescuing-hyuga-2-story-3",
+   "kind": "play",
+   "script": "hyuga2-800",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 218110 zone 1 map 0800 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "consp1-b5",
+   "place": "shadow-conspiracy-1-story-5",
+   "kind": "play",
+   "script": "consp1-b5",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 216100 zone 2 map 1806 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "consp1-b6",
+   "place": "shadow-conspiracy-1-story-6",
+   "kind": "play",
+   "script": "consp1-b6",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 216100 zone 2 map 1201 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "consp2-b1",
+   "place": "shadow-conspiracy-2-story-1",
+   "kind": "play",
+   "script": "consp2-b1",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 216110 zone 2 map 1808 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "consp2-b3",
+   "place": "shadow-conspiracy-2-story-3",
+   "kind": "play",
+   "script": "consp2-b3",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 216110 zone 4 map 1801 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "mask2-trial",
+   "place": "the-mask-2-story-1",
+   "kind": "play",
+   "script": "mask2-trial",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 213110 zone 2 map 4101 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "mask2-chase",
+   "place": "the-mask-2-story-3",
+   "kind": "play",
+   "script": "mask2-chase",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 213110 zone 3 map 4103 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "mask2-battle",
+   "place": "the-mask-2-story-5",
+   "kind": "play",
+   "script": "mask2-battle",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 213110 zone 4 map 4901 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "mask2-epilogue",
+   "place": "the-mask-2-story-7",
+   "kind": "play",
+   "script": "mask2-epilogue",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 213110 zone 7 map 0010 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "valley1-801",
+   "place": "valley-of-suspicion-1-story-5",
+   "kind": "play",
+   "script": "valley1-801",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 217100 zone 3 map 0801 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "valley1-800",
+   "place": "valley-of-suspicion-1-story-6",
+   "kind": "play",
+   "script": "valley1-800",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 217100 zone 3 map 0800 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "valley2-803",
+   "place": "valley-of-suspicion-2-story-2",
+   "kind": "play",
+   "script": "valley2-803",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 217110 zone 1 map 0803 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "valley2-804",
+   "place": "valley-of-suspicion-2-story-3",
+   "kind": "play",
+   "script": "valley2-804",
+   "purpose": "what goes on in this block beside the fights, as Sega's own mission has it",
+   "source": "quest 217110 zone 1 map 0804 (script.bin, text.bin, set_r0.rel); an offline converter that is not in the project, added 2026-12-24"
+  },
+  {
+   "id": "mask1-trial",
+   "place": "the-mask-1-story-3",
+   "kind": "play",
+   "script": "mask1-trial",
+   "purpose": "the trial of the block: five infected plants to look at with the goggles, the fences, the key and what Laia says",
+   "source": "story quest 213100 zone 3 map 3114 (script.bin, text.bin, set_r0.rel); convert_trial.py, an offline tool that is not in the project, added 2026-12-23"
+  }
+ ]
 }

@@ -1,0 +1,1268 @@
+{
+ "sheet": "story_partners",
+ "about": "Story partners (added 2026-12-23): the game's own computer partners beside a player who plays a mission of category story alone (the originals are party 1-1). The block's script calls them (apc.create, apc.team_into) as it calls the mag, the server answers with their look and weapon. on: false = nobody comes. They do no damage on the server and enemies' hits on them count for nothing.",
+ "on": true,
+ "seats": [
+  4,
+  3
+ ],
+ "beside": 5.0,
+ "people": [
+  {
+   "npc": 1,
+   "name": "Hyuga Ryght",
+   "body": "00000036",
+   "parts": [
+    "0x38600",
+    "0x1038600",
+    "0x2038600",
+    "0x3038600",
+    "0x4038600",
+    "0x5038600"
+   ],
+   "face": "000000000000000000000000",
+   "weapon": "01090100",
+   "weapon_name": "Brand",
+   "links": ""
+  },
+  {
+   "npc": 3,
+   "name": "Leo Berafort",
+   "body": "03000037",
+   "parts": [
+    "0x38700",
+    "0x1038700",
+    "0x2038700",
+    "0x3038700",
+    "0x4038700",
+    "0x5038700"
+   ],
+   "face": "000000000100000000000000",
+   "weapon": "01010002",
+   "weapon_name": "Sodad",
+   "links": ""
+  },
+  {
+   "npc": 4,
+   "name": "Lucaim Nav",
+   "body": "02000039",
+   "parts": [
+    "0x38800",
+    "0x1038800",
+    "0x2038800",
+    "0x3038800",
+    "0x4038800",
+    "0x5038800"
+   ],
+   "face": "000000000000000000000000",
+   "weapon": "01020000",
+   "weapon_name": "Knuckles",
+   "links": ""
+  },
+  {
+   "npc": 5,
+   "name": "Maya Shidow",
+   "body": "0101023a",
+   "parts": [
+    "0x138900",
+    "0x1138900",
+    "0x2138900",
+    "0x3138900",
+    "0x4138900",
+    "0x5138900"
+   ],
+   "face": "000000000000000000000000",
+   "weapon": "01190201",
+   "weapon_name": "Batnara",
+   "links": "29082b0e00000000"
+  },
+  {
+   "npc": 6,
+   "name": "Tonnio Rhima",
+   "body": "03000038",
+   "parts": [
+    "0x38A00",
+    "0x1038A00",
+    "0x2038A00",
+    "0x3038A00",
+    "0x4038A00",
+    "0x5038A00"
+   ],
+   "face": "000000000100000000000000",
+   "weapon": "010a0402",
+   "weapon_name": "Daga Rippa",
+   "links": ""
+  },
+  {
+   "npc": 7,
+   "name": "Lou",
+   "body": "0201003b",
+   "parts": [
+    "0x138B00",
+    "0x1138B00",
+    "0x2138B00",
+    "0x3138B00",
+    "0x4138B00",
+    "0x5138B00"
+   ],
+   "face": "000000000000000000000000",
+   "weapon": "01040700",
+   "weapon_name": "Bone Dance",
+   "links": ""
+  },
+  {
+   "npc": 12,
+   "name": "Liina Sukaya",
+   "body": "03010040",
+   "parts": [
+    "0x139200",
+    "0x1139200",
+    "0x2139200",
+    "0x3139200",
+    "0x4139200",
+    "0x5139200"
+   ],
+   "face": "000000000300000000000000",
+   "weapon": "010a0402",
+   "weapon_name": "Daga Rippa",
+   "links": ""
+  },
+  {
+   "npc": 18,
+   "name": "Lumia Waber",
+   "body": "0001003d",
+   "parts": [
+    "0x139300",
+    "0x1139300",
+    "0x2139300",
+    "0x3139300",
+    "0x4139300",
+    "0x5139300"
+   ],
+   "face": "000000000000000000000000",
+   "weapon": "01090000",
+   "weapon_name": "Saber",
+   "links": ""
+  },
+  {
+   "npc": 21,
+   "name": "Kanal",
+   "body": "00000048",
+   "parts": [
+    "0x39D00",
+    "0x1039D00",
+    "0x2039D00",
+    "0x3039D00",
+    "0x4039D00",
+    "0x5039D00"
+   ],
+   "face": "000000000000000000000000",
+   "weapon": "01140200",
+   "weapon_name": "Autogun",
+   "links": ""
+  },
+  {
+   "npc": 25,
+   "name": "Laia Martinez",
+   "body": "03010013",
+   "parts": [
+    "0x13C400",
+    "0x113C400",
+    "0x213C400",
+    "0x313C400",
+    "0x413C400",
+    "0x513C400"
+   ],
+   "face": "000000000000000000000000",
+   "weapon": "01090000",
+   "weapon_name": "Saber",
+   "links": ""
+  },
+  {
+   "npc": 33,
+   "name": "Ethan Waber",
+   "body": "00000033",
+   "parts": [
+    "0x3C500",
+    "0x103C500",
+    "0x203C500",
+    "0x303C500",
+    "0x403C500",
+    "0x503C500"
+   ],
+   "face": "000000000000000000000000",
+   "weapon": "01090000",
+   "weapon_name": "Saber",
+   "links": ""
+  }
+ ],
+ "columns": [
+  "id",
+  "mission",
+  "block",
+  "npcs",
+  "purpose",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "the-mask-1-1",
+   "mission": "The Mask 1",
+   "block": 1,
+   "npcs": [
+    25
+   ],
+   "purpose": "fight beside the player: Laia Martinez",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "the-mask-1-2",
+   "mission": "The Mask 1",
+   "block": 2,
+   "npcs": [
+    25
+   ],
+   "purpose": "fight beside the player: Laia Martinez",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "the-mask-2-1",
+   "mission": "The Mask 2",
+   "block": 1,
+   "npcs": [
+    25
+   ],
+   "purpose": "fight beside the player: Laia Martinez",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "the-mask-2-2",
+   "mission": "The Mask 2",
+   "block": 2,
+   "npcs": [
+    25
+   ],
+   "purpose": "fight beside the player: Laia Martinez",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "the-mask-2-3",
+   "mission": "The Mask 2",
+   "block": 3,
+   "npcs": [
+    25
+   ],
+   "purpose": "fight beside the player: Laia Martinez",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "desert-s-end-1-1",
+   "mission": "Desert's End 1",
+   "block": 1,
+   "npcs": [
+    25,
+    7
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Lou",
+   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "desert-s-end-1-2",
+   "mission": "Desert's End 1",
+   "block": 2,
+   "npcs": [
+    25,
+    7
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Lou",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "desert-s-end-2-1",
+   "mission": "Desert's End 2",
+   "block": 1,
+   "npcs": [
+    25,
+    7
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Lou",
+   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "desert-s-end-2-2",
+   "mission": "Desert's End 2",
+   "block": 2,
+   "npcs": [
+    25,
+    7
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Lou",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "desert-s-end-2-3",
+   "mission": "Desert's End 2",
+   "block": 3,
+   "npcs": [
+    25,
+    7
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Lou",
+   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "desert-s-end-2-4",
+   "mission": "Desert's End 2",
+   "block": 4,
+   "npcs": [
+    25,
+    7
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Lou",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "hive-clean-up-1-1",
+   "mission": "HIVE Clean-up 1",
+   "block": 1,
+   "npcs": [
+    25,
+    1
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Hyuga Ryght",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "hive-clean-up-1-2",
+   "mission": "HIVE Clean-up 1",
+   "block": 2,
+   "npcs": [
+    25,
+    1
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Hyuga Ryght",
+   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "hive-clean-up-2-1",
+   "mission": "HIVE Clean-up 2",
+   "block": 1,
+   "npcs": [
+    25
+   ],
+   "purpose": "fight beside the player: Laia Martinez",
+   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "hive-clean-up-2-2",
+   "mission": "HIVE Clean-up 2",
+   "block": 2,
+   "npcs": [
+    25
+   ],
+   "purpose": "fight beside the player: Laia Martinez",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "hive-clean-up-2-3",
+   "mission": "HIVE Clean-up 2",
+   "block": 3,
+   "npcs": [
+    25
+   ],
+   "purpose": "fight beside the player: Laia Martinez",
+   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "shadow-conspiracy-1-1",
+   "mission": "Shadow Conspiracy 1",
+   "block": 1,
+   "npcs": [
+    25,
+    5
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Maya Shidow",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "shadow-conspiracy-1-2",
+   "mission": "Shadow Conspiracy 1",
+   "block": 2,
+   "npcs": [
+    25,
+    5
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Maya Shidow",
+   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "shadow-conspiracy-2-1",
+   "mission": "Shadow Conspiracy 2",
+   "block": 1,
+   "npcs": [
+    25,
+    5
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Maya Shidow",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "valley-of-suspicion-1-1",
+   "mission": "Valley of Suspicion 1",
+   "block": 1,
+   "npcs": [
+    25,
+    4
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Lucaim Nav",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "valley-of-suspicion-1-2",
+   "mission": "Valley of Suspicion 1",
+   "block": 2,
+   "npcs": [
+    25,
+    4
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Lucaim Nav",
+   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "valley-of-suspicion-2-1",
+   "mission": "Valley of Suspicion 2",
+   "block": 1,
+   "npcs": [
+    25,
+    4
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Lucaim Nav",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "valley-of-suspicion-2-2",
+   "mission": "Valley of Suspicion 2",
+   "block": 2,
+   "npcs": [
+    25,
+    4
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Lucaim Nav",
+   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "rescuing-hyuga-1-1",
+   "mission": "Rescuing Hyuga 1",
+   "block": 1,
+   "npcs": [
+    25
+   ],
+   "purpose": "fight beside the player: Laia Martinez",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "rescuing-hyuga-2-1",
+   "mission": "Rescuing Hyuga 2",
+   "block": 1,
+   "npcs": [
+    25,
+    5
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Maya Shidow",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "rescuing-hyuga-2-2",
+   "mission": "Rescuing Hyuga 2",
+   "block": 2,
+   "npcs": [
+    25,
+    5
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Maya Shidow",
+   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "protect-the-festa-1-2",
+   "mission": "Protect the Festa 1",
+   "block": 2,
+   "npcs": [
+    25,
+    3
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Leo Berafort",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "protect-the-festa-1-3",
+   "mission": "Protect the Festa 1",
+   "block": 3,
+   "npcs": [
+    25,
+    3
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Leo Berafort",
+   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "protect-the-festa-2-1",
+   "mission": "Protect the Festa 2",
+   "block": 1,
+   "npcs": [
+    25,
+    3
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Leo Berafort",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "protect-the-festa-2-2",
+   "mission": "Protect the Festa 2",
+   "block": 2,
+   "npcs": [
+    25,
+    3
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Leo Berafort",
+   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "flash-of-ruin-1-1",
+   "mission": "Flash of Ruin 1",
+   "block": 1,
+   "npcs": [
+    25,
+    33
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Ethan Waber",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "flash-of-ruin-1-2",
+   "mission": "Flash of Ruin 1",
+   "block": 2,
+   "npcs": [
+    25,
+    33
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Ethan Waber",
+   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "flash-of-ruin-2-1",
+   "mission": "Flash of Ruin 2",
+   "block": 1,
+   "npcs": [
+    25,
+    21
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Kanal",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "price-of-genocide-1-1",
+   "mission": "Price of Genocide 1",
+   "block": 1,
+   "npcs": [
+    25,
+    6
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Tonnio Rhima",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "price-of-genocide-1-2",
+   "mission": "Price of Genocide 1",
+   "block": 2,
+   "npcs": [
+    25,
+    6
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Tonnio Rhima",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "price-of-genocide-1-3",
+   "mission": "Price of Genocide 1",
+   "block": 3,
+   "npcs": [
+    25,
+    6
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Tonnio Rhima",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "price-of-genocide-2-1",
+   "mission": "Price of Genocide 2",
+   "block": 1,
+   "npcs": [
+    25,
+    6
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Tonnio Rhima",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "price-of-genocide-2-2",
+   "mission": "Price of Genocide 2",
+   "block": 2,
+   "npcs": [
+    25,
+    6
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Tonnio Rhima",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "price-of-genocide-2-3",
+   "mission": "Price of Genocide 2",
+   "block": 3,
+   "npcs": [
+    25,
+    6
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Tonnio Rhima",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "price-of-genocide-2-4",
+   "mission": "Price of Genocide 2",
+   "block": 4,
+   "npcs": [
+    25,
+    6
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Tonnio Rhima",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "illuminus-ambition-1-1",
+   "mission": "Illuminus Ambition 1",
+   "block": 1,
+   "npcs": [
+    25,
+    6
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Tonnio Rhima",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "illuminus-ambition-1-4",
+   "mission": "Illuminus Ambition 1",
+   "block": 4,
+   "npcs": [
+    25,
+    3
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Leo Berafort",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "illuminus-ambition-1-8",
+   "mission": "Illuminus Ambition 1",
+   "block": 8,
+   "npcs": [
+    25,
+    33
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Ethan Waber",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "illuminus-ambition-2-1",
+   "mission": "Illuminus Ambition 2",
+   "block": 1,
+   "npcs": [
+    25,
+    7
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Lou",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "illuminus-ambition-2-2",
+   "mission": "Illuminus Ambition 2",
+   "block": 2,
+   "npcs": [
+    25,
+    7
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Lou",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "illuminus-ambition-2-3",
+   "mission": "Illuminus Ambition 2",
+   "block": 3,
+   "npcs": [
+    25,
+    7
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Lou",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "illuminus-ambition-2-5",
+   "mission": "Illuminus Ambition 2",
+   "block": 5,
+   "npcs": [
+    25,
+    7
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Lou",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "guardian-training-1",
+   "mission": "Guardian Training",
+   "block": 1,
+   "npcs": [
+    12,
+    18
+   ],
+   "purpose": "fight beside the player: Liina Sukaya and Lumia Waber",
+   "source": "our own stand-in, not from Sega's files; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "guardian-training-2",
+   "mission": "Guardian Training",
+   "block": 2,
+   "npcs": [
+    12,
+    18
+   ],
+   "purpose": "fight beside the player: Liina Sukaya and Lumia Waber",
+   "source": "our own stand-in, not from Sega's files; tools/story_partners.py, added 2026-12-23"
+  },
+  {
+   "id": "the-mask-1-story-3",
+   "mission": "The Mask 1 Story",
+   "block": 3,
+   "npcs": [
+    25
+   ],
+   "purpose": "fight beside the player: Laia Martinez",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "the-mask-1-story-5",
+   "mission": "The Mask 1 Story",
+   "block": 5,
+   "npcs": [
+    25
+   ],
+   "purpose": "fight beside the player: Laia Martinez",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "the-mask-1-story-8",
+   "mission": "The Mask 1 Story",
+   "block": 8,
+   "npcs": [
+    25
+   ],
+   "purpose": "fight Zoal Goug beside the player: Laia Martinez",
+   "source": "quest 213100 zone 5 EVENT.entr_unit0110 (lw_Create_Apc_Lia, apc.team_into), added 2026-12-23"
+  },
+  {
+   "id": "the-mask-2-story-2",
+   "mission": "The Mask 2 Story",
+   "block": 2,
+   "npcs": [
+    25
+   ],
+   "purpose": "fight beside the player: Laia Martinez",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "the-mask-2-story-3",
+   "mission": "The Mask 2 Story",
+   "block": 3,
+   "npcs": [
+    25
+   ],
+   "purpose": "fight beside the player: Laia Martinez",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "the-mask-2-story-5",
+   "mission": "The Mask 2 Story",
+   "block": 5,
+   "npcs": [
+    25
+   ],
+   "purpose": "fight beside the player: Laia Martinez",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "desert-s-end-1-story-5",
+   "mission": "Desert's End 1 Story",
+   "block": 5,
+   "npcs": [
+    25,
+    7
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Lou",
+   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "desert-s-end-1-story-4",
+   "mission": "Desert's End 1 Story",
+   "block": 4,
+   "npcs": [
+    25,
+    7
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Lou",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "desert-s-end-2-story-2",
+   "mission": "Desert's End 2 Story",
+   "block": 2,
+   "npcs": [
+    25,
+    7
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Lou",
+   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "desert-s-end-2-story-1",
+   "mission": "Desert's End 2 Story",
+   "block": 1,
+   "npcs": [
+    25,
+    7
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Lou",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "desert-s-end-2-story-3",
+   "mission": "Desert's End 2 Story",
+   "block": 3,
+   "npcs": [
+    25,
+    7
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Lou",
+   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "desert-s-end-2-story-5",
+   "mission": "Desert's End 2 Story",
+   "block": 5,
+   "npcs": [
+    25,
+    7
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Lou",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "hive-clean-up-1-story-4",
+   "mission": "HIVE Clean-up 1 Story",
+   "block": 4,
+   "npcs": [
+    25,
+    1
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Hyuga Ryght",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "hive-clean-up-1-story-5",
+   "mission": "HIVE Clean-up 1 Story",
+   "block": 5,
+   "npcs": [
+    25,
+    1
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Hyuga Ryght",
+   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "hive-clean-up-2-story-4",
+   "mission": "HIVE Clean-up 2 Story",
+   "block": 4,
+   "npcs": [
+    25
+   ],
+   "purpose": "fight beside the player: Laia Martinez",
+   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "hive-clean-up-2-story-2",
+   "mission": "HIVE Clean-up 2 Story",
+   "block": 2,
+   "npcs": [
+    25
+   ],
+   "purpose": "fight beside the player: Laia Martinez",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "hive-clean-up-2-story-5",
+   "mission": "HIVE Clean-up 2 Story",
+   "block": 5,
+   "npcs": [
+    25
+   ],
+   "purpose": "fight beside the player: Laia Martinez",
+   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "shadow-conspiracy-1-story-5",
+   "mission": "Shadow Conspiracy 1 Story",
+   "block": 5,
+   "npcs": [
+    25,
+    5
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Maya Shidow",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "shadow-conspiracy-1-story-6",
+   "mission": "Shadow Conspiracy 1 Story",
+   "block": 6,
+   "npcs": [
+    25,
+    5
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Maya Shidow",
+   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "shadow-conspiracy-2-story-1",
+   "mission": "Shadow Conspiracy 2 Story",
+   "block": 1,
+   "npcs": [
+    25,
+    5
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Maya Shidow",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "valley-of-suspicion-1-story-5",
+   "mission": "Valley of Suspicion 1 Story",
+   "block": 5,
+   "npcs": [
+    25,
+    4
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Lucaim Nav",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "valley-of-suspicion-1-story-6",
+   "mission": "Valley of Suspicion 1 Story",
+   "block": 6,
+   "npcs": [
+    25,
+    4
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Lucaim Nav",
+   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "valley-of-suspicion-2-story-2",
+   "mission": "Valley of Suspicion 2 Story",
+   "block": 2,
+   "npcs": [
+    25,
+    4
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Lucaim Nav",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "valley-of-suspicion-2-story-3",
+   "mission": "Valley of Suspicion 2 Story",
+   "block": 3,
+   "npcs": [
+    25,
+    4
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Lucaim Nav",
+   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "rescuing-hyuga-1-story-7",
+   "mission": "Rescuing Hyuga 1 Story",
+   "block": 7,
+   "npcs": [
+    25
+   ],
+   "purpose": "fight beside the player: Laia Martinez",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "rescuing-hyuga-2-story-2",
+   "mission": "Rescuing Hyuga 2 Story",
+   "block": 2,
+   "npcs": [
+    25,
+    5
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Maya Shidow",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "rescuing-hyuga-2-story-3",
+   "mission": "Rescuing Hyuga 2 Story",
+   "block": 3,
+   "npcs": [
+    25,
+    5
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Maya Shidow",
+   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "protect-the-festa-1-story-5",
+   "mission": "Protect the Festa 1 Story",
+   "block": 5,
+   "npcs": [
+    25,
+    3
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Leo Berafort",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "protect-the-festa-1-story-6",
+   "mission": "Protect the Festa 1 Story",
+   "block": 6,
+   "npcs": [
+    25,
+    3
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Leo Berafort",
+   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "protect-the-festa-2-story-3",
+   "mission": "Protect the Festa 2 Story",
+   "block": 3,
+   "npcs": [
+    25,
+    3
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Leo Berafort",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "protect-the-festa-2-story-4",
+   "mission": "Protect the Festa 2 Story",
+   "block": 4,
+   "npcs": [
+    25,
+    3
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Leo Berafort",
+   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "flash-of-ruin-1-story-5",
+   "mission": "Flash of Ruin 1 Story",
+   "block": 5,
+   "npcs": [
+    25,
+    33
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Ethan Waber",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "flash-of-ruin-1-story-6",
+   "mission": "Flash of Ruin 1 Story",
+   "block": 6,
+   "npcs": [
+    25,
+    33
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Ethan Waber",
+   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "flash-of-ruin-2-story-3",
+   "mission": "Flash of Ruin 2 Story",
+   "block": 3,
+   "npcs": [
+    25,
+    21
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Kanal",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "price-of-genocide-1-story-5",
+   "mission": "Price of Genocide 1 Story",
+   "block": 5,
+   "npcs": [
+    25,
+    6
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Tonnio Rhima",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "price-of-genocide-1-story-6",
+   "mission": "Price of Genocide 1 Story",
+   "block": 6,
+   "npcs": [
+    25,
+    6
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Tonnio Rhima",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "price-of-genocide-1-story-4",
+   "mission": "Price of Genocide 1 Story",
+   "block": 4,
+   "npcs": [
+    25,
+    6
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Tonnio Rhima",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "price-of-genocide-2-story-2",
+   "mission": "Price of Genocide 2 Story",
+   "block": 2,
+   "npcs": [
+    25,
+    6
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Tonnio Rhima",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "price-of-genocide-2-story-4",
+   "mission": "Price of Genocide 2 Story",
+   "block": 4,
+   "npcs": [
+    25,
+    6
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Tonnio Rhima",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "price-of-genocide-2-story-6",
+   "mission": "Price of Genocide 2 Story",
+   "block": 6,
+   "npcs": [
+    25,
+    6
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Tonnio Rhima",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "illuminus-ambition-1-story-2",
+   "mission": "Illuminus Ambition 1 Story",
+   "block": 2,
+   "npcs": [
+    25,
+    6
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Tonnio Rhima",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "illuminus-ambition-1-story-7",
+   "mission": "Illuminus Ambition 1 Story",
+   "block": 7,
+   "npcs": [
+    25,
+    3
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Leo Berafort",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "illuminus-ambition-1-story-13",
+   "mission": "Illuminus Ambition 1 Story",
+   "block": 13,
+   "npcs": [
+    25,
+    33
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Ethan Waber",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "illuminus-ambition-2-story-2",
+   "mission": "Illuminus Ambition 2 Story",
+   "block": 2,
+   "npcs": [
+    25,
+    7
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Lou",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "illuminus-ambition-2-story-3",
+   "mission": "Illuminus Ambition 2 Story",
+   "block": 3,
+   "npcs": [
+    25,
+    7
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Lou",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "illuminus-ambition-2-story-5",
+   "mission": "Illuminus Ambition 2 Story",
+   "block": 5,
+   "npcs": [
+    25,
+    7
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Lou",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "illuminus-ambition-2-story-7",
+   "mission": "Illuminus Ambition 2 Story",
+   "block": 7,
+   "npcs": [
+    25,
+    7
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Lou",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "protect-the-festa-1-story-7",
+   "mission": "Protect the Festa 1 Story",
+   "block": 7,
+   "npcs": [
+    25,
+    3
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Leo Berafort",
+   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "shadow-conspiracy-1-story-7",
+   "mission": "Shadow Conspiracy 1 Story",
+   "block": 7,
+   "npcs": [
+    25,
+    5
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Maya Shidow",
+   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  }
+ ]
+}

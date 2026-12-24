@@ -31,6 +31,11 @@ namespace PsuServer.Generated
         public static readonly string[] PwStarterHealers = { "030100", "030101", "030102", "030200" };
         public const bool PwServerFills = false, PwServerHolds = false;      // the server puts things on the palette / in hand (creator 2026-11-27: only players do)
         public const bool PwStarterPalette = true;      // a character whose palette was never set gets one, once (palette_watch.json starter-palette)
+        /// <summary>sheets/bag_palette.json fixed_ rows: the goggles every character holds, always on one row of the item palette (added 2026-12-23).</summary>
+        public static readonly bool FixedOn = true;
+        public const uint FixedItem = 0x11010000;
+        public const int FixedRow = 6;
+        public const string FixedName = "Goggles";
         /// <summary>sheets/speed_meter.json: the run speed box (the Game Launcher reads its own game position).</summary>
         public const bool SmEnabled = true;
         public const uint SmPlayer = 0x828F93C0;
@@ -110,6 +115,7 @@ namespace PsuServer.Generated
             ("looks-making", "DATA", "fa_PlyDrawResMaking.afs"),
             ("screens", "DATA", "ga_screenshot.nbl"),
             ("screens-wide", "DATA", "ga_screenshot_w.nbl"),
+            ("story-clips", "DATA", "xf_ypdEvent.afs"),
         };
     }
 }

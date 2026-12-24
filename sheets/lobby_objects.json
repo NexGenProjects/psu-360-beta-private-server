@@ -24312,9 +24312,13 @@
     11.9971,
     0.0
    ],
-   "params": "01db000041200000000000000000000001000000ffffffffffffffffffffffffffffffff",
+   "params": "01db000042340000000000000000000001000000ffffffffffffffffffffffffffffffff",
    "purpose": "The casino attendant behind the left back counter (a type 67 counter of kind 1 stands before her)",
-   "source": "request 2026-12-23: 'setup all of the npcs and setup all of the counters now'; the 2010 capture Casino-Voloyal.nbl map 9300, talk 0; the script gives her no words; npcs/out/moatoob/make_rows.py"
+   "source": "request 2026-12-23: 'setup all of the npcs and setup all of the counters now'; the 2010 capture Casino-Voloyal.nbl map 9300, talk 0; the script gives her no words; npcs/out/moatoob/make_rows.py; talk, words and a talk reach of 45 (across the counter) for the casino's own script (CasinoScript.cs), request 2026-12-23: 'The casino map is supposed to have a lot of things you can do and there not setup'",
+   "talk": 0,
+   "lines": [
+    "Vol Coins are handed out here,\nonce a day."
+   ]
   },
   {
    "id": "fan-full-cz9300-counter-right",
@@ -24331,9 +24335,13 @@
     -12.0,
     0.0
    ],
-   "params": "01db000141200000000000000000000001000000ffffffffffffffffffffffffffffffff",
+   "params": "01db000142340000000000000000000001000000ffffffffffffffffffffffffffffffff",
    "purpose": "The casino attendant behind the right back counter (a type 67 counter of kind 2 stands before her)",
-   "source": "request 2026-12-23: 'setup all of the npcs and setup all of the counters now'; the 2010 capture Casino-Voloyal.nbl map 9300, talk 1; the script gives her no words; npcs/out/moatoob/make_rows.py"
+   "source": "request 2026-12-23: 'setup all of the npcs and setup all of the counters now'; the 2010 capture Casino-Voloyal.nbl map 9300, talk 1; the script gives her no words; npcs/out/moatoob/make_rows.py; talk, words and a talk reach of 45 (across the counter) for the casino's own script (CasinoScript.cs), request 2026-12-23: 'The casino map is supposed to have a lot of things you can do and there not setup'",
+   "talk": 1,
+   "lines": [
+    "Would you like to trade your\nVol Coins for a prize?"
+   ]
   },
   {
    "id": "fan-full-cz9300-reception",
@@ -28026,6 +28034,253 @@
    ],
    "purpose": "Mirev Gralca, a citizen of the full game's later chapters, where the PC patch's lobby has them",
    "source": "request 2026-12-23: 'setup all of the npcs now'; the PC Clementine patch, quest 200000 (DATA/be700a239bd497b97ba0d2c90bd46d1a) zone 4 map 1"
+  },
+  {
+   "id": "casino-machine-1",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 9,
+   "pos": [
+    -405.0,
+    0.0,
+    235.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "41d0000041a0000041a0000041a0000000000000000000000385010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The spot before slot machine 1: the action button starts its script EVENT.coli_unit9300_obje901 (casino.json, CasinoScript.cs)",
+   "source": "request 2026-12-23: 'The casino map is supposed to have a lot of things you can do and there not setup'; type 9 (8211F9C0) as the full game's lobbies use it, +0x1A = 1 needs the button; casino/out/engine"
+  },
+  {
+   "id": "casino-machine-2",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 9,
+   "pos": [
+    -465.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "41d0000041a0000041a0000041a0000000000000000000000386010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The spot before slot machine 2: the action button starts its script EVENT.coli_unit9300_obje902 (casino.json, CasinoScript.cs)",
+   "source": "request 2026-12-23: 'The casino map is supposed to have a lot of things you can do and there not setup'; type 9 (8211F9C0) as the full game's lobbies use it, +0x1A = 1 needs the button; casino/out/engine"
+  },
+  {
+   "id": "casino-machine-3",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 9,
+   "pos": [
+    -450.0,
+    0.0,
+    120.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "41d0000041a0000041a0000041a0000000000000000000000387010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The spot before slot machine 3: the action button starts its script EVENT.coli_unit9300_obje903 (casino.json, CasinoScript.cs)",
+   "source": "request 2026-12-23: 'The casino map is supposed to have a lot of things you can do and there not setup'; type 9 (8211F9C0) as the full game's lobbies use it, +0x1A = 1 needs the button; casino/out/engine"
+  },
+  {
+   "id": "casino-machine-4",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 9,
+   "pos": [
+    -403.0,
+    0.0,
+    -232.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "41d0000041a0000041a0000041a0000000000000000000000388010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The spot before slot machine 4: the action button starts its script EVENT.coli_unit9300_obje904 (casino.json, CasinoScript.cs)",
+   "source": "request 2026-12-23: 'The casino map is supposed to have a lot of things you can do and there not setup'; type 9 (8211F9C0) as the full game's lobbies use it, +0x1A = 1 needs the button; casino/out/engine"
+  },
+  {
+   "id": "casino-machine-5",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 9,
+   "pos": [
+    -330.0,
+    0.0,
+    -330.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "41d0000041a0000041a0000041a0000000000000000000000389010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The spot before slot machine 5: the action button starts its script EVENT.coli_unit9300_obje905 (casino.json, CasinoScript.cs)",
+   "source": "request 2026-12-23: 'The casino map is supposed to have a lot of things you can do and there not setup'; type 9 (8211F9C0) as the full game's lobbies use it, +0x1A = 1 needs the button; casino/out/engine"
+  },
+  {
+   "id": "casino-machine-6",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 9,
+   "pos": [
+    -233.0,
+    0.0,
+    -403.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "41d0000041a0000041a0000041a000000000000000000000038a010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The spot before slot machine 6: the action button starts its script EVENT.coli_unit9300_obje906 (casino.json, CasinoScript.cs)",
+   "source": "request 2026-12-23: 'The casino map is supposed to have a lot of things you can do and there not setup'; type 9 (8211F9C0) as the full game's lobbies use it, +0x1A = 1 needs the button; casino/out/engine"
+  },
+  {
+   "id": "casino-machine-7",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 9,
+   "pos": [
+    233.0,
+    0.0,
+    -403.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "41d0000041a0000041a0000041a000000000000000000000038b010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The spot before slot machine 7: the action button starts its script EVENT.coli_unit9300_obje907 (casino.json, CasinoScript.cs)",
+   "source": "request 2026-12-23: 'The casino map is supposed to have a lot of things you can do and there not setup'; type 9 (8211F9C0) as the full game's lobbies use it, +0x1A = 1 needs the button; casino/out/engine"
+  },
+  {
+   "id": "casino-machine-8",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 9,
+   "pos": [
+    328.0,
+    0.0,
+    -329.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "41d0000041a0000041a0000041a000000000000000000000038c010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The spot before slot machine 8: the action button starts its script EVENT.coli_unit9300_obje908 (casino.json, CasinoScript.cs)",
+   "source": "request 2026-12-23: 'The casino map is supposed to have a lot of things you can do and there not setup'; type 9 (8211F9C0) as the full game's lobbies use it, +0x1A = 1 needs the button; casino/out/engine"
+  },
+  {
+   "id": "casino-machine-9",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 9,
+   "pos": [
+    402.0,
+    0.0,
+    -233.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "41d0000041a0000041a0000041a000000000000000000000038d010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The spot before slot machine 9: the action button starts its script EVENT.coli_unit9300_obje909 (casino.json, CasinoScript.cs)",
+   "source": "request 2026-12-23: 'The casino map is supposed to have a lot of things you can do and there not setup'; type 9 (8211F9C0) as the full game's lobbies use it, +0x1A = 1 needs the button; casino/out/engine"
+  },
+  {
+   "id": "casino-machine-10",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 9,
+   "pos": [
+    465.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "41d0000041a0000041a0000041a000000000000000000000038e010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The spot before slot machine 10: the action button starts its script EVENT.coli_unit9300_obje910 (casino.json, CasinoScript.cs)",
+   "source": "request 2026-12-23: 'The casino map is supposed to have a lot of things you can do and there not setup'; type 9 (8211F9C0) as the full game's lobbies use it, +0x1A = 1 needs the button; casino/out/engine"
+  },
+  {
+   "id": "casino-machine-11",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 9,
+   "pos": [
+    402.0,
+    0.0,
+    232.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "41d0000041a0000041a0000041a000000000000000000000038f010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The spot before slot machine 11: the action button starts its script EVENT.coli_unit9300_obje911 (casino.json, CasinoScript.cs)",
+   "source": "request 2026-12-23: 'The casino map is supposed to have a lot of things you can do and there not setup'; type 9 (8211F9C0) as the full game's lobbies use it, +0x1A = 1 needs the button; casino/out/engine"
+  },
+  {
+   "id": "casino-machine-12",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 9,
+   "pos": [
+    450.0,
+    0.0,
+    120.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "41d0000041a0000041a0000041a0000000000000000000000390010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The spot before slot machine 12: the action button starts its script EVENT.coli_unit9300_obje912 (casino.json, CasinoScript.cs)",
+   "source": "request 2026-12-23: 'The casino map is supposed to have a lot of things you can do and there not setup'; type 9 (8211F9C0) as the full game's lobbies use it, +0x1A = 1 needs the button; casino/out/engine"
+  },
+  {
+   "id": "casino-roulette",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 9,
+   "pos": [
+    0.0,
+    -16.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "4364000041a0000041a0000041a0000000000000000000000398010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The roulette floor: the action button asks the server which square the player stands on, then takes a bet (EVENT.coli_unit9300_obje920)",
+   "source": "request 2026-12-23: 'The casino map is supposed to have a lot of things you can do and there not setup'; casino/out/engine, casino/out/roulette"
   }
  ]
 }

@@ -83,6 +83,9 @@ namespace PsuServer.Data
         public DateTime LastLogin = DateTime.UtcNow;
         public long SaveNumber;          // grows with every save (save_rules.json): at login the newest of MongoDB, the json file and the player's PC copy wins
 
+        public long VolCoins;            // the casino's coins, in bronze, shared by the account's characters (casino.json, added 2026-12-23)
+        public string CoinsDay = "";      // the day the last free coins were handed out, yyyy-MM-dd on the server's PC
+
         public Character InSlot(int slot) { return Characters.Find(c => c.Slot == slot); }
     }
 
@@ -1768,7 +1771,8 @@ namespace PsuServer.Data
                     { "arts", c.Arts.Select(x => (object)new Dictionary<string, object> { { "code", x.Code }, { "name", x.Name }, { "level", x.Level }, { "exp", x.Exp }, { "percent", BagFile.ArtPercent(c, x) } }).ToList() } });
             }
             return new Dictionary<string, object> {
-                { "_id", a.Xuid }, { "gamertag", a.Gamertag }, { "lastLogin", a.LastLogin }, { "saveNumber", a.SaveNumber }, { "characters", chars } };
+                { "_id", a.Xuid }, { "gamertag", a.Gamertag }, { "lastLogin", a.LastLogin }, { "saveNumber", a.SaveNumber },
+                { "volCoins", a.VolCoins }, { "coinsDay", a.CoinsDay ?? "" }, { "characters", chars } };
         }
 
         static Account FromDocument(Dictionary<string, object> d)
@@ -1776,6 +1780,8 @@ namespace PsuServer.Data
             var a = new Account { Xuid = Str(d, "_id"), Gamertag = Str(d, "gamertag") };
             if (d.TryGetValue("lastLogin", out var l) && l is DateTime dt) a.LastLogin = dt;
             if (d.TryGetValue("saveNumber", out var sn) && sn != null) a.SaveNumber = Convert.ToInt64(sn);
+            if (d.TryGetValue("volCoins", out var vc) && vc != null) a.VolCoins = Convert.ToInt64(vc);      // the casino's coins (added 2026-12-23)
+            a.CoinsDay = Str(d, "coinsDay") ?? "";
             if (d.TryGetValue("characters", out var cs) && cs is List<object> list)
             {
                 foreach (var o in list)

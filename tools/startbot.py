@@ -166,9 +166,12 @@ if p[0x2C] != 17 or p[0x30:0x40] != bytes(range(16)):
 q = packet(0xE, 0, 136)
 q[0x2C:0x30] = struct.pack('<I', 1)
 q[0x38 + 0xC:0x38 + 0x14] = struct.pack('<II', 0, 0x401)     # the player hits the first enemy
-g.sendall(q)
-p = until(g, '0E07')
-left = struct.unpack('<I', p[0x30 + 0x3C:0x30 + 0x40])[0]
+for _ in range(6):                                           # a hit can miss (the evade roll), which leaves its HP whole: swing again (added 2026-12-23)
+    g.sendall(q)
+    p = until(g, '0E07')
+    left = struct.unpack('<I', p[0x30 + 0x3C:0x30 + 0x40])[0]
+    if left < 45:
+        break
 print('hit result: hit', p[0x30], 'target', hex(struct.unpack('<I', p[0x30 + 0x18:0x30 + 0x1C])[0]), 'hp left', left)
 if p[0x30] != 1 or left >= 45:
     raise SystemExit('0E07 did not take HP off the enemy')

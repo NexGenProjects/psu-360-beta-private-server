@@ -19,6 +19,8 @@ namespace PsuServer.Servers
         public Account Account;
         public int Slot = -1;
         public Character Character;
+        /// <summary>Who the game was given as a computer partner in a mission, by party seat (100F); see Lobby.EmptySeats (added 2026-12-24).</summary>
+        public readonly Dictionary<byte, int> NpcSeats = new Dictionary<byte, int>();
         public bool GunDrawn;       // the left hand's gun is out: 0104
         public BagItem Used;        // the last item used: the game then reports a hit naming it
         public DateTime UsedAt;     // when: the game's report of an item's hit names no weapon (0xFFFFFFFF), so only a hit soon after counts as the item's
@@ -139,6 +141,7 @@ namespace PsuServer.Servers
                 handlers["0C01"] = (s, p) => StartMission(s, p);
                 handlers["0807"] = (s, p) => AreaChanged(s, p);
                 handlers["0C0E"] = (s, p) => AbandonMission(s);
+                handlers["0C11"] = (s, p) => s.Lobby?.ItemCountAsked(s, ItemCountAsk.Script(p), ItemCountAsk.Item(p));      // a mission script asks for an item count and waits (added 2026-12-23)
                 handlers["0814"] = (s, p) => MapLoaded(s, true);
                 handlers["0815"] = (s, p) => MapLoaded(s, false);
                 handlers["0808"] = (s, p) => { if (!s.LoadAnswered) MapLoaded(s, s.Lobby != null && HasObjects(s.Lobby.Map)); };
@@ -176,6 +179,7 @@ namespace PsuServer.Servers
                 handlers["101B"] = (s, p) => Invite(s, p, PartyInviteCard.Target(p));
                 handlers["080C"] = (s, p) => s.Lobby?.PartnerAsked(s, (int)PartnerAsk.Npc(p));      // a mission script's apc.create (the mag)
                 handlers["1016"] = (s, p) => s.Lobby?.PartnerTeamAsked(s, PartnerTeamAsk.Seat(p));   // its apc.team_into
+                handlers["1007"] = (s, p) => { if (p.Length > 0x2C) s.Lobby?.SceneLeft(s, p[0x2C]); };      // apc.delete in a story scene (822EE630 -> 8220CCF0: +0x2C the seat; added 2026-12-23)
                 handlers["100C"] = (s, p) => AnswerInvite(s, p);
                 handlers["1002"] = (s, p) => LeaveParty(s);
                 handlers["1506"] = (s, p) => s.Lobby?.SendCardsTo(s);
@@ -189,6 +193,8 @@ namespace PsuServer.Servers
                 Lobby.Online = () => { lock (sessions) return sessions.Values.Where(x => x.Character != null).ToList(); };
                 handlers["0102"] = (s, p) => s.Lobby?.PlayerAction(s, p);
                 handlers["0104"] = (s, p) => s.Lobby?.PlayerStance(s, p);
+                casino = new Casino(storage, settings.DataDir);
+                handlers["0D04"] = (s, p) => WorkNumber(s, p);
                 foreach (var cmd in QuietCommands) handlers[cmd] = (s, p) => { };      // replaces any handler above (0.6.205 lost 130D's this way; 1506's is replaced too, as before)
             }
         }
@@ -206,6 +212,14 @@ namespace PsuServer.Servers
                     try { lock (s) if (s.Character != null) s.Lobby?.RecoverPp(s, tick); }
                     catch (Exception e) { Log.Warn((s.Character?.Name ?? s.Conn.Name) + "'s PP refill skipped: " + e.Message); }
             }, null, tick * 1000, tick * 1000);
+            if (casino != null)
+                casinoClock = new Timer(_ =>
+                {
+                    if (!Monitor.TryEnter(casino)) return;      // a second's work still under way
+                    try { casino.Tick(Everyone()); }
+                    catch (Exception e) { Log.Warn("casino: " + e.Message); }
+                    finally { Monitor.Exit(casino); }
+                }, null, 1000, 1000);
         }
 
         protected override void OnConnect(Conn c)
@@ -530,6 +544,20 @@ namespace PsuServer.Servers
             string cmd = R.Cmd(p);
             if (handlers.TryGetValue(cmd, out var h)) lock (s) h(s, p);      // one packet of a player at a time, and not during a timed bag reload (ReloadLater)
             else Log.Info(c.Name + " unhandled " + cmd + " (" + p.Length + " bytes)");
+        }
+
+        readonly Casino casino;
+        Timer casinoClock;
+
+        /// <summary>A script's question to the server (0D04, q.work.partyworknum_get / _set; added 2026-12-23 for the casino): the answer is the number the script goes on with.</summary>
+        void WorkNumber(Session s, byte[] p)
+        {
+            const byte PartyNumber = 3;
+            if (WorkNumberAsk.Kind(p) != PartyNumber) { Log.Info(s.Conn.Name + " unhandled 0D04 kind " + WorkNumberAsk.Kind(p)); return; }
+            int answer;
+            try { answer = casino.Answer(s, WorkNumberAsk.Op(p), WorkNumberAsk.Id(p), (int)WorkNumberAsk.Value(p), (code, name) => s.Lobby.GivePrize(s, code, name)); }
+            catch (Exception e) { Log.Warn(s.Character?.Name + "'s casino question " + WorkNumberAsk.Id(p) + " failed: " + e.Message); answer = -1; }
+            s.Conn.Send(WorkNumberAnswer.Build(s.Lid, s.Gid, WorkNumberAsk.Name(p), WorkNumberAsk.Kind(p), WorkNumberAsk.Op(p), WorkNumberAsk.Spare(p), WorkNumberAsk.Id(p), WorkNumberAsk.Spare2(p), (uint)answer));
         }
 
         void Login(Session s, byte[] p)
@@ -1004,9 +1032,11 @@ namespace PsuServer.Servers
         void ObjectHappened(Session s, byte[] p)
         {
             int type = ObjectEvent.Type(p);
-            Log.Info(s.Conn.Name + " object event: type " + type + " action " + ObjectEvent.Action(p));
+            Log.Info(s.Conn.Name + " object event: type " + type + " action " + ObjectEvent.Action(p) + (p.Length >= 0x44 ? " id " + BitConverter.ToString(p, 0x2C, 24).Replace("-", "") : ""));
             if (type == PadObject && ObjectEvent.Action(p) == 0) { TakePad(s); return; }
             if (type == TransporterObject && s.Lobby != null) { s.Lobby.Transporter(s, p); return; }      // the party teleporter (added 2026-12-12)
+            if (s.Lobby != null && (ObjectEvent.Action(p) == Lobby.ObjectUsed || ObjectEvent.Action(p) == Lobby.ObjectLeft) && s.Lobby.PlayObjectUsed(s, type, ObjectEvent.Action(p) == Lobby.ObjectLeft)) return;      // a block play's own objects (added 2026-12-23)
+            if (type == 22 && s.Lobby != null && (ObjectEvent.Action(p) == Lobby.TerminalAsks || ObjectEvent.Action(p) == Lobby.TerminalUsed)) { s.Lobby.TerminalSays(s, ObjectEvent.Action(p)); return; }
             if (type != KeyObject || s.Lobby == null) return;
             s.Lobby.TakeNearestKey(s);
         }
@@ -1610,6 +1640,14 @@ namespace PsuServer.Servers
                 else FinishMission(s, home);
                 return;
             }
+            // a story's last scene leaves for a lobby of its own quest (The Mask 1: 213000 zone 1 map 9130, Base D) that this server has none of: the mission is over and
+            // the player arrives where its end door leads, instead of in its first block again (added 2026-12-23)
+            if (quest / 10 != s.Mission.Quest / 10 && s.Lobby != null && Zones.StoryScenes.Any(r => r.Place == MissionLayouts.Home(s.Lobby.Map).Id))
+            {
+                var end = Zones.BlockDoors.FirstOrDefault(d => d.Ends == "finish" && ZoneFiles.MapsOf(s.Mission.Quest).Any(m => m.Id == d.Place));
+                var lobby = end == null ? null : Zones.Maps.FirstOrDefault(m => m.Id == end.To && m.Kind == "lobby");
+                if (lobby != null) { Log.Info(s.Conn.Name + "'s story ends in a lobby this server doesn't have (quest " + quest + " map " + mapId + ")"); FinishMission(s, lobby); return; }
+            }
             var maps = ZoneFiles.MapsOf(s.Mission.Quest);
             var map = maps.FirstOrDefault(m => m.Zone == zone && m.MapId == mapId) ?? maps.First();
             bool sameMission = s.Lobby?.Map.Quest == map.Quest;
@@ -1693,13 +1731,13 @@ namespace PsuServer.Servers
             if (s.Lobby == null || c == null) return;
             var pad = Zones.Teleporters.Where(t => t.Place == s.Lobby.Map.Id).OrderBy(t => Square(t.X - c.X) + Square(t.Z - c.Z)).FirstOrDefault();
             if (pad == null || !pad.Warp) return;      // a pad to look at, on a block door
-            if (!s.Lobby.PadOut(pad.Id)) { Log.Info(s.Conn.Name + " stepped on finish pad " + pad.Id + " before its fight was down: not used"); return; }
             var m = s.Lobby.Map;
             Log.Info(s.Conn.Name + " took warp pad " + pad.Id + " to " + (int)pad.ToX + " " + (int)pad.ToY + " " + (int)pad.ToZ);
             s.Conn.Send(WarpTo.Build(s.Gid, s.Gid, s.Gid, s.Lid, (ushort)(pad.ToDir * 182.0416f),      // the game finds the player by gid and seat (822366B0)
                 c.X, c.Y, c.Z, pad.ToX, pad.ToY, pad.ToZ, (uint)m.Quest, (uint)m.Zone, (uint)m.MapId, 0));
             s.Conn.Send(ObjectDone.Build(s.Gid, 0xFFFFFFFF, 0, PadObject, 0));
             c.X = pad.ToX; c.Y = pad.ToY; c.Z = pad.ToZ; c.Dir = pad.ToDir;
+            if (ImportedMissions.PadFlags.TryGetValue(pad.Id, out int carried)) s.Lobby.WorkFlag(carried);      // 823C7690: a pad's own flags once it has carried someone (added 2026-12-24)
         }
 
         /// <summary>The room has finished loading: its mag and storage (Lobby.SendStorage).</summary>

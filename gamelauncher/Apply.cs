@@ -29,8 +29,22 @@ namespace GameLauncher
             GamePatch(store, notes);
             Controller(store, notes);
             MapCopies(notes);
+            CelShading(store, notes);
             GameFiles(store, notes, emulatorRunning);
             return notes;
+        }
+
+        /// <summary>
+        /// The cel shading setting's shader file (added 2026-12-23), made from this PC's own copy of the game's file by CelShaders, only when the setting
+        /// is on. The original is never changed; without the made file the game loads the original and looks as before.
+        /// </summary>
+        static void CelShading(Store store, List<string> notes)
+        {
+            string value = store.Get("cel-shading");
+            if (value == null || !value.Contains("0x825F1C00=") || value.Contains("0x825F1C00=0x4BFD3A21")) return;      // not chosen, or Off: the game's own call
+            string xex = Paths.FindGame();
+            if (xex == null) return;
+            if (!CelShaders.Ensure(Path.Combine(Path.GetDirectoryName(xex), "DATA", "Module", "Shader"), out var note)) notes.Add("Cel shading could not be set up, the game will look as before: " + note);
         }
 
         /// <summary>Where GameFiles keeps the game's own copies, in the game's DATA folder (added 2026-12-22).</summary>

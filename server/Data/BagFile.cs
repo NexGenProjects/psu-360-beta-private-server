@@ -405,6 +405,7 @@ namespace PsuServer.Data
             lock (sold) legal.UnionWith(sold);
             lock (imported) legal.UnionWith(imported.Keys.Select(k => k & VariantMask));      // the Item Manager's imported weapons (dev/Imported Items.json)
             legal.UnionWith(Generated.Shops.Catalog.Select(i => i.Code & VariantMask));      // every item of the game's own lists: a mission made with the Mission Importer drops any of them (2026-11-17 09:44: EMMY's 13 [B] Ore C. from Fight For Food were taken away)
+            if (Generated.Systems.FixedOn) legal.Add(Generated.Systems.FixedItem & VariantMask);      // the goggles everyone holds (added 2026-12-23)
             var bad = c.Items.Where(i => !legal.Contains((uint)i.Code & VariantMask) || i.Count < 1 || i.Count > MaxStack).ToList();
             foreach (var i in bad) c.Items.Remove(i);
             if (c.Items.Count > MaxItems) c.Items.RemoveRange(MaxItems, c.Items.Count - MaxItems);
@@ -564,6 +565,7 @@ namespace PsuServer.Data
         {
             c.Palette = System.Convert.ToBase64String(right.Concat(left).Concat(items).ToArray());
             ClearOffPalette(c);
+            PutFixed(c);      // a palette saved without the goggles gets them back (added 2026-12-23)
         }
 
         /// <summary>An item the player put on the palette themselves is theirs to keep there: its OffPalette mark goes (KeepOffPalette).</summary>
@@ -616,6 +618,64 @@ namespace PsuServer.Data
         /// healers (sheets/palette_watch.json starter-healers, in bag order). Weapons that left the bag leave the palette. Returns what was put on, or null.
         /// </summary>
         public static string FillPalette(Character c)
+        {
+            bool given = GiveFixed(c);
+            string put = FillRows(c);
+            bool row = PutFixed(c);
+            return !given && !row ? put : (put == null ? "" : put + "; ") + Generated.Systems.FixedName + (given ? " put in the bag and" : "") + " on palette row " + Generated.Systems.FixedRow;
+        }
+
+        /// <summary>The goggles (sheets/bag_palette.json fixed_ rows, added 2026-12-23): never sold, dropped, stored, fed or used up, and never off the palette.</summary>
+        public static bool IsFixed(uint code) => Generated.Systems.FixedOn && code == Generated.Systems.FixedItem;
+        public static bool IsFixed(BagItem item) => item != null && IsFixed((uint)item.Code);
+
+        /// <summary>One pair of goggles in every bag, never two. A full bag gets them as soon as a place is free (the next time the bag goes out). True when they were put in.</summary>
+        static bool GiveFixed(Character c)
+        {
+            if (!Generated.Systems.FixedOn) return false;
+            var have = c.Items.Where(IsFixed).ToList();
+            foreach (var extra in have.Skip(1)) c.Items.Remove(extra);
+            if (have.Count > 0) { have[0].Count = 1; have[0].Equipped = 0; have[0].OffPalette = 0; return false; }
+            if (c.Items.Count >= MaxItems) return false;
+            uint code = Generated.Systems.FixedItem;
+            c.Items.Add(new BagItem { Id = NewId(c), Code = code, Count = 1, Type = (int)(code >> 24), Name = Generated.Systems.FixedName });
+            return true;
+        }
+
+        /// <summary>
+        /// The goggles onto their row of the saved item palette. What stood there moves to an empty row; when all the others are taken it only leaves
+        /// the palette (it stays in the bag). True when the saved palette changed.
+        /// </summary>
+        public static bool PutFixed(Character c)
+        {
+            if (!c.Items.Any(IsFixed)) return false;
+            var palette = c.Palette.Length > 0 ? System.Convert.FromBase64String(c.Palette) : null;
+            if (palette == null || palette.Length < PaletteListBytes * 3)
+            {
+                palette = new byte[PaletteListBytes * 3];
+                for (int i = 0; i < PaletteListBytes * 2; i++) palette[i] = 0xFF;
+            }
+            int Row(int row) => PaletteListBytes * 2 + row * 4;
+            bool Free(uint code) => code == 0 || code == 0xFFFFFFFF;
+            uint item = Generated.Systems.FixedItem;
+            int home = Generated.Systems.FixedRow - 1;
+            uint there = R.U32Be(palette, Row(home));
+            bool changed = there != item;
+            for (int row = 0; row < PaletteRows; row++)
+                if (row != home && R.U32Be(palette, Row(row)) == item) { W.U32(palette, Row(row), 0); changed = true; }
+            if (!changed) return false;
+            W.U32Be(palette, Row(home), item);
+            var rows = Enumerable.Range(0, PaletteRows).Where(r => r != home).ToList();
+            if (!Free(there) && there != item && !rows.Any(r => R.U32Be(palette, Row(r)) == there))
+            {
+                int to = rows.FindIndex(r => Free(R.U32Be(palette, Row(r))));
+                if (to >= 0) W.U32Be(palette, Row(rows[to]), there);
+            }
+            c.Palette = System.Convert.ToBase64String(palette);
+            return true;
+        }
+
+        static string FillRows(Character c)
         {
             bool neverSet = c.Palette.Length == 0;      // no palette saved yet: a new character (palette_watch.json starter-palette)
             var palette = c.Palette.Length > 0 ? System.Convert.FromBase64String(c.Palette) : null;
