@@ -938,7 +938,10 @@ def gen_room_data():
             '            new Person { Npc = %d, Name = %s, Body = %s, Parts = new uint[] { %s }, Face = %s, Weapon = 0x%s, WeaponName = %s, Links = %s },' % (
                 w['npc'], cs_str(w['name']), hx(w['body']), ', '.join(w['parts']), hx(w['face']), w['weapon'].upper(), cs_str(w['weapon_name']), hx(w['links'])) for w in sp['people']] + [
             '        };', '        public static readonly Team[] Teams =', '        {'] + [
-            '            new Team { Mission = %s, Block = %d, Npcs = new[] { %s } },' % (cs_str(r['mission']), r['block'], ', '.join(map(str, r['npcs']))) for r in sp['rows']] + ['        };', '    }']
+            '            new Team { Mission = %s, Block = %d, Npcs = new[] { %s } },' % (cs_str(r['mission']), r['block'], ', '.join(map(str, r['npcs']))) for r in sp['rows']] + ['        };',
+            '        /// <summary>Whose partner card finishing a story gives (added 2026-12-24).</summary>',
+            '        public sealed class Card { public string Mission, Comment; public int Npc; }', '        public static readonly Card[] Cards =', '        {'] + [
+            '            new Card { Mission = %s, Npc = %d, Comment = %s },' % (cs_str(r['mission']), r['npc'], cs_str(r['comment'])) for r in sp['cards']] + ['        };', '    }']
     jb = load('jukebox.json')
     out += ['', '    /// <summary>From sheets/jukebox.json: which Jukebox slots the list shows (S2C 1325) and their titles (the game patch does the rest).</summary>',
             '    public static class Jukebox', '    {',

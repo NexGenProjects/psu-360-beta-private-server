@@ -698,6 +698,9 @@ namespace PsuServer.Data
         }
 
         /// <summary>The name boards of a place with words to show (lobby_objects.json caption, tools/full360_boards.py). Added 2026-12-21.</summary>
+        /// <summary>A block's play objects by the number the game names them with in 0F0A (the u16 at +4 of an object's identity). Added 2026-12-24.</summary>
+        public static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Dictionary<int, Zones.LobbyObject>> PlayNumbers = new System.Collections.Concurrent.ConcurrentDictionary<string, Dictionary<int, Zones.LobbyObject>>();
+
         public static List<Zones.LobbyObject> CaptionsAt(string place) => Zones.LobbyObjects.Where(o => o.Place == place && !string.IsNullOrEmpty(o.Caption) && o.Params.Length > 0x10).ToList();
 
         public static List<Zones.LobbyObject> SpeakersAt(string place) => Zones.LobbyObjects.Where(o => o.Place == place && o.Talk >= 0 && o.Lines.Length > 0).ToList();
@@ -938,7 +941,13 @@ namespace PsuServer.Data
                 var bosses = Zones.Bosses.Where(b => b.Place == m.Id).ToList();
                 var fences = Zones.Fences.Where(f => f.Place == m.Id).ToList();
                 var things = Zones.Things.Where(t => t.Place == m.Id && Zones.MapObjectKinds.Any(k => k.Id == t.Kind && k.Tool == "object")).ToList();
-                w.U16(raws.Count + dressers.Count + transporters.Count + things.Count + fences.Count * 2 + fences.Count(f => f.TerminalModel >= 0) + npcs.Count + talkers.Count + bosses.Count + pads.Count + shops.Count * 2 + objects.Count + doors.Count + goals.Count + keys.Count + arrivals.Count + spawns.Count + boxes.Count + markers.Count + mapDoors.Count + 1);
+                int setObjects = raws.Count + dressers.Count + transporters.Count + things.Count + fences.Count * 2 + fences.Count(f => f.TerminalModel >= 0) + npcs.Count + talkers.Count + bosses.Count + pads.Count + shops.Count * 2 + objects.Count + doors.Count + goals.Count + keys.Count + arrivals.Count + spawns.Count + boxes.Count + markers.Count + mapDoors.Count + 1;
+                w.U16(setObjects);
+                if (i == 0)      // the play's objects come last, and the game names an object by its place in this list (added 2026-12-24)
+                {
+                    var own = plays.SelectMany(x => x.Objects).ToList();
+                    PlayNumbers[m.Id] = Enumerable.Range(0, own.Count).ToDictionary(n => setObjects - own.Count + n, n => own[n]);
+                }
                 w.Ptr(w.Position + 4);
 
                 int entranceParams = Standard(w, EntranceClass, EntranceType, saved?.X ?? m.X, saved?.Y ?? m.Y, saved?.Z ?? m.Z, 0, saved?.Dir ?? m.Dir, 0, EntranceParams);

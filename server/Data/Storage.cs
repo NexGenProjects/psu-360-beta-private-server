@@ -48,6 +48,7 @@ namespace PsuServer.Data
         public long RoomId;              // the number of this character's own room
         public string MagName = "";      // the name given to the mag in the room
         public string MagText = "";      // the game's own 0xF8 bytes about the mag (1319), base64
+        public List<int> StoryCards = new List<int>();      // story partner cards (by npc) not in the database's list: all of them without MongoDB, else ones still to be written there (added 2026-12-24)
         public bool MagCardHeld;         // the player holds their mag's partner card (its card in their list in PSU / mags / 'partner cards'); not saved here, read with the list
         public int MagSong = -1;         // the Jukebox song the room plays (130D kind 0x18), -1 none picked
         public int MagForm;              // the mag's form, 0 to 0x28 (1327 +0x930, S2C 1312)
@@ -296,7 +297,9 @@ namespace PsuServer.Data
                     var rows = boxes.All(list).Where(d => Text(d, "place") == place).Select(d => new Zones.Box {
                         Id = Text(d, "_id"), Place = place, MongoList = list, X = (float)Num(d, "x"), Y = (float)Num(d, "y"), Z = (float)Num(d, "z"), Ry = (float)Num(d, "facing"),
                         Model = (int)Num(d, "model"), Hits = Math.Max(1, (int)Num(d, "hits")), Table = (int)Num(d, "dropTable"), Type = (int)Num(d, "dropType"),
-                        ShowFlag = ImportedMissions.BoxFlag(place, d.ContainsKey("showFlag") ? (int)Num(d, "showFlag") : 0xFFFF), Slot = (int)Num(d, "id") }).ToList();
+                        // the flag it waits for (waitsFlag), as ImportedMissions reads it: without it the box kept the shared 32, which was then held back for every box of
+                        // the block (Lobby's BoxWaits): The Mask 2's trap area had no boxes, so no keys (added 2026-12-24)
+                        ShowFlag = d.ContainsKey("waitsFlag") && Num(d, "waitsFlag") > 0 ? (int)Num(d, "waitsFlag") : ImportedMissions.BoxFlag(place, d.ContainsKey("showFlag") ? (int)Num(d, "showFlag") : 0xFFFF), Slot = (int)Num(d, "id") }).ToList();
                     var seen = new HashSet<int>();
                     foreach (var bad in rows.Where(b => b.Slot < FirstBoxId || b.Slot > LastBoxId || !seen.Add(b.Slot)).ToList())
                     {
@@ -902,7 +905,7 @@ namespace PsuServer.Data
 
         /// <summary>The mag ate: form, stat1-stat5 and the level they make (for reading) set in the mag document; its Meseta and storage are left as they are.</summary>
         /// <summary>One partner card as the Partner Cards list shows it (sheets/mag_storage.json partner_cards).</summary>
-        public sealed class PartnerCard { public string Id = "", Name = "", Kind = "", Comment = ""; public byte Race, Sex, Job; public int Form; }
+        public sealed class PartnerCard { public string Id = "", Name = "", Kind = "", Comment = ""; public byte Race, Sex, Job; public int Form, Npc; }
 
         public static bool MagIsPartner(Character c) => Generated.MagActs.Evolutions.Any(e => e.Partner && e.Form == c.MagForm);
 
@@ -917,6 +920,54 @@ namespace PsuServer.Data
             int Stat(int k) => k < c.MagStats.Count ? c.MagStats[k] : 0;
             return new PartnerCard { Id = Generated.MagActs.MagDoc, Kind = "mag", Name = c.MagName.Length > 0 ? c.MagName : "Partner machine", Comment = Generated.MagActs.CardComment,
                 Race = Generated.MagActs.CardRace, Sex = Generated.MagActs.CardSex, Job = (byte)(Stat(2) > Stat(0) && Stat(2) > Stat(1) ? 2 : Stat(1) > Stat(0) ? 1 : 0), Form = c.MagForm };
+        }
+
+        /// <summary>A story character's card as the list shows it (added 2026-12-24), or null for someone the server has no look for.</summary>
+        static PartnerCard StoryCard(int npc)
+        {
+            var who = Generated.StoryPartners.People.FirstOrDefault(x => x.Npc == npc);
+            return who == null ? null : new PartnerCard { Id = "story-" + npc, Kind = "story", Npc = npc, Name = who.Name, Race = who.Body[0], Sex = who.Body[1], Job = who.Body[2],
+                Comment = Generated.StoryPartners.Cards.FirstOrDefault(x => x.Npc == npc)?.Comment ?? "" };
+        }
+
+        /// <summary>
+        /// A story's card given to a player (added 2026-12-24), theirs for good until the server takes it away ('kept forever until the server says to take it away'):
+        /// with MongoDB the list in PSU / mags / 'partner cards' is what they have, so a card a host takes out there is gone; without it their save holds it.
+        /// False when they have it already.
+        /// </summary>
+        public bool GiveStoryCard(Character c, int npc)
+        {
+            lock (gate)
+            {
+                if (StoryCard(npc) == null || PartnerCardsOf(c).Any(x => x.Kind == "story" && x.Npc == npc)) return false;
+                c.StoryCards.Add(npc);
+                WriteStoryCards(c);
+                return true;
+            }
+        }
+
+        /// <summary>The save's story cards into the database's list, and out of the save once they are there; they stay in the save while it can't be written.</summary>
+        void WriteStoryCards(Character c)
+        {
+            if (mongo == null || c.Name.Length == 0 || c.StoryCards.Count == 0) return;
+            string key = MagCollection(c.Name);
+            try
+            {
+                var cards = CardsIn(PartnerCardsDoc(), key).Select(d => (object)d).ToList();
+                foreach (var card in c.StoryCards.Distinct().Select(StoryCard).Where(x => x != null))
+                    if (!cards.OfType<Dictionary<string, object>>().Any(d => Str(d, "kind") == "story" && (int)Number(d, "npc") == card.Npc))
+                        cards.Add(new Dictionary<string, object> { { "name", card.Name }, { "kind", card.Kind }, { "npc", card.Npc }, { "race", (int)card.Race }, { "sex", (int)card.Sex }, { "class", (int)card.Job }, { "comment", card.Comment } });
+                mongo.Upsert(Generated.MagActs.PartnerCardsCollection, Generated.MagActs.PartnerCardsDoc, new Dictionary<string, object> { { "players." + key, cards } }, mainDatabase);
+                c.StoryCards.Clear();
+            }
+            catch (Exception e) { Log.Warn("MongoDB write failed, " + c.Name + "'s new partner cards wait in their save: " + e.Message); }
+        }
+
+        /// <summary>The list with the save's story cards the document doesn't hold (added 2026-12-24).</summary>
+        static List<PartnerCard> WithStoryCards(List<PartnerCard> cards, Character c)
+        {
+            foreach (int npc in c.StoryCards) if (!cards.Any(x => x.Kind == "story" && x.Npc == npc) && StoryCard(npc) is PartnerCard card) cards.Add(card);
+            return cards;
         }
 
         /// <summary>Everyone's partner cards: the one document <mongo_db> / mags / 'partner cards' (mag_storage.json), its 'players' field a list of cards under each player's name.</summary>
@@ -961,21 +1012,22 @@ namespace PsuServer.Data
             {
                 if (mongo != null && c.Name.Length > 0)
                 {
+                    WriteStoryCards(c);      // ones that couldn't be written when they were given (added 2026-12-24)
                     try
                     {
                         var list = CardsIn(PartnerCardsDoc(), MagCollection(c.Name));
                         c.MagCardHeld = list.Any(d => Str(d, "kind") == "mag");
-                        return list.Select(d => new PartnerCard
+                        return WithStoryCards(list.Select(d => new PartnerCard
                         {
                             Id = Str(d, "kind") == "mag" ? Generated.MagActs.MagDoc : Str(d, "name"), Name = Str(d, "name"), Kind = Str(d, "kind"), Comment = Str(d, "comment"),
-                            Form = (int)Number(d, "form"), Race = (byte)Number(d, "race"), Sex = (byte)Number(d, "sex"), Job = (byte)Number(d, "class")
-                        }).Where(x => x.Name.Length > 0).ToList();
+                            Form = (int)Number(d, "form"), Npc = (int)Number(d, "npc"), Race = (byte)Number(d, "race"), Sex = (byte)Number(d, "sex"), Job = (byte)Number(d, "class")
+                        }).Where(x => x.Name.Length > 0).ToList(), c);
                     }
                     catch (Exception e) { Log.Warn("MongoDB read failed, " + c.Name + "'s partner cards: " + e.Message); }
                 }
             }
             var mine = MagCard(c);
-            return mine == null ? new List<PartnerCard>() : new List<PartnerCard> { mine };
+            return WithStoryCards(mine == null ? new List<PartnerCard>() : new List<PartnerCard> { mine }, c);
         }
 
         public void SaveMagStatus(Character c)
@@ -1766,6 +1818,7 @@ namespace PsuServer.Data
                     { "slot", c.Slot }, { "name", c.Name }, { "block", c.Block }, { "options", c.Options }, { "map", c.Map }, { "lastFieldMap", c.LastFieldMap }, { "roomId", c.RoomId }, { "magName", c.MagName }, { "magText", c.MagText }, { "magSong", c.MagSong }, { "palette", c.Palette },
                     { "x", c.X }, { "y", c.Y }, { "z", c.Z }, { "dir", c.Dir }, { "spots", spots }, { "meseta", c.Meseta }, { "level", c.Level }, { "exp", c.Exp }, { "nextItem", c.NextItem }, { "created", c.Created },
                     { "classPoints", c.ClassPoints.Select(v => (object)v).ToList() }, { "restored", c.Restored.Select(v => (object)v).ToList() }, { "classPending", c.ClassPending },
+                    { "storyCards", c.StoryCards.Select(v => (object)v).ToList() },      // partner cards from the stories (added 2026-12-24)
                     { "roomGoods", (c.RoomGoods ?? new string[0]).Select(v => (object)(v ?? "")).ToList() },      // Your Room's goods slots (added 2026-12-22)
                     { "items", c.Items.Select(i => (object)new Dictionary<string, object> { { "id", i.Id }, { "code", i.Code }, { "count", i.Count }, { "type", i.Type }, { "equipped", i.Equipped }, { "ppUsed", i.PpUsed }, { "grind", i.Grind }, { "grindLimit", i.GrindLimit }, { "critAtp", i.CritAtp }, { "critElement", i.CritElement }, { "element", i.Element }, { "elementPercent", i.ElementPercent }, { "offPalette", i.OffPalette }, { "name", i.Name }, { "technics", i.Technics.Select(v => (object)v).ToList() }, { "details", BagFile.Describe(i, c) } }).ToList() },
                     { "arts", c.Arts.Select(x => (object)new Dictionary<string, object> { { "code", x.Code }, { "name", x.Name }, { "level", x.Level }, { "exp", x.Exp }, { "percent", BagFile.ArtPercent(c, x) } }).ToList() } });
@@ -1796,6 +1849,8 @@ namespace PsuServer.Data
                         foreach (var e in spots)
                             if (e.Value is Dictionary<string, object> v)
                                 character.Spots[e.Key] = new Spot { X = (float)Num(v, "x"), Y = (float)Num(v, "y"), Z = (float)Num(v, "z"), Dir = (float)Num(v, "dir") };
+                    if (c.TryGetValue("storyCards", out var sc) && sc is List<object> cardsHeld)
+                        character.StoryCards.AddRange(cardsHeld.Select(v => Convert.ToInt32(v)));
                     if (c.TryGetValue("restored", out var rs) && rs is List<object> given)
                         character.Restored.AddRange(given.Select(v => Convert.ToString(v)));
                     if (c.TryGetValue("roomGoods", out var rg) && rg is List<object> goods)      // Your Room's goods slots (added 2026-12-22)

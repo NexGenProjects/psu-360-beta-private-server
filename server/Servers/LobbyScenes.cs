@@ -140,6 +140,44 @@ namespace PsuServer.Servers
             return true;
         }
 
+        /// <summary>
+        /// A trap (0x2B, TObjUnitTrap 82116ED8) does nothing by itself online: it says 19 when someone comes near (+0x6C who) and 29 for each shot (+0x6C the way it points),
+        /// and the server answers both with 1211 under the trap's own handle (+0x48): 2 = turn to them, 9 = fire (823C6950, 823C6B10; its game half 82118260). 12 = it is
+        /// switched off: bit 0 of its mark, after which it gets no more answers (823C64F0). Added 2026-12-24: unanswered, no trap ever fired.
+        /// </summary>
+        public const int TrapObject = Trap;
+        const int TrapSees = 19, TrapShoots = 29, TrapEnds = 12, TrapTurn = 2, TrapFire = 9, TrapShare = 0xA;
+        const int IdNumberAt = 0x30, IdMarkAt = 0x34, EventHandleAt = 0x48, EventValueAt = 0x6C;
+        readonly Dictionary<uint, Zones.LobbyObject> traps = new Dictionary<uint, Zones.LobbyObject>();
+        public bool TrapSays(Session s, byte[] p)
+        {
+            int action = ObjectEvent.Action(p), word = (int)R.U32(p, IdMarkAt);
+            if (action != TrapSees && action != TrapShoots && action != TrapEnds || word < 0 || word >= ZoneFiles.Marks) return false;
+            uint handle = R.U32(p, EventHandleAt), value = R.U32(p, EventValueAt), mark;
+            List<Session> all;
+            bool fresh = false;
+            lock (gate)
+            {
+                all = players.ToList();
+                mark = BitConverter.ToUInt32(marks, word * 4);
+                if ((mark & 1) != 0) return true;
+                if (action == TrapEnds) BitConverter.GetBytes(mark |= 1).CopyTo(marks, word * 4);
+                else if (!traps.ContainsKey(handle) && ZoneFiles.PlayNumbers.TryGetValue(map.Id, out var numbers) && numbers.TryGetValue(R.U16(p, IdNumberAt), out var o) && o.Type == Trap) { traps[handle] = o; fresh = true; }
+            }
+            if (fresh || action == TrapEnds) Log.Info("trap " + handle.ToString("X") + (action == TrapEnds ? " is switched off" : " (" + traps[handle].Id + ") wakes: " + Be16(traps[handle].Params, TrapShare) + "% a hit"));
+            foreach (var o in all)
+                o.Conn.Send(action == TrapEnds ? ObjectMark.Build(o.Lid, o.Gid, (ushort)word, mark) : ObjectDone.Build(o.Gid, handle, value, action == TrapSees ? TrapTurn : (uint)TrapFire, 0));
+            return true;
+        }
+
+        /// <summary>What a trap's hit takes off a player: the share of their full health in its settings (+0xA, percent), whatever their defence, never missed and never critical
+        /// (823AFF98 marks the attack 0x4520C, 823AB410 does the rest). Null: the attacker is no trap of this block.</summary>
+        Combat.Outcome TrapHit(uint from, Fighter target)
+        {
+            if (target?.Player == null) return null;
+            lock (gate) return traps.TryGetValue(from, out var o) ? new Combat.Outcome { Damage = target.MaxHp * Math.Min(100, Be16(o.Params, TrapShare)) / 100 } : null;
+        }
+
         /// <summary>Works an object's flags, at once or after a floor switch's own delay.</summary>
         void Raise(Session s, Zones.LobbyObject o, bool left = false)
         {
@@ -195,6 +233,26 @@ namespace PsuServer.Servers
         }
 
         /// <summary>
+        /// A story character's record as the game's own file has it (Chara_aNN.ynr, 8231C948): name, body, parts and face, and nothing in the body measurements (+0x6C..+0xA3), which
+        /// are zero for all 42 of them in the beta and AOTI. Online the game takes only the name from its file and the rest from here (8231C1B8). They were built on the mag's record
+        /// and kept her measurements: Ethan's neck looked wrong (added 2026-12-24).
+        /// </summary>
+        const int LookBody = 0x40, LookParts = 0x48, LookFace = 0x60, LookMeasures = 0x6C, LookNumbers = 0xA4, LookScales = 0xC0, LookClasses = 0xD4;
+        static byte[] StoryLook(string name, byte[] body, uint[] parts, byte[] face)
+        {
+            var look = new byte[Convert.FromBase64String(MagActs.PartyLook).Length];
+            var letters = System.Text.Encoding.Unicode.GetBytes(name);
+            Array.Copy(letters, 0, look, 0, Math.Min(letters.Length, LookBody - 2));
+            Array.Copy(body, 0, look, LookBody, body.Length);
+            for (int i = 0; i < parts.Length; i++) W.U32(look, LookParts + i * 4, parts[i]);
+            Array.Copy(face, 0, look, LookFace, Math.Min(face.Length, LookMeasures - LookFace));
+            W.U16(look, LookNumbers, 1);
+            for (int at = LookScales; at < LookClasses; at += 4) W.U32(look, at, 0x10000);
+            for (int at = LookClasses; at + 4 <= look.Length; at += 4) W.U16(look, at, 1);      // every class at level 1
+            return look;
+        }
+
+        /// <summary>
         /// The scene asks for one of its people: the same three answers the mag's call gets (0201 with the partner mark, 100F, 1004), with the beta's own look
         /// for that person and no weapon. Someone asked for again keeps the seat and object they had. False when the block's scenes have no such person.
         /// </summary>
@@ -212,8 +270,13 @@ namespace PsuServer.Servers
                 one = cast.FirstOrDefault(m => m.Npc == npc);
                 if (one == null)
                 {
-                    ushort obj = MagActs.PartyObjectIds.Reverse().FirstOrDefault(id => !players.Any(p => p.Lid == id) && !magObjects.ContainsValue(id) && !cast.Any(m => m.Object == id));
-                    int seat = Enumerable.Range(1, PartySlots - 1).Reverse().FirstOrDefault(n => !cast.Any(m => m.Seat == n));
+                    // clear of the block's own partners too: a play's people come while they stand there (The Mask 2's Vol brothers beside Laia, added 2026-12-24)
+                    var mates = storyMates.TryGetValue(s, out var here) ? here : new List<Session>();
+                    var team = StoryTeam(s);
+                    bool Held(int n) => cast.Any(m => m.Seat == n) || magPartners.ContainsKey(s) && n == MagActs.PartyTeamSlot
+                        || mates.Any(m => Array.IndexOf(team, (int)m.Gid - 1) is int i && i >= 0 && Generated.StoryPartners.Seats[i] == n);
+                    ushort obj = MagActs.PartyObjectIds.Reverse().FirstOrDefault(id => !players.Any(p => p.Lid == id) && !magObjects.ContainsValue(id) && !cast.Any(m => m.Object == id) && !mates.Any(m => m.Lid == id));
+                    int seat = Enumerable.Range(1, PartySlots - 1).Reverse().FirstOrDefault(n => !Held(n));
                     if (obj == 0 || seat == 0) { Log.Info(who.Name + ": no free partner place in " + map.Name + " (the scene waits for them)"); return true; }
                     // from the last seat down: clear of the mag's, and ZoneFiles.AfterScenes empties the same seats
                     cast.Add(one = new CastMember { Npc = npc, Seat = seat, Object = obj });
@@ -221,13 +284,7 @@ namespace PsuServer.Servers
             }
             var person = StoryScripts.Who(npc);
             var c = s.Character;
-            var look = Convert.FromBase64String(MagActs.PartyLook);
-            Array.Clear(look, 0, 0x40);
-            var name = System.Text.Encoding.Unicode.GetBytes(person.Name);
-            Array.Copy(name, 0, look, 0, Math.Min(name.Length, 0x3E));
-            Array.Copy(person.Body, 0, look, 0x40, person.Body.Length);
-            for (int i = 0; i < person.Parts.Length; i++) W.U32(look, 0x48 + i * 4, person.Parts[i]);
-            Array.Copy(person.Face, 0, look, 0x60, person.Face.Length);
+            var look = StoryLook(person.Name, person.Body, person.Parts, person.Face);
             int level = Math.Min(c.Level, BagFile.LevelLimitNow);
             var made = new Session { Character = new Character { Name = person.Name, Level = level, Block = Convert.ToBase64String(look), Dir = c.Dir, X = c.X, Y = c.Y, Z = c.Z }, Gid = (uint)npc + 1, Lid = one.Object, HasPosition = true };
             var block = Block(made, map.Quest, map.Zone, map.MapId, s.Entry);
@@ -243,6 +300,9 @@ namespace PsuServer.Servers
             W.Utf16(t, 0x10, person.Name, 0x40);
             W.U16(t, 0x50, (ushort)level);
             W.U16(t, 0x58, (ushort)npc);
+            // someone a play brings in who isn't in the block's team: not marked as in the team (slot +0x55), or the health bars list them as a fellow (822CD960 -> 82207E30);
+            // apc.team_into turns the mark on (1016) for one the script does put in it (added 2026-12-24)
+            if (StoryScripts.PlaysAt(map, new List<StoryScripts.Scene>()).Any(x => x.Cast.Contains(npc)) && !StoryTeam(s).Contains(npc)) t[0x55] = 0;
             s.Conn.Send(PartyMember.Build(s.Gid, t));
             Log.Info(person.Name + " comes into the scene in " + map.Name + " (partner " + npc + ", object " + one.Object + ", seat " + one.Seat + ")");
             Melty.Pass("scene-person");

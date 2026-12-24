@@ -39,6 +39,8 @@ namespace PsuServer.Servers
         public bool PartySent;          // the game has been told who is in this player's party
         public Party Party;                 // null: a party of one
         public bool MagInParty;             // their mag is in their party, in a slot after the players' (mag_evolution.json party)
+        /// <summary>Story characters invited by their partner cards, by npc, in the order they came (story_partners.json cards; added 2026-12-24).</summary>
+        public readonly List<int> Partners = new List<int>();
         public bool MagWasInMission;        // the place their game last loaded was a mission (where the game seats the mag itself)
         public Session InvitedBy;           // the leader whose invite is waiting for an answer
         public Where Place;                 // where the party is told this player is (100E)
@@ -249,6 +251,7 @@ namespace PsuServer.Servers
         {
             if (s.Character == null) return;
             if (target == Lobby.MagCardGid(s)) { InviteMag(s); return; }      // the mag's own card (mag_evolution.json card)
+            if (Lobby.StoryCardNpc(target) is int npc && npc > 0) { InvitePartner(s, npc); return; }      // a story character's (added 2026-12-24)
             Session to;
             lock (sessions) to = sessions.Values.FirstOrDefault(x => x.Gid == target && x.Character != null);
             string why = to == null ? "nobody with that id is here" : to == s ? "that is themselves"
@@ -298,6 +301,55 @@ namespace PsuServer.Servers
             Melty.Pass("mag-joined-party");
         }
 
+        /// <summary>
+        /// A story character's partner card picked from the invite list (added 2026-12-24): they join at once, as the mag does, and fight beside the player in every mission
+        /// that isn't a story's (those bring their own people). Two at most (the seats story_partners.json keeps for them), and only while no other player is in the party:
+        /// the game of whoever invited them runs them, and nobody else's would show them.
+        /// </summary>
+        void InvitePartner(Session s, int npc)
+        {
+            var c = s.Character;
+            string name = Generated.StoryPartners.People.FirstOrDefault(x => x.Npc == npc)?.Name ?? "partner " + npc;
+            string why = !storage.PartnerCardsOf(c).Any(x => x.Kind == "story" && x.Npc == npc) ? "you don't have their card" : s.Partners.Contains(npc) ? name + " is already in your party."
+                : Party.Of(s).Count > 1 ? name + " only joins you when no other players are in your party." : s.Partners.Count >= Generated.StoryPartners.Seats.Length ? "You already have " + s.Partners.Count + " partners with you."
+                : Party.Size(Party.Of(s)) >= Party.MaxMembers ? "Your party is full." : null;
+            if (why != null)
+            {
+                s.Conn.Send(PartyAnswered.Build(s.Gid, Lobby.StoryCardGid(npc), Party.AnswerBusy, name));
+                Lobby.Say(s, why);
+                Log.Info(c.Name + " can't invite " + name + ": " + why);
+                return;
+            }
+            lock (partyGate) { s.Partners.Add(npc); Party.SendAll(Party.Of(s)); }
+            Lobby.Say(s, name + " joined your party.");
+            Log.Info(c.Name + " invited " + name + " by their partner card (" + s.Partners.Count + " with them)");
+            Melty.Pass("story-card-joined");
+        }
+
+        /// <summary>The story partners go home; why is told when there were any (added 2026-12-24).</summary>
+        static void SendPartnersHome(Session s, string why)
+        {
+            if (s.Partners.Count == 0) return;
+            string who = string.Join(" and ", s.Partners.Select(n => Generated.StoryPartners.People.FirstOrDefault(x => x.Npc == n)?.Name ?? "partner " + n));
+            s.Partners.Clear();
+            if (s.Character == null) return;
+            if (why != null) Lobby.Say(s, who + " left your party: " + why);
+            Log.Info(who + " left " + s.Character.Name + "'s party" + (why != null ? ": " + why : ""));
+        }
+
+        /// <summary>A story's second half finished: its character's partner card (Sega's cwStoryClearPartnerCard; story_partners.json cards; added 2026-12-24).</summary>
+        void GiveStoryCard(Session s, string mission)
+        {
+            var card = mission == null ? null : Generated.StoryPartners.Cards.FirstOrDefault(x => x.Mission == mission || x.Mission + " Story" == mission);
+            if (card == null || s.Character == null || !storage.GiveStoryCard(s.Character, card.Npc)) return;
+            string name = Generated.StoryPartners.People.First(x => x.Npc == card.Npc).Name;
+            storage.Save(s.Account);
+            Lobby.Say(s, "You received " + name + "'s partner card! Invite them from the party menu.");
+            Log.Info(s.Character.Name + " received " + name + "'s partner card for " + mission);
+            s.Lobby?.SendCardsTo(s);
+            Melty.Pass("story-card-given");
+        }
+
         DateTime magMoveLogged = DateTime.MinValue;
         /// <summary>The owner's game moving its mag (the partner it runs): noted in the log now and then, never taken as the owner's step.</summary>
         void MagMoved(Session s, byte[] p)
@@ -343,6 +395,7 @@ namespace PsuServer.Servers
                 return;
             }
             LeaveParty(s, false);
+            SendPartnersHome(s, "other players are with you now."); SendPartnersHome(from, "other players are with you now.");      // before the party is counted and told (added 2026-12-24)
             if (s.MagInParty && Party.Size(party.All()) + 2 > Party.MaxMembers)        // no room for their mag too: it goes home
             {
                 s.MagInParty = false;
@@ -477,6 +530,7 @@ namespace PsuServer.Servers
         void LeaveParty(Session s, bool tell = true)
         {
             Party party;
+            if (tell) SendPartnersHome(s, null);      // leaving the party from the menu sends them home, as the mag (added 2026-12-24)
             if (tell && s.MagInParty)       // leaving the party from the menu sends the mag home too
             {
                 s.MagInParty = false;
@@ -1034,6 +1088,7 @@ namespace PsuServer.Servers
             int type = ObjectEvent.Type(p);
             Log.Info(s.Conn.Name + " object event: type " + type + " action " + ObjectEvent.Action(p) + (p.Length >= 0x44 ? " id " + BitConverter.ToString(p, 0x2C, 24).Replace("-", "") : ""));
             if (type == PadObject && ObjectEvent.Action(p) == 0) { TakePad(s); return; }
+            if (type == Lobby.TrapObject && s.Lobby != null && s.Lobby.TrapSays(s, p)) return;      // a trap sees someone or fires (added 2026-12-24)
             if (type == TransporterObject && s.Lobby != null) { s.Lobby.Transporter(s, p); return; }      // the party teleporter (added 2026-12-12)
             if (s.Lobby != null && (ObjectEvent.Action(p) == Lobby.ObjectUsed || ObjectEvent.Action(p) == Lobby.ObjectLeft) && s.Lobby.PlayObjectUsed(s, type, ObjectEvent.Action(p) == Lobby.ObjectLeft)) return;      // a block play's own objects (added 2026-12-23)
             if (type == 22 && s.Lobby != null && (ObjectEvent.Action(p) == Lobby.TerminalAsks || ObjectEvent.Action(p) == Lobby.TerminalUsed)) { s.Lobby.TerminalSays(s, ObjectEvent.Action(p)); return; }
@@ -1675,6 +1730,8 @@ namespace PsuServer.Servers
             if (s.Lobby != null && fights.TryGetValue(s.Lobby, out var fight)) fight.ClearNow();      // through the last door while the boss's defeat scene still plays: the result first, added 2026-12-23
             storage.FinishMissionInstance(s.Mission.City, s.Instance, "finished");
             Log.Info(s.Conn.Name + " finished " + s.Mission.Title + " through its last door, back to " + home.Name);
+            int quest = s.Mission.Quest / 10;      // the counter lists it under its own heading, so its name by its number (added 2026-12-24)
+            string done = Counters.Missions.FirstOrDefault(m => m.Quest / 10 == quest)?.Group;
             s.Mission = null;
             s.Instance = "";
             s.Conn.Send(PartyEvent.Build(s.Gid, Lobby.MissionEnd, 0));
@@ -1685,6 +1742,7 @@ namespace PsuServer.Servers
             s.Counter = null;
             s.Lobby = CopyOf(home, c, who: s);
             s.Lobby.Enter(s);
+            GiveStoryCard(s, done);
             Melty.Pass("left-mission");
         }
 

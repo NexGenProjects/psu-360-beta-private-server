@@ -1,12 +1,65 @@
 {
  "sheet": "story_partners",
- "about": "Story partners (added 2026-12-23): the game's own computer partners beside a player who plays a mission of category story alone (the originals are party 1-1). The block's script calls them (apc.create, apc.team_into) as it calls the mag, the server answers with their look and weapon. on: false = nobody comes. They do no damage on the server and enemies' hits on them count for nothing.",
+ "about": "Story partners (added 2026-12-23): the game's own computer partners beside a player who plays a mission of category story alone (the originals are party 1-1). The block's script calls them (apc.create, apc.team_into) as it calls the mag, the server answers with their look and weapon. on: false = nobody comes. Their hits on enemies count since 2026-12-24 (Lobby.MateSwing); enemies' hits on them count for nothing.",
  "on": true,
  "seats": [
   4,
   3
  ],
  "beside": 5.0,
+ "cards_about": "Partner cards (added 2026-12-24: 'rehaul the whole partner card system for aoti'): whose card a player gets for finishing a story's second half, with or without its scenes. From Sega's own scripts (cwStoryClearPartnerCard, story numbers 13-22: apc.guildcard_enable). The card is in the party menu's Partner Card list for good; its owner, playing without other players, may have two of them in the party (seats) in any mission that isn't a story's.",
+ "cards": [
+  {
+   "mission": "The Mask 2",
+   "npc": 25,
+   "comment": "Fought beside you in The Mask"
+  },
+  {
+   "mission": "Desert's End 2",
+   "npc": 7,
+   "comment": "Fought beside you in Desert's End"
+  },
+  {
+   "mission": "HIVE Clean-up 2",
+   "npc": 16,
+   "comment": "Fought beside you in HIVE Clean-up"
+  },
+  {
+   "mission": "Shadow Conspiracy 2",
+   "npc": 5,
+   "comment": "Fought beside you in Shadow Conspiracy"
+  },
+  {
+   "mission": "Valley of Suspicion 2",
+   "npc": 4,
+   "comment": "Fought beside you in Valley of Suspicion"
+  },
+  {
+   "mission": "Rescuing Hyuga 2",
+   "npc": 1,
+   "comment": "Fought beside you in Rescuing Hyuga"
+  },
+  {
+   "mission": "Protect the Festa 2",
+   "npc": 3,
+   "comment": "Fought beside you in Protect the Festa"
+  },
+  {
+   "mission": "Flash of Ruin 2",
+   "npc": 13,
+   "comment": "Fought beside you in Flash of Ruin"
+  },
+  {
+   "mission": "Price of Genocide 2",
+   "npc": 6,
+   "comment": "Fought beside you in Price of Genocide"
+  },
+  {
+   "mission": "Illuminus Ambition 2",
+   "npc": 33,
+   "comment": "Fought beside you in Illuminus Ambition"
+  }
+ ],
  "people": [
   {
    "npc": 1,
@@ -125,6 +178,40 @@
    "face": "000000000300000000000000",
    "weapon": "010a0402",
    "weapon_name": "Daga Rippa",
+   "links": ""
+  },
+  {
+   "npc": 13,
+   "name": "Alfort Tylor",
+   "body": "0300003f",
+   "parts": [
+    "0x39100",
+    "0x1039100",
+    "0x2039100",
+    "0x3039100",
+    "0x4039100",
+    "0x5039100"
+   ],
+   "face": "000000000200000000000000",
+   "weapon": "01090a00",
+   "weapon_name": "Blackheart",
+   "links": ""
+  },
+  {
+   "npc": 16,
+   "name": "Fulyen Curtz",
+   "body": "02000044",
+   "parts": [
+    "0x39500",
+    "0x1039500",
+    "0x2039500",
+    "0x3039500",
+    "0x4039500",
+    "0x5039500"
+   ],
+   "face": "000000000000000000000000",
+   "weapon": "01090000",
+   "weapon_name": "Saber",
    "links": ""
   },
   {
@@ -766,6 +853,16 @@
    "source": "quest 213100 zone 5 EVENT.entr_unit0110 (lw_Create_Apc_Lia, apc.team_into), added 2026-12-23"
   },
   {
+   "id": "the-mask-2-story-1",
+   "mission": "The Mask 2 Story",
+   "block": 1,
+   "npcs": [
+    25
+   ],
+   "purpose": "fight beside the player: Laia Martinez",
+   "source": "apc.team_into in this block's own entry routine of Sega's quest, added 2026-12-24"
+  },
+  {
    "id": "the-mask-2-story-2",
    "mission": "The Mask 2 Story",
    "block": 2,
@@ -991,6 +1088,16 @@
    "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
   },
   {
+   "id": "rescuing-hyuga-1-story-10",
+   "mission": "Rescuing Hyuga 1 Story",
+   "block": 10,
+   "npcs": [
+    25
+   ],
+   "purpose": "fight beside the player: Laia Martinez",
+   "source": "apc.team_into in this block's own entry routine of Sega's quest, added 2026-12-24"
+  },
+  {
    "id": "rescuing-hyuga-1-story-7",
    "mission": "Rescuing Hyuga 1 Story",
    "block": 7,
@@ -1021,6 +1128,17 @@
    ],
    "purpose": "fight beside the player: Laia Martinez and Maya Shidow",
    "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "protect-the-festa-1-story-4",
+   "mission": "Protect the Festa 1 Story",
+   "block": 4,
+   "npcs": [
+    25,
+    3
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Leo Berafort",
+   "source": "apc.team_into in this block's own entry routine of Sega's quest, added 2026-12-24"
   },
   {
    "id": "protect-the-festa-1-story-5",

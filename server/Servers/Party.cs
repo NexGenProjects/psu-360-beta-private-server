@@ -62,7 +62,7 @@ namespace PsuServer.Servers
         public static List<Session> MagOwners(List<Session> members) => members.Where(m => m.MagInParty && m.Character != null && Storage.MagFights(m.Character)).ToList();
 
         /// <summary>How many slots a party takes: its players and their mags.</summary>
-        public static int Size(List<Session> members) => members.Count + MagOwners(members).Count;
+        public static int Size(List<Session> members) => members.Count + MagOwners(members).Count + members.Sum(m => m.Partners.Count);      // and the story partners they invited (added 2026-12-24)
 
         /// <summary>The members a player's game should be told about: their party, or themselves alone.</summary>
         public static List<Session> Of(Session s) { return s.Party != null && s.Party.Count > 1 ? s.Party.All() : new List<Session> { s }; }

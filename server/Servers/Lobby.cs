@@ -213,7 +213,7 @@ namespace PsuServer.Servers
             // from the first lobby on: a game with no party turns every invite down (82208D80). Out of a mission the place has no quest:
             // a member whose place quest is the one the game is in counts as busy (822080B8), and the game answers every invite 'busy' at once
             bool inMission = map.Kind == ZoneFiles.MissionKind;
-            if (s.MagInParty && s.MagWasInMission != inMission) s.PartySent = false;        // the mag's seat: the server's outside missions, the game's inside
+            if ((s.MagInParty || s.Partners.Count > 0) && s.MagWasInMission != inMission) s.PartySent = false;        // the mag's seat: the server's outside missions, the game's inside
             s.MagWasInMission = inMission;
             SendParty(s, map.Kind == ZoneFiles.MissionKind ? map.Quest : NoQuest, map.Zone, map.MapId, s.Entry, map.Name, NoCounter);
             s.Conn.Send(PlayerDetails.Build(lid, gid, gid, PlayerBlock(s)));
@@ -398,8 +398,9 @@ namespace PsuServer.Servers
             {
                 int at = HitsAt + i * HitSize, to = i * ResultSize;
                 uint from = R.U32(p, at + 0xC), target = R.U32(p, at + 0x10);
-                var a = FighterFor(from);
                 var t = FighterFor(target);
+                var trap = TrapHit(from, t);      // a trap's shot on a player (added 2026-12-24)
+                var a = trap != null ? new Fighter { Hp = 1, MaxHp = 1 } : FighterFor(from) ?? (t != null && t.Player == null ? MateFighter(s, from) : null);      // a story partner's hit on an enemy or a box, never on a player (added 2026-12-24)
                 if (a == null || t == null)
                 {
                     Log.Info("hit: " + from.ToString("X") + " on " + target.ToString("X") + ", nothing here by that id");
@@ -415,7 +416,7 @@ namespace PsuServer.Servers
                 var cast = friendly && a.Player.Cast != null && (DateTime.UtcNow - a.Player.CastAt).TotalSeconds < CastHitSeconds ? a.Player.Cast : null;
                 var hit = healing ? new Combat.Outcome { Healed = t.Player == null ? 0 : Combat.Healed(combat, (uint)used.Code, t.Hp, t.MaxHp) }
                     : friendly ? new Combat.Outcome { Healed = Math.Max(0, Math.Min(BagFile.TechnicHeal(a.Player.Character, cast), t.MaxHp - t.Hp)) }
-                    : t.Box != null ? new Combat.Outcome { Damage = 1 } : Combat.Hit(combat, StatsOf(a, weapon), StatsOf(t, 0), dice);
+                    : trap ?? (t.Box != null ? new Combat.Outcome { Damage = 1 } : Combat.Hit(combat, StatsOf(a, weapon), StatsOf(t, 0), dice));
                 bool wasUp = t.Hp > 0;
                 t.Hp = Math.Max(0, t.Hp - hit.Damage) + hit.Healed;
                 if (t.Player != null && wasUp && t.Hp == 0) lock (gate) knockouts++;
@@ -2471,7 +2472,7 @@ namespace PsuServer.Servers
         /// <summary>The game tells the server each attack as it starts. An art or a shot takes PP from the weapon, and the game shows what the server says is left (8224C478).</summary>
         public void PlayerAction(Session s, byte[] p)
         {
-            if (s.Gid != R.U32(p, ActionWhoAt) && IsStoryMate(s, R.U32(p, ActionWhoAt))) return;      // a story partner's swing costs the player no PP and does no damage (added 2026-12-23)
+            if (s.Gid != R.U32(p, ActionWhoAt) && IsStoryMate(s, R.U32(p, ActionWhoAt))) { MateSwing(s, p); return; }      // a story partner's swing costs the player no PP; it hurts since 2026-12-24
             if (IsMagPartnerGid(R.U32(p, ActionWhoAt)) && s.Gid != R.U32(p, ActionWhoAt)) { MagSwing(s, p); RelayMag(s, p); return; }      // the others see her attack as hers (added 2026-12-22)      // the mag partner's own attack, not the owner's
             var weapon = BagFile.PpSpender(s.Character, global::PsuServer.Generated.PlayerAction.Kind(p), (int)global::PsuServer.Generated.PlayerAction.Step(p), s.GunDrawn, out int cost);
             var cast = BagFile.Casting(s.Character, global::PsuServer.Generated.PlayerAction.Kind(p), s.GunDrawn);
@@ -2951,11 +2952,56 @@ namespace PsuServer.Servers
             s.Conn.Send(p);
         }
 
+        const int SpokenBy = 0x41; const byte ByPartner = 2;      // 0304 +0x41: 2 = a computer partner's or a script's line (822A13A0), never something typed
+
+        /// <summary>
+        /// A partner's line (added 2026-12-24: 'it's supposed have it's own text box instead of our player saying it'). The player's game sends what its computer
+        /// partners say (their own calls in a fight, a story script's lines) as 0304 with the speaker's identity at +0x2C, kind 0x1E and their npc + 1, and puts the
+        /// text box over whoever the answer names (822A14C8 -> 822A0FF8 -> 8222EB68). Stamped with the player's identity, as everything was until now, the player said it.
+        /// The player hears it back as it came; anyone else here hears the mag under the id they know it by, and sees no story partner. Some scripts name nobody (a seat
+        /// number where the call wants a body's): that is the block's partner. False when nobody here can have said it.
+        /// </summary>
+        bool PartnerSays(Session from, byte[] p, string text)
+        {
+            const int ChatType = 0x2C, ChatGid = 0x30;
+            const uint PartnerKind = 0x00001E00, PlayerKind = 0x00001200;
+            uint who = R.U32(p, ChatGid);
+            if (who == 0)
+            {
+                int npc = StoryTeam(from).FirstOrDefault();
+                lock (gate) if (npc == 0 && sceneCast.TryGetValue(from, out var cast) && cast.Count > 0) npc = cast[0].Npc;
+                if (npc == 0) return false;
+                who = (uint)npc + 1;
+            }
+            bool mag = IsMagPartnerGid(who);
+            if (!mag && !IsStoryMate(from, who) && !IsSceneCast(from, who) && !StoryTeam(from).Contains((int)who - 1)) return false;
+            List<Session> all;
+            lock (gate) all = players.ToList();
+            foreach (var o in all)
+            {
+                if (o != from && !mag) continue;
+                var c = (byte[])p.Clone();
+                c[6] = 3;
+                W.U16(c, 8, o.Lid);
+                W.U32Be(c, 0x0C, 0x00011300);
+                W.U32(c, 0x10, from.Gid);
+                W.U32Be(c, 0x1C, 0x00011300);
+                W.U32(c, 0x20, o.Gid);
+                W.U32Be(c, ChatType, o == from ? PartnerKind : PlayerKind);
+                W.U32(c, ChatGid, o == from ? who : MagCardGid(from));
+                o.Conn.Send(c);
+            }
+            Log.Info("chat from " + from.Character.Name + "'s partner " + (mag ? MagNameOf(from) : StoryScripts.Who((int)who - 1)?.Name ?? "npc " + (who - 1)) + ": " + text.Replace("\n", " "));
+            Melty.Pass("partner-says");
+            return true;
+        }
+
         /// <summary>Chat goes to everyone in the zone including the sender, with the sender's real ID and name.</summary>
         public void Chat(Session from, byte[] p)
         {
             const int ChatType = 0x2C, ChatGid = 0x30, ChatLength = 0x3F, ChatText = 0x44;
             string text = R.Utf16(p, ChatText, p[ChatLength] * 2);
+            if (p.Length > SpokenBy && p[SpokenBy] == ByPartner && R.U32(p, ChatGid) != from.Gid && PartnerSays(from, p, text)) return;      // not the player's words (added 2026-12-24)
             if (Command != null && Command(from, text.Trim())) return;
             List<Session> all;
             lock (gate) all = players.ToList();
@@ -3032,7 +3078,7 @@ namespace PsuServer.Servers
         {
             if (!Generated.StoryPartners.On || map.Kind != ZoneFiles.MissionKind || s.Character == null || Party.Of(s).Count > 1) return new int[0];
             string mission = Generated.Counters.Missions.FirstOrDefault(m => m.Quest / 10 == map.Quest / 10)?.Group;
-            if (mission == null || ImportedMissions.CategoryOf(mission) != "story") return new int[0];
+            if (mission == null || ImportedMissions.CategoryOf(mission) != "story") return s.Partners.Take(Generated.StoryPartners.Seats.Length).ToArray();      // the ones invited by their cards (added 2026-12-24)
             return Generated.StoryPartners.Teams.FirstOrDefault(t => t.Mission == mission && t.Block == map.Zone + 1)?.Npcs ?? new int[0];
         }
 
@@ -3053,6 +3099,50 @@ namespace PsuServer.Servers
             return new ZoneFiles.PartnerCall { Npc = npc, Slot = Generated.StoryPartners.Seats[place], Dir = c.Dir, Y = c.Y, X = c.X + (float)(Math.Cos(turn) * side), Z = c.Z - (float)(Math.Sin(turn) * side), Next = next };
         }
 
+        /// <summary>The id a story character's partner card carries (added 2026-12-24): clear of the mag's (0x7E......) and of players'.</summary>
+        public static uint StoryCardGid(int npc) => 0x7D000000u | (uint)npc;
+        public static int? StoryCardNpc(uint gid) => gid >> 24 == 0x7D ? (int?)(gid & 0xFFFFFF) : null;
+
+        /// <summary>A story partner as an attacker (added 2026-12-24): their own look's race, sex and class at the player's level, their own weapon. Not among the fighters, so nothing hurts them.</summary>
+        Fighter MateFighter(Session owner, uint objectId)
+        {
+            Session mate;
+            lock (gate) mate = storyMates.TryGetValue(owner, out var mates) ? mates.FirstOrDefault(m => m.Lid == objectId) : null;
+            if (mate == null) return null;
+            int hp = BagFile.NumbersOf(mate.Character).Hp;
+            return new Fighter { Hp = hp, MaxHp = hp, Player = mate };
+        }
+
+        readonly Dictionary<Session, DateTime> lastMateSwing = new Dictionary<Session, DateTime>();
+
+        /// <summary>
+        /// A story partner's attack (0102, sent by the player's game) lands as the mag's does (MagSwing): the game never reports a computer partner's hits online, so the
+        /// server makes one on the live enemy nearest where they attacked, and Attack counts it with their own numbers. A technic that heals or helps makes none (added 2026-12-24).
+        /// </summary>
+        void MateSwing(Session owner, byte[] p)
+        {
+            byte kind = global::PsuServer.Generated.PlayerAction.Kind(p);
+            if (kind != SwingKind && kind != ArtKind || p.Length < ActionAtZ + 4) return;
+            uint who = R.U32(p, ActionWhoAt), target;
+            float x = R.F32(p, ActionAtX), y = R.F32(p, ActionAtY), z = R.F32(p, ActionAtZ);
+            Session mate;
+            lock (gate)
+            {
+                mate = storyMates.TryGetValue(owner, out var mates) ? mates.FirstOrDefault(m => m.Gid == who) : null;
+                if (mate == null) return;
+                var now = DateTime.UtcNow;
+                var links = Generated.StoryPartners.People.FirstOrDefault(w => w.Npc == (int)who - 1)?.Links;
+                var technic = links == null || links.Length < 2 * MagTechButtons ? null : MagTechnicNumbered(links[(kind - SwingKind) * 2]);
+                if (technic != null) { if (!MagTechnicHurts(technic)) return; mate.Cast = technic; mate.CastAt = now; }
+                if (lastMateSwing.TryGetValue(mate, out var last) && (now - last).TotalMilliseconds < Generated.MagActs.PartySwingMinMs) return;
+                target = EnemyNear(x, z, MagReach(mate), now);
+                if (target == 0) return;
+                lastMateSwing[mate] = now;
+            }
+            var weapon = mate.Character.Items.FirstOrDefault(i => i.Equipped != 0 && i.Type == BagFile.WeaponType);
+            Attack(owner, PartnerHit(mate.Lid, target, (uint)(weapon?.Id ?? 0), x, y, z));
+        }
+
         bool IsStoryMate(Session owner, uint gid)
         {
             lock (gate) return storyMates.TryGetValue(owner, out var mates) && mates.Any(m => m.Gid == gid);
@@ -3065,13 +3155,7 @@ namespace PsuServer.Servers
             var who = place < 0 ? null : Generated.StoryPartners.People.FirstOrDefault(x => x.Npc == npc);
             if (who == null) return false;
             var at = StoryCall(s, npc, place, null);
-            var look = Convert.FromBase64String(Generated.MagActs.PartyLook);
-            Array.Clear(look, 0, 0x40);
-            var nameBytes = System.Text.Encoding.Unicode.GetBytes(who.Name);
-            Array.Copy(nameBytes, 0, look, 0, Math.Min(nameBytes.Length, 0x3E));
-            Array.Copy(who.Body, 0, look, 0x40, who.Body.Length);
-            for (int i = 0; i < who.Parts.Length; i++) W.U32(look, 0x48 + i * 4, who.Parts[i]);
-            Array.Copy(who.Face, 0, look, 0x60, who.Face.Length);
+            var look = StoryLook(who.Name, who.Body, who.Parts, who.Face);
             var mc = new Character { Name = who.Name, Level = Math.Min(s.Character.Level, BagFile.LevelLimitNow), Block = Convert.ToBase64String(look), Dir = at.Dir, X = at.X, Y = at.Y, Z = at.Z };
             var links = who.Links.Length == 0 ? null : who.Links;
             var taken = IdsHeldBesides(null);
@@ -3081,7 +3165,7 @@ namespace PsuServer.Servers
                 if (!players.Contains(s)) return true;
                 if (!storyMates.TryGetValue(s, out var mates)) storyMates[s] = mates = new List<Session>();
                 mates.RemoveAll(m => m.Gid == (uint)npc + 1);
-                ushort obj = Generated.MagActs.PartyObjectIds.FirstOrDefault(id => id != Generated.MagActs.PartyObjectIds[0] && !players.Any(p => p.Lid == id) && !magObjects.ContainsValue(id) && !storyMates.Values.Any(l => l.Any(m => m.Lid == id)));
+                ushort obj = Generated.MagActs.PartyObjectIds.FirstOrDefault(id => id != Generated.MagActs.PartyObjectIds[0] && !players.Any(p => p.Lid == id) && !magObjects.ContainsValue(id) && !storyMates.Values.Any(l => l.Any(m => m.Lid == id)) && !(sceneCast.TryGetValue(s, out var there) && there.Any(m => m.Object == id)));      // nor one a scene's person has (added 2026-12-24)
                 if (obj == 0) { Log.Info(who.Name + ": no free partner id in " + map.Name); return true; }
                 long id_ = BagFile.LastItemId;
                 while (id_ > BagFile.FirstItemId && (taken.Contains(id_) || magPartners.Values.Concat(storyMates.Values.SelectMany(l => l)).Any(m => m.Character.Items.Any(i => i.Id == id_)))) id_--;
@@ -3216,7 +3300,18 @@ namespace PsuServer.Servers
                 var technic = MagTechnic(owner, kind);      // a rod's or wand's cast: noted as a player's (PlayerAction), so a heal she lands on a player goes the heal path (added 2026-12-22)
                 if (technic != null) { mag.Cast = technic; mag.CastAt = now; if (!MagTechnicHurts(technic)) return; }      // Resta, Giresta and the like make no enemy hit
                 if (lastMagSwing.TryGetValue(owner, out var last) && (now - last).TotalMilliseconds < Generated.MagActs.PartySwingMinMs) return;
-                float reach = MagReach(mag);      // a shooting or technic mag reaches further (party shot_reach; added 2026-12-22)
+                target = EnemyNear(x, z, MagReach(mag), now);      // a shooting or technic mag reaches further (party shot_reach; added 2026-12-22)
+                if (target == 0) return;
+                lastMagSwing[owner] = now;
+            }
+            var weapon = mag.Character.Items.FirstOrDefault(i => i.Equipped != 0 && i.Type == BagFile.WeaponType);
+            Attack(owner, PartnerHit(mag.Lid, target, (uint)(weapon?.Id ?? 0), x, y, z));
+        }
+
+        /// <summary>The live enemy a computer partner's attack at x, z lands on, 0 when none is in reach; called with gate held (the mag's, and the story partners' since 2026-12-24).</summary>
+        uint EnemyNear(float x, float z, float reach, DateTime now)
+        {
+                uint target = 0;
                 double best = reach * reach;
                 foreach (var kv in enemiesSeen)
                 {
@@ -3236,21 +3331,23 @@ namespace PsuServer.Servers
                         if (live != 0) { nearest = d; target = live; }
                     }
                 }
-                if (target == 0) return;
-                lastMagSwing[owner] = now;
-            }
-            var weapon = mag.Character.Items.FirstOrDefault(i => i.Equipped != 0 && i.Type == BagFile.WeaponType);
+                return target;
+        }
+
+        /// <summary>One hit as the game reports a player's (0E00): attacker and target by object id, the weapon, where.</summary>
+        static byte[] PartnerHit(uint from, uint target, uint weapon, float x, float y, float z)
+        {
             var hit = new byte[HitsAt + HitSize];
             W.U32(hit, 0, (uint)hit.Length);
             hit[4] = AttackHit.Category; hit[5] = AttackHit.Sub; hit[6] = AttackHit.Channel;
             W.U32(hit, 0x2C, 1);
-            W.U32(hit, HitsAt + 0xC, mag.Lid);
+            W.U32(hit, HitsAt + 0xC, from);
             W.U32(hit, HitsAt + 0x10, target);
-            W.U32(hit, HitsAt + HitWeaponAt, (uint)(weapon?.Id ?? 0));
+            W.U32(hit, HitsAt + HitWeaponAt, weapon);
             Buffer.BlockCopy(BitConverter.GetBytes(x), 0, hit, HitsAt + HitPlaceAt, 4);
             Buffer.BlockCopy(BitConverter.GetBytes(y), 0, hit, HitsAt + HitPlaceAt + 4, 4);
             Buffer.BlockCopy(BitConverter.GetBytes(z), 0, hit, HitsAt + HitPlaceAt + 8, 4);
-            Attack(owner, hit);
+            return hit;
         }
 
         const int MagFarWeaponType = 0x0C;      // whips, slicers, guns, rods and wands: the weapon type byte (code >> 16) from here on
@@ -3570,6 +3667,10 @@ namespace PsuServer.Servers
             var mags = Party.MagOwners(members).Where(o => o.Lobby?.Map.Kind != ZoneFiles.MissionKind).ToList();      // in a mission the game seats its own (apc.create)
             for (int i = 0; i < mags.Count && members.Count + i < PartySlots; i++)      // the mags after the players: the game's own computer partner (82209E00)
                 MagSlot(t, (members.Count + i) * PartySlot, mags[i], members.Count + i, Generated.MagActs.PartySlotKind, 0, 0xFFFFFFFF);
+            int next = members.Count + mags.Count;      // then the story partners invited by their cards, the same way (added 2026-12-24)
+            foreach (var o in members.Where(o => o.Lobby?.Map.Kind != ZoneFiles.MissionKind))
+                foreach (int npc in o.Partners)
+                    if (next < PartySlots) { PartnerSlot(t, next * PartySlot, npc, Generated.StoryPartners.People.First(w => w.Npc == npc).Name, Math.Min(o.Character.Level, BagFile.LevelLimitNow), next, Generated.MagActs.PartySlotKind, 0, 0xFFFFFFFF); next++; }
             for (int i = 0; i < members.Count && i < PartySlots; i++)
             {
                 var m = members[i];
@@ -3622,6 +3723,14 @@ namespace PsuServer.Servers
             int slot = Math.Max(0, members.IndexOf(who));
             uint lid = who.Lobby != null && who.Lobby == to.Lobby ? who.Lid : 0xFFFFFFFF;      // +0x78: the member's lid in the receiver's block, FFFFFFFF elsewhere (added 2026-12-12: the party teleporter counts members by it)
             to.Conn.Send(PartyPlace.Build(to.Gid, (byte)slot, (ushort)w.Zone, (ushort)w.MapId, (ushort)w.Entry, (uint)w.Quest, w.Name, lid, (uint)w.Counter, (byte)(w.Counter == NoCounter ? 0 : 1)));
+            int partnerAt = members.Count + Party.MagOwners(members).Count;      // so are the story partners they invited (added 2026-12-24)
+            foreach (var o in members)
+                foreach (int npc in o.Partners)
+                {
+                    if (o == who && partnerAt < PartySlots)
+                        to.Conn.Send(PartyPlace.Build(to.Gid, (byte)partnerAt, (ushort)w.Zone, (ushort)w.MapId, (ushort)w.Entry, (uint)w.Quest, w.Name, 0xFFFFFFFF, (uint)w.Counter, (byte)(w.Counter == NoCounter ? 0 : 1)));
+                    partnerAt++;
+                }
             int magAt = Party.MagOwners(members).IndexOf(who);      // a mag is wherever its owner is
             if (magAt >= 0 && members.Count + magAt < PartySlots)
                 to.Conn.Send(PartyPlace.Build(to.Gid, (byte)(members.Count + magAt), (ushort)w.Zone, (ushort)w.MapId, (ushort)w.Entry, (uint)w.Quest, w.Name, 0xFFFFFFFF, (uint)w.Counter, (byte)(w.Counter == NoCounter ? 0 : 1)));
@@ -3665,7 +3774,7 @@ namespace PsuServer.Servers
                 tail[at + CardLooksAt] = card.Race;
                 tail[at + CardLooksAt + 1] = card.Sex;
                 tail[at + CardLooksAt + 2] = card.Job;
-                W.U32(tail, at + CardGidAt, card.Kind == "mag" ? MagCardGid(to) : Generated.MagActs.CardGidBase | (uint)((to.Gid + 1 + i) & 0xFFFFFF));
+                W.U32(tail, at + CardGidAt, card.Kind == "mag" ? MagCardGid(to) : card.Kind == "story" ? StoryCardGid(card.Npc) : Generated.MagActs.CardGidBase | (uint)((to.Gid + 1 + i) & 0xFFFFFF));
                 W.Utf16(tail, at + CardCommentAt, card.Comment, 0x40);
                 tail[at + CardTailAt] = 1;
                 tail[at + CardTailAt + 1] = 4;

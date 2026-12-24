@@ -443,6 +443,8 @@ namespace PsuServer.Generated
             new Person { Npc = 6, Name = "Tonnio Rhima", Body = new byte[] { 0x03, 0x00, 0x00, 0x38 }, Parts = new uint[] { 0x38A00, 0x1038A00, 0x2038A00, 0x3038A00, 0x4038A00, 0x5038A00 }, Face = new byte[] { 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, Weapon = 0x010A0402, WeaponName = "Daga Rippa", Links = new byte[0] },
             new Person { Npc = 7, Name = "Lou", Body = new byte[] { 0x02, 0x01, 0x00, 0x3B }, Parts = new uint[] { 0x138B00, 0x1138B00, 0x2138B00, 0x3138B00, 0x4138B00, 0x5138B00 }, Face = new byte[] { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, Weapon = 0x01040700, WeaponName = "Bone Dance", Links = new byte[0] },
             new Person { Npc = 12, Name = "Liina Sukaya", Body = new byte[] { 0x03, 0x01, 0x00, 0x40 }, Parts = new uint[] { 0x139200, 0x1139200, 0x2139200, 0x3139200, 0x4139200, 0x5139200 }, Face = new byte[] { 0x00, 0x00, 0x00, 0x00, 0x03, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, Weapon = 0x010A0402, WeaponName = "Daga Rippa", Links = new byte[0] },
+            new Person { Npc = 13, Name = "Alfort Tylor", Body = new byte[] { 0x03, 0x00, 0x00, 0x3F }, Parts = new uint[] { 0x39100, 0x1039100, 0x2039100, 0x3039100, 0x4039100, 0x5039100 }, Face = new byte[] { 0x00, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, Weapon = 0x01090A00, WeaponName = "Blackheart", Links = new byte[0] },
+            new Person { Npc = 16, Name = "Fulyen Curtz", Body = new byte[] { 0x02, 0x00, 0x00, 0x44 }, Parts = new uint[] { 0x39500, 0x1039500, 0x2039500, 0x3039500, 0x4039500, 0x5039500 }, Face = new byte[] { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, Weapon = 0x01090000, WeaponName = "Saber", Links = new byte[0] },
             new Person { Npc = 18, Name = "Lumia Waber", Body = new byte[] { 0x00, 0x01, 0x00, 0x3D }, Parts = new uint[] { 0x139300, 0x1139300, 0x2139300, 0x3139300, 0x4139300, 0x5139300 }, Face = new byte[] { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, Weapon = 0x01090000, WeaponName = "Saber", Links = new byte[0] },
             new Person { Npc = 21, Name = "Kanal", Body = new byte[] { 0x00, 0x00, 0x00, 0x48 }, Parts = new uint[] { 0x39D00, 0x1039D00, 0x2039D00, 0x3039D00, 0x4039D00, 0x5039D00 }, Face = new byte[] { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, Weapon = 0x01140200, WeaponName = "Autogun", Links = new byte[0] },
             new Person { Npc = 25, Name = "Laia Martinez", Body = new byte[] { 0x03, 0x01, 0x00, 0x13 }, Parts = new uint[] { 0x13C400, 0x113C400, 0x213C400, 0x313C400, 0x413C400, 0x513C400 }, Face = new byte[] { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 }, Weapon = 0x01090000, WeaponName = "Saber", Links = new byte[0] },
@@ -502,6 +504,7 @@ namespace PsuServer.Generated
             new Team { Mission = "The Mask 1 Story", Block = 3, Npcs = new[] { 25 } },
             new Team { Mission = "The Mask 1 Story", Block = 5, Npcs = new[] { 25 } },
             new Team { Mission = "The Mask 1 Story", Block = 8, Npcs = new[] { 25 } },
+            new Team { Mission = "The Mask 2 Story", Block = 1, Npcs = new[] { 25 } },
             new Team { Mission = "The Mask 2 Story", Block = 2, Npcs = new[] { 25 } },
             new Team { Mission = "The Mask 2 Story", Block = 3, Npcs = new[] { 25 } },
             new Team { Mission = "The Mask 2 Story", Block = 5, Npcs = new[] { 25 } },
@@ -523,9 +526,11 @@ namespace PsuServer.Generated
             new Team { Mission = "Valley of Suspicion 1 Story", Block = 6, Npcs = new[] { 25, 4 } },
             new Team { Mission = "Valley of Suspicion 2 Story", Block = 2, Npcs = new[] { 25, 4 } },
             new Team { Mission = "Valley of Suspicion 2 Story", Block = 3, Npcs = new[] { 25, 4 } },
+            new Team { Mission = "Rescuing Hyuga 1 Story", Block = 10, Npcs = new[] { 25 } },
             new Team { Mission = "Rescuing Hyuga 1 Story", Block = 7, Npcs = new[] { 25 } },
             new Team { Mission = "Rescuing Hyuga 2 Story", Block = 2, Npcs = new[] { 25, 5 } },
             new Team { Mission = "Rescuing Hyuga 2 Story", Block = 3, Npcs = new[] { 25, 5 } },
+            new Team { Mission = "Protect the Festa 1 Story", Block = 4, Npcs = new[] { 25, 3 } },
             new Team { Mission = "Protect the Festa 1 Story", Block = 5, Npcs = new[] { 25, 3 } },
             new Team { Mission = "Protect the Festa 1 Story", Block = 6, Npcs = new[] { 25, 3 } },
             new Team { Mission = "Protect the Festa 2 Story", Block = 3, Npcs = new[] { 25, 3 } },
@@ -548,6 +553,21 @@ namespace PsuServer.Generated
             new Team { Mission = "Illuminus Ambition 2 Story", Block = 7, Npcs = new[] { 25, 7 } },
             new Team { Mission = "Protect the Festa 1 Story", Block = 7, Npcs = new[] { 25, 3 } },
             new Team { Mission = "Shadow Conspiracy 1 Story", Block = 7, Npcs = new[] { 25, 5 } },
+        };
+        /// <summary>Whose partner card finishing a story gives (added 2026-12-24).</summary>
+        public sealed class Card { public string Mission, Comment; public int Npc; }
+        public static readonly Card[] Cards =
+        {
+            new Card { Mission = "The Mask 2", Npc = 25, Comment = "Fought beside you in The Mask" },
+            new Card { Mission = "Desert's End 2", Npc = 7, Comment = "Fought beside you in Desert's End" },
+            new Card { Mission = "HIVE Clean-up 2", Npc = 16, Comment = "Fought beside you in HIVE Clean-up" },
+            new Card { Mission = "Shadow Conspiracy 2", Npc = 5, Comment = "Fought beside you in Shadow Conspiracy" },
+            new Card { Mission = "Valley of Suspicion 2", Npc = 4, Comment = "Fought beside you in Valley of Suspicion" },
+            new Card { Mission = "Rescuing Hyuga 2", Npc = 1, Comment = "Fought beside you in Rescuing Hyuga" },
+            new Card { Mission = "Protect the Festa 2", Npc = 3, Comment = "Fought beside you in Protect the Festa" },
+            new Card { Mission = "Flash of Ruin 2", Npc = 13, Comment = "Fought beside you in Flash of Ruin" },
+            new Card { Mission = "Price of Genocide 2", Npc = 6, Comment = "Fought beside you in Price of Genocide" },
+            new Card { Mission = "Illuminus Ambition 2", Npc = 33, Comment = "Fought beside you in Illuminus Ambition" },
         };
     }
 
