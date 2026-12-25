@@ -1,6 +1,6 @@
 {
  "sheet": "teleporters",
- "about": "Teleporter pads inside one block. One row = one TObjUnitTransporter (object type 14, factory 8211CE78, params 0x5C: +0 model (1500 + it, 0x5DC the yellow warp, whose effects every meadow scene carries), +1 on, +4 pad radius, +8/+9/+0xA counts of its event lists (none), +0xC/+0x10/+0x14 where it sends you, as an offset from the pad). Stepping on it sends 0F0A type 14 action 0 (82220860); the offline server moves the player to pad + offset (823C7690 -> 823D54C0), and online the server answers with the player's new position (0503) and 1211 {FFFFFFFF, 0, 14, 0}, as EGS's object_warp did. No load, so the block isn't rebuilt. pos: the pad; to: where it sends you (absolute); to_dir: the way you face there (0 = +z, 90 = +x); radius: the pad's size. warp: true moves the player to 'to' when they step on it; false is a pad to look at only (the server leaves its 0F0A unanswered), standing on a block door.",
+ "about": "Teleporter pads inside one block. One row = one TObjUnitTransporter (object type 14, factory 8211CE78, params 0x5C: +0 model (1500 + it, 0x5DC the yellow warp, whose effects every meadow scene carries), +1 on, +4 pad radius, +8/+9/+0xA counts of its event lists (none), +0xC/+0x10/+0x14 where it sends you, as an offset from the pad). Stepping on it sends 0F0A type 14 action 0 (82220860); the offline server moves the player to pad + offset (823C7690 -> 823D54C0), and online the server answers with the player's new position (0503) and 1211 {FFFFFFFF, 0, 14, 0}, as EGS's object_warp did. No load, so the block isn't rebuilt. pos: the pad; to: where it sends you (absolute); to_dir: the way you face there (0 = +z, 90 = +x); radius: the pad's size. warp: true moves the player to 'to' when they step on it; false is a pad to look at only (the server leaves its 0F0A unanswered), standing on a block door. model (optional, 0 when left out): 255 = no model of its own, for a pad that is painted in the scene (the game then takes the row 13 built into it: a touch ball, no picture); such a pad works in a lobby too. The game sends 0F0A only when the player presses the button on the pad (8211CB58, 82224950), so two pads may stand near each other's arrival points as long as the touch balls stay clear of them. Added 2026-12-24.",
  "columns": [
   "id",
   "place",
@@ -161,6 +161,50 @@
    "show_flag": 243,
    "purpose": "Teleporter that appears where De Ragan stood once it falls (creator 2026-11-08: after mission complete a teleporter spawns): it sends the player onto the exit (block door po-4-end), back to the Field Base",
    "source": "flag 0xF3: the gate's flag_defeat and door-po-nest's clear_flag (the server sets it at the clear). Hidden until then by its first link (count +8, list +0x1C = {u16 flag, FF x6}), as a box's show flag (TObjUnitTransporter getters 8211CA40; link kind 0 = vtable +0xD4, 82224258)"
+  },
+  {
+   "id": "clad-6-pad-control-room",
+   "place": "clad-6",
+   "pos": [
+    -0.1041,
+    -9.7882,
+    0.4997
+   ],
+   "ry": 0.0,
+   "to": [
+    520.8959,
+    0.1,
+    735.4997
+   ],
+   "to_dir": 33.0,
+   "radius": 10.0,
+   "warp": true,
+   "show_flag": 65535,
+   "model": 255,
+   "purpose": "The glowing pad in the middle of Clad 6's lobby: press the button on it to go to the control room, facing the planet console",
+   "source": "request 2026-12-24: 'For the warp pad under my feet of where im standing it's supposed to take us to the control room. The control rooms allows us to do missions in it. look into the psp infinity code'; Portable 2 Infinity's lobby quest 2010000, multiplayer zone's set_r0.rel (xf_sn_cg2000_00, our xf_sn_cg8116_00), record 0x104A8, params 0xB74: type 14, model FF, radius 10, offset (521, 7, 735), turn 33; the arrival put on the room's floor (0.04)"
+  },
+  {
+   "id": "clad-6-pad-lobby",
+   "place": "clad-6",
+   "pos": [
+    505.9689,
+    8.0,
+    710.8548
+   ],
+   "ry": 0.0,
+   "to": [
+    0.8476,
+    -14.9,
+    -29.3083
+   ],
+   "to_dir": 180.0,
+   "radius": 9.0,
+   "warp": true,
+   "show_flag": 65535,
+   "model": 255,
+   "purpose": "The control room's own pad, behind where you arrive: back to the lobby",
+   "source": "request 2026-12-24: 'For the warp pad under my feet of where im standing it's supposed to take us to the control room. The control rooms allows us to do missions in it. look into the psp infinity code'; Portable 2 Infinity's lobby quest 2010000, multiplayer zone's set_r0.rel (xf_sn_cg2000_00, our xf_sn_cg8116_00), record 0x104DC, params 0xBD0: type 14, model FF, radius 9, offset (-505.1213, -20, -740.1631), turn 180; the arrival put on the lobby's floor (-15)"
   }
  ]
 }

@@ -37,6 +37,8 @@
     {"id": "side_threshold", "value": 0.7, "meaning": "How far the right stick must be held left or right (0..1), with LB, when RT is pressed for a side roll"},
     {"id": "side_modifier_action", "value": 90, "meaning": "The key-config action the side rolls listen to: 0x5A, unused by the game (0x14 is not free: the keyboard move keys)"},
     {"id": "side_modifier_button", "value": 5, "meaning": "The button on action 0x5A: 5 = LB (logical numbers as for button). LB also switches the weapon hand in the game (0x10/0x11, 8223FD48)"},
-    {"id": "side_lock_camera", "value": 1, "meaning": "1: the camera ignores the right stick while the modifier is held (TPlayerPad vtable +0x1FC 8201CC00 -> roll_side.CAM), so a flick doesn't turn it; it can't turn at all while LB is held; 0 = the camera stays live"}
+    {"id": "side_lock_camera", "value": 1, "meaning": "1: the camera ignores the right stick while the modifier is held (TPlayerPad vtable +0x1FC 8201CC00 -> roll_side.CAM), so a flick doesn't turn it; it can't turn at all while LB is held; 0 = the camera stays live"},
+    {"id": "back_roll", "value": 1, "meaning": "The back roll (2026-12-24, 'lets setup the back roll mechanic now to where I can roll backwards'): LB held + right stick down + RT, step word ROLS, the player keeps facing forward and is pushed the other way. The motion is the Rogues' own back roll (en_nm_hg_mv_roll_b.ynm, the set the side rolls come from) in slot 39 of the common tables (Roll.cs OwnMoves / OwnSlots). For the record: built in with the side rolls (with_side)"},
+    {"id": "rogue_forward_percent", "value": 50, "meaning": "How many in a hundred forward rolls are the Rogues' own forward roll (en_nm_hg_mv_roll_f.ynm, slot 38, step word ROLF, so every player sees the same one) instead of the player's; 0 = never (added 2026-12-24; 50 since the same day: 'I use the Rogues'', half the time)"}
   ]
 }

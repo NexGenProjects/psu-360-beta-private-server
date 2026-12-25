@@ -1,0 +1,5 @@
+{
+ "sheet": "photon_chargers",
+ "about": "What a photon charger (the PP machine in missions) charges, added 2026-12-24 ('fix photon chargers ... hitting on a photon charger and it hanging my game'). The Meseta for each PP a weapon is missing, by the weapon's stars, 1 to 12: the beta's own server's table (82745EA4). S2C 1A04 carries it to the game's window (packets.json recover-prices), and Lobby.Charger takes the same.",
+ "star_prices": [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120]
+}

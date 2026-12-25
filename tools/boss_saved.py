@@ -25,7 +25,7 @@ sys.path.insert(0, HERE)
 import boss_gates as G      # noqa: E402
 
 SHEETS = os.path.join(os.path.dirname(HERE), 'sheets')
-TAG = r'(?: \((?:PSU|PSPI|P2I|Packs|Network|Online|Free|Story|Fan)\))?$'
+TAG = r'(?: \((?:PSU|PSPI|P2I|Packs|Network|Online|Free|Story|Fan|Infinity)\))?$'
 HOST, PORT = os.environ.get('MONGO_HOST', '127.0.0.1'), int(os.environ.get('MONGO_PORT', '27017'))
 
 
@@ -273,16 +273,17 @@ def row_dragon(d, moves, tag, area):
     return fid
 
 
-def write_rows(changes):
+def write_rows(changes, mine=None):
+    """mine (added 2026-12-25, tools/pspi_room.py): only the made rows it says yes to are written anew, every other row and arena stays."""
     b, f, d = sheet('bosses.json'), sheet('gyaos_forms.json'), sheet('dragon_forms.json')
-    d['rows'] = [r for r in d['rows'] if '@' not in r['id']]
-    b['rows'] = [r for r in b['rows'] if not G.is_made(r)]
+    if mine is None: d['rows'] = [r for r in d['rows'] if '@' not in r['id']]
+    b['rows'] = [r for r in b['rows'] if not (G.is_made(r) and (mine is None or mine(r)))]
     if 'arena' not in b['columns']:
         b['columns'].append('arena')
         b['about'] += " arena (added 2026-12-23): a gyaos_forms row whose arena points the fight uses, where the map is not the one its moves were made for; empty: its form's own."
     for r in b['rows']:
         r.setdefault('arena', '')
-    f['rows'] = [r for r in f['rows'] if '@' not in r['id']]
+    if mine is None: f['rows'] = [r for r in f['rows'] if '@' not in r['id']]
     for p in changes:
         row, own = p.get('row'), p.get('own') or {}
         if not row:

@@ -82,6 +82,18 @@ namespace NpcViewer
                 Pause(args);
                 return 0;
             }
+            if (args.Contains("--map-objects"))     // only the PSP maps' own objects into them (MapObjects.cs), added 2026-12-25
+            {
+                Console.WriteLine(new JavaScriptSerializer().Serialize(sheet.TryGetValue("map_objects", out var moo) ? MapObjects.Run(data, (Dictionary<string, object>)moo, dry, (string)src["out"]) : null));
+                Pause(args);
+                return 0;
+            }
+            if (args.Contains("--songs"))           // only the songs the game plays from the PSP disc (Songs.cs: Clad 6's), added 2026-12-24
+            {
+                Console.WriteLine(new JavaScriptSerializer().Serialize(Songs.Run(src, game, sheet.TryGetValue("songs", out var sgo) ? (object[])sgo : null, dry)));
+                Pause(args);
+                return 0;
+            }
             if (args.Contains("--maps"))            // only put the imported PSP maps in the game's map folders again
             {
                 Console.WriteLine(new JavaScriptSerializer().Serialize(MapInstall.Run(data, (object[])sheet["map_install"], dry, (string)src["out"], src.TryGetValue("map_numbers", out var mn) ? System.Convert.ToInt32(mn) : 0)));
@@ -144,6 +156,10 @@ namespace NpcViewer
             }
             if (only == null && (string)src["id"] == "pspi" && sheet.TryGetValue("map_merges", out var mmr))      // and the map merges (Clad 6's doors, added 2026-12-20)
                 foreach (var kv in Roll.MergeMaps(game, (object[])mmr, dry)) summary["merge " + kv.Key] = kv.Value;
+            if (only == null && (string)src["id"] == "pspi" && sheet.TryGetValue("map_objects", out var mor))      // and the maps' own objects into them (added 2026-12-25)
+                foreach (var kv in MapObjects.Run(data, (Dictionary<string, object>)mor, dry, (string)src["out"])) summary[kv.Key] = kv.Value;
+            if (only == null && sheet.TryGetValue("songs", out var sgr))      // and the songs the game plays from this disc (Clad 6's, added 2026-12-24)
+                foreach (var kv in Songs.Run(src, game, (object[])sgr, dry)) summary["song " + kv.Key] = kv.Value;
             if (TexturePack.Rows > 0)
             {
                 summary["texture_pack_found"] = TexturePack.Found; summary["texture_pack_not_listed"] = TexturePack.Missed;

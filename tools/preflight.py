@@ -154,9 +154,10 @@ if os.path.exists(os.path.join(SHEETS, 'zones.json')):
     tracks = load('music_tracks.json')
     check_columns(tracks, 'music_tracks')
     table = {r['track']: r for r in tracks['rows']}
+    songs = {s['target'] for s in load('dlc_import.json').get('songs', [])}      # made on the player's PC from his PSP disc (DLC Importer --songs), added 2026-12-24
     for r in music['rows']:
         t = table.get(r.get('track'))
-        if t is None or t['file'] != r.get('file') or not (t['on_disc'] or r.get('imported_by') in ('xbox360-full', 'aoti-360')):      # imported_by: a DLC Importer step copies the file (the server plays nothing until it has), 2026-12-21
+        if t is None or t['file'] != r.get('file') or not (t['on_disc'] or r.get('imported_by') in ('xbox360-full', 'aoti-360') or r.get('imported_by') == 'pspi' and r.get('file') in songs):      # imported_by: a DLC Importer step copies the file (the server plays nothing until it has), 2026-12-21
             problems.append('music / %s: track %s must be a music_tracks row with the same file, on the disc' % (r['id'], r.get('track')))
     for r in z['rows']:
         if not (isinstance(r.get('spawn'), list) and len(r['spawn']) == 3):
@@ -187,8 +188,20 @@ if os.path.exists(os.path.join(SHEETS, 'zones.json')):
     for r in lobj['rows']:
         if r['place'] not in places:
             problems.append('lobby_objects / %s / place: "%s" is not a zones row' % (r['id'], r['place']))
-        if r['type'] not in (4, 9, 18, 40, 53, 56, 62) or len(r['params']) % 2 or not re.fullmatch('[0-9a-f]*', r['params']):
-            problems.append('lobby_objects / %s: type 4, 9 (the casino), 18, 40, 53, 56 or 62 and params as hex' % r['id'])
+        if r['type'] not in (4, 9, 18, 40, 42, 53, 56, 62) or len(r['params']) % 2 or not re.fullmatch('[0-9a-f]*', r['params']):
+            problems.append('lobby_objects / %s: type 4, 9 (the casino), 18, 40, 42 (the fixed things of a room), 53, 56 or 62 and params as hex' % r['id'])
+        if r['type'] == 42:      # TMyRoomSetter (added 2026-12-24): slot, kind, model, radius; only the Vision phone's kind is answered by the server
+            import struct as _s
+            b = bytes.fromhex(r['params'])
+            if r['class'] != 6 or len(b) != 0x20 or _s.unpack('>I', b[:4])[0] > 31 or b[4:8] != bytes([0, 0, 0, 1]) or next(z['kind'] for z in load('zones.json')['rows'] if z['id'] == r['place']) != 'room':
+                problems.append('lobby_objects / %s: a room setter is class 6 with 32 bytes: slot 0-31, kind 1 (the Vision phone), and stands in a room' % r['id'])
+        if r['type'] == 9:
+            import struct as _s
+            b = bytes.fromhex(r['params'])
+            if b[0x1A] == 1 and _s.unpack('>f', b[0x10:0x14])[0] <= 1e-5:
+                problems.append('lobby_objects / %s: an area that wants the button needs seconds at +0x10 (8211F408): with 0 only the frame of stepping in counts' % r['id'])
+        if r['type'] == 56 and len(r['params']) != 80:
+            problems.append('lobby_objects / %s: a seat has 40 bytes of settings' % r['id'])
     lifts = load('lifts.json')      # the Colony's floor lift (added 2026-12-21)
     check_columns(lifts, 'lifts')
     if not 0 <= lifts['entry'] <= 255 or any(o['entry'] == lifts['entry'] for o in objects['rows']):
@@ -253,6 +266,31 @@ for r in counters['rows']:
     talked_to = any(c[1].startswith('list:%s:' % r['id']) for m in load('talk_menus.json')['rows'] for c in m['choices'])
     if not any(d['counter'] == r['counter'] for d in doors['rows']) and not talked_to and r.get('moved_to') is None:
         problems.append('counters / %s: no door leads to it, and no talk menu opens it' % r['id'])
+counter_menu = load('counter_menu.json')      # the menus inside a counter's list (added 2026-12-25)
+menu_ids = {r['id']: r for r in counter_menu['rows']}
+listed_in = {}
+for r in counter_menu['rows']:
+    for c in counter_menu['columns']:
+        if c not in r or empty(r[c]) and not (c == 'in' or c == 'background' or c == 'missions'):
+            problems.append('counter_menu / %s / %s: empty' % (r['id'], c))
+    if r['counter'] not in numbers:
+        problems.append('counter_menu / %s / counter: %s is not a counters row' % (r['id'], r['counter']))
+    elif [m for m in r['missions'] if m not in numbers[r['counter']]['missions']]:
+        problems.append('counter_menu / %s / missions: not in the missions of counter %d: %s' % (r['id'], r['counter'], [m for m in r['missions'] if m not in numbers[r['counter']]['missions']]))
+    up, seen_up = r['in'], {r['id']}
+    while up:
+        if up not in menu_ids or up in seen_up or menu_ids[up]['counter'] != r['counter']:
+            problems.append('counter_menu / %s / in: "%s" is no menu of its counter above it' % (r['id'], up)); break
+        seen_up.add(up); up = menu_ids[up]['in']
+    if r['background'] is not None and r['background'] not in (0, 1, 2, 3):
+        problems.append('counter_menu / %s / background: 0 to 3, or null' % r['id'])
+    if any(len(line) > 22 for line in r['text'].split('\n')) or r['text'].count('\n') > 7:
+        problems.append('counter_menu / %s / text: at most 8 lines of 22 characters' % r['id'])
+    for m in r['missions']:
+        if listed_in.setdefault((r['counter'], m), r['id']) != r['id']:
+            problems.append('counter_menu / %s / missions: %s stands in %s too' % (r['id'], m, listed_in[(r['counter'], m)]))
+if len(menu_ids) != len(counter_menu['rows']):
+    problems.append('counter_menu: two menus of one id')
 for d in doors['rows']:
     if d['only'] not in ('always', 'new-character'):
         problems.append('doors / %s / only: always or new-character' % d['id'])
@@ -426,6 +464,38 @@ except SystemExit as e:
     problems.append(str(e))
 except Exception as e:
     problems.append('bag_palette: the patch does not build (%s)' % e)
+# the coin counter (coin_box.json, added 2026-12-24)
+cb = load('coin_box.json')
+check_columns(cb, 'coin_box')
+try:
+    import coin_patch
+    coin_patch.rows(cb)
+except SystemExit as e:
+    problems.append(str(e))
+except Exception as e:
+    problems.append('coin_box: the patch does not build (%s)' % e)
+# the slot machine's close-up (slot_view.json, added 2026-12-24)
+sv = load('slot_view.json')
+check_columns(sv, 'slot_view')
+try:
+    import slot_patch
+    slot_patch.rows(sv, cb)
+    sv_first = next(r['value'] for r in sv['rows'] if r['id'] == 'first_row')
+    sv_here = {r['id']: int(r['params'][:4], 16) + 3000 for r in load('lobby_objects.json')['rows'] if r['id'].startswith('casino-slot-')}
+    if sv_here != {'casino-slot-' + n: sv_first + i for i, n in enumerate(slot_patch.PARTS)}:
+        problems.append('slot_view: lobby_objects.json has not one casino-slot-* row for each part, in the order of slot_patch.PARTS')
+except SystemExit as e:
+    problems.append(str(e))
+except Exception as e:
+    problems.append('slot_view: the patch does not build (%s)' % e)
+# one list of who owns which free place of the game, for every part of the patch (added 2026-12-24)
+try:
+    import gen, patch_memory
+    problems += patch_memory.problems(gen.patch_rows(), load('own_types_patch.json')['rows'], load('jukebox.json')) + patch_memory.settings(load)
+except SystemExit as e:
+    problems.append(str(e))
+if {r['id']: r['value'] for r in cb['rows']}.get('kind') in (None, 0, 1, 2, 3, 4):
+    problems.append("coin_box / kind: a byte no script's own numbers use")
 pe = os.path.join(os.path.expanduser('~'), 'psu-work', 'xex', 'psu_demo.pe')
 if os.path.exists(pe):
     import struct
@@ -569,8 +639,8 @@ have_levels = {r['level'] for r in enemy_levels['rows']}
 spawn_fields, enemy_forms = load('spawn_fields.json'), load('enemy_forms.json')
 check_columns(spawn_fields, 'spawn_fields')
 check_columns(enemy_forms, 'enemy_forms')
-if [r['id'] for r in spawn_fields['rows']] != ['elements', 'level_offsets', 'own_element'] or any(r['on'] not in (0, 1) for r in spawn_fields['rows']):
-    problems.append('spawn_fields: it holds the rows elements, level_offsets and own_element, each on 0 or 1')
+if [r['id'] for r in spawn_fields['rows']] != ['elements', 'level_offsets', 'own_element', 'sega_waves'] or any(r['on'] not in (0, 1) for r in spawn_fields['rows']):
+    problems.append('spawn_fields: it holds the rows elements, level_offsets, own_element and sega_waves, each on 0 or 1')
 element_names = {e['id'] for e in load('elements.json')['rows']}
 for r in enemy_forms['rows']:
     if set(r['skins']) - element_names - {'none'} or r['element'] not in element_names | {'none'} or not 1 <= r['from'] <= r['to'] <= 200:
@@ -761,10 +831,12 @@ for r in block_doors['rows']:
     for c in ('place', 'to'):
         if r[c] not in places:
             problems.append('block_doors / %s / %s: "%s" is not a zones row' % (r['id'], c, r[c]))
-    if r['place'] in places and r['to'] in places and rows_by_id[r['place']]['quest'] != rows_by_id[r['to']]['quest'] and (rows_by_id[r['to']]['kind'] != 'lobby' or r['entry'] != 0):
+    if r['place'] in places and r['to'] in places and rows_by_id[r['place']]['quest'] != rows_by_id[r['to']]['quest'] and (rows_by_id[r['to']]['kind'] != ('room' if r.get('ends') == 'trip' else 'lobby') or r['entry'] != 0):
         problems.append('block_doors / %s: leads out of its quest' % r['id'])
     leaves = r['place'] in places and r['to'] in places and rows_by_id[r['place']]['quest'] != rows_by_id[r['to']]['quest']
-    if r.get('ends') not in (('finish', 'cancel') if leaves else ('none',)):
+    if r.get('ends') == 'trip' and (not leaves or rows_by_id[r['place']]['kind'] != 'lobby' or not r.get('button') or r['anim'] != 0):      # added 2026-12-25
+        problems.append('block_doors / %s / ends: a trip leads from a lobby into the room, with the button and anim 0' % r['id'])
+    elif r.get('ends') != 'trip' and r.get('ends') not in (('finish', 'cancel') if leaves else ('none',)):
         problems.append('block_doors / %s / ends: "%s", wants %s' % (r['id'], r.get('ends'), 'finish or cancel' if leaves else 'none'))
     if (r['place'], r['number']) in seen_doors:
         problems.append('block_doors / %s / number: used twice in %s' % (r['id'], r['place']))
@@ -790,7 +862,7 @@ for r in teleporters['rows']:
     if not 5 <= r['radius'] <= 100:
         problems.append('teleporters / %s / radius: %s' % (r['id'], r['radius']))
     for other in teleporters['rows']:
-        if r['warp'] and other['warp'] and other['place'] == r['place'] and (other['pos'][0] - r['to'][0]) ** 2 + (other['pos'][2] - r['to'][2]) ** 2 < (other['radius'] + 60) ** 2:
+        if r['warp'] and other['warp'] and other['place'] == r['place'] and (other['pos'][0] - r['to'][0]) ** 2 + (other['pos'][2] - r['to'][2]) ** 2 < (other['radius'] + (15 if other.get('model') == 255 else 60)) ** 2:      # 255: pads as Portable 2 Infinity has them, 29 from the arrival point (they take the button; 2026-12-24)
             problems.append('teleporters / %s / to: on or next to pad %s, the player would be sent straight back' % (r['id'], other['id']))
 bosses = load('bosses.json')
 check_columns(bosses, 'bosses')
@@ -901,8 +973,8 @@ for r in dressers['rows']:
 suits = load('clothes_suits.json')
 check_columns(suits, 'clothes_suits')
 for r in suits['rows']:
-    if not re.fullmatch(r'09[0-9A-F]{4}00', r['code']) or r['sex'] not in (0, 1) or not 1 <= r['kind'] <= 6 or not 0 <= r.get('number', -1) <= 0xFFFF:
-        problems.append('clothes_suits / %s %d: code 09TTNN00, sex 0/1, kind 1-6, number 0-65535' % (r['code'], r['sex']))
+    if not re.fullmatch(r'0[9A][0-9A-F]{4}00', r['code']) or r['sex'] not in (0, 1) or not 1 <= r['kind'] <= 6 or not 0 <= r.get('number', -1) <= 0xFFFF:
+        problems.append('clothes_suits / %s %d: code 09TTNN00 or 0ATTNN00 (a CAST part), sex 0/1, kind 1-6, number 0-65535' % (r['code'], r['sex']))
 # one code = one row (NN is the row's position in its type's list, 823E3030; added 2026-12-22)
 _codes = [r['code'] for r in suits['rows']]
 for c in sorted(set(x for x in _codes if _codes.count(x) > 1)):
@@ -1313,23 +1385,75 @@ for r in mtk['rows']:
         for i, p in enumerate(r['pages']):
             window_text_ok(p, 'mag_talk / %s / pages %d' % (r['id'], i + 1))
 
+# The Vision phone of Your Room (added 2026-12-24): its news as the packets hold them, its Help windows, its answers and the object itself
+vph = load('vision_phone.json')
+check_columns(vph, 'vision_phone')
+if vph.get('event') != 'EVENT.p_robo_talk':
+    problems.append('vision_phone: event must be EVENT.p_robo_talk (the name 82307570 asks for when Help is picked)')
+if not isinstance(vph.get('help'), list) or not vph['help']:
+    problems.append('vision_phone / help: a list of at least one window')
+else:
+    for i, p in enumerate(vph['help']):
+        window_text_ok(p, 'vision_phone / help %d' % (i + 1))
+if not 1 <= len(vph['rows']) <= 24 or len({r['id'] for r in vph['rows']}) != len(vph['rows']):
+    problems.append('vision_phone: 1 to 24 news, each id once')
+for r in vph['rows']:
+    window_text_ok(r.get('title'), 'vision_phone / %s / title' % r['id'], 1, 15)
+    window_text_ok(r.get('sender'), 'vision_phone / %s / sender' % r['id'], 1, 31)
+    window_text_ok(r.get('text'), 'vision_phone / %s / text' % r['id'], 11, 43)
+    if not re.fullmatch('20[0-9][0-9]-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])', str(r.get('date'))):
+        problems.append('vision_phone / %s / date: YYYY-MM-DD' % r['id'])
+for need in ('phone-log', 'phone-news', 'phone-news-read'):
+    if [r['does'] for r in load('mag_storage.json')['rows']].count(need) != 1:
+        problems.append('vision_phone: mag_storage.json has exactly one %s row' % need)
+for need in ('0234', '0235', '1304', '1326', '1313', '1314', '1316', '1317', '1320', '1321'):
+    if need not in {r['cmd'] for r in packets['rows']}:
+        problems.append('vision_phone: packets.json has no %s row' % need)
+
 # Your Room's mag storage (0.6.205): every 130D kind the server answers, the database and its size
 import jukebox_patch
 _jb = load('jukebox.json')
 check_columns(_jb, 'jukebox')
-_slots = sorted(r['slot'] for r in _jb['rows'])
-if _slots != list(range(32)):
-    problems.append('jukebox: one row for each slot 0-31')
-if any(r['slot'] == 31 and r['file'] != 'none' for r in _jb['rows']):
-    problems.append('jukebox: slot 31 stays empty (the list runs to the first empty slot, and other data follows the table)')
+if [r['slot'] for r in _jb['rows']] != list(range(len(_jb['rows']))) or not 32 <= len(_jb['rows']) < _jb['slots'] <= 128:
+    problems.append('jukebox: one row for each slot from 0 up, in order and without gaps, fewer than slots (at most 128: the rows of the list window)')
+if len({r['file'] for r in _jb['rows']}) != len(_jb['rows']):
+    problems.append('jukebox: a file has two slots')
+_songs = next(f for r in load('packets.json')['rows'] if r['id'] == 'jukebox-songs' for f in r['fields'] if f['name'] == 'Songs')
+if not _jb['slots'] == _songs['len'] == load('mag_storage.json')['jukebox_songs']:
+    problems.append('jukebox / slots: packets.json jukebox-songs and mag_storage.json jukebox_songs hold as many flags')
+_moved = [(int(r['address'], 16), int(r['address'], 16) + patch_check.written(r)) for r in gp['rows'] if patch_check.written(r)]
 for r in _jb['rows']:
-    if r['changed'] and (not r['file'].endswith('.adx') or not r['title'] or len(r['title']) > 40 or not r['title'].isascii()):
-        problems.append('jukebox / %s: a changed slot needs an .adx file and a title (ASCII, 40 at most)' % r['id'])
-    if r['shown'] and r['file'] == 'none':
-        problems.append('jukebox / %s: shown with no file' % r['id'])
-_code, _table, _names, _files = jukebox_patch.build(_jb)
-if 0x40 + len(_table) > int(_jb['data_address'], 16) - int(_jb['code_address'], 16) or len(_code) > 0x40 or len(_names) > int(_jb['size'], 16) - 0x100:
-    problems.append('jukebox: the code, titles or names outgrow their room')
+    if not r['file'].endswith('.adx') or not r['file'].isascii() or len(r['file']) > 31:
+        problems.append('jukebox / %s / file: an .adx file name (31 letters at most, as the player compares them)' % r['id'])
+    if r['game_line'] == 'none' and (not r['title'] or len(r['title']) > jukebox_patch.MAX_TITLE or not r['title'].isascii()):
+        problems.append('jukebox / %s / title: ASCII, %d at most' % (r['id'], jukebox_patch.MAX_TITLE))
+    if r['game_line'] != 'none' and not 0 <= r['game_line'] <= 26:
+        problems.append('jukebox / %s / game_line: 0-26 (MyRoomText group 26), or none for our title' % r['id'])
+    if r['name_at'] != 'none':
+        _at = int(r['name_at'], 16)
+        if any(a < _at + len(r['file']) + 1 and _at < e for a, e in _moved):
+            problems.append('jukebox / %s / name_at: another patch row writes there' % r['id'])
+        if os.path.exists(pe):
+            with open(pe, 'rb') as _f:
+                _f.seek(_at - 0x82000000)
+                if _f.read(len(r['file']) + 1) != r['file'].encode() + b'\0':
+                    problems.append('jukebox / %s / name_at: the game has another text there' % r['id'])
+try:
+    for _on in (False, True):       # with and without the key for the scrambled songs
+        _jr = jukebox_patch.rows(dict(_jb, unlock_scrambled=_on))
+        problems += patch_check.problems(_jr, patch_check.image(), 'jukebox')
+    if len(_jr[0]['value']) // 2 > int(_jb['size'], 16):
+        problems.append('jukebox: the code, titles and names outgrow their room')
+    for r in _jr:
+        _a, _e = int(r['address'], 16), int(r['address'], 16) + patch_check.written(r)
+        if any(a < _e and _a < e for a, e in _moved):
+            problems.append('jukebox / %s: game_patch.json writes there too' % r['id'])
+    import subprocess
+    _t = subprocess.run([sys.executable, '-X', 'utf8', os.path.join(ROOT, 'tools', 'jukebox_patch_test.py')], capture_output=True, text=True, encoding='utf-8')
+    if _t.returncode:
+        problems.append('jukebox: jukebox_patch_test.py failed: ' + (_t.stdout + _t.stderr).strip()[-200:])
+except (SystemExit, KeyError, ValueError, TypeError) as e:
+    problems.append('jukebox: the patch does not build (%s)' % e)
 if not (0 <= load('exits.json').get('leave_notice_ms', -1) <= 5000):
     problems.append('exits: leave_notice_ms 0-5000')
 shx = load('shop_items.json')
@@ -1371,7 +1495,7 @@ for k in ('select_kind', 'material_kind', 'make_kinds', 'select_reply_kinds', 'm
 msx = load('mag_storage.json')
 check_columns(msx, 'mag_storage')
 for r in msx['rows']:
-    if r['does'] not in ('ready', 'take', 'resend', 'meseta-in', 'meseta-out', 'feed-ready', 'synth-data', 'synth-take', 'jukebox-open', 'jukebox-play', 'none'):
+    if r['does'] not in ('ready', 'take', 'resend', 'meseta-in', 'meseta-out', 'feed-ready', 'synth-data', 'synth-take', 'jukebox-open', 'jukebox-play', 'phone-log', 'phone-news', 'phone-news-read', 'none'):
         problems.append('mag_storage / %s / does: %s' % (r['id'], r['does']))
     if not isinstance(r['kind'], int) or not 0 <= r['kind'] < 0x100:
         problems.append('mag_storage / %s / kind: a whole number 0-255' % r['id'])
@@ -1517,15 +1641,24 @@ if not _mp.get('forms_about') or not _mp.get('others_about') or [f.get('form') f
                or any(str(k.get('item', '')).lower() not in _detail_lower or not k.get('name') or not isinstance(k.get('count'), int) or not 1 <= k['count'] <= 99
                       or not isinstance(k.get('worn'), bool) or (k['worn'] and not str(k['item']).startswith('01')) for k in f['kit']) for i, f in enumerate(_pf)):
     problems.append("mag_evolution / party / forms: forms 8-12 and 16-40 in order, npc 42-71 and chara Chara_p01-p30 in order, part 0x13xx, build 0-255, a kit {item (in item_details), name, count 1-99, worn} with one worn 01 weapon; forms_about, others_about")
-# a rod's or wand's technics (added 2026-12-22): links on its worn row only, 8 hex bytes, each button's (number (element - 1) x 10 + kind + 1 of a technic row, level - 1 below 30) or (0, 0)
+_ch = load('photon_chargers.json')      # added 2026-12-24
+if len(_ch['star_prices']) != 12 or any(not isinstance(x, (int, float)) or not 0 <= x <= 1000 for x in _ch['star_prices']):
+    problems.append('photon_chargers / star_prices: 12 numbers, 0 to 1000 (1A04 carries one for each number of stars)')
+# the story partners' own weapons (added 2026-12-24): each in the game, the first in hand and the same as weapon, at most one with technics
+for _p in load('story_partners.json')['people']:
+    _k = _p.get('kit') or []
+    if not _k or len(_k) > 6 or any(str(k.get('item', '')).lower() not in _detail_lower or not str(k['item']).startswith('01') or not k.get('name') for k in _k) \
+       or [bool(k.get('worn')) for k in _k] != [True] + [False] * (len(_k) - 1) or _k[0]['item'].lower() != _p['weapon'].lower() or sum('links' in k for k in _k) > 1:
+        problems.append('story_partners / people / %s / kit: 1 to 6 weapons (01......, in item_details) with names, the first worn and the same as weapon, one technic weapon at most' % _p['name'])
+# a rod's or wand's technics (added 2026-12-22): links on one technic weapon of the kit, in hand or not (they change weapons since 2026-12-24), 8 hex bytes, each button's (number (element - 1) x 10 + kind + 1 of a technic row, level - 1 below 30) or (0, 0)
 _tech_numbers = {(r['family'] - 1) * 10 + r['kind'] + 1 for r in load('photon_arts.json')['rows'] if r.get('category') == 'technic'}
 def _links_ok(k):
     if 'links' not in k: return True
-    if not k.get('worn') or not re.match(r'^[0-9a-f]{16}$', str(k['links'])): return False
+    if str(k.get('item', ''))[2:4] not in ('18', '19') or not re.match(r'^[0-9a-f]{16}$', str(k['links'])): return False
     b = bytes.fromhex(k['links'])
     return any(b) and all((b[i] == 0 and b[i + 1] == 0) or (b[i] in _tech_numbers and b[i + 1] < 30) for i in range(0, 8, 2))
-if any(not _links_ok(k) for f in _pf for k in f.get('kit') or []) or (any('links' in k for f in _pf for k in f.get('kit') or []) and not _mp.get('links_about')):
-    problems.append("mag_evolution / party / forms / kit: links only on the worn row, 16 hex digits, each button a technic's number ((element - 1) x 10 + kind + 1, photon_arts) and its level - 1 (below 30), or 0000; and links_about")
+if any(not _links_ok(k) for f in _pf for k in f.get('kit') or []) or any(sum('links' in k for k in f.get('kit') or []) > 1 for f in _pf) or (any('links' in k for f in _pf for k in f.get('kit') or []) and not _mp.get('links_about')):
+    problems.append("mag_evolution / party / forms / kit: links on one rod or wand of the kit, 16 hex digits, each button a technic's number ((element - 1) x 10 + kind + 1, photon_arts) and its level - 1 (below 30), or 0000; and links_about")
 if not isinstance(_mp.get('shot_reach'), (int, float)) or not 10 <= _mp['shot_reach'] <= 1000 or not _mp.get('shot_about'):
     problems.append("mag_evolution / party: shot_reach 10-1000 and shot_about")
 import base64 as _b64
@@ -1586,6 +1719,17 @@ outs = [r['out'] for r in dlc['sources']]
 for o in set(outs):
     if outs.count(o) > 1 or '/' in o or chr(92) in o or '..' in o:
         problems.append('dlc_import / sources / out: %s (one folder of its own a source, inside DATA)' % o)
+# renumbered maps (added 2026-12-24): <area><4 digits> to a free number of the same area, each number once, never one a source lists as it is
+_plain = {c for r in dlc['sources'] for c in r.get('maps', []) if c not in r.get('renumber', {})}
+_given = [b for r in dlc['sources'] for b in r.get('renumber', {}).values()]
+for r in dlc['sources']:
+    for a, b in r.get('renumber', {}).items():
+        if not all(len(x) == 6 and x[:2].isalpha() and x[2:].isdigit() for x in (a, b)) or a[:2] != b[:2]:
+            problems.append('dlc_import / sources / %s / renumber: %s -> %s (the same area, 4 digits)' % (r['id'], a, b))
+        if _given.count(b) > 1 or b in _plain:
+            problems.append('dlc_import / sources / %s / renumber: %s is given twice' % (r['id'], b))
+        if r.get('maps') and a not in r['maps']:
+            problems.append('dlc_import / sources / %s / renumber: %s is not one of its maps' % (r['id'], a))
 # PSP map install: the game's area table (8271AC18) says which folder each code reads from; every PSP area a row, numbers 4 digits
 _scene = {'99', '00', 'cg', 'cx', 'cy', 'cz', 'sn', 'sp', 'ss', 'sb', 'mf'}
 _scene2 = {'sf', 'sc', 'mc', 'sl', 'sk', 'si', 'st', 'sm', 'sv', 'sd', 'sr', 'cm', 'bs'}
@@ -1771,6 +1915,10 @@ nrv = {r['id']: r['value'] for r in nr['rows']}
 for need in ('send-queue-limit', 'send-timeout', 'pool-threads', 'db-remember'):
     if not (isinstance(nrv.get(need), int) and nrv[need] > 0):
         problems.append('net_rules / %s: a whole number above 0' % need)
+
+# a real console must be able to take the game patch (tools/console_check.py, added 2026-12-24)
+import console_check
+problems += ['game patch / ' + p for p in console_check.check()]
 
 if problems:
     print('PREFLIGHT: %d problem(s)' % len(problems))

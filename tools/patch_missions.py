@@ -27,7 +27,7 @@ Vehicle Pack; 4, 5). This makes one mission per route, the English (_ae) files:
           so each is played by the server's enemy its pc_enemy_rows.json stand_in (or names entry) names, else
           by sheets/full360_enemies.json and pspi_enemies.json as the other imports pick
 Left out: a route whose map is not in the game's DATA (Ohtori Castle's st8100-8504 and st9650, Granigs Peak's sv8000 and sv9752, Virtual
-Space's sl9000-9001, Paracabana's sn8018: the PC's own map files, which the 360 cannot read), the Vehicle Pack (vehicles), and every
+Space's sl9000-9001, Paracabana's sn8010-8020: the PC's own map files, which the DLC Importer's clementine source brings over), the Vehicle Pack (vehicles), and every
 pack that no Mission Pack table lists.
 """
 import collections, json, os, re, sys
@@ -74,7 +74,7 @@ def music_of(code):
 def set_music(made):
     for m in made:
         for b in m['blocks']:
-            b['music'] = music_of(b['map'][6:12])
+            b['music'] = music_of(OM.own_code(b['map']))
 
 
 def entry(path, name):
@@ -291,6 +291,7 @@ def main():
     have = set()
     for s in ('Scene', 'Scene2'):
         have |= set(os.listdir(os.path.join(OM.GAME_DATA, s)))
+    have -= {n + '.nbl' for n in OM.psp_maps()}      # a PSP game's map under the same number isn't this one (added 2026-12-24; OM.NUMBERS has the PC map's own)
     packs = {}
     for f in sorted(os.listdir(data)):
         p = os.path.join(data, f)
@@ -346,7 +347,7 @@ def main():
         qid, q, text, result, layouts, base = first
         if base in VEHICLES:
             not_made.append((base, 'a vehicle mission')); continue
-        absent = ['%s%04d' % (z['area_code'], mp) for z in q['zones'] for mp in z['maps'] if 'xf_sn_%s%04d_00.nbl' % (z['area_code'], mp) not in have]
+        absent = ['%s%04d' % (z['area_code'], mp) for z in q['zones'] for mp in z['maps'] if OM.game_file('%s%04d' % (z['area_code'], mp)) + '.nbl' not in have]
         if absent:
             not_made.append((base + ' (route %d)' % (route % 10 + 1), 'maps not in the game: ' + ', '.join(absent))); continue
         ALL = RANKS + ['S3', 'S4']

@@ -11,8 +11,10 @@ namespace PsuServer.Data
     /// (q.work.partyworknum_set, 822F74A8: push the number, push the value; 0D04) and its answer comes back on the stack after the wait; nothing
     /// reloads. An answer below 0 is a refusal: the script then asks why (Casino.Trouble) and says it. Windows (mes.system_win 111) take their texts
     /// (U+F620 on) and whole numbers (U+F600 on) from the stack: numbers last to first, texts last to first, how many numbers, floats, texts, the text.
+    /// That window is always 324 by 54, three lines (822F1BB0, 8230C1A8; its flags are 0, so 82293AC0 never makes it taller): a fourth line is only
+    /// there for who scrolls, and a line wider than 324 is broken in two. So every text here has at most three lines (tools/casinobot.py measures them), and the coins never stand below them (2026-12-24: 'the coins are not registering and not showing').
     /// </summary>
-    public static class CasinoScript
+    public static partial class CasinoScript
     {
         const uint Push = 0x02, Add = 0x04, ShiftRight = 0x0A, And = 0x0B, Equal = 0x12, AtLeast = 0x14, Dup = 0x1A, Drop = 0x1B, Swap = 0x1C, Over = 0x1D, Jump = 0x2C, JumpIfZero = 0x2D,
             Wait = 0x56, CallByName = 0x60, Syscall = 0x61, Return = 0x00;
@@ -24,24 +26,24 @@ namespace PsuServer.Data
 
         static readonly string[] Troubles =          // [0] is "no answer" (-1), then Casino.Closed, TooFar ... in order
         {
-            "The casino's machines don't answer\nright now. Try again later.",
+            "The machines don't answer.\nTry again later.",
             "The casino is closed right now.",
             "You are too far away.\nCome a little closer.",
-            "You don't have enough Vol Coins.\n\nThe attendant at the back left\nhands out free coins every day.",
+            "You don't have enough coins.\nThe attendant at the back left\ngives you some free every day.",
             "Stand on one of the squares on\nthe floor to bet on it.",
-            "No more bets for this round!\nThe next one starts in a moment.",
+            "No more bets for this round!\nThe next round starts soon.",
             "You can't bet any more in this\nround.",
-            "You already got today's Vol Coins.\nCome back tomorrow!",
+            "You already got today's coins.\nCome back tomorrow!",
             "Your bag is full.",
-            "You can't hold any more Vol Coins.",
+            "You can't hold any more coins.",
         };
 
         static readonly string[] News =              // Casino's NewsFever ... in order; F600 = the fever games left
         {
-            "FEVER!\n\nEvery win pays double for the\nnext " + Number + " games.\nA KING line wins the jackpot!",
+            "FEVER! For " + Number + " games every win\npays double, and a King line\nwins the jackpot!",
             "Fever: " + Number + " games left.",
             "The fever is over.",
-            "JACKPOT!\n\nThe GappoGappo jackpot is yours!",
+            "JACKPOT!\nThe GappoGappo jackpot\nis yours!",
         };
 
         static readonly KeyValuePair<string, int>[] Stakes = { K("1 bronze", 1), K("10 bronze", 10), K("1 silver (100)", 100), K("10 silver (1,000)", 1000), K("1 gold (10,000)", 10000) };
@@ -120,24 +122,30 @@ namespace PsuServer.Data
             c.Label("rules");
             c.Choose("What would you like to know?", new[] { "Vol Coins", "Roulette", "Slots", "Back" }, "main", "about-coins", "about-roulette", "about-slots", "main");
             c.Label("about-coins");
-            c.Window("Vol Coins are for the games here.\nMeseta can't buy them.\n\nThe back left attendant gives you\n" + CasinoRules.DailyCoins + " bronze coins once a day.");
-            c.Window(CasinoRules.Silver + " bronze make 1 silver coin,\n" + CasinoRules.Gold / CasinoRules.Silver + " silver make 1 gold coin.\n\nAll your characters share them.\nTrade them for prizes at the\nback right.");
+            c.Window("Vol Coins are for the games.\nMeseta can't buy them.");
+            c.Window("The attendant at the back left\ngives you " + CasinoRules.DailyCoins + " bronze a day.\nAll your characters share them.");
+            c.Window(CasinoRules.Silver + " bronze make 1 silver coin,\n" + CasinoRules.Gold / CasinoRules.Silver + " silver make 1 gold coin.\nTrade them at the back right.");
             c.Go("rules");
             c.Label("about-roulette");
-            c.Window("Stand on a square on the floor\nand press the action button to bet,\nor bet here with me.\n\nUp to " + CasinoRules.RouletteMostBets + " bets a round. The result\nshows in the chat.");
-            c.Window("What a win pays:\n\nOne number: 36 times your bet\n1-12, 13-24 or 25-36: 3 times\nRed or black: 2 times\n\nOn 0 only the 0 square wins.");
+            c.Window("Stand on a square on the floor\nand press the action button,\nor bet here with me.");
+            c.Window("Up to " + CasinoRules.RouletteMostBets + " bets a round.\nThe result shows in the chat.");
+            c.Window("One number pays 36 times,\n1-12, 13-24 or 25-36 pay 3,\nred or black pays 2.");
+            c.Window("On 0 only the 0 square wins.");
             c.Go("rules");
             c.Label("about-slots");
-            c.Window("Stand before a machine and press\nthe action button.\n\n1 coin plays the middle line,\n2 coins the top and bottom too,\n3 coins the diagonals as well.");
+            c.Window("Stand before a machine\nand press the action button.");
+            c.Window("1 coin plays the middle line,\n2 coins the top and bottom too,\n3 coins the diagonals as well.");
             PayTable(c);
-            c.Window("A RED 7, BLUE 7 or KING line starts\na fever: " + CasinoRules.FeverGames + " games that pay double.\n\nA KING line in a fever wins the\nGappoGappo jackpot. Part of every\nbet goes into it.");
+            c.Window("A Red 7, Blue 7 or King line\nstarts a fever: " + CasinoRules.FeverGames + " games\nthat pay double.");
+            c.Window("A King line in a fever wins\nthe GappoGappo jackpot. Part\nof every bet goes into it.");
             c.Go("rules");
         }
 
         static void PayTable(Writer c)
         {
-            c.Window("Three in a line pay (coins):\n\n" + string.Join("\n", Enumerable.Range(0, 4).Select(i =>
-                CasinoRules.Symbols[i].Label + " " + CasinoRules.Symbols[i].Pays + "     " + CasinoRules.Symbols[i + 4].Label + " " + CasinoRules.Symbols[i + 4].Pays)));
+            string Pay(int i) => CasinoRules.Symbols[i].Label + " " + CasinoRules.Symbols[i].Pays;
+            for (int i = 0; i < 4; i += 2)
+                c.Window("Three in a line pay (coins):\n" + Pay(i) + "     " + Pay(i + 4) + "\n" + Pay(i + 1) + "     " + Pay(i + 5));
         }
 
         static string Title(string s) => char.ToUpperInvariant(s[0]) + s.Substring(1);
@@ -148,18 +156,20 @@ namespace PsuServer.Data
             c.JumpIfRefused("refused");
             c.Get(Casino.Silver);
             c.Get(Casino.Gold);
-            c.Show("Your Vol Coins\n\nGold: " + Number + "\nSilver: " + (char)(Number + 1) + "\nBronze: " + (char)(Number + 2), 3, 0);
+            c.Get(Casino.Coins);
+            c.Show("You have: " + Number + " bronze\nThat is the same as " + (char)(Number + 1) + " gold,\n" + (char)(Number + 2) + " silver and " + (char)(Number + 3) + " bronze coins.", 4, 0);
         }
 
         /// <summary>One slot machine, bet after bet until the player has enough.</summary>
         static void Machine(Writer c, CasinoRules.Machine m, string leave)
         {
             string at = "m" + m.Number + ":";
+            SlotView(c, m, at, leave);                 // the close-up; a game without its patch goes on here, with the windows
             int potOf = Casino.Pot + Array.IndexOf(new[] { "bronze", "silver", "gold" }, m.CoinName);
             c.Get(Casino.Coins);
             c.JumpIfRefused("refused");
             c.Get(potOf);
-            c.Show(Title(m.CoinName) + " slot machine\n(a coin is worth " + m.Coin.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) + " bronze)\n\nJackpot: " + Number + " " + m.CoinName + " coins\nYou have: " + (char)(Number + 1) + " bronze", 2, 0);
+            c.Show(Title(m.CoinName) + " slots: coin " + m.Coin.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) + " bronze\nJackpot: " + Number + " " + m.CoinName + " coins\nYou have: " + (char)(Number + 1) + " bronze", 2, 0);
             c.Label(at + "bet");
             c.Choose("Bet how many " + m.CoinName + " coins?", new[] { "1 coin", "2 coins", "3 coins", "What pays?", "Stop playing" }, leave, at + "1", at + "2", at + "3", at + "pays", leave);
             c.Label(at + "pays");
@@ -182,8 +192,9 @@ namespace PsuServer.Data
                 c.Op(Dup); c.Num(cell * 3); c.Op(ShiftRight); c.Num(7); c.Op(And); c.Num(names); c.Op(Add); c.Op(Swap);
             }
             c.Op(Drop);
-            string Row(int r) => (char)(Inserted + r * 3) + "  |  " + (char)(Inserted + r * 3 + 1) + "  |  " + (char)(Inserted + r * 3 + 2);
-            c.Show(Row(0) + "\n" + Row(1) + "\n" + Row(2) + "\n\nWon: " + (char)(Number + 1) + " bronze\nYou have: " + Number + " bronze", 2, 9);
+            string Row(int r) => (char)(Inserted + r * 3) + " | " + (char)(Inserted + r * 3 + 1) + " | " + (char)(Inserted + r * 3 + 2);
+            c.Show(Row(0) + "\n" + Row(1) + "\n" + Row(2), 0, 9);         // the reels fill the window; the coins and what was won wait on the stack
+            c.Show("Won: " + (char)(Number + 1) + " bronze\nYou have: " + Number + " bronze", 2, 0);
             int news = c.Block(News);
             c.Get(Casino.FeverLeft);
             c.Num(1); c.Num(0); c.Num(0);
@@ -206,7 +217,7 @@ namespace PsuServer.Data
             c.Get(Casino.Pays);
             // the square's name, by the number the server holds: standing players get their spot, a pick at the desk was just set
             c.SquareName(names);
-            c.Show(Inserted + ": pays " + Number + " times\n\nThis round takes bets for " + (char)(Number + 1) + " s.\nYou have: " + (char)(Number + 2) + " bronze", 3, 1);
+            c.Show(Inserted + ": pays " + Number + " times\nBets close in " + (char)(Number + 1) + " s.\nYou have: " + (char)(Number + 2) + " bronze", 3, 1);
             c.Choose("Bet how much?", Stakes.Select(x => x.Key).Concat(new[] { "No bet" }).ToArray(), leave, Stakes.Select(x => "stake" + x.Value).Concat(new[] { leave }).ToArray());
             foreach (var x in Stakes)
             {
@@ -217,7 +228,7 @@ namespace PsuServer.Data
             c.Label("place");
             c.Call(SetNumber);
             c.JumpIfRefused("refused");
-            c.Show("Your bet is on the floor.\n\nThe light stops in about " + Number + " s:\nwatch the chat. Good luck!", 1, 0);
+            c.Show("Your bet is on the floor.\nThe light stops in about " + Number + " s:\nwatch the chat. Good luck!", 1, 0);
             c.Go(leave);
         }
 
@@ -229,7 +240,8 @@ namespace PsuServer.Data
             c.Num(Casino.Daily); c.Num(1);
             c.Call(SetNumber);
             c.JumpIfRefused("refused");
-            c.Show("Here are today's " + Number + " bronze\nVol Coins. Have fun!", 1, 0);
+            c.Get(Casino.Coins);
+            c.Show("Here are today's " + (char)(Number + 1) + " bronze\nVol Coins. Have fun!\nYou have: " + Number + " bronze", 2, 0);
             c.Go("main");
             c.Label("coins"); MyCoins(c); c.Go("main");
         }
@@ -269,7 +281,7 @@ namespace PsuServer.Data
             c.JumpIfRefused("refused");
             c.Op(Drop);
             c.Get(Casino.Coins);
-            c.Show("Here you are! It's in your bag.\n\nYou have " + Number + " bronze left.", 1, 0);
+            c.Show("Here you are! It's in your bag.\nYou have: " + Number + " bronze", 1, 0);
             c.Go("main");
             c.Label("not-sure");
             c.Op(Drop); c.Op(Drop);
@@ -277,7 +289,7 @@ namespace PsuServer.Data
         }
 
         /// <summary>Puts a routine together: words, labels, the texts and the names it calls.</summary>
-        sealed class Writer
+        sealed partial class Writer
         {
             readonly List<uint> words = new List<uint>();
             readonly List<string> texts;
@@ -301,7 +313,7 @@ namespace PsuServer.Data
             /// <summary>Texts that must stand one after the other, so the script can count to one: written once a zone.</summary>
             public int Block(IEnumerable<string> lines)
             {
-                var all = lines.ToList();
+                var all = lines.Select(Fits).ToList();
                 string key = string.Join("\0", all);
                 if (blocks.TryGetValue(key, out int at)) return at;
                 for (at = 0; at + all.Count <= texts.Count; at++)
@@ -315,7 +327,8 @@ namespace PsuServer.Data
             public void JumpIfRefused(string label) { Op(Dup); Num(0); Op(AtLeast); To(JumpIfZero, label); }
 
             public void Window(string text) { Show(text, 0, 0); }
-            public void Show(string text, int numbers, int inserted) { Num(numbers); Num(0); Num(inserted); Num(Text(text)); Sys(TalkScript.SystemWindow); Op(Wait); }
+            static string Fits(string text) { if (text.Split('\n').Length > 3) throw new InvalidOperationException("casino: more than the 3 lines a window shows: " + text); return text; }
+            public void Show(string text, int numbers, int inserted) { Fits(text); Num(numbers); Num(0); Num(inserted); Num(Text(text)); Sys(TalkScript.SystemWindow); Op(Wait); }
 
             /// <summary>The name of the square the server has in mind, as the window's text.</summary>
             public void SquareName(int names) { Get(Casino.PickedSquare); Num(names); Op(Add); }

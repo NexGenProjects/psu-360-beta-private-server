@@ -1,6 +1,6 @@
 {
  "sheet": "block_doors",
- "about": "The doors between the blocks of a mission. One row = one TObjColliGoalWithEvent (class 6 type 27, 0x6C bytes of parameters, kind 0 at +2), generated into Zones.BlockDoors. When a player reaches it the game runs them in, fades, finds the warp row for this zone, map and number in quest.ynr (0x18 bytes: where from, where to, 82302D30), shows the target's title and sends 0807, so the server has nothing to watch. pos: just in front of the door in map_doors, or just behind it when that door needs a key. ry: the way the player runs, 90 = +x, 180 = -z, 270 = -x. number: the door's own number, unique in its place. to and entry: where it leads; an entry other than the target's own row in zones.json gets an entrance of its own at arrive, facing arrive_dir. arrive must stay clear of the far door's box, or the player walks straight back. box, move, camera_box, camera_move, anim: as in doors.json. A door may lead out of its quest only to a lobby entrance 0: going through it ends the mission. ends: what a door that leaves its quest for a lobby does to the mission: finish (the mission is over, Mission end) or cancel (cancelled for everyone in it, each back at the counter door they came in by); none for doors inside the mission.",
+ "about": "The doors between the blocks of a mission. One row = one TObjColliGoalWithEvent (class 6 type 27, 0x6C bytes of parameters, kind 0 at +2), generated into Zones.BlockDoors. When a player reaches it the game runs them in, fades, finds the warp row for this zone, map and number in quest.ynr (0x18 bytes: where from, where to, 82302D30), shows the target's title and sends 0807, so the server has nothing to watch. pos: just in front of the door in map_doors, or just behind it when that door needs a key. ry: the way the player runs, 90 = +x, 180 = -z, 270 = -x. number: the door's own number, unique in its place. to and entry: where it leads; an entry other than the target's own row in zones.json gets an entrance of its own at arrive, facing arrive_dir. arrive must stay clear of the far door's box, or the player walks straight back. box, move, camera_box, camera_move, anim: as in doors.json. A door may lead out of its quest only to a lobby entrance 0: going through it ends the mission. ends: what a door that leaves its quest for a lobby does to the mission: finish (the mission is over, Mission end) or cancel (cancelled for everyone in it, each back at the counter door they came in by); none for doors inside the mission. ends trip (added 2026-12-25): a door in a lobby that leads into the player's own room; no mission is touched, the game makes the trip itself (0807) as at any door here. button (optional): true = the game goes through only when the player presses the button at it (+3 = 1, 8211FC60), from anywhere round it: a ball of box[0] about pos, no run (anim 0), as in doors.json.",
  "columns": [
   "id",
   "place",
@@ -875,6 +875,52 @@
    ],
    "purpose": "Tip of the nest's east corridor, behind the door that opens when De Ragan falls: mission end, back to the Field Base",
    "source": "corridor tips found by scratch8/ends.py; placed on ground reachable from the block start in collision.ynr (scratch8/spots.py: steps under 12, rock ridges left out)"
+  },
+  {
+   "id": "clad-6-my-room",
+   "place": "clad-6",
+   "number": 1,
+   "pos": [
+    194.1028,
+    0.0,
+    -63.3287
+   ],
+   "ry": 107.0,
+   "to": "my-room",
+   "ends": "trip",
+   "entry": 0,
+   "arrive": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "arrive_dir": 0.0,
+   "anim": 0,
+   "button": true,
+   "box": [
+    14.0,
+    20.0,
+    20.0,
+    20.0
+   ],
+   "move": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "camera_box": [
+    14.0,
+    20.0,
+    20.0,
+    20.0
+   ],
+   "camera_move": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "purpose": "The green My Room door on Clad 6's east side: press the button at it to go to your own room",
+   "source": "request 2026-12-25: 'in the clad 6 for the green door that is known as the my room door. Make it where when we hit a on that door we can go back to my room', 'use the xbox mechanic so that way we dont break anything in the clad 6 area'; place and turn: Portable 2 Infinity's lobby quest 2010000, map 2000, type 27 (kind 3 there = the own room, button 1, ball 10), its sign 1 at (210, 16, -68). The beta's door knows kinds 0 and 1 only (8211FB60), so it is a kind 0 warp: 82307058 -> 82306110 sends 0807 for any place but the counter's. Ball 14: the wall stands 3 in front of the spot"
   }
  ]
 }

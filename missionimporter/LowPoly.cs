@@ -720,8 +720,34 @@ namespace MissionImporter
                 m.Verts.Add(new MVert { X = v.X, Y = v.Y, Z = v.Z, U = v.U, V = v.V, Ny = 1 });
                 return seen[k] = m.Verts.Count - 1;
             }
+            // a material with no picture shows its own colour: the reader gives none, so it is read here from the shape (white before 2026-12-24). In our packages
+            // list i of the corners is material i's, so a triangle's material is the list all its corners are in.
+            var plain = new List<(HashSet<(float, float, float, float, float)> Corners, Color Colour)>();
+            uint U(int o) => (uint)(nm.Shape[o] << 24 | nm.Shape[o + 1] << 16 | nm.Shape[o + 2] << 8 | nm.Shape[o + 3]);
+            float F(int o) => BitConverter.ToSingle(BitConverter.GetBytes(U(o)), 0);
+            int At(uint p) => (int)p - nm.ShapeBase;
+            int root = (int)U(8), nMat = (int)U(root + 16);
+            if (nMat == nm.Lists.Count)
+                for (int i = 0; i < nMat; i++)
+                {
+                    int info = At(U(At(U(root + 20)) + i * 8 + 4));
+                    if (U(info + 16) != 0) continue;
+                    int col = At(U(info + 8));
+                    int C(int k) => Math.Max(0, Math.Min(255, (int)Math.Round(F(col + 4 * k) * 255)));
+                    plain.Add((new HashSet<(float, float, float, float, float)>(nm.Lists[i].V.Select(v => (v.X, v.Y, v.Z, v.U, v.V))), Color.FromArgb(C(0), C(1), C(2))));
+                }
             foreach (var t in nm.Tris)
             {
+                if (t.Tex < 0 && plain.Count > 0)
+                {
+                    int own = plain.FindIndex(x => new[] { t.A, t.B, t.C }.All(v => x.Corners.Contains((v.X, v.Y, v.Z, v.U, v.V))));
+                    if (own >= 0)
+                    {
+                        if (!mats.TryGetValue(-2 - own, out int ci)) { m.Materials.Add(new MMat { Name = "colour", Colour = plain[own].Colour }); ci = mats[-2 - own] = m.Materials.Count - 1; }
+                        m.Tris.Add(new MTri { A = V(t.A, ci), B = V(t.B, ci), C = V(t.C, ci), Mat = ci });
+                        continue;
+                    }
+                }
                 if (!mats.TryGetValue(t.Tex, out int mi))
                 {
                     var mat = new MMat { Name = t.Tex >= 0 ? nm.Textures[t.Tex].Name : "colour" };

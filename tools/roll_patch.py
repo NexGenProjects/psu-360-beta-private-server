@@ -144,7 +144,8 @@ def code(sheet):
         0x7C070378, 0x4E800020,                                  # mr r7,r0 (common set M or W); blr
     ]
     if side_on:                                                  # side rolls: W -> slot 5, E -> 6, L -> 3 (PSPI's rolls replace the common steps)
-        sel = roll_side.sel_words(slots=(18, 19, 15) if int(v.get('pspi_roll_motion', 0)) == 3 else (3, 5, 6))   # own slots (DLC Importer mode 3) or the steps
+        own = int(v.get('pspi_roll_motion', 0)) == 3
+        sel = roll_side.sel_words(slots=(18, 19, 15) if own else (3, 5, 6), more=(('S', 39 if own else 4), ('F', 38 if own else 3)))   # own slots (DLC Importer mode 3) or the steps
     th, tl = (a['tune'] + 0x8000) >> 16, a['tune'] & 0xFFFF
     keep_run = part(v, 'keep_run_speed') if 'keep_run_speed' in v else False
     oh, ol = (a['one'] + 0x8000) >> 16, a['one'] & 0xFFFF
@@ -160,7 +161,8 @@ def code(sheet):
         0x3D600000 | th, 0x816B0000 | (tl + 4) & 0xFFFF,         # frames that move
         0xA01F0226, 0x7F005840,                                  # lhz r0,0x226(r31) (frames in this state); cmplw cr6,r0,r11
         lambda p, L: bc(p, L['done'], *BGE6),
-    ] + ([0x807F0124, 0x881F0233, 0x2B000057, 0x409A0008, 0x38634000, 0x2B000045, 0x409A0008, 0x3863C000, 0x90610050,   # heading, +0x4000 left 'W', -0x4000 right 'E'
+    ] + ([0x807F0124, 0x881F0233, 0x2B000057, 0x409A0008, 0x38634000, 0x2B000045, 0x409A0008, 0x3863C000,
+          0x2B000053, 0x409A0008, 0x38638000, 0x90610050,   # back 'S': the heading turned round (added 2026-12-24); heading, +0x4000 left 'W', -0x4000 right 'E'
           lambda p, L: bl(p, 0x825B32C0), 0xFFE00890, 0x80610050, lambda p, L: bl(p, 0x825B3338)]                          # sin -> f31, cos -> f1
          if side_on else [
         0x807F0124, lambda p, L: bl(p, 0x825B32C0), 0xFFE00890,  # sin(heading) -> f31

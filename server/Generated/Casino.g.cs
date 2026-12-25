@@ -34,6 +34,8 @@ namespace PsuServer.Generated
         public const int SquareReach = 24;
         /// <summary>How near a slot machine or an attendant a player must be for the server to take their game.</summary>
         public const int MachineReach = 90;
+        /// <summary>The kind byte of 0D04 that means the display at the top right (coin_box.json).</summary>
+        public const byte CounterKind = 197;
         public sealed class Symbol { public int Number, Pays, PaysFever, Chance, ChanceFever; public string Label; public bool Fever; }
         public sealed class Machine { public int Number, Coin, Area; public float X, Y, Z; public string CoinName; }
         public sealed class Square { public int Number, Pays; public string Label; public int[] Wins; public float[][] Spots; }
@@ -41,14 +43,14 @@ namespace PsuServer.Generated
         public sealed class Person { public string Object, Role; }
         public static readonly Symbol[] Symbols =
         {
-            new Symbol { Number = 0, Label = "KING", Pays = 100, PaysFever = 200, Chance = 30, ChanceFever = 100, Fever = true },
-            new Symbol { Number = 1, Label = "RED 7", Pays = 70, PaysFever = 140, Chance = 80, ChanceFever = 80, Fever = true },
-            new Symbol { Number = 2, Label = "BLUE 7", Pays = 50, PaysFever = 100, Chance = 140, ChanceFever = 140, Fever = true },
-            new Symbol { Number = 3, Label = "GURHAL", Pays = 30, PaysFever = 60, Chance = 140, ChanceFever = 140, Fever = false },
-            new Symbol { Number = 4, Label = "GUARD", Pays = 20, PaysFever = 40, Chance = 380, ChanceFever = 380, Fever = false },
-            new Symbol { Number = 5, Label = "ROBOT", Pays = 10, PaysFever = 20, Chance = 1150, ChanceFever = 1150, Fever = false },
-            new Symbol { Number = 6, Label = "KAKWANE", Pays = 6, PaysFever = 12, Chance = 3200, ChanceFever = 3200, Fever = false },
-            new Symbol { Number = 7, Label = "BELL", Pays = 3, PaysFever = 6, Chance = 9000, ChanceFever = 9000, Fever = false },
+            new Symbol { Number = 0, Label = "King", Pays = 200, PaysFever = 400, Chance = 15, ChanceFever = 100, Fever = true },
+            new Symbol { Number = 1, Label = "Red 7", Pays = 100, PaysFever = 200, Chance = 56, ChanceFever = 56, Fever = true },
+            new Symbol { Number = 2, Label = "Blue 7", Pays = 50, PaysFever = 100, Chance = 150, ChanceFever = 150, Fever = true },
+            new Symbol { Number = 3, Label = "Gurhal", Pays = 30, PaysFever = 60, Chance = 140, ChanceFever = 140, Fever = false },
+            new Symbol { Number = 4, Label = "Guard", Pays = 20, PaysFever = 40, Chance = 380, ChanceFever = 380, Fever = false },
+            new Symbol { Number = 5, Label = "Robot", Pays = 10, PaysFever = 20, Chance = 1150, ChanceFever = 1150, Fever = false },
+            new Symbol { Number = 6, Label = "Kakwane", Pays = 6, PaysFever = 12, Chance = 3200, ChanceFever = 3200, Fever = false },
+            new Symbol { Number = 7, Label = "Bell", Pays = 3, PaysFever = 6, Chance = 9000, ChanceFever = 9000, Fever = false },
         };
         public static readonly int[][] Reels = { new int[] { 4, 5, 7, 6, 1, 7, 4, 5, 4, 7, 0, 6, 7, 4, 2, 4, 7, 3, 6, 5, 4 }, new int[] { 6, 5, 1, 5, 7, 6, 5, 7, 6, 4, 0, 5, 4, 6, 7, 3, 2, 7, 6, 7, 5 }, new int[] { 6, 3, 6, 4, 7, 5, 7, 6, 7, 5, 0, 6, 3, 5, 7, 6, 1, 6, 5, 4, 2 } };
         public static readonly Machine[] Machines =

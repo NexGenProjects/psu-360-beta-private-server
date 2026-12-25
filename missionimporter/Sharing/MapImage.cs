@@ -100,14 +100,14 @@ namespace MissionImporter.Sharing
             }
         }
 
-        static void Text(Graphics g, string s, RectangleF r, float size, Color c, bool bold = false)
+        internal static void Text(Graphics g, string s, RectangleF r, float size, Color c, bool bold = false)
         {
             using (var f = new Font("Segoe UI", size, bold ? FontStyle.Bold : FontStyle.Regular, GraphicsUnit.Point))
             using (var br = new SolidBrush(c))
                 g.DrawString(s ?? "", f, br, r, new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center, Trimming = StringTrimming.EllipsisCharacter, FormatFlags = StringFormatFlags.NoWrap });
         }
 
-        static byte[] Jpeg(Bitmap bmp)
+        internal static byte[] Jpeg(Bitmap bmp)
         {
             var codec = ImageCodecInfo.GetImageEncoders().First(c => c.FormatID == ImageFormat.Jpeg.Guid);
             for (long q = 85; ; q -= 15)

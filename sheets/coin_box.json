@@ -1,0 +1,156 @@
+{
+ "sheet": "coin_box",
+ "about": "The casino's display at the top right (added 2026-12-24): coins, the roulette's last numbers and the player's bets in the game's own boxes, placed and filled by the server over 0D04 (tools/coin_patch.py, Casino.cs Display); and the gate that keeps the casino's lights out of the script queue. Regenerate with tools/gen.py after an edit.",
+ "columns": [
+  "id",
+  "value",
+  "meaning",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "kind",
+   "value": 197,
+   "meaning": "The kind byte (+0x3C of S2C 0D04) that means the display; scripts' own numbers use 3",
+   "source": "no script asks with it; request 2026-12-24 with two pictures of the online game's corner display ('This si a picture of how the ui at the top right is usually supposed to be', 'When the roulette table has bets it shows your bets at the top right')"
+  },
+  {
+   "id": "hook",
+   "value": "0x82216FD0",
+   "meaning": "Where the game handles S2C 0D04: its first instruction goes to our code",
+   "source": "decompiled: 82216FD0 -> 8220DB38"
+  },
+  {
+   "id": "hook_word",
+   "value": "0x7D8802A6",
+   "meaning": "The instruction at hook, run by our code for every other kind",
+   "source": "mflr r12 at 82216FD0"
+  },
+  {
+   "id": "code_address",
+   "value": "0x82706C00",
+   "meaning": "Where the code goes (0x400 bytes)",
+   "source": "free in the game behind type_window (82706100) and bag_palette"
+  },
+  {
+   "id": "boxes",
+   "value": 7,
+   "meaning": "How many boxes there are: 0-2 the corner display, 3-6 the slot machine's close-up (slot_view.json first_box)",
+   "source": "added 2026-12-24"
+  },
+  {
+   "id": "state_address",
+   "value": "0x82974F80",
+   "meaning": "Eight bytes a box: their handles",
+   "source": "unused end of .data, listed in tools/patch_memory.py; moved 2026-12-24 for the slot machine's four boxes"
+  },
+  {
+   "id": "text_address",
+   "value": "0x82974CC0",
+   "meaning": "64 bytes: the text of the amount box",
+   "source": "unused end of .data, behind mag_auto's globals (82974C40-82974CBF)"
+  },
+  {
+   "id": "find",
+   "value": "0x8226BBB0",
+   "meaning": "Handle -> object, 0 when it is gone",
+   "source": "decompiled 8226BBB0; used by every window user"
+  },
+  {
+   "id": "release",
+   "value": "0x82190C48",
+   "meaning": "Gives back a hold on a piece of a layout",
+   "source": "decompiled 822B3500 (the amount box at its end does the same)"
+  },
+  {
+   "id": "part",
+   "value": "0x82611610",
+   "meaning": "(where to, layout, name) -> a hold on the piece of that name",
+   "source": "decompiled 822B3618"
+  },
+  {
+   "id": "set_wide",
+   "value": "0x82615818",
+   "meaning": "(piece, f1) how wide a piece is drawn",
+   "source": "decompiled 822B3618, 82615818"
+  },
+  {
+   "id": "set_place",
+   "value": "0x82615868",
+   "meaning": "(piece, f1, f2) where a piece stands",
+   "source": "decompiled 8228B4B8, 82615B48"
+  },
+  {
+   "id": "name_center",
+   "value": "0x820208A4",
+   "meaning": "\"center\"",
+   "source": "the text at 820208A4"
+  },
+  {
+   "id": "name_original",
+   "value": "0x82020428",
+   "meaning": "\"original\", the piece all others hang on",
+   "source": "the text at 82020428"
+  },
+  {
+   "id": "open",
+   "value": "0x822B3B50",
+   "meaning": "Makes the amount box: (parent, kind) -> handle",
+   "source": "822B3B50 -> 822B3618; the shops call it with kind 0 (Meseta)"
+  },
+  {
+   "id": "open_frame",
+   "value": "0x822937D8",
+   "meaning": "Makes a message frame: (parent, 0, 0) -> handle",
+   "source": "822937D8; mes.system_win (8230C1A8) uses the same"
+  },
+  {
+   "id": "no_focus",
+   "value": "0x828F967C",
+   "meaning": "Byte: 1 while a window starts keeps it out of the list that takes the buttons (read once, then cleared)",
+   "source": "decompiled 8228C660 -> 82278818 -> 82278520; run on the saved memory of the casino 2026-12-24: without it the pad mode goes from 4 to 7"
+  },
+  {
+   "id": "set_text",
+   "value": "0x82293D40",
+   "meaning": "(handle, text, -1) the words of a frame, copied",
+   "source": "decompiled 8230C1A8, 82293440"
+  },
+  {
+   "id": "box_vtable",
+   "value": "0x820248EC",
+   "meaning": "The class of the amount box (TWindowPossessionParam)",
+   "source": "822B3618"
+  },
+  {
+   "id": "frame_vtable",
+   "value": "0x82020D74",
+   "meaning": "The class of the frames (TWindowMessage)",
+   "source": "82293508"
+  },
+  {
+   "id": "parent",
+   "value": "0x828F9680",
+   "meaning": "The object every window hangs on (TWindowCtrl)",
+   "source": "823878F0 opens the type change window under it; seen in the running game 2026-12-24"
+  },
+  {
+   "id": "note",
+   "value": "0x82307400",
+   "meaning": "Writes a map flag's change into the script queue: (queue, map, flag, on)",
+   "source": "decompiled 82307400; called for every flag through 821B6B08"
+  },
+  {
+   "id": "note_word",
+   "value": "0x7D8802A6",
+   "meaning": "The instruction at note, run by our code for every other map",
+   "source": "mflr r12 at 82307400"
+  },
+  {
+   "id": "quiet_map",
+   "value": 9300,
+   "meaning": "The map whose flags are not noted: Casino Voloyal",
+   "source": "the user's frozen game 2026-12-24 21:58: 32 notes of flags 43-73 in the queue, the pool at 40801AC0 full, stopped in 825F2CB0"
+  }
+ ]
+}

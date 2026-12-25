@@ -37,10 +37,11 @@ namespace PsuServer.Servers
         /// Queues a message for this connection; a pool thread writes the queue in order (added 2026-11-16: bottlenecks with a crowd of simulated players;
         /// a sender used to wait while its message was written, so one game busy on a loading screen held up everyone passing it a step).
         /// </summary>
-        public void Send(byte[] p)
+        /// <param name="log">false for what goes out many times a second, like the casino's running lights (added 2026-12-24): the log would hold nothing else.</param>
+        public void Send(byte[] p, bool log = true)
         {
             if (Closed) return;
-            if (!Quiet && Log.Wants) Log.Debug(Log.Message(Name, "<-", p, 192));
+            if (log && !Quiet && Log.Wants) Log.Debug(Log.Message(Name, "<-", p, 192));
             bool full = false;
             lock (outbox)
             {

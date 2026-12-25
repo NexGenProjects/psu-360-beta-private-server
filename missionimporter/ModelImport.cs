@@ -26,6 +26,7 @@ namespace MissionImporter
         public string TexturePath;      // where the picture was found (null: none, or embedded in the file)
         public string TextureWanted;    // the name the model file gives
         public Bitmap Texture;          // 32-bit ARGB
+        public string TextureProblem;   // why a picture that is there couldn't be used (added 2026-12-24)
     }
 
     /// <summary>
@@ -40,6 +41,8 @@ namespace MissionImporter
         public List<MTri> Tris = new List<MTri>();
         public List<MMat> Materials = new List<MMat>();
         public List<string> Notes = new List<string>();
+        /// <summary>Metres for one unit of the file, when the file says so (FBX: UnitScaleFactor, centimetres a unit); 0: it doesn't. Added 2026-12-24.</summary>
+        public double UnitMetres;
 
         public void Bounds(out float x0, out float y0, out float z0, out float x1, out float y1, out float z1)
         {
@@ -93,14 +96,23 @@ namespace MissionImporter
     /// </summary>
     public static class ModelImport
     {
-        public const string Filter = "3D models (*.obj;*.3ds;*.fbx)|*.obj;*.3ds;*.fbx|Wavefront OBJ (*.obj)|*.obj|3D Studio (*.3ds)|*.3ds|FBX (*.fbx)|*.fbx";
+        public const string Filter = "3D models (*.obj;*.3ds;*.fbx)|*.obj;*.3ds;*.fbx|Wavefront OBJ (*.obj)|*.obj|3D Studio (*.3ds)|*.3ds|FBX (*.fbx)|*.fbx|All files (*.*)|*.*";
+        /// <summary>Whether a file is of a kind Load reads. Added 2026-12-24.</summary>
+        public static bool Reads(string path) { string e = ExtOf(path ?? "").ToLowerInvariant(); return e == ".obj" || e == ".3ds" || e == ".fbx"; }
         static readonly string[] PictureKinds = { ".png", ".jpg", ".jpeg", ".tga", ".dds", ".bmp", ".gif" };
         static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
 
         public static ImportedModel Load(string path)
         {
             string ext = Path.GetExtension(path).ToLowerInvariant();
-            ImportedModel m = ext == ".obj" ? LoadObj(path) : ext == ".3ds" ? Load3ds(path) : ext == ".fbx" ? LoadFbx(path) : throw new Exception("not a .obj, .3ds or .fbx file");
+            ImportedModel m = ext == ".obj" ? LoadObj(path) : ext == ".3ds" ? Load3ds(path) : ext == ".fbx" ? LoadFbx(path) : throw new Exception(OtherKind(ext));
+            if (m.Verts.Any(v => !Finite(v.X) || !Finite(v.Y) || !Finite(v.Z)))      // a broken corner would put the whole model nowhere (added 2026-12-24)
+            {
+                m.Tris = m.Tris.Where(t => new[] { t.A, t.B, t.C }.All(i => i < 0 || i >= m.Verts.Count || Finite(m.Verts[i].X) && Finite(m.Verts[i].Y) && Finite(m.Verts[i].Z))).ToList();
+                m.Notes.Add("some corners have no real position in the file: their triangles were left out");
+            }
+            DropUnused(m);
+            foreach (var mat in m.Materials) if (!(mat.Alpha > 0.02f)) mat.Alpha = 1;      // some programs write 0 for "not set": the model would be invisible (added 2026-12-24)
             m.SourcePath = path;
             m.Name = Path.GetFileNameWithoutExtension(path);
             // drop triangles with a corner out of range or two corners at one place
@@ -120,8 +132,36 @@ namespace MissionImporter
             for (int i = 0; i < m.Tris.Count; i++) { var t = m.Tris[i]; if (t.Mat < 0 || t.Mat >= m.Materials.Count) { t.Mat = 0; m.Tris[i] = t; } }
             m.SmoothNormals();
             foreach (var mat in m.Materials.Where(x => x.Texture == null && !string.IsNullOrEmpty(x.TextureWanted)))
-                m.Notes.Add("picture not found: " + mat.TextureWanted + " (material " + mat.Name + ")");
+                m.Notes.Add(mat.TextureProblem != null ? mat.TextureProblem + " (material " + mat.Name + ")"
+                    : "picture not found: " + mat.TextureWanted + " (material " + mat.Name + "): put it beside the model file and import again, or go on with the material's colour");
             return m;
+        }
+
+        static bool Finite(float f) => !float.IsNaN(f) && !float.IsInfinity(f);
+
+        /// <summary>What to do with a file of another kind, in plain words (added 2026-12-24).</summary>
+        static string OtherKind(string ext)
+        {
+            string how = ext == ".blend" ? "it is a Blender project. In Blender: File > Export > FBX (.fbx)"
+                : ext == ".max" ? "it is a 3ds Max project. In 3ds Max: File > Export > FBX"
+                : ext == ".ma" || ext == ".mb" ? "it is a Maya project. In Maya: File > Export All > FBX"
+                : ext == ".c4d" ? "it is a Cinema 4D project. In Cinema 4D: File > Export > FBX"
+                : ext == ".glb" || ext == ".gltf" || ext == ".dae" || ext == ".stl" || ext == ".ply" ? "the editor doesn't read " + ext + " files. Open it in a 3D program such as Blender (File > Import) and export it as .fbx"
+                : "it isn't a .fbx, .obj or .3ds file. Export the model as one of those";
+            return how + ", then import that file.";
+        }
+
+        /// <summary>Vertices no triangle uses are dropped: they would count in the model's size and centre (added 2026-12-24).</summary>
+        static void DropUnused(ImportedModel m)
+        {
+            var map = new int[m.Verts.Count];
+            foreach (var t in m.Tris) foreach (int i in new[] { t.A, t.B, t.C }) if (i >= 0 && i < map.Length) map[i] = 1;
+            if (map.All(x => x == 1)) return;
+            var keep = new List<MVert>();
+            for (int i = 0; i < map.Length; i++) if (map[i] == 1) { map[i] = keep.Count; keep.Add(m.Verts[i]); } else map[i] = -1;
+            int At(int i) => i >= 0 && i < map.Length ? map[i] : -1;
+            m.Tris = m.Tris.Select(t => new MTri { A = At(t.A), B = At(t.B), C = At(t.C), Mat = t.Mat }).ToList();
+            m.Verts = keep;
         }
 
         // ------------------------------------------------------------ building: corners welded by place and texture place
@@ -318,17 +358,22 @@ namespace MissionImporter
             return FromArgb(w, h, px);
         }
 
-        static void TryTexture(MMat mat, string dir, string wanted, byte[] embedded = null)
+        static void TryTexture(MMat mat, string dir, string wanted, byte[] embedded = null) => TryTexture(mat, dir, new[] { wanted }, embedded);
+
+        /// <summary>The material's picture: each name the file gives in turn (its relative one, its full path), then the copy inside the file. Several names since 2026-12-24.</summary>
+        static void TryTexture(MMat mat, string dir, IList<string> names, byte[] embedded)
         {
-            mat.TextureWanted = wanted;
-            var p = FindTexture(dir, wanted);
-            try
-            {
-                if (p != null) { mat.Texture = LoadTexture(p); mat.TexturePath = p; }
-                else if (embedded != null && embedded.Length > 16) mat.Texture = LoadTexture(embedded, Path.GetExtension(wanted ?? ""));
-            }
-            catch (Exception) { mat.Texture = null; }
+            names = names.Where(n => !string.IsNullOrWhiteSpace(n)).Distinct().ToList();
+            mat.TextureWanted = names.FirstOrDefault() ?? (embedded != null ? "(in the file)" : null);
+            foreach (var p in names.Select(n => FindTexture(dir, n)).Where(p => p != null).Distinct())
+                try { mat.Texture = LoadTexture(p); mat.TexturePath = p; return; }
+                catch (Exception) { mat.TextureProblem = "the picture " + Path.GetFileName(p) + " is of a kind the editor doesn't read: save it as .png under the same name and import again"; }
+            if (embedded == null || embedded.Length <= 16) return;
+            try { mat.Texture = LoadTexture(embedded, names.Select(ExtOf).FirstOrDefault() ?? ""); }
+            catch (Exception) { mat.TextureProblem = "the picture inside the file (" + mat.TextureWanted + ") is of a kind the editor doesn't read: export the model again with .png pictures"; }
         }
+
+        static string ExtOf(string name) { try { return Path.GetExtension(name); } catch (ArgumentException) { return ""; } }
 
         // ------------------------------------------------------------ Wavefront OBJ (+ MTL)
 
@@ -530,12 +575,67 @@ namespace MissionImporter
         static ImportedModel LoadFbx(string path)
         {
             var d = File.ReadAllBytes(path);
-            var root = d.Length > 27 && Encoding.ASCII.GetString(d, 0, 18) == "Kaydara FBX Binary" ? FbxBinary(d) : FbxText(Encoding.UTF8.GetString(d));
-            return FbxScene(root, Path.GetDirectoryName(path));
+            if (d.Length == 0) throw new Exception("the file is empty. Copy or export it again.");
+            bool binary = d.Length > 27 && Encoding.ASCII.GetString(d, 0, 18) == "Kaydara FBX Binary";
+            FbxNode root;
+            if (binary)
+            {
+                try { root = FbxBinary(d); }
+                catch (Exception x) when (x is IndexOutOfRangeException || x is ArgumentException || x is OverflowException || x is InvalidDataException || x is OutOfMemoryException)
+                { throw new Exception("the FBX file is damaged or cut short. Copy or export it again."); }
+            }
+            else
+            {
+                string text;
+                try { text = new UTF8Encoding(false, true).GetString(d); } catch (DecoderFallbackException) { text = Encoding.Default.GetString(d); }
+                root = FbxText(text);
+                if (root["Objects"] == null && root["FBXHeaderExtension"] == null) throw new Exception("it is named .fbx, but what is inside is not an FBX file. Export it again as FBX.");
+            }
+            return FbxScene(root, path);
+        }
+
+        /// <summary>
+        /// A big-endian FBX (byte 22 of its header is 1: saved by the FBX tools of older Macs) turned little-endian in place, record by record. Added 2026-12-24.
+        /// </summary>
+        static void FbxToLittle(byte[] d)
+        {
+            void Swap(long at, int size, long count = 1) { if (at < 0 || at + size * count > d.Length) throw new InvalidDataException(); if (size > 1) for (long i = 0; i < count; i++) Array.Reverse(d, (int)(at + i * size), size); }
+            Swap(23, 4);
+            bool wide = BitConverter.ToInt32(d, 23) >= 7500;
+            int n = wide ? 8 : 4, hl = 3 * n + 1;
+            void Records(long o, long stop)
+            {
+                while (o + hl <= stop)
+                {
+                    Swap(o, n, 3);
+                    long end = wide ? BitConverter.ToInt64(d, (int)o) : BitConverter.ToUInt32(d, (int)o), props = wide ? BitConverter.ToInt64(d, (int)o + n) : BitConverter.ToUInt32(d, (int)o + n), bytes = wide ? BitConverter.ToInt64(d, (int)o + 2 * n) : BitConverter.ToUInt32(d, (int)o + 2 * n);
+                    if (end == 0) return;
+                    if (end < o + hl || end > d.Length) throw new InvalidDataException();
+                    long p = o + hl + d[o + hl - 1], after = p + bytes;
+                    for (long i = 0; i < props && p < after; i++)
+                    {
+                        char t = (char)d[p];
+                        int size = t == 'Y' ? 2 : t == 'I' || t == 'F' ? 4 : t == 'D' || t == 'L' ? 8 : t == 'C' || t == 'B' ? 1 : 0;
+                        if (size > 0) { Swap(p + 1, size); p += 1 + size; }
+                        else if (t == 'S' || t == 'R') { Swap(p + 1, 4); p += 5 + BitConverter.ToUInt32(d, (int)p + 1); }
+                        else if ("fdlibc".IndexOf(t) >= 0)
+                        {
+                            Swap(p + 1, 4, 3);
+                            if (BitConverter.ToInt32(d, (int)p + 5) == 0) Swap(p + 13, t == 'd' || t == 'l' ? 8 : t == 'b' || t == 'c' ? 1 : 4, BitConverter.ToUInt32(d, (int)p + 1));
+                            p += 13 + BitConverter.ToUInt32(d, (int)p + 9);
+                        }
+                        else break;
+                    }
+                    if (after < end) Records(after, end);
+                    o = end;
+                }
+            }
+            Records(27, d.Length);
         }
 
         static FbxNode FbxBinary(byte[] d)
         {
+            if (d[22] == 1) FbxToLittle(d);
             int version = BitConverter.ToInt32(d, 23);
             bool wide = version >= 7500;
             var root = new FbxNode { Name = "" };
@@ -546,6 +646,7 @@ namespace MissionImporter
                 if (n == null) break;
                 root.Kids.Add(n);
             }
+            if (root["Objects"] == null) throw new InvalidDataException();
             return root;
         }
 
@@ -557,9 +658,18 @@ namespace MissionImporter
             long nProps = wide ? (long)BitConverter.ToUInt64(d, (int)o + 8) : BitConverter.ToUInt32(d, (int)o + 4);
             int nameLen = d[o + (wide ? 24 : 12)];
             if (end == 0) { o += hl; return null; }
+            if (end < o + hl || end > d.Length) throw new InvalidDataException();
+            long propBytes = wide ? (long)BitConverter.ToUInt64(d, (int)o + 16) : BitConverter.ToUInt32(d, (int)o + 8);
             var n = new FbxNode { Name = Encoding.ASCII.GetString(d, (int)o + hl, nameLen) };
             long p = o + hl + nameLen;
-            for (long i = 0; i < nProps; i++) n.Props.Add(FbxProp(d, ref p));
+            long propEnd = p + propBytes;
+            for (long i = 0; i < nProps && p < propEnd; i++)
+            {
+                var v = FbxProp(d, ref p, out bool known);
+                if (!known) break;            // a kind this doesn't know: the rest of this record's values are passed over, not the whole file (2026-12-24)
+                n.Props.Add(v);
+            }
+            p = propEnd;
             while (p < end)
             {
                 var k = FbxRecord(d, ref p, wide);
@@ -570,14 +680,15 @@ namespace MissionImporter
             return n;
         }
 
-        static object FbxProp(byte[] d, ref long p)
+        static object FbxProp(byte[] d, ref long p, out bool known)
         {
+            known = true;
             int at = (int)p;
             char t = (char)d[at];
             switch (t)
             {
                 case 'Y': p += 3; return (double)BitConverter.ToInt16(d, at + 1);
-                case 'C': p += 2; return (double)d[at + 1];
+                case 'C': case 'B': p += 2; return (double)d[at + 1];
                 case 'I': p += 5; return (double)BitConverter.ToInt32(d, at + 1);
                 case 'F': p += 5; return (double)BitConverter.ToSingle(d, at + 1);
                 case 'D': p += 9; return BitConverter.ToDouble(d, at + 1);
@@ -589,11 +700,11 @@ namespace MissionImporter
                         if (t == 'R') { var raw = new byte[len]; Array.Copy(d, at + 5, raw, 0, len); return raw; }
                         return Encoding.UTF8.GetString(d, at + 5, len);
                     }
-                case 'f': case 'd': case 'l': case 'i': case 'b':
+                case 'f': case 'd': case 'l': case 'i': case 'b': case 'c':
                     {
                         int count = BitConverter.ToInt32(d, at + 1), enc = BitConverter.ToInt32(d, at + 5), clen = BitConverter.ToInt32(d, at + 9);
                         p += 13 + clen;
-                        int size = t == 'd' || t == 'l' ? 8 : t == 'b' ? 1 : 4;
+                        int size = t == 'd' || t == 'l' ? 8 : t == 'b' || t == 'c' ? 1 : 4;
                         byte[] raw;
                         if (enc == 1)
                         {
@@ -607,7 +718,7 @@ namespace MissionImporter
                             v[i] = t == 'f' ? BitConverter.ToSingle(raw, 4 * i) : t == 'd' ? BitConverter.ToDouble(raw, 8 * i) : t == 'l' ? BitConverter.ToInt64(raw, 8 * i) : t == 'i' ? BitConverter.ToInt32(raw, 4 * i) : raw[i];
                         return v;
                     }
-                default: throw new Exception("FBX: a property of unknown type '" + t + "'");
+                default: known = false; return null;
             }
         }
 
@@ -619,6 +730,7 @@ namespace MissionImporter
             var stack = new Stack<FbxNode>();
             stack.Push(root);
             FbxNode last = null;
+            if (s.Length > 0 && s[0] == '\uFEFF') i = 1;
             void Skip()
             {
                 while (i < s.Length)
@@ -645,6 +757,7 @@ namespace MissionImporter
                 while (true)
                 {
                     while (i < s.Length && (s[i] == ' ' || s[i] == '\t' || s[i] == '\r')) i++;
+                    if (i < s.Length && s[i] == ',') { i++; Skip(); continue; }       // an empty first value ("Content: ,")
                     if (i >= s.Length || s[i] == '\n' || s[i] == '{' || s[i] == '}' || s[i] == ';') break;
                     if (s[i] == '"')
                     {
@@ -656,11 +769,14 @@ namespace MissionImporter
                     {
                         int e = i; while (e < s.Length && s[e] != ',' && s[e] != '\n' && s[e] != '{' && s[e] != '}' && s[e] != '\r') e++;
                         string tok = s.Substring(i, e - i).Trim();
-                        if (double.TryParse(tok, NumberStyles.Float, Inv, out var dv)) node.Props.Add(dv); else if (tok.Length > 0) node.Props.Add(tok);
+                        if (tok.Length > 15 && long.TryParse(tok, NumberStyles.AllowLeadingSign, Inv, out var lv)) node.Props.Add(lv);       // an id longer than a double holds exactly
+                        else if (double.TryParse(tok, NumberStyles.Float, Inv, out var dv)) node.Props.Add(dv); else if (tok.Length > 0) node.Props.Add(tok);
                         i = e;
                     }
-                    while (i < s.Length && (s[i] == ' ' || s[i] == '\t' || s[i] == '\r')) i++;
-                    if (i < s.Length && s[i] == ',') { i++; Skip(); continue; }
+                    // the comma may stand at the start of the next line: FBX 6.1 wraps its long lists that way (only the first line was read before 2026-12-24)
+                    int ahead = i;
+                    while (ahead < s.Length && char.IsWhiteSpace(s[ahead])) ahead++;
+                    if (ahead < s.Length && s[ahead] == ',') { i = ahead + 1; Skip(); continue; }
                     break;
                 }
                 stack.Peek().Kids.Add(node);
@@ -704,8 +820,9 @@ namespace MissionImporter
             return p?.Props.Skip(1).OfType<string>().LastOrDefault();
         }
 
-        static ImportedModel FbxScene(FbxNode root, string dir)
+        static ImportedModel FbxScene(FbxNode root, string path)
         {
+            string dir = Path.GetDirectoryName(path);
             var b = new Builder();
             var objects = root["Objects"] ?? new FbxNode();
             var byId = new Dictionary<object, FbxNode>();
@@ -724,11 +841,51 @@ namespace MissionImporter
             List<FbxNode> Kids(object id, string kind) => childrenOf.TryGetValue(id, out var l) ? l.Select(x => byId.TryGetValue(x.Child, out var n) ? n : null).Where(n => n != null && n.Name == kind).ToList() : new List<FbxNode>();
             FbxNode Parent(object id, string kind) => parentsOf.TryGetValue(id, out var l) ? l.Select(x => byId.TryGetValue(x.Parent, out var n) ? n : null).FirstOrDefault(n => n != null && n.Name == kind) : null;
 
+            List<FbxNode> Parents(object id, string kind) => parentsOf.TryGetValue(id, out var l) ? l.Select(x => byId.TryGetValue(x.Parent, out var n) ? n : null).Where(n => n != null && n.Name == kind).Distinct().ToList() : new List<FbxNode>();
+
             // up axis and units (GlobalSettings)
             var gs = root["GlobalSettings"] != null ? P70(root["GlobalSettings"]) : new Dictionary<string, double[]>();
             int up = gs.TryGetValue("UpAxis", out var ua) && ua.Length > 0 ? (int)ua[ua.Length - 1] : 1;
             int upSign = gs.TryGetValue("UpAxisSign", out var us) && us.Length > 0 && us[us.Length - 1] < 0 ? -1 : 1;
+            b.M.UnitMetres = gs.TryGetValue("UnitScaleFactor", out var usf) && usf.Length > 0 && usf[usf.Length - 1] > 0 ? usf[usf.Length - 1] / 100 : 0.01;       // centimetres a unit
 
+            // a material's pictures, the one for its colour first: straight on it, or in a layered texture; bump, shine and the like are not its colour
+            int Rank(string prop)
+            {
+                string q = (prop ?? "").ToLowerInvariant();
+                if (q.StartsWith("diffuse")) return 0;
+                if (q.Contains("normal") || q.Contains("bump") || q.Contains("spec") || q.Contains("rough") || q.Contains("metal") || q.Contains("gloss") || q.Contains("shini") || q.Contains("reflec") || q.Contains("transp")
+                    || q.Contains("opacity") || q.Contains("displace") || q.Contains("height") || q.Contains("ambient") || q.Contains("occlusion") || q == "ao" || q.EndsWith("_ao") || q.Contains("factor")) return 9;
+                return q.Contains("emi") ? 5 : q.Contains("color") || q.Contains("colour") || q.Contains("albedo") || q.Contains("diff") ? 1 : 3;
+            }
+            var videos = objects.Kids.Where(k => k.Name == "Video").ToList();
+            byte[] ContentOf(FbxNode video)
+            {
+                var c = video?["Content"];
+                if (c == null) return null;
+                if (c.Props.OfType<byte[]>().FirstOrDefault(x => x.Length > 16) is byte[] raw) return raw;
+                var text = string.Concat(c.Props.OfType<string>());        // the text form keeps it in base64
+                if (text.Length < 24) return null;
+                try { return Convert.FromBase64String(new string(text.Where(ch => !char.IsWhiteSpace(ch)).ToArray())); } catch (FormatException) { return null; }
+            }
+            string LastName(string f) => (f ?? "").Replace('/', '\\').Split('\\').Last().ToLowerInvariant();
+            void Paint(MMat mm, FbxNode tex)
+            {
+                var names = new List<string> { Str(tex["RelativeFilename"]), Str(tex["FileName"]), Str(tex["Filename"]), P70Str(tex, "Path") ?? "" };
+                var video = Kids(IdOf(tex), "Video").FirstOrDefault();
+                if (video != null) names.AddRange(new[] { Str(video["RelativeFilename"]), Str(video["Filename"]), Str(video["FileName"]) });
+                var content = ContentOf(video);
+                foreach (var f in names.Where(x => x.Length > 0).Select(LastName).Distinct().ToList())
+                {
+                    if (content == null) content = videos.Where(v => LastName(Str(v["RelativeFilename"])) == f || LastName(Str(v["Filename"])) == f).Select(ContentOf).FirstOrDefault(c => c != null);
+                    names.Add(Path.GetFileNameWithoutExtension(path) + ".fbm\\" + f);       // where the FBX tools unpack a file's own pictures
+                }
+                TryTexture(mm, dir, names, content);
+            }
+
+            IEnumerable<FbxNode> TexturesOf(object id) => (childrenOf.TryGetValue(id, out var tl) ? tl : new List<(object Child, string Prop)>())
+                .Where(x => byId.TryGetValue(x.Child, out var n) && (n.Name == "Texture" || n.Name == "LayeredTexture") && Rank(x.Prop) < 9).OrderBy(x => Rank(x.Prop))
+                .SelectMany(x => byId[x.Child].Name == "Texture" ? new List<FbxNode> { byId[x.Child] } : Kids(x.Child, "Texture"));
             var matCache = new Dictionary<FbxNode, int>();
             int MatOf(FbxNode mat)
             {
@@ -739,16 +896,10 @@ namespace MissionImporter
                 if ((p.TryGetValue("DiffuseColor", out var dc) || p.TryGetValue("Diffuse", out dc)) && dc.Length >= 3) mm.Colour = Color.FromArgb(C255((float)dc[dc.Length - 3]), C255((float)dc[dc.Length - 2]), C255((float)dc[dc.Length - 1]));
                 if (p.TryGetValue("Opacity", out var op) && op.Length > 0) mm.Alpha = (float)op[op.Length - 1];
                 else if (p.TryGetValue("TransparencyFactor", out var tf) && tf.Length > 0 && tf[tf.Length - 1] > 0 && tf[tf.Length - 1] < 1) mm.Alpha = 1 - (float)tf[tf.Length - 1];
-                var tex = childrenOf.TryGetValue(IdOf(mat), out var tl)
-                    ? tl.Where(x => byId.TryGetValue(x.Child, out var n) && n.Name == "Texture").OrderBy(x => x.Prop != null && x.Prop.StartsWith("Diffuse") ? 0 : 1).Select(x => byId[x.Child]).FirstOrDefault() : null;
-                if (tex != null)
+                foreach (var tex in TexturesOf(IdOf(mat)))
                 {
-                    string file = Str(tex["RelativeFilename"]); if (file.Length == 0) file = Str(tex["FileName"]); if (file.Length == 0) file = Str(tex["Filename"]);
-                    if (file.Length == 0) file = P70Str(tex, "Path") ?? "";
-                    var video = Kids(IdOf(tex), "Video").FirstOrDefault();
-                    byte[] content = video?["Content"]?.P(0) as byte[];
-                    if (file.Length == 0 && video != null) { file = Str(video["RelativeFilename"]); if (file.Length == 0) file = Str(video["Filename"]); }
-                    TryTexture(mm, dir, file, content);
+                    Paint(mm, tex);
+                    if (mm.Texture != null) break;
                 }
                 b.M.Materials.Add(mm);
                 return matCache[mat] = b.M.Materials.Count - 1;
@@ -756,11 +907,27 @@ namespace MissionImporter
 
             var geoms = objects.Kids.Where(k => k.Name == "Geometry" && k["Vertices"] != null).ToList();
             var oldStyle = objects.Kids.Where(k => k.Name == "Model" && k["Vertices"] != null).ToList();       // 6.x: the mesh inside its model
-            foreach (var g in geoms.Concat(oldStyle))
+            // every object a mesh is in: copies share one mesh (only the first was read before 2026-12-24)
+            var placed = geoms.SelectMany(g => { var ms = Parents(IdOf(g), "Model"); return ms.Count > 0 ? ms.Select(m => (Mesh: g, Model: m)) : new[] { (Mesh: g, Model: (FbxNode)null) }; }).Concat(oldStyle.Select(g => (Mesh: g, Model: g))).ToList();
+            // what a game engine keeps beside a model and never shows: collision shapes, and every level of detail after the first
+            string NameOf(FbxNode m) => m == null ? "" : (IdOf(m) is string ? Str(m) : Str(m, 1)).Split('\0')[0].Replace("Model::", "");
+            bool Collision(FbxNode m) => new[] { "UCX_", "UBX_", "UCP_", "USP_" }.Any(x => NameOf(m).StartsWith(x, StringComparison.OrdinalIgnoreCase));
+            bool LesserDetail(FbxNode m)
             {
-                var model = g.Name == "Model" ? g : Parent(IdOf(g), "Model");
+                int guard = 0;
+                for (var n = m; n != null && guard++ < 64; n = Parent(IdOf(n), "Model"))
+                {
+                    var up1 = Parent(IdOf(n), "Model");
+                    if (up1 != null && (Str(up1, 2) == "LodGroup" || Kids(IdOf(up1), "NodeAttribute").Any(a => Str(a, 2) == "LodGroup")) && Kids(IdOf(up1), "Model").FirstOrDefault() != n) return true;
+                }
+                return false;
+            }
+            var shown = placed.Where(x => !Collision(x.Model) && !LesserDetail(x.Model)).ToList();
+            if (shown.Count > 0 && shown.Count < placed.Count) { b.M.Notes.Add((placed.Count - shown.Count) + " collision or lower-detail mesh(es) in the file left out"); placed = shown; }
+            foreach (var (g, model) in placed)
+            {
                 var mats = model != null ? Kids(IdOf(model), "Material") : new List<FbxNode>();
-                var xf = model != null ? WorldOf(model, Parent, oldStyle.Contains(g)) : Mat4.Identity;
+                var xf = model != null ? WorldOf(model, Parent) : Mat4.Identity;
                 var v = Nums(g["Vertices"]);
                 var pvi = Nums(g["PolygonVertexIndex"]);
                 var uvL = g["LayerElementUV"];
@@ -777,7 +944,7 @@ namespace MissionImporter
                     int raw = (int)pvi[k];
                     bool endPoly = raw < 0;
                     int cp = endPoly ? ~raw : raw;
-                    if (3 * cp + 2 >= v.Length) { corners.Clear(); continue; }
+                    if (cp < 0 || 3 * cp + 2 >= v.Length) { corners.Clear(); if (endPoly) { poly++; pvStart = k + 1; } continue; }
                     var pt = xf.Apply(v[3 * cp], v[3 * cp + 1], v[3 * cp + 2]);
                     float u = 0, vv = 0;
                     if (uvs.Length > 0)
@@ -789,12 +956,15 @@ namespace MissionImporter
                     // the game's Y up: FBX files saved Z up (UpAxis 2) turn like a .3ds
                     float x = (float)pt.X, y = (float)pt.Y, z = (float)pt.Z;
                     if (up == 2) { float t = y; y = z * upSign; z = -t * upSign; }
+                    else if (up == 0) { float t = x; x = -y * upSign; y = t * upSign; }
                     corners.Add(b.Corner(x, y, z, u, 1 - vv));
                     if (endPoly)
                     {
                         int mi = 0;
                         if (mIdx.Length > 0) mi = (int)(mMap == "AllSame" ? mIdx[0] : poly < mIdx.Length ? mIdx[poly] : 0);
                         int mat = MatOf(mi >= 0 && mi < mats.Count ? mats[mi] : mats.FirstOrDefault());
+                        if (g.Name == "Model" && b.M.Materials[mat].Texture == null && b.M.Materials[mat].TextureWanted == null)       // 6.x ties the pictures to the model, not to its material
+                            foreach (var tex in TexturesOf(IdOf(model))) { Paint(b.M.Materials[mat], tex); if (b.M.Materials[mat].Texture != null) break; }
                         if (xf.Flips) corners.Reverse();
                         b.Polygon(corners, mat);
                         corners = new List<int>();
@@ -802,7 +972,12 @@ namespace MissionImporter
                     }
                 }
             }
-            if (geoms.Count + oldStyle.Count == 0) throw new Exception("the FBX file has no mesh");
+            if (b.M.Tris.Count == 0)
+            {
+                bool curves = objects.Kids.Any(k => k.Name == "Geometry" && (Str(k, 2).StartsWith("Nurbs") || Str(k, 2).StartsWith("Patch"))), bones = objects.Kids.Any(k => k.Name == "Model" && (Str(k, 2) == "LimbNode" || Str(k, 1) == "Limb"));
+                throw new Exception(curves ? "the FBX file holds curves or patches, not a mesh. In the program it was made in, convert them to a mesh (polygons) and export again."
+                    : bones ? "the FBX file has only bones or an animation, no mesh. Export it again with the mesh (the model itself) included." : "the FBX file has no mesh in it. Export it again with the model selected, or without 'selected only'.");
+            }
             return b.M;
         }
 
@@ -822,28 +997,37 @@ namespace MissionImporter
             public bool Flips => M[0] * (M[5] * M[10] - M[6] * M[9]) - M[1] * (M[4] * M[10] - M[6] * M[8]) + M[2] * (M[4] * M[9] - M[5] * M[8]) < 0;
             public static Mat4 T(double x, double y, double z) { var m = Identity; m.M[12] = x; m.M[13] = y; m.M[14] = z; return m; }
             public static Mat4 S(double x, double y, double z) { var m = Identity; m.M[0] = x; m.M[5] = y; m.M[10] = z; return m; }
-            /// <summary>FBX's default Euler order XYZ: x first, then y, then z.</summary>
-            public static Mat4 R(double xd, double yd, double zd)
+            /// <summary>FBX's Euler orders: 0 XYZ (the default: x first, then y, then z), 1 XZY, 2 YZX, 3 YXZ, 4 ZXY, 5 ZYX.</summary>
+            public static Mat4 R(double xd, double yd, double zd, int order = 0)
             {
                 double a = xd * Math.PI / 180, b = yd * Math.PI / 180, c = zd * Math.PI / 180;
                 var rx = Identity; rx.M[5] = Math.Cos(a); rx.M[6] = Math.Sin(a); rx.M[9] = -Math.Sin(a); rx.M[10] = Math.Cos(a);
                 var ry = Identity; ry.M[0] = Math.Cos(b); ry.M[2] = -Math.Sin(b); ry.M[8] = Math.Sin(b); ry.M[10] = Math.Cos(b);
                 var rz = Identity; rz.M[0] = Math.Cos(c); rz.M[1] = Math.Sin(c); rz.M[4] = -Math.Sin(c); rz.M[5] = Math.Cos(c);
-                return rx * ry * rz;
+                return order == 1 ? rx * rz * ry : order == 2 ? ry * rz * rx : order == 3 ? ry * rx * rz : order == 4 ? rz * rx * ry : order == 5 ? rz * ry * rx : rx * ry * rz;
             }
+            /// <summary>A turn undone (a rotation's transpose).</summary>
+            public Mat4 Undo() { var t = Identity; for (int i = 0; i < 3; i++) for (int j = 0; j < 3; j++) t.M[i * 4 + j] = M[j * 4 + i]; return t; }
         }
 
-        /// <summary>A model's place in the scene: geometric offset, scale, rotation, pre-rotation, translation, then its parents'.</summary>
-        static Mat4 WorldOf(FbxNode model, Func<object, string, FbxNode> parent, bool sixStyle)
+        /// <summary>
+        /// A model's place in the scene: geometric offset, then FBX's whole chain (scale about its pivot, rotation in its order with pre and post rotation about
+        /// its pivot, translation; 3ds Max and Maya use the pivots), then its parents'. Pivots, orders and 6.x parents added 2026-12-24.
+        /// </summary>
+        static Mat4 WorldOf(FbxNode model, Func<object, string, FbxNode> parent)
         {
             var m = Mat4.Identity;
             int guard = 0;
-            for (var n = model; n != null && guard++ < 64; n = sixStyle ? null : parent(IdOf(n), "Model"))
+            for (var n = model; n != null && guard++ < 64; n = parent(IdOf(n), "Model"))
             {
                 var p = P70(n);
                 double[] V(string k, double d0) { if (p.TryGetValue(k, out var a) && a.Length >= 3) return a.Skip(a.Length - 3).ToArray(); return new[] { d0, d0, d0 }; }
-                var t = V("Lcl Translation", 0); var r = V("Lcl Rotation", 0); var s = V("Lcl Scaling", 1); var pre = V("PreRotation", 0);
-                var local = Mat4.S(s[0], s[1], s[2]) * Mat4.R(r[0], r[1], r[2]) * Mat4.R(pre[0], pre[1], pre[2]) * Mat4.T(t[0], t[1], t[2]);
+                Mat4 Move(string k, double sign = 1) { var a = V(k, 0); return Mat4.T(a[0] * sign, a[1] * sign, a[2] * sign); }
+                var r = V("Lcl Rotation", 0); var s = V("Lcl Scaling", 1); var pre = V("PreRotation", 0); var post = V("PostRotation", 0);
+                int order = p.TryGetValue("RotationOrder", out var ro) && ro.Length > 0 ? (int)ro[ro.Length - 1] : 0;
+                var local = Move("ScalingPivot", -1) * Mat4.S(s[0], s[1], s[2]) * Move("ScalingPivot") * Move("ScalingOffset")
+                    * Move("RotationPivot", -1) * Mat4.R(post[0], post[1], post[2]).Undo() * Mat4.R(r[0], r[1], r[2], order) * Mat4.R(pre[0], pre[1], pre[2]) * Move("RotationPivot") * Move("RotationOffset")
+                    * Move("Lcl Translation");
                 if (n == model) { var gt = V("GeometricTranslation", 0); var gr = V("GeometricRotation", 0); var gsc = V("GeometricScaling", 1); local = Mat4.S(gsc[0], gsc[1], gsc[2]) * Mat4.R(gr[0], gr[1], gr[2]) * Mat4.T(gt[0], gt[1], gt[2]) * local; }
                 m = m * local;
             }

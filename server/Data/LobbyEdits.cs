@@ -216,10 +216,10 @@ namespace PsuServer.Data
         static int Clamp(int v, int lo, int hi, int otherwise) => v < lo || v > hi ? otherwise : v;
 
         static Zones.Door Copy(Zones.Door d) => new Zones.Door { Id = d.Id, Place = d.Place, Only = d.Only, Counter = d.Counter, Entry = d.Entry, Anim = d.Anim, X = d.X, Y = d.Y, Z = d.Z,
-            Rx = d.Rx, Ry = d.Ry, Rz = d.Rz, BackX = d.BackX, BackY = d.BackY, BackZ = d.BackZ, BackDir = d.BackDir, Box = d.Box, Move = d.Move, CameraBox = d.CameraBox, CameraMove = d.CameraMove };
+            Rx = d.Rx, Ry = d.Ry, Rz = d.Rz, BackX = d.BackX, BackY = d.BackY, BackZ = d.BackZ, BackDir = d.BackDir, Box = d.Box, Move = d.Move, CameraBox = d.CameraBox, CameraMove = d.CameraMove, Button = d.Button };
 
         static Counters.Row Copy(Counters.Row r) => new Counters.Row { Id = r.Id, City = r.City, Name = r.Name, Text = r.Text, List = r.List, Number = r.Number, MissionsFrom = r.MissionsFrom, MovedTo = r.MovedTo, Missions = r.Missions,
-            Background = r.Background, CursorX = r.CursorX, CursorY = r.CursorY };
+            Background = r.Background, CursorX = r.CursorX, CursorY = r.CursorY, BackHere = r.BackHere, InOrder = r.InOrder };
 
         static string Text(Dictionary<string, object> d, string k, string otherwise = "") => d != null && d.TryGetValue(k, out var v) && v != null ? Convert.ToString(v, CultureInfo.InvariantCulture) : otherwise;
         static double Num(Dictionary<string, object> d, string k, double otherwise)

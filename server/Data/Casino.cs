@@ -14,7 +14,7 @@ namespace PsuServer.Data
     /// The beta's program has no slot machine or roulette object, so everything is decided here and the place's script (CasinoScript) asks by work number
     /// (0D04): it sends which machine and how many coins, and gets back what was won. Coins are play money on the account, in bronze.
     /// </summary>
-    public sealed class Casino
+    public sealed partial class Casino
     {
         public const string Place = "full-cz9300";
         // what the script asks for (work numbers); a machine's own number is its bet
@@ -29,6 +29,9 @@ namespace PsuServer.Data
         sealed class Visit
         {
             public int Trouble, Reels, News, Fever, FeverMachine, Square = -1;
+            public readonly string[] Shown = new string[Boxes];     // what their display shows, box by box
+            public DateTime ShownAt;
+            public SlotState Slot = new SlotState();                // the slot machine they stand before (CasinoSlotView.cs)
             public readonly List<KeyValuePair<int, int>> Bets = new List<KeyValuePair<int, int>>();
         }
 
@@ -46,6 +49,10 @@ namespace PsuServer.Data
         Phase phase = Phase.Open;
         DateTime phaseEnds = DateTime.UtcNow.AddSeconds(CasinoRules.RouletteOpen);
         int winner = -1, last = -1;
+        DateTime phaseBegan = DateTime.UtcNow;
+        List<Lobby> floors = new List<Lobby>();                                         // the casinos with somebody in them
+        readonly Dictionary<Lobby, HashSet<int>> lit = new Dictionary<Lobby, HashSet<int>>();   // the squares whose light is on in each
+        readonly Dictionary<Session, int> leaving = new Dictionary<Session, int>();      // whose display is still to be hidden, and how often
         bool potsChanged;
 
         public Casino(Storage storage, string dataDir)
@@ -133,12 +140,20 @@ namespace PsuServer.Data
         /// </summary>
         public int Answer(Session s, int op, int id, int value, Func<uint, string, bool> give)
         {
+            int answer = AnswerTo(s, op, id, value, give);
+            SlotShow(s);
+            return answer;
+        }
+
+        int AnswerTo(Session s, int op, int id, int value, Func<uint, string, bool> give)
+        {
             if (s.Character == null || s.Account == null || s.Lobby == null || s.Lobby.Map.Id != Place) return -1;
             lock (gate)
             {
                 var v = Of(s);
                 var a = s.Account;
                 bool set = op == 2;
+                if (SlotAsked(s, v, set, id, value, out int slot)) return slot;
                 if (set && CasinoRules.Machines.Any(m => m.Number == id)) return Spin(s, v, CasinoRules.Machines.First(m => m.Number == id), value);
                 switch (id)
                 {
@@ -227,6 +242,7 @@ namespace PsuServer.Data
             for (int row = 0; row < 3; row++)
                 for (int reel = 0; reel < 3; reel++) v.Reels |= At(reel, stop[reel] + row - 1) << 3 * (row * 3 + reel);
             storage.Save(a);
+            SlotDrawn(v, m, coins, stop, kind, won);
             if (won >= 1000 || v.News == NewsJackpot || v.News == NewsFever)
                 Log.Info(s.Character.Name + " won " + won + " bronze on a " + m.CoinName + " slot machine" + (v.News == NewsJackpot ? ": the jackpot" : v.News == NewsFever ? ", fever" : ""));
             return (int)won;
@@ -289,12 +305,24 @@ namespace PsuServer.Data
             lock (gate)
             {
                 here = online.Where(s => s.Character != null && s.Lobby != null && s.Lobby.Map.Id == Place).ToList();
-                foreach (var gone in visits.Keys.Where(s => !here.Contains(s)).ToList()) visits.Remove(gone);
+                foreach (var gone in visits.Keys.Where(s => !here.Contains(s)).ToList()) { visits.Remove(gone); leaving[gone] = HideTimes; }
+                floors = here.Select(s => s.Lobby).Distinct().ToList();
+                foreach (var s in here) Of(s);
+            }
+            Display(online, here);
+            lock (gate)
+            {
                 if (DateTime.UtcNow < phaseEnds) return;
                 phase = phase == Phase.Open ? Phase.Spin : phase == Phase.Spin ? Phase.Rest : Phase.Open;
                 phaseEnds = DateTime.UtcNow.AddSeconds(phase == Phase.Open ? CasinoRules.RouletteOpen : phase == Phase.Spin ? CasinoRules.RouletteSpin : CasinoRules.RouletteRest);
+                phaseBegan = DateTime.UtcNow;
                 if (phase == Phase.Spin) winner = Next(37);
-                if (phase == Phase.Rest) last = winner;
+                if (phase == Phase.Rest)
+                {
+                    last = winner;
+                    past.Add(winner);
+                    if (past.Count > Past) past.RemoveAt(0);
+                }
                 now = phase;
                 if (potsChanged) SavePots();
                 if (here.Count == 0) return;
@@ -314,6 +342,175 @@ namespace PsuServer.Data
                     if (say != null) Lobby.Say(s, say);
                 }
             lock (gate) if (now == Phase.Open) foreach (var s in told.Keys.Where(s => !here.Contains(s)).ToList()) told.Remove(s);
+        }
+
+        const int HideTimes = 5, ShowAgain = 10, Boxes = 7, Past = 7;
+        static readonly byte[] NoName = new byte[WorkNumberAnswer.NameSize];
+        readonly List<int> past = new List<int>();          // the last numbers, oldest first
+
+        // how wide the game's letters ' ' to '~' are at its usual size (the font's table at 828F7F04, 2 added by 821BC548), and the dot of the coins
+        static readonly byte[] Wide = { 6, 7, 8, 11, 11, 9, 12, 6, 7, 7, 8, 11, 6, 8, 6, 7, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 7, 7, 11, 11, 11, 11, 14, 11, 11, 12, 13, 11, 10, 13, 13, 5, 7, 11, 10, 15, 12, 13, 11, 13, 12, 11, 10, 12, 11, 15, 11, 10, 11, 7,
+            7, 7, 11, 8, 7, 10, 10, 9, 10, 10, 5, 10, 10, 5, 5, 9, 5, 14, 10, 10, 10, 10, 6, 9, 6, 10, 9, 13, 8, 9, 9, 7, 6, 7, 8 };
+        const char Dot = '\u25CF';
+        const string White = "\uF800", Red = "\uF801", Green = "\uF802", SilverMark = "\uF804", GoldMark = "\uF805", BronzeMark = "\uF806", Black = "\uF80F";
+        static readonly KeyValuePair<char, int>[] Gaps = { new KeyValuePair<char, int>('\u2003', 18), new KeyValuePair<char, int>('\u2002', 10), new KeyValuePair<char, int>(' ', 8) };
+
+        public static int WidthOf(string text) => text.Sum(c => c == Dot || c == '\u2003' ? 18 : c == '\u2002' ? 10 : c >= ' ' && c <= '~' ? Wide[c - ' '] + 2 : 0);
+
+        /// <summary>Spaces as near to that many pixels as the game's three kinds allow.</summary>
+        static string Gap(int pixels)
+        {
+            string best = "";
+            int miss = Math.Abs(pixels);
+            for (int a = 0; a * 18 <= pixels + 8; a++)
+                for (int b = 0; b < 4; b++)
+                    for (int c = 0; c < 4; c++)
+                        if (Math.Abs(a * 18 + b * 10 + c * 8 - pixels) < miss) { miss = Math.Abs(a * 18 + b * 10 + c * 8 - pixels); best = new string('\u2003', a) + new string('\u2002', b) + new string(' ', c); }
+            return best;
+        }
+
+        /// <summary>Coins as the online game writes them (PSUC.exe 6CCE50): a yellow, a silver and an orange dot with two digits each.</summary>
+        static string Money(long coins) => GoldMark + Dot + White + (coins / 10000).ToString("00") + SilverMark + Dot + White + (coins / 100 % 100).ToString("00") + BronzeMark + Dot + White + (coins % 100).ToString("00");
+
+        static string NameOf(int square) => square < Fields ? square.ToString() : new[] { "1-12", "13-24", "25-36", "Red", "Black" }[square - Fields];
+
+        sealed class Box { public bool On; public float X, Y, W, H; public string Text = ""; public string Key => On + "|" + X + "|" + Y + "|" + W + "|" + H + "|" + Text; }
+
+        /// <summary>
+        /// What a player sees at the top right (added 2026-12-24, from the user's pictures of the online game): their coins; under them the last seven numbers,
+        /// red for odd, black for even, green for 0; under those their bets of this round. Places and sizes in the game's own pixels (1280 x 720): all three end
+        /// at 1185, 4 or 5 apart, as measured in the game's code (a frame stands 48 right of and 18 below where it is put).
+        /// </summary>
+        Box[] BoxesOf(Account account, Visit v)
+        {
+            const int right = 1185, coinsWide = 171, wide = 277, inner = 269, line = 18, frameX = 48, frameY = 18, top = 121;
+            var boxes = Enumerable.Range(0, Boxes).Select(_ => new Box()).ToArray();
+            string money = Money(Math.Max(0, account.VolCoins - Waiting(v)));
+            boxes[0] = new Box { On = true, X = right - coinsWide - 16, Y = 86, W = coinsWide, Text = Gap(coinsWide + 1 - WidthOf(money)) + money };
+            if (past.Count > 0)
+            {
+                const int step = 36;
+                string text = "";
+                for (int i = 0; i < past.Count; i++)
+                {
+                    string n = past[i].ToString();
+                    text += Gap(inner - (past.Count - 1 - i) * step - WidthOf(n) - WidthOf(text)) + (past[i] == 0 ? Green : past[i] % 2 == 1 ? Red : Black) + n;
+                }
+                boxes[1] = new Box { On = true, X = right - wide - frameX, Y = top - frameY, W = wide, H = line + 20, Text = text };
+            }
+            if (v.Bets.Count > 0)
+                boxes[2] = new Box
+                {
+                    On = true, X = right - wide - frameX, Y = top + (past.Count > 0 ? line + 24 : 0) - frameY, W = wide, H = line * v.Bets.Count + 20,
+                    Text = string.Join("\n", v.Bets.Select(b => White + NameOf(b.Key) + Gap(inner - WidthOf(Money(b.Value)) - WidthOf(NameOf(b.Key))) + Money(b.Value))),
+                };
+            SlotBoxes(account, v, boxes);
+            return boxes;
+        }
+
+        /// <summary>A box as the display's patch reads it (tools/coin_patch.py): 0D04 with the kind no script uses, the box and whether it shows, and from +0x48 on, big-endian, its place, size and words.</summary>
+        static byte[] Message(Session s, int box, Box b)
+        {
+            const int body = 0x48;
+            var head = WorkNumberAnswer.Build(s.Lid, s.Gid, NoName, CasinoRules.CounterKind, (byte)box, (byte)(b.On ? 1 : 0), 0, 0, uint.MaxValue);
+            var p = new byte[(body + 16 + 2 * b.Text.Length + 2 + 3) & ~3];
+            Array.Copy(head, p, head.Length);
+            Array.Copy(BitConverter.GetBytes(p.Length), p, 4);
+            int at = body;
+            foreach (float f in new[] { b.X, b.Y, b.W, b.H }) { var x = BitConverter.GetBytes(f); Array.Reverse(x); Array.Copy(x, 0, p, at, 4); at += 4; }
+            System.Text.Encoding.BigEndianUnicode.GetBytes(b.Text).CopyTo(p, at);
+            return p;
+        }
+
+        /// <summary>
+        /// Sends what changed of the display, and all of it again every few seconds, because boxes made while the place still loads go with the old one; hides
+        /// it for whoever left, a few seconds long for the same reason.
+        /// </summary>
+        void Display(List<Session> online, List<Session> here)
+        {
+            var send = new List<KeyValuePair<Session, byte[]>>();
+            lock (gate)
+            {
+                foreach (var s in here)
+                {
+                    leaving.Remove(s);
+                    var account = s.Account;
+                    if (account == null) continue;
+                    var v = Of(s);
+                    bool again = DateTime.UtcNow >= v.ShownAt.AddSeconds(ShowAgain);
+                    if (again) v.ShownAt = DateTime.UtcNow;
+                    var boxes = BoxesOf(account, v);
+                    for (int i = 0; i < Boxes; i++)
+                    {
+                        if (!again && v.Shown[i] == boxes[i].Key) continue;
+                        v.Shown[i] = boxes[i].Key;
+                        send.Add(new KeyValuePair<Session, byte[]>(s, Message(s, i, boxes[i])));
+                    }
+                }
+                foreach (var s in leaving.Keys.ToList())
+                {
+                    if (online.Contains(s)) for (int i = 0; i < Boxes; i++) send.Add(new KeyValuePair<Session, byte[]>(s, Message(s, i, new Box())));
+                    if (--leaving[s] <= 0 || !online.Contains(s)) leaving.Remove(s);
+                }
+            }
+            foreach (var x in send) x.Key.Conn.Send(x.Value, false);
+        }
+
+        /// <summary>Milliseconds between two steps of the roulette's lights.</summary>
+        public const int LightStep = 100;
+        const int LightFlags = 0x20, Fields = 37, Tail = 3, Laps = 6;    // square n's light waits for map flag 0x20 + n (lobby_objects casino-light-n); 37 on are the dozens and colours
+        const double Closing = 5;
+
+        /// <summary>
+        /// The roulette's running light, as the online game walks it (PSUC.exe; added 2026-12-24: 'the roulette in the middle of the map is not moving'):
+        /// one lap of the numbers while bets are taken (6DAE20), the fields blinking in the last seconds (6DB010), then six laps and on to the winner,
+        /// ever slower, with two lights behind it (6DB110: start + way x t - 222 (1 - t)^2, the followers 0.03 s of 15 late), then the winner and the fields
+        /// it pays blink (6DB400, 6DB490).
+        /// </summary>
+        public static HashSet<int> LightsAt(bool open, bool spin, double t, double length, int from, int winner)
+        {
+            var on = new HashSet<int>();
+            int Wrap(double p) => (((int)Math.Floor(p) % Fields) + Fields) % Fields;
+            bool beat = (int)(t / 0.5) % 2 == 0;
+            t = Math.Max(0, Math.Min(t, length));
+            if (open)
+            {
+                on.Add(Wrap(from + Fields * t / length));
+                if (t >= length - Closing && beat) for (int f = Fields; f < CasinoRules.Squares.Length; f++) on.Add(f);
+            }
+            else if (spin)
+            {
+                int way = (winner - from + Fields) % Fields;
+                for (int i = 0; i < Tail; i++)
+                {
+                    double at = Math.Max(0, t / length - i * 0.03 / 15), left = 1 - at;
+                    on.Add(at >= 1 ? winner : Wrap(from + way * at - Laps * Fields * left * left + 1e-6));
+                }
+            }
+            else if (beat && winner >= 0)
+                foreach (var q in CasinoRules.Squares.Where(q => q.Wins.Contains(winner))) on.Add(q.Number);
+            return on;
+        }
+
+        /// <summary>Ten times a second: puts the lights that changed on and off, in every casino with somebody in it.</summary>
+        public void RunLights()
+        {
+            var work = new List<Tuple<Lobby, List<int>, List<int>>>();
+            lock (gate)
+            {
+                foreach (var gone in lit.Keys.Where(x => !floors.Contains(x)).ToList()) { work.Add(Tuple.Create(gone, new List<int>(), lit[gone].Select(n => LightFlags + n).ToList())); lit.Remove(gone); }
+                if (floors.Count > 0)
+                {
+                    var on = LightsAt(phase == Phase.Open, phase == Phase.Spin, (DateTime.UtcNow - phaseBegan).TotalSeconds, (phaseEnds - phaseBegan).TotalSeconds, Math.Max(0, last), winner);
+                    foreach (var floor in floors)
+                    {
+                        if (!lit.TryGetValue(floor, out var was)) was = new HashSet<int>();
+                        work.Add(Tuple.Create(floor, on.Except(was).Select(n => LightFlags + n).ToList(), was.Except(on).Select(n => LightFlags + n).ToList()));
+                        lit[floor] = on;
+                    }
+                }
+            }
+            foreach (var w in work.Where(w => w.Item2.Count + w.Item3.Count > 0)) w.Item1.Lights(w.Item2, w.Item3);
         }
 
         readonly Dictionary<Session, string> told = new Dictionary<Session, string>();       // each bettor's result, said when the light stops

@@ -73,7 +73,7 @@ def side(try_fn=None):
     return a.done()
 
 
-def direction():
+def direction(rogue=0):
     """DIR (at SIDE; added 2026-12-19, request: the side rolls go 'after they're held and RT is pressed'): called by the roll check once RT was
     pressed, returns the step word in r3: 'ROLE' when the modifier (0x5A = LB) is held and the right stick's x is past +side_threshold, 'ROLW'
     past -side_threshold, else 'ROLL' (forward). It only picks the direction: the check does the stamina and sends the roll."""
@@ -92,9 +92,19 @@ def direction():
     a.lab('notr')
     a.f(63, 13, 0, 13, 0, 40)                                        # fneg f13,f13
     a.fcmpu6(0, 13)
-    a.bc(4, 24, 'out')                                               # bge cr6 -> out (not past -threshold): forward
-    a.lis(30, TAG >> 16); a.ori(30, 30, (TAG & 0xFFFF) | ord('W'))   # 'ROLW': left
+    a.bc(4, 24, 'notl')                                              # bge cr6 -> not left (not past -threshold)
+    a.lis(30, TAG >> 16); a.ori(30, 30, (TAG & 0xFFFF) | ord('W')); a.b('out')   # 'ROLW': left
+    a.lab('notl')                                                    # back (added 2026-12-24): the stick's y, up is + (watched in the running game)
+    a.lfs(0, 0x54, 1); a.fcmpu6(0, 13)
+    a.bc(4, 24, 'out')                                               # bge cr6 -> out (not pulled down): forward
+    a.lis(30, TAG >> 16); a.ori(30, 30, (TAG & 0xFFFF) | ord('S'))   # 'ROLS': back
     a.lab('out')
+    if rogue:                                                        # rogue_forward_percent (added 2026-12-24): that often a forward roll is the Rogues' own ('ROLF')
+        a.clrlwi(11, 30, 24); a.raw(0x2F0B0000 | ord('L')); a.bne6('keep')
+        a.mftb(11); a.clrlwi(0, 11, 25)                               # the clock's last 7 bits, 0..127
+        a.raw(0x2F000000 | rogue * 128 // 100); a.bc(4, 24, 'keep')  # cmpwi cr6,r0,share; bge cr6 -> the player's own
+        a.lis(30, TAG >> 16); a.ori(30, 30, (TAG & 0xFFFF) | ord('F'))
+        a.lab('keep')
     a.mr(3, 30)
     a.addi(1, 1, 0x80); a.lwz(12, -8, 1); a.mtlr(12); a.ld(30, -0x18, 1); a.ld(31, -0x10, 1); a.blr()
     return a.done()
@@ -121,17 +131,20 @@ ROL_TEST_R0 = [0x3D80524F, 0x618C4C00, 0x7D8C0278, 0x2B0C00FF]     # lis r12,'RO
 #   then 'bgt cr6,not_roll' (0x41990000 | disp) where the code had 'bne cr6' (cmpw r0,'ROLL').
 
 
-def sel_words(flag=None, slots=(3, 5, 6)):
+def sel_words(flag=None, slots=(3, 5, 6), more=()):
     """roll_patch's sel (8270C3C0, replaces it; 19 words <= 0x80): r4 = 0xD unless 'ROL?': W -> 5, E -> 6, L -> 3 (PSPI's rolls replace the
     common set's steps 3/5/6 since 0.6.333, so use_pspi is no longer needed here); r7 = the common set M/W. Uses only r0, r4, r7, r12
     (r11 is live in 822305B0)."""
+    pick = [('W', slots[1]), ('E', slots[2])] + list(more)      # more: ('S', back slot), ('F', the Rogues' forward slot), added 2026-12-24
+    test = []
+    for i, (letter, slot) in enumerate(pick):                    # cmplwi cr6,r12,letter; li r4,its slot; beq cr6,gender
+        test += [0x2B0C0000 | ord(letter), 0x38800000 | slot, 0x419A0000 | 4 * (3 * (len(pick) - 1 - i) + 2)]
     return [
         0x3880000D,                         # li r4,0xD (the original: down_wake)
         0x801F0230,                         # lwz r0,0x230(r31)
     ] + ROL_TEST_R0 + [
         0x4D990020,                         # bgtlr cr6 (not a roll)
-        0x2B0C0057, 0x38800000 | slots[1], 0x419A0014,  # cmplwi cr6,r12,'W'; li r4,left slot; beq cr6,gender
-        0x2B0C0045, 0x38800000 | slots[2], 0x419A0008,  # cmplwi cr6,r12,'E'; li r4,right slot; beq cr6,gender
+    ] + test + [
         0x38800000 | slots[0],                          # li r4,forward slot
         0x881F04F1, 0x2B000001, 0x4D990020, # gender: lbz r0,0x4F1(r31); cmplwi cr6,r0,1; bgtlr cr6
         0x7C070378, 0x4E800020,             # mr r7,r0; blr
@@ -157,7 +170,7 @@ IFRAME_TEST = [0x81630230, 0x3D80524F, 0x618C4C00, 0x7D8C5A78, 0x2B0C00FF, 'bgt 
 
 def rows(sheet, try_fn=None):
     v = {r['id']: r['value'] for r in sheet['rows']}
-    s, c = direction(), cam()                     # RT starts every roll; LB + the right stick only pick the side (2026-12-19)
+    s, c = direction(int(v.get('rogue_forward_percent', 0))), cam()                     # RT starts every roll; LB + the right stick only pick the side (2026-12-19)
     assert SIDE + 4 * len(s) <= CAM and CAM + 4 * len(c) <= END
     mod = int(v.get('side_modifier_action', MOD))
     assert mod == MOD, 'the code is built for 0x5A'

@@ -46,7 +46,7 @@ namespace NpcViewer
         }
 
         /// <param name="take">Name beginnings of the pack's files to add (and only the pictures their .ynt lists name); null = every file the map lacks. Added 2026-12-21.</param>
-        static byte[] Merge(byte[] d, byte[] o, string shape, List<string> hide, Dictionary<uint, uint> renumber, uint doorSound, List<string> take, out string what)
+        internal static byte[] Merge(byte[] d, byte[] o, string shape, List<string> hide, Dictionary<uint, uint> renumber, uint doorSound, List<string> take, out string what)
         {
             var m = Read(d, 0, 0);
             uint key = Be(d, 0x1C);
@@ -105,6 +105,8 @@ namespace NpcViewer
 
             // 3. the scene's own copies of the doors squashed
             int squashed = 0;
+            if (shape != "")      // "": nothing to hide (MapObjects.cs, added 2026-12-25)
+            {
             var sj = m.Entries.FirstOrDefault(x => x.Text == shape) ?? throw new Exception("no " + shape + " in the map");
             var st = m.Entries.FirstOrDefault(x => x.Text == shape.Substring(0, shape.Length - 1) + "t") ?? throw new Exception("no texture list for " + shape);
             var texNames = TexList(m.Body, (int)st.Nums[0]);
@@ -136,6 +138,7 @@ namespace NpcViewer
                 }
                 if (hidePrim.Any(p => keepPrim.Contains(p))) throw new Exception(shape + ": a door's triangles share a list with other parts");
                 changed.Add(shape);
+            }
             }
 
             // 4. the pack's pictures the map lacks

@@ -158,6 +158,20 @@ namespace PsuServer.Data
             return c.Finish();
         }
 
+        /// <summary>
+        /// The words of Your Room's EVENT.p_robo_talk, what the game runs when Help is picked on the Vision phone (823810A0 -> 82307660, name from 82307570):
+        /// one window a page (sheets/vision_phone.json help), ended as the mag's talk is, or the phone stays busy (82365240). Added 2026-12-24.
+        /// </summary>
+        public static List<uint> PhoneHelp(List<string> texts)
+        {
+            int Text(string s) { int i = texts.IndexOf(s); if (i < 0) { texts.Add(s); i = texts.Count - 1; } return i; }
+            var c = new Code();
+            c.Add(Syscall, PadOff);
+            foreach (var page in Generated.VisionPhoneSheet.Help) c.Add(Push, 0, Push, 0, Push, 0, Push, (uint)Text(page), Syscall, SystemWindow, Wait);
+            c.Add(Syscall, PadOn, Syscall, MagTalkEnd, Return);
+            return c.Finish();
+        }
+
         static uint Bits(float f) => BitConverter.ToUInt32(BitConverter.GetBytes(f), 0);
     }
 }

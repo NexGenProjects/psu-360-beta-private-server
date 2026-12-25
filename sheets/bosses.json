@@ -7526,6 +7526,1900 @@
    },
    "arena": "",
    "variant": 5
+  },
+  {
+   "id": "gate-like-in-a-dream-infinity-6",
+   "place": "like-in-a-dream-infinity-6",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 90.0,
+   "boss": 2,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": -1,
+   "purpose": "Olga Flow (final form) in Like in a Dream (Infinity) (block 6): played by onmagoug",
+   "source": "the mission's own boss gate (number 30, Portable 2 Infinity, map xf_sn_sn8024_00: [0.0, 0.0, 0.0] facing 90.0); template onmagoug; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 15.8,
+   "atp_rate": 1.3,
+   "dfp_rate": 1.75,
+   "ata_rate": 1.4,
+   "evp_rate": 1.05,
+   "luck_rate": 1.4,
+   "exp_rate": 20.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 0,
+   "report_wait": 4.0,
+   "move_wait": 6.0,
+   "stats_source": "ParamDaiGyaos.ynr record 1 (base + growth x level) as rates over enemy_levels; level = the mission's creature level + level_bonus. hit_ids as De Ragan's (slot 16: the gate's 1105 names the first)",
+   "style": "gyaos",
+   "form": 1,
+   "moves": "onmagoug",
+   "arena": ""
+  },
+  {
+   "id": "gate-galaxy-s-demise-infinity-4",
+   "place": "galaxy-s-demise-infinity-4",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 90.0,
+   "boss": 1,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": -1,
+   "purpose": "Infinity's boss 32 in Galaxy's Demise (Infinity) (block 4): played by de-ragan",
+   "source": "the mission's own boss gate (number 32, Portable 2 Infinity, map xf_sn_sn8027_00: [0.0, 0.0, 0.0] facing 90.0); template de-ragan; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 20.0,
+   "atp_rate": 1.2,
+   "dfp_rate": 1.0,
+   "ata_rate": 1.0,
+   "evp_rate": 0.5,
+   "luck_rate": 1.0,
+   "exp_rate": 30.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 1,
+   "report_wait": 4.0,
+   "move_wait": 4.0,
+   "stats_source": "level = the mission's creature level + level_bonus (re-psupedia: De Ragan LV 20/30/40/60/105 at C/B/A/S/S2 = creatures 15/25/35/55/100 + 5); each stat = enemy_levels row x rate. Rates are estimates (re-psupedia was down; the beta's ParamParmDragon.ynr isn't decoded): hp 20x a creature's, exp 30x. hit_ids [first, last]: the creature numbers the game may name De Ragan by in a hit (0x400.., its 1105 names 0x402); the nest has no other creatures.",
+   "style": "dragon",
+   "form": 0,
+   "moves": "de-ragan",
+   "arena": "de-ragan-form@sn8027"
+  },
+  {
+   "id": "gate-terror-revisited-infinity-4",
+   "place": "terror-revisited-infinity-4",
+   "pos": [
+    0.0,
+    -10.0,
+    -300.0
+   ],
+   "ry": 0.0,
+   "boss": 9,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": 800,
+   "purpose": "Dulk Fakis (second form) in Terror Revisited (Infinity) (block 4): its own fight",
+   "source": "the mission's own boss gate (number 9, Portable 2 Infinity, map xf_sn_sn8010_00: [0.0, -10.0, -300.0] facing 0.0); template dulk-fakis-2; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 12.3,
+   "atp_rate": 1.36,
+   "dfp_rate": 2.05,
+   "ata_rate": 1.25,
+   "evp_rate": 1.25,
+   "luck_rate": 1.0,
+   "exp_rate": 14.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 0,
+   "report_wait": 4.0,
+   "move_wait": 4.0,
+   "stats_source": "ParamServerDulkFakis_2.ynr (the full game's), base + growth x level: HP 2350 + 120, ATP 45 + 10, DFP 80 + 4, ATA 20 + 3, EVP 20 + 3, luck 100, EXP 19720, dark 5%; the rates are those over enemy_levels at levels 75-125. level = the mission's creature level + level_bonus. hit_ids as De Ragan's",
+   "style": "fakis2",
+   "form": 0,
+   "moves": "dulk-fakis-2",
+   "arena": "",
+   "param": {
+    "hp": [
+     2350,
+     120
+    ],
+    "atp": [
+     45,
+     10
+    ],
+    "dfp": [
+     80,
+     4
+    ],
+    "ata": [
+     20,
+     3
+    ],
+    "evp": [
+     20,
+     3
+    ],
+    "luck": [
+     100,
+     0
+    ],
+    "exp": [
+     19720,
+     0
+    ],
+    "element": 12,
+    "element_percent": [
+     5,
+     0
+    ]
+   },
+   "variant": 65535
+  },
+  {
+   "id": "gate-seed-awakened-infinity-4",
+   "place": "seed-awakened-infinity-4",
+   "pos": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "boss": 7,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": 700,
+   "purpose": "Dulk Fakis in SEED Awakened (Infinity) (block 4): its own fight",
+   "source": "the mission's own boss gate (number 7, Portable 2 Infinity, map xf_sn_sn8009_00: [0.0, -0.0, 0.0] facing 0.0); template dulk-fakis-1; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 25.0,
+   "atp_rate": 1.1,
+   "dfp_rate": 1.53,
+   "ata_rate": 1.19,
+   "evp_rate": 1.19,
+   "luck_rate": 1.0,
+   "exp_rate": 20.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 0,
+   "report_wait": 4.0,
+   "move_wait": 4.0,
+   "stats_source": "ParamServerDulkFakis_1.ynr +0x2D0 (su_boss_dulkfakis1_arm.nbl): HP 3800+260L, ATP 45+9L, DFP 14+4L, ATA 20+3L, EVP 20+3L, LUCK 100, as rates over enemy_levels at L 20-60 (hp 28.7-23.6, atp 1.1, dfp 1.52-1.55, ata and evp 1.18-1.26). EXP in the file is 14790 at every level; exp_rate is Onmagoug's instead, a choice. hit_ids as De Ragan's",
+   "style": "fakis1",
+   "form": 0,
+   "moves": "dulk-fakis-1",
+   "arena": "",
+   "variant": 65535
+  },
+  {
+   "id": "gate-true-darkness-infinity-3",
+   "place": "true-darkness-infinity-3",
+   "pos": [
+    0.0,
+    -10.0,
+    -300.0
+   ],
+   "ry": 0.0,
+   "boss": 9,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": 800,
+   "purpose": "Dulk Fakis (second form) in True Darkness (Infinity) (block 3): its own fight",
+   "source": "the mission's own boss gate (number 9, Portable 2 Infinity, map xf_sn_sn8010_00: [0.0, -10.0, -300.0] facing 0.0); template dulk-fakis-2; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 12.3,
+   "atp_rate": 1.36,
+   "dfp_rate": 2.05,
+   "ata_rate": 1.25,
+   "evp_rate": 1.25,
+   "luck_rate": 1.0,
+   "exp_rate": 14.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 0,
+   "report_wait": 4.0,
+   "move_wait": 4.0,
+   "stats_source": "ParamServerDulkFakis_2.ynr (the full game's), base + growth x level: HP 2350 + 120, ATP 45 + 10, DFP 80 + 4, ATA 20 + 3, EVP 20 + 3, luck 100, EXP 19720, dark 5%; the rates are those over enemy_levels at levels 75-125. level = the mission's creature level + level_bonus. hit_ids as De Ragan's",
+   "style": "fakis2",
+   "form": 0,
+   "moves": "dulk-fakis-2",
+   "arena": "",
+   "param": {
+    "hp": [
+     2350,
+     120
+    ],
+    "atp": [
+     45,
+     10
+    ],
+    "dfp": [
+     80,
+     4
+    ],
+    "ata": [
+     20,
+     3
+    ],
+    "evp": [
+     20,
+     3
+    ],
+    "luck": [
+     100,
+     0
+    ],
+    "exp": [
+     19720,
+     0
+    ],
+    "element": 12,
+    "element_percent": [
+     5,
+     0
+    ]
+   },
+   "variant": 65535
+  },
+  {
+   "id": "gate-forgotten-castle-infinity-4",
+   "place": "forgotten-castle-infinity-4",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "boss": 2,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": -1,
+   "purpose": "Olga Spiritus in Forgotten Castle (Infinity) (block 4): played by onmagoug",
+   "source": "the mission's own boss gate (number 22, Portable 2 Infinity, map xf_sn_sn8020_00: [0.0, -0.669, 0.0] facing 0.0); template onmagoug; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 15.8,
+   "atp_rate": 1.3,
+   "dfp_rate": 1.75,
+   "ata_rate": 1.4,
+   "evp_rate": 1.05,
+   "luck_rate": 1.4,
+   "exp_rate": 20.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 0,
+   "report_wait": 4.0,
+   "move_wait": 6.0,
+   "stats_source": "ParamDaiGyaos.ynr record 1 (base + growth x level) as rates over enemy_levels; level = the mission's creature level + level_bonus. hit_ids as De Ragan's (slot 16: the gate's 1105 names the first)",
+   "style": "gyaos",
+   "form": 1,
+   "moves": "onmagoug",
+   "arena": ""
+  },
+  {
+   "id": "gate-ancient-invader-infinity-4",
+   "place": "ancient-invader-infinity-4",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "boss": 2,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": -1,
+   "purpose": "Infinity's boss 24 in Ancient Invader (Infinity) (block 4): played by onmagoug",
+   "source": "the mission's own boss gate (number 24, Portable 2 Infinity, map xf_sn_sn8021_00: [0.0, -0.669, 0.0] facing 0.0); template onmagoug; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 15.8,
+   "atp_rate": 1.3,
+   "dfp_rate": 1.75,
+   "ata_rate": 1.4,
+   "evp_rate": 1.05,
+   "luck_rate": 1.4,
+   "exp_rate": 20.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 0,
+   "report_wait": 4.0,
+   "move_wait": 6.0,
+   "stats_source": "ParamDaiGyaos.ynr record 1 (base + growth x level) as rates over enemy_levels; level = the mission's creature level + level_bonus. hit_ids as De Ragan's (slot 16: the gate's 1105 names the first)",
+   "style": "gyaos",
+   "form": 1,
+   "moves": "onmagoug",
+   "arena": "onmagoug-f1@sn8021"
+  },
+  {
+   "id": "gate-fiery-onslaught-infinity-3",
+   "place": "fiery-onslaught-infinity-3",
+   "pos": [
+    0.26,
+    0.3,
+    30.09
+   ],
+   "ry": 180.0,
+   "boss": 1,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": -1,
+   "purpose": "Infinity's boss 26 in Fiery Onslaught (Infinity) (block 3): played by de-ragan",
+   "source": "the mission's own boss gate (number 26, Portable 2 Infinity, map xf_sn_sn8016_00: [0.26, 0.0, 30.094] facing 180.0); template de-ragan; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 20.0,
+   "atp_rate": 1.2,
+   "dfp_rate": 1.0,
+   "ata_rate": 1.0,
+   "evp_rate": 0.5,
+   "luck_rate": 1.0,
+   "exp_rate": 30.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 1,
+   "report_wait": 4.0,
+   "move_wait": 4.0,
+   "stats_source": "level = the mission's creature level + level_bonus (re-psupedia: De Ragan LV 20/30/40/60/105 at C/B/A/S/S2 = creatures 15/25/35/55/100 + 5); each stat = enemy_levels row x rate. Rates are estimates (re-psupedia was down; the beta's ParamParmDragon.ynr isn't decoded): hp 20x a creature's, exp 30x. hit_ids [first, last]: the creature numbers the game may name De Ragan by in a hit (0x400.., its 1105 names 0x402); the nest has no other creatures.",
+   "style": "dragon",
+   "form": 0,
+   "moves": "de-ragan",
+   "arena": "de-ragan-form@sn8016"
+  },
+  {
+   "id": "gate-max-attack-cross-ii-infinity-4",
+   "place": "max-attack-cross-ii-infinity-4",
+   "pos": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "boss": 7,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": 700,
+   "purpose": "Dulk Fakis in Max Attack Cross II (Infinity) (block 4): its own fight",
+   "source": "the mission's own boss gate (number 7, Portable 2 Infinity, map xf_sn_sn8009_00: [0.0, -0.0, 0.0] facing 0.0); template dulk-fakis-1; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 25.0,
+   "atp_rate": 1.1,
+   "dfp_rate": 1.53,
+   "ata_rate": 1.19,
+   "evp_rate": 1.19,
+   "luck_rate": 1.0,
+   "exp_rate": 20.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 0,
+   "report_wait": 4.0,
+   "move_wait": 4.0,
+   "stats_source": "ParamServerDulkFakis_1.ynr +0x2D0 (su_boss_dulkfakis1_arm.nbl): HP 3800+260L, ATP 45+9L, DFP 14+4L, ATA 20+3L, EVP 20+3L, LUCK 100, as rates over enemy_levels at L 20-60 (hp 28.7-23.6, atp 1.1, dfp 1.52-1.55, ata and evp 1.18-1.26). EXP in the file is 14790 at every level; exp_rate is Onmagoug's instead, a choice. hit_ids as De Ragan's",
+   "style": "fakis1",
+   "form": 0,
+   "moves": "dulk-fakis-1",
+   "arena": "",
+   "variant": 65535
+  },
+  {
+   "id": "gate-max-attack-cross-iii-infinity-5",
+   "place": "max-attack-cross-iii-infinity-5",
+   "pos": [
+    0.0,
+    -10.0,
+    -300.0
+   ],
+   "ry": 0.0,
+   "boss": 9,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": -1,
+   "purpose": "Infinity's boss 17 in Max Attack Cross III (Infinity) (block 5): played by dulk-fakis-2",
+   "source": "the mission's own boss gate (number 17, Portable 2 Infinity, map xf_sn_sn8013_00: [0.0, -10.0, -300.0] facing 0.0); template dulk-fakis-2; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 12.3,
+   "atp_rate": 1.36,
+   "dfp_rate": 2.05,
+   "ata_rate": 1.25,
+   "evp_rate": 1.25,
+   "luck_rate": 1.0,
+   "exp_rate": 14.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 0,
+   "report_wait": 4.0,
+   "move_wait": 4.0,
+   "stats_source": "ParamServerDulkFakis_2.ynr (the full game's), base + growth x level: HP 2350 + 120, ATP 45 + 10, DFP 80 + 4, ATA 20 + 3, EVP 20 + 3, luck 100, EXP 19720, dark 5%; the rates are those over enemy_levels at levels 75-125. level = the mission's creature level + level_bonus. hit_ids as De Ragan's",
+   "style": "fakis2",
+   "form": 0,
+   "moves": "dulk-fakis-2",
+   "arena": "",
+   "param": {
+    "hp": [
+     2350,
+     120
+    ],
+    "atp": [
+     45,
+     10
+    ],
+    "dfp": [
+     80,
+     4
+    ],
+    "ata": [
+     20,
+     3
+    ],
+    "evp": [
+     20,
+     3
+    ],
+    "luck": [
+     100,
+     0
+    ],
+    "exp": [
+     19720,
+     0
+    ],
+    "element": 12,
+    "element_percent": [
+     5,
+     0
+    ]
+   },
+   "variant": 65535
+  },
+  {
+   "id": "gate-sand-march-infinity-7",
+   "place": "sand-march-infinity-7",
+   "pos": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "ry": 180.0,
+   "boss": 2,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": -1,
+   "purpose": "De Rol Le in Sand March (Infinity) (block 7): played by onmagoug",
+   "source": "the mission's own boss gate (number 12, Portable 2 Infinity, map xf_sn_sn8011_00: [200.0, 0.0, 0.0] facing 0.0); template onmagoug; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 15.8,
+   "atp_rate": 1.3,
+   "dfp_rate": 1.75,
+   "ata_rate": 1.4,
+   "evp_rate": 1.05,
+   "luck_rate": 1.4,
+   "exp_rate": 20.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 0,
+   "report_wait": 4.0,
+   "move_wait": 6.0,
+   "stats_source": "ParamDaiGyaos.ynr record 1 (base + growth x level) as rates over enemy_levels; level = the mission's creature level + level_bonus. hit_ids as De Ragan's (slot 16: the gate's 1105 names the first)",
+   "style": "gyaos",
+   "form": 1,
+   "moves": "onmagoug",
+   "arena": "onmagoug-f1@sn8011"
+  },
+  {
+   "id": "gate-fiery-fugue-infinity-6",
+   "place": "fiery-fugue-infinity-6",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "boss": 0,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": -1,
+   "purpose": "Alterazgohg in Fiery Fugue (Infinity) (block 6): played by de-ragnus",
+   "source": "the mission's own boss gate (number 11, Portable 2 Infinity, map xf_sn_sn8015_00: [0.0, 0.0, 0.0] facing 0.0); template de-ragnus; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 12.7,
+   "atp_rate": 1.9,
+   "dfp_rate": 1.6,
+   "ata_rate": 4.1,
+   "evp_rate": 1.7,
+   "luck_rate": 0.9,
+   "exp_rate": 22.5,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 2,
+   "report_wait": 5.0,
+   "move_wait": 12.0,
+   "stats_source": "ParamDualHeadDragon.ynr as the full game ships it (AOTI 360 and the PC patch alike): HP 2000+180L, ATP 25+7L, DFP 20+2L, ATA 50+10L, EVP 50+7L, LUCK 60+L, EXP 2000+120L, as rates over enemy_levels at L 25-140 (added 2026-12-23). The beta's own file differs only in ATP 20+6L, LUCK 100+10L and EXP 6450. level = the mission's creature level + level_bonus. hit_ids as De Ragan's (its body, two necks and tail are parts of one boss). part_mode 2: both heads' motion lists play (823B4B50). report_wait: the offline server's 5 s (82915A90); move_wait: only for a game that stops reporting, since its moves of 0 s last until the boss is done",
+   "style": "dragon",
+   "form": 0,
+   "moves": "de-ragnus",
+   "arena": ""
+  },
+  {
+   "id": "gate-hurricane-subversion-infinity-4",
+   "place": "hurricane-subversion-infinity-4",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "boss": 1,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": -1,
+   "purpose": "Dyla Bravas in Hurricane Subversion (Infinity) (block 4): played by de-ragan",
+   "source": "the mission's own boss gate (number 28, Portable 2 Infinity, map xf_sn_sd8005_00: [0.0, 0.0, 0.0] facing 90.0); template de-ragan; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 20.0,
+   "atp_rate": 1.2,
+   "dfp_rate": 1.0,
+   "ata_rate": 1.0,
+   "evp_rate": 0.5,
+   "luck_rate": 1.0,
+   "exp_rate": 30.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 1,
+   "report_wait": 4.0,
+   "move_wait": 4.0,
+   "stats_source": "level = the mission's creature level + level_bonus (re-psupedia: De Ragan LV 20/30/40/60/105 at C/B/A/S/S2 = creatures 15/25/35/55/100 + 5); each stat = enemy_levels row x rate. Rates are estimates (re-psupedia was down; the beta's ParamParmDragon.ynr isn't decoded): hp 20x a creature's, exp 30x. hit_ids [first, last]: the creature numbers the game may name De Ragan by in a hit (0x400.., its 1105 names 0x402); the nest has no other creatures.",
+   "style": "dragon",
+   "form": 0,
+   "moves": "de-ragan",
+   "arena": "de-ragan-form@sd8005"
+  },
+  {
+   "id": "gate-machinery-mayhem-infinity-4",
+   "place": "machinery-mayhem-infinity-4",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "boss": 4,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": -1,
+   "purpose": "Volna Gravka in Machinery Mayhem (Infinity) (block 4): played by adahna-degahna",
+   "source": "the mission's own boss gate (number 33, Portable 2 Infinity, map xf_sn_sn8026_00: [0.0, 0.0, 0.0] facing 90.0); template adahna-degahna; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 8.0,
+   "atp_rate": 1.47,
+   "dfp_rate": 2.28,
+   "ata_rate": 1.86,
+   "evp_rate": 1.86,
+   "luck_rate": 0.6,
+   "exp_rate": 30.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 0,
+   "report_wait": 4.0,
+   "move_wait": 6.0,
+   "stats_source": "ParamServerAdahnaDegahna.ynr (the full game's): base + growth x level, exactly (param); the rates are what they come to at level 40. level = the mission's creature level + level_bonus. hit_ids as De Ragan's",
+   "style": "robot",
+   "form": 0,
+   "moves": "adahna-degahna",
+   "arena": "",
+   "variant": 5
+  },
+  {
+   "id": "gate-seabed-echoes-infinity-3",
+   "place": "seabed-echoes-infinity-3",
+   "pos": [
+    0.0,
+    -42.5,
+    0.0
+   ],
+   "ry": 0.0,
+   "boss": 5,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": -1,
+   "purpose": "Reol Badia in Seabed Echoes (Infinity) (block 3): played by magas-maggahna",
+   "source": "the mission's own boss gate (number 18, Portable 2 Infinity, map xf_sn_sm8037_00: [0.0, -42.5, 0.0] facing 180.0); template magas-maggahna; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 20.0,
+   "atp_rate": 1.3,
+   "dfp_rate": 1.95,
+   "ata_rate": 1.25,
+   "evp_rate": 0.5,
+   "luck_rate": 0.8,
+   "exp_rate": 20.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 0,
+   "report_wait": 4.0,
+   "move_wait": 6.0,
+   "stats_source": "ParamServerMagasMaggahna.ynr in the beta's own su_boss_MagasMaggahna.nbl (record at 0x230, growth at 0x25C): base + growth x level, exactly (param); the rates are about what they come to over levels 25-125 and are not used. level = the mission's creature level + level_bonus. hit_ids as De Ragan's",
+   "style": "robot",
+   "form": 0,
+   "moves": "magas-maggahna",
+   "arena": "",
+   "variant": 2
+  },
+  {
+   "id": "gate-plains-overlord-infinity-3",
+   "place": "plains-overlord-infinity-3",
+   "pos": [
+    -256.305,
+    0.0,
+    -322.949
+   ],
+   "ry": 90.0,
+   "boss": 1,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": 100,
+   "purpose": "De Ragan in Plains Overlord (Infinity) (block 3): its own fight",
+   "source": "the mission's own boss gate (number 1, Portable 2 Infinity, map xf_sn_sf8001_00: [-256.305, 0.0, -322.949] facing 90.0); template de-ragan; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 20.0,
+   "atp_rate": 1.2,
+   "dfp_rate": 1.0,
+   "ata_rate": 1.0,
+   "evp_rate": 0.5,
+   "luck_rate": 1.0,
+   "exp_rate": 30.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 1,
+   "report_wait": 4.0,
+   "move_wait": 4.0,
+   "stats_source": "level = the mission's creature level + level_bonus (re-psupedia: De Ragan LV 20/30/40/60/105 at C/B/A/S/S2 = creatures 15/25/35/55/100 + 5); each stat = enemy_levels row x rate. Rates are estimates (re-psupedia was down; the beta's ParamParmDragon.ynr isn't decoded): hp 20x a creature's, exp 30x. hit_ids [first, last]: the creature numbers the game may name De Ragan by in a hit (0x400.., its 1105 names 0x402); the nest has no other creatures.",
+   "style": "dragon",
+   "form": 0,
+   "moves": "de-ragan",
+   "arena": ""
+  },
+  {
+   "id": "gate-the-dual-sentinel-infinity-4",
+   "place": "the-dual-sentinel-infinity-4",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "boss": 0,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": 400,
+   "purpose": "De Ragnus in The Dual Sentinel (Infinity) (block 4): its own fight",
+   "source": "the mission's own boss gate (number 0, Portable 2 Infinity, map xf_sn_sr8001_00: [0.0, 0.0, 0.0] facing 0.0); template de-ragnus; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 16.4,
+   "atp_rate": 0.85,
+   "dfp_rate": 0.9,
+   "ata_rate": 4.1,
+   "evp_rate": 2.9,
+   "luck_rate": 1.35,
+   "exp_rate": 19.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 2,
+   "report_wait": 5.0,
+   "move_wait": 12.0,
+   "stats_source": "ParamDualHeadDragon.ynr as the full game ships it (AOTI 360 and the PC patch alike): HP 2000+180L, ATP 25+7L, DFP 20+2L, ATA 50+10L, EVP 50+7L, LUCK 60+L, EXP 2000+120L, as rates over enemy_levels at L 25-140 (added 2026-12-23). The beta's own file differs only in ATP 20+6L, LUCK 100+10L and EXP 6450. level = the mission's creature level + level_bonus. hit_ids as De Ragan's (its body, two necks and tail are parts of one boss). part_mode 2: both heads' motion lists play (823B4B50). report_wait: the offline server's 5 s (82915A90); move_wait: only for a game that stops reporting, since its moves of 0 s last until the boss is done",
+   "style": "dragon",
+   "form": 0,
+   "moves": "de-ragnus",
+   "arena": ""
+  },
+  {
+   "id": "gate-crimson-beast-infinity-4",
+   "place": "crimson-beast-infinity-4",
+   "pos": [
+    -256.305,
+    0.0,
+    -322.949
+   ],
+   "ry": 90.0,
+   "boss": 1,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": 100,
+   "purpose": "De Ragan in Crimson Beast (Infinity) (block 4): its own fight",
+   "source": "the mission's own boss gate (number 1, Portable 2 Infinity, map xf_sn_sf8001_00: [-256.305, 0.0, -322.949] facing 90.0); template de-ragan; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 20.0,
+   "atp_rate": 1.2,
+   "dfp_rate": 1.0,
+   "ata_rate": 1.0,
+   "evp_rate": 0.5,
+   "luck_rate": 1.0,
+   "exp_rate": 30.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 1,
+   "report_wait": 4.0,
+   "move_wait": 4.0,
+   "stats_source": "level = the mission's creature level + level_bonus (re-psupedia: De Ragan LV 20/30/40/60/105 at C/B/A/S/S2 = creatures 15/25/35/55/100 + 5); each stat = enemy_levels row x rate. Rates are estimates (re-psupedia was down; the beta's ParamParmDragon.ynr isn't decoded): hp 20x a creature's, exp 30x. hit_ids [first, last]: the creature numbers the game may name De Ragan by in a hit (0x400.., its 1105 names 0x402); the nest has no other creatures.",
+   "style": "dragon",
+   "form": 0,
+   "moves": "de-ragan",
+   "arena": ""
+  },
+  {
+   "id": "gate-multiped-threat-infinity-4",
+   "place": "multiped-threat-infinity-4",
+   "pos": [
+    0.0,
+    -42.5,
+    0.0
+   ],
+   "ry": 0.0,
+   "boss": 5,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": -1,
+   "purpose": "Reol Badia in Multiped Threat (Infinity) (block 4): played by magas-maggahna",
+   "source": "the mission's own boss gate (number 18, Portable 2 Infinity, map xf_sn_sm8037_00: [0.0, -42.5, 0.0] facing 180.0); template magas-maggahna; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 20.0,
+   "atp_rate": 1.3,
+   "dfp_rate": 1.95,
+   "ata_rate": 1.25,
+   "evp_rate": 0.5,
+   "luck_rate": 0.8,
+   "exp_rate": 20.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 0,
+   "report_wait": 4.0,
+   "move_wait": 6.0,
+   "stats_source": "ParamServerMagasMaggahna.ynr in the beta's own su_boss_MagasMaggahna.nbl (record at 0x230, growth at 0x25C): base + growth x level, exactly (param); the rates are about what they come to over levels 25-125 and are not used. level = the mission's creature level + level_bonus. hit_ids as De Ragan's",
+   "style": "robot",
+   "form": 0,
+   "moves": "magas-maggahna",
+   "arena": "",
+   "variant": 2
+  },
+  {
+   "id": "gate-duel-in-the-ruins-infinity-3",
+   "place": "duel-in-the-ruins-infinity-3",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "boss": 0,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": 400,
+   "purpose": "De Ragnus in Duel in the Ruins (Infinity) (block 3): its own fight",
+   "source": "the mission's own boss gate (number 0, Portable 2 Infinity, map xf_sn_sr8001_00: [0.0, 0.0, 0.0] facing 0.0); template de-ragnus; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 16.4,
+   "atp_rate": 0.85,
+   "dfp_rate": 0.9,
+   "ata_rate": 4.1,
+   "evp_rate": 2.9,
+   "luck_rate": 1.35,
+   "exp_rate": 19.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 2,
+   "report_wait": 5.0,
+   "move_wait": 12.0,
+   "stats_source": "ParamDualHeadDragon.ynr as the full game ships it (AOTI 360 and the PC patch alike): HP 2000+180L, ATP 25+7L, DFP 20+2L, ATA 50+10L, EVP 50+7L, LUCK 60+L, EXP 2000+120L, as rates over enemy_levels at L 25-140 (added 2026-12-23). The beta's own file differs only in ATP 20+6L, LUCK 100+10L and EXP 6450. level = the mission's creature level + level_bonus. hit_ids as De Ragan's (its body, two necks and tail are parts of one boss). part_mode 2: both heads' motion lists play (823B4B50). report_wait: the offline server's 5 s (82915A90); move_wait: only for a game that stops reporting, since its moves of 0 s last until the boss is done",
+   "style": "dragon",
+   "form": 0,
+   "moves": "de-ragnus",
+   "arena": ""
+  },
+  {
+   "id": "gate-roar-of-flames-infinity-5",
+   "place": "roar-of-flames-infinity-5",
+   "pos": [
+    -256.305,
+    0.0,
+    -322.949
+   ],
+   "ry": 90.0,
+   "boss": 1,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": 100,
+   "purpose": "De Ragan in Roar of Flames (Infinity) (block 5): its own fight",
+   "source": "the mission's own boss gate (number 1, Portable 2 Infinity, map xf_sn_sf8001_00: [-256.305, 0.0, -322.949] facing 90.0); template de-ragan; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 20.0,
+   "atp_rate": 1.2,
+   "dfp_rate": 1.0,
+   "ata_rate": 1.0,
+   "evp_rate": 0.5,
+   "luck_rate": 1.0,
+   "exp_rate": 30.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 1,
+   "report_wait": 4.0,
+   "move_wait": 4.0,
+   "stats_source": "level = the mission's creature level + level_bonus (re-psupedia: De Ragan LV 20/30/40/60/105 at C/B/A/S/S2 = creatures 15/25/35/55/100 + 5); each stat = enemy_levels row x rate. Rates are estimates (re-psupedia was down; the beta's ParamParmDragon.ynr isn't decoded): hp 20x a creature's, exp 30x. hit_ids [first, last]: the creature numbers the game may name De Ragan by in a hit (0x400.., its 1105 names 0x402); the nest has no other creatures.",
+   "style": "dragon",
+   "form": 0,
+   "moves": "de-ragan",
+   "arena": ""
+  },
+  {
+   "id": "gate-festive-brawl-infinity-3",
+   "place": "festive-brawl-infinity-3",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 90.0,
+   "boss": 2,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": -1,
+   "purpose": "Infinity's boss 34 in Festive Brawl (Infinity) (block 3): played by onmagoug",
+   "source": "the mission's own boss gate (number 34, Portable 2 Infinity, map xf_sn_sn8028_00: [0.0, 0.0, 0.0] facing 90.0); template onmagoug; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 15.8,
+   "atp_rate": 1.3,
+   "dfp_rate": 1.75,
+   "ata_rate": 1.4,
+   "evp_rate": 1.05,
+   "luck_rate": 1.4,
+   "exp_rate": 20.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 0,
+   "report_wait": 4.0,
+   "move_wait": 6.0,
+   "stats_source": "ParamDaiGyaos.ynr record 1 (base + growth x level) as rates over enemy_levels; level = the mission's creature level + level_bonus. hit_ids as De Ragan's (slot 16: the gate's 1105 names the first)",
+   "style": "gyaos",
+   "form": 1,
+   "moves": "onmagoug",
+   "arena": ""
+  },
+  {
+   "id": "gate-grove-of-fanatics-infinity-3",
+   "place": "grove-of-fanatics-infinity-3",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "boss": 4,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": 300,
+   "purpose": "Adahna Degahna in Grove of Fanatics (Infinity) (block 3): its own fight",
+   "source": "the mission's own boss gate (number 4, Portable 2 Infinity, map xf_sn_sn8008_00: [0.0, 0.0, 0.0] facing 0.0); template adahna-degahna; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 10.8,
+   "atp_rate": 1.47,
+   "dfp_rate": 2.28,
+   "ata_rate": 1.86,
+   "evp_rate": 1.86,
+   "luck_rate": 0.6,
+   "exp_rate": 30.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 0,
+   "report_wait": 4.0,
+   "move_wait": 6.0,
+   "stats_source": "ParamServerAdahnaDegahna.ynr (the full game's): base + growth x level, exactly (param); the rates are what they come to at level 40. level = the mission's creature level + level_bonus. hit_ids as De Ragan's",
+   "style": "robot",
+   "form": 0,
+   "moves": "adahna-degahna",
+   "arena": "",
+   "param": {
+    "hp": [
+     1400,
+     120
+    ],
+    "atp": [
+     70,
+     12
+    ],
+    "dfp": [
+     60,
+     5
+    ],
+    "ata": [
+     20,
+     5
+    ],
+    "evp": [
+     20,
+     5
+    ],
+    "luck": [
+     20,
+     1
+    ],
+    "exp": [
+     5160,
+     0
+    ],
+    "element": 4,
+    "element_percent": [
+     5,
+     0
+    ]
+   },
+   "variant": 5
+  },
+  {
+   "id": "gate-demons-above-infinity-3",
+   "place": "demons-above-infinity-3",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "boss": 2,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": 200,
+   "purpose": "Onmagoug in Demons Above (Infinity) (block 3): its own fight",
+   "source": "the mission's own boss gate (number 2, Portable 2 Infinity, map xf_sn_sk8002_00: [0.0, 0.0, 0.0] facing 0.0); template onmagoug; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 15.8,
+   "atp_rate": 1.3,
+   "dfp_rate": 1.75,
+   "ata_rate": 1.4,
+   "evp_rate": 1.05,
+   "luck_rate": 1.4,
+   "exp_rate": 20.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 0,
+   "report_wait": 4.0,
+   "move_wait": 6.0,
+   "stats_source": "ParamDaiGyaos.ynr record 1 (base + growth x level) as rates over enemy_levels; level = the mission's creature level + level_bonus. hit_ids as De Ragan's (slot 16: the gate's 1105 names the first)",
+   "style": "gyaos",
+   "form": 1,
+   "moves": "onmagoug",
+   "arena": ""
+  },
+  {
+   "id": "gate-moonlight-beast-infinity-4",
+   "place": "moonlight-beast-infinity-4",
+   "pos": [
+    -190.0,
+    0.0,
+    120.0
+   ],
+   "ry": 0.0,
+   "boss": 10,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": 900,
+   "purpose": "Zoal Goug in Moonlight Beast (Infinity) (block 4): its own fight",
+   "source": "the mission's own boss gate (number 10, Portable 2 Infinity, map xf_sn_sk8001_00: [-190.0, 0.0, 120.0] facing 0.0); template zoal-goug; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 11.9,
+   "atp_rate": 1.24,
+   "dfp_rate": 1.5,
+   "ata_rate": 3.8,
+   "evp_rate": 1.95,
+   "luck_rate": 0.6,
+   "exp_rate": 34.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 1,
+   "report_wait": 4.0,
+   "move_wait": 6.0,
+   "stats_source": "ParamNewdaizDragon as the full game ships it (AOTI 360 and the PC patch alike): HP 800+150L, ATP 60+10L, DFP 10+4L, ATA 50+10L, EVP 30+5L, LUCK 20+L, EXP 1000+120L, as rates over enemy_levels at L 20-60. The beta's own file holds round placeholders (HP 10000+100L, every stat +10 a level, EXP 100), which are not used. level = the mission's creature level + level_bonus (the PC's quest 320300: creatures 15, arena 20). hit_ids as De Ragan's: its 11 parts (82008730: 7, 2, 2) count as De Ragan's do",
+   "style": "dragon",
+   "form": 0,
+   "moves": "zoal-goug",
+   "arena": "zoal-goug-form@sk8001"
+  },
+  {
+   "id": "gate-white-beast-infinity-3",
+   "place": "white-beast-infinity-3",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "boss": 0,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": -1,
+   "purpose": "Alterazgohg in White Beast (Infinity) (block 3): played by de-ragnus",
+   "source": "the mission's own boss gate (number 11, Portable 2 Infinity, map xf_sn_sn8015_00: [0.0, 0.0, 0.0] facing 0.0); template de-ragnus; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 12.7,
+   "atp_rate": 1.9,
+   "dfp_rate": 1.6,
+   "ata_rate": 4.1,
+   "evp_rate": 1.7,
+   "luck_rate": 0.9,
+   "exp_rate": 22.5,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 2,
+   "report_wait": 5.0,
+   "move_wait": 12.0,
+   "stats_source": "ParamDualHeadDragon.ynr as the full game ships it (AOTI 360 and the PC patch alike): HP 2000+180L, ATP 25+7L, DFP 20+2L, ATA 50+10L, EVP 50+7L, LUCK 60+L, EXP 2000+120L, as rates over enemy_levels at L 25-140 (added 2026-12-23). The beta's own file differs only in ATP 20+6L, LUCK 100+10L and EXP 6450. level = the mission's creature level + level_bonus. hit_ids as De Ragan's (its body, two necks and tail are parts of one boss). part_mode 2: both heads' motion lists play (823B4B50). report_wait: the offline server's 5 s (82915A90); move_wait: only for a game that stops reporting, since its moves of 0 s last until the boss is done",
+   "style": "dragon",
+   "form": 0,
+   "moves": "de-ragnus",
+   "arena": ""
+  },
+  {
+   "id": "gate-the-eastern-peril-infinity-3",
+   "place": "the-eastern-peril-infinity-3",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "boss": 2,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": 200,
+   "purpose": "Onmagoug in The Eastern Peril (Infinity) (block 3): its own fight",
+   "source": "the mission's own boss gate (number 2, Portable 2 Infinity, map xf_sn_si8001_00: [0.0, 0.0, 0.0] facing 0.0); template onmagoug; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 15.8,
+   "atp_rate": 1.3,
+   "dfp_rate": 1.75,
+   "ata_rate": 1.4,
+   "evp_rate": 1.05,
+   "luck_rate": 1.4,
+   "exp_rate": 20.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 0,
+   "report_wait": 4.0,
+   "move_wait": 6.0,
+   "stats_source": "ParamDaiGyaos.ynr record 1 (base + growth x level) as rates over enemy_levels; level = the mission's creature level + level_bonus. hit_ids as De Ragan's (slot 16: the gate's 1105 names the first)",
+   "style": "gyaos",
+   "form": 1,
+   "moves": "onmagoug",
+   "arena": ""
+  },
+  {
+   "id": "gate-woodland-raid-infinity-3",
+   "place": "woodland-raid-infinity-3",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "boss": 4,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": 300,
+   "purpose": "Adahna Degahna in Woodland Raid (Infinity) (block 3): its own fight",
+   "source": "the mission's own boss gate (number 4, Portable 2 Infinity, map xf_sn_sn8008_00: [0.0, 0.0, 0.0] facing 0.0); template adahna-degahna; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 10.8,
+   "atp_rate": 1.47,
+   "dfp_rate": 2.28,
+   "ata_rate": 1.86,
+   "evp_rate": 1.86,
+   "luck_rate": 0.6,
+   "exp_rate": 30.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 0,
+   "report_wait": 4.0,
+   "move_wait": 6.0,
+   "stats_source": "ParamServerAdahnaDegahna.ynr (the full game's): base + growth x level, exactly (param); the rates are what they come to at level 40. level = the mission's creature level + level_bonus. hit_ids as De Ragan's",
+   "style": "robot",
+   "form": 0,
+   "moves": "adahna-degahna",
+   "arena": "",
+   "param": {
+    "hp": [
+     1400,
+     120
+    ],
+    "atp": [
+     70,
+     12
+    ],
+    "dfp": [
+     60,
+     5
+    ],
+    "ata": [
+     20,
+     5
+    ],
+    "evp": [
+     20,
+     5
+    ],
+    "luck": [
+     20,
+     1
+    ],
+    "exp": [
+     5160,
+     0
+    ],
+    "element": 4,
+    "element_percent": [
+     5,
+     0
+    ]
+   },
+   "variant": 5
+  },
+  {
+   "id": "gate-price-of-knowledge-infinity-3",
+   "place": "price-of-knowledge-infinity-3",
+   "pos": [
+    -190.0,
+    0.0,
+    120.0
+   ],
+   "ry": 0.0,
+   "boss": 10,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": 900,
+   "purpose": "Zoal Goug in Price of Knowledge (Infinity) (block 3): its own fight",
+   "source": "the mission's own boss gate (number 10, Portable 2 Infinity, map xf_sn_sk8001_00: [-190.0, 0.0, 120.0] facing 0.0); template zoal-goug; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 11.9,
+   "atp_rate": 1.24,
+   "dfp_rate": 1.5,
+   "ata_rate": 3.8,
+   "evp_rate": 1.95,
+   "luck_rate": 0.6,
+   "exp_rate": 34.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 1,
+   "report_wait": 4.0,
+   "move_wait": 6.0,
+   "stats_source": "ParamNewdaizDragon as the full game ships it (AOTI 360 and the PC patch alike): HP 800+150L, ATP 60+10L, DFP 10+4L, ATA 50+10L, EVP 30+5L, LUCK 20+L, EXP 1000+120L, as rates over enemy_levels at L 20-60. The beta's own file holds round placeholders (HP 10000+100L, every stat +10 a level, EXP 100), which are not used. level = the mission's creature level + level_bonus (the PC's quest 320300: creatures 15, arena 20). hit_ids as De Ragan's: its 11 parts (82008730: 7, 2, 2) count as De Ragan's do",
+   "style": "dragon",
+   "form": 0,
+   "moves": "zoal-goug",
+   "arena": "zoal-goug-form@sk8001"
+  },
+  {
+   "id": "gate-phantom-fissure-infinity-4",
+   "place": "phantom-fissure-infinity-4",
+   "pos": [
+    0.26,
+    0.3,
+    30.09
+   ],
+   "ry": 180.0,
+   "boss": 1,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": -1,
+   "purpose": "Infinity's boss 26 in Phantom Fissure (Infinity) (block 4): played by de-ragan",
+   "source": "the mission's own boss gate (number 26, Portable 2 Infinity, map xf_sn_sn8016_00: [0.26, 0.0, 30.094] facing 180.0); template de-ragan; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 20.0,
+   "atp_rate": 1.2,
+   "dfp_rate": 1.0,
+   "ata_rate": 1.0,
+   "evp_rate": 0.5,
+   "luck_rate": 1.0,
+   "exp_rate": 30.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 1,
+   "report_wait": 4.0,
+   "move_wait": 4.0,
+   "stats_source": "level = the mission's creature level + level_bonus (re-psupedia: De Ragan LV 20/30/40/60/105 at C/B/A/S/S2 = creatures 15/25/35/55/100 + 5); each stat = enemy_levels row x rate. Rates are estimates (re-psupedia was down; the beta's ParamParmDragon.ynr isn't decoded): hp 20x a creature's, exp 30x. hit_ids [first, last]: the creature numbers the game may name De Ragan by in a hit (0x400.., its 1105 names 0x402); the nest has no other creatures.",
+   "style": "dragon",
+   "form": 0,
+   "moves": "de-ragan",
+   "arena": "de-ragan-form@sn8016"
+  },
+  {
+   "id": "gate-the-valley-s-guardian-infinity-4",
+   "place": "the-valley-s-guardian-infinity-4",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "boss": 4,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": -1,
+   "purpose": "Dol Vaveer in The Valley's Guardian (Infinity) (block 4): played by adahna-degahna",
+   "source": "the mission's own boss gate (number 23, Portable 2 Infinity, map xf_sn_sd8004_00: [0.0, 0.0, 0.0] facing 0.0); template adahna-degahna; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 16.0,
+   "atp_rate": 1.47,
+   "dfp_rate": 2.28,
+   "ata_rate": 1.86,
+   "evp_rate": 1.86,
+   "luck_rate": 0.6,
+   "exp_rate": 30.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 0,
+   "report_wait": 4.0,
+   "move_wait": 6.0,
+   "stats_source": "ParamServerAdahnaDegahna.ynr (the full game's): base + growth x level, exactly (param); the rates are what they come to at level 40. level = the mission's creature level + level_bonus. hit_ids as De Ragan's",
+   "style": "robot",
+   "form": 0,
+   "moves": "adahna-degahna",
+   "arena": "",
+   "variant": 5
+  },
+  {
+   "id": "gate-grotto-tempest-infinity-3",
+   "place": "grotto-tempest-infinity-3",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "boss": 5,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": -1,
+   "purpose": "Duga Dunga in Grotto Tempest (Infinity) (block 3): played by magas-maggahna",
+   "source": "the mission's own boss gate (number 19, Portable 2 Infinity, map xf_sn_sm8038_00: [0.0, -0.194, 0.0] facing 180.0); template magas-maggahna; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 20.0,
+   "atp_rate": 1.3,
+   "dfp_rate": 1.95,
+   "ata_rate": 1.25,
+   "evp_rate": 0.5,
+   "luck_rate": 0.8,
+   "exp_rate": 20.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 0,
+   "report_wait": 4.0,
+   "move_wait": 6.0,
+   "stats_source": "ParamServerMagasMaggahna.ynr in the beta's own su_boss_MagasMaggahna.nbl (record at 0x230, growth at 0x25C): base + growth x level, exactly (param); the rates are about what they come to over levels 25-125 and are not used. level = the mission's creature level + level_bonus. hit_ids as De Ragan's",
+   "style": "robot",
+   "form": 0,
+   "moves": "magas-maggahna",
+   "arena": "",
+   "variant": 2
+  },
+  {
+   "id": "gate-stolen-weapon-infinity-3",
+   "place": "stolen-weapon-infinity-3",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "boss": 5,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": 500,
+   "purpose": "Magas Maggahna in Stolen Weapon (Infinity) (block 3): its own fight",
+   "source": "the mission's own boss gate (number 5, Portable 2 Infinity, map xf_sn_sd8002_00: [0.0, 0.0, 0.0] facing 0.0); template magas-maggahna; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 15.5,
+   "atp_rate": 1.3,
+   "dfp_rate": 1.95,
+   "ata_rate": 1.25,
+   "evp_rate": 0.5,
+   "luck_rate": 0.8,
+   "exp_rate": 20.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 0,
+   "report_wait": 4.0,
+   "move_wait": 6.0,
+   "stats_source": "ParamServerMagasMaggahna.ynr in the beta's own su_boss_MagasMaggahna.nbl (record at 0x230, growth at 0x25C): base + growth x level, exactly (param); the rates are about what they come to over levels 25-125 and are not used. level = the mission's creature level + level_bonus. hit_ids as De Ragan's",
+   "style": "robot",
+   "form": 0,
+   "moves": "magas-maggahna",
+   "arena": "",
+   "param": {
+    "hp": [
+     1400,
+     180
+    ],
+    "atp": [
+     70,
+     10
+    ],
+    "dfp": [
+     60,
+     4
+    ],
+    "ata": [
+     20,
+     3
+    ],
+    "evp": [
+     20,
+     1
+    ],
+    "luck": [
+     20,
+     1
+    ],
+    "exp": [
+     7890,
+     0
+    ],
+    "element": 2,
+    "element_percent": [
+     5,
+     0
+    ]
+   },
+   "variant": 2
+  },
+  {
+   "id": "gate-desert-terror-infinity-3",
+   "place": "desert-terror-infinity-3",
+   "pos": [
+    0.0,
+    0.0,
+    4.983
+   ],
+   "ry": 0.0,
+   "boss": 3,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": 600,
+   "purpose": "Dimmagolus in Desert Terror (Infinity) (block 3): its own fight",
+   "source": "the mission's own boss gate (number 3, Portable 2 Infinity, map xf_sn_sd8003_00: [0.0, 0.0, 4.983] facing 0.0); template dimmagolus; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 19.9,
+   "atp_rate": 0.87,
+   "dfp_rate": 2.4,
+   "ata_rate": 1.4,
+   "evp_rate": 1.02,
+   "luck_rate": 1.6,
+   "exp_rate": 24.5,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 0,
+   "report_wait": 4.0,
+   "move_wait": 6.0,
+   "stats_source": "ParamSandGargoil.ynr (su_boss_gyaos_gargoil.nbl): its one record, base + growth x level, exactly (param); the rates are what they come to at L 56-80. AOTI 360's file differs in HP 3000 + 125 a level and EXP 8500 + 125 a level: put those in param to match it. level = the mission's creature level + level_bonus. hit_ids as De Ragan's (slot 16: the gate's 1105 names the first)",
+   "style": "gyaos",
+   "form": 0,
+   "moves": "dimmagolus",
+   "arena": "",
+   "param": {
+    "hp": [
+     3000,
+     220
+    ],
+    "atp": [
+     100,
+     6
+    ],
+    "dfp": [
+     90,
+     5
+    ],
+    "ata": [
+     43,
+     3
+    ],
+    "evp": [
+     43,
+     2
+    ],
+    "luck": [
+     100,
+     1
+    ],
+    "exp": [
+     11130,
+     0
+    ],
+    "element": 10,
+    "element_percent": [
+     5,
+     0
+    ]
+   }
+  },
+  {
+   "id": "gate-desert-goliath-infinity-3",
+   "place": "desert-goliath-infinity-3",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "boss": 5,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": 500,
+   "purpose": "Magas Maggahna in Desert Goliath (Infinity) (block 3): its own fight",
+   "source": "the mission's own boss gate (number 5, Portable 2 Infinity, map xf_sn_sd8002_00: [0.0, 0.0, 0.0] facing 0.0); template magas-maggahna; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 15.5,
+   "atp_rate": 1.3,
+   "dfp_rate": 1.95,
+   "ata_rate": 1.25,
+   "evp_rate": 0.5,
+   "luck_rate": 0.8,
+   "exp_rate": 20.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 0,
+   "report_wait": 4.0,
+   "move_wait": 6.0,
+   "stats_source": "ParamServerMagasMaggahna.ynr in the beta's own su_boss_MagasMaggahna.nbl (record at 0x230, growth at 0x25C): base + growth x level, exactly (param); the rates are about what they come to over levels 25-125 and are not used. level = the mission's creature level + level_bonus. hit_ids as De Ragan's",
+   "style": "robot",
+   "form": 0,
+   "moves": "magas-maggahna",
+   "arena": "",
+   "param": {
+    "hp": [
+     1400,
+     180
+    ],
+    "atp": [
+     70,
+     10
+    ],
+    "dfp": [
+     60,
+     4
+    ],
+    "ata": [
+     20,
+     3
+    ],
+    "evp": [
+     20,
+     1
+    ],
+    "luck": [
+     20,
+     1
+    ],
+    "exp": [
+     7890,
+     0
+    ],
+    "element": 2,
+    "element_percent": [
+     5,
+     0
+    ]
+   },
+   "variant": 2
+  },
+  {
+   "id": "gate-awoken-serpent-infinity-3",
+   "place": "awoken-serpent-infinity-3",
+   "pos": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "ry": 180.0,
+   "boss": 2,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": -1,
+   "purpose": "De Rol Le in Awoken Serpent (Infinity) (block 3): played by onmagoug",
+   "source": "the mission's own boss gate (number 12, Portable 2 Infinity, map xf_sn_sn8011_00: [200.0, 0.0, 0.0] facing 0.0); template onmagoug; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 15.8,
+   "atp_rate": 1.3,
+   "dfp_rate": 1.75,
+   "ata_rate": 1.4,
+   "evp_rate": 1.05,
+   "luck_rate": 1.4,
+   "exp_rate": 20.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 0,
+   "report_wait": 4.0,
+   "move_wait": 6.0,
+   "stats_source": "ParamDaiGyaos.ynr record 1 (base + growth x level) as rates over enemy_levels; level = the mission's creature level + level_bonus. hit_ids as De Ragan's (slot 16: the gate's 1105 names the first)",
+   "style": "gyaos",
+   "form": 1,
+   "moves": "onmagoug",
+   "arena": "onmagoug-f1@sn8011"
+  },
+  {
+   "id": "gate-polar-rumblings-infinity-4",
+   "place": "polar-rumblings-infinity-4",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "boss": 5,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": -1,
+   "purpose": "Duga Dunga in Polar Rumblings (Infinity) (block 4): played by magas-maggahna",
+   "source": "the mission's own boss gate (number 19, Portable 2 Infinity, map xf_sn_sm8038_00: [0.0, -0.194, 0.0] facing 180.0); template magas-maggahna; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 20.0,
+   "atp_rate": 1.3,
+   "dfp_rate": 1.95,
+   "ata_rate": 1.25,
+   "evp_rate": 0.5,
+   "luck_rate": 0.8,
+   "exp_rate": 20.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 0,
+   "report_wait": 4.0,
+   "move_wait": 6.0,
+   "stats_source": "ParamServerMagasMaggahna.ynr in the beta's own su_boss_MagasMaggahna.nbl (record at 0x230, growth at 0x25C): base + growth x level, exactly (param); the rates are about what they come to over levels 25-125 and are not used. level = the mission's creature level + level_bonus. hit_ids as De Ragan's",
+   "style": "robot",
+   "form": 0,
+   "moves": "magas-maggahna",
+   "arena": "",
+   "variant": 2
+  },
+  {
+   "id": "gate-flaming-horns-infinity-3",
+   "place": "flaming-horns-infinity-3",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "boss": 1,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": -1,
+   "purpose": "Bil De Golus in Flaming Horns (Infinity) (block 3): played by de-ragan",
+   "source": "the mission's own boss gate (number 13, Portable 2 Infinity, map xf_sn_sn8029_00: [0.0, 0.0, 0.0] facing 0.0); template de-ragan; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 20.0,
+   "atp_rate": 1.2,
+   "dfp_rate": 1.0,
+   "ata_rate": 1.0,
+   "evp_rate": 0.5,
+   "luck_rate": 1.0,
+   "exp_rate": 30.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 1,
+   "report_wait": 4.0,
+   "move_wait": 4.0,
+   "stats_source": "level = the mission's creature level + level_bonus (re-psupedia: De Ragan LV 20/30/40/60/105 at C/B/A/S/S2 = creatures 15/25/35/55/100 + 5); each stat = enemy_levels row x rate. Rates are estimates (re-psupedia was down; the beta's ParamParmDragon.ynr isn't decoded): hp 20x a creature's, exp 30x. hit_ids [first, last]: the creature numbers the game may name De Ragan by in a hit (0x400.., its 1105 names 0x402); the nest has no other creatures.",
+   "style": "dragon",
+   "form": 0,
+   "moves": "bil-de-golus",
+   "arena": "bil-de-golus-form@sn8029"
+  },
+  {
+   "id": "gate-forest-of-illusion-infinity-4",
+   "place": "forest-of-illusion-infinity-4",
+   "pos": [
+    0.0,
+    0.3,
+    0.0
+   ],
+   "ry": 180.0,
+   "boss": 1,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": -1,
+   "purpose": "Infinity's boss 26 in Forest of Illusion (Infinity) (block 4): played by de-ragan",
+   "source": "the mission's own boss gate (number 26, Portable 2 Infinity, map xf_sn_sn8016_00: [0.0, 0.0, 0.0] facing 180.0); template de-ragan; tools/boss_saved.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 20.0,
+   "atp_rate": 1.2,
+   "dfp_rate": 1.0,
+   "ata_rate": 1.0,
+   "evp_rate": 0.5,
+   "luck_rate": 1.0,
+   "exp_rate": 30.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 1,
+   "report_wait": 4.0,
+   "move_wait": 4.0,
+   "stats_source": "level = the mission's creature level + level_bonus (re-psupedia: De Ragan LV 20/30/40/60/105 at C/B/A/S/S2 = creatures 15/25/35/55/100 + 5); each stat = enemy_levels row x rate. Rates are estimates (re-psupedia was down; the beta's ParamParmDragon.ynr isn't decoded): hp 20x a creature's, exp 30x. hit_ids [first, last]: the creature numbers the game may name De Ragan by in a hit (0x400.., its 1105 names 0x402); the nest has no other creatures.",
+   "style": "dragon",
+   "form": 0,
+   "moves": "de-ragan",
+   "arena": "de-ragan-form@sn8016"
   }
  ]
 }

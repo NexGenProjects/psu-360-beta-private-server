@@ -19,7 +19,7 @@ namespace MissionImporter
             if (args.Length >= 5 && args[0] == "--import-missions") { Environment.Exit(PspiMissions.Run(args)); return; }      // Phantasy Star Portable 2 Infinity's missions (PspiMissions.cs)
             if (args.Length >= 4 && (args[0] == "--save-over" || args[0] == "--restore")) { Environment.Exit(SaveOver(args)); return; }
             if (args.Length >= 4 && (args[0] == "--export" || args[0] == "--import-check")) { Environment.Exit(FileCheck(args)); return; }
-            if (args.Length >= 2 && (args[0] == "--profile" || args[0] == "--pack" && args.Length >= 4 || args[0] == "--open-pack" && args.Length >= 3)) { Environment.Exit(Sharing.PackCommand.Run(args)); return; }      // mission packs to share (Sharing/, added 2026-12-22)
+            if (args.Length >= 2 && (args[0] == "--profile" || args[0] == "--pack" && args.Length >= 4 || (args[0] == "--pack-all" || args[0] == "--pack-set") && args.Length >= 3 || args[0] == "--open-pack" && args.Length >= 3)) { Environment.Exit(Sharing.PackCommand.Run(args)); return; }      // mission packs to share (Sharing/, added 2026-12-22)
             if (args.Length >= 1 && Sharing.ShareCommand.Handles(args[0])) { Environment.Exit(Sharing.ShareCommand.Run(args)); return; }      // mission sharing checks (Sharing/ShareCommand.cs, added 2026-12-22)
             if (args.Length >= 2 && args[0] == "--lobby-check") { Environment.Exit(LobbyCheck(args)); return; }
             if (args.Length >= 3 && args[0] == "--convert-model") { Environment.Exit(MainForm.ConvertModelCli(args)); return; }      // ModelSpots.cs (added 2026-12-22)
@@ -1379,6 +1379,7 @@ namespace MissionImporter
             using (var d = new OpenFileDialog { Title = "Import mission", Filter = "Mission files (*" + MissionFile.Extension + ")|*" + MissionFile.Extension + "|All files (*.*)|*.*" })
             {
                 if (d.ShowDialog(this) != DialogResult.OK) return;
+                if (ModelImport.Reads(d.FileName)) { ImportModel(d.FileName); return; }      // a 3D model picked here comes in as Import model does (added 2026-12-24)
                 Mission m; List<string> notes;
                 try { m = MissionFile.Import(d.FileName, dataDir, pspInstalled, out notes); }
                 catch (Exception e) { MessageBox.Show(this, "That file couldn't be read as a mission: " + e.Message, "Import mission"); return; }
@@ -1581,6 +1582,7 @@ namespace MissionImporter
             PushMissionUndo();
             var b = current.Blocks[i]; current.Blocks[i] = current.Blocks[j]; current.Blocks[j] = b;
             foreach (var p in current.Enemies.Cast<Placed>().Concat(current.Boxes).Concat(current.Doors)) p.Block = p.Block == i + 1 ? j + 1 : p.Block == j + 1 ? i + 1 : p.Block;
+            foreach (var p in current.Models) p.Block = p.Block == i + 1 ? j + 1 : p.Block == j + 1 ? i + 1 : p.Block;      // imported models go with their block (added 2026-12-24)
             RefreshBlocks();
             blocks.SelectedIndex = j;
         }
@@ -1594,6 +1596,7 @@ namespace MissionImporter
             current.Blocks.RemoveAt(i);
             current.Enemies.RemoveAll(p => p.Block == i + 1); current.Boxes.RemoveAll(p => p.Block == i + 1); current.Doors.RemoveAll(p => p.Block == i + 1);
             foreach (var p in current.Enemies.Cast<Placed>().Concat(current.Boxes).Concat(current.Doors)) if (p.Block > i + 1) p.Block--;
+            current.Models.RemoveAll(p => p.Block == i + 1); foreach (var p in current.Models) if (p.Block > i + 1) p.Block--;      // and its imported models (added 2026-12-24)
             RefreshBlocks();
             ShowBlock(Math.Min(i + 1, current.Blocks.Count));
         }
@@ -2021,6 +2024,7 @@ namespace MissionImporter
         {
             if (current == null) { Say("Pick a mission or press New mission first."); return; }
             Validate();                     // the box being typed in counts too
+            if (!ModelsReady()) return;      // imported models converted for the game (ModelSpots.cs, added 2026-12-24)
             foreach (var g in new[] { ranks, kinds, drops, rewards }) g.EndEdit();
             ReadKinds();
             var off = FloorNotes(false);

@@ -381,7 +381,7 @@ def saved_missions(T, mg, db, saved, only, names, aoti, enemies, lv, notes, left
         order = sorted(maps)
         afiles, last = {}, None
         for bn in order:
-            m = re.match(r'xf_[a-z]+_([a-z]{2})(\d{4})', maps[bn])
+            m = re.match(r'([a-z]{2})(\d{4})', PM.OM.own_code(maps[bn]))
             af = area_file(Q.AREAS.index(m.group(1)), int(m.group(2))) if m and m.group(1) in Q.AREAS else None
             last = afiles[bn] = af if af is not None else last          # a boss arena keeps the last area's list
         first = next((afiles[bn] for bn in order if afiles[bn] is not None), None)
@@ -529,7 +529,7 @@ def main():
             last_area = None
             afiles = []
             for bn, b in enumerate(src['blocks'], 1):
-                code = b['map'][6:12]
+                code = PM.OM.own_code(b['map'])      # the online game's number, whatever its file's here (2026-12-24)
                 area, mapnum = Q.AREAS.index(code[:2]), int(code[2:])
                 af = area_file(area, mapnum)
                 afiles.append(af)
@@ -538,7 +538,7 @@ def main():
                     afiles[i] = last_area if last_area is not None else next((x for x in afiles[i:] if x is not None), None)
                 last_area = afiles[i]
             for bn, b in enumerate(src['blocks'], 1):
-                code = b['map'][6:12]
+                code = PM.OM.own_code(b['map'])
                 md5 = sources.get(code)
                 if md5 not in packs:
                     packs[md5] = PM.read_pack(os.path.join(data, md5), lv)[3] if md5 else {}

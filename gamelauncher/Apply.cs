@@ -29,6 +29,7 @@ namespace GameLauncher
             GamePatch(store, notes);
             Controller(store, notes);
             MapCopies(notes);
+            Songs(notes);
             CelShading(store, notes);
             GameFiles(store, notes, emulatorRunning);
             return notes;
@@ -141,12 +142,33 @@ namespace GameLauncher
         /// Runs the DLC Importer's map merges (dlc_import.json map_merges) on the game's content folder, hidden, up to two minutes; true when it
         /// wrote dst. A copy is remembered in dst + ".from" (the source's name and gen.py's stamp of its dlc_import.json map_merges rows), so a changed source or merge row makes it again. Added 2026-12-21.
         /// </summary>
-        static bool Merge(string importer, string content, string dst)
+        static bool Merge(string importer, string content, string dst) => Import(importer, content, dst, "pspi", "--map-merges");
+
+        /// <summary>
+        /// Songs from the player's own PSP disc (sheets/dlc_import.json songs, e.g. Clad 6's), made in DATA by the DLC Importer's --songs when one is
+        /// missing (about 20 seconds, once). Without the importer or the disc the place is silent. Added 2026-12-24.
+        /// </summary>
+        static void Songs(List<string> notes)
+        {
+            string xex = Paths.FindGame();
+            if (xex == null) return;
+            string content = Path.GetDirectoryName(xex), importer = Path.Combine(Paths.GameDir, "dev", "DLC Importer.exe");
+            foreach (var s in LauncherSettings.Songs)
+            {
+                string dst = Path.Combine(content, "DATA", s[0]);
+                if (File.Exists(dst)) continue;
+                if (File.Exists(importer) && Import(importer, content, dst, s[1], "--songs")) notes.Add("Made the song " + s[0] + " from your own disc with the DLC Importer.");
+                else notes.Add("The song " + s[0] + " isn't in the game's files and couldn't be made (it needs dev\\DLC Importer.exe and the disc in its folder), so its place is silent.");
+            }
+        }
+
+        /// <summary>Runs one step of the DLC Importer, hidden, up to two minutes; true when it wrote dst.</summary>
+        static bool Import(string importer, string content, string dst, string source, string step)
         {
             try
             {
                 var start = DateTime.UtcNow.AddSeconds(-2);
-                var psi = new System.Diagnostics.ProcessStartInfo(importer, "pspi \"" + content + "\" --map-merges")
+                var psi = new System.Diagnostics.ProcessStartInfo(importer, source + " \"" + content + "\" " + step)
                 {
                     UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardInput = true,
                     WorkingDirectory = Path.GetDirectoryName(importer)

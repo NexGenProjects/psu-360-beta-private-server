@@ -29,10 +29,12 @@ namespace MissionImporter.Sharing
     /// </summary>
     public static class MissionPack
     {
-        public const int Version = 2;
+        public const int Version = 2, SetVersion = 3;      // 3: many missions in one pack (MissionSet)
+        /// <summary>The files a pack may hold, and no other: the mission or a set's parts, the picture, the models.</summary>
+        public const string EntryNames = @"^(mission\.json|missions/[1-9][0-9]{0,2}\.json|map\.jpg|models/[0-9a-f]{64}\.[a-z0-9]{1,8})$";
         static readonly byte[] Magic = Encoding.ASCII.GetBytes("PSUMPACK");
-        const long MaxPack = 64L << 20, MaxEntry = 32L << 20, MaxManifest = 1 << 20;
-        const int MaxEntries = 256;
+        const long MaxPack = 64L << 20, MaxEntry = 32L << 20, MaxManifest = 1 << 20, MaxAll = 512L << 20;
+        const int MaxEntries = 256, MaxSetMaps = 3000;
         static readonly JavaScriptSerializer js = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
 
         public sealed class Creator { public string name { get; set; } public string xuid { get; set; } public string key { get; set; } public string fingerprint { get; set; } }
@@ -51,6 +53,8 @@ namespace MissionImporter.Sharing
             /// <summary>What it uses that isn't in the pack (Needs.cs, added 2026-12-24): enemies by their id, music by its file.</summary>
             public List<string> enemies { get; set; } = new List<string>();
             public List<string> music { get; set; } = new List<string>();
+            /// <summary>A set only (MissionSet): the names of the missions in it; null for a single mission.</summary>
+            public List<string> missions { get; set; }
             public Creator creator { get; set; }
             public List<Entry> entries { get; set; } = new List<Entry>();
         }
@@ -98,56 +102,61 @@ namespace MissionImporter.Sharing
         public static string Write(Mission m, string path, string data, Dictionary<string, PspMaps.Installed> psp, string tool, byte[] image, XeniaProfile profile)
         {
             if (profile == null) throw new InvalidOperationException(Trust.NoProfile);
-            var files = new List<(string Name, byte[] Bytes)>();
-            // the mission file as Export writes it, each model's package path made relative to the pack
+            var models = new Dictionary<string, (string InPack, byte[] Bytes)>(StringComparer.OrdinalIgnoreCase);
+            var c = ContentOf(m, data, psp, tool, models);
+            var files = new List<(string Name, byte[] Bytes)> { ("mission.json", new UTF8Encoding(false).GetBytes(js.Serialize(c))) };
+            if (image != null) files.Add(("map.jpg", image));
+            foreach (var x in models.Values.GroupBy(x => x.InPack)) files.Add((x.Key, x.First().Bytes));
+            var man = new Manifest { tool = tool, name = m.Name, location = m.Location, maxRank = m.MaxRank, blocks = m.Blocks.Count, maps = c.maps };
+            Needs.Note(m, man);
+            return Sign(man, files, path, profile);
+        }
+
+        /// <summary>The mission file as Export writes it, each model's package path made relative to the pack; models: the packages met so far.</summary>
+        internal static MissionFile.Content ContentOf(Mission m, string data, Dictionary<string, PspMaps.Installed> psp, string tool, Dictionary<string, (string InPack, byte[] Bytes)> models)
+        {
             string tmp = Path.GetTempFileName();
-            byte[] mission;
             try
             {
                 MissionFile.Export(m, tmp, data, psp, tool);
                 var c = js.Deserialize<MissionFile.Content>(File.ReadAllText(tmp));
-                var models = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
                 foreach (var s in c.mission.Models ?? new List<ModelSpot>())
                 {
                     if (string.IsNullOrEmpty(s.Package) || !File.Exists(s.Package))
                         throw new InvalidOperationException("The model " + s.Id + " isn't converted yet: use Convert to low poly first (a pack carries the game's low-poly files, not the model it came from).");
-                    if (!models.TryGetValue(s.Package, out string inPack))
+                    if (!models.TryGetValue(s.Package, out var had))
                     {
                         byte[] b = File.ReadAllBytes(s.Package);
-                        inPack = "models/" + Sha256(b) + Path.GetExtension(s.Package).ToLowerInvariant();
-                        models[s.Package] = inPack;
-                        if (!files.Any(f => f.Name == inPack)) files.Add((inPack, b));
+                        models[s.Package] = had = ("models/" + Sha256(b) + Path.GetExtension(s.Package).ToLowerInvariant(), b);
                     }
-                    s.Package = inPack;
+                    s.Package = had.InPack;
                     s.Source = Path.GetFileName(s.Source ?? "");      // where it was on the maker's PC is not shared
                 }
-                mission = new UTF8Encoding(false).GetBytes(js.Serialize(c));
-                files.Insert(0, ("mission.json", mission));
-                if (image != null) files.Insert(1, ("map.jpg", image));
-                var k = CreatorKey.For(profile);
-                byte[] pub = CreatorKey.PublicBlob(k);
-                var man = new Manifest
-                {
-                    created = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ"), tool = tool, name = m.Name, location = m.Location, maxRank = m.MaxRank,
-                    blocks = m.Blocks.Count, maps = c.maps,
-                    creator = new Creator { name = profile.Gamertag, xuid = profile.Xuid, key = Convert.ToBase64String(pub), fingerprint = CreatorKey.Fingerprint(pub) },
-                };
-                Needs.Note(m, man);
-                var packed = files.Select(f => Deflate(f.Bytes)).ToList();
-                for (int i = 0; i < files.Count; i++)
-                    man.entries.Add(new Entry { name = files[i].Name, sha256 = Sha256(files[i].Bytes), size = files[i].Bytes.Length, packed = packed[i].Length });
-                byte[] mb = new UTF8Encoding(false).GetBytes(js.Serialize(man));
-                byte[] sig = CreatorKey.Sign(k, mb);
-                using (var o = new BinaryWriter(File.Create(path)))
-                {
-                    o.Write(Magic); o.Write((ushort)Version); o.Write((ushort)0);
-                    o.Write(mb.Length); o.Write(mb); o.Write(sig.Length); o.Write(sig);
-                    foreach (var p in packed) o.Write(p);
-                }
-                Trust.Note(profile.Gamertag, profile.Xuid, man.creator.fingerprint, mine: true);
-                return Sha256(mb);
+                return c;
             }
             finally { try { File.Delete(tmp); } catch { } }
+        }
+
+        /// <summary>Writes the pack: the manifest completed with its time, creator and entries, signed, then the entries. Returns its id.</summary>
+        internal static string Sign(Manifest man, List<(string Name, byte[] Bytes)> files, string path, XeniaProfile profile)
+        {
+            var k = CreatorKey.For(profile);
+            byte[] pub = CreatorKey.PublicBlob(k);
+            man.created = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ");
+            man.creator = new Creator { name = profile.Gamertag, xuid = profile.Xuid, key = Convert.ToBase64String(pub), fingerprint = CreatorKey.Fingerprint(pub) };
+            var packed = files.Select(f => Deflate(f.Bytes)).ToList();
+            for (int i = 0; i < files.Count; i++)
+                man.entries.Add(new Entry { name = files[i].Name, sha256 = Sha256(files[i].Bytes), size = files[i].Bytes.Length, packed = packed[i].Length });
+            byte[] mb = new UTF8Encoding(false).GetBytes(js.Serialize(man));
+            byte[] sig = CreatorKey.Sign(k, mb);
+            using (var o = new BinaryWriter(File.Create(path)))
+            {
+                o.Write(Magic); o.Write((ushort)man.version); o.Write((ushort)0);
+                o.Write(mb.Length); o.Write(mb); o.Write(sig.Length); o.Write(sig);
+                foreach (var p in packed) o.Write(p);
+            }
+            Trust.Note(profile.Gamertag, profile.Xuid, man.creator.fingerprint, mine: true);
+            return Sha256(mb);
         }
 
         /// <summary>Reads and checks a pack; throws, in plain words, when it is not whole, not signed by the key it names, or too big.</summary>
@@ -159,7 +168,7 @@ namespace MissionImporter.Sharing
             {
                 if (!r.ReadBytes(8).SequenceEqual(Magic)) throw new InvalidDataException("this isn't a mission pack");
                 int ver = r.ReadUInt16(); r.ReadUInt16();
-                if (ver > Version) throw new InvalidDataException("this pack was made by a newer Level Editor");
+                if (ver > SetVersion) throw new InvalidDataException("this pack was made by a newer Level Editor");
                 int ml = r.ReadInt32();
                 if (ml <= 0 || ml > MaxManifest) throw new InvalidDataException("this pack's manifest is damaged");
                 byte[] mb = r.ReadBytes(ml);
@@ -171,19 +180,21 @@ namespace MissionImporter.Sharing
                 byte[] pub = Convert.FromBase64String(man.creator.key ?? "");
                 if (CreatorKey.Fingerprint(pub) != man.creator.fingerprint) throw new InvalidDataException("this pack's key is not the one its fingerprint names");
                 if (!CreatorKey.Verify(pub, mb, sig)) throw new InvalidDataException("this pack's signature does not match: it was changed after " + man.creator.name + " signed it");
-                if ((man.enemies?.Count ?? 0) > 1000 || (man.music?.Count ?? 0) > 200 || (man.maps?.Count ?? 0) > 500) throw new InvalidDataException("this pack's manifest is damaged");
+                if ((man.enemies?.Count ?? 0) > 1000 || (man.music?.Count ?? 0) > 200 || (man.maps?.Count ?? 0) > (MissionSet.Is(man) ? MaxSetMaps : 500) || (man.missions?.Count ?? 0) > MaxSetMaps) throw new InvalidDataException("this pack's manifest is damaged");
                 if (man.entries.Count > MaxEntries) throw new InvalidDataException("this pack has too many files");
                 var o = new Opened { Manifest = man, Id = Sha256(mb), Status = Trust.Of(man.creator.name, man.creator.fingerprint) };
+                long all = 0;
                 foreach (var e in man.entries)
                 {
-                    if (!Regex.IsMatch(e.name ?? "", @"^(mission\.json|map\.jpg|models/[0-9a-f]{64}\.[a-z0-9]{1,8})$")) throw new InvalidDataException("this pack holds a file it may not: " + e.name);
+                    if ((all += Math.Max(0, e.size)) > MaxAll) throw new InvalidDataException("this pack is too big when it is unpacked");
+                    if (!Regex.IsMatch(e.name ?? "", EntryNames)) throw new InvalidDataException("this pack holds a file it may not: " + e.name);
                     if (e.size < 0 || e.size > MaxEntry || e.packed < 0 || e.packed > MaxEntry) throw new InvalidDataException("a file in this pack is too big: " + e.name);
                     byte[] b = Inflate(r.ReadBytes((int)e.packed), e.size);
                     if (Sha256(b) != e.sha256) throw new InvalidDataException("a file in this pack was changed: " + e.name);
                     o.Files[e.name] = b;
                 }
                 if (r.BaseStream.Position != r.BaseStream.Length) throw new InvalidDataException("this pack has bytes its manifest does not name");
-                if (!o.Files.ContainsKey("mission.json")) throw new InvalidDataException("this pack has no mission in it");
+                if (MissionSet.Is(man) ? !o.Files.ContainsKey("missions/1.json") : !o.Files.ContainsKey("mission.json")) throw new InvalidDataException("this pack has no mission in it");
                 return o;
             }
         }
@@ -197,15 +208,10 @@ namespace MissionImporter.Sharing
         {
             var o = Open(path);
             if (o.Status == Trust.Status.Blocked) throw new InvalidOperationException("you blocked this pack's creator (" + o.Manifest.creator.name + ")");
-            if (!lookOnly) Directory.CreateDirectory(ModelFolder);
-            foreach (var kv in o.Files.Where(f => !lookOnly && f.Key.StartsWith("models/")))
-            {
-                string to = Path.Combine(ModelFolder, kv.Key.Substring(7));
-                if (!File.Exists(to)) File.WriteAllBytes(to, kv.Value);
-            }
+            if (MissionSet.Is(o.Manifest)) throw new InvalidOperationException("this pack holds " + o.Manifest.missions.Count + " missions: use Get & set up in Mission Explorer Online");
+            KeepModels(o, lookOnly);
             var c = js.Deserialize<MissionFile.Content>(Encoding.UTF8.GetString(o.Files["mission.json"]));
-            foreach (var s in c.mission?.Models ?? new List<ModelSpot>())
-                if (!string.IsNullOrEmpty(s.Package) && s.Package.StartsWith("models/")) s.Package = Path.Combine(ModelFolder, s.Package.Substring(7));
+            PlaceModels(c);
             string tmp = Path.GetTempFileName();
             try
             {
@@ -216,6 +222,23 @@ namespace MissionImporter.Sharing
                 return m;
             }
             finally { try { File.Delete(tmp); } catch { } }
+        }
+
+        internal static void KeepModels(Opened o, bool lookOnly)
+        {
+            if (lookOnly) return;
+            Directory.CreateDirectory(ModelFolder);
+            foreach (var kv in o.Files.Where(f => f.Key.StartsWith("models/")))
+            {
+                string to = Path.Combine(ModelFolder, kv.Key.Substring(7));
+                if (!File.Exists(to)) File.WriteAllBytes(to, kv.Value);
+            }
+        }
+
+        internal static void PlaceModels(MissionFile.Content c)
+        {
+            foreach (var s in c.mission?.Models ?? new List<ModelSpot>())
+                if (!string.IsNullOrEmpty(s.Package) && s.Package.StartsWith("models/")) s.Package = Path.Combine(ModelFolder, s.Package.Substring(7));
         }
     }
 }

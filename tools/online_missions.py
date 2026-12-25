@@ -42,9 +42,34 @@ LEAVE = {'quest': 2147483646, 'zone': 2, 'map': 4, 'n': 6}        # back to the 
 # (Mad Creatures' first route, 1010000-1010004 on sf0101-0103, is the beta's own: sheets/missions.json mad-creatures-*, counter 2)
 ONLINE = [(1060200, 'Illusionary Shaft'), (1010010, 'Mad Creatures (2nd route)'), (1010020, 'Mad Creatures 2'),
           (1015000, 'Scarred Planet (1st route)'), (1015010, 'Scarred Planet'), (1015020, 'Scarred Planet (3rd route)')]
+# A map of the online game's whose number a Portable or Portable 2 Infinity map already has in the game's folders is there under a number of its own:
+# sheets/dlc_import.json "renumber" of its source (added 2026-12-24: Beach Bum Beast, Snowcap Screamer and Illusionary Shaft (Online) played on the
+# PSP's maps of the same numbers). own_code goes back, for what is known by the online game's number (the music).
+NUMBERS = {a: b for s in json.load(open(os.path.join(HERE, '..', 'sheets', 'dlc_import.json'), encoding='utf-8'))['sources'] for a, b in s.get('renumber', {}).items()}
+OWN = {b: a for a, b in NUMBERS.items()}
 RANKS = ['C', 'B', 'A', 'S', 'S2']
 SW_MAPS = [102, 103, 121, 112]
 SRC = "request 2026-12-22 'we want the online ones to be playable'; the 2010 fan server's %s; tools/online_missions.py"
+
+
+def psp_maps():
+    """The names of the maps in the game's folders that are a PSP game's (the DLC Importer's lists): never an online quest's map, whatever their number."""
+    out = set()
+    for d in ('DLC-PSP', 'DLC-PSPI'):
+        p = os.path.join(GAME_DATA, d, 'maps.json')
+        if os.path.exists(p):
+            out |= {m['name'] for m in json.load(open(p, encoding='utf-8-sig'))['maps']}
+    return out
+
+
+def game_file(code):
+    """The file name (no .nbl) an online quest's map has in the game's folders."""
+    return 'xf_sn_%s_00' % NUMBERS.get(code, code)
+
+
+def own_code(map_file):
+    """The online game's own code of a block's map file: xf_sn_sn9010_00 -> sn8010."""
+    return OWN.get(map_file[6:12], map_file[6:12])
 
 
 def variant(b):
@@ -99,6 +124,7 @@ def record(qid, name, q, layout_of, zone_layout=None):
     real = [(z['zone'], m) for z in q['zones'] for m in z['maps']]
     area = {z['zone']: z for z in q['zones']}
     order, exits, branch = Q.block_order(q, set(real))
+    psp = psp_maps()
     allb = order + [b for b in real if b not in order]
     blocks, missing, sources = [], [], []
     for i, (z, mp) in enumerate(allb):
@@ -115,8 +141,8 @@ def record(qid, name, q, layout_of, zone_layout=None):
         src, v, donor = lay
         sources.append((code, mp, src, donor))
         b = collections.OrderedDict(block=i + 1, reached_by_warps=i < len(order), zone=z, map=mp, area=area[z]['area'], area_code=code, title=None)
-        f = 'xf_sn_%s%04d_00' % (code, mp)
-        folder = next((s for s in ('Scene', 'Scene2') if os.path.exists(os.path.join(GAME_DATA, s, f + '.nbl'))), None)
+        f = game_file('%s%04d' % (code, mp))
+        folder = None if f in psp else next((s for s in ('Scene', 'Scene2') if os.path.exists(os.path.join(GAME_DATA, s, f + '.nbl'))), None)
         if folder:
             b.update(map_file=f + '.nbl', installed_as=f, folder=folder, in_beta=folder == 'Scene')
         b['exits'] = []
@@ -206,7 +232,7 @@ def mission(rec, ranks, title, orders, clear, notes, stand_in, by_pack):
     # call, gets its own gates (added 2026-12-23)
     gates = G.real_bosses(rec['blocks'], blocks, 'psu', notes, title)
     for blk in blocks:
-        blk['music'] = FM.music_of(blk['map'][6:12])
+        blk['music'] = FM.music_of(own_code(blk['map']))
         blk.setdefault('keys', []); blk.setdefault('fences', [])
     m = collections.OrderedDict([('name', title), ('location', rec['location']), ('orders', orders[:200] or 'Clear the area.'), ('clearText', clear[:60]),
                                  ('maxRank', ranks[-1]['rank']), ('ranks', ranks),

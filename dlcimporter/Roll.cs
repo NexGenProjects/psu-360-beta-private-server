@@ -272,6 +272,10 @@ namespace NpcViewer
             (new[] { "pm00M_pl_nm_dummy.ynm" }, NameM + ".nom", "pm00M_pl_nm_00_mv_step_f.ynm", 0f),
             (new[] { "pm00M_pl_nm_00_guard.ynm" }, "en_nm_hg_mv_roll_l.ynm", "pm00M_pl_nm_00_mv_step_l.ynm", 0.63f),
             (new[] { "pm00W_pl_nm_00_guard.ynm" }, "en_nm_hg_mv_roll_r.ynm", "pm00M_pl_nm_00_mv_step_r.ynm", 0.63f),
+            // added 2026-12-24: the same people's back roll (the Rogues' own; byte for byte su_en_handgun_share.nbl's) and forward roll, in the two far-away walk files no
+            // table names and no code asks for (827463D0's list only loads them)
+            (new[] { "pl_lod_walk.ynm" }, "en_nm_hg_mv_roll_b.ynm", "pm00M_pl_nm_00_mv_step_b.ynm", 0.63f),
+            (new[] { "pl_lod_wait.ynm" }, "en_nm_hg_mv_roll_f.ynm", "pm00M_pl_nm_00_mv_step_f.ynm", 0.63f),
         };
 
         /// <summary>Slot -> the motion it names, in both common tables (M and W) for OwnMoves: 18 forward, 19 left, 15 right (the roll check's
@@ -279,6 +283,7 @@ namespace NpcViewer
         static readonly (int Slot, string Motion, float Blend)[] OwnSlots =
         {
             (18, "pm00M_pl_nm_dummy", 2f), (19, "pm00M_pl_nm_00_guard", 2f), (15, "pm00W_pl_nm_00_guard", 2f),
+            (39, "pl_lod_walk", 2f), (38, "pl_lod_wait", 2f),      // back, the Rogues' forward (added 2026-12-24); 36-39 are dummies nothing plays
             (10, "pm00W_pl_nm_dummy", 6f), (14, "pm00W_pl_nm_dummy", 6f), (34, "pm00W_pl_nm_dummy", 6f), (35, "pm00W_pl_nm_dummy", 6f),
         };
 
@@ -293,7 +298,7 @@ namespace NpcViewer
                 {
                     int o = first + 0x40 * slot;
                     string was = Encoding.ASCII.GetString(m.Body, o + 24, 0x28).Split('\0')[0];
-                    if (!was.EndsWith("dummy") && !was.EndsWith("_guard")) throw new Exception(tbl + " slot " + slot + " holds " + was + ", not a dummy or guard row: left alone");
+                    if (!was.EndsWith("dummy") && !was.EndsWith("_guard") && !was.StartsWith("pl_lod_")) throw new Exception(tbl + " slot " + slot + " holds " + was + ", not a dummy or guard row: left alone");
                     Be(m.Body, o, Hash(motion));
                     foreach (var (k, v) in new[] { (4, -1f), (8, -1f), (12, 1f), (16, blend) }) Be(m.Body, o + k, BitConverter.ToUInt32(BitConverter.GetBytes(v), 0));
                     m.Body[o + 20] = 0x01; m.Body[o + 21] = 0xFF; m.Body[o + 22] = 0; m.Body[o + 23] = 0;
@@ -368,7 +373,7 @@ namespace NpcViewer
                 var tb = Nbl.Read(all, om.Length, key, false); var ta = Nbl.Read(d, m.End, key, false);
                 if (!tb.Files.Select(x => x.Name).SequenceEqual(ta.Files.Select(x => x.Name)) || !tb.Body.SequenceEqual(ta.Body)) throw new Exception("read back: the pictures differ");
             }
-            said = "PSPI's rolls in place of " + string.Join(", ", placed.Keys) + (tables.Count > 0 ? "; slots 18, 19, 15 of " + string.Join(", ", tables) : "") + " (" + d.Length + " -> " + all.Length + " bytes, keyed and compressed)";
+            said = "PSPI's rolls in place of " + string.Join(", ", placed.Keys) + (tables.Count > 0 ? "; slots 18, 19, 15, 39, 38 of " + string.Join(", ", tables) : "") + " (" + d.Length + " -> " + all.Length + " bytes, keyed and compressed)";
             return all;
         }
 

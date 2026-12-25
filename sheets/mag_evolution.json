@@ -682,6 +682,12 @@
     "worn": true
    },
    {
+    "item": "01060500",
+    "name": "Dual Durandal",
+    "count": 1,
+    "worn": false
+   },
+   {
     "item": "03010000",
     "name": "Monomate",
     "count": 20,
@@ -710,6 +716,19 @@
       "worn": true
      },
      {
+      "item": "01060500",
+      "name": "Dual Durandal",
+      "count": 1,
+      "worn": false
+     },
+     {
+      "item": "01190201",
+      "name": "Batnara",
+      "count": 1,
+      "worn": false,
+      "links": "290e000000000000"
+     },
+     {
       "item": "03010000",
       "name": "Monomate",
       "count": 20,
@@ -725,10 +744,23 @@
     "build": 40,
     "kit": [
      {
-      "item": "010B0601",
-      "name": "Misaki",
+      "item": "010B0701",
+      "name": "Ga-Misaki",
       "count": 1,
       "worn": true
+     },
+     {
+      "item": "01070601",
+      "name": "Shintsuki-zashi",
+      "count": 1,
+      "worn": false
+     },
+     {
+      "item": "01190201",
+      "name": "Batnara",
+      "count": 1,
+      "worn": false,
+      "links": "290e000000000000"
      },
      {
       "item": "03010000",
@@ -752,6 +784,19 @@
       "worn": true
      },
      {
+      "item": "010E0600",
+      "name": "Assasin",
+      "count": 1,
+      "worn": false
+     },
+     {
+      "item": "01190301",
+      "name": "Septara",
+      "count": 1,
+      "worn": false,
+      "links": "290e000000000000"
+     },
+     {
       "item": "03010000",
       "name": "Monomate",
       "count": 20,
@@ -767,10 +812,23 @@
     "build": 40,
     "kit": [
      {
-      "item": "010F0502",
-      "name": "Shigga Stam",
+      "item": "010F0602",
+      "name": "Shigga Boma",
       "count": 1,
       "worn": true
+     },
+     {
+      "item": "01130500",
+      "name": "Dual Railgun",
+      "count": 1,
+      "worn": false
+     },
+     {
+      "item": "01190401",
+      "name": "Canara",
+      "count": 1,
+      "worn": false,
+      "links": "290e000000000000"
      },
      {
       "item": "03010000",
@@ -788,11 +846,11 @@
     "build": 40,
     "kit": [
      {
-      "item": "01180501",
-      "name": "Tomoirod",
+      "item": "01180601",
+      "name": "Granarod",
       "count": 1,
       "worn": true,
-      "links": "011c2a1c0e1c341c"
+      "links": "01180218041d290e"
      }
     ]
    },
@@ -804,10 +862,23 @@
     "build": 17,
     "kit": [
      {
-      "item": "01010500",
-      "name": "Ascalon",
+      "item": "01010400",
+      "name": "Calibur",
       "count": 1,
       "worn": true
+     },
+     {
+      "item": "01060600",
+      "name": "Death Dancer",
+      "count": 1,
+      "worn": false
+     },
+     {
+      "item": "01190201",
+      "name": "Batnara",
+      "count": 1,
+      "worn": false,
+      "links": "290e000000000000"
      },
      {
       "item": "03010000",
@@ -825,10 +896,23 @@
     "build": 17,
     "kit": [
      {
-      "item": "01090600",
-      "name": "Jitseen",
+      "item": "01090700",
+      "name": "Rapier",
       "count": 1,
       "worn": true
+     },
+     {
+      "item": "01010600",
+      "name": "Hanzo",
+      "count": 1,
+      "worn": false
+     },
+     {
+      "item": "01190201",
+      "name": "Batnara",
+      "count": 1,
+      "worn": false,
+      "links": "290e000000000000"
      },
      {
       "item": "03010000",
@@ -846,10 +930,23 @@
     "build": 17,
     "kit": [
      {
-      "item": "010A0601",
-      "name": "Asami-zashi",
+      "item": "010A0901",
+      "name": "Deva-zashi",
       "count": 1,
       "worn": true
+     },
+     {
+      "item": "010A0501",
+      "name": "Sava-zashi",
+      "count": 1,
+      "worn": false
+     },
+     {
+      "item": "01190301",
+      "name": "Septara",
+      "count": 1,
+      "worn": false,
+      "links": "290e000000000000"
      },
      {
       "item": "03010000",
@@ -873,6 +970,13 @@
       "worn": true
      },
      {
+      "item": "01190201",
+      "name": "Batnara",
+      "count": 1,
+      "worn": false,
+      "links": "290e000000000000"
+     },
+     {
       "item": "03010000",
       "name": "Monomate",
       "count": 20,
@@ -888,10 +992,23 @@
     "build": 40,
     "kit": [
      {
-      "item": "010B0701",
-      "name": "Ga-Misaki",
+      "item": "010B0801",
+      "name": "Giza-Misaki",
       "count": 1,
       "worn": true
+     },
+     {
+      "item": "01080701",
+      "name": "Mijin-Misaki",
+      "count": 1,
+      "worn": false
+     },
+     {
+      "item": "01190201",
+      "name": "Batnara",
+      "count": 1,
+      "worn": false,
+      "links": "290e000000000000"
      },
      {
       "item": "03010000",
@@ -909,10 +1026,23 @@
     "build": 17,
     "kit": [
      {
+      "item": "01020502",
+      "name": "Gudda Greta",
+      "count": 1,
+      "worn": true
+     },
+     {
       "item": "01020602",
       "name": "Gudda Breba",
       "count": 1,
-      "worn": true
+      "worn": false
+     },
+     {
+      "item": "01190201",
+      "name": "Batnara",
+      "count": 1,
+      "worn": false,
+      "links": "290e000000000000"
      },
      {
       "item": "03010000",
@@ -930,10 +1060,35 @@
     "build": 17,
     "kit": [
      {
+      "item": "010B0801",
+      "name": "Giza-Misaki",
+      "count": 1,
+      "worn": true
+     },
+     {
+      "item": "01030401",
+      "name": "Halbenata",
+      "count": 1,
+      "worn": false
+     },
+     {
+      "item": "01030100",
+      "name": "Pike",
+      "count": 1,
+      "worn": false
+     },
+     {
       "item": "01030602",
       "name": "Mugungri",
       "count": 1,
-      "worn": true
+      "worn": false
+     },
+     {
+      "item": "01190201",
+      "name": "Batnara",
+      "count": 1,
+      "worn": false,
+      "links": "290e000000000000"
      },
      {
       "item": "03010000",
@@ -972,10 +1127,17 @@
     "build": 17,
     "kit": [
      {
-      "item": "01140600",
-      "name": "Beamgun",
+      "item": "01190201",
+      "name": "Batnara",
       "count": 1,
-      "worn": true
+      "worn": true,
+      "links": "290e000000000000"
+     },
+     {
+      "item": "01090500",
+      "name": "Falchion",
+      "count": 1,
+      "worn": false
      },
      {
       "item": "03010000",
@@ -993,10 +1155,17 @@
     "build": 17,
     "kit": [
      {
-      "item": "01150602",
-      "name": "Cubo Upinde",
+      "item": "01150702",
+      "name": "Cubo Dunga",
       "count": 1,
       "worn": true
+     },
+     {
+      "item": "01190301",
+      "name": "Septara",
+      "count": 1,
+      "worn": false,
+      "links": "290e000000000000"
      },
      {
       "item": "03010000",
@@ -1014,10 +1183,23 @@
     "build": 17,
     "kit": [
      {
-      "item": "01170600",
-      "name": "Beam Vulcan",
+      "item": "01130402",
+      "name": "Arb Biga",
       "count": 1,
       "worn": true
+     },
+     {
+      "item": "01130600",
+      "name": "Bulletmaster",
+      "count": 1,
+      "worn": false
+     },
+     {
+      "item": "01180301",
+      "name": "Slyrod",
+      "count": 1,
+      "worn": false,
+      "links": "290e060e100e1a0e"
      },
      {
       "item": "03010000",
@@ -1035,10 +1217,41 @@
     "build": 17,
     "kit": [
      {
+      "item": "010E0900",
+      "name": "Blackbull",
+      "count": 1,
+      "worn": true
+     },
+     {
       "item": "010E0600",
       "name": "Assasin",
       "count": 1,
-      "worn": true
+      "worn": false
+     },
+     {
+      "item": "010E0500",
+      "name": "Falcon",
+      "count": 1,
+      "worn": false
+     },
+     {
+      "item": "010E0400",
+      "name": "Vullseye",
+      "count": 1,
+      "worn": false
+     },
+     {
+      "item": "010E0300",
+      "name": "Shooter",
+      "count": 1,
+      "worn": false
+     },
+     {
+      "item": "01190201",
+      "name": "Batnara",
+      "count": 1,
+      "worn": false,
+      "links": "290e000000000000"
      },
      {
       "item": "03010000",
@@ -1056,10 +1269,23 @@
     "build": 17,
     "kit": [
      {
-      "item": "010F0602",
-      "name": "Shigga Boma",
+      "item": "01130500",
+      "name": "Dual Railgun",
       "count": 1,
       "worn": true
+     },
+     {
+      "item": "01190401",
+      "name": "Canara",
+      "count": 1,
+      "worn": false,
+      "links": "2913000000000000"
+     },
+     {
+      "item": "01030100",
+      "name": "Pike",
+      "count": 1,
+      "worn": false
      },
      {
       "item": "03010000",
@@ -1077,10 +1303,29 @@
     "build": 17,
     "kit": [
      {
-      "item": "01100601",
-      "name": "Hanmateri",
+      "item": "01130600",
+      "name": "Bulletmaster",
       "count": 1,
       "worn": true
+     },
+     {
+      "item": "01100801",
+      "name": "Ulteri",
+      "count": 1,
+      "worn": false
+     },
+     {
+      "item": "01190201",
+      "name": "Batnara",
+      "count": 1,
+      "worn": false,
+      "links": "290e000000000000"
+     },
+     {
+      "item": "01030100",
+      "name": "Pike",
+      "count": 1,
+      "worn": false
      },
      {
       "item": "03010000",
@@ -1098,10 +1343,16 @@
     "build": 17,
     "kit": [
      {
+      "item": "01120800",
+      "name": "Thunder Cannon",
+      "count": 1,
+      "worn": true
+     },
+     {
       "item": "01120600",
       "name": "Laser Cannon",
       "count": 1,
-      "worn": true
+      "worn": false
      },
      {
       "item": "03010000",
@@ -1119,10 +1370,29 @@
     "build": 17,
     "kit": [
      {
-      "item": "01110602",
-      "name": "Grenade Launcher (partner kit 01110602)",
+      "item": "01120800",
+      "name": "Thunder Cannon",
       "count": 1,
       "worn": true
+     },
+     {
+      "item": "01120700",
+      "name": "Maser Cannon",
+      "count": 1,
+      "worn": false
+     },
+     {
+      "item": "01120600",
+      "name": "Laser Cannon",
+      "count": 1,
+      "worn": false
+     },
+     {
+      "item": "01180301",
+      "name": "Slyrod",
+      "count": 1,
+      "worn": false,
+      "links": "290e000000000000"
      },
      {
       "item": "03010000",
@@ -1140,11 +1410,11 @@
     "build": 17,
     "kit": [
      {
-      "item": "01190501",
-      "name": "Crozara",
+      "item": "01190901",
+      "name": "Uransara",
       "count": 1,
       "worn": true,
-      "links": "0c00290000000000"
+      "links": "0e180b1800000000"
      },
      {
       "item": "03010000",
@@ -1163,11 +1433,11 @@
     "build": 17,
     "kit": [
      {
-      "item": "01190501",
-      "name": "Crozara",
+      "item": "01180601",
+      "name": "Granarod",
       "count": 1,
       "worn": true,
-      "links": "1600290000000000"
+      "links": "0618161829041718"
      },
      {
       "item": "03010000",
@@ -1185,10 +1455,11 @@
     "build": 17,
     "kit": [
      {
-      "item": "01160601",
-      "name": "Card (partner kit 01160601)",
+      "item": "01180601",
+      "name": "Granarod",
       "count": 1,
-      "worn": true
+      "worn": true,
+      "links": "02181718060e100e"
      },
      {
       "item": "03010000",
@@ -1207,11 +1478,11 @@
     "build": 17,
     "kit": [
      {
-      "item": "01190501",
-      "name": "Crozara",
+      "item": "01180601",
+      "name": "Granarod",
       "count": 1,
       "worn": true,
-      "links": "2000290000000000"
+      "links": "1f1820182218290e"
      },
      {
       "item": "03010000",

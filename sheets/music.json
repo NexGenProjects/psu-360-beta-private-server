@@ -1,6 +1,6 @@
 {
  "sheet": "music",
- "about": "The game's own music tracks a place can start. track = the number the game's script command sound.play_bgm (syscall 253, 822F85B0) looks up in its table at 8202DAD8 ({id, file} pairs, 0x68 rows); file = the track in the player's own DATA folder (the beta's disc holds only some of the table's files, so only tracks on it are listed). A zone whose zones row names a music row gets a script.bin in its zone archive (020F) whose EVENT.entr_zone / EVENT.entr_unit events push 0, push track, syscall 253, as the original server's zone scripts did (EGS priv/quests/1100000/zone-0/script.es: 40 = Clyez City). imported_by (optional): the DLC Importer step that copies a track not on the beta's disc (aoti-360: the add-on's music, named in the game's table by game_patch.json music-track-* rows). Tracks 122-141 (added 2026-12-22): rows game_patch.json music-table-* adds to the moved table (cave 82709000).",
+ "about": "The game's own music tracks a place can start. track = the number the game's script command sound.play_bgm (syscall 253, 822F85B0) looks up in its table at 8202DAD8 ({id, file} pairs, 0x68 rows); file = the track in the player's own DATA folder (the beta's disc holds only some of the table's files, so only tracks on it are listed). A zone whose zones row names a music row gets a script.bin in its zone archive (020F) whose EVENT.entr_zone / EVENT.entr_unit events push 0, push track, syscall 253, as the original server's zone scripts did (EGS priv/quests/1100000/zone-0/script.es: 40 = Clyez City). imported_by (optional): the DLC Importer step that copies a track not on the beta's disc (aoti-360: the add-on's music, named in the game's table by game_patch.json music-track-* rows). Tracks 122-141 (added 2026-12-22): rows game_patch.json music-table-* adds to the moved table (cave 82709000). imported_by pspi (added 2026-12-24): the song is made on the player's own PC from his PSP disc by the DLC Importer's songs step (dlc_import.json songs), never shared.",
  "columns": [
   "id",
   "name",
@@ -223,6 +223,13 @@
    "track": 141,
    "file": "xa_THEME_E3.adx",
    "imported_by": "xbox360-full"
+  },
+  {
+   "id": "clad-6",
+   "name": "Clad 6 lobby (Phantasy Star Portable 2 Infinity)",
+   "track": 146,
+   "file": "xa_CITY_LOBBY.adx",
+   "imported_by": "pspi"
   }
  ]
 }

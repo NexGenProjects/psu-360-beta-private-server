@@ -268,17 +268,17 @@ namespace PsuServer.Data
         }
 
         /// <summary>A door's parameters: number, kind 1 = counter or 0 = a warp row in the quest file (8211FB60), how the player goes through, then the two boxes.</summary>
-        static void DoorBody(RelWriter w, int number, byte kind, int anim, int entry, float[] box, float[] move, float[] cameraBox, float[] cameraMove, int waitsOn = 0xFFFF)
+        static void DoorBody(RelWriter w, int number, byte kind, int anim, int entry, float[] box, float[] move, float[] cameraBox, float[] cameraMove, int waitsOn = 0xFFFF, bool button = false)
         {
             w.U16(number);
             w.U8(kind);
-            w.U8(0);
+            w.U8((byte)(button ? 1 : 0));      // +3: 1 = only when the player presses the button at it (8211FC60, the mode 8212009C; added 2026-12-24)
             w.U16(0);
             w.U8((byte)anim);
             w.U8(kind);
             w.U8((byte)entry);
             w.U16(0);
-            w.U8(1);
+            w.U8((byte)(button ? 0 : 1));      // +0xB: 1 = the box, 0 = a ball of the first number (8211FD18)
             foreach (var v in box) w.F32(v);
             foreach (var v in move) w.F32(v);
             w.Zero(DoorBlank);
@@ -289,6 +289,17 @@ namespace PsuServer.Data
         }
 
         /// <summary>A spawn's parameters: its trigger sphere, how far its enemies may wander (82333F40, never under 50), no switches to wait for, and its number in the enemy file.</summary>
+        /// <summary>The flag a story block's own script raises once its scene is over (added 2026-12-25: "attacking mid cutscene"): its enemies wait for it, as Sega's
+        /// story files have theirs wait for a flag the scene's script raises at its end. Nothing else uses 254. A fight that waits on a flag of its own keeps that one.</summary>
+        const int SceneOver = 254;
+        const uint UnitFlagOn = 0x8F;      // the syscall behind the scenes' unit_flag.on(map, flag)
+        static bool HasScene(string place)
+        {
+            var map = Zones.Maps.FirstOrDefault(m => m.Id == place);
+            string home = map == null ? place : MissionLayouts.Home(map).Id;
+            return Zones.StoryScenes.Any(r => r.Kind == StoryScripts.Kind && r.Place == home);
+        }
+
         static void SpawnBody(RelWriter w, Zones.Spawn s, float trigger)
         {
             int start = w.Position;
@@ -301,7 +312,7 @@ namespace PsuServer.Data
             // +0x5C is never read; +0x5E is the flag the group waits on (82347608: under 0x8000 -> state 7, the tick 823476C0 asks the flag
             // manager until it is set, then on to the trigger sphere); +0x60 a flag that ends the group (823478D0). A group let out by a box
             // (Mission Importer) waits on the box's flag. Until 0.6.181 the flag went in +0x5C, so those groups came out without the box (creator 2026-11-21).
-            w.U16(0xFFFF); w.U16(ImportedMissions.SpawnFlags.TryGetValue(s.Id, out int waits) ? waits : 0xFFFF); w.U16(ImportedMissions.EndFlags.TryGetValue(s.Id, out int ends) ? ends : 0xFFFF);
+            w.U16(0xFFFF); w.U16(ImportedMissions.SpawnFlags.TryGetValue(s.Id, out int waits) ? waits : HasScene(s.Place) ? SceneOver : 0xFFFF); w.U16(ImportedMissions.EndFlags.TryGetValue(s.Id, out int ends) ? ends : 0xFFFF);
             w.U8(0);
             w.U8((byte)s.Group);
         }
@@ -359,7 +370,7 @@ namespace PsuServer.Data
         {
             int start = w.Position;
             bool hidden = t.ShowFlag != NoFlag;
-            w.U8(0);
+            w.U8((byte)t.Model);
             w.U8(1);
             w.U16(0);
             w.F32(t.Radius);
@@ -378,11 +389,11 @@ namespace PsuServer.Data
         /// FFFF as no flag: a kind 0 list of FFFF only is met at once, a kind 1 list of FFFF only never. Up to 0.6.114 +0x10 and +0x30 were zeros,
         /// so every box waited on flag 0 and stayed hidden in state 0, and the show flag sat in the broken list.
         /// </summary>
-        static void BoxBody(RelWriter w, Zones.Box b)
+        static void BoxBody(RelWriter w, Zones.Box b, string mapFile)
         {
             int start = w.Position;
             bool waits = b.ShowFlag != 0xFFFF;
-            w.U16(b.Model);
+            w.U16(BoxModels.Fit(mapFile, b.Model));
             w.U8((byte)b.Table);
             w.U8((byte)b.Type);
             w.U8((byte)b.Hits);
@@ -447,10 +458,13 @@ namespace PsuServer.Data
                         w.U16(fields[e].Mask);                  // its element's bit: 1 its own, 2 fire, 4 ice, 8 lightning, 0x10 ground, 0x20 light, 0x40 dark
                         w.Zero(at + EntryPartsAt - w.Position);
                         for (int part = 0; part < PartCount; part++) w.U8((byte)(fields[e].Parts >> part & 1));     // its weapons in hand (sheets/enemy_parts.json)
+                        void Start(int offset, int i) { if (e.Starts == null) return; w.Zero(at + offset - w.Position); w.U16((ushort)(short)e.Starts[i]); }
+                        Start(0x0A, 0); Start(0x0C, 1); Start(0x0E, 2);       // how it stands before a fight, how after one, hundredths of a second it waits (Sega's own, added 2026-12-25)
                         w.Zero(at + EntryCountAt - w.Position);
                         w.U16(e.Count);
                         w.Zero(at + EntryLevelAt - w.Position);
                         w.U16((ushort)(short)fields[e].LevelOffset);
+                        Start(0x1A, 3); Start(0x1C, 4); Start(0x1E, 5);
                         w.Zero(at + SpawnEntrySize - w.Position);
                     }
                 }
@@ -468,7 +482,7 @@ namespace PsuServer.Data
                     w.U16(i + 1);
                     w.U16(s.Waves[i].Delay);
                     w.U16(s.Waves[i].Formation);
-                    w.U16(ImportedMissions.Sequenced.Contains(s.Id) ? 1 : s.Waves[i].Enemies.Sum(e => e.Count));    // the most out at once (0 holds them all back); 1 = Sequencing, one after another
+                    w.U16(ImportedMissions.Sequenced.Contains(s.Id) ? 1 : s.Waves[i].AtOnce > 0 ? s.Waves[i].AtOnce : s.Waves[i].Enemies.Sum(e => e.Count));    // the most awake at once (0 holds them all back); 1 = Sequencing, one after another; AtOnce = Sega's own (added 2026-12-25)
                     w.Zero(at + WaveSize - w.Position);
                 }
             }
@@ -997,7 +1011,7 @@ namespace PsuServer.Data
                 for (int d = 0; d < doors.Count; d++)
                 {
                     w.PatchPtr(doorParams[d], w.Position);
-                    DoorBody(w, doors[d].Counter, 1, doors[d].Anim, doors[d].Entry, doors[d].Box, doors[d].Move, doors[d].CameraBox, doors[d].CameraMove);
+                    DoorBody(w, doors[d].Counter, 1, doors[d].Anim, doors[d].Entry, doors[d].Box, doors[d].Move, doors[d].CameraBox, doors[d].CameraMove, button: doors[d].Button);
                 }
                 for (int s = 0; s < spawns.Count; s++)
                 {
@@ -1007,7 +1021,7 @@ namespace PsuServer.Data
                 for (int b = 0; b < boxes.Count; b++)
                 {
                     w.PatchPtr(boxParams[b], w.Position);
-                    BoxBody(w, boxes[b]);
+                    BoxBody(w, boxes[b], m.File);
                 }
                 foreach (int at in markerParams)
                 {
@@ -1025,7 +1039,7 @@ namespace PsuServer.Data
                 {
                     w.PatchPtr(goalParams[d], w.Position);
                     DoorBody(w, goals[d].Number, 0, goals[d].Anim, 0, goals[d].Box, goals[d].Move, goals[d].CameraBox, goals[d].CameraMove,
-                        ImportedMissions.GoalFlags.TryGetValue(goals[d].Id, out int waitsOn) ? waitsOn : 0xFFFF);
+                        ImportedMissions.GoalFlags.TryGetValue(goals[d].Id, out int waitsOn) ? waitsOn : 0xFFFF, goals[d].Button);
                 }
                 for (int k = 0; k < keys.Count; k++)
                 {
@@ -1181,6 +1195,8 @@ namespace PsuServer.Data
                         Link(e, code.Count + 1, "SCN." + play.Id);
                         code.AddRange(new uint[] { 0x4C, 0xFFFFFFFF });
                     }
+                    if (partner?.Onward == null && maps[e - 2].Kind == MissionKind && HasScene(maps[e - 2].Id))      // the scene is over, or there was none this time: its enemies may come (added 2026-12-25)
+                        code.AddRange(new uint[] { 0x02, (uint)maps[e - 2].MapId, 0x02, SceneOver, 0x61, UnitFlagOn });
                 }
                 code.Add(0x00);                                                                 // return
                 codes.Add(code);
@@ -1209,6 +1225,8 @@ namespace PsuServer.Data
             {
                 events.Add(Generated.MagTalk.Event);
                 codes.Add(TalkScript.MagTalk(texts));
+                events.Add(Generated.VisionPhoneSheet.Event);      // the Vision phone's Help (added 2026-12-24)
+                codes.Add(TalkScript.PhoneHelp(texts));
             }
             var kinds = new Dictionary<int, char>();      // the staged scenes' own routines and variables, each name once (added 2026-12-23)
             foreach (var goal in GoesOnAt(maps[0]))      // the fight is won: on to the next block without a warp to look for (added 2026-12-23)

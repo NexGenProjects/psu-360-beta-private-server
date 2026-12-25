@@ -25,6 +25,9 @@ namespace PsuServer.Data
 
         static readonly Lazy<(Dictionary<string, Scene> Scenes, Dictionary<int, Person> People)> data = new Lazy<(Dictionary<string, Scene>, Dictionary<int, Person>)>(Read);
 
+        /// <summary>Unpacks the stories in the background as the server starts (added 2026-12-24): the first partner's line or scene had to wait for it, up to a second, and its player with it.</summary>
+        public static void Warm() => System.Threading.Tasks.Task.Run(() => { try { Who(0); } catch (Exception e) { Log.Warn("story scripts: " + e.Message); } });
+
         public static Scene Get(string id) => id != null && data.Value.Scenes.TryGetValue(id, out var s) ? s : null;
         public static Person Who(int npc) => data.Value.People.TryGetValue(npc, out var p) ? p : null;
 

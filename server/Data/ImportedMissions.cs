@@ -160,7 +160,7 @@ namespace PsuServer.Data
         /// size counts them all (WaveSize).
         /// </summary>
         public static readonly HashSet<string> WaveSequenced = new HashSet<string>();
-        const int MostInAWave = 10, MostInAllWaves = 30;
+        const int MostInAWave = 10, MostInAllWaves = 30, RoomInAGateway = 29;
 
         /// <summary>A group's waves when Sequencing is in waves: its saved "waves", or one wave a row of its "enemies" (as Akari's editor reads them).</summary>
         static List<Zones.Wave> WavesOf(Dictionary<string, object> e)
@@ -182,8 +182,32 @@ namespace PsuServer.Data
             if (built.Count == 0) throw new Exception("enemy group " + Text(e, "_id") + " has no enemies");
             if (built.Any(w => w.Enemies.Sum(x => x.Count) > MostInAWave)) throw new Exception("enemy group " + Text(e, "_id") + ": at most " + MostInAWave + " enemies a wave");
             if (built.Sum(w => w.Enemies.Sum(x => x.Count)) > MostInAllWaves) throw new Exception("enemy group " + Text(e, "_id") + ": at most " + MostInAllWaves + " enemies in all its waves");
+            // the big gateway has 30 numbers and is one of them itself: a 30th enemy took the number of the block's first box, which then couldn't be broken (Beach Bum
+            // Beast, 2026-12-25). Sega's own fights stay under it (9 in a small one, 24 in a big one)
+            while (built.Sum(w => w.Enemies.Sum(x => x.Count)) > RoomInAGateway) built.Last().Enemies.OrderByDescending(x => x.Count).First().Count--;
             return built;
         }
+
+        static readonly string[] StartKeys = { "at0A", "at0C", "at0E", "at1A", "at1C", "at1E" };
+
+        /// <summary>
+        /// A group's "sega" (added 2026-12-25: "I dont think the enemys correct"): what the online game's own enemy file says beside who and how many. Its waves
+        /// {delay, formation, atOnce} and its starts, one per row of all the waves (the entry's +0x0A to +0x1E, ZoneFiles.EnemyYnr). It counts only while the
+        /// group still has as many waves and rows as it was made for, so a group changed in the Level Editor plays as the editor shows it.
+        /// </summary>
+        static void SegaWaves(Dictionary<string, object> e, List<Zones.Wave> built)
+        {
+            if (!Zones.SpawnSegaWaves || !e.TryGetValue("sega", out var v) || !(v is Dictionary<string, object> sega)) return;
+            var waves = List(sega, "waves"); var starts = List(sega, "starts"); var rows = built.SelectMany(w => w.Enemies).ToList();
+            if (waves.Count != built.Count || starts.Count != rows.Count) return;
+            for (int i = 0; i < built.Count; i++)
+            {
+                built[i].Delay = Math.Max(0, I(waves[i], "delay")); built[i].Formation = Math.Max(0, Math.Min(MostFormation, I(waves[i], "formation")));
+                built[i].AtOnce = Math.Max(0, Math.Min(MostInAWave, I(waves[i], "atOnce")));
+            }
+            for (int i = 0; i < rows.Count; i++) rows[i].Starts = StartKeys.Select(k => I(starts[i], k)).ToArray();
+        }
+        const int MostFormation = 14;      // the game's table of offsets at 8273EDB8 has 15
 
         /// <summary>The gateway for a group in waves: every wave's enemies take numbers one after another, so all of them must fit (10, else 30).</summary>
         static int WaveSize(IEnumerable<Zones.Wave> waves) => waves.Sum(w => w.Enemies.Sum(x => x.Count)) > 9 ? 30 : 10;
@@ -317,6 +341,7 @@ namespace PsuServer.Data
                     }
                     bool inWaves = On(e, "waveSequencing");
                     if (inWaves) built = WavesOf(e);
+                    SegaWaves(e, built);
                     if (built.Count == 0) throw new Exception("enemy group " + Text(e, "_id") + " has no enemies");
                     if (built.Any(w => w.Enemies.Sum(x => x.Count) > 10)) throw new Exception("enemy group " + Text(e, "_id") + ": at most 10 enemies a wave");
                     r.Spawns.Add(new Zones.Spawn {
@@ -368,7 +393,7 @@ namespace PsuServer.Data
                         break;
                     case "warp":
                         r.Teleporters.Add(new Zones.Teleporter { Id = id, Place = place, X = F(d, "x"), Y = F(d, "y"), Z = F(d, "z"), Ry = F(d, "facing"),
-                            ToX = F(d, "arriveX"), ToY = F(d, "arriveY"), ToZ = F(d, "arriveZ"), ToDir = F(d, "arriveFacing"), Radius = F(d, "radius", 20), Warp = true, ShowFlag = Flag(d, "waitsFlag") ?? 0xFFFF });
+                            ToX = F(d, "arriveX"), ToY = F(d, "arriveY"), ToZ = F(d, "arriveZ"), ToDir = F(d, "arriveFacing"), Radius = F(d, "radius", 20), Warp = true, ShowFlag = Flag(d, "waitsFlag") ?? 0xFFFF, Model = I(d, "model") });      // model: the PSP maps have pads of their own (added 2026-12-25)
                         if (Flag(d, "raisesFlag") is int carried) r.PadFlags[r.Teleporters.Last().Id] = carried;
                         break;
                     default: throw new Exception("door " + id + ": kind \"" + kind + "\" (next, back, start, end, door or warp)");

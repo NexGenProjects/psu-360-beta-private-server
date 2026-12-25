@@ -69,7 +69,7 @@ namespace MissionImporter
             var svc = StartSharing();
             if (svc == null) { MessageBox.Show(this, "Mission sharing couldn't start: see the line at the bottom of the Level Editor.", "Mission Explorer Online"); return; }
             if (!shareSettings.Enabled) { shareSettings.Enabled = true; shareSettings.Save(); }
-            explorer = new MissionExplorer(svc, shareSettings, dataDir, pspInstalled, MissionToShare, ImportPack, SetUpPack);
+            explorer = new MissionExplorer(svc, shareSettings, dataDir, pspInstalled, MissionToShare, ImportPack, SetUpPack) { AllMine = MissionsToShare };
             explorer.Show(this);
         }
 
@@ -82,6 +82,9 @@ namespace MissionImporter
             ReadKinds(); ReadDrops();
             return current;
         }
+
+        /// <summary>Every mission of the list that is the player's to share: all but the server's own ones as they come (everyone has those).</summary>
+        List<Mission> MissionsToShare() { MissionToShare(); return imported.ToList(); }
 
         /// <summary>
         /// Get and set up with no window, for checks (--setup-check): shares mission name from the game folder with a model file put in its first block unconverted,
@@ -124,12 +127,34 @@ namespace MissionImporter
             return ok ? 0 : 1;
         }
 
+        /// <summary>A set set up with no window, for checks (--setup-set): every mission of it into a throwaway database, then again (each must take its own place, none twice). As SetUpCheck. Added 2026-12-25.</summary>
+        internal static int SetUpSetCheck(string game, string pack, Action<string> say)
+        {
+            if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("PSU_SHARE_CHECK"))) throw new Exception("PSU_SHARE_CHECK isn't set");
+            var f = new MainForm(game); f.Start(game);
+            if (!MissionData.MongoDb.StartsWith("PSUCopy")) throw new Exception("the database isn't a throwaway one: " + MissionData.MongoDb);
+            bool ok = true; void Check(string what, bool good) { say((good ? "ok   " : "BAD  ") + what); ok &= good; }
+            var p = SharedPack.Read(pack); int n = p.Manifest.missions.Count; var clock = System.Diagnostics.Stopwatch.StartNew();
+            int before = MissionData.LoadImported().Count;
+            say(f.PutSet(pack, p, p.Manifest.missions) + " (" + clock.ElapsedMilliseconds + " ms)");
+            var got = MissionData.LoadImported();
+            Check(before + " missions before, " + got.Count + " now, of " + n + " in the pack", got.Count == before + n);
+            Check("every quest number is its own", got.Select(m => m.Quest).Distinct().Count() == got.Count);
+            Check("none is without blocks", got.All(m => m.Blocks.Count > 0));
+            Check("fences keep their terminals", got.Where(m => m.Fences.Count > 0).All(m => m.Fences.All(x => x.Terminal?.Fence == x && x.End?.Fence == x)));
+            clock.Restart(); say(f.PutSet(pack, p, p.Manifest.missions.Take(40).ToList()) + " (" + clock.ElapsedMilliseconds + " ms)");
+            Check("set up again they take their own places", MissionData.LoadImported().Count == before + n);
+            say(ok ? "SET UP SET CHECK PASSED" : "SET UP SET CHECK FAILED");
+            return ok ? 0 : 1;
+        }
+
         /// <summary>
         /// A shared pack made ready to play in one go (Get and set up, added 2026-12-24): in the mission list and saved, with a name and quest number of its own.
         /// A newer pack by the creator an earlier one came from takes that mission's place, when the player agrees. Returns what happened, in plain words.
         /// </summary>
         string SetUpPack(string path, SharedPack p)
         {
+            if (MissionSet.Is(p.Manifest)) return SetUpSet(path, p);
             var m = MissionFile.Import(path, dataDir, pspInstalled, out _);
             string shared = p.Manifest.name;
             var was = Taken.Of(shared, p.Fingerprint);
@@ -167,9 +192,69 @@ namespace MissionImporter
             return m.Name + " is ready: start your server again and take it at " + where + ".";
         }
 
+        /// <summary>A set (many missions in one pack, added 2026-12-25): the player ticks which, those they have already are left unticked, and all are saved in one go.</summary>
+        string SetUpSet(string path, SharedPack p)
+        {
+            var here = new HashSet<string>(AllMissions().Select(m => m.Name), StringComparer.OrdinalIgnoreCase);
+            var from = Taken.Load().Where(r => r.Fingerprint == p.Fingerprint).GroupBy(r => r.Shared).ToDictionary(g => g.Key, g => g.Last());
+            using (var c = new MissionChooser("Get and set up", "Tick the missions of " + p.Creator + "'s pack you want. Ones you have already are left unticked: tick one to put this version in place of the one you got from " + p.Creator +
+                " before, or to keep it beside your own.", "Set up", p.Manifest.missions.Select(n => (n, from.ContainsKey(n) ? "you have it from this creator" : here.Contains(n) ? "you have one of this name" : "", !from.ContainsKey(n) && !here.Contains(n)))))
+            {
+                if (c.ShowDialog(explorer ?? (IWin32Window)this) != DialogResult.OK) return "Nothing was changed.";
+                using (var w = new Form { Text = "Setting up missions", Width = 420, Height = 110, FormBorderStyle = FormBorderStyle.FixedDialog, ControlBox = false, StartPosition = FormStartPosition.CenterScreen, ShowInTaskbar = false })
+                {
+                    var bar = new ProgressBar { Dock = DockStyle.Bottom, Height = 22 }; var says = new Label { Dock = DockStyle.Fill, Padding = new Padding(8) };
+                    w.Controls.Add(says); w.Controls.Add(bar); w.Show(this);
+                    return PutSet(path, p, c.Chosen, (i, n, name) => { bar.Maximum = Math.Max(1, n); bar.Value = Math.Min(i, bar.Maximum); says.Text = name; Application.DoEvents(); });
+                }
+            }
+        }
+
+        /// <summary>The chosen missions of a set into the list and saved: one had from this creator before is replaced, a name or quest number taken here gets another.</summary>
+        internal string PutSet(string path, SharedPack p, List<string> chosen, Action<int, int, string> progress = null)
+        {
+            var notes = new List<string>(); var no = new List<string>(); var done = new List<(string, string)>();
+            var missions = MissionSet.Missions(path, dataDir, pspInstalled, new HashSet<string>(chosen), notes);
+            var from = Taken.Load().Where(r => r.Fingerprint == p.Fingerprint).GroupBy(r => r.Shared).ToDictionary(g => g.Key, g => g.Last().Mission);
+            var names = new HashSet<string>(AllMissions().Select(x => x.Name).Concat(MissionData.BuiltIn.Select(b => b.Name)), StringComparer.OrdinalIgnoreCase);
+            var quests = new HashSet<int>(imported.Select(x => x.Quest).Concat(MissionData.UsedQuests));
+            for (int i = 0; i < missions.Count; i++)
+            {
+                var m = missions[i]; string shared = m.Name;
+                progress?.Invoke(i, missions.Count, shared);
+                var old = from.TryGetValue(shared, out var was) ? imported.FirstOrDefault(x => x.Name.Equals(was, StringComparison.OrdinalIgnoreCase)) : null;
+                if (old != null) { m.Name = old.Name; m.Quest = old.Quest; }
+                else
+                {
+                    if (names.Contains(m.Name)) m.Name = shared + " by " + p.Creator;
+                    for (int k = 2; names.Contains(m.Name); k++) m.Name = shared + " by " + p.Creator + " " + k;
+                    if (m.Quest == 0 || quests.Contains(m.Quest)) m.Quest = MissionData.NextQuest(imported);
+                }
+                m.ServerOwn = false; m.Changed = false; m.SavedAs = null;
+                try
+                {
+                    MissionData.NumberBoxes(m);
+                    try { MissionData.Save(m, null); }
+                    catch (IOException) when (done.Count > 0) { System.Threading.Thread.Sleep(1500); MissionData.Save(m, null); }      // MongoDB was there a moment ago: once more
+                    m.SavedAs = m.Name; m.HadOwnDrops = m.Drops.Count > 0; mongoOk = true;
+                    if (old != null) imported.Remove(old);
+                    imported.Add(m); names.Add(m.Name); quests.Add(m.Quest); done.Add((m.Name, shared));
+                }
+                catch (Exception e) { no.Add(shared + ": " + e.Message); if (done.Count == 0 && no.Count == 3) break; }      // MongoDB isn't running, most likely: no need to try them all
+            }
+            progress?.Invoke(missions.Count, missions.Count, "Filling the list");
+            Taken.Note(done, p.Manifest, p.Id);
+            FillMissions();
+            if (done.Count > 0) missions_Select(done[0].Item1);
+            return done.Count + " of " + chosen.Count + " missions are ready: start your server again to play them." + (no.Count > 0 ? " " + no.Count + " couldn't be saved (" + no[0] + ")." : "") +
+                (notes.Count > 0 ? " " + notes.Count + " need a map this PC lacks or has another version of." : "");
+        }
+        void missions_Select(string name) { var m = imported.FirstOrDefault(x => x.Name == name); if (m != null) missions.SelectedItem = m; }
+
         /// <summary>A shared pack into the mission list (unsaved), as Import mission does with a file it was given.</summary>
         void ImportPack(string path)
         {
+            try { var set = SharedPack.Read(path); if (MissionSet.Is(set.Manifest)) { Say(SetUpSet(path, set)); return; } } catch (InvalidDataException) { }
             Mission m; List<string> notes;
             try { m = MissionFile.Import(path, dataDir, pspInstalled, out notes); }
             catch (Exception e) { MessageBox.Show(this, "That mission couldn't be read: " + e.Message, "Import mission"); return; }

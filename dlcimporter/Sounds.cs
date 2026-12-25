@@ -9,7 +9,7 @@ namespace NpcViewer
     /// <summary>
     /// The PSP's sounds to the 360's (added 2026-11-15: "Sounds"): RIFF WAVE in ATRAC3plus (format 0xFFFE) -> CRI ADX, the format the beta plays
     /// its music, jingles and sound sets in. FFmpeg decodes the ATRAC3plus (it doesn't trim the encoder's delay: the RIFF "fact" chunk {samples,
-    /// delay} does that here); this file encodes the ADX: version 4 like the beta's own music (xa_*.adx), 18-byte frames of 32 four-bit samples with
+    /// delay} or, in the newer files, {samples, delay, delay + 184} does that here; see Delay); this file encodes the ADX: version 4 like the beta's own music (xa_*.adx), 18-byte frames of 32 four-bit samples with
     /// a 500 Hz predictor, the loop from the RIFF "smpl" chunk (minus the delay; silence put in front so the loop starts on a frame, the count at
     /// 0x20; the loop's first byte on 0x800 bytes, as the beta's are), and the end marker 0x8001. Each result is decoded again by the Music
     /// Inspector's reader (musicviewer/Audio.cs) and compared with the PSP's sound.
@@ -51,18 +51,28 @@ namespace NpcViewer
 
         public sealed class Result { public byte[] Adx; public double Snr; public bool Loops; public int Channels; public double Seconds; }
 
-        /// <summary>A PSP RIFF sound as ADX, checked by decoding it again.</summary>
-        public static Result Convert(byte[] riff)
+        /// <summary>
+        /// Where a sound begins in what FFmpeg decodes: the delay the loop points are counted from (fact's last word) plus the decoder's own, 368
+        /// samples for a two-word fact, 184 for a three-word one, whose last word has the other 184 in it. Measured 2026-12-24: the songs both PSPI
+        /// and the 360 game have (xa_MYROOM, xa_GOVERNOR, xa_PALM, xa_ENDRUM_COLLECTIVE) lie at delay + 368 every time, their loops at the 360's own
+        /// points once the fact's last word is taken off, and samples + delay + 368 is the decoded length to the sample. Before, sounds came out
+        /// 368 samples early, and those with a three-word fact lost their loop (its end seemed 184 past the sound's).
+        /// </summary>
+        static int Delay(int factSize) => factSize >= 12 ? 184 : factSize >= 8 ? 368 : 0;
+
+        /// <summary>A PSP RIFF sound as ADX, checked by decoding it again. rate and gain (added 2026-12-24, for songs the game itself plays): another
+        /// sample rate than the sound's own (Resample), and louder by that factor; 0 and 1 leave it as it is.</summary>
+        public static Result Convert(byte[] riff, int newRate = 0, double gain = 1)
         {
             if (FfmpegPath == null) throw new Exception("no FFmpeg to read ATRAC3plus");
-            int ch = 0, rate = 0, total = -1, skip = 0, loopStart = -1, loopEnd = -1;
+            int ch = 0, rate = 0, total = -1, skip = 0, late = 0, loopStart = -1, loopEnd = -1;
             for (int o = 12; o + 8 <= riff.Length;)
             {
                 string id = Encoding.ASCII.GetString(riff, o, 4);
                 int size = BitConverter.ToInt32(riff, o + 4), at = o + 8;
                 if (size < 0 || at + size > riff.Length) break;
                 if (id == "fmt ") { ch = BitConverter.ToUInt16(riff, at + 2); rate = BitConverter.ToInt32(riff, at + 4); }
-                if (id == "fact") { total = BitConverter.ToInt32(riff, at); if (size >= 8) skip = BitConverter.ToInt32(riff, at + 4); }
+                if (id == "fact") { total = BitConverter.ToInt32(riff, at); if (size >= 8) skip = BitConverter.ToInt32(riff, at + (size >= 12 ? 8 : 4)); late = Delay(size); }
                 if (id == "smpl" && size >= 36 + 24 && BitConverter.ToInt32(riff, at + 28) > 0)
                 {
                     loopStart = BitConverter.ToInt32(riff, at + 36 + 8) - skip;
@@ -73,11 +83,18 @@ namespace NpcViewer
             if (ch < 1 || ch > 2 || rate <= 0) throw new Exception("not a sound this reads (" + ch + " channels)");
             short[] pcm = Decode(riff, ch);
             int frames = pcm.Length / ch;
-            if (total < 0 || skip + total > frames) total = Math.Max(0, frames - skip);
+            int from = skip + late;
+            if (total < 0 || from + total > frames) total = Math.Max(0, frames - from);
             var cut = new short[(long)total * ch];
-            Array.Copy(pcm, (long)skip * ch, cut, 0, cut.Length);
+            Array.Copy(pcm, (long)from * ch, cut, 0, cut.Length);
             bool loops = loopStart >= 0 && loopEnd > loopStart && loopEnd <= total;
-            var adx = Encode(cut, ch, rate, loops ? loopStart : -1, loops ? loopEnd : -1, out int pad);
+            int front = 0;
+            if (newRate > 0 && (newRate != rate || gain != 1))
+            {
+                cut = Resample(cut, ch, rate, newRate, gain, ref loopStart, ref loopEnd, loops, out front);
+                rate = newRate; total = cut.Length / ch;
+            }
+            var adx = Encode(cut, ch, rate, loops ? loopStart : -1, loops ? loopEnd : -1, out int pad, front);
             // read back the way the Music Inspector reads ADX, and compare with the PSP's sound
             var back = Adx.Decode(adx, 0, adx.Length);
             if (back.Channels != ch || back.Rate != rate || back.Frames != total + pad) throw new Exception("read back with another length");
@@ -113,8 +130,65 @@ namespace NpcViewer
             finally { try { File.Delete(tmp); } catch (Exception) { } }
         }
 
-        /// <summary>CRI ADX version 4, 4-bit, 500 Hz predictor.</summary>
-        public static byte[] Encode(short[] pcm, int ch, int rate, int loopStart, int loopEnd, out int pad)
+        /// <summary>
+        /// The sound at another sample rate (a windowed sinc, 48 samples either side) and louder by gain. A looping one keeps its seam: the loop is a
+        /// whole number of new samples (the rate bent by less than one part in a million for it), its start is put on a frame of 32 with a little
+        /// silence in front (front, not always a whole sample, so it is done here and not in Encode), it ends where the loop does, and what the
+        /// filter needs past the end is the loop's start again. Added 2026-12-24.
+        /// </summary>
+        static short[] Resample(short[] x, int ch, int rate, int newRate, double gain, ref int loopStart, ref int loopEnd, bool loops, out int front)
+        {
+            const int Half = 48, Phases = 2048;
+            int n = x.Length / ch, ls = loopStart, le = loopEnd;
+            double r = newRate / (double)rate, shift = 0;
+            long count = (long)Math.Floor(n * r);
+            front = 0;
+            if (loops)
+            {
+                long len = (long)Math.Round((le - ls) * r);
+                r = len / (double)(le - ls);
+                long start = (long)Math.Ceiling(ls * r / 32) * 32;
+                shift = start - ls * r;
+                front = (int)Math.Round(shift);
+                loopStart = (int)start; loopEnd = (int)(start + len);
+                count = loopEnd;
+            }
+            double cut = Math.Min(1, r) * 0.98;                          // of the lower rate's half: nothing folds back
+            var table = new double[(Phases + 1) * 2 * Half];
+            for (int p = 0; p <= Phases; p++)
+                for (int k = 0; k < 2 * Half; k++)
+                {
+                    double t = k - (Half - 1) - p / (double)Phases, w = t / Half;
+                    double win = Math.Abs(w) >= 1 ? 0 : 0.42 + 0.5 * Math.Cos(Math.PI * w) + 0.08 * Math.Cos(2 * Math.PI * w);      // Blackman
+                    double a = Math.PI * t * cut;
+                    table[p * 2 * Half + k] = (Math.Abs(a) < 1e-12 ? 1 : Math.Sin(a) / a) * cut * win * gain;
+                }
+            var o = new short[count * ch];
+            System.Threading.Tasks.Parallel.For(0, (int)((count + 0xFFFF) >> 16), part =>
+            {
+                for (long i = (long)part << 16; i < Math.Min(count, (long)(part + 1) << 16); i++)
+                {
+                    double at = (i - shift) / r, whole = Math.Floor(at), ph = (at - whole) * Phases;
+                    int p = (int)ph; double q = ph - p;
+                    for (int c = 0; c < ch; c++)
+                    {
+                        double s = 0;
+                        for (int k = 0; k < 2 * Half; k++)
+                        {
+                            long m = (long)whole + k - (Half - 1);
+                            if (loops && m >= le) m -= le - ls;
+                            if (m < 0 || m >= n) continue;
+                            s += x[m * ch + c] * (table[p * 2 * Half + k] * (1 - q) + table[(p + 1) * 2 * Half + k] * q);
+                        }
+                        o[i * ch + c] = (short)Math.Max(-32768, Math.Min(32767, Math.Round(s)));
+                    }
+                }
+            });
+            return o;
+        }
+
+        /// <summary>CRI ADX version 4, 4-bit, 500 Hz predictor. front: silence the sound already has in front for its loop (the header's count).</summary>
+        public static byte[] Encode(short[] pcm, int ch, int rate, int loopStart, int loopEnd, out int pad, int front = 0)
         {
             bool loops = loopStart >= 0;
             pad = loops ? (32 - loopStart % 32) % 32 : 0;
@@ -136,7 +210,7 @@ namespace NpcViewer
             if (loops)
             {
                 int ls = loopStart + pad, le = loopEnd + pad;
-                Be16(0x20, pad); Be16(0x22, 1); Be32(0x24, 1);
+                Be16(0x20, pad + front); Be16(0x22, 1); Be32(0x24, 1);
                 Be32(0x28, ls); Be32(0x2C, dataOff + (long)(ls / 32) * frameBytes);
                 Be32(0x30, le); Be32(0x34, dataOff + (long)((le + 31) / 32) * frameBytes);
             }
@@ -154,6 +228,7 @@ namespace NpcViewer
                     for (int i = 0; i < 32; i++)
                     {
                         int n = f * 32 + i - pad;
+                        if (loops && loopEnd == total - pad && n >= loopEnd) n = loopStart + (n - loopEnd) % (loopEnd - loopStart);      // the last frame filled with the loop's start: the predictor goes on into it (2026-12-24)
                         x[i] = n >= 0 && n < total - pad ? pcm[(long)n * ch + k] : 0;
                     }
                     // the scale: from the largest step the predictor misses, tried a little either side, the one that loses least

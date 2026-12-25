@@ -119,8 +119,11 @@ namespace MissionImporter
         [Category("Post B"), Description("The other end of the laser wall. Drag it on the map (Select / move).")] public float EndX { get; set; }
         [Category("Post B")] public float EndY { get; set; }
         [Category("Post B")] public float EndZ { get; set; }
-        [Browsable(false)] public TerminalSpot Terminal { get; set; }
-        [Browsable(false)] public FenceEnd End { get; set; }
+        TerminalSpot terminal; FenceEnd end;
+        // the terminal and post B name their fence, so a mission file leaves that way back out (a fence written into itself was "a circular reference": no mission with a
+        // laser fence could be exported or shared, 2026-12-25); reading one sets it again here
+        [Browsable(false)] public TerminalSpot Terminal { get => terminal; set { terminal = value; if (value != null) value.Fence = this; } }
+        [Browsable(false), ScriptIgnore] public FenceEnd End { get => end; set { end = value; if (value != null) value.Fence = this; } }
         [Category("Laser fence"), Description("How long the laser wall is."), ReadOnly(true)] public string Length => Math.Sqrt((EndX - X) * (EndX - X) + (EndZ - Z) * (EndZ - Z)).ToString("0");
         public override string Label => "Laser fence " + Id + " (key " + OpensWithKey + ")";
     }
@@ -173,7 +176,7 @@ namespace MissionImporter
     /// <summary>A laser fence's terminal: where a player with the key uses it. Drag it anywhere in the block.</summary>
     public sealed class TerminalSpot : Placed
     {
-        [Browsable(false)] public FenceSpot Fence { get; set; }
+        [Browsable(false), ScriptIgnore] public FenceSpot Fence { get; set; }
         [Category("Terminal"), Description("Which of the map's terminals: the list is this map's own (0 on the corridor maps, 1 on Neudaiz's Mizuraki maps)."), TypeConverter(typeof(TerminalModelChoice))] public int Model { get; set; }
         [Category("Terminal"), Description("The laser fence it opens."), ReadOnly(true)] public string Opens => Fence?.Id ?? "";
         public override string Label => "Terminal of " + (Fence?.Id ?? "?");
@@ -574,7 +577,7 @@ namespace MissionImporter
         const string Missions = "Missions";
         /// <summary>A mission's other layouts (server/Data/MissionLayouts.cs), added 2026-12-23.</summary>
         const string LayoutList = " - Layouts";
-        static readonly string[] GroupKeys = { "endsFlag" }, DoorKeys = { "afterFlags", "waitsFlag", "raisesFlag" }, BoxKeys = { "raisesFlag", "waitsFlag", "breakableAt", "alsoFlags" };
+        static readonly string[] GroupKeys = { "endsFlag", "sega" }, DoorKeys = { "afterFlags", "waitsFlag", "raisesFlag" }, BoxKeys = { "raisesFlag", "waitsFlag", "breakableAt", "alsoFlags" };
         static string KeptOf(Dictionary<string, object> row, string[] keys) { var kept = keys.Where(row.ContainsKey).ToDictionary(k => k, k => row[k]); return kept.Count == 0 ? "" : js.Serialize(kept); }
         static object WithKept(Dictionary<string, object> row, string kept) { if (!string.IsNullOrEmpty(kept)) foreach (var kv in (Dictionary<string, object>)js.DeserializeObject(kept)) row[kv.Key] = Plain(kv.Value); return row; }
         static object Plain(object o) => o is Dictionary<string, object> d ? d.ToDictionary(k => k.Key, k => Plain(k.Value)) : o is object[] a ? a.Select(Plain).ToList() : o is decimal n ? (double)n : o;

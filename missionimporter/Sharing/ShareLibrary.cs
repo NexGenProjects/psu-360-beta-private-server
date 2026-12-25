@@ -18,6 +18,8 @@ namespace MissionImporter.Sharing
     public sealed class SharedPack
     {
         public const int Chunk = 64 * 1024, MaxChunks = (int)((64L << 20) / Chunk);
+        /// <summary>The longest manifest a listing may have: a set of the whole mission list names every mission and map (64 KB until 2026-12-25).</summary>
+        const int MaxListing = 512 * 1024;
         public string Id; public byte[] ManifestBytes, Signature; public MissionPack.Manifest Manifest; public long Size;
         public byte[] Hashes, Root;      // known for packs on this PC; for others Root comes from the listing and Hashes from a peer
         public string Path;              // on this PC, else null
@@ -33,7 +35,7 @@ namespace MissionImporter.Sharing
         /// <summary>A listing checked as MissionPack.Open checks a pack's head: the signature, the key's fingerprint, the entries' names and sizes.</summary>
         public static SharedPack Verify(byte[] manifest, byte[] sig)
         {
-            if (manifest == null || sig == null || manifest.Length == 0 || manifest.Length > 64 * 1024 || sig.Length == 0 || sig.Length > 1024) throw new InvalidDataException("a listing's manifest is missing or too big");
+            if (manifest == null || sig == null || manifest.Length == 0 || manifest.Length > MaxListing || sig.Length == 0 || sig.Length > 1024) throw new InvalidDataException("a listing's manifest is missing or too big");
             var man = js.Deserialize<MissionPack.Manifest>(Encoding.UTF8.GetString(manifest));
             if (man?.format != "psu-mission-pack" || man.creator == null || man.entries == null || man.entries.Count == 0 || man.entries.Count > 256) throw new InvalidDataException("a listing's manifest is damaged");
             byte[] pub;
@@ -43,7 +45,7 @@ namespace MissionImporter.Sharing
             long size = 8 + 4 + 4 + manifest.Length + 4 + sig.Length;
             foreach (var e in man.entries)
             {
-                if (!Regex.IsMatch(e.name ?? "", @"^(mission\.json|map\.jpg|models/[0-9a-f]{64}\.[a-z0-9]{1,8})$")) throw new InvalidDataException("a listing names a file a pack may not hold");
+                if (!Regex.IsMatch(e.name ?? "", MissionPack.EntryNames)) throw new InvalidDataException("a listing names a file a pack may not hold");
                 if (e.size < 0 || e.size > 32L << 20 || e.packed < 0 || e.packed > 32L << 20 || !Regex.IsMatch(e.sha256 ?? "", "^[0-9a-f]{64}$")) throw new InvalidDataException("a listing's file is too big");
                 size += e.packed;
             }
@@ -58,7 +60,7 @@ namespace MissionImporter.Sharing
             byte[] all = File.ReadAllBytes(path);
             if (all.Length < 24 || Encoding.ASCII.GetString(all, 0, 8) != "PSUMPACK") throw new InvalidDataException("not a mission pack");
             int ml = BitConverter.ToInt32(all, 12);
-            if (ml <= 0 || ml > 64 * 1024 || 16 + ml + 4 > all.Length) throw new InvalidDataException("damaged");
+            if (ml <= 0 || ml > MaxListing || 16 + ml + 4 > all.Length) throw new InvalidDataException("damaged");
             int sl = BitConverter.ToInt32(all, 16 + ml);
             if (sl <= 0 || sl > 1024 || 20 + ml + sl > all.Length) throw new InvalidDataException("damaged");
             var p = Verify(all.Skip(16).Take(ml).ToArray(), all.Skip(20 + ml).Take(sl).ToArray());

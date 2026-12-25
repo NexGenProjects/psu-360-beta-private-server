@@ -95,6 +95,7 @@ namespace PsuServer.Generated
             ("music-ending2-orch-loop", "DATA", "xa_ENDING2_ORCH_LOOP.adx"),
             ("music-theme-e3", "DATA", "xa_THEME_E3.adx"),
             ("music-area-casino", "DATA", "xa_AREA_CASINO.adx"),
+            ("map-casino", "DATA", "Scene/xf_sn_cz9300_00.nbl"),
             ("music-area-sea", "DATA", "xa_AREA_SEA.adx"),
             ("music-area-fuji", "DATA", "xa_AREA_FUJI.adx"),
             ("music-area-ruined-palm", "DATA", "xa_AREA_RUINED_PALM.adx"),

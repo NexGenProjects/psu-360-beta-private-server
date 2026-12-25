@@ -40,6 +40,7 @@ def xyz(p):
     return {'x': round(p[0], 3), 'y': round(p[1], 3), 'z': round(p[2], 3)}
 
 
+OWN = None      # tools/pspi_room.py: the pattern of the enemies the server has itself
 ELEMENTS = {2: 'fire', 4: 'ice', 8: 'lightning', 0x10: 'ground', 0x20: 'light', 0x40: 'dark'}       # an entry's +2 (823D0FC8); 1 or anything else = its own
 
 

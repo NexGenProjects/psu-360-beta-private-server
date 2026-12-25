@@ -43,7 +43,9 @@ namespace MissionImporter.Sharing
         readonly CheckBox internet = new CheckBox { Text = "Share and find missions over the internet too", AutoSize = true, ForeColor = Text1, Padding = new Padding(0, 4, 0, 0) };
         readonly NumericUpDown cap = new NumericUpDown { Minimum = 16, Maximum = 65536, Increment = 64, Width = 70 };
         readonly TextBox find = new TextBox { Width = 160, BackColor = Color.FromArgb(30, 31, 38), ForeColor = Text1, BorderStyle = BorderStyle.FixedSingle };
-        readonly Button play, view, download, importBtn, block, share, remove;
+        readonly Button play, view, download, importBtn, block, share, shareAll, remove;
+        /// <summary>Every mission the player may share, for Share all my missions (added 2026-12-25).</summary>
+        public Func<List<Mission>> AllMine;
         readonly Dictionary<string, Tile> tiles = new Dictionary<string, Tile>();
         readonly Dictionary<string, Image> images = new Dictionary<string, Image>();
         readonly Timer timer = new Timer { Interval = 1000 };
@@ -89,6 +91,7 @@ namespace MissionImporter.Sharing
             importBtn = B("Import", Import, "Put the selected mission (downloaded or yours) into the Level Editor's mission list, as Import mission does.");
             block = B("Block creator", Block, "Stop listing, downloading, importing and sharing on this creator's missions (their key, not just the name).");
             share = B("Share my mission...", Share, "Pack the mission open in the Level Editor, signed as your Xbox 360 profile, and share it.");
+            shareAll = B("Share all my missions...", ShareAll, "Put your whole mission list, or the part you tick, in one pack, signed as your Xbox 360 profile, and share it. Others get them all with one press.");
             remove = B("Remove from this PC", Remove, "Delete the selected pack from this PC: it stops being shared from here.");
             bottom.Controls.Add(progress);
 
@@ -192,7 +195,7 @@ namespace MissionImporter.Sharing
             if (items.Count > 0) foreach (var l in grid.Controls.OfType<Label>().ToList()) grid.Controls.Remove(l);
             if (selected != null && !tiles.ContainsKey(selected)) selected = null;
             var prof = data == null ? null : XeniaProfile.Current(XeniaProfile.GameRoot(data));
-            int lan = svc.Peers.Count(p => p.Lan), net = svc.Peers.Count(p => !p.Lan), shared = svc.Library.Offered().Count;
+            int lan = svc.Peers.Count(p => p.Lan), net = svc.Peers.Count(p => !p.Lan), shared = svc.Library.Offered().Sum(p => MissionSet.Is(p.Manifest) ? p.Manifest.missions.Count : 1);
             string lanWay = svc.Lan ? "This network: working, " + lan + " editor" + (lan == 1 ? "" : "s") + " found."
                 : svc.LanProblem != null ? "This network: NOT WORKING (" + svc.LanProblem + "). Editors met before are still asked." : "This network: off.";
             string dhtWay;
@@ -230,6 +233,7 @@ namespace MissionImporter.Sharing
             block.Enabled = s != null && s.Status != Trust.Status.Mine;
             block.Text = blocked ? "Unblock creator" : "Block creator";
             share.Enabled = !busy && current != null;
+            shareAll.Enabled = !busy && AllMine != null;
             remove.Enabled = !busy && s != null && s.Local;
         }
 
@@ -263,10 +267,13 @@ namespace MissionImporter.Sharing
             if (s == null || busy) return;
             string id = s.Pack.Id;
             if (!s.Local) { await Fetch(); s = Sel; if (s == null || s.Pack.Id != id || !s.Local) return; }
+            string file = s.Pack.Path, creator = s.Pack.Creator, only = null;
+            if (MissionSet.Is(s.Pack.Manifest))
+                using (var c = new MissionChooser("View map", "Which mission of this pack do you want to see?", "View map", s.Pack.Manifest.missions.Select(n => (n, "", false)), one: true))
+                { if (c.ShowDialog(this) != DialogResult.OK) return; only = c.Chosen.FirstOrDefault(); if (only == null) return; }
             busy = true; UpdateButtons();
-            string file = s.Pack.Path, creator = s.Pack.Creator;
             Mission m = null;
-            try { m = await Task.Run(() => MissionPack.ImportMission(file, data, psp, out _, lookOnly: true)); }
+            try { m = await Task.Run(() => only != null ? MissionSet.Missions(file, data, psp, new[] { only }, null, lookOnly: true).First() : MissionPack.ImportMission(file, data, psp, out _, lookOnly: true)); }
             catch (Exception e) { progress.Text = "Its maps can't be shown: " + e.Message; }
             busy = false;
             if (IsDisposed) return;
@@ -359,6 +366,44 @@ namespace MissionImporter.Sharing
             catch (Exception e) { Cursor = Cursors.Default; MessageBox.Show(this, "The mission couldn't be shared: " + e.Message, Text); }
         }
 
+        /// <summary>The whole mission list as one pack (MissionSet, added 2026-12-25); the player can untick some. The one shared before under that name is taken off, so only the newest is listed.</summary>
+        async void ShareAll()
+        {
+            if (busy || AllMine == null) return;
+            var prof = data == null ? null : XeniaProfile.Current(XeniaProfile.GameRoot(data));
+            if (prof == null) { MessageBox.Show(this, Trust.NoProfile, Text, MessageBoxButtons.OK, MessageBoxIcon.Information); return; }
+            var all = AllMine();
+            if (all.Count == 0) { MessageBox.Show(this, "There is no mission of yours in the list yet. The server's own missions aren't shared: everybody has them.", Text); return; }
+            List<Mission> chosen;
+            using (var c = new MissionChooser("Share all my missions", "These go into one pack, shared as " + prof.Gamertag + ". Untick what you want to keep to yourself. Maps from other games are never in it: the pack says which it needs.",
+                "Share them", all.Select(m => (m.Name, m.Blocks.Count + " block" + (m.Blocks.Count == 1 ? "" : "s") + (m.Enabled ? "" : ", switched off"), true))))
+            {
+                if (c.ShowDialog(this) != DialogResult.OK) return;
+                var on = new HashSet<string>(c.Chosen); chosen = all.Where(m => on.Contains(m.Name)).ToList();
+            }
+            busy = true; UpdateButtons();
+            string name = "All missions of " + prof.Gamertag;
+            try
+            {
+                string dir = Path.Combine(svc.Library.Folder, "incoming"); Directory.CreateDirectory(dir);
+                string tmp = Path.Combine(dir, "new-" + Guid.NewGuid().ToString("N") + ".psumission");
+                var left = new List<string>();
+                await Task.Run(() =>
+                {
+                    MissionSet.Write(name, chosen, tmp, data, psp, Application.ProductVersion, prof, left, (i, n) => { if (!IsDisposed && (i % 10 == 0 || i == n)) BeginInvoke((Action)(() => progress.Text = "Packing mission " + i + " of " + n + "...")); });
+                    MissionPack.Open(tmp);
+                });
+                var p = svc.Library.Add(tmp);
+                foreach (var was in svc.Library.All.Where(x => x.Id != p.Id && x.Fingerprint == p.Fingerprint && MissionSet.Is(x.Manifest) && x.Manifest.name == name).ToList()) svc.Library.Remove(was.Id);
+                progress.Text = "Sharing " + p.Manifest.missions.Count + " missions in one pack (" + Mb(p.Size) + ")." + (svc.Library.TotalBytes > svc.Library.CapBytes ? " This PC now shares more than " + settings.CapMB + " MB: raise the limit or remove a mission." : "");
+                selected = p.Id;
+                if (left.Count > 0) MessageBox.Show(this, left.Count + " mission" + (left.Count == 1 ? "" : "s") + " couldn't go in:\n\n" + string.Join("\n", left.Take(15)) + (left.Count > 15 ? "\nand " + (left.Count - 15) + " more" : ""), Text);
+            }
+            catch (Exception e) { if (!IsDisposed) MessageBox.Show(this, "The missions couldn't be shared: " + e.Message, Text); }
+            busy = false;
+            if (!IsDisposed) Rebuild();
+        }
+
         void Remove()
         {
             var s = Sel;
@@ -421,7 +466,7 @@ namespace MissionImporter.Sharing
                 y += 16;
                 int models = p.Manifest.entries.Count(x => x.name.StartsWith("models/"));
                 string where = Item.Local ? "on this PC" + (Item.Holders > 0 ? ", " + Item.Holders + " other editor" + (Item.Holders == 1 ? "" : "s") : "") : Item.Holders + " editor" + (Item.Holders == 1 ? " has" : "s have") + " it";
-                TextRenderer.DrawText(g, Mb(p.Size) + "  ·  " + p.Manifest.blocks + " block" + (p.Manifest.blocks == 1 ? "" : "s") + (models > 0 ? ", " + models + " model" + (models == 1 ? "" : "s") : "") + "  ·  " + where,
+                TextRenderer.DrawText(g, Mb(p.Size) + "  ·  " + (MissionSet.Is(p.Manifest) ? p.Manifest.missions.Count + " missions" : p.Manifest.blocks + " block" + (p.Manifest.blocks == 1 ? "" : "s")) + (models > 0 ? ", " + models + " model" + (models == 1 ? "" : "s") : "") + "  ·  " + where,
                     Font, new Rectangle(6, y, 288, 18), Item.Local ? Good : Text1, TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
                 y += 19;
                 int miss = Item.Maps.Count(m => !m.Have);

@@ -7,6 +7,8 @@
   3
  ],
  "beside": 5.0,
+ "heal_reach": 100,
+ "heal_about": "How far from the player a story partner's Resta or Giresta still reaches them (our choice; added 2026-12-24, 'Yes, let them heal'). The partner brain walks up to whoever it heals first.",
  "cards_about": "Partner cards (added 2026-12-24: 'rehaul the whole partner card system for aoti'): whose card a player gets for finishing a story's second half, with or without its scenes. From Sega's own scripts (cwStoryClearPartnerCard, story numbers 13-22: apc.guildcard_enable). The card is in the party menu's Partner Card list for good; its owner, playing without other players, may have two of them in the party (seats) in any mission that isn't a story's.",
  "cards": [
   {
@@ -76,7 +78,33 @@
    "face": "000000000000000000000000",
    "weapon": "01090100",
    "weapon_name": "Brand",
-   "links": ""
+   "links": "",
+   "kit": [
+    {
+     "item": "01090100",
+     "name": "Brand",
+     "count": 1,
+     "worn": true
+    },
+    {
+     "item": "01090700",
+     "name": "Rapier",
+     "count": 1,
+     "worn": false
+    },
+    {
+     "item": "01060500",
+     "name": "Dual Durandal",
+     "count": 1,
+     "worn": false
+    },
+    {
+     "item": "01140200",
+     "name": "Autogun",
+     "count": 1,
+     "worn": false
+    }
+   ]
   },
   {
    "npc": 3,
@@ -93,7 +121,27 @@
    "face": "000000000100000000000000",
    "weapon": "01010002",
    "weapon_name": "Sodad",
-   "links": ""
+   "links": "",
+   "kit": [
+    {
+     "item": "01010002",
+     "name": "Sodad",
+     "count": 1,
+     "worn": true
+    },
+    {
+     "item": "01030202",
+     "name": "Mukpat",
+     "count": 1,
+     "worn": false
+    },
+    {
+     "item": "01030602",
+     "name": "Mugungri",
+     "count": 1,
+     "worn": false
+    }
+   ]
   },
   {
    "npc": 4,
@@ -110,7 +158,27 @@
    "face": "000000000000000000000000",
    "weapon": "01020000",
    "weapon_name": "Knuckles",
-   "links": ""
+   "links": "",
+   "kit": [
+    {
+     "item": "01020000",
+     "name": "Knuckles",
+     "count": 1,
+     "worn": true
+    },
+    {
+     "item": "01020902",
+     "name": "Gudda Skela",
+     "count": 1,
+     "worn": false
+    },
+    {
+     "item": "01080601",
+     "name": "Ryo-Misaki",
+     "count": 1,
+     "worn": false
+    }
+   ]
   },
   {
    "npc": 5,
@@ -127,7 +195,22 @@
    "face": "000000000000000000000000",
    "weapon": "01190201",
    "weapon_name": "Batnara",
-   "links": "29082b0e00000000"
+   "links": "29082b0e00000000",
+   "kit": [
+    {
+     "item": "01190201",
+     "name": "Batnara",
+     "count": 1,
+     "worn": true,
+     "links": "29082b0e00000000"
+    },
+    {
+     "item": "01150702",
+     "name": "Cubo Dunga",
+     "count": 1,
+     "worn": false
+    }
+   ]
   },
   {
    "npc": 6,
@@ -142,9 +225,29 @@
     "0x5038A00"
    ],
    "face": "000000000100000000000000",
-   "weapon": "010a0402",
+   "weapon": "010A0402",
    "weapon_name": "Daga Rippa",
-   "links": ""
+   "links": "",
+   "kit": [
+    {
+     "item": "010A0402",
+     "name": "Daga Rippa",
+     "count": 1,
+     "worn": true
+    },
+    {
+     "item": "01170202",
+     "name": "Magga Gres",
+     "count": 1,
+     "worn": false
+    },
+    {
+     "item": "010B0601",
+     "name": "Misaki",
+     "count": 1,
+     "worn": false
+    }
+   ]
   },
   {
    "npc": 7,
@@ -159,9 +262,29 @@
     "0x5138B00"
    ],
    "face": "000000000000000000000000",
-   "weapon": "01040700",
-   "weapon_name": "Bone Dance",
-   "links": ""
+   "weapon": "01040800",
+   "weapon_name": "Nightwalker",
+   "links": "",
+   "kit": [
+    {
+     "item": "01040800",
+     "name": "Nightwalker",
+     "count": 1,
+     "worn": true
+    },
+    {
+     "item": "01120600",
+     "name": "Laser Cannon",
+     "count": 1,
+     "worn": false
+    },
+    {
+     "item": "01060400",
+     "name": "Dual Slasher",
+     "count": 1,
+     "worn": false
+    }
+   ]
   },
   {
    "npc": 12,
@@ -176,9 +299,23 @@
     "0x5139200"
    ],
    "face": "000000000300000000000000",
-   "weapon": "010a0402",
+   "weapon": "010A0402",
    "weapon_name": "Daga Rippa",
-   "links": ""
+   "links": "",
+   "kit": [
+    {
+     "item": "010A0402",
+     "name": "Daga Rippa",
+     "count": 1,
+     "worn": true
+    },
+    {
+     "item": "01150602",
+     "name": "Cubo Upinde",
+     "count": 1,
+     "worn": false
+    }
+   ]
   },
   {
    "npc": 13,
@@ -193,9 +330,30 @@
     "0x5039100"
    ],
    "face": "000000000200000000000000",
-   "weapon": "01090a00",
+   "weapon": "01090A00",
    "weapon_name": "Blackheart",
-   "links": ""
+   "links": "290e000000000000",
+   "kit": [
+    {
+     "item": "01090A00",
+     "name": "Blackheart",
+     "count": 1,
+     "worn": true
+    },
+    {
+     "item": "01060402",
+     "name": "Alseva Drada",
+     "count": 1,
+     "worn": false
+    },
+    {
+     "item": "01190202",
+     "name": "W'ganba",
+     "count": 1,
+     "worn": false,
+     "links": "290e000000000000"
+    }
+   ]
   },
   {
    "npc": 16,
@@ -210,9 +368,29 @@
     "0x5039500"
    ],
    "face": "000000000000000000000000",
-   "weapon": "01090000",
-   "weapon_name": "Saber",
-   "links": ""
+   "weapon": "01120800",
+   "weapon_name": "Thunder Cannon",
+   "links": "",
+   "kit": [
+    {
+     "item": "01120800",
+     "name": "Thunder Cannon",
+     "count": 1,
+     "worn": true
+    },
+    {
+     "item": "01010600",
+     "name": "Hanzo",
+     "count": 1,
+     "worn": false
+    },
+    {
+     "item": "01060400",
+     "name": "Dual Slasher",
+     "count": 1,
+     "worn": false
+    }
+   ]
   },
   {
    "npc": 18,
@@ -229,7 +407,15 @@
    "face": "000000000000000000000000",
    "weapon": "01090000",
    "weapon_name": "Saber",
-   "links": ""
+   "links": "",
+   "kit": [
+    {
+     "item": "01090000",
+     "name": "Saber",
+     "count": 1,
+     "worn": true
+    }
+   ]
   },
   {
    "npc": 21,
@@ -246,7 +432,15 @@
    "face": "000000000000000000000000",
    "weapon": "01140200",
    "weapon_name": "Autogun",
-   "links": ""
+   "links": "",
+   "kit": [
+    {
+     "item": "01140200",
+     "name": "Autogun",
+     "count": 1,
+     "worn": true
+    }
+   ]
   },
   {
    "npc": 25,
@@ -261,9 +455,36 @@
     "0x513C400"
    ],
    "face": "000000000000000000000000",
-   "weapon": "01090000",
-   "weapon_name": "Saber",
-   "links": ""
+   "weapon": "01080601",
+   "weapon_name": "Ryo-Misaki",
+   "links": "290e2b0e00000000",
+   "kit": [
+    {
+     "item": "01080601",
+     "name": "Ryo-Misaki",
+     "count": 1,
+     "worn": true
+    },
+    {
+     "item": "01030502",
+     "name": "Mukarad",
+     "count": 1,
+     "worn": false
+    },
+    {
+     "item": "01130202",
+     "name": "Arb Oga",
+     "count": 1,
+     "worn": false
+    },
+    {
+     "item": "01190401",
+     "name": "Canara",
+     "count": 1,
+     "worn": false,
+     "links": "290e2b0e00000000"
+    }
+   ]
   },
   {
    "npc": 33,
@@ -278,9 +499,30 @@
     "0x503C500"
    ],
    "face": "000000000000000000000000",
-   "weapon": "01090000",
-   "weapon_name": "Saber",
-   "links": ""
+   "weapon": "01090A00",
+   "weapon_name": "Blackheart",
+   "links": "290e000000000000",
+   "kit": [
+    {
+     "item": "01090A00",
+     "name": "Blackheart",
+     "count": 1,
+     "worn": true
+    },
+    {
+     "item": "01010600",
+     "name": "Hanzo",
+     "count": 1,
+     "worn": false
+    },
+    {
+     "item": "01190501",
+     "name": "Crozara",
+     "count": 1,
+     "worn": false,
+     "links": "290e000000000000"
+    }
+   ]
   }
  ],
  "columns": [

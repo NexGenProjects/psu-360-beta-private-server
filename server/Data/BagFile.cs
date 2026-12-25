@@ -856,6 +856,8 @@ namespace PsuServer.Data
         public static bool MeleeWithElement(BagItem item) { var t = Hex(DetailOf((uint)item.Code)?.Tail, TailBytes); return item.Code >> 24 == WeaponType && t[ShotKindAt] == MeleeKind && (t[ElementAt] != 0 || item.Element > 0); }
         public static int ElementPercent(BagItem item) { var t = Tail((uint)item.Code, 0, null, item); return t[ElementAt] == 0 ? 0 : t[ElementPercentAt]; }
 
+        /// <summary>A weapon's stars less one, 0 to 11 (tail +7, the low six bits: 823DF1D0; added 2026-12-24).</summary>
+        public static int Stars(uint code) { return Hex(DetailOf(code)?.Tail, TailBytes)[GrindAt + 1] & 0x3F; }
         public static int Rank(uint code) { return Hex(DetailOf(code)?.Tail, TailBytes)[GrindAt] & 0x0F; }
         /// <summary>One byte of an item's tail (item_details.json): the dressing room reads a clothes item's colour at 0x0A (added 2026-12-20).</summary>
         public static byte TailByte(uint code, int at) { return Hex(DetailOf(code)?.Tail, TailBytes)[at]; }
@@ -1059,13 +1061,13 @@ namespace PsuServer.Data
         /// (their stats' seventh value, which grows fastest for a Force) and the casting weapon's, times the technic's power at its level (its tier
         /// row's first u16: 101% for Resta, 151% for Giresta at level 1). 0 for any other technic.
         /// </summary>
-        public static int TechnicHeal(Character c, Zones.PhotonArt technic)
+        public static int TechnicHeal(Character c, Zones.PhotonArt technic, int level = 0)      // level: a computer partner's, from their weapon; 0 = what the player knows (added 2026-12-24)
         {
             const int StatTp = 6, PowerAt = 6, Percent = 100;
             if (c == null || technic == null || !technic.Technic || technic.Family != HealFamily || (technic.Kind != RestaKind && technic.Kind != GirestaKind)) return 0;
             var weapon = c.Items.FirstOrDefault(i => i.Equipped != 0 && i.Type == WeaponType && Hand((uint)i.Code) != LeftHand);
             int tp = NumbersOf(c).Stats[StatTp] + R.U16(DetailData((uint)(weapon?.Code ?? 0)), PowerAt);
-            return Math.Max(1, tp * R.U16(ArtRow(technic, TechnicLevel(c, technic)), 0) / Percent);
+            return Math.Max(1, tp * R.U16(ArtRow(technic, level > 0 ? level : TechnicLevel(c, technic)), 0) / Percent);
         }
 
         const int HealFamily = 5, RestaKind = 0, GirestaKind = 1;

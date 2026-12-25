@@ -846,7 +846,7 @@
    ],
    "menu": "Clad 6",
    "title": "Clad 6",
-   "music": "guardians-city",
+   "music": "clad-6",
    "purpose": "Clad 6 (asked 2026-12-20): a choice in the doors' server select list (the uni-cube's 021E list); arrives at x -6.4, y 38.0, z -10.9, facing 184. A town, not a mission: area 2 (cg, flags 0x03E70200 in the area table at 8271AC18: 0x200 = no weapons), so the map goes in as xf_sn_cg8116_00, a copy of PSPI's full lobby xf_sn_sn8256_00 (since 2026-12-21; the DLC Importer's map merge clad-6-doors writes it with the sliding doors) (sn: 0x03E70000, weapons out) that the Game Launcher makes (copy_of)"
   },
   {

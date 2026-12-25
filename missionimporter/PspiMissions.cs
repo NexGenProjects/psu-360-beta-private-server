@@ -112,13 +112,14 @@ namespace MissionImporter
                             string kind = S(d, "kind");
                             m.Doors.Add(new DoorSpot { Id = Next("b" + bn + "-" + kind + "-", m.Doors.Select(x => x.Id)), Block = bn, Kind = kind, X = F(d, "x"), Y = F(d, "y"), Z = F(d, "z"), Facing = F(d, "facing"),
                                 ArriveX = ar != null ? F(ar, "x") : 0, ArriveY = ar != null ? F(ar, "y") : 0, ArriveZ = ar != null ? F(ar, "z") : 0, ArriveFacing = ar != null ? F(ar, "facing") : 0,
-                                Radius = d.ContainsKey("radius") ? F(d, "radius") : 20, AfterFight = S(d, "afterFight"),
+                                StoryFlags = Kept(d, "afterFlags", "waitsFlag"), Radius = d.ContainsKey("radius") ? F(d, "radius") : 20, AfterFight = S(d, "afterFight"),
                                 Model = d.ContainsKey("model") ? I(d, "model") : 0, OpensWithKey = d.ContainsKey("key") && I(d, "key") != 255 ? I(d, "key") : -1 });      // a key door: its model and key (the full game's, added 2026-12-21)
                         }
                         foreach (Dictionary<string, object> g in L(b, "enemies"))
                         {
                             var grp = new EnemyGroup { Id = S(g, "id"), Block = bn, X = F(g, "x"), Y = F(g, "y"), Z = F(g, "z"), Facing = F(g, "facing"), Wake = F(g, "wake"), Walk = F(g, "walk"),
-                                Sequencing = g.TryGetValue("waves", out var w) && w is bool wb && wb, SequenceMode = SequencingMode.Waves };
+                                Sequencing = g.TryGetValue("waves", out var w) && w is bool wb && wb, SequenceMode = SequencingMode.Waves,
+                                RaisesFlag = I(g, "raisesFlag"), WaitsFlag = I(g, "waitsFlag"), StoryFlags = Kept(g, "endsFlag", "sega") };      // the game's own flags and waves (tools/pspi_room.py, added 2026-12-25)
                             foreach (object[] row in L(g, "rows").Cast<object[]>())
                             {
                                 var e = new EnemyKind { Enemy = (string)row[0], Count = Convert.ToInt32(row[1]) };
@@ -135,7 +136,7 @@ namespace MissionImporter
                         {
                             int k = m.Boxes.Count(o => o.Block == bn);
                             m.Boxes.Add(new BoxSpot { Id = "b" + bn + "-box-" + (k + 1), Block = bn, X = F(x, "x"), Y = F(x, "y"), Z = F(x, "z"), Facing = F(x, "facing"),
-                                Model = models[k % models.Length], Hits = I(x, "hits"), DropType = I(x, "dropType"), Slot = 768 + k });
+                                Model = x.ContainsKey("model") ? I(x, "model") : models[k % models.Length], StoryFlags = Kept(x, "raisesFlag", "waitsFlag"), Hits = I(x, "hits"), DropType = I(x, "dropType"), Slot = 768 + k });
                         }
                         // the full game's scenery, healing pads, PP refills and checkpoints (Map objects; added 2026-12-21)
                         if (b.ContainsKey("things"))
@@ -214,6 +215,13 @@ namespace MissionImporter
             for (int t = 1; ; t++)
                 try { act(); return; }
                 catch (IOException e) when (t < 5) { Console.WriteLine("MongoDB slow on " + what + " (" + e.Message.Split('.')[0] + "), again in " + 3 * t + " s"); System.Threading.Thread.Sleep(3000 * t); }
+        }
+
+        /// <summary>The fields of a list's row the editor only carries along (MissionData's GroupKeys, DoorKeys, BoxKeys), as it keeps them. Added 2026-12-25.</summary>
+        static string Kept(Dictionary<string, object> row, params string[] keys)
+        {
+            var kept = keys.Where(row.ContainsKey).ToDictionary(k => k, k => row[k]);
+            return kept.Count == 0 ? "" : new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.Serialize(kept);
         }
 
         static float Dist(float ax, float az, float bx, float bz) => (float)Math.Sqrt((ax - bx) * (ax - bx) + (az - bz) * (az - bz));

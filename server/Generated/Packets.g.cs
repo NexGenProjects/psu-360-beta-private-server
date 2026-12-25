@@ -641,21 +641,21 @@ namespace PsuServer.Generated
         public const int DetailSize = 24;
     }
 
-    /// <summary>jukebox-songs (1325 S2C, offline server). Client handler unknown. The Jukebox's songs (TMyRoomMenuJukeBox 823718A0 opens with C2S 130D kind 0x17, 82369FA8): the offline server answers with this (823C9E20 - 823C9A70: 0x50 bytes, channel 3, +0x30 32 bytes each 1 = every song there). Picking one (130D kind 0x18, 8236A038, +0x38 the song) the offline server keeps it (room +0xC0C) and sends everyone in the room S2C 130E kind 0x14 (+0x38 the song; client 82365848 - 82361B38 plays it). sheets/mag_storage.json.</summary>
+    /// <summary>jukebox-songs (1325 S2C, offline server). Client handler unknown. The Jukebox's songs (TMyRoomMenuJukeBox 823718A0 opens with C2S 130D kind 0x17, 82369FA8): the offline server answers with this (823C9E20 - 823C9A70: 0x50 bytes, channel 3, +0x30 32 bytes each 1 = every song there; ours has 128 since 2026-12-24: the game with our patch keeps as many as the packet's length says, one without it copies the first 32 and leaves the rest). Picking one (130D kind 0x18, 8236A038, +0x38 the song) the offline server keeps it (room +0xC0C) and sends everyone in the room S2C 130E kind 0x14 (+0x38 the song; client 82365848 - 82361B38 plays it). sheets/mag_storage.json.</summary>
     public static class JukeboxSongs
     {
         public const byte Category = 0x13, Sub = 0x25, Channel = 3;
-        public const int Size = 80;
+        public const int Size = 176;
         public static byte[] Build(ushort lid, uint destGid, byte[] songs)
         {
             var p = W.New(Size, Category, Sub, Channel);
             W.U16(p, 0x8, (ushort)(lid));
             W.U32Be(p, 0x1C, (uint)(0x11300));
             W.U32(p, 0x20, (uint)(destGid));
-            W.Bytes(p, 0x30, songs, 32);
+            W.Bytes(p, 0x30, songs, 128);
             return p;
         }
-        public const int SongsSize = 32;
+        public const int SongsSize = 128;
     }
 
     /// <summary>store-item (130F C2S, decomp). Client handler 823685B4. Store in the mag (TMyRoomMenuItemStockLeave, 823709E0 - 82368968): +0x30 u16 0, +0x32 u16 how many, +0x3C which storage (0 or 2 the mag's, 1 the shop's), +0x44 the bag item's id, +0x48 its 0x20 bytes. The game puts it in its own storage list (82364A88) and asks again (130D 0x16); no answer is read. The server takes it off its bag and keeps it in the character's mag storage (Lobby.MagStore, MongoDB mongo_db-Mag-Storage). +0x30 is the kind: 0 store (82368968), 4 give to the mag (82369590, TMyRoomMenuGiveItem's Yes: +0x44 the bag id, +0x48 the item, no count: one of it), answered by S2C 1312. Kind 2 (and 5) inserts a synthesis board into the mag (82368D88, TMyRoomMenuProductBoard's Yes): +0x32 the board slot to overwrite (FFFF: the first free one), +0x44 the bag id, +0x48 the board's 0x20 bytes; the game has already taken it off its bag (82233E50). Lobby.InsertBoard (mag_storage.json boards_about).</summary>
@@ -2103,6 +2103,26 @@ namespace PsuServer.Generated
         public const int ListedSize = 16;
     }
 
+    /// <summary>recover-prices (1A04 S2C, static). Client handler 82357BA8. A photon charger's prices (TObjCureMachinePP opens TPpRecoverCounter 82388368, which sends 1A01 event 3 and waits in state 1 for its +0x2C0, set by 82387E78): the Meseta for one missing PP = Scale x Stars[the weapon's stars - 1] x Types[weapon type]; f32 each, little-endian on the wire. The beta's own server (823D3B78) sends 1.0, 10..120 (82745EA4) and 26 times 1.0 (82745ED8). Then 1A01 event 4 pays for every weapon (+0x38 the price), event 5 for one (+0x3C its item id)</summary>
+    public static class RecoverPrices
+    {
+        public const byte Category = 0x1A, Sub = 0x04, Channel = 3;
+        public const int Size = 204;
+        public static byte[] Build(ushort lid, uint destGid, float scale, byte[] stars, byte[] types)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(lid));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.F32(p, 0x30, (float)(scale));
+            W.Bytes(p, 0x34, stars, 48);
+            W.Bytes(p, 0x64, types, 104);
+            return p;
+        }
+        public const int StarsSize = 48;
+        public const int TypesSize = 104;
+    }
+
     /// <summary>party-list-ask (1701 C2S, decomp). Client handler 8238F610. The counter's Join a party (8238F610 - 8238ECE8, 0x34 bytes, nothing in it): answered by S2C 1701.</summary>
     public static class PartyListAsk
     {
@@ -2451,6 +2471,160 @@ namespace PsuServer.Generated
             return p;
         }
         public const int NameSize = 16;
+    }
+
+    /// <summary>phone-ask-rooms (0234 C2S, decomp). Client handler 823686D0. The Vision phone, Go to room: a partner card picked (82380948 - 82369760), +0x2C its id. The window waits in state 5 for S2C 0235 (added 2026-12-24).</summary>
+    public static class PhoneAskRooms
+    {
+        public const byte Category = 0x02, Sub = 0x34, Channel = 2;
+        public const int Size = 48;
+        public static uint Gid(byte[] p) { return R.U32(p, 0x2C); }
+    }
+
+    /// <summary>phone-rooms (0235 S2C, decomp). Client handler 8220B7D0. The answer to 0234: that player's characters, 4 rows of 0x48 bytes from +0x30: 32 UTF-16 letters of name (none = no such character), 8 bytes unread. 823807C8 lists them when there are two or more, else asks at once whether to go (added 2026-12-24).</summary>
+    public static class PhoneRooms
+    {
+        public const byte Category = 0x02, Sub = 0x35, Channel = 3;
+        public const int Size = 336;
+        public static byte[] Build(ushort lid, uint destGid, uint gid, byte[] rooms)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(lid));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.U32(p, 0x2C, (uint)(gid));
+            W.Bytes(p, 0x30, rooms, 288);
+            return p;
+        }
+        public const int RoomsSize = 288;
+    }
+
+    /// <summary>phone-go (1304 C2S, decomp). Client handler 82361220. Go to that room (82369848): +0x2C whose, +0x30 which of their characters, +0x34 the room lock's number + 1 (0 = none typed). Every Vision phone list sends it. The window waits for S2C 1326, or for the trip itself (added 2026-12-24).</summary>
+    public static class PhoneGo
+    {
+        public const byte Category = 0x13, Sub = 0x04, Channel = 2;
+        public const int Size = 56;
+        public static uint Gid(byte[] p) { return R.U32(p, 0x2C); }
+        public static byte Slot(byte[] p) { return R.U8(p, 0x30); }
+        public static ushort Password(byte[] p) { return R.U16(p, 0x34); }
+    }
+
+    /// <summary>phone-go-reply (1326 S2C, decomp). Client handler 82366480. The answer to 1304 when the player can't go in: +0x30 4 = the game asks for the room lock's number, anything else = 'You cannot enter this room at this time.' (82380DC8, 823805C0; added 2026-12-24).</summary>
+    public static class PhoneGoReply
+    {
+        public const byte Category = 0x13, Sub = 0x26, Channel = 3;
+        public const int Size = 52;
+        public static byte[] Build(ushort lid, uint destGid, byte status)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(lid));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.U8(p, 0x30, (byte)(status));
+            return p;
+        }
+    }
+
+    /// <summary>phone-search (1313 C2S, decomp). Client handler 823687A8. The Vision phone, Search for a shop (82369698): +0x30 by what (0 name, 1 ad, 4 item, 5 recommended), +0x34 1, +0x38 the words, 32 UTF-16 letters (added 2026-12-24).</summary>
+    public static class PhoneSearch
+    {
+        public const byte Category = 0x13, Sub = 0x13, Channel = 2;
+        public const int Size = 120;
+        public static ushort Kind(byte[] p) { return R.U16(p, 0x30); }
+        public static uint Count(byte[] p) { return R.U32(p, 0x34); }
+        public const int TextSize = 64;
+        public static string Text(byte[] p) { return R.Utf16(p, 0x38, 64); }
+    }
+
+    /// <summary>phone-found (1314 S2C, decomp). Client handler 82365CD0. The answer to 1313: +0x32 the same kind, +0x34 how many, then 30 rows of 0x148 bytes, all always sent (the swap turns 30): +0 shop's owner (UTF-16, 0x40 bytes), +0x40/+0x41 two bytes the info window shows, +0x48 u32 gid, +0x4C u32 slot, +0x50 the ad (0xF8 bytes). 0 = 'No shops found.' (added 2026-12-24).</summary>
+    public static class PhoneFound
+    {
+        public const byte Category = 0x13, Sub = 0x14, Channel = 3;
+        public const int Size = 9896;
+        public static byte[] Build(ushort lid, uint destGid, ushort kind, uint count, byte[] shops)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(lid));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.U16(p, 0x32, (ushort)(kind));
+            W.U32(p, 0x34, (uint)(count));
+            W.Bytes(p, 0x38, shops, 9840);
+            return p;
+        }
+        public const int ShopsSize = 9840;
+    }
+
+    /// <summary>phone-news-list (1316 S2C, decomp). Client handler 82365D30. The Vision phone's news: +0x30 not 0 = this list replaces the one the game keeps, +0x32 how many (at most 24), then rows of 0x84 bytes: +0 title (15 UTF-16 letters), +0x20 who from (31), +0x60 u16 year, +0x62 month, +0x63 day. As the offline server builds it (823CD2A0; added 2026-12-24).</summary>
+    public static class PhoneNewsList
+    {
+        public const byte Category = 0x13, Sub = 0x16, Channel = 3;
+        public const int Size = 3220;
+        public static byte[] Build(ushort lid, uint destGid, ushort changed, ushort count, byte[] news)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(lid));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.U16(p, 0x30, (ushort)(changed));
+            W.U16(p, 0x32, (ushort)(count));
+            W.Bytes(p, 0x34, news, 3168);
+            return p;
+        }
+        public const int NewsSize = 3168;
+    }
+
+    /// <summary>phone-news-text (1317 S2C, decomp). Client handler 82365E00. The text of one of the news: +0x30, 900 UTF-16 letters at most (82381530 copies 0x70A bytes). As the offline server builds it (823CD318; added 2026-12-24).</summary>
+    public static class PhoneNewsText
+    {
+        public const byte Category = 0x13, Sub = 0x17, Channel = 3;
+        public const int Size = 1856;
+        public static byte[] Build(ushort lid, uint destGid, byte[] text)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(lid));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.Bytes(p, 0x30, text, 1802);
+            return p;
+        }
+        public const int TextSize = 1802;
+    }
+
+    /// <summary>phone-visitors (1320 S2C, decomp). Client handler 82365CF8. The Vision phone, View visitor log: +0x30 how many (at most 20; 0 = 'No visitors yet.'), then rows of 0x50 bytes: +0 u16 year, +2 month, +3 day, +4 hour, +5 minute, +8 u32 gid, +0xC u8 slot, +0x10 name (0x40 bytes; client 82382198). As the offline server builds it (823CD398; added 2026-12-24).</summary>
+    public static class PhoneVisitors
+    {
+        public const byte Category = 0x13, Sub = 0x20, Channel = 3;
+        public const int Size = 1652;
+        public static byte[] Build(ushort lid, uint destGid, uint count, byte[] rows)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(lid));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.U32(p, 0x30, (uint)(count));
+            W.Bytes(p, 0x34, rows, 1600);
+            return p;
+        }
+        public const int RowsSize = 1600;
+    }
+
+    /// <summary>phone-visited (1321 S2C, decomp). Client handler 82365D00. The Vision phone, Recently visited rooms: +0x30 how many (at most 20; 0 = 'No shops visited yet.'), then rows of 0x148 bytes: +8 u32 gid, +0xC u8 slot, +0xD and +0xE two bytes the info window shows, +0x10 name (0x40 bytes), +0x50 the shop's ad (0xF8 bytes; client 82384180) (added 2026-12-24).</summary>
+    public static class PhoneVisited
+    {
+        public const byte Category = 0x13, Sub = 0x21, Channel = 3;
+        public const int Size = 6612;
+        public static byte[] Build(ushort lid, uint destGid, uint count, byte[] rows)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(lid));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.U32(p, 0x30, (uint)(count));
+            W.Bytes(p, 0x34, rows, 6560);
+            return p;
+        }
+        public const int RowsSize = 6560;
     }
 
 }

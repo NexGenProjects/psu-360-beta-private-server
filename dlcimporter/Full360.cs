@@ -136,6 +136,7 @@ namespace NpcViewer
             var list = new List<Dictionary<string, object>>();
             int maps = 0, sounds = 0, already = 0;
             long bytes = 0;
+            var renumber = Program.Renumber(src);
             using (var p = new Stfs(pkg))
             {
                 foreach (var e in p.Entries.Where(x => !x.Folder))
@@ -144,11 +145,14 @@ namespace NpcViewer
                     bool map = parts.Length == 2 && (parts[0] == "Scene" || parts[0] == "Scene2") && parts[1].StartsWith("xf_sn_") && parts[1].EndsWith(".nbl");
                     bool sound = parts.Length == 1 && parts[0].EndsWith(".adx", StringComparison.OrdinalIgnoreCase);
                     if (!map && !sound) continue;
+                    // a map whose number another game's map has here: under the sheet's free number (renumber, added 2026-12-24)
+                    string own = parts[parts.Length - 1], free = null;
+                    if (map && renumber.TryGetValue(own.Substring(6, own.Length - 13), out free)) parts[1] = "xf_sn_" + free + "_00.nbl";
                     string to = Path.Combine(data, Path.Combine(parts));
                     if (File.Exists(to)) { already++; continue; }
                     if (!dry) p.CopyTo(e, to);
                     bytes += e.Size;
-                    if (map) { maps++; list.Add(new Dictionary<string, object> { { "name", Path.GetFileNameWithoutExtension(parts[1]) }, { "folder", parts[0] }, { "area", parts[1].Substring(6, 2) }, { "size", e.Size } }); }
+                    if (map) { maps++; list.Add(new Dictionary<string, object> { { "name", Path.GetFileNameWithoutExtension(parts[1]) }, { "folder", parts[0] }, { "area", parts[1].Substring(6, 2) }, { "size", e.Size } }); if (free != null) list.Last()["own_name"] = Path.GetFileNameWithoutExtension(own); }
                     else sounds++;
                 }
             }

@@ -208,25 +208,66 @@ namespace MissionImporter
             x = s.X + vx * cos + vz * sin; y = s.Y + vy; z = s.Z - vx * sin + vz * cos;
         }
 
+        /// <summary>How far a model reaches from the middle of its foot, in the map's units (added 2026-12-24).</summary>
+        static float ModelReach(ModelSpot s)
+        {
+            var e = ModelCache.Get(s);
+            if (e.Model == null) return 0;
+            float k = e.FromPackage ? s.Size / Math.Max(1e-6f, s.ConvertedSize) : s.Size;
+            return k * Math.Max(e.H, (float)Math.Sqrt(e.W * e.W + e.D * e.D) / 2);
+        }
+
+        /// <summary>Brings a model to the middle of the view, near enough to fill a good part of it, in 2D and 3D (added 2026-12-24: a whole map in view drew a new model a few dots wide).</summary>
+        public void ShowModel(ModelSpot s)
+        {
+            float reach = Math.Max(4, ModelReach(s));
+            cx = s.X; cz = s.Z; cy = s.Y + (ModelCache.Get(s).Model == null ? 0 : reach / 3);
+            zoom = Math.Max(0.02f, Math.Min(20f, Math.Min(Math.Max(100, Width), Math.Max(100, Height)) / (reach * 6)));
+            if (Map != null) fitted3DMap = Map;       // or turning 3D View on would go back to the whole map
+            camPitch = 0.5f;
+            camDist = Math.Max(40f, Math.Min(12000f, reach * 5));
+            Invalidate();
+        }
+
+        /// <summary>Where a new model stands: the floor in the middle of the view; with no floor there (the hollow of a ring, or the view moved off the map), the nearest floor. Added 2026-12-24.</summary>
+        public (float X, float Y, float Z) SpotForModel()
+        {
+            float? here = Map?.Ground(cx, cz);
+            if (here != null) return (cx, here.Value, cz);
+            var mids = Map?.Tris.Where(t => t.Floor).Select(t => (X: (t.A.X + t.B.X + t.C.X) / 3, Y: (t.A.Y + t.B.Y + t.C.Y) / 3, Z: (t.A.Z + t.B.Z + t.C.Z) / 3)).ToList();
+            if (mids == null || mids.Count == 0) return (cx, cy, cz);
+            var near = mids.OrderBy(t => (t.X - cx) * (t.X - cx) + (t.Z - cz) * (t.Z - cz)).First();
+            return (near.X, Map.Ground(near.X, near.Z) ?? near.Y, near.Z);
+        }
+
         void DrawModelSpot2D(Graphics g, ModelSpot s, bool sel, bool lck)
         {
             var e = ModelCache.Get(s);
             var col = Color.FromArgb(200, 140, 255);
             if (e.Model != null && e.Draw.Count > 0)
             {
+                // from above, in its own colours, the lowest first (a faint violet shadow before 2026-12-24)
+                var at = new PointF[e.Model.Verts.Count]; var high = new float[at.Length];
+                for (int i = 0; i < at.Length; i++)
+                {
+                    var v = e.Model.Verts[i];
+                    ModelSpotPlace(s, e, v.X, v.Y, v.Z, out var x, out high[i], out var z);
+                    at[i] = Screen(x, z);
+                }
                 var poly = new PointF[3];
-                using (var br = new SolidBrush(Color.FromArgb(70, col)))
-                    foreach (var t in e.Draw.Where((_, i) => e.Draw.Count < 1500 || i % 2 == 0))
+                using (var br = new SolidBrush(col))
+                    foreach (var t in e.Draw.OrderBy(t => high[t.A] + high[t.B] + high[t.C]))
                     {
-                        int j = 0;
-                        foreach (int vi in new[] { t.A, t.B, t.C })
-                        {
-                            var v = e.Model.Verts[vi];
-                            ModelSpotPlace(s, e, v.X, v.Y, v.Z, out var x, out _, out var z);
-                            poly[j++] = Screen(x, z);
-                        }
+                        poly[0] = at[t.A]; poly[1] = at[t.B]; poly[2] = at[t.C];
+                        if (poly.All(q => q.X < 0) || poly.All(q => q.X > Width) || poly.All(q => q.Y < 0) || poly.All(q => q.Y > Height)) continue;
+                        MVert a = e.Model.Verts[t.A], b = e.Model.Verts[t.B], c = e.Model.Verts[t.C];
+                        double ux = b.X - a.X, uy = b.Y - a.Y, uz = b.Z - a.Z, wx = c.X - a.X, wy = c.Y - a.Y, wz = c.Z - a.Z, nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx, nl = Math.Sqrt(nx * nx + ny * ny + nz * nz);
+                        double sh = nl > 0 ? 0.55 + 0.45 * Math.Min(1, Math.Abs((nx * 0.3 + ny * 0.85 + nz * 0.42) / nl)) : 0.8;
+                        br.Color = Color.FromArgb(235, (int)(t.Col.R * sh), (int)(t.Col.G * sh), (int)(t.Col.B * sh));
                         g.FillPolygon(br, poly);
                     }
+                float reach = Math.Max(5, ModelReach(s) * zoom);
+                using (var pen = new Pen(sel ? RotationColor : col, sel ? 2 : 1)) { var o = Screen(s.X, s.Z); if (reach < 4000) g.DrawEllipse(pen, o.X - reach, o.Y - reach, reach * 2, reach * 2); }
             }
             Marker(g, s.X, s.Z, s.Facing, e.Problem != null ? Color.OrangeRed : col, s.Label + (e.Problem != null ? ": " + e.Problem : ""), sel, 7, square: true, locked: lck);
         }
@@ -234,7 +275,7 @@ namespace MissionImporter
         void DrawModelSpot3DMarker(Graphics g, Cam3D cam, ModelSpot s, bool sel, bool lck)
         {
             var e = ModelCache.Get(s);
-            Marker3D(g, cam, s.X, s.Y, s.Z, s.Facing, e.Problem != null ? Color.OrangeRed : Color.FromArgb(200, 140, 255), s.Label, sel, 7, square: true, locked: lck);
+            Marker3D(g, cam, s.X, s.Y, s.Z, s.Facing, e.Problem != null ? Color.OrangeRed : Color.FromArgb(200, 140, 255), s.Label + (e.Problem != null ? ": " + e.Problem : ""), sel, 7, square: true, locked: lck);
         }
 
         /// <summary>The block's imported models as shaded triangles, back to front.</summary>
@@ -270,7 +311,7 @@ namespace MissionImporter
                     float sh = nl > 0 ? 0.5f + 0.5f * Math.Abs((nx * 0.3f + ny * 0.85f + nz * 0.42f) / nl) : 0.75f;
                     if (sel) sh = Math.Min(1.2f, sh * 1.15f);
                     var fill = Color.FromArgb(235, Math.Min(255, (int)(t.Col.R * sh)), Math.Min(255, (int)(t.Col.G * sh)), Math.Min(255, (int)(t.Col.B * sh)));
-                    tris.Add(new DrawTri3D { Ax = pa.X, Ay = pa.Y, Bx = pb.X, By = pb.Y, Cx = pc.X, Cy = pc.Y, Depth = (dep[t.A] + dep[t.B] + dep[t.C]) / 3f, Fill = fill, Stroke = sel ? Color.FromArgb(120, RotationColor) : Color.FromArgb(60, 0, 0, 0) });
+                    tris.Add(new DrawTri3D { Ax = pa.X, Ay = pa.Y, Bx = pb.X, By = pb.Y, Cx = pc.X, Cy = pc.Y, Depth = (dep[t.A] + dep[t.B] + dep[t.C]) / 3f, Fill = fill, Stroke = sel && e.Draw.Count < 200 ? Color.FromArgb(120, RotationColor) : Color.FromArgb(e.Draw.Count < 600 ? 60 : 15, 0, 0, 0) });      // on a detailed model the lines would hide its colours (2026-12-24)
                 }
             }
             if (tris.Count == 0) return;
@@ -302,6 +343,11 @@ namespace MissionImporter
             tip.SetToolTip(low, "Cut the selected imported model down to what the Xbox 360 draws well and write it as the game's own .ynj/.ynt/.xvr package.");
             panel.Controls.Add(imp);
             panel.Controls.Add(low);
+            // a model file dropped on the map comes in the same way (added 2026-12-24)
+            sky.AllowDrop = true;
+            string Dropped(DragEventArgs e) => (e.Data.GetData(DataFormats.FileDrop) as string[])?.FirstOrDefault(ModelImport.Reads);
+            sky.DragEnter += (s, e) => e.Effect = Dropped(e) != null ? DragDropEffects.Copy : DragDropEffects.None;
+            sky.DragDrop += (s, e) => { var f = Dropped(e); if (f != null) BeginInvoke((Action)(() => ImportModel(f))); };
         }
 
         static string LastModelDir;
@@ -339,35 +385,71 @@ namespace MissionImporter
             catch (Exception x) { Console.WriteLine("stopped: " + x.Message); return 1; }
         }
 
-        void ImportModel()
+        void ImportModel() => ImportModel(null);
+
+        /// <summary>
+        /// Import model: reads the file (asked for when path is null), asks its size, places it on the floor in the middle of the view, converts it for the game
+        /// and brings it into view. Whatever stops it is said in a window (converting by itself, the view and the plain words added 2026-12-24).
+        /// </summary>
+        void ImportModel(string path)
         {
-            if (lobbyMode || current == null || current.Blocks.Count == 0) { MessageBox.Show(this, "Open a mission that has a block first: a model is placed in a block.\n\nPick a mission on the left, or File > New mission and add a map as its first block.", "Import model", MessageBoxButtons.OK, MessageBoxIcon.Information); return; }
-            string path;
-            using (var dlg = new OpenFileDialog { Title = "Import a 3D model", Filter = ModelImport.Filter, InitialDirectory = LastModelDir ?? "" })
-            {
-                if (dlg.ShowDialog(this) != DialogResult.OK) return;
-                path = dlg.FileName;
-            }
+            const string title = "Import model";
+            if (lobbyMode || current == null || current.Blocks.Count == 0) { MessageBox.Show(this, "Open a mission that has a block first: a model is placed in a block.\n\nPick a mission on the left, or File > New mission and add a map as its first block.", title, MessageBoxButtons.OK, MessageBoxIcon.Information); return; }
+            if (path == null)
+                using (var dlg = new OpenFileDialog { Title = "Import a 3D model", Filter = ModelImport.Filter, InitialDirectory = LastModelDir ?? "" })
+                {
+                    if (dlg.ShowDialog(this) != DialogResult.OK) return;
+                    path = dlg.FileName;
+                }
             LastModelDir = Path.GetDirectoryName(path);
             ImportedModel m;
+            string file = Path.GetFileName(path);
             Cursor = Cursors.WaitCursor;
+            Say("Reading " + file + "...");
             try { m = ModelImport.Load(path); m.ScaleAndStand(1); }
-            catch (Exception x) { Cursor = Cursors.Default; MessageBox.Show(this, "That model could not be read: " + x.Message, "Import model", MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
+            catch (Exception x) { Cursor = Cursors.Default; Say(file + " was not imported: " + x.Message); MessageBox.Show(this, file + " was not imported: " + x.Message, title, MessageBoxButtons.OK, MessageBoxIcon.Warning); return; }
             Cursor = Cursors.Default;
             float size;
-            using (var f = new ImportModelForm(m)) { if (f.ShowDialog(this) != DialogResult.OK) return; size = f.Size3D; }
+            using (var f = new ImportModelForm(m)) { if (f.ShowDialog(this) != DialogResult.OK) { Say(file + " was not placed: the window was closed without Place in this block."); return; } size = f.Size3D; }
+            PlaceModel(path, m, size, out string trouble);
+            if (trouble != null) MessageBox.Show(this, "The model is in the map, but it could not be converted for the game: " + trouble + "\n\nPress Convert to low poly... to try other settings. Until then players don't see it.", title, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+
+        /// <summary>The part of Import model after its windows: the model placed, converted (trouble: why not, or null), selected and in view. Added 2026-12-24.</summary>
+        ModelSpot PlaceModel(string path, ImportedModel m, float size, out string trouble)
+        {
+            if (sky.BlockNumber != Block || sky.Mission != current) ShowBlock(Block);       // a map being looked at, or a lobby: back to the block the model goes in
             PushMissionUndo();
-            var (vx, vy, vz) = sky.ViewCentre;
-            var md = CurrentMap();
-            var spot = new ModelSpot { Id = NextId("b" + Block + "-model-", current.Models.Select(o => o.Id)), Block = Block, Source = path, Size = size, X = vx, Z = vz, Y = md?.Ground(vx, vz) ?? vy };
+            var (x, y, z) = sky.SpotForModel();
+            var spot = new ModelSpot { Id = NextId("b" + Block + "-model-", current.Models.Select(o => o.Id)), Block = Block, Source = path, Size = size, X = x, Z = z, Y = y };
             ModelCache.Put("src:" + path, m, false);
             current.Models.Add(spot);
+            trouble = null;
+            Cursor = Cursors.WaitCursor;
+            try { Sharing.Needs.ConvertModels(new[] { spot }, dataDir); }
+            catch (Exception e) { trouble = e.Message; }
+            finally { Cursor = Cursors.Default; }
             FillThings();
             Select(spot);
-            sky.Selected = spot;
-            sky.Invalidate();
+            sky.ShowModel(spot);
             tabs.SelectedTab = tabs.TabPages.Cast<TabPage>().FirstOrDefault(p => p.Text == "In this block") ?? tabs.SelectedTab;      // where Convert to low poly is (added 2026-12-23)
-            Say(spot.Label + " placed at the view's centre: drag it where it goes, then Convert to low poly for the Xbox 360.");
+            Say(spot.Id + ": " + Path.GetFileName(path) + (trouble == null ? " is in block " + Block + ", converted for the game (" + spot.Triangles + " triangles). Drag it where it goes, then Save to MongoDB. 3D View shows its shape, Fit the whole map."
+                : " is in block " + Block + ", but not converted: " + trouble));
+            return spot;
+        }
+
+        /// <summary>Before a save: models not converted yet, or changed in size since, are converted, since the server leaves the others out. False: the save was called off. Added 2026-12-24.</summary>
+        bool ModelsReady()
+        {
+            if (current.Models.All(s => s.IsConverted)) return true;
+            Cursor = Cursors.WaitCursor;
+            try { Sharing.Needs.ConvertModels(current.Models, dataDir); FillThings(); thingGrid.Refresh(); sky.Invalidate(); return true; }
+            catch (Exception x)
+            {
+                Cursor = Cursors.Default;
+                return MessageBox.Show(this, "An imported model could not be converted for the game: " + x.Message + "\n\nSave anyway? The mission plays without it.", "Save", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes;
+            }
+            finally { Cursor = Cursors.Default; }
         }
 
         void ConvertModel()
@@ -421,10 +503,22 @@ namespace MissionImporter
     sealed class ImportModelForm : Form
     {
         readonly NumericUpDown height = new NumericUpDown { DecimalPlaces = 1, Minimum = 0.1m, Maximum = 100000, Width = 90, Increment = 5 };
-        readonly NumericUpDown size = new NumericUpDown { DecimalPlaces = 4, Minimum = 0.0001m, Maximum = 100000, Width = 90, Increment = 0.1m };
+        readonly NumericUpDown size = new NumericUpDown { DecimalPlaces = 6, Minimum = 0.000001m, Maximum = 1000000000, Width = 110, Increment = 0.1m };
         readonly float modelHeight;
         bool busy;
         public float Size3D => (float)size.Value;
+
+        /// <summary>
+        /// Game units for one unit of the file, to begin with: real size when the file gives its unit (FBX) and the model is then between a mug and a house, else
+        /// as it is when its longest side is 4 to 400, else a longest side of 40. By the longest side since 2026-12-24: a flat model's height made it gigantic.
+        /// </summary>
+        internal static float StartSize(ImportedModel m)
+        {
+            const double UnitsAMetre = 10;
+            m.Bounds(out var x0, out var y0, out var z0, out var x1, out var y1, out var z1);
+            double longest = Math.Max(1e-12, Math.Max(x1 - x0, Math.Max(y1 - y0, z1 - z0))), metres = longest * m.UnitMetres;
+            return (float)(metres >= 0.3 && metres <= 40 ? m.UnitMetres * UnitsAMetre : m.UnitMetres <= 0 && longest >= 4 && longest <= 400 ? 1 : 40 / longest);
+        }
 
         public ImportModelForm(ImportedModel m)
         {
@@ -442,12 +536,14 @@ namespace MissionImporter
             side.Controls.Add(height);
             side.Controls.Add(new Label { AutoSize = true, MaximumSize = new Size(240, 0), Text = "or game units for one unit of the file:" });
             side.Controls.Add(size);
-            // a sensible start: as it is when that is between 2 and 400 units tall, else 21 (a barrel's)
-            float start = modelHeight >= 2 && modelHeight <= 400 ? 1 : 21 / modelHeight;
-            size.Value = (decimal)Math.Max(0.0001, Math.Min(100000, Math.Round(start, 4)));
-            height.Value = (decimal)Math.Max(0.1, Math.Min(100000, Math.Round(modelHeight * (float)size.Value, 1)));
-            height.ValueChanged += (s, e) => { if (busy) return; busy = true; size.Value = (decimal)Math.Max(0.0001, Math.Min(100000, Math.Round((double)height.Value / modelHeight, 4))); busy = false; };
-            size.ValueChanged += (s, e) => { if (busy) return; busy = true; height.Value = (decimal)Math.Max(0.1, Math.Min(100000, Math.Round(modelHeight * (double)size.Value, 1))); busy = false; };
+            float start = StartSize(m);
+            bool flat = y1 - y0 < 1e-3f * Math.Max(x1 - x0, z1 - z0);      // a floor or a sign lying down has no height to go by
+            if (flat) height.Enabled = false;
+            decimal Fit(double v, NumericUpDown n) => (decimal)Math.Max((double)n.Minimum, Math.Min((double)n.Maximum, Math.Round(v, n.DecimalPlaces)));
+            size.Value = Fit(start, size);
+            height.Value = Fit(modelHeight * (double)size.Value, height);
+            height.ValueChanged += (s, e) => { if (busy) return; busy = true; size.Value = Fit((double)height.Value / modelHeight, size); busy = false; };
+            size.ValueChanged += (s, e) => { if (busy) return; busy = true; height.Value = Fit(modelHeight * (double)size.Value, height); busy = false; };
             var notes = string.Join("\r\n", m.Materials.Select(x => "material " + x.Name + ": " + (x.Texture != null ? Path.GetFileName(x.TexturePath ?? "(in the file)") + " " + x.Texture.Width + "x" + x.Texture.Height : string.IsNullOrEmpty(x.TextureWanted) ? "colour only" : "picture not found (" + x.TextureWanted + ")")).Take(12));
             side.Controls.Add(new Label { AutoSize = true, MaximumSize = new Size(240, 0), Text = "\r\n" + notes + (m.Notes.Count > 0 ? "\r\n" + string.Join("\r\n", m.Notes.Distinct().Take(6)) : "") });
             var buttons = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = 38, FlowDirection = FlowDirection.RightToLeft, Padding = new Padding(4) };
@@ -502,7 +598,8 @@ namespace MissionImporter
             go.Click += (s, e) => Run();
             top.Controls.Add(go);
 
-            var split = new SplitContainer { Dock = DockStyle.Fill, SplitterDistance = 540 };
+            var split = new SplitContainer { Dock = DockStyle.Fill };
+            Shown += (s, e) => split.SplitterDistance = Math.Max(split.Panel1MinSize, split.Width / 2);      // set before the window had its width, it left the converted model a sliver (2026-12-24)
             split.Panel1.Controls.Add(before); split.Panel2.Controls.Add(after);
             var bottom = new Panel { Dock = DockStyle.Bottom, Height = 170 };
             var row = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = 38, Padding = new Padding(4) };

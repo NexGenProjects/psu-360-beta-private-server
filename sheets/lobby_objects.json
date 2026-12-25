@@ -1,6 +1,6 @@
 {
  "sheet": "lobby_objects",
- "about": "The full game's own objects in the lobbies (added 2026-12-21, the full conversion to the Xbox 360 full game): townspeople (TObjNpc, type 18), name boards (53), benches (56), PP refill machines (62), save points (40) and scenery (4), from Extra Mode (quest 13001) by tools/extra_mode.py. One row = one object, written into its place's set_r0.rel after everything else (ZoneFiles), with the full game's own settings bytes (params, hex). place: a zones row; class and type: the object's; pos, rot: where it stands and its turn (degrees). talk / lines (people, by tools/full360_talk.py): the talk number the game names the person's talk event by (the params' +2, moved from 900 when a talk_npcs person of the place has it) and what they say, one bubble a line, from Extra Mode's own script; none = they don't talk. caption (boards, by tools/full360_boards.py): the words the full game's script puts on a name board (obj.set_caption with the board's slot, params +0x10); the server sets it when a player arrives.",
+ "about": "The full game's own objects in the lobbies (added 2026-12-21, the full conversion to the Xbox 360 full game): townspeople (TObjNpc, type 18), name boards (53), benches (56), PP refill machines (62), save points (40) and scenery (4), from Extra Mode (quest 13001) by tools/extra_mode.py. One row = one object, written into its place's set_r0.rel after everything else (ZoneFiles), with the full game's own settings bytes (params, hex). place: a zones row; class and type: the object's; pos, rot: where it stands and its turn (degrees). talk / lines (people, by tools/full360_talk.py): the talk number the game names the person's talk event by (the params' +2, moved from 900 when a talk_npcs person of the place has it) and what they say, one bubble a line, from Extra Mode's own script; none = they don't talk. caption (boards, by tools/full360_boards.py): the words the full game's script puts on a name board (obj.set_caption with the board's slot, params +0x10); the server sets it when a player arrives. Type 42 (TMyRoomSetter, added 2026-12-24) is one of a room's fixed things; its settings start with the slot, the kind (1 = Vision phone) and the model.",
  "columns": [
   "id",
   "place",
@@ -28036,6 +28036,1374 @@
    "source": "request 2026-12-23: 'setup all of the npcs now'; the PC Clementine patch, quest 200000 (DATA/be700a239bd497b97ba0d2c90bd46d1a) zone 4 map 1"
   },
   {
+   "id": "casino-light-0",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "038400003f8000000000ff000020ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 0: hidden until map flag 32 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-1",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -9.73,
+    0.0
+   ],
+   "params": "038400003f8000000000ff000021ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 1: hidden until map flag 33 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-2",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -19.46,
+    0.0
+   ],
+   "params": "038400003f8000000000ff000022ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 2: hidden until map flag 34 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-3",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -29.19,
+    0.0
+   ],
+   "params": "038400003f8000000000ff000023ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 3: hidden until map flag 35 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-4",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -38.92,
+    0.0
+   ],
+   "params": "038400003f8000000000ff000024ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 4: hidden until map flag 36 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-5",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -48.65,
+    0.0
+   ],
+   "params": "038400003f8000000000ff000025ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 5: hidden until map flag 37 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-6",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -58.38,
+    0.0
+   ],
+   "params": "038400003f8000000000ff000026ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 6: hidden until map flag 38 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-7",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -68.11,
+    0.0
+   ],
+   "params": "038400003f8000000000ff000027ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 7: hidden until map flag 39 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-8",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -77.84,
+    0.0
+   ],
+   "params": "038400003f8000000000ff000028ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 8: hidden until map flag 40 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-9",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -87.57,
+    0.0
+   ],
+   "params": "038400003f8000000000ff000029ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 9: hidden until map flag 41 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-10",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -97.3,
+    0.0
+   ],
+   "params": "038400003f8000000000ff00002affffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 10: hidden until map flag 42 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-11",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -107.025,
+    0.0
+   ],
+   "params": "038400003f8000000000ff00002bffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 11: hidden until map flag 43 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-12",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -116.755,
+    0.0
+   ],
+   "params": "038400003f8000000000ff00002cffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 12: hidden until map flag 44 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-13",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -126.485,
+    0.0
+   ],
+   "params": "038400003f8000000000ff00002dffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 13: hidden until map flag 45 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-14",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -136.215,
+    0.0
+   ],
+   "params": "038400003f8000000000ff00002effffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 14: hidden until map flag 46 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-15",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -145.945,
+    0.0
+   ],
+   "params": "038400003f8000000000ff00002fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 15: hidden until map flag 47 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-16",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -155.675,
+    0.0
+   ],
+   "params": "038400003f8000000000ff000030ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 16: hidden until map flag 48 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-17",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -165.405,
+    0.0
+   ],
+   "params": "038400003f8000000000ff000031ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 17: hidden until map flag 49 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-18",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -175.135,
+    0.0
+   ],
+   "params": "038400003f8000000000ff000032ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 18: hidden until map flag 50 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-19",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    175.135,
+    0.0
+   ],
+   "params": "038400003f8000000000ff000033ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 19: hidden until map flag 51 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-20",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    165.405,
+    0.0
+   ],
+   "params": "038400003f8000000000ff000034ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 20: hidden until map flag 52 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-21",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    155.675,
+    0.0
+   ],
+   "params": "038400003f8000000000ff000035ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 21: hidden until map flag 53 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-22",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    145.945,
+    0.0
+   ],
+   "params": "038400003f8000000000ff000036ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 22: hidden until map flag 54 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-23",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    136.215,
+    0.0
+   ],
+   "params": "038400003f8000000000ff000037ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 23: hidden until map flag 55 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-24",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    126.485,
+    0.0
+   ],
+   "params": "038400003f8000000000ff000038ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 24: hidden until map flag 56 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-25",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    116.755,
+    0.0
+   ],
+   "params": "038400003f8000000000ff000039ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 25: hidden until map flag 57 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-26",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    107.025,
+    0.0
+   ],
+   "params": "038400003f8000000000ff00003affffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 26: hidden until map flag 58 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-27",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    97.3,
+    0.0
+   ],
+   "params": "038400003f8000000000ff00003bffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 27: hidden until map flag 59 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-28",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    87.57,
+    0.0
+   ],
+   "params": "038400003f8000000000ff00003cffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 28: hidden until map flag 60 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-29",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    77.84,
+    0.0
+   ],
+   "params": "038400003f8000000000ff00003dffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 29: hidden until map flag 61 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-30",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    68.11,
+    0.0
+   ],
+   "params": "038400003f8000000000ff00003effffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 30: hidden until map flag 62 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-31",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    58.38,
+    0.0
+   ],
+   "params": "038400003f8000000000ff00003fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 31: hidden until map flag 63 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-32",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    48.65,
+    0.0
+   ],
+   "params": "038400003f8000000000ff000040ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 32: hidden until map flag 64 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-33",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    38.92,
+    0.0
+   ],
+   "params": "038400003f8000000000ff000041ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 33: hidden until map flag 65 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-34",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    29.19,
+    0.0
+   ],
+   "params": "038400003f8000000000ff000042ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 34: hidden until map flag 66 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-35",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    19.46,
+    0.0
+   ],
+   "params": "038400003f8000000000ff000043ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 35: hidden until map flag 67 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-36",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    9.73,
+    0.0
+   ],
+   "params": "038400003f8000000000ff000044ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over number 36: hidden until map flag 68 is on (settings +0x0C; Casino.Lights switches it). Model 900 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-37",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "038500003f8000000000ff000045ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over 1-12: hidden until map flag 69 is on (settings +0x0C; Casino.Lights switches it). Model 901 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-38",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    -116.76,
+    0.0
+   ],
+   "params": "038500003f8000000000ff000046ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over 13-24: hidden until map flag 70 is on (settings +0x0C; Casino.Lights switches it). Model 901 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-39",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    126.49,
+    0.0
+   ],
+   "params": "038500003f8000000000ff000047ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over 25-36: hidden until map flag 71 is on (settings +0x0C; Casino.Lights switches it). Model 901 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-40",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "038600003f8000000000ff000048ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over red: hidden until map flag 72 is on (settings +0x0C; Casino.Lights switches it). Model 902 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-light-41",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    175.13,
+    0.0
+   ],
+   "params": "038600003f8000000000ff000049ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "Roulette light over black: hidden until map flag 73 is on (settings +0x0C; Casino.Lights switches it). Model 902 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'slot machine no workie' and 'the roulette in the middle of the map is not moving'; the online game's lights (xf_d_lobby_object.afs slot 7; PSUC.exe 6DAE20, 6DB010, 6DB110)"
+  },
+  {
+   "id": "casino-slot-body",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    3000.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "038700003f8000000000ff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The slot machine's close-up, body: far above the room, hidden until the player's own game shows it (tools/slot_patch.py). Model 903 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'This is what the slot machine is supposed to look like' (the user's pictures); xf_d_lobby_object.afs slot 8"
+  },
+  {
+   "id": "casino-slot-reel1",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    3000.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "038800003f8000000000ff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The slot machine's close-up, reel1: far above the room, hidden until the player's own game shows it (tools/slot_patch.py). Model 904 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'This is what the slot machine is supposed to look like' (the user's pictures); xf_d_lobby_object.afs slot 8"
+  },
+  {
+   "id": "casino-slot-reel2",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    3000.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "038900003f8000000000ff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The slot machine's close-up, reel2: far above the room, hidden until the player's own game shows it (tools/slot_patch.py). Model 905 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'This is what the slot machine is supposed to look like' (the user's pictures); xf_d_lobby_object.afs slot 8"
+  },
+  {
+   "id": "casino-slot-reel3",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    3000.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "038a00003f8000000000ff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The slot machine's close-up, reel3: far above the room, hidden until the player's own game shows it (tools/slot_patch.py). Model 906 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'This is what the slot machine is supposed to look like' (the user's pictures); xf_d_lobby_object.afs slot 8"
+  },
+  {
+   "id": "casino-slot-gadget",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    3000.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "038b00003f8000000000ff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The slot machine's close-up, gadget: far above the room, hidden until the player's own game shows it (tools/slot_patch.py). Model 907 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'This is what the slot machine is supposed to look like' (the user's pictures); xf_d_lobby_object.afs slot 8"
+  },
+  {
+   "id": "casino-slot-beam0",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    3000.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "038c00003f8000000000ff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The slot machine's close-up, beam0: far above the room, hidden until the player's own game shows it (tools/slot_patch.py). Model 908 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'This is what the slot machine is supposed to look like' (the user's pictures); xf_d_lobby_object.afs slot 8"
+  },
+  {
+   "id": "casino-slot-beam1",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    3000.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "038d00003f8000000000ff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The slot machine's close-up, beam1: far above the room, hidden until the player's own game shows it (tools/slot_patch.py). Model 909 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'This is what the slot machine is supposed to look like' (the user's pictures); xf_d_lobby_object.afs slot 8"
+  },
+  {
+   "id": "casino-slot-beam2",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    3000.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "038e00003f8000000000ff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The slot machine's close-up, beam2: far above the room, hidden until the player's own game shows it (tools/slot_patch.py). Model 910 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'This is what the slot machine is supposed to look like' (the user's pictures); xf_d_lobby_object.afs slot 8"
+  },
+  {
+   "id": "casino-slot-beam3",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    3000.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "038f00003f8000000000ff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The slot machine's close-up, beam3: far above the room, hidden until the player's own game shows it (tools/slot_patch.py). Model 911 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'This is what the slot machine is supposed to look like' (the user's pictures); xf_d_lobby_object.afs slot 8"
+  },
+  {
+   "id": "casino-slot-beam4",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    3000.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "039000003f8000000000ff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The slot machine's close-up, beam4: far above the room, hidden until the player's own game shows it (tools/slot_patch.py). Model 912 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'This is what the slot machine is supposed to look like' (the user's pictures); xf_d_lobby_object.afs slot 8"
+  },
+  {
+   "id": "casino-slot-lamp0",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    3000.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "039100003f8000000000ff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The slot machine's close-up, lamp0: far above the room, hidden until the player's own game shows it (tools/slot_patch.py). Model 913 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'This is what the slot machine is supposed to look like' (the user's pictures); xf_d_lobby_object.afs slot 8"
+  },
+  {
+   "id": "casino-slot-lamp1",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    3000.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "039200003f8000000000ff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The slot machine's close-up, lamp1: far above the room, hidden until the player's own game shows it (tools/slot_patch.py). Model 914 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'This is what the slot machine is supposed to look like' (the user's pictures); xf_d_lobby_object.afs slot 8"
+  },
+  {
+   "id": "casino-slot-lamp2",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    3000.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "039300003f8000000000ff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The slot machine's close-up, lamp2: far above the room, hidden until the player's own game shows it (tools/slot_patch.py). Model 915 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'This is what the slot machine is supposed to look like' (the user's pictures); xf_d_lobby_object.afs slot 8"
+  },
+  {
+   "id": "casino-slot-lamp3",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    3000.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "039400003f8000000000ff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The slot machine's close-up, lamp3: far above the room, hidden until the player's own game shows it (tools/slot_patch.py). Model 916 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'This is what the slot machine is supposed to look like' (the user's pictures); xf_d_lobby_object.afs slot 8"
+  },
+  {
+   "id": "casino-slot-lamp4",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    3000.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "039500003f8000000000ff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The slot machine's close-up, lamp4: far above the room, hidden until the player's own game shows it (tools/slot_patch.py). Model 917 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'This is what the slot machine is supposed to look like' (the user's pictures); xf_d_lobby_object.afs slot 8"
+  },
+  {
+   "id": "casino-slot-prize0",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    3000.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "039600003f8000000000ff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The slot machine's close-up, prize0: far above the room, hidden until the player's own game shows it (tools/slot_patch.py). Model 918 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'This is what the slot machine is supposed to look like' (the user's pictures); xf_d_lobby_object.afs slot 8"
+  },
+  {
+   "id": "casino-slot-prize1",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    3000.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "039700003f8000000000ff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The slot machine's close-up, prize1: far above the room, hidden until the player's own game shows it (tools/slot_patch.py). Model 919 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'This is what the slot machine is supposed to look like' (the user's pictures); xf_d_lobby_object.afs slot 8"
+  },
+  {
+   "id": "casino-slot-prize2",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    3000.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "039800003f8000000000ff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The slot machine's close-up, prize2: far above the room, hidden until the player's own game shows it (tools/slot_patch.py). Model 920 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'This is what the slot machine is supposed to look like' (the user's pictures); xf_d_lobby_object.afs slot 8"
+  },
+  {
+   "id": "casino-slot-prize3",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    3000.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "039900003f8000000000ff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The slot machine's close-up, prize3: far above the room, hidden until the player's own game shows it (tools/slot_patch.py). Model 921 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'This is what the slot machine is supposed to look like' (the user's pictures); xf_d_lobby_object.afs slot 8"
+  },
+  {
+   "id": "casino-slot-prize4",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    3000.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "039a00003f8000000000ff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The slot machine's close-up, prize4: far above the room, hidden until the player's own game shows it (tools/slot_patch.py). Model 922 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'This is what the slot machine is supposed to look like' (the user's pictures); xf_d_lobby_object.afs slot 8"
+  },
+  {
+   "id": "casino-slot-prize5",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    3000.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "039b00003f8000000000ff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The slot machine's close-up, prize5: far above the room, hidden until the player's own game shows it (tools/slot_patch.py). Model 923 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'This is what the slot machine is supposed to look like' (the user's pictures); xf_d_lobby_object.afs slot 8"
+  },
+  {
+   "id": "casino-slot-prize6",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    3000.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "039c00003f8000000000ff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The slot machine's close-up, prize6: far above the room, hidden until the player's own game shows it (tools/slot_patch.py). Model 924 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'This is what the slot machine is supposed to look like' (the user's pictures); xf_d_lobby_object.afs slot 8"
+  },
+  {
+   "id": "casino-slot-prize7",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    3000.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "039d00003f8000000000ff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The slot machine's close-up, prize7: far above the room, hidden until the player's own game shows it (tools/slot_patch.py). Model 925 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'This is what the slot machine is supposed to look like' (the user's pictures); xf_d_lobby_object.afs slot 8"
+  },
+  {
+   "id": "casino-slot-neon",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    3000.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "039e00003f8000000000ff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The slot machine's close-up, neon: far above the room, hidden until the player's own game shows it (tools/slot_patch.py). Model 926 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'This is what the slot machine is supposed to look like' (the user's pictures); xf_d_lobby_object.afs slot 8"
+  },
+  {
+   "id": "casino-slot-fever",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    3000.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "039f00003f8000000000ff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The slot machine's close-up, fever: far above the room, hidden until the player's own game shows it (tools/slot_patch.py). Model 927 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'This is what the slot machine is supposed to look like' (the user's pictures); xf_d_lobby_object.afs slot 8"
+  },
+  {
+   "id": "casino-slot-coin0",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    3000.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "03a000003f8000000000ff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The slot machine's close-up, coin0: far above the room, hidden until the player's own game shows it (tools/slot_patch.py). Model 928 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'This is what the slot machine is supposed to look like' (the user's pictures); xf_d_lobby_object.afs slot 8"
+  },
+  {
+   "id": "casino-slot-coin1",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    3000.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "03a100003f8000000000ff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The slot machine's close-up, coin1: far above the room, hidden until the player's own game shows it (tools/slot_patch.py). Model 929 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'This is what the slot machine is supposed to look like' (the user's pictures); xf_d_lobby_object.afs slot 8"
+  },
+  {
+   "id": "casino-slot-coin2",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    3000.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "03a200003f8000000000ff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The slot machine's close-up, coin2: far above the room, hidden until the player's own game shows it (tools/slot_patch.py). Model 930 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'This is what the slot machine is supposed to look like' (the user's pictures); xf_d_lobby_object.afs slot 8"
+  },
+  {
+   "id": "casino-slot-rates",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    3000.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "03a300003f8000000000ff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The slot machine's close-up, rates: far above the room, hidden until the player's own game shows it (tools/slot_patch.py). Model 931 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'This is what the slot machine is supposed to look like' (the user's pictures); xf_d_lobby_object.afs slot 8"
+  },
+  {
+   "id": "casino-slot-rates2",
+   "place": "full-cz9300",
+   "class": 4,
+   "type": 4,
+   "pos": [
+    0.0,
+    3000.0,
+    0.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "03a400003f8000000000ff00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The slot machine's close-up, rates2: far above the room, hidden until the player's own game shows it (tools/slot_patch.py). Model 932 is in our own copy of the casino's map file",
+   "source": "request 2026-12-24 'This is what the slot machine is supposed to look like' (the user's pictures); xf_d_lobby_object.afs slot 8"
+  },
+  {
    "id": "casino-machine-1",
    "place": "full-cz9300",
    "class": 4,
@@ -28050,8 +29418,8 @@
     0.0,
     0.0
    ],
-   "params": "41d0000041a0000041a0000041a0000000000000000000000385010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
-   "purpose": "The spot before slot machine 1: the action button starts its script EVENT.coli_unit9300_obje901 (casino.json, CasinoScript.cs)",
+   "params": "41d0000041a0000041a0000041a000003dcccccd000000000385010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The spot before slot machine 1: the action button starts its script EVENT.coli_unit9300_obje901 (casino.json, CasinoScript.cs). +0x10 = 0.1 s inside: with 0 the area only counts in the frame a player steps in (8211F408), so the button never met it",
    "source": "request 2026-12-23: 'The casino map is supposed to have a lot of things you can do and there not setup'; type 9 (8211F9C0) as the full game's lobbies use it, +0x1A = 1 needs the button; casino/out/engine"
   },
   {
@@ -28069,8 +29437,8 @@
     0.0,
     0.0
    ],
-   "params": "41d0000041a0000041a0000041a0000000000000000000000386010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
-   "purpose": "The spot before slot machine 2: the action button starts its script EVENT.coli_unit9300_obje902 (casino.json, CasinoScript.cs)",
+   "params": "41d0000041a0000041a0000041a000003dcccccd000000000386010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The spot before slot machine 2: the action button starts its script EVENT.coli_unit9300_obje902 (casino.json, CasinoScript.cs). +0x10 = 0.1 s inside: with 0 the area only counts in the frame a player steps in (8211F408), so the button never met it",
    "source": "request 2026-12-23: 'The casino map is supposed to have a lot of things you can do and there not setup'; type 9 (8211F9C0) as the full game's lobbies use it, +0x1A = 1 needs the button; casino/out/engine"
   },
   {
@@ -28088,8 +29456,8 @@
     0.0,
     0.0
    ],
-   "params": "41d0000041a0000041a0000041a0000000000000000000000387010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
-   "purpose": "The spot before slot machine 3: the action button starts its script EVENT.coli_unit9300_obje903 (casino.json, CasinoScript.cs)",
+   "params": "41d0000041a0000041a0000041a000003dcccccd000000000387010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The spot before slot machine 3: the action button starts its script EVENT.coli_unit9300_obje903 (casino.json, CasinoScript.cs). +0x10 = 0.1 s inside: with 0 the area only counts in the frame a player steps in (8211F408), so the button never met it",
    "source": "request 2026-12-23: 'The casino map is supposed to have a lot of things you can do and there not setup'; type 9 (8211F9C0) as the full game's lobbies use it, +0x1A = 1 needs the button; casino/out/engine"
   },
   {
@@ -28107,8 +29475,8 @@
     0.0,
     0.0
    ],
-   "params": "41d0000041a0000041a0000041a0000000000000000000000388010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
-   "purpose": "The spot before slot machine 4: the action button starts its script EVENT.coli_unit9300_obje904 (casino.json, CasinoScript.cs)",
+   "params": "41d0000041a0000041a0000041a000003dcccccd000000000388010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The spot before slot machine 4: the action button starts its script EVENT.coli_unit9300_obje904 (casino.json, CasinoScript.cs). +0x10 = 0.1 s inside: with 0 the area only counts in the frame a player steps in (8211F408), so the button never met it",
    "source": "request 2026-12-23: 'The casino map is supposed to have a lot of things you can do and there not setup'; type 9 (8211F9C0) as the full game's lobbies use it, +0x1A = 1 needs the button; casino/out/engine"
   },
   {
@@ -28126,8 +29494,8 @@
     0.0,
     0.0
    ],
-   "params": "41d0000041a0000041a0000041a0000000000000000000000389010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
-   "purpose": "The spot before slot machine 5: the action button starts its script EVENT.coli_unit9300_obje905 (casino.json, CasinoScript.cs)",
+   "params": "41d0000041a0000041a0000041a000003dcccccd000000000389010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The spot before slot machine 5: the action button starts its script EVENT.coli_unit9300_obje905 (casino.json, CasinoScript.cs). +0x10 = 0.1 s inside: with 0 the area only counts in the frame a player steps in (8211F408), so the button never met it",
    "source": "request 2026-12-23: 'The casino map is supposed to have a lot of things you can do and there not setup'; type 9 (8211F9C0) as the full game's lobbies use it, +0x1A = 1 needs the button; casino/out/engine"
   },
   {
@@ -28145,8 +29513,8 @@
     0.0,
     0.0
    ],
-   "params": "41d0000041a0000041a0000041a000000000000000000000038a010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
-   "purpose": "The spot before slot machine 6: the action button starts its script EVENT.coli_unit9300_obje906 (casino.json, CasinoScript.cs)",
+   "params": "41d0000041a0000041a0000041a000003dcccccd00000000038a010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The spot before slot machine 6: the action button starts its script EVENT.coli_unit9300_obje906 (casino.json, CasinoScript.cs). +0x10 = 0.1 s inside: with 0 the area only counts in the frame a player steps in (8211F408), so the button never met it",
    "source": "request 2026-12-23: 'The casino map is supposed to have a lot of things you can do and there not setup'; type 9 (8211F9C0) as the full game's lobbies use it, +0x1A = 1 needs the button; casino/out/engine"
   },
   {
@@ -28164,8 +29532,8 @@
     0.0,
     0.0
    ],
-   "params": "41d0000041a0000041a0000041a000000000000000000000038b010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
-   "purpose": "The spot before slot machine 7: the action button starts its script EVENT.coli_unit9300_obje907 (casino.json, CasinoScript.cs)",
+   "params": "41d0000041a0000041a0000041a000003dcccccd00000000038b010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The spot before slot machine 7: the action button starts its script EVENT.coli_unit9300_obje907 (casino.json, CasinoScript.cs). +0x10 = 0.1 s inside: with 0 the area only counts in the frame a player steps in (8211F408), so the button never met it",
    "source": "request 2026-12-23: 'The casino map is supposed to have a lot of things you can do and there not setup'; type 9 (8211F9C0) as the full game's lobbies use it, +0x1A = 1 needs the button; casino/out/engine"
   },
   {
@@ -28183,8 +29551,8 @@
     0.0,
     0.0
    ],
-   "params": "41d0000041a0000041a0000041a000000000000000000000038c010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
-   "purpose": "The spot before slot machine 8: the action button starts its script EVENT.coli_unit9300_obje908 (casino.json, CasinoScript.cs)",
+   "params": "41d0000041a0000041a0000041a000003dcccccd00000000038c010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The spot before slot machine 8: the action button starts its script EVENT.coli_unit9300_obje908 (casino.json, CasinoScript.cs). +0x10 = 0.1 s inside: with 0 the area only counts in the frame a player steps in (8211F408), so the button never met it",
    "source": "request 2026-12-23: 'The casino map is supposed to have a lot of things you can do and there not setup'; type 9 (8211F9C0) as the full game's lobbies use it, +0x1A = 1 needs the button; casino/out/engine"
   },
   {
@@ -28202,8 +29570,8 @@
     0.0,
     0.0
    ],
-   "params": "41d0000041a0000041a0000041a000000000000000000000038d010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
-   "purpose": "The spot before slot machine 9: the action button starts its script EVENT.coli_unit9300_obje909 (casino.json, CasinoScript.cs)",
+   "params": "41d0000041a0000041a0000041a000003dcccccd00000000038d010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The spot before slot machine 9: the action button starts its script EVENT.coli_unit9300_obje909 (casino.json, CasinoScript.cs). +0x10 = 0.1 s inside: with 0 the area only counts in the frame a player steps in (8211F408), so the button never met it",
    "source": "request 2026-12-23: 'The casino map is supposed to have a lot of things you can do and there not setup'; type 9 (8211F9C0) as the full game's lobbies use it, +0x1A = 1 needs the button; casino/out/engine"
   },
   {
@@ -28221,8 +29589,8 @@
     0.0,
     0.0
    ],
-   "params": "41d0000041a0000041a0000041a000000000000000000000038e010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
-   "purpose": "The spot before slot machine 10: the action button starts its script EVENT.coli_unit9300_obje910 (casino.json, CasinoScript.cs)",
+   "params": "41d0000041a0000041a0000041a000003dcccccd00000000038e010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The spot before slot machine 10: the action button starts its script EVENT.coli_unit9300_obje910 (casino.json, CasinoScript.cs). +0x10 = 0.1 s inside: with 0 the area only counts in the frame a player steps in (8211F408), so the button never met it",
    "source": "request 2026-12-23: 'The casino map is supposed to have a lot of things you can do and there not setup'; type 9 (8211F9C0) as the full game's lobbies use it, +0x1A = 1 needs the button; casino/out/engine"
   },
   {
@@ -28240,8 +29608,8 @@
     0.0,
     0.0
    ],
-   "params": "41d0000041a0000041a0000041a000000000000000000000038f010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
-   "purpose": "The spot before slot machine 11: the action button starts its script EVENT.coli_unit9300_obje911 (casino.json, CasinoScript.cs)",
+   "params": "41d0000041a0000041a0000041a000003dcccccd00000000038f010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The spot before slot machine 11: the action button starts its script EVENT.coli_unit9300_obje911 (casino.json, CasinoScript.cs). +0x10 = 0.1 s inside: with 0 the area only counts in the frame a player steps in (8211F408), so the button never met it",
    "source": "request 2026-12-23: 'The casino map is supposed to have a lot of things you can do and there not setup'; type 9 (8211F9C0) as the full game's lobbies use it, +0x1A = 1 needs the button; casino/out/engine"
   },
   {
@@ -28259,8 +29627,8 @@
     0.0,
     0.0
    ],
-   "params": "41d0000041a0000041a0000041a0000000000000000000000390010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
-   "purpose": "The spot before slot machine 12: the action button starts its script EVENT.coli_unit9300_obje912 (casino.json, CasinoScript.cs)",
+   "params": "41d0000041a0000041a0000041a000003dcccccd000000000390010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The spot before slot machine 12: the action button starts its script EVENT.coli_unit9300_obje912 (casino.json, CasinoScript.cs). +0x10 = 0.1 s inside: with 0 the area only counts in the frame a player steps in (8211F408), so the button never met it",
    "source": "request 2026-12-23: 'The casino map is supposed to have a lot of things you can do and there not setup'; type 9 (8211F9C0) as the full game's lobbies use it, +0x1A = 1 needs the button; casino/out/engine"
   },
   {
@@ -28278,9 +29646,104 @@
     0.0,
     0.0
    ],
-   "params": "4364000041a0000041a0000041a0000000000000000000000398010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
-   "purpose": "The roulette floor: the action button asks the server which square the player stands on, then takes a bet (EVENT.coli_unit9300_obje920)",
+   "params": "4364000041a0000041a0000041a000003dcccccd000000000398010000000000000000000000000000000000ffffffffffffffffffffffffffffffffffffffffffffffff",
+   "purpose": "The roulette floor: the action button asks the server which square the player stands on, then takes a bet (EVENT.coli_unit9300_obje920). +0x10 as in the machines areas",
    "source": "request 2026-12-23: 'The casino map is supposed to have a lot of things you can do and there not setup'; casino/out/engine, casino/out/roulette"
+  },
+  {
+   "id": "my-room-vision-phone",
+   "place": "my-room",
+   "class": 6,
+   "type": 42,
+   "pos": [
+    -13.2,
+    9.0,
+    -33.52
+   ],
+   "rot": [
+    0.0,
+    57.0,
+    0.0
+   ],
+   "params": "0000000400000001000000004120000000000000000000000000000000000000",
+   "purpose": "The Vision phone on the desk of Your Room, with its floating screen (ob_xxx_my_monitor, xf_myroom_common.afs entry 6): pressing it opens the game's own menu (TMyRoomMenuTerminal 82381380). Settings: +0 slot 4, +4 kind 1 (8236AEA8: 0 decoration space, 1 Vision phone, 2 partner machine, 3 common box, 4 dressing room, 5 edit shop, 6 room lock, 7 exit), +8 model 0, +0xC radius 10",
+   "source": "request 2026-12-24 'now in front of me is the visiphone you should notice it in the full game'; quest 13001 (xf_qe_off_extra_lobby01) zone 1 xf_sn_cm0001_00 set_r0.rel, the same room with the same desk: same class, place, turn and settings bytes"
+  },
+  {
+   "id": "my-room-bed-1",
+   "place": "my-room",
+   "class": 2,
+   "type": 56,
+   "pos": [
+    35.0,
+    6.0,
+    -5.0
+   ],
+   "rot": [
+    0.0,
+    -90.0,
+    0.0
+   ],
+   "params": "000000013f800000000101000000000041a000004248000000000000c0c0000041500000c2b40000",
+   "purpose": "The edge of the bed: press the button to sit down, again (or walk) to stand up. The full game's own two seats of this room, settings as Sega's; only +9 is 1 as in its online places, so the server keeps two players off one seat",
+   "source": "request 2026-12-24: 'by the way the bed in front of me is supposed to allow me to lay on it', then 'I guess just have it sit on the bed then'; the full game's sets of xf_sn_cm0001_00 (quest xf_qe_off_extra_lobby01), the same room"
+  },
+  {
+   "id": "my-room-bed-2",
+   "place": "my-room",
+   "class": 2,
+   "type": 56,
+   "pos": [
+    35.0,
+    6.0,
+    -15.0
+   ],
+   "rot": [
+    0.0,
+    -90.0,
+    0.0
+   ],
+   "params": "000000023f800000000101000000000041a000004248000000000000c0c0000041500000c2b40000",
+   "purpose": "The edge of the bed: press the button to sit down, again (or walk) to stand up. The full game's own two seats of this room, settings as Sega's; only +9 is 1 as in its online places, so the server keeps two players off one seat",
+   "source": "request 2026-12-24: 'by the way the bed in front of me is supposed to allow me to lay on it', then 'I guess just have it sit on the bed then'; the full game's sets of xf_sn_cm0001_00 (quest xf_qe_off_extra_lobby01), the same room"
+  },
+  {
+   "id": "clad-6-control-seat-1",
+   "place": "clad-6",
+   "class": 2,
+   "type": 56,
+   "pos": [
+    590.937,
+    7.1,
+    767.09
+   ],
+   "rot": [
+    0.0,
+    112.998,
+    0.0
+   ],
+   "params": "0000000d40e0000000010100000000000000000000000000c11ae148c08000004040e56042f20000",
+   "purpose": "A chair at the control room's side desks: press the button to sit down, again (or walk) to stand up",
+   "source": "request 2026-12-24: 'For the warp pad under my feet of where im standing it's supposed to take us to the control room. The control rooms allows us to do missions in it. look into the psp infinity code'; Portable 2 Infinity's lobby quest 2010000, multiplayer zone's set_r0.rel (xf_sn_cg2000_00, our xf_sn_cg8116_00), type 56 seat 13, its settings with the PSP's byte order turned round"
+  },
+  {
+   "id": "clad-6-control-seat-2",
+   "place": "clad-6",
+   "class": 2,
+   "type": 56,
+   "pos": [
+    523.9614,
+    7.1,
+    810.9029
+   ],
+   "rot": [
+    0.0,
+    292.998,
+    0.0
+   ],
+   "params": "0000000f40e000000001010000000000000000000000000041200000c0e00000c040000043960000",
+   "purpose": "A chair at the control room's side desks: press the button to sit down, again (or walk) to stand up",
+   "source": "request 2026-12-24: 'For the warp pad under my feet of where im standing it's supposed to take us to the control room. The control rooms allows us to do missions in it. look into the psp infinity code'; Portable 2 Infinity's lobby quest 2010000, multiplayer zone's set_r0.rel (xf_sn_cg2000_00, our xf_sn_cg8116_00), type 56 seat 15, its settings with the PSP's byte order turned round"
   }
  ]
 }

@@ -35,7 +35,10 @@ namespace MissionImporter
             public List<MapRef> maps { get; set; } = new List<MapRef>();
         }
 
-        static string Sha1(string path) { using (var h = SHA1.Create()) using (var f = File.OpenRead(path)) return BitConverter.ToString(h.ComputeHash(f)).Replace("-", "").ToLowerInvariant(); }
+        static readonly System.Collections.Concurrent.ConcurrentDictionary<string, string> sums = new System.Collections.Concurrent.ConcurrentDictionary<string, string>();
+        /// <summary>A map file's sum, worked out once for as long as the file stays the same: a pack of the whole mission list names each map many times (added 2026-12-25).</summary>
+        static string Sha1(string path) { var f = new FileInfo(path); return sums.GetOrAdd(path + "|" + f.LastWriteTimeUtc.Ticks + "|" + f.Length, _ => Sum(path)); }
+        static string Sum(string path) { using (var h = SHA1.Create()) using (var f = File.OpenRead(path)) return BitConverter.ToString(h.ComputeHash(f)).Replace("-", "").ToLowerInvariant(); }
 
         /// <summary>The map file a block names, in the game's Scene or Scene2 folder, or null.</summary>
         public static string MapPath(string data, string map, out string folder)
@@ -77,6 +80,12 @@ namespace MissionImporter
             notes = new List<string>();
             var c = js.Deserialize<Content>(File.ReadAllText(path));
             if (c == null || c.format != Format || c.mission == null) throw new Exception("this isn't a mission file made by the Level Editor (Mission Importer)");
+            return Take(c, data, psp, notes);
+        }
+
+        /// <summary>A mission file's content made this PC's: its maps found here (Import, and each mission of a set, MissionSet).</summary>
+        internal static Mission Take(Content c, string data, Dictionary<string, PspMaps.Installed> psp, List<string> notes)
+        {
             if (c.version > Version) notes.Add("It was made by a newer Level Editor; anything this one doesn't know is left out.");
             var m = c.mission;
             m.SavedAs = null;

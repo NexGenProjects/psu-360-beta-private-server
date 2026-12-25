@@ -1045,6 +1045,15 @@
    "name": "Event Comedy 4",
    "on_disc": true,
    "source": "game_patch.json music-table-rows, 2026-12-23: the beta's own track 101, whose number the AOTI music has"
+  },
+  {
+   "id": "track-146",
+   "track": 146,
+   "file": "xa_CITY_LOBBY.adx",
+   "name": "Clad 6 lobby (Portable 2 Infinity)",
+   "on_disc": false,
+   "imported_by": "pspi",
+   "source": "game_patch.json music-table-rows row 127 (moved table 82709000), 2026-12-24: the song PSPI's Clad 6 plays (its track 2000, 08E1EBD4; dlc_import.json songs clad-6-lobby says how it was found); the .adx is made in DATA by the DLC Importer's songs step from the player's own disc"
   }
  ]
 }

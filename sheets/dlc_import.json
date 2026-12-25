@@ -77,7 +77,12 @@
    "out": "DLC-AOTI-360",
    "status": "imports",
    "source": "request 2026-12-21: 'Setup everything. Import the new locations and everything'. The add-on is one STFS package (LIVE, content type 2, title 'Phantasy Star Universe: AOTI', 790 files laid out as DATA) inside the zip; dlcimporter/Stfs.cs reads it, Full360.Addon copies what the beta lacks: 275 maps (Scene 103, Scene2 172, all in the beta's 24 area codes: city cg/cx/cy/cz 1000-1002 and 92xx-93xx, 52 rooms cm03xx-, mission areas) and its music (PSO Forest/Cave/Machine/Ship, Illuminus, the bosses'). Left out: no missions (none on the package: they were online), its enemies and bosses (the beta's program has no code for Booma, Gardin, Dark Falz, Mother Brain ...: each enemy has its own SetSelect/Se files in the program; its EnemyLVTable only adds rows 85-128), and its weapons and items (xf_ItemWeaponAll.afs 952 entries named differently from the beta's 583, ga_ItemParam / ga_Text laid out differently).",
-   "map_numbers": 0
+   "map_numbers": 0,
+   "renumber": {
+    "sc7001": "sc9701",
+    "sc7002": "sc9702"
+   },
+   "renumber_about": "added 2026-12-24 (Beach Bum Beast played on a wrong map): this source's maps whose number a Portable / Portable 2 Infinity map already has in the game's folders (map_install), each under a free number of its own; a mission of the online game on such a map is on this number (tools/online_missions.py NUMBERS); here Illusionary Shaft (Online)"
   },
   {
    "id": "aoti",
@@ -119,8 +124,29 @@
     "st8503",
     "st8504",
     "sl9000",
-    "sl9001"
-   ]
+    "sl9001",
+    "sn8010",
+    "sn8012",
+    "sn8013",
+    "sn8015",
+    "sn8017",
+    "sn8020",
+    "sv8002",
+    "sv8003",
+    "sv8008"
+   ],
+   "renumber": {
+    "sn8010": "sn9010",
+    "sn8012": "sn9012",
+    "sn8013": "sn9013",
+    "sn8015": "sn9015",
+    "sn8017": "sn9017",
+    "sn8020": "sn9020",
+    "sv8002": "sv9002",
+    "sv8003": "sv9003",
+    "sv8008": "sv9008"
+   },
+   "renumber_about": "added 2026-12-24 (Beach Bum Beast played on a wrong map): this source's maps whose number a Portable / Portable 2 Infinity map already has in the game's folders (map_install), each under a free number of its own; a mission of the online game on such a map is on this number (tools/online_missions.py NUMBERS)"
   }
  ],
  "formats": [
@@ -621,5 +647,1428 @@
    "door_sound": 0,
    "purpose": "Clad 6 (zones.json clad-6, the town copy xf_sn_cg8116_00 of PSPI's full lobby sn_xxx_psp_lobby, xf_sn_sn8256_00: the hub with the Little Wing room north, the cafe west and the two shop rooms south, its collision reaching into each through the doorways) with the Colony's objects from the beta's xf_sn_cg0001_00 (take: every ob_ file its nbl_obj_unit_filelist.rel names, its obj_param.ynr and obj_particle_info.ynr, the list itself and the teleport cube's effect eff_Point_trans_y75; only the pictures their .ynt lists name): the Colony sliding door ob_dxx_cg0_door01 (obj_param row 660, TObjDoor model 60) the server places in the four doorways (map_doors.json door-clad-6-*), and the teleport cube ob_yxx_all_server_trans. 2026-12-21: PSPI's own door (its object pack 001d2000, rows 5079..5082 renumbered 600..603) never appeared in game, so the beta's door is used; before that the cut-down lobby sn_lxx_8000 (xf_sn_sn8116_00) whose doors were painted shut and whose floor stopped short of them. Added 2026-12-20"
   }
- ]
+ ],
+ "songs_about": "Songs of a PSP disc the game itself plays (dlcimporter/Songs.cs; also alone with DLC Importer pspi <content folder> --songs, which the Game Launcher runs when one is missing): name = the name the PSP game opens it by (file.fpb's CRC-32 name table), target = its file in DATA (never written over), rate = the sample rate it is converted to, gain = how much louder. Added 2026-12-24",
+ "songs": [
+  {
+   "id": "clad-6-lobby",
+   "from": "pspi",
+   "name": "xa_CITY_LOBBY.adx",
+   "target": "xa_CITY_LOBBY.adx",
+   "rate": 48000,
+   "gain": 2,
+   "purpose": "Clad 6's own music (zones.json clad-6, music.json clad-6, play_bgm track 146), added 2026-12-24.",
+   "source": "request 2026-12-24 'clad 6 has different music to play' / 'you may have to import the music from PSPI'. PSPI's lobby is quest 2010000 (its only place cg2000 'Clad 6: Little Wing Sector', Release/xf_sn_cg2000_00.nbl, our xf_sn_sn8256_00); its zone script (MEDIA.FPB 0x329800 script.bin) has one sound.play_bgm (syscall 253, 08952A90), in EVENT.entr_unit2000: push 2, push 0 = track 2 x 1000 + 0, no condition round it; PSPI's track table 08E1E80C row 2000 (08E1EBD4) = xa_CITY_LOBBY.adx = MEDIA.FPB 0x496C000. rate: every song of the 360 beta, full game and AOTI is 48000. gain: PSPI's songs are the 360's at half level (the same masters xa_PALM_CITY, xa_CHARAMAKE, xa_MYROOM: -5.98, -6.02, -5.84 dB)."
+  }
+ ],
+ "map_objects": {
+  "about": "Portable 2 Infinity's maps that get their own objects (boxes, sliding doors, laser fences, terminals, keys, pads, healing pads): the object pack each loads beside it in PSPI, put into the map file (dlcimporter/MapObjects.cs; alone: DLC Importer pspi <content folder> --map-objects). name = the pack as PSPI opens it, pack = its converted file under DATA/DLC-PSPI, maps = the maps as the DLC Importer numbered them. The maps of the missions in Clad 6's control room (tools/pspi_room.py) and, since 2026-12-25, of the older Portable 2 Infinity missions (tools/pspi_missions.py), whose boxes nobody could see. Added 2026-12-25",
+  "packs": [
+   {
+    "name": "Scene/Object/xf_sn_bs0100_ob.nbl",
+    "pack": "_unlisted/13263800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sf8001_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_bs0110_ob.nbl",
+    "pack": "_unlisted/13280800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sk8001_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_bs0200_ob.nbl",
+    "pack": "_unlisted/13299800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sk8002_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_bs0210_ob.nbl",
+    "pack": "_unlisted/132b0000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_si8001_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_bs0300_ob.nbl",
+    "pack": "_unlisted/132c7000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sn8008_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_bs0400_ob.nbl",
+    "pack": "_unlisted/132e5800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sr8001_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_bs0501_ob.nbl",
+    "pack": "_unlisted/13325000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sd8002_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_bs0600_ob.nbl",
+    "pack": "_unlisted/13345800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sd8003_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_bs0701_ob.nbl",
+    "pack": "_unlisted/133af000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sn8009_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_bs0800_ob.nbl",
+    "pack": "_unlisted/133cc000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sn8010_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_bs1100_ob.nbl",
+    "pack": "_unlisted/133f1000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sn8011_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_bs1200_ob.nbl",
+    "pack": "_unlisted/1343f800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sn8012_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_bs1300_ob.nbl",
+    "pack": "_unlisted/1347b000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sn8013_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_bs1400_ob.nbl",
+    "pack": "_unlisted/13494000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sn8014_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_bs1500_ob.nbl",
+    "pack": "_unlisted/134ad800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sn8015_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_bs2000_ob.nbl",
+    "pack": "_unlisted/134d2000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sn8016_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_bs2100_ob.nbl",
+    "pack": "_unlisted/134e6800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sn8017_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_bs2200_ob.nbl",
+    "pack": "_unlisted/134fb000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sm8037_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_bs2300_ob.nbl",
+    "pack": "_unlisted/1350f800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sm8038_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_bs2400_ob.nbl",
+    "pack": "_unlisted/13525000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sp8001_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_bs2500_ob.nbl",
+    "pack": "_unlisted/1354f800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_mc8001_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_bs2600_ob.nbl",
+    "pack": "_unlisted/1357d000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sd8004_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_bs2700_ob.nbl",
+    "pack": "_unlisted/13591800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sn8020_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_bs2800_ob.nbl",
+    "pack": "_unlisted/135a6000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sn8021_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_bs3000_ob.nbl",
+    "pack": "_unlisted/135d9800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sd8005_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_bs3100_ob.nbl",
+    "pack": "_unlisted/135eb800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sn8023_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_bs3200_ob.nbl",
+    "pack": "_unlisted/1360d000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sn8024_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_bs3300_ob.nbl",
+    "pack": "_unlisted/13623800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sn8025_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_bs3400_ob.nbl",
+    "pack": "_unlisted/1364b000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sn8026_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_bs3500_ob.nbl",
+    "pack": "_unlisted/13683000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sn8027_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_bs3600_ob.nbl",
+    "pack": "_unlisted/136a9000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sn8028_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_bs9000_ob.nbl",
+    "pack": "_unlisted/136b8800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sn8029_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_mc0xxx_ob.nbl",
+    "pack": "_unlisted/138de800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_mc8004_00",
+     "xf_sn_mc8006_00",
+     "xf_sn_mc8007_00",
+     "xf_sn_mc8008_00",
+     "xf_sn_mc8009_00",
+     "xf_sn_mc8010_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_mc8056_ob.nbl",
+    "pack": "_unlisted/1391b800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_mc8038_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_mc8xxx_ob.nbl",
+    "pack": "_unlisted/13942800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_mc8022_00",
+     "xf_sn_mc8024_00",
+     "xf_sn_mc8033_00",
+     "xf_sn_mc8037_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_mf3xxx_ob.nbl",
+    "pack": "_unlisted/13a92000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_mf8004_00",
+     "xf_sn_mf8005_00",
+     "xf_sn_mf8006_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_mf4xxx_ob.nbl",
+    "pack": "_unlisted/13abc000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_mf8007_00",
+     "xf_sn_mf8008_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sb0xxx_ob.nbl",
+    "pack": "_unlisted/13b03000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sb8002_00",
+     "xf_sn_sb8003_00",
+     "xf_sn_sb8004_00",
+     "xf_sn_sb8005_00",
+     "xf_sn_sb8006_00",
+     "xf_sn_sb8007_00",
+     "xf_sn_sb8008_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sb5xxx_ob.nbl",
+    "pack": "_unlisted/13bb0000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sb8009_00",
+     "xf_sn_sb8010_00",
+     "xf_sn_sb8011_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sb6xxx_ob.nbl",
+    "pack": "_unlisted/13c04800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sb8018_00",
+     "xf_sn_sb8020_00",
+     "xf_sn_sb8026_00",
+     "xf_sn_sb8027_00",
+     "xf_sn_sb8028_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sc0104_ob.nbl",
+    "pack": "_unlisted/13c6e000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sc8002_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sc0200_ob.nbl",
+    "pack": "_unlisted/13cd4800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sd8007_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sc0xxx_ob.nbl",
+    "pack": "_unlisted/13d3c000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sc8001_00",
+     "xf_sn_sc8004_00",
+     "xf_sn_sc8005_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sc2000_ob.nbl",
+    "pack": "_unlisted/13d92800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sn8074_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sc5xxx_ob.nbl",
+    "pack": "_unlisted/13da8800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sb8033_00",
+     "xf_sn_sb8034_00",
+     "xf_sn_sb8035_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sc6xxx_ob.nbl",
+    "pack": "_unlisted/13def800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sm8039_00",
+     "xf_sn_sm8040_00",
+     "xf_sn_sm8041_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sc7xxx_ob.nbl",
+    "pack": "_unlisted/13e39800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sm8048_00",
+     "xf_sn_sm8049_00",
+     "xf_sn_sm8050_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sc8xxx_ob.nbl",
+    "pack": "_unlisted/13ebd000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sm8051_00",
+     "xf_sn_sm8052_00",
+     "xf_sn_sm8053_00",
+     "xf_sn_sm8054_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sd3xxx_ob.nbl",
+    "pack": "_unlisted/13fa2000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sd8013_00",
+     "xf_sn_sd8014_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sd4xxx_ob.nbl",
+    "pack": "_unlisted/13fcf800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sd8016_00",
+     "xf_sn_sd8017_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sd8xxx_ob.nbl",
+    "pack": "_unlisted/13ffc800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sd8018_00",
+     "xf_sn_sd8021_00",
+     "xf_sn_sd8028_00",
+     "xf_sn_sd8033_00",
+     "xf_sn_sd8034_00",
+     "xf_sn_sd8036_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sf0xxx_ob.nbl",
+    "pack": "_unlisted/140c5000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sf8005_00",
+     "xf_sn_sf8006_00",
+     "xf_sn_sf8008_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_si0xxx_ob.nbl",
+    "pack": "_unlisted/141d4000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_si8002_00",
+     "xf_sn_si8003_00",
+     "xf_sn_si8006_00",
+     "xf_sn_si8007_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_si7xxx_ob.nbl",
+    "pack": "_unlisted/1423e000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_si8008_00",
+     "xf_sn_si8009_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sk3xxx_ob.nbl",
+    "pack": "_unlisted/14312800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sk8005_00",
+     "xf_sn_sk8006_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sk4xxx_ob.nbl",
+    "pack": "_unlisted/14337800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sk8008_00",
+     "xf_sn_sk8009_00",
+     "xf_sn_sk8011_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sk5xxx_ob.nbl",
+    "pack": "_unlisted/1435e800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sk8013_00",
+     "xf_sn_sk8015_00",
+     "xf_sn_sk8022_00",
+     "xf_sn_sk8023_00",
+     "xf_sn_sk8024_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sl0xxx_ob.nbl",
+    "pack": "_unlisted/1446d800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sl8002_00",
+     "xf_sn_sl8003_00",
+     "xf_sn_sl8004_00",
+     "xf_sn_sl8005_00",
+     "xf_sn_sl8006_00",
+     "xf_sn_sl8007_00",
+     "xf_sn_sl8008_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sm0xxx_ob.nbl",
+    "pack": "_unlisted/14554800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sm8001_00",
+     "xf_sn_sm8003_00",
+     "xf_sn_sm8004_00",
+     "xf_sn_sm8005_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sm5120_ob.nbl",
+    "pack": "_unlisted/145c6800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sm8006_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sm5xxx_ob.nbl",
+    "pack": "_unlisted/14609000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sm8007_00",
+     "xf_sn_sm8009_00",
+     "xf_sn_sm8010_00",
+     "xf_sn_sm8014_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sn1xxx_ob.nbl",
+    "pack": "_unlisted/14671800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sn8102_00",
+     "xf_sn_sn8104_00",
+     "xf_sn_sn8105_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sn5xxx_ob.nbl",
+    "pack": "_unlisted/146cb800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sn8106_00",
+     "xf_sn_sn8107_00",
+     "xf_sn_sn8108_00",
+     "xf_sn_sn8109_00",
+     "xf_sn_sn8110_00",
+     "xf_sn_sn8111_00",
+     "xf_sn_sn8115_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sn8xxx_ob.nbl",
+    "pack": "_unlisted/146f8800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sd8046_00",
+     "xf_sn_sd8047_00",
+     "xf_sn_sd8048_00",
+     "xf_sn_sd8049_00",
+     "xf_sn_sd8050_00",
+     "xf_sn_sd8051_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sp0xxx_ob.nbl",
+    "pack": "_unlisted/1475c000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sp8002_00",
+     "xf_sn_sp8003_00",
+     "xf_sn_sp8004_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sp5xxx_ob.nbl",
+    "pack": "_unlisted/148ae000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sp8010_00",
+     "xf_sn_sp8011_00",
+     "xf_sn_sp8012_00",
+     "xf_sn_sp8013_00",
+     "xf_sn_sp8014_00",
+     "xf_sn_sp8015_00",
+     "xf_sn_sp8018_00",
+     "xf_sn_sp8019_00",
+     "xf_sn_sp8020_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sp8xxx_ob.nbl",
+    "pack": "_unlisted/1494e800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sm8056_00",
+     "xf_sn_sm8058_00",
+     "xf_sn_sm8059_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sr0xxx_ob.nbl",
+    "pack": "_unlisted/149a0800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sr8002_00",
+     "xf_sn_sr8003_00",
+     "xf_sn_sr8004_00",
+     "xf_sn_sr8005_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sr1103_ob.nbl",
+    "pack": "_unlisted/14a15800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sr8007_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sr1104_ob.nbl",
+    "pack": "_unlisted/14a3c000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sr8008_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sr1106_ob.nbl",
+    "pack": "_unlisted/14a7f000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sr8010_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sr1xxx_ob.nbl",
+    "pack": "_unlisted/14aa2800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sr8011_00",
+     "xf_sn_sr8012_00",
+     "xf_sn_sr8013_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sr2000_ob.nbl",
+    "pack": "_unlisted/14ad2800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sf8011_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sr2xxx_ob.nbl",
+    "pack": "_unlisted/14b2d000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sr8014_00",
+     "xf_sn_sr8016_00",
+     "xf_sn_sr8017_00",
+     "xf_sn_sr8018_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sr3xxx_ob.nbl",
+    "pack": "_unlisted/14b48800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sr8019_00",
+     "xf_sn_sr8020_00",
+     "xf_sn_sr8021_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sr8xxx_ob.nbl",
+    "pack": "_unlisted/00233000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sm8034_00",
+     "xf_sn_sm8035_00",
+     "xf_sn_sm8036_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss7000_ob.nbl",
+    "pack": "_unlisted/14c8f800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sn8136_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss7050_ob.nbl",
+    "pack": "_unlisted/14cc9800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sn8137_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss70LL_ob.nbl",
+    "pack": "_unlisted/14d03000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sn8138_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss71LL_ob.nbl",
+    "pack": "_unlisted/14db4000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sp8041_00",
+     "xf_sn_sp8042_00",
+     "xf_sn_sp8044_00",
+     "xf_sn_sp8045_00",
+     "xf_sn_sp8046_00",
+     "xf_sn_sp8047_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss7206_ob.nbl",
+    "pack": "_unlisted/14e4d800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sp8054_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss7209_ob.nbl",
+    "pack": "_unlisted/14e86800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sp8057_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss7211_ob.nbl",
+    "pack": "_unlisted/14ec1000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sd8062_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss7250_ob.nbl",
+    "pack": "_unlisted/14ef6800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sb8042_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss72LL_ob.nbl",
+    "pack": "_unlisted/14f27800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sb8043_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss72SS_ob.nbl",
+    "pack": "_unlisted/14f52000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sp8048_00",
+     "xf_sn_sp8052_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss7353_ob.nbl",
+    "pack": "_unlisted/14f8a800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sb8053_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss7354_ob.nbl",
+    "pack": "_unlisted/14fdc000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sb8054_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss7355_ob.nbl",
+    "pack": "_unlisted/1502d800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sb8055_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss7357_ob.nbl",
+    "pack": "_unlisted/1507f000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sb8057_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss73LL_ob.nbl",
+    "pack": "_unlisted/150d1000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sb8051_00",
+     "xf_sn_sb8056_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss73SS_ob.nbl",
+    "pack": "_unlisted/1511c000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sb8048_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss74SS_ob.nbl",
+    "pack": "_unlisted/15160000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_mf8012_00",
+     "xf_sn_mf8013_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss7558_ob.nbl",
+    "pack": "_unlisted/151bf800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sf8018_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss75LL_ob.nbl",
+    "pack": "_unlisted/1522e800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sf8013_00",
+     "xf_sn_sf8014_00",
+     "xf_sn_sf8015_00",
+     "xf_sn_sf8016_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss7601_ob.nbl",
+    "pack": "_unlisted/15276000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sf8021_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss7602_ob.nbl",
+    "pack": "_unlisted/152b0000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sd8063_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss76SS_ob.nbl",
+    "pack": "_unlisted/152f8000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sf8020_00",
+     "xf_sn_sf8022_00",
+     "xf_sn_sf8023_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss77LL_ob.nbl",
+    "pack": "_unlisted/1534e000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sc8010_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss78LL_ob.nbl",
+    "pack": "_unlisted/15384800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sb8059_00",
+     "xf_sn_sb8060_00",
+     "xf_sn_sb8061_00",
+     "xf_sn_sb8063_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss7901_ob.nbl",
+    "pack": "_unlisted/153d4000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sm8067_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss7951_ob.nbl",
+    "pack": "_unlisted/1541a800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sm8071_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss79LL_ob.nbl",
+    "pack": "_unlisted/15463000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sm8072_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss79SS_ob.nbl",
+    "pack": "_unlisted/154b3000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sm8066_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss8000_ob.nbl",
+    "pack": "_unlisted/154fd000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sm8074_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss8051_ob.nbl",
+    "pack": "_unlisted/1557b800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_mc8042_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss8100_ob.nbl",
+    "pack": "_unlisted/15641000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sl8016_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss8101_ob.nbl",
+    "pack": "_unlisted/15668800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sl8017_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss81LL_ob.nbl",
+    "pack": "_unlisted/156ed000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sd8064_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss81SS_ob.nbl",
+    "pack": "_unlisted/15732000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sl8019_00",
+     "xf_sn_sl8020_00",
+     "xf_sn_sl8021_00",
+     "xf_sn_sl8022_00",
+     "xf_sn_sl8023_00",
+     "xf_sn_sl8025_00",
+     "xf_sn_sl8026_00",
+     "xf_sn_sl8028_00",
+     "xf_sn_sl8029_00",
+     "xf_sn_sl8030_00",
+     "xf_sn_sl8031_00",
+     "xf_sn_sl8034_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss8252_ob.nbl",
+    "pack": "_unlisted/15778800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sk8029_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss82LL_ob.nbl",
+    "pack": "_unlisted/15811000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sk8027_00",
+     "xf_sn_sk8028_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss8300_ob.nbl",
+    "pack": "_unlisted/1583d800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sk8031_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss83LL_ob.nbl",
+    "pack": "_unlisted/1588a800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sk8035_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss83SS_ob.nbl",
+    "pack": "_unlisted/158b8000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sk8032_00",
+     "xf_sn_sk8033_00",
+     "xf_sn_sk8034_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss8452_ob.nbl",
+    "pack": "_unlisted/15906800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sk8038_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss8453_ob.nbl",
+    "pack": "_unlisted/15942000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sk8039_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss8503_ob.nbl",
+    "pack": "_unlisted/159f8000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_si8014_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss8505_ob.nbl",
+    "pack": "_unlisted/15a38000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_si8016_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss85LL_ob.nbl",
+    "pack": "_unlisted/15a6c000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_si8021_00",
+     "xf_sn_si8022_00",
+     "xf_sn_si8023_00",
+     "xf_sn_si8024_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss85SS_ob.nbl",
+    "pack": "_unlisted/15ab6000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_si8015_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss8705_ob.nbl",
+    "pack": "_unlisted/15b67000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_st8006_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss8706_ob.nbl",
+    "pack": "_unlisted/15bad800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_st8007_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss8708_ob.nbl",
+    "pack": "_unlisted/15c3a800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_st8009_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss8751_ob.nbl",
+    "pack": "_unlisted/15c81000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_st8014_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss8752_ob.nbl",
+    "pack": "_unlisted/15cc0800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_st8015_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss87LL_ob.nbl",
+    "pack": "_unlisted/15d7f000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_st8013_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss87SS_ob.nbl",
+    "pack": "_unlisted/15dbf800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_st8001_00",
+     "xf_sn_st8002_00",
+     "xf_sn_st8005_00",
+     "xf_sn_st8010_00",
+     "xf_sn_st8011_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss8803_ob.nbl",
+    "pack": "_unlisted/15e2e800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_st8021_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss8804_ob.nbl",
+    "pack": "_unlisted/15e79800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_st8022_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss8854_ob.nbl",
+    "pack": "_unlisted/15f5a800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sm8022_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss88LL_ob.nbl",
+    "pack": "_unlisted/15f7f000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sm8018_00",
+     "xf_sn_sm8020_00",
+     "xf_sn_sm8021_00",
+     "xf_sn_sm8023_00",
+     "xf_sn_sm8024_00",
+     "xf_sn_sm8025_00",
+     "xf_sn_sm8026_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss89LL_ob.nbl",
+    "pack": "_unlisted/16062000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sm8030_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss89SS_ob.nbl",
+    "pack": "_unlisted/1609b000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sm8027_00",
+     "xf_sn_sm8028_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss9000_ob.nbl",
+    "pack": "_unlisted/160e2000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sv8003_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss9001_ob.nbl",
+    "pack": "_unlisted/16136000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sv8004_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss90LL_ob.nbl",
+    "pack": "_unlisted/1618a000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sv8012_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss91SS_ob.nbl",
+    "pack": "_unlisted/161bd800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sv8014_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss9204_ob.nbl",
+    "pack": "_unlisted/16280800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sd8069_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss9205_ob.nbl",
+    "pack": "_unlisted/162c3000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sd8070_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss92LL_ob.nbl",
+    "pack": "_unlisted/16303800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sd8071_00",
+     "xf_sn_sd8072_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss92SS_ob.nbl",
+    "pack": "_unlisted/16354800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sd8065_00",
+     "xf_sn_sd8066_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss9402_ob.nbl",
+    "pack": "_unlisted/163c5800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sr8026_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss9403_ob.nbl",
+    "pack": "_unlisted/163fc800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sr8027_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss9404_ob.nbl",
+    "pack": "_unlisted/16429800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sr8028_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss94LL_ob.nbl",
+    "pack": "_unlisted/1646f800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sr8030_00",
+     "xf_sn_sr8031_00",
+     "xf_sn_sr8032_00",
+     "xf_sn_sr8033_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss94SS_ob.nbl",
+    "pack": "_unlisted/1649c000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sr8025_00",
+     "xf_sn_sr8029_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss9501_ob.nbl",
+    "pack": "_unlisted/164ca000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sr8035_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss9502_ob.nbl",
+    "pack": "_unlisted/164ea800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sr8036_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss95LL_ob.nbl",
+    "pack": "_unlisted/1650a800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sr8043_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss95SS_ob.nbl",
+    "pack": "_unlisted/16539000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sr8034_00",
+     "xf_sn_sr8037_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss9600_ob.nbl",
+    "pack": "_unlisted/16566800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_mc8044_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss9650_ob.nbl",
+    "pack": "_unlisted/1658b800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sk8040_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss96LL_ob.nbl",
+    "pack": "_unlisted/165bf000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sk8041_00",
+     "xf_sn_sk8042_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss96SS_ob.nbl",
+    "pack": "_unlisted/1661a000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_mc8047_00",
+     "xf_sn_mc8048_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss9703_ob.nbl",
+    "pack": "_unlisted/16675800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sr8048_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss9750_ob.nbl",
+    "pack": "_unlisted/166b0000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sm8078_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss9754_ob.nbl",
+    "pack": "_unlisted/166e0000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sm8082_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss97LL_ob.nbl",
+    "pack": "_unlisted/167dc000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sm8079_00",
+     "xf_sn_sm8080_00",
+     "xf_sn_sm8081_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss97SS_ob.nbl",
+    "pack": "_unlisted/1684e000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sd8074_00",
+     "xf_sn_sd8075_00",
+     "xf_sn_sd8077_00",
+     "xf_sn_sr8045_00",
+     "xf_sn_sr8046_00",
+     "xf_sn_sr8047_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss9802_ob.nbl",
+    "pack": "_unlisted/168aa000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sm8089_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss9850_ob.nbl",
+    "pack": "_unlisted/168d0800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sm8090_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss98LL_ob.nbl",
+    "pack": "_unlisted/168f9000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sm8091_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss98SS_ob.nbl",
+    "pack": "_unlisted/1694e000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sm8088_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss9901_ob.nbl",
+    "pack": "_unlisted/169bf000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sm8097_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_ss99SS_ob.nbl",
+    "pack": "_unlisted/16a09000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sm8098_00",
+     "xf_sn_sm8100_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_st0xxx_ob.nbl",
+    "pack": "_unlisted/16a8f800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_st8025_00",
+     "xf_sn_st8026_00",
+     "xf_sn_st8028_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_st5xxx_ob.nbl",
+    "pack": "_unlisted/16b99800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_st8033_00",
+     "xf_sn_st8036_00",
+     "xf_sn_st8037_00",
+     "xf_sn_st8038_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_st7xxx_ob.nbl",
+    "pack": "_unlisted/16bc0800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_st8039_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_st85xx_ob.nbl",
+    "pack": "_unlisted/16bf4000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sd8079_00",
+     "xf_sn_sd8080_00",
+     "xf_sn_sd8081_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_st8xxx_ob.nbl",
+    "pack": "_unlisted/16c10800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sk8047_00",
+     "xf_sn_sk8048_00",
+     "xf_sn_sk8051_00",
+     "xf_sn_sk8052_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sv0xxx_ob.nbl",
+    "pack": "_unlisted/00343800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sv8001_00",
+     "xf_sn_sv8002_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sv3xxx_ob.nbl",
+    "pack": "_unlisted/16df6800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sv8017_00",
+     "xf_sn_sv8018_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sv8003_ob.nbl",
+    "pack": "_unlisted/16e47000_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sm8104_00"
+    ]
+   },
+   {
+    "name": "Scene/Object/xf_sn_sv8xxx_ob.nbl",
+    "pack": "_unlisted/16f77800_nbl_obj_unit_filelist.nbl",
+    "maps": [
+     "xf_sn_sm8103_00",
+     "xf_sn_sm8105_00",
+     "xf_sn_sm8106_00",
+     "xf_sn_sm8107_00",
+     "xf_sn_sm8108_00"
+    ]
+   }
+  ]
+ }
 }

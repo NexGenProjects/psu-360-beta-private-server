@@ -109,24 +109,34 @@ namespace MissionImporter.Sharing
         /// Converts every imported model that isn't yet (or was converted at another size), as Convert to low poly does with its own settings, so sharing takes them
         /// along without a step before it. One whose file is gone keeps the package it has. Returns what was done; throws, naming it, for one that can't be.
         /// </summary>
-        public static List<string> ConvertModels(Mission m, string data)
+        public static List<string> ConvertModels(Mission m, string data) => ConvertModels(m.Models, data);
+
+        /// <summary>The same for these models only (Import model converts the one it placed; added 2026-12-24).</summary>
+        public static List<string> ConvertModels(IEnumerable<ModelSpot> models, string data)
         {
             var said = new List<string>();
-            foreach (var same in m.Models.Where(s => !s.IsConverted).GroupBy(s => (s.Source ?? "").ToLowerInvariant() + "|" + s.Size.ToString("R")).ToList())
+            foreach (var same in models.Where(s => !s.IsConverted).GroupBy(s => (s.Source ?? "").ToLowerInvariant() + "|" + s.Size.ToString("R")).ToList())
             {
                 var s = same.First();
                 if (string.IsNullOrEmpty(s.Source) || !File.Exists(s.Source))
                 {
                     if (same.All(x => !string.IsNullOrEmpty(x.Package) && File.Exists(x.Package))) { said.Add(s.Id + ": its model file is gone, so it goes as it was converted before."); continue; }
-                    throw new InvalidOperationException("The model " + s.Id + " can't be shared: its file " + Path.GetFileName(s.Source ?? "") + " isn't on this PC any more. Import it again, or remove it from the mission.");
+                    throw new InvalidOperationException("The model " + s.Id + " can't be converted: its file " + Path.GetFileName(s.Source ?? "") + " isn't on this PC any more. Import it again, or remove it from the mission.");
                 }
                 var src = ModelImport.Load(s.Source);
                 src.ScaleAndStand(s.Size);
                 var opt = new LowPolyOptions();
                 var low = LowPoly.Reduce(src, opt.MaxTriangles, opt.MaxVertices);
-                string dir = Path.Combine(data ?? Path.GetDirectoryName(s.Source), "Custom Models"), name = LowPoly.GameName(Path.GetFileNameWithoutExtension(s.Source)), path = Path.Combine(dir, name + ".nbl");
-                for (int i = 2; File.Exists(path) && !same.Any(x => path.Equals(x.Package, StringComparison.OrdinalIgnoreCase)); i++) { name = LowPoly.GameName(Path.GetFileNameWithoutExtension(s.Source) + "_" + i); path = Path.Combine(dir, name + ".nbl"); }
+                string dir = Path.Combine(data ?? Path.GetDirectoryName(s.Source), "Custom Models"), stem = LowPoly.GameName(Path.GetFileNameWithoutExtension(s.Source)), name = stem, path = Path.Combine(dir, name + ".nbl");
                 var pkg = LowPoly.WritePackage(low, name, opt, out _);
+                // a name another model has gets a number; the same model converted again keeps its file. The stem is cut to make room for the number: a long name was
+                // cut back to itself and this never ended (2026-12-24)
+                for (int i = 2; File.Exists(path) && !same.Any(x => path.Equals(x.Package, StringComparison.OrdinalIgnoreCase)) && !File.ReadAllBytes(path).SequenceEqual(pkg); i++)
+                {
+                    string end = "_" + i;
+                    name = stem.Substring(0, Math.Min(stem.Length, 22 - end.Length)).TrimEnd('_') + end; path = Path.Combine(dir, name + ".nbl");
+                    pkg = LowPoly.WritePackage(low, name, opt, out _);
+                }
                 LowPoly.ReadBack(pkg, out _);      // throws when the game's reader couldn't take it
                 Directory.CreateDirectory(dir);
                 File.WriteAllBytes(path, pkg);
@@ -221,6 +231,17 @@ namespace MissionImporter.Sharing
         {
             var l = Load(); l.RemoveAll(r => r.Mission == mission || r.Shared == man.name && r.Fingerprint == man.creator.fingerprint);
             l.Add(new Row { Mission = mission, Shared = man.name, Fingerprint = man.creator.fingerprint, Id = id, Created = man.created });
+            try { File.WriteAllText(PathOf, js.Serialize(l)); } catch { }
+        }
+        /// <summary>The same for many missions of one set (MissionSet, added 2026-12-25), written once. Each: its name here, its name in the set.</summary>
+        public static void Note(IEnumerable<(string Mission, string Shared)> taken, MissionPack.Manifest man, string id)
+        {
+            var l = Load();
+            foreach (var (mission, shared) in taken)
+            {
+                l.RemoveAll(r => r.Mission == mission || r.Shared == shared && r.Fingerprint == man.creator.fingerprint);
+                l.Add(new Row { Mission = mission, Shared = shared, Fingerprint = man.creator.fingerprint, Id = id, Created = man.created });
+            }
             try { File.WriteAllText(PathOf, js.Serialize(l)); } catch { }
         }
     }

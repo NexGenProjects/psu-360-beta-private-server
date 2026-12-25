@@ -26,11 +26,13 @@ namespace PsuServer.Servers
         public DateTime UsedAt;     // when: the game's report of an item's hit names no weapon (0xFFFFFFFF), so only a hit soon after counts as the item's
         public Zones.PhotonArt Cast;    // the technic this player last cast (0E01 with a rod or wand), so its hit on a player can heal (Resta) rather than hurt
         public DateTime CastAt;
+        public int CastLevel;      // a computer partner's cast: its level on their weapon; 0 for a player, whose own counts (added 2026-12-24)
         public ushort Lid = 0xFFFF;
         public uint AreaNb;
         public Lobby Lobby;
         public Zones.Map Going;     // the place chosen from a cube, entered at the next 021C
         public Counters.Row Counter;    // the counter this player is at
+        public int CounterMenu;         // the menu of its list whose missions the game holds now, 0 as the counter opens (CounterFiles.Shown; added 2026-12-25)
         public Shops.Row Shop;              // the shop counter this player is at
         public List<Shops.Item> ShopList;   // what it showed them, in the order of its rows
         public Zones.Map CameFrom;      // the place they left to go there
@@ -138,7 +140,7 @@ namespace PsuServer.Servers
                 handlers["0811"] = (s, p) => EnterCounter(s, p);
                 handlers["0812"] = (s, p) => LeaveCounter(s);
                 handlers["1710"] = (s, p) => s.Conn.Send(CounterBg.Build(s.Lid, s.Gid, (byte)(s.Counter?.Background ?? 0xFF)));
-                handlers["0C05"] = (s, p) => SendCounterPack(s);
+                handlers["0C05"] = (s, p) => { s.CounterMenu = s.Counter == null ? 0 : CounterFiles.MenuAsked(s.Counter, CounterPackRequest.Counter(p)); SendCounterPack(s); };
                 handlers["0C0F"] = (s, p) => SendCounterOptions(s);
                 handlers["0C01"] = (s, p) => StartMission(s, p);
                 handlers["0807"] = (s, p) => AreaChanged(s, p);
@@ -153,9 +155,10 @@ namespace PsuServer.Servers
                 handlers["0A09"] = (s, p) => s.Lobby?.GrindQuestion(s, p);
                 handlers["0109"] = (s, p) => SavePalette(s, p);
                 Lobby.Reload = ReloadHere;
+                StoryScripts.Warm();      // added 2026-12-24
                 Lobby.ReloadLater = ReloadLater;
                 handlers["0106"] = (s, p) => s.Lobby?.PickUp(s, p);
-                handlers["1A01"] = (s, p) => { uint ev = ShopTalk.Event(p); if (ev == DressPutOn || ev == DressTakeOff) DressingRoomAct(s, p, ev); else s.Lobby?.ShopTalk(s, p); };     // events 6/7: the dressing room (added 2026-12-20)
+                handlers["1A01"] = (s, p) => { uint ev = ShopTalk.Event(p); if (ev == DressPutOn || ev == DressTakeOff) DressingRoomAct(s, p, ev); else if (ev >= Lobby.ChargerPrices && ev <= Lobby.ChargerOne && s.Lobby != null) s.Lobby.Charger(s, p, ev); else s.Lobby?.ShopTalk(s, p); };     // events 6/7: the dressing room (added 2026-12-20)
                 handlers["0110"] = (s, p) => TypeWindowAsked(s, p);         // the game's type change window (the type clerk)
                 handlers["010A"] = (s, p) => s.Lobby?.Shop(s, p);
                 handlers["0403"] = (s, p) => s.Lobby?.SwitchA(p);
@@ -171,6 +174,9 @@ namespace PsuServer.Servers
                 handlers["131A"] = (s, p) => SaveMag(s, c => c.MagName = R.Utf16(p, MagNameOff, MagNameBytes));
                 handlers["1319"] = (s, p) => SaveMag(s, c => c.MagText = Convert.ToBase64String(R.Bytes(p, MagNameOff, MagTextBytes)));
                 handlers["130D"] = (s, p) => { if (s.Lobby != null && s.Lobby.Map.Kind == RoomKind) s.Lobby.RoomAction(s, p); };      // Your Room's actions: the storage windows wait for an answer (sheets/mag_storage.json)
+                handlers["1313"] = (s, p) => s.Lobby?.PhoneSearched(s, p);                          // the Vision phone (LobbyPhone.cs): a shop searched for, a card's room, going there (added 2026-12-24)
+                handlers["0234"] = (s, p) => s.Lobby?.PhoneRoomsAsked(s, PhoneAskRooms.Gid(p));
+                handlers["1304"] = (s, p) => s.Lobby?.PhoneGoAsked(s, PhoneGo.Gid(p));
                 handlers["130F"] = (s, p) => { if (s.Lobby != null && s.Lobby.Map.Kind == RoomKind) s.Lobby.MagStore(s, p); };       // Store in the mag
                 handlers["130B"] = (s, p) => { if (s.Lobby != null && s.Lobby.Map.Kind == RoomKind) s.Lobby.PlaceGood(s, p); };      // Your Room's goods: place or take back (added 2026-12-22)
                 handlers["0304"] = (s, p) => s.Lobby?.Chat(s, p);
@@ -222,6 +228,14 @@ namespace PsuServer.Servers
                     catch (Exception e) { Log.Warn("casino: " + e.Message); }
                     finally { Monitor.Exit(casino); }
                 }, null, 1000, 1000);
+            if (casino != null)
+                casinoLights = new Timer(_ =>
+                {
+                    if (!Monitor.TryEnter(casinoLightsGate)) return;
+                    try { casino.RunLights(); }
+                    catch (Exception e) { Log.Warn("casino lights: " + e.Message); }
+                    finally { Monitor.Exit(casinoLightsGate); }
+                }, null, 1000, Casino.LightStep);
         }
 
         protected override void OnConnect(Conn c)
@@ -601,7 +615,8 @@ namespace PsuServer.Servers
         }
 
         readonly Casino casino;
-        Timer casinoClock;
+        Timer casinoClock, casinoLights;
+        readonly object casinoLightsGate = new object();
 
         /// <summary>A script's question to the server (0D04, q.work.partyworknum_get / _set; added 2026-12-23 for the casino): the answer is the number the script goes on with.</summary>
         void WorkNumber(Session s, byte[] p)
@@ -906,6 +921,7 @@ namespace PsuServer.Servers
             }
             foreach (var city in Counters.Rows.Select(r => r.City).Distinct()) storage.DeleteMissionInstance(city, instance);     // its row is under its counter's city
             MissionLayouts.Forget(instance);
+            lock (backs) backs.Remove(instance);
             Log.Info("instance " + instance + " cleaned up");
         }
 
@@ -1089,6 +1105,7 @@ namespace PsuServer.Servers
             Log.Info(s.Conn.Name + " object event: type " + type + " action " + ObjectEvent.Action(p) + (p.Length >= 0x44 ? " id " + BitConverter.ToString(p, 0x2C, 24).Replace("-", "") : ""));
             if (type == PadObject && ObjectEvent.Action(p) == 0) { TakePad(s); return; }
             if (type == Lobby.TrapObject && s.Lobby != null && s.Lobby.TrapSays(s, p)) return;      // a trap sees someone or fires (added 2026-12-24)
+            if (type == Lobby.SeatObject && s.Lobby != null) { s.Lobby.SeatSays(s, p); return; }      // sitting down and standing up (added 2026-12-24)
             if (type == TransporterObject && s.Lobby != null) { s.Lobby.Transporter(s, p); return; }      // the party teleporter (added 2026-12-12)
             if (s.Lobby != null && (ObjectEvent.Action(p) == Lobby.ObjectUsed || ObjectEvent.Action(p) == Lobby.ObjectLeft) && s.Lobby.PlayObjectUsed(s, type, ObjectEvent.Action(p) == Lobby.ObjectLeft)) return;      // a block play's own objects (added 2026-12-23)
             if (type == 22 && s.Lobby != null && (ObjectEvent.Action(p) == Lobby.TerminalAsks || ObjectEvent.Action(p) == Lobby.TerminalUsed)) { s.Lobby.TerminalSays(s, ObjectEvent.Action(p)); return; }
@@ -1316,6 +1333,7 @@ namespace PsuServer.Servers
             if (s.Counter.Missions.Length > 0)       // a field lobby's counter lists the missions set there, from any city (counters.json missions; added 2026-12-23)
             {
                 var named = Cities.SelectMany(c => storage.Missions(c)).Where(m => s.Counter.Missions.Contains(m.Group)).ToList();
+                if (s.Counter.InOrder) named = named.OrderBy(m => Array.IndexOf(s.Counter.Missions, m.Group)).ToList();      // the sheet's order (added 2026-12-24)
                 if (named.Count > 0) return WithOwn(named);
             }
             int home = CounterFiles.Home(s.Counter.MissionsFrom);
@@ -1519,22 +1537,22 @@ namespace PsuServer.Servers
         {
             if (s.Counter == null) return;
             var missions = MissionsAt(s);
-            var options = CounterFiles.Options(missions, s.Character.Level);
-            var pack = CounterFiles.Pack(s.Counter, missions);
+            var options = CounterFiles.Options(s.Counter, missions, s.Character.Level, s.CounterMenu);
+            var pack = CounterFiles.Pack(s.Counter, missions, s.CounterMenu);
             var tail = new byte[((options.Length + 3) & ~3) + pack.Length];
             Buffer.BlockCopy(options, 0, tail, 0, options.Length);
             Buffer.BlockCopy(pack, 0, tail, (options.Length + 3) & ~3, pack.Length);
             s.Conn.Send(CounterPack.Build(s.Lid, s.Gid, (ushort)options.Length, (uint)pack.Length, tail));
             var leader = s.Lobby == null ? LeaderInMission(s) : null;
             if (leader != null) JoinPartyMission(s, leader);
-            Log.Info(s.Conn.Name + " counter " + s.Counter.Id + ": " + missions.Count + " missions from " + (storage.UsingMongo ? "MongoDB" : "the built-in list") + ", pack " + pack.Length + " bytes");
+            Log.Info(s.Conn.Name + " counter " + s.Counter.Id + ": " + missions.Count + " missions from " + (storage.UsingMongo ? "MongoDB" : "the built-in list") + (s.CounterMenu > 0 ? ", those of menu " + s.CounterMenu : "") + ", pack " + pack.Length + " bytes");
             Melty.Pass("counter-missions");
         }
 
         void SendCounterOptions(Session s)
         {
             if (s.Counter == null) return;
-            var options = CounterFiles.Options(MissionsAt(s), s.Character.Level);
+            var options = CounterFiles.Options(s.Counter, MissionsAt(s), s.Character.Level, s.CounterMenu);
             s.Conn.Send(CounterOptions.Build(s.Lid, s.Gid, (ushort)options.Length, options));
         }
 
@@ -1600,6 +1618,7 @@ namespace PsuServer.Servers
             s.Conn.Send(MissionSetup.Build(s.Gid));
             s.Conn.Send(MissionQuest.Build(s.Gid, quest, (uint)file.Length, file));
             s.Conn.Send(MissionStartReply.Build(s.Lid, s.Gid, 0));
+            if (s.Counter.BackHere && s.Door != null) lock (backs) backs[s.Instance] = s.Door;
             Log.Info(s.Conn.Name + " started " + m.Title + ", instance " + s.Instance);
             if (ZoneStart.BlocksAtStart) BuildBlocks(s, m);
             Melty.Pass("mission-started");
@@ -1629,6 +1648,9 @@ namespace PsuServer.Servers
                 System.Threading.Tasks.Task.Delay(MemberWalkInMs).ContinueWith(_ => { lock (s) if (s.Counter != null && s.Instance == instance) TakeIntoMission(s); });
             }
         }
+
+        /// <summary>Where the missions taken at a back_here counter (counters.json: Clad 6's control room) end, by instance: that counter's own door, for the whole party. Added 2026-12-24.</summary>
+        readonly Dictionary<string, Zones.Door> backs = new Dictionary<string, Zones.Door>();
 
         const int MemberWalkInMs = 1500;     // a member reaching the counter after the leader went in: long enough for the counter to settle
 
@@ -1683,6 +1705,7 @@ namespace PsuServer.Servers
             uint quest = AreaChange.Quest(p);
             ushort zone = AreaChange.Zone(p), mapId = AreaChange.Map(p);
             Log.Info(s.Conn.Name + " area change quest " + quest + " zone " + zone + " map " + mapId + " entry " + AreaChange.Entry(p));
+            if (LobbyDoor(s, quest, zone, mapId)) return;
             if (s.Mission == null) return;
             var home = Zones.Maps.FirstOrDefault(m => m.Quest == quest && m.Zone == zone && m.MapId == mapId && m.Kind == "lobby");
             if (quest != s.Mission.Quest && home != null)
@@ -1724,11 +1747,36 @@ namespace PsuServer.Servers
             });
         }
 
+        /// <summary>
+        /// A lobby's own door into the player's room (block_doors.json ends: trip; Clad 6's green My Room door, added 2026-12-25): the game has already faded out and
+        /// waits for the place, as at a mission's last door, so it is sent at once, without the cube's 0230. No mission is touched.
+        /// </summary>
+        bool LobbyDoor(Session s, uint quest, ushort zone, ushort mapId)
+        {
+            if (s.Lobby == null || s.Character == null) return false;
+            var from = s.Lobby.Map;
+            var to = Zones.BlockDoors.Where(d => d.Ends == "trip" && d.Place == from.Id).Select(d => Zones.Maps.First(m => m.Id == d.To))
+                .FirstOrDefault(m => m.Quest == quest && m.Zone == zone && m.MapId == mapId);
+            if (to == null) return false;
+            Log.Info(s.Conn.Name + " through the door of " + from.Name + " to " + to.Name);
+            s.Lobby.Leave(s);
+            s.Lobby = null;
+            storage.Save(s.Account);
+            if (s.Character.RoomId == 0) s.Character.RoomId = RoomNumber(s.Xuid, s.Slot);
+            s.Lobby = CopyOf(to, s.Character, who: s);
+            s.Lobby.Enter(s);
+            Melty.Pass(to.Kind == RoomKind ? "entered-room" : "entered-lobby");
+            return true;
+        }
+
         /// <summary>The mission's last door leads home: the mission is over and the player arrives at that lobby's entrance.</summary>
         void FinishMission(Session s, Zones.Map home)
         {
             if (s.Lobby != null && fights.TryGetValue(s.Lobby, out var fight)) fight.ClearNow();      // through the last door while the boss's defeat scene still plays: the result first, added 2026-12-23
             storage.FinishMissionInstance(s.Mission.City, s.Instance, "finished");
+            Zones.Door back;      // a mission taken in the control room ends there again, whatever lobby its last door names (Portable 2 Infinity: every mission's leave warp; added 2026-12-24)
+            lock (backs) backs.TryGetValue(s.Instance, out back);
+            if (back != null) home = Zones.Maps.First(m => m.Id == back.Place);
             Log.Info(s.Conn.Name + " finished " + s.Mission.Title + " through its last door, back to " + home.Name);
             int quest = s.Mission.Quest / 10;      // the counter lists it under its own heading, so its name by its number (added 2026-12-24)
             string done = Counters.Missions.FirstOrDefault(m => m.Quest / 10 == quest)?.Group;
@@ -1738,6 +1786,7 @@ namespace PsuServer.Servers
             s.Lobby?.Leave(s);
             var c = s.Character;
             c.X = home.X; c.Y = home.Y; c.Z = home.Z; c.Dir = home.Dir;
+            if (back != null) { c.X = back.BackX; c.Y = back.BackY; c.Z = back.BackZ; c.Dir = back.BackDir; }
             c.Map = home.Id;
             s.Counter = null;
             s.Lobby = CopyOf(home, c, who: s);

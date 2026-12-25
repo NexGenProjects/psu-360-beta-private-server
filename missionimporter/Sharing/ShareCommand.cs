@@ -34,7 +34,7 @@ namespace MissionImporter.Sharing
     /// </summary>
     static class ShareCommand
     {
-        public static bool Handles(string a) => a == "--share-serve" || a == "--share-test" || a == "--punch-test" || a == "--setup-check" || a == "--needs-shot" || a == "--internet-test" || a == "--view-map" || a == "--dht-test" || a == "--share-shot" || a == "--pack-big";
+        public static bool Handles(string a) => a == "--chooser-shot" || a == "--setup-set" || a == "--share-serve" || a == "--share-test" || a == "--punch-test" || a == "--setup-check" || a == "--needs-shot" || a == "--internet-test" || a == "--view-map" || a == "--dht-test" || a == "--share-shot" || a == "--pack-big";
 
         static void Out(string s) { Console.WriteLine(DateTime.Now.ToString("HH:mm:ss.fff ") + s); Console.Out.Flush(); }
 
@@ -47,6 +47,19 @@ namespace MissionImporter.Sharing
                     case "--share-serve": return Serve(a[1], int.Parse(a[2]), a.Length > 3 && a[3] != "internet" ? int.Parse(a[3]) : 0, a.Contains("internet"));
                     case "--share-test": return Test(a[1], a.Contains("deaddht"));
                     case "--setup-check": return MainForm.SetUpCheck(a[1], a[2], a[3], a[4], a[5], a.Length > 6 ? a[6] : "Forge Check", Out);
+                    case "--chooser-shot":      // the tick list of a set, drawn off screen (added 2026-12-25): <pack> <out.png>
+                        {
+                            Application.EnableVisualStyles();
+                            var names = MissionPack.Open(a[1]).Manifest.missions;
+                            using (var f = new MissionChooser("Get and set up", "Tick the missions of this pack you want. Ones you have already are left unticked: tick one to put this version in place of the one you got from this creator before, or to keep it beside your own.",
+                                "Set up", names.Select((n, i) => (n, i % 7 == 3 ? "you have one of this name" : "", i % 7 != 3))))
+                            {
+                                f.StartPosition = FormStartPosition.Manual; f.Location = new Point(-4000, -4000); f.Show(); Application.DoEvents();
+                                using (var b = new Bitmap(f.Width, f.Height)) { f.DrawToBitmap(b, new Rectangle(0, 0, f.Width, f.Height)); b.Save(a[2]); }
+                            }
+                            return 0;
+                        }
+                    case "--setup-set": return MainForm.SetUpSetCheck(a[1], a[2], Out);
                     case "--needs-shot":
                         {
                             Application.EnableVisualStyles();

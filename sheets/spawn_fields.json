@@ -25,6 +25,12 @@
    "on": 0,
    "what": "An enemy with no element of its own row carries its type's element, and every enemy the game's element percent (enemy_forms.json). Off: enemies.json's element and element_percent, as before",
    "source": "823320A0: a neutral entry's enemy takes its Param file's element (+0x5C); 823AD920 / 823AD088: percent = level row +0x14 (5) x Param +0x24. Off until the user asks: it changes every hit (enemy hits are frozen)"
+  },
+  {
+   "id": "sega_waves",
+   "on": 1,
+   "what": "A saved enemy group's \"sega\" (added 2026-12-25) goes into the enemy file: each wave's delay, formation and how many are awake at once, and each entry's own start settings (+0x0A, +0x0C, +0x0E, +0x1A, +0x1C, +0x1E). Off, or no \"sega\": all awake at once, start settings 0, as before",
+   "source": "82349268: a wave wakes no more than its +6 at once (823497A8); 82348E10 copies the entry; 82342B78 / 82343FC8 pick how an enemy stands before a fight and goes back to it by +0x0A / +0x0C (1, 2, 3; 0 = nothing); 8233BAD8: +0x0E is hundredths of a second"
   }
  ]
 }

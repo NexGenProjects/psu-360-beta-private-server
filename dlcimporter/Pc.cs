@@ -290,7 +290,8 @@ namespace NpcViewer
         }
 
         /// <summary>The PC source's maps (its row's maps: area code + number) converted into DATA/&lt;out&gt;/Scene|Scene2 and copied beside the game's
-        /// maps under their own names (the folder from map_install by area), never over a file the game has; DATA/&lt;out&gt;/maps.json lists them.</summary>
+        /// maps under their own names (the folder from map_install by area), never over a file the game has; DATA/&lt;out&gt;/maps.json lists them.
+        /// A map whose number another game's map has there already goes in under the row's "renumber" one (Renumber, added 2026-12-24).</summary>
         static Dictionary<string, object> ImportPc(Dictionary<string, object> src, string game, bool dry, object[] installRows)
         {
             string input = ((string)src["input"]).Replace('/', Path.DirectorySeparatorChar);
@@ -303,9 +304,10 @@ namespace NpcViewer
             var ours = new HashSet<string>(before.Select(o => Path.Combine(data, (string)o["folder"], (string)o["name"] + ".nbl")), StringComparer.OrdinalIgnoreCase);
             var list = new List<Dictionary<string, object>>();
             var said = new Dictionary<string, object>();
+            var renumber = Renumber(src);
             foreach (string code in ((object[])src["maps"]).Cast<string>())
             {
-                string name = "xf_sn_" + code + "_00", file = name + ".nbl", hash = PcFileName(file), area = code.Substring(0, 2);
+                string hash = PcFileName("xf_sn_" + code + "_00.nbl"), name = "xf_sn_" + (renumber.TryGetValue(code, out string free) ? free : code) + "_00", file = name + ".nbl", area = code.Substring(0, 2);
                 var one = new Dictionary<string, object> { { "pc_file", hash } };
                 said[code] = one;
                 string from = Path.Combine(input, hash);
@@ -326,6 +328,7 @@ namespace NpcViewer
                 }
                 one["result"] = (dry ? "would install " : "installed ") + folder + "/" + file + " (" + all.Length + " bytes)";
                 list.Add(new Dictionary<string, object> { { "name", name }, { "folder", folder }, { "area", area }, { "size", all.Length }, { "pc_file", hash }, { "sha1", Sha1(all) } });
+                if (free != null) list.Last()["own_name"] = "xf_sn_" + code + "_00";
             }
             if (!dry)
             {
@@ -337,6 +340,11 @@ namespace NpcViewer
             said["maps_installed"] = list.Count;
             return said;
         }
+
+        /// <summary>A source row's "renumber" (added 2026-12-24): its maps whose number another game's map already has in the game's folders, each with the
+        /// free number it gets here (sn8010 -> sn9010). Before it, such a map was left out and its missions played on the other game's map.</summary>
+        internal static Dictionary<string, string> Renumber(Dictionary<string, object> src) => src.TryGetValue("renumber", out var r) && r is Dictionary<string, object> d
+            ? d.ToDictionary(kv => kv.Key, kv => (string)kv.Value) : new Dictionary<string, string>();
 
         /// <summary>--compare-pc: maps the PC and the 360 both have, converted and set beside the 360's own, file by file (pointers moved to the
         /// file's start): how many come out the same. Writes nothing.</summary>

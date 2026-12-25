@@ -53,5 +53,7 @@ namespace GameLauncher.Generated
         {
             new[] { "xf_sn_sn8256_00", "xf_sn_cg8116_00", "8640464a91a4" },
         };
+        /// <summary>Songs the launcher has the DLC Importer make in DATA when one is missing (dlc_import.json songs): its file, the importer's source.</summary>
+        public static readonly string[][] Songs = { new[] { "xa_CITY_LOBBY.adx", "pspi" } };
     }
 }

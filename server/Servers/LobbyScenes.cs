@@ -149,6 +149,44 @@ namespace PsuServer.Servers
         const int TrapSees = 19, TrapShoots = 29, TrapEnds = 12, TrapTurn = 2, TrapFire = 9, TrapShare = 0xA;
         const int IdNumberAt = 0x30, IdMarkAt = 0x34, EventHandleAt = 0x48, EventValueAt = 0x6C;
         readonly Dictionary<uint, Zones.LobbyObject> traps = new Dictionary<uint, Zones.LobbyObject>();
+        readonly Dictionary<uint, int> trapWords = new Dictionary<uint, int>();      // a trap's handle -> its mark's word
+        readonly Dictionary<uint, Fighter> trapFighters = new Dictionary<uint, Fighter>();
+        const int TrapAttackable = 0xF;      // 0 to 7F: it can be locked on to and hit (82116CF0, 82116DD8); FF: it can't
+        const float TrapHitReach = 25;
+
+        /// <summary>
+        /// A trap someone hits (added 2026-12-25: "turrets dont die"). The game gives it no health of its own (82116D40, the slot a crate answers the same way), so one
+        /// hit breaks it, as it does a crate. One that hasn't said a word yet is known by where the hit landed. Null: no trap of this block, or one that can't be hit.
+        /// </summary>
+        Fighter TrapStruck(uint id, float x, float y, float z)
+        {
+            lock (gate)
+            {
+                if (trapFighters.TryGetValue(id, out var f)) return f;
+                if (!traps.TryGetValue(id, out var o))
+                    o = fighters.ContainsKey(id) ? null : PlayObjects.Where(t => t.Type == Trap && !traps.ContainsValue(t)).Select(t => (Trap: t, Far: Math.Sqrt((t.X - x) * (t.X - x) + (t.Y - y) * (t.Y - y) + (t.Z - z) * (t.Z - z))))
+                        .Where(t => t.Far <= TrapHitReach).OrderBy(t => t.Far).Select(t => t.Trap).FirstOrDefault();
+                if (o == null || o.Params[TrapAttackable] >= 0x80) return null;
+                traps[id] = o;
+                return trapFighters[id] = new Fighter { Hp = 1, MaxHp = 1, Trap = o };
+            }
+        }
+
+        /// <summary>A broken trap stays off for everyone, and for those who come later: bit 0 of its mark, as when the game says so itself (TrapEnds).</summary>
+        void TrapBreaks(uint id)
+        {
+            List<Session> all; int word; uint mark;
+            lock (gate)
+            {
+                Log.Info("trap " + id.ToString("X") + " (" + traps[id].Id + ") is broken");
+                if (!trapWords.TryGetValue(id, out word)) return;
+                mark = BitConverter.ToUInt32(marks, word * 4) | 1;
+                BitConverter.GetBytes(mark).CopyTo(marks, word * 4);
+                all = players.ToList();
+            }
+            foreach (var o in all) o.Conn.Send(ObjectMark.Build(o.Lid, o.Gid, (ushort)word, mark));
+        }
+
         public bool TrapSays(Session s, byte[] p)
         {
             int action = ObjectEvent.Action(p), word = (int)R.U32(p, IdMarkAt);
@@ -160,6 +198,7 @@ namespace PsuServer.Servers
             {
                 all = players.ToList();
                 mark = BitConverter.ToUInt32(marks, word * 4);
+                trapWords[handle] = word;
                 if ((mark & 1) != 0) return true;
                 if (action == TrapEnds) BitConverter.GetBytes(mark |= 1).CopyTo(marks, word * 4);
                 else if (!traps.ContainsKey(handle) && ZoneFiles.PlayNumbers.TryGetValue(map.Id, out var numbers) && numbers.TryGetValue(R.U16(p, IdNumberAt), out var o) && o.Type == Trap) { traps[handle] = o; fresh = true; }

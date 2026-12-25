@@ -12,15 +12,18 @@ namespace PsuServer.Data
     /// comes from sheets/clothes_suits.json (Zones.ClothesSuits).
     /// A code 09 TT NN is the row at POSITION NN of type TT's list (823E3030), one row and one sex; the piece number is the row's own
     /// number field (82352368), not NN (fixed 2026-12-22: before, NN went into the pieces, so every item wore another item's pieces).
+    /// CAST parts (0A TT NN, itemPartsParam.ynr) are read and worn by the very same code in the beta (823E3030, 823E21E0); before 2026-12-24
+    /// the server turned them away, so a CAST's change was gone on leaving the dressing room.
     /// </summary>
     public static class Clothes
     {
-        public const int ClothesType = 0x09;
+        public const int ClothesType = 0x09, PartsType = 0x0A;      // PartsType: a CAST's (added 2026-12-24)
         const int RaceAt = 0x40, SexAt = 0x41, Cast = 2, ColourTailAt = 0x0A;
         static readonly int[] PieceAt = { 0x48, 0x4C, 0x50 };
         static readonly int[] ColourAt = { 0x60, 0x61, 0x62 };
         static readonly uint[] Base = { 0x0000000, 0x1000000, 0x2000000 };
         const uint Female = 0x100000;
+        const uint CastBody = 500;           // the piece number of a CAST with nothing on (82352900: 0x1F400; added 2026-12-24)
         // kinds: 1 tops, 2 bottoms, 3 shoes, 4 tops+bottoms, 5 bottoms+shoes, 6 all three
         static readonly int[][] Slots = { new int[0], new[] { 0 }, new[] { 1 }, new[] { 2 }, new[] { 0, 1 }, new[] { 1, 2 }, new[] { 0, 1, 2 } };
 
@@ -40,14 +43,18 @@ namespace PsuServer.Data
             return row == null ? Slots[0] : Slots[row.Kind];
         }
 
-        public static bool IsClothes(BagItem item) { return item != null && (item.Code >> 24) == ClothesType; }
+        /// <summary>Clothes or a CAST part.</summary>
+        public static bool IsClothes(BagItem item) { return item != null && ((item.Code >> 24) == ClothesType || (item.Code >> 24) == PartsType); }
+
+        /// <summary>A CAST wears parts only, everyone else clothes only (row +4, asked by 823E24E0; the game says so itself before it sends anything; added 2026-12-24).</summary>
+        static bool Fits(BagItem item, byte[] block) { return (item.Code >> 24 == PartsType) == (block[RaceAt] == Cast); }
 
         /// <summary>Puts the item on: what else covers its slots comes off, its row's number goes into each slot's piece. Returns false when it covers nothing.</summary>
         public static bool PutOn(Character c, byte[] block, BagItem item)
         {
             int sex = block[SexAt];
             var row = RowOf(item.Code, sex);
-            if (row == null) return false;
+            if (row == null || !Fits(item, block)) return false;
             var slots = Slots[row.Kind];
             if (slots.Length == 0) return false;
             foreach (var worn in c.Items.Where(i => i != item && i.Equipped != 0 && IsClothes(i)).ToList())
@@ -63,14 +70,14 @@ namespace PsuServer.Data
             return true;
         }
 
-        /// <summary>Takes the item off: each slot it covers goes to number 0, the game's own "nothing on" piece (82352900).</summary>
+        /// <summary>Takes the item off: each slot it covers goes to number 0, a CAST's to 500, the game's own "nothing on" pieces (82352900).</summary>
         public static void TakeOff(Character c, byte[] block, BagItem item)
         {
             int sex = block[SexAt];
             item.Equipped = 0;
-            uint female = sex == 1 ? Female : 0;
+            uint female = sex == 1 ? Female : 0, bare = block[RaceAt] == Cast ? CastBody << 8 : 0;      // bare (added 2026-12-24)
             foreach (int slot in SlotsOf(item.Code, sex))
-                W.U32(block, PieceAt[slot], Base[slot] | female);
+                W.U32(block, PieceAt[slot], bare | Base[slot] | female);
         }
     }
 }

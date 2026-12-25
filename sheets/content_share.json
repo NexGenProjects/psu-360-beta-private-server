@@ -363,6 +363,14 @@
    "source": "request 2026-12-22 'Work on additional things to import' (the full game's and AOTI's music; the host's DLC Importer aoti-360 step copied it into DATA, a joiner who never ran it takes it from the host)"
   },
   {
+   "id": "map-casino",
+   "place": "DATA",
+   "file": "Scene/xf_sn_cz9300_00.nbl",
+   "value": 1,
+   "meaning": "Casino Voloyal's map with three light models (obj_param rows 3900-3902) for the roulette; everything else in it is as Sega made it. A player without it can't draw the lights",
+   "source": "request 2026-12-24 'the roulette in the middle of the map is not moving'; psu-work/casino/out/assets/build_casino_map.py"
+  },
+  {
    "id": "music-area-sea",
    "place": "DATA",
    "file": "xa_AREA_SEA.adx",

@@ -1,0 +1,60 @@
+{
+ "sheet": "vision_phone",
+ "about": "The Vision phone on the desk of Your Room (added 2026-12-24): what its View information lists and what its Help says. The phone is the game's own (TMyRoomSetter kind 1, lobby_objects.json my-room-vision-phone) and so is its menu (TMyRoomMenuTerminal): View information, Go to room, Search for a shop, Recently visited rooms, View visitor log, Help, Return. rows: one news each, shown in this order (at most 24), S2C 1316 and 1317; title at most 15 letters, sender at most 31, date YYYY-MM-DD, text at most 11 lines of 43 letters (the game's own longest news). Only write what is true on this server. help: the windows Help shows, 3 lines each; the game runs them as the zone script's EVENT.p_robo_talk (82381120 calls the script manager +0x28 = 82307660, name from 82307570).",
+ "event": "EVENT.p_robo_talk",
+ "help": [
+  "This is the Vision phone.\nView information shows the news.\nPick one to read it.",
+  "Go to room and the visitor log\nare for the rooms of other\nplayers.",
+  "Rooms can't be visited and shops\ncan't be opened here yet, so\nthose lists are still empty."
+ ],
+ "columns": [
+  "id",
+  "title",
+  "sender",
+  "date",
+  "text",
+  "source"
+ ],
+ "rows": [
+  {
+   "id": "vision-phone",
+   "title": "Vision phone",
+   "sender": "GUARDIANS HQ",
+   "date": "2026-12-24",
+   "text": "The Vision phone in your room is\nconnected.\n\nThe news will be listed here.",
+   "source": "this sheet"
+  },
+  {
+   "id": "casino",
+   "title": "Casino Voloyal",
+   "sender": "Casino Voloyal",
+   "date": "2026-12-23",
+   "text": "Casino Voloyal is open.\n\nPress the lift button in Dagora City and\npick Casino Voloyal. There are slot\nmachines and a roulette floor.\n\nThe attendant at the back on the left\ngives free coins once a day.",
+   "source": "casino.json, lifts.json lift-full-cz9300"
+  },
+  {
+   "id": "dressing-room",
+   "title": "Dressing room",
+   "sender": "GUARDIANS HQ",
+   "date": "2026-12-20",
+   "text": "The doorway on the east side of your\nroom is a dressing room.\n\nPut on clothes or parts you carry there.",
+   "source": "dressing_room.json"
+  },
+  {
+   "id": "clad-6",
+   "title": "Clad 6",
+   "sender": "GUARDIANS HQ",
+   "date": "2026-12-20",
+   "text": "The door of your room now leads to\nClad 6 too.",
+   "source": "zones.json clad-6, GameProtocolServer.SendPlaces"
+  },
+  {
+   "id": "jukebox",
+   "title": "Jukebox",
+   "sender": "GUARDIANS HQ",
+   "date": "2026-12-05",
+   "text": "The Jukebox now plays the music\nof the missions as well.\n\nAsk your partner machine: P Machinery\nFunction, then Jukebox.",
+   "source": "jukebox.json"
+  }
+ ]
+}

@@ -24,13 +24,47 @@ namespace PsuServer.Data
         public static Zones.Door DoorOf(int number) => Zones.Doors.FirstOrDefault(d => d.Counter == number) ?? Zones.Doors.FirstOrDefault(d => d.Counter == Home(number));
 
         /// <summary>One byte per group, then one per mission: greyed out below the mission's level.</summary>
-        public static byte[] Options(IList<Counters.Mission> missions, int level)
+        public static byte[] Options(Counters.Row counter, IList<Counters.Mission> missions, int level, int menu)
         {
-            var groups = GroupsOf(missions);
+            var all = GroupsOf(missions);
+            var groups = Shown(counter, all, menu);
             var options = new List<byte>();
+            foreach (var m in MenusOf(counter, all)) options.Add(CanPick);
             foreach (var g in groups) options.Add(g.Any(m => level >= m.RequiredLevel) ? CanPick : Greyed);
             foreach (var g in groups) foreach (var m in g) options.Add(level >= m.RequiredLevel ? CanPick : Greyed);
             return options.ToArray();
+        }
+
+        /// <summary>
+        /// The menus of a counter's list that hold something (sheets/counter_menu.json, added 2026-12-25), the first groups of its table. The game patch's
+        /// counter-menu rows (tools/counter_patch.py) read three words of a group's row: +0x1A its picture + 1, +0x1C the menu it stands in, +0x1E its own number.
+        /// </summary>
+        static List<Counters.Menu> MenusOf(Counters.Row counter, List<List<Counters.Mission>> groups)
+        {
+            var mine = Counters.Menus.Where(m => m.Counter == counter.Number).ToList();
+            var names = new HashSet<string>(groups.Select(g => g[0].Group));
+            bool Holds(Counters.Menu m) => m.KeepEmpty || m.Missions.Any(names.Contains) || mine.Any(x => x.In == m.Number && Holds(x));
+            return mine.Where(Holds).ToList();
+        }
+
+        const int MenuMore = 0x18;
+
+        static int MenuOf(Counters.Row counter, string group) => Counters.Menus.FirstOrDefault(m => m.Counter == counter.Number && m.Missions.Contains(group))?.Number ?? 0;
+
+        /// <summary>
+        /// The missions one list brings (added 2026-12-25, sheets/counter_menu.json own_lists): those in no menu and those of the menu the game asked for, 0 as the
+        /// counter opens. Every rank in a list takes one of the game's 716 free places for open archives, so all of them at once would not do for ever.
+        /// </summary>
+        static List<List<Counters.Mission>> Shown(Counters.Row counter, List<List<Counters.Mission>> all, int menu)
+        {
+            return Counters.OwnLists ? all.Where(g => MenuOf(counter, g[0].Group) is int n && (n == 0 || n == menu)).ToList() : all;
+        }
+
+        /// <summary>The menu a 0C05 asks for: the upper half of its counter number, which the game's own request leaves 0 (tools/counter_patch.py).</summary>
+        public static int MenuAsked(Counters.Row counter, uint number)
+        {
+            int menu = (int)(number >> 16);
+            return Counters.Menus.Any(m => m.Counter == counter.Number && m.Number == menu) ? menu : 0;
         }
 
         static List<List<Counters.Mission>> GroupsOf(IList<Counters.Mission> missions)
@@ -38,9 +72,12 @@ namespace PsuServer.Data
             return missions.GroupBy(m => m.Group).Select(g => g.ToList()).ToList();
         }
 
-        public static byte[] Pack(Counters.Row counter, IList<Counters.Mission> missions)
+        public static byte[] Pack(Counters.Row counter, IList<Counters.Mission> missions, int menu)
         {
-            var groups = GroupsOf(missions);
+            var all = GroupsOf(missions);
+            var groups = Shown(counter, all, menu);
+            var menus = MenusOf(counter, all);
+            var left = new HashSet<string>(all.Except(groups).Select(g => g[0].Group));
             var words = new List<string> { counter.Name, counter.Text };
             var files = new List<NblFile>();
             var w = new RelWriter();
@@ -49,6 +86,23 @@ namespace PsuServer.Data
             foreach (var g in groups) foreach (var m in g) w.U32((uint)m.Quest);
 
             int groupsAt = w.Position, first = 0;
+            foreach (var m in menus)
+            {
+                int start = w.Position;
+                w.U16(0);
+                w.U16(0);
+                w.U16(words.Count);
+                words.Add(m.Name);
+                w.U16(words.Count);
+                words.Add(m.Text);
+                w.U16(0);
+                w.U16(GroupFlags);
+                w.Zero(start + MenuMore - w.Position);
+                w.U16(m.Missions.Count(n => left.Contains(n)));
+                w.U16(m.Art + 1);
+                w.U16(m.In);
+                w.U16(m.Number);
+            }
             foreach (var g in groups)
             {
                 int start = w.Position;
@@ -60,7 +114,11 @@ namespace PsuServer.Data
                 words.Add(counter.Text);
                 w.U16(0);
                 w.U16(GroupFlags);
-                w.Zero(start + GroupRow - w.Position);
+                w.Zero(start + MenuMore - w.Position);
+                w.U16(0);
+                w.U16(0);
+                w.U16(MenuOf(counter, g[0].Group));
+                w.U16(0);
                 first += g.Count;
             }
 
@@ -69,8 +127,8 @@ namespace PsuServer.Data
             w.U32((uint)DateTimeOffset.UtcNow.ToUnixTimeSeconds());
             w.Ptr(groupsAt);
             w.Ptr(questsAt);
-            w.U16(groups.Count);
-            w.U16(missions.Count);
+            w.U16(menus.Count + groups.Count);
+            w.U16(groups.Sum(g => g.Count));
             w.U16(0);                           // the counter's name in text.bin
             w.U16(1);                           // its description
             w.U16(counter.CursorX);
