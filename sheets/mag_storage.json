@@ -115,6 +115,27 @@
    "does": "phone-news-read",
    "purpose": "One of the news picked: +0x38 which (0 = the first listed), answered S2C 1317 with its text",
    "source": "82381678 -> 82369D20 (li 0x14); offline answer 823CD318; client 82365E00 (added 2026-12-24)"
+  },
+  {
+   "id": "shop-visitors",
+   "kind": 16,
+   "does": "shop-visitors",
+   "purpose": "The owner's shop window opens (TMyRoomMenuShop 8237C888) and waits until it hears how many visitors the room had: answered S2C 130E kind 2 with the number at +0x38 (82365848 case 2 -> room+0xC2F8)",
+   "source": "823698E8 (li 0x10); offline answer 823CE788 case 0x10 -> 823C9D70 (added 2026-12-25)"
+  },
+  {
+   "id": "shop-take",
+   "kind": 17,
+   "does": "shop-take",
+   "purpose": "Edit shop, Put in storage: the item in shop slot +0x34 goes back into storage, all of it (+0x38 isn't set by the game). The window closes and the next one asks for the lists again (kind 0x0C/2 and 3)",
+   "source": "82369A40 (li 0x11), from 8237EF60 state 7; offline 823CE0A8 (added 2026-12-25)"
+  },
+  {
+   "id": "shop-open",
+   "kind": 18,
+   "does": "shop-open",
+   "purpose": "Open or close the shop (+0x34 1 or 0). No menu entry the beta shows sends it (8237C530 lists only 1-3; the entry that closes is 0xB), and its answer (130E kind 0xD) turns the game's flag over whatever it was: noted in the log, nothing changed",
+   "source": "82369BA8 (li 0x12), from 8237C5F8; offline 823CD190 (added 2026-12-25)"
   }
  ],
  "ready_delay_ms": 1000,

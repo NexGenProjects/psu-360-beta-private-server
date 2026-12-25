@@ -43,13 +43,13 @@ namespace PsuServer.Data
         {
             var mine = Counters.Menus.Where(m => m.Counter == counter.Number).ToList();
             var names = new HashSet<string>(groups.Select(g => g[0].Group));
-            bool Holds(Counters.Menu m) => m.KeepEmpty || m.Missions.Any(names.Contains) || mine.Any(x => x.In == m.Number && Holds(x));
+            bool Holds(Counters.Menu m) => m.KeepEmpty || names.Any(n => MenuOf(counter, n) == m.Number) || mine.Any(x => x.In == m.Number && Holds(x));
             return mine.Where(Holds).ToList();
         }
 
         const int MenuMore = 0x18;
 
-        static int MenuOf(Counters.Row counter, string group) => Counters.Menus.FirstOrDefault(m => m.Counter == counter.Number && m.Missions.Contains(group))?.Number ?? 0;
+        static int MenuOf(Counters.Row counter, string group) => Counters.Menus.FirstOrDefault(m => m.Counter == counter.Number && m.Missions.Contains(group))?.Number ?? InfinityDiscs.MenuOf(counter, group);
 
         /// <summary>
         /// The missions one list brings (added 2026-12-25, sheets/counter_menu.json own_lists): those in no menu and those of the menu the game asked for, 0 as the
@@ -98,7 +98,7 @@ namespace PsuServer.Data
                 w.U16(0);
                 w.U16(GroupFlags);
                 w.Zero(start + MenuMore - w.Position);
-                w.U16(m.Missions.Count(n => left.Contains(n)));
+                w.U16(left.Count(n => MenuOf(counter, n) == m.Number));
                 w.U16(m.Art + 1);
                 w.U16(m.In);
                 w.U16(m.Number);

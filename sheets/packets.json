@@ -1424,6 +1424,79 @@
    "notes": "Your Room's answers, a switch on +0x30 (82365848): kind 0x12 sets room+0xC300 = 1, which the storage windows wait for before they list the bag or the storage (82370800, with room flags BEE8 and BEEB/BEEC from 1327/130A); 0x17 sets +0xC301 from +0x38; 0x15 sets the u16 +0xC302; 0x10 room+0x24 from +0x38. The server answers 130D kinds 0x16, 0x19 and 0x1E with kind 0x12 (sheets/mag_storage.json)."
   },
   {
+   "id": "room-shop",
+   "server": "game",
+   "dir": "S2C",
+   "cmd": "1323",
+   "name": "RoomShopInfo",
+   "size": 7788,
+   "channel": 3,
+   "fields": [
+    {
+     "name": "Lid",
+     "off": 8,
+     "type": "u16",
+     "value": "arg"
+    },
+    {
+     "name": "DestType",
+     "off": 28,
+     "type": "u32be",
+     "value": "0x11300"
+    },
+    {
+     "name": "DestGid",
+     "off": 32,
+     "type": "u32",
+     "value": "arg"
+    },
+    {
+     "name": "Shop",
+     "off": 44,
+     "type": "bytes",
+     "value": "arg",
+     "len": 7744
+    }
+   ],
+   "client_handler": "82365FC0",
+   "swap": "822165D8",
+   "verified": "decomp",
+   "notes": "A room's shop as 130A carries it, without the mag's storage: for a visitor, and for the owner before 1327. +0x2C the room block of 0xC3C bytes (823D0D10 -> TMyRoom+0x2EA8: +0x48 the ad 0xF8, +0x144 32 items for sale of 0x20 bytes with their slot first or -1, +0x544 32 u32 prices, +0x5C4 u32 shop room (open), +0x5C8 u32 visitors, +0x5CC the visitor log 20 x 0x50, +0xC0C u16 song, +0xC0E u16 storage size, +0xC10 u32 bit 0 shop room), +0xC6C and +0x156C two lists of 32 item details of 0x48 bytes (the second the items for sale's, 82363AB8). Sets the room flag BEEA, which the visitor's shop list waits for (8237DC90 state 1; asked with 130D kind 0xC/2). Added 2026-12-25."
+  },
+  {
+   "id": "room-lock",
+   "server": "game",
+   "dir": "C2S",
+   "cmd": "0237",
+   "name": "RoomLock",
+   "size": 52,
+   "channel": 2,
+   "fields": [
+    {
+     "name": "What",
+     "off": 44,
+     "type": "u8",
+     "value": "read"
+    },
+    {
+     "name": "Number",
+     "off": 48,
+     "type": "u16",
+     "value": "read"
+    },
+    {
+     "name": "Set",
+     "off": 50,
+     "type": "u8",
+     "value": "read"
+    }
+   ],
+   "client_handler": "82368810",
+   "swap": "none",
+   "verified": "decomp",
+   "notes": "The room lock window (TMyRoomMenuRock, setter kind 6): +0x2C 3, +0x30 the number (8236A0D8 set, 8236A130 taken off, 8236A170 as it opens). Added 2026-12-25; read only so far."
+  },
+  {
    "id": "room-good",
    "server": "game",
    "dir": "C2S",
@@ -1774,12 +1847,24 @@
      "type": "bytes",
      "value": "read",
      "len": 32
+    },
+    {
+     "name": "Price",
+     "off": 52,
+     "type": "u32",
+     "value": "read"
+    },
+    {
+     "name": "Many",
+     "off": 56,
+     "type": "u32",
+     "value": "read"
     }
    ],
    "client_handler": "823685B4",
    "swap": "82215598",
    "verified": "decomp",
-   "notes": "Store in the mag (TMyRoomMenuItemStockLeave, 823709E0 -> 82368968): +0x30 u16 0, +0x32 u16 how many, +0x3C which storage (0 or 2 the mag's, 1 the shop's), +0x44 the bag item's id, +0x48 its 0x20 bytes. The game puts it in its own storage list (82364A88) and asks again (130D 0x16); no answer is read. The server takes it off its bag and keeps it in the character's mag storage (Lobby.MagStore, MongoDB <mongo_db>-Mag-Storage). +0x30 is the kind: 0 store (82368968), 4 give to the mag (82369590, TMyRoomMenuGiveItem's Yes: +0x44 the bag id, +0x48 the item, no count: one of it), answered by S2C 1312. Kind 2 (and 5) inserts a synthesis board into the mag (82368D88, TMyRoomMenuProductBoard's Yes): +0x32 the board slot to overwrite (FFFF: the first free one), +0x44 the bag id, +0x48 the board's 0x20 bytes; the game has already taken it off its bag (82233E50). Lobby.InsertBoard (mag_storage.json boards_about)."
+   "notes": "Store in the mag (TMyRoomMenuItemStockLeave, 823709E0 -> 82368968): +0x30 u16 0, +0x32 u16 how many, +0x3C which storage (0 or 2 the mag's, 1 the shop's), +0x44 the bag item's id, +0x48 its 0x20 bytes. The game puts it in its own storage list (82364A88) and asks again (130D 0x16); no answer is read. The server takes it off its bag and keeps it in the character's mag storage (Lobby.MagStore, MongoDB <mongo_db>-Mag-Storage). +0x30 is the kind: 0 store (82368968), 4 give to the mag (82369590, TMyRoomMenuGiveItem's Yes: +0x44 the bag id, +0x48 the item, no count: one of it), answered by S2C 1312. Kind 2 (and 5) inserts a synthesis board into the mag (82368D88, TMyRoomMenuProductBoard's Yes): +0x32 the board slot to overwrite (FFFF: the first free one), +0x44 the bag id, +0x48 the board's 0x20 bytes; the game has already taken it off its bag (82233E50). Lobby.InsertBoard (mag_storage.json boards_about). Added 2026-12-25, the room and its shop (Sega's own offline server 823CECF0): kind 0x13 a remodeling ticket (82369EE0: +0x38 the ticket's code[2], +0x44 its bag id, +0x3C/+0x40 the room owner's slot and gid; 823CA020), 0x11 a stored item put out for sale (82369978: +0x32 its storage slot, +0x34 the price each, +0x38 how many; 823CDF90), 0x12 an item for sale changed (82369AF8: +0x32 its shop slot, +0x34 the new price or -1, +0x38 how many more or -1; 823CE218, 823CE2B0), 0x14 a visitor buys (82369C28: +0x32 the shop slot, +0x34 the price each as they saw it, +0x38 how many, +0x48 the item; 823CD6C0)."
   },
   {
    "id": "mag-fed",

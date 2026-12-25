@@ -119,7 +119,7 @@ namespace PsuServer.Data
             return new List<Zones.Drop>();
         }
 
-        public sealed class ScoreLine { public Zones.ScoreRow Row; public int Total, Count, Points; }
+        public sealed class ScoreLine { public Zones.ScoreRow Row; public string Label; public int Mode, Total, Count, Points; }      // Label, Mode: a line of the PSP disc's (InfinityRanks); Mode as the game's own rows have it, 0 a time, 2 and 3 a count
         public sealed class Score { public List<ScoreLine> Lines = new List<ScoreLine>(); public int Party, TimePercent = 100, Individual; public Zones.RankTime Rank; }
 
         /// <summary>The result window's lines in order: mission_score's rows other than the trial time.</summary>

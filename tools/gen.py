@@ -57,6 +57,8 @@ One sheet row -> one generated piece of code:
   story_partners.json -> a story mission's own computer partners -> server/Generated/RoomFile.g.cs (StoryPartners, added 2026-12-23)
   season_enemies.json -> the season number and the enemy rows it swaps -> server/Generated/Zones.g.cs (Season*)
   lobby_decorations.json -> the 16 lobby decorations, the host's picks, the date calendar -> server/Generated/Zones.g.cs (Decoration*)
+  infinity_ranks.json -> Clad 6's (Infinity) missions as the PSP rates them -> server/Generated/InfinityRanks.g.cs
+  infinity_discs.json -> Mission Discs and Clad 6's Code counter -> server/Generated/InfinityDiscs.g.cs
   counters.json    -> one mission counter per row                      -> server/Generated/Counters.g.cs
   talk_npcs.json, talk_menus.json -> one NPC you talk to, one choice window per row -> server/Generated/Counters.g.cs
   shops.json       -> one shop clerk and counter per row               -> server/Generated/Shops.g.cs
@@ -97,7 +99,20 @@ ROOM_STORAGE_END = 0x1E78   # 130A with no stored items ends at the item list +0
 
 def load(name):
     with open(os.path.join(SHEETS, name), encoding='utf-8') as f:
-        return json.load(f)
+        d = json.load(f)
+    if name in ('item_catalog.json', 'item_values.json', 'item_details.json'): mission_disc(name, d['rows'])
+    return d
+
+
+def mission_disc(name, rows):
+    """The Mission Disc is an item of the server's only while infinity_discs.json is on: the game's files have it only then (tools/disc_item.py; added 2026-12-25)."""
+    d = load('infinity_discs.json')
+    if not d['on'] or any(r['item'].lower() == d['item'] for r in rows): return
+    row = {'id': 'item-' + d['item'], 'item': d['item'], 'source': 'infinity_discs.json'}
+    if name != 'item_details.json': row.update(price=d['price'], sell=d['price'] // 2)
+    if name == 'item_catalog.json': row.update(name=d['item_name'], folder='Consumables - Mission Discs')
+    if name == 'item_details.json': row.update(detail='00' * 24, tail='01' + '00' * 19, equip='00' * 16, pp_seconds=0, grind_pp='00' * 10, grind_atp='00' * 10)      # one a slot
+    rows.append(row)
 
 
 def cs_str(s):
@@ -268,7 +283,10 @@ def level_set(rows, key, cap):
 
 def own_type_rows():
     """The rows that make AOTI's enemies types of their own, while sheets/own_types.json is on (added 2026-12-23)."""
-    return load('own_types_patch.json')['rows'] if load('own_types.json')['on'] else []
+    psp = load('pspi_types.json')['on']                                 # Portable 2 Infinity's (tools/pspi_enemies.py) stand on the moved tables of the first (added 2026-12-25)
+    if psp and not load('own_types.json')['on']:
+        raise SystemExit('pspi_types.json is on, but own_types.json is off: its rows are needed')
+    return (load('own_types_patch.json')['rows'] if load('own_types.json')['on'] else []) + (load('pspi_types_patch.json')['rows'] if psp else [])
 
 
 def patch_rows():
@@ -767,6 +785,38 @@ def gen_zones():
     return '\n'.join(out) + '\n'
 
 
+def gen_infinity_ranks():
+    """Clad 6's (Infinity) missions with the PSP's own ranks, rating and pay (added 2026-12-25)."""
+    d = load('infinity_ranks.json'); ints = lambda v: 'new[] { %s }' % ', '.join(str(x) for x in v); b = lambda v: 'true' if v else 'false'
+    out = [HEADER.format('infinity_ranks.json'), 'using PsuServer.Data;', 'namespace PsuServer.Generated', '{', '    public static class InfinityRankRows', '    {',
+           '        public static readonly bool On = %s, CFirst = %s, Rating = %s;' % (b(d['on']), b(d['c_first']), b(d['rating'])),
+           '        public const string Letter = "%s"; public const int LateSeconds = %d;' % (''.join('\\u%04X' % ord(c) for c in d['letter']), d['late_seconds']),
+           '        public static readonly InfinityRanks.Row[] Rows =', '        {']
+    for r in d['rows']:
+        out.append('            new InfinityRanks.Row { Mission = %s, Bands = %s, Points = new[] { %s }, Meseta = new[] { %s }, Lines = new[] { %s } },' % (cs_str(r['mission']), ints(r['bands']), ', '.join(map(ints, r['points'])), ', '.join(map(ints, r['meseta'])),
+            ', '.join('new InfinityRanks.Line { Label = %s, Kind = %s, Most = %d, Least = %d, Each = %d, Of = %s }' % (cs_str(l['label']), cs_str(l['kind']), l['most'], l['least'], l['each'], ints(l['of'])) for l in r['lines'])))
+    return '\n'.join(out + ['        };', '    }', '}']) + '\n'
+
+
+def gen_infinity_discs():
+    """Mission Discs and the Code counter that takes them (added 2026-12-25)."""
+    d = load('infinity_discs.json'); door = d['door']; menus = load('counter_menu.json')
+    f = lambda v: ', '.join('%sf' % x for x in v)
+    menu = [r['id'] for r in menus['rows']].index(d['menu']) + 1 if menus['on'] else 0      # as gen_counters numbers them
+    out = [HEADER.format('infinity_discs.json'), 'using PsuServer.Data;', 'namespace PsuServer.Generated', '{', '    public static class InfinityDiscRows', '    {',
+           '        public static readonly bool On = %s;' % ('true' if d['on'] else 'false'),
+           '        public const uint Item = 0x%s; public const string ItemName = %s, Title = %s;' % (d['item'], cs_str(d['item_name']), cs_str(d['title'])),
+           '        public const int Counter = %d, AtCounter = %d, Menu = %d, Most = %d;' % (d['counter'], d['at_counter'], menu, d['most']),
+           '        public static readonly double[] Chance = { %s };' % ', '.join(str(x) for x in d['chance']),
+           '        public static readonly Zones.Door Door = new Zones.Door { Id = "door-code-counter", Place = %s, Only = "always", Counter = %d, Entry = %d, Anim = 0, Button = true, X = %sf, Y = %sf, Z = %sf, Box = new float[] { %s }, Move = new float[] { 0, 0, 0 }, CameraBox = new float[] { %s }, CameraMove = new float[] { 0, 0, 0 }, BackX = %sf, BackY = %sf, BackZ = %sf, BackDir = %sf };' % (
+               (cs_str(door['place']), d['counter'], door['entry']) + tuple(door['pos']) + (f(door['box']), f(door['box'])) + tuple(door['back']) + (door['back_dir'],)),
+           '        public static readonly InfinityDiscs.Boss[] Bosses =', '        {']
+    out += ['            new InfinityDiscs.Boss { Number = %d, Name = %s, Mission = %s },' % (r['boss'], cs_str(r['name']), cs_str(r['mission']) if r['mission'] else 'null') for r in d['rows']]
+    out += ['        };', '        /// <summary>Each disc of the PSP: its area, its boss, its creatures.</summary>',
+            '        public static readonly int[][] Discs = { %s };' % ', '.join('new[] { %d, %d, %d }' % tuple(x) for x in d['discs']), '    }', '}']
+    return '\n'.join(out) + '\n'
+
+
 def gen_counters():
     out = [HEADER.format('counters.json and missions.json'), 'namespace PsuServer.Generated', '{',
            '    public static class Counters', '    {',
@@ -1217,7 +1267,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     files = {'Packets.g.cs': gen_packets(), 'Systems.g.cs': gen_systems(), 'GamePatch.g.cs': gen_game_patch(),
              'XeniaLaunch.g.cs': gen_xenia_launch(), 'XeniaApi.g.cs': gen_xenia_api(), 'Zones.g.cs': gen_zones(),
-             'PlayerStats.g.cs': gen_player_stats(), 'RoomFile.g.cs': gen_room_data(), 'Counters.g.cs': gen_counters(), 'Shops.g.cs': gen_shops(), 'Casino.g.cs': gen_casino()}
+             'PlayerStats.g.cs': gen_player_stats(), 'RoomFile.g.cs': gen_room_data(), 'Counters.g.cs': gen_counters(), 'InfinityRanks.g.cs': gen_infinity_ranks(), 'InfinityDiscs.g.cs': gen_infinity_discs(), 'Shops.g.cs': gen_shops(), 'Casino.g.cs': gen_casino()}
     pdir = os.path.join(ROOT, 'dist', 'pkg', 'patches')
     os.makedirs(pdir, exist_ok=True)
     with open(os.path.join(pdir, '534507E9 - PSU Private Server.patch.toml'), 'w', encoding='utf-8', newline='\n') as f:

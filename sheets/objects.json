@@ -182,6 +182,69 @@
       "entry": 0,
       "purpose": "Clad 6's teleport cube, 30 ahead of where players arrive (facing 184): the way back to Your Room or the Colony",
       "source": "request 2026-12-20: 'add a new section to this list and have it be clad 6. Clad 6 goes to this: xf_sn_sn8116_00 at x -6.4, y 38.0, z -10.9, facing 184'; added 2026-12-20 as Kego Clearing's cube"
+    },
+    {
+      "id": "cube-room-shop-exit",
+      "place": "my-room-shop",
+      "kind": "uni-cube",
+      "class": 0,
+      "type": 60,
+      "pos": [
+        -203.0,
+        5.0,
+        113.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "i": 255,
+      "entry": 0,
+      "purpose": "In the shop room's street door (south): the same trigger with nothing showing as cube-room-exit. The map's own wall ends at z 111-113 there (collision.ynr), and the core of radius 5 stands in the doorway",
+      "source": "request 2026-12-25 ('Once the ticket is used it upgrades the room to the regular AOTI room for being able to sell items in the market'); walls measured in xf_sn_cm0200_00 collision.ynr"
+    },
+    {
+      "id": "cube-room-aoti-exit",
+      "place": "my-room-aoti",
+      "kind": "uni-cube",
+      "class": 0,
+      "type": 60,
+      "pos": [
+        -140.0,
+        5.0,
+        20.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "i": 255,
+      "entry": 0,
+      "purpose": "In the AOTI room's west doorway, where the beta's room has it: the cube's trigger with nothing showing, as cube-room-exit",
+      "source": "measured 2026-12-25 in xf_sn_cm0300_00 collision.ynr: walls and floors at every one of these places as in xf_sn_cm0100_00; the row 0x5E6 the trigger comes from is put into the map's copy by the DLC Importer (dlc_import.json map_merges my-room-aoti)"
+    },
+    {
+      "id": "cube-room-aoti-shop-exit",
+      "place": "my-room-aoti-shop",
+      "kind": "uni-cube",
+      "class": 0,
+      "type": 60,
+      "pos": [
+        -203.0,
+        5.0,
+        113.0
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "i": 255,
+      "entry": 0,
+      "purpose": "In the AOTI shop room's street door (south): the same trigger with nothing showing as cube-room-shop-exit",
+      "source": "measured 2026-12-25 in xf_sn_cm0400_00 collision.ynr: walls and floors at every one of these places as in xf_sn_cm0200_00; the row 0x5E6 the trigger comes from is put into the map's copy by the DLC Importer (dlc_import.json map_merges my-room-aoti-shop)"
     }
   ]
 }

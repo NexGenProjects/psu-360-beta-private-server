@@ -29670,6 +29670,25 @@
    "source": "request 2026-12-24 'now in front of me is the visiphone you should notice it in the full game'; quest 13001 (xf_qe_off_extra_lobby01) zone 1 xf_sn_cm0001_00 set_r0.rel, the same room with the same desk: same class, place, turn and settings bytes"
   },
   {
+   "id": "my-room-shop-vision-phone",
+   "place": "my-room-shop",
+   "class": 6,
+   "type": 42,
+   "pos": [
+    -13.2,
+    9.0,
+    -33.52
+   ],
+   "rot": [
+    0.0,
+    57.0,
+    0.0
+   ],
+   "params": "0000000400000001000000004120000000000000000000000000000000000000",
+   "purpose": "The same in the shop room (xf_sn_cm0200_00 holds the room of xf_sn_cm0100_00 at the same place). The Vision phone on the desk of Your Room, with its floating screen (ob_xxx_my_monitor, xf_myroom_common.afs entry 6): pressing it opens the game's own menu (TMyRoomMenuTerminal 82381380). Settings: +0 slot 4, +4 kind 1 (8236AEA8: 0 decoration space, 1 Vision phone, 2 partner machine, 3 common box, 4 dressing room, 5 edit shop, 6 room lock, 7 exit), +8 model 0, +0xC radius 10",
+   "source": "request 2026-12-24 'now in front of me is the visiphone you should notice it in the full game'; quest 13001 (xf_qe_off_extra_lobby01) zone 1 xf_sn_cm0001_00 set_r0.rel, the same room with the same desk: same class, place, turn and settings bytes"
+  },
+  {
    "id": "my-room-bed-1",
    "place": "my-room",
    "class": 2,
@@ -29686,6 +29705,25 @@
    ],
    "params": "000000013f800000000101000000000041a000004248000000000000c0c0000041500000c2b40000",
    "purpose": "The edge of the bed: press the button to sit down, again (or walk) to stand up. The full game's own two seats of this room, settings as Sega's; only +9 is 1 as in its online places, so the server keeps two players off one seat",
+   "source": "request 2026-12-24: 'by the way the bed in front of me is supposed to allow me to lay on it', then 'I guess just have it sit on the bed then'; the full game's sets of xf_sn_cm0001_00 (quest xf_qe_off_extra_lobby01), the same room"
+  },
+  {
+   "id": "my-room-shop-bed-1",
+   "place": "my-room-shop",
+   "class": 2,
+   "type": 56,
+   "pos": [
+    35.0,
+    6.0,
+    -5.0
+   ],
+   "rot": [
+    0.0,
+    -90.0,
+    0.0
+   ],
+   "params": "000000013f800000000101000000000041a000004248000000000000c0c0000041500000c2b40000",
+   "purpose": "The same in the shop room (xf_sn_cm0200_00 holds the room of xf_sn_cm0100_00 at the same place). The edge of the bed: press the button to sit down, again (or walk) to stand up. The full game's own two seats of this room, settings as Sega's; only +9 is 1 as in its online places, so the server keeps two players off one seat",
    "source": "request 2026-12-24: 'by the way the bed in front of me is supposed to allow me to lay on it', then 'I guess just have it sit on the bed then'; the full game's sets of xf_sn_cm0001_00 (quest xf_qe_off_extra_lobby01), the same room"
   },
   {
@@ -29706,6 +29744,177 @@
    "params": "000000023f800000000101000000000041a000004248000000000000c0c0000041500000c2b40000",
    "purpose": "The edge of the bed: press the button to sit down, again (or walk) to stand up. The full game's own two seats of this room, settings as Sega's; only +9 is 1 as in its online places, so the server keeps two players off one seat",
    "source": "request 2026-12-24: 'by the way the bed in front of me is supposed to allow me to lay on it', then 'I guess just have it sit on the bed then'; the full game's sets of xf_sn_cm0001_00 (quest xf_qe_off_extra_lobby01), the same room"
+  },
+  {
+   "id": "my-room-shop-bed-2",
+   "place": "my-room-shop",
+   "class": 2,
+   "type": 56,
+   "pos": [
+    35.0,
+    6.0,
+    -15.0
+   ],
+   "rot": [
+    0.0,
+    -90.0,
+    0.0
+   ],
+   "params": "000000023f800000000101000000000041a000004248000000000000c0c0000041500000c2b40000",
+   "purpose": "The same in the shop room (xf_sn_cm0200_00 holds the room of xf_sn_cm0100_00 at the same place). The edge of the bed: press the button to sit down, again (or walk) to stand up. The full game's own two seats of this room, settings as Sega's; only +9 is 1 as in its online places, so the server keeps two players off one seat",
+   "source": "request 2026-12-24: 'by the way the bed in front of me is supposed to allow me to lay on it', then 'I guess just have it sit on the bed then'; the full game's sets of xf_sn_cm0001_00 (quest xf_qe_off_extra_lobby01), the same room"
+  },
+  {
+   "id": "my-room-shop-edit",
+   "place": "my-room-shop",
+   "class": 6,
+   "type": 42,
+   "pos": [
+    -197.0,
+    9.0,
+    3.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "0000000500000005000000004120000000000000000000000000000000000000",
+   "purpose": "The terminal on the shop's counter: Sega's setter kind 5, 'Edit shop' (8236AEA8 case 5, prompt MyRoomText 23/5). For the owner it opens TMyRoomMenuShop (82365030 -> 8237C938: Switch items for sale, Write ad, Return), for a visitor the Vision phone's menu (82381380). Settings: +0 slot 5, +4 kind 5, +8 model 0, +0xC radius 10",
+   "source": "request 2026-12-25 ('Once the ticket is used it upgrades the room to the regular AOTI room for being able to sell items in the market'); the terminal modelled on the counter in xf_sn_cm0200_00 at x -200..-194, z 0..6; no set file of Sega's holds this room, so the place is ours"
+  },
+  {
+   "id": "my-room-aoti-vision-phone",
+   "place": "my-room-aoti",
+   "class": 6,
+   "type": 42,
+   "pos": [
+    -13.2,
+    9.0,
+    -33.52
+   ],
+   "rot": [
+    0.0,
+    57.0,
+    0.0
+   ],
+   "params": "0000000400000001000000004120000000000000000000000000000000000000",
+   "purpose": "The same in the AOTI room (xf_sn_cm0300_00, the same desk, bed and counter at the same place). The Vision phone on the desk of Your Room, with its floating screen (ob_xxx_my_monitor, xf_myroom_common.afs entry 6): pressing it opens the game's own menu (TMyRoomMenuTerminal 82381380). Settings: +0 slot 4, +4 kind 1 (8236AEA8: 0 decoration space, 1 Vision phone, 2 partner machine, 3 common box, 4 dressing room, 5 edit shop, 6 room lock, 7 exit), +8 model 0, +0xC radius 10",
+   "source": "request 2026-12-24 'now in front of me is the visiphone you should notice it in the full game'; quest 13001 (xf_qe_off_extra_lobby01) zone 1 xf_sn_cm0001_00 set_r0.rel, the same room with the same desk: same class, place, turn and settings bytes; walls and floors measured in xf_sn_cm0300_00 collision.ynr 2026-12-25: the same"
+  },
+  {
+   "id": "my-room-aoti-bed-1",
+   "place": "my-room-aoti",
+   "class": 2,
+   "type": 56,
+   "pos": [
+    35.0,
+    6.0,
+    -5.0
+   ],
+   "rot": [
+    0.0,
+    -90.0,
+    0.0
+   ],
+   "params": "000000013f800000000101000000000041a000004248000000000000c0c0000041500000c2b40000",
+   "purpose": "The same in the AOTI room (xf_sn_cm0300_00, the same desk, bed and counter at the same place). The edge of the bed: press the button to sit down, again (or walk) to stand up. The full game's own two seats of this room, settings as Sega's; only +9 is 1 as in its online places, so the server keeps two players off one seat",
+   "source": "request 2026-12-24: 'by the way the bed in front of me is supposed to allow me to lay on it', then 'I guess just have it sit on the bed then'; the full game's sets of xf_sn_cm0001_00 (quest xf_qe_off_extra_lobby01), the same room; walls and floors measured in xf_sn_cm0300_00 collision.ynr 2026-12-25: the same"
+  },
+  {
+   "id": "my-room-aoti-bed-2",
+   "place": "my-room-aoti",
+   "class": 2,
+   "type": 56,
+   "pos": [
+    35.0,
+    6.0,
+    -15.0
+   ],
+   "rot": [
+    0.0,
+    -90.0,
+    0.0
+   ],
+   "params": "000000023f800000000101000000000041a000004248000000000000c0c0000041500000c2b40000",
+   "purpose": "The same in the AOTI room (xf_sn_cm0300_00, the same desk, bed and counter at the same place). The edge of the bed: press the button to sit down, again (or walk) to stand up. The full game's own two seats of this room, settings as Sega's; only +9 is 1 as in its online places, so the server keeps two players off one seat",
+   "source": "request 2026-12-24: 'by the way the bed in front of me is supposed to allow me to lay on it', then 'I guess just have it sit on the bed then'; the full game's sets of xf_sn_cm0001_00 (quest xf_qe_off_extra_lobby01), the same room; walls and floors measured in xf_sn_cm0300_00 collision.ynr 2026-12-25: the same"
+  },
+  {
+   "id": "my-room-aoti-shop-vision-phone",
+   "place": "my-room-aoti-shop",
+   "class": 6,
+   "type": 42,
+   "pos": [
+    -13.2,
+    9.0,
+    -33.52
+   ],
+   "rot": [
+    0.0,
+    57.0,
+    0.0
+   ],
+   "params": "0000000400000001000000004120000000000000000000000000000000000000",
+   "purpose": "The same in the AOTI shop room (xf_sn_cm0400_00, the same desk, bed and counter at the same place). The Vision phone on the desk of Your Room, with its floating screen (ob_xxx_my_monitor, xf_myroom_common.afs entry 6): pressing it opens the game's own menu (TMyRoomMenuTerminal 82381380). Settings: +0 slot 4, +4 kind 1 (8236AEA8: 0 decoration space, 1 Vision phone, 2 partner machine, 3 common box, 4 dressing room, 5 edit shop, 6 room lock, 7 exit), +8 model 0, +0xC radius 10",
+   "source": "request 2026-12-24 'now in front of me is the visiphone you should notice it in the full game'; quest 13001 (xf_qe_off_extra_lobby01) zone 1 xf_sn_cm0001_00 set_r0.rel, the same room with the same desk: same class, place, turn and settings bytes; walls and floors measured in xf_sn_cm0400_00 collision.ynr 2026-12-25: the same"
+  },
+  {
+   "id": "my-room-aoti-shop-bed-1",
+   "place": "my-room-aoti-shop",
+   "class": 2,
+   "type": 56,
+   "pos": [
+    35.0,
+    6.0,
+    -5.0
+   ],
+   "rot": [
+    0.0,
+    -90.0,
+    0.0
+   ],
+   "params": "000000013f800000000101000000000041a000004248000000000000c0c0000041500000c2b40000",
+   "purpose": "The same in the AOTI shop room (xf_sn_cm0400_00, the same desk, bed and counter at the same place). The edge of the bed: press the button to sit down, again (or walk) to stand up. The full game's own two seats of this room, settings as Sega's; only +9 is 1 as in its online places, so the server keeps two players off one seat",
+   "source": "request 2026-12-24: 'by the way the bed in front of me is supposed to allow me to lay on it', then 'I guess just have it sit on the bed then'; the full game's sets of xf_sn_cm0001_00 (quest xf_qe_off_extra_lobby01), the same room; walls and floors measured in xf_sn_cm0400_00 collision.ynr 2026-12-25: the same"
+  },
+  {
+   "id": "my-room-aoti-shop-bed-2",
+   "place": "my-room-aoti-shop",
+   "class": 2,
+   "type": 56,
+   "pos": [
+    35.0,
+    6.0,
+    -15.0
+   ],
+   "rot": [
+    0.0,
+    -90.0,
+    0.0
+   ],
+   "params": "000000023f800000000101000000000041a000004248000000000000c0c0000041500000c2b40000",
+   "purpose": "The same in the AOTI shop room (xf_sn_cm0400_00, the same desk, bed and counter at the same place). The edge of the bed: press the button to sit down, again (or walk) to stand up. The full game's own two seats of this room, settings as Sega's; only +9 is 1 as in its online places, so the server keeps two players off one seat",
+   "source": "request 2026-12-24: 'by the way the bed in front of me is supposed to allow me to lay on it', then 'I guess just have it sit on the bed then'; the full game's sets of xf_sn_cm0001_00 (quest xf_qe_off_extra_lobby01), the same room; walls and floors measured in xf_sn_cm0400_00 collision.ynr 2026-12-25: the same"
+  },
+  {
+   "id": "my-room-aoti-shop-edit",
+   "place": "my-room-aoti-shop",
+   "class": 6,
+   "type": 42,
+   "pos": [
+    -197.0,
+    9.0,
+    3.0
+   ],
+   "rot": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "params": "0000000500000005000000004120000000000000000000000000000000000000",
+   "purpose": "The same in the AOTI shop room (xf_sn_cm0400_00, the same desk, bed and counter at the same place). The terminal on the shop's counter: Sega's setter kind 5, 'Edit shop' (8236AEA8 case 5, prompt MyRoomText 23/5). For the owner it opens TMyRoomMenuShop (82365030 -> 8237C938: Switch items for sale, Write ad, Return), for a visitor the Vision phone's menu (82381380). Settings: +0 slot 5, +4 kind 5, +8 model 0, +0xC radius 10",
+   "source": "request 2026-12-25 ('Once the ticket is used it upgrades the room to the regular AOTI room for being able to sell items in the market'); the terminal modelled on the counter in xf_sn_cm0200_00 at x -200..-194, z 0..6; no set file of Sega's holds this room, so the place is ours; walls and floors measured in xf_sn_cm0400_00 collision.ynr 2026-12-25: the same"
   },
   {
    "id": "clad-6-control-seat-1",

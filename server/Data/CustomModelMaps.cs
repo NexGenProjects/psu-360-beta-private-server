@@ -586,6 +586,28 @@ namespace PsuServer.Data
             foreach (var n in picNames) if (!tex.Files.Any(f => f.Name == n)) throw new Exception("read back: picture " + n + " missing");
         }
 
+        static readonly Dictionary<string, (DateTime When, HashSet<int> Rows)> rowsOf = new Dictionary<string, (DateTime, HashSet<int>)>();
+
+        /// <summary>Whether a map is in the game's DATA and its obj_param.ynr has a row (true without a DATA folder to look in, as ImportedMissions.MapInGame);
+        /// read once a file version. Added 2026-12-25 for the AOTI rooms, whose exit needs the row the DLC Importer adds.</summary>
+        public static bool HasRow(string file, int row)
+        {
+            if (ImportedMissions.DataDir == null) return true;
+            string path = new[] { "Scene", "Scene2" }.Select(f => System.IO.Path.Combine(ImportedMissions.DataDir, f, file + ".nbl")).FirstOrDefault(File.Exists);
+            if (path == null) return false;
+            var when = File.GetLastWriteTimeUtc(path);
+            lock (rowsOf)
+            {
+                if (rowsOf.TryGetValue(path, out var known) && known.When == when) return known.Rows.Contains(row);
+                HashSet<int> rows;
+                try { var m = Read(File.ReadAllBytes(path), 0, 0); rows = new HashSet<int>(Toc(Take(m, m.Entries.First(e => e.Text == "obj_param.ynr"))).Select(x => x.Row)); }
+                catch (Exception e) { Log.Warn(file + ".nbl can't be read: " + e.Message); rows = new HashSet<int>(); }
+                rowsOf[path] = (when, rows);
+                if (!rows.Contains(row)) Log.Warn(file + ".nbl has no object row " + row + ": it isn't used");
+                return rows.Contains(row);
+            }
+        }
+
         /// <summary>A map file's obj_param rows that name a model: row -> model name; and its object list must hold each name (else the row is left out).</summary>
         public static Dictionary<int, string> RowsIn(byte[] mapFile)
         {

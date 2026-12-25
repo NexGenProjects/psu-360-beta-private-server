@@ -64315,6 +64315,87 @@
    "name": "[B] Wood conv. A→S",
    "price": 50,
    "source": "AOTI xf_ItemShopData.afs _09Board.nbl 12.ynr group 3, AOTI item00ValueData.ynr; tools/aoti_shop_items.py"
+  },
+  {
+   "id": "fan-colony-synthesis-648-0b021900",
+   "counter": "fan-colony-synthesis-648",
+   "order": 1001,
+   "item": "0b021900",
+   "name": "Open Shop",
+   "price": 1000,
+   "source": "Sega's unused remodeling ticket, opens the shop in the larger room (request 2026-12-25); the price is set (2026-12-25); tools/room_ticket.py"
+  },
+  {
+   "id": "fan-colony-synthesis-649-0b021900",
+   "counter": "fan-colony-synthesis-649",
+   "order": 1001,
+   "item": "0b021900",
+   "name": "Open Shop",
+   "price": 1000,
+   "source": "Sega's unused remodeling ticket, opens the shop in the larger room (request 2026-12-25); the price is set (2026-12-25); tools/room_ticket.py"
+  },
+  {
+   "id": "fan-colony-synthesis-650-0b021900",
+   "counter": "fan-colony-synthesis-650",
+   "order": 1001,
+   "item": "0b021900",
+   "name": "Open Shop",
+   "price": 1000,
+   "source": "Sega's unused remodeling ticket, opens the shop in the larger room (request 2026-12-25); the price is set (2026-12-25); tools/room_ticket.py"
+  },
+  {
+   "id": "fan-colony-synthesis-648-0b021b00",
+   "counter": "fan-colony-synthesis-648",
+   "order": 1000,
+   "item": "0b021b00",
+   "name": "Room Upgrade Ticket",
+   "price": 250000,
+   "source": "a new item in Sega's empty place 27 of the remodeling tickets, the room upgrade (request 2026-12-25: 'let's have the price starting at 250k'); tools/room_ticket.py"
+  },
+  {
+   "id": "fan-colony-synthesis-649-0b021b00",
+   "counter": "fan-colony-synthesis-649",
+   "order": 1000,
+   "item": "0b021b00",
+   "name": "Room Upgrade Ticket",
+   "price": 250000,
+   "source": "a new item in Sega's empty place 27 of the remodeling tickets, the room upgrade (request 2026-12-25: 'let's have the price starting at 250k'); tools/room_ticket.py"
+  },
+  {
+   "id": "fan-colony-synthesis-650-0b021b00",
+   "counter": "fan-colony-synthesis-650",
+   "order": 1000,
+   "item": "0b021b00",
+   "name": "Room Upgrade Ticket",
+   "price": 250000,
+   "source": "a new item in Sega's empty place 27 of the remodeling tickets, the room upgrade (request 2026-12-25: 'let's have the price starting at 250k'); tools/room_ticket.py"
+  },
+  {
+   "id": "fan-colony-synthesis-648-0b021a00",
+   "counter": "fan-colony-synthesis-648",
+   "order": 1002,
+   "item": "0b021a00",
+   "name": "Close Shop",
+   "price": 1000,
+   "source": "Sega's unused remodeling ticket, closes the shop again (request 2026-12-25); the price is set (2026-12-25); tools/room_ticket.py"
+  },
+  {
+   "id": "fan-colony-synthesis-649-0b021a00",
+   "counter": "fan-colony-synthesis-649",
+   "order": 1002,
+   "item": "0b021a00",
+   "name": "Close Shop",
+   "price": 1000,
+   "source": "Sega's unused remodeling ticket, closes the shop again (request 2026-12-25); the price is set (2026-12-25); tools/room_ticket.py"
+  },
+  {
+   "id": "fan-colony-synthesis-650-0b021a00",
+   "counter": "fan-colony-synthesis-650",
+   "order": 1002,
+   "item": "0b021a00",
+   "name": "Close Shop",
+   "price": 1000,
+   "source": "Sega's unused remodeling ticket, closes the shop again (request 2026-12-25); the price is set (2026-12-25); tools/room_ticket.py"
   }
  ]
 }

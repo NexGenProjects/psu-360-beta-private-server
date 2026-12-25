@@ -6589,6 +6589,33 @@
    "price": 80000,
    "sell": 3999,
    "source": "item00ValueData.ynr, the text files (tools/item_names.py), tools/item_catalog.py"
+  },
+  {
+   "id": "item-0b021900",
+   "item": "0b021900",
+   "name": "Open Shop",
+   "folder": "Room Goods - Remodeling Tickets",
+   "price": 1000,
+   "sell": 500,
+   "source": "Sega's unused remodeling ticket, opens the shop in the larger room (request 2026-12-25); the price is set (2026-12-25); tools/room_ticket.py"
+  },
+  {
+   "id": "item-0b021b00",
+   "item": "0b021b00",
+   "name": "Room Upgrade Ticket",
+   "folder": "Room Goods - Remodeling Tickets",
+   "price": 250000,
+   "sell": 125000,
+   "source": "a new item in Sega's empty place 27 of the remodeling tickets, the room upgrade (request 2026-12-25: 'let's have the price starting at 250k'); tools/room_ticket.py"
+  },
+  {
+   "id": "item-0b021a00",
+   "item": "0b021a00",
+   "name": "Close Shop",
+   "folder": "Room Goods - Remodeling Tickets",
+   "price": 1000,
+   "sell": 500,
+   "source": "Sega's unused remodeling ticket, closes the shop again (request 2026-12-25); the price is set (2026-12-25); tools/room_ticket.py"
   }
  ]
 }

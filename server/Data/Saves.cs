@@ -69,19 +69,24 @@ namespace PsuServer.Data
         static long NowMs() => (long)(DateTime.UtcNow - new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc)).TotalMilliseconds;
 
         /// <summary>A player's save: a snapshot now, written in the background within SaveWriteSeconds.</summary>
-        public void Save(Account a)
+        /// <param name="playing">false: somebody else's visit changed an owner who is away. Their save keeps its number, so a newer copy on their own PC still counts (added 2026-12-25).</param>
+        public void Save(Account a, bool playing = true)
         {
+            if (a.Closed) { Log.Warn("saves: an old copy of " + a.Xuid + " was not saved"); return; }      // added 2026-12-25
             long n;
-            lock (saves) n = lastNumber = Math.Max(Math.Max(NowMs(), lastNumber + 1), a.SaveNumber + 1);
-            a.LastLogin = DateTime.UtcNow;
+            if (!playing) n = a.SaveNumber;
+            else lock (saves) n = lastNumber = Math.Max(Math.Max(NowMs(), lastNumber + 1), a.SaveNumber + 1);
+            if (playing) a.LastLogin = DateTime.UtcNow;
             a.SaveNumber = n;
+            Stamp(a);
+            RoomsSaved(a);      // the shop search and the visitor lists show this from now on (RoomVisits.cs, added 2026-12-25)
             var snap = new Snapshot { Xuid = a.Xuid, Number = n, Body = Serializer().Serialize(a), At = DateTime.UtcNow };
             bool sim = IsSim(a.Xuid);
             lock (saves)
             {
                 var due = sim ? dueSim : dueReal;
-                if (!due.TryGetValue(a.Xuid, out var d) || d.Number < n) due[a.Xuid] = snap;
-                if (!sim && (!latest.TryGetValue(a.Xuid, out var l) || l.Number < n)) latest[a.Xuid] = snap;
+                if (!due.TryGetValue(a.Xuid, out var d) || d.Number < n || !playing && d.Number == n) due[a.Xuid] = snap;
+                if (!sim && (!latest.TryGetValue(a.Xuid, out var l) || l.Number < n || !playing && l.Number == n)) latest[a.Xuid] = snap;
                 if (writer == null)
                 {
                     writer = new Thread(WriteLoop) { IsBackground = true, Name = "saves" };
@@ -328,6 +333,7 @@ namespace PsuServer.Data
                 }
                 string done;
                 lock (gate) done = AccountRemoval.Remove(mongo, dataDir, xuid, slot, newest);
+                RoomsForgotten(xuid);      // nobody finds their room any more (added 2026-12-25)
                 Log.Info("Player Account Manager: " + done);
                 return done;
             }

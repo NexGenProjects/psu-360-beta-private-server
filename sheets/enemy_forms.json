@@ -234,6 +234,7 @@
   {"id": "kind-131", "row": 387, "kind": 131, "name": "Armed Servant (Obme)", "from": 1, "to": 200, "skins": ["none"], "element": "none", "element_percent": 5},
   {"id": "kind-132", "row": 388, "kind": 132, "name": "Rogue Mazz", "from": 1, "to": 200, "skins": ["none", "fire", "ice", "lightning", "ground", "light", "dark"], "element": "none", "element_percent": 5},
   {"id": "kind-133", "row": 389, "kind": 133, "name": "Rogue Wikko", "from": 1, "to": 200, "skins": ["none", "fire", "ice", "lightning", "ground", "light", "dark"], "element": "none", "element_percent": 5},
-  {"id": "kind-135", "row": 391, "kind": 135, "name": "Renvolt Magashi", "from": 1, "to": 200, "skins": ["none"], "element": "none", "element_percent": 5}
+  {"id": "kind-135", "row": 391, "kind": 135, "name": "Renvolt Magashi", "from": 1, "to": 200, "skins": ["none"], "element": "none", "element_percent": 5},
+  {"id": "pspi-145", "row": 1145, "kind": 136, "name": "Evil Shark", "from": 1, "to": 200, "skins": ["none"], "element": "lightning", "element_percent": 5}
  ]
 }

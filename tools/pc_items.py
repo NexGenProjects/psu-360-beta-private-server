@@ -263,6 +263,7 @@ def aoti_text_place(code):
 # German names sit at its AE place (text_place, or the staged 'text') in ItemXxx_F.bin / ItemXxx_G.bin. The beta's own F and G files have
 # the AE files' groups and line counts (checked on the first copies).
 NAME_LANGS = ('F', 'G')
+GENERAL_TEXT = 'ItemGeneralText_AE.bin'
 AOTI_TEXT = os.path.join(STAGE, 'aoti')      # AOTI 360's ga_Text_F.nbl and ga_Text_G.nbl, unpacked from package.stfs (AE: AOTI/ga_Text_AE.nbl)
 PC_DATA = 'E:/Phantasy Star Universe/PSU Clementine/PSU Game Works Here/DATA'
 PC_TEXT = {'AE': '87e19534e724ac860eb9b0421c65bae0', 'F': 'decbf5f58389044d6480b717097785a7', 'G': 'b97149a272d0eaa774441d1e36f30aad'}      # md5 of ga_Text_<lang>anbl
@@ -417,6 +418,12 @@ class Common:
             return False
         add = need - ng
         sp = self.span(e)
+        for field, size in ((8, up(ng * 2, 4)), (12, up(ng, 4))):      # added 2026-12-25: Sega's file keeps one array for entries whose starts (or counts)
+            at = f.u32(e + field)      # are the same ({0} for 0B, 0E and 0F): an entry that grows gets its own copy, in front of the shared one
+            if any(f.u32(x + field) == at for _, _, x in self.all_entries() if x != e):
+                f.insert(at, bytes(f.d[at:at + size]), keep=(e + field,))
+                e = self.entry(code)
+        gs, gc = f.u32(e + 8), f.u32(e + 12)
         f.insert(gs + ng * 2, bytes(up(add * 2, 4)))
         e = self.entry(code)
         gs = f.u32(e + 8)
@@ -2082,6 +2089,10 @@ def undo_sheets(game, sheets=SHEETS, gen=True):
             if r.returncode:
                 raise SystemExit('undo-sheets: the rows are out, but tools/gen.py failed: ' + ((r.stdout + r.stderr).strip().splitlines() or ['?'])[-1])
             ran = '; tools/gen.py run'
+        if lock and any('tools/room_ticket.py' in r.get('source', '') for r in shop['rows']):      # added 2026-12-25: the shops go on selling the room
+            # tickets (their rows aren't an import's), so they go back into the game files, which are the first copies again now
+            r = subprocess.run([sys.executable, '-I', '-X', 'utf8', os.path.join(HERE, 'room_ticket.py'), 'install', '--data', DATA, '--locked'], capture_output=True, text=True)
+            ran += '; the room ticket is back in the game files' if r.returncode == 0 else '; run tools/room_ticket.py install: ' + ((r.stdout + r.stderr).strip().splitlines() or ['?'])[-1]
         print('%d rows taken out of the sheets (%s)%s.' % (sum(out.values()), ', '.join('%s %d' % (n[:-5], k) for n, k in out.items()), ran))
     finally:
         if lock:
@@ -2104,7 +2115,8 @@ def check():
     imported = {r['item']: r for r in read_json(os.path.join(DEV, 'Imported Items.json'), [])}
     bad = 0
     # every old item reads as before
-    catalog = [r['item'] for r in json.load(open(os.path.join(SHEETS, 'item_catalog.json'), encoding='utf-8'))['rows']]
+    catalog = [r['item'] for r in json.load(open(os.path.join(SHEETS, 'item_catalog.json'), encoding='utf-8'))['rows']
+               if 'tools/room_ticket.py' not in r.get('source', '')]      # added 2026-12-25: the room ticket is no old item (room_ticket.py checks it)
     bv = load_beta_values()      # added 2026-12-22: the beta's own values a staging file changes (beta_values) are checked against those
     bv_common = {e['code']: e['value'] for e in bv if e['what'] == 'common'}
     bv_price = {e['code']: e['price'] for e in bv if e['what'] == 'price'}
@@ -2272,6 +2284,14 @@ def check_fg_names(items, imported, catalog):
         staged = {(t['file'], t['group'], t['line']) for t in load_text_lines() if t['lang'] == l}      # added 2026-12-22: checked in check_text_lines
         for t in staged:
             placed.setdefault(t, 'text_lines')
+        import room_ticket      # added 2026-12-25: its new ticket's name in Sega's empty line, in or not (room_ticket.py check reads it)
+        for x in room_ticket.TICKETS:
+            place = (GENERAL_TEXT, room_ticket.GROUP, room_ticket.number(x.code))
+            if x.names and text_at(now, place, l) == x.names[l]:
+                placed.setdefault((lang_file(GENERAL_TEXT, l),) + place[1:], x.code)
+        for r in read_json(os.path.join(SHEETS, 'pspi_clothes.json'), {'rows': []})['rows']:      # added 2026-12-25: Portable 2 Infinity's outfits, checked by tools/pspi_clothes.py
+            k = ('ItemCostumeText_%s.bin' % l, 5, r['position'])
+            if r['install'] and text_at(now, ('ItemCostumeText_AE.bin',) + k[1:], l) == r['name']: placed.setdefault(k, 'pspi_clothes')
         for f in f_now:
             if f.name not in own:
                 continue

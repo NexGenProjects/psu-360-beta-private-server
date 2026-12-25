@@ -44,7 +44,7 @@ namespace MissionImporter.Sharing
             {
                 switch (a[0])
                 {
-                    case "--share-serve": return Serve(a[1], int.Parse(a[2]), a.Length > 3 && a[3] != "internet" ? int.Parse(a[3]) : 0, a.Contains("internet"));
+                    case "--share-serve": return Serve(a[1], int.Parse(a[2]), a.Length > 3 && a[3] != "internet" && a[3] != "router" ? int.Parse(a[3]) : 0, a.Contains("internet") || a.Contains("router"), a.Contains("router"));
                     case "--share-test": return Test(a[1], a.Contains("deaddht"));
                     case "--setup-check": return MainForm.SetUpCheck(a[1], a[2], a[3], a[4], a[5], a.Length > 6 ? a[6] : "Forge Check", Out);
                     case "--chooser-shot":      // the tick list of a set, drawn off screen (added 2026-12-25): <pack> <out.png>
@@ -82,11 +82,11 @@ namespace MissionImporter.Sharing
             catch (Exception e) { Out("failed: " + e); return 1; }
         }
 
-        static int Serve(string folder, int seconds, int port, bool internet)
+        static int Serve(string folder, int seconds, int port, bool internet, bool router = false)
         {
             var svc = new PeerService(new ShareLibrary(folder)) { Echo = s => Out("[serve] " + s) };
             svc.Start(port, true);
-            if (internet) svc.SetInternet(true, askRouter: false);      // the check never changes the router
+            if (internet) svc.SetInternet(true, askRouter: router);      // the check changes the router only when told to ("router"), and gives the port back
             Out("[serve] port " + svc.Port + ", packs " + string.Join(", ", svc.Library.All.Select(p => p.Manifest.name + " " + p.Id.Substring(0, 12))));
             Thread.Sleep(seconds * 1000);
             svc.Dispose();
@@ -261,7 +261,7 @@ namespace MissionImporter.Sharing
                 foreach (var d in new[] { d1, d2 }.Where(x => x != null))
                 {
                     var r = await d.Lookup(Dht.Rendezvous, true, null, d.Port);
-                    Out("announce from UDP " + d.Port + ": asked " + r.Queried + ", " + r.Answered + " answered, announce_peer accepted by " + r.Announced + "; peers listed: " + r.Peers.Count +
+                    Out("announce from UDP " + d.Port + ": asked " + r.Queried + ", " + r.Answered + " answered, " + r.Liars + " lied about who they are, announce_peer accepted by " + r.Announced + "; peers listed: " + r.Peers.Count +
                         (r.Peers.Count > 0 ? " (" + string.Join(", ", r.Peers.Take(10)) + ")" : ""));
                 }
                 await Task.Delay(3000);
@@ -270,6 +270,14 @@ namespace MissionImporter.Sharing
                 foreach (var d in new[] { d1, d2 }.Where(x => x != null))
                     if (d.External != null)
                         Out("  UDP " + d.Port + " (outside " + d.External + "): " + (again.Peers.Any(p => p.Equals(d.External)) ? "FOUND in the DHT" : "not listed"));
+                if (map && d1.External != null)      // a second port announced beside the socket's own, as for a router that opened another one
+                {
+                    int other = PeerService.RandomPort();
+                    var o = await d1.Lookup(Dht.Rendezvous, true, null, d1.Port, other);
+                    var seen = await d1.Lookup(Dht.Rendezvous, true);
+                    Out("another open port " + other + ": taken by " + o.Opened + " nodes, " + (seen.Peers.Any(p => p.Equals(new IPEndPoint(d1.External.Address, other))) ? "FOUND in the DHT" : "not listed") +
+                        (seen.Peers.Any(p => p.Equals(d1.External)) ? ", the first still listed" : ", the first gone"));
+                }
                 Out("node cache: " + Dht.CachePath + " (" + (File.Exists(Dht.CachePath) ? new FileInfo(Dht.CachePath).Length : 0) + " bytes), " + d1.NodeCount + " nodes known");
             }
             finally { d1.Dispose(); d2?.Dispose(); }

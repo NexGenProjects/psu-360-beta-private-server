@@ -197,6 +197,9 @@ namespace PsuServer.Generated
             new Act { Id = "phone-log", Kind = 13, Does = "phone-log" },      // The Vision phone's lists open: +0x38 4 = View visitor log, answered S2C 1320; 3 = Recently visited rooms, answered S2C 1321. Rooms can't be visited on this server, so both are empty and the game says so (MyRoomText 18 27 / 28)
             new Act { Id = "phone-news", Kind = 19, Does = "phone-news" },      // The Vision phone's View information opens: answered S2C 1316 with the news of vision_phone.json
             new Act { Id = "phone-news-read", Kind = 20, Does = "phone-news-read" },      // One of the news picked: +0x38 which (0 = the first listed), answered S2C 1317 with its text
+            new Act { Id = "shop-visitors", Kind = 16, Does = "shop-visitors" },      // The owner's shop window opens (TMyRoomMenuShop 8237C888) and waits until it hears how many visitors the room had: answered S2C 130E kind 2 with the number at +0x38 (82365848 case 2 -> room+0xC2F8)
+            new Act { Id = "shop-take", Kind = 17, Does = "shop-take" },      // Edit shop, Put in storage: the item in shop slot +0x34 goes back into storage, all of it (+0x38 isn't set by the game). The window closes and the next one asks for the lists again (kind 0x0C/2 and 3)
+            new Act { Id = "shop-open", Kind = 18, Does = "shop-open" },      // Open or close the shop (+0x34 1 or 0). No menu entry the beta shows sends it (8237C530 lists only 1-3; the entry that closes is 0xB), and its answer (130E kind 0xD) turns the game's flag over whatever it was: noted in the log, nothing changed
         };
     }
 
@@ -603,10 +606,11 @@ namespace PsuServer.Generated
     public static class VisionPhoneSheet
     {
         public const string Event = "EVENT.p_robo_talk";
-        public static readonly string[] Help = { "This is the Vision phone.\nView information shows the news.\nPick one to read it.", "Go to room and the visitor log\nare for the rooms of other\nplayers.", "Rooms can't be visited and shops\ncan't be opened here yet, so\nthose lists are still empty." };
+        public static readonly string[] Help = { "This is the Vision phone.\nView information shows the news.\nSearch for a shop finds rooms.", "Go to room takes you to the room\nof somebody whose partner card\nyou have, if it isn't locked.", "A Room Upgrade Ticket makes your\nroom larger. After that an Open\nShop ticket lets you sell." };
         public sealed class Item { public string Id, Title, Sender, Text; public int Year, Month, Day; }
         public static readonly Item[] News =
         {
+            new Item { Id = "room-upgrade", Title = "Room upgrade", Sender = "GUARDIANS HQ", Year = 2026, Month = 12, Day = 25, Text = "The room shops sell three tickets. Use them\nat your partner machine: Redecorate.\n\nRoom Upgrade Ticket: a larger room, for\ngood.\nOpen Shop: after that, a shop of your own.\nPress the terminal on its counter to put\nitems from the storage out for sale.\nClose Shop: ends it.\n\nOther players find it on this phone." },
             new Item { Id = "vision-phone", Title = "Vision phone", Sender = "GUARDIANS HQ", Year = 2026, Month = 12, Day = 24, Text = "The Vision phone in your room is\nconnected.\n\nThe news will be listed here." },
             new Item { Id = "casino", Title = "Casino Voloyal", Sender = "Casino Voloyal", Year = 2026, Month = 12, Day = 23, Text = "Casino Voloyal is open.\n\nPress the lift button in Dagora City and\npick Casino Voloyal. There are slot\nmachines and a roulette floor.\n\nThe attendant at the back on the left\ngives free coins once a day." },
             new Item { Id = "dressing-room", Title = "Dressing room", Sender = "GUARDIANS HQ", Year = 2026, Month = 12, Day = 20, Text = "The doorway on the east side of your\nroom is a dressing room.\n\nPut on clothes or parts you carry there." },

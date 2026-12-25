@@ -39,6 +39,8 @@ def main():
     by_id = {r['id']: r for r in kept}
     own = load('own_types.json')
     types = {r['enemy']: r for r in own['rows']} if own.get('on') else {}
+    psp = load('pspi_types.json')                                       # Portable 2 Infinity's own bodies (tools/pspi_enemies.py, added 2026-12-25): row 1000 + its kind, kind = its type in the game
+    types.update({r['enemy']: {'row': r['row'], 'kind': r['type'], 'sheet': 'pspi_types'} for r in psp['rows']} if psp['on'] else {})
     out = []
     for s in load('stand_ins.json')['rows']:
         name, like = s['name'], by_id[s['stand_in']]
@@ -58,7 +60,7 @@ def main():
         t = types.get(eid)
         row = collections.OrderedDict([('id', eid), ('name', name), ('row', t['row'] if t else like['row']), ('kind', t['kind'] if t else like['kind'])])
         row['source'] = "EnemyLevelBaseParam.ynr level 1 x %s; %s. element: none (its spawns choose it) (%s, 2026-12-23)" % (
-            src, 'a type of its own (sheets/own_types.json)' if t else 'looks like %s: %s' % (like['name'], s['why']), MARK)
+            src, 'a type of its own (sheets/%s.json)' % t.get('sheet', 'own_types') if t else 'looks like %s: %s' % (like['name'], s['why']), MARK)
         row['hp'] = max(1, int(single(struct.unpack('>i', lv1[:4])[0] * single(r[0]))))
         for k, (a, i) in AT.items():
             row[k] = int(single(struct.unpack('>h', lv1[a:a + 2])[0] * single(r[i])))

@@ -13,8 +13,14 @@ namespace PsuServer.Data
     public class MongoLite : IDisposable
     {
         const int OpMsg = 2013;
-        readonly TcpClient client;
-        readonly NetworkStream stream;
+        TcpClient client;
+        NetworkStream stream;      // null: the connection was given up (Command), a new one is made at the next question
+        readonly string host;
+        readonly int port, timeoutMs;
+        /// <summary>Where a connection made again is told: the server's log. The dev tools that share this file have none (added 2026-12-25).</summary>
+        public static Action<string> Said;
+        DateTime tryAgain;
+        const int AnswerMs = 5000, RestMs = 5000;
         readonly string db, collection;
         readonly object gate = new object();
         int nextId = 1;
@@ -27,14 +33,23 @@ namespace PsuServer.Data
         {
             this.db = db;
             this.collection = collection;
-            client = new TcpClient();
-            var wait = client.BeginConnect(host, port, null, null);
-            if (!wait.AsyncWaitHandle.WaitOne(timeoutMs) || !client.Connected) { client.Close(); throw new IOException("no MongoDB at " + host + ":" + port); }
-            client.EndConnect(wait);
-            client.NoDelay = true;
-            stream = client.GetStream();
-            stream.ReadTimeout = stream.WriteTimeout = 5000;
+            this.host = host;
+            this.port = port;
+            this.timeoutMs = timeoutMs;
+            Connect();
             Command(new Dictionary<string, object> { { "ping", 1 }, { "$db", "admin" } });
+        }
+
+        void Connect()
+        {
+            var c = new TcpClient();
+            var wait = c.BeginConnect(host, port, null, null);
+            if (!wait.AsyncWaitHandle.WaitOne(timeoutMs) || !c.Connected) { c.Close(); throw new IOException("no MongoDB at " + host + ":" + port); }
+            c.EndConnect(wait);
+            c.NoDelay = true;
+            client = c;
+            stream = c.GetStream();
+            stream.ReadTimeout = stream.WriteTimeout = AnswerMs;
         }
 
         public Dictionary<string, object> FindById(string id)
@@ -128,14 +143,27 @@ namespace PsuServer.Data
             Command(new Dictionary<string, object> { { "insert", other }, { "documents", docs }, { "$db", db } });
         }
 
+        /// <summary>
+        /// One question and its answer. When no whole answer to it comes (too slow, cut off, or one that belongs to another question), the connection is given up
+        /// and the next question makes a new one: before 2026-12-25 a late answer stayed in the line, and from then on every question got the answer of the one
+        /// before it. An error MongoDB itself reports keeps the connection. While MongoDB is away or silent, it is asked every RestMs, not for every question: everyone's game waits behind each one.
+        /// </summary>
         Dictionary<string, object> Command(Dictionary<string, object> cmd)
         {
             lock (gate)
             {
+                if (stream == null)
+                {
+                    if (DateTime.UtcNow < tryAgain) throw new IOException("MongoDB is away");
+                    tryAgain = DateTime.UtcNow.AddMilliseconds(RestMs);
+                    Connect();
+                    Said?.Invoke("MongoDB: connected again (" + db + ")");
+                }
                 var body = new MemoryStream();
                 var w = new BinaryWriter(body);
                 w.Write(0);                 // total size, filled below
-                w.Write(nextId++);
+                int id = nextId++;
+                w.Write(id);
                 w.Write(0);
                 w.Write(OpMsg);
                 w.Write(0);                 // flag bits
@@ -143,12 +171,23 @@ namespace PsuServer.Data
                 w.Write(Bson.Encode(cmd));
                 var msg = body.ToArray();
                 BitConverter.GetBytes(msg.Length).CopyTo(msg, 0);
-                stream.Write(msg, 0, msg.Length);
-
-                var head = ReadExact(16);
-                int size = BitConverter.ToInt32(head, 0);
-                var rest = ReadExact(size - 16);
-                var doc = Bson.Decode(rest, 5, out _);     // skip flag bits and section kind
+                Dictionary<string, object> doc;
+                try
+                {
+                    stream.Write(msg, 0, msg.Length);
+                    var head = ReadExact(16);
+                    int size = BitConverter.ToInt32(head, 0), answers = BitConverter.ToInt32(head, 8);
+                    if (answers != id) throw new IOException("MongoDB answered question " + answers + " instead of " + id);
+                    var rest = ReadExact(size - 16);
+                    doc = Bson.Decode(rest, 5, out _);     // skip flag bits and section kind
+                }
+                catch (Exception e)
+                {
+                    stream = null;
+                    if ((e.InnerException as SocketException)?.SocketErrorCode == SocketError.TimedOut) tryAgain = DateTime.UtcNow.AddMilliseconds(RestMs);
+                    try { client.Close(); } catch { }
+                    throw;
+                }
                 if (!Convert.ToBoolean(doc.TryGetValue("ok", out var ok) ? ok : 0.0))
                     throw new IOException("MongoDB: " + (doc.TryGetValue("errmsg", out var e) ? e : "command failed"));
                 if (doc.TryGetValue("writeErrors", out var we) && we is List<object> wl && wl.Count > 0)

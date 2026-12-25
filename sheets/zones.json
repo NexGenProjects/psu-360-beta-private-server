@@ -263,6 +263,89 @@
    "music": "none"
   },
   {
+   "id": "my-room-shop",
+   "quest": 1120000,
+   "zone": 0,
+   "area": 22,
+   "map": 200,
+   "entry": 0,
+   "file": "xf_sn_cm0200_00",
+   "name": "Your Room",
+   "spawn": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dir": 0.0,
+   "kind": "room",
+   "init": [
+    6,
+    2,
+    64,
+    256,
+    256
+   ],
+   "menu": "Your Room",
+   "title": "Your Room",
+   "music": "none"
+  },
+  {
+   "id": "my-room-aoti",
+   "quest": 1120000,
+   "zone": 0,
+   "area": 22,
+   "map": 8300,
+   "entry": 0,
+   "file": "xf_sn_cm8300_00",
+   "copy_of": "xf_sn_cm0300_00",
+   "name": "Your Room",
+   "spawn": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dir": 0.0,
+   "kind": "room",
+   "init": [
+    6,
+    2,
+    64,
+    256,
+    256
+   ],
+   "menu": "Your Room",
+   "title": "Your Room",
+   "music": "none"
+  },
+  {
+   "id": "my-room-aoti-shop",
+   "quest": 1120000,
+   "zone": 0,
+   "area": 22,
+   "map": 8400,
+   "entry": 0,
+   "file": "xf_sn_cm8400_00",
+   "copy_of": "xf_sn_cm0400_00",
+   "name": "Your Room",
+   "spawn": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dir": 0.0,
+   "kind": "room",
+   "init": [
+    6,
+    2,
+    64,
+    256,
+    256
+   ],
+   "menu": "Your Room",
+   "title": "Your Room",
+   "music": "none"
+  },
+  {
    "id": "unsafe-passage-1",
    "quest": 1000000,
    "zone": 0,

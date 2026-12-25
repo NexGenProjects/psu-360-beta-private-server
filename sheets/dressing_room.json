@@ -34,6 +34,66 @@
    "purpose": "East doorway of Your Room, where the Type Counter door stands for a new character: changing clothes (asked 2026-12-20, the player stood at x 72, z 36.6, facing 91)"
   },
   {
+   "id": "my-room-shop-dresser",
+   "place": "my-room-shop",
+   "pos": [
+    72.0,
+    0.0,
+    36.6
+   ],
+   "ry": 90.0,
+   "radius": 10.0,
+   "entry": 0,
+   "back": [
+    56.0,
+    0.0,
+    36.6
+   ],
+   "back_dir": 270.0,
+   "only": "after-class",
+   "purpose": "The same in the shop room. East doorway of Your Room, where the Type Counter door stands for a new character: changing clothes (asked 2026-12-20, the player stood at x 72, z 36.6, facing 91)"
+  },
+  {
+   "id": "my-room-aoti-dresser",
+   "place": "my-room-aoti",
+   "pos": [
+    72.0,
+    0.0,
+    36.6
+   ],
+   "ry": 90.0,
+   "radius": 10.0,
+   "entry": 0,
+   "back": [
+    56.0,
+    0.0,
+    36.6
+   ],
+   "back_dir": 270.0,
+   "only": "after-class",
+   "purpose": "The same in the AOTI room. East doorway of Your Room, where the Type Counter door stands for a new character: changing clothes (asked 2026-12-20, the player stood at x 72, z 36.6, facing 91)"
+  },
+  {
+   "id": "my-room-aoti-shop-dresser",
+   "place": "my-room-aoti-shop",
+   "pos": [
+    72.0,
+    0.0,
+    36.6
+   ],
+   "ry": 90.0,
+   "radius": 10.0,
+   "entry": 0,
+   "back": [
+    56.0,
+    0.0,
+    36.6
+   ],
+   "back_dir": 270.0,
+   "only": "after-class",
+   "purpose": "The same in the AOTI shop room. East doorway of Your Room, where the Type Counter door stands for a new character: changing clothes (asked 2026-12-20, the player stood at x 72, z 36.6, facing 91)"
+  },
+  {
    "id": "fan-full-cx9200-dresser",
    "place": "full-cx9200",
    "pos": [

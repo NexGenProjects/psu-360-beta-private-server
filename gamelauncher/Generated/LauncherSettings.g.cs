@@ -51,6 +51,8 @@ namespace GameLauncher.Generated
         /// <summary>Maps the launcher copies in DATA\Scene before the game starts (zones.json copy_of): From.nbl -> To.nbl.</summary>
         public static readonly string[][] MapCopies =
         {
+            new[] { "xf_sn_cm0300_00", "xf_sn_cm8300_00", "71a3f5406e89" },
+            new[] { "xf_sn_cm0400_00", "xf_sn_cm8400_00", "2284f1d28512" },
             new[] { "xf_sn_sn8256_00", "xf_sn_cg8116_00", "8640464a91a4" },
         };
         /// <summary>Songs the launcher has the DLC Importer make in DATA when one is missing (dlc_import.json songs): its file, the importer's source.</summary>

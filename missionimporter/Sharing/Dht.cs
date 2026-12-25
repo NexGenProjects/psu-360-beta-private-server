@@ -291,10 +291,29 @@ namespace MissionImporter.Sharing
             }
         }
 
+        /// <summary>
+        /// A node that says it is this near a target is lying: with some ten million nodes the nearest honest one shares about 24 bits with it. Such nodes answer every
+        /// question with an id made up to be the nearest, list nobody and take no announcement. Until 2026-12-25 a lookup believed them: it ended after 8 of them, no
+        /// Level Editor was announced any more and none was found.
+        /// </summary>
+        static bool TooNear(byte[] id, byte[] target)
+        {
+            int bits = 0;
+            for (int i = 0; i < 20; i++)
+            {
+                int x = id[i] ^ target[i];
+                if (x == 0) { bits += 8; continue; }
+                while ((x & 0x80) == 0) { bits++; x <<= 1; }
+                break;
+            }
+            return bits > MostShared;
+        }
+        const int MostShared = 36;
+
         List<Node> Closest(byte[] target, int n)
         {
             lock (nodes)
-                return nodes.Values.Where(x => x.Fails < 3 && x.Id != null).OrderBy(x => x.Id, Comparer<byte[]>.Create((p, q) => Cmp(p, q, target))).Take(n).ToList();
+                return nodes.Values.Where(x => x.Fails < 3 && x.Id != null && !TooNear(x.Id, target)).OrderBy(x => x.Id, Comparer<byte[]>.Create((p, q) => Cmp(p, q, target))).Take(n).ToList();
         }
 
         static byte[] CompactNodes(IEnumerable<Node> list)
@@ -336,14 +355,14 @@ namespace MissionImporter.Sharing
             return NodeCount;
         }
 
-        public sealed class Result { public List<IPEndPoint> Peers = new List<IPEndPoint>(); public int Queried, Answered, Announced; }
+        public sealed class Result { public List<IPEndPoint> Peers = new List<IPEndPoint>(); public int Queried, Answered, Announced, Opened, Liars; }
 
         /// <summary>
         /// The iterative lookup of BEP 5: asks the nodes nearest target (up to 8 at a time) for nearer ones until the 8 nearest that answered
         /// have all been asked. getPeers: get_peers instead of find_node, collecting peers; announcePort &gt; 0: then announce_peer to the 8
         /// nearest that gave a token (implied_port, so the port the DHT sees, which is the TCP port too, is the one stored).
         /// </summary>
-        public async Task<Result> Lookup(byte[] target, bool getPeers, IEnumerable<IPEndPoint> seeds = null, int announcePort = 0)
+        public async Task<Result> Lookup(byte[] target, bool getPeers, IEnumerable<IPEndPoint> seeds = null, int announcePort = 0, int openPort = 0)
         {
             var res = new Result();
             var cand = new Dictionary<string, (byte[] Id, IPEndPoint Ep)>();
@@ -377,10 +396,12 @@ namespace MissionImporter.Sharing
                     if (r == null) continue;
                     var id = r.Bytes("id");
                     if (id == null || id.Length != 20) continue;
+                    // not the id others know it by, or one no honest node has: nothing it says counts (added 2026-12-25)
+                    if (TooNear(id, target) || cand.TryGetValue(Key(ep), out var known) && known.Id != null && !known.Id.SequenceEqual(id)) { res.Liars++; continue; }
                     res.Answered++;
                     answered.Add((id, ep, r.Bytes("token")));
                     foreach (var (nid, nep) in ParseNodes(r.Bytes("nodes")))
-                        if (!cand.ContainsKey(Key(nep)) && cand.Count < 2000) cand[Key(nep)] = (nid, nep);
+                        if (!TooNear(nid, target) && !cand.ContainsKey(Key(nep)) && cand.Count < 2000) cand[Key(nep)] = (nid, nep);
                     foreach (var v in r.L("values") ?? new List<object>())
                         if (v is byte[] b && b.Length == 6 && peers.Count < 500)
                         {
@@ -392,10 +413,18 @@ namespace MissionImporter.Sharing
             if (getPeers && announcePort > 0)
             {
                 var to = answered.Where(x => x.Token != null && x.Token.Length <= 64)
-                    .OrderBy(x => x.Id, Comparer<byte[]>.Create((p, q) => Cmp(p, q, target))).Take(K).ToList();
+                    .OrderBy(x => x.Id, Comparer<byte[]>.Create((p, q) => Cmp(p, q, target))).Take(K + 4).ToList();      // four more than needed: some leave within the half hour
                 var acks = await Task.WhenAll(to.Select(x => Query(x.Ep, "announce_peer", new Bencode.Dict()
                     .Set("info_hash", target).Set("port", announcePort).Set("implied_port", 1).Set("token", x.Token)))).ConfigureAwait(false);
                 res.Announced = acks.Count(a => a != null);
+                // the router opened another port than the one packets leave by: that one lets anybody in, so an editor whose router changes ports for every address
+                // (many lines in Japan) can still call here. Listed beside the first (added 2026-12-25)
+                if (openPort > 0)
+                {
+                    var open = await Task.WhenAll(to.Select(x => Query(x.Ep, "announce_peer", new Bencode.Dict()
+                        .Set("info_hash", target).Set("port", openPort).Set("token", x.Token)))).ConfigureAwait(false);
+                    res.Opened = open.Count(a => a != null);
+                }
             }
             return res;
         }

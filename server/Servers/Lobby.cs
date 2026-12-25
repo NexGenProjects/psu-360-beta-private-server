@@ -167,6 +167,7 @@ namespace PsuServer.Servers
             {
                 if (map.Kind == ZoneFiles.MissionKind)
                 {
+                    if (s.TimedIn != s.Instance) { s.TimedIn = s.Instance; s.InMissionSince = DateTime.UtcNow; }      // how long they were in it counts for the PSP disc's rating (added 2026-12-25)
                     if (visited && players.Count == 0) Reopen();
                     visited = true;
                 }
@@ -175,7 +176,7 @@ namespace PsuServer.Servers
                 if (c.Map != map.Id)
                 {
                     Spot spot;
-                    if (map.Kind != ZoneFiles.MissionKind && c.Spots.TryGetValue(map.Id, out spot)) { c.X = spot.X; c.Y = spot.Y; c.Z = spot.Z; c.Dir = spot.Dir; }
+                    if (map.Kind != ZoneFiles.MissionKind && c.Spots.TryGetValue(SpotKey(s, map), out spot)) { c.X = spot.X; c.Y = spot.Y; c.Z = spot.Z; c.Dir = spot.Dir; }
                     else { c.X = 0; c.Z = 0; }
                     c.Map = map.Id;
                 }
@@ -198,7 +199,9 @@ namespace PsuServer.Servers
             ushort lid = s.Lid;
             EmptySeats(s, sameQuest);
             if (!sameQuest) s.Conn.Send(QuestFile.Build(lid, gid, (uint)questNbl.Length, questNbl));
-            if (map.Kind == "room") s.Conn.Send(RoomData.Build(lid, gid, gid, RoomBlock(s.Character)));
+            if (IsShopRoom(map)) s.RoomDue = true;
+            RoomLoading(s);
+            if (map.Kind == "room" && !s.RoomDue) SendRoom(s);
             lock (gate) fighters.Remove(lid);
             s.Conn.Send(ZoneInit.Build(lid, gid, lid, (ushort)map.Zone, (ushort)(others.Count + 1), map.Init[0], map.Init[1], map.Init[2], map.Init[3], map.Init[4]));
             if (map.Kind == ZoneFiles.MissionKind) s.Conn.Send(ZoneLeader.Build(lid, gid, others.Count > 0 ? others[0].Lid : lid));
@@ -324,7 +327,7 @@ namespace PsuServer.Servers
                 others = players.ToList();
             }
             HideMag(s, null);      // their mag goes with them (added 2026-12-22)
-            if (map.Kind != ZoneFiles.MissionKind) s.Character.Spots[map.Id] = new Spot { X = s.Character.X, Y = s.Character.Y, Z = s.Character.Z, Dir = s.Character.Dir };
+            if (map.Kind != ZoneFiles.MissionKind) s.Character.Spots[SpotKey(s, map)] = new Spot { X = s.Character.X, Y = s.Character.Y, Z = s.Character.Z, Dir = s.Character.Dir };
             if (noticeMs > 0 && others.Count > 0)
             {
                 // through an exit: the others' games take them out once their walk is done there (exits.json leave_notice_ms; at once, a game still
@@ -788,25 +791,32 @@ namespace PsuServer.Servers
             var counts = new Dictionary<string, int> { { "defeated", blocks.Sum(b => b.Defeated) }, { "incapacitations", blocks.Sum(b => b.Knockouts) } };
             var totals = new Dictionary<string, int> { { "defeated", CreaturesIn(map.Quest, blocks) } };
             var score = Loot.ScoreFor(counts, totals, minutes);
-            string rank = score.Rank.Rank;
-            int points = score.Rank.MissionPoints;
+            var first = all.Select(o => o.InMissionSince).DefaultIfEmpty(Started).Min();
             foreach (var o in all)
             {
+                // Clad 6's (Infinity) missions are rated as on the PSP disc, each player for themselves (added 2026-12-25)
+                var own = InfinityRanks.Rate(o.Mission, counts["defeated"], totals["defeated"], counts["incapacitations"], (DateTime.UtcNow - first).TotalSeconds, (DateTime.UtcNow - o.InMissionSince).TotalSeconds);
+                if (own != null) score = own.Score;
+                string rank = score.Rank.Rank;
+                int points = score.Rank.MissionPoints, meseta = own?.Meseta ?? 0;
                 var before = BagFile.ProgressOf(o.Character);
                 bool classUp = BagFile.GiveClassPoints(o.Character, points);
                 var after = BagFile.ProgressOf(o.Character);
-                o.Conn.Send(MissionResult.Build(o.Lid, o.Gid, PhaseCleared, HasReward, (uint)(minutes * 60), RewardBlock(score, points, before, after)));
+                o.Conn.Send(MissionResult.Build(o.Lid, o.Gid, PhaseCleared, HasReward, (uint)(minutes * 60), RewardBlock(score, points, before, after, meseta)));
+                if (meseta > 0) { o.Character.Meseta = Math.Min(BagFile.MaxMeseta, o.Character.Meseta + meseta); SendMoney(o); }
                 var rewards = Loot.ChooseRewards(loot.Rewards, o.Mission?.Group ?? "", rank, dice);
                 foreach (var reward in rewards) GiveItem(o, reward.Code, reward.Name, 1);
+                if (InfinityDiscs.Won(o.Mission, rank, dice)) { GiveItem(o, InfinityDiscRows.Item, InfinityDiscRows.ItemName, 1); Say(o, "You found a " + InfinityDiscRows.ItemName + "! The Code Counter in Clad 6 takes it."); }      // added 2026-12-25
                 if (classUp) ClassLevelUp(o, all);
                 storage.Save(o.Account);
-                Say(o, "Mission clear! Rank " + rank + ": " + (rewards.Count > 0 ? string.Join(", ", rewards.Select(r => r.Name)) : "no rewards"));
+                if (own != null) Say(o, "Mission clear! Rank " + rank + ": " + meseta + " Meseta" + string.Concat(rewards.Select(r => ", " + r.Name)));
+                else Say(o, "Mission clear! Rank " + rank + ": " + (rewards.Count > 0 ? string.Join(", ", rewards.Select(r => r.Name)) : "no rewards"));
                 Say(o, points + " mission points: class level " + after.Level + (after.Next > 0 ? ", " + after.Points + "/" + after.Next : ", the top") + (classUp ? ". Class level up!" : ""));
-                Log.Info(o.Character.Name + " got " + points + " mission points, class " + after.Job + " level " + before.Level + " -> " + after.Level + " (" + after.Points + " points)");
+                Log.Info(o.Character.Name + " got " + points + " mission points" + (own != null ? " and " + meseta + " Meseta (rated " + rank + " as on the PSP disc)" : "") + ", class " + after.Job + " level " + before.Level + " -> " + after.Level + " (" + after.Points + " points)");
                 Melty.Pass("mission-cleared");
             }
-            Log.Info(map.Name + " cleared in " + minutes.ToString("0.0") + " minutes: " + string.Join(", ", score.Lines.Select(l => l.Row.Id + " " + l.Count + "/" + l.Total + " " + l.Points + "pt"))
-                + ", party " + score.Party + ", time " + score.TimePercent + "%, individual " + score.Individual + ", rank " + rank);
+            Log.Info(map.Name + " cleared in " + minutes.ToString("0.0") + " minutes: " + string.Join(", ", score.Lines.Select(l => (l.Row?.Id ?? l.Label) + " " + l.Count + "/" + l.Total + " " + l.Points + "pt"))
+                + ", party " + score.Party + ", time " + score.TimePercent + "%, individual " + score.Individual + ", rank " + score.Rank.Rank);
             foreach (var d in Zones.MapDoors.Where(x => x.Place == map.Id && x.ClearFlag != 0))
             {
                 Log.Info(d.Id + " opens with the clear");
@@ -831,11 +841,12 @@ namespace PsuServer.Servers
         /// The score part (82305608; the window counts each up in turn, 822D2D78): +0 rank, +1 trial time percent, +2 lines, +4 party score, +8 individual score,
         /// then up to 6 lines from +0xC of 16 bytes {u8 mode, u8 kind, 2 pad, u32 total, u32 count, u32 points}; mode 0 shows the count, labelled by text_result.bin.
         /// </summary>
-        static byte[] RewardBlock(Loot.Score score, int points, BagFile.ClassProgress before, BagFile.ClassProgress after)
+        static byte[] RewardBlock(Loot.Score score, int points, BagFile.ClassProgress before, BagFile.ClassProgress after, int meseta = 0)
         {
             const int RankAt = 0, TimeAt = 1, LinesAt = 2, PartyAt = 4, IndividualAt = 8, FirstLine = 0xC, LineSize = 0x10, MaxLines = 6;
             const int ClassAt = 0x5F4, PointsAt = 0x5F6, BeforeAt = 0x5F8, AfterAt = 0x60E, FlagsAt = 0x624;
-            const uint ReadIt = 1, ClassPart = 0x10;
+            const int MesetaAt = 0x8C;
+            const uint ReadIt = 1, ItemPart = 4, ClassPart = 0x10;       // the item part's Meseta: "%d Meseta received." (82305608, added 2026-12-25)
             var b = new byte[MissionResult.RewardSize];
             b[RankAt] = (byte)Math.Max(0, Array.IndexOf(GameRanks, score.Rank.Rank));     // anything lower than C shows as C
             b[TimeAt] = (byte)score.TimePercent;
@@ -846,6 +857,7 @@ namespace PsuServer.Servers
             for (int i = 0; i < lines.Count; i++)
             {
                 int at = FirstLine + i * LineSize;
+                b[at] = (byte)lines[i].Mode;
                 W.U32(b, at + 4, (uint)lines[i].Total);
                 W.U32(b, at + 8, (uint)lines[i].Count);
                 W.U32(b, at + 0xC, (uint)lines[i].Points);
@@ -854,7 +866,8 @@ namespace PsuServer.Servers
             W.U16(b, PointsAt, (ushort)points);
             ClassRow(b, BeforeAt, before);
             ClassRow(b, AfterAt, after);
-            W.U32(b, FlagsAt, ReadIt | ClassPart);
+            W.U32(b, MesetaAt, (uint)meseta);
+            W.U32(b, FlagsAt, ReadIt | ClassPart | (meseta > 0 ? ItemPart : 0));
             return b;
         }
 
@@ -1307,11 +1320,14 @@ namespace PsuServer.Servers
             uint kind = RoomAct.Kind(p);
             var act = Generated.MagActs.Rows.FirstOrDefault(a => a.Kind == kind);
             if (act == null || act.Does == "none") return;
+            if (kind == NewRoomAsks && s.RoomDue) { s.RoomDue = false; if (IsShopRoom(map)) SendShop(s); SendRoom(s); }      // the game has made the room: its shop, then the room itself (added 2026-12-25)
+            if (s.RoomOwner == null && (act.Does == "take" || act.Does.StartsWith("meseta-")) && !storage.MagSettled(s.Character)) { Log.Info(s.Character.Name + "'s mag gives and takes nothing until MongoDB answers"); return; }
+            if (ShopAct(s, act.Does, p)) return;      // the room's shop, and what a visitor may do here (LobbyShop.cs, added 2026-12-25)
             if (act.Does == "resend")
             {
                 // 82368D00 -> 82362040: the window wiped the room (0) or the mag and storage (1-3) and waits for them again with the ready answer (0.6.207)
                 uint what = Plain(RoomAct.Stored(p), 4);
-                if (what == 0) s.Conn.Send(RoomData.Build(s.Lid, s.Gid, s.Gid, RoomBlock(s.Character)));
+                if (what == 0) SendRoom(s);
                 else if (what < 4) SendStorage(s, false);
                 return;
             }
@@ -1401,6 +1417,12 @@ namespace PsuServer.Servers
         {
             var c = s.Character;
             if (c == null || map.Kind != "room") return;
+            if (s.RoomOwner != null)      // a visitor gets the shop, never the owner's storage (added 2026-12-25)
+            {
+                SendShop(s);
+                if (loaded && s.RoomOwner.MagSong >= 0 && s.RoomOwner.MagSong < Jukebox.Titles.Length) s.Conn.Send(RoomActReply.Build(s.Lid, s.Gid, (uint)Generated.MagActs.JukeboxPlayKind, 0, (uint)s.RoomOwner.MagSong));      // and the song the owner picked
+                return;
+            }
             var text = c.MagText.Length > 0 ? Convert.FromBase64String(c.MagText) : new byte[MagTextBytes];
             var stored = storage.MagItems(c);
             var entries = new byte[stored.Count * RoomFile.StoredBytes];
@@ -1411,7 +1433,9 @@ namespace PsuServer.Servers
                 W.Bytes(entries, i * RoomFile.StoredBytes, block, BagFile.ItemBytes);
                 W.Bytes(entries, i * RoomFile.StoredBytes + BagFile.ItemBytes, BagFile.FullDetail((uint)stored[i].Code, stored[i].Name, stored[i].Element, stored[i].ElementPercent), BagFile.FullDetailBytes);
             }
-            s.Conn.Send(RoomStorage.Build(s.Lid, s.Gid, s.Gid, RoomFile.Storage(text, stored.Count, entries)));
+            var tail = RoomFile.Storage(text, stored.Count, entries);
+            if (c.RoomShop) ShopInto(tail, c);      // the shop's own part of the same block (added 2026-12-25)
+            s.Conn.Send(RoomStorage.Build(s.Lid, s.Gid, s.Gid, tail));
             if (loaded && c.MagSong >= 0 && c.MagSong < Jukebox.Titles.Length) s.Conn.Send(RoomActReply.Build(s.Lid, s.Gid, (uint)Generated.MagActs.JukeboxPlayKind, 0, (uint)c.MagSong));      // the Jukebox song the room keeps
             if (loaded) Log.Info(s.Conn.Name + " room ready, mag \"" + c.MagName + "\", storage sent (" + stored.Count + " item(s) in the mag)" + (c.MagSong >= 0 ? ", Jukebox song " + c.MagSong : ""));
         }
@@ -1436,6 +1460,8 @@ namespace PsuServer.Servers
         {
             var c = s.Character;
             if (c == null) return;
+            if (s.RoomOwner == null && !storage.MagSettled(c)) { Log.Info(c.Name + "'s mag takes and gives nothing until MongoDB answers"); return; }
+            if (ShopStore(s, p)) return;      // a remodeling ticket, the shop, a purchase, and what a visitor may not do (added 2026-12-25)
             if (StoreItem.Kind(p) == Generated.MagActs.FeedKind) { MagFeed(s, StoreItem.ItemId(p)); return; }
             if (Generated.MagActs.InsertBoardKinds.Contains(StoreItem.Kind(p))) { InsertBoard(s, p); return; }
             if (StoreItem.Kind(p) == Synthesis.SelectKind) { SynthSelect(s, p); return; }
@@ -1476,8 +1502,9 @@ namespace PsuServer.Servers
             Melty.Pass("mag-stored");
         }
 
+        const uint RoomGoodGroup = 0x0B01;      // a room good's first two code bytes: 0B02 are the remodeling tickets (added 2026-12-25)
         const ushort NoGood = 0xFFFF;      // 130B +0x32 take back / 130C +0x32 the slot is empty (the game takes away anything above 0xFE, 82365808)
-        const byte EmptySlot = 0xFF, RoomGoodType = 0x0B, UnknownBoxEntry = 0xA5;      // 1327 +0x84 empty slot; a room good's code[0] (823CA3F8); 82361820 shows entries above 0xA5 as the Unknown box (0x56 in the unpatched game; added 2026-12-22: game patch room-goods-entry-cap, the AOTI goods at 0x57-0x7F; room-goods2-*, the other 38 at 0x80-0xA5, the entry kept unsigned in its byte)
+        const byte EmptySlot = 0xFF, UnknownBoxEntry = 0xA5;      // 1327 +0x84 empty slot; a room good's code[0] (823CA3F8); 82361820 shows entries above 0xA5 as the Unknown box (0x56 in the unpatched game; added 2026-12-22: game patch room-goods-entry-cap, the AOTI goods at 0x57-0x7F; room-goods2-*, the other 38 at 0x80-0xA5, the entry kept unsigned in its byte)
 
         /// <summary>A room goods slot as the character keeps it ("&lt;code hex&gt; &lt;name&gt;", added 2026-12-22): false when it is empty.</summary>
         static bool GoodIn(Character c, int slot, out uint code, out string name)
@@ -1524,7 +1551,7 @@ namespace PsuServer.Servers
         public void PlaceGood(Session s, byte[] p)
         {
             var c = s.Character;
-            if (c == null) return;
+            if (c == null || s.RoomOwner != null) return;      // only the owner decorates (added 2026-12-25)
             int slot = RoomGood.Slot(p);
             bool takeBack = RoomGood.Remove(p) == NoGood || RoomGood.ItemId(p) == 0xFFFFFFFF;
             if (slot >= Character.RoomGoodSlots) { Log.Info(c.Name + " can't " + (takeBack ? "take back a room good from" : "place a room good in") + " slot " + slot + ": the room has " + Character.RoomGoodSlots); return; }
@@ -1545,7 +1572,7 @@ namespace PsuServer.Servers
             uint itemId = RoomGood.ItemId(p);
             var item = c.Items.FirstOrDefault(i => (uint)i.Id == itemId);
             string why = item == null ? "item " + itemId.ToString("X8") + " isn't in the server's bag"
-                : (uint)item.Code >> 24 != RoomGoodType ? item.Name + " (" + ((uint)item.Code).ToString("x8") + ") isn't a room good"
+                : (uint)item.Code >> 16 != RoomGoodGroup ? item.Name + " (" + ((uint)item.Code).ToString("x8") + ") isn't a room good"
                 : full ? "slot " + slot + " already holds " + name : null;
             if (why != null) { Log.Info(c.Name + " can't place a room good in slot " + slot + ": " + why); SendGood(s, slot); return; }
             code = (uint)item.Code;
@@ -1689,8 +1716,7 @@ namespace PsuServer.Servers
             string why = item == null ? "it isn't in the server's bag" : (uint)item.Code >> 24 != 0x0D ? item.Name + " isn't a synthesis board"
                 : slot < 0 ? "all " + slots.Length + " board slots are taken" : slot >= slots.Length ? "there is no board slot " + slot : null;
             if (why != null) { Log.Info(c.Name + " can't insert board " + (item?.Name ?? id.ToString("X8")) + " into the mag: " + why); return; }
-            var block = R.Bytes(StoreItem.Item(p), 0, BoardBytes);
-            W.U32(block, BoardCountAt, 1);
+            var block = BagFile.ItemBlock((uint)item.Id, code, 1, c);      // the board the bag holds, not the bytes the game sent: those could name any board (mended 2026-12-25)
             string replaced = slots[slot] == null ? "" : " (over the board that was in it)";
             slots[slot] = block;
             c.MagBoardsUsed[slot] = 0;
@@ -2127,6 +2153,7 @@ namespace PsuServer.Servers
             var c = s.Character;
             int slot = StoreItem.Count(p);
             if (slot == AnySlot && synthSlots.TryGetValue(s, out int picked)) slot = picked;
+            var slots = storage.MagBoardsOf(c);      // before the job goes: reading them brings every slot's job back from MongoDB, and the materials could be had again and again (mended 2026-12-25)
             var job = JobOf(c, slot);
             var recipe = job?.Recipe;
             s.Conn.Send(RoomActReply.Build(s.Lid, s.Gid, (uint)Synthesis.CancelReplyKind, 0, 0));
@@ -2140,7 +2167,7 @@ namespace PsuServer.Servers
             }
             c.MagBoardJobs[slot] = null;
             storage.SaveMagItems(c, stored);
-            storage.SaveMagBoards(c, storage.MagBoardsOf(c));
+            storage.SaveMagBoards(c, slots);
             storage.Save(s.Account);
             Log.Info(c.Name + " cancelled synthesizing " + (job.Output?.Name ?? recipe.ProductName) + " x" + job.Count + " in slot " + slot + ": the materials went back to the mag's storage");
         }
@@ -2251,18 +2278,18 @@ namespace PsuServer.Servers
         }
 
         /// <summary>The room the game gets (1327): the owner, the mag's name, Meseta, form, level and stats.</summary>
-        byte[] RoomBlock(Character c)
+        byte[] RoomBlock(Character c, bool own = true)
         {
-            storage.MagStatusOf(c);
+            if (own) storage.MagStatusOf(c); else c = storage.MagView(c);      // a visitor only reads the owner's mag (added 2026-12-25)
             int form = Storage.MagNextForm(c);      // the form its stats give (mag_evolution.json): a mag on the wrong path before 0.6.226 is put right
-            if (form != c.MagForm)
+            if (own && form != c.MagForm)
             {
                 Log.Info(c.Name + "'s mag takes the form its stats give: " + c.MagForm + " -> " + form);
                 c.MagForm = form;
                 storage.SaveMagStatus(c);
             }
-            storage.SyncMagCard(c);      // the mag's card in their partner cards folder, as its form says
-            return RoomFile.Room(c.Name, c.MagName, storage.MagMesetaOf(c), c.MagForm, Storage.MagLevel(c), c.MagStats.ToArray(), BoardBox(c), GoodsBlock(c));      // the goods placed in it (added 2026-12-22)
+            if (own) storage.SyncMagCard(c);      // the mag's card in their partner cards folder, as its form says
+            return RoomFile.Room(c.Name, c.MagName, own ? storage.MagMesetaOf(c) : 0, form, Storage.MagLevel(c), c.MagStats.ToArray(), BoardBox(c), GoodsBlock(c));      // the goods placed in it (added 2026-12-22)
         }
 
         /// <summary>
@@ -2320,7 +2347,7 @@ namespace PsuServer.Servers
         /// that item (or the item when none are left) and redraws the bag. Its shop-window steps do nothing with no shop open (828F8760 0: 821D2D48, 821D1B80,
         /// 821D16E0), and online (82716BA0 = 1) it pays nothing. Counts above 255 go in more than one answer.
         /// </summary>
-        void TakeOffBag(Session s, uint id, int count)
+        public static void TakeOffBag(Session s, uint id, int count)
         {
             for (int left = count; left > 0; left -= byte.MaxValue)
                 s.Conn.Send(ShopReply.Build(s.Lid, s.Gid, s.Gid, s.Lid, ShopSellSome, 0, (byte)Math.Min(left, byte.MaxValue), 0, id, new byte[0]));

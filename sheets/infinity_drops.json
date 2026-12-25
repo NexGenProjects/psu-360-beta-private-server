@@ -1,8 +1,8 @@
 {
  "sheet": "infinity_drops",
- "about": "Portable 2 Infinity's missions (Clad 6's control room, names ending in \"(Infinity)\") drop better (user, 2026-12-25: 'higher level areas with harder and harder enemys with increased drop rates specifically the infinity missions', then 'All Infinity missions'). tools/infinity_drops.py writes it into their own drop lists. urgent: the missions Portable 2 Infinity's own counter text gives 'Drop Rate: +300%'. bonus: the others, by rank; the PSP names no number for them, these are ours. Only the kinds in good get it (item code's first byte: 01 weapons, 02 shields, 08 units and clothes, 0b room goods, 0d boards); materials, medicine and Meseta stay, and make room only where a roll would pass 100. cap: all good things of one roll together, in percent. on: false = the drops without a bonus (their boxes keep dropping).",
+ "about": "Portable 2 Infinity's missions (Clad 6's control room, names ending in \"(Infinity)\") drop better (user, 2026-12-25: 'higher level areas with harder and harder enemys with increased drop rates specifically the infinity missions', then 'All Infinity missions'). tools/infinity_drops.py writes it into their own drop lists. urgent: the missions Portable 2 Infinity's own counter text gives 'Drop Rate: +300%'. bonus: the others, by rank; the PSP names no number for them, these are ours. Only the kinds in good get it (item code's first byte: 01 weapons, 02 shields, 08 units, 09 clothes, 0a CAST parts, 0b room goods, 0d boards); materials, medicine and Meseta stay, and make room only where a roll would pass 100. cap: all good things of one roll together, in percent. on: false = the drops without a bonus (their boxes keep dropping).",
  "on": true,
- "good": ["01", "02", "08", "0b", "0d"],
+ "good": ["01", "02", "08", "09", "0a", "0b", "0d"],
  "bonus": {"C": 25, "B": 50, "A": 75, "S": 100, "S2": 200},
  "urgent": {"percent": 300, "missions": ["Frozen Flowers (Infinity)", "Phantom Fissure (Infinity)", "Flower of Flames (Infinity)", "Forest of Illusion (Infinity)"]},
  "cap": 90

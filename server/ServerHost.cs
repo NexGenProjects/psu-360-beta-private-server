@@ -17,6 +17,7 @@ namespace PsuServer
         {
             Settings = s;
             Storage = new Storage(s);
+            InfinityDiscs.Start();      // after the missions are in (added 2026-12-25)
         }
 
         public void Start()
@@ -31,6 +32,7 @@ namespace PsuServer
             api.SaveCopies = Storage.CopiesFor;
             game.GamertagFrom = api.GamertagFrom;
             login.GamertagFrom = api.GamertagFrom;
+            login.ReachedAt = api.ReachedAt;
             api.DeleteAccount = (xuid, slot) => game.Playing(xuid) || login.Playing(xuid) ? "playing" : Storage.Remove(xuid, slot);
             api.TakeCopies = Storage.TakeCopies;
             api.BagCheck = game.BagCheck;

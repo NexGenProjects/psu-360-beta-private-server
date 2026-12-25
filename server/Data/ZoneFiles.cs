@@ -155,7 +155,7 @@ namespace PsuServer.Data
             var mission = Counters.Missions.FirstOrDefault(m => m.Quest == questId);
             if (mission == null) return null;
             var lines = new List<string> { mission.Group, mission.ClearText };
-            lines.AddRange(Loot.ScoreLines().Select(r => r.Label));
+            lines.AddRange(InfinityRanks.Labels(mission) ?? Loot.ScoreLines().Select(r => r.Label));
             return new NblFile { Name = "text_result.bin", Data = TextBin(lines) };
         }
 

@@ -1,23 +1,27 @@
 """The (Infinity) missions' drops: their boxes' own lists, and the bonus of sheets/infinity_drops.json (added 2026-12-25). Dev tool, never shipped.
 
-usage: python -X utf8 tools/infinity_drops.py check|go|undo <base file> [--db PSU] [--patch <the PC patch's DATA>] [--dev <game folder's dev>]
+usage: python -X utf8 tools/infinity_drops.py check|go|undo <base file> [--db PSU] [--port 27017] [--patch <the PC patch's DATA>] [--dev <game folder's dev>]
   <base file>   the drops without the bonus, as they were found (JSON; made by the first go, kept after): every go counts from it, so a second one adds nothing
   check         changes nothing; says what go would do
   undo          puts the lists back exactly as they were found
 Boxes: tools/mission_drops.py --saved keeps a mission's box rows, and these missions had none (their lists were made before the server had filled them), so a broken box
 gave nothing. Their rows are worked out as that tool does for the online missions: itemObjectDrop's entry for the box's table and type, at the rank's enemy level, in the
-area of the block the box stands in. A list that is neither the base nor the base with a bonus was changed by somebody: it is kept, and named."""
-import collections, json, os, re, sys
+area of the block the box stands in. A list that is neither the base nor the base with a bonus was changed by somebody: it is kept, and named.
+Clothes (added 2026-12-25): the outfits of sheets/pspi_clothes.json that are switched on and in the server's item lists, from their rank up: one more roll of their own
+for every enemy, and rows in each box's list; the bonus counts for them too. They are added on top of the base, never in it: undo, or drops off in that sheet, takes them out."""
+import collections, hashlib, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import mission_drops as D      # noqa: E402
 
 a = sys.argv; what, BASE = a[1:3]; opt = lambda k, d: a[a.index(k) + 1] if k in a else d
 DB = opt('--db', 'PSU'); PATCH = opt('--patch', 'E:/Phantasy Star Universe/PSU Clementine/PSU Game Works Here/DATA'); DEV = opt('--dev', 'E:/Emulators/Xbox 360/Xenia PSU Private EMU/dev')
 SHEET = json.load(open(os.path.join(HERE, '..', 'sheets', 'infinity_drops.json'), encoding='utf-8'))
+CLOTHES = json.load(open(os.path.join(HERE, '..', 'sheets', 'pspi_clothes.json'), encoding='utf-8'))
+CLOTHES_ROLL = 9      # an enemy's roll of its own for clothes: what it drops besides stays as it was
 MARK = 'tools/infinity_drops.py'
-mg = D.Mongo('127.0.0.1', 27017)
+mg = D.Mongo('127.0.0.1', int(opt('--port', '27017')))
 plain = lambda x: json.loads(json.dumps(x))
-key = lambda rows: sorted((r['_id'], round(float(r['percent']), 4)) for r in rows)
+key = lambda rows: sorted((r['_id'], round(float(r['percent']), 6)) for r in rows)
 
 
 def items():
@@ -56,6 +60,26 @@ def box_rows(T, names, aoti, name, rank, level):
     return out
 
 
+def dressed(rows, names, name, rank):
+    """One list with its clothes: every enemy in it rolls once more for them, every box list gets them. The sheet's percents are the chance of ANY outfit and stay the
+    same however many there are: the rank's outfits are dealt out among the mission's enemies and box lists, each outfit to one of them (in an order of its own in every
+    mission), so all of them can be had in every mission, each enemy has its own, and a list grows by one row an outfit, not by one an outfit and enemy."""
+    d = CLOTHES['drops']; at = d['ranks'].index
+    fits = [r for r in CLOTHES['rows'] if r['install'] and r.get('drops', True) and at(r['from_rank']) <= at(rank) and '0906%02x00' % r['position'] in names] if d['on'] else []
+    if not fits: return rows
+    fits.sort(key=lambda f: hashlib.sha1(('%s %d' % (name, f['position'])).encode('utf-8')).digest())
+    spots = [('enemy', e, None) for e in sorted({r['enemy'] for r in rows if r['kind'] == 'enemy'})] + [('box', typ, tab) for typ, tab in sorted({(r['boxType'], r['table']) for r in rows if r['kind'] == 'box'})]
+    out, mid, title = list(rows), D.slug(name) + '-' + rank.lower(), name + ' ' + rank
+    for i, (kind, who, tab) in enumerate(spots):
+        own = fits[i::len(spots)] or [fits[i % len(fits)]]
+        for f in own:
+            c = '0906%02x00' % f['position']; note = "Portable 2 Infinity's clothes: on the disc %s; here they drop from rank %s up" % ('its clothes shop sells it from page %d on' % f['shop'] if f['shop'] else 'a gift or a code', f['from_rank'])
+            head = [('_id', '%s:%s:%d:%s' % (mid, who, CLOTHES_ROLL, c) if kind == 'enemy' else '%s:type-%d:%d:%s' % (mid, who, tab, c)), ('name', f['name']), ('percent', round(d['kill' if kind == 'enemy' else 'box'] / len(own), 6)), ('amount', 1), ('kind', kind)]
+            out.append(collections.OrderedDict(head + ([('enemy', who), ('roll', CLOTHES_ROLL)] if kind == 'enemy' else [('boxType', who), ('table', tab)]) +
+                       [('item', c), ('tier', 'Rare'), ('mission', mid), ('missionTitle', title), ('howItWorks', "One more roll a defeated enemy, for clothes only: percent is this item's chance a kill." if kind == 'enemy' else D.BOX_HOW), ('dropsBy', MARK), ('source', note)]))
+    return out
+
+
 def better(rows, factor):
     """One list with the bonus: a roll's good things times factor, up to the cap; the rest makes room only past 100."""
     rolls = collections.defaultdict(list); out = [collections.OrderedDict(r) for r in rows]
@@ -65,7 +89,7 @@ def better(rows, factor):
         g, o = sum(float(r['percent']) for r in good), sum(float(r['percent']) for r in rest)
         if not g: continue
         f = max(1.0, min(factor, SHEET['cap'] / g)); room = 100 - g * f; h = min(1.0, room / o) if o else 1.0
-        for r in good: r['percent'] = round(float(r['percent']) * f, 4)
+        for r in good: r['percent'] = round(float(r['percent']) * f, 6 if r['item'][:2] in ('09', '0a') else 4)      # clothes share a small percent between many
         for r in rest: r['percent'] = round(float(r['percent']) * h, 4)
     return out
 
@@ -102,7 +126,7 @@ def main():
             if x is None:
                 x = b['lists'][lst] = {'found': live, 'base': live + ([] if any(d['kind'] == 'box' for d in live) else plain(box_rows(T, names, aoti, n, rank, level)))}
                 new_boxes += len(x['base']) - len(live)
-            w = plain(better(x['base'], factor(n, rank))); known = [key(x['found']), key(x['base']), key(w)] + [key(v) for v in x.get('was', [])]
+            w = plain(better(dressed(x['base'], names, n, rank), factor(n, rank))); known = [key(x['found']), key(x['base']), key(better(x['base'], factor(n, rank))), key(w)] + [key(v) for v in x.get('was', [])]
             if key(live) not in known: ok = False
             if key(live) != key(w): want[lst] = w
             ed += editor(w, rank)

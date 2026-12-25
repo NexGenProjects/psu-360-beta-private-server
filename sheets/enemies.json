@@ -3461,9 +3461,9 @@
     {
       "id": "evil-shark",
       "name": "EvilShark",
-      "row": 19,
-      "kind": 16,
-      "source": "EnemyLevelBaseParam.ynr level 1 x Portable 2 Infinity's ParamEvilShark.unr put on the beta's scale by Delsaban; looks like Delsaban: same 19-bone two-legged body and mostly the same kinds and lengths of motion; two slashes and a lunge, melee only like Delsaban. element: none (its spawns choose it) (tools/own_enemy_rows.py, 2026-12-23)",
+      "row": 1145,
+      "kind": 136,
+      "source": "EnemyLevelBaseParam.ynr level 1 x Portable 2 Infinity's ParamEvilShark.unr put on the beta's scale by Delsaban; a type of its own (sheets/pspi_types.json). element: none (its spawns choose it) (tools/own_enemy_rows.py, 2026-12-23)",
       "hp": 53,
       "atp": 45,
       "dfp": 14,

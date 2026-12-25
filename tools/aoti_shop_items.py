@@ -109,7 +109,7 @@ def main():
             continue
         mine = [r for r in items['rows'] if r['counter'] == s['id']]
         on = {r['item'] for r in mine}
-        order = max([r['order'] for r in mine], default=-1) + 1
+        order = max([r['order'] for r in mine if 'tools/room_ticket.py' not in r.get('source', '')], default=-1) + 1      # the room ticket stays last (added 2026-12-25)
         for listed in group_list(x, s['group']):
             code = alias.get(listed, listed)
             if code in on:

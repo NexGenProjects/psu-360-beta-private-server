@@ -19,13 +19,16 @@ namespace NpcViewer
     /// </summary>
     static partial class Roll
     {
-        public static Dictionary<string, object> MergeMaps(string game, object[] rows, bool dry)
+        /// <param name="only">Only the row with this id (null: all). Added 2026-12-25.</param>
+        /// <param name="after">Only the rows whose base this source brings ("after"; a row without one is PSPI's), null: all. Added 2026-12-25.</param>
+        public static Dictionary<string, object> MergeMaps(string game, object[] rows, bool dry, string only = null, string after = null)
         {
             var said = new Dictionary<string, object>();
             string data = Path.Combine(game, "DATA");
             foreach (Dictionary<string, object> r in rows ?? new object[0])
             {
                 string id = (string)r["id"];
+                if (only != null && id != only || after != null && (r.TryGetValue("after", out var af) ? (string)af : "pspi") != after) continue;
                 try
                 {
                     string basePath = Path.Combine(data, ((string)r["base"]).Replace('/', Path.DirectorySeparatorChar));
@@ -35,9 +38,17 @@ namespace NpcViewer
                     if (!File.Exists(packPath)) { said[id] = "no " + r["pack"] + " (import PSPI first)"; continue; }
                     var renumber = ((Dictionary<string, object>)r["renumber"]).ToDictionary(kv => uint.Parse(kv.Key), kv => System.Convert.ToUInt32(kv.Value));
                     var hide = ((object[])r["hide_textures"]).Select(x => (string)x).ToList();
-                    var take = r.TryGetValue("take", out var tk) && tk is object[] ta && ta.Length > 0 ? ta.Select(x => (string)x).ToList() : null;
-                    var all = Merge(File.ReadAllBytes(basePath), File.ReadAllBytes(packPath), (string)r["shape"], hide, renumber, System.Convert.ToUInt32(r["door_sound"]), take, out string what);
-                    if (!dry) File.WriteAllBytes(target, all);
+                    var take = r.TryGetValue("take", out var tk) && tk is object[] ta && (ta.Length > 0 || r.ContainsKey("rows")) ? ta.Select(x => (string)x).ToList() : null;
+                    var all = Merge(File.ReadAllBytes(basePath), File.ReadAllBytes(packPath), (string)r["shape"], hide, renumber, System.Convert.ToUInt32(r["door_sound"]), take, out string what,
+                        r.TryGetValue("rows", out var ro) ? ((object[])ro).Select(System.Convert.ToUInt32).ToList() : null);
+                    if (r.ContainsKey("rows") && File.Exists(target) && !OwnCopy(target, basePath)) throw new Exception(r["target"] + " is another map: left alone");
+                    if (!dry)
+                    {
+                        string fresh = target + ".new";      // whole first, then in place of the old one (2026-12-25)
+                        File.WriteAllBytes(fresh, all);
+                        try { if (File.Exists(target)) File.Delete(target); File.Move(fresh, target); }
+                        catch { if (File.Exists(target)) File.Delete(fresh); throw; }      // the game has it open: the old one stays
+                    }
                     said[id] = (dry ? "would write " : "wrote ") + r["target"] + ": " + what;
                 }
                 catch (Exception x) { said[id] = "not written: " + x.Message; }
@@ -46,7 +57,8 @@ namespace NpcViewer
         }
 
         /// <param name="take">Name beginnings of the pack's files to add (and only the pictures their .ynt lists name); null = every file the map lacks. Added 2026-12-21.</param>
-        internal static byte[] Merge(byte[] d, byte[] o, string shape, List<string> hide, Dictionary<uint, uint> renumber, uint doorSound, List<string> take, out string what)
+        /// <param name="rows">Rows of the pack's obj_param.ynr the map's own gets besides its own (MapRows.cs); null = none. Added 2026-12-25.</param>
+        internal static byte[] Merge(byte[] d, byte[] o, string shape, List<string> hide, Dictionary<uint, uint> renumber, uint doorSound, List<string> take, out string what, List<uint> rows = null)
         {
             var m = Read(d, 0, 0);
             uint key = Be(d, 0x1C);
@@ -102,6 +114,10 @@ namespace NpcViewer
                 }
                 changed.Add("obj_param.ynr");
             }
+
+            // 2b. single object rows of the pack's into the map's own obj_param.ynr (added 2026-12-25)
+            int rowsIn = rows != null ? AddRows(m, om, rows) : 0;
+            if (rowsIn > 0) changed.Add("obj_param.ynr");
 
             // 3. the scene's own copies of the doors squashed
             int squashed = 0;
@@ -177,7 +193,8 @@ namespace NpcViewer
                 if (!changed.Contains(name) && !got.SequenceEqual(bytes)) throw new Exception("read back: " + name + " differs");
             }
             foreach (var a in added) if (!back.Files.Any(x => x.Name == a)) throw new Exception("read back: " + a + " missing");
-            what = added.Count + " files and " + pics + " pictures added, " + renumbered + " object rows renumbered, " + squashed + " door meshes hidden (" + d.Length + " -> " + outp.Length + " bytes)";
+            if (rows != null) CheckRows(outp, rows);
+            what = (rows != null ? rowsIn + " object rows added, " : "") + added.Count + " files and " + pics + " pictures added, " + renumbered + " object rows renumbered, " + squashed + " door meshes hidden (" + d.Length + " -> " + outp.Length + " bytes)";
             return outp;
         }
 

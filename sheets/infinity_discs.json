@@ -1,0 +1,75 @@
+{
+ "sheet": "infinity_discs",
+ "about": "Mission Discs and the Code counter behind Clad 6's console (user, 2026-12-25: 'For infinity, there are discs that unlock missions in the counter. The counter to insert the discs is behind the counter straight ahead from the warp', 'in the pspi it just says only for player but we need the whole party to work correctly since this is an online game'). A disc handed in at the counter by any member of a party opens its mission for the whole party, in the Mission Counter's Infinity Missions, for as long as that member is with them; it is saved with the member's account, for all its characters, as the PSP's save data does. on: false = no counter, no discs, nothing in the list; what players have handed in stays saved. On the PSP a disc holds the code of a RANDOM dungeon (area, boss, creatures: discs, one [area, boss, creatures] for each number, from the disc by tools/infinity_discs.py). Our game has no random dungeons: until it has, a disc opens the mission below that has its boss, in all five ranks; the disc's own number is what is saved, so nothing is lost when the dungeons come. rows: one boss each; mission null = we have no mission with it, such a disc is never given. item, item_name, price: the disc in our game (tools/disc_item.py puts it into the game files; a shop buys it for half). counter, door: the Code counter, by button, where the PSP has it (type 45 kind 18 at 585, 0, 830, radius 20; 22 here, for the beta's wider player); back: where the player stands when they leave it. menu: the counter_menu row its missions stand in. title: what a line is called, {0} the boss. most: codes an account holds, as on the PSP (0887A5A8). chance: percent for a disc at the end of an (Infinity) mission rated S, by rank C, B, A, S and the infinity sign: OURS, the user decides; on the PSP they come only out of boxes in random dungeons (3500 to 7500 of 50000).",
+ "on": false,
+ "item": "0b021c00",
+ "item_name": "Mission Disc",
+ "price": 1000,
+ "counter": 361,
+ "at_counter": 360,
+ "menu": "infinity",
+ "title": "{0} (Code)",
+ "most": 100,
+ "chance": [0, 0, 0, 0, 0],
+ "door": {
+  "place": "clad-6",
+  "entry": 2,
+  "pos": [
+   585.0,
+   0.0,
+   830.0
+  ],
+  "box": [
+   22.0,
+   20.0,
+   22.0,
+   22.0
+  ],
+  "back": [
+   570.0,
+   0.1,
+   803.0
+  ],
+  "back_dir": 28.0
+ },
+ "columns": [
+  "boss",
+  "name",
+  "mission"
+ ],
+ "rows": [
+  {"boss": 1, "name": "De Ragan", "mission": "Plains Overlord (Infinity)"},
+  {"boss": 2, "name": "Zoal Goug", "mission": "Moonlight Beast (Infinity)"},
+  {"boss": 3, "name": "Bil De Golus", "mission": "Flaming Horns (Infinity)"},
+  {"boss": 4, "name": "De Ragnus", "mission": "The Dual Sentinel (Infinity)"},
+  {"boss": 5, "name": "Alterazgohg", "mission": "White Beast (Infinity)"},
+  {"boss": 6, "name": "Dragon", "mission": "Fiery Onslaught (Infinity)"},
+  {"boss": 7, "name": "Onmagoug", "mission": "Demons Above (Infinity)"},
+  {"boss": 8, "name": "Dimmagolus", "mission": "Desert Terror (Infinity)"},
+  {"boss": 9, "name": "Faz'ntar Seg'ntar", "mission": "Twin Demons (Infinity)"},
+  {"boss": 10, "name": "Azn'gom and Gijn'gom", "mission": "Spore Eaters (Infinity)"},
+  {"boss": 11, "name": "De Rol Le", "mission": "Awoken Serpent (Infinity)"},
+  {"boss": 12, "name": "Adahna Degahna", "mission": "Grove of Fanatics (Infinity)"},
+  {"boss": 13, "name": "Magas Maggahna", "mission": "Desert Goliath (Infinity)"},
+  {"boss": 14, "name": "Reol Badia", "mission": "Multiped Threat (Infinity)"},
+  {"boss": 15, "name": "Duga Dunga", "mission": "Grotto Tempest (Infinity)"},
+  {"boss": 16, "name": "Dulk Fakis", "mission": "SEED Awakened (Infinity)"},
+  {"boss": 17, "name": "Dulk Fakis, last form", "mission": "Terror Revisited (Infinity)"},
+  {"boss": 18, "name": "Dark Falz", "mission": "The Dark God (Infinity)"},
+  {"boss": 19, "name": "Dark Falz, last form", "mission": null},
+  {"boss": 20, "name": "Mother Brain", "mission": "Electronic Brain (Infinity)"},
+  {"boss": 21, "name": "Orga Spiritus", "mission": "Forgotten Castle (Infinity)"},
+  {"boss": 24, "name": "Dol Vaveer", "mission": "The Valley's Guardian (Infinity)"},
+  {"boss": 25, "name": "Orga Dyran", "mission": null},
+  {"boss": 26, "name": "Dyla Bravas", "mission": "Hurricane Subversion (Infinity)"},
+  {"boss": 27, "name": "Giel Zohg", "mission": "The Shelled Giant (Infinity)"},
+  {"boss": 28, "name": "Volna Gravka", "mission": "Machinery Mayhem (Infinity)"},
+  {"boss": 33, "name": "the three Vol brothers", "mission": null},
+  {"boss": 34, "name": "SEED Helga", "mission": null},
+  {"boss": 35, "name": "Vivienne", "mission": null},
+  {"boss": 36, "name": "the Kasch boy", "mission": null},
+  {"boss": 37, "name": "Shizuru", "mission": null},
+  {"boss": 39, "name": "Heaven's Mother", "mission": null}
+ ],
+ "discs": [[1, 1, 0], [1, 1, 1], [3, 1, 2], [8, 1, 3], [5, 1, 4], [3, 3, 2], [1, 3, 5], [3, 3, 6], [8, 3, 0], [5, 3, 1], [1, 4, 0], [1, 4, 2], [3, 4, 3], [8, 4, 5], [5, 4, 4], [3, 8, 2], [1, 8, 5], [3, 8, 6], [8, 8, 0], [5, 8, 1], [3, 10, 2], [1, 10, 2], [3, 10, 3], [8, 10, 4], [5, 10, 5], [3, 11, 2], [1, 11, 6], [3, 11, 0], [8, 11, 1], [5, 11, 2], [3, 13, 4], [1, 13, 3], [3, 13, 1], [8, 13, 5], [5, 13, 6], [1, 14, 4], [1, 14, 0], [3, 14, 1], [8, 14, 2], [5, 14, 3], [5, 18, 3], [1, 18, 4], [3, 18, 5], [8, 18, 6], [5, 18, 0], [5, 19, 3], [1, 19, 1], [3, 19, 2], [8, 19, 3], [5, 19, 4], [3, 24, 2], [1, 24, 5], [3, 24, 6], [8, 24, 0], [5, 24, 1], [8, 21, 1], [1, 21, 2], [3, 21, 3], [8, 21, 4], [5, 21, 5], [8, 26, 5], [1, 26, 6], [3, 26, 0], [8, 26, 1], [5, 26, 2], [5, 34, 3], [1, 34, 3], [3, 34, 4], [8, 34, 5], [5, 34, 6], [3, 36, 6], [1, 36, 0], [3, 36, 1], [8, 36, 2], [5, 36, 3], [8, 37, 6], [1, 37, 4], [3, 37, 5], [8, 37, 3], [5, 37, 0], [4, 2, 1], [9, 2, 1], [4, 2, 2], [2, 2, 3], [6, 2, 4], [4, 5, 1], [9, 5, 5], [4, 5, 6], [2, 5, 0], [6, 5, 1], [6, 6, 5], [9, 6, 2], [4, 6, 3], [2, 6, 4], [6, 6, 0], [4, 7, 1], [9, 7, 6], [4, 7, 0], [2, 7, 1], [6, 7, 2], [9, 9, 0], [9, 9, 3], [4, 9, 4], [2, 9, 5], [6, 9, 6], [4, 12, 1], [9, 12, 0], [4, 12, 4], [2, 12, 2], [6, 12, 3], [2, 15, 4], [9, 15, 4], [4, 15, 5], [2, 15, 6], [6, 15, 0], [6, 16, 3], [9, 16, 1], [4, 16, 2], [2, 16, 3], [6, 16, 4], [6, 17, 3], [9, 17, 5], [4, 17, 6], [2, 17, 0], [6, 17, 1], [9, 20, 4], [9, 20, 2], [4, 20, 3], [2, 20, 4], [6, 20, 5], [6, 25, 3], [9, 25, 6], [4, 25, 0], [2, 25, 1], [6, 25, 2], [9, 27, 0], [9, 27, 3], [4, 27, 4], [2, 27, 5], [6, 27, 6], [9, 28, 4], [9, 28, 0], [4, 28, 1], [2, 28, 2], [6, 28, 3], [2, 33, 6], [9, 33, 4], [4, 33, 5], [2, 33, 2], [6, 33, 0], [4, 35, 6], [9, 35, 1], [4, 35, 2], [2, 35, 3], [6, 35, 4], [1, 1, 0], [1, 1, 0], [1, 1, 0], [1, 1, 0], [1, 1, 0], [6, 39, 2], [9, 39, 2], [4, 39, 3], [2, 39, 4], [6, 39, 6], [2, 15, 2]]
+}

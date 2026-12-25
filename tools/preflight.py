@@ -102,6 +102,22 @@ check_columns(gp, 'game_patch')
 owt = load('own_types.json')           # AOTI's enemies as types of their own (added 2026-12-23): checked with the others, on or off
 if owt['on'] or os.path.exists(os.path.join(SHEETS, 'own_types_patch.json')):
     gp = dict(gp, rows=gp['rows'] + load('own_types_patch.json')['rows'])
+# Portable 2 Infinity's enemies as themselves (added 2026-12-25): rows far from the others', a type each, the shared numbers once, and enemies.json says the same
+pst = load('pspi_types.json')
+gp = dict(gp, rows=gp['rows'] + load('pspi_types_patch.json')['rows'])
+for k, lo, hi, rows in (('type', 136, 160, pst['rows']), ('kind', 0, 216, pst['rows']), ('package', 262, 320, pst['packages']), ('number', 181, 224, pst['effects'])):
+    v = [r[k] for r in rows]
+    if len(set(v)) != len(v) or any(not lo <= x < hi for x in v):
+        problems.append('pspi_types / %s: twice, or outside %d-%d' % (k, lo, hi - 1))
+_en = {r['id']: r for r in load('enemies.json')['rows']}
+for r in pst['rows']:
+    e = _en.get(r['enemy'])
+    if r['row'] != 1000 + r['kind']:
+        problems.append('pspi_types / %s: the row is not 1000 + its kind' % r['enemy'])
+    if e is None or (e['row'] == r['row']) != pst['on'] or (e['kind'] == r['type']) != pst['on']:
+        problems.append('pspi_types / %s: enemies.json has another row or kind (tools/own_enemy_rows.py)' % r['enemy'])
+if len(pst['stand_in_types']) != 216 or any(not 0 <= t < 136 for t in pst['stand_in_types']):
+    problems.append('pspi_types / stand_in_types: 216 types of the beta or AOTI, please')
 for k in ('title_id', 'module_hash'):
     if empty(gp.get(k)):
         problems.append('game_patch / %s: empty' % k)
@@ -170,8 +186,14 @@ if os.path.exists(os.path.join(SHEETS, 'zones.json')):
             problems.append('zones / %s / kind: %s' % (r['id'], r.get('kind')))
         if r.get('music') != 'none' and r.get('music') not in music_ids:
             problems.append('zones / %s / music: "%s" is not a music row' % (r['id'], r.get('music')))
-    if len([r for r in z['rows'] if r.get('kind') == 'room']) != 1 or not any(r.get('kind') == 'lobby' for r in z['rows']):
-        problems.append('zones: needs one room and at least one lobby')
+    if not any(r['id'] == 'my-room' and r.get('kind') == 'room' for r in z['rows']) or not any(r.get('kind') == 'lobby' for r in z['rows']):
+        problems.append('zones: needs the room my-room and at least one lobby')      # more rooms since 2026-12-25: the shop room and the AOTI rooms
+    merges = load('dlc_import.json').get('map_merges', [])
+    for r in z['rows']:
+        if r.get('kind') == 'room' and r.get('copy_of'):      # a copy of an add-on room (added 2026-12-25): its way out needs object row 1510, which the DLC Importer puts in
+            m = [m for m in merges if m['target'].endswith('/' + r['file'] + '.nbl')]
+            if len(m) != 1 or 1510 not in m[0].get('rows', []) or r['copy_of'] not in m[0]['base'] or r['file'] != 'xf_sn_cm%04d_00' % r['map']:
+                problems.append('zones / %s: a room made from %s needs one dlc_import map_merges row that writes %s with object row 1510 (its exit)' % (r['id'], r['copy_of'], r['file']))
     objects = load('objects.json')
     check_columns(objects, 'objects')
     places = {r['id'] for r in z['rows']}
@@ -190,11 +212,11 @@ if os.path.exists(os.path.join(SHEETS, 'zones.json')):
             problems.append('lobby_objects / %s / place: "%s" is not a zones row' % (r['id'], r['place']))
         if r['type'] not in (4, 9, 18, 40, 42, 53, 56, 62) or len(r['params']) % 2 or not re.fullmatch('[0-9a-f]*', r['params']):
             problems.append('lobby_objects / %s: type 4, 9 (the casino), 18, 40, 42 (the fixed things of a room), 53, 56 or 62 and params as hex' % r['id'])
-        if r['type'] == 42:      # TMyRoomSetter (added 2026-12-24): slot, kind, model, radius; only the Vision phone's kind is answered by the server
+        if r['type'] == 42:      # TMyRoomSetter (added 2026-12-24): slot, kind, model, radius; only the Vision phone's kind and Edit shop's (2026-12-25) are answered by the server
             import struct as _s
             b = bytes.fromhex(r['params'])
-            if r['class'] != 6 or len(b) != 0x20 or _s.unpack('>I', b[:4])[0] > 31 or b[4:8] != bytes([0, 0, 0, 1]) or next(z['kind'] for z in load('zones.json')['rows'] if z['id'] == r['place']) != 'room':
-                problems.append('lobby_objects / %s: a room setter is class 6 with 32 bytes: slot 0-31, kind 1 (the Vision phone), and stands in a room' % r['id'])
+            if r['class'] != 6 or len(b) != 0x20 or _s.unpack('>I', b[:4])[0] > 31 or b[4:8] not in (bytes([0, 0, 0, 1]), bytes([0, 0, 0, 5])) or next(z['kind'] for z in load('zones.json')['rows'] if z['id'] == r['place']) != 'room':
+                problems.append('lobby_objects / %s: a room setter is class 6 with 32 bytes: slot 0-31, kind 1 (the Vision phone) or 5 (Edit shop), and stands in a room' % r['id'])
         if r['type'] == 9:
             import struct as _s
             b = bytes.fromhex(r['params'])
@@ -291,6 +313,24 @@ for r in counter_menu['rows']:
             problems.append('counter_menu / %s / missions: %s stands in %s too' % (r['id'], m, listed_in[(r['counter'], m)]))
 if len(menu_ids) != len(counter_menu['rows']):
     problems.append('counter_menu: two menus of one id')
+infinity_discs = load('infinity_discs.json')      # Mission Discs and the Code counter (added 2026-12-25)
+if infinity_discs['counter'] in [r['counter'] for r in counters['rows']] or any(d['place'] == infinity_discs['door']['place'] and d['entry'] == infinity_discs['door']['entry'] for d in doors['rows']):
+    problems.append('infinity_discs: its counter number or its door entry is another counter\'s')
+if not any(r['id'] == infinity_discs['menu'] and r['counter'] == infinity_discs['at_counter'] for r in load('counter_menu.json')['rows']):
+    problems.append('infinity_discs / menu: no counter_menu row of its counter')
+if len(infinity_discs['chance']) != 5 or any(not 0 <= c <= 100 for c in infinity_discs['chance']):
+    problems.append('infinity_discs / chance: five percent numbers')
+for r in infinity_discs['rows']:
+    if r['mission'] is not None and r['mission'] not in [m for c in counters['rows'] if c['counter'] == infinity_discs['at_counter'] for m in c['missions']]:
+        problems.append('infinity_discs / boss %d: %s is not on its counter' % (r['boss'], r['mission']))
+infinity_ranks = load('infinity_ranks.json')      # Clad 6's (Infinity) missions as the PSP rates them (added 2026-12-25)
+if {r['mission'] for r in infinity_ranks['rows']} != {m for r in counters['rows'] for m in r['missions'] if m.endswith('(Infinity)')}:
+    problems.append('infinity_ranks: its missions are not the (Infinity) missions of the counters')
+for r in infinity_ranks['rows']:
+    if len(r['bands']) != 4 or sorted(r['bands']) != r['bands'] or any(len(r[c]) != 5 or any(len(x) != 4 for x in r[c]) for c in ('points', 'meseta')) or any(len(l['of']) != 5 or l['kind'] not in ('time', 'defeated', 'incapacitated') for l in r['lines']):
+        problems.append('infinity_ranks / %s: 4 bands going up, 5 ranks of 4 points and Meseta, lines of time, defeated or incapacitated' % r['id'])
+    if sum(l['most'] for l in r['lines']) <= r['bands'][2]:
+        problems.append('infinity_ranks / %s: its lines never reach an S' % r['id'])
 for d in doors['rows']:
     if d['only'] not in ('always', 'new-character'):
         problems.append('doors / %s / only: always or new-character' % d['id'])
@@ -1495,7 +1535,7 @@ for k in ('select_kind', 'material_kind', 'make_kinds', 'select_reply_kinds', 'm
 msx = load('mag_storage.json')
 check_columns(msx, 'mag_storage')
 for r in msx['rows']:
-    if r['does'] not in ('ready', 'take', 'resend', 'meseta-in', 'meseta-out', 'feed-ready', 'synth-data', 'synth-take', 'jukebox-open', 'jukebox-play', 'phone-log', 'phone-news', 'phone-news-read', 'none'):
+    if r['does'] not in ('ready', 'take', 'resend', 'meseta-in', 'meseta-out', 'feed-ready', 'synth-data', 'synth-take', 'jukebox-open', 'jukebox-play', 'phone-log', 'phone-news', 'phone-news-read', 'shop-visitors', 'shop-take', 'shop-open', 'none'):
         problems.append('mag_storage / %s / does: %s' % (r['id'], r['does']))
     if not isinstance(r['kind'], int) or not 0 <= r['kind'] < 0x100:
         problems.append('mag_storage / %s / kind: a whole number 0-255' % r['id'])

@@ -537,6 +537,366 @@
    "value": 1,
    "meaning": "real-time clips at the numbers the game asks for (ga_tbl.nbl's list of 162 names): the beta's own six (its two Episode 1 clips, De Ragan's and Onmagoug's entrance and end) and the story's two flyer clips (The Mask 1, Valley of Suspicion 1); the other numbers are empty and the server never asks for them. The beta's own pack is in E:/PSU backups",
    "source": "request 2026-12-23 'Can you install the events?' (~/psu-work/lumia/clips/build_pack.py; AOTI 360 entries 4 and 5, byte for byte the full game's 70 and 95)"
+  },
+  {
+   "id": "enemy-levels",
+   "place": "DATA",
+   "file": "su_EnemyLVTableZN.nbl",
+   "value": 1,
+   "meaning": "the enemy level table; with Portable 2 Infinity's enemies on, their types file rides in it (PspTypes.ynr). Without it a player sees the beta's stand-ins",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-evil-shark",
+   "place": "DATA",
+   "file": "su_en_psp_evil_shark.nbl",
+   "value": 1,
+   "meaning": "Evil Shark of Portable 2 Infinity: body, picture, attacks, script, effect",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-shark-share",
+   "place": "DATA",
+   "file": "su_en_psp_shark_share.nbl",
+   "value": 1,
+   "meaning": "the sharks' motions",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "aoti-bafal-blagga",
+   "place": "DATA",
+   "file": "su_en_own_bafal_blagga.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-bal-soza",
+   "place": "DATA",
+   "file": "su_en_own_bal_soza.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-bead-grude",
+   "place": "DATA",
+   "file": "su_en_own_bead_grude.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-bil-de-meran",
+   "place": "DATA",
+   "file": "su_en_own_bil_de_meran.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-booma",
+   "place": "DATA",
+   "file": "su_en_own_booma.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-delnadian",
+   "place": "DATA",
+   "file": "su_en_own_delnadian.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-delpu-sulamy",
+   "place": "DATA",
+   "file": "su_en_own_delpu_sulamy.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-endrum-spada",
+   "place": "DATA",
+   "file": "su_en_own_endrum_spada.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-endrum-vobis",
+   "place": "DATA",
+   "file": "su_en_own_endrum_vobis.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-gaino-zeros",
+   "place": "DATA",
+   "file": "su_en_own_gaino_zeros.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-gardin",
+   "place": "DATA",
+   "file": "su_en_own_gardin.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-go-badira",
+   "place": "DATA",
+   "file": "su_en_own_go_badira.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-go-booma",
+   "place": "DATA",
+   "file": "su_en_own_go_booma.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-gol-dolva2",
+   "place": "DATA",
+   "file": "su_en_own_gol_dolva2.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-grarl-basta",
+   "place": "DATA",
+   "file": "su_en_own_grarl_basta.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-grarl-obume",
+   "place": "DATA",
+   "file": "su_en_own_grarl_obume.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-grass-assassin",
+   "place": "DATA",
+   "file": "su_en_own_grass_assassin.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-jigo-booma",
+   "place": "DATA",
+   "file": "su_en_own_jigo_booma.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-kakuwane",
+   "place": "DATA",
+   "file": "su_en_own_kakuwane.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-kohmazri",
+   "place": "DATA",
+   "file": "su_en_own_kohmazri.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-kudetwob",
+   "place": "DATA",
+   "file": "su_en_own_kudetwob.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-magashi",
+   "place": "DATA",
+   "file": "su_en_own_magashi.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-naval2",
+   "place": "DATA",
+   "file": "su_en_own_naval2.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-orkdiran",
+   "place": "DATA",
+   "file": "su_en_own_orkdiran.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-raigtas",
+   "place": "DATA",
+   "file": "su_en_own_raigtas.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-rappy-gug",
+   "place": "DATA",
+   "file": "su_en_own_rappy_gug.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-rappy-iggu",
+   "place": "DATA",
+   "file": "su_en_own_rappy_iggu.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-rappy-poreck",
+   "place": "DATA",
+   "file": "su_en_own_rappy_poreck.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-rogues-mazzu",
+   "place": "DATA",
+   "file": "su_en_own_rogues_mazzu.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-rogues-wikko",
+   "place": "DATA",
+   "file": "su_en_own_rogues_wikko.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-saugita",
+   "place": "DATA",
+   "file": "su_en_own_saugita.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-seedardite",
+   "place": "DATA",
+   "file": "su_en_own_seedardite.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-seedargine",
+   "place": "DATA",
+   "file": "su_en_own_seedargine.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-sinowa-hidoki",
+   "place": "DATA",
+   "file": "su_en_own_sinowa_hidoki.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-ubakurada",
+   "place": "DATA",
+   "file": "su_en_own_ubakurada.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-zasyarogan",
+   "place": "DATA",
+   "file": "su_en_own_zasyarogan.nbl",
+   "value": 1,
+   "meaning": "an enemy of Ambition of the Illuminus as a type of its own (own_types.json): body, motions, attacks. A joiner without it sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-gol-dolva-eff",
+   "place": "DATA",
+   "file": "su_en_gol_dolva_eff.nbl",
+   "value": 1,
+   "meaning": "motions or effects that Ambition of the Illuminus' own enemies share (own_types_patch.json). A joiner without them sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-humanoid-b-share",
+   "place": "DATA",
+   "file": "su_en_humanoid_b_share.nbl",
+   "value": 1,
+   "meaning": "motions or effects that Ambition of the Illuminus' own enemies share (own_types_patch.json). A joiner without them sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-mantis-share",
+   "place": "DATA",
+   "file": "su_en_mantis_share.nbl",
+   "value": 1,
+   "meaning": "motions or effects that Ambition of the Illuminus' own enemies share (own_types_patch.json). A joiner without them sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-miget-b-share",
+   "place": "DATA",
+   "file": "su_en_miget_b_share.nbl",
+   "value": 1,
+   "meaning": "motions or effects that Ambition of the Illuminus' own enemies share (own_types_patch.json). A joiner without them sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-miget-c-share",
+   "place": "DATA",
+   "file": "su_en_miget_c_share.nbl",
+   "value": 1,
+   "meaning": "motions or effects that Ambition of the Illuminus' own enemies share (own_types_patch.json). A joiner without them sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
+  },
+  {
+   "id": "aoti-robo-share-eff",
+   "place": "DATA",
+   "file": "su_en_robo_share_eff.nbl",
+   "value": 1,
+   "meaning": "motions or effects that Ambition of the Illuminus' own enemies share (own_types_patch.json). A joiner without them sees nothing there, and the fight can't end",
+   "source": "found 2026-12-25 by the wiki's and the PSPI team's look through the code: these files were on no list a joiner gets"
   }
  ]
 }

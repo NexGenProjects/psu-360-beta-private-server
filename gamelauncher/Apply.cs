@@ -130,6 +130,7 @@ namespace GameLauncher
                         notes.Add("Made " + c[1] + ".nbl from " + c[0] + ".nbl with the DLC Importer (its doors added).");
                         continue;
                     }
+                    if (c[1].StartsWith("xf_sn_cm")) { notes.Add(c[1] + ".nbl needs the DLC Importer, so Your Room stays the beta's."); continue; }      // a plain copy would be a room without an exit (added 2026-12-25)
                     File.Copy(src, dst, true);
                     File.WriteAllText(mark, "copy " + c[0]);
                     notes.Add("Made " + c[1] + ".nbl from " + c[0] + ".nbl.");

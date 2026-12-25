@@ -646,6 +646,38 @@
    "renumber": {},
    "door_sound": 0,
    "purpose": "Clad 6 (zones.json clad-6, the town copy xf_sn_cg8116_00 of PSPI's full lobby sn_xxx_psp_lobby, xf_sn_sn8256_00: the hub with the Little Wing room north, the cafe west and the two shop rooms south, its collision reaching into each through the doorways) with the Colony's objects from the beta's xf_sn_cg0001_00 (take: every ob_ file its nbl_obj_unit_filelist.rel names, its obj_param.ynr and obj_particle_info.ynr, the list itself and the teleport cube's effect eff_Point_trans_y75; only the pictures their .ynt lists name): the Colony sliding door ob_dxx_cg0_door01 (obj_param row 660, TObjDoor model 60) the server places in the four doorways (map_doors.json door-clad-6-*), and the teleport cube ob_yxx_all_server_trans. 2026-12-21: PSPI's own door (its object pack 001d2000, rows 5079..5082 renumbered 600..603) never appeared in game, so the beta's door is used; before that the cut-down lobby sn_lxx_8000 (xf_sn_sn8116_00) whose doors were painted shut and whose floor stopped short of them. Added 2026-12-20"
+  },
+  {
+   "id": "my-room-aoti",
+   "base": "Scene2/xf_sn_cm0300_00.nbl",
+   "pack": "Scene2/xf_sn_cm0100_00.nbl",
+   "target": "Scene2/xf_sn_cm8300_00.nbl",
+   "after": "aoti-360",
+   "shape": "",
+   "hide_textures": [],
+   "take": [],
+   "rows": [
+    1510
+   ],
+   "renumber": {},
+   "door_sound": 0,
+   "purpose": "Your Room as Ambition of the Illuminus has it (zones.json my-room-aoti): the beta's room at the same coordinates with a lounge to the south. The add-on's own map (never changed) under a free number, with one object row more: 1510 (0x5E6) of the beta's room xf_sn_cm0100_00, whole (hit bodies, states and their changes; dlcimporter/MapRows.cs). The way out, an invisible teleport cube, takes its trigger from that row (game patch cube-trigger-settings), and the add-on's rooms hold only row 5050, a door. after = made at the end of this source's import; alone: DLC Importer aoti-360 <content folder> --map-merges --only my-room-aoti (--undo takes it away). Added 2026-12-25"
+  },
+  {
+   "id": "my-room-aoti-shop",
+   "base": "Scene2/xf_sn_cm0400_00.nbl",
+   "pack": "Scene2/xf_sn_cm0100_00.nbl",
+   "target": "Scene2/xf_sn_cm8400_00.nbl",
+   "after": "aoti-360",
+   "shape": "",
+   "hide_textures": [],
+   "take": [],
+   "rows": [
+    1510
+   ],
+   "renumber": {},
+   "door_sound": 0,
+   "purpose": "The same room with its shop in front (zones.json my-room-aoti-shop). The add-on's own map (never changed) under a free number, with one object row more: 1510 (0x5E6) of the beta's room xf_sn_cm0100_00, whole (hit bodies, states and their changes; dlcimporter/MapRows.cs). The way out, an invisible teleport cube, takes its trigger from that row (game patch cube-trigger-settings), and the add-on's rooms hold only row 5050, a door. after = made at the end of this source's import; alone: DLC Importer aoti-360 <content folder> --map-merges --only my-room-aoti-shop (--undo takes it away). Added 2026-12-25"
   }
  ],
  "songs_about": "Songs of a PSP disc the game itself plays (dlcimporter/Songs.cs; also alone with DLC Importer pspi <content folder> --songs, which the Game Launcher runs when one is missing): name = the name the PSP game opens it by (file.fpb's CRC-32 name table), target = its file in DATA (never written over), rate = the sample rate it is converted to, gain = how much louder. Added 2026-12-24",

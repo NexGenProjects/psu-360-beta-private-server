@@ -78,7 +78,8 @@ namespace NpcViewer
             }
             if (args.Contains("--map-merges"))      // only the map merges (MapMerge.cs: Clad 6's doors), added 2026-12-20
             {
-                Console.WriteLine(new JavaScriptSerializer().Serialize(Roll.MergeMaps(game, sheet.TryGetValue("map_merges", out var mmo) ? (object[])mmo : null, dry)));
+                var merges = sheet.TryGetValue("map_merges", out var mmo) ? (object[])mmo : null;      // --only <id>: one of them; --undo: the room copies taken away (2026-12-25)
+                Console.WriteLine(new JavaScriptSerializer().Serialize(args.Contains("--undo") ? Roll.UndoMerges(game, merges, only, dry) : Roll.MergeMaps(game, merges, dry, only)));
                 Pause(args);
                 return 0;
             }
@@ -138,7 +139,10 @@ namespace NpcViewer
             }
             if ((string)src["platform"] == "xbox360")      // the 360 full game: its maps as they are (Full360.cs, added 2026-12-21)
             {
-                Console.WriteLine(new JavaScriptSerializer().Serialize(Full360.Run(src, game, dry)));
+                var brought = Full360.Run(src, game, dry);
+                if (sheet.TryGetValue("map_merges", out var xmm))      // and the copies made of its maps (Your Room's, added 2026-12-25)
+                    foreach (var kv in Roll.MergeMaps(game, (object[])xmm, dry, null, (string)src["id"])) brought["merge " + kv.Key] = kv.Value;
+                Console.WriteLine(new JavaScriptSerializer().Serialize(brought));
                 Pause(args);
                 return 0;
             }
@@ -155,7 +159,7 @@ namespace NpcViewer
                 try { summary["after roll"] = AfterRoll.Run(game, packsBefore, dry, args); } catch (Exception x) { summary["after roll"] = "not run: " + x.Message; }
             }
             if (only == null && (string)src["id"] == "pspi" && sheet.TryGetValue("map_merges", out var mmr))      // and the map merges (Clad 6's doors, added 2026-12-20)
-                foreach (var kv in Roll.MergeMaps(game, (object[])mmr, dry)) summary["merge " + kv.Key] = kv.Value;
+                foreach (var kv in Roll.MergeMaps(game, (object[])mmr, dry, null, "pspi")) summary["merge " + kv.Key] = kv.Value;
             if (only == null && (string)src["id"] == "pspi" && sheet.TryGetValue("map_objects", out var mor))      // and the maps' own objects into them (added 2026-12-25)
                 foreach (var kv in MapObjects.Run(data, (Dictionary<string, object>)mor, dry, (string)src["out"])) summary[kv.Key] = kv.Value;
             if (only == null && sheet.TryGetValue("songs", out var sgr))      // and the songs the game plays from this disc (Clad 6's, added 2026-12-24)

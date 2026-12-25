@@ -215,13 +215,14 @@ namespace MissionImporter.Sharing
         {
             var d = Dht;
             if (d == null) return null;
-            var r = await d.Lookup(Dht.Rendezvous, true, null, Port).ConfigureAwait(false);
+            int open = Router?.OutsideUdp ?? 0;      // the port the router lets anybody in by
+            var r = await d.Lookup(Dht.Rendezvous, true, null, Port, open == (d.External?.Port ?? Port) ? 0 : open).ConfigureAwait(false);
             DhtAt = DateTime.UtcNow;
             DhtPeersFound = r.Peers.Count;
             int added = 0;
             foreach (var ep in r.Peers)
-                if (!(d.External != null && ep.Equals(new IPEndPoint(d.External.Address, Port))) && AddPeer(ep, "internet")) added++;
-            Say("DHT: asked " + r.Queried + " nodes (" + r.Answered + " answered), announced to " + r.Announced + ", " + r.Peers.Count + " editors listed, " + added + " new.");
+                if (!(d.External != null && ep.Address.Equals(d.External.Address) && (ep.Port == Port || ep.Port == d.External.Port || ep.Port == open)) && AddPeer(ep, "internet")) added++;
+            Say("DHT: asked " + r.Queried + " nodes (" + r.Answered + " answered, " + r.Liars + " lied), announced to " + r.Announced + (r.Opened > 0 ? " (and the router's open port " + open + " to " + r.Opened + ")" : "") + ", " + r.Peers.Count + " editors listed, " + added + " new.");
             Changes();
             return r;
         }

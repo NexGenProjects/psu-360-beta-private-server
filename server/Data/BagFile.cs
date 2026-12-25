@@ -406,6 +406,7 @@ namespace PsuServer.Data
             lock (imported) legal.UnionWith(imported.Keys.Select(k => k & VariantMask));      // the Item Manager's imported weapons (dev/Imported Items.json)
             legal.UnionWith(Generated.Shops.Catalog.Select(i => i.Code & VariantMask));      // every item of the game's own lists: a mission made with the Mission Importer drops any of them (2026-11-17 09:44: EMMY's 13 [B] Ore C. from Fight For Food were taken away)
             if (Generated.Systems.FixedOn) legal.Add(Generated.Systems.FixedItem & VariantMask);      // the goggles everyone holds (added 2026-12-23)
+            legal.Add(InfinityDiscRows.Item & VariantMask);      // a Mission Disc stays while the discs are switched off (added 2026-12-25)
             var bad = c.Items.Where(i => !legal.Contains((uint)i.Code & VariantMask) || i.Count < 1 || i.Count > MaxStack).ToList();
             foreach (var i in bad) c.Items.Remove(i);
             if (c.Items.Count > MaxItems) c.Items.RemoveRange(MaxItems, c.Items.Count - MaxItems);

@@ -39,6 +39,21 @@ namespace PsuServer.Servers
         public string GamertagFrom(string ip) { lock (namesByAddress) return namesByAddress.TryGetValue(ip, out var n) ? n : null; }            // psu/stop: write every save, then stop (this PC's own launcher only)
         const int MostBody = 16 * 1024 * 1024;
 
+        readonly Dictionary<string, IPAddress> reachedAt = new Dictionary<string, IPAddress>();
+        /// <summary>
+        /// The address a player's PC used to reach this server, as its last request said (the Host line); null: not known. Behind a router that isn't the address
+        /// this PC has at home, which nobody outside can go to: until 2026-12-25 a friend who came over the internet was sent there by the server list and again after the login.
+        /// </summary>
+        public IPAddress ReachedAt(string remote) { lock (reachedAt) return reachedAt.TryGetValue(remote, out var a) ? a : null; }
+
+        /// <summary>The Host line's address without its port; a name or an address nobody can go to: null.</summary>
+        static IPAddress HostAddress(string host)
+        {
+            int i = host.IndexOf(':');
+            if (i >= 0) host = host.Substring(0, i);
+            return host.Count(c => c == '.') == 3 && IPAddress.TryParse(host, out var a) && a.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork && !a.Equals(IPAddress.Any) && !a.Equals(IPAddress.Broadcast) ? a : null;
+        }
+
         public XeniaApiServer(int port) { this.port = port; }
 
         public void Start()
@@ -82,6 +97,7 @@ namespace PsuServer.Servers
                         string method = parts[0], path = parts[1];
                         int len = 0;
                         bool close = false;
+                        IPAddress at = null;
                         foreach (var l in lines.Skip(1))
                         {
                             int i = l.IndexOf(':');
@@ -89,13 +105,15 @@ namespace PsuServer.Servers
                             var k = l.Substring(0, i).Trim().ToLowerInvariant();
                             var v = l.Substring(i + 1).Trim();
                             if (k == "content-length") int.TryParse(v, out len);
+                            if (k == "host") at = HostAddress(v);
                             if (len < 0 || len > MostBody) return;
                             if (k == "connection" && v.ToLowerInvariant() == "close") close = true;
                         }
+                        if (at != null) lock (reachedAt) reachedAt[remote] = at;
                         var body = new byte[len];
                         int got = 0;
                         while (got < len) { int n = s.Read(body, got, len - got); if (n <= 0) return; got += n; }
-                        Respond(s, method, path, Encoding.UTF8.GetString(body), remote, local, out int status, out string text);
+                        Respond(s, method, path, Encoding.UTF8.GetString(body), remote, at?.ToString() ?? local, out int status, out string text);
                         Log.Debug("api " + remote + " " + method + " " + path + " -> " + status + " " + (path.Contains("save-copy") ? text.Length + " bytes" : text.Length > 200 ? text.Substring(0, 200) : text));
                         if (close) return;
                     }

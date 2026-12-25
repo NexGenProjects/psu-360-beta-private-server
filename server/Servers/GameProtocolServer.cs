@@ -17,6 +17,7 @@ namespace PsuServer.Servers
         public uint AuthKey;
         public string Xuid = "";
         public Account Account;
+        public bool InGame, Ended;  // on the game port with an account; its end was worked through (EndSession), so nothing more is done for it (added 2026-12-25)
         public int Slot = -1;
         public Character Character;
         /// <summary>Who the game was given as a computer partner in a mission, by party seat (100F); see Lobby.EmptySeats (added 2026-12-24).</summary>
@@ -36,6 +37,11 @@ namespace PsuServer.Servers
         public Shops.Row Shop;              // the shop counter this player is at
         public List<Shops.Item> ShopList;   // what it showed them, in the order of its rows
         public Zones.Map CameFrom;      // the place they left to go there
+        /// <summary>Whose room this player is in or on the way to when it isn't their own (visiting, added 2026-12-25); null: their own.</summary>
+        public Character RoomOwner;
+        /// <summary>The room's 1327 (and its shop, 1323) waits until the game has made the new room and asks (130D kind 0x1E): a room entered from a room, whose
+        /// 1327 would land in the room being left (823664B0 writes into the room there is), and the shop room, whose shop has to be there first (added 2026-12-25).</summary>
+        public bool RoomDue;
         public Zones.Door Door;
         public string CounterSection;   // a talk menu's list (talk_menus.json list:<counter>:<section>): the counter shows only that section
         public bool PartySent;          // the game has been told who is in this player's party
@@ -60,6 +66,7 @@ namespace PsuServer.Servers
         public bool BagStale;               // the server's bag changed while the game held one; it goes at the next new player
         public bool LoadAnswered = true;    // the game said its map loaded (0814/0815); a party member's game never does (822079B8), only 0808
         public string Instance = "";       // its row in the database
+        public string TimedIn = ""; public DateTime InMissionSince = DateTime.UtcNow;      // when they came into the mission TimedIn, its instance (added 2026-12-25)
         public string Notice = "";         // a line for the chat once the room has loaded (what was given back at login)
         public bool HasPosition;
         public bool ClassPicked;           // picked a class at the Type Counter: the character goes again on the way out
@@ -75,7 +82,7 @@ namespace PsuServer.Servers
     /// Login (12020) and game (12061) servers: the PSU game protocol (0x2C-byte header, little-endian fields).
     /// Handlers are registered per command; anything unknown is logged with a hex dump so it can be added to sheets/packets.json.
     /// </summary>
-    public sealed class GameProtocolServer : TcpServer
+    public sealed partial class GameProtocolServer : TcpServer
     {
         const int SlotSize = 0x15C, BlockOffset = 8, NameBytes = 0x40, LastPlaceOffset = 0x11C;
         const string RoomKind = "room";
@@ -99,6 +106,7 @@ namespace PsuServer.Servers
         readonly Storage storage;
         readonly Dictionary<string, Action<Session, byte[]>> handlers = new Dictionary<string, Action<Session, byte[]>>();
         readonly Dictionary<Conn, Session> sessions = new Dictionary<Conn, Session>();
+        readonly List<Session> leaving = new List<Session>();      // connections that ended, until their last save is made; guarded by sessions (added 2026-12-25)
         static readonly Dictionary<uint, string> authed = new Dictionary<uint, string>();
         static int nextGid = 10000001;
         Timer keepAlive;
@@ -176,7 +184,8 @@ namespace PsuServer.Servers
                 handlers["130D"] = (s, p) => { if (s.Lobby != null && s.Lobby.Map.Kind == RoomKind) s.Lobby.RoomAction(s, p); };      // Your Room's actions: the storage windows wait for an answer (sheets/mag_storage.json)
                 handlers["1313"] = (s, p) => s.Lobby?.PhoneSearched(s, p);                          // the Vision phone (LobbyPhone.cs): a shop searched for, a card's room, going there (added 2026-12-24)
                 handlers["0234"] = (s, p) => s.Lobby?.PhoneRoomsAsked(s, PhoneAskRooms.Gid(p));
-                handlers["1304"] = (s, p) => s.Lobby?.PhoneGoAsked(s, PhoneGo.Gid(p));
+                handlers["1304"] = (s, p) => RoomAsked(s, p);      // to a room: a player's own again (after a remodeling ticket) or another's (added 2026-12-24, 2026-12-25)
+                handlers["0237"] = (s, p) => s.Lobby?.RoomLockAsked(s, p);      // the room lock (LobbyVisits.cs, added 2026-12-25)
                 handlers["130F"] = (s, p) => { if (s.Lobby != null && s.Lobby.Map.Kind == RoomKind) s.Lobby.MagStore(s, p); };       // Store in the mag
                 handlers["130B"] = (s, p) => { if (s.Lobby != null && s.Lobby.Map.Kind == RoomKind) s.Lobby.PlaceGood(s, p); };      // Your Room's goods: place or take back (added 2026-12-22)
                 handlers["0304"] = (s, p) => s.Lobby?.Chat(s, p);
@@ -199,6 +208,9 @@ namespace PsuServer.Servers
                 handlers["1709"] = (s, p) => s.Conn.Send(PartyStatus.Build(s.Gid, s.PartyStatus, s.PartySecond));
                 handlers["170A"] = (s, p) => PartyStatusChanged(s, p);
                 Lobby.Online = () => { lock (sessions) return sessions.Values.Where(x => x.Character != null).ToList(); };
+                storage.LiveAccount = xuid => { lock (sessions) return sessions.Values.Concat(leaving).Where(x => x.Account != null && string.Equals(x.Xuid, xuid, StringComparison.OrdinalIgnoreCase)).OrderByDescending(x => x.Gid).FirstOrDefault()?.Account; };      // rooms and their owners (RoomVisits.cs, added 2026-12-25)
+                Lobby.VisitorsSoFar = c => c.RoomVisitorCount;
+                storage.RoomInUse = room => { lock (sessions) return sessions.Values.Select(x => x.RoomOwner).FirstOrDefault(o => o != null && Lobby.RoomGid(o) == room); };
                 handlers["0102"] = (s, p) => s.Lobby?.PlayerAction(s, p);
                 handlers["0104"] = (s, p) => s.Lobby?.PlayerStance(s, p);
                 casino = new Casino(storage, settings.DataDir);
@@ -248,16 +260,71 @@ namespace PsuServer.Servers
         protected override void OnDisconnect(Conn c)
         {
             Session s;
-            lock (sessions)
+            lock (sessions) sessions.TryGetValue(c, out s);
+            if (s == null) return;
+            lock (SignInGate(s.Xuid)) EndSession(s);
+        }
+
+        readonly Dictionary<string, object> signIns = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+        /// <summary>
+        /// Held while a session of an account ends and while a new one takes the account over (added 2026-12-25), so that the new one always reads what the old
+        /// one saved last. Taken before a session's own lock and never by anything else.
+        /// </summary>
+        object SignInGate(string xuid)
+        {
+            lock (signIns)
             {
-                sessions.TryGetValue(c, out s);
-                sessions.Remove(c);
+                if (!signIns.TryGetValue(xuid, out var gate)) signIns[xuid] = gate = new object();
+                return gate;
             }
-            if (s != null) LeaveParty(s, false);
-            s?.Lobby?.Leave(s);
-            if (s?.Character != null) storage.Save(s.Account);
-            if (s != null) DropUnvisited(s.Instance, s);
-            if (s != null) ReleaseHeld(s);
+        }
+
+        /// <summary>A connection is over, or its player signed in again (inside SignInGate): out of the party and the place, the last save of this copy of the account, and its mission let go.</summary>
+        void EndSession(Session s, bool taken = false)
+        {
+            lock (s)      // not in the middle of one of its packets or a timed reload
+            {
+                if (s.Ended) return;
+                s.Ended = true;
+                lock (sessions) { sessions.Remove(s.Conn); if (s.Account != null) leaving.Add(s); }      // still their account's newest copy until its last save below
+                try
+                {
+                    try { LeaveParty(s, false); }
+                    finally { s.Lobby?.Leave(s); }
+                }
+                finally
+                {
+                    if (s.Account != null)
+                        lock (storage.RoomGate(s.Xuid))
+                        {
+                            try { if (s.Character != null) storage.Save(s.Account); }
+                            finally
+                            {
+                                if (taken) s.Account.Closed = true;      // else whoever stands in their room keeps this copy as its owner, until the account is read again (Lobby.OwnerCameIn)
+                                lock (sessions) leaving.Remove(s);
+                            }
+                        }
+                    s.Lobby = null;
+                }
+                DropUnvisited(s.Instance, s);
+                ReleaseHeld(s);
+            }
+        }
+
+        /// <summary>
+        /// A player signs in while an older connection of theirs still stands (their game or line dropped and the server hasn't noticed, or a second game):
+        /// it ends first, exactly as if it had just dropped. Before 2026-12-25 it stayed, and its old copy of the account was saved over the new one when it went.
+        /// </summary>
+        void EndOlderSessions(Session now, string xuid)
+        {
+            List<Session> older;
+            lock (sessions) older = sessions.Values.Where(x => x != now && x.InGame && string.Equals(x.Xuid, xuid, StringComparison.OrdinalIgnoreCase)).ToList();
+            foreach (var old in older)
+            {
+                Log.Info(old.Conn.Name + " ends: " + (old.Character?.Name ?? xuid) + " signed in again from " + now.Conn.Name);
+                EndSession(old, taken: true);
+                old.Conn.Close();
+            }
         }
 
         /// <summary>A leader invites the player their cursor is on (100A) or picks from the invite list (101B): the invite goes to that player's game, which shows the party icon.</summary>
@@ -610,7 +677,7 @@ namespace PsuServer.Servers
             Session s;
             lock (sessions) if (!sessions.TryGetValue(c, out s)) return;
             string cmd = R.Cmd(p);
-            if (handlers.TryGetValue(cmd, out var h)) lock (s) h(s, p);      // one packet of a player at a time, and not during a timed bag reload (ReloadLater)
+            if (handlers.TryGetValue(cmd, out var h)) lock (s) { if (!s.Ended) h(s, p); }      // one packet of a player at a time, and not during a timed bag reload (ReloadLater)
             else Log.Info(c.Name + " unhandled " + cmd + " (" + p.Length + " bytes)");
         }
 
@@ -651,12 +718,24 @@ namespace PsuServer.Servers
 
         void Forward(Session s)
         {
-            Log.Info(s.Conn.Name + " forwarded to the game server port " + settings.GamePort);
-            s.Conn.Send(ForwardToGame.Build(s.Gid, s.Conn.Local.Address.GetAddressBytes(), (ushort)settings.GamePort));
+            var at = ReachedAt?.Invoke(s.Conn.Remote.Address.ToString()) ?? s.Conn.Local.Address;      // over the internet not this PC's own address at home (added 2026-12-25)
+            Log.Info(s.Conn.Name + " forwarded to the game server port " + settings.GamePort + (at.Equals(s.Conn.Local.Address) ? "" : " at the address it came by"));
+            s.Conn.Send(ForwardToGame.Build(s.Gid, at.GetAddressBytes(), (ushort)settings.GamePort));
         }
+
+        /// <summary>The address a player's PC reaches this server at (XeniaApiServer.ReachedAt); null: this PC's own.</summary>
+        public Func<string, System.Net.IPAddress> ReachedAt;
 
         /// <summary>First message on the game port: the key handed out at login names the account.</summary>
         void GameAuth(Session s, byte[] p)
+        {
+            string signing;
+            lock (authed) authed.TryGetValue(KeyAuthRequest.AuthKey(p), out signing);
+            if (signing == null || s.InGame) { GameAuthNow(s, p); return; }
+            lock (SignInGate(signing)) { EndOlderSessions(s, signing); GameAuthNow(s, p); }
+        }
+
+        void GameAuthNow(Session s, byte[] p)
         {
             string xuid;
             uint key = KeyAuthRequest.AuthKey(p);
@@ -682,7 +761,7 @@ namespace PsuServer.Servers
                 Log.QuietHere = true;
             }
             storage.PlayingFrom(xuid, s.Conn.Remote.Address.ToString());
-            s.Account = storage.LoadAccount(xuid);
+            lock (storage.RoomGate(xuid)) { s.Account = storage.LoadAccount(xuid, playing: true); Lobby.OwnerCameIn(storage, s.Account); s.InGame = true; }      // whoever stands in their room now gets this account as its owner (added 2026-12-25)
             s.Gid = KeyAuthRequest.AuthGid(p);
             string signedIn = sim ? null : GamertagFrom?.Invoke(s.Conn.Remote.Address.ToString());      // the Xbox Live name this address signed in with (the Player Account Manager lists it)
             s.Account.Gamertag = !string.IsNullOrEmpty(signedIn) ? signedIn : s.Account.Gamertag.Length > 0 ? s.Account.Gamertag : xuid;
@@ -727,7 +806,7 @@ namespace PsuServer.Servers
             var block = CharacterCreate.Character(p);
             string name = R.Utf16(block, 0, NameBytes);
             s.Account.Characters.RemoveAll(c => c.Slot == slot);
-            var c = new Character { Slot = slot, Name = name, Block = Convert.ToBase64String(block) };
+            var c = new Character { Slot = slot, Name = name, Block = Convert.ToBase64String(block), MagKey = Storage.NewMagKey(s.Xuid, slot) };
             var chosen = Zones.ClassPicks.FirstOrDefault(p0 => p0.FirstPick && p0.Job == block[BagFile.JobAt]);      // the creation menu's class row (game_patch class-*) sets the job byte
             var given = chosen != null ? BagFile.PickClass(c, storage.ClassStart(chosen)) : null;
             if (chosen == null && Zones.ClassPicks.Length > 0)
@@ -801,8 +880,9 @@ namespace PsuServer.Servers
             // A mission or a removed map is never resumed; the Colony is the safe fallback.
             var previous = p.Length == CharacterSelect.Size && p[49] != 0;
             var saved = LastField(c);
-            s.Going = previous ? (saved ?? ColonyMap) : RoomMap;
-            if (!previous) c.Spots.Remove(RoomMap.Id);
+            s.RoomOwner = null;
+            s.Going = previous ? (saved ?? ColonyMap) : RoomOf(c);      // which of its rooms is worked out again on entering
+            if (!previous) c.Spots.Remove(s.Going.Id);
             c.Map = "";
             Log.Info(s.Conn.Name + " selected \"" + c.Name + "\" (slot " + slot + ")");
             SendCharacter(s);
@@ -932,6 +1012,21 @@ namespace PsuServer.Servers
         static bool IsSim(string xuid) => Storage.IsSim(xuid);
         static Zones.Map ColonyMap { get { return Zones.Maps.First(m => m.Kind != RoomKind); } }
         static Zones.Map RoomMap { get { return Zones.Maps.First(m => m.Kind == RoomKind); } }
+        /// <summary>
+        /// A character's room as it is now (added 2026-12-25): the beta's room; after the room upgrade ticket the AOTI room, and while their shop is open the
+        /// same with the shop in front. The AOTI maps are the add-on's: where the host doesn't have them, or this player's game never finished loading one
+        /// (who: Character.RoomLoads), it is the beta's own pair of the same rooms (maps 100 and 200), so nobody is kept out of the game by a missing map.
+        /// </summary>
+        internal static Zones.Map RoomOf(Character owner, Character who = null)
+        {
+            if (owner == null || !owner.RoomAoti) return RoomMap;
+            Zones.Map aoti = (who ?? owner).RoomLoads < Lobby.RoomTries ? RoomNamed(owner.RoomShop ? Lobby.AotiShopId : Lobby.AotiRoomId) : null;
+            return aoti ?? (owner.RoomShop ? RoomNamed(Lobby.ShopRoomId) : null) ?? RoomMap;
+        }
+        internal static bool HasAotiRooms => RoomNamed(Lobby.AotiRoomId) != null && RoomNamed(Lobby.AotiShopId) != null;
+        static Zones.Map RoomNamed(string id) => Zones.Maps.FirstOrDefault(m => m.Id == id && CustomModelMaps.HasRow(m.File, Lobby.ExitRow));
+        /// <summary>The copy of a place this player goes to; a room: its owner's (added 2026-12-25).</summary>
+        Lobby CopyFor(Session s, Zones.Map map) => CopyOf(map, map.Kind == RoomKind ? s.RoomOwner ?? s.Character : s.Character, who: s);
         static Zones.Map Clad6Map { get { return Zones.Maps.FirstOrDefault(m => m.Id == Clad6Id && ImportedMissions.MapInGame(m.File)); } }      // only when its map copy is in the game, as SendFloors checks (added 2026-12-22)
         static Zones.Map TerminalMap { get { return Zones.Maps.FirstOrDefault(m => m.Id == TerminalId); } }
 
@@ -939,21 +1034,14 @@ namespace PsuServer.Servers
         void EnterLobby(Session s)
         {
             if (s.Character == null) return;
-            if (s.Character.RoomId == 0) s.Character.RoomId = RoomNumber(s.Xuid, s.Slot);
+            s.Character.RoomId = storage.RoomIdFor(s.Xuid, s.Slot, s.Character.RoomId);      // theirs alone (RoomVisits.cs)
+            if (s.RoomOwner != null) s.RoomOwner = storage.RoomHostOf(Lobby.RoomGid(s.RoomOwner)).Owner ?? s.RoomOwner;      // the owner may have come into the game on the way here (added 2026-12-25)
             var map = s.Going ?? Zones.Maps.FirstOrDefault(m => m.Id == s.Character.Map && m.Kind != ZoneFiles.MissionKind) ?? ColonyMap;
             s.Going = null;
-            s.Lobby = CopyOf(map, s.Character, who: s);
+            if (map.Kind == RoomKind) map = RoomOf(s.RoomOwner ?? s.Character, s.Character); else s.RoomOwner = null;      // the room as it is now: bought up or not (added 2026-12-25)
+            s.Lobby = CopyFor(s, map);
             s.Lobby.Enter(s);
             Melty.Pass(map.Kind == RoomKind ? "entered-room" : "entered-lobby");
-        }
-
-        /// <summary>A number that stays this character's: their room's id in the database.</summary>
-        static long RoomNumber(string xuid, int slot)
-        {
-            const uint offset = 2166136261, prime = 16777619;
-            uint h = offset;
-            foreach (char ch in xuid + ":" + slot) h = (h ^ ch) * prime;
-            return h;
         }
 
         /// <summary>
@@ -1045,7 +1133,7 @@ namespace PsuServer.Servers
             }
             if (uni == Clad6Uni && Clad6Map != null) { s.Character.Spots.Remove(Clad6Id); Travel(s, Clad6Map); return; }
             if (uni == TerminalUni && TerminalMap != null) { s.Character.Spots.Remove(TerminalId); Travel(s, TerminalMap); return; }      // at its own arrival point (added 2026-12-21)      // always at Clad 6's own arrival point (added 2026-12-20)
-            Travel(s, uni == RoomUni ? RoomMap : ColonyMap);
+            Travel(s, uni == RoomUni ? RoomOf(s.Character) : ColonyMap);
         }
 
         /// <summary>
@@ -1156,10 +1244,14 @@ namespace PsuServer.Servers
         }
 
         /// <summary>Takes a player to a place. Through an exit they arrive at its far end, and the top of the stairs is not kept as a spot to come back to.</summary>
-        void Travel(Session s, Zones.Map to, Zones.Exit through = null)
+        void Travel(Session s, Zones.Map to, Zones.Exit through = null, Character room = null)
         {
             s.Going = to;
+            s.RoomDue = to.Kind == RoomKind && s.Lobby.Map.Kind == RoomKind;
             s.Lobby.Leave(s, noticeMs: through != null ? Zones.ExitLeaveNoticeMs : 0);      // through an exit: the others see the walk finish first (exits.json leave_notice_ms)
+            var was = s.RoomOwner;      // changed only now: Leave keeps the spot in somebody else's room apart (added 2026-12-25)
+            s.RoomOwner = to.Kind == RoomKind ? room : null;      // whose room (null: their own; added 2026-12-25)
+            Lobby.ArriveInRoom(s, to, was);
             if (through != null)
             {
                 s.Character.Spots.Remove(through.Place);
@@ -1171,6 +1263,20 @@ namespace PsuServer.Servers
             s.Conn.Send(UniChange.Build(s.Gid, s.Gid));
             s.BagHeld = false;              // the trip makes a new player with an empty bag
             SendCharacter(s);
+        }
+
+        /// <summary>
+        /// Go to a room (C2S 1304: +0x2C whose, +0x30 which of their characters, +0x34 the lock's number + 1). The game sends its own room's owner after a
+        /// remodeling ticket (S2C 130E kind 0x10 -> 82362D08), and from a visitor's 'Return to your room': the player goes to their own room, as it is now.
+        /// Another's room: who it is is worked out by the place (Lobby.RoomHost); not possible: S2C 1326 (added 2026-12-25).
+        /// </summary>
+        void RoomAsked(Session s, byte[] p)
+        {
+            if (s.Lobby == null || s.Character == null) return;
+            uint gid = PhoneGo.Gid(p);
+            if (gid == s.Gid) { Travel(s, RoomOf(s.Character)); return; }
+            var host = s.Lobby.RoomHost(s, gid, PhoneGo.Slot(p), PhoneGo.Password(p));
+            if (host != null) Travel(s, RoomOf(host, s.Character), room: host == s.Character ? null : host);
         }
 
         /// <summary>
@@ -1199,8 +1305,8 @@ namespace PsuServer.Servers
             var c = s.Character;
             var here = s.Lobby.Map;
             Log.Info(s.Conn.Name + " reloads " + here.Name + " for a fresh bag");
-            c.Spots[here.Id] = new Spot { X = c.X, Y = c.Y, Z = c.Z, Dir = c.Dir };
-            Travel(s, here);
+            c.Spots[Lobby.SpotKey(s, here)] = new Spot { X = c.X, Y = c.Y, Z = c.Z, Dir = c.Dir };
+            Travel(s, here, room: s.RoomOwner);
         }
 
         /// <summary>/colony and /room: the same trip as a cube, for a player who can't reach one.</summary>
@@ -1211,9 +1317,15 @@ namespace PsuServer.Servers
                 ListSpawns(s);
                 return true;
             }
+            if (text == "/aotiroom" && s.Character != null)      // the AOTI room again, for a player whose game couldn't load it before (added 2026-12-25)
+            {
+                s.Character.RoomLoads = 0;
+                Lobby.Say(s, "Your Room uses the AOTI room's map again from your next visit.");
+                return true;
+            }
             uint uni = text == "/colony" ? ColonyUni : text == "/room" ? RoomUni : 0;
             if (uni == 0) return false;
-            if (s.Lobby.Map == (uni == RoomUni ? RoomMap : ColonyMap)) return true;
+            if (s.RoomOwner == null && s.Lobby.Map == (uni == RoomUni ? RoomOf(s.Character) : ColonyMap)) return true;
             ChangePlace(s, uni);
             return true;
         }
@@ -1246,7 +1358,7 @@ namespace PsuServer.Servers
             s.Lobby = null;
             var c = s.Character;
             if (s.Door != null) { c.X = s.Door.BackX; c.Y = s.Door.BackY; c.Z = s.Door.BackZ; c.Dir = s.Door.BackDir; }
-            if (s.Door != null) c.Spots[s.CameFrom.Id] = new Spot { X = c.X, Y = c.Y, Z = c.Z, Dir = c.Dir };
+            if (s.Door != null) c.Spots[Lobby.SpotKey(s, s.CameFrom)] = new Spot { X = c.X, Y = c.Y, Z = c.Z, Dir = c.Dir };
             s.Lid = 0;
             // no new bag here: the counter keeps the game's player and its bag (2026-11-10/11 logs: the counter's re-equip came from slot 02 and
             // slot 06, the city's copy and the counter's; 0.6.93 sent it again here and every mission began with a second copy)
@@ -1318,7 +1430,9 @@ namespace PsuServer.Servers
         }
 
         /// <summary>The counter's list comes from the database every time, so a change there shows the next time someone opens it.</summary>
-        List<Counters.Mission> MissionsAt(Session s)
+        List<Counters.Mission> MissionsAt(Session s) => WithDiscs(s, InfinityRanks.Shown(MissionsHere(s)));       // Clad 6's (Infinity) missions with the PSP's own ranks (added 2026-12-25)
+
+        List<Counters.Mission> MissionsHere(Session s)
         {
             // a mission set to this very counter shows here too, whatever else it lists (the Level Editor's counter picker offers them all; added 2026-12-23)
             List<Counters.Mission> WithOwn(List<Counters.Mission> list)
@@ -1328,6 +1442,7 @@ namespace PsuServer.Servers
                 return list;
             }
             if (s.Counter.List == "classes") return ClassMissions(s.Counter);
+            if (s.Counter.List == "codes") return CodeMissions(s);       // Mission Discs (added 2026-12-25)
             if (s.Counter.List == "dressing") return new List<Counters.Mission>();       // the dressing room (added 2026-12-20)
             if (s.Counter.List == "guardians") return GuardianMissions(s.Counter, s.CounterSection);
             if (s.Counter.Missions.Length > 0)       // a field lobby's counter lists the missions set there, from any city (counters.json missions; added 2026-12-23)
@@ -1564,7 +1679,7 @@ namespace PsuServer.Servers
             c.Map = s.CameFrom.Id;
             s.Counter = null;
             if (s.Mission != null) { DropUnvisited(s.Instance, s); s.Mission = null; s.Instance = ""; }      // left before going in: a member is given the mission again at the next counter
-            s.Lobby = CopyOf(s.CameFrom, c, who: s);
+            s.Lobby = CopyFor(s, s.CameFrom);
             if (s.ClassPicked || s.Dressed)         // Dressed: new clothes from a dressing room (added 2026-12-20)
             {
                 s.Dressed = false;
@@ -1580,6 +1695,7 @@ namespace PsuServer.Servers
         {
             uint quest = MissionStartRequest.Quest(p);
             if (s.Counter?.List == "classes") { PickClass(s, quest); return; }
+            if (s.Counter?.List == "codes") { CodePicked(s, quest); return; }
             if (s.Counter?.List == "guardians" && Counters.Guardians.Any(g => (uint)g.Quest == quest)) { SayLesson(s, quest); return; }
             var leader = LeaderInMission(s);
             if (leader != null && s.Counter != null)
@@ -1588,7 +1704,7 @@ namespace PsuServer.Servers
                 s.Conn.Send(MissionStartReply.Build(s.Lid, s.Gid, 0));
                 return;
             }
-            var m = s.Counter == null ? null : MissionsAt(s).FirstOrDefault(x => (uint)x.Quest == quest);
+            var m = s.Counter == null ? null : Picked(s, quest);
             if (m != null && s.Held != null && s.Held.Mission.Quest == m.Quest && BlocksOf(s.Held.Instance).Count > 0)
             {
                 var held = s.Held;      // the mission they went back to the lobby from when down: the same run, every block as they left it
@@ -1762,7 +1878,10 @@ namespace PsuServer.Servers
             s.Lobby.Leave(s);
             s.Lobby = null;
             storage.Save(s.Account);
-            if (s.Character.RoomId == 0) s.Character.RoomId = RoomNumber(s.Xuid, s.Slot);
+            s.RoomOwner = null;
+            s.Going = to;
+            if (to.Kind == RoomKind) { EnterLobby(s); return true; }      // their own room as it is now, upgraded or with its shop open (added 2026-12-25)
+            s.Going = null;
             s.Lobby = CopyOf(to, s.Character, who: s);
             s.Lobby.Enter(s);
             Melty.Pass(to.Kind == RoomKind ? "entered-room" : "entered-lobby");
@@ -1851,8 +1970,9 @@ namespace PsuServer.Servers
         void SendRoomStorage(Session s)
         {
             if (s.Lobby == null || s.Lobby.Map.Kind != RoomKind) return;
+            s.Lobby.RoomLoaded(s);
             s.Lobby.SendStorage(s);
-            if (s.Notice.Length > 0) { Lobby.Say(s, s.Notice); s.Notice = ""; }
+            if (s.Notice.Length > 0) { foreach (var line in Lobby.InLines(s.Notice)) Lobby.Say(s, line); s.Notice = ""; }
         }
 
         void SaveMag(Session s, Action<Character> change)
