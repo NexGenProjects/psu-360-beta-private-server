@@ -475,7 +475,7 @@ for k in ('server-fills', 'server-holds', 'starter-palette'):
         problems.append('palette_watch / ' + k + ': 0 (only players put things on) or 1')
 if twv.get('any_place') not in (0, 1):
     problems.append('type_window / any_place: 1 (every place the game opens the window) or 0 (only with a type-window talk)')
-for key in ('syscall', 'syscall_table', 'opener', 'pad_on', 'close_hook', 'close_hook_word', 'code_address', 'flag_address', 'rows'):
+for key in ('syscall', 'syscall_table', 'opener', 'window_address', 'state_at', 'asker', 'pad_off', 'pad_on', 'close_hook', 'close_hook_word', 'code_address', 'flag_address', 'rows'):
     if key not in twv or twv[key] in ('', None):
         problems.append('type_window / %s: missing' % key)
 if not any(r['job'] < twv.get('rows', 0) for r in picks['rows']) or any(r['job'] >= twv.get('rows', 0) for r in picks['rows']):

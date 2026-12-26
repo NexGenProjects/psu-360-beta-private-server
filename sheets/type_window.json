@@ -22,9 +22,27 @@
   },
   {
    "id": "opener",
-   "value": "0x823878F0",
-   "meaning": "Makes the type change window in mode 1 (the menu's way) and returns its window, or -1",
-   "source": "823878F0: TJobChangeCounter 0x808 bytes, 823874E0(.., 1), kept in 8290E8C4; 82279F98 (callback 125) calls it, then 8227FAD0(2)"
+   "value": "0x82387868",
+   "meaning": "Makes the type change window in mode 0 (the beta's own Type Counter's way) and returns its window, or -1",
+   "source": "82387868: TJobChangeCounter 0x808 bytes, 823874E0(.., 0), kept in 8290E8C4; 82120850 (TObjColliJobCounter) holds the controls and calls it. Mode 0 loads xf_shop_window.nbl for the messages (82358500, +0x70), marks the menus busy (8227FAD0(1), undone at its end) and shows its name and the Meseta. Until 2026-12-25 823878F0, mode 1, which the beta opens only from inside its main menu (82279F98): no messages (+0x70 stays 0, 8227DBE8 shows nothing) and the main menu's end closes it (82386F68)"
+  },
+  {
+   "id": "window_address",
+   "value": "0x8290E8C4",
+   "meaning": "Where the game keeps the window while it is up (0: none). The open code leaves a window that is up alone",
+   "source": "823878F0, 82387868 and the destructor 823871A0"
+  },
+  {
+   "id": "state_at",
+   "value": "0x28C",
+   "meaning": "The window's step: 1 = it has asked and waits for the two lists",
+   "source": "82387268"
+  },
+  {
+   "id": "asker",
+   "value": "0x82386F80",
+   "meaning": "Asks the server for the lists (0110 kind 2), as the window's own first step does when it doesn't refuse",
+   "source": "82387268 step 0: a player in a party is refused in mode 0 (82386FE8, message 0xA4); the open code asks itself, so party members can change type as before"
   },
   {
    "id": "pad_off",

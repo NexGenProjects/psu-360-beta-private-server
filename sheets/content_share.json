@@ -59,6 +59,14 @@
    "source": "creator 2026-12-06: 'make it where the player that loads in asks the server if theres an update from the server and if there missing content ... it will pull that info'"
   },
   {
+   "id": "partner-brains",
+   "place": "DATA",
+   "file": "ga_apc_param.nbl",
+   "value": 1,
+   "meaning": "the computer partners' behaviour settings (AOTI's own): each player's game runs its own partners, so a joiner without it keeps the demo's",
+   "source": "0.6.431 (2026-12-25): a joiner's partner walked beside them and never swung; the host's has had this file since 0.6.404"
+  },
+  {
    "id": "player-moves",
    "place": "DATA",
    "file": "xf_PlyMotActDat.afs",

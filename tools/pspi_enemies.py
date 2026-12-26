@@ -323,7 +323,7 @@ def model(s, name, flags=0):
         region += b''.join(keep)
         at_l = len(o.b); o.b += struct.pack('>%dH' % len(strips), *strips); o.align(4)
         at_i = len(o.b); o.b += struct.pack('>%dH' % len(idx), *idx); o.align(4)
-        pinfo.append(len(o.b)); o.u(0x4810, len(idx), len(strips)); o.p(at_l); o.p(at_i); o.u(0)
+        pinfo.append(len(o.b)); o.u(0x4810, len(idx), len(strips)); o.p(at_l); o.p(at_i); o.u(0, 0, 0)      # eight words: the game keeps its index buffer in the sixth and sets a mark (0x10) in the seventh (825C66E4)
     o.align(); at_v = len(o.b)
     for at in vinfo: o.u(1); o.p(at)
     at_p = len(o.b)
@@ -479,6 +479,14 @@ def unpack(d):
         for x in at: struct.pack_into('>I', b, x, struct.unpack_from('>I', b, x)[0] - f['pos'])
         r.append((f['ident'], f['name'], bytes(b), at, f['sub']))
     return r, a['key']
+
+
+def replace_in(d, new):
+    """The archive d with other bytes for some of its files: new = {name: (bytes, places)}. Everything else, the pictures included, stays byte for byte (added 2026-12-25)."""
+    files, key = unpack(d); n, _, _, c, p = struct.unpack_from('>5I', d, 8); page = lambda x: up(x, 0x800); tail = d[page(n) + page(c) + page(p):]
+    if set(new) - {f[1] for f in files}: raise SystemExit('not in the archive: %s' % (set(new) - {f[1] for f in files}))
+    b = bytearray(pack([entry(f[1], *new[f[1]]) if f[1] in new else f for f in files], [], key)); b[0x20:0x30] = d[0x20:0x30]
+    return bytes(b) + tail
 
 
 def new_name(n): return re.sub(r'\.u(n[a-z])$', r'.y\1', n)

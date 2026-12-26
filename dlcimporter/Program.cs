@@ -56,6 +56,7 @@ namespace NpcViewer
             string only = null;
             int oi = Array.IndexOf(args, "--only");
             if (oi >= 0 && oi + 1 < args.Length) { only = args[oi + 1]; pos.Remove(only); }
+            foreach (var k in new[] { "--folder", "--keep" }) { int i = Array.IndexOf(args, k); if (i >= 0 && i + 1 < args.Length) pos.Remove(args[i + 1]); }      // MapEffects.cs
             bool dry = args.Contains("--dry");
             if (pos.Count > 0 && pos[0] == "list")
             {
@@ -86,6 +87,22 @@ namespace NpcViewer
             if (args.Contains("--map-objects"))     // only the PSP maps' own objects into them (MapObjects.cs), added 2026-12-25
             {
                 Console.WriteLine(new JavaScriptSerializer().Serialize(sheet.TryGetValue("map_objects", out var moo) ? MapObjects.Run(data, (Dictionary<string, object>)moo, dry, (string)src["out"]) : null));
+                Pause(args);
+                return 0;
+            }
+            if (args.Contains("--effects"))         // only the PSP maps' particle files, turned in the finished maps (MapEffects.cs), added 2026-12-25
+            {
+                string After(string k) { int i = Array.IndexOf(args, k); return i >= 0 && i + 1 < args.Length ? args[i + 1] : null; }
+                var where = After("--folder") is string one ? new[] { one } : new[] { Path.Combine(data, "Scene"), Path.Combine(data, "Scene2"), Path.Combine(data, "Scene3") };
+                Console.WriteLine(new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.Serialize(Roll.FixEffects(where, After("--keep"), dry)));
+                Pause(args);
+                return 0;
+            }
+            if (args.Contains("--records"))         // only the index records of models made before 0.6.431, made whole in the finished maps (MapRecords.cs), added 2026-12-25
+            {
+                string After(string k) { int i = Array.IndexOf(args, k); return i >= 0 && i + 1 < args.Length ? args[i + 1] : null; }
+                var where = After("--folder") is string one ? new[] { one } : new[] { Path.Combine(data, "Scene"), Path.Combine(data, "Scene2"), Path.Combine(data, "Scene3") };
+                Console.WriteLine(new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.Serialize(Roll.FixRecords(where, After("--keep"), dry)));
                 Pause(args);
                 return 0;
             }
@@ -423,6 +440,10 @@ namespace NpcViewer
                 foreach (int i in g) { files[i] = Twins.Find(As360(files[i].Name)); twins.Add(i); }
                 Twins.GroupsTaken++;
             }
+            // particles the beta has no copy of (added 2026-12-25): until then they stayed little-endian, and breaking such a box froze the game (Particles.cs)
+            foreach (var f in files.Where(x => !x.BigEndian && x.Name.EndsWith(".dat", StringComparison.OrdinalIgnoreCase) && Particles.IsPsp(x.Bytes)))
+                try { f.Bytes = Particles.Convert(f.Bytes); f.BigEndian = true; Why("PSP particle file converted"); }
+                catch (Exception x) { Why("PSP particle file left as it was: " + x.Message); }
             foreach (var f in files.Where(x => !x.BigEndian && Twins.TakeKinds.Any(k => x.Name.EndsWith(k, StringComparison.OrdinalIgnoreCase))))
                 Why("PSP data file the beta has no copy of (left little-endian): " + f.Name);
             foreach (var f in files)

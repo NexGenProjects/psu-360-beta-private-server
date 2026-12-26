@@ -2433,7 +2433,7 @@ namespace PsuServer.Servers
                 if (magViews.TryGetValue(s, out view) && view.View.Character == mate.Character) others = view.ShownTo.Where(o => players.Contains(o)).ToList();
             }
             var reply = ItemActionReply.Build(s.Lid, s.Gid, who, mate.Lid, (byte)slot, action, (byte)(item.Code >> 24), 0, (uint)item.Id, action == ActEquip ? BagFile.EquipData((uint)item.Code) : new byte[BagFile.EquipBytes]);
-            s.Conn.Send(action == ActEquip ? RemoteEquipReply(reply, (uint)item.Code) : reply);
+            s.Conn.Send(reply);      // the short form: the owner's game runs the partner itself (RemoteEquipReply's note; 2026-12-25)
             if (others != null && action == ActEquip) foreach (var o in others) SendEquipped(view.View, o);
             Log.Info(s.Character.Name + "'s partner " + mate.Character.Name + (action == ActEquip ? " takes " : " puts away ") + item.Name);
             Melty.Pass("partner-weapon");
@@ -2680,6 +2680,10 @@ namespace PsuServer.Servers
         }
 
         // The remote handler copies the item code at +0x3C and reads visuals at +0x40.
+        // Only for a character another machine runs. The game tells the two forms apart by size (82218568: up to 0x4C bytes the equip data is at +0x3C, longer
+        // ones carry the code there and the data at +0x40), but 82236888 picks the reader by who runs the character (82233488), not by size: its own player and its
+        // computer partners go to 8223D3B0, which reads the data at +0x3C. A partner sent this long form got the code as data: the model number read 0x22, no such
+        // model, and 821C8518 falls back to the plain sword, saber or handgun while the moves follow the real weapon (seen in the running game, 2026-12-25).
         static byte[] RemoteEquipReply(byte[] reply, uint code)
         {
             Array.Resize(ref reply, 0x50);
@@ -3429,7 +3433,7 @@ namespace PsuServer.Servers
             s.Conn.Send(PartyMember.Build(s.Gid, t));
             s.Conn.Send(RemoteBag.Build(s.Lid, mate.Gid, s.Gid, (byte)mc.Items.Count, MagRows(mc, links)));
             var weapon = mc.Items[0];
-            s.Conn.Send(RemoteEquipReply(ItemActionReply.Build(s.Lid, s.Gid, mate.Gid, mate.Lid, 0, ActEquip, (byte)(weapon.Code >> 24), 0, (uint)weapon.Id, BagFile.EquipData((uint)weapon.Code)), (uint)weapon.Code));
+            s.Conn.Send(ItemActionReply.Build(s.Lid, s.Gid, mate.Gid, mate.Lid, 0, ActEquip, (byte)(weapon.Code >> 24), 0, (uint)weapon.Id, BagFile.EquipData((uint)weapon.Code)));      // the short form (2026-12-25)
             var technics = MagTechnics(s, mate.Gid, mc, links);
             if (technics != null && TechnicRoom(s, mate.Gid, TechnicOwner.OwnMag)) s.Conn.Send(technics);
             Log.Info(who.Name + " came into " + map.Name + " beside " + s.Character.Name + " (partner " + npc + ", object " + mate.Lid + ", seat " + seat + ", " + string.Join(", ", mc.Items.Select(i => i.Name)) + ")");
@@ -3879,7 +3883,7 @@ namespace PsuServer.Servers
                 var item = mc.Items[slot];
                 if (item.Type != BagFile.WeaponType || item.Equipped == 0) continue;
                 var reply = ItemActionReply.Build(owner.Lid, owner.Gid, mag.Gid, mag.Lid, (byte)slot, ActEquip, (byte)(item.Code >> 24), 0, (uint)item.Id, BagFile.EquipData((uint)item.Code));
-                owner.Conn.Send(RemoteEquipReply(reply, (uint)item.Code));
+                owner.Conn.Send(reply);      // the short form: the owner's game runs her (2026-12-25)
             }
             var technics = MagTechnics(owner, mag.Gid, mc, links);      // her technics' data, under her seat id (added 2026-12-22)
             if (technics != null && TechnicRoom(owner, mag.Gid, TechnicOwner.OwnMag)) owner.Conn.Send(technics);      // always a row: TechnicRows keeps one for her (added 2026-12-22)

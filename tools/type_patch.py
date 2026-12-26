@@ -1,13 +1,17 @@
 """Builds the type change window's game patch from sheets/type_window.json. Used by gen.py and preflight.py.
 
 The talk (TalkScript 'type-window') calls the script call in `syscall`, now pointing at `open` below, then gives its hold on the
-controls back as any talk does. `open` makes the game's own type change window (823878F0, mode 1, as the menu callback 82279F98
-does), takes a hold of its own (pad_off) and marks the flag byte; if the window can't be made it changes nothing. A game without this
+controls back as any talk does. `open` makes the game's own type change window (82387868, mode 0, as the beta's own Type Counter
+82120850 does; until 2026-12-25 mode 1, the main menu's, 823878F0), takes a hold of its own (pad_off) and marks the flag byte; if the
+window can't be made it changes nothing, and if one is up already it does nothing at all: the opener hands that one back, and a second
+hold would never be given back, for its end gives back one. Mode 0 loads the window's messages and marks the menus busy (8227FAD0);
+mode 1 did neither, so a refused pick said nothing. Mode 0's first step refuses a player in a party (82387268, 82386FE8); `open` does
+that step's other half itself (state 1 and the question, 82386F80), so a party member can still change type. A game without this
 patch runs a bare blr for the call, so nothing opens and nothing stays held (creator 2026-11-24: a friend's game without it hung). The window's
 destructor is redirected through `close`, which gives the controls back only when the flag says the talk opened it."""
 import struct
 
-SIZE = 0xF00                    # bytes free at code_address (827060C4 .. 82707000, rounded down)
+SIZE = 0x80                     # bytes free at code_address (type_window_code in patch_memory.py; the slot machine's code comes after it)
 
 
 def build(vals, labels):
@@ -31,16 +35,22 @@ def build(vals, labels):
     w.append(0x7D8802A6)                                        # mflr r12
     d(36, 12, 1, -8)                                            # stw r12,-8(r1)
     d(37, 1, 1, -0x60)                                          # stwu r1,-0x60(r1)
-    bl(int(vals['opener'], 16))                                 # the window, or -1
+    window = int(vals['window_address'], 16)
+    d(15, 11, 0, (window + 0x8000) >> 16)                       # lis r11,window@ha
+    d(32, 11, 11, window)                                       # lwz r11,window@l(r11)
+    d(11, 0, 11, 0)                                             # cmpwi r11,0
+    bc(4, 2, 'out')                                             # bne out: one is up (or on its way out), it has its hold
+    bl(int(vals['opener'], 16))                                 # the window, or -1; r11 = the window itself (823878E0, kept by 8263A5DC)
     d(11, 0, 3, -1)                                             # cmpwi r3,-1
-    bc(4, 2, 'opened')                                          # bne opened
-    bc(20, 0, 'out')                                            # no window: nothing held, nothing to do
-    labels['opened'] = at()
+    bc(12, 2, 'out')                                            # beq out: no window, nothing held
+    d(14, 10, 0, 1)                                             # li r10,1
+    d(36, 10, 11, int(vals['state_at'], 16))                    # stw r10,0x28C(r11): asked, waiting for the lists
+    d(15, 9, 0, (flag + 0x8000) >> 16)                          # lis r9,flag@ha
+    d(38, 10, 9, flag)                                          # stb r10,flag@l(r9)
+    w.append(0x7D635B78)                                        # mr r3,r11
+    bl(int(vals['asker'], 16))                                  # 0110 kind 2
     d(14, 3, 0, -1)                                             # li r3,-1
     bl(int(vals['pad_off'], 16))                                # the window holds the controls while it is up (the talk gives its own hold back)
-    flag_hi()
-    d(14, 10, 0, 1)                                             # li r10,1
-    d(38, 10, 11, flag)                                         # stb r10,flag@l(r11)
     labels['out'] = at()
     d(14, 3, 0, 1)                                              # li r3,1 (as pad_off and pad_on return)
     d(14, 1, 1, 0x60)                                           # addi r1,r1,0x60
@@ -51,9 +61,8 @@ def build(vals, labels):
     labels['close'] = at()                                      # r31 = the window, LR already saved by the destructor
     flag_hi()
     d(34, 10, 11, flag)                                         # lbz r10,flag@l(r11)
-    d(11, 0, 10, 0)                                             # cmpwi r10,0
-    bc(12, 2, 'keep')                                           # beq keep
-    d(14, 10, 0, 0)                                             # li r10,0
+    d(13, 10, 10, -1)                                           # addic. r10,r10,-1
+    bc(12, 0, 'keep')                                           # blt keep: not a talk's window
     d(38, 10, 11, flag)                                         # stb r10,flag@l(r11)
     d(14, 3, 0, -1)                                             # li r3,-1
     bl(int(vals['pad_on'], 16))                                 # the talk's hold on the controls ends with the window

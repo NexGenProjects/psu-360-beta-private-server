@@ -259,7 +259,7 @@ def shape(d, pos, ptrs, only=None):
         at_i = len(o.b)
         o.b += struct.pack('>%dH' % len(idx), *idx); o.align(4)
         pinfo.append(len(o.b))
-        o.u(0x4810, len(idx), len(strips)); o.p(at_l); o.p(at_i); o.u(0)
+        o.u(0x4810, len(idx), len(strips)); o.p(at_l); o.p(at_i); o.u(0, 0, 0)      # eight words: the game writes into the sixth and seventh while loading (825C6954)
     o.align()
     at_v = len(o.b)
     for at in vinfo: o.u(1); o.p(at)

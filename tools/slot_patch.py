@@ -17,7 +17,9 @@ PARTS = ['body', 'reel1', 'reel2', 'reel3', 'gadget'] + ['beam%d' % i for i in r
 BIT = {p: i for i, p in enumerate(PARTS)}
 OPS = {'open': 0, 'close': 1, 'pad': 2, 'lines': 3, 'win': 4, 'spin': 5, 'stops': 6, 'moving': 7, 'fever': 8}
 BASE = sum(1 << BIT[p] for p in ('body', 'reel1', 'reel2', 'reel3', 'gadget', 'neon', 'rates'))
-TIMER, MASK, WIN, FRAME, PAD, NODE, HELD, DEAF, REELS = 0, 4, 8, 12, 16, 20, 24, 28, 32      # the state; a reel: state, angle, speed, target, count
+TIMER, MASK, NODE, FRAME, PAD, WIN, HELD, DEAF, REELS = 0, 4, 8, 12, 16, 20, 24, 28, 32      # the state; a reel: state, angle, speed, target, count
+# The game's draw list takes the state for one of its objects and leaves it out while (u16 at +8) & 0x223 is set (822699CC): what lies at +8 has to stay under 0x10000. Until 0.6.430 WIN
+# lay there, and a win of three red 7s, blue 7s or frogs (prize1, prize2, prize6) stopped the machine for good (the user, 2026-12-25). The draw list's own number is always small.
 STATE_SIZE = REELS + 3 * 20
 EQ, NE, LT, GE, GT, LE = (12, 2), (4, 2), (12, 0), (4, 0), (12, 1), (4, 1)
 

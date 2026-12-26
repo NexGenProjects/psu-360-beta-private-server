@@ -57,6 +57,7 @@ namespace PsuServer.Generated
             ("item-text-f", "DATA", "ga_Text_F.nbl"),
             ("item-text-g", "DATA", "ga_Text_G.nbl"),
             ("weapon-models", "DATA", "xf_ItemWeaponAll.afs"),
+            ("partner-brains", "DATA", "ga_apc_param.nbl"),
             ("player-moves", "DATA", "xf_PlyMotActDat.afs"),
             ("clothes-pieces", "DATA", "xf_PlyDrawResParts.afs"),
             ("parts-list", "DATA", "ga_tbl.nbl"),

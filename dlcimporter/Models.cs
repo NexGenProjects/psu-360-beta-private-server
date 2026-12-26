@@ -223,7 +223,7 @@ namespace NpcViewer
                 for (int k = 0; k < verts.Count; k++) w.H(k);
                 w.Align(4);
                 pInfo[i] = w.Pos;
-                w.U(0x4810); w.I(verts.Count); w.I(strips.Count); w.P(lens); w.P(idx); w.U(0);
+                w.U(0x4810); w.I(verts.Count); w.I(strips.Count); w.P(lens); w.P(idx); w.U(0); w.U(0); w.U(0);      // eight words: the game writes its own into the sixth and seventh (825C6954)
             }
             w.Align();
             int vArray = w.Pos;
@@ -355,7 +355,7 @@ namespace NpcViewer
                     w.U(U(d, info)); w.U(U(d, info + 4)); w.I(stride); w.I(count); w.P(dataAt); w.I(nb); w.P(bonesAt);
                     for (int k = 0; k < 5; k++) w.U(U(d, info + 28 + 4 * k));
                 }
-                // primitive lists {0x4810, index count, strip count, strip lengths (u16), indices (u16), 0}
+                // primitive lists {0x4810, index count, strip count, strip lengths (u16), indices (u16), 0, 0, 0}: 0x20 bytes, the last three words are the game's own
                 for (int i = 0; i < nP; i++)
                 {
                     int info = (int)U(d, pP + 8 * i + 4);
@@ -364,7 +364,7 @@ namespace NpcViewer
                     int lens = w.Pos; w.Raw(d.Skip(pLen).Take(2 * nStrip).ToArray()); w.Align(4);
                     int idx = w.Pos; w.Raw(d.Skip(pIdx).Take(2 * nIdx).ToArray()); w.Align(4);
                     pInfo.Add(w.Pos);
-                    w.U(U(d, info)); w.I(nIdx); w.I(nStrip); w.P(lens); w.P(idx); w.U(U(d, info + 20));
+                    w.U(U(d, info)); w.I(nIdx); w.I(nStrip); w.P(lens); w.P(idx); w.U(0); w.U(0); w.U(0);
                 }
             }
             w.Align();
