@@ -2289,9 +2289,10 @@ def check_fg_names(items, imported, catalog):
             place = (GENERAL_TEXT, room_ticket.GROUP, room_ticket.number(x.code))
             if x.names and text_at(now, place, l) == x.names[l]:
                 placed.setdefault((lang_file(GENERAL_TEXT, l),) + place[1:], x.code)
-        for r in read_json(os.path.join(SHEETS, 'pspi_clothes.json'), {'rows': []})['rows']:      # added 2026-12-25: Portable 2 Infinity's outfits, checked by tools/pspi_clothes.py
-            k = ('ItemCostumeText_%s.bin' % l, 5, r['position'])
-            if r['install'] and text_at(now, ('ItemCostumeText_AE.bin',) + k[1:], l) == r['name']: placed.setdefault(k, 'pspi_clothes')
+        for f, group in (('pspi_clothes', 5), ('pspi_cast', 11)):      # added 2026-12-25: Portable 2 Infinity's outfits and CAST sets, checked by tools/pspi_clothes.py and pspi_cast.py
+            for r in read_json(os.path.join(SHEETS, f + '.json'), {'rows': []})['rows']:
+                k = ('ItemCostumeText_%s.bin' % l, group, r['position'])
+                if r['install'] and text_at(now, ('ItemCostumeText_AE.bin',) + k[1:], l) == r['name']: placed.setdefault(k, f)
         for f in f_now:
             if f.name not in own:
                 continue

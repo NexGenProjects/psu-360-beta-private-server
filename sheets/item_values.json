@@ -12370,6 +12370,279 @@
    "price": 10,
    "sell": 6,
    "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_clothes.py"
+  },
+  {
+   "id": "value-0a061a00",
+   "item": "0a061a00",
+   "price": 50000,
+   "sell": 34999,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a062600",
+   "item": "0a062600",
+   "price": 50000,
+   "sell": 34999,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a060b00",
+   "item": "0a060b00",
+   "price": 10,
+   "sell": 6,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a060c00",
+   "item": "0a060c00",
+   "price": 10,
+   "sell": 6,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a060e00",
+   "item": "0a060e00",
+   "price": 40000,
+   "sell": 27999,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a060f00",
+   "item": "0a060f00",
+   "price": 40000,
+   "sell": 27999,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a061000",
+   "item": "0a061000",
+   "price": 40000,
+   "sell": 27999,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a061100",
+   "item": "0a061100",
+   "price": 40000,
+   "sell": 27999,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a061200",
+   "item": "0a061200",
+   "price": 40000,
+   "sell": 27999,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a061300",
+   "item": "0a061300",
+   "price": 40000,
+   "sell": 27999,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a061400",
+   "item": "0a061400",
+   "price": 40000,
+   "sell": 27999,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a061500",
+   "item": "0a061500",
+   "price": 40000,
+   "sell": 27999,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a061600",
+   "item": "0a061600",
+   "price": 10,
+   "sell": 6,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a061700",
+   "item": "0a061700",
+   "price": 20000,
+   "sell": 13999,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a061800",
+   "item": "0a061800",
+   "price": 6000,
+   "sell": 4199,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a061900",
+   "item": "0a061900",
+   "price": 6000,
+   "sell": 4199,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a061b00",
+   "item": "0a061b00",
+   "price": 40000,
+   "sell": 27999,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a061d00",
+   "item": "0a061d00",
+   "price": 10,
+   "sell": 6,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a062000",
+   "item": "0a062000",
+   "price": 100000,
+   "sell": 69999,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a062400",
+   "item": "0a062400",
+   "price": 10,
+   "sell": 6,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a062c00",
+   "item": "0a062c00",
+   "price": 150000,
+   "sell": 104999,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a063600",
+   "item": "0a063600",
+   "price": 10,
+   "sell": 6,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a063900",
+   "item": "0a063900",
+   "price": 10,
+   "sell": 6,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a063b00",
+   "item": "0a063b00",
+   "price": 10,
+   "sell": 6,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a064100",
+   "item": "0a064100",
+   "price": 10,
+   "sell": 6,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a065700",
+   "item": "0a065700",
+   "price": 5000,
+   "sell": 3499,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a065800",
+   "item": "0a065800",
+   "price": 30000,
+   "sell": 20999,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a065900",
+   "item": "0a065900",
+   "price": 30000,
+   "sell": 20999,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a065b00",
+   "item": "0a065b00",
+   "price": 30000,
+   "sell": 20999,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a065c00",
+   "item": "0a065c00",
+   "price": 200000,
+   "sell": 139999,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a065e00",
+   "item": "0a065e00",
+   "price": 200000,
+   "sell": 139999,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a065f00",
+   "item": "0a065f00",
+   "price": 200000,
+   "sell": 139999,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a066200",
+   "item": "0a066200",
+   "price": 10,
+   "sell": 6,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a066300",
+   "item": "0a066300",
+   "price": 10,
+   "sell": 6,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a066400",
+   "item": "0a066400",
+   "price": 10,
+   "sell": 6,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a066500",
+   "item": "0a066500",
+   "price": 10,
+   "sell": 6,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a066600",
+   "item": "0a066600",
+   "price": 10,
+   "sell": 6,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a066700",
+   "item": "0a066700",
+   "price": 10,
+   "sell": 6,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
+  },
+  {
+   "id": "value-0a066d00",
+   "item": "0a066d00",
+   "price": 10,
+   "sell": 6,
+   "source": "Portable 2 Infinity's own price, the beta's sell rate for clothes (7000/10000); tools/pspi_cast.py"
   }
  ]
 }

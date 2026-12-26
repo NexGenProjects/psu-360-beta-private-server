@@ -63,6 +63,7 @@ namespace PsuServer.Servers
         public bool BagHeld;                // the game's player holds the bag's items: the last 0A06 built them on it (8222CC38). Another 0A0A+0A06 adds a whole second copy
                                             // (8224B360 appends to the 60-slot container), and only a trip (UniChange, Travel) empties it: not a counter, a block, or a mission's end
         public DateTime? BagDueAt;          // a disk was learned in a city: the reload for its fresh bag waits until this, so several disks in a row reload once (Lobby.BagSoon)
+        public LentTool Loan;               // a tool lent for the mission they are in: in the game's bag, never in the server's (LobbySeed.cs, added 2026-12-25)
         public bool BagStale;               // the server's bag changed while the game held one; it goes at the next new player
         public bool LoadAnswered = true;    // the game said its map loaded (0814/0815); a party member's game never does (822079B8), only 0808
         public string Instance = "";       // its row in the database
@@ -120,6 +121,7 @@ namespace PsuServer.Servers
             this.settings = settings;
             this.storage = storage;
             if (!login) Party.Changed = party => { if (party.Count > 1) storage.SaveParty(party.Id, party.Document("active")); };
+            if (!login) BagFile.Lent = Lobby.LentPlaces;      // added 2026-12-25
             if (!login) BagFile.TakenElsewhere = c => Lobby.IdsHeldBesides(c);      // item ids differ between everyone online (the game finds items by id)
             ZoneFiles.ShowSpawners = settings.DebugMarkers;
             Loot.SheetsDir = settings.SheetsDir;
@@ -1192,10 +1194,14 @@ namespace PsuServer.Servers
             int type = ObjectEvent.Type(p);
             Log.Info(s.Conn.Name + " object event: type " + type + " action " + ObjectEvent.Action(p) + (p.Length >= 0x44 ? " id " + BitConverter.ToString(p, 0x2C, 24).Replace("-", "") : ""));
             if (type == PadObject && ObjectEvent.Action(p) == 0) { TakePad(s); return; }
-            if (type == Lobby.TrapObject && s.Lobby != null && s.Lobby.TrapSays(s, p)) return;      // a trap sees someone or fires (added 2026-12-24)
+            if ((type == Lobby.TrapObject || type == Lobby.BurstObject) && s.Lobby != null && s.Lobby.TrapSays(s, type, p)) return;      // a trap sees someone, fires, goes off or is used up (added 2026-12-24)
+            if (type == Lobby.CheckpointObject && s.Lobby != null) { s.Lobby.CheckpointSays(s, p); return; }      // a checkpoint lights up (added 2026-12-25)
+            if ((type == Lobby.SeedCore || type == Lobby.SeedFlower) && s.Lobby != null) { s.Lobby.SeedSays(s, type, p); return; }      // a SEED core seen through goggles (added 2026-12-25)
+            if (type == Lobby.HealPad && s.Lobby != null) { s.Lobby.HealPadSays(s, p); return; }      // a healing pad (added 2026-12-25)
             if (type == Lobby.SeatObject && s.Lobby != null) { s.Lobby.SeatSays(s, p); return; }      // sitting down and standing up (added 2026-12-24)
             if (type == TransporterObject && s.Lobby != null) { s.Lobby.Transporter(s, p); return; }      // the party teleporter (added 2026-12-12)
-            if (s.Lobby != null && (ObjectEvent.Action(p) == Lobby.ObjectUsed || ObjectEvent.Action(p) == Lobby.ObjectLeft) && s.Lobby.PlayObjectUsed(s, type, ObjectEvent.Action(p) == Lobby.ObjectLeft)) return;      // a block play's own objects (added 2026-12-23)
+            if (s.Lobby != null && (ObjectEvent.Action(p) == Lobby.ObjectUsed || ObjectEvent.Action(p) == Lobby.ObjectLeft) && s.Lobby.PlayObjectUsed(s, type, ObjectEvent.Action(p) == Lobby.ObjectLeft, p)) return;      // a block play's own objects (added 2026-12-23)
+            if (s.Lobby != null && s.Lobby.PlayObjectSays(s, type, p)) return;      // a key or terminal used up, a spot seen through goggles (added 2026-12-25)
             if (type == 22 && s.Lobby != null && (ObjectEvent.Action(p) == Lobby.TerminalAsks || ObjectEvent.Action(p) == Lobby.TerminalUsed)) { s.Lobby.TerminalSays(s, ObjectEvent.Action(p)); return; }
             if (type != KeyObject || s.Lobby == null) return;
             s.Lobby.TakeNearestKey(s);
@@ -1957,6 +1963,7 @@ namespace PsuServer.Servers
             if (s.Lobby == null || c == null) return;
             var pad = Zones.Teleporters.Where(t => t.Place == s.Lobby.Map.Id).OrderBy(t => Square(t.X - c.X) + Square(t.Z - c.Z)).FirstOrDefault();
             if (pad == null || !pad.Warp) return;      // a pad to look at, on a block door
+            if (!s.Lobby.PadOpen(pad.Id)) { Log.Info(s.Conn.Name + " stepped on warp pad " + pad.Id + ", which doesn't work yet"); return; }      // added 2026-12-25
             var m = s.Lobby.Map;
             Log.Info(s.Conn.Name + " took warp pad " + pad.Id + " to " + (int)pad.ToX + " " + (int)pad.ToY + " " + (int)pad.ToZ);
             s.Conn.Send(WarpTo.Build(s.Gid, s.Gid, s.Gid, s.Lid, (ushort)(pad.ToDir * 182.0416f),      // the game finds the player by gid and seat (822366B0)
@@ -1992,9 +1999,10 @@ namespace PsuServer.Servers
         {
             s.LoadAnswered = true;
             SendBagIds(s);
-            if (!mission) return;
+            if (!mission) { s.Lobby?.LoanCheck(s); return; }      // a lent tool goes back (added 2026-12-25)
             s.Leaving = false;
             s.Lobby?.SendState(s);
+            s.Lobby?.LoanCheck(s);
         }
 
         /// <summary>Whether the game treats a place as a mission block (0814) rather than a lobby (0815): a mission place with creatures or boxes.
@@ -2013,7 +2021,7 @@ namespace PsuServer.Servers
         void SavePalette(Session s, byte[] p)
         {
             if (s.Character == null) return;
-            BagFile.SetPalette(s.Character, PaletteSet.Right(p), PaletteSet.Left(p), PaletteSet.Items(p));
+            BagFile.SetPalette(s.Character, PaletteSet.Right(p), PaletteSet.Left(p), Lobby.WithoutLent(s.Character, PaletteSet.Items(p)));
             int row = BagFile.HoldPaletteRow(s.Character);
             storage.Save(s.Account);
             var hands = string.Join(" + ", s.Character.Items.Where(i => i.Equipped != 0 && i.Type == BagFile.WeaponType).Select(i => i.Name));

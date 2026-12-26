@@ -9,6 +9,8 @@ What differs, read from the 162 pieces both games have:
  - materials: PSP one layer -> beta type 0x11; PSP two layers -> beta type 0x13, three steps: {atlas, atlas, extra picture} for the only or the second kind of
    extra picture (400C0103:0 400C0106:0 40xx0205:1), {atlas, extra, extra} for marks when the piece has both kinds (400C0103:0 40xx020A:2 40xx0206:2).
    PSP picture 1 (marks, drawn over) is the beta's 2 when the piece also has PSP picture 2 (lines taken off the colour), which is the beta's 1.
+ - CAST parts are the same but for: tops (body), bottoms (legs) and 'shoes' (arms) have eight colours, _res_01.._08, and the marks are _res_09; their pictures are 128 x 192,
+   128 x 192 and 256 x 64; colours 128-159 and 160-191 are the same in all eight.
  - glowing parts without normals: the head word's second bit is the beta's material flag 4 (no light), as in the game's own whole bodies (f_bind_97500); those have normals all the same, so they get their triangles'.
  - pictures: the PSP's are half the size each way, the same 256 colours in the same places: 0-63 bottoms, 64-127 tops, 128-191 skin (the character's own skin
    colour goes there), 192-255 shoes; whole outfits use them all. So a picture is enlarged with its own colours only, skin with skin and cloth with cloth."""
@@ -154,18 +156,30 @@ def material(o, m, both):
 def lists(d, pos, ptrs): s = Psp(d, pos, ptrs); return s.i(s.i(8) + 24)
 
 
-def shared(d, pos, ptrs):
-    """[lists of the top, of the bottoms, of the shoes] for an outfit the disc keeps whole in its top (its later ones do), bottoms and shoes being empty: the beta has no
-    empty piece and none this large, so each list goes to the piece of the height it is at; the three are only ever worn together."""
+LARGEST = 256000      # a piece unpacked: the game's own largest player file has 258,336 bytes (f_bind_90700)
+
+
+def shared(d, pos, ptrs, pictures=None):
+    """[lists of the top, of the bottoms, of the shoes] for an outfit the disc keeps whole in one piece (its later ones do: clothes in the top,
+    CAST sets in the arms), the other two being empty: the beta has no
+    empty piece and none this large, so each list goes to the piece of the height it is at; the three are only ever worn together, on one picture.
+    pictures: the bytes of each piece's pictures; then a piece that would grow past LARGEST gives its lowest lists to the piece with the most room."""
     s = Psp(d, pos, ptrs); root = s.i(8); mid = []
     for k in range(s.i(root + 24)):
         p = vertices(s, s.i(s.i(root + 28) + 8 * k + 4))[0]
         mid.append((p[:, 1].min() + p[:, 1].max()) / 2)
     out = [[k for k, y in enumerate(mid) if y >= 8.2], [k for k, y in enumerate(mid) if 2.3 <= y < 8.2], [k for k, y in enumerate(mid) if y < 2.3]]
-    for a, b in ((2, 1), (1, 2), (1, 0), (0, 1)):                      # nothing there: the nearest list of the piece beside it
-        if not out[a] and len(out[b]) > 1:
+    for a, b in ((2, 1), (1, 2), (1, 0), (0, 1), (1, 0), (2, 1)):      # nothing there: the nearest list of the piece beside it (the last two: from the top through the bottoms)
+        if (not out[a] or a == 1 and len(out[1]) == 1 and not out[2]) and len(out[b]) > 1:
             k = (min if a > b else max)(out[b], key=lambda k: mid[k]); out[b].remove(k); out[a].append(k)
     if not all(out): raise ValueError('an outfit in one piece that cannot be shared out')
+    if pictures:
+        room = lambda k: LARGEST - pictures[k] - len(shape(d, pos, ptrs, out[k])[0])
+        while min(map(room, range(3))) < 0:
+            a = min(range(3), key=room); b = max(range(3), key=room); k = min(out[a], key=lambda k: mid[k])
+            out[a].remove(k); out[b].append(k)
+            if room(b) < 0 or not out[a]: raise ValueError('an outfit too large for three pieces')
+        out = [sorted(x) for x in out]
     return out
 
 
@@ -299,9 +313,9 @@ def ripp(p):
     return head, pal, ix.reshape(h, w), bits, kind
 
 
-def twice(pal, ix, skin):
-    """The picture twice as large each way: colours blended between neighbours of the same kind (skin or cloth), then the nearest of the picture's own colours
-    of that kind."""
+def twice(pal, ix, kinds):
+    """The picture twice as large each way: colours blended between neighbours of the same kind (kinds: a colour number -> cloth 0, skin ...), then the nearest of the
+    picture's own colours of that kind."""
     h, w = ix.shape
     c = pal.astype(float)
     y = (np.arange(2 * h) + .5) / 2 - .5
@@ -309,13 +323,13 @@ def twice(pal, ix, skin):
     y0, x0 = np.floor(y).astype(int), np.floor(x).astype(int)
     fy, fx = y - y0, x - x0
     near = ix[np.repeat(np.arange(h), 2)][:, np.repeat(np.arange(w), 2)]
-    kind = (near >> 6 == 2) if skin else np.zeros(near.shape, bool)
+    kind = kinds[near]
     acc, tot = np.zeros((2 * h, 2 * w, 4)), np.zeros((2 * h, 2 * w))
     for dy in (0, 1):
         for dx in (0, 1):
             j = ix[np.clip(y0 + dy, 0, h - 1)][:, np.clip(x0 + dx, 0, w - 1)]
             q = (fy if dy else 1 - fy)[:, None] * (fx if dx else 1 - fx)[None]
-            q = q * (((j >> 6 == 2) if skin else np.zeros(j.shape, bool)) == kind) * (.02 + c[j][..., 3] / 255)
+            q = q * (kinds[j] == kind) * (.02 + c[j][..., 3] / 255)
             acc += c[j] * q[..., None]; tot += q
     want = acc / np.maximum(tot, 1e-9)[..., None]
     want[..., 3] = 0
@@ -327,8 +341,8 @@ def twice(pal, ix, skin):
     want[..., 3] = tot4
     out = np.zeros((2 * h, 2 * w), np.uint8)
     used = np.unique(ix)
-    for k in (False, True):
-        own = used[(used >> 6 == 2) == k] if skin else (used if not k else used[:0])
+    for k in np.unique(kinds[used]):
+        own = used[kinds[used] == k]
         at = np.nonzero(kind == k)
         if not len(at[0]): continue
         d = ((want[at][:, None, :] - c[own][None]) * np.array([1, 1, 1, 1.5])) ** 2
@@ -336,10 +350,13 @@ def twice(pal, ix, skin):
     return out
 
 
-def picture(p):
+def picture(p, cast=False):
     """PSPI's RIPP -> the beta's RIZN, twice the size each way"""
     head, pal, ix, bits, kind = ripp(p)
-    big = twice(pal, ix, bits == 8)
+    kinds = np.zeros(256, int)
+    if bits == 8 and cast: kinds[128:160], kinds[160:192] = 1, 2        # a CAST's: the same in all eight colours, a block for metal, one for skin
+    elif bits == 8: kinds[128:192] = 1
+    big = twice(pal, ix, kinds)
     h, w = big.shape
     data = big.tobytes() if bits == 8 else (big.reshape(-1, 2)[:, 0] << 4 | big.reshape(-1, 2)[:, 1]).astype(np.uint8).tobytes()
     size = len(data) + 0x10

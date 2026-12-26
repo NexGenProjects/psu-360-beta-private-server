@@ -225,6 +225,20 @@ namespace MissionImporter.Sharing
         static readonly JavaScriptSerializer js = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
         public static string PathOf => Path.Combine(Environment.GetEnvironmentVariable("PSU_SHARE_CHECK") is string c && c.Length > 0 ? c : Path.GetDirectoryName(ShareSettings.PathOf), "shared-missions-taken.json");
         public static List<Row> Load() { try { if (File.Exists(PathOf)) return js.Deserialize<List<Row>>(File.ReadAllText(PathOf)) ?? new List<Row>(); } catch { } return new List<Row>(); }
+        /// <summary>The missions here that came from somebody else's pack, by their name here, and whose they are (added 2026-12-25: sharing all of one's missions had theirs ticked too).</summary>
+        public static Dictionary<string, string> FromOthers()
+        {
+            var who = new Dictionary<string, Trust.Row>();
+            foreach (var t in Trust.Load()) if (t.Fingerprint != null) who[t.Fingerprint] = t;
+            var from = new Dictionary<string, string>();
+            foreach (var r in Load())
+            {
+                Trust.Row t = null;
+                if (r.Mission == null || r.Fingerprint != null && who.TryGetValue(r.Fingerprint, out t) && t.Mine) continue;
+                from[r.Mission] = t?.Name ?? "another player";
+            }
+            return from;
+        }
         /// <summary>The mission made of this creator's pack of that name, when there is one.</summary>
         public static Row Of(string shared, string fingerprint) => Load().FirstOrDefault(r => r.Shared == shared && r.Fingerprint == fingerprint);
         public static void Note(string mission, MissionPack.Manifest man, string id)

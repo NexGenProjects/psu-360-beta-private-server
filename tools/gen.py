@@ -426,7 +426,7 @@ def gen_zones():
            '        public sealed class GrindRate { public string Id; public int Plus, Strength, FirstPercent, HighPercent, HighBelow, LowPercent, NoneFrom; }',
            '        public sealed class MapDoor { public string Id, Place; public int Model, Locked, Key, ClearFlag; public float X, Y, Z, Ry; }',
            '        public sealed class Teleporter { public string Id, Place; public float X, Y, Z, Ry, ToX, ToY, ToZ, ToDir, Radius; public bool Warp; public int ShowFlag, Model; }',
-           '        public sealed class Boss { public string Id, Place; public float X, Y, Z, Ry; public int Kind, Slot, IntroEvent, Event, FlagStart, FlagDefeat, FlagEnd, SaveBit, Cutscene, DefeatScene, LevelBonus, PartMode, HitFirst, HitLast; public float HpRate, AtpRate, DfpRate, AtaRate, EvpRate, LuckRate, ExpRate, ReportWait, MoveWait; public string Style, Moves, Arena; public int Form, Variant; public float[][] Param; public byte Element; }',
+           '        public sealed class Boss { public string Id, Place; public float X, Y, Z, Ry; public int Kind, Slot, IntroEvent, Event, FlagStart, FlagDefeat, FlagEnd, SaveBit, Cutscene, DefeatScene, LevelBonus, PartMode, HitFirst, HitLast; public float HpRate, AtpRate, DfpRate, AtaRate, EvpRate, LuckRate, ExpRate, ReportWait, MoveWait; public string Style, Moves, Arena, Map; public int Form, Variant; public float[][] Param; public byte Element; }',
            '        public sealed class RobotMove { public string Id, Boss; public int Phase, Band, Order, Step, Weight, Seconds; public int[] Ints; public float[] Floats; }',      # added 2026-12-23
            '        public sealed class RobotForm { public string Id, Boss; public int[] Phases, PhaseSteps, StaySteps, RoamSteps; public float[] Bands; public float Together, Roam, Elsewhere, Beside; public int RandomTarget, ChargeStep, ChargeDamage, ChargeRow, ChargeSeconds, ChargeEndStep, GoneStep, GoneRow, FinalRow, FinalFirst, FinalAgain, FinalTimes, PairStep, WeakPart, WeakHits, WeakSeconds, StaggerWait, StaggerRow; public bool ThreatFades; }',
            '        public sealed class Transporter { public string Id, Place, Door; public float X, Y, Z, Ry; public int Model; }',
@@ -553,7 +553,7 @@ def gen_zones():
     for r in load('teleporters.json')['rows']:
         out.append('            new Teleporter { Id = %s, Place = %s, X = %sf, Y = %sf, Z = %sf, Ry = %sf, ToX = %sf, ToY = %sf, ToZ = %sf, ToDir = %sf, Radius = %sf, Warp = %s, ShowFlag = %d, Model = %d },' % (
             cs_str(r['id']), cs_str(r['place']), r['pos'][0], r['pos'][1], r['pos'][2], r['ry'], r['to'][0], r['to'][1], r['to'][2], r['to_dir'], r['radius'], 'true' if r['warp'] else 'false', r['show_flag'], r.get('model', 0)))
-    out += ['        };', '        public static readonly Boss[] Bosses =', '        {']
+    out += ['        };', '        public static Boss[] Bosses =', '        {']
     for r in load('bosses.json')['rows']:
         out.append('            new Boss { Id = %s, Place = %s, X = %sf, Y = %sf, Z = %sf, Ry = %sf, Kind = %d, Slot = %d, IntroEvent = %d, Event = %d, FlagStart = %d, FlagDefeat = %d, FlagEnd = %d, SaveBit = %d, Cutscene = %d, DefeatScene = %d },' % (
             cs_str(r['id']), cs_str(r['place']), r['pos'][0], r['pos'][1], r['pos'][2], r['ry'], r['boss'], r['slot'], r['intro_event'], r['event'], r['flag_start'], r['flag_defeat'], r['flag_end'], r['save_bit'], r['cutscene'],
@@ -565,6 +565,8 @@ def gen_zones():
             out[-1] = out[-1][:-3] + ', Element = %d, Param = new float[][] { %s } },' % (q.get('element', 0), ', '.join('new[] { %sf, %sf }' % tuple(q[k]) for k in ('hp', 'atp', 'dfp', 'ata', 'evp', 'luck', 'exp', 'element_percent')))
         if r.get('variant'):      # the gate's +0xA (added 2026-12-23)
             out[-1] = out[-1][:-3] + ', Variant = %d },' % r['variant']
+        if r.get('map'):      # the map file its place must be on (added 2026-12-25)
+            out[-1] = out[-1][:-3] + ', Map = %s },' % cs_str(r['map'])
     pairs = lambda v: 'new float[][] { ' + ', '.join('new[] { ' + ', '.join('%sf' % x for x in c) + ' }' for c in v) + ' }'
     out += ['        };', '        public static readonly BossMove[] BossMoves =', '        {']
     for r in load('boss_moves.json')['rows']:

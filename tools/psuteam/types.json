@@ -1,0 +1,1125 @@
+{
+ "4": {
+  "name": "TObjUnbreak (scenery)",
+  "size": 44,
+  "layout": "H1 x2 f1 x4 H16",
+  "waits": [
+   12,
+   8
+  ],
+  "gone": [
+   28,
+   8
+  ],
+  "raises": null,
+  "raises_left": false,
+  "model": {
+   "base": 3000,
+   "at": 0,
+   "wide": true
+  },
+  "beta": true,
+  "server_does": "yes",
+  "missing": "",
+  "modes": {
+   "waits": 9,
+   "gone": 10
+  },
+  "offline_server": "none",
+  "model_limit": 999,
+  "note": "nothing goes over the net"
+ },
+ "5": {
+  "name": "TObjSwitchContact (floor switch / area switch)",
+  "size": 60,
+  "layout": "x4 f5 x4 H16",
+  "waits": [
+   28,
+   8
+  ],
+  "gone": null,
+  "raises": [
+   44,
+   8
+  ],
+  "raises_left": true,
+  "model": {
+   "base": 720,
+   "at": 0,
+   "wide": false
+  },
+  "beta": true,
+  "server_does": "yes",
+  "missing": "small: a wait flag 0x1000+n (must be OFF) is dropped by Awake(), harmless because the game asks too; +1 = 2 (hit switch) uses 20 alike",
+  "modes": {
+   "waits": 25
+  },
+  "reports": {
+   "13": "stepped on (bookkeeping)",
+   "14": "stepped off (bookkeeping)",
+   "20": "pressed: raise +0x2C after +0x14 s",
+   "22": "let go (only +3 = 1 and +1 != 2): the opposite"
+  },
+  "offline_server": "823C7D50 (13/14 mark), 823C6BD8 (20/22)",
+  "model_limit": 9
+ },
+ "6": {
+  "name": "TObjColliEffect (area with a sound / fog / screen effect)",
+  "size": 64,
+  "layout": "f4 L1 H2 x8 H16",
+  "waits": [
+   32,
+   8
+  ],
+  "gone": [
+   48,
+   8
+  ],
+  "raises": null,
+  "raises_left": false,
+  "model": null,
+  "beta": true,
+  "server_does": "yes",
+  "missing": "",
+  "builtin_row": 1,
+  "modes": {
+   "waits": 28,
+   "gone": 29
+  },
+  "offline_server": "none"
+ },
+ "9": {
+  "name": "TObjColliEvent (event spot)",
+  "size": 68,
+  "layout": "f6 H1 x6 f3 H12",
+  "waits": [
+   44,
+   8
+  ],
+  "gone": null,
+  "raises": [
+   60,
+   4
+  ],
+  "raises_left": false,
+  "model": null,
+  "beta": true,
+  "server_does": "yes",
+  "missing": "",
+  "builtin_row": 4,
+  "modes": {
+   "waits": 28
+  },
+  "reports": {
+   "20": "used: raise +0x3C"
+  },
+  "offline_server": "823C8410 case 9"
+ },
+ "10": {
+  "name": "TObjColliBlock (invisible wall)",
+  "size": 52,
+  "layout": "f3 H1 x6 H16",
+  "waits": [
+   20,
+   8
+  ],
+  "gone": [
+   36,
+   8
+  ],
+  "raises": null,
+  "raises_left": false,
+  "model": null,
+  "beta": true,
+  "server_does": "yes",
+  "missing": "",
+  "builtin_row": 5,
+  "modes": {
+   "waits": 16,
+   "gone": 17
+  },
+  "offline_server": "none"
+ },
+ "12": {
+  "name": "TObjBreak (box)",
+  "size": 68,
+  "layout": "H1 x6 f1 x4 H26",
+  "waits": [
+   16,
+   8
+  ],
+  "gone": [
+   48,
+   8
+  ],
+  "raises": [
+   32,
+   8
+  ],
+  "raises_left": false,
+  "model": {
+   "base": 100,
+   "at": 0,
+   "wide": true
+  },
+  "beta": true,
+  "server_does": "part",
+  "missing": "only the mission's own boxes have hits (boxFighters); a box sent as a raw play object cannot be broken: add it as a fighter (0x400 + number, +4 hits, raise +0x20, mark bit 0, drop table +2)",
+  "kind2": [
+   64,
+   1
+  ],
+  "modes": {
+   "waits": 12,
+   "gone": 13
+  },
+  "reports": {
+   "0E hit": "hits counted by the server, +4 of them"
+  },
+  "offline_server": "TServerActorObjBreak 823ADF08",
+  "model_limit": 299
+ },
+ "14": {
+  "name": "TObjUnitTransporter (warp pad inside a block)",
+  "size": 92,
+  "layout": "x4 f1 x4 f4 H32",
+  "waits": [
+   28,
+   8
+  ],
+  "gone": [
+   44,
+   8
+  ],
+  "raises": [
+   76,
+   8
+  ],
+  "raises_left": false,
+  "model": {
+   "base": 1500,
+   "at": 0,
+   "wide": false
+  },
+  "beta": true,
+  "server_does": "part",
+  "missing": "TakePad only knows Zones.Teleporters: a pad in a play answers nothing. Needed: nearest play pad of type 14, 0503 to pad + offset facing +0x18, 1211 end, raise +0x4C",
+  "kind2": [
+   60,
+   8
+  ],
+  "modes": {
+   "waits": 8,
+   "gone": 9,
+   "kind2": 10
+  },
+  "reports": {
+   "0": "carry me: player ids +0x44, their count +0x6B"
+  },
+  "offline_server": "823C7690: within +4 + 50 of the pad: place + (+0xC,+0x10,+0x14), then raise +0x4C",
+  "model_limit": 9,
+  "note": "a model byte over 9 makes the built-in invisible pad (row 13), so a map without row 1500+n can still have the warp"
+ },
+ "17": {
+  "name": "TObjFence (laser fence post)",
+  "size": 60,
+  "layout": "x4 H2 x4 H24",
+  "waits": [
+   28,
+   8
+  ],
+  "gone": [
+   44,
+   8
+  ],
+  "raises": null,
+  "raises_left": false,
+  "model": {
+   "base": 800,
+   "at": 0,
+   "wide": false
+  },
+  "beta": true,
+  "server_does": "yes",
+  "missing": "action 31 (mark bit 0) for the 3 posts with +0xB = 1",
+  "modes": {
+   "opens": 8,
+   "waits": 9,
+   "gone": 10
+  },
+  "reports": {
+   "31": "opened once and stays open (only +0xB != 0): mark bit 0"
+  },
+  "offline_server": "823C6C58",
+  "model_limit": 49,
+  "note": "the flag lists of the FIRST post of a pair (+4) count for both posts; wall models +1",
+  "opens": [
+   12,
+   8
+  ]
+ },
+ "20": {
+  "name": "TObjDoor",
+  "size": 28,
+  "layout": "H1 x10 H8",
+  "waits": [
+   12,
+   8
+  ],
+  "gone": null,
+  "raises": null,
+  "raises_left": false,
+  "model": {
+   "base": 600,
+   "at": 0,
+   "wide": true
+  },
+  "beta": true,
+  "server_does": "yes",
+  "missing": "action 31 (mark bit 0) for the few doors with +0xB = 1",
+  "modes": {
+   "waits": 5
+  },
+  "reports": {
+   "31": "opened once and stays open (only +0xB != 0): mark bit 0"
+  },
+  "offline_server": "823C6C58",
+  "model_limit": 99,
+  "note": "+4 = 1: shut for good whatever the flags say; +4..+0xB are BYTES (convert_a, c, d, e swap +4/+5)"
+ },
+ "22": {
+  "name": "TObjSwitchTerminal (key terminal)",
+  "size": 44,
+  "layout": "x8 f1 H16",
+  "waits": [
+   12,
+   8
+  ],
+  "gone": null,
+  "raises": [
+   28,
+   8
+  ],
+  "raises_left": false,
+  "model": {
+   "base": 700,
+   "at": 0,
+   "wide": false
+  },
+  "beta": true,
+  "server_does": "part",
+  "missing": "action 12: mark bit 0, so players who come later see it used",
+  "modes": {
+   "waits": 3
+  },
+  "reports": {
+   "20": "used: raise +0x1C",
+   "23": "has all pieces: flag 201+kind",
+   "24": "used: flag 243+kind",
+   "12": "mark bit 0"
+  },
+  "offline_server": "823C6D60 / 823C7EC8 / 823C64F0",
+  "model_limit": 9,
+  "note": "the game itself overwrites +0xC..+0x1B with the kind's piece flags when +2 < 128 and sets +3 = 1 (8211C020)"
+ },
+ "26": {
+  "name": "TObjColliStartWithEvent (entry point)",
+  "size": 144,
+  "layout": "x4 f1 x4 f4 H52 f3",
+  "waits": null,
+  "gone": null,
+  "raises": null,
+  "raises_left": false,
+  "model": null,
+  "beta": true,
+  "server_does": "yes",
+  "missing": "the mission has its own arrival points; not sent raw",
+  "builtin_row": 2,
+  "offline_server": "none"
+ },
+ "27": {
+  "name": "TObjColliGoalWithEvent (way on / end)",
+  "size": 108,
+  "layout": "H1 x10 f20 H8",
+  "waits": [
+   92,
+   8
+  ],
+  "gone": null,
+  "raises": null,
+  "raises_left": false,
+  "model": null,
+  "beta": true,
+  "server_does": "part",
+  "missing": "sent by the mission's own doors with ONE appear flag (GoalFlags); Sega's raw list of up to 8 flags and its mode +5 are not carried",
+  "builtin_row": 3,
+  "modes": {
+   "waits": 5
+  },
+  "offline_server": "none"
+ },
+ "31": {
+  "name": "TObjKey",
+  "size": 24,
+  "layout": "x4 H10",
+  "waits": [
+   8,
+   8
+  ],
+  "gone": null,
+  "raises": [
+   6,
+   1
+  ],
+  "raises_left": false,
+  "model": {
+   "base": 710,
+   "at": null,
+   "wide": false
+  },
+  "beta": true,
+  "server_does": "part",
+  "missing": "action 12: mark bit 0 (the key stays in sight for the other players and for later ones)",
+  "modes": {
+   "waits": 2
+  },
+  "reports": {
+   "20": "taken: raise the flag of (kind +0, piece +1)",
+   "12": "mark bit 0"
+  },
+  "offline_server": "823C6EE0 -> 823C60A0, 823C64F0",
+  "note": "+6 is overwritten by the game from its table 8203C250"
+ },
+ "33": {
+  "name": "TObjColliCamera",
+  "size": 16,
+  "layout": "f3 H2",
+  "waits": null,
+  "gone": null,
+  "raises": null,
+  "raises_left": false,
+  "model": null,
+  "beta": true,
+  "server_does": "yes",
+  "missing": "",
+  "builtin_row": 11,
+  "offline_server": "none",
+  "note": "built-in row 11 does not exist: the class works without one"
+ },
+ "35": {
+  "name": "TBossGate",
+  "size": 28,
+  "layout": "H6 x4 L2 H1 x2",
+  "waits": null,
+  "gone": null,
+  "raises": null,
+  "raises_left": false,
+  "model": null,
+  "beta": true,
+  "server_does": "yes",
+  "missing": "the mission's own boss brings its gate (BossBody); not sent raw",
+  "offline_server": "823B2388",
+  "note": "+4 raised as the fight starts, +6 at the fall, +8 at the end"
+ },
+ "37": {
+  "name": "TObjScenario",
+  "size": 8,
+  "layout": "H1 x2 H2",
+  "waits": null,
+  "gone": null,
+  "raises": null,
+  "raises_left": false,
+  "model": {
+   "base": 4000,
+   "at": 0,
+   "wide": true
+  },
+  "beta": true,
+  "server_does": "yes",
+  "missing": "",
+  "kind2": [
+   4,
+   1
+  ],
+  "offline_server": "none",
+  "model_limit": 999,
+  "note": "model shown while flag +4 is on"
+ },
+ "39": {
+  "name": "TObjDamage (damage zone; the SEED ground)",
+  "size": 64,
+  "layout": "x4 f2 x4 H24",
+  "waits": [
+   32,
+   8
+  ],
+  "gone": [
+   48,
+   8
+  ],
+  "raises": null,
+  "raises_left": false,
+  "model": {
+   "base": 970,
+   "at": 0,
+   "wide": false
+  },
+  "beta": true,
+  "server_does": "no",
+  "missing": "hits by it are dropped (\"nothing here by that id\"): damage = +2 percent of full health, status +3, by handle 0x400+n",
+  "kind2": [
+   16,
+   8
+  ],
+  "modes": {
+   "kind2": 12,
+   "waits": 13,
+   "gone": 14
+  },
+  "reports": {
+   "0E hit": "attacker = the zone's handle, target = the player"
+  },
+  "offline_server": "TServerActorObjDamage 823AE5C8 -> 823AE7E8(+3 status, +2 percent)",
+  "model_limit": 19,
+  "note": "kind2 = the zone is off while on (a purified core's flag). A model byte over 19 takes the built-in row 6: no picture, still hurts, works in every map"
+ },
+ "40": {
+  "name": "TObjSavePoint",
+  "size": 16,
+  "layout": "x4 H6",
+  "waits": [
+   8,
+   4
+  ],
+  "gone": null,
+  "raises": null,
+  "raises_left": false,
+  "model": {
+   "base": 1510,
+   "at": 0,
+   "wide": false
+  },
+  "beta": true,
+  "server_does": "no",
+  "missing": "offline save menu (+1 kind, +4 number, 8216EDA8); nothing for the server to answer, do not send",
+  "modes": {
+   "waits": 2
+  },
+  "offline_server": "none",
+  "model_limit": 9
+ },
+ "42": {
+  "name": "TMyRoomSetter",
+  "size": 32,
+  "layout": "L2 f2 L4",
+  "waits": null,
+  "gone": null,
+  "raises": null,
+  "raises_left": false,
+  "model": null,
+  "beta": true,
+  "server_does": "no",
+  "missing": "rooms only (My Room team)",
+  "offline_server": "none"
+ },
+ "43": {
+  "name": "TObjFixedBattery (turret)",
+  "size": 112,
+  "layout": "H1 x2 f1 H3 x2 f2 H1 x6 H40",
+  "waits": [
+   32,
+   1
+  ],
+  "gone": [
+   48,
+   1
+  ],
+  "raises": [
+   64,
+   8
+  ],
+  "raises_left": false,
+  "model": {
+   "base": 930,
+   "at": 0,
+   "wide": true
+  },
+  "beta": true,
+  "server_does": "part",
+  "missing": "takes +0x1B hits (3 in 1219 of Sega's 1222), ours breaks at the first; status +8 (1 or 2 or 3) not given",
+  "kind2": [
+   80,
+   8
+  ],
+  "kind3": [
+   96,
+   8
+  ],
+  "modes": {
+   "waits": 28,
+   "gone": 29,
+   "kind2": 30,
+   "kind3": 31
+  },
+  "reports": {
+   "19": "sees someone",
+   "29": "shoots",
+   "12": "switched off by kind3",
+   "20": "broken or gone: raise +0x40",
+   "0E hit": "both ways"
+  },
+  "offline_server": "TServerActorObjTrapBattery 823AFCD8 / 823AFF98",
+  "model_limit": 9,
+  "note": "the game reads only the FIRST flag of the appear and gone lists (821169D0, 82116A28)"
+ },
+ "44": {
+  "name": "TObjBurstTrap (mine, burst, falling and swinging trap)",
+  "size": 120,
+  "layout": "H1 x6 f4 H1 x2 H1 x4 H1 x4 H40",
+  "waits": [
+   40,
+   1
+  ],
+  "gone": [
+   56,
+   1
+  ],
+  "raises": [
+   72,
+   8
+  ],
+  "raises_left": false,
+  "model": {
+   "base": 940,
+   "at": 0,
+   "wide": true
+  },
+  "beta": true,
+  "server_does": "part",
+  "missing": "only action 20 is done. Needed: 19, 29, 12 (as for type 43), its hits on players, and hits on it (+0x1C of them, unless +0x1B = 255; drop table +0x1E)",
+  "kind2": [
+   88,
+   8
+  ],
+  "kind3": [
+   104,
+   8
+  ],
+  "modes": {
+   "waits": 36,
+   "gone": 37,
+   "kind2": 38,
+   "kind3": 39
+  },
+  "reports": {
+   "19": "someone in reach: value 0 = go off, 1..6 = it sticks to that seat",
+   "29": "swing angle",
+   "12": "used up: mark bit 0",
+   "20": "broken, used up or gone: raise +0x48",
+   "0E hit": "attacker = the trap: +0x18 percent, status +3"
+  },
+  "offline_server": "823C6A18, 823C6B10, 823C64F0, TServerActorObjTrapBurst 823B0698 / 823B0190",
+  "model_limit": 29
+ },
+ "48": {
+  "name": "TObjBossTransporter (party teleporter)",
+  "size": 60,
+  "layout": "x4 H1 x2 H1 x2 H24",
+  "waits": [
+   12,
+   8
+  ],
+  "gone": [
+   28,
+   8
+  ],
+  "raises": null,
+  "raises_left": false,
+  "model": {
+   "base": 1521,
+   "at": 0,
+   "wide": false
+  },
+  "beta": true,
+  "server_does": "part",
+  "missing": "Lobby.Transporter needs a Zones.Transporters row; a raw one in a play has no door to send the party through",
+  "kind2": [
+   44,
+   8
+  ],
+  "modes": {
+   "waits": 1,
+   "gone": 2,
+   "kind2": 3
+  },
+  "reports": {
+   "4": "on it",
+   "5": "off it",
+   "6": "ready",
+   "7": "go",
+   "8": "left the block"
+  },
+  "offline_server": "823C7AA0",
+  "model_limit": 9,
+  "note": "kind2 = works only while these are on. Its own usually wait for flag 33 (raised by the script, see TYPES.md)"
+ },
+ "49": {
+  "name": "TObjCheckPoint",
+  "size": 60,
+  "layout": "x8 H2 f4 H16",
+  "waits": [
+   28,
+   8
+  ],
+  "gone": [
+   44,
+   8
+  ],
+  "raises": null,
+  "raises_left": false,
+  "model": {
+   "base": 1531,
+   "at": 0,
+   "wide": false
+  },
+  "beta": true,
+  "server_does": "no",
+  "missing": "action 3: mark bit 0 to everyone, or it never lights up; then the warp it asks for from its window",
+  "modes": {
+   "waits": 1,
+   "gone": 2
+  },
+  "reports": {
+   "3": "touched: mark = 1"
+  },
+  "offline_server": "823C8410 case 0x31",
+  "model_limit": 9,
+  "note": "comes back at +0xC,+0x10,+0x14 from it, facing +0x18. ThingBody writes 40,0 at +0x1C = wait flag 0x2800: never appears"
+ },
+ "50": {
+  "name": "TObjCureMachine (healing pad)",
+  "size": 36,
+  "layout": "x4 H16",
+  "waits": [
+   4,
+   8
+  ],
+  "gone": [
+   20,
+   8
+  ],
+  "raises": null,
+  "raises_left": false,
+  "model": {
+   "base": 1541,
+   "at": 0,
+   "wide": false
+  },
+  "beta": true,
+  "server_does": "no",
+  "missing": "action 9 is answered by nothing: no healing, for the Level Editor's pads too",
+  "modes": {
+   "waits": 1,
+   "gone": 2
+  },
+  "reports": {
+   "9": "every 3 s while stood on: player ids +0x44, count +0x6B"
+  },
+  "offline_server": "823C79B0: within 150: +10% of full health, statuses gone",
+  "model_limit": 9
+ },
+ "51": {
+  "name": "TObjColliSearch (scan spot, goggles)",
+  "size": 60,
+  "layout": "x2 H3 x4 H24",
+  "waits": [
+   12,
+   8
+  ],
+  "gone": [
+   44,
+   8
+  ],
+  "raises": [
+   28,
+   8
+  ],
+  "raises_left": false,
+  "model": null,
+  "beta": true,
+  "server_does": "part",
+  "missing": "action 1: 1211 with its handle to the others, so the spot shows for them too",
+  "builtin_row": 17,
+  "modes": {
+   "waits": 0,
+   "gone": 1
+  },
+  "reports": {
+   "1": "seen through goggles (its handle)",
+   "20": "raise +0x1C"
+  },
+  "offline_server": "823C77E0 (1211 to all), 823C7060"
+ },
+ "52": {
+  "name": "TObjSeedFlower",
+  "size": 76,
+  "layout": "f1 x2 H1 x4 H32",
+  "waits": [
+   12,
+   8
+  ],
+  "gone": [
+   28,
+   8
+  ],
+  "raises": [
+   68,
+   4
+  ],
+  "raises_left": false,
+  "model": {
+   "base": 1360,
+   "at": 4,
+   "wide": false
+  },
+  "beta": true,
+  "server_does": "no",
+  "missing": "a fighter with +6 hits (3): then raise +0x44, drop table +8/+9, mark 3",
+  "kind2": [
+   44,
+   12
+  ],
+  "modes": {
+   "waits": 10,
+   "gone": 11
+  },
+  "reports": {
+   "0E hit": "+6 hits of a normal attack",
+   "20": "answered by nothing"
+  },
+  "offline_server": "TServerActorObjSeedFlower 823AF598",
+  "model_limit": 9,
+  "note": "kind2: ALL of the 12 flags (the cores') on: it opens and withers"
+ },
+ "53": {
+  "name": "TObjNameBoard (caption)",
+  "size": 52,
+  "layout": "f4 x4 H16",
+  "waits": [
+   20,
+   8
+  ],
+  "gone": [
+   36,
+   8
+  ],
+  "raises": null,
+  "raises_left": false,
+  "model": null,
+  "beta": true,
+  "server_does": "yes",
+  "missing": "",
+  "builtin_row": 18,
+  "modes": {
+   "waits": 18,
+   "gone": 19
+  },
+  "offline_server": "none",
+  "note": "words = line +0x10 of the zone's text"
+ },
+ "54": {
+  "name": "TObjSeedCore",
+  "size": 92,
+  "layout": "x4 f1 x4 H40",
+  "waits": [
+   12,
+   8
+  ],
+  "gone": [
+   28,
+   8
+  ],
+  "raises": [
+   76,
+   8
+  ],
+  "raises_left": false,
+  "model": {
+   "base": 1370,
+   "at": 0,
+   "wide": false,
+   "rows": {
+    "0": 1370,
+    "1": 1371,
+    "2": 1370,
+    "3": 1370,
+    "4": 1370
+   }
+  },
+  "beta": true,
+  "server_does": "no",
+  "missing": "everything: see TYPES.md 54",
+  "kind2": [
+   44,
+   8
+  ],
+  "kind3": [
+   60,
+   8
+  ],
+  "modes": {
+   "waits": 10,
+   "gone": 11
+  },
+  "reports": {
+   "27": "seen through goggles: mark 0x10000000",
+   "16": "dark: takes orb +0x6C",
+   "17": "dark: lets go",
+   "18": "dark: try",
+   "20": "purified: raise +0x4C",
+   "0E hit": "eraser 25 of 100"
+  },
+  "offline_server": "TServerActorObjSeedCore 823AED80 and its states 823C9618/9338/9758/9850, 823C8280, 823C6698",
+  "note": "kind2 (any) = shown without goggles, kind3 (all) = sleeps"
+ },
+ "55": {
+  "name": "TObjPhotonPoint (refills the photon eraser)",
+  "size": 36,
+  "layout": "x4 H16",
+  "waits": [
+   4,
+   8
+  ],
+  "gone": [
+   20,
+   8
+  ],
+  "raises": null,
+  "raises_left": false,
+  "model": {
+   "base": 1390,
+   "at": 0,
+   "wide": false
+  },
+  "beta": true,
+  "server_does": "no",
+  "missing": "action 27: mark bit 0, or a hidden one (+1 = 1, all of Sega's) never appears",
+  "modes": {
+   "waits": 2,
+   "gone": 3
+  },
+  "reports": {
+   "27": "seen through goggles: mark bit 0"
+  },
+  "offline_server": "823C81B0",
+  "model_limit": 9
+ },
+ "56": {
+  "name": "TObjColliChair (seat)",
+  "size": 40,
+  "layout": "f2 x4 f7",
+  "waits": null,
+  "gone": null,
+  "raises": null,
+  "raises_left": false,
+  "model": null,
+  "beta": true,
+  "server_does": "yes",
+  "missing": "",
+  "builtin_row": 19,
+  "reports": {
+   "25": "sits",
+   "26": "stands"
+  },
+  "offline_server": "823C7F80"
+ },
+ "57": {
+  "name": "TObjItem (pick-up for the vehicles)",
+  "size": 24,
+  "layout": "x4 f1 H8",
+  "waits": [
+   8,
+   4
+  ],
+  "gone": [
+   16,
+   4
+  ],
+  "raises": null,
+  "raises_left": false,
+  "model": {
+   "base": 1551,
+   "at": 0,
+   "wide": false
+  },
+  "beta": true,
+  "server_does": "no",
+  "missing": "our server has no vehicles (handles 0xEF0-0xEF5)",
+  "modes": {
+   "waits": 2,
+   "gone": 3
+  },
+  "reports": {
+   "12": "taken by vehicle +0x6C",
+   "28": "back after +4 s"
+  },
+  "offline_server": "823C8350 (+1 0: energy +33, 1: 823C4C30), 823C65C8",
+  "model_limit": 9
+ },
+ "58": {
+  "name": "TObjColliVehiclePos (where a vehicle stands)",
+  "size": 4,
+  "layout": "x4",
+  "waits": null,
+  "gone": null,
+  "raises": null,
+  "raises_left": false,
+  "model": null,
+  "beta": true,
+  "server_does": "no",
+  "missing": "our server has no vehicles",
+  "builtin_row": 20,
+  "offline_server": "none (tables 82122A90)",
+  "note": "built-in row 20 does not exist: the class works without one"
+ },
+ "59": {
+  "name": "TObjImageBoard (moving picture board)",
+  "size": 60,
+  "layout": "f5 x8 H16",
+  "waits": [
+   28,
+   8
+  ],
+  "gone": [
+   44,
+   8
+  ],
+  "raises": null,
+  "raises_left": false,
+  "model": null,
+  "beta": true,
+  "server_does": "yes",
+  "missing": "",
+  "builtin_row": 21,
+  "modes": {
+   "waits": 23,
+   "gone": 24
+  },
+  "offline_server": "none"
+ },
+ "62": {
+  "name": "TObjCureMachinePP (photon charger)",
+  "size": 12,
+  "layout": "x4 H4",
+  "waits": [
+   4,
+   4
+  ],
+  "gone": null,
+  "raises": null,
+  "raises_left": false,
+  "model": {
+   "base": 1580,
+   "at": 0,
+   "wide": false
+  },
+  "beta": true,
+  "server_does": "yes",
+  "missing": "",
+  "modes": {
+   "waits": 1
+  },
+  "reports": {
+   "1A..": "opens its price window"
+  },
+  "offline_server": "shop messages",
+  "model_limit": 9,
+  "note": "Lobby.Charger sends the price list 1A04 (0.6.408)"
+ },
+ "64": {
+  "name": "TObjRadarMapMarker",
+  "size": 44,
+  "layout": "x4 f2 H16",
+  "waits": [
+   12,
+   8
+  ],
+  "gone": [
+   28,
+   8
+  ],
+  "raises": null,
+  "raises_left": false,
+  "model": null,
+  "beta": true,
+  "server_does": "yes",
+  "missing": "",
+  "builtin_row": 24,
+  "modes": {
+   "waits": 2,
+   "gone": 3
+  },
+  "offline_server": "none",
+  "note": "+0 kind, +1 mark 0-3"
+ },
+ "70": {
+  "name": "TObjFixedBatteryIlminas (AOTI turret)",
+  "size": 124,
+  "layout": null,
+  "waits": [
+   44,
+   8
+  ],
+  "gone": [
+   60,
+   8
+  ],
+  "raises": [
+   76,
+   8
+  ],
+  "raises_left": false,
+  "model": null,
+  "beta": false,
+  "server_does": "no",
+  "missing": "not in the beta program: never send. PSUC.exe row 008B1B5C, factory 0040DB30, server half 00703400",
+  "kind2": [
+   92,
+   8
+  ],
+  "kind3": [
+   108,
+   8
+  ]
+ },
+ "71": {
+  "name": "TObjBurstTrapIlminas (AOTI burst trap)",
+  "size": 136,
+  "layout": null,
+  "waits": [
+   56,
+   8
+  ],
+  "gone": [
+   72,
+   8
+  ],
+  "raises": [
+   88,
+   8
+  ],
+  "raises_left": false,
+  "model": null,
+  "beta": false,
+  "server_does": "no",
+  "missing": "not in the beta program: never send. PSUC.exe factory 00406AD0, server half 00704390",
+  "kind2": [
+   104,
+   8
+  ],
+  "kind3": [
+   120,
+   8
+  ]
+ }
+}

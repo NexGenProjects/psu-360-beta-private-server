@@ -34,7 +34,14 @@ EXPL = [n for _, n in X.LANGS]
 FILES = [AFS, TBL, MAKE, P.PARAM, P.TEXT, P.lang_text('F'), P.lang_text('G'), P.SHOP] + EXPL
 GAME_DATA = P.GAME + '/content/0000000000000000/534507E9/00080000/273E47091D5AA1211C9D63C11D5BC4FCC0DE7D7553/DATA'
 KIND = ('upper', 'lower', 'shoes')
+# what tools/pspi_cast.py sets to its own (the same work for the CAST sets, type 0A)
+TYPE, TABLE, SCRIPT = '09', 'itemSuitParam', 'pspi_clothes'
 GROUP, TEXTS, OLD_ROWS = 6, 146, 17         # type 6 = whole outfits; the disc's list; the rows the game had before
+TXT, OLD_LINES = 5, 17                      # its group in ItemCostumeText and in the explanations; the lines (entries) that group had before
+STRETCH = '09069400'                        # the last number the rarity table gets at once: the disc's list and whole words
+ENTRY, WHAT = 174, 'outfits'                # the explanations in the disc's xf_ItemExplaneTexPSP_J.pac
+DEV_KIND = 'Clothes'                        # the dev lists' folder and category
+MODEL = r'00\d00'                           # numbers of beta pieces whose packs are followed
 EMPTY = bytes.fromhex('0384600011ce00000000')      # the beta's own 'Dummy' row at 09060900
 LIST_K = P.EXPLAIN_LISTS.index('ItemCostumeText_AE.bin')
 RELEASES = 'E:/PSU backups/pspclothes-release'
@@ -46,7 +53,7 @@ def Be(d, o): return struct.unpack_from('>I', d, o)[0]
 def pbe(b, o, v): struct.pack_into('>I', b, o, v & 0xFFFFFFFF)
 def sha(b): return hashlib.sha256(b).hexdigest()
 def outfits(): return [r for r in json.load(open(SHEET, encoding='utf-8'))['rows'] if r['install']]
-def code_of(r): return '0906%02x00' % r['position']
+def code_of(r): return TYPE + '06%02x00' % r['position']
 def pieces_of(r): return ['%s_%s_%05d' % ('f' if r['sex'] == 'female' else 'm', k, r['number'] * 100) for k in KIND]
 def id_of(r, k): return k << 24 | (0x100000 if r['sex'] == 'female' else 0) | r['number'] << 8
 
@@ -177,15 +184,15 @@ def write_pack(p, new, rename=None):
 def make(folder):
     """Everything go needs, from the disc and one of the game's own pieces a kind (for the pack's shape: its names, key and file list)."""
     sys.path.insert(0, os.path.expanduser('~/psu-work/pspclothes'))
+    import pspi_clothes_shape as S          # first: the disc readers put other checkouts' tools on the path
     import pac, plist, pickle
-    import pspi_clothes_shape as S
     os.makedirs(os.path.join(folder, 'pieces'), exist_ok=True)
-    disc = {(r['t'], r['pos']): r for r in plist.table() if r['typ'] == '09'}
+    disc = {(r['t'], r['pos']): r for r in plist.table() if r['typ'].lower() == TYPE}
     where, flag0 = pac.pieces(), {}
     d = open(os.path.join(P.DATA, AFS), 'rb').read()
     ents, names = P.read_afs(d)
     names = P.afs_names(names, len(ents))
-    explain = pickle.load(open(os.path.expanduser('~/psu-work/pspclothes/pspi/explain.pkl'), 'rb'))[174]
+    explain = pickle.load(open(os.path.expanduser('~/psu-work/pspclothes/pspi/explain.pkl'), 'rb'))[ENTRY]
     out, done = [], {o['code']: o for o in P.read_json(os.path.join(folder, 'outfits.json'), [])}
     for r in outfits():
         if code_of(r) in done and '--again' not in sys.argv:                  # made before: only what the sheet says about it can differ
@@ -201,21 +208,22 @@ def make(folder):
             got, _ = pac.files('xf_PlyDrawResParts2.pac', slot)
             disc3.append((got, flags, next(f for n, f in got.items() if n.endswith('a.unr'))))
         full = [S.lists(f.d, f.pos, f.ptrs) for _, _, f in disc3]
-        parts = S.shared(disc3[0][2].d, disc3[0][2].pos, disc3[0][2].ptrs) if full[1:] == [0, 0] else None
+        whole = disc3[max(range(3), key=lambda k: full[k])][2] if sum(map(bool, full)) == 1 else None      # all in one piece
+        parts = S.shared(whole.d, whole.pos, whole.ptrs, [sum(len(S.picture(got[n].d, True)) for n in got if n.endswith('.bin')) for got, _, _ in disc3] if TYPE == '0a' else None) if whole else None
         if parts is None and not all(full): raise SystemExit(r['name'] + ': one empty piece, not two: not known')
         for k, piece in enumerate(pieces_of(r)):
             got, flags, shape = disc3[k]
-            if parts: shape = disc3[0][2]
+            if parts: shape = whole
             pics = [got[n].d for n in sorted(got) if n.endswith('.bin')]
             y, ptrs = S.shape(shape.d, shape.pos, shape.ptrs, parts and parts[k])
-            if k not in flag0:                                      # a beta piece of this kind with as many pictures: its pack is followed
+            if (k, len(pics)) not in flag0:                                      # a beta piece of this kind with as many pictures: its pack is followed
                 for i, n in enumerate(names):
-                    if re.match(r'[mf]_%s_00\d00\.nbl' % KIND[k], n):
+                    if re.match(r'[mf]_%s_%s\.nbl' % (KIND[k], MODEL), n):
                         p = read(d[ents[i][0]:ents[i][0] + ents[i][1]])
-                        if len(p['entries']) == len(pics) + 2 and p['key']: flag0[k] = (n[:-4], p); break
-            old, p = flag0[k]
+                        if len(p['entries']) == len(pics) + 2 and p['key']: flag0[k, len(pics)] = (n[:-4], p); break
+            old, p = flag0[k, len(pics)]
             new = {old + '_res_00.ynr': (y, ptrs)}
-            for i, b in enumerate(pics): new[old + '_res_%02d.bin' % (i + 1)] = (S.picture(b), [])
+            for i, b in enumerate(pics): new[old + '_res_%02d.bin' % (i + 1)] = (S.picture(b, TYPE == '0a'), [])
             rel = 'nbl_%s_filelist.rel' % old
             for n, b, o in files(p):
                 if n == rel: new[rel] = (b.replace(old.encode(), piece.encode()), o)
@@ -230,7 +238,7 @@ def make(folder):
             print(piece, len(b), 'flags', '%08x -> %08x' % (flags, beta_flags(flags)))
         out.append({'code': code_of(r), 'name': r['name'], 'row': (struct.pack('>H', x['n']) + row[2:5] + row[6:11]).hex(), 'explain': explain[r['position']], 'sheet': r, 'pieces': made})
     json.dump(out, open(os.path.join(folder, 'outfits.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
-    print(len(out), 'outfits made in', folder)
+    print(len(out), WHAT, 'made in', folder)
 
 
 def beta_flags(v):
@@ -317,7 +325,7 @@ class Game:
         self.raw = {n: open(os.path.join(data, n), 'rb').read() for n in FILES}
         self.new = {}
         self.param = P.read_nbl(os.path.join(data, P.PARAM))
-        self.suit = P.by_name(self.param, 'itemSuitParam')
+        self.suit = P.by_name(self.param, TABLE)
         self.common = P.Common(P.by_name(self.param, 'itemCommonInfo'))
         self.index = X.Index(P.by_name(self.param, 'itemExplaneIndex'))
         self.at, self.values = P.value_file(self.raw[P.SHOP])
@@ -355,15 +363,15 @@ def release(folder, version):
     if os.path.exists(to): raise SystemExit(to + ' is there already: a release is never changed, take a new version')
     want = wanted(folder)
     sheet = {code_of(r): r for r in outfits()}
-    if {o['code']: o['sheet'] for o in want} != sheet: raise SystemExit('the folder is not what sheets/pspi_clothes.json says now: run make again')
+    if {o['code']: o['sheet'] for o in want} != sheet: raise SystemExit('the folder is not what sheets/%s.json says now: run make again' % SCRIPT)
     os.makedirs(os.path.join(to, 'pieces'))
     for o in want:
         for p in o['pieces']:
             with open(os.path.join(to, 'pieces', p['piece'] + '.nbl'), 'wb') as f: f.write(p['bytes'])
     shutil.copyfile(os.path.join(folder, 'outfits.json'), os.path.join(to, 'outfits.json'))
-    with open(os.path.join(to, 'release.json'), 'w') as f: json.dump({'version': version, 'server': version, 'patch': {'%08X' % a: '%08X' % v for a, v in PATCH.items()}, 'outfits': len(want)}, f, indent=1)
+    with open(os.path.join(to, 'release.json'), 'w') as f: json.dump({'version': version, 'server': version.split('-')[0], 'patch': {'%08X' % a: '%08X' % v for a, v in PATCH.items()}, 'outfits': len(want)}, f, indent=1)
     wanted(to)
-    print(len(want), 'outfits in', to)
+    print(len(want), WHAT, 'in', to)
 
 
 def is_game(data): return os.path.normcase(os.path.abspath(data)) == os.path.normcase(os.path.abspath(GAME_DATA))
@@ -372,7 +380,7 @@ def is_game(data): return os.path.normcase(os.path.abspath(data)) == os.path.nor
 def lacks(folder, want, game):
     """What the game folder lacks for these files, in plain words: the release, the patch, the server."""
     out, p = [], os.path.join(folder, 'release.json')
-    if not os.path.exists(p): return ['these files are not a release (E:/PSU backups/pspclothes-release/<version>): the game is not filled from here']
+    if not os.path.exists(p): return ['these files are not a release (%s/<version>): the game is not filled from here' % RELEASES]
     rel = json.load(open(p))
     patch = os.path.join(game, 'patches', '534507E9 - PSU Private Server.patch.toml')
     t = open(patch, encoding='utf-8').read() if os.path.exists(patch) else ''
@@ -386,7 +394,7 @@ def lacks(folder, want, game):
     num = lambda v: tuple(int(x) for x in v.split('.')) if re.fullmatch(r'[0-9.]+', v) else (0,)
     unknown = [o['name'] for o in want if b' ' + struct.pack('<I', int(o['code'], 16)) not in b]      # ldc.i4 <code>: its row in the server's own clothes list
     if num(ver) < num(rel['server']) or unknown:
-        out.append('the SERVER installed is %s, these files need %s: %s' % (ver, rel['server'], '%d of %d outfits are not in it, nobody could wear them' % (len(unknown), len(want)) if unknown else 'an older one'))
+        out.append('the SERVER installed is %s, these files need %s: %s' % (ver, rel['server'], '%d of %d %s are not in it, nobody could wear them' % (len(unknown), len(want), WHAT) if unknown else 'an older one'))
     return out
 
 
@@ -427,7 +435,7 @@ def add(g, want):
     if len(rows6) < OLD_ROWS: raise SystemExit('type 6 has %d rows, not the %d this builds on; nothing changed' % (len(rows6), OLD_ROWS))
     if len(rows6) <= top:
         P.groups_add(g.suit, GROUP, {i: EMPTY for i in range(len(rows6), top + 1)}, 10)
-        rep.append('itemSuitParam type 6: %d -> %d rows' % (len(rows6), top + 1))
+        rep.append('%s type 6: %d -> %d rows' % (TABLE, len(rows6), top + 1))
         rows6 = g.rows()
     n, at = P.groups_rows(g.suit, GROUP)
     for o in want:
@@ -437,7 +445,7 @@ def add(g, want):
         g.suit.d[at + 10 * i:at + 10 * i + 10] = row
         rep.append('%s %s: row %s' % (o['code'], o['name'], o['row']))
     # rarity, price
-    if g.common.get('09069400') is None: g.common.extend('09069400', {})      # once, to 149 numbers: the disc's list and whole words
+    if g.common.get(STRETCH) is None: g.common.extend(STRETCH, {})
     for o in want:
         c, r = o['code'], o['sheet']['rarity']
         if g.common.get(c) is None:
@@ -448,7 +456,7 @@ def add(g, want):
     for l in ('AE', 'F', 'G'):
         f, gs = g.lines(l)
         for o in want:
-            i, line = o['sheet']['position'], gs[GROUP - 1]
+            i, line = o['sheet']['position'], gs[TXT]
             while len(line) <= i: line.append('')
             if line[i] not in ('', o['name']): raise SystemExit('%s: line %d of the outfit names is %r; nothing changed' % (l, i, line[i]))
             if line[i] != o['name']: line[i] = o['name']; rep.append('%s: name (%s)' % (o['code'], l))
@@ -456,22 +464,22 @@ def add(g, want):
         if P.text_groups(bytes(d)) != gs: raise SystemExit('the names do not read back')
         f.d = d
     # explanations
-    parts, first = g.explain(), g.index.first(LIST_K, GROUP - 1)
+    parts, first = g.explain(), g.index.first(LIST_K, TXT)
     count = len(parts[EXPL[0]][0])
     if any(len(d) != count for d, _ in parts.values()): raise SystemExit('the explanation archives differ in length; nothing changed')
     st = state(g.data)
     own = st.get('explain_first')
     if own is None or first != own:                                       # the group as it is, copied to the end, long enough for the disc's list
-        size = g.index.size(LIST_K, GROUP - 1, count)
-        keep = min(size, OLD_ROWS)
+        size = g.index.size(LIST_K, TXT, count)
+        keep = min(size, OLD_LINES)
         if count + TEXTS > X.CAP: raise SystemExit('no room for the explanations: %d entries, %d more, %d allowed; nothing changed' % (count, TEXTS, X.CAP))
         blank = X.entry_bytes('')
         for d, _ in parts.values(): d += [d[first + i] for i in range(keep)] + [blank] * (TEXTS - keep)
         g.explain_was, g.explain_now = first, count
-        g.index.set_first(LIST_K, GROUP - 1, count)
-        rep.append('explanations: the outfits\' group from entry %d to %d (%d entries)' % (first, count, TEXTS))
+        g.index.set_first(LIST_K, TXT, count)
+        rep.append('explanations: the group from entry %d to %d (%d entries)' % (first, count, TEXTS))
         first = count
-    dirty = g.index.first(LIST_K, GROUP - 1) == count
+    dirty = g.index.first(LIST_K, TXT) == count
     for o in want:
         b = X.entry_bytes(o['explain'])
         for n, (d, _) in parts.items():
@@ -536,7 +544,7 @@ def take_out(g, st):
         g.suit.d[at + 10 * k:at + less] = bytes(less - 10 * k)
         cut(g.suit, at + less, size - less)
         g.suit.set32(P.groups_table(g.suit, GROUP), k)
-        rep.append('itemSuitParam type 6: %d -> %d rows' % (n, k))
+        rep.append('%s type 6: %d -> %d rows' % (TABLE, n, k))
     for c in codes:
         if g.common.get(c) not in (None, 0xC0): g.common.set(c, 0xC0)
         slot, key = P.value_slot(g.values, c)
@@ -549,12 +557,12 @@ def take_out(g, st):
         for l in ('AE', 'F', 'G'):
             f, gs = g.lines(l)
             i = int(c[4:6], 16)
-            if i < len(gs[GROUP - 1]):
-                gs[GROUP - 1][i] = ''
-                while len(gs[GROUP - 1]) > OLD_ROWS and gs[GROUP - 1][-1] == '': gs[GROUP - 1].pop()
+            if i < len(gs[TXT]):
+                gs[TXT][i] = ''
+                while len(gs[TXT]) > OLD_LINES and gs[TXT][-1] == '': gs[TXT].pop()
                 f.d = P.text_write(bytes(f.d), gs)
         rep.append(c + ': rarity, price and name taken out')
-    e = g.common.entry('09060000')
+    e = g.common.entry(TYPE + '060000')
     bp, _, ng, starts, counts, gs, gc = g.common.groups(e)
     n, at = counts[GROUP - 1], bp + starts[GROUP - 1]
     if n > OLD_ROWS and all(x == 0xC0 for x in g.common.f.d[at + OLD_ROWS:at + n]):
@@ -563,12 +571,12 @@ def take_out(g, st):
         for i in range(ng):
             if i != GROUP - 1 and starts[i] >= starts[GROUP - 1] + n: g.common.f.set16(gs + 2 * i, starts[i] - less)
         cut(g.common.f, at + OLD_ROWS, less)
-        e = g.common.entry('09060000')
+        e = g.common.entry(TYPE + '060000')
         g.common.f.set16(e + 4, g.common.span(e))
-    first, own = g.index.first(LIST_K, GROUP - 1), st.get('explain_first')
+    first, own = g.index.first(LIST_K, TXT), st.get('explain_first')
     if own is not None and first == own:
         parts = g.explain()
-        g.index.set_first(LIST_K, GROUP - 1, st['explain_was'])
+        g.index.set_first(LIST_K, TXT, st['explain_was'])
         count = len(parts[EXPL[0]][0])
         for (l, _), n in zip(X.LANGS, EXPL):
             d, nm = parts[n]
@@ -584,7 +592,7 @@ def dev_rows(want):
     out = []
     for o in want:
         s = o['sheet']
-        out.append({'item': o['code'].upper(), 'name': o['name'], 'category': 'Clothes', 'type': 'Swimwear', 'price': s['price'], 'sell': sells(s['price']),
+        out.append({'item': o['code'].upper(), 'name': o['name'], 'category': DEV_KIND, 'type': 'Swimwear', 'price': s['price'], 'sell': sells(s['price']),
                     'from': 'Phantasy Star Portable 2 Infinity (the player\'s English disc); ' + TAG, 'detail': '0' * 48, 'tail': '63' + '0' * 38, 'equip': '0' * 32, 'grindPp': '0' * 20, 'grindAtp': '0' * 20})
     return out
 
@@ -596,7 +604,7 @@ def dev_apply(dev, want, out=False):
     """Imported Items.json, All Items.json and Clothes/Swimwear.json (the dev lists' name for type 6), rows added at the end or taken out."""
     rep = []
     mine = {r['item'].lower(): r for r in dev_rows(want)}
-    for f, short in (('Imported Items.json', False), ('All Items.json', True), ('Clothes/Swimwear.json', True)):
+    for f, short in (('Imported Items.json', False), ('All Items.json', True), (DEV_KIND + '/Swimwear.json', True)):
         path = os.path.join(dev, *f.split('/'))
         rows = P.read_json(path, None)
         if rows is None: rep.append(f + ': not there'); continue
@@ -608,7 +616,7 @@ def dev_apply(dev, want, out=False):
                 if c in have: continue
                 if short:
                     last = max([x.get('orderInGame') or 0 for x in rows] or [0])
-                    r = {'name': r['name'], 'item': c, 'category': 'Clothes', 'type': 'Swimwear', 'order': int(c[4:6], 16) + 1, 'orderInGame': last + 1 + int(c[4:6], 16), 'price': r['price'], 'sell': r['sell'], 'usedIn': []}
+                    r = {'name': r['name'], 'item': c, 'category': DEV_KIND, 'type': 'Swimwear', 'order': int(c[4:6], 16) + 1, 'orderInGame': last + 1 + int(c[4:6], 16), 'price': r['price'], 'sell': r['sell'], 'usedIn': []}
                 new.append(r)
         if len(new) != len(rows):
             old = open(path, encoding='utf-8', newline='').read()
@@ -670,7 +678,7 @@ def problems(g, want):
         if ids != sorted(ids): bad.append('partsinfo is not sorted')
     rows6 = g.rows()
     parts = g.explain()
-    first = g.index.first(LIST_K, GROUP - 1)
+    first = g.index.first(LIST_K, TXT)
     for o in want:
         i, c = o['sheet']['position'], o['code']
         if i >= len(rows6) or rows6[i].hex() != o['row']: bad.append(c + ': no row')
@@ -682,7 +690,7 @@ def problems(g, want):
         if g.common.get(c) != o['sheet']['rarity']: bad.append(c + ': rarity ' + str(g.common.get(c)))
         if P.value_get(g.values, c)[0] != o['sheet']['price']: bad.append(c + ': price')
         for l in ('AE', 'F', 'G'):
-            ls = g.lines(l)[1][GROUP - 1]
+            ls = g.lines(l)[1][TXT]
             if i >= len(ls) or ls[i] != o['name']: bad.append('%s: name (%s)' % (c, l))
         for n, (d, _) in parts.items():
             if first + i >= len(d) or X.entry_text(d[first + i]) != o['explain']: bad.append('%s: explanation (%s)' % (c, n))
@@ -695,7 +703,7 @@ def others(g, codes=()):
     mine = {int(c, 16) for c in codes}
     datas, rows = afs_read(g.raw[AFS])
     out = {'afs': [(afs_name(r), sha(d)) for r, d in zip(rows, datas)], 'info': [r[:4] for r in info_read(info_of(g.raw[TBL])[0])[2]],
-           'rows': [g.rows(t) for t in range(1, 7)], 'param': {f.name: sha(bytes(f.d)) for f in g.param if f.name not in ('itemSuitParam.ynr', 'itemCommonInfo.ynr', 'itemExplaneIndex.ynr')}}
+           'rows': [g.rows(t) for t in range(1, 7)], 'param': {f.name: sha(bytes(f.d)) for f in g.param if f.name not in (TABLE + '.ynr', 'itemCommonInfo.ynr', 'itemExplaneIndex.ynr')}}
     c = g.common
     out['common'] = {(t, v, k + 1, i): bytes(c.f.d[c.groups(e)[0] + s + i:c.groups(e)[0] + s + i + 1]) for t, v, e in c.all_entries() for k, (s, n) in enumerate(zip(c.groups(e)[3], c.groups(e)[4])) for i in range(n)}
     v, r, prices = g.values, g.values.root(), {}
@@ -709,7 +717,7 @@ def others(g, codes=()):
     out['names'] = {(l, f.name): [list(x) for x in P.text_groups(bytes(f.d))] for l, fs in g.texts.items() for f in fs if f.name.endswith('.bin')}
     count = len(P.read_afs(g.raw[EXPL[0]])[0])
     parts = g.explain()
-    out['explain'] = {(k, q): [X.entry_text(parts[EXPL[0]][0][g.index.first(k, q) + i]) for i in range(min(g.index.size(k, q, count), 60))] for k in range(8) for q in range(g.index.n[k]) if (k, q) != (LIST_K, GROUP - 1)}
+    out['explain'] = {(k, q): [X.entry_text(parts[EXPL[0]][0][g.index.first(k, q) + i]) for i in range(min(g.index.size(k, q, count), 60))] for k in range(8) for q in range(g.index.n[k]) if (k, q) != (LIST_K, TXT)}
     return out
 
 
@@ -719,13 +727,13 @@ def same(a, b, codes):
     if b['afs'][:len(a['afs'])] != a['afs']: bad.append('models')
     if [r for r in b['info'] if r in set(a['info'])] != a['info']: bad.append('piece records')
     for t in range(6):
-        if [r for i, r in enumerate(b['rows'][t][:len(a['rows'][t])]) if '09%02x%02x00' % (t + 1, i) not in codes] != [r for i, r in enumerate(a['rows'][t]) if '09%02x%02x00' % (t + 1, i) not in codes]: bad.append('rows of type %d' % (t + 1))
+        if [r for i, r in enumerate(b['rows'][t][:len(a['rows'][t])]) if TYPE + '%02x%02x00' % (t + 1, i) not in codes] != [r for i, r in enumerate(a['rows'][t]) if TYPE + '%02x%02x00' % (t + 1, i) not in codes]: bad.append('rows of type %d' % (t + 1))
     if a['param'] != b['param']: bad.append('other tables')
     if any(b['common'].get(k) != v for k, v in a['common'].items() if '%02x%02x%02x%02x' % (k[0], k[2], k[3], k[1]) not in codes): bad.append('rarities')
     if a['prices'] != b['prices']: bad.append('prices')
     for k, gs in a['names'].items():
         for i, ls in enumerate(gs):
-            if (b['names'][k][i][:len(ls)] != ls) and not (k[1].startswith('ItemCostume') and i == GROUP - 1 and b['names'][k][i][:OLD_ROWS] == ls[:OLD_ROWS]): bad.append('names %s %d' % (k, i))
+            if (b['names'][k][i][:len(ls)] != ls) and not (k[1].startswith('ItemCostume') and i == TXT and b['names'][k][i][:OLD_ROWS] == ls[:OLD_ROWS]): bad.append('names %s %d' % (k, i))
     for k, v in a['explain'].items():
         if b['explain'][k][:len(v)] != v and v: bad.append('explanations %s' % (k,))
     return bad
@@ -746,6 +754,7 @@ def main():
     if what == 'sheets': return sheets()
     if what not in ('make', 'check', 'go', 'undo') or len(a) < 2: raise SystemExit(__doc__)
     folder = os.path.abspath(a[1])
+    if any(o['code'][:2] != TYPE for o in P.read_json(os.path.join(folder, 'outfits.json'), [])): raise SystemExit(folder + ' is another tool\'s (clothes: pspi_clothes.py, CAST sets: pspi_cast.py); nothing changed')
     if what == 'make': return make(folder)
     P.DATA = data
     want = wanted(folder)
@@ -757,9 +766,9 @@ def main():
         if game and not short: print('ready: the patch and the server installed are ones these files fit')
         g = Game(data)
         bad = problems(g, want)
-        if not bad: print('all %d outfits are in, as they should be' % len(want)); return
+        if not bad: print('all %d %s are in, as they should be' % (len(want), WHAT)); return
         print('%d thing(s) not in:' % len(bad)); [print('  ' + b) for b in brief(bad, '--all' in a)]
-        print('go would (%d outfits):' % len(want)); [print('  ' + r) for r in brief(add(g, want), '--all' in a)]
+        print('go would (%d %s):' % (len(want), WHAT)); [print('  ' + r) for r in brief(add(g, want), '--all' in a)]
         return
     if P.game_running() and is_game(data): raise SystemExit('close the game first (it reads these files when it starts)')
     with Locks(data, '--locked' not in a):
@@ -790,7 +799,7 @@ def main():
             bad = problems(back, want) + same(before, others(back, codes), codes)
             if bad: raise SystemExit('read back wrong, run undo: ' + '; '.join(bad))
             rep += dev_apply(dev, want)
-            print('\n'.join(brief(rep, '--all' in a)) or 'everything is in already'); print('written:', ', '.join(g.new) or 'nothing'); print('read back: the outfits are in, everything else is as it was')
+            print('\n'.join(brief(rep, '--all' in a)) or 'everything is in already'); print('written:', ', '.join(g.new) or 'nothing'); print('read back: they are in, everything else is as it was')
         else:
             if not st: print('nothing of this tool is in the game files')
             else:

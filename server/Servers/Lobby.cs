@@ -81,6 +81,7 @@ namespace PsuServer.Servers
             foreach (var o in Online())
                 if (o.Character != null && o.Character != c)
                     foreach (var i in o.Character.Items.ToList()) ids.Add(i.Id);
+            foreach (var o in Online()) if (o.Loan is LentTool lent) ids.Add(lent.Id);      // a lent tool's too, this one's own as well (added 2026-12-25)
             return ids;
         }
 
@@ -92,6 +93,7 @@ namespace PsuServer.Servers
             this.storage = storage;
             this.music = music;
             questNbl = ZoneFiles.QuestNbl(map.Quest);
+            ZoneFiles.LastNamed = null;
             zoneNbl = ZoneFiles.ZoneNbl(map, music: music);
             int slot = 0, level = ZoneFiles.EnemyLevelOf(map.Quest);
             boost = ZoneFiles.EnemyBoostOf(map.Quest);
@@ -132,6 +134,11 @@ namespace PsuServer.Servers
             }
             var later = new HashSet<int>(Zones.Bosses.Where(b => b.Place == map.Id).Select(b => b.FlagDefeat).Concat(ImportedMissions.BoxesAfter.TryGetValue(map.Id, out int won) ? new[] { won } : new int[0]).Concat(Zones.MapDoors.Where(x => x.Place == map.Id && x.ClearFlag != 0).Select(x => x.ClearFlag)).Concat(boxes.Where(b => ImportedMissions.BoxWaits.Contains(map.Id + "|" + b.Id)).Select(b => b.ShowFlag)));      // and those a fight, a switch or another box brings out (added 2026-12-24)
             flags.AddRange(boxes.Where(x => x.ShowFlag != 0xFFFF).Select(x => x.ShowFlag).Distinct().Where(f => !later.Contains(f)));     // boxes appear as the map loads, except those waiting for a boss to fall
+
+            named = ZoneFiles.LastNamed;
+            foreach (int f in MissionSets.FlagsAt(MissionLayouts.Home(map).Id).Where(f => !flags.Contains(f))) flags.Add(f);      // Sega's own flags of the block that are on as one arrives (added 2026-12-25)
+            foreach (var goal in Zones.BlockDoors.Where(x => x.Place == map.Id && ImportedMissions.WayOpen(x.Id, flags)).ToList())
+                if (shown.Add(goal.Id)) flags.Add(ImportedMissions.GoalFlags[goal.Id]);
 
             string told = SpawnFields.Told(map.Id, level);
             if (told.Length > 0) Log.Info("enemies of " + map.Id + " at level " + level + ": " + told);
@@ -208,7 +215,7 @@ namespace PsuServer.Servers
             var partner = MagCall(s);
             var zone = partner != null ? ZoneFiles.ZoneNbl(map, s.HasPosition ? s.Character : null, gone.Count > 0 ? gone : null, false, music, partner)      // the mag comes by the zone's script
                 : s.Character.ClassPending && map.Kind == "room" ? ZoneFiles.ZoneNbl(map, s.HasPosition ? s.Character : null, null, true, music)     // the Type Counter's door, until a class is picked
-                : s.HasPosition ? ZoneFiles.ZoneNbl(map, s.Character, null, false, music) : gone.Count > 0 ? ZoneFiles.ZoneNbl(map, null, gone, false, music)
+                : s.HasPosition ? ZoneFiles.ZoneNbl(map, s.Character, gone.Count > 0 ? gone : null, false, music) : gone.Count > 0 ? ZoneFiles.ZoneNbl(map, null, gone, false, music)
                 : ZoneFiles.HasShops(map.Id) ? ZoneFiles.ZoneNbl(map, null, null, false, music) : zoneNbl;     // shop clerks MongoDB moved show at the next visit
             s.Conn.Send(ZoneFile.Build((uint)zone.Length, zone));
             s.AreaNb++;
@@ -278,6 +285,7 @@ namespace PsuServer.Servers
             }
             foreach (var box in boxFighters.Where(f => f.Hp == 0)) gone.Add(box.Box.Id);
             NumberBoxes();
+            RenamePlay();
         }
 
         /// <summary>
@@ -406,9 +414,10 @@ namespace PsuServer.Servers
             {
                 int at = HitsAt + i * HitSize, to = i * ResultSize;
                 uint from = R.U32(p, at + 0xC), target = R.U32(p, at + 0x10);
-                var t = FighterFor(target) ?? TrapStruck(target, R.F32(p, at + HitPlaceAt), R.F32(p, at + HitPlaceAt + 4), R.F32(p, at + HitPlaceAt + 8));
-                var trap = TrapHit(from, t);      // a trap's shot on a player (added 2026-12-24)
-                var a = trap != null ? new Fighter { Hp = 1, MaxHp = 1 } : FighterFor(from) ?? (t != null && (t.Player == null || healer != null && healer.Lid == from) ? MateFighter(s, from) : null);      // a story partner's hit on an enemy or a box, never on a player (added 2026-12-24)
+                if (SeedHit(s, p, at, results, to, landed)) continue;      // a SEED core or flower, or a hit with a lent tool (added 2026-12-25)
+                var t = (TrapNumber(target) ? null : FighterFor(target)) ?? TrapStruck(target, R.F32(p, at + HitPlaceAt), R.F32(p, at + HitPlaceAt + 4), R.F32(p, at + HitPlaceAt + 8));
+                var trap = TrapHit(s, from, t);      // a trap's shot on a player (added 2026-12-24)
+                var a = trap != null ? new Fighter { Hp = 1, MaxHp = 1 } : TrapNumber(from) ? null : FighterFor(from) ?? (t != null && (t.Player == null || healer != null && healer.Lid == from) ? MateFighter(s, from) : null);      // a story partner's hit on an enemy or a box, never on a player (added 2026-12-24)
                 if (a == null || t == null)
                 {
                     Log.Info("hit: " + from.ToString("X") + " on " + target.ToString("X") + ", nothing here by that id");
@@ -428,7 +437,7 @@ namespace PsuServer.Servers
                 bool wasUp = t.Hp > 0;
                 t.Hp = Math.Max(0, t.Hp - hit.Damage) + hit.Healed;
                 if (t.Player != null && wasUp && t.Hp == 0) lock (gate) knockouts++;
-                if (t.Trap != null && wasUp && t.Hp == 0) landed.Add(() => TrapBreaks(target));
+                if (t.Trap != null && wasUp && t.Hp == 0) landed.Add(() => TrapBreaks(s, t.Trap));
                 results[to] = 1;
                 W.U32(results, to + 4, (uint)(hit.Damage + hit.Healed));
                 W.U32(results, to + 0x14, from);
@@ -691,7 +700,7 @@ namespace PsuServer.Servers
                 }
             foreach (var goal in Zones.BlockDoors.Where(x => x.Place == map.Id && ImportedMissions.GoalsWait.ContainsKey(x.Id)))
             {
-                lock (gate) if (shown.Contains(goal.Id) || !ImportedMissions.GoalsWait[goal.Id].All(f => flags.Contains(f)) || !shown.Add(goal.Id)) continue;
+                lock (gate) if (shown.Contains(goal.Id) || !ImportedMissions.WayOpen(goal.Id, flags) || !shown.Add(goal.Id)) continue;
                 Log.Info("the way on " + goal.Id + " comes out: flags " + string.Join(", ", ImportedMissions.GoalsWait[goal.Id]) + " are on");
                 SetFlag(ImportedMissions.GoalFlags[goal.Id]);
             }
@@ -2440,6 +2449,7 @@ namespace PsuServer.Servers
         public void ItemUse(Session s, byte[] p)
         {
             if (PartnerItem(s, p)) return;      // a computer partner's own weapon (added 2026-12-24)
+            if (LoanUse(s, p)) return;      // a lent tool (added 2026-12-25)
             byte learnKind = 0;
             byte slot = ItemAction.Slot(p), action = ItemAction.Action(p), arg = ItemAction.Arg(p);
             uint id = ItemAction.ItemId(p);
@@ -2686,6 +2696,7 @@ namespace PsuServer.Servers
 
         static void SendEquipped(Session owner, Session receiver)
         {
+            if (owner.Loan?.InHand == true) { SendLent(owner, receiver, ActEquip, owner.Loan, SlotOf(owner)); return; }      // added 2026-12-25
             for (int slot = 0; slot < owner.Character.Items.Count && slot < 60; slot++)
             {
                 var item = owner.Character.Items[slot];
@@ -2844,6 +2855,8 @@ namespace PsuServer.Servers
                 Reload(s);              // in the city: the same spot again, a new player, and the bag goes once it has loaded
                 return true;
             }
+            OwnInHand(s.Character, s.Loan);      // a lent tool isn't in a fresh bag (LoanCheck, added 2026-12-25)
+            s.Loan = null;
             s.Conn.Send(Bag.Build(BagLid, s.Gid, BagFile.Data(s.Character)));
             s.Conn.Send(BagIds.Build(s.Lid, s.Gid, s.Gid, BagFile.Ids(s.Character)));
             s.BagHeld = true;

@@ -83,7 +83,7 @@ namespace MissionImporter
             return current;
         }
 
-        /// <summary>Every mission of the list that is the player's to share: all but the server's own ones as they come (everyone has those).</summary>
+        /// <summary>Every mission of the list but the server's own ones as they come (everyone has those). Which are other players' is Taken.FromOthers' to say.</summary>
         List<Mission> MissionsToShare() { MissionToShare(); return imported.ToList(); }
 
         /// <summary>

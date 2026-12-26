@@ -110,18 +110,83 @@ namespace PsuServer.Servers
             return waits.Count == 0 || (o.Params.Length > 0x19 && o.Params[0x19] == 1 ? waits.All(f => flags.Contains(f)) : waits.Any(f => flags.Contains(f)));
         }
 
-        /// <summary>The player's game used an object of the play (or, left, stepped off it): the one of its type they stand nearest to for its size. False: the block's play has none of that type.</summary>
-        public bool PlayObjectUsed(Session s, int type, bool left)
+        /// <summary>What the zone file calls the play's objects (ZoneFiles.Named), and those that are used up: bit 0 of their word in the object marks. Added 2026-12-25.</summary>
+        ZoneFiles.Named named;
+        readonly HashSet<Zones.LobbyObject> usedUp = new HashSet<Zones.LobbyObject>();
+
+        /// <summary>The object of the play a message of the game's names by its number; null when it names none, or none the player can have reached.</summary>
+        Zones.LobbyObject NamedIn(Session s, byte[] p, int type) =>
+            p != null && p.Length > IdNumberAt + 1 && named != null && named.Numbers.TryGetValue(R.U16(p, IdNumberAt), out var o) && o.Type == type && s.Character != null && Far(s.Character, o) <= ReachOf(o) ? o : null;
+
+        /// <summary>A block left empty starts again without its broken boxes and taken keys, so the play's objects have other numbers and words in it: they are looked up again, and what was used up stays so.</summary>
+        void RenamePlay()
+        {
+            if (PlayObjects.Count == 0 && lit.Count == 0) return;
+            ZoneFiles.LastNamed = null;
+            ZoneFiles.ZoneNbl(map, null, gone, false, music);
+            named = ZoneFiles.LastNamed;
+            foreach (var o in usedUp) if (named != null && named.Words.TryGetValue(o, out int word)) marks[word * 4] |= 1;
+            TrapsReopened();
+            SeedsReopened();
+        }
+
+        /// <summary>An object of the play is used up: a key is taken, a terminal has done its work, a door or fence that opens once stays open (0F0A action 12 or 31; 823C64F0, 823C6C58). Everyone sees it, and
+        /// so does whoever comes later (1212). Added 2026-12-25: a key lay there for the others still, and a terminal looked unused.</summary>
+        void UseUp(Zones.LobbyObject o, int word = -1)
+        {
+            List<Session> all;
+            uint mark;
+            lock (gate)
+            {
+                if (named != null && named.Words.TryGetValue(o, out int known)) word = known;
+                if (!usedUp.Add(o) || word < 0 || word >= ZoneFiles.Marks) return;
+                marks[word * 4] |= 1;
+                mark = BitConverter.ToUInt32(marks, word * 4);
+                all = players.ToList();
+            }
+            foreach (var x in all) x.Conn.Send(ObjectMark.Build(x.Lid, x.Gid, (ushort)word, mark));
+        }
+
+        /// <summary>
+        /// What else the play's objects say (added 2026-12-25): 12 from a key or a terminal and 31 from a door or fence that stays open = used up; 1 from a scan spot = seen through goggles, which
+        /// Sega's server answers with 1211 {its handle, its handle, 2} to everyone, so it shows for the others too (823C77E0). False: the block's play has no such object.
+        /// </summary>
+        const int ObjectEnds = 12, StaysOpen = 31, SpotSeen = 1, SpotShown = 2, FencePost = 17, BigDoor = 20;
+        public bool PlayObjectSays(Session s, int type, byte[] p)
+        {
+            int action = ObjectEvent.Action(p);
+            if (type == ScanSpot && action == SpotSeen && PlayObjects.Any(o => o.Type == type))
+            {
+                uint handle = R.U32(p, EventHandleAt);
+                foreach (var o in Players) o.Conn.Send(ObjectDone.Build(o.Gid, handle, handle, SpotShown, 0));
+                return true;
+            }
+            if (!(action == ObjectEnds && (type == KeyPiece || type == KeyTerminal)) && !(action == StaysOpen && (type == FencePost || type == BigDoor))) return false;
+            var which = NamedIn(s, p, type) ?? PlayObjects.Where(o => o.Type == type).OrderBy(o => Far(s.Character, o)).FirstOrDefault();
+            if (which == null) return false;
+            if (type == KeyPiece && !FlagsOf(which).All(f => { lock (gate) return flags.Contains(f & 0xFFF); })) return true;      // only a key that was taken goes
+            UseUp(which, R.U16(p, IdMarkAt));
+            return true;
+        }
+
+        /// <summary>The player's game used an object of the play (or, left, stepped off it): the one it names, else the one of its type they stand nearest to for its size. False: the block's play has none of that type.</summary>
+        public bool PlayObjectUsed(Session s, int type, bool left, byte[] p = null)
         {
             var all = PlayObjects.Where(o => o.Type == type && (type == FloorSwitch || type == EventSpot || type == KeyTerminal || type == KeyPiece || type == ScanSpot || type == Trap || type == Cannon)).ToList();
             if (all.Count == 0) return false;
             if (left && type != FloorSwitch) return true;
             Zones.LobbyObject o1;
-            lock (gate) o1 = all.OrderBy(o => Awake(o) ? 0 : 1).ThenBy(o => Far(s.Character, o) / ReachOf(o)).First();
+            lock (gate) o1 = NamedIn(s, p, type) ?? all.OrderBy(o => Awake(o) ? 0 : 1).ThenBy(o => Far(s.Character, o) / ReachOf(o)).First();
             if (Far(s.Character, o1) > ReachOf(o1)) { Log.Info(s.Character.Name + " used an object of type " + type + ", but the nearest (" + o1.Id + ") is " + (int)Far(s.Character, o1) + " away: nothing raised"); return true; }
+            if ((type == KeyTerminal || type == KeyPiece) && MissionSets.Holds(MissionLayouts.Home(map).Id, o1))      // a terminal without its key does nothing, a key not yet out can't be taken (added 2026-12-25)
+                lock (gate) if (!Ready(o1)) { Log.Info(s.Character.Name + " used " + o1.Id + ", but its flags are not on: nothing raised"); return true; }
             Raise(s, o1, left);
+            if (type == KeyPiece) UseUp(o1);
             return true;
         }
+
+        /// <summary>A key is out (its appear flags, eight at +8), a terminal has its key's pieces (four at +0xC).</summary>
+        bool Ready(Zones.LobbyObject o) => Enumerable.Range(0, o.Type == KeyPiece ? 8 : 4).Select(i => Be16(o.Params, (o.Type == KeyPiece ? 8 : 0xC) + 2 * i)).Where(f => f < 0x100).All(f => flags.Contains(f));
 
         /// <summary>
         /// A terminal asks twice a second (0F0A action 23, 8211C310) for its key's icon while the player has every piece, and says 24 as it is used: the beta's
@@ -140,83 +205,6 @@ namespace PsuServer.Servers
             return true;
         }
 
-        /// <summary>
-        /// A trap (0x2B, TObjUnitTrap 82116ED8) does nothing by itself online: it says 19 when someone comes near (+0x6C who) and 29 for each shot (+0x6C the way it points),
-        /// and the server answers both with 1211 under the trap's own handle (+0x48): 2 = turn to them, 9 = fire (823C6950, 823C6B10; its game half 82118260). 12 = it is
-        /// switched off: bit 0 of its mark, after which it gets no more answers (823C64F0). Added 2026-12-24: unanswered, no trap ever fired.
-        /// </summary>
-        public const int TrapObject = Trap;
-        const int TrapSees = 19, TrapShoots = 29, TrapEnds = 12, TrapTurn = 2, TrapFire = 9, TrapShare = 0xA;
-        const int IdNumberAt = 0x30, IdMarkAt = 0x34, EventHandleAt = 0x48, EventValueAt = 0x6C;
-        readonly Dictionary<uint, Zones.LobbyObject> traps = new Dictionary<uint, Zones.LobbyObject>();
-        readonly Dictionary<uint, int> trapWords = new Dictionary<uint, int>();      // a trap's handle -> its mark's word
-        readonly Dictionary<uint, Fighter> trapFighters = new Dictionary<uint, Fighter>();
-        const int TrapAttackable = 0xF;      // 0 to 7F: it can be locked on to and hit (82116CF0, 82116DD8); FF: it can't
-        const float TrapHitReach = 25;
-
-        /// <summary>
-        /// A trap someone hits (added 2026-12-25: "turrets dont die"). The game gives it no health of its own (82116D40, the slot a crate answers the same way), so one
-        /// hit breaks it, as it does a crate. One that hasn't said a word yet is known by where the hit landed. Null: no trap of this block, or one that can't be hit.
-        /// </summary>
-        Fighter TrapStruck(uint id, float x, float y, float z)
-        {
-            lock (gate)
-            {
-                if (trapFighters.TryGetValue(id, out var f)) return f;
-                if (!traps.TryGetValue(id, out var o))
-                    o = fighters.ContainsKey(id) ? null : PlayObjects.Where(t => t.Type == Trap && !traps.ContainsValue(t)).Select(t => (Trap: t, Far: Math.Sqrt((t.X - x) * (t.X - x) + (t.Y - y) * (t.Y - y) + (t.Z - z) * (t.Z - z))))
-                        .Where(t => t.Far <= TrapHitReach).OrderBy(t => t.Far).Select(t => t.Trap).FirstOrDefault();
-                if (o == null || o.Params[TrapAttackable] >= 0x80) return null;
-                traps[id] = o;
-                return trapFighters[id] = new Fighter { Hp = 1, MaxHp = 1, Trap = o };
-            }
-        }
-
-        /// <summary>A broken trap stays off for everyone, and for those who come later: bit 0 of its mark, as when the game says so itself (TrapEnds).</summary>
-        void TrapBreaks(uint id)
-        {
-            List<Session> all; int word; uint mark;
-            lock (gate)
-            {
-                Log.Info("trap " + id.ToString("X") + " (" + traps[id].Id + ") is broken");
-                if (!trapWords.TryGetValue(id, out word)) return;
-                mark = BitConverter.ToUInt32(marks, word * 4) | 1;
-                BitConverter.GetBytes(mark).CopyTo(marks, word * 4);
-                all = players.ToList();
-            }
-            foreach (var o in all) o.Conn.Send(ObjectMark.Build(o.Lid, o.Gid, (ushort)word, mark));
-        }
-
-        public bool TrapSays(Session s, byte[] p)
-        {
-            int action = ObjectEvent.Action(p), word = (int)R.U32(p, IdMarkAt);
-            if (action != TrapSees && action != TrapShoots && action != TrapEnds || word < 0 || word >= ZoneFiles.Marks) return false;
-            uint handle = R.U32(p, EventHandleAt), value = R.U32(p, EventValueAt), mark;
-            List<Session> all;
-            bool fresh = false;
-            lock (gate)
-            {
-                all = players.ToList();
-                mark = BitConverter.ToUInt32(marks, word * 4);
-                trapWords[handle] = word;
-                if ((mark & 1) != 0) return true;
-                if (action == TrapEnds) BitConverter.GetBytes(mark |= 1).CopyTo(marks, word * 4);
-                else if (!traps.ContainsKey(handle) && ZoneFiles.PlayNumbers.TryGetValue(map.Id, out var numbers) && numbers.TryGetValue(R.U16(p, IdNumberAt), out var o) && o.Type == Trap) { traps[handle] = o; fresh = true; }
-            }
-            if (fresh || action == TrapEnds) Log.Info("trap " + handle.ToString("X") + (action == TrapEnds ? " is switched off" : " (" + traps[handle].Id + ") wakes: " + Be16(traps[handle].Params, TrapShare) + "% a hit"));
-            foreach (var o in all)
-                o.Conn.Send(action == TrapEnds ? ObjectMark.Build(o.Lid, o.Gid, (ushort)word, mark) : ObjectDone.Build(o.Gid, handle, value, action == TrapSees ? TrapTurn : (uint)TrapFire, 0));
-            return true;
-        }
-
-        /// <summary>What a trap's hit takes off a player: the share of their full health in its settings (+0xA, percent), whatever their defence, never missed and never critical
-        /// (823AFF98 marks the attack 0x4520C, 823AB410 does the rest). Null: the attacker is no trap of this block.</summary>
-        Combat.Outcome TrapHit(uint from, Fighter target)
-        {
-            if (target?.Player == null) return null;
-            lock (gate) return traps.TryGetValue(from, out var o) ? new Combat.Outcome { Damage = target.MaxHp * Math.Min(100, Be16(o.Params, TrapShare)) / 100 } : null;
-        }
-
         /// <summary>Works an object's flags, at once or after a floor switch's own delay.</summary>
         void Raise(Session s, Zones.LobbyObject o, bool left = false)
         {
@@ -224,7 +212,7 @@ namespace PsuServer.Servers
             lock (gate) work.RemoveAll(f => f.On.HasValue && flags.Contains(f.Flag) == f.On.Value);
             if (work.Count == 0) return;
             float delay = o.Type == FloorSwitch ? BeFloat(o.Params, 0x14) : 0;
-            Log.Info(s.Character.Name + (left ? " left " : " used ") + o.Id + " (type " + o.Type + "): flags " + string.Join(", ", work.Select(f => f.Flag + (f.On == null ? " over" : f.On.Value ? "" : " off"))) + (delay > 0 ? " in " + delay + " s" : ""));
+            Log.Info(s.Character?.Name + (left ? " left " : " used ") + o.Id + " (type " + o.Type + "): flags " + string.Join(", ", work.Select(f => f.Flag + (f.On == null ? " over" : f.On.Value ? "" : " off"))) + (delay > 0 ? " in " + delay + " s" : ""));
             void Now()
             {
                 foreach (var f in work)
@@ -244,10 +232,11 @@ namespace PsuServer.Servers
             foreach (var o in PlayObjects)
             {
                 if (o.Type != KeyPiece && o.Type != KeyTerminal || Far(s.Character, o) > StandsAt) continue;
-                var wants = Enumerable.Range(0, o.Type == KeyPiece ? 8 : 4).Select(i => Be16(o.Params, (o.Type == KeyPiece ? 8 : 0xC) + 2 * i)).Where(f => f < 0x100).ToList();
                 bool ready;
-                lock (gate) ready = wants.All(f => flags.Contains(f));
-                if (ready) Raise(s, o);
+                lock (gate) ready = Ready(o);
+                if (!ready) continue;
+                Raise(s, o);
+                if (o.Type == KeyPiece) UseUp(o);
             }
         }
 

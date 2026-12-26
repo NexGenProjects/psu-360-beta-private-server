@@ -39,6 +39,16 @@ namespace PsuServer.Data
             ms.Position = keep;
         }
 
+        /// <summary>A number already written (added 2026-12-25).</summary>
+        public int U16At(int at)
+        {
+            long keep = ms.Position;
+            ms.Position = at;
+            int v = ms.ReadByte() << 8 | ms.ReadByte();
+            ms.Position = keep;
+            return v;
+        }
+
         public void PatchPtr(int at, int target) { PatchU32(at, (uint)target); Pointers.Add(at); }
 
         public byte[] Finish(int root)

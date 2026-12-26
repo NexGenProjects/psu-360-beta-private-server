@@ -375,8 +375,9 @@ namespace MissionImporter.Sharing
             var all = AllMine();
             if (all.Count == 0) { MessageBox.Show(this, "There is no mission of yours in the list yet. The server's own missions aren't shared: everybody has them.", Text); return; }
             List<Mission> chosen;
-            using (var c = new MissionChooser("Share all my missions", "These go into one pack, shared as " + prof.Gamertag + ". Untick what you want to keep to yourself. Maps from other games are never in it: the pack says which it needs.",
-                "Share them", all.Select(m => (m.Name, m.Blocks.Count + " block" + (m.Blocks.Count == 1 ? "" : "s") + (m.Enabled ? "" : ", switched off"), true))))
+            var others = Taken.FromOthers();
+            using (var c = new MissionChooser("Share all my missions", "These go into one pack, shared as " + prof.Gamertag + ". Untick what you want to keep to yourself. Missions you got from other players are left unticked: they share them already.",
+                "Share them", all.Select(m => (m.Name, m.Blocks.Count + " block" + (m.Blocks.Count == 1 ? "" : "s") + (m.Enabled ? "" : ", switched off") + (others.TryGetValue(m.Name, out var by) ? ", from " + by : ""), !others.ContainsKey(m.Name)))))
             {
                 if (c.ShowDialog(this) != DialogResult.OK) return;
                 var on = new HashSet<string>(c.Chosen); chosen = all.Where(m => on.Contains(m.Name)).ToList();

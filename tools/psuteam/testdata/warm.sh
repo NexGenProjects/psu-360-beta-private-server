@@ -1,0 +1,4 @@
+# warm.sh <database base>: starts a practice server again and again until it has filled the copy with all its own lists
+. /e/psu-work/env.sh; cd /e/psu-work/psuteam/data; for n in $(seq 1 25); do D=srv/warm$n; rm -rf $D; mkdir -p $D; printf "mongo_uri = mongodb://localhost:49709\nmongo_db = $1\ngame_dir = E:/PSU backups/clad6cr-scratch/game\napi_port = 52150\npatch_port = 52151\nlogin_port = 52152\ngame_port = 52153\n" > $D/server.ini
+export MELTY_NET_DIR="$(cygpath -w $PWD/$D)" PSU_API_PORT=52150 PSU_LOGIN_PORT=52152 PSU_GAME_PORT=52153; ../repo-data/server/bin/Release/net48/PSUPrivateServer.exe --server >/dev/null 2>&1 & P=$!
+for i in $(seq 1 400); do sleep 1; grep -aq "game server listening" $D/server.log 2>/dev/null && break; done; I=$(ps -p $P | awk 'NR==2{print $4}'); taskkill //F //PID $I >/dev/null 2>&1; sleep 1; grep -aq "json files" $D/server.log && echo "$n again" || { echo ready; break; }; done

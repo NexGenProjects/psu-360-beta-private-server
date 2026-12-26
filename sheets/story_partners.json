@@ -585,17 +585,6 @@
    "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
   },
   {
-   "id": "desert-s-end-1-1",
-   "mission": "Desert's End 1",
-   "block": 1,
-   "npcs": [
-    25,
-    7
-   ],
-   "purpose": "fight beside the player: Laia Martinez and Lou",
-   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23"
-  },
-  {
    "id": "desert-s-end-1-2",
    "mission": "Desert's End 1",
    "block": 2,
@@ -604,18 +593,18 @@
     7
    ],
    "purpose": "fight beside the player: Laia Martinez and Lou",
-   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23; block 1 before the mission was put in Sega's order (tools/psuteam/block_order.py)"
   },
   {
-   "id": "desert-s-end-2-1",
-   "mission": "Desert's End 2",
+   "id": "desert-s-end-1-1",
+   "mission": "Desert's End 1",
    "block": 1,
    "npcs": [
     25,
     7
    ],
    "purpose": "fight beside the player: Laia Martinez and Lou",
-   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23"
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; block 2 before the mission was put in Sega's order (tools/psuteam/block_order.py)"
   },
   {
    "id": "desert-s-end-2-2",
@@ -626,7 +615,18 @@
     7
    ],
    "purpose": "fight beside the player: Laia Martinez and Lou",
-   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23; block 1 before the mission was put in Sega's order (tools/psuteam/block_order.py)"
+  },
+  {
+   "id": "desert-s-end-2-1",
+   "mission": "Desert's End 2",
+   "block": 1,
+   "npcs": [
+    25,
+    7
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Lou",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; block 2 before the mission was put in Sega's order (tools/psuteam/block_order.py)"
   },
   {
    "id": "desert-s-end-2-3",
@@ -680,7 +680,7 @@
     25
    ],
    "purpose": "fight beside the player: Laia Martinez",
-   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23"
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; block 2 before the mission was put in Sega's order (tools/psuteam/block_order.py)"
   },
   {
    "id": "hive-clean-up-2-2",
@@ -690,17 +690,7 @@
     25
    ],
    "purpose": "fight beside the player: Laia Martinez",
-   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
-  },
-  {
-   "id": "hive-clean-up-2-3",
-   "mission": "HIVE Clean-up 2",
-   "block": 3,
-   "npcs": [
-    25
-   ],
-   "purpose": "fight beside the player: Laia Martinez",
-   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23"
+   "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23; block 3 before the mission was put in Sega's order (tools/psuteam/block_order.py)"
   },
   {
    "id": "shadow-conspiracy-1-1",
@@ -889,17 +879,6 @@
    "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
   },
   {
-   "id": "price-of-genocide-1-1",
-   "mission": "Price of Genocide 1",
-   "block": 1,
-   "npcs": [
-    25,
-    6
-   ],
-   "purpose": "fight beside the player: Laia Martinez and Tonnio Rhima",
-   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
-  },
-  {
    "id": "price-of-genocide-1-2",
    "mission": "Price of Genocide 1",
    "block": 2,
@@ -908,7 +887,7 @@
     6
    ],
    "purpose": "fight beside the player: Laia Martinez and Tonnio Rhima",
-   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; block 1 before the mission was put in Sega's order (tools/psuteam/block_order.py)"
   },
   {
    "id": "price-of-genocide-1-3",
@@ -919,7 +898,18 @@
     6
    ],
    "purpose": "fight beside the player: Laia Martinez and Tonnio Rhima",
-   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; block 2 before the mission was put in Sega's order (tools/psuteam/block_order.py)"
+  },
+  {
+   "id": "price-of-genocide-1-1",
+   "mission": "Price of Genocide 1",
+   "block": 1,
+   "npcs": [
+    25,
+    6
+   ],
+   "purpose": "fight beside the player: Laia Martinez and Tonnio Rhima",
+   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23; block 3 before the mission was put in Sega's order (tools/psuteam/block_order.py)"
   },
   {
    "id": "price-of-genocide-2-1",
@@ -1024,17 +1014,6 @@
    "id": "illuminus-ambition-2-3",
    "mission": "Illuminus Ambition 2",
    "block": 3,
-   "npcs": [
-    25,
-    7
-   ],
-   "purpose": "fight beside the player: Laia Martinez and Lou",
-   "source": "read in this block's own script; tools/story_partners.py, added 2026-12-23"
-  },
-  {
-   "id": "illuminus-ambition-2-5",
-   "mission": "Illuminus Ambition 2",
-   "block": 5,
    "npcs": [
     25,
     7
@@ -1623,6 +1602,48 @@
    ],
    "purpose": "fight beside the player: Laia Martinez and Maya Shidow",
    "source": "the script puts them in the team in this zone on another map; tools/story_partners.py, added 2026-12-23; the same fight in the version with the scenes"
+  },
+  {
+   "id": "desert-s-end-2-5",
+   "mission": "Desert's End 2",
+   "block": 5,
+   "npcs": [
+    25,
+    7
+   ],
+   "purpose": "fight the boss beside the player: Laia Martinez and Lou",
+   "source": "quest pc214110 zone 4: they are in the team from zone 0 on (EVENT.entr_unit0140) and the boss's own routine EVENT.entr_unit0501 goes on with them; tools/psuteam/block_order.py, added 2026-12-25"
+  },
+  {
+   "id": "hive-clean-up-2-3",
+   "mission": "HIVE Clean-up 2",
+   "block": 3,
+   "npcs": [
+    25
+   ],
+   "purpose": "fight the boss beside the player: Laia Martinez",
+   "source": "quest pc215110 zone 3: EVENT.entr_unit0701 puts her in the team (Curtz too, whose partner file we have not); tools/psuteam/block_order.py, added 2026-12-25"
+  },
+  {
+   "id": "protect-the-festa-2-3",
+   "mission": "Protect the Festa 2",
+   "block": 3,
+   "npcs": [
+    25,
+    3
+   ],
+   "purpose": "fight the boss beside the player: Laia Martinez and Leo Berafort",
+   "source": "quest pc219110 zone 5: EVENT.entr_unit0300 puts both beside the player; tools/psuteam/block_order.py, added 2026-12-25"
+  },
+  {
+   "id": "the-mask-1-3",
+   "mission": "The Mask 1",
+   "block": 3,
+   "npcs": [
+    25
+   ],
+   "purpose": "fight the boss beside the player: Laia Martinez",
+   "source": "quest pc213100 zone 5: EVENT.entr_unit0110 puts her in the team; tools/psuteam/block_order.py, added 2026-12-25"
   }
  ]
 }

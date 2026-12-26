@@ -180,6 +180,9 @@ namespace PsuServer.Data
         /// </summary>
         public static Func<Character, HashSet<long>> TakenElsewhere = c => new HashSet<long>();
 
+        /// <summary>How many places of the game's bag a lent tool takes (0 or 1; Lobby.LentPlaces, set by the game server). The tool is never one of the character's items. Added 2026-12-25.</summary>
+        public static Func<Character, int> Lent = c => 0;
+
         /// <summary>The next id no item in this character's bag has, nor any other character online.</summary>
         public static long NewId(Character c)
         {
@@ -1498,7 +1501,7 @@ namespace PsuServer.Data
                 into.Count += count;
                 return true;
             }
-            if (c.Items.Count >= MaxItems) return false;
+            if (c.Items.Count >= MaxItems - Lent(c)) return false;
             into = new BagItem { Id = id, Code = code, Count = count, Type = type, Name = name };
             c.Items.Add(into);
             return true;

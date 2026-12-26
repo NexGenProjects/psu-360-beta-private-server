@@ -1,0 +1,2 @@
+# boss.sh <port> <mission>...: bosstrap.py on a copy with the traps in it
+. $(dirname $0)/server.sh; export HPP=100; O_=$1; shift; DB=PSUCopyPsutD$O_; python -X utf8 $HERE/copydb.py $DB "$@" >/dev/null; python -X utf8 $HERE/../mission_sets.py go "$@" --only traps --base $DB >/dev/null; up $O_ $DB; for m in "$@"; do timeout 200 python -B -X utf8 $HERE/bosstrap.py $DB "$m" 2>&1 | grep -v "plays layout" | cut -c1-600; done; down; python -X utf8 $HERE/copydb.py $DB drop

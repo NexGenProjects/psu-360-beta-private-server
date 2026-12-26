@@ -8,7 +8,7 @@ Boxes: tools/mission_drops.py --saved keeps a mission's box rows, and these miss
 gave nothing. Their rows are worked out as that tool does for the online missions: itemObjectDrop's entry for the box's table and type, at the rank's enemy level, in the
 area of the block the box stands in. A list that is neither the base nor the base with a bonus was changed by somebody: it is kept, and named.
 Clothes (added 2026-12-25): the outfits of sheets/pspi_clothes.json that are switched on and in the server's item lists, from their rank up: one more roll of their own
-for every enemy, and rows in each box's list; the bonus counts for them too. They are added on top of the base, never in it: undo, or drops off in that sheet, takes them out."""
+for every enemy, and rows in each box's list; the bonus counts for them too. The CAST sets of sheets/pspi_cast.json take their share of that same chance. They are added on top of the base, never in it: undo, or drops off in that sheet, takes them out."""
 import collections, hashlib, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import mission_drops as D      # noqa: E402
@@ -17,6 +17,7 @@ a = sys.argv; what, BASE = a[1:3]; opt = lambda k, d: a[a.index(k) + 1] if k in 
 DB = opt('--db', 'PSU'); PATCH = opt('--patch', 'E:/Phantasy Star Universe/PSU Clementine/PSU Game Works Here/DATA'); DEV = opt('--dev', 'E:/Emulators/Xbox 360/Xenia PSU Private EMU/dev')
 SHEET = json.load(open(os.path.join(HERE, '..', 'sheets', 'infinity_drops.json'), encoding='utf-8'))
 CLOTHES = json.load(open(os.path.join(HERE, '..', 'sheets', 'pspi_clothes.json'), encoding='utf-8'))
+CAST = json.load(open(os.path.join(HERE, '..', 'sheets', 'pspi_cast.json'), encoding='utf-8'))
 CLOTHES_ROLL = 9      # an enemy's roll of its own for clothes: what it drops besides stays as it was
 MARK = 'tools/infinity_drops.py'
 mg = D.Mongo('127.0.0.1', int(opt('--port', '27017')))
@@ -64,17 +65,20 @@ def dressed(rows, names, name, rank):
     """One list with its clothes: every enemy in it rolls once more for them, every box list gets them. The sheet's percents are the chance of ANY outfit and stay the
     same however many there are: the rank's outfits are dealt out among the mission's enemies and box lists, each outfit to one of them (in an order of its own in every
     mission), so all of them can be had in every mission, each enemy has its own, and a list grows by one row an outfit, not by one an outfit and enemy."""
-    d = CLOTHES['drops']; at = d['ranks'].index
-    fits = [r for r in CLOTHES['rows'] if r['install'] and r.get('drops', True) and at(r['from_rank']) <= at(rank) and '0906%02x00' % r['position'] in names] if d['on'] else []
-    if not fits: return rows
-    fits.sort(key=lambda f: hashlib.sha1(('%s %d' % (name, f['position'])).encode('utf-8')).digest())
+    d = CLOTHES['drops']; at = d['ranks'].index; kinds = []
+    for sheet, code, what in ((CLOTHES, '0906%02x00', 'clothes'), (CAST, '0a06%02x00', 'CAST parts')):
+        fits = [r for r in sheet['rows'] if r['install'] and r.get('drops', True) and at(r['from_rank']) <= at(rank) and code % r['position'] in names] if sheet['drops']['on'] else []
+        fits.sort(key=lambda f: hashlib.sha1(('%s %d' % (name, f['position'])).encode('utf-8')).digest())
+        if fits: kinds.append((fits, code, what, sheet['drops'].get('share')))
+    if not kinds: return rows
+    if len(kinds) == 1: kinds = [kinds[0][:3] + (1,)]                  # nothing to share with
+    else: kinds = [kinds[0][:3] + (1 - kinds[1][3],), kinds[1]]
     spots = [('enemy', e, None) for e in sorted({r['enemy'] for r in rows if r['kind'] == 'enemy'})] + [('box', typ, tab) for typ, tab in sorted({(r['boxType'], r['table']) for r in rows if r['kind'] == 'box'})]
     out, mid, title = list(rows), D.slug(name) + '-' + rank.lower(), name + ' ' + rank
     for i, (kind, who, tab) in enumerate(spots):
-        own = fits[i::len(spots)] or [fits[i % len(fits)]]
-        for f in own:
-            c = '0906%02x00' % f['position']; note = "Portable 2 Infinity's clothes: on the disc %s; here they drop from rank %s up" % ('its clothes shop sells it from page %d on' % f['shop'] if f['shop'] else 'a gift or a code', f['from_rank'])
-            head = [('_id', '%s:%s:%d:%s' % (mid, who, CLOTHES_ROLL, c) if kind == 'enemy' else '%s:type-%d:%d:%s' % (mid, who, tab, c)), ('name', f['name']), ('percent', round(d['kill' if kind == 'enemy' else 'box'] / len(own), 6)), ('amount', 1), ('kind', kind)]
+        for f, own, code, what, share in [(f, own, code, what, share) for fits, code, what, share in kinds for own in [fits[i::len(spots)] or [fits[i % len(fits)]]] for f in own]:
+            c = code % f['position']; note = "Portable 2 Infinity's %s: on the disc %s; here they drop from rank %s up" % (what, 'its clothes shop sells it from page %d on' % f['shop'] if f['shop'] else 'a gift or a code', f['from_rank'])
+            head = [('_id', '%s:%s:%d:%s' % (mid, who, CLOTHES_ROLL, c) if kind == 'enemy' else '%s:type-%d:%d:%s' % (mid, who, tab, c)), ('name', f['name']), ('percent', round(d['kill' if kind == 'enemy' else 'box'] * share / len(own), 6)), ('amount', 1), ('kind', kind)]
             out.append(collections.OrderedDict(head + ([('enemy', who), ('roll', CLOTHES_ROLL)] if kind == 'enemy' else [('boxType', who), ('table', tab)]) +
                        [('item', c), ('tier', 'Rare'), ('mission', mid), ('missionTitle', title), ('howItWorks', "One more roll a defeated enemy, for clothes only: percent is this item's chance a kill." if kind == 'enemy' else D.BOX_HOW), ('dropsBy', MARK), ('source', note)]))
     return out

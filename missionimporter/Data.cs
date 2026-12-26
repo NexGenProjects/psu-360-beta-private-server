@@ -577,7 +577,9 @@ namespace MissionImporter
         const string Missions = "Missions";
         /// <summary>A mission's other layouts (server/Data/MissionLayouts.cs), added 2026-12-23.</summary>
         const string LayoutList = " - Layouts";
-        static readonly string[] GroupKeys = { "endsFlag", "sega" }, DoorKeys = { "afterFlags", "waitsFlag", "raisesFlag" }, BoxKeys = { "raisesFlag", "waitsFlag", "breakableAt", "alsoFlags" };
+        /// <summary>Sega's own doors, fences, keys and switches of its blocks (server/Data/MissionSets.cs): the editor doesn't show them, keeps them, and takes them along when the mission gets another name. Added 2026-12-25.</summary>
+        const string SetList = " - Set";
+        static readonly string[] GroupKeys = { "endsFlag", "sega" }, DoorKeys = { "afterFlags", "afterAny", "segaBox", "waitsFlag", "worksFlag", "raisesFlag" }, BoxKeys = { "raisesFlag", "waitsFlag", "breakableAt", "alsoFlags" };
         static string KeptOf(Dictionary<string, object> row, string[] keys) { var kept = keys.Where(row.ContainsKey).ToDictionary(k => k, k => row[k]); return kept.Count == 0 ? "" : js.Serialize(kept); }
         static object WithKept(Dictionary<string, object> row, string kept) { if (!string.IsNullOrEmpty(kept)) foreach (var kv in (Dictionary<string, object>)js.DeserializeObject(kept)) row[kv.Key] = Plain(kv.Value); return row; }
         static object Plain(object o) => o is Dictionary<string, object> d ? d.ToDictionary(k => k.Key, k => Plain(k.Value)) : o is object[] a ? a.Select(Plain).ToList() : o is decimal n ? (double)n : o;
@@ -805,7 +807,9 @@ namespace MissionImporter
             using (var boxes = Db("-Boxes"))
             using (var drops = Db("-Drops"))
             {
-                if (!string.IsNullOrEmpty(oldName) && oldName != m.Name) Delete(oldName);
+                var sets = new List<object>();
+                if (!string.IsNullOrEmpty(oldName) && oldName != m.Name) { sets = db.All(oldName + SetList).Cast<object>().ToList(); Delete(oldName); }
+                if (sets.Count > 0) { db.DropCollection(m.Name + SetList); db.Insert(m.Name + SetList, sets); }
                 if (!m.NewCounter.Use && Counters.Any(c => c.Number == m.Counter)) m.City = Counters.First(c => c.Number == m.Counter).City;     // a counter lists its own city's missions (counter 4: Neudaiz)
                 int top = Array.IndexOf(Ranks, m.MaxRank);
                 var ranks = Ranks.Take(top + 1).Select(r => m.Ranks.FirstOrDefault(x => x.Rank == r) ?? RankRow.For(r)).ToList();
@@ -917,7 +921,7 @@ namespace MissionImporter
                         foreach (var d in before) main.Replace(list, S(d, "_id"), d);
                         db.DropCollection(LevelsBackup(name));
                     }
-                foreach (var part in new[] { " - Blocks", " - Enemies", " - Doors", " - Rewards", LayoutList }) db.DropCollection(name + part);
+                foreach (var part in new[] { " - Blocks", " - Enemies", " - Doors", " - Rewards", LayoutList, SetList }) db.DropCollection(name + part);
                 boxes.DropCollection(name);
                 if (serverOwn)
                 {

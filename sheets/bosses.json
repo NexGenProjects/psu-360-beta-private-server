@@ -1,6 +1,6 @@
 {
  "sheet": "bosses",
- "about": "Bosses in a mission map. One row = one TBossGate (object type 0x23, factory 821769F0, ctor 82176848, 0x1C bytes of parameters, two object numbers from slot), generated into Zones.Bosses. The gate makes its boss as it is built (821765B8 -> 82175B50, which takes the boss table 8200E650's row from params +0xC less one; BossText_AE: 0 De Ragnus, 1 De Ragan, 2 Onmagoug), unless the save's boss-defeated bit params +0x18 is set (82207F18; 65535 none). boss: the table's row (written +1 at +0xC, which 8239EF28 also gets at the defeat). Parameters: +0 intro_event and +2 event: event-state numbers (high nibble category 0-2, low 12 bits 0-255, set by script syscalls 143-148, checked by 149; 65535 none): with intro_event the boss waits until that event state is set, with none it appears at once. +4 flag_start, +6 flag_defeat (set when the boss falls), +8 flag_end (set when the fight is over, or at once when no boss could be made): map flags under 0x100 set by 8225F480, 65535 none; a map door waiting on key kind K opens on flag 0xF3 + K. cutscene (as of 2026-12-23): the boss's start scene, an id of the game's scene table 82726130 written into the gate's +0x10 (100 De Ragan, 200 Onmagoug, 300 Adahna Degahna, 400 De Ragnus, 500 Magas Maggahna, 600 Dimmagolus, 700 / 800 Dulk Fakis's two forms, 900 Zoal Goug), -1 none; the boss plays it itself, and passes over one whose files the game lacks (the beta holds only 100, 101, 200 and 201). defeat_scene (optional) is its death's, +0x14: cutscene + 1 when left out, -1 none. The fight starts once the server answers the game's 1112 with 1113 (gate tick 821762E8 waits on gate+0x170, set by 1113's handler 82175A28). style (added 2026-12-11): how the server runs its fight: 'dragon' (TBossParmDragonServer: boss_moves / boss_motions, 1109) or 'gyaos' (TBossDaiGyaosServer: gyaos_moves / gyaos_forms, 110A / 1114 / 1116 / 1117 / 1118, first-match move choice, stagger). form: the think table's form the fight uses (the gate's +0xE byte less one; the server writes 0 there, which the game reads as 0xFF, mod the form count: form 1 for Onmagoug). moves (added 2026-12-21): the boss row whose moves, forms and motions (boss_moves / gyaos_moves / gyaos_forms / boss_motions) it fights with, so a boss can stand in more than one mission. arena (added 2026-12-23): a gyaos_forms row whose arena points the fight uses, where the map is not the one its moves were made for; empty: its form's own. Added 2026-12-23: a dragon-style boss with a dragon_forms row fights by its own think under its own command (BossFight.Dragon.cs), and its arena may name a dragon_forms row too; part_mode 2: both heads' motion lists play (De Ragnus). Dimmagolus (boss 3) is gyaos style with messages of its own, 110B / 1119 / 111B-111E. style 'robot': Adahna Degahna and Magas Maggahna (robot_moves / robot_forms, 110F / 1110, BossFight.Robot.cs); 'fakis1': Dulk Fakis's first form (110C, BossFight.Fakis1.cs); 'fakis2': its second (110E, BossFight.DulkFakis2.cs). param (optional): the stats of the boss's own Param file in place of the rates, each [base, a level], plus element and element_percent. variant (optional): the gate's +0xA, 0 without it; 65535 in story missions and for Dulk Fakis's second form: the boss speaks.",
+ "about": "Bosses in a mission map. One row = one TBossGate (object type 0x23, factory 821769F0, ctor 82176848, 0x1C bytes of parameters, two object numbers from slot), generated into Zones.Bosses. The gate makes its boss as it is built (821765B8 -> 82175B50, which takes the boss table 8200E650's row from params +0xC less one; BossText_AE: 0 De Ragnus, 1 De Ragan, 2 Onmagoug), unless the save's boss-defeated bit params +0x18 is set (82207F18; 65535 none). boss: the table's row (written +1 at +0xC, which 8239EF28 also gets at the defeat). Parameters: +0 intro_event and +2 event: event-state numbers (high nibble category 0-2, low 12 bits 0-255, set by script syscalls 143-148, checked by 149; 65535 none): with intro_event the boss waits until that event state is set, with none it appears at once. +4 flag_start, +6 flag_defeat (set when the boss falls), +8 flag_end (set when the fight is over, or at once when no boss could be made): map flags under 0x100 set by 8225F480, 65535 none; a map door waiting on key kind K opens on flag 0xF3 + K. cutscene (as of 2026-12-23): the boss's start scene, an id of the game's scene table 82726130 written into the gate's +0x10 (100 De Ragan, 200 Onmagoug, 300 Adahna Degahna, 400 De Ragnus, 500 Magas Maggahna, 600 Dimmagolus, 700 / 800 Dulk Fakis's two forms, 900 Zoal Goug), -1 none; the boss plays it itself, and passes over one whose files the game lacks (the beta holds only 100, 101, 200 and 201). defeat_scene (optional) is its death's, +0x14: cutscene + 1 when left out, -1 none. The fight starts once the server answers the game's 1112 with 1113 (gate tick 821762E8 waits on gate+0x170, set by 1113's handler 82175A28). style (added 2026-12-11): how the server runs its fight: 'dragon' (TBossParmDragonServer: boss_moves / boss_motions, 1109) or 'gyaos' (TBossDaiGyaosServer: gyaos_moves / gyaos_forms, 110A / 1114 / 1116 / 1117 / 1118, first-match move choice, stagger). form: the think table's form the fight uses (the gate's +0xE byte less one; the server writes 0 there, which the game reads as 0xFF, mod the form count: form 1 for Onmagoug). moves (added 2026-12-21): the boss row whose moves, forms and motions (boss_moves / gyaos_moves / gyaos_forms / boss_motions) it fights with, so a boss can stand in more than one mission. arena (added 2026-12-23): a gyaos_forms row whose arena points the fight uses, where the map is not the one its moves were made for; empty: its form's own. Added 2026-12-23: a dragon-style boss with a dragon_forms row fights by its own think under its own command (BossFight.Dragon.cs), and its arena may name a dragon_forms row too; part_mode 2: both heads' motion lists play (De Ragnus). Dimmagolus (boss 3) is gyaos style with messages of its own, 110B / 1119 / 111B-111E. style 'robot': Adahna Degahna and Magas Maggahna (robot_moves / robot_forms, 110F / 1110, BossFight.Robot.cs); 'fakis1': Dulk Fakis's first form (110C, BossFight.Fakis1.cs); 'fakis2': its second (110E, BossFight.DulkFakis2.cs). param (optional): the stats of the boss's own Param file in place of the rates, each [base, a level], plus element and element_percent. variant (optional): the gate's +0xA, 0 without it; 65535 in story missions and for Dulk Fakis's second form: the boss speaks. map (as of 2026-12-25, not every row has it): the map file the place must be on for the row to count; two rows can share a place then.",
  "columns": [
   "id",
   "place",
@@ -448,7 +448,7 @@
    "flag_end": 65535,
    "save_bit": 65535,
    "cutscene": 700,
-   "purpose": "Dulk Fakis's first form in the last block of the full game's The Dark Satellite (HIVE Core)",
+   "purpose": "Dulk Fakis's first form in the full game's The Dark Satellite (HIVE Core)",
    "source": "request 2026-12-23: 'I noticed that enemys are not all in the game and bosses'; the full game's own gate in xf_qe_off_fm_010_0.afs (quest 110100): row 7, at 0, 0, 0 facing 0, scenes 700 and 701. Boss table 8200E650 rows 6 and 7: +0 82153158 says yes, +0x10 82143658 / 82143738 make TBossDulkFakis1Off (model en_xxx_1udkf_mg, the story quest's) / TBossDulkFakis1On (en_xxx_1udkf). cutscene stays -1 until a boss plays its own scenes from the gate: 700 then",
    "level_bonus": 5,
    "hp_rate": 25.0,
@@ -470,7 +470,8 @@
    "form": 0,
    "moves": "dulk-fakis-1",
    "arena": "",
-   "variant": 65535
+   "variant": 65535,
+   "map": "xf_sn_bs0701_00"
   },
   {
    "id": "dulk-fakis-2",
@@ -547,7 +548,8 @@
      5,
      0
     ]
-   }
+   },
+   "map": "xf_sn_bs0800_00"
   },
   {
    "id": "gate-ruler-of-the-plains-3",
@@ -790,7 +792,8 @@
    "form": 1,
    "moves": "onmagoug",
    "arena": "",
-   "variant": 65535
+   "variant": 65535,
+   "map": "xf_sn_bs0200_00"
   },
   {
    "id": "gate-karen-s-rescue-2-1",
@@ -909,7 +912,8 @@
      0
     ]
    },
-   "variant": 65535
+   "variant": 65535,
+   "map": "xf_sn_bs0300_00"
   },
   {
    "id": "gate-in-the-ruins-5-5",
@@ -951,7 +955,8 @@
    "form": 0,
    "moves": "de-ragnus",
    "arena": "",
-   "variant": 65535
+   "variant": 65535,
+   "map": "xf_sn_bs0400_00"
   },
   {
    "id": "gate-story-9-part-6-3",
@@ -1182,7 +1187,8 @@
      0
     ]
    },
-   "variant": 65535
+   "variant": 65535,
+   "map": "xf_sn_bs0800_00"
   },
   {
    "id": "gate-story-12-part-3-4",
@@ -1224,7 +1230,8 @@
    "form": 0,
    "moves": "dulk-fakis-1",
    "arena": "",
-   "variant": 65535
+   "variant": 65535,
+   "map": "xf_sn_bs0701_00"
   },
   {
    "id": "gate-seed-awakened-free-4",
@@ -9420,6 +9427,576 @@
    "form": 0,
    "moves": "de-ragan",
    "arena": "de-ragan-form@sn8016"
+  },
+  {
+   "id": "gate-the-dark-satellite-3",
+   "place": "the-dark-satellite-3",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "boss": 7,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": 700,
+   "purpose": "Dulk Fakis's first form in the full game's The Dark Satellite (HIVE Core)",
+   "source": "the row of dulk-fakis-1, where the boss stood before the mission's blocks were put in the order of Sega's quest (tools/psuteam/block_order.py), added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 25.0,
+   "atp_rate": 1.1,
+   "dfp_rate": 1.53,
+   "ata_rate": 1.19,
+   "evp_rate": 1.19,
+   "luck_rate": 1.0,
+   "exp_rate": 20.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 0,
+   "report_wait": 4.0,
+   "move_wait": 4.0,
+   "stats_source": "ParamServerDulkFakis_1.ynr +0x2D0 (su_boss_dulkfakis1_arm.nbl): HP 3800+260L, ATP 45+9L, DFP 14+4L, ATA 20+3L, EVP 20+3L, LUCK 100, as rates over enemy_levels at L 20-60 (hp 28.7-23.6, atp 1.1, dfp 1.52-1.55, ata and evp 1.18-1.26). EXP in the file is 14790 at every level; exp_rate is Onmagoug's instead, a choice. hit_ids as De Ragan's",
+   "style": "fakis1",
+   "form": 0,
+   "moves": "dulk-fakis-1",
+   "arena": "",
+   "variant": 65535,
+   "map": "xf_sn_bs0701_00"
+  },
+  {
+   "id": "gate-the-dark-satellite-4",
+   "place": "the-dark-satellite-4",
+   "pos": [
+    0.0,
+    -10.0,
+    -300.0
+   ],
+   "ry": 0.0,
+   "boss": 9,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": 800,
+   "purpose": "Dulk Fakis's second form in the full game's The Dark Satellite (block 4), and the row other missions' gates copy",
+   "source": "the row of dulk-fakis-2, where the boss stood before the mission's blocks were put in the order of Sega's quest (tools/psuteam/block_order.py), added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 12.3,
+   "atp_rate": 1.36,
+   "dfp_rate": 2.05,
+   "ata_rate": 1.25,
+   "evp_rate": 1.25,
+   "luck_rate": 1.0,
+   "exp_rate": 14.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 0,
+   "report_wait": 4.0,
+   "move_wait": 4.0,
+   "stats_source": "ParamServerDulkFakis_2.ynr (the full game's), base + growth x level: HP 2350 + 120, ATP 45 + 10, DFP 80 + 4, ATA 20 + 3, EVP 20 + 3, luck 100, EXP 19720, dark 5%; the rates are those over enemy_levels at levels 75-125. level = the mission's creature level + level_bonus. hit_ids as De Ragan's",
+   "style": "fakis2",
+   "form": 0,
+   "moves": "dulk-fakis-2",
+   "variant": 65535,
+   "arena": "",
+   "param": {
+    "hp": [
+     2350,
+     120
+    ],
+    "atp": [
+     45,
+     10
+    ],
+    "dfp": [
+     80,
+     4
+    ],
+    "ata": [
+     20,
+     3
+    ],
+    "evp": [
+     20,
+     3
+    ],
+    "luck": [
+     100,
+     0
+    ],
+    "exp": [
+     19720,
+     0
+    ],
+    "element": 12,
+    "element_percent": [
+     5,
+     0
+    ]
+   },
+   "map": "xf_sn_bs0800_00"
+  },
+  {
+   "id": "gate-rescue-the-maiden-4-2",
+   "place": "rescue-the-maiden-4-2",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "boss": 2,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": 200,
+   "purpose": "Onmagoug in Rescue the Maiden 4 (block 2): its own fight",
+   "source": "the row of gate-rescue-the-maiden-4-3, where the boss stood before the mission's blocks were put in the order of Sega's quest (tools/psuteam/block_order.py), added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 15.8,
+   "atp_rate": 1.3,
+   "dfp_rate": 1.75,
+   "ata_rate": 1.4,
+   "evp_rate": 1.05,
+   "luck_rate": 1.4,
+   "exp_rate": 20.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 0,
+   "report_wait": 4.0,
+   "move_wait": 6.0,
+   "stats_source": "ParamDaiGyaos.ynr record 1 (base + growth x level) as rates over enemy_levels; level = the mission's creature level + level_bonus. hit_ids as De Ragan's (slot 16: the gate's 1105 names the first)",
+   "style": "gyaos",
+   "form": 1,
+   "moves": "onmagoug",
+   "arena": "",
+   "variant": 65535,
+   "map": "xf_sn_bs0200_00"
+  },
+  {
+   "id": "gate-rescue-karen-5",
+   "place": "rescue-karen-5",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "boss": 4,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": 300,
+   "purpose": "Adahna Degahna in Rescue Karen (block 5): its own fight",
+   "source": "the row of gate-rescue-karen-8, where the boss stood before the mission's blocks were put in the order of Sega's quest (tools/psuteam/block_order.py), added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 10.8,
+   "atp_rate": 1.47,
+   "dfp_rate": 2.28,
+   "ata_rate": 1.86,
+   "evp_rate": 1.86,
+   "luck_rate": 0.6,
+   "exp_rate": 30.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 0,
+   "report_wait": 4.0,
+   "move_wait": 6.0,
+   "stats_source": "ParamServerAdahnaDegahna.ynr (the full game's): base + growth x level, exactly (param); the rates are what they come to at level 40. level = the mission's creature level + level_bonus. hit_ids as De Ragan's",
+   "style": "robot",
+   "form": 0,
+   "moves": "adahna-degahna",
+   "arena": "",
+   "param": {
+    "hp": [
+     1400,
+     120
+    ],
+    "atp": [
+     70,
+     12
+    ],
+    "dfp": [
+     60,
+     5
+    ],
+    "ata": [
+     20,
+     5
+    ],
+    "evp": [
+     20,
+     5
+    ],
+    "luck": [
+     20,
+     1
+    ],
+    "exp": [
+     5160,
+     0
+    ],
+    "element": 4,
+    "element_percent": [
+     5,
+     0
+    ]
+   },
+   "variant": 65535,
+   "map": "xf_sn_bs0300_00"
+  },
+  {
+   "id": "gate-in-the-ruins-5-2",
+   "place": "in-the-ruins-5-2",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "boss": 0,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": 400,
+   "purpose": "De Ragnus in In the Ruins 5 (block 2): its own fight",
+   "source": "the row of gate-in-the-ruins-5-5, where the boss stood before the mission's blocks were put in the order of Sega's quest (tools/psuteam/block_order.py), added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 16.4,
+   "atp_rate": 0.85,
+   "dfp_rate": 0.9,
+   "ata_rate": 4.1,
+   "evp_rate": 2.9,
+   "luck_rate": 1.35,
+   "exp_rate": 19.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 2,
+   "report_wait": 5.0,
+   "move_wait": 12.0,
+   "stats_source": "ParamDualHeadDragon.ynr as the full game ships it (AOTI 360 and the PC patch alike): HP 2000+180L, ATP 25+7L, DFP 20+2L, ATA 50+10L, EVP 50+7L, LUCK 60+L, EXP 2000+120L, as rates over enemy_levels at L 25-140 (added 2026-12-23). The beta's own file differs only in ATP 20+6L, LUCK 100+10L and EXP 6450. level = the mission's creature level + level_bonus. hit_ids as De Ragan's (its body, two necks and tail are parts of one boss). part_mode 2: both heads' motion lists play (823B4B50). report_wait: the offline server's 5 s (82915A90); move_wait: only for a game that stops reporting, since its moves of 0 s last until the boss is done",
+   "style": "dragon",
+   "form": 0,
+   "moves": "de-ragnus",
+   "arena": "",
+   "variant": 65535,
+   "map": "xf_sn_bs0400_00"
+  },
+  {
+   "id": "gate-story-12-part-3-2",
+   "place": "story-12-part-3-2",
+   "pos": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "boss": 6,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": 700,
+   "purpose": "Dulk Fakis in Story 12: part 3 (block 2): its own fight",
+   "source": "the row of gate-story-12-part-3-4, where the boss stood before the mission's blocks were put in the order of Sega's quest (tools/psuteam/block_order.py), added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 25.0,
+   "atp_rate": 1.1,
+   "dfp_rate": 1.53,
+   "ata_rate": 1.19,
+   "evp_rate": 1.19,
+   "luck_rate": 1.0,
+   "exp_rate": 20.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 0,
+   "report_wait": 4.0,
+   "move_wait": 4.0,
+   "stats_source": "ParamServerDulkFakis_1.ynr +0x2D0 (su_boss_dulkfakis1_arm.nbl): HP 3800+260L, ATP 45+9L, DFP 14+4L, ATA 20+3L, EVP 20+3L, LUCK 100, as rates over enemy_levels at L 20-60 (hp 28.7-23.6, atp 1.1, dfp 1.52-1.55, ata and evp 1.18-1.26). EXP in the file is 14790 at every level; exp_rate is Onmagoug's instead, a choice. hit_ids as De Ragan's",
+   "style": "fakis1",
+   "form": 0,
+   "moves": "dulk-fakis-1",
+   "arena": "",
+   "variant": 65535,
+   "map": "xf_sn_bs0701_00"
+  },
+  {
+   "id": "gate-desert-s-end-2-5",
+   "place": "desert-s-end-2-5",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "boss": 5,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": 500,
+   "purpose": "the boss Sega's quest ends with, in Desert's End 2 (block 5)",
+   "source": "quest pc214110 zone 4 map 501's own boss gate; template gate-desert-goliath-free-3; tools/psuteam/order_sheets.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 15.5,
+   "atp_rate": 1.3,
+   "dfp_rate": 1.95,
+   "ata_rate": 1.25,
+   "evp_rate": 0.5,
+   "luck_rate": 0.8,
+   "exp_rate": 20.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 0,
+   "report_wait": 4.0,
+   "move_wait": 6.0,
+   "stats_source": "ParamServerMagasMaggahna.ynr in the beta's own su_boss_MagasMaggahna.nbl (record at 0x230, growth at 0x25C): base + growth x level, exactly (param); the rates are about what they come to over levels 25-125 and are not used. level = the mission's creature level + level_bonus. hit_ids as De Ragan's",
+   "style": "robot",
+   "form": 0,
+   "moves": "magas-maggahna",
+   "arena": "",
+   "param": {
+    "hp": [
+     1400,
+     180
+    ],
+    "atp": [
+     70,
+     10
+    ],
+    "dfp": [
+     60,
+     4
+    ],
+    "ata": [
+     20,
+     3
+    ],
+    "evp": [
+     20,
+     1
+    ],
+    "luck": [
+     20,
+     1
+    ],
+    "exp": [
+     7890,
+     0
+    ],
+    "element": 2,
+    "element_percent": [
+     5,
+     0
+    ]
+   },
+   "variant": 1,
+   "map": "xf_sn_bs0501_00"
+  },
+  {
+   "id": "gate-hive-clean-up-2-3",
+   "place": "hive-clean-up-2-3",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "boss": 7,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": 700,
+   "purpose": "the boss Sega's quest ends with, in HIVE Clean-up 2 (block 3)",
+   "source": "quest pc215110 zone 3 map 701's own boss gate; template dulk-fakis-1; tools/psuteam/order_sheets.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 25.0,
+   "atp_rate": 1.1,
+   "dfp_rate": 1.53,
+   "ata_rate": 1.19,
+   "evp_rate": 1.19,
+   "luck_rate": 1.0,
+   "exp_rate": 20.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 0,
+   "report_wait": 4.0,
+   "move_wait": 4.0,
+   "stats_source": "ParamServerDulkFakis_1.ynr +0x2D0 (su_boss_dulkfakis1_arm.nbl): HP 3800+260L, ATP 45+9L, DFP 14+4L, ATA 20+3L, EVP 20+3L, LUCK 100, as rates over enemy_levels at L 20-60 (hp 28.7-23.6, atp 1.1, dfp 1.52-1.55, ata and evp 1.18-1.26). EXP in the file is 14790 at every level; exp_rate is Onmagoug's instead, a choice. hit_ids as De Ragan's",
+   "style": "fakis1",
+   "form": 0,
+   "moves": "dulk-fakis-1",
+   "arena": "",
+   "variant": 4,
+   "map": "xf_sn_bs0701_00"
+  },
+  {
+   "id": "gate-the-mask-1-3",
+   "place": "the-mask-1-3",
+   "pos": [
+    160.0,
+    0.0,
+    120.0
+   ],
+   "ry": 90.0,
+   "boss": 10,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": 900,
+   "purpose": "the boss Sega's quest ends with, in The Mask 1 (block 3)",
+   "source": "quest pc213100 zone 5 map 110's own boss gate; template gate-moonlight-beast-2-4; tools/psuteam/order_sheets.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 11.9,
+   "atp_rate": 1.24,
+   "dfp_rate": 1.5,
+   "ata_rate": 3.8,
+   "evp_rate": 1.95,
+   "luck_rate": 0.6,
+   "exp_rate": 34.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 1,
+   "report_wait": 4.0,
+   "move_wait": 6.0,
+   "stats_source": "ParamNewdaizDragon as the full game ships it (AOTI 360 and the PC patch alike): HP 800+150L, ATP 60+10L, DFP 10+4L, ATA 50+10L, EVP 30+5L, LUCK 20+L, EXP 1000+120L, as rates over enemy_levels at L 20-60. The beta's own file holds round placeholders (HP 10000+100L, every stat +10 a level, EXP 100), which are not used. level = the mission's creature level + level_bonus (the PC's quest 320300: creatures 15, arena 20). hit_ids as De Ragan's: its 11 parts (82008730: 7, 2, 2) count as De Ragan's do",
+   "style": "dragon",
+   "form": 0,
+   "moves": "zoal-goug",
+   "arena": "",
+   "map": "xf_sn_bs0110_00",
+   "variant": 65535
+  },
+  {
+   "id": "gate-protect-the-festa-2-3",
+   "place": "protect-the-festa-2-3",
+   "pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ry": 0.0,
+   "boss": 4,
+   "slot": 16,
+   "intro_event": 65535,
+   "event": 65535,
+   "flag_start": 65535,
+   "flag_defeat": 243,
+   "flag_end": 65535,
+   "save_bit": 65535,
+   "cutscene": 300,
+   "purpose": "the boss Sega's quest ends with, in Protect the Festa 2 (block 3)",
+   "source": "quest pc219110 zone 5 map 300's own boss gate; template gate-grove-of-fanatics-2-4; tools/psuteam/order_sheets.py, added 2026-12-25",
+   "level_bonus": 5,
+   "hp_rate": 10.8,
+   "atp_rate": 1.47,
+   "dfp_rate": 2.28,
+   "ata_rate": 1.86,
+   "evp_rate": 1.86,
+   "luck_rate": 0.6,
+   "exp_rate": 30.0,
+   "hit_ids": [
+    1024,
+    1055
+   ],
+   "part_mode": 0,
+   "report_wait": 4.0,
+   "move_wait": 6.0,
+   "stats_source": "ParamServerAdahnaDegahna.ynr (the full game's): base + growth x level, exactly (param); the rates are what they come to at level 40. level = the mission's creature level + level_bonus. hit_ids as De Ragan's",
+   "style": "robot",
+   "form": 0,
+   "moves": "adahna-degahna",
+   "arena": "",
+   "param": {
+    "hp": [
+     1400,
+     120
+    ],
+    "atp": [
+     70,
+     12
+    ],
+    "dfp": [
+     60,
+     5
+    ],
+    "ata": [
+     20,
+     5
+    ],
+    "evp": [
+     20,
+     5
+    ],
+    "luck": [
+     20,
+     1
+    ],
+    "exp": [
+     5160,
+     0
+    ],
+    "element": 4,
+    "element_percent": [
+     5,
+     0
+    ]
+   },
+   "variant": 4,
+   "map": "xf_sn_bs0300_00"
   }
  ]
 }

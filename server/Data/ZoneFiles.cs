@@ -19,7 +19,7 @@ namespace PsuServer.Data
         const int DoorClass = 6, DoorType = 27, DoorParams = 0x6C, DoorBlank = 24, DoorTail = 16;
         const int MapDoorSwitches = 0x10;
         const int KeyType = 31, KeyParams = 0x18, KeyWaits = 7;
-        const int PadType = 14, PadParams = 0x5C, PadListsAt = 0x1C, NoFlag = 0xFFFF;
+        const int PadType = 14, PadParams = 0x5C, PadListsAt = 0x1C, PadWorksAt = 0x3C, NoFlag = 0xFFFF;
         const int DressRoomClass = 1, DressRoomType = 0x3F, DressRoomParams = 8;     // TObjColliDressRoom (object table 8203F848, factory 8211E688, ctor 8211E520), added 2026-12-20
         const int TransporterType = 0x30, TransporterParams = 0x3C;      // TObjBossTransporter (factory 82110F98), added 2026-12-12      // TObjUnitTransporter (8211CE78): model 1500 + its first byte
         const int TextHeader = 12;
@@ -379,6 +379,8 @@ namespace PsuServer.Data
             w.F32(t.ToX - t.X); w.F32(t.ToY - t.Y); w.F32(t.ToZ - t.Z);
             w.Zero(start + PadListsAt - w.Position);
             if (hidden) { w.U16(t.ShowFlag); w.Fill(6, 0xFF); }
+            w.Fill(start + PadWorksAt - w.Position, 0xFF);
+            w.U16(ImportedMissions.PadWorks.TryGetValue(t.Id, out int works) ? works : NoFlag);      // dark, and carries nobody, until this flag is on (kind 2, the pad's row in the map; added 2026-12-25)
             w.Fill(start + PadParams - w.Position, 0xFF);
         }
 
@@ -715,7 +717,28 @@ namespace PsuServer.Data
         /// <summary>A block's play objects by the number the game names them with in 0F0A (the u16 at +4 of an object's identity). Added 2026-12-24.</summary>
         public static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Dictionary<int, Zones.LobbyObject>> PlayNumbers = new System.Collections.Concurrent.ConcurrentDictionary<string, Dictionary<int, Zones.LobbyObject>>();
 
-        public static List<Zones.LobbyObject> CaptionsAt(string place) => Zones.LobbyObjects.Where(o => o.Place == place && !string.IsNullOrEmpty(o.Caption) && o.Params.Length > 0x10).ToList();
+        public static List<Zones.LobbyObject> CaptionsAt(string place) => Zones.LobbyObjects.Where(o => o.Place == place && !string.IsNullOrEmpty(o.Caption) && o.Params.Length > 0x10).Concat(MissionSets.CaptionsAt(place)).ToList();
+
+        /// <summary>
+        /// What the set file made last on this thread calls the play's objects: the number the game names them with (their place in the list) and the word of the object marks (1212, 1213)
+        /// each has. The game gives a word to every object whose type has a half on Sega's server (table 8203F5E0, +8), in the list's order, 0x180 at most (823E7410). Added 2026-12-25.
+        /// </summary>
+        public sealed class Named
+        {
+            public Dictionary<int, Zones.LobbyObject> Numbers = new Dictionary<int, Zones.LobbyObject>();
+            public Dictionary<Zones.LobbyObject, int> Words = new Dictionary<Zones.LobbyObject, int>();
+            /// <summary>What the game calls an object in a hit: 0x400 + a running count over the list, which goes up by what each type takes (Takes). Added 2026-12-25: a mine or bad ground says nothing before it hits.</summary>
+            public Dictionary<uint, Zones.LobbyObject> Handles = new Dictionary<uint, Zones.LobbyObject>();
+            /// <summary>The block's checkpoints, the Level Editor's and Sega's own, in the list's order: the word of each and where it stands (added 2026-12-25).</summary>
+            public List<(int Word, float X, float Y, float Z)> Checkpoints = new List<(int, float, float, float)>();
+        }
+        const int CheckpointType = 49, FirstHandle = 0x400;
+        static bool IsCheckpoint(Zones.Thing t) => Zones.MapObjectKinds.Any(k => k.Id == t.Kind && k.ObjType == CheckpointType);
+        /// <summary>How many numbers an object of a type takes for hits: table 8203F5E0, +0x14, counted by 823E7410. All others take none. Checked against the numbers a real game named (tools/psuteam/testtraps/handles.py). Added 2026-12-25.</summary>
+        static readonly Dictionary<int, int> Takes = new Dictionary<int, int> { { 5, 1 }, { 9, 1 }, { 12, 1 }, { 23, 10 }, { 24, 30 }, { 25, 50 }, { 27, 1 }, { 35, 2 }, { 39, 1 }, { 41, 1 }, { 43, 1 }, { 44, 1 }, { 48, 1 }, { 51, 1 }, { 52, 1 }, { 54, 1 }, { 56, 1 } };
+        [ThreadStatic] public static Named LastNamed;
+        const int ObjectSize = 0x34;      // what Standard writes for each object
+        static readonly HashSet<int> Marked = new HashSet<int> { 5, 9, 12, 17, 20, 22, 23, 24, 25, 31, 35, 39, 43, 44, 48, 49, 51, 52, 54, 55, 56, 57 };
 
         public static List<Zones.LobbyObject> SpeakersAt(string place) => Zones.LobbyObjects.Where(o => o.Place == place && o.Talk >= 0 && o.Lines.Length > 0).ToList();
 
@@ -841,7 +864,7 @@ namespace PsuServer.Data
 
         /// <summary>
         /// A Map object's settings (sheets/map_objects.json, as the PSP's own most common ones): its model first, then the kind's defaults.
-        /// Scenery (type 4): s16 model, 0, f32 size, 0, FF, 0. Checkpoint (49): model, where a player comes back (20, 0, -40 from it, facing 180), 40.
+        /// Scenery (type 4): s16 model, 0, f32 size, 0, FF, 0. Checkpoint (49): model, where a player comes back (20, 0, -40 from it, facing 180).
         /// Healing pad (50) and PP refill (62): model, 0, 0. The rest FF.
         /// </summary>
         static void ThingBody(RelWriter w, Zones.Thing t, Zones.MapObjectKind k)
@@ -853,7 +876,7 @@ namespace PsuServer.Data
                     w.U16((ushort)t.Model); w.U16(0); w.F32(t.Scale > 0 ? t.Scale : 1f); w.U16(0); w.U8(0xFF); w.U8(0);
                     break;
                 case 49:
-                    w.U8((byte)t.Model); w.Zero(7); w.Fill(4, 0xFF); w.F32(20f); w.F32(0f); w.F32(-40f); w.F32(180f); w.U8(40); w.U8(0);
+                    w.U8((byte)t.Model); w.Zero(7); w.Fill(4, 0xFF); w.F32(20f); w.F32(0f); w.F32(-40f); w.F32(180f);      // no flag to wait for: up to 2026-12-25 it wrote 40, 0 there, flag 0x2800, which the game knows nothing of and leaves out (821B68D0 -> 821B6760: 0 to FF only)
                     break;
                 default:                // 50 healing pad, 62 PP refill
                     w.U8((byte)t.Model); w.U8(0); w.U8(0);
@@ -955,13 +978,16 @@ namespace PsuServer.Data
                 var bosses = Zones.Bosses.Where(b => b.Place == m.Id).ToList();
                 var fences = Zones.Fences.Where(f => f.Place == m.Id).ToList();
                 var things = Zones.Things.Where(t => t.Place == m.Id && Zones.MapObjectKinds.Any(k => k.Id == t.Kind && k.Tool == "object")).ToList();
+                things.RemoveAll(t => IsCheckpoint(t) && raws.Any(r => r.Type == CheckpointType && Math.Abs(r.X - t.X) < 2 && Math.Abs(r.Z - t.Z) < 2));      // Sega's own checkpoint stands there (added 2026-12-25)
                 int setObjects = raws.Count + dressers.Count + transporters.Count + things.Count + fences.Count * 2 + fences.Count(f => f.TerminalModel >= 0) + npcs.Count + talkers.Count + bosses.Count + pads.Count + shops.Count * 2 + objects.Count + doors.Count + goals.Count + keys.Count + arrivals.Count + spawns.Count + boxes.Count + markers.Count + mapDoors.Count + 1;
                 w.U16(setObjects);
                 if (i == 0)      // the play's objects come last, and the game names an object by its place in this list (added 2026-12-24)
                 {
                     var own = plays.SelectMany(x => x.Objects).ToList();
                     PlayNumbers[m.Id] = Enumerable.Range(0, own.Count).ToDictionary(n => setObjects - own.Count + n, n => own[n]);
+                    LastNamed = new Named { Numbers = PlayNumbers[m.Id] };
                 }
+                int firstObject = w.Position + 4;
                 w.Ptr(w.Position + 4);
 
                 int entranceParams = Standard(w, EntranceClass, EntranceType, saved?.X ?? m.X, saved?.Y ?? m.Y, saved?.Z ?? m.Z, 0, saved?.Dir ?? m.Dir, 0, EntranceParams);
@@ -992,6 +1018,30 @@ namespace PsuServer.Data
                 var transporterParams = transporters.Select(t => Standard(w, 0, TransporterType, t.X, t.Y, t.Z, 0, t.Ry, 0, TransporterParams)).ToList();     // last of all: its mark word is the game's running count, so nothing before it moves
                 var dresserParams = dressers.Select(d => Standard(w, DressRoomClass, DressRoomType, d.X, d.Y, d.Z, 0, d.Ry, 0, DressRoomParams)).ToList();     // after the teleporters, so no running number moves (added 2026-12-20)
                 var rawParams = raws.Select(o => Standard(w, o.Class, o.Type, o.X, o.Y, o.Z, o.Rx, o.Ry, o.Rz, o.Params.Length)).ToList();     // last of all, so no running number moves (added 2026-12-21)
+
+                if (i == 0 && (LastNamed.Numbers.Count > 0 || things.Any(IsCheckpoint)))      // the words and hit numbers of the play's objects: counted over the list just written
+                {
+                    int word = 0, handle = FirstHandle;
+                    var points = things.Where(t => IsCheckpoint(t)).Select(t => (t.X, t.Y, t.Z)).Concat(raws.Where(r => r.Type == CheckpointType).Select(r => (r.X, r.Y, r.Z))).ToList();
+                    for (int n = 0; n < setObjects; n++)
+                    {
+                        int type = w.U16At(firstObject + n * ObjectSize + 0xE);
+                        LastNamed.Numbers.TryGetValue(n, out var o);
+                        if (Takes.TryGetValue(type, out int takes))
+                        {
+                            if (o != null) LastNamed.Handles[(uint)handle] = o;
+                            handle += takes;
+                        }
+                        if (!Marked.Contains(type)) continue;
+                        if (word < Marks && o != null) LastNamed.Words[o] = word;
+                        if (word < Marks && type == CheckpointType && LastNamed.Checkpoints.Count < points.Count)
+                        {
+                            var at = points[LastNamed.Checkpoints.Count];
+                            LastNamed.Checkpoints.Add((word, at.X, at.Y, at.Z));
+                        }
+                        word++;
+                    }
+                }
 
                 w.PatchPtr(entranceParams, w.Position);
                 EntranceBody(w, m.Entry, saved != null ? 0f : EntranceWalkIn);
@@ -1118,7 +1168,7 @@ namespace PsuServer.Data
             }
             int track = music >= 0 ? music : maps[0].Music;       // music: the mission's own choice in MongoDB (0 = none), or -1 for the zones sheet's
             if (track > 0 && !TrackInGame(track)) track = 0;      // a track whose file the game lacks (the full game's, before the DLC Importer copies it): none, added 2026-12-21
-            if (track > 0 || partner != null || plays.Count > 0 || GoesOnAt(maps[0]).Any() || homes.Any(m => m.Kind == "room" || TalkersAt(m.Id).Count > 0 || SpeakersAt(m.Id).Count > 0 || CaptionsAt(m.Id).Count > 0 || Zones.StoryScenes.Any(x => x.Place == m.Id)))
+            if (track > 0 || partner != null || plays.Any(p => p.Routines.Length > 0) || GoesOnAt(maps[0]).Any() || homes.Any(m => m.Kind == "room" || TalkersAt(m.Id).Count > 0 || SpeakersAt(m.Id).Count > 0 || CaptionsAt(m.Id).Count > 0 || Zones.StoryScenes.Any(x => x.Place == m.Id)))
             {
                 var texts = new List<string> { maps[0].Name };
                 StoryScripts.AddTexts(staged.Concat(plays).ToList(), texts);      // at the numbers the scenes' routines use (added 2026-12-23)
@@ -1190,7 +1240,7 @@ namespace PsuServer.Data
                         for (var one = partner; one != null; one = one.Next) if (one.Npc > 0)      // each in turn: the call waits for its 100F (added 2026-12-23)
                             code.AddRange(new uint[] { 0x02, (uint)one.Npc, 0x03, Bits(one.X), 0x03, Bits(one.Y), 0x03, Bits(one.Z), 0x03, Bits(one.Dir),
                                 0x61, (uint)Generated.MagActs.PartyCreateSyscall, 0x02, (uint)one.Slot, 0x61, (uint)Generated.MagActs.PartyTeamSyscall });
-                    foreach (var play in e == 2 && partner?.Onward == null ? plays : new List<StoryScripts.Scene>())      // the block's own play begins once the scene is over and the partners are there (added 2026-12-23)
+                    foreach (var play in e == 2 && partner?.Onward == null ? plays.Where(p => p.Routines.Length > 0).ToList() : new List<StoryScripts.Scene>())      // the block's own play begins once the scene is over and the partners are there (added 2026-12-23)
                     {
                         Link(e, code.Count + 1, "SCN." + play.Id);
                         code.AddRange(new uint[] { 0x4C, 0xFFFFFFFF });

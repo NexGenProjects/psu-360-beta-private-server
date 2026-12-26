@@ -84,6 +84,8 @@ namespace PsuServer.Data
                     var others = MissionLayouts.Build(m, rows, db, boxes);      // its random layouts (added 2026-12-23)
                     Add(rows);
                     MissionLayouts.Add(others, Add);
+                    MissionSets.Load(name, rows.Maps, db);      // Sega's own doors, fences, keys and switches of its blocks (added 2026-12-25)
+                    MissionSets.OpenTheRest(name, rows.Maps);
                     Loaded.Add(name);
                     if (Text(m, "ownDrops").Equals("True", StringComparison.OrdinalIgnoreCase)) OwnDrops.Add(name);
                     Log.Info("imported missions: " + name + " (" + rows.Maps.Count + " blocks, " + rows.Missions.Count + " ranks, " + rows.Spawns.Count + " enemy groups, " + rows.Boxes.Count + " boxes" + (others.Rows.Count > 0 ? ", " + others.Rows.Count + " other layouts" : "") + ")");
@@ -121,8 +123,9 @@ namespace PsuServer.Data
             public HashSet<Zones.MapDoor> ScriptedDoors = new HashSet<Zones.MapDoor>();
             public Dictionary<string, string> GoalsAfter = new Dictionary<string, string>();
             public Dictionary<string, int> GoalFlags = new Dictionary<string, int>();
-            public Dictionary<string, int> GoesOn = new Dictionary<string, int>(), FightFlags = new Dictionary<string, int>(), EndFlags = new Dictionary<string, int>(), PadFlags = new Dictionary<string, int>();
+            public Dictionary<string, int> GoesOn = new Dictionary<string, int>(), FightFlags = new Dictionary<string, int>(), EndFlags = new Dictionary<string, int>(), PadFlags = new Dictionary<string, int>(), PadWorks = new Dictionary<string, int>();
             public Dictionary<string, List<int>> GoalsWait = new Dictionary<string, List<int>>();
+            public HashSet<string> GoalsAny = new HashSet<string>();
             public Dictionary<string, int> BoxesAfter = new Dictionary<string, int>();
             public Dictionary<string, string> DoorsAfter = new Dictionary<string, string>();
             public Dictionary<string, string> FencesAfter = new Dictionary<string, string>();      // fight fence -> the spawn whose group opens it (added 2026-12-21)      // fight door -> the spawn whose group opens it (added 2026-12-21)
@@ -231,8 +234,11 @@ namespace PsuServer.Data
         /// warp pad raises once it has carried someone (raisesFlag; its waitsFlag is its show flag), and the flags a next or end door waits for (afterFlags, a
         /// list: all of them on). Such a way on stays where it stands and comes out by OwnWayFlag.
         /// </summary>
-        public static readonly Dictionary<string, int> EndFlags = new Dictionary<string, int>(), PadFlags = new Dictionary<string, int>();
+        public static readonly Dictionary<string, int> EndFlags = new Dictionary<string, int>(), PadFlags = new Dictionary<string, int>(), PadWorks = new Dictionary<string, int>();      // PadWorks: a warp pad that lies there dark and carries nobody until this flag is on (worksFlag, Sega's list at +0x3C; added 2026-12-25)
         public static readonly Dictionary<string, List<int>> GoalsWait = new Dictionary<string, List<int>>();
+        /// <summary>The ways on that come out once any one of their flags is on (the door row's afterAny; +5 = 0 of Sega's door), not all of them. Added 2026-12-25.</summary>
+        public static readonly HashSet<string> GoalsAny = new HashSet<string>();
+        public static bool WayOpen(string id, ICollection<int> on) => GoalsWait.TryGetValue(id, out var w) && (GoalsAny.Contains(id) ? w.Any(on.Contains) : w.All(on.Contains));
         public const int OwnWayFlag = 199;
         /// <summary>A fight door (MapDoor id) and the spawn whose group, once down, sets its flag (ClearFlag). Added 2026-12-21.</summary>
         public static readonly Dictionary<string, string> DoorsAfter = new Dictionary<string, string>();
@@ -298,6 +304,9 @@ namespace PsuServer.Data
                     Menu = Clip(Text(m, "location", name), 15), Title = Text(b, "title", "Block " + (i + 1)), Music = I(b, "music", -1),
                     X = F(b, "x"), Y = F(b, "y"), Z = F(b, "z"), Dir = F(b, "facing"), Init = new uint[] { 0x50006, 0x1, 0x400, 0x100, 0x1400 } });
             }
+            // a boss row that names a map (sheets/bosses.json, map) counts only while its place is on it: a mission's blocks can be put in another order, and both orders have their rows (added 2026-12-25)
+            if (Zones.Bosses.Any(x => x.Map != null && r.Maps.Any(p => p.Id == x.Place && p.File != x.Map)))
+                Zones.Bosses = Zones.Bosses.Where(x => x.Map == null || !r.Maps.Any(p => p.Id == x.Place && p.File != x.Map)).ToArray();
             string Place(int block) => block >= 1 && block <= r.Maps.Count ? r.Maps[block - 1].Id : throw new Exception("block " + block + " is not one of its " + r.Maps.Count + " blocks");
 
             // ranks: C is the quest itself, B +1, A +2, S +3, S2 +4, as the sheets' missions
@@ -366,7 +375,7 @@ namespace PsuServer.Data
                 string kind = Text(d, "kind"), id = slug + "-" + Text(d, "_id"), place = Place(block);
                 Zones.BlockDoor Gate(string to, string ends, int number, int entry, float ax, float ay, float az, float adir) => new Zones.BlockDoor {
                     Id = id, Place = place, To = to, Ends = ends, Number = number, Entry = entry, Anim = 2, X = F(d, "x"), Y = F(d, "y"), Z = F(d, "z"), Ry = F(d, "facing"),
-                    ArriveX = ax, ArriveY = ay, ArriveZ = az, ArriveDir = adir, Box = DoorBox, Move = DoorMove, CameraBox = CameraBox, CameraMove = CameraMove };
+                    ArriveX = ax, ArriveY = ay, ArriveZ = az, ArriveDir = adir, Box = SegaBox(d, 0, 4, DoorBox), Move = SegaBox(d, 4, 3, DoorMove), CameraBox = SegaBox(d, 13, 4, CameraBox), CameraMove = SegaBox(d, 17, 3, CameraMove) };
                 switch (kind)
                 {
                     case "next":
@@ -395,6 +404,7 @@ namespace PsuServer.Data
                         r.Teleporters.Add(new Zones.Teleporter { Id = id, Place = place, X = F(d, "x"), Y = F(d, "y"), Z = F(d, "z"), Ry = F(d, "facing"),
                             ToX = F(d, "arriveX"), ToY = F(d, "arriveY"), ToZ = F(d, "arriveZ"), ToDir = F(d, "arriveFacing"), Radius = F(d, "radius", 20), Warp = true, ShowFlag = Flag(d, "waitsFlag") ?? 0xFFFF, Model = I(d, "model") });      // model: the PSP maps have pads of their own (added 2026-12-25)
                         if (Flag(d, "raisesFlag") is int carried) r.PadFlags[r.Teleporters.Last().Id] = carried;
+                        if (Flag(d, "worksFlag") is int lit) r.PadWorks[r.Teleporters.Last().Id] = lit;
                         break;
                     default: throw new Exception("door " + id + ": kind \"" + kind + "\" (next, back, start, end, door or warp)");
                 }
@@ -479,6 +489,7 @@ namespace PsuServer.Data
                 if (way == null) { Log.Warn("imported missions: door " + Text(d, "_id") + " can't wait on its flags: it is there from the start"); continue; }
                 r.GoalFlags[way.Id] = OwnWayFlag;
                 r.GoalsWait[way.Id] = FlagsOn(d);
+                if (On(d, "afterAny")) r.GoalsAny.Add(way.Id);
             }
             foreach (var d in doors.Where(x => (Text(x, "kind") == "end" || Text(x, "kind") == "next") && FlagsOn(x).Count == 0 && Text(x, "afterFight").Length > 0 && !WaitsOnBoss(x, r)))      // next: added 2026-12-23, an arena that is not the last block
             {
@@ -519,6 +530,10 @@ namespace PsuServer.Data
                 else if (r.Groups.Any(g => g.Raw.EndsWith("-boss") && r.BlockDoors.Any(b => b.Place == map.Id && r.GoalsAfter.TryGetValue(b.Id, out var after) && after == g.Id))) r.BoxesAfter[map.Id] = FinishPadFlag;
             }
         }
+
+        /// <summary>Part of a way on's own twenty numbers (its row's segaBox: +0xC to +0x5B of Sega's door: how wide it is, which way one walks, the camera), or the usual ones. Added 2026-12-25.</summary>
+        static float[] SegaBox(Dictionary<string, object> door, int at, int n, float[] usual) => door.TryGetValue("segaBox", out var v) && v is List<object> all && all.Count == 20
+            ? all.Skip(at).Take(n).Select(x => Convert.ToSingle(x, CultureInfo.InvariantCulture)).ToArray() : usual;
 
         static List<int> FlagsOn(Dictionary<string, object> door) => door.TryGetValue("afterFlags", out var v) && v is System.Collections.IEnumerable many && !(v is string)
             ? many.Cast<object>().Select(x => (int)Convert.ToDouble(x, CultureInfo.InvariantCulture)).Where(f => f > 0 && f < 0x100).ToList() : new List<int>();
@@ -1118,7 +1133,9 @@ namespace PsuServer.Data
             foreach (var kv in r.FightFlags) FightFlags[kv.Key] = kv.Value;
             foreach (var kv in r.EndFlags) EndFlags[kv.Key] = kv.Value;
             foreach (var kv in r.PadFlags) PadFlags[kv.Key] = kv.Value;
+            foreach (var kv in r.PadWorks) PadWorks[kv.Key] = kv.Value;
             foreach (var kv in r.GoalsWait) GoalsWait[kv.Key] = kv.Value;
+            GoalsAny.UnionWith(r.GoalsAny);
             foreach (var kv in r.BoxesAfter) BoxesAfter[kv.Key] = kv.Value;
             foreach (var kv in r.DoorsAfter) DoorsAfter[kv.Key] = kv.Value;
             foreach (var kv in r.FencesAfter) FencesAfter[kv.Key] = kv.Value;

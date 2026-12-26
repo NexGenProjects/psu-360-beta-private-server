@@ -65,6 +65,8 @@ namespace PsuServer.Data
                 if (s.Texts.Any(t => others.Any(f => f.Texts.TryGetValue(t.Key, out var other) && other != t.Value))) { Log.Warn("story play " + s.Id + ": its text numbers are taken, left out"); continue; }
                 found.Add(s);
             }
+            var set = MissionSets.At(home);      // Sega's own doors, fences, keys and switches of an ordinary mission's block (added 2026-12-25)
+            if (set != null && set.MapId == map.MapId && set.Area == map.Area) found.Add(set);
             return found;
         }
 

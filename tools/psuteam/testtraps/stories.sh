@@ -1,0 +1,8 @@
+# stories.sh <port 52100-52196> <bot> <mission>...: the stories' own trap bots on a practice server of their own database copy. EXE: the server; BD: folder of the bot (added 2026-12-25)
+. /e/psu-work/env.sh; O=$1; BOT=$2; shift 2; H=/e/psu-work/psuteam/traps; X=${EXE:-$H/bin/PSUPrivateServer.exe}; D=$PSU_RUN/traps-s$O; rm -rf $D; mkdir -p $D $H/res; DB=PSUCopyPsutDs$O; HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -W)
+printf "mongo_uri = mongodb://localhost:49709\nmongo_db = $DB\ngame_dir = E:/PSU backups/clad6cr-scratch/game\napi_port = $O\npatch_port = $((O+1))\nlogin_port = $((O+2))\ngame_port = $((O+3))\n" > $D/server.ini
+export MELTY_NET_DIR="$(cygpath -w $D)" PSU_API_PORT=$O PSU_LOGIN_PORT=$((O+2)) PSU_GAME_PORT=$((O+3)) PYTHONIOENCODING=utf-8 PYTHONDONTWRITEBYTECODE=1; unset PSU_TEST_MISSIONS PSU_MONGO
+until mkdir /e/psu-work/dbcopy.lock 2>/dev/null; do sleep 3; done; python -X utf8 $HERE/storydb.py $DB >/dev/null; rmdir /e/psu-work/dbcopy.lock
+$X --server > $D/stdout.txt 2>&1 & P=$!; for i in $(seq 1 600); do netstat -ano | grep -q ":$((O+3)) .*LISTEN" && break; sleep 1; done; sleep 1
+for m in "$@"; do F="$H/res/$BOT-$m.txt"; timeout ${T:-200} python -B -X utf8 ${BD:-/e/psu-work/lumia/scenes/tools}/$BOT.py E:/psu-work/matthew.json E:/psu-work/psuteam/traps/rows.json "$m" C > "$F" 2>&1; echo "exit $?" >> "$F"; echo "== $m: $(grep -a '^PASS\|^FAIL\|^!!\|WRONG\|^exit\|Error' "$F" | cut -c1-220 | tail -8 | tr '\n' '|')"; done
+I=$(ps -p $P | awk 'NR==2{print $4}'); [ -n "$I" ] && taskkill //F //PID $I >/dev/null 2>&1; sleep 1; cp $D/server.log $H/run/last-s$O.log; rm -rf $D; python -X utf8 $HERE/storydb.py $DB drop
