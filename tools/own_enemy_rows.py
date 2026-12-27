@@ -40,7 +40,7 @@ def main():
     own = load('own_types.json')
     types = {r['enemy']: r for r in own['rows']} if own.get('on') else {}
     psp = load('pspi_types.json')                                       # Portable 2 Infinity's own bodies (tools/pspi_enemies.py, added 2026-12-25): row 1000 + its kind, kind = its type in the game
-    types.update({r['enemy']: {'row': r['row'], 'kind': r['type'], 'sheet': 'pspi_types'} for r in psp['rows']} if psp['on'] else {})
+    types.update({r['enemy']: {'row': r['row'], 'kind': r['type'], 'sheet': 'pspi_types'} for r in psp['rows'] if r['group'] in psp['groups']} if psp['on'] else {})
     out = []
     for s in load('stand_ins.json')['rows']:
         name, like = s['name'], by_id[s['stand_in']]

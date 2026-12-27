@@ -3581,6 +3581,63 @@
    "notes": "Hit: +0 1, +0x14 attacker, +0x18 target, +0x24 and +0x34 their status {flags, flags, hp, 2 bytes}, +0x44 position, +0x54 attack data. Flags 1 = hurt, 0x20000 = dead +4 the damage (823AB410 hands it to the result). Status flags: 1 hurt, 0x10 missed, 0x20000 dead, 0x400000 critical. +0x54 the attack's flags: 0x1200 draws the number in white (7 own, 8 others), 0x1400 in green (82334FC0, 8217C670, window 822AB1B8); +0x34 0x80000 plays the healing effect."
   },
   {
+   "id": "status-set",
+   "server": "game",
+   "dir": "S2C",
+   "cmd": "0E09",
+   "name": "StatusSet",
+   "size": 64,
+   "channel": 3,
+   "fields": [
+    {
+     "name": "Lid",
+     "off": 8,
+     "type": "u16",
+     "value": "arg"
+    },
+    {
+     "name": "DestType",
+     "off": 28,
+     "type": "u32be",
+     "value": "0x11300"
+    },
+    {
+     "name": "DestGid",
+     "off": 32,
+     "type": "u32",
+     "value": "arg"
+    },
+    {
+     "name": "Who",
+     "off": 44,
+     "type": "u32",
+     "value": "arg"
+    },
+    {
+     "name": "Flags",
+     "off": 48,
+     "type": "u32",
+     "value": "arg"
+    },
+    {
+     "name": "Ailments",
+     "off": 52,
+     "type": "u32",
+     "value": "arg"
+    },
+    {
+     "name": "Hp",
+     "off": 56,
+     "type": "u32",
+     "value": "arg"
+    }
+   ],
+   "client_handler": "821719E0",
+   "swap": "82171718",
+   "verified": "static",
+   "notes": "One character's or creature's status as it is now: flags, ailment word (ailments.json bits) and health, +0x3C two bytes. The game puts them in place of what it had (82170CB0) and shows them, with no reaction (vtable +0x4C is empty). The server sends it for whoever has an ailment, once a second and to a player who comes in (added 2026-12-26)."
+  },
+  {
    "id": "bag",
    "server": "game",
    "dir": "S2C",

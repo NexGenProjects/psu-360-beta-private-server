@@ -206,7 +206,7 @@ namespace PsuServer.Data
         public Character MagView(Character c)
         {
             var v = new Character { View = true, Xuid = c.Xuid, Slot = c.Slot, Name = c.Name, MagKey = c.MagKey, MagFolder = c.MagFolder, RoomId = c.RoomId, MagName = c.MagName, MagDue = c.MagDue,
-                MagForm = c.MagForm, MagStats = c.MagStats.ToArray().ToList(), MagBoards = (string[])c.MagBoards.Clone(), MagBoardJobs = (string[])c.MagBoardJobs.Clone(), MagBoardsUsed = (int[])c.MagBoardsUsed.Clone(),
+                MagForm = c.MagForm, MagStats = c.MagStats.ToArray().ToList(), MagBoards = (string[])c.MagBoards.Clone(), MagBoardJobs = (string[])c.MagBoardJobs.Clone(), MagBoardPaid = (string[])c.MagBoardPaid.Clone(), MagBoardsUsed = (int[])c.MagBoardsUsed.Clone(),
                 RoomGoods = (string[])(c.RoomGoods ?? new string[Character.RoomGoodSlots]).Clone() };
             MagStatusOf(v);
             return v;

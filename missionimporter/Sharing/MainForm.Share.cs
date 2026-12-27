@@ -254,7 +254,8 @@ namespace MissionImporter
         /// <summary>A shared pack into the mission list (unsaved), as Import mission does with a file it was given.</summary>
         void ImportPack(string path)
         {
-            try { var set = SharedPack.Read(path); if (MissionSet.Is(set.Manifest)) { Say(SetUpSet(path, set)); return; } } catch (InvalidDataException) { }
+            SharedPack pack = null;
+            try { var set = pack = SharedPack.Read(path); if (MissionSet.Is(set.Manifest)) { Say(SetUpSet(path, set)); return; } } catch (InvalidDataException) { }
             Mission m; List<string> notes;
             try { m = MissionFile.Import(path, dataDir, pspInstalled, out notes); }
             catch (Exception e) { MessageBox.Show(this, "That mission couldn't be read: " + e.Message, "Import mission"); return; }
@@ -272,6 +273,7 @@ namespace MissionImporter
             imported.Add(m);
             FillMissions();
             missions.SelectedItem = m;
+            if (pack != null) Taken.Note(m.Name, pack.Manifest, pack.Id);      // remembered as this maker's, as Get and set up does (added 2026-12-26: it can be rated then)
             string text = "Imported " + m.Name + " (" + m.Blocks.Count + " blocks, " + m.Enemies.Count + " enemy groups, " + m.Boxes.Count + " boxes).";
             if (notes.Count > 0) text += "\n\n" + string.Join("\n\n", notes);
             if (MessageBox.Show(this, text + "\n\nSave it to MongoDB now, so the server plays it?", "Import mission", MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.Yes) Save();

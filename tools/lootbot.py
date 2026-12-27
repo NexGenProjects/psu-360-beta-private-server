@@ -1,6 +1,7 @@
 """A fake player through the fight: bag bytes, equipping, switches, every enemy and a box down, drops, pickups, money, using a Monomate, the mission clear and
 its rewards, the instance gone, and the bag still right at the next login.
 LOOTBOT_LEVEL=n (added 2026-12-22): start at level n one XP short of n + 1 and check the level-up and a class level-up at the clear (see below).
+LOOTBOT_LEVEL_TO=m (added 2026-12-26): one XP short of m instead, so the first kill takes it over every level between.
 usage: python -I tools/lootbot.py <account json holding a character> [host]"""
 import base64, json, os, socket, struct, sys, time
 
@@ -171,12 +172,13 @@ def _level_set(rows, key):
 EXP = [r['exp'] for r in _level_set([r for r in _sheet('levels.json')['rows'] if r['race'] == 0 and r['sex'] == 0], 'level')]
 POINTS = [r['points'] for r in _level_set([r for r in _sheet('class_levels.json')['rows'] if r['job'] == 0], 'class_level')]
 LEVEL = int(os.environ.get('LOOTBOT_LEVEL', '0'))
+REACH = int(os.environ.get('LOOTBOT_LEVEL_TO', '0')) or LEVEL + 1
 if LEVEL:
-    START_EXP = EXP[LEVEL] - 1 if LEVEL < len(EXP) else EXP[-1] + 5000
+    START_EXP = EXP[REACH - 1] - 1 if LEVEL < len(EXP) else EXP[-1] + 5000
     START_POINTS = POINTS[-1] + 249 if len(POINTS) == 10 else POINTS[10] - 1       # beta: 249 past its top; AOTI: one short of class level 11
     _saved['Characters'][0].update({'Level': LEVEL, 'Exp': START_EXP, 'ClassPoints': [START_POINTS]})
     print('starts at level %d with %d XP (next level at %s), Hunter %d mission points, %d levels and %d class levels in use' % (
-        LEVEL, START_EXP, EXP[LEVEL] if LEVEL < len(EXP) else 'none', START_POINTS, len(EXP), len(POINTS)))
+        LEVEL, START_EXP, EXP[REACH - 1] if LEVEL < len(EXP) else 'none', START_POINTS, len(EXP), len(POINTS)))
 open(_path, 'w', encoding='utf-8').write(json.dumps(_saved).replace('"/Date(', '"\\/Date(').replace(')/"', ')\\/"'))
 g, bag = login(None)
 until(g, '0236')
@@ -670,13 +672,21 @@ if not LEVEL and (limit != len(EXP) or (here, nxt) not in ((50, 200), (200, 450)
 if LEVEL:      # added 2026-12-22: past the old top under AOTI's set; kept at the top, XP and points uncut, under the beta's
     shown = struct.unpack('<H', block[0x50 + 0xA4:0x50 + 0xA6])[0]      # the character block at +0x50 (Lobby CharOff), its level at +0xA4
     saved = json.loads(open(_path, encoding='utf-8-sig').read())['Characters'][0]
-    print('level shown', shown, 'saved', saved['Level'], 'XP', saved['Exp'], 'points', saved['ClassPoints'], 'stat table level', block[0x180 + 0xC],
+    print('level shown', shown, 'saved', saved['Level'], 'XP', saved['Exp'], 'points', saved['ClassPoints'], 'stat table level', block[0x180 + 0xC], 'whole', struct.unpack('>H', block[0x180 + 0xE:0x180 + 0x10])[0],
           'HP', struct.unpack('<I', block[0x180 + 0x24:0x180 + 0x28])[0])
+    if '1005' in SEEN:      # the party list's own row (added 2026-12-26): its level is 16 bits at +0x50
+        listed = struct.unpack('<H', SEEN['1005'][0x3C + 0x50:0x3C + 0x52])[0]
+        print('party list level', listed)
+        if listed != shown:
+            raise SystemExit('the party list says level %d' % listed)
+    else:
+        print('no party list came')
     if limit != len(EXP):
         raise SystemExit('the level limit should be %d' % len(EXP))
     if LEVEL < len(EXP):
-        if (shown, saved['Level'], block[0x180 + 0xC]) != (LEVEL + 1,) * 3 or (here, nxt) != (EXP[LEVEL], EXP[min(LEVEL + 1, len(EXP) - 1)]):
-            raise SystemExit('the level-up past %d is wrong' % LEVEL)
+        # the table's byte stays at most 200, the whole level is beside it (tools/level_patch.py, 2026-12-26)
+        if (shown, saved['Level'], struct.unpack('>H', block[0x180 + 0xE:0x180 + 0x10])[0]) != (REACH,) * 3 or block[0x180 + 0xC] != min(REACH, 200) or (here, nxt) != (EXP[REACH - 1], EXP[min(REACH, len(EXP) - 1)]):
+            raise SystemExit('the level-up from %d to %d is wrong' % (LEVEL, REACH))
     elif (shown, saved['Level']) != (min(LEVEL, len(EXP)), LEVEL) or saved['Exp'] < START_EXP or (here, nxt) != (EXP[-1], EXP[-1]) or saved['ClassPoints'][0] <= START_POINTS:
         raise SystemExit('at the top: the level, XP or points were not kept')
 if items[0][0] != 1 or items[1][0] != 1:

@@ -32,6 +32,8 @@ namespace GameLauncher
         LocalUpdateCheck updateCheck;
         System.Threading.Timer copyTimer;       // the signed copies of this PC's characters, every CopyEverySeconds while the game runs (save_rules.json)
         string copyServer;
+        PatchPanel patchPanel;                  // the host's files on their way (added 2026-12-26)
+        HostContent.Progress patching;          // while they are
         SpeedMeter speedMeter;                  // the run speed box over the game window (speed_meter.json)
         PaletteWatch paletteWatch;              // the palette recorder: this game's palette, read from its memory, to the server's log (palette_watch.json)
         long logAt = -1;
@@ -96,6 +98,8 @@ namespace GameLauncher
             log.BackColor = Color.FromArgb(16, 18, 26); log.ForeColor = Text2; log.BorderStyle = BorderStyle.None;
             log.Font = new Font("Consolas", 8.5f);
             Controls.AddRange(new Control[] { title, sub, gear, updateBtn, serverBtn, playBtn, serverHint, playHint, simBox, simCount, simLabel, simHint, joinLabel, address, joinBtn, stopBtn, status, log });
+            patchPanel = new PatchPanel(Flat) { Bounds = new Rectangle(20, 88, 640, 208) };
+            Controls.Add(patchPanel);
 
             serverBtn.Click += (o, e) => StartServerOnly();
             playBtn.Click += (o, e) => Play();
@@ -238,15 +242,47 @@ namespace GameLauncher
             Busy(true);
             updateCheck = new LocalUpdateCheck();
             if (!updateCheck.Start(Ports.Patch)) { updateCheck = null; Say("The update check is already answered on this PC."); }
-            status.Text = "Checking the host's content…";
-            new Thread(() =>      // the host's patch and content (content_share.json) before the game starts; downloads can take a while
+            TakePatch(typed, ip);
+        }
+
+        /// <summary>The host's patch and content (content_share.json) before the game starts, shown in the patch window; the game starts only when they are complete, or when the
+        /// player says so (2026-12-26: it started without the missing files, or after Stop had been pressed).</summary>
+        void TakePatch(string typed, string ip)
+        {
+            status.Text = "Getting the host's game patch…";
+            var p = patching = new HostContent.Progress();
+            patchPanel.Begin(p, () => { p.Cancel = true; });
+            void Stop(string why) { patchPanel.End(); patching = null; StopAll(); status.Text = why; }
+            void Go(string line) { patchPanel.End(); patching = null; if (line != null) Say(line); LaunchGame(ip, "Joining " + typed + " (" + ip + ")"); }
+            new Thread(() =>
             {
                 void Log(string line) { try { BeginInvoke((Action)(() => Say(line))); } catch { } }
-                Log(TakeHostPatch(ip));
-                Log(HostContent.Take(ip, Paths.GameDir, Log));
-                BeginInvoke((Action)(() => LaunchGame(ip, "Joining " + typed + " (" + ip + ")")));
+                string fixes = TakeHostPatch(ip);
+                Log(fixes);
+                HostContent.Result r;
+                try { r = HostContent.Take(ip, Paths.GameDir, Log, p); }
+                catch (Exception e) { r = new HostContent.Result { Note = "Host content: " + e.Message }; r.Missing.Add("the host's files"); }
+                if (!r.Unreachable && fixes.StartsWith(NoHostPatch)) r.Missing.Add("the game's fixes");      // the host is there, but its patch file didn't come
+                Log(r.Note);
+                try
+                {
+                    BeginInvoke((Action)(() =>
+                    {
+                        if (p.Cancel || r.Cancelled) { Stop("Stopped. Join again to go on with the patch where it left off."); return; }
+                        if (r.Unreachable)
+                            patchPanel.Ask("The host doesn't answer", "Nobody answered at " + typed + ". Is the host's server running, and is the address right? Without the host's patch the game could crash.",
+                                () => TakePatch(typed, ip), () => Go("Started without an answer from the host."), () => Stop("Ready."));
+                        else if (r.Missing.Count > 0)
+                            patchPanel.Ask("The game patch isn't complete", r.Missing.Count + (r.Missing.Count == 1 ? " file is" : " files are") + " still missing. The game could crash without " + (r.Missing.Count == 1 ? "it" : "them") + ". Try again: what has arrived already is kept.",
+                                () => TakePatch(typed, ip), () => Go("Started with " + r.Missing.Count + " file(s) of the patch missing."), () => Stop("Ready."));
+                        else Go(null);
+                    }));
+                }
+                catch (InvalidOperationException) { }      // the launcher was closed
             }) { IsBackground = true }.Start();
         }
+
+        const string NoHostPatch = "Could not get the host's game patch";
 
         /// <summary>
         /// Before joining, the host's game patch file (its server's psu/game-patch) replaces this PC's, so every player's game has the same
@@ -257,7 +293,7 @@ namespace GameLauncher
             try
             {
                 var req = (System.Net.HttpWebRequest)System.Net.WebRequest.Create("http://" + server + ":" + Ports.Api + "/psu/game-patch");
-                req.Timeout = 4000; req.ReadWriteTimeout = 4000;
+                req.Timeout = 15000; req.ReadWriteTimeout = 15000;      // 4 seconds were too few for a host far away (2026-12-26)
                 string body;
                 using (var r = req.GetResponse()) using (var sr = new StreamReader(r.GetResponseStream())) body = sr.ReadToEnd();
                 var d = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<Dictionary<string, object>>(body);
@@ -270,7 +306,7 @@ namespace GameLauncher
                 File.WriteAllBytes(file, toml);
                 return "Game patch: took the host's.";
             }
-            catch (Exception e) { return "Could not get the host's game patch (" + e.Message + "); using this PC's."; }
+            catch (Exception e) { return NoHostPatch + " (" + e.Message + "); using this PC's."; }
         }
 
         void LaunchGame(string server, string what)
@@ -328,6 +364,7 @@ namespace GameLauncher
 
         void StopAll()
         {
+            if (patching != null) patching.Cancel = true;
             StopCopies(false);
             sims.Stop();
             if (game != null && !game.HasExited) { try { game.Kill(); } catch { } }
@@ -351,6 +388,8 @@ namespace GameLauncher
 
         void OnClosingAsked(object sender, FormClosingEventArgs e)
         {
+            if (patching != null && patchPanel.Visible && !patching.Cancel && MessageBox.Show(this, "The game patch is still downloading. Close the launcher and stop it? What has arrived is kept.", "PSU Game Launcher",
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) { e.Cancel = true; return; }
             bool running = (game != null && !game.HasExited) || (ownServer && server != null && !server.HasExited);
             if (running && MessageBox.Show(this, "Closing the launcher also closes the game and server it started. Close it?", "PSU Game Launcher",
                     MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) { e.Cancel = true; return; }

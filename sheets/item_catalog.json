@@ -6616,6 +6616,1014 @@
    "price": 1000,
    "sell": 500,
    "source": "Sega's unused remodeling ticket, closes the shop again (request 2026-12-25); the price is set (2026-12-25); tools/room_ticket.py"
+  },
+  {
+   "id": "item-01010103",
+   "item": "01010103",
+   "name": "Ice Sword Lum",
+   "folder": "Weapons - Swords",
+   "price": 520000,
+   "sell": 65496,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d070100",
+   "item": "0d070100",
+   "name": "[B] Ice Sword",
+   "folder": "Synthesis Boards - Swords, Knives & Claws",
+   "price": 80000,
+   "sell": 7999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01010800",
+   "item": "01010800",
+   "name": "Caliburn",
+   "folder": "Weapons - Swords",
+   "price": 270000,
+   "sell": 188999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d019a00",
+   "item": "0d019a00",
+   "name": "[B] Caliburn",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 45000,
+   "sell": 4499,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01010900",
+   "item": "01010900",
+   "name": "Huge Cutter",
+   "folder": "Weapons - Swords",
+   "price": 520000,
+   "sell": 65496,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d019b00",
+   "item": "0d019b00",
+   "name": "[B] Huge Cutter",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 80000,
+   "sell": 7999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01010a00",
+   "item": "01010a00",
+   "name": "Kan Yu",
+   "folder": "Weapons - Swords",
+   "price": 750000,
+   "sell": 95503,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d019c00",
+   "item": "0d019c00",
+   "name": "[B] Kan Yu",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 100000,
+   "sell": 9999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01020003",
+   "item": "01020003",
+   "name": "Drill Knuckles",
+   "folder": "Weapons - Knuckles",
+   "price": 270000,
+   "sell": 188999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d070a00",
+   "item": "0d070a00",
+   "name": "[B] Drill Knuckles",
+   "folder": "Synthesis Boards - Swords, Knives & Claws",
+   "price": 45000,
+   "sell": 4499,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01020100",
+   "item": "01020100",
+   "name": "Fists",
+   "folder": "Weapons - Knuckles",
+   "price": 2800,
+   "sell": 1959,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d012d00",
+   "item": "0d012d00",
+   "name": "[B] Fists",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 500,
+   "sell": 49,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01020b02",
+   "item": "01020b02",
+   "name": "Gudda Igga",
+   "folder": "Weapons - Knuckles",
+   "price": 1100000,
+   "sell": 88993,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d01a300",
+   "item": "0d01a300",
+   "name": "[B] Gudda Igga",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 120000,
+   "sell": 11999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01030003",
+   "item": "01030003",
+   "name": "Hand Spear",
+   "folder": "Weapons - Spears",
+   "price": 70000,
+   "sell": 48999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d071200",
+   "item": "0d071200",
+   "name": "[B] Hand Spear",
+   "folder": "Synthesis Boards - Swords, Knives & Claws",
+   "price": 45000,
+   "sell": 4499,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01030400",
+   "item": "01030400",
+   "name": "Halbert",
+   "folder": "Weapons - Spears",
+   "price": 26000,
+   "sell": 18199,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d014200",
+   "item": "0d014200",
+   "name": "[B] Halbert",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 8000,
+   "sell": 799,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01030b02",
+   "item": "01030b02",
+   "name": "Mugunburga",
+   "folder": "Weapons - Spears",
+   "price": 1100000,
+   "sell": 88993,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d01a900",
+   "item": "0d01a900",
+   "name": "[B] Mugunburga",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 120000,
+   "sell": 11999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01040900",
+   "item": "01040900",
+   "name": "Sweet Death",
+   "folder": "Weapons - Double Sabers",
+   "price": 520000,
+   "sell": 65496,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d01b300",
+   "item": "0d01b300",
+   "name": "[B] Sweet Death",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 80000,
+   "sell": 7999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01040a00",
+   "item": "01040a00",
+   "name": "Double Agito",
+   "folder": "Weapons - Double Sabers",
+   "price": 750000,
+   "sell": 95503,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d01b400",
+   "item": "0d01b400",
+   "name": "[B] Double Agito",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 100000,
+   "sell": 9999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01050a02",
+   "item": "01050a02",
+   "name": "Ank Zagza",
+   "folder": "Weapons - Axes",
+   "price": 750000,
+   "sell": 95503,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d01ae00",
+   "item": "0d01ae00",
+   "name": "[B] Ank Zagza",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 100000,
+   "sell": 9999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01060303",
+   "item": "01060303",
+   "name": "Twin Bouquets",
+   "folder": "Weapons - Twin Sabers",
+   "price": 26000,
+   "sell": 18199,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d072a00",
+   "item": "0d072a00",
+   "name": "[B] Twin Bouquets",
+   "folder": "Synthesis Boards - Swords, Knives & Claws",
+   "price": 8000,
+   "sell": 799,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01060a00",
+   "item": "01060a00",
+   "name": "Grand Cross",
+   "folder": "Weapons - Twin Sabers",
+   "price": 750000,
+   "sell": 95503,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d01ba00",
+   "item": "0d01ba00",
+   "name": "[B] Grand Cross",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 100000,
+   "sell": 9999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01060b00",
+   "item": "01060b00",
+   "name": "Tyrant Spada",
+   "folder": "Weapons - Twin Sabers",
+   "price": 1100000,
+   "sell": 88993,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d01bb00",
+   "item": "0d01bb00",
+   "name": "[B] Tyrant Spada",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 120000,
+   "sell": 11999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01070b01",
+   "item": "01070b01",
+   "name": "Tamagiri-zashi",
+   "folder": "Weapons - Twin Daggers",
+   "price": 1100000,
+   "sell": 88993,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d01c100",
+   "item": "0d01c100",
+   "name": "[B] Tamagiri-zashi",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 120000,
+   "sell": 11999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01080103",
+   "item": "01080103",
+   "name": "Twin Kitty Claw",
+   "folder": "Weapons - Twin Claws",
+   "price": 100000,
+   "sell": 69999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d073d00",
+   "item": "0d073d00",
+   "name": "[B] Twin Kitty Claw",
+   "folder": "Synthesis Boards - Swords, Knives & Claws",
+   "price": 45000,
+   "sell": 4499,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01090103",
+   "item": "01090103",
+   "name": "Frying Pan",
+   "folder": "Weapons - Sabers",
+   "price": 70000,
+   "sell": 48999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d074400",
+   "item": "0d074400",
+   "name": "[B] Frying Pan",
+   "folder": "Synthesis Boards - Swords, Knives & Claws",
+   "price": 45000,
+   "sell": 4499,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01090303",
+   "item": "01090303",
+   "name": "Bouquet",
+   "folder": "Weapons - Sabers",
+   "price": 26000,
+   "sell": 18199,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d074600",
+   "item": "0d074600",
+   "name": "[B] Bouquet",
+   "folder": "Synthesis Boards - Swords, Knives & Claws",
+   "price": 8000,
+   "sell": 799,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01090800",
+   "item": "01090800",
+   "name": "Buccaneer",
+   "folder": "Weapons - Sabers",
+   "price": 270000,
+   "sell": 188999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d01ca00",
+   "item": "0d01ca00",
+   "name": "[B] Buccaneer",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 45000,
+   "sell": 4499,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01090b00",
+   "item": "01090b00",
+   "name": "Apocalypse",
+   "folder": "Weapons - Sabers",
+   "price": 1100000,
+   "sell": 88993,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d01cd00",
+   "item": "0d01cd00",
+   "name": "[B] Apocalypse",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 120000,
+   "sell": 11999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-010a0b01",
+   "item": "010a0b01",
+   "name": "Deraga-zashi",
+   "folder": "Weapons - Daggers",
+   "price": 1100000,
+   "sell": 88993,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d01d300",
+   "item": "0d01d300",
+   "name": "[B] Deraga-zashi",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 120000,
+   "sell": 11999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-010b0a01",
+   "item": "010b0a01",
+   "name": "Zanshu-Misaki",
+   "folder": "Weapons - Claws",
+   "price": 750000,
+   "sell": 95503,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d01d800",
+   "item": "0d01d800",
+   "name": "[B] Zanshu-Misaki",
+   "folder": "Synthesis Boards - Melee Weapons",
+   "price": 100000,
+   "sell": 9999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-010e0201",
+   "item": "010e0201",
+   "name": "Brahoh",
+   "folder": "Weapons - Rifles",
+   "price": 3600,
+   "sell": 2519,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d027600",
+   "item": "0d027600",
+   "name": "[B] Brahoh",
+   "folder": "Synthesis Boards - Guns",
+   "price": 1500,
+   "sell": 149,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-010e0b00",
+   "item": "010e0b00",
+   "name": "Killer Elite",
+   "folder": "Weapons - Rifles",
+   "price": 1100000,
+   "sell": 88993,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d021f00",
+   "item": "0d021f00",
+   "name": "[B] Killer Elite",
+   "folder": "Synthesis Boards - Guns",
+   "price": 120000,
+   "sell": 11999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-010f0b02",
+   "item": "010f0b02",
+   "name": "Shigga Pakuda",
+   "folder": "Weapons - Shotguns",
+   "price": 1100000,
+   "sell": 88993,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d024f00",
+   "item": "0d024f00",
+   "name": "[B] Shigga Pakuda",
+   "folder": "Synthesis Boards - Guns",
+   "price": 120000,
+   "sell": 11999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01100a01",
+   "item": "01100a01",
+   "name": "Rikauteri",
+   "folder": "Weapons - Longbows",
+   "price": 750000,
+   "sell": 95503,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d026600",
+   "item": "0d026600",
+   "name": "[B] Rikauteri",
+   "folder": "Synthesis Boards - Guns",
+   "price": 100000,
+   "sell": 9999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01110103",
+   "item": "01110103",
+   "name": "Song for Death",
+   "folder": "Weapons - Grenade Launchers",
+   "price": 520000,
+   "sell": 65496,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d02a900",
+   "item": "0d02a900",
+   "name": "[B] Song for Death",
+   "folder": "Synthesis Boards - Guns",
+   "price": 80000,
+   "sell": 7999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01120900",
+   "item": "01120900",
+   "name": "Meteor Cannon",
+   "folder": "Weapons - Laser Cannons",
+   "price": 520000,
+   "sell": 65496,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d025900",
+   "item": "0d025900",
+   "name": "[B] Meteor Cannon",
+   "folder": "Synthesis Boards - Guns",
+   "price": 80000,
+   "sell": 7999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01130900",
+   "item": "01130900",
+   "name": "Hyper Viper",
+   "folder": "Weapons - Twin Handguns",
+   "price": 520000,
+   "sell": 65496,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d022900",
+   "item": "0d022900",
+   "name": "[B] Hyper Viper",
+   "folder": "Synthesis Boards - Guns",
+   "price": 80000,
+   "sell": 7999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01130b00",
+   "item": "01130b00",
+   "name": "Battlestopper",
+   "folder": "Weapons - Twin Handguns",
+   "price": 1100000,
+   "sell": 88993,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d022b00",
+   "item": "0d022b00",
+   "name": "[B] Battlestopper",
+   "folder": "Synthesis Boards - Guns",
+   "price": 120000,
+   "sell": 11999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01140a00",
+   "item": "01140a00",
+   "name": "Storm",
+   "folder": "Weapons - Handguns",
+   "price": 750000,
+   "sell": 95503,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d023600",
+   "item": "0d023600",
+   "name": "[B] Storm",
+   "folder": "Synthesis Boards - Guns",
+   "price": 100000,
+   "sell": 9999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01150902",
+   "item": "01150902",
+   "name": "Cubo Musrana",
+   "folder": "Weapons - Crossbows",
+   "price": 520000,
+   "sell": 65496,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d026b00",
+   "item": "0d026b00",
+   "name": "[B] Cubo Musrana",
+   "folder": "Synthesis Boards - Guns",
+   "price": 80000,
+   "sell": 7999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01150a02",
+   "item": "01150a02",
+   "name": "Cubo Tuma",
+   "folder": "Weapons - Crossbows",
+   "price": 750000,
+   "sell": 95503,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d026c00",
+   "item": "0d026c00",
+   "name": "[B] Cubo Tuma",
+   "folder": "Synthesis Boards - Guns",
+   "price": 100000,
+   "sell": 9999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01160a01",
+   "item": "01160a01",
+   "name": "Hoshi-kikami",
+   "folder": "Weapons - Cards",
+   "price": 750000,
+   "sell": 95503,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d027200",
+   "item": "0d027200",
+   "name": "[B] Hoshi-kikami",
+   "folder": "Synthesis Boards - Guns",
+   "price": 100000,
+   "sell": 9999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01170302",
+   "item": "01170302",
+   "name": "Magga Rit",
+   "folder": "Weapons - Machineguns",
+   "price": 10000,
+   "sell": 6999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d029500",
+   "item": "0d029500",
+   "name": "[B] Magga Rit",
+   "folder": "Synthesis Boards - Guns",
+   "price": 4000,
+   "sell": 399,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01180003",
+   "item": "01180003",
+   "name": "Pumpkinhead",
+   "folder": "Weapons - Rods",
+   "price": 10000,
+   "sell": 6999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d033a00",
+   "item": "0d033a00",
+   "name": "[B] Pumpkinhead",
+   "folder": "Synthesis Boards - Rods and Wands",
+   "price": 3000,
+   "sell": 299,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01180103",
+   "item": "01180103",
+   "name": "Gaozoran Rod",
+   "folder": "Weapons - Rods",
+   "price": 520000,
+   "sell": 65496,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d033b00",
+   "item": "0d033b00",
+   "name": "[B] Gaozoran Rod",
+   "folder": "Synthesis Boards - Rods and Wands",
+   "price": 80000,
+   "sell": 7999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-01190503",
+   "item": "01190503",
+   "name": "Magical Wand",
+   "folder": "Weapons - Wands",
+   "price": 270000,
+   "sell": 188999,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-0d033800",
+   "item": "0d033800",
+   "name": "[B] Magical Wand",
+   "folder": "Synthesis Boards - Rods and Wands",
+   "price": 45000,
+   "sell": 4499,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "item-03030100",
+   "item": "03030100",
+   "name": "Mixed Juice",
+   "folder": "Consumables - Other",
+   "price": 200,
+   "sell": 99,
+   "source": "itemConsumeParam.ynr, the beta's own row; stars and price ours, as Fruit Juice and its like; tools/used_items.py"
+  },
+  {
+   "id": "item-03030300",
+   "item": "03030300",
+   "name": "Groovy Juice",
+   "folder": "Consumables - Other",
+   "price": 200,
+   "sell": 99,
+   "source": "itemConsumeParam.ynr, the beta's own row; stars and price ours, as Fruit Juice and its like; tools/used_items.py"
+  },
+  {
+   "id": "item-03030400",
+   "item": "03030400",
+   "name": "Chocolat",
+   "folder": "Consumables - Other",
+   "price": 200,
+   "sell": 99,
+   "source": "itemConsumeParam.ynr, the beta's own row; stars and price ours, as Fruit Juice and its like; tools/used_items.py"
+  },
+  {
+   "id": "item-03030500",
+   "item": "03030500",
+   "name": "Gourmet Chocolat",
+   "folder": "Consumables - Other",
+   "price": 200,
+   "sell": 99,
+   "source": "itemConsumeParam.ynr, the beta's own row; stars and price ours, as Fruit Juice and its like; tools/used_items.py"
+  },
+  {
+   "id": "item-03030600",
+   "item": "03030600",
+   "name": "Fruitcake",
+   "folder": "Consumables - Other",
+   "price": 200,
+   "sell": 99,
+   "source": "itemConsumeParam.ynr, the beta's own row; stars and price ours, as Fruit Juice and its like; tools/used_items.py"
+  },
+  {
+   "id": "item-03030700",
+   "item": "03030700",
+   "name": "Gourmet Cake",
+   "folder": "Consumables - Other",
+   "price": 200,
+   "sell": 99,
+   "source": "itemConsumeParam.ynr, the beta's own row; stars and price ours, as Fruit Juice and its like; tools/used_items.py"
+  },
+  {
+   "id": "item-03030800",
+   "item": "03030800",
+   "name": "Homemade Cake",
+   "folder": "Consumables - Other",
+   "price": 200,
+   "sell": 99,
+   "source": "itemConsumeParam.ynr, the beta's own row; stars and price ours, as Fruit Juice and its like; tools/used_items.py"
+  },
+  {
+   "id": "item-03030900",
+   "item": "03030900",
+   "name": "Milkina Candy",
+   "folder": "Consumables - Other",
+   "price": 200,
+   "sell": 99,
+   "source": "itemConsumeParam.ynr, the beta's own row; stars and price ours, as Fruit Juice and its like; tools/used_items.py"
+  },
+  {
+   "id": "item-03030a00",
+   "item": "03030a00",
+   "name": "Specina Candy",
+   "folder": "Consumables - Other",
+   "price": 200,
+   "sell": 99,
+   "source": "itemConsumeParam.ynr, the beta's own row; stars and price ours, as Fruit Juice and its like; tools/used_items.py"
+  },
+  {
+   "id": "item-03030e00",
+   "item": "03030e00",
+   "name": "Tear of Light",
+   "folder": "Consumables - Other",
+   "price": 200,
+   "sell": 99,
+   "source": "itemConsumeParam.ynr, the beta's own row; stars and price ours, as Fruit Juice and its like; tools/used_items.py"
+  },
+  {
+   "id": "item-03031100",
+   "item": "03031100",
+   "name": "Koltova Noodles",
+   "folder": "Consumables - Other",
+   "price": 200,
+   "sell": 99,
+   "source": "itemConsumeParam.ynr, the beta's own row; stars and price ours, as Fruit Juice and its like; tools/used_items.py"
+  },
+  {
+   "id": "item-03031200",
+   "item": "03031200",
+   "name": "Ollaka Roll",
+   "folder": "Consumables - Other",
+   "price": 200,
+   "sell": 99,
+   "source": "itemConsumeParam.ynr, the beta's own row; stars and price ours, as Fruit Juice and its like; tools/used_items.py"
+  },
+  {
+   "id": "item-03031300",
+   "item": "03031300",
+   "name": "Grilled Hot Dog",
+   "folder": "Consumables - Other",
+   "price": 200,
+   "sell": 99,
+   "source": "itemConsumeParam.ynr, the beta's own row; stars and price ours, as Fruit Juice and its like; tools/used_items.py"
+  },
+  {
+   "id": "item-03031400",
+   "item": "03031400",
+   "name": "Spicia",
+   "folder": "Consumables - Other",
+   "price": 200,
+   "sell": 99,
+   "source": "itemConsumeParam.ynr, the beta's own row; stars and price ours, as Fruit Juice and its like; tools/used_items.py"
+  },
+  {
+   "id": "item-03031500",
+   "item": "03031500",
+   "name": "Rice Cake",
+   "folder": "Consumables - Other",
+   "price": 200,
+   "sell": 99,
+   "source": "itemConsumeParam.ynr, the beta's own row; stars and price ours, as Fruit Juice and its like; tools/used_items.py"
+  },
+  {
+   "id": "item-03031800",
+   "item": "03031800",
+   "name": "Cosmo Drop",
+   "folder": "Consumables - Other",
+   "price": 500,
+   "sell": 249,
+   "source": "itemConsumeParam.ynr, the beta's own row; stars and price ours, as Fruit Juice and its like; tools/used_items.py"
+  },
+  {
+   "id": "item-03031e00",
+   "item": "03031e00",
+   "name": "Sweet Smell",
+   "folder": "Consumables - Other",
+   "price": 100,
+   "sell": 49,
+   "source": "itemConsumeParam.ynr, the beta's own row; stars and price ours, as Fruit Juice and its like; tools/used_items.py"
+  },
+  {
+   "id": "item-03031f00",
+   "item": "03031f00",
+   "name": "Dogma Drop",
+   "folder": "Consumables - Other",
+   "price": 100,
+   "sell": 49,
+   "source": "itemConsumeParam.ynr, the beta's own row; stars and price ours, as Fruit Juice and its like; tools/used_items.py"
+  },
+  {
+   "id": "item-03032000",
+   "item": "03032000",
+   "name": "Killing Chocolat",
+   "folder": "Consumables - Other",
+   "price": 100,
+   "sell": 49,
+   "source": "itemConsumeParam.ynr, the beta's own row; stars and price ours, as Fruit Juice and its like; tools/used_items.py"
+  },
+  {
+   "id": "item-03032100",
+   "item": "03032100",
+   "name": "Homemade Cake",
+   "folder": "Consumables - Other",
+   "price": 100,
+   "sell": 49,
+   "source": "itemConsumeParam.ynr, the beta's own row; stars and price ours, as Fruit Juice and its like; tools/used_items.py"
+  },
+  {
+   "id": "item-03032200",
+   "item": "03032200",
+   "name": "Mayalee Stick",
+   "folder": "Consumables - Other",
+   "price": 100,
+   "sell": 49,
+   "source": "itemConsumeParam.ynr, the beta's own row; stars and price ours, as Fruit Juice and its like; tools/used_items.py"
+  },
+  {
+   "id": "item-03032300",
+   "item": "03032300",
+   "name": "Object X",
+   "folder": "Consumables - Other",
+   "price": 100,
+   "sell": 49,
+   "source": "itemConsumeParam.ynr, the beta's own row; stars and price ours, as Fruit Juice and its like; tools/used_items.py"
+  },
+  {
+   "id": "item-03032400",
+   "item": "03032400",
+   "name": "Miyage Mate",
+   "folder": "Consumables - Other",
+   "price": 100,
+   "sell": 49,
+   "source": "itemConsumeParam.ynr, the beta's own row; stars and price ours, as Fruit Juice and its like; tools/used_items.py"
+  },
+  {
+   "id": "item-03032500",
+   "item": "03032500",
+   "name": "Passion Night",
+   "folder": "Consumables - Other",
+   "price": 100,
+   "sell": 49,
+   "source": "itemConsumeParam.ynr, the beta's own row; stars and price ours, as Fruit Juice and its like; tools/used_items.py"
+  },
+  {
+   "id": "item-03032600",
+   "item": "03032600",
+   "name": "Luvluv Z",
+   "folder": "Consumables - Other",
+   "price": 100,
+   "sell": 49,
+   "source": "itemConsumeParam.ynr, the beta's own row; stars and price ours, as Fruit Juice and its like; tools/used_items.py"
+  },
+  {
+   "id": "item-03032700",
+   "item": "03032700",
+   "name": "Lovemi Tender",
+   "folder": "Consumables - Other",
+   "price": 100,
+   "sell": 49,
+   "source": "itemConsumeParam.ynr, the beta's own row; stars and price ours, as Fruit Juice and its like; tools/used_items.py"
+  },
+  {
+   "id": "item-03032800",
+   "item": "03032800",
+   "name": "Corsee",
+   "folder": "Consumables - Other",
+   "price": 100,
+   "sell": 49,
+   "source": "itemConsumeParam.ynr, the beta's own row; stars and price ours, as Fruit Juice and its like; tools/used_items.py"
+  },
+  {
+   "id": "item-03032900",
+   "item": "03032900",
+   "name": "Doldalm",
+   "folder": "Consumables - Other",
+   "price": 100,
+   "sell": 49,
+   "source": "itemConsumeParam.ynr, the beta's own row; stars and price ours, as Fruit Juice and its like; tools/used_items.py"
+  },
+  {
+   "id": "item-03032a00",
+   "item": "03032a00",
+   "name": "Blizzard Pop",
+   "folder": "Consumables - Other",
+   "price": 100,
+   "sell": 49,
+   "source": "itemConsumeParam.ynr, the beta's own row; stars and price ours, as Fruit Juice and its like; tools/used_items.py"
+  },
+  {
+   "id": "item-03032b00",
+   "item": "03032b00",
+   "name": "Steamed Milk",
+   "folder": "Consumables - Other",
+   "price": 100,
+   "sell": 49,
+   "source": "itemConsumeParam.ynr, the beta's own row; stars and price ours, as Fruit Juice and its like; tools/used_items.py"
+  },
+  {
+   "id": "item-03032c00",
+   "item": "03032c00",
+   "name": "Burning Spicia",
+   "folder": "Consumables - Other",
+   "price": 100,
+   "sell": 49,
+   "source": "itemConsumeParam.ynr, the beta's own row; stars and price ours, as Fruit Juice and its like; tools/used_items.py"
+  },
+  {
+   "id": "item-03032d00",
+   "item": "03032d00",
+   "name": "Bluefeeter",
+   "folder": "Consumables - Other",
+   "price": 100,
+   "sell": 49,
+   "source": "itemConsumeParam.ynr, the beta's own row; stars and price ours, as Fruit Juice and its like; tools/used_items.py"
   }
  ]
 }

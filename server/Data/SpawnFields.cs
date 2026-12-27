@@ -48,7 +48,7 @@ namespace PsuServer.Data
         static int Held(int level) => Math.Max(1, Math.Min(MostLevel, level));
 
         /// <summary>The form an enemy row has at a level (823D2DA8: the first of its four whose levels hold it).</summary>
-        static Zones.EnemyForm FormAt(int row, int level) => Zones.EnemyForms.FirstOrDefault(f => f.Row == row && f.From <= level && level <= f.To);
+        public static Zones.EnemyForm FormAt(int row, int level) => Zones.EnemyForms.FirstOrDefault(f => f.Row == row && f.From <= level && level <= f.To);
 
         /// <summary>
         /// Every enemy row of a block as it plays at a rank's creature level. When the offsets would make a fifth kind (a high-level form is a kind of its

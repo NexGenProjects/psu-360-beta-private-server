@@ -1,0 +1,7 @@
+# run.sh <server exe> on | off | players | noplayers : ailbot.py on a practice server of its own with json storage; off: an exe built with damage_rules ailments_from_enemies 0; players and noplayers: playerailbot.py, the same for ailments_from_players; BOT=padailbot run.sh <exe> pads | padsoff: on a healing pad; BOT=samedamage run.sh <exe> players: every damage number, to compare two servers (added 2026-12-26)
+. /e/psu-work/env.sh; HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -W); O=${3:-47220}; D=$PSU_RUN/eneail$O; rm -rf $D; mkdir -p $D; case $2 in *players) BOT=${BOT:-playerailbot};; esac; BOT=${BOT:-ailbot}; python -X utf8 $HERE/ailrows.py "$(cygpath -m $D)/rows.json" ${2#no}
+printf "mongo_uri =\nmax_players = 12\ngame_dir = E:/PSU backups/clad6cr-scratch/game\napi_port = $O\npatch_port = $((O+1))\nlogin_port = $((O+2))\ngame_port = $((O+3))\n" > $D/server.ini
+export MELTY_NET_DIR="$(cygpath -w $D)" PSU_API_PORT=$O PSU_LOGIN_PORT=$((O+2)) PSU_GAME_PORT=$((O+3)) PYTHONIOENCODING=utf-8 PYTHONDONTWRITEBYTECODE=1 PSU_TEST_MISSIONS="$(cygpath -m $D)/rows.json"; unset PSU_MONGO
+"$1" --server > $D/stdout.txt 2>&1 & P=$!; for i in $(seq 1 120); do netstat -ano | grep -q ":$((O+3)) .*LISTEN" && break; sleep 1; done; sleep 1
+timeout ${T:-1500} python -u -B -X utf8 $HERE/$BOT.py "$PSU_TESTER" 127.0.0.1 "$PSU_TEST_MISSIONS" $2 2>&1; grep -a "WARN\|ailments:" $D/server.log | sort | uniq -c | cut -c1-220 | tail -5
+I=$(ps -p $P | awk 'NR==2{print $4}'); [ -n "$I" ] && taskkill //F //PID $I >/dev/null 2>&1; sleep 1; rm -rf $D

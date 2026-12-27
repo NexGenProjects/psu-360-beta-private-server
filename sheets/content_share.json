@@ -559,7 +559,7 @@
    "place": "DATA",
    "file": "su_en_psp_evil_shark.nbl",
    "value": 1,
-   "meaning": "Evil Shark of Portable 2 Infinity: body, picture, attacks, script, effect",
+   "meaning": "Evil Shark of Portable 2 Infinity: body, pictures, attacks, script, effects",
    "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
   },
   {
@@ -567,7 +567,503 @@
    "place": "DATA",
    "file": "su_en_psp_shark_share.nbl",
    "value": 1,
-   "meaning": "the sharks' motions",
+   "meaning": "motions or effects of Evil Shark, Pal Shark, Zelumon",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-sand-rappy",
+   "place": "DATA",
+   "file": "su_en_psp_sand_rappy.nbl",
+   "value": 1,
+   "meaning": "Sand Rappy of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-sand-rappy-share",
+   "place": "DATA",
+   "file": "su_en_psp_sand_rappy_share.nbl",
+   "value": 1,
+   "meaning": "motions or effects of Sand Rappy, Rappy Rizona",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-savage-wolf",
+   "place": "DATA",
+   "file": "su_en_psp_savage_wolf.nbl",
+   "value": 1,
+   "meaning": "Savage Wolf of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-wolf-share",
+   "place": "DATA",
+   "file": "su_en_psp_wolf_share.nbl",
+   "value": 1,
+   "meaning": "motions or effects of Savage Wolf, Barbarous Wolf",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-barbarous-wolf",
+   "place": "DATA",
+   "file": "su_en_psp_barbarous_wolf.nbl",
+   "value": 1,
+   "meaning": "Barbarous Wolf of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-del-biter",
+   "place": "DATA",
+   "file": "su_en_psp_del_biter.nbl",
+   "value": 1,
+   "meaning": "Del Biter of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-nano-dragon",
+   "place": "DATA",
+   "file": "su_en_psp_nano_dragon.nbl",
+   "value": 1,
+   "meaning": "Nano Dragon of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-chaos-sorcerer",
+   "place": "DATA",
+   "file": "su_en_psp_chaos_sorcerer.nbl",
+   "value": 1,
+   "meaning": "Chaos Sorcerer of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-ill-gill",
+   "place": "DATA",
+   "file": "su_en_psp_ill_gill.nbl",
+   "value": 1,
+   "meaning": "Ill Gill of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-pal-shark",
+   "place": "DATA",
+   "file": "su_en_psp_pal_shark.nbl",
+   "value": 1,
+   "meaning": "Pal Shark of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-poison-lily",
+   "place": "DATA",
+   "file": "su_en_psp_poison_lily.nbl",
+   "value": 1,
+   "meaning": "Poison Lily of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-lily-share",
+   "place": "DATA",
+   "file": "su_en_psp_lily_share.nbl",
+   "value": 1,
+   "meaning": "motions or effects of Poison Lily, Nar Lily, Flamblume, Mil Lily, Ob Lily, Gol Lily",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-nar-lily",
+   "place": "DATA",
+   "file": "su_en_psp_nar_lily.nbl",
+   "value": 1,
+   "meaning": "Nar Lily of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-sinow-beat",
+   "place": "DATA",
+   "file": "su_en_psp_sinow_beat.nbl",
+   "value": 1,
+   "meaning": "Sinow Beat of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-sinow-share",
+   "place": "DATA",
+   "file": "su_en_psp_sinow_share.nbl",
+   "value": 1,
+   "meaning": "motions or effects of Sinow Beat",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-astark",
+   "place": "DATA",
+   "file": "su_en_psp_astark.nbl",
+   "value": 1,
+   "meaning": "Astark of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-dark-belra",
+   "place": "DATA",
+   "file": "su_en_psp_dark_belra.nbl",
+   "value": 1,
+   "meaning": "Dark Belra of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-belra-share",
+   "place": "DATA",
+   "file": "su_en_psp_belra_share.nbl",
+   "value": 1,
+   "meaning": "motions or effects of Dark Belra, Indi Belra",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-medusa",
+   "place": "DATA",
+   "file": "su_en_psp_medusa.nbl",
+   "value": 1,
+   "meaning": "Jellis of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-motwob-medusa",
+   "place": "DATA",
+   "file": "su_en_psp_motwob_medusa.nbl",
+   "value": 1,
+   "meaning": "Dago Gujeri of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-seed-medusa",
+   "place": "DATA",
+   "file": "su_en_psp_seed_medusa.nbl",
+   "value": 1,
+   "meaning": "Zoldillan of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-ooze",
+   "place": "DATA",
+   "file": "su_en_psp_ooze.nbl",
+   "value": 1,
+   "meaning": "Lu Daggo of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-green-ooze",
+   "place": "DATA",
+   "file": "su_en_psp_green_ooze.nbl",
+   "value": 1,
+   "meaning": "Warums of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-yellow-ooze",
+   "place": "DATA",
+   "file": "su_en_psp_yellow_ooze.nbl",
+   "value": 1,
+   "meaning": "Murnuha of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-relics-ooze",
+   "place": "DATA",
+   "file": "su_en_psp_relics_ooze.nbl",
+   "value": 1,
+   "meaning": "Valgatas of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-seed-ooze",
+   "place": "DATA",
+   "file": "su_en_psp_seed_ooze.nbl",
+   "value": 1,
+   "meaning": "Jedin of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-motwob-hydra",
+   "place": "DATA",
+   "file": "su_en_psp_motwob_hydra.nbl",
+   "value": 1,
+   "meaning": "Mog Boggo of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-newdayz-hydra",
+   "place": "DATA",
+   "file": "su_en_psp_newdayz_hydra.nbl",
+   "value": 1,
+   "meaning": "Dakamazuri of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-shield-rhino",
+   "place": "DATA",
+   "file": "su_en_psp_shield_rhino.nbl",
+   "value": 1,
+   "meaning": "Bagu Degga of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-heat-rhino",
+   "place": "DATA",
+   "file": "su_en_psp_heat_rhino.nbl",
+   "value": 1,
+   "meaning": "Danoamaz of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-giant-bee",
+   "place": "DATA",
+   "file": "su_en_psp_giant_bee.nbl",
+   "value": 1,
+   "meaning": "Stingy of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-fly-share",
+   "place": "DATA",
+   "file": "su_en_psp_fly_share.nbl",
+   "value": 1,
+   "meaning": "motions or effects of Stingy, Flabbit B1, Grabbit S7, Bunari type-Koh3, Tavaras, Begga",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-speed-fly-zero",
+   "place": "DATA",
+   "file": "su_en_psp_speed_fly_zero.nbl",
+   "value": 1,
+   "meaning": "Flabbit B1 of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-speed-fly",
+   "place": "DATA",
+   "file": "su_en_psp_speed_fly.nbl",
+   "value": 1,
+   "meaning": "Grabbit S7 of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-bee-flapper",
+   "place": "DATA",
+   "file": "su_en_psp_bee_flapper.nbl",
+   "value": 1,
+   "meaning": "Bunari type-Koh3 of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-relics-fly",
+   "place": "DATA",
+   "file": "su_en_psp_relics_fly.nbl",
+   "value": 1,
+   "meaning": "Tavaras of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-dragon-fly",
+   "place": "DATA",
+   "file": "su_en_psp_dragon_fly.nbl",
+   "value": 1,
+   "meaning": "Begga of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-relics-svaltus",
+   "place": "DATA",
+   "file": "su_en_psp_relics_svaltus.nbl",
+   "value": 1,
+   "meaning": "Svaltia of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-lion",
+   "place": "DATA",
+   "file": "su_en_psp_lion.nbl",
+   "value": 1,
+   "meaning": "Gorangaran of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-lion-share",
+   "place": "DATA",
+   "file": "su_en_psp_lion_share.nbl",
+   "value": 1,
+   "meaning": "motions or effects of Gorangaran, Gonan",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-komainu",
+   "place": "DATA",
+   "file": "su_en_psp_komainu.nbl",
+   "value": 1,
+   "meaning": "Gonan of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-chaos-bringer",
+   "place": "DATA",
+   "file": "su_en_psp_chaos_bringer.nbl",
+   "value": 1,
+   "meaning": "Chaos Bringer of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-chaos-bringer-effect",
+   "place": "DATA",
+   "file": "su_en_psp_chaos_bringer_effect.nbl",
+   "value": 1,
+   "meaning": "motions or effects of Chaos Bringer, Brigantia",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-chaos-bringer-motion",
+   "place": "DATA",
+   "file": "su_en_psp_chaos_bringer_motion.nbl",
+   "value": 1,
+   "meaning": "motions or effects of Chaos Bringer",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-gyaranzo",
+   "place": "DATA",
+   "file": "su_en_psp_gyaranzo.nbl",
+   "value": 1,
+   "meaning": "Gyaranzo of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-gyaranzo-share",
+   "place": "DATA",
+   "file": "su_en_psp_gyaranzo_share.nbl",
+   "value": 1,
+   "meaning": "motions or effects of Gyaranzo",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-finjer-r",
+   "place": "DATA",
+   "file": "su_en_psp_finjer_r.nbl",
+   "value": 1,
+   "meaning": "Finjer R of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-finjer-share",
+   "place": "DATA",
+   "file": "su_en_psp_finjer_share.nbl",
+   "value": 1,
+   "meaning": "motions or effects of Finjer R, Finjer G, Finjer B",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-finjer-g",
+   "place": "DATA",
+   "file": "su_en_psp_finjer_g.nbl",
+   "value": 1,
+   "meaning": "Finjer G of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-finjer-b",
+   "place": "DATA",
+   "file": "su_en_psp_finjer_b.nbl",
+   "value": 1,
+   "meaning": "Finjer B of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-melon-tortoise",
+   "place": "DATA",
+   "file": "su_en_psp_melon_tortoise.nbl",
+   "value": 1,
+   "meaning": "Koko Merodda of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-stateria-fighter",
+   "place": "DATA",
+   "file": "su_en_psp_stateria_fighter.nbl",
+   "value": 1,
+   "meaning": "Ivaras of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-stateria-beast",
+   "place": "DATA",
+   "file": "su_en_psp_stateria_beast.nbl",
+   "value": 1,
+   "meaning": "Varialan of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-marmadillo",
+   "place": "DATA",
+   "file": "su_en_psp_marmadillo.nbl",
+   "value": 1,
+   "meaning": "Bora Vrima of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-fire-lily",
+   "place": "DATA",
+   "file": "su_en_psp_fire_lily.nbl",
+   "value": 1,
+   "meaning": "Flamblume of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-summer-rappy",
+   "place": "DATA",
+   "file": "su_en_psp_summer_rappy.nbl",
+   "value": 1,
+   "meaning": "Rappy Rizona of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-newdayz-shark",
+   "place": "DATA",
+   "file": "su_en_psp_newdayz_shark.nbl",
+   "value": 1,
+   "meaning": "Zelumon of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-light-bringer",
+   "place": "DATA",
+   "file": "su_en_psp_light_bringer.nbl",
+   "value": 1,
+   "meaning": "Brigantia of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-indi-belra",
+   "place": "DATA",
+   "file": "su_en_psp_indi_belra.nbl",
+   "value": 1,
+   "meaning": "Indi Belra of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-mil-lily",
+   "place": "DATA",
+   "file": "su_en_psp_mil_lily.nbl",
+   "value": 1,
+   "meaning": "Mil Lily of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-ob-lily",
+   "place": "DATA",
+   "file": "su_en_psp_ob_lily.nbl",
+   "value": 1,
+   "meaning": "Ob Lily of Portable 2 Infinity: body, pictures, attacks, script, effects",
+   "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
+  },
+  {
+   "id": "psp-ice-lily",
+   "place": "DATA",
+   "file": "su_en_psp_ice_lily.nbl",
+   "value": 1,
+   "meaning": "Gol Lily of Portable 2 Infinity: body, pictures, attacks, script, effects",
    "source": "request 2026-12-25: Portable 2 Infinity's enemies as themselves (tools/pspi_enemies.py)"
   },
   {

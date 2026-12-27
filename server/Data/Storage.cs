@@ -57,6 +57,7 @@ namespace PsuServer.Data
         public long MagMeseta;           // Meseta kept in the mag (130D kinds 10/11); with MongoDB the player's mag file's meseta wins (Storage.MagMesetaOf)
         public string[] MagBoards = new string[Generated.MagActs.BoardSlots];     // the mag's synthesis boards (base64 of each slot's 0x20 bytes, null empty); with MongoDB the mag file's boards list wins (Storage.MagBoardsOf)
         public string[] MagBoardJobs = new string[Generated.MagActs.BoardSlots];     // each slot's synthesis under way: "product count finishUtcTicks" (hex code), null none (synthesis.json timer)
+        public string[] MagBoardPaid = new string[Generated.MagActs.BoardSlots];     // what each of those took: "finishUtcTicks code:count,..." (added 2026-12-26), so that a cancelled one gives back just that whatever its recipe is by then
         public int[] MagBoardsUsed = new int[Generated.MagActs.BoardSlots];     // how many times each slot's board has been used (synthesis.json board_byte: its uses; the game's slot +0x27)
         public List<BagItem> MagStored = new List<BagItem>();     // what the mag keeps (Your Room's storage, 130F); with MongoDB the player's mag file's storage list wins (Storage.MagItems)
         public string MagKey = "";       // whose mag document is whose: "<xuid>:<slot>:<letters>", made with the character; empty: made before 2026-12-25, "<xuid>:<slot>" (Storage.MagHome)
@@ -89,6 +90,8 @@ namespace PsuServer.Data
         public List<int> ClassPoints = new List<int>();   // mission points of each class, by class number; the class level comes from class_levels
         public DateTime Created = DateTime.UtcNow;
         public List<string> Restored = new List<string>();   // restores rows already given to this character
+        public int TypeBefore = -1;      // the type they had before Clad 6's own (NewClass, sheets/new_class.json), -1 while they aren't one (added 2026-12-26)
+        public List<long> HeldBefore;    // and the weapons they had in hand then, by item id
         public bool ClassPending;        // made since 0.6.82 and not yet at the Type Counter (class_picks); older characters' class came from their race
     }
 
@@ -1210,7 +1213,7 @@ namespace PsuServer.Data
             {
                 int slot = (int)Number(d, "slot");
                 if (slot < 0 || slot >= slots.Length) continue;
-                try { var b = Convert.FromBase64String(Str(d, "block")); if (b.Length == 0x20 && b[4] == 0x0D) { slots[slot] = b; if (slot < c.MagBoardsUsed.Length) { c.MagBoardsUsed[slot] = (int)Number(d, "used"); c.MagBoardJobs[slot] = Str(d, "job") == "" ? null : Str(d, "job"); } } }
+                try { var b = Convert.FromBase64String(Str(d, "block")); if (b.Length == 0x20 && b[4] == 0x0D) { slots[slot] = b; if (slot < c.MagBoardsUsed.Length) { c.MagBoardsUsed[slot] = (int)Number(d, "used"); c.MagBoardJobs[slot] = Str(d, "job") == "" ? null : Str(d, "job"); c.MagBoardPaid[slot] = Str(d, "paid") == "" ? null : Str(d, "paid"); } } }
                 catch (FormatException) { Log.Warn("mag boards: " + c.Name + "'s slot " + slot + " isn't a board, left out"); }
             }
             for (int i = 0; i < slots.Length; i++) c.MagBoards[i] = slots[i] == null ? null : Convert.ToBase64String(slots[i]);
@@ -1238,7 +1241,7 @@ namespace PsuServer.Data
             {
                 if (slots[i] == null) continue;
                 uint code = (uint)(slots[i][4] << 24 | slots[i][5] << 16 | slots[i][6] << 8 | slots[i][7]);
-                list.Add(new Dictionary<string, object> { { "slot", i }, { "name", Shops.Catalog.FirstOrDefault(x => x.Code == code)?.Name ?? "" }, { "item", code.ToString("x8") }, { "block", Convert.ToBase64String(slots[i]) }, { "used", i < c.MagBoardsUsed.Length ? c.MagBoardsUsed[i] : 0 }, { "job", i < c.MagBoardJobs.Length ? c.MagBoardJobs[i] ?? "" : "" } });
+                list.Add(new Dictionary<string, object> { { "slot", i }, { "name", Shops.Catalog.FirstOrDefault(x => x.Code == code)?.Name ?? "" }, { "item", code.ToString("x8") }, { "block", Convert.ToBase64String(slots[i]) }, { "used", i < c.MagBoardsUsed.Length ? c.MagBoardsUsed[i] : 0 }, { "job", i < c.MagBoardJobs.Length ? c.MagBoardJobs[i] ?? "" : "" }, { "paid", i < c.MagBoardPaid.Length ? c.MagBoardPaid[i] ?? "" : "" } });
             }
             return list;
         }
@@ -1282,13 +1285,13 @@ namespace PsuServer.Data
         public bool MagSettled(Character c) { lock (gate) return c.ShopTry == null || mags == null || MagCaughtUp(c); }
 
         /// <summary>What a save in MongoDB holds of a mag whose own document is behind (MagDue): the copies that otherwise only the json file has.</summary>
-        sealed class LateMag { public List<BagItem> Stored; public long Meseta; public string[] Boards, Jobs; public int[] Used; }
-        static string MagLate(Character c) => !c.MagDue ? "" : Serializer().Serialize(new LateMag { Stored = c.MagStored, Meseta = c.MagMeseta, Boards = c.MagBoards, Jobs = c.MagBoardJobs, Used = c.MagBoardsUsed });
+        sealed class LateMag { public List<BagItem> Stored; public long Meseta; public string[] Boards, Jobs, Paid; public int[] Used; }
+        static string MagLate(Character c) => !c.MagDue ? "" : Serializer().Serialize(new LateMag { Stored = c.MagStored, Meseta = c.MagMeseta, Boards = c.MagBoards, Jobs = c.MagBoardJobs, Paid = c.MagBoardPaid, Used = c.MagBoardsUsed });
         static void TakeLateMag(Character c, Dictionary<string, object> f, string late)
         {
             if (late.Length == 0) return;
             var m = Serializer().Deserialize<LateMag>(late);
-            c.MagStored = m.Stored; c.MagMeseta = m.Meseta; c.MagBoards = m.Boards; c.MagBoardJobs = m.Jobs; c.MagBoardsUsed = m.Used;
+            c.MagStored = m.Stored; c.MagMeseta = m.Meseta; c.MagBoards = m.Boards; c.MagBoardJobs = m.Jobs; c.MagBoardPaid = m.Paid ?? new string[Generated.MagActs.BoardSlots]; c.MagBoardsUsed = m.Used;
             c.MagForm = (int)Num(f, "magForm");
             c.MagStats = f.TryGetValue("magStats", out var v) && v is List<object> l ? l.Select(x => Convert.ToInt32(x)).ToList() : new List<int>();
             c.MagDue = true;
@@ -1772,6 +1775,7 @@ namespace PsuServer.Data
                 }
             }
             BagFile.Sells(rows);
+            rows.RemoveAll(i => UnusedWeapons.OffSale(i.Code));      // added 2026-12-26: sheets/unused_weapons.json on 0
             foreach (var i in rows) if (itemEdits.TryGetValue(i.Code, out var ed) && ed.Price != null) i.Price = ed.Price.Value;      // the Item Manager's price
             return rows.OrderBy(i => i.Order).ToList();
         }
@@ -1964,6 +1968,7 @@ namespace PsuServer.Data
                     { "slot", c.Slot }, { "name", c.Name }, { "block", c.Block }, { "options", c.Options }, { "map", c.Map }, { "lastFieldMap", c.LastFieldMap }, { "roomId", c.RoomId }, { "magKey", c.MagKey }, { "roomAoti", c.RoomAoti }, { "roomShop", c.RoomShop }, { "shopInDb", c.ShopInDb }, { "roomLoads", c.RoomLoads }, { "shopGot", c.ShopGot.Select(v => (object)v).ToList() }, { "roomVisitors", VisitDocs(c.RoomVisitors) }, { "roomVisitorCount", c.RoomVisitorCount }, { "roomsVisited", VisitDocs(c.RoomsVisited) }, { "roomLock", c.RoomLock }, { "magLate", MagLate(c) }, { "magForm", c.MagForm }, { "magStats", c.MagStats.Select(v => (object)v).ToList() }, { "magName", c.MagName }, { "magText", c.MagText }, { "magSong", c.MagSong }, { "palette", c.Palette },
                     { "x", c.X }, { "y", c.Y }, { "z", c.Z }, { "dir", c.Dir }, { "spots", spots }, { "meseta", c.Meseta }, { "level", c.Level }, { "exp", c.Exp }, { "nextItem", c.NextItem }, { "created", c.Created },
                     { "classPoints", c.ClassPoints.Select(v => (object)v).ToList() }, { "restored", c.Restored.Select(v => (object)v).ToList() }, { "classPending", c.ClassPending },
+                    { "typeBefore", c.TypeBefore }, { "heldBefore", (c.HeldBefore ?? new List<long>()).Select(v => (object)v).ToList() },      // Clad 6's own type (added 2026-12-26)
                     { "storyCards", c.StoryCards.Select(v => (object)v).ToList() },      // partner cards from the stories (added 2026-12-24)
                     { "roomGoods", (c.RoomGoods ?? new string[0]).Select(v => (object)(v ?? "")).ToList() },      // Your Room's goods slots (added 2026-12-22)
                     { "items", c.Items.Select(i => (object)new Dictionary<string, object> { { "id", i.Id }, { "code", i.Code }, { "count", i.Count }, { "type", i.Type }, { "equipped", i.Equipped }, { "ppUsed", i.PpUsed }, { "disc", i.Disc }, { "grind", i.Grind }, { "grindLimit", i.GrindLimit }, { "critAtp", i.CritAtp }, { "critElement", i.CritElement }, { "element", i.Element }, { "elementPercent", i.ElementPercent }, { "offPalette", i.OffPalette }, { "name", i.Name }, { "technics", i.Technics.Select(v => (object)v).ToList() }, { "details", BagFile.Describe(i, c) } }).ToList() },
@@ -1992,6 +1997,8 @@ namespace PsuServer.Data
                         X = (float)Num(c, "x"), Y = (float)Num(c, "y"), Z = (float)Num(c, "z"), Dir = (float)Num(c, "dir"), Meseta = (long)Num(c, "meseta"), Level = Math.Max((int)Num(c, "level"), 1), Exp = (long)Num(c, "exp"), NextItem = Math.Max((long)Num(c, "nextItem"), 0x1000),
                         Created = c.TryGetValue("created", out var t) && t is DateTime ct ? ct : DateTime.UtcNow,
                         ClassPending = c.TryGetValue("classPending", out var cp0) && cp0 is bool pending && pending };
+                    if (c.TryGetValue("typeBefore", out var tb) && tb != null) character.TypeBefore = Convert.ToInt32(tb);      // Clad 6's own type (added 2026-12-26)
+                    if (c.TryGetValue("heldBefore", out var hb) && hb is List<object> heldThen && heldThen.Count > 0) character.HeldBefore = heldThen.Select(v => Convert.ToInt64(v)).ToList();
                     TakeLateMag(character, c, Str(c, "magLate"));
                     if (c.TryGetValue("spots", out var sp) && sp is Dictionary<string, object> spots)
                         foreach (var e in spots)

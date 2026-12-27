@@ -25,7 +25,7 @@ def sheet(name):
 
 
 SHOPS, ITEMS, MISSIONS, ZONES = sheet('shops'), sheet('shop_items'), sheet('missions'), sheet('zones')
-DOORS, BLOCK_DOORS, HEALS = sheet('doors'), sheet('block_doors'), sheet('consumables')
+DOORS, BLOCK_DOORS, HEALS = sheet('doors'), sheet('block_doors'), [r for r in sheet('consumables') if r['heals_hp']]
 MOVED = {c['counter']: c.get('moved_to') for c in sheet('counters')}      # where a counter's missions list now (added 2026-12-22)
 home = lambda n: n if MOVED.get(n) is None else MOVED[n]
 problems = []

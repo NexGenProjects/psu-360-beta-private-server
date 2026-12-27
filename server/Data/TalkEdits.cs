@@ -32,7 +32,11 @@ namespace PsuServer.Data
                 if (g.Kind == "lesson") lessons[g.Id] = (g.Title, g.Talk);
                 else listLines[g.Id] = g.Talk;
             foreach (var n in Counters.TalkNpcs)
-                for (int i = 0; i < n.CounterDoors.Length; i++) listLines[n.CounterDoors[i]] = n.CounterTalk[i];
+                for (int i = 0; i < n.CounterDoors.Length; i++)
+                {
+                    if (!listLines.ContainsKey(n.CounterDoors[i])) listLines[n.CounterDoors[i]] = n.CounterTalk[i];
+                    listLines[n.Id + "/" + n.CounterDoors[i]] = n.CounterTalk[i];      // 'type-window' is one key for every type clerk, and each says its own words (added 2026-12-26: Clad 6's has others)
+                }
         }
 
         /// <summary>A lesson's speech bubbles as this NPC says it, or null for one nobody wrote.</summary>

@@ -107,6 +107,9 @@ SOURCE = ("aoti_ranks: AOTI-era 0A0A +0x22F8 kept by the old community server (G
           "captures of two users, all the same; ServerParser.cs's capture of a third user differs only in Double Saber: Guntecher and Wartecher 0); tools/aoti_class_rules.py")
 rows = []
 for r in wr['rows']:
+    if r['job'] not in range(len(CAP_TYPES)):      # job 15, Braver, is ours (sheets/new_class.json): the captures' zeros and the wiki say nothing of it (added 2026-12-26)
+        rows.append(r)
+        continue
     row = OD()
     for k, v in r.items():
         row[k] = v
@@ -135,6 +138,9 @@ if 'support_technics' not in ac:
     ac = keep
 rows = []
 for r in ac['rows']:
+    if r['job'] not in wc:      # job 15, as above
+        rows.append(r)
+        continue
     row = OD((k, v) for k, v in r.items() if k != 'aoti')
     if r['job'] in wc:
         row = OD()

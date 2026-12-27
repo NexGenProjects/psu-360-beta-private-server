@@ -45,7 +45,7 @@ namespace NpcViewer
                 if (File.Exists(path) && new FileInfo(path).Length == new FileInfo(m.Path).Length && File.ReadAllBytes(path).SequenceEqual(File.ReadAllBytes(m.Path))) same++;
                 else
                 {
-                    if (!dry) { Directory.CreateDirectory(Path.GetDirectoryName(path)); File.Copy(m.Path, path, true); }
+                    if (!dry) { Directory.CreateDirectory(Path.GetDirectoryName(path)); File.Copy(m.Path, path, true); Roll.CellsOf(data, path); }
                     copied++;
                 }
                 list.Add(new Dictionary<string, object> { { "psp", m.Rel }, { "name", name }, { "area", area }, { "folder", folder }, { "number", number }, { "label", m.Label }, { "psp_area", m.Area ?? "" } });

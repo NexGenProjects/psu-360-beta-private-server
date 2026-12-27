@@ -21,9 +21,11 @@ RANGES = [
     (0x82974FC0, 0x82975000, 'counter_menu_state', '', 'counter_menu counter_menu_steps counter_menu_picture counter_menu_end', 'the counter\'s open menu and its picture'),
     (0x82975000, 0x82975300, 'room_goods', '', 'room_code', 'Your Room\'s loaded-entry cache past 0x7F'),
     (0x82975300, 0x82975310, 'cel', '', '', 'cel shading values (tools/celshade_code.py, a patch file of its own)'),
-    (0x82975310, 0x82975400, 'pspi_enemies', 'pspi-', '', 'where the types file is kept, and the beta type that stands in for each of Infinity\'s kinds'),
+    (0x82975310, 0x82975400, 'pspi_enemies', 'pspi-', '', 'where the types file is kept'),
     (0x82975400, 0x82975A00, 'arts_parts6', '', 'arts_code', 'arts with more parts and events'),
-    (0x82975A00, 0x82980000, 'own_types', 'enemy-', '', 'the enemy types\' longer tables (own_types_patch.json: desc 82975A00 ... tutor 82977940-82977BBF ...) and their own data'),
+    (0x82975A00, 0x8297B700, 'own_types', 'enemy-', '', 'the enemy types\' longer tables (own_types_patch.json: 224 types, 384 packages, 768 effects, to 8297B6BF)'),
+    (0x8297B700, 0x8297B900, 'pspi_stand_ins', 'pspi-', 'pspi_enemies', 'by kind, the beta type that stands in without the types file'),
+    (0x8297B900, 0x82980000, 'free_enemy_data', 'enemy-', '', 'free since AOTI\'s descriptions stand in the types file (17 KB)'),
     (0x82700240, 0x82700400, 'run_code', 'run-', '', ''),
     (0x82706100, 0x82706180, 'type_window_code', 'type-window', '', ''),
     (0x82706180, 0x82706800, 'slot_view', 'slot-view', '', 'end, call and look'),
@@ -56,9 +58,12 @@ RANGES = [
     (0x8270EE40, 0x8270F000, 'boards_names', 'boards-', '', ''),
     (0x8270F000, 0x8270F100, 'counter_menu_end', 'counter-menu-end', '', 'the pictures put away'),
     (0x8270F100, 0x8270F1A0, 'arts_names2', 'arts-', '', ''),
-    (0x8270F1A0, 0x8270F400, 'counter_menu_picture', 'counter-menu-picture', '', 'the planet pictures'),
-    (0x8270F400, 0x8270FF80, 'room_code', 'room-goods', '', ''),
+    (0x8270F1A0, 0x8270F3A0, 'counter_menu_picture', 'counter-menu-picture', '', 'the planet pictures'),
+    (0x8270F3A0, 0x8270F400, 'counter_text_page', 'counter-text-page', '', 'the mission panel\'s rows below each other (tools/counter_text_patch.py)'),
+    (0x8270F400, 0x8270FE20, 'room_code', 'room-goods', '', ''),
+    (0x8270FE20, 0x8270FF80, 'counter_text_panel', 'counter-text-panel', '', 'the counter\'s texts broken at words'),
     (0x8270FF80, 0x8270FF98, 'parts_shop', 'parts-shop-', '', 'closes the CAST part\'s own question'),
+    (0x8270FF98, 0x82710000, 'counter_text_lists', 'counter-text-lists', '', 'the counter\'s lists as wide as their names'),
 ]
 
 # built but never used itself: room-goods2-code adds 4 x an entry of 0x80 or more to it, so it reaches 82975000 on

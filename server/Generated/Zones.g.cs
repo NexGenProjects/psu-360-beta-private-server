@@ -19,7 +19,7 @@ namespace PsuServer.Generated
         public sealed class ClassPick { public string Id, Name, Text, StartsWith; public int Job, Quest, ChangePrice; public bool FirstPick; public uint[] Items, Arts; public int[] Counts; public string[] ItemNames; public int[] NeedJobs, NeedLevels; }
         public sealed class ArtCap { public int Job, SkillCap, BulletCap, TechnicCap, SupportCap; public string Class; }
         public sealed class Restore { public string Id, Xuid, Character, Give, Name; public uint Item; public int Count; }
-        public sealed class Consumable { public string Name; public uint Code; public int Heal; public bool Percent, Revive; }
+        public sealed class Consumable { public string Name; public uint Code; public int Heal, Level; public uint Ailment; public bool Percent, Revive, HealsHp, Near, Cures; }
         public sealed class StackLimit { public string Id, Prefix; public int Max; public bool NewStack; }
         public sealed class GrindRate { public string Id; public int Plus, Strength, FirstPercent, HighPercent, HighBelow, LowPercent, NoneFrom; }
         public sealed class MapDoor { public string Id, Place; public int Model, Locked, Key, ClearFlag; public float X, Y, Z, Ry; }
@@ -679,53 +679,53 @@ namespace PsuServer.Generated
             new Enemy { Id = "bil-de-meran", Name = "BilDeMeran", Row = 366, Kind = 110, Hp = 280, Atp = 67, Dfp = 19, Ata = 20, Evp = 30, Luck = 100, Exp = 32, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 4.0f, AtpRate = 1.5f, DfpRate = 1.4f, AtaRate = 1.0f, EvpRate = 1.5f, LuckRate = 1.0f, ExpRate = 4.0f },
             new Enemy { Id = "delnadian", Name = "Delnadian", Row = 362, Kind = 106, Hp = 140, Atp = 67, Dfp = 8, Ata = 24, Evp = 30, Luck = 150, Exp = 40, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 2.0f, AtpRate = 1.5f, DfpRate = 0.6f, AtaRate = 1.2f, EvpRate = 1.5f, LuckRate = 1.5f, ExpRate = 5.0f },
             new Enemy { Id = "seed-rhino", Name = "SeedRhino", Row = 55, Kind = 45, Hp = 162, Atp = 62, Dfp = 15, Ata = 20, Evp = 20, Luck = 100, Exp = 34, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 2.3256f, AtpRate = 1.3867f, DfpRate = 1.1f, AtaRate = 1.0f, EvpRate = 1.0f, LuckRate = 1.0f, ExpRate = 4.3f },
-            new Enemy { Id = "shield-rhino", Name = "ShieldRhino", Row = 54, Kind = 44, Hp = 280, Atp = 60, Dfp = 18, Ata = 23, Evp = 30, Luck = 100, Exp = 32, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 4.0f, AtpRate = 1.3481f, DfpRate = 1.3091f, AtaRate = 1.1881f, EvpRate = 1.5f, LuckRate = 1.0f, ExpRate = 4.0f },
-            new Enemy { Id = "heat-rhino", Name = "HeatRhino", Row = 54, Kind = 44, Hp = 280, Atp = 69, Dfp = 15, Ata = 20, Evp = 30, Luck = 100, Exp = 32, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 4.0f, AtpRate = 1.5407f, DfpRate = 1.0909f, AtaRate = 1.0f, EvpRate = 1.5f, LuckRate = 1.0f, ExpRate = 4.0f },
-            new Enemy { Id = "melon-tortoise", Name = "MelonTortoise", Row = 54, Kind = 44, Hp = 140, Atp = 47, Dfp = 18, Ata = 19, Evp = 30, Luck = 100, Exp = 21, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 2.0f, AtpRate = 1.0593f, DfpRate = 1.3091f, AtaRate = 0.9901f, EvpRate = 1.5f, LuckRate = 1.0f, ExpRate = 2.6316f },
-            new Enemy { Id = "motwob-hydra", Name = "MotwobHydra", Row = 53, Kind = 43, Hp = 42, Atp = 99, Dfp = 18, Ata = 15, Evp = 22, Luck = 220, Exp = 36, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 0.6f, AtpRate = 2.2f, DfpRate = 1.3f, AtaRate = 0.7575f, EvpRate = 1.125f, LuckRate = 2.2f, ExpRate = 4.5f },
-            new Enemy { Id = "newdayz-hydra", Name = "NewdayzHydra", Row = 53, Kind = 43, Hp = 150, Atp = 57, Dfp = 18, Ata = 15, Evp = 22, Luck = 100, Exp = 36, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 2.15f, AtpRate = 1.27f, DfpRate = 1.3f, AtaRate = 0.7575f, EvpRate = 1.125f, LuckRate = 1.0f, ExpRate = 4.5f },
+            new Enemy { Id = "shield-rhino", Name = "ShieldRhino", Row = 1165, Kind = 166, Hp = 280, Atp = 60, Dfp = 18, Ata = 23, Evp = 30, Luck = 100, Exp = 32, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 4.0f, AtpRate = 1.3481f, DfpRate = 1.3091f, AtaRate = 1.1881f, EvpRate = 1.5f, LuckRate = 1.0f, ExpRate = 4.0f },
+            new Enemy { Id = "heat-rhino", Name = "HeatRhino", Row = 1166, Kind = 167, Hp = 280, Atp = 69, Dfp = 15, Ata = 20, Evp = 30, Luck = 100, Exp = 32, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 4.0f, AtpRate = 1.5407f, DfpRate = 1.0909f, AtaRate = 1.0f, EvpRate = 1.5f, LuckRate = 1.0f, ExpRate = 4.0f },
+            new Enemy { Id = "melon-tortoise", Name = "MelonTortoise", Row = 1194, Kind = 187, Hp = 140, Atp = 47, Dfp = 18, Ata = 19, Evp = 30, Luck = 100, Exp = 21, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 2.0f, AtpRate = 1.0593f, DfpRate = 1.3091f, AtaRate = 0.9901f, EvpRate = 1.5f, LuckRate = 1.0f, ExpRate = 2.6316f },
+            new Enemy { Id = "motwob-hydra", Name = "MotwobHydra", Row = 1162, Kind = 163, Hp = 42, Atp = 99, Dfp = 18, Ata = 15, Evp = 22, Luck = 220, Exp = 36, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 0.6f, AtpRate = 2.2f, DfpRate = 1.3f, AtaRate = 0.7575f, EvpRate = 1.125f, LuckRate = 2.2f, ExpRate = 4.5f },
+            new Enemy { Id = "newdayz-hydra", Name = "NewdayzHydra", Row = 1163, Kind = 164, Hp = 150, Atp = 57, Dfp = 18, Ata = 15, Evp = 22, Luck = 100, Exp = 36, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 2.15f, AtpRate = 1.27f, DfpRate = 1.3f, AtaRate = 0.7575f, EvpRate = 1.125f, LuckRate = 1.0f, ExpRate = 4.5f },
             new Enemy { Id = "seed-hydra", Name = "SeedHydra", Row = 45, Kind = 38, Hp = 315, Atp = 50, Dfp = 16, Ata = 20, Evp = 26, Luck = 83, Exp = 32, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 4.5f, AtpRate = 1.1206f, DfpRate = 1.1667f, AtaRate = 1.0f, EvpRate = 1.3366f, LuckRate = 0.8333f, ExpRate = 4.0f },
-            new Enemy { Id = "medusa", Name = "Medusa", Row = 58, Kind = 48, Hp = 336, Atp = 58, Dfp = 14, Ata = 20, Evp = 18, Luck = 220, Exp = 30, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 4.8f, AtpRate = 1.3f, DfpRate = 1.0f, AtaRate = 1.01f, EvpRate = 0.9f, LuckRate = 2.2f, ExpRate = 3.8f },
-            new Enemy { Id = "seed-medusa", Name = "SeedMedusa", Row = 58, Kind = 48, Hp = 336, Atp = 58, Dfp = 14, Ata = 24, Evp = 18, Luck = 100, Exp = 30, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 4.8f, AtpRate = 1.3f, DfpRate = 1.0f, AtaRate = 1.2f, EvpRate = 0.9f, LuckRate = 1.0f, ExpRate = 3.8f },
-            new Enemy { Id = "motwob-medusa", Name = "MotwobMedusa", Row = 58, Kind = 48, Hp = 336, Atp = 54, Dfp = 16, Ata = 20, Evp = 18, Luck = 100, Exp = 30, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 4.8f, AtpRate = 1.2f, DfpRate = 1.2f, AtaRate = 1.01f, EvpRate = 0.9f, LuckRate = 1.0f, ExpRate = 3.8f },
-            new Enemy { Id = "chaos-sorcerer", Name = "ChaosSorcerer", Row = 20, Kind = 18, Hp = 134, Atp = 39, Dfp = 14, Ata = 20, Evp = 19, Luck = 100, Exp = 20, Element = 0, ElementPercent = 0, AtpLow = 1.0f, HpRate = 1.9167f, AtpRate = 0.8724f, DfpRate = 1.0f, AtaRate = 1.0f, EvpRate = 0.95f, LuckRate = 1.0f, ExpRate = 2.5f },
-            new Enemy { Id = "chaos-bringer", Name = "ChaosBringer", Row = 62, Kind = 52, Hp = 302, Atp = 61, Dfp = 18, Ata = 18, Evp = 25, Luck = 100, Exp = 36, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 4.32f, AtpRate = 1.3636f, DfpRate = 1.3333f, AtaRate = 0.9f, EvpRate = 1.25f, LuckRate = 1.0f, ExpRate = 4.5f },
-            new Enemy { Id = "light-bringer", Name = "LightBringer", Row = 62, Kind = 52, Hp = 302, Atp = 65, Dfp = 21, Ata = 18, Evp = 27, Luck = 90, Exp = 37, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 4.32f, AtpRate = 1.4545f, DfpRate = 1.5333f, AtaRate = 0.9f, EvpRate = 1.35f, LuckRate = 0.9f, ExpRate = 4.7093f },
-            new Enemy { Id = "dark-belra", Name = "DarkBelra", Row = 46, Kind = 39, Hp = 350, Atp = 63, Dfp = 19, Ata = 24, Evp = 16, Luck = 100, Exp = 30, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 5.0f, AtpRate = 1.4f, DfpRate = 1.4f, AtaRate = 1.2f, EvpRate = 0.8f, LuckRate = 1.0f, ExpRate = 3.8f },
-            new Enemy { Id = "indi-belra", Name = "IndiBelra", Row = 46, Kind = 39, Hp = 336, Atp = 72, Dfp = 19, Ata = 22, Evp = 15, Luck = 100, Exp = 31, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 4.8f, AtpRate = 1.6f, DfpRate = 1.4f, AtaRate = 1.1f, EvpRate = 0.75f, LuckRate = 1.0f, ExpRate = 3.9f },
-            new Enemy { Id = "del-biter", Name = "DelBiter", Row = 52, Kind = 42, Hp = 257, Atp = 43, Dfp = 10, Ata = 20, Evp = 16, Luck = 100, Exp = 32, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 3.6842f, AtpRate = 0.96f, DfpRate = 0.7333f, AtaRate = 1.01f, EvpRate = 0.8f, LuckRate = 1.0f, ExpRate = 4.0f },
-            new Enemy { Id = "ill-gill", Name = "IllGill", Row = 19, Kind = 16, Hp = 107, Atp = 66, Dfp = 16, Ata = 30, Evp = 20, Luck = 100, Exp = 30, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 1.5385f, AtpRate = 1.4815f, DfpRate = 1.2f, AtaRate = 1.515f, EvpRate = 1.01f, LuckRate = 1.0f, ExpRate = 3.8f },
+            new Enemy { Id = "medusa", Name = "Medusa", Row = 1154, Kind = 155, Hp = 336, Atp = 58, Dfp = 14, Ata = 20, Evp = 18, Luck = 220, Exp = 30, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 4.8f, AtpRate = 1.3f, DfpRate = 1.0f, AtaRate = 1.01f, EvpRate = 0.9f, LuckRate = 2.2f, ExpRate = 3.8f },
+            new Enemy { Id = "seed-medusa", Name = "SeedMedusa", Row = 1156, Kind = 157, Hp = 336, Atp = 58, Dfp = 14, Ata = 24, Evp = 18, Luck = 100, Exp = 30, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 4.8f, AtpRate = 1.3f, DfpRate = 1.0f, AtaRate = 1.2f, EvpRate = 0.9f, LuckRate = 1.0f, ExpRate = 3.8f },
+            new Enemy { Id = "motwob-medusa", Name = "MotwobMedusa", Row = 1155, Kind = 156, Hp = 336, Atp = 54, Dfp = 16, Ata = 20, Evp = 18, Luck = 100, Exp = 30, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 4.8f, AtpRate = 1.2f, DfpRate = 1.2f, AtaRate = 1.01f, EvpRate = 0.9f, LuckRate = 1.0f, ExpRate = 3.8f },
+            new Enemy { Id = "chaos-sorcerer", Name = "ChaosSorcerer", Row = 1143, Kind = 145, Hp = 134, Atp = 39, Dfp = 14, Ata = 20, Evp = 19, Luck = 100, Exp = 20, Element = 0, ElementPercent = 0, AtpLow = 1.0f, HpRate = 1.9167f, AtpRate = 0.8724f, DfpRate = 1.0f, AtaRate = 1.0f, EvpRate = 0.95f, LuckRate = 1.0f, ExpRate = 2.5f },
+            new Enemy { Id = "chaos-bringer", Name = "ChaosBringer", Row = 1188, Kind = 181, Hp = 302, Atp = 61, Dfp = 18, Ata = 18, Evp = 25, Luck = 100, Exp = 36, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 4.32f, AtpRate = 1.3636f, DfpRate = 1.3333f, AtaRate = 0.9f, EvpRate = 1.25f, LuckRate = 1.0f, ExpRate = 4.5f },
+            new Enemy { Id = "light-bringer", Name = "LightBringer", Row = 1208, Kind = 197, Hp = 302, Atp = 65, Dfp = 21, Ata = 18, Evp = 27, Luck = 90, Exp = 37, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 4.32f, AtpRate = 1.4545f, DfpRate = 1.5333f, AtaRate = 0.9f, EvpRate = 1.35f, LuckRate = 0.9f, ExpRate = 4.7093f },
+            new Enemy { Id = "dark-belra", Name = "DarkBelra", Row = 1153, Kind = 154, Hp = 350, Atp = 63, Dfp = 19, Ata = 24, Evp = 16, Luck = 100, Exp = 30, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 5.0f, AtpRate = 1.4f, DfpRate = 1.4f, AtaRate = 1.2f, EvpRate = 0.8f, LuckRate = 1.0f, ExpRate = 3.8f },
+            new Enemy { Id = "indi-belra", Name = "IndiBelra", Row = 1209, Kind = 198, Hp = 336, Atp = 72, Dfp = 19, Ata = 22, Evp = 15, Luck = 100, Exp = 31, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 4.8f, AtpRate = 1.6f, DfpRate = 1.4f, AtaRate = 1.1f, EvpRate = 0.75f, LuckRate = 1.0f, ExpRate = 3.9f },
+            new Enemy { Id = "del-biter", Name = "DelBiter", Row = 1141, Kind = 143, Hp = 257, Atp = 43, Dfp = 10, Ata = 20, Evp = 16, Luck = 100, Exp = 32, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 3.6842f, AtpRate = 0.96f, DfpRate = 0.7333f, AtaRate = 1.01f, EvpRate = 0.8f, LuckRate = 1.0f, ExpRate = 4.0f },
+            new Enemy { Id = "ill-gill", Name = "IllGill", Row = 1144, Kind = 146, Hp = 107, Atp = 66, Dfp = 16, Ata = 30, Evp = 20, Luck = 100, Exp = 30, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 1.5385f, AtpRate = 1.4815f, DfpRate = 1.2f, AtaRate = 1.515f, EvpRate = 1.01f, LuckRate = 1.0f, ExpRate = 3.8f },
             new Enemy { Id = "vivienne", Name = "Vivienne", Row = 83, Kind = 92, Hp = 840, Atp = 82, Dfp = 18, Ata = 16, Evp = 19, Luck = 100, Exp = 11, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 12.0f, AtpRate = 1.8286f, DfpRate = 1.3333f, AtaRate = 0.8f, EvpRate = 0.9901f, LuckRate = 1.0f, ExpRate = 1.4f },
             new Enemy { Id = "shizuru2", Name = "Shizuru2", Row = 68, Kind = 57, Hp = 980, Atp = 60, Dfp = 14, Ata = 33, Evp = 20, Luck = 100, Exp = 94, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 14.0f, AtpRate = 1.3333f, DfpRate = 1.0f, AtaRate = 1.65f, EvpRate = 1.01f, LuckRate = 1.0f, ExpRate = 11.8182f },
             new Enemy { Id = "shizuru-fake", Name = "ShizuruFake", Row = 68, Kind = 57, Hp = 560, Atp = 45, Dfp = 12, Ata = 30, Evp = 2, Luck = 100, Exp = 7, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 8.0f, AtpRate = 1.0f, DfpRate = 0.9f, AtaRate = 1.5f, EvpRate = 0.1f, LuckRate = 1.0f, ExpRate = 0.9091f },
             new Enemy { Id = "yuto", Name = "Yuto", Row = 68, Kind = 57, Hp = 1015, Atp = 63, Dfp = 16, Ata = 30, Evp = 20, Luck = 100, Exp = 7, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 14.5f, AtpRate = 1.4083f, DfpRate = 1.2f, AtaRate = 1.5f, EvpRate = 1.0f, LuckRate = 1.0f, ExpRate = 0.9091f },
             new Enemy { Id = "helga", Name = "Helga", Row = 71, Kind = 80, Hp = 770, Atp = 67, Dfp = 14, Ata = 20, Evp = 19, Luck = 500, Exp = 104, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 11.0f, AtpRate = 1.5f, DfpRate = 1.0f, AtaRate = 1.0f, EvpRate = 0.95f, LuckRate = 5.0f, ExpRate = 13.0909f },
-            new Enemy { Id = "relics-fly", Name = "RelicsFly", Row = 33, Kind = 29, Hp = 50, Atp = 28, Dfp = 13, Ata = 15, Evp = 20, Luck = 100, Exp = 5, Element = 0, ElementPercent = 0, AtpLow = 1.0f, HpRate = 0.7143f, AtpRate = 0.6296f, DfpRate = 0.98f, AtaRate = 0.7604f, EvpRate = 1.0f, LuckRate = 1.0f, ExpRate = 0.6923f },
-            new Enemy { Id = "speed-fly-zero", Name = "SpeedFlyZero", Row = 37, Kind = 73, Hp = 43, Atp = 27, Dfp = 14, Ata = 15, Evp = 20, Luck = 100, Exp = 5, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 0.6154f, AtpRate = 0.6f, DfpRate = 1.0f, AtaRate = 0.7604f, EvpRate = 1.01f, LuckRate = 1.0f, ExpRate = 0.6923f },
-            new Enemy { Id = "speed-fly", Name = "SpeedFly", Row = 33, Kind = 29, Hp = 42, Atp = 30, Dfp = 14, Ata = 15, Evp = 20, Luck = 100, Exp = 5, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 0.6071f, AtpRate = 0.6667f, DfpRate = 1.0f, AtaRate = 0.7921f, EvpRate = 1.0f, LuckRate = 1.0f, ExpRate = 0.6923f },
-            new Enemy { Id = "bee-flapper", Name = "BeeFlapper", Row = 33, Kind = 29, Hp = 40, Atp = 28, Dfp = 14, Ata = 15, Evp = 20, Luck = 100, Exp = 5, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 0.5714f, AtpRate = 0.6296f, DfpRate = 1.0f, AtaRate = 0.7921f, EvpRate = 1.0f, LuckRate = 1.0f, ExpRate = 0.6923f },
-            new Enemy { Id = "dragon-fly", Name = "DragonFly", Row = 33, Kind = 29, Hp = 40, Atp = 28, Dfp = 13, Ata = 14, Evp = 20, Luck = 100, Exp = 5, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 0.5714f, AtpRate = 0.6296f, DfpRate = 0.98f, AtaRate = 0.7129f, EvpRate = 1.01f, LuckRate = 1.0f, ExpRate = 0.6923f },
-            new Enemy { Id = "giant-bee", Name = "GiantBee", Row = 33, Kind = 29, Hp = 40, Atp = 28, Dfp = 11, Ata = 15, Evp = 20, Luck = 100, Exp = 5, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 0.5714f, AtpRate = 0.6296f, DfpRate = 0.85f, AtaRate = 0.7921f, EvpRate = 1.01f, LuckRate = 1.0f, ExpRate = 0.6923f },
-            new Enemy { Id = "nano-dragon", Name = "NanoDragon", Row = 57, Kind = 47, Hp = 280, Atp = 96, Dfp = 21, Ata = 18, Evp = 16, Luck = 100, Exp = 33, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 4.0f, AtpRate = 2.1429f, DfpRate = 1.56f, AtaRate = 0.9f, EvpRate = 0.8f, LuckRate = 1.0f, ExpRate = 4.2f },
-            new Enemy { Id = "poison-lily", Name = "PoisonLily", Row = 40, Kind = 32, Hp = 70, Atp = 45, Dfp = 14, Ata = 36, Evp = 10, Luck = 100, Exp = 7, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 1.0f, AtpRate = 1.0185f, DfpRate = 1.0f, AtaRate = 1.8f, EvpRate = 0.5f, LuckRate = 1.0f, ExpRate = 0.9524f },
-            new Enemy { Id = "nar-lily", Name = "NarLily", Row = 40, Kind = 32, Hp = 75, Atp = 62, Dfp = 14, Ata = 30, Evp = 10, Luck = 320, Exp = 8, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 1.0833f, AtpRate = 1.3852f, DfpRate = 1.0f, AtaRate = 1.515f, EvpRate = 0.5f, LuckRate = 3.2f, ExpRate = 1.0476f },
-            new Enemy { Id = "fire-lily", Name = "FireLily", Row = 40, Kind = 32, Hp = 75, Atp = 47, Dfp = 14, Ata = 30, Evp = 10, Luck = 100, Exp = 7, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 1.0833f, AtpRate = 1.0593f, DfpRate = 1.0f, AtaRate = 1.5f, EvpRate = 0.5f, LuckRate = 1.0f, ExpRate = 0.9524f },
-            new Enemy { Id = "ice-lily", Name = "IceLily", Row = 40, Kind = 32, Hp = 87, Atp = 40, Dfp = 17, Ata = 30, Evp = 10, Luck = 100, Exp = 7, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 1.25f, AtpRate = 0.8963f, DfpRate = 1.25f, AtaRate = 1.5f, EvpRate = 0.5f, LuckRate = 1.0f, ExpRate = 0.9524f },
-            new Enemy { Id = "mil-lily", Name = "MilLily", Row = 40, Kind = 32, Hp = 116, Atp = 40, Dfp = 15, Ata = 33, Evp = 10, Luck = 100, Exp = 8, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 1.6667f, AtpRate = 0.8963f, DfpRate = 1.1f, AtaRate = 1.65f, EvpRate = 0.5f, LuckRate = 1.0f, ExpRate = 1.0952f },
-            new Enemy { Id = "ob-lily", Name = "ObLily", Row = 40, Kind = 32, Hp = 87, Atp = 36, Dfp = 14, Ata = 33, Evp = 10, Luck = 100, Exp = 8, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 1.25f, AtpRate = 0.8148f, DfpRate = 1.0f, AtaRate = 1.65f, EvpRate = 0.5f, LuckRate = 1.0f, ExpRate = 1.0476f },
-            new Enemy { Id = "finjer-r", Name = "FinjerR", Row = 35, Kind = 30, Hp = 80, Atp = 45, Dfp = 15, Ata = 15, Evp = 26, Luck = 100, Exp = 10, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 1.1538f, AtpRate = 1.0f, DfpRate = 1.1f, AtaRate = 0.7921f, EvpRate = 1.3f, LuckRate = 1.0f, ExpRate = 1.2692f },
-            new Enemy { Id = "finjer-g", Name = "FinjerG", Row = 36, Kind = 72, Hp = 80, Atp = 45, Dfp = 15, Ata = 15, Evp = 26, Luck = 100, Exp = 10, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 1.1538f, AtpRate = 1.0f, DfpRate = 1.1f, AtaRate = 0.7921f, EvpRate = 1.3f, LuckRate = 1.0f, ExpRate = 1.2692f },
-            new Enemy { Id = "finjer-b", Name = "FinjerB", Row = 37, Kind = 73, Hp = 48, Atp = 45, Dfp = 15, Ata = 15, Evp = 26, Luck = 100, Exp = 10, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 0.6923f, AtpRate = 1.0f, DfpRate = 1.1f, AtaRate = 0.7921f, EvpRate = 1.3f, LuckRate = 1.0f, ExpRate = 1.2692f },
-            new Enemy { Id = "gyaranzo", Name = "Gyaranzo", Row = 61, Kind = 59, Hp = 192, Atp = 37, Dfp = 18, Ata = 20, Evp = 10, Luck = 100, Exp = 27, Element = 0, ElementPercent = 0, AtpLow = 0.8f, HpRate = 2.7429f, AtpRate = 0.8333f, DfpRate = 1.3f, AtaRate = 1.0f, EvpRate = 0.5f, LuckRate = 1.0f, ExpRate = 3.3947f },
+            new Enemy { Id = "relics-fly", Name = "RelicsFly", Row = 1172, Kind = 173, Hp = 50, Atp = 28, Dfp = 13, Ata = 15, Evp = 20, Luck = 100, Exp = 5, Element = 0, ElementPercent = 0, AtpLow = 1.0f, HpRate = 0.7143f, AtpRate = 0.6296f, DfpRate = 0.98f, AtaRate = 0.7604f, EvpRate = 1.0f, LuckRate = 1.0f, ExpRate = 0.6923f },
+            new Enemy { Id = "speed-fly-zero", Name = "SpeedFlyZero", Row = 1169, Kind = 170, Hp = 43, Atp = 27, Dfp = 14, Ata = 15, Evp = 20, Luck = 100, Exp = 5, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 0.6154f, AtpRate = 0.6f, DfpRate = 1.0f, AtaRate = 0.7604f, EvpRate = 1.01f, LuckRate = 1.0f, ExpRate = 0.6923f },
+            new Enemy { Id = "speed-fly", Name = "SpeedFly", Row = 1170, Kind = 171, Hp = 42, Atp = 30, Dfp = 14, Ata = 15, Evp = 20, Luck = 100, Exp = 5, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 0.6071f, AtpRate = 0.6667f, DfpRate = 1.0f, AtaRate = 0.7921f, EvpRate = 1.0f, LuckRate = 1.0f, ExpRate = 0.6923f },
+            new Enemy { Id = "bee-flapper", Name = "BeeFlapper", Row = 1171, Kind = 172, Hp = 40, Atp = 28, Dfp = 14, Ata = 15, Evp = 20, Luck = 100, Exp = 5, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 0.5714f, AtpRate = 0.6296f, DfpRate = 1.0f, AtaRate = 0.7921f, EvpRate = 1.0f, LuckRate = 1.0f, ExpRate = 0.6923f },
+            new Enemy { Id = "dragon-fly", Name = "DragonFly", Row = 1173, Kind = 174, Hp = 40, Atp = 28, Dfp = 13, Ata = 14, Evp = 20, Luck = 100, Exp = 5, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 0.5714f, AtpRate = 0.6296f, DfpRate = 0.98f, AtaRate = 0.7129f, EvpRate = 1.01f, LuckRate = 1.0f, ExpRate = 0.6923f },
+            new Enemy { Id = "giant-bee", Name = "GiantBee", Row = 1168, Kind = 169, Hp = 40, Atp = 28, Dfp = 11, Ata = 15, Evp = 20, Luck = 100, Exp = 5, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 0.5714f, AtpRate = 0.6296f, DfpRate = 0.85f, AtaRate = 0.7921f, EvpRate = 1.01f, LuckRate = 1.0f, ExpRate = 0.6923f },
+            new Enemy { Id = "nano-dragon", Name = "NanoDragon", Row = 1142, Kind = 144, Hp = 280, Atp = 96, Dfp = 21, Ata = 18, Evp = 16, Luck = 100, Exp = 33, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 4.0f, AtpRate = 2.1429f, DfpRate = 1.56f, AtaRate = 0.9f, EvpRate = 0.8f, LuckRate = 1.0f, ExpRate = 4.2f },
+            new Enemy { Id = "poison-lily", Name = "PoisonLily", Row = 1148, Kind = 149, Hp = 70, Atp = 45, Dfp = 14, Ata = 36, Evp = 10, Luck = 100, Exp = 7, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 1.0f, AtpRate = 1.0185f, DfpRate = 1.0f, AtaRate = 1.8f, EvpRate = 0.5f, LuckRate = 1.0f, ExpRate = 0.9524f },
+            new Enemy { Id = "nar-lily", Name = "NarLily", Row = 1149, Kind = 150, Hp = 75, Atp = 62, Dfp = 14, Ata = 30, Evp = 10, Luck = 320, Exp = 8, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 1.0833f, AtpRate = 1.3852f, DfpRate = 1.0f, AtaRate = 1.515f, EvpRate = 0.5f, LuckRate = 3.2f, ExpRate = 1.0476f },
+            new Enemy { Id = "fire-lily", Name = "FireLily", Row = 1200, Kind = 193, Hp = 75, Atp = 47, Dfp = 14, Ata = 30, Evp = 10, Luck = 100, Exp = 7, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 1.0833f, AtpRate = 1.0593f, DfpRate = 1.0f, AtaRate = 1.5f, EvpRate = 0.5f, LuckRate = 1.0f, ExpRate = 0.9524f },
+            new Enemy { Id = "ice-lily", Name = "IceLily", Row = 1212, Kind = 201, Hp = 87, Atp = 40, Dfp = 17, Ata = 30, Evp = 10, Luck = 100, Exp = 7, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 1.25f, AtpRate = 0.8963f, DfpRate = 1.25f, AtaRate = 1.5f, EvpRate = 0.5f, LuckRate = 1.0f, ExpRate = 0.9524f },
+            new Enemy { Id = "mil-lily", Name = "MilLily", Row = 1210, Kind = 199, Hp = 116, Atp = 40, Dfp = 15, Ata = 33, Evp = 10, Luck = 100, Exp = 8, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 1.6667f, AtpRate = 0.8963f, DfpRate = 1.1f, AtaRate = 1.65f, EvpRate = 0.5f, LuckRate = 1.0f, ExpRate = 1.0952f },
+            new Enemy { Id = "ob-lily", Name = "ObLily", Row = 1211, Kind = 200, Hp = 87, Atp = 36, Dfp = 14, Ata = 33, Evp = 10, Luck = 100, Exp = 8, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 1.25f, AtpRate = 0.8148f, DfpRate = 1.0f, AtaRate = 1.65f, EvpRate = 0.5f, LuckRate = 1.0f, ExpRate = 1.0476f },
+            new Enemy { Id = "finjer-r", Name = "FinjerR", Row = 1191, Kind = 184, Hp = 80, Atp = 45, Dfp = 15, Ata = 15, Evp = 26, Luck = 100, Exp = 10, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 1.1538f, AtpRate = 1.0f, DfpRate = 1.1f, AtaRate = 0.7921f, EvpRate = 1.3f, LuckRate = 1.0f, ExpRate = 1.2692f },
+            new Enemy { Id = "finjer-g", Name = "FinjerG", Row = 1192, Kind = 185, Hp = 80, Atp = 45, Dfp = 15, Ata = 15, Evp = 26, Luck = 100, Exp = 10, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 1.1538f, AtpRate = 1.0f, DfpRate = 1.1f, AtaRate = 0.7921f, EvpRate = 1.3f, LuckRate = 1.0f, ExpRate = 1.2692f },
+            new Enemy { Id = "finjer-b", Name = "FinjerB", Row = 1193, Kind = 186, Hp = 48, Atp = 45, Dfp = 15, Ata = 15, Evp = 26, Luck = 100, Exp = 10, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 0.6923f, AtpRate = 1.0f, DfpRate = 1.1f, AtaRate = 0.7921f, EvpRate = 1.3f, LuckRate = 1.0f, ExpRate = 1.2692f },
+            new Enemy { Id = "gyaranzo", Name = "Gyaranzo", Row = 1189, Kind = 182, Hp = 192, Atp = 37, Dfp = 18, Ata = 20, Evp = 10, Luck = 100, Exp = 27, Element = 0, ElementPercent = 0, AtpLow = 0.8f, HpRate = 2.7429f, AtpRate = 0.8333f, DfpRate = 1.3f, AtaRate = 1.0f, EvpRate = 0.5f, LuckRate = 1.0f, ExpRate = 3.3947f },
             new Enemy { Id = "baranz", Name = "Baranz", Row = 61, Kind = 59, Hp = 200, Atp = 37, Dfp = 18, Ata = 20, Evp = 10, Luck = 100, Exp = 27, Element = 0, ElementPercent = 0, AtpLow = 0.8f, HpRate = 2.8571f, AtpRate = 0.8333f, DfpRate = 1.3f, AtaRate = 1.0f, EvpRate = 0.5f, LuckRate = 1.0f, ExpRate = 3.3947f },
-            new Enemy { Id = "relics-ooze", Name = "RelicsOoze", Row = 26, Kind = 24, Hp = 70, Atp = 45, Dfp = 13, Ata = 30, Evp = 10, Luck = 100, Exp = 9, Element = 0, ElementPercent = 0, AtpLow = 1.0f, HpRate = 1.0f, AtpRate = 1.0f, DfpRate = 0.95f, AtaRate = 1.515f, EvpRate = 0.5f, LuckRate = 1.0f, ExpRate = 1.2f },
-            new Enemy { Id = "green-ooze", Name = "GreenOoze", Row = 26, Kind = 24, Hp = 70, Atp = 45, Dfp = 13, Ata = 30, Evp = 10, Luck = 90, Exp = 9, Element = 0, ElementPercent = 0, AtpLow = 1.0f, HpRate = 1.0f, AtpRate = 1.0f, DfpRate = 0.95f, AtaRate = 1.515f, EvpRate = 0.5f, LuckRate = 0.9f, ExpRate = 1.2f },
-            new Enemy { Id = "seed-ooze", Name = "SeedOoze", Row = 26, Kind = 24, Hp = 75, Atp = 43, Dfp = 14, Ata = 30, Evp = 10, Luck = 100, Exp = 9, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 1.0833f, AtpRate = 0.96f, DfpRate = 1.0f, AtaRate = 1.5f, EvpRate = 0.5f, LuckRate = 1.0f, ExpRate = 1.2f },
-            new Enemy { Id = "ooze", Name = "Ooze", Row = 25, Kind = 23, Hp = 70, Atp = 41, Dfp = 12, Ata = 30, Evp = 11, Luck = 100, Exp = 9, Element = 0, ElementPercent = 0, AtpLow = 1.0f, HpRate = 1.0f, AtpRate = 0.9231f, DfpRate = 0.9091f, AtaRate = 1.515f, EvpRate = 0.5556f, LuckRate = 1.0f, ExpRate = 1.2f },
-            new Enemy { Id = "yellow-ooze", Name = "YellowOoze", Row = 24, Kind = 22, Hp = 67, Atp = 36, Dfp = 14, Ata = 30, Evp = 20, Luck = 100, Exp = 9, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 0.9615f, AtpRate = 0.8f, DfpRate = 1.0f, AtaRate = 1.5f, EvpRate = 1.0f, LuckRate = 1.0f, ExpRate = 1.2f },
-            new Enemy { Id = "relics-svaltus", Name = "RelicsSvaltus", Row = 46, Kind = 39, Hp = 350, Atp = 76, Dfp = 14, Ata = 20, Evp = 20, Luck = 100, Exp = 30, Element = 0, ElementPercent = 0, AtpLow = 0.95f, HpRate = 5.0f, AtpRate = 1.7f, DfpRate = 1.0f, AtaRate = 1.01f, EvpRate = 1.0f, LuckRate = 1.0f, ExpRate = 3.8f },
-            new Enemy { Id = "sand-rappy", Name = "SandRappy", Row = 0, Kind = 0, Hp = 25, Atp = 19, Dfp = 9, Ata = 18, Evp = 20, Luck = 68, Exp = 12, Element = 0, ElementPercent = 0, AtpLow = 1.0f, HpRate = 0.36f, AtpRate = 0.425f, DfpRate = 0.7f, AtaRate = 0.909f, EvpRate = 1.0396f, LuckRate = 0.6875f, ExpRate = 1.6f },
-            new Enemy { Id = "summer-rappy", Name = "SummerRappy", Row = 3, Kind = 62, Hp = 105, Atp = 38, Dfp = 12, Ata = 20, Evp = 10, Luck = 220, Exp = 6, Element = 0, ElementPercent = 0, AtpLow = 1.0f, HpRate = 1.5f, AtpRate = 0.85f, DfpRate = 0.9f, AtaRate = 1.01f, EvpRate = 0.5f, LuckRate = 2.2f, ExpRate = 0.8f },
+            new Enemy { Id = "relics-ooze", Name = "RelicsOoze", Row = 1160, Kind = 161, Hp = 70, Atp = 45, Dfp = 13, Ata = 30, Evp = 10, Luck = 100, Exp = 9, Element = 0, ElementPercent = 0, AtpLow = 1.0f, HpRate = 1.0f, AtpRate = 1.0f, DfpRate = 0.95f, AtaRate = 1.515f, EvpRate = 0.5f, LuckRate = 1.0f, ExpRate = 1.2f },
+            new Enemy { Id = "green-ooze", Name = "GreenOoze", Row = 1158, Kind = 159, Hp = 70, Atp = 45, Dfp = 13, Ata = 30, Evp = 10, Luck = 90, Exp = 9, Element = 0, ElementPercent = 0, AtpLow = 1.0f, HpRate = 1.0f, AtpRate = 1.0f, DfpRate = 0.95f, AtaRate = 1.515f, EvpRate = 0.5f, LuckRate = 0.9f, ExpRate = 1.2f },
+            new Enemy { Id = "seed-ooze", Name = "SeedOoze", Row = 1161, Kind = 162, Hp = 75, Atp = 43, Dfp = 14, Ata = 30, Evp = 10, Luck = 100, Exp = 9, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 1.0833f, AtpRate = 0.96f, DfpRate = 1.0f, AtaRate = 1.5f, EvpRate = 0.5f, LuckRate = 1.0f, ExpRate = 1.2f },
+            new Enemy { Id = "ooze", Name = "Ooze", Row = 1157, Kind = 158, Hp = 70, Atp = 41, Dfp = 12, Ata = 30, Evp = 11, Luck = 100, Exp = 9, Element = 0, ElementPercent = 0, AtpLow = 1.0f, HpRate = 1.0f, AtpRate = 0.9231f, DfpRate = 0.9091f, AtaRate = 1.515f, EvpRate = 0.5556f, LuckRate = 1.0f, ExpRate = 1.2f },
+            new Enemy { Id = "yellow-ooze", Name = "YellowOoze", Row = 1159, Kind = 160, Hp = 67, Atp = 36, Dfp = 14, Ata = 30, Evp = 20, Luck = 100, Exp = 9, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 0.9615f, AtpRate = 0.8f, DfpRate = 1.0f, AtaRate = 1.5f, EvpRate = 1.0f, LuckRate = 1.0f, ExpRate = 1.2f },
+            new Enemy { Id = "relics-svaltus", Name = "RelicsSvaltus", Row = 1174, Kind = 175, Hp = 350, Atp = 76, Dfp = 14, Ata = 20, Evp = 20, Luck = 100, Exp = 30, Element = 0, ElementPercent = 0, AtpLow = 0.95f, HpRate = 5.0f, AtpRate = 1.7f, DfpRate = 1.0f, AtaRate = 1.01f, EvpRate = 1.0f, LuckRate = 1.0f, ExpRate = 3.8f },
+            new Enemy { Id = "sand-rappy", Name = "SandRappy", Row = 1138, Kind = 140, Hp = 25, Atp = 19, Dfp = 9, Ata = 18, Evp = 20, Luck = 68, Exp = 12, Element = 0, ElementPercent = 0, AtpLow = 1.0f, HpRate = 0.36f, AtpRate = 0.425f, DfpRate = 0.7f, AtaRate = 0.909f, EvpRate = 1.0396f, LuckRate = 0.6875f, ExpRate = 1.6f },
+            new Enemy { Id = "summer-rappy", Name = "SummerRappy", Row = 1205, Kind = 194, Hp = 105, Atp = 38, Dfp = 12, Ata = 20, Evp = 10, Luck = 220, Exp = 6, Element = 0, ElementPercent = 0, AtpLow = 1.0f, HpRate = 1.5f, AtpRate = 0.85f, DfpRate = 0.9f, AtaRate = 1.01f, EvpRate = 0.5f, LuckRate = 2.2f, ExpRate = 0.8f },
             new Enemy { Id = "saku-rappy", Name = "SakuRappy", Row = 1, Kind = 60, Hp = 105, Atp = 38, Dfp = 12, Ata = 20, Evp = 10, Luck = 220, Exp = 6, Element = 0, ElementPercent = 0, AtpLow = 1.0f, HpRate = 1.5f, AtpRate = 0.85f, DfpRate = 0.9f, AtaRate = 1.01f, EvpRate = 0.5f, LuckRate = 2.2f, ExpRate = 0.8f },
             new Enemy { Id = "mecha-rappy", Name = "MechaRappy", Row = 3, Kind = 62, Hp = 140, Atp = 54, Dfp = 21, Ata = 20, Evp = 12, Luck = 200, Exp = 8, Element = 0, ElementPercent = 0, AtpLow = 1.0f, HpRate = 2.0f, AtpRate = 1.2f, DfpRate = 1.5f, AtaRate = 1.02f, EvpRate = 0.6f, LuckRate = 2.0f, ExpRate = 1.0f },
             new Enemy { Id = "mini-rappy", Name = "MiniRappy", Row = 0, Kind = 0, Hp = 47, Atp = 22, Dfp = 9, Ata = 18, Evp = 41, Luck = 100, Exp = 40, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 0.672f, AtpRate = 0.5f, DfpRate = 0.7f, AtaRate = 0.9f, EvpRate = 2.0792f, LuckRate = 1.0f, ExpRate = 5.0f },
@@ -733,23 +733,23 @@ namespace PsuServer.Generated
             new Enemy { Id = "rappy-iggu", Name = "RappyIggu", Row = 375, Kind = 119, Hp = 385, Atp = 90, Dfp = 7, Ata = 24, Evp = 24, Luck = 100, Exp = 40, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 5.5f, AtpRate = 2.0f, DfpRate = 0.5f, AtaRate = 1.2f, EvpRate = 1.2f, LuckRate = 1.0f, ExpRate = 5.0f },
             new Enemy { Id = "summer-jaggo", Name = "SummerJaggo", Row = 8, Kind = 66, Hp = 168, Atp = 67, Dfp = 12, Ata = 20, Evp = 20, Luck = 150, Exp = 16, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 2.4f, AtpRate = 1.5f, DfpRate = 0.9f, AtaRate = 1.0f, EvpRate = 1.01f, LuckRate = 1.5f, ExpRate = 2.0f },
             new Enemy { Id = "evil-shark", Name = "EvilShark", Row = 1145, Kind = 136, Hp = 53, Atp = 45, Dfp = 14, Ata = 30, Evp = 10, Luck = 100, Exp = 8, Element = 0, ElementPercent = 0, AtpLow = 1.0f, HpRate = 0.7692f, AtpRate = 1.0f, DfpRate = 1.0f, AtaRate = 1.515f, EvpRate = 0.5f, LuckRate = 1.0f, ExpRate = 1.0f },
-            new Enemy { Id = "pal-shark", Name = "PalShark", Row = 19, Kind = 16, Hp = 61, Atp = 50, Dfp = 14, Ata = 30, Evp = 10, Luck = 120, Exp = 9, Element = 0, ElementPercent = 0, AtpLow = 1.0f, HpRate = 0.8846f, AtpRate = 1.1111f, DfpRate = 1.0f, AtaRate = 1.515f, EvpRate = 0.5f, LuckRate = 1.2f, ExpRate = 1.2f },
+            new Enemy { Id = "pal-shark", Name = "PalShark", Row = 1146, Kind = 147, Hp = 61, Atp = 50, Dfp = 14, Ata = 30, Evp = 10, Luck = 120, Exp = 9, Element = 0, ElementPercent = 0, AtpLow = 1.0f, HpRate = 0.8846f, AtpRate = 1.1111f, DfpRate = 1.0f, AtaRate = 1.515f, EvpRate = 0.5f, LuckRate = 1.2f, ExpRate = 1.2f },
             new Enemy { Id = "guil-shark", Name = "GuilShark", Row = 19, Kind = 16, Hp = 64, Atp = 56, Dfp = 14, Ata = 30, Evp = 10, Luck = 220, Exp = 10, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 0.9231f, AtpRate = 1.2593f, DfpRate = 1.0f, AtaRate = 1.515f, EvpRate = 0.5f, LuckRate = 2.2f, ExpRate = 1.3f },
-            new Enemy { Id = "newdayz-shark", Name = "NewdayzShark", Row = 19, Kind = 16, Hp = 64, Atp = 46, Dfp = 14, Ata = 30, Evp = 12, Luck = 110, Exp = 9, Element = 0, ElementPercent = 0, AtpLow = 1.0f, HpRate = 0.9231f, AtpRate = 1.037f, DfpRate = 1.0f, AtaRate = 1.515f, EvpRate = 0.6f, LuckRate = 1.1f, ExpRate = 1.2f },
-            new Enemy { Id = "sinow-beat", Name = "SinowBeat", Row = 19, Kind = 16, Hp = 67, Atp = 50, Dfp = 18, Ata = 30, Evp = 20, Luck = 120, Exp = 16, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 0.9615f, AtpRate = 1.1111f, DfpRate = 1.3f, AtaRate = 1.5f, EvpRate = 1.0f, LuckRate = 1.2f, ExpRate = 2.0f },
+            new Enemy { Id = "newdayz-shark", Name = "NewdayzShark", Row = 1207, Kind = 196, Hp = 64, Atp = 46, Dfp = 14, Ata = 30, Evp = 12, Luck = 110, Exp = 9, Element = 0, ElementPercent = 0, AtpLow = 1.0f, HpRate = 0.9231f, AtpRate = 1.037f, DfpRate = 1.0f, AtaRate = 1.515f, EvpRate = 0.6f, LuckRate = 1.1f, ExpRate = 1.2f },
+            new Enemy { Id = "sinow-beat", Name = "SinowBeat", Row = 1150, Kind = 151, Hp = 67, Atp = 50, Dfp = 18, Ata = 30, Evp = 20, Luck = 120, Exp = 16, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 0.9615f, AtpRate = 1.1111f, DfpRate = 1.3f, AtaRate = 1.5f, EvpRate = 1.0f, LuckRate = 1.2f, ExpRate = 2.0f },
             new Enemy { Id = "sinow-gold", Name = "SinowGold", Row = 19, Kind = 16, Hp = 161, Atp = 60, Dfp = 18, Ata = 30, Evp = 20, Luck = 230, Exp = 30, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 2.3077f, AtpRate = 1.3333f, DfpRate = 1.3f, AtaRate = 1.515f, EvpRate = 1.0f, LuckRate = 2.3f, ExpRate = 3.8f },
             new Enemy { Id = "gaino-zeros", Name = "GainoZeros", Row = 372, Kind = 116, Hp = 210, Atp = 67, Dfp = 16, Ata = 20, Evp = 18, Luck = 100, Exp = 36, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 3.0f, AtpRate = 1.5f, DfpRate = 1.2f, AtaRate = 1.0f, EvpRate = 0.9f, LuckRate = 1.0f, ExpRate = 4.5f },
-            new Enemy { Id = "astark", Name = "Astark", Row = 43, Kind = 36, Hp = 350, Atp = 63, Dfp = 19, Ata = 20, Evp = 28, Luck = 100, Exp = 32, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 5.0f, AtpRate = 1.4118f, DfpRate = 1.4f, AtaRate = 1.0f, EvpRate = 1.4118f, LuckRate = 1.0f, ExpRate = 4.0f },
+            new Enemy { Id = "astark", Name = "Astark", Row = 1152, Kind = 153, Hp = 350, Atp = 63, Dfp = 19, Ata = 20, Evp = 28, Luck = 100, Exp = 32, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 5.0f, AtpRate = 1.4118f, DfpRate = 1.4f, AtaRate = 1.0f, EvpRate = 1.4118f, LuckRate = 1.0f, ExpRate = 4.0f },
             new Enemy { Id = "endrum-spada", Name = "EndrumSpada", Row = 384, Kind = 128, Hp = 91, Atp = 67, Dfp = 14, Ata = 24, Evp = 30, Luck = 100, Exp = 8, Element = 0, ElementPercent = 0, AtpLow = 0.8f, HpRate = 1.3f, AtpRate = 1.5f, DfpRate = 1.0f, AtaRate = 1.2f, EvpRate = 1.5f, LuckRate = 1.0f, ExpRate = 1.0f },
             new Enemy { Id = "endrum-vobis", Name = "EndrumVobis", Row = 385, Kind = 129, Hp = 56, Atp = 45, Dfp = 9, Ata = 28, Evp = 16, Luck = 100, Exp = 8, Element = 0, ElementPercent = 0, AtpLow = 0.8f, HpRate = 0.8f, AtpRate = 1.0f, DfpRate = 0.7f, AtaRate = 1.4f, EvpRate = 0.8f, LuckRate = 1.0f, ExpRate = 1.0f },
             new Enemy { Id = "stateria-berserk", Name = "StateriaBerserk", Row = 45, Kind = 38, Hp = 315, Atp = 63, Dfp = 16, Ata = 19, Evp = 29, Luck = 83, Exp = 33, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 4.5f, AtpRate = 1.4118f, DfpRate = 1.1667f, AtaRate = 0.9901f, EvpRate = 1.4851f, LuckRate = 0.8333f, ExpRate = 4.2105f },
-            new Enemy { Id = "stateria-fighter", Name = "StateriaFighter", Row = 19, Kind = 16, Hp = 107, Atp = 66, Dfp = 14, Ata = 30, Evp = 20, Luck = 100, Exp = 32, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 1.5385f, AtpRate = 1.4815f, DfpRate = 1.0f, AtaRate = 1.5f, EvpRate = 1.0f, LuckRate = 1.0f, ExpRate = 4.0f },
-            new Enemy { Id = "stateria-beast", Name = "StateriaBeast", Row = 57, Kind = 47, Hp = 280, Atp = 96, Dfp = 21, Ata = 17, Evp = 20, Luck = 100, Exp = 35, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 4.0f, AtpRate = 2.1429f, DfpRate = 1.56f, AtaRate = 0.8911f, EvpRate = 1.0f, LuckRate = 1.0f, ExpRate = 4.4211f },
-            new Enemy { Id = "savage-wolf", Name = "SavageWolf", Row = 23, Kind = 21, Hp = 105, Atp = 67, Dfp = 14, Ata = 20, Evp = 20, Luck = 100, Exp = 8, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 1.5f, AtpRate = 1.5f, DfpRate = 1.0f, AtaRate = 1.01f, EvpRate = 1.0f, LuckRate = 1.0f, ExpRate = 1.0f },
-            new Enemy { Id = "barbarous-wolf", Name = "BarbarousWolf", Row = 23, Kind = 21, Hp = 105, Atp = 67, Dfp = 16, Ata = 20, Evp = 20, Luck = 100, Exp = 8, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 1.5f, AtpRate = 1.5f, DfpRate = 1.2f, AtaRate = 1.01f, EvpRate = 1.0f, LuckRate = 1.0f, ExpRate = 1.0f },
-            new Enemy { Id = "komainu", Name = "Komainu", Row = 26, Kind = 24, Hp = 105, Atp = 39, Dfp = 17, Ata = 31, Evp = 21, Luck = 100, Exp = 8, Element = 0, ElementPercent = 0, AtpLow = 0.85f, HpRate = 1.5f, AtpRate = 0.88f, DfpRate = 1.25f, AtaRate = 1.575f, EvpRate = 1.05f, LuckRate = 1.0f, ExpRate = 1.0f },
-            new Enemy { Id = "lion", Name = "Lion", Row = 52, Kind = 42, Hp = 290, Atp = 45, Dfp = 10, Ata = 20, Evp = 21, Luck = 100, Exp = 33, Element = 0, ElementPercent = 0, AtpLow = 0.8f, HpRate = 4.1447f, AtpRate = 1.0f, DfpRate = 0.7333f, AtaRate = 1.01f, EvpRate = 1.05f, LuckRate = 1.0f, ExpRate = 4.2105f },
-            new Enemy { Id = "marmadillo", Name = "Marmadillo", Row = 54, Kind = 44, Hp = 301, Atp = 69, Dfp = 17, Ata = 20, Evp = 24, Luck = 100, Exp = 32, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 4.3f, AtpRate = 1.5407f, DfpRate = 1.2545f, AtaRate = 1.0198f, EvpRate = 1.2f, LuckRate = 1.0f, ExpRate = 4.1053f },
+            new Enemy { Id = "stateria-fighter", Name = "StateriaFighter", Row = 1195, Kind = 188, Hp = 107, Atp = 66, Dfp = 14, Ata = 30, Evp = 20, Luck = 100, Exp = 32, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 1.5385f, AtpRate = 1.4815f, DfpRate = 1.0f, AtaRate = 1.5f, EvpRate = 1.0f, LuckRate = 1.0f, ExpRate = 4.0f },
+            new Enemy { Id = "stateria-beast", Name = "StateriaBeast", Row = 1196, Kind = 189, Hp = 280, Atp = 96, Dfp = 21, Ata = 17, Evp = 20, Luck = 100, Exp = 35, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 4.0f, AtpRate = 2.1429f, DfpRate = 1.56f, AtaRate = 0.8911f, EvpRate = 1.0f, LuckRate = 1.0f, ExpRate = 4.4211f },
+            new Enemy { Id = "savage-wolf", Name = "SavageWolf", Row = 1139, Kind = 141, Hp = 105, Atp = 67, Dfp = 14, Ata = 20, Evp = 20, Luck = 100, Exp = 8, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 1.5f, AtpRate = 1.5f, DfpRate = 1.0f, AtaRate = 1.01f, EvpRate = 1.0f, LuckRate = 1.0f, ExpRate = 1.0f },
+            new Enemy { Id = "barbarous-wolf", Name = "BarbarousWolf", Row = 1140, Kind = 142, Hp = 105, Atp = 67, Dfp = 16, Ata = 20, Evp = 20, Luck = 100, Exp = 8, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 1.5f, AtpRate = 1.5f, DfpRate = 1.2f, AtaRate = 1.01f, EvpRate = 1.0f, LuckRate = 1.0f, ExpRate = 1.0f },
+            new Enemy { Id = "komainu", Name = "Komainu", Row = 1187, Kind = 180, Hp = 105, Atp = 39, Dfp = 17, Ata = 31, Evp = 21, Luck = 100, Exp = 8, Element = 0, ElementPercent = 0, AtpLow = 0.85f, HpRate = 1.5f, AtpRate = 0.88f, DfpRate = 1.25f, AtaRate = 1.575f, EvpRate = 1.05f, LuckRate = 1.0f, ExpRate = 1.0f },
+            new Enemy { Id = "lion", Name = "Lion", Row = 1186, Kind = 179, Hp = 290, Atp = 45, Dfp = 10, Ata = 20, Evp = 21, Luck = 100, Exp = 33, Element = 0, ElementPercent = 0, AtpLow = 0.8f, HpRate = 4.1447f, AtpRate = 1.0f, DfpRate = 0.7333f, AtaRate = 1.01f, EvpRate = 1.05f, LuckRate = 1.0f, ExpRate = 4.2105f },
+            new Enemy { Id = "marmadillo", Name = "Marmadillo", Row = 1199, Kind = 192, Hp = 301, Atp = 69, Dfp = 17, Ata = 20, Evp = 24, Luck = 100, Exp = 32, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 4.3f, AtpRate = 1.5407f, DfpRate = 1.2545f, AtaRate = 1.0198f, EvpRate = 1.2f, LuckRate = 1.0f, ExpRate = 4.1053f },
             new Enemy { Id = "naval2", Name = "Naval2", Row = 351, Kind = 95, Hp = 49, Atp = 33, Dfp = 11, Ata = 18, Evp = 16, Luck = 100, Exp = 4, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 0.7f, AtpRate = 0.75f, DfpRate = 0.8f, AtaRate = 0.9f, EvpRate = 0.8f, LuckRate = 1.0f, ExpRate = 0.6f },
             new Enemy { Id = "go-badira", Name = "GoBadira", Row = 355, Kind = 99, Hp = 49, Atp = 33, Dfp = 11, Ata = 18, Evp = 16, Luck = 100, Exp = 4, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 0.7f, AtpRate = 0.75f, DfpRate = 0.8f, AtaRate = 0.9f, EvpRate = 0.8f, LuckRate = 1.0f, ExpRate = 0.6f },
             new Enemy { Id = "saugita", Name = "Saugita", Row = 356, Kind = 100, Hp = 42, Atp = 31, Dfp = 9, Ata = 17, Evp = 16, Luck = 100, Exp = 4, Element = 0, ElementPercent = 0, AtpLow = 0.9f, HpRate = 0.6f, AtpRate = 0.7f, DfpRate = 0.7f, AtaRate = 0.85f, EvpRate = 0.8f, LuckRate = 1.0f, ExpRate = 0.6f },
@@ -1010,9 +1010,571 @@ namespace PsuServer.Generated
             new EnemyForm { Row = 389, Kind = 133, Name = "Rogue Wikko", From = 1, To = 200, Skins = 0x7F, Element = 0, ElementPercent = 5 },
             new EnemyForm { Row = 391, Kind = 135, Name = "Renvolt Magashi", From = 1, To = 200, Skins = 0x1, Element = 0, ElementPercent = 5 },
             new EnemyForm { Row = 1145, Kind = 136, Name = "Evil Shark", From = 1, To = 200, Skins = 0x1, Element = 2, ElementPercent = 5 },
+            new EnemyForm { Row = 1138, Kind = 140, Name = "Sand Rappy", From = 1, To = 200, Skins = 0x1, Element = 10, ElementPercent = 5 },
+            new EnemyForm { Row = 1139, Kind = 141, Name = "Savage Wolf", From = 1, To = 200, Skins = 0x1, Element = 9, ElementPercent = 5 },
+            new EnemyForm { Row = 1140, Kind = 142, Name = "Barbarous Wolf", From = 1, To = 200, Skins = 0x1, Element = 10, ElementPercent = 5 },
+            new EnemyForm { Row = 1141, Kind = 143, Name = "Del Biter", From = 1, To = 200, Skins = 0x1, Element = 12, ElementPercent = 5 },
+            new EnemyForm { Row = 1142, Kind = 144, Name = "Nano Dragon", From = 1, To = 200, Skins = 0x1, Element = 1, ElementPercent = 5 },
+            new EnemyForm { Row = 1143, Kind = 145, Name = "Chaos Sorcerer", From = 1, To = 200, Skins = 0x1, Element = 12, ElementPercent = 5 },
+            new EnemyForm { Row = 1144, Kind = 146, Name = "Ill Gill", From = 1, To = 200, Skins = 0x1, Element = 12, ElementPercent = 5 },
+            new EnemyForm { Row = 1146, Kind = 147, Name = "Pal Shark", From = 1, To = 200, Skins = 0x1, Element = 1, ElementPercent = 5 },
+            new EnemyForm { Row = 1148, Kind = 149, Name = "Poison Lily", From = 1, To = 200, Skins = 0x1, Element = 9, ElementPercent = 5 },
+            new EnemyForm { Row = 1149, Kind = 150, Name = "Nar Lily", From = 1, To = 200, Skins = 0x1, Element = 1, ElementPercent = 5 },
+            new EnemyForm { Row = 1150, Kind = 151, Name = "Sinow Beat", From = 1, To = 200, Skins = 0x1, Element = 10, ElementPercent = 5 },
+            new EnemyForm { Row = 1152, Kind = 153, Name = "Astark", From = 1, To = 200, Skins = 0x1, Element = 2, ElementPercent = 5 },
+            new EnemyForm { Row = 1153, Kind = 154, Name = "Dark Belra", From = 1, To = 200, Skins = 0x1, Element = 12, ElementPercent = 5 },
+            new EnemyForm { Row = 1154, Kind = 155, Name = "Jellis", From = 1, To = 200, Skins = 0x1, Element = 2, ElementPercent = 5 },
+            new EnemyForm { Row = 1155, Kind = 156, Name = "Dago Gujeri", From = 1, To = 200, Skins = 0x1, Element = 1, ElementPercent = 5 },
+            new EnemyForm { Row = 1156, Kind = 157, Name = "Zoldillan", From = 1, To = 200, Skins = 0x1, Element = 12, ElementPercent = 5 },
+            new EnemyForm { Row = 1157, Kind = 158, Name = "Lu Daggo", From = 1, To = 200, Skins = 0x1, Element = 10, ElementPercent = 5 },
+            new EnemyForm { Row = 1158, Kind = 159, Name = "Warums", From = 1, To = 200, Skins = 0x1, Element = 2, ElementPercent = 5 },
+            new EnemyForm { Row = 1159, Kind = 160, Name = "Murnuha", From = 1, To = 200, Skins = 0x1, Element = 4, ElementPercent = 5 },
+            new EnemyForm { Row = 1160, Kind = 161, Name = "Valgatas", From = 1, To = 200, Skins = 0x1, Element = 4, ElementPercent = 5 },
+            new EnemyForm { Row = 1161, Kind = 162, Name = "Jedin", From = 1, To = 200, Skins = 0x1, Element = 12, ElementPercent = 5 },
+            new EnemyForm { Row = 1162, Kind = 163, Name = "Mog Boggo", From = 1, To = 200, Skins = 0x1, Element = 10, ElementPercent = 5 },
+            new EnemyForm { Row = 1163, Kind = 164, Name = "Dakamazuri", From = 1, To = 200, Skins = 0x1, Element = 1, ElementPercent = 5 },
+            new EnemyForm { Row = 1165, Kind = 166, Name = "Bagu Degga", From = 1, To = 200, Skins = 0x1, Element = 2, ElementPercent = 5 },
+            new EnemyForm { Row = 1166, Kind = 167, Name = "Danoamaz", From = 1, To = 200, Skins = 0x1, Element = 4, ElementPercent = 5 },
+            new EnemyForm { Row = 1168, Kind = 169, Name = "Stingy", From = 1, To = 200, Skins = 0x1, Element = 2, ElementPercent = 5 },
+            new EnemyForm { Row = 1169, Kind = 170, Name = "Flabbit B1", From = 1, To = 200, Skins = 0x1, Element = 2, ElementPercent = 5 },
+            new EnemyForm { Row = 1170, Kind = 171, Name = "Grabbit S7", From = 1, To = 200, Skins = 0x1, Element = 2, ElementPercent = 5 },
+            new EnemyForm { Row = 1171, Kind = 172, Name = "Bunari type-Koh3", From = 1, To = 200, Skins = 0x1, Element = 10, ElementPercent = 5 },
+            new EnemyForm { Row = 1172, Kind = 173, Name = "Tavaras", From = 1, To = 200, Skins = 0x1, Element = 4, ElementPercent = 5 },
+            new EnemyForm { Row = 1173, Kind = 174, Name = "Begga", From = 1, To = 200, Skins = 0x1, Element = 10, ElementPercent = 5 },
+            new EnemyForm { Row = 1174, Kind = 175, Name = "Svaltia", From = 1, To = 200, Skins = 0x1, Element = 4, ElementPercent = 5 },
+            new EnemyForm { Row = 1186, Kind = 179, Name = "Gorangaran", From = 1, To = 200, Skins = 0x1, Element = 1, ElementPercent = 5 },
+            new EnemyForm { Row = 1187, Kind = 180, Name = "Gonan", From = 1, To = 200, Skins = 0x1, Element = 1, ElementPercent = 5 },
+            new EnemyForm { Row = 1188, Kind = 181, Name = "Chaos Bringer", From = 1, To = 200, Skins = 0x1, Element = 12, ElementPercent = 5 },
+            new EnemyForm { Row = 1189, Kind = 182, Name = "Gyaranzo", From = 1, To = 200, Skins = 0x1, Element = 2, ElementPercent = 5 },
+            new EnemyForm { Row = 1191, Kind = 184, Name = "Finjer R", From = 1, To = 200, Skins = 0x1, Element = 1, ElementPercent = 5 },
+            new EnemyForm { Row = 1192, Kind = 185, Name = "Finjer G", From = 1, To = 200, Skins = 0x1, Element = 2, ElementPercent = 5 },
+            new EnemyForm { Row = 1193, Kind = 186, Name = "Finjer B", From = 1, To = 200, Skins = 0x1, Element = 9, ElementPercent = 5 },
+            new EnemyForm { Row = 1194, Kind = 187, Name = "Koko Merodda", From = 1, To = 200, Skins = 0x1, Element = 9, ElementPercent = 5 },
+            new EnemyForm { Row = 1195, Kind = 188, Name = "Ivaras", From = 1, To = 200, Skins = 0x1, Element = 4, ElementPercent = 5 },
+            new EnemyForm { Row = 1196, Kind = 189, Name = "Varialan", From = 1, To = 200, Skins = 0x1, Element = 4, ElementPercent = 5 },
+            new EnemyForm { Row = 1199, Kind = 192, Name = "Bora Vrima", From = 1, To = 200, Skins = 0x1, Element = 10, ElementPercent = 5 },
+            new EnemyForm { Row = 1200, Kind = 193, Name = "Flamblume", From = 1, To = 200, Skins = 0x1, Element = 1, ElementPercent = 5 },
+            new EnemyForm { Row = 1205, Kind = 194, Name = "Rappy Rizona", From = 1, To = 200, Skins = 0x1, Element = 9, ElementPercent = 5 },
+            new EnemyForm { Row = 1207, Kind = 196, Name = "Zelumon", From = 1, To = 200, Skins = 0x1, Element = 4, ElementPercent = 5 },
+            new EnemyForm { Row = 1208, Kind = 197, Name = "Brigantia", From = 1, To = 200, Skins = 0x1, Element = 4, ElementPercent = 5 },
+            new EnemyForm { Row = 1209, Kind = 198, Name = "Indi Belra", From = 1, To = 200, Skins = 0x1, Element = 12, ElementPercent = 5 },
+            new EnemyForm { Row = 1210, Kind = 199, Name = "Mil Lily", From = 1, To = 200, Skins = 0x1, Element = 12, ElementPercent = 5 },
+            new EnemyForm { Row = 1211, Kind = 200, Name = "Ob Lily", From = 1, To = 200, Skins = 0x1, Element = 4, ElementPercent = 5 },
+            new EnemyForm { Row = 1212, Kind = 201, Name = "Gol Lily", From = 1, To = 200, Skins = 0x1, Element = 9, ElementPercent = 5 },
         };
         /// <summary>sheets/enemy_parts.json: kind -> the parts it starts with switched on (bit = 1 << part), its weapons among them.</summary>
-        public static readonly System.Collections.Generic.Dictionary<int, int> EnemyParts = new System.Collections.Generic.Dictionary<int, int> { { 18, 4 }, { 39, 4 }, { 53, 6 }, { 71, 2 }, { 73, 2 }, { 75, 4 }, { 30, 2 }, { 54, 4 }, { 55, 6 }, { 56, 6 }, { 74, 2 }, { 76, 4 }, { 57, 12 }, { 58, 10 }, { 79, 4 }, { 80, 4 }, { 81, 4 }, { 82, 4 }, { 83, 6 }, { 84, 4 }, { 85, 6 }, { 86, 6 }, { 87, 6 }, { 88, 4 }, { 89, 2 }, { 90, 4 }, { 91, 6 }, { 92, 6 }, { 93, 4 }, { 128, 4 }, { 129, 4 }, { 130, 4 }, { 131, 2 }, { 132, 2 }, { 133, 4 }, { 135, 6 } };
+        public static readonly System.Collections.Generic.Dictionary<int, int> EnemyParts = new System.Collections.Generic.Dictionary<int, int> { { 18, 4 }, { 39, 4 }, { 53, 6 }, { 71, 2 }, { 73, 2 }, { 75, 4 }, { 30, 2 }, { 54, 4 }, { 55, 6 }, { 56, 6 }, { 74, 2 }, { 76, 4 }, { 57, 12 }, { 58, 10 }, { 79, 4 }, { 80, 4 }, { 81, 4 }, { 82, 4 }, { 83, 6 }, { 84, 4 }, { 85, 6 }, { 86, 6 }, { 87, 6 }, { 88, 4 }, { 89, 2 }, { 90, 4 }, { 91, 6 }, { 92, 6 }, { 93, 4 }, { 128, 4 }, { 129, 4 }, { 130, 4 }, { 131, 2 }, { 132, 2 }, { 133, 4 }, { 135, 6 }, { 145, 6 }, { 146, 2 }, { 162, 2 }, { 164, 2 }, { 170, 4 }, { 172, 10 }, { 175, 2 }, { 182, 30 }, { 188, 2 } };
+        /// <summary>sheets/enemy_attacks.json: creature type -> its attacks by their number; its TP rate over its ATP rate; the technics creatures cast (element, tiers of flags, ailments, level, percent, growth); TP by level.</summary>
+        public static readonly System.Collections.Generic.Dictionary<int, PsuServer.Data.EnemyHits.Row[]> EnemyAttacks = new System.Collections.Generic.Dictionary<int, PsuServer.Data.EnemyHits.Row[]>
+        {
+            { 0, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 0.7f, 1f, 0.7f) } },      // Rappy
+            { 1, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x1, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f) } },      // VandaOrga
+            { 2, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f) } },      // Jaggo
+            { 3, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 1.7f, 1f, 1.7f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 0.7f, 1f, 0.7f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x1, 1, 1f, 1f, 1f) } },      // Lapucha
+            { 4, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f) } },      // Pannon
+            { 5, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f) } },      // BelPannon
+            { 6, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x8, 1, 1f, 1f, 1f) } },      // Badira
+            { 7, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x2, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x1, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x4, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0320C, 0x40, 1, 1f, 1f, 1f) } },      // Ageeta
+            { 8, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x20, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x1, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f) } },      // Naval
+            { 9, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0122C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f) } },      // Vahra
+            { 10, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f) } },      // GoVahra
+            { 11, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f) } },      // Golmoro
+            { 12, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 0.8f, 1f, 0.8f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0320C, 0x40, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 0.8f, 1f, 0.8f) } },      // Gohmon
+            { 13, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0320C, 0x20, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0320C, 0x1, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x1, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0320C, 0x40, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0320C, 0x20, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0320C, 0x1, 1, 1f, 1f, 1f) } },      // Olgohmon
+            { 14, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 5f, 1f, 5f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03214, 0x1, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f) } },      // Vanda
+            { 15, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x1, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0124C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f) } },      // VandaMerha
+            { 16, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f) } },      // Delsaban
+            { 17, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x2, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03234, 0x4, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f) } },      // Deljaban
+            { 18, new[] { new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f) } },      // Gaozoran
+            { 19, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f) } },      // Koltova
+            { 20, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f) } },      // Distova
+            { 21, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1.3f, 1f, 1.3f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x1, 1, 1f, 1f, 1f) } },      // Volfu
+            { 22, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x2, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0320C, 0x40, 1, 1f, 1f, 1f) } },      // Ollaka
+            { 23, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x1, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f) } },      // Jishagara
+            { 24, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f) } },      // Sendillan
+            { 25, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0324C, 0x1, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f) } },      // Shagreece
+            { 26, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x2, 1, 1f, 1f, 1f) } },      // Zoona
+            { 27, new[] { new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x2, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x1, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x1, 1, 1f, 1f, 1f) } },      // Mizura
+            { 28, new[] { new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03208, 0x80, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f) } },      // BUG
+            { 29, new[] { new PsuServer.Data.EnemyHits.Row(0x07244, 0x1, 1, 2f, 1f, 2f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01218, 0x0, 1, 0.6f, 0.9f, 0.6f), new PsuServer.Data.EnemyHits.Row(0x03248, 0x1, 1, 3f, 1f, 3f), new PsuServer.Data.EnemyHits.Row(0x07244, 0x8, 1, 1f, 1f, 1f) } },      // GohmaDilla
+            { 30, new[] { new PsuServer.Data.EnemyHits.Row(0x07244, 0x1, 1, 2f, 1f, 2f), new PsuServer.Data.EnemyHits.Row(0x03234, 0x80, 1, 1.5f, 1f, 1.5f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01208, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03248, 0x1, 1, 2.5f, 1f, 2.5f), new PsuServer.Data.EnemyHits.Row(0x07244, 0x8, 1, 1f, 1f, 1f) } },      // GSM05Seeker
+            { 31, new[] { new PsuServer.Data.EnemyHits.Row(0x07244, 0x1, 1, 2f, 1f, 2f), new PsuServer.Data.EnemyHits.Row(0x03234, 0x80, 1, 1.5f, 1f, 1.5f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x8, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0124C, 0x0, 1, 1f, 1f, 1f) } },      // ByshaTypeKoh21
+            { 32, new[] { new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0320C, 0x40, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x4000, 1, 0.8f, 1f, 0.8f) } },      // Goshin
+            { 33, new[] { new PsuServer.Data.EnemyHits.Row(0x03224, 0x2, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x4000, 1, 0.8f, 1f, 0.8f) } },      // BulBuna
+            { 34, new[] { new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f) } },      // Jarba
+            { 35, new[] { new PsuServer.Data.EnemyHits.Row(0x03244, 0x4000, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x8000, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03234, 0x80, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x80, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03224, 0x80, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0320C, 0x20000, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x8, 1, 1f, 1f, 1f) } },      // Kagajibari
+            { 36, new[] { new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x8000, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 0.7f, 1f, 0.7f), new PsuServer.Data.EnemyHits.Row(0x03234, 0x80, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x80, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03224, 0x80, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0141C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f) } },      // BilDeVear
+            { 37, new[] { new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03234, 0x80, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x80, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03224, 0x80, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0124C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0122C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0122C, 0x0, 1, 1f, 1f, 1f) } },      // Darbelan
+            { 38, new[] { new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f) } },      // Dilnazen
+            { 39, new[] { new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x8000, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x80, 3, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f) } },      // Svaltus
+            { 40, new[] { new PsuServer.Data.EnemyHits.Row(0x03344, 0x80, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x032C4, 0x4000, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03234, 0x80, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 2f, 1f, 2f), new PsuServer.Data.EnemyHits.Row(0x03344, 0x80, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03234, 0x80, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x20000, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03234, 0x8000, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x4, 1, 1f, 1f, 1f) } },      // SEEDMagashi
+            { 41, new[] { new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x80, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03234, 0x80, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x80, 1, 0.1f, 1f, 0.1f) } },      // GolDolva
+            { 42, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f) } },      // Polavohra
+            { 43, new[] { new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f) } },      // DruaGohra
+            { 44, new[] { new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 0.7f, 1f, 0.7f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 0.5f, 1f, 0.5f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01214, 0x0, 1, 0.3f, 0.8f, 0.3f) } },      // KogNadd
+            { 45, new[] { new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x100, 1, 1.5f, 1f, 1.5f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 2f, 1f, 2f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f) } },      // Galvapas
+            { 46, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0320C, 0x40, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f) } },      // Tengohg
+            { 47, new[] { new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f) } },      // Jusnagun
+            { 48, new[] { new PsuServer.Data.EnemyHits.Row(0x05234, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01214, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01248, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f) } },      // SEEDVance
+            { 49, new[] { new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 0.5f, 1f, 0.5f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x4000, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x2, 1, 0.7f, 0.8f, 0.7f), new PsuServer.Data.EnemyHits.Row(0x01248, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x2, 1, 0.7f, 0.8f, 0.7f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x2, 1, 0.7f, 0.8f, 0.7f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x2, 1, 0.7f, 0.8f, 0.7f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f) } },      // SEEDVitace
+            { 50, new[] { new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x8000, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 0.6f, 0.8f, 0.6f), new PsuServer.Data.EnemyHits.Row(0x03248, 0x80, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 0.5f, 0.8f, 0.5f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 0.5f, 0.8f, 0.5f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 0.5f, 0.8f, 0.5f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f) } },      // DG
+            { 51, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01248, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01248, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x8000, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x80, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03224, 0x1, 1, 1.5f, 1f, 1.5f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1.5f, 1f, 1.5f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1.5f, 1f, 1.5f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1.5f, 1f, 1.5f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1.5f, 1f, 1.5f), new PsuServer.Data.EnemyHits.Row(0x01208, 0x0, 1, 0.4f, 0.6f, 0.4f), new PsuServer.Data.EnemyHits.Row(0x01208, 0x0, 1, 0.4f, 0.6f, 0.4f) } },      // GrinnaBeteS
+            { 52, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0320C, 0x40, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0324C, 0x20, 1, 1f, 1f, 1f) } },      // Kamatoze
+            { 53, new[] { new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x100, 3, 0.8f, 1f, 0.8f) } },      // Carriguine
+            { 54, new[] { new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0124C, 0x0, 1, 2.8f, 1f, 2.8f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x8, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x10, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x80, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f) } },      // HiruVol
+            { 55, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x80, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x20000, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x8000, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f) } },      // DoVol
+            { 56, new[] { new PsuServer.Data.EnemyHits.Row(0x03208, 0x20, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01208, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f) } },      // NoVol
+            { 57, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 0.8f, 1f, 0.8f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 0.8f, 1f, 0.8f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 0.8f, 1f, 0.8f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x11204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x11204, 0x0, 1, 1f, 1f, 1f) } },      // RoguesMale
+            { 58, new[] { new PsuServer.Data.EnemyHits.Row(0x01208, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f) } },      // RoguesFemale
+            { 59, new[] { new PsuServer.Data.EnemyHits.Row(0x03244, 0x8000, 1, 2f, 1f, 2f), new PsuServer.Data.EnemyHits.Row(0x01208, 0x0, 1, 0.6f, 0.7f, 0.6f), new PsuServer.Data.EnemyHits.Row(0x01208, 0x0, 1, 0.6f, 0.7f, 0.6f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1.5f, 1f, 1.5f), new PsuServer.Data.EnemyHits.Row(0x01208, 0x0, 1, 0.6f, 0.7f, 0.6f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 2f, 1f, 2f) } },      // GrinnaBeteC
+            { 60, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f) } },      // RappyAmure
+            { 61, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f) } },      // RappyNoel
+            { 62, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f) } },      // RappyPaska
+            { 63, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f) } },      // RappyLatan
+            { 64, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f) } },      // JaggoAmure
+            { 65, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f) } },      // JaggoSonichi
+            { 66, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f) } },      // JaggoActe
+            { 67, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f) } },      // Polty
+            { 69, new[] { new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03208, 0x80, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f) } },      // Bugge
+            { 70, new[] { new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03208, 0x80, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f) } },      // Bugges
+            { 71, new[] { new PsuServer.Data.EnemyHits.Row(0x07244, 0x1, 1, 2f, 1f, 2f), new PsuServer.Data.EnemyHits.Row(0x03234, 0x80, 1, 1.5f, 1f, 1.5f), new PsuServer.Data.EnemyHits.Row(0x07244, 0x8, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0121C, 0x0, 1, 0.4f, 1f, 0.4f), new PsuServer.Data.EnemyHits.Row(0x01214, 0x0, 1, 0.7f, 1f, 0.7f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f) } },      // GohmaMethna
+            { 72, new[] { new PsuServer.Data.EnemyHits.Row(0x07244, 0x1, 1, 2f, 1f, 2f), new PsuServer.Data.EnemyHits.Row(0x03234, 0x80, 1, 1.5f, 1f, 1.5f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x07244, 0x8, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03248, 0x1, 1, 2.5f, 1f, 2.5f), new PsuServer.Data.EnemyHits.Row(0x01214, 0x0, 1, 0.7f, 1f, 0.7f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f) } },      // GSM05bBomalta
+            { 73, new[] { new PsuServer.Data.EnemyHits.Row(0x07244, 0x1, 1, 2f, 1f, 2f), new PsuServer.Data.EnemyHits.Row(0x03234, 0x80, 1, 1.5f, 1f, 1.5f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x07244, 0x8, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03248, 0x1, 1, 2.5f, 1f, 2.5f) } },      // GSM05mTirentos
+            { 74, new[] { new PsuServer.Data.EnemyHits.Row(0x07244, 0x1, 1, 2f, 1f, 2f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x8, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1.5f, 1f, 1.5f) } },      // ByshaTypeOtsu32
+            { 75, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x80, 3, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f) } },      // Orgdus
+            { 76, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x80, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f) } },      // LutusJigga
+            { 77, new[] { new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x100, 1, 1.5f, 1f, 1.5f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 2f, 1f, 2f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f) } },      // Zamvapas
+            { 78, new[] { new PsuServer.Data.EnemyHits.Row(0x03244, 0x4000, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x8000, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f) } },      // SEEDOrachio
+            { 79, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f) } },      // ArmedTaguba
+            { 80, new[] { new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f) } },      // ArmedOzuna
+            { 81, new[] { new PsuServer.Data.EnemyHits.Row(0x03228, 0x40, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f) } },      // AMFKanohne
+            { 82, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01208, 0x0, 1, 1f, 1f, 1f) } },      // AMFSolda
+            { 83, new[] { new PsuServer.Data.EnemyHits.Row(0x01214, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f) } },      // AMFAssault
+            { 84, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0340C, 0x80000, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0340C, 0x100000, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0320C, 0x4000, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0320C, 0x8000, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f) } },      // EthanWaber
+            { 85, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03234, 0x80, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0322C, 0x80, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x80, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x80, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x012C4, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01344, 0x0, 1, 1f, 1f, 1f) } },      // LucaimNave
+            { 86, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1.5f, 1f, 1.5f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 1.7f, 1f, 1.7f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 2f, 1f, 2f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 2f, 1f, 2f), new PsuServer.Data.EnemyHits.Row(0x01208, 0x0, 1, 1.5f, 1f, 1.5f) } },      // LiinaSukaya
+            { 87, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x80, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x80, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x80, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0320C, 0x8000, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0320C, 0x4000, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x80, 1, 1f, 1f, 1f) } },      // FullyenCurtz
+            { 88, new[] { new PsuServer.Data.EnemyHits.Row(0x0324C, 0x8, 1, 1f, 1f, 1f) } },      // AMFHeavyArmed
+            { 89, new[] { new PsuServer.Data.EnemyHits.Row(0x01208, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f) } },      // SEEDLabStaff
+            { 90, new[] { new PsuServer.Data.EnemyHits.Row(0x03228, 0x400, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f) } },      // SEEDGuardianSh
+            { 91, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03214, 0x8000, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x80, 1, 1f, 1f, 1f) } },      // SEEDGuardianKn
+            { 92, new[] { new PsuServer.Data.EnemyHits.Row(0x01208, 0x0, 1, 0.5f, 1f, 0.5f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01208, 0x0, 1, 0.5f, 1f, 0.5f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 1, 1f, 1f, 1f) } },      // SEEDGuardianTw
+            { 93, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x11204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x11204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f) } },      // SEEDGuardianSa
+            { 95, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 2, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x20, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x1, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x20, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f) } },      // Nava Ludda
+            { 96, new[] { new PsuServer.Data.EnemyHits.Row(0x01344, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x012C4, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0320C, 0x80, 4, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f) } },      // Grass Assassin
+            { 97, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x4, 3, 1f, 1f, 1f) } },      // Kudetob
+            { 98, new[] { new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0320C, 0x8000, 4, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0320C, 0x4000, 4, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 4, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0324C, 0x1, 5, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x80, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x1, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x1, 2, 1f, 1f, 1f) } },      // Bafal Bragga
+            { 99, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 2, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0B204, 0x8, 1, 1f, 0.8f, 1f) } },      // Go Bajilla
+            { 100, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x2, 3, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0320C, 0x20, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0320C, 0x20, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x1, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x2, 4, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0320C, 0x40, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f) } },      // Sageeta
+            { 101, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1.2f, 1f, 1.2f) } },      // Galdeen
+            { 102, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x100, 2, 1f, 5f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1.25f, 1f, 1.25f) } },      // Booma
+            { 103, new[] { new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f) } },      // Bal Soza
+            { 104, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x2, 4, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 0.7f, 1f, 0.7f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03224, 0x2, 4, 1.2f, 1f, 1.2f) } },      // Kakwane
+            { 105, new[] { new PsuServer.Data.EnemyHits.Row(0x03234, 0x80, 3, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x4000, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x100, 3, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x8000, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x4, 4, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 2, 1f, 1f, 1f) } },      // SEED-Ardite
+            { 106, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03224, 0x80, 3, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x0B244, 0x4, 4, 2f, 1f, 2f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x8000, 4, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1.2f, 1f, 1.2f) } },      // Delnadian
+            { 107, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 2, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f) } },      // Orcdillan
+            { 108, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x20000, 2, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x4000, 2, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x03228, 0x2, 2, 1f, 1f, 1f) } },      // Shinowa Hidoki
+            { 109, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x100, 4, 0.8f, 1f, 0.8f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x20000, 3, 1.5f, 1f, 1.5f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x20000, 3, 1.5f, 1f, 1.5f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f) } },      // SEED-Argine
+            { 110, new[] { new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x8000, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 2, 0.7f, 1f, 0.7f), new PsuServer.Data.EnemyHits.Row(0x03234, 0x80, 3, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x80, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03224, 0x80, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0123C, 0x0, 2, 1f, 1f, 1f) } },      // Bil De Melan
+            { 111, new[] { new PsuServer.Data.EnemyHits.Row(0x03244, 0x40, 4, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0B20C, 0x40, 4, 1f, 1f, 1f) } },      // Komazli
+            { 112, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 2, 1f, 1f, 1f) } },      // Ubakrada
+            { 113, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 0.7f, 1f, 0.7f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 0.7f, 1f, 0.7f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 0.8f, 1f, 0.8f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 0.8f, 1f, 0.8f), new PsuServer.Data.EnemyHits.Row(0x0320C, 0x80, 4, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x4, 4, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x0320C, 0x20, 4, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 0.8f, 1f, 0.8f) } },      // Zasharogan
+            { 114, new[] { new PsuServer.Data.EnemyHits.Row(0x03244, 0x8000, 4, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x01208, 0x0, 2, 0.6f, 0.7f, 0.6f), new PsuServer.Data.EnemyHits.Row(0x01208, 0x0, 2, 0.6f, 0.7f, 0.6f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x80, 3, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03238, 0x1, 4, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03238, 0x1, 4, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01214, 0x0, 2, 0.6f, 1f, 0.6f), new PsuServer.Data.EnemyHits.Row(0x01214, 0x0, 2, 0.6f, 1f, 0.6f) } },      // Bead Groode
+            { 115, new[] { new PsuServer.Data.EnemyHits.Row(0x03244, 0x80, 3, 2f, 1f, 2f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x4000, 3, 0.8f, 1f, 0.8f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 2, 1.2f, 1f, 1.2f) } },      // Delp Slami
+            { 116, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0320C, 0x80, 4, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0324C, 0x8, 3, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0320C, 0x80, 4, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 2, 1f, 1f, 1f) } },      // Gainozeros
+            { 117, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0320C, 0x40, 4, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x80, 2, 1.3f, 1f, 1.3f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 2, 1.3f, 1f, 1.3f), new PsuServer.Data.EnemyHits.Row(0x0324C, 0x100, 3, 2.5f, 1f, 2.5f), new PsuServer.Data.EnemyHits.Row(0x0324C, 0x100, 3, 2.5f, 1f, 2.5f) } },      // Rygutass
+            { 118, new[] { new PsuServer.Data.EnemyHits.Row(0x03234, 0x100, 4, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 0.5f, 1f, 0.5f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x100, 3, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03234, 0x100, 4, 1f, 1f, 1f) } },      // Rappy Gugg
+            { 119, new[] { new PsuServer.Data.EnemyHits.Row(0x03234, 0x80, 4, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 0.5f, 1f, 0.5f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x80, 3, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03234, 0x80, 4, 1.5f, 1f, 1.5f) } },      // Rappy Igg
+            { 120, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 0.7f, 1f, 0.7f), new PsuServer.Data.EnemyHits.Row(0x0320C, 0x40, 4, 2.5f, 1f, 2.5f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 2, 1f, 1f, 1f) } },      // Rappy Polec
+            { 121, new[] { new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x100, 4, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x80, 3, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03234, 0x80, 3, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x80, 5, 0.3f, 1f, 0.3f), new PsuServer.Data.EnemyHits.Row(0x03214, 0x1, 1, 0.3f, 0.8f, 0.3f) } },      // Gol Dolva
+            { 126, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x10, 2, 1.3f, 1f, 1.3f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x100, 2, 1f, 5f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1.25f, 1f, 1.25f) } },      // Go Booma
+            { 127, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x100, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x100, 2, 1f, 5f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1.25f, 1f, 1.25f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f) } },      // Jigo Booma
+            { 128, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1.2f, 1f, 1.2f) } },      // Special Ops (Sparda)
+            { 129, new[] { new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x100, 3, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f) } },      // Special Ops (Vobis)
+            { 130, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1.4f, 1f, 1.4f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f) } },      // Armed Servant (Basta)
+            { 131, new[] { new PsuServer.Data.EnemyHits.Row(0x01218, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03248, 0x100, 3, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f) } },      // Armed Servant (Obme)
+            { 132, new[] { new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1.5f, 1f, 1.5f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1.7f, 1f, 1.7f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 2.5f, 1f, 2.5f) } },      // Rogue Mazz
+            { 133, new[] { new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f) } },      // Rogue Wikko
+            { 135, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 0.8f, 1f, 0.8f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 0.8f, 1f, 0.8f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 0.8f, 1f, 0.8f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 0.8f, 1f, 0.8f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x1, 3, 1.5f, 1f, 1.5f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x1, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x1, 3, 1.5f, 1f, 1.5f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x1, 2, 1f, 1f, 1f) } },      // Renvolt Magashi
+            { 136, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 0.5f, 1f, 0.5f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0122C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f) } },      // Evil Shark
+            { 140, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 2, 1f, 1.2f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 3, 1.2f, 1.2f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x05204, 0x0, 3, 1.5f, 1f, 1.5f) } },      // Sand Rappy
+            { 141, new[] { new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 2, 1.3f, 1f, 1.3f), new PsuServer.Data.EnemyHits.Row(0x0124C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x1340C, 0x80000, 3, 0.1f, 1f, 0.1f), new PsuServer.Data.EnemyHits.Row(0x1340C, 0x100000, 3, 0.1f, 1f, 0.1f) } },      // Savage Wolf
+            { 142, new[] { new PsuServer.Data.EnemyHits.Row(0x09224, 0x0, 2, 1.3f, 1f, 1.3f), new PsuServer.Data.EnemyHits.Row(0x0324C, 0x20, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x1340C, 0x80000, 3, 0.1f, 1f, 0.1f), new PsuServer.Data.EnemyHits.Row(0x1340C, 0x100000, 3, 0.1f, 1f, 0.1f) } },      // Barbarous Wolf
+            { 143, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 2, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x1F244, 0x100, 2, 0.5f, 1.2f, 0.5f), new PsuServer.Data.EnemyHits.Row(0x0134C, 0x0, 1, 1.4f, 1f, 1.4f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1.2f, 1f, 1.2f) } },      // Del Biter
+            { 144, new[] { new PsuServer.Data.EnemyHits.Row(0x0320C, 0x1, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0321C, 0x8000, 4, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x0F24C, 0x4000, 4, 1.5f, 1f, 1.5f) } },      // Nano Dragon
+            { 145, new[] { new PsuServer.Data.EnemyHits.Row(0x0720C, 0x4, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x1, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x1, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x20, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0540C, 0x0, 2, 0.75f, 1f, 0.75f), new PsuServer.Data.EnemyHits.Row(0x0520C, 0x0, 2, 0.75f, 1f, 0.75f) } },      // Chaos Sorcerer
+            { 146, new[] { new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 1.3f, 1f, 1.3f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x8, 3, 0.9f, 1f, 0.9f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x20, 3, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0321C, 0x40, 3, 0.95f, 1f, 0.95f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x01214, 0x0, 1, 0.6f, 0.9f, 0.6f) } },      // Ill Gill
+            { 147, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 0.8f, 1f, 0.8f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1.1f, 1f, 1.1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 2, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0122C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1.2f, 1f, 1.2f) } },      // Pal Shark
+            { 149, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 4, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0320C, 0x2, 4, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x100, 1, 0.95f, 1.5f, 0.95f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x2, 4, 0.8f, 2f, 0.8f) } },      // Poison Lily
+            { 150, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 4, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0320C, 0x2, 4, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x80, 1, 0.95f, 1.5f, 0.95f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x2, 4, 0.7f, 2f, 0.7f) } },      // Nar Lily
+            { 151, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x100, 2, 0.8f, 1f, 0.8f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0140C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x100, 1, 0.8f, 1f, 0.8f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x100, 2, 0.8f, 1f, 0.8f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 2, 1f, 1f, 1f) } },      // Sinow Beat
+            { 153, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1.1f, 1f, 1.1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1.7f, 0.95f, 1.7f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x2, 4, 0.8f, 1f, 0.8f), new PsuServer.Data.EnemyHits.Row(0x0F214, 0x40, 4, 0.75f, 1f, 0.75f), new PsuServer.Data.EnemyHits.Row(0x11214, 0x0, 4, 0.1f, 1f, 0.1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 2, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x03224, 0x100, 1, 1.5f, 0.9f, 1.5f) } },      // Astark
+            { 154, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1.5f, 1.1f, 1.5f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1.1f, 1f) } },      // Dark Belra
+            { 155, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x1, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x20, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x8, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x100, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x40, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x4, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1.5f, 1f, 1.5f) } },      // Jellis
+            { 156, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1.1f, 1f, 1.1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1.1f, 1f, 1.1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x1, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x20, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x8, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x100, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x40, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x4, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1.7f, 1f, 1.7f) } },      // Dago Gujeri
+            { 157, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1.3f, 1f, 1.3f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1.8f, 1f, 1.8f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1.3f, 1f, 1.3f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1.8f, 1f, 1.8f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x1, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x20, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x8, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x100, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x40, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x4, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x4, 2, 1f, 1f, 1f) } },      // Zoldillan
+            { 158, new[] { new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x0124C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 2f, 1f, 2f) } },      // Lu Daggo
+            { 159, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0524C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0520C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0520C, 0x0, 1, 1.5f, 1f, 1.5f) } },      // Warums
+            { 160, new[] { new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0124C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 2f, 1f, 2f) } },      // Murnuha
+            { 161, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0124C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0520C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0520C, 0x0, 1, 1f, 1f, 1f) } },      // Valgatas
+            { 162, new[] { new PsuServer.Data.EnemyHits.Row(0x0520C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0724C, 0x4, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 2f, 1f, 2f) } },      // Jedin
+            { 163, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x8, 1, 0.9f, 1f, 0.9f), new PsuServer.Data.EnemyHits.Row(0x0F40C, 0x80000, 4, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 0.9f, 1f, 0.9f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x2, 4, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 1.3f, 2f, 1.3f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x2, 3, 1.1f, 1f, 1.1f), new PsuServer.Data.EnemyHits.Row(0x0522C, 0x0, 1, 1.6f, 1f, 1.6f), new PsuServer.Data.EnemyHits.Row(0x0522C, 0x0, 1, 1.6f, 1f, 1.6f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x2, 3, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0520C, 0x0, 1, 1f, 1f, 1f) } },      // Mog Boggo
+            { 164, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x8, 1, 0.9f, 1f, 0.9f), new PsuServer.Data.EnemyHits.Row(0x0F40C, 0x100000, 4, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x2, 4, 1.3f, 1f, 1.3f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x2, 3, 1.1f, 1f, 1.1f), new PsuServer.Data.EnemyHits.Row(0x0522C, 0x0, 1, 1.6f, 1f, 1.6f), new PsuServer.Data.EnemyHits.Row(0x0522C, 0x0, 1, 1.6f, 1f, 1.6f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x2, 3, 1.3f, 1f, 1.3f), new PsuServer.Data.EnemyHits.Row(0x0520C, 0x0, 1, 1f, 1f, 1f) } },      // Dakamazuri
+            { 166, new[] { new PsuServer.Data.EnemyHits.Row(0x03344, 0x80, 2, 1.5f, 1f, 1.5f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x8, 4, 1.3f, 1f, 1.3f) } },      // Bagu Degga
+            { 167, new[] { new PsuServer.Data.EnemyHits.Row(0x03204, 0x100, 1, 1.3f, 1f, 1.3f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x100, 4, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1.1f, 1f, 1.1f) } },      // Danoamaz
+            { 169, new[] { new PsuServer.Data.EnemyHits.Row(0x01214, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1.5f, 0.9f, 1.5f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1.1f, 1f, 1.1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1.75f, 0.9f, 1.75f) } },      // Stingy
+            { 170, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1.5f, 0.9f, 1.5f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1.1f, 1f, 1.1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1.75f, 0.9f, 1.75f) } },      // Flabbit B1
+            { 171, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1.5f, 0.9f, 1.5f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 0.85f, 1f, 0.85f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 0.85f, 1f, 0.85f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1.3f, 0.9f, 1.3f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1.3f, 0.9f, 1.3f) } },      // Grabbit S7
+            { 172, new[] { new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1.25f, 0.9f, 1.25f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1.1f, 1f, 1.1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1.5f, 0.9f, 1.5f) } },      // Bunari type-Koh3
+            { 173, new[] { new PsuServer.Data.EnemyHits.Row(0x0520C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0520C, 0x0, 1, 1.5f, 0.9f, 1.5f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f) } },      // Tavaras
+            { 174, new[] { new PsuServer.Data.EnemyHits.Row(0x01208, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01208, 0x0, 1, 1.5f, 0.9f, 1.5f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01208, 0x0, 1, 1.1f, 1f, 1.1f), new PsuServer.Data.EnemyHits.Row(0x01208, 0x0, 1, 1.75f, 0.9f, 1.75f) } },      // Begga
+            { 175, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 1, 1.5f, 1f, 1.5f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 1.3f, 1f, 1.3f), new PsuServer.Data.EnemyHits.Row(0x11244, 0x0, 1, 0.7f, 1f, 0.7f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 0.8f, 1f, 0.8f), new PsuServer.Data.EnemyHits.Row(0x05244, 0x0, 1, 1.5f, 1.1f, 1.5f) } },      // Svaltia
+            { 179, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03344, 0x1, 3, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0724C, 0x1, 4, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0134C, 0x0, 1, 1.4f, 1f, 1.4f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x1, 1, 1.4f, 1f, 1.4f), new PsuServer.Data.EnemyHits.Row(0x01224, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x1, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x1, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x1, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x1, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x1, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x1, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x1, 1, 1f, 1f, 1f) } },      // Gorangaran
+            { 180, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03244, 0x1, 1, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x1F244, 0x100, 2, 0.5f, 1.2f, 0.5f), new PsuServer.Data.EnemyHits.Row(0x0134C, 0x0, 1, 1.4f, 1f, 1.4f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x1, 1, 1.4f, 1f, 1.4f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f) } },      // Gonan
+            { 181, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 0.75f, 1f, 0.75f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x100, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 2, 1.25f, 1f, 1.25f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 2, 0.75f, 1f, 0.75f), new PsuServer.Data.EnemyHits.Row(0x15201, 0x0, 2, 0.8f, 1f, 0.8f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 2.5f, 1f, 2.5f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 2, 1f, 1f, 1f) } },      // Chaos Bringer
+            { 182, new[] { new PsuServer.Data.EnemyHits.Row(0x01238, 0x0, 1, 0.9f, 1f, 0.9f), new PsuServer.Data.EnemyHits.Row(0x01208, 0x0, 1, 1.3f, 1f, 1.3f), new PsuServer.Data.EnemyHits.Row(0x01208, 0x0, 1, 1.3f, 1f, 1.3f), new PsuServer.Data.EnemyHits.Row(0x01208, 0x0, 1, 1.3f, 1f, 1.3f), new PsuServer.Data.EnemyHits.Row(0x01208, 0x0, 1, 1.3f, 1f, 1.3f), new PsuServer.Data.EnemyHits.Row(0x01208, 0x0, 1, 1.3f, 1f, 1.3f), new PsuServer.Data.EnemyHits.Row(0x01208, 0x0, 1, 1.3f, 1f, 1.3f), new PsuServer.Data.EnemyHits.Row(0x01208, 0x0, 1, 1.3f, 1f, 1.3f), new PsuServer.Data.EnemyHits.Row(0x01208, 0x0, 1, 1.3f, 1f, 1.3f), new PsuServer.Data.EnemyHits.Row(0x01228, 0x0, 1, 1f, 1.2f, 1f), new PsuServer.Data.EnemyHits.Row(0x01228, 0x0, 1, 1f, 1.2f, 1f) } },      // Gyaranzo
+            { 184, new[] { new PsuServer.Data.EnemyHits.Row(0x01344, 0x0, 1, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x03208, 0x1, 1, 0.8f, 1f, 0.8f), new PsuServer.Data.EnemyHits.Row(0x03208, 0x8, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03208, 0x20, 1, 1f, 1f, 1f) } },      // Finjer R
+            { 185, new[] { new PsuServer.Data.EnemyHits.Row(0x01344, 0x0, 1, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x03208, 0x1, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03208, 0x8, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03208, 0x20, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01238, 0x0, 1, 1f, 1f, 1f) } },      // Finjer G
+            { 186, new[] { new PsuServer.Data.EnemyHits.Row(0x01344, 0x0, 1, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x03208, 0x1, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03208, 0x8, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03208, 0x20, 1, 1f, 1f, 1f) } },      // Finjer B
+            { 187, new[] { new PsuServer.Data.EnemyHits.Row(0x01344, 0x0, 2, 1.4f, 1f, 1.4f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 4, 1.25f, 1f, 1.25f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x20, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x20, 1, 3f, 1f, 3f) } },      // Koko Merodda
+            { 188, new[] { new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 1, 1.3f, 1f, 1.3f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 3, 0.9f, 1f, 0.9f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x20, 3, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0721C, 0x80, 3, 0.65f, 1f, 0.65f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 1, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x01214, 0x0, 1, 0.6f, 0.9f, 0.6f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 1, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0724C, 0x1, 3, 1f, 1f, 1f) } },      // Ivaras
+            { 189, new[] { new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 0.8f, 1f, 0.8f), new PsuServer.Data.EnemyHits.Row(0x0121C, 0x0, 4, 0.8f, 1f, 0.8f), new PsuServer.Data.EnemyHits.Row(0x0124C, 0x0, 4, 1.25f, 1f, 1.25f), new PsuServer.Data.EnemyHits.Row(0x0124C, 0x0, 4, 2f, 1f, 2f), new PsuServer.Data.EnemyHits.Row(0x0122C, 0x0, 4, 1.25f, 1f, 1.25f) } },      // Varialan
+            { 192, new[] { new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 2, 1.8f, 1f, 1.8f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1.3f, 1f, 1.3f), new PsuServer.Data.EnemyHits.Row(0x01248, 0x0, 4, 1.7f, 1f, 1.7f), new PsuServer.Data.EnemyHits.Row(0x01248, 0x0, 4, 1.7f, 1f, 1.7f), new PsuServer.Data.EnemyHits.Row(0x01248, 0x0, 4, 1.7f, 1f, 1.7f), new PsuServer.Data.EnemyHits.Row(0x01248, 0x0, 4, 1.7f, 1f, 1.7f), new PsuServer.Data.EnemyHits.Row(0x01248, 0x0, 4, 1.7f, 1f, 1.7f), new PsuServer.Data.EnemyHits.Row(0x01248, 0x0, 4, 1.7f, 1f, 1.7f), new PsuServer.Data.EnemyHits.Row(0x01248, 0x0, 4, 1.7f, 1f, 1.7f), new PsuServer.Data.EnemyHits.Row(0x01248, 0x0, 4, 1.7f, 1f, 1.7f), new PsuServer.Data.EnemyHits.Row(0x01248, 0x0, 4, 1.7f, 1f, 1.7f), new PsuServer.Data.EnemyHits.Row(0x01248, 0x0, 4, 1.7f, 1f, 1.7f) } },      // Bora Vrima
+            { 193, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 4, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0721C, 0x1, 4, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x80, 1, 0.95f, 1.5f, 0.95f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x1, 4, 0.8f, 2f, 0.8f) } },      // Flamblume
+            { 194, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01234, 0x0, 2, 1f, 1.2f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 3, 1.2f, 1.2f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x05204, 0x0, 3, 1.5f, 1f, 1.5f) } },      // Rappy Rizona
+            { 196, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1.1f, 1.1f, 1.1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1.1f, 1f, 1.1f), new PsuServer.Data.EnemyHits.Row(0x03224, 0x2, 2, 1.2f, 1f, 1.2f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x40, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0540C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 0.9f, 1f, 0.9f) } },      // Zelumon
+            { 197, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 2, 0.75f, 1f, 0.75f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x80, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 2, 1.25f, 1f, 1.25f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 2, 0.75f, 1f, 0.75f), new PsuServer.Data.EnemyHits.Row(0x15201, 0x0, 2, 0.8f, 1f, 0.8f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0120C, 0x0, 2, 1.8f, 1f, 1.8f), new PsuServer.Data.EnemyHits.Row(0x01244, 0x0, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x8, 2, 1f, 1f, 1f) } },      // Brigantia
+            { 198, new[] { new PsuServer.Data.EnemyHits.Row(0x03204, 0x80, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x80, 2, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x100, 2, 1.5f, 1.1f, 1.5f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x100, 2, 1f, 1.1f, 1f) } },      // Indi Belra
+            { 199, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 4, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x2, 4, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x80, 1, 0.95f, 1.5f, 0.95f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x2, 4, 0.8f, 2f, 0.8f), new PsuServer.Data.EnemyHits.Row(0x0521C, 0x0, 1, 1.6f, 1f, 1.6f) } },      // Mil Lily
+            { 200, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 4, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0320C, 0x2, 4, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x80, 1, 0.95f, 1.5f, 0.95f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x2, 4, 0.8f, 2f, 0.8f), new PsuServer.Data.EnemyHits.Row(0x0520C, 0x0, 1, 1f, 1f, 1f) } },      // Ob Lily
+            { 201, new[] { new PsuServer.Data.EnemyHits.Row(0x01204, 0x0, 4, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x0320C, 0x1, 4, 1f, 1f, 1f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x80, 1, 0.95f, 1.5f, 0.95f), new PsuServer.Data.EnemyHits.Row(0x03204, 0x2, 4, 0.8f, 2f, 0.8f), new PsuServer.Data.EnemyHits.Row(0x0720C, 0x20, 4, 1f, 1f, 1f) } },      // Gol Lily
+        };
+        public static readonly System.Collections.Generic.Dictionary<int, float> EnemyTpRates = new System.Collections.Generic.Dictionary<int, float> { { 0, 1.1429f }, { 1, 1.1f }, { 2, 1.1429f }, { 3, 0.9333f }, { 4, 0.9333f }, { 5, 0.9333f }, { 6, 0.9333f }, { 7, 1.1429f }, { 8, 0.9333f }, { 9, 1.1f }, { 10, 1.1f }, { 11, 1.2222f }, { 12, 1.1579f }, { 13, 1.1579f }, { 14, 1.1f }, { 15, 1.1f }, { 16, 1.1f }, { 17, 1.1f }, { 18, 2.1053f }, { 19, 1.1f }, { 20, 1.1f }, { 21, 1.1f }, { 22, 1.1f }, { 23, 1.1f }, { 24, 1.1f }, { 25, 0.7692f }, { 26, 0.7692f }, { 27, 1.1f }, { 28, 1.1f }, { 29, 0.8f }, { 30, 0.8f }, { 31, 0.8f }, { 32, 1.0f }, { 33, 1.1579f }, { 34, 0.8f }, { 35, 1.0f }, { 36, 1.0f }, { 37, 0.75f }, { 38, 1.0f }, { 39, 0.8333f }, { 40, 0.8333f }, { 41, 1.0714f }, { 42, 1.25f }, { 43, 0.8f }, { 44, 1.1538f }, { 45, 1.1538f }, { 46, 0.8f }, { 47, 0.75f }, { 48, 1.0f }, { 49, 1.0f }, { 50, 0.6667f }, { 51, 0.8f }, { 52, 0.8f }, { 53, 0.7273f }, { 54, 0.65f }, { 55, 2.3529f }, { 56, 2.0f }, { 57, 1.3f }, { 58, 1.25f }, { 59, 1.0f }, { 60, 1.1429f }, { 61, 1.1429f }, { 62, 1.1429f }, { 63, 1.1429f }, { 64, 1.1429f }, { 65, 1.1429f }, { 66, 1.1429f }, { 67, 0.9333f }, { 69, 1.1f }, { 70, 1.1f }, { 71, 0.8f }, { 72, 0.8f }, { 73, 0.8f }, { 74, 0.8f }, { 75, 0.5556f }, { 76, 0.5556f }, { 77, 1.0714f }, { 78, 1.3333f }, { 79, 1.3684f }, { 80, 1.3684f }, { 81, 1.25f }, { 82, 1.25f }, { 83, 1.1818f }, { 84, 0.8f }, { 85, 0.8f }, { 86, 0.8f }, { 87, 0.8f }, { 88, 1.25f }, { 89, 1.25f }, { 90, 1.25f }, { 91, 1.1818f }, { 92, 1.25f }, { 93, 1.1818f }, { 95, 0.9333f }, { 96, 1.0f }, { 97, 0.7692f }, { 98, 0.8f }, { 99, 0.9333f }, { 100, 1.1429f }, { 101, 1.0f }, { 102, 1.0f }, { 103, 1.875f }, { 104, 0.8f }, { 105, 0.6667f }, { 106, 1.3333f }, { 107, 1.1f }, { 108, 1.0f }, { 109, 0.5333f }, { 110, 1.0f }, { 111, 2.2222f }, { 112, 1.25f }, { 113, 1.0f }, { 114, 1.0f }, { 115, 0.7368f }, { 116, 0.6667f }, { 117, 0.8f }, { 118, 1.0f }, { 119, 1.0f }, { 120, 0.6667f }, { 121, 0.75f }, { 126, 1.0f }, { 127, 1.0f }, { 128, 0.6667f }, { 129, 1.0f }, { 130, 0.8f }, { 131, 1.3333f }, { 132, 0.5f }, { 133, 1.2f }, { 135, 0.8333f }, { 136, 0.7407f }, { 140, 1.1765f }, { 141, 0.6667f }, { 142, 0.6667f }, { 143, 1.25f }, { 144, 1.1333f }, { 145, 1.5556f }, { 146, 0.7f }, { 147, 0.6667f }, { 149, 0.92f }, { 150, 0.7059f }, { 151, 0.7333f }, { 153, 0.625f }, { 154, 0.7143f }, { 155, 1.0769f }, { 156, 1.1667f }, { 157, 1.1538f }, { 158, 0.9167f }, { 159, 0.8f }, { 160, 1.2f }, { 161, 0.92f }, { 162, 1.0417f }, { 163, 0.5773f }, { 164, 1.1575f }, { 166, 0.9286f }, { 167, 0.8125f }, { 169, 1.1765f }, { 170, 1.1111f }, { 171, 1.1111f }, { 172, 1.1765f }, { 173, 1.1765f }, { 174, 1.1765f }, { 175, 0.5882f }, { 179, 1.0f }, { 180, 0.9091f }, { 181, 0.8f }, { 182, 0.8f }, { 184, 0.6667f }, { 185, 0.6667f }, { 186, 0.6667f }, { 187, 1.1818f }, { 188, 1.0f }, { 189, 1.1333f }, { 192, 0.625f }, { 193, 0.9615f }, { 194, 1.1765f }, { 196, 0.9286f }, { 197, 0.8125f }, { 198, 0.625f }, { 199, 1.0909f }, { 200, 1.15f }, { 201, 0.9091f } };
+        public static readonly System.Collections.Generic.Dictionary<int, int[][]> EnemyTechnics = new System.Collections.Generic.Dictionary<int, int[][]>
+        {
+            { 1, new[] { new[] { 1 }, new[] { 0x0720C, 0x1, 1, 361, 1 }, new[] { 0x0720C, 0x1, 2, 387, 2 }, new[] { 0x0720C, 0x1, 3, 423, 3 } } },
+            { 2, new[] { new[] { 1 }, new[] { 0x0720C, 0x1, 0, 411, 1 }, new[] { 0x0720C, 0x1, 1, 442, 2 }, new[] { 0x0724C, 0x1, 2, 483, 3 } } },
+            { 3, new[] { new[] { 1 }, new[] { 0x0720C, 0x1, 2, 271, 1 }, new[] { 0x0720C, 0x1, 2, 282, 2 }, new[] { 0x0720C, 0x1, 2, 303, 3 } } },
+            { 4, new[] { new[] { 1 }, new[] { 0x0720C, 0x1, 1, 341, 1 }, new[] { 0x0720C, 0x1, 2, 367, 2 }, new[] { 0x0720C, 0x1, 3, 403, 3 } } },
+            { 5, new[] { new[] { 1 }, new[] { 0x0520C, 0x0, 0, 100, 0 }, new[] { 0x0520C, 0x0, 0, 100, 0 }, new[] { 0x0520C, 0x0, 0, 100, 0 } } },
+            { 6, new[] { new[] { 1 }, new[] { 0x0640C, 0x80000, 0, 0, 0 }, new[] { 0x0640C, 0x80000, 1, 0, 0 }, new[] { 0x0640C, 0x80000, 2, 0, 0 } } },
+            { 7, new[] { new[] { 1 }, new[] { 0x0620C, 0x4000, 0, 0, 0 }, new[] { 0x0620C, 0x4000, 1, 0, 0 }, new[] { 0x0620C, 0x4000, 2, 0, 0 } } },
+            { 11, new[] { new[] { 2 }, new[] { 0x0721C, 0x20, 1, 201, 1 }, new[] { 0x0721C, 0x20, 1, 217, 2 }, new[] { 0x0721C, 0x20, 1, 242, 2 } } },
+            { 12, new[] { new[] { 2 }, new[] { 0x0720C, 0x20, 1, 301, 1 }, new[] { 0x0720C, 0x20, 2, 327, 2 }, new[] { 0x0722C, 0x20, 3, 363, 3 } } },
+            { 13, new[] { new[] { 2 }, new[] { 0x0720C, 0x20, 2, 371, 1 }, new[] { 0x0720C, 0x20, 2, 392, 2 }, new[] { 0x0720C, 0x20, 2, 413, 3 } } },
+            { 14, new[] { new[] { 2 }, new[] { 0x0720C, 0x20, 1, 321, 1 }, new[] { 0x0720C, 0x20, 2, 347, 2 }, new[] { 0x0720C, 0x20, 3, 383, 3 } } },
+            { 15, new[] { new[] { 2 }, new[] { 0x0520C, 0x0, 0, 100, 0 }, new[] { 0x0520C, 0x0, 0, 100, 0 }, new[] { 0x0520C, 0x0, 0, 100, 0 } } },
+            { 16, new[] { new[] { 2 }, new[] { 0x0640C, 0x100000, 0, 0, 0 }, new[] { 0x0640C, 0x100000, 1, 0, 0 }, new[] { 0x0640C, 0x100000, 2, 0, 0 } } },
+            { 17, new[] { new[] { 2 }, new[] { 0x0620C, 0x8000, 0, 0, 0 }, new[] { 0x0620C, 0x8000, 1, 0, 0 }, new[] { 0x0620C, 0x8000, 2, 0, 0 } } },
+            { 21, new[] { new[] { 3 }, new[] { 0x0721C, 0x8, 1, 211, 1 }, new[] { 0x0721C, 0x8, 1, 227, 2 }, new[] { 0x0721C, 0x8, 1, 252, 2 } } },
+            { 22, new[] { new[] { 3 }, new[] { 0x0720C, 0x8, 1, 301, 1 }, new[] { 0x0720C, 0x8, 2, 327, 2 }, new[] { 0x0723C, 0x8, 3, 363, 3 } } },
+            { 23, new[] { new[] { 3 }, new[] { 0x0720C, 0x8, 1, 326, 1 }, new[] { 0x0720C, 0x8, 2, 352, 2 }, new[] { 0x0720C, 0x8, 3, 388, 3 } } },
+            { 24, new[] { new[] { 3 }, new[] { 0x0722C, 0x8, 1, 361, 1 }, new[] { 0x0722C, 0x8, 2, 382, 2 }, new[] { 0x0722C, 0x8, 3, 413, 3 } } },
+            { 25, new[] { new[] { 3 }, new[] { 0x0520C, 0x0, 0, 100, 5 }, new[] { 0x0520C, 0x0, 0, 100, 5 }, new[] { 0x0520C, 0x0, 0, 100, 5 } } },
+            { 26, new[] { new[] { 3 }, new[] { 0x0640C, 0x400000, 0, 0, 0 }, new[] { 0x0640C, 0x400000, 1, 0, 0 }, new[] { 0x0640C, 0x400000, 2, 0, 0 } } },
+            { 27, new[] { new[] { 3 }, new[] { 0x0620C, 0x20000, 0, 0, 0 }, new[] { 0x0620C, 0x20000, 1, 0, 0 }, new[] { 0x0620C, 0x20000, 2, 0, 0 } } },
+            { 31, new[] { new[] { 4 }, new[] { 0x0720C, 0x10, 1, 376, 1 }, new[] { 0x0720C, 0x10, 2, 402, 2 }, new[] { 0x0720C, 0x10, 3, 433, 3 } } },
+            { 32, new[] { new[] { 4 }, new[] { 0x0520C, 0x0, 0, 301, 1 }, new[] { 0x0520C, 0x0, 0, 327, 2 }, new[] { 0x0524C, 0x0, 0, 363, 3 } } },
+            { 33, new[] { new[] { 4 }, new[] { 0x0720C, 0x2, 2, 221, 1 }, new[] { 0x0720C, 0x2, 2, 242, 2 }, new[] { 0x0720C, 0x2, 2, 272, 2 } } },
+            { 34, new[] { new[] { 4 }, new[] { 0x0520C, 0x0, 0, 411, 1 }, new[] { 0x0520C, 0x0, 0, 442, 2 }, new[] { 0x0520C, 0x0, 0, 483, 3 } } },
+            { 35, new[] { new[] { 4 }, new[] { 0x0723C, 0x80, 1, 311, 1 }, new[] { 0x0723C, 0x80, 1, 326, 1 }, new[] { 0x0723C, 0x80, 1, 342, 2 } } },
+            { 36, new[] { new[] { 4 }, new[] { 0x0620C, 0x8000000, 1, 0, 0 }, new[] { 0x0620C, 0x8000000, 2, 0, 0 }, new[] { 0x0620C, 0x8000000, 3, 0, 0 } } },
+            { 41, new[] { new[] { 5 }, new[] { 0x0540C, 0x0, 0, 101, 1 }, new[] { 0x0540C, 0x0, 0, 126, 1 }, new[] { 0x0540C, 0x0, 0, 151, 1 } } },
+            { 42, new[] { new[] { 5 }, new[] { 0x0740C, 0x1000, 0, 151, 1 }, new[] { 0x0740C, 0x1000, 1, 176, 1 }, new[] { 0x0740C, 0x1000, 2, 201, 1 } } },
+            { 43, new[] { new[] { 5 }, new[] { 0x0400C, 0x0, 0, 0, 0 }, new[] { 0x0400C, 0x0, 0, 0, 0 }, new[] { 0x0400C, 0x0, 0, 0, 0 } } },
+            { 44, new[] { new[] { 5 }, new[] { 0x0520C, 0x0, 0, 100, 10 }, new[] { 0x0520C, 0x0, 0, 200, 10 }, new[] { 0x0520C, 0x0, 0, 300, 10 } } },
+            { 45, new[] { new[] { 5 }, new[] { 0x0720C, 0x2000000, 0, 101, 1 }, new[] { 0x0720C, 0x2000000, 1, 126, 1 }, new[] { 0x0720C, 0x2000000, 2, 151, 1 } } },
+            { 46, new[] { new[] { 5 }, new[] { 0x0620C, 0x10000000, 1, 0, 0 }, new[] { 0x0620C, 0x10000000, 2, 0, 0 }, new[] { 0x0620C, 0x10000000, 3, 0, 0 } } },
+            { 47, new[] { new[] { 5 }, new[] { 0x0640C, 0x200000, 0, 0, 0 }, new[] { 0x0640C, 0x200000, 1, 0, 0 }, new[] { 0x0640C, 0x200000, 2, 0, 0 } } },
+            { 51, new[] { new[] { 6 }, new[] { 0x0721C, 0x400, 1, 281, 1 }, new[] { 0x0721C, 0x400, 2, 302, 2 }, new[] { 0x0721C, 0x400, 3, 332, 2 } } },
+            { 52, new[] { new[] { 6 }, new[] { 0x0720C, 0x100, 1, 301, 1 }, new[] { 0x0720C, 0x100, 2, 327, 2 }, new[] { 0x0720C, 0x100, 3, 363, 3 } } },
+            { 53, new[] { new[] { 6 }, new[] { 0x0720C, 0x4, 1, 221, 1 }, new[] { 0x0720C, 0x4, 1, 237, 2 }, new[] { 0x0720C, 0x4, 1, 262, 2 } } },
+            { 54, new[] { new[] { 6 }, new[] { 0x0722C, 0x4000000, 1, 351, 1 }, new[] { 0x0722C, 0x4000000, 2, 372, 2 }, new[] { 0x0722C, 0x4000000, 3, 403, 3 } } },
+            { 55, new[] { new[] { 6 }, new[] { 0x0721C, 0x1000000, 0, 101, 1 }, new[] { 0x0721C, 0x1000000, 1, 122, 2 }, new[] { 0x0721C, 0x1000000, 2, 152, 2 } } },
+            { 56, new[] { new[] { 6 }, new[] { 0x0640C, 0x802000, 0, 0, 0 }, new[] { 0x0640C, 0x802000, 1, 0, 0 }, new[] { 0x0640C, 0x802000, 2, 0, 0 } } },
+        };
+        public static readonly int[] EnemyTp = { 21, 25, 28, 33, 36, 40, 44, 48, 52, 56, 60, 64, 67, 72, 75, 79, 83, 87, 91, 94, 98, 102, 106, 109, 114, 117, 121, 125, 129, 133, 137, 141, 145, 148, 153, 156, 160, 164, 168, 172, 175, 179, 183, 186, 190, 193, 196, 200, 204, 207, 211, 214, 219, 223, 227, 231, 234, 238, 242, 246, 250, 254, 258, 262, 265, 270, 273, 277, 281, 285, 288, 291, 294, 297, 300, 302, 305, 308, 310, 313, 315, 318, 320, 322, 324, 326, 328, 330, 331, 333, 335, 337, 339, 340, 342, 344, 346, 348, 349, 351, 353, 355, 357, 358, 360, 362, 364, 366, 367, 369, 371, 373, 375, 376, 378, 380, 382, 384, 385, 388, 390, 393, 395, 397, 400, 402, 405, 407, 409, 412, 414, 417, 419, 421, 424, 426, 429, 431, 433, 436, 438, 441, 443, 445, 448, 450, 453, 455, 457, 460, 462, 465, 467, 469, 472, 474, 477, 479, 481, 484, 486, 489, 491, 493, 496, 498, 501, 503, 505, 508, 510, 513, 515, 517, 520, 522, 525, 527, 529, 532, 534, 537, 539, 541, 543, 544, 545, 546, 547, 549, 550, 551, 552, 553, 555, 556, 557, 558, 559, 559 };
+        /// <summary>creature type -> its STA against ailments, and those that never take on it.</summary>
+        public static readonly System.Collections.Generic.Dictionary<int, uint[]> EnemyNature = new System.Collections.Generic.Dictionary<int, uint[]> { { 0, new uint[] { 6, 0x0 } }, { 1, new uint[] { 10, 0x0 } }, { 2, new uint[] { 6, 0x0 } }, { 3, new uint[] { 6, 0x0 } }, { 4, new uint[] { 6, 0x0 } }, { 5, new uint[] { 6, 0x0 } }, { 6, new uint[] { 6, 0x0 } }, { 7, new uint[] { 8, 0x0 } }, { 8, new uint[] { 6, 0x0 } }, { 9, new uint[] { 10, 0x0 } }, { 10, new uint[] { 10, 0x0 } }, { 11, new uint[] { 10, 0x0 } }, { 12, new uint[] { 12, 0x0 } }, { 13, new uint[] { 12, 0x0 } }, { 14, new uint[] { 10, 0x0 } }, { 15, new uint[] { 10, 0x0 } }, { 16, new uint[] { 10, 0x0 } }, { 17, new uint[] { 10, 0x0 } }, { 18, new uint[] { 12, 0x0 } }, { 19, new uint[] { 10, 0x0 } }, { 20, new uint[] { 10, 0x0 } }, { 21, new uint[] { 10, 0x0 } }, { 22, new uint[] { 10, 0x0 } }, { 23, new uint[] { 10, 0x0 } }, { 24, new uint[] { 10, 0x0 } }, { 25, new uint[] { 10, 0x0 } }, { 26, new uint[] { 10, 0x0 } }, { 27, new uint[] { 10, 0xC0 } }, { 28, new uint[] { 10, 0xC0 } }, { 29, new uint[] { 6, 0x53 } }, { 30, new uint[] { 6, 0x53 } }, { 31, new uint[] { 6, 0x53 } }, { 32, new uint[] { 10, 0x0 } }, { 33, new uint[] { 12, 0x0 } }, { 34, new uint[] { 20, 0x718 } }, { 35, new uint[] { 20, 0x718 } }, { 36, new uint[] { 20, 0x718 } }, { 37, new uint[] { 20, 0x718 } }, { 38, new uint[] { 20, 0x718 } }, { 39, new uint[] { 20, 0x3075B } }, { 40, new uint[] { 20, 0x30FFC } }, { 41, new uint[] { 20, 0x30FFC } }, { 42, new uint[] { 20, 0x718 } }, { 43, new uint[] { 20, 0x718 } }, { 44, new uint[] { 20, 0x718 } }, { 45, new uint[] { 20, 0x75B } }, { 46, new uint[] { 20, 0x718 } }, { 47, new uint[] { 20, 0x718 } }, { 48, new uint[] { 20, 0x30718 } }, { 49, new uint[] { 20, 0x30718 } }, { 50, new uint[] { 20, 0x75B } }, { 51, new uint[] { 20, 0x30FFF } }, { 52, new uint[] { 20, 0x718 } }, { 53, new uint[] { 20, 0x30FFC } }, { 54, new uint[] { 20, 0x30FFF } }, { 55, new uint[] { 20, 0x30FFF } }, { 56, new uint[] { 20, 0x30FFF } }, { 57, new uint[] { 10, 0x0 } }, { 58, new uint[] { 10, 0x0 } }, { 59, new uint[] { 20, 0x75B } }, { 60, new uint[] { 6, 0x0 } }, { 61, new uint[] { 6, 0x0 } }, { 62, new uint[] { 6, 0x0 } }, { 63, new uint[] { 6, 0x0 } }, { 64, new uint[] { 6, 0x0 } }, { 65, new uint[] { 6, 0x0 } }, { 66, new uint[] { 6, 0x0 } }, { 67, new uint[] { 6, 0x0 } }, { 69, new uint[] { 10, 0xC0 } }, { 70, new uint[] { 10, 0xC0 } }, { 71, new uint[] { 6, 0x53 } }, { 72, new uint[] { 6, 0x53 } }, { 73, new uint[] { 6, 0x53 } }, { 74, new uint[] { 6, 0x53 } }, { 75, new uint[] { 20, 0x75B } }, { 76, new uint[] { 20, 0x75B } }, { 77, new uint[] { 20, 0x75B } }, { 78, new uint[] { 20, 0x30FFC } }, { 79, new uint[] { 12, 0x0 } }, { 80, new uint[] { 12, 0x0 } }, { 81, new uint[] { 10, 0x0 } }, { 82, new uint[] { 10, 0x0 } }, { 83, new uint[] { 10, 0x0 } }, { 84, new uint[] { 20, 0x30FFC } }, { 85, new uint[] { 20, 0x30FFC } }, { 86, new uint[] { 20, 0x30FFC } }, { 87, new uint[] { 20, 0x30FFC } }, { 88, new uint[] { 10, 0x0 } }, { 89, new uint[] { 10, 0x0 } }, { 90, new uint[] { 10, 0x0 } }, { 91, new uint[] { 10, 0x0 } }, { 92, new uint[] { 10, 0x0 } }, { 93, new uint[] { 10, 0x0 } }, { 95, new uint[] { 6, 0x0 } }, { 96, new uint[] { 20, 0x718 } }, { 97, new uint[] { 10, 0x0 } }, { 98, new uint[] { 20, 0x718 } }, { 99, new uint[] { 6, 0x0 } }, { 100, new uint[] { 8, 0x0 } }, { 101, new uint[] { 6, 0x0 } }, { 102, new uint[] { 10, 0x0 } }, { 103, new uint[] { 12, 0x0 } }, { 104, new uint[] { 6, 0x0 } }, { 105, new uint[] { 15, 0xEEF } }, { 106, new uint[] { 20, 0x0 } }, { 107, new uint[] { 10, 0x0 } }, { 108, new uint[] { 15, 0x75B } }, { 109, new uint[] { 20, 0x30FFC } }, { 110, new uint[] { 20, 0x718 } }, { 111, new uint[] { 12, 0x0 } }, { 112, new uint[] { 20, 0x718 } }, { 113, new uint[] { 20, 0x0 } }, { 114, new uint[] { 20, 0x7DB } }, { 115, new uint[] { 12, 0x0 } }, { 116, new uint[] { 20, 0x718 } }, { 117, new uint[] { 20, 0x718 } }, { 118, new uint[] { 20, 0xFFF } }, { 119, new uint[] { 20, 0xFFF } }, { 120, new uint[] { 6, 0x0 } }, { 121, new uint[] { 15, 0xFFF } }, { 126, new uint[] { 10, 0x0 } }, { 127, new uint[] { 10, 0x0 } }, { 128, new uint[] { 10, 0x0 } }, { 129, new uint[] { 10, 0x0 } }, { 130, new uint[] { 10, 0x0 } }, { 131, new uint[] { 10, 0x0 } }, { 132, new uint[] { 10, 0x0 } }, { 133, new uint[] { 10, 0x0 } }, { 135, new uint[] { 20, 0x3CFFF } }, { 136, new uint[] { 10, 0x0 } }, { 140, new uint[] { 6, 0x0 } }, { 141, new uint[] { 10, 0x0 } }, { 142, new uint[] { 10, 0x0 } }, { 143, new uint[] { 15, 0x718 } }, { 144, new uint[] { 15, 0x719 } }, { 145, new uint[] { 12, 0xF16 } }, { 146, new uint[] { 12, 0x400 } }, { 147, new uint[] { 10, 0x0 } }, { 149, new uint[] { 12, 0x6 } }, { 150, new uint[] { 12, 0x6 } }, { 151, new uint[] { 15, 0x0 } }, { 153, new uint[] { 10, 0x49A } }, { 154, new uint[] { 10, 0xF1E } }, { 155, new uint[] { 15, 0xC98 } }, { 156, new uint[] { 15, 0xD81 } }, { 157, new uint[] { 15, 0x686 } }, { 158, new uint[] { 9, 0x8 } }, { 159, new uint[] { 12, 0x0 } }, { 160, new uint[] { 8, 0x8 } }, { 161, new uint[] { 12, 0x0 } }, { 162, new uint[] { 10, 0x8 } }, { 163, new uint[] { 10, 0x34C98 } }, { 164, new uint[] { 10, 0xE19 } }, { 166, new uint[] { 15, 0xE88 } }, { 167, new uint[] { 15, 0x20F00 } }, { 169, new uint[] { 6, 0x0 } }, { 170, new uint[] { 6, 0x0 } }, { 171, new uint[] { 6, 0x0 } }, { 172, new uint[] { 6, 0x0 } }, { 173, new uint[] { 0, 0x0 } }, { 174, new uint[] { 6, 0x0 } }, { 175, new uint[] { 15, 0x6EE } }, { 179, new uint[] { 15, 0xF00 } }, { 180, new uint[] { 10, 0x0 } }, { 181, new uint[] { 15, 0xEFC } }, { 182, new uint[] { 10, 0x7DB } }, { 184, new uint[] { 10, 0x53 } }, { 185, new uint[] { 10, 0x5A } }, { 186, new uint[] { 10, 0x72 } }, { 187, new uint[] { 20, 0x738 } }, { 188, new uint[] { 12, 0x0 } }, { 189, new uint[] { 15, 0x0 } }, { 192, new uint[] { 10, 0x718 } }, { 193, new uint[] { 12, 0x1 } }, { 194, new uint[] { 6, 0x0 } }, { 196, new uint[] { 10, 0x0 } }, { 197, new uint[] { 16, 0xFF8 } }, { 198, new uint[] { 10, 0xE1E } }, { 199, new uint[] { 12, 0x406 } }, { 200, new uint[] { 12, 0x100 } }, { 201, new uint[] { 12, 0x20 } } };
+        /// <summary>sheets/ailments.json: the game's own table of ailments (server/Data/Ailments.cs), and what cures them all.</summary>
+        public static readonly PsuServer.Data.Ailments.Table AilmentTable = new PsuServer.Data.Ailments.Table
+        {
+            KeptOutBy = new uint[] { 0x426, 0x404, 0x400, 0x408, 0x410, 0x421, 0x440, 0x480, 0x700, 0x700, 0x400, 0xC00, 0x0, 0x0 },
+            Rows = new[] { new[] { new PsuServer.Data.Ailments.Row(11, 2, 2, 24, 0, 1), new PsuServer.Data.Ailments.Row(11, 2, 3, 29, 0, 1), new PsuServer.Data.Ailments.Row(11, 2, 4, 35, 0, 1), new PsuServer.Data.Ailments.Row(11, 2, 5, 42, 0, 1), new PsuServer.Data.Ailments.Row(11, 2, 6, 50, 0, 1) }, new[] { new PsuServer.Data.Ailments.Row(15, 3, 2, 24, 0, 1), new PsuServer.Data.Ailments.Row(21, 3, 2, 29, 0, 1), new PsuServer.Data.Ailments.Row(27, 3, 2, 35, 0, 1), new PsuServer.Data.Ailments.Row(33, 3, 2, 42, 0, 1), new PsuServer.Data.Ailments.Row(39, 3, 2, 50, 0, 1) }, new[] { new PsuServer.Data.Ailments.Row(20, 5, 6, 24, 0, 1), new PsuServer.Data.Ailments.Row(25, 5, 6, 29, 0, 1), new PsuServer.Data.Ailments.Row(30, 5, 6, 35, 0, 1), new PsuServer.Data.Ailments.Row(35, 5, 6, 42, 0, 1), new PsuServer.Data.Ailments.Row(40, 5, 6, 50, 0, 1) }, new[] { new PsuServer.Data.Ailments.Row(5, 0, 0, 24, 0, 1), new PsuServer.Data.Ailments.Row(5, 0, 0, 29, 0, 1), new PsuServer.Data.Ailments.Row(6, 0, 0, 35, 0, 1), new PsuServer.Data.Ailments.Row(6, 0, 0, 42, 0, 1), new PsuServer.Data.Ailments.Row(7, 0, 0, 50, 0, 1) }, new[] { new PsuServer.Data.Ailments.Row(5, 0, 0, 24, 0, 1), new PsuServer.Data.Ailments.Row(5, 0, 0, 29, 0, 1), new PsuServer.Data.Ailments.Row(6, 0, 0, 35, 0, 1), new PsuServer.Data.Ailments.Row(6, 0, 0, 42, 0, 1), new PsuServer.Data.Ailments.Row(7, 0, 0, 50, 0, 1) }, new[] { new PsuServer.Data.Ailments.Row(3, 0, 0, 24, 3, 2), new PsuServer.Data.Ailments.Row(4, 0, 0, 29, 4, 2), new PsuServer.Data.Ailments.Row(5, 0, 0, 35, 5, 2), new PsuServer.Data.Ailments.Row(6, 0, 0, 42, 6, 2), new PsuServer.Data.Ailments.Row(7, 0, 0, 50, 7, 2) }, new[] { new PsuServer.Data.Ailments.Row(4, 0, 40, 24, 2, 2), new PsuServer.Data.Ailments.Row(5, 0, 50, 29, 3, 2), new PsuServer.Data.Ailments.Row(6, 0, 55, 35, 4, 2), new PsuServer.Data.Ailments.Row(8, 0, 60, 42, 5, 2), new PsuServer.Data.Ailments.Row(10, 0, 60, 50, 6, 2) }, new[] { new PsuServer.Data.Ailments.Row(3, 0, 0, 24, 100, 2), new PsuServer.Data.Ailments.Row(3, 0, 0, 29, 100, 2), new PsuServer.Data.Ailments.Row(3, 0, 0, 35, 100, 2), new PsuServer.Data.Ailments.Row(3, 0, 0, 42, 100, 2), new PsuServer.Data.Ailments.Row(3, 0, 0, 50, 100, 2) }, new[] { new PsuServer.Data.Ailments.Row(5, 0, 0, 24, 3, 2), new PsuServer.Data.Ailments.Row(5, 0, 0, 29, 4, 2), new PsuServer.Data.Ailments.Row(6, 0, 0, 35, 5, 2), new PsuServer.Data.Ailments.Row(6, 0, 0, 42, 6, 2), new PsuServer.Data.Ailments.Row(7, 0, 0, 50, 7, 2) }, new[] { new PsuServer.Data.Ailments.Row(5, 0, 0, 24, 1, 2), new PsuServer.Data.Ailments.Row(5, 0, 0, 29, 1, 2), new PsuServer.Data.Ailments.Row(6, 0, 0, 35, 1, 2), new PsuServer.Data.Ailments.Row(8, 0, 0, 42, 1, 2), new PsuServer.Data.Ailments.Row(10, 0, 0, 50, 1, 2) }, new[] { new PsuServer.Data.Ailments.Row(0, 0, 0, 13, 0, 2), new PsuServer.Data.Ailments.Row(0, 0, 0, 16, 0, 2), new PsuServer.Data.Ailments.Row(0, 0, 0, 19, 0, 2), new PsuServer.Data.Ailments.Row(0, 0, 0, 25, 0, 2), new PsuServer.Data.Ailments.Row(0, 0, 0, 30, 0, 2) }, new[] { new PsuServer.Data.Ailments.Row(0, 0, 0, 15, 0, 2), new PsuServer.Data.Ailments.Row(0, 0, 0, 20, 0, 2), new PsuServer.Data.Ailments.Row(0, 0, 0, 25, 0, 2), new PsuServer.Data.Ailments.Row(0, 0, 0, 30, 0, 2), new PsuServer.Data.Ailments.Row(0, 0, 0, 35, 0, 2) }, new[] { new PsuServer.Data.Ailments.Row(20, 4, 8, 100, 0, 1), new PsuServer.Data.Ailments.Row(24, 4, 9, 100, 0, 1), new PsuServer.Data.Ailments.Row(28, 4, 10, 100, 0, 1), new PsuServer.Data.Ailments.Row(28, 4, 10, 100, 0, 1), new PsuServer.Data.Ailments.Row(28, 4, 10, 100, 0, 1) }, new[] { new PsuServer.Data.Ailments.Row(20, 5, 7, 100, 0, 1), new PsuServer.Data.Ailments.Row(35, 7, 7, 100, 0, 1), new PsuServer.Data.Ailments.Row(50, 9, 7, 100, 0, 1), new PsuServer.Data.Ailments.Row(50, 9, 7, 100, 0, 1), new PsuServer.Data.Ailments.Row(50, 9, 7, 100, 0, 1) } },
+            Up = new[] { new[] { new PsuServer.Data.Ailments.StatRow(120, 1.24f, 100), new PsuServer.Data.Ailments.StatRow(180, 1.26f, 100), new PsuServer.Data.Ailments.StatRow(240, 1.28f, 100), new PsuServer.Data.Ailments.StatRow(240, 1.28f, 100), new PsuServer.Data.Ailments.StatRow(240, 1.28f, 100) }, new[] { new PsuServer.Data.Ailments.StatRow(120, 1.88f, 100), new PsuServer.Data.Ailments.StatRow(180, 1.92f, 100), new PsuServer.Data.Ailments.StatRow(240, 1.96f, 100), new PsuServer.Data.Ailments.StatRow(240, 1.96f, 100), new PsuServer.Data.Ailments.StatRow(240, 1.96f, 100) }, new[] { new PsuServer.Data.Ailments.StatRow(120, 1.21f, 100), new PsuServer.Data.Ailments.StatRow(180, 1.23f, 100), new PsuServer.Data.Ailments.StatRow(240, 1.25f, 100), new PsuServer.Data.Ailments.StatRow(240, 1.25f, 100), new PsuServer.Data.Ailments.StatRow(240, 1.25f, 100) }, new[] { new PsuServer.Data.Ailments.StatRow(120, 2.5f, 100), new PsuServer.Data.Ailments.StatRow(180, 3.0f, 100), new PsuServer.Data.Ailments.StatRow(240, 3.5f, 100), new PsuServer.Data.Ailments.StatRow(240, 3.5f, 100), new PsuServer.Data.Ailments.StatRow(240, 3.5f, 100) } },
+            Down = new[] { new[] { new PsuServer.Data.Ailments.StatRow(30, 0.83f, 100), new PsuServer.Data.Ailments.StatRow(45, 0.81f, 100), new PsuServer.Data.Ailments.StatRow(60, 0.79f, 100), new PsuServer.Data.Ailments.StatRow(60, 0.79f, 100), new PsuServer.Data.Ailments.StatRow(60, 0.79f, 100) }, new[] { new PsuServer.Data.Ailments.StatRow(30, 0.6f, 100), new PsuServer.Data.Ailments.StatRow(45, 0.5f, 100), new PsuServer.Data.Ailments.StatRow(60, 0.4f, 100), new PsuServer.Data.Ailments.StatRow(60, 0.4f, 100), new PsuServer.Data.Ailments.StatRow(60, 0.4f, 100) }, new[] { new PsuServer.Data.Ailments.StatRow(30, 0.8f, 100), new PsuServer.Data.Ailments.StatRow(45, 0.6f, 100), new PsuServer.Data.Ailments.StatRow(60, 0.4f, 100), new PsuServer.Data.Ailments.StatRow(60, 0.4f, 100), new PsuServer.Data.Ailments.StatRow(60, 0.4f, 100) }, new[] { new PsuServer.Data.Ailments.StatRow(30, 0.5f, 100), new PsuServer.Data.Ailments.StatRow(45, 0.4f, 100), new PsuServer.Data.Ailments.StatRow(60, 0.3f, 100), new PsuServer.Data.Ailments.StatRow(60, 0.3f, 100), new PsuServer.Data.Ailments.StatRow(60, 0.3f, 100) } }
+        };
+        public static readonly uint[] AilmentCureItems = { 0x03010600, 0x03010800, 0x03010900, 0x03031900 }, AilmentCureTechnics = { 0x06050200 };
+        /// <summary>sheets/player_ailments.json: item, bullet or technic code -> its status, whether it always takes, whether it only lowers (Jellen, Zalure, Zoldeel: no blow that has to hurt), its level in AOTI and in the beta for the art's levels 1-10, 11-20, 21 and up.</summary>
+        public sealed class PlayerAilment { public uint Bit, Reaction; public bool Always, Harmless; public int[] Levels, BetaLevels; }
+        public static readonly System.Collections.Generic.Dictionary<uint, PlayerAilment> PlayerAilments = new System.Collections.Generic.Dictionary<uint, PlayerAilment>
+        {
+            { 0x01030201, new PlayerAilment { Bit = 0x10, Always = false, Levels = new[] { 1 }, BetaLevels = new[] { 0 } } },     // Lacanata
+            { 0x01080801, new PlayerAilment { Bit = 0x4, Always = false, Levels = new[] { 2 }, BetaLevels = new[] { 2 } } },     // Ran-Misaki
+            { 0x010A0201, new PlayerAilment { Bit = 0x40, Always = false, Levels = new[] { 1 }, BetaLevels = new[] { 1 } } },     // Stina-zashi
+            { 0x010A0901, new PlayerAilment { Bit = 0x10, Always = false, Levels = new[] { 2 }, BetaLevels = new[] { 2 } } },     // Deva-zashi
+            { 0x01020902, new PlayerAilment { Bit = 0x40, Always = false, Levels = new[] { 2 }, BetaLevels = new[] { 2 } } },     // Gudda Skela
+            { 0x01060003, new PlayerAilment { Bit = 0x80, Always = false, Levels = new[] { 1 }, BetaLevels = new[] { 0 } } },     // Twin Harisen Fans
+            { 0x01090003, new PlayerAilment { Bit = 0x80, Always = false, Levels = new[] { 2 }, BetaLevels = new[] { 0 } } },     // Harisen Battle Fan
+            { 0x0C010100, new PlayerAilment { Bit = 0x1, Always = true, Levels = new[] { 2 }, BetaLevels = new[] { 2 } } },     // Burn Trap
+            { 0x0C010200, new PlayerAilment { Bit = 0x20, Always = true, Levels = new[] { 3 }, BetaLevels = new[] { 2 } } },     // Freeze Trap
+            { 0x0C020100, new PlayerAilment { Bit = 0x1, Always = true, Levels = new[] { 3 }, BetaLevels = new[] { 3 } } },     // Burn Trap G
+            { 0x0C020200, new PlayerAilment { Bit = 0x20, Always = true, Levels = new[] { 2 }, BetaLevels = new[] { 3 } } },     // Freeze Trap G
+            { 0x01030003, new PlayerAilment { Bit = 0x10, Always = false, Levels = new[] { 1 }, BetaLevels = new[] { 1 } } },     // Hand Spear
+            { 0x01090103, new PlayerAilment { Bit = 0x1, Always = false, Levels = new[] { 2 }, BetaLevels = new[] { 2 } } },     // Frying Pan
+            { 0x0C010300, new PlayerAilment { Bit = 0x2, Always = true, Levels = new[] { 2 }, BetaLevels = new[] { 2 } } },     // Poison Trap
+            { 0x0C010400, new PlayerAilment { Bit = 0x100, Always = true, Levels = new[] { 3 }, BetaLevels = new[] { 2 } } },     // Confusion Trap
+            { 0x0C010500, new PlayerAilment { Bit = 0x40, Always = true, Levels = new[] { 3 }, BetaLevels = new[] { 2 } } },     // Sleep Trap
+            { 0x0C010600, new PlayerAilment { Bit = 0x4, Always = true, Levels = new[] { 2 }, BetaLevels = new[] { 2 } } },     // Virus Trap
+            { 0x0C010700, new PlayerAilment { Bit = 0x8, Always = true, Levels = new[] { 3 }, BetaLevels = new[] { 2 } } },     // Shock Trap
+            { 0x0C010800, new PlayerAilment { Bit = 0x10, Always = true, Levels = new[] { 3 }, BetaLevels = new[] { 2 } } },     // Silence Trap
+            { 0x0C010900, new PlayerAilment { Bit = 0x1, Always = true, Levels = new[] { 0 }, BetaLevels = new[] { 2 } } },     // De Ragan's Breath
+            { 0x0C010A00, new PlayerAilment { Bit = 0x1, Always = true, Levels = new[] { 0 }, BetaLevels = new[] { 2 } } },     // Fireworks
+            { 0x0C020300, new PlayerAilment { Bit = 0x2, Always = true, Levels = new[] { 3 }, BetaLevels = new[] { 3 } } },     // Poison Trap G
+            { 0x0C020400, new PlayerAilment { Bit = 0x100, Always = true, Levels = new[] { 2 }, BetaLevels = new[] { 3 } } },     // Confusion Trap G
+            { 0x0C020500, new PlayerAilment { Bit = 0x40, Always = true, Levels = new[] { 2 }, BetaLevels = new[] { 3 } } },     // Sleep Trap G
+            { 0x0C020600, new PlayerAilment { Bit = 0x4, Always = true, Levels = new[] { 3 }, BetaLevels = new[] { 3 } } },     // Virus Trap G
+            { 0x0C020700, new PlayerAilment { Bit = 0x8, Always = true, Levels = new[] { 2 }, BetaLevels = new[] { 3 } } },     // Shock Trap G
+            { 0x0C020800, new PlayerAilment { Bit = 0x10, Always = true, Levels = new[] { 2 }, BetaLevels = new[] { 3 } } },     // Silence Trap G
+            { 0x0C020900, new PlayerAilment { Bit = 0x1, Always = true, Levels = new[] { 3 }, BetaLevels = new[] { 3 } } },     // Burn Trap EX
+            { 0x0C020A00, new PlayerAilment { Bit = 0x20, Always = true, Levels = new[] { 3 }, BetaLevels = new[] { 3 } } },     // Freeze Trap EX
+            { 0x0C020B00, new PlayerAilment { Bit = 0x80, Always = true, Levels = new[] { 3 }, BetaLevels = new[] { 3 } } },     // Stun Trap EX
+            { 0x010C0602, new PlayerAilment { Bit = 0x100, Always = false, Levels = new[] { 2 }, BetaLevels = new[] { 0 } } },     // Vish
+            { 0x010C0902, new PlayerAilment { Bit = 0x4, Always = false, Levels = new[] { 2 }, BetaLevels = new[] { 2 } } },     // Vish Adan
+            { 0x010C0A02, new PlayerAilment { Bit = 0x40, Always = false, Levels = new[] { 2 }, BetaLevels = new[] { 2 } } },     // Vish Feara
+            { 0x010C0B02, new PlayerAilment { Bit = 0x1, Always = false, Levels = new[] { 2 }, BetaLevels = new[] { 2 } } },     // Vish Diraga
+            { 0x050E0100, new PlayerAilment { Bit = 0x1, Always = false, Levels = new[] { 2, 3, 4 }, BetaLevels = new[] { 1, 2, 3 } } },     // Burning Shot
+            { 0x050E0200, new PlayerAilment { Bit = 0x20, Always = false, Levels = new[] { 2, 3, 4 }, BetaLevels = new[] { 1, 2, 3 } } },     // Frozen Shot
+            { 0x050E0300, new PlayerAilment { Bit = 0x8, Always = false, Levels = new[] { 2, 3, 4 }, BetaLevels = new[] { 1, 2, 3 } } },     // Plasma Shot
+            { 0x050E0400, new PlayerAilment { Bit = 0x10, Always = false, Levels = new[] { 2, 3, 4 }, BetaLevels = new[] { 1, 2, 3 } } },     // Grav Shot
+            { 0x050E0500, new PlayerAilment { Bit = 0x100, Always = false, Levels = new[] { 2, 3, 4 }, BetaLevels = new[] { 1, 1, 2 } } },     // Rising Shot
+            { 0x050E0600, new PlayerAilment { Bit = 0x4, Always = false, Levels = new[] { 2, 3, 4 }, BetaLevels = new[] { 1, 2, 3 } } },     // Dark Shot
+            { 0x050F0100, new PlayerAilment { Bit = 0x1, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 1, 2 } } },     // Barada Banga
+            { 0x050F0200, new PlayerAilment { Bit = 0x20, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 1, 2 } } },     // Barada Riga
+            { 0x050F0300, new PlayerAilment { Bit = 0x8, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 1, 2 } } },     // Barada Inga
+            { 0x050F0400, new PlayerAilment { Bit = 0x10, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 1, 2 } } },     // Barada Diga
+            { 0x050F0500, new PlayerAilment { Bit = 0x100, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 1, 2 } } },     // Barada Yoga
+            { 0x050F0600, new PlayerAilment { Bit = 0x4, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 1, 2 } } },     // Barada Megiga
+            { 0x05100100, new PlayerAilment { Bit = 0x1, Always = false, Levels = new[] { 2, 3, 4 }, BetaLevels = new[] { 2, 3, 4 } } },     // Ensei-sou
+            { 0x05100200, new PlayerAilment { Bit = 0x20, Always = false, Levels = new[] { 2, 3, 4 }, BetaLevels = new[] { 2, 3, 4 } } },     // Reisei-sou
+            { 0x05100300, new PlayerAilment { Bit = 0x8, Always = false, Levels = new[] { 2, 3, 4 }, BetaLevels = new[] { 2, 3, 4 } } },     // Raisei-sou
+            { 0x05100400, new PlayerAilment { Bit = 0x10, Always = false, Levels = new[] { 2, 3, 4 }, BetaLevels = new[] { 2, 3, 4 } } },     // Jisei-sou
+            { 0x05100500, new PlayerAilment { Bit = 0x100, Always = false, Levels = new[] { 2, 3, 4 }, BetaLevels = new[] { 2, 3, 4 } } },     // Yousei-sou
+            { 0x05100600, new PlayerAilment { Bit = 0x4, Always = false, Levels = new[] { 2, 3, 4 }, BetaLevels = new[] { 2, 3, 4 } } },     // Insei-sou
+            { 0x05120100, new PlayerAilment { Bit = 0x1, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 2, 3 } } },     // Burning Prism
+            { 0x05120200, new PlayerAilment { Bit = 0x20, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 2, 3 } } },     // Frozen Prism
+            { 0x05120300, new PlayerAilment { Bit = 0x8, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 2, 3 } } },     // Plasma Prism
+            { 0x05120400, new PlayerAilment { Bit = 0x10, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 2, 3 } } },     // Grav Prism
+            { 0x05120500, new PlayerAilment { Bit = 0x100, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 2, 3 } } },     // Rising Prism
+            { 0x05120600, new PlayerAilment { Bit = 0x4, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 2, 3 } } },     // Dark Prism
+            { 0x05130100, new PlayerAilment { Bit = 0x1, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 1, 2 } } },     // Twin Burn
+            { 0x05130200, new PlayerAilment { Bit = 0x20, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 1, 2 } } },     // Twin Freeze
+            { 0x05130300, new PlayerAilment { Bit = 0x8, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 1, 2 } } },     // Twin Plasma
+            { 0x05130400, new PlayerAilment { Bit = 0x10, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 1, 2 } } },     // Twin Grav
+            { 0x05130500, new PlayerAilment { Bit = 0x100, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 1, 2 } } },     // Twin Rising
+            { 0x05130600, new PlayerAilment { Bit = 0x4, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 1, 2 } } },     // Twin Dark
+            { 0x05140100, new PlayerAilment { Bit = 0x1, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 1, 2 } } },     // Burning Hit
+            { 0x05140200, new PlayerAilment { Bit = 0x20, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 1, 2 } } },     // Frozen Hit
+            { 0x05140300, new PlayerAilment { Bit = 0x8, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 1, 2 } } },     // Plasma Hit
+            { 0x05140400, new PlayerAilment { Bit = 0x10, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 1, 2 } } },     // Grav Hit
+            { 0x05140500, new PlayerAilment { Bit = 0x100, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 1, 2 } } },     // Rising Hit
+            { 0x05140600, new PlayerAilment { Bit = 0x4, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 1, 2 } } },     // Dark Hit
+            { 0x05150100, new PlayerAilment { Bit = 0x1, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 1, 2 } } },     // Yak Banga
+            { 0x05150200, new PlayerAilment { Bit = 0x20, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 1, 2 } } },     // Yak Riga
+            { 0x05150300, new PlayerAilment { Bit = 0x8, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 1, 2 } } },     // Yak Inga
+            { 0x05150400, new PlayerAilment { Bit = 0x10, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 1, 2 } } },     // Yak Diga
+            { 0x05150500, new PlayerAilment { Bit = 0x100, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 1, 2 } } },     // Yak Yoga
+            { 0x05150600, new PlayerAilment { Bit = 0x4, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 1, 2 } } },     // Yak Megiga
+            { 0x05170100, new PlayerAilment { Bit = 0x1, Always = false, Levels = new[] { 1, 1, 1 }, BetaLevels = new[] { 1, 1, 1 } } },     // Burning Fury
+            { 0x05170200, new PlayerAilment { Bit = 0x20, Always = false, Levels = new[] { 1, 1, 1 }, BetaLevels = new[] { 1, 1, 1 } } },     // Frozen Fury
+            { 0x05170300, new PlayerAilment { Bit = 0x8, Always = false, Levels = new[] { 1, 1, 1 }, BetaLevels = new[] { 1, 1, 1 } } },     // Plasma Fury
+            { 0x05170400, new PlayerAilment { Bit = 0x10, Always = false, Levels = new[] { 1, 1, 1 }, BetaLevels = new[] { 1, 1, 1 } } },     // Grav Fury
+            { 0x05170500, new PlayerAilment { Bit = 0x100, Always = false, Levels = new[] { 1, 1, 1 }, BetaLevels = new[] { 1, 1, 1 } } },     // Rising Fury
+            { 0x05170600, new PlayerAilment { Bit = 0x4, Always = false, Levels = new[] { 1, 1, 1 }, BetaLevels = new[] { 1, 1, 1 } } },     // Dark Fury
+            { 0x06010000, new PlayerAilment { Bit = 0x1, Always = false, Levels = new[] { 2, 3, 4 }, BetaLevels = new[] { 2, 3, 4 } } },     // Foie
+            { 0x06010100, new PlayerAilment { Bit = 0x1, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 2, 3 } } },     // Rafoie
+            { 0x06010200, new PlayerAilment { Bit = 0x1, Always = false, Levels = new[] { 3, 3, 3 }, BetaLevels = new[] { 3, 3, 3 } } },     // Damfoie
+            { 0x06010300, new PlayerAilment { Bit = 0x1, Always = false, Levels = new[] { 2, 3, 4 }, BetaLevels = new[] { 2, 3, 4 } } },     // Gifoie
+            { 0x06010600, new PlayerAilment { Bit = 0x4000, Always = false, Harmless = true, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 2, 3 } } },     // Jellen
+            { 0x06020000, new PlayerAilment { Bit = 0x20, Always = false, Levels = new[] { 2, 2, 2 }, BetaLevels = new[] { 2, 2, 2 } } },     // Barta
+            { 0x06020100, new PlayerAilment { Bit = 0x20, Always = false, Levels = new[] { 2, 3, 4 }, BetaLevels = new[] { 2, 3, 4 } } },     // Rabarta
+            { 0x06020200, new PlayerAilment { Bit = 0x20, Always = false, Levels = new[] { 3, 3, 3 }, BetaLevels = new[] { 3, 3, 3 } } },     // Dambarta
+            { 0x06020300, new PlayerAilment { Bit = 0x20, Always = false, Levels = new[] { 2, 3, 4 }, BetaLevels = new[] { 2, 3, 4 } } },     // Gibarta
+            { 0x06020600, new PlayerAilment { Bit = 0x8000, Always = false, Harmless = true, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 2, 3 } } },     // Zalure
+            { 0x06030000, new PlayerAilment { Bit = 0x8, Always = false, Levels = new[] { 2, 2, 2 }, BetaLevels = new[] { 2, 2, 2 } } },     // Zonde
+            { 0x06030100, new PlayerAilment { Bit = 0x8, Always = false, Levels = new[] { 2, 3, 4 }, BetaLevels = new[] { 2, 3, 4 } } },     // Razonde
+            { 0x06030200, new PlayerAilment { Bit = 0x8, Always = false, Levels = new[] { 2, 3, 4 }, BetaLevels = new[] { 2, 3, 4 } } },     // Gizonde
+            { 0x06030300, new PlayerAilment { Bit = 0x8, Always = false, Levels = new[] { 2, 3, 4 }, BetaLevels = new[] { 2, 3, 4 } } },     // Noszonde
+            { 0x06030600, new PlayerAilment { Bit = 0x20000, Always = false, Harmless = true, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 2, 3 } } },     // Zoldeel
+            { 0x06040000, new PlayerAilment { Bit = 0x10, Always = false, Levels = new[] { 2, 3, 4 }, BetaLevels = new[] { 2, 3, 4 } } },     // Diga
+            { 0x06040200, new PlayerAilment { Bit = 0x2, Always = false, Levels = new[] { 3, 3, 3 }, BetaLevels = new[] { 3, 3, 3 } } },     // Damdiga
+            { 0x06040400, new PlayerAilment { Bit = 0x80, Always = false, Levels = new[] { 2, 2, 2 }, BetaLevels = new[] { 2, 2, 2 } } },     // Nosdiga
+            { 0x06060000, new PlayerAilment { Bit = 0x400, Always = false, Levels = new[] { 2, 3, 4 }, BetaLevels = new[] { 2, 3, 4 } } },     // Megid
+            { 0x06060100, new PlayerAilment { Bit = 0x100, Always = false, Levels = new[] { 2, 3, 4 }, BetaLevels = new[] { 2, 3, 4 } } },     // Ramegid
+            { 0x06060200, new PlayerAilment { Bit = 0x4, Always = false, Levels = new[] { 2, 2, 2 }, BetaLevels = new[] { 2, 2, 2 } } },     // Dammegid
+            { 0x050E0700, new PlayerAilment { Bit = 0x400, Always = false, Levels = new[] { 2, 3, 4 }, BetaLevels = new[] { 1, 2, 3 } } },     // Killer Shot
+            { 0x050F0700, new PlayerAilment { Bit = 0x200, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 1, 2 } } },     // Barada Chamga
+            { 0x05110100, new PlayerAilment { Bit = 0x1, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 2, 3 } } },     // Boma Banga
+            { 0x05110200, new PlayerAilment { Bit = 0x20, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 2, 3 } } },     // Boma Riga
+            { 0x05110300, new PlayerAilment { Bit = 0x8, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 2, 3 } } },     // Boma Inga
+            { 0x05110400, new PlayerAilment { Bit = 0x10, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 2, 3 } } },     // Boma Diga
+            { 0x05110500, new PlayerAilment { Bit = 0x100, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 1, 2 } } },     // Boma Yoga
+            { 0x05110600, new PlayerAilment { Bit = 0x4, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 2, 3 } } },     // Boma Megiga
+            { 0x05120700, new PlayerAilment { Bit = 0x40, Always = false, Levels = new[] { 2, 3, 4 }, BetaLevels = new[] { 2, 3, 4 } } },     // Phantasm Prism
+            { 0x05150800, new PlayerAilment { Bit = 0x4000, Always = false, Reaction = 0x20, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 0, 0, 0 } } },     // Yak Maga
+            { 0x05160100, new PlayerAilment { Bit = 0x1, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 2, 3 } } },     // Ensei-shiki
+            { 0x05160200, new PlayerAilment { Bit = 0x20, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 2, 3 } } },     // Reisei-shiki
+            { 0x05160300, new PlayerAilment { Bit = 0x8, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 2, 3 } } },     // Raisei-shiki
+            { 0x05160400, new PlayerAilment { Bit = 0x10, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 2, 3 } } },     // Jusei-shiki
+            { 0x05160500, new PlayerAilment { Bit = 0x100, Always = false, Levels = new[] { 1, 1, 2 }, BetaLevels = new[] { 1, 1, 2 } } },     // Yousei-shiki
+            { 0x05160600, new PlayerAilment { Bit = 0x4, Always = false, Levels = new[] { 1, 2, 3 }, BetaLevels = new[] { 1, 2, 3 } } },     // Insei-shiki
+        };
+        /// <summary>sheets/player_reactions.json: bullet, technic, trap or plain shot (01, its kind of gun, 0000) -> the number of its row for the art's levels 1-10, 11-20, 21 and up, AOTI's and the beta's.</summary>
+        public static readonly System.Collections.Generic.Dictionary<uint, int[][]> PlayerReactions = new System.Collections.Generic.Dictionary<uint, int[][]>
+        {
+            { 0x010E0000, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 2 } } },     // Rifle, a plain shot
+            { 0x010F0000, new[] { new[] { 1, 1, 1 }, new[] { 2, 2, 2 } } },     // Shotgun, a plain shot
+            { 0x01100000, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 2 } } },     // Bow, a plain shot
+            { 0x01110000, new[] { new[] { 5, 5, 5 }, new[] { 2, 2, 2 } } },     // Grenade, a plain shot
+            { 0x01120000, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 2 } } },     // LCannon, a plain shot
+            { 0x01130000, new[] { new[] { 1, 1, 1 }, new[] { 1, 1, 1 } } },     // THGun, a plain shot
+            { 0x01140000, new[] { new[] { 1, 1, 1 }, new[] { 1, 1, 1 } } },     // HGun, a plain shot
+            { 0x01150000, new[] { new[] { 1, 1, 1 }, new[] { 1, 1, 1 } } },     // CBow, a plain shot
+            { 0x01160000, new[] { new[] { 1, 1, 1 }, new[] { 2, 2, 2 } } },     // Card, a plain shot
+            { 0x01170000, new[] { new[] { 1, 1, 1 }, new[] { 1, 1, 1 } } },     // MGun, a plain shot
+            { 0x050E0100, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 3 } } },     // Burning Shot
+            { 0x050E0200, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 3 } } },     // Frozen Shot
+            { 0x050E0300, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 3 } } },     // Plasma Shot
+            { 0x050E0400, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 3 } } },     // Grav Shot
+            { 0x050E0500, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 3 } } },     // Rising Shot
+            { 0x050E0600, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 3 } } },     // Dark Shot
+            { 0x050F0100, new[] { new[] { 1, 1, 1 }, new[] { 2, 2, 2 } } },     // Barada Banga
+            { 0x050F0200, new[] { new[] { 1, 1, 1 }, new[] { 2, 2, 2 } } },     // Barada Riga
+            { 0x050F0300, new[] { new[] { 1, 1, 1 }, new[] { 2, 2, 2 } } },     // Barada Inga
+            { 0x050F0400, new[] { new[] { 1, 1, 1 }, new[] { 2, 2, 2 } } },     // Barada Diga
+            { 0x050F0500, new[] { new[] { 1, 1, 1 }, new[] { 2, 2, 2 } } },     // Barada Yoga
+            { 0x050F0600, new[] { new[] { 1, 1, 1 }, new[] { 2, 2, 2 } } },     // Barada Megiga
+            { 0x05100100, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 3 } } },     // Ensei-sou
+            { 0x05100200, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 3 } } },     // Reisei-sou
+            { 0x05100300, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 3 } } },     // Raisei-sou
+            { 0x05100400, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 3 } } },     // Jisei-sou
+            { 0x05100500, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 3 } } },     // Yousei-sou
+            { 0x05100600, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 3 } } },     // Insei-sou
+            { 0x05120100, new[] { new[] { 2, 2, 3 }, new[] { 2, 2, 3 } } },     // Burning Prism
+            { 0x05120200, new[] { new[] { 2, 2, 3 }, new[] { 2, 2, 3 } } },     // Frozen Prism
+            { 0x05120300, new[] { new[] { 2, 2, 3 }, new[] { 2, 2, 3 } } },     // Plasma Prism
+            { 0x05120400, new[] { new[] { 2, 2, 3 }, new[] { 2, 2, 3 } } },     // Grav Prism
+            { 0x05120500, new[] { new[] { 2, 2, 3 }, new[] { 2, 2, 3 } } },     // Rising Prism
+            { 0x05120600, new[] { new[] { 2, 2, 3 }, new[] { 2, 2, 3 } } },     // Dark Prism
+            { 0x05130100, new[] { new[] { 1, 1, 1 }, new[] { 1, 2, 2 } } },     // Twin Burn
+            { 0x05130200, new[] { new[] { 1, 1, 1 }, new[] { 1, 2, 2 } } },     // Twin Freeze
+            { 0x05130300, new[] { new[] { 1, 1, 1 }, new[] { 1, 2, 2 } } },     // Twin Plasma
+            { 0x05130400, new[] { new[] { 1, 1, 1 }, new[] { 1, 2, 2 } } },     // Twin Grav
+            { 0x05130500, new[] { new[] { 1, 1, 1 }, new[] { 1, 2, 2 } } },     // Twin Rising
+            { 0x05130600, new[] { new[] { 1, 1, 1 }, new[] { 1, 2, 2 } } },     // Twin Dark
+            { 0x05140100, new[] { new[] { 1, 1, 1 }, new[] { 1, 2, 2 } } },     // Burning Hit
+            { 0x05140200, new[] { new[] { 1, 1, 1 }, new[] { 1, 2, 2 } } },     // Frozen Hit
+            { 0x05140300, new[] { new[] { 1, 1, 1 }, new[] { 1, 2, 2 } } },     // Plasma Hit
+            { 0x05140400, new[] { new[] { 1, 1, 1 }, new[] { 1, 2, 2 } } },     // Grav Hit
+            { 0x05140500, new[] { new[] { 1, 1, 1 }, new[] { 1, 2, 2 } } },     // Rising Hit
+            { 0x05140600, new[] { new[] { 1, 1, 1 }, new[] { 1, 2, 2 } } },     // Dark Hit
+            { 0x05150100, new[] { new[] { 1, 1, 1 }, new[] { 1, 1, 1 } } },     // Yak Banga
+            { 0x05150200, new[] { new[] { 1, 1, 1 }, new[] { 1, 1, 1 } } },     // Yak Riga
+            { 0x05150300, new[] { new[] { 1, 1, 1 }, new[] { 1, 1, 1 } } },     // Yak Inga
+            { 0x05150400, new[] { new[] { 1, 1, 1 }, new[] { 1, 1, 1 } } },     // Yak Diga
+            { 0x05150500, new[] { new[] { 1, 1, 1 }, new[] { 1, 1, 1 } } },     // Yak Yoga
+            { 0x05150600, new[] { new[] { 1, 1, 1 }, new[] { 1, 1, 1 } } },     // Yak Megiga
+            { 0x05170100, new[] { new[] { 1, 1, 1 }, new[] { 1, 1, 1 } } },     // Burning Fury
+            { 0x05170200, new[] { new[] { 1, 1, 1 }, new[] { 1, 1, 1 } } },     // Frozen Fury
+            { 0x05170300, new[] { new[] { 1, 1, 1 }, new[] { 1, 1, 1 } } },     // Plasma Fury
+            { 0x05170400, new[] { new[] { 1, 1, 1 }, new[] { 1, 1, 1 } } },     // Grav Fury
+            { 0x05170500, new[] { new[] { 1, 1, 1 }, new[] { 1, 1, 1 } } },     // Rising Fury
+            { 0x05170600, new[] { new[] { 1, 1, 1 }, new[] { 1, 1, 1 } } },     // Dark Fury
+            { 0x06010000, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 2 } } },     // Foie
+            { 0x06010100, new[] { new[] { 2, 2, 5 }, new[] { 2, 2, 5 } } },     // Rafoie
+            { 0x06010200, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 2 } } },     // Damfoie
+            { 0x06010300, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 2 } } },     // Gifoie
+            { 0x06010500, new[] { new[] { 6, 6, 6 }, new[] { 6, 6, 6 } } },     // Shifta
+            { 0x06010600, new[] { new[] { 6, 6, 6 }, new[] { 6, 6, 6 } } },     // Jellen
+            { 0x06020000, new[] { new[] { 1, 1, 1 }, new[] { 1, 1, 1 } } },     // Barta
+            { 0x06020100, new[] { new[] { 2, 2, 3 }, new[] { 2, 2, 3 } } },     // Rabarta
+            { 0x06020200, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 2 } } },     // Dambarta
+            { 0x06020300, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 2 } } },     // Gibarta
+            { 0x06020500, new[] { new[] { 6, 6, 6 }, new[] { 6, 6, 6 } } },     // Deband
+            { 0x06020600, new[] { new[] { 6, 6, 6 }, new[] { 6, 6, 6 } } },     // Zalure
+            { 0x06030000, new[] { new[] { 1, 1, 1 }, new[] { 1, 1, 1 } } },     // Zonde
+            { 0x06030100, new[] { new[] { 2, 2, 4 }, new[] { 2, 2, 4 } } },     // Razonde
+            { 0x06030200, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 2 } } },     // Gizonde
+            { 0x06030300, new[] { new[] { 3, 3, 3 }, new[] { 3, 3, 3 } } },     // Noszonde
+            { 0x06030500, new[] { new[] { 6, 6, 6 }, new[] { 6, 6, 6 } } },     // Zodial
+            { 0x06030600, new[] { new[] { 6, 6, 6 }, new[] { 6, 6, 6 } } },     // Zoldeel
+            { 0x06040000, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 2 } } },     // Diga
+            { 0x06040100, new[] { new[] { 2, 2, 5 }, new[] { 2, 2, 5 } } },     // Radiga
+            { 0x06040200, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 2 } } },     // Damdiga
+            { 0x06040300, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 2 } } },     // Gidiga
+            { 0x06040400, new[] { new[] { 4, 4, 4 }, new[] { 4, 4, 4 } } },     // Nosdiga
+            { 0x06040500, new[] { new[] { 6, 6, 6 }, new[] { 6, 6, 6 } } },     // Dizas
+            { 0x06050000, new[] { new[] { 6, 6, 6 }, new[] { 6, 6, 6 } } },     // Resta
+            { 0x06050100, new[] { new[] { 6, 6, 6 }, new[] { 6, 6, 6 } } },     // Giresta
+            { 0x06050200, new[] { new[] { 6, 6, 6 }, new[] { 6, 6, 6 } } },     // Reverser
+            { 0x06050400, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 2 } } },     // Regrant
+            { 0x06050500, new[] { new[] { 6, 6, 6 }, new[] { 6, 6, 6 } } },     // Rentis
+            { 0x06050600, new[] { new[] { 6, 6, 6 }, new[] { 6, 6, 6 } } },     // Retier
+            { 0x06060000, new[] { new[] { 1, 1, 1 }, new[] { 1, 1, 1 } } },     // Megid
+            { 0x06060100, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 2 } } },     // Ramegid
+            { 0x06060200, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 2 } } },     // Dammegid
+            { 0x06060300, new[] { new[] { 3, 3, 3 }, new[] { 3, 3, 3 } } },     // Nosmegid
+            { 0x06060400, new[] { new[] { 1, 1, 1 }, new[] { 1, 1, 1 } } },     // Megiverse
+            { 0x06060500, new[] { new[] { 6, 6, 6 }, new[] { 6, 6, 6 } } },     // Megistar
+            { 0x050E0700, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 3 } } },     // Killer Shot
+            { 0x050F0700, new[] { new[] { 1, 1, 1 }, new[] { 2, 2, 2 } } },     // Barada Chamga
+            { 0x05100700, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 3 } } },     // Chousei-sou
+            { 0x05110100, new[] { new[] { 3, 3, 4 }, new[] { 3, 3, 5 } } },     // Boma Banga
+            { 0x05110200, new[] { new[] { 3, 3, 4 }, new[] { 3, 3, 5 } } },     // Boma Riga
+            { 0x05110300, new[] { new[] { 3, 3, 4 }, new[] { 3, 3, 5 } } },     // Boma Inga
+            { 0x05110400, new[] { new[] { 3, 3, 4 }, new[] { 3, 3, 5 } } },     // Boma Diga
+            { 0x05110500, new[] { new[] { 3, 3, 4 }, new[] { 3, 3, 5 } } },     // Boma Yoga
+            { 0x05110600, new[] { new[] { 3, 3, 4 }, new[] { 3, 3, 5 } } },     // Boma Megiga
+            { 0x05110700, new[] { new[] { 5, 5, 5 }, new[] { 3, 5, 5 } } },     // Boma Duranga
+            { 0x05120700, new[] { new[] { 2, 2, 3 }, new[] { 2, 2, 3 } } },     // Phantasm Prism
+            { 0x05130700, new[] { new[] { 1, 1, 1 }, new[] { 1, 2, 2 } } },     // Twin Penetration
+            { 0x05140700, new[] { new[] { 1, 1, 1 }, new[] { 1, 2, 2 } } },     // Penetrating Hit
+            { 0x05150700, new[] { new[] { 1, 1, 1 }, new[] { 1, 1, 1 } } },     // Yak Zagenga
+            { 0x05150800, new[] { new[] { 3, 3, 3 }, new[] { 3, 3, 3 } } },     // Yak Maga
+            { 0x05160100, new[] { new[] { 1, 1, 1 }, new[] { 2, 2, 2 } } },     // Ensei-shiki
+            { 0x05160200, new[] { new[] { 1, 1, 1 }, new[] { 2, 2, 2 } } },     // Reisei-shiki
+            { 0x05160300, new[] { new[] { 1, 1, 1 }, new[] { 2, 2, 2 } } },     // Raisei-shiki
+            { 0x05160400, new[] { new[] { 1, 1, 1 }, new[] { 2, 2, 2 } } },     // Jusei-shiki
+            { 0x05160500, new[] { new[] { 1, 1, 1 }, new[] { 2, 2, 2 } } },     // Yousei-shiki
+            { 0x05160600, new[] { new[] { 1, 1, 1 }, new[] { 2, 2, 2 } } },     // Insei-shiki
+            { 0x05160700, new[] { new[] { 1, 1, 1 }, new[] { 2, 2, 2 } } },     // Kyumeisei-shiki
+            { 0x05170700, new[] { new[] { 1, 1, 1 }, new[] { 1, 1, 1 } } },     // Meseta Fury
+            { 0x0C010000, new[] { new[] { 4, 4, 4 }, new[] { 4, 4, 4 } } },     // Damage Trap
+            { 0x0C010100, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 2 } } },     // Burn Trap
+            { 0x0C010200, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 2 } } },     // Freeze Trap
+            { 0x0C020000, new[] { new[] { 4, 4, 4 }, new[] { 4, 4, 4 } } },     // Damage Trap G
+            { 0x0C020100, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 2 } } },     // Burn Trap G
+            { 0x0C020200, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 2 } } },     // Freeze Trap G
+            { 0x0C010300, new[] { new[] { 3, 3, 3 }, new[] { 2, 2, 2 } } },     // Poison Trap
+            { 0x0C010400, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 2 } } },     // Confusion Trap
+            { 0x0C010500, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 2 } } },     // Sleep Trap
+            { 0x0C010600, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 2 } } },     // Virus Trap
+            { 0x0C010700, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 2 } } },     // Shock Trap
+            { 0x0C010800, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 2 } } },     // Silence Trap
+            { 0x0C010900, new[] { new[] { 5, 5, 5 }, new[] { 5, 5, 5 } } },     // De Ragan's Breath
+            { 0x0C010A00, new[] { new[] { 5, 5, 5 }, new[] { 5, 5, 5 } } },     // Fireworks
+            { 0x0C020300, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 2 } } },     // Poison Trap G
+            { 0x0C020400, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 2 } } },     // Confusion Trap G
+            { 0x0C020500, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 2 } } },     // Sleep Trap G
+            { 0x0C020600, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 2 } } },     // Virus Trap G
+            { 0x0C020700, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 2 } } },     // Shock Trap G
+            { 0x0C020800, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 2 } } },     // Silence Trap G
+            { 0x0C020900, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 2 } } },     // Burn Trap EX
+            { 0x0C020A00, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 2 } } },     // Freeze Trap EX
+            { 0x0C020B00, new[] { new[] { 2, 2, 2 }, new[] { 2, 2, 2 } } },     // Stun Trap EX
+        };
+        /// <summary>player_ailments.json units: a line shield's unit -> the ailments it keeps off its wearer.</summary>
+        public static readonly System.Collections.Generic.Dictionary<uint, uint> UnitKeepsOut = new System.Collections.Generic.Dictionary<uint, uint> { { 0x08030C00, 0x1FF }, { 0x08031000, 0x1 }, { 0x08031100, 0x2 }, { 0x08031200, 0x4 }, { 0x08031300, 0x8 }, { 0x08031400, 0x10 }, { 0x08031500, 0x20 }, { 0x08031600, 0x40 }, { 0x08031700, 0x80 }, { 0x08031800, 0x100 }, { 0x08031B00, 0xF80000 }, { 0x08031D00, 0x7C000 }, { 0x08031F00, 0x7C1FF }, { 0x08032100, 0x400 } };
         public static readonly EnemyLevel[] EnemyLevels =
         {
             new EnemyLevel { Level = 1, Hp = 70, Atp = 45, Dfp = 14, Ata = 20, Evp = 20, Luck = 100, Exp = 8 },
@@ -4613,6 +5175,14 @@ namespace PsuServer.Generated
             new ClassRow { Race = 2, Sex = 1, Job = 14, Variant = 0, HpRate = 74, RaceRate = 100, StatRates = new[] { 50, 80, 50, 100, 80, 100, 132, 232 } },
             new ClassRow { Race = 3, Sex = 0, Job = 14, Variant = 2, HpRate = 74, RaceRate = 100, StatRates = new[] { 50, 80, 50, 100, 80, 100, 132, 232 } },
             new ClassRow { Race = 3, Sex = 1, Job = 14, Variant = 2, HpRate = 74, RaceRate = 100, StatRates = new[] { 50, 80, 50, 100, 80, 100, 132, 232 } },
+            new ClassRow { Race = 0, Sex = 0, Job = 15, Variant = 0, HpRate = 79, RaceRate = 100, StatRates = new[] { 91, 88, 53, 67, 100, 100, 120, 97 } },
+            new ClassRow { Race = 0, Sex = 1, Job = 15, Variant = 0, HpRate = 79, RaceRate = 100, StatRates = new[] { 91, 88, 53, 67, 100, 100, 120, 97 } },
+            new ClassRow { Race = 1, Sex = 0, Job = 15, Variant = 1, HpRate = 79, RaceRate = 95, StatRates = new[] { 91, 88, 53, 67, 100, 100, 120, 97 } },
+            new ClassRow { Race = 1, Sex = 1, Job = 15, Variant = 1, HpRate = 79, RaceRate = 95, StatRates = new[] { 91, 88, 53, 67, 100, 100, 120, 97 } },
+            new ClassRow { Race = 2, Sex = 0, Job = 15, Variant = 0, HpRate = 79, RaceRate = 100, StatRates = new[] { 91, 88, 53, 67, 100, 100, 120, 97 } },
+            new ClassRow { Race = 2, Sex = 1, Job = 15, Variant = 0, HpRate = 79, RaceRate = 100, StatRates = new[] { 91, 88, 53, 67, 100, 100, 120, 97 } },
+            new ClassRow { Race = 3, Sex = 0, Job = 15, Variant = 2, HpRate = 79, RaceRate = 105, StatRates = new[] { 91, 88, 53, 67, 100, 100, 120, 97 } },
+            new ClassRow { Race = 3, Sex = 1, Job = 15, Variant = 2, HpRate = 79, RaceRate = 105, StatRates = new[] { 91, 88, 53, 67, 100, 100, 120, 97 } },
         };
         public static readonly Drop[] EnemyDrops =
         {
@@ -8551,6 +9121,7 @@ namespace PsuServer.Generated
             new ItemDetail { Code = 0x05060600, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
             new ItemDetail { Code = 0x05070600, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
             new ItemDetail { Code = 0x05080600, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x05080700, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
             new ItemDetail { Code = 0x05090000, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
             new ItemDetail { Code = 0x05090100, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
             new ItemDetail { Code = 0x05090200, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
@@ -9217,6 +9788,118 @@ namespace PsuServer.Generated
             new ItemDetail { Code = 0x0a066600, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
             new ItemDetail { Code = 0x0a066700, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
             new ItemDetail { Code = 0x0a066d00, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01010103, Detail = "000000001401f20293005501ff7f3f021d000004000a0000", Tail = "1401140100000400021d00000000000000000000", Equip = "18000000a90176fd2222222283001d01", PpSeconds = 864, GrindPp = "06050403030303060606", GrindAtp = "080705040308090a0b0c" },
+            new ItemDetail { Code = 0x0d070100, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01010800, Detail = "000000001101cd0278004c01ff7f3f0000000003000a0000", Tail = "1101110100000300000000000000000000000000", Equip = "a9070000a90176fd2222222203000008", PpSeconds = 861, GrindPp = "06050403030303060606", GrindAtp = "080705040308090a0b0c" },
+            new ItemDetail { Code = 0x0d019a00, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01010900, Detail = "000000001401f20289005901ff7f3f0000000004000a0000", Tail = "1401140100000400000000000000000000000000", Equip = "a9070000a90176fd2222222203000009", PpSeconds = 864, GrindPp = "06050403030303060606", GrindAtp = "080705040308090a0b0c" },
+            new ItemDetail { Code = 0x0d019b00, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01010a00, Detail = "000000001a01160389005e01ff7f3f0000000004000a0000", Tail = "1a011a0100000400000000000000000000000000", Equip = "a9070000a90176fd222222220300010a", PpSeconds = 883, GrindPp = "06050403030303060606", GrindAtp = "080705040308090a0b0c" },
+            new ItemDetail { Code = 0x0d019c00, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01020003, Detail = "00000000de006f018b006601ff7f3f0000000003000a0000", Tail = "de00de0000000300000000000000000000000000", Equip = "1a0000002701aefcc116222281000000", PpSeconds = 861, GrindPp = "06050403030303060606", GrindAtp = "04030202010404050506" },
+            new ItemDetail { Code = 0x0d070a00, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01020100, Detail = "000000008f005a0055002d00ff7f3f0000000001000a0000", Tail = "8f008f0000000100000000000000000000000000", Equip = "a91100002701aefcc116222201000001", PpSeconds = 450, GrindPp = "09070505050505090909", GrindAtp = "06050403020607070809" },
+            new ItemDetail { Code = 0x0d012d00, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01020b02, Detail = "000000001501f40188006401ff7f3f031d000004000a0000", Tail = "1501150100000400031d00000000000000000000", Equip = "010000002701aefcc11622228100030b", PpSeconds = 901, GrindPp = "06050403030303060606", GrindAtp = "04030202010404050506" },
+            new ItemDetail { Code = 0x0d01a300, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01030003, Detail = "00000000df00b101ce002801ff7f3f0000000003000a0000", Tail = "df00df0000000300000000000000000000000000", Equip = "1b000000db0176fd3f09222282000000", PpSeconds = 792, GrindPp = "07060404040404070707", GrindAtp = "0706040302070809090a" },
+            new ItemDetail { Code = 0x0d071200, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01030400, Detail = "00000000d20088016700cb00ff7f3f0000000002000a0000", Tail = "d200d20000000200000000000000000000000000", Equip = "a9130000db0176fd3f09222202000004", PpSeconds = 648, GrindPp = "0a0806050505050a0a0a", GrindAtp = "0b090705040c0d0e0f10" },
+            new ItemDetail { Code = 0x0d014200, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01030b02, Detail = "0000000025015d0386006401ff7f3f0000000004000a0000", Tail = "2501250100000400000000000000000000000000", Equip = "02000000db0176fd3f0922228200000b", PpSeconds = 901, GrindPp = "07060404040404070707", GrindAtp = "0706040302070809090a" },
+            new ItemDetail { Code = 0x0d01a900, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01040900, Detail = "000000001701900189005a01ff7f3f0000000004000a0000", Tail = "1701170100000400000000000000000000000000", Equip = "a91500003101aefcc751222204000609", PpSeconds = 864, GrindPp = "0a0806050505050a0a0a", GrindAtp = "06050403020607070809" },
+            new ItemDetail { Code = 0x0d01b300, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01040a00, Detail = "000000001c01a3018a005e01ff7f3f0000000004000a0000", Tail = "1c011c0100000400000000000000000000000000", Equip = "a91500003101aefcc75122220400000a", PpSeconds = 883, GrindPp = "0a0806050505050a0a0a", GrindAtp = "06050403020607070809" },
+            new ItemDetail { Code = 0x0d01b400, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01050a02, Detail = "000000005c0178058300cc01ff7f3f0000000004000a0000", Tail = "5c015c0100000400000000000000000000000000", Equip = "a91700009f0176fd721c22220300000a", PpSeconds = 882, GrindPp = "06050403030303060606", GrindAtp = "080705040308090a0b0c" },
+            new ItemDetail { Code = 0x0d01ae00, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01060303, Detail = "00000000ad009d006900dc00ff7f3f0000000002000a0000", Tail = "ad00ad0000000200000000000000000000000000", Equip = "210000004f01aefc721c222281002003", PpSeconds = 648, GrindPp = "0a0806050505050a0a0a", GrindAtp = "05040302020506060707" },
+            new ItemDetail { Code = 0x0d072a00, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01060a00, Detail = "0000000027014a018f005f01ff7f3f0000000004000a0000", Tail = "2701270100000400000000000000000000000000", Equip = "a91900004f01aefc721c222201000a0a", PpSeconds = 883, GrindPp = "07060404040404070707", GrindAtp = "03020201010303030404" },
+            new ItemDetail { Code = 0x0d01ba00, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01060b00, Detail = "000000002d015b018f006401ff7f3f0000000004000a0000", Tail = "2d012d0100000400000000000000000000000000", Equip = "a91900004f01aefc721c22220100000b", PpSeconds = 901, GrindPp = "07060404040404070707", GrindAtp = "03020201010303030404" },
+            new ItemDetail { Code = 0x0d01bb00, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01070b01, Detail = "000000006701cb0088006201ff7f3f0000000004000a0000", Tail = "6701670100000400000000000000000000000000", Equip = "a91b00003101aefc061b222201000c0b", PpSeconds = 901, GrindPp = "07060404040404070707", GrindAtp = "02010101000202020203" },
+            new ItemDetail { Code = 0x0d01c100, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01080103, Detail = "0000000068012401eb000201ff7f3f0000000003000a0000", Tail = "6801680100000300000000000000000000000000", Equip = "220000003b01aefc941e222281000001", PpSeconds = 810, GrindPp = "07060404040404070707", GrindAtp = "04030202010404050506" },
+            new ItemDetail { Code = 0x0d073d00, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01090103, Detail = "00000000c300e9019600e600ff7f3f0000010003000a0000", Tail = "c300c30000000300000000010000000000000000", Equip = "25000000450112fd2e18222281000001", PpSeconds = 660, GrindPp = "05040303030303050505", GrindAtp = "04040505050506060707" },
+            new ItemDetail { Code = 0x0d074400, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01090303, Detail = "000000008b00930175001b01ff7f3f0000010002000a0000", Tail = "8b008b0000000200000000010000000000000000", Equip = "27000000450112fd2e18222281002103", PpSeconds = 540, GrindPp = "07060404040404070707", GrindAtp = "060707080808090a0a0b" },
+            new ItemDetail { Code = 0x0d074600, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01090800, Detail = "00000000c90020029c004c01ff7f3f0000010003000a0000", Tail = "c900c90000000300000000010000000000000000", Equip = "a9030000450112fd2e18222201000008", PpSeconds = 718, GrindPp = "05040303030303050505", GrindAtp = "04040505050506060707" },
+            new ItemDetail { Code = 0x0d01ca00, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01090b00, Detail = "00000000d400780293006201ff7f3f0000010004000a0000", Tail = "d400d40000000400000000010000000000000000", Equip = "05000000450112fd2e1822228100000b", PpSeconds = 751, GrindPp = "05040303030303050505", GrindAtp = "04040505050506060707" },
+            new ItemDetail { Code = 0x0d01cd00, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x010a0b01, Detail = "00000000fa0077018a006201ff7f3f0000010004000a0000", Tail = "fa00fa0000000400000000010000000000000000", Equip = "a9050000310112fdc11622220100130b", PpSeconds = 751, GrindPp = "05040303030303050505", GrindAtp = "02030303030304040405" },
+            new ItemDetail { Code = 0x0d01d300, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x010b0a01, Detail = "00000000ea00710288005e01ff7f3f0000010004000a0000", Tail = "ea00ea0000000400000000010000000000000000", Equip = "a90b00004a014afc501a8e230100150a", PpSeconds = 736, GrindPp = "05040303030303050505", GrindAtp = "04050606060607070809" },
+            new ItemDetail { Code = 0x0d01d800, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x010e0201, Detail = "000000003901ef001e001800ff7f3f0000000101000a0000", Tail = "3901390100000100000001000000000000000000", Equip = "a91f0000280af4012202890801000002", PpSeconds = 290, GrindPp = "110d0a08080808111111", GrindAtp = "0c090808090a0d0e0f12" },
+            new ItemDetail { Code = 0x0d027600, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x010e0b00, Detail = "00000000dc01750362005a00ff7f3f0000000104000a0000", Tail = "dc01dc0100000400000001000000000000000000", Equip = "a91f0000be0af401220289080100420b", PpSeconds = 501, GrindPp = "0b0806050505050b0b0b", GrindAtp = "08060505060708090a0c" },
+            new ItemDetail { Code = 0x0d021f00, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x010f0b02, Detail = "000000000202b60052005a00ff7f3f0000000104000a0000", Tail = "0202020200000400000001000000000000000000", Equip = "0b000000fa05c80055151c078200450b", PpSeconds = 501, GrindPp = "0c0907060606060c0c0c", GrindAtp = "01000000000001010101" },
+            new ItemDetail { Code = 0x0d024f00, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01100a01, Detail = "000000002f02cd0388005900ff7f3f0000000104000a0000", Tail = "2f022f0200000400000001000000000000000000", Equip = "a92300006009f401d802fa040200470a", PpSeconds = 491, GrindPp = "0c0907060606060c0c0c", GrindAtp = "0b08070708090c0d0e10" },
+            new ItemDetail { Code = 0x0d026600, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01110103, Detail = "000000001b024a067f006300ff7f3f0000000104000a0000", Tail = "1b021b0200000400000001000000000000000000", Equip = "2b0000005e01c832ab6a8e2383000001", PpSeconds = 559, GrindPp = "120e0a09090909121212", GrindAtp = "14100e0e101216181a1e" },
+            new ItemDetail { Code = 0x0d02a900, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01120900, Detail = "00000000f901170570005800ff7f3f0000000104000a0000", Tail = "f901f90100000400000001000000000000000000", Equip = "a929000016082c0144041c0702004c09", PpSeconds = 480, GrindPp = "120e0a09090909121212", GrindAtp = "14100e0e101216181a1e" },
+            new ItemDetail { Code = 0x0d025900, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01130900, Detail = "000000002c01490199005900ff7f3f0000000104000a0000", Tail = "2c012c0100000400000001000000000000000000", Equip = "a92f0000f406c80044041c0701004f09", PpSeconds = 480, GrindPp = "0a0806050505050a0a0a", GrindAtp = "03020202020203030304" },
+            new ItemDetail { Code = 0x0d022900, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01130b00, Detail = "0000000039016c0199005b00ff7f3f0000000104000a0000", Tail = "3901390100000400000001000000000000000000", Equip = "a92f0000f406c80044041c070100510b", PpSeconds = 501, GrindPp = "0a0806050505050a0a0a", GrindAtp = "03020202020203030304" },
+            new ItemDetail { Code = 0x0d022b00, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01140a00, Detail = "00000000e900370160005b00ff7f3f0000020104000a0000", Tail = "e900e90000000400000001020000000000000000", Equip = "a9090000f406c800d80289080100530a", PpSeconds = 90, GrindPp = "05040302020202050505", GrindAtp = "01010101020203040505" },
+            new ItemDetail { Code = 0x0d023600, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01150902, Detail = "00000000e600790154005800ff7f3f0000020104000a0000", Tail = "e600e60000000400000001020000000000000000", Equip = "a92700000005c8008e03890801005509", PpSeconds = 90, GrindPp = "05040302020202050505", GrindAtp = "01010101020203040505" },
+            new ItemDetail { Code = 0x0d026b00, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01150a02, Detail = "00000000eb008c0154005a00ff7f3f0000020104000a0000", Tail = "eb00eb0000000400000001020000000000000000", Equip = "a92700000005c8008e0389080100560a", PpSeconds = 90, GrindPp = "05040302020202050505", GrindAtp = "01010101020203040505" },
+            new ItemDetail { Code = 0x0d026c00, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01160a01, Detail = "000000000301fb004a004c00ff7f3f0000020104000a0000", Tail = "0301030100000400000001020000000000000000", Equip = "a92b0000a406f401e41889080200000a", PpSeconds = 90, GrindPp = "05040302020202050505", GrindAtp = "01010101020203040505" },
+            new ItemDetail { Code = 0x0d027200, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01170302, Detail = "00000000a600210016002700ff7f3f0000020202000a0000", Tail = "a600a60000000200000002020000000000000000", Equip = "a9210000d403c8002202890801000003", PpSeconds = 85, GrindPp = "08060404040404080808", GrindAtp = "00000000000001010101" },
+            new ItemDetail { Code = 0x0d029500, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01180003, Detail = "00000000a901900000002000ff7f3f0000000301000a0000", Tail = "a901a90100000100000003000000000000000000", Equip = "ffffffff000000000000000000000000", PpSeconds = 435, GrindPp = "130f0b09090909131313", GrindAtp = "0a08070708090b0c0d0f" },
+            new ItemDetail { Code = 0x0d033a00, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01180103, Detail = "00000000e002e7020000d600ff7f3f0000000304000a0000", Tail = "e002e00200000400000003000000000000000000", Equip = "ffffffff000000000000000000000001", PpSeconds = 720, GrindPp = "0d0a07060606060d0d0d", GrindAtp = "0a08070708090b0c0d0f" },
+            new ItemDetail { Code = 0x0d033b00, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x01190503, Detail = "000000004d0106020000af00ff7f3f0000010303000a0000", Tail = "4d014d0100000300000003010000000000000000", Equip = "ffffffff000000000000000000000005", PpSeconds = 431, GrindPp = "07050403030303070707", GrindAtp = "04050505050505050608" },
+            new ItemDetail { Code = 0x0d033800, Detail = "000000000000000000000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x03030100, Detail = "00000000006300001e000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x03030300, Detail = "00000000006300001e000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x03030400, Detail = "00000000006300001e000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x03030500, Detail = "00000000006300001e000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x03030600, Detail = "00000000006300001e000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x03030700, Detail = "00000000006300001e000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x03030800, Detail = "00000000006300001e000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x03030900, Detail = "00000000006300001e000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x03030a00, Detail = "00000000006300001e000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x03030e00, Detail = "000000000063000046000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x03031100, Detail = "00000000006300001e000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x03031200, Detail = "00000000006300001e000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x03031300, Detail = "00000000006300001e000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x03031400, Detail = "00000000006300001e000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x03031500, Detail = "00000000006300001e000000000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x03031800, Detail = "00000000006300000f000010000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x03031e00, Detail = "0000000000630000fbff0010000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x03031f00, Detail = "0000000000630000fbff0010000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x03032000, Detail = "0000000000630000ceff0010000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x03032100, Detail = "0000000000630000ceff0010000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x03032200, Detail = "0000000000630000b0ff0010000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x03032300, Detail = "0000000000630000b0ff0010000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x03032400, Detail = "00000000006300009dff0010000000000000000000000000", Tail = "6300000000000000000000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x03032500, Detail = "000000000063000000000101000000000000000000000000", Tail = "6300000000000000030000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x03032600, Detail = "000000000063000000000201000000000000000000000000", Tail = "6300000000000000030000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x03032700, Detail = "000000000063000000000301000000000000000000000000", Tail = "6300000000000000030000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x03032800, Detail = "000000000063000000000401000000000000000000000000", Tail = "6300000000000000030000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x03032900, Detail = "000000000063000000000501000000000000000000000000", Tail = "6300000000000000030000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x03032a00, Detail = "000000000063000000000601000000000000000000000000", Tail = "6300000000000000030000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x03032b00, Detail = "000000000063000000000701000000000000000000000000", Tail = "6300000000000000030000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x03032c00, Detail = "000000000063000000000801000000000000000000000000", Tail = "6300000000000000030000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
+            new ItemDetail { Code = 0x03032d00, Detail = "000000000063000000000901000000000000000000000000", Tail = "6300000000000000030000000000000000000000", Equip = "00000000000000000000000000000000", PpSeconds = 0, GrindPp = "00000000000000000000", GrindAtp = "00000000000000000000" },
         };
         public const string ClassRules = "aoti";      // weapon_ranks.json class_rules: aoti or beta
         public static readonly int[][] BetaWeaponRanks =
@@ -9236,6 +9919,7 @@ namespace PsuServer.Generated
             new[] { 4, 0, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
             new[] { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 0, 0, 4, 4, 0, 0, 0, 0, 0, 0 },
             new[] { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4 },
+            new[] { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
         };
         public static readonly int[][] AotiWeaponRanks =
         {
@@ -9254,6 +9938,7 @@ namespace PsuServer.Generated
             new[] { 4, 0, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
             new[] { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 0, 0, 4, 4, 0, 0, 0, 0, 0, 0 },
             new[] { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4 },
+            new[] { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
         };
         public static readonly int[][] WeaponRanks = AotiWeaponRanks;
         // race * 2 + sex, then level - 1: { exp, hp, 8 stats }
@@ -9460,6 +10145,106 @@ namespace PsuServer.Generated
                 new[] { 74132060, 2855, 880, 247, 543, 445, 20, 100, 880, 250 },
                 new[] { 78415384, 2865, 883, 248, 546, 447, 20, 110, 883, 251 },
                 new[] { 83227800, 2875, 886, 249, 549, 449, 20, 100, 886, 252 },
+                new[] { 88125723, 2885, 889, 250, 552, 451, 20, 100, 889, 253 },
+                new[] { 93109153, 2895, 892, 251, 555, 453, 20, 100, 892, 254 },
+                new[] { 98178090, 2905, 895, 252, 558, 455, 20, 100, 895, 255 },
+                new[] { 103332534, 2915, 898, 253, 561, 457, 20, 100, 898, 256 },
+                new[] { 108572485, 2925, 901, 254, 564, 459, 20, 100, 901, 257 },
+                new[] { 113897943, 2935, 904, 255, 567, 461, 20, 100, 904, 258 },
+                new[] { 119308908, 2945, 907, 256, 570, 463, 20, 100, 907, 259 },
+                new[] { 124805380, 2955, 910, 257, 573, 465, 20, 100, 910, 260 },
+                new[] { 130387359, 2965, 913, 258, 576, 467, 20, 100, 913, 261 },
+                new[] { 136054845, 2975, 916, 259, 579, 469, 20, 100, 916, 262 },
+                new[] { 141807838, 2985, 919, 260, 582, 471, 20, 100, 919, 263 },
+                new[] { 147646338, 2995, 922, 261, 585, 473, 20, 100, 922, 264 },
+                new[] { 153570345, 3005, 925, 262, 588, 475, 20, 100, 925, 265 },
+                new[] { 159579859, 3015, 928, 263, 591, 477, 20, 100, 928, 266 },
+                new[] { 165674880, 3025, 931, 264, 594, 479, 20, 100, 931, 267 },
+                new[] { 171855408, 3035, 934, 265, 597, 481, 20, 100, 934, 268 },
+                new[] { 178121443, 3045, 937, 266, 600, 483, 20, 100, 937, 269 },
+                new[] { 184472985, 3055, 940, 267, 603, 485, 20, 100, 940, 270 },
+                new[] { 190910034, 3065, 943, 268, 606, 487, 20, 100, 943, 271 },
+                new[] { 197432590, 3075, 946, 269, 609, 489, 20, 100, 946, 272 },
+                new[] { 204040653, 3085, 949, 270, 612, 491, 20, 100, 949, 273 },
+                new[] { 210734223, 3095, 952, 271, 615, 493, 20, 100, 952, 274 },
+                new[] { 217513300, 3105, 955, 272, 618, 495, 20, 100, 955, 275 },
+                new[] { 224377884, 3115, 958, 273, 621, 497, 20, 100, 958, 276 },
+                new[] { 231327975, 3125, 961, 274, 624, 499, 20, 100, 961, 277 },
+                new[] { 238363573, 3135, 964, 275, 627, 501, 20, 100, 964, 278 },
+                new[] { 245484678, 3145, 967, 276, 630, 503, 20, 100, 967, 279 },
+                new[] { 252691290, 3155, 970, 277, 633, 505, 20, 100, 970, 280 },
+                new[] { 259983409, 3165, 973, 278, 636, 507, 20, 100, 973, 281 },
+                new[] { 267361035, 3175, 976, 279, 639, 509, 20, 100, 976, 282 },
+                new[] { 274824168, 3185, 979, 280, 642, 511, 20, 100, 979, 283 },
+                new[] { 282372808, 3195, 982, 281, 645, 513, 20, 100, 982, 284 },
+                new[] { 290006955, 3205, 985, 282, 648, 515, 20, 100, 985, 285 },
+                new[] { 297726609, 3215, 988, 283, 651, 517, 20, 100, 988, 286 },
+                new[] { 305531770, 3225, 991, 284, 654, 519, 20, 100, 991, 287 },
+                new[] { 313422438, 3235, 994, 285, 657, 521, 20, 100, 994, 288 },
+                new[] { 321398613, 3245, 997, 286, 660, 523, 20, 100, 997, 289 },
+                new[] { 329460295, 3255, 1000, 287, 663, 525, 20, 100, 1000, 290 },
+                new[] { 337607484, 3265, 1003, 288, 666, 527, 20, 100, 1003, 291 },
+                new[] { 345840180, 3275, 1006, 289, 669, 529, 20, 100, 1006, 292 },
+                new[] { 354158383, 3285, 1009, 290, 672, 531, 20, 100, 1009, 293 },
+                new[] { 362562093, 3295, 1012, 291, 675, 533, 20, 100, 1012, 294 },
+                new[] { 371051310, 3305, 1015, 292, 678, 535, 20, 100, 1015, 295 },
+                new[] { 379626034, 3315, 1018, 293, 681, 537, 20, 100, 1018, 296 },
+                new[] { 388286265, 3325, 1021, 294, 684, 539, 20, 100, 1021, 297 },
+                new[] { 397032003, 3335, 1024, 295, 687, 541, 20, 100, 1024, 298 },
+                new[] { 405863248, 3345, 1027, 296, 690, 543, 20, 100, 1027, 299 },
+                new[] { 414780000, 3355, 1030, 297, 693, 545, 20, 100, 1030, 300 },
+                new[] { 423782259, 3365, 1033, 298, 696, 547, 20, 100, 1033, 301 },
+                new[] { 432870025, 3375, 1036, 299, 699, 549, 20, 100, 1036, 302 },
+                new[] { 442043298, 3385, 1039, 300, 702, 551, 20, 100, 1039, 303 },
+                new[] { 451302078, 3395, 1042, 301, 705, 553, 20, 100, 1042, 304 },
+                new[] { 460646365, 3405, 1045, 302, 708, 555, 20, 100, 1045, 305 },
+                new[] { 470076159, 3415, 1048, 303, 711, 557, 20, 100, 1048, 306 },
+                new[] { 479591460, 3425, 1051, 304, 714, 559, 20, 100, 1051, 307 },
+                new[] { 489192268, 3435, 1054, 305, 717, 561, 20, 100, 1054, 308 },
+                new[] { 498878583, 3445, 1057, 306, 720, 563, 20, 100, 1057, 309 },
+                new[] { 508650405, 3455, 1060, 307, 723, 565, 20, 100, 1060, 310 },
+                new[] { 518507734, 3465, 1063, 308, 726, 567, 20, 100, 1063, 311 },
+                new[] { 528450570, 3475, 1066, 309, 729, 569, 20, 100, 1066, 312 },
+                new[] { 538478913, 3485, 1069, 310, 732, 571, 20, 100, 1069, 313 },
+                new[] { 548592763, 3495, 1072, 311, 735, 573, 20, 100, 1072, 314 },
+                new[] { 558792120, 3505, 1075, 312, 738, 575, 20, 100, 1075, 315 },
+                new[] { 569076984, 3515, 1078, 313, 741, 577, 20, 100, 1078, 316 },
+                new[] { 579447355, 3525, 1081, 314, 744, 579, 20, 100, 1081, 317 },
+                new[] { 589903233, 3535, 1084, 315, 747, 581, 20, 100, 1084, 318 },
+                new[] { 600444618, 3545, 1087, 316, 750, 583, 20, 100, 1087, 319 },
+                new[] { 611071510, 3555, 1090, 317, 753, 585, 20, 100, 1090, 320 },
+                new[] { 621783909, 3565, 1093, 318, 756, 587, 20, 100, 1093, 321 },
+                new[] { 632581815, 3575, 1096, 319, 759, 589, 20, 100, 1096, 322 },
+                new[] { 643465228, 3585, 1099, 320, 762, 591, 20, 100, 1099, 323 },
+                new[] { 654434148, 3595, 1102, 321, 765, 593, 20, 100, 1102, 324 },
+                new[] { 665488575, 3605, 1105, 322, 768, 595, 20, 100, 1105, 325 },
+                new[] { 676628509, 3615, 1108, 323, 771, 597, 20, 100, 1108, 326 },
+                new[] { 687853950, 3625, 1111, 324, 774, 599, 20, 100, 1111, 327 },
+                new[] { 699164898, 3635, 1114, 325, 777, 601, 20, 100, 1114, 328 },
+                new[] { 710561353, 3645, 1117, 326, 780, 603, 20, 100, 1117, 329 },
+                new[] { 722043315, 3655, 1120, 327, 783, 605, 20, 100, 1120, 330 },
+                new[] { 733610784, 3665, 1123, 328, 786, 607, 20, 100, 1123, 331 },
+                new[] { 745263760, 3675, 1126, 329, 789, 609, 20, 100, 1126, 332 },
+                new[] { 757002243, 3685, 1129, 330, 792, 611, 20, 100, 1129, 333 },
+                new[] { 768826233, 3695, 1132, 331, 795, 613, 20, 100, 1132, 334 },
+                new[] { 780735730, 3705, 1135, 332, 798, 615, 20, 100, 1135, 335 },
+                new[] { 792730734, 3715, 1138, 333, 801, 617, 20, 100, 1138, 336 },
+                new[] { 804811245, 3725, 1141, 334, 804, 619, 20, 100, 1141, 337 },
+                new[] { 816977263, 3735, 1144, 335, 807, 621, 20, 100, 1144, 338 },
+                new[] { 829228788, 3745, 1147, 336, 810, 623, 20, 100, 1147, 339 },
+                new[] { 841565820, 3755, 1150, 337, 813, 625, 20, 100, 1150, 340 },
+                new[] { 853988359, 3765, 1153, 338, 816, 627, 20, 100, 1153, 341 },
+                new[] { 866496405, 3775, 1156, 339, 819, 629, 20, 100, 1156, 342 },
+                new[] { 879089958, 3785, 1159, 340, 822, 631, 20, 100, 1159, 343 },
+                new[] { 891769018, 3795, 1162, 341, 825, 633, 20, 100, 1162, 344 },
+                new[] { 904533585, 3805, 1165, 342, 828, 635, 20, 100, 1165, 345 },
+                new[] { 917383659, 3815, 1168, 343, 831, 637, 20, 100, 1168, 346 },
+                new[] { 930319240, 3825, 1171, 344, 834, 639, 20, 100, 1171, 347 },
+                new[] { 943340328, 3835, 1174, 345, 837, 641, 20, 100, 1174, 348 },
+                new[] { 956446923, 3845, 1177, 346, 840, 643, 20, 100, 1177, 349 },
+                new[] { 969639025, 3855, 1180, 347, 843, 645, 20, 100, 1180, 350 },
+                new[] { 982916634, 3865, 1183, 348, 846, 647, 20, 100, 1183, 351 },
+                new[] { 996279750, 3875, 1186, 349, 849, 649, 20, 100, 1186, 352 },
             },
             new[] {
                 new[] { 0, 112, 35, 9, 20, 20, 20, 100, 35, 9 },
@@ -9662,6 +10447,106 @@ namespace PsuServer.Generated
                 new[] { 74132060, 2855, 880, 247, 543, 445, 20, 100, 880, 250 },
                 new[] { 78415384, 2865, 883, 248, 546, 447, 20, 110, 883, 251 },
                 new[] { 83227800, 2875, 886, 249, 549, 449, 20, 100, 886, 252 },
+                new[] { 88125723, 2885, 889, 250, 552, 451, 20, 100, 889, 253 },
+                new[] { 93109153, 2895, 892, 251, 555, 453, 20, 100, 892, 254 },
+                new[] { 98178090, 2905, 895, 252, 558, 455, 20, 100, 895, 255 },
+                new[] { 103332534, 2915, 898, 253, 561, 457, 20, 100, 898, 256 },
+                new[] { 108572485, 2925, 901, 254, 564, 459, 20, 100, 901, 257 },
+                new[] { 113897943, 2935, 904, 255, 567, 461, 20, 100, 904, 258 },
+                new[] { 119308908, 2945, 907, 256, 570, 463, 20, 100, 907, 259 },
+                new[] { 124805380, 2955, 910, 257, 573, 465, 20, 100, 910, 260 },
+                new[] { 130387359, 2965, 913, 258, 576, 467, 20, 100, 913, 261 },
+                new[] { 136054845, 2975, 916, 259, 579, 469, 20, 100, 916, 262 },
+                new[] { 141807838, 2985, 919, 260, 582, 471, 20, 100, 919, 263 },
+                new[] { 147646338, 2995, 922, 261, 585, 473, 20, 100, 922, 264 },
+                new[] { 153570345, 3005, 925, 262, 588, 475, 20, 100, 925, 265 },
+                new[] { 159579859, 3015, 928, 263, 591, 477, 20, 100, 928, 266 },
+                new[] { 165674880, 3025, 931, 264, 594, 479, 20, 100, 931, 267 },
+                new[] { 171855408, 3035, 934, 265, 597, 481, 20, 100, 934, 268 },
+                new[] { 178121443, 3045, 937, 266, 600, 483, 20, 100, 937, 269 },
+                new[] { 184472985, 3055, 940, 267, 603, 485, 20, 100, 940, 270 },
+                new[] { 190910034, 3065, 943, 268, 606, 487, 20, 100, 943, 271 },
+                new[] { 197432590, 3075, 946, 269, 609, 489, 20, 100, 946, 272 },
+                new[] { 204040653, 3085, 949, 270, 612, 491, 20, 100, 949, 273 },
+                new[] { 210734223, 3095, 952, 271, 615, 493, 20, 100, 952, 274 },
+                new[] { 217513300, 3105, 955, 272, 618, 495, 20, 100, 955, 275 },
+                new[] { 224377884, 3115, 958, 273, 621, 497, 20, 100, 958, 276 },
+                new[] { 231327975, 3125, 961, 274, 624, 499, 20, 100, 961, 277 },
+                new[] { 238363573, 3135, 964, 275, 627, 501, 20, 100, 964, 278 },
+                new[] { 245484678, 3145, 967, 276, 630, 503, 20, 100, 967, 279 },
+                new[] { 252691290, 3155, 970, 277, 633, 505, 20, 100, 970, 280 },
+                new[] { 259983409, 3165, 973, 278, 636, 507, 20, 100, 973, 281 },
+                new[] { 267361035, 3175, 976, 279, 639, 509, 20, 100, 976, 282 },
+                new[] { 274824168, 3185, 979, 280, 642, 511, 20, 100, 979, 283 },
+                new[] { 282372808, 3195, 982, 281, 645, 513, 20, 100, 982, 284 },
+                new[] { 290006955, 3205, 985, 282, 648, 515, 20, 100, 985, 285 },
+                new[] { 297726609, 3215, 988, 283, 651, 517, 20, 100, 988, 286 },
+                new[] { 305531770, 3225, 991, 284, 654, 519, 20, 100, 991, 287 },
+                new[] { 313422438, 3235, 994, 285, 657, 521, 20, 100, 994, 288 },
+                new[] { 321398613, 3245, 997, 286, 660, 523, 20, 100, 997, 289 },
+                new[] { 329460295, 3255, 1000, 287, 663, 525, 20, 100, 1000, 290 },
+                new[] { 337607484, 3265, 1003, 288, 666, 527, 20, 100, 1003, 291 },
+                new[] { 345840180, 3275, 1006, 289, 669, 529, 20, 100, 1006, 292 },
+                new[] { 354158383, 3285, 1009, 290, 672, 531, 20, 100, 1009, 293 },
+                new[] { 362562093, 3295, 1012, 291, 675, 533, 20, 100, 1012, 294 },
+                new[] { 371051310, 3305, 1015, 292, 678, 535, 20, 100, 1015, 295 },
+                new[] { 379626034, 3315, 1018, 293, 681, 537, 20, 100, 1018, 296 },
+                new[] { 388286265, 3325, 1021, 294, 684, 539, 20, 100, 1021, 297 },
+                new[] { 397032003, 3335, 1024, 295, 687, 541, 20, 100, 1024, 298 },
+                new[] { 405863248, 3345, 1027, 296, 690, 543, 20, 100, 1027, 299 },
+                new[] { 414780000, 3355, 1030, 297, 693, 545, 20, 100, 1030, 300 },
+                new[] { 423782259, 3365, 1033, 298, 696, 547, 20, 100, 1033, 301 },
+                new[] { 432870025, 3375, 1036, 299, 699, 549, 20, 100, 1036, 302 },
+                new[] { 442043298, 3385, 1039, 300, 702, 551, 20, 100, 1039, 303 },
+                new[] { 451302078, 3395, 1042, 301, 705, 553, 20, 100, 1042, 304 },
+                new[] { 460646365, 3405, 1045, 302, 708, 555, 20, 100, 1045, 305 },
+                new[] { 470076159, 3415, 1048, 303, 711, 557, 20, 100, 1048, 306 },
+                new[] { 479591460, 3425, 1051, 304, 714, 559, 20, 100, 1051, 307 },
+                new[] { 489192268, 3435, 1054, 305, 717, 561, 20, 100, 1054, 308 },
+                new[] { 498878583, 3445, 1057, 306, 720, 563, 20, 100, 1057, 309 },
+                new[] { 508650405, 3455, 1060, 307, 723, 565, 20, 100, 1060, 310 },
+                new[] { 518507734, 3465, 1063, 308, 726, 567, 20, 100, 1063, 311 },
+                new[] { 528450570, 3475, 1066, 309, 729, 569, 20, 100, 1066, 312 },
+                new[] { 538478913, 3485, 1069, 310, 732, 571, 20, 100, 1069, 313 },
+                new[] { 548592763, 3495, 1072, 311, 735, 573, 20, 100, 1072, 314 },
+                new[] { 558792120, 3505, 1075, 312, 738, 575, 20, 100, 1075, 315 },
+                new[] { 569076984, 3515, 1078, 313, 741, 577, 20, 100, 1078, 316 },
+                new[] { 579447355, 3525, 1081, 314, 744, 579, 20, 100, 1081, 317 },
+                new[] { 589903233, 3535, 1084, 315, 747, 581, 20, 100, 1084, 318 },
+                new[] { 600444618, 3545, 1087, 316, 750, 583, 20, 100, 1087, 319 },
+                new[] { 611071510, 3555, 1090, 317, 753, 585, 20, 100, 1090, 320 },
+                new[] { 621783909, 3565, 1093, 318, 756, 587, 20, 100, 1093, 321 },
+                new[] { 632581815, 3575, 1096, 319, 759, 589, 20, 100, 1096, 322 },
+                new[] { 643465228, 3585, 1099, 320, 762, 591, 20, 100, 1099, 323 },
+                new[] { 654434148, 3595, 1102, 321, 765, 593, 20, 100, 1102, 324 },
+                new[] { 665488575, 3605, 1105, 322, 768, 595, 20, 100, 1105, 325 },
+                new[] { 676628509, 3615, 1108, 323, 771, 597, 20, 100, 1108, 326 },
+                new[] { 687853950, 3625, 1111, 324, 774, 599, 20, 100, 1111, 327 },
+                new[] { 699164898, 3635, 1114, 325, 777, 601, 20, 100, 1114, 328 },
+                new[] { 710561353, 3645, 1117, 326, 780, 603, 20, 100, 1117, 329 },
+                new[] { 722043315, 3655, 1120, 327, 783, 605, 20, 100, 1120, 330 },
+                new[] { 733610784, 3665, 1123, 328, 786, 607, 20, 100, 1123, 331 },
+                new[] { 745263760, 3675, 1126, 329, 789, 609, 20, 100, 1126, 332 },
+                new[] { 757002243, 3685, 1129, 330, 792, 611, 20, 100, 1129, 333 },
+                new[] { 768826233, 3695, 1132, 331, 795, 613, 20, 100, 1132, 334 },
+                new[] { 780735730, 3705, 1135, 332, 798, 615, 20, 100, 1135, 335 },
+                new[] { 792730734, 3715, 1138, 333, 801, 617, 20, 100, 1138, 336 },
+                new[] { 804811245, 3725, 1141, 334, 804, 619, 20, 100, 1141, 337 },
+                new[] { 816977263, 3735, 1144, 335, 807, 621, 20, 100, 1144, 338 },
+                new[] { 829228788, 3745, 1147, 336, 810, 623, 20, 100, 1147, 339 },
+                new[] { 841565820, 3755, 1150, 337, 813, 625, 20, 100, 1150, 340 },
+                new[] { 853988359, 3765, 1153, 338, 816, 627, 20, 100, 1153, 341 },
+                new[] { 866496405, 3775, 1156, 339, 819, 629, 20, 100, 1156, 342 },
+                new[] { 879089958, 3785, 1159, 340, 822, 631, 20, 100, 1159, 343 },
+                new[] { 891769018, 3795, 1162, 341, 825, 633, 20, 100, 1162, 344 },
+                new[] { 904533585, 3805, 1165, 342, 828, 635, 20, 100, 1165, 345 },
+                new[] { 917383659, 3815, 1168, 343, 831, 637, 20, 100, 1168, 346 },
+                new[] { 930319240, 3825, 1171, 344, 834, 639, 20, 100, 1171, 347 },
+                new[] { 943340328, 3835, 1174, 345, 837, 641, 20, 100, 1174, 348 },
+                new[] { 956446923, 3845, 1177, 346, 840, 643, 20, 100, 1177, 349 },
+                new[] { 969639025, 3855, 1180, 347, 843, 645, 20, 100, 1180, 350 },
+                new[] { 982916634, 3865, 1183, 348, 846, 647, 20, 100, 1183, 351 },
+                new[] { 996279750, 3875, 1186, 349, 849, 649, 20, 100, 1186, 352 },
             },
             new[] {
                 new[] { 0, 98, 32, 7, 20, 20, 20, 100, 52, 14 },
@@ -9864,6 +10749,106 @@ namespace PsuServer.Generated
                 new[] { 74132060, 2522, 762, 215, 707, 543, 20, 100, 1369, 331 },
                 new[] { 78415384, 2531, 765, 216, 711, 546, 20, 110, 1374, 332 },
                 new[] { 83227800, 2540, 768, 217, 715, 549, 20, 100, 1379, 333 },
+                new[] { 88125723, 2549, 771, 218, 718, 552, 20, 100, 1384, 334 },
+                new[] { 93109153, 2558, 774, 219, 721, 555, 20, 100, 1389, 335 },
+                new[] { 98178090, 2567, 777, 220, 724, 558, 20, 100, 1394, 336 },
+                new[] { 103332534, 2576, 780, 221, 727, 561, 20, 100, 1399, 337 },
+                new[] { 108572485, 2585, 783, 222, 730, 564, 20, 100, 1404, 338 },
+                new[] { 113897943, 2594, 786, 223, 733, 567, 20, 100, 1409, 339 },
+                new[] { 119308908, 2603, 789, 224, 736, 570, 20, 100, 1414, 340 },
+                new[] { 124805380, 2612, 792, 225, 739, 573, 20, 100, 1419, 341 },
+                new[] { 130387359, 2621, 795, 226, 742, 576, 20, 100, 1424, 342 },
+                new[] { 136054845, 2630, 798, 227, 745, 579, 20, 100, 1429, 343 },
+                new[] { 141807838, 2639, 801, 228, 748, 582, 20, 100, 1434, 344 },
+                new[] { 147646338, 2648, 804, 229, 751, 585, 20, 100, 1439, 345 },
+                new[] { 153570345, 2657, 807, 230, 754, 588, 20, 100, 1444, 346 },
+                new[] { 159579859, 2666, 810, 231, 757, 591, 20, 100, 1449, 347 },
+                new[] { 165674880, 2675, 813, 232, 760, 594, 20, 100, 1454, 348 },
+                new[] { 171855408, 2684, 816, 233, 763, 597, 20, 100, 1459, 349 },
+                new[] { 178121443, 2693, 819, 234, 766, 600, 20, 100, 1464, 350 },
+                new[] { 184472985, 2702, 822, 235, 769, 603, 20, 100, 1469, 351 },
+                new[] { 190910034, 2711, 825, 236, 772, 606, 20, 100, 1474, 352 },
+                new[] { 197432590, 2720, 828, 237, 775, 609, 20, 100, 1479, 353 },
+                new[] { 204040653, 2729, 831, 238, 778, 612, 20, 100, 1484, 354 },
+                new[] { 210734223, 2738, 834, 239, 781, 615, 20, 100, 1489, 355 },
+                new[] { 217513300, 2747, 837, 240, 784, 618, 20, 100, 1494, 356 },
+                new[] { 224377884, 2756, 840, 241, 787, 621, 20, 100, 1499, 357 },
+                new[] { 231327975, 2765, 843, 242, 790, 624, 20, 100, 1504, 358 },
+                new[] { 238363573, 2774, 846, 243, 793, 627, 20, 100, 1509, 359 },
+                new[] { 245484678, 2783, 849, 244, 796, 630, 20, 100, 1514, 360 },
+                new[] { 252691290, 2792, 852, 245, 799, 633, 20, 100, 1519, 361 },
+                new[] { 259983409, 2801, 855, 246, 802, 636, 20, 100, 1524, 362 },
+                new[] { 267361035, 2810, 858, 247, 805, 639, 20, 100, 1529, 363 },
+                new[] { 274824168, 2819, 861, 248, 808, 642, 20, 100, 1534, 364 },
+                new[] { 282372808, 2828, 864, 249, 811, 645, 20, 100, 1539, 365 },
+                new[] { 290006955, 2837, 867, 250, 814, 648, 20, 100, 1544, 366 },
+                new[] { 297726609, 2846, 870, 251, 817, 651, 20, 100, 1549, 367 },
+                new[] { 305531770, 2855, 873, 252, 820, 654, 20, 100, 1554, 368 },
+                new[] { 313422438, 2864, 876, 253, 823, 657, 20, 100, 1559, 369 },
+                new[] { 321398613, 2873, 879, 254, 826, 660, 20, 100, 1564, 370 },
+                new[] { 329460295, 2882, 882, 255, 829, 663, 20, 100, 1569, 371 },
+                new[] { 337607484, 2891, 885, 256, 832, 666, 20, 100, 1574, 372 },
+                new[] { 345840180, 2900, 888, 257, 835, 669, 20, 100, 1579, 373 },
+                new[] { 354158383, 2909, 891, 258, 838, 672, 20, 100, 1584, 374 },
+                new[] { 362562093, 2918, 894, 259, 841, 675, 20, 100, 1589, 375 },
+                new[] { 371051310, 2927, 897, 260, 844, 678, 20, 100, 1594, 376 },
+                new[] { 379626034, 2936, 900, 261, 847, 681, 20, 100, 1599, 377 },
+                new[] { 388286265, 2945, 903, 262, 850, 684, 20, 100, 1604, 378 },
+                new[] { 397032003, 2954, 906, 263, 853, 687, 20, 100, 1609, 379 },
+                new[] { 405863248, 2963, 909, 264, 856, 690, 20, 100, 1614, 380 },
+                new[] { 414780000, 2972, 912, 265, 859, 693, 20, 100, 1619, 381 },
+                new[] { 423782259, 2981, 915, 266, 862, 696, 20, 100, 1624, 382 },
+                new[] { 432870025, 2990, 918, 267, 865, 699, 20, 100, 1629, 383 },
+                new[] { 442043298, 2999, 921, 268, 868, 702, 20, 100, 1634, 384 },
+                new[] { 451302078, 3008, 924, 269, 871, 705, 20, 100, 1639, 385 },
+                new[] { 460646365, 3017, 927, 270, 874, 708, 20, 100, 1644, 386 },
+                new[] { 470076159, 3026, 930, 271, 877, 711, 20, 100, 1649, 387 },
+                new[] { 479591460, 3035, 933, 272, 880, 714, 20, 100, 1654, 388 },
+                new[] { 489192268, 3044, 936, 273, 883, 717, 20, 100, 1659, 389 },
+                new[] { 498878583, 3053, 939, 274, 886, 720, 20, 100, 1664, 390 },
+                new[] { 508650405, 3062, 942, 275, 889, 723, 20, 100, 1669, 391 },
+                new[] { 518507734, 3071, 945, 276, 892, 726, 20, 100, 1674, 392 },
+                new[] { 528450570, 3080, 948, 277, 895, 729, 20, 100, 1679, 393 },
+                new[] { 538478913, 3089, 951, 278, 898, 732, 20, 100, 1684, 394 },
+                new[] { 548592763, 3098, 954, 279, 901, 735, 20, 100, 1689, 395 },
+                new[] { 558792120, 3107, 957, 280, 904, 738, 20, 100, 1694, 396 },
+                new[] { 569076984, 3116, 960, 281, 907, 741, 20, 100, 1699, 397 },
+                new[] { 579447355, 3125, 963, 282, 910, 744, 20, 100, 1704, 398 },
+                new[] { 589903233, 3134, 966, 283, 913, 747, 20, 100, 1709, 399 },
+                new[] { 600444618, 3143, 969, 284, 916, 750, 20, 100, 1714, 400 },
+                new[] { 611071510, 3152, 972, 285, 919, 753, 20, 100, 1719, 401 },
+                new[] { 621783909, 3161, 975, 286, 922, 756, 20, 100, 1724, 402 },
+                new[] { 632581815, 3170, 978, 287, 925, 759, 20, 100, 1729, 403 },
+                new[] { 643465228, 3179, 981, 288, 928, 762, 20, 100, 1734, 404 },
+                new[] { 654434148, 3188, 984, 289, 931, 765, 20, 100, 1739, 405 },
+                new[] { 665488575, 3197, 987, 290, 934, 768, 20, 100, 1744, 406 },
+                new[] { 676628509, 3206, 990, 291, 937, 771, 20, 100, 1749, 407 },
+                new[] { 687853950, 3215, 993, 292, 940, 774, 20, 100, 1754, 408 },
+                new[] { 699164898, 3224, 996, 293, 943, 777, 20, 100, 1759, 409 },
+                new[] { 710561353, 3233, 999, 294, 946, 780, 20, 100, 1764, 410 },
+                new[] { 722043315, 3242, 1002, 295, 949, 783, 20, 100, 1769, 411 },
+                new[] { 733610784, 3251, 1005, 296, 952, 786, 20, 100, 1774, 412 },
+                new[] { 745263760, 3260, 1008, 297, 955, 789, 20, 100, 1779, 413 },
+                new[] { 757002243, 3269, 1011, 298, 958, 792, 20, 100, 1784, 414 },
+                new[] { 768826233, 3278, 1014, 299, 961, 795, 20, 100, 1789, 415 },
+                new[] { 780735730, 3287, 1017, 300, 964, 798, 20, 100, 1794, 416 },
+                new[] { 792730734, 3296, 1020, 301, 967, 801, 20, 100, 1799, 417 },
+                new[] { 804811245, 3305, 1023, 302, 970, 804, 20, 100, 1804, 418 },
+                new[] { 816977263, 3314, 1026, 303, 973, 807, 20, 100, 1809, 419 },
+                new[] { 829228788, 3323, 1029, 304, 976, 810, 20, 100, 1814, 420 },
+                new[] { 841565820, 3332, 1032, 305, 979, 813, 20, 100, 1819, 421 },
+                new[] { 853988359, 3341, 1035, 306, 982, 816, 20, 100, 1824, 422 },
+                new[] { 866496405, 3350, 1038, 307, 985, 819, 20, 100, 1829, 423 },
+                new[] { 879089958, 3359, 1041, 308, 988, 822, 20, 100, 1834, 424 },
+                new[] { 891769018, 3368, 1044, 309, 991, 825, 20, 100, 1839, 425 },
+                new[] { 904533585, 3377, 1047, 310, 994, 828, 20, 100, 1844, 426 },
+                new[] { 917383659, 3386, 1050, 311, 997, 831, 20, 100, 1849, 427 },
+                new[] { 930319240, 3395, 1053, 312, 1000, 834, 20, 100, 1854, 428 },
+                new[] { 943340328, 3404, 1056, 313, 1003, 837, 20, 100, 1859, 429 },
+                new[] { 956446923, 3413, 1059, 314, 1006, 840, 20, 100, 1864, 430 },
+                new[] { 969639025, 3422, 1062, 315, 1009, 843, 20, 100, 1869, 431 },
+                new[] { 982916634, 3431, 1065, 316, 1012, 846, 20, 100, 1874, 432 },
+                new[] { 996279750, 3440, 1068, 317, 1015, 849, 20, 100, 1879, 433 },
             },
             new[] {
                 new[] { 0, 98, 32, 7, 20, 20, 20, 100, 52, 14 },
@@ -10066,6 +11051,106 @@ namespace PsuServer.Generated
                 new[] { 74132060, 2522, 762, 215, 707, 543, 20, 100, 1369, 331 },
                 new[] { 78415384, 2531, 765, 216, 711, 546, 20, 110, 1374, 332 },
                 new[] { 83227800, 2540, 768, 217, 715, 549, 20, 100, 1379, 333 },
+                new[] { 88125723, 2549, 771, 218, 718, 552, 20, 100, 1384, 334 },
+                new[] { 93109153, 2558, 774, 219, 721, 555, 20, 100, 1389, 335 },
+                new[] { 98178090, 2567, 777, 220, 724, 558, 20, 100, 1394, 336 },
+                new[] { 103332534, 2576, 780, 221, 727, 561, 20, 100, 1399, 337 },
+                new[] { 108572485, 2585, 783, 222, 730, 564, 20, 100, 1404, 338 },
+                new[] { 113897943, 2594, 786, 223, 733, 567, 20, 100, 1409, 339 },
+                new[] { 119308908, 2603, 789, 224, 736, 570, 20, 100, 1414, 340 },
+                new[] { 124805380, 2612, 792, 225, 739, 573, 20, 100, 1419, 341 },
+                new[] { 130387359, 2621, 795, 226, 742, 576, 20, 100, 1424, 342 },
+                new[] { 136054845, 2630, 798, 227, 745, 579, 20, 100, 1429, 343 },
+                new[] { 141807838, 2639, 801, 228, 748, 582, 20, 100, 1434, 344 },
+                new[] { 147646338, 2648, 804, 229, 751, 585, 20, 100, 1439, 345 },
+                new[] { 153570345, 2657, 807, 230, 754, 588, 20, 100, 1444, 346 },
+                new[] { 159579859, 2666, 810, 231, 757, 591, 20, 100, 1449, 347 },
+                new[] { 165674880, 2675, 813, 232, 760, 594, 20, 100, 1454, 348 },
+                new[] { 171855408, 2684, 816, 233, 763, 597, 20, 100, 1459, 349 },
+                new[] { 178121443, 2693, 819, 234, 766, 600, 20, 100, 1464, 350 },
+                new[] { 184472985, 2702, 822, 235, 769, 603, 20, 100, 1469, 351 },
+                new[] { 190910034, 2711, 825, 236, 772, 606, 20, 100, 1474, 352 },
+                new[] { 197432590, 2720, 828, 237, 775, 609, 20, 100, 1479, 353 },
+                new[] { 204040653, 2729, 831, 238, 778, 612, 20, 100, 1484, 354 },
+                new[] { 210734223, 2738, 834, 239, 781, 615, 20, 100, 1489, 355 },
+                new[] { 217513300, 2747, 837, 240, 784, 618, 20, 100, 1494, 356 },
+                new[] { 224377884, 2756, 840, 241, 787, 621, 20, 100, 1499, 357 },
+                new[] { 231327975, 2765, 843, 242, 790, 624, 20, 100, 1504, 358 },
+                new[] { 238363573, 2774, 846, 243, 793, 627, 20, 100, 1509, 359 },
+                new[] { 245484678, 2783, 849, 244, 796, 630, 20, 100, 1514, 360 },
+                new[] { 252691290, 2792, 852, 245, 799, 633, 20, 100, 1519, 361 },
+                new[] { 259983409, 2801, 855, 246, 802, 636, 20, 100, 1524, 362 },
+                new[] { 267361035, 2810, 858, 247, 805, 639, 20, 100, 1529, 363 },
+                new[] { 274824168, 2819, 861, 248, 808, 642, 20, 100, 1534, 364 },
+                new[] { 282372808, 2828, 864, 249, 811, 645, 20, 100, 1539, 365 },
+                new[] { 290006955, 2837, 867, 250, 814, 648, 20, 100, 1544, 366 },
+                new[] { 297726609, 2846, 870, 251, 817, 651, 20, 100, 1549, 367 },
+                new[] { 305531770, 2855, 873, 252, 820, 654, 20, 100, 1554, 368 },
+                new[] { 313422438, 2864, 876, 253, 823, 657, 20, 100, 1559, 369 },
+                new[] { 321398613, 2873, 879, 254, 826, 660, 20, 100, 1564, 370 },
+                new[] { 329460295, 2882, 882, 255, 829, 663, 20, 100, 1569, 371 },
+                new[] { 337607484, 2891, 885, 256, 832, 666, 20, 100, 1574, 372 },
+                new[] { 345840180, 2900, 888, 257, 835, 669, 20, 100, 1579, 373 },
+                new[] { 354158383, 2909, 891, 258, 838, 672, 20, 100, 1584, 374 },
+                new[] { 362562093, 2918, 894, 259, 841, 675, 20, 100, 1589, 375 },
+                new[] { 371051310, 2927, 897, 260, 844, 678, 20, 100, 1594, 376 },
+                new[] { 379626034, 2936, 900, 261, 847, 681, 20, 100, 1599, 377 },
+                new[] { 388286265, 2945, 903, 262, 850, 684, 20, 100, 1604, 378 },
+                new[] { 397032003, 2954, 906, 263, 853, 687, 20, 100, 1609, 379 },
+                new[] { 405863248, 2963, 909, 264, 856, 690, 20, 100, 1614, 380 },
+                new[] { 414780000, 2972, 912, 265, 859, 693, 20, 100, 1619, 381 },
+                new[] { 423782259, 2981, 915, 266, 862, 696, 20, 100, 1624, 382 },
+                new[] { 432870025, 2990, 918, 267, 865, 699, 20, 100, 1629, 383 },
+                new[] { 442043298, 2999, 921, 268, 868, 702, 20, 100, 1634, 384 },
+                new[] { 451302078, 3008, 924, 269, 871, 705, 20, 100, 1639, 385 },
+                new[] { 460646365, 3017, 927, 270, 874, 708, 20, 100, 1644, 386 },
+                new[] { 470076159, 3026, 930, 271, 877, 711, 20, 100, 1649, 387 },
+                new[] { 479591460, 3035, 933, 272, 880, 714, 20, 100, 1654, 388 },
+                new[] { 489192268, 3044, 936, 273, 883, 717, 20, 100, 1659, 389 },
+                new[] { 498878583, 3053, 939, 274, 886, 720, 20, 100, 1664, 390 },
+                new[] { 508650405, 3062, 942, 275, 889, 723, 20, 100, 1669, 391 },
+                new[] { 518507734, 3071, 945, 276, 892, 726, 20, 100, 1674, 392 },
+                new[] { 528450570, 3080, 948, 277, 895, 729, 20, 100, 1679, 393 },
+                new[] { 538478913, 3089, 951, 278, 898, 732, 20, 100, 1684, 394 },
+                new[] { 548592763, 3098, 954, 279, 901, 735, 20, 100, 1689, 395 },
+                new[] { 558792120, 3107, 957, 280, 904, 738, 20, 100, 1694, 396 },
+                new[] { 569076984, 3116, 960, 281, 907, 741, 20, 100, 1699, 397 },
+                new[] { 579447355, 3125, 963, 282, 910, 744, 20, 100, 1704, 398 },
+                new[] { 589903233, 3134, 966, 283, 913, 747, 20, 100, 1709, 399 },
+                new[] { 600444618, 3143, 969, 284, 916, 750, 20, 100, 1714, 400 },
+                new[] { 611071510, 3152, 972, 285, 919, 753, 20, 100, 1719, 401 },
+                new[] { 621783909, 3161, 975, 286, 922, 756, 20, 100, 1724, 402 },
+                new[] { 632581815, 3170, 978, 287, 925, 759, 20, 100, 1729, 403 },
+                new[] { 643465228, 3179, 981, 288, 928, 762, 20, 100, 1734, 404 },
+                new[] { 654434148, 3188, 984, 289, 931, 765, 20, 100, 1739, 405 },
+                new[] { 665488575, 3197, 987, 290, 934, 768, 20, 100, 1744, 406 },
+                new[] { 676628509, 3206, 990, 291, 937, 771, 20, 100, 1749, 407 },
+                new[] { 687853950, 3215, 993, 292, 940, 774, 20, 100, 1754, 408 },
+                new[] { 699164898, 3224, 996, 293, 943, 777, 20, 100, 1759, 409 },
+                new[] { 710561353, 3233, 999, 294, 946, 780, 20, 100, 1764, 410 },
+                new[] { 722043315, 3242, 1002, 295, 949, 783, 20, 100, 1769, 411 },
+                new[] { 733610784, 3251, 1005, 296, 952, 786, 20, 100, 1774, 412 },
+                new[] { 745263760, 3260, 1008, 297, 955, 789, 20, 100, 1779, 413 },
+                new[] { 757002243, 3269, 1011, 298, 958, 792, 20, 100, 1784, 414 },
+                new[] { 768826233, 3278, 1014, 299, 961, 795, 20, 100, 1789, 415 },
+                new[] { 780735730, 3287, 1017, 300, 964, 798, 20, 100, 1794, 416 },
+                new[] { 792730734, 3296, 1020, 301, 967, 801, 20, 100, 1799, 417 },
+                new[] { 804811245, 3305, 1023, 302, 970, 804, 20, 100, 1804, 418 },
+                new[] { 816977263, 3314, 1026, 303, 973, 807, 20, 100, 1809, 419 },
+                new[] { 829228788, 3323, 1029, 304, 976, 810, 20, 100, 1814, 420 },
+                new[] { 841565820, 3332, 1032, 305, 979, 813, 20, 100, 1819, 421 },
+                new[] { 853988359, 3341, 1035, 306, 982, 816, 20, 100, 1824, 422 },
+                new[] { 866496405, 3350, 1038, 307, 985, 819, 20, 100, 1829, 423 },
+                new[] { 879089958, 3359, 1041, 308, 988, 822, 20, 100, 1834, 424 },
+                new[] { 891769018, 3368, 1044, 309, 991, 825, 20, 100, 1839, 425 },
+                new[] { 904533585, 3377, 1047, 310, 994, 828, 20, 100, 1844, 426 },
+                new[] { 917383659, 3386, 1050, 311, 997, 831, 20, 100, 1849, 427 },
+                new[] { 930319240, 3395, 1053, 312, 1000, 834, 20, 100, 1854, 428 },
+                new[] { 943340328, 3404, 1056, 313, 1003, 837, 20, 100, 1859, 429 },
+                new[] { 956446923, 3413, 1059, 314, 1006, 840, 20, 100, 1864, 430 },
+                new[] { 969639025, 3422, 1062, 315, 1009, 843, 20, 100, 1869, 431 },
+                new[] { 982916634, 3431, 1065, 316, 1012, 846, 20, 100, 1874, 432 },
+                new[] { 996279750, 3440, 1068, 317, 1015, 849, 20, 100, 1879, 433 },
             },
             new[] {
                 new[] { 0, 133, 38, 9, 30, 24, 20, 100, 7, 3 },
@@ -10268,6 +11353,106 @@ namespace PsuServer.Generated
                 new[] { 74132060, 3304, 938, 261, 667, 494, 20, 100, 313, 156 },
                 new[] { 78415384, 3315, 941, 262, 670, 496, 20, 110, 315, 157 },
                 new[] { 83227800, 3326, 944, 263, 673, 498, 20, 100, 317, 158 },
+                new[] { 88125723, 3337, 947, 264, 676, 500, 20, 100, 319, 159 },
+                new[] { 93109153, 3348, 950, 265, 679, 502, 20, 100, 321, 160 },
+                new[] { 98178090, 3359, 953, 266, 682, 504, 20, 100, 323, 161 },
+                new[] { 103332534, 3370, 956, 267, 685, 506, 20, 100, 325, 162 },
+                new[] { 108572485, 3381, 959, 268, 688, 508, 20, 100, 327, 163 },
+                new[] { 113897943, 3392, 962, 269, 691, 510, 20, 100, 329, 164 },
+                new[] { 119308908, 3403, 965, 270, 694, 512, 20, 100, 331, 165 },
+                new[] { 124805380, 3414, 968, 271, 697, 514, 20, 100, 333, 166 },
+                new[] { 130387359, 3425, 971, 272, 700, 516, 20, 100, 335, 167 },
+                new[] { 136054845, 3436, 974, 273, 703, 518, 20, 100, 337, 168 },
+                new[] { 141807838, 3447, 977, 274, 706, 520, 20, 100, 339, 169 },
+                new[] { 147646338, 3458, 980, 275, 709, 522, 20, 100, 341, 170 },
+                new[] { 153570345, 3469, 983, 276, 712, 524, 20, 100, 343, 171 },
+                new[] { 159579859, 3480, 986, 277, 715, 526, 20, 100, 345, 172 },
+                new[] { 165674880, 3491, 989, 278, 718, 528, 20, 100, 347, 173 },
+                new[] { 171855408, 3502, 992, 279, 721, 530, 20, 100, 349, 174 },
+                new[] { 178121443, 3513, 995, 280, 724, 532, 20, 100, 351, 175 },
+                new[] { 184472985, 3524, 998, 281, 727, 534, 20, 100, 353, 176 },
+                new[] { 190910034, 3535, 1001, 282, 730, 536, 20, 100, 355, 177 },
+                new[] { 197432590, 3546, 1004, 283, 733, 538, 20, 100, 357, 178 },
+                new[] { 204040653, 3557, 1007, 284, 736, 540, 20, 100, 359, 179 },
+                new[] { 210734223, 3568, 1010, 285, 739, 542, 20, 100, 361, 180 },
+                new[] { 217513300, 3579, 1013, 286, 742, 544, 20, 100, 363, 181 },
+                new[] { 224377884, 3590, 1016, 287, 745, 546, 20, 100, 365, 182 },
+                new[] { 231327975, 3601, 1019, 288, 748, 548, 20, 100, 367, 183 },
+                new[] { 238363573, 3612, 1022, 289, 751, 550, 20, 100, 369, 184 },
+                new[] { 245484678, 3623, 1025, 290, 754, 552, 20, 100, 371, 185 },
+                new[] { 252691290, 3634, 1028, 291, 757, 554, 20, 100, 373, 186 },
+                new[] { 259983409, 3645, 1031, 292, 760, 556, 20, 100, 375, 187 },
+                new[] { 267361035, 3656, 1034, 293, 763, 558, 20, 100, 377, 188 },
+                new[] { 274824168, 3667, 1037, 294, 766, 560, 20, 100, 379, 189 },
+                new[] { 282372808, 3678, 1040, 295, 769, 562, 20, 100, 381, 190 },
+                new[] { 290006955, 3689, 1043, 296, 772, 564, 20, 100, 383, 191 },
+                new[] { 297726609, 3700, 1046, 297, 775, 566, 20, 100, 385, 192 },
+                new[] { 305531770, 3711, 1049, 298, 778, 568, 20, 100, 387, 193 },
+                new[] { 313422438, 3722, 1052, 299, 781, 570, 20, 100, 389, 194 },
+                new[] { 321398613, 3733, 1055, 300, 784, 572, 20, 100, 391, 195 },
+                new[] { 329460295, 3744, 1058, 301, 787, 574, 20, 100, 393, 196 },
+                new[] { 337607484, 3755, 1061, 302, 790, 576, 20, 100, 395, 197 },
+                new[] { 345840180, 3766, 1064, 303, 793, 578, 20, 100, 397, 198 },
+                new[] { 354158383, 3777, 1067, 304, 796, 580, 20, 100, 399, 199 },
+                new[] { 362562093, 3788, 1070, 305, 799, 582, 20, 100, 401, 200 },
+                new[] { 371051310, 3799, 1073, 306, 802, 584, 20, 100, 403, 201 },
+                new[] { 379626034, 3810, 1076, 307, 805, 586, 20, 100, 405, 202 },
+                new[] { 388286265, 3821, 1079, 308, 808, 588, 20, 100, 407, 203 },
+                new[] { 397032003, 3832, 1082, 309, 811, 590, 20, 100, 409, 204 },
+                new[] { 405863248, 3843, 1085, 310, 814, 592, 20, 100, 411, 205 },
+                new[] { 414780000, 3854, 1088, 311, 817, 594, 20, 100, 413, 206 },
+                new[] { 423782259, 3865, 1091, 312, 820, 596, 20, 100, 415, 207 },
+                new[] { 432870025, 3876, 1094, 313, 823, 598, 20, 100, 417, 208 },
+                new[] { 442043298, 3887, 1097, 314, 826, 600, 20, 100, 419, 209 },
+                new[] { 451302078, 3898, 1100, 315, 829, 602, 20, 100, 421, 210 },
+                new[] { 460646365, 3909, 1103, 316, 832, 604, 20, 100, 423, 211 },
+                new[] { 470076159, 3920, 1106, 317, 835, 606, 20, 100, 425, 212 },
+                new[] { 479591460, 3931, 1109, 318, 838, 608, 20, 100, 427, 213 },
+                new[] { 489192268, 3942, 1112, 319, 841, 610, 20, 100, 429, 214 },
+                new[] { 498878583, 3953, 1115, 320, 844, 612, 20, 100, 431, 215 },
+                new[] { 508650405, 3964, 1118, 321, 847, 614, 20, 100, 433, 216 },
+                new[] { 518507734, 3975, 1121, 322, 850, 616, 20, 100, 435, 217 },
+                new[] { 528450570, 3986, 1124, 323, 853, 618, 20, 100, 437, 218 },
+                new[] { 538478913, 3997, 1127, 324, 856, 620, 20, 100, 439, 219 },
+                new[] { 548592763, 4008, 1130, 325, 859, 622, 20, 100, 441, 220 },
+                new[] { 558792120, 4019, 1133, 326, 862, 624, 20, 100, 443, 221 },
+                new[] { 569076984, 4030, 1136, 327, 865, 626, 20, 100, 445, 222 },
+                new[] { 579447355, 4041, 1139, 328, 868, 628, 20, 100, 447, 223 },
+                new[] { 589903233, 4052, 1142, 329, 871, 630, 20, 100, 449, 224 },
+                new[] { 600444618, 4063, 1145, 330, 874, 632, 20, 100, 451, 225 },
+                new[] { 611071510, 4074, 1148, 331, 877, 634, 20, 100, 453, 226 },
+                new[] { 621783909, 4085, 1151, 332, 880, 636, 20, 100, 455, 227 },
+                new[] { 632581815, 4096, 1154, 333, 883, 638, 20, 100, 457, 228 },
+                new[] { 643465228, 4107, 1157, 334, 886, 640, 20, 100, 459, 229 },
+                new[] { 654434148, 4118, 1160, 335, 889, 642, 20, 100, 461, 230 },
+                new[] { 665488575, 4129, 1163, 336, 892, 644, 20, 100, 463, 231 },
+                new[] { 676628509, 4140, 1166, 337, 895, 646, 20, 100, 465, 232 },
+                new[] { 687853950, 4151, 1169, 338, 898, 648, 20, 100, 467, 233 },
+                new[] { 699164898, 4162, 1172, 339, 901, 650, 20, 100, 469, 234 },
+                new[] { 710561353, 4173, 1175, 340, 904, 652, 20, 100, 471, 235 },
+                new[] { 722043315, 4184, 1178, 341, 907, 654, 20, 100, 473, 236 },
+                new[] { 733610784, 4195, 1181, 342, 910, 656, 20, 100, 475, 237 },
+                new[] { 745263760, 4206, 1184, 343, 913, 658, 20, 100, 477, 238 },
+                new[] { 757002243, 4217, 1187, 344, 916, 660, 20, 100, 479, 239 },
+                new[] { 768826233, 4228, 1190, 345, 919, 662, 20, 100, 481, 240 },
+                new[] { 780735730, 4239, 1193, 346, 922, 664, 20, 100, 483, 241 },
+                new[] { 792730734, 4250, 1196, 347, 925, 666, 20, 100, 485, 242 },
+                new[] { 804811245, 4261, 1199, 348, 928, 668, 20, 100, 487, 243 },
+                new[] { 816977263, 4272, 1202, 349, 931, 670, 20, 100, 489, 244 },
+                new[] { 829228788, 4283, 1205, 350, 934, 672, 20, 100, 491, 245 },
+                new[] { 841565820, 4294, 1208, 351, 937, 674, 20, 100, 493, 246 },
+                new[] { 853988359, 4305, 1211, 352, 940, 676, 20, 100, 495, 247 },
+                new[] { 866496405, 4316, 1214, 353, 943, 678, 20, 100, 497, 248 },
+                new[] { 879089958, 4327, 1217, 354, 946, 680, 20, 100, 499, 249 },
+                new[] { 891769018, 4338, 1220, 355, 949, 682, 20, 100, 501, 250 },
+                new[] { 904533585, 4349, 1223, 356, 952, 684, 20, 100, 503, 251 },
+                new[] { 917383659, 4360, 1226, 357, 955, 686, 20, 100, 505, 252 },
+                new[] { 930319240, 4371, 1229, 358, 958, 688, 20, 100, 507, 253 },
+                new[] { 943340328, 4382, 1232, 359, 961, 690, 20, 100, 509, 254 },
+                new[] { 956446923, 4393, 1235, 360, 964, 692, 20, 100, 511, 255 },
+                new[] { 969639025, 4404, 1238, 361, 967, 694, 20, 100, 513, 256 },
+                new[] { 982916634, 4415, 1241, 362, 970, 696, 20, 100, 515, 257 },
+                new[] { 996279750, 4426, 1244, 363, 973, 698, 20, 100, 517, 258 },
             },
             new[] {
                 new[] { 0, 133, 38, 9, 30, 24, 20, 100, 7, 3 },
@@ -10470,6 +11655,106 @@ namespace PsuServer.Generated
                 new[] { 74132060, 3304, 938, 261, 667, 494, 20, 100, 313, 156 },
                 new[] { 78415384, 3315, 941, 262, 670, 496, 20, 110, 315, 157 },
                 new[] { 83227800, 3326, 944, 263, 673, 498, 20, 100, 317, 158 },
+                new[] { 88125723, 3337, 947, 264, 676, 500, 20, 100, 319, 159 },
+                new[] { 93109153, 3348, 950, 265, 679, 502, 20, 100, 321, 160 },
+                new[] { 98178090, 3359, 953, 266, 682, 504, 20, 100, 323, 161 },
+                new[] { 103332534, 3370, 956, 267, 685, 506, 20, 100, 325, 162 },
+                new[] { 108572485, 3381, 959, 268, 688, 508, 20, 100, 327, 163 },
+                new[] { 113897943, 3392, 962, 269, 691, 510, 20, 100, 329, 164 },
+                new[] { 119308908, 3403, 965, 270, 694, 512, 20, 100, 331, 165 },
+                new[] { 124805380, 3414, 968, 271, 697, 514, 20, 100, 333, 166 },
+                new[] { 130387359, 3425, 971, 272, 700, 516, 20, 100, 335, 167 },
+                new[] { 136054845, 3436, 974, 273, 703, 518, 20, 100, 337, 168 },
+                new[] { 141807838, 3447, 977, 274, 706, 520, 20, 100, 339, 169 },
+                new[] { 147646338, 3458, 980, 275, 709, 522, 20, 100, 341, 170 },
+                new[] { 153570345, 3469, 983, 276, 712, 524, 20, 100, 343, 171 },
+                new[] { 159579859, 3480, 986, 277, 715, 526, 20, 100, 345, 172 },
+                new[] { 165674880, 3491, 989, 278, 718, 528, 20, 100, 347, 173 },
+                new[] { 171855408, 3502, 992, 279, 721, 530, 20, 100, 349, 174 },
+                new[] { 178121443, 3513, 995, 280, 724, 532, 20, 100, 351, 175 },
+                new[] { 184472985, 3524, 998, 281, 727, 534, 20, 100, 353, 176 },
+                new[] { 190910034, 3535, 1001, 282, 730, 536, 20, 100, 355, 177 },
+                new[] { 197432590, 3546, 1004, 283, 733, 538, 20, 100, 357, 178 },
+                new[] { 204040653, 3557, 1007, 284, 736, 540, 20, 100, 359, 179 },
+                new[] { 210734223, 3568, 1010, 285, 739, 542, 20, 100, 361, 180 },
+                new[] { 217513300, 3579, 1013, 286, 742, 544, 20, 100, 363, 181 },
+                new[] { 224377884, 3590, 1016, 287, 745, 546, 20, 100, 365, 182 },
+                new[] { 231327975, 3601, 1019, 288, 748, 548, 20, 100, 367, 183 },
+                new[] { 238363573, 3612, 1022, 289, 751, 550, 20, 100, 369, 184 },
+                new[] { 245484678, 3623, 1025, 290, 754, 552, 20, 100, 371, 185 },
+                new[] { 252691290, 3634, 1028, 291, 757, 554, 20, 100, 373, 186 },
+                new[] { 259983409, 3645, 1031, 292, 760, 556, 20, 100, 375, 187 },
+                new[] { 267361035, 3656, 1034, 293, 763, 558, 20, 100, 377, 188 },
+                new[] { 274824168, 3667, 1037, 294, 766, 560, 20, 100, 379, 189 },
+                new[] { 282372808, 3678, 1040, 295, 769, 562, 20, 100, 381, 190 },
+                new[] { 290006955, 3689, 1043, 296, 772, 564, 20, 100, 383, 191 },
+                new[] { 297726609, 3700, 1046, 297, 775, 566, 20, 100, 385, 192 },
+                new[] { 305531770, 3711, 1049, 298, 778, 568, 20, 100, 387, 193 },
+                new[] { 313422438, 3722, 1052, 299, 781, 570, 20, 100, 389, 194 },
+                new[] { 321398613, 3733, 1055, 300, 784, 572, 20, 100, 391, 195 },
+                new[] { 329460295, 3744, 1058, 301, 787, 574, 20, 100, 393, 196 },
+                new[] { 337607484, 3755, 1061, 302, 790, 576, 20, 100, 395, 197 },
+                new[] { 345840180, 3766, 1064, 303, 793, 578, 20, 100, 397, 198 },
+                new[] { 354158383, 3777, 1067, 304, 796, 580, 20, 100, 399, 199 },
+                new[] { 362562093, 3788, 1070, 305, 799, 582, 20, 100, 401, 200 },
+                new[] { 371051310, 3799, 1073, 306, 802, 584, 20, 100, 403, 201 },
+                new[] { 379626034, 3810, 1076, 307, 805, 586, 20, 100, 405, 202 },
+                new[] { 388286265, 3821, 1079, 308, 808, 588, 20, 100, 407, 203 },
+                new[] { 397032003, 3832, 1082, 309, 811, 590, 20, 100, 409, 204 },
+                new[] { 405863248, 3843, 1085, 310, 814, 592, 20, 100, 411, 205 },
+                new[] { 414780000, 3854, 1088, 311, 817, 594, 20, 100, 413, 206 },
+                new[] { 423782259, 3865, 1091, 312, 820, 596, 20, 100, 415, 207 },
+                new[] { 432870025, 3876, 1094, 313, 823, 598, 20, 100, 417, 208 },
+                new[] { 442043298, 3887, 1097, 314, 826, 600, 20, 100, 419, 209 },
+                new[] { 451302078, 3898, 1100, 315, 829, 602, 20, 100, 421, 210 },
+                new[] { 460646365, 3909, 1103, 316, 832, 604, 20, 100, 423, 211 },
+                new[] { 470076159, 3920, 1106, 317, 835, 606, 20, 100, 425, 212 },
+                new[] { 479591460, 3931, 1109, 318, 838, 608, 20, 100, 427, 213 },
+                new[] { 489192268, 3942, 1112, 319, 841, 610, 20, 100, 429, 214 },
+                new[] { 498878583, 3953, 1115, 320, 844, 612, 20, 100, 431, 215 },
+                new[] { 508650405, 3964, 1118, 321, 847, 614, 20, 100, 433, 216 },
+                new[] { 518507734, 3975, 1121, 322, 850, 616, 20, 100, 435, 217 },
+                new[] { 528450570, 3986, 1124, 323, 853, 618, 20, 100, 437, 218 },
+                new[] { 538478913, 3997, 1127, 324, 856, 620, 20, 100, 439, 219 },
+                new[] { 548592763, 4008, 1130, 325, 859, 622, 20, 100, 441, 220 },
+                new[] { 558792120, 4019, 1133, 326, 862, 624, 20, 100, 443, 221 },
+                new[] { 569076984, 4030, 1136, 327, 865, 626, 20, 100, 445, 222 },
+                new[] { 579447355, 4041, 1139, 328, 868, 628, 20, 100, 447, 223 },
+                new[] { 589903233, 4052, 1142, 329, 871, 630, 20, 100, 449, 224 },
+                new[] { 600444618, 4063, 1145, 330, 874, 632, 20, 100, 451, 225 },
+                new[] { 611071510, 4074, 1148, 331, 877, 634, 20, 100, 453, 226 },
+                new[] { 621783909, 4085, 1151, 332, 880, 636, 20, 100, 455, 227 },
+                new[] { 632581815, 4096, 1154, 333, 883, 638, 20, 100, 457, 228 },
+                new[] { 643465228, 4107, 1157, 334, 886, 640, 20, 100, 459, 229 },
+                new[] { 654434148, 4118, 1160, 335, 889, 642, 20, 100, 461, 230 },
+                new[] { 665488575, 4129, 1163, 336, 892, 644, 20, 100, 463, 231 },
+                new[] { 676628509, 4140, 1166, 337, 895, 646, 20, 100, 465, 232 },
+                new[] { 687853950, 4151, 1169, 338, 898, 648, 20, 100, 467, 233 },
+                new[] { 699164898, 4162, 1172, 339, 901, 650, 20, 100, 469, 234 },
+                new[] { 710561353, 4173, 1175, 340, 904, 652, 20, 100, 471, 235 },
+                new[] { 722043315, 4184, 1178, 341, 907, 654, 20, 100, 473, 236 },
+                new[] { 733610784, 4195, 1181, 342, 910, 656, 20, 100, 475, 237 },
+                new[] { 745263760, 4206, 1184, 343, 913, 658, 20, 100, 477, 238 },
+                new[] { 757002243, 4217, 1187, 344, 916, 660, 20, 100, 479, 239 },
+                new[] { 768826233, 4228, 1190, 345, 919, 662, 20, 100, 481, 240 },
+                new[] { 780735730, 4239, 1193, 346, 922, 664, 20, 100, 483, 241 },
+                new[] { 792730734, 4250, 1196, 347, 925, 666, 20, 100, 485, 242 },
+                new[] { 804811245, 4261, 1199, 348, 928, 668, 20, 100, 487, 243 },
+                new[] { 816977263, 4272, 1202, 349, 931, 670, 20, 100, 489, 244 },
+                new[] { 829228788, 4283, 1205, 350, 934, 672, 20, 100, 491, 245 },
+                new[] { 841565820, 4294, 1208, 351, 937, 674, 20, 100, 493, 246 },
+                new[] { 853988359, 4305, 1211, 352, 940, 676, 20, 100, 495, 247 },
+                new[] { 866496405, 4316, 1214, 353, 943, 678, 20, 100, 497, 248 },
+                new[] { 879089958, 4327, 1217, 354, 946, 680, 20, 100, 499, 249 },
+                new[] { 891769018, 4338, 1220, 355, 949, 682, 20, 100, 501, 250 },
+                new[] { 904533585, 4349, 1223, 356, 952, 684, 20, 100, 503, 251 },
+                new[] { 917383659, 4360, 1226, 357, 955, 686, 20, 100, 505, 252 },
+                new[] { 930319240, 4371, 1229, 358, 958, 688, 20, 100, 507, 253 },
+                new[] { 943340328, 4382, 1232, 359, 961, 690, 20, 100, 509, 254 },
+                new[] { 956446923, 4393, 1235, 360, 964, 692, 20, 100, 511, 255 },
+                new[] { 969639025, 4404, 1238, 361, 967, 694, 20, 100, 513, 256 },
+                new[] { 982916634, 4415, 1241, 362, 970, 696, 20, 100, 515, 257 },
+                new[] { 996279750, 4426, 1244, 363, 973, 698, 20, 100, 517, 258 },
             },
             new[] {
                 new[] { 0, 140, 45, 9, 12, 18, 20, 100, 17, 7 },
@@ -10672,6 +11957,106 @@ namespace PsuServer.Generated
                 new[] { 74132060, 3520, 1153, 261, 345, 420, 20, 100, 489, 215 },
                 new[] { 78415384, 3532, 1157, 262, 347, 422, 20, 110, 491, 216 },
                 new[] { 83227800, 3544, 1161, 263, 349, 424, 20, 100, 493, 217 },
+                new[] { 88125723, 3556, 1165, 264, 351, 426, 20, 100, 495, 218 },
+                new[] { 93109153, 3568, 1169, 265, 353, 428, 20, 100, 497, 219 },
+                new[] { 98178090, 3580, 1173, 266, 355, 430, 20, 100, 499, 220 },
+                new[] { 103332534, 3592, 1177, 267, 357, 432, 20, 100, 501, 221 },
+                new[] { 108572485, 3604, 1181, 268, 359, 434, 20, 100, 503, 222 },
+                new[] { 113897943, 3616, 1185, 269, 361, 436, 20, 100, 505, 223 },
+                new[] { 119308908, 3628, 1189, 270, 363, 438, 20, 100, 507, 224 },
+                new[] { 124805380, 3640, 1193, 271, 365, 440, 20, 100, 509, 225 },
+                new[] { 130387359, 3652, 1197, 272, 367, 442, 20, 100, 511, 226 },
+                new[] { 136054845, 3664, 1201, 273, 369, 444, 20, 100, 513, 227 },
+                new[] { 141807838, 3676, 1205, 274, 371, 446, 20, 100, 515, 228 },
+                new[] { 147646338, 3688, 1209, 275, 373, 448, 20, 100, 517, 229 },
+                new[] { 153570345, 3700, 1213, 276, 375, 450, 20, 100, 519, 230 },
+                new[] { 159579859, 3712, 1217, 277, 377, 452, 20, 100, 521, 231 },
+                new[] { 165674880, 3724, 1221, 278, 379, 454, 20, 100, 523, 232 },
+                new[] { 171855408, 3736, 1225, 279, 381, 456, 20, 100, 525, 233 },
+                new[] { 178121443, 3748, 1229, 280, 383, 458, 20, 100, 527, 234 },
+                new[] { 184472985, 3760, 1233, 281, 385, 460, 20, 100, 529, 235 },
+                new[] { 190910034, 3772, 1237, 282, 387, 462, 20, 100, 531, 236 },
+                new[] { 197432590, 3784, 1241, 283, 389, 464, 20, 100, 533, 237 },
+                new[] { 204040653, 3796, 1245, 284, 391, 466, 20, 100, 535, 238 },
+                new[] { 210734223, 3808, 1249, 285, 393, 468, 20, 100, 537, 239 },
+                new[] { 217513300, 3820, 1253, 286, 395, 470, 20, 100, 539, 240 },
+                new[] { 224377884, 3832, 1257, 287, 397, 472, 20, 100, 541, 241 },
+                new[] { 231327975, 3844, 1261, 288, 399, 474, 20, 100, 543, 242 },
+                new[] { 238363573, 3856, 1265, 289, 401, 476, 20, 100, 545, 243 },
+                new[] { 245484678, 3868, 1269, 290, 403, 478, 20, 100, 547, 244 },
+                new[] { 252691290, 3880, 1273, 291, 405, 480, 20, 100, 549, 245 },
+                new[] { 259983409, 3892, 1277, 292, 407, 482, 20, 100, 551, 246 },
+                new[] { 267361035, 3904, 1281, 293, 409, 484, 20, 100, 553, 247 },
+                new[] { 274824168, 3916, 1285, 294, 411, 486, 20, 100, 555, 248 },
+                new[] { 282372808, 3928, 1289, 295, 413, 488, 20, 100, 557, 249 },
+                new[] { 290006955, 3940, 1293, 296, 415, 490, 20, 100, 559, 250 },
+                new[] { 297726609, 3952, 1297, 297, 417, 492, 20, 100, 561, 251 },
+                new[] { 305531770, 3964, 1301, 298, 419, 494, 20, 100, 563, 252 },
+                new[] { 313422438, 3976, 1305, 299, 421, 496, 20, 100, 565, 253 },
+                new[] { 321398613, 3988, 1309, 300, 423, 498, 20, 100, 567, 254 },
+                new[] { 329460295, 4000, 1313, 301, 425, 500, 20, 100, 569, 255 },
+                new[] { 337607484, 4012, 1317, 302, 427, 502, 20, 100, 571, 256 },
+                new[] { 345840180, 4024, 1321, 303, 429, 504, 20, 100, 573, 257 },
+                new[] { 354158383, 4036, 1325, 304, 431, 506, 20, 100, 575, 258 },
+                new[] { 362562093, 4048, 1329, 305, 433, 508, 20, 100, 577, 259 },
+                new[] { 371051310, 4060, 1333, 306, 435, 510, 20, 100, 579, 260 },
+                new[] { 379626034, 4072, 1337, 307, 437, 512, 20, 100, 581, 261 },
+                new[] { 388286265, 4084, 1341, 308, 439, 514, 20, 100, 583, 262 },
+                new[] { 397032003, 4096, 1345, 309, 441, 516, 20, 100, 585, 263 },
+                new[] { 405863248, 4108, 1349, 310, 443, 518, 20, 100, 587, 264 },
+                new[] { 414780000, 4120, 1353, 311, 445, 520, 20, 100, 589, 265 },
+                new[] { 423782259, 4132, 1357, 312, 447, 522, 20, 100, 591, 266 },
+                new[] { 432870025, 4144, 1361, 313, 449, 524, 20, 100, 593, 267 },
+                new[] { 442043298, 4156, 1365, 314, 451, 526, 20, 100, 595, 268 },
+                new[] { 451302078, 4168, 1369, 315, 453, 528, 20, 100, 597, 269 },
+                new[] { 460646365, 4180, 1373, 316, 455, 530, 20, 100, 599, 270 },
+                new[] { 470076159, 4192, 1377, 317, 457, 532, 20, 100, 601, 271 },
+                new[] { 479591460, 4204, 1381, 318, 459, 534, 20, 100, 603, 272 },
+                new[] { 489192268, 4216, 1385, 319, 461, 536, 20, 100, 605, 273 },
+                new[] { 498878583, 4228, 1389, 320, 463, 538, 20, 100, 607, 274 },
+                new[] { 508650405, 4240, 1393, 321, 465, 540, 20, 100, 609, 275 },
+                new[] { 518507734, 4252, 1397, 322, 467, 542, 20, 100, 611, 276 },
+                new[] { 528450570, 4264, 1401, 323, 469, 544, 20, 100, 613, 277 },
+                new[] { 538478913, 4276, 1405, 324, 471, 546, 20, 100, 615, 278 },
+                new[] { 548592763, 4288, 1409, 325, 473, 548, 20, 100, 617, 279 },
+                new[] { 558792120, 4300, 1413, 326, 475, 550, 20, 100, 619, 280 },
+                new[] { 569076984, 4312, 1417, 327, 477, 552, 20, 100, 621, 281 },
+                new[] { 579447355, 4324, 1421, 328, 479, 554, 20, 100, 623, 282 },
+                new[] { 589903233, 4336, 1425, 329, 481, 556, 20, 100, 625, 283 },
+                new[] { 600444618, 4348, 1429, 330, 483, 558, 20, 100, 627, 284 },
+                new[] { 611071510, 4360, 1433, 331, 485, 560, 20, 100, 629, 285 },
+                new[] { 621783909, 4372, 1437, 332, 487, 562, 20, 100, 631, 286 },
+                new[] { 632581815, 4384, 1441, 333, 489, 564, 20, 100, 633, 287 },
+                new[] { 643465228, 4396, 1445, 334, 491, 566, 20, 100, 635, 288 },
+                new[] { 654434148, 4408, 1449, 335, 493, 568, 20, 100, 637, 289 },
+                new[] { 665488575, 4420, 1453, 336, 495, 570, 20, 100, 639, 290 },
+                new[] { 676628509, 4432, 1457, 337, 497, 572, 20, 100, 641, 291 },
+                new[] { 687853950, 4444, 1461, 338, 499, 574, 20, 100, 643, 292 },
+                new[] { 699164898, 4456, 1465, 339, 501, 576, 20, 100, 645, 293 },
+                new[] { 710561353, 4468, 1469, 340, 503, 578, 20, 100, 647, 294 },
+                new[] { 722043315, 4480, 1473, 341, 505, 580, 20, 100, 649, 295 },
+                new[] { 733610784, 4492, 1477, 342, 507, 582, 20, 100, 651, 296 },
+                new[] { 745263760, 4504, 1481, 343, 509, 584, 20, 100, 653, 297 },
+                new[] { 757002243, 4516, 1485, 344, 511, 586, 20, 100, 655, 298 },
+                new[] { 768826233, 4528, 1489, 345, 513, 588, 20, 100, 657, 299 },
+                new[] { 780735730, 4540, 1493, 346, 515, 590, 20, 100, 659, 300 },
+                new[] { 792730734, 4552, 1497, 347, 517, 592, 20, 100, 661, 301 },
+                new[] { 804811245, 4564, 1501, 348, 519, 594, 20, 100, 663, 302 },
+                new[] { 816977263, 4576, 1505, 349, 521, 596, 20, 100, 665, 303 },
+                new[] { 829228788, 4588, 1509, 350, 523, 598, 20, 100, 667, 304 },
+                new[] { 841565820, 4600, 1513, 351, 525, 600, 20, 100, 669, 305 },
+                new[] { 853988359, 4612, 1517, 352, 527, 602, 20, 100, 671, 306 },
+                new[] { 866496405, 4624, 1521, 353, 529, 604, 20, 100, 673, 307 },
+                new[] { 879089958, 4636, 1525, 354, 531, 606, 20, 100, 675, 308 },
+                new[] { 891769018, 4648, 1529, 355, 533, 608, 20, 100, 677, 309 },
+                new[] { 904533585, 4660, 1533, 356, 535, 610, 20, 100, 679, 310 },
+                new[] { 917383659, 4672, 1537, 357, 537, 612, 20, 100, 681, 311 },
+                new[] { 930319240, 4684, 1541, 358, 539, 614, 20, 100, 683, 312 },
+                new[] { 943340328, 4696, 1545, 359, 541, 616, 20, 100, 685, 313 },
+                new[] { 956446923, 4708, 1549, 360, 543, 618, 20, 100, 687, 314 },
+                new[] { 969639025, 4720, 1553, 361, 545, 620, 20, 100, 689, 315 },
+                new[] { 982916634, 4732, 1557, 362, 547, 622, 20, 100, 691, 316 },
+                new[] { 996279750, 4744, 1561, 363, 549, 624, 20, 100, 693, 317 },
             },
             new[] {
                 new[] { 0, 140, 45, 9, 12, 18, 20, 100, 17, 7 },
@@ -10874,16 +12259,172 @@ namespace PsuServer.Generated
                 new[] { 74132060, 3520, 1153, 261, 345, 420, 20, 100, 489, 215 },
                 new[] { 78415384, 3532, 1157, 262, 347, 422, 20, 110, 491, 216 },
                 new[] { 83227800, 3544, 1161, 263, 349, 424, 20, 100, 493, 217 },
+                new[] { 88125723, 3556, 1165, 264, 351, 426, 20, 100, 495, 218 },
+                new[] { 93109153, 3568, 1169, 265, 353, 428, 20, 100, 497, 219 },
+                new[] { 98178090, 3580, 1173, 266, 355, 430, 20, 100, 499, 220 },
+                new[] { 103332534, 3592, 1177, 267, 357, 432, 20, 100, 501, 221 },
+                new[] { 108572485, 3604, 1181, 268, 359, 434, 20, 100, 503, 222 },
+                new[] { 113897943, 3616, 1185, 269, 361, 436, 20, 100, 505, 223 },
+                new[] { 119308908, 3628, 1189, 270, 363, 438, 20, 100, 507, 224 },
+                new[] { 124805380, 3640, 1193, 271, 365, 440, 20, 100, 509, 225 },
+                new[] { 130387359, 3652, 1197, 272, 367, 442, 20, 100, 511, 226 },
+                new[] { 136054845, 3664, 1201, 273, 369, 444, 20, 100, 513, 227 },
+                new[] { 141807838, 3676, 1205, 274, 371, 446, 20, 100, 515, 228 },
+                new[] { 147646338, 3688, 1209, 275, 373, 448, 20, 100, 517, 229 },
+                new[] { 153570345, 3700, 1213, 276, 375, 450, 20, 100, 519, 230 },
+                new[] { 159579859, 3712, 1217, 277, 377, 452, 20, 100, 521, 231 },
+                new[] { 165674880, 3724, 1221, 278, 379, 454, 20, 100, 523, 232 },
+                new[] { 171855408, 3736, 1225, 279, 381, 456, 20, 100, 525, 233 },
+                new[] { 178121443, 3748, 1229, 280, 383, 458, 20, 100, 527, 234 },
+                new[] { 184472985, 3760, 1233, 281, 385, 460, 20, 100, 529, 235 },
+                new[] { 190910034, 3772, 1237, 282, 387, 462, 20, 100, 531, 236 },
+                new[] { 197432590, 3784, 1241, 283, 389, 464, 20, 100, 533, 237 },
+                new[] { 204040653, 3796, 1245, 284, 391, 466, 20, 100, 535, 238 },
+                new[] { 210734223, 3808, 1249, 285, 393, 468, 20, 100, 537, 239 },
+                new[] { 217513300, 3820, 1253, 286, 395, 470, 20, 100, 539, 240 },
+                new[] { 224377884, 3832, 1257, 287, 397, 472, 20, 100, 541, 241 },
+                new[] { 231327975, 3844, 1261, 288, 399, 474, 20, 100, 543, 242 },
+                new[] { 238363573, 3856, 1265, 289, 401, 476, 20, 100, 545, 243 },
+                new[] { 245484678, 3868, 1269, 290, 403, 478, 20, 100, 547, 244 },
+                new[] { 252691290, 3880, 1273, 291, 405, 480, 20, 100, 549, 245 },
+                new[] { 259983409, 3892, 1277, 292, 407, 482, 20, 100, 551, 246 },
+                new[] { 267361035, 3904, 1281, 293, 409, 484, 20, 100, 553, 247 },
+                new[] { 274824168, 3916, 1285, 294, 411, 486, 20, 100, 555, 248 },
+                new[] { 282372808, 3928, 1289, 295, 413, 488, 20, 100, 557, 249 },
+                new[] { 290006955, 3940, 1293, 296, 415, 490, 20, 100, 559, 250 },
+                new[] { 297726609, 3952, 1297, 297, 417, 492, 20, 100, 561, 251 },
+                new[] { 305531770, 3964, 1301, 298, 419, 494, 20, 100, 563, 252 },
+                new[] { 313422438, 3976, 1305, 299, 421, 496, 20, 100, 565, 253 },
+                new[] { 321398613, 3988, 1309, 300, 423, 498, 20, 100, 567, 254 },
+                new[] { 329460295, 4000, 1313, 301, 425, 500, 20, 100, 569, 255 },
+                new[] { 337607484, 4012, 1317, 302, 427, 502, 20, 100, 571, 256 },
+                new[] { 345840180, 4024, 1321, 303, 429, 504, 20, 100, 573, 257 },
+                new[] { 354158383, 4036, 1325, 304, 431, 506, 20, 100, 575, 258 },
+                new[] { 362562093, 4048, 1329, 305, 433, 508, 20, 100, 577, 259 },
+                new[] { 371051310, 4060, 1333, 306, 435, 510, 20, 100, 579, 260 },
+                new[] { 379626034, 4072, 1337, 307, 437, 512, 20, 100, 581, 261 },
+                new[] { 388286265, 4084, 1341, 308, 439, 514, 20, 100, 583, 262 },
+                new[] { 397032003, 4096, 1345, 309, 441, 516, 20, 100, 585, 263 },
+                new[] { 405863248, 4108, 1349, 310, 443, 518, 20, 100, 587, 264 },
+                new[] { 414780000, 4120, 1353, 311, 445, 520, 20, 100, 589, 265 },
+                new[] { 423782259, 4132, 1357, 312, 447, 522, 20, 100, 591, 266 },
+                new[] { 432870025, 4144, 1361, 313, 449, 524, 20, 100, 593, 267 },
+                new[] { 442043298, 4156, 1365, 314, 451, 526, 20, 100, 595, 268 },
+                new[] { 451302078, 4168, 1369, 315, 453, 528, 20, 100, 597, 269 },
+                new[] { 460646365, 4180, 1373, 316, 455, 530, 20, 100, 599, 270 },
+                new[] { 470076159, 4192, 1377, 317, 457, 532, 20, 100, 601, 271 },
+                new[] { 479591460, 4204, 1381, 318, 459, 534, 20, 100, 603, 272 },
+                new[] { 489192268, 4216, 1385, 319, 461, 536, 20, 100, 605, 273 },
+                new[] { 498878583, 4228, 1389, 320, 463, 538, 20, 100, 607, 274 },
+                new[] { 508650405, 4240, 1393, 321, 465, 540, 20, 100, 609, 275 },
+                new[] { 518507734, 4252, 1397, 322, 467, 542, 20, 100, 611, 276 },
+                new[] { 528450570, 4264, 1401, 323, 469, 544, 20, 100, 613, 277 },
+                new[] { 538478913, 4276, 1405, 324, 471, 546, 20, 100, 615, 278 },
+                new[] { 548592763, 4288, 1409, 325, 473, 548, 20, 100, 617, 279 },
+                new[] { 558792120, 4300, 1413, 326, 475, 550, 20, 100, 619, 280 },
+                new[] { 569076984, 4312, 1417, 327, 477, 552, 20, 100, 621, 281 },
+                new[] { 579447355, 4324, 1421, 328, 479, 554, 20, 100, 623, 282 },
+                new[] { 589903233, 4336, 1425, 329, 481, 556, 20, 100, 625, 283 },
+                new[] { 600444618, 4348, 1429, 330, 483, 558, 20, 100, 627, 284 },
+                new[] { 611071510, 4360, 1433, 331, 485, 560, 20, 100, 629, 285 },
+                new[] { 621783909, 4372, 1437, 332, 487, 562, 20, 100, 631, 286 },
+                new[] { 632581815, 4384, 1441, 333, 489, 564, 20, 100, 633, 287 },
+                new[] { 643465228, 4396, 1445, 334, 491, 566, 20, 100, 635, 288 },
+                new[] { 654434148, 4408, 1449, 335, 493, 568, 20, 100, 637, 289 },
+                new[] { 665488575, 4420, 1453, 336, 495, 570, 20, 100, 639, 290 },
+                new[] { 676628509, 4432, 1457, 337, 497, 572, 20, 100, 641, 291 },
+                new[] { 687853950, 4444, 1461, 338, 499, 574, 20, 100, 643, 292 },
+                new[] { 699164898, 4456, 1465, 339, 501, 576, 20, 100, 645, 293 },
+                new[] { 710561353, 4468, 1469, 340, 503, 578, 20, 100, 647, 294 },
+                new[] { 722043315, 4480, 1473, 341, 505, 580, 20, 100, 649, 295 },
+                new[] { 733610784, 4492, 1477, 342, 507, 582, 20, 100, 651, 296 },
+                new[] { 745263760, 4504, 1481, 343, 509, 584, 20, 100, 653, 297 },
+                new[] { 757002243, 4516, 1485, 344, 511, 586, 20, 100, 655, 298 },
+                new[] { 768826233, 4528, 1489, 345, 513, 588, 20, 100, 657, 299 },
+                new[] { 780735730, 4540, 1493, 346, 515, 590, 20, 100, 659, 300 },
+                new[] { 792730734, 4552, 1497, 347, 517, 592, 20, 100, 661, 301 },
+                new[] { 804811245, 4564, 1501, 348, 519, 594, 20, 100, 663, 302 },
+                new[] { 816977263, 4576, 1505, 349, 521, 596, 20, 100, 665, 303 },
+                new[] { 829228788, 4588, 1509, 350, 523, 598, 20, 100, 667, 304 },
+                new[] { 841565820, 4600, 1513, 351, 525, 600, 20, 100, 669, 305 },
+                new[] { 853988359, 4612, 1517, 352, 527, 602, 20, 100, 671, 306 },
+                new[] { 866496405, 4624, 1521, 353, 529, 604, 20, 100, 673, 307 },
+                new[] { 879089958, 4636, 1525, 354, 531, 606, 20, 100, 675, 308 },
+                new[] { 891769018, 4648, 1529, 355, 533, 608, 20, 100, 677, 309 },
+                new[] { 904533585, 4660, 1533, 356, 535, 610, 20, 100, 679, 310 },
+                new[] { 917383659, 4672, 1537, 357, 537, 612, 20, 100, 681, 311 },
+                new[] { 930319240, 4684, 1541, 358, 539, 614, 20, 100, 683, 312 },
+                new[] { 943340328, 4696, 1545, 359, 541, 616, 20, 100, 685, 313 },
+                new[] { 956446923, 4708, 1549, 360, 543, 618, 20, 100, 687, 314 },
+                new[] { 969639025, 4720, 1553, 361, 545, 620, 20, 100, 689, 315 },
+                new[] { 982916634, 4732, 1557, 362, 547, 622, 20, 100, 691, 316 },
+                new[] { 996279750, 4744, 1561, 363, 549, 624, 20, 100, 693, 317 },
             },
         };
         public static readonly Consumable[] Consumables =
         {
-            new Consumable { Name = "Monomate", Code = 0x03010000, Heal = 300, Percent = false, Revive = false },
-            new Consumable { Name = "Dimate", Code = 0x03010100, Heal = 700, Percent = false, Revive = false },
-            new Consumable { Name = "Trimate", Code = 0x03010200, Heal = 100, Percent = true, Revive = false },
-            new Consumable { Name = "Star Atomizer", Code = 0x03010300, Heal = 100, Percent = true, Revive = false },
-            new Consumable { Name = "Moon Atomizer X", Code = 0x03010800, Heal = 100, Percent = true, Revive = true },
+            new Consumable { Name = "Monomate", Code = 0x03010000, Heal = 300, Percent = false, Revive = false, HealsHp = true, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Dimate", Code = 0x03010100, Heal = 700, Percent = false, Revive = false, HealsHp = true, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Trimate", Code = 0x03010200, Heal = 100, Percent = true, Revive = false, HealsHp = true, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Star Atomizer", Code = 0x03010300, Heal = 100, Percent = true, Revive = false, HealsHp = true, Near = true, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Sol Atomizer", Code = 0x03010600, Heal = 0, Percent = false, Revive = false, HealsHp = false, Near = true, Cures = true, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Moon Atomizer", Code = 0x03010700, Heal = 25, Percent = true, Revive = true, HealsHp = false, Near = true, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Moon Atomizer X", Code = 0x03010800, Heal = 100, Percent = true, Revive = true, HealsHp = true, Near = true, Cures = true, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Scape Doll", Code = 0x03010900, Heal = 100, Percent = true, Revive = true, HealsHp = false, Near = false, Cures = true, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Agtaride", Code = 0x03010a00, Heal = 0, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x80000, Level = 2 },
+            new Consumable { Name = "Defbaride", Code = 0x03010b00, Heal = 0, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x100000, Level = 2 },
+            new Consumable { Name = "Retaride", Code = 0x03010c00, Heal = 0, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x200000, Level = 2 },
+            new Consumable { Name = "Zodiaride", Code = 0x03010d00, Heal = 0, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x400000, Level = 2 },
+            new Consumable { Name = "Megistaride", Code = 0x03010e00, Heal = 0, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x802000, Level = 2 },
+            new Consumable { Name = "Fruit Juice", Code = 0x03030000, Heal = 30, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Mixed Juice", Code = 0x03030100, Heal = 30, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Koltova Juice", Code = 0x03030200, Heal = 30, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Groovy Juice", Code = 0x03030300, Heal = 30, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Chocolat", Code = 0x03030400, Heal = 30, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Gourmet Chocolat", Code = 0x03030500, Heal = 30, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Fruitcake", Code = 0x03030600, Heal = 30, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Gourmet Cake", Code = 0x03030700, Heal = 30, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Homemade Cake", Code = 0x03030800, Heal = 30, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Milkina Candy", Code = 0x03030900, Heal = 30, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Specina Candy", Code = 0x03030a00, Heal = 30, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Ice Candy", Code = 0x03030b00, Heal = 30, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Kree Mpuff", Code = 0x03030c00, Heal = 30, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Shield Gum", Code = 0x03030d00, Heal = 30, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Tear of Light", Code = 0x03030e00, Heal = 70, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Puyopuyo Drop", Code = 0x03030f00, Heal = 30, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Koltova Sandwich", Code = 0x03031000, Heal = 30, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Koltova Noodles", Code = 0x03031100, Heal = 30, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Ollaka Roll", Code = 0x03031200, Heal = 30, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Grilled Hot Dog", Code = 0x03031300, Heal = 30, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Spicia", Code = 0x03031400, Heal = 30, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Rice Cake", Code = 0x03031500, Heal = 30, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Perori Mate", Code = 0x03031600, Heal = 30, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Star Drop", Code = 0x03031700, Heal = 70, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Cosmo Drop", Code = 0x03031800, Heal = 15, Percent = true, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Bruce's Ointment", Code = 0x03031900, Heal = 0, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = true, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Knuckles Gum", Code = 0x03031a00, Heal = 0, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x80000, Level = 1 },
+            new Consumable { Name = "Amy Gum", Code = 0x03031b00, Heal = 0, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x100000, Level = 1 },
+            new Consumable { Name = "Tails Gum", Code = 0x03031c00, Heal = 0, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x200000, Level = 1 },
+            new Consumable { Name = "Sonic Gum", Code = 0x03031d00, Heal = 0, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x400000, Level = 1 },
+            new Consumable { Name = "Sweet Smell", Code = 0x03031e00, Heal = -5, Percent = true, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Dogma Drop", Code = 0x03031f00, Heal = -5, Percent = true, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Killing Chocolat", Code = 0x03032000, Heal = -50, Percent = true, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Homemade Cake", Code = 0x03032100, Heal = -50, Percent = true, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Mayalee Stick", Code = 0x03032200, Heal = -80, Percent = true, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Object X", Code = 0x03032300, Heal = -80, Percent = true, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Miyage Mate", Code = 0x03032400, Heal = -99, Percent = true, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x0, Level = 0 },
+            new Consumable { Name = "Passion Night", Code = 0x03032500, Heal = 0, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x1, Level = 1 },
+            new Consumable { Name = "Luvluv Z", Code = 0x03032600, Heal = 0, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x2, Level = 1 },
+            new Consumable { Name = "Lovemi Tender", Code = 0x03032700, Heal = 0, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x4, Level = 1 },
+            new Consumable { Name = "Corsee", Code = 0x03032800, Heal = 0, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x8, Level = 1 },
+            new Consumable { Name = "Doldalm", Code = 0x03032900, Heal = 0, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x10, Level = 1 },
+            new Consumable { Name = "Blizzard Pop", Code = 0x03032a00, Heal = 0, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x20, Level = 1 },
+            new Consumable { Name = "Steamed Milk", Code = 0x03032b00, Heal = 0, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x40, Level = 1 },
+            new Consumable { Name = "Burning Spicia", Code = 0x03032c00, Heal = 0, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x80, Level = 1 },
+            new Consumable { Name = "Bluefeeter", Code = 0x03032d00, Heal = 0, Percent = false, Revive = false, HealsHp = false, Near = false, Cures = false, Ailment = 0x100, Level = 1 },
         };
+        /// <summary>sheets/player_traps.json: a trap's strength, and whether the creature's DFP counts (added 2026-12-26).</summary>
+        public static readonly System.Collections.Generic.Dictionary<uint, (int Power, bool PastDefence)> PlayerTraps = new System.Collections.Generic.Dictionary<uint, (int, bool)> { { 0x0c010000, (9, false) }, { 0x0c010100, (7, false) }, { 0x0c010200, (7, false) }, { 0x0c010300, (7, false) }, { 0x0c010400, (7, false) }, { 0x0c010500, (7, false) }, { 0x0c010600, (7, false) }, { 0x0c010700, (7, false) }, { 0x0c010800, (7, false) }, { 0x0c010900, (1, false) }, { 0x0c010a00, (1, false) }, { 0x0c020000, (12, false) }, { 0x0c020100, (10, false) }, { 0x0c020200, (10, false) }, { 0x0c020300, (10, false) }, { 0x0c020400, (10, false) }, { 0x0c020500, (10, false) }, { 0x0c020600, (10, false) }, { 0x0c020700, (10, false) }, { 0x0c020800, (10, false) }, { 0x0c020900, (9, false) }, { 0x0c020a00, (9, false) }, { 0x0c020b00, (9, false) } };
         public static readonly StackLimit[] StackLimits =
         {
             new StackLimit { Id = "materials", Prefix = "07", Max = 99, NewStack = true },
@@ -11069,6 +12610,7 @@ namespace PsuServer.Generated
             new PhotonArt { Id = "bullet-1307", Name = "Twin Penetration", Code = 0x05130700, Disk = 0x05060600, Family = 19, Kind = 7, MaxLevel = 30, Starter = false, Bullet = true, Technic = false, Tiers = new[] { new ArtTier { Exp = 42, ExpStep = 0, Attack = 105, AttackGrowth = 1, Accuracy = 47, AccuracyGrowth = 2, WikiAttack = new[] { 0, 0 }, WikiAccuracy = new[] { 0, 0 }, Head = "040002400602070A01010000", Pairs = "0000A816320036066606AB0A" }, new ArtTier { Exp = 117, ExpStep = 0, Attack = 120, AttackGrowth = 1, Accuracy = 67, AccuracyGrowth = 1, WikiAttack = new[] { 0, 0 }, WikiAccuracy = new[] { 0, 0 }, Head = "040004400802071401020000", Pairs = "0000D41732005E066606AB0A" }, new ArtTier { Exp = 206, ExpStep = 0, Attack = 135, AttackGrowth = 1, Accuracy = 77, AccuracyGrowth = 0, WikiAttack = new[] { 0, 0 }, WikiAccuracy = new[] { 0, 0 }, Head = "040008400A02071E01020000", Pairs = "00000019320086066606AB0A" } } },
             new PhotonArt { Id = "bullet-1407", Name = "Penetrating Hit", Code = 0x05140700, Disk = 0x05070600, Family = 20, Kind = 7, MaxLevel = 30, Starter = false, Bullet = true, Technic = false, Tiers = new[] { new ArtTier { Exp = 28, ExpStep = 0, Attack = 105, AttackGrowth = 1, Accuracy = 47, AccuracyGrowth = 2, WikiAttack = new[] { 0, 0 }, WikiAccuracy = new[] { 0, 0 }, Head = "020001400402070C01010000", Pairs = "0000A81637003606FA04170C" }, new ArtTier { Exp = 78, ExpStep = 0, Attack = 120, AttackGrowth = 1, Accuracy = 67, AccuracyGrowth = 1, WikiAttack = new[] { 0, 0 }, WikiAccuracy = new[] { 0, 0 }, Head = "020002400602071801020000", Pairs = "0000D41737005E06FA04170C" }, new ArtTier { Exp = 134, ExpStep = 0, Attack = 135, AttackGrowth = 1, Accuracy = 77, AccuracyGrowth = 0, WikiAttack = new[] { 0, 0 }, WikiAccuracy = new[] { 0, 0 }, Head = "020003400802072401020000", Pairs = "0000001937008606FA04170C" } } },
             new PhotonArt { Id = "bullet-1507", Name = "Yak Zagenga", Code = 0x05150700, Disk = 0x05080600, Family = 21, Kind = 7, MaxLevel = 30, Starter = false, Bullet = true, Technic = false, Tiers = new[] { new ArtTier { Exp = 56, ExpStep = 0, Attack = 105, AttackGrowth = 1, Accuracy = 43, AccuracyGrowth = 2, WikiAttack = new[] { 0, 0 }, WikiAccuracy = new[] { 0, 0 }, Head = "030001000501070A01010E01", Pairs = "01007C153C003C056606170C" }, new ArtTier { Exp = 156, ExpStep = 0, Attack = 120, AttackGrowth = 1, Accuracy = 63, AccuracyGrowth = 1, WikiAttack = new[] { 0, 0 }, WikiAccuracy = new[] { 0, 0 }, Head = "030002000701071401010E01", Pairs = "0200A8163C006405F509170C" }, new ArtTier { Exp = 268, ExpStep = 0, Attack = 135, AttackGrowth = 1, Accuracy = 73, AccuracyGrowth = 0, WikiAttack = new[] { 0, 0 }, WikiAccuracy = new[] { 0, 0 }, Head = "030003000901071E01010E02", Pairs = "0300D4173C008C057D12170C" } } },
+            new PhotonArt { Id = "bullet-1508", Name = "Yak Maga", Code = 0x05150800, Disk = 0x05080700, Family = 21, Kind = 8, MaxLevel = 30, Starter = false, Bullet = true, Technic = false, Tiers = new[] { new ArtTier { Exp = 56, ExpStep = 0, Attack = 151, AttackGrowth = 1, Accuracy = 46, AccuracyGrowth = 1, WikiAttack = new[] { 0, 0 }, WikiAccuracy = new[] { 0, 0 }, Head = "030001000501000000031201", Pairs = "01007C153C00BC026606170C" }, new ArtTier { Exp = 156, ExpStep = 0, Attack = 161, AttackGrowth = 1, Accuracy = 56, AccuracyGrowth = 1, WikiAttack = new[] { 0, 0 }, WikiAccuracy = new[] { 0, 0 }, Head = "030002000701000000031202", Pairs = "0200A8163C00E402F509170C" }, new ArtTier { Exp = 268, ExpStep = 0, Attack = 172, AttackGrowth = 2, Accuracy = 66, AccuracyGrowth = 1, WikiAttack = new[] { 0, 0 }, WikiAccuracy = new[] { 0, 0 }, Head = "030003000901000000031203", Pairs = "0300D4173C000C037D12170C" } } },
             new PhotonArt { Id = "bullet-1601", Name = "Ensei-shiki", Code = 0x05160100, Disk = 0x05090000, Family = 22, Kind = 1, MaxLevel = 30, Starter = false, Bullet = true, Technic = false, Tiers = new[] { new ArtTier { Exp = 49, ExpStep = 0, Attack = 110, AttackGrowth = 1, Accuracy = 45, AccuracyGrowth = 2, WikiAttack = new[] { 0, 0 }, WikiAccuracy = new[] { 0, 0 }, Head = "030003000401010F01020101", Pairs = "021726024600A406830D0020" }, new ArtTier { Exp = 137, ExpStep = 0, Attack = 125, AttackGrowth = 1, Accuracy = 65, AccuracyGrowth = 1, WikiAttack = new[] { 0, 0 }, WikiAccuracy = new[] { 0, 0 }, Head = "030003000601011901020102", Pairs = "031558024600D606EF0E0020" }, new ArtTier { Exp = 236, ExpStep = 0, Attack = 140, AttackGrowth = 1, Accuracy = 75, AccuracyGrowth = 0, WikiAttack = new[] { 0, 0 }, WikiAccuracy = new[] { 0, 0 }, Head = "030003000801012301020103", Pairs = "03128A02460008075B100020" } } },
             new PhotonArt { Id = "bullet-1602", Name = "Reisei-shiki", Code = 0x05160200, Disk = 0x05090100, Family = 22, Kind = 2, MaxLevel = 30, Starter = false, Bullet = true, Technic = false, Tiers = new[] { new ArtTier { Exp = 49, ExpStep = 0, Attack = 105, AttackGrowth = 1, Accuracy = 45, AccuracyGrowth = 2, WikiAttack = new[] { 0, 0 }, WikiAccuracy = new[] { 0, 0 }, Head = "030003000501020F01020601", Pairs = "021726024600A406830D0020" }, new ArtTier { Exp = 137, ExpStep = 0, Attack = 120, AttackGrowth = 1, Accuracy = 65, AccuracyGrowth = 1, WikiAttack = new[] { 0, 0 }, WikiAccuracy = new[] { 0, 0 }, Head = "030003000701021901020602", Pairs = "031558024600D606EF0E0020" }, new ArtTier { Exp = 236, ExpStep = 0, Attack = 135, AttackGrowth = 1, Accuracy = 75, AccuracyGrowth = 0, WikiAttack = new[] { 0, 0 }, WikiAccuracy = new[] { 0, 0 }, Head = "030003000901022301020603", Pairs = "03128A02460008075B100020" } } },
             new PhotonArt { Id = "bullet-1603", Name = "Raisei-shiki", Code = 0x05160300, Disk = 0x05090200, Family = 22, Kind = 3, MaxLevel = 30, Starter = false, Bullet = true, Technic = false, Tiers = new[] { new ArtTier { Exp = 49, ExpStep = 0, Attack = 105, AttackGrowth = 1, Accuracy = 45, AccuracyGrowth = 2, WikiAttack = new[] { 0, 0 }, WikiAccuracy = new[] { 0, 0 }, Head = "030003000501030F01020401", Pairs = "021726024600A406830D0020" }, new ArtTier { Exp = 137, ExpStep = 0, Attack = 120, AttackGrowth = 1, Accuracy = 65, AccuracyGrowth = 1, WikiAttack = new[] { 0, 0 }, WikiAccuracy = new[] { 0, 0 }, Head = "030003000701031901020402", Pairs = "031558024600D606EF0E0020" }, new ArtTier { Exp = 236, ExpStep = 0, Attack = 135, AttackGrowth = 1, Accuracy = 75, AccuracyGrowth = 0, WikiAttack = new[] { 0, 0 }, WikiAccuracy = new[] { 0, 0 }, Head = "030003000901032301020403", Pairs = "03128A02460008075B100020" } } },
@@ -11095,6 +12637,7 @@ namespace PsuServer.Generated
             new ArtCap { Job = 12, Class = "Fighmaster", SkillCap = 30, BulletCap = 1, TechnicCap = 1, SupportCap = 1 },
             new ArtCap { Job = 13, Class = "Gunmaster", SkillCap = 1, BulletCap = 30, TechnicCap = 1, SupportCap = 1 },
             new ArtCap { Job = 14, Class = "Masterforce", SkillCap = 1, BulletCap = 1, TechnicCap = 30, SupportCap = 30 },
+            new ArtCap { Job = 15, Class = "Braver", SkillCap = 1, BulletCap = 1, TechnicCap = 1, SupportCap = 1 },
         };
         public static readonly ArtCap[] AotiArtCaps =
         {
@@ -11113,6 +12656,7 @@ namespace PsuServer.Generated
             new ArtCap { Job = 12, Class = "Fighmaster", SkillCap = 50, BulletCap = 0, TechnicCap = 0, SupportCap = 0 },
             new ArtCap { Job = 13, Class = "Gunmaster", SkillCap = 0, BulletCap = 50, TechnicCap = 0, SupportCap = 0 },
             new ArtCap { Job = 14, Class = "Masterforce", SkillCap = 0, BulletCap = 0, TechnicCap = 50, SupportCap = 10 },
+            new ArtCap { Job = 15, Class = "Braver", SkillCap = 0, BulletCap = 0, TechnicCap = 0, SupportCap = 0 },
         };
         public static readonly ArtCap[] ArtCaps = AotiArtCaps;
         public static readonly uint[] SupportTechnics = { 0x06010500, 0x06010600, 0x06020500, 0x06020600, 0x06030500, 0x06030600, 0x06040500, 0x06050000, 0x06050100, 0x06050200, 0x06050500, 0x06050600, 0x06060400, 0x06060500 };      // art_caps.json support_technics
@@ -11149,6 +12693,11 @@ namespace PsuServer.Generated
             new DamageRule { Id = "enemy_atp_percent", Value = 100.0 },
             new DamageRule { Id = "pp_tick_seconds", Value = 5.0 },
             new DamageRule { Id = "art_exp_per_hit", Value = 1.0 },
+            new DamageRule { Id = "sega_enemy_hits", Value = 1.0 },
+            new DamageRule { Id = "ailments_from_enemies", Value = 1.0 },
+            new DamageRule { Id = "ailments_from_players", Value = 1.0 },
+            new DamageRule { Id = "used_items", Value = 1.0 },
+            new DamageRule { Id = "reactions_from_players", Value = 1.0 },
         };
         public static readonly RankTime[] RankTimes =
         {
@@ -11165,8 +12714,8 @@ namespace PsuServer.Generated
             new ScoreRow { Id = "trial-time", Label = "Trial time", Kind = "time", Points = 0, Step = 10, Limit = 5 },
         };
         public const string LevelRules = "aoti";      // levels.json level_rules: aoti or beta (added 2026-12-22)
-        public const int LevelCap = 200, ClassLevelCap = 30;      // the highest level and class level under LevelRules
-        public const int AotiLevelCap = 200, BetaLevelCap = 100, AotiClassLevelCap = 30, BetaClassLevelCap = 10;      // both sets, for dev/Level Rules.json
+        public const int LevelCap = 300, ClassLevelCap = 30;      // the highest level and class level under LevelRules
+        public const int AotiLevelCap = 300, SegaLevelCap = 200, BetaLevelCap = 100, AotiClassLevelCap = 30, BetaClassLevelCap = 10;      // both sets, for dev/Level Rules.json
         // each class's levels in order, from class_levels.json
         public static readonly ClassLevel[] ClassLevels =
         {
@@ -11260,216 +12809,216 @@ namespace PsuServer.Generated
             new ClassLevel { Job = 2, Level = 28, Points = 9000, HpRate = 120, StatRates = new[] { 100, 100, 50, 90, 100, 120, 167, 169 }, RaceRates = new[] { 100, 110, 95, 100 } },
             new ClassLevel { Job = 2, Level = 29, Points = 9500, HpRate = 120, StatRates = new[] { 100, 100, 50, 90, 100, 120, 172, 169 }, RaceRates = new[] { 100, 110, 95, 100 } },
             new ClassLevel { Job = 2, Level = 30, Points = 10000, HpRate = 120, StatRates = new[] { 100, 105, 50, 94, 100, 120, 172, 172 }, RaceRates = new[] { 100, 110, 95, 100 } },
-            new ClassLevel { Job = 3, Level = 1, Points = 0, HpRate = 105, StatRates = new[] { 110, 105, 100, 105, 110, 100, 90, 95 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 3, Level = 2, Points = 250, HpRate = 110, StatRates = new[] { 115, 110, 100, 110, 120, 100, 80, 90 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 3, Level = 3, Points = 500, HpRate = 115, StatRates = new[] { 120, 115, 100, 115, 130, 100, 70, 85 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 3, Level = 4, Points = 750, HpRate = 110, StatRates = new[] { 125, 110, 100, 110, 120, 100, 80, 90 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 3, Level = 5, Points = 1000, HpRate = 110, StatRates = new[] { 130, 110, 100, 110, 120, 100, 80, 90 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 3, Level = 6, Points = 1250, HpRate = 110, StatRates = new[] { 135, 110, 100, 110, 120, 100, 80, 90 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 3, Level = 7, Points = 1500, HpRate = 110, StatRates = new[] { 140, 110, 100, 110, 120, 100, 80, 90 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 3, Level = 8, Points = 1750, HpRate = 110, StatRates = new[] { 145, 110, 100, 110, 120, 100, 80, 90 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 3, Level = 9, Points = 2000, HpRate = 110, StatRates = new[] { 150, 110, 100, 110, 120, 100, 80, 90 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 3, Level = 10, Points = 2250, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 3, Level = 11, Points = 2500, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 3, Level = 12, Points = 2800, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 3, Level = 13, Points = 3100, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 3, Level = 14, Points = 3400, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 3, Level = 15, Points = 3700, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 3, Level = 16, Points = 4000, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 3, Level = 17, Points = 4300, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 3, Level = 18, Points = 4600, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 3, Level = 19, Points = 4900, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 3, Level = 20, Points = 5200, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 3, Level = 21, Points = 5500, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 3, Level = 22, Points = 6000, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 3, Level = 23, Points = 6500, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 3, Level = 24, Points = 7000, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 3, Level = 25, Points = 7500, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 3, Level = 26, Points = 8000, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 3, Level = 27, Points = 8500, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 3, Level = 28, Points = 9000, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 3, Level = 29, Points = 9500, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 3, Level = 30, Points = 10000, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 4, Level = 1, Points = 0, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 4, Level = 2, Points = 250, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 4, Level = 3, Points = 500, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 4, Level = 4, Points = 750, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 4, Level = 5, Points = 1000, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 4, Level = 6, Points = 1250, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 4, Level = 7, Points = 1500, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 4, Level = 8, Points = 1750, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 4, Level = 9, Points = 2000, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 4, Level = 10, Points = 2250, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 4, Level = 11, Points = 2500, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 4, Level = 12, Points = 2800, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 4, Level = 13, Points = 3100, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 4, Level = 14, Points = 3400, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 4, Level = 15, Points = 3700, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 4, Level = 16, Points = 4000, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 4, Level = 17, Points = 4300, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 4, Level = 18, Points = 4600, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 4, Level = 19, Points = 4900, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 4, Level = 20, Points = 5200, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 4, Level = 21, Points = 5500, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 4, Level = 22, Points = 6000, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 4, Level = 23, Points = 6500, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 4, Level = 24, Points = 7000, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 4, Level = 25, Points = 7500, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 4, Level = 26, Points = 8000, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 4, Level = 27, Points = 8500, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 4, Level = 28, Points = 9000, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 4, Level = 29, Points = 9500, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 4, Level = 30, Points = 10000, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 5, Level = 1, Points = 0, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 5, Level = 2, Points = 250, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 5, Level = 3, Points = 500, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 5, Level = 4, Points = 750, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 5, Level = 5, Points = 1000, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 5, Level = 6, Points = 1250, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 5, Level = 7, Points = 1500, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 5, Level = 8, Points = 1750, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 5, Level = 9, Points = 2000, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 5, Level = 10, Points = 2250, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 5, Level = 11, Points = 2500, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 5, Level = 12, Points = 2800, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 5, Level = 13, Points = 3100, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 5, Level = 14, Points = 3400, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 5, Level = 15, Points = 3700, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 5, Level = 16, Points = 4000, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 5, Level = 17, Points = 4300, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 5, Level = 18, Points = 4600, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 5, Level = 19, Points = 4900, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 5, Level = 20, Points = 5200, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 5, Level = 21, Points = 5500, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 5, Level = 22, Points = 6000, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 5, Level = 23, Points = 6500, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 5, Level = 24, Points = 7000, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 5, Level = 25, Points = 7500, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 5, Level = 26, Points = 8000, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 5, Level = 27, Points = 8500, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 5, Level = 28, Points = 9000, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 5, Level = 29, Points = 9500, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 5, Level = 30, Points = 10000, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 6, Level = 1, Points = 0, HpRate = 105, StatRates = new[] { 110, 105, 100, 105, 110, 100, 90, 95 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 6, Level = 2, Points = 250, HpRate = 110, StatRates = new[] { 115, 110, 100, 110, 120, 100, 80, 90 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 6, Level = 3, Points = 500, HpRate = 115, StatRates = new[] { 120, 115, 100, 115, 130, 100, 70, 85 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 6, Level = 4, Points = 750, HpRate = 110, StatRates = new[] { 125, 110, 100, 110, 120, 100, 80, 90 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 6, Level = 5, Points = 1000, HpRate = 110, StatRates = new[] { 130, 110, 100, 110, 120, 100, 80, 90 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 6, Level = 6, Points = 1250, HpRate = 110, StatRates = new[] { 135, 110, 100, 110, 120, 100, 80, 90 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 6, Level = 7, Points = 1500, HpRate = 110, StatRates = new[] { 140, 110, 100, 110, 120, 100, 80, 90 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 6, Level = 8, Points = 1750, HpRate = 110, StatRates = new[] { 145, 110, 100, 110, 120, 100, 80, 90 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 6, Level = 9, Points = 2000, HpRate = 110, StatRates = new[] { 150, 110, 100, 110, 120, 100, 80, 90 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 6, Level = 10, Points = 2250, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 6, Level = 11, Points = 2500, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 6, Level = 12, Points = 2800, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 6, Level = 13, Points = 3100, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 6, Level = 14, Points = 3400, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 6, Level = 15, Points = 3700, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 6, Level = 16, Points = 4000, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 6, Level = 17, Points = 4300, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 6, Level = 18, Points = 4600, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 6, Level = 19, Points = 4900, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 6, Level = 20, Points = 5200, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 6, Level = 21, Points = 5500, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 6, Level = 22, Points = 6000, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 6, Level = 23, Points = 6500, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 6, Level = 24, Points = 7000, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 6, Level = 25, Points = 7500, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 6, Level = 26, Points = 8000, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 6, Level = 27, Points = 8500, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 6, Level = 28, Points = 9000, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 6, Level = 29, Points = 9500, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 6, Level = 30, Points = 10000, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 7, Level = 1, Points = 0, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 7, Level = 2, Points = 250, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 7, Level = 3, Points = 500, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 7, Level = 4, Points = 750, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 7, Level = 5, Points = 1000, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 7, Level = 6, Points = 1250, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 7, Level = 7, Points = 1500, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 7, Level = 8, Points = 1750, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 7, Level = 9, Points = 2000, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 7, Level = 10, Points = 2250, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 7, Level = 11, Points = 2500, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 7, Level = 12, Points = 2800, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 7, Level = 13, Points = 3100, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 7, Level = 14, Points = 3400, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 7, Level = 15, Points = 3700, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 7, Level = 16, Points = 4000, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 7, Level = 17, Points = 4300, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 7, Level = 18, Points = 4600, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 7, Level = 19, Points = 4900, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 7, Level = 20, Points = 5200, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 7, Level = 21, Points = 5500, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 7, Level = 22, Points = 6000, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 7, Level = 23, Points = 6500, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 7, Level = 24, Points = 7000, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 7, Level = 25, Points = 7500, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 7, Level = 26, Points = 8000, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 7, Level = 27, Points = 8500, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 7, Level = 28, Points = 9000, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 7, Level = 29, Points = 9500, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 7, Level = 30, Points = 10000, HpRate = 100, StatRates = new[] { 140, 120, 140, 100, 120, 100, 60, 80 }, RaceRates = new[] { 105, 100, 110, 100 } },
-            new ClassLevel { Job = 8, Level = 1, Points = 0, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 8, Level = 2, Points = 250, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 8, Level = 3, Points = 500, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 8, Level = 4, Points = 750, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 8, Level = 5, Points = 1000, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 8, Level = 6, Points = 1250, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 8, Level = 7, Points = 1500, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 8, Level = 8, Points = 1750, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 8, Level = 9, Points = 2000, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 8, Level = 10, Points = 2250, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 8, Level = 11, Points = 2500, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 8, Level = 12, Points = 2800, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 8, Level = 13, Points = 3100, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 8, Level = 14, Points = 3400, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 8, Level = 15, Points = 3700, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 8, Level = 16, Points = 4000, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 8, Level = 17, Points = 4300, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 8, Level = 18, Points = 4600, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 8, Level = 19, Points = 4900, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 8, Level = 20, Points = 5200, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 8, Level = 21, Points = 5500, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 8, Level = 22, Points = 6000, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 8, Level = 23, Points = 6500, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 8, Level = 24, Points = 7000, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 8, Level = 25, Points = 7500, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 8, Level = 26, Points = 8000, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 8, Level = 27, Points = 8500, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 8, Level = 28, Points = 9000, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 8, Level = 29, Points = 9500, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 8, Level = 30, Points = 10000, HpRate = 60, StatRates = new[] { 100, 100, 80, 80, 100, 100, 140, 140 }, RaceRates = new[] { 105, 110, 95, 100 } },
-            new ClassLevel { Job = 9, Level = 1, Points = 0, HpRate = 60, StatRates = new[] { 80, 80, 100, 100, 100, 200, 80, 80 }, RaceRates = new[] { 105, 110, 100, 105 } },
-            new ClassLevel { Job = 9, Level = 2, Points = 250, HpRate = 60, StatRates = new[] { 80, 80, 100, 100, 100, 200, 80, 80 }, RaceRates = new[] { 105, 110, 100, 105 } },
-            new ClassLevel { Job = 9, Level = 3, Points = 500, HpRate = 60, StatRates = new[] { 80, 80, 100, 100, 100, 200, 80, 80 }, RaceRates = new[] { 105, 110, 100, 105 } },
-            new ClassLevel { Job = 9, Level = 4, Points = 750, HpRate = 60, StatRates = new[] { 80, 80, 100, 100, 100, 200, 80, 80 }, RaceRates = new[] { 105, 110, 100, 105 } },
-            new ClassLevel { Job = 9, Level = 5, Points = 1000, HpRate = 60, StatRates = new[] { 80, 80, 100, 100, 100, 200, 80, 80 }, RaceRates = new[] { 105, 110, 100, 105 } },
-            new ClassLevel { Job = 9, Level = 6, Points = 1250, HpRate = 60, StatRates = new[] { 80, 80, 100, 100, 100, 200, 80, 80 }, RaceRates = new[] { 105, 110, 100, 105 } },
-            new ClassLevel { Job = 9, Level = 7, Points = 1500, HpRate = 60, StatRates = new[] { 80, 80, 100, 100, 100, 200, 80, 80 }, RaceRates = new[] { 105, 110, 100, 105 } },
-            new ClassLevel { Job = 9, Level = 8, Points = 1750, HpRate = 60, StatRates = new[] { 80, 80, 100, 100, 100, 200, 80, 80 }, RaceRates = new[] { 105, 110, 100, 105 } },
-            new ClassLevel { Job = 9, Level = 9, Points = 2000, HpRate = 60, StatRates = new[] { 80, 80, 100, 100, 100, 200, 80, 80 }, RaceRates = new[] { 105, 110, 100, 105 } },
-            new ClassLevel { Job = 9, Level = 10, Points = 2250, HpRate = 60, StatRates = new[] { 80, 80, 100, 100, 100, 200, 80, 80 }, RaceRates = new[] { 105, 110, 100, 105 } },
-            new ClassLevel { Job = 9, Level = 11, Points = 2500, HpRate = 120, StatRates = new[] { 60, 80, 80, 100, 100, 100, 200, 80 }, RaceRates = new[] { 80, 105, 110, 100 } },
-            new ClassLevel { Job = 9, Level = 12, Points = 2800, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 9, Level = 13, Points = 3100, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 9, Level = 14, Points = 3400, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 9, Level = 15, Points = 3700, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 9, Level = 16, Points = 4000, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 9, Level = 17, Points = 4300, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 9, Level = 18, Points = 4600, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 9, Level = 19, Points = 4900, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 9, Level = 20, Points = 5200, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 9, Level = 21, Points = 5500, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 9, Level = 22, Points = 6000, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 9, Level = 23, Points = 6500, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 9, Level = 24, Points = 7000, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 9, Level = 25, Points = 7500, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 9, Level = 26, Points = 8000, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 9, Level = 27, Points = 8500, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 9, Level = 28, Points = 9000, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 9, Level = 29, Points = 9500, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
-            new ClassLevel { Job = 9, Level = 30, Points = 10000, HpRate = 120, StatRates = new[] { 155, 120, 100, 120, 140, 100, 60, 80 }, RaceRates = new[] { 105, 105, 110, 105 } },
+            new ClassLevel { Job = 3, Level = 1, Points = 0, HpRate = 100, StatRates = new[] { 100, 80, 96, 90, 120, 100, 75, 60 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 3, Level = 2, Points = 250, HpRate = 101, StatRates = new[] { 104, 82, 100, 90, 120, 100, 75, 60 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 3, Level = 3, Points = 500, HpRate = 102, StatRates = new[] { 108, 84, 104, 90, 120, 100, 75, 60 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 3, Level = 4, Points = 750, HpRate = 104, StatRates = new[] { 112, 87, 108, 90, 120, 100, 75, 60 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 3, Level = 5, Points = 1000, HpRate = 106, StatRates = new[] { 116, 90, 112, 90, 120, 100, 75, 60 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 3, Level = 6, Points = 1250, HpRate = 108, StatRates = new[] { 120, 95, 116, 90, 120, 100, 75, 70 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 3, Level = 7, Points = 1500, HpRate = 110, StatRates = new[] { 122, 100, 120, 90, 120, 100, 75, 70 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 3, Level = 8, Points = 1750, HpRate = 112, StatRates = new[] { 124, 105, 122, 90, 120, 100, 75, 70 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 3, Level = 9, Points = 2000, HpRate = 114, StatRates = new[] { 126, 110, 124, 90, 120, 100, 75, 70 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 3, Level = 10, Points = 2250, HpRate = 116, StatRates = new[] { 130, 120, 126, 90, 120, 100, 75, 70 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 3, Level = 11, Points = 2500, HpRate = 118, StatRates = new[] { 134, 122, 128, 110, 120, 100, 75, 80 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 3, Level = 12, Points = 2800, HpRate = 120, StatRates = new[] { 138, 124, 130, 110, 120, 100, 75, 80 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 3, Level = 13, Points = 3100, HpRate = 122, StatRates = new[] { 142, 126, 132, 110, 120, 100, 75, 80 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 3, Level = 14, Points = 3400, HpRate = 124, StatRates = new[] { 146, 128, 134, 110, 120, 100, 75, 80 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 3, Level = 15, Points = 3700, HpRate = 126, StatRates = new[] { 150, 130, 136, 110, 120, 100, 75, 80 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 3, Level = 16, Points = 4000, HpRate = 128, StatRates = new[] { 154, 132, 138, 110, 120, 100, 75, 90 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 3, Level = 17, Points = 4300, HpRate = 130, StatRates = new[] { 158, 134, 140, 110, 120, 100, 75, 90 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 3, Level = 18, Points = 4600, HpRate = 132, StatRates = new[] { 162, 136, 142, 110, 120, 100, 75, 90 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 3, Level = 19, Points = 4900, HpRate = 134, StatRates = new[] { 166, 138, 144, 110, 120, 100, 75, 90 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 3, Level = 20, Points = 5200, HpRate = 136, StatRates = new[] { 170, 140, 146, 110, 120, 100, 75, 90 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 3, Level = 21, Points = 5500, HpRate = 136, StatRates = new[] { 170, 140, 146, 110, 120, 100, 75, 90 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 3, Level = 22, Points = 6000, HpRate = 136, StatRates = new[] { 170, 140, 146, 110, 120, 100, 75, 90 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 3, Level = 23, Points = 6500, HpRate = 136, StatRates = new[] { 170, 140, 146, 110, 120, 100, 75, 90 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 3, Level = 24, Points = 7000, HpRate = 136, StatRates = new[] { 170, 140, 146, 110, 120, 100, 75, 90 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 3, Level = 25, Points = 7500, HpRate = 136, StatRates = new[] { 170, 140, 146, 110, 120, 100, 75, 90 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 3, Level = 26, Points = 8000, HpRate = 136, StatRates = new[] { 170, 140, 146, 110, 120, 100, 75, 90 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 3, Level = 27, Points = 8500, HpRate = 136, StatRates = new[] { 170, 140, 146, 110, 120, 100, 75, 90 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 3, Level = 28, Points = 9000, HpRate = 136, StatRates = new[] { 170, 140, 146, 110, 120, 100, 75, 90 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 3, Level = 29, Points = 9500, HpRate = 136, StatRates = new[] { 170, 140, 146, 110, 120, 100, 75, 90 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 3, Level = 30, Points = 10000, HpRate = 136, StatRates = new[] { 170, 140, 146, 110, 120, 100, 75, 90 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 4, Level = 1, Points = 0, HpRate = 80, StatRates = new[] { 80, 66, 100, 120, 120, 100, 102, 76 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 4, Level = 2, Points = 250, HpRate = 82, StatRates = new[] { 81, 68, 105, 120, 120, 100, 104, 78 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 4, Level = 3, Points = 500, HpRate = 84, StatRates = new[] { 83, 70, 110, 120, 120, 100, 106, 80 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 4, Level = 4, Points = 750, HpRate = 86, StatRates = new[] { 85, 72, 115, 120, 120, 100, 108, 82 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 4, Level = 5, Points = 1000, HpRate = 88, StatRates = new[] { 86, 74, 120, 120, 120, 100, 110, 84 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 4, Level = 6, Points = 1250, HpRate = 90, StatRates = new[] { 88, 76, 125, 120, 120, 100, 112, 86 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 4, Level = 7, Points = 1500, HpRate = 92, StatRates = new[] { 90, 78, 130, 120, 120, 100, 114, 88 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 4, Level = 8, Points = 1750, HpRate = 96, StatRates = new[] { 92, 80, 135, 120, 120, 100, 116, 90 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 4, Level = 9, Points = 2000, HpRate = 100, StatRates = new[] { 96, 84, 140, 120, 120, 100, 118, 94 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 4, Level = 10, Points = 2250, HpRate = 104, StatRates = new[] { 100, 90, 160, 120, 120, 100, 120, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 4, Level = 11, Points = 2500, HpRate = 106, StatRates = new[] { 118, 92, 162, 120, 120, 100, 122, 102 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 4, Level = 12, Points = 2800, HpRate = 106, StatRates = new[] { 122, 94, 164, 120, 120, 100, 124, 104 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 4, Level = 13, Points = 3100, HpRate = 108, StatRates = new[] { 126, 96, 166, 120, 120, 100, 126, 106 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 4, Level = 14, Points = 3400, HpRate = 108, StatRates = new[] { 130, 98, 168, 120, 120, 100, 128, 108 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 4, Level = 15, Points = 3700, HpRate = 110, StatRates = new[] { 134, 100, 170, 120, 120, 100, 130, 110 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 4, Level = 16, Points = 4000, HpRate = 110, StatRates = new[] { 138, 102, 172, 120, 120, 100, 132, 114 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 4, Level = 17, Points = 4300, HpRate = 112, StatRates = new[] { 142, 104, 174, 120, 120, 100, 134, 118 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 4, Level = 18, Points = 4600, HpRate = 114, StatRates = new[] { 142, 106, 176, 120, 120, 100, 136, 122 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 4, Level = 19, Points = 4900, HpRate = 116, StatRates = new[] { 146, 108, 178, 120, 120, 100, 138, 126 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 4, Level = 20, Points = 5200, HpRate = 118, StatRates = new[] { 150, 110, 180, 120, 120, 100, 140, 130 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 4, Level = 21, Points = 5500, HpRate = 118, StatRates = new[] { 150, 110, 180, 120, 120, 100, 140, 130 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 4, Level = 22, Points = 6000, HpRate = 118, StatRates = new[] { 150, 110, 180, 120, 120, 100, 140, 130 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 4, Level = 23, Points = 6500, HpRate = 118, StatRates = new[] { 150, 110, 180, 120, 120, 100, 140, 130 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 4, Level = 24, Points = 7000, HpRate = 118, StatRates = new[] { 150, 110, 180, 120, 120, 100, 140, 130 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 4, Level = 25, Points = 7500, HpRate = 118, StatRates = new[] { 150, 110, 180, 120, 120, 100, 140, 130 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 4, Level = 26, Points = 8000, HpRate = 118, StatRates = new[] { 150, 110, 180, 120, 120, 100, 140, 130 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 4, Level = 27, Points = 8500, HpRate = 118, StatRates = new[] { 150, 110, 180, 120, 120, 100, 140, 130 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 4, Level = 28, Points = 9000, HpRate = 118, StatRates = new[] { 150, 110, 180, 120, 120, 100, 140, 130 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 4, Level = 29, Points = 9500, HpRate = 118, StatRates = new[] { 150, 110, 180, 120, 120, 100, 140, 130 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 4, Level = 30, Points = 10000, HpRate = 118, StatRates = new[] { 150, 110, 180, 120, 120, 100, 140, 130 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 5, Level = 1, Points = 0, HpRate = 100, StatRates = new[] { 80, 90, 60, 160, 100, 100, 80, 84 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 5, Level = 2, Points = 250, HpRate = 102, StatRates = new[] { 82, 92, 62, 160, 100, 100, 82, 88 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 5, Level = 3, Points = 500, HpRate = 104, StatRates = new[] { 84, 94, 64, 160, 100, 100, 84, 92 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 5, Level = 4, Points = 750, HpRate = 106, StatRates = new[] { 88, 98, 66, 160, 100, 100, 88, 96 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 5, Level = 5, Points = 1000, HpRate = 108, StatRates = new[] { 100, 102, 68, 160, 100, 100, 92, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 5, Level = 6, Points = 1250, HpRate = 110, StatRates = new[] { 102, 106, 70, 160, 100, 100, 96, 104 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 5, Level = 7, Points = 1500, HpRate = 114, StatRates = new[] { 106, 110, 72, 160, 100, 100, 100, 108 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 5, Level = 8, Points = 1750, HpRate = 118, StatRates = new[] { 110, 114, 74, 160, 100, 100, 104, 116 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 5, Level = 9, Points = 2000, HpRate = 124, StatRates = new[] { 114, 118, 76, 160, 100, 100, 108, 122 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 5, Level = 10, Points = 2250, HpRate = 130, StatRates = new[] { 118, 122, 80, 160, 100, 100, 112, 126 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 5, Level = 11, Points = 2500, HpRate = 132, StatRates = new[] { 122, 124, 85, 170, 100, 100, 114, 128 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 5, Level = 12, Points = 2800, HpRate = 134, StatRates = new[] { 126, 126, 90, 170, 100, 100, 118, 132 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 5, Level = 13, Points = 3100, HpRate = 136, StatRates = new[] { 128, 128, 95, 170, 100, 100, 122, 138 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 5, Level = 14, Points = 3400, HpRate = 138, StatRates = new[] { 134, 130, 100, 180, 100, 100, 126, 144 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 5, Level = 15, Points = 3700, HpRate = 140, StatRates = new[] { 138, 132, 105, 180, 100, 100, 130, 150 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 5, Level = 16, Points = 4000, HpRate = 142, StatRates = new[] { 142, 134, 110, 180, 100, 100, 134, 156 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 5, Level = 17, Points = 4300, HpRate = 144, StatRates = new[] { 146, 136, 115, 190, 100, 100, 138, 162 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 5, Level = 18, Points = 4600, HpRate = 146, StatRates = new[] { 150, 138, 120, 190, 100, 100, 142, 168 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 5, Level = 19, Points = 4900, HpRate = 148, StatRates = new[] { 154, 142, 125, 190, 100, 100, 146, 174 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 5, Level = 20, Points = 5200, HpRate = 150, StatRates = new[] { 160, 150, 130, 200, 100, 100, 150, 180 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 5, Level = 21, Points = 5500, HpRate = 150, StatRates = new[] { 160, 150, 130, 200, 100, 100, 150, 180 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 5, Level = 22, Points = 6000, HpRate = 150, StatRates = new[] { 160, 150, 130, 200, 100, 100, 150, 180 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 5, Level = 23, Points = 6500, HpRate = 150, StatRates = new[] { 160, 150, 130, 200, 100, 100, 150, 180 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 5, Level = 24, Points = 7000, HpRate = 150, StatRates = new[] { 160, 150, 130, 200, 100, 100, 150, 180 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 5, Level = 25, Points = 7500, HpRate = 150, StatRates = new[] { 160, 150, 130, 200, 100, 100, 150, 180 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 5, Level = 26, Points = 8000, HpRate = 150, StatRates = new[] { 160, 150, 130, 200, 100, 100, 150, 180 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 5, Level = 27, Points = 8500, HpRate = 150, StatRates = new[] { 160, 150, 130, 200, 100, 100, 150, 180 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 5, Level = 28, Points = 9000, HpRate = 150, StatRates = new[] { 160, 150, 130, 200, 100, 100, 150, 180 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 5, Level = 29, Points = 9500, HpRate = 150, StatRates = new[] { 160, 150, 130, 200, 100, 100, 150, 180 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 5, Level = 30, Points = 10000, HpRate = 150, StatRates = new[] { 160, 150, 130, 200, 100, 100, 150, 180 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 6, Level = 1, Points = 0, HpRate = 100, StatRates = new[] { 130, 120, 76, 50, 100, 100, 30, 56 }, RaceRates = new[] { 100, 100, 100, 103 } },
+            new ClassLevel { Job = 6, Level = 2, Points = 250, HpRate = 104, StatRates = new[] { 132, 124, 78, 50, 100, 100, 30, 56 }, RaceRates = new[] { 100, 100, 100, 103 } },
+            new ClassLevel { Job = 6, Level = 3, Points = 500, HpRate = 108, StatRates = new[] { 134, 128, 80, 50, 100, 100, 30, 56 }, RaceRates = new[] { 100, 100, 100, 103 } },
+            new ClassLevel { Job = 6, Level = 4, Points = 750, HpRate = 112, StatRates = new[] { 136, 132, 82, 50, 100, 100, 30, 56 }, RaceRates = new[] { 100, 100, 100, 103 } },
+            new ClassLevel { Job = 6, Level = 5, Points = 1000, HpRate = 116, StatRates = new[] { 138, 136, 84, 50, 100, 100, 30, 56 }, RaceRates = new[] { 100, 100, 100, 103 } },
+            new ClassLevel { Job = 6, Level = 6, Points = 1250, HpRate = 120, StatRates = new[] { 140, 140, 86, 50, 100, 100, 30, 66 }, RaceRates = new[] { 100, 100, 100, 103 } },
+            new ClassLevel { Job = 6, Level = 7, Points = 1500, HpRate = 124, StatRates = new[] { 143, 144, 88, 50, 100, 100, 30, 66 }, RaceRates = new[] { 100, 100, 100, 103 } },
+            new ClassLevel { Job = 6, Level = 8, Points = 1750, HpRate = 128, StatRates = new[] { 145, 146, 92, 50, 100, 100, 30, 66 }, RaceRates = new[] { 100, 100, 100, 103 } },
+            new ClassLevel { Job = 6, Level = 9, Points = 2000, HpRate = 132, StatRates = new[] { 147, 148, 96, 50, 100, 100, 30, 66 }, RaceRates = new[] { 100, 100, 100, 103 } },
+            new ClassLevel { Job = 6, Level = 10, Points = 2250, HpRate = 136, StatRates = new[] { 150, 150, 100, 50, 100, 100, 30, 66 }, RaceRates = new[] { 100, 100, 100, 103 } },
+            new ClassLevel { Job = 6, Level = 11, Points = 2500, HpRate = 139, StatRates = new[] { 152, 152, 102, 50, 100, 100, 30, 76 }, RaceRates = new[] { 100, 100, 100, 103 } },
+            new ClassLevel { Job = 6, Level = 12, Points = 2800, HpRate = 142, StatRates = new[] { 156, 154, 104, 50, 100, 100, 30, 76 }, RaceRates = new[] { 100, 100, 100, 103 } },
+            new ClassLevel { Job = 6, Level = 13, Points = 3100, HpRate = 145, StatRates = new[] { 160, 156, 106, 50, 100, 100, 30, 76 }, RaceRates = new[] { 100, 100, 100, 103 } },
+            new ClassLevel { Job = 6, Level = 14, Points = 3400, HpRate = 147, StatRates = new[] { 164, 158, 108, 50, 100, 100, 30, 76 }, RaceRates = new[] { 100, 100, 100, 103 } },
+            new ClassLevel { Job = 6, Level = 15, Points = 3700, HpRate = 149, StatRates = new[] { 168, 160, 110, 50, 100, 100, 30, 76 }, RaceRates = new[] { 100, 100, 100, 103 } },
+            new ClassLevel { Job = 6, Level = 16, Points = 4000, HpRate = 151, StatRates = new[] { 172, 164, 112, 50, 100, 100, 30, 86 }, RaceRates = new[] { 100, 100, 100, 103 } },
+            new ClassLevel { Job = 6, Level = 17, Points = 4300, HpRate = 155, StatRates = new[] { 176, 168, 114, 50, 100, 100, 30, 86 }, RaceRates = new[] { 100, 100, 100, 103 } },
+            new ClassLevel { Job = 6, Level = 18, Points = 4600, HpRate = 157, StatRates = new[] { 180, 172, 116, 50, 100, 100, 30, 86 }, RaceRates = new[] { 100, 100, 100, 103 } },
+            new ClassLevel { Job = 6, Level = 19, Points = 4900, HpRate = 161, StatRates = new[] { 182, 176, 120, 50, 100, 100, 30, 86 }, RaceRates = new[] { 100, 100, 100, 103 } },
+            new ClassLevel { Job = 6, Level = 20, Points = 5200, HpRate = 165, StatRates = new[] { 185, 180, 124, 50, 100, 100, 30, 86 }, RaceRates = new[] { 100, 100, 100, 103 } },
+            new ClassLevel { Job = 6, Level = 21, Points = 5500, HpRate = 165, StatRates = new[] { 185, 180, 124, 50, 100, 100, 30, 86 }, RaceRates = new[] { 100, 100, 100, 103 } },
+            new ClassLevel { Job = 6, Level = 22, Points = 6000, HpRate = 165, StatRates = new[] { 185, 180, 124, 50, 100, 100, 30, 86 }, RaceRates = new[] { 100, 100, 100, 103 } },
+            new ClassLevel { Job = 6, Level = 23, Points = 6500, HpRate = 165, StatRates = new[] { 185, 180, 124, 50, 100, 100, 30, 86 }, RaceRates = new[] { 100, 100, 100, 103 } },
+            new ClassLevel { Job = 6, Level = 24, Points = 7000, HpRate = 165, StatRates = new[] { 185, 180, 124, 50, 100, 100, 30, 86 }, RaceRates = new[] { 100, 100, 100, 103 } },
+            new ClassLevel { Job = 6, Level = 25, Points = 7500, HpRate = 165, StatRates = new[] { 185, 180, 124, 50, 100, 100, 30, 86 }, RaceRates = new[] { 100, 100, 100, 103 } },
+            new ClassLevel { Job = 6, Level = 26, Points = 8000, HpRate = 165, StatRates = new[] { 185, 180, 124, 50, 100, 100, 30, 86 }, RaceRates = new[] { 100, 100, 100, 103 } },
+            new ClassLevel { Job = 6, Level = 27, Points = 8500, HpRate = 165, StatRates = new[] { 185, 180, 124, 50, 100, 100, 30, 86 }, RaceRates = new[] { 100, 100, 100, 103 } },
+            new ClassLevel { Job = 6, Level = 28, Points = 9000, HpRate = 165, StatRates = new[] { 185, 180, 124, 50, 100, 100, 30, 86 }, RaceRates = new[] { 100, 100, 100, 103 } },
+            new ClassLevel { Job = 6, Level = 29, Points = 9500, HpRate = 165, StatRates = new[] { 185, 180, 124, 50, 100, 100, 30, 86 }, RaceRates = new[] { 100, 100, 100, 103 } },
+            new ClassLevel { Job = 6, Level = 30, Points = 10000, HpRate = 165, StatRates = new[] { 185, 180, 124, 50, 100, 100, 30, 86 }, RaceRates = new[] { 100, 100, 100, 103 } },
+            new ClassLevel { Job = 7, Level = 1, Points = 0, HpRate = 84, StatRates = new[] { 98, 60, 156, 140, 125, 100, 75, 56 }, RaceRates = new[] { 100, 100, 103, 100 } },
+            new ClassLevel { Job = 7, Level = 2, Points = 250, HpRate = 86, StatRates = new[] { 100, 62, 160, 140, 125, 100, 75, 56 }, RaceRates = new[] { 100, 100, 103, 100 } },
+            new ClassLevel { Job = 7, Level = 3, Points = 500, HpRate = 88, StatRates = new[] { 102, 64, 164, 140, 125, 100, 75, 56 }, RaceRates = new[] { 100, 100, 103, 100 } },
+            new ClassLevel { Job = 7, Level = 4, Points = 750, HpRate = 92, StatRates = new[] { 104, 68, 168, 140, 125, 100, 75, 56 }, RaceRates = new[] { 100, 100, 103, 100 } },
+            new ClassLevel { Job = 7, Level = 5, Points = 1000, HpRate = 96, StatRates = new[] { 106, 70, 172, 140, 125, 100, 75, 56 }, RaceRates = new[] { 100, 100, 103, 100 } },
+            new ClassLevel { Job = 7, Level = 6, Points = 1250, HpRate = 100, StatRates = new[] { 108, 72, 176, 140, 125, 100, 75, 66 }, RaceRates = new[] { 100, 100, 103, 100 } },
+            new ClassLevel { Job = 7, Level = 7, Points = 1500, HpRate = 104, StatRates = new[] { 110, 74, 182, 140, 125, 100, 75, 66 }, RaceRates = new[] { 100, 100, 103, 100 } },
+            new ClassLevel { Job = 7, Level = 8, Points = 1750, HpRate = 108, StatRates = new[] { 112, 76, 188, 140, 125, 100, 75, 66 }, RaceRates = new[] { 100, 100, 103, 100 } },
+            new ClassLevel { Job = 7, Level = 9, Points = 2000, HpRate = 112, StatRates = new[] { 116, 78, 194, 140, 125, 100, 75, 66 }, RaceRates = new[] { 100, 100, 103, 100 } },
+            new ClassLevel { Job = 7, Level = 10, Points = 2250, HpRate = 116, StatRates = new[] { 120, 80, 200, 140, 125, 100, 75, 66 }, RaceRates = new[] { 100, 100, 103, 100 } },
+            new ClassLevel { Job = 7, Level = 11, Points = 2500, HpRate = 118, StatRates = new[] { 122, 84, 204, 140, 125, 100, 75, 76 }, RaceRates = new[] { 100, 100, 103, 100 } },
+            new ClassLevel { Job = 7, Level = 12, Points = 2800, HpRate = 118, StatRates = new[] { 124, 88, 208, 140, 125, 100, 75, 76 }, RaceRates = new[] { 100, 100, 103, 100 } },
+            new ClassLevel { Job = 7, Level = 13, Points = 3100, HpRate = 120, StatRates = new[] { 126, 92, 212, 140, 125, 100, 75, 76 }, RaceRates = new[] { 100, 100, 103, 100 } },
+            new ClassLevel { Job = 7, Level = 14, Points = 3400, HpRate = 120, StatRates = new[] { 128, 96, 216, 140, 125, 100, 75, 76 }, RaceRates = new[] { 100, 100, 103, 100 } },
+            new ClassLevel { Job = 7, Level = 15, Points = 3700, HpRate = 122, StatRates = new[] { 130, 100, 220, 140, 125, 100, 75, 76 }, RaceRates = new[] { 100, 100, 103, 100 } },
+            new ClassLevel { Job = 7, Level = 16, Points = 4000, HpRate = 122, StatRates = new[] { 132, 104, 222, 140, 125, 100, 75, 86 }, RaceRates = new[] { 100, 100, 103, 100 } },
+            new ClassLevel { Job = 7, Level = 17, Points = 4300, HpRate = 124, StatRates = new[] { 134, 108, 224, 140, 125, 100, 75, 86 }, RaceRates = new[] { 100, 100, 103, 100 } },
+            new ClassLevel { Job = 7, Level = 18, Points = 4600, HpRate = 124, StatRates = new[] { 136, 112, 226, 140, 125, 100, 75, 86 }, RaceRates = new[] { 100, 100, 103, 100 } },
+            new ClassLevel { Job = 7, Level = 19, Points = 4900, HpRate = 126, StatRates = new[] { 138, 116, 228, 140, 125, 100, 75, 86 }, RaceRates = new[] { 100, 100, 103, 100 } },
+            new ClassLevel { Job = 7, Level = 20, Points = 5200, HpRate = 126, StatRates = new[] { 140, 120, 230, 140, 125, 100, 75, 86 }, RaceRates = new[] { 100, 100, 103, 100 } },
+            new ClassLevel { Job = 7, Level = 21, Points = 5500, HpRate = 126, StatRates = new[] { 140, 120, 230, 140, 125, 100, 75, 86 }, RaceRates = new[] { 100, 100, 103, 100 } },
+            new ClassLevel { Job = 7, Level = 22, Points = 6000, HpRate = 126, StatRates = new[] { 140, 120, 230, 140, 125, 100, 75, 86 }, RaceRates = new[] { 100, 100, 103, 100 } },
+            new ClassLevel { Job = 7, Level = 23, Points = 6500, HpRate = 126, StatRates = new[] { 140, 120, 230, 140, 125, 100, 75, 86 }, RaceRates = new[] { 100, 100, 103, 100 } },
+            new ClassLevel { Job = 7, Level = 24, Points = 7000, HpRate = 126, StatRates = new[] { 140, 120, 230, 140, 125, 100, 75, 86 }, RaceRates = new[] { 100, 100, 103, 100 } },
+            new ClassLevel { Job = 7, Level = 25, Points = 7500, HpRate = 126, StatRates = new[] { 140, 120, 230, 140, 125, 100, 75, 86 }, RaceRates = new[] { 100, 100, 103, 100 } },
+            new ClassLevel { Job = 7, Level = 26, Points = 8000, HpRate = 126, StatRates = new[] { 140, 120, 230, 140, 125, 100, 75, 86 }, RaceRates = new[] { 100, 100, 103, 100 } },
+            new ClassLevel { Job = 7, Level = 27, Points = 8500, HpRate = 126, StatRates = new[] { 140, 120, 230, 140, 125, 100, 75, 86 }, RaceRates = new[] { 100, 100, 103, 100 } },
+            new ClassLevel { Job = 7, Level = 28, Points = 9000, HpRate = 126, StatRates = new[] { 140, 120, 230, 140, 125, 100, 75, 86 }, RaceRates = new[] { 100, 100, 103, 100 } },
+            new ClassLevel { Job = 7, Level = 29, Points = 9500, HpRate = 126, StatRates = new[] { 140, 120, 230, 140, 125, 100, 75, 86 }, RaceRates = new[] { 100, 100, 103, 100 } },
+            new ClassLevel { Job = 7, Level = 30, Points = 10000, HpRate = 126, StatRates = new[] { 140, 120, 230, 140, 125, 100, 75, 86 }, RaceRates = new[] { 100, 100, 103, 100 } },
+            new ClassLevel { Job = 8, Level = 1, Points = 0, HpRate = 90, StatRates = new[] { 50, 50, 50, 200, 100, 100, 120, 200 }, RaceRates = new[] { 100, 103, 100, 100 } },
+            new ClassLevel { Job = 8, Level = 2, Points = 250, HpRate = 91, StatRates = new[] { 51, 51, 51, 200, 100, 100, 125, 205 }, RaceRates = new[] { 100, 103, 100, 100 } },
+            new ClassLevel { Job = 8, Level = 3, Points = 500, HpRate = 92, StatRates = new[] { 52, 52, 52, 200, 100, 100, 130, 210 }, RaceRates = new[] { 100, 103, 100, 100 } },
+            new ClassLevel { Job = 8, Level = 4, Points = 750, HpRate = 93, StatRates = new[] { 53, 53, 53, 200, 100, 100, 132, 215 }, RaceRates = new[] { 100, 103, 100, 100 } },
+            new ClassLevel { Job = 8, Level = 5, Points = 1000, HpRate = 94, StatRates = new[] { 54, 54, 54, 200, 100, 100, 134, 220 }, RaceRates = new[] { 100, 103, 100, 100 } },
+            new ClassLevel { Job = 8, Level = 6, Points = 1250, HpRate = 95, StatRates = new[] { 55, 55, 55, 200, 100, 100, 136, 225 }, RaceRates = new[] { 100, 103, 100, 100 } },
+            new ClassLevel { Job = 8, Level = 7, Points = 1500, HpRate = 96, StatRates = new[] { 56, 56, 56, 200, 100, 100, 138, 230 }, RaceRates = new[] { 100, 103, 100, 100 } },
+            new ClassLevel { Job = 8, Level = 8, Points = 1750, HpRate = 97, StatRates = new[] { 57, 57, 57, 200, 100, 100, 140, 235 }, RaceRates = new[] { 100, 103, 100, 100 } },
+            new ClassLevel { Job = 8, Level = 9, Points = 2000, HpRate = 98, StatRates = new[] { 58, 58, 58, 200, 100, 100, 142, 240 }, RaceRates = new[] { 100, 103, 100, 100 } },
+            new ClassLevel { Job = 8, Level = 10, Points = 2250, HpRate = 99, StatRates = new[] { 60, 60, 60, 200, 100, 100, 144, 245 }, RaceRates = new[] { 100, 103, 100, 100 } },
+            new ClassLevel { Job = 8, Level = 11, Points = 2500, HpRate = 100, StatRates = new[] { 62, 62, 62, 200, 100, 100, 146, 245 }, RaceRates = new[] { 100, 103, 100, 100 } },
+            new ClassLevel { Job = 8, Level = 12, Points = 2800, HpRate = 101, StatRates = new[] { 62, 64, 64, 200, 100, 100, 148, 245 }, RaceRates = new[] { 100, 103, 100, 100 } },
+            new ClassLevel { Job = 8, Level = 13, Points = 3100, HpRate = 102, StatRates = new[] { 64, 66, 66, 200, 100, 100, 150, 245 }, RaceRates = new[] { 100, 103, 100, 100 } },
+            new ClassLevel { Job = 8, Level = 14, Points = 3400, HpRate = 103, StatRates = new[] { 64, 68, 68, 200, 100, 100, 152, 245 }, RaceRates = new[] { 100, 103, 100, 100 } },
+            new ClassLevel { Job = 8, Level = 15, Points = 3700, HpRate = 104, StatRates = new[] { 66, 70, 70, 200, 100, 100, 154, 245 }, RaceRates = new[] { 100, 103, 100, 100 } },
+            new ClassLevel { Job = 8, Level = 16, Points = 4000, HpRate = 105, StatRates = new[] { 66, 72, 72, 200, 100, 100, 156, 245 }, RaceRates = new[] { 100, 103, 100, 100 } },
+            new ClassLevel { Job = 8, Level = 17, Points = 4300, HpRate = 106, StatRates = new[] { 68, 74, 74, 200, 100, 100, 158, 245 }, RaceRates = new[] { 100, 103, 100, 100 } },
+            new ClassLevel { Job = 8, Level = 18, Points = 4600, HpRate = 107, StatRates = new[] { 68, 76, 76, 200, 100, 100, 162, 245 }, RaceRates = new[] { 100, 103, 100, 100 } },
+            new ClassLevel { Job = 8, Level = 19, Points = 4900, HpRate = 108, StatRates = new[] { 70, 78, 78, 200, 100, 100, 166, 245 }, RaceRates = new[] { 100, 103, 100, 100 } },
+            new ClassLevel { Job = 8, Level = 20, Points = 5200, HpRate = 112, StatRates = new[] { 70, 80, 80, 200, 100, 100, 170, 245 }, RaceRates = new[] { 100, 103, 100, 100 } },
+            new ClassLevel { Job = 8, Level = 21, Points = 5500, HpRate = 112, StatRates = new[] { 70, 80, 80, 200, 100, 100, 170, 245 }, RaceRates = new[] { 100, 103, 100, 100 } },
+            new ClassLevel { Job = 8, Level = 22, Points = 6000, HpRate = 112, StatRates = new[] { 70, 80, 80, 200, 100, 100, 170, 245 }, RaceRates = new[] { 100, 103, 100, 100 } },
+            new ClassLevel { Job = 8, Level = 23, Points = 6500, HpRate = 112, StatRates = new[] { 70, 80, 80, 200, 100, 100, 170, 245 }, RaceRates = new[] { 100, 103, 100, 100 } },
+            new ClassLevel { Job = 8, Level = 24, Points = 7000, HpRate = 112, StatRates = new[] { 70, 80, 80, 200, 100, 100, 170, 245 }, RaceRates = new[] { 100, 103, 100, 100 } },
+            new ClassLevel { Job = 8, Level = 25, Points = 7500, HpRate = 112, StatRates = new[] { 70, 80, 80, 200, 100, 100, 170, 245 }, RaceRates = new[] { 100, 103, 100, 100 } },
+            new ClassLevel { Job = 8, Level = 26, Points = 8000, HpRate = 112, StatRates = new[] { 70, 80, 80, 200, 100, 100, 170, 245 }, RaceRates = new[] { 100, 103, 100, 100 } },
+            new ClassLevel { Job = 8, Level = 27, Points = 8500, HpRate = 112, StatRates = new[] { 70, 80, 80, 200, 100, 100, 170, 245 }, RaceRates = new[] { 100, 103, 100, 100 } },
+            new ClassLevel { Job = 8, Level = 28, Points = 9000, HpRate = 112, StatRates = new[] { 70, 80, 80, 200, 100, 100, 170, 245 }, RaceRates = new[] { 100, 103, 100, 100 } },
+            new ClassLevel { Job = 8, Level = 29, Points = 9500, HpRate = 112, StatRates = new[] { 70, 80, 80, 200, 100, 100, 170, 245 }, RaceRates = new[] { 100, 103, 100, 100 } },
+            new ClassLevel { Job = 8, Level = 30, Points = 10000, HpRate = 112, StatRates = new[] { 70, 80, 80, 200, 100, 100, 170, 245 }, RaceRates = new[] { 100, 103, 100, 100 } },
+            new ClassLevel { Job = 9, Level = 1, Points = 0, HpRate = 50, StatRates = new[] { 66, 56, 50, 100, 100, 100, 30, 70 }, RaceRates = new[] { 103, 100, 100, 100 } },
+            new ClassLevel { Job = 9, Level = 2, Points = 250, HpRate = 60, StatRates = new[] { 70, 60, 60, 100, 100, 100, 30, 70 }, RaceRates = new[] { 103, 100, 100, 100 } },
+            new ClassLevel { Job = 9, Level = 3, Points = 500, HpRate = 70, StatRates = new[] { 74, 62, 70, 100, 100, 100, 30, 70 }, RaceRates = new[] { 103, 100, 100, 100 } },
+            new ClassLevel { Job = 9, Level = 4, Points = 750, HpRate = 80, StatRates = new[] { 78, 64, 80, 100, 100, 100, 30, 70 }, RaceRates = new[] { 103, 100, 100, 100 } },
+            new ClassLevel { Job = 9, Level = 5, Points = 1000, HpRate = 90, StatRates = new[] { 82, 66, 90, 100, 100, 100, 30, 70 }, RaceRates = new[] { 103, 100, 100, 100 } },
+            new ClassLevel { Job = 9, Level = 6, Points = 1250, HpRate = 100, StatRates = new[] { 86, 68, 100, 100, 100, 100, 30, 80 }, RaceRates = new[] { 103, 100, 100, 100 } },
+            new ClassLevel { Job = 9, Level = 7, Points = 1500, HpRate = 105, StatRates = new[] { 90, 70, 100, 100, 100, 100, 30, 80 }, RaceRates = new[] { 103, 100, 100, 100 } },
+            new ClassLevel { Job = 9, Level = 8, Points = 1750, HpRate = 110, StatRates = new[] { 94, 72, 100, 100, 100, 100, 30, 80 }, RaceRates = new[] { 103, 100, 100, 100 } },
+            new ClassLevel { Job = 9, Level = 9, Points = 2000, HpRate = 115, StatRates = new[] { 100, 76, 100, 100, 100, 100, 30, 80 }, RaceRates = new[] { 103, 100, 100, 100 } },
+            new ClassLevel { Job = 9, Level = 10, Points = 2250, HpRate = 120, StatRates = new[] { 110, 80, 100, 100, 100, 100, 30, 80 }, RaceRates = new[] { 103, 100, 100, 100 } },
+            new ClassLevel { Job = 9, Level = 11, Points = 2500, HpRate = 122, StatRates = new[] { 112, 82, 102, 100, 100, 100, 30, 90 }, RaceRates = new[] { 103, 100, 100, 100 } },
+            new ClassLevel { Job = 9, Level = 12, Points = 2800, HpRate = 124, StatRates = new[] { 114, 84, 104, 100, 100, 100, 30, 90 }, RaceRates = new[] { 103, 100, 100, 100 } },
+            new ClassLevel { Job = 9, Level = 13, Points = 3100, HpRate = 126, StatRates = new[] { 116, 86, 106, 100, 100, 100, 30, 90 }, RaceRates = new[] { 103, 100, 100, 100 } },
+            new ClassLevel { Job = 9, Level = 14, Points = 3400, HpRate = 128, StatRates = new[] { 118, 88, 108, 100, 100, 100, 30, 90 }, RaceRates = new[] { 103, 100, 100, 100 } },
+            new ClassLevel { Job = 9, Level = 15, Points = 3700, HpRate = 130, StatRates = new[] { 120, 90, 110, 100, 100, 100, 30, 90 }, RaceRates = new[] { 103, 100, 100, 100 } },
+            new ClassLevel { Job = 9, Level = 16, Points = 4000, HpRate = 132, StatRates = new[] { 122, 92, 112, 100, 100, 100, 30, 100 }, RaceRates = new[] { 103, 100, 100, 100 } },
+            new ClassLevel { Job = 9, Level = 17, Points = 4300, HpRate = 134, StatRates = new[] { 124, 94, 114, 100, 100, 100, 30, 100 }, RaceRates = new[] { 103, 100, 100, 100 } },
+            new ClassLevel { Job = 9, Level = 18, Points = 4600, HpRate = 136, StatRates = new[] { 126, 96, 116, 100, 100, 100, 30, 100 }, RaceRates = new[] { 103, 100, 100, 100 } },
+            new ClassLevel { Job = 9, Level = 19, Points = 4900, HpRate = 138, StatRates = new[] { 128, 98, 118, 100, 100, 100, 30, 100 }, RaceRates = new[] { 103, 100, 100, 100 } },
+            new ClassLevel { Job = 9, Level = 20, Points = 5200, HpRate = 140, StatRates = new[] { 130, 100, 120, 100, 100, 100, 30, 100 }, RaceRates = new[] { 103, 100, 100, 100 } },
+            new ClassLevel { Job = 9, Level = 21, Points = 5500, HpRate = 140, StatRates = new[] { 130, 100, 120, 100, 100, 100, 30, 100 }, RaceRates = new[] { 103, 100, 100, 100 } },
+            new ClassLevel { Job = 9, Level = 22, Points = 6000, HpRate = 140, StatRates = new[] { 130, 100, 120, 100, 100, 100, 30, 100 }, RaceRates = new[] { 103, 100, 100, 100 } },
+            new ClassLevel { Job = 9, Level = 23, Points = 6500, HpRate = 140, StatRates = new[] { 130, 100, 120, 100, 100, 100, 30, 100 }, RaceRates = new[] { 103, 100, 100, 100 } },
+            new ClassLevel { Job = 9, Level = 24, Points = 7000, HpRate = 140, StatRates = new[] { 130, 100, 120, 100, 100, 100, 30, 100 }, RaceRates = new[] { 103, 100, 100, 100 } },
+            new ClassLevel { Job = 9, Level = 25, Points = 7500, HpRate = 140, StatRates = new[] { 130, 100, 120, 100, 100, 100, 30, 100 }, RaceRates = new[] { 103, 100, 100, 100 } },
+            new ClassLevel { Job = 9, Level = 26, Points = 8000, HpRate = 140, StatRates = new[] { 130, 100, 120, 100, 100, 100, 30, 100 }, RaceRates = new[] { 103, 100, 100, 100 } },
+            new ClassLevel { Job = 9, Level = 27, Points = 8500, HpRate = 140, StatRates = new[] { 130, 100, 120, 100, 100, 100, 30, 100 }, RaceRates = new[] { 103, 100, 100, 100 } },
+            new ClassLevel { Job = 9, Level = 28, Points = 9000, HpRate = 140, StatRates = new[] { 130, 100, 120, 100, 100, 100, 30, 100 }, RaceRates = new[] { 103, 100, 100, 100 } },
+            new ClassLevel { Job = 9, Level = 29, Points = 9500, HpRate = 140, StatRates = new[] { 130, 100, 120, 100, 100, 100, 30, 100 }, RaceRates = new[] { 103, 100, 100, 100 } },
+            new ClassLevel { Job = 9, Level = 30, Points = 10000, HpRate = 140, StatRates = new[] { 130, 100, 120, 100, 100, 100, 30, 100 }, RaceRates = new[] { 103, 100, 100, 100 } },
             new ClassLevel { Job = 10, Level = 1, Points = 0, HpRate = 102, StatRates = new[] { 106, 122, 110, 210, 120, 100, 122, 90 }, RaceRates = new[] { 105, 100, 100, 100 } },
             new ClassLevel { Job = 10, Level = 2, Points = 100, HpRate = 106, StatRates = new[] { 108, 124, 112, 212, 120, 100, 124, 90 }, RaceRates = new[] { 105, 100, 100, 100 } },
             new ClassLevel { Job = 10, Level = 3, Points = 200, HpRate = 108, StatRates = new[] { 110, 126, 114, 214, 120, 100, 125, 90 }, RaceRates = new[] { 105, 100, 100, 100 } },
@@ -11620,36 +13169,36 @@ namespace PsuServer.Generated
             new ClassLevel { Job = 14, Level = 28, Points = 9000, HpRate = 85, StatRates = new[] { 50, 100, 50, 100, 80, 100, 152, 254 }, RaceRates = new[] { 100, 100, 100, 100 } },
             new ClassLevel { Job = 14, Level = 29, Points = 9500, HpRate = 85, StatRates = new[] { 50, 100, 50, 100, 80, 100, 152, 254 }, RaceRates = new[] { 100, 100, 100, 100 } },
             new ClassLevel { Job = 14, Level = 30, Points = 10000, HpRate = 85, StatRates = new[] { 50, 100, 50, 100, 80, 100, 152, 254 }, RaceRates = new[] { 100, 100, 100, 100 } },
-            new ClassLevel { Job = 15, Level = 1, Points = 0, HpRate = 100, StatRates = new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
-            new ClassLevel { Job = 15, Level = 2, Points = 100, HpRate = 100, StatRates = new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
-            new ClassLevel { Job = 15, Level = 3, Points = 200, HpRate = 100, StatRates = new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
-            new ClassLevel { Job = 15, Level = 4, Points = 300, HpRate = 100, StatRates = new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
-            new ClassLevel { Job = 15, Level = 5, Points = 400, HpRate = 100, StatRates = new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
-            new ClassLevel { Job = 15, Level = 6, Points = 500, HpRate = 100, StatRates = new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
-            new ClassLevel { Job = 15, Level = 7, Points = 600, HpRate = 100, StatRates = new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
-            new ClassLevel { Job = 15, Level = 8, Points = 700, HpRate = 100, StatRates = new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
-            new ClassLevel { Job = 15, Level = 9, Points = 800, HpRate = 100, StatRates = new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
-            new ClassLevel { Job = 15, Level = 10, Points = 900, HpRate = 100, StatRates = new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
-            new ClassLevel { Job = 15, Level = 11, Points = 2500, HpRate = 100, StatRates = new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
-            new ClassLevel { Job = 15, Level = 12, Points = 2800, HpRate = 100, StatRates = new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
-            new ClassLevel { Job = 15, Level = 13, Points = 3100, HpRate = 100, StatRates = new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
-            new ClassLevel { Job = 15, Level = 14, Points = 3400, HpRate = 100, StatRates = new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
-            new ClassLevel { Job = 15, Level = 15, Points = 3700, HpRate = 100, StatRates = new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
-            new ClassLevel { Job = 15, Level = 16, Points = 4000, HpRate = 100, StatRates = new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
-            new ClassLevel { Job = 15, Level = 17, Points = 4300, HpRate = 100, StatRates = new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
-            new ClassLevel { Job = 15, Level = 18, Points = 4600, HpRate = 100, StatRates = new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
-            new ClassLevel { Job = 15, Level = 19, Points = 4900, HpRate = 100, StatRates = new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
-            new ClassLevel { Job = 15, Level = 20, Points = 5200, HpRate = 100, StatRates = new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
-            new ClassLevel { Job = 15, Level = 21, Points = 5500, HpRate = 100, StatRates = new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
-            new ClassLevel { Job = 15, Level = 22, Points = 6000, HpRate = 100, StatRates = new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
-            new ClassLevel { Job = 15, Level = 23, Points = 6500, HpRate = 100, StatRates = new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
-            new ClassLevel { Job = 15, Level = 24, Points = 7000, HpRate = 100, StatRates = new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
-            new ClassLevel { Job = 15, Level = 25, Points = 7500, HpRate = 100, StatRates = new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
-            new ClassLevel { Job = 15, Level = 26, Points = 8000, HpRate = 100, StatRates = new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
-            new ClassLevel { Job = 15, Level = 27, Points = 8500, HpRate = 100, StatRates = new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
-            new ClassLevel { Job = 15, Level = 28, Points = 9000, HpRate = 100, StatRates = new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
-            new ClassLevel { Job = 15, Level = 29, Points = 9500, HpRate = 100, StatRates = new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
-            new ClassLevel { Job = 15, Level = 30, Points = 10000, HpRate = 100, StatRates = new[] { 100, 100, 100, 100, 100, 100, 100, 100 }, RaceRates = new[] { 100, 100, 100, 100 } },
+            new ClassLevel { Job = 15, Level = 1, Points = 0, HpRate = 79, StatRates = new[] { 91, 88, 53, 67, 100, 100, 120, 97 }, RaceRates = new[] { 100, 95, 100, 105 } },
+            new ClassLevel { Job = 15, Level = 2, Points = 100, HpRate = 79, StatRates = new[] { 92, 88, 54, 67, 100, 100, 121, 97 }, RaceRates = new[] { 100, 95, 100, 105 } },
+            new ClassLevel { Job = 15, Level = 3, Points = 200, HpRate = 80, StatRates = new[] { 94, 87, 54, 68, 100, 100, 122, 97 }, RaceRates = new[] { 100, 95, 100, 105 } },
+            new ClassLevel { Job = 15, Level = 4, Points = 300, HpRate = 80, StatRates = new[] { 95, 87, 54, 68, 100, 100, 122, 97 }, RaceRates = new[] { 100, 95, 100, 105 } },
+            new ClassLevel { Job = 15, Level = 5, Points = 400, HpRate = 80, StatRates = new[] { 97, 86, 55, 69, 100, 100, 123, 97 }, RaceRates = new[] { 100, 95, 100, 105 } },
+            new ClassLevel { Job = 15, Level = 6, Points = 500, HpRate = 80, StatRates = new[] { 98, 87, 55, 69, 100, 100, 125, 97 }, RaceRates = new[] { 100, 95, 100, 105 } },
+            new ClassLevel { Job = 15, Level = 7, Points = 600, HpRate = 80, StatRates = new[] { 104, 88, 55, 70, 100, 100, 117, 91 }, RaceRates = new[] { 100, 95, 100, 105 } },
+            new ClassLevel { Job = 15, Level = 8, Points = 700, HpRate = 80, StatRates = new[] { 105, 89, 55, 70, 100, 100, 118, 91 }, RaceRates = new[] { 100, 95, 100, 105 } },
+            new ClassLevel { Job = 15, Level = 9, Points = 800, HpRate = 80, StatRates = new[] { 107, 90, 55, 71, 100, 100, 119, 91 }, RaceRates = new[] { 100, 95, 100, 105 } },
+            new ClassLevel { Job = 15, Level = 10, Points = 900, HpRate = 80, StatRates = new[] { 108, 91, 56, 71, 100, 100, 120, 91 }, RaceRates = new[] { 100, 95, 100, 105 } },
+            new ClassLevel { Job = 15, Level = 11, Points = 2500, HpRate = 113, StatRates = new[] { 110, 89, 58, 72, 100, 100, 121, 91 }, RaceRates = new[] { 100, 95, 100, 105 } },
+            new ClassLevel { Job = 15, Level = 12, Points = 2800, HpRate = 113, StatRates = new[] { 109, 90, 59, 75, 100, 100, 122, 94 }, RaceRates = new[] { 100, 95, 100, 105 } },
+            new ClassLevel { Job = 15, Level = 13, Points = 3100, HpRate = 113, StatRates = new[] { 117, 88, 60, 75, 100, 100, 115, 88 }, RaceRates = new[] { 100, 95, 100, 105 } },
+            new ClassLevel { Job = 15, Level = 14, Points = 3400, HpRate = 113, StatRates = new[] { 116, 88, 60, 79, 100, 100, 116, 91 }, RaceRates = new[] { 100, 95, 100, 105 } },
+            new ClassLevel { Job = 15, Level = 15, Points = 3700, HpRate = 113, StatRates = new[] { 119, 87, 63, 79, 100, 100, 117, 91 }, RaceRates = new[] { 100, 95, 100, 105 } },
+            new ClassLevel { Job = 15, Level = 16, Points = 4000, HpRate = 114, StatRates = new[] { 119, 88, 63, 83, 100, 100, 117, 95 }, RaceRates = new[] { 100, 95, 100, 105 } },
+            new ClassLevel { Job = 15, Level = 17, Points = 4300, HpRate = 114, StatRates = new[] { 122, 87, 66, 83, 100, 100, 118, 95 }, RaceRates = new[] { 100, 95, 100, 105 } },
+            new ClassLevel { Job = 15, Level = 18, Points = 4600, HpRate = 114, StatRates = new[] { 121, 88, 67, 87, 100, 100, 119, 98 }, RaceRates = new[] { 100, 95, 100, 105 } },
+            new ClassLevel { Job = 15, Level = 19, Points = 4900, HpRate = 114, StatRates = new[] { 129, 92, 68, 87, 100, 100, 113, 97 }, RaceRates = new[] { 100, 95, 100, 105 } },
+            new ClassLevel { Job = 15, Level = 20, Points = 5200, HpRate = 114, StatRates = new[] { 128, 93, 68, 90, 100, 100, 114, 101 }, RaceRates = new[] { 100, 95, 100, 105 } },
+            new ClassLevel { Job = 15, Level = 21, Points = 5500, HpRate = 147, StatRates = new[] { 132, 91, 70, 91, 100, 100, 115, 101 }, RaceRates = new[] { 100, 95, 100, 105 } },
+            new ClassLevel { Job = 15, Level = 22, Points = 6000, HpRate = 147, StatRates = new[] { 131, 94, 70, 94, 100, 100, 115, 104 }, RaceRates = new[] { 100, 95, 100, 105 } },
+            new ClassLevel { Job = 15, Level = 23, Points = 6500, HpRate = 148, StatRates = new[] { 134, 92, 72, 94, 100, 100, 116, 104 }, RaceRates = new[] { 100, 95, 100, 105 } },
+            new ClassLevel { Job = 15, Level = 24, Points = 7000, HpRate = 148, StatRates = new[] { 134, 93, 72, 97, 100, 100, 117, 108 }, RaceRates = new[] { 100, 95, 100, 105 } },
+            new ClassLevel { Job = 15, Level = 25, Points = 7500, HpRate = 148, StatRates = new[] { 141, 97, 73, 98, 100, 100, 111, 108 }, RaceRates = new[] { 100, 95, 100, 105 } },
+            new ClassLevel { Job = 15, Level = 26, Points = 8000, HpRate = 148, StatRates = new[] { 140, 97, 73, 101, 100, 100, 112, 112 }, RaceRates = new[] { 100, 95, 100, 105 } },
+            new ClassLevel { Job = 15, Level = 27, Points = 8500, HpRate = 148, StatRates = new[] { 143, 96, 75, 101, 100, 100, 113, 112 }, RaceRates = new[] { 100, 95, 100, 105 } },
+            new ClassLevel { Job = 15, Level = 28, Points = 9000, HpRate = 149, StatRates = new[] { 142, 97, 75, 105, 100, 100, 113, 116 }, RaceRates = new[] { 100, 95, 100, 105 } },
+            new ClassLevel { Job = 15, Level = 29, Points = 9500, HpRate = 149, StatRates = new[] { 148, 96, 77, 105, 100, 100, 114, 116 }, RaceRates = new[] { 100, 95, 100, 105 } },
+            new ClassLevel { Job = 15, Level = 30, Points = 10000, HpRate = 149, StatRates = new[] { 150, 98, 77, 109, 100, 100, 115, 121 }, RaceRates = new[] { 100, 95, 100, 105 } },
         };
         /// <summary>sheets/map_objects.json: the kinds of object a beta map carries, by obj_param row range (the Level Editor's Map objects).</summary>
         public sealed class MapObjectKind { public string Id, Label, Tool; public int First, Last, ModelBase, ObjType, ParamSize; }

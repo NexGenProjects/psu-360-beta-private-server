@@ -1,6 +1,6 @@
 {
 "sheet": "class_levels",
-"about": "The game's class levels: one row per class and class level. points: the class's total mission points that reach this level. hp_rate, stat_rates (ATP, DFP, ATA, EVP, STA, luck, TP, MST) and race_rates (human, newman, cast, beast) replace class level 1's in class_stats as the class levels up. Rows are PSU AOTI's 30 class levels for all 16 job numbers (PlyLevelParamData.ynr of the AOTI 360 package; jobs 10-15 have all rates 100 there: jobs 10-14's are re-psupedia's type tables instead, ~/psu-work/items/classes/aoti_type_rates.json, added 2026-12-22; job 15 keeps the 100s). in_beta: the beta has the class level (1-10); beta: the beta's numbers where they differ (Force and Protranser luck rates). levels.json level_rules picks AOTI's 30 or the beta's 10 (added 2026-12-22). Mission points are never taken away: under the beta's set a class past 2250 points stays at class level 10 and keeps them. Generated into Zones.ClassLevels.",
+"about": "The game's class levels: one row per class and class level. points: the class's total mission points that reach this level. hp_rate, stat_rates (ATP, DFP, ATA, EVP, STA, luck, TP, MST) and race_rates (human, newman, cast, beast) replace class level 1's in class_stats as the class levels up. Rows are PSU AOTI's 30 class levels for all 16 job numbers (PlyLevelParamData.ynr of the AOTI 360 package; jobs 10-15 have all rates 100 there: jobs 10-14's are re-psupedia's type tables instead, ~/psu-work/items/classes/aoti_type_rates.json, added 2026-12-22, and so are jobs 3-9's since 2026-12-26 while levels.json online_type_rates is true; job 15's, Braver, come from Portable 2 Infinity's own, tools/new_class.py, added 2026-12-26). in_beta: the beta has the class level (1-10); beta: the beta's numbers where they differ (Force and Protranser luck rates). levels.json level_rules picks AOTI's 30 or the beta's 10 (added 2026-12-22). Mission points are never taken away: under the beta's set a class past 2250 points stays at class level 10 and keeps them. Generated into Zones.ClassLevels.",
 "columns": [
 "id",
 "job",
@@ -2468,6 +2468,26 @@
 "job": 3,
 "class_level": 1,
 "points": 0,
+"hp_rate": 100,
+"stat_rates": [
+100,
+80,
+96,
+90,
+120,
+100,
+75,
+60
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
+"points": 0,
 "hp_rate": 105,
 "stat_rates": [
 110,
@@ -2484,14 +2504,34 @@
 105,
 110,
 105
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 3 row 0"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 3 row 0; rates: re-psupedia Fighgunner type level 1 (aoti_type_rates.json) (beta: its own row 0)"
 },
 {
 "id": "job3-cl2",
 "job": 3,
 "class_level": 2,
+"points": 250,
+"hp_rate": 101,
+"stat_rates": [
+104,
+82,
+100,
+90,
+120,
+100,
+75,
+60
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 250,
 "hp_rate": 110,
 "stat_rates": [
@@ -2509,14 +2549,34 @@
 105,
 110,
 105
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 3 row 1"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 3 row 1; rates: re-psupedia Fighgunner type level 2 (aoti_type_rates.json) (beta: its own row 1)"
 },
 {
 "id": "job3-cl3",
 "job": 3,
 "class_level": 3,
+"points": 500,
+"hp_rate": 102,
+"stat_rates": [
+108,
+84,
+104,
+90,
+120,
+100,
+75,
+60
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 500,
 "hp_rate": 115,
 "stat_rates": [
@@ -2534,14 +2594,34 @@
 105,
 110,
 105
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 3 row 2"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 3 row 2; rates: re-psupedia Fighgunner type level 3 (aoti_type_rates.json) (beta: its own row 2)"
 },
 {
 "id": "job3-cl4",
 "job": 3,
 "class_level": 4,
+"points": 750,
+"hp_rate": 104,
+"stat_rates": [
+112,
+87,
+108,
+90,
+120,
+100,
+75,
+60
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 750,
 "hp_rate": 110,
 "stat_rates": [
@@ -2559,14 +2639,34 @@
 105,
 110,
 105
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 3 row 3"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 3 row 3; rates: re-psupedia Fighgunner type level 4 (aoti_type_rates.json) (beta: its own row 3)"
 },
 {
 "id": "job3-cl5",
 "job": 3,
 "class_level": 5,
+"points": 1000,
+"hp_rate": 106,
+"stat_rates": [
+116,
+90,
+112,
+90,
+120,
+100,
+75,
+60
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 1000,
 "hp_rate": 110,
 "stat_rates": [
@@ -2584,14 +2684,34 @@
 105,
 110,
 105
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 3 row 4"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 3 row 4; rates: re-psupedia Fighgunner type level 5 (aoti_type_rates.json) (beta: its own row 4)"
 },
 {
 "id": "job3-cl6",
 "job": 3,
 "class_level": 6,
+"points": 1250,
+"hp_rate": 108,
+"stat_rates": [
+120,
+95,
+116,
+90,
+120,
+100,
+75,
+70
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 1250,
 "hp_rate": 110,
 "stat_rates": [
@@ -2609,9 +2729,9 @@
 105,
 110,
 105
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 3 row 5"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 3 row 5; rates: re-psupedia Fighgunner type level 6 (aoti_type_rates.json) (beta: its own row 5)"
 },
 {
 "id": "job3-cl7",
@@ -2620,6 +2740,26 @@
 "points": 1500,
 "hp_rate": 110,
 "stat_rates": [
+122,
+100,
+120,
+90,
+120,
+100,
+75,
+70
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
+"points": 1500,
+"hp_rate": 110,
+"stat_rates": [
 140,
 110,
 100,
@@ -2634,14 +2774,34 @@
 105,
 110,
 105
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 3 row 6"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 3 row 6; rates: re-psupedia Fighgunner type level 7 (aoti_type_rates.json) (beta: its own row 6)"
 },
 {
 "id": "job3-cl8",
 "job": 3,
 "class_level": 8,
+"points": 1750,
+"hp_rate": 112,
+"stat_rates": [
+124,
+105,
+122,
+90,
+120,
+100,
+75,
+70
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 1750,
 "hp_rate": 110,
 "stat_rates": [
@@ -2659,14 +2819,34 @@
 105,
 110,
 105
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 3 row 7"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 3 row 7; rates: re-psupedia Fighgunner type level 8 (aoti_type_rates.json) (beta: its own row 7)"
 },
 {
 "id": "job3-cl9",
 "job": 3,
 "class_level": 9,
+"points": 2000,
+"hp_rate": 114,
+"stat_rates": [
+126,
+110,
+124,
+90,
+120,
+100,
+75,
+70
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 2000,
 "hp_rate": 110,
 "stat_rates": [
@@ -2684,14 +2864,34 @@
 105,
 110,
 105
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 3 row 8"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 3 row 8; rates: re-psupedia Fighgunner type level 9 (aoti_type_rates.json) (beta: its own row 8)"
 },
 {
 "id": "job3-cl10",
 "job": 3,
 "class_level": 10,
+"points": 2250,
+"hp_rate": 116,
+"stat_rates": [
+130,
+120,
+126,
+90,
+120,
+100,
+75,
+70
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 2250,
 "hp_rate": 120,
 "stat_rates": [
@@ -2709,34 +2909,34 @@
 105,
 110,
 105
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 3 row 9"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 3 row 9; rates: re-psupedia Fighgunner type level 10 (aoti_type_rates.json) (beta: its own row 9)"
 },
 {
 "id": "job3-cl11",
 "job": 3,
 "class_level": 11,
 "points": 2500,
-"hp_rate": 120,
+"hp_rate": 118,
 "stat_rates": [
-155,
+134,
+122,
+128,
+110,
 120,
 100,
-120,
-140,
-100,
-60,
+75,
 80
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 3 row 10"
+"source": "points: AOTI PlyLevelParamData.ynr class table 3 row 10; rates: re-psupedia Fighgunner type level 11 (aoti_type_rates.json)"
 },
 {
 "id": "job3-cl12",
@@ -2745,478 +2945,498 @@
 "points": 2800,
 "hp_rate": 120,
 "stat_rates": [
-155,
+138,
+124,
+130,
+110,
 120,
 100,
-120,
-140,
-100,
-60,
+75,
 80
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 3 row 11"
+"source": "points: AOTI PlyLevelParamData.ynr class table 3 row 11; rates: re-psupedia Fighgunner type level 12 (aoti_type_rates.json)"
 },
 {
 "id": "job3-cl13",
 "job": 3,
 "class_level": 13,
 "points": 3100,
-"hp_rate": 120,
+"hp_rate": 122,
 "stat_rates": [
-155,
+142,
+126,
+132,
+110,
 120,
 100,
-120,
-140,
-100,
-60,
+75,
 80
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 3 row 12"
+"source": "points: AOTI PlyLevelParamData.ynr class table 3 row 12; rates: re-psupedia Fighgunner type level 13 (aoti_type_rates.json)"
 },
 {
 "id": "job3-cl14",
 "job": 3,
 "class_level": 14,
 "points": 3400,
-"hp_rate": 120,
+"hp_rate": 124,
 "stat_rates": [
-155,
+146,
+128,
+134,
+110,
 120,
 100,
-120,
-140,
-100,
-60,
+75,
 80
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 3 row 13"
+"source": "points: AOTI PlyLevelParamData.ynr class table 3 row 13; rates: re-psupedia Fighgunner type level 14 (aoti_type_rates.json)"
 },
 {
 "id": "job3-cl15",
 "job": 3,
 "class_level": 15,
 "points": 3700,
-"hp_rate": 120,
+"hp_rate": 126,
 "stat_rates": [
-155,
+150,
+130,
+136,
+110,
 120,
 100,
-120,
-140,
-100,
-60,
+75,
 80
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 3 row 14"
+"source": "points: AOTI PlyLevelParamData.ynr class table 3 row 14; rates: re-psupedia Fighgunner type level 15 (aoti_type_rates.json)"
 },
 {
 "id": "job3-cl16",
 "job": 3,
 "class_level": 16,
 "points": 4000,
-"hp_rate": 120,
+"hp_rate": 128,
 "stat_rates": [
-155,
+154,
+132,
+138,
+110,
 120,
 100,
-120,
-140,
-100,
-60,
-80
+75,
+90
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 3 row 15"
+"source": "points: AOTI PlyLevelParamData.ynr class table 3 row 15; rates: re-psupedia Fighgunner type level 16 (aoti_type_rates.json)"
 },
 {
 "id": "job3-cl17",
 "job": 3,
 "class_level": 17,
 "points": 4300,
-"hp_rate": 120,
+"hp_rate": 130,
 "stat_rates": [
-155,
-120,
-100,
-120,
+158,
+134,
 140,
+110,
+120,
 100,
-60,
-80
+75,
+90
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 3 row 16"
+"source": "points: AOTI PlyLevelParamData.ynr class table 3 row 16; rates: re-psupedia Fighgunner type level 17 (aoti_type_rates.json)"
 },
 {
 "id": "job3-cl18",
 "job": 3,
 "class_level": 18,
 "points": 4600,
-"hp_rate": 120,
+"hp_rate": 132,
 "stat_rates": [
-155,
+162,
+136,
+142,
+110,
 120,
 100,
-120,
-140,
-100,
-60,
-80
+75,
+90
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 3 row 17"
+"source": "points: AOTI PlyLevelParamData.ynr class table 3 row 17; rates: re-psupedia Fighgunner type level 18 (aoti_type_rates.json)"
 },
 {
 "id": "job3-cl19",
 "job": 3,
 "class_level": 19,
 "points": 4900,
-"hp_rate": 120,
+"hp_rate": 134,
 "stat_rates": [
-155,
+166,
+138,
+144,
+110,
 120,
 100,
-120,
-140,
-100,
-60,
-80
+75,
+90
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 3 row 18"
+"source": "points: AOTI PlyLevelParamData.ynr class table 3 row 18; rates: re-psupedia Fighgunner type level 19 (aoti_type_rates.json)"
 },
 {
 "id": "job3-cl20",
 "job": 3,
 "class_level": 20,
 "points": 5200,
-"hp_rate": 120,
+"hp_rate": 136,
 "stat_rates": [
-155,
-120,
-100,
-120,
+170,
 140,
+146,
+110,
+120,
 100,
-60,
-80
+75,
+90
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 3 row 19"
+"source": "points: AOTI PlyLevelParamData.ynr class table 3 row 19; rates: re-psupedia Fighgunner type level 20 (aoti_type_rates.json)"
 },
 {
 "id": "job3-cl21",
 "job": 3,
 "class_level": 21,
 "points": 5500,
-"hp_rate": 120,
+"hp_rate": 136,
 "stat_rates": [
-155,
-120,
-100,
-120,
+170,
 140,
+146,
+110,
+120,
 100,
-60,
-80
+75,
+90
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 3 row 20"
+"source": "points: AOTI PlyLevelParamData.ynr class table 3 row 20; rates: re-psupedia Fighgunner type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job3-cl22",
 "job": 3,
 "class_level": 22,
 "points": 6000,
-"hp_rate": 120,
+"hp_rate": 136,
 "stat_rates": [
-155,
-120,
-100,
-120,
+170,
 140,
+146,
+110,
+120,
 100,
-60,
-80
+75,
+90
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 3 row 21"
+"source": "points: AOTI PlyLevelParamData.ynr class table 3 row 21; rates: re-psupedia Fighgunner type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job3-cl23",
 "job": 3,
 "class_level": 23,
 "points": 6500,
-"hp_rate": 120,
+"hp_rate": 136,
 "stat_rates": [
-155,
-120,
-100,
-120,
+170,
 140,
+146,
+110,
+120,
 100,
-60,
-80
+75,
+90
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 3 row 22"
+"source": "points: AOTI PlyLevelParamData.ynr class table 3 row 22; rates: re-psupedia Fighgunner type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job3-cl24",
 "job": 3,
 "class_level": 24,
 "points": 7000,
-"hp_rate": 120,
+"hp_rate": 136,
 "stat_rates": [
-155,
-120,
-100,
-120,
+170,
 140,
+146,
+110,
+120,
 100,
-60,
-80
+75,
+90
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 3 row 23"
+"source": "points: AOTI PlyLevelParamData.ynr class table 3 row 23; rates: re-psupedia Fighgunner type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job3-cl25",
 "job": 3,
 "class_level": 25,
 "points": 7500,
-"hp_rate": 120,
+"hp_rate": 136,
 "stat_rates": [
-155,
-120,
-100,
-120,
+170,
 140,
+146,
+110,
+120,
 100,
-60,
-80
+75,
+90
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 3 row 24"
+"source": "points: AOTI PlyLevelParamData.ynr class table 3 row 24; rates: re-psupedia Fighgunner type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job3-cl26",
 "job": 3,
 "class_level": 26,
 "points": 8000,
-"hp_rate": 120,
+"hp_rate": 136,
 "stat_rates": [
-155,
-120,
-100,
-120,
+170,
 140,
+146,
+110,
+120,
 100,
-60,
-80
+75,
+90
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 3 row 25"
+"source": "points: AOTI PlyLevelParamData.ynr class table 3 row 25; rates: re-psupedia Fighgunner type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job3-cl27",
 "job": 3,
 "class_level": 27,
 "points": 8500,
-"hp_rate": 120,
+"hp_rate": 136,
 "stat_rates": [
-155,
-120,
-100,
-120,
+170,
 140,
+146,
+110,
+120,
 100,
-60,
-80
+75,
+90
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 3 row 26"
+"source": "points: AOTI PlyLevelParamData.ynr class table 3 row 26; rates: re-psupedia Fighgunner type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job3-cl28",
 "job": 3,
 "class_level": 28,
 "points": 9000,
-"hp_rate": 120,
+"hp_rate": 136,
 "stat_rates": [
-155,
-120,
-100,
-120,
+170,
 140,
+146,
+110,
+120,
 100,
-60,
-80
+75,
+90
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 3 row 27"
+"source": "points: AOTI PlyLevelParamData.ynr class table 3 row 27; rates: re-psupedia Fighgunner type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job3-cl29",
 "job": 3,
 "class_level": 29,
 "points": 9500,
-"hp_rate": 120,
+"hp_rate": 136,
 "stat_rates": [
-155,
-120,
-100,
-120,
+170,
 140,
+146,
+110,
+120,
 100,
-60,
-80
+75,
+90
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 3 row 28"
+"source": "points: AOTI PlyLevelParamData.ynr class table 3 row 28; rates: re-psupedia Fighgunner type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job3-cl30",
 "job": 3,
 "class_level": 30,
 "points": 10000,
-"hp_rate": 120,
+"hp_rate": 136,
 "stat_rates": [
-155,
-120,
-100,
-120,
+170,
 140,
+146,
+110,
+120,
 100,
-60,
-80
+75,
+90
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 3 row 29"
+"source": "points: AOTI PlyLevelParamData.ynr class table 3 row 29; rates: re-psupedia Fighgunner type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job4-cl1",
 "job": 4,
 "class_level": 1,
+"points": 0,
+"hp_rate": 80,
+"stat_rates": [
+80,
+66,
+100,
+120,
+120,
+100,
+102,
+76
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 0,
 "hp_rate": 100,
 "stat_rates": [
@@ -3234,14 +3454,34 @@
 100,
 110,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 4 row 0"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 4 row 0; rates: re-psupedia Guntecher type level 1 (aoti_type_rates.json) (beta: its own row 0)"
 },
 {
 "id": "job4-cl2",
 "job": 4,
 "class_level": 2,
+"points": 250,
+"hp_rate": 82,
+"stat_rates": [
+81,
+68,
+105,
+120,
+120,
+100,
+104,
+78
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 250,
 "hp_rate": 100,
 "stat_rates": [
@@ -3259,14 +3499,34 @@
 100,
 110,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 4 row 1"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 4 row 1; rates: re-psupedia Guntecher type level 2 (aoti_type_rates.json) (beta: its own row 1)"
 },
 {
 "id": "job4-cl3",
 "job": 4,
 "class_level": 3,
+"points": 500,
+"hp_rate": 84,
+"stat_rates": [
+83,
+70,
+110,
+120,
+120,
+100,
+106,
+80
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 500,
 "hp_rate": 100,
 "stat_rates": [
@@ -3284,14 +3544,34 @@
 100,
 110,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 4 row 2"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 4 row 2; rates: re-psupedia Guntecher type level 3 (aoti_type_rates.json) (beta: its own row 2)"
 },
 {
 "id": "job4-cl4",
 "job": 4,
 "class_level": 4,
+"points": 750,
+"hp_rate": 86,
+"stat_rates": [
+85,
+72,
+115,
+120,
+120,
+100,
+108,
+82
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 750,
 "hp_rate": 100,
 "stat_rates": [
@@ -3309,14 +3589,34 @@
 100,
 110,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 4 row 3"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 4 row 3; rates: re-psupedia Guntecher type level 4 (aoti_type_rates.json) (beta: its own row 3)"
 },
 {
 "id": "job4-cl5",
 "job": 4,
 "class_level": 5,
+"points": 1000,
+"hp_rate": 88,
+"stat_rates": [
+86,
+74,
+120,
+120,
+120,
+100,
+110,
+84
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 1000,
 "hp_rate": 100,
 "stat_rates": [
@@ -3334,14 +3634,34 @@
 100,
 110,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 4 row 4"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 4 row 4; rates: re-psupedia Guntecher type level 5 (aoti_type_rates.json) (beta: its own row 4)"
 },
 {
 "id": "job4-cl6",
 "job": 4,
 "class_level": 6,
+"points": 1250,
+"hp_rate": 90,
+"stat_rates": [
+88,
+76,
+125,
+120,
+120,
+100,
+112,
+86
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 1250,
 "hp_rate": 100,
 "stat_rates": [
@@ -3359,14 +3679,34 @@
 100,
 110,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 4 row 5"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 4 row 5; rates: re-psupedia Guntecher type level 6 (aoti_type_rates.json) (beta: its own row 5)"
 },
 {
 "id": "job4-cl7",
 "job": 4,
 "class_level": 7,
+"points": 1500,
+"hp_rate": 92,
+"stat_rates": [
+90,
+78,
+130,
+120,
+120,
+100,
+114,
+88
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 1500,
 "hp_rate": 100,
 "stat_rates": [
@@ -3384,14 +3724,34 @@
 100,
 110,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 4 row 6"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 4 row 6; rates: re-psupedia Guntecher type level 7 (aoti_type_rates.json) (beta: its own row 6)"
 },
 {
 "id": "job4-cl8",
 "job": 4,
 "class_level": 8,
+"points": 1750,
+"hp_rate": 96,
+"stat_rates": [
+92,
+80,
+135,
+120,
+120,
+100,
+116,
+90
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 1750,
 "hp_rate": 100,
 "stat_rates": [
@@ -3409,9 +3769,9 @@
 100,
 110,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 4 row 7"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 4 row 7; rates: re-psupedia Guntecher type level 8 (aoti_type_rates.json) (beta: its own row 7)"
 },
 {
 "id": "job4-cl9",
@@ -3420,6 +3780,26 @@
 "points": 2000,
 "hp_rate": 100,
 "stat_rates": [
+96,
+84,
+140,
+120,
+120,
+100,
+118,
+94
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
+"points": 2000,
+"hp_rate": 100,
+"stat_rates": [
 140,
 120,
 140,
@@ -3434,14 +3814,34 @@
 100,
 110,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 4 row 8"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 4 row 8; rates: re-psupedia Guntecher type level 9 (aoti_type_rates.json) (beta: its own row 8)"
 },
 {
 "id": "job4-cl10",
 "job": 4,
 "class_level": 10,
+"points": 2250,
+"hp_rate": 104,
+"stat_rates": [
+100,
+90,
+160,
+120,
+120,
+100,
+120,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 2250,
 "hp_rate": 100,
 "stat_rates": [
@@ -3459,514 +3859,534 @@
 100,
 110,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 4 row 9"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 4 row 9; rates: re-psupedia Guntecher type level 10 (aoti_type_rates.json) (beta: its own row 9)"
 },
 {
 "id": "job4-cl11",
 "job": 4,
 "class_level": 11,
 "points": 2500,
-"hp_rate": 100,
+"hp_rate": 106,
 "stat_rates": [
-140,
+118,
+92,
+162,
 120,
-140,
-100,
 120,
 100,
-60,
-80
+122,
+102
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 4 row 10"
+"source": "points: AOTI PlyLevelParamData.ynr class table 4 row 10; rates: re-psupedia Guntecher type level 11 (aoti_type_rates.json)"
 },
 {
 "id": "job4-cl12",
 "job": 4,
 "class_level": 12,
 "points": 2800,
-"hp_rate": 100,
+"hp_rate": 106,
 "stat_rates": [
-140,
+122,
+94,
+164,
 120,
-140,
-100,
 120,
 100,
-60,
-80
+124,
+104
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 4 row 11"
+"source": "points: AOTI PlyLevelParamData.ynr class table 4 row 11; rates: re-psupedia Guntecher type level 12 (aoti_type_rates.json)"
 },
 {
 "id": "job4-cl13",
 "job": 4,
 "class_level": 13,
 "points": 3100,
-"hp_rate": 100,
+"hp_rate": 108,
 "stat_rates": [
-140,
+126,
+96,
+166,
 120,
-140,
-100,
 120,
 100,
-60,
-80
+126,
+106
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 4 row 12"
+"source": "points: AOTI PlyLevelParamData.ynr class table 4 row 12; rates: re-psupedia Guntecher type level 13 (aoti_type_rates.json)"
 },
 {
 "id": "job4-cl14",
 "job": 4,
 "class_level": 14,
 "points": 3400,
-"hp_rate": 100,
+"hp_rate": 108,
 "stat_rates": [
-140,
+130,
+98,
+168,
 120,
-140,
-100,
 120,
 100,
-60,
-80
+128,
+108
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 4 row 13"
+"source": "points: AOTI PlyLevelParamData.ynr class table 4 row 13; rates: re-psupedia Guntecher type level 14 (aoti_type_rates.json)"
 },
 {
 "id": "job4-cl15",
 "job": 4,
 "class_level": 15,
 "points": 3700,
-"hp_rate": 100,
+"hp_rate": 110,
 "stat_rates": [
-140,
-120,
-140,
+134,
 100,
+170,
+120,
 120,
 100,
-60,
-80
+130,
+110
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 4 row 14"
+"source": "points: AOTI PlyLevelParamData.ynr class table 4 row 14; rates: re-psupedia Guntecher type level 15 (aoti_type_rates.json)"
 },
 {
 "id": "job4-cl16",
 "job": 4,
 "class_level": 16,
 "points": 4000,
-"hp_rate": 100,
+"hp_rate": 110,
 "stat_rates": [
-140,
+138,
+102,
+172,
 120,
-140,
-100,
 120,
 100,
-60,
-80
+132,
+114
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 4 row 15"
+"source": "points: AOTI PlyLevelParamData.ynr class table 4 row 15; rates: re-psupedia Guntecher type level 16 (aoti_type_rates.json)"
 },
 {
 "id": "job4-cl17",
 "job": 4,
 "class_level": 17,
 "points": 4300,
-"hp_rate": 100,
+"hp_rate": 112,
 "stat_rates": [
-140,
+142,
+104,
+174,
 120,
-140,
-100,
 120,
 100,
-60,
-80
+134,
+118
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 4 row 16"
+"source": "points: AOTI PlyLevelParamData.ynr class table 4 row 16; rates: re-psupedia Guntecher type level 17 (aoti_type_rates.json)"
 },
 {
 "id": "job4-cl18",
 "job": 4,
 "class_level": 18,
 "points": 4600,
-"hp_rate": 100,
+"hp_rate": 114,
 "stat_rates": [
-140,
+142,
+106,
+176,
 120,
-140,
-100,
 120,
 100,
-60,
-80
+136,
+122
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 4 row 17"
+"source": "points: AOTI PlyLevelParamData.ynr class table 4 row 17; rates: re-psupedia Guntecher type level 18 (aoti_type_rates.json)"
 },
 {
 "id": "job4-cl19",
 "job": 4,
 "class_level": 19,
 "points": 4900,
-"hp_rate": 100,
+"hp_rate": 116,
 "stat_rates": [
-140,
+146,
+108,
+178,
 120,
-140,
-100,
 120,
 100,
-60,
-80
+138,
+126
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 4 row 18"
+"source": "points: AOTI PlyLevelParamData.ynr class table 4 row 18; rates: re-psupedia Guntecher type level 19 (aoti_type_rates.json)"
 },
 {
 "id": "job4-cl20",
 "job": 4,
 "class_level": 20,
 "points": 5200,
-"hp_rate": 100,
+"hp_rate": 118,
 "stat_rates": [
-140,
+150,
+110,
+180,
 120,
-140,
-100,
 120,
 100,
-60,
-80
+140,
+130
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 4 row 19"
+"source": "points: AOTI PlyLevelParamData.ynr class table 4 row 19; rates: re-psupedia Guntecher type level 20 (aoti_type_rates.json)"
 },
 {
 "id": "job4-cl21",
 "job": 4,
 "class_level": 21,
 "points": 5500,
-"hp_rate": 100,
+"hp_rate": 118,
 "stat_rates": [
-140,
+150,
+110,
+180,
 120,
-140,
-100,
 120,
 100,
-60,
-80
+140,
+130
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 4 row 20"
+"source": "points: AOTI PlyLevelParamData.ynr class table 4 row 20; rates: re-psupedia Guntecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job4-cl22",
 "job": 4,
 "class_level": 22,
 "points": 6000,
-"hp_rate": 100,
+"hp_rate": 118,
 "stat_rates": [
-140,
+150,
+110,
+180,
 120,
-140,
-100,
 120,
 100,
-60,
-80
+140,
+130
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 4 row 21"
+"source": "points: AOTI PlyLevelParamData.ynr class table 4 row 21; rates: re-psupedia Guntecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job4-cl23",
 "job": 4,
 "class_level": 23,
 "points": 6500,
-"hp_rate": 100,
+"hp_rate": 118,
 "stat_rates": [
-140,
+150,
+110,
+180,
 120,
-140,
-100,
 120,
 100,
-60,
-80
+140,
+130
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 4 row 22"
+"source": "points: AOTI PlyLevelParamData.ynr class table 4 row 22; rates: re-psupedia Guntecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job4-cl24",
 "job": 4,
 "class_level": 24,
 "points": 7000,
-"hp_rate": 100,
+"hp_rate": 118,
 "stat_rates": [
-140,
+150,
+110,
+180,
 120,
-140,
-100,
 120,
 100,
-60,
-80
+140,
+130
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 4 row 23"
+"source": "points: AOTI PlyLevelParamData.ynr class table 4 row 23; rates: re-psupedia Guntecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job4-cl25",
 "job": 4,
 "class_level": 25,
 "points": 7500,
-"hp_rate": 100,
+"hp_rate": 118,
 "stat_rates": [
-140,
+150,
+110,
+180,
 120,
-140,
-100,
 120,
 100,
-60,
-80
+140,
+130
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 4 row 24"
+"source": "points: AOTI PlyLevelParamData.ynr class table 4 row 24; rates: re-psupedia Guntecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job4-cl26",
 "job": 4,
 "class_level": 26,
 "points": 8000,
-"hp_rate": 100,
+"hp_rate": 118,
 "stat_rates": [
-140,
+150,
+110,
+180,
 120,
-140,
-100,
 120,
 100,
-60,
-80
+140,
+130
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 4 row 25"
+"source": "points: AOTI PlyLevelParamData.ynr class table 4 row 25; rates: re-psupedia Guntecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job4-cl27",
 "job": 4,
 "class_level": 27,
 "points": 8500,
-"hp_rate": 100,
+"hp_rate": 118,
 "stat_rates": [
-140,
+150,
+110,
+180,
 120,
-140,
-100,
 120,
 100,
-60,
-80
+140,
+130
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 4 row 26"
+"source": "points: AOTI PlyLevelParamData.ynr class table 4 row 26; rates: re-psupedia Guntecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job4-cl28",
 "job": 4,
 "class_level": 28,
 "points": 9000,
-"hp_rate": 100,
+"hp_rate": 118,
 "stat_rates": [
-140,
+150,
+110,
+180,
 120,
-140,
-100,
 120,
 100,
-60,
-80
+140,
+130
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 4 row 27"
+"source": "points: AOTI PlyLevelParamData.ynr class table 4 row 27; rates: re-psupedia Guntecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job4-cl29",
 "job": 4,
 "class_level": 29,
 "points": 9500,
-"hp_rate": 100,
+"hp_rate": 118,
 "stat_rates": [
-140,
+150,
+110,
+180,
 120,
-140,
-100,
 120,
 100,
-60,
-80
+140,
+130
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 4 row 28"
+"source": "points: AOTI PlyLevelParamData.ynr class table 4 row 28; rates: re-psupedia Guntecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job4-cl30",
 "job": 4,
 "class_level": 30,
 "points": 10000,
-"hp_rate": 100,
+"hp_rate": 118,
 "stat_rates": [
-140,
+150,
+110,
+180,
 120,
-140,
-100,
 120,
 100,
-60,
-80
+140,
+130
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 4 row 29"
+"source": "points: AOTI PlyLevelParamData.ynr class table 4 row 29; rates: re-psupedia Guntecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job5-cl1",
 "job": 5,
 "class_level": 1,
+"points": 0,
+"hp_rate": 100,
+"stat_rates": [
+80,
+90,
+60,
+160,
+100,
+100,
+80,
+84
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 0,
 "hp_rate": 60,
 "stat_rates": [
@@ -3984,14 +4404,34 @@
 110,
 95,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 5 row 0"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 5 row 0; rates: re-psupedia Wartecher type level 1 (aoti_type_rates.json) (beta: its own row 0)"
 },
 {
 "id": "job5-cl2",
 "job": 5,
 "class_level": 2,
+"points": 250,
+"hp_rate": 102,
+"stat_rates": [
+82,
+92,
+62,
+160,
+100,
+100,
+82,
+88
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 250,
 "hp_rate": 60,
 "stat_rates": [
@@ -4009,14 +4449,34 @@
 110,
 95,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 5 row 1"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 5 row 1; rates: re-psupedia Wartecher type level 2 (aoti_type_rates.json) (beta: its own row 1)"
 },
 {
 "id": "job5-cl3",
 "job": 5,
 "class_level": 3,
+"points": 500,
+"hp_rate": 104,
+"stat_rates": [
+84,
+94,
+64,
+160,
+100,
+100,
+84,
+92
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 500,
 "hp_rate": 60,
 "stat_rates": [
@@ -4034,14 +4494,34 @@
 110,
 95,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 5 row 2"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 5 row 2; rates: re-psupedia Wartecher type level 3 (aoti_type_rates.json) (beta: its own row 2)"
 },
 {
 "id": "job5-cl4",
 "job": 5,
 "class_level": 4,
+"points": 750,
+"hp_rate": 106,
+"stat_rates": [
+88,
+98,
+66,
+160,
+100,
+100,
+88,
+96
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 750,
 "hp_rate": 60,
 "stat_rates": [
@@ -4059,14 +4539,34 @@
 110,
 95,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 5 row 3"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 5 row 3; rates: re-psupedia Wartecher type level 4 (aoti_type_rates.json) (beta: its own row 3)"
 },
 {
 "id": "job5-cl5",
 "job": 5,
 "class_level": 5,
+"points": 1000,
+"hp_rate": 108,
+"stat_rates": [
+100,
+102,
+68,
+160,
+100,
+100,
+92,
+100
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 1000,
 "hp_rate": 60,
 "stat_rates": [
@@ -4084,14 +4584,34 @@
 110,
 95,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 5 row 4"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 5 row 4; rates: re-psupedia Wartecher type level 5 (aoti_type_rates.json) (beta: its own row 4)"
 },
 {
 "id": "job5-cl6",
 "job": 5,
 "class_level": 6,
+"points": 1250,
+"hp_rate": 110,
+"stat_rates": [
+102,
+106,
+70,
+160,
+100,
+100,
+96,
+104
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 1250,
 "hp_rate": 60,
 "stat_rates": [
@@ -4109,14 +4629,34 @@
 110,
 95,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 5 row 5"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 5 row 5; rates: re-psupedia Wartecher type level 6 (aoti_type_rates.json) (beta: its own row 5)"
 },
 {
 "id": "job5-cl7",
 "job": 5,
 "class_level": 7,
+"points": 1500,
+"hp_rate": 114,
+"stat_rates": [
+106,
+110,
+72,
+160,
+100,
+100,
+100,
+108
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 1500,
 "hp_rate": 60,
 "stat_rates": [
@@ -4134,14 +4674,34 @@
 110,
 95,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 5 row 6"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 5 row 6; rates: re-psupedia Wartecher type level 7 (aoti_type_rates.json) (beta: its own row 6)"
 },
 {
 "id": "job5-cl8",
 "job": 5,
 "class_level": 8,
+"points": 1750,
+"hp_rate": 118,
+"stat_rates": [
+110,
+114,
+74,
+160,
+100,
+100,
+104,
+116
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 1750,
 "hp_rate": 60,
 "stat_rates": [
@@ -4159,14 +4719,34 @@
 110,
 95,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 5 row 7"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 5 row 7; rates: re-psupedia Wartecher type level 8 (aoti_type_rates.json) (beta: its own row 7)"
 },
 {
 "id": "job5-cl9",
 "job": 5,
 "class_level": 9,
+"points": 2000,
+"hp_rate": 124,
+"stat_rates": [
+114,
+118,
+76,
+160,
+100,
+100,
+108,
+122
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 2000,
 "hp_rate": 60,
 "stat_rates": [
@@ -4184,14 +4764,34 @@
 110,
 95,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 5 row 8"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 5 row 8; rates: re-psupedia Wartecher type level 9 (aoti_type_rates.json) (beta: its own row 8)"
 },
 {
 "id": "job5-cl10",
 "job": 5,
 "class_level": 10,
+"points": 2250,
+"hp_rate": 130,
+"stat_rates": [
+118,
+122,
+80,
+160,
+100,
+100,
+112,
+126
+],
+"race_rates": [
+100,
+100,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 2250,
 "hp_rate": 60,
 "stat_rates": [
@@ -4209,514 +4809,534 @@
 110,
 95,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 5 row 9"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 5 row 9; rates: re-psupedia Wartecher type level 10 (aoti_type_rates.json) (beta: its own row 9)"
 },
 {
 "id": "job5-cl11",
 "job": 5,
 "class_level": 11,
 "points": 2500,
-"hp_rate": 60,
+"hp_rate": 132,
 "stat_rates": [
+122,
+124,
+85,
+170,
 100,
 100,
-80,
-80,
-100,
-100,
-140,
-140
+114,
+128
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 5 row 10"
+"source": "points: AOTI PlyLevelParamData.ynr class table 5 row 10; rates: re-psupedia Wartecher type level 11 (aoti_type_rates.json)"
 },
 {
 "id": "job5-cl12",
 "job": 5,
 "class_level": 12,
 "points": 2800,
-"hp_rate": 60,
+"hp_rate": 134,
 "stat_rates": [
+126,
+126,
+90,
+170,
 100,
 100,
-80,
-80,
-100,
-100,
-140,
-140
+118,
+132
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 5 row 11"
+"source": "points: AOTI PlyLevelParamData.ynr class table 5 row 11; rates: re-psupedia Wartecher type level 12 (aoti_type_rates.json)"
 },
 {
 "id": "job5-cl13",
 "job": 5,
 "class_level": 13,
 "points": 3100,
-"hp_rate": 60,
+"hp_rate": 136,
 "stat_rates": [
+128,
+128,
+95,
+170,
 100,
 100,
-80,
-80,
-100,
-100,
-140,
-140
+122,
+138
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 5 row 12"
+"source": "points: AOTI PlyLevelParamData.ynr class table 5 row 12; rates: re-psupedia Wartecher type level 13 (aoti_type_rates.json)"
 },
 {
 "id": "job5-cl14",
 "job": 5,
 "class_level": 14,
 "points": 3400,
-"hp_rate": 60,
+"hp_rate": 138,
 "stat_rates": [
+134,
+130,
+100,
+180,
 100,
 100,
-80,
-80,
-100,
-100,
-140,
-140
+126,
+144
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 5 row 13"
+"source": "points: AOTI PlyLevelParamData.ynr class table 5 row 13; rates: re-psupedia Wartecher type level 14 (aoti_type_rates.json)"
 },
 {
 "id": "job5-cl15",
 "job": 5,
 "class_level": 15,
 "points": 3700,
-"hp_rate": 60,
+"hp_rate": 140,
 "stat_rates": [
+138,
+132,
+105,
+180,
 100,
 100,
-80,
-80,
-100,
-100,
-140,
-140
+130,
+150
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 5 row 14"
+"source": "points: AOTI PlyLevelParamData.ynr class table 5 row 14; rates: re-psupedia Wartecher type level 15 (aoti_type_rates.json)"
 },
 {
 "id": "job5-cl16",
 "job": 5,
 "class_level": 16,
 "points": 4000,
-"hp_rate": 60,
+"hp_rate": 142,
 "stat_rates": [
+142,
+134,
+110,
+180,
 100,
 100,
-80,
-80,
-100,
-100,
-140,
-140
+134,
+156
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 5 row 15"
+"source": "points: AOTI PlyLevelParamData.ynr class table 5 row 15; rates: re-psupedia Wartecher type level 16 (aoti_type_rates.json)"
 },
 {
 "id": "job5-cl17",
 "job": 5,
 "class_level": 17,
 "points": 4300,
-"hp_rate": 60,
+"hp_rate": 144,
 "stat_rates": [
+146,
+136,
+115,
+190,
 100,
 100,
-80,
-80,
-100,
-100,
-140,
-140
+138,
+162
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 5 row 16"
+"source": "points: AOTI PlyLevelParamData.ynr class table 5 row 16; rates: re-psupedia Wartecher type level 17 (aoti_type_rates.json)"
 },
 {
 "id": "job5-cl18",
 "job": 5,
 "class_level": 18,
 "points": 4600,
-"hp_rate": 60,
+"hp_rate": 146,
 "stat_rates": [
+150,
+138,
+120,
+190,
 100,
 100,
-80,
-80,
-100,
-100,
-140,
-140
+142,
+168
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 5 row 17"
+"source": "points: AOTI PlyLevelParamData.ynr class table 5 row 17; rates: re-psupedia Wartecher type level 18 (aoti_type_rates.json)"
 },
 {
 "id": "job5-cl19",
 "job": 5,
 "class_level": 19,
 "points": 4900,
-"hp_rate": 60,
+"hp_rate": 148,
 "stat_rates": [
+154,
+142,
+125,
+190,
 100,
 100,
-80,
-80,
-100,
-100,
-140,
-140
+146,
+174
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 5 row 18"
+"source": "points: AOTI PlyLevelParamData.ynr class table 5 row 18; rates: re-psupedia Wartecher type level 19 (aoti_type_rates.json)"
 },
 {
 "id": "job5-cl20",
 "job": 5,
 "class_level": 20,
 "points": 5200,
-"hp_rate": 60,
+"hp_rate": 150,
 "stat_rates": [
+160,
+150,
+130,
+200,
 100,
 100,
-80,
-80,
-100,
-100,
-140,
-140
+150,
+180
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 5 row 19"
+"source": "points: AOTI PlyLevelParamData.ynr class table 5 row 19; rates: re-psupedia Wartecher type level 20 (aoti_type_rates.json)"
 },
 {
 "id": "job5-cl21",
 "job": 5,
 "class_level": 21,
 "points": 5500,
-"hp_rate": 60,
+"hp_rate": 150,
 "stat_rates": [
+160,
+150,
+130,
+200,
 100,
 100,
-80,
-80,
-100,
-100,
-140,
-140
+150,
+180
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 5 row 20"
+"source": "points: AOTI PlyLevelParamData.ynr class table 5 row 20; rates: re-psupedia Wartecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job5-cl22",
 "job": 5,
 "class_level": 22,
 "points": 6000,
-"hp_rate": 60,
+"hp_rate": 150,
 "stat_rates": [
+160,
+150,
+130,
+200,
 100,
 100,
-80,
-80,
-100,
-100,
-140,
-140
+150,
+180
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 5 row 21"
+"source": "points: AOTI PlyLevelParamData.ynr class table 5 row 21; rates: re-psupedia Wartecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job5-cl23",
 "job": 5,
 "class_level": 23,
 "points": 6500,
-"hp_rate": 60,
+"hp_rate": 150,
 "stat_rates": [
+160,
+150,
+130,
+200,
 100,
 100,
-80,
-80,
-100,
-100,
-140,
-140
+150,
+180
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 5 row 22"
+"source": "points: AOTI PlyLevelParamData.ynr class table 5 row 22; rates: re-psupedia Wartecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job5-cl24",
 "job": 5,
 "class_level": 24,
 "points": 7000,
-"hp_rate": 60,
+"hp_rate": 150,
 "stat_rates": [
+160,
+150,
+130,
+200,
 100,
 100,
-80,
-80,
-100,
-100,
-140,
-140
+150,
+180
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 5 row 23"
+"source": "points: AOTI PlyLevelParamData.ynr class table 5 row 23; rates: re-psupedia Wartecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job5-cl25",
 "job": 5,
 "class_level": 25,
 "points": 7500,
-"hp_rate": 60,
+"hp_rate": 150,
 "stat_rates": [
+160,
+150,
+130,
+200,
 100,
 100,
-80,
-80,
-100,
-100,
-140,
-140
+150,
+180
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 5 row 24"
+"source": "points: AOTI PlyLevelParamData.ynr class table 5 row 24; rates: re-psupedia Wartecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job5-cl26",
 "job": 5,
 "class_level": 26,
 "points": 8000,
-"hp_rate": 60,
+"hp_rate": 150,
 "stat_rates": [
+160,
+150,
+130,
+200,
 100,
 100,
-80,
-80,
-100,
-100,
-140,
-140
+150,
+180
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 5 row 25"
+"source": "points: AOTI PlyLevelParamData.ynr class table 5 row 25; rates: re-psupedia Wartecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job5-cl27",
 "job": 5,
 "class_level": 27,
 "points": 8500,
-"hp_rate": 60,
+"hp_rate": 150,
 "stat_rates": [
+160,
+150,
+130,
+200,
 100,
 100,
-80,
-80,
-100,
-100,
-140,
-140
+150,
+180
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 5 row 26"
+"source": "points: AOTI PlyLevelParamData.ynr class table 5 row 26; rates: re-psupedia Wartecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job5-cl28",
 "job": 5,
 "class_level": 28,
 "points": 9000,
-"hp_rate": 60,
+"hp_rate": 150,
 "stat_rates": [
+160,
+150,
+130,
+200,
 100,
 100,
-80,
-80,
-100,
-100,
-140,
-140
+150,
+180
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 5 row 27"
+"source": "points: AOTI PlyLevelParamData.ynr class table 5 row 27; rates: re-psupedia Wartecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job5-cl29",
 "job": 5,
 "class_level": 29,
 "points": 9500,
-"hp_rate": 60,
+"hp_rate": 150,
 "stat_rates": [
+160,
+150,
+130,
+200,
 100,
 100,
-80,
-80,
-100,
-100,
-140,
-140
+150,
+180
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 5 row 28"
+"source": "points: AOTI PlyLevelParamData.ynr class table 5 row 28; rates: re-psupedia Wartecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job5-cl30",
 "job": 5,
 "class_level": 30,
 "points": 10000,
-"hp_rate": 60,
+"hp_rate": 150,
 "stat_rates": [
+160,
+150,
+130,
+200,
 100,
 100,
-80,
-80,
-100,
-100,
-140,
-140
+150,
+180
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 5 row 29"
+"source": "points: AOTI PlyLevelParamData.ynr class table 5 row 29; rates: re-psupedia Wartecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job6-cl1",
 "job": 6,
 "class_level": 1,
+"points": 0,
+"hp_rate": 100,
+"stat_rates": [
+130,
+120,
+76,
+50,
+100,
+100,
+30,
+56
+],
+"race_rates": [
+100,
+100,
+100,
+103
+],
+"in_beta": true,
+"beta": {
 "points": 0,
 "hp_rate": 105,
 "stat_rates": [
@@ -4734,14 +5354,34 @@
 105,
 110,
 105
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 6 row 0"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 6 row 0; rates: re-psupedia Fortefighter type level 1 (aoti_type_rates.json) (beta: its own row 0)"
 },
 {
 "id": "job6-cl2",
 "job": 6,
 "class_level": 2,
+"points": 250,
+"hp_rate": 104,
+"stat_rates": [
+132,
+124,
+78,
+50,
+100,
+100,
+30,
+56
+],
+"race_rates": [
+100,
+100,
+100,
+103
+],
+"in_beta": true,
+"beta": {
 "points": 250,
 "hp_rate": 110,
 "stat_rates": [
@@ -4759,14 +5399,34 @@
 105,
 110,
 105
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 6 row 1"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 6 row 1; rates: re-psupedia Fortefighter type level 2 (aoti_type_rates.json) (beta: its own row 1)"
 },
 {
 "id": "job6-cl3",
 "job": 6,
 "class_level": 3,
+"points": 500,
+"hp_rate": 108,
+"stat_rates": [
+134,
+128,
+80,
+50,
+100,
+100,
+30,
+56
+],
+"race_rates": [
+100,
+100,
+100,
+103
+],
+"in_beta": true,
+"beta": {
 "points": 500,
 "hp_rate": 115,
 "stat_rates": [
@@ -4784,14 +5444,34 @@
 105,
 110,
 105
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 6 row 2"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 6 row 2; rates: re-psupedia Fortefighter type level 3 (aoti_type_rates.json) (beta: its own row 2)"
 },
 {
 "id": "job6-cl4",
 "job": 6,
 "class_level": 4,
+"points": 750,
+"hp_rate": 112,
+"stat_rates": [
+136,
+132,
+82,
+50,
+100,
+100,
+30,
+56
+],
+"race_rates": [
+100,
+100,
+100,
+103
+],
+"in_beta": true,
+"beta": {
 "points": 750,
 "hp_rate": 110,
 "stat_rates": [
@@ -4809,14 +5489,34 @@
 105,
 110,
 105
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 6 row 3"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 6 row 3; rates: re-psupedia Fortefighter type level 4 (aoti_type_rates.json) (beta: its own row 3)"
 },
 {
 "id": "job6-cl5",
 "job": 6,
 "class_level": 5,
+"points": 1000,
+"hp_rate": 116,
+"stat_rates": [
+138,
+136,
+84,
+50,
+100,
+100,
+30,
+56
+],
+"race_rates": [
+100,
+100,
+100,
+103
+],
+"in_beta": true,
+"beta": {
 "points": 1000,
 "hp_rate": 110,
 "stat_rates": [
@@ -4834,14 +5534,34 @@
 105,
 110,
 105
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 6 row 4"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 6 row 4; rates: re-psupedia Fortefighter type level 5 (aoti_type_rates.json) (beta: its own row 4)"
 },
 {
 "id": "job6-cl6",
 "job": 6,
 "class_level": 6,
+"points": 1250,
+"hp_rate": 120,
+"stat_rates": [
+140,
+140,
+86,
+50,
+100,
+100,
+30,
+66
+],
+"race_rates": [
+100,
+100,
+100,
+103
+],
+"in_beta": true,
+"beta": {
 "points": 1250,
 "hp_rate": 110,
 "stat_rates": [
@@ -4859,14 +5579,34 @@
 105,
 110,
 105
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 6 row 5"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 6 row 5; rates: re-psupedia Fortefighter type level 6 (aoti_type_rates.json) (beta: its own row 5)"
 },
 {
 "id": "job6-cl7",
 "job": 6,
 "class_level": 7,
+"points": 1500,
+"hp_rate": 124,
+"stat_rates": [
+143,
+144,
+88,
+50,
+100,
+100,
+30,
+66
+],
+"race_rates": [
+100,
+100,
+100,
+103
+],
+"in_beta": true,
+"beta": {
 "points": 1500,
 "hp_rate": 110,
 "stat_rates": [
@@ -4884,14 +5624,34 @@
 105,
 110,
 105
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 6 row 6"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 6 row 6; rates: re-psupedia Fortefighter type level 7 (aoti_type_rates.json) (beta: its own row 6)"
 },
 {
 "id": "job6-cl8",
 "job": 6,
 "class_level": 8,
+"points": 1750,
+"hp_rate": 128,
+"stat_rates": [
+145,
+146,
+92,
+50,
+100,
+100,
+30,
+66
+],
+"race_rates": [
+100,
+100,
+100,
+103
+],
+"in_beta": true,
+"beta": {
 "points": 1750,
 "hp_rate": 110,
 "stat_rates": [
@@ -4909,14 +5669,34 @@
 105,
 110,
 105
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 6 row 7"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 6 row 7; rates: re-psupedia Fortefighter type level 8 (aoti_type_rates.json) (beta: its own row 7)"
 },
 {
 "id": "job6-cl9",
 "job": 6,
 "class_level": 9,
+"points": 2000,
+"hp_rate": 132,
+"stat_rates": [
+147,
+148,
+96,
+50,
+100,
+100,
+30,
+66
+],
+"race_rates": [
+100,
+100,
+100,
+103
+],
+"in_beta": true,
+"beta": {
 "points": 2000,
 "hp_rate": 110,
 "stat_rates": [
@@ -4934,14 +5714,34 @@
 105,
 110,
 105
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 6 row 8"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 6 row 8; rates: re-psupedia Fortefighter type level 9 (aoti_type_rates.json) (beta: its own row 8)"
 },
 {
 "id": "job6-cl10",
 "job": 6,
 "class_level": 10,
+"points": 2250,
+"hp_rate": 136,
+"stat_rates": [
+150,
+150,
+100,
+50,
+100,
+100,
+30,
+66
+],
+"race_rates": [
+100,
+100,
+100,
+103
+],
+"in_beta": true,
+"beta": {
 "points": 2250,
 "hp_rate": 120,
 "stat_rates": [
@@ -4959,514 +5759,534 @@
 105,
 110,
 105
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 6 row 9"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 6 row 9; rates: re-psupedia Fortefighter type level 10 (aoti_type_rates.json) (beta: its own row 9)"
 },
 {
 "id": "job6-cl11",
 "job": 6,
 "class_level": 11,
 "points": 2500,
-"hp_rate": 120,
+"hp_rate": 139,
 "stat_rates": [
-155,
-120,
+152,
+152,
+102,
+50,
 100,
-120,
-140,
 100,
-60,
-80
+30,
+76
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+103
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 6 row 10"
+"source": "points: AOTI PlyLevelParamData.ynr class table 6 row 10; rates: re-psupedia Fortefighter type level 11 (aoti_type_rates.json)"
 },
 {
 "id": "job6-cl12",
 "job": 6,
 "class_level": 12,
 "points": 2800,
-"hp_rate": 120,
+"hp_rate": 142,
 "stat_rates": [
-155,
-120,
+156,
+154,
+104,
+50,
 100,
-120,
-140,
 100,
-60,
-80
+30,
+76
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+103
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 6 row 11"
+"source": "points: AOTI PlyLevelParamData.ynr class table 6 row 11; rates: re-psupedia Fortefighter type level 12 (aoti_type_rates.json)"
 },
 {
 "id": "job6-cl13",
 "job": 6,
 "class_level": 13,
 "points": 3100,
-"hp_rate": 120,
+"hp_rate": 145,
 "stat_rates": [
-155,
-120,
+160,
+156,
+106,
+50,
 100,
-120,
-140,
 100,
-60,
-80
+30,
+76
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+103
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 6 row 12"
+"source": "points: AOTI PlyLevelParamData.ynr class table 6 row 12; rates: re-psupedia Fortefighter type level 13 (aoti_type_rates.json)"
 },
 {
 "id": "job6-cl14",
 "job": 6,
 "class_level": 14,
 "points": 3400,
-"hp_rate": 120,
+"hp_rate": 147,
 "stat_rates": [
-155,
-120,
+164,
+158,
+108,
+50,
 100,
-120,
-140,
 100,
-60,
-80
+30,
+76
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+103
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 6 row 13"
+"source": "points: AOTI PlyLevelParamData.ynr class table 6 row 13; rates: re-psupedia Fortefighter type level 14 (aoti_type_rates.json)"
 },
 {
 "id": "job6-cl15",
 "job": 6,
 "class_level": 15,
 "points": 3700,
-"hp_rate": 120,
+"hp_rate": 149,
 "stat_rates": [
-155,
-120,
+168,
+160,
+110,
+50,
 100,
-120,
-140,
 100,
-60,
-80
+30,
+76
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+103
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 6 row 14"
+"source": "points: AOTI PlyLevelParamData.ynr class table 6 row 14; rates: re-psupedia Fortefighter type level 15 (aoti_type_rates.json)"
 },
 {
 "id": "job6-cl16",
 "job": 6,
 "class_level": 16,
 "points": 4000,
-"hp_rate": 120,
+"hp_rate": 151,
 "stat_rates": [
-155,
-120,
+172,
+164,
+112,
+50,
 100,
-120,
-140,
 100,
-60,
-80
+30,
+86
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+103
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 6 row 15"
+"source": "points: AOTI PlyLevelParamData.ynr class table 6 row 15; rates: re-psupedia Fortefighter type level 16 (aoti_type_rates.json)"
 },
 {
 "id": "job6-cl17",
 "job": 6,
 "class_level": 17,
 "points": 4300,
-"hp_rate": 120,
+"hp_rate": 155,
 "stat_rates": [
-155,
-120,
+176,
+168,
+114,
+50,
 100,
-120,
-140,
 100,
-60,
-80
+30,
+86
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+103
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 6 row 16"
+"source": "points: AOTI PlyLevelParamData.ynr class table 6 row 16; rates: re-psupedia Fortefighter type level 17 (aoti_type_rates.json)"
 },
 {
 "id": "job6-cl18",
 "job": 6,
 "class_level": 18,
 "points": 4600,
-"hp_rate": 120,
+"hp_rate": 157,
 "stat_rates": [
-155,
-120,
+180,
+172,
+116,
+50,
 100,
-120,
-140,
 100,
-60,
-80
+30,
+86
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+103
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 6 row 17"
+"source": "points: AOTI PlyLevelParamData.ynr class table 6 row 17; rates: re-psupedia Fortefighter type level 18 (aoti_type_rates.json)"
 },
 {
 "id": "job6-cl19",
 "job": 6,
 "class_level": 19,
 "points": 4900,
-"hp_rate": 120,
+"hp_rate": 161,
 "stat_rates": [
-155,
+182,
+176,
 120,
+50,
 100,
-120,
-140,
 100,
-60,
-80
+30,
+86
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+103
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 6 row 18"
+"source": "points: AOTI PlyLevelParamData.ynr class table 6 row 18; rates: re-psupedia Fortefighter type level 19 (aoti_type_rates.json)"
 },
 {
 "id": "job6-cl20",
 "job": 6,
 "class_level": 20,
 "points": 5200,
-"hp_rate": 120,
+"hp_rate": 165,
 "stat_rates": [
-155,
-120,
+185,
+180,
+124,
+50,
 100,
-120,
-140,
 100,
-60,
-80
+30,
+86
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+103
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 6 row 19"
+"source": "points: AOTI PlyLevelParamData.ynr class table 6 row 19; rates: re-psupedia Fortefighter type level 20 (aoti_type_rates.json)"
 },
 {
 "id": "job6-cl21",
 "job": 6,
 "class_level": 21,
 "points": 5500,
-"hp_rate": 120,
+"hp_rate": 165,
 "stat_rates": [
-155,
-120,
+185,
+180,
+124,
+50,
 100,
-120,
-140,
 100,
-60,
-80
+30,
+86
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+103
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 6 row 20"
+"source": "points: AOTI PlyLevelParamData.ynr class table 6 row 20; rates: re-psupedia Fortefighter type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job6-cl22",
 "job": 6,
 "class_level": 22,
 "points": 6000,
-"hp_rate": 120,
+"hp_rate": 165,
 "stat_rates": [
-155,
-120,
+185,
+180,
+124,
+50,
 100,
-120,
-140,
 100,
-60,
-80
+30,
+86
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+103
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 6 row 21"
+"source": "points: AOTI PlyLevelParamData.ynr class table 6 row 21; rates: re-psupedia Fortefighter type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job6-cl23",
 "job": 6,
 "class_level": 23,
 "points": 6500,
-"hp_rate": 120,
+"hp_rate": 165,
 "stat_rates": [
-155,
-120,
+185,
+180,
+124,
+50,
 100,
-120,
-140,
 100,
-60,
-80
+30,
+86
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+103
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 6 row 22"
+"source": "points: AOTI PlyLevelParamData.ynr class table 6 row 22; rates: re-psupedia Fortefighter type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job6-cl24",
 "job": 6,
 "class_level": 24,
 "points": 7000,
-"hp_rate": 120,
+"hp_rate": 165,
 "stat_rates": [
-155,
-120,
+185,
+180,
+124,
+50,
 100,
-120,
-140,
 100,
-60,
-80
+30,
+86
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+103
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 6 row 23"
+"source": "points: AOTI PlyLevelParamData.ynr class table 6 row 23; rates: re-psupedia Fortefighter type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job6-cl25",
 "job": 6,
 "class_level": 25,
 "points": 7500,
-"hp_rate": 120,
+"hp_rate": 165,
 "stat_rates": [
-155,
-120,
+185,
+180,
+124,
+50,
 100,
-120,
-140,
 100,
-60,
-80
+30,
+86
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+103
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 6 row 24"
+"source": "points: AOTI PlyLevelParamData.ynr class table 6 row 24; rates: re-psupedia Fortefighter type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job6-cl26",
 "job": 6,
 "class_level": 26,
 "points": 8000,
-"hp_rate": 120,
+"hp_rate": 165,
 "stat_rates": [
-155,
-120,
+185,
+180,
+124,
+50,
 100,
-120,
-140,
 100,
-60,
-80
+30,
+86
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+103
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 6 row 25"
+"source": "points: AOTI PlyLevelParamData.ynr class table 6 row 25; rates: re-psupedia Fortefighter type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job6-cl27",
 "job": 6,
 "class_level": 27,
 "points": 8500,
-"hp_rate": 120,
+"hp_rate": 165,
 "stat_rates": [
-155,
-120,
+185,
+180,
+124,
+50,
 100,
-120,
-140,
 100,
-60,
-80
+30,
+86
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+103
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 6 row 26"
+"source": "points: AOTI PlyLevelParamData.ynr class table 6 row 26; rates: re-psupedia Fortefighter type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job6-cl28",
 "job": 6,
 "class_level": 28,
 "points": 9000,
-"hp_rate": 120,
+"hp_rate": 165,
 "stat_rates": [
-155,
-120,
+185,
+180,
+124,
+50,
 100,
-120,
-140,
 100,
-60,
-80
+30,
+86
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+103
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 6 row 27"
+"source": "points: AOTI PlyLevelParamData.ynr class table 6 row 27; rates: re-psupedia Fortefighter type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job6-cl29",
 "job": 6,
 "class_level": 29,
 "points": 9500,
-"hp_rate": 120,
+"hp_rate": 165,
 "stat_rates": [
-155,
-120,
+185,
+180,
+124,
+50,
 100,
-120,
-140,
 100,
-60,
-80
+30,
+86
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+103
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 6 row 28"
+"source": "points: AOTI PlyLevelParamData.ynr class table 6 row 28; rates: re-psupedia Fortefighter type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job6-cl30",
 "job": 6,
 "class_level": 30,
 "points": 10000,
-"hp_rate": 120,
+"hp_rate": 165,
 "stat_rates": [
-155,
-120,
+185,
+180,
+124,
+50,
 100,
-120,
-140,
 100,
-60,
-80
+30,
+86
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+100,
+100,
+100,
+103
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 6 row 29"
+"source": "points: AOTI PlyLevelParamData.ynr class table 6 row 29; rates: re-psupedia Fortefighter type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job7-cl1",
 "job": 7,
 "class_level": 1,
+"points": 0,
+"hp_rate": 84,
+"stat_rates": [
+98,
+60,
+156,
+140,
+125,
+100,
+75,
+56
+],
+"race_rates": [
+100,
+100,
+103,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 0,
 "hp_rate": 100,
 "stat_rates": [
@@ -5484,14 +6304,34 @@
 100,
 110,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 7 row 0"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 7 row 0; rates: re-psupedia Fortegunner type level 1 (aoti_type_rates.json) (beta: its own row 0)"
 },
 {
 "id": "job7-cl2",
 "job": 7,
 "class_level": 2,
+"points": 250,
+"hp_rate": 86,
+"stat_rates": [
+100,
+62,
+160,
+140,
+125,
+100,
+75,
+56
+],
+"race_rates": [
+100,
+100,
+103,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 250,
 "hp_rate": 100,
 "stat_rates": [
@@ -5509,14 +6349,34 @@
 100,
 110,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 7 row 1"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 7 row 1; rates: re-psupedia Fortegunner type level 2 (aoti_type_rates.json) (beta: its own row 1)"
 },
 {
 "id": "job7-cl3",
 "job": 7,
 "class_level": 3,
+"points": 500,
+"hp_rate": 88,
+"stat_rates": [
+102,
+64,
+164,
+140,
+125,
+100,
+75,
+56
+],
+"race_rates": [
+100,
+100,
+103,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 500,
 "hp_rate": 100,
 "stat_rates": [
@@ -5534,14 +6394,34 @@
 100,
 110,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 7 row 2"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 7 row 2; rates: re-psupedia Fortegunner type level 3 (aoti_type_rates.json) (beta: its own row 2)"
 },
 {
 "id": "job7-cl4",
 "job": 7,
 "class_level": 4,
+"points": 750,
+"hp_rate": 92,
+"stat_rates": [
+104,
+68,
+168,
+140,
+125,
+100,
+75,
+56
+],
+"race_rates": [
+100,
+100,
+103,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 750,
 "hp_rate": 100,
 "stat_rates": [
@@ -5559,14 +6439,34 @@
 100,
 110,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 7 row 3"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 7 row 3; rates: re-psupedia Fortegunner type level 4 (aoti_type_rates.json) (beta: its own row 3)"
 },
 {
 "id": "job7-cl5",
 "job": 7,
 "class_level": 5,
+"points": 1000,
+"hp_rate": 96,
+"stat_rates": [
+106,
+70,
+172,
+140,
+125,
+100,
+75,
+56
+],
+"race_rates": [
+100,
+100,
+103,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 1000,
 "hp_rate": 100,
 "stat_rates": [
@@ -5584,9 +6484,9 @@
 100,
 110,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 7 row 4"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 7 row 4; rates: re-psupedia Fortegunner type level 5 (aoti_type_rates.json) (beta: its own row 4)"
 },
 {
 "id": "job7-cl6",
@@ -5595,6 +6495,26 @@
 "points": 1250,
 "hp_rate": 100,
 "stat_rates": [
+108,
+72,
+176,
+140,
+125,
+100,
+75,
+66
+],
+"race_rates": [
+100,
+100,
+103,
+100
+],
+"in_beta": true,
+"beta": {
+"points": 1250,
+"hp_rate": 100,
+"stat_rates": [
 140,
 120,
 140,
@@ -5609,14 +6529,34 @@
 100,
 110,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 7 row 5"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 7 row 5; rates: re-psupedia Fortegunner type level 6 (aoti_type_rates.json) (beta: its own row 5)"
 },
 {
 "id": "job7-cl7",
 "job": 7,
 "class_level": 7,
+"points": 1500,
+"hp_rate": 104,
+"stat_rates": [
+110,
+74,
+182,
+140,
+125,
+100,
+75,
+66
+],
+"race_rates": [
+100,
+100,
+103,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 1500,
 "hp_rate": 100,
 "stat_rates": [
@@ -5634,14 +6574,34 @@
 100,
 110,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 7 row 6"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 7 row 6; rates: re-psupedia Fortegunner type level 7 (aoti_type_rates.json) (beta: its own row 6)"
 },
 {
 "id": "job7-cl8",
 "job": 7,
 "class_level": 8,
+"points": 1750,
+"hp_rate": 108,
+"stat_rates": [
+112,
+76,
+188,
+140,
+125,
+100,
+75,
+66
+],
+"race_rates": [
+100,
+100,
+103,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 1750,
 "hp_rate": 100,
 "stat_rates": [
@@ -5659,14 +6619,34 @@
 100,
 110,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 7 row 7"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 7 row 7; rates: re-psupedia Fortegunner type level 8 (aoti_type_rates.json) (beta: its own row 7)"
 },
 {
 "id": "job7-cl9",
 "job": 7,
 "class_level": 9,
+"points": 2000,
+"hp_rate": 112,
+"stat_rates": [
+116,
+78,
+194,
+140,
+125,
+100,
+75,
+66
+],
+"race_rates": [
+100,
+100,
+103,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 2000,
 "hp_rate": 100,
 "stat_rates": [
@@ -5684,14 +6664,34 @@
 100,
 110,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 7 row 8"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 7 row 8; rates: re-psupedia Fortegunner type level 9 (aoti_type_rates.json) (beta: its own row 8)"
 },
 {
 "id": "job7-cl10",
 "job": 7,
 "class_level": 10,
+"points": 2250,
+"hp_rate": 116,
+"stat_rates": [
+120,
+80,
+200,
+140,
+125,
+100,
+75,
+66
+],
+"race_rates": [
+100,
+100,
+103,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 2250,
 "hp_rate": 100,
 "stat_rates": [
@@ -5709,514 +6709,534 @@
 100,
 110,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 7 row 9"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 7 row 9; rates: re-psupedia Fortegunner type level 10 (aoti_type_rates.json) (beta: its own row 9)"
 },
 {
 "id": "job7-cl11",
 "job": 7,
 "class_level": 11,
 "points": 2500,
-"hp_rate": 100,
+"hp_rate": 118,
 "stat_rates": [
+122,
+84,
+204,
 140,
-120,
-140,
+125,
 100,
-120,
-100,
-60,
-80
+75,
+76
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+103,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 7 row 10"
+"source": "points: AOTI PlyLevelParamData.ynr class table 7 row 10; rates: re-psupedia Fortegunner type level 11 (aoti_type_rates.json)"
 },
 {
 "id": "job7-cl12",
 "job": 7,
 "class_level": 12,
 "points": 2800,
-"hp_rate": 100,
+"hp_rate": 118,
 "stat_rates": [
+124,
+88,
+208,
 140,
-120,
-140,
+125,
 100,
-120,
-100,
-60,
-80
+75,
+76
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+103,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 7 row 11"
+"source": "points: AOTI PlyLevelParamData.ynr class table 7 row 11; rates: re-psupedia Fortegunner type level 12 (aoti_type_rates.json)"
 },
 {
 "id": "job7-cl13",
 "job": 7,
 "class_level": 13,
 "points": 3100,
-"hp_rate": 100,
+"hp_rate": 120,
 "stat_rates": [
+126,
+92,
+212,
 140,
-120,
-140,
+125,
 100,
-120,
-100,
-60,
-80
+75,
+76
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+103,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 7 row 12"
+"source": "points: AOTI PlyLevelParamData.ynr class table 7 row 12; rates: re-psupedia Fortegunner type level 13 (aoti_type_rates.json)"
 },
 {
 "id": "job7-cl14",
 "job": 7,
 "class_level": 14,
 "points": 3400,
-"hp_rate": 100,
+"hp_rate": 120,
 "stat_rates": [
+128,
+96,
+216,
 140,
-120,
-140,
+125,
 100,
-120,
-100,
-60,
-80
+75,
+76
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+103,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 7 row 13"
+"source": "points: AOTI PlyLevelParamData.ynr class table 7 row 13; rates: re-psupedia Fortegunner type level 14 (aoti_type_rates.json)"
 },
 {
 "id": "job7-cl15",
 "job": 7,
 "class_level": 15,
 "points": 3700,
-"hp_rate": 100,
+"hp_rate": 122,
 "stat_rates": [
-140,
-120,
-140,
+130,
 100,
-120,
+220,
+140,
+125,
 100,
-60,
-80
+75,
+76
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+103,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 7 row 14"
+"source": "points: AOTI PlyLevelParamData.ynr class table 7 row 14; rates: re-psupedia Fortegunner type level 15 (aoti_type_rates.json)"
 },
 {
 "id": "job7-cl16",
 "job": 7,
 "class_level": 16,
 "points": 4000,
-"hp_rate": 100,
+"hp_rate": 122,
 "stat_rates": [
+132,
+104,
+222,
 140,
-120,
-140,
+125,
 100,
-120,
-100,
-60,
-80
+75,
+86
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+103,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 7 row 15"
+"source": "points: AOTI PlyLevelParamData.ynr class table 7 row 15; rates: re-psupedia Fortegunner type level 16 (aoti_type_rates.json)"
 },
 {
 "id": "job7-cl17",
 "job": 7,
 "class_level": 17,
 "points": 4300,
-"hp_rate": 100,
+"hp_rate": 124,
 "stat_rates": [
+134,
+108,
+224,
 140,
-120,
-140,
+125,
 100,
-120,
-100,
-60,
-80
+75,
+86
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+103,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 7 row 16"
+"source": "points: AOTI PlyLevelParamData.ynr class table 7 row 16; rates: re-psupedia Fortegunner type level 17 (aoti_type_rates.json)"
 },
 {
 "id": "job7-cl18",
 "job": 7,
 "class_level": 18,
 "points": 4600,
-"hp_rate": 100,
+"hp_rate": 124,
 "stat_rates": [
+136,
+112,
+226,
 140,
-120,
-140,
+125,
 100,
-120,
-100,
-60,
-80
+75,
+86
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+103,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 7 row 17"
+"source": "points: AOTI PlyLevelParamData.ynr class table 7 row 17; rates: re-psupedia Fortegunner type level 18 (aoti_type_rates.json)"
 },
 {
 "id": "job7-cl19",
 "job": 7,
 "class_level": 19,
 "points": 4900,
-"hp_rate": 100,
+"hp_rate": 126,
 "stat_rates": [
+138,
+116,
+228,
 140,
-120,
-140,
+125,
 100,
-120,
-100,
-60,
-80
+75,
+86
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+103,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 7 row 18"
+"source": "points: AOTI PlyLevelParamData.ynr class table 7 row 18; rates: re-psupedia Fortegunner type level 19 (aoti_type_rates.json)"
 },
 {
 "id": "job7-cl20",
 "job": 7,
 "class_level": 20,
 "points": 5200,
-"hp_rate": 100,
+"hp_rate": 126,
 "stat_rates": [
 140,
 120,
+230,
 140,
+125,
 100,
-120,
-100,
-60,
-80
+75,
+86
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+103,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 7 row 19"
+"source": "points: AOTI PlyLevelParamData.ynr class table 7 row 19; rates: re-psupedia Fortegunner type level 20 (aoti_type_rates.json)"
 },
 {
 "id": "job7-cl21",
 "job": 7,
 "class_level": 21,
 "points": 5500,
-"hp_rate": 100,
+"hp_rate": 126,
 "stat_rates": [
 140,
 120,
+230,
 140,
+125,
 100,
-120,
-100,
-60,
-80
+75,
+86
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+103,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 7 row 20"
+"source": "points: AOTI PlyLevelParamData.ynr class table 7 row 20; rates: re-psupedia Fortegunner type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job7-cl22",
 "job": 7,
 "class_level": 22,
 "points": 6000,
-"hp_rate": 100,
+"hp_rate": 126,
 "stat_rates": [
 140,
 120,
+230,
 140,
+125,
 100,
-120,
-100,
-60,
-80
+75,
+86
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+103,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 7 row 21"
+"source": "points: AOTI PlyLevelParamData.ynr class table 7 row 21; rates: re-psupedia Fortegunner type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job7-cl23",
 "job": 7,
 "class_level": 23,
 "points": 6500,
-"hp_rate": 100,
+"hp_rate": 126,
 "stat_rates": [
 140,
 120,
+230,
 140,
+125,
 100,
-120,
-100,
-60,
-80
+75,
+86
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+103,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 7 row 22"
+"source": "points: AOTI PlyLevelParamData.ynr class table 7 row 22; rates: re-psupedia Fortegunner type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job7-cl24",
 "job": 7,
 "class_level": 24,
 "points": 7000,
-"hp_rate": 100,
+"hp_rate": 126,
 "stat_rates": [
 140,
 120,
+230,
 140,
+125,
 100,
-120,
-100,
-60,
-80
+75,
+86
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+103,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 7 row 23"
+"source": "points: AOTI PlyLevelParamData.ynr class table 7 row 23; rates: re-psupedia Fortegunner type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job7-cl25",
 "job": 7,
 "class_level": 25,
 "points": 7500,
-"hp_rate": 100,
+"hp_rate": 126,
 "stat_rates": [
 140,
 120,
+230,
 140,
+125,
 100,
-120,
-100,
-60,
-80
+75,
+86
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+103,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 7 row 24"
+"source": "points: AOTI PlyLevelParamData.ynr class table 7 row 24; rates: re-psupedia Fortegunner type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job7-cl26",
 "job": 7,
 "class_level": 26,
 "points": 8000,
-"hp_rate": 100,
+"hp_rate": 126,
 "stat_rates": [
 140,
 120,
+230,
 140,
+125,
 100,
-120,
-100,
-60,
-80
+75,
+86
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+103,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 7 row 25"
+"source": "points: AOTI PlyLevelParamData.ynr class table 7 row 25; rates: re-psupedia Fortegunner type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job7-cl27",
 "job": 7,
 "class_level": 27,
 "points": 8500,
-"hp_rate": 100,
+"hp_rate": 126,
 "stat_rates": [
 140,
 120,
+230,
 140,
+125,
 100,
-120,
-100,
-60,
-80
+75,
+86
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+103,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 7 row 26"
+"source": "points: AOTI PlyLevelParamData.ynr class table 7 row 26; rates: re-psupedia Fortegunner type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job7-cl28",
 "job": 7,
 "class_level": 28,
 "points": 9000,
-"hp_rate": 100,
+"hp_rate": 126,
 "stat_rates": [
 140,
 120,
+230,
 140,
+125,
 100,
-120,
-100,
-60,
-80
+75,
+86
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+103,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 7 row 27"
+"source": "points: AOTI PlyLevelParamData.ynr class table 7 row 27; rates: re-psupedia Fortegunner type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job7-cl29",
 "job": 7,
 "class_level": 29,
 "points": 9500,
-"hp_rate": 100,
+"hp_rate": 126,
 "stat_rates": [
 140,
 120,
+230,
 140,
+125,
 100,
-120,
-100,
-60,
-80
+75,
+86
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+103,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 7 row 28"
+"source": "points: AOTI PlyLevelParamData.ynr class table 7 row 28; rates: re-psupedia Fortegunner type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job7-cl30",
 "job": 7,
 "class_level": 30,
 "points": 10000,
-"hp_rate": 100,
+"hp_rate": 126,
 "stat_rates": [
 140,
 120,
+230,
 140,
+125,
 100,
-120,
-100,
-60,
-80
+75,
+86
 ],
 "race_rates": [
-105,
 100,
-110,
+100,
+103,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 7 row 29"
+"source": "points: AOTI PlyLevelParamData.ynr class table 7 row 29; rates: re-psupedia Fortegunner type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job8-cl1",
 "job": 8,
 "class_level": 1,
+"points": 0,
+"hp_rate": 90,
+"stat_rates": [
+50,
+50,
+50,
+200,
+100,
+100,
+120,
+200
+],
+"race_rates": [
+100,
+103,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 0,
 "hp_rate": 60,
 "stat_rates": [
@@ -6234,14 +7254,34 @@
 110,
 95,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 8 row 0"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 8 row 0; rates: re-psupedia Fortetecher type level 1 (aoti_type_rates.json) (beta: its own row 0)"
 },
 {
 "id": "job8-cl2",
 "job": 8,
 "class_level": 2,
+"points": 250,
+"hp_rate": 91,
+"stat_rates": [
+51,
+51,
+51,
+200,
+100,
+100,
+125,
+205
+],
+"race_rates": [
+100,
+103,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 250,
 "hp_rate": 60,
 "stat_rates": [
@@ -6259,14 +7299,34 @@
 110,
 95,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 8 row 1"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 8 row 1; rates: re-psupedia Fortetecher type level 2 (aoti_type_rates.json) (beta: its own row 1)"
 },
 {
 "id": "job8-cl3",
 "job": 8,
 "class_level": 3,
+"points": 500,
+"hp_rate": 92,
+"stat_rates": [
+52,
+52,
+52,
+200,
+100,
+100,
+130,
+210
+],
+"race_rates": [
+100,
+103,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 500,
 "hp_rate": 60,
 "stat_rates": [
@@ -6284,14 +7344,34 @@
 110,
 95,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 8 row 2"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 8 row 2; rates: re-psupedia Fortetecher type level 3 (aoti_type_rates.json) (beta: its own row 2)"
 },
 {
 "id": "job8-cl4",
 "job": 8,
 "class_level": 4,
+"points": 750,
+"hp_rate": 93,
+"stat_rates": [
+53,
+53,
+53,
+200,
+100,
+100,
+132,
+215
+],
+"race_rates": [
+100,
+103,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 750,
 "hp_rate": 60,
 "stat_rates": [
@@ -6309,14 +7389,34 @@
 110,
 95,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 8 row 3"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 8 row 3; rates: re-psupedia Fortetecher type level 4 (aoti_type_rates.json) (beta: its own row 3)"
 },
 {
 "id": "job8-cl5",
 "job": 8,
 "class_level": 5,
+"points": 1000,
+"hp_rate": 94,
+"stat_rates": [
+54,
+54,
+54,
+200,
+100,
+100,
+134,
+220
+],
+"race_rates": [
+100,
+103,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 1000,
 "hp_rate": 60,
 "stat_rates": [
@@ -6334,14 +7434,34 @@
 110,
 95,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 8 row 4"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 8 row 4; rates: re-psupedia Fortetecher type level 5 (aoti_type_rates.json) (beta: its own row 4)"
 },
 {
 "id": "job8-cl6",
 "job": 8,
 "class_level": 6,
+"points": 1250,
+"hp_rate": 95,
+"stat_rates": [
+55,
+55,
+55,
+200,
+100,
+100,
+136,
+225
+],
+"race_rates": [
+100,
+103,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 1250,
 "hp_rate": 60,
 "stat_rates": [
@@ -6359,14 +7479,34 @@
 110,
 95,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 8 row 5"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 8 row 5; rates: re-psupedia Fortetecher type level 6 (aoti_type_rates.json) (beta: its own row 5)"
 },
 {
 "id": "job8-cl7",
 "job": 8,
 "class_level": 7,
+"points": 1500,
+"hp_rate": 96,
+"stat_rates": [
+56,
+56,
+56,
+200,
+100,
+100,
+138,
+230
+],
+"race_rates": [
+100,
+103,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 1500,
 "hp_rate": 60,
 "stat_rates": [
@@ -6384,14 +7524,34 @@
 110,
 95,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 8 row 6"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 8 row 6; rates: re-psupedia Fortetecher type level 7 (aoti_type_rates.json) (beta: its own row 6)"
 },
 {
 "id": "job8-cl8",
 "job": 8,
 "class_level": 8,
+"points": 1750,
+"hp_rate": 97,
+"stat_rates": [
+57,
+57,
+57,
+200,
+100,
+100,
+140,
+235
+],
+"race_rates": [
+100,
+103,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 1750,
 "hp_rate": 60,
 "stat_rates": [
@@ -6409,14 +7569,34 @@
 110,
 95,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 8 row 7"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 8 row 7; rates: re-psupedia Fortetecher type level 8 (aoti_type_rates.json) (beta: its own row 7)"
 },
 {
 "id": "job8-cl9",
 "job": 8,
 "class_level": 9,
+"points": 2000,
+"hp_rate": 98,
+"stat_rates": [
+58,
+58,
+58,
+200,
+100,
+100,
+142,
+240
+],
+"race_rates": [
+100,
+103,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 2000,
 "hp_rate": 60,
 "stat_rates": [
@@ -6434,14 +7614,34 @@
 110,
 95,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 8 row 8"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 8 row 8; rates: re-psupedia Fortetecher type level 9 (aoti_type_rates.json) (beta: its own row 8)"
 },
 {
 "id": "job8-cl10",
 "job": 8,
 "class_level": 10,
+"points": 2250,
+"hp_rate": 99,
+"stat_rates": [
+60,
+60,
+60,
+200,
+100,
+100,
+144,
+245
+],
+"race_rates": [
+100,
+103,
+100,
+100
+],
+"in_beta": true,
+"beta": {
 "points": 2250,
 "hp_rate": 60,
 "stat_rates": [
@@ -6459,531 +7659,531 @@
 110,
 95,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 8 row 9"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 8 row 9; rates: re-psupedia Fortetecher type level 10 (aoti_type_rates.json) (beta: its own row 9)"
 },
 {
 "id": "job8-cl11",
 "job": 8,
 "class_level": 11,
 "points": 2500,
-"hp_rate": 60,
+"hp_rate": 100,
 "stat_rates": [
+62,
+62,
+62,
+200,
 100,
 100,
-80,
-80,
-100,
-100,
-140,
-140
+146,
+245
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+103,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 8 row 10"
+"source": "points: AOTI PlyLevelParamData.ynr class table 8 row 10; rates: re-psupedia Fortetecher type level 11 (aoti_type_rates.json)"
 },
 {
 "id": "job8-cl12",
 "job": 8,
 "class_level": 12,
 "points": 2800,
-"hp_rate": 60,
+"hp_rate": 101,
 "stat_rates": [
+62,
+64,
+64,
+200,
 100,
 100,
-80,
-80,
-100,
-100,
-140,
-140
+148,
+245
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+103,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 8 row 11"
+"source": "points: AOTI PlyLevelParamData.ynr class table 8 row 11; rates: re-psupedia Fortetecher type level 12 (aoti_type_rates.json)"
 },
 {
 "id": "job8-cl13",
 "job": 8,
 "class_level": 13,
 "points": 3100,
-"hp_rate": 60,
+"hp_rate": 102,
 "stat_rates": [
+64,
+66,
+66,
+200,
 100,
 100,
-80,
-80,
-100,
-100,
-140,
-140
+150,
+245
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+103,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 8 row 12"
+"source": "points: AOTI PlyLevelParamData.ynr class table 8 row 12; rates: re-psupedia Fortetecher type level 13 (aoti_type_rates.json)"
 },
 {
 "id": "job8-cl14",
 "job": 8,
 "class_level": 14,
 "points": 3400,
-"hp_rate": 60,
+"hp_rate": 103,
 "stat_rates": [
+64,
+68,
+68,
+200,
 100,
 100,
-80,
-80,
-100,
-100,
-140,
-140
+152,
+245
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+103,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 8 row 13"
+"source": "points: AOTI PlyLevelParamData.ynr class table 8 row 13; rates: re-psupedia Fortetecher type level 14 (aoti_type_rates.json)"
 },
 {
 "id": "job8-cl15",
 "job": 8,
 "class_level": 15,
 "points": 3700,
-"hp_rate": 60,
+"hp_rate": 104,
 "stat_rates": [
+66,
+70,
+70,
+200,
 100,
 100,
-80,
-80,
-100,
-100,
-140,
-140
+154,
+245
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+103,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 8 row 14"
+"source": "points: AOTI PlyLevelParamData.ynr class table 8 row 14; rates: re-psupedia Fortetecher type level 15 (aoti_type_rates.json)"
 },
 {
 "id": "job8-cl16",
 "job": 8,
 "class_level": 16,
 "points": 4000,
-"hp_rate": 60,
+"hp_rate": 105,
 "stat_rates": [
+66,
+72,
+72,
+200,
 100,
 100,
-80,
-80,
-100,
-100,
-140,
-140
+156,
+245
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+103,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 8 row 15"
+"source": "points: AOTI PlyLevelParamData.ynr class table 8 row 15; rates: re-psupedia Fortetecher type level 16 (aoti_type_rates.json)"
 },
 {
 "id": "job8-cl17",
 "job": 8,
 "class_level": 17,
 "points": 4300,
-"hp_rate": 60,
+"hp_rate": 106,
 "stat_rates": [
+68,
+74,
+74,
+200,
 100,
 100,
-80,
-80,
-100,
-100,
-140,
-140
+158,
+245
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+103,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 8 row 16"
+"source": "points: AOTI PlyLevelParamData.ynr class table 8 row 16; rates: re-psupedia Fortetecher type level 17 (aoti_type_rates.json)"
 },
 {
 "id": "job8-cl18",
 "job": 8,
 "class_level": 18,
 "points": 4600,
-"hp_rate": 60,
+"hp_rate": 107,
 "stat_rates": [
+68,
+76,
+76,
+200,
 100,
 100,
-80,
-80,
-100,
-100,
-140,
-140
+162,
+245
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+103,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 8 row 17"
+"source": "points: AOTI PlyLevelParamData.ynr class table 8 row 17; rates: re-psupedia Fortetecher type level 18 (aoti_type_rates.json)"
 },
 {
 "id": "job8-cl19",
 "job": 8,
 "class_level": 19,
 "points": 4900,
-"hp_rate": 60,
+"hp_rate": 108,
 "stat_rates": [
+70,
+78,
+78,
+200,
 100,
 100,
-80,
-80,
-100,
-100,
-140,
-140
+166,
+245
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+103,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 8 row 18"
+"source": "points: AOTI PlyLevelParamData.ynr class table 8 row 18; rates: re-psupedia Fortetecher type level 19 (aoti_type_rates.json)"
 },
 {
 "id": "job8-cl20",
 "job": 8,
 "class_level": 20,
 "points": 5200,
-"hp_rate": 60,
+"hp_rate": 112,
 "stat_rates": [
-100,
-100,
+70,
 80,
 80,
+200,
 100,
 100,
-140,
-140
+170,
+245
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+103,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 8 row 19"
+"source": "points: AOTI PlyLevelParamData.ynr class table 8 row 19; rates: re-psupedia Fortetecher type level 20 (aoti_type_rates.json)"
 },
 {
 "id": "job8-cl21",
 "job": 8,
 "class_level": 21,
 "points": 5500,
-"hp_rate": 60,
+"hp_rate": 112,
 "stat_rates": [
-100,
-100,
+70,
 80,
 80,
+200,
 100,
 100,
-140,
-140
+170,
+245
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+103,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 8 row 20"
+"source": "points: AOTI PlyLevelParamData.ynr class table 8 row 20; rates: re-psupedia Fortetecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job8-cl22",
 "job": 8,
 "class_level": 22,
 "points": 6000,
-"hp_rate": 60,
+"hp_rate": 112,
 "stat_rates": [
-100,
-100,
+70,
 80,
 80,
+200,
 100,
 100,
-140,
-140
+170,
+245
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+103,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 8 row 21"
+"source": "points: AOTI PlyLevelParamData.ynr class table 8 row 21; rates: re-psupedia Fortetecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job8-cl23",
 "job": 8,
 "class_level": 23,
 "points": 6500,
-"hp_rate": 60,
+"hp_rate": 112,
 "stat_rates": [
-100,
-100,
+70,
 80,
 80,
+200,
 100,
 100,
-140,
-140
+170,
+245
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+103,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 8 row 22"
+"source": "points: AOTI PlyLevelParamData.ynr class table 8 row 22; rates: re-psupedia Fortetecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job8-cl24",
 "job": 8,
 "class_level": 24,
 "points": 7000,
-"hp_rate": 60,
+"hp_rate": 112,
 "stat_rates": [
-100,
-100,
+70,
 80,
 80,
+200,
 100,
 100,
-140,
-140
+170,
+245
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+103,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 8 row 23"
+"source": "points: AOTI PlyLevelParamData.ynr class table 8 row 23; rates: re-psupedia Fortetecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job8-cl25",
 "job": 8,
 "class_level": 25,
 "points": 7500,
-"hp_rate": 60,
+"hp_rate": 112,
 "stat_rates": [
-100,
-100,
+70,
 80,
 80,
+200,
 100,
 100,
-140,
-140
+170,
+245
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+103,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 8 row 24"
+"source": "points: AOTI PlyLevelParamData.ynr class table 8 row 24; rates: re-psupedia Fortetecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job8-cl26",
 "job": 8,
 "class_level": 26,
 "points": 8000,
-"hp_rate": 60,
+"hp_rate": 112,
 "stat_rates": [
-100,
-100,
+70,
 80,
 80,
+200,
 100,
 100,
-140,
-140
+170,
+245
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+103,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 8 row 25"
+"source": "points: AOTI PlyLevelParamData.ynr class table 8 row 25; rates: re-psupedia Fortetecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job8-cl27",
 "job": 8,
 "class_level": 27,
 "points": 8500,
-"hp_rate": 60,
+"hp_rate": 112,
 "stat_rates": [
-100,
-100,
+70,
 80,
 80,
+200,
 100,
 100,
-140,
-140
+170,
+245
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+103,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 8 row 26"
+"source": "points: AOTI PlyLevelParamData.ynr class table 8 row 26; rates: re-psupedia Fortetecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job8-cl28",
 "job": 8,
 "class_level": 28,
 "points": 9000,
-"hp_rate": 60,
+"hp_rate": 112,
 "stat_rates": [
-100,
-100,
+70,
 80,
 80,
+200,
 100,
 100,
-140,
-140
+170,
+245
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+103,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 8 row 27"
+"source": "points: AOTI PlyLevelParamData.ynr class table 8 row 27; rates: re-psupedia Fortetecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job8-cl29",
 "job": 8,
 "class_level": 29,
 "points": 9500,
-"hp_rate": 60,
+"hp_rate": 112,
 "stat_rates": [
-100,
-100,
+70,
 80,
 80,
+200,
 100,
 100,
-140,
-140
+170,
+245
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+103,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 8 row 28"
+"source": "points: AOTI PlyLevelParamData.ynr class table 8 row 28; rates: re-psupedia Fortetecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job8-cl30",
 "job": 8,
 "class_level": 30,
 "points": 10000,
-"hp_rate": 60,
+"hp_rate": 112,
 "stat_rates": [
-100,
-100,
+70,
 80,
 80,
+200,
 100,
 100,
-140,
-140
+170,
+245
 ],
 "race_rates": [
-105,
-110,
-95,
+100,
+103,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 8 row 29"
+"source": "points: AOTI PlyLevelParamData.ynr class table 8 row 29; rates: re-psupedia Fortetecher type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job9-cl1",
 "job": 9,
 "class_level": 1,
 "points": 0,
-"hp_rate": 60,
+"hp_rate": 50,
 "stat_rates": [
-80,
-80,
+66,
+56,
+50,
 100,
 100,
 100,
-200,
-80,
-80
+30,
+70
 ],
 "race_rates": [
-105,
-110,
+103,
 100,
-105
+100,
+100
 ],
 "in_beta": true,
 "beta": {
@@ -7006,7 +8206,7 @@
 105
 ]
 },
-"source": "AOTI PlyLevelParamData.ynr class table 9 row 0 (beta: its own row 0)"
+"source": "points: AOTI PlyLevelParamData.ynr class table 9 row 0; rates: re-psupedia Protranser type level 1 (aoti_type_rates.json) (beta: its own row 0)"
 },
 {
 "id": "job9-cl2",
@@ -7015,20 +8215,20 @@
 "points": 250,
 "hp_rate": 60,
 "stat_rates": [
-80,
-80,
+70,
+60,
+60,
 100,
 100,
 100,
-200,
-80,
-80
+30,
+70
 ],
 "race_rates": [
-105,
-110,
+103,
 100,
-105
+100,
+100
 ],
 "in_beta": true,
 "beta": {
@@ -7051,29 +8251,29 @@
 105
 ]
 },
-"source": "AOTI PlyLevelParamData.ynr class table 9 row 1 (beta: its own row 1)"
+"source": "points: AOTI PlyLevelParamData.ynr class table 9 row 1; rates: re-psupedia Protranser type level 2 (aoti_type_rates.json) (beta: its own row 1)"
 },
 {
 "id": "job9-cl3",
 "job": 9,
 "class_level": 3,
 "points": 500,
-"hp_rate": 60,
+"hp_rate": 70,
 "stat_rates": [
-80,
-80,
+74,
+62,
+70,
 100,
 100,
 100,
-200,
-80,
-80
+30,
+70
 ],
 "race_rates": [
-105,
-110,
+103,
 100,
-105
+100,
+100
 ],
 "in_beta": true,
 "beta": {
@@ -7096,29 +8296,29 @@
 105
 ]
 },
-"source": "AOTI PlyLevelParamData.ynr class table 9 row 2 (beta: its own row 2)"
+"source": "points: AOTI PlyLevelParamData.ynr class table 9 row 2; rates: re-psupedia Protranser type level 3 (aoti_type_rates.json) (beta: its own row 2)"
 },
 {
 "id": "job9-cl4",
 "job": 9,
 "class_level": 4,
 "points": 750,
-"hp_rate": 60,
+"hp_rate": 80,
 "stat_rates": [
-80,
+78,
+64,
 80,
 100,
 100,
 100,
-200,
-80,
-80
+30,
+70
 ],
 "race_rates": [
-105,
-110,
+103,
 100,
-105
+100,
+100
 ],
 "in_beta": true,
 "beta": {
@@ -7141,29 +8341,29 @@
 105
 ]
 },
-"source": "AOTI PlyLevelParamData.ynr class table 9 row 3 (beta: its own row 3)"
+"source": "points: AOTI PlyLevelParamData.ynr class table 9 row 3; rates: re-psupedia Protranser type level 4 (aoti_type_rates.json) (beta: its own row 3)"
 },
 {
 "id": "job9-cl5",
 "job": 9,
 "class_level": 5,
 "points": 1000,
-"hp_rate": 60,
+"hp_rate": 90,
 "stat_rates": [
-80,
-80,
+82,
+66,
+90,
 100,
 100,
 100,
-200,
-80,
-80
+30,
+70
 ],
 "race_rates": [
-105,
-110,
+103,
 100,
-105
+100,
+100
 ],
 "in_beta": true,
 "beta": {
@@ -7186,29 +8386,29 @@
 105
 ]
 },
-"source": "AOTI PlyLevelParamData.ynr class table 9 row 4 (beta: its own row 4)"
+"source": "points: AOTI PlyLevelParamData.ynr class table 9 row 4; rates: re-psupedia Protranser type level 5 (aoti_type_rates.json) (beta: its own row 4)"
 },
 {
 "id": "job9-cl6",
 "job": 9,
 "class_level": 6,
 "points": 1250,
-"hp_rate": 60,
+"hp_rate": 100,
 "stat_rates": [
-80,
-80,
+86,
+68,
 100,
 100,
 100,
-200,
-80,
+100,
+30,
 80
 ],
 "race_rates": [
-105,
-110,
+103,
 100,
-105
+100,
+100
 ],
 "in_beta": true,
 "beta": {
@@ -7231,29 +8431,29 @@
 105
 ]
 },
-"source": "AOTI PlyLevelParamData.ynr class table 9 row 5 (beta: its own row 5)"
+"source": "points: AOTI PlyLevelParamData.ynr class table 9 row 5; rates: re-psupedia Protranser type level 6 (aoti_type_rates.json) (beta: its own row 5)"
 },
 {
 "id": "job9-cl7",
 "job": 9,
 "class_level": 7,
 "points": 1500,
-"hp_rate": 60,
+"hp_rate": 105,
 "stat_rates": [
-80,
-80,
+90,
+70,
 100,
 100,
 100,
-200,
-80,
+100,
+30,
 80
 ],
 "race_rates": [
-105,
-110,
+103,
 100,
-105
+100,
+100
 ],
 "in_beta": true,
 "beta": {
@@ -7276,29 +8476,29 @@
 105
 ]
 },
-"source": "AOTI PlyLevelParamData.ynr class table 9 row 6 (beta: its own row 6)"
+"source": "points: AOTI PlyLevelParamData.ynr class table 9 row 6; rates: re-psupedia Protranser type level 7 (aoti_type_rates.json) (beta: its own row 6)"
 },
 {
 "id": "job9-cl8",
 "job": 9,
 "class_level": 8,
 "points": 1750,
-"hp_rate": 60,
+"hp_rate": 110,
 "stat_rates": [
-80,
-80,
+94,
+72,
 100,
 100,
 100,
-200,
-80,
+100,
+30,
 80
 ],
 "race_rates": [
-105,
-110,
+103,
 100,
-105
+100,
+100
 ],
 "in_beta": true,
 "beta": {
@@ -7321,29 +8521,29 @@
 105
 ]
 },
-"source": "AOTI PlyLevelParamData.ynr class table 9 row 7 (beta: its own row 7)"
+"source": "points: AOTI PlyLevelParamData.ynr class table 9 row 7; rates: re-psupedia Protranser type level 8 (aoti_type_rates.json) (beta: its own row 7)"
 },
 {
 "id": "job9-cl9",
 "job": 9,
 "class_level": 9,
 "points": 2000,
-"hp_rate": 60,
+"hp_rate": 115,
 "stat_rates": [
-80,
-80,
+100,
+76,
 100,
 100,
 100,
-200,
-80,
+100,
+30,
 80
 ],
 "race_rates": [
-105,
-110,
+103,
 100,
-105
+100,
+100
 ],
 "in_beta": true,
 "beta": {
@@ -7366,29 +8566,29 @@
 105
 ]
 },
-"source": "AOTI PlyLevelParamData.ynr class table 9 row 8 (beta: its own row 8)"
+"source": "points: AOTI PlyLevelParamData.ynr class table 9 row 8; rates: re-psupedia Protranser type level 9 (aoti_type_rates.json) (beta: its own row 8)"
 },
 {
 "id": "job9-cl10",
 "job": 9,
 "class_level": 10,
 "points": 2250,
-"hp_rate": 60,
+"hp_rate": 120,
 "stat_rates": [
-80,
+110,
 80,
 100,
 100,
 100,
-200,
-80,
+100,
+30,
 80
 ],
 "race_rates": [
-105,
-110,
+103,
 100,
-105
+100,
+100
 ],
 "in_beta": true,
 "beta": {
@@ -7411,507 +8611,507 @@
 105
 ]
 },
-"source": "AOTI PlyLevelParamData.ynr class table 9 row 9 (beta: its own row 9)"
+"source": "points: AOTI PlyLevelParamData.ynr class table 9 row 9; rates: re-psupedia Protranser type level 10 (aoti_type_rates.json) (beta: its own row 9)"
 },
 {
 "id": "job9-cl11",
 "job": 9,
 "class_level": 11,
 "points": 2500,
-"hp_rate": 120,
+"hp_rate": 122,
 "stat_rates": [
-60,
-80,
-80,
+112,
+82,
+102,
 100,
 100,
 100,
-200,
-80
+30,
+90
 ],
 "race_rates": [
-80,
-105,
-110,
+103,
+100,
+100,
 100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 9 row 10"
+"source": "points: AOTI PlyLevelParamData.ynr class table 9 row 10; rates: re-psupedia Protranser type level 11 (aoti_type_rates.json)"
 },
 {
 "id": "job9-cl12",
 "job": 9,
 "class_level": 12,
 "points": 2800,
-"hp_rate": 120,
+"hp_rate": 124,
 "stat_rates": [
-155,
-120,
+114,
+84,
+104,
 100,
-120,
-140,
 100,
-60,
-80
+100,
+30,
+90
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+103,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 9 row 11"
+"source": "points: AOTI PlyLevelParamData.ynr class table 9 row 11; rates: re-psupedia Protranser type level 12 (aoti_type_rates.json)"
 },
 {
 "id": "job9-cl13",
 "job": 9,
 "class_level": 13,
 "points": 3100,
-"hp_rate": 120,
+"hp_rate": 126,
 "stat_rates": [
-155,
-120,
+116,
+86,
+106,
 100,
-120,
-140,
 100,
-60,
-80
+100,
+30,
+90
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+103,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 9 row 12"
+"source": "points: AOTI PlyLevelParamData.ynr class table 9 row 12; rates: re-psupedia Protranser type level 13 (aoti_type_rates.json)"
 },
 {
 "id": "job9-cl14",
 "job": 9,
 "class_level": 14,
 "points": 3400,
-"hp_rate": 120,
+"hp_rate": 128,
 "stat_rates": [
-155,
-120,
+118,
+88,
+108,
 100,
-120,
-140,
 100,
-60,
-80
+100,
+30,
+90
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+103,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 9 row 13"
+"source": "points: AOTI PlyLevelParamData.ynr class table 9 row 13; rates: re-psupedia Protranser type level 14 (aoti_type_rates.json)"
 },
 {
 "id": "job9-cl15",
 "job": 9,
 "class_level": 15,
 "points": 3700,
-"hp_rate": 120,
+"hp_rate": 130,
 "stat_rates": [
-155,
 120,
+90,
+110,
 100,
-120,
-140,
 100,
-60,
-80
+100,
+30,
+90
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+103,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 9 row 14"
+"source": "points: AOTI PlyLevelParamData.ynr class table 9 row 14; rates: re-psupedia Protranser type level 15 (aoti_type_rates.json)"
 },
 {
 "id": "job9-cl16",
 "job": 9,
 "class_level": 16,
 "points": 4000,
-"hp_rate": 120,
+"hp_rate": 132,
 "stat_rates": [
-155,
-120,
+122,
+92,
+112,
 100,
-120,
-140,
 100,
-60,
-80
+100,
+30,
+100
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+103,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 9 row 15"
+"source": "points: AOTI PlyLevelParamData.ynr class table 9 row 15; rates: re-psupedia Protranser type level 16 (aoti_type_rates.json)"
 },
 {
 "id": "job9-cl17",
 "job": 9,
 "class_level": 17,
 "points": 4300,
-"hp_rate": 120,
+"hp_rate": 134,
 "stat_rates": [
-155,
-120,
+124,
+94,
+114,
 100,
-120,
-140,
 100,
-60,
-80
+100,
+30,
+100
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+103,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 9 row 16"
+"source": "points: AOTI PlyLevelParamData.ynr class table 9 row 16; rates: re-psupedia Protranser type level 17 (aoti_type_rates.json)"
 },
 {
 "id": "job9-cl18",
 "job": 9,
 "class_level": 18,
 "points": 4600,
-"hp_rate": 120,
+"hp_rate": 136,
 "stat_rates": [
-155,
-120,
+126,
+96,
+116,
 100,
-120,
-140,
 100,
-60,
-80
+100,
+30,
+100
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+103,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 9 row 17"
+"source": "points: AOTI PlyLevelParamData.ynr class table 9 row 17; rates: re-psupedia Protranser type level 18 (aoti_type_rates.json)"
 },
 {
 "id": "job9-cl19",
 "job": 9,
 "class_level": 19,
 "points": 4900,
-"hp_rate": 120,
+"hp_rate": 138,
 "stat_rates": [
-155,
-120,
+128,
+98,
+118,
 100,
-120,
-140,
 100,
-60,
-80
+100,
+30,
+100
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+103,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 9 row 18"
+"source": "points: AOTI PlyLevelParamData.ynr class table 9 row 18; rates: re-psupedia Protranser type level 19 (aoti_type_rates.json)"
 },
 {
 "id": "job9-cl20",
 "job": 9,
 "class_level": 20,
 "points": 5200,
-"hp_rate": 120,
+"hp_rate": 140,
 "stat_rates": [
-155,
-120,
+130,
 100,
 120,
-140,
 100,
-60,
-80
+100,
+100,
+30,
+100
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+103,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 9 row 19"
+"source": "points: AOTI PlyLevelParamData.ynr class table 9 row 19; rates: re-psupedia Protranser type level 20 (aoti_type_rates.json)"
 },
 {
 "id": "job9-cl21",
 "job": 9,
 "class_level": 21,
 "points": 5500,
-"hp_rate": 120,
+"hp_rate": 140,
 "stat_rates": [
-155,
-120,
+130,
 100,
 120,
-140,
 100,
-60,
-80
+100,
+100,
+30,
+100
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+103,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 9 row 20"
+"source": "points: AOTI PlyLevelParamData.ynr class table 9 row 20; rates: re-psupedia Protranser type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job9-cl22",
 "job": 9,
 "class_level": 22,
 "points": 6000,
-"hp_rate": 120,
+"hp_rate": 140,
 "stat_rates": [
-155,
-120,
+130,
 100,
 120,
-140,
 100,
-60,
-80
+100,
+100,
+30,
+100
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+103,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 9 row 21"
+"source": "points: AOTI PlyLevelParamData.ynr class table 9 row 21; rates: re-psupedia Protranser type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job9-cl23",
 "job": 9,
 "class_level": 23,
 "points": 6500,
-"hp_rate": 120,
+"hp_rate": 140,
 "stat_rates": [
-155,
-120,
+130,
 100,
 120,
-140,
 100,
-60,
-80
+100,
+100,
+30,
+100
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+103,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 9 row 22"
+"source": "points: AOTI PlyLevelParamData.ynr class table 9 row 22; rates: re-psupedia Protranser type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job9-cl24",
 "job": 9,
 "class_level": 24,
 "points": 7000,
-"hp_rate": 120,
+"hp_rate": 140,
 "stat_rates": [
-155,
-120,
+130,
 100,
 120,
-140,
 100,
-60,
-80
+100,
+100,
+30,
+100
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+103,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 9 row 23"
+"source": "points: AOTI PlyLevelParamData.ynr class table 9 row 23; rates: re-psupedia Protranser type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job9-cl25",
 "job": 9,
 "class_level": 25,
 "points": 7500,
-"hp_rate": 120,
+"hp_rate": 140,
 "stat_rates": [
-155,
-120,
+130,
 100,
 120,
-140,
 100,
-60,
-80
+100,
+100,
+30,
+100
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+103,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 9 row 24"
+"source": "points: AOTI PlyLevelParamData.ynr class table 9 row 24; rates: re-psupedia Protranser type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job9-cl26",
 "job": 9,
 "class_level": 26,
 "points": 8000,
-"hp_rate": 120,
+"hp_rate": 140,
 "stat_rates": [
-155,
-120,
+130,
 100,
 120,
-140,
 100,
-60,
-80
+100,
+100,
+30,
+100
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+103,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 9 row 25"
+"source": "points: AOTI PlyLevelParamData.ynr class table 9 row 25; rates: re-psupedia Protranser type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job9-cl27",
 "job": 9,
 "class_level": 27,
 "points": 8500,
-"hp_rate": 120,
+"hp_rate": 140,
 "stat_rates": [
-155,
-120,
+130,
 100,
 120,
-140,
 100,
-60,
-80
+100,
+100,
+30,
+100
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+103,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 9 row 26"
+"source": "points: AOTI PlyLevelParamData.ynr class table 9 row 26; rates: re-psupedia Protranser type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job9-cl28",
 "job": 9,
 "class_level": 28,
 "points": 9000,
-"hp_rate": 120,
+"hp_rate": 140,
 "stat_rates": [
-155,
-120,
+130,
 100,
 120,
-140,
 100,
-60,
-80
+100,
+100,
+30,
+100
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+103,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 9 row 27"
+"source": "points: AOTI PlyLevelParamData.ynr class table 9 row 27; rates: re-psupedia Protranser type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job9-cl29",
 "job": 9,
 "class_level": 29,
 "points": 9500,
-"hp_rate": 120,
+"hp_rate": 140,
 "stat_rates": [
-155,
-120,
+130,
 100,
 120,
-140,
 100,
-60,
-80
+100,
+100,
+30,
+100
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+103,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 9 row 28"
+"source": "points: AOTI PlyLevelParamData.ynr class table 9 row 28; rates: re-psupedia Protranser type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job9-cl30",
 "job": 9,
 "class_level": 30,
 "points": 10000,
-"hp_rate": 120,
+"hp_rate": 140,
 "stat_rates": [
-155,
-120,
+130,
 100,
 120,
-140,
 100,
-60,
-80
+100,
+100,
+30,
+100
 ],
 "race_rates": [
-105,
-105,
-110,
-105
+103,
+100,
+100,
+100
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 9 row 29"
+"source": "points: AOTI PlyLevelParamData.ynr class table 9 row 29; rates: re-psupedia Protranser type level 20's (its tables stop at 20) (aoti_type_rates.json)"
 },
 {
 "id": "job10-cl1",
@@ -8511,7 +9711,7 @@
 100
 ],
 "in_beta": false,
-"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 15; rates: re-psupedia Acrofighter type level 16 (DFP: \"--\" there, linear between its known levels) (aoti_type_rates.json)"
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 15; rates: re-psupedia Acrofighter type level 16 (aoti_type_rates.json)"
 },
 {
 "id": "job10-cl17",
@@ -8536,7 +9736,7 @@
 100
 ],
 "in_beta": false,
-"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 16; rates: re-psupedia Acrofighter type level 17 (DFP: \"--\" there, linear between its known levels) (aoti_type_rates.json)"
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 16; rates: re-psupedia Acrofighter type level 17 (aoti_type_rates.json)"
 },
 {
 "id": "job10-cl18",
@@ -8561,7 +9761,7 @@
 100
 ],
 "in_beta": false,
-"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 17; rates: re-psupedia Acrofighter type level 18 (DFP: \"--\" there, linear between its known levels) (aoti_type_rates.json)"
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 17; rates: re-psupedia Acrofighter type level 18 (aoti_type_rates.json)"
 },
 {
 "id": "job10-cl19",
@@ -8586,7 +9786,7 @@
 100
 ],
 "in_beta": false,
-"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 18; rates: re-psupedia Acrofighter type level 19 (DFP: \"--\" there, linear between its known levels) (aoti_type_rates.json)"
+"source": "points: AOTI PlyLevelParamData.ynr class table 10 row 18; rates: re-psupedia Acrofighter type level 19 (aoti_type_rates.json)"
 },
 {
 "id": "job10-cl20",
@@ -12668,6 +13868,26 @@
 "job": 15,
 "class_level": 1,
 "points": 0,
+"hp_rate": 79,
+"stat_rates": [
+91,
+88,
+53,
+67,
+100,
+100,
+120,
+97
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"in_beta": true,
+"beta": {
+"points": 0,
 "hp_rate": 100,
 "stat_rates": [
 100,
@@ -12684,14 +13904,34 @@
 100,
 100,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 15 row 0"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 15 row 0; rates: tools/new_class.py: our Hunter's x Portable 2 Infinity's own Braver / Hunter (tools/braver_infinity.json) (beta: its own row 0)"
 },
 {
 "id": "job15-cl2",
 "job": 15,
 "class_level": 2,
+"points": 100,
+"hp_rate": 79,
+"stat_rates": [
+92,
+88,
+54,
+67,
+100,
+100,
+121,
+97
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"in_beta": true,
+"beta": {
 "points": 100,
 "hp_rate": 100,
 "stat_rates": [
@@ -12709,14 +13949,34 @@
 100,
 100,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 15 row 1"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 15 row 1; rates: tools/new_class.py: our Hunter's x Portable 2 Infinity's own Braver / Hunter (tools/braver_infinity.json) (beta: its own row 1)"
 },
 {
 "id": "job15-cl3",
 "job": 15,
 "class_level": 3,
+"points": 200,
+"hp_rate": 80,
+"stat_rates": [
+94,
+87,
+54,
+68,
+100,
+100,
+122,
+97
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"in_beta": true,
+"beta": {
 "points": 200,
 "hp_rate": 100,
 "stat_rates": [
@@ -12734,14 +13994,34 @@
 100,
 100,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 15 row 2"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 15 row 2; rates: tools/new_class.py: our Hunter's x Portable 2 Infinity's own Braver / Hunter (tools/braver_infinity.json) (beta: its own row 2)"
 },
 {
 "id": "job15-cl4",
 "job": 15,
 "class_level": 4,
+"points": 300,
+"hp_rate": 80,
+"stat_rates": [
+95,
+87,
+54,
+68,
+100,
+100,
+122,
+97
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"in_beta": true,
+"beta": {
 "points": 300,
 "hp_rate": 100,
 "stat_rates": [
@@ -12759,14 +14039,34 @@
 100,
 100,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 15 row 3"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 15 row 3; rates: tools/new_class.py: our Hunter's x Portable 2 Infinity's own Braver / Hunter (tools/braver_infinity.json) (beta: its own row 3)"
 },
 {
 "id": "job15-cl5",
 "job": 15,
 "class_level": 5,
+"points": 400,
+"hp_rate": 80,
+"stat_rates": [
+97,
+86,
+55,
+69,
+100,
+100,
+123,
+97
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"in_beta": true,
+"beta": {
 "points": 400,
 "hp_rate": 100,
 "stat_rates": [
@@ -12784,14 +14084,34 @@
 100,
 100,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 15 row 4"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 15 row 4; rates: tools/new_class.py: our Hunter's x Portable 2 Infinity's own Braver / Hunter (tools/braver_infinity.json) (beta: its own row 4)"
 },
 {
 "id": "job15-cl6",
 "job": 15,
 "class_level": 6,
+"points": 500,
+"hp_rate": 80,
+"stat_rates": [
+98,
+87,
+55,
+69,
+100,
+100,
+125,
+97
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"in_beta": true,
+"beta": {
 "points": 500,
 "hp_rate": 100,
 "stat_rates": [
@@ -12809,14 +14129,34 @@
 100,
 100,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 15 row 5"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 15 row 5; rates: tools/new_class.py: our Hunter's x Portable 2 Infinity's own Braver / Hunter (tools/braver_infinity.json) (beta: its own row 5)"
 },
 {
 "id": "job15-cl7",
 "job": 15,
 "class_level": 7,
+"points": 600,
+"hp_rate": 80,
+"stat_rates": [
+104,
+88,
+55,
+70,
+100,
+100,
+117,
+91
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"in_beta": true,
+"beta": {
 "points": 600,
 "hp_rate": 100,
 "stat_rates": [
@@ -12834,14 +14174,34 @@
 100,
 100,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 15 row 6"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 15 row 6; rates: tools/new_class.py: our Hunter's x Portable 2 Infinity's own Braver / Hunter (tools/braver_infinity.json) (beta: its own row 6)"
 },
 {
 "id": "job15-cl8",
 "job": 15,
 "class_level": 8,
+"points": 700,
+"hp_rate": 80,
+"stat_rates": [
+105,
+89,
+55,
+70,
+100,
+100,
+118,
+91
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"in_beta": true,
+"beta": {
 "points": 700,
 "hp_rate": 100,
 "stat_rates": [
@@ -12859,14 +14219,34 @@
 100,
 100,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 15 row 7"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 15 row 7; rates: tools/new_class.py: our Hunter's x Portable 2 Infinity's own Braver / Hunter (tools/braver_infinity.json) (beta: its own row 7)"
 },
 {
 "id": "job15-cl9",
 "job": 15,
 "class_level": 9,
+"points": 800,
+"hp_rate": 80,
+"stat_rates": [
+107,
+90,
+55,
+71,
+100,
+100,
+119,
+91
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"in_beta": true,
+"beta": {
 "points": 800,
 "hp_rate": 100,
 "stat_rates": [
@@ -12884,14 +14264,34 @@
 100,
 100,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 15 row 8"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 15 row 8; rates: tools/new_class.py: our Hunter's x Portable 2 Infinity's own Braver / Hunter (tools/braver_infinity.json) (beta: its own row 8)"
 },
 {
 "id": "job15-cl10",
 "job": 15,
 "class_level": 10,
+"points": 900,
+"hp_rate": 80,
+"stat_rates": [
+108,
+91,
+56,
+71,
+100,
+100,
+120,
+91
+],
+"race_rates": [
+100,
+95,
+100,
+105
+],
+"in_beta": true,
+"beta": {
 "points": 900,
 "hp_rate": 100,
 "stat_rates": [
@@ -12909,509 +14309,509 @@
 100,
 100,
 100
-],
-"in_beta": true,
-"source": "AOTI PlyLevelParamData.ynr class table 15 row 9"
+]
+},
+"source": "points: AOTI PlyLevelParamData.ynr class table 15 row 9; rates: tools/new_class.py: our Hunter's x Portable 2 Infinity's own Braver / Hunter (tools/braver_infinity.json) (beta: its own row 9)"
 },
 {
 "id": "job15-cl11",
 "job": 15,
 "class_level": 11,
 "points": 2500,
-"hp_rate": 100,
+"hp_rate": 113,
 "stat_rates": [
+110,
+89,
+58,
+72,
 100,
 100,
-100,
-100,
-100,
-100,
-100,
-100
+121,
+91
 ],
 "race_rates": [
 100,
+95,
 100,
-100,
-100
+105
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 15 row 10"
+"source": "points: AOTI PlyLevelParamData.ynr class table 15 row 10; rates: tools/new_class.py: our Hunter's x Portable 2 Infinity's own Braver / Hunter (tools/braver_infinity.json)"
 },
 {
 "id": "job15-cl12",
 "job": 15,
 "class_level": 12,
 "points": 2800,
-"hp_rate": 100,
+"hp_rate": 113,
 "stat_rates": [
+109,
+90,
+59,
+75,
 100,
 100,
-100,
-100,
-100,
-100,
-100,
-100
+122,
+94
 ],
 "race_rates": [
 100,
+95,
 100,
-100,
-100
+105
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 15 row 11"
+"source": "points: AOTI PlyLevelParamData.ynr class table 15 row 11; rates: tools/new_class.py: our Hunter's x Portable 2 Infinity's own Braver / Hunter (tools/braver_infinity.json)"
 },
 {
 "id": "job15-cl13",
 "job": 15,
 "class_level": 13,
 "points": 3100,
-"hp_rate": 100,
+"hp_rate": 113,
 "stat_rates": [
+117,
+88,
+60,
+75,
 100,
 100,
-100,
-100,
-100,
-100,
-100,
-100
+115,
+88
 ],
 "race_rates": [
 100,
+95,
 100,
-100,
-100
+105
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 15 row 12"
+"source": "points: AOTI PlyLevelParamData.ynr class table 15 row 12; rates: tools/new_class.py: our Hunter's x Portable 2 Infinity's own Braver / Hunter (tools/braver_infinity.json)"
 },
 {
 "id": "job15-cl14",
 "job": 15,
 "class_level": 14,
 "points": 3400,
-"hp_rate": 100,
+"hp_rate": 113,
 "stat_rates": [
+116,
+88,
+60,
+79,
 100,
 100,
-100,
-100,
-100,
-100,
-100,
-100
+116,
+91
 ],
 "race_rates": [
 100,
+95,
 100,
-100,
-100
+105
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 15 row 13"
+"source": "points: AOTI PlyLevelParamData.ynr class table 15 row 13; rates: tools/new_class.py: our Hunter's x Portable 2 Infinity's own Braver / Hunter (tools/braver_infinity.json)"
 },
 {
 "id": "job15-cl15",
 "job": 15,
 "class_level": 15,
 "points": 3700,
-"hp_rate": 100,
+"hp_rate": 113,
 "stat_rates": [
+119,
+87,
+63,
+79,
 100,
 100,
-100,
-100,
-100,
-100,
-100,
-100
+117,
+91
 ],
 "race_rates": [
 100,
+95,
 100,
-100,
-100
+105
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 15 row 14"
+"source": "points: AOTI PlyLevelParamData.ynr class table 15 row 14; rates: tools/new_class.py: our Hunter's x Portable 2 Infinity's own Braver / Hunter (tools/braver_infinity.json)"
 },
 {
 "id": "job15-cl16",
 "job": 15,
 "class_level": 16,
 "points": 4000,
-"hp_rate": 100,
+"hp_rate": 114,
 "stat_rates": [
+119,
+88,
+63,
+83,
 100,
 100,
-100,
-100,
-100,
-100,
-100,
-100
+117,
+95
 ],
 "race_rates": [
 100,
+95,
 100,
-100,
-100
+105
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 15 row 15"
+"source": "points: AOTI PlyLevelParamData.ynr class table 15 row 15; rates: tools/new_class.py: our Hunter's x Portable 2 Infinity's own Braver / Hunter (tools/braver_infinity.json)"
 },
 {
 "id": "job15-cl17",
 "job": 15,
 "class_level": 17,
 "points": 4300,
-"hp_rate": 100,
+"hp_rate": 114,
 "stat_rates": [
+122,
+87,
+66,
+83,
 100,
 100,
-100,
-100,
-100,
-100,
-100,
-100
+118,
+95
 ],
 "race_rates": [
 100,
+95,
 100,
-100,
-100
+105
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 15 row 16"
+"source": "points: AOTI PlyLevelParamData.ynr class table 15 row 16; rates: tools/new_class.py: our Hunter's x Portable 2 Infinity's own Braver / Hunter (tools/braver_infinity.json)"
 },
 {
 "id": "job15-cl18",
 "job": 15,
 "class_level": 18,
 "points": 4600,
-"hp_rate": 100,
+"hp_rate": 114,
 "stat_rates": [
+121,
+88,
+67,
+87,
 100,
 100,
-100,
-100,
-100,
-100,
-100,
-100
+119,
+98
 ],
 "race_rates": [
 100,
+95,
 100,
-100,
-100
+105
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 15 row 17"
+"source": "points: AOTI PlyLevelParamData.ynr class table 15 row 17; rates: tools/new_class.py: our Hunter's x Portable 2 Infinity's own Braver / Hunter (tools/braver_infinity.json)"
 },
 {
 "id": "job15-cl19",
 "job": 15,
 "class_level": 19,
 "points": 4900,
-"hp_rate": 100,
+"hp_rate": 114,
 "stat_rates": [
+129,
+92,
+68,
+87,
 100,
 100,
-100,
-100,
-100,
-100,
-100,
-100
+113,
+97
 ],
 "race_rates": [
 100,
+95,
 100,
-100,
-100
+105
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 15 row 18"
+"source": "points: AOTI PlyLevelParamData.ynr class table 15 row 18; rates: tools/new_class.py: our Hunter's x Portable 2 Infinity's own Braver / Hunter (tools/braver_infinity.json)"
 },
 {
 "id": "job15-cl20",
 "job": 15,
 "class_level": 20,
 "points": 5200,
-"hp_rate": 100,
+"hp_rate": 114,
 "stat_rates": [
+128,
+93,
+68,
+90,
 100,
 100,
-100,
-100,
-100,
-100,
-100,
-100
+114,
+101
 ],
 "race_rates": [
 100,
+95,
 100,
-100,
-100
+105
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 15 row 19"
+"source": "points: AOTI PlyLevelParamData.ynr class table 15 row 19; rates: tools/new_class.py: our Hunter's x Portable 2 Infinity's own Braver / Hunter (tools/braver_infinity.json)"
 },
 {
 "id": "job15-cl21",
 "job": 15,
 "class_level": 21,
 "points": 5500,
-"hp_rate": 100,
+"hp_rate": 147,
 "stat_rates": [
+132,
+91,
+70,
+91,
 100,
 100,
-100,
-100,
-100,
-100,
-100,
-100
+115,
+101
 ],
 "race_rates": [
 100,
+95,
 100,
-100,
-100
+105
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 15 row 20"
+"source": "points: AOTI PlyLevelParamData.ynr class table 15 row 20; rates: tools/new_class.py: our Hunter's x Portable 2 Infinity's own Braver / Hunter (tools/braver_infinity.json)"
 },
 {
 "id": "job15-cl22",
 "job": 15,
 "class_level": 22,
 "points": 6000,
-"hp_rate": 100,
+"hp_rate": 147,
 "stat_rates": [
+131,
+94,
+70,
+94,
 100,
 100,
-100,
-100,
-100,
-100,
-100,
-100
+115,
+104
 ],
 "race_rates": [
 100,
+95,
 100,
-100,
-100
+105
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 15 row 21"
+"source": "points: AOTI PlyLevelParamData.ynr class table 15 row 21; rates: tools/new_class.py: our Hunter's x Portable 2 Infinity's own Braver / Hunter (tools/braver_infinity.json)"
 },
 {
 "id": "job15-cl23",
 "job": 15,
 "class_level": 23,
 "points": 6500,
-"hp_rate": 100,
+"hp_rate": 148,
 "stat_rates": [
+134,
+92,
+72,
+94,
 100,
 100,
-100,
-100,
-100,
-100,
-100,
-100
+116,
+104
 ],
 "race_rates": [
 100,
+95,
 100,
-100,
-100
+105
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 15 row 22"
+"source": "points: AOTI PlyLevelParamData.ynr class table 15 row 22; rates: tools/new_class.py: our Hunter's x Portable 2 Infinity's own Braver / Hunter (tools/braver_infinity.json)"
 },
 {
 "id": "job15-cl24",
 "job": 15,
 "class_level": 24,
 "points": 7000,
-"hp_rate": 100,
+"hp_rate": 148,
 "stat_rates": [
+134,
+93,
+72,
+97,
 100,
 100,
-100,
-100,
-100,
-100,
-100,
-100
+117,
+108
 ],
 "race_rates": [
 100,
+95,
 100,
-100,
-100
+105
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 15 row 23"
+"source": "points: AOTI PlyLevelParamData.ynr class table 15 row 23; rates: tools/new_class.py: our Hunter's x Portable 2 Infinity's own Braver / Hunter (tools/braver_infinity.json)"
 },
 {
 "id": "job15-cl25",
 "job": 15,
 "class_level": 25,
 "points": 7500,
-"hp_rate": 100,
+"hp_rate": 148,
 "stat_rates": [
+141,
+97,
+73,
+98,
 100,
 100,
-100,
-100,
-100,
-100,
-100,
-100
+111,
+108
 ],
 "race_rates": [
 100,
+95,
 100,
-100,
-100
+105
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 15 row 24"
+"source": "points: AOTI PlyLevelParamData.ynr class table 15 row 24; rates: tools/new_class.py: our Hunter's x Portable 2 Infinity's own Braver / Hunter (tools/braver_infinity.json)"
 },
 {
 "id": "job15-cl26",
 "job": 15,
 "class_level": 26,
 "points": 8000,
-"hp_rate": 100,
+"hp_rate": 148,
 "stat_rates": [
+140,
+97,
+73,
+101,
 100,
 100,
-100,
-100,
-100,
-100,
-100,
-100
+112,
+112
 ],
 "race_rates": [
 100,
+95,
 100,
-100,
-100
+105
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 15 row 25"
+"source": "points: AOTI PlyLevelParamData.ynr class table 15 row 25; rates: tools/new_class.py: our Hunter's x Portable 2 Infinity's own Braver / Hunter (tools/braver_infinity.json)"
 },
 {
 "id": "job15-cl27",
 "job": 15,
 "class_level": 27,
 "points": 8500,
-"hp_rate": 100,
+"hp_rate": 148,
 "stat_rates": [
+143,
+96,
+75,
+101,
 100,
 100,
-100,
-100,
-100,
-100,
-100,
-100
+113,
+112
 ],
 "race_rates": [
 100,
+95,
 100,
-100,
-100
+105
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 15 row 26"
+"source": "points: AOTI PlyLevelParamData.ynr class table 15 row 26; rates: tools/new_class.py: our Hunter's x Portable 2 Infinity's own Braver / Hunter (tools/braver_infinity.json)"
 },
 {
 "id": "job15-cl28",
 "job": 15,
 "class_level": 28,
 "points": 9000,
-"hp_rate": 100,
+"hp_rate": 149,
 "stat_rates": [
+142,
+97,
+75,
+105,
 100,
 100,
-100,
-100,
-100,
-100,
-100,
-100
+113,
+116
 ],
 "race_rates": [
 100,
+95,
 100,
-100,
-100
+105
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 15 row 27"
+"source": "points: AOTI PlyLevelParamData.ynr class table 15 row 27; rates: tools/new_class.py: our Hunter's x Portable 2 Infinity's own Braver / Hunter (tools/braver_infinity.json)"
 },
 {
 "id": "job15-cl29",
 "job": 15,
 "class_level": 29,
 "points": 9500,
-"hp_rate": 100,
+"hp_rate": 149,
 "stat_rates": [
+148,
+96,
+77,
+105,
 100,
 100,
-100,
-100,
-100,
-100,
-100,
-100
+114,
+116
 ],
 "race_rates": [
 100,
+95,
 100,
-100,
-100
+105
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 15 row 28"
+"source": "points: AOTI PlyLevelParamData.ynr class table 15 row 28; rates: tools/new_class.py: our Hunter's x Portable 2 Infinity's own Braver / Hunter (tools/braver_infinity.json)"
 },
 {
 "id": "job15-cl30",
 "job": 15,
 "class_level": 30,
 "points": 10000,
-"hp_rate": 100,
+"hp_rate": 149,
 "stat_rates": [
+150,
+98,
+77,
+109,
 100,
 100,
-100,
-100,
-100,
-100,
-100,
-100
+115,
+121
 ],
 "race_rates": [
 100,
+95,
 100,
-100,
-100
+105
 ],
 "in_beta": false,
-"source": "AOTI PlyLevelParamData.ynr class table 15 row 29"
+"source": "points: AOTI PlyLevelParamData.ynr class table 15 row 29; rates: tools/new_class.py: our Hunter's x Portable 2 Infinity's own Braver / Hunter (tools/braver_infinity.json)"
 }
 ]
 }

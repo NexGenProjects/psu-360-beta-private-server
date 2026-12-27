@@ -1,8 +1,9 @@
 {
 "sheet": "levels",
-"about": "The game's level table, one row per race, sex and level. exp: the total XP that reaches this level. hp and stats before class and race rates (class_levels.json). Rows are PSU AOTI's 200 levels (PlyLevelParamData.ynr of the AOTI 360 package; the PC patch's has the same numbers). in_beta: the beta's table has the level (1-100; its rows 101-200 are zero); beta: the beta's numbers where they differ (Newman level 100). level_rules (added 2026-12-22) picks the set for the server (gen: Zones.Levels, Zones.ClassLevels, LevelCap, ClassLevelCap), for tools/aoti_levels.py write (the client's PlyLevelParamData.ynr in ga_PlyCommon.nbl and ga_tbl.nbl) and for gen's game patch (rows levels-aoti-* only under 'aoti'): 'aoti' = AOTI's levels up to aoti_level_cap (200 at most: the program clamps levels to 200) and 30 class levels; 'beta' = the beta's 100 levels and 10 class levels. After a change: tools/aoti_levels.py write, preflight, gen, build. A saved character keeps its level and XP under either set: past the cap it plays, shows and gains as the cap (its own numbers stay saved and come back under a higher cap); XP past its level's next level gives that level at the next XP; a level is never lowered.",
+"about": "The game's level table, one row per race, sex and level. exp: the total XP that reaches this level. hp and stats before class and race rates (class_levels.json). Rows are PSU AOTI's 200 levels (PlyLevelParamData.ynr of the AOTI 360 package; the PC patch's has the same numbers). in_beta: the beta's table has the level (1-100; its rows 101-200 are zero); beta: the beta's numbers where they differ (Newman level 100). level_rules (added 2026-12-22) picks the set for the server (gen: Zones.Levels, Zones.ClassLevels, LevelCap, ClassLevelCap), for tools/aoti_levels.py write (the client's PlyLevelParamData.ynr in ga_PlyCommon.nbl and ga_tbl.nbl) and for gen's game patch (rows levels-aoti-* only under 'aoti'): 'aoti' = AOTI's levels up to aoti_level_cap and 30 class levels; aoti_level_cap 300 (added 2026-12-26) adds levels 201-300, which are ours (made: Sega's own rise in HP and stats goes on, XP as tools/aoti_levels.py says) and brings tools/level_patch.py's rows into the game patch, for the program itself stops at 200; 200 puts everything back to Sega's; online_type_rates (added 2026-12-26) true: Fighgunner to Protranser with the numbers of the finished game's servers, false: the file's stand-ins (then tools/aoti_levels.py sheets, write, gen, build); 'beta' = the beta's 100 levels and 10 class levels. After a change: tools/aoti_levels.py write, preflight, gen, build. A saved character keeps its level and XP under either set: past the cap it plays, shows and gains as the cap (its own numbers stay saved and come back under a higher cap); XP past its level's next level gives that level at the next XP; a level is never lowered.",
 "level_rules": "aoti",
-"aoti_level_cap": 200,
+"aoti_level_cap": 300,
+"online_type_rates": true,
 "columns": [
 "id",
 "race",
@@ -3815,6 +3816,2006 @@
 "in_beta": false
 },
 {
+"id": "r0-s0-l201",
+"race": 0,
+"sex": 0,
+"level": 201,
+"exp": 88125723,
+"hp": 2885,
+"stats": [
+889,
+250,
+552,
+451,
+20,
+100,
+889,
+253
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l202",
+"race": 0,
+"sex": 0,
+"level": 202,
+"exp": 93109153,
+"hp": 2895,
+"stats": [
+892,
+251,
+555,
+453,
+20,
+100,
+892,
+254
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l203",
+"race": 0,
+"sex": 0,
+"level": 203,
+"exp": 98178090,
+"hp": 2905,
+"stats": [
+895,
+252,
+558,
+455,
+20,
+100,
+895,
+255
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l204",
+"race": 0,
+"sex": 0,
+"level": 204,
+"exp": 103332534,
+"hp": 2915,
+"stats": [
+898,
+253,
+561,
+457,
+20,
+100,
+898,
+256
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l205",
+"race": 0,
+"sex": 0,
+"level": 205,
+"exp": 108572485,
+"hp": 2925,
+"stats": [
+901,
+254,
+564,
+459,
+20,
+100,
+901,
+257
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l206",
+"race": 0,
+"sex": 0,
+"level": 206,
+"exp": 113897943,
+"hp": 2935,
+"stats": [
+904,
+255,
+567,
+461,
+20,
+100,
+904,
+258
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l207",
+"race": 0,
+"sex": 0,
+"level": 207,
+"exp": 119308908,
+"hp": 2945,
+"stats": [
+907,
+256,
+570,
+463,
+20,
+100,
+907,
+259
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l208",
+"race": 0,
+"sex": 0,
+"level": 208,
+"exp": 124805380,
+"hp": 2955,
+"stats": [
+910,
+257,
+573,
+465,
+20,
+100,
+910,
+260
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l209",
+"race": 0,
+"sex": 0,
+"level": 209,
+"exp": 130387359,
+"hp": 2965,
+"stats": [
+913,
+258,
+576,
+467,
+20,
+100,
+913,
+261
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l210",
+"race": 0,
+"sex": 0,
+"level": 210,
+"exp": 136054845,
+"hp": 2975,
+"stats": [
+916,
+259,
+579,
+469,
+20,
+100,
+916,
+262
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l211",
+"race": 0,
+"sex": 0,
+"level": 211,
+"exp": 141807838,
+"hp": 2985,
+"stats": [
+919,
+260,
+582,
+471,
+20,
+100,
+919,
+263
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l212",
+"race": 0,
+"sex": 0,
+"level": 212,
+"exp": 147646338,
+"hp": 2995,
+"stats": [
+922,
+261,
+585,
+473,
+20,
+100,
+922,
+264
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l213",
+"race": 0,
+"sex": 0,
+"level": 213,
+"exp": 153570345,
+"hp": 3005,
+"stats": [
+925,
+262,
+588,
+475,
+20,
+100,
+925,
+265
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l214",
+"race": 0,
+"sex": 0,
+"level": 214,
+"exp": 159579859,
+"hp": 3015,
+"stats": [
+928,
+263,
+591,
+477,
+20,
+100,
+928,
+266
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l215",
+"race": 0,
+"sex": 0,
+"level": 215,
+"exp": 165674880,
+"hp": 3025,
+"stats": [
+931,
+264,
+594,
+479,
+20,
+100,
+931,
+267
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l216",
+"race": 0,
+"sex": 0,
+"level": 216,
+"exp": 171855408,
+"hp": 3035,
+"stats": [
+934,
+265,
+597,
+481,
+20,
+100,
+934,
+268
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l217",
+"race": 0,
+"sex": 0,
+"level": 217,
+"exp": 178121443,
+"hp": 3045,
+"stats": [
+937,
+266,
+600,
+483,
+20,
+100,
+937,
+269
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l218",
+"race": 0,
+"sex": 0,
+"level": 218,
+"exp": 184472985,
+"hp": 3055,
+"stats": [
+940,
+267,
+603,
+485,
+20,
+100,
+940,
+270
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l219",
+"race": 0,
+"sex": 0,
+"level": 219,
+"exp": 190910034,
+"hp": 3065,
+"stats": [
+943,
+268,
+606,
+487,
+20,
+100,
+943,
+271
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l220",
+"race": 0,
+"sex": 0,
+"level": 220,
+"exp": 197432590,
+"hp": 3075,
+"stats": [
+946,
+269,
+609,
+489,
+20,
+100,
+946,
+272
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l221",
+"race": 0,
+"sex": 0,
+"level": 221,
+"exp": 204040653,
+"hp": 3085,
+"stats": [
+949,
+270,
+612,
+491,
+20,
+100,
+949,
+273
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l222",
+"race": 0,
+"sex": 0,
+"level": 222,
+"exp": 210734223,
+"hp": 3095,
+"stats": [
+952,
+271,
+615,
+493,
+20,
+100,
+952,
+274
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l223",
+"race": 0,
+"sex": 0,
+"level": 223,
+"exp": 217513300,
+"hp": 3105,
+"stats": [
+955,
+272,
+618,
+495,
+20,
+100,
+955,
+275
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l224",
+"race": 0,
+"sex": 0,
+"level": 224,
+"exp": 224377884,
+"hp": 3115,
+"stats": [
+958,
+273,
+621,
+497,
+20,
+100,
+958,
+276
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l225",
+"race": 0,
+"sex": 0,
+"level": 225,
+"exp": 231327975,
+"hp": 3125,
+"stats": [
+961,
+274,
+624,
+499,
+20,
+100,
+961,
+277
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l226",
+"race": 0,
+"sex": 0,
+"level": 226,
+"exp": 238363573,
+"hp": 3135,
+"stats": [
+964,
+275,
+627,
+501,
+20,
+100,
+964,
+278
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l227",
+"race": 0,
+"sex": 0,
+"level": 227,
+"exp": 245484678,
+"hp": 3145,
+"stats": [
+967,
+276,
+630,
+503,
+20,
+100,
+967,
+279
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l228",
+"race": 0,
+"sex": 0,
+"level": 228,
+"exp": 252691290,
+"hp": 3155,
+"stats": [
+970,
+277,
+633,
+505,
+20,
+100,
+970,
+280
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l229",
+"race": 0,
+"sex": 0,
+"level": 229,
+"exp": 259983409,
+"hp": 3165,
+"stats": [
+973,
+278,
+636,
+507,
+20,
+100,
+973,
+281
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l230",
+"race": 0,
+"sex": 0,
+"level": 230,
+"exp": 267361035,
+"hp": 3175,
+"stats": [
+976,
+279,
+639,
+509,
+20,
+100,
+976,
+282
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l231",
+"race": 0,
+"sex": 0,
+"level": 231,
+"exp": 274824168,
+"hp": 3185,
+"stats": [
+979,
+280,
+642,
+511,
+20,
+100,
+979,
+283
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l232",
+"race": 0,
+"sex": 0,
+"level": 232,
+"exp": 282372808,
+"hp": 3195,
+"stats": [
+982,
+281,
+645,
+513,
+20,
+100,
+982,
+284
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l233",
+"race": 0,
+"sex": 0,
+"level": 233,
+"exp": 290006955,
+"hp": 3205,
+"stats": [
+985,
+282,
+648,
+515,
+20,
+100,
+985,
+285
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l234",
+"race": 0,
+"sex": 0,
+"level": 234,
+"exp": 297726609,
+"hp": 3215,
+"stats": [
+988,
+283,
+651,
+517,
+20,
+100,
+988,
+286
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l235",
+"race": 0,
+"sex": 0,
+"level": 235,
+"exp": 305531770,
+"hp": 3225,
+"stats": [
+991,
+284,
+654,
+519,
+20,
+100,
+991,
+287
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l236",
+"race": 0,
+"sex": 0,
+"level": 236,
+"exp": 313422438,
+"hp": 3235,
+"stats": [
+994,
+285,
+657,
+521,
+20,
+100,
+994,
+288
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l237",
+"race": 0,
+"sex": 0,
+"level": 237,
+"exp": 321398613,
+"hp": 3245,
+"stats": [
+997,
+286,
+660,
+523,
+20,
+100,
+997,
+289
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l238",
+"race": 0,
+"sex": 0,
+"level": 238,
+"exp": 329460295,
+"hp": 3255,
+"stats": [
+1000,
+287,
+663,
+525,
+20,
+100,
+1000,
+290
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l239",
+"race": 0,
+"sex": 0,
+"level": 239,
+"exp": 337607484,
+"hp": 3265,
+"stats": [
+1003,
+288,
+666,
+527,
+20,
+100,
+1003,
+291
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l240",
+"race": 0,
+"sex": 0,
+"level": 240,
+"exp": 345840180,
+"hp": 3275,
+"stats": [
+1006,
+289,
+669,
+529,
+20,
+100,
+1006,
+292
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l241",
+"race": 0,
+"sex": 0,
+"level": 241,
+"exp": 354158383,
+"hp": 3285,
+"stats": [
+1009,
+290,
+672,
+531,
+20,
+100,
+1009,
+293
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l242",
+"race": 0,
+"sex": 0,
+"level": 242,
+"exp": 362562093,
+"hp": 3295,
+"stats": [
+1012,
+291,
+675,
+533,
+20,
+100,
+1012,
+294
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l243",
+"race": 0,
+"sex": 0,
+"level": 243,
+"exp": 371051310,
+"hp": 3305,
+"stats": [
+1015,
+292,
+678,
+535,
+20,
+100,
+1015,
+295
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l244",
+"race": 0,
+"sex": 0,
+"level": 244,
+"exp": 379626034,
+"hp": 3315,
+"stats": [
+1018,
+293,
+681,
+537,
+20,
+100,
+1018,
+296
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l245",
+"race": 0,
+"sex": 0,
+"level": 245,
+"exp": 388286265,
+"hp": 3325,
+"stats": [
+1021,
+294,
+684,
+539,
+20,
+100,
+1021,
+297
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l246",
+"race": 0,
+"sex": 0,
+"level": 246,
+"exp": 397032003,
+"hp": 3335,
+"stats": [
+1024,
+295,
+687,
+541,
+20,
+100,
+1024,
+298
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l247",
+"race": 0,
+"sex": 0,
+"level": 247,
+"exp": 405863248,
+"hp": 3345,
+"stats": [
+1027,
+296,
+690,
+543,
+20,
+100,
+1027,
+299
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l248",
+"race": 0,
+"sex": 0,
+"level": 248,
+"exp": 414780000,
+"hp": 3355,
+"stats": [
+1030,
+297,
+693,
+545,
+20,
+100,
+1030,
+300
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l249",
+"race": 0,
+"sex": 0,
+"level": 249,
+"exp": 423782259,
+"hp": 3365,
+"stats": [
+1033,
+298,
+696,
+547,
+20,
+100,
+1033,
+301
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l250",
+"race": 0,
+"sex": 0,
+"level": 250,
+"exp": 432870025,
+"hp": 3375,
+"stats": [
+1036,
+299,
+699,
+549,
+20,
+100,
+1036,
+302
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l251",
+"race": 0,
+"sex": 0,
+"level": 251,
+"exp": 442043298,
+"hp": 3385,
+"stats": [
+1039,
+300,
+702,
+551,
+20,
+100,
+1039,
+303
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l252",
+"race": 0,
+"sex": 0,
+"level": 252,
+"exp": 451302078,
+"hp": 3395,
+"stats": [
+1042,
+301,
+705,
+553,
+20,
+100,
+1042,
+304
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l253",
+"race": 0,
+"sex": 0,
+"level": 253,
+"exp": 460646365,
+"hp": 3405,
+"stats": [
+1045,
+302,
+708,
+555,
+20,
+100,
+1045,
+305
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l254",
+"race": 0,
+"sex": 0,
+"level": 254,
+"exp": 470076159,
+"hp": 3415,
+"stats": [
+1048,
+303,
+711,
+557,
+20,
+100,
+1048,
+306
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l255",
+"race": 0,
+"sex": 0,
+"level": 255,
+"exp": 479591460,
+"hp": 3425,
+"stats": [
+1051,
+304,
+714,
+559,
+20,
+100,
+1051,
+307
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l256",
+"race": 0,
+"sex": 0,
+"level": 256,
+"exp": 489192268,
+"hp": 3435,
+"stats": [
+1054,
+305,
+717,
+561,
+20,
+100,
+1054,
+308
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l257",
+"race": 0,
+"sex": 0,
+"level": 257,
+"exp": 498878583,
+"hp": 3445,
+"stats": [
+1057,
+306,
+720,
+563,
+20,
+100,
+1057,
+309
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l258",
+"race": 0,
+"sex": 0,
+"level": 258,
+"exp": 508650405,
+"hp": 3455,
+"stats": [
+1060,
+307,
+723,
+565,
+20,
+100,
+1060,
+310
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l259",
+"race": 0,
+"sex": 0,
+"level": 259,
+"exp": 518507734,
+"hp": 3465,
+"stats": [
+1063,
+308,
+726,
+567,
+20,
+100,
+1063,
+311
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l260",
+"race": 0,
+"sex": 0,
+"level": 260,
+"exp": 528450570,
+"hp": 3475,
+"stats": [
+1066,
+309,
+729,
+569,
+20,
+100,
+1066,
+312
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l261",
+"race": 0,
+"sex": 0,
+"level": 261,
+"exp": 538478913,
+"hp": 3485,
+"stats": [
+1069,
+310,
+732,
+571,
+20,
+100,
+1069,
+313
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l262",
+"race": 0,
+"sex": 0,
+"level": 262,
+"exp": 548592763,
+"hp": 3495,
+"stats": [
+1072,
+311,
+735,
+573,
+20,
+100,
+1072,
+314
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l263",
+"race": 0,
+"sex": 0,
+"level": 263,
+"exp": 558792120,
+"hp": 3505,
+"stats": [
+1075,
+312,
+738,
+575,
+20,
+100,
+1075,
+315
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l264",
+"race": 0,
+"sex": 0,
+"level": 264,
+"exp": 569076984,
+"hp": 3515,
+"stats": [
+1078,
+313,
+741,
+577,
+20,
+100,
+1078,
+316
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l265",
+"race": 0,
+"sex": 0,
+"level": 265,
+"exp": 579447355,
+"hp": 3525,
+"stats": [
+1081,
+314,
+744,
+579,
+20,
+100,
+1081,
+317
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l266",
+"race": 0,
+"sex": 0,
+"level": 266,
+"exp": 589903233,
+"hp": 3535,
+"stats": [
+1084,
+315,
+747,
+581,
+20,
+100,
+1084,
+318
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l267",
+"race": 0,
+"sex": 0,
+"level": 267,
+"exp": 600444618,
+"hp": 3545,
+"stats": [
+1087,
+316,
+750,
+583,
+20,
+100,
+1087,
+319
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l268",
+"race": 0,
+"sex": 0,
+"level": 268,
+"exp": 611071510,
+"hp": 3555,
+"stats": [
+1090,
+317,
+753,
+585,
+20,
+100,
+1090,
+320
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l269",
+"race": 0,
+"sex": 0,
+"level": 269,
+"exp": 621783909,
+"hp": 3565,
+"stats": [
+1093,
+318,
+756,
+587,
+20,
+100,
+1093,
+321
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l270",
+"race": 0,
+"sex": 0,
+"level": 270,
+"exp": 632581815,
+"hp": 3575,
+"stats": [
+1096,
+319,
+759,
+589,
+20,
+100,
+1096,
+322
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l271",
+"race": 0,
+"sex": 0,
+"level": 271,
+"exp": 643465228,
+"hp": 3585,
+"stats": [
+1099,
+320,
+762,
+591,
+20,
+100,
+1099,
+323
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l272",
+"race": 0,
+"sex": 0,
+"level": 272,
+"exp": 654434148,
+"hp": 3595,
+"stats": [
+1102,
+321,
+765,
+593,
+20,
+100,
+1102,
+324
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l273",
+"race": 0,
+"sex": 0,
+"level": 273,
+"exp": 665488575,
+"hp": 3605,
+"stats": [
+1105,
+322,
+768,
+595,
+20,
+100,
+1105,
+325
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l274",
+"race": 0,
+"sex": 0,
+"level": 274,
+"exp": 676628509,
+"hp": 3615,
+"stats": [
+1108,
+323,
+771,
+597,
+20,
+100,
+1108,
+326
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l275",
+"race": 0,
+"sex": 0,
+"level": 275,
+"exp": 687853950,
+"hp": 3625,
+"stats": [
+1111,
+324,
+774,
+599,
+20,
+100,
+1111,
+327
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l276",
+"race": 0,
+"sex": 0,
+"level": 276,
+"exp": 699164898,
+"hp": 3635,
+"stats": [
+1114,
+325,
+777,
+601,
+20,
+100,
+1114,
+328
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l277",
+"race": 0,
+"sex": 0,
+"level": 277,
+"exp": 710561353,
+"hp": 3645,
+"stats": [
+1117,
+326,
+780,
+603,
+20,
+100,
+1117,
+329
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l278",
+"race": 0,
+"sex": 0,
+"level": 278,
+"exp": 722043315,
+"hp": 3655,
+"stats": [
+1120,
+327,
+783,
+605,
+20,
+100,
+1120,
+330
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l279",
+"race": 0,
+"sex": 0,
+"level": 279,
+"exp": 733610784,
+"hp": 3665,
+"stats": [
+1123,
+328,
+786,
+607,
+20,
+100,
+1123,
+331
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l280",
+"race": 0,
+"sex": 0,
+"level": 280,
+"exp": 745263760,
+"hp": 3675,
+"stats": [
+1126,
+329,
+789,
+609,
+20,
+100,
+1126,
+332
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l281",
+"race": 0,
+"sex": 0,
+"level": 281,
+"exp": 757002243,
+"hp": 3685,
+"stats": [
+1129,
+330,
+792,
+611,
+20,
+100,
+1129,
+333
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l282",
+"race": 0,
+"sex": 0,
+"level": 282,
+"exp": 768826233,
+"hp": 3695,
+"stats": [
+1132,
+331,
+795,
+613,
+20,
+100,
+1132,
+334
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l283",
+"race": 0,
+"sex": 0,
+"level": 283,
+"exp": 780735730,
+"hp": 3705,
+"stats": [
+1135,
+332,
+798,
+615,
+20,
+100,
+1135,
+335
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l284",
+"race": 0,
+"sex": 0,
+"level": 284,
+"exp": 792730734,
+"hp": 3715,
+"stats": [
+1138,
+333,
+801,
+617,
+20,
+100,
+1138,
+336
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l285",
+"race": 0,
+"sex": 0,
+"level": 285,
+"exp": 804811245,
+"hp": 3725,
+"stats": [
+1141,
+334,
+804,
+619,
+20,
+100,
+1141,
+337
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l286",
+"race": 0,
+"sex": 0,
+"level": 286,
+"exp": 816977263,
+"hp": 3735,
+"stats": [
+1144,
+335,
+807,
+621,
+20,
+100,
+1144,
+338
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l287",
+"race": 0,
+"sex": 0,
+"level": 287,
+"exp": 829228788,
+"hp": 3745,
+"stats": [
+1147,
+336,
+810,
+623,
+20,
+100,
+1147,
+339
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l288",
+"race": 0,
+"sex": 0,
+"level": 288,
+"exp": 841565820,
+"hp": 3755,
+"stats": [
+1150,
+337,
+813,
+625,
+20,
+100,
+1150,
+340
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l289",
+"race": 0,
+"sex": 0,
+"level": 289,
+"exp": 853988359,
+"hp": 3765,
+"stats": [
+1153,
+338,
+816,
+627,
+20,
+100,
+1153,
+341
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l290",
+"race": 0,
+"sex": 0,
+"level": 290,
+"exp": 866496405,
+"hp": 3775,
+"stats": [
+1156,
+339,
+819,
+629,
+20,
+100,
+1156,
+342
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l291",
+"race": 0,
+"sex": 0,
+"level": 291,
+"exp": 879089958,
+"hp": 3785,
+"stats": [
+1159,
+340,
+822,
+631,
+20,
+100,
+1159,
+343
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l292",
+"race": 0,
+"sex": 0,
+"level": 292,
+"exp": 891769018,
+"hp": 3795,
+"stats": [
+1162,
+341,
+825,
+633,
+20,
+100,
+1162,
+344
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l293",
+"race": 0,
+"sex": 0,
+"level": 293,
+"exp": 904533585,
+"hp": 3805,
+"stats": [
+1165,
+342,
+828,
+635,
+20,
+100,
+1165,
+345
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l294",
+"race": 0,
+"sex": 0,
+"level": 294,
+"exp": 917383659,
+"hp": 3815,
+"stats": [
+1168,
+343,
+831,
+637,
+20,
+100,
+1168,
+346
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l295",
+"race": 0,
+"sex": 0,
+"level": 295,
+"exp": 930319240,
+"hp": 3825,
+"stats": [
+1171,
+344,
+834,
+639,
+20,
+100,
+1171,
+347
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l296",
+"race": 0,
+"sex": 0,
+"level": 296,
+"exp": 943340328,
+"hp": 3835,
+"stats": [
+1174,
+345,
+837,
+641,
+20,
+100,
+1174,
+348
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l297",
+"race": 0,
+"sex": 0,
+"level": 297,
+"exp": 956446923,
+"hp": 3845,
+"stats": [
+1177,
+346,
+840,
+643,
+20,
+100,
+1177,
+349
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l298",
+"race": 0,
+"sex": 0,
+"level": 298,
+"exp": 969639025,
+"hp": 3855,
+"stats": [
+1180,
+347,
+843,
+645,
+20,
+100,
+1180,
+350
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l299",
+"race": 0,
+"sex": 0,
+"level": 299,
+"exp": 982916634,
+"hp": 3865,
+"stats": [
+1183,
+348,
+846,
+647,
+20,
+100,
+1183,
+351
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s0-l300",
+"race": 0,
+"sex": 0,
+"level": 300,
+"exp": 996279750,
+"hp": 3875,
+"stats": [
+1186,
+349,
+849,
+649,
+20,
+100,
+1186,
+352
+],
+"in_beta": false,
+"made": true
+},
+{
 "id": "r0-s1-l1",
 "race": 0,
 "sex": 1,
@@ -7613,6 +9614,2006 @@
 252
 ],
 "in_beta": false
+},
+{
+"id": "r0-s1-l201",
+"race": 0,
+"sex": 1,
+"level": 201,
+"exp": 88125723,
+"hp": 2885,
+"stats": [
+889,
+250,
+552,
+451,
+20,
+100,
+889,
+253
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l202",
+"race": 0,
+"sex": 1,
+"level": 202,
+"exp": 93109153,
+"hp": 2895,
+"stats": [
+892,
+251,
+555,
+453,
+20,
+100,
+892,
+254
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l203",
+"race": 0,
+"sex": 1,
+"level": 203,
+"exp": 98178090,
+"hp": 2905,
+"stats": [
+895,
+252,
+558,
+455,
+20,
+100,
+895,
+255
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l204",
+"race": 0,
+"sex": 1,
+"level": 204,
+"exp": 103332534,
+"hp": 2915,
+"stats": [
+898,
+253,
+561,
+457,
+20,
+100,
+898,
+256
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l205",
+"race": 0,
+"sex": 1,
+"level": 205,
+"exp": 108572485,
+"hp": 2925,
+"stats": [
+901,
+254,
+564,
+459,
+20,
+100,
+901,
+257
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l206",
+"race": 0,
+"sex": 1,
+"level": 206,
+"exp": 113897943,
+"hp": 2935,
+"stats": [
+904,
+255,
+567,
+461,
+20,
+100,
+904,
+258
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l207",
+"race": 0,
+"sex": 1,
+"level": 207,
+"exp": 119308908,
+"hp": 2945,
+"stats": [
+907,
+256,
+570,
+463,
+20,
+100,
+907,
+259
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l208",
+"race": 0,
+"sex": 1,
+"level": 208,
+"exp": 124805380,
+"hp": 2955,
+"stats": [
+910,
+257,
+573,
+465,
+20,
+100,
+910,
+260
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l209",
+"race": 0,
+"sex": 1,
+"level": 209,
+"exp": 130387359,
+"hp": 2965,
+"stats": [
+913,
+258,
+576,
+467,
+20,
+100,
+913,
+261
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l210",
+"race": 0,
+"sex": 1,
+"level": 210,
+"exp": 136054845,
+"hp": 2975,
+"stats": [
+916,
+259,
+579,
+469,
+20,
+100,
+916,
+262
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l211",
+"race": 0,
+"sex": 1,
+"level": 211,
+"exp": 141807838,
+"hp": 2985,
+"stats": [
+919,
+260,
+582,
+471,
+20,
+100,
+919,
+263
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l212",
+"race": 0,
+"sex": 1,
+"level": 212,
+"exp": 147646338,
+"hp": 2995,
+"stats": [
+922,
+261,
+585,
+473,
+20,
+100,
+922,
+264
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l213",
+"race": 0,
+"sex": 1,
+"level": 213,
+"exp": 153570345,
+"hp": 3005,
+"stats": [
+925,
+262,
+588,
+475,
+20,
+100,
+925,
+265
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l214",
+"race": 0,
+"sex": 1,
+"level": 214,
+"exp": 159579859,
+"hp": 3015,
+"stats": [
+928,
+263,
+591,
+477,
+20,
+100,
+928,
+266
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l215",
+"race": 0,
+"sex": 1,
+"level": 215,
+"exp": 165674880,
+"hp": 3025,
+"stats": [
+931,
+264,
+594,
+479,
+20,
+100,
+931,
+267
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l216",
+"race": 0,
+"sex": 1,
+"level": 216,
+"exp": 171855408,
+"hp": 3035,
+"stats": [
+934,
+265,
+597,
+481,
+20,
+100,
+934,
+268
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l217",
+"race": 0,
+"sex": 1,
+"level": 217,
+"exp": 178121443,
+"hp": 3045,
+"stats": [
+937,
+266,
+600,
+483,
+20,
+100,
+937,
+269
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l218",
+"race": 0,
+"sex": 1,
+"level": 218,
+"exp": 184472985,
+"hp": 3055,
+"stats": [
+940,
+267,
+603,
+485,
+20,
+100,
+940,
+270
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l219",
+"race": 0,
+"sex": 1,
+"level": 219,
+"exp": 190910034,
+"hp": 3065,
+"stats": [
+943,
+268,
+606,
+487,
+20,
+100,
+943,
+271
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l220",
+"race": 0,
+"sex": 1,
+"level": 220,
+"exp": 197432590,
+"hp": 3075,
+"stats": [
+946,
+269,
+609,
+489,
+20,
+100,
+946,
+272
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l221",
+"race": 0,
+"sex": 1,
+"level": 221,
+"exp": 204040653,
+"hp": 3085,
+"stats": [
+949,
+270,
+612,
+491,
+20,
+100,
+949,
+273
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l222",
+"race": 0,
+"sex": 1,
+"level": 222,
+"exp": 210734223,
+"hp": 3095,
+"stats": [
+952,
+271,
+615,
+493,
+20,
+100,
+952,
+274
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l223",
+"race": 0,
+"sex": 1,
+"level": 223,
+"exp": 217513300,
+"hp": 3105,
+"stats": [
+955,
+272,
+618,
+495,
+20,
+100,
+955,
+275
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l224",
+"race": 0,
+"sex": 1,
+"level": 224,
+"exp": 224377884,
+"hp": 3115,
+"stats": [
+958,
+273,
+621,
+497,
+20,
+100,
+958,
+276
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l225",
+"race": 0,
+"sex": 1,
+"level": 225,
+"exp": 231327975,
+"hp": 3125,
+"stats": [
+961,
+274,
+624,
+499,
+20,
+100,
+961,
+277
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l226",
+"race": 0,
+"sex": 1,
+"level": 226,
+"exp": 238363573,
+"hp": 3135,
+"stats": [
+964,
+275,
+627,
+501,
+20,
+100,
+964,
+278
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l227",
+"race": 0,
+"sex": 1,
+"level": 227,
+"exp": 245484678,
+"hp": 3145,
+"stats": [
+967,
+276,
+630,
+503,
+20,
+100,
+967,
+279
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l228",
+"race": 0,
+"sex": 1,
+"level": 228,
+"exp": 252691290,
+"hp": 3155,
+"stats": [
+970,
+277,
+633,
+505,
+20,
+100,
+970,
+280
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l229",
+"race": 0,
+"sex": 1,
+"level": 229,
+"exp": 259983409,
+"hp": 3165,
+"stats": [
+973,
+278,
+636,
+507,
+20,
+100,
+973,
+281
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l230",
+"race": 0,
+"sex": 1,
+"level": 230,
+"exp": 267361035,
+"hp": 3175,
+"stats": [
+976,
+279,
+639,
+509,
+20,
+100,
+976,
+282
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l231",
+"race": 0,
+"sex": 1,
+"level": 231,
+"exp": 274824168,
+"hp": 3185,
+"stats": [
+979,
+280,
+642,
+511,
+20,
+100,
+979,
+283
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l232",
+"race": 0,
+"sex": 1,
+"level": 232,
+"exp": 282372808,
+"hp": 3195,
+"stats": [
+982,
+281,
+645,
+513,
+20,
+100,
+982,
+284
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l233",
+"race": 0,
+"sex": 1,
+"level": 233,
+"exp": 290006955,
+"hp": 3205,
+"stats": [
+985,
+282,
+648,
+515,
+20,
+100,
+985,
+285
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l234",
+"race": 0,
+"sex": 1,
+"level": 234,
+"exp": 297726609,
+"hp": 3215,
+"stats": [
+988,
+283,
+651,
+517,
+20,
+100,
+988,
+286
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l235",
+"race": 0,
+"sex": 1,
+"level": 235,
+"exp": 305531770,
+"hp": 3225,
+"stats": [
+991,
+284,
+654,
+519,
+20,
+100,
+991,
+287
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l236",
+"race": 0,
+"sex": 1,
+"level": 236,
+"exp": 313422438,
+"hp": 3235,
+"stats": [
+994,
+285,
+657,
+521,
+20,
+100,
+994,
+288
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l237",
+"race": 0,
+"sex": 1,
+"level": 237,
+"exp": 321398613,
+"hp": 3245,
+"stats": [
+997,
+286,
+660,
+523,
+20,
+100,
+997,
+289
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l238",
+"race": 0,
+"sex": 1,
+"level": 238,
+"exp": 329460295,
+"hp": 3255,
+"stats": [
+1000,
+287,
+663,
+525,
+20,
+100,
+1000,
+290
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l239",
+"race": 0,
+"sex": 1,
+"level": 239,
+"exp": 337607484,
+"hp": 3265,
+"stats": [
+1003,
+288,
+666,
+527,
+20,
+100,
+1003,
+291
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l240",
+"race": 0,
+"sex": 1,
+"level": 240,
+"exp": 345840180,
+"hp": 3275,
+"stats": [
+1006,
+289,
+669,
+529,
+20,
+100,
+1006,
+292
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l241",
+"race": 0,
+"sex": 1,
+"level": 241,
+"exp": 354158383,
+"hp": 3285,
+"stats": [
+1009,
+290,
+672,
+531,
+20,
+100,
+1009,
+293
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l242",
+"race": 0,
+"sex": 1,
+"level": 242,
+"exp": 362562093,
+"hp": 3295,
+"stats": [
+1012,
+291,
+675,
+533,
+20,
+100,
+1012,
+294
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l243",
+"race": 0,
+"sex": 1,
+"level": 243,
+"exp": 371051310,
+"hp": 3305,
+"stats": [
+1015,
+292,
+678,
+535,
+20,
+100,
+1015,
+295
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l244",
+"race": 0,
+"sex": 1,
+"level": 244,
+"exp": 379626034,
+"hp": 3315,
+"stats": [
+1018,
+293,
+681,
+537,
+20,
+100,
+1018,
+296
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l245",
+"race": 0,
+"sex": 1,
+"level": 245,
+"exp": 388286265,
+"hp": 3325,
+"stats": [
+1021,
+294,
+684,
+539,
+20,
+100,
+1021,
+297
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l246",
+"race": 0,
+"sex": 1,
+"level": 246,
+"exp": 397032003,
+"hp": 3335,
+"stats": [
+1024,
+295,
+687,
+541,
+20,
+100,
+1024,
+298
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l247",
+"race": 0,
+"sex": 1,
+"level": 247,
+"exp": 405863248,
+"hp": 3345,
+"stats": [
+1027,
+296,
+690,
+543,
+20,
+100,
+1027,
+299
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l248",
+"race": 0,
+"sex": 1,
+"level": 248,
+"exp": 414780000,
+"hp": 3355,
+"stats": [
+1030,
+297,
+693,
+545,
+20,
+100,
+1030,
+300
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l249",
+"race": 0,
+"sex": 1,
+"level": 249,
+"exp": 423782259,
+"hp": 3365,
+"stats": [
+1033,
+298,
+696,
+547,
+20,
+100,
+1033,
+301
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l250",
+"race": 0,
+"sex": 1,
+"level": 250,
+"exp": 432870025,
+"hp": 3375,
+"stats": [
+1036,
+299,
+699,
+549,
+20,
+100,
+1036,
+302
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l251",
+"race": 0,
+"sex": 1,
+"level": 251,
+"exp": 442043298,
+"hp": 3385,
+"stats": [
+1039,
+300,
+702,
+551,
+20,
+100,
+1039,
+303
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l252",
+"race": 0,
+"sex": 1,
+"level": 252,
+"exp": 451302078,
+"hp": 3395,
+"stats": [
+1042,
+301,
+705,
+553,
+20,
+100,
+1042,
+304
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l253",
+"race": 0,
+"sex": 1,
+"level": 253,
+"exp": 460646365,
+"hp": 3405,
+"stats": [
+1045,
+302,
+708,
+555,
+20,
+100,
+1045,
+305
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l254",
+"race": 0,
+"sex": 1,
+"level": 254,
+"exp": 470076159,
+"hp": 3415,
+"stats": [
+1048,
+303,
+711,
+557,
+20,
+100,
+1048,
+306
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l255",
+"race": 0,
+"sex": 1,
+"level": 255,
+"exp": 479591460,
+"hp": 3425,
+"stats": [
+1051,
+304,
+714,
+559,
+20,
+100,
+1051,
+307
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l256",
+"race": 0,
+"sex": 1,
+"level": 256,
+"exp": 489192268,
+"hp": 3435,
+"stats": [
+1054,
+305,
+717,
+561,
+20,
+100,
+1054,
+308
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l257",
+"race": 0,
+"sex": 1,
+"level": 257,
+"exp": 498878583,
+"hp": 3445,
+"stats": [
+1057,
+306,
+720,
+563,
+20,
+100,
+1057,
+309
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l258",
+"race": 0,
+"sex": 1,
+"level": 258,
+"exp": 508650405,
+"hp": 3455,
+"stats": [
+1060,
+307,
+723,
+565,
+20,
+100,
+1060,
+310
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l259",
+"race": 0,
+"sex": 1,
+"level": 259,
+"exp": 518507734,
+"hp": 3465,
+"stats": [
+1063,
+308,
+726,
+567,
+20,
+100,
+1063,
+311
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l260",
+"race": 0,
+"sex": 1,
+"level": 260,
+"exp": 528450570,
+"hp": 3475,
+"stats": [
+1066,
+309,
+729,
+569,
+20,
+100,
+1066,
+312
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l261",
+"race": 0,
+"sex": 1,
+"level": 261,
+"exp": 538478913,
+"hp": 3485,
+"stats": [
+1069,
+310,
+732,
+571,
+20,
+100,
+1069,
+313
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l262",
+"race": 0,
+"sex": 1,
+"level": 262,
+"exp": 548592763,
+"hp": 3495,
+"stats": [
+1072,
+311,
+735,
+573,
+20,
+100,
+1072,
+314
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l263",
+"race": 0,
+"sex": 1,
+"level": 263,
+"exp": 558792120,
+"hp": 3505,
+"stats": [
+1075,
+312,
+738,
+575,
+20,
+100,
+1075,
+315
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l264",
+"race": 0,
+"sex": 1,
+"level": 264,
+"exp": 569076984,
+"hp": 3515,
+"stats": [
+1078,
+313,
+741,
+577,
+20,
+100,
+1078,
+316
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l265",
+"race": 0,
+"sex": 1,
+"level": 265,
+"exp": 579447355,
+"hp": 3525,
+"stats": [
+1081,
+314,
+744,
+579,
+20,
+100,
+1081,
+317
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l266",
+"race": 0,
+"sex": 1,
+"level": 266,
+"exp": 589903233,
+"hp": 3535,
+"stats": [
+1084,
+315,
+747,
+581,
+20,
+100,
+1084,
+318
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l267",
+"race": 0,
+"sex": 1,
+"level": 267,
+"exp": 600444618,
+"hp": 3545,
+"stats": [
+1087,
+316,
+750,
+583,
+20,
+100,
+1087,
+319
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l268",
+"race": 0,
+"sex": 1,
+"level": 268,
+"exp": 611071510,
+"hp": 3555,
+"stats": [
+1090,
+317,
+753,
+585,
+20,
+100,
+1090,
+320
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l269",
+"race": 0,
+"sex": 1,
+"level": 269,
+"exp": 621783909,
+"hp": 3565,
+"stats": [
+1093,
+318,
+756,
+587,
+20,
+100,
+1093,
+321
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l270",
+"race": 0,
+"sex": 1,
+"level": 270,
+"exp": 632581815,
+"hp": 3575,
+"stats": [
+1096,
+319,
+759,
+589,
+20,
+100,
+1096,
+322
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l271",
+"race": 0,
+"sex": 1,
+"level": 271,
+"exp": 643465228,
+"hp": 3585,
+"stats": [
+1099,
+320,
+762,
+591,
+20,
+100,
+1099,
+323
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l272",
+"race": 0,
+"sex": 1,
+"level": 272,
+"exp": 654434148,
+"hp": 3595,
+"stats": [
+1102,
+321,
+765,
+593,
+20,
+100,
+1102,
+324
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l273",
+"race": 0,
+"sex": 1,
+"level": 273,
+"exp": 665488575,
+"hp": 3605,
+"stats": [
+1105,
+322,
+768,
+595,
+20,
+100,
+1105,
+325
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l274",
+"race": 0,
+"sex": 1,
+"level": 274,
+"exp": 676628509,
+"hp": 3615,
+"stats": [
+1108,
+323,
+771,
+597,
+20,
+100,
+1108,
+326
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l275",
+"race": 0,
+"sex": 1,
+"level": 275,
+"exp": 687853950,
+"hp": 3625,
+"stats": [
+1111,
+324,
+774,
+599,
+20,
+100,
+1111,
+327
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l276",
+"race": 0,
+"sex": 1,
+"level": 276,
+"exp": 699164898,
+"hp": 3635,
+"stats": [
+1114,
+325,
+777,
+601,
+20,
+100,
+1114,
+328
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l277",
+"race": 0,
+"sex": 1,
+"level": 277,
+"exp": 710561353,
+"hp": 3645,
+"stats": [
+1117,
+326,
+780,
+603,
+20,
+100,
+1117,
+329
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l278",
+"race": 0,
+"sex": 1,
+"level": 278,
+"exp": 722043315,
+"hp": 3655,
+"stats": [
+1120,
+327,
+783,
+605,
+20,
+100,
+1120,
+330
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l279",
+"race": 0,
+"sex": 1,
+"level": 279,
+"exp": 733610784,
+"hp": 3665,
+"stats": [
+1123,
+328,
+786,
+607,
+20,
+100,
+1123,
+331
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l280",
+"race": 0,
+"sex": 1,
+"level": 280,
+"exp": 745263760,
+"hp": 3675,
+"stats": [
+1126,
+329,
+789,
+609,
+20,
+100,
+1126,
+332
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l281",
+"race": 0,
+"sex": 1,
+"level": 281,
+"exp": 757002243,
+"hp": 3685,
+"stats": [
+1129,
+330,
+792,
+611,
+20,
+100,
+1129,
+333
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l282",
+"race": 0,
+"sex": 1,
+"level": 282,
+"exp": 768826233,
+"hp": 3695,
+"stats": [
+1132,
+331,
+795,
+613,
+20,
+100,
+1132,
+334
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l283",
+"race": 0,
+"sex": 1,
+"level": 283,
+"exp": 780735730,
+"hp": 3705,
+"stats": [
+1135,
+332,
+798,
+615,
+20,
+100,
+1135,
+335
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l284",
+"race": 0,
+"sex": 1,
+"level": 284,
+"exp": 792730734,
+"hp": 3715,
+"stats": [
+1138,
+333,
+801,
+617,
+20,
+100,
+1138,
+336
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l285",
+"race": 0,
+"sex": 1,
+"level": 285,
+"exp": 804811245,
+"hp": 3725,
+"stats": [
+1141,
+334,
+804,
+619,
+20,
+100,
+1141,
+337
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l286",
+"race": 0,
+"sex": 1,
+"level": 286,
+"exp": 816977263,
+"hp": 3735,
+"stats": [
+1144,
+335,
+807,
+621,
+20,
+100,
+1144,
+338
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l287",
+"race": 0,
+"sex": 1,
+"level": 287,
+"exp": 829228788,
+"hp": 3745,
+"stats": [
+1147,
+336,
+810,
+623,
+20,
+100,
+1147,
+339
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l288",
+"race": 0,
+"sex": 1,
+"level": 288,
+"exp": 841565820,
+"hp": 3755,
+"stats": [
+1150,
+337,
+813,
+625,
+20,
+100,
+1150,
+340
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l289",
+"race": 0,
+"sex": 1,
+"level": 289,
+"exp": 853988359,
+"hp": 3765,
+"stats": [
+1153,
+338,
+816,
+627,
+20,
+100,
+1153,
+341
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l290",
+"race": 0,
+"sex": 1,
+"level": 290,
+"exp": 866496405,
+"hp": 3775,
+"stats": [
+1156,
+339,
+819,
+629,
+20,
+100,
+1156,
+342
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l291",
+"race": 0,
+"sex": 1,
+"level": 291,
+"exp": 879089958,
+"hp": 3785,
+"stats": [
+1159,
+340,
+822,
+631,
+20,
+100,
+1159,
+343
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l292",
+"race": 0,
+"sex": 1,
+"level": 292,
+"exp": 891769018,
+"hp": 3795,
+"stats": [
+1162,
+341,
+825,
+633,
+20,
+100,
+1162,
+344
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l293",
+"race": 0,
+"sex": 1,
+"level": 293,
+"exp": 904533585,
+"hp": 3805,
+"stats": [
+1165,
+342,
+828,
+635,
+20,
+100,
+1165,
+345
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l294",
+"race": 0,
+"sex": 1,
+"level": 294,
+"exp": 917383659,
+"hp": 3815,
+"stats": [
+1168,
+343,
+831,
+637,
+20,
+100,
+1168,
+346
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l295",
+"race": 0,
+"sex": 1,
+"level": 295,
+"exp": 930319240,
+"hp": 3825,
+"stats": [
+1171,
+344,
+834,
+639,
+20,
+100,
+1171,
+347
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l296",
+"race": 0,
+"sex": 1,
+"level": 296,
+"exp": 943340328,
+"hp": 3835,
+"stats": [
+1174,
+345,
+837,
+641,
+20,
+100,
+1174,
+348
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l297",
+"race": 0,
+"sex": 1,
+"level": 297,
+"exp": 956446923,
+"hp": 3845,
+"stats": [
+1177,
+346,
+840,
+643,
+20,
+100,
+1177,
+349
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l298",
+"race": 0,
+"sex": 1,
+"level": 298,
+"exp": 969639025,
+"hp": 3855,
+"stats": [
+1180,
+347,
+843,
+645,
+20,
+100,
+1180,
+350
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l299",
+"race": 0,
+"sex": 1,
+"level": 299,
+"exp": 982916634,
+"hp": 3865,
+"stats": [
+1183,
+348,
+846,
+647,
+20,
+100,
+1183,
+351
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r0-s1-l300",
+"race": 0,
+"sex": 1,
+"level": 300,
+"exp": 996279750,
+"hp": 3875,
+"stats": [
+1186,
+349,
+849,
+649,
+20,
+100,
+1186,
+352
+],
+"in_beta": false,
+"made": true
 },
 {
 "id": "r1-s0-l1",
@@ -11429,6 +15430,2006 @@
 "in_beta": false
 },
 {
+"id": "r1-s0-l201",
+"race": 1,
+"sex": 0,
+"level": 201,
+"exp": 88125723,
+"hp": 2549,
+"stats": [
+771,
+218,
+718,
+552,
+20,
+100,
+1384,
+334
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l202",
+"race": 1,
+"sex": 0,
+"level": 202,
+"exp": 93109153,
+"hp": 2558,
+"stats": [
+774,
+219,
+721,
+555,
+20,
+100,
+1389,
+335
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l203",
+"race": 1,
+"sex": 0,
+"level": 203,
+"exp": 98178090,
+"hp": 2567,
+"stats": [
+777,
+220,
+724,
+558,
+20,
+100,
+1394,
+336
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l204",
+"race": 1,
+"sex": 0,
+"level": 204,
+"exp": 103332534,
+"hp": 2576,
+"stats": [
+780,
+221,
+727,
+561,
+20,
+100,
+1399,
+337
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l205",
+"race": 1,
+"sex": 0,
+"level": 205,
+"exp": 108572485,
+"hp": 2585,
+"stats": [
+783,
+222,
+730,
+564,
+20,
+100,
+1404,
+338
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l206",
+"race": 1,
+"sex": 0,
+"level": 206,
+"exp": 113897943,
+"hp": 2594,
+"stats": [
+786,
+223,
+733,
+567,
+20,
+100,
+1409,
+339
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l207",
+"race": 1,
+"sex": 0,
+"level": 207,
+"exp": 119308908,
+"hp": 2603,
+"stats": [
+789,
+224,
+736,
+570,
+20,
+100,
+1414,
+340
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l208",
+"race": 1,
+"sex": 0,
+"level": 208,
+"exp": 124805380,
+"hp": 2612,
+"stats": [
+792,
+225,
+739,
+573,
+20,
+100,
+1419,
+341
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l209",
+"race": 1,
+"sex": 0,
+"level": 209,
+"exp": 130387359,
+"hp": 2621,
+"stats": [
+795,
+226,
+742,
+576,
+20,
+100,
+1424,
+342
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l210",
+"race": 1,
+"sex": 0,
+"level": 210,
+"exp": 136054845,
+"hp": 2630,
+"stats": [
+798,
+227,
+745,
+579,
+20,
+100,
+1429,
+343
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l211",
+"race": 1,
+"sex": 0,
+"level": 211,
+"exp": 141807838,
+"hp": 2639,
+"stats": [
+801,
+228,
+748,
+582,
+20,
+100,
+1434,
+344
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l212",
+"race": 1,
+"sex": 0,
+"level": 212,
+"exp": 147646338,
+"hp": 2648,
+"stats": [
+804,
+229,
+751,
+585,
+20,
+100,
+1439,
+345
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l213",
+"race": 1,
+"sex": 0,
+"level": 213,
+"exp": 153570345,
+"hp": 2657,
+"stats": [
+807,
+230,
+754,
+588,
+20,
+100,
+1444,
+346
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l214",
+"race": 1,
+"sex": 0,
+"level": 214,
+"exp": 159579859,
+"hp": 2666,
+"stats": [
+810,
+231,
+757,
+591,
+20,
+100,
+1449,
+347
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l215",
+"race": 1,
+"sex": 0,
+"level": 215,
+"exp": 165674880,
+"hp": 2675,
+"stats": [
+813,
+232,
+760,
+594,
+20,
+100,
+1454,
+348
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l216",
+"race": 1,
+"sex": 0,
+"level": 216,
+"exp": 171855408,
+"hp": 2684,
+"stats": [
+816,
+233,
+763,
+597,
+20,
+100,
+1459,
+349
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l217",
+"race": 1,
+"sex": 0,
+"level": 217,
+"exp": 178121443,
+"hp": 2693,
+"stats": [
+819,
+234,
+766,
+600,
+20,
+100,
+1464,
+350
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l218",
+"race": 1,
+"sex": 0,
+"level": 218,
+"exp": 184472985,
+"hp": 2702,
+"stats": [
+822,
+235,
+769,
+603,
+20,
+100,
+1469,
+351
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l219",
+"race": 1,
+"sex": 0,
+"level": 219,
+"exp": 190910034,
+"hp": 2711,
+"stats": [
+825,
+236,
+772,
+606,
+20,
+100,
+1474,
+352
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l220",
+"race": 1,
+"sex": 0,
+"level": 220,
+"exp": 197432590,
+"hp": 2720,
+"stats": [
+828,
+237,
+775,
+609,
+20,
+100,
+1479,
+353
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l221",
+"race": 1,
+"sex": 0,
+"level": 221,
+"exp": 204040653,
+"hp": 2729,
+"stats": [
+831,
+238,
+778,
+612,
+20,
+100,
+1484,
+354
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l222",
+"race": 1,
+"sex": 0,
+"level": 222,
+"exp": 210734223,
+"hp": 2738,
+"stats": [
+834,
+239,
+781,
+615,
+20,
+100,
+1489,
+355
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l223",
+"race": 1,
+"sex": 0,
+"level": 223,
+"exp": 217513300,
+"hp": 2747,
+"stats": [
+837,
+240,
+784,
+618,
+20,
+100,
+1494,
+356
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l224",
+"race": 1,
+"sex": 0,
+"level": 224,
+"exp": 224377884,
+"hp": 2756,
+"stats": [
+840,
+241,
+787,
+621,
+20,
+100,
+1499,
+357
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l225",
+"race": 1,
+"sex": 0,
+"level": 225,
+"exp": 231327975,
+"hp": 2765,
+"stats": [
+843,
+242,
+790,
+624,
+20,
+100,
+1504,
+358
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l226",
+"race": 1,
+"sex": 0,
+"level": 226,
+"exp": 238363573,
+"hp": 2774,
+"stats": [
+846,
+243,
+793,
+627,
+20,
+100,
+1509,
+359
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l227",
+"race": 1,
+"sex": 0,
+"level": 227,
+"exp": 245484678,
+"hp": 2783,
+"stats": [
+849,
+244,
+796,
+630,
+20,
+100,
+1514,
+360
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l228",
+"race": 1,
+"sex": 0,
+"level": 228,
+"exp": 252691290,
+"hp": 2792,
+"stats": [
+852,
+245,
+799,
+633,
+20,
+100,
+1519,
+361
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l229",
+"race": 1,
+"sex": 0,
+"level": 229,
+"exp": 259983409,
+"hp": 2801,
+"stats": [
+855,
+246,
+802,
+636,
+20,
+100,
+1524,
+362
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l230",
+"race": 1,
+"sex": 0,
+"level": 230,
+"exp": 267361035,
+"hp": 2810,
+"stats": [
+858,
+247,
+805,
+639,
+20,
+100,
+1529,
+363
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l231",
+"race": 1,
+"sex": 0,
+"level": 231,
+"exp": 274824168,
+"hp": 2819,
+"stats": [
+861,
+248,
+808,
+642,
+20,
+100,
+1534,
+364
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l232",
+"race": 1,
+"sex": 0,
+"level": 232,
+"exp": 282372808,
+"hp": 2828,
+"stats": [
+864,
+249,
+811,
+645,
+20,
+100,
+1539,
+365
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l233",
+"race": 1,
+"sex": 0,
+"level": 233,
+"exp": 290006955,
+"hp": 2837,
+"stats": [
+867,
+250,
+814,
+648,
+20,
+100,
+1544,
+366
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l234",
+"race": 1,
+"sex": 0,
+"level": 234,
+"exp": 297726609,
+"hp": 2846,
+"stats": [
+870,
+251,
+817,
+651,
+20,
+100,
+1549,
+367
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l235",
+"race": 1,
+"sex": 0,
+"level": 235,
+"exp": 305531770,
+"hp": 2855,
+"stats": [
+873,
+252,
+820,
+654,
+20,
+100,
+1554,
+368
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l236",
+"race": 1,
+"sex": 0,
+"level": 236,
+"exp": 313422438,
+"hp": 2864,
+"stats": [
+876,
+253,
+823,
+657,
+20,
+100,
+1559,
+369
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l237",
+"race": 1,
+"sex": 0,
+"level": 237,
+"exp": 321398613,
+"hp": 2873,
+"stats": [
+879,
+254,
+826,
+660,
+20,
+100,
+1564,
+370
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l238",
+"race": 1,
+"sex": 0,
+"level": 238,
+"exp": 329460295,
+"hp": 2882,
+"stats": [
+882,
+255,
+829,
+663,
+20,
+100,
+1569,
+371
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l239",
+"race": 1,
+"sex": 0,
+"level": 239,
+"exp": 337607484,
+"hp": 2891,
+"stats": [
+885,
+256,
+832,
+666,
+20,
+100,
+1574,
+372
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l240",
+"race": 1,
+"sex": 0,
+"level": 240,
+"exp": 345840180,
+"hp": 2900,
+"stats": [
+888,
+257,
+835,
+669,
+20,
+100,
+1579,
+373
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l241",
+"race": 1,
+"sex": 0,
+"level": 241,
+"exp": 354158383,
+"hp": 2909,
+"stats": [
+891,
+258,
+838,
+672,
+20,
+100,
+1584,
+374
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l242",
+"race": 1,
+"sex": 0,
+"level": 242,
+"exp": 362562093,
+"hp": 2918,
+"stats": [
+894,
+259,
+841,
+675,
+20,
+100,
+1589,
+375
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l243",
+"race": 1,
+"sex": 0,
+"level": 243,
+"exp": 371051310,
+"hp": 2927,
+"stats": [
+897,
+260,
+844,
+678,
+20,
+100,
+1594,
+376
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l244",
+"race": 1,
+"sex": 0,
+"level": 244,
+"exp": 379626034,
+"hp": 2936,
+"stats": [
+900,
+261,
+847,
+681,
+20,
+100,
+1599,
+377
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l245",
+"race": 1,
+"sex": 0,
+"level": 245,
+"exp": 388286265,
+"hp": 2945,
+"stats": [
+903,
+262,
+850,
+684,
+20,
+100,
+1604,
+378
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l246",
+"race": 1,
+"sex": 0,
+"level": 246,
+"exp": 397032003,
+"hp": 2954,
+"stats": [
+906,
+263,
+853,
+687,
+20,
+100,
+1609,
+379
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l247",
+"race": 1,
+"sex": 0,
+"level": 247,
+"exp": 405863248,
+"hp": 2963,
+"stats": [
+909,
+264,
+856,
+690,
+20,
+100,
+1614,
+380
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l248",
+"race": 1,
+"sex": 0,
+"level": 248,
+"exp": 414780000,
+"hp": 2972,
+"stats": [
+912,
+265,
+859,
+693,
+20,
+100,
+1619,
+381
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l249",
+"race": 1,
+"sex": 0,
+"level": 249,
+"exp": 423782259,
+"hp": 2981,
+"stats": [
+915,
+266,
+862,
+696,
+20,
+100,
+1624,
+382
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l250",
+"race": 1,
+"sex": 0,
+"level": 250,
+"exp": 432870025,
+"hp": 2990,
+"stats": [
+918,
+267,
+865,
+699,
+20,
+100,
+1629,
+383
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l251",
+"race": 1,
+"sex": 0,
+"level": 251,
+"exp": 442043298,
+"hp": 2999,
+"stats": [
+921,
+268,
+868,
+702,
+20,
+100,
+1634,
+384
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l252",
+"race": 1,
+"sex": 0,
+"level": 252,
+"exp": 451302078,
+"hp": 3008,
+"stats": [
+924,
+269,
+871,
+705,
+20,
+100,
+1639,
+385
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l253",
+"race": 1,
+"sex": 0,
+"level": 253,
+"exp": 460646365,
+"hp": 3017,
+"stats": [
+927,
+270,
+874,
+708,
+20,
+100,
+1644,
+386
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l254",
+"race": 1,
+"sex": 0,
+"level": 254,
+"exp": 470076159,
+"hp": 3026,
+"stats": [
+930,
+271,
+877,
+711,
+20,
+100,
+1649,
+387
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l255",
+"race": 1,
+"sex": 0,
+"level": 255,
+"exp": 479591460,
+"hp": 3035,
+"stats": [
+933,
+272,
+880,
+714,
+20,
+100,
+1654,
+388
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l256",
+"race": 1,
+"sex": 0,
+"level": 256,
+"exp": 489192268,
+"hp": 3044,
+"stats": [
+936,
+273,
+883,
+717,
+20,
+100,
+1659,
+389
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l257",
+"race": 1,
+"sex": 0,
+"level": 257,
+"exp": 498878583,
+"hp": 3053,
+"stats": [
+939,
+274,
+886,
+720,
+20,
+100,
+1664,
+390
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l258",
+"race": 1,
+"sex": 0,
+"level": 258,
+"exp": 508650405,
+"hp": 3062,
+"stats": [
+942,
+275,
+889,
+723,
+20,
+100,
+1669,
+391
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l259",
+"race": 1,
+"sex": 0,
+"level": 259,
+"exp": 518507734,
+"hp": 3071,
+"stats": [
+945,
+276,
+892,
+726,
+20,
+100,
+1674,
+392
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l260",
+"race": 1,
+"sex": 0,
+"level": 260,
+"exp": 528450570,
+"hp": 3080,
+"stats": [
+948,
+277,
+895,
+729,
+20,
+100,
+1679,
+393
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l261",
+"race": 1,
+"sex": 0,
+"level": 261,
+"exp": 538478913,
+"hp": 3089,
+"stats": [
+951,
+278,
+898,
+732,
+20,
+100,
+1684,
+394
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l262",
+"race": 1,
+"sex": 0,
+"level": 262,
+"exp": 548592763,
+"hp": 3098,
+"stats": [
+954,
+279,
+901,
+735,
+20,
+100,
+1689,
+395
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l263",
+"race": 1,
+"sex": 0,
+"level": 263,
+"exp": 558792120,
+"hp": 3107,
+"stats": [
+957,
+280,
+904,
+738,
+20,
+100,
+1694,
+396
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l264",
+"race": 1,
+"sex": 0,
+"level": 264,
+"exp": 569076984,
+"hp": 3116,
+"stats": [
+960,
+281,
+907,
+741,
+20,
+100,
+1699,
+397
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l265",
+"race": 1,
+"sex": 0,
+"level": 265,
+"exp": 579447355,
+"hp": 3125,
+"stats": [
+963,
+282,
+910,
+744,
+20,
+100,
+1704,
+398
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l266",
+"race": 1,
+"sex": 0,
+"level": 266,
+"exp": 589903233,
+"hp": 3134,
+"stats": [
+966,
+283,
+913,
+747,
+20,
+100,
+1709,
+399
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l267",
+"race": 1,
+"sex": 0,
+"level": 267,
+"exp": 600444618,
+"hp": 3143,
+"stats": [
+969,
+284,
+916,
+750,
+20,
+100,
+1714,
+400
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l268",
+"race": 1,
+"sex": 0,
+"level": 268,
+"exp": 611071510,
+"hp": 3152,
+"stats": [
+972,
+285,
+919,
+753,
+20,
+100,
+1719,
+401
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l269",
+"race": 1,
+"sex": 0,
+"level": 269,
+"exp": 621783909,
+"hp": 3161,
+"stats": [
+975,
+286,
+922,
+756,
+20,
+100,
+1724,
+402
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l270",
+"race": 1,
+"sex": 0,
+"level": 270,
+"exp": 632581815,
+"hp": 3170,
+"stats": [
+978,
+287,
+925,
+759,
+20,
+100,
+1729,
+403
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l271",
+"race": 1,
+"sex": 0,
+"level": 271,
+"exp": 643465228,
+"hp": 3179,
+"stats": [
+981,
+288,
+928,
+762,
+20,
+100,
+1734,
+404
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l272",
+"race": 1,
+"sex": 0,
+"level": 272,
+"exp": 654434148,
+"hp": 3188,
+"stats": [
+984,
+289,
+931,
+765,
+20,
+100,
+1739,
+405
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l273",
+"race": 1,
+"sex": 0,
+"level": 273,
+"exp": 665488575,
+"hp": 3197,
+"stats": [
+987,
+290,
+934,
+768,
+20,
+100,
+1744,
+406
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l274",
+"race": 1,
+"sex": 0,
+"level": 274,
+"exp": 676628509,
+"hp": 3206,
+"stats": [
+990,
+291,
+937,
+771,
+20,
+100,
+1749,
+407
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l275",
+"race": 1,
+"sex": 0,
+"level": 275,
+"exp": 687853950,
+"hp": 3215,
+"stats": [
+993,
+292,
+940,
+774,
+20,
+100,
+1754,
+408
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l276",
+"race": 1,
+"sex": 0,
+"level": 276,
+"exp": 699164898,
+"hp": 3224,
+"stats": [
+996,
+293,
+943,
+777,
+20,
+100,
+1759,
+409
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l277",
+"race": 1,
+"sex": 0,
+"level": 277,
+"exp": 710561353,
+"hp": 3233,
+"stats": [
+999,
+294,
+946,
+780,
+20,
+100,
+1764,
+410
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l278",
+"race": 1,
+"sex": 0,
+"level": 278,
+"exp": 722043315,
+"hp": 3242,
+"stats": [
+1002,
+295,
+949,
+783,
+20,
+100,
+1769,
+411
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l279",
+"race": 1,
+"sex": 0,
+"level": 279,
+"exp": 733610784,
+"hp": 3251,
+"stats": [
+1005,
+296,
+952,
+786,
+20,
+100,
+1774,
+412
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l280",
+"race": 1,
+"sex": 0,
+"level": 280,
+"exp": 745263760,
+"hp": 3260,
+"stats": [
+1008,
+297,
+955,
+789,
+20,
+100,
+1779,
+413
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l281",
+"race": 1,
+"sex": 0,
+"level": 281,
+"exp": 757002243,
+"hp": 3269,
+"stats": [
+1011,
+298,
+958,
+792,
+20,
+100,
+1784,
+414
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l282",
+"race": 1,
+"sex": 0,
+"level": 282,
+"exp": 768826233,
+"hp": 3278,
+"stats": [
+1014,
+299,
+961,
+795,
+20,
+100,
+1789,
+415
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l283",
+"race": 1,
+"sex": 0,
+"level": 283,
+"exp": 780735730,
+"hp": 3287,
+"stats": [
+1017,
+300,
+964,
+798,
+20,
+100,
+1794,
+416
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l284",
+"race": 1,
+"sex": 0,
+"level": 284,
+"exp": 792730734,
+"hp": 3296,
+"stats": [
+1020,
+301,
+967,
+801,
+20,
+100,
+1799,
+417
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l285",
+"race": 1,
+"sex": 0,
+"level": 285,
+"exp": 804811245,
+"hp": 3305,
+"stats": [
+1023,
+302,
+970,
+804,
+20,
+100,
+1804,
+418
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l286",
+"race": 1,
+"sex": 0,
+"level": 286,
+"exp": 816977263,
+"hp": 3314,
+"stats": [
+1026,
+303,
+973,
+807,
+20,
+100,
+1809,
+419
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l287",
+"race": 1,
+"sex": 0,
+"level": 287,
+"exp": 829228788,
+"hp": 3323,
+"stats": [
+1029,
+304,
+976,
+810,
+20,
+100,
+1814,
+420
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l288",
+"race": 1,
+"sex": 0,
+"level": 288,
+"exp": 841565820,
+"hp": 3332,
+"stats": [
+1032,
+305,
+979,
+813,
+20,
+100,
+1819,
+421
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l289",
+"race": 1,
+"sex": 0,
+"level": 289,
+"exp": 853988359,
+"hp": 3341,
+"stats": [
+1035,
+306,
+982,
+816,
+20,
+100,
+1824,
+422
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l290",
+"race": 1,
+"sex": 0,
+"level": 290,
+"exp": 866496405,
+"hp": 3350,
+"stats": [
+1038,
+307,
+985,
+819,
+20,
+100,
+1829,
+423
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l291",
+"race": 1,
+"sex": 0,
+"level": 291,
+"exp": 879089958,
+"hp": 3359,
+"stats": [
+1041,
+308,
+988,
+822,
+20,
+100,
+1834,
+424
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l292",
+"race": 1,
+"sex": 0,
+"level": 292,
+"exp": 891769018,
+"hp": 3368,
+"stats": [
+1044,
+309,
+991,
+825,
+20,
+100,
+1839,
+425
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l293",
+"race": 1,
+"sex": 0,
+"level": 293,
+"exp": 904533585,
+"hp": 3377,
+"stats": [
+1047,
+310,
+994,
+828,
+20,
+100,
+1844,
+426
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l294",
+"race": 1,
+"sex": 0,
+"level": 294,
+"exp": 917383659,
+"hp": 3386,
+"stats": [
+1050,
+311,
+997,
+831,
+20,
+100,
+1849,
+427
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l295",
+"race": 1,
+"sex": 0,
+"level": 295,
+"exp": 930319240,
+"hp": 3395,
+"stats": [
+1053,
+312,
+1000,
+834,
+20,
+100,
+1854,
+428
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l296",
+"race": 1,
+"sex": 0,
+"level": 296,
+"exp": 943340328,
+"hp": 3404,
+"stats": [
+1056,
+313,
+1003,
+837,
+20,
+100,
+1859,
+429
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l297",
+"race": 1,
+"sex": 0,
+"level": 297,
+"exp": 956446923,
+"hp": 3413,
+"stats": [
+1059,
+314,
+1006,
+840,
+20,
+100,
+1864,
+430
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l298",
+"race": 1,
+"sex": 0,
+"level": 298,
+"exp": 969639025,
+"hp": 3422,
+"stats": [
+1062,
+315,
+1009,
+843,
+20,
+100,
+1869,
+431
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l299",
+"race": 1,
+"sex": 0,
+"level": 299,
+"exp": 982916634,
+"hp": 3431,
+"stats": [
+1065,
+316,
+1012,
+846,
+20,
+100,
+1874,
+432
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s0-l300",
+"race": 1,
+"sex": 0,
+"level": 300,
+"exp": 996279750,
+"hp": 3440,
+"stats": [
+1068,
+317,
+1015,
+849,
+20,
+100,
+1879,
+433
+],
+"in_beta": false,
+"made": true
+},
+{
 "id": "r1-s1-l1",
 "race": 1,
 "sex": 1,
@@ -15243,6 +21244,2006 @@
 "in_beta": false
 },
 {
+"id": "r1-s1-l201",
+"race": 1,
+"sex": 1,
+"level": 201,
+"exp": 88125723,
+"hp": 2549,
+"stats": [
+771,
+218,
+718,
+552,
+20,
+100,
+1384,
+334
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l202",
+"race": 1,
+"sex": 1,
+"level": 202,
+"exp": 93109153,
+"hp": 2558,
+"stats": [
+774,
+219,
+721,
+555,
+20,
+100,
+1389,
+335
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l203",
+"race": 1,
+"sex": 1,
+"level": 203,
+"exp": 98178090,
+"hp": 2567,
+"stats": [
+777,
+220,
+724,
+558,
+20,
+100,
+1394,
+336
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l204",
+"race": 1,
+"sex": 1,
+"level": 204,
+"exp": 103332534,
+"hp": 2576,
+"stats": [
+780,
+221,
+727,
+561,
+20,
+100,
+1399,
+337
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l205",
+"race": 1,
+"sex": 1,
+"level": 205,
+"exp": 108572485,
+"hp": 2585,
+"stats": [
+783,
+222,
+730,
+564,
+20,
+100,
+1404,
+338
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l206",
+"race": 1,
+"sex": 1,
+"level": 206,
+"exp": 113897943,
+"hp": 2594,
+"stats": [
+786,
+223,
+733,
+567,
+20,
+100,
+1409,
+339
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l207",
+"race": 1,
+"sex": 1,
+"level": 207,
+"exp": 119308908,
+"hp": 2603,
+"stats": [
+789,
+224,
+736,
+570,
+20,
+100,
+1414,
+340
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l208",
+"race": 1,
+"sex": 1,
+"level": 208,
+"exp": 124805380,
+"hp": 2612,
+"stats": [
+792,
+225,
+739,
+573,
+20,
+100,
+1419,
+341
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l209",
+"race": 1,
+"sex": 1,
+"level": 209,
+"exp": 130387359,
+"hp": 2621,
+"stats": [
+795,
+226,
+742,
+576,
+20,
+100,
+1424,
+342
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l210",
+"race": 1,
+"sex": 1,
+"level": 210,
+"exp": 136054845,
+"hp": 2630,
+"stats": [
+798,
+227,
+745,
+579,
+20,
+100,
+1429,
+343
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l211",
+"race": 1,
+"sex": 1,
+"level": 211,
+"exp": 141807838,
+"hp": 2639,
+"stats": [
+801,
+228,
+748,
+582,
+20,
+100,
+1434,
+344
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l212",
+"race": 1,
+"sex": 1,
+"level": 212,
+"exp": 147646338,
+"hp": 2648,
+"stats": [
+804,
+229,
+751,
+585,
+20,
+100,
+1439,
+345
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l213",
+"race": 1,
+"sex": 1,
+"level": 213,
+"exp": 153570345,
+"hp": 2657,
+"stats": [
+807,
+230,
+754,
+588,
+20,
+100,
+1444,
+346
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l214",
+"race": 1,
+"sex": 1,
+"level": 214,
+"exp": 159579859,
+"hp": 2666,
+"stats": [
+810,
+231,
+757,
+591,
+20,
+100,
+1449,
+347
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l215",
+"race": 1,
+"sex": 1,
+"level": 215,
+"exp": 165674880,
+"hp": 2675,
+"stats": [
+813,
+232,
+760,
+594,
+20,
+100,
+1454,
+348
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l216",
+"race": 1,
+"sex": 1,
+"level": 216,
+"exp": 171855408,
+"hp": 2684,
+"stats": [
+816,
+233,
+763,
+597,
+20,
+100,
+1459,
+349
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l217",
+"race": 1,
+"sex": 1,
+"level": 217,
+"exp": 178121443,
+"hp": 2693,
+"stats": [
+819,
+234,
+766,
+600,
+20,
+100,
+1464,
+350
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l218",
+"race": 1,
+"sex": 1,
+"level": 218,
+"exp": 184472985,
+"hp": 2702,
+"stats": [
+822,
+235,
+769,
+603,
+20,
+100,
+1469,
+351
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l219",
+"race": 1,
+"sex": 1,
+"level": 219,
+"exp": 190910034,
+"hp": 2711,
+"stats": [
+825,
+236,
+772,
+606,
+20,
+100,
+1474,
+352
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l220",
+"race": 1,
+"sex": 1,
+"level": 220,
+"exp": 197432590,
+"hp": 2720,
+"stats": [
+828,
+237,
+775,
+609,
+20,
+100,
+1479,
+353
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l221",
+"race": 1,
+"sex": 1,
+"level": 221,
+"exp": 204040653,
+"hp": 2729,
+"stats": [
+831,
+238,
+778,
+612,
+20,
+100,
+1484,
+354
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l222",
+"race": 1,
+"sex": 1,
+"level": 222,
+"exp": 210734223,
+"hp": 2738,
+"stats": [
+834,
+239,
+781,
+615,
+20,
+100,
+1489,
+355
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l223",
+"race": 1,
+"sex": 1,
+"level": 223,
+"exp": 217513300,
+"hp": 2747,
+"stats": [
+837,
+240,
+784,
+618,
+20,
+100,
+1494,
+356
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l224",
+"race": 1,
+"sex": 1,
+"level": 224,
+"exp": 224377884,
+"hp": 2756,
+"stats": [
+840,
+241,
+787,
+621,
+20,
+100,
+1499,
+357
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l225",
+"race": 1,
+"sex": 1,
+"level": 225,
+"exp": 231327975,
+"hp": 2765,
+"stats": [
+843,
+242,
+790,
+624,
+20,
+100,
+1504,
+358
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l226",
+"race": 1,
+"sex": 1,
+"level": 226,
+"exp": 238363573,
+"hp": 2774,
+"stats": [
+846,
+243,
+793,
+627,
+20,
+100,
+1509,
+359
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l227",
+"race": 1,
+"sex": 1,
+"level": 227,
+"exp": 245484678,
+"hp": 2783,
+"stats": [
+849,
+244,
+796,
+630,
+20,
+100,
+1514,
+360
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l228",
+"race": 1,
+"sex": 1,
+"level": 228,
+"exp": 252691290,
+"hp": 2792,
+"stats": [
+852,
+245,
+799,
+633,
+20,
+100,
+1519,
+361
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l229",
+"race": 1,
+"sex": 1,
+"level": 229,
+"exp": 259983409,
+"hp": 2801,
+"stats": [
+855,
+246,
+802,
+636,
+20,
+100,
+1524,
+362
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l230",
+"race": 1,
+"sex": 1,
+"level": 230,
+"exp": 267361035,
+"hp": 2810,
+"stats": [
+858,
+247,
+805,
+639,
+20,
+100,
+1529,
+363
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l231",
+"race": 1,
+"sex": 1,
+"level": 231,
+"exp": 274824168,
+"hp": 2819,
+"stats": [
+861,
+248,
+808,
+642,
+20,
+100,
+1534,
+364
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l232",
+"race": 1,
+"sex": 1,
+"level": 232,
+"exp": 282372808,
+"hp": 2828,
+"stats": [
+864,
+249,
+811,
+645,
+20,
+100,
+1539,
+365
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l233",
+"race": 1,
+"sex": 1,
+"level": 233,
+"exp": 290006955,
+"hp": 2837,
+"stats": [
+867,
+250,
+814,
+648,
+20,
+100,
+1544,
+366
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l234",
+"race": 1,
+"sex": 1,
+"level": 234,
+"exp": 297726609,
+"hp": 2846,
+"stats": [
+870,
+251,
+817,
+651,
+20,
+100,
+1549,
+367
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l235",
+"race": 1,
+"sex": 1,
+"level": 235,
+"exp": 305531770,
+"hp": 2855,
+"stats": [
+873,
+252,
+820,
+654,
+20,
+100,
+1554,
+368
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l236",
+"race": 1,
+"sex": 1,
+"level": 236,
+"exp": 313422438,
+"hp": 2864,
+"stats": [
+876,
+253,
+823,
+657,
+20,
+100,
+1559,
+369
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l237",
+"race": 1,
+"sex": 1,
+"level": 237,
+"exp": 321398613,
+"hp": 2873,
+"stats": [
+879,
+254,
+826,
+660,
+20,
+100,
+1564,
+370
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l238",
+"race": 1,
+"sex": 1,
+"level": 238,
+"exp": 329460295,
+"hp": 2882,
+"stats": [
+882,
+255,
+829,
+663,
+20,
+100,
+1569,
+371
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l239",
+"race": 1,
+"sex": 1,
+"level": 239,
+"exp": 337607484,
+"hp": 2891,
+"stats": [
+885,
+256,
+832,
+666,
+20,
+100,
+1574,
+372
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l240",
+"race": 1,
+"sex": 1,
+"level": 240,
+"exp": 345840180,
+"hp": 2900,
+"stats": [
+888,
+257,
+835,
+669,
+20,
+100,
+1579,
+373
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l241",
+"race": 1,
+"sex": 1,
+"level": 241,
+"exp": 354158383,
+"hp": 2909,
+"stats": [
+891,
+258,
+838,
+672,
+20,
+100,
+1584,
+374
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l242",
+"race": 1,
+"sex": 1,
+"level": 242,
+"exp": 362562093,
+"hp": 2918,
+"stats": [
+894,
+259,
+841,
+675,
+20,
+100,
+1589,
+375
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l243",
+"race": 1,
+"sex": 1,
+"level": 243,
+"exp": 371051310,
+"hp": 2927,
+"stats": [
+897,
+260,
+844,
+678,
+20,
+100,
+1594,
+376
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l244",
+"race": 1,
+"sex": 1,
+"level": 244,
+"exp": 379626034,
+"hp": 2936,
+"stats": [
+900,
+261,
+847,
+681,
+20,
+100,
+1599,
+377
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l245",
+"race": 1,
+"sex": 1,
+"level": 245,
+"exp": 388286265,
+"hp": 2945,
+"stats": [
+903,
+262,
+850,
+684,
+20,
+100,
+1604,
+378
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l246",
+"race": 1,
+"sex": 1,
+"level": 246,
+"exp": 397032003,
+"hp": 2954,
+"stats": [
+906,
+263,
+853,
+687,
+20,
+100,
+1609,
+379
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l247",
+"race": 1,
+"sex": 1,
+"level": 247,
+"exp": 405863248,
+"hp": 2963,
+"stats": [
+909,
+264,
+856,
+690,
+20,
+100,
+1614,
+380
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l248",
+"race": 1,
+"sex": 1,
+"level": 248,
+"exp": 414780000,
+"hp": 2972,
+"stats": [
+912,
+265,
+859,
+693,
+20,
+100,
+1619,
+381
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l249",
+"race": 1,
+"sex": 1,
+"level": 249,
+"exp": 423782259,
+"hp": 2981,
+"stats": [
+915,
+266,
+862,
+696,
+20,
+100,
+1624,
+382
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l250",
+"race": 1,
+"sex": 1,
+"level": 250,
+"exp": 432870025,
+"hp": 2990,
+"stats": [
+918,
+267,
+865,
+699,
+20,
+100,
+1629,
+383
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l251",
+"race": 1,
+"sex": 1,
+"level": 251,
+"exp": 442043298,
+"hp": 2999,
+"stats": [
+921,
+268,
+868,
+702,
+20,
+100,
+1634,
+384
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l252",
+"race": 1,
+"sex": 1,
+"level": 252,
+"exp": 451302078,
+"hp": 3008,
+"stats": [
+924,
+269,
+871,
+705,
+20,
+100,
+1639,
+385
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l253",
+"race": 1,
+"sex": 1,
+"level": 253,
+"exp": 460646365,
+"hp": 3017,
+"stats": [
+927,
+270,
+874,
+708,
+20,
+100,
+1644,
+386
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l254",
+"race": 1,
+"sex": 1,
+"level": 254,
+"exp": 470076159,
+"hp": 3026,
+"stats": [
+930,
+271,
+877,
+711,
+20,
+100,
+1649,
+387
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l255",
+"race": 1,
+"sex": 1,
+"level": 255,
+"exp": 479591460,
+"hp": 3035,
+"stats": [
+933,
+272,
+880,
+714,
+20,
+100,
+1654,
+388
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l256",
+"race": 1,
+"sex": 1,
+"level": 256,
+"exp": 489192268,
+"hp": 3044,
+"stats": [
+936,
+273,
+883,
+717,
+20,
+100,
+1659,
+389
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l257",
+"race": 1,
+"sex": 1,
+"level": 257,
+"exp": 498878583,
+"hp": 3053,
+"stats": [
+939,
+274,
+886,
+720,
+20,
+100,
+1664,
+390
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l258",
+"race": 1,
+"sex": 1,
+"level": 258,
+"exp": 508650405,
+"hp": 3062,
+"stats": [
+942,
+275,
+889,
+723,
+20,
+100,
+1669,
+391
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l259",
+"race": 1,
+"sex": 1,
+"level": 259,
+"exp": 518507734,
+"hp": 3071,
+"stats": [
+945,
+276,
+892,
+726,
+20,
+100,
+1674,
+392
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l260",
+"race": 1,
+"sex": 1,
+"level": 260,
+"exp": 528450570,
+"hp": 3080,
+"stats": [
+948,
+277,
+895,
+729,
+20,
+100,
+1679,
+393
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l261",
+"race": 1,
+"sex": 1,
+"level": 261,
+"exp": 538478913,
+"hp": 3089,
+"stats": [
+951,
+278,
+898,
+732,
+20,
+100,
+1684,
+394
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l262",
+"race": 1,
+"sex": 1,
+"level": 262,
+"exp": 548592763,
+"hp": 3098,
+"stats": [
+954,
+279,
+901,
+735,
+20,
+100,
+1689,
+395
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l263",
+"race": 1,
+"sex": 1,
+"level": 263,
+"exp": 558792120,
+"hp": 3107,
+"stats": [
+957,
+280,
+904,
+738,
+20,
+100,
+1694,
+396
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l264",
+"race": 1,
+"sex": 1,
+"level": 264,
+"exp": 569076984,
+"hp": 3116,
+"stats": [
+960,
+281,
+907,
+741,
+20,
+100,
+1699,
+397
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l265",
+"race": 1,
+"sex": 1,
+"level": 265,
+"exp": 579447355,
+"hp": 3125,
+"stats": [
+963,
+282,
+910,
+744,
+20,
+100,
+1704,
+398
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l266",
+"race": 1,
+"sex": 1,
+"level": 266,
+"exp": 589903233,
+"hp": 3134,
+"stats": [
+966,
+283,
+913,
+747,
+20,
+100,
+1709,
+399
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l267",
+"race": 1,
+"sex": 1,
+"level": 267,
+"exp": 600444618,
+"hp": 3143,
+"stats": [
+969,
+284,
+916,
+750,
+20,
+100,
+1714,
+400
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l268",
+"race": 1,
+"sex": 1,
+"level": 268,
+"exp": 611071510,
+"hp": 3152,
+"stats": [
+972,
+285,
+919,
+753,
+20,
+100,
+1719,
+401
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l269",
+"race": 1,
+"sex": 1,
+"level": 269,
+"exp": 621783909,
+"hp": 3161,
+"stats": [
+975,
+286,
+922,
+756,
+20,
+100,
+1724,
+402
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l270",
+"race": 1,
+"sex": 1,
+"level": 270,
+"exp": 632581815,
+"hp": 3170,
+"stats": [
+978,
+287,
+925,
+759,
+20,
+100,
+1729,
+403
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l271",
+"race": 1,
+"sex": 1,
+"level": 271,
+"exp": 643465228,
+"hp": 3179,
+"stats": [
+981,
+288,
+928,
+762,
+20,
+100,
+1734,
+404
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l272",
+"race": 1,
+"sex": 1,
+"level": 272,
+"exp": 654434148,
+"hp": 3188,
+"stats": [
+984,
+289,
+931,
+765,
+20,
+100,
+1739,
+405
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l273",
+"race": 1,
+"sex": 1,
+"level": 273,
+"exp": 665488575,
+"hp": 3197,
+"stats": [
+987,
+290,
+934,
+768,
+20,
+100,
+1744,
+406
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l274",
+"race": 1,
+"sex": 1,
+"level": 274,
+"exp": 676628509,
+"hp": 3206,
+"stats": [
+990,
+291,
+937,
+771,
+20,
+100,
+1749,
+407
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l275",
+"race": 1,
+"sex": 1,
+"level": 275,
+"exp": 687853950,
+"hp": 3215,
+"stats": [
+993,
+292,
+940,
+774,
+20,
+100,
+1754,
+408
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l276",
+"race": 1,
+"sex": 1,
+"level": 276,
+"exp": 699164898,
+"hp": 3224,
+"stats": [
+996,
+293,
+943,
+777,
+20,
+100,
+1759,
+409
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l277",
+"race": 1,
+"sex": 1,
+"level": 277,
+"exp": 710561353,
+"hp": 3233,
+"stats": [
+999,
+294,
+946,
+780,
+20,
+100,
+1764,
+410
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l278",
+"race": 1,
+"sex": 1,
+"level": 278,
+"exp": 722043315,
+"hp": 3242,
+"stats": [
+1002,
+295,
+949,
+783,
+20,
+100,
+1769,
+411
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l279",
+"race": 1,
+"sex": 1,
+"level": 279,
+"exp": 733610784,
+"hp": 3251,
+"stats": [
+1005,
+296,
+952,
+786,
+20,
+100,
+1774,
+412
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l280",
+"race": 1,
+"sex": 1,
+"level": 280,
+"exp": 745263760,
+"hp": 3260,
+"stats": [
+1008,
+297,
+955,
+789,
+20,
+100,
+1779,
+413
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l281",
+"race": 1,
+"sex": 1,
+"level": 281,
+"exp": 757002243,
+"hp": 3269,
+"stats": [
+1011,
+298,
+958,
+792,
+20,
+100,
+1784,
+414
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l282",
+"race": 1,
+"sex": 1,
+"level": 282,
+"exp": 768826233,
+"hp": 3278,
+"stats": [
+1014,
+299,
+961,
+795,
+20,
+100,
+1789,
+415
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l283",
+"race": 1,
+"sex": 1,
+"level": 283,
+"exp": 780735730,
+"hp": 3287,
+"stats": [
+1017,
+300,
+964,
+798,
+20,
+100,
+1794,
+416
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l284",
+"race": 1,
+"sex": 1,
+"level": 284,
+"exp": 792730734,
+"hp": 3296,
+"stats": [
+1020,
+301,
+967,
+801,
+20,
+100,
+1799,
+417
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l285",
+"race": 1,
+"sex": 1,
+"level": 285,
+"exp": 804811245,
+"hp": 3305,
+"stats": [
+1023,
+302,
+970,
+804,
+20,
+100,
+1804,
+418
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l286",
+"race": 1,
+"sex": 1,
+"level": 286,
+"exp": 816977263,
+"hp": 3314,
+"stats": [
+1026,
+303,
+973,
+807,
+20,
+100,
+1809,
+419
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l287",
+"race": 1,
+"sex": 1,
+"level": 287,
+"exp": 829228788,
+"hp": 3323,
+"stats": [
+1029,
+304,
+976,
+810,
+20,
+100,
+1814,
+420
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l288",
+"race": 1,
+"sex": 1,
+"level": 288,
+"exp": 841565820,
+"hp": 3332,
+"stats": [
+1032,
+305,
+979,
+813,
+20,
+100,
+1819,
+421
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l289",
+"race": 1,
+"sex": 1,
+"level": 289,
+"exp": 853988359,
+"hp": 3341,
+"stats": [
+1035,
+306,
+982,
+816,
+20,
+100,
+1824,
+422
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l290",
+"race": 1,
+"sex": 1,
+"level": 290,
+"exp": 866496405,
+"hp": 3350,
+"stats": [
+1038,
+307,
+985,
+819,
+20,
+100,
+1829,
+423
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l291",
+"race": 1,
+"sex": 1,
+"level": 291,
+"exp": 879089958,
+"hp": 3359,
+"stats": [
+1041,
+308,
+988,
+822,
+20,
+100,
+1834,
+424
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l292",
+"race": 1,
+"sex": 1,
+"level": 292,
+"exp": 891769018,
+"hp": 3368,
+"stats": [
+1044,
+309,
+991,
+825,
+20,
+100,
+1839,
+425
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l293",
+"race": 1,
+"sex": 1,
+"level": 293,
+"exp": 904533585,
+"hp": 3377,
+"stats": [
+1047,
+310,
+994,
+828,
+20,
+100,
+1844,
+426
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l294",
+"race": 1,
+"sex": 1,
+"level": 294,
+"exp": 917383659,
+"hp": 3386,
+"stats": [
+1050,
+311,
+997,
+831,
+20,
+100,
+1849,
+427
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l295",
+"race": 1,
+"sex": 1,
+"level": 295,
+"exp": 930319240,
+"hp": 3395,
+"stats": [
+1053,
+312,
+1000,
+834,
+20,
+100,
+1854,
+428
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l296",
+"race": 1,
+"sex": 1,
+"level": 296,
+"exp": 943340328,
+"hp": 3404,
+"stats": [
+1056,
+313,
+1003,
+837,
+20,
+100,
+1859,
+429
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l297",
+"race": 1,
+"sex": 1,
+"level": 297,
+"exp": 956446923,
+"hp": 3413,
+"stats": [
+1059,
+314,
+1006,
+840,
+20,
+100,
+1864,
+430
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l298",
+"race": 1,
+"sex": 1,
+"level": 298,
+"exp": 969639025,
+"hp": 3422,
+"stats": [
+1062,
+315,
+1009,
+843,
+20,
+100,
+1869,
+431
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l299",
+"race": 1,
+"sex": 1,
+"level": 299,
+"exp": 982916634,
+"hp": 3431,
+"stats": [
+1065,
+316,
+1012,
+846,
+20,
+100,
+1874,
+432
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r1-s1-l300",
+"race": 1,
+"sex": 1,
+"level": 300,
+"exp": 996279750,
+"hp": 3440,
+"stats": [
+1068,
+317,
+1015,
+849,
+20,
+100,
+1879,
+433
+],
+"in_beta": false,
+"made": true
+},
+{
 "id": "r2-s0-l1",
 "race": 2,
 "sex": 0,
@@ -19041,6 +27042,2006 @@
 158
 ],
 "in_beta": false
+},
+{
+"id": "r2-s0-l201",
+"race": 2,
+"sex": 0,
+"level": 201,
+"exp": 88125723,
+"hp": 3337,
+"stats": [
+947,
+264,
+676,
+500,
+20,
+100,
+319,
+159
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l202",
+"race": 2,
+"sex": 0,
+"level": 202,
+"exp": 93109153,
+"hp": 3348,
+"stats": [
+950,
+265,
+679,
+502,
+20,
+100,
+321,
+160
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l203",
+"race": 2,
+"sex": 0,
+"level": 203,
+"exp": 98178090,
+"hp": 3359,
+"stats": [
+953,
+266,
+682,
+504,
+20,
+100,
+323,
+161
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l204",
+"race": 2,
+"sex": 0,
+"level": 204,
+"exp": 103332534,
+"hp": 3370,
+"stats": [
+956,
+267,
+685,
+506,
+20,
+100,
+325,
+162
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l205",
+"race": 2,
+"sex": 0,
+"level": 205,
+"exp": 108572485,
+"hp": 3381,
+"stats": [
+959,
+268,
+688,
+508,
+20,
+100,
+327,
+163
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l206",
+"race": 2,
+"sex": 0,
+"level": 206,
+"exp": 113897943,
+"hp": 3392,
+"stats": [
+962,
+269,
+691,
+510,
+20,
+100,
+329,
+164
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l207",
+"race": 2,
+"sex": 0,
+"level": 207,
+"exp": 119308908,
+"hp": 3403,
+"stats": [
+965,
+270,
+694,
+512,
+20,
+100,
+331,
+165
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l208",
+"race": 2,
+"sex": 0,
+"level": 208,
+"exp": 124805380,
+"hp": 3414,
+"stats": [
+968,
+271,
+697,
+514,
+20,
+100,
+333,
+166
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l209",
+"race": 2,
+"sex": 0,
+"level": 209,
+"exp": 130387359,
+"hp": 3425,
+"stats": [
+971,
+272,
+700,
+516,
+20,
+100,
+335,
+167
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l210",
+"race": 2,
+"sex": 0,
+"level": 210,
+"exp": 136054845,
+"hp": 3436,
+"stats": [
+974,
+273,
+703,
+518,
+20,
+100,
+337,
+168
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l211",
+"race": 2,
+"sex": 0,
+"level": 211,
+"exp": 141807838,
+"hp": 3447,
+"stats": [
+977,
+274,
+706,
+520,
+20,
+100,
+339,
+169
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l212",
+"race": 2,
+"sex": 0,
+"level": 212,
+"exp": 147646338,
+"hp": 3458,
+"stats": [
+980,
+275,
+709,
+522,
+20,
+100,
+341,
+170
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l213",
+"race": 2,
+"sex": 0,
+"level": 213,
+"exp": 153570345,
+"hp": 3469,
+"stats": [
+983,
+276,
+712,
+524,
+20,
+100,
+343,
+171
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l214",
+"race": 2,
+"sex": 0,
+"level": 214,
+"exp": 159579859,
+"hp": 3480,
+"stats": [
+986,
+277,
+715,
+526,
+20,
+100,
+345,
+172
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l215",
+"race": 2,
+"sex": 0,
+"level": 215,
+"exp": 165674880,
+"hp": 3491,
+"stats": [
+989,
+278,
+718,
+528,
+20,
+100,
+347,
+173
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l216",
+"race": 2,
+"sex": 0,
+"level": 216,
+"exp": 171855408,
+"hp": 3502,
+"stats": [
+992,
+279,
+721,
+530,
+20,
+100,
+349,
+174
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l217",
+"race": 2,
+"sex": 0,
+"level": 217,
+"exp": 178121443,
+"hp": 3513,
+"stats": [
+995,
+280,
+724,
+532,
+20,
+100,
+351,
+175
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l218",
+"race": 2,
+"sex": 0,
+"level": 218,
+"exp": 184472985,
+"hp": 3524,
+"stats": [
+998,
+281,
+727,
+534,
+20,
+100,
+353,
+176
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l219",
+"race": 2,
+"sex": 0,
+"level": 219,
+"exp": 190910034,
+"hp": 3535,
+"stats": [
+1001,
+282,
+730,
+536,
+20,
+100,
+355,
+177
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l220",
+"race": 2,
+"sex": 0,
+"level": 220,
+"exp": 197432590,
+"hp": 3546,
+"stats": [
+1004,
+283,
+733,
+538,
+20,
+100,
+357,
+178
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l221",
+"race": 2,
+"sex": 0,
+"level": 221,
+"exp": 204040653,
+"hp": 3557,
+"stats": [
+1007,
+284,
+736,
+540,
+20,
+100,
+359,
+179
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l222",
+"race": 2,
+"sex": 0,
+"level": 222,
+"exp": 210734223,
+"hp": 3568,
+"stats": [
+1010,
+285,
+739,
+542,
+20,
+100,
+361,
+180
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l223",
+"race": 2,
+"sex": 0,
+"level": 223,
+"exp": 217513300,
+"hp": 3579,
+"stats": [
+1013,
+286,
+742,
+544,
+20,
+100,
+363,
+181
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l224",
+"race": 2,
+"sex": 0,
+"level": 224,
+"exp": 224377884,
+"hp": 3590,
+"stats": [
+1016,
+287,
+745,
+546,
+20,
+100,
+365,
+182
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l225",
+"race": 2,
+"sex": 0,
+"level": 225,
+"exp": 231327975,
+"hp": 3601,
+"stats": [
+1019,
+288,
+748,
+548,
+20,
+100,
+367,
+183
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l226",
+"race": 2,
+"sex": 0,
+"level": 226,
+"exp": 238363573,
+"hp": 3612,
+"stats": [
+1022,
+289,
+751,
+550,
+20,
+100,
+369,
+184
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l227",
+"race": 2,
+"sex": 0,
+"level": 227,
+"exp": 245484678,
+"hp": 3623,
+"stats": [
+1025,
+290,
+754,
+552,
+20,
+100,
+371,
+185
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l228",
+"race": 2,
+"sex": 0,
+"level": 228,
+"exp": 252691290,
+"hp": 3634,
+"stats": [
+1028,
+291,
+757,
+554,
+20,
+100,
+373,
+186
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l229",
+"race": 2,
+"sex": 0,
+"level": 229,
+"exp": 259983409,
+"hp": 3645,
+"stats": [
+1031,
+292,
+760,
+556,
+20,
+100,
+375,
+187
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l230",
+"race": 2,
+"sex": 0,
+"level": 230,
+"exp": 267361035,
+"hp": 3656,
+"stats": [
+1034,
+293,
+763,
+558,
+20,
+100,
+377,
+188
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l231",
+"race": 2,
+"sex": 0,
+"level": 231,
+"exp": 274824168,
+"hp": 3667,
+"stats": [
+1037,
+294,
+766,
+560,
+20,
+100,
+379,
+189
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l232",
+"race": 2,
+"sex": 0,
+"level": 232,
+"exp": 282372808,
+"hp": 3678,
+"stats": [
+1040,
+295,
+769,
+562,
+20,
+100,
+381,
+190
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l233",
+"race": 2,
+"sex": 0,
+"level": 233,
+"exp": 290006955,
+"hp": 3689,
+"stats": [
+1043,
+296,
+772,
+564,
+20,
+100,
+383,
+191
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l234",
+"race": 2,
+"sex": 0,
+"level": 234,
+"exp": 297726609,
+"hp": 3700,
+"stats": [
+1046,
+297,
+775,
+566,
+20,
+100,
+385,
+192
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l235",
+"race": 2,
+"sex": 0,
+"level": 235,
+"exp": 305531770,
+"hp": 3711,
+"stats": [
+1049,
+298,
+778,
+568,
+20,
+100,
+387,
+193
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l236",
+"race": 2,
+"sex": 0,
+"level": 236,
+"exp": 313422438,
+"hp": 3722,
+"stats": [
+1052,
+299,
+781,
+570,
+20,
+100,
+389,
+194
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l237",
+"race": 2,
+"sex": 0,
+"level": 237,
+"exp": 321398613,
+"hp": 3733,
+"stats": [
+1055,
+300,
+784,
+572,
+20,
+100,
+391,
+195
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l238",
+"race": 2,
+"sex": 0,
+"level": 238,
+"exp": 329460295,
+"hp": 3744,
+"stats": [
+1058,
+301,
+787,
+574,
+20,
+100,
+393,
+196
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l239",
+"race": 2,
+"sex": 0,
+"level": 239,
+"exp": 337607484,
+"hp": 3755,
+"stats": [
+1061,
+302,
+790,
+576,
+20,
+100,
+395,
+197
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l240",
+"race": 2,
+"sex": 0,
+"level": 240,
+"exp": 345840180,
+"hp": 3766,
+"stats": [
+1064,
+303,
+793,
+578,
+20,
+100,
+397,
+198
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l241",
+"race": 2,
+"sex": 0,
+"level": 241,
+"exp": 354158383,
+"hp": 3777,
+"stats": [
+1067,
+304,
+796,
+580,
+20,
+100,
+399,
+199
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l242",
+"race": 2,
+"sex": 0,
+"level": 242,
+"exp": 362562093,
+"hp": 3788,
+"stats": [
+1070,
+305,
+799,
+582,
+20,
+100,
+401,
+200
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l243",
+"race": 2,
+"sex": 0,
+"level": 243,
+"exp": 371051310,
+"hp": 3799,
+"stats": [
+1073,
+306,
+802,
+584,
+20,
+100,
+403,
+201
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l244",
+"race": 2,
+"sex": 0,
+"level": 244,
+"exp": 379626034,
+"hp": 3810,
+"stats": [
+1076,
+307,
+805,
+586,
+20,
+100,
+405,
+202
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l245",
+"race": 2,
+"sex": 0,
+"level": 245,
+"exp": 388286265,
+"hp": 3821,
+"stats": [
+1079,
+308,
+808,
+588,
+20,
+100,
+407,
+203
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l246",
+"race": 2,
+"sex": 0,
+"level": 246,
+"exp": 397032003,
+"hp": 3832,
+"stats": [
+1082,
+309,
+811,
+590,
+20,
+100,
+409,
+204
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l247",
+"race": 2,
+"sex": 0,
+"level": 247,
+"exp": 405863248,
+"hp": 3843,
+"stats": [
+1085,
+310,
+814,
+592,
+20,
+100,
+411,
+205
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l248",
+"race": 2,
+"sex": 0,
+"level": 248,
+"exp": 414780000,
+"hp": 3854,
+"stats": [
+1088,
+311,
+817,
+594,
+20,
+100,
+413,
+206
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l249",
+"race": 2,
+"sex": 0,
+"level": 249,
+"exp": 423782259,
+"hp": 3865,
+"stats": [
+1091,
+312,
+820,
+596,
+20,
+100,
+415,
+207
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l250",
+"race": 2,
+"sex": 0,
+"level": 250,
+"exp": 432870025,
+"hp": 3876,
+"stats": [
+1094,
+313,
+823,
+598,
+20,
+100,
+417,
+208
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l251",
+"race": 2,
+"sex": 0,
+"level": 251,
+"exp": 442043298,
+"hp": 3887,
+"stats": [
+1097,
+314,
+826,
+600,
+20,
+100,
+419,
+209
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l252",
+"race": 2,
+"sex": 0,
+"level": 252,
+"exp": 451302078,
+"hp": 3898,
+"stats": [
+1100,
+315,
+829,
+602,
+20,
+100,
+421,
+210
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l253",
+"race": 2,
+"sex": 0,
+"level": 253,
+"exp": 460646365,
+"hp": 3909,
+"stats": [
+1103,
+316,
+832,
+604,
+20,
+100,
+423,
+211
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l254",
+"race": 2,
+"sex": 0,
+"level": 254,
+"exp": 470076159,
+"hp": 3920,
+"stats": [
+1106,
+317,
+835,
+606,
+20,
+100,
+425,
+212
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l255",
+"race": 2,
+"sex": 0,
+"level": 255,
+"exp": 479591460,
+"hp": 3931,
+"stats": [
+1109,
+318,
+838,
+608,
+20,
+100,
+427,
+213
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l256",
+"race": 2,
+"sex": 0,
+"level": 256,
+"exp": 489192268,
+"hp": 3942,
+"stats": [
+1112,
+319,
+841,
+610,
+20,
+100,
+429,
+214
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l257",
+"race": 2,
+"sex": 0,
+"level": 257,
+"exp": 498878583,
+"hp": 3953,
+"stats": [
+1115,
+320,
+844,
+612,
+20,
+100,
+431,
+215
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l258",
+"race": 2,
+"sex": 0,
+"level": 258,
+"exp": 508650405,
+"hp": 3964,
+"stats": [
+1118,
+321,
+847,
+614,
+20,
+100,
+433,
+216
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l259",
+"race": 2,
+"sex": 0,
+"level": 259,
+"exp": 518507734,
+"hp": 3975,
+"stats": [
+1121,
+322,
+850,
+616,
+20,
+100,
+435,
+217
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l260",
+"race": 2,
+"sex": 0,
+"level": 260,
+"exp": 528450570,
+"hp": 3986,
+"stats": [
+1124,
+323,
+853,
+618,
+20,
+100,
+437,
+218
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l261",
+"race": 2,
+"sex": 0,
+"level": 261,
+"exp": 538478913,
+"hp": 3997,
+"stats": [
+1127,
+324,
+856,
+620,
+20,
+100,
+439,
+219
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l262",
+"race": 2,
+"sex": 0,
+"level": 262,
+"exp": 548592763,
+"hp": 4008,
+"stats": [
+1130,
+325,
+859,
+622,
+20,
+100,
+441,
+220
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l263",
+"race": 2,
+"sex": 0,
+"level": 263,
+"exp": 558792120,
+"hp": 4019,
+"stats": [
+1133,
+326,
+862,
+624,
+20,
+100,
+443,
+221
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l264",
+"race": 2,
+"sex": 0,
+"level": 264,
+"exp": 569076984,
+"hp": 4030,
+"stats": [
+1136,
+327,
+865,
+626,
+20,
+100,
+445,
+222
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l265",
+"race": 2,
+"sex": 0,
+"level": 265,
+"exp": 579447355,
+"hp": 4041,
+"stats": [
+1139,
+328,
+868,
+628,
+20,
+100,
+447,
+223
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l266",
+"race": 2,
+"sex": 0,
+"level": 266,
+"exp": 589903233,
+"hp": 4052,
+"stats": [
+1142,
+329,
+871,
+630,
+20,
+100,
+449,
+224
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l267",
+"race": 2,
+"sex": 0,
+"level": 267,
+"exp": 600444618,
+"hp": 4063,
+"stats": [
+1145,
+330,
+874,
+632,
+20,
+100,
+451,
+225
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l268",
+"race": 2,
+"sex": 0,
+"level": 268,
+"exp": 611071510,
+"hp": 4074,
+"stats": [
+1148,
+331,
+877,
+634,
+20,
+100,
+453,
+226
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l269",
+"race": 2,
+"sex": 0,
+"level": 269,
+"exp": 621783909,
+"hp": 4085,
+"stats": [
+1151,
+332,
+880,
+636,
+20,
+100,
+455,
+227
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l270",
+"race": 2,
+"sex": 0,
+"level": 270,
+"exp": 632581815,
+"hp": 4096,
+"stats": [
+1154,
+333,
+883,
+638,
+20,
+100,
+457,
+228
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l271",
+"race": 2,
+"sex": 0,
+"level": 271,
+"exp": 643465228,
+"hp": 4107,
+"stats": [
+1157,
+334,
+886,
+640,
+20,
+100,
+459,
+229
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l272",
+"race": 2,
+"sex": 0,
+"level": 272,
+"exp": 654434148,
+"hp": 4118,
+"stats": [
+1160,
+335,
+889,
+642,
+20,
+100,
+461,
+230
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l273",
+"race": 2,
+"sex": 0,
+"level": 273,
+"exp": 665488575,
+"hp": 4129,
+"stats": [
+1163,
+336,
+892,
+644,
+20,
+100,
+463,
+231
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l274",
+"race": 2,
+"sex": 0,
+"level": 274,
+"exp": 676628509,
+"hp": 4140,
+"stats": [
+1166,
+337,
+895,
+646,
+20,
+100,
+465,
+232
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l275",
+"race": 2,
+"sex": 0,
+"level": 275,
+"exp": 687853950,
+"hp": 4151,
+"stats": [
+1169,
+338,
+898,
+648,
+20,
+100,
+467,
+233
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l276",
+"race": 2,
+"sex": 0,
+"level": 276,
+"exp": 699164898,
+"hp": 4162,
+"stats": [
+1172,
+339,
+901,
+650,
+20,
+100,
+469,
+234
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l277",
+"race": 2,
+"sex": 0,
+"level": 277,
+"exp": 710561353,
+"hp": 4173,
+"stats": [
+1175,
+340,
+904,
+652,
+20,
+100,
+471,
+235
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l278",
+"race": 2,
+"sex": 0,
+"level": 278,
+"exp": 722043315,
+"hp": 4184,
+"stats": [
+1178,
+341,
+907,
+654,
+20,
+100,
+473,
+236
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l279",
+"race": 2,
+"sex": 0,
+"level": 279,
+"exp": 733610784,
+"hp": 4195,
+"stats": [
+1181,
+342,
+910,
+656,
+20,
+100,
+475,
+237
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l280",
+"race": 2,
+"sex": 0,
+"level": 280,
+"exp": 745263760,
+"hp": 4206,
+"stats": [
+1184,
+343,
+913,
+658,
+20,
+100,
+477,
+238
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l281",
+"race": 2,
+"sex": 0,
+"level": 281,
+"exp": 757002243,
+"hp": 4217,
+"stats": [
+1187,
+344,
+916,
+660,
+20,
+100,
+479,
+239
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l282",
+"race": 2,
+"sex": 0,
+"level": 282,
+"exp": 768826233,
+"hp": 4228,
+"stats": [
+1190,
+345,
+919,
+662,
+20,
+100,
+481,
+240
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l283",
+"race": 2,
+"sex": 0,
+"level": 283,
+"exp": 780735730,
+"hp": 4239,
+"stats": [
+1193,
+346,
+922,
+664,
+20,
+100,
+483,
+241
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l284",
+"race": 2,
+"sex": 0,
+"level": 284,
+"exp": 792730734,
+"hp": 4250,
+"stats": [
+1196,
+347,
+925,
+666,
+20,
+100,
+485,
+242
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l285",
+"race": 2,
+"sex": 0,
+"level": 285,
+"exp": 804811245,
+"hp": 4261,
+"stats": [
+1199,
+348,
+928,
+668,
+20,
+100,
+487,
+243
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l286",
+"race": 2,
+"sex": 0,
+"level": 286,
+"exp": 816977263,
+"hp": 4272,
+"stats": [
+1202,
+349,
+931,
+670,
+20,
+100,
+489,
+244
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l287",
+"race": 2,
+"sex": 0,
+"level": 287,
+"exp": 829228788,
+"hp": 4283,
+"stats": [
+1205,
+350,
+934,
+672,
+20,
+100,
+491,
+245
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l288",
+"race": 2,
+"sex": 0,
+"level": 288,
+"exp": 841565820,
+"hp": 4294,
+"stats": [
+1208,
+351,
+937,
+674,
+20,
+100,
+493,
+246
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l289",
+"race": 2,
+"sex": 0,
+"level": 289,
+"exp": 853988359,
+"hp": 4305,
+"stats": [
+1211,
+352,
+940,
+676,
+20,
+100,
+495,
+247
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l290",
+"race": 2,
+"sex": 0,
+"level": 290,
+"exp": 866496405,
+"hp": 4316,
+"stats": [
+1214,
+353,
+943,
+678,
+20,
+100,
+497,
+248
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l291",
+"race": 2,
+"sex": 0,
+"level": 291,
+"exp": 879089958,
+"hp": 4327,
+"stats": [
+1217,
+354,
+946,
+680,
+20,
+100,
+499,
+249
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l292",
+"race": 2,
+"sex": 0,
+"level": 292,
+"exp": 891769018,
+"hp": 4338,
+"stats": [
+1220,
+355,
+949,
+682,
+20,
+100,
+501,
+250
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l293",
+"race": 2,
+"sex": 0,
+"level": 293,
+"exp": 904533585,
+"hp": 4349,
+"stats": [
+1223,
+356,
+952,
+684,
+20,
+100,
+503,
+251
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l294",
+"race": 2,
+"sex": 0,
+"level": 294,
+"exp": 917383659,
+"hp": 4360,
+"stats": [
+1226,
+357,
+955,
+686,
+20,
+100,
+505,
+252
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l295",
+"race": 2,
+"sex": 0,
+"level": 295,
+"exp": 930319240,
+"hp": 4371,
+"stats": [
+1229,
+358,
+958,
+688,
+20,
+100,
+507,
+253
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l296",
+"race": 2,
+"sex": 0,
+"level": 296,
+"exp": 943340328,
+"hp": 4382,
+"stats": [
+1232,
+359,
+961,
+690,
+20,
+100,
+509,
+254
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l297",
+"race": 2,
+"sex": 0,
+"level": 297,
+"exp": 956446923,
+"hp": 4393,
+"stats": [
+1235,
+360,
+964,
+692,
+20,
+100,
+511,
+255
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l298",
+"race": 2,
+"sex": 0,
+"level": 298,
+"exp": 969639025,
+"hp": 4404,
+"stats": [
+1238,
+361,
+967,
+694,
+20,
+100,
+513,
+256
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l299",
+"race": 2,
+"sex": 0,
+"level": 299,
+"exp": 982916634,
+"hp": 4415,
+"stats": [
+1241,
+362,
+970,
+696,
+20,
+100,
+515,
+257
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s0-l300",
+"race": 2,
+"sex": 0,
+"level": 300,
+"exp": 996279750,
+"hp": 4426,
+"stats": [
+1244,
+363,
+973,
+698,
+20,
+100,
+517,
+258
+],
+"in_beta": false,
+"made": true
 },
 {
 "id": "r2-s1-l1",
@@ -22843,6 +32844,2006 @@
 "in_beta": false
 },
 {
+"id": "r2-s1-l201",
+"race": 2,
+"sex": 1,
+"level": 201,
+"exp": 88125723,
+"hp": 3337,
+"stats": [
+947,
+264,
+676,
+500,
+20,
+100,
+319,
+159
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l202",
+"race": 2,
+"sex": 1,
+"level": 202,
+"exp": 93109153,
+"hp": 3348,
+"stats": [
+950,
+265,
+679,
+502,
+20,
+100,
+321,
+160
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l203",
+"race": 2,
+"sex": 1,
+"level": 203,
+"exp": 98178090,
+"hp": 3359,
+"stats": [
+953,
+266,
+682,
+504,
+20,
+100,
+323,
+161
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l204",
+"race": 2,
+"sex": 1,
+"level": 204,
+"exp": 103332534,
+"hp": 3370,
+"stats": [
+956,
+267,
+685,
+506,
+20,
+100,
+325,
+162
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l205",
+"race": 2,
+"sex": 1,
+"level": 205,
+"exp": 108572485,
+"hp": 3381,
+"stats": [
+959,
+268,
+688,
+508,
+20,
+100,
+327,
+163
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l206",
+"race": 2,
+"sex": 1,
+"level": 206,
+"exp": 113897943,
+"hp": 3392,
+"stats": [
+962,
+269,
+691,
+510,
+20,
+100,
+329,
+164
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l207",
+"race": 2,
+"sex": 1,
+"level": 207,
+"exp": 119308908,
+"hp": 3403,
+"stats": [
+965,
+270,
+694,
+512,
+20,
+100,
+331,
+165
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l208",
+"race": 2,
+"sex": 1,
+"level": 208,
+"exp": 124805380,
+"hp": 3414,
+"stats": [
+968,
+271,
+697,
+514,
+20,
+100,
+333,
+166
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l209",
+"race": 2,
+"sex": 1,
+"level": 209,
+"exp": 130387359,
+"hp": 3425,
+"stats": [
+971,
+272,
+700,
+516,
+20,
+100,
+335,
+167
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l210",
+"race": 2,
+"sex": 1,
+"level": 210,
+"exp": 136054845,
+"hp": 3436,
+"stats": [
+974,
+273,
+703,
+518,
+20,
+100,
+337,
+168
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l211",
+"race": 2,
+"sex": 1,
+"level": 211,
+"exp": 141807838,
+"hp": 3447,
+"stats": [
+977,
+274,
+706,
+520,
+20,
+100,
+339,
+169
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l212",
+"race": 2,
+"sex": 1,
+"level": 212,
+"exp": 147646338,
+"hp": 3458,
+"stats": [
+980,
+275,
+709,
+522,
+20,
+100,
+341,
+170
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l213",
+"race": 2,
+"sex": 1,
+"level": 213,
+"exp": 153570345,
+"hp": 3469,
+"stats": [
+983,
+276,
+712,
+524,
+20,
+100,
+343,
+171
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l214",
+"race": 2,
+"sex": 1,
+"level": 214,
+"exp": 159579859,
+"hp": 3480,
+"stats": [
+986,
+277,
+715,
+526,
+20,
+100,
+345,
+172
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l215",
+"race": 2,
+"sex": 1,
+"level": 215,
+"exp": 165674880,
+"hp": 3491,
+"stats": [
+989,
+278,
+718,
+528,
+20,
+100,
+347,
+173
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l216",
+"race": 2,
+"sex": 1,
+"level": 216,
+"exp": 171855408,
+"hp": 3502,
+"stats": [
+992,
+279,
+721,
+530,
+20,
+100,
+349,
+174
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l217",
+"race": 2,
+"sex": 1,
+"level": 217,
+"exp": 178121443,
+"hp": 3513,
+"stats": [
+995,
+280,
+724,
+532,
+20,
+100,
+351,
+175
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l218",
+"race": 2,
+"sex": 1,
+"level": 218,
+"exp": 184472985,
+"hp": 3524,
+"stats": [
+998,
+281,
+727,
+534,
+20,
+100,
+353,
+176
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l219",
+"race": 2,
+"sex": 1,
+"level": 219,
+"exp": 190910034,
+"hp": 3535,
+"stats": [
+1001,
+282,
+730,
+536,
+20,
+100,
+355,
+177
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l220",
+"race": 2,
+"sex": 1,
+"level": 220,
+"exp": 197432590,
+"hp": 3546,
+"stats": [
+1004,
+283,
+733,
+538,
+20,
+100,
+357,
+178
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l221",
+"race": 2,
+"sex": 1,
+"level": 221,
+"exp": 204040653,
+"hp": 3557,
+"stats": [
+1007,
+284,
+736,
+540,
+20,
+100,
+359,
+179
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l222",
+"race": 2,
+"sex": 1,
+"level": 222,
+"exp": 210734223,
+"hp": 3568,
+"stats": [
+1010,
+285,
+739,
+542,
+20,
+100,
+361,
+180
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l223",
+"race": 2,
+"sex": 1,
+"level": 223,
+"exp": 217513300,
+"hp": 3579,
+"stats": [
+1013,
+286,
+742,
+544,
+20,
+100,
+363,
+181
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l224",
+"race": 2,
+"sex": 1,
+"level": 224,
+"exp": 224377884,
+"hp": 3590,
+"stats": [
+1016,
+287,
+745,
+546,
+20,
+100,
+365,
+182
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l225",
+"race": 2,
+"sex": 1,
+"level": 225,
+"exp": 231327975,
+"hp": 3601,
+"stats": [
+1019,
+288,
+748,
+548,
+20,
+100,
+367,
+183
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l226",
+"race": 2,
+"sex": 1,
+"level": 226,
+"exp": 238363573,
+"hp": 3612,
+"stats": [
+1022,
+289,
+751,
+550,
+20,
+100,
+369,
+184
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l227",
+"race": 2,
+"sex": 1,
+"level": 227,
+"exp": 245484678,
+"hp": 3623,
+"stats": [
+1025,
+290,
+754,
+552,
+20,
+100,
+371,
+185
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l228",
+"race": 2,
+"sex": 1,
+"level": 228,
+"exp": 252691290,
+"hp": 3634,
+"stats": [
+1028,
+291,
+757,
+554,
+20,
+100,
+373,
+186
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l229",
+"race": 2,
+"sex": 1,
+"level": 229,
+"exp": 259983409,
+"hp": 3645,
+"stats": [
+1031,
+292,
+760,
+556,
+20,
+100,
+375,
+187
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l230",
+"race": 2,
+"sex": 1,
+"level": 230,
+"exp": 267361035,
+"hp": 3656,
+"stats": [
+1034,
+293,
+763,
+558,
+20,
+100,
+377,
+188
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l231",
+"race": 2,
+"sex": 1,
+"level": 231,
+"exp": 274824168,
+"hp": 3667,
+"stats": [
+1037,
+294,
+766,
+560,
+20,
+100,
+379,
+189
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l232",
+"race": 2,
+"sex": 1,
+"level": 232,
+"exp": 282372808,
+"hp": 3678,
+"stats": [
+1040,
+295,
+769,
+562,
+20,
+100,
+381,
+190
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l233",
+"race": 2,
+"sex": 1,
+"level": 233,
+"exp": 290006955,
+"hp": 3689,
+"stats": [
+1043,
+296,
+772,
+564,
+20,
+100,
+383,
+191
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l234",
+"race": 2,
+"sex": 1,
+"level": 234,
+"exp": 297726609,
+"hp": 3700,
+"stats": [
+1046,
+297,
+775,
+566,
+20,
+100,
+385,
+192
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l235",
+"race": 2,
+"sex": 1,
+"level": 235,
+"exp": 305531770,
+"hp": 3711,
+"stats": [
+1049,
+298,
+778,
+568,
+20,
+100,
+387,
+193
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l236",
+"race": 2,
+"sex": 1,
+"level": 236,
+"exp": 313422438,
+"hp": 3722,
+"stats": [
+1052,
+299,
+781,
+570,
+20,
+100,
+389,
+194
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l237",
+"race": 2,
+"sex": 1,
+"level": 237,
+"exp": 321398613,
+"hp": 3733,
+"stats": [
+1055,
+300,
+784,
+572,
+20,
+100,
+391,
+195
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l238",
+"race": 2,
+"sex": 1,
+"level": 238,
+"exp": 329460295,
+"hp": 3744,
+"stats": [
+1058,
+301,
+787,
+574,
+20,
+100,
+393,
+196
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l239",
+"race": 2,
+"sex": 1,
+"level": 239,
+"exp": 337607484,
+"hp": 3755,
+"stats": [
+1061,
+302,
+790,
+576,
+20,
+100,
+395,
+197
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l240",
+"race": 2,
+"sex": 1,
+"level": 240,
+"exp": 345840180,
+"hp": 3766,
+"stats": [
+1064,
+303,
+793,
+578,
+20,
+100,
+397,
+198
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l241",
+"race": 2,
+"sex": 1,
+"level": 241,
+"exp": 354158383,
+"hp": 3777,
+"stats": [
+1067,
+304,
+796,
+580,
+20,
+100,
+399,
+199
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l242",
+"race": 2,
+"sex": 1,
+"level": 242,
+"exp": 362562093,
+"hp": 3788,
+"stats": [
+1070,
+305,
+799,
+582,
+20,
+100,
+401,
+200
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l243",
+"race": 2,
+"sex": 1,
+"level": 243,
+"exp": 371051310,
+"hp": 3799,
+"stats": [
+1073,
+306,
+802,
+584,
+20,
+100,
+403,
+201
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l244",
+"race": 2,
+"sex": 1,
+"level": 244,
+"exp": 379626034,
+"hp": 3810,
+"stats": [
+1076,
+307,
+805,
+586,
+20,
+100,
+405,
+202
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l245",
+"race": 2,
+"sex": 1,
+"level": 245,
+"exp": 388286265,
+"hp": 3821,
+"stats": [
+1079,
+308,
+808,
+588,
+20,
+100,
+407,
+203
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l246",
+"race": 2,
+"sex": 1,
+"level": 246,
+"exp": 397032003,
+"hp": 3832,
+"stats": [
+1082,
+309,
+811,
+590,
+20,
+100,
+409,
+204
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l247",
+"race": 2,
+"sex": 1,
+"level": 247,
+"exp": 405863248,
+"hp": 3843,
+"stats": [
+1085,
+310,
+814,
+592,
+20,
+100,
+411,
+205
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l248",
+"race": 2,
+"sex": 1,
+"level": 248,
+"exp": 414780000,
+"hp": 3854,
+"stats": [
+1088,
+311,
+817,
+594,
+20,
+100,
+413,
+206
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l249",
+"race": 2,
+"sex": 1,
+"level": 249,
+"exp": 423782259,
+"hp": 3865,
+"stats": [
+1091,
+312,
+820,
+596,
+20,
+100,
+415,
+207
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l250",
+"race": 2,
+"sex": 1,
+"level": 250,
+"exp": 432870025,
+"hp": 3876,
+"stats": [
+1094,
+313,
+823,
+598,
+20,
+100,
+417,
+208
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l251",
+"race": 2,
+"sex": 1,
+"level": 251,
+"exp": 442043298,
+"hp": 3887,
+"stats": [
+1097,
+314,
+826,
+600,
+20,
+100,
+419,
+209
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l252",
+"race": 2,
+"sex": 1,
+"level": 252,
+"exp": 451302078,
+"hp": 3898,
+"stats": [
+1100,
+315,
+829,
+602,
+20,
+100,
+421,
+210
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l253",
+"race": 2,
+"sex": 1,
+"level": 253,
+"exp": 460646365,
+"hp": 3909,
+"stats": [
+1103,
+316,
+832,
+604,
+20,
+100,
+423,
+211
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l254",
+"race": 2,
+"sex": 1,
+"level": 254,
+"exp": 470076159,
+"hp": 3920,
+"stats": [
+1106,
+317,
+835,
+606,
+20,
+100,
+425,
+212
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l255",
+"race": 2,
+"sex": 1,
+"level": 255,
+"exp": 479591460,
+"hp": 3931,
+"stats": [
+1109,
+318,
+838,
+608,
+20,
+100,
+427,
+213
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l256",
+"race": 2,
+"sex": 1,
+"level": 256,
+"exp": 489192268,
+"hp": 3942,
+"stats": [
+1112,
+319,
+841,
+610,
+20,
+100,
+429,
+214
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l257",
+"race": 2,
+"sex": 1,
+"level": 257,
+"exp": 498878583,
+"hp": 3953,
+"stats": [
+1115,
+320,
+844,
+612,
+20,
+100,
+431,
+215
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l258",
+"race": 2,
+"sex": 1,
+"level": 258,
+"exp": 508650405,
+"hp": 3964,
+"stats": [
+1118,
+321,
+847,
+614,
+20,
+100,
+433,
+216
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l259",
+"race": 2,
+"sex": 1,
+"level": 259,
+"exp": 518507734,
+"hp": 3975,
+"stats": [
+1121,
+322,
+850,
+616,
+20,
+100,
+435,
+217
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l260",
+"race": 2,
+"sex": 1,
+"level": 260,
+"exp": 528450570,
+"hp": 3986,
+"stats": [
+1124,
+323,
+853,
+618,
+20,
+100,
+437,
+218
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l261",
+"race": 2,
+"sex": 1,
+"level": 261,
+"exp": 538478913,
+"hp": 3997,
+"stats": [
+1127,
+324,
+856,
+620,
+20,
+100,
+439,
+219
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l262",
+"race": 2,
+"sex": 1,
+"level": 262,
+"exp": 548592763,
+"hp": 4008,
+"stats": [
+1130,
+325,
+859,
+622,
+20,
+100,
+441,
+220
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l263",
+"race": 2,
+"sex": 1,
+"level": 263,
+"exp": 558792120,
+"hp": 4019,
+"stats": [
+1133,
+326,
+862,
+624,
+20,
+100,
+443,
+221
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l264",
+"race": 2,
+"sex": 1,
+"level": 264,
+"exp": 569076984,
+"hp": 4030,
+"stats": [
+1136,
+327,
+865,
+626,
+20,
+100,
+445,
+222
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l265",
+"race": 2,
+"sex": 1,
+"level": 265,
+"exp": 579447355,
+"hp": 4041,
+"stats": [
+1139,
+328,
+868,
+628,
+20,
+100,
+447,
+223
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l266",
+"race": 2,
+"sex": 1,
+"level": 266,
+"exp": 589903233,
+"hp": 4052,
+"stats": [
+1142,
+329,
+871,
+630,
+20,
+100,
+449,
+224
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l267",
+"race": 2,
+"sex": 1,
+"level": 267,
+"exp": 600444618,
+"hp": 4063,
+"stats": [
+1145,
+330,
+874,
+632,
+20,
+100,
+451,
+225
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l268",
+"race": 2,
+"sex": 1,
+"level": 268,
+"exp": 611071510,
+"hp": 4074,
+"stats": [
+1148,
+331,
+877,
+634,
+20,
+100,
+453,
+226
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l269",
+"race": 2,
+"sex": 1,
+"level": 269,
+"exp": 621783909,
+"hp": 4085,
+"stats": [
+1151,
+332,
+880,
+636,
+20,
+100,
+455,
+227
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l270",
+"race": 2,
+"sex": 1,
+"level": 270,
+"exp": 632581815,
+"hp": 4096,
+"stats": [
+1154,
+333,
+883,
+638,
+20,
+100,
+457,
+228
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l271",
+"race": 2,
+"sex": 1,
+"level": 271,
+"exp": 643465228,
+"hp": 4107,
+"stats": [
+1157,
+334,
+886,
+640,
+20,
+100,
+459,
+229
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l272",
+"race": 2,
+"sex": 1,
+"level": 272,
+"exp": 654434148,
+"hp": 4118,
+"stats": [
+1160,
+335,
+889,
+642,
+20,
+100,
+461,
+230
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l273",
+"race": 2,
+"sex": 1,
+"level": 273,
+"exp": 665488575,
+"hp": 4129,
+"stats": [
+1163,
+336,
+892,
+644,
+20,
+100,
+463,
+231
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l274",
+"race": 2,
+"sex": 1,
+"level": 274,
+"exp": 676628509,
+"hp": 4140,
+"stats": [
+1166,
+337,
+895,
+646,
+20,
+100,
+465,
+232
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l275",
+"race": 2,
+"sex": 1,
+"level": 275,
+"exp": 687853950,
+"hp": 4151,
+"stats": [
+1169,
+338,
+898,
+648,
+20,
+100,
+467,
+233
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l276",
+"race": 2,
+"sex": 1,
+"level": 276,
+"exp": 699164898,
+"hp": 4162,
+"stats": [
+1172,
+339,
+901,
+650,
+20,
+100,
+469,
+234
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l277",
+"race": 2,
+"sex": 1,
+"level": 277,
+"exp": 710561353,
+"hp": 4173,
+"stats": [
+1175,
+340,
+904,
+652,
+20,
+100,
+471,
+235
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l278",
+"race": 2,
+"sex": 1,
+"level": 278,
+"exp": 722043315,
+"hp": 4184,
+"stats": [
+1178,
+341,
+907,
+654,
+20,
+100,
+473,
+236
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l279",
+"race": 2,
+"sex": 1,
+"level": 279,
+"exp": 733610784,
+"hp": 4195,
+"stats": [
+1181,
+342,
+910,
+656,
+20,
+100,
+475,
+237
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l280",
+"race": 2,
+"sex": 1,
+"level": 280,
+"exp": 745263760,
+"hp": 4206,
+"stats": [
+1184,
+343,
+913,
+658,
+20,
+100,
+477,
+238
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l281",
+"race": 2,
+"sex": 1,
+"level": 281,
+"exp": 757002243,
+"hp": 4217,
+"stats": [
+1187,
+344,
+916,
+660,
+20,
+100,
+479,
+239
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l282",
+"race": 2,
+"sex": 1,
+"level": 282,
+"exp": 768826233,
+"hp": 4228,
+"stats": [
+1190,
+345,
+919,
+662,
+20,
+100,
+481,
+240
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l283",
+"race": 2,
+"sex": 1,
+"level": 283,
+"exp": 780735730,
+"hp": 4239,
+"stats": [
+1193,
+346,
+922,
+664,
+20,
+100,
+483,
+241
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l284",
+"race": 2,
+"sex": 1,
+"level": 284,
+"exp": 792730734,
+"hp": 4250,
+"stats": [
+1196,
+347,
+925,
+666,
+20,
+100,
+485,
+242
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l285",
+"race": 2,
+"sex": 1,
+"level": 285,
+"exp": 804811245,
+"hp": 4261,
+"stats": [
+1199,
+348,
+928,
+668,
+20,
+100,
+487,
+243
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l286",
+"race": 2,
+"sex": 1,
+"level": 286,
+"exp": 816977263,
+"hp": 4272,
+"stats": [
+1202,
+349,
+931,
+670,
+20,
+100,
+489,
+244
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l287",
+"race": 2,
+"sex": 1,
+"level": 287,
+"exp": 829228788,
+"hp": 4283,
+"stats": [
+1205,
+350,
+934,
+672,
+20,
+100,
+491,
+245
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l288",
+"race": 2,
+"sex": 1,
+"level": 288,
+"exp": 841565820,
+"hp": 4294,
+"stats": [
+1208,
+351,
+937,
+674,
+20,
+100,
+493,
+246
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l289",
+"race": 2,
+"sex": 1,
+"level": 289,
+"exp": 853988359,
+"hp": 4305,
+"stats": [
+1211,
+352,
+940,
+676,
+20,
+100,
+495,
+247
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l290",
+"race": 2,
+"sex": 1,
+"level": 290,
+"exp": 866496405,
+"hp": 4316,
+"stats": [
+1214,
+353,
+943,
+678,
+20,
+100,
+497,
+248
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l291",
+"race": 2,
+"sex": 1,
+"level": 291,
+"exp": 879089958,
+"hp": 4327,
+"stats": [
+1217,
+354,
+946,
+680,
+20,
+100,
+499,
+249
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l292",
+"race": 2,
+"sex": 1,
+"level": 292,
+"exp": 891769018,
+"hp": 4338,
+"stats": [
+1220,
+355,
+949,
+682,
+20,
+100,
+501,
+250
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l293",
+"race": 2,
+"sex": 1,
+"level": 293,
+"exp": 904533585,
+"hp": 4349,
+"stats": [
+1223,
+356,
+952,
+684,
+20,
+100,
+503,
+251
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l294",
+"race": 2,
+"sex": 1,
+"level": 294,
+"exp": 917383659,
+"hp": 4360,
+"stats": [
+1226,
+357,
+955,
+686,
+20,
+100,
+505,
+252
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l295",
+"race": 2,
+"sex": 1,
+"level": 295,
+"exp": 930319240,
+"hp": 4371,
+"stats": [
+1229,
+358,
+958,
+688,
+20,
+100,
+507,
+253
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l296",
+"race": 2,
+"sex": 1,
+"level": 296,
+"exp": 943340328,
+"hp": 4382,
+"stats": [
+1232,
+359,
+961,
+690,
+20,
+100,
+509,
+254
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l297",
+"race": 2,
+"sex": 1,
+"level": 297,
+"exp": 956446923,
+"hp": 4393,
+"stats": [
+1235,
+360,
+964,
+692,
+20,
+100,
+511,
+255
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l298",
+"race": 2,
+"sex": 1,
+"level": 298,
+"exp": 969639025,
+"hp": 4404,
+"stats": [
+1238,
+361,
+967,
+694,
+20,
+100,
+513,
+256
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l299",
+"race": 2,
+"sex": 1,
+"level": 299,
+"exp": 982916634,
+"hp": 4415,
+"stats": [
+1241,
+362,
+970,
+696,
+20,
+100,
+515,
+257
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r2-s1-l300",
+"race": 2,
+"sex": 1,
+"level": 300,
+"exp": 996279750,
+"hp": 4426,
+"stats": [
+1244,
+363,
+973,
+698,
+20,
+100,
+517,
+258
+],
+"in_beta": false,
+"made": true
+},
+{
 "id": "r3-s0-l1",
 "race": 3,
 "sex": 0,
@@ -26643,6 +38644,2006 @@
 "in_beta": false
 },
 {
+"id": "r3-s0-l201",
+"race": 3,
+"sex": 0,
+"level": 201,
+"exp": 88125723,
+"hp": 3556,
+"stats": [
+1165,
+264,
+351,
+426,
+20,
+100,
+495,
+218
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l202",
+"race": 3,
+"sex": 0,
+"level": 202,
+"exp": 93109153,
+"hp": 3568,
+"stats": [
+1169,
+265,
+353,
+428,
+20,
+100,
+497,
+219
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l203",
+"race": 3,
+"sex": 0,
+"level": 203,
+"exp": 98178090,
+"hp": 3580,
+"stats": [
+1173,
+266,
+355,
+430,
+20,
+100,
+499,
+220
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l204",
+"race": 3,
+"sex": 0,
+"level": 204,
+"exp": 103332534,
+"hp": 3592,
+"stats": [
+1177,
+267,
+357,
+432,
+20,
+100,
+501,
+221
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l205",
+"race": 3,
+"sex": 0,
+"level": 205,
+"exp": 108572485,
+"hp": 3604,
+"stats": [
+1181,
+268,
+359,
+434,
+20,
+100,
+503,
+222
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l206",
+"race": 3,
+"sex": 0,
+"level": 206,
+"exp": 113897943,
+"hp": 3616,
+"stats": [
+1185,
+269,
+361,
+436,
+20,
+100,
+505,
+223
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l207",
+"race": 3,
+"sex": 0,
+"level": 207,
+"exp": 119308908,
+"hp": 3628,
+"stats": [
+1189,
+270,
+363,
+438,
+20,
+100,
+507,
+224
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l208",
+"race": 3,
+"sex": 0,
+"level": 208,
+"exp": 124805380,
+"hp": 3640,
+"stats": [
+1193,
+271,
+365,
+440,
+20,
+100,
+509,
+225
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l209",
+"race": 3,
+"sex": 0,
+"level": 209,
+"exp": 130387359,
+"hp": 3652,
+"stats": [
+1197,
+272,
+367,
+442,
+20,
+100,
+511,
+226
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l210",
+"race": 3,
+"sex": 0,
+"level": 210,
+"exp": 136054845,
+"hp": 3664,
+"stats": [
+1201,
+273,
+369,
+444,
+20,
+100,
+513,
+227
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l211",
+"race": 3,
+"sex": 0,
+"level": 211,
+"exp": 141807838,
+"hp": 3676,
+"stats": [
+1205,
+274,
+371,
+446,
+20,
+100,
+515,
+228
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l212",
+"race": 3,
+"sex": 0,
+"level": 212,
+"exp": 147646338,
+"hp": 3688,
+"stats": [
+1209,
+275,
+373,
+448,
+20,
+100,
+517,
+229
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l213",
+"race": 3,
+"sex": 0,
+"level": 213,
+"exp": 153570345,
+"hp": 3700,
+"stats": [
+1213,
+276,
+375,
+450,
+20,
+100,
+519,
+230
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l214",
+"race": 3,
+"sex": 0,
+"level": 214,
+"exp": 159579859,
+"hp": 3712,
+"stats": [
+1217,
+277,
+377,
+452,
+20,
+100,
+521,
+231
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l215",
+"race": 3,
+"sex": 0,
+"level": 215,
+"exp": 165674880,
+"hp": 3724,
+"stats": [
+1221,
+278,
+379,
+454,
+20,
+100,
+523,
+232
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l216",
+"race": 3,
+"sex": 0,
+"level": 216,
+"exp": 171855408,
+"hp": 3736,
+"stats": [
+1225,
+279,
+381,
+456,
+20,
+100,
+525,
+233
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l217",
+"race": 3,
+"sex": 0,
+"level": 217,
+"exp": 178121443,
+"hp": 3748,
+"stats": [
+1229,
+280,
+383,
+458,
+20,
+100,
+527,
+234
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l218",
+"race": 3,
+"sex": 0,
+"level": 218,
+"exp": 184472985,
+"hp": 3760,
+"stats": [
+1233,
+281,
+385,
+460,
+20,
+100,
+529,
+235
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l219",
+"race": 3,
+"sex": 0,
+"level": 219,
+"exp": 190910034,
+"hp": 3772,
+"stats": [
+1237,
+282,
+387,
+462,
+20,
+100,
+531,
+236
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l220",
+"race": 3,
+"sex": 0,
+"level": 220,
+"exp": 197432590,
+"hp": 3784,
+"stats": [
+1241,
+283,
+389,
+464,
+20,
+100,
+533,
+237
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l221",
+"race": 3,
+"sex": 0,
+"level": 221,
+"exp": 204040653,
+"hp": 3796,
+"stats": [
+1245,
+284,
+391,
+466,
+20,
+100,
+535,
+238
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l222",
+"race": 3,
+"sex": 0,
+"level": 222,
+"exp": 210734223,
+"hp": 3808,
+"stats": [
+1249,
+285,
+393,
+468,
+20,
+100,
+537,
+239
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l223",
+"race": 3,
+"sex": 0,
+"level": 223,
+"exp": 217513300,
+"hp": 3820,
+"stats": [
+1253,
+286,
+395,
+470,
+20,
+100,
+539,
+240
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l224",
+"race": 3,
+"sex": 0,
+"level": 224,
+"exp": 224377884,
+"hp": 3832,
+"stats": [
+1257,
+287,
+397,
+472,
+20,
+100,
+541,
+241
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l225",
+"race": 3,
+"sex": 0,
+"level": 225,
+"exp": 231327975,
+"hp": 3844,
+"stats": [
+1261,
+288,
+399,
+474,
+20,
+100,
+543,
+242
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l226",
+"race": 3,
+"sex": 0,
+"level": 226,
+"exp": 238363573,
+"hp": 3856,
+"stats": [
+1265,
+289,
+401,
+476,
+20,
+100,
+545,
+243
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l227",
+"race": 3,
+"sex": 0,
+"level": 227,
+"exp": 245484678,
+"hp": 3868,
+"stats": [
+1269,
+290,
+403,
+478,
+20,
+100,
+547,
+244
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l228",
+"race": 3,
+"sex": 0,
+"level": 228,
+"exp": 252691290,
+"hp": 3880,
+"stats": [
+1273,
+291,
+405,
+480,
+20,
+100,
+549,
+245
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l229",
+"race": 3,
+"sex": 0,
+"level": 229,
+"exp": 259983409,
+"hp": 3892,
+"stats": [
+1277,
+292,
+407,
+482,
+20,
+100,
+551,
+246
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l230",
+"race": 3,
+"sex": 0,
+"level": 230,
+"exp": 267361035,
+"hp": 3904,
+"stats": [
+1281,
+293,
+409,
+484,
+20,
+100,
+553,
+247
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l231",
+"race": 3,
+"sex": 0,
+"level": 231,
+"exp": 274824168,
+"hp": 3916,
+"stats": [
+1285,
+294,
+411,
+486,
+20,
+100,
+555,
+248
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l232",
+"race": 3,
+"sex": 0,
+"level": 232,
+"exp": 282372808,
+"hp": 3928,
+"stats": [
+1289,
+295,
+413,
+488,
+20,
+100,
+557,
+249
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l233",
+"race": 3,
+"sex": 0,
+"level": 233,
+"exp": 290006955,
+"hp": 3940,
+"stats": [
+1293,
+296,
+415,
+490,
+20,
+100,
+559,
+250
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l234",
+"race": 3,
+"sex": 0,
+"level": 234,
+"exp": 297726609,
+"hp": 3952,
+"stats": [
+1297,
+297,
+417,
+492,
+20,
+100,
+561,
+251
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l235",
+"race": 3,
+"sex": 0,
+"level": 235,
+"exp": 305531770,
+"hp": 3964,
+"stats": [
+1301,
+298,
+419,
+494,
+20,
+100,
+563,
+252
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l236",
+"race": 3,
+"sex": 0,
+"level": 236,
+"exp": 313422438,
+"hp": 3976,
+"stats": [
+1305,
+299,
+421,
+496,
+20,
+100,
+565,
+253
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l237",
+"race": 3,
+"sex": 0,
+"level": 237,
+"exp": 321398613,
+"hp": 3988,
+"stats": [
+1309,
+300,
+423,
+498,
+20,
+100,
+567,
+254
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l238",
+"race": 3,
+"sex": 0,
+"level": 238,
+"exp": 329460295,
+"hp": 4000,
+"stats": [
+1313,
+301,
+425,
+500,
+20,
+100,
+569,
+255
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l239",
+"race": 3,
+"sex": 0,
+"level": 239,
+"exp": 337607484,
+"hp": 4012,
+"stats": [
+1317,
+302,
+427,
+502,
+20,
+100,
+571,
+256
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l240",
+"race": 3,
+"sex": 0,
+"level": 240,
+"exp": 345840180,
+"hp": 4024,
+"stats": [
+1321,
+303,
+429,
+504,
+20,
+100,
+573,
+257
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l241",
+"race": 3,
+"sex": 0,
+"level": 241,
+"exp": 354158383,
+"hp": 4036,
+"stats": [
+1325,
+304,
+431,
+506,
+20,
+100,
+575,
+258
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l242",
+"race": 3,
+"sex": 0,
+"level": 242,
+"exp": 362562093,
+"hp": 4048,
+"stats": [
+1329,
+305,
+433,
+508,
+20,
+100,
+577,
+259
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l243",
+"race": 3,
+"sex": 0,
+"level": 243,
+"exp": 371051310,
+"hp": 4060,
+"stats": [
+1333,
+306,
+435,
+510,
+20,
+100,
+579,
+260
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l244",
+"race": 3,
+"sex": 0,
+"level": 244,
+"exp": 379626034,
+"hp": 4072,
+"stats": [
+1337,
+307,
+437,
+512,
+20,
+100,
+581,
+261
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l245",
+"race": 3,
+"sex": 0,
+"level": 245,
+"exp": 388286265,
+"hp": 4084,
+"stats": [
+1341,
+308,
+439,
+514,
+20,
+100,
+583,
+262
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l246",
+"race": 3,
+"sex": 0,
+"level": 246,
+"exp": 397032003,
+"hp": 4096,
+"stats": [
+1345,
+309,
+441,
+516,
+20,
+100,
+585,
+263
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l247",
+"race": 3,
+"sex": 0,
+"level": 247,
+"exp": 405863248,
+"hp": 4108,
+"stats": [
+1349,
+310,
+443,
+518,
+20,
+100,
+587,
+264
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l248",
+"race": 3,
+"sex": 0,
+"level": 248,
+"exp": 414780000,
+"hp": 4120,
+"stats": [
+1353,
+311,
+445,
+520,
+20,
+100,
+589,
+265
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l249",
+"race": 3,
+"sex": 0,
+"level": 249,
+"exp": 423782259,
+"hp": 4132,
+"stats": [
+1357,
+312,
+447,
+522,
+20,
+100,
+591,
+266
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l250",
+"race": 3,
+"sex": 0,
+"level": 250,
+"exp": 432870025,
+"hp": 4144,
+"stats": [
+1361,
+313,
+449,
+524,
+20,
+100,
+593,
+267
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l251",
+"race": 3,
+"sex": 0,
+"level": 251,
+"exp": 442043298,
+"hp": 4156,
+"stats": [
+1365,
+314,
+451,
+526,
+20,
+100,
+595,
+268
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l252",
+"race": 3,
+"sex": 0,
+"level": 252,
+"exp": 451302078,
+"hp": 4168,
+"stats": [
+1369,
+315,
+453,
+528,
+20,
+100,
+597,
+269
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l253",
+"race": 3,
+"sex": 0,
+"level": 253,
+"exp": 460646365,
+"hp": 4180,
+"stats": [
+1373,
+316,
+455,
+530,
+20,
+100,
+599,
+270
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l254",
+"race": 3,
+"sex": 0,
+"level": 254,
+"exp": 470076159,
+"hp": 4192,
+"stats": [
+1377,
+317,
+457,
+532,
+20,
+100,
+601,
+271
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l255",
+"race": 3,
+"sex": 0,
+"level": 255,
+"exp": 479591460,
+"hp": 4204,
+"stats": [
+1381,
+318,
+459,
+534,
+20,
+100,
+603,
+272
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l256",
+"race": 3,
+"sex": 0,
+"level": 256,
+"exp": 489192268,
+"hp": 4216,
+"stats": [
+1385,
+319,
+461,
+536,
+20,
+100,
+605,
+273
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l257",
+"race": 3,
+"sex": 0,
+"level": 257,
+"exp": 498878583,
+"hp": 4228,
+"stats": [
+1389,
+320,
+463,
+538,
+20,
+100,
+607,
+274
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l258",
+"race": 3,
+"sex": 0,
+"level": 258,
+"exp": 508650405,
+"hp": 4240,
+"stats": [
+1393,
+321,
+465,
+540,
+20,
+100,
+609,
+275
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l259",
+"race": 3,
+"sex": 0,
+"level": 259,
+"exp": 518507734,
+"hp": 4252,
+"stats": [
+1397,
+322,
+467,
+542,
+20,
+100,
+611,
+276
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l260",
+"race": 3,
+"sex": 0,
+"level": 260,
+"exp": 528450570,
+"hp": 4264,
+"stats": [
+1401,
+323,
+469,
+544,
+20,
+100,
+613,
+277
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l261",
+"race": 3,
+"sex": 0,
+"level": 261,
+"exp": 538478913,
+"hp": 4276,
+"stats": [
+1405,
+324,
+471,
+546,
+20,
+100,
+615,
+278
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l262",
+"race": 3,
+"sex": 0,
+"level": 262,
+"exp": 548592763,
+"hp": 4288,
+"stats": [
+1409,
+325,
+473,
+548,
+20,
+100,
+617,
+279
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l263",
+"race": 3,
+"sex": 0,
+"level": 263,
+"exp": 558792120,
+"hp": 4300,
+"stats": [
+1413,
+326,
+475,
+550,
+20,
+100,
+619,
+280
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l264",
+"race": 3,
+"sex": 0,
+"level": 264,
+"exp": 569076984,
+"hp": 4312,
+"stats": [
+1417,
+327,
+477,
+552,
+20,
+100,
+621,
+281
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l265",
+"race": 3,
+"sex": 0,
+"level": 265,
+"exp": 579447355,
+"hp": 4324,
+"stats": [
+1421,
+328,
+479,
+554,
+20,
+100,
+623,
+282
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l266",
+"race": 3,
+"sex": 0,
+"level": 266,
+"exp": 589903233,
+"hp": 4336,
+"stats": [
+1425,
+329,
+481,
+556,
+20,
+100,
+625,
+283
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l267",
+"race": 3,
+"sex": 0,
+"level": 267,
+"exp": 600444618,
+"hp": 4348,
+"stats": [
+1429,
+330,
+483,
+558,
+20,
+100,
+627,
+284
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l268",
+"race": 3,
+"sex": 0,
+"level": 268,
+"exp": 611071510,
+"hp": 4360,
+"stats": [
+1433,
+331,
+485,
+560,
+20,
+100,
+629,
+285
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l269",
+"race": 3,
+"sex": 0,
+"level": 269,
+"exp": 621783909,
+"hp": 4372,
+"stats": [
+1437,
+332,
+487,
+562,
+20,
+100,
+631,
+286
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l270",
+"race": 3,
+"sex": 0,
+"level": 270,
+"exp": 632581815,
+"hp": 4384,
+"stats": [
+1441,
+333,
+489,
+564,
+20,
+100,
+633,
+287
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l271",
+"race": 3,
+"sex": 0,
+"level": 271,
+"exp": 643465228,
+"hp": 4396,
+"stats": [
+1445,
+334,
+491,
+566,
+20,
+100,
+635,
+288
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l272",
+"race": 3,
+"sex": 0,
+"level": 272,
+"exp": 654434148,
+"hp": 4408,
+"stats": [
+1449,
+335,
+493,
+568,
+20,
+100,
+637,
+289
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l273",
+"race": 3,
+"sex": 0,
+"level": 273,
+"exp": 665488575,
+"hp": 4420,
+"stats": [
+1453,
+336,
+495,
+570,
+20,
+100,
+639,
+290
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l274",
+"race": 3,
+"sex": 0,
+"level": 274,
+"exp": 676628509,
+"hp": 4432,
+"stats": [
+1457,
+337,
+497,
+572,
+20,
+100,
+641,
+291
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l275",
+"race": 3,
+"sex": 0,
+"level": 275,
+"exp": 687853950,
+"hp": 4444,
+"stats": [
+1461,
+338,
+499,
+574,
+20,
+100,
+643,
+292
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l276",
+"race": 3,
+"sex": 0,
+"level": 276,
+"exp": 699164898,
+"hp": 4456,
+"stats": [
+1465,
+339,
+501,
+576,
+20,
+100,
+645,
+293
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l277",
+"race": 3,
+"sex": 0,
+"level": 277,
+"exp": 710561353,
+"hp": 4468,
+"stats": [
+1469,
+340,
+503,
+578,
+20,
+100,
+647,
+294
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l278",
+"race": 3,
+"sex": 0,
+"level": 278,
+"exp": 722043315,
+"hp": 4480,
+"stats": [
+1473,
+341,
+505,
+580,
+20,
+100,
+649,
+295
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l279",
+"race": 3,
+"sex": 0,
+"level": 279,
+"exp": 733610784,
+"hp": 4492,
+"stats": [
+1477,
+342,
+507,
+582,
+20,
+100,
+651,
+296
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l280",
+"race": 3,
+"sex": 0,
+"level": 280,
+"exp": 745263760,
+"hp": 4504,
+"stats": [
+1481,
+343,
+509,
+584,
+20,
+100,
+653,
+297
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l281",
+"race": 3,
+"sex": 0,
+"level": 281,
+"exp": 757002243,
+"hp": 4516,
+"stats": [
+1485,
+344,
+511,
+586,
+20,
+100,
+655,
+298
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l282",
+"race": 3,
+"sex": 0,
+"level": 282,
+"exp": 768826233,
+"hp": 4528,
+"stats": [
+1489,
+345,
+513,
+588,
+20,
+100,
+657,
+299
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l283",
+"race": 3,
+"sex": 0,
+"level": 283,
+"exp": 780735730,
+"hp": 4540,
+"stats": [
+1493,
+346,
+515,
+590,
+20,
+100,
+659,
+300
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l284",
+"race": 3,
+"sex": 0,
+"level": 284,
+"exp": 792730734,
+"hp": 4552,
+"stats": [
+1497,
+347,
+517,
+592,
+20,
+100,
+661,
+301
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l285",
+"race": 3,
+"sex": 0,
+"level": 285,
+"exp": 804811245,
+"hp": 4564,
+"stats": [
+1501,
+348,
+519,
+594,
+20,
+100,
+663,
+302
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l286",
+"race": 3,
+"sex": 0,
+"level": 286,
+"exp": 816977263,
+"hp": 4576,
+"stats": [
+1505,
+349,
+521,
+596,
+20,
+100,
+665,
+303
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l287",
+"race": 3,
+"sex": 0,
+"level": 287,
+"exp": 829228788,
+"hp": 4588,
+"stats": [
+1509,
+350,
+523,
+598,
+20,
+100,
+667,
+304
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l288",
+"race": 3,
+"sex": 0,
+"level": 288,
+"exp": 841565820,
+"hp": 4600,
+"stats": [
+1513,
+351,
+525,
+600,
+20,
+100,
+669,
+305
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l289",
+"race": 3,
+"sex": 0,
+"level": 289,
+"exp": 853988359,
+"hp": 4612,
+"stats": [
+1517,
+352,
+527,
+602,
+20,
+100,
+671,
+306
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l290",
+"race": 3,
+"sex": 0,
+"level": 290,
+"exp": 866496405,
+"hp": 4624,
+"stats": [
+1521,
+353,
+529,
+604,
+20,
+100,
+673,
+307
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l291",
+"race": 3,
+"sex": 0,
+"level": 291,
+"exp": 879089958,
+"hp": 4636,
+"stats": [
+1525,
+354,
+531,
+606,
+20,
+100,
+675,
+308
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l292",
+"race": 3,
+"sex": 0,
+"level": 292,
+"exp": 891769018,
+"hp": 4648,
+"stats": [
+1529,
+355,
+533,
+608,
+20,
+100,
+677,
+309
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l293",
+"race": 3,
+"sex": 0,
+"level": 293,
+"exp": 904533585,
+"hp": 4660,
+"stats": [
+1533,
+356,
+535,
+610,
+20,
+100,
+679,
+310
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l294",
+"race": 3,
+"sex": 0,
+"level": 294,
+"exp": 917383659,
+"hp": 4672,
+"stats": [
+1537,
+357,
+537,
+612,
+20,
+100,
+681,
+311
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l295",
+"race": 3,
+"sex": 0,
+"level": 295,
+"exp": 930319240,
+"hp": 4684,
+"stats": [
+1541,
+358,
+539,
+614,
+20,
+100,
+683,
+312
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l296",
+"race": 3,
+"sex": 0,
+"level": 296,
+"exp": 943340328,
+"hp": 4696,
+"stats": [
+1545,
+359,
+541,
+616,
+20,
+100,
+685,
+313
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l297",
+"race": 3,
+"sex": 0,
+"level": 297,
+"exp": 956446923,
+"hp": 4708,
+"stats": [
+1549,
+360,
+543,
+618,
+20,
+100,
+687,
+314
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l298",
+"race": 3,
+"sex": 0,
+"level": 298,
+"exp": 969639025,
+"hp": 4720,
+"stats": [
+1553,
+361,
+545,
+620,
+20,
+100,
+689,
+315
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l299",
+"race": 3,
+"sex": 0,
+"level": 299,
+"exp": 982916634,
+"hp": 4732,
+"stats": [
+1557,
+362,
+547,
+622,
+20,
+100,
+691,
+316
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s0-l300",
+"race": 3,
+"sex": 0,
+"level": 300,
+"exp": 996279750,
+"hp": 4744,
+"stats": [
+1561,
+363,
+549,
+624,
+20,
+100,
+693,
+317
+],
+"in_beta": false,
+"made": true
+},
+{
 "id": "r3-s1-l1",
 "race": 3,
 "sex": 1,
@@ -30441,6 +44442,2006 @@
 217
 ],
 "in_beta": false
+},
+{
+"id": "r3-s1-l201",
+"race": 3,
+"sex": 1,
+"level": 201,
+"exp": 88125723,
+"hp": 3556,
+"stats": [
+1165,
+264,
+351,
+426,
+20,
+100,
+495,
+218
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l202",
+"race": 3,
+"sex": 1,
+"level": 202,
+"exp": 93109153,
+"hp": 3568,
+"stats": [
+1169,
+265,
+353,
+428,
+20,
+100,
+497,
+219
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l203",
+"race": 3,
+"sex": 1,
+"level": 203,
+"exp": 98178090,
+"hp": 3580,
+"stats": [
+1173,
+266,
+355,
+430,
+20,
+100,
+499,
+220
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l204",
+"race": 3,
+"sex": 1,
+"level": 204,
+"exp": 103332534,
+"hp": 3592,
+"stats": [
+1177,
+267,
+357,
+432,
+20,
+100,
+501,
+221
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l205",
+"race": 3,
+"sex": 1,
+"level": 205,
+"exp": 108572485,
+"hp": 3604,
+"stats": [
+1181,
+268,
+359,
+434,
+20,
+100,
+503,
+222
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l206",
+"race": 3,
+"sex": 1,
+"level": 206,
+"exp": 113897943,
+"hp": 3616,
+"stats": [
+1185,
+269,
+361,
+436,
+20,
+100,
+505,
+223
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l207",
+"race": 3,
+"sex": 1,
+"level": 207,
+"exp": 119308908,
+"hp": 3628,
+"stats": [
+1189,
+270,
+363,
+438,
+20,
+100,
+507,
+224
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l208",
+"race": 3,
+"sex": 1,
+"level": 208,
+"exp": 124805380,
+"hp": 3640,
+"stats": [
+1193,
+271,
+365,
+440,
+20,
+100,
+509,
+225
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l209",
+"race": 3,
+"sex": 1,
+"level": 209,
+"exp": 130387359,
+"hp": 3652,
+"stats": [
+1197,
+272,
+367,
+442,
+20,
+100,
+511,
+226
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l210",
+"race": 3,
+"sex": 1,
+"level": 210,
+"exp": 136054845,
+"hp": 3664,
+"stats": [
+1201,
+273,
+369,
+444,
+20,
+100,
+513,
+227
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l211",
+"race": 3,
+"sex": 1,
+"level": 211,
+"exp": 141807838,
+"hp": 3676,
+"stats": [
+1205,
+274,
+371,
+446,
+20,
+100,
+515,
+228
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l212",
+"race": 3,
+"sex": 1,
+"level": 212,
+"exp": 147646338,
+"hp": 3688,
+"stats": [
+1209,
+275,
+373,
+448,
+20,
+100,
+517,
+229
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l213",
+"race": 3,
+"sex": 1,
+"level": 213,
+"exp": 153570345,
+"hp": 3700,
+"stats": [
+1213,
+276,
+375,
+450,
+20,
+100,
+519,
+230
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l214",
+"race": 3,
+"sex": 1,
+"level": 214,
+"exp": 159579859,
+"hp": 3712,
+"stats": [
+1217,
+277,
+377,
+452,
+20,
+100,
+521,
+231
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l215",
+"race": 3,
+"sex": 1,
+"level": 215,
+"exp": 165674880,
+"hp": 3724,
+"stats": [
+1221,
+278,
+379,
+454,
+20,
+100,
+523,
+232
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l216",
+"race": 3,
+"sex": 1,
+"level": 216,
+"exp": 171855408,
+"hp": 3736,
+"stats": [
+1225,
+279,
+381,
+456,
+20,
+100,
+525,
+233
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l217",
+"race": 3,
+"sex": 1,
+"level": 217,
+"exp": 178121443,
+"hp": 3748,
+"stats": [
+1229,
+280,
+383,
+458,
+20,
+100,
+527,
+234
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l218",
+"race": 3,
+"sex": 1,
+"level": 218,
+"exp": 184472985,
+"hp": 3760,
+"stats": [
+1233,
+281,
+385,
+460,
+20,
+100,
+529,
+235
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l219",
+"race": 3,
+"sex": 1,
+"level": 219,
+"exp": 190910034,
+"hp": 3772,
+"stats": [
+1237,
+282,
+387,
+462,
+20,
+100,
+531,
+236
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l220",
+"race": 3,
+"sex": 1,
+"level": 220,
+"exp": 197432590,
+"hp": 3784,
+"stats": [
+1241,
+283,
+389,
+464,
+20,
+100,
+533,
+237
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l221",
+"race": 3,
+"sex": 1,
+"level": 221,
+"exp": 204040653,
+"hp": 3796,
+"stats": [
+1245,
+284,
+391,
+466,
+20,
+100,
+535,
+238
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l222",
+"race": 3,
+"sex": 1,
+"level": 222,
+"exp": 210734223,
+"hp": 3808,
+"stats": [
+1249,
+285,
+393,
+468,
+20,
+100,
+537,
+239
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l223",
+"race": 3,
+"sex": 1,
+"level": 223,
+"exp": 217513300,
+"hp": 3820,
+"stats": [
+1253,
+286,
+395,
+470,
+20,
+100,
+539,
+240
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l224",
+"race": 3,
+"sex": 1,
+"level": 224,
+"exp": 224377884,
+"hp": 3832,
+"stats": [
+1257,
+287,
+397,
+472,
+20,
+100,
+541,
+241
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l225",
+"race": 3,
+"sex": 1,
+"level": 225,
+"exp": 231327975,
+"hp": 3844,
+"stats": [
+1261,
+288,
+399,
+474,
+20,
+100,
+543,
+242
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l226",
+"race": 3,
+"sex": 1,
+"level": 226,
+"exp": 238363573,
+"hp": 3856,
+"stats": [
+1265,
+289,
+401,
+476,
+20,
+100,
+545,
+243
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l227",
+"race": 3,
+"sex": 1,
+"level": 227,
+"exp": 245484678,
+"hp": 3868,
+"stats": [
+1269,
+290,
+403,
+478,
+20,
+100,
+547,
+244
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l228",
+"race": 3,
+"sex": 1,
+"level": 228,
+"exp": 252691290,
+"hp": 3880,
+"stats": [
+1273,
+291,
+405,
+480,
+20,
+100,
+549,
+245
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l229",
+"race": 3,
+"sex": 1,
+"level": 229,
+"exp": 259983409,
+"hp": 3892,
+"stats": [
+1277,
+292,
+407,
+482,
+20,
+100,
+551,
+246
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l230",
+"race": 3,
+"sex": 1,
+"level": 230,
+"exp": 267361035,
+"hp": 3904,
+"stats": [
+1281,
+293,
+409,
+484,
+20,
+100,
+553,
+247
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l231",
+"race": 3,
+"sex": 1,
+"level": 231,
+"exp": 274824168,
+"hp": 3916,
+"stats": [
+1285,
+294,
+411,
+486,
+20,
+100,
+555,
+248
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l232",
+"race": 3,
+"sex": 1,
+"level": 232,
+"exp": 282372808,
+"hp": 3928,
+"stats": [
+1289,
+295,
+413,
+488,
+20,
+100,
+557,
+249
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l233",
+"race": 3,
+"sex": 1,
+"level": 233,
+"exp": 290006955,
+"hp": 3940,
+"stats": [
+1293,
+296,
+415,
+490,
+20,
+100,
+559,
+250
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l234",
+"race": 3,
+"sex": 1,
+"level": 234,
+"exp": 297726609,
+"hp": 3952,
+"stats": [
+1297,
+297,
+417,
+492,
+20,
+100,
+561,
+251
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l235",
+"race": 3,
+"sex": 1,
+"level": 235,
+"exp": 305531770,
+"hp": 3964,
+"stats": [
+1301,
+298,
+419,
+494,
+20,
+100,
+563,
+252
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l236",
+"race": 3,
+"sex": 1,
+"level": 236,
+"exp": 313422438,
+"hp": 3976,
+"stats": [
+1305,
+299,
+421,
+496,
+20,
+100,
+565,
+253
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l237",
+"race": 3,
+"sex": 1,
+"level": 237,
+"exp": 321398613,
+"hp": 3988,
+"stats": [
+1309,
+300,
+423,
+498,
+20,
+100,
+567,
+254
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l238",
+"race": 3,
+"sex": 1,
+"level": 238,
+"exp": 329460295,
+"hp": 4000,
+"stats": [
+1313,
+301,
+425,
+500,
+20,
+100,
+569,
+255
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l239",
+"race": 3,
+"sex": 1,
+"level": 239,
+"exp": 337607484,
+"hp": 4012,
+"stats": [
+1317,
+302,
+427,
+502,
+20,
+100,
+571,
+256
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l240",
+"race": 3,
+"sex": 1,
+"level": 240,
+"exp": 345840180,
+"hp": 4024,
+"stats": [
+1321,
+303,
+429,
+504,
+20,
+100,
+573,
+257
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l241",
+"race": 3,
+"sex": 1,
+"level": 241,
+"exp": 354158383,
+"hp": 4036,
+"stats": [
+1325,
+304,
+431,
+506,
+20,
+100,
+575,
+258
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l242",
+"race": 3,
+"sex": 1,
+"level": 242,
+"exp": 362562093,
+"hp": 4048,
+"stats": [
+1329,
+305,
+433,
+508,
+20,
+100,
+577,
+259
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l243",
+"race": 3,
+"sex": 1,
+"level": 243,
+"exp": 371051310,
+"hp": 4060,
+"stats": [
+1333,
+306,
+435,
+510,
+20,
+100,
+579,
+260
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l244",
+"race": 3,
+"sex": 1,
+"level": 244,
+"exp": 379626034,
+"hp": 4072,
+"stats": [
+1337,
+307,
+437,
+512,
+20,
+100,
+581,
+261
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l245",
+"race": 3,
+"sex": 1,
+"level": 245,
+"exp": 388286265,
+"hp": 4084,
+"stats": [
+1341,
+308,
+439,
+514,
+20,
+100,
+583,
+262
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l246",
+"race": 3,
+"sex": 1,
+"level": 246,
+"exp": 397032003,
+"hp": 4096,
+"stats": [
+1345,
+309,
+441,
+516,
+20,
+100,
+585,
+263
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l247",
+"race": 3,
+"sex": 1,
+"level": 247,
+"exp": 405863248,
+"hp": 4108,
+"stats": [
+1349,
+310,
+443,
+518,
+20,
+100,
+587,
+264
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l248",
+"race": 3,
+"sex": 1,
+"level": 248,
+"exp": 414780000,
+"hp": 4120,
+"stats": [
+1353,
+311,
+445,
+520,
+20,
+100,
+589,
+265
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l249",
+"race": 3,
+"sex": 1,
+"level": 249,
+"exp": 423782259,
+"hp": 4132,
+"stats": [
+1357,
+312,
+447,
+522,
+20,
+100,
+591,
+266
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l250",
+"race": 3,
+"sex": 1,
+"level": 250,
+"exp": 432870025,
+"hp": 4144,
+"stats": [
+1361,
+313,
+449,
+524,
+20,
+100,
+593,
+267
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l251",
+"race": 3,
+"sex": 1,
+"level": 251,
+"exp": 442043298,
+"hp": 4156,
+"stats": [
+1365,
+314,
+451,
+526,
+20,
+100,
+595,
+268
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l252",
+"race": 3,
+"sex": 1,
+"level": 252,
+"exp": 451302078,
+"hp": 4168,
+"stats": [
+1369,
+315,
+453,
+528,
+20,
+100,
+597,
+269
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l253",
+"race": 3,
+"sex": 1,
+"level": 253,
+"exp": 460646365,
+"hp": 4180,
+"stats": [
+1373,
+316,
+455,
+530,
+20,
+100,
+599,
+270
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l254",
+"race": 3,
+"sex": 1,
+"level": 254,
+"exp": 470076159,
+"hp": 4192,
+"stats": [
+1377,
+317,
+457,
+532,
+20,
+100,
+601,
+271
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l255",
+"race": 3,
+"sex": 1,
+"level": 255,
+"exp": 479591460,
+"hp": 4204,
+"stats": [
+1381,
+318,
+459,
+534,
+20,
+100,
+603,
+272
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l256",
+"race": 3,
+"sex": 1,
+"level": 256,
+"exp": 489192268,
+"hp": 4216,
+"stats": [
+1385,
+319,
+461,
+536,
+20,
+100,
+605,
+273
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l257",
+"race": 3,
+"sex": 1,
+"level": 257,
+"exp": 498878583,
+"hp": 4228,
+"stats": [
+1389,
+320,
+463,
+538,
+20,
+100,
+607,
+274
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l258",
+"race": 3,
+"sex": 1,
+"level": 258,
+"exp": 508650405,
+"hp": 4240,
+"stats": [
+1393,
+321,
+465,
+540,
+20,
+100,
+609,
+275
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l259",
+"race": 3,
+"sex": 1,
+"level": 259,
+"exp": 518507734,
+"hp": 4252,
+"stats": [
+1397,
+322,
+467,
+542,
+20,
+100,
+611,
+276
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l260",
+"race": 3,
+"sex": 1,
+"level": 260,
+"exp": 528450570,
+"hp": 4264,
+"stats": [
+1401,
+323,
+469,
+544,
+20,
+100,
+613,
+277
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l261",
+"race": 3,
+"sex": 1,
+"level": 261,
+"exp": 538478913,
+"hp": 4276,
+"stats": [
+1405,
+324,
+471,
+546,
+20,
+100,
+615,
+278
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l262",
+"race": 3,
+"sex": 1,
+"level": 262,
+"exp": 548592763,
+"hp": 4288,
+"stats": [
+1409,
+325,
+473,
+548,
+20,
+100,
+617,
+279
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l263",
+"race": 3,
+"sex": 1,
+"level": 263,
+"exp": 558792120,
+"hp": 4300,
+"stats": [
+1413,
+326,
+475,
+550,
+20,
+100,
+619,
+280
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l264",
+"race": 3,
+"sex": 1,
+"level": 264,
+"exp": 569076984,
+"hp": 4312,
+"stats": [
+1417,
+327,
+477,
+552,
+20,
+100,
+621,
+281
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l265",
+"race": 3,
+"sex": 1,
+"level": 265,
+"exp": 579447355,
+"hp": 4324,
+"stats": [
+1421,
+328,
+479,
+554,
+20,
+100,
+623,
+282
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l266",
+"race": 3,
+"sex": 1,
+"level": 266,
+"exp": 589903233,
+"hp": 4336,
+"stats": [
+1425,
+329,
+481,
+556,
+20,
+100,
+625,
+283
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l267",
+"race": 3,
+"sex": 1,
+"level": 267,
+"exp": 600444618,
+"hp": 4348,
+"stats": [
+1429,
+330,
+483,
+558,
+20,
+100,
+627,
+284
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l268",
+"race": 3,
+"sex": 1,
+"level": 268,
+"exp": 611071510,
+"hp": 4360,
+"stats": [
+1433,
+331,
+485,
+560,
+20,
+100,
+629,
+285
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l269",
+"race": 3,
+"sex": 1,
+"level": 269,
+"exp": 621783909,
+"hp": 4372,
+"stats": [
+1437,
+332,
+487,
+562,
+20,
+100,
+631,
+286
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l270",
+"race": 3,
+"sex": 1,
+"level": 270,
+"exp": 632581815,
+"hp": 4384,
+"stats": [
+1441,
+333,
+489,
+564,
+20,
+100,
+633,
+287
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l271",
+"race": 3,
+"sex": 1,
+"level": 271,
+"exp": 643465228,
+"hp": 4396,
+"stats": [
+1445,
+334,
+491,
+566,
+20,
+100,
+635,
+288
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l272",
+"race": 3,
+"sex": 1,
+"level": 272,
+"exp": 654434148,
+"hp": 4408,
+"stats": [
+1449,
+335,
+493,
+568,
+20,
+100,
+637,
+289
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l273",
+"race": 3,
+"sex": 1,
+"level": 273,
+"exp": 665488575,
+"hp": 4420,
+"stats": [
+1453,
+336,
+495,
+570,
+20,
+100,
+639,
+290
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l274",
+"race": 3,
+"sex": 1,
+"level": 274,
+"exp": 676628509,
+"hp": 4432,
+"stats": [
+1457,
+337,
+497,
+572,
+20,
+100,
+641,
+291
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l275",
+"race": 3,
+"sex": 1,
+"level": 275,
+"exp": 687853950,
+"hp": 4444,
+"stats": [
+1461,
+338,
+499,
+574,
+20,
+100,
+643,
+292
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l276",
+"race": 3,
+"sex": 1,
+"level": 276,
+"exp": 699164898,
+"hp": 4456,
+"stats": [
+1465,
+339,
+501,
+576,
+20,
+100,
+645,
+293
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l277",
+"race": 3,
+"sex": 1,
+"level": 277,
+"exp": 710561353,
+"hp": 4468,
+"stats": [
+1469,
+340,
+503,
+578,
+20,
+100,
+647,
+294
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l278",
+"race": 3,
+"sex": 1,
+"level": 278,
+"exp": 722043315,
+"hp": 4480,
+"stats": [
+1473,
+341,
+505,
+580,
+20,
+100,
+649,
+295
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l279",
+"race": 3,
+"sex": 1,
+"level": 279,
+"exp": 733610784,
+"hp": 4492,
+"stats": [
+1477,
+342,
+507,
+582,
+20,
+100,
+651,
+296
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l280",
+"race": 3,
+"sex": 1,
+"level": 280,
+"exp": 745263760,
+"hp": 4504,
+"stats": [
+1481,
+343,
+509,
+584,
+20,
+100,
+653,
+297
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l281",
+"race": 3,
+"sex": 1,
+"level": 281,
+"exp": 757002243,
+"hp": 4516,
+"stats": [
+1485,
+344,
+511,
+586,
+20,
+100,
+655,
+298
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l282",
+"race": 3,
+"sex": 1,
+"level": 282,
+"exp": 768826233,
+"hp": 4528,
+"stats": [
+1489,
+345,
+513,
+588,
+20,
+100,
+657,
+299
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l283",
+"race": 3,
+"sex": 1,
+"level": 283,
+"exp": 780735730,
+"hp": 4540,
+"stats": [
+1493,
+346,
+515,
+590,
+20,
+100,
+659,
+300
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l284",
+"race": 3,
+"sex": 1,
+"level": 284,
+"exp": 792730734,
+"hp": 4552,
+"stats": [
+1497,
+347,
+517,
+592,
+20,
+100,
+661,
+301
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l285",
+"race": 3,
+"sex": 1,
+"level": 285,
+"exp": 804811245,
+"hp": 4564,
+"stats": [
+1501,
+348,
+519,
+594,
+20,
+100,
+663,
+302
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l286",
+"race": 3,
+"sex": 1,
+"level": 286,
+"exp": 816977263,
+"hp": 4576,
+"stats": [
+1505,
+349,
+521,
+596,
+20,
+100,
+665,
+303
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l287",
+"race": 3,
+"sex": 1,
+"level": 287,
+"exp": 829228788,
+"hp": 4588,
+"stats": [
+1509,
+350,
+523,
+598,
+20,
+100,
+667,
+304
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l288",
+"race": 3,
+"sex": 1,
+"level": 288,
+"exp": 841565820,
+"hp": 4600,
+"stats": [
+1513,
+351,
+525,
+600,
+20,
+100,
+669,
+305
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l289",
+"race": 3,
+"sex": 1,
+"level": 289,
+"exp": 853988359,
+"hp": 4612,
+"stats": [
+1517,
+352,
+527,
+602,
+20,
+100,
+671,
+306
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l290",
+"race": 3,
+"sex": 1,
+"level": 290,
+"exp": 866496405,
+"hp": 4624,
+"stats": [
+1521,
+353,
+529,
+604,
+20,
+100,
+673,
+307
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l291",
+"race": 3,
+"sex": 1,
+"level": 291,
+"exp": 879089958,
+"hp": 4636,
+"stats": [
+1525,
+354,
+531,
+606,
+20,
+100,
+675,
+308
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l292",
+"race": 3,
+"sex": 1,
+"level": 292,
+"exp": 891769018,
+"hp": 4648,
+"stats": [
+1529,
+355,
+533,
+608,
+20,
+100,
+677,
+309
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l293",
+"race": 3,
+"sex": 1,
+"level": 293,
+"exp": 904533585,
+"hp": 4660,
+"stats": [
+1533,
+356,
+535,
+610,
+20,
+100,
+679,
+310
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l294",
+"race": 3,
+"sex": 1,
+"level": 294,
+"exp": 917383659,
+"hp": 4672,
+"stats": [
+1537,
+357,
+537,
+612,
+20,
+100,
+681,
+311
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l295",
+"race": 3,
+"sex": 1,
+"level": 295,
+"exp": 930319240,
+"hp": 4684,
+"stats": [
+1541,
+358,
+539,
+614,
+20,
+100,
+683,
+312
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l296",
+"race": 3,
+"sex": 1,
+"level": 296,
+"exp": 943340328,
+"hp": 4696,
+"stats": [
+1545,
+359,
+541,
+616,
+20,
+100,
+685,
+313
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l297",
+"race": 3,
+"sex": 1,
+"level": 297,
+"exp": 956446923,
+"hp": 4708,
+"stats": [
+1549,
+360,
+543,
+618,
+20,
+100,
+687,
+314
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l298",
+"race": 3,
+"sex": 1,
+"level": 298,
+"exp": 969639025,
+"hp": 4720,
+"stats": [
+1553,
+361,
+545,
+620,
+20,
+100,
+689,
+315
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l299",
+"race": 3,
+"sex": 1,
+"level": 299,
+"exp": 982916634,
+"hp": 4732,
+"stats": [
+1557,
+362,
+547,
+622,
+20,
+100,
+691,
+316
+],
+"in_beta": false,
+"made": true
+},
+{
+"id": "r3-s1-l300",
+"race": 3,
+"sex": 1,
+"level": 300,
+"exp": 996279750,
+"hp": 4744,
+"stats": [
+1561,
+363,
+549,
+624,
+20,
+100,
+693,
+317
+],
+"in_beta": false,
+"made": true
 }
 ]
 }

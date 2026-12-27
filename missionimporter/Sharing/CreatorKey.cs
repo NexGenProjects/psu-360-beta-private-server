@@ -22,11 +22,26 @@ namespace MissionImporter.Sharing
         public static CngKey For(XeniaProfile p)
         {
             if (p == null) throw new InvalidOperationException(Trust.NoProfile);
+            if (CheckFolder != null) return ForCheck(p);
             if (CngKey.Exists(Name(p.Xuid))) return CngKey.Open(Name(p.Xuid));
             return CngKey.Create(CngAlgorithm.ECDsaP256, Name(p.Xuid), new CngKeyCreationParameters
             {
                 ExportPolicy = CngExportPolicies.None, KeyUsage = CngKeyUsages.Signing, KeyCreationOptions = CngKeyCreationOptions.None,
             });
+        }
+
+        /// <summary>For checks (added 2026-12-26): with PSU_SHARE_CHECK set to a folder, keys, the known makers and the sharing choices are kept there and the player's own are never touched.</summary>
+        internal static string CheckFolder => Environment.GetEnvironmentVariable("PSU_SHARE_CHECK") is string c && c.Length > 0 ? c : null;
+
+        /// <summary>A made-up profile's key, a file in the check folder.</summary>
+        static CngKey ForCheck(XeniaProfile p)
+        {
+            string f = Path.Combine(CheckFolder, "check-key-" + p.Xuid + ".bin");
+            if (File.Exists(f)) return CngKey.Import(File.ReadAllBytes(f), CngKeyBlobFormat.EccPrivateBlob);
+            var k = CngKey.Create(CngAlgorithm.ECDsaP256, null, new CngKeyCreationParameters { ExportPolicy = CngExportPolicies.AllowPlaintextExport, KeyUsage = CngKeyUsages.Signing });
+            Directory.CreateDirectory(CheckFolder);
+            File.WriteAllBytes(f, k.Export(CngKeyBlobFormat.EccPrivateBlob));
+            return k;
         }
 
         public static byte[] PublicBlob(CngKey k) => k.Export(CngKeyBlobFormat.EccPublicBlob);
@@ -67,7 +82,10 @@ namespace MissionImporter.Sharing
         public enum Status { Mine, Known, New, NameClash, Blocked }
         public sealed class Row { public string Fingerprint { get; set; } public string Name { get; set; } public string Xuid { get; set; } public string FirstSeen { get; set; } public string LastSeen { get; set; } public bool Blocked { get; set; } public bool Mine { get; set; } }
         static readonly JavaScriptSerializer js = new JavaScriptSerializer();
-        public static string PathOf => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PSUPrivateServer", "creators.json");
+        public static string PathOf => Path.Combine(CreatorKey.CheckFolder ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PSUPrivateServer"), "creators.json");
+        /// <summary>Goes up whenever this editor writes the list, for whoever keeps something made from it (Votes, added 2026-12-26).</summary>
+        public static int Stamp => stamp;
+        static volatile int stamp;
 
         public static List<Row> Load()
         {
@@ -79,12 +97,15 @@ namespace MissionImporter.Sharing
         {
             Directory.CreateDirectory(Path.GetDirectoryName(PathOf));
             File.WriteAllText(PathOf, js.Serialize(rows), new UTF8Encoding(false));
+            stamp++;
         }
 
         /// <summary>What a pack's creator is to this PC, without writing anything down.</summary>
-        public static Status Of(string name, string fingerprint)
+        public static Status Of(string name, string fingerprint) => Of(Load(), name, fingerprint);
+
+        /// <summary>The same with the list already read, for many at once.</summary>
+        public static Status Of(List<Row> rows, string name, string fingerprint)
         {
-            var rows = Load();
             var same = rows.FirstOrDefault(r => r.Fingerprint == fingerprint);
             if (same != null && same.Blocked) return Status.Blocked;
             if (same != null && same.Mine) return Status.Mine;

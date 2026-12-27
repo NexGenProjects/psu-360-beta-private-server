@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net48</TargetFramework><UseWindowsForms>true</UseWindowsForms><LangVersion>latest</LangVersion><Nullable>disable</Nullable><AssemblyName>JoinTest</AssemblyName><RootNamespace>JoinTest</RootNamespace><StartupObject>JoinTest.T</StartupObject><EnableDefaultCompileItems>false</EnableDefaultCompileItems><Prefer32Bit>false</Prefer32Bit></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="T.cs" />
+    <Compile Include="..\..\gamelauncher\*.cs" Exclude="..\..\gamelauncher\obj\**" />
+    <Compile Include="..\..\gamelauncher\Generated\*.cs" />
+    <Compile Include="..\..\server\Generated\XeniaLaunch.g.cs" />
+    <Compile Include="..\..\server\Generated\Systems.g.cs" />
+    <Reference Include="System.Web.Extensions" />
+  </ItemGroup>
+</Project>

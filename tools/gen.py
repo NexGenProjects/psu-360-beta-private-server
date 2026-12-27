@@ -23,6 +23,10 @@ One sheet row -> one generated piece of code:
   enemies.json     -> one enemy per row                                -> server/Generated/Zones.g.cs
   enemy_parts.json -> the weapon parts each kind starts with              -> server/Generated/Zones.g.cs
   enemy_forms.json -> the forms, skins and elements of each enemy row    -> server/Generated/Zones.g.cs
+  enemy_attacks.json -> every attack of every creature type             -> server/Generated/Zones.g.cs
+  ailments.json    -> burning, freezing and the rest                    -> server/Generated/Zones.g.cs
+  player_ailments.json -> what players' weapons, bullets, technics and traps give -> server/Generated/Zones.g.cs
+  player_reactions.json -> what players' shots, technics and traps do to the creature they hurt -> server/Generated/Zones.g.cs
   spawn_fields.json -> whether an enemy entry's element and level count   -> server/Generated/Zones.g.cs
   enemy_levels.json -> one level per row (an enemy's stats before its rates) -> server/Generated/Zones.g.cs
   damage_rules.json-> one number per row                               -> server/Generated/Zones.g.cs
@@ -59,6 +63,8 @@ One sheet row -> one generated piece of code:
   lobby_decorations.json -> the 16 lobby decorations, the host's picks, the date calendar -> server/Generated/Zones.g.cs (Decoration*)
   infinity_ranks.json -> Clad 6's (Infinity) missions as the PSP rates them -> server/Generated/InfinityRanks.g.cs
   infinity_discs.json -> Mission Discs and Clad 6's Code counter -> server/Generated/InfinityDiscs.g.cs
+  new_class.json   -> Braver, Clad 6's own type (job 15)                  -> server/Generated/NewClass.g.cs
+  unused_weapons.json -> what creatures drop of the weapons Sega left unused -> server/Generated/UnusedWeapons.g.cs (their other rows: tools/unused_weapons.py sheets)
   counters.json    -> one mission counter per row                      -> server/Generated/Counters.g.cs
   talk_npcs.json, talk_menus.json -> one NPC you talk to, one choice window per row -> server/Generated/Counters.g.cs
   shops.json       -> one shop clerk and counter per row               -> server/Generated/Shops.g.cs
@@ -84,9 +90,11 @@ import run_patch
 import coin_patch
 import slot_patch
 import counter_patch
+import counter_text_patch
 import type_patch
 import bag_patch
 import jukebox_patch
+import level_patch
 import mag_patch
 import roll_patch
 
@@ -283,14 +291,14 @@ def level_set(rows, key, cap):
 
 def own_type_rows():
     """The rows that make AOTI's enemies types of their own, while sheets/own_types.json is on (added 2026-12-23)."""
-    psp = load('pspi_types.json')['on']                                 # Portable 2 Infinity's (tools/pspi_enemies.py) stand on the moved tables of the first (added 2026-12-25)
-    if psp and not load('own_types.json')['on']:
-        raise SystemExit('pspi_types.json is on, but own_types.json is off: its rows are needed')
-    return (load('own_types_patch.json')['rows'] if load('own_types.json')['on'] else []) + (load('pspi_types_patch.json')['rows'] if psp else [])
+    # with them always the two pieces of code that keep the types file: AOTI's descriptions stand in it too, not only Portable 2 Infinity's (added 2026-12-25)
+    if load('own_types.json')['on']: return load('own_types_patch.json')['rows'] + load('pspi_types_patch.json')['rows']
+    if load('pspi_types.json')['on']: raise SystemExit('pspi_types.json is on, but own_types.json is off: its rows are needed')
+    return []
 
 
 def patch_rows():
-    return [r for r in load('game_patch.json')['rows'] if level_rules() == 'aoti' or not r['id'].startswith('levels-aoti-')] + run_patch.rows(load('run_speed.json')) + type_patch.rows(load('type_window.json')) + bag_patch.rows(load('bag_palette.json')) + jukebox_patch.rows(load('jukebox.json')) + mag_patch.rows(load('mag_auto.json')) + roll_patch.rows(load('roll.json')) + coin_patch.rows(load('coin_box.json')) + slot_patch.rows(load('slot_view.json'), load('coin_box.json')) + counter_patch.rows(load('counter_menu.json')) + own_type_rows()
+    return [r for r in load('game_patch.json')['rows'] if level_rules() == 'aoti' or not r['id'].startswith('levels-aoti-')] + run_patch.rows(load('run_speed.json')) + type_patch.rows(load('type_window.json')) + bag_patch.rows(load('bag_palette.json')) + jukebox_patch.rows(load('jukebox.json')) + mag_patch.rows(load('mag_auto.json')) + roll_patch.rows(load('roll.json')) + coin_patch.rows(load('coin_box.json')) + slot_patch.rows(load('slot_view.json'), load('coin_box.json')) + counter_patch.rows(load('counter_menu.json')) + level_patch.rows(load('levels.json')) + own_type_rows() + counter_text_patch.rows(load('counter_text.json'))
 
 
 def bullet_row(r):
@@ -421,7 +429,7 @@ def gen_zones():
            '        public sealed class ClassPick { public string Id, Name, Text, StartsWith; public int Job, Quest, ChangePrice; public bool FirstPick; public uint[] Items, Arts; public int[] Counts; public string[] ItemNames; public int[] NeedJobs, NeedLevels; }',      # Need*: class_picks needs (added 2026-12-22)
            '        public sealed class ArtCap { public int Job, SkillCap, BulletCap, TechnicCap, SupportCap; public string Class; }',
            '        public sealed class Restore { public string Id, Xuid, Character, Give, Name; public uint Item; public int Count; }',
-           '        public sealed class Consumable { public string Name; public uint Code; public int Heal; public bool Percent, Revive; }',
+           '        public sealed class Consumable { public string Name; public uint Code; public int Heal, Level; public uint Ailment; public bool Percent, Revive, HealsHp, Near, Cures; }',
            '        public sealed class StackLimit { public string Id, Prefix; public int Max; public bool NewStack; }',
            '        public sealed class GrindRate { public string Id; public int Plus, Strength, FirstPercent, HighPercent, HighBelow, LowPercent, NoneFrom; }',
            '        public sealed class MapDoor { public string Id, Place; public int Model, Locked, Key, ClearFlag; public float X, Y, Z, Ry; }',
@@ -511,6 +519,39 @@ def gen_zones():
                   '        /// <summary>sheets/enemy_parts.json: kind -> the parts it starts with switched on (bit = 1 << part), its weapons among them.</summary>',
                   '        public static readonly System.Collections.Generic.Dictionary<int, int> EnemyParts = new System.Collections.Generic.Dictionary<int, int> { %s };' % ', '.join(
                       '{ %d, %d }' % (r['kind'], sum(1 << p for p in r['parts'])) for r in load('enemy_parts.json')['rows'])]
+    ea = load('enemy_attacks.json')      # added 2026-12-26
+    row = lambda a: 'new PsuServer.Data.EnemyHits.Row(0x%s, 0x%s, %s, %sf, %sf, %sf)' % tuple(a.split())
+    tier = lambda a: 'new[] { 0x%s, 0x%s, %s, %s, %s }' % tuple(a.split())
+    out[-2:-2] = ['        /// <summary>sheets/enemy_attacks.json: creature type -> its attacks by their number; its TP rate over its ATP rate; the technics creatures cast (element, tiers of flags, ailments, level, percent, growth); TP by level.</summary>',
+                  '        public static readonly System.Collections.Generic.Dictionary<int, PsuServer.Data.EnemyHits.Row[]> EnemyAttacks = new System.Collections.Generic.Dictionary<int, PsuServer.Data.EnemyHits.Row[]>', '        {'] + [
+                  '            { %d, new[] { %s } },      // %s' % (r['kind'], ', '.join(row(a) for a in r['attacks']), r['name']) for r in ea['rows']] + ['        };',
+                  '        public static readonly System.Collections.Generic.Dictionary<int, float> EnemyTpRates = new System.Collections.Generic.Dictionary<int, float> { %s };' % ', '.join('{ %d, %sf }' % (r['kind'], r['tp_per_atp']) for r in ea['rows']),
+                  '        public static readonly System.Collections.Generic.Dictionary<int, int[][]> EnemyTechnics = new System.Collections.Generic.Dictionary<int, int[][]>', '        {'] + [
+                  '            { %d, new[] { new[] { %d }, %s } },' % (t['technic'], t['element'], ', '.join(tier(a) for a in t['tiers'])) for t in ea['technics']] + ['        };',
+                  '        public static readonly int[] EnemyTp = { %s };' % ', '.join(map(str, ea['tp'])),
+                  '        /// <summary>creature type -> its STA against ailments, and those that never take on it.</summary>',
+                  '        public static readonly System.Collections.Generic.Dictionary<int, uint[]> EnemyNature = new System.Collections.Generic.Dictionary<int, uint[]> { %s };' % ', '.join('{ %d, new uint[] { %d, 0x%s } }' % (r['kind'], r['sta'], r['immune']) for r in ea['rows'])]
+    al = load('ailments.json')      # added 2026-12-26
+    A = 'PsuServer.Data.Ailments.'
+    plain, stats = [r for r in al['rows'] if r['id'].split()[-1] not in ('up', 'down')], lambda way: ', '.join('new[] { %s }' % ', '.join('new %sStatRow(%d, %sf, %d)' % (A, *l) for l in r['levels']) for r in al['rows'] if r['id'].endswith(way))
+    out[-2:-2] = ['        /// <summary>sheets/ailments.json: the game\'s own table of ailments (server/Data/Ailments.cs), and what cures them all.</summary>',
+                  '        public static readonly %sTable AilmentTable = new %sTable' % (A, A), '        {',
+                  '            KeptOutBy = new uint[] { %s },' % ', '.join('0x' + r['kept_out_by'] for r in plain),
+                  '            Rows = new[] { %s },' % ', '.join('new[] { %s }' % ', '.join('new %sRow(%d, %d, %d, %d, %d, %d)' % (A, *l) for l in r['levels']) for r in plain),
+                  '            Up = new[] { %s },' % stats(' up'), '            Down = new[] { %s }' % stats(' down'), '        };',
+                  '        public static readonly uint[] AilmentCureItems = { %s }, AilmentCureTechnics = { %s };' % (', '.join('0x' + x for x in al['cures']['items']), ', '.join('0x' + x for x in al['cures']['technics']))]
+    pa = load('player_ailments.json')      # added 2026-12-26
+    out[-2:-2] = ['        /// <summary>sheets/player_ailments.json: item, bullet or technic code -> its status, whether it always takes, whether it only lowers (Jellen, Zalure, Zoldeel: no blow that has to hurt), its level in AOTI and in the beta for the art\'s levels 1-10, 11-20, 21 and up.</summary>',
+                  '        public sealed class PlayerAilment { public uint Bit, Reaction; public bool Always, Harmless; public int[] Levels, BetaLevels; }',
+                  '        public static readonly System.Collections.Generic.Dictionary<uint, PlayerAilment> PlayerAilments = new System.Collections.Generic.Dictionary<uint, PlayerAilment>', '        {'] + [
+                  '            { 0x%s, new PlayerAilment { Bit = 0x%s, Always = %s, %s%sLevels = new[] { %s }, BetaLevels = new[] { %s } } },     // %s' % (r['code'].upper(), r['bit'], 'true' if r['always'] else 'false', 'Reaction = 0x%X, ' % {1: 0x10, 3: 0x20, 4: 0x30, 5: 0x40}[r['reaction']] if r.get('reaction') else '', 'Harmless = true, ' if r['kind'] == 'technic' and int(r['bit'], 16) & 0x7C000 else '', ', '.join(map(str, r['levels'])), ', '.join(map(str, r['beta_levels'])), r['name'])
+                  for r in pa['rows']] + ['        };']
+    pr = load('player_reactions.json')      # added 2026-12-26
+    out[-2:-2] = ['        /// <summary>sheets/player_reactions.json: bullet, technic, trap or plain shot (01, its kind of gun, 0000) -> the number of its row for the art\'s levels 1-10, 11-20, 21 and up, AOTI\'s and the beta\'s.</summary>',
+                  '        public static readonly System.Collections.Generic.Dictionary<uint, int[][]> PlayerReactions = new System.Collections.Generic.Dictionary<uint, int[][]>', '        {'] + [
+                  '            { 0x%s, new[] { new[] { %s }, new[] { %s } } },     // %s' % (r['code'].upper(), ', '.join(map(str, r['does'])), ', '.join(map(str, r['beta_does'])), r['name']) for r in pr['rows']] + ['        };']
+    out[-2:-2] = ['        /// <summary>player_ailments.json units: a line shield\'s unit -> the ailments it keeps off its wearer.</summary>',
+                  '        public static readonly System.Collections.Generic.Dictionary<uint, uint> UnitKeepsOut = new System.Collections.Generic.Dictionary<uint, uint> { %s };' % ', '.join('{ 0x%s, 0x%s }' % (r['code'].upper(), r['keeps_out']) for r in pa['units'])]
     for r in load('enemy_levels.json')['rows']:
         out.append('            new EnemyLevel { Level = %d, Hp = %d, Atp = %d, Dfp = %d, Ata = %d, Evp = %d, Luck = %d, Exp = %d },' % (
             r['level'], r['hp'], r['atp'], r['dfp'], r['ata'], r['evp'], r['luck'], r['exp']))
@@ -673,8 +714,11 @@ def gen_zones():
         out.append('            },')
     out += ['        };', '        public static readonly Consumable[] Consumables =', '        {']
     for r in load('consumables.json')['rows']:
-        out.append('            new Consumable { Name = %s, Code = 0x%s, Heal = %d, Percent = %s, Revive = %s },' % (cs_str(r['name']), r['item'], r['heal'], str(r['percent']).lower(), str(r['revive']).lower()))
-    out += ['        };', '        public static readonly StackLimit[] StackLimits =', '        {']
+        out.append('            new Consumable { Name = %s, Code = 0x%s, Heal = %d, Percent = %s, Revive = %s, HealsHp = %s, Near = %s, Cures = %s, Ailment = 0x%s, Level = %d },' % (
+            cs_str(r['name']), r['item'], r['heal'], *(str(r[k]).lower() for k in ('percent', 'revive', 'heals_hp', 'near', 'cures')), r['ailment'], r['level']))
+    out += ['        };', '        /// <summary>sheets/player_traps.json: a trap\'s strength, and whether the creature\'s DFP counts (added 2026-12-26).</summary>',
+            '        public static readonly System.Collections.Generic.Dictionary<uint, (int Power, bool PastDefence)> PlayerTraps = new System.Collections.Generic.Dictionary<uint, (int, bool)> { %s };' % ', '.join('{ 0x%s, (%d, %s) }' % (r['code'], r['power'], 'true' if r['past_defence'] else 'false') for r in load('player_traps.json')['rows']),
+            '        public static readonly StackLimit[] StackLimits =', '        {']
     for r in load('stack_limits.json')['rows']:
         out.append('            new StackLimit { Id = %s, Prefix = %s, Max = %d, NewStack = %s },' % (cs_str(r['id']), cs_str(r['item']), r['max'], str(r['new_stack']).lower()))
     out += ['        };', '        public const double GrindChanceWaitSeconds = %s;' % repr(float(load('grind_rates.json')['chance_wait_seconds']))]
@@ -734,8 +778,8 @@ def gen_zones():
     out += ['        };', '        public const string LevelRules = %s;      // levels.json level_rules: aoti or beta (added 2026-12-22)' % cs_str(level_rules()),
             '        public const int LevelCap = %d, ClassLevelCap = %d;      // the highest level and class level under LevelRules' % (
                 max(r['level'] for r in levels), max(r['class_level'] for r in class_levels)),
-            '        public const int AotiLevelCap = %d, BetaLevelCap = %d, AotiClassLevelCap = %d, BetaClassLevelCap = %d;      // both sets, for dev/Level Rules.json' % (
-                min(ls.get('aoti_level_cap', 200), max(r['level'] for r in ls['rows'])), max(r['level'] for r in ls['rows'] if r['in_beta']),
+            '        public const int AotiLevelCap = %d, SegaLevelCap = %d, BetaLevelCap = %d, AotiClassLevelCap = %d, BetaClassLevelCap = %d;      // both sets, for dev/Level Rules.json' % (
+                min(ls.get('aoti_level_cap', 200), max(r['level'] for r in ls['rows'])), max(r['level'] for r in ls['rows'] if not r.get('made')), max(r['level'] for r in ls['rows'] if r['in_beta']),
                 max(r['class_level'] for r in load('class_levels.json')['rows']), max(r['class_level'] for r in load('class_levels.json')['rows'] if r['in_beta'])),
             "        // each class's levels in order, from class_levels.json", '        public static readonly ClassLevel[] ClassLevels =', '        {']
     for r in sorted(class_levels, key=lambda x: (x['job'], x['class_level'])):
@@ -819,6 +863,36 @@ def gen_infinity_discs():
     return '\n'.join(out) + '\n'
 
 
+def gen_new_class():
+    """Braver, the type that is only had in Clad 6 (sheets/new_class.json; added 2026-12-26)."""
+    v = {r['id']: r['value'] for r in load('new_class.json')['rows']}
+    yes = lambda k: 'true' if v[k] else 'false'
+    return '\n'.join([HEADER.format('new_class.json'), 'using System.Collections.Generic;', 'namespace PsuServer.Generated', '{', '    public static class NewClassRow', '    {',
+        '        public static readonly bool On = %s, KeepOutside = %s, LineShields = %s;' % (yes('on'), yes('keep_outside'), yes('line_shields')),
+        '        public const int Job = %d;' % v['job'], '        public const string Name = %s;' % cs_str(v['name']),
+        '        public static readonly int Price = %d, PriceBack = %d;' % (v['price'], v['price_back']),
+        '        public static readonly HashSet<string> Places = new HashSet<string> { %s };' % ', '.join(cs_str(x) for x in v['places']),
+        '        public static readonly HashSet<int> Counters = new HashSet<int> { %s };' % ', '.join(str(x) for x in v['counters']),
+        '        /// <summary>What its clerk offers; no class_picks row, so nothing else that lists the types has it.</summary>',
+        '        public static readonly Zones.ClassPick Pick = new Zones.ClassPick { Id = "new-class", Name = Name, Text = %s, StartsWith = "", Job = Job, ChangePrice = %d, Items = new uint[0], Counts = new int[0], ItemNames = new string[0], Arts = new uint[0], NeedJobs = new int[] { %s }, NeedLevels = new int[] { %s } };' % (
+            cs_str(v['description']['AE']), v['price'], ', '.join(str(n['job']) for n in v['needs']), ', '.join(str(n['level']) for n in v['needs'])),
+        '    }', '}']) + '\n'
+
+
+def gen_unused_weapons():
+    """The weapons Sega left unused: what creatures drop of them, and what is off sale while the sheet's on is 0 (added 2026-12-26). Their stats are rows of item_details like any weapon's."""
+    d = load('unused_weapons.json'); rows = [r for r in d['rows'] if r['install']]; have = {r['code'] for r in rows} | {r['board']['code'] for r in rows if 'board' in r}
+    out = [HEADER.format('unused_weapons.json'), 'using System.Collections.Generic;', 'namespace PsuServer.Generated', '{', '    public static class UnusedWeaponRows', '    {',
+           '        public static readonly bool On = %s;' % ('true' if d['on'] else 'false'),
+           '        /// <summary>The weapons and their synthesis boards.</summary>',
+           '        public static readonly HashSet<uint> Codes = new HashSet<uint> { %s };' % ', '.join('0x' + c for c in sorted(have)),
+           '        public sealed class Drop { public string From, Name; public uint Code; public double Percent; public int Level; }',
+           '        public static readonly Drop[] Drops =', '        {']
+    out += ['            new Drop { From = %s, Name = %s, Code = 0x%s, Percent = %s, Level = %d },' % (cs_str(r['from']), cs_str(r['name']), r['item'], float(r['percent']), r['level'])
+            for r in d['drops'] if r['item'] in have or r['item'][:2] not in ('01', '0d')]
+    return '\n'.join(out + ['        };', '    }', '}']) + '\n'
+
+
 def gen_counters():
     out = [HEADER.format('counters.json and missions.json'), 'namespace PsuServer.Generated', '{',
            '    public static class Counters', '    {',
@@ -838,7 +912,13 @@ def gen_counters():
             '        /// <summary>sheets/talk_npcs.json: people you talk to (the zone script runs EVENT.coli_unit&lt;map&gt;_npc&lt;talk&gt;).</summary>',
             '        public sealed class TalkNpc { public string Id, Place, LobbyNpc, Greeting, Menu; public int Talk, Model; public float X, Y, Z, Ry, Radius; public string[] CounterDoors; public string[][] CounterTalk; }',
             '        public static readonly TalkNpc[] TalkNpcs =', '        {']
+    own = {r['id']: r['value'] for r in load('new_class.json')['rows']}      # Clad 6's own type clerk (added 2026-12-26): not there while the type is off, and her last words only while they are true
     for r in load('talk_npcs.json')['rows']:
+        if r['id'] == own['npc']:
+            if not own['on']:
+                continue
+            if not own['keep_outside']:
+                r = dict(r, counter_lines=[[k, pages + [own['away_line']] if k == 'type-window' else pages] for k, pages in r['counter_lines']])
         out.append('            new TalkNpc { Id = %s, Place = %s, LobbyNpc = %s, Greeting = %s, Menu = %s, Talk = %d, Model = %d, X = %rf, Y = %rf, Z = %rf, Ry = %rf, Radius = %rf, CounterDoors = %s, CounterTalk = new string[][] { %s } },' % (
             cs_str(r['id']), cs_str(r['place']), cs_str(r['lobby_npc']), esc(r['greeting']), cs_str(r['menu']), r['talk'], r['model'],
             float(r['pos'][0]), float(r['pos'][1]), float(r['pos'][2]), float(r['ry']), float(r['radius']),
@@ -978,6 +1058,8 @@ def gen_room_data():
             '        public const double LevelSpeedPercent = %r, LevelSpeedMaxPercent = %r;      // synthesis.json: a mag level takes this %% off the time, at most this' % (float(sy['level_speed_percent']), float(sy['level_speed_max_percent'])),
             '        public const int ChoiceKind = %d, TakePickKind = %d, DiscardKind = %d, RoomSynthesizingAt = %d, TakeSuccess = %d;' % (sy['choice_kind'], sy['take_pick_kind'], sy['discard_kind'], sy['room_synthesizing_at'], sy['take_success']),
             '        public const bool BoardsKept = %s, BoardStack = %s, MakeAtOnce = %s; public const int BoardStackMax = %d;      // synthesis.json boards_kept, board_stack, make_at_once' % ('true' if sy['boards_kept'] else 'false', 'true' if sy['board_stack'] else 'false', 'true' if sy['make_at_once'] else 'false', sy['board_stack_max']),
+            '        /// <summary>synthesis.json first_material_only_before: imported boards that asked for the first of their materials only until 0.6.439 (tools/aoti_boards.py, added 2026-12-26).</summary>',
+            '        public static readonly System.Collections.Generic.HashSet<uint> FirstMaterialOnlyBefore = new System.Collections.Generic.HashSet<uint> { %s };' % ', '.join('0x' + b.upper() for b in sy['first_material_only_before']),
             '        public const int StartKind = %d, StartReplyKind = %d, TakeKind = %d, TakeReplyKind = %d, CancelKind = %d, CancelReplyKind = %d, ItemKind = %d;' % (sy['start_kind'], sy['start_reply_kind'], sy['take_kind'], sy['take_reply_kind'], sy['cancel_kind'], sy['cancel_reply_kind'], sy['item_cmd_kind']),
             '        public sealed class Material { public int How, Count; public uint Item; public string Name; public uint[] Choices; public int[] ChoiceCounts; public string[] ChoiceNames; }',
             '        public sealed class Output { public uint Product; public string Name; public int Rate, Element, Rank, Minutes; }',
@@ -1232,7 +1314,7 @@ def gen_sim_plan():
 
 def gen_casino():
     """casino.json -> the casino's numbers, slot symbols, reels, machines, roulette squares, prizes and people (added 2026-12-23)."""
-    d = load('casino.json')['rows']
+    d = [r for r in load('casino.json')['rows'] if load('casino.json')['foods_on'] or 'tools/used_items.py' not in r.get('source', '')]      # foods_on 0: the 33 drinks and sweets AOTI dropped are handed out nowhere; who has one keeps it (added 2026-12-26)
     of = lambda k: [r for r in d if r['kind'] == k]
     fl = lambda v: ', '.join('%sf' % x for x in v)
     il = lambda v: ', '.join('%d' % x for x in v)
@@ -1269,7 +1351,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     files = {'Packets.g.cs': gen_packets(), 'Systems.g.cs': gen_systems(), 'GamePatch.g.cs': gen_game_patch(),
              'XeniaLaunch.g.cs': gen_xenia_launch(), 'XeniaApi.g.cs': gen_xenia_api(), 'Zones.g.cs': gen_zones(),
-             'PlayerStats.g.cs': gen_player_stats(), 'RoomFile.g.cs': gen_room_data(), 'Counters.g.cs': gen_counters(), 'InfinityRanks.g.cs': gen_infinity_ranks(), 'InfinityDiscs.g.cs': gen_infinity_discs(), 'Shops.g.cs': gen_shops(), 'Casino.g.cs': gen_casino()}
+             'PlayerStats.g.cs': gen_player_stats(), 'RoomFile.g.cs': gen_room_data(), 'Counters.g.cs': gen_counters(), 'InfinityRanks.g.cs': gen_infinity_ranks(), 'InfinityDiscs.g.cs': gen_infinity_discs(), 'NewClass.g.cs': gen_new_class(), 'UnusedWeapons.g.cs': gen_unused_weapons(), 'Shops.g.cs': gen_shops(), 'Casino.g.cs': gen_casino()}
     pdir = os.path.join(ROOT, 'dist', 'pkg', 'patches')
     os.makedirs(pdir, exist_ok=True)
     with open(os.path.join(pdir, '534507E9 - PSU Private Server.patch.toml'), 'w', encoding='utf-8', newline='\n') as f:

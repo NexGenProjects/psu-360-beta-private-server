@@ -83,6 +83,7 @@ namespace PsuServer.Servers
                 if (now.AddSeconds(PadEarly) < turn.Next) return;
                 turn.Next = (turn.Next > now ? turn.Next : now).AddSeconds(PadEvery);
                 var me = FighterFor(s.Lid);
+                if (me != null && me.Hp > 0) BadAilmentsGo(me);      // Sega's pad takes the bad ones and lowered stats at every beat, full health or not; raised stats stay (823C7A90, 823D63D8 with 0; the user, 2026-12-26: 'Yes, like Sega')
                 if (me == null || me.Hp <= 0 || me.Hp >= me.MaxHp) return;
                 given = Math.Min((int)((long)me.MaxHp * PadPercent / 100), me.MaxHp - me.Hp);
                 me.Hp += given;

@@ -9,7 +9,7 @@ namespace PsuServer.Generated
         public const int Level = 1, Hp = 112, Atp = 38, Dfp = 9;
         public static void Write(byte[] block, int at)
         {
-            W.U8(block, at + 0xC, (byte)1); // Level in the stat table
+            W.U8(block, at + 0xC, (byte)1); // Level in the stat table, at most 200 in this byte; the whole level is the 16 bits at off 14, big-endian (BagFile.WriteStats, tools/level_patch.py; added 2026-12-26)
             W.U32(block, at + 0x20, (uint)112); // Current HP
             W.U32(block, at + 0x24, (uint)112); // Maximum HP
             W.U32(block, at + 0x28, (uint)100); // Current TP

@@ -18,6 +18,8 @@ namespace MissionImporter.Sharing
     /// into the mission list as Import mission does; Block creator stops their packs being listed, downloaded, imported or shared on; Share
     /// my mission packs the mission open in the editor (signed as the Xbox 360 profile Xenia signs in). The peer service keeps running when
     /// this window is closed, until the Level Editor closes.
+    /// Since 2026-12-26 ('lets incorporate a voting system') every mission has stars and downloads (Votes.cs): on its tile, in the order of the
+    /// list (Highest rated, Most downloaded, Newest), and at the right with the spread and the stars to click (RatingPanel).
     /// </summary>
     public sealed class MissionExplorer : Form
     {
@@ -26,7 +28,7 @@ namespace MissionImporter.Sharing
 
         public sealed class Item
         {
-            public SharedPack Pack; public bool Local; public int Holders; public Trust.Status Status; public string Ready; public bool IsReady, Newer;
+            public SharedPack Pack; public bool Local; public int Holders; public Trust.Status Status; public string Ready; public bool IsReady, Newer, SetUp; public Votes.Tally Tally = new Votes.Tally();
             public List<(string Text, bool Have)> Maps = new List<(string, bool)>();
         }
 
@@ -43,6 +45,14 @@ namespace MissionImporter.Sharing
         readonly CheckBox internet = new CheckBox { Text = "Share and find missions over the internet too", AutoSize = true, ForeColor = Text1, Padding = new Padding(0, 4, 0, 0) };
         readonly NumericUpDown cap = new NumericUpDown { Minimum = 16, Maximum = 65536, Increment = 64, Width = 70 };
         readonly TextBox find = new TextBox { Width = 160, BackColor = Color.FromArgb(30, 31, 38), ForeColor = Text1, BorderStyle = BorderStyle.FixedSingle };
+        readonly RatingPanel rating = new RatingPanel();
+        readonly FlowLayoutPanel order = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 34, Padding = new Padding(8, 3, 4, 0), WrapContents = false, BackColor = Color.FromArgb(30, 31, 38) };
+        readonly CheckBox onlyNew = new CheckBox { Text = "&Only ones I haven't got", AutoSize = true, ForeColor = Text1, Margin = new Padding(10, 5, 0, 0) };
+        readonly Panel remind = new Panel { Dock = DockStyle.Bottom, Height = 34, Visible = false, BackColor = Color.FromArgb(40, 48, 66) };
+        readonly Label remindText = new Label { Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, AutoEllipsis = true, UseMnemonic = false, ForeColor = Text1, Padding = new Padding(8, 0, 0, 0) };
+        readonly ToolTip statusTip = new ToolTip { AutoPopDelay = 20000 };
+        string remindOf;
+        bool asked, sortDue, sortNow = true, opened;
         readonly Button play, view, download, importBtn, block, share, shareAll, remove;
         /// <summary>Every mission the player may share, for Share all my missions (added 2026-12-25).</summary>
         public Func<List<Mission>> AllMine;
@@ -77,13 +87,33 @@ namespace MissionImporter.Sharing
             var bottom = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = 44, Padding = new Padding(6), BackColor = top.BackColor };
             Button B(string t, Action a, string tip)
             {
-                var b = new Button { Text = t, AutoSize = true, Height = 30, FlatStyle = FlatStyle.Flat, BackColor = Color.FromArgb(48, 50, 62), ForeColor = Text1, Margin = new Padding(0, 0, 6, 0) };
+                var b = new Button { Text = t, AutoSize = true, Height = 30, FlatStyle = FlatStyle.Flat, BackColor = Color.FromArgb(48, 50, 62), ForeColor = Text1, Margin = new Padding(0, 0, 6, 2) };
                 b.FlatAppearance.BorderColor = Color.FromArgb(80, 82, 100);
                 b.Click += (s, e) => a();
                 new ToolTip().SetToolTip(b, tip);
                 bottom.Controls.Add(b);
                 return b;
             }
+            void O(string t, string key, string tip)
+            {
+                var b = new RadioButton { Text = t, Appearance = Appearance.Button, AutoSize = true, FlatStyle = FlatStyle.Flat, ForeColor = Text1, BackColor = Color.FromArgb(48, 50, 62), Margin = new Padding(0, 0, 4, 0), Checked = settings.Order == key || key == "rated" && settings.Order != "got" && settings.Order != "new" };
+                b.FlatAppearance.BorderColor = Color.FromArgb(80, 82, 100); b.FlatAppearance.CheckedBackColor = CardSel;
+                b.CheckedChanged += (s, e) => { if (b.Checked) { settings.Order = key; settings.Save(); sortNow = true; Rebuild(); grid.AutoScrollPosition = Point.Empty; } };
+                new ToolTip().SetToolTip(b, tip);
+                order.Controls.Add(b);
+            }
+            O("&Highest rated", "rated", "By their stars. A few ratings count for less than many, and ratings by players new to this editor for less than those by players it has known for two weeks.");
+            O("&Most downloaded", "got", "By how many players got them.");
+            O("&Newest", "new", "By when they were shared.");
+            onlyNew.Checked = settings.OnlyNew;
+            onlyNew.CheckedChanged += (s, e) => { settings.OnlyNew = onlyNew.Checked; settings.Save(); sortNow = true; Rebuild(); };
+            order.Controls.Add(onlyNew);
+            var remindYes = new Button { Text = "Rate it", Dock = DockStyle.Right, Width = 80, FlatStyle = FlatStyle.Flat, ForeColor = Text1 }; var remindNo = new Button { Text = "Later", Dock = DockStyle.Right, Width = 70, FlatStyle = FlatStyle.Flat, ForeColor = Text1 };
+            foreach (var b in new[] { remindYes, remindNo }) b.FlatAppearance.BorderColor = Color.FromArgb(80, 92, 120);
+            remindYes.Click += (s, e) => { remind.Visible = false; var t = tiles.Values.FirstOrDefault(x => x.Item.Pack.MissionId == remindOf); if (t != null) { Pick(t.Item.Pack.Id); grid.ScrollControlIntoView(t); rating.Bar.Focus(); } };
+            remindNo.Click += (s, e) => remind.Visible = false;
+            remind.Controls.Add(remindText); remind.Controls.Add(remindYes); remind.Controls.Add(remindNo);
+            rating.Picked += Rate; rating.TakeBack += () => Rate(0); rating.Choices += () => AskOnce(true);
             play = B("Get && set up", Play, "One press: downloads the mission with its models, adds what else it needs, puts it in your missions and saves it, so your server plays it from its next start.");
             play.BackColor = Color.FromArgb(44, 92, 62);
             view = B("View map", ViewMap, "See the selected mission's maps large, block by block, with its enemies, boxes and doors, before importing it. One that isn't on this PC yet is downloaded first (it is not imported).");
@@ -96,16 +126,21 @@ namespace MissionImporter.Sharing
             bottom.Controls.Add(progress);
 
             Controls.Add(grid);
+            Controls.Add(rating);
+            Controls.Add(order);
             Controls.Add(top);
+            Controls.Add(remind);
             Controls.Add(bottom);
+            void Fit() { int h = Math.Max(44, bottom.GetPreferredSize(new Size(ClientSize.Width, 0)).Height); if (bottom.Height != h) bottom.Height = h; h = ClientSize.Height < 560 ? 66 : 104; if (top.Height != h) top.Height = h; }      // the buttons take a second row in a narrow window
+            Resize += (s, e) => Fit(); progress.TextChanged += (s, e) => { progress.MaximumSize = new Size(Math.Max(200, ClientSize.Width - 30), 0); Fit(); }; Load += (s, e) => Fit();
 
             cap.Value = Math.Max(cap.Minimum, Math.Min(cap.Maximum, settings.CapMB));
             cap.ValueChanged += (s, e) => { settings.CapMB = (int)cap.Value; svc.Library.CapBytes = (long)settings.CapMB << 20; settings.Save(); dirty = true; };
             internet.Checked = svc.Internet;
             internet.CheckedChanged += (s, e) => Internet();
-            find.TextChanged += (s, e) => dirty = true;
+            find.TextChanged += (s, e) => dirty = sortNow = true;
             svc.Changed += OnChanged;
-            timer.Tick += (s, e) => { if (dirty) Rebuild(); };
+            timer.Tick += (s, e) => { if (dirty || sortDue && !Reading) Rebuild(); };
             timer.Start();
             FormClosed += (s, e) => { svc.Changed -= OnChanged; timer.Stop(); foreach (var i in images.Values) i?.Dispose(); };
             Rebuild();
@@ -120,7 +155,7 @@ namespace MissionImporter.Sharing
             {
                 var r = MessageBox.Show(this, "Over the internet, other Level Editors find yours through BitTorrent's public DHT. That shows this PC's internet " +
                     "address and the sharing port (" + svc.Port + ") to anyone who looks, as any BitTorrent program does. Nothing else about you is sent: " +
-                    "the missions' listings carry only what each pack says (its name, maps, and its creator's profile name and key).\n\nThe Level Editor also asks your router " +
+                    "the missions' listings carry only what each pack says (its name, maps, and its creator's profile name and key), and a rating only the mission, your stars, the date, your key and, if you want, your profile name.\n\nThe Level Editor also asks your router " +
                     "to open that port while it's open, a new one picked at random each time it starts.\n\nShare over the internet?", Text, MessageBoxButtons.YesNo, MessageBoxIcon.Information);
                 if (r != DialogResult.Yes) { internet.Checked = false; return; }
             }
@@ -144,7 +179,9 @@ namespace MissionImporter.Sharing
             var taken = Taken.Load();
             foreach (var it in list.Values)
             {
-                it.Status = Trust.Of(it.Pack.Creator, it.Pack.Fingerprint);
+                it.Status = Trust.Of(trust, it.Pack.Creator, it.Pack.Fingerprint);
+                if (it.Status != Trust.Status.Blocked) it.Tally = svc.Votes.Of(it.Pack.MissionId);
+                it.SetUp = Taken.Has(taken, it.Pack);
                 var needs = Needs.Of(it.Pack.Manifest, data, psp);      // maps, enemies and music, and the game each map is from (added 2026-12-24)
                 it.Ready = Needs.Line(needs, out it.IsReady);
                 foreach (var n in needs.Where(n => n.Kind == "map" || !n.Have)) it.Maps.Add((n.Says, n.Have));
@@ -152,9 +189,16 @@ namespace MissionImporter.Sharing
                 it.Newer = mine != null && mine.Id != it.Pack.Id && string.CompareOrdinal(it.Pack.Manifest.created, mine.Created) > 0;
             }
             string q = find.Text.Trim();
-            return list.Values.Where(i => q.Length == 0 || (i.Pack.Manifest.name ?? "").IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0 || (i.Pack.Creator ?? "").IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0)
-                .OrderBy(i => i.Status == Trust.Status.Blocked).ThenByDescending(i => i.Pack.Manifest.created).ToList();
+            bool fresh = onlyNew.Checked;
+            var some = list.Values.Where(i => (!fresh || !i.Local && !i.SetUp && i.Status != Trust.Status.Mine) && (q.Length == 0 || (i.Pack.Manifest.name ?? "").IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0 || (i.Pack.Creator ?? "").IndexOf(q, StringComparison.OrdinalIgnoreCase) >= 0))
+                .OrderBy(i => i.Status == Trust.Status.Blocked);
+            some = settings.Order == "got" ? some.ThenByDescending(i => i.Tally.Downloads).ThenByDescending(i => i.Tally.Score)
+                : settings.Order == "new" ? some : some.ThenByDescending(i => i.Tally.Score).ThenByDescending(i => i.Tally.Downloads);
+            return some.ThenByDescending(i => i.Pack.Manifest.created).ThenBy(i => i.Pack.Id).ToList();
         }
+
+        /// <summary>The mouse is on the list: missions then keep their places when their numbers change, and new ones go to the end, until it leaves.</summary>
+        bool Reading => Form.ActiveForm == this && grid.ClientRectangle.Contains(grid.PointToClient(Cursor.Position));
 
         Image ImageOf(SharedPack p)
         {
@@ -172,29 +216,48 @@ namespace MissionImporter.Sharing
         {
             dirty = false;
             var items = Items();
+            if (!sortNow && Reading)
+            {
+                var sorted = items; int i0 = 0;
+                var place = grid.Controls.OfType<Tile>().ToDictionary(t => t.Item.Pack.Id, t => i0++);
+                items = items.OrderBy(i => place.TryGetValue(i.Pack.Id, out int at) ? at : int.MaxValue).ToList();
+                sortDue = !items.SequenceEqual(sorted);
+            }
+            else sortNow = sortDue = false;
+            var ids = new HashSet<string>(items.Select(i => i.Pack.Id));
             grid.SuspendLayout();
-            foreach (var id in tiles.Keys.Where(k => !items.Any(i => i.Pack.Id == k)).ToList()) { grid.Controls.Remove(tiles[id]); tiles[id].Dispose(); tiles.Remove(id); }
+            foreach (var id in tiles.Keys.Where(k => !ids.Contains(k)).ToList()) { grid.Controls.Remove(tiles[id]); tiles[id].Dispose(); tiles.Remove(id); }
             for (int i = 0; i < items.Count; i++)
             {
                 var it = items[i];
                 if (!tiles.TryGetValue(it.Pack.Id, out var t))
                 {
                     t = new Tile();
-                    t.Click += (s, e) => Pick(((Tile)s).Item.Pack.Id);
+                    t.Click += (s, e) => { ((Tile)s).Focus(); Pick(((Tile)s).Item.Pack.Id); };
+                    t.KeyDown += TileKey;
+                    t.GotFocus += (s, e) => Pick(((Tile)s).Item.Pack.Id);
                     t.DoubleClick += (s, e) => { Pick(((Tile)s).Item.Pack.Id); if (((Tile)s).Item.Local) Import(); else Download(); };
                     tiles[it.Pack.Id] = t;
                     grid.Controls.Add(t);
                 }
                 t.Item = it; t.Picture = ImageOf(it.Pack); t.Selected = it.Pack.Id == selected;
-                grid.Controls.SetChildIndex(t, i);
+                if (i >= grid.Controls.Count || grid.Controls[i] != t) grid.Controls.SetChildIndex(t, i);
+                t.TabIndex = i;
                 t.Invalidate();
             }
             grid.ResumeLayout();
-            if (items.Count == 0 && !grid.Controls.OfType<Label>().Any())
-                grid.Controls.Add(new Label { Text = "No missions yet. Press Share my mission to share the one open in the Level Editor; missions other editors share show here as they are found.", AutoSize = true, ForeColor = Muted, Padding = new Padding(8) });
+            if (items.Count == 0)
+            {
+                var none = grid.Controls.OfType<Label>().FirstOrDefault();
+                if (none == null) grid.Controls.Add(none = new Label { AutoSize = true, ForeColor = Muted, Padding = new Padding(8) });
+                none.MaximumSize = new Size(Math.Max(200, grid.ClientSize.Width - 30), 0);
+                none.Text = find.Text.Trim().Length > 0 ? "No mission or player of that name is listed."
+                    : onlyNew.Checked && (svc.Library.All.Count > 0 || svc.Listed().Count > 0) ? "You have got every mission that is listed now. Untick \"Only ones I haven't got\" to see them."
+                    : "No missions yet. Press Share my mission to share the one open in the Level Editor; missions other editors share show here as they are found.";
+            }
             if (items.Count > 0) foreach (var l in grid.Controls.OfType<Label>().ToList()) grid.Controls.Remove(l);
             if (selected != null && !tiles.ContainsKey(selected)) selected = null;
-            var prof = data == null ? null : XeniaProfile.Current(XeniaProfile.GameRoot(data));
+            var prof = Me;
             int lan = svc.Peers.Count(p => p.Lan), net = svc.Peers.Count(p => !p.Lan), shared = svc.Library.Offered().Sum(p => MissionSet.Is(p.Manifest) ? p.Manifest.missions.Count : 1);
             string lanWay = svc.Lan ? "This network: working, " + lan + " editor" + (lan == 1 ? "" : "s") + " found."
                 : svc.LanProblem != null ? "This network: NOT WORKING (" + svc.LanProblem + "). Editors met before are still asked." : "This network: off.";
@@ -208,13 +271,82 @@ namespace MissionImporter.Sharing
             }
             status.Text = "This PC shares " + shared + " mission" + (shared == 1 ? "" : "s") + " (" + Mb(svc.Library.TotalBytes) + " of " + settings.CapMB + " MB) on port " + svc.Port + ".\n" +
                 lanWay + "\n" + dhtWay + "\n" + (prof == null ? Trust.NoProfile : "Your missions are signed as " + prof.Gamertag + ".");
+            if (statusTip.GetToolTip(status) != status.Text) statusTip.SetToolTip(status, status.Text);      // a low window shows the first lines only
             UpdateButtons();
+            if (!opened && prof != null && items.Count > 0)      // once a window: a mission set up earlier and not rated yet; each mission only once ever
+            {
+                opened = true;
+                var due = items.FirstOrDefault(i => i.SetUp && i.Status != Trust.Status.Mine && i.Status != Trust.Status.Blocked && (i.Tally.Mine?.Stars ?? 0) == 0 && !settings.Reminded.Contains(i.Pack.MissionId));
+                if (due != null) { settings.Reminded.Add(due.Pack.MissionId); if (settings.Reminded.Count > 1000) settings.Reminded.RemoveAt(0); settings.Save(); Remind(due.Pack, "How was " + due.Pack.Manifest.name + "? Your stars help others choose."); }
+            }
+        }
+
+        // ---------------- stars and downloads (added 2026-12-26)
+        XeniaProfile Me => MeForCheck ?? (data == null ? null : XeniaProfile.Current(XeniaProfile.GameRoot(data)));
+        internal XeniaProfile MeForCheck;
+
+        void Remind(SharedPack p, string text) { remindOf = p.MissionId; remindText.Text = text; remind.Visible = true; }
+
+        /// <summary>Before anything of the player's is signed: what it tells others, asked once; again when they want to change it. True: they said OK at some time.</summary>
+        bool AskOnce(bool again = false)
+        {
+            if (settings.RatingsAsked && !again) return true;
+            var me = Me;
+            if (me == null) { MessageBox.Show(this, Trust.NoProfile, Text, MessageBoxButtons.OK, MessageBoxIcon.Information); return false; }
+            using (var f = new RatingAsk(me.Gamertag, settings.CountMe, settings.ShowName, !settings.RatingsAsked))
+            {
+                if (f.ShowDialog(this) != DialogResult.OK) return settings.RatingsAsked;
+                bool other = settings.ShowName != f.ShowName;
+                settings.RatingsAsked = true; settings.CountMe = f.CountMe; settings.ShowName = f.ShowName; settings.Save();
+                if (other) try { if (svc.Rename(me, f.ShowName) > 0) dirty = true; } catch (Exception e) { progress.Text = "The ratings given before couldn't be changed: " + e.Message; }
+            }
+            return true;
+        }
+
+        void Rate(int stars)
+        {
+            var s = Sel;
+            if (s == null) return;
+            var me = Me;
+            string no = Votes.WhyNot(s.Pack, s.SetUp, me != null);
+            if (no != null) { progress.Text = no; return; }
+            if (!AskOnce()) return;
+            try
+            {
+                svc.Rate(s.Pack, stars, me, settings.ShowName);
+                progress.Text = stars == 0 ? "Your rating of " + s.Pack.Manifest.name + " is taken back." : "You gave " + s.Pack.Manifest.name + " " + RatingPanel.Many(stars, "star") + ". Other editors get it as they meet yours.";
+                if (remindOf == s.Pack.MissionId) remind.Visible = false;
+            }
+            catch (Exception e) { progress.Text = "It couldn't be rated: " + e.Message + "."; }
+            Rebuild();
+        }
+
+        /// <summary>The player has got a mission: counted once, when they agreed to be counted.</summary>
+        void Got(SharedPack p)
+        {
+            if (IsDisposed || Me == null || Trust.Of(p.Creator, p.Fingerprint) == Trust.Status.Mine) return;
+            if (!settings.RatingsAsked && !asked) { asked = true; AskOnce(); }
+            if (!settings.RatingsAsked || !settings.CountMe || svc.Votes.MineOf(p.MissionId) != null) return;
+            try { svc.Rate(p, 0, Me, false); dirty = true; } catch (Exception) { }      // the mission is here all the same
+        }
+
+        void TileKey(object s, KeyEventArgs e)
+        {
+            var all = grid.Controls.OfType<Tile>().ToList(); int at = all.IndexOf((Tile)s), row = Math.Max(1, (grid.ClientSize.Width - grid.Padding.Horizontal) / (((Tile)s).Width + 12));
+            int to = e.KeyCode == Keys.Left ? at - 1 : e.KeyCode == Keys.Right ? at + 1 : e.KeyCode == Keys.Up ? at - row : e.KeyCode == Keys.Down ? at + row : e.KeyCode == Keys.Home ? 0 : e.KeyCode == Keys.End ? all.Count - 1 : -1;
+            int stars = e.Modifiers == Keys.None ? StarBar.Digit(e.KeyCode) : 0;
+            if (to >= 0 && to < all.Count) { all[to].Focus(); grid.ScrollControlIntoView(all[to]); }
+            else if (stars > 0) Rate(stars);
+            else if (e.KeyCode == Keys.Enter && play.Enabled) Play();
+            else return;
+            e.Handled = true;
         }
 
         static string Mb(long b) => b < 1 << 20 ? (b / 1024.0).ToString("0.#") + " KB" : (b / 1048576.0).ToString("0.##") + " MB";
 
         void Pick(string id)
         {
+            if (selected == id) return;
             selected = id;
             foreach (var t in tiles.Values) { bool s = t.Item.Pack.Id == id; if (t.Selected != s) { t.Selected = s; t.Invalidate(); } }
             UpdateButtons();
@@ -225,6 +357,8 @@ namespace MissionImporter.Sharing
         void UpdateButtons()
         {
             var s = Sel;
+            var known = Trust.Load();
+            rating.Show(s?.Pack, s?.Tally, s?.SetUp ?? false, s == null ? null : Votes.WhyNot(s.Pack, s.SetUp, Me != null), v => Trust.Of(known, v.Name, v.Voter) == Trust.Status.NameClash);
             bool blocked = s?.Status == Trust.Status.Blocked;
             play.Enabled = !busy && s != null && !blocked && setUp != null && (s.Local || s.Holders > 0);
             view.Enabled = !busy && s != null && !blocked && (s.Local || s.Holders > 0);
@@ -253,11 +387,13 @@ namespace MissionImporter.Sharing
             }
             Needs.Reread();
             if (Look().Any(n => !n.Have && n.Kind != "music"))
-                using (var f = new NeedsForm(s.Pack.Manifest.name, data, Look)) if (f.ShowDialog(this) != DialogResult.OK) { progress.Text = "Downloaded, not set up."; Rebuild(); return; }
+                using (var f = new NeedsForm(s.Pack.Manifest.name, data, Look)) if (f.ShowDialog(this) != DialogResult.OK) { progress.Text = "Downloaded, not set up."; Rebuild(); Got(s.Pack); return; }
             busy = true; UpdateButtons();
             try { progress.Text = setUp(s.Pack.Path, s.Pack); }
             catch (Exception e) { progress.Text = "It couldn't be set up: " + e.Message; }
-            busy = false; dirty = true; UpdateButtons();
+            busy = false; Rebuild();
+            Got(s.Pack);
+            if (Sel?.SetUp == true && Sel.Pack.Id == id && (Sel.Tally.Mine?.Stars ?? 0) == 0 && Me != null && Sel.Status != Trust.Status.Mine) Remind(s.Pack, "When you have played " + s.Pack.Manifest.name + ", you can give it stars here.");
         }
 
         /// <summary>The selected mission's maps seen large (MapOverview.cs, added 2026-12-24); downloaded first when it isn't here, never imported.</summary>
@@ -266,7 +402,7 @@ namespace MissionImporter.Sharing
             var s = Sel;
             if (s == null || busy) return;
             string id = s.Pack.Id;
-            if (!s.Local) { await Fetch(); s = Sel; if (s == null || s.Pack.Id != id || !s.Local) return; }
+            if (!s.Local) { await Fetch(); s = Sel; if (IsDisposed || s == null || s.Pack.Id != id || !s.Local) return; Got(s.Pack); }
             string file = s.Pack.Path, creator = s.Pack.Creator, only = null;
             if (MissionSet.Is(s.Pack.Manifest))
                 using (var c = new MissionChooser("View map", "Which mission of this pack do you want to see?", "View map", s.Pack.Manifest.missions.Select(n => (n, "", false)), one: true))
@@ -282,7 +418,12 @@ namespace MissionImporter.Sharing
             using (var f = new MapOverview(m, creator, data, import == null ? (Action)null : () => { Pick(id); Import(); })) f.ShowDialog(this);
         }
 
-        async void Download() => await Fetch();
+        async void Download()
+        {
+            var s = Sel;
+            await Fetch();
+            if (!IsDisposed && s != null && !s.Local && svc.Library.Get(s.Pack.Id) != null) Got(s.Pack);
+        }
 
         async Task Fetch()
         {
@@ -310,7 +451,8 @@ namespace MissionImporter.Sharing
             if (s.Status == Trust.Status.NameClash &&
                 MessageBox.Show(this, "Another key has used the name " + s.Pack.Creator + " before: this may not be the player you know.\n\nImport it anyway?", Text, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) return;
             import(s.Pack.Path);
-            dirty = true;
+            Rebuild();
+            if (Sel?.SetUp == true) Got(s.Pack);
         }
 
         void Block()
@@ -414,6 +556,26 @@ namespace MissionImporter.Sharing
             Rebuild();
         }
 
+        /// <summary>For the checks of --vote-shot (added 2026-12-26): a picture with a mission picked, a rating as by a click, the keys as they are pressed.</summary>
+        internal void ShotOf(string path, string pick)
+        {
+            Rebuild();
+            if (pick != null && tiles.ContainsKey(pick)) Pick(pick);
+            Application.DoEvents(); PerformLayout(); Application.DoEvents();
+            using (var bmp = new Bitmap(Width, Height)) { DrawToBitmap(bmp, new Rectangle(0, 0, Width, Height)); bmp.Save(path); }
+        }
+        internal void RateForCheck(string id, int stars) { Rebuild(); Pick(id); Rate(stars); }
+        internal void RebuildForCheck() => Rebuild();
+        internal string KeysForCheck(string id)
+        {
+            Rebuild();
+            var all = grid.Controls.OfType<Tile>().ToList();
+            TileKey(all[0], new KeyEventArgs(Keys.Right));
+            string there = Sel?.Pack.Manifest.name;
+            Pick(id); TileKey(tiles[id], new KeyEventArgs(Keys.D4));
+            return "the right arrow goes from " + all[0].Item.Pack.Manifest.name + " to " + there + " (" + (there == all[1].Item.Pack.Manifest.name) + "), 4 gives " + (Sel.Tally.Mine?.Stars ?? 0) + " stars";
+        }
+
         /// <summary>Draws the window to a picture, for checking (--share-shot).</summary>
         public void Shot(string path)
         {
@@ -431,8 +593,11 @@ namespace MissionImporter.Sharing
             public Tile()
             {
                 SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
-                Size = new Size(300, 318); Margin = new Padding(6); Cursor = Cursors.Hand;
+                SetStyle(ControlStyles.Selectable, true);
+                Size = new Size(300, 338); Margin = new Padding(6); Cursor = Cursors.Hand; TabStop = true;
             }
+
+            protected override bool IsInputKey(Keys k) => k == Keys.Left || k == Keys.Right || k == Keys.Up || k == Keys.Down || k == Keys.Enter || base.IsInputKey(k);
 
             protected override void OnPaint(PaintEventArgs e)
             {
@@ -456,6 +621,11 @@ namespace MissionImporter.Sharing
                 using (var f = new Font("Segoe UI", 10.5f, FontStyle.Bold))
                     TextRenderer.DrawText(g, p.Manifest.name, f, new Rectangle(6, y, 288, 20), Text1, TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
                 y += 21;
+                var v = Item.Tally;
+                StarArt.Draw(g, 8, y + 1, 14, v.Average, StarArt.On);
+                TextRenderer.DrawText(g, v.Count == 0 ? "not rated yet" : v.Average.ToString("0.0") + "  (" + v.Count + (v.Full ? "+" : "") + ")", Font, new Point(10 + StarArt.WidthOf(14), y), v.Count == 0 ? Muted : Text1, TextFormatFlags.NoPrefix);
+                TextRenderer.DrawText(g, RatingPanel.Many(v.Downloads, "download", v.Full), Font, new Rectangle(150, y, 144, 18), v.Downloads == 0 ? Muted : Text1, TextFormatFlags.Right | TextFormatFlags.NoPrefix);
+                y += 20;
                 Color tc = Item.Status == Trust.Status.Mine ? Good : Item.Status == Trust.Status.Known ? Info : Item.Status == Trust.Status.New ? Warn : Bad;
                 string who = Item.Status == Trust.Status.Mine ? "yours" : Item.Status == Trust.Status.Known ? "seen before" : Item.Status == Trust.Status.New ? "new creator"
                     : Item.Status == Trust.Status.NameClash ? "NAME CLASH: another key used this name" : "blocked";

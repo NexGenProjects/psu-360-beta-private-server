@@ -241,6 +241,12 @@ namespace MissionImporter.Sharing
         }
         /// <summary>The mission made of this creator's pack of that name, when there is one.</summary>
         public static Row Of(string shared, string fingerprint) => Load().FirstOrDefault(r => r.Shared == shared && r.Fingerprint == fingerprint);
+        /// <summary>Whether a pack, or any version or part of it, was set up on this PC (rows: Load; added 2026-12-26: only then can it be rated).</summary>
+        public static bool Has(List<Row> rows, SharedPack p)
+        {
+            var parts = MissionSet.Is(p.Manifest) ? new HashSet<string>(p.Manifest.missions) : null;
+            return rows.Any(r => r.Fingerprint == p.Fingerprint && (r.Id == p.Id || (parts?.Contains(r.Shared) ?? r.Shared == p.Manifest.name)));
+        }
         public static void Note(string mission, MissionPack.Manifest man, string id)
         {
             var l = Load(); l.RemoveAll(r => r.Mission == mission || r.Shared == man.name && r.Fingerprint == man.creator.fingerprint);

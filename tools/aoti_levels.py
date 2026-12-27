@@ -13,6 +13,13 @@ The program reads class levels past 10 only through three clamps to 10 (823E482C
    (~/psu-work/items/classes/aoti_type_rates.json, made by classes/finish/make_rates.py from re-psupedia's type pages): hp, stat and race
    rates of their class rows, points kept, under 'aoti' only ('beta' writes the beta's own file).
 
+Levels 201-300 (added 2026-12-26) are ours: Sega made none. levels.json aoti_level_cap 300 uses them, 200 or less leaves them out everywhere.
+ - HP and stats: Sega's own rise a level, which is the same whole number for every level from 150 to 200 (two odd rows in its file aside).
+ - XP: Sega's rise a level turns steep after 185 (12% more each level at 200; kept up it would reach 5,000,000,000,000 at 300, past 32 bits, and the
+   last climb alone 3,200,000,000). So each level takes as much more than the one before as Sega's did on average from 150 to 200: 85,507.
+   Level 300 is at 996,279,750, under the 999,999,999 the program takes with tools/level_patch.py.
+ - the program reads them through tools/level_patch.py's rows (in the game patch while the cap is over 200) and a file with 300 rows a table.
+
 What it does:
   sheets  levels.json and class_levels.json from the two files: AOTI's rows with in_beta (and beta when the beta's numbers differ).
           Keeps level_rules and aoti_level_cap; levels.json level_rules ('aoti' / 'beta') picks the set for the server, gen and this tool.
@@ -22,8 +29,10 @@ What it does:
           DATA/Item Manager backup, and a copy of what it replaces in ~/psu-work/items/levels/backup/<time>/. Idempotent.
   check   both packs hold the file level_rules asks for.
 
+ - job 15, Braver (sheets/new_class.json, added 2026-12-26): all 100 in every file as well; its rates come from tools/new_class.py rates().
+
 usage: python -I tools/aoti_levels.py sheets|write|check"""
-import json, os, shutil, struct, sys, time
+import json, os, shutil, statistics, struct, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -40,6 +49,8 @@ SHEETS = os.path.join(ROOT, 'sheets')
 NAME = 'PlyLevelParamData.ynr'
 PACKS = ('ga_PlyCommon.nbl', 'ga_tbl.nbl')
 JOBS, TABLES, LEVELS = 16, 8, 200
+MOST = 300                        # the levels levels.json holds: Sega's 200 and ours (added 2026-12-26)
+FIT_FROM = 150                    # ours go on from what Sega's do from this level to 200
 LEVEL_ROW, CLASS_ROW = 0x18, 0x10
 KEEP_BETA = (3, 4, 5, 6)          # root pointers whose data stay the beta's
 TYPE_RATES = HOME + '/psu-work/items/classes/aoti_type_rates.json'      # added 2026-12-22: jobs 10-14's rates (see the header)
@@ -73,7 +84,7 @@ def change_files(d, newfiles):
 
 
 def decode(b):
-    """{'head': 6 numbers, 'ptrs': 7 offsets, 'jobs': [16 x [rows]], 'tables': [8 x [200 rows]], 'parts': {k: (start, end)}}"""
+    """{'head': 6 numbers, 'ptrs': 7 offsets, 'jobs': [16 x [rows]], 'tables': [8 x [200 or 300 rows]], 'parts': {k: (start, end)}}"""
     root = u32(b, 8)
     head = struct.unpack('>6H', b[root:root + 12])
     ptrs = [u32(b, root + 12 + 4 * k) for k in range(7)]
@@ -89,7 +100,7 @@ def decode(b):
     tables = []
     for at in tabs_at:
         rows = []
-        for lv in range(LEVELS):
+        for lv in range(head[3]):
             r = b[at + lv * LEVEL_ROW:at + (lv + 1) * LEVEL_ROW]
             exp, hp = struct.unpack('>IH', r[0:6])
             rows.append({'exp': exp, 'hp': hp, 'stats': list(struct.unpack('>8H', r[8:24]))})
@@ -132,6 +143,8 @@ def hybrid():
 
 def typed_source(job, level):
     """Where a TYPE_RATES row's numbers came from (added 2026-12-22)."""
+    if job == 15:      # added 2026-12-26
+        return "tools/new_class.py: our Hunter's x Portable 2 Infinity's own Braver / Hunter (tools/braver_infinity.json)"
     j = json.load(open(TYPE_RATES, encoding='utf-8'))['jobs'][str(job)]
     if level > 20:
         return "re-psupedia %s type level 20's (its tables stop at 20)" % j['name']
@@ -139,8 +152,13 @@ def typed_source(job, level):
     return 're-psupedia %s type level %d' % (j['name'], level) + (' (%s: "--" there, linear between its known levels)' % ', '.join(guessed) if guessed else '')
 
 
+def online_rates():
+    return bool(json.load(open(os.path.join(SHEETS, 'levels.json'), encoding='utf-8')).get('online_type_rates', False))
+
+
 def type_rates():
-    """{job: [rows]} from TYPE_RATES (added 2026-12-22); only jobs whose AOTI rows are still all 100, so the file's own numbers always win."""
+    """{job: [rows]} from TYPE_RATES (added 2026-12-22): jobs whose AOTI rows are all 100, and with levels.json online_type_rates (added 2026-12-26, 'Yes, use AOTI's')
+    the seven whose rows in the file are stand-ins (Fortefighter a copy of Fighgunner and so on; the servers had the real ones)."""
     if not os.path.exists(TYPE_RATES):
         return {}
     a = decode(aoti_file()[0])
@@ -148,12 +166,17 @@ def type_rates():
     for job, j in json.load(open(TYPE_RATES, encoding='utf-8'))['jobs'].items():
         job = int(job)
         rows = a['jobs'][job]
-        if any(r['hp_rate'] != 100 or set(r['stat_rates']) != {100} or set(r['race_rates']) != {100} for r in rows):
+        if j.get('online'):
+            if not online_rates():
+                continue
+        elif any(r['hp_rate'] != 100 or set(r['stat_rates']) != {100} or set(r['race_rates']) != {100} for r in rows):
             continue
         if [r['class_level'] for r in j['rows']] != list(range(1, len(rows) + 1)) or not all(
                 0 < v < 256 for r in j['rows'] for v in [r['hp_rate']] + r['stat_rates'] + r['race_rates']):
             raise SystemExit('%s: job %d needs class levels 1-%d, every rate a byte' % (TYPE_RATES, job, len(rows)))
         out[job] = j['rows']
+    import new_class      # added 2026-12-26: job 15, Braver (sheets/new_class.json), whose rows are all 100 in every file of Sega's too
+    out.update(new_class.type_rates(a['jobs']))
     return out
 
 
@@ -165,8 +188,55 @@ def rules():
     return r
 
 
+def cap():
+    return json.load(open(os.path.join(SHEETS, 'levels.json'), encoding='utf-8')).get('aoti_level_cap', LEVELS)
+
+
+def more_levels(rows):
+    """One table's levels 201-300 (added 2026-12-26; see the header)."""
+    sega = rows[FIT_FROM - 1:LEVELS]
+    rise = lambda get: statistics.mode(get(b) - get(a) for a, b in zip(sega, sega[1:]))
+    hp, stats = rise(lambda r: r['hp']), [rise(lambda r: r['stats'][i]) for i in range(8)]
+    step = lambda lv: rows[lv - 1]['exp'] - rows[lv - 2]['exp']
+    climb = (step(LEVELS) - step(FIT_FROM)) // (LEVELS - FIT_FROM)
+    exp, need, out = rows[LEVELS - 1]['exp'], step(LEVELS), []
+    for n in range(1, MOST - LEVELS + 1):
+        need += climb
+        exp += need
+        out.append({'exp': exp, 'hp': rows[LEVELS - 1]['hp'] + n * hp, 'stats': [v + n * s for v, s in zip(rows[LEVELS - 1]['stats'], stats)]})
+    return out
+
+
+def longer(b, ps):
+    """The file with 300 rows in each level table (added 2026-12-26): the tables stand one after another, so each grows in its place, what
+    follows moves up, and the pointers with it."""
+    d = decode(b)
+    root = u32(b, 8)
+    at = [u32(b, d['ptrs'][1] + 4 * t) for t in range(TABLES)]
+    old, new = LEVELS * LEVEL_ROW, MOST * LEVEL_ROW
+    if d['head'][3] != LEVELS or at != [at[0] + t * old for t in range(TABLES)] or struct.unpack('<I', b[4:8])[0] != len(b) - 0x10:
+        raise SystemExit('PlyLevelParamData: not the layout expected, so its level tables cannot be made longer')
+    end = at[0] + TABLES * old
+
+    def moved(o):
+        return o if o < at[0] else o + TABLES * (new - old) if o >= end else at[0] + (o - at[0]) // old * new + (o - at[0]) % old
+    out = bytearray(b[:at[0]])
+    for t in range(TABLES):
+        out += b[at[t]:at[t] + old]
+        for r in more_levels(d['tables'][t]):
+            out += struct.pack('>IHH8H', r['exp'], r['hp'], 0, *r['stats'])
+    out += b[end:]
+    for o in set(ps) | {8}:      # +8 names the root and is not in the pack's pointer list
+        out[moved(o):moved(o) + 4] = struct.pack('>I', moved(u32(b, o)))
+    out[moved(root) + 6:moved(root) + 8] = struct.pack('>H', MOST)
+    out[4:8] = struct.pack('<I', len(out) - 0x10)
+    return bytes(out), [moved(o) for o in ps]
+
+
 def wanted():
-    return hybrid() if rules() == 'aoti' else beta_file()
+    if rules() != 'aoti':
+        return beta_file()
+    return longer(*hybrid()) if cap() > LEVELS else hybrid()
 
 
 # ---- sheets
@@ -176,8 +246,11 @@ LEVELS_ABOUT = ("The game's level table, one row per race, sex and level. exp: t
                 "the same numbers). in_beta: the beta's table has the level (1-100; its rows 101-200 are zero); beta: the beta's numbers where they "
                 "differ (Newman level 100). level_rules (added 2026-12-22) picks the set for the server (gen: Zones.Levels, Zones.ClassLevels, "
                 "LevelCap, ClassLevelCap), for tools/aoti_levels.py write (the client's PlyLevelParamData.ynr in ga_PlyCommon.nbl and ga_tbl.nbl) and "
-                "for gen's game patch (rows levels-aoti-* only under 'aoti'): 'aoti' = AOTI's levels up to aoti_level_cap (200 at most: the "
-                "program clamps levels to 200) and 30 class levels; 'beta' = the beta's 100 levels and 10 class levels. After a change: "
+                "for gen's game patch (rows levels-aoti-* only under 'aoti'): 'aoti' = AOTI's levels up to aoti_level_cap and 30 class levels; "
+                "aoti_level_cap 300 (added 2026-12-26) adds levels 201-300, which are ours (made: Sega's own rise in HP and stats goes on, XP as "
+                "tools/aoti_levels.py says) and brings tools/level_patch.py's rows into the game patch, for the program itself stops at 200; "
+                "200 puts everything back to Sega's; online_type_rates (added 2026-12-26) true: Fighgunner to Protranser with the numbers of the finished game's servers, false: the file's stand-ins "
+                "(then tools/aoti_levels.py sheets, write, gen, build); 'beta' = the beta's 100 levels and 10 class levels. After a change: "
                 "tools/aoti_levels.py write, preflight, gen, build. A saved character keeps its level and XP under either set: past the cap it "
                 "plays, shows and gains as the cap (its own numbers stay saved and come back under a higher cap); XP past its level's next "
                 "level gives that level at the next XP; a level is never lowered.")
@@ -185,7 +258,7 @@ CLASS_ABOUT = ("The game's class levels: one row per class and class level. poin
                "stat_rates (ATP, DFP, ATA, EVP, STA, luck, TP, MST) and race_rates (human, newman, cast, beast) replace class level 1's in class_stats "
                "as the class levels up. Rows are PSU AOTI's 30 class levels for all 16 job numbers (PlyLevelParamData.ynr of the AOTI 360 "
                "package; jobs 10-15 have all rates 100 there: jobs 10-14's are re-psupedia's type tables instead, ~/psu-work/items/classes/"
-               "aoti_type_rates.json, added 2026-12-22; job 15 keeps the 100s). in_beta: the beta has the class level (1-10); beta: the beta's numbers where they "
+               "aoti_type_rates.json, added 2026-12-22, and so are jobs 3-9's since 2026-12-26 while levels.json online_type_rates is true; job 15's, Braver, come from Portable 2 Infinity's own, tools/new_class.py, added 2026-12-26). in_beta: the beta has the class level (1-10); beta: the beta's numbers where they "
                "differ (Force and Protranser luck rates). levels.json level_rules picks AOTI's 30 or the beta's 10 (added 2026-12-22). Mission "
                "points are never taken away: under the beta's set a class past 2250 points stays at class level 10 and keeps them. "
                "Generated into Zones.ClassLevels.")
@@ -197,19 +270,23 @@ def sheets():
     typed = type_rates()
     path = os.path.join(SHEETS, 'levels.json')
     old = json.load(open(path, encoding='utf-8'))
-    level_rules, cap = old.get('level_rules', 'aoti'), old.get('aoti_level_cap', LEVELS)
+    level_rules, cap, online = old.get('level_rules', 'aoti'), old.get('aoti_level_cap', LEVELS), online_rates()
     rows = []
     for key in range(TABLES):
-        for lv in range(LEVELS):
-            r, br = a['tables'][key][lv], b['tables'][key][lv]
+        for lv, r in enumerate(a['tables'][key]):
+            br = b['tables'][key][lv]
             in_beta = br['exp'] > 0 or lv == 0
             row = {'id': 'r%d-s%d-l%d' % (key // 2, key % 2, lv + 1), 'race': key // 2, 'sex': key % 2, 'level': lv + 1,
                    'exp': r['exp'], 'hp': r['hp'], 'stats': r['stats'], 'in_beta': in_beta}
             if in_beta and br != r:
                 row['beta'] = br
             rows.append(row)
+        for n, r in enumerate(more_levels(a['tables'][key])):      # added 2026-12-26: ours, marked made
+            lv = LEVELS + 1 + n
+            rows.append({'id': 'r%d-s%d-l%d' % (key // 2, key % 2, lv), 'race': key // 2, 'sex': key % 2, 'level': lv, 'exp': r['exp'], 'hp': r['hp'],
+                         'stats': r['stats'], 'in_beta': False, 'made': True})
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
-        json.dump({'sheet': 'levels', 'about': LEVELS_ABOUT, 'level_rules': level_rules, 'aoti_level_cap': cap,
+        json.dump({'sheet': 'levels', 'about': LEVELS_ABOUT, 'level_rules': level_rules, 'aoti_level_cap': cap, 'online_type_rates': online,
                    'columns': ['id', 'race', 'sex', 'level', 'exp', 'hp', 'stats', 'in_beta'], 'rows': rows}, f, indent=0, ensure_ascii=False)
         f.write('\n')
     crows = []
@@ -221,7 +298,7 @@ def sheets():
             if lv < b['head'][1] and b['jobs'][job][lv] != r:
                 row['beta'] = b['jobs'][job][lv]
             row['source'] = ('AOTI PlyLevelParamData.ynr class table %d row %d' % (job, lv) if job not in typed else      # added 2026-12-22
-                             'points: AOTI PlyLevelParamData.ynr class table %d row %d; rates: %s (aoti_type_rates.json)' % (job, lv, typed_source(job, lv + 1))) + (
+                             'points: AOTI PlyLevelParamData.ynr class table %d row %d; rates: %s%s' % (job, lv, typed_source(job, lv + 1), '' if job == 15 else ' (aoti_type_rates.json)')) + (
                 ' (beta: its own row %d)' % lv if 'beta' in row else '')
             crows.append(row)
     with open(os.path.join(SHEETS, 'class_levels.json'), 'w', encoding='utf-8', newline='\n') as f:

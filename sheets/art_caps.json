@@ -252,6 +252,21 @@
     "support_technic": 10
    },
    "source": "re-psupedia Photon arts page, PA level caps (saved copy psu-work/wiki/pa_Photon_arts.html), column MF: skill --, bullet --, attack TECHNICs 50, support TECHNICs 10; beta rules (one technic cap): held to 30 (the beta's highest art level), '--' = 1; aoti: the page's numbers, 0 = '--'; 'converting everything to aoti' (2026-12-22)"
+  },
+  {
+   "id": "braver",
+   "job": 15,
+   "class": "Braver",
+   "skill_cap": 1,
+   "aoti": {
+    "skill": 0,
+    "bullet": 0,
+    "attack_technic": 0,
+    "support_technic": 0
+   },
+   "source": "Braver (sheets/new_class.json): no arts, as it can hold no weapon to use them with; 1 is the least the beta rules' columns take. Known arts keep their level. Added 2026-12-26",
+   "bullet_cap": 1,
+   "technic_cap": 1
   }
  ]
 }

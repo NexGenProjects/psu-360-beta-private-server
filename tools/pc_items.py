@@ -682,7 +682,7 @@ def load_beta_values():
         except ValueError:
             continue
         out += [dict(e, _file=os.path.basename(path)) for e in (s.get('beta_values', []) if isinstance(s, dict) else [])]
-    return out
+    return materials_mended(out)
 
 
 def class_bits_row(row, at, rules):
@@ -778,9 +778,11 @@ def beta_recipe_now(boards, e):
 
 
 def beta_recipe_state(e, now):
-    """added 2026-12-22: 'in', 'was' or 'other'."""
+    """added 2026-12-22: 'in', 'was', 'first' (2026-12-26: AOTI's first material with the beta's other three, as written before board_write was mended) or 'other'."""
     if now == {'output': e['output'], 'materials': e['materials']}:
         return 'in'
+    if now and now['output'] == e['output'] and now['materials'] == e['materials'][:1] + e['was']['materials'][1:]:
+        return 'first'
     return 'was' if now == e['was'] else 'other'
 
 
@@ -792,7 +794,7 @@ def beta_values_recipes(boards, entries, report, skipped):
             continue
         now = beta_recipe_now(boards, e)
         state = beta_recipe_state(e, now)
-        if state == 'in':
+        if state in ('in', 'first'):      # 'first' stays: tools/aoti_boards.py --own gives those the other three
             continue
         if state == 'other':
             skipped.append('beta_values %s %s recipe: %s (kept)' % (e['code'], e.get('name', ''), 'no row' if now is None else 'not its staged was'))
@@ -1127,8 +1129,15 @@ def board_rows(files, kind):
 
 
 def board_recipe(files, kind, i):
-    o = bytes(by_name(files, kind + 'Output').d[0x14 + i * 0xA4:0x14 + (i + 1) * 0xA4])
-    m = [bytes(by_name(files, kind + 'Material%d' % k).d[0x14 + i * 0x44:0x14 + (i + 1) * 0x44]) for k in range(1, 5)]
+    """A board's Output row and its four Material rows. Every <Kind>MaterialN.ynr holds the tables of all four materials; its root says which is its
+    own (mended 2026-12-26: until then the first table was read, and written, in each of the four files)."""
+    f = by_name(files, kind + 'Output')
+    at = f.root() + 4 + i * 0xA4
+    o, m = bytes(f.d[at:at + 0xA4]), []
+    for k in range(1, 5):
+        f = by_name(files, kind + 'Material%d' % k)
+        at = f.root() + 4 + i * 0x44
+        m.append(bytes(f.d[at:at + 0x44]))
     return o, m
 
 
@@ -1139,19 +1148,39 @@ def board_empty(files, kind, i):
 
 
 def board_write(files, kind, i, param, output, materials):
-    def put(stem, w, data):
-        f = by_name(files, stem)
-        at = 0x14 + i * w
-        if at + w > len(f.d):
-            raise ValueError(stem + ': row %d is past the table' % i)
+    if i >= BOARD_CAP:
+        raise ValueError('%s: row %d is past the table' % (kind, i))
+    for stem, w, data in [('Param', 5, param), ('Output', 0xA4, output)] + [('Material%d' % (k + 1), 0x44, m) for k, m in enumerate(materials)]:
+        f = by_name(files, kind + stem)
+        at = f.root() + 4 + i * w
+        if len(data) != w or at + w > len(f.d):
+            raise ValueError('%s%s: row %d is past the table' % (kind, stem, i))
         f.d[at:at + w] = data
-    put(kind + 'Param', 5, param)
-    put(kind + 'Output', 0xA4, output)
-    for k in range(4):
-        put(kind + 'Material%d' % (k + 1), 0x44, materials[k])
+        if stem != 'Param' and f.u32(f.root()) <= i:      # how many rows the table has (Param has its own count, 16 bits)
+            f.set32(f.root(), i + 1)
     f = by_name(files, kind + 'Param')
     if i >= f.u16(0x10):
         f.set16(0x10, i + 1)
+
+
+def materials_mended(entries):
+    """added 2026-12-26: the staging files written before today hold a board's first material four times (board_recipe above). Those get the real four, read
+    again from the file they came from: AOTI's, and for a beta_values recipe's `was` the beta's own."""
+    files = {}
+
+    def real(name, kind, code):
+        if name not in files:
+            files[name] = read_nbl(name)
+        i = board_rows(files[name], kind).get(code)
+        return None if i is None else [m.hex() for m in board_recipe(files[name], kind, i)[1]]
+    for e in entries:
+        b, code = e.get('board') or (e if e.get('what') == 'recipe' else None), e['code'] if 'code' in e else ''
+        if not b:
+            continue
+        for d, name in [(b, os.path.join(AOTI, BOARD))] + ([(b['was'], original(BOARD))] if b.get('was') else []):
+            if len(set(d['materials'])) == 1:
+                d['materials'] = real(name, b['kind'], code) or d['materials']
+    return entries
 
 
 def output_entries(output):
@@ -1466,7 +1495,7 @@ def load_stages():
         extra += s.get('extra_rows', [])
         left += [dict(x, _file=os.path.basename(path)) for x in s.get('left_out', [])]
         used.append(os.path.basename(path))
-    return items, extra, left, used
+    return materials_mended(items), extra, left, used
 
 
 def read_json(path, default):
@@ -2116,7 +2145,8 @@ def check():
     bad = 0
     # every old item reads as before
     catalog = [r['item'] for r in json.load(open(os.path.join(SHEETS, 'item_catalog.json'), encoding='utf-8'))['rows']
-               if 'tools/room_ticket.py' not in r.get('source', '')]      # added 2026-12-25: the room ticket is no old item (room_ticket.py checks it)
+               if 'tools/room_ticket.py' not in r.get('source', '')      # added 2026-12-25: the room ticket is no old item (room_ticket.py checks it)
+               and 'tools/unused_weapons.py' not in r.get('source', '')]      # added 2026-12-26: nor are the weapons Sega left unused (unused_weapons.py check)
     bv = load_beta_values()      # added 2026-12-22: the beta's own values a staging file changes (beta_values) are checked against those
     bv_common = {e['code']: e['value'] for e in bv if e['what'] == 'common'}
     bv_price = {e['code']: e['price'] for e in bv if e['what'] == 'price'}
@@ -2152,7 +2182,8 @@ def check():
                 continue
             (n, p), (n2, p2) = groups_rows(fw, g), groups_rows(fn, g)
             if n2 < n or fw.d[p:p + n * w] != fn.d[p2:p2 + n * w]:
-                staged = lambda i: bv_rows.get((name + '.ynr', g, i))      # added 2026-12-22: a beta_values row (checked below) may differ
+                staged = lambda i: bv_rows.get((name + '.ynr', g, i)) or (      # added 2026-12-22: a beta_values row (checked below) may differ
+                    name == 'itemBoardParam' and c_was.get('0d%02x%02x00' % (g, i)) in (None, 0xC0))      # added 2026-12-26: so may the filler of a number that was no board
                 if n2 < n or any(fw.d[p + i * w:p + (i + 1) * w] != fn.d[p2 + i * w:p2 + (i + 1) * w] and not staged(i) for i in range(n)):
                     print('CHANGED rows', name, g); bad += 1
     cb = load_class_bits()      # added 2026-12-22: a class mask the staged class_bits set (+0x10, 'from' -> 'to') is the only change allowed
@@ -2174,6 +2205,7 @@ def check():
                         and (fw.name, m, i) not in bv_rows:      # added 2026-12-22: a beta_values row is checked below
                     print('CHANGED weapon row', fw.name, m, i); bad += 1
     # every staged item that went in
+    short = []
     for it in items:
         code = it['code']
         if code not in imported:
@@ -2184,9 +2216,15 @@ def check():
         ok = c_now.get(code) is not None and nm.strip() == it['name'].strip() and price == int(it['price'])
         if it.get('board'):
             rows = board_rows(b_now, it['board']['kind'])
-            ok = ok and code in rows and board_recipe(b_now, it['board']['kind'], rows[code])[0].hex() == it['board']['output']
+            now = board_recipe(b_now, it['board']['kind'], rows[code]) if code in rows else (b'', [])
+            ok = ok and now[0].hex() == it['board']['output']
+            if [m.hex() for m in now[1]] != it['board']['materials']:      # added 2026-12-26
+                short.append(code)
         print(('ok  ' if ok else 'BAD ') + code, it['name'], price, 'common', c_now.get(code))
         bad += not ok
+    if short:
+        print('%d board(s) without AOTI\'s four materials (tools/aoti_boards.py go): %s' % (len(short), ' '.join(short[:6]) + (' ...' if len(short) > 6 else '')))
+        bad += len(short)
     bad += check_fg_names(items, imported, catalog)      # added 2026-12-22
     bad += check_text_lines(cb)      # added 2026-12-22
     bad += check_beta_values(bv, cb, p_now, c_now, v_now, b_now)      # added 2026-12-22
@@ -2202,7 +2240,11 @@ def check_beta_values(bv, cb, param, common, values, boards=None):
         if e['what'] == 'sheet':
             continue
         if e['what'] == 'recipe':      # added 2026-12-22
-            if boards is None or beta_recipe_state(e, beta_recipe_now(boards, e)) != 'in':
+            state = 'other' if boards is None else beta_recipe_state(e, beta_recipe_now(boards, e))
+            if state == 'first':
+                counts['recipe with AOTI\'s first material only (tools/aoti_boards.py --own)'] = counts.get('recipe with AOTI\'s first material only (tools/aoti_boards.py --own)', 0) + 1
+                continue
+            if state != 'in':
                 print('BAD beta_values %s %s recipe: not as staged' % (e['code'], e.get('name', '')))
                 bad += 1
             counts['recipe'] = counts.get('recipe', 0) + 1
@@ -2289,6 +2331,10 @@ def check_fg_names(items, imported, catalog):
             place = (GENERAL_TEXT, room_ticket.GROUP, room_ticket.number(x.code))
             if x.names and text_at(now, place, l) == x.names[l]:
                 placed.setdefault((lang_file(GENERAL_TEXT, l),) + place[1:], x.code)
+        import new_class      # added 2026-12-26: Braver's name and description, in or not (new_class.py check reads them)
+        for line, text in new_class.texts()[l].items():
+            if text_at(now, ('PlayerText_AE.bin', 0, line), l) == text:
+                placed.setdefault((lang_file('PlayerText_AE.bin', l), 0, line), 'new_class')
         for f, group in (('pspi_clothes', 5), ('pspi_cast', 11)):      # added 2026-12-25: Portable 2 Infinity's outfits and CAST sets, checked by tools/pspi_clothes.py and pspi_cast.py
             for r in read_json(os.path.join(SHEETS, f + '.json'), {'rows': []})['rows']:
                 k = ('ItemCostumeText_%s.bin' % l, group, r['position'])

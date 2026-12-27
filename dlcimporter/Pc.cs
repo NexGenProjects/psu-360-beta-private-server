@@ -20,8 +20,7 @@ namespace NpcViewer
     ///    0x30 bytes), and the root's extension (root +0x44 up to the header's +0x14) where the header's +0xC is set, which the 360 keeps as
     ///    it is: 1,145 of 1,188 shapes the same as the 360's in 25 maps, the rest differ in content (other versions of the same file);
     ///  - texture lists .xnt (NXTL): numbers reversed, names kept, each entry's +8 two 16-bit numbers;
-    ///  - particles .dat (YPD0): numbers reversed except the magic, the name (+0x10 set: {length, text} at +0x18) and the string table
-    ///    {count, 0, end of each, text}; names of shapes in it get the 360's extensions; version 0x1F becomes 0x20 as the 360's have;
+    ///  - particles .dat (YPD0): numbers reversed except the magic and the text of its two name lists {count, places, length, text}; names of shapes in it get the 360's extensions; version 0x1F becomes 0x20 as the 360's have;
     ///  - motions .xnm/.xnv/.xna (NXMO/NXMA/NXNN) and map tables (.rel, NXR .xnr): the PSP's rules (Anim.cs, Tables.cs), the same layouts.
     /// </summary>
     static partial class Program
@@ -115,21 +114,34 @@ namespace NpcViewer
             if (Encoding.ASCII.GetString(b, 0, 4) != "YPD0") throw new Exception("not a particle file");
             Keep(o, b, 0, 4);
             if (PI(b, 4) == 31) Be(o, 4, 32);
-            int p = 0x18;
-            if (PI(b, 0x10) != 0) { int l = (PI(b, p) + 3) & ~3; Keep(o, b, p + 4, l); p += 4 + l; }
-            int cnt = PI(b, p);
-            if (cnt > 0 && cnt < 256)
+            // two lists of names, the bones' and the pictures': {count n, n places, length L, L bytes of names}. Until 2026-12-26 the first was read as at most one name, so a file with
+            // two bones (eff_trap_01_dmg_small.dat, in all 24 maps) had everything from there on turned from the wrong place, and the game read far outside it (82623C38).
+            int p = PI(b, 4) > 0x1A ? 0x10 : PI(b, 4) > 0x13 ? 0xC : 8;
+            for (int list = 0; list < 2; list++)
             {
-                int st = p + 8 + 4 * cnt, total = (PI(b, st - 4) + 3) & ~3;
-                Keep(o, b, st, Math.Min(total, b.Length - st));
-                for (int k = 0, a = st; k < cnt; k++, a = st + PI(b, p + 8 + 4 * (k - 1)))
+                int cnt = PI(b, p), st = p + 8 + 4 * cnt;
+                if (cnt < 0 || cnt > 256) throw new Exception("a particle file with " + cnt + " names");
+                int total = PI(b, st - 4);
+                if (total < 0 || (total & 3) != 0 || st + total > b.Length) throw new Exception("a particle file with a name list of " + total + " bytes");
+                Keep(o, b, st, total);
+                for (int k = 0; k < cnt; k++)
                 {
-                    int z = Array.IndexOf(b, (byte)0, a);
+                    int a = st + PI(b, p + 4 + 4 * k), z = a >= st && a < st + total ? Array.IndexOf(b, (byte)0, a) : -1;
+                    if (z < 0 || z >= st + total) throw new Exception("a particle file with a name outside its list");
                     if (z >= a + 4 && Pc360.TryGetValue(Encoding.ASCII.GetString(b, z - 4, 4), out string to)) Encoding.ASCII.GetBytes(to).CopyTo(o, z - 4);
                 }
+                p = st + total;
             }
+            Particles.Walk(o);
             ptrs = f.Ptrs;
             return o;
+        }
+
+        /// <summary>One particle file out of a PC package, as the 360's; null when the package has none of that name (MapCells.cs PcEffects).</summary>
+        static byte[] PcEffect(byte[] pack, string name)
+        {
+            var m = ReadPart(pack, 0, 0); var e = m.Entries.FirstOrDefault(x => NameOf(x) == name); if (e == null) return null;
+            return PcDat(new Models.Inner { Name = name, Lead = e.Lead, Sub = e.Sub, Bytes = Sub(m.Body, (int)e.Nums[0], (int)e.Nums[1]) }, out _);
         }
 
         /// <summary>A file's info chunk (NXIF, the entry's last 0x20 bytes) as the 360's: NYIF, its size still little-endian, the rest reversed.</summary>

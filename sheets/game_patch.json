@@ -901,6 +901,46 @@
    "source": "psu_demo.pe: the archive table at 827185F8 (12 bytes a row: id, entry count, name), row id 0x2D xf_ItemTechAll.afs (82016F88) at 82718628; 821D9C08 loads an effect by entry: refuses entries past 0x98 (821D9C2C), then 825EC7B0(name, entry, count 0x99) (821D9CD0), and gives it id 0x2D"
   },
   {
+   "id": "weapon-models-count",
+   "type": "be32",
+   "address": "0x82718620",
+   "value": "0x00000300",
+   "max_len": 4,
+   "original": "00000247",
+   "purpose": "The entry count the game registers for xf_ItemWeaponAll.afs (id 0x2C): 0x300 (was 0x247 = 583). tools/unused_weapons.py puts Sega's own models back at the end of the archive, those whose places the weapon imports of 0.6.371 gave to AOTI's weapons; room up to 0x300",
+   "source": "psu_demo.pe: the archive table at 827185F8 (12 bytes a row: id, entry count, name), row id 0x2C xf_ItemWeaponAll.afs at 8271861C; 821CB638 reads a weapon's model and piece from itemWeaponList and refuses a model past 0x246 (821CB6F4), 821CC230 loads it and refuses the same (821CC258), then 825EC7B0(name, model, count 0x247) (821CC4D0); the loaded model is kept by its number, its files are asked for by the piece's name. Request 2026-12-26: 'Is there any unused weapons that never made it?', 'Yes, bring them in'"
+  },
+  {
+   "id": "weapon-models-list",
+   "type": "be32",
+   "address": "0x821CB6F4",
+   "value": "0x2F0A0300",
+   "max_len": 4,
+   "original": "2F0A0247",
+   "purpose": "cmpwi cr6,r10,0x300 (was 0x247): a weapon may name a model up to 0x2FF",
+   "source": "psu_demo.pe: the archive table at 827185F8 (12 bytes a row: id, entry count, name), row id 0x2C xf_ItemWeaponAll.afs at 8271861C; 821CB638 reads a weapon's model and piece from itemWeaponList and refuses a model past 0x246 (821CB6F4), 821CC230 loads it and refuses the same (821CC258), then 825EC7B0(name, model, count 0x247) (821CC4D0); the loaded model is kept by its number, its files are asked for by the piece's name. Request 2026-12-26: 'Is there any unused weapons that never made it?', 'Yes, bring them in'"
+  },
+  {
+   "id": "weapon-models-check",
+   "type": "be32",
+   "address": "0x821CC258",
+   "value": "0x2F0B0300",
+   "max_len": 4,
+   "original": "2F0B0247",
+   "purpose": "cmpwi cr6,r11,0x300 (was 0x247): the weapon loader takes models up to 0x2FF",
+   "source": "psu_demo.pe: the archive table at 827185F8 (12 bytes a row: id, entry count, name), row id 0x2C xf_ItemWeaponAll.afs at 8271861C; 821CB638 reads a weapon's model and piece from itemWeaponList and refuses a model past 0x246 (821CB6F4), 821CC230 loads it and refuses the same (821CC258), then 825EC7B0(name, model, count 0x247) (821CC4D0); the loaded model is kept by its number, its files are asked for by the piece's name. Request 2026-12-26: 'Is there any unused weapons that never made it?', 'Yes, bring them in'"
+  },
+  {
+   "id": "weapon-models-reader",
+   "type": "be32",
+   "address": "0x821CC4D0",
+   "value": "0x38C00300",
+   "max_len": 4,
+   "original": "38C00247",
+   "purpose": "li r6,0x300 (was li r6,0x247): the entry count the weapon loader passes on with the archive name (the same 0x300 as weapon-models-count)",
+   "source": "psu_demo.pe: the archive table at 827185F8 (12 bytes a row: id, entry count, name), row id 0x2C xf_ItemWeaponAll.afs at 8271861C; 821CB638 reads a weapon's model and piece from itemWeaponList and refuses a model past 0x246 (821CB6F4), 821CC230 loads it and refuses the same (821CC258), then 825EC7B0(name, model, count 0x247) (821CC4D0); the loaded model is kept by its number, its files are asked for by the piece's name. Request 2026-12-26: 'Is there any unused weapons that never made it?', 'Yes, bring them in'"
+  },
+  {
    "id": "arts-part-names-more",
    "type": "bytes",
    "address": "0x8270F100",
@@ -1713,18 +1753,18 @@
   {
    "id": "boards-explain-cave",
    "type": "bytes",
-   "address": "0x8270DAC0",
-   "value": "2C0B000D40820018895F0001280A000A4180000C3860FFFF4BACCAE03D4082014BACCA50",
-   "max_len": 36,
-   "original": "000000000000000000000000000000000000000000000000000000000000000000000000",
-   "purpose": "821DA4D8: a board of kind 10-12 gets no explanation entry (-1) rather than group 33-35 of ItemGeneralText",
-   "source": "added 2026-12-22 (AOTI boards of kinds 10-12); found in psu_demo.pe"
+   "address": "0x8270DBA0",
+   "value": "2C0B000D4082004088FF00012807000A41800034814900088109000C7D0A4050280800524080000C4BACC934600000007CE73A147D4A3A14A16A00384BACC9D0600000003D4082014BACC948",
+   "max_len": 76,
+   "original": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "purpose": "821DA4D8: a board of kind 10-12 finds its text in group 38 + kind - 10 of ItemGeneralText's list in itemExplaneIndex, as its name; a file without those groups (tools/used_items.py adds them): no text, as before",
+   "source": "added 2026-12-26 (was: never a text, 2026-12-22, cave 8270DAC0); found in psu_demo.pe"
   },
   {
    "id": "boards-explain-branch",
    "type": "be32",
    "address": "0x821DA52C",
-   "value": "0x48533594",
+   "value": "0x48533674",
    "max_len": 4,
    "original": "3D408201",
    "purpose": "821DA4D8: lis r10,-0x7dff -> b to the explanation cave",
@@ -2054,10 +2094,10 @@
    "id": "classes-aoti-name-bound",
    "type": "be32",
    "address": "0x8238F1A0",
-   "value": "0x2B0B000E",
+   "value": "0x2B0B000F",
    "max_len": 4,
    "original": "2B0B0009",
-   "purpose": "cmplwi cr6,r11,14 (was cmplwi cr6,r11,9) in 8238F198 (job -> PlayerText line for the party list 8238BEC8, 823904A0 and the counter list 82306050): jobs 0-14 get 0x25 + job, a higher job Hunter (0x25) as before (added 2026-12-22)",
+   "purpose": "cmplwi cr6,r11,15 (was cmplwi cr6,r11,9) in 8238F198 (job -> PlayerText line for the party list 8238BEC8, 823904A0 and the counter list 82306050): jobs 0-15 get 0x25 + job, a higher job Hunter (0x25) as before (added 2026-12-22; job 15, Braver, 2026-12-26)",
    "source": "psu_demo.pe; AOTI 360 PlayerText_AE.bin (package.stfs ga_Text_AE.nbl) names the jobs 48-53 and describes 10-15 at 80-85; the beta has no data at 47-52 and nothing past 78 (~/psu-work/items/classes)"
   },
   {
@@ -2084,10 +2124,10 @@
    "id": "classes-aoti-desc-code",
    "type": "bytes",
    "address": "0x8270D1E0",
-   "value": "38BFFFF62B05000438BF00394D99002038BF00454E800020",
+   "value": "38BFFFF62B05000538BF00394D99002038BF00454E800020",
    "max_len": 24,
    "original": "000000000000000000000000000000000000000000000000",
-   "purpose": "code cave 8270D1E0 (CAVES.md classes-aoti-): the type change window description line, r5 = 0x39 + job for jobs 0-9 and 15, 0x45 + job for jobs 10-14 (PlayerText 79-83, the AOTI descriptions); uses r5 and cr6 only (added 2026-12-22)",
+   "purpose": "code cave 8270D1E0 (CAVES.md classes-aoti-): the type change window description line, r5 = 0x39 + job for jobs 0-9, 0x45 + job for jobs 10-15 (PlayerText 79-83, the AOTI descriptions, and 84, Braver, tools/new_class.py); uses r5 and cr6 only (added 2026-12-22; job 15 2026-12-26)",
    "source": "psu_demo.pe; AOTI 360 PlayerText_AE.bin (package.stfs ga_Text_AE.nbl) names the jobs 48-53 and describes 10-15 at 80-85; the beta has no data at 47-52 and nothing past 78 (~/psu-work/items/classes)"
   },
   {

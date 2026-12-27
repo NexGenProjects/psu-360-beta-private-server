@@ -26,6 +26,8 @@ namespace MissionImporter.Sharing
     ///    exchange); an editor that keeps failing is dropped;
     ///  - downloads a pack in 64 KB chunks from up to 3 editors at once, each chunk checked by its SHA-256, then the whole pack by
     ///    MissionPack.Open, before it is kept (and shared on).
+    ///  - passes votes on (added 2026-12-26: Votes.cs; stars and downloads): beside each catalog it asks what votes that editor knows and fetches
+    ///    those it lacks, so a mission's stars live on while whoever gave them is offline. Editors from before that are asked once and left alone.
     /// Limits on what it is sent: 64 editors talked to at once, 4 connections an address, 100 requests a second an address, frames of 8 MB,
     /// 500 packs a catalog, 50 addresses a peer list, 400 editors known; internet addresses must be public with a port of 1024 or more.
     /// </summary>
@@ -33,12 +35,18 @@ namespace MissionImporter.Sharing
     {
         public const int LanPort = 47585;
         static readonly IPAddress LanGroup = IPAddress.Parse("239.255.80.85");
+        static readonly string LanTag = "mshare1" + (Net.Apart == null ? "" : " " + Net.Apart);
+        static readonly int LanAt = Net.Apart == null ? LanPort : LanPort + 1 + Net.Apart.Sum(c => c) % 500;      // checks keep to themselves (Net.Apart)
 
         public sealed class Peer
         {
             public IPEndPoint Ep; public string Source; public bool Lan; public byte[] Id; public long Cv = -1;
             public DateTime Seen, CatalogAt = DateTime.MinValue; public int Fails; public bool Dirty = true, Busy;
             public HashSet<string> Has = new HashSet<string>();
+            // votes (added 2026-12-26): its hello's number for them, whether it knows of votes at all, what was fetched of each mission and what was given to it
+            public long Vv = -1; public bool VotesDirty, NoVotes; public DateTime VotesAt = DateTime.MinValue;
+            public Dictionary<string, (string Digest, uint Seq)> VotesGot = new Dictionary<string, (string, uint)>();
+            public Dictionary<string, long> VotesGiven = new Dictionary<string, long>();
             public string Key => Ep.ToString();
         }
 
@@ -46,6 +54,8 @@ namespace MissionImporter.Sharing
         public sealed class Remote { public SharedPack Pack; public Dictionary<string, byte[]> Roots = new Dictionary<string, byte[]>(); }
 
         public readonly ShareLibrary Library;
+        /// <summary>The stars and downloads this editor knows (added 2026-12-26).</summary>
+        public readonly Votes Votes;
         public readonly byte[] PeerId = new byte[20];
         public int Port { get; private set; }
         public bool Lan { get; private set; }
@@ -80,7 +90,7 @@ namespace MissionImporter.Sharing
         Task internetTask;
         public Action<string> Echo;
 
-        public PeerService(ShareLibrary lib) { Library = lib; using (var r = RandomNumberGenerator.Create()) r.GetBytes(PeerId); }
+        public PeerService(ShareLibrary lib) { Library = lib; Votes = new Votes(lib.Folder); using (var r = RandomNumberGenerator.Create()) r.GetBytes(PeerId); }
 
         public void Say(string s)
         {
@@ -131,7 +141,7 @@ namespace MissionImporter.Sharing
                     lanSock = new UdpClient(AddressFamily.InterNetwork);
                     lanSock.Client.ExclusiveAddressUse = false;
                     lanSock.Client.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.ReuseAddress, true);
-                    lanSock.Client.Bind(new IPEndPoint(IPAddress.Any, LanPort));
+                    lanSock.Client.Bind(new IPEndPoint(IPAddress.Any, LanAt));
                     lanSock.EnableBroadcast = true;
                     lanSock.MulticastLoopback = true;
                     Net.NoConnReset(lanSock.Client);
@@ -393,14 +403,14 @@ namespace MissionImporter.Sharing
         // ---------------- LAN discovery
         void SendHello()
         {
-            var msg = Bencode.Encode(new Bencode.Dict().Set("psu", "mshare1").Set("id", PeerId).Set("port", Port).Set("cv", CatalogVersion()));
+            var msg = Bencode.Encode(new Bencode.Dict().Set("psu", LanTag).Set("id", PeerId).Set("port", Port).Set("cv", CatalogVersion()).Set("vv", Votes.Version));      // vv: older editors skip it
             void To(IPEndPoint ep) { try { lanSock.Send(msg, msg.Length, ep); } catch { } }
             foreach (var a in Net.LocalAddresses())
             {
-                try { lanSock.Client.SetSocketOption(SocketOptionLevel.IP, SocketOptionName.MulticastInterface, a.GetAddressBytes()); To(new IPEndPoint(LanGroup, LanPort)); } catch { }
+                try { lanSock.Client.SetSocketOption(SocketOptionLevel.IP, SocketOptionName.MulticastInterface, a.GetAddressBytes()); To(new IPEndPoint(LanGroup, LanAt)); } catch { }
             }
-            foreach (var b in Net.Broadcasts()) To(new IPEndPoint(b, LanPort));
-            To(new IPEndPoint(IPAddress.Broadcast, LanPort));
+            foreach (var b in Net.Broadcasts()) To(new IPEndPoint(b, LanAt));
+            To(new IPEndPoint(IPAddress.Broadcast, LanAt));
         }
 
         void ReadLan()
@@ -413,13 +423,13 @@ namespace MissionImporter.Sharing
                 catch (SocketException) { continue; }
                 catch (ObjectDisposedException) { return; }
                 if (b.Length > 512 || !Net.IsNear(from.Address) || !lanLimit.Allow(from.Address.ToString())) continue;
-                if (!(Bencode.Decode(b) is Bencode.Dict d) || d.Str("psu") != "mshare1") continue;
+                if (!(Bencode.Decode(b) is Bencode.Dict d) || d.Str("psu") != LanTag) continue;
                 var id = d.Bytes("id");
-                long port = d.Int("port") ?? 0, cv = d.Int("cv") ?? -1;
+                long port = d.Int("port") ?? 0, cv = d.Int("cv") ?? -1, vv = d.Int("vv") ?? -1;
                 if (id == null || id.Length != 20 || id.SequenceEqual(PeerId) || port < 1 || port > 65535) continue;
                 var ep = new IPEndPoint(from.Address, (int)port);
                 AddPeer(ep, "LAN", id);
-                lock (sync) if (peers.TryGetValue(ep.ToString(), out var p)) { p.Seen = DateTime.UtcNow; if (p.Cv != cv) p.Dirty = true; }
+                lock (sync) if (peers.TryGetValue(ep.ToString(), out var p)) { p.Seen = DateTime.UtcNow; if (p.Cv != cv) p.Dirty = true; if (vv >= 0 && p.Vv != vv) p.VotesDirty = true; }
             }
         }
 
@@ -450,15 +460,19 @@ namespace MissionImporter.Sharing
                     }
                     if (Internet && tryRouter && now >= routerAt && routerTask?.IsCompleted != false) routerTask = Task.Run(() => AskRouter());
                     if ((now - knownSaved).TotalMinutes >= 2) { SaveKnown(); knownSaved = now; }
-                    List<Peer> due;
+                    Votes.SaveIfDue();
+                    List<Peer> due, voted;
                     lock (sync)
                     {
                         // an editor is kept while it answers (a hello, or its catalog): LAN ones that stop for 5 minutes, internet ones for 40, or any that fail 5 times running are dropped
                         foreach (var p in peers.Values.Where(p => (now - p.Seen).TotalMinutes > (p.Lan ? 5 : 40) || p.Fails >= 5).ToList()) DropPeer(p);
                         due = peers.Values.Where(p => !p.Busy && (now - p.CatalogAt).TotalSeconds >= (p.Fails > 0 ? 20 * p.Fails : p.Dirty ? 0 : 120)).Take(4).ToList();
-                        foreach (var p in due) p.Busy = true;
+                        // only its votes changed (its hello says so): only those are fetched, at most every 5 seconds
+                        voted = peers.Values.Where(p => !p.Busy && !due.Contains(p) && p.VotesDirty && !p.NoVotes && p.Fails == 0 && p.Id != null && (now - p.VotesAt).TotalSeconds >= 5).Take(4).ToList();
+                        foreach (var p in due.Concat(voted)) p.Busy = true;
                     }
                     foreach (var p in due) Task.Run(() => Refresh(p));
+                    foreach (var p in voted) Task.Run(() => RefreshVotes(p));
                 }
                 catch (Exception e) { Say("sharing loop: " + e.Message); }
                 Thread.Sleep(500);
@@ -479,6 +493,7 @@ namespace MissionImporter.Sharing
                             DropPeer(p);
                             return;
                         }
+                    if (p.Id != null && !p.Id.SequenceEqual(l.TheirId)) { p.VotesGot.Clear(); p.VotesGiven.Clear(); p.NoVotes = false; }      // started again: its counting too
                     p.Id = l.TheirId; p.Cv = l.TheirCv;
                     var cat = l.Ask("catalog", null, PeerLink.MaxFrame);
                     var has = new HashSet<string>();
@@ -518,6 +533,7 @@ namespace MissionImporter.Sharing
                             if (o is byte[] b && b.Length == 6) AddPeer(Net.FromCompact(b, 0), p.Lan ? "LAN" : "told");
                     }
                     catch (IOException) { }
+                    SwapVotes(p, l);
                     p.Fails = 0; p.Dirty = false; p.Seen = DateTime.UtcNow;
                     lock (known) known[p.Key] = (p.Ep, p.Lan, DateTime.UtcNow);
                     Say("Editor " + p.Ep + ": " + has.Count + " packs listed.");
@@ -537,7 +553,100 @@ namespace MissionImporter.Sharing
             finally { p.CatalogAt = DateTime.UtcNow; p.Busy = false; Changes(); }
         }
 
+        // ---------------- votes (added 2026-12-26)
+        /// <summary>The player's own rating (Votes.Rate), handed to the editors known now at once: the Level Editor may be closed a minute later.</summary>
+        public Vote Rate(SharedPack p, int stars, XeniaProfile who, bool showName) { var v = Votes.Rate(p, stars, who, showName); Tell(); return v; }
+        public int Rename(XeniaProfile who, bool showName) { int n = Votes.Rename(who, showName); if (n > 0) Tell(); return n; }
+        void Tell() { lock (sync) foreach (var p in peers.Values) { p.VotesDirty = true; p.VotesAt = DateTime.MinValue; } }
+
+        /// <summary>The missions known here, their ids and their makers' key fingerprints: this PC's and those other editors list, blocked makers' left out.</summary>
+        Dictionary<string, string> KnownMissions(out HashSet<string> here)
+        {
+            var o = new Dictionary<string, string>();
+            foreach (var p in Library.Offered()) o[p.MissionId] = p.Fingerprint;
+            here = new HashSet<string>(o.Keys);
+            var trust = Trust.Load();
+            lock (sync) foreach (var r in remote.Values) if (!o.ContainsKey(r.Pack.MissionId) && Trust.Of(trust, r.Pack.Creator, r.Pack.Fingerprint) != Trust.Status.Blocked) o[r.Pack.MissionId] = r.Pack.Fingerprint;
+            return o;
+        }
+
+        void RefreshVotes(Peer p)
+        {
+            try { using (var l = Link(p)) if (p.Id != null && l.TheirId.SequenceEqual(p.Id)) SwapVotes(p, l); else { p.VotesDirty = false; p.Dirty = true; } }
+            catch (Exception) { p.VotesAt = DateTime.UtcNow; p.VotesDirty = false; }      // the next look at its catalog finds out whether it is gone
+            finally { p.Busy = false; Changes(); }
+        }
+
+        /// <summary>
+        /// Fetches the votes an editor knows and this one lacks: first each mission's digest, then the votes of missions whose digest differs, only
+        /// those that came in there since the last visit. Then the player's own votes are handed over, as a home router may keep that editor from calling here.
+        /// </summary>
+        void SwapVotes(Peer p, IPeerLink l)
+        {
+            if (p.NoVotes) return;
+            p.VotesAt = DateTime.UtcNow; p.VotesDirty = false;
+            string address = p.Ep.Address.ToString();
+            try
+            {
+                Bencode.Dict r;
+                try { r = l.Ask("ratings", null, 64 * 1024); }
+                catch (IOException e) when (e.Message.Contains("unknown request")) { p.NoVotes = true; return; }      // a Level Editor from before votes
+                p.Vv = r.Int("vv") ?? -1;
+                uint seq = (uint)(r.Int("q") ?? 0);
+                byte[] d = r.Bytes("d") ?? new byte[0];
+                var known = KnownMissions(out var here);
+                var want = new List<(string Id, string Digest, uint Since)>();
+                for (int at = 0; at + 24 <= d.Length && at < 24 * Votes.MostMissions; at += 24)
+                {
+                    string id = Dht.Hex(d.Skip(at).Take(16).ToArray()), dig = Dht.Hex(d.Skip(at + 16).Take(8).ToArray());
+                    if (!known.ContainsKey(id)) continue;
+                    var ours = Votes.Digest(id);
+                    if (ours != null && Dht.Hex(ours) == dig) continue;
+                    var got = p.VotesGot.TryGetValue(id, out var g);
+                    if (got && g.Digest == dig) continue;      // nothing new there since; the difference is what this editor has more, or didn't take
+                    want.Add((id, dig, got ? g.Seq : 0));
+                }
+                want = want.OrderByDescending(w => here.Contains(w.Id)).ToList();
+                int fresh = 0, bad = 0; bool full = false;
+                for (int at = 0; at < want.Count && !full && !Votes.Ignored(address);)
+                {
+                    var some = want.Skip(at).Take(40).ToList();      // 800 bytes: a question must fit one UDP packet
+                    var a = l.Ask("votes", new Bencode.Dict().Set("m", some.SelectMany(w => Vote.Unhex(w.Id).Concat(BitConverter.GetBytes(w.Since))).ToArray()), 512 * 1024);
+                    int n = (int)Math.Max(0, Math.Min(some.Count, a.Int("n") ?? 0));
+                    var asked = new HashSet<string>(some.Take(n).Select(w => w.Id));
+                    foreach (var o in (a.L("v") ?? new List<object>()).Take(2000))
+                    {
+                        var v = o is Bencode.Dict x ? Vote.Read(x.Bytes("b"), x.Bytes("s")) : null;
+                        if (v == null) continue;      // perhaps of a later kind: skipped, not held against that editor
+                        var how = !asked.Contains(v.Mission) ? Votes.Result.Bad : Votes.Take(v, known[v.Mission], () => Votes.Allow(address));
+                        if (how == Votes.Result.New || how == Votes.Result.Replaced) fresh++;
+                        else if (how == Votes.Result.Bad) { bad++; Votes.Badly(address); if (Votes.Ignored(address)) break; }
+                        else if (how == Votes.Result.TooMany) { full = true; break; }      // enough for this hour: asked for again later
+                    }
+                    if (!full && !Votes.Ignored(address)) foreach (var w in some.Take(n)) p.VotesGot[w.Id] = (w.Digest, seq);
+                    if (n == 0) break;
+                    at += n;
+                }
+                if (p.VotesGot.Count > 2 * Votes.MostMissions) p.VotesGot.Clear();
+                int gave = 0;
+                foreach (var v in Votes.AllMine().Where(v => p.Has.Any() && !(p.VotesGiven.TryGetValue(v.Mission, out long w) && w == v.When)).ToList())
+                {
+                    if (gave >= 20) break;
+                    if (!known.ContainsKey(v.Mission) || !Lists(p, v.Mission)) continue;
+                    l.Ask("give", new Bencode.Dict().Set("b", v.Body).Set("s", v.Sig), 4096);
+                    p.VotesGiven[v.Mission] = v.When; gave++;
+                }
+                if (fresh + bad + gave > 0 || full) Say("Editor " + p.Ep + ": " + fresh + " new votes" + (gave > 0 ? ", " + gave + " of this PC's given" : "") + (bad > 0 ? ", " + bad + " BAD ONES" : "") + (full ? ", more than it may bring in an hour" : "") + ".");
+            }
+            catch (IOException e) { Say("Editor " + p.Ep + ", votes: " + e.Message); }
+        }
+
+        bool Lists(Peer p, string mission) { lock (sync) return remote.Values.Any(r => r.Pack.MissionId == mission && r.Roots.ContainsKey(p.Key)); }
+
         // ---------------- serving
+        /// <summary>For --vote-net: an editor nobody can call, as behind a router that lets nothing in (added 2026-12-26).</summary>
+        internal bool DeafForCheck;
+
         void Accept()
         {
             while (!closed)
@@ -547,6 +656,7 @@ namespace MissionImporter.Sharing
                 catch (SocketException) { continue; }
                 catch (ObjectDisposedException) { return; }
                 catch (InvalidOperationException) { return; }
+                if (DeafForCheck) { c.Close(); continue; }
                 var ep = (IPEndPoint)c.Client.RemoteEndPoint;
                 string ip = ep.Address.ToString();
                 lock (conns)
@@ -611,6 +721,36 @@ namespace MissionImporter.Sharing
                             list.Add(new Bencode.Dict().Set("m", p.ManifestBytes).Set("s", p.Signature).Set("root", p.Root));
                         }
                         return new Bencode.Dict().Set("packs", list);
+                    }
+                case "ratings": return new Bencode.Dict().Set("q", (long)Votes.Seq).Set("vv", Votes.Version).Set("d", Votes.Digests());
+                case "votes":
+                    {
+                        byte[] m = a.Bytes("m") ?? new byte[0];
+                        var list = new List<object>();
+                        int bytes = 0, n = 0;
+                        for (int at = 0; at + 20 <= m.Length && at < 20 * 40; at += 20, n++)
+                        {
+                            var some = Votes.After(Dht.Hex(m.Skip(at).Take(16).ToArray()), BitConverter.ToUInt32(m, at + 16));
+                            int size = some.Sum(v => v.Body.Length + v.Sig.Length + 24);
+                            if (n > 0 && bytes + size > 256 * 1024) break;      // the rest is asked for again: n says how many missions are answered
+                            bytes += size;
+                            foreach (var v in some) list.Add(new Bencode.Dict().Set("b", v.Body).Set("s", v.Sig));
+                        }
+                        return new Bencode.Dict().Set("n", n).Set("v", list);
+                    }
+                case "give":
+                    {
+                        string who = from.Address.ToString();
+                        if (Votes.Ignored(who)) throw new IOException("no more votes from there for now");
+                        var v = Vote.Read(a.Bytes("b"), a.Bytes("s"));
+                        string owner = null;
+                        if (v == null) throw new IOException("not a vote this editor knows");
+                        owner = Library.All.FirstOrDefault(p => p.MissionId == v.Mission)?.Fingerprint;
+                        if (owner == null) lock (sync) owner = remote.Values.FirstOrDefault(r => r.Pack.MissionId == v.Mission)?.Pack.Fingerprint;
+                        var how = Votes.Take(v, owner, () => Votes.Allow(who));
+                        if (how == Votes.Result.Bad) Votes.Badly(who);
+                        if (how == Votes.Result.New || how == Votes.Result.Replaced) Changes();
+                        return new Bencode.Dict().Set("ok", how == Votes.Result.New || how == Votes.Result.Replaced || how == Votes.Result.Same ? 1 : 0);
                     }
                 case "image":
                     {
@@ -750,6 +890,7 @@ namespace MissionImporter.Sharing
             if (closed) return;
             closed = true;
             SaveKnown();
+            Votes.Save();
             try { listener?.Stop(); } catch { }
             try { lanSock?.Close(); } catch { }
             Punch?.Dispose();

@@ -17,6 +17,10 @@ namespace MissionImporter.Sharing
     ///   hashes  {id}                        -> {h: each 64 KB chunk's SHA-256, one after another}
     ///   chunk   {id, i}                     -> {b: that chunk's bytes}
     ///   peers                               -> {p: compact addresses (6 bytes each) of other editors it knows}
+    /// Votes (added 2026-12-26; an editor from before answers "unknown request" and is not asked again):
+    ///   ratings                             -> {d: each mission's id (16 bytes) and its votes' digest (8), q: how far its votes are counted, vv: their number in the hello}
+    ///   votes   {m: ids (16) with q (4)}    -> {n: missions answered, v: [{b: signed vote, s: signature}] that came in after q}
+    ///   give    {b, s}                      -> {ok}   the asker's own vote, for an editor that can't call it
     /// Frames are 8 MB at most and every read has a timeout; whoever receives checks what it gets (SharedPack.Verify, the hashes) itself.
     /// </summary>
     public sealed class PeerLink : IPeerLink

@@ -14799,9 +14799,18 @@
    "source": "AOTI xf_ItemShopData.afs _03Disk.nbl 12.ynr group 0, AOTI item00ValueData.ynr; tools/aoti_shop_items.py"
   },
   {
-   "id": "extra-parum-grm-2-05090000",
+   "id": "extra-parum-grm-2-05080700",
    "counter": "extra-parum-grm-2",
    "order": 108,
+   "item": "05080700",
+   "name": "Yak Maga",
+   "price": 25000,
+   "source": "AOTI xf_ItemShopData.afs _03Disk.nbl 12.ynr group 0, AOTI item00ValueData.ynr; tools/aoti_shop_items.py"
+  },
+  {
+   "id": "extra-parum-grm-2-05090000",
+   "counter": "extra-parum-grm-2",
+   "order": 109,
    "item": "05090000",
    "name": "Ensei-shiki",
    "price": 7000,
@@ -14810,7 +14819,7 @@
   {
    "id": "extra-parum-grm-2-05090100",
    "counter": "extra-parum-grm-2",
-   "order": 109,
+   "order": 110,
    "item": "05090100",
    "name": "Reisei-shiki",
    "price": 7000,
@@ -14819,7 +14828,7 @@
   {
    "id": "extra-parum-grm-2-05090200",
    "counter": "extra-parum-grm-2",
-   "order": 110,
+   "order": 111,
    "item": "05090200",
    "name": "Raisei-shiki",
    "price": 7000,
@@ -14828,7 +14837,7 @@
   {
    "id": "extra-parum-grm-2-05090300",
    "counter": "extra-parum-grm-2",
-   "order": 111,
+   "order": 112,
    "item": "05090300",
    "name": "Jusei-shiki",
    "price": 7000,
@@ -14837,7 +14846,7 @@
   {
    "id": "extra-parum-grm-2-05090400",
    "counter": "extra-parum-grm-2",
-   "order": 112,
+   "order": 113,
    "item": "05090400",
    "name": "Yousei-shiki",
    "price": 12000,
@@ -14846,7 +14855,7 @@
   {
    "id": "extra-parum-grm-2-05090500",
    "counter": "extra-parum-grm-2",
-   "order": 113,
+   "order": 114,
    "item": "05090500",
    "name": "Insei-shiki",
    "price": 12000,
@@ -14855,7 +14864,7 @@
   {
    "id": "extra-parum-grm-2-05090600",
    "counter": "extra-parum-grm-2",
-   "order": 114,
+   "order": 115,
    "item": "05090600",
    "name": "Kyumeisei-shiki",
    "price": 25000,
@@ -39720,9 +39729,18 @@
    "source": "AOTI xf_ItemShopData.afs _03Disk.nbl 12.ynr group 0, AOTI item00ValueData.ynr; tools/aoti_shop_items.py"
   },
   {
-   "id": "fan-parum-grm-509-05090000",
+   "id": "fan-parum-grm-509-05080700",
    "counter": "fan-parum-grm-509",
    "order": 108,
+   "item": "05080700",
+   "name": "Yak Maga",
+   "price": 25000,
+   "source": "AOTI xf_ItemShopData.afs _03Disk.nbl 12.ynr group 0, AOTI item00ValueData.ynr; tools/aoti_shop_items.py"
+  },
+  {
+   "id": "fan-parum-grm-509-05090000",
+   "counter": "fan-parum-grm-509",
+   "order": 109,
    "item": "05090000",
    "name": "Ensei-shiki",
    "price": 7000,
@@ -39731,7 +39749,7 @@
   {
    "id": "fan-parum-grm-509-05090100",
    "counter": "fan-parum-grm-509",
-   "order": 109,
+   "order": 110,
    "item": "05090100",
    "name": "Reisei-shiki",
    "price": 7000,
@@ -39740,7 +39758,7 @@
   {
    "id": "fan-parum-grm-509-05090200",
    "counter": "fan-parum-grm-509",
-   "order": 110,
+   "order": 111,
    "item": "05090200",
    "name": "Raisei-shiki",
    "price": 7000,
@@ -39749,7 +39767,7 @@
   {
    "id": "fan-parum-grm-509-05090300",
    "counter": "fan-parum-grm-509",
-   "order": 111,
+   "order": 112,
    "item": "05090300",
    "name": "Jusei-shiki",
    "price": 7000,
@@ -39758,7 +39776,7 @@
   {
    "id": "fan-parum-grm-509-05090400",
    "counter": "fan-parum-grm-509",
-   "order": 112,
+   "order": 113,
    "item": "05090400",
    "name": "Yousei-shiki",
    "price": 12000,
@@ -39767,7 +39785,7 @@
   {
    "id": "fan-parum-grm-509-05090500",
    "counter": "fan-parum-grm-509",
-   "order": 113,
+   "order": 114,
    "item": "05090500",
    "name": "Insei-shiki",
    "price": 12000,
@@ -39776,7 +39794,7 @@
   {
    "id": "fan-parum-grm-509-05090600",
    "counter": "fan-parum-grm-509",
-   "order": 114,
+   "order": 115,
    "item": "05090600",
    "name": "Kyumeisei-shiki",
    "price": 25000,
@@ -40755,9 +40773,18 @@
    "source": "AOTI xf_ItemShopData.afs _03Disk.nbl 12.ynr group 0, AOTI item00ValueData.ynr; tools/aoti_shop_items.py"
   },
   {
-   "id": "fan-parum-grm-511-05090000",
+   "id": "fan-parum-grm-511-05080700",
    "counter": "fan-parum-grm-511",
    "order": 108,
+   "item": "05080700",
+   "name": "Yak Maga",
+   "price": 25000,
+   "source": "AOTI xf_ItemShopData.afs _03Disk.nbl 12.ynr group 0, AOTI item00ValueData.ynr; tools/aoti_shop_items.py"
+  },
+  {
+   "id": "fan-parum-grm-511-05090000",
+   "counter": "fan-parum-grm-511",
+   "order": 109,
    "item": "05090000",
    "name": "Ensei-shiki",
    "price": 7000,
@@ -40766,7 +40793,7 @@
   {
    "id": "fan-parum-grm-511-05090100",
    "counter": "fan-parum-grm-511",
-   "order": 109,
+   "order": 110,
    "item": "05090100",
    "name": "Reisei-shiki",
    "price": 7000,
@@ -40775,7 +40802,7 @@
   {
    "id": "fan-parum-grm-511-05090200",
    "counter": "fan-parum-grm-511",
-   "order": 110,
+   "order": 111,
    "item": "05090200",
    "name": "Raisei-shiki",
    "price": 7000,
@@ -40784,7 +40811,7 @@
   {
    "id": "fan-parum-grm-511-05090300",
    "counter": "fan-parum-grm-511",
-   "order": 111,
+   "order": 112,
    "item": "05090300",
    "name": "Jusei-shiki",
    "price": 7000,
@@ -40793,7 +40820,7 @@
   {
    "id": "fan-parum-grm-511-05090400",
    "counter": "fan-parum-grm-511",
-   "order": 112,
+   "order": 113,
    "item": "05090400",
    "name": "Yousei-shiki",
    "price": 12000,
@@ -40802,7 +40829,7 @@
   {
    "id": "fan-parum-grm-511-05090500",
    "counter": "fan-parum-grm-511",
-   "order": 113,
+   "order": 114,
    "item": "05090500",
    "name": "Insei-shiki",
    "price": 12000,
@@ -40811,7 +40838,7 @@
   {
    "id": "fan-parum-grm-511-05090600",
    "counter": "fan-parum-grm-511",
-   "order": 114,
+   "order": 115,
    "item": "05090600",
    "name": "Kyumeisei-shiki",
    "price": 25000,
@@ -64396,6 +64423,681 @@
    "name": "Close Shop",
    "price": 1000,
    "source": "Sega's unused remodeling ticket, closes the shop again (request 2026-12-25); the price is set (2026-12-25); tools/room_ticket.py"
+  },
+  {
+   "id": "extra-colony-synthesis-39-0d019a00",
+   "counter": "extra-colony-synthesis-39",
+   "order": 135,
+   "item": "0d019a00",
+   "name": "[B] Caliburn",
+   "price": 45000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "extra-parum-shop-row-9-0d019a00",
+   "counter": "extra-parum-shop-row-9",
+   "order": 84,
+   "item": "0d019a00",
+   "name": "[B] Caliburn",
+   "price": 45000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-colony-synthesis-641-0d019a00",
+   "counter": "fan-colony-synthesis-641",
+   "order": 135,
+   "item": "0d019a00",
+   "name": "[B] Caliburn",
+   "price": 45000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-parum-shop-row-533-0d019a00",
+   "counter": "fan-parum-shop-row-533",
+   "order": 84,
+   "item": "0d019a00",
+   "name": "[B] Caliburn",
+   "price": 45000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-dallgun-view-plaza-644-0d019a00",
+   "counter": "fan-dallgun-view-plaza-644",
+   "order": 135,
+   "item": "0d019a00",
+   "name": "[B] Caliburn",
+   "price": 45000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "extra-colony-synthesis-39-0d070a00",
+   "counter": "extra-colony-synthesis-39",
+   "order": 136,
+   "item": "0d070a00",
+   "name": "[B] Drill Knuckles",
+   "price": 45000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-colony-synthesis-641-0d070a00",
+   "counter": "fan-colony-synthesis-641",
+   "order": 136,
+   "item": "0d070a00",
+   "name": "[B] Drill Knuckles",
+   "price": 45000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-dallgun-view-plaza-644-0d070a00",
+   "counter": "fan-dallgun-view-plaza-644",
+   "order": 136,
+   "item": "0d070a00",
+   "name": "[B] Drill Knuckles",
+   "price": 45000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-colony-weapons-613-01020100",
+   "counter": "fan-colony-weapons-613",
+   "order": 111,
+   "item": "01020100",
+   "name": "Fists",
+   "price": 2800,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-colony-weapons-611-01020100",
+   "counter": "fan-colony-weapons-611",
+   "order": 111,
+   "item": "01020100",
+   "name": "Fists",
+   "price": 2800,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-colony-weapons-612-01020100",
+   "counter": "fan-colony-weapons-612",
+   "order": 111,
+   "item": "01020100",
+   "name": "Fists",
+   "price": 2800,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-parum-grm-500-01020100",
+   "counter": "fan-parum-grm-500",
+   "order": 69,
+   "item": "01020100",
+   "name": "Fists",
+   "price": 2800,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-parum-grm-501-01020100",
+   "counter": "fan-parum-grm-501",
+   "order": 69,
+   "item": "01020100",
+   "name": "Fists",
+   "price": 2800,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "extra-colony-synthesis-39-0d012d00",
+   "counter": "extra-colony-synthesis-39",
+   "order": 137,
+   "item": "0d012d00",
+   "name": "[B] Fists",
+   "price": 500,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "extra-parum-shop-row-9-0d012d00",
+   "counter": "extra-parum-shop-row-9",
+   "order": 85,
+   "item": "0d012d00",
+   "name": "[B] Fists",
+   "price": 500,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-colony-synthesis-641-0d012d00",
+   "counter": "fan-colony-synthesis-641",
+   "order": 137,
+   "item": "0d012d00",
+   "name": "[B] Fists",
+   "price": 500,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-parum-shop-row-533-0d012d00",
+   "counter": "fan-parum-shop-row-533",
+   "order": 85,
+   "item": "0d012d00",
+   "name": "[B] Fists",
+   "price": 500,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-dallgun-view-plaza-644-0d012d00",
+   "counter": "fan-dallgun-view-plaza-644",
+   "order": 137,
+   "item": "0d012d00",
+   "name": "[B] Fists",
+   "price": 500,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "extra-colony-synthesis-39-0d071200",
+   "counter": "extra-colony-synthesis-39",
+   "order": 138,
+   "item": "0d071200",
+   "name": "[B] Hand Spear",
+   "price": 45000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-colony-synthesis-641-0d071200",
+   "counter": "fan-colony-synthesis-641",
+   "order": 138,
+   "item": "0d071200",
+   "name": "[B] Hand Spear",
+   "price": 45000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-dallgun-view-plaza-644-0d071200",
+   "counter": "fan-dallgun-view-plaza-644",
+   "order": 138,
+   "item": "0d071200",
+   "name": "[B] Hand Spear",
+   "price": 45000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-colony-weapons-613-01030400",
+   "counter": "fan-colony-weapons-613",
+   "order": 112,
+   "item": "01030400",
+   "name": "Halbert",
+   "price": 26000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-colony-weapons-611-01030400",
+   "counter": "fan-colony-weapons-611",
+   "order": 112,
+   "item": "01030400",
+   "name": "Halbert",
+   "price": 26000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-colony-weapons-612-01030400",
+   "counter": "fan-colony-weapons-612",
+   "order": 112,
+   "item": "01030400",
+   "name": "Halbert",
+   "price": 26000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-parum-grm-500-01030400",
+   "counter": "fan-parum-grm-500",
+   "order": 70,
+   "item": "01030400",
+   "name": "Halbert",
+   "price": 26000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-parum-grm-501-01030400",
+   "counter": "fan-parum-grm-501",
+   "order": 70,
+   "item": "01030400",
+   "name": "Halbert",
+   "price": 26000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "extra-colony-synthesis-39-0d014200",
+   "counter": "extra-colony-synthesis-39",
+   "order": 139,
+   "item": "0d014200",
+   "name": "[B] Halbert",
+   "price": 8000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "extra-parum-shop-row-9-0d014200",
+   "counter": "extra-parum-shop-row-9",
+   "order": 86,
+   "item": "0d014200",
+   "name": "[B] Halbert",
+   "price": 8000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-colony-synthesis-641-0d014200",
+   "counter": "fan-colony-synthesis-641",
+   "order": 139,
+   "item": "0d014200",
+   "name": "[B] Halbert",
+   "price": 8000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-parum-shop-row-533-0d014200",
+   "counter": "fan-parum-shop-row-533",
+   "order": 86,
+   "item": "0d014200",
+   "name": "[B] Halbert",
+   "price": 8000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-dallgun-view-plaza-644-0d014200",
+   "counter": "fan-dallgun-view-plaza-644",
+   "order": 139,
+   "item": "0d014200",
+   "name": "[B] Halbert",
+   "price": 8000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "extra-colony-synthesis-39-0d072a00",
+   "counter": "extra-colony-synthesis-39",
+   "order": 140,
+   "item": "0d072a00",
+   "name": "[B] Twin Bouquets",
+   "price": 8000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-colony-synthesis-641-0d072a00",
+   "counter": "fan-colony-synthesis-641",
+   "order": 140,
+   "item": "0d072a00",
+   "name": "[B] Twin Bouquets",
+   "price": 8000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-dallgun-view-plaza-644-0d072a00",
+   "counter": "fan-dallgun-view-plaza-644",
+   "order": 140,
+   "item": "0d072a00",
+   "name": "[B] Twin Bouquets",
+   "price": 8000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "extra-colony-synthesis-39-0d073d00",
+   "counter": "extra-colony-synthesis-39",
+   "order": 141,
+   "item": "0d073d00",
+   "name": "[B] Twin Kitty Claw",
+   "price": 45000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-colony-synthesis-641-0d073d00",
+   "counter": "fan-colony-synthesis-641",
+   "order": 141,
+   "item": "0d073d00",
+   "name": "[B] Twin Kitty Claw",
+   "price": 45000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-dallgun-view-plaza-644-0d073d00",
+   "counter": "fan-dallgun-view-plaza-644",
+   "order": 141,
+   "item": "0d073d00",
+   "name": "[B] Twin Kitty Claw",
+   "price": 45000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "extra-colony-synthesis-39-0d074400",
+   "counter": "extra-colony-synthesis-39",
+   "order": 142,
+   "item": "0d074400",
+   "name": "[B] Frying Pan",
+   "price": 45000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-colony-synthesis-641-0d074400",
+   "counter": "fan-colony-synthesis-641",
+   "order": 142,
+   "item": "0d074400",
+   "name": "[B] Frying Pan",
+   "price": 45000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-dallgun-view-plaza-644-0d074400",
+   "counter": "fan-dallgun-view-plaza-644",
+   "order": 142,
+   "item": "0d074400",
+   "name": "[B] Frying Pan",
+   "price": 45000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "extra-colony-synthesis-39-0d074600",
+   "counter": "extra-colony-synthesis-39",
+   "order": 143,
+   "item": "0d074600",
+   "name": "[B] Bouquet",
+   "price": 8000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-colony-synthesis-641-0d074600",
+   "counter": "fan-colony-synthesis-641",
+   "order": 143,
+   "item": "0d074600",
+   "name": "[B] Bouquet",
+   "price": 8000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-dallgun-view-plaza-644-0d074600",
+   "counter": "fan-dallgun-view-plaza-644",
+   "order": 143,
+   "item": "0d074600",
+   "name": "[B] Bouquet",
+   "price": 8000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "extra-colony-synthesis-39-0d01ca00",
+   "counter": "extra-colony-synthesis-39",
+   "order": 144,
+   "item": "0d01ca00",
+   "name": "[B] Buccaneer",
+   "price": 45000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "extra-parum-shop-row-9-0d01ca00",
+   "counter": "extra-parum-shop-row-9",
+   "order": 87,
+   "item": "0d01ca00",
+   "name": "[B] Buccaneer",
+   "price": 45000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-colony-synthesis-641-0d01ca00",
+   "counter": "fan-colony-synthesis-641",
+   "order": 144,
+   "item": "0d01ca00",
+   "name": "[B] Buccaneer",
+   "price": 45000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-parum-shop-row-533-0d01ca00",
+   "counter": "fan-parum-shop-row-533",
+   "order": 87,
+   "item": "0d01ca00",
+   "name": "[B] Buccaneer",
+   "price": 45000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-dallgun-view-plaza-644-0d01ca00",
+   "counter": "fan-dallgun-view-plaza-644",
+   "order": 144,
+   "item": "0d01ca00",
+   "name": "[B] Buccaneer",
+   "price": 45000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-colony-weapons-613-010e0201",
+   "counter": "fan-colony-weapons-613",
+   "order": 113,
+   "item": "010e0201",
+   "name": "Brahoh",
+   "price": 3600,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-colony-weapons-611-010e0201",
+   "counter": "fan-colony-weapons-611",
+   "order": 113,
+   "item": "010e0201",
+   "name": "Brahoh",
+   "price": 3600,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-colony-weapons-612-010e0201",
+   "counter": "fan-colony-weapons-612",
+   "order": 113,
+   "item": "010e0201",
+   "name": "Brahoh",
+   "price": 3600,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-neudaiz-yohmei-574-010e0201",
+   "counter": "fan-neudaiz-yohmei-574",
+   "order": 78,
+   "item": "010e0201",
+   "name": "Brahoh",
+   "price": 3600,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-neudaiz-yohmei-575-010e0201",
+   "counter": "fan-neudaiz-yohmei-575",
+   "order": 78,
+   "item": "010e0201",
+   "name": "Brahoh",
+   "price": 3600,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "extra-colony-synthesis-39-0d027600",
+   "counter": "extra-colony-synthesis-39",
+   "order": 145,
+   "item": "0d027600",
+   "name": "[B] Brahoh",
+   "price": 1500,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "extra-neudaiz-shops-29-0d027600",
+   "counter": "extra-neudaiz-shops-29",
+   "order": 80,
+   "item": "0d027600",
+   "name": "[B] Brahoh",
+   "price": 1500,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-colony-synthesis-641-0d027600",
+   "counter": "fan-colony-synthesis-641",
+   "order": 145,
+   "item": "0d027600",
+   "name": "[B] Brahoh",
+   "price": 1500,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-neudaiz-shops-606-0d027600",
+   "counter": "fan-neudaiz-shops-606",
+   "order": 80,
+   "item": "0d027600",
+   "name": "[B] Brahoh",
+   "price": 1500,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-neudaiz-shops-608-0d027600",
+   "counter": "fan-neudaiz-shops-608",
+   "order": 80,
+   "item": "0d027600",
+   "name": "[B] Brahoh",
+   "price": 1500,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-dallgun-view-plaza-644-0d027600",
+   "counter": "fan-dallgun-view-plaza-644",
+   "order": 145,
+   "item": "0d027600",
+   "name": "[B] Brahoh",
+   "price": 1500,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "extra-dagora-tenora-10-01170302",
+   "counter": "extra-dagora-tenora-10",
+   "order": 59,
+   "item": "01170302",
+   "name": "Magga Rit",
+   "price": 10000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-colony-weapons-613-01170302",
+   "counter": "fan-colony-weapons-613",
+   "order": 114,
+   "item": "01170302",
+   "name": "Magga Rit",
+   "price": 10000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-colony-weapons-611-01170302",
+   "counter": "fan-colony-weapons-611",
+   "order": 114,
+   "item": "01170302",
+   "name": "Magga Rit",
+   "price": 10000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-colony-weapons-612-01170302",
+   "counter": "fan-colony-weapons-612",
+   "order": 114,
+   "item": "01170302",
+   "name": "Magga Rit",
+   "price": 10000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-dagora-tenora-538-01170302",
+   "counter": "fan-dagora-tenora-538",
+   "order": 59,
+   "item": "01170302",
+   "name": "Magga Rit",
+   "price": 10000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "extra-colony-synthesis-39-0d029500",
+   "counter": "extra-colony-synthesis-39",
+   "order": 146,
+   "item": "0d029500",
+   "name": "[B] Magga Rit",
+   "price": 4000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-colony-synthesis-641-0d029500",
+   "counter": "fan-colony-synthesis-641",
+   "order": 146,
+   "item": "0d029500",
+   "name": "[B] Magga Rit",
+   "price": 4000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-dagora-shops-569-0d029500",
+   "counter": "fan-dagora-shops-569",
+   "order": 69,
+   "item": "0d029500",
+   "name": "[B] Magga Rit",
+   "price": 4000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-dagora-shops-570-0d029500",
+   "counter": "fan-dagora-shops-570",
+   "order": 69,
+   "item": "0d029500",
+   "name": "[B] Magga Rit",
+   "price": 4000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-dallgun-view-plaza-644-0d029500",
+   "counter": "fan-dallgun-view-plaza-644",
+   "order": 146,
+   "item": "0d029500",
+   "name": "[B] Magga Rit",
+   "price": 4000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "extra-colony-synthesis-39-0d033a00",
+   "counter": "extra-colony-synthesis-39",
+   "order": 147,
+   "item": "0d033a00",
+   "name": "[B] Pumpkinhead",
+   "price": 3000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-colony-synthesis-641-0d033a00",
+   "counter": "fan-colony-synthesis-641",
+   "order": 147,
+   "item": "0d033a00",
+   "name": "[B] Pumpkinhead",
+   "price": 3000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-dallgun-view-plaza-644-0d033a00",
+   "counter": "fan-dallgun-view-plaza-644",
+   "order": 147,
+   "item": "0d033a00",
+   "name": "[B] Pumpkinhead",
+   "price": 3000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "extra-colony-synthesis-39-0d033800",
+   "counter": "extra-colony-synthesis-39",
+   "order": 148,
+   "item": "0d033800",
+   "name": "[B] Magical Wand",
+   "price": 45000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-colony-synthesis-641-0d033800",
+   "counter": "fan-colony-synthesis-641",
+   "order": 148,
+   "item": "0d033800",
+   "name": "[B] Magical Wand",
+   "price": 45000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
+  },
+  {
+   "id": "fan-dallgun-view-plaza-644-0d033800",
+   "counter": "fan-dallgun-view-plaza-644",
+   "order": 148,
+   "item": "0d033800",
+   "name": "[B] Magical Wand",
+   "price": 45000,
+   "source": "unused_weapons.json; tools/unused_weapons.py"
   }
  ]
 }

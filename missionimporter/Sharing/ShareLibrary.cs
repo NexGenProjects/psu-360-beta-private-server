@@ -28,6 +28,14 @@ namespace MissionImporter.Sharing
         public string Creator => Manifest.creator.name;
         public string Fingerprint => Manifest.creator.fingerprint;
 
+        string missionId;
+        /// <summary>
+        /// The mission this pack is a version of (added 2026-12-26): 16 bytes of SHA-256 over its maker's key fingerprint and its name. Votes are
+        /// for this, so they stay when the maker shares the mission again.
+        /// </summary>
+        public string MissionId => missionId ?? (missionId = MissionOf(Fingerprint, Manifest.name));
+        public static string MissionOf(string fingerprint, string name) => Sha256(Encoding.UTF8.GetBytes("psu-mission\n" + fingerprint + "\n" + (name ?? "").Trim())).Substring(0, 32);
+
         static readonly JavaScriptSerializer js = new JavaScriptSerializer { MaxJsonLength = 1 << 20 };
         internal static string Sha256(byte[] b, int at = 0, int len = -1) { using (var h = SHA256.Create()) return Dht.Hex(h.ComputeHash(b, at, len < 0 ? b.Length - at : len)); }
         static byte[] Sha256Raw(byte[] b) { using (var h = SHA256.Create()) return h.ComputeHash(b); }
@@ -115,8 +123,17 @@ namespace MissionImporter.Sharing
         /// <summary>Internet too (BitTorrent's DHT, and the router asked to open the port): off until the player ticks it, as it makes this PC's IP address and port visible.</summary>
         public bool Internet { get; set; }
         public int CapMB { get; set; } = 512;
+        /// <summary>Stars and downloads (added 2026-12-26). Asked: the player has seen what a rating carries (RatingAsk); before that nothing is signed.</summary>
+        public bool RatingsAsked { get; set; }
+        public bool CountMe { get; set; } = true;
+        public bool ShowName { get; set; }
+        /// <summary>The list's order: rated, got or new; and whether only missions the player hasn't got are shown.</summary>
+        public string Order { get; set; } = "rated";
+        public bool OnlyNew { get; set; }
+        /// <summary>Missions (SharedPack.MissionId) the player was reminded once to rate.</summary>
+        public List<string> Reminded { get; set; } = new List<string>();
         static readonly JavaScriptSerializer js = new JavaScriptSerializer();
-        public static string PathOf => System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PSUPrivateServer", "mission-sharing.json");
+        public static string PathOf => System.IO.Path.Combine(CreatorKey.CheckFolder ?? System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PSUPrivateServer"), "mission-sharing.json");
         public static ShareSettings Load()
         {
             try { if (File.Exists(PathOf)) return js.Deserialize<ShareSettings>(File.ReadAllText(PathOf)) ?? new ShareSettings(); } catch { }
@@ -135,7 +152,7 @@ namespace MissionImporter.Sharing
     /// </summary>
     public sealed class ShareLibrary
     {
-        public static string DefaultFolder => System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PSUPrivateServer", "shared-missions");
+        public static string DefaultFolder => System.IO.Path.Combine(CreatorKey.CheckFolder ?? System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PSUPrivateServer"), "shared-missions");
         public readonly string Folder;
         readonly Dictionary<string, SharedPack> packs = new Dictionary<string, SharedPack>();
         public long CapBytes = 512L << 20;
@@ -175,7 +192,7 @@ namespace MissionImporter.Sharing
         public long TotalBytes { get { lock (packs) return packs.Values.Sum(p => p.Size); } }
 
         /// <summary>The packs offered to peers: all but blocked creators'.</summary>
-        public List<SharedPack> Offered() => All.Where(p => Trust.Of(p.Creator, p.Fingerprint) != Trust.Status.Blocked).ToList();
+        public List<SharedPack> Offered() { var t = Trust.Load(); return All.Where(p => Trust.Of(t, p.Creator, p.Fingerprint) != Trust.Status.Blocked).ToList(); }
 
         /// <summary>Keeps a pack that MissionPack.Open has checked (moved in from tmp); its id must be the one asked for.</summary>
         public SharedPack Add(string checkedFile, string id = null)

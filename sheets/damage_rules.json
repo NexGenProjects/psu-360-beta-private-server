@@ -67,6 +67,36 @@
       "value": 1,
       "meaning": "Experience a photon art gains for each enemy one use of it damages; a level needs the art's exp (photon_arts) more, so Rising Strike levels every 26 enemy hits up to level 10",
       "source": "re-psupedia Photon arts: an art gains for each enemy hit; the amount per hit is our choice, the game's own amount wasn't found"
+    },
+    {
+      "id": "sega_enemy_hits",
+      "value": 1,
+      "meaning": "1: a creature's attack on a player has the strength, the miss rule and the effect (flinch, thrown back, down) of its own row in enemy_attacks, as on Sega's server; 0: every attack the same, as before 2026-12-26",
+      "source": "the user, 2026-12-26: 'Yes, all attacks'"
+    },
+    {
+      "id": "ailments_from_enemies",
+      "value": 1,
+      "meaning": "1: a creature's attack gives players and mags the ailment of its own row (burning, freezing, lowered stats ...: ailments), needs sega_enemy_hits 1; 0: none",
+      "source": "the user, 2026-12-26: 'certain attacks have status effects lets set those up'"
+    },
+    {
+      "id": "ailments_from_players",
+      "value": 1,
+      "meaning": "1: a player's weapon, bullet, technic or trap gives a creature its status (player_ailments), as strong as in AOTI; 2: as strong as in the beta; 0: none. The damage of a hit is the same with all three",
+      "source": "the user, 2026-12-26: 'the effects from my own weapons and technics are missing as well'"
+    },
+    {
+      "id": "used_items",
+      "value": 1,
+      "meaning": "1: every used item does what its own row in the game says (consumables), and a Scape Doll in the bag raises its owner; 0: as before 0.6.439, only Monomate, Dimate, Trimate, Star Atomizer and Moon Atomizer X heal",
+      "source": "the user, 2026-12-26: 'some of the items from the full game arent fully implemented such as the koltova juice'"
+    },
+    {
+      "id": "reactions_from_players",
+      "value": 1,
+      "meaning": "1: a player's hit makes a creature twitch, fall, fly up or be thrown back as its art, bullet, technic or trap does on Sega's server, with AOTI's numbers for shots (player_reactions); 2: with the beta's; 0: every hit a flinch, as before 2026-12-26. The damage of a hit is the same with all three",
+      "source": "the user, 2026-12-26: 'Yes, like Sega' (creatures fall and fly from photon arts)"
     }
   ]
 }

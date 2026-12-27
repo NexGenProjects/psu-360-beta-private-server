@@ -111,7 +111,7 @@ namespace PsuServer.Servers
                         {
                             ids.Add((uint)(FirstEnemyId + slot + ++n));
                             int hp = Boosted(Combat.EnemyHp(combat, e));
-                            fighters[ids.Last()] = new Fighter { Hp = hp, MaxHp = hp, Enemy = line.Enemy, Row = e, DamagePercent = boost.Damage };
+                            fighters[ids.Last()] = new Fighter { Hp = hp, MaxHp = hp, Enemy = line.Enemy, Row = e, DamagePercent = boost.Damage, Level = fields[line].Level, Type = SpawnFields.FormAt(e.Row, Math.Max(1, fields[line].Level))?.Kind ?? -1 };
                         }
                     }
                 spawnGroups[spawn.Id] = ids;
@@ -240,6 +240,7 @@ namespace PsuServer.Servers
             s.LoadAnswered = false;
             s.Conn.Send(LoadEnd.Build(lid, gid, s.AreaNb));
             StartZone(s, lid, gid, map.Kind == ZoneFiles.MissionKind && map.Zone > 0);
+            TellWell(s);
             s.HasPosition = true;
             foreach (var o in others)
             {
@@ -281,6 +282,7 @@ namespace PsuServer.Servers
                 {
                     fighters[id].Hp = fighters[id].MaxHp;
                     fighters[id].Rolled = false;
+                    fighters[id].Ail = null;
                 }
             }
             foreach (var box in boxFighters.Where(f => f.Hp == 0)) gone.Add(box.Box.Id);
@@ -324,6 +326,7 @@ namespace PsuServer.Servers
             lock (gate)
             {
                 if (!players.Remove(s)) return;
+                WellAgain(s);      // no ailment goes along (added 2026-12-26)
                 foreach (var w in transporterWords.ToList()) OffTransporter(w, s.Lid);      // off any party teleporter here (added 2026-12-12)
                 OffSeats(s);      // and up from the seat they had (added 2026-12-24)
                 magObjects.Remove(s);      // the partner's object went with its owner's place
@@ -357,7 +360,7 @@ namespace PsuServer.Servers
             if (others.Count == 0 && !moving) Emptied?.Invoke();
         }
 
-        sealed class Fighter { public int Hp, MaxHp, DamagePercent = 100; public string Enemy = ""; public bool Rolled; public Zones.Box Box; public Zones.LobbyObject Trap; public Zones.Enemy Row; public Session Player; }
+        sealed class Fighter { public int Hp, MaxHp, DamagePercent = 100, Level, Type = -1; public string Enemy = ""; public bool Rolled; public Zones.Box Box; public Zones.LobbyObject Trap; public Zones.Enemy Row; public Ailments.State Ail; public bool AilTold; public Session Player; }
         sealed class Ground { public uint Id, Code; public int Count; public string Name; public byte[] Item; public float X, Y, Z; }
 
         Fighter FighterFor(uint id)
@@ -390,10 +393,10 @@ namespace PsuServer.Servers
 
         Combat.Stats StatsOf(Fighter f, uint weapon)
         {
-            if (f.Player != null) return BagFile.StatsOf(f.Player.Character, weapon);
+            if (f.Player != null) return Weakened(f, BagFile.StatsOf(f.Player.Character, weapon));
             var stats = Combat.EnemyStats(combat, f.Row, dice);
             stats.DamagePercent = f.DamagePercent;
-            return stats;
+            return Weakened(f, stats);
         }
 
         /// <summary>This block's mission rank: its enemies' and boss's health and damage percent (missions.json hp_percent / damage_percent).</summary>
@@ -402,6 +405,8 @@ namespace PsuServer.Servers
 
         /// <summary>The game reports a hit, whoever made it, and waits to hear the result, worked out as Combat says. Elements and status effects aren't in yet.</summary>
         public void Attack(Session s, byte[] p) { Attack(s, p, null); }
+
+        readonly object hitsOut = new object();
 
         /// <summary>healer: a story partner whose healing technic the server lands on a player (MateHeal), the only hit of theirs on a player that counts (added 2026-12-24).</summary>
         void Attack(Session s, byte[] p, Session healer)
@@ -425,36 +430,44 @@ namespace PsuServer.Servers
                 }
                 uint weapon = R.U32(p, at + HitWeaponAt);
                 var used = a.Player?.Used;
-                bool healing = used != null && ((uint)used.Id == weapon      // using an item reports a hit naming it, or (seen 0.6.87) one from the player on a player with no weapon
+                uint laid = LaidTrap(a.Player, weapon);      // a trap of theirs that went off (LobbyUsedItems.cs, added 2026-12-26)
+                bool healing = laid == 0 && used != null && ((uint)used.Id == weapon      // using an item reports a hit naming it, or (seen 0.6.87) one from the player on a player with no weapon
                     || weapon == NoWeapon && t.Player != null && (DateTime.UtcNow - a.Player.UsedAt).TotalSeconds < ItemHitSeconds);
                 // 2026-11-12: Resta and Giresta hurt the player they landed on. A player's hit on a player (a technic cast on them) never hurts:
                 // a healing technic cast in the last few seconds heals, up to their full HP; anything else does nothing.
                 bool friendly = !healing && a.Player != null && t.Player != null;
                 var cast = friendly && a.Player.Cast != null && (DateTime.UtcNow - a.Player.CastAt).TotalSeconds < CastHitSeconds ? a.Player.Cast : null;
-                var hit = healing ? new Combat.Outcome { Healed = t.Player == null ? 0 : Combat.Healed(combat, (uint)used.Code, t.Hp, t.MaxHp) }
+                var hit = healing ? t.Player == null ? new Combat.Outcome() : UsedItems.Use(combat, (uint)used.Code, t.Hp, t.MaxHp, a == t)      // what the item's own row says (UsedItems.cs, 2026-12-26)
+                    : laid != 0 && t.Box == null && t.Trap == null ? TrapBlow(a.Player, t, laid)
                     : friendly ? new Combat.Outcome { Healed = Math.Max(0, Math.Min(BagFile.TechnicHeal(a.Player.Character, cast, a.Player.CastLevel), t.MaxHp - t.Hp)) }
-                    : trap ?? (t.Box != null || t.Trap != null ? new Combat.Outcome { Damage = 1 } : Combat.Hit(combat, StatsOf(a, weapon), StatsOf(t, 0), dice));
+                    : trap ?? (t.Box != null || t.Trap != null ? new Combat.Outcome { Damage = 1 } : EnemyBlow(a, t, weapon, p, at) ?? Combat.Hit(combat, StatsOf(a, weapon), StatsOf(t, 0), dice));
+                if (a.Player != null && t.Player == null) PlayerAilment(a.Player, t, hit, weapon, healing ? (uint)used.Code : laid, p, at);      // their weapon's, bullet's, technic's or trap's status (LobbyAilments.cs, added 2026-12-26)
                 bool wasUp = t.Hp > 0;
                 t.Hp = Math.Max(0, t.Hp - hit.Damage) + hit.Healed;
                 if (t.Player != null && wasUp && t.Hp == 0) lock (gate) knockouts++;
                 if (t.Trap != null && wasUp && t.Hp == 0) landed.Add(() => TrapBreaks(s, t.Trap));
+                uint ailed = Ailed(a, t, hit, healing ? (uint)used.Code : 0, cast);      // ailments given, cured, ended by the blow (LobbyAilments.cs, added 2026-12-26)
                 results[to] = 1;
                 W.U32(results, to + 4, (uint)(hit.Damage + hit.Healed));
                 W.U32(results, to + 0x14, from);
                 W.U32(results, to + 0x18, target);
                 W.U32(results, to + 0x2C, (uint)a.Hp);
-                W.U32(results, to + 0x34, (hit.Damage > 0 ? Hurt : 0) | (hit.Missed ? Missed : 0) | (hit.Critical ? Critical : 0) | (hit.Healed > 0 ? Healed : 0) | (t.Hp == 0 ? Dead : 0));
+                W.U32(results, to + 0x34, (hit.Damage > 0 ? Hurt | hit.Reaction : 0) | (hit.Missed ? Missed : 0) | (hit.Critical ? Critical : 0) | (hit.StandsUp ? UsedItems.StandsUp : hit.Healed > 0 ? Healed : 0) | (t.Hp == 0 ? Dead : 0) | ailed);
+                W.U32(results, to + 0x28, a.Ail?.Word ?? 0);
+                W.U32(results, to + 0x38, t.Ail?.Word ?? 0);
                 W.U32(results, to + 0x3C, (uint)t.Hp);
                 Buffer.BlockCopy(p, at + 0x2C, results, to + 0x44, 0x10);
                 Buffer.BlockCopy(p, at + 0x3C, results, to + HitFlagsAt, 0x14);
                 if (hit.Healed > 0) W.U32(results, to + HitFlagsAt, ShowHeal);
                 else if (hit.Damage > 0) W.U32(results, to + HitFlagsAt, R.U32(results, to + HitFlagsAt) | ShowDamage);
-                Log.Info("hit: " + from.ToString("X") + " on " + target.ToString("X") + (healing ? " healed " + hit.Healed : friendly ? " (a player on a player" + (cast != null ? ", " + cast.Name : "") + ") healed " + hit.Healed : hit.Missed ? " missed" : " for " + hit.Damage + (hit.Critical ? " critical" : "")) + ", " + t.Hp + " left");
+                if (hit.Shows != 0) { W.U32(results, to + HitFlagsAt, hit.Shows); W.U32(results, to + HitFlagsAt + 4, hit.Raises | hit.Ailments); }      // a used item's (UsedItems.cs, added 2026-12-26)
+                Log.Info("hit: " + from.ToString("X") + " on " + target.ToString("X") + (healing ? (hit.Damage > 0 ? " hurt by " + used.Name + " for " + hit.Damage : " healed " + hit.Healed) : friendly ? " (a player on a player" + (cast != null ? ", " + cast.Name : "") + ") healed " + hit.Healed : hit.Missed ? " missed" : " for " + hit.Damage + (hit.Critical ? " critical" : "")) + ", " + t.Hp + " left");
                 if (t.Hp == 0 && !t.Rolled && (t.Enemy.Length > 0 || t.Box != null))
                 {
                     t.Rolled = true;
                     float x = t.Box?.X ?? R.F32(p, at + HitPlaceAt), y = t.Box?.Y ?? R.F32(p, at + HitPlaceAt + 4), z = t.Box?.Z ?? R.F32(p, at + HitPlaceAt + 8);
                     var drops = t.Box != null ? Loot.RollBox(loot.Box, t.Box.Table, t.Box.Type, dice) : Loot.Roll(loot.Enemy, t.Enemy, dice);
+                    if (t.Box == null) drops.AddRange(UnusedWeapons.Roll(t.Enemy, t.Level, dice));      // the weapons Sega left unused, on top of the creature's own drops (added 2026-12-26)
                     foreach (var drop in drops)
                     {
                         Log.Info("loot: " + (t.Box?.Id ?? t.Enemy) + " dropped " + drop.Name + " x" + drop.Amount);
@@ -469,6 +482,7 @@ namespace PsuServer.Servers
             }
             List<Session> all;
             lock (gate) all = players.ToList();
+            lock (hitsOut)      // one hit's answers go out before the next one's: two players striking at once are heard in the same order by everyone, so a creature does the same on every screen (added 2026-12-26)
             foreach (var o in all)
             {
                 var c = W.New(0x30 + results.Length, AttackResult.Category, AttackResult.Sub, AttackResult.Channel);
@@ -482,6 +496,25 @@ namespace PsuServer.Servers
             foreach (var land in landed) land();
             ShowKeys();
             if (map.Kind == ZoneFiles.MissionKind && !cleared && LastBlock && AllEnemiesDown()) ClearMission();
+        }
+
+        /// <summary>The side a hit came from, by its two places: +0x1C where from, +0x2C who it hit, each {has a place, has a facing, u16 facing, x, y, z}; 0 without them.</summary>
+        static uint HitFrom(byte[] p, int at)
+        {
+            const int FromAt = 0x1C, ToAt = 0x2C, FacingAt = 2, XAt = 4, ZAt = 0xC;
+            bool places = p[at + FromAt] != 0 && p[at + ToAt] != 0 && p[at + ToAt + 1] != 0;
+            return !places ? 0 : EnemyHits.Direction(R.F32(p, at + FromAt + XAt), R.F32(p, at + FromAt + ZAt), R.F32(p, at + ToAt + XAt), R.F32(p, at + ToAt + ZAt), R.U16(p, at + ToAt + FacingAt));
+        }
+
+        /// <summary>
+        /// A creature's attack on a player (or a mag, which Sega's server counts as one) as its own row has it: strength, whether it can be evaded, what it does to them
+        /// (EnemyHits, added 2026-12-26). null: no creature with rows, not on a player, or the attack has no row; then it goes on as before. Bosses, traps and turrets
+        /// have none. The hit's two places: +0x1C where it came from, +0x2C who it hit, each {has a place, has a facing, u16 facing, x, y, z}.
+        /// </summary>
+        Combat.Outcome EnemyBlow(Fighter a, Fighter t, uint number, byte[] p, int at)
+        {
+            if (a.Type < 0 || a.Row == null || a.Player != null || t.Player == null) return null;
+            return Combat.EnemyHit(combat, a.Row, a.Type, a.Level, number, StatsOf(a, number), StatsOf(t, 0), HitFrom(p, at), t.Ail != null && (t.Ail.Word & Ailments.Helpless) != 0, dice);
         }
 
         /// <summary>An art that damages an enemy gains experience (damage_rules art_exp_per_hit) for the art set on that weapon. The game hears every art again (0A0B); on a level up the whole bag goes again, as the weapon carries the art's level.</summary>
@@ -916,7 +949,7 @@ namespace PsuServer.Servers
         {
             int hp = BagFile.NumbersOf(o.Character).Hp;
             Fighter f;
-            lock (gate) if (fighters.TryGetValue(o.Lid, out f)) f.Hp = f.MaxHp = hp;
+            lock (gate) if (fighters.TryGetValue(o.Lid, out f)) { f.Hp = f.MaxHp = hp; BadAilmentsGo(f); }
             foreach (var to in all)
                 to.Conn.Send(PlayerUpdate.Build(to.Lid, to.Gid, o.Gid, o.Lid, o.Lid, R.Bytes(PlayerBlock(o), CharOff, PlayerUpdate.BlockSize)));
             if (levelUp) Log.Info(o.Character.Name + " reached class level " + BagFile.ProgressOf(o.Character).Level);
@@ -1269,7 +1302,7 @@ namespace PsuServer.Servers
                 if (!BagFile.GiveExp(o.Character, exp)) { SendMoney(o, enemy); continue; }
                 int hp = BagFile.NumbersOf(o.Character).Hp;
                 Fighter f;
-                lock (gate) if (fighters.TryGetValue(o.Lid, out f)) f.Hp = f.MaxHp = hp;
+                lock (gate) if (fighters.TryGetValue(o.Lid, out f)) { f.Hp = f.MaxHp = hp; BadAilmentsGo(f); }
                 foreach (var to in all)
                     to.Conn.Send(PlayerUpdate.Build(to.Lid, to.Gid, o.Gid, o.Lid, enemy, R.Bytes(PlayerBlock(o), CharOff, PlayerUpdate.BlockSize)));
                 Log.Info(o.Character.Name + " reached level " + o.Character.Level);
@@ -2110,6 +2143,7 @@ namespace PsuServer.Servers
             var (element, percent) = RollElement(output);
             var job = new SynthJob { Product = output.Product, Board = recipe.Board, Place = place, Count = count, Finish = DateTime.UtcNow.AddMinutes(minutes), Element = element, ElementPercent = percent };
             c.MagBoardJobs[slot] = job.ToString();
+            c.MagBoardPaid[slot] = job.Finish.Ticks + " " + string.Join(",", needs.Select(n => n.Key.ToString("x8") + ":" + n.Value));
             storage.SaveMagItems(c, stored);
             storage.SaveMagBoards(c, slots);
             storage.Save(s.Account);
@@ -2156,6 +2190,22 @@ namespace PsuServer.Servers
             Log.Info(c.Name + " opened the finished pieces of slot " + slot + ": " + productName + (job.Element > 0 ? " (" + ElementName(job.Element) + " " + job.ElementPercent + "%)" : "") + " x" + job.Count);
         }
 
+        /// <summary>
+        /// What a synthesis took when it began (added 2026-12-26). MagBoardPaid says it since 0.6.439; one begun before that has none written: an imported board
+        /// asked for the first of its materials only then (synthesis.json first_material_only_before), any other for what its recipe says.
+        /// </summary>
+        static Dictionary<uint, int> PaidFor(Character c, int slot, SynthJob job, Synthesis.Recipe recipe)
+        {
+            var paid = (slot < c.MagBoardPaid.Length ? c.MagBoardPaid[slot] ?? "" : "").Split(' ');
+            if (paid.Length == 2 && paid[0] == job.Finish.Ticks.ToString())
+                try { return paid[1].Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(x => x.Split(':')).ToDictionary(x => Convert.ToUInt32(x[0], 16), x => int.Parse(x[1])); }
+                catch (Exception e) when (e is FormatException || e is IndexOutOfRangeException || e is ArgumentException || e is OverflowException) { Log.Warn(c.Name + "'s slot " + slot + ": what its synthesis took can't be read (" + c.MagBoardPaid[slot] + ")"); }
+            if (!Synthesis.FirstMaterialOnlyBefore.Contains(recipe.Board)) return Needs(recipe, job.Count, job.Place);
+            var (item, count, _) = ChoiceOf(recipe.Materials[0], job.Place);
+            Log.Info(recipe.BoardName + " in slot " + slot + ": its board asked for less when it began, only that goes back");
+            return new Dictionary<uint, int> { { item, count * job.Count } };
+        }
+
         /// <summary>Cancel synthesis (C2S 130F kind 12, +0x32 the slot): the materials go back to the mag's storage and the slot is free; answered 130E kind 12 (823D04B0).</summary>
         void SynthCancel(Session s, byte[] p)
         {
@@ -2168,13 +2218,13 @@ namespace PsuServer.Servers
             s.Conn.Send(RoomActReply.Build(s.Lid, s.Gid, (uint)Synthesis.CancelReplyKind, 0, 0));
             if (job == null || recipe == null) { Log.Info(c.Name + " cancelled synthesis in slot " + slot + ": nothing was synthesizing"); return; }
             var stored = storage.MagItems(c);
-            foreach (var n in Needs(recipe, job.Count, job.Place))
+            foreach (var n in PaidFor(c, slot, job, recipe))
             {
-                var name = recipe.Materials.Select(m => ChoiceOf(m, job.Place)).First(x => x.Item == n.Key).Name;
+                var name = Synthesis.Recipes.SelectMany(r => r.Materials).SelectMany(m => m.Choices.Select((x, i) => new { Item = x, Name = m.ChoiceNames[i] })).FirstOrDefault(x => x.Item == n.Key)?.Name ?? "";
                 var onto = stored.FirstOrDefault(x => (uint)x.Code == n.Key && x.Count + n.Value <= BagFile.StackMax(n.Key));
                 if (onto != null) onto.Count += n.Value; else stored.Add(new BagItem { Code = n.Key, Name = name, Type = (int)(n.Key >> 24), Count = n.Value });
             }
-            c.MagBoardJobs[slot] = null;
+            c.MagBoardJobs[slot] = c.MagBoardPaid[slot] = null;
             storage.SaveMagItems(c, stored);
             storage.SaveMagBoards(c, slots);
             storage.Save(s.Account);
@@ -2278,7 +2328,7 @@ namespace PsuServer.Servers
             }
             else if (job.Element > 0) { GiveMade(s, job); where = "the bag"; }
             else { GiveItem(s, job.Product, (job.Output?.Name ?? recipe.ProductName), job.Count); where = "the bag"; }
-            c.MagBoardJobs[slot] = null;
+            c.MagBoardJobs[slot] = c.MagBoardPaid[slot] = null;
             string board = SpendBoardUses(c, slots, slot, recipe, job.Count);      // the game: 823E8360, the slot cleared when spent (823E7CE0)
             storage.SaveMagBoards(c, slots);
             storage.Save(s.Account);
@@ -2461,6 +2511,7 @@ namespace PsuServer.Servers
             {
                 case ActEquip:
                     if (item == null) return;
+                    if (HoldsNone(s, item, slot)) return;
                     WarnIfCopies(s, slot);
                     Wear(s.Character, item);
                     arg = (byte)(item.Code >> 24);
@@ -2521,8 +2572,10 @@ namespace PsuServer.Servers
                         if (!SendBag(s)) Say(s, item.Name + " is still yours. " + ShowsAfterTrip);
                         return;
                     }
+                    if ((uint)item.Code == UsedItems.ScapeDoll && UsedItems.On(combat)) { Log.Info(s.Character.Name + " tried to use a Scape Doll by hand; it works by itself, kept"); return; }      // 823D9FA8 answers nothing (added 2026-12-26)
                     if (BagFile.IsFixed(item)) break;      // putting the goggles on or off uses nothing up (added 2026-12-23)
                     if (--item.Count <= 0) items.Remove(item);
+                    if ((uint)item.Code >> 24 == TrapItem) s.Laid[(uint)item.Id] = (uint)item.Code;      // it goes off later, when nothing of it may be left in the bag (added 2026-12-26)
                     s.Used = item;
                     s.UsedAt = DateTime.UtcNow;
                     break;
@@ -2824,6 +2877,19 @@ namespace PsuServer.Servers
             }
         }
 
+        /// <summary>
+        /// A weapon for a type that holds none (Braver, sheets/new_class.json; added 2026-12-26): it stays in the bag and the player's game is told it is
+        /// off. The game refuses it by itself (Cannot equip: Type), so only one that doesn't play by the rules asks.
+        /// </summary>
+        static bool HoldsNone(Session s, BagItem item, byte slot)
+        {
+            if (item.Type != BagFile.WeaponType || !NewClass.NoWeapons(BagFile.JobOf(s.Character))) return false;
+            Log.Info(s.Character.Name + " can't hold " + item.Name + " as a " + BagFile.JobNames[BagFile.JobOf(s.Character)] + ": it stays in the bag");
+            item.Equipped = 0;
+            s.Conn.Send(ItemActionReply.Build(s.Lid, s.Gid, s.Gid, s.Lid, slot, ActUnequip, 0, 0, (uint)item.Id, new byte[BagFile.EquipBytes]));
+            return true;
+        }
+
         static void Wear(Character c, BagItem item)
         {
             if (BagFile.IsFixed(item)) return;      // the goggles take nothing out of the player's hands (added 2026-12-23)
@@ -2837,6 +2903,7 @@ namespace PsuServer.Servers
             byte action = ItemAction.Action(p);
             var item = Held(s, p);
             if (item == null || action != ActEquip && action != ActUnequip) return;
+            if (action == ActEquip && HoldsNone(s, item, ItemAction.Slot(p))) return;
             if (action == ActEquip) WarnIfCopies(s, ItemAction.Slot(p));
             if (action == ActEquip) Wear(s.Character, item); else item.Equipped = 0;
             byte arg = action == ActEquip ? (byte)(item.Code >> 24) : ItemAction.Arg(p);
@@ -3926,7 +3993,7 @@ namespace PsuServer.Servers
                 W.U32Be(t, at, 0x00011200);
                 W.U32(t, at + 4, m.Gid);
                 W.Utf16(t, at + 0x10, m.Character?.Name ?? "", 0x40);
-                t[at + 0x50] = (byte)(m.Character == null ? 1 : BagFile.ShownLevel(m.Character));      // added 2026-12-22: the level in play
+                W.U16(t, at + 0x50, (ushort)(m.Character == null ? 1 : BagFile.ShownLevel(m.Character)));      // added 2026-12-22: the level in play; 16 bits as the game swaps it (8220F880), 2026-12-26
                 t[at + 0x52] = 0;
                 t[at + 0x53] = 1;
                 t[at + 0x54] = 1;       // a player (0 empty, 2-3 NPC)

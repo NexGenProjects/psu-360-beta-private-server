@@ -1,0 +1,179 @@
+{
+ "sheet": "pspi_scripts",
+ "about": "What stands in for the functions Portable 2 Infinity's think scripts call by name and the beta does not have (added 2026-12-25; read and run by tools/pspi_scripts.py, evidence E:/psu-work/pspenemies/scripts/REPORT.md). The beta refuses a whole script at the first unknown name, and an enemy with a refused script would stop the game. Each rule: in a function's code the two words {60, <name>} (a call by name; the file's name list for the function points at the second word) become 'words' (always two, so no jump moves) and the entry is taken out of the function's name list (the last entry takes its place, the count goes down by one). tsb.apply(script, '<' or '>', rules) does it and works before or after the byte turning. 'only' = packages a rule is for (without su_en_); 'calls' = {61, n} becomes 'words'. A name that is neither in 'known' nor a function or variable of the script nor in 'names' must stop the converter.",
+ "known": [
+  "rand",
+  "srand",
+  "randf",
+  "time",
+  "get_foot_length",
+  "clear_foot_length",
+  "set_geo_state"
+ ],
+ "names": {
+  "get_target_ret_dir": {
+   "words": [
+    97,
+    13
+   ],
+   "takes": 0,
+   "gives": 1,
+   "exact": false,
+   "does": "how far the target looks away from this enemy, 0-180 degrees; -1 without a target",
+   "instead": "call 13: how far this enemy looks away from its target, same range",
+   "by_package": {
+    "green_ooze": [
+     2,
+     0
+    ],
+    "relics_ooze": [
+     2,
+     0
+    ],
+    "ooze": [
+     2,
+     0
+    ],
+    "seed_ooze": [
+     2,
+     0
+    ],
+    "yellow_ooze": [
+     2,
+     0
+    ]
+   },
+   "why_oozes": "the five oozes store it and never read it: nothing changes"
+  },
+  "get_target_ret_dir2": {
+   "words": [
+    97,
+    12
+   ],
+   "takes": 0,
+   "gives": 1,
+   "exact": false,
+   "does": "the same with a sign (-180..180): on which side of the target this enemy stands",
+   "instead": "call 12: the signed angle the other way round; it only chooses the side for a side step",
+   "by_package": {
+    "lion": [
+     2,
+     0
+    ]
+   },
+   "why_lion": "Lion asks only whether the target has its back to it (beyond 160 degrees: acts 51 and 50); 0 = it never has. call 12 would give these acts at the wrong moment"
+  },
+  "set_attribute": {
+   "words": [
+    27,
+    1
+   ],
+   "takes": 1,
+   "gives": 0,
+   "exact": false,
+   "does": "changes the enemy's own element (0-6)",
+   "instead": "drop, nop: it keeps the element it was placed with"
+  },
+  "check_attack_hit": {
+   "words": [
+    2,
+    0
+   ],
+   "takes": 0,
+   "gives": 1,
+   "exact": false,
+   "does": "1 when the attack going on has hit somebody",
+   "instead": "push 0: always the ending for 'missed'"
+  },
+  "get_tactics": {
+   "words": [
+    2,
+    0
+   ],
+   "takes": 0,
+   "gives": 1,
+   "exact": false,
+   "does": "the fighting style the leader of the group has announced, 0 = none",
+   "instead": "push 0: what the PSP itself answers without a leader; each fights in its own style"
+  },
+  "set_tactics": {
+   "words": [
+    27,
+    1
+   ],
+   "takes": 1,
+   "gives": 0,
+   "exact": false,
+   "does": "announces the style to the group",
+   "instead": "drop, nop"
+  },
+  "set_target_type_indiscriminate": {
+   "words": [
+    97,
+    6
+   ],
+   "takes": 0,
+   "gives": 0,
+   "exact": false,
+   "does": "next target: anybody (kind 3)",
+   "instead": "call 6: kind 2. The beta's own search (8232F888) knows only kinds 0, 1 and 2, so 3 would find nobody. The same script takes call 6 in 8 of 128 thoughts; with this always: Berserk no longer goes for other enemies"
+  },
+  "skip_target_select": {
+   "words": [
+    1,
+    1
+   ],
+   "takes": 0,
+   "gives": 0,
+   "exact": false,
+   "does": "no new choice of a target for this turn",
+   "instead": "nop, nop"
+  },
+  "create_parts": {
+   "words": [
+    27,
+    27
+   ],
+   "takes": 2,
+   "gives": 0,
+   "exact": false,
+   "does": "makes breakable part n new with so many percent of the enemy's HP",
+   "instead": "drop, drop"
+  },
+  "break_parts": {
+   "words": [
+    27,
+    1
+   ],
+   "takes": 1,
+   "gives": 0,
+   "exact": false,
+   "does": "breaks part n (0-4) with its effect",
+   "instead": "drop, nop: the act for breaking still plays, the piece stays on"
+  }
+ },
+ "calls": [
+  {
+   "only": [
+    "chaos_sorcerer"
+   ],
+   "call": 17,
+   "words": [
+    2,
+    1
+   ],
+   "why": "without create_parts its two floating stones would count as gone for ever and it would only make new ones; 1 = the stone is there"
+  },
+  {
+   "only": [
+    "chaos_sorcerer"
+   ],
+   "call": 18,
+   "words": [
+    2,
+    1
+   ],
+   "why": "as above, second stone"
+  }
+ ]
+}

@@ -7649,6 +7649,55 @@
    "source": "itemBulletParam_21CBow.ynr kind 7, 3 tiers of 10 levels; name ItemAbilityText group 20 line 6; disk from AOTI/PC item00ValueData (added 2026-12-22); tools/pc_items.py"
   },
   {
+   "id": "bullet-1508",
+   "code": "05150800",
+   "disk": "05080700",
+   "category": "bullet",
+   "name": "Yak Maga",
+   "family": 21,
+   "kind": 8,
+   "starter": false,
+   "max_level": 30,
+   "attack_percent": 151,
+   "accuracy_percent": 46,
+   "pp_cost": 5,
+   "exp": 56,
+   "tiers": [
+    {
+     "head": "030001000501000000031201",
+     "pairs": "0100157c003c02bc06660c17",
+     "exp": 56,
+     "exp_step": 0,
+     "attack": 151,
+     "attack_growth": 1,
+     "accuracy": 46,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "030002000701000000031202",
+     "pairs": "020016a8003c02e409f50c17",
+     "exp": 156,
+     "exp_step": 0,
+     "attack": 161,
+     "attack_growth": 1,
+     "accuracy": 56,
+     "accuracy_growth": 1
+    },
+    {
+     "head": "030003000901000000031203",
+     "pairs": "030017d4003c030c127d0c17",
+     "exp": 268,
+     "exp_step": 0,
+     "attack": 172,
+     "attack_growth": 2,
+     "accuracy": 66,
+     "accuracy_growth": 1
+    }
+   ],
+   "wiki": "none: bullets use the game's own numbers",
+   "source": "AOTI 360 ga_ItemParam.nbl itemBulletParam_21CBow.ynr kind 8, 3 tiers of 10 levels; name ItemAbilityText group 20 line 7 (added 2026-12-26: 'bring yak maga in'); tools/yak_maga.py"
+  },
+  {
    "id": "bullet-1601",
    "code": "05160100",
    "disk": "05090000",

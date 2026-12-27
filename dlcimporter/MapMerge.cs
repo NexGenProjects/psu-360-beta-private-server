@@ -46,7 +46,7 @@ namespace NpcViewer
                     {
                         string fresh = target + ".new";      // whole first, then in place of the old one (2026-12-25)
                         File.WriteAllBytes(fresh, all);
-                        try { if (File.Exists(target)) File.Delete(target); File.Move(fresh, target); }
+                        try { if (File.Exists(target)) File.Delete(target); File.Move(fresh, target); CellsOf(data, target); }
                         catch { if (File.Exists(target)) File.Delete(fresh); throw; }      // the game has it open: the old one stays
                     }
                     said[id] = (dry ? "would write " : "wrote ") + r["target"] + ": " + what;

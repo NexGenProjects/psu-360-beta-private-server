@@ -105,7 +105,7 @@ if owt['on'] or os.path.exists(os.path.join(SHEETS, 'own_types_patch.json')):
 # Portable 2 Infinity's enemies as themselves (added 2026-12-25): rows far from the others', a type each, the shared numbers once, and enemies.json says the same
 pst = load('pspi_types.json')
 gp = dict(gp, rows=gp['rows'] + load('pspi_types_patch.json')['rows'])
-for k, lo, hi, rows in (('type', 136, 160, pst['rows']), ('kind', 0, 216, pst['rows']), ('package', 262, 320, pst['packages']), ('number', 181, 224, pst['effects'])):
+for k, lo, hi, rows in (('type', 136, 224, pst['rows']), ('kind', 0, 216, pst['rows']), ('package', 262, 384, pst['packages']), ('number', 181, 768, pst['effects'])):
     v = [r[k] for r in rows]
     if len(set(v)) != len(v) or any(not lo <= x < hi for x in v):
         problems.append('pspi_types / %s: twice, or outside %d-%d' % (k, lo, hi - 1))
@@ -114,10 +114,16 @@ for r in pst['rows']:
     e = _en.get(r['enemy'])
     if r['row'] != 1000 + r['kind']:
         problems.append('pspi_types / %s: the row is not 1000 + its kind' % r['enemy'])
-    if e is None or (e['row'] == r['row']) != pst['on'] or (e['kind'] == r['type']) != pst['on']:
+    on = pst['on'] and r['group'] in pst['groups']                      # a creature of a group that isn't on stays its stand-in
+    if e is None or (e['row'] == r['row']) != on or (e['kind'] == r['type']) != on:
         problems.append('pspi_types / %s: enemies.json has another row or kind (tools/own_enemy_rows.py)' % r['enemy'])
-if len(pst['stand_in_types']) != 216 or any(not 0 <= t < 136 for t in pst['stand_in_types']):
-    problems.append('pspi_types / stand_in_types: 216 types of the beta or AOTI, please')
+_own = {r['type'] for r in pst['rows'] if r['group'] in pst['groups']}
+for f, k in (('enemy_forms.json', 'kind'), ('enemy_attacks.json', 'kind')):      # tools/pspi_rows.py
+    if {r[k] for r in load(f)['rows'] if r[k] >= 136} != (_own if pst['on'] else set()): problems.append('%s: its Infinity creatures are not the ones of pspi_types.json that are on' % f)
+if len(pst['stand_in_types']) != 216 or len(pst['aoti_stand_in_types']) != 42 or any(not 0 <= t < 94 for t in pst['stand_in_types'] + pst['aoti_stand_in_types']):
+    problems.append('pspi_types: 216 stand_in_types and 42 aoti_stand_in_types, all of them types of the beta itself (without the types file no other is there)')
+if {t['type'] for t in load('own_types_data.json')['types']} != {r['kind'] for r in owt['rows']}:
+    problems.append('own_types_data: its types are not those of own_types.json')
 for k in ('title_id', 'module_hash'):
     if empty(gp.get(k)):
         problems.append('game_patch / %s: empty' % k)
@@ -129,6 +135,10 @@ for r in gp['rows']:
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import patch_check
 problems += patch_check.problems(gp['rows'], patch_check.image())
+import level_patch      # levels past 200 (added 2026-12-26)
+problems += patch_check.problems(level_patch.rows(load('levels.json')), patch_check.image(), 'level_patch')
+import gen as _gen
+problems += level_patch.problems(load('levels.json'), _gen.patch_rows())
 _spans = sorted((int(r['address'], 16), int(r['address'], 16) + patch_check.written(r), r['id']) for r in gp['rows']
                 if re.fullmatch(r'0x[0-9A-Fa-f]{8}', r['address']) and patch_check.written(r))
 for (a0, a1, i0), (b0, b1, i1) in zip(_spans, _spans[1:]):
@@ -320,6 +330,23 @@ if not any(r['id'] == infinity_discs['menu'] and r['counter'] == infinity_discs[
     problems.append('infinity_discs / menu: no counter_menu row of its counter')
 if len(infinity_discs['chance']) != 5 or any(not 0 <= c <= 100 for c in infinity_discs['chance']):
     problems.append('infinity_discs / chance: five percent numbers')
+# the weapons Sega left unused (added 2026-12-26)
+unused_weapons = load('unused_weapons.json')
+_uw = {r['code']: r for r in unused_weapons['rows'] if r['install']}; _uw_boards = {r['board']['code']: r for r in _uw.values() if 'board' in r}
+_uw_has = {n: {r['item']: r for r in load(n + '.json')['rows']} for n in ('item_details', 'item_values', 'item_catalog')}; _uw_syn = {r['board']: r for r in load('synthesis.json')['rows']}
+_uw_sold = {(r['counter'], r['item']): r for r in load('shop_items.json')['rows']}; _uw_foes = {r['id'] for r in load('enemies.json')['rows']}
+if unused_weapons['on'] not in (0, 1): problems.append('unused_weapons / on: 0 or 1')
+if len(_uw) + len(_uw_boards) != len(set(_uw) | set(_uw_boards)) or len({r['code'] for r in unused_weapons['rows']}) != len(unused_weapons['rows']): problems.append('unused_weapons: a code twice')
+for c, r in _uw.items():
+    n = r['numbers']; d = bytes.fromhex(_uw_has['item_details'].get(c, {'detail': '00' * 24})['detail']); w = 'unused_weapons / ' + r['name']
+    if [d[i] | d[i + 1] << 8 for i in (4, 6, 8, 10)] != [n['pp'], n['atp'], n['ata'], n['need']] or any(c not in v for v in _uw_has.values()): problems.append(w + ': the other sheets have other numbers: run tools/unused_weapons.py sheets')
+    if 'CBAS'.index(r['rank']) != (0 if r['stars'] < 4 else 1 if r['stars'] < 7 else 2 if r['stars'] < 10 else 3) or not 1 <= r['stars'] <= 12: problems.append(w + ': rank and stars do not belong together')
+    if r['rank'] == 'S' and (r['shops'] or r.get('board', {}).get('shops')): problems.append(w + ': an S weapon is not sold in a shop')
+    for code, price, shops in [(c, r['price'], r['shops'])] + ([(r['board']['code'], r['board']['price'], r['board']['shops'])] if 'board' in r else []):
+        if any((s, code) not in _uw_sold or _uw_sold[s, code]['price'] != price for s in shops): problems.append(w + ': its shops: run tools/unused_weapons.py sheets')
+    if 'board' in r and (r['board']['code'] not in _uw_syn or _uw_syn[r['board']['code']]['product'] != c or [(m['item'], m['count']) for m in _uw_syn[r['board']['code']]['materials'][1:]] != [tuple(m) for m in r['board']['materials']]): problems.append(w + ': its recipe: run tools/unused_weapons.py sheets')
+for r in unused_weapons['drops']:
+    if r['from'] not in _uw_foes or not 0 < r['percent'] <= 100 or not 1 <= r['level'] <= 200 or r['item'][:2] in ('01', '0d') and r['item'] not in {x['code'] for x in unused_weapons['rows']} | {x['board']['code'] for x in unused_weapons['rows'] if 'board' in x}: problems.append('unused_weapons / drops: %s from %s' % (r['name'], r['from']))
 for r in infinity_discs['rows']:
     if r['mission'] is not None and r['mission'] not in [m for c in counters['rows'] if c['counter'] == infinity_discs['at_counter'] for m in c['missions']]:
         problems.append('infinity_discs / boss %d: %s is not on its counter' % (r['boss'], r['mission']))
@@ -696,6 +723,12 @@ for r in enemy_parts['rows']:
 casino = load('casino.json')
 check_columns(casino, 'casino')
 cas = lambda k: [r for r in casino['rows'] if r['kind'] == k]
+if casino.get('foods_on') not in (0, 1):
+    problems.append('casino: foods_on 0 or 1')
+_eaten = {r['item'] for r in load('consumables.json')['rows']}      # added 2026-12-26: a used item that is handed out does something
+for r in cas('prize'):
+    if r['item'][:2] == '03' and r['item'] not in _eaten:
+        problems.append('casino / %s: consumables has no row for it' % r['id'])
 if [r['number'] for r in cas('symbol')] != list(range(8)):
     problems.append('casino: 8 slot symbols, numbered 0 to 7 (the script packs each in 3 bits)')
 if [len(r['stops']) for r in cas('reel')] != [21, 21, 21] or any(x not in range(8) for r in cas('reel') for x in r['stops']):
@@ -736,8 +769,8 @@ level_rules = levels.get('level_rules', 'beta')
 if level_rules not in ('aoti', 'beta'):
     problems.append('levels / level_rules: aoti or beta, not %r' % level_rules)
 cap = levels.get('aoti_level_cap', 200)
-if not isinstance(cap, int) or not 2 <= cap <= 200:
-    problems.append('levels / aoti_level_cap: 2 to 200 (the program clamps levels to 200: 823D55D0, 823DC818, 8231A598)')
+if not isinstance(cap, int) or not 2 <= cap <= level_patch.LIMIT:      # past 200 the program needs tools/level_patch.py's rows (added 2026-12-26)
+    problems.append('levels / aoti_level_cap: 2 to %d (past 200 with tools/level_patch.py: the program itself clamps levels to 200: 823D55D0, 823DC818, 8231A598)' % level_patch.LIMIT)
 
 
 def _level_sets(rows, key):
@@ -752,8 +785,8 @@ for key in {r['race'] * 2 + r['sex'] for r in levels['rows']}:
             problems.append('levels (%s): race and sex %d must run from level 1 with XP rising' % (which, key))
         if any(len(r['stats']) != 8 for r in rows):
             problems.append('levels (%s): 8 stats a row' % which)
-        if any(r['exp'] > 99999999 for r in rows):
-            problems.append('levels (%s): race and sex %d: XP at most 99999999 (823DC800 takes no more)' % (which, key))
+        if any(r['exp'] > (level_patch.EXP_TOP if r['level'] > level_patch.OLD else 99999999) for r in rows):
+            problems.append('levels (%s): race and sex %d: XP at most 99999999 (823DC800 takes no more), past level 200 at most %d (tools/level_patch.py)' % (which, key, level_patch.EXP_TOP))
     if len([r for r in levels['rows'] if r['race'] * 2 + r['sex'] == key and r['in_beta']]) != 100:
         problems.append('levels: race and sex %d: the beta has 100 levels (in_beta)' % key)
 if level_rules == 'aoti' and not any(r['id'].startswith('levels-aoti-') for r in gp['rows']):
@@ -767,8 +800,12 @@ except SystemExit as e:
 consumables = load('consumables.json')
 check_columns(consumables, 'consumables')
 for r in consumables['rows']:
-    if r['heal'] < 1 or r['percent'] and r['heal'] > 100:
-        problems.append('consumables / %s / heal: from 1, at most 100 as a percent' % r['id'])
+    if r['percent'] and abs(r['heal']) > 100 or r['revive'] and r['heal'] < 1 or not (r['heal'] or r['cures'] or r['level']):
+        problems.append('consumables / %s: a percent of at most 100, a reviving item gives health, every item does something' % r['id'])
+    if not 0 <= r['level'] <= 5 or bool(r['level']) != (r['ailment'] != '0'):
+        problems.append('consumables / %s / level: 1-5 with an ailment, 0 without' % r['id'])
+if {r['item'] for r in consumables['rows'] if r['cures']} != set(load('ailments.json')['cures']['items']):
+    problems.append('ailments / cures / items: not the items consumables says cure')
 grinds = load('grind_rates.json')
 if load('grind_rates.json').get('bag_refresh_after_grind') not in (0, 1) or not load('grind_rates.json').get('bag_refresh_after_grind_about'):
     problems.append('grind_rates / bag_refresh_after_grind: 0 or 1, with bag_refresh_after_grind_about')
@@ -812,9 +849,36 @@ if len({r['item'] for r in stacks['rows']}) != len(stacks['rows']):
     problems.append('stack_limits: an item has two rows')
 rules = load('damage_rules.json')
 check_columns(rules, 'damage_rules')
-for need in ('damage_scale', 'evade_factor', 'crit_percent', 'crit_per_luck', 'crit_multiplier', 'enemy_hp_percent', 'enemy_atp_percent', 'art_exp_per_hit'):
+for need in ('damage_scale', 'evade_factor', 'crit_percent', 'crit_per_luck', 'crit_multiplier', 'enemy_hp_percent', 'enemy_atp_percent', 'art_exp_per_hit', 'sega_enemy_hits', 'ailments_from_enemies', 'ailments_from_players', 'reactions_from_players', 'used_items'):
     if need not in {r['id'] for r in rules['rows']}:
         problems.append('damage_rules: no row for ' + need)
+# the ailments (ailments.json, added 2026-12-26)
+al = load('ailments.json')
+check_columns(al, 'ailments')
+if len(al['rows']) != 22 or any(len(r['levels']) != 5 for r in al['rows']):
+    problems.append('ailments: 14 ailments and 4 stats up and down, 5 levels each')
+# what a player's hits may give (player_ailments.json, added 2026-12-26)
+pa = load('player_ailments.json')
+check_columns(pa, 'player_ailments')
+for r in pa['rows']:
+    if r['bit'] not in {x['bit'] for x in al['rows']} or any(not 0 <= l <= 5 for l in r['levels'] + r['beta_levels']):
+        problems.append('player_ailments %s: a status or level the game does not have' % r['name'])
+# what a player's shots, technics and traps do to a creature (player_reactions.json, added 2026-12-26)
+pr = load('player_reactions.json')
+check_columns(pr, 'player_reactions')
+if any(len(r['does']) != 3 or len(r['beta_does']) != 3 or not set(r['does'] + r['beta_does']) <= {1, 2, 3, 4, 5, 6} for r in pr['rows']):
+    problems.append('player_reactions: three numbers from 1 to 6')
+for miss in {r['code'] for r in load('photon_arts.json')['rows'] if r['category'] != 'skill'} - {r['code'] for r in pr['rows']}:
+    problems.append('player_reactions: no row for %s (run tools/player_reactions.py)' % miss)
+# every creature's attacks (enemy_attacks.json, added 2026-12-26)
+ea = load('enemy_attacks.json')
+check_columns(ea, 'enemy_attacks')
+for miss in sorted({r['kind'] for r in load('enemy_forms.json')['rows']} - {r['kind'] for r in ea['rows']}):
+    problems.append('enemy_attacks: no row for kind %d (enemy_forms)' % miss)
+for r in ea['rows']:
+    for i, a in enumerate(r['attacks']):
+        if not re.fullmatch(r'[0-9A-F]{5} [0-9A-F]+ \d+( [0-9.]+){3}', a) or not all(0 <= float(v) <= 10 for v in a.split()[3:]):
+            problems.append('enemy_attacks / %s / %d: "flags ailments level ATP ATA TP", the shares 0 to 10' % (r['name'], i))
 for r in rules['rows']:
     if not isinstance(r['value'], (int, float)) or r['value'] < 0:
         problems.append('damage_rules / %s / value: a number, 0 or more' % r['id'])
@@ -1295,6 +1359,42 @@ for r in load('boxes.json')['rows']:
         problems.append('boxes / %s / show_flag: must be under 0x100' % r['id'])
     if any(k['place'] == r['place'] and r['show_flag'] in (k['show_flag'], k['icon_flag'], k['piece_flag'], k['door_flag']) for k in key_rows):
         problems.append('boxes / %s / show_flag: %s is a key flag of its map' % (r['id'], r['show_flag']))
+# Braver, Clad 6's own type (new_class.json, added 2026-12-26)
+nc = load('new_class.json')
+check_columns(nc, 'new_class')
+ncv = {r['id']: r['value'] for r in nc['rows']}
+try:
+    if any(ncv[k] not in (0, 1) for k in ('on', 'keep_outside', 'line_shields')):
+        problems.append('new_class / on, keep_outside, line_shields: 0 or 1')
+    if ncv['job'] != 15:
+        problems.append('new_class / job: 15, the one place left of the 16 (game_patch classes-aoti-*, PlyLevelParamData, the bag)')
+    if any(r['job'] == ncv['job'] for r in load('class_picks.json')['rows']):
+        problems.append('new_class: job %d stands in class_picks too, so every type clerk would offer it' % ncv['job'])
+    for name, need in (('class_stats', 8), ('art_caps', 1), ('weapon_ranks', 1)):
+        if sum(r['job'] == ncv['job'] for r in load(name + '.json')['rows']) != need:
+            problems.append('new_class: %s needs %d row(s) of job %d' % (name, need, ncv['job']))
+    if not ncv['name'] or len(ncv['name']) > 14 or set(ncv['description']) != {'AE', 'F', 'G'}:
+        problems.append('new_class / name: 1 to 14 letters; description: AE, F and G')
+    for lang, text in ncv['description'].items():
+        if not text or text.count('\n') > 7 or any(len(line) > 22 for line in text.split('\n')):
+            problems.append('new_class / description / %s: 1 to 8 lines of 22 letters' % lang)
+    if any(not isinstance(ncv[k], int) or not 0 <= ncv[k] <= 99999999 for k in ('price', 'price_back')):
+        problems.append('new_class / price, price_back: Meseta, 0 to 99999999')
+    if any(set(n) != {'job', 'level'} or not 0 <= n['job'] < 15 or not 2 <= n['level'] <= 30 for n in ncv['needs']):
+        problems.append('new_class / needs: {job 0 to 14, level 2 to 30} each')
+    clerk = next((r for r in load('talk_npcs.json')['rows'] if r['id'] == ncv['npc']), None)
+    if clerk is None or clerk['place'] not in ncv['places'] or clerk['id'] == 'type-clerk' or not any(c[1] == 'type-window' for m in load('talk_menus.json')['rows'] if m['npc'] == ncv['npc'] for c in m['choices']):
+        problems.append('new_class / npc: a talk_npcs row in one of its places, with a type-window choice')
+    if any(p not in {r['id'] for r in load('zones.json')['rows'] if r['kind'] == 'lobby'} for p in ncv['places']):
+        problems.append('new_class / places: lobbies of zones.json')
+    if any(c not in {r['counter'] for r in load('counters.json')['rows']} for c in ncv['counters']):
+        problems.append('new_class / counters: numbers of counters.json')
+    bubble_ok(ncv['away_line'], 'new_class / away_line')
+    by_patch = {r['id']: r['value'] for r in load('game_patch.json')['rows']}
+    if by_patch.get('classes-aoti-name-bound') != '0x2B0B000F' or by_patch.get('classes-aoti-desc-code', '')[12:16] != '0005':
+        problems.append('new_class: game_patch classes-aoti-name-bound and -desc-code must reach job 15 (its name and its description)')
+except (KeyError, TypeError) as e:
+    problems.append('new_class: bad or missing row (%r)' % e)
 class_levels = load('class_levels.json')['rows']
 for job in {r['job'] for r in load('class_stats.json')['rows']} | set(range(15)):      # added 2026-12-22: jobs 0-14 always (AOTI's 15 classes)
     for which, mine in _level_sets([r for r in class_levels if r['job'] == job], 'class_level'):      # both sets (levels.json level_rules)
@@ -1520,6 +1620,15 @@ for r in syx['rows']:
         problems.append('synthesis / %s / outputs: the first is the product; each named, minutes 1-5939' % r['id'])
     if any(m['how'] and not m.get('choices') for m in r['materials']):
         problems.append('synthesis / %s / materials: a used slot with no choices' % r['id'])
+_boards_had = {r['item'] for n in ('shop_items', 'enemy_drops') for r in load(n + '.json')['rows']} | {o['product'] for r in syx['rows'] for o in r['outputs']}      # added 2026-12-26: a board must not ask for less than Sega's do, nor for what nobody can get
+for r in syx['rows']:
+    _uses = sum(m['how'] != 0 for m in r['materials']); _least = {1: 4, 2: 4, 3: 4, 4: 3, 10: 4, 11: 4, 12: 4}.get(int(r['board'][2:4], 16), 1)
+    if _uses < _least:
+        problems.append('synthesis / %s / materials: %d used, boards of this kind ask for %d (tools/aoti_boards.py sheets)' % (r['id'], _uses, _least))
+    if r['board'] in syx.get('first_material_only_before', []) and any(c['item'] not in _boards_had for m in r['materials'] for c in m['choices']):
+        problems.append('synthesis / %s / materials: one that no shop sells, no creature drops and no board makes' % r['id'])
+if not set(syx.get('first_material_only_before', ['?'])) <= {r['board'] for r in syx['rows']}:
+    problems.append('synthesis: first_material_only_before names a board that has no row')
 if len({r['board'] for r in syx['rows']}) != len(syx['rows']):
     problems.append('synthesis: a board listed twice')
 if not (0 <= syx.get('level_speed_percent', -1) <= 100 and 0 <= syx.get('level_speed_max_percent', -1) < 100):

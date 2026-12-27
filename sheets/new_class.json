@@ -1,0 +1,20 @@
+{
+ "sheet": "new_class",
+ "about": "Braver, a type of its own that can only be had and used in Clad 6 (asked 2026-12-26: 'PSPI has a new class, this class we only want accessible in clad 6', 'have it to were it does not allow any equip of the weapons yet at this time'). It is job 15, the last of the 16 the game has room for: the block's type byte +0x42, 0A0A's 16 rank columns, the 16 class level tables of PlyLevelParamData, the 16 rows of the type change window. One row = one setting. It is not a class_picks row, so no Type Counter, no other clerk, no creation menu and nothing else that lists class_picks offers it. Its other rows stand where every type's do: weapon_ranks job-15 (every family 0: 'Cannot equip: Type'), art_caps, class_stats and class_levels job 15 (tools/new_class.py sheets writes the last two). To let it hold a weapon family later: its rank in weapon_ranks, and bit 0x8000 in the class mask of the weapons (item_details detail +0xC and ga_ItemParam); both are data. After a change here: tools/preflight.py, tools/gen.py, a server build; after a change of name or description also tools/new_class.py go (they are lines of the game's own text files).",
+ "columns": ["id", "value", "meaning"],
+ "rows": [
+  {"id": "on", "value": 1, "meaning": "1: the type is there. 0: its clerk is gone, nobody becomes one, and a character that is one gets its earlier type back at its next login"},
+  {"id": "job", "value": 15, "meaning": "The type's number. The game's own tables end at 15; the others 0 to 14 are taken"},
+  {"id": "name", "value": "Braver", "meaning": "Its name, in every language: the server's texts and PlayerText line 52 (37 + job) of ga_Text_AE, F and G"},
+  {"id": "description", "value": {"AE": "A type with many ways\nto fight, able to take\non various roles in a\nparty. A balanced\nall-rounder.", "F": "Un type aux styles de\ncombat variés, capable\nde tenir plusieurs\nrôles dans un groupe.\nTrès polyvalent.", "G": "Ein Typ mit vielen\nKampfstilen, der in\nder Gruppe viele\nRollen übernehmen\nkann. Ein Allrounder."}, "meaning": "What the type change window says of it: PlayerText line 84 (69 + job). At most 8 lines of 22 letters. In short what Infinity's own description says (its PlayerText line 64)"},
+  {"id": "price", "value": 0, "meaning": "Meseta to become one, at its clerk"},
+  {"id": "price_back", "value": 0, "meaning": "Meseta for a Braver to change back to their earlier type at that clerk, the only one she lists for them (every other type clerk takes class_picks change_price)"},
+  {"id": "needs", "value": [], "meaning": "The type levels a character must have first, [{job, level}], as class_picks needs; [] = none"},
+  {"id": "npc", "value": "type-clerk-clad-6", "meaning": "Its clerk, a talk_npcs row; only there with on 1"},
+  {"id": "places", "value": ["clad-6"], "meaning": "The lobbies (zones.json) where one can become one, and stay one"},
+  {"id": "counters", "value": [360], "meaning": "Missions taken at these counters (counters.json) count as those lobbies too: Clad 6's control room"},
+  {"id": "keep_outside", "value": 0, "meaning": "0: whoever leaves for another place or another counter's mission is their earlier type again by themselves, and loses nothing. 1: they stay a Braver everywhere"},
+  {"id": "line_shields", "value": 1, "meaning": "1: it wears every line shield that all the types can wear (class mask 7FFF, which becomes FFFF: the server's rows, and ga_ItemParam by tools/new_class.py go). 0: only the one it had on"},
+  {"id": "away_line", "value": "Outside Clad 6 you are\nyour earlier type again.", "meaning": "The clerk's last words before the window opens, with keep_outside 0 only"}
+ ]
+}

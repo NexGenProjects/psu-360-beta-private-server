@@ -98,21 +98,65 @@ namespace GameLauncher
             using (var r = req.GetResponse()) using (var s = r.GetResponseStream()) using (var m = new MemoryStream()) { s.CopyTo(m); return m.ToArray(); }
         }
 
-        /// <summary>Makes this PC's shared content the host's. say: each step, for the launcher's log. Returns one line for the log.</summary>
-        public static string Take(string server, string gameDir, Action<string> say)
+        /// <summary>How far the patch from the host is, for the launcher's patch window (added 2026-12-26: a joiner saw nothing but "Checking the host's content" for minutes).</summary>
+        public sealed class Progress
         {
+            public volatile bool Checking = true, Cancel;
+            public volatile int Checked, ToCheck, File, Files;      // files looked at, of how many; the file being taken, of how many
+            public long Done, Total;                                // bytes downloaded, of how many (Interlocked)
+            public volatile string Name = "";
+        }
+
+        /// <summary>What came of it. Missing: the files that didn't arrive; Unreachable: nobody answered at the host's address (an older server that answers is not that).</summary>
+        public sealed class Result { public string Note; public readonly List<string> Missing = new List<string>(); public bool Unreachable, Cancelled; public int Changed; }
+
+        /// <summary>One file from the host, written as it arrives; its SHA-256.</summary>
+        static string Download(string url, string to, Progress p)
+        {
+            var req = (HttpWebRequest)WebRequest.Create(url);
+            req.Timeout = 60000; req.ReadWriteTimeout = 60000;      // no answer for a minute: a dropped connection
+            using (var r = req.GetResponse()) using (var s = r.GetResponseStream()) using (var f = File.Create(to)) using (var a = SHA256.Create())
+            {
+                var b = new byte[1 << 16];
+                for (int n; (n = s.Read(b, 0, b.Length)) > 0;)
+                {
+                    if (p.Cancel) throw new OperationCanceledException();
+                    f.Write(b, 0, n); a.TransformBlock(b, 0, n, null, 0);
+                    System.Threading.Interlocked.Add(ref p.Done, n);
+                }
+                a.TransformFinalBlock(b, 0, 0);
+                return string.Concat(a.Hash.Select(x => x.ToString("x2")));
+            }
+        }
+
+        const int Tries = 3, TryAgainMs = 2000;
+
+        /// <summary>Makes this PC's shared content the host's: first looks which files differ, then takes those. say: each step, for the launcher's log.</summary>
+        public static Result Take(string server, string gameDir, Action<string> say, Progress p)
+        {
+            var result = new Result();
+            Result Note(string note) { result.Note = note; return result; }
             string root = "http://" + server + ":" + Ports.Api + "/psu/";
             Dictionary<string, object> list;
-            try { list = new JavaScriptSerializer().Deserialize<Dictionary<string, object>>(System.Text.Encoding.UTF8.GetString(Get(root + "content", 5000))); }
-            catch (Exception e) { return "Could not ask the host for its content (" + e.Message + "); the host's server may be older. Using this PC's files."; }
-            if (list == null || !(list.TryGetValue("enabled", out var en) && en is bool on && on)) return "The host shares no content; using this PC's files.";
+            try { list = new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.Deserialize<Dictionary<string, object>>(System.Text.Encoding.UTF8.GetString(Get(root + "content", 15000))); }
+            catch (Exception e)
+            {
+                result.Unreachable = e is WebException w && w.Response == null;
+                return Note("Could not ask the host for its content (" + e.Message + ")" + (result.Unreachable ? "." : "; the host's server may be older. Using this PC's files."));
+            }
+            if (list == null || !(list.TryGetValue("enabled", out var en) && en is bool on && on)) return Note("The host shares no content; using this PC's files.");
             var rows = (list.TryGetValue("files", out var fs) ? fs as System.Collections.ArrayList : null)?.OfType<Dictionary<string, object>>().ToList() ?? new List<Dictionary<string, object>>();
             string data = DataFolder(gameDir);
-            int took = 0, fromBackup = 0, same = 0, aside = 0, failed = 0;
+            int took = 0, fromBackup = 0, same = 0, aside = 0;
             var takenBy = new Dictionary<string, Dictionary<string, string>>();
             Dictionary<string, string> TakenIn(string backupDir) => takenBy.TryGetValue(backupDir, out var t) ? t : takenBy[backupDir] = Taken(backupDir);
+            void Miss(string file, string why) { result.Missing.Add(file); say("content: " + file + " " + why); }
+            var plan = new List<(string Id, string File, string Target, string BackupDir, string Want, long Size, bool Custom, bool Backup)>();
+            p.ToCheck = rows.Count;
             foreach (var r in rows)
             {
+                if (p.Cancel) { result.Cancelled = true; return Note("Stopped before the patch began."); }
+                p.Checked++;
                 string id = r.TryGetValue("id", out var i) ? i as string : null;
                 var mine = Systems.ContentFiles.FirstOrDefault(f => f.Id == id);
                 bool custom = mine.Id == null && id != null && id.StartsWith(CustomMapId) && r.TryGetValue("file", out var cf) && cf is string cfs && CustomMapFile.IsMatch(cfs);
@@ -122,7 +166,7 @@ namespace GameLauncher
                 if (Path.IsPathRooted(mine.File) || mine.File.Contains("..")) { say("content: skipped " + id + " (not a file inside the game's folders)"); continue; }      // added 2026-12-22
                 string want = r.TryGetValue("sha256", out var h) ? (h as string ?? "").ToLowerInvariant() : "";
                 string dir = mine.Place == "patches" ? Path.Combine(gameDir, "patches") : data;
-                if (dir == null) { say("content: the game's DATA folder wasn't found"); failed++; continue; }
+                if (dir == null) { Miss(mine.File, "has no place: the game's DATA folder wasn't found"); continue; }
                 string target = Path.Combine(dir, mine.File), backupDir = Path.Combine(dir, BackupFolder), backup = Path.Combine(backupDir, mine.File);
                 var taken = TakenIn(backupDir);
                 try
@@ -137,38 +181,65 @@ namespace GameLauncher
                             if (File.Exists(backup)) File.Delete(backup);
                             File.Move(target, backup);
                             taken[mine.File] = "aside";
+                            SaveTaken(backupDir, taken);
                             aside++; say("content: put aside " + mine.File + " (the host doesn't use it)");
                         }
                         continue;
                     }
                     if (have && Sha(target) == want) { same++; continue; }
-                    Directory.CreateDirectory(backupDir);
-                    Directory.CreateDirectory(Path.GetDirectoryName(backup)); Directory.CreateDirectory(Path.GetDirectoryName(target));      // a sub-folder file's folders (added 2026-12-22)
-                    if (have && !taken.ContainsKey(mine.File)) File.Copy(target, backup, true);      // the player's own copy (not one a host gave)
-                    byte[] bytes;
-                    if (File.Exists(backup) && Sha(backup) == want) { bytes = File.ReadAllBytes(backup); fromBackup++; }
+                    bool kept = File.Exists(backup) && Sha(backup) == want;
+                    long size = r.TryGetValue("size", out var sz) ? Convert.ToInt64(sz) : 0;
+                    plan.Add((id, mine.File, target, backupDir, want, size, custom, kept));
+                    if (!kept) p.Total += size;
+                }
+                catch (Exception e) { Miss(mine.File, "couldn't be looked at (" + e.Message + ")"); }
+            }
+            p.Files = plan.Count;
+            p.Checking = false;
+            if (plan.Count > 0) say("content: " + plan.Count + " file(s) differ from the host's, " + (p.Total / 1048576.0).ToString("0") + " MB to download");
+            foreach (var f in plan)
+            {
+                p.File++; p.Name = Path.GetFileName(f.File);
+                string backup = Path.Combine(f.BackupDir, f.File), fresh = f.Target + ".download";
+                var taken = TakenIn(f.BackupDir);
+                try
+                {
+                    if (p.Cancel) throw new OperationCanceledException();
+                    Directory.CreateDirectory(Path.GetDirectoryName(backup)); Directory.CreateDirectory(Path.GetDirectoryName(f.Target));      // a sub-folder file's folders (added 2026-12-22)
+                    bool have = File.Exists(f.Target);
+                    if (f.Backup) { File.Copy(backup, fresh, true); fromBackup++; }
                     else
                     {
-                        long size = r.TryGetValue("size", out var sz) ? Convert.ToInt64(sz) : 0;
-                        say("content: downloading " + mine.File + " from the host (" + (size / 1048576.0).ToString("0.0") + " MB)...");
-                        bytes = Get(root + "content-file?id=" + Uri.EscapeDataString(id), 600000);
-                        if (Sha(bytes) != want) { say("content: " + mine.File + " didn't match the host's list; left as it was"); failed++; continue; }
+                        if (have && !taken.ContainsKey(f.File)) File.Copy(f.Target, backup, true);      // the player's own copy (not one a host gave)
+                        say("content: downloading " + f.File + " from the host (" + (f.Size / 1048576.0).ToString("0.0") + " MB)...");
+                        for (int t = 1; ; t++)      // a dropped connection is tried again (added 2026-12-26)
+                        {
+                            long before = System.Threading.Interlocked.Read(ref p.Done);
+                            string wrong;
+                            try { if (Download(root + "content-file?id=" + Uri.EscapeDataString(f.Id), fresh, p) == f.Want) break; wrong = "it doesn't match the host's list"; }
+                            catch (OperationCanceledException) { throw; }
+                            catch (Exception e) { wrong = e.Message; }
+                            System.Threading.Interlocked.Exchange(ref p.Done, before);
+                            if (t == Tries) throw new IOException(wrong);
+                            say("content: " + f.File + " didn't arrive (" + wrong + "), trying again");
+                            for (int w = 0; w < TryAgainMs && !p.Cancel; w += 100) System.Threading.Thread.Sleep(100);
+                            if (p.Cancel) throw new OperationCanceledException();
+                        }
                         took++;
                     }
-                    string fresh = target + ".download";
-                    File.WriteAllBytes(fresh, bytes);
-                    if (have) File.Delete(target);
-                    File.Move(fresh, target);
-                    if (have || File.Exists(backup) || custom) taken[mine.File] = want;
-                    say("content: " + mine.File + " is now the host's");
+                    if (have) File.Delete(f.Target);
+                    File.Move(fresh, f.Target);
+                    if (have || File.Exists(backup) || f.Custom) { taken[f.File] = f.Want; SaveTaken(f.BackupDir, taken); }      // after each file: a launcher closed half way still knows whose copy is whose (2026-12-26)
+                    say("content: " + f.File + " is now the host's");
                 }
-                catch (Exception e) { say("content: " + mine.File + " couldn't be taken (" + e.Message + ")"); failed++; }
+                catch (OperationCanceledException) { try { File.Delete(fresh); } catch (Exception) { } result.Cancelled = true; break; }
+                catch (Exception e) { try { File.Delete(fresh); } catch (Exception) { } Miss(f.File, "couldn't be taken (" + e.Message + ")"); }
             }
-            foreach (var kv in takenBy) try { SaveTaken(kv.Key, kv.Value); } catch (Exception) { }
-            int changed = took + fromBackup + aside;
-            return failed > 0 ? "Host content: " + changed + " file(s) taken, " + failed + " couldn't be (the game may not match the host's items)."
+            int changed = result.Changed = took + fromBackup + aside, failed = result.Missing.Count;
+            return Note(result.Cancelled ? "Patch stopped: " + changed + " file(s) taken so far. The next join goes on from there."
+                 : failed > 0 ? "Host content: " + changed + " file(s) taken, " + failed + " couldn't be (the game may not match the host's items)."
                  : changed == 0 ? "Host content: this PC already has the host's " + same + " file(s)."
-                 : "Host content: " + changed + " file(s) now match the host's (" + took + " downloaded" + (fromBackup > 0 ? ", " + fromBackup + " from this PC's backup" : "") + (aside > 0 ? ", " + aside + " put aside" : "") + ").";
+                 : "Host content: " + changed + " file(s) now match the host's (" + took + " downloaded" + (fromBackup > 0 ? ", " + fromBackup + " from this PC's backup" : "") + (aside > 0 ? ", " + aside + " put aside" : "") + ").");
         }
     }
 }

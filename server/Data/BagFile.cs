@@ -15,7 +15,7 @@ namespace PsuServer.Data
         const int DetailsAt = 0x9B4, DetailSize = 0x48, DetailNameBytes = 0x2E, DetailTypeAt = 0x2F;
         const int RaceAt = 0x40, SexAt = 0x41, MaxStack = 99;
         public const int JobAt = 0x42;
-        const int HpNowAt = 0x20, HpMaxAt = 0x24, StatsAt = 0x10, TableLevelAt = 0xC;
+        const int HpNowAt = 0x20, HpMaxAt = 0x24, StatsAt = 0x10, TableLevelAt = 0xC, TableWholeLevelAt = 0xE, TableLevelTop = 200;
         const int LevelAt = 0xA4, ExpAt = 0xB0, MesetaAt = 0xB8;      // in the character block
         public const int ProgressAt = LevelAt;
         const int NextExpAt = -0x1C, LevelExpAt = -0x18, BaseHpAt = -0x14, BaseStatsAt = -0x10;     // the same numbers again before the table: 823D8968 and the status screen read these
@@ -47,6 +47,9 @@ namespace PsuServer.Data
         public sealed class ClassProgress { public int Job, Level, Points, Next; public Numbers Numbers; }
 
         public static int JobOf(Character c) { return ClassOf(c).Job; }
+
+        /// <summary>The type byte of a character's block as it is, whatever rows its race and type have (added 2026-12-26).</summary>
+        public static int JobIn(Character c) { var b = System.Convert.FromBase64String(c.Block); return b.Length > JobAt ? b[JobAt] : 0; }
 
         public static int ClassPointsOf(Character c, int job) { return job < c.ClassPoints.Count ? c.ClassPoints[job] : 0; }
 
@@ -86,7 +89,10 @@ namespace PsuServer.Data
         public static void WriteStats(byte[] block, int table, Character c)
         {
             var row = NumbersOf(c);
-            block[table + TableLevelAt] = (byte)ShownLevel(c);
+            // the byte stays at most 200, as the game's own 823A9C20 keeps it; the whole level is beside it, 16 bits, big-endian: the game's byte
+            // swap of the table (82170A90) leaves +0xC to +0xF as they come (added 2026-12-26, tools/level_patch.py)
+            block[table + TableLevelAt] = (byte)Math.Min(ShownLevel(c), TableLevelTop);
+            W.U16Be(block, table + TableWholeLevelAt, (ushort)ShownLevel(c));
             W.U32(block, table + HpNowAt, (uint)row.Hp);
             W.U32(block, table + HpMaxAt, (uint)row.Hp);
             W.U32(block, table + BaseHpAt, (uint)row.Hp);
@@ -284,6 +290,8 @@ namespace PsuServer.Data
             var block = System.Convert.FromBase64String(c.Block);
             block[JobAt] = (byte)job;
             c.Block = System.Convert.ToBase64String(block);
+            c.TypeBefore = -1;                  // Clad 6's own type sets it again (NewClass.Become, added 2026-12-26)
+            c.HeldBefore = null;
             c.ClassPending = false;             // creator 2026-11-22: 'it just changes your class it does not give items' (no starter fill here either)
             var off = c.Items.Where(i => i.Type == WeaponType && i.Equipped != 0 && !CanWield((uint)i.Code, job)).ToList();
             foreach (var w in off) w.Equipped = 0;
@@ -327,7 +335,7 @@ namespace PsuServer.Data
         /// <summary>Whether a type may wield a weapon: its class bits (item detail +0xC) and the type's rank for the weapon's family (weapon_ranks).</summary>
         public static bool CanWield(uint code, int job)
         {
-            if (DetailOf(code) == null) return true;            // nothing known about it: left as the game decides
+            if (DetailOf(code) == null) return !NewClass.NoWeapons(job);            // nothing known about it: left as the game decides; a type without weapons holds none (added 2026-12-26)
             var d = DetailData(code);
             int family = (int)(code >> 16 & 0xFF), rank = d[DRank];
             return family >= 1 && family <= WeaponFamilies && job < Zones.WeaponRanks.Length && (U16(d, DClasses) >> job & 1) != 0 && Zones.WeaponRanks[job][family - 1] >= Math.Max(rank, 1);
@@ -604,7 +612,7 @@ namespace PsuServer.Data
             int held = -1;
             for (int row = 0; row < PaletteRows && held < 0; row++)
                 if (Worn(Id(0, row)) || Worn(Id(1, row))) held = row;
-            if (!Generated.Systems.PwServerHolds) return held;      // what is in hand is the player's choice (palette_watch.json server-holds, creator 2026-11-27)
+            if (!Generated.Systems.PwServerHolds || NewClass.NoWeapons(JobOf(c))) return held;      // what is in hand is the player's choice (palette_watch.json server-holds, creator 2026-11-27)
             for (int row = 0; row < PaletteRows && held < 0; row++)
                 if (Mine(Id(0, row)) || Mine(Id(1, row))) held = row;
             if (held < 0) return -1;
@@ -1361,6 +1369,7 @@ namespace PsuServer.Data
         {
             var b = Hex(DetailOf(code)?.Detail, DetailBytes);
             W.U32(b, 0, (uint)SellPrice(code));
+            NewClass.Shields(code, b);      // added 2026-12-26
             return b;
         }
         public static byte[] EquipData(uint code) { return Hex(DetailOf(code)?.Equip, EquipBytes); }
@@ -1374,9 +1383,9 @@ namespace PsuServer.Data
         static readonly string[] Hands = { "both hands", "right hand", "left hand" };
 
         /// <summary>The class names in job order, from the game's own text (PlayerText 37-46); jobs 10-14 are AOTI's (added 2026-12-22: AOTI 360's
-        /// PlayerText names them, and tools/pc_items.py text_lines writes them over the beta's 'no data' lines 47-51).</summary>
+        /// PlayerText names them, and tools/pc_items.py text_lines writes them over the beta's 'no data' lines 47-51); 15 is Clad 6's own (sheets/new_class.json, line 52, added 2026-12-26).</summary>
         public static readonly string[] JobNames = { "Hunter", "Ranger", "Force", "Fighgunner", "Guntecher", "Wartecher", "Fortefighter", "Fortegunner", "Fortetecher", "Protranser",
-                                                     "Acrofighter", "Acrotecher", "Fighmaster", "Gunmaster", "Masterforce" };
+                                                     "Acrofighter", "Acrotecher", "Fighmaster", "Gunmaster", "Masterforce", NewClassRow.Name };
 
         /// <summary>
         /// Everything the game knows about one item in a bag, for the player's MongoDB document (added 2026-11-11: "all of the data of the weapons in
@@ -1428,9 +1437,9 @@ namespace PsuServer.Data
                 var heal = Zones.Consumables.FirstOrDefault(x => x.Code == code);
                 if (heal != null)
                 {
-                    o["heals"] = heal.Percent ? heal.Heal + "%" : heal.Heal + " HP";
+                    if (heal.Heal > 0) o["heals"] = heal.Percent ? heal.Heal + "%" : heal.Heal + " HP";
                     o["revives"] = heal.Revive;
-                    words.Add("Restores " + o["heals"] + (heal.Revive ? " and revives" : "") + ".");
+                    words.Add(UsedItems.Words(heal));      // what it does by its own row (2026-12-26)
                 }
                 o["stackMax"] = StackMax(code);
             }
@@ -1511,7 +1520,7 @@ namespace PsuServer.Data
         public static Combat.Stats StatsOf(Character c, uint weaponId)
         {
             const int AttackAt = 6, AccuracyAt = 8, DefenceAt = 6, EvasionAt = 0xA;
-            const int StatAtp = 0, StatDfp = 1, StatAta = 2, StatEvp = 3, StatLuck = 5, Percent = 100;
+            const int StatAtp = 0, StatDfp = 1, StatAta = 2, StatEvp = 3, StatSta = 4, StatLuck = 5, StatMst = 7, MentalAt = 8, Percent = 100;
             var row = NumbersOf(c);
             var artWeapon = c.Items.FirstOrDefault(i => (weaponId & ArtHit) != 0 && (uint)i.Id == (weaponId & ~ArtHit) && i.Type == WeaponType);
             var weapon = artWeapon ?? c.Items.FirstOrDefault(i => (uint)i.Id == weaponId && i.Type == WeaponType) ?? c.Items.FirstOrDefault(i => i.Equipped != 0 && i.Type == WeaponType);
@@ -1526,9 +1535,85 @@ namespace PsuServer.Data
             return new Combat.Stats { Atp = (row.Stats[StatAtp] + R.U16(w, AttackAt) + (weapon == null ? 0 : GrindAtp(weapon))) * (artAttack ?? shot?.AttackPercent ?? Percent) / Percent,
                 Ata = (row.Stats[StatAta] + R.U16(w, AccuracyAt)) * (artAccuracy ?? shot?.AccuracyPercent ?? Percent) / Percent,
                 Dfp = row.Stats[StatDfp] + R.U16(l, DefenceAt), Evp = row.Stats[StatEvp] + R.U16(l, EvasionAt), Luck = row.Stats[StatLuck],
+                Mst = row.Stats[StatMst] + R.U16(l, MentalAt), Sta = row.Stats[StatSta],      // against a creature's technics and ailments (added 2026-12-26); Sega's leaves armour out of the STA (823D542C)
                 // the weapon's element in a hit it makes (sheets/elements.json; its % with what critical grinds added): only when the hit names a weapon,
                 // so a player being hit has none and enemy hits on players stay as they were
                 Element = weaponId == 0 || weapon == null ? 0 : ElementByte(weapon), ElementPercent = weaponId == 0 || weapon == null ? 0 : ElementPercent(weapon) };
+        }
+
+        /// <summary>
+        /// What the weapon a hit names may give a creature, and how far its art is learned (from 1); null: nothing. As the game sorts it (823D4EB0): a rod or wand by the technic just cast, a gun by its
+        /// bullet, anything else by the weapon itself, a skill art too (added 2026-12-26).
+        /// </summary>
+        public static Zones.PlayerAilment AilmentOf(Character c, uint weaponId, Zones.PhotonArt cast, int castLevel, out int artLevel)
+        {
+            const uint Named = 0x1FFFFFFF;      // the bits above say which step of an art it was
+            artLevel = 1;
+            var weapon = weaponId == uint.MaxValue ? null : c.Items.FirstOrDefault(i => (uint)i.Id == (weaponId & Named) && i.Type == WeaponType);
+            if (weapon == null) return null;
+            uint code = (uint)weapon.Code;
+            byte kind = ShotKind(code);
+            if (kind == TechKind)
+            {
+                if (cast == null || !cast.Technic) return null;
+                code = cast.Code;
+                artLevel = castLevel > 0 ? castLevel : TechnicLevel(c, cast);
+            }
+            else if (kind != MeleeKind)
+            {
+                var set = SetOn(c, code, weapon);
+                if (set == null || !ArtOf(set.Code).Bullet) return null;      // a plain shot gives nothing
+                code = (uint)set.Code & ArtCodeMask;
+                artLevel = UsableLevel(c, set);
+            }
+            Zones.PlayerAilment row;
+            return Zones.PlayerAilments.TryGetValue(code, out row) ? row : null;
+        }
+
+        /// <summary>
+        /// What a hit does to the creature it hurts, as an attack's flags have it (EnemyHits.Reaction), sorted as AilmentOf sorts it (added 2026-12-26: "Yes, like Sega"). A shot and a technic: their row's
+        /// (player_reactions.json; beta: the beta's numbers instead of AOTI's). A blow, a skill art and a fist: sent, what the player's own game sent with the hit, read from the move's timing (823D5034).
+        /// </summary>
+        public static uint ReactionOf(Character c, uint weaponId, uint sent, Zones.PhotonArt cast, int castLevel, bool beta)
+        {
+            const uint Named = 0x1FFFFFFF, PlainShot = 0x01000000;
+            const uint Sends = EnemyHits.ReactionMask | EnemyHits.StrengthMask;
+            var weapon = weaponId == uint.MaxValue ? null : c.Items.FirstOrDefault(i => (uint)i.Id == (weaponId & Named) && i.Type == WeaponType);
+            uint code = (uint)(weapon?.Code ?? 0);
+            int kind = weapon == null ? MeleeKind : ShotKind(code);
+            int artLevel = 1;
+            if (kind == MeleeKind) return sent & Sends;
+            if (kind == TechKind)
+            {
+                if (cast == null || !cast.Technic) return sent & Sends;      // struck with the rod itself
+                code = cast.Code;
+                artLevel = castLevel > 0 ? castLevel : TechnicLevel(c, cast);
+            }
+            else
+            {
+                var set = SetOn(c, code, weapon);
+                bool shot = set != null && ArtOf(set.Code).Bullet;
+                if (shot) artLevel = UsableLevel(c, set);
+                code = shot ? (uint)set.Code & ArtCodeMask : PlainShot | code & 0xFF0000;
+            }
+            return ReactionRow(code, artLevel, beta);
+        }
+
+        /// <summary>The reaction of a bullet's, a technic's, a trap's or a plain shot's own row at an art level, as an attack's flags have it; 0: a flinch and no more.</summary>
+        public static uint ReactionRow(uint code, int artLevel, bool beta)
+        {
+            const int Twitches = 1, Falls = 3, Launched = 4, Thrown = 5;      // 823ABAC8
+            int[][] row;
+            if (!Zones.PlayerReactions.TryGetValue(code, out row)) return 0;
+            var does = row[beta ? 1 : 0];
+            switch (does[Math.Max(0, Math.Min((artLevel - 1) / LevelsATier, does.Length - 1))])
+            {
+                case Twitches: return 0x10;
+                case Falls: return 0x20;
+                case Launched: return 0x30;
+                case Thrown: return 0x40;
+                default: return 0;
+            }
         }
 
         /// <summary>A weapon's element as the game meets it in a hit: its tail +8 number (1-6) through sheets/elements.json; 0 for none.</summary>

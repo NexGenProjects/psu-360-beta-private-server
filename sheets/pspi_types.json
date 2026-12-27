@@ -1,7 +1,15 @@
 {
  "sheet": "pspi_types",
  "on": true,
- "about": "Portable 2 Infinity's enemies that play as themselves (added 2026-12-25; tools/pspi_enemies.py says how). row = what the mission's enemy file names: 1000 + Infinity's kind number. type = the number inside the game, from 136. size: percent; byte_a, byte_b: Infinity's own tables 08E938A4, 08E93A54; byte_c: how hard the camera takes its fall, by its size, Infinity's table was not found. sound_bank, voice: the beta creature whose sounds it makes (0063 Delsaban). adjust: the act table's few numbers that make its feet slide less. off: every one plays as its stand-in again (then tools/own_enemy_rows.py, gen.py). stand_in_types: by kind, the beta type a game without our files shows.",
+ "groups": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "groups_about": "The groups of creatures that are on; the others stay their beta stand-ins until their number is added here. 0 the pilot, 1 to 4 in the order the missions need them, 5 three more that stand only in the older Infinity missions (2026-12-26). Every number below is fixed, so a group added later changes no other. After a change: tools/pspi_enemies.py build, tools/pspi_rows.py, tools/own_enemy_rows.py, tools/gen.py. name = Sega's own Japanese name in our letters (EnemyText_J.bin; the files call some of them otherwise).",
+ "about": "Portable 2 Infinity's enemies that play as themselves (added 2026-12-25; tools/pspi_enemies.py says how). row = what the mission's enemy file names: 1000 + Infinity's kind number. type = the number inside the game, from 136. size: percent; byte_a, byte_b: Infinity's own tables 08E938A4, 08E93A54; byte_c: how hard the camera takes its fall, by its size, Infinity's table was not found. sound_bank, voice: the beta creature whose sounds it makes (0063 Delsaban). adjust: the act table's few numbers that make its feet slide less. off: every one plays as its stand-in again (then tools/own_enemy_rows.py, gen.py). stand_in_types: by kind, the beta type a game without our files shows. aoti_stand_in_types: the same for types 94-135, whose descriptions stand in the same file.",
  "stand_in_types": [
   0,
   1,
@@ -98,47 +106,47 @@
   92,
   93,
   4,
-  95,
-  96,
-  97,
-  98,
-  99,
-  100,
-  101,
-  102,
-  103,
-  104,
-  105,
-  106,
-  107,
-  108,
-  109,
-  110,
-  111,
-  112,
-  113,
-  114,
-  115,
-  116,
-  117,
-  118,
-  119,
-  120,
+  8,
+  52,
+  26,
+  52,
+  6,
+  7,
+  7,
+  11,
+  18,
+  0,
+  38,
+  16,
+  24,
+  51,
+  53,
+  36,
+  18,
+  42,
+  52,
+  59,
+  33,
+  52,
+  46,
+  36,
+  36,
+  0,
   4,
   4,
   4,
   4,
   4,
-  126,
-  127,
-  128,
-  129,
-  130,
-  131,
-  132,
-  133,
+  11,
+  11,
+  83,
+  82,
+  79,
+  80,
+  57,
+  58,
   92,
-  135,
+  87,
   80,
   0,
   0,
@@ -220,6 +228,50 @@
   4,
   4
  ],
+ "aoti_stand_in_types": [
+  4,
+  8,
+  52,
+  26,
+  52,
+  6,
+  7,
+  7,
+  11,
+  18,
+  0,
+  38,
+  16,
+  24,
+  51,
+  53,
+  36,
+  18,
+  42,
+  52,
+  59,
+  33,
+  52,
+  46,
+  36,
+  36,
+  0,
+  41,
+  4,
+  4,
+  4,
+  4,
+  11,
+  11,
+  83,
+  82,
+  79,
+  80,
+  57,
+  58,
+  4,
+  87
+ ],
  "packages": [
   {
    "pspi": "su_en_evil_shark",
@@ -230,6 +282,434 @@
    "pspi": "su_en_shark_share",
    "package": 263,
    "file": "su_en_psp_shark_share.nbl"
+  },
+  {
+   "pspi": "su_en_sand_rappy",
+   "package": 267,
+   "file": "su_en_psp_sand_rappy.nbl"
+  },
+  {
+   "pspi": "su_en_sand_rappy_share",
+   "package": 268,
+   "file": "su_en_psp_sand_rappy_share.nbl"
+  },
+  {
+   "pspi": "su_en_savage_wolf",
+   "package": 269,
+   "file": "su_en_psp_savage_wolf.nbl"
+  },
+  {
+   "pspi": "su_en_wolf_share",
+   "package": 270,
+   "file": "su_en_psp_wolf_share.nbl"
+  },
+  {
+   "pspi": "su_en_barbarous_wolf",
+   "package": 271,
+   "file": "su_en_psp_barbarous_wolf.nbl"
+  },
+  {
+   "pspi": "su_en_del_biter",
+   "package": 272,
+   "file": "su_en_psp_del_biter.nbl",
+   "shared_pictures": [
+    "eff_fog_fuka"
+   ]
+  },
+  {
+   "pspi": "su_en_nano_dragon",
+   "package": 273,
+   "file": "su_en_psp_nano_dragon.nbl",
+   "shared_files": [
+    "eff_pl_common_eisho.unt",
+    "eff_pl_common_eisho.dat"
+   ],
+   "shared_pictures": [
+    "eff_com_quarter_line",
+    "eff_com_yellow_point",
+    "eff_fog_fuka"
+   ]
+  },
+  {
+   "pspi": "su_en_chaos_sorcerer",
+   "package": 274,
+   "file": "su_en_psp_chaos_sorcerer.nbl",
+   "shared_files": [
+    "eff_pl_common_eisho.unt",
+    "eff_pl_common_eisho.dat"
+   ],
+   "shared_pictures": [
+    "eff_com_1dotcircle",
+    "eff_com_quarter_line"
+   ]
+  },
+  {
+   "pspi": "su_en_ill_gill",
+   "package": 275,
+   "file": "su_en_psp_ill_gill.nbl",
+   "shared_pictures": [
+    "eff_com_blue_point",
+    "eff_com_yellow_point"
+   ]
+  },
+  {
+   "pspi": "su_en_pal_shark",
+   "package": 276,
+   "file": "su_en_psp_pal_shark.nbl"
+  },
+  {
+   "pspi": "su_en_guil_shark",
+   "package": 277,
+   "file": "su_en_psp_guil_shark.nbl"
+  },
+  {
+   "pspi": "su_en_poison_lily",
+   "package": 278,
+   "file": "su_en_psp_poison_lily.nbl"
+  },
+  {
+   "pspi": "su_en_lily_share",
+   "package": 279,
+   "file": "su_en_psp_lily_share.nbl"
+  },
+  {
+   "pspi": "su_en_nar_lily",
+   "package": 280,
+   "file": "su_en_psp_nar_lily.nbl"
+  },
+  {
+   "pspi": "su_en_sinow_beat",
+   "package": 281,
+   "file": "su_en_psp_sinow_beat.nbl"
+  },
+  {
+   "pspi": "su_en_sinow_share",
+   "package": 282,
+   "file": "su_en_psp_sinow_share.nbl"
+  },
+  {
+   "pspi": "su_en_sinow_gold",
+   "package": 283,
+   "file": "su_en_psp_sinow_gold.nbl"
+  },
+  {
+   "pspi": "su_en_astark",
+   "package": 284,
+   "file": "su_en_psp_astark.nbl",
+   "shared_pictures": [
+    "eff_com_blue_point",
+    "eff_en_kaga_rocks"
+   ]
+  },
+  {
+   "pspi": "su_en_dark_belra",
+   "package": 285,
+   "file": "su_en_psp_dark_belra.nbl"
+  },
+  {
+   "pspi": "su_en_belra_share",
+   "package": 286,
+   "file": "su_en_psp_belra_share.nbl"
+  },
+  {
+   "pspi": "su_en_medusa",
+   "package": 287,
+   "file": "su_en_psp_medusa.nbl"
+  },
+  {
+   "pspi": "su_en_motwob_medusa",
+   "package": 288,
+   "file": "su_en_psp_motwob_medusa.nbl"
+  },
+  {
+   "pspi": "su_en_seed_medusa",
+   "package": 289,
+   "file": "su_en_psp_seed_medusa.nbl"
+  },
+  {
+   "pspi": "su_en_ooze",
+   "package": 290,
+   "file": "su_en_psp_ooze.nbl"
+  },
+  {
+   "pspi": "su_en_green_ooze",
+   "package": 291,
+   "file": "su_en_psp_green_ooze.nbl",
+   "shared_pictures": [
+    "eff_com_blue_point"
+   ]
+  },
+  {
+   "pspi": "su_en_yellow_ooze",
+   "package": 292,
+   "file": "su_en_psp_yellow_ooze.nbl"
+  },
+  {
+   "pspi": "su_en_relics_ooze",
+   "package": 293,
+   "file": "su_en_psp_relics_ooze.nbl",
+   "shared_pictures": [
+    "eff_com_blue_point"
+   ]
+  },
+  {
+   "pspi": "su_en_seed_ooze",
+   "package": 294,
+   "file": "su_en_psp_seed_ooze.nbl"
+  },
+  {
+   "pspi": "su_en_motwob_hydra",
+   "package": 295,
+   "file": "su_en_psp_motwob_hydra.nbl",
+   "shared_files": [
+    "eff_pl_common_eisho.unt",
+    "eff_pl_common_eisho.dat"
+   ],
+   "shared_pictures": [
+    "eff_com_blue_point",
+    "eff_com_quarter_line"
+   ]
+  },
+  {
+   "pspi": "su_en_newdayz_hydra",
+   "package": 296,
+   "file": "su_en_psp_newdayz_hydra.nbl"
+  },
+  {
+   "pspi": "su_en_shield_rhino",
+   "package": 298,
+   "file": "su_en_psp_shield_rhino.nbl",
+   "shared_pictures": [
+    "eff_com_yellow_point"
+   ]
+  },
+  {
+   "pspi": "su_en_heat_rhino",
+   "package": 299,
+   "file": "su_en_psp_heat_rhino.nbl",
+   "shared_pictures": [
+    "eff_com_yellow_point"
+   ]
+  },
+  {
+   "pspi": "su_en_seed_rhino",
+   "package": 300,
+   "file": "su_en_psp_seed_rhino.nbl",
+   "shared_pictures": [
+    "eff_com_yellow_point"
+   ]
+  },
+  {
+   "pspi": "su_en_giant_bee",
+   "package": 301,
+   "file": "su_en_psp_giant_bee.nbl",
+   "shared_pictures": [
+    "eff_com_yellow_point"
+   ]
+  },
+  {
+   "pspi": "su_en_fly_share",
+   "package": 302,
+   "file": "su_en_psp_fly_share.nbl",
+   "shared_pictures": [
+    "eff_com_yellow_point"
+   ]
+  },
+  {
+   "pspi": "su_en_speed_fly_zero",
+   "package": 303,
+   "file": "su_en_psp_speed_fly_zero.nbl"
+  },
+  {
+   "pspi": "su_en_speed_fly",
+   "package": 304,
+   "file": "su_en_psp_speed_fly.nbl"
+  },
+  {
+   "pspi": "su_en_bee_flapper",
+   "package": 305,
+   "file": "su_en_psp_bee_flapper.nbl"
+  },
+  {
+   "pspi": "su_en_relics_fly",
+   "package": 306,
+   "file": "su_en_psp_relics_fly.nbl"
+  },
+  {
+   "pspi": "su_en_dragon_fly",
+   "package": 307,
+   "file": "su_en_psp_dragon_fly.nbl",
+   "shared_pictures": [
+    "eff_com_blue_point"
+   ]
+  },
+  {
+   "pspi": "su_en_relics_svaltus",
+   "package": 308,
+   "file": "su_en_psp_relics_svaltus.nbl",
+   "shared_pictures": [
+    "eff_en_kaga_rocks"
+   ]
+  },
+  {
+   "pspi": "su_en_lion",
+   "package": 314,
+   "file": "su_en_psp_lion.nbl"
+  },
+  {
+   "pspi": "su_en_lion_share",
+   "package": 315,
+   "file": "su_en_psp_lion_share.nbl",
+   "shared_pictures": [
+    "eff_fog_fuka"
+   ]
+  },
+  {
+   "pspi": "su_en_komainu",
+   "package": 316,
+   "file": "su_en_psp_komainu.nbl"
+  },
+  {
+   "pspi": "su_en_chaos_bringer",
+   "package": 317,
+   "file": "su_en_psp_chaos_bringer.nbl"
+  },
+  {
+   "pspi": "su_en_chaos_bringer_effect",
+   "package": 318,
+   "file": "su_en_psp_chaos_bringer_effect.nbl",
+   "shared_pictures": [
+    "eff_fog_fuka"
+   ]
+  },
+  {
+   "pspi": "su_en_chaos_bringer_motion",
+   "package": 319,
+   "file": "su_en_psp_chaos_bringer_motion.nbl"
+  },
+  {
+   "pspi": "su_en_gyaranzo",
+   "package": 320,
+   "file": "su_en_psp_gyaranzo.nbl"
+  },
+  {
+   "pspi": "su_en_gyaranzo_share",
+   "package": 321,
+   "file": "su_en_psp_gyaranzo_share.nbl"
+  },
+  {
+   "pspi": "su_en_finjer_r",
+   "package": 323,
+   "file": "su_en_psp_finjer_r.nbl"
+  },
+  {
+   "pspi": "su_en_finjer_share",
+   "package": 324,
+   "file": "su_en_psp_finjer_share.nbl",
+   "shared_pictures": [
+    "eff_com_blue_point"
+   ]
+  },
+  {
+   "pspi": "su_en_finjer_g",
+   "package": 325,
+   "file": "su_en_psp_finjer_g.nbl"
+  },
+  {
+   "pspi": "su_en_finjer_b",
+   "package": 326,
+   "file": "su_en_psp_finjer_b.nbl"
+  },
+  {
+   "pspi": "su_en_melon_tortoise",
+   "package": 327,
+   "file": "su_en_psp_melon_tortoise.nbl",
+   "shared_pictures": [
+    "eff_com_blue_point"
+   ]
+  },
+  {
+   "pspi": "su_en_stateria_fighter",
+   "package": 328,
+   "file": "su_en_psp_stateria_fighter.nbl",
+   "shared_files": [
+    "eff_pl_common_eisho.unt",
+    "eff_pl_common_eisho.dat"
+   ],
+   "shared_pictures": [
+    "eff_com_blue_point",
+    "eff_com_quarter_line"
+   ]
+  },
+  {
+   "pspi": "su_en_stateria_beast",
+   "package": 329,
+   "file": "su_en_psp_stateria_beast.nbl",
+   "shared_pictures": [
+    "eff_com_yellow_point",
+    "eff_fog_fuka"
+   ]
+  },
+  {
+   "pspi": "su_en_marmadillo",
+   "package": 332,
+   "file": "su_en_psp_marmadillo.nbl",
+   "shared_pictures": [
+    "eff_com_yellow_point"
+   ]
+  },
+  {
+   "pspi": "su_en_fire_lily",
+   "package": 333,
+   "file": "su_en_psp_fire_lily.nbl"
+  },
+  {
+   "pspi": "su_en_summer_rappy",
+   "package": 334,
+   "file": "su_en_psp_summer_rappy.nbl"
+  },
+  {
+   "pspi": "su_en_newdayz_shark",
+   "package": 336,
+   "file": "su_en_psp_newdayz_shark.nbl"
+  },
+  {
+   "pspi": "su_en_light_bringer",
+   "package": 337,
+   "file": "su_en_psp_light_bringer.nbl",
+   "shared_pictures": [
+    "eff_com_blue_point",
+    "eff_fog_fuka"
+   ]
+  },
+  {
+   "pspi": "su_en_indi_belra",
+   "package": 338,
+   "file": "su_en_psp_indi_belra.nbl"
+  },
+  {
+   "pspi": "su_en_mil_lily",
+   "package": 339,
+   "file": "su_en_psp_mil_lily.nbl",
+   "shared_pictures": [
+    "eff_fog_fuka"
+   ]
+  },
+  {
+   "pspi": "su_en_ob_lily",
+   "package": 340,
+   "file": "su_en_psp_ob_lily.nbl",
+   "shared_pictures": [
+    "eff_com_yellow_point"
+   ]
+  },
+  {
+   "pspi": "su_en_ice_lily",
+   "package": 341,
+   "file": "su_en_psp_ice_lily.nbl",
+   "shared_pictures": [
+    "eff_com_blue_point"
+   ]
   }
  ],
  "effects": [
@@ -237,6 +717,1456 @@
    "effect": "eff_en_vertical_fire_uevi.dat",
    "number": 181,
    "package": "su_en_evil_shark"
+  },
+  {
+   "effect": "eff_sk_com_01_jump.dat",
+   "number": 191,
+   "package": null
+  },
+  {
+   "effect": "eff_en_bite_usan.dat",
+   "number": 196,
+   "package": "su_en_sand_rappy_share"
+  },
+  {
+   "effect": "eff_en_zutuki_usan.dat",
+   "number": 197,
+   "package": "su_en_sand_rappy_share"
+  },
+  {
+   "effect": "eff_en_star_usan.dat",
+   "number": 198,
+   "package": "su_en_sand_rappy_share"
+  },
+  {
+   "effect": "eff_en_ground_dis_usan.dat",
+   "number": 199,
+   "package": "su_en_sand_rappy_share"
+  },
+  {
+   "effect": "eff_en_ground_ap_usan.dat",
+   "number": 200,
+   "package": "su_en_sand_rappy_share"
+  },
+  {
+   "effect": "eff_en_run_usan.dat",
+   "number": 201,
+   "package": "su_en_sand_rappy_share"
+  },
+  {
+   "effect": "eff_en_1usav_flyatk.dat",
+   "number": 202,
+   "package": "su_en_wolf_share"
+  },
+  {
+   "effect": "eff_en_1usav_run.dat",
+   "number": 203,
+   "package": "su_en_wolf_share"
+  },
+  {
+   "effect": "eff_en_howl_lp_1usav.dat",
+   "number": 204,
+   "package": "su_en_wolf_share"
+  },
+  {
+   "effect": "eff_en_ubit_revatk_fog.dat",
+   "number": 205,
+   "package": "su_en_del_biter"
+  },
+  {
+   "effect": "eff_en_ubit_sonicwave.dat",
+   "number": 206,
+   "package": "su_en_del_biter"
+  },
+  {
+   "effect": "eff_en_ubit_dash_lp.dat",
+   "number": 207,
+   "package": "su_en_del_biter"
+  },
+  {
+   "effect": "eff_en_ubit_dash_ed.dat",
+   "number": 208,
+   "package": "su_en_del_biter"
+  },
+  {
+   "effect": "eff_en_ubit_tame.dat",
+   "number": 209,
+   "package": "su_en_del_biter"
+  },
+  {
+   "effect": "eff_en_ubit_howl.dat",
+   "number": 210,
+   "package": "su_en_del_biter"
+  },
+  {
+   "effect": "eff_en_unan_fog.dat",
+   "number": 211,
+   "package": "su_en_nano_dragon"
+  },
+  {
+   "effect": "eff_en_unan_landing_fog.dat",
+   "number": 212,
+   "package": "su_en_nano_dragon"
+  },
+  {
+   "effect": "eff_en_unan_muzzle.dat",
+   "number": 213,
+   "package": "su_en_nano_dragon"
+  },
+  {
+   "effect": "eff_en_ucha_warp.dat",
+   "number": 215,
+   "package": "su_en_chaos_sorcerer"
+  },
+  {
+   "effect": "eff_en_ucha_satk.dat",
+   "number": 216,
+   "package": "su_en_chaos_sorcerer"
+  },
+  {
+   "effect": "eff_en_ucha_tame.dat",
+   "number": 217,
+   "package": "su_en_chaos_sorcerer"
+  },
+  {
+   "effect": "eff_en_ucha_shield.dat",
+   "number": 218,
+   "package": "su_en_chaos_sorcerer"
+  },
+  {
+   "effect": "eff_en_uill_smoke.dat",
+   "number": 219,
+   "package": "su_en_ill_gill"
+  },
+  {
+   "effect": "eff_en_uill_satk_r.dat",
+   "number": 220,
+   "package": "su_en_ill_gill"
+  },
+  {
+   "effect": "eff_en_uill_satk_r_koori.dat",
+   "number": 221,
+   "package": "su_en_ill_gill"
+  },
+  {
+   "effect": "eff_en_uill_satk_l.dat",
+   "number": 222,
+   "package": "su_en_ill_gill"
+  },
+  {
+   "effect": "eff_en_uill_riseatk_buki.dat",
+   "number": 223,
+   "package": "su_en_ill_gill"
+  },
+  {
+   "effect": "eff_en_uill_riseatk_yami.dat",
+   "number": 224,
+   "package": "su_en_ill_gill"
+  },
+  {
+   "effect": "eff_en_uill_dashatk_lp.dat",
+   "number": 225,
+   "package": "su_en_ill_gill"
+  },
+  {
+   "effect": "eff_en_uill_dashatk_ed.dat",
+   "number": 226,
+   "package": "su_en_ill_gill"
+  },
+  {
+   "effect": "eff_en_vertical_fire_upal.dat",
+   "number": 227,
+   "package": "su_en_pal_shark"
+  },
+  {
+   "effect": "eff_en_vertical_fire_ugui.dat",
+   "number": 228,
+   "package": "su_en_guil_shark"
+  },
+  {
+   "effect": "eff_en_bite_unar.dat",
+   "number": 229,
+   "package": "su_en_lily_share"
+  },
+  {
+   "effect": "eff_en_bo_launch_unar.dat",
+   "number": 230,
+   "package": "su_en_lily_share"
+  },
+  {
+   "effect": "eff_en_dokeki_p_unar.dat",
+   "number": 231,
+   "package": "su_en_lily_share"
+  },
+  {
+   "effect": "eff_en_holdatk_lp_unar.dat",
+   "number": 232,
+   "package": "su_en_lily_share"
+  },
+  {
+   "effect": "eff_en_die_ex_unar.dat",
+   "number": 233,
+   "package": "su_en_lily_share"
+  },
+  {
+   "effect": "eff_en_usib_katate_l.dat",
+   "number": 234,
+   "package": "su_en_sinow_share"
+  },
+  {
+   "effect": "eff_en_usib_katate_r.dat",
+   "number": 235,
+   "package": "su_en_sinow_share"
+  },
+  {
+   "effect": "eff_en_usib_jump_fog.dat",
+   "number": 236,
+   "package": "su_en_sinow_share"
+  },
+  {
+   "effect": "eff_en_usib_tame.dat",
+   "number": 237,
+   "package": "su_en_sinow_share"
+  },
+  {
+   "effect": "eff_en_holdatk_lp_1uast.dat",
+   "number": 238,
+   "package": "su_en_astark"
+  },
+  {
+   "effect": "eff_en_satk_l_1uast.dat",
+   "number": 239,
+   "package": "su_en_astark"
+  },
+  {
+   "effect": "eff_en_satk_r_1uast.dat",
+   "number": 240,
+   "package": "su_en_astark"
+  },
+  {
+   "effect": "eff_en_latk_1uast.dat",
+   "number": 241,
+   "package": "su_en_astark"
+  },
+  {
+   "effect": "eff_en_fpress_st_1uast.dat",
+   "number": 242,
+   "package": "su_en_astark"
+  },
+  {
+   "effect": "eff_en_fpress_lp_1uast.dat",
+   "number": 243,
+   "package": "su_en_astark"
+  },
+  {
+   "effect": "eff_en_fpress_ed_1uast.dat",
+   "number": 244,
+   "package": "su_en_astark"
+  },
+  {
+   "effect": "eff_en_breath_pr_lp_1uast.dat",
+   "number": 245,
+   "package": "su_en_astark"
+  },
+  {
+   "effect": "eff_en_breath_lp_1uast.dat",
+   "number": 246,
+   "package": "su_en_astark"
+  },
+  {
+   "effect": "eff_en_udar_faint.dat",
+   "number": 247,
+   "package": "su_en_belra_share"
+  },
+  {
+   "effect": "eff_en_udar_flyatk.dat",
+   "number": 248,
+   "package": "su_en_belra_share"
+  },
+  {
+   "effect": "eff_en_udar_rocket_l.dat",
+   "number": 249,
+   "package": "su_en_belra_share"
+  },
+  {
+   "effect": "eff_en_rocket_r_udar.dat",
+   "number": 250,
+   "package": "su_en_belra_share"
+  },
+  {
+   "effect": "eff_en_change_body_phen.dat",
+   "number": 251,
+   "package": "su_en_medusa"
+  },
+  {
+   "effect": "eff_en_change_s_phen.dat",
+   "number": 252,
+   "package": "su_en_medusa"
+  },
+  {
+   "effect": "eff_en_change_m_phen.dat",
+   "number": 253,
+   "package": "su_en_medusa"
+  },
+  {
+   "effect": "eff_en_rollatk_phen.dat",
+   "number": 254,
+   "package": "su_en_medusa"
+  },
+  {
+   "effect": "eff_en_p_rollatk_phen.dat",
+   "number": 255,
+   "package": "su_en_medusa"
+  },
+  {
+   "effect": "eff_en_saneki_phen.dat",
+   "number": 256,
+   "package": "su_en_medusa"
+  },
+  {
+   "effect": "eff_en_p_saneki_phen.dat",
+   "number": 257,
+   "package": "su_en_medusa"
+  },
+  {
+   "effect": "eff_en_taieki_phen.dat",
+   "number": 258,
+   "package": "su_en_medusa"
+  },
+  {
+   "effect": "eff_en_p_taieki_phen.dat",
+   "number": 259,
+   "package": "su_en_medusa"
+  },
+  {
+   "effect": "eff_en_change_body_mhen.dat",
+   "number": 260,
+   "package": "su_en_motwob_medusa"
+  },
+  {
+   "effect": "eff_en_change_arm_mhen.dat",
+   "number": 261,
+   "package": "su_en_motwob_medusa"
+  },
+  {
+   "effect": "eff_en_change_tail01_mhen.dat",
+   "number": 262,
+   "package": "su_en_motwob_medusa"
+  },
+  {
+   "effect": "eff_en_change_tail02_mhen.dat",
+   "number": 263,
+   "package": "su_en_motwob_medusa"
+  },
+  {
+   "effect": "eff_en_change_tail03_mhen.dat",
+   "number": 264,
+   "package": "su_en_motwob_medusa"
+  },
+  {
+   "effect": "eff_en_rollatk_mhen.dat",
+   "number": 265,
+   "package": "su_en_motwob_medusa"
+  },
+  {
+   "effect": "eff_en_p_rollatk_mhen.dat",
+   "number": 266,
+   "package": "su_en_motwob_medusa"
+  },
+  {
+   "effect": "eff_en_saneki_mhen.dat",
+   "number": 267,
+   "package": "su_en_motwob_medusa"
+  },
+  {
+   "effect": "eff_en_p_saneki_mhen.dat",
+   "number": 268,
+   "package": "su_en_motwob_medusa"
+  },
+  {
+   "effect": "eff_en_taieki_mhen.dat",
+   "number": 269,
+   "package": "su_en_motwob_medusa"
+  },
+  {
+   "effect": "eff_en_p_taieki_mhen.dat",
+   "number": 270,
+   "package": "su_en_motwob_medusa"
+  },
+  {
+   "effect": "eff_en_drillatk_st_mhen.dat",
+   "number": 271,
+   "package": "su_en_motwob_medusa"
+  },
+  {
+   "effect": "eff_en_drillatk_mhen.dat",
+   "number": 272,
+   "package": "su_en_motwob_medusa"
+  },
+  {
+   "effect": "eff_en_drill_ed_mhen.dat",
+   "number": 273,
+   "package": "su_en_motwob_medusa"
+  },
+  {
+   "effect": "eff_en_uhen_change_body.dat",
+   "number": 274,
+   "package": "su_en_seed_medusa"
+  },
+  {
+   "effect": "eff_en_uhen_change_s.dat",
+   "number": 275,
+   "package": "su_en_seed_medusa"
+  },
+  {
+   "effect": "eff_en_uhen_change_m.dat",
+   "number": 276,
+   "package": "su_en_seed_medusa"
+  },
+  {
+   "effect": "eff_en_uhen_rollatk.dat",
+   "number": 277,
+   "package": "su_en_seed_medusa"
+  },
+  {
+   "effect": "eff_en_p_uhen_rollatk.dat",
+   "number": 278,
+   "package": "su_en_seed_medusa"
+  },
+  {
+   "effect": "eff_en_uhen_saneki.dat",
+   "number": 279,
+   "package": "su_en_seed_medusa"
+  },
+  {
+   "effect": "eff_en_p_uhen_saneki.dat",
+   "number": 280,
+   "package": "su_en_seed_medusa"
+  },
+  {
+   "effect": "eff_en_uhen_taieki.dat",
+   "number": 281,
+   "package": "su_en_seed_medusa"
+  },
+  {
+   "effect": "eff_en_p_uhen_taieki.dat",
+   "number": 282,
+   "package": "su_en_seed_medusa"
+  },
+  {
+   "effect": "eff_en_p_uhen_gasatk.dat",
+   "number": 283,
+   "package": "su_en_seed_medusa"
+  },
+  {
+   "effect": "eff_en_bo_launch_1ptak.dat",
+   "number": 284,
+   "package": "su_en_green_ooze"
+  },
+  {
+   "effect": "eff_en_bo_launch_1uooz.dat",
+   "number": 285,
+   "package": "su_en_relics_ooze"
+  },
+  {
+   "effect": "eff_en_uooz_lightning.dat",
+   "number": 286,
+   "package": "su_en_relics_ooze"
+  },
+  {
+   "effect": "eff_en_mhdr_fire.dat",
+   "number": 287,
+   "package": "su_en_motwob_hydra"
+  },
+  {
+   "effect": "eff_en_rollatk_mhdr.dat",
+   "number": 288,
+   "package": "su_en_motwob_hydra"
+  },
+  {
+   "effect": "ef_th_fire_launch.dat",
+   "number": 289,
+   "package": null
+  },
+  {
+   "effect": "eff_en_mhdr_satk.dat",
+   "number": 290,
+   "package": "su_en_motwob_hydra"
+  },
+  {
+   "effect": "eff_en_breath_st_1mhdr.dat",
+   "number": 291,
+   "package": "su_en_motwob_hydra"
+  },
+  {
+   "effect": "eff_en_breath_ed_1mhdr.dat",
+   "number": 292,
+   "package": "su_en_motwob_hydra"
+  },
+  {
+   "effect": "eff_en_quake_st_1mhdr.dat",
+   "number": 293,
+   "package": "su_en_motwob_hydra"
+  },
+  {
+   "effect": "eff_en_p_rollatk_mhdr.dat",
+   "number": 294,
+   "package": "su_en_motwob_hydra"
+  },
+  {
+   "effect": "eff_en_p_mhdr_satk.dat",
+   "number": 295,
+   "package": "su_en_motwob_hydra"
+  },
+  {
+   "effect": "eff_en_breath_st_p_1mhdr.dat",
+   "number": 296,
+   "package": "su_en_motwob_hydra"
+  },
+  {
+   "effect": "eff_en_quake_st_p_1mhdr.dat",
+   "number": 297,
+   "package": "su_en_motwob_hydra"
+  },
+  {
+   "effect": "eff_en_nhdr_tail.dat",
+   "number": 298,
+   "package": "su_en_newdayz_hydra"
+  },
+  {
+   "effect": "eff_en_dokeki_nhdr.dat",
+   "number": 299,
+   "package": "su_en_newdayz_hydra"
+  },
+  {
+   "effect": "eff_en_rollatk_nhdr.dat",
+   "number": 300,
+   "package": "su_en_newdayz_hydra"
+  },
+  {
+   "effect": "eff_en_arrow_tame_p_nhdr.dat",
+   "number": 301,
+   "package": "su_en_newdayz_hydra"
+  },
+  {
+   "effect": "eff_en_msai_run.dat",
+   "number": 311,
+   "package": "su_en_shield_rhino"
+  },
+  {
+   "effect": "eff_en_msai_tame.dat",
+   "number": 312,
+   "package": "su_en_shield_rhino"
+  },
+  {
+   "effect": "eff_en_msai_houden.dat",
+   "number": 313,
+   "package": "su_en_shield_rhino"
+  },
+  {
+   "effect": "eff_en_msai_houden2.dat",
+   "number": 314,
+   "package": "su_en_shield_rhino"
+  },
+  {
+   "effect": "eff_en_nsai_run.dat",
+   "number": 315,
+   "package": "su_en_heat_rhino"
+  },
+  {
+   "effect": "eff_en_nsai_tame.dat",
+   "number": 316,
+   "package": "su_en_heat_rhino"
+  },
+  {
+   "effect": "eff_en_nsai_heat.dat",
+   "number": 317,
+   "package": "su_en_heat_rhino"
+  },
+  {
+   "effect": "eff_en_nsai_heat2.dat",
+   "number": 318,
+   "package": "su_en_heat_rhino"
+  },
+  {
+   "effect": "eff_en_nsai_digatk.dat",
+   "number": 319,
+   "package": "su_en_heat_rhino"
+  },
+  {
+   "effect": "eff_en_nsai_digatk2.dat",
+   "number": 320,
+   "package": "su_en_heat_rhino"
+  },
+  {
+   "effect": "eff_en_usai_run.dat",
+   "number": 321,
+   "package": "su_en_seed_rhino"
+  },
+  {
+   "effect": "eff_en_usai_tame.dat",
+   "number": 322,
+   "package": "su_en_seed_rhino"
+  },
+  {
+   "effect": "eff_en_usai_houden.dat",
+   "number": 323,
+   "package": "su_en_seed_rhino"
+  },
+  {
+   "effect": "eff_en_usai_houden2.dat",
+   "number": 324,
+   "package": "su_en_seed_rhino"
+  },
+  {
+   "effect": "eff_en_usai_quakeatk.dat",
+   "number": 325,
+   "package": "su_en_seed_rhino"
+  },
+  {
+   "effect": "eff_en_satk_pbee.dat",
+   "number": 326,
+   "package": "su_en_giant_bee"
+  },
+  {
+   "effect": "eff_en_p_satk_pbee.dat",
+   "number": 327,
+   "package": "su_en_giant_bee"
+  },
+  {
+   "effect": "eff_en_latk_pbee.dat",
+   "number": 328,
+   "package": "su_en_giant_bee"
+  },
+  {
+   "effect": "eff_en_p_latk_pbee.dat",
+   "number": 329,
+   "package": "su_en_giant_bee"
+  },
+  {
+   "effect": "eff_en_drillatk_st_pbee.dat",
+   "number": 330,
+   "package": "su_en_giant_bee"
+  },
+  {
+   "effect": "eff_en_drillatk_lp_pbee.dat",
+   "number": 331,
+   "package": "su_en_giant_bee"
+  },
+  {
+   "effect": "eff_en_charge_flyshare.dat",
+   "number": 332,
+   "package": "su_en_fly_share"
+  },
+  {
+   "effect": "eff_en_satk_1psdf.dat",
+   "number": 333,
+   "package": "su_en_speed_fly_zero"
+  },
+  {
+   "effect": "eff_en_latk_1psdf.dat",
+   "number": 334,
+   "package": "su_en_speed_fly_zero"
+  },
+  {
+   "effect": "eff_en_p_satk_1psdf.dat",
+   "number": 335,
+   "package": "su_en_speed_fly_zero"
+  },
+  {
+   "effect": "eff_en_p_latk_1psdf.dat",
+   "number": 336,
+   "package": "su_en_speed_fly_zero"
+  },
+  {
+   "effect": "eff_en_satk_2psdf.dat",
+   "number": 337,
+   "package": "su_en_speed_fly"
+  },
+  {
+   "effect": "eff_en_latk_2psdf.dat",
+   "number": 338,
+   "package": "su_en_speed_fly"
+  },
+  {
+   "effect": "eff_en_p_satk_2psdf.dat",
+   "number": 339,
+   "package": "su_en_speed_fly"
+  },
+  {
+   "effect": "eff_en_p_latk_2psdf.dat",
+   "number": 340,
+   "package": "su_en_speed_fly"
+  },
+  {
+   "effect": "eff_en_satk_nsdf.dat",
+   "number": 341,
+   "package": "su_en_bee_flapper"
+  },
+  {
+   "effect": "eff_en_latk_nsdf.dat",
+   "number": 342,
+   "package": "su_en_bee_flapper"
+  },
+  {
+   "effect": "eff_en_p_satk_nsdf.dat",
+   "number": 343,
+   "package": "su_en_bee_flapper"
+  },
+  {
+   "effect": "eff_en_p_latk_nsdf.dat",
+   "number": 344,
+   "package": "su_en_bee_flapper"
+  },
+  {
+   "effect": "eff_en_body_ubee.dat",
+   "number": 345,
+   "package": "su_en_relics_fly"
+  },
+  {
+   "effect": "eff_en_tail01_ubee.dat",
+   "number": 346,
+   "package": "su_en_relics_fly"
+  },
+  {
+   "effect": "eff_en_tail02_ubee.dat",
+   "number": 347,
+   "package": "su_en_relics_fly"
+  },
+  {
+   "effect": "eff_en_satk_ubee.dat",
+   "number": 348,
+   "package": "su_en_relics_fly"
+  },
+  {
+   "effect": "eff_en_latk_ubee.dat",
+   "number": 349,
+   "package": "su_en_relics_fly"
+  },
+  {
+   "effect": "eff_en_drillatk_lp_ubee.dat",
+   "number": 350,
+   "package": "su_en_relics_fly"
+  },
+  {
+   "effect": "eff_en_satk_ufly.dat",
+   "number": 351,
+   "package": "su_en_dragon_fly"
+  },
+  {
+   "effect": "eff_en_latk_ufly.dat",
+   "number": 352,
+   "package": "su_en_dragon_fly"
+  },
+  {
+   "effect": "eff_en_p_satk_ufly.dat",
+   "number": 353,
+   "package": "su_en_dragon_fly"
+  },
+  {
+   "effect": "eff_en_p_latk_ufly.dat",
+   "number": 354,
+   "package": "su_en_dragon_fly"
+  },
+  {
+   "effect": "eff_en_drillatk_lp_ufly.dat",
+   "number": 355,
+   "package": "su_en_dragon_fly"
+  },
+  {
+   "effect": "eff_en_p_drillatk_lp_ufly.dat",
+   "number": 356,
+   "package": "su_en_dragon_fly"
+  },
+  {
+   "effect": "eff_en_urel_lightning_chest.dat",
+   "number": 357,
+   "package": "su_en_relics_svaltus"
+  },
+  {
+   "effect": "eff_en_urel_lightning_arm.dat",
+   "number": 358,
+   "package": "su_en_relics_svaltus"
+  },
+  {
+   "effect": "eff_en_urel_ax_lightning1.dat",
+   "number": 359,
+   "package": "su_en_relics_svaltus"
+  },
+  {
+   "effect": "eff_en_urel_ax_lightning2.dat",
+   "number": 360,
+   "package": "su_en_relics_svaltus"
+  },
+  {
+   "effect": "eff_en_urel_foot.dat",
+   "number": 361,
+   "package": "su_en_relics_svaltus"
+  },
+  {
+   "effect": "eff_en_urel_width_wave.dat",
+   "number": 362,
+   "package": "su_en_relics_svaltus"
+  },
+  {
+   "effect": "eff_en_urel_vertical_wave.dat",
+   "number": 363,
+   "package": "su_en_relics_svaltus"
+  },
+  {
+   "effect": "eff_en_urel_groundstrike.dat",
+   "number": 364,
+   "package": "su_en_relics_svaltus"
+  },
+  {
+   "effect": "eff_en_urel_dash.dat",
+   "number": 365,
+   "package": "su_en_relics_svaltus"
+  },
+  {
+   "effect": "eff_en_urel_bodypress.dat",
+   "number": 366,
+   "package": "su_en_relics_svaltus"
+  },
+  {
+   "effect": "eff_en_urel_monoeye.dat",
+   "number": 367,
+   "package": "su_en_relics_svaltus"
+  },
+  {
+   "effect": "eff_pl_final_equip.dat",
+   "number": 401,
+   "package": null
+  },
+  {
+   "effect": "eff_en_nlio_fire01.dat",
+   "number": 402,
+   "package": "su_en_lion_share"
+  },
+  {
+   "effect": "eff_en_nlio_fire03.dat",
+   "number": 403,
+   "package": "su_en_lion_share"
+  },
+  {
+   "effect": "eff_en_nlio_fire04.dat",
+   "number": 404,
+   "package": "su_en_lion_share"
+  },
+  {
+   "effect": "eff_en_nlio_fire05.dat",
+   "number": 405,
+   "package": "su_en_lion_share"
+  },
+  {
+   "effect": "eff_en_nlio_fire06.dat",
+   "number": 406,
+   "package": "su_en_lion_share"
+  },
+  {
+   "effect": "eff_en_nlio_fire07.dat",
+   "number": 407,
+   "package": "su_en_lion_share"
+  },
+  {
+   "effect": "eff_en_nlio_fire08.dat",
+   "number": 408,
+   "package": "su_en_lion_share"
+  },
+  {
+   "effect": "eff_en_nlio_tail_fire.dat",
+   "number": 409,
+   "package": "su_en_lion_share"
+  },
+  {
+   "effect": "eff_en_nlio_revatk_fog.dat",
+   "number": 410,
+   "package": "su_en_lion_share"
+  },
+  {
+   "effect": "eff_en_nlio_sonicwave.dat",
+   "number": 411,
+   "package": "su_en_lion_share"
+  },
+  {
+   "effect": "eff_en_nlio_dash_lp.dat",
+   "number": 412,
+   "package": "su_en_lion_share"
+  },
+  {
+   "effect": "eff_en_nlio_dashatk.dat",
+   "number": 413,
+   "package": "su_en_lion_share"
+  },
+  {
+   "effect": "eff_en_nlio_dash_ed.dat",
+   "number": 414,
+   "package": "su_en_lion_share"
+  },
+  {
+   "effect": "eff_en_nlio_tame.dat",
+   "number": 415,
+   "package": "su_en_lion_share"
+  },
+  {
+   "effect": "eff_en_nlio_satk.dat",
+   "number": 416,
+   "package": "su_en_lion_share"
+  },
+  {
+   "effect": "eff_en_nlio_satk_fire.dat",
+   "number": 417,
+   "package": "su_en_lion_share"
+  },
+  {
+   "effect": "eff_en_ndog_dashatk.dat",
+   "number": 418,
+   "package": "su_en_komainu"
+  },
+  {
+   "effect": "eff_en_ndog_bite.dat",
+   "number": 419,
+   "package": "su_en_komainu"
+  },
+  {
+   "effect": "eff_en_ubri_fog_s.dat",
+   "number": 420,
+   "package": "su_en_chaos_bringer_effect"
+  },
+  {
+   "effect": "eff_en_ubri_fog_l.dat",
+   "number": 421,
+   "package": "su_en_chaos_bringer_effect"
+  },
+  {
+   "effect": "eff_en_ubri_dash_lp.dat",
+   "number": 422,
+   "package": "su_en_chaos_bringer_effect"
+  },
+  {
+   "effect": "eff_en_ubri_datk.dat",
+   "number": 423,
+   "package": "su_en_chaos_bringer_effect"
+  },
+  {
+   "effect": "eff_en_ubri_dash_ed.dat",
+   "number": 424,
+   "package": "su_en_chaos_bringer_effect"
+  },
+  {
+   "effect": "eff_en_ubri_datk_ed.dat",
+   "number": 425,
+   "package": "su_en_chaos_bringer_effect"
+  },
+  {
+   "effect": "eff_en_ubri_latk.dat",
+   "number": 426,
+   "package": "su_en_chaos_bringer_effect"
+  },
+  {
+   "effect": "eff_en_ubri_ratk.dat",
+   "number": 427,
+   "package": "su_en_chaos_bringer_effect"
+  },
+  {
+   "effect": "eff_en_ubri_rtuki.dat",
+   "number": 428,
+   "package": "su_en_chaos_bringer_effect"
+  },
+  {
+   "effect": "eff_en_ubri_kick.dat",
+   "number": 429,
+   "package": "su_en_chaos_bringer_effect"
+  },
+  {
+   "effect": "eff_en_ubri_abso_body.dat",
+   "number": 430,
+   "package": "su_en_chaos_bringer_effect"
+  },
+  {
+   "effect": "eff_en_ubri_abso_ground.dat",
+   "number": 431,
+   "package": "su_en_chaos_bringer_effect"
+  },
+  {
+   "effect": "eff_en_ubri_tame_s.dat",
+   "number": 432,
+   "package": "su_en_chaos_bringer_effect"
+  },
+  {
+   "effect": "eff_en_ubri_tame_l.dat",
+   "number": 433,
+   "package": "su_en_chaos_bringer_effect"
+  },
+  {
+   "effect": "eff_en_ugya_fog.dat",
+   "number": 434,
+   "package": "su_en_gyaranzo_share"
+  },
+  {
+   "effect": "eff_en_ugya_landmine_l.dat",
+   "number": 435,
+   "package": "su_en_gyaranzo_share"
+  },
+  {
+   "effect": "eff_en_ugya_missile_l.dat",
+   "number": 436,
+   "package": "su_en_gyaranzo_share"
+  },
+  {
+   "effect": "eff_en_ugya_p_crush_l.dat",
+   "number": 437,
+   "package": "su_en_gyaranzo_share"
+  },
+  {
+   "effect": "eff_en_ugya_p_crush_s.dat",
+   "number": 438,
+   "package": "su_en_gyaranzo_share"
+  },
+  {
+   "effect": "eff_en_ugya_brk.dat",
+   "number": 439,
+   "package": "su_en_gyaranzo_share"
+  },
+  {
+   "effect": "eff_en_ubar_p_crush_l.dat",
+   "number": 440,
+   "package": "su_en_gyaranzo_share"
+  },
+  {
+   "effect": "eff_en_ubar_p_crush_s.dat",
+   "number": 441,
+   "package": "su_en_gyaranzo_share"
+  },
+  {
+   "effect": "eff_en_ufin_groundfog.dat",
+   "number": 442,
+   "package": "su_en_finjer_share"
+  },
+  {
+   "effect": "eff_en_ufin_ridefog.dat",
+   "number": 443,
+   "package": "su_en_finjer_share"
+  },
+  {
+   "effect": "eff_en_ufin_backfire_r.dat",
+   "number": 444,
+   "package": "su_en_finjer_share"
+  },
+  {
+   "effect": "eff_en_ufin_boost_st.dat",
+   "number": 445,
+   "package": "su_en_finjer_share"
+  },
+  {
+   "effect": "eff_en_ufin_boost_r.dat",
+   "number": 446,
+   "package": "su_en_finjer_share"
+  },
+  {
+   "effect": "eff_en_ufin_dashfog.dat",
+   "number": 447,
+   "package": "su_en_finjer_share"
+  },
+  {
+   "effect": "eff_en_ufin_tornade_r.dat",
+   "number": 448,
+   "package": "su_en_finjer_share"
+  },
+  {
+   "effect": "eff_en_ufin_tornade_fog.dat",
+   "number": 449,
+   "package": "su_en_finjer_share"
+  },
+  {
+   "effect": "eff_en_ufin_muzzle_r.dat",
+   "number": 450,
+   "package": "su_en_finjer_share"
+  },
+  {
+   "effect": "eff_en_ufin_shot_st_r.dat",
+   "number": 451,
+   "package": "su_en_finjer_share"
+  },
+  {
+   "effect": "eff_en_ufin_backfire_g.dat",
+   "number": 452,
+   "package": "su_en_finjer_share"
+  },
+  {
+   "effect": "eff_en_ufin_boost_g.dat",
+   "number": 453,
+   "package": "su_en_finjer_share"
+  },
+  {
+   "effect": "eff_en_ufin_tornade_g.dat",
+   "number": 454,
+   "package": "su_en_finjer_share"
+  },
+  {
+   "effect": "eff_en_ufin_muzzle_g.dat",
+   "number": 455,
+   "package": "su_en_finjer_share"
+  },
+  {
+   "effect": "eff_en_ufin_backfire_b.dat",
+   "number": 456,
+   "package": "su_en_finjer_share"
+  },
+  {
+   "effect": "eff_en_ufin_boost_b.dat",
+   "number": 457,
+   "package": "su_en_finjer_share"
+  },
+  {
+   "effect": "eff_en_ufin_tornade_b.dat",
+   "number": 458,
+   "package": "su_en_finjer_share"
+  },
+  {
+   "effect": "eff_en_ufin_muzzle_b.dat",
+   "number": 459,
+   "package": "su_en_finjer_share"
+  },
+  {
+   "effect": "eff_en_ukam_barrier.dat",
+   "number": 460,
+   "package": "su_en_melon_tortoise"
+  },
+  {
+   "effect": "eff_en_ukam_run.dat",
+   "number": 461,
+   "package": "su_en_melon_tortoise"
+  },
+  {
+   "effect": "eff_en_ukam_tame.dat",
+   "number": 462,
+   "package": "su_en_melon_tortoise"
+  },
+  {
+   "effect": "eff_en_ukam_dash.dat",
+   "number": 463,
+   "package": "su_en_melon_tortoise"
+  },
+  {
+   "effect": "eff_en_ukam_quakeatk.dat",
+   "number": 464,
+   "package": "su_en_melon_tortoise"
+  },
+  {
+   "effect": "eff_en_uist_lightning_ss.dat",
+   "number": 465,
+   "package": "su_en_stateria_fighter"
+  },
+  {
+   "effect": "eff_en_uist_lightning_s.dat",
+   "number": 466,
+   "package": "su_en_stateria_fighter"
+  },
+  {
+   "effect": "eff_en_uist_wp01.dat",
+   "number": 467,
+   "package": "su_en_stateria_fighter"
+  },
+  {
+   "effect": "eff_en_uist_smoke.dat",
+   "number": 468,
+   "package": "su_en_stateria_fighter"
+  },
+  {
+   "effect": "eff_en_uist_satk_r.dat",
+   "number": 469,
+   "package": "su_en_stateria_fighter"
+  },
+  {
+   "effect": "eff_en_uist_satk_r_koori.dat",
+   "number": 470,
+   "package": "su_en_stateria_fighter"
+  },
+  {
+   "effect": "eff_en_uist_dashatk_ed.dat",
+   "number": 471,
+   "package": "su_en_stateria_fighter"
+  },
+  {
+   "effect": "eff_en_uist_riseatk.dat",
+   "number": 472,
+   "package": "su_en_stateria_fighter"
+  },
+  {
+   "effect": "eff_en_uist_dashatk_lp.dat",
+   "number": 473,
+   "package": "su_en_stateria_fighter"
+  },
+  {
+   "effect": "eff_en_uist_rolling.dat",
+   "number": 474,
+   "package": "su_en_stateria_fighter"
+  },
+  {
+   "effect": "eff_en_ufst_lightning_m.dat",
+   "number": 475,
+   "package": "su_en_stateria_beast"
+  },
+  {
+   "effect": "eff_en_ufst_lightning_s.dat",
+   "number": 476,
+   "package": "su_en_stateria_beast"
+  },
+  {
+   "effect": "eff_en_ufst_lightning_l.dat",
+   "number": 477,
+   "package": "su_en_stateria_beast"
+  },
+  {
+   "effect": "eff_en_ufst_l_hand.dat",
+   "number": 478,
+   "package": "su_en_stateria_beast"
+  },
+  {
+   "effect": "eff_en_ufst_r_hand.dat",
+   "number": 479,
+   "package": "su_en_stateria_beast"
+  },
+  {
+   "effect": "eff_en_ufst_tail01.dat",
+   "number": 480,
+   "package": "su_en_stateria_beast"
+  },
+  {
+   "effect": "eff_en_ufst_tail02.dat",
+   "number": 481,
+   "package": "su_en_stateria_beast"
+  },
+  {
+   "effect": "eff_en_ufst_tail03.dat",
+   "number": 482,
+   "package": "su_en_stateria_beast"
+  },
+  {
+   "effect": "eff_en_ufst_tail04.dat",
+   "number": 483,
+   "package": "su_en_stateria_beast"
+  },
+  {
+   "effect": "eff_en_ufst_fog.dat",
+   "number": 484,
+   "package": "su_en_stateria_beast"
+  },
+  {
+   "effect": "eff_en_ufst_landing_fog.dat",
+   "number": 485,
+   "package": "su_en_stateria_beast"
+  },
+  {
+   "effect": "eff_en_ufst_tame_homing.dat",
+   "number": 486,
+   "package": "su_en_stateria_beast"
+  },
+  {
+   "effect": "eff_en_ufst_muzzle_homing.dat",
+   "number": 487,
+   "package": "su_en_stateria_beast"
+  },
+  {
+   "effect": "eff_en_ufst_tame_laser_l.dat",
+   "number": 488,
+   "package": "su_en_stateria_beast"
+  },
+  {
+   "effect": "eff_en_ufst_tame_napalm.dat",
+   "number": 489,
+   "package": "su_en_stateria_beast"
+  },
+  {
+   "effect": "eff_en_ufst_muzzle_napalm.dat",
+   "number": 490,
+   "package": "su_en_stateria_beast"
+  },
+  {
+   "effect": "eff_en_pmar_tame_missile.dat",
+   "number": 518,
+   "package": "su_en_marmadillo"
+  },
+  {
+   "effect": "eff_en_pmar_satk_r.dat",
+   "number": 519,
+   "package": "su_en_marmadillo"
+  },
+  {
+   "effect": "eff_en_pmar_muzzle_missile.dat",
+   "number": 520,
+   "package": "su_en_marmadillo"
+  },
+  {
+   "effect": "eff_en_ufla_bite.dat",
+   "number": 521,
+   "package": "su_en_fire_lily"
+  },
+  {
+   "effect": "eff_en_ufla_bo_launch.dat",
+   "number": 522,
+   "package": "su_en_fire_lily"
+  },
+  {
+   "effect": "eff_en_ufla_die_ex.dat",
+   "number": 523,
+   "package": "su_en_fire_lily"
+  },
+  {
+   "effect": "eff_en_ufla_tame.dat",
+   "number": 524,
+   "package": "su_en_fire_lily"
+  },
+  {
+   "effect": "eff_en_nsha_atk.dat",
+   "number": 525,
+   "package": "su_en_newdayz_shark"
+  },
+  {
+   "effect": "eff_en_nsha_counter.dat",
+   "number": 526,
+   "package": "su_en_newdayz_shark"
+  },
+  {
+   "effect": "eff_en_ulig_body01.dat",
+   "number": 527,
+   "package": "su_en_light_bringer"
+  },
+  {
+   "effect": "eff_en_ulig_body02.dat",
+   "number": 528,
+   "package": "su_en_light_bringer"
+  },
+  {
+   "effect": "eff_en_ulig_body03.dat",
+   "number": 529,
+   "package": "su_en_light_bringer"
+  },
+  {
+   "effect": "eff_en_ulig_r_arm.dat",
+   "number": 530,
+   "package": "su_en_light_bringer"
+  },
+  {
+   "effect": "eff_en_ulig_l_arm.dat",
+   "number": 531,
+   "package": "su_en_light_bringer"
+  },
+  {
+   "effect": "eff_en_ulig_r_f_Thigh.dat",
+   "number": 532,
+   "package": "su_en_light_bringer"
+  },
+  {
+   "effect": "eff_en_ulig_l_f_Thigh.dat",
+   "number": 533,
+   "package": "su_en_light_bringer"
+  },
+  {
+   "effect": "eff_en_ulig_l_b_Thigh.dat",
+   "number": 534,
+   "package": "su_en_light_bringer"
+  },
+  {
+   "effect": "eff_en_ulig_r_b_Thigh.dat",
+   "number": 535,
+   "package": "su_en_light_bringer"
+  },
+  {
+   "effect": "eff_en_ulig_tail.dat",
+   "number": 536,
+   "package": "su_en_light_bringer"
+  },
+  {
+   "effect": "eff_en_ulig_datk.dat",
+   "number": 537,
+   "package": "su_en_light_bringer"
+  },
+  {
+   "effect": "eff_en_ulig_latk.dat",
+   "number": 538,
+   "package": "su_en_light_bringer"
+  },
+  {
+   "effect": "eff_en_ulig_ratk.dat",
+   "number": 539,
+   "package": "su_en_light_bringer"
+  },
+  {
+   "effect": "eff_en_ulig_rtuki.dat",
+   "number": 540,
+   "package": "su_en_light_bringer"
+  },
+  {
+   "effect": "eff_en_ulig_tame_s.dat",
+   "number": 541,
+   "package": "su_en_light_bringer"
+  },
+  {
+   "effect": "eff_en_ulig_tame_l.dat",
+   "number": 542,
+   "package": "su_en_light_bringer"
+  },
+  {
+   "effect": "eff_en_ulig_homing.dat",
+   "number": 543,
+   "package": "su_en_light_bringer"
+  },
+  {
+   "effect": "eff_en_umil_die_ex.dat",
+   "number": 544,
+   "package": "su_en_mil_lily"
+  },
+  {
+   "effect": "eff_en_umil_tame_s.dat",
+   "number": 545,
+   "package": "su_en_mil_lily"
+  },
+  {
+   "effect": "eff_en_uob_die_ex.dat",
+   "number": 546,
+   "package": "su_en_ob_lily"
+  },
+  {
+   "effect": "eff_en_uob_bo_launch.dat",
+   "number": 547,
+   "package": "su_en_ob_lily"
+  },
+  {
+   "effect": "eff_en_uice_muzzle_ice.dat",
+   "number": 548,
+   "package": "su_en_ice_lily"
+  },
+  {
+   "effect": "eff_en_uice_tame_ice.dat",
+   "number": 549,
+   "package": "su_en_ice_lily"
+  },
+  {
+   "effect": "eff_en_fpress_lp_1uast.dat",
+   "number": 556,
+   "package": "su_en_marmadillo"
+  },
+  {
+   "effect": "eff_pl_common_eisho.dat",
+   "number": 557,
+   "package": "su_en_nano_dragon"
+  },
+  {
+   "effect": "eff_pl_common_eisho.dat",
+   "number": 558,
+   "package": "su_en_chaos_sorcerer"
+  },
+  {
+   "effect": "eff_pl_common_eisho.dat",
+   "number": 559,
+   "package": "su_en_motwob_hydra"
+  },
+  {
+   "effect": "eff_pl_common_eisho.dat",
+   "number": 560,
+   "package": "su_en_stateria_fighter"
   }
  ],
  "rows": [
@@ -257,7 +2187,1084 @@
    "byte_c": 14,
    "sound_bank": 3,
    "voice": "0063",
-   "adjust": true
+   "adjust": true,
+   "group": 0
+  },
+  {
+   "enemy": "sand-rappy",
+   "pspi_name": "SandRappy",
+   "name": "Sand Rappy",
+   "kind": 138,
+   "row": 1138,
+   "type": 140,
+   "pspi": "su_en_sand_rappy",
+   "share": [
+    "su_en_sand_rappy_share"
+   ],
+   "size": 120,
+   "byte_a": 255,
+   "byte_b": 11,
+   "byte_c": 14,
+   "sound_bank": 12,
+   "voice": "019d",
+   "adjust": true,
+   "group": 1
+  },
+  {
+   "enemy": "savage-wolf",
+   "pspi_name": "SavageWolf",
+   "name": "Savage Wolf",
+   "kind": 139,
+   "row": 1139,
+   "type": 141,
+   "pspi": "su_en_savage_wolf",
+   "share": [
+    "su_en_wolf_share"
+   ],
+   "size": 120,
+   "byte_a": 0,
+   "byte_b": 12,
+   "byte_c": 14,
+   "sound_bank": 23,
+   "voice": "0284",
+   "adjust": true,
+   "group": 1
+  },
+  {
+   "enemy": "barbarous-wolf",
+   "pspi_name": "BarbarousWolf",
+   "name": "Barbarous Wolf",
+   "kind": 140,
+   "row": 1140,
+   "type": 142,
+   "pspi": "su_en_barbarous_wolf",
+   "share": [
+    "su_en_wolf_share"
+   ],
+   "size": 130,
+   "byte_a": 0,
+   "byte_b": 13,
+   "byte_c": 14,
+   "sound_bank": 23,
+   "voice": "0284",
+   "adjust": true,
+   "group": 1
+  },
+  {
+   "enemy": "del-biter",
+   "pspi_name": "DelBiter",
+   "name": "Del Biter",
+   "kind": 141,
+   "row": 1141,
+   "type": 143,
+   "pspi": "su_en_del_biter",
+   "share": [],
+   "size": 150,
+   "byte_a": 3,
+   "byte_b": 15,
+   "byte_c": 14,
+   "sound_bank": 18,
+   "voice": "001d",
+   "adjust": true,
+   "group": 3
+  },
+  {
+   "enemy": "nano-dragon",
+   "pspi_name": "NanoDragon",
+   "name": "Nano Dragon",
+   "kind": 142,
+   "row": 1142,
+   "type": 144,
+   "pspi": "su_en_nano_dragon",
+   "share": [],
+   "size": 160,
+   "byte_a": 0,
+   "byte_b": 16,
+   "byte_c": 14,
+   "sound_bank": 41,
+   "voice": "0189",
+   "adjust": true,
+   "group": 2
+  },
+  {
+   "enemy": "chaos-sorcerer",
+   "pspi_name": "ChaosSorcerer",
+   "name": "Chaos Sorcerer",
+   "kind": 143,
+   "row": 1143,
+   "type": 145,
+   "pspi": "su_en_chaos_sorcerer",
+   "share": [],
+   "size": 110,
+   "byte_a": 3,
+   "byte_b": 11,
+   "byte_c": 14,
+   "sound_bank": 44,
+   "voice": "018d",
+   "adjust": true,
+   "group": 3,
+   "parts": [
+    1,
+    2
+   ],
+   "parts_source": "255 of 255 entries of its own missions on the disc"
+  },
+  {
+   "enemy": "ill-gill",
+   "pspi_name": "IllGill",
+   "name": "Ill Gill",
+   "kind": 144,
+   "row": 1144,
+   "type": 146,
+   "pspi": "su_en_ill_gill",
+   "share": [],
+   "size": 130,
+   "byte_a": 3,
+   "byte_b": 13,
+   "byte_c": 14,
+   "sound_bank": 42,
+   "voice": "012b",
+   "adjust": true,
+   "group": 3,
+   "parts": [
+    1
+   ],
+   "parts_source": "278 of 278 entries of its own missions on the disc"
+  },
+  {
+   "enemy": "pal-shark",
+   "pspi_name": "PalShark",
+   "name": "Pal Shark",
+   "kind": 146,
+   "row": 1146,
+   "type": 147,
+   "pspi": "su_en_pal_shark",
+   "share": [
+    "su_en_shark_share"
+   ],
+   "size": 120,
+   "byte_a": 0,
+   "byte_b": 12,
+   "byte_c": 14,
+   "sound_bank": 3,
+   "voice": "0063",
+   "adjust": true,
+   "group": 2
+  },
+  {
+   "enemy": "guil-shark",
+   "pspi_name": "GuilShark",
+   "name": "Guil Shark",
+   "kind": 147,
+   "row": 1147,
+   "type": 148,
+   "pspi": "su_en_guil_shark",
+   "share": [
+    "su_en_shark_share"
+   ],
+   "size": 125,
+   "byte_a": 0,
+   "byte_b": 12,
+   "byte_c": 14,
+   "sound_bank": 3,
+   "voice": "0063",
+   "adjust": true,
+   "group": 5
+  },
+  {
+   "enemy": "poison-lily",
+   "pspi_name": "PoisonLily",
+   "name": "Poison Lily",
+   "kind": 148,
+   "row": 1148,
+   "type": 149,
+   "pspi": "su_en_poison_lily",
+   "share": [
+    "su_en_lily_share"
+   ],
+   "size": 110,
+   "byte_a": 1,
+   "byte_b": 11,
+   "byte_c": 14,
+   "sound_bank": 29,
+   "voice": "011f",
+   "adjust": true,
+   "group": 1
+  },
+  {
+   "enemy": "nar-lily",
+   "pspi_name": "NarLily",
+   "name": "Nar Lily",
+   "kind": 149,
+   "row": 1149,
+   "type": 150,
+   "pspi": "su_en_nar_lily",
+   "share": [
+    "su_en_lily_share"
+   ],
+   "size": 110,
+   "byte_a": 1,
+   "byte_b": 11,
+   "byte_c": 14,
+   "sound_bank": 29,
+   "voice": "011f",
+   "adjust": true,
+   "group": 4
+  },
+  {
+   "enemy": "sinow-beat",
+   "pspi_name": "SinowBeat",
+   "name": "Sinow Beat",
+   "kind": 150,
+   "row": 1150,
+   "type": 151,
+   "pspi": "su_en_sinow_beat",
+   "share": [
+    "su_en_sinow_share"
+   ],
+   "size": 125,
+   "byte_a": 2,
+   "byte_b": 12,
+   "byte_c": 14,
+   "sound_bank": 3,
+   "voice": "0063",
+   "adjust": true,
+   "group": 1
+  },
+  {
+   "enemy": "sinow-gold",
+   "pspi_name": "SinowGold",
+   "name": "Sinow Gold",
+   "kind": 151,
+   "row": 1151,
+   "type": 152,
+   "pspi": "su_en_sinow_gold",
+   "share": [
+    "su_en_sinow_share"
+   ],
+   "size": 125,
+   "byte_a": 2,
+   "byte_b": 12,
+   "byte_c": 14,
+   "sound_bank": 3,
+   "voice": "0063",
+   "adjust": true,
+   "group": 5
+  },
+  {
+   "enemy": "astark",
+   "pspi_name": "Astark",
+   "name": "Astark",
+   "kind": 152,
+   "row": 1152,
+   "type": 153,
+   "pspi": "su_en_astark",
+   "share": [],
+   "size": 130,
+   "byte_a": 0,
+   "byte_b": 13,
+   "byte_c": 14,
+   "sound_bank": 32,
+   "voice": "001b",
+   "adjust": true,
+   "group": 1
+  },
+  {
+   "enemy": "dark-belra",
+   "pspi_name": "DarkBelra",
+   "name": "Dark Belra",
+   "kind": 153,
+   "row": 1153,
+   "type": 154,
+   "pspi": "su_en_dark_belra",
+   "share": [
+    "su_en_belra_share"
+   ],
+   "size": 120,
+   "byte_a": 3,
+   "byte_b": 12,
+   "byte_c": 14,
+   "sound_bank": 31,
+   "voice": "0188",
+   "adjust": true,
+   "group": 3
+  },
+  {
+   "enemy": "medusa",
+   "pspi_name": "Medusa",
+   "name": "Jellis",
+   "kind": 154,
+   "row": 1154,
+   "type": 155,
+   "pspi": "su_en_medusa",
+   "share": [],
+   "size": 150,
+   "byte_a": 0,
+   "byte_b": 15,
+   "byte_c": 14,
+   "sound_bank": 12,
+   "voice": "019d",
+   "adjust": true,
+   "group": 3
+  },
+  {
+   "enemy": "motwob-medusa",
+   "pspi_name": "MotwobMedusa",
+   "name": "Dago Gujeri",
+   "kind": 155,
+   "row": 1155,
+   "type": 156,
+   "pspi": "su_en_motwob_medusa",
+   "share": [],
+   "size": 160,
+   "byte_a": 0,
+   "byte_b": 16,
+   "byte_c": 14,
+   "sound_bank": 12,
+   "voice": "019d",
+   "adjust": true,
+   "group": 4
+  },
+  {
+   "enemy": "seed-medusa",
+   "pspi_name": "SeedMedusa",
+   "name": "Zoldillan",
+   "kind": 156,
+   "row": 1156,
+   "type": 157,
+   "pspi": "su_en_seed_medusa",
+   "share": [],
+   "size": 130,
+   "byte_a": 3,
+   "byte_b": 13,
+   "byte_c": 14,
+   "sound_bank": 12,
+   "voice": "019d",
+   "adjust": true,
+   "group": 4
+  },
+  {
+   "enemy": "ooze",
+   "pspi_name": "Ooze",
+   "name": "Lu Daggo",
+   "kind": 157,
+   "row": 1157,
+   "type": 158,
+   "pspi": "su_en_ooze",
+   "share": [],
+   "size": 150,
+   "byte_a": 0,
+   "byte_b": 15,
+   "byte_c": 14,
+   "sound_bank": 25,
+   "voice": "018a",
+   "adjust": true,
+   "group": 2
+  },
+  {
+   "enemy": "green-ooze",
+   "pspi_name": "GreenOoze",
+   "name": "Warums",
+   "kind": 158,
+   "row": 1158,
+   "type": 159,
+   "pspi": "su_en_green_ooze",
+   "share": [],
+   "size": 60,
+   "byte_a": 0,
+   "byte_b": 6,
+   "byte_c": 14,
+   "sound_bank": 12,
+   "voice": "019d",
+   "adjust": true,
+   "group": 4
+  },
+  {
+   "enemy": "yellow-ooze",
+   "pspi_name": "YellowOoze",
+   "name": "Murnuha",
+   "kind": 159,
+   "row": 1159,
+   "type": 160,
+   "pspi": "su_en_yellow_ooze",
+   "share": [],
+   "size": 110,
+   "byte_a": 0,
+   "byte_b": 11,
+   "byte_c": 14,
+   "sound_bank": 24,
+   "voice": "01f3",
+   "adjust": true,
+   "group": 2
+  },
+  {
+   "enemy": "relics-ooze",
+   "pspi_name": "RelicsOoze",
+   "name": "Valgatas",
+   "kind": 160,
+   "row": 1160,
+   "type": 161,
+   "pspi": "su_en_relics_ooze",
+   "share": [],
+   "size": 130,
+   "byte_a": 3,
+   "byte_b": 13,
+   "byte_c": 14,
+   "sound_bank": 12,
+   "voice": "019d",
+   "adjust": true,
+   "group": 1
+  },
+  {
+   "enemy": "seed-ooze",
+   "pspi_name": "SeedOoze",
+   "name": "Jedin",
+   "kind": 161,
+   "row": 1161,
+   "type": 162,
+   "pspi": "su_en_seed_ooze",
+   "share": [],
+   "size": 80,
+   "byte_a": 3,
+   "byte_b": 10,
+   "byte_c": 14,
+   "sound_bank": 12,
+   "voice": "019d",
+   "adjust": true,
+   "group": 2,
+   "parts": [
+    1
+   ],
+   "parts_source": "101 of 166 entries of its own missions on the disc"
+  },
+  {
+   "enemy": "motwob-hydra",
+   "pspi_name": "MotwobHydra",
+   "name": "Mog Boggo",
+   "kind": 162,
+   "row": 1162,
+   "type": 163,
+   "pspi": "su_en_motwob_hydra",
+   "share": [],
+   "size": 130,
+   "byte_a": 0,
+   "byte_b": 13,
+   "byte_c": 14,
+   "sound_bank": 31,
+   "voice": "0188",
+   "adjust": true,
+   "group": 1
+  },
+  {
+   "enemy": "newdayz-hydra",
+   "pspi_name": "NewdayzHydra",
+   "name": "Dakamazuri",
+   "kind": 163,
+   "row": 1163,
+   "type": 164,
+   "pspi": "su_en_newdayz_hydra",
+   "share": [],
+   "size": 140,
+   "byte_a": 0,
+   "byte_b": 14,
+   "byte_c": 14,
+   "sound_bank": 31,
+   "voice": "0188",
+   "adjust": true,
+   "group": 4,
+   "parts": [
+    1
+   ],
+   "parts_source": "23 of 42 entries of its own missions on the disc"
+  },
+  {
+   "enemy": "shield-rhino",
+   "pspi_name": "ShieldRhino",
+   "name": "Bagu Degga",
+   "kind": 165,
+   "row": 1165,
+   "type": 166,
+   "pspi": "su_en_shield_rhino",
+   "share": [],
+   "size": 180,
+   "byte_a": 0,
+   "byte_b": 15,
+   "byte_c": 14,
+   "sound_bank": 31,
+   "voice": "0188",
+   "adjust": true,
+   "group": 2
+  },
+  {
+   "enemy": "heat-rhino",
+   "pspi_name": "HeatRhino",
+   "name": "Danoamaz",
+   "kind": 166,
+   "row": 1166,
+   "type": 167,
+   "pspi": "su_en_heat_rhino",
+   "share": [],
+   "size": 140,
+   "byte_a": 0,
+   "byte_b": 14,
+   "byte_c": 14,
+   "sound_bank": 31,
+   "voice": "0188",
+   "adjust": true,
+   "group": 2
+  },
+  {
+   "enemy": "seed-rhino",
+   "pspi_name": "SeedRhino",
+   "name": "Borgadillan",
+   "kind": 167,
+   "row": 1167,
+   "type": 168,
+   "pspi": "su_en_seed_rhino",
+   "share": [],
+   "size": 120,
+   "byte_a": 3,
+   "byte_b": 12,
+   "byte_c": 14,
+   "sound_bank": 31,
+   "voice": "0188",
+   "adjust": true,
+   "group": 5
+  },
+  {
+   "enemy": "giant-bee",
+   "pspi_name": "GiantBee",
+   "name": "Stingy",
+   "kind": 168,
+   "row": 1168,
+   "type": 169,
+   "pspi": "su_en_giant_bee",
+   "share": [
+    "su_en_fly_share"
+   ],
+   "size": 130,
+   "byte_a": 0,
+   "byte_b": 13,
+   "byte_c": 14,
+   "sound_bank": 14,
+   "voice": "0139",
+   "adjust": true,
+   "group": 1
+  },
+  {
+   "enemy": "speed-fly-zero",
+   "pspi_name": "SpeedFlyZero",
+   "name": "Flabbit B1",
+   "kind": 169,
+   "row": 1169,
+   "type": 170,
+   "pspi": "su_en_speed_fly_zero",
+   "share": [
+    "su_en_fly_share"
+   ],
+   "size": 100,
+   "byte_a": 2,
+   "byte_b": 10,
+   "byte_c": 14,
+   "sound_bank": 14,
+   "voice": "0139",
+   "adjust": true,
+   "group": 1,
+   "parts": [
+    2
+   ],
+   "parts_source": "355 of 375 entries of its own missions on the disc"
+  },
+  {
+   "enemy": "speed-fly",
+   "pspi_name": "SpeedFly",
+   "name": "Grabbit S7",
+   "kind": 170,
+   "row": 1170,
+   "type": 171,
+   "pspi": "su_en_speed_fly",
+   "share": [
+    "su_en_fly_share"
+   ],
+   "size": 160,
+   "byte_a": 2,
+   "byte_b": 16,
+   "byte_c": 14,
+   "sound_bank": 14,
+   "voice": "0139",
+   "adjust": true,
+   "group": 4
+  },
+  {
+   "enemy": "bee-flapper",
+   "pspi_name": "BeeFlapper",
+   "name": "Bunari type-Koh3",
+   "kind": 171,
+   "row": 1171,
+   "type": 172,
+   "pspi": "su_en_bee_flapper",
+   "share": [
+    "su_en_fly_share"
+   ],
+   "size": 150,
+   "byte_a": 2,
+   "byte_b": 15,
+   "byte_c": 14,
+   "sound_bank": 14,
+   "voice": "0139",
+   "adjust": true,
+   "group": 1,
+   "parts": [
+    1,
+    3
+   ],
+   "parts_source": "218 of 236 entries of its own missions on the disc"
+  },
+  {
+   "enemy": "relics-fly",
+   "pspi_name": "RelicsFly",
+   "name": "Tavaras",
+   "kind": 172,
+   "row": 1172,
+   "type": 173,
+   "pspi": "su_en_relics_fly",
+   "share": [
+    "su_en_fly_share"
+   ],
+   "size": 140,
+   "byte_a": 3,
+   "byte_b": 14,
+   "byte_c": 14,
+   "sound_bank": 12,
+   "voice": "019d",
+   "adjust": true,
+   "group": 1
+  },
+  {
+   "enemy": "dragon-fly",
+   "pspi_name": "DragonFly",
+   "name": "Begga",
+   "kind": 173,
+   "row": 1173,
+   "type": 174,
+   "pspi": "su_en_dragon_fly",
+   "share": [
+    "su_en_fly_share"
+   ],
+   "size": 220,
+   "byte_a": 0,
+   "byte_b": 22,
+   "byte_c": 14,
+   "sound_bank": 12,
+   "voice": "019d",
+   "adjust": true,
+   "group": 2
+  },
+  {
+   "enemy": "relics-svaltus",
+   "pspi_name": "RelicsSvaltus",
+   "name": "Svaltia",
+   "kind": 174,
+   "row": 1174,
+   "type": 175,
+   "pspi": "su_en_relics_svaltus",
+   "share": [],
+   "size": 110,
+   "byte_a": 3,
+   "byte_b": 11,
+   "byte_c": 14,
+   "sound_bank": 31,
+   "voice": "0188",
+   "adjust": true,
+   "group": 1,
+   "parts": [
+    1
+   ],
+   "parts_source": "303 of 303 entries of its own missions on the disc"
+  },
+  {
+   "enemy": "lion",
+   "pspi_name": "Lion",
+   "name": "Gorangaran",
+   "kind": 186,
+   "row": 1186,
+   "type": 179,
+   "pspi": "su_en_lion",
+   "share": [
+    "su_en_lion_share"
+   ],
+   "size": 180,
+   "byte_a": 0,
+   "byte_b": 13,
+   "byte_c": 14,
+   "sound_bank": 18,
+   "voice": "001d",
+   "adjust": true,
+   "group": 4
+  },
+  {
+   "enemy": "komainu",
+   "pspi_name": "Komainu",
+   "name": "Gonan",
+   "kind": 187,
+   "row": 1187,
+   "type": 180,
+   "pspi": "su_en_komainu",
+   "share": [
+    "su_en_lion_share"
+   ],
+   "size": 115,
+   "byte_a": 0,
+   "byte_b": 11,
+   "byte_c": 14,
+   "sound_bank": 31,
+   "voice": "0188",
+   "adjust": true,
+   "group": 4
+  },
+  {
+   "enemy": "chaos-bringer",
+   "pspi_name": "ChaosBringer",
+   "name": "Chaos Bringer",
+   "kind": 188,
+   "row": 1188,
+   "type": 181,
+   "pspi": "su_en_chaos_bringer",
+   "share": [
+    "su_en_chaos_bringer_motion",
+    "su_en_chaos_bringer_effect"
+   ],
+   "size": 135,
+   "byte_a": 3,
+   "byte_b": 10,
+   "byte_c": 14,
+   "sound_bank": 44,
+   "voice": "018d",
+   "adjust": true,
+   "group": 3
+  },
+  {
+   "enemy": "gyaranzo",
+   "pspi_name": "Gyaranzo",
+   "name": "Gyaranzo",
+   "kind": 189,
+   "row": 1189,
+   "type": 182,
+   "pspi": "su_en_gyaranzo",
+   "share": [
+    "su_en_gyaranzo_share"
+   ],
+   "size": 180,
+   "byte_a": 2,
+   "byte_b": 15,
+   "byte_c": 14,
+   "sound_bank": 12,
+   "voice": "019d",
+   "adjust": true,
+   "group": 3,
+   "parts": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "parts_source": "70 of 70 entries of its own missions on the disc"
+  },
+  {
+   "enemy": "finjer-r",
+   "pspi_name": "FinjerR",
+   "name": "Finjer R",
+   "kind": 191,
+   "row": 1191,
+   "type": 184,
+   "pspi": "su_en_finjer_r",
+   "share": [
+    "su_en_finjer_share"
+   ],
+   "size": 140,
+   "byte_a": 2,
+   "byte_b": 14,
+   "byte_c": 14,
+   "sound_bank": 12,
+   "voice": "019d",
+   "adjust": true,
+   "group": 4
+  },
+  {
+   "enemy": "finjer-g",
+   "pspi_name": "FinjerG",
+   "name": "Finjer G",
+   "kind": 192,
+   "row": 1192,
+   "type": 185,
+   "pspi": "su_en_finjer_g",
+   "share": [
+    "su_en_finjer_share"
+   ],
+   "size": 140,
+   "byte_a": 2,
+   "byte_b": 14,
+   "byte_c": 14,
+   "sound_bank": 12,
+   "voice": "019d",
+   "adjust": true,
+   "group": 4
+  },
+  {
+   "enemy": "finjer-b",
+   "pspi_name": "FinjerB",
+   "name": "Finjer B",
+   "kind": 193,
+   "row": 1193,
+   "type": 186,
+   "pspi": "su_en_finjer_b",
+   "share": [
+    "su_en_finjer_share"
+   ],
+   "size": 140,
+   "byte_a": 2,
+   "byte_b": 14,
+   "byte_c": 14,
+   "sound_bank": 12,
+   "voice": "019d",
+   "adjust": true,
+   "group": 2
+  },
+  {
+   "enemy": "melon-tortoise",
+   "pspi_name": "MelonTortoise",
+   "name": "Koko Merodda",
+   "kind": 194,
+   "row": 1194,
+   "type": 187,
+   "pspi": "su_en_melon_tortoise",
+   "share": [],
+   "size": 210,
+   "byte_a": 0,
+   "byte_b": 21,
+   "byte_c": 14,
+   "sound_bank": 38,
+   "voice": "0190",
+   "adjust": true,
+   "group": 2
+  },
+  {
+   "enemy": "stateria-fighter",
+   "pspi_name": "StateriaFighter",
+   "name": "Ivaras",
+   "kind": 195,
+   "row": 1195,
+   "type": 188,
+   "pspi": "su_en_stateria_fighter",
+   "share": [],
+   "size": 170,
+   "byte_a": 3,
+   "byte_b": 13,
+   "byte_c": 14,
+   "sound_bank": 44,
+   "voice": "018d",
+   "adjust": true,
+   "group": 3,
+   "parts": [
+    1
+   ],
+   "parts_source": "110 of 110 entries of its own missions on the disc"
+  },
+  {
+   "enemy": "stateria-beast",
+   "pspi_name": "StateriaBeast",
+   "name": "Varialan",
+   "kind": 196,
+   "row": 1196,
+   "type": 189,
+   "pspi": "su_en_stateria_beast",
+   "share": [],
+   "size": 170,
+   "byte_a": 3,
+   "byte_b": 13,
+   "byte_c": 14,
+   "sound_bank": 41,
+   "voice": "0189",
+   "adjust": true,
+   "group": 3
+  },
+  {
+   "enemy": "marmadillo",
+   "pspi_name": "Marmadillo",
+   "name": "Bora Vrima",
+   "kind": 199,
+   "row": 1199,
+   "type": 192,
+   "pspi": "su_en_marmadillo",
+   "share": [],
+   "size": 150,
+   "byte_a": 0,
+   "byte_b": 12,
+   "byte_c": 14,
+   "sound_bank": 38,
+   "voice": "0190",
+   "adjust": true,
+   "group": 4
+  },
+  {
+   "enemy": "fire-lily",
+   "pspi_name": "FireLily",
+   "name": "Flamblume",
+   "kind": 200,
+   "row": 1200,
+   "type": 193,
+   "pspi": "su_en_fire_lily",
+   "share": [
+    "su_en_lily_share"
+   ],
+   "size": 150,
+   "byte_a": 1,
+   "byte_b": 12,
+   "byte_c": 14,
+   "sound_bank": 29,
+   "voice": "011f",
+   "adjust": true,
+   "group": 4
+  },
+  {
+   "enemy": "summer-rappy",
+   "pspi_name": "SummerRappy",
+   "name": "Rappy Rizona",
+   "kind": 205,
+   "row": 1205,
+   "type": 194,
+   "pspi": "su_en_summer_rappy",
+   "share": [
+    "su_en_sand_rappy_share"
+   ],
+   "size": 120,
+   "byte_a": 255,
+   "byte_b": 11,
+   "byte_c": 14,
+   "sound_bank": 31,
+   "voice": "0188",
+   "adjust": true,
+   "group": 2
+  },
+  {
+   "enemy": "newdayz-shark",
+   "pspi_name": "NewdayzShark",
+   "name": "Zelumon",
+   "kind": 207,
+   "row": 1207,
+   "type": 196,
+   "pspi": "su_en_newdayz_shark",
+   "share": [
+    "su_en_shark_share"
+   ],
+   "size": 125,
+   "byte_a": 0,
+   "byte_b": 12,
+   "byte_c": 14,
+   "sound_bank": 3,
+   "voice": "0063",
+   "adjust": true,
+   "group": 2
+  },
+  {
+   "enemy": "light-bringer",
+   "pspi_name": "LightBringer",
+   "name": "Brigantia",
+   "kind": 208,
+   "row": 1208,
+   "type": 197,
+   "pspi": "su_en_light_bringer",
+   "share": [
+    "su_en_chaos_bringer_effect"
+   ],
+   "size": 115,
+   "byte_a": 3,
+   "byte_b": 10,
+   "byte_c": 14,
+   "sound_bank": 44,
+   "voice": "018d",
+   "adjust": true,
+   "group": 3
+  },
+  {
+   "enemy": "indi-belra",
+   "pspi_name": "IndiBelra",
+   "name": "Indi Belra",
+   "kind": 209,
+   "row": 1209,
+   "type": 198,
+   "pspi": "su_en_indi_belra",
+   "share": [
+    "su_en_belra_share"
+   ],
+   "size": 115,
+   "byte_a": 3,
+   "byte_b": 10,
+   "byte_c": 14,
+   "sound_bank": 31,
+   "voice": "0188",
+   "adjust": true,
+   "group": 3
+  },
+  {
+   "enemy": "mil-lily",
+   "pspi_name": "MilLily",
+   "name": "Mil Lily",
+   "kind": 210,
+   "row": 1210,
+   "type": 199,
+   "pspi": "su_en_mil_lily",
+   "share": [
+    "su_en_lily_share"
+   ],
+   "size": 130,
+   "byte_a": 1,
+   "byte_b": 11,
+   "byte_c": 14,
+   "sound_bank": 12,
+   "voice": "019d",
+   "adjust": true,
+   "group": 3
+  },
+  {
+   "enemy": "ob-lily",
+   "pspi_name": "ObLily",
+   "name": "Ob Lily",
+   "kind": 211,
+   "row": 1211,
+   "type": 200,
+   "pspi": "su_en_ob_lily",
+   "share": [
+    "su_en_lily_share"
+   ],
+   "size": 130,
+   "byte_a": 1,
+   "byte_b": 11,
+   "byte_c": 14,
+   "sound_bank": 12,
+   "voice": "019d",
+   "adjust": true,
+   "group": 3
+  },
+  {
+   "enemy": "ice-lily",
+   "pspi_name": "IceLily",
+   "name": "Gol Lily",
+   "kind": 212,
+   "row": 1212,
+   "type": 201,
+   "pspi": "su_en_ice_lily",
+   "share": [
+    "su_en_lily_share"
+   ],
+   "size": 150,
+   "byte_a": 0,
+   "byte_b": 12,
+   "byte_c": 14,
+   "sound_bank": 12,
+   "voice": "019d",
+   "adjust": true,
+   "group": 2
   }
  ]
 }

@@ -172,6 +172,24 @@
    "back": "leave",
    "purpose": "The type-change menu of type-clerk-dagora-guardians (a copy of type-main)",
    "source": "request 2026-12-21 (the full conversion's branch type clerks)"
+  },
+  {
+   "id": "type-main-clad-6",
+   "npc": "type-clerk-clad-6",
+   "question": "What would you like?",
+   "choices": [
+    [
+     "Change type",
+     "type-window"
+    ],
+    [
+     "Leave",
+     "leave"
+    ]
+   ],
+   "back": "leave",
+   "purpose": "The type-change menu of type-clerk-clad-6 (a copy of type-main): the window lists Braver, or for a Braver their earlier type",
+   "source": "request 2026-12-26"
   }
  ]
 }

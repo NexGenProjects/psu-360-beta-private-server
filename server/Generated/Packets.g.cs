@@ -1336,6 +1336,25 @@ namespace PsuServer.Generated
         public const int HitSize = 104;
     }
 
+    /// <summary>status-set (0E09 S2C, static). Client handler 821719E0. One character's or creature's status as it is now: flags, ailment word (ailments.json bits) and health, +0x3C two bytes. The game puts them in place of what it had (82170CB0) and shows them, with no reaction (vtable +0x4C is empty). The server sends it for whoever has an ailment, once a second and to a player who comes in (added 2026-12-26).</summary>
+    public static class StatusSet
+    {
+        public const byte Category = 0x0E, Sub = 0x09, Channel = 3;
+        public const int Size = 64;
+        public static byte[] Build(ushort lid, uint destGid, uint who, uint flags, uint ailments, uint hp)
+        {
+            var p = W.New(Size, Category, Sub, Channel);
+            W.U16(p, 0x8, (ushort)(lid));
+            W.U32Be(p, 0x1C, (uint)(0x11300));
+            W.U32(p, 0x20, (uint)(destGid));
+            W.U32(p, 0x2C, (uint)(who));
+            W.U32(p, 0x30, (uint)(flags));
+            W.U32(p, 0x34, (uint)(ailments));
+            W.U32(p, 0x38, (uint)(hp));
+            return p;
+        }
+    }
+
     /// <summary>bag (0A0A S2C, static). Client handler 82213168. The whole inventory. +0 item count (60 at most), +1 skill count (36 at most), +0xC the item palette, +0x24 skills, +0x144 60 items of 0x24 bytes {+0 equipped, +1 palette rows, +4 id, +8 the four code bytes as they are, +0xC count as a u32 (822057E0)}, +0x9B4 60 item details of 0x48 bytes (name, +0x2F type). Equipping asks the server first: see 0105. The game blanks the ids it gets here: 0A06 gives them, after the zone has loaded</summary>
     public static class Bag
     {

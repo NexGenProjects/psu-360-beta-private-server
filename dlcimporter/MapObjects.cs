@@ -33,9 +33,10 @@ namespace NpcViewer
                         string own = Path.Combine(data, dlc, m.Key.StartsWith(dlc + "/") ? m.Key.Substring(dlc.Length + 1) : m.Key).Replace('/', Path.DirectorySeparatorChar);
                         if (!File.Exists(own)) throw new Exception("its converted file " + m.Key + " is gone");
                         var plain = File.ReadAllBytes(own);
-                        if (new FileInfo(m.Path).Length != plain.Length || !File.ReadAllBytes(m.Path).SequenceEqual(plain)) { there++; continue; }
+                        var now = File.ReadAllBytes(m.Path);      // the converted map as it is, or as MapInstall leaves it (its particle files' cells set right): still without its objects
+                        if (!now.SequenceEqual(plain) && !now.SequenceEqual(Roll.RightCells(data, plain))) { there++; continue; }
                         var all = Roll.Merge(plain, pack, "", new List<string>(), new Dictionary<uint, uint>(), 0, null, out string what);
-                        if (!dry) { File.WriteAllBytes(m.Path + ".new", all); File.Delete(m.Path); File.Move(m.Path + ".new", m.Path); }
+                        if (!dry) { File.WriteAllBytes(m.Path + ".new", all); File.Delete(m.Path); File.Move(m.Path + ".new", m.Path); Roll.CellsOf(data, m.Path); }
                         made++; bytes += all.Length;
                     }
                     catch (Exception x) { not.Add(name + ": " + x.Message); }

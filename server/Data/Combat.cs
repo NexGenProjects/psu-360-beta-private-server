@@ -17,8 +17,8 @@ namespace PsuServer.Data
         const string EnemySheet = "enemies", RuleSheet = "damage_rules", ConsumableSheet = "consumables";
         const int RollMax = 101, Percent = 100;
 
-        public sealed class Stats { public int Atp, Ata, Dfp, Evp, Luck, DamagePercent = Percent, Element, ElementPercent; }      // DamagePercent: an enemy's mission rank (creator 2026-11-13); a player's is 100. Element: the byte of sheets/elements.json, 0 none
-        public sealed class Outcome { public bool Missed, Critical; public int Damage, Healed; }
+        public sealed class Stats { public int Atp, Ata, Dfp, Evp, Luck, DamagePercent = Percent, Element, ElementPercent, Tp, Mst, Sta; }      // DamagePercent: an enemy's mission rank (creator 2026-11-13); a player's is 100. Element: the byte of sheets/elements.json, 0 none
+        public sealed class Outcome { public bool Missed, Critical; public int Damage, Healed; public uint Reaction, Ailments; public int AilLevel, AilLuck; public bool AilAlways, StandsUp; public uint Raises, Shows; }      // Reaction: what a creature's blow does to a player (EnemyHits); Ailments: what it may give (Ailments)
 
         /// <summary>What one instance plays with: taken when it's made.</summary>
         public sealed class Copy
@@ -41,8 +41,11 @@ namespace PsuServer.Data
                         Ata = Int(r, "ata"), Evp = Int(r, "evp"), Luck = Int(r, "luck"), Exp = Int(r, "exp"), AtpLow = Convert.ToSingle(r["atp_low"], CultureInfo.InvariantCulture),
                         HpRate = e.HpRate, AtpRate = e.AtpRate, DfpRate = e.DfpRate, AtaRate = e.AtaRate, EvpRate = e.EvpRate, LuckRate = e.LuckRate, ExpRate = e.ExpRate };
                 }).ToList();
-                copy.Consumables = Rows(ConsumableSheet).Select(r => new Zones.Consumable { Code = uint.Parse((string)r["item"], NumberStyles.HexNumber), Name = (string)r["name"],
-                    Heal = Int(r, "heal"), Percent = (bool)r["percent"], Revive = (bool)r["revive"] }).ToList();
+                var eaten = Rows(ConsumableSheet).ToList();
+                if (eaten.All(r => r.ContainsKey("heals_hp")))      // a host's sheet from before 2026-12-26 lacks most items and what they do: the built-in one then
+                copy.Consumables = eaten.Select(r => new Zones.Consumable { Code = uint.Parse((string)r["item"], NumberStyles.HexNumber), Name = (string)r["name"],
+                    Heal = Int(r, "heal"), Percent = (bool)r["percent"], Revive = (bool)r["revive"], HealsHp = (bool)r["heals_hp"], Near = (bool)r["near"], Cures = (bool)r["cures"],
+                    Ailment = uint.Parse((string)r["ailment"], NumberStyles.HexNumber), Level = Int(r, "level") }).ToList();
                 foreach (var r in Rows(RuleSheet)) copy.Rules[(string)r["id"]] = Convert.ToDouble(r["value"], CultureInfo.InvariantCulture);
             }
             catch (Exception e) { Log.Warn("combat sheets unreadable, using the built-in ones: " + e.Message); }
@@ -104,6 +107,53 @@ namespace PsuServer.Data
             if (critical) raw *= c.Rule("crit_multiplier");
             return new Outcome { Critical = critical, Damage = (int)raw };
         }
+
+        /// <summary>
+        /// A creature's attack on a player by its own row (EnemyHits, added 2026-12-26), or null when it has none: then it is an ordinary Hit. number: the attack's, from the
+        /// hit; type and level: the creature's own; from and direction: where it came from. The rank's damage percent stays ours.
+        /// </summary>
+        public static Outcome EnemyHit(Copy c, Zones.Enemy e, int type, int level, uint number, Stats a, Stats t, uint direction, bool helpless, Random dice)
+        {
+            if (c.Rule("sega_enemy_hits") == 0) return null;
+            uint flags, ailments;
+            int level2, attack, accuracy = a.Ata, element = a.Element;
+            double roll = e.Atp > 0 ? a.Atp / (double)e.Atp : 0;      // the same throw of the dice for its TP as for its ATP (823AD088)
+            float tpRate;
+            Zones.EnemyTpRates.TryGetValue(type, out tpRate);
+            int tpLevel = Math.Max(1, level), known = Zones.EnemyTp.Length;
+            double tpBase = tpLevel <= known ? Zones.EnemyTp[tpLevel - 1] : (double)Zones.EnemyTp[known - 1] * AtpAt(tpLevel) / Math.Max(1, AtpAt(known));      // past Sega's 200 levels it grows as the ATP does
+            int tp = (int)(tpBase * e.AtpRate * tpRate * roll);
+            if (EnemyHits.IsTechnic(number))
+            {
+                int[][] technic;
+                if (!Zones.EnemyTechnics.TryGetValue(EnemyHits.TechnicOf(number), out technic)) return null;
+                int lv = EnemyHits.TechnicLevel(number), tier = Math.Min(lv / 10, technic.Length - 2);
+                var row = technic[tier + 1];
+                flags = (uint)row[0]; ailments = (uint)row[1]; level2 = row[2];
+                attack = (int)((float)(tp * EnemyHits.Percent(row[3], row[4], lv, tier)) * 0.01f);
+                element = Zones.ElementBytes[technic[0][0]];
+            }
+            else
+            {
+                EnemyHits.Row[] rows;
+                if (!Zones.EnemyAttacks.TryGetValue(type, out rows) || number >= rows.Length) return null;
+                var row = rows[number];
+                flags = row.Flags; ailments = row.Ailments; level2 = row.Level;
+                attack = (flags & EnemyHits.KindMask) == EnemyHits.Technic ? (int)(row.Tp * tp) : (int)(row.Atp * a.Atp);
+                accuracy = (int)(row.Ata * a.Ata);
+            }
+            float factor = (float)ElementFactor(new Stats { Element = element, ElementPercent = a.ElementPercent }, t);
+            var blow = EnemyHits.Strike(flags, attack, accuracy, a.Luck, factor, (flags & EnemyHits.KindMask) == EnemyHits.Technic ? t.Mst : t.Dfp, t.Evp, t.Luck, direction, helpless, a.DamagePercent, dice.Next);
+            var hit = new Outcome { Missed = blow.Missed, Critical = blow.Critical, Damage = blow.Damage, Reaction = blow.Status };
+            // the ailment goes with a blow that hurt, or with one made for nothing else (823AB818)
+            if (c.Rule("ailments_from_enemies") != 0 && (flags & EnemyHits.AilingMask) == EnemyHits.AilingMask && (flags & EnemyHits.Heals) == 0 && ((flags & EnemyHits.Hits) == EnemyHits.Hits ? blow.Damage > 0 : true))
+            {
+                hit.Ailments = ailments; hit.AilLevel = level2; hit.AilLuck = a.Luck; hit.AilAlways = (flags & EnemyHits.AilingAlways) != 0;
+            }
+            return hit;
+        }
+
+        static int AtpAt(int level) { var row = Zones.EnemyLevels.FirstOrDefault(r => r.Level == level); return row == null ? 0 : row.Atp; }
 
         /// <summary>What an item gives back to a player, the game's own numbers. A downed player only gets up from an item that revives.</summary>
         public static int Healed(Copy c, uint code, int hp, int max)

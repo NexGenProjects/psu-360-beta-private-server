@@ -3734,6 +3734,254 @@
         232
       ],
       "race_rate": 100
+    },
+    {
+      "id": "human-male-braver",
+      "race": 0,
+      "sex": 0,
+      "job": 15,
+      "variant": 0,
+      "hp": 88,
+      "stats": [
+        31,
+        7,
+        10,
+        13,
+        20,
+        100,
+        42,
+        8
+      ],
+      "source": "PlyLevelParamData.ynr level 1 x class level 1 of class_levels.json (job 15), worked out as 823DE670 does; the server takes class_levels' row at every type level (BagFile.NumbersOf). The rates: tools/new_class.py. Added 2026-12-26",
+      "hp_rate": 79,
+      "stat_rates": [
+        91,
+        88,
+        53,
+        67,
+        100,
+        100,
+        120,
+        97
+      ],
+      "race_rate": 100
+    },
+    {
+      "id": "human-female-braver",
+      "race": 0,
+      "sex": 1,
+      "job": 15,
+      "variant": 0,
+      "hp": 88,
+      "stats": [
+        31,
+        7,
+        10,
+        13,
+        20,
+        100,
+        42,
+        8
+      ],
+      "source": "PlyLevelParamData.ynr level 1 x class level 1 of class_levels.json (job 15), worked out as 823DE670 does; the server takes class_levels' row at every type level (BagFile.NumbersOf). The rates: tools/new_class.py. Added 2026-12-26",
+      "hp_rate": 79,
+      "stat_rates": [
+        91,
+        88,
+        53,
+        67,
+        100,
+        100,
+        120,
+        97
+      ],
+      "race_rate": 100
+    },
+    {
+      "id": "newman-male-braver",
+      "race": 1,
+      "sex": 0,
+      "job": 15,
+      "variant": 1,
+      "hp": 73,
+      "stats": [
+        27,
+        5,
+        10,
+        12,
+        19,
+        95,
+        59,
+        12
+      ],
+      "source": "PlyLevelParamData.ynr level 1 x class level 1 of class_levels.json (job 15), worked out as 823DE670 does; the server takes class_levels' row at every type level (BagFile.NumbersOf). The rates: tools/new_class.py. Added 2026-12-26",
+      "hp_rate": 79,
+      "stat_rates": [
+        91,
+        88,
+        53,
+        67,
+        100,
+        100,
+        120,
+        97
+      ],
+      "race_rate": 95
+    },
+    {
+      "id": "newman-female-braver",
+      "race": 1,
+      "sex": 1,
+      "job": 15,
+      "variant": 1,
+      "hp": 73,
+      "stats": [
+        27,
+        5,
+        10,
+        12,
+        19,
+        95,
+        59,
+        12
+      ],
+      "source": "PlyLevelParamData.ynr level 1 x class level 1 of class_levels.json (job 15), worked out as 823DE670 does; the server takes class_levels' row at every type level (BagFile.NumbersOf). The rates: tools/new_class.py. Added 2026-12-26",
+      "hp_rate": 79,
+      "stat_rates": [
+        91,
+        88,
+        53,
+        67,
+        100,
+        100,
+        120,
+        97
+      ],
+      "race_rate": 95
+    },
+    {
+      "id": "cast-male-braver",
+      "race": 2,
+      "sex": 0,
+      "job": 15,
+      "variant": 0,
+      "hp": 105,
+      "stats": [
+        34,
+        7,
+        15,
+        16,
+        20,
+        100,
+        8,
+        2
+      ],
+      "source": "PlyLevelParamData.ynr level 1 x class level 1 of class_levels.json (job 15), worked out as 823DE670 does; the server takes class_levels' row at every type level (BagFile.NumbersOf). The rates: tools/new_class.py. Added 2026-12-26",
+      "hp_rate": 79,
+      "stat_rates": [
+        91,
+        88,
+        53,
+        67,
+        100,
+        100,
+        120,
+        97
+      ],
+      "race_rate": 100
+    },
+    {
+      "id": "cast-female-braver",
+      "race": 2,
+      "sex": 1,
+      "job": 15,
+      "variant": 0,
+      "hp": 105,
+      "stats": [
+        34,
+        7,
+        15,
+        16,
+        20,
+        100,
+        8,
+        2
+      ],
+      "source": "PlyLevelParamData.ynr level 1 x class level 1 of class_levels.json (job 15), worked out as 823DE670 does; the server takes class_levels' row at every type level (BagFile.NumbersOf). The rates: tools/new_class.py. Added 2026-12-26",
+      "hp_rate": 79,
+      "stat_rates": [
+        91,
+        88,
+        53,
+        67,
+        100,
+        100,
+        120,
+        97
+      ],
+      "race_rate": 100
+    },
+    {
+      "id": "beast-male-braver",
+      "race": 3,
+      "sex": 0,
+      "job": 15,
+      "variant": 2,
+      "hp": 116,
+      "stats": [
+        42,
+        8,
+        6,
+        12,
+        21,
+        105,
+        21,
+        7
+      ],
+      "source": "PlyLevelParamData.ynr level 1 x class level 1 of class_levels.json (job 15), worked out as 823DE670 does; the server takes class_levels' row at every type level (BagFile.NumbersOf). The rates: tools/new_class.py. Added 2026-12-26",
+      "hp_rate": 79,
+      "stat_rates": [
+        91,
+        88,
+        53,
+        67,
+        100,
+        100,
+        120,
+        97
+      ],
+      "race_rate": 105
+    },
+    {
+      "id": "beast-female-braver",
+      "race": 3,
+      "sex": 1,
+      "job": 15,
+      "variant": 2,
+      "hp": 116,
+      "stats": [
+        42,
+        8,
+        6,
+        12,
+        21,
+        105,
+        21,
+        7
+      ],
+      "source": "PlyLevelParamData.ynr level 1 x class level 1 of class_levels.json (job 15), worked out as 823DE670 does; the server takes class_levels' row at every type level (BagFile.NumbersOf). The rates: tools/new_class.py. Added 2026-12-26",
+      "hp_rate": 79,
+      "stat_rates": [
+        91,
+        88,
+        53,
+        67,
+        100,
+        100,
+        120,
+        97
+      ],
+      "race_rate": 105
     }
   ]
 }

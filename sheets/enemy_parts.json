@@ -43,6 +43,15 @@
   {"id": "grarl-obume", "kind": 131, "parts": [1], "source": "PC row 123"},
   {"id": "rogues-mazzu", "kind": 132, "parts": [1], "source": "PC row 124"},
   {"id": "rogues-wikko", "kind": 133, "parts": [2], "source": "PC row 125"},
-  {"id": "magashi", "kind": 135, "parts": [1, 2], "source": "no original entry: the two parts our type has a model for"}
+  {"id": "magashi", "kind": 135, "parts": [1, 2], "source": "no original entry: the two parts our type has a model for"},
+  {"id": "chaos-sorcerer", "kind": 145, "parts": [1, 2], "source": "255 of 255 entries of its own missions on the disc"},
+  {"id": "ill-gill", "kind": 146, "parts": [1], "source": "278 of 278 entries of its own missions on the disc"},
+  {"id": "seed-ooze", "kind": 162, "parts": [1], "source": "101 of 166 entries of its own missions on the disc"},
+  {"id": "newdayz-hydra", "kind": 164, "parts": [1], "source": "23 of 42 entries of its own missions on the disc"},
+  {"id": "speed-fly-zero", "kind": 170, "parts": [2], "source": "355 of 375 entries of its own missions on the disc"},
+  {"id": "bee-flapper", "kind": 172, "parts": [1, 3], "source": "218 of 236 entries of its own missions on the disc"},
+  {"id": "relics-svaltus", "kind": 175, "parts": [1], "source": "303 of 303 entries of its own missions on the disc"},
+  {"id": "gyaranzo", "kind": 182, "parts": [1, 2, 3, 4], "source": "70 of 70 entries of its own missions on the disc"},
+  {"id": "stateria-fighter", "kind": 188, "parts": [1], "source": "110 of 110 entries of its own missions on the disc"}
  ]
 }

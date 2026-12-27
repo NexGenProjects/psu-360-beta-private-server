@@ -24,7 +24,9 @@ namespace PsuServer.Servers
         public readonly Dictionary<byte, int> NpcSeats = new Dictionary<byte, int>();
         public bool GunDrawn;       // the left hand's gun is out: 0104
         public BagItem Used;        // the last item used: the game then reports a hit naming it
+        public readonly Dictionary<uint, uint> Laid = new Dictionary<uint, uint>();      // the traps they laid: item id -> code (added 2026-12-26)
         public DateTime UsedAt;     // when: the game's report of an item's hit names no weapon (0xFFFFFFFF), so only a hit soon after counts as the item's
+        public bool WasAiling;      // left a block with an ailment: their game is told that it is gone (LobbyAilments.cs, added 2026-12-26)
         public Zones.PhotonArt Cast;    // the technic this player last cast (0E01 with a rod or wand), so its hit on a player can heal (Resta) rather than hurt
         public DateTime CastAt;
         public int CastLevel;      // a computer partner's cast: its level on their weapon; 0 for a player, whose own counts (added 2026-12-24)
@@ -71,6 +73,8 @@ namespace PsuServer.Servers
         public string Notice = "";         // a line for the chat once the room has loaded (what was given back at login)
         public bool HasPosition;
         public bool ClassPicked;           // picked a class at the Type Counter: the character goes again on the way out
+        public bool TypeSheetDue;          // Clad 6's own type ended on the way here, in a place the game walked to by itself: the sheet goes once it has loaded (added 2026-12-26)
+        public string TypeNotice = "";     // the line that says so
         public bool Dressed;               // changed clothes in a dressing room: the block goes again on the way out (added 2026-12-20)
         public readonly HashSet<string> NearSpawns = new HashSet<string>();     // debug_overlay: the spawns they are inside
         public DateTime LastSaved = DateTime.UtcNow;
@@ -807,6 +811,7 @@ namespace PsuServer.Servers
             if (slot < 0 || slot > 3) return;
             var block = CharacterCreate.Character(p);
             string name = R.Utf16(block, 0, NameBytes);
+            if (block[BagFile.JobAt] == NewClassRow.Job) block[BagFile.JobAt] = 0;      // no menu makes a character of Clad 6's own type (added 2026-12-26)
             s.Account.Characters.RemoveAll(c => c.Slot == slot);
             var c = new Character { Slot = slot, Name = name, Block = Convert.ToBase64String(block), MagKey = Storage.NewMagKey(s.Xuid, slot) };
             var chosen = Zones.ClassPicks.FirstOrDefault(p0 => p0.FirstPick && p0.Job == block[BagFile.JobAt]);      // the creation menu's class row (game_patch class-*) sets the job byte
@@ -886,6 +891,7 @@ namespace PsuServer.Servers
             s.Going = previous ? (saved ?? ColonyMap) : RoomOf(c);      // which of its rooms is worked out again on entering
             if (!previous) c.Spots.Remove(s.Going.Id);
             c.Map = "";
+            TypeFor(s, s.Going, true);
             Log.Info(s.Conn.Name + " selected \"" + c.Name + "\" (slot " + slot + ")");
             SendCharacter(s);
         }
@@ -1004,6 +1010,7 @@ namespace PsuServer.Servers
             foreach (var city in Counters.Rows.Select(r => r.City).Distinct()) storage.DeleteMissionInstance(city, instance);     // its row is under its counter's city
             MissionLayouts.Forget(instance);
             lock (backs) backs.Remove(instance);
+            lock (clad6Runs) clad6Runs.Remove(instance);
             Log.Info("instance " + instance + " cleaned up");
         }
 
@@ -1264,6 +1271,7 @@ namespace PsuServer.Servers
                 s.Character.Spots[to.Id] = new Spot { X = through.ToX, Y = through.ToY, Z = through.ToZ, Dir = through.ToDir };
             }
             s.Lobby = null;
+            TypeFor(s, to, true);
             storage.Save(s.Account);
             Log.Info(s.Conn.Name + " going to " + s.Going.Name);
             s.Conn.Send(UniChange.Build(s.Gid, s.Gid));
@@ -1537,7 +1545,7 @@ namespace PsuServer.Servers
             Melty.Pass("class-picked");
         }
 
-        const byte DownKind = 7, BackKind = 8, DownWindowKind = 3, QuietMissionEnd = 2;
+        const byte DownKind = 7, BackKind = 8, ShakeKind = 9, DownWindowKind = 3, QuietMissionEnd = 2;
 
         /// <summary>
         /// A character down at 0 HP (C2S 0110 kind 7) and the downed window's Yes (kind 8), as the game's own offline server answers them (packets.json
@@ -1556,6 +1564,7 @@ namespace PsuServer.Servers
             }
             if (kind == DownKind)
             {
+                if (s.Lobby.DollRaises(s)) return;      // a Scape Doll in the bag (LobbyUsedItems.cs, added 2026-12-26)
                 s.Conn.Send(PlayerDownAnswer.Build(s.Gid, s.Gid, s.Lid, DownWindowKind, 1));
                 Log.Info(c.Name + " is down in " + s.Mission.Title + ": the game asks whether to go back to the lobby");
                 Melty.Pass("player-down");
@@ -1598,6 +1607,7 @@ namespace PsuServer.Servers
             const byte Opened = 2, Picked = 3;
             byte kind = TypeWindowAsk.Kind(p);
             uint arg = TypeWindowAsk.Arg(p);
+            if (kind == ShakeKind && TypeWindowAsk.Who(p) == s.Gid) { s.Lobby?.Shakes(s, arg); return; }      // frozen, hitting buttons (added 2026-12-26)
             if (kind == DownKind || kind == BackKind) { PlayerDown(s, kind, TypeWindowAsk.Who(p)); return; }
             if (Lobby.IsMagPartnerGid(TypeWindowAsk.Who(p))) return;      // the downed mag partner's own asks (kind 4, many a second): the game's, no line each
             var c = s.Character;
@@ -1609,13 +1619,14 @@ namespace PsuServer.Servers
             var place = s.Lobby.Map;
             bool here = Counters.TypeWindowAnyPlace      // the game's own Type Counters open it too (type_window.json any_place, creator 2026-11-27)
                      || Counters.TalkNpcs.Any(n => n.Place == place.Id && Counters.TalkMenus.Any(m => m.Npc == n.Id && m.Does.Contains("type-window")));
-            int price = Zones.ClassPicks.Length > 0 ? Zones.ClassPicks.Max(x => x.ChangePrice) : 0;
+            int price = NewClass.Price(c, place.Id);
+            var offers = NewClass.Offers(c, place.Id).Where(x => x.Job >= 0 && x.Job < Counters.TypeWindowRows).ToList();      // Clad 6's own type only at its own clerk (added 2026-12-26)
             int job = BagFile.JobOf(c);
             if (kind == Opened)
             {
                 var table = new byte[Counters.TypeWindowRows * 0x30];
                 var listed = new byte[Counters.TypeWindowRows];
-                foreach (var pick in Zones.ClassPicks.Where(x => x.Job >= 0 && x.Job < Counters.TypeWindowRows))
+                foreach (var pick in offers)
                 {
                     var row = BagFile.TypeWindowRow(c, pick.Job, here && BagFile.MissingNeeds(c, pick).Count == 0);      // unmet needs: +0 = 0, the game's own refusal (added 2026-12-22)
                     Buffer.BlockCopy(row, 0, table, pick.Job * row.Length, row.Length);
@@ -1625,15 +1636,16 @@ namespace PsuServer.Servers
                     Buffer.BlockCopy(BagFile.TypeWindowRow(c, job, false), 0, table, job * 0x30, 0x30);
                 s.Conn.Send(TypeWindowTable.Build(s.Lid, s.Gid, table));
                 s.Conn.Send(TypeWindowInfo.Build(s.Lid, s.Gid, (uint)price, here ? 0u : 1u, listed));
-                int locked = here ? Zones.ClassPicks.Count(x => x.Job >= 0 && x.Job < Counters.TypeWindowRows && BagFile.MissingNeeds(c, x).Count > 0) : 0;      // added 2026-12-22
+                int locked = here ? offers.Count(x => BagFile.MissingNeeds(c, x).Count > 0) : 0;      // added 2026-12-22
                 Log.Info(s.Conn.Name + " " + c.Name + " opened the type change window in " + place.Name + (here ? ": " + listed.Count(x => x != 0) + " types at " + price + " meseta" + (locked > 0 ? ", " + locked + " not yet open to them (class_picks needs)" : "") : ": no type clerk here, nothing listed"));
                 return;
             }
-            var to = Zones.ClassPicks.FirstOrDefault(x => x.Job == (int)arg);
+            var to = offers.FirstOrDefault(x => x.Job == (int)arg);
             string refuse = !here ? "There's no type clerk here."
                 : to == null ? "That type can't be picked here."
                 : to.Job == job && !c.ClassPending ? "You are already a " + to.Name + "."
-                : c.Meseta < to.ChangePrice ? "Changing to " + to.Name + " costs " + to.ChangePrice + " Meseta. You have " + c.Meseta + "."
+                : to.Job == NewClassRow.Job && c.ClassPending ? "Pick your first type in Your Room before that."
+                : c.Meseta < price ? "Changing to " + to.Name + " costs " + price + " Meseta. You have " + c.Meseta + "."
                 : BagFile.MissingNeeds(c, to).Count > 0 ? to.Name + " needs " + string.Join(" and ", BagFile.MissingNeeds(c, to)) + "."      // class_picks needs (added 2026-12-22)
                 : null;
             if (refuse != null)
@@ -1644,12 +1656,12 @@ namespace PsuServer.Servers
                 return;
             }
             string was = c.ClassPending ? "no type yet" : job < BagFile.JobNames.Length ? BagFile.JobNames[job] : "job " + job;
-            c.Meseta -= to.ChangePrice;
-            var offHand = BagFile.ChangeType(c, to.Job);
+            c.Meseta -= price;
+            var offHand = to.Job == NewClassRow.Job ? NewClass.Become(c) : BagFile.ChangeType(c, to.Job);
             storage.Save(s.Account);
             s.Lobby.TypeChanged(s, offHand);
-            Log.Info(s.Conn.Name + " " + c.Name + " changed type " + was + " -> " + to.Name + " for " + to.ChangePrice + " meseta (" + c.Meseta + " left) in the type change window" + (offHand.Count > 0 ? "; out of hand: " + string.Join(", ", offHand.Select(i => i.Name)) : ""));
-            Lobby.Say(s, "You are now a " + to.Name + "! " + to.ChangePrice + " Meseta paid, " + c.Meseta + " left. " + to.Name + " type level " + BagFile.ProgressOf(c).Level + ".");
+            Log.Info(s.Conn.Name + " " + c.Name + " changed type " + was + " -> " + to.Name + " for " + price + " meseta (" + c.Meseta + " left) in the type change window" + (offHand.Count > 0 ? "; out of hand: " + string.Join(", ", offHand.Select(i => i.Name)) : ""));
+            Lobby.Say(s, "You are now a " + to.Name + "! " + (price > 0 ? price + " Meseta paid, " + c.Meseta + " left. " : "") + to.Name + " type level " + BagFile.ProgressOf(c).Level + ".");
             if (offHand.Count > 0) Lobby.Say(s, "A " + to.Name + " can't wield " + string.Join(", ", offHand.Select(i => i.Name)) + ": taken out of your hands, still in your bag.");
             Melty.Pass("type-changed");
         }
@@ -1741,6 +1753,7 @@ namespace PsuServer.Servers
             s.Conn.Send(MissionQuest.Build(s.Gid, quest, (uint)file.Length, file));
             s.Conn.Send(MissionStartReply.Build(s.Lid, s.Gid, 0));
             if (s.Counter.BackHere && s.Door != null) lock (backs) backs[s.Instance] = s.Door;
+            if (NewClass.Counter(s.Counter.Number)) lock (clad6Runs) clad6Runs.Add(s.Instance);
             Log.Info(s.Conn.Name + " started " + m.Title + ", instance " + s.Instance);
             if (ZoneStart.BlocksAtStart) BuildBlocks(s, m);
             Melty.Pass("mission-started");
@@ -1774,6 +1787,30 @@ namespace PsuServer.Servers
         /// <summary>Where the missions taken at a back_here counter (counters.json: Clad 6's control room) end, by instance: that counter's own door, for the whole party. Added 2026-12-24.</summary>
         readonly Dictionary<string, Zones.Door> backs = new Dictionary<string, Zones.Door>();
 
+        /// <summary>The missions taken in Clad 6's control room (new_class.json counters), by instance: its own type stays itself in them. Added 2026-12-26.</summary>
+        readonly HashSet<string> clad6Runs = new HashSet<string>();
+
+        /// <summary>
+        /// A Braver on the way to a place: outside Clad 6 and the missions taken there they are their earlier type again, with everything as it was
+        /// (sheets/new_class.json keep_outside 0; with the type switched off everywhere). bagGoes: a trip or a login, where the game gets the character
+        /// and the bag anew after this. Otherwise it walked there by itself and keeps the bag it holds (Session.BagHeld): it gets the new sheet, as after
+        /// the type change window, once the place has loaded. Added 2026-12-26.
+        /// </summary>
+        void TypeFor(Session s, Zones.Map to, bool bagGoes)
+        {
+            var c = s.Character;
+            if (!NewClass.Is(c)) return;
+            bool run;
+            lock (clad6Runs) run = to.Kind == ZoneFiles.MissionKind && clad6Runs.Contains(s.Instance);
+            if (NewClassRow.On && (NewClassRow.KeepOutside || NewClass.Here(to.Id) || run)) return;
+            string was = NewClass.GoBack(c, bagGoes);
+            storage.Save(s.Account);
+            s.TypeNotice = "Your type is " + was + " again. " + NewClassRow.Name + (NewClassRow.On ? " is only for Clad 6." : " is not there any more.") + (bagGoes ? "" : "\nYour weapons are in your bag.");      // a chat line holds 80 characters
+            s.TypeSheetDue = !bagGoes;
+            Log.Info(s.Conn.Name + " " + c.Name + " left Clad 6 for " + to.Name + ": " + NewClassRow.Name + " -> " + was);
+            Melty.Pass("new-class-back");
+        }
+
         const int MemberWalkInMs = 1500;     // a member reaching the counter after the leader went in: long enough for the counter to settle
 
         /// <summary>A member at the counter holding the party's mission goes into its first block, as their own 0807 with FFFF would take them.</summary>
@@ -1787,6 +1824,7 @@ namespace PsuServer.Servers
                 if (s.Mission == null || s.Counter == null) return;      // their own game took them in meanwhile
                 s.Counter = null;
                 s.Character.Map = "";
+                TypeFor(s, to.Map, false);
                 s.Lobby = to;
                 s.Lobby.Enter(s, -1, false);
                 Log.Info(s.Conn.Name + " was taken into " + s.Mission.Title + " with the party");
@@ -1860,6 +1898,7 @@ namespace PsuServer.Servers
                 s.Counter = null;
                 s.Lobby?.Leave(s, sameMission);
                 s.Character.Map = "";
+                TypeFor(s, to.Map, false);
                 s.Lobby = to;
                 s.Lobby.Enter(s, entry, sameMission);
                 if (settings.DebugOverlay) ListSpawns(s);
@@ -1883,6 +1922,7 @@ namespace PsuServer.Servers
             Log.Info(s.Conn.Name + " through the door of " + from.Name + " to " + to.Name);
             s.Lobby.Leave(s);
             s.Lobby = null;
+            TypeFor(s, to, false);
             storage.Save(s.Account);
             s.RoomOwner = null;
             s.Going = to;
@@ -1914,6 +1954,7 @@ namespace PsuServer.Servers
             if (back != null) { c.X = back.BackX; c.Y = back.BackY; c.Z = back.BackZ; c.Dir = back.BackDir; }
             c.Map = home.Id;
             s.Counter = null;
+            TypeFor(s, home, false);
             s.Lobby = CopyOf(home, c, who: s);
             s.Lobby.Enter(s);
             GiveStoryCard(s, done);
@@ -1952,6 +1993,7 @@ namespace PsuServer.Servers
             c.X = door.BackX; c.Y = door.BackY; c.Z = door.BackZ; c.Dir = door.BackDir;
             c.Map = door.Place;
             s.Counter = null;
+            TypeFor(s, Zones.Maps.First(m => m.Id == door.Place), false);
             s.Lobby = CopyOf(Zones.Maps.First(m => m.Id == door.Place), c, who: s);
             s.Lobby.Enter(s);
         }
@@ -1980,6 +2022,15 @@ namespace PsuServer.Servers
             s.Lobby.RoomLoaded(s);
             s.Lobby.SendStorage(s);
             if (s.Notice.Length > 0) { foreach (var line in Lobby.InLines(s.Notice)) Lobby.Say(s, line); s.Notice = ""; }
+            SayType(s);
+        }
+
+        /// <summary>Why their type is another one here (TypeFor), once the place can show it (added 2026-12-26).</summary>
+        static void SayType(Session s)
+        {
+            string said = s.TypeNotice;
+            s.TypeNotice = "";
+            foreach (var line in said.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries)) Lobby.Say(s, line);
         }
 
         void SaveMag(Session s, Action<Character> change)
@@ -1999,6 +2050,12 @@ namespace PsuServer.Servers
         {
             s.LoadAnswered = true;
             SendBagIds(s);
+            if (s.TypeSheetDue && s.Lobby != null)
+            {
+                s.TypeSheetDue = false;
+                s.Lobby.TypeChanged(s, new List<BagItem>());
+            }
+            if (s.Lobby != null && s.Lobby.Map.Kind != RoomKind) SayType(s);
             if (!mission) { s.Lobby?.LoanCheck(s); return; }      // a lent tool goes back (added 2026-12-25)
             s.Leaving = false;
             s.Lobby?.SendState(s);

@@ -139,6 +139,32 @@
    ],
    "purpose": "The GUARDIANS Dagora branch's counter clerk (Extra Mode's, where the full game has them) as a type clerk: change your type here as at GUARDIANS HQ",
    "source": "request 2026-12-21: 'keep going until I say stop' (the full conversion); quest 13001 dagora-guardians TObjNpc; copied from type-clerk"
+  },
+  {
+   "id": "type-clerk-clad-6",
+   "place": "clad-6",
+   "talk": 1,
+   "lobby_npc": "npc-type-clerk-clad-6",
+   "model": 118,
+   "pos": [
+    65.918,
+    -15.0,
+    -86.496
+   ],
+   "ry": 344.0,
+   "radius": 30.0,
+   "greeting": "Welcome to Clad 6.\nHere you can become a Braver.",
+   "menu": "type-main-clad-6",
+   "counter_lines": [
+    [
+     "type-window",
+     [
+      "A Braver cannot equip\nany weapon."
+     ]
+    ]
+   ],
+   "purpose": "Clad 6's own type clerk: the only one who offers Braver (sheets/new_class.json), and a Braver's way back to their earlier type (free; any other type at the ordinary clerks, for the usual price). She stands on the round floor of the lobby, right of the gate at the north end, where one of Portable 2 Infinity's own people stands: 105 from the arrival point, 87 from the teleport cube, 109 from the pad in the middle, 65 to the side of the way to the north gate, in nobody's way. With keep_outside 0 new_class.json's away_line is her last word before the window",
+   "source": "request 2026-12-26: 'PSPI has a new class, this class we only want accessible in clad 6'; the spot: TObjNpc 0x28 of PSPI's map 2000 at 65.918, -15, -86.496 facing -16 (clad6cr/research/lobby_quest.txt), floor -15 in the collision of xf_sn_sn8256_00; model 118 (newman, shop clerk's moves), worn by no other clerk"
   }
  ]
 }

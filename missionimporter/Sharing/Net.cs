@@ -10,6 +10,12 @@ namespace MissionImporter.Sharing
     /// <summary>Address helpers for mission sharing (added 2026-12-22): which addresses may be dialled, BitTorrent's compact form, rate limits.</summary>
     public static class Net
     {
+        /// <summary>
+        /// For checks (added 2026-12-26): PSU_SHARE_NET, any word, gives editors started with it a meeting point in the DHT, a LAN port and a hello of
+        /// their own, so nothing they share is ever listed by a player's editor. Null for everybody else.
+        /// </summary>
+        internal static readonly string Apart = Environment.GetEnvironmentVariable("PSU_SHARE_NET") is string w && w.Length > 0 ? w : null;
+
         /// <summary>For PunchTest only: this PC's 127.x addresses stand for editors out on the internet whose ports are closed to TCP.</summary>
         internal static bool LoopbackIsFar;
 

@@ -1,0 +1,150 @@
+{
+ "sheet": "player_traps",
+ "about": "how hard a trap a player lays hits a creature (added 2026-12-26: they did no damage at all). Sega's server works a trap's strength out from the one who laid it, 823A8BF8: (level + 100) x (LUCK / 100, whole, + 1) x the row's +0xE / 10; a Protranser's own LUCK counts as 250. Then it is a hit like any other, 823AB410: less the creature's DFP (unless the row's +4 has bit 2), a fifth of it, half as much again when critical; it can't be evaded. What else it does stands in player_ailments and player_reactions. AOTI's rows hold numbers of another size (80 where the beta has 9) for a sum we don't have, so the beta's are used. Written by tools/player_traps.py; damage_rules used_items 0: they do nothing, as before.",
+ "columns": [
+  "code",
+  "name",
+  "power",
+  "past_defence"
+ ],
+ "rows": [
+  {
+   "code": "0c010000",
+   "name": "Damage Trap",
+   "power": 9,
+   "past_defence": 0
+  },
+  {
+   "code": "0c010100",
+   "name": "Burn Trap",
+   "power": 7,
+   "past_defence": 0
+  },
+  {
+   "code": "0c010200",
+   "name": "Freeze Trap",
+   "power": 7,
+   "past_defence": 0
+  },
+  {
+   "code": "0c010300",
+   "name": "Poison Trap",
+   "power": 7,
+   "past_defence": 0
+  },
+  {
+   "code": "0c010400",
+   "name": "Confusion Trap",
+   "power": 7,
+   "past_defence": 0
+  },
+  {
+   "code": "0c010500",
+   "name": "Sleep Trap",
+   "power": 7,
+   "past_defence": 0
+  },
+  {
+   "code": "0c010600",
+   "name": "Virus Trap",
+   "power": 7,
+   "past_defence": 0
+  },
+  {
+   "code": "0c010700",
+   "name": "Shock Trap",
+   "power": 7,
+   "past_defence": 0
+  },
+  {
+   "code": "0c010800",
+   "name": "Silence Trap",
+   "power": 7,
+   "past_defence": 0
+  },
+  {
+   "code": "0c010900",
+   "name": "De Ragan's Breath",
+   "power": 1,
+   "past_defence": 0
+  },
+  {
+   "code": "0c010a00",
+   "name": "Fireworks",
+   "power": 1,
+   "past_defence": 0
+  },
+  {
+   "code": "0c020000",
+   "name": "Damage Trap G",
+   "power": 12,
+   "past_defence": 0
+  },
+  {
+   "code": "0c020100",
+   "name": "Burn Trap G",
+   "power": 10,
+   "past_defence": 0
+  },
+  {
+   "code": "0c020200",
+   "name": "Freeze Trap G",
+   "power": 10,
+   "past_defence": 0
+  },
+  {
+   "code": "0c020300",
+   "name": "Poison Trap G",
+   "power": 10,
+   "past_defence": 0
+  },
+  {
+   "code": "0c020400",
+   "name": "Confusion Trap G",
+   "power": 10,
+   "past_defence": 0
+  },
+  {
+   "code": "0c020500",
+   "name": "Sleep Trap G",
+   "power": 10,
+   "past_defence": 0
+  },
+  {
+   "code": "0c020600",
+   "name": "Virus Trap G",
+   "power": 10,
+   "past_defence": 0
+  },
+  {
+   "code": "0c020700",
+   "name": "Shock Trap G",
+   "power": 10,
+   "past_defence": 0
+  },
+  {
+   "code": "0c020800",
+   "name": "Silence Trap G",
+   "power": 10,
+   "past_defence": 0
+  },
+  {
+   "code": "0c020900",
+   "name": "Burn Trap EX",
+   "power": 9,
+   "past_defence": 0
+  },
+  {
+   "code": "0c020a00",
+   "name": "Freeze Trap EX",
+   "power": 9,
+   "past_defence": 0
+  },
+  {
+   "code": "0c020b00",
+   "name": "Stun Trap EX",
+   "power": 9,
+   "past_defence": 0
+  }
+ ]
+}

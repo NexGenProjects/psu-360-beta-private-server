@@ -1,0 +1,46 @@
+{
+ "sheet": "ailments",
+ "about": "The game's ailments, its own table (ga_statuschange_table.nbl; tools/ailments.py writes this). bit: the ailment in a creature's or player's ailment word, in an attack's row (enemy_attacks) and in 0E07 / 0E09. kept_out_by: those that, while they run, keep it out. levels, counted from 0 in an attack's row: [seconds, a tick every so many seconds, how much, base chance, how many blows end it (0: none), 1: how much is percent of full health]; for the stats: [seconds, times, base chance]. Chance in percent = (base chance - the target's STA) x the attacker's luck / 100 (823AA860). server/Data/Ailments.cs plays by it.",
+ "columns": [
+  "id",
+  "bit",
+  "kept_out_by",
+  "levels"
+ ],
+ "cures_about": "What takes every ailment and lowered stat away: itemConsumeParam flag 0x40 (823A8A08), itemTechParam flag 0x20 (823E1340).",
+ "cures": {
+  "items": [
+   "03010600",
+   "03010800",
+   "03010900",
+   "03031900"
+  ],
+  "technics": [
+   "06050200"
+  ]
+ },
+ "rows": [
+  {"id": "burn", "bit": "1", "kept_out_by": "426", "levels": [[11, 2, 2, 24, 0, 1], [11, 2, 3, 29, 0, 1], [11, 2, 4, 35, 0, 1], [11, 2, 5, 42, 0, 1], [11, 2, 6, 50, 0, 1]]},
+  {"id": "poison", "bit": "2", "kept_out_by": "404", "levels": [[15, 3, 2, 24, 0, 1], [21, 3, 2, 29, 0, 1], [27, 3, 2, 35, 0, 1], [33, 3, 2, 42, 0, 1], [39, 3, 2, 50, 0, 1]]},
+  {"id": "infection", "bit": "4", "kept_out_by": "400", "levels": [[20, 5, 6, 24, 0, 1], [25, 5, 6, 29, 0, 1], [30, 5, 6, 35, 0, 1], [35, 5, 6, 42, 0, 1], [40, 5, 6, 50, 0, 1]]},
+  {"id": "shock", "bit": "8", "kept_out_by": "408", "levels": [[5, 0, 0, 24, 0, 1], [5, 0, 0, 29, 0, 1], [6, 0, 0, 35, 0, 1], [6, 0, 0, 42, 0, 1], [7, 0, 0, 50, 0, 1]]},
+  {"id": "silence", "bit": "10", "kept_out_by": "410", "levels": [[5, 0, 0, 24, 0, 1], [5, 0, 0, 29, 0, 1], [6, 0, 0, 35, 0, 1], [6, 0, 0, 42, 0, 1], [7, 0, 0, 50, 0, 1]]},
+  {"id": "freeze", "bit": "20", "kept_out_by": "421", "levels": [[3, 0, 0, 24, 3, 2], [4, 0, 0, 29, 4, 2], [5, 0, 0, 35, 5, 2], [6, 0, 0, 42, 6, 2], [7, 0, 0, 50, 7, 2]]},
+  {"id": "sleep", "bit": "40", "kept_out_by": "440", "levels": [[4, 0, 40, 24, 2, 2], [5, 0, 50, 29, 3, 2], [6, 0, 55, 35, 4, 2], [8, 0, 60, 42, 5, 2], [10, 0, 60, 50, 6, 2]]},
+  {"id": "stun", "bit": "80", "kept_out_by": "480", "levels": [[3, 0, 0, 24, 100, 2], [3, 0, 0, 29, 100, 2], [3, 0, 0, 35, 100, 2], [3, 0, 0, 42, 100, 2], [3, 0, 0, 50, 100, 2]]},
+  {"id": "confusion", "bit": "100", "kept_out_by": "700", "levels": [[5, 0, 0, 24, 3, 2], [5, 0, 0, 29, 4, 2], [6, 0, 0, 35, 5, 2], [6, 0, 0, 42, 6, 2], [7, 0, 0, 50, 7, 2]]},
+  {"id": "charm", "bit": "200", "kept_out_by": "700", "levels": [[5, 0, 0, 24, 1, 2], [5, 0, 0, 29, 1, 2], [6, 0, 0, 35, 1, 2], [8, 0, 0, 42, 1, 2], [10, 0, 0, 50, 1, 2]]},
+  {"id": "incapacitation", "bit": "400", "kept_out_by": "400", "levels": [[0, 0, 0, 13, 0, 2], [0, 0, 0, 16, 0, 2], [0, 0, 0, 19, 0, 2], [0, 0, 0, 25, 0, 2], [0, 0, 0, 30, 0, 2]]},
+  {"id": "invincible", "bit": "800", "kept_out_by": "C00", "levels": [[0, 0, 0, 15, 0, 2], [0, 0, 0, 20, 0, 2], [0, 0, 0, 25, 0, 2], [0, 0, 0, 30, 0, 2], [0, 0, 0, 35, 0, 2]]},
+  {"id": "recovery", "bit": "1000", "kept_out_by": "0", "levels": [[20, 4, 8, 100, 0, 1], [24, 4, 9, 100, 0, 1], [28, 4, 10, 100, 0, 1], [28, 4, 10, 100, 0, 1], [28, 4, 10, 100, 0, 1]]},
+  {"id": "draining", "bit": "2000", "kept_out_by": "0", "levels": [[20, 5, 7, 100, 0, 1], [35, 7, 7, 100, 0, 1], [50, 9, 7, 100, 0, 1], [50, 9, 7, 100, 0, 1], [50, 9, 7, 100, 0, 1]]},
+  {"id": "ATP up", "bit": "80000", "kept_out_by": "0", "levels": [[120, 1.24, 100], [180, 1.26, 100], [240, 1.28, 100], [240, 1.28, 100], [240, 1.28, 100]]},
+  {"id": "ATP down", "bit": "4000", "kept_out_by": "0", "levels": [[30, 0.83, 100], [45, 0.81, 100], [60, 0.79, 100], [60, 0.79, 100], [60, 0.79, 100]]},
+  {"id": "DFP up", "bit": "100000", "kept_out_by": "0", "levels": [[120, 1.88, 100], [180, 1.92, 100], [240, 1.96, 100], [240, 1.96, 100], [240, 1.96, 100]]},
+  {"id": "DFP down", "bit": "8000", "kept_out_by": "0", "levels": [[30, 0.6, 100], [45, 0.5, 100], [60, 0.4, 100], [60, 0.4, 100], [60, 0.4, 100]]},
+  {"id": "TP up", "bit": "200000", "kept_out_by": "0", "levels": [[120, 1.21, 100], [180, 1.23, 100], [240, 1.25, 100], [240, 1.25, 100], [240, 1.25, 100]]},
+  {"id": "TP down", "bit": "10000", "kept_out_by": "0", "levels": [[30, 0.8, 100], [45, 0.6, 100], [60, 0.4, 100], [60, 0.4, 100], [60, 0.4, 100]]},
+  {"id": "ATA and EVP up", "bit": "400000", "kept_out_by": "0", "levels": [[120, 2.5, 100], [180, 3.0, 100], [240, 3.5, 100], [240, 3.5, 100], [240, 3.5, 100]]},
+  {"id": "ATA and EVP down", "bit": "20000", "kept_out_by": "0", "levels": [[30, 0.5, 100], [45, 0.4, 100], [60, 0.3, 100], [60, 0.3, 100], [60, 0.3, 100]]}
+ ]
+}

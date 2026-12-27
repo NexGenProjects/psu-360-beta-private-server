@@ -147,15 +147,22 @@ namespace PsuServer.Data
             return Nbl.Pack(files);
         }
 
-        /// <summary>A mission as the list reads it: title, then its orders, then what the player should know, then the place.</summary>
+        /// <summary>
+        /// A mission as the list reads it, in the order of Sega's own (the full game's DATA/Quest, quest_ae.nbl): name, place, what it asks for, orders. The panel's first page
+        /// (822CB9E8) shows the first three, with one line for the place; the second page (822CBC00) is the orders'. Until 2026-12-26 the orders stood where the place
+        /// belongs and ran over everything below. The lines are broken at words by the game patch (sheets/counter_text.json).
+        /// </summary>
         public static byte[] MissionFile(Counters.Mission m, Counters.Row counter)
         {
             string needs = m.RequiredLevel > 0 ? "Required: LV" + m.RequiredLevel + "+" : "No level requirement";
             var look = new ZoneFiles.QuestLook { Reward = m.Reward, Difficulty = m.Difficulty, PartyMin = m.PartyMin, PartyMax = m.PartyMax, CursorX = counter.CursorX, CursorY = counter.CursorY };
             return Nbl.Pack(new[] {
                 ZoneFiles.MissionYnr(m.Quest, look),
-                new NblFile { Name = "text.bin", Data = Text(new[] { m.Title, m.Orders, m.EnemyLevel < 0 ? m.ClearText : "Creatures: LV" + m.EnemyLevel + "+\n" + needs, m.Location }) } });     // EnemyLevel -1: no creatures (the Type Counter)
+                new NblFile { Name = "text.bin", Data = Text(new[] { m.Title, m.Location, m.EnemyLevel < 0 ? m.ClearText : "Creatures: LV" + m.EnemyLevel + "+\n" + needs, m.Orders }.Select(Plain).ToList()) } });     // EnemyLevel -1: no creatures (the Type Counter)
         }
+
+        /// <summary>A text without what the game can't draw: tabs and the carriage returns of a text written on a PC (added 2026-12-26).</summary>
+        static string Plain(string s) => new string((s ?? "").Replace('\t', ' ').Where(c => c >= ' ' || c == '\n').ToArray());
 
         /// <summary>text.bin: little-endian like the game's own. Size, 8, one group's list at 12, then UTF-16 strings; offsets count from the file's start.</summary>
         internal static byte[] Text(IList<string> strings)

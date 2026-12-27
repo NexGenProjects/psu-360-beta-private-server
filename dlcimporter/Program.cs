@@ -98,6 +98,20 @@ namespace NpcViewer
                 Pause(args);
                 return 0;
             }
+            if (args.Contains("--cells"))           // only the picture cells of the PSP maps' particle files (MapCells.cs), added 2026-12-26
+            {
+                string Of(string k) { int i = Array.IndexOf(args, k); return i >= 0 && i + 1 < args.Length ? args[i + 1] : null; }
+                var where = Of("--folder") is string one ? new[] { one } : new[] { Path.Combine(data, "Scene"), Path.Combine(data, "Scene2"), Path.Combine(data, "Scene3") };
+                Console.WriteLine(new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.Serialize(args.Contains("--check") ? Roll.CheckCells(where, Of("--list")) : Roll.FixCells(data, where, Of("--keep"), dry, args.Contains("--undo"), Of("--list"))));
+                Pause(args);
+                return 0;
+            }
+            if (args.Contains("--cell-list"))       // dev: every particle file of the maps with its picture series and the sizes of the map's own pictures, as lines of JSON (MapCells.cs), added 2026-12-26
+            {
+                string To(string k) { int i = Array.IndexOf(args, k); return i >= 0 && i + 1 < args.Length ? args[i + 1] : null; }
+                Console.WriteLine(Roll.ListCells(To("--folder") is string one ? new[] { one } : new[] { Path.Combine(data, "Scene"), Path.Combine(data, "Scene2"), Path.Combine(data, "Scene3") }, To("--cell-list")));
+                return 0;
+            }
             if (args.Contains("--records"))         // only the index records of models made before 0.6.431, made whole in the finished maps (MapRecords.cs), added 2026-12-25
             {
                 string After(string k) { int i = Array.IndexOf(args, k); return i >= 0 && i + 1 < args.Length ? args[i + 1] : null; }
@@ -150,6 +164,12 @@ namespace NpcViewer
                     return 0;
                 }
                 Twins.Load(data);
+                if (args.Contains("--pc-effects"))      // the particle files of the PC maps made before 2026-12-26 that lead out of themselves: a list for --cells (MapCells.cs)
+                {
+                    int at = Array.IndexOf(args, "--list"); string pcIn = ((string)src["input"]).Replace('/', Path.DirectorySeparatorChar);
+                    Console.WriteLine(new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.Serialize(Roll.PcEffects(data, Path.IsPathRooted(pcIn) ? pcIn : Path.Combine(game, pcIn), (string)src["out"], PcEffect, args[at + 1])));
+                    return 0;
+                }
                 Console.WriteLine(new JavaScriptSerializer { MaxJsonLength = int.MaxValue }.Serialize(ImportPc(src, game, dry, (object[])sheet["map_install"])));
                 Pause(args);
                 return 0;

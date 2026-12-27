@@ -25,6 +25,9 @@ namespace MissionImporter.Sharing
         public string Folder { get; private set; }
         public override string ToString() => Gamertag + " (" + Xuid + ")";
 
+        /// <summary>A made-up profile, for checks only (added 2026-12-26).</summary>
+        internal static XeniaProfile ForCheck(string name, string xuid) => CreatorKey.CheckFolder != null ? new XeniaProfile { Gamertag = name, Xuid = xuid } : throw new InvalidOperationException("only with PSU_SHARE_CHECK");
+
         /// <summary>The game folder (the one holding content\ and Xenia) above a DATA folder, or the folder itself.</summary>
         public static string GameRoot(string dataOrRoot)
         {

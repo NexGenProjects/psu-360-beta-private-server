@@ -30,11 +30,12 @@ namespace MissionImporter.Sharing
     ///   --view-map &lt;pack&gt; &lt;out.png&gt; &lt;game folder&gt; [block]   the View map window drawn off screen
     ///   --pack-big &lt;game folder&gt; &lt;mission&gt; &lt;out&gt; &lt;KB&gt;  a pack of that mission carrying a stand-in model package of that size
     ///                                               (random bytes: a transport check of many chunks, not a model for the game)
+    ///   --vote-test, --vote-udp, --vote-net, --vote-shot   the stars and downloads (VoteTest.cs; added 2026-12-26)
     ///   --share-shot &lt;out.png&gt; &lt;folder|default&gt; [seconds] [game folder] [internet]   Mission Explorer Online drawn off screen after listening that long
     /// </summary>
     static class ShareCommand
     {
-        public static bool Handles(string a) => a == "--chooser-shot" || a == "--setup-set" || a == "--share-serve" || a == "--share-test" || a == "--punch-test" || a == "--setup-check" || a == "--needs-shot" || a == "--internet-test" || a == "--view-map" || a == "--dht-test" || a == "--share-shot" || a == "--pack-big";
+        public static bool Handles(string a) => VoteTest.Handles(a) || a == "--chooser-shot" || a == "--setup-set" || a == "--share-serve" || a == "--share-test" || a == "--punch-test" || a == "--setup-check" || a == "--needs-shot" || a == "--internet-test" || a == "--view-map" || a == "--dht-test" || a == "--share-shot" || a == "--pack-big";
 
         static void Out(string s) { Console.WriteLine(DateTime.Now.ToString("HH:mm:ss.fff ") + s); Console.Out.Flush(); }
 
@@ -42,6 +43,7 @@ namespace MissionImporter.Sharing
         {
             try
             {
+                if (VoteTest.Handles(a[0])) return VoteTest.Run(a, Out);
                 switch (a[0])
                 {
                     case "--share-serve": return Serve(a[1], int.Parse(a[2]), a.Length > 3 && a[3] != "internet" && a[3] != "router" ? int.Parse(a[3]) : 0, a.Contains("internet") || a.Contains("router"), a.Contains("router"));

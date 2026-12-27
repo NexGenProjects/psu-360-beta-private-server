@@ -10,7 +10,7 @@ from mission_drops import Mongo
 import set_solver as SV, nbl
 MODE,DB,NAME=sys.argv[1:4]; RANK=sys.argv[4] if len(sys.argv)>4 else 'C'; T=TOOLS; mg=Mongo('127.0.0.1',49709); D={p:mg.find(DB+'-Missions',NAME+' - '+p) for p in('Blocks','Enemies','Doors','Layouts','Set')}; D['Boxes']=mg.find(DB+'-Boxes',NAME)
 FILE=RUN+'%s-%d.json'%(''.join(c for c in NAME if c.isalnum()),os.getpid()); json.dump({'lists':{'Missions':[m for m in mg.find(DB+'-Missions','Missions') if m['_id']==NAME],**{NAME+' - '+k:v for k,v in D.items()}},'boxes':{}},open(FILE,'w'),default=str)
-SRC=open(T+'layoutbot.py',encoding='utf-8').read(); SRC=SRC[SRC.index("sys.path.insert(0,"):SRC.index('blocks = sorted(')].replace('os.path.abspath(__file__)',"T+'x'"); a,b=SRC.index('SRC, FILE'),SRC.index('\nHOST = '); SRC=SRC[:a]+"SRC, FILE, NAME = 'E:/psu-work/matthew.json', FILE_, NAME_; RANK = RANK_"+SRC[b:].replace("HOST = sys.argv[5] if len(sys.argv) > 5 else '127.0.0.1'","HOST='127.0.0.1'")
+SRC=open(T+'layoutbot.py',encoding='utf-8').read(); SRC=SRC[SRC.index("sys.path.insert(0,"):SRC.index('blocks = sorted(')].replace('os.path.abspath(__file__)',"T+'x'"); a,b=SRC.index('SRC, FILE'),SRC.index('\nHOST = '); SRC=SRC[:a]+"SRC, FILE, NAME = os.environ['PSU_TESTER'], FILE_, NAME_; RANK = RANK_"+SRC[b:].replace("HOST = sys.argv[5] if len(sys.argv) > 5 else '127.0.0.1'","HOST='127.0.0.1'")
 cmd=lambda p:'%02X%02X'%(p[4],p[5]); BLOCKS=sorted(D['Blocks'],key=lambda b:b['block']); SETS={s['block']:s for s in D['Set']}
 MARKED={5,9,12,17,20,22,23,24,25,31,35,39,43,44,48,49,51,52,54,55,56,57}; COUNT={23:10,24:30,25:50}
 TAKES={**COUNT,35:2,**{t:1 for t in(5,9,12,27,39,41,43,44,48,51,52,54,56)}}      # numbers a type takes for hits (8203F5E0, +0x14)

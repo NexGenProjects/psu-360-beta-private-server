@@ -54,6 +54,7 @@ namespace PsuServer.Data
             }
             c.Items = items;
             c.NextItem = idBase + items.Count;
+            c.HeldBefore = c.HeldBefore?.Where(newId.ContainsKey).Select(id => newId[id]).ToList();      // Clad 6's own type (NewClass, added 2026-12-26)
 
             if (c.Palette.Length > 0)
             {

@@ -27,7 +27,7 @@ namespace MissionImporter.Sharing
     /// </summary>
     public sealed class Dht : IDisposable
     {
-        public static readonly byte[] Rendezvous = SHA1Of(Encoding.ASCII.GetBytes("psu-mission-share-v1"));
+        public static readonly byte[] Rendezvous = SHA1Of(Encoding.ASCII.GetBytes("psu-mission-share-v1" + (Net.Apart == null ? "" : " check " + Net.Apart)));
         /// <summary>
         /// The bootstrap routers. PSU_DHT_ROUTERS (host:port,host:port) puts others in their place and PSU_DHT_CACHE another node cache: for
         /// checking what happens when the DHT can't be reached (ShareCommand --share-test ... deaddht points them at an address that never answers).
